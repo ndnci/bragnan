@@ -8,6 +8,7 @@
  * written `![name](file:<id>)`, are pictures.
  */
 import { isAppAddress } from "./addresses";
+import { noteLink } from "./notes";
 
 export type Align = "start" | "center" | "end" | null;
 
@@ -17,6 +18,8 @@ export type Inline =
   | { kind: "code"; text: string }
   | { kind: "math"; text: string }
   | { kind: "link"; href: string; content: Inline[] }
+  /** `[[Name|label]]` of a note (`notes`): another file of the same space. */
+  | { kind: "note"; name: string; label: string }
   | { kind: "image"; file: string; alt: string }
   | { kind: "break" };
 
@@ -47,6 +50,8 @@ export interface MarkdownOptions {
   breaks?: boolean;
   /** An answer of the assistant: `[Files](/files)` opens a screen of the app (ADR-0111). */
   app?: boolean;
+  /** A Markdown file of Files: `[[Name]]` leads to another (ADR-0218). */
+  notes?: boolean;
 }
 
 /** Lists and quotes inside each other, at most: past it, the rest is words. */
@@ -364,6 +369,16 @@ export function parseInline(source: string, options: MarkdownOptions = {}): Inli
       }
     }
 
+    if (options.notes && c === "[" && source[i + 1] === "[") {
+      const end = source.indexOf("]]", i + 2);
+      const inner = end < 0 ? "" : source.slice(i + 2, end);
+      const note = /[[\n]/.test(inner) ? null : noteLink(inner);
+      if (note) {
+        add({ kind: "note", ...note }, end + 2 - i);
+        continue;
+      }
+    }
+
     if (c === "[" || (c === "!" && source[i + 1] === "[")) {
       const link = linkAt(source, c === "!" ? i + 1 : i, alone);
       if (link) {
@@ -512,6 +527,8 @@ export function inlineText(content: Inline[], links: "words" | "spoken" = "words
           return t.alt;
         case "break":
           return "\n";
+        case "note":
+          return t.label;
         case "link": {
           const words = inlineText(t.content, links);
           // An address alone is no word to hear.

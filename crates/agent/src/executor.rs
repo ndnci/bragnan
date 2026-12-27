@@ -60,6 +60,7 @@ use crate::autonomy;
 use crate::feature_requests::Here;
 use crate::given;
 use crate::grants;
+use crate::health_data;
 use crate::interpreting::Languages;
 use crate::memory::{self, Embedders, Recall};
 use crate::model_choice::{self, ChosenBy, Refusal};
@@ -273,6 +274,8 @@ struct PromptContext {
     /// What it is for, when it is made for one thing alone: finding past requests (ADR-0119), or an arrangement of
     /// the home screen (ADR-0156).
     guide: Option<String>,
+    /// It is about a shared space, before a group (ADR-0221).
+    in_space: bool,
     /// The conversation is about one automation: what reads and changes it is at hand.
     about_automation: bool,
     /// The first conversation, where it gets to know the person: how many answers it already gave there.
@@ -329,6 +332,7 @@ async fn load_context(
         true => Some(crate::goals::guide(&mut tx, run.id).await?),
         false => None,
     };
+    let in_space = crate::group_space::guide(db, &mut tx, run).await?;
     let automation = crate::about_automation::of_conversation(&mut tx, run.conversation_id).await?;
     let private = run.private.as_deref().and_then(Private::parse);
     // A skill may be about the person, or learned from what they do.
@@ -450,6 +454,7 @@ async fn load_context(
         push_merged(&mut history, m);
     }
     let guide = match run.purpose.as_deref() {
+        _ if in_space.is_some() => in_space,
         Some(crate::requests::FIND) => Some(crate::requests::FINDING.to_owned()),
         Some(crate::moving::MOVING) => moving,
         _ if run.compared => Some(crate::compare::GUIDE.to_owned()),
@@ -473,6 +478,7 @@ async fn load_context(
         skills,
         private,
         guide,
+        in_space: run.space_id.is_some(),
         about_automation: automation.is_some(),
         introducing,
         apis,
@@ -651,6 +657,11 @@ fn system_prompt(c: &PromptContext, tools: bool, can: Can, bragnan: &str) -> Pro
         String::new()
     };
     let who = match c.private {
+        Some(Private::Blank) if c.in_space => format!(
+            "You are Bragnan, a personal AI running on the server of a group of people. The user you answer is {}.\n\
+             Answer in {language} unless the user writes in another language or asks otherwise.",
+            c.display_name
+        ),
         Some(Private::Blank) => "You are Bragnan, a personal AI running on the user's own server.\n\
              This is a private request without memory: you know nothing about the user, not even their \
              name, and you have none of their data. If a request needs it, say so, and that a request that \
@@ -809,6 +820,8 @@ pub struct Candidate {
     /// `None` for the offline model of test/demo mode.
     pub provider_id: Option<uuid::Uuid>,
     pub label: String,
+    /// It answers on the person's own network ([`routing::is_local`]).
+    pub local: bool,
 }
 
 impl Candidate {
@@ -891,6 +904,7 @@ fn build_all(tx_rows: Configured, mode: Mode) -> (Vec<Candidate>, Option<(String
     for (c, _, cfg) in tx_rows {
         match build(cfg, mode) {
             Ok(p) => out.push(Candidate {
+                local: routing::is_local(&c.provider),
                 provider: p.into(),
                 model: c.model,
                 provider_id: Some(c.provider.id),
@@ -971,6 +985,7 @@ async fn resolve_provider(
                             model: bragnan_providers::fake::MODEL.to_string(),
                             provider_id: None,
                             label: "Offline test model".into(),
+                            local: true,
                         }],
                         main_from: 0,
                         perf_from: None,
@@ -1286,7 +1301,12 @@ async fn work(
                 .await
                 .map_err(retry)?;
             tx.commit().await.map_err(retry_db)?;
-            let kept = tools.for_private(p, attached);
+            let kept = match run.space_id {
+                Some(_) if tools.switches().has(crate::group_space::FEATURE) => {
+                    tools.only(crate::group_space::TOOLS)
+                }
+                _ => tools.for_private(p, attached),
+            };
             Some(alone.map_or(kept.clone(), |names| kept.only(names)))
         }
         None if moving => Some(tools.only(&crate::moving::TOOLS)),
@@ -1301,21 +1321,6 @@ async fn work(
     let all_names = tools.names();
     let initial = tools.sandbox_initial();
     let on = features::read(db, scope, initial).await.map_err(retry)?;
-    let mut here = every_tool.for_features(on);
-    if !moving {
-        // A person's old server is reached from the conversation that has its key, and from no other.
-        here = here.without(&crate::tools::old_server::ALL);
-    }
-    // Requests that work together (ADR-0173): not private ones, nor when the person turned it off.
-    let (apart, beside) = {
-        let mut tx = db.scoped(scope).await.map_err(retry)?;
-        let apart = together::kept_from(&mut tx, &run).await.map_err(retry)?;
-        let beside = together::beside_others(&mut tx, &run).await.map_err(retry)?;
-        tx.commit().await.map_err(retry_db)?;
-        (apart, beside)
-    };
-    let tools = &here.without(apart);
-
     let chosen = match chosen_model(db, scope, &run).await? {
         Ok(c) => c,
         Err((code, message)) => {
@@ -1341,6 +1346,31 @@ async fn work(
             return Ok(Worked::Done);
         }
     };
+    // Health data stays with the models of the person's own network, unless they allowed others (ADR-0217).
+    let fitted = if every_tool.get(crate::tools::health_data::READ).is_some() {
+        let local = models.candidates.iter().all(|c| c.local);
+        let mut tx = db.scoped(scope).await.map_err(retry)?;
+        let allowed = !local && health_data::online_allowed(&mut tx).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        Some(every_tool.for_health(health_data::offer(local, allowed)))
+    } else {
+        None
+    };
+    let every_tool = fitted.as_ref().unwrap_or(every_tool);
+    let mut here = every_tool.for_features(on);
+    if !moving {
+        // A person's old server is reached from the conversation that has its key, and from no other.
+        here = here.without(&crate::tools::old_server::ALL);
+    }
+    // Requests that work together (ADR-0173): not private ones, nor when the person turned it off.
+    let (apart, beside) = {
+        let mut tx = db.scoped(scope).await.map_err(retry)?;
+        let apart = together::kept_from(&mut tx, &run).await.map_err(retry)?;
+        let beside = together::beside_others(&mut tx, &run).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        (apart, beside)
+    };
+    let tools = &here.without(apart);
     // The light model says which topic it is about; without one, the model that answers does. The offline
     // model of the demo has nothing to say of it.
     let aside = |c| crate::arbiter::LightArbiter::new(db, scope, &run, c);
@@ -3970,7 +4000,7 @@ impl AgentLoop<'_> {
             && let Some(t) = registered.filter(|t| t.def().effect != Effect::Read)
         {
             let ctx = ToolCtx {
-                db: self.db.clone(),
+                db: crate::group_space::database(self.db, run, name),
                 scope: self.scope,
                 run_id: run.id,
                 step_id: step.id,
@@ -4038,7 +4068,7 @@ impl AgentLoop<'_> {
         let def = crate::tools::for_call(tool.as_ref(), &args);
         let outside = tool.minds_outside_content() && self.read_outside_content(run).await?;
         let ctx = ToolCtx {
-            db: self.db.clone(),
+            db: crate::group_space::database(self.db, run, name),
             scope: self.scope,
             run_id: run.id,
             step_id: step.id,
@@ -4791,7 +4821,7 @@ impl AgentLoop<'_> {
             return Ok(None);
         }
         let ctx = |step_id| ToolCtx {
-            db: self.db.clone(),
+            db: crate::group_space::database(self.db, run, name),
             scope: self.scope,
             run_id: run.id,
             step_id,
@@ -5371,6 +5401,7 @@ mod tests {
                     skills: crate::skills::Index::default(),
                     private,
                     guide: None,
+                    in_space: false,
                     about_automation: false,
                     introducing: None,
                     apis: Vec::new(),

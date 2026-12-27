@@ -68,6 +68,8 @@ pub struct Preferences {
     pub hide_personal: bool,
     /// What is hidden besides what is recognized by itself, whatever its capitals.
     pub hidden_words: Vec<String>,
+    /// Online models may read what their phone says of their health (ADR-0217).
+    pub health_online: bool,
     /// The rows of the avatar's menu that also have a button in the bar at the top, between the search
     /// and the notifications: what [`header_item`] knows. The app shows them in the menu's order.
     pub header: Vec<String>,
@@ -161,6 +163,7 @@ impl Default for Preferences {
             second_opinion: SECOND_OPINION[0].into(),
             hide_personal: false,
             hidden_words: Vec::new(),
+            health_online: false,
             header: Vec::new(),
         }
     }
@@ -244,6 +247,8 @@ pub struct PreferencesUpdate {
     pub hide_personal: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hidden_words: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub health_online: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub header: Option<Vec<String>>,
 }

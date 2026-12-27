@@ -224,6 +224,8 @@
       "group_off": "Bu grup artık bağlı değil: Burada cevap vermeyi durduruyorum.",
       "group_unknown": "Bu grup asistanınıza bağlı değil. Bağlamak için {here} gönderin",
       "group_taken": "Bu grup başka birinin asistanına bağlı.",
+      "group_space": "Bu grup, paylaşılan “{space}” alanına bağlıdır: Üyeleri burada benden bahsettiğinde veya bana bir komut gönderdiğinde, yalnızca o alanın dosyaları ve görevleriyle ilgili olarak yanıt veririm. Bu gruptaki herkes yanıtlarımı okuyabilir.",
+      "group_own": "Bu, kendi işlerinizle ilgilidir: Özel sohbetimizde bana sorun.",
       "help": "Buraya ne gönderebilirim",
       "unlink": "Bu sohbetin bağlantısını kes",
       "can": "Buraya gönderebilecekleriniz:",
@@ -322,6 +324,19 @@
     "turns": "Tüm adımları tükendi. Hedefe daha fazla adım eklemek için açın.",
     "failed": "Bir şeyler ters gitti, bu yüzden orada durdum. Ne olduğunu görmek veya devam etmemi sağlamak için hedefi açın.",
     "see": "Sonucu görmek için konuşmasını açın."
+  },
+  "call": {
+    "guest": "{name} için AI notları",
+    "hello": "Merhaba. {name} için not alan bir AI'yım. Dinlerim ve asla konuşmam, hiçbir ses kaydedilmez. Burada biri istemiyorsa, {name}'e söyleyin veya beni aramadan çıkarın.",
+    "voice": "Ses",
+    "written": "Bir makine tarafından duyulanlardan yazıya dökülmüştür: kelimeler yanlış olabilir ve kimse isimlendirilmemiştir. Sayı, aramaya katılımın üzerinden geçen süredir.",
+    "notes": "“{title}” araması sona erdi ve söylenenler ekteki dosyada. Bana notları hazırlayın: ana noktalar, kararlaştırılanlar, yapılması gerekenler ve kim tarafından ne zaman söylendiği, açık kalan sorular. Tahmin etmektense net olmayanı söyleyin ve bana kalan görevleri listeme eklemeyi teklif edin.",
+    "over": "Arama sona erdi, notlar hazırlanıyor: {title}",
+    "silent": "Aramada hiçbir şey duyulmadı: {title}",
+    "not_joined": "Aramaya katılınamadı: {title}",
+    "see": "Nedenini görmek için aramaları açın.",
+    "no_room": "Aramanın sözleri için yer yok: {title}",
+    "no_room_body": "Dosyalarınız dolu. Biraz yer açın, ardından aramalardaki sözleri saklayın."
   },
   "files": {
     "made_folder": "Bragnan’ın oluşturdukları",

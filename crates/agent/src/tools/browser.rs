@@ -277,6 +277,7 @@ impl Shared {
             browser: true,
             engine: light.map(str::to_owned),
             own: None,
+            call: false,
         };
         let opened = tokio::select! {
             r = self.access.client.open_session(&req) => r,

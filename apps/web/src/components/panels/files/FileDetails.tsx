@@ -6,6 +6,7 @@ import {
   IconDownload,
   IconLink,
   IconLinkOff,
+  IconMessageCirclePlus,
   IconNotes,
   IconPencil,
   IconRestore,
@@ -14,7 +15,8 @@ import {
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useNow, useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { Notes } from "@/components/answer/notes";
 import { confirmAction } from "@/components/Confirm";
 import { Notice } from "@/components/Notice";
 import {
@@ -42,10 +44,14 @@ import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { GoneFile } from "../../answer/GoneFile";
 import { CopyLine } from "../../CopyLine";
 import { FormActions, FormModal } from "../../FormModal";
+import { Markdown } from "../../Markdown";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
+import { Comments } from "./Comments";
 import { canEditText, FileEditor, useWhyNotEditable } from "./FileEditor";
 import { folderPaths, formatBytes, officeKind, previewKind } from "./format";
+import { LinkedNotes, useNoteNames } from "./LinkedNotes";
 import { OfficePreview } from "./OfficePreview";
+import { selectedIn, showQuote } from "./quotes";
 import { SceneView } from "../../scene/SceneView";
 import { FileBadges, FileIcon } from "./Rows";
 import { Select } from "../../Select";
@@ -82,11 +88,56 @@ export function FileDetails({
   return (
     <div className="flex flex-col gap-4">
       <Back onClose={onClose} />
-      <Preview file={f} />
-      <Details key={f.updated_at} file={f} onOpenFolder={onOpenFolder} onEdit={() => onEdit(true)} />
+      <Content key={f.id} file={f} onOpenFolder={onOpenFolder} onEdit={() => onEdit(true)} />
       <Versions file={f} />
       {f.can_edit && f.scan_status !== "infected" && !f.deleted_at && <Links file={f} />}
     </div>
+  );
+}
+
+/** What the file holds, and what goes with it: its details, the notes around it, its comments. */
+function Content({
+  file: f,
+  onOpenFolder,
+  onEdit,
+}: {
+  file: FileEntry;
+  onOpenFolder: (folder: string | null) => void;
+  onEdit: () => void;
+}) {
+  const offered = useOffered("linked_notes") && f.scan_status !== "infected";
+  const names = useNoteNames(f);
+  const shown = useRef<HTMLElement>(null);
+  const writing = useRef<HTMLTextAreaElement>(null);
+  const [quote, setQuote] = useState<string | null>(null);
+  return (
+    <>
+      <Notes.Provider value={names}>
+        <Preview
+          file={f}
+          shown={shown}
+          onQuote={
+            offered && f.can_edit && !f.deleted_at
+              ? (words) => {
+                  setQuote(words);
+                  writing.current?.focus();
+                }
+              : undefined
+          }
+        />
+      </Notes.Provider>
+      <Details key={f.updated_at} file={f} onOpenFolder={onOpenFolder} onEdit={onEdit} />
+      {names && <LinkedNotes file={f} names={names} />}
+      {offered && (
+        <Comments
+          file={f}
+          quote={quote}
+          onQuote={setQuote}
+          onShow={(words) => showQuote(shown.current, words)}
+          area={writing}
+        />
+      )}
+    </>
   );
 }
 
@@ -107,8 +158,46 @@ function Back({ onClose }: { onClose: () => void }) {
   );
 }
 
-function Preview({ file: f }: { file: FileEntry }) {
+/** The words selected in what is shown, and where to put the button that comments them. */
+function useSelected(shown: RefObject<HTMLElement | null>, on: boolean) {
+  const [selected, setSelected] = useState<{ words: string; top: number; left: number } | null>(null);
+  useEffect(() => {
+    if (!on) return;
+    const look = () => {
+      const now = selectedIn(shown.current);
+      const around = shown.current?.getBoundingClientRect();
+      if (!now || !around) return setSelected(null);
+      const { words, box } = now;
+      // Under the words, never out of what is shown.
+      const top = Math.min(Math.max(box.bottom - around.top + 6, 8), around.height - 36);
+      const left = Math.min(Math.max(box.left + box.width / 2 - around.left, 70), around.width - 70);
+      setSelected({ words, top, left });
+    };
+    document.addEventListener("selectionchange", look);
+    // What is shown scrolls by itself: the button stays with the words.
+    const box = shown.current;
+    box?.addEventListener("scroll", look, true);
+    return () => {
+      document.removeEventListener("selectionchange", look);
+      box?.removeEventListener("scroll", look, true);
+    };
+  }, [shown, on]);
+  return on ? selected : null;
+}
+
+function Preview({
+  file: f,
+  shown,
+  onQuote,
+}: {
+  file: FileEntry;
+  shown: RefObject<HTMLElement | null>;
+  /** Comments some words of it; undefined for whoever only reads. */
+  onQuote?: (words: string) => void;
+}) {
   const t = useTranslations("files");
+  const note = useContext(Notes) !== null;
+  const selected = useSelected(shown, !!onQuote);
   const kind = f.scan_status === "infected" ? null : previewKind(f.mime, f.name);
   const src = fileContentUrl(f.id, { version: f.current_version });
   const [text, setText] = useState<string | null>(null);
@@ -117,14 +206,15 @@ function Preview({ file: f }: { file: FileEntry }) {
     const ctl = new AbortController();
     fetch(src, { credentials: "include", signal: ctl.signal })
       .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
-      .then((body) => setText(body.slice(0, 20_000)))
+      .then((body) => setText(body.slice(0, note ? 200_000 : 20_000)))
       .catch(() => setText(null));
     return () => ctl.abort();
-  }, [kind, src]);
+  }, [kind, src, note]);
 
   return (
     <section
-      className="flex min-h-[120px] items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface"
+      ref={shown}
+      className="relative flex min-h-[120px] items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface"
       aria-label={t("preview")}
     >
       {f.scan_status === "infected" ? (
@@ -144,6 +234,10 @@ function Preview({ file: f }: { file: FileEntry }) {
         <iframe src={src} title={f.name} className="h-[480px] w-full border-0" />
       ) : kind === "office" ? (
         <OfficePreview src={src} name={f.name} kind={officeKind(f.mime)!} />
+      ) : kind === "text" && note ? (
+        <div className="max-h-[560px] w-full self-start overflow-auto p-4 text-sm">
+          {text === null ? "…" : text.trim() ? <Markdown source={text} /> : t("linked.nothingYet")}
+        </div>
       ) : kind === "text" ? (
         <pre
           className="m-0 max-h-[420px] w-full self-start overflow-auto p-4 text-xs whitespace-pre-wrap"
@@ -156,6 +250,19 @@ function Preview({ file: f }: { file: FileEntry }) {
           <FileIcon mime={f.mime} size={36} />
           <span className="text-xs">{t("noPreview")}</span>
         </div>
+      )}
+      {selected && onQuote && (
+        <Button
+          size="compact-xs"
+          className="!absolute -translate-x-1/2 shadow-md"
+          style={{ top: selected.top, left: selected.left }}
+          leftSection={<IconMessageCirclePlus size={13} aria-hidden="true" />}
+          // Pressing it must not lose what is selected.
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => onQuote(selected.words)}
+        >
+          {t("comments.these")}
+        </Button>
       )}
     </section>
   );

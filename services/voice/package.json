@@ -4,7 +4,7 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "description": "The voice service (ADR-0031): speech to text with whisper.cpp and text to speech with Piper, on the instance's own machine.",
+  "description": "The voice service (ADR-0031): speech to text with whisper.cpp, text to speech with Piper and voices told apart with sherpa-onnx, on the instance's own machine.",
   "scripts": {
     "start": "node src/server.mjs",
     "typecheck": "tsc --noEmit",

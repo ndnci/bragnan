@@ -104,13 +104,17 @@ itself: see [Bragnan in your code editor](coding-agents.md#bragnan-in-your-code-
 | `bragnan memory folders` | folders of your drives kept in the memory; `folders add <drive> <folder>`, `check`, `remove` (`--forget`: its documents too) |
 | `bragnan memory tidy` | what it proposes to put together or to forget; `tidy now`, `yes <id>` (`--text`: your own words), `no <id>`, `undo <id>` |
 | `bragnan contacts <name>` | somebody's address or number in your [address books](contacts.md); `contacts books`, `import <file.vcf>`, `sync <book>`, `remove <book>` |
+| `bragnan bank` | your [bank accounts](bank.md) and their balances; `bank lines <words>` (`--from`, `--to`, `--account`, `--out`, `--in`), `import <file>`, `sync <bank>`, `remove <bank>` |
+| `bragnan health-data` | your [health data](health-data.md) of the last 30 days (`--from`, `--to`); `remove` deletes it from Bragnan |
 | `bragnan topics` | your topics |
-| `bragnan files` | your files; `files get`, `put`, `edit`, `trash` |
 | `bragnan chats` | your chat apps, and the groups and topics where your assistant answers; `chats answer <group> all` or `mention`, `chats subject <topic> <subject>`, `chats leave <group>` |
 | `bragnan automations` | your [automations](../operations/automations.md); `automations show "Weekly review"`, `pause`, `resume`, `run`; `approve` shows what waits for you, a change Bragnan proposes or a program, and approves it (`--always` for the next versions too, `automations always "Weekly review" off` to be asked again), `decline`; `automations ask "Weekly review" on Tuesdays rather` asks Bragnan to change it, and without words to repair it |
 | `bragnan tables` | your tables; `tables show applications --view "To follow up"`, `tables add applications company=Acme state=Waiting`, `tables set`, `tables import prospects.csv`, `tables export` |
+| `bragnan chats` | your chat apps, and the groups and topics where your assistant answers; `chats answer <group> all` or `mention`, `chats space <group> <space>`, `chats subject <topic> <subject>`, `chats leave <group>` |
+| `bragnan files` | your files; `files get`, `put`, `edit`, `trash`; `files linked <file>` for the [notes](notes.md) around one, `files comments <file>`, `files comment <file> <words>` (`--about "words of the file"`, `--answers <id>`), `files settle <id>` (`--open`) |
 | `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen`; `tasks leave <task>` leaves one to Bragnan (`--on-its-day`: on the day it is due), `tasks stop <task>` stops it |
 | `bragnan apps` | your apps; `apps web` lists those on the web, `apps web <app>` puts one there (`--live on`, `--password`, `--stop`) |
+| `bragnan calls` | the [video calls](calls.md) Bragnan joins for you, and where it is; `calls leave` makes it leave the one it is in |
 | `bragnan goals` | the [goals](goals.md) Bragnan keeps at; `goals add <goal> --when <how it is known> --turns 8`, `show`, `pause`, `resume`, `turns <goal> <number>`, `stop`, `remove` |
 | `bragnan packs` | the [packs](packs.md) there are; `packs show <pack>`, `add <pack>` (`--only`, `--without`, `--start`), `remove`, and `parts` then `make` for one of yours; a file does as well as a name |
 | `bragnan checks` | [your own checks](checks.md); `checks try <file.js> --action <action>`, `add <name> <file.js>`, `show`, `change`, `on`, `off`, `remove` |

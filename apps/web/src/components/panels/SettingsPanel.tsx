@@ -55,6 +55,8 @@ import { InstallCountAsk } from "./InstallCount";
 import { InstanceSettings } from "./InstanceSettings";
 import { MailSettings } from "./MailSettings";
 import { CalendarSettings } from "./CalendarSettings";
+import { BankSettings } from "./BankSettings";
+import { HealthDataSettings } from "./HealthDataSettings";
 import { ContactSettings } from "./ContactSettings";
 import { AddressesAdmin } from "./AddressesAdmin";
 import { DomainsSettings } from "./DomainsSettings";
@@ -140,6 +142,8 @@ export const sections: Record<string, React.ComponentType> = {
   email: MailSettings,
   calendars: CalendarSettings,
   contacts: ContactSettings,
+  bank: BankSettings,
+  healthData: HealthDataSettings,
   addresses: MyAddresses,
   instance: InstanceSettings,
   providers: SharedModelsSettings,

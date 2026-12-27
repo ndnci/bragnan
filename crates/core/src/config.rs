@@ -493,6 +493,9 @@ pub struct Config {
     /// The Google People API, for contacts (`BRAGNAN_CONTACTS_GOOGLE_API_URL`, default
     /// `https://people.googleapis.com`), under the same rule.
     pub contacts_google_api: String,
+    /// Enable Banking, for bank accounts (`BRAGNAN_BANK_ENABLE_API_URL`, default `https://api.enablebanking.com`),
+    /// under the same rule.
+    pub bank_enable_api: String,
     /// The instance's Telegram bot; off when `BRAGNAN_TELEGRAM_BOT_TOKEN` is unset.
     pub telegram: Option<TelegramConfig>,
     /// WhatsApp through the Cloud API; off when `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID` is unset.
@@ -1846,6 +1849,12 @@ impl Config {
             "https://people.googleapis.com",
             mode,
         )?;
+        let bank_enable_api = api_url_from(
+            &get,
+            "BRAGNAN_BANK_ENABLE_API_URL",
+            "https://api.enablebanking.com",
+            mode,
+        )?;
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
         let discord = discord_from(&get, mode)?;
@@ -2105,6 +2114,7 @@ impl Config {
             calendar_google_api,
             calendar_graph_api,
             contacts_google_api,
+            bank_enable_api,
             oauth_google,
             oauth_microsoft,
             oauth_dropbox,
@@ -4867,6 +4877,7 @@ mod tests {
         assert_eq!(c.calendar_google_api, "https://www.googleapis.com");
         assert_eq!(c.calendar_graph_api, "https://graph.microsoft.com");
         assert_eq!(c.contacts_google_api, "https://people.googleapis.com");
+        assert_eq!(c.bank_enable_api, "https://api.enablebanking.com");
         assert!(c.calendar_private.is_empty());
         let with = |k: &'static str, v: &'static str| {
             let mut pairs = base.to_vec();

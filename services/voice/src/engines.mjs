@@ -9,10 +9,17 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { whoSaid } from "./turns.mjs";
 
+/** @typedef {import("./turns.mjs").Turn} Turn */
+/** @typedef {import("./turns.mjs").Said} Said */
 /** @typedef {import("./store.mjs").Store} Store */
 
 export class BusyError extends Error {}
+
+/** The characters of a piece of text whose voice is looked for: a few words. */
+const PIECE = 40;
 
 /** A small counting lock with a bounded queue. */
 export class Limiter {
@@ -94,7 +101,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export class Engines {
   /**
    * @param {Store} store
-   * @param {{ ffmpeg?: string, whisper?: string, piper?: string, idleMs?: number, threads?: number,
+   * @param {{ ffmpeg?: string, whisper?: string, piper?: string, sherpa?: string, idleMs?: number, threads?: number,
    *   running?: number, waiting?: number }} [opts]
    */
   constructor(store, opts = {}) {
@@ -102,6 +109,7 @@ export class Engines {
     this.ffmpeg = opts.ffmpeg ?? "ffmpeg";
     this.whisper = opts.whisper ?? "whisper-server";
     this.piper = opts.piper ?? "piper";
+    this.sherpa = opts.sherpa ?? "sherpa-onnx-node";
     this.idleMs = opts.idleMs ?? 300_000;
     this.threads = opts.threads ?? Math.max(1, Math.min(8, os.availableParallelism()));
     this.limiter = new Limiter(opts.running ?? 1, opts.waiting ?? 8);
@@ -217,32 +225,96 @@ export class Engines {
 
   /**
    * @param {string} model
+   * @param {Buffer} wav
+   * @param {string | null} language
+   * @param {boolean} timed with the moment of each piece
+   * @returns {Promise<{ text?: string, segments?: { start?: number, end?: number, text?: string }[] }>}
+   */
+  async #written(model, wav, language, timed) {
+    const port = await this.#ensureWhisper(model);
+    this.#touch();
+    const form = new FormData();
+    form.set("file", new Blob([new Uint8Array(wav)], { type: "audio/wav" }), "audio.wav");
+    form.set("response_format", timed ? "verbose_json" : "json");
+    form.set("temperature", "0");
+    form.set("language", language ?? "auto");
+    if (timed) {
+      // Pieces of a few words, never cut in the middle of one.
+      form.set("no_timestamps", "false");
+      form.set("split_on_word", "true");
+      form.set("max_len", String(PIECE));
+    }
+    const res = await fetch(`http://127.0.0.1:${port}/inference`, {
+      method: "POST",
+      body: form,
+      signal: AbortSignal.timeout(180_000),
+    });
+    this.#touch();
+    if (!res.ok) throw new Error(`speech model answered ${res.status}`);
+    return /** @type {any} */ (await res.json());
+  }
+
+  /**
+   * Who speaks when, and a print of each voice.
+   * @param {string} id
+   * @param {Buffer} wav
+   * @returns {Promise<{ turns: Turn[], voices: number[][] }>}
+   */
+  async #who(id, wav) {
+    const said = await run(
+      process.execPath,
+      [
+        fileURLToPath(new URL("./who.mjs", import.meta.url)),
+        this.sherpa,
+        this.store.path(id, "segments.onnx"),
+        this.store.path(id, "voices.onnx"),
+        String(this.threads),
+      ],
+      wav,
+      180_000,
+    );
+    return JSON.parse(said.toString("utf8"));
+  }
+
+  /**
+   * @param {string} model
    * @param {Buffer} audio any format ffmpeg reads
    * @param {string | null} language
    * @returns {Promise<string>}
    */
   transcribe(model, audio, language) {
     return this.limiter.run(async () => {
-      const wav = await this.#pcm(audio);
-      const port = await this.#ensureWhisper(model);
-      this.#touch();
-      const form = new FormData();
-      form.set("file", new Blob([new Uint8Array(wav)], { type: "audio/wav" }), "audio.wav");
-      form.set("response_format", "json");
-      form.set("temperature", "0");
-      form.set("language", language ?? "auto");
-      const res = await fetch(`http://127.0.0.1:${port}/inference`, {
-        method: "POST",
-        body: form,
-        signal: AbortSignal.timeout(180_000),
-      });
-      this.#touch();
-      if (!res.ok) throw new Error(`speech model answered ${res.status}`);
-      const body = /** @type {{ text?: string }} */ (await res.json());
+      const body = await this.#written(model, await this.#pcm(audio), language, false);
       return String(body.text ?? "")
         .replace(/\s+/g, " ")
         .trim();
     });
+  }
+
+  /**
+   * What is said in a recording, and by which voice (ADR-0226).
+   * @param {string} model
+   * @param {string} voices the model that tells voices apart
+   * @param {Buffer} audio any format ffmpeg reads
+   * @param {string | null} language
+   * @returns {Promise<{ said: Said[], voices: number[][] }>}
+   */
+  whoSaid(model, voices, audio, language) {
+    return this.limiter.run(async () => {
+      const wav = await this.#pcm(audio);
+      const who = await this.#who(voices, wav);
+      const body = await this.#written(model, wav, language, true);
+      return { said: whoSaid(body.segments ?? [], who.turns), voices: who.voices };
+    });
+  }
+
+  /**
+   * Who speaks when, for words that are written down elsewhere.
+   * @param {string} voices
+   * @param {Buffer} audio any format ffmpeg reads
+   */
+  voices(voices, audio) {
+    return this.limiter.run(async () => this.#who(voices, await this.#pcm(audio)));
   }
 
   /**

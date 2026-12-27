@@ -79,6 +79,49 @@ From a computer, the question is shown too, and says to open the app. A phone ha
 To let the app see less, change its permissions in the phone's settings. An administrator turns it off for everyone in
 **Administration → Features → Asking people's phones**, or with `BRAGNAN_FEATURE_YOUR_PHONE=off`.
 
+## Health data
+
+The app can send the person's own instance one line for each day of their health app ([Health data](../guide/health-data.md)). It reads Health on an iPhone and
+Health Connect on Android, only while it is open, and only after the person turned it on and chose what may be read. Expo Go has neither: a built app is needed.
+
+- **Android**: version 8 at least (`minSdkVersion` 26, set in `apps/mobile/app.config.ts`). The six permissions `android.permission.health.READ_*` are in the
+  manifest. Google Play asks for its health apps declaration before it takes a build that has them, also for a closed test.
+- **iPhone**: the build has the HealthKit capability, which the identifier of the app needs in your Apple developer account. Apple reviews what
+  the data is for.
+
+To build an app without any of it, take the two plugins, the six permissions and `minSdkVersion` out of `app.config.ts`, and the packages out of `package.json`:
+the screen then says that this app cannot read health data.
+
+## On the home screen and on a watch
+
+Keep a finger on an empty place of the home screen of your phone, choose **Widgets**, and look for Bragnan. There are two:
+
+- **Ask Bragnan**: touch it to write, the camera to begin with a picture, the microphone to talk. It holds nothing of yours.
+- **Today**: how many actions wait for your yes, and your tasks for today, the late ones with them.
+
+They ask your instance nothing by themselves: **Today** shows what the app saw the last time it was open, and says when that was. It
+shows numbers only, unless you turn on **Show the titles of my tasks** in **Settings → Widgets and watch**: anyone who sees your home
+screen can then read them. The lock screen of an iPhone, which takes both, never shows a title.
+
+A web page cannot start the microphone or the camera by imitating the link of a widget: such a link only opens the app.
+
+**On an Apple Watch** (experimental), ask by voice, by the keyboard or by drawing letters, then read the answer or have it read aloud. What you
+ask next goes on with the same subject. An action that needs your yes is answered on your phone.
+
+1. Add Bragnan to your watch from the **Watch** app of your iPhone.
+2. In the Bragnan app of your phone, open **Settings → Widgets and watch → Connect my watch**.
+3. Open Bragnan on your watch and wait a few seconds.
+
+The phone gives the watch a code that works once, and the watch gets a session of its own: it then talks to your instance by itself, over the
+phone, Wi-Fi or a mobile network, and needs an address that it can reach from there. It is in your list of devices, where you can sign it out.
+Forgetting the instance on the phone signs the watch out too, the next time it hears from the phone.
+
+An administrator turns all of it off in **Administration → Features → Phone widgets and watch**, or with `BRAGNAN_FEATURE_PHONE_WIDGETS=off`.
+Widgets are emptied the next time the app opens. Expo Go has neither: a built app is needed.
+
+To build it for an iPhone, set your team in `BRAGNAN_APPLE_TEAM_ID`. The app has two more identifiers of its own, for its widgets (`.widgets`) and its watch
+(`.watchkitapp`), and the [app group](https://developer.apple.com/documentation/xcode/configuring-app-groups) that it shares with its widgets.
+
 ## Sharing with Bragnan from another app
 
 In any app of your phone, choose **Share**, then **Bragnan**: a link, a text, pictures or files, up to ten at once on an iPhone. They wait in the

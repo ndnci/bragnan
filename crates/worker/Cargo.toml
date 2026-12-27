@@ -27,6 +27,7 @@ bragnan-queue.workspace = true
 bragnan-vault.workspace = true
 bragnan-settings.workspace = true
 bragnan-mail.workspace = true
+bragnan-bank.workspace = true
 bragnan-calendar.workspace = true
 bragnan-github.workspace = true
 bragnan-addresses.workspace = true

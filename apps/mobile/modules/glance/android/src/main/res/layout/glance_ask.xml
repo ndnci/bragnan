@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@android:id/background"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/glance_card"
+  android:gravity="center_vertical"
+  android:orientation="horizontal"
+  android:paddingStart="16dp"
+  android:paddingEnd="6dp">
+
+  <TextView
+    android:id="@+id/glance_write"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:ellipsize="end"
+    android:gravity="center_vertical"
+    android:maxLines="1"
+    android:text="@string/glance_ask"
+    android:textAlignment="viewStart"
+    android:textColor="@color/glance_muted"
+    android:textSize="16sp" />
+
+  <ImageView
+    android:id="@+id/glance_picture"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:contentDescription="@string/glance_picture"
+    android:scaleType="center"
+    android:src="@drawable/glance_camera" />
+
+  <!-- 48 to touch, 40 to see. -->
+  <FrameLayout
+    android:id="@+id/glance_talk"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:contentDescription="@string/glance_talk"
+    android:padding="4dp">
+
+    <ImageView
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:background="@drawable/glance_round"
+      android:importantForAccessibility="no"
+      android:scaleType="center"
+      android:src="@drawable/glance_mic" />
+  </FrameLayout>
+</LinearLayout>

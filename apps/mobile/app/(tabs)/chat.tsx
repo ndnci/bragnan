@@ -45,7 +45,8 @@ import { OrbSpin } from "@bragnan/presence/orbSpin";
 import { Projection } from "@bragnan/presence/projection";
 import type { PresenceState } from "@bragnan/presence/states";
 import { signalUniverse } from "@bragnan/presence/universe";
-import { forget, textFile } from "@/attach";
+import { forget, takePicture, textFile } from "@/attach";
+import { useStart } from "@/glance/useStart";
 import { useIncoming } from "@/incoming";
 import { useDeleted } from "@/deleted";
 import { useCards, useInboxCount, useInFront, type Opened, useSeen } from "@/board";
@@ -674,6 +675,17 @@ export default function Chat() {
       if (whole && inFrontNow.current && voice.able && goOn) talk(true);
       else handsFree.current = false;
     };
+  });
+  // From a widget of this phone.
+  useStart(!settings.isPending, (start) => {
+    if (start === "talk" && voice.able) return talk(true);
+    if (start !== "picture") return input.current?.focus();
+    takePicture()
+      .then((files) => {
+        if (!files) return setError(t("cameraDenied"));
+        setMessage((m) => ({ ...m, draft: addFiles(m.draft, files, null) }));
+      })
+      .catch((e: unknown) => setError(said(e)));
   });
   const wake = useWake();
   const talking = voice.phase !== "idle" || voice.toRead !== null;

@@ -224,6 +224,8 @@
       "group_off": "Diese Gruppe ist nicht mehr verbunden: Ich antworte hier nicht mehr.",
       "group_unknown": "Diese Gruppe ist nicht mit deinem Assistenten verbunden. Um sie zu verbinden, sende {here}",
       "group_taken": "Diese Gruppe ist mit dem Assistenten einer anderen Person verbunden.",
+      "group_space": "Diese Gruppe ist mit dem gemeinsamen Bereich „{space}“ verbunden: Ich antworte hier ihren Mitgliedern, wenn sie mich erwähnen oder mir einen Befehl senden, mit den Dateien und Aufgaben dieses Bereichs und sonst nichts. Jeder in dieser Gruppe kann meine Antworten lesen.",
+      "group_own": "Dies betrifft deine eigenen Dinge: Frage mich in unserem privaten Chat.",
       "help": "Was ich hier senden kann",
       "unlink": "Diesen Chat trennen",
       "can": "Was du hier senden kannst:",
@@ -322,6 +324,19 @@
     "turns": "Alle Runden sind aufgebraucht. Öffne das Ziel, um ihm mehr zu geben.",
     "failed": "Etwas ist schiefgelaufen, also habe ich dort angehalten. Öffne das Ziel, um zu sehen, was passiert ist, oder um mich fortfahren zu lassen.",
     "see": "Öffne die Unterhaltung, um das Ergebnis zu sehen."
+  },
+  "call": {
+    "guest": "KI-Notizen für {name}",
+    "hello": "Hallo. Ich bin eine KI, die Notizen für {name} macht. Ich höre zu und spreche nie, und es werden keine Töne gespeichert. Wenn jemand hier das nicht möchte, sag es {name} oder entferne mich aus dem Anruf.",
+    "voice": "Stimme",
+    "written": "Von einer Maschine aus dem Gehörten niedergeschrieben: Wörter können falsch sein, und niemand wird namentlich genannt. Die Zahl ist die Zeit seit dem Beitritt zum Anruf.",
+    "notes": "Der Anruf „{title}“ ist beendet, und das Gesagte befindet sich in der angehängten Datei. Erstelle mir die Notizen: die wichtigsten Punkte, was entschieden wurde, was noch zu tun ist und von wem und wann es gesagt wurde, sowie die offenen Fragen. Sag, was unklar ist, anstatt zu raten, und biete an, meinen Aufgaben hinzuzufügen, was mir noch übrig bleibt.",
+    "over": "Der Anruf ist beendet, die Notizen werden erstellt: {title}",
+    "silent": "Im Anruf wurde nichts gehört: {title}",
+    "not_joined": "Dem Anruf wurde nicht beigetreten: {title}",
+    "see": "Öffne die Anrufe, um zu sehen, warum.",
+    "no_room": "Kein Platz für die Worte des Anrufs: {title}",
+    "no_room_body": "Deine Dateien sind voll. Schaff etwas Platz, dann bewahre die Worte aus den Anrufen auf."
   },
   "files": {
     "made_folder": "Von Bragnan erstellt",

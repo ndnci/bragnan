@@ -7,7 +7,8 @@
 //! ([`At::topic`]).
 //!
 //! A group is connected by a person whose own chat is linked, from the group itself. It belongs to them
-//! ([`Group::user_id`]), whoever writes there: today the assistant answers only them.
+//! ([`Group::user_id`]), whoever writes there, and the assistant answers only them, unless they tied it to a shared
+//! space ([`Group::space_id`], ADR-0221): it then answers the members of that space, about that space.
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
@@ -17,6 +18,9 @@ use uuid::Uuid;
 
 use crate::Channel;
 use crate::links::{self, Link};
+
+/// The switch of the instance: groups may be tied to a shared space.
+pub const SPACES: &str = "group_spaces";
 
 /// Where a message was written, and by whom.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -111,10 +115,23 @@ pub struct Group {
     /// Everything that person writes there is for the assistant; otherwise only what mentions it.
     pub every_message: bool,
     pub created_at: OffsetDateTime,
+    /// The shared space it is tied to: its members are answered there when they call the assistant, about that space
+    /// and nothing else.
+    pub space_id: Option<Uuid>,
 }
 
-type GroupRow = (Uuid, Uuid, Uuid, String, String, String, bool, OffsetDateTime);
-const GROUP: &str = "id, user_id, link_id, channel, external_id, title, every_message, created_at";
+type GroupRow = (
+    Uuid,
+    Uuid,
+    Uuid,
+    String,
+    String,
+    String,
+    bool,
+    OffsetDateTime,
+    Option<Uuid>,
+);
+const GROUP: &str = "id, user_id, link_id, channel, external_id, title, every_message, created_at, space_id";
 
 fn group(r: GroupRow) -> Option<Group> {
     Some(Group {
@@ -126,6 +143,7 @@ fn group(r: GroupRow) -> Option<Group> {
         title: r.5,
         every_message: r.6,
         created_at: r.7,
+        space_id: r.8,
     })
 }
 
@@ -137,6 +155,8 @@ pub struct Place {
     pub topic: Option<String>,
     /// The subject of the memory it is about, when the person chose one.
     pub context_id: Option<Uuid>,
+    /// The space its group is tied to ([`Group::space_id`]).
+    pub space_id: Option<Uuid>,
 }
 
 fn short(title: &str) -> String {
@@ -194,7 +214,7 @@ pub async fn find(db: &Db, channel: Channel, external_id: &str) -> Result<Option
 }
 
 /// Connects a group to a linked person (system path), or changes what they are answered there. A group belongs to
-/// one person: `Conflict` when it is someone else's.
+/// one person: `Conflict` when it is someone else's. In a group tied to a space, the assistant is always called.
 pub async fn connect(
     db: &Db,
     link: &Link,
@@ -207,7 +227,7 @@ pub async fn connect(
         "INSERT INTO chat_groups (id, tenant_id, user_id, link_id, channel, external_id, title, every_message)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
          ON CONFLICT (channel, external_id) DO UPDATE
-            SET every_message = EXCLUDED.every_message, link_id = EXCLUDED.link_id,
+            SET every_message = EXCLUDED.every_message AND chat_groups.space_id IS NULL, link_id = EXCLUDED.link_id,
                 title = CASE WHEN EXCLUDED.title = '' THEN chat_groups.title ELSE EXCLUDED.title END
             WHERE chat_groups.user_id = EXCLUDED.user_id
          RETURNING {GROUP}"
@@ -241,7 +261,9 @@ fn entry(scope: Scope, action: &'static str, g: &Group) -> AuditEntry<'static> {
         actor_id: Some(scope.user_id),
         target_type: Some("chat_group"),
         target_id: Some(g.id.to_string()),
-        metadata: serde_json::json!({ "channel": g.channel.as_str(), "every_message": g.every_message }),
+        metadata: serde_json::json!({
+            "channel": g.channel.as_str(), "every_message": g.every_message, "workspace_id": g.space_id,
+        }),
         ..AuditEntry::new(action, "success")
     }
 }
@@ -343,6 +365,7 @@ pub async fn at(
             in_group: group.is_some(),
             topic: topic.map(|t| t.id.clone()),
             context_id,
+            space_id: group.and_then(|g| g.space_id),
         }),
         ..link
     })
@@ -353,10 +376,10 @@ pub async fn by_id(db: &Db, link: Uuid, place: Option<Uuid>) -> Result<Option<Li
     let Some(found) = links::by_id(db, link).await? else {
         return Ok(None);
     };
-    type Row = (Uuid, Option<String>, Option<Uuid>, Option<String>);
+    type Row = (Uuid, Option<String>, Option<Uuid>, Option<String>, Option<Uuid>);
     let at: Option<Row> = match place {
         Some(place) => sqlx::query_as(
-            "SELECT p.id, p.topic, p.context_id, g.external_id
+            "SELECT p.id, p.topic, p.context_id, g.external_id, g.space_id
              FROM chat_places p LEFT JOIN chat_groups g ON g.id = p.group_id WHERE p.id = $1 AND p.link_id = $2",
         )
         .bind(place)
@@ -367,12 +390,13 @@ pub async fn by_id(db: &Db, link: Uuid, place: Option<Uuid>) -> Result<Option<Li
         None => None,
     };
     Ok(Some(match at {
-        Some((id, topic, context_id, group)) => Link {
+        Some((id, topic, context_id, group, space_id)) => Link {
             place: Some(Place {
                 id,
                 in_group: group.is_some(),
                 topic,
                 context_id,
+                space_id,
             }),
             external_id: group.unwrap_or(found.external_id),
             ..found
@@ -390,6 +414,18 @@ pub async fn groups(tx: &mut Tx) -> Result<Vec<Group>, Error> {
     .await
     .map_err(db_err)?;
     Ok(rows.into_iter().filter_map(group).collect())
+}
+
+/// One of the caller's groups.
+pub async fn group_of(tx: &mut Tx, id: Uuid) -> Result<Group, Error> {
+    let row: Option<GroupRow> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT {GROUP} FROM chat_groups WHERE id = $1"
+    )))
+    .bind(id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    row.and_then(group).ok_or_else(Error::not_found)
 }
 
 /// A place the caller wrote in, as the app lists it.
@@ -421,7 +457,7 @@ pub async fn places(tx: &mut Tx) -> Result<Vec<Listed>, Error> {
 /// What the caller is answered in one of their groups.
 pub async fn set_group(tx: &mut Tx, id: Uuid, every_message: bool) -> Result<Group, Error> {
     let row: Option<GroupRow> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "UPDATE chat_groups SET every_message = $2 WHERE id = $1 RETURNING {GROUP}"
+        "UPDATE chat_groups SET every_message = $2 AND space_id IS NULL WHERE id = $1 RETURNING {GROUP}"
     )))
     .bind(id)
     .bind(every_message)
@@ -429,6 +465,56 @@ pub async fn set_group(tx: &mut Tx, id: Uuid, every_message: bool) -> Result<Gro
     .await
     .map_err(db_err)?;
     row.and_then(group).ok_or_else(Error::not_found)
+}
+
+/// Ties one of the caller's groups to a shared space they manage, or unties it (`None`). Everybody in the group reads
+/// what is answered there: those who manage the space decide that its content may be.
+pub async fn set_space(tx: &mut Tx, scope: Scope, id: Uuid, space: Option<Uuid>) -> Result<Group, Error> {
+    if let Some(space) = space {
+        let manages: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM workspaces WHERE id = $1 AND kind <> 'personal'
+                              AND app_workspace_role(id) IN ('owner', 'admin'))",
+        )
+        .bind(space)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+        if !manages {
+            return Err(Error::field("space_id", "manager_only"));
+        }
+    }
+    let row: Option<GroupRow> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "UPDATE chat_groups SET space_id = $2, every_message = every_message AND $2::uuid IS NULL
+         WHERE id = $1 RETURNING {GROUP}"
+    )))
+    .bind(id)
+    .bind(space)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let changed = row.and_then(group).ok_or_else(Error::not_found)?;
+    let action = match space {
+        Some(_) => "chat.group_tied",
+        None => "chat.group_untied",
+    };
+    audit(tx, entry(scope, action, &changed)).await?;
+    Ok(changed)
+}
+
+/// Whether both the person who writes in a group and the one who connected it are in the space it is tied to
+/// (system path).
+pub async fn both_in(db: &Db, space: Uuid, writer: Uuid, owner: Uuid) -> Result<bool, Error> {
+    sqlx::query_scalar(
+        "SELECT NOT EXISTS (SELECT 1 FROM unnest(ARRAY[$2, $3]::uuid[]) p(id)
+                             WHERE NOT EXISTS (SELECT 1 FROM memberships m
+                                                WHERE m.workspace_id = $1 AND m.user_id = p.id))",
+    )
+    .bind(space)
+    .bind(writer)
+    .bind(owner)
+    .fetch_one(db.system())
+    .await
+    .map_err(db_err)
 }
 
 /// Disconnects one of the caller's groups: nothing is answered there any more. What was said stays in the app.

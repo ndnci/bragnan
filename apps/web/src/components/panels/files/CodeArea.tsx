@@ -2,8 +2,18 @@
 
 import "./editor.css";
 import type { CodeToken } from "@bragnan/client/highlight";
+import { colourOf } from "@bragnan/client/together";
 import { indent, indentUnit, newLine, outdent, type Change, type EditKind } from "@bragnan/client/edit";
-import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import {
+  memo,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type RefObject,
+} from "react";
 
 type Highlight = (text: string, lang: string) => CodeToken[] | null;
 
@@ -35,7 +45,7 @@ const Numbers = memo(function Numbers({ count }: { count: number }) {
 });
 
 /** Writes a change as if it were typed, so that the browser's own undo takes it back. */
-function type(area: HTMLTextAreaElement, change: Change, onChange: (text: string) => void) {
+export function typeIn(area: HTMLTextAreaElement, change: Change, onChange: (text: string) => void) {
   area.setSelectionRange(change.from, change.to);
   const typed =
     change.insert === ""
@@ -46,6 +56,91 @@ function type(area: HTMLTextAreaElement, change: Change, onChange: (text: string
     onChange(area.value);
   }
   area.setSelectionRange(...change.select);
+}
+
+/** Where a place of the text is on the screen: read from the same text in colours, laid out the same. */
+export function placeOnScreen(area: HTMLTextAreaElement, at: number): DOMRect | null {
+  const paint = area.previousElementSibling;
+  if (!paint) return null;
+  const walk = document.createTreeWalker(paint, NodeFilter.SHOW_TEXT);
+  let left = at;
+  while (walk.nextNode()) {
+    const text = walk.currentNode as Text;
+    if (left <= text.length) {
+      const range = document.createRange();
+      range.setStart(text, left);
+      range.collapse(true);
+      return range.getClientRects()[0] ?? range.getBoundingClientRect();
+    }
+    left -= text.length;
+  }
+  return null;
+}
+
+/** The cursor of somebody else in the same text. */
+export interface Mark {
+  id: string;
+  name: string;
+  at: number;
+}
+
+const NO_MARKS: Mark[] = [];
+/** The colours of `editor.css`. */
+const COLOURS = 6;
+
+/** Where the others are, over the text. Who they are is also written above it, for whoever does not see this. */
+function Marks({
+  marks,
+  area,
+  text,
+}: {
+  marks: Mark[];
+  area: RefObject<HTMLTextAreaElement | null>;
+  text: string;
+}) {
+  const [places, setPlaces] = useState<(Mark & { top: number; left: number; height: number })[]>([]);
+  useLayoutEffect(() => {
+    const field = area.current;
+    const sheet = field?.parentElement;
+    if (!field || !sheet) return;
+    const place = () => {
+      const from = sheet.getBoundingClientRect();
+      setPlaces(
+        marks.flatMap((m) => {
+          const there = placeOnScreen(field, m.at);
+          if (!there) return [];
+          return [{ ...m, top: there.top - from.top, left: there.left - from.left, height: there.height }];
+        }),
+      );
+    };
+    place();
+    const size = new ResizeObserver(place);
+    size.observe(sheet);
+    return () => size.disconnect();
+  }, [marks, area, text]);
+  return (
+    <div className="edit-marks" aria-hidden="true">
+      {places.map((m) => (
+        <span
+          key={m.id}
+          className="edit-mark"
+          data-colour={colourOf(m.id, COLOURS)}
+          style={{ top: m.top, left: m.left, height: m.height }}
+        >
+          {/* On the first line, there is no room above. */}
+          <span className="edit-mark-name" data-under={m.top < 20 || undefined}>
+            {m.name}
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** A list offered while writing, for whoever does not see it. */
+export interface Offered {
+  list: string;
+  active?: string;
 }
 
 /**
@@ -62,6 +157,8 @@ export function CodeArea({
   describedBy,
   area,
   onPlace,
+  offered,
+  marks = NO_MARKS,
   readOnly = false,
 }: {
   text: string;
@@ -73,6 +170,9 @@ export function CodeArea({
   area?: RefObject<HTMLTextAreaElement | null>;
   /** The cursor moved. */
   onPlace?: (at: number) => void;
+  offered?: Offered | null;
+  /** Where the others are in this text. */
+  marks?: Mark[];
   readOnly?: boolean;
 }) {
   const highlight = useHighlight(lang);
@@ -94,7 +194,7 @@ export function CodeArea({
       e.preventDefault();
       const unit = indentUnit(value);
       const change = e.shiftKey ? outdent(value, start, end, unit) : indent(value, start, end, unit);
-      if (change) type(field, change, onChange);
+      if (change) typeIn(field, change, onChange);
       return;
     }
     if (e.key === "Enter" && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) {
@@ -102,7 +202,7 @@ export function CodeArea({
       // Nothing to repeat: the field does it by itself.
       if (change.insert !== "\n") {
         e.preventDefault();
-        type(field, change, onChange);
+        typeIn(field, change, onChange);
       }
     }
     if (e.key !== "Shift") leaving.current = false;
@@ -132,6 +232,9 @@ export function CodeArea({
           className="edit-ink"
           aria-label={label}
           aria-describedby={describedBy}
+          aria-autocomplete={offered === undefined ? undefined : "list"}
+          aria-controls={offered?.list}
+          aria-activedescendant={offered?.active}
           value={text}
           readOnly={readOnly}
           dir={code ? "ltr" : "auto"}
@@ -145,6 +248,7 @@ export function CodeArea({
           onBlur={() => (leaving.current = false)}
           onSelect={(e) => onPlace?.(e.currentTarget.selectionStart)}
         />
+        {area && marks.length > 0 && <Marks marks={marks} area={area} text={text} />}
       </div>
     </div>
   );

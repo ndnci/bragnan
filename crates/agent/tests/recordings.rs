@@ -6,11 +6,17 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
+use axum::extract::Query;
+use axum::routing::{get, post};
+use axum::{Json, Router};
 use bragnan_agent::recordings::{self, Ears, Measured, Sound, Unheard, Writer};
 use bragnan_agent::runs::{self, Run};
+use bragnan_agent::voice_local::LocalVoice;
 use bragnan_core::config::Mode;
+use bragnan_core::redact::Secret;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
 use bragnan_providers::BoxFuture;
+use serde_json::{Value, json};
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 
@@ -68,6 +74,17 @@ async fn write(
     sound: &Arc<Meeting>,
     time: Duration,
 ) -> Result<(recordings::Transcript, Option<Unheard>), Unheard> {
+    write_with(db, scope, run, sound, None, time).await
+}
+
+async fn write_with(
+    db: &Db,
+    scope: Scope,
+    run: &Run,
+    sound: &Arc<Meeting>,
+    local: Option<LocalVoice>,
+    time: Duration,
+) -> Result<(recordings::Transcript, Option<Unheard>), Unheard> {
     let (envelope, cancel) = (env(), CancellationToken::new());
     let writer = Writer {
         db,
@@ -77,7 +94,7 @@ async fn write(
         step_id: None,
         cancel: &cancel,
     };
-    Ears::new(sound.clone(), None, Mode::Test)
+    Ears::new(sound.clone(), local, Mode::Test)
         .write(writer, SHA, Path::new("/nowhere"), Instant::now() + time)
         .await
 }
@@ -217,4 +234,140 @@ async fn the_words_leave_with_the_last_file_that_has_them() {
             .unwrap();
         assert_eq!(left().await, still);
     }
+}
+
+const ADA: [f32; 3] = [1.0, 0.1, 0.0];
+const BOB: [f32; 3] = [0.0, 1.0, 0.1];
+
+/// A voice service that hears Ada, then Bob, in every part; the first part is given Bob's print first.
+async fn who_speaks(models: &[(&str, &str)], broken: bool) -> LocalVoice {
+    let models: Vec<Value> = models
+        .iter()
+        .map(|(id, kind)| {
+            json!({ "id": id, "kind": kind, "name": id, "languages": [], "gender": null, "license": "MIT", "source": "",
+                "size": 1, "installed": true, "receiving": null, "assessment": { "rating": "suited", "reasons": [] } })
+        })
+        .collect();
+    let status = json!({
+        "hardware": { "arch": "x64", "cores": 4, "memory_mb": 8000, "disk_free_mb": 9000, "gpu": false },
+        "models": models, "loaded": null, "busy": 0 });
+    let asked = Arc::new(AtomicUsize::new(0));
+    let heard = move || {
+        let first = asked.fetch_add(1, Ordering::SeqCst) == 0;
+        let (ada, bob) = if first { (1, 0) } else { (0, 1) };
+        let mut voices = vec![ADA, BOB];
+        voices.swap(ada, 0);
+        (ada, bob, voices)
+    };
+    let again = heard.clone();
+    let app = Router::new()
+        .route("/v1/status", get(move || async move { Json(status) }))
+        .route(
+            "/v1/transcribe",
+            post(
+                move |Query(q): Query<std::collections::HashMap<String, String>>| async move {
+                    if !q.contains_key("voices") {
+                        return Ok(Json(json!({ "text": "Shall we begin? Yes." })));
+                    }
+                    if broken {
+                        return Err(axum::http::StatusCode::INTERNAL_SERVER_ERROR);
+                    }
+                    let (ada, bob, voices) = heard();
+                    Ok(Json(json!({ "voices": voices, "said": [
+                    { "from": 0.0, "to": 40.0, "text": "Shall we begin?", "voice": ada },
+                    { "from": 42.5, "to": 60.0, "text": "Yes.", "voice": bob },
+                ] })))
+                },
+            ),
+        )
+        .route(
+            "/v1/voices",
+            post(move || async move {
+                let (ada, bob, voices) = again();
+                Json(json!({ "voices": voices, "turns": [
+                    { "from": 0.0, "to": 40.0, "voice": ada },
+                    { "from": 42.0, "to": 60.0, "voice": bob },
+                ] }))
+            }),
+        );
+    let socket = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("http://{}/", socket.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(socket, app).await.unwrap() });
+    LocalVoice::at(&url, Secret::new("token".into())).unwrap()
+}
+
+async fn prints(db: &Db) -> Option<Value> {
+    sqlx::query_scalar("SELECT voices FROM transcripts")
+        .fetch_one(db.system())
+        .await
+        .unwrap()
+}
+
+#[tokio::test]
+async fn each_voice_keeps_its_number_and_its_print_is_forgotten() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
+    let run = started(&db, ada).await;
+    let minute = Duration::from_secs(60);
+    let who = who_speaks(&[("whisper-base", "stt"), ("voices-apart", "who")], false).await;
+
+    // Stopped after its first part: the voices are kept for the ones that follow.
+    let one = meeting(300.0, Some(1));
+    let (t, _) = write_with(&db, ada, &run, &one, Some(who.clone()), minute)
+        .await
+        .unwrap();
+    assert!(!t.whole());
+    assert_eq!(prints(&db).await.unwrap().as_array().unwrap().len(), 2);
+
+    let (t, _) = write_with(&db, ada, &run, &meeting(300.0, None), Some(who), minute)
+        .await
+        .unwrap();
+    assert!(t.whole() && t.several_voices());
+    let numbers: Vec<_> = t.lines.iter().map(|l| l.voice).collect();
+    assert_eq!(numbers, [Some(1), Some(2)].repeat(3), "{}", t.text());
+    assert!(
+        t.text()
+            .starts_with("[00:00] Voice 1: Shall we begin?\n\n[00:42] Voice 2: Yes.\n\n[01:30] Voice 1: "),
+        "{}",
+        t.text()
+    );
+    assert_eq!(prints(&db).await, None);
+}
+
+#[tokio::test]
+async fn words_written_elsewhere_are_cut_where_another_voice_begins() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
+    let run = started(&db, ada).await;
+    // This server tells voices apart, and writes nothing down: the offline model does.
+    let who = who_speaks(&[("voices-apart", "who")], false).await;
+    let sound = meeting(60.0, None);
+    let (t, stopped) = write_with(&db, ada, &run, &sound, Some(who), Duration::from_secs(60))
+        .await
+        .unwrap();
+    assert!(t.whole() && stopped.is_none());
+    let voices: Vec<_> = t.lines.iter().map(|l| (l.at.round() as i32, l.voice)).collect();
+    assert_eq!(voices, [(0, Some(1)), (42, Some(2))]);
+    // The part, then each of its two turns.
+    assert_eq!(sound.cuts.load(Ordering::SeqCst), 3);
+}
+
+#[tokio::test]
+async fn the_words_come_even_when_the_voices_cannot_be_told_apart() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
+    let run = started(&db, ada).await;
+    let who = who_speaks(&[("whisper-base", "stt"), ("voices-apart", "who")], true).await;
+    let (t, stopped) = write_with(
+        &db,
+        ada,
+        &run,
+        &meeting(60.0, None),
+        Some(who),
+        Duration::from_secs(60),
+    )
+    .await
+    .unwrap();
+    assert!(t.whole() && stopped.is_none() && !t.several_voices());
+    assert_eq!(t.text(), "[00:00] Shall we begin? Yes.");
 }

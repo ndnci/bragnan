@@ -1,6 +1,6 @@
 # ADR-0167: What is said in a recording is written down
 
-- Status: accepted
+- Status: accepted, amended by [ADR-0226](0226-who-speaks.md) (voices told apart)
 - Date: 2026-12-25
 - Amends: ADR-0031 (voice)
 - Extends: ADR-0099 (documents read in a process of their own), ADR-0157 (one list of what an instance can do)
@@ -37,7 +37,7 @@ at once, small servers need as long as the recording lasts, and a request has fi
 
 ## Consequences
 
-- The text does not say who speaks. Telling voices apart needs another model, and comes on its own.
+- The text does not say who speaks. Telling voices apart needs another model, and comes on its own (ADR-0226).
 - A sentence said across a cut made without a silence may lose a word: it only happens when nobody stops speaking for two
   minutes.
 - The server's image grows by a few megabytes.

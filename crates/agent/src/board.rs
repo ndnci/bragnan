@@ -198,7 +198,7 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32, part: Part) -> Result<Vec<Card>
            FROM runs r JOIN conversations v ON v.id = r.conversation_id AND v.archived_at IS NULL
                   -- Looking for a request leaves nothing to come back to (ADR-0119).
                   AND (v.private IS NULL OR ($5 AND v.forget_at IS NULL AND r.purpose IS NULL
-                       AND r.interprets IS NULL))
+                       AND r.interprets IS NULL AND v.space_id IS NULL))
            WHERE r.user_id = app_user() AND {ASKED} AND r.input_message_id IS NOT NULL
              AND ({LIVE} OR $2 = {FOREVER}
                   OR r.created_at > now() - greatest(make_interval(days => $1), make_interval(hours => $2)))

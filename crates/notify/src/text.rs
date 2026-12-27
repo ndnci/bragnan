@@ -251,6 +251,7 @@ pub struct Texts {
     pub task: TaskTexts,
     pub goal: GoalTexts,
     pub files: FileTexts,
+    pub call: CallTexts,
 }
 
 /// The folders where files go when nothing else says where (ADR-0228).
@@ -300,6 +301,30 @@ pub struct GoalTexts {
     pub failed: &'static str,
     /// When there is nothing else to say of a goal that is reached.
     pub see: &'static str,
+}
+
+/// The calls the assistant joins (ADR-0222): what it says there, and what the person is told.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CallTexts {
+    /// Its name in the call, short: `{name}`
+    pub guest: &'static str,
+    /// What it writes to everybody there: `{name}`
+    pub hello: &'static str,
+    /// Under the title of the file, before the words.
+    /// The word before the number of a voice: “Voice 2”.
+    pub voice: &'static str,
+    pub written: &'static str,
+    /// The request of the person that makes the notes: `{title}`
+    pub notes: &'static str,
+    /// The titles of what is told: `{title}`
+    pub over: &'static str,
+    pub silent: &'static str,
+    pub not_joined: &'static str,
+    /// Where the reason is.
+    pub see: &'static str,
+    pub no_room: &'static str,
+    pub no_room_body: &'static str,
 }
 
 /// What the morning brief asks (ADR-0159): the request of the person, in their language.
@@ -414,6 +439,10 @@ pub struct CommandTexts {
     /// `{here}`: the command that connects it.
     pub group_unknown: &'static str,
     pub group_taken: &'static str,
+    /// What is answered in a group tied to a shared space. `{space}`: its name.
+    pub group_space: &'static str,
+    /// A command about the things of one person, in such a group.
+    pub group_own: &'static str,
     pub help: &'static str,
     pub unlink: &'static str,
     /// The first line of the list of commands.

@@ -319,7 +319,8 @@ impl Receiver {
 
     async fn store(&self, link: &Link, name: String, bytes: &[u8]) -> Result<Uuid, Error> {
         let mut tx = self.db.scoped(link.scope()).await?;
-        let folder = folder(&mut tx).await?;
+        let space = link.place.as_ref().and_then(|p| p.space_id);
+        let folder = folder(&mut tx, space).await?;
         tx.commit().await.map_err(db_err)?;
         let staged = bragnan_storage::stage::stage_bytes(&self.stores.staging_dir(), bytes)
             .await
@@ -338,8 +339,16 @@ impl Receiver {
     }
 }
 
-async fn folder(tx: &mut Tx) -> Result<Uuid, Error> {
-    let ws = bragnan_files::writable_workspace(tx, None).await?;
+/// In the space the group is tied to, when the person may write there; else among their own files.
+async fn folder(tx: &mut Tx, space: Option<Uuid>) -> Result<Uuid, Error> {
+    let shared = match space {
+        Some(_) => bragnan_files::writable_workspace(tx, space).await.ok(),
+        None => None,
+    };
+    let ws = match shared {
+        Some(ws) => ws,
+        None => bragnan_files::writable_workspace(tx, None).await?,
+    };
     let known: Option<Uuid> = sqlx::query_scalar(
         "SELECT id FROM folders WHERE workspace_id = $1 AND parent_id IS NULL AND name = $2
             AND deleted_at IS NULL LIMIT 1",

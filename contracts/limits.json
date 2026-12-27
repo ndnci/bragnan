@@ -125,6 +125,14 @@
   "phoneCallsADay": { "value": 10, "file": "crates/agent/src/calls.rs", "find": "A_DAY: i64 = " },
   "goalTurns": { "value": 10, "file": "crates/agent/src/goals.rs", "find": "const TURNS: i16 = " },
   "goalTurnsMost": { "value": 50, "file": "crates/agent/src/goals.rs", "find": "MOST_TURNS: i16 = " },
+  "callWaitsMinutes": { "value": 20, "file": "crates/agent/src/meetings.rs", "find": "WAITS_MIN: u16 = " },
+  "callHours": { "value": 3, "file": "crates/agent/src/meetings.rs", "find": "LONGEST_HOURS: u16 = " },
+  "callStillMinutes": {
+    "value": 15,
+    "file": "services/browser/src/calls.mjs",
+    "find": "STILL = ",
+    "per": 60
+  },
   "goalsOpen": { "value": 5, "file": "crates/agent/src/goals.rs", "find": "MAX_OPEN: i64 = " },
   "goalTurnsADay": { "value": 100, "file": "crates/agent/src/goals.rs", "find": "PER_DAY: i64 = " },
   "automationWords": {

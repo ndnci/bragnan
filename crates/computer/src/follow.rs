@@ -441,7 +441,9 @@ impl<P: Person> Computer<P> {
             let worked = code::work(&reach, job, asks, told, stopped).await?;
             if !worked.changed.is_empty() {
                 let some: Vec<String> = worked.changed.iter().take(50).map(|p| shown(p)).collect();
-                let line = format!("{STEPS}{} files: {}", worked.changed.len(), some.join(", "));
+                let count = worked.changed.len();
+                let files = if count == 1 { "file" } else { "files" };
+                let line = format!("{STEPS}{count} {files}: {}", some.join(", "));
                 self.write(order.number, &line, "done");
             }
             return Ok(Done::Worked(worked));
@@ -1093,7 +1095,7 @@ echo '{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}'
                 journal
                     .lines
                     .iter()
-                    .any(|l| l.what.starts_with("coding agent: 1 files: "))
+                    .any(|l| l.what.starts_with("coding agent: 1 file: "))
             );
         }
     }

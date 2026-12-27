@@ -1,9 +1,9 @@
 // Sample text in French, on purpose. cspell:ignore désactivé compte
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
-import { actionLabel, detailLines, entryTitle, type AuditTranslate } from "./audit";
+import { actionKey, actionLabel, detailLines, entryTitle, type AuditTranslate } from "./audit";
 
 const dir = join(__dirname, "../../../../packages/i18n/messages");
 const locales = readdirSync(dir)
@@ -33,7 +33,30 @@ const ACTIONS = [
   "vault.reveal",
 ];
 
+/** The actions named where an entry of the log is made, in the Rust code. */
+function written(): string[] {
+  const crates = join(__dirname, "../../../../crates");
+  const found = new Set<string>();
+  for (const crate of readdirSync(crates)) {
+    const src = join(crates, crate, "src");
+    if (!existsSync(src)) continue;
+    for (const file of readdirSync(src, { recursive: true, encoding: "utf8" })) {
+      if (!file.endsWith(".rs")) continue;
+      const code = readFileSync(join(src, file), "utf8");
+      for (const [, action] of code.matchAll(/AuditEntry::new\(\s*"([a-z_.]+)"/g)) found.add(action!);
+    }
+  }
+  return [...found].sort();
+}
+
 describe("audit log wording", () => {
+  it("has a sentence for each action the server writes", () => {
+    const t = translator("en");
+    const actions = written();
+    expect(actions.length).toBeGreaterThan(50);
+    expect(actions.filter((a) => !t.has(`actions.${actionKey(a)}`))).toEqual([]);
+  });
+
   it("says each action in every language, never as its code", () => {
     for (const locale of locales) {
       const t = translator(locale);

@@ -37,6 +37,7 @@ const TIMERS: Record<string, string> = {
   "web/src/components/universe/UniverseCanvas.tsx": "a drawing that settles",
   "web/src/components/composer/VoicePill.tsx": "a clock",
   "web/src/lib/recorder.ts": "listens to the microphone",
+  "web/src/lib/together.ts": "tells the others that one is still there, and asks nothing",
   "web/src/lib/sight.ts": "looks at the camera or the screen being shown",
   "mobile/src/ui/Blocked.tsx": "a clock",
   "mobile/src/ui/Guide.tsx": "looks for a place on the screen",

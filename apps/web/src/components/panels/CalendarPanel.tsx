@@ -11,6 +11,7 @@ import {
   IconPlus,
   IconSettings,
   IconStack2,
+  IconVideo,
 } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -21,19 +22,79 @@ import {
   useUpdateCalendar,
   type CalendarInfo,
 } from "@/lib/api";
+import { useOffered } from "@/lib/access";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { addDays, utc, weekStartOf } from "@bragnan/client/calendar";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { DisabledReason } from "../Explain";
+import { Calls } from "./calendar/Calls";
 import { EventForm, type Draft } from "./calendar/EventForm";
 import { colorOf, daysOf, step, type Item, type View } from "./calendar/layout";
 import { MonthView } from "./calendar/MonthView";
 import { TimeGrid } from "./calendar/TimeGrid";
 import { useNotify } from "./ui";
 
-/** Calendar (ADR-0071): day, week and month views of the shown calendars and of tasks due. */
+/** Calendar (ADR-0071): its views, and the calls Bragnan joins (ADR-0222) where the instance has them. */
 export default function CalendarPanel() {
+  const { view } = usePanelRoute("calendar");
+  return view === "calls" ? <CallsView /> : <Events chosen={view} />;
+}
+
+function CallsView() {
+  usePanelPage(1, "calls");
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex justify-end">
+        <Views view="calls" />
+      </div>
+      <Calls />
+    </div>
+  );
+}
+
+const VIEWS = {
+  day: IconCalendarEvent,
+  week: IconCalendarWeek,
+  month: IconCalendarMonth,
+  calls: IconVideo,
+} as const;
+
+function Views({ view, date }: { view: View | "calls"; date?: string }) {
+  const t = useTranslations("calendar");
+  const go = useUi((s) => s.go);
+  const joins = useOffered("join_calls");
+  const shown = (["day", "week", "month", "calls"] as const).filter(
+    (v) => v !== "calls" || joins || view === "calls",
+  );
+  return (
+    <SegmentedControl
+      data-views
+      size="xs"
+      value={view}
+      onChange={(v) => {
+        const to = v as View | "calls";
+        go({ panel: "calendar", view: to, date: to === "calls" ? undefined : date });
+      }}
+      aria-label={t("view")}
+      data={shown.map((v) => {
+        const Icon = VIEWS[v];
+        return {
+          value: v,
+          label: (
+            <span className="inline-flex items-center gap-1">
+              <Icon size={14} aria-hidden="true" />
+              {t(`views.${v}`)}
+            </span>
+          ),
+        };
+      })}
+    />
+  );
+}
+
+/** Day, week and month views of the shown calendars and of tasks due. */
+function Events({ chosen }: { chosen?: View }) {
   const t = useTranslations("calendar");
   const format = useFormatter();
   const locale = useLocale();
@@ -42,7 +103,7 @@ export default function CalendarPanel() {
   const openTask = useUi((s) => s.openTask);
   const openSettings = useUi((s) => s.openSettings);
   const today = zonedParts(new Date(), tz).date;
-  const { view: chosen, date } = usePanelRoute("calendar");
+  const { date } = usePanelRoute("calendar");
   const go = useUi((s) => s.go);
   // A phone shows a day at a time until the person picks another view.
   const view: View = chosen ?? (narrow ? "day" : "week");
@@ -136,15 +197,6 @@ export default function CalendarPanel() {
           })
         : format.dateTime(utc(anchor), { dateStyle: narrow ? "medium" : "full", timeZone: "UTC" });
   const showsToday = days.includes(today) && (view !== "month" || anchor.slice(0, 7) === today.slice(0, 7));
-  const viewLabel = (v: View, Icon: typeof IconCalendarEvent) => ({
-    value: v,
-    label: (
-      <span className="inline-flex items-center gap-1">
-        <Icon size={14} aria-hidden="true" />
-        {t(`views.${v}`)}
-      </span>
-    ),
-  });
 
   return (
     <div className="flex flex-col gap-3">
@@ -179,18 +231,7 @@ export default function CalendarPanel() {
         >
           {title}
         </h3>
-        <SegmentedControl
-          data-views
-          size="xs"
-          value={view}
-          onChange={(v) => show(v as View, anchor)}
-          aria-label={t("view")}
-          data={[
-            viewLabel("day", IconCalendarEvent),
-            viewLabel("week", IconCalendarWeek),
-            viewLabel("month", IconCalendarMonth),
-          ]}
-        />
+        <Views view={view} date={date} />
         <Shown calendars={calendars} />
         <DisabledReason reason={accounts.data && writable.length === 0 ? t("noWritable") : null}>
           <Button

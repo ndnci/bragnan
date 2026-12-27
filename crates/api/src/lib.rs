@@ -193,6 +193,29 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/contacts/accounts/{id}/sync", post(routes::contacts::sync_now))
         .route(
+            "/health-data",
+            get(routes::health_data::overview).delete(routes::health_data::remove),
+        )
+        .route(
+            "/health-data/days",
+            get(routes::health_data::days).put(routes::health_data::send),
+        )
+        .route("/bank", get(routes::bank::overview))
+        .route("/bank/lines", get(routes::bank::lines))
+        .route("/bank/simplefin", post(routes::bank::connect_simplefin))
+        .route(
+            "/bank/key",
+            axum::routing::put(routes::bank::save_key).delete(routes::bank::forget_key),
+        )
+        .route("/bank/banks", get(routes::bank::banks))
+        .route("/bank/connect", post(routes::bank::connect))
+        .route("/bank/back", get(routes::bank::back))
+        .route(
+            "/bank/sources/{id}",
+            axum::routing::patch(routes::bank::update).delete(routes::bank::remove),
+        )
+        .route("/bank/sources/{id}/sync", post(routes::bank::sync_now))
+        .route(
             "/calendar/calendars/{id}",
             axum::routing::patch(routes::calendar::update_calendar),
         )
@@ -884,6 +907,13 @@ pub fn router(state: AppState) -> Router {
             axum::routing::put(routes::checks::change).delete(routes::checks::delete),
         )
         .route("/checks/{id}/enabled", axum::routing::put(routes::checks::enable))
+        .route("/attended-calls", get(routes::attended::list))
+        .route(
+            "/attended-calls/{id}",
+            axum::routing::delete(routes::attended::forget),
+        )
+        .route("/attended-calls/{id}/leave", post(routes::attended::leave))
+        .route("/attended-calls/{id}/keep", post(routes::attended::keep))
         .route("/goals", get(routes::goals::list).post(routes::goals::create))
         .route(
             "/goals/{id}",
@@ -1147,6 +1177,21 @@ pub fn router(state: AppState) -> Router {
         .route("/files/{id}/gone", get(routes::files::gone))
         .route("/files/{id}/forever", delete(routes::files::delete_forever))
         .route("/files/{id}/versions", get(routes::files::versions))
+        .route("/files/{id}/notes", get(routes::notes::around))
+        .route("/files/{id}/notes/follow", get(routes::notes::follow))
+        .route(
+            "/files/{id}/comments",
+            get(routes::notes::comments).post(routes::notes::comment),
+        )
+        .route("/files/{id}/together", post(routes::together::enter))
+        .route("/files/together/{room}/changes", post(routes::together::change))
+        .route("/files/together/{room}/saved", post(routes::together::saved))
+        .route("/files/together/{room}/here", post(routes::together::here))
+        .route("/files/together/{room}/events", get(routes::together::events))
+        .route(
+            "/files/comments/{id}",
+            axum::routing::patch(routes::notes::change).delete(routes::notes::delete),
+        )
         .route(
             "/files/{id}/versions/{version}/restore",
             post(routes::files::restore_version),
@@ -1333,6 +1378,8 @@ pub fn router(state: AppState) -> Router {
         .route("/workspaces/{id}/knowledge/upload", post(routes::team::upload))
         .route("/memory/import", post(routes::memory::import_memory))
         .route("/contacts/file", post(routes::contacts::import))
+        .route("/bank/file/look", post(routes::bank::look))
+        .route("/bank/file", post(routes::bank::import))
         // A file to make a table of.
         .route(
             "/tables/imports",

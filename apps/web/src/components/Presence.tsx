@@ -467,9 +467,9 @@ export function Presence({ opening }: { opening?: string }) {
     const { route } = useUi.getState();
     const section = route.panel === "account" ? route.section : null;
     const connected = outcome === "connected";
-    // Calendars and contacts have words of their own for what the service answered.
+    // Calendars, contacts and banks have words of their own for what the service answered.
     const own = `${section}.outcome.${outcome}`;
-    const mine = (section === "calendars" || section === "contacts") && t.has(own);
+    const mine = (section === "calendars" || section === "contacts" || section === "bank") && t.has(own);
     const key = mine ? own : `oauth.outcome.${outcome}`;
     notifications.show({
       message: connected ? t("oauth.outcome.connected") : t.has(key) ? t(key) : t("oauth.outcome.failed"),

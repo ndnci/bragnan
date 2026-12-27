@@ -358,6 +358,7 @@ export function openSubject(
   if (subject.kind === "task" && subject.id) ui.openTask(subject.id);
   else if (subject.kind === "table" && subject.id) ui.go({ panel: "tables", table: subject.id });
   else if (subject.kind === "goal") ui.go({ panel: "tasks", view: "goals" });
+  else if (subject.kind === "call") ui.go({ panel: "calendar", view: "calls" });
   else if (subject.kind === "person" && subject.id) ui.openPerson(subject.id);
   else if (subject.kind === "settings" && subject.id) ui.openSettings(subject.id);
   else if (subject.kind === "automation" && subject.id) ui.openAutomation(subject.id);
