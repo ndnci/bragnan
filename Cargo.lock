@@ -503,7 +503,7 @@ checksum = "dc0b364ead1874514c8c2855ab558056ebfeb775653e7ae45ff72f28f8f3166c"
 
 [[package]]
 name = "bragnan-addresses"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "axum",
  "bragnan-core",
@@ -521,7 +521,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-agent"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -592,7 +592,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-api"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -673,7 +673,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-apis"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -696,7 +696,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-apps"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -735,7 +735,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-automations"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -764,7 +764,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-backups"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "base64 0.23.1",
  "bragnan-automations",
@@ -791,7 +791,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-calendar"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -818,7 +818,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-cards"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -838,7 +838,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-channels"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -864,7 +864,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-cli"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -896,7 +896,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-computer"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -916,7 +916,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-core"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "base64 0.23.1",
  "getrandom 0.4.4",
@@ -935,7 +935,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-db"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "bragnan-core",
  "serde_json",
@@ -948,7 +948,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-domains"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "bragnan-addresses",
  "bragnan-core",
@@ -965,7 +965,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-drives"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -998,7 +998,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-evals"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "anyhow",
  "bragnan-agent",
@@ -1016,7 +1016,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-files"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1044,7 +1044,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-github"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1072,7 +1072,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-identity"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "argon2",
  "aws-lc-rs",
@@ -1097,7 +1097,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-local-models"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "axum",
  "bragnan-core",
@@ -1114,7 +1114,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-mail"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "base64 0.23.1",
  "bragnan-core",
@@ -1141,7 +1141,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-manager"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1166,7 +1166,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-mcp"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -1191,7 +1191,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-memory"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -1225,7 +1225,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-net"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "base64 0.23.1",
  "reqwest",
@@ -1241,7 +1241,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-notify"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1269,7 +1269,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-oauth"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1295,7 +1295,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-office"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "bragnan-memory",
  "pulldown-cmark",
@@ -1310,7 +1310,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-paired"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -1327,7 +1327,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-platforms"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "axum",
  "bragnan-core",
@@ -1350,7 +1350,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-providers"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "async-stream",
  "axum",
@@ -1371,7 +1371,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-queue"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "bragnan-core",
  "bragnan-db",
@@ -1388,7 +1388,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-releases"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -1403,7 +1403,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-sandbox"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -1429,7 +1429,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-settings"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "base64 0.23.1",
  "bragnan-core",
@@ -1449,7 +1449,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-storage"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1470,7 +1470,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-tables"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "bragnan-core",
  "bragnan-db",
@@ -1492,7 +1492,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-tasks"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "bragnan-core",
  "bragnan-db",
@@ -1509,7 +1509,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-terminal"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -1533,7 +1533,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-tunnels"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -1551,7 +1551,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-vault"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -1580,7 +1580,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-views"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "pulldown-cmark",
  "resvg",
@@ -1591,7 +1591,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-ways-out"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "bragnan-core",
  "bragnan-db",
@@ -1611,7 +1611,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-worker"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",

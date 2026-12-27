@@ -123,7 +123,7 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Nykyinen sisältösi varmuuskopioidaan juuri ennen tuontia, tuonnin voi peruuttaa, ja automaatiot saapuvat pysäytettyinä. Alkuperäinen arkisto säilytetään salattuna, kunnes poistat sen. [Oppaassa](docs/guide/import-from-another-assistant.md) kerrotaan, miten tiedoston saa
 kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 
-<!-- from 13216164cee4 -->
+<!-- from b77982f04e25 -->
 ## Mitä se tekee
 
 - **Muisti, jonka voit nähdä.** Se, mitä se oppii, arkistoidaan aiheiden ja projektien alle, ja siinä näkyy, mistä se tuli. Sinä korjaat sitä, viet sen tai saat sen unohtamaan; yksityinen tila estää sitä oppimasta.
@@ -134,6 +134,7 @@ kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 - **Tallenteesta muistiinpanoiksi.** Liitä kokous tai äänimuistio: sanottu kirjoitetaan ylös aikaleimoineen, sitten tiivistetään päätöksineen ja tehtävineen.
 - **Kysy uudelleen ja vertaa.** Muuta lähettämääsi viestiä, ja Bragnan vastaa siitä eteenpäin, ensimmäinen versio säilytettynä sen rinnalla. Anna sama kysymys useille malleille ja lue niiden vastaukset rinnakkain, kunkin kustannuksineen.
 - **Tulkki.** Kaksi ihmistä, joilla ei ole yhteistä kieltä, puhuvat kumpikin omaansa: Bragnan kirjoittaa ja sanoo sen toisella, eikä muista siitä mitään.
+- **Puhu kuin puhelimessa.** Oman reaaliaikaisen mallin kanssa se vastaa heti ja pysähtyy, kun puhut, ja voit näyttää sille kamerasi tai näyttösi. Se voi myös soittaa puhelun puolestasi, kun olet hyväksynyt puhelun. Molemmat ovat kokeellisia ja poistettu käytöstä aluksi.
 - **Mikä tahansa malli, todelliset budjetit.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, yhdyskäytävät kuten OpenRouter ja Vercel AI Gateway, tusina avoimien mallien isäntiä, mikä tahansa OpenAI-yhteensopiva palvelin tai Ollama. Varajärjestelmät mallien välillä, sinun asettamasi hinnat ja kulutusrajat tarkistettuna tietokannasta ennen jokaista kutsua.
 - **Mallit, jotka koulutat itse.** Pieni malli yhdessä taulukossasi, joka kertoo ensin, onko se parempi kuin arvaus; kielimalli, joka on opetettu yksi tehtävä korjaamistasi esimerkeistä; robotti, joka oppii kävelemään simulaatiossa. Kaikki kolme näytöltä tai pyytämällä.
 - **Tai malleja omalla laitteistollasi.** Painikkeella ylläpitäjä lataa malleja, jotka toimivat palvelimella: teksti, kuvat, video, musiikki, puhe. Jokainen kertoo, pystyykö koneesi suorittamaan sen. Valinnainen, ja poissa, kunnes pyydät.
@@ -147,7 +148,7 @@ kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 - **Syvätutkimus, budjetin puitteissa.** Se etsii verkosta ja tieteellisistä artikkeleista, lukee PDF- ja toimistoasiakirjoja, lähettää avustajia rinnakkain ja raportoi matkan varrella; jokaisella pyynnöllä voi olla oma budjetti ja aika, joita voidaan muuttaa sen suorituksen aikana. Tiedepaketit (data, R, CAD, kemia, biologia…) antavat sen verstaalle alan työkalut.
 - **Roolit ja autonomia.** Roolit kertovat, mitä kukin henkilö saa tehdä ja kuluttaa; kolme tilaa, varovaisesta vapaaseen, asettavat, kuinka paljon avustaja saa tehdä kysymättä, ja kaikki pysyy säädettävänä.
 - **Valvottuna toisella silmäyksellä.** Missä se toimii kysymättä, jokaista merkittävää toimenpidettä verrataan ensin pyyntöösi. Sivuihin ja sähköposteihin piilotetut käskyt poistetaan, avaimet ja korttinumerot eivät koskaan lähde ilman sinua, ja henkilötietosi voidaan piilottaa mallisi palvelulta.
-- **Kaikkialla missä olet.** Verkkosovellus, puhelinsovellus, selainlaajennus ja komento päätteellesi, yhdistettynä suoraan instanssiisi; mitä jaat sen kanssa mistä tahansa puhelimesi sovelluksesta; 22 chattisovellusta Telegramista, WhatsAppista, Signalista, Slackista, Teamsista ja Matrixista IRC:hen, XMPP:hen, LINEen, Zaloon, Feishuun ja DingTalkiin; ilmoitukset ntfy:ssä, Gotifyssa, Pushoverissa tai allekirjoitetussa verkkokutsussasi; ääni selaimessa tai palvelimella. 22 kielellä englannista arabiaan, kiinaan ja ukrainaan.
+- **Kaikkialla missä olet.** Verkkosovellus, puhelinsovellus, selainlaajennus ja komento päätteellesi, yhdistetty suoraan instanssiisi; mitä jaat sen kanssa mistä tahansa puhelimesi sovelluksesta; 22 chattisovellusta Telegramista, WhatsAppista, Signalista, Slackista, Teamsista ja Matrixista IRC:hen, XMPP:hen, LINEen, Zaloon, Feishuun ja DingTalkiin; ilmoitukset ntfy:ssä, Gotifyssa, Pushoverissa tai omassa allekirjoitetussa webhookissasi; ääni selaimessa tai palvelimella, ja sanelu missä tahansa tietokoneesi ohjelmassa. 22 kielellä, englannista arabiaan, kiinaan ja ukrainaan.
 - **Rakennettu ajettavaksi.** Terveyskeskus, tilastot, Prometheus-mittarit, allekirjoitetut päivitysilmoitukset, salatut varmuuskopiot ja turvalliset palautukset.
 
 <!-- from c2e7f31b28db -->

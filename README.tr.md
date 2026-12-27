@@ -121,7 +121,7 @@ Başka bir yerde oluşturduklarınız sizinle birlikte gelir: konuşmalar, belle
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ve
 Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri alınabilir ve otomasyonlar duraklatılmış olarak gelir. Orijinal arşiv, siz silene kadar şifrelenmiş olarak saklanır. [Kılavuz](docs/guide/import-from-another-assistant.md), her birinden dosyanın nasıl alınacağını ve bazılarının neleri dışarıda bıraktığını anlatır.
 
-<!-- from 13216164cee4 -->
+<!-- from b77982f04e25 -->
 ## Ne İşe Yarar
 
 - **Görebildiğiniz bellek.** Öğrendikleri, nereden geldikleriyle birlikte konulara ve projelere göre dosyalanır. Siz düzeltir, dışa aktarır veya unutturursunuz; gizli mod öğrenmeyi durdurur.
@@ -132,6 +132,7 @@ Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri al�
 - **Bir kayıttan notlarına.** Bir toplantı veya sesli not ekleyin: söylenenler, zaman damgalarıyla yazılır, ardından özetlenir, alınan kararlar ve yapılacak görevlerle birlikte.
 - **Tekrar sorun ve karşılaştırın.** Gönderdiğiniz bir mesajı değiştirin ve Bragnan oradan yanıtlasın, ilk sürüm yanında saklanır. Aynı soruyu birkaç modele verin ve yanıtlarını yan yana okuyun, her birinin maliyetiyle birlikte.
 - **Bir tercüman.** Ortak bir dili olmayan iki kişi kendi dillerini konuşur: Bragnan diğerinde yazar ve söyler, ve hiçbir şey hatırlamaz.
+- **Telefonda konuşur gibi.** Kendi gerçek zamanlı modelinizle, anında yanıt verir ve siz konuştuğunuzda durur, ve ona kameranızı veya ekranınızı gösterebilirsiniz. Aramayı onayladıktan sonra sizin için bir numarayı da arayabilir. Her ikisi de deneyseldir ve başlangıçta kapalıdır.
 - **Her model, gerçek bütçeler.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok; OpenRouter ve Vercel AI Gateway gibi ağ geçitleri; bir düzine açık model barındırıcısı; OpenAI uyumlu herhangi bir sunucu veya Ollama. Modeller arasında yedekleme, sizin belirlediğiniz fiyatlar ve her çağrı öncesinde veritabanında kontrol edilen harcama limitleri.
 - **Kendiniz eğittiğiniz modeller.** Tablolarınızdan birinde, önce tahminden daha iyi olup olmadığını söyleyen küçük bir model; sizin düzelttiğiniz örneklerden tek bir görevi öğrenen bir dil modeli; simülasyonda yürümeyi öğrenen bir robot. Üçü de bir ekrandan veya sorarak yapılır.
 - **Veya kendi donanımınızda çalışan modeller.** Bir düğmeyle yönetici, sunucuda çalışan modelleri indirir: metin, görsel, video, müzik, konuşma. Her biri makinenizin çalıştırıp çalıştıramayacağını söyler. İsteğe bağlıdır ve siz isteyene kadar görünmez.
@@ -145,7 +146,7 @@ Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri al�
 - **Bütçe dahilinde derin araştırma.** Web ve bilimsel makaleleri arar, PDF ve ofis belgelerini okur, yan yana yardımcılar gönderir ve yol boyunca rapor verir; her isteğin kendi bütçesi ve süresi olabilir, çalışırken değiştirilebilir. Bilim kitleri (veri, R, CAD, kimya, biyoloji…) atölyesine bir alanın araçlarını verir.
 - **Roller ve özerklik.** Roller, her kişinin ne yapabileceğini ve ne kadar harcayabileceğini belirler; temkinliden özgüre üç mod, asistanın sormadan ne kadar yapabileceğini ayarlar ve her şey ayarlanabilir kalır.
 - **İkinci bir bakışla izlenir.** Sormadan hareket ettiği yerlerde, her önemli eylem önce isteğinizle karşılaştırılır. Sayfalara ve e-postalara gizlenmiş emirler çıkarılır, anahtarlar ve kart numaraları sizsiz asla çıkmaz ve kişisel verileriniz modelinizin hizmetinden gizlenebilir.
-- **Her yerde olduğunuz yerde.** Web uygulaması, telefon uygulaması, tarayıcı uzantısı ve terminaliniz için bir komut, doğrudan örneğinize bağlanır; telefonunuzdaki herhangi bir uygulamadan onunla paylaştıklarınız; Telegram, WhatsApp, Signal, Slack, Teams ve Matrix'ten IRC, XMPP, LINE, Zalo, Feishu ve DingTalk'a 22 sohbet uygulaması; ntfy, Gotify, Pushover veya imzalı bir webhook'unuzda bildirimler; tarayıcıda veya sunucuda ses. İngilizceden Arapça, Çince ve Ukraynacaya 22 dilde.
+- **Olduğunuz her yerde.** Web uygulaması, bir telefon uygulaması, bir tarayıcı uzantısı ve terminaliniz için bir komut, doğrudan örneğinize bağlanır; telefonunuzdaki herhangi bir uygulamadan onunla paylaştıklarınız; Telegram, WhatsApp, Signal, Slack, Teams ve Matrix'ten IRC, XMPP, LINE, Zalo, Feishu ve DingTalk'a kadar 22 sohbet uygulaması; ntfy, Gotify, Pushover veya imzalı bir webhook'unuz aracılığıyla bildirimler; tarayıcıda veya sunucuda ses ve bilgisayarınızdaki herhangi bir programda dikte. İngilizceden Arapça, Çince ve Ukraynacaya 22 dilde.
 - **Çalıştırılmak üzere inşa edildi.** Bir sağlık merkezi, istatistikler, Prometheus metrikleri, imzalı güncelleme bildirimleri, şifrelenmiş yedeklemeler ve güvenli geri yüklemeler.
 
 <!-- from c2e7f31b28db -->
