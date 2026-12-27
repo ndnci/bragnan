@@ -9,7 +9,9 @@ export interface Answer<T extends string> {
   value: T;
   icon: Icon;
   name: string;
-  about: string;
+  about?: string;
+  /** It cannot be chosen here: `about` says why. */
+  disabled?: boolean;
 }
 
 /**
@@ -19,6 +21,7 @@ export interface Answer<T extends string> {
 export function AnswerMenu<T extends string>({
   label,
   answers,
+  wider,
   busy,
   onPick,
   testId,
@@ -26,6 +29,8 @@ export function AnswerMenu<T extends string>({
 }: {
   label: string;
   answers: readonly Answer<T>[];
+  /** Those that cover more than what is asked, apart, each group under what it covers. */
+  wider?: readonly { title: string; about?: string; answers: readonly Answer<T>[] }[];
   /** An answer is on its way. */
   busy: boolean;
   onPick: (value: T) => void;
@@ -34,8 +39,37 @@ export function AnswerMenu<T extends string>({
   position?: "bottom-start" | "bottom-end";
 }) {
   const [open, setOpen] = useState(false);
+  const item = ({ value, icon: Mark, name, about, disabled }: Answer<T>) => (
+    <Menu.Item
+      key={value}
+      disabled={disabled}
+      data-reason-shown
+      leftSection={<Mark size={16} aria-hidden="true" />}
+      onClick={() => onPick(value)}
+    >
+      <span className="flex flex-col" data-explained>
+        <span>{name}</span>
+        {about && <span className="text-[11px] text-muted">{about}</span>}
+      </span>
+    </Menu.Item>
+  );
   return (
-    <Menu position={position} withinPortal width={270} opened={open} onChange={setOpen}>
+    <Menu
+      position={position}
+      withinPortal
+      width={270}
+      opened={open}
+      onChange={setOpen}
+      // Never past the edge of the window: it scrolls instead.
+      middlewares={{
+        size: {
+          padding: 8,
+          apply: ({ availableHeight, elements }) => {
+            elements.floating.style.maxHeight = `${Math.max(160, availableHeight)}px`;
+          },
+        },
+      }}
+    >
       <Tooltip label={label} disabled={open}>
         <Menu.Target>
           <Button
@@ -52,18 +86,17 @@ export function AnswerMenu<T extends string>({
           </Button>
         </Menu.Target>
       </Tooltip>
-      <Menu.Dropdown data-testid={testId}>
-        {answers.map(({ value, icon: Mark, name, about }) => (
-          <Menu.Item
-            key={value}
-            leftSection={<Mark size={16} aria-hidden="true" />}
-            onClick={() => onPick(value)}
-          >
-            <span className="flex flex-col" data-explained>
-              <span>{name}</span>
-              <span className="text-[11px] text-muted">{about}</span>
-            </span>
-          </Menu.Item>
+      <Menu.Dropdown data-testid={testId} className="overflow-y-auto">
+        {answers.map(item)}
+        {wider?.map((group) => (
+          <div key={group.title} role="group" aria-label={group.title}>
+            <Menu.Divider />
+            <Menu.Label className="flex flex-col">
+              <span className="[overflow-wrap:anywhere]">{group.title}</span>
+              {group.about && <span className="text-[11px] font-normal">{group.about}</span>}
+            </Menu.Label>
+            {group.answers.map(item)}
+          </div>
         ))}
       </Menu.Dropdown>
     </Menu>

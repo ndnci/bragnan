@@ -122,7 +122,7 @@ Den läser 24 av dem: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Ge
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan och
 Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och automatiseringar anländer pausade. Det ursprungliga arkivet behålls, krypterat, tills du tar bort det. [Guide](docs/guide/import-from-another-assistant.md) berättar hur du får filen från var och en, och vad några av dem utelämnar.
 
-<!-- from 7792b6f347be -->
+<!-- from 13216164cee4 -->
 ## Vad den gör
 
 - **Ett minne du kan se.** Det den lär sig arkiveras under ämnen och projekt, med källan angiven. Du rättar det, exporterar det eller får det att glömma; privatläge hindrar den från att lära sig.
@@ -131,6 +131,8 @@ Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och a
 - **Mål den håller fast vid.** Säg vad som ska uppnås: den arbetar steg för steg, kontrollerar efter varje, och berättar när det är klart eller när den behöver dig, inom din budget.
 - **Dina egna tabeller.** Jobbansökningar, leads, lager, utgifter: de kolumner du väljer, visade som en tabell, kort, en kalender eller ett diagram. Assistenten och dina automatiseringar fyller dem, räknar i dem och lägger aldrig till samma sak två gånger. CSV- och Excel-filer, samt exporter från Notion och Airtable, kan importeras.
 - **Från en inspelning till anteckningar.** Bifoga ett möte eller ett röstmeddelande: det som sägs skrivs ner med tidsangivelser, sammanfattas sedan, med vad som beslutades och vilka uppgifter som ska göras.
+- **Fråga igen, och jämför.** Ändra ett meddelande du skickat och Bragnan svarar utifrån det, med den första versionen kvar bredvid. Ställ samma fråga till flera modeller och läs deras svar sida vid sida, med vad var och en kostade.
+- **En tolk.** Två personer som inte delar ett språk talar var sitt: Bragnan skriver och säger det på det andra, och kommer inte ihåg något av det.
 - **Valfri modell, riktiga budgetar.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways som OpenRouter och Vercel AI Gateway, ett dussin värdar för öppna modeller, vilken OpenAI-kompatibel server som helst, eller Ollama. Reservmodeller, priser du anger och utgiftsgränser som kontrolleras i databasen före varje anrop.
 - **Modeller du tränar själv.** En liten modell på en av dina tabeller, som först säger om den gör bättre ifrån sig än en gissning; en språkmodell som lär sig en uppgift från exempel du rättat; en robot som lär sig gå i en simulering. Alla tre från en skärm, eller genom att fråga.
 - **Eller modeller på din egen hårdvara.** Med en knapp laddar en administratör ner modeller som körs på servern: text, bilder, video, musik, tal. Varje modell anger om din maskin kan köra den. Valfritt, och frånvarande tills du ber om det.

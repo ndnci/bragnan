@@ -643,6 +643,7 @@ async fn answer_approval(
     let answer = Answer {
         approve,
         remember: Remember::Once,
+        service: false,
         all: true,
     };
     match approvals::answer(db, link.scope(), id, answer, None).await {

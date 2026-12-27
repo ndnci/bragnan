@@ -1,5 +1,6 @@
 "use client";
 
+import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
@@ -35,8 +36,6 @@ export type Row = Omit<Schemas["TableRow"], "cells"> & { cells: Cells };
 export const PAGE = 100;
 /** What the server gives at once at most (`MAX_PAGE`): cards and a month are not in pages. */
 export const MOST_ROWS = 500;
-/** Someone else, an automation or the assistant may write in it: a table that is open is read again. */
-const AGAIN = 10_000;
 /** Columns of a table at most (`MAX_FIELDS`). */
 export const MOST_FIELDS = 60;
 /** What a column of a file can become (`import::KINDS`): the others name something of Bragnan, or are computed. */
@@ -69,6 +68,9 @@ export const EVERYTHING: ViewConfig = {
 
 export const tableKeys = {
   all: ["tables"] as const,
+  lists: ["tables", "list"] as const,
+  /** All that is read of one table. */
+  of: (id: string) => ["detail", "rows", "row", "summary"].map((what) => ["tables", what, id] as const),
   list: (archived: boolean) => ["tables", "list", archived] as const,
   detail: (id: string) => ["tables", "detail", id] as const,
   rows: (id: string, query: unknown) => ["tables", "rows", id, query] as const,
@@ -87,6 +89,7 @@ export const titleField = (fields: readonly Field[]) =>
 export function useTables(archived = false) {
   return useQuery({
     queryKey: tableKeys.list(archived),
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/tables", { params: { query: { archived } } })),
   });
 }
@@ -95,7 +98,7 @@ export function useTable(id: string | null | undefined) {
   return useQuery({
     queryKey: tableKeys.detail(id ?? ""),
     enabled: !!id,
-    refetchInterval: AGAIN,
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/tables/{id}", { params: { path: { id: id ?? "" } } })),
   });
 }
@@ -108,7 +111,7 @@ export function useRows(id: string, { filter, sort, limit, offset }: RowsQuery) 
     queryKey: tableKeys.rows(id, body),
     // What was there stays while the next page, or what a filter leaves, comes.
     placeholderData: keepPreviousData,
-    refetchInterval: AGAIN,
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.POST("/api/v1/tables/{id}/rows/find", { params: { path: { id } }, body })),
   });
 }
@@ -129,7 +132,7 @@ export function useRow(id: string, row: string | null | undefined) {
   return useQuery({
     queryKey: tableKeys.row(id, row ?? ""),
     enabled: !!row,
-    refetchInterval: AGAIN,
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () =>
       unwrap(api.GET("/api/v1/tables/{id}/rows/{row_id}", { params: { path: { id, row_id: row ?? "" } } })),
   });
@@ -140,7 +143,7 @@ export function useSummary(id: string, request: Schemas["TableSummaryRequest"], 
     queryKey: tableKeys.summary(id, request),
     enabled,
     placeholderData: keepPreviousData,
-    refetchInterval: AGAIN,
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () =>
       unwrap(api.POST("/api/v1/tables/{id}/summary", { params: { path: { id } }, body: request })),
   });
@@ -239,12 +242,12 @@ export const useDeleteView = (id: string) =>
     unwrap(api.DELETE("/api/v1/tables/{id}/views/{view_id}", { params: { path: { id, view_id: view } } })),
   );
 
-/** What the person keeps on their home screen; read again now and then while they look at it. */
-export function useTablePins(enabled = true, every: number | false = false) {
+/** What the person keeps on their home screen. */
+export function useTablePins(enabled = true) {
   return useQuery({
     queryKey: tableKeys.pins,
     enabled,
-    refetchInterval: every,
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/tables/pins")),
   });
 }

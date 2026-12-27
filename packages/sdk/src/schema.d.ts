@@ -7771,8 +7771,10 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Server-Sent Events: a `board` event with every card, at first and each time one changes. The
-         *     stream ends after ten minutes: connect again to go on.
+         * Server-Sent Events: a `board` event with every card, at first and each time one changes, and a
+         *     `changed` event that names what else changed for the person, without its content: `inbox`, `automations`,
+         *     `computers`, `people`, `tables` with the ids of the tables, or `all` when some may have been missed.
+         *     The stream ends after ten minutes: connect again to go on, and read again what is on screen.
          */
         get: operations["streamRequestCards"];
         put?: never;
@@ -12037,7 +12039,7 @@ export interface components {
              * @description Those asked at the same time share it: one answer with `all` settles them.
              */
             batch_id: string;
-            /** @description False when the answer counts for this call only: critical tools. */
+            /** @description False when the answer counts for this call only: critical tools, except those of a connected service. */
             can_remember: boolean;
             /** Format: date-time */
             created_at: string;
@@ -12070,6 +12072,7 @@ export interface components {
             run_id: string;
             /** @description The request keeps asking for addresses, and nothing lets it search the web here. */
             search_missing: boolean;
+            service?: components["schemas"]["ApprovalService"] | null;
             /**
              * @description What it shows, one thing after the other, for a client that lays it out; empty when `summary` says
              *     everything.
@@ -12086,6 +12089,14 @@ export interface components {
             summary: string;
             title: string;
             tool: string;
+        };
+        ApprovalService: {
+            /**
+             * @description Whether everything of it can be allowed for good from here: not when the service says that this action destroys
+             *     something, which is allowed by itself.
+             */
+            always: boolean;
+            name: string;
         };
         ApprovalShown: {
             /** @description The language of a text that is code (`json`). */
@@ -14068,7 +14079,7 @@ export interface components {
              * @description How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any
              *     address): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.
              *     `site`, for an approval with a site: that site, until this request ends. Only `once` is accepted
-             *     for critical tools.
+             *     for critical tools, except those of a connected service.
              */
             remember?: string | null;
             /**
@@ -14076,6 +14087,11 @@ export interface components {
              *     `name`. A question with a `url` needs none.
              */
             reply?: Record<string, never> | null;
+            /**
+             * @description For an approval with a `service`: `remember` counts for everything of that service. `always` leaves out what
+             *     the service says destroys something.
+             */
+            service?: boolean;
         };
         DeleteRowsRequest: {
             rows: string[];
@@ -21298,10 +21314,10 @@ export interface components {
             expires_at?: string | null;
             /** Format: uuid */
             id: string;
-            /** @description `addresses` (opening an address nobody gave) or `tool`. */
+            /** @description `addresses` (opening an address nobody gave), `tool`, or `service` (everything of a connected service). */
             kind: string;
             title?: string | null;
-            /** @description The tool, and its title, for `tool`. */
+            /** @description The tool, and its title, for `tool`. For `service`, the title is the name of the service. */
             tool?: string | null;
         };
         ToolsDto: {
@@ -41815,7 +41831,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description text/event-stream of the cards */
+            /** @description text/event-stream of the cards and of what changed */
             200: {
                 headers: {
                     [name: string]: unknown;

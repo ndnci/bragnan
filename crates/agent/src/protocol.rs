@@ -220,3 +220,5 @@ pub const DELTA_EVENT: &str = "message.delta";
 /// NOTIFY channels.
 pub const EVENTS_CHANNEL: &str = "bragnan_run_events";
 pub const DELTAS_CHANNEL: &str = "bragnan_run_deltas";
+/// Something of a kind changed, for a person or a space (ADR-0189).
+pub const CHANGES_CHANNEL: &str = "bragnan_changes";

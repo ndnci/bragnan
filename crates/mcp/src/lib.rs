@@ -47,8 +47,12 @@ pub struct ToolInfo {
     pub output_schema: Option<serde_json::Value>,
     /// The server says the tool only reads (a hint: shown to the person, who decides).
     pub read_only: bool,
-    /// The server says the tool may destroy data.
+    /// The tool may destroy data: the server says so, or says nothing.
     pub destructive: bool,
+    /// What the server itself says of it; `None` when it was read before this was kept. It is no part of what the
+    /// person reviews: [`tools_hash`] leaves it out.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub says_destructive: Option<bool>,
     /// The page the server shows its result in (`ui://…`, ADR-0165).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub screen: Option<String>,
@@ -78,7 +82,13 @@ impl Audience {
 
 /// Stable fingerprint of a list of tools, to notice when a server changes them.
 pub fn tools_hash(tools: &[ToolInfo]) -> String {
-    let mut sorted: Vec<&ToolInfo> = tools.iter().collect();
+    let mut sorted: Vec<ToolInfo> = tools
+        .iter()
+        .map(|t| ToolInfo {
+            says_destructive: None,
+            ..t.clone()
+        })
+        .collect();
     sorted.sort_by(|a, b| a.name.cmp(&b.name));
     let bytes = serde_json::to_vec(&sorted).unwrap_or_default();
     Sha256::digest(&bytes)
@@ -120,6 +130,27 @@ mod tests {
     use super::*;
 
     #[test]
+    fn what_a_server_says_of_destroying_is_no_change_of_its_tools() {
+        let list = |hint: serde_json::Value| {
+            let tool = serde_json::json!({ "name": "wipe", "inputSchema": { "type": "object" }, "annotations": hint });
+            protocol::tool_info(&tool).unwrap()
+        };
+        let silent = list(serde_json::json!({}));
+        let says = list(serde_json::json!({ "destructiveHint": true }));
+        assert!(silent.destructive && says.destructive);
+        assert_eq!(
+            (silent.says_destructive, says.says_destructive),
+            (Some(false), Some(true))
+        );
+        // Read before it was kept: the same tool, with nothing to review.
+        let before = ToolInfo {
+            says_destructive: None,
+            ..says.clone()
+        };
+        assert_eq!(tools_hash(&[before]), tools_hash(&[says]));
+    }
+
+    #[test]
     fn names_for_the_agent() {
         assert_eq!(slug_of("My Notes!"), "mynotes");
         assert_eq!(slug_of("élan"), "lan");
@@ -142,6 +173,7 @@ mod tests {
             output_schema: None,
             read_only: true,
             destructive: false,
+            says_destructive: None,
             screen: None,
             audience: Audience::Both,
         };

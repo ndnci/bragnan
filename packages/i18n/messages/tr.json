@@ -595,7 +595,8 @@
         "always": "Geri alana kadar.",
         "until": "{date} tarihine kadar.",
         "takeBack": "Geri al",
-        "takeBackOf": "Geri al: {action}"
+        "takeBackOf": "Geri al: {action}",
+        "service": "{service} ile ilgili her şey"
       },
       "find": {
         "words": "Bir eylem bul",
@@ -1553,6 +1554,7 @@
       "required": "Bu alan zorunludur.",
       "too_long": "Bu çok uzun.",
       "too_short": "Bu çok kısa.",
+      "destroys": "Hizmet, bu eylemin bir şeyi yok ettiğini söylüyor: bunu kendi başına izin verin, her şeyle birlikte değil.",
       "invalid": "Bu değer geçerli değil.",
       "unsupported": "Bu seçenek desteklenmiyor.",
       "contains_email": "Parolanıza e-posta adresinizi eklemeyin.",
@@ -1894,7 +1896,8 @@
       "riskInfo": {
         "low": "Zararsız: aksi karar vermediğiniz sürece size sormadan çalışır.",
         "sensitive": "Önce size sorar. Bir süreliğine veya kalıcı olarak da izin verebilirsiniz.",
-        "critical": "Her seferinde sorar: kalıcı olarak izin verilemez."
+        "critical": "Her seferinde sorar: kalıcı olarak izin verilemez.",
+        "service": "Bağlandığınız hizmette kalıcı olarak bir şeyi değiştirebilir veya silebilir. Önce size sorar; daha uzun süreliğine de izin verebilirsiniz."
       },
       "titleSeveral": "İzin ver: {action}? (×{count})",
       "what": "Ne yapmak istiyor",
@@ -1991,7 +1994,11 @@
         "always": "Her zaman",
         "anyAddress": "Site ne olursa olsun, herhangi bir adres.",
         "sameAction": "Bunu yapmak istediği her seferinde: {action}.",
-        "alwaysAbout": "Bunu, Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz."
+        "alwaysAbout": "Bunu, Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz.",
+        "everything": "{service} ile ilgili her şey",
+        "everythingAbout": "{service}'in geri alınamayacak olanlar da dahil her eylemi.",
+        "everythingAlways": "{service}'in bir şeyi yok ettiğini söylediği eylemler dışındaki her eylemi. Bunu, Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz.",
+        "everythingDestroys": "Buradan değil: hizmet, bu eylemin bir şeyi yok ettiğini söylüyor. Yukarıdan tek başına izin verin."
       },
       "search": {
         "why": "Burada bir arama hizmeti kurulu değil, bu yüzden Bragnan adresleri tahmin eder ve her biri için sorar. Bir arama hizmetiyle sayfaları kendi başına bulur ve çok daha az sorar.",
@@ -2037,6 +2044,8 @@
     },
     "screen": {
       "title": "{server} ekranı",
+      "about": "Bu hizmet, sonucunu kendi ekranında da gösterir. Burada kullanmak için açın.",
+      "earlier": "{count, plural, one {Önceki ekran (#)} other {Önceki ekranlar (#)}}",
       "sites": "{sites} kullanabilir",
       "gone": "Burada bir ekran vardı. Geldiği sunucuyla birlikte gitti.",
       "failed": "Bu ekran gösterilemedi.",
@@ -8832,7 +8841,7 @@
     },
     "readOnlyInfo": "Yalnızca bilgi arar, bu nedenle size sormadan çalışır.",
     "changesInfo": "Diğer uygulamada değişiklik yapabilir, bu nedenle önce size sorar.",
-    "destructiveInfo": "Şeyleri silebilir veya üzerine yazabilir, bu nedenle her seferinde size sorar.",
+    "destructiveInfo": "Bir şeyleri silebilir veya üzerine yazabilir, bu yüzden önce size sorar. Sorduğunda daha uzun süreliğine izin verebilirsiniz.",
     "screen": "Ekranlı",
     "screenInfo": "Sonucu, bu sunucunun bir sayfasında, yanıtın altında gösterilir. Bu sayfa Bragnan'dan ayrı tutulur: yalnızca bu sonucu alır.",
     "screenOnly": "Yalnızca ekranları için",

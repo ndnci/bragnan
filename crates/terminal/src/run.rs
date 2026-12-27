@@ -22,6 +22,8 @@ pub struct Approval {
     pub risk: String,
     pub summary: String,
     pub can_remember: bool,
+    /// The connected service it goes to, and whether everything of it can be allowed for good (ADR-0225).
+    pub service: Option<(String, bool)>,
     /// Asked because of an address that nobody gave: a longer answer is about any address.
     pub address: bool,
     pub site: Option<String>,
@@ -63,6 +65,7 @@ impl Approval {
             risk: text(&a["risk"]).unwrap_or_else(|| "sensitive".into()),
             summary: text(&a["summary"]).unwrap_or_default(),
             can_remember: a["can_remember"] == true,
+            service: text(&a["service"]["name"]).map(|name| (name, a["service"]["always"] == true)),
             address: a["reason"] == "unknown_address",
             site: text(&a["site"]),
             why: why(a),
@@ -537,6 +540,8 @@ pub fn listed(waiting: &Value, run: Option<&str>) -> Vec<Approval> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Said {
     Allow(&'static str),
+    /// The same for everything of the connected service.
+    AllowService(&'static str),
     Refuse,
     OneByOne,
 }
@@ -565,6 +570,26 @@ pub fn ways(asked: &[Approval]) -> Vec<(char, String, Said)> {
         ));
         ways.push(('h', format!("allow {what} for an hour"), Said::Allow("hour")));
         ways.push(('a', format!("always allow {what}"), Said::Allow("always")));
+        if let Some((name, always)) = &first.service {
+            let all = format!("everything with “{}”", short(&clean(name), 60));
+            ways.push((
+                'e',
+                format!("allow {all} until this request ends"),
+                Said::AllowService("request"),
+            ));
+            ways.push((
+                'f',
+                format!("allow {all} for an hour"),
+                Said::AllowService("hour"),
+            ));
+            if *always {
+                ways.push((
+                    'g',
+                    format!("always allow {all}, except what it says destroys something"),
+                    Said::AllowService("always"),
+                ));
+            }
+        }
     }
     if several {
         ways.push(('o', "answer one by one".to_owned(), Said::OneByOne));
@@ -589,6 +614,7 @@ pub async fn decide_all(client: &mut Client, mut waiting: Vec<Approval>, ink: In
                         None => return Ok(false),
                         // It covers the others too.
                         Some(Said::Allow(how)) if how != "once" => break,
+                        Some(Said::AllowService(_)) => break,
                         Some(_) => {}
                     }
                 }
@@ -662,6 +688,9 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
         let body = match said {
             Said::OneByOne => return Ok(Some(Said::OneByOne)),
             Said::Allow(how) => json!({ "approve": true, "remember": how, "all": asked.len() > 1 }),
+            Said::AllowService(how) => {
+                json!({ "approve": true, "remember": how, "service": true, "all": asked.len() > 1 })
+            }
             Said::Refuse => json!({ "approve": false, "all": asked.len() > 1 }),
         };
         return settle(client, &first.id, &body).await.map(|()| Some(*said));
@@ -973,6 +1002,17 @@ mod tests {
         assert!(ways(&run.approvals[1..])[1].1.contains("any address"));
         heard(&mut run, "approval.resolved", json!({ "approval_id": "a" }));
         assert_eq!(run.approvals.len(), 1);
+        // With a connected service: this action, or everything of it.
+        let mut asked = json!({ "approval_id": "c", "title": "Shop: Change", "risk": "critical", "can_remember": true,
+                                "service": { "name": "Shop", "always": true } });
+        heard(&mut run, "approval.requested", asked.clone());
+        // cspell:ignore yrhaefgn yrhaefn
+        assert_eq!(keys(&run.approvals[1..]), "yrhaefgn");
+        assert!(ways(&run.approvals[1..])[4].1.contains("everything with “Shop”"));
+        asked["approval_id"] = json!("d");
+        asked["service"]["always"] = json!(false);
+        heard(&mut run, "approval.requested", asked);
+        assert_eq!(keys(&run.approvals[2..]), "yrhaefn");
     }
 
     #[test]

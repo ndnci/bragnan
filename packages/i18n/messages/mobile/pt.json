@@ -341,7 +341,10 @@
     "anyAddress": "As outras opções são sobre qualquer endereço, independentemente do site.",
     "sameAction": "As outras opções são sobre toda a vez que ele quiser fazer isto.",
     "oneByOne": "Um por um",
-    "denyAll": "Recusar estes"
+    "denyAll": "Recusar estes",
+    "everything": "Tudo com {service}",
+    "everythingAbout": "Toda a ação de {service}, mesmo aquela que não pode ser desfeita. “Sempre” exclui aquelas que o serviço diz que destroem algo.",
+    "everythingDestroys": "Toda a ação de {service}. Não “sempre”: o serviço diz que esta destrói algo. Permita-a por si só, acima."
   },
   "inbox": {
     "approvals": "A aguardar a sua resposta",

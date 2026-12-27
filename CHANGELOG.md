@@ -6,6 +6,21 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Live
+- **Your inbox, your tables, your automations, your computers and the members of a space follow what changes at once**, on the web and on the
+  phone. They were read again every 5 to 30 seconds before, and the count of the inbox on the phone only when you came back to it. An open
+  page asks the server for much less while nothing changes, and no connection is added.
+
+### Services you connected
+- **Allow an action of a connected service for longer.** The arrow of **Allow** now works for the services you add (MCP): this action, or
+  **everything with** that service, until the request ends, for an hour, or always. Before, a service that said nothing of its actions was asked
+  about at every single one, and "always" was not kept. What you allowed is in **My Bragnan → Permissions**, to take back.
+  ([Approvals](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
+- **The screens of a service no longer fill the answer.** Only the last one is shown, folded to one line on a phone; those before it are behind
+  **Earlier screens**.
+
+## 0.17.0 — 2026-12-27
+
 ### Your requests
 - **A request that reached its limit says so, and stays that way.** After a cut of the network, or when you came back to the app in your browser, it
   could say "I am writing the answer" again although it waited for you, without the buttons to go on. **Give it more** is there again, and on a
