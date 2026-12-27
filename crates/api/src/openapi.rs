@@ -620,6 +620,8 @@ use crate::{error, routes};
         routes::automations::answer_proposal,
         routes::automations::set_script_always,
         routes::automations::set_schedule,
+        routes::automations::time_zones,
+        routes::automations::follow_time_zone,
         routes::purchases::list,
         routes::purchases::create,
         routes::purchases::delete,

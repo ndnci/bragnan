@@ -8,6 +8,18 @@ the rest your last name: correct it there if it is not right.
 
 In the terminal: `bragnan settings set first-name Ada`, and `last-name`. Or ask Bragnan to change it.
 
+## Your time zone
+
+Reminders, automations, quiet hours and what Bragnan calls "today" go by the time zone of **My Bragnan → Profile**.
+
+- **A new account takes the one of your device.** An account made by the installer or by a company directory did not know it: the first time you open Bragnan, it takes the time zone of the device you are on.
+- **When the two do not agree**, for example after a move, the home screen asks you once which one to follow. If you keep yours, it does not ask about that place again, on any device. It says nothing when both
+  show the same time all year, such as Paris and Brussels.
+- **Use this device's time zone**, under the list, takes it in one press.
+- **What is already planned** keeps the time zone it was made with. When you change yours, Bragnan asks whether to move it: each automation and reminder then keeps its hour on the clock, 08:00 stays 08:00.
+
+The phone app does the same, with the button in its **Settings**. In the terminal, `bragnan settings set timezone here` takes the one of the computer, and `--schedules-from UTC` also moves what goes by UTC. Or ask Bragnan to change it.
+
 ## Your picture
 
 Everyone on an instance is shown by a small round picture: in the menu of the avatar, in the

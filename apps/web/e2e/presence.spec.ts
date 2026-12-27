@@ -3190,6 +3190,62 @@ test("automations: a change is asked for from its page, in a request that knows 
   await expect(page.getByText("My automation “Weekly review” runs too often").first()).toBeVisible();
 });
 
+test("time zone: a device elsewhere asks once, then takes the account and what is planned with it", async () => {
+  const headers = { "x-csrf-token": await csrfToken() };
+  const me = async () => (await (await page.request.get("/api/v1/me")).json()).user as { timezone: string };
+  const before = (await me()).timezone;
+  const abroad = await page
+    .context()
+    .browser()!
+    .newContext({
+      baseURL: new URL(page.url()).origin,
+      storageState: await page.context().storageState(),
+      timezoneId: "Asia/Tokyo",
+    });
+  const away = await abroad.newPage();
+  await away.goto("/");
+  const bubble = away.getByTestId("sphere-speech");
+  await expect(bubble).toContainText("This device is on the time of “Tokyo”");
+  await away.screenshot({ path: "e2e/.results/time-zone-question.png" });
+  const kept = away.waitForResponse(
+    (r) => r.request().method() === "PATCH" && r.url().endsWith("/api/v1/me"),
+  );
+  await bubble.getByRole("button", { name: /^Keep “/ }).click();
+  expect((await kept).ok()).toBe(true);
+  await expect(bubble).toHaveCount(0);
+
+  // Not asked again; the settings still have the button.
+  await away.goto("/account");
+  const zone = away.getByTestId("device-zone");
+  await expect(zone).toContainText("This device is on the time of “Tokyo”.");
+  await expect(away.getByTestId("sphere-speech")).toHaveCount(0);
+  await zone.getByRole("button", { name: "Use this device’s time zone" }).click();
+  const planned = away.getByRole("dialog", { name: "Move what is planned to the new time zone?" });
+  await expect(planned).toContainText("08:00 stays 08:00");
+  await away.screenshot({ path: "e2e/.results/time-zone-planned.png" });
+  await planned.getByRole("button", { name: "Move them" }).click();
+  await expect(planned).toHaveCount(0);
+  await expect(away.getByText("The same time as this device.")).toBeVisible();
+  expect((await me()).timezone).toBe("Asia/Tokyo");
+  const left = async () =>
+    (await (await page.request.get("/api/v1/automations/time-zones")).json()).others as {
+      timezone: string;
+    }[];
+  await expect.poll(async () => (await left()).some((o) => o.timezone === before)).toBe(false);
+  await abroad.close();
+
+  // Home again, for the stories that follow.
+  const back = await page.request.patch("/api/v1/me", { headers, data: { timezone: before } });
+  expect(back.ok()).toBe(true);
+  const moved = await page.request.post("/api/v1/automations/time-zones", {
+    headers,
+    data: { from: "Asia/Tokyo" },
+  });
+  expect((await moved.json()).moved).toBeGreaterThan(0);
+  await page.goto("/");
+  await expect(page.getByTestId("sphere-speech").filter({ hasText: "time of" })).toHaveCount(0);
+});
+
 test("morning brief: set up, sent by hand, found among the automations, then removed", async () => {
   // The brief waits for the worker's next minute tick.
   test.setTimeout(180_000);

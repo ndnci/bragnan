@@ -12,6 +12,8 @@ export interface Speech {
   /** The colour of its edge, matching the sphere: `danger` (it cannot work), `warn` (it waits for you). */
   tone: "danger" | "warn" | "accent";
   action?: { label: string; onClick: () => void };
+  /** The other answer, when what it says is a question. */
+  other?: { label: string; onClick: () => void };
   /** Whether the person may hide it (the sphere keeps its colour). */
   dismissible?: boolean;
 }
@@ -48,7 +50,7 @@ export function SphereSpeech({
         >
           <p className="m-0 text-[13.5px] leading-snug">{speech.text}</p>
           {(speech.action || speech.dismissible) && (
-            <div className="mt-2.5 flex items-center gap-2">
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
               {speech.action && (
                 <Button
                   size="compact-sm"
@@ -58,6 +60,17 @@ export function SphereSpeech({
                   onClick={speech.action.onClick}
                 >
                   {speech.action.label}
+                </Button>
+              )}
+              {speech.other && (
+                <Button
+                  size="compact-sm"
+                  radius="xl"
+                  color="gray"
+                  variant="subtle"
+                  onClick={speech.other.onClick}
+                >
+                  {speech.other.label}
                 </Button>
               )}
               {speech.dismissible && (

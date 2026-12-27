@@ -20,6 +20,14 @@ its Conventional Commits.
   knows which one you mean, on the web, on the phone and in the terminal.
 - **Fixed:** on the phone, **Your computers** showed the name of a text instead of the text for coding agents, the mouse and the keyboard.
 
+### Your time zone
+- **The time zone comes from your device.** An account made by the installer had the one of the server, often UTC: the first device that opens Bragnan
+  now gives its own. ([Your time zone](https://github.com/ndnci/bragnan/blob/main/docs/guide/profile-and-spaces.md))
+- **When your clock and your account do not agree, the home screen asks once** which one to follow, and does not ask again if you keep yours. A button
+  in **My Bragnan → Profile** takes the time zone of the device.
+- **What is already planned can follow**, on the web, on the phone, in the terminal or by asking Bragnan: each automation and reminder keeps its hour on
+  the clock.
+
 ## 0.21.0 — 2026-12-27
 
 ### Notes and files together

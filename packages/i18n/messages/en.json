@@ -371,6 +371,15 @@
     },
     "language": "Language",
     "timezone": "Time zone",
+    "deviceZone": {
+      "ask": "This device is on the time of “{device}”, your account on the time of “{account}”. Which one should Bragnan go by?",
+      "use": "Use “{place}”",
+      "keep": "Keep “{place}”",
+      "here": "This device is on the time of “{place}”.",
+      "same": "The same time as this device.",
+      "take": "Use this device’s time zone",
+      "set": "Time zone: {place}"
+    },
     "firstName": "First name",
     "lastName": "Last name",
     "lastNameOptional": "Optional",
@@ -15615,6 +15624,11 @@
       "title": "Delete this comment?",
       "what": "The answers under it go with it. Nobody can bring them back.",
       "do": "Delete"
+    },
+    "schedules": {
+      "title": "Move what is planned to the new time zone?",
+      "what": "Automations and reminders that still go by the time of “{from}”: {count}. If you move them, each keeps its hour on the clock, in the time of “{to}”: 08:00 stays 08:00.",
+      "do": "Move them"
     }
   },
   "brief": {

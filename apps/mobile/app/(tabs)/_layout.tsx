@@ -13,6 +13,7 @@ import { LeaveDemo } from "@/ui/Demo";
 import { useTheme } from "@/ui/theme";
 import { MORNING_FOOT } from "@/presence/Morning";
 import { Text } from "@/ui/Text";
+import { ZoneQuestion } from "@/ui/ZoneQuestion";
 
 const tabs: IconName[] = ["chat", "inbox", "tasks", "files", "more"];
 
@@ -37,6 +38,7 @@ export default function TabsLayout() {
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <NoticeBanner />
+      <ZoneQuestion />
       <Tabs
         screenOptions={{
           headerStyle: { backgroundColor: theme.bg },

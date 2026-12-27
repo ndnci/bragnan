@@ -1,3 +1,4 @@
+import { cityOf } from "@bragnan/client/timeZone";
 import type { Option } from "./options";
 
 /** Every zone the browser knows, with `current` even when the browser names it otherwise. */
@@ -20,12 +21,6 @@ function named(tz: string, locale: string, timeZoneName: "longOffset" | "longGen
 export function offsetOf(tz: string, at = new Date()): string {
   const gmt = named(tz, "en-US", "longOffset", at);
   return gmt === "GMT" ? "UTC+00:00" : gmt.replace("GMT", "UTC");
-}
-
-/** `America/Indiana/Knox` reads "Knox, Indiana": the city first, then what tells two of them apart. */
-export function cityOf(tz: string): string {
-  const [, ...places] = tz.split("/");
-  return (places.length ? places.reverse().join(", ") : tz).replaceAll("_", " ");
 }
 
 /**

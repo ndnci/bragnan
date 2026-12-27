@@ -6,6 +6,7 @@ import { Stack, useRouter } from "expo-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { SUPPORT } from "@bragnan/client/support";
+import { cityOf } from "@bragnan/client/timeZone";
 import { unwrap } from "@bragnan/sdk";
 import { disablePush, enablePush, type PushState } from "@/native";
 import { glance } from "@/glance";
@@ -22,6 +23,7 @@ import { useTheme } from "@/ui/theme";
 import { VoiceSettings } from "@/ui/VoiceSettings";
 import { WakeSettings } from "@/ui/wake/WakeSettings";
 import { Text } from "@/ui/Text";
+import { useZone } from "@/zone";
 
 export default function Settings() {
   const t = useTranslations("settings");
@@ -33,6 +35,8 @@ export default function Settings() {
   const app = useApp();
   const choices = useChoices();
   const home = useLayout();
+  const zone = useZone();
+  const tz = useTranslations("shared.zone");
   const tl = useTranslations("shared.layout");
   const th = useTranslations("shared.health");
   const to = useTranslations("outside");
@@ -125,6 +129,18 @@ export default function Settings() {
           onChange={(tabNames) => void choose({ tabNames })}
         />
       </Row>
+      {zone.account && (
+        <>
+          <Row>
+            <Text style={{ flex: 1, color: theme.text, fontSize: 16 }}>{tz("label")}</Text>
+            <Text style={{ color: theme.muted, fontSize: 16 }}>{cityOf(zone.account)}</Text>
+          </Row>
+          {zone.device && <Note>{zone.same ? tz("same") : tz("here", { place: cityOf(zone.device) })}</Note>}
+          {zone.device && !zone.same && (
+            <Button kind="plain" label={tz("take")} busy={zone.saving} onPress={zone.follow} />
+          )}
+        </>
+      )}
       <Button
         kind="plain"
         label={t("guideAgain")}

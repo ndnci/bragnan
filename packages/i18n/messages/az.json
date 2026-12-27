@@ -371,6 +371,15 @@
     },
     "language": "Dil",
     "timezone": "Saat qurşağı",
+    "deviceZone": {
+      "ask": "Bu cihaz “{device}” saatı ilə, hesabınız isə “{account}” saatı ilə işləyir. Bragnan hansına uyğun işləsin?",
+      "use": "“{place}” istifadə et",
+      "keep": "“{place}” qalsın",
+      "here": "Bu cihaz “{place}” saatı ilə işləyir.",
+      "same": "Bu cihazla eyni saat.",
+      "take": "Bu cihazın saat qurşağını götür",
+      "set": "Saat qurşağı: {place}"
+    },
     "firstName": "Ad",
     "lastName": "Soyad",
     "lastNameOptional": "İstəyə bağlı",
@@ -15615,6 +15624,11 @@
       "title": "Bu şərhi silək?",
       "what": "Altındakı cavablar da onunla birlikdə gedir. Heç kim onları geri gətirə bilməz.",
       "do": "Sil"
+    },
+    "schedules": {
+      "title": "Planlaşdırılanlar yeni saat qurşağına keçirilsin?",
+      "what": "Hələ “{from}” saatı ilə işləyən avtomatlaşdırmalar və xatırlatmalar: {count}. Onları keçirsəniz, hər biri öz saatını saxlayır, amma “{to}” saatı ilə: 08:00 yenə 08:00 qalır.",
+      "do": "Keçir"
     }
   },
   "brief": {

@@ -371,6 +371,15 @@
     },
     "language": "Langue",
     "timezone": "Fuseau horaire",
+    "deviceZone": {
+      "ask": "Cet appareil est à l’heure de « {device} », votre compte à celle de « {account} ». Laquelle Bragnan doit-il suivre ?",
+      "use": "Prendre « {place} »",
+      "keep": "Garder « {place} »",
+      "here": "Cet appareil est à l’heure de « {place} ».",
+      "same": "La même heure que cet appareil.",
+      "take": "Récupérer le fuseau de cet appareil",
+      "set": "Fuseau horaire : {place}"
+    },
     "firstName": "Prénom",
     "lastName": "Nom",
     "lastNameOptional": "Optionnel",
@@ -15615,6 +15624,11 @@
       "title": "Supprimer ce commentaire ?",
       "what": "Les réponses en dessous sont supprimées avec lui. Personne ne peut les récupérer.",
       "do": "Supprimer"
+    },
+    "schedules": {
+      "title": "Passer ce qui est prévu au nouveau fuseau horaire ?",
+      "what": "Automatisations et rappels encore à l’heure de « {from} » : {count}. Si vous les déplacez, chacun garde son heure, mais à l’horloge de « {to} » : 08:00 reste 08:00.",
+      "do": "Les déplacer"
     }
   },
   "brief": {

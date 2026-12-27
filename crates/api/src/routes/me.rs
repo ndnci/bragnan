@@ -133,6 +133,11 @@ pub struct PreferencesDto {
     pub hidden_words: Vec<String>,
     /// Online models may read what their phone says of their health (ADR-0217). What comes from an iPhone stays out.
     pub health_online: bool,
+    /// The time zone was guessed when the account was made (by the installer, or for a company account): a client sets
+    /// the one of the device, without asking.
+    pub timezone_guessed: bool,
+    /// The time zone of a device they prefer not to follow: a client does not ask about it again. Empty for none.
+    pub timezone_kept: String,
     /// The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
     /// (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
     pub header: Vec<String>,
@@ -239,6 +244,8 @@ impl From<Me> for MeDto {
                     hide_personal: m.user.preferences.hide_personal,
                     hidden_words: m.user.preferences.hidden_words,
                     health_online: m.user.preferences.health_online,
+                    timezone_guessed: m.user.preferences.timezone_guessed,
+                    timezone_kept: m.user.preferences.timezone_kept,
                     header: m.user.preferences.header,
                 },
                 avatar,
@@ -365,6 +372,8 @@ pub struct UpdatePreferencesRequest {
     /// The whole list, empty for none; 2 to 80 characters each.
     pub hidden_words: Option<Vec<String>>,
     pub health_online: Option<bool>,
+    /// The time zone of a device not to follow, empty for none.
+    pub timezone_kept: Option<String>,
     /// The whole list, empty for none.
     pub header: Option<Vec<String>>,
 }
@@ -418,6 +427,7 @@ pub async fn update_me(
                 hide_personal: p.hide_personal,
                 hidden_words: p.hidden_words,
                 health_online: p.health_online,
+                timezone_kept: p.timezone_kept,
                 header: p.header,
             }),
         },
