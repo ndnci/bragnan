@@ -126,7 +126,7 @@ Es liest 24 davon: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemin
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan und  
 Chatbox. Was du hast, wird kurz zuvor gesichert, ein Import kann rückgängig gemacht werden, und Automatisierungen kommen pausiert an. Das ursprüngliche Archiv wird verschlüsselt aufbewahrt, bis du es löschst. Der [Leitfaden](docs/guide/import-from-another-assistant.md) erklärt, wie du die Datei von jedem einzelnen bekommst und was einige davon nicht enthalten.
 
-<!-- from 7792b6f347be -->
+<!-- from 13216164cee4 -->
 ## Was es macht
 
 - **Gedächtnis, das du sehen kannst.** Was es lernt, wird unter Themen und Projekten abgelegt, mit Herkunftsangabe. Du korrigierst es, exportierst es oder lässt es vergessen; der Privatmodus verhindert, dass es lernt.
@@ -135,6 +135,8 @@ Chatbox. Was du hast, wird kurz zuvor gesichert, ein Import kann rückgängig ge
 - **Ziele, die es im Auge behält.** Sage, was erreicht werden muss: es arbeitet Zug um Zug, prüft nach jedem und sagt dir, wenn es fertig ist oder wenn es dich braucht – innerhalb deines Budgets.
 - **Eigene Tabellen.** Bewerbungen, Interessenten, Lagerbestand, Ausgaben: die Spalten, die du wählst, angezeigt als Tabelle, Karten, Kalender oder Diagramm. Der Assistent und deine Automatisierungen füllen sie, zählen darin und fügen nie dasselbe zweimal hinzu. CSV- und Excel-Dateien sowie Exporte von Notion und Airtable kommen herein.
 - **Von der Aufnahme zu den Notizen.** Hänge ein Meeting oder eine Sprachnotiz an: Gesagtes wird mit Zeitstempeln verschriftlicht, dann zusammengefasst, mit Beschlüssen und Aufgaben.
+- **Nochmal fragen und vergleichen.** Ändere eine gesendete Nachricht und Bragnan antwortet von dort aus, die erste Version bleibt daneben erhalten. Gib dieselbe Frage mehreren Modellen und lies ihre Antworten nebeneinander, mit den Kosten jedes einzelnen.
+- **Ein Dolmetscher.** Zwei Personen, die keine gemeinsame Sprache teilen, sprechen jeweils ihre eigene: Bragnan schreibt und spricht es in der anderen und behält nichts davon.
 - **Jedes Modell, echte Budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, Gateways wie OpenRouter und Vercel AI Gateway, ein Dutzend Hosts offener Modelle, jeder OpenAI-kompatible Server oder Ollama. Fallbacks zwischen Modellen, Preise, die du festlegst, und Ausgabenlimits, die vor jedem Aufruf in der Datenbank geprüft werden.
 - **Modelle, die du selbst trainierst.** Ein kleines Modell auf einer deiner Tabellen, das zuerst sagt, ob es besser ist als eine Schätzung; ein Sprachmodell, das eine Aufgabe aus von dir korrigierten Beispielen lernt; ein Roboter, der in einer Simulation laufen lernt. Alle drei von einem Bildschirm aus oder durch Fragen.
 - **Oder Modelle auf deiner eigenen Hardware.** Mit einem Knopf lädt ein Administrator Modelle herunter, die auf dem Server laufen: Text, Bilder, Video, Musik, Sprache. Jedes sagt, ob dein Rechner es ausführen kann. Optional und nicht vorhanden, bis du danach fragst.

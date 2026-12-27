@@ -134,7 +134,7 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Lo que tienes se respalda justo antes, una importación se puede deshacer y las automatizaciones llegan pausadas. El archivo original se conserva cifrado hasta que lo elimines. La [guía](docs/guide/import-from-another-assistant.md) explica cómo obtener el archivo
 de cada uno y qué omiten algunos de ellos.
 
-<!-- from 7792b6f347be -->
+<!-- from 13216164cee4 -->
 ## Lo que hace
 
 - **Recuerdos que puedes ver.** Lo que aprende se archiva bajo temas y proyectos, con su origen.
@@ -149,6 +149,8 @@ de cada uno y qué omiten algunos de ellos.
   Archivos CSV y Excel, y exportaciones de Notion y Airtable, se importan.
 - **De una grabación a sus notas.** Adjunta una reunión o una nota de voz: lo que se dice se escribe con sus tiempos, luego se
   resume, con lo decidido y las tareas por hacer.
+- **Pregunta de nuevo y compara.** Cambia un mensaje que enviaste y Bragnan responde desde ahí, la primera versión guardada al lado. Dale la misma pregunta a varios modelos y lee sus respuestas lado a lado, con lo que costó cada una.
+- **Un intérprete.** Dos personas que no comparten un idioma hablan cada una el suyo: Bragnan lo escribe y lo dice en el otro, y no recuerda nada de ello.
 - **Cualquier modelo, presupuestos reales.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, pasarelas como
   OpenRouter y Vercel AI Gateway, una docena de servidores de modelos abiertos, cualquier servidor compatible con OpenAI, u
   Ollama. Fallbacks entre modelos, precios que tú fijas, y límites de gasto
