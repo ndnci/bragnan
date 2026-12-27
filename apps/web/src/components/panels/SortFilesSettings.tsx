@@ -53,7 +53,11 @@ export function SortFilesSettings() {
             leftSection={<IconFolderSymlink size={14} aria-hidden="true" />}
             loading={tidy.isPending}
             onClick={async () => {
-              const asked = { message: t("confirm", { count: loose }), confirmLabel: t("move"), danger: false };
+              const asked = {
+                message: t("confirm", { count: loose }),
+                confirmLabel: t("move"),
+                danger: false,
+              };
               if (!(await confirmAction(asked))) return;
               tidy.mutate(undefined, {
                 onSuccess: ({ files }) => notify.saved(t("moved", { count: files })),

@@ -267,7 +267,9 @@ export function Presence({ opening }: { opening?: string }) {
       try {
         for (const [i, { file, name, sent }] of files.entries()) {
           const id =
-            sent ?? (await uploadFile(file, { name, for_message: true }, (p) => setUploading((i + p) / files.length))).id;
+            sent ??
+            (await uploadFile(file, { name, for_message: true }, (p) => setUploading((i + p) / files.length)))
+              .id;
           attachments.push(id);
         }
       } catch (e) {

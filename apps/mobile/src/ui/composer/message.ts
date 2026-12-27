@@ -81,7 +81,9 @@ export async function uploadAll(
         continue;
       }
       const file = { uri: item.file.uri, name: uploadName(item, now) };
-      const kept = await uploadFile(session, file, { forMessage: true }, (p) => onProgress((i + p) / items.length));
+      const kept = await uploadFile(session, file, { forMessage: true }, (p) =>
+        onProgress((i + p) / items.length),
+      );
       ids.push(kept.id);
     }
     return ids;

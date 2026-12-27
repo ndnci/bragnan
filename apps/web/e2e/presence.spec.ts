@@ -3759,7 +3759,9 @@ test("composer: attached files go to Files and the agent receives them", async (
     .click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.getByLabel("Attached files").getByTestId("gone-file")).toContainText(/brief\.txt\s*Deleted/);
+  await expect(page.getByLabel("Attached files").getByTestId("gone-file")).toContainText(
+    /brief\.txt\s*Deleted/,
+  );
 });
 
 /** A paste event carrying what the clipboard holds, as the browser makes one. */
