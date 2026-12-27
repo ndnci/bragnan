@@ -14,7 +14,8 @@ export function FileNumber({
   /** On a picture. */ over?: boolean;
 }) {
   return (
-    <Tooltip label={hint} multiline maw={260}>
+    // Under the file: above it, the hint would hide the very file it is about.
+    <Tooltip label={hint} position="bottom" multiline maw={260}>
       <span
         data-file-number={n}
         className={`inline-flex h-[18px] min-w-[18px] shrink-0 cursor-default items-center justify-center rounded-full border border-line px-1 text-[11px] font-semibold leading-none text-ink tabular-nums ${
