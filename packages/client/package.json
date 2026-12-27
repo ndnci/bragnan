@@ -7,6 +7,9 @@
   "description": "What every Bragnan client shares: pairing checks, paired instances, token refresh and run streams.",
   "exports": {
     ".": "./src/index.ts",
+    "./health": "./src/health.ts",
+    "./notes": "./src/notes.ts",
+    "./together": "./src/together.ts",
     "./highlight": "./src/highlight.ts",
     "./acts": "./src/acts.ts",
     "./blocks": "./src/blocks.ts",

@@ -159,6 +159,9 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/runs", One(C::Ask)),
     (Write, "/approvals", One(C::Ask)),
     // Pausing one, or giving it up, is always possible.
+    // Whoever may no longer have calls joined still makes the assistant leave, and tidies the list.
+    (Delete, "/attended-calls", Nothing),
+    (Write, "/attended-calls", Nothing),
     (Delete, "/goals", Nothing),
     (Post, "/goals", One(C::Automations)),
     (Write, "/goals", One(C::Ask)),
@@ -172,6 +175,8 @@ const LINES: &[(On, &str, Needs)] = &[
     (Delete, "/mail/accounts", Nothing),
     (Delete, "/calendar/accounts", Nothing),
     (Delete, "/contacts/accounts", Nothing),
+    (Delete, "/bank", Nothing),
+    (Delete, "/health-data", Nothing),
     (Delete, "/drives/{id}", Nothing),
     (Delete, "/ways-out", Nothing),
     (Delete, "/oauth/connections", Nothing),
@@ -188,6 +193,8 @@ const LINES: &[(On, &str, Needs)] = &[
     (Write, "/mail/accounts", One(C::Connect)),
     (Write, "/calendar/accounts", One(C::Connect)),
     (Write, "/contacts", One(C::Connect)),
+    (Write, "/bank", One(C::Connect)),
+    (Write, "/health-data", One(C::Connect)),
     (Write, "/drives", One(C::Connect)),
     // Those of the instance ask for more: the handlers check it.
     (Write, "/ways-out", Any(&[C::Connect, C::Server])),

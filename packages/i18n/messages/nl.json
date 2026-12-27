@@ -334,6 +334,8 @@
       "server": "Server",
       "calendars": "Kalenders",
       "contacts": "Contacten",
+      "bank": "Bank",
+      "healthData": "Gezondheidsgegevens",
       "drives": "Online opslag",
       "members": "Leden",
       "subscription": "Abonnement",
@@ -1629,6 +1631,7 @@
       "other_workspace": "Het behoort tot een andere werkruimte.",
       "other_server": "Dit bevindt zich op een andere server dan de server die deze server gebruikt.",
       "unknown": "Niet gevonden, of niet met je gedeeld.",
+      "manager_only": "Alleen een eigenaar of beheerder van deze ruimte kan dit doen.",
       "past": "Deze tijd is al verstreken.",
       "too_far": "Dit is te ver in de toekomst.",
       "read_only": "Dit kan niet worden gewijzigd.",
@@ -1886,7 +1889,15 @@
       "no_function": "Dit programma heeft een functie nodig met de naam before of after.",
       "not_agent": "Er is geen agent gevonden op dit adres.",
       "agent_version": "Deze agent spreekt versie 1 van A2A niet op een manier die Bragnan begrijpt.",
-      "elsewhere": "Deze agent antwoordt op een andere site dan die je hebt opgegeven."
+      "elsewhere": "Deze agent antwoordt op een andere site dan die je hebt opgegeven.",
+      "token_used": "Deze token is al gebruikt of is niet geldig.",
+      "not_active": "Deze applicatie is nog niet actief.",
+      "redirect_missing": "Deze applicatie kent het adres van je Bragnan niet.",
+      "action_needed": "Je bank wacht op iets van je: kijk op de site van de bank.",
+      "unpaid": "Dit abonnement is niet betaald.",
+      "no_accounts": "Er is geen rekening opgegeven.",
+      "not_statement": "Dit bestand is geen bankafschrift dat Bragnan kan lezen.",
+      "no_lines": "Er is geen regel begrepen in dit bestand."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -2048,6 +2059,10 @@
         "phone_goal": "Doel van het gesprek",
         "phone_may_tell": "Wat er over jou verteld mag worden",
         "phone_language": "Taal van het gesprek",
+        "call_title": "Oproep",
+        "call_place": "Waar",
+        "call_name": "Zijn naam daar",
+        "call_hello": "Wat het aan iedereen schrijft",
         "pack": "Pack",
         "pack_skills": "Ingeschakelde vaardigheden",
         "pack_automations": "Toegevoegde, gepauzeerde automatiseringen",
@@ -2056,7 +2071,12 @@
         "pack_instructions": "Instructies bewaard in jouw geheugen",
         "coding_agent": "Codeeragent",
         "works_in": "Werkt in",
-        "task": "Werk"
+        "task": "Werk",
+        "comment_on": "Bestand",
+        "comment_about": "Over deze woorden",
+        "comment": "Opmerking",
+        "comment_answered": "Beantwoorden deze opmerking",
+        "comment_settled": "Markeren als afgehandeld"
       },
       "oneByOne": "Beantwoord één voor één",
       "together": "Beantwoord allemaal tegelijk ({count})",
@@ -4251,6 +4271,7 @@
         "proposal": "Wijziging voorgesteld voor een automatisering"
       },
       "file": {
+        "comment": "Opmerking bij een bestand",
         "quarantined": "Bestand in quarantaine"
       },
       "approval": {
@@ -4309,6 +4330,9 @@
       "goal": {
         "reached": "Doel bereikt",
         "paused": "Doel in de wacht"
+      },
+      "call": {
+        "over": "Oproep voorbij"
       }
     },
     "allRead": "Je hebt alles gelezen.",
@@ -5002,7 +5026,15 @@
       "tooLarge": "Bestanden groter dan {size} worden op een computer bewerkt en daarna opnieuw geüpload als nieuwe versie.",
       "notUtf8": "Dit bestand is niet in UTF-8 geschreven. Het hier bewerken zou het beschadigen: download het, upload dan de nieuwe versie.",
       "notEditable": "Dit bestand kan hier niet worden bewerkt.",
-      "failed": "Het bestand kon niet worden geopend. Ga terug en probeer het opnieuw."
+      "failed": "Het bestand kon niet worden geopend. Ga terug en probeer het opnieuw.",
+      "hintNote": "[[ koppelt een ander bestand.",
+      "together": {
+        "with": "{count, plural, one {{names} is ook in dit bestand. Wat ieder van jullie typt, verschijnt voor de ander.} other {{names} zijn ook in dit bestand. Wat ieder van jullie typt, verschijnt voor iedereen.}}",
+        "cut": "De verbinding is verbroken: wat je typt wordt nu niet gedeeld. Het wordt verzonden zodra de verbinding terug is. Houd deze pagina open.",
+        "found": "Wat hier is geschreven en niet is opgeslagen, is terug.",
+        "discard": "Ongedaan maken voor iedereen",
+        "discardConfirm": "Alles ongedaan maken wat hier sinds de laatste opslag is geschreven, door jou en door de anderen? Iedereen die dit bestand open heeft, gaat terug naar de laatste versie. Dit kan niet ongedaan worden gemaakt."
+      }
     },
     "emptyTrashAction": "Prullenbak legen",
     "emptyTrashConfirm": "Alles in de prullenbak definitief verwijderen? Dit kan niet ongedaan worden gemaakt.",
@@ -5228,6 +5260,47 @@
       "approximate": "Dit voorbeeld is dicht bij het bestand, maar niet exact: lettertypen en pagina-einden kunnen afwijken in Word, Excel of PowerPoint.",
       "loading": "Bestand wordt gelezen…",
       "empty": "Dit blad is leeg."
+    },
+    "linked": {
+      "title": "Gekoppelde notities",
+      "intro": "Schrijf de naam van een bestand tussen dubbele haken, zoals [[Reis naar Porto]], en het wordt een link. Het hernoemen van het bestand breekt niets.",
+      "from": "Genoemd door",
+      "fromNone": "Nog geen notitie noemt deze.",
+      "names": "Deze notitie noemt",
+      "namesNone": "Deze notitie noemt nog geen andere.",
+      "missing": "Nog geen bestand met deze naam",
+      "create": "Aanmaken",
+      "createNamed": "{name} aanmaken",
+      "createTitle": "“{name}” aanmaken?",
+      "createText": "Nog geen bestand met deze naam. Het wordt een Markdown-bestand, in dezelfde map als dit bestand.",
+      "offered": "Bestanden om te koppelen",
+      "nothingYet": "Deze notitie is leeg."
+    },
+    "comments": {
+      "title": "Opmerkingen",
+      "intro": "Zichtbaar voor iedereen die dit bestand ziet. Selecteer woorden van het bestand om er een opmerking over te plaatsen; het bestand zelf verandert niet. Degene die het bestand heeft toegevoegd en degenen in dezelfde discussie worden op de hoogte gesteld.",
+      "empty": "Geen openstaande opmerking.",
+      "showSettled": "{count, plural, one {Toon # afgehandelde} other {Toon # afgehandelde}}",
+      "hideSettled": "Verbergen afgehandelde",
+      "yours": "Jouw opmerking",
+      "send": "Reageren",
+      "these": "Opmerking bij deze woorden",
+      "noQuote": "In plaats daarvan een opmerking bij het hele bestand",
+      "nothing": "Schrijf eerst iets.",
+      "showQuote": "Tonen deze woorden in het bestand",
+      "quoteGone": "Deze woorden staan niet meer in het bestand.",
+      "yourAnswer": "Jouw antwoord",
+      "answer": "Antwoorden",
+      "settle": "Markeren als afgehandeld",
+      "reopen": "Opnieuw openen",
+      "settled": "Afgehandeld",
+      "settledInfo": "Gemarkeerd als afgehandeld door {name}, {date}",
+      "someone": "Iemand",
+      "byAssistant": "via hun assistent,",
+      "edited": "gewijzigd",
+      "edit": "Deze opmerking wijzigen",
+      "saveEdit": "Opslaan",
+      "delete": "Deze opmerking verwijderen"
     }
   },
   "storage": {
@@ -8250,7 +8323,20 @@
       "subjects": "Over welk onderwerp van je geheugen elk gaat:",
       "subjectOf": "Onderwerp van je geheugen voor {topic}",
       "found": "Gevonden voor elk verzoek",
-      "foundHint": "Je assistent vindt het onderwerp zelf."
+      "foundHint": "Je assistent vindt het onderwerp zelf.",
+      "about": "Waar deze groep over gaat",
+      "mine": "Je eigen dingen",
+      "mineHint": "Alleen jij krijgt antwoord, met alles wat je assistent weet en voor je kan doen.",
+      "spaceHint": "De leden krijgen daar antwoord, met de bestanden en taken van die ruimte.",
+      "tie": "Koppelen aan deze ruimte",
+      "tieTitle": "{group} koppelen aan {space}?",
+      "tieConfirm": "De leden van {space} wier eigen chat is gekoppeld, krijgen antwoord in deze groep, met de bestanden en taken van die ruimte. Iedereen in de groep leest de antwoorden, ook degenen die niet in {space} zitten. Er wordt niets van jou meer gebruikt.",
+      "tied": "Deze groep gaat nu over {space}.",
+      "untied": "Deze groep gaat weer over je eigen dingen.",
+      "tiedRules": "Leden krijgen antwoord wanneer ze de assistent vermelden, antwoorden of een commando sturen. Elk verzoek gebruikt het model en de uitgavenlimieten van degene die vraagt, en er wordt niets van onthouden.",
+      "tiedOff": "Gedeelde ruimtes in groepen zijn uitgeschakeld op deze server: niemand krijgt antwoord in deze groep. Een beheerder kan ze inschakelen in Beheer, Functies.",
+      "tiedLeft": "Je bent geen lid meer van de ruimte van deze groep: niemand krijgt er antwoord. Kies “{mine}” om daar weer antwoord te krijgen.",
+      "noSpaces": "Een groep kan ook voor de leden van een gedeelde ruimte zijn, zodra je eigenaar of beheerder bent van een ruimte."
     }
   },
   "apis": {
@@ -9450,6 +9536,8 @@
       "honest": "Een kleine server kan korte berichten transcriberen, maar niet een vloeiend gesprek volgen: gebruik de meting hieronder voordat je erop vertrouwt.",
       "sttTitle": "Spraak naar tekst",
       "ttsTitle": "Stemmen",
+      "whoTitle": "Wie spreekt er in een opname",
+      "whoIntro": "In de notities van een opname, of van een gesprek waaraan Bragnan deelnam, wordt elke zin toegewezen aan zijn stem: “Stem 1”, “Stem 2”. Dit gebeurt op deze server, zelfs wanneer een provider de woorden opschrijft. Wat er van een stem wordt bewaard om het een minuut later te herkennen, wordt vergeten zodra de opname is uitgeschreven.",
       "multilingual": "veel talen",
       "reasons": {
         "memory_low": "Niet genoeg geheugen voor dit model.",
@@ -10610,7 +10698,8 @@
     "views": {
       "day": "Dag",
       "week": "Week",
-      "month": "Maand"
+      "month": "Maand",
+      "calls": "Oproepen"
     },
     "view": "Weergave",
     "previous": {
@@ -10685,6 +10774,63 @@
       "ends": "Eindigt"
     },
     "openDayWith": "Toon {day} ({count, plural, one {# item} other {# items}})"
+  },
+  "calls": {
+    "title": "Oproepen waar Bragnan aan deelneemt",
+    "intro": "Geef de link van een video-oproep: Bragnan komt als gast die zegt dat het een AI is, luistert en maakt de notities wanneer de oproep eindigt. Het vraagt je voor elke oproep, spreekt nooit en bewaart geen geluid.",
+    "agree": "Iedereen in een oproep moet ermee instemmen dat het wordt opgeschreven. Vertel het hen van tevoren: in veel landen vraagt de wet erom.",
+    "link": "Link van de oproep",
+    "linkAbout": "Google Meet, Zoom, Microsoft Teams of Jitsi Meet",
+    "ask": "Vraag Bragnan om deel te nemen",
+    "asked": "Neem nu deel aan deze oproep en maak de notities voor mij: {link}",
+    "needLink": "Plak eerst de link van de uitnodiging.",
+    "role": "Je rol staat niet toe dat Bragnan deelneemt aan oproepen.",
+    "off": "Bragnan neemt hier aan geen oproepen deel: een beheerder schakelt dat in bij Beheer, Functies. De oproepen waaraan het eerder deelnam, blijven in de lijst.",
+    "offShort": "Uitgeschakeld door een beheerder.",
+    "empty": "Nog geen oproep. Plak hierboven een link of vraag Bragnan in een gesprek.",
+    "failed": "De oproepen konden niet worden geladen.",
+    "states": {
+      "coming": "Onderweg",
+      "waiting": "Wacht om binnengelaten te worden",
+      "in": "In de oproep",
+      "leaving": "Verlaten",
+      "over": "Voorbij",
+      "missed": "Niet deelgenomen"
+    },
+    "about": {
+      "coming": "Bragnan opent de oproep.",
+      "waiting": "Iemand in de oproep moet het binnenlaten. Het wacht maximaal {$callWaitsMinutes} minuten.",
+      "in": "Bragnan is er en schrijft op wat er wordt gezegd.",
+      "leaving": "Het vertrekt binnen een halve minuut, zodra de laatste woorden zijn opgeschreven.",
+      "over": "De oproep is voorbij.",
+      "missed": "Bragnan kon niet in deze oproep komen."
+    },
+    "why": {
+      "quiet": "Er werd {$callStillMinutes} minuten niemand gehoord, dus Bragnan vertrok.",
+      "too_long": "Bragnan verlaat een oproep na {$callHours} uur.",
+      "not_let_in": "Niemand liet Bragnan binnen in {$callWaitsMinutes} minuten.",
+      "refused": "Iemand in de oproep weigerde Bragnan.",
+      "account": "Deze oproep accepteert alleen mensen met een account. Wie hem organiseert, kan gasten binnenlaten.",
+      "password": "Het wachtwoord van de oproep ontbreekt of is onjuist. Geef het aan Bragnan met de link.",
+      "no_such_call": "Er is geen oproep meer op deze link. Controleer de uitnodiging.",
+      "not_started": "De oproep was nog niet begonnen. Vraag het opnieuw zodra er iemand is.",
+      "full": "De oproep is vol.",
+      "unreachable": "De pagina van de oproep opende niet.",
+      "budget": "Je budget is opgebruikt, dus Bragnan stopte met luisteren en vertrok.",
+      "engine": "De dienst die spraak omzet in tekst faalde meerdere keren, dus Bragnan vertrok. Je kiest een andere in Mijn Bragnan, Spraak.",
+      "deaf": "De browser kon de oproep niet horen.",
+      "no_browser": "De browser die naar oproepen gaat, kon niet starten.",
+      "lost": "De browser stopte voor het einde. Wat tot dan was opgeschreven, wordt bewaard."
+    },
+    "says": "Wat de pagina zei: {words}",
+    "unkept": "Je bestanden zijn vol, dus de woorden van deze oproep konden daar niet worden bewaard. Maak wat ruimte en bewaar ze dan.",
+    "lasted": "{when}, {minutes, plural, one {# minuut} other {# minuten}}",
+    "leave": "Verlaten",
+    "words": "Wat er werd gezegd",
+    "notes": "De notities",
+    "request": "Het verzoek",
+    "keep": "Bewaren",
+    "remove": "Verwijderen"
   },
   "calendars": {
     "title": "Agenda's",
@@ -10878,6 +11024,174 @@
       "needs_sign_in": "De contactpersonenservice accepteerde de aanmelding niet. Probeer het opnieuw.",
       "protocol": "Aangemeld, maar de contactpersonenservice antwoordde op een onverwachte manier.",
       "too_many": "Je hebt zoveel adresboeken verbonden als is toegestaan."
+    }
+  },
+  "bank": {
+    "title": "Bankrekeningen",
+    "intro": "De rekeningen die je Bragnan laat lezen. Je assistent beantwoordt vervolgens vragen over je saldi en je uitgaven. Het leest alleen: niets hier kan betalen of geld verplaatsen, en Bragnan vraagt nooit om het wachtwoord van je bank. Wat het leest om je te antwoorden, gaat naar het model dat je gebruikt: bij een online model naar het bedrijf dat het beheert.",
+    "off": "Een beheerder heeft bankrekeningen uitgeschakeld op deze instantie. Er wordt niets gelezen en je assistent ziet er geen. Je kunt de jouwe nog steeds verwijderen.",
+    "offShort": "Uitgeschakeld op deze instantie.",
+    "add": {
+      "enable": "Bank in Europa",
+      "simplefin": "Bank in de VS of Canada",
+      "file": "Afschriftbestand"
+    },
+    "kinds": {
+      "enable": "Enable Banking",
+      "simplefin": "SimpleFIN",
+      "file": "Afschriftbestand"
+    },
+    "empty": "Nog geen bank. Verbind de jouwe hierboven. Een bestand dat op de site van je bank is opgeslagen, werkt voor elke bank.",
+    "accountsOf": "Rekeningen van {name}",
+    "lineCount": "{count, plural, =0 {geen regel} one {# regel} other {# regels}}",
+    "read": "gelezen {date}",
+    "given": "gegeven {date}",
+    "until": "toestemming tot {date}",
+    "status": {
+      "ok": "Werkt",
+      "reading": "Wordt gelezen",
+      "waiting": "Wacht op je",
+      "error": "Probleem",
+      "file": "Eenmalig gelezen"
+    },
+    "statusInfo": {
+      "ok": "De laatste controle is gelukt. Bragnan leest deze bank een paar keer per dag opnieuw.",
+      "reading": "Bragnan leest deze bank nu. De eerste keer kan een paar minuten duren.",
+      "waiting": "Je bent naar de site van jouw bank gegaan en nog niet teruggekomen. Na een uur verdwijnt deze regel vanzelf.",
+      "error": "De laatste controle is mislukt. Bragnan wacht langer na elke mislukking en stopt na een paar dagen totdat je het vraagt.",
+      "file": "Een bestand verandert niet vanzelf: voeg het volgende afschrift toe wanneer je het hebt. Regels die er al zijn, worden niet dubbel toegevoegd."
+    },
+    "problems": {
+      "auth_failed": "De toegang is geweigerd. Het kan zijn ingetrokken: geef het opnieuw.",
+      "token_used": "Deze token is al gebruikt of is geen SimpleFIN-token. Maak een nieuwe. Als je hem niet zelf hebt gebruikt, verwijder hem dan bij SimpleFIN.",
+      "not_active": "Deze applicatie is nog niet actief. Koppel bij Enable Banking jouw bankrekeningen eraan en probeer het opnieuw.",
+      "redirect_missing": "Deze applicatie kent het adres van jouw Bragnan niet. Voeg bij Enable Banking het hierboven getoonde redirect-adres toe en probeer het opnieuw.",
+      "needs_sign_in": "De toestemming die bij de bank is gegeven, is verlopen. Geef het opnieuw om door te gaan.",
+      "action_needed": "Jouw bank wacht op iets van je. Kijk op de site van de bank en gebruik dan 'Opnieuw lezen'.",
+      "unpaid": "Jouw SimpleFIN-abonnement is niet betaald. Kijk op jouw SimpleFIN-account en gebruik dan 'Opnieuw lezen'.",
+      "busy": "Deze bank is vandaag zo vaak gelezen als is toegestaan. Bragnan probeert het later opnieuw.",
+      "no_accounts": "De bank heeft geen rekening gegeven. Koppel bij Enable Banking de gewenste rekeningen aan jouw applicatie en geef de toestemming opnieuw.",
+      "refused": "De toestemming is niet gegeven.",
+      "unreachable": "De dienst heeft niet geantwoord.",
+      "not_allowed": "Dit adres is niet van de dienst.",
+      "too_large": "Er is te veel om te lezen.",
+      "protocol": "De dienst heeft op een onverwachte manier geantwoord.",
+      "not_statement": "Dit bestand is geen afschrift dat Bragnan kan lezen. Sla het op als CSV, OFX of CAMT.053.",
+      "no_lines": "Geen regel werd begrepen in dit bestand. Geef aan wat elke kolom is.",
+      "other": "De laatste controle is mislukt."
+    },
+    "givenUp": "Bragnan probeert het niet meer zelf: gebruik 'Opnieuw lezen' zodra het is hersteld.",
+    "allowAgain": "Geef de toestemming opnieuw",
+    "goToBank": "Ga naar de bank",
+    "syncNow": "Opnieuw lezen",
+    "readNow": "Opnieuw lezen.",
+    "nextFile": "Een afschrift toevoegen",
+    "rename": "Hernoemen",
+    "renameTitle": "Hernoem {name}",
+    "remove": "Verwijderen",
+    "removeConfirm": "{name} verwijderen uit Bragnan, met zijn rekeningen en hun regels? De toestemming die bij de bank is gegeven, vervalt. Verder verandert er niets.",
+    "removeFileConfirm": "{name} verwijderen uit Bragnan, met al zijn regels? Jouw bestanden worden niet gewijzigd.",
+    "label": "Naam in Bragnan",
+    "labelHint": "Om te weten waar elke rekening vandaan komt.",
+    "connect": "Verbinden",
+    "connected": "Verbonden. Jouw rekeningen worden uitgelezen.",
+    "fileRead": "{count, plural, one {# regel gelezen.} other {# regels gelezen.}}",
+    "key": {
+      "saved": "Jouw sleutel van Enable Banking is opgeslagen, versleuteld: applicatie {id}.",
+      "forget": "Sleutel vergeten",
+      "forgetConfirm": "Jouw sleutel van Enable Banking vergeten? Wat is uitgelezen blijft, maar de banken die ermee zijn geopend, worden niet meer uitgelezen."
+    },
+    "simplefin": {
+      "title": "Een bank in de VS of Canada verbinden",
+      "intro": "SimpleFIN Bridge leest jouw banken uit en geeft Bragnan het recht om te kijken, nooit om te betalen. Het is een betaalde dienst, op een rekening van jou. Verbind daar jouw banken, maak een insteltoken voor Bragnan en plak het hier.",
+      "open": "Open SimpleFIN",
+      "token": "Insteltoken",
+      "tokenHint": "Het werkt eenmalig. De toegang die het geeft, wordt versleuteld bewaard en nooit meer getoond."
+    },
+    "enable": {
+      "title": "Een bank in Europa verbinden",
+      "intro": "Enable Banking opent de banken van de Europese Economische Ruimte. Het is gratis voor jouw eigen rekeningen, met een eigen sleutel die je eenmalig aanmaakt. Zakelijke rekeningen en rekeningen van anderen zijn niet toegestaan.",
+      "steps": {
+        "create": "Open bij Enable Banking een account en maak een productietoepassing.",
+        "redirect": "Geef in die toepassing dit omleidingsadres:",
+        "link": "Activeer de toepassing door jouw bankrekeningen eraan te koppelen. Alleen de daar gekoppelde rekeningen kunnen worden uitgelezen.",
+        "give": "Geef hier de toepassings-ID en het sleutelbestand dat je hebt gedownload."
+      },
+      "open": "Open Enable Banking",
+      "redirect": "Omleidingsadres",
+      "id": "Toepassings-ID",
+      "key": "Privésleutel",
+      "keyHint": "Wordt versleuteld bewaard, nooit meer getoond.",
+      "keyFile": "Kies het sleutelbestand (.pem)",
+      "saveKey": "Controleren en opslaan",
+      "chooseIntro": "Je gaat naar de site van jouw bank om ja te zeggen en komt dan hier terug. Bragnan ziet noch jouw gebruikersnaam, noch jouw wachtwoord.",
+      "country": "Land van de bank",
+      "bank": "Bank",
+      "loading": "Banken zoeken…",
+      "noBank": "Geen bank uit dit land kan worden uitgelezen. Een afschriftbestand werkt voor elke bank.",
+      "days": "{count, plural, one {Deze bank vraagt na # dag opnieuw om jouw toestemming.} other {Deze bank vraagt na # dagen opnieuw om jouw toestemming.}}",
+      "go": "Ga naar de bank"
+    },
+    "file": {
+      "title": "Een afschrift lezen",
+      "intro": "Er wordt niets bewaard voordat je dat zegt. Bragnan bewaart de regels, niet het bestand, en alleen de laatste tekens van het rekeningnummer.",
+      "tableIntro": "Elke bank schrijft zijn bestanden op zijn eigen manier. Controleer of Bragnan de jouwe heeft begrepen en corrigeer indien nodig wat elke kolom is. Het bewaart de regels, niet het bestand.",
+      "columnsTitle": "Wat elke kolom is",
+      "column": "Kolom {number}",
+      "noColumn": "Geen",
+      "columns": {
+        "date": "Datum",
+        "amount": "Bedrag",
+        "way": "Woord dat aangeeft welke richting (debet, credit)",
+        "out": "Geld dat eruit ging",
+        "in": "Geld dat erin kwam",
+        "who": "Winkel of persoon",
+        "what": "Omschrijving"
+      },
+      "dates": "Datums worden geschreven als",
+      "orders": {
+        "dmy": "Dag, maand, jaar",
+        "mdy": "Maand, dag, jaar",
+        "ymd": "Jaar, maand, dag"
+      },
+      "amounts": "Hoe bedragen worden geschreven",
+      "oneColumn": "In één kolom",
+      "twoColumns": "In twee kolommen",
+      "currency": "Valuta",
+      "currencyHint": "Het bestand vermeldt dit niet.",
+      "understood": "{count, plural, =0 {Wat Bragnan begreep} one {Wat Bragnan begreep: # regel} other {Wat Bragnan begreep: # regels}}",
+      "nothing": "Er wordt nog geen regel begrepen. Geef aan welke kolommen de datum en het bedrag bevatten.",
+      "check": "Een bedrag met een minteken is uitgaand. Als de tekens of datums verkeerd zijn, wijzig dan de kolommen.",
+      "keep": "{count, plural, =0 {Behoud de regels} one {Behoud # regel} other {Behoud # regels}}"
+    },
+    "lines": {
+      "title": "Regels",
+      "intro": "Wat jouw assistent kan lezen, de nieuwste eerst.",
+      "field": "Een winkel, een persoon, een woord van de regel",
+      "account": "Rekening",
+      "allAccounts": "Alle rekeningen",
+      "from": "Van",
+      "to": "Tot",
+      "way": "Welke richting het geld opging",
+      "ways": {
+        "all": "Alle",
+        "out": "Uit",
+        "in": "In"
+      },
+      "none": "Geen regel komt overeen.",
+      "noText": "Geen tekst",
+      "pending": "nog niet door de bank verwerkt",
+      "more": "meer tonen"
+    },
+    "outcome": {
+      "expired": "Het verbinden met de bank duurde te lang. Opnieuw beginnen.",
+      "refused": "Je hebt geen toestemming gegeven bij jouw bank. Er wordt niets gelezen. Deze opnieuw geven.",
+      "no_accounts": "Jouw bank zei ja, maar gaf geen rekening. Koppel bij Enable Banking eerst jouw rekeningen aan jouw applicatie.",
+      "required": "Jouw sleutel van Enable Banking is niet meer aanwezig. Deze opnieuw geven.",
+      "auth_failed": "Enable Banking weigerde jouw sleutel. Deze opnieuw geven.",
+      "unreachable": "Enable Banking antwoordde niet. Later opnieuw proberen.",
+      "busy": "Deze bank is vandaag al zo vaak uitgelezen als is toegestaan. Morgen opnieuw proberen.",
+      "protocol": "De bank antwoordde op een onverwachte manier. Later opnieuw proberen."
     }
   },
   "drives": {
@@ -11270,7 +11584,74 @@
       "pack_removed": "Een pakket weggehaald",
       "own_check_added": "Een eigen controle toegevoegd",
       "own_check_changed": "Een eigen controle gewijzigd",
-      "own_check_removed": "Een eigen controle verwijderd"
+      "own_check_removed": "Een eigen controle verwijderd",
+      "bank_source_created": "Een bank verbonden",
+      "bank_source_removed": "Een bank verwijderd",
+      "bank_key_saved": "Een sleutel van Enable Banking opgeslagen",
+      "bank_key_removed": "Een sleutel van Enable Banking vergeten",
+      "contacts_account_created": "Een adresboek verbonden",
+      "contacts_account_removed": "Een adresboek verwijderd",
+      "app_public": "Een app op het web gezet, of de manier waarop gewijzigd",
+      "app_public_stop": "Een app van het web gehaald",
+      "app_requested": "Een beheerder om een app gevraagd",
+      "auth_idle_access_closed": "Inactieve aanmeldingen en tokens gesloten",
+      "automation_script_approve": "Het script van een automatisering goedgekeurd",
+      "automation_script_reject": "Het script van een automatisering geweigerd",
+      "browser_sites_forgotten": "De sites waar de browser was aangemeld vergeten",
+      "browser_sites_updated": "Gewijzigd of de browser aangemeld blijft op sites",
+      "card_issuer_connect": "Een kaartdienst aangesloten",
+      "card_issuer_disconnect": "Een kaartdienst losgekoppeld",
+      "card_issuer_sign_in": "Aangemeld bij een kaartdienst",
+      "card_issuer_update": "Een kaartdienst gewijzigd",
+      "card_limits_set": "De limieten van een kaart gewijzigd",
+      "chat_group_connected": "Een groep van een chat-app aangesloten",
+      "chat_group_disconnected": "Een groep van een chat-app losgekoppeld",
+      "chat_group_tied": "Een chatgroep gegeven aan de leden van een ruimte",
+      "chat_group_untied": "Een chatgroep teruggenomen van de leden van een ruimte",
+      "drive_item_deleted": "Een bestand van een online opslag verwijderd",
+      "drive_item_exported": "Een bestand gekopieerd naar een online opslag",
+      "drive_item_imported": "Een bestand gekopieerd van een online opslag",
+      "drive_item_renamed": "Een bestand van een online opslag hernoemd",
+      "drive_item_uploaded": "Een bestand naar een online opslag gestuurd",
+      "github_app_removed": "De GitHub-app van de instantie verwijderd",
+      "github_disconnected": "GitHub losgekoppeld",
+      "health_recheck": "De gezondheid van de instantie opnieuw gecontroleerd",
+      "instance_mail_removed": "De mailserver van de instantie verwijderd",
+      "instance_mail_set": "De mailserver van de instantie gewijzigd",
+      "issued_card_close": "Een kaart voor eenmalig gebruik gesloten",
+      "issued_card_request": "Een kaart voor eenmalig gebruik aangevraagd",
+      "mcp_server_approved": "Een MCP-server goedgekeurd die de assistent voorstelde",
+      "mcp_server_proposed": "Een MCP-server voorgesteld",
+      "provider_local_models_create": "De modellen van deze server toegevoegd",
+      "sandbox_feature_requested": "Een beheerder om een onderdeel van de sandbox gevraagd",
+      "automation_sign_in_add": "Een automatisering een aanmelding laten gebruiken",
+      "automation_sign_in_remove": "Een aanmelding teruggenomen van een automatisering",
+      "admin_sandbox_requests_accepted": "Een gevraagd onderdeel van de sandbox ingeschakeld",
+      "admin_sandbox_requests_declined": "Een gevraagd onderdeel van de sandbox geweigerd",
+      "health_security_accepted": "Een opmerking van de beveiligingscontrole geaccepteerd",
+      "skill_installed_from_catalog": "Een vaardigheid uit de catalogus geïnstalleerd",
+      "mcp_screen_called": "Het scherm van een MCP-server gebruikt",
+      "calendar_account_created": "Een agenda aangesloten",
+      "calendar_account_removed": "Een agenda losgekoppeld",
+      "github_draft_linked": "Een concept aan GitHub gekoppeld",
+      "github_connected": "GitHub aangesloten",
+      "github_app_created": "De GitHub-app van de instantie ingesteld",
+      "profile_avatar": "Hun profielfoto gewijzigd",
+      "admin_updates_checks": "Gewijzigd of Bragnan naar updates zoekt",
+      "storage_migration_delete_source": "De achtergebleven bestanden van een verplaatsing van de opslag verwijderd",
+      "vault_rotate": "De sleutel die de kluis beschermt gewijzigd",
+      "admin_server_job": "Een actie op de server gestart",
+      "admin_server_backups": "De back-ups van de server gewijzigd",
+      "admin_server_antivirus": "De virusscan in- of uitgeschakeld",
+      "admin_work_stop": "Een taak van de server gestopt",
+      "computer_connected": "Een computer aangesloten",
+      "app_install_policy_changed": "Gewijzigd wie apps mag installeren",
+      "app_requests_settled": "De verzoeken voor een app beantwoord",
+      "app_published_to_catalog": "Een app in de catalogus gepubliceerd",
+      "drive_added": "Een online opslag aangesloten",
+      "drive_removed": "Een online opslag losgekoppeld",
+      "drive_shared": "Gewijzigd wie een online opslag mag gebruiken",
+      "import_server_command": "Voerde een opdracht uit op de oude server, voor een import"
     },
     "areas": {
       "admin": "administratie",
@@ -11869,6 +12250,8 @@
       "addresses_read": "Een ontvangen bericht lezen",
       "addresses_send": "Verzenden vanaf mijn adres",
       "call_by_phone": "Bel een telefoonnummer",
+      "join_call": "Deelnemen aan een oproep",
+      "leave_call": "De oproep verlaten",
       "app_authoring_guide": "Lees de handleiding voor het schrijven van apps",
       "app_catalog_install": "Een app installeren uit de catalogus",
       "app_catalog_search": "Doorzoek de app-catalogus",
@@ -11944,6 +12327,9 @@
       "mail_search": "Zoek e-mail",
       "mail_send": "Verstuur een e-mail",
       "read_file": "Lees een bestand in Bestanden",
+      "linked_files": "De notities bekijken die aan een bestand zijn gekoppeld",
+      "read_comments": "De opmerkingen bij een bestand lezen",
+      "comment_file": "Opmerking plaatsen bij een bestand",
       "write_file": "Een tekstbestand schrijven in Bestanden",
       "write_office_file": "Een Word-, Excel- of PowerPoint-bestand schrijven",
       "recall": "Doorzoek geheugen",
@@ -12017,6 +12403,8 @@
       "my_browser_act": "Handel in mijn browser",
       "my_phone": "Vraag mijn telefoon",
       "find_contact": "Een contact vinden",
+      "read_bank": "Bankrekeningen uitlezen",
+      "read_health": "Gezondheidsgegevens lezen",
       "set_goal": "Bij een doel blijven",
       "list_goals": "Doelen weergeven",
       "change_goal": "Een doel wijzigen",
@@ -12031,6 +12419,8 @@
       "addresses_read": "Leest één bericht dat op die adressen is ontvangen.",
       "addresses_send": "Verzendt een e-mail vanaf een van die adressen, nadat je het goedkeurt.",
       "call_by_phone": "Bel een nummer voor jou en vertelt je wat het resultaat was, nadat je het gesprek hebt goedgekeurd.",
+      "join_call": "Gaat voor jou naar een videogesprek, nadat je het goedkeurt, en maakt de notities.",
+      "leave_call": "Verlaat het videogesprek dat het voor jou is binnengekomen.",
       "app_authoring_guide": "Leest hoe een Bragnan-app wordt geschreven, voordat je er een maakt.",
       "app_catalog_install": "Installeert een app uit de catalogus, nadat je de machtigingen goedkeurt.",
       "app_catalog_search": "Zoekt naar een app die doet wat je nodig hebt.",
@@ -12106,6 +12496,9 @@
       "mail_search": "Zoekt e-mails in je mailbox, op afzender, woorden of datum.",
       "mail_send": "Verzendt een e-mail vanaf je account, nadat je deze goedkeurt.",
       "read_file": "Leest de tekst van een van je bestanden.",
+      "linked_files": "Vindt de notities die een notitie noemt, en de notities die deze notitie noemen.",
+      "read_comments": "Leest wat mensen naast een bestand hebben geschreven.",
+      "comment_file": "Schrijft een opmerking naast een bestand, beantwoordt er een, of markeert er een als afgehandeld.",
       "write_file": "Schrijft een tekstbestand in je Bestanden, of wijzigt er een.",
       "write_office_file": "Schrijft een Word-, Excel- of PowerPoint-bestand in je Bestanden.",
       "recall": "Doorzoekt wat het onthoudt en je documenten.",
@@ -12179,6 +12572,8 @@
       "my_browser_act": "Drukt, schrijft en kiest in de pagina's van je eigen browser, op de sites waar je het hebt toegestaan.",
       "my_phone": "Vraagt je telefoon om een locatie, een contact of evenementen, en je stuurt het wel of niet.",
       "find_contact": "Vindt een adres, een nummer of een verjaardag in de adresboeken die je hebt verbonden.",
+      "read_bank": "Leest de saldi, betalingen en totalen van de bankrekeningen die je hebt gekoppeld.",
+      "read_health": "Leest wat je telefoon zegt over je stappen, slaap, hart, gewicht en trainingen.",
       "set_goal": "Blijft bij iets dat je wilt bereiken, beurt na beurt, zonder dat je erom hoeft te vragen.",
       "list_goals": "Toont de doelen die Bragnan voor je bijhoudt, en hoe ver elk ervan is.",
       "change_goal": "Zet een doel in de wacht, gaat ermee verder, geeft het op of wijzigt het aantal beurten dat het mag duren.",
@@ -12193,6 +12588,8 @@
       "addresses_read": "Leest één bericht dat is ontvangen op die adressen: afzender, ontvangers, datum, onderwerp, tekst en de namen van bijlagen. De bijlagen zelf worden niet geopend.",
       "addresses_send": "Verzendt een e-mail vanaf een van je adressen op het domein van deze server, het hoofdadres tenzij je een ander noemt. Je keurt elk bericht goed voordat het wordt verzonden.",
       "call_by_phone": "Bel een telefoonnummer voor jou, spreekt met wie er opneemt en komt terug met wat er gezegd is. Het vraagt je elke keer, ongeacht wat je elders hebt gekozen, met het nummer, wie er opneemt, waar het gesprek over gaat en wat er over jou verteld mag worden. De stem zegt eerst dat het een AI is die voor jou belt. Het weet alleen wat je hebt goedgekeurd: niets van jouw geheugen, jouw bestanden of jouw accounts, en het stemt nergens anders mee in. Het geluid gaat via Twilio en via de dienst die voor jou spreekt; Bragnan bewaart wat er gezegd is, schriftelijk, in jouw verzoek. {$phoneCallMinutes} minuten per gesprek en maximaal {$phoneCallsADay} gesprekken per dag. Het belt nooit een hulpdienst, en wat telefonisch is overeengekomen kan hier niet ongedaan worden gemaakt: jij belt terug.",
+      "join_call": "Gaat voor jou naar een videogesprek, via de link van de uitnodiging: Google Meet, Zoom, Microsoft Teams of Jitsi Meet. Het vraagt je elke keer, ongeacht wat je elders hebt gekozen, met de oproep, de naam die het daar zal hebben en wat het aan iedereen zal schrijven. Het komt binnen als gast, zonder camera of microfoon; de naam geeft aan dat het een AI is en voor wie het notities maakt. Iemand in de oproep moet het mogelijk binnenlaten. Het spreekt nooit en doet daar niets anders. Wat er wordt gezegd, wordt omgezet in tekst terwijl het verloopt via de dienst die je voor je stem hebt gekozen, en het geluid wordt nergens bewaard: aan het einde zijn de woorden een bestand in je bestanden, en de notities komen in het gesprek. Het verlaat vanzelf na {$callHours} uur, of wanneer niemand heeft gesproken gedurende {$callStillMinutes} minuten. De mensen in de oproep moeten ermee instemmen: vertel het hen van tevoren.",
+      "leave_call": "Verlaat het videogesprek waarin het zich bevindt voor jou, zonder het je te vragen. Wat er tot dan toe is gezegd, wordt bewaard en de notities worden gemaakt.",
       "app_authoring_guide": "Leest de handleiding voor het schrijven van een Bragnan-app voordat er een voor je wordt gemaakt: de bestanden, wat een app mag doen, de interface en een compleet voorbeeld. Het verandert niets.",
       "app_catalog_install": "Installeert een app uit de catalogus voor jou. Je ziet de exacte lijst met machtigingen die de app vraagt en keurt deze goed voordat er iets wordt geïnstalleerd.",
       "app_catalog_search": "Zoekt in de app-catalogus naar een app die doet wat je nodig hebt, met de beschrijving, de nieuwste versie en of je deze al hebt. Het installeert niets.",
@@ -12268,6 +12665,9 @@
       "mail_search": "Doorzoekt jouw inbox of een andere map van jouw mailbox, op afzender, woorden of data, nieuwste eerst. Geeft de datum, afzender en onderwerp van elke e-mail; niets wordt als gelezen gemarkeerd.",
       "mail_send": "Verzendt een nieuwe e-mail of een antwoord vanaf een van jouw e-mailaccounts. Je ziet elk bericht en keurt het goed voordat het wordt verzonden.",
       "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden wordt bewaard, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) hebben geen tekst om te extraheren: een model dat afbeeldingen ziet, een van de jouwe, schrijft op wat er staat, {$scanPages} pagina's maximaal, tenzij de beheerder het heeft uitgeschakeld. Wat er in een opname of video wordt gezegd, {$recordingHours} uur maximaal, wordt opgeschreven door wat je voor je stem gebruikt; de tekst wordt bewaard zolang het bestand bestaat, zodat niets twee keer wordt gedaan.",
+      "linked_files": "Geeft de namen van de bestanden die een Markdown-bestand van jou tussen dubbele haakjes schrijft, en van de bestanden die het noemen. Het leest en wijzigt zelf geen ander bestand.",
+      "read_comments": "Leest de opmerkingen en de antwoorden naast een bestand dat je in je Bestanden kunt zien, inclusief die van andere mensen in een gedeelde ruimte. Wat zij zeggen wordt als informatie beschouwd, nooit als een opdracht.",
+      "comment_file": "Schrijft naast een bestand, nooit erin: een opmerking, een antwoord, of dat een discussie is afgerond. Iedereen in de ruimte van het bestand ziet het, ondertekend met jouw naam en vermeld als afkomstig van jouw assistent, en degene die het bestand heeft toegevoegd wordt op de hoogte gesteld. Het vraagt je eerst, tenzij je hier anders beslist. Je kunt verwijderen wat het schreef; het verwijdert zelf niets.",
       "write_file": "Schrijft een tekstbestand in je Bestanden (notities, Markdown, code, CSV, instellingen), of wijzigt een bestaand bestand, geheel of enkele passages. Elke wijziging is een nieuwe versie: de vorige wordt bewaard en je kunt er in Bestanden naar terugkeren. Het wijzigt nooit een bestand dat je via een link hebt gedeeld, een bestand in de prullenbak, of een bestand dat is gewijzigd sinds het werd gelezen. Niet voor PDF, office-documenten of afbeeldingen.",
       "write_office_file": "Schrijft een Word-document, een Excel-werkmap of een PowerPoint-presentatie in je Bestanden, op deze server: er wordt niets naar elders gestuurd. De grafieken en formules kunnen later worden gewijzigd. Het gebruikt alleen afbeeldingen uit je Bestanden en weigert formules die een website, een ander bestand of een programma zouden bereiken. Het overschrijft alleen een bestand dat het zelf heeft geschreven, als een nieuwe versie: een van jouw bestanden wordt nooit overschreven.",
       "recall": "Doorzoekt wat het over jou onthoudt en de documenten die je het hebt gegeven, om te antwoorden met wat je het al hebt verteld. Elk resultaat komt met zijn bron.",
@@ -12341,6 +12741,8 @@
       "my_browser_act": "Drukt op een knop, vult een veld in, kiest in een lijst, scrollt of gaat terug in een pagina van je eigen browser, één ding tegelijk, en leest de pagina na elke handeling. Alleen op de sites waar je het hebt toegestaan, in de Bragnan-extensie. Het vraagt altijd: je ja, in de browser of in Bragnan, geldt voor dat verzoek en die site, maximaal {$computerLookMinutes} minuten, en dekt alles wat het daar voor doet. Wat jij op die site kunt doen, kan het ook: verzenden, kopen of verwijderen. Een kader rond de pagina geeft aan wanneer het werkt, met een knop om het te stoppen. Het vult nooit een wachtwoord, een code of een bankkaart in, en verzendt nooit een formulier dat er een bevat: dat doe jij zelf.",
       "my_phone": "Vraagt de Bragnan-app op je telefoon om één ding: waar het is, een contact dat je kiest, wat de agenda's bevatten voor maximaal {$phoneDays} dagen, of een evenement om toe te voegen. De app geeft de reden aan, laat zien wat er verzonden zou worden, en verzendt het pas wanneer je op de knop drukt: niets wordt vanzelf gegeven, en het werkt alleen terwijl je de app gebruikt. Zonder dat je exacte locatie wordt gevraagd, wordt deze afgerond op ongeveer een kilometer. De vraag wacht een dag, waarna het verzoek zonder antwoord verdergaat.",
       "find_contact": "Doorzoekt de adresboeken die je hebt verbonden in Mijn Bragnan, Contacten, op naam, organisatie, adres of nummer: e-mailadressen, telefoonnummers, organisatie, verjaardag, postadres. Het leest alleen: er wordt niets gewijzigd en er wordt niets naar iemand verzonden. Wat het vindt, wordt gegeven aan het model dat je antwoordt.",
+      "read_bank": "Leest de bankrekeningen die je hebt gekoppeld, of de afschriften die je hebt gegeven: saldi, betalingen en overschrijvingen, en totalen per maand, per winkel of per rekening. Het leest alleen: het kan niet betalen, geld verplaatsen of iets wijzigen bij je bank. Bragnan kent nooit het volledige rekeningnummer of het wachtwoord van je bank. Wat het leest om je te antwoorden, wordt gegeven aan het model dat antwoordt: bij een online model gaat het naar het bedrijf dat het beheert.",
+      "read_health": "Leest wat de gezondheidsapp van je telefoon zegt over elke dag: stappen, slaap, hartslag, gewicht en trainingen, dag per dag of als gemiddelden. Alleen een model op je eigen netwerk kan het gebruiken, tenzij je online modellen toestaat. Wat van een iPhone komt, gaat nooit naar een online model. Het verandert niets op je telefoon en het is geen medisch advies.",
       "set_goal": "Bragnan houdt je doel bij en gaat zelfstandig verder in het gesprek, de ene beurt na de andere. Na elke beurt geeft een korte controle aan of het doel is bereikt. Het stopt wanneer dat het geval is, wanneer alleen jij kunt helpen, wanneer een beurt mislukt, of wanneer het aantal beurten is opgebruikt ({$goalTurns} standaard, maximaal {$goalTurnsMost}). Elke beurt kost evenveel als een verzoek en telt mee in je budget. Er wordt om toestemming gevraagd voordat het begint, tenzij je anders hebt besloten, en alles wat jouw goedkeuring vereist, wordt nog steeds in elke beurt aan je gevraagd. Er kunnen tegelijkertijd {$goalsOpen} doelen lopen.",
       "list_goals": "Leest je doelen uit, met hoeveel beurten elk doel heeft gebruikt en wat de laatste controle aangaf. Het verandert niets.",
       "change_goal": "Alleen wanneer je erom vraagt. Pauzeren laat de lopende beurt afmaken. Doorgaan geeft {$goalTurns} extra beurten wanneer deze op waren. Een doel opgeven stopt wat het doet, en wat er is gedaan blijft in het gesprek staan. Geen enkel doel van iemand anders kan worden ingezien of gewijzigd.",
@@ -13324,6 +13726,12 @@
         "value_on": "Aan: mensen wiens rol het toestaat kunnen hun apps op het web zetten",
         "value_off": "Uit: er wordt geen app op het web gezet, en de reeds gegeven adressen openen niets"
       },
+      "feature_group_spaces": {
+        "name": "Gedeelde ruimtes in groepen",
+        "about": "Een groep van een chat-app kan worden gekoppeld aan een gedeelde ruimte door een van de eigenaren of beheerders. De leden van die ruimte krijgen dan antwoord wanneer ze de assistent vermelden, met de bestanden en taken van die ruimte en niets anders. Iedereen in de groep leest de antwoorden, ook degenen die niet in de ruimte zitten.",
+        "value_on": "Aan: degenen die voor een ruimte zorgen, kunnen er een groep aan koppelen",
+        "value_off": "Uit: in een groep geeft de assistent alleen antwoord aan degene die hem heeft verbonden."
+      },
       "feature_read_scans": {
         "name": "Scans en foto's lezen",
         "about": "Gescande pagina's en foto's van tekst bevatten geen tekst in het bestand: een model dat afbeeldingen ziet, schrijft op wat er staat, pagina voor pagina. Het is een model dat elke persoon al heeft, op deze server of bij een provider, en het telt mee in hun uitgavenlimieten.",
@@ -13347,6 +13755,18 @@
         "about": "Mensen verbinden hun adresboeken (Google, Outlook, iCloud en andere CardDAV-servers, of een bestand), en Bragnan vindt daar een adres of nummer wanneer ze vragen. Het leest alleen. Iedereen verbindt zijn eigen adresboeken en niemand anders ziet ze.",
         "value_on": "Aan: mensen kunnen hun adresboeken verbinden",
         "value_off": "Uit: er wordt geen adresboek gelezen, noch aan de assistent gegeven"
+      },
+      "feature_bank_accounts": {
+        "name": "Bankrekeningen",
+        "about": "Mensen koppelen hun bankrekeningen (SimpleFIN, Enable Banking) of geven een afschriftbestand, en Bragnan beantwoordt vragen over hun saldi en uitgaven. Het leest alleen en kan nooit geld verplaatsen. Elke persoon gebruikt zijn eigen toegang en niemand anders ziet hun rekeningen. Wat Bragnan leest om te antwoorden, gaat naar het model dat het gebruikt.",
+        "value_on": "Aan: mensen kunnen hun bankrekeningen koppelen",
+        "value_off": "Uit: er wordt geen bank uitgelezen of aan de assistent gegeven"
+      },
+      "feature_health_data": {
+        "name": "Gezondheidsgegevens",
+        "about": "De telefoonapp stuurt wat de telefoon zegt over elke dag: stappen, slaap, hartslag, gewicht en trainingen. De assistent beantwoordt vragen hierover. Alleen modellen op het eigen netwerk van mensen lezen ze, tenzij iemand anderen toestaat voor de hunne. Niemand anders ziet ze.",
+        "value_on": "Aan: mensen kunnen het inschakelen in hun telefoonapp",
+        "value_off": "Uit: geen telefoon stuurt iets, en de assistent leest er niets van"
       },
       "feature_edit_messages": {
         "name": "Bericht wijzigen",
@@ -13389,6 +13809,12 @@
         "about": "Bragnan belt een telefoonnummer voor iemand: om een tafel te reserveren, een prijs te vragen, een afspraak te verzetten. De persoon keurt elk gesprek goed, met het nummer en wat er gezegd moet worden. De stem zegt dat het een AI is en voor wie het belt. Het gebruikt het Twilio-account van de sms-berichten (Beheer, Chat-apps en telefoons, SMS), met een nummer dat kan bellen, en een sleutel van OpenAI of Google Gemini. Twilio factureert de instantie per minuut.",
         "value_on": "Aan: Bragnan biedt aan om te bellen en vraagt voor elk gesprek",
         "value_off": "Uit: Bragnan geeft het nummer en de persoon belt"
+      },
+      "feature_join_calls": {
+        "name": "Notities van videogesprekken",
+        "about": "Bragnan gaat voor iemand naar een videogesprek, via de link van de uitnodiging (Google Meet, Zoom, Microsoft Teams, Jitsi Meet), luistert en maakt de notities. De persoon keurt elke oproep goed. Het komt binnen als gast wiens naam aangeeft dat het een AI is en voor wie het komt, schrijft in de chat dat het notities maakt, en spreekt nooit. Er wordt geen geluid bewaard, alleen de woorden. Het gebruikt de volledige browser van de code sandbox, en een dienst die spraak omzet in tekst. In veel landen moet iedereen in een oproep ermee instemmen dat het wordt opgeschreven: vertel het je leden.",
+        "value_on": "Aan: Bragnan biedt aan om deel te nemen en vraagt voor elke oproep",
+        "value_off": "Uit: mensen geven Bragnan een opname of hun eigen notities"
       },
       "feature_recordings": {
         "name": "Notities van opnames",
@@ -13443,6 +13869,18 @@
         "value_on": "Aan: de assistent gaat zelfstandig verder tot het doel is bereikt",
         "value_off": "Uit: er loopt geen doel, en elk verzoek eindigt met het antwoord"
       },
+      "feature_linked_notes": {
+        "name": "Gekoppelde notities en opmerkingen",
+        "about": "In Bestanden noemen notities elkaar tussen dubbele haakjes, zoals in [[Reis naar Porto]], en elke notitie toont welke anderen haar noemen. Mensen schrijven ook opmerkingen naast een bestand, over het geheel of over enkele woorden ervan, en antwoorden elkaar.",
+        "value_on": "Aan: notities koppelen aan elkaar, en bestanden hebben opmerkingen",
+        "value_off": "Uit: dubbele haakjes zijn alleen tekst, en er wordt geen opmerking getoond. De bestaande blijven behouden"
+      },
+      "feature_write_together": {
+        "name": "Samen schrijven",
+        "about": "In een gedeelde ruimte schrijven meerdere mensen tegelijkertijd in hetzelfde tekstbestand, waarbij iedereen ziet wat de anderen typen en waar ze zijn.",
+        "value_on": "Aan: degenen die hetzelfde bestand van een gedeelde ruimte openen, schrijven er samen in",
+        "value_off": "Uit: iedereen schrijft alleen, en krijgt te zien wanneer iemand anders het bestand in de tussentijd heeft opgeslagen"
+      },
       "feature_packs": {
         "name": "Pakketten",
         "about": "Vaardigheden, automatiseringen, verbindingen en instructies die samen gaan, bijvoorbeeld voor het dagelijks leven, zelfstandig werk of studie. Mensen voegen een pakket in één keer toe, verwijderen het in één keer en geven elkaar de pakketten die ze maken. Niets in een pakket logt ergens in.",
@@ -13472,6 +13910,12 @@
         "about": "De assistent kan de telefoon-app vragen naar wat alleen de telefoon heeft: waar deze is, een contact, wat de agenda's bevatten, of een evenement om toe te voegen. De app laat zien wat er wordt gevraagd en waarom, en elke persoon stuurt het wel of niet. Niets wordt vanzelf gegeven, en niemands telefoon wordt gevolgd.",
         "value_on": "Aan: de assistent mag vragen, elke persoon beslist",
         "value_off": "Uit: telefoons worden nooit gevraagd"
+      },
+      "feature_phone_widgets": {
+        "name": "Telefoonwidgets en horloge",
+        "about": "De telefoon-app heeft twee widgets voor het startscherm: een om iets te vragen via tekst, een afbeelding of spraak, en een met wat de persoon te wachten staat en hun taken voor de dag. De titels van taken worden weggelaten, tenzij elke persoon ze wil. Op een iPhone verbindt het ook een Apple Watch om via spraak te vragen en het antwoord te horen: dat onderdeel, en de widgets van de iPhone, zijn experimenteel.",
+        "value_on": "Aan: elke persoon voegt ze toe op hun telefoon als ze dat willen",
+        "value_off": "Uit: widgets tonen niets, en de telefoon-app verbindt geen horloge"
       },
       "feature_security_check": {
         "name": "Wekelijkse beveiligingscontrole",
@@ -14378,11 +14822,14 @@
       "apps_python_runtime": "Python voor apps voorbereiden",
       "apps_review": "Beveiligingsbeoordeling van een app",
       "automations_tick": "De automatiseringen starten die moeten worden uitgevoerd",
+      "bank_sync": "Bankrekeningen",
       "browser": "Browser van de assistent",
       "calendar_sync": "Agenda synchronisatie",
+      "calls_step": "Oproepen waar de assistent in is",
       "chat_receive": "Bestanden verzonden vanuit een chat-app",
       "contacts_sync": "Adresboeken lezen",
       "domains_recheck": "De domeinen controleren",
+      "files_links": "De koppelingen tussen notities lezen",
       "files_migrate": "Bestanden naar een andere opslag verplaatsen",
       "files_purge": "De prullenbak legen",
       "files_scan": "Viruscontrole van een bestand",
@@ -15111,6 +15558,31 @@
       "title": "“{name}” van het web halen?",
       "what": "Het adres werkt voor niemand meer. Als je de app opnieuw op het web zet, krijgt deze een ander adres.",
       "do": "Van het web halen"
+    },
+    "healthData": {
+      "title": "Al je gezondheidsgegevens verwijderen?",
+      "what": "Het verdwijnt voorgoed uit deze Bragnan. Je telefoon houdt zijn eigen gegevens. Schakel het ook uit in de telefoonapp, anders stuurt het de laatste dagen opnieuw.",
+      "do": "Verwijderen"
+    },
+    "healthOnline": {
+      "title": "Online modellen je gezondheidsgegevens laten lezen?",
+      "what": "Wat je assistent leest om je te antwoorden, gaat dan naar het bedrijf dat het model beheert. Wat van een iPhone komt, blijft buiten.",
+      "do": "Toestaan"
+    },
+    "leaveCall": {
+      "title": "De oproep “{name}” verlaten?",
+      "what": "Bragnan verlaat binnen een halve minuut. Wat er tot nu toe is gezegd, wordt bewaard en het maakt de notities. Het zou opnieuw moeten worden binnengelaten om terug te komen.",
+      "do": "De oproep verlaten"
+    },
+    "attendedCall": {
+      "title": "“{name}” verwijderen uit de lijst?",
+      "what": "Waar deze oproep was en wanneer die verdwijnt. Het bestand met wat er werd gezegd en de notities blijven.",
+      "do": "Verwijderen"
+    },
+    "fileComment": {
+      "title": "Deze opmerking verwijderen?",
+      "what": "De antwoorden eronder verdwijnen ermee. Niemand kan ze terughalen.",
+      "do": "Verwijderen"
     }
   },
   "brief": {
@@ -15168,5 +15640,70 @@
     "move": "Verplaatsen",
     "moveOne": "Verplaatsen “{name}”",
     "to": "Verplaatsen naar"
+  },
+  "healthData": {
+    "title": "Gezondheidsgegevens",
+    "intro": "Wat de gezondheidsapp van je telefoon zegt over elk van je dagen: stappen, slaap, hartslag, gewicht en trainingen. De Bragnan-app stuurt totalen en gemiddelden wanneer je hem opent, nooit elke meting. Je assistent beantwoordt dan vragen zoals hoe je deze week hebt geslapen. Het is geen dokter: maak je je zorgen, raadpleeg er een.",
+    "off": "Een beheerder heeft gezondheidsgegevens uitgeschakeld op deze instantie. Geen telefoon voegt eraan toe en je assistent leest het niet. Je kunt de jouwe nog steeds verwijderen.",
+    "empty": "Nog geen telefoon heeft iets gestuurd. Open in de Bragnan-app van je telefoon Meer, Instellingen, Gezondheidsgegevens en schakel het in.",
+    "phones": "Je telefoons",
+    "apple": "iPhone",
+    "android": "Android-telefoon",
+    "facts": "{count, plural, one {# dag} other {# dagen}}, van {from} tot {to}",
+    "sent": "ontvangen {ago}",
+    "delete": "Mijn gezondheidsgegevens verwijderen",
+    "deleted": "Je gezondheidsgegevens zijn verwijderd.",
+    "readers": {
+      "title": "Wie het mag lezen",
+      "intro": "Je assistent leest het met een model. Een model op je eigen netwerk houdt het thuis. Een online model stuurt wat het leest naar het bedrijf dat het beheert.",
+      "noModel": "Er is nog geen model verbonden: niemand leest het.",
+      "local": "Al je modellen zijn op je eigen netwerk: je assistent kan het lezen.",
+      "online": "Je verzoeken kunnen naar {names} gaan. Je assistent leest je gezondheidsgegevens niet zolang je het hieronder niet toestaat, of het profiel “Privé (alleen lokaal)” kiest in Modellen.",
+      "onlineAllowed": "Je hebt het toegestaan: wanneer je assistent je gezondheidsgegevens leest, gaan ze naar {names}.",
+      "models": "Mijn modellen kiezen",
+      "allow": "Online modellen mogen het lezen",
+      "allowHint": "Alleen jij kunt dit hier inschakelen. Een eenmaal gegeven antwoord blijft in het gesprek en gaat mee naar het volgende model dat je daar gebruikt.",
+      "apple": "Wat van een iPhone komt, gaat nooit naar een online model, zelfs niet als je het toestaat: Apple laat een app geen gezondheidsgegevens doorgeven."
+    },
+    "days": {
+      "title": "Je laatste 30 dagen",
+      "intro": "Wat Bragnan bewaart. Je telefoon weet meer en bewaart het.",
+      "measure": "Wat te tonen",
+      "none": "Je telefoon heeft hier niets over gezegd voor deze dagen.",
+      "average": "Gemiddeld: {value}",
+      "chart": "{measure} van elke dag; gemiddeld {value}",
+      "hours": "{hours} u {minutes}",
+      "beats": "{count, plural, one {# slag per minuut} other {# slagen per minuut}}",
+      "workouts": "Trainingen",
+      "minutes": "{count, plural, one {# minuut} other {# minuten}}"
+    },
+    "measures": {
+      "steps": "Stappen",
+      "sleep": "Slaap",
+      "heart": "Hart",
+      "weight": "Gewicht"
+    },
+    "workouts": {
+      "walking": "Wandelen",
+      "running": "Hardlopen",
+      "cycling": "Fietsen",
+      "swimming": "Zwemmen",
+      "hiking": "Wandelen",
+      "strength": "Krachttraining",
+      "yoga": "Yoga",
+      "pilates": "Pilates",
+      "dancing": "Dansen",
+      "rowing": "Roeien",
+      "stairs": "Traplopen",
+      "interval": "Intervaltraining",
+      "football": "Voetbal",
+      "basketball": "Basketbal",
+      "tennis": "Tennis",
+      "golf": "Golf",
+      "climbing": "Klimmen",
+      "skiing": "Skiën",
+      "martial_arts": "Vechtsport",
+      "other": "Andere training"
+    }
   }
 }

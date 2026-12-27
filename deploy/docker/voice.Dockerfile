@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Bragnan voice service (VO-001, ADR-0031): whisper.cpp for speech to text, Piper for text to
-# speech, behind a small Node server. Runs as a non-root user (uid 10001, like the server image, so
+# speech, sherpa-onnx to tell voices apart (ADR-0226), behind a small Node server. Runs as a non-root user (uid 10001, like the server image, so
 # the shared token file works the same way), read-only, with models on a volume;
 # it needs no internet (the Bragnan server sends it the models an administrator chooses).
 # Multi-arch (amd64, arm64). Every downloaded source is checked against its SHA-256.
@@ -50,6 +50,33 @@ RUN set -eu; \
     tar -xzf piper.tar.gz; \
     rm piper.tar.gz
 
+FROM ${BUILD_IMAGE} AS sherpa
+ARG TARGETARCH
+ARG SHERPA_VERSION=2.0.4
+ARG SHERPA_SHA256=0e843137db4beaf61519041dbb3e319055e1c5e6f89f89f47fe69f8f3a806c8a
+ARG SHERPA_SHA256_AMD64=12ea991d3532b9f0780071e52d706ff744b3badacd54600652ea667e9a98c7ab
+ARG SHERPA_SHA256_ARM64=ac29f524c3746ad7f3ec97c5a6ee90fdae5b4bcf74c08aae558f8f89f3d26a19
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /out
+RUN set -eu; \
+    case "${TARGETARCH:-amd64}" in \
+      amd64) native=sherpa-onnx-linux-x64; sum="${SHERPA_SHA256_AMD64}" ;; \
+      arm64) native=sherpa-onnx-linux-arm64; sum="${SHERPA_SHA256_ARM64}" ;; \
+      *) echo "unsupported architecture ${TARGETARCH}"; exit 1 ;; \
+    esac; \
+    # The library and its native part, one beside the other, as it looks for it.
+    get() { \
+      curl -fsSL -o package.tgz "https://registry.npmjs.org/$1/-/$1-${SHERPA_VERSION}.tgz"; \
+      echo "$2  package.tgz" | sha256sum -c -; \
+      mkdir "$1"; \
+      tar -xzf package.tgz -C "$1" --strip-components=1 --no-same-owner; \
+      rm package.tgz; \
+    }; \
+    get sherpa-onnx-node "${SHERPA_SHA256}"; \
+    get "$native" "$sum"
+
 FROM ${NODE_IMAGE}
 # upgrade: the Debian security fixes published since the base image was built. The service runs
 # with node alone: npm, npx and corepack (and the packages they carry) are removed.
@@ -63,15 +90,17 @@ RUN apt-get update \
     && useradd --system --uid 10001 --user-group --home-dir /var/lib/bragnan-voice --create-home bragnan-voice
 COPY --from=whisper /out/ /opt/whisper/
 COPY --from=piper /out/piper/ /opt/piper/
+COPY --from=sherpa /out/ /opt/sherpa/
 WORKDIR /opt/bragnan-voice
 COPY services/voice/catalog.json ./
 COPY services/voice/src/ ./src/
-RUN chmod -R a+rX /opt/whisper /opt/piper /opt/bragnan-voice
+RUN chmod -R a+rX /opt/whisper /opt/piper /opt/sherpa /opt/bragnan-voice
 ENV VOICE_BIND=0.0.0.0:8096 \
     VOICE_MODELS_DIR=/var/lib/bragnan-voice/models \
     VOICE_WHISPER=/opt/whisper/bin/whisper-server \
     VOICE_PIPER=/opt/piper/piper \
     VOICE_FFMPEG=/usr/bin/ffmpeg \
+    VOICE_SHERPA=/opt/sherpa/sherpa-onnx-node/sherpa-onnx.js \
     LD_LIBRARY_PATH=/opt/whisper/bin
 USER 10001:10001
 EXPOSE 8096

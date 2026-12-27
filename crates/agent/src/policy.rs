@@ -128,6 +128,10 @@ pub async fn read_outside_content(tx: &mut Tx, root: Uuid, tools: &[String]) -> 
              OR EXISTS (
                     SELECT 1 FROM runs r JOIN automation_runs ar ON ar.id = r.automation_run_id
                      WHERE r.id = $1 AND ar.outside_content)
+             -- Asked in a group (ADR-0221): the model is shown what others wrote there.
+             OR EXISTS (
+                    SELECT 1 FROM runs r JOIN conversations v ON v.id = r.conversation_id
+                     WHERE r.id = $1 AND v.space_id IS NOT NULL)
              -- Told, handed or given as a result by a request that had read some (ADR-0173).
              OR EXISTS (SELECT 1 FROM run_words w WHERE w.run_id = $1 AND w.outside)
              -- What an earlier turn of the same goal took in (ADR-0193): nobody looked at it in between.

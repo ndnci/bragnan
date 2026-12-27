@@ -648,8 +648,8 @@ pub async fn question(
     let summary = cut(summary, 1900);
     let id = new_id();
     let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, expires_at, batch_id, question, server_state)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $1, $11, $12) RETURNING {COLUMNS}"
+        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, expires_at, batch_id, question, server_state, tool_title)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $1, $11, $12, left($13, 300)) RETURNING {COLUMNS}"
     )))
     .bind(id)
     .bind(scope.tenant_id)
@@ -663,6 +663,7 @@ pub async fn question(
     .bind(OffsetDateTime::now_utc() + APPROVAL_TTL)
     .bind(sqlx::types::Json(&wants.asks))
     .bind(&wants.state)
+    .bind(def.title)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;

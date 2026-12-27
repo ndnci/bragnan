@@ -70,6 +70,15 @@ pub const ALL: &[Command] = &[
     Command::Unlink,
 ];
 
+/// What is answered in a group tied to a shared space, whoever of its members writes it.
+const IN_SPACE: &[Command] = &[
+    Command::New,
+    Command::Stop,
+    Command::Retry,
+    Command::Here,
+    Command::Help,
+];
+
 impl Command {
     /// What is written after the slash: the same in every language, as chat apps only take these letters.
     pub fn name(self) -> &'static str {
@@ -251,6 +260,8 @@ pub async fn connect(
         _ => title,
     };
     match places::connect(db, link, &link.external_id, title, every).await {
+        // Only what mentions the assistant, about that space: nothing else to choose from here.
+        Ok(g) if g.space_id.is_some() => return about_space(db, link, g.space_id).await,
         Ok(_) => {}
         Err(e) if e.kind == ErrorKind::Conflict => return Ok(Outgoing::text(w.group_taken)),
         Err(e) => return Err(e),
@@ -280,6 +291,34 @@ pub async fn connect(
         );
     }
     Ok(Outgoing::text(said.join("\n\n")))
+}
+
+/// Whether a command is answered in a group. In one tied to a shared space, everybody of that space may use those that are
+/// about the conversation; the others are about the things of whoever writes, and only who connected it takes it away.
+pub fn suits(command: Command, group: &Group, link: &Link) -> bool {
+    match command {
+        _ if group.space_id.is_none() => true,
+        Command::Unlink => group.user_id == link.user_id,
+        c => IN_SPACE.contains(&c),
+    }
+}
+
+/// What `/here` answers to a member of the space a group is tied to.
+pub async fn about_space(db: &Db, link: &Link, space: Option<Uuid>) -> Result<Outgoing, Error> {
+    let mut tx = db.scoped(link.scope()).await?;
+    let who = person(&mut tx).await?;
+    let name = space_name(&mut tx, space).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Outgoing::text(fill(who.words().group_space, &[("space", &name)])))
+}
+
+async fn space_name(tx: &mut Tx, space: Option<Uuid>) -> Result<String, Error> {
+    let name: Option<String> = sqlx::query_scalar("SELECT name FROM workspaces WHERE id = $1")
+        .bind(space)
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(name.unwrap_or_default())
 }
 
 /// Who asks, and how to write to them.
@@ -397,8 +436,13 @@ pub async fn answer(
             let mut tx = db.scoped(link.scope()).await?;
             let who = person(&mut tx).await?;
             tx.commit().await.map_err(db_err)?;
-            let in_group = link.place.as_ref().is_some_and(|p| p.in_group);
-            Ok(Done::Say(help(link.channel, in_group, who.words())))
+            let place = link.place.as_ref();
+            let in_group = place.is_some_and(|p| p.in_group);
+            let shown = match place.and_then(|p| p.space_id) {
+                Some(_) => IN_SPACE,
+                None => ALL,
+            };
+            Ok(Done::Say(help(link.channel, in_group, shown, who.words())))
         }
         Command::App => {
             let mut tx = db.scoped(link.scope()).await?;
@@ -429,9 +473,9 @@ pub async fn answer(
 }
 
 /// The list of the commands, for the apps without a menu.
-pub fn help(channel: Channel, in_group: bool, w: &CommandTexts) -> Outgoing {
+pub fn help(channel: Channel, in_group: bool, shown: &[Command], w: &CommandTexts) -> Outgoing {
     let write = if in_group { written_in_group } else { written };
-    let lines = ALL
+    let lines = shown
         .iter()
         .filter(|c| in_group || **c != Command::Here)
         .map(|c| format!("{} {} · {}", c.emoji(), write(channel, *c), c.title(w)));
@@ -512,10 +556,12 @@ async fn retry(db: &Db, link: &Link) -> Result<Done, Error> {
     let who = person(&mut tx).await?;
     let last: Option<(Uuid, String)> = sqlx::query_as(
         "SELECT r.id, r.status::text FROM chat_runs c JOIN runs r ON r.id = c.run_id
+           JOIN conversations v ON v.id = r.conversation_id AND v.space_id IS NOT DISTINCT FROM $3
          WHERE c.link_id = $1 AND c.place_id IS NOT DISTINCT FROM $2 ORDER BY r.created_at DESC LIMIT 1",
     )
     .bind(link.id)
     .bind(link.place_id())
+    .bind(link.place.as_ref().and_then(|p| p.space_id))
     .fetch_optional(&mut *tx)
     .await
     .map_err(db_err)?;

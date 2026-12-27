@@ -6,7 +6,34 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Notes and files together
+- **Notes name each other** between double brackets, and each one shows which others name it. **Comments** stay beside a file, on the whole or on some of its
+  words. ([Notes and comments](https://github.com/ndnci/bragnan/blob/main/docs/guide/notes.md))
+- **Several people write in the same file of a shared space at the same time**, each seeing where the others are.
+
+### Your bank and your health
+- **Bank accounts**: ask what you spent, what arrived or what is left. Bragnan reads your accounts through Enable Banking (Europe) or SimpleFIN (US and
+  Canada), with a key of yours, or a statement file. It cannot pay or move money. ([Bank accounts](https://github.com/ndnci/bragnan/blob/main/docs/guide/bank.md))
+- **Health data**: your phone tells how you slept, walked and trained, one line a day. Only models on your own network read it, unless you allow online ones.
+  ([Health data](https://github.com/ndnci/bragnan/blob/main/docs/guide/health-data.md))
+
+### Video calls
+- **Have the notes of a call made for you**: give the link of a Google Meet, Zoom, Microsoft Teams or Jitsi Meet call. A guest that says it is an AI comes in,
+  listens and makes the notes. You approve each call, and no sound is kept. Experimental and off at first. ([Notes of video calls](https://github.com/ndnci/bragnan/blob/main/docs/guide/calls.md))
+
+### Recordings
+- **The notes say which voice speaks**, "Voice 1", "Voice 2", in a recording and in a call Bragnan joined. An administrator adds the model for it in
+  **Administration → Voice models**; it runs on your server, whoever writes the words down. Tell Bragnan who is who, and the names are in your notes.
+  ([Notes of a recording](https://github.com/ndnci/bragnan/blob/main/docs/guide/recordings.md))
+
+### In your groups and on your phone
+- **A group of a chat app can be about a shared space**: its members ask the assistant there about the files and the tasks of that space, and nothing else. Off
+  at first. ([Chat apps](https://github.com/ndnci/bragnan/blob/main/docs/guide/chat-apps.md))
+- **Widgets** ask Bragnan something from the home screen and show what waits. Those of the iPhone, and the Apple Watch app, are experimental.
+
+### Fixes
+- **An automation that the assistant always refused to change**, saying that it held a secret: about one in 600 had an identifier that looks like the number
+  of a payment card.
 
 ## 0.20.0 — 2026-12-27
 

@@ -10,6 +10,8 @@ import { assess, loadCatalog, parseCatalog } from "../src/catalog.mjs";
 import { BusyError, Limiter } from "../src/engines.mjs";
 import { handler } from "../src/server.mjs";
 import { Store, UploadError } from "../src/store.mjs";
+import { voiceAt, whoSaid } from "../src/turns.mjs";
+import { samples } from "../src/wav.mjs";
 
 const content = Buffer.from("a small model for the tests");
 const sha = createHash("sha256").update(content).digest("hex");
@@ -42,6 +44,17 @@ const testCatalog = parseCatalog(
           { name: "voice.onnx.json", url: "https://example.org/j", sha256: sha, size: content.length },
         ],
       },
+      {
+        id: "who-test",
+        kind: "who",
+        name: "Voices apart",
+        languages: ["multi"],
+        license: "MIT",
+        source: "https://example.org",
+        ram_mb: 100,
+        cores: 1,
+        files: [{ name: "voices.onnx", url: "https://example.org/w", sha256: sha, size: content.length }],
+      },
     ],
   }),
 );
@@ -53,6 +66,9 @@ describe("catalog", () => {
   it("is pinned, checked, and has a voice in each language that has a usable one", () => {
     const models = loadCatalog();
     expect(models.filter((m) => m.kind === "stt").length).toBeGreaterThanOrEqual(2);
+    // The two files that src/engines.mjs gives to src/who.mjs.
+    const who = models.filter((m) => m.kind === "who");
+    expect(who.map((m) => m.files.map((f) => f.name))).toEqual([["segments.onnx", "voices.onnx"]]);
     const genders = (/** @type {string} */ lang) =>
       models
         .filter((m) => m.kind === "tts" && m.languages.includes(lang))
@@ -163,6 +179,11 @@ describe("server", () => {
         heard.push({ model, bytes: audio.length, language });
         return "hello there";
       },
+      whoSaid: async (/** @type {string} */ model, /** @type {string} */ voices) => ({
+        said: [{ from: 0, to: 1, text: `${model} with ${voices}`, voice: 0 }],
+        voices: [[1, 0]],
+      }),
+      voices: async () => ({ turns: [{ from: 0, to: 1, voice: 0 }], voices: [[1, 0]] }),
       speak: async () => Buffer.from("RIFF....WAVE"),
       benchmark: async () => ({ seconds: 1, audio_seconds: 5, factor: 0.2 }),
       unload: () => {},
@@ -194,6 +215,7 @@ describe("server", () => {
     expect(status.models.map((/** @type {any} */ m) => [m.id, m.installed])).toEqual([
       ["stt-test", false],
       ["tts-test", false],
+      ["who-test", false],
     ]);
     expect(status.hardware.cores).toBeGreaterThan(0);
     const transcribe = (/** @type {string} */ q) =>
@@ -216,6 +238,24 @@ describe("server", () => {
     const heardRes = await transcribe("model=stt-test&language=fr");
     expect(await heardRes.json()).toEqual({ text: "hello there" });
     expect(heard.at(-1)).toEqual({ model: "stt-test", bytes: 3, language: "fr" });
+    // Who speaks: only with its own model, and never measured.
+    const who = (/** @type {string} */ q) =>
+      fetch(`${base}/v1/voices?${q}`, { method: "POST", headers: auth, body: new Uint8Array([1, 2, 3]) });
+    expect((await transcribe("model=stt-test&voices=who-test")).status).toBe(404);
+    expect((await who("model=who-test")).status).toBe(404);
+    await fetch(`${base}/v1/models/who-test/files/voices.onnx`, {
+      method: "PUT",
+      headers: auth,
+      body: content,
+    });
+    expect((await transcribe("model=stt-test&voices=stt-test")).status).toBe(404);
+    expect((await (await transcribe("model=stt-test&voices=who-test")).json()).said[0].text).toBe(
+      "stt-test with who-test",
+    );
+    expect((await (await who("model=who-test")).json()).turns).toEqual([{ from: 0, to: 1, voice: 0 }]);
+    expect(
+      (await fetch(`${base}/v1/models/who-test/benchmark`, { method: "POST", headers: auth })).status,
+    ).toBe(422);
     const speak = await fetch(`${base}/v1/speak`, {
       method: "POST",
       headers: { ...auth, "content-type": "application/json" },
@@ -227,5 +267,53 @@ describe("server", () => {
     ).toBe(200);
     expect((await fetch(`${base}/v1/models/stt-test`, { method: "DELETE", headers: auth })).status).toBe(204);
     expect((await transcribe("model=stt-test")).status).toBe(404);
+  });
+});
+
+describe("who speaks", () => {
+  const turns = [
+    { from: 0, to: 4, voice: 0 },
+    { from: 4.2, to: 9, voice: 1 },
+    { from: 8.5, to: 12, voice: 0 },
+  ];
+
+  it("gives a moment to the voice heard most in it, else to the nearest", () => {
+    expect(voiceAt(turns, 3, 6)).toBe(1);
+    expect(voiceAt(turns, 8, 11)).toBe(0);
+    expect(voiceAt(turns, 13, 14)).toBe(0);
+    expect(voiceAt([], 0, 3)).toBeNull();
+  });
+
+  it("joins the pieces that one voice says, and keeps the spaces of the text", () => {
+    const pieces = [
+      { start: 0, end: 2, text: " Shall we" },
+      { start: 2, end: 4, text: " begin?" },
+      { start: 4, end: 4.1, text: " " },
+      { start: 4.2, end: 6, text: " Yes," },
+      { start: 6, end: 8, text: " let us." },
+      { start: 9.2, end: 12, text: " Good." },
+    ];
+    expect(whoSaid(pieces, turns)).toEqual([
+      { from: 0, to: 4, text: "Shall we begin?", voice: 0 },
+      { from: 4.2, to: 8, text: "Yes, let us.", voice: 1 },
+      { from: 9.2, to: 12, text: "Good.", voice: 0 },
+    ]);
+    const chinese = [
+      { start: 0, end: 1, text: "开始" },
+      { start: 1, end: 2, text: "吧" },
+    ];
+    expect(whoSaid(chinese, turns).map((s) => s.text)).toEqual(["开始吧"]);
+  });
+
+  it("reads the sound of a file whose header says no size", () => {
+    const head = Buffer.alloc(36);
+    head.write("RIFF", 0, "latin1");
+    head.writeUInt32LE(0xffffffff, 4);
+    head.write("WAVEfmt ", 8, "latin1");
+    head.writeUInt32LE(16, 16);
+    const data = Buffer.from("data\xff\xff\xff\xff", "latin1");
+    const sound = Buffer.from(new Int16Array([0, 16_384, -32_768]).buffer);
+    expect([...samples(Buffer.concat([head, data, sound]))]).toEqual([0, 0.5, -1]);
+    expect(() => samples(Buffer.from("nothing of the kind"))).toThrow(/WAV/);
   });
 });

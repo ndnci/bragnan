@@ -358,9 +358,13 @@ impl ReadFile {
         } else {
             "This is the end of the text.".to_owned()
         };
-        next.push_str(
-            " A program wrote it down: a name or a figure may be wrong, and it does not say who speaks.",
-        );
+        next.push_str(if transcript.several_voices() {
+            " A program wrote it down and told the voices apart: a name, a figure or who says something may be wrong. \
+             Voice 1, Voice 2 are numbers it gave, sometimes several to one person: use a name when what is said makes \
+             it certain, or when the person tells you who it is, and never guess one."
+        } else {
+            " A program wrote it down: a name or a figure may be wrong, and it does not say who speaks."
+        });
         if let Some(why) = stopped {
             next.push_str(&format!(
                 "\nOnly {written} of {whole} are written down: {why}. Say so. Calling again goes on from there."

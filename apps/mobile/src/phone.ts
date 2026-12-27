@@ -20,8 +20,13 @@ const DEFAULTS = {
   } | null,
   /** The instances whose phrase this phone listens for (ADR-0146). */
   wakes: [] as string[],
+  /** The instances this phone sends its health data to (ADR-0217), and when it last did. */
+  health: [] as string[],
+  healthSent: {} as Record<string, string>,
+  /** The titles of tasks are on the widgets, where anyone who sees the phone reads them (ADR-0220). */
+  widgetTitles: false,
 };
-type Choices = typeof DEFAULTS;
+export type Choices = typeof DEFAULTS;
 
 const KEY = "bragnan.phone";
 let choices: Choices | null = null;
@@ -57,6 +62,17 @@ export async function stopWaking(instance: string) {
   await loading;
   const { wakes } = choices ?? DEFAULTS;
   if (wakes.includes(instance)) await choose({ wakes: wakes.filter((id) => id !== instance) });
+}
+
+/** The instance is forgotten: this phone sends it no health data any more. */
+export async function stopHealth(instance: string) {
+  await loading;
+  const { health, healthSent } = choices ?? DEFAULTS;
+  if (!health.includes(instance) && !(instance in healthSent)) return;
+  await choose({
+    health: health.filter((id) => id !== instance),
+    healthSent: Object.fromEntries(Object.entries(healthSent).filter(([id]) => id !== instance)),
+  });
 }
 
 /** Null until the phone has read them, an instant after the app opens. */

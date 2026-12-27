@@ -75,6 +75,9 @@ pub const TABLES: &[Table] = &[
     t("folders", Workspace),
     t("files", Workspace),
     t("file_versions", Row("file_id", "files")),
+    t("note_links", Row("file_id", "files")),
+    t("note_names", Row("file_id", "files")),
+    t("file_comments", Row("file_id", "files")),
     t("file_favorites", Member),
     t("file_rules", Workspace),
     told("file_organize_actions", Workspace),
@@ -167,6 +170,14 @@ pub const TABLES: &[Table] = &[
         ..t("contact_accounts", Member)
     },
     t("contacts", Row("account_id", "contact_accounts")),
+    // The bank accounts of a statement file: the others are connected again, with a permission given at the bank.
+    Table {
+        only: Some("kind = 'file'"),
+        ..t("bank_sources", Member)
+    },
+    t("bank_accounts", Row("source_id", "bank_sources")),
+    t("bank_lines", Row("account_id", "bank_accounts")),
+    t("health_days", Member),
     t("notification_settings", Member),
     t("notification_habits", Member),
     t("habit_answers", Member),
@@ -207,6 +218,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("computer_orders", ACCOUNT),
     // Its words are gone once a request read them: how many were placed, and when.
     ("phone_calls", ACCOUNT),
+    ("attended_calls", ACCOUNT),
     ("mobile_push_tokens", ACCOUNT),
     ("push_subscriptions", ACCOUNT),
     ("login_challenges", ACCOUNT),
@@ -266,6 +278,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("chatgpt_registrations", LIVE),
     ("platform_connections", LIVE),
     ("card_issuers", LIVE),
+    ("bank_keys", LIVE),
     ("skill_sync", LIVE),
     ("issued_cards", MONEY),
     ("purchase_attempts", MONEY),
@@ -284,6 +297,9 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("memory_tidy_seen", PASSING),
     ("browser_sessions", PASSING),
     // The last picture of a screen, gone when its request ends.
+    // What is being written and is not saved: the file is there, as it was last saved.
+    ("file_rooms", PASSING),
+    ("file_room_changes", PASSING),
     ("computer_sights", PASSING),
     ("notifications", PASSING),
     ("notification_deliveries", PASSING),

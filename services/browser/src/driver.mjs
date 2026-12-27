@@ -50,6 +50,8 @@ import {
   versionOf,
 } from "./rules.mjs";
 import { decodeQr, isKeyCode } from "./qr.mjs";
+import { attend } from "./calls.mjs";
+import { listen, startSound, wav } from "./sound.mjs";
 
 const ACTION_TIMEOUT = 10_000;
 const NAVIGATION_TIMEOUT = 30_000;
@@ -60,11 +62,14 @@ const NAVIGATION_TIMEOUT = 30_000;
 const proxy = process.env.HTTPS_PROXY || process.env.HTTP_PROXY;
 const locale = process.env.BROWSER_LOCALE || "en-US";
 const engine = engineOf(process.env.BROWSER_ENGINE);
+/** What a program is told of the sound card, when this browser is here to listen to a call (ADR-0222). */
+const sound = process.env.BROWSER_CALL === "1" && engine.window ? await startSound() : undefined;
 const browser = await startBrowser(engine, {
   proxy,
   locale,
   timezone: process.env.BROWSER_TIMEZONE || "UTC",
   camouflage: process.env.BROWSER_CAMOUFLAGE === "1",
+  sound,
 }).catch(async (e) => {
   if (!engine.remote) throw e;
   // Somebody's own browser is off, or its address changed: said to whoever asks, rather than a driver that
@@ -115,6 +120,17 @@ const cardValues = new Set();
 const cardGate = new Set();
 /** A payment was clicked: until the page shows no bank confirmation, the assistant waits. */
 let payPending = false;
+
+/** The call that is attended, and what is heard of it. @type {{ at: ReturnType<typeof attend>, ear: ReturnType<typeof listen> } | null} */
+let call = null;
+/** Why it is no longer heard. */
+let deaf = "";
+
+/** @returns {NonNullable<typeof call>} */
+function attended() {
+  if (!call) throw refusal("No call is attended here.", "not_found");
+  return call;
+}
 
 /** Says why a page was kept from somebody's own browser, once. */
 function sayKept() {
@@ -951,6 +967,56 @@ const methods = {
     return { downloads: downloads.splice(0) };
   },
   // Live view (BR-002): the latest screencast frame of the current tab, when newer than `after`.
+  /** Joins a call as a guest (ADR-0222). It goes on by itself: `call_state` says where it is. @param {Record<string, unknown>} params */
+  async call_join(params) {
+    if (!sound) throw refusal("This browser cannot listen to a call.", "no_sound");
+    if (call) throw refusal("A call is attended already.", "busy");
+    /** @param {string} name @param {number} most */
+    const word = (name, most) => {
+      const said = params[name];
+      if (typeof said !== "string" || !said || said.length > most)
+        throw refusal(`${name}: some words, ${most} characters at most.`, "invalid");
+      return said;
+    };
+    const asked = {
+      service: word("service", 20),
+      link: checkUrl(params.link),
+      name: word("name", 80),
+      password: typeof params.password === "string" ? word("password", 200) : undefined,
+      hello: typeof params.hello === "string" ? word("hello", 1000) : undefined,
+    };
+    const ear = listen(sound, (why) => (deaf = why));
+    // A call has a page of its own, in the language its rules know.
+    const own = await browser.newContext({ ...contextOf(engine, "en-US"), serviceWorkers: "allow" });
+    call = { at: attend(await own.newPage(), asked, ear.cutter), ear };
+    return {};
+  },
+  async call_state() {
+    const { at, ear } = attended();
+    if (at.now.phase === "over") ear.stop();
+    const { cutter } = ear;
+    return {
+      ...at.now,
+      seconds: cutter.seconds,
+      silence: cutter.silence,
+      parts: cutter.parts.length,
+      lost: cutter.lost,
+      deaf,
+    };
+  },
+  /** The oldest part that was heard, given once the one before it was received. @param {Record<string, unknown>} params */
+  async call_sound(params) {
+    const { cutter } = attended().ear;
+    if (typeof params.had === "number" && cutter.parts[0]?.at === params.had) cutter.parts.shift();
+    const part = cutter.parts[0];
+    return part ? { at: part.at, seconds: part.seconds, sound: wav(part.sound).toString("base64") } : {};
+  },
+  async call_leave() {
+    const { at, ear } = attended();
+    await at.leave();
+    ear.stop();
+    return {};
+  },
   async frame(params) {
     const p = await page();
     const after = Number.isInteger(params.after) ? /** @type {number} */ (params.after) : -1;

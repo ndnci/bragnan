@@ -24,9 +24,10 @@ import {
 } from "@bragnan/client";
 import { fetch as streamingFetch } from "expo/fetch";
 import { openDemo, type Demo } from "./demo";
+import { forgetGlance } from "./glance";
 import { deviceLocale } from "./i18n";
 import { forgetPictures } from "./native";
-import { stopWaking } from "./phone";
+import { stopHealth, stopWaking } from "./phone";
 import { secureStore } from "./secure";
 
 /** Development builds also talk to plain-HTTP test instances. */
@@ -142,6 +143,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       await store.remove(id);
       await stopWaking(id);
+      await stopHealth(id);
+      await forgetGlance(id);
       forgetPictures();
       qc.clear();
       setNotice(null);

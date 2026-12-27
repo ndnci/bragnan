@@ -39,6 +39,8 @@ pub struct Scope {
 #[derive(Clone)]
 pub struct Db {
     pool: PgPool,
+    /// The only space its scoped transactions reach ([`Db::within`]).
+    space: Option<Uuid>,
 }
 
 pub type Tx = Transaction<'static, Postgres>;
@@ -54,7 +56,7 @@ impl Db {
             .connect_with(options.application_name("bragnan"))
             .await
             .map_err(|e| Error::new(ErrorKind::Unavailable, "database unavailable").with_source(e))?;
-        Ok(Self { pool })
+        Ok(Self::from_pool(pool))
     }
 
     /// Like [`Db::connect`], but waits up to `patience` for the database to become reachable.
@@ -86,7 +88,17 @@ impl Db {
     }
 
     pub fn from_pool(pool: PgPool) -> Self {
-        Self { pool }
+        Self { pool, space: None }
+    }
+
+    /// The same database, whose scoped transactions see one space and none of the person's others, their own
+    /// included: what row-level security gives a member of a space is then given for that one alone (ADR-0221).
+    #[must_use]
+    pub fn within(&self, space: Option<Uuid>) -> Self {
+        Self {
+            pool: self.pool.clone(),
+            space,
+        }
     }
 
     /// Applies pending migrations. Safe to call concurrently (sqlx takes an advisory lock).
@@ -116,6 +128,13 @@ impl Db {
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
+        if let Some(space) = self.space {
+            sqlx::query("SELECT set_config('app.space', $1, true)")
+                .bind(space.to_string())
+                .execute(&mut *tx)
+                .await
+                .map_err(db_err)?;
+        }
         Ok(tx)
     }
 

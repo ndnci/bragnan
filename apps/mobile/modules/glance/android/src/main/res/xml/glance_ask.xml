@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+  android:description="@string/glance_ask_about"
+  android:initialLayout="@layout/glance_ask"
+  android:minHeight="50dp"
+  android:minWidth="180dp"
+  android:previewLayout="@layout/glance_ask"
+  android:resizeMode="horizontal"
+  android:targetCellHeight="1"
+  android:targetCellWidth="4"
+  android:updatePeriodMillis="0"
+  android:widgetCategory="home_screen" />

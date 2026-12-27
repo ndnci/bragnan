@@ -61,7 +61,8 @@ variables in the environment of **both the API and the worker**, which win over 
 ## Groups and topics
 
 On Telegram, Discord, Slack, Mattermost, Rocket.Chat, Zulip and Matrix, a person whose own chat is linked can connect a group
-the assistant was added to, by writing `/here` in it (`!here` on the last five). It then answers them there, and nobody else;
+the assistant was added to, by writing `/here` in it (`!here` on the last five). It then answers them there, and nobody else, unless they
+tie the group to a shared space ([a group for a shared space](../guide/chat-apps.md#a-group-for-a-shared-space), off by default, ADR-0221);
 each topic or thread is a conversation of its own ([what people see](../guide/chat-apps.md#groups-and-topics), ADR-0186).
 Nothing has to be set for a group where the assistant is mentioned. What each app needs for more is below, under its name.
 In the other apps, only private chats are read.

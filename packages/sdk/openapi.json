@@ -7960,6 +7960,138 @@
         }
       }
     },
+    "/api/v1/attended-calls": {
+      "get": {
+        "tags": [
+          "calls"
+        ],
+        "operationId": "listAttendedCalls",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendedCalls"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/attended-calls/{id}": {
+      "delete": {
+        "tags": [
+          "calls"
+        ],
+        "summary": "Takes a call that is over out of the list. The file of its words and its notes stay.",
+        "operationId": "forgetAttendedCall",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/attended-calls/{id}/keep": {
+      "post": {
+        "tags": [
+          "calls"
+        ],
+        "summary": "Puts the words of a call in Files once more, when there was no room for them.",
+        "operationId": "keepAttendedCall",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/attended-calls/{id}/leave": {
+      "post": {
+        "tags": [
+          "calls"
+        ],
+        "summary": "The assistant leaves within half a minute; what was said until then is kept.",
+        "operationId": "leaveAttendedCall",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendedCall"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auth/login": {
       "post": {
         "tags": [
@@ -9829,6 +9961,806 @@
         }
       }
     },
+    "/api/v1/bank": {
+      "get": {
+        "tags": [
+          "bank"
+        ],
+        "summary": "The banks the person connected and their accounts.",
+        "operationId": "getBank",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankOverview"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bank/back": {
+      "get": {
+        "tags": [
+          "bank"
+        ],
+        "summary": "The person comes back from their bank. Only the one who left can finish: their session finds the source.",
+        "operationId": "bankBack",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "To the section of the banks, with the outcome in the fragment"
+          }
+        }
+      }
+    },
+    "/api/v1/bank/banks": {
+      "get": {
+        "tags": [
+          "bank"
+        ],
+        "summary": "The banks of a country that Enable Banking reads.",
+        "operationId": "listBanks",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "description": "Two letters (ISO 3166).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BankChoice"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bank/connect": {
+      "post": {
+        "tags": [
+          "bank"
+        ],
+        "summary": "Asks a bank for the permission to read: gives the address where the person says yes.",
+        "operationId": "connectBank",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewBankConnection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Where to send the browser",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthStart"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bank/file": {
+      "post": {
+        "tags": [
+          "bank"
+        ],
+        "summary": "Keeps the lines of a statement (CSV, OFX, CAMT.053). Those that are already there are not added again.",
+        "operationId": "importStatement",
+        "parameters": [
+          {
+            "name": "label",
+            "in": "query",
+            "description": "What the person calls this account: the name of the file by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_id",
+            "in": "query",
+            "description": "The source of an earlier file: the lines of this one are added to it.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "columns",
+            "in": "query",
+            "description": "For a table: what each column is, as JSON (`StatementColumns`). Guessed when absent.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "description": "For a table, which does not say it: the currency (`EUR`).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankSource"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bank/file/look": {
+      "post": {
+        "tags": [
+          "bank"
+        ],
+        "summary": "Looks at a statement without keeping anything: what it is, and how its lines are understood.",
+        "operationId": "lookAtStatement",
+        "parameters": [
+          {
+            "name": "label",
+            "in": "query",
+            "description": "What the person calls this account: the name of the file by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_id",
+            "in": "query",
+            "description": "The source of an earlier file: the lines of this one are added to it.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "columns",
+            "in": "query",
+            "description": "For a table: what each column is, as JSON (`StatementColumns`). Guessed when absent.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "description": "For a table, which does not say it: the currency (`EUR`).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Statement"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bank/key": {
+      "put": {
+        "tags": [
+          "bank"
+        ],
+        "summary": "Keeps the person's own key of Enable Banking, once it works.",
+        "operationId": "saveBankKey",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewBankKey"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankKey"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "bank"
+        ],
+        "summary": "Forgets the key. What was read stays; the banks it opened are not read any more.",
+        "operationId": "forgetBankKey",
+        "responses": {
+          "204": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bank/lines": {
+      "get": {
+        "tags": [
+          "bank"
+        ],
+        "summary": "The lines of the accounts, the latest first.",
+        "operationId": "listBankLines",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Words of the other side or of the text of a line.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "way",
+            "in": "query",
+            "description": "`out` or `in`; both when absent.",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/BankWay"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "The first and the last day (`2026-05-04`).",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "description": "Lines already read.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankLines"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bank/simplefin": {
+      "post": {
+        "tags": [
+          "bank"
+        ],
+        "operationId": "connectSimplefin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewSimplefinSource"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankSource"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bank/sources/{id}": {
+      "delete": {
+        "tags": [
+          "bank"
+        ],
+        "summary": "Takes a bank out of Bragnan with its accounts and their lines, and ends the permission given there.",
+        "operationId": "removeBankSource",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "bank"
+        ],
+        "operationId": "renameBankSource",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BankSourceUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankSource"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bank/sources/{id}/sync": {
+      "post": {
+        "tags": [
+          "bank"
+        ],
+        "summary": "Reads a bank now, also one that failed too many times.",
+        "operationId": "syncBankSource",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The source, with the outcome in `status`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankSource"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/browser/recordings": {
       "delete": {
         "tags": [
@@ -11575,6 +12507,15 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13997,6 +14938,113 @@
         }
       }
     },
+    "/api/v1/files/comments/{id}": {
+      "delete": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Deletes one's own comment, with the answers under it. Possible when the feature is off too.",
+        "operationId": "deleteFileComment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Changes one's own comment, or says that one is settled.",
+        "operationId": "updateFileComment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileCommentPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileComment"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/links/{id}": {
       "delete": {
         "tags": [
@@ -14454,6 +15502,244 @@
         }
       }
     },
+    "/api/v1/files/together/{room}/changes": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "operationId": "changeFileRoom",
+        "parameters": [
+          {
+            "name": "room",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileRoomChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileRoomSeq"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The room gave its place to another",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/together/{room}/events": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Server-Sent Events of a room: `change` (`id` = its number, `data` in base64; resumable with `Last-Event-ID` or `?after=`),\n`saved`, `here`, and `over` when the room gave its place to another or is closed to this person.",
+        "operationId": "streamFileRoom",
+        "parameters": [
+          {
+            "name": "room",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "description": "The last change one has.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "text/event-stream of the room",
+            "content": {
+              "text/event-stream": {}
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/together/{room}/here": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Tells the others where one is in the text, or that one leaves. Nothing of it is kept.",
+        "operationId": "hereInFileRoom",
+        "parameters": [
+          {
+            "name": "room",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileRoomHere"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/together/{room}/saved": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Says that what the room held is now a version of the file.",
+        "operationId": "fileRoomSaved",
+        "parameters": [
+          {
+            "name": "room",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileRoomSaved"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/trash/empty": {
       "post": {
         "tags": [
@@ -14761,6 +16047,124 @@
         }
       }
     },
+    "/api/v1/files/{id}/comments": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "operationId": "listFileComments",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The first written first, answers included",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FileComment"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Writes a comment on a file, or an answer to one.",
+        "operationId": "createFileComment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewFileComment"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileComment"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/{id}/content": {
       "get": {
         "tags": [
@@ -15013,6 +16417,113 @@
         }
       }
     },
+    "/api/v1/files/{id}/notes": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "The names a Markdown file writes between double brackets, and the files that name this one.",
+        "operationId": "getNoteLinks",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoteLinks"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{id}/notes/follow": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Where a name written in this file leads.",
+        "operationId": "followNoteLink",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "What is written between the brackets.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoteTarget"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/{id}/picture": {
       "get": {
         "tags": [
@@ -15090,6 +16601,84 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FileEntry"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{id}/together": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Enters the room where a file is being written; the first one there makes it.",
+        "operationId": "enterFileRoom",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnterRoom"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileRoom"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The file has a newer version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -16229,6 +17818,169 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health-data": {
+      "get": {
+        "tags": [
+          "health-data"
+        ],
+        "operationId": "getHealthData",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthDataOverview"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "health-data"
+        ],
+        "operationId": "deleteHealthData",
+        "responses": {
+          "204": {
+            "description": "All of it is gone from the instance; the phone keeps its own"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health-data/days": {
+      "get": {
+        "tags": [
+          "health-data"
+        ],
+        "operationId": "listHealthDays",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "YYYY-MM-DD: 30 days before the last one by default.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "YYYY-MM-DD: today by default.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The latest first, 400 at most",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HealthDay"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "health-data"
+        ],
+        "operationId": "sendHealthDays",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewHealthDays"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Kept; a day sent again is brought up to date"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -41412,6 +43164,128 @@
           }
         }
       },
+      "AttendedCall": {
+        "type": "object",
+        "description": "A call, as its person sees it.",
+        "required": [
+          "id",
+          "service",
+          "host",
+          "title",
+          "state",
+          "leaving",
+          "seconds",
+          "unkept",
+          "created_at"
+        ],
+        "properties": {
+          "began_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ended_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "host": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "leaving": {
+            "type": "boolean",
+            "description": "It was told to leave, and is leaving."
+          },
+          "notes_run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The request that asked for it, and the one that makes the notes."
+          },
+          "says": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the page said when it was not joined."
+          },
+          "seconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How long it listened."
+          },
+          "service": {
+            "type": "string",
+            "description": "`jitsi`, `meet`, `zoom` or `teams`."
+          },
+          "state": {
+            "type": "string",
+            "description": "`coming`, `waiting` (to be let in), `in` or `over`."
+          },
+          "title": {
+            "type": "string"
+          },
+          "unkept": {
+            "type": "boolean",
+            "description": "The words are still here: they could not be put in Files."
+          },
+          "why": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How it ended, in one word: `ended`, `left`, `quiet`, `too_long`, `not_let_in`, `refused`, `account`, `password`,\n`no_such_call`, `not_started`, `full`, `unreachable`, `budget`, `engine`, `lost`…"
+          }
+        }
+      },
+      "AttendedCalls": {
+        "type": "object",
+        "required": [
+          "calls",
+          "on"
+        ],
+        "properties": {
+          "calls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttendedCall"
+            },
+            "description": "The newest first."
+          },
+          "on": {
+            "type": "boolean",
+            "description": "Off: those there were stay, and no other is joined."
+          }
+        }
+      },
       "AuditPage": {
         "type": "object",
         "required": [
@@ -42626,6 +44500,320 @@
             "description": "Back up every night (needs the manager)."
           }
         }
+      },
+      "BankAccount": {
+        "type": "object",
+        "description": "An account as the person and their assistant read it.",
+        "required": [
+          "id",
+          "source_id",
+          "name",
+          "currency",
+          "lines"
+        ],
+        "properties": {
+          "balance": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact, such as `-1234.5`."
+          },
+          "balance_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Days are `2026-05-04`."
+          },
+          "bank": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The bank, when the source has several."
+          },
+          "currency": {
+            "type": "string"
+          },
+          "ending": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last characters of its number."
+          },
+          "first_day": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_day": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lines": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "BankChoice": {
+        "type": "object",
+        "required": [
+          "name",
+          "days"
+        ],
+        "properties": {
+          "days": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Days the permission lasts there."
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "BankKey": {
+        "type": "object",
+        "description": "What is shown of the key of Enable Banking.",
+        "required": [
+          "application_id",
+          "countries"
+        ],
+        "properties": {
+          "application_id": {
+            "type": "string"
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The countries of its banks."
+          }
+        }
+      },
+      "BankLine": {
+        "type": "object",
+        "description": "A line as the person and their assistant read it.",
+        "required": [
+          "id",
+          "account_id",
+          "day",
+          "amount",
+          "currency",
+          "pending"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Exact; less than zero when money went out."
+          },
+          "currency": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string",
+            "description": "`2026-05-04`."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pending": {
+            "type": "boolean"
+          },
+          "what": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "who": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "BankLines": {
+        "type": "object",
+        "required": [
+          "lines",
+          "more"
+        ],
+        "properties": {
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BankLine"
+            }
+          },
+          "more": {
+            "type": "boolean",
+            "description": "There are more than those given."
+          }
+        }
+      },
+      "BankOverview": {
+        "type": "object",
+        "required": [
+          "sources",
+          "accounts",
+          "redirect_url",
+          "enable_site",
+          "simplefin_site",
+          "on"
+        ],
+        "properties": {
+          "accounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BankAccount"
+            }
+          },
+          "enable_site": {
+            "type": "string",
+            "description": "Where they make that key, and where they make a token of SimpleFIN."
+          },
+          "key": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BankKey",
+                "description": "The person's key of Enable Banking, without its secret."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "on": {
+            "type": "boolean",
+            "description": "Off: what is there stays, and is neither read again nor given to the assistant."
+          },
+          "redirect_url": {
+            "type": "string",
+            "description": "The address to give to their application there."
+          },
+          "simplefin_site": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BankSource"
+            }
+          }
+        }
+      },
+      "BankSource": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "status",
+          "reading",
+          "given_up",
+          "created_at"
+        ],
+        "properties": {
+          "bank": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Enable Banking: the bank and its country."
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "given_up": {
+            "type": "boolean",
+            "description": "It failed too many times in a row, or the person must act: nothing more is tried until they ask."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`simplefin`, `enable` or `file`."
+          },
+          "label": {
+            "type": "string"
+          },
+          "reading": {
+            "type": "boolean",
+            "description": "It is being read now."
+          },
+          "status": {
+            "type": "string",
+            "description": "`ok`, `waiting` (the person is at their bank), or the last problem: a code of `bragnan_bank::Failure`."
+          },
+          "synced_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "valid_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the permission given at the bank ends."
+          }
+        }
+      },
+      "BankSourceUpdate": {
+        "type": "object",
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          }
+        }
+      },
+      "BankWay": {
+        "type": "string",
+        "description": "Which way money went.",
+        "enum": [
+          "out",
+          "in"
+        ]
       },
       "Benchmark": {
         "type": "object",
@@ -44544,6 +46732,14 @@
             "format": "uuid",
             "description": "The chat it was connected from: unlinking that one disconnects it too."
           },
+          "space_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The shared space it is tied to: the members of that space are answered there when they call the assistant, with the\nfiles and the tasks of that space only (ADR-0221)."
+          },
           "title": {
             "type": "string",
             "description": "Its name in the app; empty when the app does not give it."
@@ -44552,13 +46748,21 @@
       },
       "ChatGroupUpdate": {
         "type": "object",
-        "required": [
-          "every_message"
-        ],
         "properties": {
           "every_message": {
-            "type": "boolean",
-            "description": "Everything the person writes there is answered; otherwise only what mentions the assistant."
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Everything the person writes there is answered; otherwise only what mentions the assistant. A group tied to a shared\nspace is always answered only when the assistant is mentioned."
+          },
+          "space_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The shared space to tie it to, of which the person is an owner or administrator; `null` unties it."
           }
         }
       },
@@ -47791,6 +49995,32 @@
           "service"
         ]
       },
+      "EnterRoom": {
+        "type": "object",
+        "required": [
+          "version",
+          "seed"
+        ],
+        "properties": {
+          "replaces": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The room to leave for a new one, with all that was not saved there."
+          },
+          "seed": {
+            "type": "string",
+            "description": "The text of this version as a first change of the editor, in base64. Used when nobody was writing."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The version of the file that was opened: its present one."
+          }
+        }
+      },
       "Entity": {
         "type": "object",
         "required": [
@@ -48356,6 +50586,102 @@
           }
         }
       },
+      "FileComment": {
+        "type": "object",
+        "required": [
+          "id",
+          "file_id",
+          "mine",
+          "by_assistant",
+          "body",
+          "created_at"
+        ],
+        "properties": {
+          "author": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`null` once the account is gone."
+          },
+          "body": {
+            "type": "string"
+          },
+          "by_assistant": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "edited_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "file_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "The caller wrote it, or their assistant did."
+          },
+          "parent_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The comment this one answers."
+          },
+          "quote": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The words of the file it is about, as they were."
+          },
+          "resolved_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "resolved_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "FileCommentPatch": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Only its author changes it."
+          },
+          "resolved": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Settled, or open again: a comment that answers none."
+          }
+        }
+      },
       "FileEntry": {
         "type": "object",
         "required": [
@@ -48647,6 +50973,108 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "FileRoom": {
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "seq",
+          "saved_seq"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "saved_seq": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The last change that is in this version: something is not saved when `seq` is past it."
+          },
+          "seq": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The last change."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The version it was written from, or last saved as."
+          }
+        }
+      },
+      "FileRoomChange": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "What the editor changed, in base64."
+          },
+          "whole": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "It holds everything up to this change: those are forgotten."
+          }
+        }
+      },
+      "FileRoomHere": {
+        "type": "object",
+        "required": [
+          "client"
+        ],
+        "properties": {
+          "at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Their cursor, as the editors understand it."
+          },
+          "client": {
+            "type": "string",
+            "description": "One open editor: a person may have two."
+          },
+          "gone": {
+            "type": "boolean"
+          }
+        }
+      },
+      "FileRoomSaved": {
+        "type": "object",
+        "required": [
+          "version",
+          "seq"
+        ],
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The last change that is in this version."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "FileRoomSeq": {
+        "type": "object",
+        "required": [
+          "seq"
+        ],
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },
@@ -50049,6 +52477,142 @@
           }
         }
       },
+      "HealthDataOverview": {
+        "type": "object",
+        "required": [
+          "on",
+          "online_allowed",
+          "phones"
+        ],
+        "properties": {
+          "on": {
+            "type": "boolean",
+            "description": "Off: what is there stays, no phone adds to it and the assistant does not read it."
+          },
+          "online_allowed": {
+            "type": "boolean",
+            "description": "The person lets online models read it."
+          },
+          "online_services": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The online services that may answer their requests; empty when all their models are on their own network, `null` without\nany model."
+          },
+          "phones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthPhone"
+            }
+          }
+        }
+      },
+      "HealthDay": {
+        "type": "object",
+        "description": "One day. What the phone does not know is left out.",
+        "required": [
+          "day"
+        ],
+        "properties": {
+          "day": {
+            "type": "string",
+            "description": "YYYY-MM-DD, where the phone is."
+          },
+          "heart_average": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "heart_high": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "heart_low": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Beats a minute."
+          },
+          "heart_resting": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "sleep_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The night that ended this day."
+          },
+          "steps": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "weight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Kilograms."
+          },
+          "workouts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthWorkout"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "HealthPhone": {
+        "type": "object",
+        "description": "What there is of one kind of phone.",
+        "required": [
+          "source",
+          "days",
+          "first_day",
+          "last_day",
+          "sent_at"
+        ],
+        "properties": {
+          "days": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "first_day": {
+            "type": "string"
+          },
+          "last_day": {
+            "type": "string"
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
       "HealthRecheckDto": {
         "type": "object",
         "properties": {
@@ -50089,6 +52653,14 @@
           }
         }
       },
+      "HealthSource": {
+        "type": "string",
+        "description": "The phone a day comes from.",
+        "enum": [
+          "apple",
+          "android"
+        ]
+      },
       "HealthStatus": {
         "type": "string",
         "enum": [
@@ -50099,6 +52671,24 @@
           "accepted",
           "ok"
         ]
+      },
+      "HealthWorkout": {
+        "type": "object",
+        "required": [
+          "kind",
+          "minutes"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "What it was, in one word of the phone: `running`, `swimming_pool`."
+          },
+          "minutes": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
       },
       "HelperState": {
         "type": "string",
@@ -52701,7 +55291,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "`stt` (speech to text) or `tts` (text to speech)."
+            "description": "`stt` (speech to text), `tts` (text to speech) or `who` (tells voices apart)."
           },
           "languages": {
             "type": "array",
@@ -55901,6 +58491,49 @@
           }
         }
       },
+      "NewBankConnection": {
+        "type": "object",
+        "properties": {
+          "bank": {
+            "type": "string",
+            "description": "The bank and its country, as `listBanks` gives them; not needed with `source_id`."
+          },
+          "country": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string",
+            "description": "The language of the pages of the bank (`fr`)."
+          },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "A bank whose permission is over: the person gives it again."
+          }
+        }
+      },
+      "NewBankKey": {
+        "type": "object",
+        "required": [
+          "application_id",
+          "key"
+        ],
+        "properties": {
+          "application_id": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "description": "The private key of the application (`.pem`). Never returned."
+          }
+        }
+      },
       "NewBudgetRequest": {
         "type": "object",
         "required": [
@@ -56104,6 +58737,33 @@
           }
         }
       },
+      "NewFileComment": {
+        "type": "object",
+        "required": [
+          "body"
+        ],
+        "properties": {
+          "body": {
+            "type": "string",
+            "description": "1 to 4,000 characters."
+          },
+          "parent_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The comment this one answers."
+          },
+          "quote": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The words of the file it is about, 500 characters at most."
+          }
+        }
+      },
       "NewFileLink": {
         "type": "object",
         "required": [
@@ -56176,6 +58836,26 @@
             "description": "Turns at most (10 by default)."
           }
         }
+      },
+      "NewHealthDays": {
+        "type": "object",
+        "required": [
+          "source",
+          "days"
+        ],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthDay"
+            },
+            "description": "100 at most."
+          },
+          "source": {
+            "$ref": "#/components/schemas/HealthSource"
+          }
+        },
+        "additionalProperties": false
       },
       "NewInstanceDomain": {
         "type": "object",
@@ -56622,6 +59302,29 @@
           }
         }
       },
+      "NewSimplefinSource": {
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "A source whose access was taken back: this one takes its place."
+          },
+          "token": {
+            "type": "string",
+            "description": "The setup token made at SimpleFIN. It works once, and is never returned."
+          }
+        }
+      },
       "NewTeaching": {
         "type": "object",
         "description": "What is asked of a new one.",
@@ -56833,6 +59536,86 @@
           }
         }
       },
+      "NoteLinks": {
+        "type": "object",
+        "description": "What a file names, and what names it.",
+        "required": [
+          "names",
+          "from"
+        ],
+        "properties": {
+          "from": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NoteRef"
+            },
+            "description": "The last changed first, 200 at most."
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NoteName"
+            }
+          }
+        }
+      },
+      "NoteName": {
+        "type": "object",
+        "description": "A name a file writes, and where it leads: nowhere while no file has it.",
+        "required": [
+          "key",
+          "name"
+        ],
+        "properties": {
+          "file": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/NoteRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "key": {
+            "type": "string",
+            "description": "The name as it is compared: in lower case, without `.md`."
+          },
+          "name": {
+            "type": "string",
+            "description": "As the file writes it."
+          }
+        }
+      },
+      "NoteRef": {
+        "type": "object",
+        "description": "A file, as a link to it needs it.",
+        "required": [
+          "id",
+          "name",
+          "updated_at"
+        ],
+        "properties": {
+          "folder_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "NoteRequest": {
         "type": "object",
         "required": [
@@ -56866,6 +59649,22 @@
             ],
             "format": "uuid",
             "description": "The space to share with; without it, the only shared space the person can share with."
+          }
+        }
+      },
+      "NoteTarget": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/NoteRef",
+                "description": "`null` when no file of the space has this name."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -59506,6 +62305,7 @@
           "second_opinion",
           "hide_personal",
           "hidden_words",
+          "health_online",
           "header"
         ],
         "properties": {
@@ -59569,6 +62369,10 @@
               "type": "string"
             },
             "description": "The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu\n(`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`."
+          },
+          "health_online": {
+            "type": "boolean",
+            "description": "Online models may read what their phone says of their health (ADR-0217). What comes from an iPhone stays out."
           },
           "hidden_words": {
             "type": "array",
@@ -66261,6 +69065,171 @@
           }
         }
       },
+      "Statement": {
+        "type": "object",
+        "required": [
+          "format",
+          "titles",
+          "rows",
+          "lines",
+          "count",
+          "accounts"
+        ],
+        "properties": {
+          "accounts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "columns": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StatementColumns",
+                "description": "What each column is, as guessed or as asked for."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "format": {
+            "$ref": "#/components/schemas/StatementFormat"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatementLine"
+            },
+            "description": "The first lines as they are understood, and how many there are."
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Its first rows, as they are written."
+          },
+          "titles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The titles of the columns of a table; empty ones have none."
+          }
+        }
+      },
+      "StatementColumns": {
+        "type": "object",
+        "description": "What each column is, from 0.",
+        "required": [
+          "date",
+          "dates"
+        ],
+        "properties": {
+          "amount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The amount with its sign, or none when what goes out and what comes in have a column each.",
+            "minimum": 0
+          },
+          "date": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dates": {
+            "$ref": "#/components/schemas/StatementDates"
+          },
+          "in": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The other of the two.",
+            "minimum": 0
+          },
+          "out": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "way": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The column that says which way an amount without a sign went, in a word (`Debit`, `Credit`).",
+            "minimum": 0
+          },
+          "what": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "who": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      },
+      "StatementDates": {
+        "type": "string",
+        "description": "The order of a date.",
+        "enum": [
+          "ymd",
+          "dmy",
+          "mdy"
+        ]
+      },
+      "StatementFormat": {
+        "type": "string",
+        "enum": [
+          "table",
+          "ofx",
+          "camt"
+        ]
+      },
+      "StatementLine": {
+        "type": "object",
+        "required": [
+          "day",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string"
+          },
+          "what": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "who": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
       "StatsDayDto": {
         "type": "object",
         "required": [
@@ -70713,6 +73682,12 @@
             },
             "description": "The whole list, empty for none."
           },
+          "health_online": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "hidden_words": {
             "type": [
               "array",
@@ -72898,6 +75873,10 @@
       "description": "Programs people write that run before or after an action, and can ask, refuse, or change what it brought back"
     },
     {
+      "name": "calls",
+      "description": "Video calls the assistant joins for a person, to listen and make the notes (ADR-0222)"
+    },
+    {
       "name": "goals",
       "description": "Goals the assistant keeps at by itself, turn after turn, and where each one stands"
     },
@@ -72976,6 +75955,14 @@
     {
       "name": "contacts",
       "description": "Address books: Google, Outlook, CardDAV and vCard files, read only, and finding somebody in them"
+    },
+    {
+      "name": "bank",
+      "description": "Bank accounts, read only: by SimpleFIN, by Enable Banking with the person's own key, or from a statement file (ADR-0216)"
+    },
+    {
+      "name": "health-data",
+      "description": "Health data: the days that the phone app sends (steps, sleep, heart, weight, workouts), for the person alone (ADR-0217)"
     },
     {
       "name": "calendar",

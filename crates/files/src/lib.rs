@@ -9,13 +9,16 @@
 //! - The content type is sniffed from the bytes. Quarantined (infected) files are never served.
 
 pub mod backends;
+pub mod comments;
 pub mod links;
 pub mod migrate;
 pub mod names;
+pub mod notes;
 pub mod organize;
 pub mod picture;
 pub mod scan;
 pub mod sniff;
+pub mod together;
 
 use bragnan_core::blocks::{Blocked, Kind};
 use bragnan_core::error::{Error, ErrorKind};
@@ -116,8 +119,12 @@ pub async fn writable_workspace(tx: &mut Tx, ws: Option<Uuid>) -> Result<Uuid, E
             .await
             .map_err(db_err)?,
         None => sqlx::query_scalar(
+            // The only space the transaction is about, or the person's own.
             "SELECT w.id FROM workspaces w JOIN memberships m ON m.workspace_id = w.id
-             WHERE m.user_id = app_user() AND w.kind = 'personal' ORDER BY w.created_at LIMIT 1",
+             WHERE m.user_id = app_user()
+               AND CASE WHEN app_space() IS NULL THEN w.kind = 'personal'
+                        ELSE w.id = app_space() AND app_can_write(w.id) END
+             ORDER BY w.created_at LIMIT 1",
         )
         .fetch_optional(&mut **tx)
         .await
@@ -787,6 +794,10 @@ async fn insert_version(
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
+    if mime == notes::MARKDOWN && staged.size as i64 <= MAX_EDIT_BYTES {
+        let text = notes::text_at(&staged.path).await?;
+        notes::keep(tx, file, version, &text).await?;
+    }
     Ok(())
 }
 

@@ -389,6 +389,11 @@ impl Process {
         .register(bragnan_worker::workshop_jobs::WorkOn {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
         })
+        .register(bragnan_worker::call_jobs::Step::from_config(
+            cfg,
+            envelope.clone(),
+            stores.clone(),
+        ))
         .register(bragnan_worker::training_jobs::Step(training.clone()))
         .register(bragnan_worker::training_jobs::Predict(training.clone()))
         .register(bragnan_worker::training_jobs::Robot(training))
@@ -438,6 +443,11 @@ impl Process {
             envelope: envelope.clone(),
             settings: calendar_settings.clone(),
         })
+        .register(bragnan_worker::bank_jobs::Sync {
+            on: cfg.features.has(bragnan_bank::FEATURE),
+            envelope: envelope.clone(),
+            settings: bragnan_bank::Settings::from_config(cfg),
+        })
         .register(bragnan_worker::contact_jobs::Sync {
             on: cfg.features.has(bragnan_calendar::contacts::FEATURE),
             envelope: envelope.clone(),
@@ -450,6 +460,10 @@ impl Process {
         .register(bragnan_worker::file_jobs::Scan {
             stores: stores.clone(),
             clamd: cfg.files.clamav_addr.clone(),
+        })
+        .register(bragnan_worker::file_jobs::Links {
+            stores: stores.clone(),
+            on: cfg.features.has(bragnan_files::notes::FEATURE),
         })
         .register(bragnan_worker::file_jobs::Migrate {
             stores: stores.clone(),
@@ -602,6 +616,7 @@ impl Process {
                     cfg.sms.as_ref(),
                     &cfg.public_url,
                 ))
+                .with_calls(bragnan_worker::sound::of_calls(cfg))
                 .with_old_server(&bragnan_agent::imports::remote::Access::from_config(
                     cfg,
                     envelope.clone(),

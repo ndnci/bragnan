@@ -397,14 +397,19 @@ pub async fn transcribe_local(
     audio: Vec<u8>,
     language: Option<&str>,
 ) -> Result<String, Error> {
+    let model = local_ear(service, s).await?;
+    service.transcribe(&model, audio, language).await
+}
+
+/// The model of this server that writes down speech for this person.
+pub async fn local_ear(service: &crate::voice_local::LocalVoice, s: &Settings) -> Result<String, Error> {
     let status = service.status().await?;
-    let model = crate::voice_local::pick_stt(&status, s.stt_model.as_deref()).ok_or_else(|| {
+    crate::voice_local::pick_stt(&status, s.stt_model.as_deref()).ok_or_else(|| {
         Error::new(
             ErrorKind::Unavailable,
             "No speech-to-text model is installed on this instance: an administrator adds one in Administration → Voice models.",
         )
-    })?;
-    service.transcribe(&model, audio, language).await
+    })
 }
 
 /// Reads text aloud with the instance's voice service: a WAV file.

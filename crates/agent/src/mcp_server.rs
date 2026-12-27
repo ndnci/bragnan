@@ -33,6 +33,8 @@ pub enum Access {
 fn exposable(def: &ToolDef, access: Access) -> bool {
     !def.internal
         && !is_mcp_tool(def.name)
+        // Another app has a model of its own, which nobody here knows (ADR-0217).
+        && def.name != crate::tools::health_data::READ
         && def.risk != Risk::Critical
         && (access == Access::Full || def.effect == Effect::Read)
 }

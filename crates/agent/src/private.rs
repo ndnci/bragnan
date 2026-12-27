@@ -116,7 +116,8 @@ pub async fn kept(tx: &mut Tx) -> Result<Vec<Kept>, Error> {
                 (SELECT r.id FROM runs r WHERE r.conversation_id = v.id AND r.parent_run_id IS NULL
                   ORDER BY r.created_at DESC LIMIT 1) AS run_id
          FROM conversations v
-         WHERE v.user_id = app_user() AND v.private IS NOT NULL AND v.forget_at IS NULL
+         -- What was asked in a group about a shared space is there, before everybody (ADR-0221).
+         WHERE v.user_id = app_user() AND v.private IS NOT NULL AND v.forget_at IS NULL AND v.space_id IS NULL
            -- Looking for a request leaves nothing to come back to (ADR-0119), nor does a talk between two people (ADR-0201).
            AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.conversation_id = v.id
                             AND (r.purpose IS NOT NULL OR r.interprets IS NOT NULL))
@@ -133,7 +134,7 @@ pub async fn forget(db: &Db, scope: Scope, conversation_id: Option<Uuid>) -> Res
     let gone: Vec<Uuid> = sqlx::query_scalar(
         "UPDATE conversations SET forget_at = now()
          WHERE user_id = app_user() AND private IS NOT NULL AND forget_at IS NULL
-           AND ($1::uuid IS NULL OR id = $1) RETURNING id",
+           AND CASE WHEN $1::uuid IS NULL THEN space_id IS NULL ELSE id = $1 END RETURNING id",
     )
     .bind(conversation_id)
     .fetch_all(&mut *tx)
@@ -275,6 +276,8 @@ mod tests {
             "mail_search",
             "calendar_list_events",
             "find_contact",
+            "read_bank",
+            "read_health",
             "find_credentials",
             "list_tasks",
             "use_skill",
@@ -282,6 +285,8 @@ mod tests {
             "get_current_time",
             "an_app__its_tool",
             "read_file",
+            "linked_files",
+            "read_comments",
         ] {
             assert!(!Private::Blank.offers(tool, false), "{tool}");
         }

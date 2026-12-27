@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn again every four hours, for the day that changes: it reads nothing but what the app left. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+  android:description="@string/glance_today_about"
+  android:initialLayout="@layout/glance_today"
+  android:minHeight="110dp"
+  android:minWidth="180dp"
+  android:previewLayout="@layout/glance_today"
+  android:resizeMode="horizontal|vertical"
+  android:targetCellHeight="2"
+  android:targetCellWidth="4"
+  android:updatePeriodMillis="14400000"
+  android:widgetCategory="home_screen" />

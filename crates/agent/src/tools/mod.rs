@@ -20,6 +20,7 @@ pub mod apps;
 pub mod automation_changes;
 pub mod automation_scripts;
 pub mod automations;
+pub mod bank;
 pub mod browser;
 pub mod builtin;
 pub mod calendar;
@@ -33,15 +34,18 @@ pub mod features;
 pub mod files;
 pub mod github;
 pub mod goals;
+pub mod health_data;
 pub mod instance_settings;
 pub mod mail;
 pub mod mcp;
 pub mod mcp_servers;
 pub mod media;
+pub mod meetings;
 pub mod memory;
 pub mod my_browser;
 pub mod my_phone;
 pub mod needs;
+pub mod notes;
 pub mod office;
 pub mod old_server;
 pub mod packs;
@@ -566,6 +570,24 @@ impl Registry {
         r
     }
 
+    /// With what the models of this request may read of the person's health (ADR-0217).
+    pub fn for_health(&self, offer: crate::health_data::Offer) -> Self {
+        use crate::health_data::Offer;
+        let mut r = self.clone();
+        match offer {
+            Offer::All => {}
+            Offer::Nothing => {
+                r.tools.remove(health_data::READ);
+            }
+            Offer::NotApple => {
+                if let Some(tool) = r.tools.get_mut(health_data::READ) {
+                    *tool = Arc::new(health_data::ReadHealth { online: true });
+                }
+            }
+        }
+        r
+    }
+
     /// The tools of a private request (ADR-0118).
     pub fn for_private(&self, private: crate::private::Private, attached: bool) -> Self {
         let mut r = self.clone();
@@ -750,6 +772,16 @@ impl Registry {
         for t in twilio.into_iter().flat_map(phone::all) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "phone tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds what joins calls (ADR-0222), where the instance has a browser and something that writes down speech.
+    pub fn with_calls(mut self, access: Option<meetings::Access>) -> Self {
+        for t in access.into_iter().flat_map(meetings::all) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "call tool rejected");
             }
         }
         self
@@ -1055,12 +1087,15 @@ impl Registry {
             .chain(tasks::all())
             .chain(goals::all())
             .chain(packs::all())
+            .chain([Arc::new(bank::ReadBank) as Arc<dyn Tool>])
+            .chain([Arc::new(health_data::ReadHealth { online: false }) as Arc<dyn Tool>])
             .chain(automations::all())
             .chain(automation_changes::all())
             .chain(reminders::all())
             .chain(credentials::all())
             .chain(virtual_cards::all())
             .chain(files::all())
+            .chain(notes::all())
             .chain(skills::all(Learning::Propose.into()))
             .chain(settings::all())
             .chain(show::all())
@@ -1142,12 +1177,15 @@ mod tests {
                 + tasks::all().len()
                 + goals::all().len()
                 + packs::all().len()
+                + 1 // bank::ReadBank
+                + 1 // health_data::ReadHealth
                 + automations::all().len()
                 + automation_changes::all().len()
                 + reminders::all().len()
                 + credentials::all().len()
                 + virtual_cards::all().len()
                 + files::all().len()
+                + notes::all().len()
                 + skills::all(Learning::Propose.into()).len()
                 + settings::all().len()
                 + show::all().len()
@@ -1296,6 +1334,8 @@ mod tests {
             // What a person sends from their phone: a contact or an event somebody else may have written.
             "my_phone",
             "read_automation",
+            "read_bank",
+            "read_comments",
             "run_code_online",
             "test_automation_script",
         ];

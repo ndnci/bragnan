@@ -155,10 +155,11 @@ async fn require_write(tx: &mut Tx, ws: Uuid) -> Result<(), Error> {
 }
 
 /// The caller's personal workspace.
+/// The person's own space, or the only one the transaction is about ([`bragnan_db::Db::within`]).
 pub async fn personal_workspace(tx: &mut Tx) -> Result<Uuid, Error> {
     sqlx::query_scalar(
-        "SELECT w.id FROM workspaces w WHERE w.kind = 'personal' AND w.created_by = app_user()
-           AND w.id = ANY (app_workspaces())",
+        "SELECT w.id FROM workspaces w WHERE w.id = ANY (app_workspaces())
+           AND (w.id = app_space() OR (w.kind = 'personal' AND w.created_by = app_user()))",
     )
     .fetch_optional(&mut **tx)
     .await

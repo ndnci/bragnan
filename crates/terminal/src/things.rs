@@ -839,7 +839,7 @@ pub async fn files(
 }
 
 /// A file by its id, the end of its id in the top folder, or its name anywhere.
-async fn file(client: &mut Client, said: &str) -> Result<Value> {
+pub async fn file(client: &mut Client, said: &str) -> Result<Value> {
     if said.len() == 36 && said.bytes().filter(|&b| b == b'-').count() == 4 {
         return client.get(&format!("/api/v1/files/{}", part(said))).await;
     }
@@ -1207,17 +1207,20 @@ pub async fn chats(client: &mut Client, out: Out) -> Result<()> {
             ]
         })
         .collect();
+    let me = client.get("/api/v1/me").await?;
     table.extend(rows(&all["groups"]).iter().map(|g| {
-        let what = if g["every_message"] == true {
-            "group, every message"
-        } else {
-            "group, when mentioned"
+        let space = rows(&me["workspaces"]).iter().find(|w| w["id"] == g["space_id"]);
+        let what = match space {
+            Some(w) => format!("group of the space {}", short(text(w, "name"), 40)),
+            None if !g["space_id"].is_null() => "group of a space you left".into(),
+            None if g["every_message"] == true => "group, every message".into(),
+            None => "group, when mentioned".into(),
         };
         vec![
             tail(text(g, "id")),
             clean(text(g, "channel")),
             short(text(g, "title"), 60),
-            what.to_owned(),
+            what,
             String::new(),
         ]
     }));
@@ -1253,6 +1256,46 @@ pub async fn chat_answer(client: &mut Client, said: &str, what: Heard, out: Out)
         "only what mentions your assistant is answered"
     };
     out.done(&group, &format!("{}: {now}", short(text(&group, "title"), 60)));
+    Ok(())
+}
+
+pub async fn chat_space(
+    client: &mut Client,
+    said: &str,
+    space: Option<&str>,
+    yes: bool,
+    out: Out,
+) -> Result<()> {
+    let all = client.get("/api/v1/chats").await?;
+    let one = pick(rows(&all["groups"]), said, "id", "title")?;
+    let name = short(text(one, "title"), 60);
+    let me = client.get("/api/v1/me").await?;
+    let shared: Vec<Value> = rows(&me["workspaces"])
+        .iter()
+        .filter(|w| text(w, "kind") != "personal" && matches!(text(w, "role"), "owner" | "admin"))
+        .cloned()
+        .collect();
+    let chosen = space.map(|s| pick(&shared, s, "id", "name")).transpose()?;
+    if let Some(w) = chosen
+        && !yes
+        && !ask::sure(&format!(
+            "Tie “{name}” to “{}”? Its members are answered there, with its files and tasks, and everybody in the group \
+             reads the answers.",
+            short(text(w, "name"), 60)
+        ))?
+    {
+        return Ok(());
+    }
+    let id = chosen.map_or(Value::Null, |w| w["id"].clone());
+    let path = format!("/api/v1/chats/groups/{}", part(text(one, "id")));
+    let group = client
+        .call(Method::PATCH, &path, Some(&json!({ "space_id": id })))
+        .await?;
+    let now = chosen.map_or_else(
+        || "about your own things, for you alone".to_owned(),
+        |w| format!("for the members of {}", short(text(w, "name"), 60)),
+    );
+    out.done(&group, &format!("{name}: {now}"));
     Ok(())
 }
 

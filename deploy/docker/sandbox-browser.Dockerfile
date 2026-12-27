@@ -17,12 +17,13 @@ RUN npm install --omit=dev --no-audit --no-fund --no-package-lock --ignore-scrip
 # The date is part of the layer, so that a build cache never keeps yesterday's packages.
 ARG UPDATES_OF=""
 # Chromium only, with its libraries, and the letters of the languages pages are written in: a page read by
-# somebody through the live view shows no empty squares.
+# somebody through the live view shows no empty squares. PulseAudio is the sound card that does not exist, by
+# which a call is listened to (ADR-0222); it runs only then.
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         fonts-dejavu-core fonts-liberation fonts-noto-cjk fonts-noto-color-emoji fonts-noto-core \
-        tini tzdata xvfb \
+        pulseaudio pulseaudio-utils tini tzdata xvfb \
     && node node_modules/playwright-core/cli.js install --with-deps --no-shell chromium \
     && rm -rf /var/lib/apt/lists/*
 COPY services/browser/src/ ./src/

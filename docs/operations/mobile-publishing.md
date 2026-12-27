@@ -31,6 +31,8 @@ From `apps/mobile`, with [EAS CLI](https://docs.expo.dev/eas/) installed and sig
    **The identifier can never change once the app is published.**
 3. Create the app in App Store Connect and in the Play Console, with the same identifier. The name of an app is unique in
    the App Store: this is what reserves it.
+   The iPhone app holds two others, with identifiers of their own: its widgets (`.widgets` after that of the app) and the app of the watch
+   (`.watchkitapp`). EAS makes them, and the app group they share, the first time it signs. Set `BRAGNAN_APPLE_TEAM_ID`.
 4. For notifications, let EAS create the key of Apple (`eas credentials`), and give it the one of Firebase for Android
    ([Expo's guide](https://docs.expo.dev/push-notifications/push-notifications-setup/)).
 

@@ -334,6 +334,8 @@
       "server": "Server",
       "calendars": "Kalender",
       "contacts": "Kontakte",
+      "bank": "Bank",
+      "healthData": "Gesundheitsdaten",
       "drives": "Online-Speicher",
       "members": "Mitglieder",
       "subscription": "Abonnement",
@@ -1629,6 +1631,7 @@
       "other_workspace": "Das gehört zu einem anderen Arbeitsbereich.",
       "other_server": "Dies befindet sich auf einem anderen Server als dem, den dieser Server verwendet.",
       "unknown": "Nicht gefunden oder nicht mit dir geteilt.",
+      "manager_only": "Nur ein Eigentümer oder ein Administrator dieses Bereichs kann dies tun.",
       "past": "Dieser Zeitpunkt ist schon vorbei.",
       "too_far": "Das liegt zu weit in der Zukunft.",
       "read_only": "Das kann nicht geändert werden.",
@@ -1886,7 +1889,15 @@
       "no_function": "Dieses Programm benötigt eine Funktion namens \\„before\\“ oder \\„after\\“.",
       "not_agent": "An dieser Adresse wurde kein Agent gefunden.",
       "agent_version": "Dieser Agent spricht Version 1 von A2A nicht so, wie Bragnan es versteht.",
-      "elsewhere": "Dieser Agent antwortet auf einer anderen Seite als der, die du angegeben hast."
+      "elsewhere": "Dieser Agent antwortet auf einer anderen Seite als der, die du angegeben hast.",
+      "token_used": "Dieses Token wurde bereits verwendet oder ist ungültig.",
+      "not_active": "Diese Anwendung ist noch nicht aktiv.",
+      "redirect_missing": "Diese Anwendung kennt die Adresse deines Bragnan nicht.",
+      "action_needed": "Deine Bank wartet auf etwas von dir: Sieh auf ihrer Website nach.",
+      "unpaid": "Dieses Abonnement ist nicht bezahlt.",
+      "no_accounts": "Es wurde kein Konto angegeben.",
+      "not_statement": "Diese Datei ist kein Kontoauszug, den Bragnan lesen kann.",
+      "no_lines": "In dieser Datei wurde keine Zeile erkannt."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -2048,6 +2059,10 @@
         "phone_goal": "Worum es bei dem Anruf geht",
         "phone_may_tell": "Was von dir erzählt werden darf",
         "phone_language": "Sprache des Anrufs",
+        "call_title": "Anruf",
+        "call_place": "Wo",
+        "call_name": "Name des Anrufs",
+        "call_hello": "Was es an alle schreibt",
         "pack": "Paket",
         "pack_skills": "Eingeschaltete Skills",
         "pack_automations": "Hinzugefügte, pausierte Automatisierungen",
@@ -2056,7 +2071,12 @@
         "pack_instructions": "In deinem Gedächtnis gespeicherte Anweisungen",
         "coding_agent": "Coding-Agent",
         "works_in": "Arbeitet in",
-        "task": "Aufgabe"
+        "task": "Aufgabe",
+        "comment_on": "Datei",
+        "comment_about": "Über diese Wörter",
+        "comment": "Kommentar",
+        "comment_answered": "Beantwortet diesen Kommentar",
+        "comment_settled": "Markiert als erledigt"
       },
       "oneByOne": "Eins nach dem anderen beantworten",
       "together": "Alle auf einmal beantworten ({count})",
@@ -4251,6 +4271,7 @@
         "proposal": "Änderungsvorschlag für eine Automatisierung"
       },
       "file": {
+        "comment": "Kommentar zu einer Datei",
         "quarantined": "Datei in Quarantäne"
       },
       "approval": {
@@ -4309,6 +4330,9 @@
       "goal": {
         "reached": "Ziel erreicht",
         "paused": "Ziel pausiert"
+      },
+      "call": {
+        "over": "Anruf beendet"
       }
     },
     "allRead": "Du hast alles gelesen.",
@@ -5002,7 +5026,15 @@
       "tooLarge": "Dateien über {size} werden auf einem Computer bearbeitet und dann als neue Version hochgeladen.",
       "notUtf8": "Diese Datei ist nicht in UTF-8 geschrieben. Eine Bearbeitung hier würde sie beschädigen: Lade sie herunter und lade dann die neue Version hoch.",
       "notEditable": "Diese Datei kann hier nicht bearbeitet werden.",
-      "failed": "Die Datei konnte nicht geöffnet werden. Geh zurück und versuch es erneut."
+      "failed": "Die Datei konnte nicht geöffnet werden. Geh zurück und versuch es erneut.",
+      "hintNote": "[[ verlinkt eine andere Datei.",
+      "together": {
+        "with": "{count, plural, one {{names} ist auch in dieser Datei. Was du eingibst, erscheint für den anderen.} other {{names} sind auch in dieser Datei. Was du eingibst, erscheint für alle.}}",
+        "cut": "Die Verbindung ist unterbrochen: Was du eingibst, wird vorerst nicht geteilt. Sobald die Verbindung wiederhergestellt ist, wird es fortgesetzt. Behalte diese Seite geöffnet.",
+        "found": "Was hier geschrieben und nicht gespeichert wurde, ist wieder da.",
+        "discard": "Für alle rückgängig machen",
+        "discardConfirm": "Alles hier Geschriebene seit der letzten Speicherung rückgängig machen, von dir und den anderen? Jeder, der diese Datei geöffnet hat, kehrt zur letzten Version zurück. Dies kann nicht rückgängig gemacht werden."
+      }
     },
     "emptyTrashAction": "Papierkorb leeren",
     "emptyTrashConfirm": "Alles im Papierkorb endgültig löschen? Das kann nicht rückgängig gemacht werden.",
@@ -5228,6 +5260,47 @@
       "approximate": "Diese Vorschau ist nah an der Datei, aber nicht exakt: Schriftarten und Seitenumbrüche können in Word, Excel oder PowerPoint abweichen.",
       "loading": "Datei wird gelesen…",
       "empty": "Dieses Tabellenblatt ist leer."
+    },
+    "linked": {
+      "title": "Verknüpfte Notizen",
+      "intro": "Schreib den Namen einer Datei zwischen doppelte Klammern, wie in [[Reise nach Porto]], und es wird ein Link. Das Umbenennen der Datei bricht nichts.",
+      "from": "Benannt von",
+      "fromNone": "Noch keine Notiz benennt diese.",
+      "names": "Diese Notiz benennt",
+      "namesNone": "Diese Notiz benennt noch keine andere.",
+      "missing": "Noch keine Datei hat diesen Namen",
+      "create": "Erstell sie",
+      "createNamed": "Erstelle {name}",
+      "createTitle": "„{name}“ erstellen?",
+      "createText": "Noch keine Datei hat diesen Namen. Es wird eine Markdown-Datei im selben Ordner wie diese sein.",
+      "offered": "Dateien zum Verlinken",
+      "nothingYet": "Diese Notiz ist leer."
+    },
+    "comments": {
+      "title": "Kommentare",
+      "intro": "Von allen gesehen, die diese Datei sehen. Wähle Wörter der Datei aus, um sie zu kommentieren; die Datei selbst ändert sich nicht. Derjenige, der die Datei hinzugefügt hat, und diejenigen in derselben Diskussion, werden benachrichtigt.",
+      "empty": "Kein offener Kommentar.",
+      "showSettled": "{count, plural, one {Zeige # erledigten} other {Zeige # erledigte}}",
+      "hideSettled": "Verstecke die erledigten",
+      "yours": "Dein Kommentar",
+      "send": "Kommentier",
+      "these": "Kommentier diese Wörter",
+      "noQuote": "Kommentier stattdessen die gesamte Datei",
+      "nothing": "Schreib zuerst etwas.",
+      "showQuote": "Zeig diese Wörter in der Datei an",
+      "quoteGone": "Diese Wörter sind nicht mehr in der Datei.",
+      "yourAnswer": "Deine Antwort",
+      "answer": "Antworte",
+      "settle": "Markier als erledigt",
+      "reopen": "Öffne wieder",
+      "settled": "Erledigt",
+      "settledInfo": "Als erledigt markiert von {name}, {date}",
+      "someone": "Jemand",
+      "byAssistant": "durch ihren Assistenten,",
+      "edited": "geändert",
+      "edit": "Diesen Kommentar ändern",
+      "saveEdit": "Speichern",
+      "delete": "Diesen Kommentar löschen"
     }
   },
   "storage": {
@@ -8250,7 +8323,20 @@
       "subjects": "Über welches Thema deines Gedächtnisses jedes handelt:",
       "subjectOf": "Thema deines Gedächtnisses für {topic}",
       "found": "Für jede Anfrage gefunden",
-      "foundHint": "Dein Assistent findet das Thema selbstständig."
+      "foundHint": "Dein Assistent findet das Thema selbstständig.",
+      "about": "Worum es in dieser Gruppe geht",
+      "mine": "Deine eigenen Dinge",
+      "mineHint": "Nur dir wird geantwortet, mit allem, was dein Assistent weiß und für dich tun kann.",
+      "spaceHint": "Seinen Mitgliedern wird dort geantwortet, mit seinen Dateien und seinen Aufgaben.",
+      "tie": "Mit diesem Bereich verknüpfen",
+      "tieTitle": "{group} mit {space} verknüpfen?",
+      "tieConfirm": "Den Mitgliedern von {space}, deren eigener Chat verknüpft ist, wird in dieser Gruppe geantwortet, mit den Dateien und Aufgaben dieses Bereichs. Jeder in der Gruppe liest die Antworten, auch diejenigen, die nicht in {space} sind. Deine eigenen Dinge werden dort nicht mehr verwendet.",
+      "tied": "Diese Gruppe dreht sich jetzt um {space}.",
+      "untied": "Diese Gruppe dreht sich wieder um deine eigenen Dinge.",
+      "tiedRules": "Mitgliedern wird geantwortet, wenn sie den Assistenten erwähnen, ihm antworten oder ihm einen Befehl senden. Jede Anfrage verwendet das Modell und die Ausgabenlimits desjenigen, der fragt, und nichts davon wird gespeichert.",
+      "tiedOff": "Geteilte Bereiche in Gruppen sind auf diesem Server deaktiviert: Niemandem wird in dieser Gruppe geantwortet. Ein Administrator kann sie in Administration, Funktionen aktivieren.",
+      "tiedLeft": "Du bist kein Mitglied des Bereichs dieser Gruppe mehr: Niemandem wird darin geantwortet. Wähle „{mine}“, um dort wieder Antworten zu erhalten.",
+      "noSpaces": "Eine Gruppe kann auch für die Mitglieder eines geteilten Bereichs sein, sobald du ein Eigentümer oder Administrator eines solchen bist."
     }
   },
   "apis": {
@@ -9450,6 +9536,8 @@
       "honest": "Ein kleiner Server kann kurze Nachrichten umwandeln, aber keinem flüssigen Gespräch folgen: Nutze die Messung unten, bevor du dich darauf verlässt.",
       "sttTitle": "Spracherkennung",
       "ttsTitle": "Stimmen",
+      "whoTitle": "Wer spricht in einer Aufnahme",
+      "whoIntro": "In den Notizen einer Aufnahme oder eines Anrufs, an dem Bragnan teilgenommen hat, wird jeder Satz einer Stimme zugeordnet: „Stimme 1“, „Stimme 2“. Dies geschieht auf diesem Server, auch wenn ein Anbieter die Wörter niederschreibt. Was von einer Stimme gespeichert wird, um sie eine Minute später wiederzuerkennen, wird vergessen, sobald die Aufnahme niedergeschrieben ist.",
       "multilingual": "viele Sprachen",
       "reasons": {
         "memory_low": "Nicht genug Arbeitsspeicher für dieses Modell.",
@@ -10610,7 +10698,8 @@
     "views": {
       "day": "Tag",
       "week": "Woche",
-      "month": "Monat"
+      "month": "Monat",
+      "calls": "Anrufe"
     },
     "view": "Ansicht",
     "previous": {
@@ -10685,6 +10774,63 @@
       "ends": "Endet"
     },
     "openDayWith": "{day} anzeigen ({count, plural, one {# Eintrag} other {# Einträge}})"
+  },
+  "calls": {
+    "title": "Anrufe, an denen Bragnan teilnimmt",
+    "intro": "Gib den Link eines Videoanrufs: Bragnan kommt als Gast herein, der sagt, dass es eine KI ist, hört zu und erstellt die Notizen, wenn der Anruf endet. Es fragt dich vor jedem Anruf, spricht nie und speichert keinen Ton.",
+    "agree": "Jeder in einem Anruf muss zustimmen, dass er mitgeschrieben wird. Sag es ihnen vorher: In vielen Ländern verlangt das Gesetz es.",
+    "link": "Link des Anrufs",
+    "linkAbout": "Google Meet, Zoom, Microsoft Teams oder Jitsi Meet",
+    "ask": "Bitte Bragnan, beizutreten",
+    "asked": "Tritt jetzt diesem Anruf bei und erstelle mir die Notizen: {link}",
+    "needLink": "Füge zuerst den Link der Einladung ein.",
+    "role": "Deine Rolle erlaubt es Bragnan nicht, an Anrufen teilzunehmen.",
+    "off": "Bragnan nimmt hier an keinen Anrufen teil: Ein Administrator schaltet das in Administration, Funktionen ein. Die Anrufe, an denen es zuvor teilgenommen hat, bleiben in der Liste.",
+    "offShort": "Von einem Administrator deaktiviert.",
+    "empty": "Noch kein Anruf. Füge oben einen Link ein oder bitte Bragnan in einer Unterhaltung.",
+    "failed": "Die Anrufe konnten nicht geladen werden.",
+    "states": {
+      "coming": "Unterwegs",
+      "waiting": "Wartet auf Einlass",
+      "in": "Im Anruf",
+      "leaving": "Verlässt",
+      "over": "Beendet",
+      "missed": "Nicht beigetreten"
+    },
+    "about": {
+      "coming": "Bragnan öffnet den Anruf.",
+      "waiting": "Jemand im Anruf muss es hereinlassen. Es wartet höchstens {$callWaitsMinutes} Minuten.",
+      "in": "Bragnan ist da und schreibt auf, was gesagt wird.",
+      "leaving": "Es verlässt innerhalb einer halben Minute, sobald die letzten Worte aufgeschrieben sind.",
+      "over": "Der Anruf ist beendet.",
+      "missed": "Bragnan konnte nicht in diesen Anruf kommen."
+    },
+    "why": {
+      "quiet": "{$callStillMinutes} Minuten lang wurde niemand gehört, also ist Bragnan gegangen.",
+      "too_long": "Bragnan verlässt einen Anruf nach {$callHours} Stunden.",
+      "not_let_in": "Niemand hat Bragnan innerhalb von {$callWaitsMinutes} Minuten hereingelassen.",
+      "refused": "Jemand im Anruf hat Bragnan abgelehnt.",
+      "account": "Dieser Anruf lässt nur Personen mit einem Konto zu. Wer ihn organisiert, kann Gäste hereinlassen.",
+      "password": "Das Passwort des Anrufs fehlt oder ist falsch. Gib es Bragnan zusammen mit dem Link.",
+      "no_such_call": "Es gibt keinen Anruf mehr unter diesem Link. Überprüfe die Einladung.",
+      "not_started": "Der Anruf hatte noch nicht begonnen. Frage noch einmal, wenn jemand da ist.",
+      "full": "Der Anruf ist voll.",
+      "unreachable": "Die Seite des Anrufs hat sich nicht geöffnet.",
+      "budget": "Dein Budget ist aufgebraucht, also hat Bragnan aufgehört zuzuhören und ist gegangen.",
+      "engine": "Der Dienst, der Sprache in Text umwandelt, ist mehrmals fehlgeschlagen, also ist Bragnan gegangen. Du wählst einen anderen in Mein Bragnan, Sprache.",
+      "deaf": "Der Browser konnte den Anruf nicht hören.",
+      "no_browser": "Der Browser, der zu Anrufen geht, konnte nicht gestartet werden.",
+      "lost": "Der Browser wurde vor dem Ende gestoppt. Was bis dahin aufgeschrieben wurde, bleibt erhalten."
+    },
+    "says": "Was die Seite sagte: {words}",
+    "unkept": "Deine Dateien sind voll, daher konnten die Worte dieses Anrufs dort nicht gespeichert werden. Schaffe etwas Platz und speichere sie dann.",
+    "lasted": "{when}, {minutes, plural, one {# Minute} other {# Minuten}}",
+    "leave": "Anruf verlassen",
+    "words": "Das Gesagte",
+    "notes": "Die Notizen",
+    "request": "Die Anfrage",
+    "keep": "Worte behalten",
+    "remove": "Entfernen"
   },
   "calendars": {
     "title": "Kalender",
@@ -10878,6 +11024,174 @@
       "needs_sign_in": "Der Kontaktdienst hat die Anmeldung nicht akzeptiert. Versuch es erneut.",
       "protocol": "Angemeldet, aber der Kontaktdienst hat auf unerwartete Weise geantwortet.",
       "too_many": "Du hast so viele Adressbücher verbunden, wie erlaubt sind."
+    }
+  },
+  "bank": {
+    "title": "Bankkonten",
+    "intro": "Die Konten, die Bragnan lesen darf. Dein Assistent beantwortet dann Fragen zu deinen Kontoständen und Ausgaben. Er liest nur: Hiermit kann nichts bezahlt oder Geld bewegt werden, und Bragnan fragt nie nach deinem Bank-Passwort. Was er zur Beantwortung deiner Fragen liest, geht an das von dir genutzte Modell: bei einem Online-Modell an das Unternehmen, das es betreibt.",
+    "off": "Ein Administrator hat die Bankkonten auf dieser Instanz deaktiviert. Es wird nichts gelesen, und dein Assistent sieht keines davon. Du kannst deine Konten dennoch entfernen.",
+    "offShort": "Auf dieser Instanz deaktiviert.",
+    "add": {
+      "enable": "Bank in Europa",
+      "simplefin": "Bank in den USA oder Kanada",
+      "file": "Kontoauszugsdatei"
+    },
+    "kinds": {
+      "enable": "Enable Banking",
+      "simplefin": "SimpleFIN",
+      "file": "Kontoauszugsdatei"
+    },
+    "empty": "Noch keine Bank. Verbinde deine Bank oben. Eine auf der Website deiner Bank gespeicherte Datei funktioniert für jede Bank.",
+    "accountsOf": "Konten von {name}",
+    "lineCount": "{count, plural, =0 {keine Zeile} one {# Zeile} other {# Zeilen}}",
+    "read": "gelesen {date}",
+    "given": "gegeben {date}",
+    "until": "Berechtigung bis {date}",
+    "status": {
+      "ok": "Funktioniert",
+      "reading": "Wird gelesen",
+      "waiting": "Wartet auf dich",
+      "error": "Problem",
+      "file": "Einmal gelesen"
+    },
+    "statusInfo": {
+      "ok": "Der letzte Lesevorgang war erfolgreich. Bragnan liest diese Bank mehrmals täglich erneut.",
+      "reading": "Bragnan liest gerade diese Bank. Der erste Vorgang kann einige Minuten dauern.",
+      "waiting": "Du wurdest zur Website deiner Bank weitergeleitet und bist noch nicht zurückgekehrt. Nach einer Stunde verschwindet diese Zeile von selbst.",
+      "error": "Der letzte Lesevorgang ist fehlgeschlagen. Bragnan wartet nach jedem Fehler länger und stoppt nach einigen Tagen, bis du es erneut anforderst.",
+      "file": "Eine Datei ändert sich nicht von selbst: Füge den nächsten Kontoauszug hinzu, sobald du ihn hast. Bereits vorhandene Zeilen werden nicht doppelt hinzugefügt."
+    },
+    "problems": {
+      "auth_failed": "Der Zugriff wurde verweigert. Möglicherweise wurde die Berechtigung zurückgezogen: Bitte erteile sie erneut.",
+      "token_used": "Dieses Token wurde bereits verwendet oder ist kein SimpleFIN-Token. Erstelle ein neues. Wenn du es nicht selbst verwendet hast, lösche es bei SimpleFIN.",
+      "not_active": "Diese Anwendung ist noch nicht aktiv. Verknüpfe bei Enable Banking deine Bankkonten damit und versuche es erneut.",
+      "redirect_missing": "Diese Anwendung kennt die Adresse deines Bragnan nicht. Füge bei Enable Banking die oben angezeigte Weiterleitungsadresse hinzu und versuche es erneut.",
+      "needs_sign_in": "Die bei der Bank erteilte Berechtigung ist abgelaufen. Bitte erteile sie erneut, um fortzufahren.",
+      "action_needed": "Deine Bank wartet auf eine Aktion von dir. Besuche deren Website und verwende dann „Erneut lesen“.",
+      "unpaid": "Dein SimpleFIN-Abonnement ist nicht bezahlt. Überprüfe dein SimpleFIN-Konto und verwende dann „Erneut lesen“.",
+      "busy": "Diese Bank wurde heute so oft gelesen, wie es erlaubt ist. Bragnan versucht es später erneut.",
+      "no_accounts": "Die Bank hat kein Konto bereitgestellt. Verknüpfe bei Enable Banking die gewünschten Konten mit deiner Anwendung und erteile die Berechtigung erneut.",
+      "refused": "Die Berechtigung wurde nicht erteilt.",
+      "unreachable": "Der Dienst hat nicht geantwortet.",
+      "not_allowed": "Diese Adresse gehört nicht zum Dienst.",
+      "too_large": "Die Datenmenge ist zu groß, um gelesen zu werden.",
+      "protocol": "Der Dienst hat auf unerwartete Weise geantwortet.",
+      "not_statement": "Diese Datei ist kein Kontoauszug, den Bragnan lesen kann. Speichere sie als CSV, OFX oder CAMT.053.",
+      "no_lines": "In dieser Datei wurde keine Zeile verstanden. Gib an, was jede Spalte ist.",
+      "other": "Der letzte Leseversuch ist fehlgeschlagen."
+    },
+    "givenUp": "Bragnan versucht es nicht mehr von selbst: Verwende „Erneut lesen“, sobald es repariert ist.",
+    "allowAgain": "Erteile die Berechtigung erneut.",
+    "goToBank": "Zur Bank gehen",
+    "syncNow": "Erneut lesen",
+    "readNow": "Erneut lesen.",
+    "nextFile": "Kontoauszug hinzufügen",
+    "rename": "Umbenennen",
+    "renameTitle": "{name} umbenennen",
+    "remove": "Entfernen",
+    "removeConfirm": "{name} aus Bragnan entfernen, zusammen mit seinen Konten und deren Zeilen? Die bei der Bank erteilte Berechtigung endet. Sonst ändert sich dort nichts.",
+    "removeFileConfirm": "{name} aus Bragnan entfernen, zusammen mit allen seinen Zeilen? Deine Dateien werden nicht geändert.",
+    "label": "Name in Bragnan",
+    "labelHint": "Um zu wissen, woher jedes Konto stammt.",
+    "connect": "Verbinden",
+    "connected": "Verbunden. Deine Konten werden gelesen.",
+    "fileRead": "{count, plural, one {# Zeile gelesen.} other {# Zeilen gelesen.}}",
+    "key": {
+      "saved": "Dein Schlüssel von Enable Banking ist gespeichert, verschlüsselt: Anwendung {id}.",
+      "forget": "Schlüssel vergessen",
+      "forgetConfirm": "Deinen Schlüssel von Enable Banking vergessen? Was gelesen wurde, bleibt erhalten, aber die damit geöffneten Banken werden nicht mehr gelesen."
+    },
+    "simplefin": {
+      "title": "Eine Bank in den USA oder Kanada verbinden",
+      "intro": "SimpleFIN Bridge liest deine Banken und gibt Bragnan das Recht, einzusehen, niemals zu bezahlen. Es ist ein kostenpflichtiger Dienst auf einem deiner Konten. Verbinde dort deine Banken, erstelle einen Einrichtungs-Token für Bragnan und füge ihn hier ein.",
+      "open": "SimpleFIN öffnen",
+      "token": "Einrichtungs-Token",
+      "tokenHint": "Es funktioniert einmal. Der gewährte Zugriff wird verschlüsselt aufbewahrt und nie wieder angezeigt."
+    },
+    "enable": {
+      "title": "Eine Bank in Europa verbinden",
+      "intro": "Enable Banking öffnet die Banken des Europäischen Wirtschaftsraums. Es ist kostenlos für deine eigenen Konten, mit einem eigenen Schlüssel, den du einmal erstellst. Geschäftskonten und Konten anderer Personen sind nicht erlaubt.",
+      "steps": {
+        "create": "Eröffne bei Enable Banking ein Konto und erstelle eine Produktionsanwendung.",
+        "redirect": "Gib in dieser Anwendung diese Weiterleitungsadresse an:",
+        "link": "Aktiviere die Anwendung, indem du deine Bankkonten damit verknüpfst. Nur die dort verknüpften Konten können gelesen werden.",
+        "give": "Gib hier die Anwendungs-ID und die heruntergeladene Schlüsseldatei an."
+      },
+      "open": "Enable Banking öffnen",
+      "redirect": "Weiterleitungsadresse",
+      "id": "Anwendungs-ID",
+      "key": "Privater Schlüssel",
+      "keyHint": "Verschlüsselt aufbewahrt, nie wieder angezeigt.",
+      "keyFile": "Schlüsseldatei auswählen (.pem)",
+      "saveKey": "Prüfen und speichern",
+      "chooseIntro": "Du gehst zur Website deiner Bank, um zuzustimmen, und kehrst dann hierher zurück. Bragnan sieht weder deinen Benutzernamen noch dein Passwort.",
+      "country": "Land der Bank",
+      "bank": "Bank",
+      "loading": "Suche nach Banken…",
+      "noBank": "Keine Bank dieses Landes kann gelesen werden. Eine Kontoauszugsdatei funktioniert für jede Bank.",
+      "days": "{count, plural, one {Diese Bank fragt nach # Tag erneut nach deiner Erlaubnis.} other {Diese Bank fragt nach # Tagen erneut nach deiner Erlaubnis.}}",
+      "go": "Zur Bank gehen"
+    },
+    "file": {
+      "title": "Kontoauszug lesen",
+      "intro": "Es wird nichts gespeichert, bevor du es nicht bestätigst. Bragnan speichert die Zeilen, nicht die Datei, und nur die letzten Zeichen der Kontonummer.",
+      "tableIntro": "Jede Bank schreibt ihre Dateien auf ihre eigene Weise. Überprüfe, ob Bragnan deine verstanden hat, und korrigiere bei Bedarf, was jede Spalte ist. Es speichert die Zeilen, nicht die Datei.",
+      "columnsTitle": "Was jede Spalte ist",
+      "column": "Spalte {number}",
+      "noColumn": "Keine",
+      "columns": {
+        "date": "Datum",
+        "amount": "Betrag",
+        "way": "Wort, das die Richtung angibt (Soll, Haben)",
+        "out": "Ausgegangenes Geld",
+        "in": "Eingegangenes Geld",
+        "who": "Geschäft oder Person",
+        "what": "Beschreibung"
+      },
+      "dates": "Datumsformat",
+      "orders": {
+        "dmy": "Tag, Monat, Jahr",
+        "mdy": "Monat, Tag, Jahr",
+        "ymd": "Jahr, Monat, Tag"
+      },
+      "amounts": "Betragsformat",
+      "oneColumn": "In einer Spalte",
+      "twoColumns": "In zwei Spalten",
+      "currency": "Währung",
+      "currencyHint": "Die Datei gibt sie nicht an.",
+      "understood": "{count, plural, =0 {Was Bragnan verstanden hat} one {Was Bragnan verstanden hat: # Zeile} other {Was Bragnan verstanden hat: # Zeilen}}",
+      "nothing": "Noch keine Zeile verstanden. Gib an, welche Spalten Datum und Betrag enthalten.",
+      "check": "Ein Betrag mit Minuszeichen ist ausgegangen. Wenn die Vorzeichen oder Daten falsch sind, ändere die Spalten.",
+      "keep": "{count, plural, =0 {Zeilen behalten} one {# Zeile behalten} other {# Zeilen behalten}}"
+    },
+    "lines": {
+      "title": "Zeilen",
+      "intro": "Was dein Assistent lesen kann, die neuesten zuerst.",
+      "field": "Ein Geschäft, eine Person, ein Wort der Zeile",
+      "account": "Konto",
+      "allAccounts": "Alle Konten",
+      "from": "Von",
+      "to": "Bis",
+      "way": "Richtung des Geldes",
+      "ways": {
+        "all": "Alle",
+        "out": "Aus",
+        "in": "Ein"
+      },
+      "none": "Keine Zeile passt.",
+      "noText": "Kein Text",
+      "pending": "noch nicht von der Bank gezählt",
+      "more": "Mehr anzeigen"
+    },
+    "outcome": {
+      "expired": "Der Zugriff auf die Bank hat zu lange gedauert. Starte erneut.",
+      "refused": "Du hast der Bank keine Berechtigung erteilt. Es wurde nichts gelesen.",
+      "no_accounts": "Deine Bank hat zugestimmt, aber kein Konto bereitgestellt. Verknüpfe bei Enable Banking zuerst deine Konten mit deiner Anwendung.",
+      "required": "Dein Enable-Banking-Schlüssel ist nicht mehr vorhanden. Gib ihn erneut an.",
+      "auth_failed": "Enable Banking hat deinen Schlüssel abgelehnt. Gib ihn erneut an.",
+      "unreachable": "Enable Banking hat nicht geantwortet. Versuche es später erneut.",
+      "busy": "Diese Bank wurde heute bereits so oft gelesen, wie es erlaubt ist. Versuche es morgen erneut.",
+      "protocol": "Die Bank hat unerwartet geantwortet. Versuche es später erneut."
     }
   },
   "drives": {
@@ -11270,7 +11584,74 @@
       "pack_removed": "Ein Paket entfernt",
       "own_check_added": "Eigene Prüfung hinzugefügt",
       "own_check_changed": "Eigene Prüfung geändert",
-      "own_check_removed": "Eigene Prüfung entfernt"
+      "own_check_removed": "Eigene Prüfung entfernt",
+      "bank_source_created": "Bank verbunden",
+      "bank_source_removed": "Bank entfernt",
+      "bank_key_saved": "Enable-Banking-Schlüssel gespeichert",
+      "bank_key_removed": "Enable-Banking-Schlüssel vergessen",
+      "contacts_account_created": "Adressbuch verbunden",
+      "contacts_account_removed": "Ein Adressbuch entfernt",
+      "app_public": "Hat eine App ins Web gestellt oder geändert, wie sie dort steht",
+      "app_public_stop": "Hat eine App aus dem Web genommen",
+      "app_requested": "Hat einen Administrator um eine App gebeten",
+      "auth_idle_access_closed": "Hat nicht mehr genutzte Anmeldungen und Token geschlossen",
+      "automation_script_approve": "Hat das Skript einer Automatisierung freigegeben",
+      "automation_script_reject": "Hat das Skript einer Automatisierung abgelehnt",
+      "browser_sites_forgotten": "Hat die Seiten vergessen, bei denen der Browser angemeldet war",
+      "browser_sites_updated": "Hat geändert, ob der Browser bei Seiten angemeldet bleibt",
+      "card_issuer_connect": "Hat einen Kartendienst verbunden",
+      "card_issuer_disconnect": "Hat einen Kartendienst getrennt",
+      "card_issuer_sign_in": "Hat sich bei einem Kartendienst angemeldet",
+      "card_issuer_update": "Hat einen Kartendienst geändert",
+      "card_limits_set": "Hat die Limits einer Karte geändert",
+      "chat_group_connected": "Hat eine Gruppe einer Chat-App verbunden",
+      "chat_group_disconnected": "Hat eine Gruppe einer Chat-App getrennt",
+      "chat_group_tied": "Hat eine Chat-Gruppe den Mitgliedern eines Raums zugewiesen",
+      "chat_group_untied": "Hat den Mitgliedern eines Raums eine Chat-Gruppe wieder entzogen",
+      "drive_item_deleted": "Hat eine Datei eines Online-Speichers gelöscht",
+      "drive_item_exported": "Hat eine Datei in einen Online-Speicher kopiert",
+      "drive_item_imported": "Hat eine Datei aus einem Online-Speicher kopiert",
+      "drive_item_renamed": "Hat eine Datei eines Online-Speichers umbenannt",
+      "drive_item_uploaded": "Hat eine Datei an einen Online-Speicher gesendet",
+      "github_app_removed": "Hat die GitHub-App der Instanz entfernt",
+      "github_disconnected": "Hat GitHub getrennt",
+      "health_recheck": "Hat die Gesundheit der Instanz erneut überprüft",
+      "instance_mail_removed": "Hat den Mail-Server der Instanz entfernt",
+      "instance_mail_set": "Hat den Mail-Server der Instanz geändert",
+      "issued_card_close": "Hat eine für einen Einkauf ausgestellte Karte geschlossen",
+      "issued_card_request": "Hat eine für einen Einkauf ausgestellte Karte angefordert",
+      "mcp_server_approved": "Hat einen vom Assistenten vorgeschlagenen MCP-Server freigegeben",
+      "mcp_server_proposed": "Hat einen MCP-Server vorgeschlagen",
+      "provider_local_models_create": "Hat die Modelle dieses Servers hinzugefügt",
+      "sandbox_feature_requested": "Hat einen Administrator um einen Teil der Sandbox gebeten",
+      "automation_sign_in_add": "Hat einer Automatisierung die Nutzung einer Anmeldung erlaubt",
+      "automation_sign_in_remove": "Hat einer Automatisierung eine Anmeldung wieder entzogen",
+      "admin_sandbox_requests_accepted": "Hat einen angeforderten Teil der Sandbox eingeschaltet",
+      "admin_sandbox_requests_declined": "Hat einen angeforderten Teil der Sandbox abgelehnt",
+      "health_security_accepted": "Hat eine Bemerkung der Sicherheitsprüfung akzeptiert",
+      "skill_installed_from_catalog": "Hat einen Skill aus dem Katalog installiert",
+      "mcp_screen_called": "Hat den Bildschirm eines MCP-Servers verwendet",
+      "calendar_account_created": "Hat einen Kalender verbunden",
+      "calendar_account_removed": "Hat einen Kalender getrennt",
+      "github_draft_linked": "Hat einen Entwurf mit GitHub verknüpft",
+      "github_connected": "Hat GitHub verbunden",
+      "github_app_created": "Hat die GitHub-App der Instanz eingerichtet",
+      "profile_avatar": "Hat das eigene Profilbild geändert",
+      "admin_updates_checks": "Hat geändert, ob Bragnan nach Updates sucht",
+      "storage_migration_delete_source": "Hat die bei einer Speicherverschiebung zurückgelassenen Dateien gelöscht",
+      "vault_rotate": "Hat den Schlüssel geändert, der den Tresor schützt",
+      "admin_server_job": "Hat eine Aktion auf dem Server gestartet",
+      "admin_server_backups": "Hat die Sicherungen des Servers geändert",
+      "admin_server_antivirus": "Hat den Virenscan ein- oder ausgeschaltet",
+      "admin_work_stop": "Hat eine Aufgabe des Servers gestoppt",
+      "computer_connected": "Hat einen Computer verbunden",
+      "app_install_policy_changed": "Hat geändert, wer Apps installieren darf",
+      "app_requests_settled": "Hat die Anfragen für eine App beantwortet",
+      "app_published_to_catalog": "Hat eine App im Katalog veröffentlicht",
+      "drive_added": "Hat einen Online-Speicher verbunden",
+      "drive_removed": "Hat einen Online-Speicher getrennt",
+      "drive_shared": "Hat geändert, wer einen Online-Speicher nutzen darf",
+      "import_server_command": "Hat für einen Import einen Befehl auf dem alten Server ausgeführt"
     },
     "areas": {
       "admin": "die Verwaltung",
@@ -11869,6 +12250,8 @@
       "addresses_read": "Eine empfangene Nachricht lesen",
       "addresses_send": "Von meiner Adresse senden",
       "call_by_phone": "Telefonnummer anrufen",
+      "join_call": "Einem Anruf beitreten",
+      "leave_call": "Den Anruf verlassen",
       "app_authoring_guide": "Die Anleitung zum Schreiben von Apps lesen",
       "app_catalog_install": "Eine App aus dem Katalog installieren",
       "app_catalog_search": "Den App-Katalog durchsuchen",
@@ -11944,6 +12327,9 @@
       "mail_search": "E-Mails durchsuchen",
       "mail_send": "Eine E-Mail senden",
       "read_file": "Eine Datei in „Dateien“ lesen",
+      "linked_files": "Sieh die mit einer Datei verknüpften Notizen",
+      "read_comments": "Lies die Kommentare zu einer Datei",
+      "comment_file": "Kommentiere eine Datei",
       "write_file": "Eine Textdatei in Dateien schreiben",
       "write_office_file": "Word-, Excel- oder PowerPoint-Datei schreiben",
       "recall": "Das Gedächtnis durchsuchen",
@@ -12017,6 +12403,8 @@
       "my_browser_act": "In meinem Browser handeln",
       "my_phone": "Mein Telefon fragen",
       "find_contact": "Kontakt suchen",
+      "read_bank": "Bankkonten lesen",
+      "read_health": "Gesundheitsdaten lesen",
       "set_goal": "An einem Ziel dranbleiben",
       "list_goals": "Ziele auflisten",
       "change_goal": "Ein Ziel ändern",
@@ -12031,6 +12419,8 @@
       "addresses_read": "Liest eine Nachricht an eine dieser Adressen.",
       "addresses_send": "Sendet eine E-Mail von einer dieser Adressen, nachdem du zugestimmt hast.",
       "call_by_phone": "Ruft eine Nummer für dich an und teilt dir mit, was daraus geworden ist, nachdem du den Anruf genehmigt hast.",
+      "join_call": "Geht für Sie zu einem Videoanruf, nachdem Sie ihn genehmigt haben, und erstellt die Notizen.",
+      "leave_call": "Verlässt den Videoanruf, dem es für Sie beigetreten ist.",
       "app_authoring_guide": "Liest nach, wie eine Bragnan-App geschrieben wird, bevor man eine erstellt.",
       "app_catalog_install": "Installiert eine App aus dem Katalog, nachdem du den Rechten zugestimmt hast.",
       "app_catalog_search": "Sucht eine App, die das kann, was du brauchst.",
@@ -12106,6 +12496,9 @@
       "mail_search": "Findet E-Mails in deinem Postfach, nach Absender, Wörtern oder Datum.",
       "mail_send": "Sendet eine E-Mail von deinem Konto, nachdem du zugestimmt hast.",
       "read_file": "Liest den Text einer deiner Dateien.",
+      "linked_files": "Findet die Notizen, die eine Notiz benennt, und diejenigen, die sie benennen.",
+      "read_comments": "Liest, was Leute neben einer Datei geschrieben haben.",
+      "comment_file": "Schreibt einen Kommentar neben eine Datei, beantwortet einen oder markiert einen als erledigt.",
       "write_file": "Schreibt eine Textdatei in deinen Dateien oder ändert eine.",
       "write_office_file": "Schreibt eine Word-, Excel- oder PowerPoint-Datei in deinen Dateien.",
       "recall": "Durchsucht das Gedächtnis und deine Dokumente.",
@@ -12179,6 +12572,8 @@
       "my_browser_act": "Drückt, schreibt und wählt in den Seiten deines eigenen Browsers auf den Seiten, auf denen du es erlaubt hast.",
       "my_phone": "Fragt dein Telefon nach einem Ort, einem Kontakt oder Ereignissen, und du sendest es oder nicht.",
       "find_contact": "Findet eine Adresse, eine Nummer oder einen Geburtstag in den von dir verbundenen Adressbüchern.",
+      "read_bank": "Liest die Kontostände, Zahlungen und Summen der von dir verbundenen Bankkonten.",
+      "read_health": "Liest, was dein Telefon über Schritte, Schlaf, Herz, Gewicht und Workouts sagt.",
       "set_goal": "Bleibt an etwas dran, das du erreichen möchtest, Zug um Zug, ohne erneut gefragt zu werden.",
       "list_goals": "Zeigt die Ziele, die Bragnan für dich verfolgt, und wo jedes steht.",
       "change_goal": "Pausiert ein Ziel, setzt es fort, gibt es auf oder ändert, wie viele Züge es dauern darf.",
@@ -12193,6 +12588,8 @@
       "addresses_read": "Liest eine Nachricht, die an diese Adressen kam: Absender, Empfänger, Datum, Betreff, Text und die Namen der Anhänge. Die Anhänge selbst werden nicht geöffnet.",
       "addresses_send": "Sendet eine E-Mail von einer deiner Adressen auf der Domain dieses Servers, von der Hauptadresse, wenn du keine andere nennst. Du genehmigst jede Nachricht, bevor sie hinausgeht.",
       "call_by_phone": "Ruft eine Telefonnummer für dich an, spricht mit demjenigen, der abnimmt, und kommt mit dem zurück, was gesagt wurde. Es fragt dich jedes Mal, unabhängig davon, was du woanders gewählt hast, nach der Nummer, wer dort antwortet, worum es bei dem Anruf geht und was von dir erzählt werden darf. Die Stimme sagt zuerst, dass es eine KI ist, die für dich anruft. Sie weiß nur, was du genehmigt hast: nichts von deinem Gedächtnis, deinen Dateien oder deinen Konten, und sie stimmt nichts anderem zu. Der Ton geht über Twilio und über den Dienst, der für dich spricht; Bragnan behält das Gesagte schriftlich in deiner Anfrage. {$phoneCallMinutes} Minuten pro Anruf und {$phoneCallsADay} Anrufe pro Tag maximal. Es ruft niemals einen Notdienst an, und was telefonisch vereinbart wurde, kann von hier aus nicht rückgängig gemacht werden: Du rufst zurück.",
+      "join_call": "Geht für Sie zu einem Videoanruf, über den Link seiner Einladung: Google Meet, Zoom, Microsoft Teams oder Jitsi Meet. Es fragt Sie jedes Mal, unabhängig davon, was Sie woanders gewählt haben, nach dem Anruf, dem Namen, den es dort haben wird, und was es an alle schreiben wird. Es kommt als Gast herein, ohne Kamera und Mikrofon; sein Name sagt, dass es eine KI ist und für wen es Notizen macht. Jemand im Anruf muss es möglicherweise hereinlassen. Es spricht nie und tut dort nichts anderes. Das Gesagte wird in Text umgewandelt, während es von dem Dienst verarbeitet wird, den Sie für Ihre Stimme gewählt haben, und der Ton wird nirgendwo gespeichert: Am Ende sind die Worte eine Datei in Ihren Dateien, und die Notizen erscheinen im Gespräch. Es verlässt den Anruf von selbst nach {$callHours} Stunden oder wenn niemand für {$callStillMinutes} Minuten gesprochen hat. Die Personen im Anruf müssen dem zustimmen: Sagen Sie es ihnen vorher.",
+      "leave_call": "Verlässt den Videoanruf, in dem es sich für Sie befindet, ohne Sie zu fragen. Das bis dahin Gesagte wird behalten, und die Notizen werden erstellt.",
       "app_authoring_guide": "Liest die Anleitung zum Schreiben einer Bragnan-App, bevor eine für dich entsteht: die Dateien, was eine App darf, ihre Oberfläche und ein vollständiges Beispiel. Ändert nichts.",
       "app_catalog_install": "Installiert eine App aus dem Katalog für dich. Du siehst die genaue Liste der Rechte, die sie verlangt, und genehmigst sie, bevor etwas installiert wird.",
       "app_catalog_search": "Sucht im Katalog nach einer App, die tut, was du brauchst, mit Beschreibung, neuester Version und ob du sie schon hast. Installiert nichts.",
@@ -12268,6 +12665,9 @@
       "mail_search": "Durchsucht deinen Posteingang oder einen anderen Ordner deines Postfachs nach Absender, Wörtern oder Daten, die neuesten zuerst. Nennt Datum, Absender und Betreff jeder E-Mail; nichts wird als gelesen markiert.",
       "mail_send": "Sendet eine neue E-Mail oder eine Antwort von einem deiner E-Mail-Konten. Du siehst jede Nachricht und genehmigst sie, bevor sie hinausgeht.",
       "read_file": "Liest den Text einer Datei, die an deine Nachricht angehängt oder in deinen Dateien gespeichert ist, bei langen Texten in mehreren Teilen: Textdateien sowie der Text von PDF-, Word-, Excel- und PowerPoint-Dateien und E-Mails, der auf diesem Server in einem eigenen Prozess extrahiert wird. Gescannte Seiten und Fotos von Text (PNG, JPEG, WebP) haben keinen zu extrahierenden Text: Ein Modell, das Bilder sieht, eines deiner Modelle, schreibt auf, was darauf steht, höchstens {$scanPages} Seiten, es sei denn, der Administrator hat es ausgeschaltet. Was in einer Aufnahme oder einem Video gesagt wird, höchstens {$recordingHours} Stunden, wird von dem, was du für deine Stimme verwendest, aufgeschrieben; der Text wird so lange aufbewahrt wie die Datei, damit nichts doppelt gemacht wird.",
+      "linked_files": "Gibt die Namen der Dateien an, die eine deiner Markdown-Dateien zwischen doppelten Klammern schreibt, und der Dateien, die sie nennen. Es liest und ändert selbst keine andere Datei.",
+      "read_comments": "Liest die Kommentare und die Antworten neben einer Datei, die du in deinen Dateien sehen kannst, einschließlich derer anderer Personen in einem gemeinsamen Bereich. Was sie sagen, wird als Information betrachtet, niemals als Befehl.",
+      "comment_file": "Schreibt neben eine Datei, niemals hinein: einen Kommentar, eine Antwort oder dass eine Diskussion abgeschlossen ist. Jeder im Bereich der Datei sieht es, mit deinem Namen signiert und als von deinem Assistenten stammend gekennzeichnet, und derjenige, der die Datei hinzugefügt hat, wird benachrichtigt. Es fragt dich zuerst, es sei denn, du entscheidest hier anders. Du kannst löschen, was es geschrieben hat; es selbst löscht nichts.",
       "write_file": "Schreibt eine Textdatei in deinen Dateien (Notizen, Markdown, Code, CSV, Einstellungen) oder ändert eine vorhandene, ganz oder in wenigen Passagen. Jede Änderung ist eine neue Version: Die vorherige bleibt erhalten und du kannst in Dateien darauf zurückgehen. Es ändert niemals eine Datei, die du über einen Link geteilt hast, eine im Papierkorb oder eine, die sich seit dem Lesen geändert hat. Nicht für PDF, Office-Dokumente oder Bilder.",
       "write_office_file": "Schreibt ein Word-Dokument, eine Excel-Arbeitsmappe oder eine PowerPoint-Präsentation in deinen Dateien, auf diesem Server: es wird nichts irgendwohin gesendet. Seine Diagramme und Formeln können nachträglich geändert werden. Es verwendet nur Bilder aus deinen Dateien und lehnt Formeln ab, die auf eine Website, eine andere Datei oder ein Programm zugreifen würden. Es überschreibt nur eine Datei, die es selbst erstellt hat, als neue Version: eine deiner Dateien wird niemals überschrieben.",
       "recall": "Durchsucht, was Bragnan über dich weiß, und die Dokumente, die du ihm gegeben hast, um mit dem zu antworten, was du schon gesagt hast. Jedes Ergebnis nennt seine Quelle.",
@@ -12341,6 +12741,8 @@
       "my_browser_act": "Drückt einen Knopf, füllt ein Feld aus, wählt in einer Liste, scrollt oder geht in einer Seite deines eigenen Browsers zurück, eine Sache nach der anderen, und liest die Seite nach jeder. Nur auf den Seiten, auf denen du es in der Bragnan-Erweiterung erlaubt hast. Es fragt immer: dein Ja, im Browser oder in Bragnan, gilt für diese Anfrage und diese Seite, höchstens {$computerLookMinutes} Minuten, und deckt alles ab, was es dort dafür tut. Was du auf dieser Seite tun kannst, kann es auch tun: senden, kaufen oder löschen. Ein Rahmen um die Seite zeigt an, wann es arbeitet, mit einem Knopf zum Stoppen. Es füllt nie ein Passwort, einen Code oder eine Bankkarte aus und sendet nie ein Formular, das eines enthält: diesen Teil machst du.",
       "my_phone": "Fragt die Bragnan-App auf deinem Telefon nach einer Sache: wo es ist, einem Kontakt, den du auswählst, was seine Kalender für höchstens {$phoneDays} Tage enthalten, oder einem Ereignis, das hinzugefügt werden soll. Die App erklärt den Grund, zeigt an, was gesendet würde, und sendet es erst, wenn du die Taste drückst: Nichts wird von selbst gegeben, und es funktioniert nur, während du die App nutzt. Ohne dass nach deinem genauen Standort gefragt wird, wird er auf etwa einen Kilometer gerundet. Die Frage wartet einen Tag, dann wird die Anfrage ohne sie fortgesetzt.",
       "find_contact": "Durchsucht die von dir in „Mein Bragnan“, „Kontakte“ verbundenen Adressbücher nach Name, Organisation, Adresse oder Nummer: E-Mail-Adressen, Telefonnummern, Organisation, Geburtstag, Postanschrift. Es liest nur: Es wird nichts geändert und nichts an Dritte gesendet. Das Gefundene wird dem Modell übergeben, das dir antwortet.",
+      "read_bank": "Liest die Bankkonten, die du verbunden hast, oder die Kontoauszüge, die du gegeben hast: Kontostände, Zahlungen und Überweisungen sowie Summen pro Monat, pro Geschäft oder pro Konto. Es liest nur: Es kann nicht bezahlen, Geld bewegen oder etwas bei deiner Bank ändern. Bragnan kennt weder die vollständige Kontonummer noch das Passwort deiner Bank. Was es liest, um dir zu antworten, wird an das Modell weitergegeben, das antwortet: Bei einem Online-Modell geht es an das Unternehmen, das es betreibt.",
+      "read_health": "Liest, was die Gesundheits-App deines Telefons für jeden Tag sagt: Schritte, Schlaf, Herzfrequenz, Gewicht und Workouts, Tag für Tag oder als Durchschnittswerte. Nur ein Modell in deinem eigenen Netzwerk kann es verwenden, es sei denn, du erlaubst Online-Modelle. Was von einem iPhone kommt, gelangt nie zu einem Online-Modell. Es ändert nichts auf deinem Telefon und ist keine medizinische Beratung.",
       "set_goal": "Bragnan behält dein Ziel und fährt in der Unterhaltung von selbst fort, Zug um Zug. Nach jedem Zug gibt eine kurze Prüfung an, ob das Ziel erreicht ist. Es stoppt, wenn es erreicht ist, wenn nur du helfen kannst, wenn ein Zug fehlschlägt oder wenn seine Züge aufgebraucht sind ({$goalTurns} standardmäßig, maximal {$goalTurnsMost}). Jeder Zug kostet wie eine Anfrage und zählt zu deinem Budget. Du wirst vor Beginn gefragt, es sei denn, du hast etwas anderes entschieden, und alles, was deine Zustimmung erfordert, fragt dich dennoch in jedem Zug. {$goalsOpen} Ziele können gleichzeitig in Bearbeitung sein.",
       "list_goals": "Liest deine Ziele mit der Anzahl der verbrauchten Züge und dem Ergebnis der letzten Prüfung. Es ändert nichts.",
       "change_goal": "Nur wenn du darum bittest. Beim Pausieren wird der laufende Zug beendet. Fortfahren gibt {$goalTurns} weitere Züge, wenn sie aufgebraucht sind. Ein Ziel aufgeben stoppt das, was es tut, und das Erledigte bleibt in seiner Unterhaltung. Kein Ziel einer anderen Person kann eingesehen oder geändert werden.",
@@ -13324,6 +13726,12 @@
         "value_on": "Ein: Personen, deren Rolle es erlaubt, können ihre Apps ins Netz stellen",
         "value_off": "Aus: Keine App wird ins Netz gestellt, und bereits vergebene Adressen öffnen nichts"
       },
+      "feature_group_spaces": {
+        "name": "Geteilte Bereiche in Gruppen",
+        "about": "Eine Gruppe einer Chat-App kann von einem ihrer Eigentümer oder Administratoren mit einem geteilten Bereich verknüpft werden. Die Mitglieder dieses Bereichs erhalten dann dort Antworten, wenn sie den Assistenten erwähnen, mit den Dateien und Aufgaben dieses Bereichs und sonst nichts. Jeder in der Gruppe liest die Antworten, auch diejenigen, die nicht im Bereich sind.",
+        "value_on": "Ein: Diejenigen, die einen Bereich betreuen, können eine Gruppe damit verknüpfen",
+        "value_off": "Aus: In einer Gruppe antwortet der Assistent nur dem, der ihn verbunden hat"
+      },
       "feature_read_scans": {
         "name": "Scans und Fotos lesen",
         "about": "Eingescannte Seiten und Fotos von Text enthalten keinen Text in der Datei: Ein Modell, das Bilder sieht, notiert Seite für Seite, was darauf steht. Es ist ein Modell, das jede Person bereits hat, auf diesem Server oder bei einem Anbieter, und es zählt zu ihren Ausgabenlimits.",
@@ -13347,6 +13755,18 @@
         "about": "Personen verbinden ihre Adressbücher (Google, Outlook, iCloud und andere CardDAV-Server oder eine Datei), und Bragnan findet auf Anfrage eine Adresse oder Nummer darin. Es liest nur. Jede Person verbindet ihre eigenen, und niemand sonst sieht sie.",
         "value_on": "Ein: Personen können ihre Adressbücher verbinden",
         "value_off": "Aus: Es wird kein Adressbuch gelesen und dem Assistenten zur Verfügung gestellt"
+      },
+      "feature_bank_accounts": {
+        "name": "Bankkonten",
+        "about": "Personen verbinden ihre Bankkonten (SimpleFIN, Enable Banking) oder geben eine Kontoauszugsdatei an, und Bragnan beantwortet Fragen zu ihren Kontoständen und Ausgaben. Es liest nur und kann niemals Geld bewegen. Jede Person verwendet ihren eigenen Zugang, und niemand sonst sieht ihre Konten. Was Bragnan liest, um zu antworten, geht an das von ihm verwendete Modell.",
+        "value_on": "Ein: Personen können ihre Bankkonten verbinden",
+        "value_off": "Aus: Es wird keine Bank gelesen oder an den Assistenten weitergegeben"
+      },
+      "feature_health_data": {
+        "name": "Gesundheitsdaten",
+        "about": "Die Telefon-App sendet, was das Telefon für jeden Tag sagt: Schritte, Schlaf, Herzfrequenz, Gewicht und Workouts. Der Assistent beantwortet Fragen dazu. Nur Modelle im eigenen Netzwerk der Personen lesen sie, es sei denn, eine Person erlaubt es anderen für ihre Daten. Niemand sonst sieht sie.",
+        "value_on": "Ein: Personen können es in ihrer Telefon-App einschalten.",
+        "value_off": "Aus: Kein Telefon sendet etwas, und der Assistent liest nichts davon."
       },
       "feature_edit_messages": {
         "name": "Nachricht ändern",
@@ -13389,6 +13809,12 @@
         "about": "Bragnan ruft für jemanden eine Telefonnummer an: um einen Tisch zu reservieren, nach einem Preis zu fragen, einen Termin zu verschieben. Die Person genehmigt jeden Anruf mit der Nummer und dem, was gesagt werden soll. Die Stimme sagt, dass es eine KI ist und für wen sie anruft. Es verwendet das Twilio-Konto der Textnachrichten (Verwaltung, Chat-Apps und Telefone, SMS), mit einer Nummer, die anrufen kann, und einem Schlüssel von OpenAI oder Google Gemini. Twilio berechnet der Instanz jede Minute.",
         "value_on": "Ein: Bragnan bietet an anzurufen und fragt vor jedem Anruf",
         "value_off": "Aus: Bragnan gibt die Nummer, und die Person ruft an"
+      },
+      "feature_join_calls": {
+        "name": "Notizen von Videoanrufen",
+        "about": "Bragnan geht für jemanden zu einem Videoanruf, über den Link seiner Einladung (Google Meet, Zoom, Microsoft Teams, Jitsi Meet), hört zu und erstellt die Notizen. Die Person genehmigt jeden Anruf. Es kommt als Gast herein, dessen Name sagt, dass es eine KI ist und für wen es kommt, schreibt in den Chat, dass es Notizen macht, und spricht nie. Es wird kein Ton gespeichert, nur die Worte. Es benötigt den vollständigen Browser der Code-Sandbox und einen Dienst, der Sprache in Text umwandelt. In vielen Ländern müssen alle in einem Anruf zustimmen, dass er mitgeschrieben wird: Sagen Sie es Ihren Mitgliedern.",
+        "value_on": "Ein: Bragnan bietet an beizutreten und fragt vor jedem Anruf",
+        "value_off": "Aus: Personen geben Bragnan eine Aufnahme oder ihre eigenen Notizen"
       },
       "feature_recordings": {
         "name": "Notizen von Aufnahmen",
@@ -13443,6 +13869,18 @@
         "value_on": "Ein: Der Assistent fährt von selbst fort, bis das Ziel erreicht ist",
         "value_off": "Aus: Kein Ziel läuft weiter, und jede Anfrage endet mit ihrer Antwort"
       },
+      "feature_linked_notes": {
+        "name": "Verknüpfte Notizen und Kommentare",
+        "about": "In Dateien nennen sich Notizen gegenseitig zwischen doppelten Klammern, wie in [[Reise nach Porto]], und jede zeigt, welche anderen sie nennen. Personen schreiben auch Kommentare neben eine Datei, zum Ganzen oder zu einigen Wörtern davon, und antworten einander.",
+        "value_on": "Ein: Notizen verlinken aufeinander, und Dateien haben Kommentare",
+        "value_off": "Aus: Doppelte Klammern sind nur Text, und es wird kein Kommentar angezeigt. Vorhandene bleiben"
+      },
+      "feature_write_together": {
+        "name": "Gemeinsam schreiben",
+        "about": "In einem gemeinsamen Bereich schreiben mehrere Personen gleichzeitig in derselben Textdatei, wobei jede sieht, was die anderen eingeben und wo sie sich befinden.",
+        "value_on": "Ein: Wer dieselbe Datei eines gemeinsamen Bereichs öffnet, schreibt gemeinsam darin",
+        "value_off": "Aus: Jeder schreibt allein und wird benachrichtigt, wenn jemand anderes die Datei in der Zwischenzeit gespeichert hat"
+      },
       "feature_packs": {
         "name": "Pakete",
         "about": "Skills, Automatisierungen, Verbindungen und Anweisungen, die zusammengehören, zum Beispiel für den Alltag, selbstständige Arbeit oder Studium. Leute fügen ein Paket auf einmal hinzu, nehmen es auf einmal weg und geben einander die, die sie erstellen. Nichts in einem Paket meldet sich irgendwo an.",
@@ -13472,6 +13910,12 @@
         "about": "Der Assistent kann die Telefon-App nach dem fragen, was nur das Telefon hat: wo es ist, einen Kontakt, was seine Kalender enthalten, oder ein Ereignis, das hinzugefügt werden soll. Die App zeigt an, was gefragt wird und warum, und jede Person sendet es oder nicht. Nichts wird von selbst gegeben, und niemandes Telefon wird verfolgt.",
         "value_on": "Ein: Der Assistent darf fragen, jede Person entscheidet",
         "value_off": "Aus: Telefone werden nie gefragt"
+      },
+      "feature_phone_widgets": {
+        "name": "Telefon-Widgets und Uhr",
+        "about": "Die Telefon-App hat zwei Widgets für den Startbildschirm: eines, um etwas per Text, Bild oder Sprache zu fragen, und eines mit dem, was auf die Person wartet, und ihren Aufgaben des Tages. Die Titel der Aufgaben werden weggelassen, es sei denn, jede Person wünscht sie. Auf einem iPhone verbindet es auch eine Apple Watch, um per Sprache zu fragen und die Antwort zu hören: Dieser Teil und die Widgets des iPhones sind experimentell.",
+        "value_on": "Ein: Jede Person fügt sie auf ihrem Telefon hinzu, wenn sie möchte",
+        "value_off": "Aus: Widgets zeigen nichts an, und die Telefon-App verbindet keine Uhr"
       },
       "feature_security_check": {
         "name": "Wöchentliche Sicherheitsüberprüfung",
@@ -14378,11 +14822,14 @@
       "apps_python_runtime": "Vorbereiten von Python für Apps",
       "apps_review": "Sicherheitsüberprüfung einer App",
       "automations_tick": "Starten der fälligen Automatisierungen",
+      "bank_sync": "Bankkonten",
       "browser": "Browser des Assistenten",
       "calendar_sync": "Kalendersynchronisation",
+      "calls_step": "Anrufe, an denen der Assistent teilnimmt",
       "chat_receive": "Von einer Chat-App gesendete Dateien",
       "contacts_sync": "Adressbücher lesen",
       "domains_recheck": "Überprüfen der Domains",
+      "files_links": "Lesen der Verknüpfungen zwischen Notizen",
       "files_migrate": "Verschieben von Dateien in einen anderen Speicher",
       "files_purge": "Papierkorb leeren",
       "files_scan": "Virenprüfung einer Datei",
@@ -15111,6 +15558,31 @@
       "title": "„{name}“ aus dem Web entfernen?",
       "what": "Die Adresse funktioniert für niemanden mehr. Wenn du die App erneut ins Web stellst, erhält sie eine andere Adresse.",
       "do": "Aus dem Web entfernen"
+    },
+    "healthData": {
+      "title": "Alle deine Gesundheitsdaten löschen?",
+      "what": "Es entfernt diese Bragnan endgültig. Dein Telefon behält seine eigenen. Schalte es auch in der Telefon-App aus, sonst sendet es die letzten Tage erneut.",
+      "do": "Löschen"
+    },
+    "healthOnline": {
+      "title": "Online-Modellen erlauben, deine Gesundheitsdaten zu lesen?",
+      "what": "Was dein Assistent liest, um dir zu antworten, geht dann an das Unternehmen, das das Modell betreibt. Was von einem iPhone kommt, bleibt außen vor.",
+      "do": "Erlauben"
+    },
+    "leaveCall": {
+      "title": "Den Anruf „{name}“ verlassen?",
+      "what": "Bragnan verlässt innerhalb einer halben Minute. Das bis jetzt Gesagte wird behalten, und es erstellt die Notizen. Es müsste wieder hereingelassen werden, um zurückzukommen.",
+      "do": "Den Anruf verlassen"
+    },
+    "attendedCall": {
+      "title": "„{name}“ von der Liste entfernen?",
+      "what": "Wo dieser Anruf war und wann, verschwindet. Die Datei mit dem Gesagten und die Notizen bleiben.",
+      "do": "Entfernen"
+    },
+    "fileComment": {
+      "title": "Diesen Kommentar löschen?",
+      "what": "Die Antworten darunter werden mitgelöscht. Niemand kann sie wiederherstellen.",
+      "do": "Löschen"
     }
   },
   "brief": {
@@ -15168,5 +15640,70 @@
     "move": "Verschieben",
     "moveOne": "Verschieben „{name}“",
     "to": "Verschieben nach"
+  },
+  "healthData": {
+    "title": "Gesundheitsdaten",
+    "intro": "Was die Gesundheits-App deines Telefons für jeden deiner Tage sagt: Schritte, Schlaf, Herzfrequenz, Gewicht und Workouts. Die Bragnan-App sendet Summen und Durchschnitte, wenn du sie öffnest, niemals einzelne Messungen. Dein Assistent beantwortet dann Fragen wie, wie du diese Woche geschlafen hast. Es ist kein Arzt: Bei Sorgen suche einen auf.",
+    "off": "Ein Administrator hat die Gesundheitsdaten auf dieser Instanz deaktiviert. Kein Telefon fügt etwas hinzu, und dein Assistent liest sie nicht. Du kannst deine dennoch löschen.",
+    "empty": "Noch hat kein Telefon etwas gesendet. Öffne in der Bragnan-App deines Telefons Mehr, Einstellungen, Gesundheitsdaten und schalte es ein.",
+    "phones": "deine Telefone",
+    "apple": "iPhone",
+    "android": "Android-Telefon",
+    "facts": "{count, plural, one {# Tag} other {# Tage}}, von {from} bis {to}",
+    "sent": "erhalten {ago}",
+    "delete": "Meine Gesundheitsdaten löschen",
+    "deleted": "Deine Gesundheitsdaten wurden gelöscht.",
+    "readers": {
+      "title": "Wer sie lesen darf",
+      "intro": "Dein Assistent liest sie mit einem Modell. Ein Modell in deinem eigenen Netzwerk behält sie zu Hause. Ein Online-Modell sendet das Gelesene an das Unternehmen, das es betreibt.",
+      "noModel": "Es ist noch kein Modell verbunden: Niemand liest sie.",
+      "local": "Alle deine Modelle sind auf deinem eigenen Netzwerk: Dein Assistent kann es lesen.",
+      "online": "Deine Anfragen können an {names} gehen. Dein Assistent liest deine Gesundheitsdaten nicht, solange du es nicht unten erlaubst, oder das Profil „Privat (nur lokal)“ in Modellen wählst.",
+      "onlineAllowed": "Du hast es erlaubt: wenn dein Assistent deine Gesundheitsdaten liest, geht es an {names}.",
+      "models": "Meine Modelle auswählen",
+      "allow": "Online-Modelle dürfen sie lesen",
+      "allowHint": "Nur du kannst dies hier einschalten. Eine bereits gegebene Antwort bleibt in ihrer Unterhaltung, und geht mit ihr zum nächsten Modell, das du dort verwendest.",
+      "apple": "Was von einem iPhone kommt, gelangt nie zu einem Online-Modell, selbst wenn du es erlaubst: Apple lässt nicht zu, dass eine App Gesundheitsdaten weitergibt."
+    },
+    "days": {
+      "title": "deine letzten 30 Tage",
+      "intro": "Was Bragnan speichert. Dein Telefon weiß mehr und speichert es.",
+      "measure": "Was anzeigen",
+      "none": "Dein Telefon hat für diese Tage nichts dazu gesagt.",
+      "average": "Im Durchschnitt: {value}",
+      "chart": "{measure} jedes Tages; {value} im Durchschnitt",
+      "hours": "{hours} h {minutes}",
+      "beats": "{count, plural, one {# Schlag pro Minute} other {# Schläge pro Minute}}",
+      "workouts": "Workouts",
+      "minutes": "{count, plural, one {# Minute} other {# Minuten}}"
+    },
+    "measures": {
+      "steps": "Schritte",
+      "sleep": "Schlaf",
+      "heart": "Herz",
+      "weight": "Gewicht"
+    },
+    "workouts": {
+      "walking": "Gehen",
+      "running": "Laufen",
+      "cycling": "Radfahren",
+      "swimming": "Schwimmen",
+      "hiking": "Wandern",
+      "strength": "Krafttraining",
+      "yoga": "Yoga",
+      "pilates": "Pilates",
+      "dancing": "Tanzen",
+      "rowing": "Rudern",
+      "stairs": "Treppensteigen",
+      "interval": "Intervalltraining",
+      "football": "Fußball",
+      "basketball": "Basketball",
+      "tennis": "Tennis",
+      "golf": "Golf",
+      "climbing": "Klettern",
+      "skiing": "Skifahren",
+      "martial_arts": "Kampfsport",
+      "other": "Sonstiges Training"
+    }
   }
 }

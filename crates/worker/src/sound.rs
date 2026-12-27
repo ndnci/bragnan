@@ -63,6 +63,18 @@ pub fn ears(cfg: &bragnan_core::config::Config) -> Option<Ears> {
         .then(|| Ears::new(std::sync::Arc::new(Ffmpeg), local, cfg.mode))
 }
 
+/// What joins calls (ADR-0222), where the instance allows it: a browser, and ears that no recording needs to be allowed for.
+pub fn of_calls(cfg: &bragnan_core::config::Config) -> Option<bragnan_agent::tools::meetings::Access> {
+    let client = bragnan_sandbox::client::SandboxClient::from_config(cfg)?;
+    let local = bragnan_agent::voice_local::LocalVoice::from_config(cfg);
+    cfg.features
+        .has(bragnan_agent::meetings::FEATURE)
+        .then(|| bragnan_agent::tools::meetings::Access {
+            client,
+            ears: Ears::new(std::sync::Arc::new(Ffmpeg), local, cfg.mode),
+        })
+}
+
 struct Said {
     out: Vec<u8>,
     messages: String,
