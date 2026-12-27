@@ -2231,7 +2231,6 @@
     },
     "created": {
       "title": "Yaradılanlar",
-      "gone": "Bu fayl artıq Fayllar bölməsində deyil.",
       "video": "Video"
     },
     "live": {
@@ -5059,6 +5058,32 @@
     },
     "modifiedOn": "{date} dəyişdirildi",
     "deletedOn": "{date} silindi",
+    "gone": "Silindi",
+    "goneInfo": "Bu fayl birdəfəlik silinib. Burada yalnız adı və silinmə tarixi saxlanılır.",
+    "uses": {
+      "in": "İstifadə olunur: {places}.",
+      "conversations": "{count, plural, one {# söhbət} other {# söhbət}}",
+      "rows": "{count, plural, one {# cədvəl sətri} other {# cədvəl sətri}}",
+      "robots": "{count, plural, one {# robot} other {# robot}}",
+      "left": "Söhbətlərdə yalnız ad və tarix qalacaq.",
+      "show": "Harada olduğuna baxın",
+      "hide": "Siyahını gizləyin",
+      "list": "Harada istifadə olunur",
+      "more": "{count, plural, one {və # başqa} other {və # başqaları}}",
+      "conversation": "Söhbət",
+      "row": "Cədvəl sətri",
+      "robot": "Robot"
+    },
+    "tidy": {
+      "title": "Faylların avtomatik yerləşdirilməsi",
+      "about": "Bragnanın yaratdıqları bir qovluğa, söhbətlərdə ona göndərdikləriniz isə başqa bir qovluğa gedir və Fayllar bölməsinin yuxarısında yığılmır.",
+      "label": "Yeni faylları yerləşdir",
+      "help": "Əvvəlcə sıralama qaydalarınız və adətən seçdiyiniz qovluqlar nəzərə alınır. Hər iki qovluğun adını dəyişə bilərsiniz.",
+      "now": "{count, plural, one {# əvvəlki faylı yerləşdir} other {# əvvəlki faylı yerləşdir}}",
+      "confirm": "{count, plural, one {Əvvəl yaradılmış və ya göndərilmiş # fayl heç bir qovluqda deyil. Bu iki qovluğa yerləşdirilsin?} other {Əvvəl yaradılmış və ya göndərilmiş # fayl heç bir qovluqda deyil. Bu iki qovluğa yerləşdirilsin?}}",
+      "move": "Yerləşdir",
+      "moved": "{count, plural, one {# fayl yerləşdirildi} other {# fayl yerləşdirildi}}"
+    },
     "versionsCount": "{count, plural, one {# versiya} other {# versiya}}",
     "restore": "Bərpa et",
     "restoreNamed": "{name} bərpa et",
@@ -5157,7 +5182,7 @@
       "intro": "İstəyə bağlı. Qaydalar hər hansı qovluqdan kənarda gələn yeni faylları çeşidləyir: yükləmələr, və Bragnandan, avtomatlaşdırmalardan və birləşdiricilərdən gələn fayllar. Uyğun gələn ilk qayda tətbiq olunur.",
       "newRule": "Yeni qayda",
       "editRule": "Qaydanı redaktə et",
-      "empty": "Hələ qayda yoxdur. Fayllar gəldikləri yerdə qalır.",
+      "empty": "Hələ heç bir qayda yoxdur.",
       "needFolder": "Əvvəlcə qovluq yaradın: qaydalar faylları qovluqlara çeşidləyir.",
       "enabled": "“{name}” qaydası aktiv",
       "run": "Mövcud faylları çeşidlə",

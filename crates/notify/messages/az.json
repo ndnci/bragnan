@@ -337,5 +337,9 @@
     "see": "Səbəbini görmək üçün zəngləri açın.",
     "no_room": "Zəngin sözləri üçün yer yoxdur: {title}",
     "no_room_body": "Fayllarınız doludur. Bir az yer açın, sonra zənglərdən sözləri saxlayın."
+  },
+  "files": {
+    "made_folder": "Bragnan yaradıb",
+    "sent_folder": "Söhbətlərdə göndərilib"
   }
 }

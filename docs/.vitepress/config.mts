@@ -55,6 +55,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Virtual cards", link: "/guide/virtual-cards" },
         { text: "Tasks left to Bragnan", link: "/guide/tasks" },
         { text: "Goals", link: "/guide/goals" },
+        { text: "Files", link: "/guide/files" },
         { text: "Packs", link: "/guide/packs" },
         { text: "Tidying the memory", link: "/guide/memory-tidying" },
         { text: "Messages that never mix", link: "/guide/inbox-subjects" },

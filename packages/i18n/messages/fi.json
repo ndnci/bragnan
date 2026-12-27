@@ -2231,7 +2231,6 @@
     },
     "created": {
       "title": "Mitä luotiin",
-      "gone": "Tämä tiedosto ei ole enää Tiedostoissa.",
       "video": "Video"
     },
     "live": {
@@ -5059,6 +5058,32 @@
     },
     "modifiedOn": "Muokattu {date}",
     "deletedOn": "Poistettu {date}",
+    "gone": "Poistettu",
+    "goneInfo": "Tämä tiedosto poistettiin pysyvästi. Vain sen nimi ja poistopäivä säilytetään täällä.",
+    "uses": {
+      "in": "Käytössä: {places}.",
+      "conversations": "{count, plural, one {# keskustelu} other {# keskustelua}}",
+      "rows": "{count, plural, one {# taulukkorivi} other {# taulukkoriviä}}",
+      "robots": "{count, plural, one {# robotti} other {# robottia}}",
+      "left": "Keskusteluissa jää jäljelle vain nimi ja päivämäärä.",
+      "show": "Katso, missä",
+      "hide": "Piilota lista",
+      "list": "Missä sitä käytetään",
+      "more": "{count, plural, one {ja # muu} other {ja # muuta}}",
+      "conversation": "Keskustelu",
+      "row": "Taulukkorivi",
+      "robot": "Robotti"
+    },
+    "tidy": {
+      "title": "Tiedostot kansioihin automaattisesti",
+      "about": "Bragnanin tekemät tiedostot menevät yhteen kansioon ja keskusteluissa lähettämäsi toiseen sen sijaan, että ne kasautuisivat Tiedostojen ylätasolle.",
+      "label": "Laita uudet tiedostot kansioihin",
+      "help": "Lajittelusääntösi ovat etusijalla, samoin kuin kansiot, jotka yleensä valitset. Voit nimetä molemmat kansiot uudelleen.",
+      "now": "{count, plural, one {Laita # aiempi tiedosto kansioon} other {Laita # aiempaa tiedostoa kansioon}}",
+      "confirm": "{count, plural, one {# aiemmin tehty tai lähetetty tiedosto ei ole missään kansiossa. Laitetaanko se näihin kahteen kansioon?} other {# aiemmin tehtyä tai lähetettyä tiedostoa ei ole missään kansiossa. Laitetaanko ne näihin kahteen kansioon?}}",
+      "move": "Laita kansioon",
+      "moved": "{count, plural, one {# tiedosto laitettu kansioon} other {# tiedostoa laitettu kansioon}}"
+    },
     "versionsCount": "{count, plural, one {# versio} other {# versiota}}",
     "restore": "Palauta",
     "restoreNamed": "Palauta {name}",
@@ -5157,7 +5182,7 @@
       "intro": "Valinnainen. Säännöt lajittelevat uudet tiedostot, jotka saapuvat kansion ulkopuolelle: lataukset sekä tiedostot Bragnanista, automaatioista ja liittimistä. Ensimmäinen täsmäävä sääntö pätee.",
       "newRule": "Uusi sääntö",
       "editRule": "Muokkaa sääntöä",
-      "empty": "Ei vielä sääntöjä. Tiedostot pysyvät siellä, minne ne saapuvat.",
+      "empty": "Ei sääntöjä vielä.",
       "needFolder": "Luo ensin kansio: säännöt lajittelevat tiedostot kansioihin.",
       "enabled": "Sääntö ”{name}” päällä",
       "run": "Lajittele olemassa olevat tiedostot",

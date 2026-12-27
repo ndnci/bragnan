@@ -337,5 +337,9 @@
     "see": "Ouvrez les appels pour voir pourquoi.",
     "no_room": "Pas de place pour ce qui a été dit dans l’appel : {title}",
     "no_room_body": "Vos fichiers sont pleins. Faites de la place, puis enregistrez ce qui a été dit depuis la liste des appels."
+  },
+  "files": {
+    "made_folder": "Créés par Bragnan",
+    "sent_folder": "Envoyés dans les conversations"
   }
 }

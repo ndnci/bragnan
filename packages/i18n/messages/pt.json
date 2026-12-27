@@ -2231,7 +2231,6 @@
     },
     "created": {
       "title": "O que foi criado",
-      "gone": "Este ficheiro já não está em Ficheiros.",
       "video": "Vídeo"
     },
     "live": {
@@ -5059,6 +5058,32 @@
     },
     "modifiedOn": "Modificado em {date}",
     "deletedOn": "Eliminado em {date}",
+    "gone": "Eliminado",
+    "goneInfo": "Este ficheiro foi eliminado definitivamente. Aqui ficam apenas o nome e a data.",
+    "uses": {
+      "in": "Usado em: {places}.",
+      "conversations": "{count, plural, one {# conversa} other {# conversas}}",
+      "rows": "{count, plural, one {# linha de tabela} other {# linhas de tabela}}",
+      "robots": "{count, plural, one {# robô} other {# robôs}}",
+      "left": "Nas conversas, ficarão apenas o nome e a data.",
+      "show": "Ver onde",
+      "hide": "Ocultar a lista",
+      "list": "Onde é usado",
+      "more": "{count, plural, one {e # outro} other {e # outros}}",
+      "conversation": "Conversa",
+      "row": "Linha da tabela",
+      "robot": "Robô"
+    },
+    "tidy": {
+      "title": "Ficheiros organizados automaticamente",
+      "about": "O que o Bragnan cria vai para uma pasta, e o que lhe envia nas conversas vai para outra, em vez de se acumular no topo de Ficheiros.",
+      "label": "Organizar novos ficheiros",
+      "help": "As suas regras de ordenação vêm primeiro, assim como as pastas que costuma escolher. Pode mudar o nome de ambas as pastas.",
+      "now": "{count, plural, one {Organizar # ficheiro anterior} other {Organizar # ficheiros anteriores}}",
+      "confirm": "{count, plural, one {# ficheiro criado ou enviado anteriormente não está em nenhuma pasta. Organizá-lo nestas duas pastas?} other {# ficheiros criados ou enviados anteriormente não estão em nenhuma pasta. Organizá-los nestas duas pastas?}}",
+      "move": "Organizar",
+      "moved": "{count, plural, one {# ficheiro organizado} other {# ficheiros organizados}}"
+    },
     "versionsCount": "{count, plural, one {# versão} other {# versões}}",
     "restore": "Restaurar",
     "restoreNamed": "Restaurar {name}",
@@ -5157,7 +5182,7 @@
       "intro": "Opcional. As regras organizam novos ficheiros que chegam fora de qualquer pasta: uploads e ficheiros do Bragnan, automações e conectores. A primeira regra correspondente é aplicada.",
       "newRule": "Nova regra",
       "editRule": "Editar regra",
-      "empty": "Ainda sem regras. Os ficheiros permanecem onde chegam.",
+      "empty": "Ainda não há regras.",
       "needFolder": "Crie uma pasta primeiro: as regras organizam ficheiros em pastas.",
       "enabled": "Regra “{name}” ativada",
       "run": "Organizar ficheiros existentes",

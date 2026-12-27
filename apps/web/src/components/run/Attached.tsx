@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useRequest } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { GoneFile } from "../answer/GoneFile";
 import { FileNumber } from "../FileNumber";
 import { Picture } from "../pictures/Picture";
 import { Viewer } from "../pictures/Viewer";
@@ -55,8 +56,8 @@ export function Attached({
     );
   }
   const sent = data.attachments ?? files.map((f) => f.id);
-  const pictures = files.filter((f) => f.mime.startsWith("image/"));
-  const others = files.filter((f) => !f.mime.startsWith("image/"));
+  const pictures = files.filter((f) => !f.gone && f.mime.startsWith("image/"));
+  const others = files.filter((f) => f.gone || !f.mime.startsWith("image/"));
   return (
     <>
       {pictures.length > 0 && (
@@ -75,6 +76,13 @@ export function Attached({
         <ul className="sent-files text-xs text-muted" aria-label={t("attached")}>
           {others.map((f) => {
             const Icon = iconOf(f.mime);
+            if (f.gone)
+              return (
+                <li key={f.id} className="inline-flex max-w-full items-center gap-1">
+                  <GoneFile id={f.id} name={f.name} mime={f.mime} at={f.deleted_at ?? undefined} />
+                  {badge(sent.indexOf(f.id), sent.length)}
+                </li>
+              );
             return (
               <li key={f.id} className="inline-flex max-w-full items-center gap-1">
                 <Tooltip label={tv("openTitle", { title: f.name })}>

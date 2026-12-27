@@ -15,11 +15,11 @@ import {
 import { CodeBlock } from "./answer/CodeBlock";
 import { Filled } from "./answer/context";
 import { FilePicture } from "./answer/FilePicture";
+import { AppLink } from "./AppLink";
 import { Formula } from "./answer/Formula";
 import { Notes } from "./answer/notes";
 import { Outside } from "./answer/outside";
 import { Viewer } from "./pictures/Viewer";
-import { routeOf } from "@/lib/routes";
 import { useUi } from "@/lib/store";
 
 const ViewBlock = dynamic(() => import("./answer/ViewBlock").then((m) => m.ViewBlock));
@@ -277,25 +277,5 @@ function NoteLink({ name, label }: { name: string; label: string }) {
     >
       {label}
     </button>
-  );
-}
-
-/** A screen of the app named in an answer: it opens here, or in a tab of its own as any link does. */
-function AppLink({ href, children }: { href: string; children: ReactNode }) {
-  const go = useUi((s) => s.go);
-  // The screens of the account are not those of who reads a shared answer.
-  if (useContext(Outside)) return children;
-  return (
-    <a
-      href={href}
-      onClick={(e) => {
-        const route = routeOf(href);
-        if (!route || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        go(route);
-      }}
-    >
-      {children}
-    </a>
   );
 }

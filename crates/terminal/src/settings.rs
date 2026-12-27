@@ -93,6 +93,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "it proposes better automations and repairs programs that fail: true or false",
     ),
     (
+        "sort-files",
+        "preferences.sort_files",
+        "what Bragnan makes and what you send it go to a folder each: true or false",
+    ),
+    (
         "memory-tidy",
         "preferences.memory_tidy",
         "what it does when it looks over your memory: propose, apply (puts together what says the same) or off",

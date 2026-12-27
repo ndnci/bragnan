@@ -327,5 +327,9 @@
     "see": "打开通话查看原因。",
     "no_room": "没有空间保存通话内容：{title}",
     "no_room_body": "您的文件已满。请腾出一些空间，然后保存通话内容。"
+  },
+  "files": {
+    "made_folder": "Bragnan 创建的文件",
+    "sent_folder": "对话中发送的文件"
   }
 }

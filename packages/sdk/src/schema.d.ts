@@ -4496,6 +4496,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The folders of what the assistant makes and of what is sent to it, in the caller's own space. */
+        get: operations["getFilePlaces"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/rules": {
         parameters: {
             query?: never;
@@ -4611,6 +4628,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/tidy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Puts away the files made or sent earlier that are in no folder (2,000 at a time). */
+        post: operations["tidyFiles"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/together/{room}/changes": {
         parameters: {
             query?: never;
@@ -4691,6 +4725,23 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["emptyTrash"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/trash/uses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The same for everything in the trash. */
+        get: operations["getTrashUses"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4812,6 +4863,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/{id}/gone": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What the caller's conversations remember of a file that was deleted for good. */
+        get: operations["getGoneFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/{id}/links": {
         parameters: {
             query?: never;
@@ -4927,6 +4995,23 @@ export interface paths {
         put?: never;
         /** A short-lived URL that downloads a version without credentials (for a new tab or a player). */
         post: operations["signFileUrl"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/uses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Where a file is used: what to say before it is deleted for good. */
+        get: operations["getFileUses"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -15785,6 +15870,16 @@ export interface components {
             name?: string | null;
             tags?: string[] | null;
         };
+        /** @description The two folders, and what they do not hold yet. */
+        FilePlaces: {
+            /**
+             * Format: int64
+             * @description How many files made or sent earlier are in no folder.
+             */
+            loose: number;
+            made?: components["schemas"]["Folder"] | null;
+            sent?: components["schemas"]["Folder"] | null;
+        };
         FileRoom: {
             /** Format: uuid */
             id: string;
@@ -15909,6 +16004,39 @@ export interface components {
         FileSortingDecision: "accept" | "dismiss" | "undo";
         FileSortingDecisionRequest: {
             decision: components["schemas"]["FileSortingDecision"];
+        };
+        /** @description One place where files are used. */
+        FileUsePlace: {
+            /** @description The names of the files that are used there. */
+            files: string[];
+            /** @description `conversation`, `row` or `robot`. */
+            kind: string;
+            /** @description Its address in the app; nothing when it has none. */
+            link?: string | null;
+            /** @description What was asked, or the name of the row or of the robot; nothing when it has none, or when the request is private. */
+            title?: string | null;
+            /** @description The topic of the conversation, or the table of the row. */
+            within?: string | null;
+        };
+        /** @description Where files are used, among what the caller sees. */
+        FileUses: {
+            /**
+             * Format: int64
+             * @description The caller's conversations where they were sent or made.
+             */
+            conversations: number;
+            /** @description Each of them, to open it: the latest ones, 50 of a kind at most. */
+            places: components["schemas"]["FileUsePlace"][];
+            /**
+             * Format: int64
+             * @description The robots that work with them.
+             */
+            robots: number;
+            /**
+             * Format: int64
+             * @description The rows of tables that name them.
+             */
+            rows: number;
         };
         FileVersion: {
             /** Format: date-time */
@@ -16160,6 +16288,15 @@ export interface components {
             goals: components["schemas"]["Goal"][];
             /** @description Off: those there were stay, and none goes on. */
             on: boolean;
+        };
+        /** @description A file that was deleted for good, as a conversation remembers it. */
+        GoneFile: {
+            /** Format: date-time */
+            deleted_at: string;
+            /** Format: uuid */
+            id: string;
+            mime: string;
+            name: string;
         };
         Graph: {
             edges: components["schemas"]["Edge"][];
@@ -19756,6 +19893,8 @@ export interface components {
              *     assistant acts without asking), `always` or `never`.
              */
             second_opinion: string;
+            /** @description The files the assistant makes and those sent to it go to a folder each, when nothing else says where (ADR-0228). */
+            sort_files: boolean;
             /** @description Whether the sphere is on it: `layout` (as the arrangement has it), `on` or `off`. */
             sphere: string;
             /** @description The steps of a finished request are shown at the top of its answer. */
@@ -20943,7 +21082,7 @@ export interface components {
             created_at: string;
             error_code?: string | null;
             error_message?: string | null;
-            /** @description Those of them the person can still open, as they are shown with what was asked. */
+            /** @description What came with what was asked, as it is shown there: files that were deleted since are told as such. */
             files?: components["schemas"]["SentFileDto"][] | null;
             /** Format: date-time */
             finished_at?: string | null;
@@ -21406,6 +21545,13 @@ export interface components {
         Sensitivity: "low" | "normal" | "high";
         /** @description A file sent with a request. */
         SentFileDto: {
+            /**
+             * Format: date-time
+             * @description Since when it is in the trash, or was deleted for good.
+             */
+            deleted_at?: string | null;
+            /** @description It was deleted for good: nothing of it can be opened any more. */
+            gone: boolean;
             /** Format: uuid */
             id: string;
             /** @description Read from its bytes: a picture (`image/…`) has a small copy at `/files/{id}/picture`. */
@@ -23170,6 +23316,13 @@ export interface components {
          * @enum {string}
          */
         ThinkingRequest: "quick" | "deep";
+        TidiedFiles: {
+            /**
+             * Format: int64
+             * @description Files that moved.
+             */
+            files: number;
+        };
         ToolDto: {
             /** @description False for critical tools: they ask every time. */
             can_allow: boolean;
@@ -23577,6 +23730,7 @@ export interface components {
             learning?: string | null;
             memory_tidy?: string | null;
             second_opinion?: string | null;
+            sort_files?: boolean | null;
             /** @description `layout`, `on` or `off`. */
             sphere?: string | null;
             steps_open?: boolean | null;
@@ -36108,6 +36262,25 @@ export interface operations {
             };
         };
     };
+    getFilePlaces: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FilePlaces"];
+                };
+            };
+        };
+    };
     listFileRules: {
         parameters: {
             query?: {
@@ -36384,6 +36557,25 @@ export interface operations {
             };
         };
     };
+    tidyFiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TidiedFiles"];
+                };
+            };
+        };
+    };
     changeFileRoom: {
         parameters: {
             query?: never;
@@ -36582,6 +36774,27 @@ export interface operations {
             };
         };
     };
+    getTrashUses: {
+        parameters: {
+            query?: {
+                workspace_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileUses"];
+                };
+            };
+        };
+    };
     uploadFile: {
         parameters: {
             query: {
@@ -36596,6 +36809,11 @@ export interface operations {
                  *     now, nothing is saved and the answer is 409, with the code `changed`.
                  */
                 base?: number | null;
+                /**
+                 * @description It is sent with a message: with no folder, it goes with the others that were, unless the person's rules or
+                 *     their choice say otherwise.
+                 */
+                for_message?: boolean;
             };
             header?: never;
             path?: never;
@@ -36954,6 +37172,35 @@ export interface operations {
             };
         };
     };
+    getGoneFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoneFile"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listFileLinks: {
         parameters: {
             query?: never;
@@ -37230,6 +37477,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SignedUrl"];
+                };
+            };
+        };
+    };
+    getFileUses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileUses"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };

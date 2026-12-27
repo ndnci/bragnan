@@ -14,7 +14,8 @@ use std::collections::BTreeMap;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
-use bragnan_files::File;
+use bragnan_files::places::{self, Place};
+use bragnan_files::{File, Folder};
 use bragnan_mail::imap::{Query, Session};
 use bragnan_mail::{accounts, parse};
 use bragnan_memory::corrections::shared;
@@ -293,11 +294,24 @@ pub async fn file_moved(tx: &mut Tx, scope: Scope, before: &File, after: &File) 
     .await
 }
 
-/// Puts a file the assistant just made where the person puts those like it. The name of the folder, when
-/// there is one; a rule of the person's own (S-005) comes first. Never a reason for the file to be lost.
-pub async fn file_made(db: &Db, scope: Scope, file: &File) -> Option<String> {
+/// Where a file the assistant made was put.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Filed {
+    pub folder: String,
+    /// The person puts files like it there; otherwise it is the folder of what the assistant makes (ADR-0228).
+    pub learnt: bool,
+}
+
+/// Puts a file the assistant just made where the person puts those like it, or else with the others it made. A rule of
+/// the person's own (S-005) comes first. `file` is what it became: its name gets a number when the folder has one like
+/// it. Never a reason for the file to be lost.
+pub async fn file_made(db: &Db, scope: Scope, file: &mut File) -> Option<Filed> {
     match try_file(db, scope, file).await {
-        Ok(folder) => folder,
+        Ok(Some((filed, now))) => {
+            *file = now;
+            Some(filed)
+        }
+        Ok(None) => None,
         Err(e) => {
             tracing::info!(error = %e, file_id = %file.id, "a new file stays where it is");
             None
@@ -305,44 +319,81 @@ pub async fn file_made(db: &Db, scope: Scope, file: &File) -> Option<String> {
     }
 }
 
-async fn try_file(db: &Db, scope: Scope, file: &File) -> Result<Option<String>, Error> {
+async fn try_file(db: &Db, scope: Scope, file: &File) -> Result<Option<(Filed, File)>, Error> {
     let Some(run) = made_in(file).filter(|_| file.folder_id.is_none()) else {
         return Ok(None);
     };
     let mut tx = db.scoped(scope).await?;
-    if !learns(&mut tx, From::Files).await? || !open_request(&mut tx, run).await? {
-        return Ok(None);
-    }
     let ruled: bool =
         sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM file_organize_actions WHERE file_id = $1)")
             .bind(file.id)
             .fetch_one(&mut *tx)
             .await
             .map_err(db_err)?;
-    let past = past(&mut tx, "file", "folder", file.workspace_id).await?;
-    if ruled || past.is_empty() {
+    if ruled {
         return Ok(None);
     }
-    let words = words(&mut tx, stem(&file.name)).await?;
-    let Some(to) = habit(&past, &words, family(&file.mime)).and_then(|(to, _)| to.as_str()?.parse().ok())
-    else {
+    let filed = match habit_of(&mut tx, run, file).await? {
+        // They take files like it out of every folder.
+        Some(None) => return Ok(None),
+        Some(Some(folder)) => {
+            let patch = bragnan_files::Patch {
+                folder_id: Some(Some(folder.id)),
+                ..Default::default()
+            };
+            bragnan_files::update(&mut tx, file.id, &patch).await?;
+            Filed {
+                folder: folder.name,
+                learnt: true,
+            }
+        }
+        None => {
+            let Some(folder) = places::put(&mut tx, file.id, Place::Made).await? else {
+                return Ok(None);
+            };
+            Filed {
+                folder: folder.name,
+                learnt: false,
+            }
+        }
+    };
+    let now = bragnan_files::get(&mut tx, file.id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Some((filed, now)))
+}
+
+/// Where the person puts files like this one, as they taught it: a folder, or none of them. Nothing when they taught
+/// nothing, or when the folder is no more.
+async fn habit_of(tx: &mut Tx, run: Uuid, file: &File) -> Result<Option<Option<Folder>>, Error> {
+    if !learns(tx, From::Files).await? || !open_request(tx, run).await? {
+        return Ok(None);
+    }
+    let past = past(tx, "file", "folder", file.workspace_id).await?;
+    if past.is_empty() {
+        return Ok(None);
+    }
+    let words = words(tx, stem(&file.name)).await?;
+    let Some((to, _)) = habit(&past, &words, family(&file.mime)) else {
         return Ok(None);
     };
-    let folder = bragnan_files::folder(&mut tx, to).await?;
-    let patch = bragnan_files::Patch {
-        folder_id: Some(Some(to)),
-        ..Default::default()
+    let Some(to) = to.as_str().and_then(|to| to.parse().ok()) else {
+        return Ok(Some(None));
     };
-    bragnan_files::update(&mut tx, file.id, &patch).await?;
-    tx.commit().await.map_err(db_err)?;
-    Ok(Some(folder.name))
+    let folder = bragnan_files::folder(tx, to).await.ok();
+    Ok(folder.filter(|f| f.deleted_at.is_none()).map(Some))
 }
 
 /// What the model reads after a file went to a folder.
-pub fn filed(folder: Option<&str>) -> String {
-    folder.map_or_else(String::new, |f| {
-        format!(" It is in the folder “{f}”, where the user puts files like it.")
-    })
+pub fn filed(filed: Option<&Filed>) -> String {
+    match filed {
+        None => String::new(),
+        Some(Filed { folder, learnt: true }) => {
+            format!(" It is in the folder “{folder}”, where the user puts files like it.")
+        }
+        Some(Filed { folder, .. }) => {
+            format!(" It is in the folder “{folder}”, with the other files you made.")
+        }
+    }
 }
 
 // ── Tasks ───────────────────────────────────────────────────────────────────

@@ -337,5 +337,9 @@
     "see": "Abra as chamadas para ver porquê.",
     "no_room": "Sem espaço para as palavras da chamada: {title}",
     "no_room_body": "Os seus ficheiros estão cheios. Liberte espaço e depois guarde as palavras das chamadas."
+  },
+  "files": {
+    "made_folder": "Criados pelo Bragnan",
+    "sent_folder": "Enviados nas conversas"
   }
 }

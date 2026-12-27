@@ -2231,7 +2231,6 @@
     },
     "created": {
       "title": "Ce qui a été créé",
-      "gone": "Ce fichier n’est plus dans Fichiers.",
       "video": "Vidéo"
     },
     "live": {
@@ -5059,6 +5058,32 @@
     },
     "modifiedOn": "Modifié le {date}",
     "deletedOn": "Supprimé le {date}",
+    "gone": "Supprimé",
+    "goneInfo": "Ce fichier a été supprimé définitivement. Seuls son nom et cette date sont gardés ici.",
+    "uses": {
+      "in": "Utilisé dans : {places}.",
+      "conversations": "{count, plural, one {# conversation} other {# conversations}}",
+      "rows": "{count, plural, one {# ligne de tableau} other {# lignes de tableau}}",
+      "robots": "{count, plural, one {# robot} other {# robots}}",
+      "left": "Dans les conversations, il ne restera que le nom et la date.",
+      "show": "Voir où",
+      "hide": "Masquer la liste",
+      "list": "Où c’est utilisé",
+      "more": "{count, plural, one {et # autre} other {et # autres}}",
+      "conversation": "Conversation",
+      "row": "Ligne de tableau",
+      "robot": "Robot"
+    },
+    "tidy": {
+      "title": "Rangement automatique",
+      "about": "Ce que Bragnan crée va dans un dossier, ce que vous lui envoyez dans les conversations va dans un autre, au lieu de s’accumuler à la racine de vos fichiers.",
+      "label": "Ranger les nouveaux fichiers",
+      "help": "Vos règles de rangement passent d’abord, ainsi que les dossiers que vous choisissez d’habitude. Vous pouvez renommer les deux dossiers.",
+      "now": "{count, plural, one {Ranger # ancien fichier} other {Ranger # anciens fichiers}}",
+      "confirm": "{count, plural, one {# fichier déjà créé ou envoyé n’est dans aucun dossier. Le ranger dans ces deux dossiers ?} other {# fichiers déjà créés ou envoyés ne sont dans aucun dossier. Les ranger dans ces deux dossiers ?}}",
+      "move": "Ranger",
+      "moved": "{count, plural, one {# fichier rangé} other {# fichiers rangés}}"
+    },
     "versionsCount": "{count, plural, one {# version} other {# versions}}",
     "restore": "Restaurer",
     "restoreNamed": "Restaurer {name}",
@@ -5157,7 +5182,7 @@
       "intro": "Facultatif. Les règles rangent les nouveaux fichiers qui arrivent hors de tout dossier : vos envois, et les fichiers de Bragnan, des automatisations et des connecteurs. La première règle qui correspond s’applique.",
       "newRule": "Nouvelle règle",
       "editRule": "Modifier la règle",
-      "empty": "Aucune règle. Les fichiers restent là où ils arrivent.",
+      "empty": "Aucune règle pour l’instant.",
       "needFolder": "Créez d’abord un dossier : les règles rangent les fichiers dans des dossiers.",
       "enabled": "Règle « {name} » active",
       "run": "Ranger les fichiers existants",

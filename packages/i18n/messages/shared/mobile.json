@@ -993,7 +993,9 @@
       "unnamed": "Computer without a name",
       "nothingAllowed": "Nothing is allowed yet",
       "allows": "{folders, plural, =0 {No folder} one {# folder} other {# folders}}, {programs, plural, =0 {no program} one {# program} other {# programs}}",
+      "allowsAgents": "{count, plural, one {# coding agent} other {# coding agents}}",
       "allowsScreen": "It may see the screen",
+      "allowsHands": "It may use the mouse and the keyboard",
       "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "This is chosen on the computer itself. Bragnan shows it here and cannot change it.",
       "disconnect": "Disconnect",
@@ -1242,6 +1244,8 @@
       "sureDo": "Delete"
     },
     "fileNotes": {
+      "deletedOn": "Deleted {date}",
+      "gone": "Deleted",
       "linked": {
         "title": "Linked notes",
         "from": "Named by",
@@ -2545,7 +2549,9 @@
       "unnamed": "Ordinateur sans nom",
       "nothingAllowed": "Rien n’est encore autorisé",
       "allows": "{folders, plural, =0 {Aucun dossier} one {# dossier} other {# dossiers}}, {programs, plural, =0 {aucun programme} one {# programme} other {# programmes}}",
+      "allowsAgents": "{count, plural, one {# agent de code} other {# agents de code}}",
       "allowsScreen": "Il peut voir l’écran",
+      "allowsHands": "Il peut utiliser la souris et le clavier",
       "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "Ceci est choisi sur l’ordinateur lui-même. Bragnan l’affiche ici et ne peut pas le modifier.",
       "disconnect": "Déconnecter",
@@ -2794,6 +2800,8 @@
       "sureDo": "Supprimer"
     },
     "fileNotes": {
+      "deletedOn": "Supprimé le {date}",
+      "gone": "Supprimé",
       "linked": {
         "title": "Notes liées",
         "from": "Notes qui nomment celle-ci",
@@ -4097,7 +4105,9 @@
       "unnamed": "Ordenador sin nombre",
       "nothingAllowed": "Aún no se permite nada",
       "allows": "{folders, plural, =0 {Ninguna carpeta} one {# carpeta} other {# carpetas}}, {programs, plural, =0 {ningún programa} one {# programa} other {# programas}}",
+      "allowsAgents": "{count, plural, one {# agente de codificación} other {# agentes de codificación}}",
       "allowsScreen": "Puede ver la pantalla",
+      "allowsHands": "Puede usar el ratón y el teclado",
       "allowsSites": "{count, plural, one {# sitio} other {# sitios}}",
       "chosenThere": "Esto se elige en el ordenador mismo. Bragnan lo muestra aquí y no puede cambiarlo.",
       "disconnect": "Desconectar",
@@ -4346,6 +4356,8 @@
       "sureDo": "Eliminar"
     },
     "fileNotes": {
+      "deletedOn": "Eliminado el {date}",
+      "gone": "Eliminado",
       "linked": {
         "title": "Notas enlazadas",
         "from": "Nombrado por",
@@ -5649,7 +5661,9 @@
       "unnamed": "Computer senza nome",
       "nothingAllowed": "Niente è ancora consentito",
       "allows": "{folders, plural, =0 {Nessuna cartella} one {# cartella} other {# cartelle}}, {programs, plural, =0 {nessun programma} one {# programma} other {# programmi}}",
+      "allowsAgents": "{count, plural, one {# agente di codifica} other {# agenti di codifica}}",
       "allowsScreen": "Può vedere lo schermo",
+      "allowsHands": "Può usare il mouse e la tastiera",
       "allowsSites": "{count, plural, one {# sito} other {# siti}}",
       "chosenThere": "Questo è scelto sul computer stesso. Bragnan lo mostra qui e non può cambiarlo.",
       "disconnect": "Disconnetti",
@@ -5898,6 +5912,8 @@
       "sureDo": "Elimina"
     },
     "fileNotes": {
+      "deletedOn": "Eliminato il {date}",
+      "gone": "Eliminato",
       "linked": {
         "title": "Note collegate",
         "from": "Nominato da",
@@ -7201,7 +7217,9 @@
       "unnamed": "Computer ohne Namen",
       "nothingAllowed": "Noch nichts erlaubt",
       "allows": "{folders, plural, =0 {Kein Ordner} one {# Ordner} other {# Ordner}}, {programs, plural, =0 {kein Programm} one {# Programm} other {# Programme}}",
+      "allowsAgents": "{count, plural, one {# Coding-Agent} other {# Coding-Agenten}}",
       "allowsScreen": "Es darf den Bildschirm sehen",
+      "allowsHands": "Es darf die Maus und die Tastatur verwenden",
       "allowsSites": "{count, plural, one {# Seite} other {# Seiten}}",
       "chosenThere": "Dies wird auf dem Computer selbst ausgewählt. Bragnan zeigt es hier an und kann es nicht ändern.",
       "disconnect": "Trennen",
@@ -7450,6 +7468,8 @@
       "sureDo": "Löschen"
     },
     "fileNotes": {
+      "deletedOn": "Gelöscht am {date}",
+      "gone": "Gelöscht",
       "linked": {
         "title": "Verknüpfte Notizen",
         "from": "Benannt von",
@@ -8753,7 +8773,9 @@
       "unnamed": "Computer zonder naam",
       "nothingAllowed": "Er is nog niets toegestaan",
       "allows": "{folders, plural, =0 {Geen map} one {# map} other {# mappen}}, {programs, plural, =0 {geen programma} one {# programma} other {# programma's}}",
+      "allowsAgents": "{count, plural, one {# codeeragent} other {# codeeragenten}}",
       "allowsScreen": "Het mag het scherm zien",
+      "allowsHands": "Het mag de muis en het toetsenbord gebruiken",
       "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "Dit is gekozen op de computer zelf. Bragnan toont het hier en kan het niet wijzigen.",
       "disconnect": "Verbinding verbreken",
@@ -9002,6 +9024,8 @@
       "sureDo": "Verwijderen"
     },
     "fileNotes": {
+      "deletedOn": "Verwijderd op {date}",
+      "gone": "Verwijderd",
       "linked": {
         "title": "Gekoppelde notities",
         "from": "Genoemd door",
@@ -10305,7 +10329,9 @@
       "unnamed": "Computador sem nome",
       "nothingAllowed": "Nada é permitido ainda",
       "allows": "{folders, plural, =0 {Nenhuma pasta} one {# pasta} other {# pastas}}, {programs, plural, =0 {nenhum programa} one {# programa} other {# programas}}",
+      "allowsAgents": "{count, plural, one {# agente de codificação} other {# agentes de codificação}}",
       "allowsScreen": "Ele pode ver o ecrã",
+      "allowsHands": "Pode usar o rato e o teclado",
       "allowsSites": "{count, plural, one {# site} other {# sites}}",
       "chosenThere": "Isto é escolhido no próprio computador. O Bragnan mostra aqui e não pode alterar.",
       "disconnect": "Desligar do Bragnan",
@@ -10554,6 +10580,8 @@
       "sureDo": "Eliminar"
     },
     "fileNotes": {
+      "deletedOn": "Eliminado em {date}",
+      "gone": "Eliminado",
       "linked": {
         "title": "Notas vinculadas",
         "from": "Nomeado por",
@@ -11857,7 +11885,9 @@
       "unnamed": "Dator utan namn",
       "nothingAllowed": "Inget är tillåtet än",
       "allows": "{folders, plural, =0 {Ingen mapp} one {# mapp} other {# mappar}}, {programs, plural, =0 {inget program} one {# program} other {# program}}",
+      "allowsAgents": "{count, plural, one {# kodningsagent} other {# kodningsagenter}}",
       "allowsScreen": "Den får se skärmen",
+      "allowsHands": "Det får använda musen och tangentbordet",
       "allowsSites": "{count, plural, one {# webbplats} other {# webbplatser}}",
       "chosenThere": "Detta är valt på själva datorn. Bragnan visar det här och kan inte ändra det.",
       "disconnect": "Koppla från",
@@ -12106,6 +12136,8 @@
       "sureDo": "Ta bort"
     },
     "fileNotes": {
+      "deletedOn": "Raderad {date}",
+      "gone": "Borttagen",
       "linked": {
         "title": "Länkade anteckningar",
         "from": "Namngiven av",
@@ -13409,7 +13441,9 @@
       "unnamed": "Computer uden navn",
       "nothingAllowed": "Intet er tilladt endnu",
       "allows": "{folders, plural, =0 {Ingen mappe} one {# mappe} other {# mapper}}, {programs, plural, =0 {intet program} one {# program} other {# programmer}}",
+      "allowsAgents": "{count, plural, one {# kodningsagent} other {# kodningsagenter}}",
       "allowsScreen": "Den må se skærmen",
+      "allowsHands": "Det må bruge musen og tastaturet",
       "allowsSites": "{count, plural, one {# websted} other {# websteder}}",
       "chosenThere": "Dette er valgt på selve computeren. Bragnan viser det her og kan ikke ændre det.",
       "disconnect": "Afbryd",
@@ -13658,6 +13692,8 @@
       "sureDo": "Slet"
     },
     "fileNotes": {
+      "deletedOn": "Slettet {date}",
+      "gone": "Slettet",
       "linked": {
         "title": "Linkede noter",
         "from": "Navngivet af",
@@ -14961,7 +14997,9 @@
       "unnamed": "Datamaskin uten navn",
       "nothingAllowed": "Ingenting er tillatt ennå",
       "allows": "{folders, plural, =0 {Ingen mappe} one {# mappe} other {# mapper}}, {programs, plural, =0 {intet program} one {# program} other {# programmer}}",
+      "allowsAgents": "{count, plural, one {# kodeagent} other {# kodeagenter}}",
       "allowsScreen": "Den kan se skjermen",
+      "allowsHands": "Den kan bruke musen og tastaturet",
       "allowsSites": "{count, plural, one {# nettsted} other {# nettsteder}}",
       "chosenThere": "Dette er valgt på selve datamaskinen. Bragnan viser det her og kan ikke endre det.",
       "disconnect": "Koble fra",
@@ -15210,6 +15248,8 @@
       "sureDo": "Slett"
     },
     "fileNotes": {
+      "deletedOn": "Slettet {date}",
+      "gone": "Slettet",
       "linked": {
         "title": "Lenkede notater",
         "from": "Navngitt av",
@@ -16513,7 +16553,9 @@
       "unnamed": "Nimetön tietokone",
       "nothingAllowed": "Mitään ei ole vielä sallittu",
       "allows": "{folders, plural, =0 {Ei kansiota} one {# kansio} other {# kansiota}}, {programs, plural, =0 {ei ohjelmaa} one {# ohjelma} other {# ohjelmaa}}",
+      "allowsAgents": "{count, plural, one {# koodausagentti} other {# koodausagenttia}}",
       "allowsScreen": "Se saa nähdä ruudun",
+      "allowsHands": "Se voi käyttää hiirtä ja näppäimistöä",
       "allowsSites": "{count, plural, one {# sivusto} other {# sivustoa}}",
       "chosenThere": "Tämä on valittu tietokoneella itsellään. Bragnan näyttää sen täällä eikä voi muuttaa sitä.",
       "disconnect": "Katkaise yhteys",
@@ -16762,6 +16804,8 @@
       "sureDo": "Poista"
     },
     "fileNotes": {
+      "deletedOn": "Poistettu {date}",
+      "gone": "Poistettu",
       "linked": {
         "title": "Linkitetyt muistiinpanot",
         "from": "Nimeämä",
@@ -18065,7 +18109,9 @@
       "unnamed": "未命名的电脑",
       "nothingAllowed": "尚未允许任何操作",
       "allows": "{folders, plural, =0 {无文件夹} one {# 个文件夹} other {# 个文件夹}}, {programs, plural, =0 {无程序} one {# 个程序} other {# 个程序}}",
+      "allowsAgents": "{count, plural, one {# 个编码代理} other {# 个编码代理}}",
       "allowsScreen": "它可以查看屏幕",
+      "allowsHands": "它可以使用鼠标和键盘",
       "allowsSites": "{count, plural, one {# 个站点} other {# 个站点}}",
       "chosenThere": "这是在电脑本身上选择的。Bragnan 在此显示，且无法更改。",
       "disconnect": "断开连接",
@@ -18314,6 +18360,8 @@
       "sureDo": "删除"
     },
     "fileNotes": {
+      "deletedOn": "删除于 {date}",
+      "gone": "已删除",
       "linked": {
         "title": "链接的笔记",
         "from": "被引用",
@@ -19617,7 +19665,9 @@
       "unnamed": "名前のないコンピュータ",
       "nothingAllowed": "まだ何も許可されていません",
       "allows": "{folders, plural, =0 {フォルダなし} one {#フォルダ} other {#フォルダ}}, {programs, plural, =0 {プログラムなし} one {#プログラム} other {#プログラム}}",
+      "allowsAgents": "{count, plural, one {# コーディングエージェント} other {# コーディングエージェント}}",
       "allowsScreen": "画面を見ることができます",
+      "allowsHands": "マウスとキーボードを使用しても構いません",
       "allowsSites": "{count, plural, one {# サイト} other {# サイト}}",
       "chosenThere": "これはコンピュータ自体で選択されます。Bragnanはここに表示しますが、変更することはできません。",
       "disconnect": "切断",
@@ -19866,6 +19916,8 @@
       "sureDo": "削除"
     },
     "fileNotes": {
+      "deletedOn": "{date} に削除",
+      "gone": "削除済み",
       "linked": {
         "title": "リンクされたノート",
         "from": "参照元",
@@ -21169,7 +21221,9 @@
       "unnamed": "이름 없는 컴퓨터",
       "nothingAllowed": "아직 허용된 항목이 없습니다",
       "allows": "{folders, plural, =0 {폴더 없음} one {폴더 #개} other {폴더 #개}}, {programs, plural, =0 {프로그램 없음} one {프로그램 #개} other {프로그램 #개}}",
+      "allowsAgents": "{count, plural, one {코딩 에이전트 #개} other {코딩 에이전트 #개}}",
       "allowsScreen": "화면을 볼 수 있습니다",
+      "allowsHands": "마우스와 키보드를 사용할 수 있습니다",
       "allowsSites": "{count, plural, one {#개 사이트} other {#개 사이트}}",
       "chosenThere": "컴퓨터 자체에서 선택한 항목입니다. Bragnan이 여기에 표시하며 변경할 수 없습니다.",
       "disconnect": "연결 해제",
@@ -21418,6 +21472,8 @@
       "sureDo": "삭제"
     },
     "fileNotes": {
+      "deletedOn": "{date}에 삭제됨",
+      "gone": "삭제됨",
       "linked": {
         "title": "링크된 노트",
         "from": "이 파일을 이름으로 참조한 노트",
@@ -22721,7 +22777,9 @@
       "unnamed": "كمبيوتر بدون اسم",
       "nothingAllowed": "لم يُسمح بأي شيء بعد",
       "allows": "{folders, plural, =0 {لا يوجد مجلد} one {مجلد واحد} two {مجلدان} few {# مجلدات} many {# مجلدًا} other {# مجلد}}، {programs, plural, =0 {لا يوجد برنامج} one {برنامج واحد} two {برنامجان} few {# برامج} many {# برنامجًا} other {# برنامج}}",
+      "allowsAgents": "{count, plural, zero {# وكيل برمجة} one {وكيل برمجة واحد} two {وكيلا برمجة} few {# وكلاء برمجة} many {# وكيل برمجة} other {# وكيل برمجة}}",
       "allowsScreen": "يمكنه رؤية الشاشة",
+      "allowsHands": "يمكنه استخدام الماوس ولوحة المفاتيح",
       "allowsSites": "{count, plural, zero {# موقع} one {موقع واحد} two {موقعان} few {# مواقع} many {# موقعًا} other {# موقع}}",
       "chosenThere": "تم اختيار هذا على الكمبيوتر نفسه. يعرضه Bragnan هنا ولا يمكنه تغييره.",
       "disconnect": "قطع الاتصال",
@@ -22970,6 +23028,8 @@
       "sureDo": "حذف"
     },
     "fileNotes": {
+      "deletedOn": "حُذف {date}",
+      "gone": "محذوف",
       "linked": {
         "title": "الملاحظات المرتبطة",
         "from": "مسمى بواسطة",
@@ -24273,7 +24333,9 @@
       "unnamed": "बिना नाम का कंप्यूटर",
       "nothingAllowed": "अभी तक कुछ भी अनुमति नहीं है",
       "allows": "{folders, plural, =0 {कोई फ़ोल्डर नहीं} one {# फ़ोल्डर} other {# फ़ोल्डर}}, {programs, plural, =0 {कोई प्रोग्राम नहीं} one {# प्रोग्राम} other {# प्रोग्राम}}",
+      "allowsAgents": "{count, plural, one {# कोडिंग एजेंट} other {# कोडिंग एजेंट}}",
       "allowsScreen": "यह स्क्रीन देख सकता है",
+      "allowsHands": "यह माउस और कीबोर्ड का उपयोग कर सकता है",
       "allowsSites": "{count, plural, one {# साइट} other {# साइटें}}",
       "chosenThere": "यह कंप्यूटर पर ही चुना गया है। Bragnan इसे यहाँ दिखाता है और इसे बदल नहीं सकता।",
       "disconnect": "डिस्कनेक्ट करें",
@@ -24522,6 +24584,8 @@
       "sureDo": "हटाएं"
     },
     "fileNotes": {
+      "deletedOn": "{date} को हटाया गया",
+      "gone": "हटा दिया गया",
       "linked": {
         "title": "लिंक किए गए नोट्स",
         "from": "द्वारा नामित",
@@ -25825,7 +25889,9 @@
       "unnamed": "Adsız kompüter",
       "nothingAllowed": "Hələ heç nəyə icazə verilməyib",
       "allows": "{folders, plural, =0 {Heç bir qovluq} one {# qovluq} other {# qovluq}}, {programs, plural, =0 {heç bir proqram} one {# proqram} other {# proqram}}",
+      "allowsAgents": "{count, plural, one {# kodlaşdırma agenti} other {# kodlaşdırma agentləri}}",
       "allowsScreen": "Ekranı görə bilər",
+      "allowsHands": "Siçan və klaviaturadan istifadə edə bilər",
       "allowsSites": "{count, plural, one {# sayt} other {# sayt}}",
       "chosenThere": "Bu, kompüterin özündə seçilib. Bragnan bunu burada göstərir və dəyişə bilməz.",
       "disconnect": "Əlaqəni kəs",
@@ -26074,6 +26140,8 @@
       "sureDo": "Sil"
     },
     "fileNotes": {
+      "deletedOn": "{date} silindi",
+      "gone": "Silindi",
       "linked": {
         "title": "Əlaqəli qeydlər",
         "from": "Adlandıran",
@@ -27377,7 +27445,9 @@
       "unnamed": "Անանուն համակարգիչ",
       "nothingAllowed": "Դեռ ոչինչ թույլատրված չէ",
       "allows": "{folders, plural, =0 {Ոչ մի թղթապանակ} one {# թղթապանակ} other {# թղթապանակներ}}, {programs, plural, =0 {ոչ մի ծրագիր} one {# ծրագիր} other {# ծրագրեր}}",
+      "allowsAgents": "{count, plural, one {# կոդավորման գործակալ} other {# կոդավորման գործակալներ}}",
       "allowsScreen": "Այն կարող է տեսնել էկրանը",
+      "allowsHands": "Այն կարող է օգտագործել մկնիկը և ստեղնաշարը",
       "allowsSites": "{count, plural, one {# կայք} other {# կայք}}",
       "chosenThere": "Սա ընտրված է հենց համակարգչի վրա։ Bragnan-ը ցույց է տալիս այն այստեղ և չի կարող փոխել։",
       "disconnect": "Անջատել",
@@ -27626,6 +27696,8 @@
       "sureDo": "Ջնջել"
     },
     "fileNotes": {
+      "deletedOn": "Ջնջված {date}",
+      "gone": "Ջնջված",
       "linked": {
         "title": "Կապակցված նշումներ",
         "from": "Անվանված է",
@@ -28929,7 +29001,9 @@
       "unnamed": "კომპიუტერი სახელის გარეშე",
       "nothingAllowed": "ჯერ არაფერია ნებადართული",
       "allows": "{folders, plural, =0 {საქაღალდე არ არის} one {# საქაღალდე} other {# საქაღალდე}}, {programs, plural, =0 {პროგრამა არ არის} one {# პროგრამა} other {# პროგრამა}}",
+      "allowsAgents": "{count, plural, one {# კოდირების აგენტი} other {# კოდირების აგენტი}}",
       "allowsScreen": "მას შეუძლია ეკრანის ნახვა",
+      "allowsHands": "მას შეუძლია გამოიყენოს მაუსი და კლავიატურა",
       "allowsSites": "{count, plural, one {# საიტი} other {# საიტი}}",
       "chosenThere": "ეს არჩეულია თავად კომპიუტერზე. Bragnan აჩვენებს მას აქ და ვერ შეცვლის.",
       "disconnect": "გათიშვა",
@@ -29178,6 +29252,8 @@
       "sureDo": "წაშლა"
     },
     "fileNotes": {
+      "deletedOn": "წაშლილია {date}",
+      "gone": "წაშლილია",
       "linked": {
         "title": "დაკავშირებული ჩანაწერები",
         "from": "სახელდება",
@@ -30481,7 +30557,9 @@
       "unnamed": "Adsız bilgisayar",
       "nothingAllowed": "Henüz hiçbir şeye izin verilmedi",
       "allows": "{folders, plural, =0 {Klasör yok} one {# klasör} other {# klasör}}, {programs, plural, =0 {program yok} one {# program} other {# program}}",
+      "allowsAgents": "{count, plural, one {# kodlama aracısı} other {# kodlama aracısı}}",
       "allowsScreen": "Ekranı görebilir",
+      "allowsHands": "Fareyi ve klavyeyi kullanabilir",
       "allowsSites": "{count, plural, one {# site} other {# site}}",
       "chosenThere": "Bu, bilgisayarın kendisinde seçilir. Bragnan burada gösterir ve değiştiremez.",
       "disconnect": "Bağlantıyı kesin",
@@ -30730,6 +30808,8 @@
       "sureDo": "Sil"
     },
     "fileNotes": {
+      "deletedOn": "{date} tarihinde silindi",
+      "gone": "Silindi",
       "linked": {
         "title": "Bağlantılı notlar",
         "from": "Tarafından adlandırılmış",
@@ -32033,7 +32113,9 @@
       "unnamed": "Компьютер без имени",
       "nothingAllowed": "Пока ничего не разрешено",
       "allows": "{folders, plural, =0 {Нет папок} one {# папка} few {# папки} many {# папок} other {# папки}}, {programs, plural, =0 {нет программ} one {# программа} few {# программы} many {# программ} other {# программы}}",
+      "allowsAgents": "{count, plural, one {# агент кодирования} few {# агента кодирования} many {# агентов кодирования} other {# агентов кодирования}}",
       "allowsScreen": "Он может видеть экран",
+      "allowsHands": "Он может использовать мышь и клавиатуру",
       "allowsSites": "{count, plural, one {# сайт} few {# сайта} many {# сайтов} other {# сайтов}}",
       "chosenThere": "Это выбрано на самом компьютере. Bragnan показывает это здесь и не может изменить.",
       "disconnect": "Отключить",
@@ -32282,6 +32364,8 @@
       "sureDo": "Удалить"
     },
     "fileNotes": {
+      "deletedOn": "Удалено {date}",
+      "gone": "Удалено",
       "linked": {
         "title": "Связанные заметки",
         "from": "Упоминается в",
@@ -33585,7 +33669,9 @@
       "unnamed": "Комп’ютер без назви",
       "nothingAllowed": "Поки нічого не дозволено",
       "allows": "{folders, plural, =0 {Жодної папки} one {# папка} few {# папки} many {# папок} other {# папки}}, {programs, plural, =0 {жодної програми} one {# програма} few {# програми} many {# програм} other {# програми}}",
+      "allowsAgents": "{count, plural, one {# агент кодування} few {# агенти кодування} many {# агентів кодування} other {# агента кодування}}",
       "allowsScreen": "Він може бачити екран",
+      "allowsHands": "Він може використовувати мишу та клавіатуру",
       "allowsSites": "{count, plural, one {# сайт} few {# сайти} many {# сайтів} other {# сайтів}}",
       "chosenThere": "Це вибрано на самому комп’ютері. Bragnan показує це тут і не може змінити.",
       "disconnect": "Відключити",
@@ -33834,6 +33920,8 @@
       "sureDo": "Видалити"
     },
     "fileNotes": {
+      "deletedOn": "Видалено {date}",
+      "gone": "Видалено",
       "linked": {
         "title": "Пов’язані нотатки",
         "from": "Названий у",

@@ -29,6 +29,7 @@ import {
   useFileLinks,
   useFileVersions,
   useFolders,
+  useGoneFile,
   useRestoreFileVersion,
   useRevokeFileLink,
   useTrashFile,
@@ -40,6 +41,7 @@ import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
+import { GoneFile } from "../../answer/GoneFile";
 import { CopyLine } from "../../CopyLine";
 import { FormActions, FormModal } from "../../FormModal";
 import { Markdown } from "../../Markdown";
@@ -71,11 +73,12 @@ export function FileDetails({
 }) {
   const t = useTranslations("files");
   const file = useFile(id);
+  const gone = useGoneFile(file.isError ? id : undefined);
   if (file.isError) {
     return (
       <div className="flex flex-col gap-4">
         <Back onClose={onClose} />
-        <Empty>{t("missing")}</Empty>
+        <Empty>{gone.data ? <GoneFile id={id} name={gone.data.name} /> : t("missing")}</Empty>
       </div>
     );
   }

@@ -207,6 +207,10 @@ deletions for 30 days by default. Optional ClamAV scanning. Storage is local, or
 S3-compatible service; an administrator can move the files from one store to the other.
 ([Files and storage](../operations/files.md))
 
+Files put themselves away: what Bragnan makes goes to the folder “Made by Bragnan”, what you send it in conversations to “Sent in
+conversations”, unless a rule or a habit of yours says otherwise. Before a file is deleted for good, Bragnan says where it is used, and a
+conversation keeps its name and the day it was deleted. ([Your files](files.md))
+
 **Ask for a Word, Excel or PowerPoint file**: “make me a presentation of this”, “a budget for the trip, in Excel”, “write that letter in
 Word”. Bragnan writes it in your Files and shows it under its answer, where you open and download it. The headings, tables and charts are
 real ones: you go on in Word, Excel, PowerPoint or LibreOffice, and in a workbook the totals are formulas. Say which look you prefer: blue, green, warm,

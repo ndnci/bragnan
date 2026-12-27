@@ -34,6 +34,7 @@ import { useGrowSmoothly } from "@/lib/growSmoothly";
 import { takeFragment } from "@/lib/fragment";
 import { takeNext } from "@/lib/nextPage";
 import { HOME, routeOf, signInPath } from "@/lib/routes";
+import { stillThere } from "@bragnan/client/draft";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
 import { topicWays } from "@bragnan/client/topic";
@@ -267,7 +268,9 @@ export function Presence({ opening }: { opening?: string }) {
       try {
         for (const [i, { file, name, sent }] of files.entries()) {
           const id =
-            sent ?? (await uploadFile(file, { name }, (p) => setUploading((i + p) / files.length))).id;
+            sent ??
+            (await uploadFile(file, { name, for_message: true }, (p) => setUploading((i + p) / files.length)))
+              .id;
           attachments.push(id);
         }
       } catch (e) {
@@ -398,8 +401,9 @@ export function Presence({ opening }: { opening?: string }) {
     }
     try {
       const whole = await qc.fetchQuery(requestQuery(run.id));
-      const ids = whole.attachments ?? [];
-      await send(whole.question ?? run.question, [], false, NO_OPTIONS, { ids, names: run.files ?? [] });
+      const files = stillThere(whole.files);
+      const again = { ids: files.map((f) => f.id), names: files.map((f) => f.name) };
+      await send(whole.question ?? run.question, [], false, NO_OPTIONS, again);
     } catch (e) {
       fail(e);
     }

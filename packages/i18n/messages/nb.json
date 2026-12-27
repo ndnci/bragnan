@@ -2231,7 +2231,6 @@
     },
     "created": {
       "title": "Det som ble laget",
-      "gone": "Denne filen er ikke lenger i Filer.",
       "video": "Video"
     },
     "live": {
@@ -5059,6 +5058,32 @@
     },
     "modifiedOn": "Endret {date}",
     "deletedOn": "Slettet {date}",
+    "gone": "Slettet",
+    "goneInfo": "Denne filen ble slettet for godt. Bare navnet og denne dagen er beholdt her.",
+    "uses": {
+      "in": "Brukt i: {places}.",
+      "conversations": "{count, plural, one {# samtale} other {# samtaler}}",
+      "rows": "{count, plural, one {# tabellrad} other {# tabellrader}}",
+      "robots": "{count, plural, one {# robot} other {# roboter}}",
+      "left": "I samtaler vil bare navnet og datoen bli igjen.",
+      "show": "Se hvor",
+      "hide": "Skjul listen",
+      "list": "Hvor den brukes",
+      "more": "{count, plural, one {og # annen} other {og # andre}}",
+      "conversation": "Samtale",
+      "row": "Tabellrad",
+      "robot": "Robot"
+    },
+    "tidy": {
+      "title": "Filer legges automatisk på plass",
+      "about": "Det Bragnan lager, havner i én mappe, og det du sender i samtaler, i en annen, i stedet for å hope seg opp øverst i Filer.",
+      "label": "Legg nye filer på plass",
+      "help": "Sorteringsreglene dine kommer først, og det samme gjør mappene du pleier å velge. Du kan gi begge mappene nytt navn.",
+      "now": "{count, plural, one {Legg # tidligere fil på plass} other {Legg # tidligere filer på plass}}",
+      "confirm": "{count, plural, one {# fil som er laget eller sendt tidligere, ligger ikke i noen mappe. Legge den på plass i disse to mappene?} other {# filer som er laget eller sendt tidligere, ligger ikke i noen mappe. Legge dem på plass i disse to mappene?}}",
+      "move": "Legg på plass",
+      "moved": "{count, plural, one {# fil lagt på plass} other {# filer lagt på plass}}"
+    },
     "versionsCount": "{count, plural, one {# versjon} other {# versjoner}}",
     "restore": "Gjenopprett",
     "restoreNamed": "Gjenopprett {name}",
@@ -5157,7 +5182,7 @@
       "intro": "Valgfritt. Regler sorterer nye filer som kommer utenfor en mappe: opplastinger, og filer fra Bragnan, automatiseringer og integrasjoner. Den første regelen som stemmer, brukes.",
       "newRule": "Ny regel",
       "editRule": "Rediger regel",
-      "empty": "Ingen regler ennå. Filer blir der de kommer.",
+      "empty": "Ingen regler ennå.",
       "needFolder": "Opprett en mappe først: regler sorterer filer inn i mapper.",
       "enabled": "Regel «{name}» på",
       "run": "Sorter eksisterende filer",

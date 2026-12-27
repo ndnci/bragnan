@@ -4,6 +4,7 @@ import { UnstyledButton } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useContext, useState } from "react";
 import { fileContentUrl } from "@/lib/api";
+import { GoneFile } from "./GoneFile";
 import { Outside } from "./outside";
 
 /**
@@ -34,7 +35,7 @@ export function FilePicture({
   const next = () => setTried((n) => n + 1);
   // Its place is said: whoever reads a shared answer has no way to the file.
   if (outside) return <span className="text-muted">{alt || tv("picture")}</span>;
-  if (now === "gone") return <span className="text-muted">{alt ? `${alt} (${t("gone")})` : t("gone")}</span>;
+  if (now === "gone") return <GoneFile id={id} name={alt} />;
   if (now === "video")
     return (
       <video

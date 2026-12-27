@@ -1803,16 +1803,15 @@ test("creating: the model that draws, an image after approval, and a video to pl
   expect((await part.body()).length).toBe(10);
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 
-  // Both are ordinary files of the person; the next tests start from none.
-  const { files } = (await (await page.request.get("/api/v1/files")).json()) as {
-    files: { id: string; name: string }[];
-  };
+  // Both are ordinary files of the person, with what Bragnan makes; the next tests start from none.
+  const read = async (path: string) => (await page.request.get(`/api/v1/${path}`)).json();
+  const { made } = (await read("files/places")) as { made: { id: string; name: string } };
+  expect(made.name).toBe("Made by Bragnan");
+  const { files } = (await read(`files?folder_id=${made.id}`)) as { files: { name: string }[] };
   expect(files.map((f) => f.name).sort()).toEqual(["Fox.png", "Waves.mp4"]);
   const headers = { "x-csrf-token": await csrfToken() };
-  for (const { id } of files) {
-    expect((await page.request.delete(`/api/v1/files/${id}`, { headers })).ok()).toBe(true);
-    expect((await page.request.delete(`/api/v1/files/${id}/forever`, { headers })).status()).toBe(204);
-  }
+  expect((await page.request.delete(`/api/v1/folders/${made.id}`, { headers })).ok()).toBe(true);
+  expect((await page.request.post("/api/v1/files/trash/empty", { headers })).ok()).toBe(true);
 });
 
 /** Opens My Bragnan or Administration from the menu of the avatar. */
@@ -3746,6 +3745,34 @@ test("composer: attached files go to Files and the agent receives them", async (
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/composer-attachment.png" });
+
+  // It went with what is sent. Deleted for good, where it is used is said first, and the message keeps its name.
+  await openMenuItem("Files");
+  const dialog = page.getByRole("dialog");
+  const list = dialog.getByRole("list", { name: "Files" });
+  await list.getByRole("button", { name: "Sent in conversations", exact: true }).click();
+  await list.getByRole("button", { name: "Move brief.txt to the trash" }).click();
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^Trash$/ })
+    .click();
+  await list.getByRole("button", { name: "Delete brief.txt for good" }).click();
+  const sure = page.getByRole("dialog").filter({ hasText: "This cannot be undone." });
+  await expect(sure).toContainText("Used in: 1 conversation.");
+  // Each place can be opened from there.
+  await sure.getByRole("button", { name: "See where" }).click();
+  await expect(sure.getByRole("link", { name: /Summarize this/ })).toHaveAttribute("href", /\/requests\//);
+  await sure.getByRole("button", { name: "Delete for good" }).click();
+  await expect(list.getByRole("button", { name: "Delete brief.txt for good" })).toHaveCount(0);
+  await dialog
+    .locator("label")
+    .filter({ hasText: /^All files$/ })
+    .click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByLabel("Attached files").getByTestId("gone-file")).toContainText(
+    /brief\.txt\s*Deleted/,
+  );
 });
 
 /** A paste event carrying what the clipboard holds, as the browser makes one. */

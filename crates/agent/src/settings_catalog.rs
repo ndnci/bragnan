@@ -102,6 +102,7 @@ pub const CATALOG: &[Setting] = &[
     setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each works alone.", TOGGLE),
     setting("helpers_talk", "agent", "together.setting.helpers", "The helpers of one request tell each other what they find while they work. Off, each helper only knows which parts the others have.", TOGGLE),
     setting("automation_care", "agent", "automationCare.label", "Bragnan looks after the person's automations: after a few runs it proposes a better request or a calmer schedule, and it writes a corrected version of a program that keeps failing. Nothing changes before they accept.", TOGGLE),
+    setting("sort_files", "agent", "files.tidy.label", "The files you make go to a folder of their own, and those the person sends with a message to another, instead of the top of Files. The person's sorting rules and what they taught by moving files come first; they can rename both folders. Only in their own space. Off: these files stay at the top. It is also in Files, Sorting, with a button that puts away those already there.", TOGGLE),
     setting("memory_tidy", "agent", "memory.tidySetting.label", "What Bragnan does when it looks over the memory once a week: `propose`: the person answers each proposal; `apply`: memories that say the same are put together at once, and this can be undone; `off`: nothing. Nothing is ever forgotten without the person.", Kind::Choice { values: &bragnan_identity::preferences::MEMORY_TIDY }),
     setting("shortcuts", "general", "header.shortcuts", "Buttons in the bar at the top, between the search and the notifications, for rows of the avatar's menu. The person adds or removes one with the eye of its row in that menu, not on the Profile screen.", Kind::Shortcuts),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
@@ -289,6 +290,7 @@ impl Snapshot {
             "requests_together" => json!(u.preferences.together),
             "helpers_talk" => json!(u.preferences.helpers_talk),
             "automation_care" => json!(u.preferences.automation_care),
+            "sort_files" => json!(u.preferences.sort_files),
             "memory_tidy" => json!(u.preferences.memory_tidy),
             "shortcuts" if u.preferences.header.is_empty() => json!("none"),
             "shortcuts" => json!(u.preferences.header.join(", ")),
@@ -478,6 +480,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "requests_together"
         | "helpers_talk"
         | "automation_care"
+        | "sort_files"
         | "memory_tidy"
         | "shortcuts"
         | "timezone" => {
@@ -586,6 +589,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "automation_care" => {
                     u.preferences = Some(PreferencesUpdate {
                         automation_care: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "sort_files" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        sort_files: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

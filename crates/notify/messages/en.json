@@ -337,5 +337,9 @@
     "see": "Open the calls to see why.",
     "no_room": "No room for the words of the call: {title}",
     "no_room_body": "Your files are full. Make some room, then keep the words from the calls."
+  },
+  "files": {
+    "made_folder": "Made by Bragnan",
+    "sent_folder": "Sent in conversations"
   }
 }

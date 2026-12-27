@@ -133,6 +133,7 @@ export const settingsTabs: SettingsTab[] = [
       "tasksAlone",
       "goOnAlone",
       "memory.tidySetting",
+      "files.tidy",
     ],
   },
   {

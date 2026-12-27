@@ -956,6 +956,8 @@ impl Attendant<'_> {
             Err(e) => return Err(e),
         };
         let mut tx = self.db.scoped(self.scope).await?;
+        // With what Bragnan makes, unless a rule already put it elsewhere (ADR-0228).
+        bragnan_files::places::put(&mut tx, file, bragnan_files::places::Place::Made).await?;
         sqlx::query("UPDATE attended_calls SET file_id = $2 WHERE id = $1")
             .bind(call.id)
             .bind(file)

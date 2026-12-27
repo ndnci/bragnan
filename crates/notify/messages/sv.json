@@ -337,5 +337,9 @@
     "see": "Öppna samtalen för att se varför.",
     "no_room": "Inget utrymme för samtalets ord: {title}",
     "no_room_body": "Dina filer är fulla. Skapa lite utrymme, och spara sedan orden från samtalen."
+  },
+  "files": {
+    "made_folder": "Skapade av Bragnan",
+    "sent_folder": "Skickade i samtal"
   }
 }

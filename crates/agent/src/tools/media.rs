@@ -781,8 +781,8 @@ impl Create {
         )
         .await;
         staged.discard().await;
-        let file = stored.map_err(failed)?;
-        crate::habits::file_made(&ctx.db, ctx.scope, &file).await;
+        let mut file = stored.map_err(failed)?;
+        crate::habits::file_made(&ctx.db, ctx.scope, &mut file).await;
         Ok(file)
     }
 

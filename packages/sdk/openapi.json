@@ -15085,6 +15085,26 @@
         }
       }
     },
+    "/api/v1/files/places": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "The folders of what the assistant makes and of what is sent to it, in the caller's own space.",
+        "operationId": "getFilePlaces",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilePlaces"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/rules": {
       "get": {
         "tags": [
@@ -15511,6 +15531,26 @@
         }
       }
     },
+    "/api/v1/files/tidy": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Puts away the files made or sent earlier that are in no folder (2,000 at a time).",
+        "operationId": "tidyFiles",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TidiedFiles"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/together/{room}/changes": {
       "post": {
         "tags": [
@@ -15782,6 +15822,40 @@
         }
       }
     },
+    "/api/v1/files/trash/uses": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "The same for everything in the trash.",
+        "operationId": "getTrashUses",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileUses"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/upload": {
       "post": {
         "tags": [
@@ -15846,6 +15920,15 @@
                 "null"
               ],
               "format": "int32"
+            }
+          },
+          {
+            "name": "for_message",
+            "in": "query",
+            "description": "It is sent with a message: with no folder, it goes with the others that were, unless the person's rules or\ntheir choice say otherwise.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -16336,6 +16419,46 @@
         }
       }
     },
+    "/api/v1/files/{id}/gone": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "What the caller's conversations remember of a file that was deleted for good.",
+        "operationId": "getGoneFile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoneFile"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/{id}/links": {
       "get": {
         "tags": [
@@ -16729,6 +16852,46 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SignedUrl"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{id}/uses": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Where a file is used: what to say before it is deleted for good.",
+        "operationId": "getFileUses",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileUses"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -50985,6 +51148,42 @@
           }
         }
       },
+      "FilePlaces": {
+        "type": "object",
+        "description": "The two folders, and what they do not hold yet.",
+        "required": [
+          "loose"
+        ],
+        "properties": {
+          "loose": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many files made or sent earlier are in no folder."
+          },
+          "made": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Folder",
+                "description": "The folder of what Bragnan makes, once there is one."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sent": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Folder",
+                "description": "The folder of what is sent with messages, once there is one."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
       "FileRoom": {
         "type": "object",
         "required": [
@@ -51335,6 +51534,82 @@
         "properties": {
           "decision": {
             "$ref": "#/components/schemas/FileSortingDecision"
+          }
+        }
+      },
+      "FileUsePlace": {
+        "type": "object",
+        "description": "One place where files are used.",
+        "required": [
+          "kind",
+          "files"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the files that are used there."
+          },
+          "kind": {
+            "type": "string",
+            "description": "`conversation`, `row` or `robot`."
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its address in the app; nothing when it has none."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What was asked, or the name of the row or of the robot; nothing when it has none, or when the request is private."
+          },
+          "within": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The topic of the conversation, or the table of the row."
+          }
+        }
+      },
+      "FileUses": {
+        "type": "object",
+        "description": "Where files are used, among what the caller sees.",
+        "required": [
+          "conversations",
+          "rows",
+          "robots",
+          "places"
+        ],
+        "properties": {
+          "conversations": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The caller's conversations where they were sent or made."
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileUsePlace"
+            },
+            "description": "Each of them, to open it: the latest ones, 50 of a kind at most."
+          },
+          "robots": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The robots that work with them."
+          },
+          "rows": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The rows of tables that name them."
           }
         }
       },
@@ -52133,6 +52408,32 @@
           "on": {
             "type": "boolean",
             "description": "Off: those there were stay, and none goes on."
+          }
+        }
+      },
+      "GoneFile": {
+        "type": "object",
+        "description": "A file that was deleted for good, as a conversation remembers it.",
+        "required": [
+          "id",
+          "name",
+          "mime",
+          "deleted_at"
+        ],
+        "properties": {
+          "deleted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mime": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },
@@ -62311,6 +62612,7 @@
           "go_on_alone",
           "tasks_alone",
           "automation_care",
+          "sort_files",
           "memory_tidy",
           "second_opinion",
           "hide_personal",
@@ -62422,6 +62724,10 @@
           "second_opinion": {
             "type": "string",
             "description": "Where a weighty action that nobody is asked about is looked at once more (ADR-0195): `free` (where the\nassistant acts without asking), `always` or `never`."
+          },
+          "sort_files": {
+            "type": "boolean",
+            "description": "The files the assistant makes and those sent to it go to a folder each, when nothing else says where (ADR-0228)."
           },
           "sphere": {
             "type": "string",
@@ -65734,7 +66040,7 @@
             "items": {
               "$ref": "#/components/schemas/SentFileDto"
             },
-            "description": "Those of them the person can still open, as they are shown with what was asked."
+            "description": "What came with what was asked, as it is shown there: files that were deleted since are told as such."
           },
           "finished_at": {
             "type": [
@@ -66951,9 +67257,22 @@
           "id",
           "name",
           "mime",
-          "size"
+          "size",
+          "gone"
         ],
         "properties": {
+          "deleted_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Since when it is in the trash, or was deleted for good."
+          },
+          "gone": {
+            "type": "boolean",
+            "description": "It was deleted for good: nothing of it can be opened any more."
+          },
           "id": {
             "type": "string",
             "format": "uuid"
@@ -72442,6 +72761,20 @@
           "deep"
         ]
       },
+      "TidiedFiles": {
+        "type": "object",
+        "required": [
+          "files"
+        ],
+        "properties": {
+          "files": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Files that moved.",
+            "minimum": 0
+          }
+        }
+      },
       "ToolDto": {
         "type": "object",
         "required": [
@@ -73760,6 +74093,12 @@
           "second_opinion": {
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "sort_files": {
+            "type": [
+              "boolean",
               "null"
             ]
           },

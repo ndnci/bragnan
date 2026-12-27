@@ -1,5 +1,5 @@
 /** The few building blocks every screen uses, with accessible names and large touch targets. */
-import { useRef, useState, type ComponentRef, type ReactNode, type Ref } from "react";
+import { useRef, useState, type ComponentProps, type ComponentRef, type ReactNode, type Ref } from "react";
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -123,6 +123,25 @@ export function Notice({
     >
       <Icon name={tone === "ok" ? "check" : "alert"} color={t[tone]} size={18} />
       <Text style={[styles.note, { flex: 1, color: t.text }]}>{children}</Text>
+    </View>
+  );
+}
+
+/** The state of something, in a word or two, as a small coloured pill. */
+export function Badge({
+  children,
+  icon,
+  tone,
+}: {
+  children: ReactNode;
+  icon?: ComponentProps<typeof Icon>["name"];
+  tone: "danger" | "warn" | "ok";
+}) {
+  const t = useTheme();
+  return (
+    <View style={[styles.badge, { backgroundColor: mix(t[tone], t.surface, 0.14) }]}>
+      {icon && <Icon name={icon} color={t[tone]} size={12} />}
+      <Text style={[styles.badgeText, { color: t[tone] }]}>{children}</Text>
     </View>
   );
 }
@@ -264,6 +283,17 @@ const styles = StyleSheet.create({
   body: { padding: 16, gap: 12 },
   title: { fontSize: 22, fontWeight: "600" },
   label: { fontSize: 16 },
+  badge: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "flex-start",
+    gap: 4,
+    maxWidth: "100%",
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 999,
+  },
+  badgeText: { flexShrink: 1, fontSize: 12, lineHeight: 16, fontWeight: "600" },
   alert: {
     flexDirection: "row",
     alignItems: "flex-start",

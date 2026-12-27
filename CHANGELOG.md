@@ -12,8 +12,13 @@ its Conventional Commits.
   each. On at first, with a switch of its own in **My Bragnan → Assistant**. In our trials it made requests neither faster nor cheaper.
 
 ### Your files
+- **New files put themselves away**: what Bragnan makes goes to one folder, what you send it in conversations to another. Your rules and your habits still
+  come first, a button puts the earlier files away, and it can be turned off. ([Your files](https://github.com/ndnci/bragnan/blob/main/docs/guide/files.md))
+- **Before you delete a file for good, Bragnan says where it is used**: conversations, tables, robots, with a link to each. A conversation then
+  keeps the file's name and a badge with the day it was deleted, instead of an empty place.
 - **Files sent together are numbered**, from two on: a small number on each one, while you write and once it is sent. Write “file 2” and Bragnan
   knows which one you mean, on the web, on the phone and in the terminal.
+- **Fixed:** on the phone, **Your computers** showed the name of a text instead of the text for coding agents, the mouse and the keyboard.
 
 ## 0.21.0 — 2026-12-27
 

@@ -337,5 +337,9 @@
     "see": "Avaa puhelut nähdäksesi miksi.",
     "no_room": "Ei tilaa puhelun sanoille: {title}",
     "no_room_body": "Tiedostosi ovat täynnä. Vapauta tilaa ja säilytä sitten puheluiden sanat."
+  },
+  "files": {
+    "made_folder": "Bragnanin tekemät",
+    "sent_folder": "Keskusteluissa lähetetyt"
   }
 }

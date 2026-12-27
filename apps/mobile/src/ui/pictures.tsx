@@ -20,12 +20,13 @@ import {
   type ViewStyle,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useTranslations } from "use-intl";
+import { useFormatter, useTranslations } from "use-intl";
 import { keepPicture } from "@/native";
 import { useApp } from "@/state";
 import { Act } from "./answer/parts";
 import { FileNumber } from "./FileNumber";
 import { Icon } from "./icons";
+import { Badge } from "./kit";
 import { useTheme } from "./theme";
 import { Text } from "@/ui/Text";
 
@@ -63,6 +64,30 @@ export function useSource(path: string | undefined) {
 const pathsOf = ({ file, path }: Shown, small: boolean) =>
   file ? [...(small ? [`files/${file}/picture`] : []), `files/${file}/content`] : path ? [path] : [];
 
+/** What a conversation keeps of a file that was deleted for good, where it was: its name and the day. */
+function Gone({ file, name, at }: { file: string; name: string; at?: string }) {
+  const t = useTranslations("shared.fileNotes");
+  const format = useFormatter();
+  const theme = useTheme();
+  const { api, instance } = useApp();
+  const { data } = useQuery({
+    queryKey: ["gone-file", instance?.id, file],
+    enabled: !!api && !at,
+    retry: false,
+    staleTime: Infinity,
+    queryFn: () => unwrap(api!.GET("/api/v1/files/{id}/gone", { params: { path: { id: file } } })),
+  });
+  const day = at ?? data?.deleted_at;
+  return (
+    <View style={[styles.gone, { borderColor: theme.line }]}>
+      <Text style={[styles.goneName, { color: theme.muted }]}>{data?.name ?? name}</Text>
+      <Badge icon="trash" tone="danger">
+        {day ? t("deletedOn", { date: format.dateTime(new Date(day), { dateStyle: "medium" }) }) : t("gone")}
+      </Badge>
+    </View>
+  );
+}
+
 /** `filling`: it fills its frame, cut at its edges. `whole`: all of it, as large as its frame. */
 export function Picture({
   picture,
@@ -79,6 +104,7 @@ export function Picture({
   const [ratio, setRatio] = useState(1.5);
   const { source, refused } = useSource(paths[tried]);
   const caption = picture.caption ?? "";
+  if (picture.file && (refused || tried >= paths.length)) return <Gone file={picture.file} name={caption} />;
   if (refused || tried >= paths.length)
     return <Text style={[styles.alt, { color: theme.muted }]}>{caption}</Text>;
   if (!source) return null;
@@ -307,8 +333,8 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
   const { data } = useQuery({
     queryKey: ["sent-files", session?.instance.id, runId],
     enabled: !!api && names?.length !== 0,
-    // They were sent: they do not change.
-    staleTime: Infinity,
+    // They were sent: only one that is deleted changes them.
+    staleTime: 5 * 60_000,
     queryFn: async () => {
       const run = await unwrap(api!.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } }));
       return { files: run.files ?? null, sent: run.attachments ?? [] };
@@ -320,9 +346,10 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
     of > 1 && at >= 0 && <FileNumber n={at + 1} label={t("fileNumber", { n: at + 1 })} style={style} />;
   const sent = data?.sent ?? [];
   const pictures = (files ?? [])
-    .filter((f) => f.mime.startsWith("image/"))
+    .filter((f) => !f.gone && f.mime.startsWith("image/"))
     .map((f): Shown => ({ file: f.id, caption: f.name }));
-  const others = (files ?? []).filter((f) => !f.mime.startsWith("image/"));
+  const others = (files ?? []).filter((f) => !f.gone && !f.mime.startsWith("image/"));
+  const gone = (files ?? []).filter((f) => f.gone);
   const { show, viewer } = useViewer(pictures);
   if (names?.length === 0) return null;
   const name = [styles.sentName, { color: theme.text }];
@@ -378,13 +405,37 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
           ))}
         </View>
       )}
+      {gone.length > 0 && (
+        <View style={styles.sent}>
+          {gone.map((f) => (
+            <View key={f.id} style={styles.sentGone}>
+              <Gone file={f.id} name={f.name} at={f.deleted_at ?? undefined} />
+              {badge(sent.indexOf(f.id), sent.length)}
+            </View>
+          ))}
+        </View>
+      )}
       {viewer}
     </>
   );
 }
 
 const styles = StyleSheet.create({
+  sentGone: { flexDirection: "row", alignItems: "center", gap: 6, maxWidth: "100%" },
   alt: { fontSize: 14, lineHeight: 20, padding: 8 },
+  gone: {
+    // Beside its number, which stays on the screen.
+    flexShrink: 1,
+    alignSelf: "flex-start",
+    gap: 4,
+    maxWidth: "100%",
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderWidth: 1,
+    borderStyle: "dashed",
+    borderRadius: 10,
+  },
+  goneName: { fontSize: 14, lineHeight: 20 },
   picture: { width: "100%", maxHeight: 420, borderRadius: 10 },
   filling: { width: "100%", height: "100%" },
   frame: { overflow: "hidden", borderRadius: 14, justifyContent: "center" },

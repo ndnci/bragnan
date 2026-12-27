@@ -250,7 +250,16 @@ pub struct Texts {
     pub brief: BriefTexts,
     pub task: TaskTexts,
     pub goal: GoalTexts,
+    pub files: FileTexts,
     pub call: CallTexts,
+}
+
+/// The folders where files go when nothing else says where (ADR-0228).
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FileTexts {
+    pub made_folder: &'static str,
+    pub sent_folder: &'static str,
 }
 
 /// What the assistant is asked when it does a task by itself (ADR-0163): the request of the person, in their

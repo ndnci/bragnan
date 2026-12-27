@@ -2231,7 +2231,6 @@
     },
     "created": {
       "title": "Was erstellt wurde",
-      "gone": "Diese Datei ist nicht mehr in Dateien.",
       "video": "Video"
     },
     "live": {
@@ -5059,6 +5058,32 @@
     },
     "modifiedOn": "Geändert am {date}",
     "deletedOn": "Gelöscht am {date}",
+    "gone": "Gelöscht",
+    "goneInfo": "Diese Datei wurde endgültig gelöscht. Nur ihr Name und dieser Tag werden hier aufbewahrt.",
+    "uses": {
+      "in": "Verwendet in: {places}.",
+      "conversations": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}}",
+      "rows": "{count, plural, one {# Tabellenzeile} other {# Tabellenzeilen}}",
+      "robots": "{count, plural, one {# Roboter} other {# Roboter}}",
+      "left": "In Unterhaltungen bleiben nur der Name und das Datum.",
+      "show": "Zeigen, wo",
+      "hide": "Liste ausblenden",
+      "list": "Wo es verwendet wird",
+      "more": "{count, plural, one {und # weiteres} other {und # weitere}}",
+      "conversation": "Unterhaltung",
+      "row": "Tabellenzeile",
+      "robot": "Roboter"
+    },
+    "tidy": {
+      "title": "Dateien automatisch einsortieren",
+      "about": "Was Bragnan erstellt, kommt in einen Ordner, und was du ihm in Unterhaltungen sendest, in einen anderen, statt sich ganz oben in Dateien zu stapeln.",
+      "label": "Neue Dateien einsortieren",
+      "help": "Deine Sortierregeln haben Vorrang, ebenso die Ordner, die du gewöhnlich wählst. Du kannst beide Ordner umbenennen.",
+      "now": "{count, plural, one {# frühere Datei einsortieren} other {# frühere Dateien einsortieren}}",
+      "confirm": "{count, plural, one {# früher erstellte oder gesendete Datei liegt in keinem Ordner. In diese beiden Ordner einsortieren?} other {# früher erstellte oder gesendete Dateien liegen in keinem Ordner. In diese beiden Ordner einsortieren?}}",
+      "move": "Einsortieren",
+      "moved": "{count, plural, one {# Datei einsortiert} other {# Dateien einsortiert}}"
+    },
     "versionsCount": "{count, plural, one {# Version} other {# Versionen}}",
     "restore": "Wiederherstellen",
     "restoreNamed": "{name} wiederherstellen",
@@ -5157,7 +5182,7 @@
       "intro": "Optional. Regeln sortieren neue Dateien, die außerhalb eines Ordners ankommen: deine Uploads und Dateien von Bragnan, Automatisierungen und Konnektoren. Es gilt die erste passende Regel.",
       "newRule": "Neue Regel",
       "editRule": "Regel bearbeiten",
-      "empty": "Noch keine Regeln. Dateien bleiben, wo sie ankommen.",
+      "empty": "Noch keine Regeln.",
       "needFolder": "Lege zuerst einen Ordner an: Regeln sortieren Dateien in Ordner.",
       "enabled": "Regel „{name}“ aktiv",
       "run": "Vorhandene Dateien sortieren",

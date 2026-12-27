@@ -3,6 +3,7 @@
 // A message asked again in other words, and the versions of the conversation that come of it (ADR-0199).
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { stillThere } from "@bragnan/client/draft";
 import { optionsOf } from "@bragnan/client/requestLimits";
 import { unwrap } from "@bragnan/sdk";
 import { useNotify } from "@/components/panels/ui";
@@ -35,7 +36,7 @@ export function useEditMessage(runId: string) {
       useUi.getState().setEditing({
         id: runId,
         text: run.question ?? "",
-        files: run.files ?? [],
+        files: stillThere(run.files),
         options: optionsOf(run),
       }),
     onError: notify.error,

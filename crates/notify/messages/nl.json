@@ -337,5 +337,9 @@
     "see": "Open de gesprekken om te zien waarom.",
     "no_room": "Geen ruimte voor de woorden van het gesprek: {title}",
     "no_room_body": "Je bestanden zijn vol. Maak wat ruimte vrij en bewaar dan de woorden van de gesprekken."
+  },
+  "files": {
+    "made_folder": "Gemaakt door Bragnan",
+    "sent_folder": "Verzonden in gesprekken"
   }
 }

@@ -132,6 +132,9 @@ export const useLearnsFrom = (kind: CorrectionKind) => usePreference(`correction
 export const GO_ON_TIMES = [0, 1, 2, 3, 5, 10] as const;
 export const useGoOnAlone = () => usePreference("go_on_alone", 0);
 
+/** Whether what Bragnan makes and what is sent to it have a folder each (ADR-0228). */
+export const usePutAway = () => usePreference("sort_files", true);
+
 /** What Bragnan does when it looks over the memory (ADR-0191). */
 export const MEMORY_TIDY = ["propose", "apply", "off"] as const;
 export const useMemoryTidy = () => usePreference("memory_tidy", "propose");

@@ -337,5 +337,9 @@
     "see": "Öffne die Anrufe, um zu sehen, warum.",
     "no_room": "Kein Platz für die Worte des Anrufs: {title}",
     "no_room_body": "Deine Dateien sind voll. Schaff etwas Platz, dann bewahre die Worte aus den Anrufen auf."
+  },
+  "files": {
+    "made_folder": "Von Bragnan erstellt",
+    "sent_folder": "In Unterhaltungen gesendet"
   }
 }

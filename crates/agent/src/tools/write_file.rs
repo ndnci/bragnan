@@ -203,7 +203,7 @@ impl Tool for WriteFile {
             let stored =
                 files::store_upload(&ctx.db, &self.stores, ctx.scope, &up, &staged, self.limits).await;
             staged.discard().await;
-            let f = stored.map_err(explain)?;
+            let mut f = stored.map_err(explain)?;
             let (content, summary) = if replace.is_some() {
                 (
                     format!(
@@ -215,14 +215,14 @@ impl Tool for WriteFile {
                     format!("Changed “{}” in Files.", f.name),
                 )
             } else {
-                let folder = crate::habits::file_made(&ctx.db, ctx.scope, &f).await;
+                let folder = crate::habits::file_made(&ctx.db, ctx.scope, &mut f).await;
                 (
                     format!(
                         "Saved “{}” in Files ({}), file id {}.{}",
                         f.name,
                         size_text(f.size),
                         f.id,
-                        crate::habits::filed(folder.as_deref())
+                        crate::habits::filed(folder.as_ref())
                     ),
                     format!("Wrote “{}” in Files.", f.name),
                 )

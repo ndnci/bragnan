@@ -2231,7 +2231,6 @@
     },
     "created": {
       "title": "What was created",
-      "gone": "This file is no longer in Files.",
       "video": "Video"
     },
     "live": {
@@ -5059,6 +5058,32 @@
     },
     "modifiedOn": "Modified {date}",
     "deletedOn": "Deleted {date}",
+    "gone": "Deleted",
+    "goneInfo": "This file was deleted for good. Only its name and this day are kept here.",
+    "uses": {
+      "in": "Used in: {places}.",
+      "conversations": "{count, plural, one {# conversation} other {# conversations}}",
+      "rows": "{count, plural, one {# table row} other {# table rows}}",
+      "robots": "{count, plural, one {# robot} other {# robots}}",
+      "left": "In conversations, only the name and the date will be left.",
+      "show": "See where",
+      "hide": "Hide the list",
+      "list": "Where it is used",
+      "more": "{count, plural, one {and # other} other {and # others}}",
+      "conversation": "Conversation",
+      "row": "Table row",
+      "robot": "Robot"
+    },
+    "tidy": {
+      "title": "Files put away by themselves",
+      "about": "What Bragnan makes goes to a folder, and what you send it in conversations to another, instead of piling up at the top of Files.",
+      "label": "Put new files away",
+      "help": "Your sorting rules come first, and so do the folders you usually choose. You can rename both folders.",
+      "now": "{count, plural, one {Put away # earlier file} other {Put away # earlier files}}",
+      "confirm": "{count, plural, one {# file made or sent earlier is in no folder. Put it away in these two folders?} other {# files made or sent earlier are in no folder. Put them away in these two folders?}}",
+      "move": "Put away",
+      "moved": "{count, plural, one {# file put away} other {# files put away}}"
+    },
     "versionsCount": "{count, plural, one {# version} other {# versions}}",
     "restore": "Restore",
     "restoreNamed": "Restore {name}",
@@ -5157,7 +5182,7 @@
       "intro": "Optional. Rules sort new files that arrive outside any folder: uploads, and files from Bragnan, automations and connectors. The first matching rule applies.",
       "newRule": "New rule",
       "editRule": "Edit rule",
-      "empty": "No rules yet. Files stay where they arrive.",
+      "empty": "No rules yet.",
       "needFolder": "Create a folder first: rules sort files into folders.",
       "enabled": "Rule “{name}” on",
       "run": "Sort existing files",

@@ -337,5 +337,9 @@
     "see": "Åbn opkaldene for at se hvorfor.",
     "no_room": "Ingen plads til ordene fra opkaldet: {title}",
     "no_room_body": "Dine filer er fulde. Gør lidt plads, og behold så ordene fra opkaldene."
+  },
+  "files": {
+    "made_folder": "Lavet af Bragnan",
+    "sent_folder": "Sendt i samtaler"
   }
 }

@@ -46,7 +46,7 @@ export default function Files() {
     mutationFn: async () => {
       const files = session ? await pickFiles() : [];
       try {
-        for (const file of files) await uploadFile(session!, file, here);
+        for (const file of files) await uploadFile(session!, file, { folder: here });
       } finally {
         forget(files);
       }

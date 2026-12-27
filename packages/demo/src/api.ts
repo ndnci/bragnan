@@ -18,6 +18,8 @@ import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 const JSON_TYPE = "application/json";
 const RUNS = "/api/v1/runs";
 const ACTIVITY = "/api/v1/activity/runs";
+/** Where files are used: nothing of the demo names one of its files. */
+const FILE_USES = /^\/api\/v1\/files\/[^/]+\/uses$/;
 const HELPERS = /^\/api\/v1\/runs\/([^/]+)\/helpers$/;
 const BOARD = `${RUNS}/board`;
 const FILES = "/api/v1/files";
@@ -295,6 +297,7 @@ export class DemoApi {
     const path = url.pathname;
     if (!this.signedIn && path === "/api/v1/me") return problem(401, "Signed out.", "unauthenticated");
     if (path === BOARD) return json(200, this.cards());
+    if (FILE_USES.test(path)) return json(200, { conversations: 0, rows: 0, robots: 0, places: [] });
     const shown = this.options.shown ?? ((text: string) => text);
     if (path === TOPICS) {
       const used = (run: string) => {

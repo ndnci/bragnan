@@ -7,7 +7,7 @@ mod common;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use bragnan_agent::habits::{self, CompareDraft, Draft, DraftJob, ProposalKind};
+use bragnan_agent::habits::{self, CompareDraft, Draft, DraftJob, Filed, ProposalKind};
 use bragnan_agent::tools::{Registry, ToolCtx, mail};
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
@@ -89,41 +89,56 @@ async fn files_go_where_the_person_puts_those_like_them() {
         tx.commit().await.unwrap();
     };
 
-    let first = made("invoice-2026-10.txt").await;
+    let filed = |folder: &str, learnt| {
+        Some(Filed {
+            folder: folder.into(),
+            learnt,
+        })
+    };
+    // The folder of what it makes, while nothing says better.
+    let with_others = filed("Made by Bragnan", false);
+
+    let mut first = made("invoice-2026-10.txt").await;
     assert_eq!(
-        habits::file_made(&db, me, &first).await,
-        None,
+        habits::file_made(&db, me, &mut first).await,
+        with_others,
         "nothing was learned yet"
     );
+    let theirs = first.folder_id;
+    assert!(theirs.is_some(), "the file says where it went");
     moved(first.id, Some(folder)).await;
-    let second = made("invoice-2026-11.txt").await;
-    assert_eq!(habits::file_made(&db, me, &second).await, None, "one says little");
+    let mut second = made("invoice-2026-11.txt").await;
+    assert_eq!(
+        habits::file_made(&db, me, &mut second).await,
+        with_others,
+        "one says little"
+    );
     moved(second.id, Some(folder)).await;
     assert_eq!(learned(&db, me).await.len(), 2);
     assert!(learned(&db, other).await.is_empty(), "nobody else sees them");
 
-    let third = made("invoice-2026-12.txt").await;
+    let mut third = made("invoice-2026-12.txt").await;
     assert_eq!(
-        habits::file_made(&db, me, &third).await.as_deref(),
-        Some("Invoices")
+        habits::file_made(&db, me, &mut third).await,
+        filed("Invoices", true)
     );
-    let holidays = made("holiday-plan.txt").await;
+    let mut holidays = made("holiday-plan.txt").await;
     assert_eq!(
-        habits::file_made(&db, me, &holidays).await,
-        None,
+        habits::file_made(&db, me, &mut holidays).await,
+        with_others,
         "it is about something else"
     );
 
     // Back where it was: there was nothing to learn from it after all.
-    moved(second.id, None).await;
+    moved(second.id, theirs).await;
     assert_eq!(learned(&db, me).await.len(), 1);
     moved(second.id, Some(folder)).await;
 
     // Either switch is enough, and a private request neither teaches nor uses anything.
     for off in ["corrections", "corrections_files"] {
         turn(&db, me, off, false).await;
-        let one = made(&format!("invoice-{off}.txt")).await;
-        assert_eq!(habits::file_made(&db, me, &one).await, None, "{off}");
+        let mut one = made(&format!("invoice-{off}.txt")).await;
+        assert_eq!(habits::file_made(&db, me, &mut one).await, with_others, "{off}");
         moved(one.id, Some(folder)).await;
         assert_eq!(learned(&db, me).await.len(), 2, "{off}");
         turn(&db, me, off, true).await;
@@ -132,8 +147,8 @@ async fn files_go_where_the_person_puts_those_like_them() {
         .execute(db.system())
         .await
         .unwrap();
-    let private = made("invoice-private.txt").await;
-    assert_eq!(habits::file_made(&db, me, &private).await, None);
+    let mut private = made("invoice-private.txt").await;
+    assert_eq!(habits::file_made(&db, me, &mut private).await, with_others);
     moved(private.id, Some(folder)).await;
     assert_eq!(learned(&db, me).await.len(), 2);
 

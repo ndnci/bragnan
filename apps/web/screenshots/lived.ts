@@ -93,6 +93,8 @@ export function withFiles(account: DemoAccount, recordedAt: string): DemoAccount
   list("", { folders });
   list("favorites=true&", { files: all.filter((f) => f.favorite) });
   responses[`${V1}/folders?workspace_id=${workspace_id}`] = json(folders);
+  const places: Schemas["FilePlaces"] = { made: null, sent: null, loose: 0 };
+  responses[`${V1}/files/places`] = json(places);
   const usage = said<Schemas["StorageUsage"]>(account, "/files/usage");
   responses[`${V1}/files/usage`] = json({ ...usage, used: all.reduce((sum, f) => sum + f.size, 0) });
   return { responses: { ...account.responses, ...responses } };

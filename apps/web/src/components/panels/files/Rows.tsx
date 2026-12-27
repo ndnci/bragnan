@@ -39,6 +39,7 @@ import {
 import { InfoBadge, WordBadge } from "../../Explain";
 import { useNotify } from "../ui";
 import { formatBytes, officeKind } from "./format";
+import { useBeforeDeleting } from "./FileUses";
 
 export function FileIcon({ mime, size = 18 }: { mime: string; size?: number }) {
   const props = { size, stroke: 1.6, "aria-hidden": true } as const;
@@ -89,6 +90,7 @@ export function FileRow({ file: f, trash, onOpen }: { file: FileEntry; trash: bo
   const toTrash = useTrashFile();
   const restore = useRestoreFile();
   const forever = useDeleteFileForever();
+  const before = useBeforeDeleting();
   const when = new Date(trash && f.deleted_at ? f.deleted_at : f.updated_at);
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
@@ -140,7 +142,7 @@ export function FileRow({ file: f, trash, onOpen }: { file: FileEntry; trash: bo
                   loading={forever.isPending}
                   onClick={async () => {
                     const asked = {
-                      message: t("deleteForeverConfirm", { name: f.name }),
+                      message: await before(t("deleteForeverConfirm", { name: f.name }), { file: f.id }),
                       confirmLabel: t("deleteForever"),
                     };
                     if (await confirmAction(asked)) {

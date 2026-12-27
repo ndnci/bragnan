@@ -92,8 +92,8 @@ MinIO…), without new infrastructure for small installs.
   workspace and follow its roles (viewers read them). A rule matches on a name fragment,
   extensions, a detected-type prefix and the provenance source; every given condition must hold
   and at least one is required. It names a target folder of the same workspace and tags to add.
-- Rules only look at files at the **top level** of the workspace: a file someone put in a folder
-  stays there. They run in the transaction that records a new file (the first enabled matching
+- Rules only look at files at the **top level** of the workspace, and at those in the two folders of
+  [ADR-0228](0228-files-kept-tidy.md): a file someone put in a folder stays there. They run in the transaction that records a new file (the first enabled matching
   rule wins), or on demand over the files already at the top level. A preview shows what a rule,
   saved or not, would match now.
 - Mode `suggest` records a suggestion; mode `move` moves at once. Each one is a row of
