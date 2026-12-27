@@ -229,7 +229,7 @@ export default function Chat() {
   const [secret, setSecret] = useState<Private | null>(null);
   const qc = useQueryClient();
   const inFront = useInFront();
-  const cards = useCards(inFront);
+  const cards = useCards();
   /** Answers already said to be read. */
   const seen = useRef(new Set<string>());
   /** Counts what was opened: a card that answers late does not replace the one opened after it. */

@@ -25118,11 +25118,11 @@
         "tags": [
           "runs"
         ],
-        "summary": "Server-Sent Events: a `board` event with every card, at first and each time one changes. The\nstream ends after ten minutes: connect again to go on.",
+        "summary": "Server-Sent Events: a `board` event with every card, at first and each time one changes, and a\n`changed` event that names what else changed for the person, without its content: `inbox`, `automations`,\n`computers`, `people`, `tables` with the ids of the tables, or `all` when some may have been missed.\nThe stream ends after ten minutes: connect again to go on, and read again what is on screen.",
         "operationId": "streamRequestCards",
         "responses": {
           "200": {
-            "description": "text/event-stream of the cards",
+            "description": "text/event-stream of the cards and of what changed",
             "content": {
               "text/event-stream": {}
             }

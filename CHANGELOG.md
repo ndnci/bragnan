@@ -17,6 +17,11 @@ Nothing yet.
 - **The sphere catches your eye when something waits for you**: its colour and the light around it beat, for an approval as for a limit. It
   stays still if your device asks for less movement.
 
+### Live
+- **Your inbox, your tables, your automations, your computers and the members of a space follow what changes at once**, on the web and on the
+  phone. They were read again every 5 to 30 seconds before, and the count of the inbox on the phone only when you came back to it. An open
+  page asks the server for much less while nothing changes, and no connection is added.
+
 ### Change a message
 - **Edit a message you sent**, from the menu beside it. It goes back where you write, with its files and what you had asked for: change the
   words, add or remove a file, turn deep research on, pick another model. Bragnan answers from there; the first version stays, and arrows

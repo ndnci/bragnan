@@ -81,7 +81,9 @@ and `/steer` control it while it runs.
 
 `GET /api/v1/runs/board` gives the cards shown beside the sphere: one per topic, with the state of its
 request, its steps and its title. `/runs/board/stream` sends the whole list again, as a `board`
-event, each time it changes; it ends after ten minutes, so connect again to go on.
+event, each time it changes; it ends after ten minutes, so connect again to go on. Its `changed` events name what
+else changed for you, without its content: `{"inbox": [], "tables": ["<id>"]}`. The names are `inbox`, `automations`,
+`computers`, `people`, `tables`, and `all` when some may have been missed: read again what you show, instead of asking at intervals.
 
 ## The TypeScript SDK
 

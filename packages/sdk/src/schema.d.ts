@@ -7771,8 +7771,10 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Server-Sent Events: a `board` event with every card, at first and each time one changes. The
-         *     stream ends after ten minutes: connect again to go on.
+         * Server-Sent Events: a `board` event with every card, at first and each time one changes, and a
+         *     `changed` event that names what else changed for the person, without its content: `inbox`, `automations`,
+         *     `computers`, `people`, `tables` with the ids of the tables, or `all` when some may have been missed.
+         *     The stream ends after ten minutes: connect again to go on, and read again what is on screen.
          */
         get: operations["streamRequestCards"];
         put?: never;
@@ -41813,7 +41815,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description text/event-stream of the cards */
+            /** @description text/event-stream of the cards and of what changed */
             200: {
                 headers: {
                     [name: string]: unknown;
