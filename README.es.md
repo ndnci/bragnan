@@ -134,7 +134,7 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Lo que tienes se respalda justo antes, una importación se puede deshacer y las automatizaciones llegan pausadas. El archivo original se conserva cifrado hasta que lo elimines. La [guía](docs/guide/import-from-another-assistant.md) explica cómo obtener el archivo
 de cada uno y qué omiten algunos de ellos.
 
-<!-- from 13216164cee4 -->
+<!-- from b77982f04e25 -->
 ## Lo que hace
 
 - **Recuerdos que puedes ver.** Lo que aprende se archiva bajo temas y proyectos, con su origen.
@@ -151,6 +151,7 @@ de cada uno y qué omiten algunos de ellos.
   resume, con lo decidido y las tareas por hacer.
 - **Pregunta de nuevo y compara.** Cambia un mensaje que enviaste y Bragnan responde desde ahí, la primera versión guardada al lado. Dale la misma pregunta a varios modelos y lee sus respuestas lado a lado, con lo que costó cada una.
 - **Un intérprete.** Dos personas que no comparten un idioma hablan cada una el suyo: Bragnan lo escribe y lo dice en el otro, y no recuerda nada de ello.
+- **Habla como por teléfono.** Con un modelo en tiempo real propio, responde al instante y se detiene cuando hablas, y puedes mostrarle tu cámara o tu pantalla. También puede llamar a un número por ti, una vez que hayas aprobado la llamada. Ambas son experimentales y están desactivadas al principio.
 - **Cualquier modelo, presupuestos reales.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, pasarelas como
   OpenRouter y Vercel AI Gateway, una docena de servidores de modelos abiertos, cualquier servidor compatible con OpenAI, u
   Ollama. Fallbacks entre modelos, precios que tú fijas, y límites de gasto
@@ -185,11 +186,7 @@ de cada uno y qué omiten algunos de ellos.
 - **Roles y autonomía.** Los roles dicen qué puede hacer y gastar cada persona; tres modos, de cuidadoso
   a libre, establecen cuánto puede hacer el asistente sin preguntar, y todo sigue siendo ajustable.
 - **Vigilado por una segunda mirada.** Donde actúa sin preguntar, cada acción importante se compara antes con tu solicitud. Las órdenes ocultas en páginas y correos se eliminan, las claves y números de tarjeta nunca salen sin ti, y tus datos personales pueden ocultarse al servicio de tu modelo.
-- **En todas partes donde estés.** La app web, una app para el teléfono, una extensión de navegador y un comando para tu
-  terminal, emparejados directamente con tu instancia; lo que compartes con ella desde cualquier app de tu teléfono; 22 apps de chat, desde Telegram, WhatsApp, Signal, Slack, Teams y Matrix hasta IRC,
-  XMPP, LINE, Zalo, Feishu y DingTalk; notificaciones en ntfy, Gotify, Pushover o un webhook firmado
-  tuyo; voz en el navegador o en el servidor. En 22 idiomas, desde inglés hasta árabe,
-  chino y ucraniano.
+- **En todas partes donde estés.** La app web, una app para el teléfono, una extensión del navegador y un comando para tu terminal, emparejados directamente con tu instancia; lo que compartes con ella desde cualquier app de tu teléfono; 22 apps de chat, desde Telegram, WhatsApp, Signal, Slack, Teams y Matrix hasta IRC, XMPP, LINE, Zalo, Feishu y DingTalk; notificaciones en ntfy, Gotify, Pushover o un webhook firmado tuyo; voz en el navegador o en el servidor, y dictado en cualquier programa de tu ordenador. En 22 idiomas, desde inglés hasta árabe, chino y ucraniano.
 - **Construido para ejecutarse.** Un centro de salud, estadísticas, métricas de Prometheus, avisos de actualización firmados,
   copias de seguridad cifradas y restauraciones seguras.
 

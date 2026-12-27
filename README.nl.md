@@ -122,7 +122,7 @@ Het leest er 24: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini*
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan en
 Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worden gemaakt en automatiseringen komen gepauzeerd binnen. Het originele archief blijft versleuteld bewaard tot je het verwijdert. De [handleiding](docs/guide/import-from-another-assistant.md) legt uit hoe je het bestand uit elke assistent haalt en wat sommige ervan niet meenemen.
 
-<!-- from 13216164cee4 -->
+<!-- from b77982f04e25 -->
 ## Wat het doet
 
 - **Een herinnering die je kunt zien.** Wat het leert, wordt opgeslagen onder onderwerpen en projecten, met waar het vandaan komt. Je kunt het aanpassen, exporteren of laten vergeten; de privémodus stopt het leren.
@@ -133,6 +133,7 @@ Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worde
 - **Van een opname naar notities.** Voeg een vergadering of een spraakmemo toe: wat er wordt gezegd, wordt uitgeschreven met tijdsaanduidingen, vervolgens samengevat, met wat er is besloten en de taken die moeten worden gedaan.
 - **Opnieuw vragen en vergelijken.** Wijzig een bericht dat je hebt verzonden en Bragnan antwoordt vanaf dat punt, de eerste versie blijft ernaast bewaard. Stel dezelfde vraag aan meerdere modellen en lees hun antwoorden naast elkaar, met wat elk heeft gekost.
 - **Een tolk.** Twee mensen die geen gemeenschappelijke taal delen, spreken elk hun eigen taal: Bragnan schrijft en zegt het in de andere, en onthoudt er niets van.
+- **Praten als aan de telefoon.** Met een realtime model van jezelf antwoordt het meteen en stopt het wanneer jij spreekt, en je kunt het je camera of je scherm laten zien. Het kan ook een nummer voor je bellen, zodra je het gesprek hebt goedgekeurd. Beide zijn experimenteel en staan standaard uit.
 - **Elk model, echte budgetten.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways zoals OpenRouter en Vercel AI Gateway, een dozijn hosts van open modellen, elke OpenAI-compatibele server, of Ollama. Terugval tussen modellen, prijzen die je instelt, en uitgavenlimieten die in de database worden gecontroleerd voor elke aanroep.
 - **Modellen die je zelf traint.** Een klein model op een van jouw tabellen, dat eerst zegt of het beter presteert dan een gok; een taalmodel dat één taak leert uit voorbeelden die jij hebt gecorrigeerd; een robot die leert lopen in een simulatie. Alle drie via een scherm, of door te vragen.
 - **Of modellen op jouw eigen hardware.** Met een knop downloadt een beheerder modellen die op de server draaien: tekst, afbeeldingen, video, muziek, spraak. Elk zegt of jouw machine het kan draaien. Optioneel, en afwezig totdat je het vraagt.
@@ -146,7 +147,7 @@ Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worde
 - **Diepgaand onderzoek, binnen een budget.** Het doorzoekt het web en wetenschappelijke artikelen, leest PDF- en kantoorbestanden, stuurt helpers naast elkaar en rapporteert onderweg; elk verzoek kan zijn eigen budget en tijd hebben, die tijdens het draaien kunnen worden gewijzigd. Science kits (data, R, CAD, chemie, biologie…) geven de werkplaats de tools van een vakgebied.
 - **Rollen en autonomie.** Rollen bepalen wat elke persoon mag doen en uitgeven; drie modi, van voorzichtig tot vrij, bepalen hoeveel de assistent mag doen zonder te vragen, en alles blijft aanpasbaar.
 - **Bewaakt door een tweede blik.** Waar het handelt zonder te vragen, wordt elke zware actie vooraf met jouw verzoek vergeleken. Verborgen opdrachten in pagina's en e-mails worden eruit gehaald, sleutels en kaartnummers gaan nooit weg zonder jou, en jouw persoonlijke gegevens kunnen worden verborgen voor de dienst van jouw model.
-- **Overal waar je bent.** De webapp, een telefoonapp, een browserextensie en een opdracht voor je terminal, rechtstreeks gekoppeld aan jouw instantie; wat je deelt vanuit elke app op je telefoon; 22 chat-apps, van Telegram, WhatsApp, Signal, Slack, Teams en Matrix tot IRC, XMPP, LINE, Zalo, Feishu en DingTalk; meldingen in ntfy, Gotify, Pushover of een door jou ondertekende webhook; spraak in de browser of op de server. In 22 talen, van Engels tot Arabisch, Chinees en Oekraïens.
+- **Overal waar je bent.** De webapp, een telefoonapp, een browserextensie en een commando voor je terminal, rechtstreeks gekoppeld aan je instantie; wat je ermee deelt vanuit elke app van je telefoon; 22 chat-apps, van Telegram, WhatsApp, Signal, Slack, Teams en Matrix tot IRC, XMPP, LINE, Zalo, Feishu en DingTalk; meldingen in ntfy, Gotify, Pushover of een ondertekende webhook van jou; spraak in de browser of op de server, en dicteren in elk programma van je computer. In 22 talen, van Engels tot Arabisch, Chinees en Oekraïens.
 - **Gebouwd om te draaien.** Een gezondheidscentrum, statistieken, Prometheus-metrieken, ondertekende updatemeldingen, versleutelde back-ups en veilige herstelbewerkingen.
 
 <!-- from c2e7f31b28db -->

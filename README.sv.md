@@ -122,7 +122,7 @@ Den läser 24 av dem: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Ge
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan och
 Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och automatiseringar anländer pausade. Det ursprungliga arkivet behålls, krypterat, tills du tar bort det. [Guide](docs/guide/import-from-another-assistant.md) berättar hur du får filen från var och en, och vad några av dem utelämnar.
 
-<!-- from 13216164cee4 -->
+<!-- from b77982f04e25 -->
 ## Vad den gör
 
 - **Ett minne du kan se.** Det den lär sig arkiveras under ämnen och projekt, med källan angiven. Du rättar det, exporterar det eller får det att glömma; privatläge hindrar den från att lära sig.
@@ -133,6 +133,7 @@ Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och a
 - **Från en inspelning till anteckningar.** Bifoga ett möte eller ett röstmeddelande: det som sägs skrivs ner med tidsangivelser, sammanfattas sedan, med vad som beslutades och vilka uppgifter som ska göras.
 - **Fråga igen, och jämför.** Ändra ett meddelande du skickat och Bragnan svarar utifrån det, med den första versionen kvar bredvid. Ställ samma fråga till flera modeller och läs deras svar sida vid sida, med vad var och en kostade.
 - **En tolk.** Två personer som inte delar ett språk talar var sitt: Bragnan skriver och säger det på det andra, och kommer inte ihåg något av det.
+- **Tala som i telefon.** Med en egen realtidsmodell svarar den genast och stannar när du talar, och du kan visa den din kamera eller skärm. Den kan också ringa ett nummer för dig, när du har godkänt samtalet. Båda är experimentella, och avstängda från början.
 - **Valfri modell, riktiga budgetar.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways som OpenRouter och Vercel AI Gateway, ett dussin värdar för öppna modeller, vilken OpenAI-kompatibel server som helst, eller Ollama. Reservmodeller, priser du anger och utgiftsgränser som kontrolleras i databasen före varje anrop.
 - **Modeller du tränar själv.** En liten modell på en av dina tabeller, som först säger om den gör bättre ifrån sig än en gissning; en språkmodell som lär sig en uppgift från exempel du rättat; en robot som lär sig gå i en simulering. Alla tre från en skärm, eller genom att fråga.
 - **Eller modeller på din egen hårdvara.** Med en knapp laddar en administratör ner modeller som körs på servern: text, bilder, video, musik, tal. Varje modell anger om din maskin kan köra den. Valfritt, och frånvarande tills du ber om det.
@@ -146,7 +147,7 @@ Chatbox. Det du har säkerhetskopieras precis innan, en import kan ångras och a
 - **Djup research, inom en budget.** Den söker på webben och i vetenskapliga artiklar, läser PDF- och kontorsdokument, skickar hjälpare sida vid sida och rapporterar under vägen; varje förfrågan kan ha sin egen budget och tid, som ändras medan den körs. Vetenskapspaket (data, R, CAD, kemi, biologi…) ger dess verkstad en fälts verktyg.
 - **Roller och autonomi.** Roller anger vad varje person får göra och spendera; tre lägen, från försiktig till fri, bestämmer hur mycket assistenten får göra utan att fråga, och allt förblir justerbart.
 - **Övervakad av en andra blick.** Där den agerar utan att fråga, jämförs varje viktig handling först med din förfrågan. Order gömda i sidor och e-post tas bort, nycklar och kortnummer skickas aldrig utan dig, och dina personuppgifter kan döljas för din modells tjänst.
-- **Överallt du är.** Webbappen, en mobilapp, ett webbläsartillägg och ett kommando för din terminal, ihopparade direkt med din instans; vad du delar med den från vilken app som helst på din telefon; 22 chattappar, från Telegram, WhatsApp, Signal, Slack, Teams och Matrix till IRC, XMPP, LINE, Zalo, Feishu och DingTalk; notiser i ntfy, Gotify, Pushover eller en signerad webhook du själv anger; röst i webbläsaren eller på servern. På 22 språk, från engelska till arabiska, kinesiska och ukrainska.
+- **Överallt där du är.** Webbappen, en mobilapp, ett webbläsartillägg och ett kommando för din terminal, kopplat direkt till din instans; vad du delar med den från valfri app på din telefon; 22 chattappar, från Telegram, WhatsApp, Signal, Slack, Teams och Matrix till IRC, XMPP, LINE, Zalo, Feishu och DingTalk; notifikationer i ntfy, Gotify, Pushover eller en signerad webhook du har; röst i webbläsaren eller på servern, och diktering i valfritt program på din dator. På 22 språk, från engelska till arabiska, kinesiska och ukrainska.
 - **Byggd för att köras.** En hälsocentral, statistik, Prometheus-metrik, signerade uppdateringsmeddelanden, krypterade säkerhetskopior och säkra återställningar.
 
 <!-- from c2e7f31b28db -->
