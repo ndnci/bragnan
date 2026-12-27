@@ -3323,6 +3323,7 @@ instance_set_up() { # yes when an account exists
   [ "$(dc exec -T postgres psql -U postgres -d bragnan -Atc 'SELECT EXISTS (SELECT 1 FROM users)' 2>/dev/null | tr -d '[:space:]')" = t ]
 }
 
+# A guess for the first account: the first device that opens the app gives the right one (ADR-0227).
 host_timezone() {
   local tz=""
   have timedatectl && tz="$(timedatectl show -p Timezone --value 2>/dev/null || true)"

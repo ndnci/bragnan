@@ -1045,6 +1045,10 @@ pub fn router(state: AppState) -> Router {
         .route("/automations/preview", post(routes::automations::preview))
         .route("/automations/calendar", get(routes::automations::calendar))
         .route(
+            "/automations/time-zones",
+            get(routes::automations::time_zones).post(routes::automations::follow_time_zone),
+        )
+        .route(
             "/automations/{id}",
             get(routes::automations::get)
                 .put(routes::automations::update)

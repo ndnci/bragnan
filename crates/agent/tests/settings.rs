@@ -127,3 +127,34 @@ async fn settings_are_found_and_changed_from_the_chat_but_never_permissions() {
             .unwrap();
     assert_eq!(halted, None);
 }
+
+#[tokio::test]
+async fn a_new_time_zone_says_what_still_goes_by_the_old_one() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let planned = json!({ "text": "Take the pills", "at": "2099-07-01T08:00:00Z", "repeat": "daily" });
+    let r = run(&db, ada, &format!("[[tool:create_reminder {planned}]]")).await;
+    assert_eq!(
+        steps(&db, r.id).await[0].1,
+        "succeeded",
+        "{}",
+        reply(&db, ada, &r).await
+    );
+
+    let r = change(&db, ada, "timezone", json!("Europe/Paris")).await;
+    let text = reply(&db, ada, &r).await;
+    assert!(text.contains("still go by another zone: 1 by UTC"), "{text}");
+    let args = json!({ "id": "timezone", "value": "Europe/Paris", "move_schedules_from": "UTC" });
+    let r = run(&db, ada, &format!("[[tool:change_setting {args}]]")).await;
+    let text = reply(&db, ada, &r).await;
+    assert!(
+        text.contains("1 automations and reminders") && !text.contains("still go by"),
+        "{text}"
+    );
+    let zone: String = sqlx::query_scalar("SELECT timezone FROM automations WHERE user_id = $1")
+        .bind(ada.user_id)
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(zone, "Europe/Paris");
+}

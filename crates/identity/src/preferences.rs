@@ -5,6 +5,8 @@
 use bragnan_core::{error::Error, layouts, personal, redact};
 use serde::{Deserialize, Serialize};
 
+use crate::validate;
+
 /// What was chosen; a choice never made has its default, one from a later version is ignored.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -72,6 +74,11 @@ pub struct Preferences {
     pub hidden_words: Vec<String>,
     /// Online models may read what their phone says of their health (ADR-0217).
     pub health_online: bool,
+    /// Their time zone was guessed when the account was made, from the server or from nothing: the first device they
+    /// open the app on says the right one (ADR-0227). Written by the server alone.
+    pub timezone_guessed: bool,
+    /// The time zone of a device they prefer not to follow: they are not asked about it again.
+    pub timezone_kept: String,
     /// The rows of the avatar's menu that also have a button in the bar at the top, between the search
     /// and the notifications: what [`header_item`] knows. The app shows them in the menu's order.
     pub header: Vec<String>,
@@ -167,6 +174,8 @@ impl Default for Preferences {
             hide_personal: false,
             hidden_words: Vec::new(),
             health_online: false,
+            timezone_guessed: false,
+            timezone_kept: String::new(),
             header: Vec::new(),
         }
     }
@@ -254,6 +263,9 @@ pub struct PreferencesUpdate {
     pub hidden_words: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub health_online: Option<bool>,
+    /// Empty for none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timezone_kept: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub header: Option<Vec<String>>,
 }
@@ -310,6 +322,13 @@ impl PreferencesUpdate {
         }
         if let Some(words) = &self.hidden_words {
             check_words(words).map_err(|code| Error::field("hidden_words", code))?;
+        }
+        if self
+            .timezone_kept
+            .as_deref()
+            .is_some_and(|tz| !tz.is_empty() && validate::timezone(tz).is_err())
+        {
+            return Err(Error::field("timezone_kept", "invalid"));
         }
         if self.topics.as_deref().is_some_and(|how| !TOPICS.contains(&how)) {
             return Err(Error::field("topics", "invalid"));

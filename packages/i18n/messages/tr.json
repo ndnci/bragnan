@@ -371,6 +371,15 @@
     },
     "language": "Dil",
     "timezone": "Saat dilimi",
+    "deviceZone": {
+      "ask": "Bu cihaz “{device}” saatini, hesabınız ise “{account}” saatini izliyor. Bragnan hangisini izlesin?",
+      "use": "“{place}” kullan",
+      "keep": "“{place}” kalsın",
+      "here": "Bu cihaz “{place}” saatini izliyor.",
+      "same": "Bu cihazla aynı saat.",
+      "take": "Bu cihazın saat dilimini kullan",
+      "set": "Saat dilimi: {place}"
+    },
     "firstName": "Ad",
     "lastName": "Soyadı",
     "lastNameOptional": "İsteğe bağlı",
@@ -15615,6 +15624,11 @@
       "title": "Bu yorum silinsin mi?",
       "what": "Altındaki yanıtlar da onunla birlikte gider. Kimse onları geri getiremez.",
       "do": "Sil"
+    },
+    "schedules": {
+      "title": "Planlananlar yeni saat dilimine taşınsın mı?",
+      "what": "Hâlâ “{from}” saatini izleyen otomasyonlar ve hatırlatıcılar: {count}. Taşırsanız her biri saatini korur, artık “{to}” saatine göre: 08:00 yine 08:00 olur.",
+      "do": "Taşı"
     }
   },
   "brief": {

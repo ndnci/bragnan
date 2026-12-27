@@ -371,6 +371,15 @@
     },
     "language": "Kieli",
     "timezone": "Aikavyöhyke",
+    "deviceZone": {
+      "ask": "Tämän laitteen aikavyöhyke on ”{device}”, tilisi aikavyöhyke ”{account}”. Kumpaa Bragnanin tulee noudattaa?",
+      "use": "Käytä: ”{place}”",
+      "keep": "Säilytä: ”{place}”",
+      "here": "Tämän laitteen aikavyöhyke on ”{place}”.",
+      "same": "Sama aika kuin tällä laitteella.",
+      "take": "Käytä tämän laitteen aikavyöhykettä",
+      "set": "Aikavyöhyke: {place}"
+    },
     "firstName": "Etunimi",
     "lastName": "Sukunimi",
     "lastNameOptional": "Valinnainen",
@@ -15615,6 +15624,11 @@
       "title": "Poistatko tämän kommentin?",
       "what": "Sen alla olevat vastaukset menevät sen mukana. Kukaan ei voi tuoda niitä takaisin.",
       "do": "Poista"
+    },
+    "schedules": {
+      "title": "Siirretäänkö suunnitellut uudelle aikavyöhykkeelle?",
+      "what": "Automaatiot ja muistutukset, jotka noudattavat yhä aikavyöhykettä ”{from}”: {count}. Jos siirrät ne, jokainen säilyttää kellonaikansa, nyt aikavyöhykkeellä ”{to}”: 08:00 pysyy 08:00:na.",
+      "do": "Siirrä ne"
     }
   },
   "brief": {

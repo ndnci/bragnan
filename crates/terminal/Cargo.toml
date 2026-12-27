@@ -23,6 +23,7 @@ bragnan-views.workspace = true
 anyhow.workspace = true
 clap.workspace = true
 futures-util.workspace = true
+jiff.workspace = true
 pulldown-cmark.workspace = true
 reqwest.workspace = true
 rustyline.workspace = true

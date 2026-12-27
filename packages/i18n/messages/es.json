@@ -371,6 +371,15 @@
     },
     "language": "Idioma",
     "timezone": "Zona horaria",
+    "deviceZone": {
+      "ask": "Este dispositivo sigue la hora de «{device}» y su cuenta la de «{account}». ¿Cuál debe seguir Bragnan?",
+      "use": "Usar «{place}»",
+      "keep": "Mantener «{place}»",
+      "here": "Este dispositivo sigue la hora de «{place}».",
+      "same": "La misma hora que este dispositivo.",
+      "take": "Usar la zona horaria de este dispositivo",
+      "set": "Zona horaria: {place}"
+    },
     "firstName": "Nombre",
     "lastName": "Apellido",
     "lastNameOptional": "Opcional",
@@ -15615,6 +15624,11 @@
       "title": "¿Eliminar este comentario?",
       "what": "Las respuestas debajo se van con él. Nadie puede recuperarlas.",
       "do": "Eliminar"
+    },
+    "schedules": {
+      "title": "¿Pasar lo planificado a la nueva zona horaria?",
+      "what": "Automatizaciones y recordatorios que aún siguen la hora de «{from}»: {count}. Si los pasa, cada uno conserva su hora en el reloj, ahora la de «{to}»: las 08:00 siguen siendo las 08:00.",
+      "do": "Pasarlos"
     }
   },
   "brief": {

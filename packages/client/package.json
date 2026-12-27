@@ -45,6 +45,7 @@
     "./modelTrouble": "./src/modelTrouble.ts",
     "./requestLimits": "./src/requestLimits.ts",
     "./thinking": "./src/thinking.ts",
+    "./timeZone": "./src/timeZone.ts",
     "./urgent": "./src/urgent.ts",
     "./speech": "./src/speech.ts",
     "./support": "./src/support.ts",

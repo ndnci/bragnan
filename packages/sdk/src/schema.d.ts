@@ -2870,6 +2870,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations/time-zones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The automations and reminders to come that go by another time zone than the account: made before it changed, or meant for
+         *     elsewhere.
+         */
+        get: operations["listAutomationZones"];
+        put?: never;
+        /** Those that go by `from` go by the time zone of the account instead, at the same hour of the clock: 08:00 stays 08:00. */
+        post: operations["followTimeZone"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations/{id}": {
         parameters: {
             query?: never;
@@ -13487,6 +13508,16 @@ export interface components {
         AutomationStatus: "active" | "paused";
         /** @enum {string} */
         AutomationTrigger: "schedule" | "once" | "event" | "webhook" | "manual";
+        /** @description A zone other than the one of the account, and how many automations and reminders go by it. */
+        AutomationZone: {
+            /** Format: int64 */
+            count: number;
+            timezone: string;
+        };
+        /** @description The time zone of the account, and those its automations and reminders still go by (ADR-0227). */
+        AutomationZones: {
+            others: components["schemas"]["AutomationZone"][];
+        };
         /** @enum {string} */
         AutonomyLevel: "careful" | "free";
         /**
@@ -16085,6 +16116,17 @@ export interface components {
              * @description Move under this folder (`null`: the workspace root).
              */
             parent_id?: string | null;
+        };
+        FollowTimeZone: {
+            /** @description The IANA zone they go by now. */
+            from: string;
+        };
+        FollowedTimeZone: {
+            /**
+             * Format: int64
+             * @description How many automations and reminders changed.
+             */
+            moved: number;
         };
         ForgetEverythingRequest: {
             /** @description Must be exactly `forget everything`. */
@@ -19901,6 +19943,13 @@ export interface components {
             steps_open: boolean;
             /** @description The tasks left to the assistant are begun by it (ADR-0163). */
             tasks_alone: boolean;
+            /**
+             * @description The time zone was guessed when the account was made (by the installer, or for a company account): a client sets
+             *     the one of the device, without asking.
+             */
+            timezone_guessed: boolean;
+            /** @description The time zone of a device they prefer not to follow: a client does not ask about it again. Empty for none. */
+            timezone_kept: string;
             /** @description Their requests see each other, tell each other what they found, wait for one another and hand work over. */
             together: boolean;
             /**
@@ -23735,6 +23784,8 @@ export interface components {
             sphere?: string | null;
             steps_open?: boolean | null;
             tasks_alone?: boolean | null;
+            /** @description The time zone of a device not to follow, empty for none. */
+            timezone_kept?: string | null;
             together?: boolean | null;
             topics?: string | null;
             /** @description `all`, `needed` or `off`. */
@@ -31610,6 +31661,56 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAutomationZones: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationZones"];
+                };
+            };
+        };
+    };
+    followTimeZone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FollowTimeZone"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FollowedTimeZone"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

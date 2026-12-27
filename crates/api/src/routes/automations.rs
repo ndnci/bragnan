@@ -14,6 +14,7 @@ use bragnan_agent::sign_ins::{self, SignIn};
 use bragnan_automations::script::{self as scripts, Version};
 use bragnan_automations::{
     self as automations, Action, Automation, AutomationRun, Definition, Preview, Trigger, care, webhook,
+    zones,
 };
 use bragnan_core::{Error, error::ErrorKind};
 use bragnan_db::db_err;
@@ -552,4 +553,51 @@ pub async fn set_schedule(
     .await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(a))
+}
+
+/// The time zone of the account, and those its automations and reminders still go by (ADR-0227).
+#[derive(Serialize, ToSchema)]
+pub struct AutomationZones {
+    pub others: Vec<zones::Zone>,
+}
+
+/// The automations and reminders to come that go by another time zone than the account: made before it changed, or meant for
+/// elsewhere.
+#[utoipa::path(get, operation_id = "listAutomationZones", path = "/api/v1/automations/time-zones", tag = "automations",
+    responses((status = 200, body = AutomationZones)))]
+pub async fn time_zones(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<AutomationZones>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let others = zones::others(&mut tx, OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(AutomationZones { others }))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct FollowTimeZone {
+    /// The IANA zone they go by now.
+    pub from: String,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct FollowedTimeZone {
+    /// How many automations and reminders changed.
+    pub moved: i64,
+}
+
+/// Those that go by `from` go by the time zone of the account instead, at the same hour of the clock: 08:00 stays 08:00.
+#[utoipa::path(post, operation_id = "followTimeZone", path = "/api/v1/automations/time-zones", tag = "automations",
+    request_body = FollowTimeZone,
+    responses((status = 200, body = FollowedTimeZone), (status = 422, body = Problem)))]
+pub async fn follow_time_zone(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<FollowTimeZone>,
+) -> ApiResult<Json<FollowedTimeZone>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let moved = zones::follow(&mut tx, &req.from, OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(FollowedTimeZone { moved }))
 }

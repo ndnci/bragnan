@@ -61,12 +61,13 @@ export const ASKED = {
   leaveCall: false,
   attendedCall: true,
   fileComment: true,
+  schedules: false,
 } as const satisfies Record<string, boolean>;
 
 /** `sure("memory", {}, () => forget.mutate(id))`: asks, and acts only when the person says yes. */
 export function useSure() {
   const t = useTranslations("confirms");
-  return async (what: keyof typeof ASKED, values: Record<string, string>, act: () => void) => {
+  return async (what: keyof typeof ASKED, values: Record<string, string | number>, act: () => void) => {
     const yes = await confirmAction({
       title: t(`${what}.title`, values),
       message: t(`${what}.what`, values),

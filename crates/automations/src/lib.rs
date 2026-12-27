@@ -22,6 +22,7 @@ pub mod schedule;
 pub mod script;
 pub mod webhook;
 pub mod words;
+pub mod zones;
 
 use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_db::{Tx, db_err, sqlx};

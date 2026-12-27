@@ -7,6 +7,7 @@
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
+use bragnan_automations::zones;
 use bragnan_core::app_links;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::db_err;
@@ -171,7 +172,10 @@ static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
         "type": "object",
         "properties": {
             "id": { "type": "string", "maxLength": 64, "description": "The setting's id from find_settings" },
-            "value": { "type": ["string", "number", "boolean"], "description": "The new value" }
+            "value": { "type": ["string", "number", "boolean"], "description": "The new value" },
+            "move_schedules_from": { "type": "string", "maxLength": 64,
+                "description": "With the setting timezone only, once the person agreed: automations and reminders that \
+                                go by this IANA zone go by the new one, at the same hour of the clock" }
         },
         "required": ["id", "value"],
         "additionalProperties": false
@@ -182,6 +186,37 @@ static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     internal: false,
     core: false,
 });
+
+/// What the person planned in another zone: moved when they asked for it, else said, so that they can (ADR-0227).
+async fn schedules(ctx: &ToolCtx, from: Option<&str>) -> Result<String, ToolError> {
+    let failed = |e: bragnan_core::Error| match e.kind {
+        ErrorKind::Validation => ToolError::Invalid(e.message),
+        _ => ToolError::Failed(e.message),
+    };
+    let now = time::OffsetDateTime::now_utc();
+    let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+    let mut said = String::new();
+    if let Some(from) = from {
+        let moved = zones::follow(&mut tx, from, now).await.map_err(failed)?;
+        said = format!(
+            " {moved} automations and reminders that went by {from} go by the new zone, at the same hour."
+        );
+    }
+    let others = zones::others(&mut tx, now).await.map_err(failed)?;
+    tx.commit().await.map_err(|e| ToolError::Failed(e.to_string()))?;
+    if !others.is_empty() {
+        let list: Vec<String> = others
+            .iter()
+            .map(|z| format!("{} by {}", z.count, z.timezone))
+            .collect();
+        said.push_str(&format!(
+            " Automations and reminders that still go by another zone: {}. If they were made before this change, ask \
+             the person whether they should follow; then call this again with move_schedules_from.",
+            list.join(", ")
+        ));
+    }
+    Ok(said)
+}
 
 impl Tool for ChangeSetting {
     fn def(&self) -> &ToolDef {
@@ -198,10 +233,15 @@ impl Tool for ChangeSetting {
                     _ => ToolError::Failed(e.message),
                 })?;
             let (before, after) = (changed.before, changed.after);
+            let planned = if id == "timezone" {
+                schedules(&ctx, args["move_schedules_from"].as_str()).await?
+            } else {
+                String::new()
+            };
             Ok(ToolOutput {
                 content: format!(
                     "Changed {id} from {before} to {after}. To undo, set it back to {before}. The \
-                     app shows the change once it reloads its settings."
+                     app shows the change once it reloads its settings.{planned}"
                 ),
                 summary: format!("Changed the setting {id}."),
                 subject: Subject::new("settings", changed.setting.section),
