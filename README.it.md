@@ -122,7 +122,7 @@ Legge 24 di questi: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemi
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan e
 Chatbox. Di quello che hai viene eseguito un backup subito prima, un'importazione può essere annullata e le automazioni arrivano sospese. L'archivio originale viene conservato, crittografato, finché non lo elimini. La [guida](docs/guide/import-from-another-assistant.md) spiega come ottenere il file da ciascuno e cosa alcuni di essi ne escludono.
 
-<!-- from aa566601c961 -->
+<!-- from 92f8ee4dd094 -->
 ## Cosa fa
 
 - **Un ricordo che puoi vedere.** Ciò che impara viene archiviato per argomenti e progetti, con l’origine. Lo correggi, lo esporti o glielo fai dimenticare; la modalità privata gli impedisce di imparare.
@@ -141,12 +141,16 @@ Chatbox. Di quello che hai viene eseguito un backup subito prima, un'importazion
 - **Una cassaforte.** Login, chiavi API, note e codici monouso, crittografati con la chiave dell’istanza, usati dall’assistente tramite un intermediario che non mostra mai il segreto.
 - **Una sandbox e un browser.** Il codice gira in contenitori blindati; anche il browser gira lì, e puoi subentrare da una vista in diretta per accedere.
 - **App e MCP.** App WebAssembly firmate con permessi e registri revisionati, un SDK Rust, app che l’assistente scrive e testa per te, e server MCP su HTTP o stdio.
+- **Pacchetti.** Skill, automazioni e connessioni per un unico scopo, aggiunti in una volta: lavoro autonomo, studi, ricerca di lavoro. Prendi solo quello che vuoi, o crea il tuo pacchetto e dallo ad altri.
+- **Agenti che lavorano con i tuoi.** Il tuo assistente dà lavoro all'agente di codifica del tuo computer, come Claude Code o Codex, e chiede agli agenti di altri che parlano A2A. Nel tuo editor di codice, Bragnan è uno degli agenti. Spento all'inizio.
 - **Risposte che puoi vedere e usare.** Disposte in una carta, con grafici, tabelle, mappe e diagrammi, e cursori, moduli e scelte che rispondono con una pressione. Una parte, un robot o un movimento simulato si mostra in 3D, da girare e riprodurre. Chiedi più cose contemporaneamente: ogni argomento ha la sua carta accanto alla sfera.
 - **Conosce sé stesso.** Chiedi cosa può fare Bragnan: dice cosa è pronto, cosa è spento e come ottenerlo, e le sue risposte collegano alle schermate dell’app. Gli amministratori modificano le impostazioni chiedendo.
 - **Impara dal suo lavoro.** Dopo una richiesta difficile conserva ciò che ha funzionato come skill e corregge la skill che l’ha portato fuori strada. Le modifiche si applicano da sole o aspettano te, come scegli, e qualsiasi testo precedente può essere ripristinato.
+- **Mostraglielo una volta.** Condividi una finestra, fai il lavoro e di' cosa fai: Bragnan ne fa una skill. Sperimentale e spento all'inizio.
 - **Ricerca approfondita, entro un budget.** Cerca sul web e su articoli scientifici, legge PDF e documenti office, invia aiutanti affiancati e riferisce durante il percorso; ogni richiesta può avere il proprio budget e tempo, modificati mentre è in esecuzione. I kit scientifici (dati, R, CAD, chimica, biologia…) danno alla sua officina gli strumenti di un campo.
 - **Ruoli e autonomia.** I ruoli dicono cosa ogni persona può fare e spendere; tre modalità, da attento a libero, impostano quanto l’assistente può fare senza chiedere, e tutto rimane regolabile.
 - **Controllato da un secondo sguardo.** Dove agisce senza chiedere, ogni azione importante viene verificata in anticipo rispetto alla tua richiesta. Ordini nascosti in pagine ed email vengono rimossi, chiavi e numeri di carta non escono mai senza di te, e i tuoi dati personali possono essere nascosti al servizio del tuo modello.
+- **Controlli tuoi.** Brevi programmi tuoi girano prima o dopo un'azione. Possono far sì che l'assistente chieda, rifiuti o nasconda una parte di ciò che ha letto; non consentono mai di più.
 - **Ovunque tu sia.** L’app web, un’app per telefono, un’estensione del browser e un comando per il tuo terminale, collegati direttamente alla tua istanza; ciò che condividi con esso da qualsiasi app del tuo telefono; 22 app di chat, da Telegram, WhatsApp, Signal, Slack, Teams e Matrix a IRC, XMPP, LINE, Zalo, Feishu e DingTalk; notifiche in ntfy, Gotify, Pushover o un tuo webhook firmato; voce nel browser o sul server, e dettatura in qualsiasi programma del tuo computer. In 22 lingue, dall’inglese all’arabo, cinese e ucraino.
 - **Costruito per essere eseguito.** Un centro salute, statistiche, metriche Prometheus, avvisi di aggiornamento firmati, backup crittografati e ripristini sicuri.
 - **A casa o in azienda.** Un server a casa si raggiunge senza aprire una porta. Un team fa login con OpenID Connect, SAML o LDAP, e la sua directory crea e chiude gli account. Programmi e browser possono girare su altre tue macchine, e il tempo e il costo di ogni richiesta possono andare a Langfuse o qualsiasi strumento OpenTelemetry.

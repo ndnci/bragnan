@@ -124,7 +124,7 @@ Chatbox. O que tem é copiado para segurança antes, uma importação pode ser d
 é mantido, encriptado, até o eliminar. O [guia](docs/guide/import-from-another-assistant.md) diz como obter o ficheiro
 de cada um, e o que alguns deles deixam de fora.
 
-<!-- from aa566601c961 -->
+<!-- from 92f8ee4dd094 -->
 ## O que faz
 
 - **Memória que se vê.** O que aprende é arquivado em tópicos e projetos, com a origem.  
@@ -145,12 +145,16 @@ de cada um, e o que alguns deles deixam de fora.
 - **Um cofre.** Logins, chaves de API, notas e códigos de uso único, encriptados com a chave da instância, usados pelo assistente através de um intermediário que nunca lhe mostra o segredo.
 - **Uma sandbox e um browser.** O código corre em contentores isolados; o browser também corre lá, e pode assumir o controlo a partir de uma vista em direto para iniciar sessão.
 - **Aplicações e MCP.** Aplicações WebAssembly assinadas com permissões e registos revistos, um SDK Rust, aplicações que o assistente escreve e testa para si, e servidores MCP sobre HTTP ou stdio.
+- **Packs.** Competências, automatizações e ligações para um propósito, adicionadas de uma vez: trabalho independente, estudos, procura de emprego. Escolha só o que quer, ou faça o seu próprio pack e dê-o a outros.
+- **Agentes que trabalham com os seus.** O seu assistente dá trabalho ao agente de programação do seu próprio computador, como Claude Code ou Codex, e pergunta aos agentes de outros que falam A2A. No seu editor de código, o Bragnan é um dos agentes. Desligado de início.
 - **Respostas que pode ver e usar.** Dispostas num cartão, com gráficos, tabelas, mapas e diagramas, e controlos deslizantes, formulários e opções que respondem com um toque. Uma peça, um robô ou um movimento simulado é mostrado em 3D, para rodar e reproduzir. Pergunte várias coisas ao mesmo tempo: cada tópico tem o seu cartão ao lado da esfera.
 - **Conhece‑se a si próprio.** Pergunte o que o Bragnan pode fazer: ele diz o que está pronto, o que está desligado e como obtê‑lo, e as suas respostas ligam para os ecrãs da aplicação. Os administradores mudam as definições perguntando.
 - **Aprende com o seu trabalho.** Após um pedido difícil, guarda o que funcionou como competência e corrige a competência que o levou ao erro. As alterações aplicam‑se por si ou aguardam por si, como escolhe, e qualquer texto anterior pode ser reposto.
+- **Mostre uma vez.** Partilhe uma janela, faça o trabalho e diga o que faz: o Bragnan cria uma competência disso. Experimental e desligado de início.
 - **Investigação aprofundada, dentro de um orçamento.** Procura na web e em artigos científicos, lê PDF e documentos de office, envia ajudantes em paralelo e reporta durante o processo; cada pedido pode ter o seu próprio orçamento e tempo, alterados enquanto decorre. Kits de ciência (dados, R, CAD, química, biologia…) fornecem à sua oficina as ferramentas de uma área.
 - **Funções e autonomia.** As funções dizem o que cada pessoa pode fazer e gastar; três modos, de cuidadoso a livre, definem o quanto o assistente pode fazer sem perguntar, e tudo permanece ajustável.
 - **Vigiado por uma segunda vista.** Onde age sem perguntar, cada ação importante é primeiro comparada com o seu pedido. Ordens escondidas em páginas e emails são retiradas, chaves e números de cartão nunca saem sem si, e os seus dados pessoais podem ser ocultados do serviço do seu modelo.
+- **As suas próprias verificações.** Pequenos programas seus correm antes ou depois de uma ação. Podem fazer com que o assistente pergunte, recuse ou oculte uma parte do que leu; nunca permitem mais.
 - **Em todo o lado onde está.** A aplicação web, uma aplicação para telemóvel, uma extensão de navegador e um comando para o seu
   terminal, emparelhados diretamente com a sua instância; o que partilha com ela de qualquer aplicação do seu telemóvel; 22 aplicações de chat, desde Telegram, WhatsApp, Signal, Slack, Teams e Matrix a IRC,
   XMPP, LINE, Zalo, Feishu e DingTalk; notificações em ntfy, Gotify, Pushover ou um webhook

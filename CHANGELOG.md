@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.20.0 — 2026-12-27
+
 ### Packs
 - **Skills, automations, connections and instructions for one purpose, added at once** in **Skills → Packs**: everyday life, self-employed work, looking
   for a job, studies, content creation, software development. You see all that a pack holds first, take only what you want, and take it away
@@ -25,6 +29,12 @@ its Conventional Commits.
 - **Bragnan learns a skill by watching you work**: share a window, do the work, say what you do, and choose the pictures you give. Experimental, and off at
   first. ([Showing how you do it](https://github.com/ndnci/bragnan/blob/main/docs/guide/demonstrations.md))
 
+### What waits for you
+- **What waits for your decision is said again until you answer**: an approval, a request at its limit, a change Bragnan proposes. After 1 hour,
+  4 hours, 1 day and 3 days, then no more, all of it in one message, on the devices and in the chats you chose, never during your quiet hours.
+  Choose when and how many times in **My Bragnan → Notifications**, or turn it off; one thing can be left out from the inbox.
+  ([What waits for you](https://github.com/ndnci/bragnan/blob/main/docs/guide/inbox-subjects.md#what-waits-for-you-is-said-again))
+
 ## 0.19.0 — 2026-12-27
 
 ### Work that does not wait for you
@@ -35,10 +45,6 @@ its Conventional Commits.
   a limit**. Off until you choose it, since it can cost more. Budgets, and the time you gave, still stop it. Your automations
   follow it too. An administrator can lower that number, or turn it off.
   ([Fewer stops](https://github.com/ndnci/bragnan/blob/main/docs/guide/deep-research.md#fewer-stops))
-- **What waits for your decision is said again until you answer**: an approval, a request at its limit, a change Bragnan proposes. After 1 hour,
-  4 hours, 1 day and 3 days, then no more, all of it in one message, on the devices and in the chats you chose, never during your quiet hours.
-  Choose when and how many times in **My Bragnan → Notifications**, or turn it off; one thing can be left out from the inbox.
-  ([What waits for you](https://github.com/ndnci/bragnan/blob/main/docs/guide/inbox-subjects.md#what-waits-for-you-is-said-again))
 
 ### For whoever runs an instance
 All of these are off until you set them up.
