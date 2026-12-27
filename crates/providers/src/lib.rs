@@ -25,6 +25,7 @@ mod responses;
 mod retired;
 mod sse;
 mod studio;
+pub mod talk;
 #[cfg(feature = "testing")]
 pub mod testing;
 pub mod thinking;

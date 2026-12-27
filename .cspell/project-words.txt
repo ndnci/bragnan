@@ -5,6 +5,8 @@ Aauth
 abcdefghijkmnopqrstuvwxyz
 ABCDEFGHJKLMNPQRSTUVWXYZ
 accesstoken
+Achernar
+Achird
 activitygrid
 adabot
 addressbook
@@ -26,8 +28,11 @@ AKIDEXAMPLE
 AKTEST
 alac
 Alfama
+Algenib
+Algieba
 alikes
 allowedips
+Alnilam
 altzone
 amazonses
 amrnb
@@ -35,6 +40,7 @@ amrwb
 anchore
 anull
 anythingllm
+Aoede
 apikey
 appdb
 appendonly
@@ -55,6 +61,7 @@ AUTHENTICATIONFAILED
 authori
 Authserv
 autofilter
+Autonoe
 autopush
 autorename
 avdevice
@@ -101,6 +108,7 @@ calcom
 caldav
 calendarlist
 Calibri
+Callirrhoe
 calname
 cals
 Camoufox
@@ -180,6 +188,7 @@ deltatoken
 demux
 demuxer
 descr
+Despina
 DGGML
 Dgreenmail
 discordapp
@@ -206,10 +215,12 @@ efgh
 Efmt
 EICAR
 Emby
+Enceladus
 endfacet
 endloop
 endsolid
 EOMONTH
+Erinome
 ERRCODE
 etik
 evals
@@ -231,6 +242,7 @@ fbsbx
 Fcallback
 feff
 FEMI
+Fenrir
 fffd
 fflush
 ffplay
@@ -255,8 +267,10 @@ Fsoundcloud
 ftyp
 ftypisom
 Fung
+Gacrux
 gapless
 geminicli
+generativelanguage
 GEOMEAN
 geoms
 getaffinity
@@ -313,6 +327,7 @@ hrefs
 hsts
 httpdate
 huggingface
+Iapetus
 ical
 iconbtn
 icontains
@@ -366,8 +381,10 @@ klass
 KLMNOP
 koalaman
 Kokoro
+Kore
 lahf
 Lanczos
+Laomedeia
 laposte
 lastname
 lastpass
@@ -516,6 +533,7 @@ openxmlformats
 operatorname
 opset
 orbglow
+Orus
 otpauth
 pacman
 pannable
@@ -552,6 +570,7 @@ propstats
 protonmail
 protonpass
 prst
+Pulcherrima
 pyfunction
 pymodule
 PYTHONDONTWRITEBYTECODE
@@ -567,6 +586,7 @@ Qulcy
 qwen
 Radicale
 RANDBETWEEN
+Rasalgethi
 rdate
 rdates
 readwise
@@ -619,11 +639,14 @@ rustix
 rustls
 rustpython
 rustyline
+Sadachbia
+Sadaltager
 SAMEORIGIN
 savez
 Scaleway
 scancode
 sccache
+Schedar
 SCIM
 screencap
 sdcard
@@ -671,6 +694,7 @@ strerror
 strs
 stty
 subsec
+Sulafat
 SUMIF
 SUMIFS
 SUMPRODUCT
@@ -720,6 +744,7 @@ typeform
 tzdb
 uiautomator
 Ulimits
+Umbriel
 Unconfigured
 unionpay
 Unlicense
@@ -745,6 +770,7 @@ vevent
 vevents
 viewability
 vikunja
+Vindemiatrix
 Virgilio
 virgilio
 Vixie
@@ -1087,6 +1113,7 @@ chatcmpl
 icanon
 logprobs
 selfh
+Zubenelgenubi
 xhigh
 metainfo
 appstream

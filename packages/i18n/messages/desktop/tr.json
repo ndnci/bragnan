@@ -41,6 +41,12 @@
     "shortcutOff": "Yok",
     "shortcutTaken": "Başka bir program bu tuşları zaten kullanıyor. Başkalarını seçin.",
     "shortcutMissing": "Sisteminiz programların klavye kısayolu olmasına izin vermiyor. Sistemin kendi ayarlarından Bragnan'a bir kısayol verebilirsiniz.",
+    "dictation": "Herhangi bir programda dikte etmek için kısayol",
+    "dictationHelp": "Tuşlara basılı tutun ve konuşun veya başlamak için bir kez ve bitirmek için bir kez basın. Söyledikleriniz imlecinizin olduğu yere yazılır. Bragnan'ım, Ses bölümünde seçilen ses hizmeti bunu yazar.",
+    "dictationCopies": "Tuşlara basılı tutun ve konuşun veya başlamak için bir kez ve bitirmek için bir kez basın. Bu sistem bir uygulamanın başka bir uygulamaya yazmasına izin vermez: söyledikleriniz, kopyalamak için bir düğmeyle birlikte gösterilir. Bragnan'ım, Ses bölümünde seçilen ses hizmeti bunu yazar.",
+    "ask": "Seçili olan hakkında sormak için kısayol",
+    "askHelp": "Herhangi bir programda bir metin seçin, ardından tuşlara basın: Bragnan'ınız mesaj kutusunda bu metinle açılır. Gönder'e basana kadar hiçbir şey gönderilmez.",
+    "askMissing": "Bu sistem bir uygulamanın başka bir uygulamada seçili olanı okumasına izin vermez. Metni kopyalayın, ardından mesaj kutusuna yapıştırın.",
     "version": "Sürüm {version}",
     "newer": "Bu uygulamanın {version} sürümü çıktı.",
     "updateNow": "Şimdi güncelle",
@@ -247,5 +253,26 @@
     "using": "Bragnan farenizi ve klavyenizi kullanıyor",
     "keys": "{host} · {keys} ayrıca durdurur",
     "stop": "Durdur"
+  },
+  "dictation": {
+    "opens": "Mikrofon açılıyor…",
+    "listens": "Şimdi konuşun",
+    "writes": "Söyledikleriniz yazılıyor…",
+    "to": "{host} tarafından yazıldı",
+    "done": "Yaz",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı. İstediğiniz yere yapıştırın.",
+    "words": "Söyledikleriniz",
+    "settings": "Bir ses hizmeti seçin",
+    "troubles": {
+      "denied": "Sisteminiz Bragnan'ın mikrofonu kullanmasına izin vermiyor. Ayarlarından izin verin, ardından tekrar deneyin.",
+      "no_microphone": "Mikrofon açılamadı. Başka bir program kullanıyor olabilir.",
+      "nothing": "Hiçbir şey duyulmadı.",
+      "no_voice": "Ses ayarlarınız dikteyi bir tarayıcıya bırakıyor. Söylediklerinizi yazan bir hizmet seçin.",
+      "refused": "Bragnan'ınız kaydı kabul etmedi. Tekrar deneyin.",
+      "unreachable": "Bragnan'ınız yanıt vermiyor. Bağlantınızı kontrol edin, ardından tekrar deneyin."
+    }
   }
 }

@@ -41,6 +41,12 @@
     "shortcutOff": "Ingen",
     "shortcutTaken": "Et andet program bruger allerede disse taster. Vælg andre.",
     "shortcutMissing": "Dit system lader ikke programmer have en tastaturgenvej. I systemets egne indstillinger kan du give Bragnan en.",
+    "dictation": "Genvej til at diktere i ethvert program",
+    "dictationHelp": "Hold tasterne nede og tal, eller tryk på dem én gang for at starte og én gang for at slutte. Det, du siger, skrives, hvor din markør er. Den stemmetjeneste, der er valgt under Min Bragnan, Stemme, skriver det.",
+    "dictationCopies": "Hold tasterne nede og tal, eller tryk på dem én gang for at starte og én gang for at slutte. Dette system tillader ikke, at en app skriver i en anden: det, du siger, vises med en knap til at kopiere det. Den stemmetjeneste, der er valgt under Min Bragnan, Stemme, skriver det.",
+    "ask": "Genvej til at spørge om det, der er markeret",
+    "askHelp": "Marker en tekst i ethvert program, tryk derefter på tasterne: din Bragnan åbner med teksten i meddelelsesboksen. Intet sendes, før du trykker på Send.",
+    "askMissing": "Dette system tillader ikke, at en app læser, hvad der er markeret i en anden. Kopier teksten, og indsæt den i meddelelsesboksen.",
     "version": "Version {version}",
     "newer": "Version {version} af denne app er klar.",
     "updateNow": "Opdater nu",
@@ -247,5 +253,26 @@
     "using": "Bragnan bruger din mus og dit tastatur",
     "keys": "{host} · {keys} stopper det også",
     "stop": "Stop"
+  },
+  "dictation": {
+    "opens": "Åbner mikrofonen…",
+    "listens": "Tal nu",
+    "writes": "Skriver det, du sagde…",
+    "to": "Skrevet af {host}",
+    "done": "Skriv det",
+    "cancel": "Annuller",
+    "close": "Luk",
+    "copy": "Kopier",
+    "copied": "Kopieret. Indsæt det, hvor du vil have det.",
+    "words": "Det, du sagde",
+    "settings": "Vælg en stemmetjeneste",
+    "troubles": {
+      "denied": "Dit system tillader ikke Bragnan at bruge mikrofonen. Tillad det i dets indstillinger, og prøv igen.",
+      "no_microphone": "Mikrofonen kunne ikke åbnes. Et andet program bruger den muligvis.",
+      "nothing": "Intet blev hørt.",
+      "no_voice": "Dine stemmeindstillinger overlader diktat til en browser. Vælg en tjeneste, der skriver, hvad du siger.",
+      "refused": "Din Bragnan accepterede ikke optagelsen. Prøv igen.",
+      "unreachable": "Din Bragnan svarer ikke. Tjek din forbindelse, og prøv igen."
+    }
   }
 }

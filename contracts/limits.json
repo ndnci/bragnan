@@ -106,6 +106,13 @@
   },
   "taskMorning": { "value": 8, "file": "crates/agent/src/alone.rs", "find": "MORNING: i32 = " },
   "tasksAloneADay": { "value": 20, "file": "crates/agent/src/alone.rs", "find": "PER_DAY: i64 = " },
+  "phoneCallMinutes": {
+    "value": 10,
+    "file": "crates/agent/src/calls.rs",
+    "find": "LONGEST: Duration = Duration::from_secs(",
+    "per": 60
+  },
+  "phoneCallsADay": { "value": 10, "file": "crates/agent/src/calls.rs", "find": "A_DAY: i64 = " },
   "goalTurns": { "value": 10, "file": "crates/agent/src/goals.rs", "find": "const TURNS: i16 = " },
   "goalTurnsMost": { "value": 50, "file": "crates/agent/src/goals.rs", "find": "MOST_TURNS: i16 = " },
   "goalsOpen": { "value": 5, "file": "crates/agent/src/goals.rs", "find": "MAX_OPEN: i64 = " },
