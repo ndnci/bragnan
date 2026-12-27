@@ -96,6 +96,8 @@ pub struct PreferencesDto {
     pub urgent: String,
     /// Their requests see each other, tell each other what they found, wait for one another and hand work over.
     pub together: bool,
+    /// The helpers of one request tell each other what they find.
+    pub helpers_talk: bool,
     /// What they correct by hand teaches their assistant; `false` turns off all the ones below.
     pub corrections: bool,
     /// The requests they file under a topic themselves teach it.
@@ -217,6 +219,7 @@ impl From<Me> for MeDto {
                     topics: m.user.preferences.topics,
                     urgent: m.user.preferences.urgent,
                     together: m.user.preferences.together,
+                    helpers_talk: m.user.preferences.helpers_talk,
                     corrections: m.user.preferences.corrections,
                     corrections_topics: m.user.preferences.corrections_topics,
                     corrections_files: m.user.preferences.corrections_files,
@@ -339,6 +342,7 @@ pub struct UpdatePreferencesRequest {
     /// `all`, `needed` or `off`.
     pub urgent: Option<String>,
     pub together: Option<bool>,
+    pub helpers_talk: Option<bool>,
     pub corrections: Option<bool>,
     pub corrections_topics: Option<bool>,
     pub corrections_files: Option<bool>,
@@ -392,6 +396,7 @@ pub async fn update_me(
                 topics: p.topics,
                 urgent: p.urgent,
                 together: p.together,
+                helpers_talk: p.helpers_talk,
                 corrections: p.corrections,
                 corrections_topics: p.corrections_topics,
                 corrections_files: p.corrections_files,

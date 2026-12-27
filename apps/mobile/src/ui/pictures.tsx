@@ -24,6 +24,7 @@ import { useTranslations } from "use-intl";
 import { keepPicture } from "@/native";
 import { useApp } from "@/state";
 import { Act } from "./answer/parts";
+import { FileNumber } from "./FileNumber";
 import { Icon } from "./icons";
 import { useTheme } from "./theme";
 import { Text } from "@/ui/Text";
@@ -300,25 +301,33 @@ const drawingOf = (mime: string) =>
  * request sent from here, none means that nothing is asked; unknown for one opened later.
  */
 export function Sent({ runId, names }: { runId: string; names?: string[] }) {
+  const t = useTranslations("shared.run");
   const theme = useTheme();
   const { api, session } = useApp();
   const { data } = useQuery({
-    queryKey: ["run-files", session?.instance.id, runId],
+    queryKey: ["sent-files", session?.instance.id, runId],
     enabled: !!api && names?.length !== 0,
     // They were sent: they do not change.
     staleTime: Infinity,
-    queryFn: async () =>
-      (await unwrap(api!.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } }))).files ?? null,
+    queryFn: async () => {
+      const run = await unwrap(api!.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } }));
+      return { files: run.files ?? null, sent: run.attachments ?? [] };
+    },
   });
-  const pictures = (data ?? [])
+  const files = data?.files;
+  // The place it was sent in, which is also what the assistant was told: one deleted since keeps its number.
+  const badge = (at: number, of: number, style?: StyleProp<ViewStyle>) =>
+    of > 1 && at >= 0 && <FileNumber n={at + 1} label={t("fileNumber", { n: at + 1 })} style={style} />;
+  const sent = data?.sent ?? [];
+  const pictures = (files ?? [])
     .filter((f) => f.mime.startsWith("image/"))
     .map((f): Shown => ({ file: f.id, caption: f.name }));
-  const others = (data ?? []).filter((f) => !f.mime.startsWith("image/"));
+  const others = (files ?? []).filter((f) => !f.mime.startsWith("image/"));
   const { show, viewer } = useViewer(pictures);
   if (names?.length === 0) return null;
   const name = [styles.sentName, { color: theme.text }];
   const chip = [styles.sentFile, { backgroundColor: theme.surface, borderColor: theme.line }];
-  if (!data)
+  if (!files)
     return names ? (
       <View style={styles.sent}>
         {names.map((n, i) => (
@@ -327,6 +336,7 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
             <Text numberOfLines={2} style={name}>
               {n}
             </Text>
+            {badge(i, names.length)}
           </View>
         ))}
       </View>
@@ -336,12 +346,14 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
       {pictures.length > 0 && (
         <View style={styles.sent}>
           {pictures.map((p, i) => (
-            <Small
-              key={p.file}
-              picture={p}
-              onPress={() => show(i)}
-              style={pictures.length === 1 ? styles.sentAlone : styles.sentOne}
-            />
+            <View key={p.file}>
+              <Small
+                picture={p}
+                onPress={() => show(i)}
+                style={pictures.length === 1 ? styles.sentAlone : styles.sentOne}
+              />
+              {badge(sent.indexOf(p.file!), sent.length, styles.sentNumber)}
+            </View>
           ))}
         </View>
       )}
@@ -361,6 +373,7 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
               <Text numberOfLines={2} style={name}>
                 {f.name}
               </Text>
+              {badge(sent.indexOf(f.id), sent.length)}
             </Pressable>
           ))}
         </View>
@@ -398,6 +411,7 @@ const styles = StyleSheet.create({
     gap: 6,
     maxWidth: "85%",
   },
+  sentNumber: { position: "absolute", bottom: 5, end: 5 },
   sentOne: { width: 96, height: 96 },
   sentAlone: { width: 200, height: 150 },
   sentFile: {

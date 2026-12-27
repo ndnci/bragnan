@@ -18,8 +18,8 @@ pub struct RunSummary {
     pub parent_run_id: Option<Uuid>,
     /// `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`.
     pub status: String,
-    /// The request (start of the message), the automation's name, or the first step's title (a
-    /// call from another app has no message).
+    /// The request (start of the message), the automation's name, the part of a helper, or the first
+    /// step's title (a call from another app has no message).
     pub title: String,
     /// `user`, `automation`, `channel` (a chat app or email), `mcp` (another app) or `system`
     /// (helpers).
@@ -59,7 +59,7 @@ pub struct RunSummary {
 }
 
 const SUMMARY: &str = "SELECT r.id, r.parent_run_id, r.status::text AS status,
-    coalesce(nullif(left(m.content, 160), ''), a.name,
+    coalesce(nullif(left(m.content, 160), ''), a.name, r.goal,
         (SELECT left(s.title, 160) FROM run_steps s WHERE s.run_id = r.id ORDER BY s.created_at, s.id LIMIT 1), '') AS title,
     r.trigger, r.automation_id, r.conversation_id, r.model, r.model_chosen_by,
     coalesce(r.performance_reason, (SELECT x.performance_reason FROM runs x

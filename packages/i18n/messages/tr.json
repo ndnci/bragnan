@@ -202,6 +202,7 @@
     "tooLong": "Bir mesaj en fazla {max, number} karakter alabilir: {over, number} karakter kısaltın.",
     "attachments": {
       "list": "Ekler",
+      "numberHint": "Dosya {n}. Bundan söz etmek için mesajınıza “dosya {n}” yazın.",
       "view": "Görüntüle",
       "viewTab": "Yeni sekmede görüntüle",
       "viewNamed": "{name} dosyasını görüntüle",
@@ -2183,6 +2184,7 @@
       "hypothesis": "tahmin"
     },
     "attached": "Ekli dosyalar",
+    "fileNumber": "Bu mesajın {n}. dosyası",
     "filed": {
       "moved": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunu “{title}” başlıklı konunuzun altına ekledi.",
       "openedNew": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunun için bir konu açtı: “{title}”.",
@@ -3236,9 +3238,11 @@
     "handedByUnnamed": "Diğer bir isteğiniz tarafından devredildi",
     "setting": {
       "title": "Birlikte çalışan istekler",
-      "about": "İstekleriniz birbirini görebilir, bulduklarını birbirine söyleyebilir, birbirini bekleyebilir ve bir iş parçasını yeni bir isteğe devredebilir. Tüm bunları adımlarında görürsünüz. Özel istekler ayrı kalır.",
+      "about": "İstekleriniz birbirini görebilir, bulduklarını birbirine söyleyebilir, birbirini bekleyebilir ve bir iş parçasını yeni bir isteğe devredebilir. Bir isteğin yardımcıları da bulduklarını birbirine söyler. Tüm bunları adımlarında görürsünüz. Özel istekler diğerlerinden ayrı kalır.",
       "label": "İsteklerim birlikte çalışsın",
-      "help": "Kapalı, her istek tek başına çalışır.",
+      "help": "Kapalı: her istek tek başına çalışır.",
+      "helpers": "Bir isteğin yardımcıları bulduklarını birbirine söyler",
+      "helpersHelp": "Birinin bulduğu, diğerlerine çalışırlarken ulaşır. Kapalı: her yardımcı tek başına çalışır.",
       "offHere": "Bir yönetici bunu herkes için kapattı."
     }
   },
@@ -12290,6 +12294,7 @@
       "create_reminder": "Bir hatırlatıcı ayarla",
       "create_task": "Bir görev oluştur",
       "delegate": "Bir alt görevi devret",
+      "tell_helpers": "Yardımcılar arasında paylaş",
       "other_requests": "Diğer isteklerinizi görün",
       "tell_request": "İstekler arası mesaj",
       "wait_for_request": "Başka bir isteği bekleyin",
@@ -12459,6 +12464,7 @@
       "create_reminder": "Belirli bir zamanda, bir kez veya düzenli olarak bir şeyi hatırlatır.",
       "create_task": "Tarih, öncelik, liste veya hatırlatıcı ile bir görev ekler.",
       "delegate": "İşin bir kısmını aynı izinlerle bir yardımcıya verir.",
+      "tell_helpers": "Bir yardımcının aynı isteğin diğerlerine bulduğunu söylemesini sağlar.",
       "other_requests": "Diğer isteklerinizin ne yaptığına veya ne bulduğuna bakar.",
       "tell_request": "Başka bir isteğinize ihtiyacı olan bir şeyi söyler.",
       "wait_for_request": "Başka bir isteğinizin bitmesini bekler, ardından sonucunu kullanır.",
@@ -12628,6 +12634,7 @@
       "create_reminder": "Belirttiğiniz zamanda, bir kez veya her gün, hafta içi, hafta veya ay sizi bir şey hakkında hatırlatır. Hatırlatıcılar altında ve bağlı olduklarında telefonunuzda ve sohbetlerinizde görünür.",
       "create_task": "Sizin için notlar, bir tarih, bir öncelik, bir liste, etiketler, bir hatırlatıcı veya bir üst görev ile bir görev ekler. İstemediğiniz bir görev yalnızca önerilir: kabul edene kadar gelen kutunuzda bekler.",
       "delegate": "Daha büyük bir görevin bağımsız bir bölümünü, ayrı olarak çalışması için bir yardımcıya verir. Yardımcı aynı izinlere sahiptir, asla daha fazlasına değil ve sizden herhangi bir şeyi onaylamanızı isteyemez.",
+      "tell_helpers": "Bir isteğin yardımcıları yan yana çalışır. Bununla, biri diğerlerine kendi kısmını değiştiren veya onlara işten tasarruf ettiren bir şey söyler: bir gerçek, zaten okunmuş bir sayfa, bir çıkmaz. Bir sonraki adımlarından önce bunu okurlar. Bunu her birinin adımlarında görürsünüz. Bu sadece bilgidir: hiçbir şey emretmez, izin vermediğiniz hiçbir şeye izin vermez, istekten asla ayrılmaz ve bir parola veya anahtar reddedilir. Bir yardımcı sadece birkaç tane gönderir ve bunlar kısadır.",
       "other_requests": "Devam eden veya son bir günde biten isteklerinizin listesini verir: başlıkları, ne istediğiniz ve nerede oldukları. Yalnızca kendi isteklerinizi okur, asla özel olanları okumaz ve hiçbir şeyi değiştirmez.",
       "tell_request": "Devam eden başka bir isteğinize birkaç kelime ekler, istek bunları bir sonraki adımından önce okur: bulunan bir şey, oluşturulan bir dosya, aldığınız bir karar. Mesajı her ikisinin adımlarında görürsünüz. Bu yalnızca bilgidir: hiçbir şey emretmez, izin vermediğiniz hiçbir şeye izin vermez ve bir parola veya anahtar reddedilir. Bir istek en fazla 10 mesaj gönderir.",
       "wait_for_request": "Bu isteği, sizin başka bir isteğiniz bitene kadar duraklatır, varsayılan olarak bir saat ve en fazla bir gün, ardından cevabını okur. Bu sırada hiçbir maliyeti yoktur ve “Şimdi devam et” beklemeyi sonlandırır. İki istek asla birbirini beklemez.",
@@ -13692,9 +13699,9 @@
       },
       "feature_requests_together": {
         "name": "Birlikte çalışan istekler",
-        "about": "Bir kişinin istekleri birbirini görür, bulduklarını birbirine söyler, birbirini bekler ve işi yeni bir isteğe devreder. Asla bir kişiden diğerine ve asla özel isteklerle olmaz.",
+        "about": "Bir kişinin istekleri birbirini görür, bulduklarını birbirine söyler, birbirini bekler ve işi yeni bir isteğe devreder ve bir isteğin yardımcıları bulduklarını birbirine söyler. Asla bir kişiden diğerine ve asla özel bir istekle başka bir istek arasında.",
         "value_on": "Açık: her kişi kendi istekleri için kapatabilir",
-        "value_off": "Kapalı: her istek tek başına çalışır"
+        "value_off": "Kapalı: her istek ve her yardımcı tek başına çalışır"
       },
       "feature_openai_api": {
         "name": "Diğer programlar Bragnan ile bir model gibi konuşur",

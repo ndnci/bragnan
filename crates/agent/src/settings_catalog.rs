@@ -99,7 +99,8 @@ pub const CATALOG: &[Setting] = &[
     setting("requests_go_on", "agent", "goOnAlone.label", "How many times one request goes on by itself when it reaches a limit of the instance (steps, actions, tokens, time), instead of waiting for the person. Each time it may use as much again, so it can cost more; the budgets and the time the person gave still stop it. off: it waits for them each time.", Kind::Choice { values: &["off", "1", "2", "3", "5", "10"] }),
     setting("tasks_alone", "agent", "tasksAlone.label", "Bragnan begins by itself the tasks the person leaves to it, one at a time. Off: they are only marked “For Bragnan”, and it does one when they ask.", TOGGLE),
     setting("urgent", "agent", "urgent.setting.label", "Which of the person's other requests stop while one they marked as urgent works; they go on by themselves after it. all: every one of them. needed: as few as it takes for the urgent one to start at once. off: no request can be marked as urgent.", Kind::Choice { values: &URGENT }),
-    setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each request works alone.", TOGGLE),
+    setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each works alone.", TOGGLE),
+    setting("helpers_talk", "agent", "together.setting.helpers", "The helpers of one request tell each other what they find while they work. Off, each helper only knows which parts the others have.", TOGGLE),
     setting("automation_care", "agent", "automationCare.label", "Bragnan looks after the person's automations: after a few runs it proposes a better request or a calmer schedule, and it writes a corrected version of a program that keeps failing. Nothing changes before they accept.", TOGGLE),
     setting("memory_tidy", "agent", "memory.tidySetting.label", "What Bragnan does when it looks over the memory once a week: `propose`: the person answers each proposal; `apply`: memories that say the same are put together at once, and this can be undone; `off`: nothing. Nothing is ever forgotten without the person.", Kind::Choice { values: &bragnan_identity::preferences::MEMORY_TIDY }),
     setting("shortcuts", "general", "header.shortcuts", "Buttons in the bar at the top, between the search and the notifications, for rows of the avatar's menu. The person adds or removes one with the eye of its row in that menu, not on the Profile screen.", Kind::Shortcuts),
@@ -286,6 +287,7 @@ impl Snapshot {
             "tasks_alone" => json!(u.preferences.tasks_alone),
             "urgent" => json!(u.preferences.urgent),
             "requests_together" => json!(u.preferences.together),
+            "helpers_talk" => json!(u.preferences.helpers_talk),
             "automation_care" => json!(u.preferences.automation_care),
             "memory_tidy" => json!(u.preferences.memory_tidy),
             "shortcuts" if u.preferences.header.is_empty() => json!("none"),
@@ -474,6 +476,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "tasks_alone"
         | "urgent"
         | "requests_together"
+        | "helpers_talk"
         | "automation_care"
         | "memory_tidy"
         | "shortcuts"
@@ -517,6 +520,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "requests_together" => {
                     u.preferences = Some(PreferencesUpdate {
                         together: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "helpers_talk" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        helpers_talk: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

@@ -47,6 +47,7 @@
       "create_reminder": "Set a reminder",
       "create_task": "Create a task",
       "delegate": "Delegate a sub-task",
+      "tell_helpers": "Share between helpers",
       "other_requests": "See your other requests",
       "tell_request": "Message between requests",
       "wait_for_request": "Wait for another request",
@@ -620,6 +621,7 @@
       "refused": "Not part of the demo: on your own Bragnan, this works."
     },
     "run": {
+      "fileNumber": "File {n} of this message",
       "pause": "Pause",
       "resume": "Resume",
       "resumeNow": "Go on now",
@@ -697,6 +699,7 @@
       "budget": "Budget of this request…",
       "attachments": {
         "list": "Attachments",
+        "numberHint": "File {n}. Write “file {n}” in your message to talk about this one.",
         "viewNamed": "View {name}",
         "remove": "Remove",
         "removeTitle": "Remove this attachment?",
@@ -1596,6 +1599,7 @@
       "create_reminder": "Créer un rappel",
       "create_task": "Créer une tâche",
       "delegate": "Déléguer une sous-tâche",
+      "tell_helpers": "Échanger entre aides",
       "other_requests": "Voir vos autres demandes",
       "tell_request": "Message entre demandes",
       "wait_for_request": "Attendre une autre demande",
@@ -2169,6 +2173,7 @@
       "refused": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
     },
     "run": {
+      "fileNumber": "Fichier {n} de ce message",
       "pause": "Pause",
       "resume": "Reprendre",
       "resumeNow": "Reprendre maintenant",
@@ -2246,6 +2251,7 @@
       "budget": "Budget de cette demande…",
       "attachments": {
         "list": "Pièces jointes",
+        "numberHint": "Fichier {n}. Écrivez « fichier {n} » dans votre message pour parler de celui-ci.",
         "viewNamed": "Voir {name}",
         "remove": "Retirer",
         "removeTitle": "Retirer cette pièce jointe ?",
@@ -3145,6 +3151,7 @@
       "create_reminder": "Crear un recordatorio",
       "create_task": "Crear una tarea",
       "delegate": "Delegar una subtarea",
+      "tell_helpers": "Compartir entre ayudantes",
       "other_requests": "Ver tus otras solicitudes",
       "tell_request": "Mensaje entre solicitudes",
       "wait_for_request": "Esperar otra solicitud",
@@ -3718,6 +3725,7 @@
       "refused": "No forma parte de la demo: en tu propio Bragnan, funciona."
     },
     "run": {
+      "fileNumber": "Archivo {n} de este mensaje",
       "pause": "Pausar",
       "resume": "Reanudar",
       "resumeNow": "Continuar ahora",
@@ -3795,6 +3803,7 @@
       "budget": "Presupuesto de esta solicitud…",
       "attachments": {
         "list": "Archivos adjuntos",
+        "numberHint": "Archivo {n}. Escribe «archivo {n}» en tu mensaje para hablar de este.",
         "viewNamed": "Ver {name}",
         "remove": "Quitar",
         "removeTitle": "¿Quitar este archivo adjunto?",
@@ -4694,6 +4703,7 @@
       "create_reminder": "Impostare un promemoria",
       "create_task": "Creare un’attività",
       "delegate": "Delegare una sottoattività",
+      "tell_helpers": "Condividere tra aiutanti",
       "other_requests": "Vedi le tue altre richieste",
       "tell_request": "Messaggio tra richieste",
       "wait_for_request": "Aspetta un'altra richiesta",
@@ -5267,6 +5277,7 @@
       "refused": "Non fa parte della demo: sul tuo Bragnan funziona."
     },
     "run": {
+      "fileNumber": "File {n} di questo messaggio",
       "pause": "Pausa",
       "resume": "Riprendi",
       "resumeNow": "Procedi ora",
@@ -5344,6 +5355,7 @@
       "budget": "Budget di questa richiesta…",
       "attachments": {
         "list": "Allegati",
+        "numberHint": "File {n}. Scrivi «file {n}» nel messaggio per parlare di questo.",
         "viewNamed": "Visualizza {name}",
         "remove": "Rimuovi",
         "removeTitle": "Rimuovere questo allegato?",
@@ -6243,6 +6255,7 @@
       "create_reminder": "Eine Erinnerung einstellen",
       "create_task": "Eine Aufgabe anlegen",
       "delegate": "Eine Teilaufgabe delegieren",
+      "tell_helpers": "Unter Helfern austauschen",
       "other_requests": "Deine anderen Anfragen anzeigen",
       "tell_request": "Nachricht zwischen Anfragen",
       "wait_for_request": "Auf andere Anfrage warten",
@@ -6816,6 +6829,7 @@
       "refused": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
     },
     "run": {
+      "fileNumber": "Datei {n} dieser Nachricht",
       "pause": "Pausieren",
       "resume": "Fortsetzen",
       "resumeNow": "Jetzt fortfahren",
@@ -6893,6 +6907,7 @@
       "budget": "Budget dieser Anfrage…",
       "attachments": {
         "list": "Anhänge",
+        "numberHint": "Datei {n}. Schreib „Datei {n}“ in deine Nachricht, um diese zu meinen.",
         "viewNamed": "{name} ansehen",
         "remove": "Entfernen",
         "removeTitle": "Diesen Anhang entfernen?",
@@ -7792,6 +7807,7 @@
       "create_reminder": "Stel een herinnering in",
       "create_task": "Maak een taak",
       "delegate": "Delegeer een subtaak",
+      "tell_helpers": "Delen tussen helpers",
       "other_requests": "Je andere verzoeken bekijken",
       "tell_request": "Bericht tussen verzoeken",
       "wait_for_request": "Wachten op een ander verzoek",
@@ -8365,6 +8381,7 @@
       "refused": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
     },
     "run": {
+      "fileNumber": "Bestand {n} van dit bericht",
       "pause": "Pauzeren",
       "resume": "Hervatten",
       "resumeNow": "Nu doorgaan",
@@ -8442,6 +8459,7 @@
       "budget": "Budget van dit verzoek…",
       "attachments": {
         "list": "Bijlagen",
+        "numberHint": "Bestand {n}. Schrijf “bestand {n}” in je bericht om het over dit bestand te hebben.",
         "viewNamed": "{name} bekijken",
         "remove": "Verwijderen",
         "removeTitle": "Deze bijlage verwijderen?",
@@ -9341,6 +9359,7 @@
       "create_reminder": "Definir um lembrete",
       "create_task": "Criar uma tarefa",
       "delegate": "Delegar uma subtarefa",
+      "tell_helpers": "Partilhar entre ajudantes",
       "other_requests": "Ver os seus outros pedidos",
       "tell_request": "Mensagem entre pedidos",
       "wait_for_request": "Aguardar outro pedido",
@@ -9914,6 +9933,7 @@
       "refused": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
     },
     "run": {
+      "fileNumber": "Ficheiro {n} desta mensagem",
       "pause": "Pausar",
       "resume": "Retomar",
       "resumeNow": "Continuar agora",
@@ -9991,6 +10011,7 @@
       "budget": "Orçamento deste pedido…",
       "attachments": {
         "list": "Anexos",
+        "numberHint": "Ficheiro {n}. Escreva “ficheiro {n}” na sua mensagem para falar deste.",
         "viewNamed": "Visualizar {name}",
         "remove": "Remover",
         "removeTitle": "Remover este anexo?",
@@ -10890,6 +10911,7 @@
       "create_reminder": "Ställ in en påminnelse",
       "create_task": "Skapa en uppgift",
       "delegate": "Delegera en deluppgift",
+      "tell_helpers": "Dela mellan hjälparna",
       "other_requests": "Se dina andra förfrågningar",
       "tell_request": "Meddelande mellan förfrågningar",
       "wait_for_request": "Vänta på en annan förfrågan",
@@ -11463,6 +11485,7 @@
       "refused": "Ingår inte i demon: på din egen Bragnan fungerar detta."
     },
     "run": {
+      "fileNumber": "Fil {n} i det här meddelandet",
       "pause": "Pausa",
       "resume": "Återuppta",
       "resumeNow": "Fortsätt nu",
@@ -11540,6 +11563,7 @@
       "budget": "Budget för denna förfrågan…",
       "attachments": {
         "list": "Bilagor",
+        "numberHint": "Fil {n}. Skriv ”fil {n}” i ditt meddelande för att tala om den här.",
         "viewNamed": "Visa {name}",
         "remove": "Ta bort",
         "removeTitle": "Ta bort den här bilagan?",
@@ -12439,6 +12463,7 @@
       "create_reminder": "Indstil en påmindelse",
       "create_task": "Opret en opgave",
       "delegate": "Deleger en delopgave",
+      "tell_helpers": "Del mellem hjælperne",
       "other_requests": "Se dine andre anmodninger",
       "tell_request": "Besked mellem anmodninger",
       "wait_for_request": "Vent på en anden anmodning",
@@ -13012,6 +13037,7 @@
       "refused": "Ikke en del af demoen: på din egen Bragnan virker dette."
     },
     "run": {
+      "fileNumber": "Fil {n} i denne besked",
       "pause": "Pause",
       "resume": "Genoptag",
       "resumeNow": "Fortsæt nu",
@@ -13089,6 +13115,7 @@
       "budget": "Budget for denne anmodning…",
       "attachments": {
         "list": "Vedhæftede filer",
+        "numberHint": "Fil {n}. Skriv “fil {n}” i din besked for at tale om denne.",
         "viewNamed": "Vis {name}",
         "remove": "Fjern",
         "removeTitle": "Fjern denne vedhæftede fil?",
@@ -13988,6 +14015,7 @@
       "create_reminder": "Sett en påminnelse",
       "create_task": "Opprett en oppgave",
       "delegate": "Deleger en deloppgave",
+      "tell_helpers": "Del mellom hjelperne",
       "other_requests": "Se dine andre forespørsler",
       "tell_request": "Melding mellom forespørsler",
       "wait_for_request": "Vent på en annen forespørsel",
@@ -14561,6 +14589,7 @@
       "refused": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
     },
     "run": {
+      "fileNumber": "Fil {n} i denne meldingen",
       "pause": "Pause",
       "resume": "Gjenoppta",
       "resumeNow": "Fortsett nå",
@@ -14638,6 +14667,7 @@
       "budget": "Budsjett for denne forespørselen…",
       "attachments": {
         "list": "Vedlegg",
+        "numberHint": "Fil {n}. Skriv «fil {n}» i meldingen for å snakke om denne.",
         "viewNamed": "Vis {name}",
         "remove": "Fjern",
         "removeTitle": "Fjern dette vedlegget?",
@@ -15537,6 +15567,7 @@
       "create_reminder": "Aseta muistutus",
       "create_task": "Luo tehtävä",
       "delegate": "Delegoi alitehtävä",
+      "tell_helpers": "Jaa auttajien kesken",
       "other_requests": "Näe muut pyyntösi",
       "tell_request": "Viesti pyyntöjen välillä",
       "wait_for_request": "Odota toista pyyntöä",
@@ -16110,6 +16141,7 @@
       "refused": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
     },
     "run": {
+      "fileNumber": "Tämän viestin tiedosto {n}",
       "pause": "Keskeytä",
       "resume": "Jatka",
       "resumeNow": "Jatka nyt",
@@ -16187,6 +16219,7 @@
       "budget": "Tämän pyynnön budjetti…",
       "attachments": {
         "list": "Liitteet",
+        "numberHint": "Tiedosto {n}. Kirjoita viestiisi ”tiedosto {n}”, kun tarkoitat tätä.",
         "viewNamed": "Näytä {name}",
         "remove": "Poista",
         "removeTitle": "Poista tämä liite?",
@@ -17086,6 +17119,7 @@
       "create_reminder": "设置提醒",
       "create_task": "创建任务",
       "delegate": "委派子任务",
+      "tell_helpers": "在助手之间共享",
       "other_requests": "查看您的其他请求",
       "tell_request": "请求间消息",
       "wait_for_request": "等待另一个请求",
@@ -17659,6 +17693,7 @@
       "refused": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
     },
     "run": {
+      "fileNumber": "此消息的文件 {n}",
       "pause": "暂停",
       "resume": "继续",
       "resumeNow": "现在继续",
@@ -17736,6 +17771,7 @@
       "budget": "此请求的预算……",
       "attachments": {
         "list": "附件",
+        "numberHint": "文件 {n}。在消息中写“文件 {n}”即可指代这个文件。",
         "viewNamed": "查看 {name}",
         "remove": "移除",
         "removeTitle": "移除此附件？",
@@ -18635,6 +18671,7 @@
       "create_reminder": "リマインダーを設定する",
       "create_task": "タスクを作成する",
       "delegate": "サブタスクを委任する",
+      "tell_helpers": "ヘルパー間で共有する",
       "other_requests": "他のリクエストを表示",
       "tell_request": "リクエスト間のメッセージ",
       "wait_for_request": "別のリクエストを待機",
@@ -19208,6 +19245,7 @@
       "refused": "デモの一部ではありません。自分のBragnanでは機能します。"
     },
     "run": {
+      "fileNumber": "このメッセージのファイル {n}",
       "pause": "一時停止",
       "resume": "再開",
       "resumeNow": "続行",
@@ -19285,6 +19323,7 @@
       "budget": "このリクエストの予算…",
       "attachments": {
         "list": "添付ファイル",
+        "numberHint": "ファイル {n}。このファイルについて話すには、メッセージに「ファイル {n}」と書いてください。",
         "viewNamed": "{name} を表示",
         "remove": "削除",
         "removeTitle": "この添付ファイルを削除しますか？",
@@ -20184,6 +20223,7 @@
       "create_reminder": "알림 설정",
       "create_task": "작업 만들기",
       "delegate": "하위 작업 위임",
+      "tell_helpers": "도우미끼리 공유하기",
       "other_requests": "다른 요청 보기",
       "tell_request": "요청 간 메시지",
       "wait_for_request": "다른 요청 기다리기",
@@ -20757,6 +20797,7 @@
       "refused": "데모의 일부가 아닙니다: 자신의 Bragnan에서는 작동합니다."
     },
     "run": {
+      "fileNumber": "이 메시지의 파일 {n}",
       "pause": "일시 중지",
       "resume": "재개",
       "resumeNow": "지금 계속하세요",
@@ -20834,6 +20875,7 @@
       "budget": "이 요청의 예산…",
       "attachments": {
         "list": "첨부 파일",
+        "numberHint": "파일 {n}. 이 파일에 대해 말하려면 메시지에 “파일 {n}”이라고 쓰세요.",
         "viewNamed": "{name} 보기",
         "remove": "제거",
         "removeTitle": "이 첨부 파일을 제거하시겠습니까?",
@@ -21733,6 +21775,7 @@
       "create_reminder": "تعيين تذكير",
       "create_task": "إنشاء مهمة",
       "delegate": "تفويض مهمة فرعية",
+      "tell_helpers": "التبادل بين المساعدين",
       "other_requests": "عرض طلباتك الأخرى",
       "tell_request": "رسالة بين الطلبات",
       "wait_for_request": "انتظار طلب آخر",
@@ -22306,6 +22349,7 @@
       "refused": "ليس جزءًا من العرض التوضيحي: على Bragnan الخاص بك، هذا يعمل."
     },
     "run": {
+      "fileNumber": "الملف {n} من هذه الرسالة",
       "pause": "إيقاف مؤقت",
       "resume": "استئناف",
       "resumeNow": "المتابعة الآن",
@@ -22383,6 +22427,7 @@
       "budget": "ميزانية هذا الطلب…",
       "attachments": {
         "list": "المرفقات",
+        "numberHint": "الملف {n}. اكتب “الملف {n}” في رسالتك للحديث عن هذا الملف.",
         "viewNamed": "عرض {name}",
         "remove": "إزالة",
         "removeTitle": "إزالة هذا المرفق؟",
@@ -23282,6 +23327,7 @@
       "create_reminder": "रिमाइंडर सेट करें",
       "create_task": "कार्य बनाएं",
       "delegate": "उप-कार्य सौंपें",
+      "tell_helpers": "सहायकों के बीच साझा करें",
       "other_requests": "अपने अन्य अनुरोध देखें",
       "tell_request": "अनुरोधों के बीच संदेश",
       "wait_for_request": "किसी अन्य अनुरोध की प्रतीक्षा करें",
@@ -23855,6 +23901,7 @@
       "refused": "डेमो का हिस्सा नहीं: अपने स्वयं के Bragnan पर, यह काम करता है।"
     },
     "run": {
+      "fileNumber": "इस संदेश की फ़ाइल {n}",
       "pause": "रोकें",
       "resume": "जारी रखें",
       "resumeNow": "अब आगे बढ़ें",
@@ -23932,6 +23979,7 @@
       "budget": "इस अनुरोध का बजट…",
       "attachments": {
         "list": "संलग्नक",
+        "numberHint": "फ़ाइल {n}। इसके बारे में बात करने के लिए अपने संदेश में “फ़ाइल {n}” लिखें।",
         "viewNamed": "{name} देखें",
         "remove": "हटाएँ",
         "removeTitle": "यह संलग्नक हटाएँ?",
@@ -24831,6 +24879,7 @@
       "create_reminder": "Xatırlatma təyin et",
       "create_task": "Tapşırıq yarat",
       "delegate": "Alt tapşırığı həvalə et",
+      "tell_helpers": "Köməkçilər arasında paylaş",
       "other_requests": "Digər sorğularınıza baxın",
       "tell_request": "Sorğular arasında mesaj",
       "wait_for_request": "Başqa bir sorğunu gözləyin",
@@ -25404,6 +25453,7 @@
       "refused": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
     },
     "run": {
+      "fileNumber": "Bu mesajın {n} nömrəli faylı",
       "pause": "Fasilə",
       "resume": "Davam et",
       "resumeNow": "İndi davam et",
@@ -25481,6 +25531,7 @@
       "budget": "Bu sorğunun büdcəsi…",
       "attachments": {
         "list": "Əlavələr",
+        "numberHint": "Fayl {n}. Bundan danışmaq üçün mesajınızda “fayl {n}” yazın.",
         "viewNamed": "{name} faylına bax",
         "remove": "Sil",
         "removeTitle": "Bu əlavəni silək?",
@@ -26380,6 +26431,7 @@
       "create_reminder": "Սահմանել հիշեցում",
       "create_task": "Ստեղծել առաջադրանք",
       "delegate": "Պատվիրակել ենթաառաջադրանք",
+      "tell_helpers": "Կիսվել օգնականների միջև",
       "other_requests": "Տեսնել ձեր մյուս հարցումները",
       "tell_request": "Հաղորդագրություն հարցումների միջև",
       "wait_for_request": "Սպասել մեկ այլ հարցման",
@@ -26953,6 +27005,7 @@
       "refused": "Դեմոյի մաս չէ. Ձեր սեփական Bragnan-ում սա աշխատում է։"
     },
     "run": {
+      "fileNumber": "Այս հաղորդագրության ֆայլ {n}",
       "pause": "Դադարեցնել",
       "resume": "Շարունակել",
       "resumeNow": "Շարունակել հիմա",
@@ -27030,6 +27083,7 @@
       "budget": "Այս հարցման բյուջեն…",
       "attachments": {
         "list": "Կցումներ",
+        "numberHint": "Ֆայլ {n}։ Այս ֆայլի մասին խոսելու համար հաղորդագրության մեջ գրեք «ֆայլ {n}»։",
         "viewNamed": "Դիտել {name}",
         "remove": "Հեռացնել",
         "removeTitle": "Հեռացնել այս կցումը?",
@@ -27929,6 +27983,7 @@
       "create_reminder": "შეხსენების დაყენება",
       "create_task": "დავალების შექმნა",
       "delegate": "ქვე-დავალების დელეგირება",
+      "tell_helpers": "დამხმარეებს შორის გაზიარება",
       "other_requests": "თქვენი სხვა მოთხოვნების ნახვა",
       "tell_request": "შეტყობინება მოთხოვნებს შორის",
       "wait_for_request": "სხვა მოთხოვნის ლოდინი",
@@ -28502,6 +28557,7 @@
       "refused": "არ არის დემოს ნაწილი: თქვენს საკუთარ Bragnan-ზე ეს მუშაობს."
     },
     "run": {
+      "fileNumber": "ამ შეტყობინების ფაილი {n}",
       "pause": "პაუზა",
       "resume": "განახლება",
       "resumeNow": "გაგრძელება",
@@ -28579,6 +28635,7 @@
       "budget": "ამ მოთხოვნის ბიუჯეტი…",
       "attachments": {
         "list": "დანართები",
+        "numberHint": "ფაილი {n}. ამ ფაილზე სასაუბროდ შეტყობინებაში დაწერეთ „ფაილი {n}“.",
         "viewNamed": "{name}-ის ნახვა",
         "remove": "წაშლა",
         "removeTitle": "წავშალოთ ეს დანართი?",
@@ -29478,6 +29535,7 @@
       "create_reminder": "Bir hatırlatıcı ayarla",
       "create_task": "Bir görev oluştur",
       "delegate": "Bir alt görevi devret",
+      "tell_helpers": "Yardımcılar arasında paylaş",
       "other_requests": "Diğer isteklerinizi görün",
       "tell_request": "İstekler arası mesaj",
       "wait_for_request": "Başka bir isteği bekleyin",
@@ -30051,6 +30109,7 @@
       "refused": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
     },
     "run": {
+      "fileNumber": "Bu mesajın {n}. dosyası",
       "pause": "Duraklat",
       "resume": "Devam et",
       "resumeNow": "Şimdi devam et",
@@ -30128,6 +30187,7 @@
       "budget": "Bu isteğin bütçesi…",
       "attachments": {
         "list": "Ekler",
+        "numberHint": "Dosya {n}. Bundan söz etmek için mesajınıza “dosya {n}” yazın.",
         "viewNamed": "{name} dosyasını görüntüle",
         "remove": "Kaldır",
         "removeTitle": "Bu eki kaldırmak istiyor musunuz?",
@@ -31027,6 +31087,7 @@
       "create_reminder": "Установить напоминание",
       "create_task": "Создать задачу",
       "delegate": "Делегировать подзадачу",
+      "tell_helpers": "Обмен между помощниками",
       "other_requests": "Посмотреть другие ваши запросы",
       "tell_request": "Сообщение между запросами",
       "wait_for_request": "Ожидание другого запроса",
@@ -31600,6 +31661,7 @@
       "refused": "Не является частью демо: на вашем собственном Bragnan это работает."
     },
     "run": {
+      "fileNumber": "Файл {n} этого сообщения",
       "pause": "Пауза",
       "resume": "Возобновить",
       "resumeNow": "Продолжить сейчас",
@@ -31677,6 +31739,7 @@
       "budget": "Бюджет этого запроса…",
       "attachments": {
         "list": "Вложения",
+        "numberHint": "Файл {n}. Напишите «файл {n}» в сообщении, чтобы сослаться на него.",
         "viewNamed": "Просмотреть {name}",
         "remove": "Удалить",
         "removeTitle": "Удалить это вложение?",
@@ -32576,6 +32639,7 @@
       "create_reminder": "Встановити нагадування",
       "create_task": "Створити завдання",
       "delegate": "Делегувати підзавдання",
+      "tell_helpers": "Обмін між помічниками",
       "other_requests": "Переглянути інші ваші запити",
       "tell_request": "Повідомлення між запитами",
       "wait_for_request": "Чекати на інший запит",
@@ -33149,6 +33213,7 @@
       "refused": "Не є частиною демо: на вашому власному Bragnan це працює."
     },
     "run": {
+      "fileNumber": "Файл {n} цього повідомлення",
       "pause": "Пауза",
       "resume": "Продовжити",
       "resumeNow": "Продовжити зараз",
@@ -33226,6 +33291,7 @@
       "budget": "Бюджет цього запиту…",
       "attachments": {
         "list": "Вкладення",
+        "numberHint": "Файл {n}. Напишіть «файл {n}» у повідомленні, щоб послатися на нього.",
         "viewNamed": "Переглянути {name}",
         "remove": "Видалити",
         "removeTitle": "Видалити це вкладення?",

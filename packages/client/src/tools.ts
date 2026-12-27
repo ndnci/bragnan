@@ -9,6 +9,7 @@ export const TOOL_GROUPS = {
     "get_current_time",
     "update_plan",
     "delegate",
+    "tell_helpers",
     "other_requests",
     "tell_request",
     "wait_for_request",

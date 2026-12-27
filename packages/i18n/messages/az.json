@@ -202,6 +202,7 @@
     "tooLong": "Mesaj ən çox {max, number} simvol ola bilər: onu {over, number} simvol qısaldın.",
     "attachments": {
       "list": "Əlavələr",
+      "numberHint": "Fayl {n}. Bundan danışmaq üçün mesajınızda “fayl {n}” yazın.",
       "view": "Bax",
       "viewTab": "Yeni tabda bax",
       "viewNamed": "{name} faylına bax",
@@ -2183,6 +2184,7 @@
       "hypothesis": "təxmin"
     },
     "attached": "Əlavə edilmiş fayllar",
+    "fileNumber": "Bu mesajın {n} nömrəli faylı",
     "filed": {
       "moved": "Bu başqa bir şey haqqındadır, ona görə də Bragnan onu sizin “{title}” mövzusu altında faylladı.",
       "openedNew": "Bu başqa bir şey haqqındadır, ona görə də Bragnan bunun üçün bir mövzu açdı: “{title}”.",
@@ -3236,9 +3238,11 @@
     "handedByUnnamed": "Digər sorğunuz tərəfindən təhvil verildi",
     "setting": {
       "title": "Birlikdə işləyən sorğular",
-      "about": "Sorğularınız bir-birini görə bilər, tapdıqlarını bir-birinə deyə bilər, bir-birini gözləyə bilər və bir iş parçasını yeni bir sorğuya təhvil verə bilər. Bütün bunları onların addımlarında görürsünüz. Şəxsi sorğular ayrı qalır.",
+      "about": "Sorğularınız bir-birini görə bilər, tapdıqlarını bir-birinə deyə bilər, bir-birini gözləyə bilər və iş parçasını yeni bir sorğuya ötürə bilər. Bir sorğunun köməkçiləri də tapdıqlarını bir-birinə deyirlər. Siz bunların hamısını onların addımlarında görürsünüz. Şəxsi sorğular digərlərindən ayrı qalır.",
       "label": "Sorğularım birlikdə işləyir",
-      "help": "Söndürülüb, hər sorğu tək işləyir.",
+      "help": "Söndürülmüş halda, hər bir sorğu tək işləyir.",
+      "helpers": "Bir sorğunun köməkçiləri tapdıqlarını bir-birinə deyirlər",
+      "helpersHelp": "Birinin tapdığı digərlərinə onlar işləyərkən çatır. Söndürülmüş halda, hər bir köməkçi tək işləyir.",
       "offHere": "Administrator bunu hamı üçün söndürdü."
     }
   },
@@ -12290,6 +12294,7 @@
       "create_reminder": "Xatırlatma təyin et",
       "create_task": "Tapşırıq yarat",
       "delegate": "Alt tapşırığı həvalə et",
+      "tell_helpers": "Köməkçilər arasında paylaş",
       "other_requests": "Digər sorğularınıza baxın",
       "tell_request": "Sorğular arasında mesaj",
       "wait_for_request": "Başqa bir sorğunu gözləyin",
@@ -12459,6 +12464,7 @@
       "create_reminder": "Müəyyən vaxtda, bir dəfə və ya müntəzəm olaraq bir şeyi xatırladır.",
       "create_task": "Tarix, prioritet, siyahı və ya xatırlatma ilə tapşırıq əlavə edir.",
       "delegate": "İşin bir hissəsini eyni icazələrlə köməkçiyə verir.",
+      "tell_helpers": "Köməkçiyə eyni sorğunun digərlərinə tapdıqlarını deməyə imkan verir.",
       "other_requests": "Digər sorğularınızın nə etdiyinə və ya nə tapdığına baxır.",
       "tell_request": "Digər sorğunuzdan birinə ehtiyacı olan bir şeyi deyir.",
       "wait_for_request": "Digər sorğunuzun bitməsini gözləyir, sonra onun nəticəsini istifadə edir.",
@@ -12628,6 +12634,7 @@
       "create_reminder": "Verdiyiniz vaxtda sizə bir şeyi xatırladır, bir dəfə və ya hər gün, iş günü, həftə və ya ay. Xatırlatmalar altında gəlir və telefonunuza və söhbətlərinizə bağlı olduqda gəlir.",
       "create_task": "Sizin üçün tapşırıq əlavə edir, qeydlər, tarix, prioritet, siyahı, etiketlər, xatırlatma və ya ana tapşırıq ilə. İstəmədiyiniz tapşırıq yalnız təklif olunur: onu qəbul edənədək gələnlər qutunuzda gözləyir.",
       "delegate": "Daha böyük bir tapşırığın müstəqil hissəsini köməkçiyə verir, ayrıca işləmək üçün. Köməkçi eyni icazələrə malikdir, heç vaxt daha çox deyil və sizdən heç nə təsdiqləməyi istəyə bilməz.",
+      "tell_helpers": "Bir sorğunun köməkçiləri yan-yana işləyirlər. Bununla, biri digərlərinə onların hissəsini dəyişdirən və ya onları işdən azad edən bir şey deyir: bir fakt, artıq oxunmuş səhifə, bir çıxılmaz vəziyyət. Onlar növbəti addımlarından əvvəl bunu oxuyurlar. Siz bunu hər birinin addımlarında görürsünüz. Bu, yalnız məlumatdır: heç nə əmr etmir, icazə vermədiyiniz heç nəyə icazə vermir, heç vaxt sorğunu tərk etmir və şifrə və ya açar rədd edilir. Bir köməkçi yalnız bir neçə göndərir və onlar qısadır.",
       "other_requests": "Son bir gündə davam edən və ya bitmiş sorğularınızın siyahısını verir: onların başlığı, nə soruşduğunuz və harada olduqları. Yalnız öz sorğularınızı oxuyur, heç vaxt şəxsi olanları oxumur və heç nəyi dəyişmir.",
       "tell_request": "Davam edən digər sorğunuzdan birinə bir neçə söz əlavə edir, o da növbəti addımından əvvəl onları oxuyur: tapılan bir şey, yaradılmış bir fayl, verdiyiniz bir qərar. Mesajı hər ikisinin addımlarında görürsünüz. Bu yalnız məlumatdır: heç nə əmr etmir, icazə vermədiyiniz heç nəyə icazə vermir və şifrə və ya açar rədd edilir. Bir sorğu ən çox 10 mesaj göndərir.",
       "wait_for_request": "Bu sorğunu digər sorğunuz bitənə qədər dayandırır, standart olaraq bir saat və ən çox bir gün, sonra onun cavabını oxuyur. Bu vaxt heç bir xərc tələb etmir və “İndi davam et” gözləməni bitirir. İki sorğu heç vaxt bir-birini gözləmir.",
@@ -13692,9 +13699,9 @@
       },
       "feature_requests_together": {
         "name": "Birlikdə işləyən sorğular",
-        "about": "Bir şəxsin sorğuları bir-birini görür, tapdıqlarını bir-birinə deyir, bir-birini gözləyir və işi yeni bir sorğuya təhvil verir. Heç vaxt bir şəxsdən digərinə və heç vaxt şəxsi sorğularla deyil.",
+        "about": "Bir şəxsin sorğuları bir-birini görür, tapdıqlarını bir-birinə deyir, bir-birini gözləyir və işi yeni bir sorğuya ötürür, və bir sorğunun köməkçiləri tapdıqlarını bir-birinə deyirlər. Heç vaxt bir şəxsdən digərinə və heç vaxt şəxsi sorğu ilə digəri arasında deyil.",
         "value_on": "Açıq: hər bir şəxs öz sorğuları üçün onu söndürə bilər",
-        "value_off": "Söndürülüb: hər sorğu tək işləyir"
+        "value_off": "Söndürülmüş: hər bir sorğu və hər bir köməkçi tək işləyir."
       },
       "feature_openai_api": {
         "name": "Digər tətbiqlər Bragnan ilə modelə olduğu kimi danışır",

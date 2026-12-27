@@ -126,7 +126,7 @@ function shared() {
             run: {
               ...only(
                 web.run,
-                "pause resume resumeNow paused pauseRequested givesWay givesWayUnnamed waitsFor waitsForUnnamed stopping thinking success",
+                "fileNumber pause resume resumeNow paused pauseRequested givesWay givesWayUnnamed waitsFor waitsForUnnamed stopping thinking success",
               ),
               ...only(web.run.say, "queued held doing answering concluding done"),
               trap: web.run.trap,
@@ -140,7 +140,7 @@ function shared() {
               ),
               attachments: only(
                 web.composer.attachments,
-                "list viewNamed remove removeTitle removeBody insert insertNamed insertTooLong pastedText see characters cut tooMany",
+                "list numberHint viewNamed remove removeTitle removeBody insert insertNamed insertTooLong pastedText see characters cut tooMany",
               ),
               recent: only(web.composer.recent, "open title search empty noMatch error topic"),
               voice: only(web.composer.voice, "label starting transcribing finish cancel elapsed nothing"),

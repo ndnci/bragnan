@@ -44,7 +44,7 @@ The computer then has a session of its own. You see it in **Devices**, where you
 | `/new` | start a new topic with the next message |
 | `/topic The trip` | talk about this topic |
 | `/edit A trip to Porto` | ask your last message again in other words; `/back` returns to the version before |
-| `/attach report.pdf` | send a file with the next message |
+| `/attach report.pdf` | send a file with the next message; several are numbered, for “file 2” in your words |
 | `/model <name>` | choose the model of the next messages |
 | `/start` | you do not know where to begin: your assistant gets to know you in a few questions |
 | `/deep` | make the next message a deep research |

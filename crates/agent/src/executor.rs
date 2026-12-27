@@ -61,6 +61,7 @@ use crate::feature_requests::Here;
 use crate::given;
 use crate::grants;
 use crate::health_data;
+use crate::helpers;
 use crate::interpreting::Languages;
 use crate::memory::{self, Embedders, Recall};
 use crate::model_choice::{self, ChosenBy, Refusal};
@@ -762,7 +763,9 @@ fn spoke_already(messages: &[ChatMessage]) -> bool {
                 || m.parts.iter().any(|p| match p {
                     Part::ToolResult { .. } => true,
                     Part::Text { text } => {
-                        text.starts_with(runs::STEER_PREFIX) || text.starts_with(together::WORDS_PREFIX)
+                        [runs::STEER_PREFIX, together::WORDS_PREFIX, helpers::WORDS_PREFIX]
+                            .iter()
+                            .any(|p| text.starts_with(p))
                     }
                     _ => false,
                 })
@@ -2519,6 +2522,10 @@ impl AgentLoop<'_> {
                     CallsOutcome::Held(None) => return self.pause_here(run).await,
                     CallsOutcome::Held(Some(rule)) => return self.hold_at_limit(run, rule).await,
                 }
+            }
+            // What the other helpers found meanwhile (ADR-0188).
+            if helpers::hear(self.db, self.scope, run).await.map_err(retry)? {
+                continue;
             }
 
             let controls = runs::controls(self.db, self.scope, self.control_run)
@@ -4929,14 +4936,14 @@ impl AgentLoop<'_> {
             .and_then(Value::as_str)
             .unwrap_or_default()
             .to_string();
-        let goal = crate::helpers::goal(args.get("title").and_then(Value::as_str), &task);
+        let goal = helpers::goal(args.get("title").and_then(Value::as_str), &task);
         let requested: BTreeSet<String> = args
             .get("tools")
             .and_then(Value::as_array)
             .map(|a| a.iter().filter_map(Value::as_str).map(str::to_string).collect())
             .unwrap_or_default();
         // Never more than the parent: intersect, and no delegation, plan or research of its own.
-        let offered: BTreeSet<String> = requested
+        let mut offered: BTreeSet<String> = requested
             .intersection(parent_offered)
             .filter(|n| {
                 ![DELEGATE, UPDATE_PLAN, FIND_TOOLS, RESEARCH_MODE, SHARE_PROGRESS].contains(&n.as_str())
@@ -4944,6 +4951,18 @@ impl AgentLoop<'_> {
             })
             .cloned()
             .collect();
+        // Those that work beside it (ADR-0188): it leaves them their part, and tells them what it finds.
+        let turn = turns::load(self.db, self.scope, run.id).await.map_err(retry)?;
+        let beside = helpers::others(&pending_calls(&turn), args);
+        let tells = !beside.is_empty()
+            && !self.bare
+            && !offered.is_empty()
+            && self.registry.get(helpers::TELL_HELPERS).is_some()
+            && helpers::speak(self.db, self.scope).await.map_err(retry)?;
+        if tells {
+            offered.insert(helpers::TELL_HELPERS.to_owned());
+        }
+        let task = helpers::with_others(&task, &beside, tells);
         let found = runs::child_of_step(self.db, self.scope, step)
             .await
             .map_err(retry)?;

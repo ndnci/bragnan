@@ -202,6 +202,7 @@
     "tooLong": "En melding kan ha maks {max, number} tegn: forkort den med {over, number}.",
     "attachments": {
       "list": "Vedlegg",
+      "numberHint": "Fil {n}. Skriv «fil {n}» i meldingen for å snakke om denne.",
       "view": "Vis",
       "viewTab": "Vis i ny fane",
       "viewNamed": "Vis {name}",
@@ -2183,6 +2184,7 @@
       "hypothesis": "gjetning"
     },
     "attached": "Vedlagte filer",
+    "fileNumber": "Fil {n} i denne meldingen",
     "filed": {
       "moved": "Dette handler om noe annet, så Bragnan arkiverte det under emnet ditt «{title}».",
       "openedNew": "Dette handler om noe annet, så Bragnan åpnet et emne for det: «{title}».",
@@ -3236,9 +3238,11 @@
     "handedByUnnamed": "Overlatt av en annen av dine forespørsler",
     "setting": {
       "title": "Forespørsler som jobber sammen",
-      "about": "Dine forespørsler kan se hverandre, fortelle hverandre hva de fant, vente på hverandre, og overlevere et stykke arbeid til en ny forespørsel. Du ser alt i stegene deres. Private forespørsler holdes adskilt.",
+      "about": "Dine forespørsler kan se hverandre, fortelle hverandre hva de fant, vente på hverandre og overlevere arbeid til en ny forespørsel. Hjelperne til en forespørsel forteller også hverandre hva de finner. Du ser alt i stegene deres. Private forespørsler holdes adskilt fra de andre.",
       "label": "Mine forespørsler jobber sammen",
-      "help": "Av: hver forespørsel jobber alene.",
+      "help": "Av: hver forespørsel arbeider alene.",
+      "helpers": "Hjelperne til en forespørsel forteller hverandre hva de finner",
+      "helpersHelp": "Det den ene finner, når de andre mens de arbeider. Av: hver hjelper arbeider alene.",
       "offHere": "En administrator har slått dette av for alle."
     }
   },
@@ -12290,6 +12294,7 @@
       "create_reminder": "Sett en påminnelse",
       "create_task": "Opprett en oppgave",
       "delegate": "Deleger en deloppgave",
+      "tell_helpers": "Del mellom hjelperne",
       "other_requests": "Se dine andre forespørsler",
       "tell_request": "Melding mellom forespørsler",
       "wait_for_request": "Vent på en annen forespørsel",
@@ -12459,6 +12464,7 @@
       "create_reminder": "Minner deg på noe på et gitt tidspunkt, én gang eller regelmessig.",
       "create_task": "Legger til en oppgave med en dato, prioritet, liste eller påminnelse.",
       "delegate": "Gir én del av arbeidet til en hjelper, med de samme tillatelsene.",
+      "tell_helpers": "Lar en hjelper fortelle de andre i samme forespørsel hva den fant.",
       "other_requests": "Ser på hva dine andre forespørsler gjør, eller hva de fant.",
       "tell_request": "Forteller en annen av dine forespørsler noe den trenger.",
       "wait_for_request": "Venter på at en annen av dine forespørsler skal avsluttes, og bruker deretter resultatet.",
@@ -12628,6 +12634,7 @@
       "create_reminder": "Minner deg på noe på det tidspunktet du gir, én gang eller hver dag, ukedag, uke eller måned. Det kommer under Påminnelser, og på telefonen og chatter når de er tilkoblet.",
       "create_task": "Legger til en oppgave for deg, med notater, en dato, en prioritet, en liste, etiketter, en påminnelse eller en overordnet oppgave. En oppgave du ikke ba om blir bare foreslått: den venter i innboksen din til du godtar den.",
       "delegate": "Gir en uavhengig del av en større oppgave til en hjelper, for å jobbe med den separat. Hjelperen har de samme tillatelsene, aldri flere, og kan ikke be deg om å godkjenne noe.",
+      "tell_helpers": "Hjelperne til en forespørsel arbeider side om side. Med dette forteller en hjelper de andre noe som endrer deres del eller sparer dem for arbeid: et faktum, en allerede lest side, en blindvei. De leser det før neste steg. Du ser det i stegene til hver enkelt. Det er kun informasjon: det beordrer ingenting, tillater ingenting du ikke har tillatt, forlater aldri forespørselen, og et passord eller en nøkkel blir avvist. En hjelper sender bare noen få, og de er korte.",
       "other_requests": "Gir listen over dine forespørsler som pågår eller er avsluttet det siste døgnet: titlene, hva du spurte om, og hvor de er. Den leser kun dine egne forespørsler, aldri private, og endrer ingenting.",
       "tell_request": "Legger til noen få ord til en annen av dine pågående forespørsler, som leser dem før neste steg: noe funnet, en fil laget, en beslutning du tok. Du ser meldingen i stegene til begge. Det er kun informasjon: den beordrer ingenting, tillater ingenting du ikke har tillatt, og et passord eller en nøkkel blir avvist. En forespørsel sender maksimalt 10 meldinger.",
       "wait_for_request": "Pauser denne forespørselen til en annen av dine avsluttes, én time som standard og maksimalt ett døgn, og leser deretter svaret. Det koster ingenting i mellomtiden, og «Fortsett nå» avslutter ventingen. To forespørsler venter aldri på hverandre.",
@@ -13692,9 +13699,9 @@
       },
       "feature_requests_together": {
         "name": "Forespørsler som jobber sammen",
-        "about": "Forespørslene til én person ser hverandre, forteller hverandre hva de fant, venter på hverandre og overleverer arbeid til en ny forespørsel. Aldri fra én person til en annen, og aldri med private forespørsler.",
+        "about": "Forespørslene til én person ser hverandre, forteller hverandre hva de fant, venter på hverandre og overleverer arbeid til en ny forespørsel, og hjelperne til en forespørsel forteller hverandre hva de finner. Aldri fra én person til en annen, og aldri mellom en privat forespørsel og en annen.",
         "value_on": "På: hver person kan slå det av for sine egne forespørsler",
-        "value_off": "Av: hver forespørsel jobber alene"
+        "value_off": "Av: hver forespørsel og hver hjelper arbeider alene"
       },
       "feature_openai_api": {
         "name": "Andre programmer snakker med Bragnan som til en modell",

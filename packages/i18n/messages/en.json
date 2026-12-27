@@ -202,6 +202,7 @@
     "tooLong": "A message takes {max, number} characters at most: shorten it by {over, number}.",
     "attachments": {
       "list": "Attachments",
+      "numberHint": "File {n}. Write “file {n}” in your message to talk about this one.",
       "view": "View",
       "viewTab": "View in a new tab",
       "viewNamed": "View {name}",
@@ -2183,6 +2184,7 @@
       "hypothesis": "guess"
     },
     "attached": "Attached files",
+    "fileNumber": "File {n} of this message",
     "filed": {
       "moved": "This is about something else, so Bragnan filed it under your topic “{title}”.",
       "openedNew": "This is about something else, so Bragnan opened a topic for it: “{title}”.",
@@ -3236,9 +3238,11 @@
     "handedByUnnamed": "Handed over by another of your requests",
     "setting": {
       "title": "Requests that work together",
-      "about": "Your requests can see each other, tell each other what they found, wait for one another, and hand a piece of work over to a new request. You see all of it in their steps. Private requests stay apart.",
+      "about": "Your requests can see each other, tell each other what they found, wait for one another, and hand a piece of work over to a new request. The helpers of one request tell each other what they find too. You see all of it in their steps. Private requests stay apart from the others.",
       "label": "My requests work together",
       "help": "Off, each request works alone.",
+      "helpers": "The helpers of a request tell each other what they find",
+      "helpersHelp": "What one finds reaches the others while they work. Off, each helper works alone.",
       "offHere": "An administrator turned this off for everyone."
     }
   },
@@ -12290,6 +12294,7 @@
       "create_reminder": "Set a reminder",
       "create_task": "Create a task",
       "delegate": "Delegate a sub-task",
+      "tell_helpers": "Share between helpers",
       "other_requests": "See your other requests",
       "tell_request": "Message between requests",
       "wait_for_request": "Wait for another request",
@@ -12459,6 +12464,7 @@
       "create_reminder": "Reminds you of something at a given time, once or regularly.",
       "create_task": "Adds a task, with a date, a priority, a list or a reminder.",
       "delegate": "Gives one part of the work to a helper, with the same permissions.",
+      "tell_helpers": "Lets a helper tell the others of the same request what it found.",
       "other_requests": "Looks at what your other requests are doing, or what they found.",
       "tell_request": "Tells another of your requests something it needs.",
       "wait_for_request": "Waits for another of your requests to end, then uses its result.",
@@ -12628,6 +12634,7 @@
       "create_reminder": "Reminds you of something at the time you give, once or every day, weekday, week or month. It arrives under Reminders, and on your phone and chats when they are connected.",
       "create_task": "Adds a task for you, with notes, a date, a priority, a list, labels, a reminder or a parent task. A task you did not ask for is only proposed: it waits in your inbox until you accept it.",
       "delegate": "Gives an independent part of a larger task to a helper, to work on it apart. The helper has the same permissions, never more, and cannot ask you to approve anything.",
+      "tell_helpers": "The helpers of one request work side by side. With this, one tells the others something that changes their part or spares them work: a fact, a page already read, a dead end. They read it before their next step. You see it in the steps of each. It is only information: it orders nothing, allows nothing you did not allow, never leaves the request, and a password or a key is refused. A helper sends only a few, and they are short.",
       "other_requests": "Gives the list of your requests in progress or ended in the last day: their title, what you asked, and where they are. It reads only your own requests, never private ones, and changes nothing.",
       "tell_request": "Adds a few words to another of your requests in progress, which reads them before its next step: something found, a file made, a decision you took. You see the message in the steps of both. It is only information: it orders nothing, allows nothing you did not allow, and a password or a key is refused. A request sends 10 messages at most.",
       "wait_for_request": "Pauses this request until another of yours ends, one hour by default and one day at most, then reads its answer. It costs nothing meanwhile, and “Go on now” ends the wait. Two requests never wait for each other.",
@@ -13692,9 +13699,9 @@
       },
       "feature_requests_together": {
         "name": "Requests that work together",
-        "about": "The requests of one person see each other, tell each other what they found, wait for one another and hand work over to a new request. Never from one person to another, and never with private requests.",
+        "about": "The requests of one person see each other, tell each other what they found, wait for one another and hand work over to a new request, and the helpers of a request tell each other what they find. Never from one person to another, and never between a private request and another one.",
         "value_on": "On: each person can turn it off for their own requests",
-        "value_off": "Off: each request works alone"
+        "value_off": "Off: each request and each helper works alone"
       },
       "feature_openai_api": {
         "name": "Other programs talk to Bragnan like to a model",

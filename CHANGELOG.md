@@ -6,7 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Helpers that work together
+- **The helpers of a big request tell each other what they find.** Each one knows what the others are doing and leaves it to them. When one finds
+  something that changes the work of another, or a page already read, the others know it before their next step, and you see it in the steps of
+  each. On at first, with a switch of its own in **My Bragnan → Assistant**. In our trials it made requests neither faster nor cheaper.
+
+### Your files
+- **Files sent together are numbered**, from two on: a small number on each one, while you write and once it is sent. Write “file 2” and Bragnan
+  knows which one you mean, on the web, on the phone and in the terminal.
 
 ## 0.21.0 — 2026-12-27
 

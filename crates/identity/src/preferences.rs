@@ -35,6 +35,8 @@ pub struct Preferences {
     /// Their requests see each other, tell each other what they found, wait for one another and hand work over
     /// (ADR-0173).
     pub together: bool,
+    /// The helpers of one request tell each other what they find (ADR-0188).
+    pub helpers_talk: bool,
     /// What this person corrects by hand teaches their assistant (ADR-0134). Off, nothing is learned from it
     /// and nothing learned from it is used, whatever the ones below say.
     pub corrections: bool,
@@ -145,6 +147,7 @@ impl Default for Preferences {
             topics: TOPICS[0].into(),
             urgent: URGENT[0].into(),
             together: true,
+            helpers_talk: true,
             corrections: true,
             corrections_topics: true,
             corrections_files: true,
@@ -212,6 +215,8 @@ pub struct PreferencesUpdate {
     pub urgent: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub together: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub helpers_talk: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub corrections: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
