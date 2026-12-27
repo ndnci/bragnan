@@ -4267,7 +4267,13 @@
       "deleteNamed": "リマインダー {text} をキャンセル",
       "deleteConfirm": "リマインダー「{text}」をキャンセルしますか？"
     },
-    "proposalsTitle": "人からの質問"
+    "proposalsTitle": "人からの質問",
+    "again": {
+      "next": "リマインダー {when}",
+      "stop": "リマインダーを停止",
+      "stopped": "これ以上のリマインダーはありません。",
+      "start": "もう一度リマインダーを送る"
+    }
   },
   "notificationSettings": {
     "test": "テスト送信",
@@ -4321,6 +4327,18 @@
       "enable": "デイリーダイジェストを送信",
       "hour": "時間",
       "needsEmail": "ダイジェストはメールで送信されます：最初に「通知の送信先」でメールをオンにしてください。"
+    },
+    "reminders": {
+      "title": "あなたの判断を待っているもののリマインダー",
+      "intro": "Bragnan は、承認、制限に達したリクエスト、提案した変更など、あなたの判断を待って止まることがあります。回答がない間は、上記の方法で間隔を空けながら数回お知らせし、その後は知らせません。静音時間中は送信されず、待っているものが複数あるときは 1 つのメッセージにまとめられます。",
+      "enable": "待っているものを再度知らせる",
+      "first": "最初のリマインダー",
+      "count": "最大",
+      "times": "{count, plural, one {# 件のリマインダー} other {# 件のリマインダー}}",
+      "minutes": "{count, plural, one {# 分} other {# 分}}",
+      "hours": "{count, plural, one {# 時間} other {# 時間}}",
+      "days": "{count, plural, one {# 日} other {# 日}}",
+      "when": "応答がない場合、{list} 後にリマインダーが送信されます。"
     },
     "follow": {
       "title": "常に最新の受信トレイ",

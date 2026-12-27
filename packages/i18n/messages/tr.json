@@ -4267,7 +4267,13 @@
       "deleteNamed": "{text} hatırlatıcısını iptal et",
       "deleteConfirm": "“{text}” hatırlatıcısı iptal edilsin mi?"
     },
-    "proposalsTitle": "İnsanların istekleri"
+    "proposalsTitle": "İnsanların istekleri",
+    "again": {
+      "next": "Hatırlatıcı {when}",
+      "stop": "Hatırlatmayı durdur",
+      "stopped": "Bununla ilgili daha fazla hatırlatıcı yok.",
+      "start": "Tekrar hatırlat"
+    }
   },
   "notificationSettings": {
     "test": "Test gönder",
@@ -4321,6 +4327,18 @@
       "enable": "Günlük özet gönder",
       "hour": "Saat",
       "needsEmail": "Özet e-posta ile gönderilir: önce Bildirimlerin nereye gideceği bölümünde e-postayı açın."
+    },
+    "reminders": {
+      "title": "Sizi bekleyenlerin hatırlatıcıları",
+      "intro": "Bragnan bazen siz karar verene kadar durur: bir onay, sınırına ulaşmış bir istek, önerdiği bir değişiklik. Siz yanıtlamadığınız sürece yukarıdaki kanallardan, her seferinde daha geç olmak üzere yeniden hatırlatır, sonra bırakır. Sessiz saatlerinizde hiçbir şey gönderilmez ve bekleyen birkaç şey tek bir mesajda birleşir.",
+      "enable": "Beni bekleyenleri hatırlat",
+      "first": "İlk hatırlatıcı",
+      "count": "En fazla",
+      "times": "{count, plural, one {# hatırlatıcı} other {# hatırlatıcı}}",
+      "minutes": "{count, plural, one {# dakika} other {# dakika}}",
+      "hours": "{count, plural, one {# saat} other {# saat}}",
+      "days": "{count, plural, one {# gün} other {# gün}}",
+      "when": "Yanıtlamazsanız, {list} sonra hatırlatılırsınız."
     },
     "follow": {
       "title": "Güncel kalan bir gelen kutusu",

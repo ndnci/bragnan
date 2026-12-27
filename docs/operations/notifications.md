@@ -5,6 +5,9 @@ the apps that only receive notifications (ntfy, Gotify, Pushover, signed webhook
 [chat-apps.md](chat-apps.md)) are optional delivery channels; people choose in
 My Bragnan → Notifications what reaches them, their quiet hours and a daily digest. Design: ADR-0013.
 
+What waits for a decision of someone (an approval, a request at its limit) is said again on the same channels, four times
+at most and later each time; each person chooses when and how many times, or turns it off. Nothing to set on the server. Design: ADR-0224.
+
 ## Outgoing email
 
 Bragnan needs one account to send email from. An administrator sets it in **Administration →

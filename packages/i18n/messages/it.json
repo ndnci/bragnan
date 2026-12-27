@@ -4267,7 +4267,13 @@
       "deleteNamed": "Annulla il promemoria {text}",
       "deleteConfirm": "Annullare il promemoria «{text}»?"
     },
-    "proposalsTitle": "Richiesto da persone"
+    "proposalsTitle": "Richiesto da persone",
+    "again": {
+      "next": "Promemoria {when}",
+      "stop": "Smetti di ricordarmelo",
+      "stopped": "Niente più promemoria su questo.",
+      "start": "Ricordamelo di nuovo"
+    }
   },
   "notificationSettings": {
     "test": "Invia una prova",
@@ -4321,6 +4327,18 @@
       "enable": "Invia un riepilogo giornaliero",
       "hour": "Ora",
       "needsEmail": "Il riepilogo arriva per email: attiva prima l’email, nella scheda dei canali qui sopra."
+    },
+    "reminders": {
+      "title": "Promemoria di ciò che ti aspetta",
+      "intro": "Bragnan a volte si ferma finché non decidi: un'approvazione, una richiesta che ha raggiunto il limite, un cambiamento che propone. Finché non rispondi, te lo ricorda sui canali qui sopra, ogni volta più tardi, poi non più. Niente parte durante le tue ore di silenzio, e più cose in attesa formano un unico messaggio.",
+      "enable": "Ricordami ciò che mi aspetta",
+      "first": "Primo promemoria",
+      "count": "Al massimo",
+      "times": "{count, plural, one {# promemoria} other {# promemoria}}",
+      "minutes": "{count, plural, one {# minuto} other {# minuti}}",
+      "hours": "{count, plural, one {# ora} other {# ore}}",
+      "days": "{count, plural, one {# giorno} other {# giorni}}",
+      "when": "Se non rispondi, ricevi un promemoria dopo {list}."
     },
     "follow": {
       "title": "Una casella sempre aggiornata",

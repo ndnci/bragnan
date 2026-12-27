@@ -33,6 +33,21 @@ in the app, on the phone, in the terminal or by asking your assistant. One that 
 stays unread until you decide. To read them all yourself, turn off **Mark them as read by themselves**
 in My Bragnan → Notifications.
 
+## What waits for you is said again
+
+Some things stop until you decide: an approval, a request at its limit, a change Bragnan proposes. While you have not
+answered, it tells you again, on your phone, by email and in your chats, as you chose for notifications: after 1 hour, 4 hours,
+1 day and 3 days, then no more.
+
+- Several things that wait make **one message**. Nothing goes during your quiet hours: it arrives when they end.
+- Answering ends it, wherever you do it. Opening the notification does not: it still waits.
+- In the inbox, **Stop reminding me** ends it for one thing. **Mark all read** ends it for all.
+- In **My Bragnan → Notifications**, choose when the first one goes (15 minutes to 4 hours), how many there are (1 to 4), or turn
+  them off. You can also ask Bragnan: "remind me sooner of what waits for me".
+- A subject that is silent or in a daily digest has none.
+
+Why it works this way: [ADR-0224](../architecture/adr/0224-reminders-of-what-waits.md).
+
 ## On your phone and in your chats
 
 Linking a chat app, and what each one can do: [Chat apps](chat-apps.md).

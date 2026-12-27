@@ -4267,7 +4267,13 @@
       "deleteNamed": "Erinnerung {text} absagen",
       "deleteConfirm": "Erinnerung „{text}“ absagen?"
     },
-    "proposalsTitle": "Von Personen angefragt"
+    "proposalsTitle": "Von Personen angefragt",
+    "again": {
+      "next": "Erinnerung {when}",
+      "stop": "Nicht mehr erinnern",
+      "stopped": "Keine weiteren Erinnerungen hierzu.",
+      "start": "Erinnere mich erneut"
+    }
   },
   "notificationSettings": {
     "test": "Test senden",
@@ -4321,6 +4327,18 @@
       "enable": "Tägliche Zusammenfassung senden",
       "hour": "Uhrzeit",
       "needsEmail": "Die Zusammenfassung kommt per E-Mail: Schalte zuerst E-Mail ein, oben bei den Kanälen."
+    },
+    "reminders": {
+      "title": "Erinnerungen an das, was auf dich wartet",
+      "intro": "Bragnan hält manchmal an, bis du entscheidest: eine Freigabe, eine Anfrage, die ihr Limit erreicht hat, eine Änderung, die es vorschlägt. Solange du nicht geantwortet hast, erinnert es dich über die obigen Kanäle, jedes Mal später, und dann nicht mehr. In deinen Ruhezeiten kommt nichts, und mehrere wartende Dinge ergeben eine Nachricht.",
+      "enable": "Erinnere mich an das, was auf mich wartet",
+      "first": "Erste Erinnerung",
+      "count": "Maximal",
+      "times": "{count, plural, one {# Erinnerung} other {# Erinnerungen}}",
+      "minutes": "{count, plural, one {# Minute} other {# Minuten}}",
+      "hours": "{count, plural, one {# Stunde} other {# Stunden}}",
+      "days": "{count, plural, one {# Tag} other {# Tagen}}",
+      "when": "Wenn du nicht antwortest, wirst du nach {list} erinnert."
     },
     "follow": {
       "title": "Ein Posteingang, der Schritt hält",

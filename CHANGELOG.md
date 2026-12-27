@@ -18,6 +18,10 @@ Nothing yet.
   a limit**. Off until you choose it, since it can cost more. Budgets, and the time you gave, still stop it. Your automations
   follow it too. An administrator can lower that number, or turn it off.
   ([Fewer stops](https://github.com/ndnci/bragnan/blob/main/docs/guide/deep-research.md#fewer-stops))
+- **What waits for your decision is said again until you answer**: an approval, a request at its limit, a change Bragnan proposes. After 1 hour,
+  4 hours, 1 day and 3 days, then no more, all of it in one message, on the devices and in the chats you chose, never during your quiet hours.
+  Choose when and how many times in **My Bragnan → Notifications**, or turn it off; one thing can be left out from the inbox.
+  ([What waits for you](https://github.com/ndnci/bragnan/blob/main/docs/guide/inbox-subjects.md#what-waits-for-you-is-said-again))
 
 ### For whoever runs an instance
 All of these are off until you set them up.

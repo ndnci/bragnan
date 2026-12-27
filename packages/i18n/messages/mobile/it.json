@@ -377,6 +377,12 @@
       "silentInfo": "Restano solo in questa casella: nessuna notifica su questo telefono, nelle chat o per e-mail.",
       "earlier": "Un'ora prima",
       "later": "Un'ora dopo"
+    },
+    "again": {
+      "next": "Promemoria {when}",
+      "stop": "Smetti di ricordarmelo",
+      "stopped": "Niente più promemoria su questo.",
+      "start": "Ricordamelo di nuovo"
     }
   },
   "tasks": {

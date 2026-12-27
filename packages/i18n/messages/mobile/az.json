@@ -377,6 +377,12 @@
       "silentInfo": "Yalnız bu gələn qutusunda saxlanılır: bu telefonda, söhbətlərinizdə və ya e-poçtda bildiriş yoxdur.",
       "earlier": "Bir saat əvvəl",
       "later": "Bir saat sonra"
+    },
+    "again": {
+      "next": "Xatırlatma {when}",
+      "stop": "Mənə xatırlatmağı dayandır",
+      "stopped": "Bu barədə daha xatırlatma yoxdur.",
+      "start": "Mənə yenidən xatırlat"
     }
   },
   "tasks": {

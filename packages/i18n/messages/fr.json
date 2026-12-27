@@ -4267,7 +4267,13 @@
       "deleteNamed": "Annuler le rappel {text}",
       "deleteConfirm": "Annuler le rappel « {text} » ?"
     },
-    "proposalsTitle": "Demandé par des personnes"
+    "proposalsTitle": "Demandé par des personnes",
+    "again": {
+      "next": "Rappel {when}",
+      "stop": "Ne plus me le rappeler",
+      "stopped": "Plus de rappels à ce sujet.",
+      "start": "Me le rappeler à nouveau"
+    }
   },
   "notificationSettings": {
     "test": "Envoyer un test",
@@ -4321,6 +4327,18 @@
       "enable": "Envoyer un résumé quotidien",
       "hour": "Heure",
       "needsEmail": "Le résumé part par e-mail : activez d’abord l’e-mail, dans la carte des canaux ci-dessus."
+    },
+    "reminders": {
+      "title": "Rappels de ce qui vous attend",
+      "intro": "Bragnan s’arrête parfois jusqu’à ce que vous décidiez : une autorisation, une demande arrivée à sa limite, un changement qu’il propose. Tant que vous n’avez pas répondu, il vous le redit par les canaux ci-dessus, de plus en plus tard, puis n’insiste plus. Rien ne part pendant vos heures calmes, et plusieurs choses en attente font un seul message.",
+      "enable": "Me rappeler ce qui m’attend",
+      "first": "Premier rappel",
+      "count": "Au maximum",
+      "times": "{count, plural, one {# rappel} other {# rappels}}",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "hours": "{count, plural, one {# heure} other {# heures}}",
+      "days": "{count, plural, one {# jour} other {# jours}}",
+      "when": "Si vous ne répondez pas, vous recevez un rappel au bout de {list}."
     },
     "follow": {
       "title": "Une boîte de réception toujours à jour",

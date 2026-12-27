@@ -4267,7 +4267,13 @@
       "deleteNamed": "取消提醒 {text}",
       "deleteConfirm": "取消提醒“{text}”？"
     },
-    "proposalsTitle": "他人提出的请求"
+    "proposalsTitle": "他人提出的请求",
+    "again": {
+      "next": "提醒 {when}",
+      "stop": "停止提醒我",
+      "stopped": "不再提醒此事。",
+      "start": "再次提醒我"
+    }
   },
   "notificationSettings": {
     "test": "发送测试",
@@ -4321,6 +4327,18 @@
       "enable": "发送每日摘要",
       "hour": "时间",
       "needsEmail": "摘要通过电子邮件发送：请先在“通知发送位置”中开启邮件。"
+    },
+    "reminders": {
+      "title": "等待您决定的事项提醒",
+      "intro": "Bragnan 有时会停下来等您决定：一项批准、一个达到限制的请求、一项它提出的更改。在您答复之前，它会通过上述渠道再次提醒您，间隔一次比一次长，几次后就不再提醒。免打扰时段内不会发送任何内容，多件等待的事会合并为一条消息。",
+      "enable": "提醒我等待我决定的事项",
+      "first": "首次提醒",
+      "count": "最多",
+      "times": "{count, plural, one {# 次提醒} other {# 次提醒}}",
+      "minutes": "{count, plural, one {# 分钟} other {# 分钟}}",
+      "hours": "{count, plural, one {# 小时} other {# 小时}}",
+      "days": "{count, plural, one {# 天} other {# 天}}",
+      "when": "如果您未回复，将在 {list} 后提醒您。"
     },
     "follow": {
       "title": "一个保持同步的收件箱",

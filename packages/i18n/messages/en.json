@@ -4267,7 +4267,13 @@
       "deleteNamed": "Cancel the reminder {text}",
       "deleteConfirm": "Cancel the reminder “{text}”?"
     },
-    "proposalsTitle": "Asked by people"
+    "proposalsTitle": "Asked by people",
+    "again": {
+      "next": "Reminder {when}",
+      "stop": "Stop reminding me",
+      "stopped": "No more reminders about this.",
+      "start": "Remind me again"
+    }
   },
   "notificationSettings": {
     "test": "Send a test",
@@ -4321,6 +4327,18 @@
       "enable": "Send a daily digest",
       "hour": "Time",
       "needsEmail": "The digest is sent by email: turn email on first, in Where notifications go."
+    },
+    "reminders": {
+      "title": "Reminders of what waits for you",
+      "intro": "Bragnan sometimes stops until you decide: an approval, a request that reached its limit, a change it proposes. While you have not answered, it tells you again on the channels above, later each time, then no more. Nothing goes during your quiet hours, and several things that wait make one message.",
+      "enable": "Remind me of what waits for me",
+      "first": "First reminder",
+      "count": "At most",
+      "times": "{count, plural, one {# reminder} other {# reminders}}",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "when": "If you do not answer, you are reminded after {list}."
     },
     "follow": {
       "title": "An inbox that keeps up",

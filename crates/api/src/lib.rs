@@ -948,6 +948,10 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/notifications/test", post(routes::notifications::send_test))
         .route("/notifications/{id}", delete(routes::tasks::delete_notification))
+        .route(
+            "/notifications/{id}/reminders",
+            post(routes::tasks::remind_notification),
+        )
         .route("/subjects", get(routes::subjects::list))
         .route(
             "/subjects/{id}",

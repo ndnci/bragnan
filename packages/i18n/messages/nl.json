@@ -4267,7 +4267,13 @@
       "deleteNamed": "Herinnering {text} annuleren",
       "deleteConfirm": "Herinnering “{text}” annuleren?"
     },
-    "proposalsTitle": "Gevraagd door mensen"
+    "proposalsTitle": "Gevraagd door mensen",
+    "again": {
+      "next": "Herinnering {when}",
+      "stop": "Stoppen met herinneren",
+      "stopped": "Geen herinneringen meer hierover.",
+      "start": "Me opnieuw herinneren"
+    }
   },
   "notificationSettings": {
     "test": "Stuur een test",
@@ -4321,6 +4327,18 @@
       "enable": "Dagelijkse samenvatting sturen",
       "hour": "Tijd",
       "needsEmail": "De samenvatting wordt per e-mail verzonden: zet e-mail eerst aan, onder 'Waar meldingen naartoe gaan'."
+    },
+    "reminders": {
+      "title": "Herinneringen aan wat op je wacht",
+      "intro": "Bragnan stopt soms totdat je beslist: een goedkeuring, een verzoek dat zijn limiet heeft bereikt, een wijziging die het voorstelt. Zolang je niet hebt geantwoord, herinnert het je via de kanalen hierboven, elke keer later, en daarna niet meer. Tijdens je stille uren wordt niets verstuurd, en meerdere dingen die wachten vormen één bericht.",
+      "enable": "Me herinneren aan wat op me wacht",
+      "first": "Eerste herinnering",
+      "count": "Hoogstens",
+      "times": "{count, plural, one {# herinnering} other {# herinneringen}}",
+      "minutes": "{count, plural, one {# minuut} other {# minuten}}",
+      "hours": "{count, plural, one {# uur} other {# uren}}",
+      "days": "{count, plural, one {# dag} other {# dagen}}",
+      "when": "Als je niet antwoordt, krijg je een herinnering na {list}."
     },
     "follow": {
       "title": "Een inbox die bijblijft",

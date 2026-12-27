@@ -52,6 +52,9 @@ pub fn person(id: Uuid) -> String {
     format!("/memory/people/{id}")
 }
 
+/// The inbox.
+pub const INBOX: &str = "/inbox";
+
 /// A subject of the inbox (ADR-0068).
 pub fn inbox_subject(id: Uuid) -> String {
     format!("/inbox/{id}")

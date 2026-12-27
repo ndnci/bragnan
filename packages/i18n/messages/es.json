@@ -4267,7 +4267,13 @@
       "deleteNamed": "Cancelar el recordatorio {text}",
       "deleteConfirm": "¿Cancelar el recordatorio «{text}»?"
     },
-    "proposalsTitle": "Solicitado por personas"
+    "proposalsTitle": "Solicitado por personas",
+    "again": {
+      "next": "Recordatorio {when}",
+      "stop": "Deja de recordármelo",
+      "stopped": "No más recordatorios sobre esto.",
+      "start": "Recuérdamelo de nuevo"
+    }
   },
   "notificationSettings": {
     "test": "Enviar una prueba",
@@ -4321,6 +4327,18 @@
       "enable": "Enviar un resumen diario",
       "hour": "Hora",
       "needsEmail": "El resumen se envía por correo: activa primero el correo, en la tarjeta de canales de arriba."
+    },
+    "reminders": {
+      "title": "Recordatorios de lo que te espera",
+      "intro": "Bragnan a veces se detiene hasta que decidas: una aprobación, una solicitud que llegó a su límite, un cambio que propone. Mientras no respondas, te lo recuerda por los canales anteriores, cada vez más tarde, y luego deja de hacerlo. No se envía nada durante tus horas de silencio, y varias cosas pendientes forman un solo mensaje.",
+      "enable": "Recuérdame lo que me espera",
+      "first": "Primer recordatorio",
+      "count": "Como máximo",
+      "times": "{count, plural, one {# recordatorio} other {# recordatorios}}",
+      "minutes": "{count, plural, one {# minuto} other {# minutos}}",
+      "hours": "{count, plural, one {# hora} other {# horas}}",
+      "days": "{count, plural, one {# día} other {# días}}",
+      "when": "Si no respondes, se te recordará después de {list}."
     },
     "follow": {
       "title": "Una bandeja de entrada que se mantiene al día",

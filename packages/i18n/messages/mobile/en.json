@@ -377,6 +377,12 @@
       "silentInfo": "Kept in this inbox only: no notification on this phone, your chats or email.",
       "earlier": "One hour earlier",
       "later": "One hour later"
+    },
+    "again": {
+      "next": "Reminder {when}",
+      "stop": "Stop reminding me",
+      "stopped": "No more reminders about this.",
+      "start": "Remind me again"
     }
   },
   "tasks": {

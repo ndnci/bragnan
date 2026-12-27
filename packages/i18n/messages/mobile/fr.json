@@ -377,6 +377,12 @@
       "silentInfo": "Gardés dans cette boîte seulement : aucune notification sur ce téléphone, vos messageries ou par e-mail.",
       "earlier": "Une heure plus tôt",
       "later": "Une heure plus tard"
+    },
+    "again": {
+      "next": "Rappel {when}",
+      "stop": "Ne plus me le rappeler",
+      "stopped": "Plus de rappels à ce sujet.",
+      "start": "Me le rappeler à nouveau"
     }
   },
   "tasks": {

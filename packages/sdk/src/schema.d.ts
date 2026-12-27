@@ -7103,6 +7103,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notifications/{id}/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Whether one thing that waits for a decision is said again (ADR-0224). */
+        post: operations["remindNotification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/oauth/callback": {
         parameters: {
             query?: never;
@@ -17827,9 +17844,21 @@ export interface components {
             /** Format: uuid */
             id: string;
             kind: string;
+            /**
+             * Format: date-time
+             * @description When it is said again, while it waits for a decision (ADR-0224).
+             */
+            next_reminder_at?: string | null;
             priority: components["schemas"]["Priority"];
             /** Format: date-time */
             read_at?: string | null;
+            /**
+             * Format: int32
+             * @description How many times it was said again.
+             */
+            reminders: number;
+            /** @description What it waited for was decided: nothing more is said about it. */
+            settled: boolean;
             subject: Record<string, never>;
             /**
              * Format: uuid
@@ -17890,6 +17919,18 @@ export interface components {
              * @description Quiet hours, minutes after local midnight in the profile time zone (both or neither).
              */
             quiet_start?: number | null;
+            /**
+             * Format: int32
+             * @description How many times one thing is said again, 1 to 4.
+             */
+            reminder_count?: number;
+            /**
+             * Format: int32
+             * @description Minutes before the first reminder: 15, 30, 60, 120 or 240. The following ones wait longer.
+             */
+            reminder_first_min?: number;
+            /** @description What waits for a decision of the person is said again until they decide it (`crate::reminders`). */
+            reminders?: boolean;
         };
         NotificationSettingsView: {
             available: components["schemas"]["ChannelAvailability"];
@@ -19210,6 +19251,10 @@ export interface components {
         } | {
             /** @enum {string} */
             outcome: "private";
+        };
+        RemindRequest: {
+            /** @description False: nothing more is said about it, though it still waits. True: the reminders start again. */
+            on: boolean;
         };
         Reminder: {
             /** Format: uuid */
@@ -40880,6 +40925,37 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["NotificationDelivery"][];
                 };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    remindNotification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemindRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             404: {
                 headers: {

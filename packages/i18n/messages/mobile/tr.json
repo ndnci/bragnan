@@ -377,6 +377,12 @@
       "silentInfo": "Yalnızca bu gelen kutusunda tutulur: bu telefona, sohbetlerinize veya e-postanıza bildirim gelmez.",
       "earlier": "Bir saat önce",
       "later": "Bir saat sonra"
+    },
+    "again": {
+      "next": "Hatırlatıcı {when}",
+      "stop": "Hatırlatmayı durdur",
+      "stopped": "Bununla ilgili daha fazla hatırlatıcı yok.",
+      "start": "Tekrar hatırlat"
     }
   },
   "tasks": {

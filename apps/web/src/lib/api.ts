@@ -2786,6 +2786,16 @@ export function useDeleteNotification() {
   });
 }
 
+/** Whether one thing that waits for the person is said again (ADR-0224). */
+export function useRemindNotification() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, on }: { id: string; on: boolean }) =>
+      unwrap(api.POST("/api/v1/notifications/{id}/reminders", { params: { path: { id } }, body: { on } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: inboxKeys.all }),
+  });
+}
+
 // ── Subjects and reminders (ADR-0068) ─────────────────────────────────────────
 
 export type Subject = Schemas["Subject"];

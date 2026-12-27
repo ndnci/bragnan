@@ -4267,7 +4267,13 @@
       "deleteNamed": "Peruuta muistutus {text}",
       "deleteConfirm": "Peruuta muistutus ”{text}”?"
     },
-    "proposalsTitle": "Ihmisten pyytämät"
+    "proposalsTitle": "Ihmisten pyytämät",
+    "again": {
+      "next": "Muistutus {when}",
+      "stop": "Lopeta muistuttaminen",
+      "stopped": "Ei enää muistutuksia tästä.",
+      "start": "Muistuta minua uudelleen"
+    }
   },
   "notificationSettings": {
     "test": "Lähetä testi",
@@ -4321,6 +4327,18 @@
       "enable": "Lähetä päivittäinen kooste",
       "hour": "Aika",
       "needsEmail": "Kooste lähetetään sähköpostitse: ota sähköposti ensin käyttöön kohdasta Minne ilmoitukset menevät."
+    },
+    "reminders": {
+      "title": "Muistutukset siitä, mikä sinua odottaa",
+      "intro": "Bragnan pysähtyy joskus odottamaan päätöstäsi: hyväksyntä, rajansa saavuttanut pyyntö, sen ehdottama muutos. Kunnes vastaat, se muistuttaa sinua yllä olevien kanavien kautta, joka kerta myöhemmin, eikä sitten enää. Hiljaisina tunteina ei lähetetä mitään, ja useat odottavat asiat yhdistetään yhdeksi viestiksi.",
+      "enable": "Muistuta minua siitä, mikä minua odottaa",
+      "first": "Ensimmäinen muistutus",
+      "count": "Enintään",
+      "times": "{count, plural, one {# muistutus} other {# muistutusta}}",
+      "minutes": "{count, plural, one {# minuutti} other {# minuuttia}}",
+      "hours": "{count, plural, one {# tunti} other {# tuntia}}",
+      "days": "{count, plural, one {# päivä} other {# päivää}}",
+      "when": "Jos et vastaa, sinua muistutetaan, kun on kulunut {list}."
     },
     "follow": {
       "title": "Saapuneet, jotka pysyvät mukana",

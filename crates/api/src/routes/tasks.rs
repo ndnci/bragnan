@@ -758,6 +758,28 @@ pub async fn mark_read(
     Ok(Json(MarkedRead { updated }))
 }
 
+#[derive(Deserialize, ToSchema)]
+pub struct RemindRequest {
+    /// False: nothing more is said about it, though it still waits. True: the reminders start again.
+    pub on: bool,
+}
+
+/// Whether one thing that waits for a decision is said again (ADR-0224).
+#[utoipa::path(post, operation_id = "remindNotification", path = "/api/v1/notifications/{id}/reminders", tag = "notifications",
+    params(("id" = Uuid, Path)), request_body = RemindRequest,
+    responses((status = 204), (status = 404, body = Problem)))]
+pub async fn remind_notification(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<RemindRequest>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    notify::reminders::set(&mut tx, id, req.on).await?;
+    commit(tx).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
 #[utoipa::path(delete, operation_id = "deleteNotification", path = "/api/v1/notifications/{id}", tag = "notifications",
     params(("id" = Uuid, Path)), responses((status = 204), (status = 404, body = Problem)))]
 pub async fn delete_notification(
