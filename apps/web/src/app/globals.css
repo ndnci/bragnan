@@ -199,6 +199,10 @@ body {
 html:root[data-mantine-color-scheme] {
   --mantine-color-error: var(--danger);
 }
+/* The same for what deletes or signs out in a menu. */
+.mantine-Menu-item[style*="--mantine-color-red-6"] {
+  color: var(--danger);
+}
 /* In dark, Mantine writes a quiet red button almost in white, on a solid dark red that shouts: what deletes must
    still look like it, and an error is read without it. */
 html:root[data-mantine-color-scheme="dark"] {
@@ -791,13 +795,14 @@ main:has(.answer-card) .hologram {
 }
 /*
  * What went wrong, with what to do about it: wide enough for its buttons side by side, and a little higher
- * than the sphere, so that it leaves the arrows of the topic below it alone on the window of a laptop.
+ * than the sphere, so that it leaves the arrows of the topic below it alone on the window of a laptop. Never
+ * under the header (`--above`, lib/roomAbove.ts): its arrow stays at the height of the sphere.
  */
 @media (min-width: 900px) {
   .speech[data-wide]:not([data-inline]) {
-    --at: 62%;
+    --at: min(62%, var(--above, 62%));
     max-width: min(380px, calc(50vw - 140px));
-    transform: translateY(-62%);
+    transform: translateY(calc(-1 * var(--at)));
     animation-name: speech-in-place;
   }
 }
@@ -955,6 +960,14 @@ body:has(.speech-line) .bar-shortcuts {
   .run-question + ul {
     align-self: flex-end;
   }
+}
+/* Files alone, or the part of a helper, which nobody wrote here: its menu, without an empty message. */
+.run-question[data-wordless] {
+  min-height: 22px;
+  background: none;
+}
+.run-question[data-wordless]::after {
+  content: none;
 }
 .speech-low {
   --tone: var(--accent);
@@ -1784,6 +1797,28 @@ li[data-state="todo"] .run-step-title {
   height: 1lh;
 }
 
+/* Light, dark or as the device, in the account menu: the one in use stands out of its track. */
+.theme-switch {
+  background: var(--mantine-color-gray-1);
+  color: var(--muted);
+}
+:root[data-mantine-color-scheme="dark"] .theme-switch {
+  background: var(--mantine-color-dark-8);
+}
+.theme-switch > [aria-checked="true"] {
+  background: var(--mantine-color-white);
+  color: var(--ink);
+  box-shadow: var(--mantine-shadow-xs);
+}
+:root[data-mantine-color-scheme="dark"] .theme-switch > [aria-checked="true"] {
+  background: var(--mantine-color-dark-5);
+}
+/* Without colours of its own, the one in use has an edge. */
+@media (forced-colors: active) {
+  .theme-switch > [aria-checked="true"] {
+    outline: 2px solid Highlight;
+  }
+}
 /* The sphere without WebGL, while it waits for the person: the light around it beats as the real one does
    (BEAT_SECONDS of @bragnan/presence/stage). */
 @media (prefers-reduced-motion: no-preference) {

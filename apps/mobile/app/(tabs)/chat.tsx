@@ -200,6 +200,8 @@ export default function Chat() {
   const [seenIn, setSeenIn] = useState(0);
   /** The height of that question, over its answer. */
   const [askedIn, setAskedIn] = useState(0);
+  /** Where each question on screen is: one that becomes the last does not move, and is not measured again. */
+  const placed = useRef(new Map<string, { y: number; height: number }>());
   const land = () => {
     if (question.current.held) scroll.current?.scrollTo({ y: question.current.y, animated: false });
   };
@@ -367,6 +369,13 @@ export default function Chat() {
     setTurns((ts) => ts.filter((x) => x.runId !== runId));
     setPage((p) => (p === runId ? null : p));
     setConversation(end.conversation);
+    placed.current.delete(runId);
+    // The last one is gone: the one before takes its place at the top.
+    const before = turns.at(-1)?.runId === runId && placed.current.get(end.runId);
+    if (before) {
+      question.current = { y: before.y, held: true };
+      setAskedIn(before.height);
+    }
   });
 
   /** Shows a topic at this request, or in the version it is in. */
@@ -919,43 +928,43 @@ export default function Chat() {
                   key={`${turn.runId}-asked`}
                   style={styles.asked}
                   onLayout={(e) => {
+                    const { y, height } = e.nativeEvent.layout;
+                    placed.current.set(turn.runId, { y, height });
                     if (turn !== front) return;
-                    question.current.y = e.nativeEvent.layout.y;
-                    setAskedIn(e.nativeEvent.layout.height);
+                    question.current.y = y;
+                    setAskedIn(height);
                     land();
                   }}
                 >
-                  {!!turn.text && (
-                    <Asked
-                      id={turn.runId}
-                      busy={!isTerminal(turn.view.phase)}
-                      handedBy={turn.view.handedBy}
-                      onEdit={canEdit && !turn.view.handedBy ? () => void change(turn) : undefined}
-                      edited={message.edits?.id === turn.runId}
-                      onCompared={
-                        canCompare
-                          ? (ids) =>
-                              setTurns((ts) =>
-                                ts.map((x) =>
-                                  x.runId === turn.runId
-                                    ? {
-                                        ...x,
-                                        versions: [...(x.versions?.length ? x.versions : [x.runId]), ...ids],
-                                      }
-                                    : x,
-                                ),
-                              )
-                          : undefined
-                      }
-                      versions={{
-                        all: turn.versions ?? [],
-                        going: changing,
-                        onGo: (id) => void goToVersion(id),
-                      }}
-                    >
-                      {turn.text}
-                    </Asked>
-                  )}
+                  <Asked
+                    id={turn.runId}
+                    busy={!isTerminal(turn.view.phase)}
+                    handedBy={turn.view.handedBy}
+                    onEdit={canEdit && !turn.view.handedBy ? () => void change(turn) : undefined}
+                    edited={message.edits?.id === turn.runId}
+                    onCompared={
+                      canCompare
+                        ? (ids) =>
+                            setTurns((ts) =>
+                              ts.map((x) =>
+                                x.runId === turn.runId
+                                  ? {
+                                      ...x,
+                                      versions: [...(x.versions?.length ? x.versions : [x.runId]), ...ids],
+                                    }
+                                  : x,
+                              ),
+                            )
+                        : undefined
+                    }
+                    versions={{
+                      all: turn.versions ?? [],
+                      going: changing,
+                      onGo: (id) => void goToVersion(id),
+                    }}
+                  >
+                    {turn.text}
+                  </Asked>
                   <Sent runId={turn.runId} names={turn.files} />
                   {!(isTerminal(turn.view.phase) && turn.view.text) && !turn.loading && (
                     <RunSteps stages={stagesOf(turn.view, subjectOf)} steps={turn.view.steps} />

@@ -39,12 +39,15 @@ export function Asked({
           />
           <MessageVersions runId={runId} />
         </span>
-        <div className="answer-asked" data-held {...press}>
-          <span className="sr-only">{t(handedBy ? "agent" : "you")}: </span>
-          <p className="m-0" dir="auto">
-            {question}
-          </p>
-        </div>
+        {/* Files alone, or the part of a helper, which nobody wrote here: no empty message. */}
+        {question.trim() !== "" && (
+          <div className="answer-asked" data-held {...press}>
+            <span className="sr-only">{t(handedBy ? "agent" : "you")}: </span>
+            <p className="m-0" dir="auto">
+              {question}
+            </p>
+          </div>
+        )}
       </div>
     </>
   );

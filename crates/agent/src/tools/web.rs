@@ -371,9 +371,38 @@ pub async fn search(
         ))
     })?;
     let mut found = parse(cfg.service, &answer);
+    if found.is_empty()
+        && let Some(silent) = silent_engines(cfg.service, &answer)
+    {
+        return Err(ToolError::Failed(format!(
+            "The search engines gave nothing because they did not answer ({silent}): other words change nothing. \
+             Do not search again now: open pages whose address you know, or say that web search does not work at \
+             the moment."
+        )));
+    }
     found.retain(|f| normalized(&f.url).is_some());
     found.truncate(count as usize);
     Ok(found)
+}
+
+/// The engines SearXNG asked in vain, and why: they refuse a server that searches a lot. Without this, their
+/// silence reads as a web that knows nothing, and the model tries one word after another.
+fn silent_engines(service: SearchService, answer: &Value) -> Option<String> {
+    if service != SearchService::Searxng {
+        return None;
+    }
+    let engines: Vec<String> = answer
+        .get("unresponsive_engines")?
+        .as_array()?
+        .iter()
+        .filter_map(|e| {
+            let name = e.get(0)?.as_str()?;
+            let why = e.get(1).and_then(Value::as_str).unwrap_or("no answer");
+            Some(format!("{}: {}", one_line(name, 40), one_line(why, 80)))
+        })
+        .take(5)
+        .collect();
+    (!engines.is_empty()).then(|| engines.join(", "))
 }
 
 fn unavailable(cfg: &WebSearchConfig) -> ToolError {

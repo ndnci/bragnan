@@ -31,6 +31,16 @@ its Conventional Commits.
   at first. ([Chat apps](https://github.com/ndnci/bragnan/blob/main/docs/guide/chat-apps.md))
 - **Widgets** ask Bragnan something from the home screen and show what waits. Those of the iPhone, and the Apple Watch app, are experimental.
 
+### Screens
+- **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
+  your own space only.
+- Sizes of files are written as your language writes them.
+- When something failed, the message beside the sphere no longer goes under the bar at the top.
+- On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
+- The account menu is read correctly by screen readers, and what deletes or signs out is easier to read in every menu of the light theme.
+- A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
+- **When the search engines do not answer, Bragnan says so** and goes on without them. Until now it tried other words again and again, for nothing.
+
 ### Fixes
 - **An automation that the assistant always refused to change**, saying that it held a secret: about one in 600 had an identifier that looks like the number
   of a payment card.

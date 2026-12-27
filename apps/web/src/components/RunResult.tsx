@@ -288,10 +288,13 @@ export function RunResult({
             <p
               className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]"
               data-held
+              data-wordless={question.trim() === "" || undefined}
               data-edited={edited || undefined}
               {...press}
             >
-              <span className="sr-only">{t(view.handedBy ? "agent" : "you")}: </span>
+              {question.trim() !== "" && (
+                <span className="sr-only">{t(view.handedBy ? "agent" : "you")}: </span>
+              )}
               {/* Its own first letter says its direction, not the word before it. */}
               {cut ? (
                 <button

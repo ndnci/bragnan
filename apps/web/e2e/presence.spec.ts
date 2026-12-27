@@ -9132,9 +9132,9 @@ test("settings: sections, theme and language", async () => {
   // The theme is a small switch in the menu of the avatar.
   const theme = async (name: string) => {
     await page.getByRole("button", { name: /^Account menu for / }).click();
-    // The radio itself is hidden: people click its label, as here.
-    await page.getByRole("radiogroup", { name: "Theme" }).locator("label").filter({ hasText: name }).click();
-    await expect(page.getByRole("radio", { name })).toBeChecked();
+    const choice = page.getByRole("menuitemradio", { name, exact: true });
+    await choice.click();
+    await expect(choice).toBeChecked();
     await page.keyboard.press("Escape");
   };
   const html = page.locator("html");
@@ -9164,6 +9164,17 @@ test("accessibility: no serious axe violations on the presence screen", async ()
   const results = await (await still()).analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+});
+
+test("accessibility: the account menu holds only what a menu may hold", async () => {
+  const button = page.getByRole("button", { name: /^Menu du compte de / });
+  await button.click();
+  const menu = page.getByRole("menu");
+  await expect(menu.getByRole("menuitemradio", { checked: true })).toHaveCount(1);
+  const results = await (await still()).include('[role="menu"]').analyze();
+  expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
 });
 
 test("logout then login again", async () => {
