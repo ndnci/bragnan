@@ -236,6 +236,18 @@ async fn only_an_answer_ends_it() {
             .await
             .is_empty()
     );
+    // Decided, it cannot be asked for again.
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert!(reminders::set(&mut tx, id, true).await.is_err());
+    drop(tx);
+
+    // Answered before the worker told them: nothing is planned.
+    tell(&db, ada, "approval.requested", "Two", "approval:2", NOON).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    follow::settled(&mut tx, "approval:2").await.unwrap();
+    tx.commit().await.unwrap();
+    deliver::dispatch(db.system(), &ch, NOON).await.unwrap();
+    assert!(ten_days(&db, &ch, &mailer, NOON).await.is_empty());
 }
 
 #[tokio::test]

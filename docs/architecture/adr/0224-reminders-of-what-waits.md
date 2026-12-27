@@ -16,7 +16,7 @@ Saying it again and again would be worse than saying it once: people turn off wh
   (15 minutes to 4 hours) and how many times (1 to 4); the others follow, within a week. The list of waits is an array of
   four: there is no way to write a longer one in the settings.
 - **It ends when it is decided, not when it is read.** Every way of answering already told the inbox that the matter is settled:
-  the same code stops the reminders, also for someone who marks their notifications as read by themselves.
+  the same code stops the reminders (`notifications.settled`), even when the answer comes before the first message, and also for someone who marks their notifications as read by themselves.
   Opening the notification stops nothing. "Mark all read" stops them all: the person says that they know.
 - **One message for all that waits.** What is due within 15 minutes goes together, in one message per channel, and on a device a
   reminder takes the place of the one before it.
@@ -30,6 +30,6 @@ Saying it again and again would be worse than saying it once: people turn off wh
 
 ## Consequences
 - The desktop app shows a notification once: it asks for what is new, and a reminder is not. The other channels carry reminders.
-- Two columns on `notifications` and three on `notification_settings`; the job that delivers notifications every minute
+- Three columns on `notifications` and three on `notification_settings`; the job that delivers notifications every minute
   looks at one more index.
 - Notifications sent before this version have no reminder.

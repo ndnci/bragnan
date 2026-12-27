@@ -399,10 +399,10 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
         }
     }
     if !waiting.is_empty() {
-        // Already read, it still waits: opening it is not an answer.
+        // Already read, it still waits: opening it is not an answer. One answered before it was sent does not.
         sqlx::query(
             "UPDATE notifications n SET next_reminder_at = w.at
-               FROM unnest($1::uuid[], $2::timestamptz[]) AS w (id, at) WHERE n.id = w.id",
+               FROM unnest($1::uuid[], $2::timestamptz[]) AS w (id, at) WHERE n.id = w.id AND NOT n.settled",
         )
         .bind(&waiting)
         .bind(&again)

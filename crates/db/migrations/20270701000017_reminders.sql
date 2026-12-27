@@ -4,9 +4,11 @@ ALTER TABLE notifications
     -- When it is said again; none: it was decided, said often enough, or the person wants no reminder of it.
     ADD COLUMN next_reminder_at timestamptz,
     -- How many times it was.
-    ADD COLUMN reminders smallint NOT NULL DEFAULT 0 CHECK (reminders >= 0);
+    ADD COLUMN reminders smallint NOT NULL DEFAULT 0 CHECK (reminders >= 0),
+    -- What it waited for was decided, wherever that happened: it is never said again.
+    ADD COLUMN settled boolean NOT NULL DEFAULT false;
 CREATE INDEX notifications_reminder_idx ON notifications (next_reminder_at) WHERE next_reminder_at IS NOT NULL;
-GRANT UPDATE (next_reminder_at, reminders) ON notifications TO bragnan_app;
+GRANT UPDATE (next_reminder_at, reminders, settled) ON notifications TO bragnan_app;
 
 ALTER TABLE notification_settings
     ADD COLUMN reminders boolean NOT NULL DEFAULT true,

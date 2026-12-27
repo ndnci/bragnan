@@ -152,7 +152,7 @@ export default function SubjectScreen() {
                   <Note>{format.relativeTime(new Date(n.created_at), Date.now())}</Note>
                 </Card>
               </Pressable>
-              {(n.next_reminder_at || stopped.includes(n.id)) && (
+              {!n.settled && (n.next_reminder_at || stopped.includes(n.id)) && (
                 <View style={styles.again}>
                   <View style={{ flex: 1 }}>
                     <Note>

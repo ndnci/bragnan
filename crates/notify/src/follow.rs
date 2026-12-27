@@ -93,8 +93,9 @@ const WAITS: &str = "read_at IS NULL AND coalesce(
 /// Decided: read, unless the person marks them by themselves, and never said again in any case.
 fn decided(about: &str) -> String {
     format!(
-        "UPDATE notifications SET next_reminder_at = NULL, read_at = CASE WHEN {WAITS} THEN now() ELSE read_at END
-          WHERE {about} AND (next_reminder_at IS NOT NULL OR {WAITS})"
+        "UPDATE notifications SET settled = true, next_reminder_at = NULL,
+                read_at = CASE WHEN {WAITS} THEN now() ELSE read_at END
+          WHERE {about} AND (NOT settled OR {WAITS})"
     )
 }
 

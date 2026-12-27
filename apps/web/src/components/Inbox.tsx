@@ -382,7 +382,7 @@ function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; 
                         </span>
                       )}
                     </button>
-                    <WaitingReminder id={n.id} next={n.next_reminder_at} />
+                    <WaitingReminder id={n.id} next={n.next_reminder_at} settled={n.settled} />
                   </div>
                   <Tooltip label={t("delete")}>
                     <ActionIcon

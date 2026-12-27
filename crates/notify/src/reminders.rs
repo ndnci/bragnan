@@ -150,14 +150,14 @@ pub(crate) async fn due(pool: &PgPool, now: OffsetDateTime) -> Result<Vec<Remind
 }
 
 /// The caller wants no more reminders of one thing, or wants them again: from now, as if it had just been
-/// told. Only what waits for a decision can be said again.
+/// told. Only what still waits for a decision can be said again.
 pub async fn set(tx: &mut Tx, id: Uuid, on: bool) -> Result<(), Error> {
     let first = crate::settings::get(tx).await?.reminder_first_min;
     let done = sqlx::query(
         "UPDATE notifications
             SET next_reminder_at = CASE WHEN $2 THEN now() + make_interval(mins => $3) END,
                 reminders = CASE WHEN $2 THEN 0 ELSE reminders END
-          WHERE id = $1 AND user_id = app_user() AND kind = ANY ($4)",
+          WHERE id = $1 AND user_id = app_user() AND kind = ANY ($4) AND NOT ($2 AND settled)",
     )
     .bind(id)
     .bind(on)

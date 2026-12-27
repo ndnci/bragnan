@@ -55,7 +55,7 @@ pub async fn news(tx: &mut Tx, after: OffsetDateTime, now: OffsetDateTime) -> Re
         .map_err(db_err)?;
     let mut rows: Vec<Row> = sqlx::query_as(
         "SELECT n.id, n.kind, n.title, n.body, n.subject, n.priority, n.group_key, n.subject_id, n.read_at,
-                n.next_reminder_at, n.reminders, n.created_at, COALESCE(sj.delivery, 'immediate'::subject_delivery) AS delivery
+                n.next_reminder_at, n.reminders, n.settled, n.created_at, COALESCE(sj.delivery, 'immediate'::subject_delivery) AS delivery
          FROM notifications n LEFT JOIN subjects sj ON sj.id = n.subject_id
          WHERE n.user_id = app_user() AND n.read_at IS NULL AND n.created_at > $1 AND n.created_at <= $2
          ORDER BY n.created_at DESC, n.id DESC LIMIT $3",

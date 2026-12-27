@@ -150,6 +150,8 @@ pub struct Notification {
     pub next_reminder_at: Option<OffsetDateTime>,
     /// How many times it was said again.
     pub reminders: i16,
+    /// What it waited for was decided: nothing more is said about it.
+    pub settled: bool,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
 }
@@ -167,7 +169,7 @@ pub struct InboxFilter {
 pub async fn list(tx: &mut Tx, f: &InboxFilter) -> Result<Vec<Notification>, Error> {
     sqlx::query_as(
         "SELECT id, kind, title, body, subject, priority, group_key, subject_id, read_at,
-                next_reminder_at, reminders, created_at
+                next_reminder_at, reminders, settled, created_at
            FROM notifications
          WHERE user_id = app_user() AND ($1 = false OR read_at IS NULL)
            AND ($2::timestamptz IS NULL OR created_at < $2)

@@ -9,14 +9,23 @@ import { useRemindNotification } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
 
 /** When something that waits for the person is said again, and the button that stops it (ADR-0224). */
-export function WaitingReminder({ id, next }: { id: string; next: string | null | undefined }) {
+export function WaitingReminder({
+  id,
+  next,
+  settled,
+}: {
+  id: string;
+  next: string | null | undefined;
+  /** It was decided since: there is nothing to take back. */
+  settled: boolean;
+}) {
   const t = useTranslations("inbox.again");
   const ago = useRelativeTime();
   const notify = useNotify();
   const remind = useRemindNotification();
   // Stopped here: the way back stays on screen until the inbox is left.
   const [stopped, setStopped] = useState(false);
-  if (!next && !stopped) return null;
+  if (settled || (!next && !stopped)) return null;
   const on = !!next;
   const Icon = on ? IconBellOff : IconBellRinging;
   return (
