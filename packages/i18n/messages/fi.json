@@ -1826,7 +1826,10 @@
       "someone_else": "Tämä tehtävä kuuluu jollekin toiselle.",
       "asks_too_much": "Tämä palvelu pyytää jotain, mitä Bragnan ei anna.",
       "no_voice_speaks": "Tämän palvelimen äänet eivät puhu tätä kieltä: näytä teksti sen sijaan.",
-      "same_language": "Valitse kaksi eri kieltä."
+      "same_language": "Valitse kaksi eri kieltä.",
+      "no_talk_service": "Yksikään palvelusi ei voi keskustella reaaliajassa: lisää OpenAI:n tai Google Geminin avain kohtaan Oma Bragnan, Mallit.",
+      "masks_personal_data": "Henkilötiedot poistetaan siitä, mitä tämä palvelu vastaanottaa, eikä sitä voi tehdä äänelle. Valitse toinen.",
+      "spent": "Käyttöraja on saavutettu. Nosta sitä kohdassa Oma Bragnan, Käyttö ja budjetit, tai odota seuraavaa jaksoa."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -1980,7 +1983,12 @@
         "page_press": "Paina ensin",
         "page_fill": "Kirjoita ensin",
         "page_choose": "Valitse ensin",
-        "page_scroll": "Vieritä ensin"
+        "page_scroll": "Vieritä ensin",
+        "phone_number": "Numero",
+        "phone_who": "Kuka vastaa",
+        "phone_goal": "Miksi soitetaan",
+        "phone_may_tell": "Mitä sinusta saa kertoa",
+        "phone_language": "Puhelun kieli"
       },
       "oneByOne": "Vastaa yksi kerrallaan",
       "together": "Vastaa kaikki kerralla ({count})",
@@ -11458,6 +11466,7 @@
       "addresses_list": "Listaa osoitteeni",
       "addresses_read": "Lue vastaanotettu viesti",
       "addresses_send": "Lähetä osoitteestani",
+      "call_by_phone": "Soita puhelinnumeroon",
       "app_authoring_guide": "Lue sovellusten kirjoitusopas",
       "app_catalog_install": "Asenna sovellus luettelosta",
       "app_catalog_search": "Hae sovellusluettelosta",
@@ -11616,6 +11625,7 @@
       "addresses_list": "Lukee osoitelistasi tämän palvelimen toimialueella.",
       "addresses_read": "Lukee yhden viestin, joka on vastaanotettu näihin osoitteisiin.",
       "addresses_send": "Lähettää sähköpostin yhdestä näistä osoitteista, kun olet hyväksynyt sen.",
+      "call_by_phone": "Soittaa puolestasi numeroon ja kertoo, mitä puhelusta seurasi, kun olet hyväksynyt puhelun.",
       "app_authoring_guide": "Lukee, miten Bragnan-sovellus kirjoitetaan, ennen kuin tekee sellaisen.",
       "app_catalog_install": "Asentaa sovelluksen luettelosta, kun olet hyväksynyt sen käyttöoikeudet.",
       "app_catalog_search": "Etsii sovellusta, joka tekee mitä tarvitset.",
@@ -11774,6 +11784,7 @@
       "addresses_list": "Listaa sähköpostiosoitteesi tämän palvelimen omalla verkkotunnuksella: pääosoitteen, aliaksesi ja tilapäiset osoitteet, sekä päivämäärän, jolloin kukin lakkaa vastaanottamasta.",
       "addresses_read": "Lukee yhden viestin, joka on vastaanotettu näihin osoitteisiin: lähettäjä, vastaanottajat, päivämäärä, aihe, teksti ja liitteiden nimet. Itse liitteitä ei avata.",
       "addresses_send": "Lähettää sähköpostin yhdestä osoitteestasi tämän palvelimen verkkotunnuksella, pääosoitteesta, ellet määritä toista. Hyväksyt jokaisen viestin ennen sen lähtemistä.",
+      "call_by_phone": "Soittaa puolestasi puhelinnumeroon, puhuu vastaajan kanssa ja palaa kertomaan, mitä sanottiin. Se kysyy sinulta joka kerta, valitsitpa muualla mitä tahansa, numeron, kuka siellä vastaa, miksi soitetaan ja mitä sinusta saa kertoa. Ääni sanoo ensin, että se on tekoäly, joka soittaa puolestasi. Se tietää vain sen, minkä hyväksyit: ei mitään muististasi, tiedostoistasi tai tileistäsi, eikä se suostu mihinkään muuhun. Ääni kulkee Twilion kautta ja palvelun, joka puhuu puolestasi; Bragnan säilyttää kirjallisesti sen, mitä sanottiin, pyynnössäsi. {$phoneCallMinutes} minuuttia per puhelu ja {$phoneCallsADay} puhelua päivässä enintään. Se ei koskaan soita hätänumeroon, eikä puhelimitse sovittua voi peruuttaa täältä: soitat takaisin.",
       "app_authoring_guide": "Lukee oppaan Bragnan-sovelluksen kirjoittamiseen ennen kuin tekee sellaisen sinulle: tiedostot, mitä sovellus voi tehdä, sen käyttöliittymä ja täydellinen esimerkki. Se ei muuta mitään.",
       "app_catalog_install": "Asentaa sovelluksen luettelosta puolestasi. Näet tarkan listan luvista, joita se pyytää, ja hyväksyt sen ennen kuin mitään asennetaan.",
       "app_catalog_search": "Etsii sovellusluettelosta sovellusta, joka tekee tarvitsemasi, kuvauksella, uusimmalla versiolla ja tiedolla siitä, onko se jo sinulla. Se ei asenna mitään.",
@@ -12888,6 +12899,24 @@
         "about": "Kaksi ihmistä, jotka puhuvat kahta eri kieltä, keskustelevat yhdellä tietokoneella tai puhelimella: kumpikin puhuu omalla puolellaan, ja Bragnan kirjoittaa sen ja lukee sen ääneen toisen kielellä. Nämä keskustelut ovat yksityisiä: niistä ei muisteta mitään. Sanottu lasketaan viesteiksi.",
         "value_on": "Päällä: ihmiset avaavat tulkin viestikentän vieressä",
         "value_off": "Pois: kukaan ei näe sitä"
+      },
+      "feature_live_talk": {
+        "name": "Reaaliaikainen keskustelu",
+        "about": "Ihmiset keskustelevat Bragnanin kanssa kuin puhelimessa selaimesta: se vastaa heti ja lopettaa, kun he puhuvat. OpenAI:n tai Google Geminin malli hoitaa keskustelun henkilön tai instanssin avaimella, ja laskuttaa jokaisesta minuutista enemmän kuin kirjallinen pyyntö maksaa. Se, mitä pyydetään etsimään tai tekemään, muuttuu tavalliseksi pyynnöksi tavanomaisilla käyttöoikeuksilla ja rajoilla.",
+        "value_on": "Päällä: henkilöt, joilla on reaaliaikainen keskustelu -palvelu, löytävät sen viestikentän +-valikosta",
+        "value_off": "Pois: kukaan ei keskustele reaaliajassa; sanelu ja ääneenluku toimivat edelleen"
+      },
+      "feature_talk_sight": {
+        "name": "Kameran tai näytön näyttäminen puhuessa",
+        "about": "Reaaliaikaisen puheen aikana ihmiset voivat näyttää, mitä heidän kameransa näkee, tai heidän näyttönsä, ja puhua siitä. Kuvat menevät puhetta ylläpitävälle palvelulle, joka laskuttaa niistä: enintään yksi sekunnissa, ja vain kun näytettävä muuttuu. Bragnan ei säilytä niitä. Se vaatii ”Reaaliaikaisen puheen”.",
+        "value_on": "Päällä: puheessa on kaksi painiketta, kameralle ja näytölle",
+        "value_off": "Pois: puhetta vain kuullaan"
+      },
+      "feature_phone_calls": {
+        "name": "Puhelut",
+        "about": "Bragnan soittaa puhelinnumeroon jonkun puolesta: pöydän varaamiseksi, hinnan kysymiseksi, ajan siirtämiseksi. Henkilö hyväksyy jokaisen puhelun numeron ja sanottavan kanssa. Ääni sanoo, että se on tekoäly ja kenen puolesta se soittaa. Se käyttää tekstiviestien Twilio-tiliä (Hallinta, Chat-sovellukset ja puhelimet, SMS), numerolla, joka voi soittaa, ja OpenAI:n tai Google Geminin avaimella. Twilio laskuttaa instanssia jokaisesta minuutista.",
+        "value_on": "Päällä: Bragnan tarjoutuu soittamaan ja kysyy ennen jokaista puhelua",
+        "value_off": "Pois: Bragnan antaa numeron, ja henkilö soittaa itse"
       },
       "feature_recordings": {
         "name": "Tallenteiden muistiinpanot",
@@ -14176,6 +14205,82 @@
     "off": "Ylläpitäjä on kytkenyt tulkin pois päältä.",
     "ways": "Kuinka se toimii",
     "listening": "Odota, kunnes sanottava on ohi."
+  },
+  "talk": {
+    "title": "Keskustele reaaliajassa",
+    "hint": "Kuin puhelimessa: puhu, Bragnan vastaa heti.",
+    "about": "Puhu kuin puhelimessa. Bragnan vastaa heti ja lopettaa, kun puhut uudelleen.",
+    "off": "Ylläpitäjä ei ole ottanut reaaliaikaista keskustelua käyttöön.",
+    "none": "Yksikään palvelusi ei voi keskustella reaaliajassa",
+    "noneHow": "Tarvitaan OpenAI:n tai Google Geminin avain kohdassa Oma Bragnan, Mallit.",
+    "allMasked": "Henkilötiedot poistetaan siitä, mitä palvelusi vastaanottavat, eikä sitä voi tehdä äänelle. Poista se käytöstä yhdeltä niistä kohdassa Oma Bragnan, Mallit, tai lisää toinen.",
+    "openModels": "Avaa mallini",
+    "idle": "Valmis kun olet",
+    "opening": "Yhdistetään…",
+    "listening": "Kuuntelen",
+    "speaking": "Puhun: puhu keskeyttääksesi minut",
+    "muted": "Mikrofonisi on pois päältä",
+    "start": "Aloita keskustelu",
+    "again": "Keskustele uudelleen",
+    "end": "Lopeta",
+    "mute": "Kytke mikrofoni pois päältä",
+    "unmute": "Kytke mikrofoni päälle",
+    "cost": "Tämä keskustelu on maksanut tähän mennessä {cost}",
+    "failed": "Keskustelua ei voitu jatkaa",
+    "lost": "Yhteys katkesi. Aloita uudelleen, kun haluat.",
+    "ended": {
+      "too_long": "Keskustelu saavutti enimmäisajan",
+      "quiet": "Keskustelu päättyi: kukaan ei puhunut",
+      "budget": "Käyttöraja on saavutettu",
+      "elsewhere": "Toinen keskustelu alkoi",
+      "service": "Palvelu lopetti keskustelun"
+    },
+    "endedHow": {
+      "too_long": "Keskustelu kestää enintään {minutes} minuuttia. Voit aloittaa toisen nyt.",
+      "quiet": "Avoin mikrofoni maksaa rahaa, vaikka kukaan ei puhu. Aloita uudelleen, kun haluat.",
+      "budget": "Nosta sitä kohdassa Oma Bragnan, Käyttö ja budjetit, tai odota seuraavaa jaksoa.",
+      "elsewhere": "Voit pitää vain yhtä keskustelua kerrallaan kaikilla laitteillasi.",
+      "service": "Aloita uudelleen hetken kuluttua. Jos se jatkuu, valitse toinen palvelu kohdassa Oma Bragnan, Ääni."
+    },
+    "waitsTitle": "Tarvitsen hyväksyntäsi näytöllä",
+    "written": "Mitä sanottiin",
+    "asked": "Pyyntö Bragnanille",
+    "state": {
+      "working": "Työstetään",
+      "waits": "Odottaa sinua",
+      "done": "Valmis",
+      "failed": "Epäonnistui"
+    },
+    "show": {
+      "camera": "Näytä kamerani",
+      "stopCamera": "Pysäytä kamera",
+      "turn": "Toinen kamera",
+      "screen": "Näytä näyttöni",
+      "stopScreen": "Lopeta näyttöni näyttäminen",
+      "seen": "Mitä näytät",
+      "about": "Puhetta ylläpitävä palvelu vastaanottaa kuvan, kun tämä muuttuu, enintään yhden sekunnissa, ja laskuttaa siitä. Mitään ei säilytetä.",
+      "denied": "Selaimesi ei anna Bragnanin käyttää kameraa. Salli se tämän sivun asetuksissa ja yritä uudelleen.",
+      "unavailable": "Kameraa tai näyttöä ei voitu avata. Toinen ohjelma saattaa käyttää sitä."
+    },
+    "kept": "Äänesi menee palvelulle, joka hoitaa keskustelun, ja sen käytöstä maksetaan. Sanottua ei säilytetä; se, mitä pyydät Bragnania etsimään tai tekemään, on pyynnöissäsi. Keskustelu kestää enintään {minutes} minuuttia.",
+    "choose": "Valitse ääni",
+    "settings": {
+      "title": "Reaaliaikainen keskustelu",
+      "intro": "Malli, joka kuulee ja puhuu, hoitaa keskustelun ja antaa Bragnanille sen, mitä on etsittävä tai tehtävä.",
+      "service": "Palvelu",
+      "model": "Malli",
+      "voice": "Ääni",
+      "usual": "Tavallinen",
+      "open": "Keskustele nyt",
+      "paid": "Palvelu laskuttaa puhutusta ja kuullusta. Kulutusrajasi vaikuttavat siihen, ja keskustelu näyttää kustannukset, kun ne tiedetään.",
+      "pickService": "Valitse ensin palvelu: jokaisella on omat mallinsa ja äänensä."
+    },
+    "stateInfo": {
+      "working": "Bragnan työstää sitä, kun sinä jatkat puhumista.",
+      "waits": "Bragnan tarvitsee vastauksesi ennen kuin se jatkaa.",
+      "done": "Se on tehty, ja löydetty on annettu keskustelulle.",
+      "failed": "Sitä ei voitu tehdä. Avaa pyyntö nähdäksesi miksi."
+    }
   },
   "message": {
     "options": "Tämän viestin asetukset",

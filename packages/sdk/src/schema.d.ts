@@ -3146,6 +3146,23 @@ export interface paths {
         patch: operations["updateCalendarEvent"];
         trace?: never;
     };
+    "/api/v1/calls/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The sound of a call, brought by the telephone service. For it alone: it says the word that the call was placed with. */
+        get: operations["holdCall"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/card-issuers": {
         parameters: {
             query?: never;
@@ -10188,6 +10205,62 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/voice/talk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What the person talks with in real time, and what they could. */
+        get: operations["getTalk"];
+        /** Chooses the service, the model and the voice of the talks; what is left empty is the usual one. */
+        put: operations["setTalk"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voice/talks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Begins a talk in real time. Its connection carries sound as binary messages, both ways, and as text what happens
+         *     (`TalkEvent`) one way, `{"type":"unplayed","ms":…}`, `{"type":"shown","jpeg":…}` (base64) or `{"type":"stop"}` the
+         *     other.
+         */
+        post: operations["beginTalk"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voice/talks/{ticket}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The connection of a talk that was just begun. */
+        get: operations["holdTalk"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/voice/transcribe": {
         parameters: {
             query?: never;
@@ -14381,6 +14454,11 @@ export interface components {
             /** Format: int64 */
             files: number;
         };
+        /**
+         * @description Why a talk ended.
+         * @enum {string}
+         */
+        Ended: "you" | "too_long" | "quiet" | "budget" | "elsewhere" | "service";
         Entity: {
             aliases: string[];
             author: string;
@@ -21050,6 +21128,106 @@ export interface components {
             name?: string | null;
             /** Format: double */
             position?: number | null;
+        };
+        /** @description With which service, and which of its models and voices; what is empty is the usual one. */
+        TalkChoice: {
+            model?: string | null;
+            /** Format: uuid */
+            provider_id?: string | null;
+            voice?: string | null;
+        };
+        TalkDto: {
+            choice: components["schemas"]["TalkChoice"];
+            /**
+             * Format: int64
+             * @description A talk ends by itself after this many minutes.
+             */
+            longest_minutes: number;
+            /** @description Whether an administrator lets people talk in real time. */
+            offered: boolean;
+            /** @description The services of the person that can, theirs first. Empty: a provider that can is to be added. */
+            services: components["schemas"]["TalkService"][];
+        };
+        /** @description What the screen is told, beside the sound. */
+        TalkEvent: {
+            /** Format: int64 */
+            seconds: number;
+            /** @enum {string} */
+            type: "ready";
+        } | {
+            /** @enum {string} */
+            type: "heard";
+        } | {
+            text: string;
+            /** Format: int32 */
+            turn: number;
+            /** @enum {string} */
+            type: "said";
+            whole: boolean;
+        } | {
+            text: string;
+            /** Format: int32 */
+            turn: number;
+            /** @enum {string} */
+            type: "saying";
+        } | {
+            request: string;
+            /** Format: uuid */
+            run_id: string;
+            /** Format: int32 */
+            turn: number;
+            /** @enum {string} */
+            type: "asked";
+        } | {
+            /** Format: uuid */
+            run_id: string;
+            /** @enum {string} */
+            type: "waits";
+            waits: boolean;
+        } | {
+            /** Format: uuid */
+            run_id: string;
+            succeeded: boolean;
+            /** @enum {string} */
+            type: "done";
+        } | {
+            currency: string;
+            /** Format: int64 */
+            micros: number;
+            /** @enum {string} */
+            type: "cost";
+        } | {
+            /** @description What the service said. */
+            detail?: string | null;
+            /** @enum {string} */
+            type: "ended";
+            why: components["schemas"]["Ended"];
+        };
+        TalkModel: {
+            id: string;
+            name: string;
+        };
+        /** @description A provider of the person that can hold a talk. */
+        TalkService: {
+            /** @description Personal data is taken out of what it receives (ADR-0197): it cannot be talked with. */
+            masked: boolean;
+            /** @description The usual one first. */
+            models: components["schemas"]["TalkModel"][];
+            /** Format: uuid */
+            provider_id: string;
+            voices: string[];
+        };
+        TalkTicket: {
+            /**
+             * Format: int32
+             * @description Samples a second of the sound, both ways: 16 bits, one channel.
+             */
+            rate: number;
+            /**
+             * Format: uuid
+             * @description Opens the talk, once, within a minute: a WebSocket to `/api/v1/voice/talks/{ticket}`.
+             */
+            ticket: string;
         };
         TaskDetail: components["schemas"]["TaskRow"] & {
             alone?: components["schemas"]["TaskWork"] | null;
@@ -30659,6 +30837,34 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    holdCall: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The call, as a WebSocket */
+            101: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -48374,6 +48580,121 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VoiceSettingsDto"];
+                };
+            };
+        };
+    };
+    getTalk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalkDto"];
+                };
+            };
+        };
+    };
+    setTalk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TalkChoice"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalkDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    beginTalk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalkTicket"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    holdTalk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The talk, as a WebSocket */
+            101: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalkEvent"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };

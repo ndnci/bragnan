@@ -5,6 +5,7 @@ import {
   MAX_CHARACTERS,
   addFiles,
   addText,
+  asQuote,
   characters,
   emptyDraft,
   excess,
@@ -164,6 +165,10 @@ describe("the message", () => {
     expect(insertAt("hello world", "X", 0, 5)).toEqual({ text: "X world", cursor: 1 });
     expect(insertAt("ab", "X", 99, 99)).toEqual({ text: "abX", cursor: 3 });
   });
+});
+
+it("shows words of somewhere else as such, then leaves the place to ask", () => {
+  expect(asQuote(" a \n\nb\n")).toBe("> a\n>\n> b\n\n");
 });
 
 describe("what can be shown", () => {

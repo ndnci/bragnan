@@ -1826,7 +1826,10 @@
       "someone_else": "Deze taak is van iemand anders.",
       "asks_too_much": "Deze service vraagt om iets dat Bragnan niet geeft.",
       "no_voice_speaks": "Geen stem van deze server spreekt deze taal: toon in plaats daarvan de tekst.",
-      "same_language": "Kies twee verschillende talen."
+      "same_language": "Kies twee verschillende talen.",
+      "no_talk_service": "Geen van jouw diensten kan in realtime praten: voeg een sleutel van OpenAI of Google Gemini toe in Mijn Bragnan, Modellen.",
+      "masks_personal_data": "Persoonlijke gegevens worden uit de ontvangst van deze dienst verwijderd, wat niet mogelijk is bij een stem. Kies een andere.",
+      "spent": "Een bestedingslimiet is bereikt. Verhoog deze in Mijn Bragnan, Gebruik en budgetten, of wacht tot de volgende periode."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -1980,7 +1983,12 @@
         "page_press": "Druk eerst op",
         "page_fill": "Vul eerst in",
         "page_choose": "Kies eerst in",
-        "page_scroll": "Scroll eerst"
+        "page_scroll": "Scroll eerst",
+        "phone_number": "Telefoonnummer",
+        "phone_who": "Wie neemt op",
+        "phone_goal": "Doel van het gesprek",
+        "phone_may_tell": "Wat er over jou verteld mag worden",
+        "phone_language": "Taal van het gesprek"
       },
       "oneByOne": "Beantwoord één voor één",
       "together": "Beantwoord allemaal tegelijk ({count})",
@@ -11458,6 +11466,7 @@
       "addresses_list": "Mijn adressen weergeven",
       "addresses_read": "Een ontvangen bericht lezen",
       "addresses_send": "Verzenden vanaf mijn adres",
+      "call_by_phone": "Bel een telefoonnummer",
       "app_authoring_guide": "Lees de handleiding voor het schrijven van apps",
       "app_catalog_install": "Een app installeren uit de catalogus",
       "app_catalog_search": "Doorzoek de app-catalogus",
@@ -11616,6 +11625,7 @@
       "addresses_list": "Leest de lijst van jouw adressen op het domein van deze server.",
       "addresses_read": "Leest één bericht dat op die adressen is ontvangen.",
       "addresses_send": "Verzendt een e-mail vanaf een van die adressen, nadat je het goedkeurt.",
+      "call_by_phone": "Bel een nummer voor jou en vertelt je wat het resultaat was, nadat je het gesprek hebt goedgekeurd.",
       "app_authoring_guide": "Leest hoe een Bragnan-app wordt geschreven, voordat je er een maakt.",
       "app_catalog_install": "Installeert een app uit de catalogus, nadat je de machtigingen goedkeurt.",
       "app_catalog_search": "Zoekt naar een app die doet wat je nodig hebt.",
@@ -11774,6 +11784,7 @@
       "addresses_list": "Toont je e-mailadressen op het eigen domein van deze server: het hoofdadres, je aliassen en de tijdelijke adressen, met de datum waarop elk stopt met ontvangen.",
       "addresses_read": "Leest één bericht dat is ontvangen op die adressen: afzender, ontvangers, datum, onderwerp, tekst en de namen van bijlagen. De bijlagen zelf worden niet geopend.",
       "addresses_send": "Verzendt een e-mail vanaf een van je adressen op het domein van deze server, het hoofdadres tenzij je een ander noemt. Je keurt elk bericht goed voordat het wordt verzonden.",
+      "call_by_phone": "Bel een telefoonnummer voor jou, spreekt met wie er opneemt en komt terug met wat er gezegd is. Het vraagt je elke keer, ongeacht wat je elders hebt gekozen, met het nummer, wie er opneemt, waar het gesprek over gaat en wat er over jou verteld mag worden. De stem zegt eerst dat het een AI is die voor jou belt. Het weet alleen wat je hebt goedgekeurd: niets van jouw geheugen, jouw bestanden of jouw accounts, en het stemt nergens anders mee in. Het geluid gaat via Twilio en via de dienst die voor jou spreekt; Bragnan bewaart wat er gezegd is, schriftelijk, in jouw verzoek. {$phoneCallMinutes} minuten per gesprek en maximaal {$phoneCallsADay} gesprekken per dag. Het belt nooit een hulpdienst, en wat telefonisch is overeengekomen kan hier niet ongedaan worden gemaakt: jij belt terug.",
       "app_authoring_guide": "Leest de handleiding voor het schrijven van een Bragnan-app voordat er een voor je wordt gemaakt: de bestanden, wat een app mag doen, de interface en een compleet voorbeeld. Het verandert niets.",
       "app_catalog_install": "Installeert een app uit de catalogus voor jou. Je ziet de exacte lijst met machtigingen die de app vraagt en keurt deze goed voordat er iets wordt geïnstalleerd.",
       "app_catalog_search": "Zoekt in de app-catalogus naar een app die doet wat je nodig hebt, met de beschrijving, de nieuwste versie en of je deze al hebt. Het installeert niets.",
@@ -12888,6 +12899,24 @@
         "about": "Twee mensen die twee talen spreken, praten met één computer of één telefoon: ieder spreekt aan hun kant, en Bragnan schrijft het en zegt het hardop in de taal van de ander. Deze gesprekken zijn privé: er wordt niets van onthouden. Wat gezegd wordt, telt als berichten.",
         "value_on": "Aan: mensen openen de tolk naast het berichtenveld",
         "value_off": "Uit: niemand ziet het"
+      },
+      "feature_live_talk": {
+        "name": "Realtime praten",
+        "about": "Mensen praten met Bragnan zoals aan de telefoon, vanuit een browser: het antwoordt meteen en stopt wanneer zij spreken. Een model van OpenAI of Google Gemini voert het gesprek, met de sleutel van de persoon of van de instantie, en factureert elke minuut meer dan een schriftelijk verzoek kost. Wat het gevraagd wordt te vinden of te doen wordt een gewoon verzoek, met de gebruikelijke machtigingen en limieten.",
+        "value_on": "Aan: mensen met een dienst die in realtime kan praten vinden het in de + van het berichtveld",
+        "value_off": "Uit: niemand praat in realtime; dicteren en voorlezen werken nog wel"
+      },
+      "feature_talk_sight": {
+        "name": "De camera of het scherm tonen tijdens het praten",
+        "about": "Tijdens een realtime gesprek kunnen mensen tonen wat hun camera ziet, of hun scherm, en erover praten. De beelden gaan naar de dienst die het gesprek host, die ze factureert: maximaal één per seconde, en alleen wanneer wat getoond wordt verandert. Bragnan bewaart ze niet. Het vereist 'Realtime praten'.",
+        "value_on": "Aan: het gesprek heeft twee knoppen, voor de camera en voor het scherm",
+        "value_off": "Uit: een gesprek wordt alleen gehoord"
+      },
+      "feature_phone_calls": {
+        "name": "Telefoongesprekken",
+        "about": "Bragnan belt een telefoonnummer voor iemand: om een tafel te reserveren, een prijs te vragen, een afspraak te verzetten. De persoon keurt elk gesprek goed, met het nummer en wat er gezegd moet worden. De stem zegt dat het een AI is en voor wie het belt. Het gebruikt het Twilio-account van de sms-berichten (Beheer, Chat-apps en telefoons, SMS), met een nummer dat kan bellen, en een sleutel van OpenAI of Google Gemini. Twilio factureert de instantie per minuut.",
+        "value_on": "Aan: Bragnan biedt aan om te bellen en vraagt voor elk gesprek",
+        "value_off": "Uit: Bragnan geeft het nummer en de persoon belt"
       },
       "feature_recordings": {
         "name": "Notities van opnames",
@@ -14176,6 +14205,82 @@
     "off": "Een beheerder heeft de tolk uitgeschakeld.",
     "ways": "Hoe het werkt",
     "listening": "Wacht tot wat er wordt gezegd voorbij is."
+  },
+  "talk": {
+    "title": "Realtime praten",
+    "hint": "Zoals aan de telefoon: spreek, Bragnan antwoordt meteen.",
+    "about": "Spreek zoals je aan de telefoon zou doen. Bragnan antwoordt meteen en stopt zodra je weer spreekt.",
+    "off": "Een beheerder heeft realtime praten niet ingeschakeld.",
+    "none": "Geen van jouw diensten kan in realtime praten",
+    "noneHow": "Het vereist een sleutel van OpenAI of van Google Gemini, in Mijn Bragnan, Modellen.",
+    "allMasked": "Persoonlijke gegevens worden uit de ontvangst van jouw diensten verwijderd, wat niet mogelijk is bij een stem. Schakel dat uit voor een van hen in Mijn Bragnan, Modellen, of voeg een andere toe.",
+    "openModels": "Open mijn modellen",
+    "idle": "Klaar wanneer je bent",
+    "opening": "Verbinden…",
+    "listening": "Ik luister",
+    "speaking": "Ik spreek: spreek om mij te onderbreken",
+    "muted": "Je microfoon is uit",
+    "start": "Begin met praten",
+    "again": "Praat opnieuw",
+    "end": "Einde",
+    "mute": "Zet de microfoon uit",
+    "unmute": "Zet de microfoon aan",
+    "cost": "Dit gesprek heeft tot nu toe {cost} gekost",
+    "failed": "Het gesprek kon niet doorgaan",
+    "lost": "De verbinding is verbroken. Begin opnieuw wanneer je wilt.",
+    "ended": {
+      "too_long": "Het gesprek heeft de maximale duur bereikt",
+      "quiet": "Het gesprek is beëindigd: niemand sprak",
+      "budget": "Een bestedingslimiet is bereikt",
+      "elsewhere": "Er is een ander gesprek begonnen",
+      "service": "De dienst heeft het gesprek beëindigd"
+    },
+    "endedHow": {
+      "too_long": "Een gesprek duurt maximaal {minutes} minuten. Je kunt nu een nieuw gesprek starten.",
+      "quiet": "Een open microfoon kost geld, zelfs als niemand spreekt. Begin opnieuw wanneer je wilt.",
+      "budget": "Verhoog het in Mijn Bragnan, Gebruik en budgetten, of wacht tot de volgende periode.",
+      "elsewhere": "Je kunt slechts één gesprek tegelijk voeren, op al je apparaten.",
+      "service": "Begin over een moment opnieuw. Als het aanhoudt, kies dan een andere dienst in Mijn Bragnan, Stem."
+    },
+    "waitsTitle": "Ik heb jouw toestemming op het scherm nodig",
+    "written": "Wat er gezegd is",
+    "asked": "Verzoek aan Bragnan",
+    "state": {
+      "working": "Bezig",
+      "waits": "Wacht op je",
+      "done": "Gereed",
+      "failed": "Mislukt"
+    },
+    "show": {
+      "camera": "Mijn camera tonen",
+      "stopCamera": "De camera stoppen",
+      "turn": "Andere camera",
+      "screen": "Mijn scherm tonen",
+      "stopScreen": "Stoppen met het tonen van mijn scherm",
+      "seen": "Wat je toont",
+      "about": "De dienst die het gesprek host ontvangt een afbeelding wanneer deze verandert, maximaal één per seconde, en factureert deze. Er wordt niets bewaard.",
+      "denied": "Jouw browser staat Bragnan niet toe de camera te gebruiken. Sta dit toe in de instellingen van deze pagina en probeer het opnieuw.",
+      "unavailable": "De camera of het scherm kon niet worden geopend. Een ander programma gebruikt het mogelijk."
+    },
+    "kept": "Je stem gaat naar de dienst die het gesprek voert, en het gebruik ervan wordt betaald. Wat er gezegd wordt, wordt niet bewaard; wat je Bragnan vraagt te vinden of te doen, staat in jouw verzoeken. Een gesprek duurt maximaal {minutes} minuten.",
+    "choose": "Kies de stem",
+    "settings": {
+      "title": "Realtime praten",
+      "intro": "Een model dat hoort en spreekt, voert het gesprek en geeft Bragnan wat er te vinden of te doen is.",
+      "service": "Dienst",
+      "model": "Model",
+      "voice": "Stem",
+      "usual": "De gebruikelijke",
+      "open": "Nu praten",
+      "paid": "De dienst factureert wat er wordt gezegd en gehoord. Jouw uitgavenlimieten tellen het mee, en het gesprek laat zien wat het kost wanneer dat bekend is.",
+      "pickService": "Kies eerst een service: elk heeft zijn eigen modellen en stemmen."
+    },
+    "stateInfo": {
+      "working": "Bragnan werkt eraan terwijl jij verder praat.",
+      "waits": "Bragnan heeft jouw antwoord nodig voordat het verder gaat.",
+      "done": "Het is gedaan, en wat gevonden werd, is aan het gesprek gegeven.",
+      "failed": "Het kon niet worden gedaan. Open het verzoek om te zien waarom."
+    }
   },
   "message": {
     "options": "Opties voor dit bericht",

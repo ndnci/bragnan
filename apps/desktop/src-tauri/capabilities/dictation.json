@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "dictation",
+  "description": "The band that listens while the person dictates in another program: it gives what it heard to the app, and is told what to show (ADR-0206).",
+  "local": true,
+  "windows": ["dictation"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-dictation",
+    "allow-dictation-began",
+    "allow-dictation-failed",
+    "allow-dictation-done",
+    "allow-dictation-cancel",
+    "allow-dictation-settings",
+    "allow-dictated"
+  ]
+}

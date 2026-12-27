@@ -78,6 +78,7 @@ import { Universe } from "./universe/Universe";
 import "./layouts/home.css";
 
 const Interpreter = dynamic(() => import("./interpreter/Interpreter"));
+const TalkWindow = dynamic(() => import("./talk/TalkWindow"));
 // Loaded on a first visit, or when reopened from Settings.
 const Onboarding = dynamic(() => import("./Onboarding"));
 
@@ -111,6 +112,7 @@ export function Presence({ opening }: { opening?: string }) {
   const setOnboardingOpen = useUi((s) => s.setOnboardingOpen);
   const onboardingOpen = useUi((s) => s.onboardingOpen);
   const interpreting = useUi((s) => s.route.panel === null && !!s.route.interpreter);
+  const talking = useUi((s) => s.route.panel === null && !!s.route.talk);
   const offered = useRef(false);
   const inboxCount = useInboxCount();
   const waiting = (inboxCount.data?.pending_approvals ?? 0) + (inboxCount.data?.pending_proposals ?? 0);
@@ -793,6 +795,7 @@ export function Presence({ opening }: { opening?: string }) {
       <PointerLight color={stateColor} />
       <PanelHost />
       {interpreting && <Interpreter />}
+      {talking && <TalkWindow />}
       <ServerState />
       <LateWork />
       {onboardingOpen && <Onboarding />}

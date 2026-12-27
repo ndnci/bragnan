@@ -41,6 +41,12 @@
     "shortcutOff": "Ninguno",
     "shortcutTaken": "Otro programa ya usa estas teclas. Elige otras.",
     "shortcutMissing": "Tu sistema no permite que los programas tengan un atajo de teclado. En su propia configuración puedes asignar uno a Bragnan.",
+    "dictation": "Atajo para dictar en cualquier programa",
+    "dictationHelp": "Mantén presionadas las teclas y habla, o presiónalas una vez para comenzar y otra para terminar. Lo que dices se escribe donde está tu cursor. El servicio de voz elegido en Mi Bragnan, Voz, lo escribe.",
+    "dictationCopies": "Mantén presionadas las teclas y habla, o presiónalas una vez para comenzar y otra para terminar. Este sistema no permite que una app escriba en otra: lo que dices se muestra, con un botón para copiarlo. El servicio de voz elegido en Mi Bragnan, Voz, lo escribe.",
+    "ask": "Atajo para preguntar sobre lo seleccionado",
+    "askHelp": "Selecciona un texto en cualquier programa, luego presiona las teclas: tu Bragnan se abre con él en el cuadro de mensaje. No se envía nada hasta que presiones Enviar.",
+    "askMissing": "Este sistema no permite que una app lea lo seleccionado en otra. Copia el texto, luego pégalo en el cuadro de mensaje.",
     "version": "Versión {version}",
     "newer": "La versión {version} de esta app ya está disponible.",
     "updateNow": "Actualizar ahora",
@@ -247,5 +253,26 @@
     "using": "Bragnan está usando tu ratón y teclado",
     "keys": "{host} · {keys} también lo detiene",
     "stop": "Detener"
+  },
+  "dictation": {
+    "opens": "Abriendo el micrófono…",
+    "listens": "Habla ahora",
+    "writes": "Escribiendo lo que dijiste…",
+    "to": "Escrito por {host}",
+    "done": "Escribirlo",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "copy": "Copiar",
+    "copied": "Copiado. Pégalo donde quieras.",
+    "words": "Lo que dijiste",
+    "settings": "Elegir un servicio de voz",
+    "troubles": {
+      "denied": "Tu sistema no permite que Bragnan use el micrófono. Permítelo en su configuración, luego inténtalo de nuevo.",
+      "no_microphone": "No se pudo abrir el micrófono. Otro programa puede estar usándolo.",
+      "nothing": "No se escuchó nada.",
+      "no_voice": "Tu configuración de voz deja el dictado a un navegador. Elige un servicio que escriba lo que dices.",
+      "refused": "Tu Bragnan no aceptó la grabación. Inténtalo de nuevo.",
+      "unreachable": "Tu Bragnan no responde. Verifica tu conexión, luego inténtalo de nuevo."
+    }
   }
 }

@@ -443,8 +443,15 @@ Hold to talk, or have a conversation, and hear the answers read aloud. Speech is
 browser, by a voice service on your server that has no route out, or by a provider: each person
 chooses. Audio is never stored. ([Voice](../operations/voice.md))
 
+**Talk in real time**, as on the telephone, with a model of OpenAI or Google Gemini that answers at once and stops when you speak. What you ask
+for becomes an ordinary request. You can show it your camera or your screen meanwhile. Experimental, and off until an administrator turns it on.
+([Talk in real time](talk.md))
+
 **Talk with somebody whose language you do not speak**: each of you speaks on your side of the screen, and hears the other in your own
 language. ([Interpreter](interpreter.md))
+
+**Have a number called for you**, to book a table or ask for a price: you approve each call, and read what was said. Experimental, through Twilio, and off
+until an administrator turns it on. ([Phone calls](phone-calls.md))
 
 ## Phone and browser extension
 

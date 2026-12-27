@@ -127,6 +127,9 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | The assistant proposes better automations and repairs their programs ([Automations](automations.md#automations-that-improve)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_AUTOMATION_CARE` |
 | The assistant keeps at a goal, turn after turn ([Goals](../guide/goals.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_GOALS` |
 | Results of connected services shown in a page of their own ([MCP](mcp.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MCP_SCREENS` |
+| Talking in real time, through a service that hears and speaks ([Talking in real time](../guide/talk.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_LIVE_TALK` |
+| Showing the camera or the screen during such a talk ([Show something](../guide/talk.md#show-something)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_TALK_SIGHT` |
+| Calling a phone number for someone, who approves each call ([Phone calls](../guide/phone-calls.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_PHONE_CALLS` |
 | Two people, two languages, one screen that interprets ([Interpreter](../guide/interpreter.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_INTERPRETER` |
 | What is said in recordings and videos written down ([Recordings](../guide/recordings.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_RECORDINGS` |
 | Reading and using the sites that each person allows in their own browser ([Your own browser](../guide/browser.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_YOUR_BROWSER` |

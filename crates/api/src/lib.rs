@@ -761,6 +761,10 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/voice/speak", post(routes::voice::speak))
         .route("/voice/interpret", post(routes::voice::interpret))
+        .route("/voice/talk", get(routes::talks::get).put(routes::talks::set))
+        .route("/voice/talks", post(routes::talks::begin))
+        .route("/voice/talks/{ticket}", get(routes::talks::hold))
+        .route("/calls/{id}", get(routes::calls::hold))
         .route("/voice/local", get(routes::voice::local))
         .route(
             "/voice/local/models/{id}",

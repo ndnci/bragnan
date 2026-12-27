@@ -27,6 +27,10 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/requests/{id}/details", Api("GET /runs/{id}/events")),
     ("/requests/{id}/answer", Command("requests follow <request>")),
     ("/interpreter", Command("interpret --to <language> <words>")),
+    (
+        "/talk",
+        Screen("a terminal has no microphone: `bragnan chat` is the same talk, written"),
+    ),
     ("/requests/{id}/compare", Command("requests compare <request>")),
     ("/requests/{id}/helpers", Command("requests helpers <request>")),
     (

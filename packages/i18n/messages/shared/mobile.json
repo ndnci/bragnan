@@ -6,6 +6,7 @@
       "addresses_list": "List my addresses",
       "addresses_read": "Read a received message",
       "addresses_send": "Send from my address",
+      "call_by_phone": "Call a phone number",
       "app_authoring_guide": "Read the app writing guide",
       "app_catalog_install": "Install an app from the catalog",
       "app_catalog_search": "Search the app catalog",
@@ -268,7 +269,12 @@
         "page_press": "First, press",
         "page_fill": "First, write in",
         "page_choose": "First, choose in",
-        "page_scroll": "First, scroll"
+        "page_scroll": "First, scroll",
+        "phone_number": "Number",
+        "phone_who": "Who answers",
+        "phone_goal": "What the call is for",
+        "phone_may_tell": "What may be told of you",
+        "phone_language": "Language of the call"
       }
     },
     "question": {
@@ -1447,6 +1453,7 @@
       "addresses_list": "Lister mes adresses",
       "addresses_read": "Lire un message reçu",
       "addresses_send": "Envoyer depuis mon adresse",
+      "call_by_phone": "Appeler un numéro de téléphone",
       "app_authoring_guide": "Lire le guide d’écriture d’apps",
       "app_catalog_install": "Installer une app du catalogue",
       "app_catalog_search": "Chercher dans le catalogue d’apps",
@@ -1709,7 +1716,12 @@
         "page_press": "D’abord, appuyez sur",
         "page_fill": "D’abord, écrivez dans",
         "page_choose": "D’abord, choisissez dans",
-        "page_scroll": "D’abord, faites défiler"
+        "page_scroll": "D’abord, faites défiler",
+        "phone_number": "Numéro",
+        "phone_who": "Qui répond",
+        "phone_goal": "Objet de l’appel",
+        "phone_may_tell": "Ce qui peut être dit de vous",
+        "phone_language": "Langue de l’appel"
       }
     },
     "question": {
@@ -2888,6 +2900,7 @@
       "addresses_list": "Ver mis direcciones",
       "addresses_read": "Leer un mensaje recibido",
       "addresses_send": "Enviar desde mi dirección",
+      "call_by_phone": "Llamar a un número de teléfono",
       "app_authoring_guide": "Leer la guía para escribir apps",
       "app_catalog_install": "Instalar una app del catálogo",
       "app_catalog_search": "Buscar en el catálogo de apps",
@@ -3150,7 +3163,12 @@
         "page_press": "Primero, presiona",
         "page_fill": "Primero, escribe en",
         "page_choose": "Primero, elige en",
-        "page_scroll": "Primero, desplázate"
+        "page_scroll": "Primero, desplázate",
+        "phone_number": "Número",
+        "phone_who": "Quién responde",
+        "phone_goal": "Para qué es la llamada",
+        "phone_may_tell": "Qué se puede contar de ti",
+        "phone_language": "Idioma de la llamada"
       }
     },
     "question": {
@@ -4329,6 +4347,7 @@
       "addresses_list": "Elenca i miei indirizzi",
       "addresses_read": "Leggi un messaggio ricevuto",
       "addresses_send": "Invia dal mio indirizzo",
+      "call_by_phone": "Chiama un numero di telefono",
       "app_authoring_guide": "Leggi la guida per scrivere app",
       "app_catalog_install": "Installa un’app dal catalogo",
       "app_catalog_search": "Cerca nel catalogo delle app",
@@ -4591,7 +4610,12 @@
         "page_press": "Prima, premi",
         "page_fill": "Prima, scrivi in",
         "page_choose": "Prima, scegli in",
-        "page_scroll": "Prima, scorri"
+        "page_scroll": "Prima, scorri",
+        "phone_number": "Numero",
+        "phone_who": "Chi risponde",
+        "phone_goal": "Scopo della chiamata",
+        "phone_may_tell": "Cosa può essere detto di te",
+        "phone_language": "Lingua della chiamata"
       }
     },
     "question": {
@@ -5770,6 +5794,7 @@
       "addresses_list": "Meine Adressen auflisten",
       "addresses_read": "Eine empfangene Nachricht lesen",
       "addresses_send": "Von meiner Adresse senden",
+      "call_by_phone": "Telefonnummer anrufen",
       "app_authoring_guide": "Die Anleitung zum Schreiben von Apps lesen",
       "app_catalog_install": "Eine App aus dem Katalog installieren",
       "app_catalog_search": "Den App-Katalog durchsuchen",
@@ -6032,7 +6057,12 @@
         "page_press": "Drücke zuerst",
         "page_fill": "Schreibe zuerst",
         "page_choose": "Wähle zuerst",
-        "page_scroll": "Scrolle zuerst"
+        "page_scroll": "Scrolle zuerst",
+        "phone_number": "Nummer",
+        "phone_who": "Wer antwortet",
+        "phone_goal": "Worum es bei dem Anruf geht",
+        "phone_may_tell": "Was von dir erzählt werden darf",
+        "phone_language": "Sprache des Anrufs"
       }
     },
     "question": {
@@ -7211,6 +7241,7 @@
       "addresses_list": "Mijn adressen weergeven",
       "addresses_read": "Een ontvangen bericht lezen",
       "addresses_send": "Verzenden vanaf mijn adres",
+      "call_by_phone": "Bel een telefoonnummer",
       "app_authoring_guide": "Lees de handleiding voor het schrijven van apps",
       "app_catalog_install": "Een app installeren uit de catalogus",
       "app_catalog_search": "Doorzoek de app-catalogus",
@@ -7473,7 +7504,12 @@
         "page_press": "Druk eerst op",
         "page_fill": "Vul eerst in",
         "page_choose": "Kies eerst in",
-        "page_scroll": "Scroll eerst"
+        "page_scroll": "Scroll eerst",
+        "phone_number": "Telefoonnummer",
+        "phone_who": "Wie neemt op",
+        "phone_goal": "Doel van het gesprek",
+        "phone_may_tell": "Wat er over jou verteld mag worden",
+        "phone_language": "Taal van het gesprek"
       }
     },
     "question": {
@@ -8652,6 +8688,7 @@
       "addresses_list": "Listar os meus endereços",
       "addresses_read": "Ler uma mensagem recebida",
       "addresses_send": "Enviar do meu endereço",
+      "call_by_phone": "Ligar para um número de telefone",
       "app_authoring_guide": "Ler o guia de criação de aplicações",
       "app_catalog_install": "Instalar uma aplicação do catálogo",
       "app_catalog_search": "Pesquisar no catálogo de aplicações",
@@ -8914,7 +8951,12 @@
         "page_press": "Primeiro, pressione",
         "page_fill": "Primeiro, escreva em",
         "page_choose": "Primeiro, escolha em",
-        "page_scroll": "Primeiro, role"
+        "page_scroll": "Primeiro, role",
+        "phone_number": "Número",
+        "phone_who": "Quem atende",
+        "phone_goal": "Objetivo da chamada",
+        "phone_may_tell": "O que pode ser dito sobre si",
+        "phone_language": "Idioma da chamada"
       }
     },
     "question": {
@@ -10093,6 +10135,7 @@
       "addresses_list": "Lista mina adresser",
       "addresses_read": "Läsa ett mottaget meddelande",
       "addresses_send": "Skicka från min adress",
+      "call_by_phone": "Ring ett telefonnummer",
       "app_authoring_guide": "Läs guiden för att skriva appar",
       "app_catalog_install": "Installera en app från katalogen",
       "app_catalog_search": "Sök i appkatalogen",
@@ -10355,7 +10398,12 @@
         "page_press": "Tryck först på",
         "page_fill": "Skriv först i",
         "page_choose": "Välj först i",
-        "page_scroll": "Scrolla först"
+        "page_scroll": "Scrolla först",
+        "phone_number": "Nummer",
+        "phone_who": "Vem svarar",
+        "phone_goal": "Vad samtalet gäller",
+        "phone_may_tell": "Vad som får berättas om dig",
+        "phone_language": "Samtalets språk"
       }
     },
     "question": {
@@ -11534,6 +11582,7 @@
       "addresses_list": "Vis mine adresser",
       "addresses_read": "Læs en modtaget besked",
       "addresses_send": "Send fra min adresse",
+      "call_by_phone": "Ring til et telefonnummer",
       "app_authoring_guide": "Læs guiden til at skrive apps",
       "app_catalog_install": "Installer en app fra kataloget",
       "app_catalog_search": "Søg i app-kataloget",
@@ -11796,7 +11845,12 @@
         "page_press": "Tryk først på",
         "page_fill": "Skriv først i",
         "page_choose": "Vælg først i",
-        "page_scroll": "Rul først"
+        "page_scroll": "Rul først",
+        "phone_number": "Nummer",
+        "phone_who": "Hvem svarer",
+        "phone_goal": "Hvad opkaldet handler om",
+        "phone_may_tell": "Hvad der må fortælles om dig",
+        "phone_language": "Opkaldets sprog"
       }
     },
     "question": {
@@ -12975,6 +13029,7 @@
       "addresses_list": "Liste adressene mine",
       "addresses_read": "Les en mottatt melding",
       "addresses_send": "Send fra min adresse",
+      "call_by_phone": "Ring et telefonnummer",
       "app_authoring_guide": "Les appskrivingsguiden",
       "app_catalog_install": "Installer en app fra katalogen",
       "app_catalog_search": "Søk i appkatalogen",
@@ -13237,7 +13292,12 @@
         "page_press": "Trykk først på",
         "page_fill": "Skriv først i",
         "page_choose": "Velg først i",
-        "page_scroll": "Rull først"
+        "page_scroll": "Rull først",
+        "phone_number": "Nummer",
+        "phone_who": "Hvem svarer",
+        "phone_goal": "Hva samtalen gjelder",
+        "phone_may_tell": "Hva som kan fortelles om deg",
+        "phone_language": "Språk for samtalen"
       }
     },
     "question": {
@@ -14416,6 +14476,7 @@
       "addresses_list": "Listaa osoitteeni",
       "addresses_read": "Lue vastaanotettu viesti",
       "addresses_send": "Lähetä osoitteestani",
+      "call_by_phone": "Soita puhelinnumeroon",
       "app_authoring_guide": "Lue sovellusten kirjoitusopas",
       "app_catalog_install": "Asenna sovellus luettelosta",
       "app_catalog_search": "Hae sovellusluettelosta",
@@ -14678,7 +14739,12 @@
         "page_press": "Paina ensin",
         "page_fill": "Kirjoita ensin",
         "page_choose": "Valitse ensin",
-        "page_scroll": "Vieritä ensin"
+        "page_scroll": "Vieritä ensin",
+        "phone_number": "Numero",
+        "phone_who": "Kuka vastaa",
+        "phone_goal": "Miksi soitetaan",
+        "phone_may_tell": "Mitä sinusta saa kertoa",
+        "phone_language": "Puhelun kieli"
       }
     },
     "question": {
@@ -15857,6 +15923,7 @@
       "addresses_list": "列出我的地址",
       "addresses_read": "阅读收到的消息",
       "addresses_send": "从我的地址发送",
+      "call_by_phone": "拨打电话",
       "app_authoring_guide": "阅读应用编写指南",
       "app_catalog_install": "从目录安装应用",
       "app_catalog_search": "搜索应用目录",
@@ -16119,7 +16186,12 @@
         "page_press": "首先，按下",
         "page_fill": "首先，填写",
         "page_choose": "首先，选择",
-        "page_scroll": "首先，滚动"
+        "page_scroll": "首先，滚动",
+        "phone_number": "电话号码",
+        "phone_who": "接听者",
+        "phone_goal": "通话目的",
+        "phone_may_tell": "可透露的关于您的信息",
+        "phone_language": "通话语言"
       }
     },
     "question": {
@@ -17298,6 +17370,7 @@
       "addresses_list": "自分のアドレスを一覧表示",
       "addresses_read": "受信メッセージを読む",
       "addresses_send": "自分のアドレスから送信",
+      "call_by_phone": "電話をかける",
       "app_authoring_guide": "アプリ作成ガイドを読む",
       "app_catalog_install": "カタログからアプリをインストール",
       "app_catalog_search": "アプリカタログを検索",
@@ -17560,7 +17633,12 @@
         "page_press": "最初に押す",
         "page_fill": "最初に記入する",
         "page_choose": "最初に選択する",
-        "page_scroll": "最初にスクロールする"
+        "page_scroll": "最初にスクロールする",
+        "phone_number": "電話番号",
+        "phone_who": "応答者",
+        "phone_goal": "通話の目的",
+        "phone_may_tell": "あなたについて伝えてもよいこと",
+        "phone_language": "通話の言語"
       }
     },
     "question": {
@@ -18739,6 +18817,7 @@
       "addresses_list": "내 주소 목록",
       "addresses_read": "받은 메시지 읽기",
       "addresses_send": "내 주소로 보내기",
+      "call_by_phone": "전화 걸기",
       "app_authoring_guide": "앱 작성 가이드 읽기",
       "app_catalog_install": "카탈로그에서 앱 설치",
       "app_catalog_search": "앱 카탈로그 검색",
@@ -19001,7 +19080,12 @@
         "page_press": "먼저 누르기",
         "page_fill": "먼저 입력",
         "page_choose": "먼저 선택",
-        "page_scroll": "먼저 스크롤"
+        "page_scroll": "먼저 스크롤",
+        "phone_number": "전화번호",
+        "phone_who": "응답자",
+        "phone_goal": "통화 목적",
+        "phone_may_tell": "당신에 대해 알릴 수 있는 내용",
+        "phone_language": "통화 언어"
       }
     },
     "question": {
@@ -20180,6 +20264,7 @@
       "addresses_list": "عرض عناويني",
       "addresses_read": "قراءة رسالة واردة",
       "addresses_send": "إرسال من عنواني",
+      "call_by_phone": "الاتصال برقم هاتف",
       "app_authoring_guide": "قراءة دليل كتابة التطبيقات",
       "app_catalog_install": "تثبيت تطبيق من الكتالوج",
       "app_catalog_search": "البحث في كتالوج التطبيقات",
@@ -20442,7 +20527,12 @@
         "page_press": "أولاً، اضغط",
         "page_fill": "أولاً، اكتب في",
         "page_choose": "أولاً، اختر في",
-        "page_scroll": "أولاً، قم بالتمرير"
+        "page_scroll": "أولاً، قم بالتمرير",
+        "phone_number": "رقم",
+        "phone_who": "من يجيب",
+        "phone_goal": "الغرض من المكالمة",
+        "phone_may_tell": "ما يمكن إخباره عنك",
+        "phone_language": "لغة المكالمة"
       }
     },
     "question": {
@@ -21621,6 +21711,7 @@
       "addresses_list": "मेरे पतों की सूची बनाएं",
       "addresses_read": "प्राप्त संदेश पढ़ें",
       "addresses_send": "मेरे पते से भेजें",
+      "call_by_phone": "फ़ोन नंबर पर कॉल करें",
       "app_authoring_guide": "ऐप लेखन गाइड पढ़ें",
       "app_catalog_install": "कैटलॉग से ऐप इंस्टॉल करें",
       "app_catalog_search": "ऐप कैटलॉग खोजें",
@@ -21883,7 +21974,12 @@
         "page_press": "पहले, दबाएं",
         "page_fill": "पहले, लिखें",
         "page_choose": "पहले, चुनें",
-        "page_scroll": "पहले, स्क्रॉल करें"
+        "page_scroll": "पहले, स्क्रॉल करें",
+        "phone_number": "नंबर",
+        "phone_who": "कौन उत्तर देता है",
+        "phone_goal": "कॉल का उद्देश्य",
+        "phone_may_tell": "आपके बारे में क्या बताया जा सकता है",
+        "phone_language": "कॉल की भाषा"
       }
     },
     "question": {
@@ -23062,6 +23158,7 @@
       "addresses_list": "Ünvanlarımı siyahıla",
       "addresses_read": "Qəbul edilmiş mesajı oxu",
       "addresses_send": "Ünvanımdan göndər",
+      "call_by_phone": "Telefon nömrəsinə zəng et",
       "app_authoring_guide": "Tətbiq yazma təlimatını oxu",
       "app_catalog_install": "Kataloqdan tətbiq quraşdır",
       "app_catalog_search": "Tətbiq kataloqunu axtar",
@@ -23324,7 +23421,12 @@
         "page_press": "Əvvəlcə, basın",
         "page_fill": "Əvvəlcə, yazın",
         "page_choose": "Əvvəlcə, seçin",
-        "page_scroll": "Əvvəlcə, sürüşdürün"
+        "page_scroll": "Əvvəlcə, sürüşdürün",
+        "phone_number": "Nömrə",
+        "phone_who": "Kim cavab verir",
+        "phone_goal": "Zəngin məqsədi",
+        "phone_may_tell": "Sizin haqqınızda nə deyilə bilər",
+        "phone_language": "Zəngin dili"
       }
     },
     "question": {
@@ -24503,6 +24605,7 @@
       "addresses_list": "Ցանկել իմ հասցեները",
       "addresses_read": "Կարդալ ստացված հաղորդագրությունը",
       "addresses_send": "Ուղարկել իմ հասցեից",
+      "call_by_phone": "Զանգահարել հեռախոսահամարին",
       "app_authoring_guide": "Կարդալ հավելված գրելու ուղեցույցը",
       "app_catalog_install": "Տեղադրել հավելված կատալոգից",
       "app_catalog_search": "Որոնել հավելվածների կատալոգում",
@@ -24765,7 +24868,12 @@
         "page_press": "Նախ, սեղմեք",
         "page_fill": "Նախ, գրեք",
         "page_choose": "Նախ, ընտրեք",
-        "page_scroll": "Նախ, ոլորեք"
+        "page_scroll": "Նախ, ոլորեք",
+        "phone_number": "Համար",
+        "phone_who": "Ով է պատասխանում",
+        "phone_goal": "Ինչի համար է զանգը",
+        "phone_may_tell": "Ինչ կարելի է ասել ձեր մասին",
+        "phone_language": "Զանգի լեզուն"
       }
     },
     "question": {
@@ -25944,6 +26052,7 @@
       "addresses_list": "ჩემი მისამართების სია",
       "addresses_read": "მიღებული შეტყობინების წაკითხვა",
       "addresses_send": "გაგზავნა ჩემი მისამართიდან",
+      "call_by_phone": "დარეკეთ ტელეფონის ნომერზე",
       "app_authoring_guide": "აპის წერის სახელმძღვანელოს წაკითხვა",
       "app_catalog_install": "აპის დაყენება კატალოგიდან",
       "app_catalog_search": "აპის კატალოგის ძებნა",
@@ -26206,7 +26315,12 @@
         "page_press": "ჯერ დააჭირეთ",
         "page_fill": "ჯერ ჩაწერეთ",
         "page_choose": "ჯერ აირჩიეთ",
-        "page_scroll": "ჯერ გადაახვიეთ"
+        "page_scroll": "ჯერ გადაახვიეთ",
+        "phone_number": "ნომერი",
+        "phone_who": "ვინ პასუხობს",
+        "phone_goal": "რისთვის არის ზარი",
+        "phone_may_tell": "რისი თქმა შეიძლება თქვენზე",
+        "phone_language": "ზარის ენა"
       }
     },
     "question": {
@@ -27385,6 +27499,7 @@
       "addresses_list": "Adreslerimi listele",
       "addresses_read": "Alınan bir mesajı oku",
       "addresses_send": "Adresimden gönder",
+      "call_by_phone": "Bir telefon numarasını ara",
       "app_authoring_guide": "Uygulama yazma kılavuzunu oku",
       "app_catalog_install": "Katalogdan bir uygulama yükle",
       "app_catalog_search": "Uygulama kataloğunu ara",
@@ -27647,7 +27762,12 @@
         "page_press": "Önce, bas",
         "page_fill": "Önce, yaz",
         "page_choose": "Önce, seç",
-        "page_scroll": "Önce, kaydır"
+        "page_scroll": "Önce, kaydır",
+        "phone_number": "Numara",
+        "phone_who": "Kim cevaplıyor",
+        "phone_goal": "Aramanın amacı",
+        "phone_may_tell": "Sizinle ilgili ne söylenebilir",
+        "phone_language": "Aramanın dili"
       }
     },
     "question": {
@@ -28826,6 +28946,7 @@
       "addresses_list": "Список моих адресов",
       "addresses_read": "Прочитать полученное сообщение",
       "addresses_send": "Отправить с моего адреса",
+      "call_by_phone": "Позвонить по номеру телефона",
       "app_authoring_guide": "Прочитать руководство по написанию приложений",
       "app_catalog_install": "Установить приложение из каталога",
       "app_catalog_search": "Поиск в каталоге приложений",
@@ -29088,7 +29209,12 @@
         "page_press": "Сначала нажмите",
         "page_fill": "Сначала введите",
         "page_choose": "Сначала выберите",
-        "page_scroll": "Сначала прокрутите"
+        "page_scroll": "Сначала прокрутите",
+        "phone_number": "Номер",
+        "phone_who": "Кто отвечает",
+        "phone_goal": "Цель звонка",
+        "phone_may_tell": "Что можно сказать о вас",
+        "phone_language": "Язык звонка"
       }
     },
     "question": {
@@ -30267,6 +30393,7 @@
       "addresses_list": "Список моїх адрес",
       "addresses_read": "Прочитати отримане повідомлення",
       "addresses_send": "Надіслати з моєї адреси",
+      "call_by_phone": "Зателефонувати на номер",
       "app_authoring_guide": "Прочитати посібник з написання застосунків",
       "app_catalog_install": "Встановити застосунок з каталогу",
       "app_catalog_search": "Пошук у каталозі застосунків",
@@ -30529,7 +30656,12 @@
         "page_press": "Спочатку натисніть",
         "page_fill": "Спочатку введіть",
         "page_choose": "Спочатку виберіть",
-        "page_scroll": "Спочатку прокрутіть"
+        "page_scroll": "Спочатку прокрутіть",
+        "phone_number": "Номер",
+        "phone_who": "Хто відповідає",
+        "phone_goal": "Мета дзвінка",
+        "phone_may_tell": "Що можна сказати про вас",
+        "phone_language": "Мова дзвінка"
       }
     },
     "question": {

@@ -16,6 +16,16 @@ The microphone of the message field works in two ways. **Click it** and it liste
 long you pause (five minutes at most with this server or a provider). **Hold it** and it listens while you hold. In
 conversation mode, where nobody presses anything, a pause ends what you say.
 
+## Talking in real time
+
+A model that hears and speaks by itself can hold the conversation, with no wait between sentences: see [Talk in real time](../guide/talk.md) for what
+people see. Off by default, in **Administration → Features** (`BRAGNAN_FEATURE_LIVE_TALK`).
+
+- It takes a key of OpenAI or Google Gemini, of the instance or of the person. The key stays on the server, which holds the connection with the service.
+- The browser opens a WebSocket at `/api/v1/voice/talks/…`. A proxy of your own in front of Bragnan has to let it through and leave it open for half an hour:
+  with nginx, `proxy_http_version 1.1`, the `Upgrade` and `Connection` headers, and a longer `proxy_read_timeout`. Caddy needs nothing.
+- Its cost is in the usage of each person, and their budgets stop it.
+
 ## A phrase that wakes Bragnan
 
 In **My Bragnan → Voice → Wake Bragnan by voice**, each person can choose a phrase, "Ok Bragnan" for example. While the app

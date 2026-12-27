@@ -45,6 +45,7 @@ pub mod needs;
 pub mod office;
 pub mod old_server;
 pub mod papers;
+pub mod phone;
 pub mod propose;
 pub mod reminders;
 pub mod research;
@@ -726,6 +727,16 @@ impl Registry {
 
     pub(crate) fn tunnels(&self) -> Option<&bragnan_ways_out::Tunnels> {
         self.tunnels.as_ref()
+    }
+
+    /// Adds the phone calls (ADR-0205), when the instance has a number that can call.
+    pub fn with_phone(mut self, twilio: Option<crate::calls::Twilio>) -> Self {
+        for t in twilio.into_iter().flat_map(phone::all) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "phone tool rejected");
+            }
+        }
+        self
     }
 
     /// Adds the GitHub tools (ADR-0078). They work once an administrator set up the GitHub App and

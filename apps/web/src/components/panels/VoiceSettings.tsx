@@ -32,6 +32,7 @@ import { GuideLink, InfoBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
 import { ModelSelect } from "../ModelSelect";
+import { TalkSettings } from "../talk/TalkSettings";
 import { WakeSettings } from "../wake/WakeSettings";
 import { OptionCard } from "./OptionsSettings";
 
@@ -52,6 +53,7 @@ export function VoiceSettings() {
         key={`${data.mode}-${data.provider_id}-${data.voice}-${data.rate}-${data.speak_replies}-${data.conversation}`}
         initial={data}
       />
+      <TalkSettings />
       <WakeSettings />
     </div>
   );
