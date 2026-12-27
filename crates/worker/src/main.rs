@@ -165,6 +165,13 @@ async fn serve() -> anyhow::Result<()> {
             current.sandbox,
             chats_stop.clone(),
         ));
+        // Not waited for when the settings change: a tool that is slow to answer holds up nothing, and one worker
+        // sends at a time whatever happens.
+        tokio::spawn(bragnan_worker::traces::run(
+            db.clone(),
+            current.traces,
+            chats_stop.clone(),
+        ));
         workers.spawn(
             current
                 .worker
@@ -257,6 +264,7 @@ struct Configured {
     worker: Worker,
     chats: bragnan_channels::Clients,
     sandbox: Option<bragnan_sandbox::client::SandboxClient>,
+    traces: Option<bragnan_core::config::TracesConfig>,
 }
 
 impl Process {
@@ -650,6 +658,7 @@ impl Process {
             worker,
             chats,
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+            traces: cfg.traces.clone(),
         })
     }
 }

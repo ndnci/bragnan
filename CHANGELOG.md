@@ -6,19 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
-### Work that does not wait for you
-- **When the same limit keeps stopping your requests, Bragnan says so and proposes better values**, made from what those requests used: in your
-  inbox, and under the request that waits. Accept them, choose others, or keep the limit. If you do not manage the instance, one press sends
-  them to an administrator.
-- **A request can go on by itself at a limit**, up to 10 times, instead of waiting for you: **My Bragnan → Assistant → When a request reaches
-  a limit**. Off until you choose it, since it can cost more. Budgets, and the time you gave, still stop it. Your automations
-  follow it too. An administrator can lower that number, or turn it off.
-  ([Fewer stops](https://github.com/ndnci/bragnan/blob/main/docs/guide/deep-research.md#fewer-stops))
-
 ### Helpers that work together
 - **The helpers of a big request tell each other what they find.** Each one knows what the others are doing and leaves it to them. When one finds
   something that changes the work of another, or a page already read, it says so at once, and the others know it before their next step. You see
   it in the steps of each. The switch is the one of requests that work together, in **My Bragnan → Assistant**.
+- **When the search engines do not answer, Bragnan says so** and goes on without them. Until now it tried other words again and again, for nothing.
 
 ### Screens
 - **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
@@ -28,6 +20,31 @@ its Conventional Commits.
 - On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
 - The account menu is read correctly by screen readers, and what deletes or signs out is easier to read in every menu of the light theme.
 - A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
+
+## 0.19.0 — 2026-12-27
+
+### Work that does not wait for you
+- **When the same limit keeps stopping your requests, Bragnan says so and proposes better values**, made from what those requests used: in your
+  inbox, and under the request that waits. Accept them, choose others, or keep the limit. If you do not manage the instance, one press sends
+  them to an administrator.
+- **A request can go on by itself at a limit**, up to 10 times, instead of waiting for you: **My Bragnan → Assistant → When a request reaches
+  a limit**. Off until you choose it, since it can cost more. Budgets, and the time you gave, still stop it. Your automations
+  follow it too. An administrator can lower that number, or turn it off.
+  ([Fewer stops](https://github.com/ndnci/bragnan/blob/main/docs/guide/deep-research.md#fewer-stops))
+
+### For whoever runs an instance
+All of these are off until you set them up.
+
+- **Traces for a tracking tool**: how long each request took, its tools, its tokens and its cost, in Langfuse or any tool that takes OpenTelemetry. Never
+  a word of anyone, and nothing of private conversations. ([Traces](https://github.com/ndnci/bragnan/blob/main/docs/operations/traces.md))
+- **Sign in with SAML or LDAP**, beside OpenID Connect. ([Single sign-on](https://github.com/ndnci/bragnan/blob/main/docs/operations/single-sign-on.md))
+- **A company directory** makes the accounts, gives roles by group, and closes the account of who leaves, without deleting anything (SCIM).
+  ([Company directory](https://github.com/ndnci/bragnan/blob/main/docs/operations/company-directory.md))
+- **Programs and browsers on other machines of yours**, to spare the server: add one with a code in
+  **Administration → Instance → Other machines**.
+  ([The sandbox on other machines](https://github.com/ndnci/bragnan/blob/main/docs/operations/sandbox-machines.md))
+- **A server at home, reached from anywhere without opening a port**, by Tailscale or a Cloudflare tunnel, which the installer sets up.
+  ([A way in](https://github.com/ndnci/bragnan/blob/main/docs/operations/way-in.md))
 
 ## 0.18.0 — 2026-12-27
 

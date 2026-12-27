@@ -86,6 +86,16 @@
       "section": "features"
     },
     {
+      "id": "scim",
+      "name": "Accounts kept by a company directory",
+      "about": "Microsoft Entra, Okta or another directory makes the accounts here, closes them and says who is in which group",
+      "group": "access",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "members"
+    },
+    {
       "id": "answer_links",
       "name": "Sharing an answer by link",
       "about": "A link shows a copy of an answer, or of a conversation, to anyone who has it",
@@ -355,6 +365,15 @@
       "switch": "own",
       "default": false,
       "section": "features"
+    },
+    {
+      "id": "traces",
+      "name": "Traces for a tracking tool",
+      "about": "What each request did goes to Langfuse or an OpenTelemetry tool of yours: durations, tools, models and costs, never anyone's words",
+      "group": "guard",
+      "switch": "elsewhere",
+      "sensitive": true,
+      "section": "services"
     }
   ]
 }

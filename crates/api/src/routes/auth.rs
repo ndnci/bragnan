@@ -98,7 +98,8 @@ pub(crate) fn signed_in(
 }
 
 #[utoipa::path(post, path = "/api/v1/auth/login", tag = "auth", request_body = LoginRequest,
-    responses((status = 200, body = LoginResponse), (status = 401, body = Problem), (status = 429, body = Problem)))]
+    responses((status = 200, body = LoginResponse), (status = 401, body = Problem),
+        (status = 422, body = Problem), (status = 429, body = Problem)))]
 pub async fn login(
     State(state): State<AppState>,
     ClientMeta(meta): ClientMeta,
@@ -113,8 +114,9 @@ pub async fn login(
         return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
     }
     let kind = parse_kind(req.client.as_deref())?;
-    let outcome = bragnan_identity::auth::login(
+    let outcome = bragnan_identity::auth::login_with(
         &state.db,
+        state.ldap.as_deref(),
         &req.email,
         req.password,
         kind,
@@ -134,6 +136,8 @@ pub async fn login(
             }),
         )),
         LoginOutcome::Success(s) => Ok(signed_in(&state, jar, kind, &s)),
+        // Their password is right, so this tells nobody else anything.
+        LoginOutcome::NoAccount => Err(Error::field("email", "no_account").into()),
     }
 }
 

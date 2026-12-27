@@ -121,7 +121,7 @@ Başka bir yerde oluşturduklarınız sizinle birlikte gelir: konuşmalar, belle
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ve
 Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri alınabilir ve otomasyonlar duraklatılmış olarak gelir. Orijinal arşiv, siz silene kadar şifrelenmiş olarak saklanır. [Kılavuz](docs/guide/import-from-another-assistant.md), her birinden dosyanın nasıl alınacağını ve bazılarının neleri dışarıda bıraktığını anlatır.
 
-<!-- from b77982f04e25 -->
+<!-- from aa566601c961 -->
 ## Ne İşe Yarar
 
 - **Görebildiğiniz bellek.** Öğrendikleri, nereden geldikleriyle birlikte konulara ve projelere göre dosyalanır. Siz düzeltir, dışa aktarır veya unutturursunuz; gizli mod öğrenmeyi durdurur.
@@ -148,6 +148,9 @@ Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri al�
 - **İkinci bir bakışla izlenir.** Sormadan hareket ettiği yerlerde, her önemli eylem önce isteğinizle karşılaştırılır. Sayfalara ve e-postalara gizlenmiş emirler çıkarılır, anahtarlar ve kart numaraları sizsiz asla çıkmaz ve kişisel verileriniz modelinizin hizmetinden gizlenebilir.
 - **Olduğunuz her yerde.** Web uygulaması, bir telefon uygulaması, bir tarayıcı uzantısı ve terminaliniz için bir komut, doğrudan örneğinize bağlanır; telefonunuzdaki herhangi bir uygulamadan onunla paylaştıklarınız; Telegram, WhatsApp, Signal, Slack, Teams ve Matrix'ten IRC, XMPP, LINE, Zalo, Feishu ve DingTalk'a kadar 22 sohbet uygulaması; ntfy, Gotify, Pushover veya imzalı bir webhook'unuz aracılığıyla bildirimler; tarayıcıda veya sunucuda ses ve bilgisayarınızdaki herhangi bir programda dikte. İngilizceden Arapça, Çince ve Ukraynacaya 22 dilde.
 - **Çalıştırılmak üzere inşa edildi.** Bir sağlık merkezi, istatistikler, Prometheus metrikleri, imzalı güncelleme bildirimleri, şifrelenmiş yedeklemeler ve güvenli geri yüklemeler.
+- **Evde veya bir şirkette.** Evdeki bir sunucuya port açmadan ulaşılır. Bir ekip OpenID Connect, SAML
+  veya LDAP ile oturum açar ve dizini hesapları oluşturur ve kapatır. Programlar ve tarayıcılar diğer makinelerinizde çalışabilir ve
+  her isteğin zamanı ve maliyeti Langfuse veya herhangi bir OpenTelemetry aracına gidebilir.
 
 <!-- from c2e7f31b28db -->
 ## Ekran Görüntüleri

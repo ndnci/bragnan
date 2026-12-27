@@ -114,7 +114,7 @@ get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会�
 
 它支持读取24种：**OpenClaw、Hermes Agent、Claude Code、ChatGPT、Claude、Gemini**、Grok、DeepSeek、Mistral、Perplexity、OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、LibreChat、LobeHub、AnythingLLM、Khoj、Goose、Jan和Chatbox。您现有的内容会在导入前备份，导入可以撤销，自动化功能会以暂停状态导入。原始存档会以加密方式保留，直到您删除它。[指南](docs/guide/import-from-another-assistant.md)说明了如何从每种助手中获取文件，以及其中一些助手会遗漏哪些内容。
 
-<!-- from b77982f04e25 -->
+<!-- from aa566601c961 -->
 ## 功能概览
 
 - **看得见的记忆。** 所学内容按主题和项目分类，并标注来源。您可以纠正、导出或让它遗忘；私密模式可阻止其学习。
@@ -141,6 +141,7 @@ get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会�
 - **双重审核。** 在无需询问即可执行的操作中，每项重要操作均会事先对照您的请求进行审核。隐藏在页面和邮件中的指令会被清除，密钥和卡号未经您确认绝不外泄，您的个人数据可对模型服务商隐藏。
 - **全平台覆盖。** Web应用、手机应用、浏览器扩展及终端命令，均直接与您的实例配对；可从手机任意应用分享内容；支持22种聊天应用，包括Telegram、WhatsApp、Signal、Slack、Teams、Matrix、IRC、XMPP、LINE、Zalo、飞书、钉钉等；支持ntfy、Gotify、Pushover或自定义签名Webhook通知；支持浏览器端或服务器端语音，以及电脑任意程序的听写功能。支持22种语言，涵盖英语、阿拉伯语、中文和乌克兰语。
 - **为运维而生。** 健康中心、统计面板、Prometheus指标、签名更新通知、加密备份与安全恢复。
+- **家庭或企业皆宜。** 家庭服务器无需开放端口即可访问。团队可使用OpenID Connect、SAML或LDAP登录，其目录可自动创建和关闭账户。程序和浏览器可运行在您的其他机器上，每个请求的时间和成本可上报至Langfuse或任何OpenTelemetry工具。
 
 <!-- from c2e7f31b28db -->
 ## 截图

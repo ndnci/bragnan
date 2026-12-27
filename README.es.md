@@ -134,7 +134,7 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Lo que tienes se respalda justo antes, una importación se puede deshacer y las automatizaciones llegan pausadas. El archivo original se conserva cifrado hasta que lo elimines. La [guía](docs/guide/import-from-another-assistant.md) explica cómo obtener el archivo
 de cada uno y qué omiten algunos de ellos.
 
-<!-- from b77982f04e25 -->
+<!-- from aa566601c961 -->
 ## Lo que hace
 
 - **Recuerdos que puedes ver.** Lo que aprende se archiva bajo temas y proyectos, con su origen.
@@ -189,6 +189,7 @@ de cada uno y qué omiten algunos de ellos.
 - **En todas partes donde estés.** La app web, una app para el teléfono, una extensión del navegador y un comando para tu terminal, emparejados directamente con tu instancia; lo que compartes con ella desde cualquier app de tu teléfono; 22 apps de chat, desde Telegram, WhatsApp, Signal, Slack, Teams y Matrix hasta IRC, XMPP, LINE, Zalo, Feishu y DingTalk; notificaciones en ntfy, Gotify, Pushover o un webhook firmado tuyo; voz en el navegador o en el servidor, y dictado en cualquier programa de tu ordenador. En 22 idiomas, desde inglés hasta árabe, chino y ucraniano.
 - **Construido para ejecutarse.** Un centro de salud, estadísticas, métricas de Prometheus, avisos de actualización firmados,
   copias de seguridad cifradas y restauraciones seguras.
+- **En casa o en una empresa.** Un servidor en casa se alcanza sin abrir un puerto. Un equipo inicia sesión con OpenID Connect, SAML o LDAP, y su directorio crea y cierra las cuentas. Los programas y navegadores pueden ejecutarse en otras máquinas tuyas, y el tiempo y costo de cada solicitud puede enviarse a Langfuse o a cualquier herramienta de OpenTelemetry.
 
 <!-- from c2e7f31b28db -->
 ## Capturas de pantalla

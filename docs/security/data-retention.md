@@ -99,6 +99,9 @@ other material. If you add the statement back yourself, the tombstone is cleared
 - **Backups.** Your backups follow your own backup policy. Data you forget in Bragnan stays in older
   backups until those backups expire.
 
+- **Traces**, when an administrator [sends them to a tracking tool](../operations/traces.md). That tool keeps them for as long as it is set to: no words, but
+  when each request ran, with which tools and models. Deleting a request here does not delete its trace there.
+
 ## Secrets
 
 Secrets never appear in logs, prompts, URLs or embeddings:

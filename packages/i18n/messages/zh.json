@@ -274,6 +274,8 @@
     "title": "登录",
     "subtitle": "欢迎回来。",
     "email": "邮箱",
+    "emailOrName": "电子邮件或用户名",
+    "directoryHelp": "{name} 的也可以使用。",
     "password": "密码",
     "submit": "登录",
     "secondFactorTitle": "两步登录",
@@ -291,6 +293,8 @@
     "continueWith": "使用 {name} 继续",
     "oidcNoAccount": "此处没有账户与该登录关联。如果您已有账户，请使用密码登录，然后在“我的 Bragnan”的“安全”中关联。否则，请请求邀请或访问权限。",
     "oidcFailed": "使用提供商登录失败。请重试。",
+    "directoryRefused": "此用户名和密码不匹配。",
+    "directoryNoAccount": "{name} 认识您，但这里没有与您关联的账户。如果您已有账户，请使用其密码登录，然后在“我的 Bragnan - 安全”中关联 {name}。否则，请请求邀请或访问权限。",
     "or": "或",
     "withPasskey": "使用通行密钥登录",
     "passkeyRefused": "该通行密钥未在此处注册，或已被移除。"
@@ -1094,6 +1098,44 @@
         "decline": "拒绝",
         "accepted": "已开启：{feature}。已通知请求过的人。",
         "declined": "已拒绝：{feature}。已通知请求过的人。"
+      },
+      "machines": {
+        "title": "其他机器",
+        "intro": "正在开发的程序、浏览器和应用可以在您的其他机器上运行，从而减轻本服务器的负担。它们之间的通信是加密的。任何运行这些机器的人都可以看到那里运行的内容：请只添加您信任的机器。",
+        "none": "没有其他机器：所有内容都在本服务器上运行。",
+        "thenHere": "程序会发送到第一个有空位的机器。如果没有机器有空位或响应，则在本服务器上运行。工坊始终保留在本服务器上。",
+        "onlyThere": "本服务器没有自己的沙箱：当没有机器响应时，什么都不会运行。工坊在主机器上。",
+        "places": "{count, plural, =0 {现在没有空间} one {可容纳 # 个程序} other {可容纳 # 个程序}}",
+        "main": "主",
+        "mainInfo": "本服务器没有自己的沙箱：这台机器负责所有任务，包括工坊。",
+        "states": {
+          "ready": "就绪",
+          "off": "已停止",
+          "unreachable": "无响应",
+          "refused": "代码被拒绝"
+        },
+        "about": {
+          "ready": "它已响应，并接受程序。",
+          "off": "它已响应，但其沙箱未启动任何内容。该机器上沙箱服务的日志说明了原因。",
+          "unreachable": "它没有响应。请检查它是否已开启，并且其防火墙允许本服务器访问。如果它被重新设置，请在此处移除它，然后使用新代码重新添加。",
+          "refused": "该机器上生成了新代码，本服务器无法再使用旧代码打开它。请在此处移除该机器，然后使用新代码重新添加。"
+        },
+        "noBrowser": "浏览器无法在该机器上下载：页面将在其他地方打开。",
+        "add": "添加机器",
+        "full": "{count, plural, one {最多 # 台机器} other {最多 # 台机器}}",
+        "steps": {
+          "machine": "准备一台本服务器可以访问的、运行 Linux 和 Docker 的机器。",
+          "command": "在该机器上运行指南中的命令。它会单独安装沙箱，然后打印一个代码。",
+          "paste": "将那个代码粘贴到这里。Bragnan 会在保存前进行验证。"
+        },
+        "code": "机器代码",
+        "codeHelp": "它以 bgm_ 开头，用于打开该机器：请将其视为密码。它会以加密方式保存，并且不会再次显示。",
+        "name": "名称",
+        "nameHelp": "留空以保留机器上设置的名称。",
+        "remove": "移除 {name}",
+        "removeTitle": "移除 {name}？",
+        "removeAsk": "Bragnan 将停止向该机器发送程序，并且在该机器上打开的浏览器将关闭。该机器上的内容不会被卸载：指南说明了如何操作。",
+        "removeConfirm": "移除"
       }
     },
     "groups": {
@@ -1602,6 +1644,7 @@
       "unknown_format": "此文件不是 Bragnan 支持的导出格式。",
       "encrypted_export": "此导出已加密。请重新导出，无需密码（纯 JSON 或 CSV 文件）。",
       "incorrect": "密码不正确。",
+      "no_account": "这里没有与此关联的账户。",
       "already_member": "此人已是成员。",
       "last_owner": "共享空间至少需要一名所有者。",
       "dev_vm_only": "实际模型仅在开发虚拟机中运行（make dev-vm）。",
@@ -1829,7 +1872,11 @@
       "same_language": "请选择两种不同的语言。",
       "no_talk_service": "您的服务中没有可以实时对话的：在“我的 Bragnan，模型”中添加OpenAI或Google Gemini的密钥。",
       "masks_personal_data": "该服务接收的内容中会移除个人数据，但语音无法做到这一点。请选择其他服务。",
-      "spent": "已达到支出限制。请在“我的 Bragnan，使用量与预算”中提高限制，或等待下一个周期。"
+      "spent": "已达到支出限制。请在“我的 Bragnan，使用量与预算”中提高限制，或等待下一个周期。",
+      "not_a_machine": "这不是机器代码。请完整复制，从 bgm_ 到末尾。",
+      "machine_known": "该机器已在列表中。",
+      "machine_refused": "该机器不再接受此代码：已生成新代码。请粘贴新代码。",
+      "machine_silent": "该机器在其地址上无响应。请检查它是否已开启，并且其防火墙允许本服务器访问。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -6159,6 +6206,7 @@
   "sso": {
     "title": "使用 {name} 登录",
     "intro": "关联您的 {name} 账户，无需密码即可登录。您的密码和两步验证仍然有效。",
+    "directoryIntro": "关联您的 {name} 账户，即可使用其用户名和密码在此登录。您的 Bragnan 密码和两步验证仍然有效。",
     "linkedList": "已关联的账户",
     "noEmail": "已关联的账户",
     "linkedOn": "关联于 {date}",
@@ -6169,6 +6217,9 @@
     "password": "您的 Bragnan 密码",
     "passwordHelp": "然后在 {name} 登录以确认您的身份。",
     "proceed": "继续前往 {name}",
+    "directoryLogin": "您在 {name} 的用户名",
+    "directoryPassword": "您在 {name} 的密码",
+    "directoryRefused": "{name} 不接受此用户名和密码组合。",
     "linked": "账户已关联。您现在可以使用它登录。",
     "taken": "该账户已与此处的其他用户关联。",
     "failed": "关联失败。请重试。"
@@ -6422,7 +6473,8 @@
         "unreachable": "沙箱控制器在其地址无响应。代码无法运行，直到它恢复。",
         "off": "未设置代码沙箱；助手无法运行代码。",
         "browser": "浏览器工具已开启，但沙箱控制器没有浏览器：请在沙箱服务上设置 BRAGNAN_SANDBOX_BROWSER_IMAGE。",
-        "action": "安装沙箱"
+        "action": "安装沙箱",
+        "machines": "本服务器的沙箱正常工作，但这些机器不接受程序：{machines}。它们之前运行的内容已转移到其他地方。在管理、实例中可以看到每台机器的具体问题。"
       },
       "single_sign_on": {
         "title": "单点登录",
@@ -6480,6 +6532,7 @@
           "kit": "安装科学工具包",
           "app_updates": "向目录查询正在使用的应用和技能的新版本",
           "publications": "询问目录发送给它的应用和技能是否被接受",
+          "traces": "将追踪数据发送到追踪工具",
           "other": "其他"
         }
       },
@@ -10692,6 +10745,45 @@
     "notYourRole": "您不能更改自己的角色。",
     "aboveYou": "此人权限比您高：必须由与您同级或更高角色的人操作。"
   },
+  "directory": {
+    "title": "公司目录",
+    "intro": "当您的公司已经在某处（Microsoft Entra、Okta、Google Workspace、Keycloak、LDAP 目录等）管理其人员时，可以在此决定谁拥有账户以及拥有哪个角色。",
+    "groups": "来自组的角色",
+    "groupsIntro": "位于这些组中任一组的成员将在下次登录时获得其角色，如果目录管理账户，则立即获得。如果成员属于多个组，则列表中的第一个组生效。这会替换在“账户”中分配的角色；不属于任何组的成员将保留其原有角色，除非之前由某个组分配了角色。所有者永远不会被更改。",
+    "noGroups": "尚无组分配角色：所有新用户都是成员。",
+    "add": "添加组",
+    "edit": "更改组",
+    "group": "组",
+    "groupHelp": "按照目录的写法：名称、标识符（Microsoft Entra）或完整的 LDAP 地址。",
+    "role": "其分配的角色",
+    "save": "保存",
+    "gives": "{group} 中的用户获得角色 {role}。",
+    "up": "上移 {group}",
+    "down": "下移 {group}",
+    "change": "更改 {group}",
+    "remove": "移除 {group}",
+    "aboveYou": "{group} 分配的角色权限高于您的角色：拥有该角色的用户必须更改它。",
+    "accounts": "由目录管理的账户",
+    "accountsIntro": "通过 SCIM，目录在此创建账户，并关闭离职人员的账户，即使是之前已存在的账户：他们将在所有地方被登出，其保留的内容不会被删除。目录从不更改地址。",
+    "off": "此功能已关闭。请在“功能”中开启，然后在此创建密钥。",
+    "offForYou": "此功能已关闭。有权更改“功能”的人可以将其开启。",
+    "turnOn": "打开“功能”",
+    "address": "提供给目录的地址",
+    "noKey": "尚无密钥：目录无法调用。",
+    "madeBy": "由 {name} 于 {date} 创建",
+    "lastUsed": "上次使用于 {date}",
+    "neverUsed": "从未使用",
+    "make": "创建密钥",
+    "replace": "替换密钥",
+    "makeHelp": "目录使用此密钥进行调用。它仅能访问账户和组，且不会执行超出您自己可执行的操作。",
+    "replaceHelp": "当前密钥将立即失效：请立即将新密钥提供给目录。",
+    "keyHelp": "立即将其作为令牌复制到目录：此密钥将不再显示。",
+    "done": "完成",
+    "revoke": "撤销密钥",
+    "revokeConfirm": "目录将无法再在此创建或关闭账户。其已创建的账户将保持不变。",
+    "revoked": "密钥已失效。",
+    "stopped": "此密钥不再有效：创建它的 {name} 可能无法再管理账户。请创建新密钥。"
+  },
   "audit": {
     "title": "审计日志",
     "intro": "此实例上谁在何时做了什么，按时间倒序排列。详情说明操作方式，绝不显示个人撰写或保存的内容。",
@@ -10878,7 +10970,11 @@
       "way_out_added": "添加了一个出口",
       "way_out_changed": "更改了一个出口",
       "way_out_removed": "移除了一个出口",
-      "app_connection_chosen": "选择了应用使用的连接"
+      "app_connection_chosen": "选择了应用使用的连接",
+      "admin_user_provisioned": "公司目录创建了一个账户",
+      "admin_group_roles_changed": "更改了组分配的角色",
+      "admin_directory_key_created": "为公司目录创建了密钥",
+      "admin_directory_key_revoked": "撤销了公司目录的密钥"
     },
     "areas": {
       "admin": "管理",
@@ -10914,6 +11010,7 @@
     "other": "另一个操作",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "通过公司目录",
       "revoked": "{count, plural, one {# 个会话、令牌或链接已撤销} other {# 个会话、令牌和链接已撤销}}",
       "version": "版本 {version}",
       "role": "角色：{role}",
@@ -11088,11 +11185,20 @@
     "mainIntro": "此 Bragnan 的地址：登录、通行密钥、电子邮件中的链接以及其他服务调用的地址均使用此域名。",
     "mainInfo": "每个其他已验证的域名都将访客引导至此，显示相同页面。",
     "mainBadge": "主",
+    "wayIn": {
+      "tailscale": "通过 Tailscale 访问：只有登录到您的 Tailscale 的设备才能打开它。",
+      "tailscale_public": "通过 Tailscale 访问：任何拥有该地址的人都可以进入登录页面。",
+      "cloudflare": "通过您的 Cloudflare 账户的隧道访问：任何拥有该地址的人都可以进入登录页面。Cloudflare 可以看到传输的内容。",
+      "localTitle": "此地址仅在服务器上打开",
+      "local": "您的手机和其他电脑无法访问它。家中的服务器可以向它们开放，而无需在路由器中打开端口：指南中说明了方法。"
+    },
     "serving": {
       "caddy": "位于此服务器前端的 Caddy 会在首次访问时为已验证域名获取证书。",
       "platform": "当您要求时，Bragnan 会将已验证域名添加到 {platform}；然后 {platform} 会重启 Bragnan。",
       "platformManual": "自行将已验证域名添加到 {platform} 中 Bragnan 的 Web 服务（在“更新”中连接 {platform}，以便 Bragnan 在可能的情况下自动执行此操作）。",
-      "manual": "您自己的反向代理为此服务器提供服务：域名验证后，也请将其添加到那里。"
+      "manual": "您自己的反向代理为此服务器提供服务：域名验证后，也请将其添加到那里。",
+      "tailscale": "Tailscale 自行提供地址，不提供其他域名。对于您自己的域名，服务器需要另一种访问方式。",
+      "cloudflare": "您的 Cloudflare 隧道将用户引导至此：一旦域名通过验证，也请将其添加到隧道的路由中，指向服务 http://web:3000。"
     },
     "status": {
       "pending": "等待 DNS",
@@ -11983,17 +12089,18 @@
       "unreachable": "服务无响应，未保存任何内容。请稍后重试。",
       "not_allowed": "此服务器无法访问该地址。",
       "managed": "此内容在服务器配置中设置。请在那里更改。",
-      "by_host": "托管此Bragnan的服务负责此设置。"
+      "by_host": "托管此Bragnan的服务负责此设置。",
+      "needs_encryption": "此目录位于互联网上，他人可能读取传输中的密码：必须进行加密。"
     },
     "services": {
       "title": "已连接的服务",
-      "intro": "Google、Microsoft和Dropbox允许人们通过登录而非密码来连接他们的电子邮件、日历和云盘。每个服务都会要求您一次性将本Bragnan注册为应用；之后这里的每个人都可以使用它。网络搜索和科学论文会说明助手查找来源的位置。",
+      "intro": "Google、Microsoft 和 Dropbox 允许人们通过登录而不是密码来连接他们的电子邮件、日历和云盘。每个服务都会要求您一次性地将这个 Bragnan 注册为应用；之后这里的每个人都可以使用它。网络搜索和科学论文会说明助手查找来源的位置。痕迹会发送到您的工具（如果您有的话）。",
       "callback": "提供给它们的地址",
       "callbackInfo": "服务在用户登录后将其重定向到的地址。将其按原样粘贴到应用设置中作为重定向地址（重定向URI）。"
     },
     "signOn": {
       "title": "单点登录",
-      "intro": "用户使用他们在您的身份提供商（Keycloak、Authentik、Microsoft Entra、Google Workspace或任何OpenID Connect提供商）处已有的账户登录Bragnan。他们的密码仍保留在该处。"
+      "intro": "用户使用他们在您的身份提供商（Keycloak、Authentik、Microsoft Entra、Google Workspace 或任何 OpenID Connect 或 SAML 提供商）已有的账户，或使用 LDAP 目录的密码登录 Bragnan。他们的密码保留在那边。"
     },
     "chatApps": {
       "title": "聊天应用和手机",
@@ -12085,10 +12192,64 @@
         "nameHint": "显示为“使用 … 继续”。",
         "scopes": "作用域",
         "scopesHint": "Bragnan 向提供商请求的内容。必须包含 openid。",
+        "groups_claim": "包含群组的声明",
+        "groups_claimHint": "提供商在此写入用户的群组，这些群组可在“管理”->“成员”中赋予角色。",
         "link_by_email": "通过电子邮件地址识别用户",
         "link_by_emailHint": "首次登录时，如果某人的已验证地址与此处某个账户的地址相同，则会登录到该账户。仅在您的提供商验证地址时启用此选项：否则任何人都可能接管账户。关闭时，用户需在“我的 Bragnan”的“安全”中自行关联账户。",
         "create_accounts": "为新用户创建账户",
         "create_accountsHint": "任何被您的提供商允许登录的用户，在首次登录时都会在此处获得一个账户。仅对限制谁可以使用此客户端的提供商启用此选项。"
+      },
+      "saml": {
+        "name": "SAML 提供商",
+        "about": "用户随后在登录页面上会看到“使用 {provider} 继续”。",
+        "steps": [
+          "在您的提供商处，为 Bragnan 创建一个 SAML 2.0 应用程序。如果它可以读取文件或地址，请将下面的第一个地址提供给它：它包含所有信息。",
+          "否则，请复制两个地址。让提供商对其响应进行签名，并发送电子邮件地址、名字、姓氏，以及如果您希望从群组获取角色，则发送群组信息。",
+          "在此处复制其元数据的地址，或直接粘贴元数据本身。Bragnan 会在保存前进行检查。"
+        ],
+        "callback": "标识符（实体 ID），同时也是 Bragnan 元数据的地址",
+        "answers": "响应发送地址（回复 URL、ACS）",
+        "metadata_url": "提供商元数据的地址",
+        "metadata_urlHint": "Bragnan 会自动重新读取，因此新证书会被跟踪。",
+        "metadata": "或元数据本身",
+        "metadataHint": "不提供地址的提供商的 XML。证书更改时必须重新粘贴。",
+        "name_": "按钮上的名称",
+        "nameHint": "显示为“使用……继续”。",
+        "link_by_email": "通过电子邮件地址识别用户",
+        "link_by_emailHint": "首次登录时，如果某人的地址与此处某个账户的地址相同，则会登录到该账户。仅当用户无法在您的提供商处更改自己的地址时才启用此功能：否则任何人都可能接管账户。关闭时，用户需在“我的 Bragnan”->“安全”中自行关联账户。",
+        "create_accounts": "为新用户创建账户",
+        "create_accountsHint": "您的提供商允许进入的任何人在首次登录时都会在此获得一个账户。仅当提供商限制了谁可以使用此应用程序时才启用此功能。"
+      },
+      "ldap": {
+        "name": "LDAP 目录",
+        "about": "用户使用公司目录（Active Directory、OpenLDAP、FreeIPA 等）的名称和密码登录。Bragnan 在每次登录时询问目录，并且从不保留该密码。",
+        "steps": [
+          "在目录中为 Bragnan 创建一个只能查找用户的账户。",
+          "提供目录的地址、用户所在位置以及此账户。Bragnan 会在保存前进行尝试。",
+          "然后，在告知所有人之前，使用目录中的名称从另一个浏览器登录。"
+        ],
+        "url": "目录的地址",
+        "urlHint": "例如 ldaps://directory.example.com，或使用 ldap:// 表示在连接后进行加密（StartTLS）。",
+        "encryption": "加密",
+        "encryption_tls": "始终加密",
+        "encryption_tlsHint": "使用 ldaps:// 从一开始就加密，使用 ldap:// 则通过 StartTLS 加密。",
+        "encryption_none": "不加密",
+        "encryption_noneHint": "密码以明文传输：仅适用于同一专用网络上的目录。",
+        "base_dn": "用户所在位置",
+        "base_dnHint": "例如 ou=people,dc=example,dc=com。其下的内容也会被搜索。",
+        "bind_dn": "用于查找用户的账户",
+        "bind_dnHint": "例如 cn=bragnan,ou=services,dc=example,dc=com。如果目录允许任何人搜索，则留空。",
+        "bind_password": "其密码",
+        "filter": "如何查找用户",
+        "filterHint": "指定用户输入的内容 {login}。除非您的目录有其他配置，否则保留默认值。",
+        "ca_certificate": "您的证书颁发机构的证书",
+        "ca_certificateHint": "PEM 格式，当目录的证书来自您公司的证书颁发机构时使用。",
+        "name_": "目录的名称",
+        "nameHint": "显示在登录页面上，以便用户知道要输入哪个密码。",
+        "link_by_email": "通过电子邮件地址识别用户",
+        "link_by_emailHint": "首次登录时，如果某人在目录中的地址与此处某个账户的地址相同，则会登录到该账户。仅当用户无法在目录中更改自己的地址时才启用此功能：否则任何人都可能接管账户。关闭时，用户需在“我的 Bragnan”->“安全”中自行关联账户。",
+        "create_accounts": "为新用户创建账户",
+        "create_accountsHint": "搜索找到的任何人在首次登录时都会在此获得一个账户。若要限制为某个群组，请在“如何查找用户”中说明。"
       },
       "telegram": {
         "name": "Telegram",
@@ -12837,6 +12998,12 @@
         "value_on": "开启：每个人都可以给程序一个API令牌",
         "value_off": "关闭：地址不响应"
       },
+      "feature_scim": {
+        "name": "由公司目录维护的账户",
+        "about": "Microsoft Entra、Okta 或其他支持 SCIM 的目录在此创建账户、关闭离职人员的账户，并说明谁在哪个群组中。它使用在“管理”->“成员”中生成的自己的密钥进行调用，该密钥不开放其他任何权限。",
+        "value_on": "开启：拥有密钥的目录保留账户",
+        "value_off": "关闭：地址无响应"
+      },
       "feature_answer_links": {
         "name": "通过链接分享回答",
         "about": "每个回答旁边的按钮会生成一个链接，该链接向任何拥有它的人显示该回答或其整个对话的副本，无需账户。它需要一个允许通过链接分享的角色。",
@@ -13015,6 +13182,38 @@
         "about": "在Bragnan使用来自外部的页面、邮件或文件之前，模型会判断其是否向助手下达指令。它能发现以明文写成的陷阱。每段文本会多消耗一次简短请求，且响应会稍晚返回。",
         "value_on": "开启：每段来自外部的文本都会被额外读取一次",
         "value_off": "关闭：其他保护措施仍然生效"
+      },
+      "traces": {
+        "name": "追踪工具的追踪数据",
+        "about": "每个请求的操作会发送到您的工具，该工具显示时间和金钱的去向：每个步骤耗时、使用的工具和模型、令牌、成本以及结果。绝不会包含消息、回答、标题或地址，也不会涉及私人对话内容。",
+        "steps": [
+          "Langfuse：在项目设置中，复制其ID并创建API密钥。Langfuse只需要密钥，密钥以sk-lf-开头。",
+          "其他工具：查找其OpenTelemetry地址（基于HTTP的OTLP）。您自己的收集器通常监听端口4318，且无需密钥。",
+          "此后结束的请求会在一分钟内发送。如果工具无响应，Bragnan会逐渐减少重试频率，最终停止：健康状态会显示原因。"
+        ],
+        "service": "工具",
+        "service_off": "无",
+        "service_offHint": "不发送任何内容。",
+        "service_langfuse": "Langfuse",
+        "service_langfuseHint": "专为追踪助手而设计：其模型、工具及成本。可在云端或您自己的服务器上运行。",
+        "service_otlp": "其他工具，基于OpenTelemetry",
+        "service_otlpHint": "大多数追踪工具读取的格式：Grafana、Jaeger、Datadog、Honeycomb，或您自己的收集器。",
+        "url": "地址",
+        "urlHint": "云端Langfuse：欧洲使用 https://cloud.langfuse.com，美国使用 https://us.cloud.langfuse.com。收集器：http://collector:4318。可能位于您自己的网络中。",
+        "project": "项目ID",
+        "projectHint": "在项目设置的常规页面中。",
+        "langfuse_key": "密钥",
+        "langfuse_keyHint": "以sk-lf-开头。当地址更改时会再次询问。",
+        "header": "标头名称",
+        "headerHint": "工具期望密钥的位置。留空则使用Authorization。",
+        "header_value": "标头值",
+        "header_valueHint": "工具要求的密钥格式，例如Bearer后跟密钥。如果工具不要求则留空。当地址更改时会再次询问。"
+      },
+      "sandbox_machines": {
+        "name": "其他机器",
+        "about": "其他运行程序和浏览器的机器的代码。",
+        "codes": "代码",
+        "codesHint": "每台机器打印的代码，以空格分隔。它们以加密方式保存。"
       }
     },
     "amounts": {

@@ -15,8 +15,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CopyIcon } from "../Copy";
 import { confirmAction } from "@/components/Confirm";
+import { GuideLink, InfoBadge, SubmitButton } from "@/components/Explain";
 import { Notice } from "@/components/Notice";
-import { InfoBadge, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
 import {
   useAddInstanceDomain,
@@ -86,9 +86,12 @@ export function DomainsSettings() {
         title={t("others")}
         intro={t("othersIntro")}
         actions={
-          <Button size="xs" leftSection={<IconPlus size={14} />} onClick={() => setAdding(true)}>
-            {t("add")}
-          </Button>
+          // Tailscale serves the address it gave, and no other.
+          byTailscale(v) ? undefined : (
+            <Button size="xs" leftSection={<IconPlus size={14} />} onClick={() => setAdding(true)}>
+              {t("add")}
+            </Button>
+          )
         }
       >
         {v.domains.length === 0 ? (
@@ -148,21 +151,43 @@ function MainCard({ v }: { v: InstanceDomains }) {
         <IconWorldWww size={16} aria-hidden="true" />
         {v.main}
       </p>
+      {v.way_in && (
+        <p className="m-0 text-sm text-muted" data-testid="way-in">
+          {t(`wayIn.${v.way_in}`)}
+        </p>
+      )}
+      {!v.way_in && opensHereOnly(v.main) && (
+        <Alert color="blue" title={t("wayIn.localTitle")}>
+          <div className="flex flex-col gap-3">
+            <p className="m-0">{t("wayIn.local")}</p>
+            <GuideLink page="docs/operations/way-in" />
+          </div>
+        </Alert>
+      )}
     </Card>
   );
 }
 
+const byTailscale = (v: InstanceDomains) => v.way_in === "tailscale" || v.way_in === "tailscale_public";
+
+/** An address of the machine itself: nothing else can open it. */
+const opensHereOnly = (host: string) =>
+  /^(localhost|127(\.\d+){3}|\[?::1\]?)$/.test(host.replace(/:\d+$/, "")) || host === "::1";
+
 /** How the extra domains are served here, in one line. */
 function Serving({ v }: { v: InstanceDomains }) {
   const t = useTranslations("domains.serving");
-  const text =
-    v.serving === "caddy"
-      ? t("caddy")
-      : v.serving === "platform"
-        ? t("platform", { platform: platformName(v.platform) })
-        : v.platform
-          ? t("platformManual", { platform: platformName(v.platform) })
-          : t("manual");
+  const text = byTailscale(v)
+    ? t("tailscale")
+    : v.way_in === "cloudflare"
+      ? t("cloudflare")
+      : v.serving === "caddy"
+        ? t("caddy")
+        : v.serving === "platform"
+          ? t("platform", { platform: platformName(v.platform) })
+          : v.platform
+            ? t("platformManual", { platform: platformName(v.platform) })
+            : t("manual");
   return <p className="m-0 text-xs text-muted">{text}</p>;
 }
 
@@ -266,7 +291,7 @@ function DomainRow({
             {t("useForMail")}
           </Button>
         )}
-        {verified && (
+        {verified && !byTailscale(v) && (
           <Button
             size="xs"
             variant="default"

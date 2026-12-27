@@ -1,3 +1,4 @@
+// cspell:ignore hasgroups
 //! Sign-in with an OpenID Connect provider (B-009, ADR-0017).
 //!
 //! Authorization code flow with PKCE (S256), `state` and `nonce`. Each attempt is single use,
@@ -22,15 +23,15 @@ use base64::Engine;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use bragnan_core::config::OidcConfig;
 use bragnan_core::redact::Secret;
-use bragnan_core::{Error, ErrorKind, token};
+use bragnan_core::{Error, token};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err};
 use serde::{Deserialize, Serialize};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
-use crate::name::PersonName;
-use crate::session::{self, IssuedSession, SessionKind, SessionMeta, SessionTtls};
-use crate::{bootstrap, validate};
+pub use crate::directory::Completed;
+use crate::directory::{self, Person, Rules, Way, refused};
+use crate::session::{SessionKind, SessionMeta, SessionTtls};
 
 const STATE_PREFIX: &str = "bgo_";
 const ATTEMPT_TTL: time::Duration = time::Duration::minutes(10);
@@ -83,26 +84,6 @@ pub struct Provider {
     cache: tokio::sync::Mutex<Option<Cached>>,
 }
 
-/// How the attempt ends.
-#[derive(Debug)]
-pub enum Completed {
-    SignedIn {
-        session: IssuedSession,
-        kind: SessionKind,
-        /// This sign-in created the first administrator: the instance has just been set up.
-        first_admin: bool,
-    },
-    /// The account has two-step sign-in: continue with this challenge (see [`crate::mfa`]).
-    SecondFactor {
-        challenge: Secret<String>,
-        kind: SessionKind,
-    },
-    /// A signed-in person linked their account.
-    Linked,
-    /// No account is linked to this identity (and none could be linked by email).
-    NoAccount,
-}
-
 pub struct Started {
     /// Where to send the browser.
     pub url: String,
@@ -113,6 +94,8 @@ pub struct Started {
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct LinkedIdentity {
     pub id: Uuid,
+    /// `oidc`, `saml` or `ldap`.
+    pub way: String,
     pub email: Option<String>,
     pub created_at: OffsetDateTime,
     pub last_used_at: Option<OffsetDateTime>,
@@ -134,6 +117,9 @@ struct Claims {
     given_name: Option<String>,
     family_name: Option<String>,
     locale: Option<String>,
+    /// The rest: the groups are under a name the administrator can choose.
+    #[serde(flatten)]
+    more: serde_json::Map<String, serde_json::Value>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -173,13 +159,6 @@ fn bool_or_string<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<bool>
     })
 }
 
-fn refused() -> Error {
-    Error::new(
-        ErrorKind::Unauthenticated,
-        "This sign-in could not be completed. Try again.",
-    )
-}
-
 fn provider_error(what: &str) -> Error {
     tracing::warn!(target: "bragnan::oidc", "{what}");
     refused()
@@ -207,6 +186,21 @@ impl Provider {
     /// Whether a subject is named whose first sign-in sets up an instance nobody has set up.
     pub fn names_an_owner(&self) -> bool {
         self.cfg.owner_subject.is_some()
+    }
+
+    /// The groups the provider names: a list of names, or one name. `None` when it only says that there are too
+    /// many of them to be written.
+    fn groups_of(&self, claims: &serde_json::Map<String, serde_json::Value>) -> Option<Vec<String>> {
+        use serde_json::Value;
+        match claims.get(&self.cfg.groups_claim) {
+            Some(Value::Array(all)) => {
+                Some(all.iter().filter_map(|g| g.as_str().map(str::to_owned)).collect())
+            }
+            Some(Value::String(one)) => Some(vec![one.clone()]),
+            _ if claims.contains_key("_claim_names") || claims.contains_key("hasgroups") => None,
+            // Said of nobody, or of somebody who is in none any more.
+            _ => Some(vec![]),
+        }
     }
 
     fn checked_url(&self, raw: &str) -> Result<url::Url, Error> {
@@ -645,387 +639,33 @@ pub async fn complete(
     let issuer = meta.issuer.trim_end_matches('/').to_owned();
     let email = claims.email.as_deref().map(|e| e.trim().to_lowercase());
 
-    let mut tx = db.system().begin().await.map_err(db_err)?;
-    let linked: Option<(Uuid, Uuid, Uuid)> = sqlx::query_as(
-        "SELECT i.id, i.tenant_id, i.user_id FROM user_identities i WHERE i.issuer = $1 AND i.subject = $2",
-    )
-    .bind(&issuer)
-    .bind(&claims.sub)
-    .fetch_optional(&mut *tx)
-    .await
-    .map_err(db_err)?;
-
+    let person = Person {
+        issuer,
+        subject: claims.sub,
+        email,
+        email_verified: claims.email_verified == Some(true),
+        name: claims.name,
+        given_name: claims.given_name,
+        family_name: claims.family_name,
+        locale: claims.locale,
+        groups: provider.groups_of(&claims.more),
+    };
     if let (Some(tenant), Some(user)) = (link_tenant, link_user) {
-        match linked {
-            Some((_, _, owner)) if owner == user => {}
-            Some(_) => {
-                audit_entry(
-                    &mut tx,
-                    Some(tenant),
-                    Some(user),
-                    "auth.oidc.link",
-                    "denied",
-                    meta_req,
-                    "taken",
-                )
-                .await?;
-                tx.commit().await.map_err(db_err)?;
-                return Err(Error::new(
-                    ErrorKind::Conflict,
-                    "This account at the provider is already linked to another person.",
-                ));
-            }
-            None => insert_identity(&mut tx, tenant, user, &issuer, &claims.sub, email.as_deref()).await?,
-        }
-        audit_entry(
-            &mut tx,
-            Some(tenant),
-            Some(user),
-            "auth.oidc.link",
-            "success",
-            meta_req,
-            "",
-        )
-        .await?;
-        tx.commit().await.map_err(db_err)?;
+        directory::link(db, Way::Oidc, tenant, user, &person, meta_req).await?;
         return Ok(Completed::Linked);
     }
-
-    let (tenant, user, first_admin) = match linked {
-        Some((id, tenant, user)) => {
-            sqlx::query("UPDATE user_identities SET last_used_at = now(), email = $2 WHERE id = $1")
-                .bind(id)
-                .bind(email.as_deref())
-                .execute(&mut *tx)
-                .await
-                .map_err(db_err)?;
-            (tenant, user, false)
-        }
-        None => {
-            let who = Newcomer {
-                issuer: &issuer,
-                subject: &claims.sub,
-                email: email.as_deref(),
-                email_verified: claims.email_verified == Some(true),
-                name: claims.name.as_deref(),
-                given_name: claims.given_name.as_deref(),
-                family_name: claims.family_name.as_deref(),
-                locale: claims.locale.as_deref(),
-            };
-            let Some(found) = admit(&mut tx, &provider.cfg, &who, meta_req).await? else {
-                audit_entry(
-                    &mut tx,
-                    None,
-                    None,
-                    "auth.oidc.login",
-                    "failure",
-                    meta_req,
-                    "no_account",
-                )
-                .await?;
-                tx.commit().await.map_err(db_err)?;
-                return Ok(Completed::NoAccount);
-            };
-            found
-        }
+    let rules = Rules {
+        link_by_email: provider.cfg.link_by_email,
+        create_accounts: provider.cfg.create_accounts,
+        owner_subject: provider.cfg.owner_subject.as_deref(),
     };
-
-    let (disabled, totp): (bool, bool) = sqlx::query_as(
-        "SELECT u.disabled_at IS NOT NULL,
-                EXISTS (SELECT 1 FROM user_totp t WHERE t.id = u.id AND t.confirmed_at IS NOT NULL)
-         FROM users u WHERE u.id = $1",
-    )
-    .bind(user)
-    .fetch_one(&mut *tx)
-    .await
-    .map_err(db_err)?;
-    if disabled {
-        audit_entry(
-            &mut tx,
-            Some(tenant),
-            Some(user),
-            "auth.oidc.login",
-            "denied",
-            meta_req,
-            "disabled",
-        )
-        .await?;
-        tx.commit().await.map_err(db_err)?;
-        return Err(refused());
-    }
-    if totp {
-        let challenge = crate::mfa::start_challenge(&mut tx, tenant, user, kind, meta_req).await?;
-        audit_entry(
-            &mut tx,
-            Some(tenant),
-            Some(user),
-            "auth.second_factor_requested",
-            "success",
-            meta_req,
-            "oidc",
-        )
-        .await?;
-        tx.commit().await.map_err(db_err)?;
-        return Ok(Completed::SecondFactor { challenge, kind });
-    }
-    let session = session::issue_in(&mut tx, tenant, user, kind, ttls.for_kind(kind), meta_req).await?;
-    audit_entry(
-        &mut tx,
-        Some(tenant),
-        Some(user),
-        "auth.oidc.login",
-        "success",
-        meta_req,
-        "",
-    )
-    .await?;
-    tx.commit().await.map_err(db_err)?;
-    Ok(Completed::SignedIn {
-        session,
-        kind,
-        first_admin,
-    })
-}
-
-/// What the provider said about someone no account is linked to.
-struct Newcomer<'a> {
-    issuer: &'a str,
-    subject: &'a str,
-    /// Trimmed and lower case.
-    email: Option<&'a str>,
-    email_verified: bool,
-    name: Option<&'a str>,
-    given_name: Option<&'a str>,
-    family_name: Option<&'a str>,
-    locale: Option<&'a str>,
-}
-
-/// Finds or creates the account of someone no account is linked to yet: `(tenant, user, whether
-/// they were just made the first administrator)`, or `None` when they have no account here.
-///
-/// In order: an existing account with the same verified address, when the operator allows linking
-/// by email; the first administrator, on an instance nobody set up, for the subject the operator
-/// named; a regular account, on an instance that is set up, when the operator lets the provider
-/// create them and the address is verified and free.
-async fn admit(
-    tx: &mut Tx,
-    cfg: &OidcConfig,
-    who: &Newcomer<'_>,
-    meta: &SessionMeta,
-) -> Result<Option<(Uuid, Uuid, bool)>, Error> {
-    if let (Some(email), true, true) = (who.email, who.email_verified, cfg.link_by_email) {
-        let existing: Option<(Uuid, Uuid)> =
-            sqlx::query_as("SELECT tenant_id, id FROM users WHERE email = $1")
-                .bind(email)
-                .fetch_optional(&mut **tx)
-                .await
-                .map_err(db_err)?;
-        if let Some((tenant, user)) = existing {
-            insert_identity(tx, tenant, user, who.issuer, who.subject, Some(email)).await?;
-            audit_entry(
-                tx,
-                Some(tenant),
-                Some(user),
-                "auth.oidc.link",
-                "success",
-                meta,
-                "verified_email",
-            )
-            .await?;
-            return Ok(Some((tenant, user, false)));
-        }
-    }
-
-    let is_owner = cfg.owner_subject.as_deref() == Some(who.subject);
-    if !is_owner && !cfg.create_accounts {
-        return Ok(None);
-    }
-    // users.email is required: without a usable address there is no account to create.
-    let Some(email) = who.email.and_then(|e| validate::email(e).ok()) else {
-        return Ok(None);
-    };
-    // One at a time, with setup: two first sign-ins at once must not create two instances.
-    bootstrap::lock(tx).await?;
-    let raced: Option<(Uuid, Uuid)> =
-        sqlx::query_as("SELECT tenant_id, user_id FROM user_identities WHERE issuer = $1 AND subject = $2")
-            .bind(who.issuer)
-            .bind(who.subject)
-            .fetch_optional(&mut **tx)
-            .await
-            .map_err(db_err)?;
-    if let Some((tenant, user)) = raced {
-        return Ok(Some((tenant, user, false)));
-    }
-    let name = name_of(who, &email);
-    let locale = who
-        .locale
-        .and_then(|l| l.split(['-', '_']).next())
-        .and_then(|l| validate::locale(l).ok())
-        .unwrap_or_else(|| "en".to_owned());
-    // The instance's tenant is the one of its owner, as for an invitation.
-    let home: Option<Uuid> = sqlx::query_scalar(
-        "SELECT u.tenant_id FROM users u JOIN roles r ON r.id = u.role_id
-         ORDER BY r.key IS NOT DISTINCT FROM 'owner' DESC, u.created_at, u.id LIMIT 1",
-    )
-    .fetch_optional(&mut **tx)
-    .await
-    .map_err(db_err)?;
-
-    let Some(tenant) = home else {
-        // Nobody is set up: only the subject the operator named may come in, as the administrator.
-        if !is_owner {
-            return Ok(None);
-        }
-        // A setup link handed out earlier must not create a second administrator's instance.
-        sqlx::query(
-            "UPDATE bootstrap_tokens SET expires_at = now() WHERE used_at IS NULL AND expires_at > now()",
-        )
-        .execute(&mut **tx)
-        .await
-        .map_err(db_err)?;
-        let ids = bootstrap::insert_first_admin(tx, &email, &name, &locale, "UTC", None).await?;
-        insert_identity(
-            tx,
-            ids.tenant_id,
-            ids.user_id,
-            who.issuer,
-            who.subject,
-            Some(&email),
-        )
-        .await?;
-        audit_entry(
-            tx,
-            Some(ids.tenant_id),
-            Some(ids.user_id),
-            "bootstrap.complete",
-            "success",
-            meta,
-            "oidc_owner",
-        )
-        .await?;
-        return Ok(Some((ids.tenant_id, ids.user_id, true)));
-    };
-
-    // The instance is set up: being the named owner gives nothing any more.
-    if !cfg.create_accounts || !who.email_verified {
-        return Ok(None);
-    }
-    let taken: bool = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM users WHERE email = $1)")
-        .bind(&email)
-        .fetch_one(&mut **tx)
-        .await
-        .map_err(db_err)?;
-    if taken {
-        return Ok(None);
-    }
-    let user = bragnan_core::ids::new_id();
-    sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, first_name, last_name, locale, timezone)
-         VALUES ($1, $2, $3, $4, $5, $6, 'UTC')",
-    )
-    .bind(user)
-    .bind(tenant)
-    .bind(&email)
-    .bind(name.first())
-    .bind(name.last())
-    .bind(&locale)
-    .execute(&mut **tx)
-    .await
-    .map_err(db_err)?;
-    bootstrap::create_personal_space(
-        tx,
-        tenant,
-        user,
-        bragnan_core::ids::new_id(),
-        bragnan_core::ids::new_id(),
-    )
-    .await?;
-    insert_identity(tx, tenant, user, who.issuer, who.subject, Some(&email)).await?;
-    audit_entry(
-        tx,
-        Some(tenant),
-        Some(user),
-        "auth.oidc.account_created",
-        "success",
-        meta,
-        "",
-    )
-    .await?;
-    Ok(Some((tenant, user, false)))
-}
-
-/// The name of a new account: the first and last names the provider gives, else the whole name it gives, else the
-/// part of the address before the @.
-fn name_of(who: &Newcomer<'_>, email: &str) -> PersonName {
-    let fit = |raw: &str| -> String {
-        let kept: String = raw.chars().filter(|c| !c.is_control()).collect();
-        kept.trim().chars().take(120).collect()
-    };
-    let given = who.given_name.map(fit).filter(|n| !n.is_empty());
-    given
-        .and_then(|first| PersonName::new(&first, &fit(who.family_name.unwrap_or_default())).ok())
-        .or_else(|| PersonName::split(&fit(who.name?)).ok())
-        .or_else(|| PersonName::split(&fit(email.split('@').next()?)).ok())
-        .or_else(|| PersonName::split(&fit(email)).ok())
-        .expect("an address that was checked is not empty")
-}
-
-async fn insert_identity(
-    tx: &mut Tx,
-    tenant: Uuid,
-    user: Uuid,
-    issuer: &str,
-    subject: &str,
-    email: Option<&str>,
-) -> Result<(), Error> {
-    sqlx::query(
-        "INSERT INTO user_identities (id, tenant_id, user_id, issuer, subject, email, last_used_at)
-         VALUES ($1, $2, $3, $4, $5, $6, now())",
-    )
-    .bind(bragnan_core::ids::new_id())
-    .bind(tenant)
-    .bind(user)
-    .bind(issuer)
-    .bind(subject)
-    .bind(email)
-    .execute(&mut **tx)
-    .await
-    .map_err(db_err)?;
-    Ok(())
-}
-
-async fn audit_entry(
-    tx: &mut Tx,
-    tenant: Option<Uuid>,
-    user: Option<Uuid>,
-    action: &'static str,
-    outcome: &'static str,
-    meta: &SessionMeta,
-    reason: &str,
-) -> Result<(), Error> {
-    audit(
-        tx,
-        AuditEntry {
-            tenant_id: tenant,
-            actor_type: if user.is_some() { "user" } else { "anonymous" },
-            actor_id: user,
-            ip: meta.ip.clone(),
-            request_id: meta.request_id.clone(),
-            metadata: if reason.is_empty() {
-                serde_json::json!({})
-            } else {
-                serde_json::json!({ "reason": reason })
-            },
-            ..AuditEntry::new(action, outcome)
-        },
-    )
-    .await
+    directory::enter(db, Way::Oidc, &rules, &person, kind, ttls, meta_req).await
 }
 
 /// The caller's linked provider accounts.
 pub async fn list(tx: &mut Tx, scope: Scope) -> Result<Vec<LinkedIdentity>, Error> {
     sqlx::query_as(
-        "SELECT id, email::text AS email, created_at, last_used_at FROM user_identities
+        "SELECT id, way, email::text AS email, created_at, last_used_at FROM user_identities
          WHERE user_id = $1 ORDER BY created_at",
     )
     .bind(scope.user_id)

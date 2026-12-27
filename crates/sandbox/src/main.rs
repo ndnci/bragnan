@@ -43,7 +43,13 @@
 //!   `BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB` (5120: under this much free disk, workshops stop),
 //!   `BRAGNAN_SANDBOX_WORKSHOP_MAX` (open at a time; follows the server), `BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES` (what
 //!   installations may reach; PyPI, npm and conda-forge by default).
+//! - `BRAGNAN_SANDBOX_MACHINE_DIR`: this controller serves an instance from another machine (ADR-0209). It then
+//!   also listens on `BRAGNAN_SANDBOX_MACHINE_BIND` (default `0.0.0.0:8443`), over TLS only, with the token and
+//!   the certificate kept in that folder; `BRAGNAN_SANDBOX_TOKEN` is not read.
 //! - `BRAGNAN_LOG_FORMAT`: `json` for one JSON object per line.
+//!
+//! `bragnan-sandbox code NAME HOST[:PORT] [new]` prints the code that an administrator pastes in the instance, and
+//! makes the token and the certificate the first time, or again when `new` follows: earlier codes then stop working.
 //!
 //! `bragnan-sandbox check` asks the running controller on the bind address whether it is healthy
 //! (exit status 0) or not (1): the container health check.
@@ -55,8 +61,9 @@ use bragnan_sandbox::docker::{Docker, valid_image};
 use bragnan_sandbox::gate;
 use bragnan_sandbox::images::{self, Made, OnDemandImage};
 use bragnan_sandbox::limits::Decided;
+use bragnan_sandbox::machine::{self, Identity};
 use bragnan_sandbox::runner::{self, Browser, Builds, Egress, Settings};
-use bragnan_sandbox::server::{Controller, router};
+use bragnan_sandbox::server::{Controller, router, router_for_strangers};
 use bragnan_sandbox::workshop::Workshop;
 use zeroize::Zeroizing;
 
@@ -65,6 +72,38 @@ const REGISTRIES: &str = "pypi.org, files.pythonhosted.org, registry.npmjs.org, 
 
 fn var(name: &str) -> Option<String> {
     std::env::var(name).ok().filter(|v| !v.trim().is_empty())
+}
+
+/// Who this machine is, when it serves an instance from elsewhere.
+fn machine_dir() -> Option<std::path::PathBuf> {
+    var("BRAGNAN_SANDBOX_MACHINE_DIR").map(Into::into)
+}
+
+/// `bragnan-sandbox code NAME HOST[:PORT] [new]`.
+fn code(args: &[String]) -> Result<String, String> {
+    let (name, given, new) = match args {
+        [name, address] => (name, address, false),
+        [name, address, new] if new == "new" => (name, address, true),
+        _ => return Err("usage: bragnan-sandbox code NAME HOST[:PORT] [new]".into()),
+    };
+    let dir = machine_dir().ok_or("BRAGNAN_SANDBOX_MACHINE_DIR is required")?;
+    let (host, port) = machine::address(given)
+        .ok_or_else(|| format!("{given} is not an address, such as 203.0.113.7 or big.example.com:8443"))?;
+    // The certificate names the address: another one needs another certificate.
+    let named = dir.join("host");
+    let same = std::fs::read_to_string(&named).is_ok_and(|h| h.trim() == host);
+    let kept = (same && !new).then(|| Identity::read(&dir).ok()).flatten();
+    let me = match kept {
+        Some(me) => me,
+        None => {
+            let me = Identity::make(&dir, &host).map_err(|e| format!("{}: {e}", dir.display()))?;
+            std::fs::write(&named, &host).map_err(|e| format!("{}: {e}", named.display()))?;
+            me
+        }
+    };
+    me.code(name.trim(), &host, port)
+        .map(|c| c.expose().clone())
+        .ok_or_else(|| format!("{name} is not a name: one line of 40 characters at most"))
 }
 
 fn token() -> Result<Zeroizing<String>, String> {
@@ -159,7 +198,19 @@ fn in_group(gid: u32, status: &str) -> bool {
 }
 
 async fn start() -> Result<(), String> {
-    let token = token()?;
+    let me_elsewhere = match machine_dir() {
+        None => None,
+        Some(dir) => Some(Identity::read(&dir).map_err(|e| {
+            format!(
+                "BRAGNAN_SANDBOX_MACHINE_DIR ({}): {e}. Make its code first: bragnan-sandbox code NAME HOST",
+                dir.display()
+            )
+        })?),
+    };
+    let token = match &me_elsewhere {
+        Some(identity) => identity.token.clone(),
+        None => token()?,
+    };
     let image = var("BRAGNAN_SANDBOX_IMAGE").ok_or("BRAGNAN_SANDBOX_IMAGE is required")?;
     if !valid_image(&image) {
         return Err("BRAGNAN_SANDBOX_IMAGE is not a valid image reference".into());
@@ -327,6 +378,19 @@ async fn start() -> Result<(), String> {
     let listener = tokio::net::TcpListener::bind(&bind)
         .await
         .map_err(|e| format!("binding {bind}: {e}"))?;
+    let encrypted = match &me_elsewhere {
+        None => None,
+        Some(identity) => {
+            let bind =
+                var("BRAGNAN_SANDBOX_MACHINE_BIND").unwrap_or_else(|| format!("0.0.0.0:{}", machine::PORT));
+            let listener = identity
+                .listen(&bind)
+                .await
+                .map_err(|e| format!("binding {bind}: {e}"))?;
+            tracing::info!(%bind, "serving an instance on another machine, over TLS");
+            Some(listener)
+        }
+    };
     let trying = {
         let c = controller.clone();
         tokio::spawn(async move {
@@ -341,13 +405,29 @@ async fn start() -> Result<(), String> {
             tokio::join!(first, gate::guard(&c.docker, &settings));
         })
     };
-    let served = axum::serve(
+    let here = axum::serve(
         listener,
         router(controller.clone()).into_make_service_with_connect_info::<std::net::SocketAddr>(),
     )
-    .with_graceful_shutdown(shutdown())
-    .await
-    .map_err(|e| e.to_string());
+    .with_graceful_shutdown(shutdown());
+    let elsewhere = async {
+        match encrypted {
+            None => Ok(()),
+            Some(listener) => {
+                use axum::serve::ListenerExt as _;
+                axum::serve(
+                    listener.tap_io(|_| {}),
+                    router_for_strangers(controller.clone())
+                        .into_make_service_with_connect_info::<std::net::SocketAddr>(),
+                )
+                .with_graceful_shutdown(shutdown())
+                .await
+            }
+        }
+    };
+    let served = tokio::try_join!(here.into_future(), elsewhere)
+        .map(|_| ())
+        .map_err(|e| e.to_string());
     trying.abort();
     // Programs, browsers and workshops stop with the controller.
     controller
@@ -406,6 +486,17 @@ async fn check() -> bool {
 async fn main() {
     if std::env::args().nth(1).as_deref() == Some("check") {
         std::process::exit(if check().await { 0 } else { 1 });
+    }
+    if std::env::args().nth(1).as_deref() == Some("code") {
+        let args: Vec<String> = std::env::args().skip(2).collect();
+        match code(&args) {
+            Ok(code) => println!("{code}"),
+            Err(e) => {
+                eprintln!("{e}");
+                std::process::exit(1);
+            }
+        }
+        return;
     }
     let filter = tracing_subscriber::EnvFilter::try_from_default_env()
         .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info"));

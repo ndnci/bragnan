@@ -274,6 +274,8 @@
     "title": "Kirjaudu sisään",
     "subtitle": "Tervetuloa takaisin.",
     "email": "Sähköposti",
+    "emailOrName": "Sähköposti tai käyttäjänimi",
+    "directoryHelp": "Myös {name} toimii.",
     "password": "Salasana",
     "submit": "Kirjaudu sisään",
     "secondFactorTitle": "Kaksivaiheinen kirjautuminen",
@@ -291,6 +293,8 @@
     "continueWith": "Jatka {name}:llä",
     "oidcNoAccount": "Täällä ei ole tiliä, joka olisi linkitetty tuohon kirjautumiseen. Jos sinulla on jo tili, kirjaudu sisään salasanallasi ja linkitä se kohdassa Oma Bragnan, Turvallisuus. Muussa tapauksessa pyydä kutsua tai pääsyä.",
     "oidcFailed": "Kirjautuminen palveluntarjoajan kautta ei onnistunut. Yritä uudelleen.",
+    "directoryRefused": "Tämä nimi ja tämä salasana eivät sovi yhteen.",
+    "directoryNoAccount": "{name} tuntee sinut, mutta sinuun ei ole linkitetty tiliä. Jos sinulla on jo tili, kirjaudu sisään sen salasanalla ja linkitä {name} kohdassa Oma Bragnan, Turvallisuus. Muussa tapauksessa pyydä kutsua tai pääsyä.",
     "or": "tai",
     "withPasskey": "Kirjaudu sisään pääsyavaimella",
     "passkeyRefused": "Tätä pääsyavainta ei ole rekisteröity tänne tai se on poistettu."
@@ -1094,6 +1098,44 @@
         "decline": "Hylkää",
         "accepted": "Käyttöön otettu: {feature}. Pyytäjille ilmoitetaan.",
         "declined": "Hylätty: {feature}. Pyytäjille ilmoitetaan."
+      },
+      "machines": {
+        "title": "Muut koneet",
+        "intro": "Kehitteillä olevat ohjelmat, selaimet ja sovellukset voivat toimia muilla koneillasi, mikä säästää tätä palvelinta. Niiden välinen liikenne on salattu. Kuka tahansa, joka käyttää jotakin näistä koneista, näkee, mitä siellä toimii: lisää vain koneita, joihin luotat.",
+        "none": "Ei muita koneita: kaikki toimii tällä palvelimella.",
+        "thenHere": "Ohjelma menee ensimmäiselle koneelle, jolla on tilaa. Kun millään ei ole tilaa tai ne eivät vastaa, se toimii tällä palvelimella. Verstaat pysyvät aina tällä palvelimella.",
+        "onlyThere": "Tällä palvelimella ei ole omaa hiekkalaatikkoa: mikään ei toimi, kun mikään kone ei vastaa. Verstaat ovat pääkoneella.",
+        "places": "{count, plural, =0 {ei tilaa nyt} one {tilaa # ohjelmalle} other {tilaa # ohjelmalle}}",
+        "main": "Pää",
+        "mainInfo": "Tällä palvelimella ei ole omaa hiekkalaatikkoa: tämä kone tekee kaiken, verstaat mukaan lukien.",
+        "states": {
+          "ready": "Valmis",
+          "off": "Pysäytetty",
+          "unreachable": "Ei vastaa",
+          "refused": "Koodi hylätty"
+        },
+        "about": {
+          "ready": "Se vastaa ja ottaa vastaan ohjelmia.",
+          "off": "Se vastaa, mutta sen hiekkalaatikko ei käynnistä mitään. Hiekkalaatikkopalvelun loki kyseisellä koneella kertoo miksi.",
+          "unreachable": "Se ei vastaa. Tarkista, että se on päällä ja että sen palomuuri päästää tämän palvelimen läpi. Jos se on asennettu uudelleen, poista se täältä ja lisää se uudella koodilla.",
+          "refused": "Kyseisellä koneella on luotu uusi koodi, eikä tämä enää avaa sitä. Poista kone täältä ja lisää se uudella koodilla."
+        },
+        "noBrowser": "Selainta ei voitu ladata sinne: sivut avautuvat muualla.",
+        "add": "Lisää kone",
+        "full": "{count, plural, one {enintään # kone} other {enintään # konetta}}",
+        "steps": {
+          "machine": "Ota kone, jossa on Linux ja Docker ja johon tämä palvelin pääsee käsiksi.",
+          "command": "Suorita kyseisellä koneella oppaan komento. Se asentaa hiekkalaatikon yksinään ja tulostaa sitten koodin.",
+          "paste": "Liitä koodi tähän. Bragnan kokeilee sitä ennen tallentamista."
+        },
+        "code": "Koneen koodi",
+        "codeHelp": "Se alkaa bgm_-merkillä ja avaa kyseisen koneen: käsittele sitä salasanana. Se säilytetään salattuna, eikä sitä näytetä uudelleen.",
+        "name": "Nimi",
+        "nameHelp": "Jätä tämä tyhjäksi säilyttääksesi koneelle annettu nimi.",
+        "remove": "Poista {name}",
+        "removeTitle": "Poista {name}?",
+        "removeAsk": "Bragnan lopettaa ohjelmien lähettämisen sinne, ja siellä avoinna olevat selaimet sulkeutuvat. Mitään ei poisteta asennuksesta kyseisellä koneella: opas kertoo, miten se tehdään.",
+        "removeConfirm": "Poista"
       }
     },
     "groups": {
@@ -1602,6 +1644,7 @@
       "unknown_format": "Tämä tiedosto ei ole Bragnanin tuntema vientimuoto.",
       "encrypted_export": "Tämä vienti on salattu. Vie uudelleen ilman salasanaa (tavallinen JSON- tai CSV-tiedosto).",
       "incorrect": "Tämä salasana on väärä.",
+      "no_account": "Tähän ei ole linkitetty tiliä.",
       "already_member": "Tämä henkilö on jo jäsen.",
       "last_owner": "Jaettu tila tarvitsee vähintään yhden omistajan.",
       "dev_vm_only": "Todelliset mallit toimivat vain kehitys-VM:ssä (make dev-vm).",
@@ -1829,7 +1872,11 @@
       "same_language": "Valitse kaksi eri kieltä.",
       "no_talk_service": "Yksikään palvelusi ei voi keskustella reaaliajassa: lisää OpenAI:n tai Google Geminin avain kohtaan Oma Bragnan, Mallit.",
       "masks_personal_data": "Henkilötiedot poistetaan siitä, mitä tämä palvelu vastaanottaa, eikä sitä voi tehdä äänelle. Valitse toinen.",
-      "spent": "Käyttöraja on saavutettu. Nosta sitä kohdassa Oma Bragnan, Käyttö ja budjetit, tai odota seuraavaa jaksoa."
+      "spent": "Käyttöraja on saavutettu. Nosta sitä kohdassa Oma Bragnan, Käyttö ja budjetit, tai odota seuraavaa jaksoa.",
+      "not_a_machine": "Tämä ei ole koneen koodi. Kopioi se kokonaisuudessaan bgm_-merkistä loppuun.",
+      "machine_known": "Tämä kone on jo listassa.",
+      "machine_refused": "Kone ei enää hyväksy tätä koodia: sinne on luotu uusi. Liitä se.",
+      "machine_silent": "Kone ei vastaa osoitteessaan. Tarkista, että se on päällä ja että sen palomuuri päästää tämän palvelimen läpi."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -6159,6 +6206,7 @@
   "sso": {
     "title": "Kirjaudu sisään {name}:llä",
     "intro": "Linkitä {name}-tilisi kirjautuaksesi sisään ilman salasanaa. Salasanasi ja kaksivaiheinen kirjautuminen toimivat edelleen.",
+    "directoryIntro": "Linkitä {name}-tilisi kirjautuaksesi tänne sen nimellä ja salasanalla. Bragnan-salasanasi ja kaksivaiheinen kirjautuminen toimivat edelleen.",
     "linkedList": "Linkitetyt tilit",
     "noEmail": "Linkitetty tili",
     "linkedOn": "linkitetty {date}",
@@ -6169,6 +6217,9 @@
     "password": "Bragnan-salasanasi",
     "passwordHelp": "Kirjaudu sitten sisään {name}:ssä vahvistaaksesi henkilöllisyytesi.",
     "proceed": "Jatka {name}:hen",
+    "directoryLogin": "Nimesi {name}:ssä",
+    "directoryPassword": "Salasanasi {name}:ssä",
+    "directoryRefused": "{name} ei hyväksy tätä nimeä tällä salasanalla.",
     "linked": "Tili linkitetty. Voit nyt kirjautua sisään sillä.",
     "taken": "Tämä tili on jo linkitetty toiselle henkilölle täällä.",
     "failed": "Linkitys ei onnistunut. Yritä uudelleen."
@@ -6422,7 +6473,8 @@
         "unreachable": "Hiekkalaatikon ohjain ei vastaa osoitteessaan. Koodi ei voi toimia, ennen kuin se vastaa.",
         "off": "Koodihiekkalaatikkoa ei ole määritetty; avustaja ei voi suorittaa koodia.",
         "browser": "Selaintyökalut ovat päällä, mutta hiekkalaatikon ohjaimella ei ole selainta: aseta BRAGNAN_SANDBOX_BROWSER_IMAGE hiekkalaatikkopalveluun.",
-        "action": "Asenna hiekkalaatikko"
+        "action": "Asenna hiekkalaatikko",
+        "machines": "Tämän palvelimen hiekkalaatikko toimii, mutta nämä koneet eivät ota vastaan ohjelmia: {machines}. Sillä välin niiden tekemä toimii muualla. Hallinta, Instanssi kertoo, mikä kussakin on vialla."
       },
       "single_sign_on": {
         "title": "Kertakirjautuminen",
@@ -6480,6 +6532,7 @@
           "kit": "Tiedepaketin asentaminen",
           "app_updates": "Kysytään luettelosta ihmisten käyttämien sovellusten ja taitojen uusia versioita",
           "publications": "Kysytään luettelosta, hyväksyttiinkö sille lähetetyt sovellukset ja taidot",
+          "traces": "Lähetetään jäljitystietoja seurantatyökaluun",
           "other": "Jotain muuta"
         }
       },
@@ -10692,6 +10745,45 @@
     "notYourRole": "Et voi muuttaa omaa rooliasi.",
     "aboveYou": "Tämä henkilö voi tehdä enemmän kuin sinä: jonkun samassa tai korkeammassa roolissa on tehtävä se."
   },
+  "directory": {
+    "title": "Yrityshakemisto",
+    "intro": "Kun yrityksesi säilyttää ihmisiään jossain (Microsoft Entra, Okta, Google Workspace, Keycloak, LDAP-hakemisto…), se voi päättää täällä, kenellä on tili ja mikä rooli.",
+    "groups": "Roolit ryhmistä",
+    "groupsIntro": "Joku jossakin näistä ryhmistä saa roolinsa seuraavalla kirjautumisellaan tai heti, kun hakemisto ylläpitää tilejä. Jos he ovat useassa, listan ensimmäinen ratkaisee. Se korvaa roolin, joka on annettu kohdassa Tilit; jos joku ei ole missään niistä, hän säilyttää roolinsa, ellei ryhmä ole sitä antanut. Omistajia ei koskaan muuteta.",
+    "noGroups": "Mikään ryhmä ei vielä anna roolia: jokainen uusi on jäsen.",
+    "add": "Lisää ryhmä",
+    "edit": "Muuta ryhmää",
+    "group": "Ryhmä",
+    "groupHelp": "Kuten hakemisto sen kirjoittaa: nimi, tunniste (Microsoft Entra) tai täysi LDAP-osoite.",
+    "role": "Rooli, jonka se antaa",
+    "save": "Tallenna",
+    "gives": "Ryhmän {group} ihmiset saavat roolin {role}.",
+    "up": "Siirrä {group} ylös",
+    "down": "Siirrä {group} alas",
+    "change": "Muuta {group}",
+    "remove": "Poista {group}",
+    "aboveYou": "{group} antaa roolin, joka sallii enemmän kuin sinun: jonkun, jolla on tämä rooli, on muutettava se.",
+    "accounts": "Hakemiston ylläpitämät tilit",
+    "accountsIntro": "SCIM:n avulla hakemisto luo tilit täällä ja sulkee lähtevien ihmisten tilit, jopa aiemmin täällä olleet tilit: heidät kirjataan ulos kaikkialta, eikä mitään heidän säilyttämäänsä poisteta. Se ei koskaan muuta osoitetta.",
+    "off": "Tämä on pois päältä. Ota se käyttöön kohdassa Ominaisuudet ja luo avain täällä.",
+    "offForYou": "Tämä on pois päältä. Joku, joka voi muuttaa Ominaisuuksia, voi ottaa sen käyttöön.",
+    "turnOn": "Avaa Ominaisuudet",
+    "address": "Osoite, joka annetaan hakemistolle",
+    "noKey": "Ei vielä avainta: hakemisto ei voi soittaa.",
+    "madeBy": "tehnyt {name} {date}",
+    "lastUsed": "viimeksi käytetty {date}",
+    "neverUsed": "ei koskaan käytetty",
+    "make": "Luo avain",
+    "replace": "Korvaa avain",
+    "makeHelp": "Hakemisto soittaa tällä avaimella. Se avaa vain tilit ja ryhmät, eikä tee enempää kuin mitä voit itse tehdä.",
+    "replaceHelp": "Nykyinen avain lakkaa toimimasta heti: anna uusi avain hakemistolle heti perään.",
+    "keyHelp": "Kopioi se nyt hakemistolle tunnukseksi: sitä ei näytetä uudelleen.",
+    "done": "Valmis",
+    "revoke": "Poista avain",
+    "revokeConfirm": "Hakemisto ei voi enää luoda tai sulkea tilejä täällä. Sen luomat tilit pysyvät ennallaan.",
+    "revoked": "Avain ei enää toimi.",
+    "stopped": "Tämä avain ei enää avaa mitään: {name}, joka sen loi, ei voi enää hallita tilejä. Luo toinen."
+  },
   "audit": {
     "title": "Tarkastusloki",
     "intro": "Kuka teki mitä ja milloin tässä instanssissa, uusin ensin. Yksityiskohdat kertovat, miten jotain tehtiin, eivät koskaan mitä henkilö kirjoitti tai säilyttää.",
@@ -10878,7 +10970,11 @@
       "way_out_added": "Internet-reitti lisätty",
       "way_out_changed": "Internet-reittiä muutettu",
       "way_out_removed": "Internet-reitti poistettu",
-      "app_connection_chosen": "Valitsi yhteyden, jonka kautta sovellus toimii"
+      "app_connection_chosen": "Valitsi yhteyden, jonka kautta sovellus toimii",
+      "admin_user_provisioned": "Yrityshakemisto loi tilin",
+      "admin_group_roles_changed": "Muutti ryhmien antamia rooleja",
+      "admin_directory_key_created": "Loi avaimen yrityshakemistolle",
+      "admin_directory_key_revoked": "Poisti yrityshakemiston avaimen"
     },
     "areas": {
       "admin": "hallinto",
@@ -10914,6 +11010,7 @@
     "other": "Toinen toiminto",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Yrityshakemiston kautta",
       "revoked": "{count, plural, one {# istunto, tunnus tai linkki peruutettu} other {# istuntoa, tunnusta ja linkkiä peruutettu}}",
       "version": "Versio {version}",
       "role": "Rooli: {role}",
@@ -11088,11 +11185,20 @@
     "mainIntro": "Tämän Bragnanin osoite: kirjautuminen, pääsyavaimet, sähköpostien linkit ja muiden palveluiden kutsumat osoitteet käyttävät sitä.",
     "mainInfo": "Jokainen muu vahvistettu verkkotunnus lähettää kävijät tänne samalle sivulle.",
     "mainBadge": "Pää",
+    "wayIn": {
+      "tailscale": "Saavutettavissa Tailscalen kautta: vain Tailscaleen kirjautuneet laitteet avaavat sen.",
+      "tailscale_public": "Saavutettavissa Tailscalen kautta: kuka tahansa, jolla on osoite, pääsee kirjautumissivulle.",
+      "cloudflare": "Saavutettavissa Cloudflare-tilisi tunnelin kautta: kuka tahansa, jolla on osoite, pääsee kirjautumissivulle. Cloudflare näkee, mitä tunnelin läpi kulkee.",
+      "localTitle": "Tämä osoite avautuu vain palvelimella",
+      "local": "Puhelimesi ja muut tietokoneesi eivät tavoita sitä. Kotipalvelin voidaan avata niille avaamatta porttia reitittimessä: oppaassa kerrotaan, miten."
+    },
     "serving": {
       "caddy": "Caddy, tämän palvelimen edessä, hankkii varmenteen vahvistetulle verkkotunnukselle sen ensimmäisellä käynnillä.",
       "platform": "Bragnan lisää vahvistetun verkkotunnuksen {platform}:iin, kun pyydät; {platform} käynnistää sitten Bragnanin uudelleen.",
       "platformManual": "Lisää vahvistettu verkkotunnus Bragnanin verkkopalveluun {platform}:issa itse (yhdistä {platform} Päivityksissä, jotta Bragnan voi tehdä sen, missä se on mahdollista).",
-      "manual": "Oma käänteisvälityspalvelimesi palvelee tätä palvelinta: kun verkkotunnus on vahvistettu, lisää se myös sinne."
+      "manual": "Oma käänteisvälityspalvelimesi palvelee tätä palvelinta: kun verkkotunnus on vahvistettu, lisää se myös sinne.",
+      "tailscale": "Tailscale antaa osoitteen itse eikä palvele muita verkkotunnuksia. Oman verkkotunnuksesi osalta palvelin tarvitsee toisen tulotavan.",
+      "cloudflare": "Cloudflare-tunnelisi tuo ihmiset tänne: kun verkkotunnus on vahvistettu, lisää se myös tunnelin reitteihin, palveluun http://web:3000."
     },
     "status": {
       "pending": "Odotetaan DNS:ää",
@@ -11983,17 +12089,18 @@
       "unreachable": "Palvelu ei vastannut, joten mitään ei tallennettu. Yritä uudelleen hetken kuluttua.",
       "not_allowed": "Tätä osoitetta ei voida tavoittaa tältä palvelimelta.",
       "managed": "Tämä on asetettu palvelimen asetuksissa. Muuta se siellä.",
-      "by_host": "Tämän Bragnanin isännöivä palvelu huolehtii tästä asetuksesta."
+      "by_host": "Tämän Bragnanin isännöivä palvelu huolehtii tästä asetuksesta.",
+      "needs_encryption": "Tämä hakemisto on Internetissä, jossa muut voisivat lukea ohi kulkevia salasanoja: se on salattava."
     },
     "services": {
       "title": "Yhdistetyt palvelut",
-      "intro": "Google, Microsoft ja Dropbox antavat ihmisten yhdistää sähköpostinsa, kalenterinsa ja pilvitallennustilansa kirjautumalla sisään ilman salasanaa. Kukin niistä pyytää sinua kerran rekisteröimään tämän Bragnanin sovelluksena; sitten kaikki täällä voivat käyttää sitä. Verkkohaku ja tieteelliset julkaisut kertovat, mistä avustaja etsii lähteitä.",
+      "intro": "Google, Microsoft ja Dropbox antavat ihmisten yhdistää sähköpostinsa, kalenterinsa ja pilvitallennustilansa kirjautumalla sisään salasanan sijaan. Jokainen pyytää sinua kerran rekisteröimään tämän Bragnanin sovellukseksi; kaikki täällä voivat sitten käyttää sitä. Verkkohaku ja tieteelliset artikkelit kertovat, mistä avustaja etsii lähteitä. Jäljet menevät työkaluusi, jos sinulla on sellainen.",
       "callback": "Annettava osoite",
       "callbackInfo": "Minne palvelu ohjaa ihmiset takaisin kirjautumisen jälkeen. Liitä se sovelluksen asetuksiin uudelleenohjausosoitteena (redirect URI) täsmälleen sellaisenaan."
     },
     "signOn": {
       "title": "Kertakirjautuminen",
-      "intro": "Ihmiset kirjautuvat Bragnaniin sillä tilillä, joka heillä on jo käyttäjätunnistepalvelussasi (Keycloak, Authentik, Microsoft Entra, Google Workspace tai mikä tahansa OpenID Connect -palvelu). Heidän salasanansa pysyy siellä."
+      "intro": "Ihmiset kirjautuvat Bragnaniin sillä tilillä, joka heillä on jo identiteetintarjoajallasi (Keycloak, Authentik, Microsoft Entra, Google Workspace tai mikä tahansa OpenID Connect- tai SAML-tarjoaja), tai LDAP-hakemiston salasanallaan. Heidän salasanansa pysyy siellä."
     },
     "chatApps": {
       "title": "Chat-sovellukset ja puhelimet",
@@ -12085,10 +12192,64 @@
         "nameHint": "Näytetään muodossa ”Jatka …”.",
         "scopes": "Laajuudet",
         "scopesHint": "Mitä Bragnan pyytää palveluntarjoajalta. Sen on sisällettävä openid.",
+        "groups_claim": "Ryhmien claim",
+        "groups_claimHint": "Missä tarjoaja kirjoittaa henkilön ryhmät, jotka voivat antaa roolin hallinnossa, jäsenissä.",
         "link_by_email": "Tunnista ihmiset heidän sähköpostiosoitteensa perusteella",
         "link_by_emailHint": "Ensimmäisellä kerralla, kun henkilö, jonka vahvistettu osoite on jonkin täällä olevan tilin osoite, kirjautuu sisään, hän kirjautuu kyseiselle tilille. Ota se käyttöön vain, jos palveluntarjoajasi tarkistaa osoitteet: muuten kuka tahansa voisi ottaa tilin haltuunsa. Kun se on pois päältä, ihmiset linkittävät tilinsä itse kohdassa Oma Bragnan, Turvallisuus.",
         "create_accounts": "Luo tilejä uusille ihmisille",
         "create_accountsHint": "Jokainen, jonka palveluntarjoajasi päästää sisään, saa tilin tänne ensimmäisellä kirjautumiskerralla. Ota se käyttöön vain palveluntarjoajalle, joka rajoittaa, kuka saa käyttää tätä asiakasta."
+      },
+      "saml": {
+        "name": "SAML-tarjoaja",
+        "about": "Ihmisillä on tällöin ”Jatka {provider}:lla” kirjautumissivulla.",
+        "steps": [
+          "Luo tarjoajallasi SAML 2.0 -sovellus Bragnania varten. Jos se voi lukea tiedoston tai osoitteen, anna sille alla oleva ensimmäinen osoite: se sisältää kaiken.",
+          "Muussa tapauksessa kopioi molemmat osoitteet. Anna sen allekirjoittaa vastauksensa ja lähettää sähköpostiosoite, etunimi, sukunimi ja, jos haluat rooleja ryhmistä, ryhmät.",
+          "Kopioi sen metatietojen osoite tähän tai liitä itse metatiedot. Bragnan tarkistaa ne ennen tallentamista."
+        ],
+        "callback": "Tunniste (entity ID), myös Bragnanin metatietojen osoite",
+        "answers": "Minne vastaukset menevät (reply URL, ACS)",
+        "metadata_url": "Tarjoajan metatietojen osoite",
+        "metadata_urlHint": "Bragnan lukee sen itse uudelleen, joten uusi sertifikaatti otetaan käyttöön.",
+        "metadata": "Tai itse metatiedot",
+        "metadataHint": "Tarjoajan XML, joka ei anna osoitetta. Se on liitettävä uudelleen, kun sertifikaatti vaihtuu.",
+        "name_": "Painikkeen nimi",
+        "nameHint": "Näytetään muodossa ”Jatka …”.",
+        "link_by_email": "Tunnista ihmiset heidän sähköpostiosoitteensa perusteella",
+        "link_by_emailHint": "Ensimmäisellä kerralla henkilö, jonka osoite on täällä olevan tilin osoite, kirjautuu siihen tiliin. Ota se käyttöön vain, jos ihmiset eivät voi vaihtaa omaa osoitettaan tarjoajallasi: muuten kuka tahansa voisi ottaa tilin haltuunsa. Kun se on pois päältä, ihmiset linkittävät tilinsä itse kohdassa Oma Bragnan, Turvallisuus.",
+        "create_accounts": "Luo tilejä uusille ihmisille",
+        "create_accountsHint": "Jokainen, jonka tarjoajasi päästää sisään, saa tilin täällä ensimmäisellä kirjautumiskerralla. Ota se käyttöön vain, jos tarjoaja rajoittaa, kuka saa käyttää tätä sovellusta."
+      },
+      "ldap": {
+        "name": "LDAP-hakemisto",
+        "about": "Ihmiset kirjautuvat yrityshakemiston nimellä ja salasanalla: Active Directory, OpenLDAP, FreeIPA… Bragnan kysyy hakemistolta jokaisella kirjautumisella eikä koskaan säilytä sitä salasanaa.",
+        "steps": [
+          "Luo hakemistoon tili, joka voi vain etsiä ihmisiä, Bragnania varten.",
+          "Anna hakemiston osoite, missä ihmiset ovat siellä, ja tämä tili. Bragnan kokeilee niitä ennen tallentamista.",
+          "Kirjaudu sitten hakemiston nimellä toisesta selaimesta, ennen kuin kerrot kaikille."
+        ],
+        "url": "Hakemiston osoite",
+        "urlHint": "Esimerkiksi ldaps://directory.example.com tai ldap:// sellaiselle, joka salaa yhteyden jälkeenpäin (StartTLS).",
+        "encryption": "Salaus",
+        "encryption_tls": "Aina salattu",
+        "encryption_tlsHint": "ldaps:// alusta alkaen, ldap:// StartTLS:llä.",
+        "encryption_none": "Ei salattu",
+        "encryption_noneHint": "Salasanat kulkevat selväkielisinä: vain samassa yksityisverkossa olevalle hakemistolle.",
+        "base_dn": "Missä ihmiset ovat",
+        "base_dnHint": "Esimerkiksi ou=people,dc=example,dc=com. Myös sen alla olevaa haetaan.",
+        "bind_dn": "Tili, joka etsii ihmisiä",
+        "bind_dnHint": "Esimerkiksi cn=bragnan,ou=services,dc=example,dc=com. Jätä tyhjäksi, jos hakemisto sallii kenen tahansa etsiä.",
+        "bind_password": "Sen salasana",
+        "filter": "Miten joku löydetään",
+        "filterHint": "Nimeä, mitä ihmiset kirjoittavat {login}. Pidä oletus, ellei hakemistosi ole järjestetty toisella tavalla.",
+        "ca_certificate": "Varmentajan sertifikaatti",
+        "ca_certificateHint": "PEM-muodossa, kun hakemiston sertifikaatti on peräisin yrityksesi varmentajalta.",
+        "name_": "Hakemiston nimi",
+        "nameHint": "Näytetään kirjautumissivulla, jotta ihmiset tietävät, minkä salasanan kirjoittaa.",
+        "link_by_email": "Tunnista ihmiset heidän sähköpostiosoitteensa perusteella",
+        "link_by_emailHint": "Ensimmäisellä kerralla henkilö, jonka osoite hakemistossa on täällä olevan tilin osoite, kirjautuu siihen tiliin. Ota se käyttöön vain, jos ihmiset eivät voi vaihtaa omaa osoitettaan hakemistossa: muuten kuka tahansa voisi ottaa tilin haltuunsa. Kun se on pois päältä, ihmiset linkittävät tilinsä itse kohdassa Oma Bragnan, Turvallisuus.",
+        "create_accounts": "Luo tilejä uusille ihmisille",
+        "create_accountsHint": "Jokainen, jonka haku löytää, saa tilin täällä ensimmäisellä kirjautumiskerralla. Rajoittaaksesi sen ryhmään, kerro se siinä, miten joku löydetään."
       },
       "telegram": {
         "name": "Telegram",
@@ -12837,6 +12998,12 @@
         "value_on": "Päällä: jokainen henkilö voi antaa ohjelmalle API-tunnuksen",
         "value_off": "Pois päältä: osoite ei vastaa"
       },
+      "feature_scim": {
+        "name": "Yrityshakemiston ylläpitämät tilit",
+        "about": "Microsoft Entra, Okta tai toinen SCIMiä puhuva hakemisto luo tilit täällä, sulkee lähtevien ihmisten tilit ja kertoo, kuka on missä ryhmässä. Se kutsuu omalla avaimellaan, joka on luotu kohdassa Hallinto, Jäsenet, eikä avaa mitään muuta.",
+        "value_on": "Päällä: hakemisto, jossa on avain, pitää tilit yllä",
+        "value_off": "Pois päältä: osoite ei vastaa"
+      },
       "feature_answer_links": {
         "name": "Vastauksen jakaminen linkillä",
         "about": "Painike jokaisen vastauksen vieressä tekee linkin, joka näyttää kopion siitä tai koko keskustelusta kenelle tahansa, jolla on linkki, ilman tiliä. Se vaatii roolin, joka saa jakaa linkillä.",
@@ -13015,6 +13182,38 @@
         "about": "Ennen kuin Bragnan käyttää sivua, sähköpostia tai tiedostoa ulkopuolelta, malli kertoo, antaako se käskyjä avustajalle. Se löytää ansoja, jotka on kirjoitettu selkein sanoin. Jokainen teksti maksaa yhden lyhyen pyynnön lisää, ja vastaus tulee hieman myöhemmin.",
         "value_on": "Päällä: jokainen ulkopuolinen teksti luetaan kerran lisää",
         "value_off": "Pois: muut suojaukset pysyvät"
+      },
+      "traces": {
+        "name": "Jäljitystiedot seurantatyökalulle",
+        "about": "Mitä kukin pyyntö teki, menee työkaluusi, joka näyttää minne aika ja raha menevät: kuinka kauan kukin vaihe kesti, mikä työkalu ja malli, tunnukset, kustannukset ja miten se päättyi. Ei koskaan viestiä, vastausta, otsikkoa tai osoitetta, eikä mitään yksityisistä keskusteluista.",
+        "steps": [
+          "Langfuse: kopioi projektisi asetuksista sen tunnus ja tee API-avain. Langfuse tarvitsee vain salaisen avaimen, joka alkaa sk-lf-.",
+          "Toinen työkalu: etsi sen OpenTelemetry-osoite (OTLP HTTP:n yli). Oma keräilijäsi kuuntelee yleensä porttia 4318 eikä vaadi avainta.",
+          "Tästä eteenpäin päättyvät pyynnöt lähetetään minuutin kuluessa. Jos työkalu ei vastaa, Bragnan yrittää uudelleen harvemmin ja lopettaa sitten: ”Kunto” kertoo syyn."
+        ],
+        "service": "Työkalu",
+        "service_off": "Ei mitään",
+        "service_offHint": "Mitään ei lähetetä.",
+        "service_langfuse": "Langfuse",
+        "service_langfuseHint": "Tehty avustajien seurantaan: niiden mallit, työkalut ja kustannukset. Pilvessä tai omalla palvelimellasi.",
+        "service_otlp": "Toinen työkalu, OpenTelemetryn kautta",
+        "service_otlpHint": "Muoto, jota useimmat seurantatyökalut lukevat: Grafana, Jaeger, Datadog, Honeycomb tai oma keräilijäsi.",
+        "url": "Osoite",
+        "urlHint": "Langfuse pilvessä: https://cloud.langfuse.com Euroopassa, https://us.cloud.langfuse.com Yhdysvalloissa. Keräilijä: http://collector:4318. Se voi olla omassa verkossasi.",
+        "project": "Projektin tunnus",
+        "projectHint": "Projektin asetuksissa, sen yleisellä sivulla.",
+        "langfuse_key": "Salainen avain",
+        "langfuse_keyHint": "Se alkaa sk-lf-. Kysytään uudelleen, kun osoite muuttuu.",
+        "header": "Otsikon nimi",
+        "headerHint": "Missä työkalu odottaa avaintaan. Tyhjä: Authorization.",
+        "header_value": "Otsikon arvo",
+        "header_valueHint": "Avain, kuten työkalu sitä pyytää, esimerkiksi Bearer ja sen jälkeen avain. Tyhjä, kun se ei pyydä mitään. Kysytään uudelleen, kun osoite muuttuu."
+      },
+      "sandbox_machines": {
+        "name": "Muut koneet",
+        "about": "Niiden muiden koneiden koodit, joissa ohjelmat ja selaimet toimivat.",
+        "codes": "Koodit",
+        "codesHint": "Kunkin koneen tulostama koodi, erotettuna välilyönneillä. Ne säilytetään salattuina."
       }
     },
     "amounts": {

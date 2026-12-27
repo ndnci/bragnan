@@ -129,6 +129,11 @@ async fn json_of(app: &Router, r: Request<axum::body::Body>) -> (StatusCode, Val
 
 /// An instance on https://bragnan.example.test with Ada (administrator) and Bob.
 async fn instance(dns: &str) -> (Router, Db, (String, String), (String, String)) {
+    instance_with(dns, None).await
+}
+
+/// The same, reached the way `install.sh way-in` wrote.
+async fn instance_with(dns: &str, way_in: Option<&str>) -> (Router, Db, (String, String), (String, String)) {
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-domains-{}", Uuid::now_v7()));
     std::fs::create_dir_all(&storage).unwrap();
@@ -139,6 +144,7 @@ async fn instance(dns: &str) -> (Router, Db, (String, String), (String, String))
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
         "BRAGNAN_DNS_JSON_URL" => Some(dns.clone()),
+        "BRAGNAN_WAY_IN" => way_in.map(str::to_owned),
         _ => None,
     })
     .expect("config");
@@ -522,4 +528,21 @@ async fn the_main_domain_cannot_be_removed() {
     // Nor is it served as an extra domain.
     let (s, _) = json_of(&app, ask(MAIN)).await;
     assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn the_way_in_without_an_open_port_is_said() {
+    let (dns, _) = stand_in().await;
+    for (written, said) in [
+        (None, Value::Null),
+        (Some("tailscale"), json!("tailscale")),
+        (Some("tailscale-public"), json!("tailscale_public")),
+        (Some("cloudflare"), json!("cloudflare")),
+    ] {
+        let (app, _, ada, _) = instance_with(&dns, written).await;
+        let (s, v) = json_of(&app, req("GET", "/api/v1/admin/domains", &ada, Value::Null)).await;
+        assert_eq!((s, &v["way_in"]), (StatusCode::OK, &said), "{v}");
+        // Nothing here can change the main domain: no manager, no platform.
+        assert_eq!(v["can_make_main"], json!(false));
+    }
 }

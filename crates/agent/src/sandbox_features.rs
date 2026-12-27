@@ -154,6 +154,26 @@ pub async fn reconcile_images(
         return Ok(());
     };
     let on = for_instance(pool, initial).await?;
+    // The other machines (ADR-0209) have the same, but for the workshops: those stay on this one. One that does not
+    // answer keeps nobody waiting: it is asked again in an hour, or when it is added.
+    for m in sandbox.others() {
+        let on = Features {
+            workshop: false,
+            ..on
+        };
+        if let Err(e) = images_of(m, on, again).await {
+            let name = m.machine().map(|m| m.name.as_str()).unwrap_or_default();
+            tracing::warn!(machine = name, error = %e.message, "a sandbox machine did not get its images");
+        }
+    }
+    images_of(sandbox, on, again).await
+}
+
+async fn images_of(
+    sandbox: &bragnan_sandbox::client::SandboxClient,
+    on: Features,
+    again: bool,
+) -> Result<(), Error> {
     let health = sandbox.health().await?;
     let one_browser = health.browsers.is_empty();
     if !one_browser {

@@ -274,6 +274,8 @@
     "title": "Giriş Yap",
     "subtitle": "Tekrar hoş geldiniz.",
     "email": "E-posta",
+    "emailOrName": "E-posta veya kullanıcı adı",
+    "directoryHelp": "{name} hesabınız da çalışır.",
     "password": "Parola",
     "submit": "Giriş Yap",
     "secondFactorTitle": "İki adımlı giriş",
@@ -291,6 +293,8 @@
     "continueWith": "{name} ile devam et",
     "oidcNoAccount": "Bu girişle bağlantılı bir hesap bulunamadı. Zaten bir hesabınız varsa, parolanızla giriş yapın ve ardından Bragnan'ım, Güvenlik bölümünde bağlayın. Aksi halde bir davet veya erişim isteyin.",
     "oidcFailed": "Sağlayıcı ile giriş yapma işlemi çalışmadı. Tekrar deneyin.",
+    "directoryRefused": "Bu kullanıcı adı ve parola birbirine uymuyor.",
+    "directoryNoAccount": "{name} sizi tanıyor, ancak burada size bağlı bir hesap yok. Zaten bir hesabınız varsa, parolasıyla oturum açın, ardından {name} hesabınızı Bragnan'ım, Güvenlik bölümünde bağlayın. Aksi takdirde bir davet veya erişim isteyin.",
     "or": "veya",
     "withPasskey": "Bir parola anahtarı ile giriş yap",
     "passkeyRefused": "Bu parola anahtarı burada kayıtlı değil veya kaldırılmış."
@@ -1094,6 +1098,44 @@
         "decline": "Reddet",
         "accepted": "Açıldı: {feature}. İsteyen kişilere haber verildi.",
         "declined": "Reddedildi: {feature}. İsteyen kişilere haber verildi."
+      },
+      "machines": {
+        "title": "Diğer makineler",
+        "intro": "Geliştirilmekte olan programlar, tarayıcılar ve uygulamalar, bu sunucuyu rahatlatmak için diğer makinelerinizde çalışabilir. Aralarındaki iletişim şifrelenir. Bu makinelerden birini çalıştıran kişi, orada ne çalıştığını görebilir: yalnızca güvendiğiniz makineleri ekleyin.",
+        "none": "Başka makine yok: her şey bu sunucuda çalışır.",
+        "thenHere": "Bir program, boş yeri olan ilk makineye gider. Hiçbiri boş değilse veya yanıt vermezse, bu sunucuda çalışır. Atölyeler her zaman bu sunucuda kalır.",
+        "onlyThere": "Bu sunucunun kendi sanal alanı yok: hiçbir makine yanıt vermediğinde hiçbir şey çalışmaz. Atölyeler ana makinededir.",
+        "places": "{count, plural, =0 {şu an boş yer yok} one {# program için yer} other {# program için yer}}",
+        "main": "Ana",
+        "mainInfo": "Bu sunucunun kendi sanal alanı yok: bu makine, atölyeler dahil her şeyi yapar.",
+        "states": {
+          "ready": "Hazır",
+          "off": "Durduruldu",
+          "unreachable": "Yanıt vermiyor",
+          "refused": "Kod reddedildi"
+        },
+        "about": {
+          "ready": "Yanıt veriyor ve programları alıyor.",
+          "off": "Yanıt veriyor ancak sanal alanı hiçbir şey başlatmıyor. O makinedeki sanal alan hizmetinin günlüğü nedenini söyler.",
+          "unreachable": "Yanıt vermiyor. Açık olduğunu ve güvenlik duvarının bu sunucuya izin verdiğini kontrol edin. Yeniden kurulduysa, buradan kaldırın ve yeni koduyla ekleyin.",
+          "refused": "O makinede yeni bir kod oluşturuldu ve bu makine artık onu açmıyor. Makineyi buradan kaldırın, ardından yeni kodla ekleyin."
+        },
+        "noBrowser": "Tarayıcı oraya indirilemedi: sayfalar başka yerde açılıyor.",
+        "add": "Makine ekle",
+        "full": "{count, plural, one {en fazla # makine} other {en fazla # makine}}",
+        "steps": {
+          "machine": "Bu sunucunun erişebileceği, Linux ve Docker yüklü bir makine alın.",
+          "command": "O makinede, kılavuzdaki komutu çalıştırın. Sanal alanı tek başına kurar ve ardından bir kod yazdırır.",
+          "paste": "Bu kodu buraya yapıştırın. Bragnan, saklamadan önce dener."
+        },
+        "code": "Makinenin kodu",
+        "codeHelp": "bgm_ ile başlar ve o makineyi açar: bir parola gibi davranın. Şifrelenmiş olarak saklanır ve bir daha gösterilmez.",
+        "name": "Ad",
+        "nameHelp": "Makinede verilen adı korumak için bunu boş bırakın.",
+        "remove": "{name} kaldır",
+        "removeTitle": "{name} kaldırılsın mı?",
+        "removeAsk": "Bragnan oraya program göndermeyi durdurur ve orada açık olan tarayıcılar kapanır. O makinede hiçbir şey kaldırılmaz: kılavuz nasıl yapılacağını söyler.",
+        "removeConfirm": "Kaldır"
       }
     },
     "groups": {
@@ -1602,6 +1644,7 @@
       "unknown_format": "Bu dosya, Bragnan'ın bildiği bir dışa aktarma biçimi değil.",
       "encrypted_export": "Bu dışa aktarma şifrelenmiş. Parola olmadan (düz bir JSON veya CSV dosyası) yeniden dışa aktarın.",
       "incorrect": "Bu parola yanlış.",
+      "no_account": "Burada bu hesaba bağlı bir hesap yok.",
       "already_member": "Bu kişi zaten bir üye.",
       "last_owner": "Paylaşılan bir alanın en az bir sahibi olmalı.",
       "dev_vm_only": "Gerçek modeller yalnızca geliştirme VM'inde (make dev-vm) çalışır.",
@@ -1829,7 +1872,11 @@
       "same_language": "İki farklı dil seçin.",
       "no_talk_service": "Hiçbir hizmetiniz gerçek zamanlı konuşamıyor: Bragnan'ım, Modeller bölümünde bir OpenAI veya Google Gemini anahtarı ekleyin.",
       "masks_personal_data": "Bu hizmetin aldığı kişisel veriler gizleniyor, ancak bu bir ses için yapılamaz. Başka birini seçin.",
-      "spent": "Harcama limitine ulaşıldı. Bragnan'ım, Kullanım ve bütçeler bölümünden yükseltin veya bir sonraki dönemi bekleyin."
+      "spent": "Harcama limitine ulaşıldı. Bragnan'ım, Kullanım ve bütçeler bölümünden yükseltin veya bir sonraki dönemi bekleyin.",
+      "not_a_machine": "Bu bir makinenin kodu değil. bgm_'den sonuna kadar tamamını kopyalayın.",
+      "machine_known": "Bu makine zaten listede.",
+      "machine_refused": "Makine bu kodu artık kabul etmiyor: orada yeni bir kod oluşturuldu. Onu yapıştırın.",
+      "machine_silent": "Makine adresinde yanıt vermiyor. Açık olduğunu ve güvenlik duvarının bu sunucuya izin verdiğini kontrol edin."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -6159,6 +6206,7 @@
   "sso": {
     "title": "{name} ile giriş yap",
     "intro": "{name} hesabınızı bağlayarak parolanız olmadan giriş yapın. Parolanız ve iki aşamalı giriş çalışmaya devam eder.",
+    "directoryIntro": "{name} hesabınızı bağlayarak burada kendi kullanıcı adı ve parolanızla oturum açın. Bragnan parolanız ve iki adımlı oturum açma işleminiz çalışmaya devam eder.",
     "linkedList": "Bağlı hesaplar",
     "noEmail": "Bağlı hesap",
     "linkedOn": "{date} tarihinde bağlandı",
@@ -6169,6 +6217,9 @@
     "password": "Bragnan parolanız",
     "passwordHelp": "Ardından {name} adresinde giriş yaparak siz olduğunuzu onaylayın.",
     "proceed": "{name} adresine devam et",
+    "directoryLogin": "{name} üzerindeki kullanıcı adınız",
+    "directoryPassword": "{name} üzerindeki parolanız",
+    "directoryRefused": "{name} bu kullanıcı adını bu parolayla kabul etmiyor.",
     "linked": "Hesap bağlandı. Artık bununla giriş yapabilirsiniz.",
     "taken": "Bu hesap burada başka biriyle zaten bağlantılı.",
     "failed": "Bağlantı kurulamadı. Tekrar deneyin."
@@ -6422,7 +6473,8 @@
         "unreachable": "Kum havuzu denetleyicisi adresine yanıt vermiyor. Yanıt verene kadar kod çalışamaz.",
         "off": "Kod kum havuzu ayarlanmadı; asistan kod çalıştıramaz.",
         "browser": "Tarayıcı araçları açık, ancak kum havuzu denetleyicisinin tarayıcısı yok: kum havuzu hizmetinde BRAGNAN_SANDBOX_BROWSER_IMAGE ayarlayın.",
-        "action": "Kum havuzunu yükle"
+        "action": "Kum havuzunu yükle",
+        "machines": "Bu sunucunun sanal alanı çalışıyor ancak bu makineler hiçbir program almıyor: {machines}. Yaptıkları bu arada başka yerde çalışıyor. Yönetim, Örnek, her biriyle ilgili sorunu söyler."
       },
       "single_sign_on": {
         "title": "Tek oturum açma",
@@ -6480,6 +6532,7 @@
           "kit": "Bir bilim seti yükleme",
           "app_updates": "Kullanılan uygulama ve becerilerin yeni sürümlerini kataloğa sorma",
           "publications": "Kataloğa gönderilen uygulama ve becerilerin kabul edilip edilmediğini sorma",
+          "traces": "İzleme aracına izleme verileri gönderme",
           "other": "Başka bir şey"
         }
       },
@@ -10692,6 +10745,45 @@
     "notYourRole": "Kendi rolünüzü değiştiremezsiniz.",
     "aboveYou": "Bu kişi sizden daha fazlasını yapabiliyor: aynı veya daha yüksek bir role sahip birinin yapması gerekir."
   },
+  "directory": {
+    "title": "Şirket dizini",
+    "intro": "Şirketiniz çalışanlarını zaten bir yerde (Microsoft Entra, Okta, Google Workspace, Keycloak, bir LDAP dizini…) tutuyorsa, burada kimin hesabı olacağına ve hangi role sahip olacağına karar verebilir.",
+    "groups": "Gruplardan alınan roller",
+    "groupsIntro": "Bu gruplardan birinde olan biri, bir sonraki oturum açışında veya dizin hesapları tutuyorsa hemen rolünü alır. Birden fazla gruptaysa, listedeki ilk grup geçerlidir. Bu, Hesaplar bölümünde verilen rolün yerine geçer; hiçbirinde olmayan biri, bir grup tarafından verilmediyse kendi rolünü korur. Sahipler asla değiştirilmez.",
+    "noGroups": "Henüz hiçbir grup rol vermiyor: her yeni gelen üyedir.",
+    "add": "Grup ekle",
+    "edit": "Grubu değiştir",
+    "group": "Grup",
+    "groupHelp": "Dizinin yazdığı şekilde: bir ad, bir tanımlayıcı (Microsoft Entra) veya tam bir LDAP adresi.",
+    "role": "Verdiği rol",
+    "save": "Kaydet",
+    "gives": "{group} grubundaki kişiler {role} rolünü alır.",
+    "up": "{group} grubunu yukarı taşı",
+    "down": "{group} grubunu aşağı taşı",
+    "change": "{group} grubunu değiştir",
+    "remove": "{group} grubunu kaldır",
+    "aboveYou": "{group} sizinkinden daha fazla yetki veren bir rol veriyor: bu role sahip birinin bunu değiştirmesi gerekir.",
+    "accounts": "Dizin tarafından tutulan hesaplar",
+    "accountsIntro": "SCIM ile dizin burada hesapları oluşturur ve ayrılan kişilerin hesaplarını kapatır, daha önce burada olan hesaplar dahil: her yerde oturumları kapatılır ve tuttukları hiçbir şey silinmez. Asla bir adresi değiştirmez.",
+    "off": "Bu kapalı. Özellikler bölümünde açın, ardından burada bir anahtar oluşturun.",
+    "offForYou": "Bu kapalı. Özellikler bölümünü değiştirebilecek biri açabilir.",
+    "turnOn": "Özellikler'i aç",
+    "address": "Dizine verilecek adres",
+    "noKey": "Henüz anahtar yok: dizin çağrı yapamaz.",
+    "madeBy": "{name} tarafından {date} tarihinde oluşturuldu",
+    "lastUsed": "son kullanım {date}",
+    "neverUsed": "hiç kullanılmadı",
+    "make": "Anahtar oluştur",
+    "replace": "Anahtarı değiştir",
+    "makeHelp": "Dizin bu anahtarla çağrı yapar. Yalnızca hesapları ve grupları açar ve sizin kendinizin yapabileceğinden fazlasını yapmaz.",
+    "replaceHelp": "Mevcut anahtar hemen çalışmayı durdurur: yenisini hemen ardından dizine verin.",
+    "keyHelp": "Şimdi bunu dizine belirteç olarak kopyalayın: bir daha gösterilmez.",
+    "done": "Tamam",
+    "revoke": "Anahtarı iptal et",
+    "revokeConfirm": "Dizin artık burada hesap oluşturamaz veya kapatamaz. Oluşturduğu olduğu gibi kalır.",
+    "revoked": "Anahtar artık çalışmıyor.",
+    "stopped": "Bu anahtar artık hiçbir şeyi açmıyor: onu oluşturan {name} artık hesapları yönetemeyebilir. Başka bir tane oluşturun."
+  },
   "audit": {
     "title": "Denetim günlüğü",
     "intro": "Bu örnek üzerinde kimin neyi ne zaman yaptığı, en yenisi en üstte. Ayrıntılar bir şeyin nasıl yapıldığını söyler, asla bir kişinin ne yazdığını veya sakladığını söylemez.",
@@ -10878,7 +10970,11 @@
       "way_out_added": "İnternet çıkışı eklendi",
       "way_out_changed": "İnternet çıkışı değiştirildi",
       "way_out_removed": "İnternet çıkışı kaldırıldı",
-      "app_connection_chosen": "Bir uygulamanın kullandığı bağlantıyı seçti"
+      "app_connection_chosen": "Bir uygulamanın kullandığı bağlantıyı seçti",
+      "admin_user_provisioned": "Şirket dizini bir hesap oluşturdu",
+      "admin_group_roles_changed": "Grupların verdiği roller değiştirildi",
+      "admin_directory_key_created": "Şirket dizini için bir anahtar oluşturuldu",
+      "admin_directory_key_revoked": "Şirket dizininin anahtarı iptal edildi"
     },
     "areas": {
       "admin": "yönetim",
@@ -10914,6 +11010,7 @@
     "other": "Başka bir işlem",
     "titled": "{action}: {name}",
     "details": {
+      "directory": "Şirket dizini aracılığıyla",
       "revoked": "{count, plural, one {# oturum, belirteç veya bağlantı iptal edildi} other {# oturum, belirteç ve bağlantı iptal edildi}}",
       "version": "Sürüm {version}",
       "role": "Rol: {role}",
@@ -11088,11 +11185,20 @@
     "mainIntro": "Bu Bragnan'ın adresi: oturum açma, geçiş anahtarları, e-postalardaki bağlantılar ve diğer hizmetlerin çağırdığı adreslerin tümü bunu kullanır.",
     "mainInfo": "Doğrulanmış diğer her alan adı, ziyaretçileri aynı sayfayla buraya yönlendirir.",
     "mainBadge": "Ana",
+    "wayIn": {
+      "tailscale": "Tailscale üzerinden erişilir: yalnızca Tailscale hesabınıza giriş yapmış cihazlar açar.",
+      "tailscale_public": "Tailscale üzerinden erişilir: adrese sahip olan herkes giriş sayfasına ulaşır.",
+      "cloudflare": "Cloudflare hesabınızın bir tüneli üzerinden erişilir: adrese sahip olan herkes giriş sayfasına ulaşır. Cloudflare, geçen verileri görebilir.",
+      "localTitle": "Bu adres yalnızca sunucuda açılır",
+      "local": "Telefonunuz ve diğer bilgisayarlarınız buna erişemez. Evdeki bir sunucu, yönlendiricinizde bir port açmadan onlara açılabilir: kılavuz nasıl yapılacağını anlatır."
+    },
     "serving": {
       "caddy": "Bu sunucunun önündeki Caddy, ilk ziyaretinde doğrulanmış bir alan adı için sertifika alır.",
       "platform": "Bragnan, siz istediğinizde doğrulanmış bir alan adını {platform} ekler; {platform} ardından Bragnan'ı yeniden başlatır.",
       "platformManual": "Doğrulanmış bir alan adını {platform} içinde Bragnan'ın web hizmetine kendiniz ekleyin (Bragnan'ın yapmasına izin vermek için Güncellemeler'de {platform} bağlayın, yapabildiği yerlerde).",
-      "manual": "Kendi ters proxy'niz bu sunucuya hizmet verir: bir alan adı doğrulandıktan sonra onu da oraya ekleyin."
+      "manual": "Kendi ters proxy'niz bu sunucuya hizmet verir: bir alan adı doğrulandıktan sonra onu da oraya ekleyin.",
+      "tailscale": "Tailscale adresi kendiliğinden verir ve başka bir alan adı sunmaz. Kendi alan adınız için sunucunun başka bir giriş yoluna ihtiyacı vardır.",
+      "cloudflare": "Cloudflare tüneliniz insanları buraya getirir: bir alan adı doğrulandıktan sonra, onu tünelin rotalarına da ekleyin, http://web:3000 hizmetine."
     },
     "status": {
       "pending": "DNS bekleniyor",
@@ -11983,17 +12089,18 @@
       "unreachable": "Hizmet yanıt vermedi, bu nedenle hiçbir şey kaydedilmedi. Bir süre sonra tekrar deneyin.",
       "not_allowed": "Bu adrese bu sunucudan erişilemez.",
       "managed": "Bu, sunucunun yapılandırmasında ayarlanmıştır. Bunu orada değiştirin.",
-      "by_host": "Bu Bragnan'ı barındıran hizmet bu ayarla ilgilenir."
+      "by_host": "Bu Bragnan'ı barındıran hizmet bu ayarla ilgilenir.",
+      "needs_encryption": "Bu dizin internette, başkalarının geçen parolaları okuyabileceği bir yerde: şifrelenmiş olması gerekiyor."
     },
     "services": {
       "title": "Bağlı hizmetler",
-      "intro": "Google, Microsoft ve Dropbox, insanların e-posta, takvim ve sürücülerine bir parola yerine oturum açarak bağlanmasına izin verir. Her biri sizden bir kez bu Bragnan'ı bir uygulama olarak kaydetmenizi ister; buradaki herkes daha sonra kullanabilir. Web araması ve bilimsel makaleler, asistanın kaynakları nerede aradığını söyler.",
+      "intro": "Google, Microsoft ve Dropbox, insanların e-posta, takvim ve çevrimiçi depolamalarına parola yerine oturum açarak bağlanmasını sağlar. Her biri sizden bir kez bu Bragnan'ı bir uygulama olarak kaydetmenizi ister; buradaki herkes daha sonra kullanabilir. Web'de arama ve Bilimsel makaleler, asistanın kaynakları nerede aradığını söyler. İzler, eğer varsa, sizin bir aracınıza gider.",
       "callback": "Onlara verilecek adres",
       "callbackInfo": "Hizmetin, kişilerin oturum açtıktan sonra geri yönlendirdiği adres. Aynen olduğu gibi, uygulama ayarlarına yönlendirme adresi (redirect URI) olarak yapıştırın."
     },
     "signOn": {
       "title": "Tek oturum açma",
-      "intro": "Kişiler, kimlik sağlayıcınızda (Keycloak, Authentik, Microsoft Entra, Google Workspace veya herhangi bir OpenID Connect sağlayıcısı) zaten sahip oldukları hesapla Bragnan'a oturum açarlar. Parolaları orada kalır."
+      "intro": "Kişiler Bragnan'a, kimlik sağlayıcınızdaki (Keycloak, Authentik, Microsoft Entra, Google Workspace veya herhangi bir OpenID Connect ya da SAML sağlayıcısı) mevcut hesaplarıyla veya bir LDAP dizininin parolasıyla giriş yapar. Parolaları orada kalır."
     },
     "chatApps": {
       "title": "Sohbet uygulamaları ve telefonlar",
@@ -12085,10 +12192,64 @@
         "nameHint": "“... ile devam et” olarak gösterilir.",
         "scopes": "Kapsamlar",
         "scopesHint": "Bragnan'ın sağlayıcıdan istediği şey. openid içermelidir.",
+        "groups_claim": "Grupların bulunduğu talep",
+        "groups_claimHint": "Sağlayıcının bir kişinin gruplarını yazdığı yer; bu gruplar Yönetim, Üyeler bölümünde rol verebilir.",
         "link_by_email": "Kişileri e-posta adreslerine göre tanı",
         "link_by_emailHint": "İlk seferde, doğrulanmış adresi buradaki bir hesabın adresi olan biri, o hesaba giriş yapar. Bunu yalnızca sağlayıcınız adresleri kontrol ediyorsa açın: aksi takdirde herhangi biri bir hesabı ele geçirebilir. Kapalıyken, kişiler hesaplarını kendileri Bragnan'ım, Güvenlik bölümünde bağlar.",
         "create_accounts": "Yeni kişiler için hesap oluştur",
         "create_accountsHint": "Sağlayıcınızın içeri aldığı herkes, ilk girişlerinde burada bir hesap alır. Bunu yalnızca bu istemciyi kimlerin kullanabileceğini sınırlayan bir sağlayıcı için açın."
+      },
+      "saml": {
+        "name": "SAML sağlayıcısı",
+        "about": "Kişiler daha sonra giriş sayfasında “{provider} ile devam et” seçeneğini görür.",
+        "steps": [
+          "Sağlayıcınızda Bragnan için bir SAML 2.0 uygulaması oluşturun. Bir dosya veya adres okuyabiliyorsa, aşağıdaki ilk adresi verin: her şeyi içerir.",
+          "Aksi takdirde, her iki adresi de kopyalayın. Yanıtlarını imzalamasını ve e-posta adresini, adını, soyadını ve gruplardan roller istiyorsanız grupları göndermesini sağlayın.",
+          "Meta verilerinin adresini buraya kopyalayın veya meta verilerin kendisini yapıştırın. Bragnan kaydetmeden önce kontrol eder."
+        ],
+        "callback": "Tanımlayıcı (varlık kimliği), ayrıca Bragnan'ın meta veri adresi",
+        "answers": "Yanıtların gittiği yer (yanıt URL'si, ACS)",
+        "metadata_url": "Sağlayıcının meta veri adresi",
+        "metadata_urlHint": "Bragnan bunu kendi başına tekrar okur, böylece yeni bir sertifika takip edilir.",
+        "metadata": "Veya meta verinin kendisi",
+        "metadataHint": "Adres vermeyen bir sağlayıcının XML'i. Sertifika değiştiğinde tekrar yapıştırılması gerekir.",
+        "name_": "Düğmedeki ad",
+        "nameHint": "“... ile devam et” olarak gösterilir.",
+        "link_by_email": "Kişileri e-posta adreslerine göre tanı",
+        "link_by_emailHint": "İlk seferde, adresi buradaki bir hesabın adresiyle aynı olan kişi o hesaba giriş yapar. Bunu yalnızca kişiler sağlayıcınızda kendi adreslerini değiştiremiyorsa açın: aksi takdirde herhangi biri bir hesabı ele geçirebilir. Kapalıyken, kişiler hesaplarını Bragnan'ım, Güvenlik bölümünde kendileri bağlar.",
+        "create_accounts": "Yeni kişiler için hesap oluştur",
+        "create_accountsHint": "Sağlayıcınızın içeri aldığı herkes, ilk girişinde burada bir hesap alır. Bunu yalnızca sağlayıcı bu uygulamayı kimin kullanabileceğini sınırlıyorsa açın."
+      },
+      "ldap": {
+        "name": "LDAP dizini",
+        "about": "Kişiler şirket dizininin kullanıcı adı ve parolasıyla giriş yapar: Active Directory, OpenLDAP, FreeIPA… Bragnan her girişte dizine sorar ve bu parolayı asla saklamaz.",
+        "steps": [
+          "Dizinde Bragnan için yalnızca kişileri arayabilen bir hesap oluşturun.",
+          "Dizinin adresini, kişilerin dizinde nerede olduğunu ve bu hesabı verin. Bragnan kaydetmeden önce dener.",
+          "Ardından, herkese söylemeden önce başka bir tarayıcıdan dizindeki bir adla giriş yapın."
+        ],
+        "url": "Dizinin adresi",
+        "urlHint": "Örneğin ldaps://dizin.ornek.com veya bağlantıdan sonra şifreleyen (StartTLS) bir dizin için ldap://.",
+        "encryption": "Şifreleme",
+        "encryption_tls": "Her zaman şifreli",
+        "encryption_tlsHint": "Baştan itibaren ldaps:// ile, ldap:// ile StartTLS ile.",
+        "encryption_none": "Şifrelenmemiş",
+        "encryption_noneHint": "Parolalar açıkta gider: yalnızca aynı özel ağdaki bir dizin için.",
+        "base_dn": "Kişilerin bulunduğu yer",
+        "base_dnHint": "Örneğin ou=people,dc=ornek,dc=com. Altındakiler de aranır.",
+        "bind_dn": "Kişileri arayan hesap",
+        "bind_dnHint": "Örneğin cn=bragnan,ou=services,dc=ornek,dc=com. Dizin herkesin aramasına izin veriyorsa boş bırakın.",
+        "bind_password": "Parolası",
+        "filter": "Birinin nasıl bulunduğu",
+        "filterHint": "Kişilerin yazdığı şeyi {login} olarak adlandırın. Dizininiz başka türlü düzenlenmemişse varsayılanı koruyun.",
+        "ca_certificate": "Yetkilinizin sertifikası",
+        "ca_certificateHint": "PEM formatında, dizinin sertifikası şirketinizin bir yetkilisinden geldiğinde.",
+        "name_": "Dizinin adı",
+        "nameHint": "Giriş sayfasında gösterilir, böylece kişiler hangi parolayı yazacaklarını bilir.",
+        "link_by_email": "Kişileri e-posta adreslerine göre tanı",
+        "link_by_emailHint": "İlk seferde, dizindeki adresi buradaki bir hesabın adresiyle aynı olan kişi o hesaba giriş yapar. Bunu yalnızca kişiler dizinde kendi adreslerini değiştiremiyorsa açın: aksi takdirde herhangi biri bir hesabı ele geçirebilir. Kapalıyken, kişiler hesaplarını Bragnan'ım, Güvenlik bölümünde kendileri bağlar.",
+        "create_accounts": "Yeni kişiler için hesap oluştur",
+        "create_accountsHint": "Aramanın bulduğu herkes, ilk girişinde burada bir hesap alır. Bir grupla sınırlamak için, birinin nasıl bulunduğu kısmında belirtin."
       },
       "telegram": {
         "name": "Telegram",
@@ -12837,6 +12998,12 @@
         "value_on": "Açık: her kişi bir programa bir API belirteci verebilir",
         "value_off": "Kapalı: adres yanıt vermez"
       },
+      "feature_scim": {
+        "name": "Bir şirket dizini tarafından tutulan hesaplar",
+        "about": "Microsoft Entra, Okta veya SCIM konuşan başka bir dizin, buradaki hesapları oluşturur, ayrılan kişilerinkini kapatır ve kimin hangi grupta olduğunu söyler. Yönetim, Üyeler bölümünde oluşturulan ve başka hiçbir şeyi açmayan kendine ait bir anahtarla çağrı yapar.",
+        "value_on": "Açık: anahtarı olan bir dizin hesapları tutar",
+        "value_off": "Kapalı: adres yanıt vermiyor"
+      },
       "feature_answer_links": {
         "name": "Cevabı bağlantı ile paylaşma",
         "about": "Her cevabın yanındaki bir düğme, bağlantıya sahip olan herkese, hesap açmadan, cevabın veya tüm konuşmasının bir kopyasını gösteren bir bağlantı oluşturur. Bağlantı ile paylaşma izni olan bir role ihtiyaç duyar.",
@@ -13015,6 +13182,38 @@
         "about": "Bragnan dışarıdan bir sayfa, e-posta veya dosya kullanmadan önce, model bunun bir asistana emir verip vermediğini söyler. Düz kelimelerle yazılmış tuzakları bulur. Her metin bir kısa istek daha maliyetindedir ve yanıt biraz daha geç gelir.",
         "value_on": "Açık: dışarıdan gelen her metin bir kez daha okunur",
         "value_off": "Kapalı: diğer korumalar devam eder"
+      },
+      "traces": {
+        "name": "İzleme aracı için izleme verileri",
+        "about": "Her isteğin ne yaptığı, zamanın ve paranın nereye gittiğini gösteren bir aracınıza gider: her adımın ne kadar sürdüğü, hangi araç ve hangi model, token'lar, maliyet ve nasıl sonlandığı. Asla bir mesaj, bir yanıt, bir başlık veya bir adres ve özel konuşmalardan hiçbir şey.",
+        "steps": [
+          "Langfuse: projenizin ayarlarında, kimliğini kopyalayın ve bir API anahtarı oluşturun. Langfuse yalnızca gizli anahtara ihtiyaç duyar, bu anahtar sk-lf- ile başlar.",
+          "Başka bir araç: OpenTelemetry adresini arayın (HTTP üzerinden OTLP). Kendi toplayıcınız genellikle 4318 numaralı bağlantı noktasını dinler ve anahtar istemez.",
+          "O andan itibaren sonlanan istekler bir dakika içinde gönderilir. Araç yanıt vermezse, Bragnan giderek daha az sıklıkta tekrar dener, sonra durur: Sağlık bunu sebebiyle birlikte belirtir."
+        ],
+        "service": "Araç",
+        "service_off": "Hiçbiri",
+        "service_offHint": "Hiçbir şey gönderilmez.",
+        "service_langfuse": "Langfuse",
+        "service_langfuseHint": "Asistanları takip etmek için yapılmıştır: modelleri, araçları ve maliyetleri. Bulutta veya kendi sunucunuzda.",
+        "service_otlp": "OpenTelemetry ile başka bir araç",
+        "service_otlpHint": "Çoğu izleme aracının okuduğu biçim: Grafana, Jaeger, Datadog, Honeycomb veya kendi toplayıcınız.",
+        "url": "Adres",
+        "urlHint": "Buluttaki Langfuse: Avrupa'da https://cloud.langfuse.com, Amerika Birleşik Devletleri'nde https://us.cloud.langfuse.com. Bir toplayıcı: http://collector:4318. Kendi ağınızda olabilir.",
+        "project": "Proje Kimliği",
+        "projectHint": "Projenin ayarlarında, genel sayfasında.",
+        "langfuse_key": "Gizli anahtar",
+        "langfuse_keyHint": "sk-lf- ile başlar. Adres değiştiğinde tekrar sorulur.",
+        "header": "Başlığın adı",
+        "headerHint": "Aracın anahtarını beklediği yer. Boş: Authorization.",
+        "header_value": "Başlığın değeri",
+        "header_valueHint": "Aracın istediği şekilde anahtar, örneğin Bearer ve ardından anahtar. Hiçbir şey istemiyorsa boş. Adres değiştiğinde tekrar sorulur."
+      },
+      "sandbox_machines": {
+        "name": "Diğer makineler",
+        "about": "Programların ve tarayıcıların çalıştığı diğer makinelerin kodları.",
+        "codes": "Kodlar",
+        "codesHint": "Her makinenin yazdırdığı, boşluklarla ayrılmış kod. Şifrelenmiş olarak saklanır."
       }
     },
     "amounts": {

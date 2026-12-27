@@ -273,7 +273,7 @@ export const settingsTabs: SettingsTab[] = [
     needs: "people",
     group: "accounts",
     icon: IconUserCog,
-    search: ["accounts"],
+    search: ["accounts", "directory"],
   },
   {
     id: "subscription",
@@ -303,6 +303,7 @@ export const settingsTabs: SettingsTab[] = [
       "features",
       "options.units.feature_requests_together",
       "options.units.feature_openai_api",
+      "options.units.feature_scim",
       "options.units.feature_answer_links",
       "options.units.feature_public_apps",
       "options.units.feature_morning_brief",
@@ -352,7 +353,7 @@ export const settingsTabs: SettingsTab[] = [
     needs: "server",
     group: "accounts",
     icon: IconId,
-    search: ["options.signOn", "options.units.oidc"],
+    search: ["options.signOn", "options.units.oidc", "options.units.saml", "options.units.ldap"],
   },
   { id: "audit", panel: "admin", needs: "audit", group: "accounts", icon: IconListSearch, search: ["audit"] },
 
@@ -429,6 +430,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.microsoft",
       "options.units.dropbox",
       "options.units.web_search",
+      "options.units.traces",
     ],
   },
   {
