@@ -75,6 +75,7 @@
   "feature_request_title": "{name} beder om en funktion: {feature}",
   "setting_request_title": "{name} beder om en indstilling: {setting}",
   "setting_request_body": "Åbn denne besked for at acceptere eller afvise.",
+  "limit_ask_note": "Den samme grænse har stoppet {count} af mine anmodninger de sidste 7 dage. Jeg beder om disse værdier, beregnet ud fra det, de brugte.",
   "setting_on_title": "Accepteret: {setting}",
   "setting_on_body": "En administrator ændrede denne indstilling. Åbn din anmodning for at fortsætte.",
   "part_on_title": "Bliver installeret: {setting}",

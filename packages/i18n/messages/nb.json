@@ -2236,7 +2236,9 @@
       "hintCost": "Den fortsetter når du fjerner budsjettet; en tidsbegrensning gjelder fortsatt. En administrator kan angi prisen for denne modellen i Administrasjon, Modeller, slik at budsjetter teller den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
       "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
       "setting": "Endre denne grensen for hver forespørsel",
-      "hintAdmin": "En administrator kan øke den for hver forespørsel, i {tab}."
+      "hintAdmin": "En administrator kan øke den for hver forespørsel, i {tab}.",
+      "alone": "La forespørsler gå videre av seg selv",
+      "wentOn": "Jeg nådde en grense for instansen og gikk videre av meg selv: {count} av {most}."
     },
     "reports": {
       "title": "Hva den delte underveis"
@@ -2260,6 +2262,7 @@
       },
       "thinkingUnheard": "{model} tillater det ikke: den tenkte som den pleier.",
       "rounds": "{count, plural, one {Gitt mer én gang} other {Gitt mer # ganger}}",
+      "wentOn": "{count, plural, one {Gikk videre av seg selv én gang} other {Gikk videre av seg selv # ganger}}",
       "change": "Endre budsjettet eller tiden",
       "researchOn": "Slå på dyp forskning",
       "researchOff": "Slå av dyp forskning",
@@ -3059,6 +3062,10 @@
       "label": "Meldingene jeg aldri åpner",
       "help": "Du fjerner meldinger av samme type uten å åpne dem: Bragnan foreslår at de ikke lenger sendes til enhetene dine, via e-post og i chattene dine. De blir værende i appen, og ingenting endres før du sier ja."
     },
+    "limits": {
+      "label": "Grensene som stopper forespørslene mine",
+      "help": "Den samme grensen stopper flere av forespørslene dine: Bragnan foreslår en bedre, basert på hva de brukte, eller å spørre en administrator om det. Ingenting endres før du sier ja."
+    },
     "proposals": {
       "title": "Bragnan kan spare deg for dette",
       "approval": "{count, plural, one {Du godkjente «{name}» i {count} forespørsel i det siste, og avslo den aldri. Tillate det uten å spørre deg?} other {Du godkjente «{name}» i {count} forespørsler i det siste, og avslo den aldri. Tillate det uten å spørre deg?}}",
@@ -3068,7 +3075,23 @@
       "notification": "{count, plural, one {Du fjernet {count} melding «{name}» uten å åpne den. Slutte å sende dem utenfor appen?} other {Du fjernet {count} meldinger «{name}» på rad uten å åpne dem. Slutte å sende dem utenfor appen?}}",
       "stop": "Slutt å sende dem",
       "send": "Fortsett å sende dem",
-      "stopped": "Disse meldingene blir nå værende i appen. For å angre: {place}."
+      "stopped": "Disse meldingene blir nå værende i appen. For å angre: {place}.",
+      "limit": "{count, plural, one {Den samme grensen stoppet {count} av forespørslene dine de siste 7 dagene: {name}. Øke den?} other {Den samme grensen stoppet {count} av forespørslene dine de siste 7 dagene: {name}. Øke den?}}",
+      "limitAbout": "Disse verdiene er basert på hva disse forespørslene brukte, og gjelder for alle forespørsler. En høyere grense lar en forespørsel bruke mer, så det kan koste mer; budsjetter stopper det fortsatt.",
+      "fields": {
+        "turns": "Modellturer",
+        "actions": "Handlinger",
+        "ktokens": "Tusenvis av tokens",
+        "minutes": "Arbeidsminutter"
+      },
+      "change": "Fra {now} til {then}",
+      "raise": "Bruk disse verdiene",
+      "raiseGoOn": "Bruk disse verdiene og fortsett",
+      "askAdmin": "Spør en administrator",
+      "other": "Velg andre verdier",
+      "keep": "Behold det som det er",
+      "raised": "Lagret for alle forespørsler. For å endre det: {place}.",
+      "asked": "Sendt til administratorene. Du får beskjed når de svarer."
     },
     "learned": {
       "title": "Hva Bragnan har lært",
@@ -3137,6 +3160,16 @@
     "label": "Gjør oppgavene jeg overlater til Bragnan",
     "help": "Én om gangen, og høyst {$tasksAloneADay} i løpet av 24 timer. Hver er en forespørsel til modellen din og teller i budsjettet ditt; hva som trenger din godkjenning spør deg fortsatt. Når den er av, blir de bare merket «For Bragnan».",
     "open": "Se oppgavene mine"
+  },
+  "goOnAlone": {
+    "title": "Når en forespørsel når en grense",
+    "about": "Instansen begrenser hva én forespørsel kan bruke: trinn, handlinger, tokens og tid. Ved en grense venter en forespørsel på deg med det den fant. Den kan også gå videre av seg selv, slik at langt arbeid avsluttes uten deg.",
+    "label": "La en forespørsel gå videre av seg selv",
+    "help": "Hver gang kan den bruke like mye igjen, så det kan koste mer. Budsjettene stopper det fortsatt, og det samme gjør tiden du ga den. Etter siste gang venter den på deg; en automatisering avsluttes med det den har.",
+    "off": "Nei, den venter på meg",
+    "times": "{count, plural, one {Én gang per forespørsel} other {Opptil # ganger per forespørsel}}",
+    "capped": "En administrator tillater {count, plural, one {det én gang} other {det # ganger}} på det meste.",
+    "forbidden": "En administrator bestemte at en forespørsel alltid venter ved en grense."
   },
   "automationCare": {
     "title": "Automatiseringer som forbedrer",
@@ -12593,6 +12626,16 @@
         "helpers": "Hjelpere",
         "at_once": "Hjelpere samtidig",
         "at_onceHint": "Hvor mange hjelpere som jobber side om side. Flere går raskere, og bruker mer av serveren og av leverandørens grenser."
+      },
+      "go_on_alone": {
+        "name": "Gå videre alene ved en grense",
+        "about": "Hvor mange ganger folk kan la én forespørsel gå videre av seg selv ved grensene ovenfor, i stedet for å vente på dem. Hver gang kan den bruke like mye igjen. Alle velger i Min Bragnan, Assistent, opp til dette antallet; uten et valg venter en forespørsel.",
+        "value_10": "Opptil 10 ganger",
+        "value_5": "Opptil 5 ganger",
+        "value_3": "Opptil 3 ganger",
+        "value_2": "Maks to ganger",
+        "value_1": "Maks én gang",
+        "value_off": "Aldri: en forespørsel venter alltid"
       },
       "thinking": {
         "name": "Velge hvor mye Bragnan tenker",

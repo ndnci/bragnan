@@ -29,6 +29,8 @@ pub struct MeDto {
     pub home_layout: String,
     /// What this instance offers, among the features with a switch of their own (ADR-0157).
     pub features: Vec<String>,
+    /// The most times it lets one request go on by itself at a limit; 0: never (ADR-0223).
+    pub go_on_alone_most: u16,
     /// The PeerTube servers whose videos play in an answer, while `outside_media` is on (ADR-0180).
     pub video_sites: Vec<String>,
     /// Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody
@@ -108,6 +110,10 @@ pub struct PreferencesDto {
     pub corrections_notifications: bool,
     /// The email drafts they rewrite before sending them.
     pub corrections_drafts: bool,
+    /// The limits that stop their requests again and again: better ones are proposed (ADR-0223).
+    pub corrections_limits: bool,
+    /// How many times one request goes on by itself at a limit of the instance: 1, 2, 3, 5 or 10; 0 never.
+    pub go_on_alone: i32,
     /// The tasks left to the assistant are begun by it (ADR-0163).
     pub tasks_alone: bool,
     /// The assistant proposes better automations and repairs programs that fail (ADR-0194).
@@ -216,6 +222,8 @@ impl From<Me> for MeDto {
                     corrections_approvals: m.user.preferences.corrections_approvals,
                     corrections_notifications: m.user.preferences.corrections_notifications,
                     corrections_drafts: m.user.preferences.corrections_drafts,
+                    corrections_limits: m.user.preferences.corrections_limits,
+                    go_on_alone: m.user.preferences.go_on_alone,
                     tasks_alone: m.user.preferences.tasks_alone,
                     automation_care: m.user.preferences.automation_care,
                     memory_tidy: m.user.preferences.memory_tidy,
@@ -252,6 +260,7 @@ impl From<Me> for MeDto {
             instance_halted: false,
             home_layout: bragnan_core::layouts::FIRST.into(),
             features: Vec::new(),
+            go_on_alone_most: 0,
             video_sites: Vec::new(),
             hosting_account_url: None,
             hosting_subscription: false,
@@ -269,6 +278,7 @@ pub(crate) async fn with_halt_state(
     let mut tx = state.db.scoped(scope).await?;
     dto.instance_halted = policy::instance_halted(&mut tx).await?;
     dto.home_layout = state.cfg.home_layout.into();
+    dto.go_on_alone_most = state.cfg.requests.go_on_alone;
     dto.features = state.cfg.features.ids().map(str::to_owned).collect();
     if state.cfg.features.has(players::FEATURE) {
         dto.video_sites.clone_from(&state.cfg.video_sites);
@@ -333,6 +343,9 @@ pub struct UpdatePreferencesRequest {
     pub corrections_approvals: Option<bool>,
     pub corrections_notifications: Option<bool>,
     pub corrections_drafts: Option<bool>,
+    pub corrections_limits: Option<bool>,
+    /// 0, 1, 2, 3, 5 or 10.
+    pub go_on_alone: Option<i32>,
     pub tasks_alone: Option<bool>,
     pub automation_care: Option<bool>,
     pub memory_tidy: Option<String>,
@@ -382,6 +395,8 @@ pub async fn update_me(
                 corrections_approvals: p.corrections_approvals,
                 corrections_notifications: p.corrections_notifications,
                 corrections_drafts: p.corrections_drafts,
+                corrections_limits: p.corrections_limits,
+                go_on_alone: p.go_on_alone,
                 tasks_alone: p.tasks_alone,
                 automation_care: p.automation_care,
                 memory_tidy: p.memory_tidy,

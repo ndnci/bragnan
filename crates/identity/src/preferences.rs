@@ -54,6 +54,10 @@ pub struct Preferences {
     pub tasks_alone: bool,
     /// The assistant looks after their automations: it proposes better ones and repairs programs (ADR-0194).
     pub automation_care: bool,
+    /// The limits that stop their requests again and again: better ones are proposed (ADR-0223).
+    pub corrections_limits: bool,
+    /// How many times one request goes on by itself at a limit of the instance: one of [`GO_ON_ALONE`], 0 never.
+    pub go_on_alone: i32,
     /// What the assistant does when it tidies their memory: one of [`MEMORY_TIDY`] (ADR-0191).
     pub memory_tidy: String,
     /// Where a weighty action that nobody is asked about is looked at once more: one of [`SECOND_OPINION`].
@@ -121,6 +125,9 @@ pub const SECOND_OPINION: [&str; 3] = ["free", "always", "never"];
 /// An hour, six, a day, three days, a week, a month, three months, for good.
 pub const CARD_HOURS: [i32; 8] = [1, 6, 24, 72, 168, 720, 2160, 0];
 
+/// Never, or this many times: each one spends as much again as the instance allows one request.
+pub const GO_ON_ALONE: [i32; 6] = [0, 1, 2, 3, 5, 10];
+
 impl Default for Preferences {
     fn default() -> Self {
         Self {
@@ -145,6 +152,8 @@ impl Default for Preferences {
             corrections_drafts: true,
             tasks_alone: true,
             automation_care: true,
+            corrections_limits: true,
+            go_on_alone: 0,
             memory_tidy: MEMORY_TIDY[0].into(),
             second_opinion: SECOND_OPINION[0].into(),
             hide_personal: false,
@@ -219,6 +228,10 @@ pub struct PreferencesUpdate {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub automation_care: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub corrections_limits: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub go_on_alone: Option<i32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub memory_tidy: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub second_opinion: Option<String>,
@@ -234,6 +247,9 @@ impl PreferencesUpdate {
     pub fn check(&self) -> Result<(), Error> {
         if self.cards_hours.is_some_and(|hours| !CARD_HOURS.contains(&hours)) {
             return Err(Error::field("cards_hours", "invalid"));
+        }
+        if self.go_on_alone.is_some_and(|n| !GO_ON_ALONE.contains(&n)) {
+            return Err(Error::field("go_on_alone", "invalid"));
         }
         if self
             .layout

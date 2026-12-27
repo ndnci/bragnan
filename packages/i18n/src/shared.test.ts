@@ -130,7 +130,7 @@ function shared() {
               trap: web.run.trap,
               stage: only(web.run.stage, "label understand understandAbout answer answerAbout helper state"),
             },
-            atLimit: only(web.run.atLimit, "why more change conclude hint hintOwn hintCost"),
+            atLimit: only(web.run.atLimit, "why more change conclude hint hintOwn hintCost wentOn"),
             composer: {
               ...only(
                 web.composer,

@@ -18,7 +18,7 @@ import { useUi } from "@/lib/store";
 import { speechText } from "@/lib/voice";
 import { useNotify } from "./panels/ui";
 import { Attached } from "./run/Attached";
-import { AtLimit, Reports } from "./run/RequestLimits";
+import { AtLimit, Reports, WentOn } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
 import { TopicNote } from "./run/TopicNote";
@@ -331,6 +331,7 @@ export function RunResult({
         {reading && !full && <Waiting />}
         {!reading && !(done && answered) && (stepsAt ? createPortal(ongoing, stepsAt) : ongoing)}
         {!thread && <AtLimit runId={runId} view={view} />}
+        <WentOn view={view} />
         <Reports view={view} />
         {(answered || full) && (
           <AnswerCard

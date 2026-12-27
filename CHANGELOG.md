@@ -6,33 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
-### Talk in real time
-- **Speak with Bragnan as on the telephone**, with a model of OpenAI or Google Gemini that answers at once and stops when you speak. What you ask
-  for becomes an ordinary request, with the same permissions, and what needs your yes is still asked on the screen. Nothing said is kept.
-- **Show it your camera or your screen while you talk**: a picture leaves only when what you show changes.
-- Both are experimental, and off until an administrator turns them on in **Administration → Features**.
-  ([Talk in real time](https://github.com/ndnci/bragnan/blob/main/docs/guide/talk.md))
-
-### Phone calls
-- **Have a number called for you**, to book a table or ask for a price, through your own Twilio account. You approve each call, the voice says
-  first that it is an AI, and you read what was said. Experimental and off at first. ([Phone calls](https://github.com/ndnci/bragnan/blob/main/docs/guide/phone-calls.md))
-
-### On your computer
-- **Dictate in any program**: with the desktop app, press the keys you chose, speak, and the words are typed where your cursor is. Off until you
-  choose the keys. ([On a computer](https://github.com/ndnci/bragnan/blob/main/docs/guide/desktop.md))
-
-### Live
-- **Your inbox, your tables, your automations, your computers and the members of a space follow what changes at once**, on the web and on the
-  phone. They were read again every 5 to 30 seconds before, and the count of the inbox on the phone only when you came back to it. An open
-  page asks the server for much less while nothing changes, and no connection is added.
-
-### Services you connected
-- **Allow an action of a connected service for longer.** The arrow of **Allow** now works for the services you add (MCP): this action, or
-  **everything with** that service, until the request ends, for an hour, or always. Before, a service that said nothing of its actions was asked
-  about at every single one, and "always" was not kept. What you allowed is in **My Bragnan → Permissions**, to take back.
-  ([Approvals](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
-- **The screens of a service no longer fill the answer.** Only the last one is shown, folded to one line on a phone; those before it are behind
-  **Earlier screens**.
+### Work that does not wait for you
+- **When the same limit keeps stopping your requests, Bragnan says so and proposes better values**, made from what those requests used: in your
+  inbox, and under the request that waits. Accept them, choose others, or keep the limit. If you do not manage the instance, one press sends
+  them to an administrator.
+- **A request can go on by itself at a limit**, up to 10 times, instead of waiting for you: **My Bragnan → Assistant → When a request reaches
+  a limit**. Off until you choose it, since it can cost more. Budgets, and the time you gave, still stop it. Your automations
+  follow it too. An administrator can lower that number, or turn it off.
+  ([Fewer stops](https://github.com/ndnci/bragnan/blob/main/docs/guide/deep-research.md#fewer-stops))
 
 ### Helpers that work together
 - **The helpers of a big request tell each other what they find.** Each one knows what the others are doing and leaves it to them. When one finds
@@ -48,6 +29,23 @@ its Conventional Commits.
 - The account menu is read correctly by screen readers, and what deletes or signs out is easier to read in every menu of the light theme.
 - A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
 
+## 0.18.0 — 2026-12-27
+
+### Talk in real time
+- **Speak with Bragnan as on the telephone**, with a model of OpenAI or Google Gemini that answers at once and stops when you speak. What you ask
+  for becomes an ordinary request, with the same permissions, and what needs your yes is still asked on the screen. Nothing said is kept.
+- **Show it your camera or your screen while you talk**: a picture leaves only when what you show changes.
+- Both are experimental, and off until an administrator turns them on in **Administration → Features**.
+  ([Talk in real time](https://github.com/ndnci/bragnan/blob/main/docs/guide/talk.md))
+
+### Phone calls
+- **Have a number called for you**, to book a table or ask for a price, through your own Twilio account. You approve each call, the voice says
+  first that it is an AI, and you read what was said. Experimental and off at first. ([Phone calls](https://github.com/ndnci/bragnan/blob/main/docs/guide/phone-calls.md))
+
+### On your computer
+- **Dictate in any program**: with the desktop app, press the keys you chose, speak, and the words are typed where your cursor is. Off until you
+  choose the keys. ([On a computer](https://github.com/ndnci/bragnan/blob/main/docs/guide/desktop.md))
+
 ## 0.17.0 — 2026-12-27
 
 ### Your requests
@@ -56,6 +54,11 @@ its Conventional Commits.
   phone the line beside the sphere leads to it.
 - **The sphere catches your eye when something waits for you**: its colour and the light around it beat, for an approval as for a limit. It
   stays still if your device asks for less movement.
+
+### Live
+- **Your inbox, your tables, your automations, your computers and the members of a space follow what changes at once**, on the web and on the
+  phone. They were read again every 5 to 30 seconds before, and the count of the inbox on the phone only when you came back to it. An open
+  page asks the server for much less while nothing changes, and no connection is added.
 
 ### Change a message
 - **Edit a message you sent**, from the menu beside it. It goes back where you write, with its files and what you had asked for: change the
@@ -79,6 +82,14 @@ its Conventional Commits.
   its page, with its sliders, tables and charts; nothing they press sends anything, and what the page reads from your own services stays out
   of it unless you choose otherwise. Off until an administrator turns it on in **Administration → Features**.
   ([Apps](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#apps-skills-apis-and-mcp))
+
+### Services you connected
+- **Allow an action of a connected service for longer.** The arrow of **Allow** now works for the services you add (MCP): this action, or
+  **everything with** that service, until the request ends, for an hour, or always. Before, a service that said nothing of its actions was asked
+  about at every single one, and "always" was not kept. What you allowed is in **My Bragnan → Permissions**, to take back.
+  ([Approvals](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
+- **The screens of a service no longer fill the answer.** Only the last one is shown, folded to one line on a phone; those before it are behind
+  **Earlier screens**.
 
 ## 0.16.0 — 2026-12-26
 

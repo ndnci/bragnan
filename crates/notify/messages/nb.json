@@ -75,6 +75,7 @@
   "feature_request_title": "{name} ber om en funksjon: {feature}",
   "setting_request_title": "{name} ber om en innstilling: {setting}",
   "setting_request_body": "Åpne denne meldingen for å godta eller avslå.",
+  "limit_ask_note": "Den samme grensen har stoppet {count} av forespørslene mine de siste 7 dagene. Jeg ber om disse verdiene, beregnet ut fra det de brukte.",
   "setting_on_title": "Godtatt: {setting}",
   "setting_on_body": "En administrator endret denne innstillingen. Åpne forespørselen din for å fortsette med den.",
   "part_on_title": "Blir installert: {setting}",

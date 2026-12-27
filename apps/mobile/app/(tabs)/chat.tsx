@@ -71,6 +71,7 @@ import { PicturesNote, RunFailed } from "@/ui/ModelTrouble";
 import { SitesRefused } from "@/ui/SitesRefused";
 import { Composer } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
+import { HabitProposalCard, useHabits } from "@/ui/HabitProposals";
 import type { Pane } from "@/ui/composer/More";
 import {
   asBefore,
@@ -1219,6 +1220,8 @@ function AtLimit({ runId, limit }: { runId: string; limit: string }) {
     staleTime: 0,
     queryFn: () => unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } })),
   });
+  const habits = useHabits();
+  const better = habits.data?.proposals.find((p) => p.limit?.reason === limit);
   // More of the instance's limits does nothing to one the person gave.
   const own =
     limit === "request_budget" ||
@@ -1257,6 +1260,7 @@ function AtLimit({ runId, limit }: { runId: string; limit: string }) {
         />
       </View>
       <Note>{t(limit === "cost_unknown" ? "hintCost" : own ? "hintOwn" : "hint")}</Note>
+      {!own && better && <HabitProposalCard proposal={better} onRaised={() => change({ more: true })} />}
       {failed && <Notice tone="danger">{tc("error")}</Notice>}
       <Sheet open={editing} title={t("change")} close={tp("close")} onClose={() => setEditing(false)}>
         {run.data && (

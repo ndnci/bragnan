@@ -2236,7 +2236,9 @@
       "hintCost": "Es wird fortgesetzt, sobald du das Budget entfernst; eine zeitliche Begrenzung bleibt bestehen. Ein Administrator kann den Preis dieses Modells in Verwaltung, Modelle eingeben, damit Budgets ihn berücksichtigen. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
       "hintOwn": "Es geht weiter, sobald du erhöhst, was du ihm gegeben hast. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
       "setting": "Diese Grenze für jede Anfrage ändern",
-      "hintAdmin": "Ein Administrator kann sie für jede Anfrage erhöhen, in {tab}."
+      "hintAdmin": "Ein Administrator kann sie für jede Anfrage erhöhen, in {tab}.",
+      "alone": "Anfragen von selbst weiterlaufen lassen",
+      "wentOn": "Ich habe ein Limit der Instanz erreicht und bin von selbst weitergelaufen: {count} von {most}."
     },
     "reports": {
       "title": "Was es unterwegs geteilt hat"
@@ -2260,6 +2262,7 @@
       },
       "thinkingUnheard": "{model} erlaubt es nicht: es dachte wie gewohnt.",
       "rounds": "{count, plural, one {Einmal mehr gegeben} other {{count} Mal mehr gegeben}}",
+      "wentOn": "{count, plural, one {Einmal von selbst weitergelaufen} other {# Mal von selbst weitergelaufen}}",
       "change": "Ändere das Budget oder die Zeit",
       "researchOn": "Deep Research einschalten",
       "researchOff": "Deep Research ausschalten",
@@ -3059,6 +3062,10 @@
       "label": "Die Nachrichten, die ich nie öffne",
       "help": "Du entfernst Nachrichten derselben Art, ohne sie zu öffnen: Bragnan schlägt vor, sie nicht mehr an deine Geräte, per E-Mail und in deinen Chats zu senden. Sie bleiben in der App, und nichts ändert sich, bis du zustimmst."
     },
+    "limits": {
+      "label": "Die Limits, die meine Anfragen stoppen",
+      "help": "Dasselbe Limit stoppt mehrere deiner Anfragen: Bragnan schlägt ein besseres vor, basierend auf dem, was sie verbraucht haben, oder du kannst einen Administrator darum bitten. Es ändert sich nichts, bis du zustimmst."
+    },
     "proposals": {
       "title": "Bragnan kann dir das ersparen",
       "approval": "{count, plural, one {Du hast „{name}“ in letzter Zeit in {count} Anfrage freigegeben und nie abgelehnt. Ohne Nachfrage erlauben?} other {Du hast „{name}“ in letzter Zeit in {count} Anfragen freigegeben und nie abgelehnt. Ohne Nachfrage erlauben?}}",
@@ -3068,7 +3075,23 @@
       "notification": "{count, plural, one {Du hast {count} Nachricht „{name}“ entfernt, ohne sie zu öffnen. Sie nicht mehr außerhalb der App senden?} other {Du hast {count} Nachrichten „{name}“ hintereinander entfernt, ohne sie zu öffnen. Sie nicht mehr außerhalb der App senden?}}",
       "stop": "Nicht mehr senden",
       "send": "Weiter senden",
-      "stopped": "Diese Nachrichten bleiben jetzt in der App. Rückgängig machen: {place}."
+      "stopped": "Diese Nachrichten bleiben jetzt in der App. Rückgängig machen: {place}.",
+      "limit": "{count, plural, one {Dasselbe Limit hat {count} deiner Anfragen in den letzten 7 Tagen gestoppt: {name}. Erhöhen?} other {Dasselbe Limit hat {count} deiner Anfragen in den letzten 7 Tagen gestoppt: {name}. Erhöhen?}}",
+      "limitAbout": "Diese Werte basieren auf dem Verbrauch dieser Anfragen und gelten für jede Anfrage. Ein höheres Limit erlaubt einer Anfrage mehr Verbrauch, sodass sie mehr kosten kann; Budgets stoppen sie weiterhin.",
+      "fields": {
+        "turns": "Modellrunden",
+        "actions": "Aktionen",
+        "ktokens": "Tausende von Token",
+        "minutes": "Arbeitsminuten"
+      },
+      "change": "Von {now} auf {then}",
+      "raise": "Diese Werte verwenden",
+      "raiseGoOn": "Diese Werte verwenden und fortfahren",
+      "askAdmin": "Administrator fragen",
+      "other": "Andere Werte wählen",
+      "keep": "So belassen",
+      "raised": "Für jede Anfrage gespeichert. Zum Ändern: {place}.",
+      "asked": "An die Administratoren gesendet. Du wirst benachrichtigt, wenn sie antworten."
     },
     "learned": {
       "title": "Was Bragnan gelernt hat",
@@ -3137,6 +3160,16 @@
     "label": "Die Aufgaben erledigen, die ich Bragnan überlasse",
     "help": "Eine nach der anderen, und höchstens {$tasksAloneADay} in 24 Stunden. Jede ist eine Anfrage an dein Modell und zählt in deinem Budget; was deine Zustimmung erfordert, fragt es weiterhin bei dir an. Ausgeschaltet werden sie nur als „Für Bragnan“ markiert.",
     "open": "Meine Aufgaben anzeigen"
+  },
+  "goOnAlone": {
+    "title": "Wenn eine Anfrage ein Limit erreicht",
+    "about": "Die Instanz begrenzt, was eine Anfrage verbrauchen darf: Schritte, Aktionen, Token und Zeit. Bei einem Limit wartet eine Anfrage mit dem, was sie gefunden hat, auf dich. Sie kann auch von selbst weiterlaufen, sodass lange Arbeiten ohne dich enden.",
+    "label": "Eine Anfrage von selbst weiterlaufen lassen",
+    "help": "Jedes Mal kann sie noch einmal so viel verbrauchen, sodass sie mehr kosten kann. Die Budgets stoppen sie weiterhin, ebenso wie die von dir festgelegte Zeit. Nach dem letzten Mal wartet sie auf dich; eine Automatisierung endet mit dem, was sie hat.",
+    "off": "Nein, sie wartet auf mich",
+    "times": "{count, plural, one {Einmal pro Anfrage} other {Bis zu # Mal pro Anfrage}}",
+    "capped": "Ein Administrator erlaubt {count, plural, one {es einmal} other {# Mal}} höchstens.",
+    "forbidden": "Ein Administrator hat entschieden, dass eine Anfrage immer an einem Limit wartet."
   },
   "automationCare": {
     "title": "Automatisierungen, die sich verbessern",
@@ -12593,6 +12626,16 @@
         "helpers": "Helfer",
         "at_once": "Helfer gleichzeitig",
         "at_onceHint": "Wie viele Helfer nebeneinander arbeiten. Mehr ist schneller und verbraucht mehr vom Server und von den Grenzen des Anbieters."
+      },
+      "go_on_alone": {
+        "name": "Alleiniges Weiterlaufen an einem Limit",
+        "about": "Wie oft Personen eine Anfrage an den obigen Limits von selbst weiterlaufen lassen können, anstatt auf sie zu warten. Jedes Mal kann sie noch einmal so viel verbrauchen. Jeder wählt in Mein Bragnan, Assistent, bis zu dieser Anzahl; ohne Wahl wartet eine Anfrage.",
+        "value_10": "Bis zu 10 Mal",
+        "value_5": "Bis zu 5 Mal",
+        "value_3": "Bis zu 3 Mal",
+        "value_2": "Höchstens zweimal",
+        "value_1": "Höchstens einmal",
+        "value_off": "Nie: eine Anfrage wartet immer"
       },
       "thinking": {
         "name": "Auswählen, wie viel Bragnan denkt",

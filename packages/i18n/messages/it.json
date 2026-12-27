@@ -2236,7 +2236,9 @@
       "hintCost": "Continua una volta che rimuovi il suo budget; un tempo lo limita ancora. Un amministratore può inserire il prezzo di questo modello in Amministrazione, Modelli, così i budget lo considerano. Dammi quello che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
       "hintOwn": "Continua una volta che aumenti ciò che gli hai dato. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
       "setting": "Cambia questo limite per ogni richiesta",
-      "hintAdmin": "Un amministratore può aumentarlo per ogni richiesta, in {tab}."
+      "hintAdmin": "Un amministratore può aumentarlo per ogni richiesta, in {tab}.",
+      "alone": "Lascia che le richieste procedano da sole",
+      "wentOn": "Ho raggiunto un limite dell'istanza e sono andato avanti da solo: {count} di {most}."
     },
     "reports": {
       "title": "Cosa ha condiviso lungo il percorso"
@@ -2260,6 +2262,7 @@
       },
       "thinkingUnheard": "{model} non lo consente: ha pensato come fa di solito.",
       "rounds": "{count, plural, one {Dato più una volta} other {Dato più # volte}}",
+      "wentOn": "{count, plural, one {Andata avanti da sola una volta} other {Andata avanti da sola # volte}}",
       "change": "Modifica il budget o il tempo",
       "researchOn": "Attiva la ricerca approfondita",
       "researchOff": "Disattiva la ricerca approfondita",
@@ -3059,6 +3062,10 @@
       "label": "I messaggi che non apro mai",
       "help": "Rimuovi messaggi dello stesso tipo senza aprirli: Bragnan propone di smettere di inviarli ai tuoi dispositivi, via email e nelle tue chat. Rimangono nell'app e nulla cambia finché non dici di sì."
     },
+    "limits": {
+      "label": "I limiti che fermano le mie richieste",
+      "help": "Lo stesso limite ferma diverse tue richieste: Bragnan propone uno migliore, basato su ciò che hanno usato, o di chiederlo a un amministratore. Niente cambia finché non accetti."
+    },
     "proposals": {
       "title": "Bragnan può risparmiarti questo",
       "approval": "{count, plural, one {Hai approvato «{name}» in {count} richiesta ultimamente e non l'hai mai rifiutata. Consentirla senza chiedertelo?} other {Hai approvato «{name}» in {count} richieste ultimamente e non l'hai mai rifiutata. Consentirla senza chiedertelo?}}",
@@ -3068,7 +3075,23 @@
       "notification": "{count, plural, one {Hai rimosso {count} messaggio «{name}» senza aprirlo. Smettere di inviarli fuori dall'app?} other {Hai rimosso {count} messaggi «{name}» di fila senza aprirli. Smettere di inviarli fuori dall'app?}}",
       "stop": "Smetti di inviarli",
       "send": "Continua a inviarli",
-      "stopped": "Questi messaggi ora rimangono nell'app. Per annullare: {place}."
+      "stopped": "Questi messaggi ora rimangono nell'app. Per annullare: {place}.",
+      "limit": "{count, plural, one {Lo stesso limite ha fermato {count} delle tue richieste negli ultimi 7 giorni: {name}. Alzarlo?} other {Lo stesso limite ha fermato {count} delle tue richieste negli ultimi 7 giorni: {name}. Alzarlo?}}",
+      "limitAbout": "Questi valori sono basati su ciò che quelle richieste hanno usato e si applicano a ogni richiesta. Un limite più alto permette a una richiesta di usare di più, quindi può costare di più; i budget la fermano comunque.",
+      "fields": {
+        "turns": "Turni del modello",
+        "actions": "Azioni",
+        "ktokens": "Migliaia di token",
+        "minutes": "Minuti di lavoro"
+      },
+      "change": "Da {now} a {then}",
+      "raise": "Usa questi valori",
+      "raiseGoOn": "Usa questi valori e continua",
+      "askAdmin": "Chiedi a un amministratore",
+      "other": "Scegli altri valori",
+      "keep": "Lascia com'è",
+      "raised": "Salvato per ogni richiesta. Per cambiarlo: {place}.",
+      "asked": "Inviata agli amministratori. Riceverai una notifica quando risponderanno."
     },
     "learned": {
       "title": "Cosa ha imparato Bragnan",
@@ -3137,6 +3160,16 @@
     "label": "Esegui le attività che lascio a Bragnan",
     "help": "Una alla volta e al massimo {$tasksAloneADay} in 24 ore. Ognuna è una richiesta al tuo modello e conta nel tuo budget; ciò che richiede il tuo consenso ti viene comunque chiesto. Se disattivata, vengono solo contrassegnate come «Per Bragnan».",
     "open": "Vedi le mie attività"
+  },
+  "goOnAlone": {
+    "title": "Quando una richiesta raggiunge un limite",
+    "about": "L'istanza limita ciò che una richiesta può usare: passaggi, azioni, token e tempo. A un limite, una richiesta ti aspetta con ciò che ha trovato. Può anche andare avanti da sola, in modo che un lavoro lungo finisca senza di te.",
+    "label": "Lascia che una richiesta proceda da sola",
+    "help": "Ogni volta, può usare altrettanto, quindi può costare di più. I budget la fermano comunque, così come il tempo che le hai dato. Dopo l'ultima volta, ti aspetta; un'automazione termina con ciò che ha.",
+    "off": "No, mi aspetta",
+    "times": "{count, plural, one {Una volta per richiesta} other {Fino a # volte per richiesta}}",
+    "capped": "Un amministratore consente al massimo {count, plural, one {una volta} other {# volte}}.",
+    "forbidden": "Un amministratore ha deciso che una richiesta aspetta sempre a un limite."
   },
   "automationCare": {
     "title": "Automazioni che migliorano",
@@ -12593,6 +12626,16 @@
         "helpers": "Aiutanti",
         "at_once": "Aiutanti contemporaneamente",
         "at_onceHint": "Quanti aiutanti lavorano fianco a fianco. Più sono, più è veloce, ma si utilizzano più risorse del server e dei limiti del fornitore."
+      },
+      "go_on_alone": {
+        "name": "Procedere da solo a un limite",
+        "about": "Quante volte le persone possono lasciare che una richiesta proceda da sola ai limiti sopra, invece di aspettarli. Ogni volta può usare altrettanto. Ognuno sceglie in Il mio Bragnan, Assistente, fino a questo numero; senza scelta, una richiesta aspetta.",
+        "value_10": "Fino a 10 volte",
+        "value_5": "Fino a 5 volte",
+        "value_3": "Fino a 3 volte",
+        "value_2": "Al massimo due volte",
+        "value_1": "Al massimo una volta",
+        "value_off": "Mai: una richiesta aspetta sempre"
       },
       "thinking": {
         "name": "Scegliere quanto Bragnan pensa",

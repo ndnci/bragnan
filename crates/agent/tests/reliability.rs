@@ -628,6 +628,192 @@ async fn a_request_waits_at_its_limit_and_goes_on_when_given_more() {
     assert!(r.worked_ms > 0);
 }
 
+impl World {
+    /// How many times this person lets a request go on by itself.
+    async fn goes_on(&self, times: i32) {
+        bragnan_db::sqlx::query(
+            "UPDATE users SET preferences = preferences || jsonb_build_object('go_on_alone', $2) WHERE id = $1",
+        )
+        .bind(self.me.user_id)
+        .bind(times)
+        .execute(self.db.system())
+        .await
+        .unwrap();
+    }
+
+    async fn count(&self, sql: &'static str) -> i64 {
+        bragnan_db::sqlx::query_scalar(sql)
+            .fetch_one(self.db.system())
+            .await
+            .unwrap()
+    }
+}
+
+const TOLD: &str = "SELECT count(*) FROM notifications WHERE kind = 'run.limit'";
+
+#[tokio::test]
+async fn a_request_goes_on_by_itself_as_often_as_its_person_lets_it() {
+    let w = world(vec![("m", remembering(usize::MAX, "Never reached."))]).await;
+    w.provider("m").await;
+    w.goes_on(2).await;
+    let mut r = w.run("remember all of this", FIVE).await;
+    for time in 1..=2_i16 {
+        // Queued again by itself, with those limits once more, and nobody is disturbed.
+        assert_eq!((r.status.as_str(), r.went_on, r.rounds), ("queued", time, time));
+        assert_eq!(r.stop_reason, None);
+        assert_eq!(w.models.hits("m"), 12 * usize::try_from(time).unwrap());
+        assert_eq!(w.count(TOLD).await, 0);
+        r = w.again(&r, FIVE).await;
+    }
+    let said = w.events(r.id, "run.limits").await;
+    assert_eq!(said.len(), 2);
+    assert_eq!(
+        (
+            &said[1]["by"],
+            &said[1]["reason"],
+            &said[1]["went_on"],
+            &said[1]["went_on_most"]
+        ),
+        (&json!("itself"), &json!("max_steps"), &json!(2), &json!(2))
+    );
+    // It ends: the third time, it waits for the person as before.
+    assert_eq!((r.status.as_str(), r.went_on), ("paused", 2));
+    assert_eq!(r.stop_reason.as_deref(), Some("max_steps"));
+    assert_eq!(w.models.hits("m"), 36);
+    assert_eq!(w.count(TOLD).await, 1);
+    // What the person gives it afterwards does not start the count again.
+    runs::resume(&w.db, w.me, r.id).await.unwrap();
+    let r = w.again(&r, FIVE).await;
+    assert_eq!((r.status.as_str(), r.went_on, r.rounds), ("paused", 2, 3));
+}
+
+#[tokio::test]
+async fn the_instance_has_the_last_word_on_going_on() {
+    let w = world(vec![("m", remembering(usize::MAX, "Never reached."))]).await;
+    w.provider("m").await;
+    w.goes_on(10).await;
+    let capped = |most: u16| Reliability {
+        limits: bragnan_core::config::RequestLimits {
+            go_on_alone: most,
+            ..bragnan_core::config::RequestLimits::DEFAULT
+        },
+        ..FIVE
+    };
+    let r = w.run("remember all of this", capped(0)).await;
+    assert_eq!((r.status.as_str(), r.went_on), ("paused", 0));
+    let r = w.run("remember all of that", capped(1)).await;
+    assert_eq!((r.status.as_str(), r.went_on), ("queued", 1));
+    let r = w.again(&r, capped(1)).await;
+    assert_eq!((r.status.as_str(), r.went_on), ("paused", 1));
+}
+
+#[tokio::test]
+async fn an_automation_goes_on_too_then_ends_with_what_it_has() {
+    let w = world(vec![(
+        "m",
+        Box::new(|n, asked| match asked["tools"].as_array() {
+            Some(_) => Call(
+                "remember",
+                json!({ "content": format!("Fact number {n}"), "layer": "semantic", "user_stated": true }),
+            ),
+            None => Say("Here is what I found."),
+        }),
+    )])
+    .await;
+    w.provider("m").await;
+    w.goes_on(1).await;
+    let job = run_job(&w.db, w.me, "remember all of this").await;
+    bragnan_db::sqlx::query("UPDATE runs SET trigger = 'automation' WHERE id = $1")
+        .bind(job.run_id)
+        .execute(w.db.system())
+        .await
+        .unwrap();
+    w.execute(&job, FIVE, &CancellationToken::new()).await;
+    let r = w.get(job.run_id).await;
+    assert_eq!((r.status.as_str(), r.went_on), ("queued", 1));
+    let r = w.again(&r, FIVE).await;
+    assert_eq!(
+        (r.status.as_str(), r.stop_reason.as_deref()),
+        ("succeeded", Some("max_steps"))
+    );
+    assert_eq!(w.answer(&r).await, "Here is what I found.");
+    assert_eq!(w.count(TOLD).await, 0);
+}
+
+#[tokio::test]
+async fn going_on_never_passes_the_time_the_person_gave() {
+    let w = world(vec![("m", Box::new(|_, _| Say("Done in time.")))]).await;
+    w.provider("m").await;
+    w.goes_on(10).await;
+    let start = runs::StartRun {
+        text: "a long study".into(),
+        time_limit_min: Some(1),
+        ..Default::default()
+    };
+    let (run, _) = runs::start(&w.db, w.me, start).await.unwrap();
+    bragnan_db::sqlx::query("UPDATE runs SET worked_ms = 60000 WHERE id = $1")
+        .bind(run.id)
+        .execute(w.db.system())
+        .await
+        .unwrap();
+    let r = w.again(&run, FIVE).await;
+    assert_eq!(
+        (r.status.as_str(), r.stop_reason.as_deref(), r.went_on),
+        ("paused", Some("time_limit"), 0)
+    );
+}
+
+#[tokio::test]
+async fn a_limit_that_keeps_stopping_requests_is_worth_a_better_one() {
+    let w = world(vec![("m", remembering(usize::MAX, "Never reached."))]).await;
+    w.provider("m").await;
+    let limits = bragnan_core::config::RequestLimits::DEFAULT;
+    let proposed = async || {
+        let mut tx = w.db.scoped(w.me).await.unwrap();
+        bragnan_agent::limits::proposals(&mut tx, &limits).await.unwrap()
+    };
+    let mut last = None;
+    for n in 0..3 {
+        assert!(proposed().await.is_empty(), "{n} requests say little");
+        let r = w.run(&format!("remember number {n}"), FIVE).await;
+        assert_eq!(r.status, "paused");
+        // Stopped twice, one request counts once; what the person did since changes nothing.
+        runs::conclude(&w.db, w.me, r.id).await.unwrap();
+        runs::cancel(&w.db, w.me, r.id).await.unwrap();
+        last = Some(r.id);
+    }
+    let found = proposed().await;
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert_eq!(
+        (found[0].times, found[0].key.as_str()),
+        (3, "request_limits.turns:12")
+    );
+    let advice = found[0].limit.clone().unwrap();
+    assert_eq!((advice.reason.as_str(), Some(advice.run_id)), ("max_steps", last));
+    assert_eq!((advice.changes[0].now, advice.changes[0].then), (12, 20));
+    // A private request says nothing, and the switch of My Bragnan turns it off.
+    let private = async |how: Option<&str>| {
+        bragnan_db::sqlx::query(
+            "UPDATE conversations SET private = $2 WHERE id = (SELECT conversation_id FROM runs WHERE id = $1)",
+        )
+        .bind(last)
+        .bind(how)
+        .execute(w.db.system())
+        .await
+        .unwrap();
+    };
+    private(Some("blank")).await;
+    assert!(proposed().await.is_empty());
+    private(None).await;
+    // No is for good, as long as the limit is what it is.
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    bragnan_agent::limits::answered(&mut tx, w.me, &found[0].key, false)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert!(proposed().await.is_empty());
+}
+
 #[tokio::test]
 async fn asked_for_what_it_has_a_request_writes_its_conclusion() {
     let w = world(vec![("m", remembering(usize::MAX, "Here is what I found."))]).await;

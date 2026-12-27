@@ -124,7 +124,7 @@ Chatbox. O que tem é copiado para segurança antes, uma importação pode ser d
 é mantido, encriptado, até o eliminar. O [guia](docs/guide/import-from-another-assistant.md) diz como obter o ficheiro
 de cada um, e o que alguns deles deixam de fora.
 
-<!-- from 13216164cee4 -->
+<!-- from b77982f04e25 -->
 ## O que faz
 
 - **Memória que se vê.** O que aprende é arquivado em tópicos e projetos, com a origem.  
@@ -136,6 +136,8 @@ de cada um, e o que alguns deles deixam de fora.
 - **De uma gravação às suas notas.** Anexe uma reunião ou uma nota de voz: o que é dito é escrito com os seus momentos, depois resumido, com o que foi decidido e as tarefas a fazer.
 - **Pergunte outra vez, e compare.** Altere uma mensagem que enviou e o Bragnan responde a partir daí, com a primeira versão guardada ao lado. Dê a mesma pergunta a vários modelos e leia as suas respostas lado a lado, com o custo de cada um.
 - **Um intérprete.** Duas pessoas que não partilham uma língua falam cada uma a sua: o Bragnan escreve-o e di-lo na outra, e não se lembra de nada.
+- **Fale como ao telefone.** Com um modelo em tempo real próprio, responde de imediato e para quando fala, e pode
+  mostrar-lhe a sua câmara ou o seu ecrã. Também pode ligar para um número por si, depois de aprovar a chamada. Ambos são experimentais, e desligados à partida.
 - **Qualquer modelo, orçamentos reais.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways como OpenRouter e Vercel AI Gateway, uma dúzia de servidores de modelos abertos, qualquer servidor compatível com OpenAI, ou Ollama. Fallbacks entre modelos, preços que define e limites de gastos verificados na base de dados antes de cada chamada.
 - **Modelos que treina por si próprio.** Um modelo pequeno numa das suas tabelas, que diz primeiro se é melhor que uma suposição; um modelo de linguagem ensinado a realizar uma tarefa a partir de exemplos que corrigiu; um robô que aprende a andar numa simulação. Todos os três a partir de um ecrã, ou através de um pedido.
 - **Ou modelos no seu próprio hardware.** Com um botão, um administrador transfere modelos que correm no servidor: texto, imagens, vídeo, música, voz. Cada um diz se a sua máquina o pode executar. Opcional, e ausente até pedir.
@@ -149,7 +151,11 @@ de cada um, e o que alguns deles deixam de fora.
 - **Investigação aprofundada, dentro de um orçamento.** Procura na web e em artigos científicos, lê PDF e documentos de office, envia ajudantes em paralelo e reporta durante o processo; cada pedido pode ter o seu próprio orçamento e tempo, alterados enquanto decorre. Kits de ciência (dados, R, CAD, química, biologia…) fornecem à sua oficina as ferramentas de uma área.
 - **Funções e autonomia.** As funções dizem o que cada pessoa pode fazer e gastar; três modos, de cuidadoso a livre, definem o quanto o assistente pode fazer sem perguntar, e tudo permanece ajustável.
 - **Vigiado por uma segunda vista.** Onde age sem perguntar, cada ação importante é primeiro comparada com o seu pedido. Ordens escondidas em páginas e emails são retiradas, chaves e números de cartão nunca saem sem si, e os seus dados pessoais podem ser ocultados do serviço do seu modelo.
-- **Em todo o lado onde está.** A aplicação web, uma aplicação para telemóvel, uma extensão de navegador e um comando para o seu terminal, emparelhados diretamente com a sua instância; o que partilha com ela a partir de qualquer aplicação do seu telemóvel; 22 aplicações de chat, desde Telegram, WhatsApp, Signal, Slack, Teams e Matrix até IRC, XMPP, LINE, Zalo, Feishu e DingTalk; notificações no ntfy, Gotify, Pushover ou um webhook assinado seu; voz no navegador ou no servidor. Em 22 idiomas, desde inglês até árabe, chinês e ucraniano.
+- **Em todo o lado onde está.** A aplicação web, uma aplicação para telemóvel, uma extensão de navegador e um comando para o seu
+  terminal, emparelhados diretamente com a sua instância; o que partilha com ela de qualquer aplicação do seu telemóvel; 22 aplicações de chat, desde Telegram, WhatsApp, Signal, Slack, Teams e Matrix a IRC,
+  XMPP, LINE, Zalo, Feishu e DingTalk; notificações em ntfy, Gotify, Pushover ou um webhook
+  seu assinado; voz no navegador ou no servidor e ditado em qualquer programa do seu computador. Em 22 línguas, do inglês ao árabe,
+  chinês e ucraniano.
 - **Construído para ser executado.** Um centro de saúde, estatísticas, métricas Prometheus, notificações de atualização assinadas, cópias de segurança encriptadas e restauros seguros.
 
 <!-- from c2e7f31b28db -->

@@ -188,8 +188,10 @@ pub struct RunDto {
     pub waits_for: Option<OtherRequestDto>,
     /// The request that handed this one over: its words are the assistant's.
     pub handed_by: Option<OtherRequestDto>,
-    /// How many times the person gave it the limits of the instance again.
+    /// How many times it was given the limits of the instance again.
     pub rounds: i16,
+    /// How many of those it went on by itself, as its person lets it (ADR-0223).
+    pub went_on: i16,
     /// The person asked for what it found so far: it writes its conclusion.
     pub conclude: bool,
     pub error_code: Option<String>,
@@ -293,6 +295,7 @@ impl From<Run> for RunDto {
                 request: r.handed_by_request,
             }),
             rounds: r.rounds,
+            went_on: r.went_on,
             conclude: r.conclude,
             error_code: r.error_code,
             error_message: r.error_message,

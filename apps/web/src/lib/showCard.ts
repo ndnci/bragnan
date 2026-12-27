@@ -13,6 +13,12 @@ export function showCard(id: string) {
   requestAnimationFrame(look);
 }
 
+/** My Bragnan → Assistant, at the card that says how often a request goes on by itself at a limit. */
+export function openGoOnAlone() {
+  useUi.getState().openSettings("agent");
+  showCard("go-on-alone");
+}
+
 /** Administration → Shared models, at the card that says how far one request goes. */
 export function openRequestLimits() {
   useUi.getState().openSettings("providers");
