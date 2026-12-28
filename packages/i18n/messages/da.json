@@ -1909,7 +1909,9 @@
       "unpaid": "Dette abonnement er ikke betalt.",
       "no_accounts": "Ingen konto blev angivet.",
       "not_statement": "Denne fil er ikke et bankkontoudtog, som Bragnan kan læse.",
-      "no_lines": "Ingen linje blev forstået i denne fil."
+      "no_lines": "Ingen linje blev forstået i denne fil.",
+      "no_key": "Nøglen kan ikke længere læses fra boksen.",
+      "empty_key": "Dette element indeholder ingen nøgle."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -8472,7 +8474,11 @@
     "scopes": "Områder, adskilt med mellemrum (valgfrit)",
     "more": "Flere muligheder",
     "headers": "Faste headere",
-    "headersHint": "Sendes med hvert kald, én pr. linje, for eksempel en version. Aldrig en nøgle: den hører til i boksen.",
+    "headersHint": "Sendes med hvert kald, f.eks. en version. For en værdi, der skal forblive hemmelig, skriv @ og vælg den i din boks: den indsættes, når kaldet sendes, og vises aldrig for assistenten.",
+    "headerValue": "Værdi",
+    "headerValueHint": "Værdi, eller @ for boksen",
+    "addHeader": "Tilføj en header",
+    "removeHeader": "Fjern denne header",
     "docsUrl": "Dokumentation",
     "key": {
       "title": "Nøgle",
@@ -8584,7 +8590,7 @@
       "no_schema": "API'en viser ikke sit skema.",
       "too_large": "Dokumentet er for stort (højst {$apiDocumentMb} MB).",
       "cut": "Kun de første {$apiOperations} operationer bevares.",
-      "contains_secret": "Dette ligner en nøgle. Indtast den som nøglen nedenfor, så den bliver gemt i din boks.",
+      "contains_secret": "Dette ligner en nøgle. Hent den fra din boks i stedet: skriv @ i stedet for værdien.",
       "expired": "Dette element i boksen er udløbet.",
       "token_url": "Indtast adressen, der udsteder tokens."
     },

@@ -181,6 +181,7 @@ pub fn without_owner(setup: &Setup) -> Setup {
                 .filter(|(name, _)| for_everyone(name))
                 .map(|(name, value)| (name.clone(), value.clone()))
                 .collect(),
+            secret_headers: Default::default(),
             ..c.clone()
         }),
     }

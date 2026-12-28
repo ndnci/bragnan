@@ -171,6 +171,13 @@ mod tests {
                 ("X-Account".to_owned(), "12345".to_owned()),
                 ("X-Api-Version".to_owned(), "2026-10".to_owned()),
             ]),
+            secret_headers: BTreeMap::from([(
+                "X-App-Key".to_owned(),
+                bragnan_apis::SecretHeader {
+                    item: Default::default(),
+                    before: String::new(),
+                },
+            )]),
             openapi_url: None,
             docs_url: None,
             test_path: None,

@@ -1909,7 +1909,9 @@
       "unpaid": "Bu abonelik ödenmemiş.",
       "no_accounts": "Hiçbir hesap verilmedi.",
       "not_statement": "Bu dosya, Bragnan'ın okuyabileceği bir banka hesap özeti değil.",
-      "no_lines": "Bu dosyada hiçbir satır anlaşılamadı."
+      "no_lines": "Bu dosyada hiçbir satır anlaşılamadı.",
+      "no_key": "Anahtar artık kasadan okunamıyor.",
+      "empty_key": "Bu öğe anahtar içermiyor."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -8472,7 +8474,11 @@
     "scopes": "Boşluklarla ayrılmış kapsamlar (isteğe bağlı)",
     "more": "Diğer seçenekler",
     "headers": "Sabit başlıklar",
-    "headersHint": "Her çağrıda gönderilir, satır başına bir tane, örneğin bir sürüm. Asla bir anahtar: kasaya aittir.",
+    "headersHint": "Her çağrıyla birlikte gönderilir, örneğin bir sürüm. Gizli kalması gereken bir değer için @ yazın ve kasanızdan seçin: çağrı çıkarken eklenir ve asistana asla gösterilmez.",
+    "headerValue": "Değer",
+    "headerValueHint": "Değer veya kasa için @",
+    "addHeader": "Başlık ekle",
+    "removeHeader": "Bu başlığı kaldır",
     "docsUrl": "Dokümantasyon",
     "key": {
       "title": "Anahtar",
@@ -8584,7 +8590,7 @@
       "no_schema": "API şemasını göstermiyor.",
       "too_large": "Belge çok büyük (en fazla {$apiDocumentMb} MB).",
       "cut": "Yalnızca ilk {$apiOperations} işlem tutulur.",
-      "contains_secret": "Bu bir anahtara benziyor. Aşağıya anahtar olarak girin, böylece kasanıza gider.",
+      "contains_secret": "Bu bir anahtar gibi görünüyor. Bunun yerine kasanızdan alın: değer yerine @ yazın.",
       "expired": "Kasanın bu öğesinin süresi doldu.",
       "token_url": "Token veren adresi girin."
     },

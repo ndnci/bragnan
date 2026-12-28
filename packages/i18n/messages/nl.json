@@ -1909,7 +1909,9 @@
       "unpaid": "Dit abonnement is niet betaald.",
       "no_accounts": "Er is geen rekening opgegeven.",
       "not_statement": "Dit bestand is geen bankafschrift dat Bragnan kan lezen.",
-      "no_lines": "Er is geen regel begrepen in dit bestand."
+      "no_lines": "Er is geen regel begrepen in dit bestand.",
+      "no_key": "De sleutel kan niet meer uit de kluis worden gelezen.",
+      "empty_key": "Dit item bevat geen sleutel."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -8472,7 +8474,11 @@
     "scopes": "Scopes, gescheiden door spaties (optioneel)",
     "more": "Meer opties",
     "headers": "Vaste headers",
-    "headersHint": "Wordt met elke aanroep meegestuurd, één per regel, bijvoorbeeld een versie. Nooit een sleutel: die hoort in de kluis.",
+    "headersHint": "Wordt bij elke aanroep meegestuurd, bijvoorbeeld een versie. Voor een waarde die geheim moet blijven, typ @ en kies deze in je kluis: die wordt toegevoegd wanneer de aanroep vertrekt en nooit aan de assistent getoond.",
+    "headerValue": "Waarde",
+    "headerValueHint": "Waarde, of @ voor de kluis",
+    "addHeader": "Een header toevoegen",
+    "removeHeader": "Deze header verwijderen",
     "docsUrl": "Documentatie",
     "key": {
       "title": "Sleutel",
@@ -8584,7 +8590,7 @@
       "no_schema": "De API toont zijn schema niet.",
       "too_large": "Het document is te groot (maximaal {$apiDocumentMb} MB).",
       "cut": "Alleen de eerste {$apiOperations} bewerkingen worden bewaard.",
-      "contains_secret": "Dit lijkt op een sleutel. Voer het hieronder in als de sleutel, zodat het naar je kluis gaat.",
+      "contains_secret": "Dit lijkt op een sleutel. Haal deze in plaats daarvan uit je kluis: typ @ in plaats van de waarde.",
       "expired": "Dit item van de kluis is verlopen.",
       "token_url": "Voer het adres in dat tokens geeft."
     },

@@ -176,6 +176,7 @@ impl Service {
             base_url,
             auth: self.auth.clone(),
             headers: self.headers.clone(),
+            secret_headers: BTreeMap::new(),
             openapi_url: self.openapi_url.clone(),
             docs_url: Some(self.docs_url.clone()),
             read_posts: self.read_posts.clone(),

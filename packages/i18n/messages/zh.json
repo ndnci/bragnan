@@ -1909,7 +1909,9 @@
       "unpaid": "此订阅尚未支付。",
       "no_accounts": "未提供任何账户。",
       "not_statement": "此文件不是Bragnan可读取的银行对账单。",
-      "no_lines": "此文件中未识别出任何行。"
+      "no_lines": "此文件中未识别出任何行。",
+      "no_key": "无法再从保险库中读取密钥。",
+      "empty_key": "此项目不包含密钥。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -8472,7 +8474,11 @@
     "scopes": "作用域，用空格分隔（可选）",
     "more": "更多选项",
     "headers": "固定标头",
-    "headersHint": "每次调用时发送，每行一个，例如版本号。切勿包含密钥：密钥应存放在保险库中。",
+    "headersHint": "每次调用时都会发送，例如版本号。对于必须保密的值，请输入 @ 并在保险库中选择它：它会在调用发出时填入，绝不会显示给助手。",
+    "headerValue": "值",
+    "headerValueHint": "值，或输入 @ 从保险库中选择",
+    "addHeader": "添加请求头",
+    "removeHeader": "移除此请求头",
     "docsUrl": "文档",
     "key": {
       "title": "密钥",
@@ -8584,7 +8590,7 @@
       "no_schema": "API 未显示其架构。",
       "too_large": "文档过大（最大 {$apiDocumentMb} MB）。",
       "cut": "仅保留前 {$apiOperations} 个操作。",
-      "contains_secret": "这看起来像是一个密钥。请将其作为密钥输入下方，以便存入您的保险库。",
+      "contains_secret": "这看起来像是一个密钥。请改为从保险库中获取：在值的位置输入 @。",
       "expired": "保险库中的此项目已过期。",
       "token_url": "请输入提供令牌的地址。"
     },

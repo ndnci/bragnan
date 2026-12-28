@@ -1909,7 +1909,9 @@
       "unpaid": "Esta suscripción no está pagada.",
       "no_accounts": "No se proporcionó ninguna cuenta.",
       "not_statement": "Este archivo no es un extracto bancario que Bragnan pueda leer.",
-      "no_lines": "No se entendió ninguna línea en este archivo."
+      "no_lines": "No se entendió ninguna línea en este archivo.",
+      "no_key": "La clave ya no se puede leer desde la bóveda.",
+      "empty_key": "Este elemento no contiene ninguna clave."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -8472,7 +8474,11 @@
     "scopes": "Ámbitos (scopes), separados por espacios (opcional)",
     "more": "Más opciones",
     "headers": "Encabezados fijos",
-    "headersHint": "Se envían con cada llamada, uno por línea, por ejemplo una versión. Nunca una clave: pertenece a la bóveda.",
+    "headersHint": "Se envía con cada llamada, por ejemplo, una versión. Para un valor que debe permanecer en secreto, escribe @ y elígelo en tu bóveda: se inserta cuando sale la llamada y nunca se muestra al asistente.",
+    "headerValue": "Valor",
+    "headerValueHint": "Valor, o @ para la bóveda",
+    "addHeader": "Añadir un encabezado",
+    "removeHeader": "Eliminar este encabezado",
     "docsUrl": "Documentación",
     "key": {
       "title": "Clave",
@@ -8584,7 +8590,7 @@
       "no_schema": "La API no muestra su esquema.",
       "too_large": "El documento es demasiado grande ({$apiDocumentMb} MB como máximo).",
       "cut": "Solo se conservan las primeras {$apiOperations} operaciones.",
-      "contains_secret": "Esto parece una clave. Introdúcela como la clave a continuación, para que vaya a tu bóveda.",
+      "contains_secret": "Esto parece una clave. Tómala de tu bóveda en su lugar: escribe @ en lugar del valor.",
       "expired": "Este elemento de la bóveda ha caducado.",
       "token_url": "Ingresa la dirección que proporciona tokens."
     },

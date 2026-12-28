@@ -41293,6 +41293,25 @@
           }
         }
       },
+      "ApiSecretHeader": {
+        "type": "object",
+        "description": "A header whose value is in the vault: only which item, never what it holds.",
+        "required": [
+          "item"
+        ],
+        "properties": {
+          "before": {
+            "type": "string",
+            "description": "What is written before its value, as it is."
+          },
+          "item": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A login or an API key of the vault."
+          }
+        },
+        "additionalProperties": false
+      },
       "ApiService": {
         "type": "object",
         "required": [
@@ -41364,7 +41383,8 @@
           "base_url",
           "key_hosts",
           "auth",
-          "headers"
+          "headers",
+          "secret_headers"
         ],
         "properties": {
           "address": {
@@ -41410,6 +41430,16 @@
               "string",
               "null"
             ]
+          },
+          "secret_headers": {
+            "type": "object",
+            "description": "Headers whose value is in the vault: which item, never what it holds.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ApiSecretHeader"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           },
           "service": {
             "type": [
@@ -41494,6 +41524,19 @@
               "string",
               "null"
             ]
+          },
+          "secret_headers": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Headers whose value is taken from the vault at each call.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ApiSecretHeader"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           },
           "service": {
             "type": [

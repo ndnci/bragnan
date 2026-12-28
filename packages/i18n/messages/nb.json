@@ -1909,7 +1909,9 @@
       "unpaid": "Dette abonnementet er ikke betalt.",
       "no_accounts": "Ingen konto ble oppgitt.",
       "not_statement": "Denne filen er ikke en kontoutskrift Bragnan kan lese.",
-      "no_lines": "Ingen linje ble forstått i denne filen."
+      "no_lines": "Ingen linje ble forstått i denne filen.",
+      "no_key": "Nøkkelen kan ikke lenger leses fra hvelvet.",
+      "empty_key": "Dette elementet inneholder ingen nøkkel."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -8472,7 +8474,11 @@
     "scopes": "Områder, atskilt med mellomrom (valgfritt)",
     "more": "Flere alternativer",
     "headers": "Faste overskrifter",
-    "headersHint": "Sendes med hvert kall, én per linje, for eksempel en versjon. Aldri en nøkkel: den hører hjemme i hvelvet.",
+    "headersHint": "Sendes med hvert kall, for eksempel en versjon. For en verdi som må holdes hemmelig, skriv @ og velg den i hvelvet ditt: den legges inn når kallet sendes, og vises aldri til assistenten.",
+    "headerValue": "Verdi",
+    "headerValueHint": "Verdi, eller @ for hvelvet",
+    "addHeader": "Legg til en header",
+    "removeHeader": "Fjern denne headeren",
     "docsUrl": "Dokumentasjon",
     "key": {
       "title": "Nøkkel",
@@ -8584,7 +8590,7 @@
       "no_schema": "API-en viser ikke skjemaet sitt.",
       "too_large": "Dokumentet er for stort (maks {$apiDocumentMb} MB).",
       "cut": "Bare de første {$apiOperations} operasjonene beholdes.",
-      "contains_secret": "Dette ser ut som en nøkkel. Skriv den inn som nøkkelen nedenfor, slik at den går til hvelvet ditt.",
+      "contains_secret": "Dette ser ut som en nøkkel. Hent den fra hvelvet ditt i stedet: skriv @ i stedet for verdien.",
       "expired": "Dette elementet i hvelvet har utløpt.",
       "token_url": "Skriv inn adressen som gir tokens."
     },

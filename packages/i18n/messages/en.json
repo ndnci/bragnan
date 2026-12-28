@@ -1909,7 +1909,9 @@
       "unpaid": "This subscription is not paid.",
       "no_accounts": "No account was given.",
       "not_statement": "This file is not a bank statement Bragnan can read.",
-      "no_lines": "No line was understood in this file."
+      "no_lines": "No line was understood in this file.",
+      "no_key": "The key can no longer be read from the vault.",
+      "empty_key": "This item holds no key."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -8472,7 +8474,11 @@
     "scopes": "Scopes, separated by spaces (optional)",
     "more": "More options",
     "headers": "Fixed headers",
-    "headersHint": "Sent with every call, one per line, for example a version. Never a key: it belongs in the vault.",
+    "headersHint": "Sent with every call, for example a version. For a value that must stay secret, type @ and choose it in your vault: it is put in when the call leaves, and never shown to the assistant.",
+    "headerValue": "Value",
+    "headerValueHint": "Value, or @ for the vault",
+    "addHeader": "Add a header",
+    "removeHeader": "Remove this header",
     "docsUrl": "Documentation",
     "key": {
       "title": "Key",
@@ -8584,7 +8590,7 @@
       "no_schema": "The API does not show its schema.",
       "too_large": "The document is too large ({$apiDocumentMb} MB at most).",
       "cut": "Only the first {$apiOperations} operations are kept.",
-      "contains_secret": "This looks like a key. Enter it as the key below, so that it goes to your vault.",
+      "contains_secret": "This looks like a key. Take it from your vault instead: type @ in place of the value.",
       "expired": "This item of the vault has expired.",
       "token_url": "Enter the address that gives tokens."
     },

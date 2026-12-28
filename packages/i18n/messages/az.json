@@ -1909,7 +1909,9 @@
       "unpaid": "Bu abunə ödənilməyib.",
       "no_accounts": "Heç bir hesab verilməyib.",
       "not_statement": "Bu fayl Bragnanın oxuya biləcəyi bank çıxarışı deyil.",
-      "no_lines": "Bu faylda heç bir sətir başa düşülmədi."
+      "no_lines": "Bu faylda heç bir sətir başa düşülmədi.",
+      "no_key": "Açar artıq seyfdən oxuna bilmir.",
+      "empty_key": "Bu elementdə açar yoxdur."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -8472,7 +8474,11 @@
     "scopes": "Boşluqlarla ayrılmış əhatə dairələri (istəyə bağlı)",
     "more": "Daha çox seçim",
     "headers": "Sabit başlıqlar",
-    "headersHint": "Hər çağırışla göndərilir, hər sətirdə bir, məsələn versiya. Heç vaxt açar: o, seyfə aiddir.",
+    "headersHint": "Hər çağırışla göndərilir, məsələn versiya. Gizli qalmalı olan dəyər üçün @ yazın və seyfinizdən seçin: çağırış gedərkən əlavə edilir və köməkçiyə heç vaxt göstərilmir.",
+    "headerValue": "Dəyər",
+    "headerValueHint": "Dəyər və ya seyf üçün @",
+    "addHeader": "Başlıq əlavə et",
+    "removeHeader": "Bu başlığı sil",
     "docsUrl": "Sənədlər",
     "key": {
       "title": "Açar",
@@ -8584,7 +8590,7 @@
       "no_schema": "API öz sxemini göstərmir.",
       "too_large": "Sənəd çox böyükdür (ən çoxu {$apiDocumentMb} MB).",
       "cut": "Yalnız ilk {$apiOperations} əməliyyat saxlanılır.",
-      "contains_secret": "Bu açar kimi görünür. Onu aşağıda açar kimi daxil edin ki, seyfinizə getsin.",
+      "contains_secret": "Bu açar kimi görünür. Bunun əvəzinə seyfinizdən götürün: dəyərin yerinə @ yazın.",
       "expired": "Seyfin bu elementinin vaxtı keçib.",
       "token_url": "Token verən ünvanı daxil edin."
     },

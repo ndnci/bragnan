@@ -1909,7 +1909,9 @@
       "unpaid": "Dieses Abonnement ist nicht bezahlt.",
       "no_accounts": "Es wurde kein Konto angegeben.",
       "not_statement": "Diese Datei ist kein Kontoauszug, den Bragnan lesen kann.",
-      "no_lines": "In dieser Datei wurde keine Zeile erkannt."
+      "no_lines": "In dieser Datei wurde keine Zeile erkannt.",
+      "no_key": "Der Schlüssel kann nicht mehr aus dem Tresor gelesen werden.",
+      "empty_key": "Dieses Element enthält keinen Schlüssel."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -8472,7 +8474,11 @@
     "scopes": "Scopes, durch Leerzeichen getrennt (optional)",
     "more": "Weitere Optionen",
     "headers": "Feste Header",
-    "headersHint": "Wird mit jedem Aufruf gesendet, eine pro Zeile, z.B. eine Version. Niemals ein Schlüssel: Der gehört in den Tresor.",
+    "headersHint": "Wird bei jedem Aufruf mitgesendet, zum Beispiel eine Version. Für einen Wert, der geheim bleiben muss, tippe @ ein und wähle ihn in deinem Tresor aus: Er wird beim Absenden des Aufrufs eingesetzt und dem Assistenten nie angezeigt.",
+    "headerValue": "Wert",
+    "headerValueHint": "Wert oder @ für den Tresor",
+    "addHeader": "Header hinzufügen",
+    "removeHeader": "Diesen Header entfernen",
     "docsUrl": "Dokumentation",
     "key": {
       "title": "Schlüssel",
@@ -8584,7 +8590,7 @@
       "no_schema": "Die API zeigt ihr Schema nicht an.",
       "too_large": "Das Dokument ist zu groß (maximal {$apiDocumentMb} MB).",
       "cut": "Nur die ersten {$apiOperations} Operationen werden behalten.",
-      "contains_secret": "Dies sieht wie ein Schlüssel aus. Gib ihn unten als Schlüssel ein, damit er in deinen Tresor gelangt.",
+      "contains_secret": "Das sieht wie ein Schlüssel aus. Hol ihn stattdessen aus deinem Tresor: Tippe @ anstelle des Werts ein.",
       "expired": "Dieses Element des Tresors ist abgelaufen.",
       "token_url": "Gib die Adresse ein, die Token ausgibt."
     },

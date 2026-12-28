@@ -52,6 +52,7 @@ fn setup(kind: Kind, base_url: String, auth: Auth) -> Setup {
         base_url,
         auth,
         headers: Default::default(),
+        secret_headers: Default::default(),
         openapi_url: None,
         docs_url: None,
         test_path: None,
@@ -599,4 +600,42 @@ async fn a_service_bragnan_knows_is_proposed_as_it_works() {
     );
     let list = hand.said("api_list", json!({})).await;
     assert!(list.contains("sent as `Authorization: Bearer <key>`"), "{list}");
+}
+
+#[tokio::test]
+async fn a_header_of_the_vault_is_sent_and_never_shown_nor_moved() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let api = testing::start(KEY).await;
+    let key = secret(&db, ada, SecretKind::ApiKey, json!({ "key": KEY })).await;
+    let app = secret(&db, ada, SecretKind::ApiKey, json!({ "key": testing::APP_KEY })).await;
+    let Setup::Custom(mut rules) = setup(Kind::Rest, format!("{}/two", api.origin), Auth::Bearer) else {
+        panic!("described by hand");
+    };
+    let header = bragnan_apis::SecretHeader {
+        item: app,
+        before: "App ".into(),
+    };
+    rules.secret_headers.insert("X-App-Key".into(), header);
+    let c = connected(&db, ada, "Two", &Setup::Custom(rules), key).await;
+    let hand = Hand::new(&db, ada, &api).await;
+    let read = hand
+        .said("api_read", json!({ "api": "two", "path": "/echo" }))
+        .await;
+    assert!(read.starts_with("HTTP 200"), "{read}");
+    assert!(!read.contains(testing::APP_KEY) && !read.contains(KEY), "{read}");
+
+    // What the assistant proposes keeps it at the same place, and never takes it elsewhere.
+    let proposed = async |base_url: String| {
+        let args = json!({ "api": "two", "base_url": base_url, "test_path": "/echo", "reason": "x" });
+        hand.said("api_update", args).await;
+        let mut tx = db.scoped(ada).await.unwrap();
+        let now = store::get(&mut tx, c.id).await.unwrap();
+        match now.proposal.unwrap().0.setup {
+            Setup::Custom(wanted) => wanted.secret_headers.len(),
+            Setup::Service { .. } => panic!("described by hand"),
+        }
+    };
+    assert_eq!(proposed(format!("{}/two/", api.origin)).await, 1);
+    assert_eq!(proposed("https://elsewhere.example/two".into()).await, 0);
 }

@@ -12468,6 +12468,16 @@ export interface components {
             reason: string;
             setup: components["schemas"]["ApiSetup"];
         };
+        /** @description A header whose value is in the vault: only which item, never what it holds. */
+        ApiSecretHeader: {
+            /** @description What is written before its value, as it is. */
+            before?: string;
+            /**
+             * Format: uuid
+             * @description A login or an API key of the vault.
+             */
+            item: string;
+        };
         ApiService: {
             /** @description What the person types to complete the address. */
             asks: components["schemas"]["ApiAsks"];
@@ -12500,6 +12510,10 @@ export interface components {
             key_hosts: string[];
             kind: components["schemas"]["ApiKind"];
             openapi_url?: string | null;
+            /** @description Headers whose value is in the vault: which item, never what it holds. */
+            secret_headers: {
+                [key: string]: components["schemas"]["ApiSecretHeader"];
+            };
             /** @description The ready-made service, when it is one. */
             service?: string | null;
             /** @description What is read to know whether the key works, for an API described by hand. */
@@ -12519,6 +12533,10 @@ export interface components {
             } | null;
             kind?: components["schemas"]["ApiKind"] | null;
             openapi_url?: string | null;
+            /** @description Headers whose value is taken from the vault at each call. */
+            secret_headers?: {
+                [key: string]: components["schemas"]["ApiSecretHeader"];
+            } | null;
             /** @description A ready-made service: only `address` is read then. */
             service?: string | null;
             /** @description A path to read to know whether the key works, `/users/@me`. Empty: the address of the API. */

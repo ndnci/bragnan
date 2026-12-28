@@ -1909,7 +1909,9 @@
       "unpaid": "Questo abbonamento non è pagato.",
       "no_accounts": "Nessun account è stato fornito.",
       "not_statement": "Questo file non è un estratto conto che Bragnan possa leggere.",
-      "no_lines": "Nessuna riga è stata compresa in questo file."
+      "no_lines": "Nessuna riga è stata compresa in questo file.",
+      "no_key": "La chiave non può più essere letta dalla cassaforte.",
+      "empty_key": "Questo elemento non contiene alcuna chiave."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -8472,7 +8474,11 @@
     "scopes": "Ambiti, separati da spazi (opzionale)",
     "more": "Altre opzioni",
     "headers": "Intestazioni fisse",
-    "headersHint": "Inviate con ogni chiamata, una per riga, ad esempio una versione. Mai una chiave: appartiene alla cassaforte.",
+    "headersHint": "Inviato con ogni chiamata, ad esempio una versione. Per un valore che deve rimanere segreto, digita @ e sceglilo nella tua cassaforte: viene inserito quando la chiamata parte e non viene mai mostrato all'assistente.",
+    "headerValue": "Valore",
+    "headerValueHint": "Valore, oppure @ per la cassaforte",
+    "addHeader": "Aggiungi un'intestazione",
+    "removeHeader": "Rimuovi questa intestazione",
     "docsUrl": "Documentazione",
     "key": {
       "title": "Chiave",
@@ -8584,7 +8590,7 @@
       "no_schema": "L'API non mostra il suo schema.",
       "too_large": "Il documento è troppo grande (al massimo {$apiDocumentMb} MB).",
       "cut": "Vengono mantenute solo le prime {$apiOperations} operazioni.",
-      "contains_secret": "Sembra una chiave. Inseriscila come chiave qui sotto, in modo che vada nella tua cassaforte.",
+      "contains_secret": "Sembra una chiave. Prendila invece dalla tua cassaforte: digita @ al posto del valore.",
       "expired": "Questo elemento della cassaforte è scaduto.",
       "token_url": "Inserisci l'indirizzo che fornisce i token."
     },
