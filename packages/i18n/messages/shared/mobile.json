@@ -1422,7 +1422,7 @@
         "always": "Every site sees the way out. Pages come at its speed."
       },
       "codeRefused": "Programs do not say that a site refused them: with this choice, they go out by the server.",
-      "dailyRefused": "Email, calendars and models do not say so either: once chosen, they always take the way out.",
+      "dailyRefused": "With this choice, email, calendars and models always take the way out: they never say that an address was refused.",
       "perUse": "Choose when for each one",
       "sameRule": "As chosen for all",
       "whenOf": "When for {name}",
@@ -3043,7 +3043,7 @@
         "always": "Tous les sites voient la voie de sortie. Les pages arrivent à sa vitesse."
       },
       "codeRefused": "Un programme ne dit pas qu’un site l’a refusé : avec ce choix, les programmes sortent par le serveur.",
-      "dailyRefused": "Les e-mails, les calendriers et les modèles ne le disent pas non plus : une fois choisis, ils passent toujours par la voie de sortie.",
+      "dailyRefused": "Avec ce choix, les e-mails, les calendriers et les modèles passent toujours par la voie de sortie : ils ne disent jamais qu’une adresse a été refusée.",
       "perUse": "Choisir quand, pour chaque usage",
       "sameRule": "Comme pour tous",
       "whenOf": "Quand, pour {name}",
@@ -4664,7 +4664,7 @@
         "always": "Todos los sitios ven la vía de salida. Las páginas llegan a su velocidad."
       },
       "codeRefused": "Un programa no dice que un sitio lo rechazó: con esta opción, los programas salen por el servidor.",
-      "dailyRefused": "El correo, los calendarios y los modelos tampoco lo indican: una vez elegidos, siempre toman la salida.",
+      "dailyRefused": "Con esta opción, el correo, los calendarios y los modelos pasan siempre por la vía de salida: nunca dicen que se ha rechazado una dirección.",
       "perUse": "Elegir cuándo para cada uno",
       "sameRule": "Como se eligió para todos",
       "whenOf": "Cuándo para {name}",
@@ -6285,7 +6285,7 @@
         "always": "Tutti i siti vedono la via d'uscita. Le pagine arrivano alla sua velocità."
       },
       "codeRefused": "Un programma non dice che un sito lo ha rifiutato: con questa scelta, i programmi escono dal server.",
-      "dailyRefused": "Anche email, calendari e modelli non lo dicono: una volta scelta, prendono sempre la via d'uscita.",
+      "dailyRefused": "Con questa scelta, email, calendari e modelli passano sempre dalla via d'uscita: non dicono mai che un indirizzo è stato rifiutato.",
       "perUse": "Scegli quando per ciascuno",
       "sameRule": "Come scelto per tutti",
       "whenOf": "Quando per {name}",
@@ -7906,7 +7906,7 @@
         "always": "Alle Websites sehen den Internet-Ausgang. Seiten kommen in seiner Geschwindigkeit an."
       },
       "codeRefused": "Ein Programm meldet nicht, dass eine Website es abgelehnt hat: Mit dieser Wahl gehen Programme über den Server hinaus.",
-      "dailyRefused": "E-Mail, Kalender und Modelle sagen es auch nicht: Einmal gewählt, nehmen sie immer den Ausgang.",
+      "dailyRefused": "Bei dieser Wahl nehmen E-Mails, Kalender und Modelle immer den Internet-Ausgang: Sie melden nie, dass eine Adresse abgelehnt wurde.",
       "perUse": "Für jede einzelne wählen, wann",
       "sameRule": "Wie für alle gewählt",
       "whenOf": "Wann für {name}",
@@ -9527,7 +9527,7 @@
         "always": "Elke site ziet de internetuitgang. Pagina's komen op zijn snelheid binnen."
       },
       "codeRefused": "Een programma zegt niet dat een site het weigerde: met deze keuze gaan programma's via de server naar buiten.",
-      "dailyRefused": "E-mail, agenda's en modellen zeggen het ook niet: eenmaal gekozen nemen ze altijd de uitweg.",
+      "dailyRefused": "Met deze keuze gaan e-mail, agenda's en modellen altijd via de internetuitgang: ze melden nooit dat een adres geweigerd is.",
       "perUse": "Kies voor elk afzonderlijk wanneer",
       "sameRule": "Zoals gekozen voor alles",
       "whenOf": "Wanneer voor {name}",
@@ -11148,7 +11148,7 @@
         "always": "Todos os sites veem a via de saída. As páginas chegam à velocidade dela."
       },
       "codeRefused": "Um programa não diz que um site o recusou: com esta opção, os programas saem pelo servidor.",
-      "dailyRefused": "O e-mail, os calendários e os modelos também não o dizem: uma vez escolhidos, usam sempre a saída.",
+      "dailyRefused": "Com esta opção, o e-mail, os calendários e os modelos passam sempre pela via de saída: nunca dizem que um endereço foi recusado.",
       "perUse": "Escolher quando para cada um",
       "sameRule": "Tal como escolhido para todos",
       "whenOf": "Quando para {name}",
@@ -12769,7 +12769,7 @@
         "always": "Alla webbplatser ser internetutgången. Sidorna kommer i dess hastighet."
       },
       "codeRefused": "Ett program säger inte att en webbplats nekade det: med det här valet går program ut via servern.",
-      "dailyRefused": "E-post, kalendrar och modeller säger inte heller till: när de väl har valts tar de alltid utgången.",
+      "dailyRefused": "Med det här valet går e-post, kalendrar och modeller alltid genom internetutgången: de säger aldrig att en adress har avvisats.",
       "perUse": "Välj när för var och en",
       "sameRule": "Som valt för alla",
       "whenOf": "När för {name}",
@@ -14390,7 +14390,7 @@
         "always": "Alle websteder ser internetudgangen. Siderne kommer med dens hastighed."
       },
       "codeRefused": "Et program siger ikke, at et websted afviste det: med dette valg går programmer ud via serveren.",
-      "dailyRefused": "E-mail, kalendere og modeller siger det heller ikke: når de først er valgt, tager de altid udgangen.",
+      "dailyRefused": "Med dette valg går e-mail, kalendere og modeller altid gennem internetudgangen: de siger aldrig, at en adresse blev afvist.",
       "perUse": "Vælg hvornår for hver enkelt",
       "sameRule": "Som valgt for alle",
       "whenOf": "Hvornår for {name}",
@@ -16011,7 +16011,7 @@
         "always": "Alle nettsteder ser internettutgangen. Sidene kommer i dens hastighet."
       },
       "codeRefused": "Et program sier ikke at et nettsted avviste det: med dette valget går programmer ut via serveren.",
-      "dailyRefused": "E-post, kalendere og modeller sier heller ikke fra: når de først er valgt, tar de alltid utveien.",
+      "dailyRefused": "Med dette valget går e-post, kalendere og modeller alltid gjennom internettutgangen: de sier aldri at en adresse ble avvist.",
       "perUse": "Velg når for hver enkelt",
       "sameRule": "Som valgt for alle",
       "whenOf": "Når for {name}",
@@ -17632,7 +17632,7 @@
         "always": "Kaikki sivustot näkevät internet-reitin. Sivut tulevat sen nopeudella."
       },
       "codeRefused": "Ohjelma ei kerro, että sivusto torjui sen: tällä valinnalla ohjelmat menevät ulos palvelimen kautta.",
-      "dailyRefused": "Sähköposti, kalenterit ja mallit eivät myöskään kerro sitä: kun ne on valittu, ne ottavat aina ulostien.",
+      "dailyRefused": "Tällä valinnalla sähköposti, kalenterit ja mallit käyttävät aina internet-reittiä: ne eivät koskaan kerro, että osoite hylättiin.",
       "perUse": "Valitse milloin kullekin",
       "sameRule": "Kuten valittu kaikille",
       "whenOf": "Milloin: {name}",
@@ -19253,7 +19253,7 @@
         "always": "所有网站都看到出口的地址。网页按出口的速度加载。"
       },
       "codeRefused": "程序不会报告网站拒绝了它：选择此项时，程序通过服务器上网。",
-      "dailyRefused": "电子邮件、日历和模型也不会说明这一点：一旦选定，它们始终使用该出口。",
+      "dailyRefused": "选择此项时，电子邮件、日历和模型始终经由出口：它们从不提示某个地址被拒绝。",
       "perUse": "为每一项选择何时使用",
       "sameRule": "与为所有项选择的一致",
       "whenOf": "{name} 的使用时机",
@@ -20874,7 +20874,7 @@
         "always": "すべてのサイトに出口のアドレスが見えます。ページは出口の速度で届きます。"
       },
       "codeRefused": "プログラムは、サイトに拒否されたことを知らせません。この設定では、プログラムはサーバーから接続します。",
-      "dailyRefused": "メール、カレンダー、モデルも同様です。一度選択すると、常にその出口を使用します。",
+      "dailyRefused": "この設定では、メール、カレンダー、モデルは常に出口を通ります。アドレスが拒否されたことを知らせないためです。",
       "perUse": "それぞれに使用するタイミングを選択",
       "sameRule": "すべてに同じ選択を使用",
       "whenOf": "{name} のタイミング",
@@ -22495,7 +22495,7 @@
         "always": "모든 사이트에 이 경로가 보입니다. 페이지는 이 경로의 속도로 옵니다."
       },
       "codeRefused": "프로그램은 사이트가 거부했다는 것을 알리지 않습니다. 이 옵션에서는 프로그램이 서버를 통해 나갑니다.",
-      "dailyRefused": "이메일, 캘린더 및 모델도 그렇게 말하지 않습니다. 한 번 선택되면 항상 출구를 사용합니다.",
+      "dailyRefused": "이 선택에서는 이메일, 캘린더, 모델이 항상 이 경로를 사용합니다. 주소가 거부되었다고 알려 주지 않기 때문입니다.",
       "perUse": "각각에 대해 언제 사용할지 선택하세요.",
       "sameRule": "모두에 대해 선택한 대로",
       "whenOf": "{name}의 사용 시점",
@@ -24116,7 +24116,7 @@
         "always": "ترى كل المواقع المخرج. تصل الصفحات بسرعته."
       },
       "codeRefused": "لا يقول البرنامج إن موقعًا رفضه: مع هذا الخيار، تخرج البرامج عبر الخادم.",
-      "dailyRefused": "البريد الإلكتروني والتقويمات والنماذج لا تقول ذلك أيضًا: بمجرد اختيارها، تسلك المخرج دائمًا.",
+      "dailyRefused": "مع هذا الاختيار، يمر البريد الإلكتروني والتقويمات والنماذج دائمًا عبر المخرج: فهي لا تُخبر أبدًا بأن عنوانًا قد رُفض.",
       "perUse": "اختيار متى لكل منها",
       "sameRule": "كما هو مختار للجميع",
       "whenOf": "متى لـ {name}",
@@ -25737,7 +25737,7 @@
         "always": "सभी साइटों को यह रास्ता दिखता है। पेज इसकी गति से आते हैं।"
       },
       "codeRefused": "प्रोग्राम यह नहीं बताते कि किसी साइट ने उन्हें अस्वीकार किया: इस विकल्प में वे सर्वर से बाहर जाते हैं।",
-      "dailyRefused": "ईमेल, कैलेंडर और मॉडल भी ऐसा नहीं कहते: एक बार चुने जाने पर, वे हमेशा रास्ता लेते हैं।",
+      "dailyRefused": "इस विकल्प के साथ ईमेल, कैलेंडर और मॉडल हमेशा इसी रास्ते से जाते हैं: वे कभी नहीं बताते कि कोई पता अस्वीकार हुआ है।",
       "perUse": "प्रत्येक के लिए कब चुनें",
       "sameRule": "जैसा सभी के लिए चुना गया है",
       "whenOf": "{name} के लिए कब",
@@ -27358,7 +27358,7 @@
         "always": "Bütün saytlar internet çıxışını görür. Səhifələr onun sürəti ilə gəlir."
       },
       "codeRefused": "Proqram saytın onu rədd etdiyini demir: bu seçimlə proqramlar server vasitəsilə çıxır.",
-      "dailyRefused": "E-poçt, təqvimlər və modellər də bunu demir: seçildikdən sonra həmişə çıxış yolundan istifadə edir.",
+      "dailyRefused": "Bu seçimlə e-poçt, təqvimlər və modellər həmişə internet çıxışından keçir: onlar ünvanın rədd edildiyini heç vaxt bildirmir.",
       "perUse": "Hər biri üçün nə vaxt seçin",
       "sameRule": "Hamısı üçün seçildiyi kimi",
       "whenOf": "{name} üçün nə vaxt",
@@ -28979,7 +28979,7 @@
         "always": "Բոլոր կայքերը տեսնում են ելքը։ Էջերը գալիս են դրա արագությամբ։"
       },
       "codeRefused": "Ծրագիրը չի ասում, որ կայքը մերժել է իրեն. այս ընտրությամբ ծրագրերը դուրս են գալիս սերվերով։",
-      "dailyRefused": "Էլ. փոստը, օրացույցները և մոդելները նույնպես այդպես չեն ասում: ընտրվելուց հետո նրանք միշտ օգտվում են ելքից։",
+      "dailyRefused": "Այս ընտրությամբ էլ. փոստը, օրացույցները և մոդելները միշտ անցնում են ելքով․ դրանք երբեք չեն հայտնում, որ հասցեն մերժվել է։",
       "perUse": "Յուրաքանչյուրի համար ընտրեք, թե երբ",
       "sameRule": "Ինչպես ընտրված է բոլորի համար",
       "whenOf": "Երբ {name}-ի համար",
@@ -30600,7 +30600,7 @@
         "always": "ყველა საიტი ხედავს გასასვლელს. გვერდები მისი სიჩქარით იტვირთება."
       },
       "codeRefused": "პროგრამა არ ამბობს, რომ საიტმა ის უარყო: ამ არჩევანით პროგრამები სერვერით გადის.",
-      "dailyRefused": "ელფოსტა, კალენდრები და მოდელები არც ამას ამბობენ: ერთხელ არჩეული, ისინი ყოველთვის იღებენ გასასვლელს.",
+      "dailyRefused": "ამ არჩევანით ელფოსტა, კალენდრები და მოდელები ყოველთვის გასასვლელით გადის: ისინი არასოდეს იუწყებიან, რომ მისამართი უარყოფილია.",
       "perUse": "თითოეულისთვის როდის არჩევა",
       "sameRule": "როგორც ყველასთვის არჩეულია",
       "whenOf": "როდის {name}-ისთვის",
@@ -32221,7 +32221,7 @@
         "always": "Tüm siteler internet çıkışını görür. Sayfalar onun hızında gelir."
       },
       "codeRefused": "Bir program, bir sitenin onu reddettiğini söylemez: bu seçenekle programlar sunucu üzerinden çıkar.",
-      "dailyRefused": "E-posta, takvimler ve modeller de bunu söylemez: bir kez seçildiklerinde her zaman çıkış yolunu kullanırlar.",
+      "dailyRefused": "Bu seçimle e-posta, takvimler ve modeller her zaman internet çıkışını kullanır: bir adresin reddedildiğini asla söylemezler.",
       "perUse": "Her biri için ne zaman kullanılacağını seçin",
       "sameRule": "Tümü için seçildiği gibi",
       "whenOf": "{name} için ne zaman kullanılacağı",
@@ -33842,7 +33842,7 @@
         "always": "Все сайты видят выход в интернет. Страницы приходят с его скоростью."
       },
       "codeRefused": "Программа не сообщает, что сайт ей отказал: при таком выборе программы выходят через сервер.",
-      "dailyRefused": "Почта, календари и модели тоже не спрашивают: после выбора они всегда используют этот выход.",
+      "dailyRefused": "При этом выборе почта, календари и модели всегда идут через выход в интернет: они никогда не сообщают, что адрес отклонён.",
       "perUse": "Выбирать для каждого отдельно",
       "sameRule": "Как выбрано для всех",
       "whenOf": "Когда использовать для {name}",
@@ -35463,7 +35463,7 @@
         "always": "Усі сайти бачать вихід в інтернет. Сторінки надходять із його швидкістю."
       },
       "codeRefused": "Програма не повідомляє, що сайт їй відмовив: з цим вибором програми виходять через сервер.",
-      "dailyRefused": "Електронна пошта, календарі та моделі теж не запитують: після вибору вони завжди використовують вихід.",
+      "dailyRefused": "За цього вибору пошта, календарі та моделі завжди йдуть через вихід в інтернет: вони ніколи не повідомляють, що адресу відхилено.",
       "perUse": "Вибрати, коли застосовувати для кожного",
       "sameRule": "Як вибрано для всіх",
       "whenOf": "Коли застосовувати для {name}",
