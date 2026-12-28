@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.24.0 — 2026-12-28
+
 ### Automations
 - **The program of an automation can use your workshop.** Until now it had one minute, no installed software, and could only keep a few notes. It
   can now use what is installed in your workshop, keep its own files from one run to another, and last up to 30 minutes. It cannot change your
