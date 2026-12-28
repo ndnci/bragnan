@@ -220,6 +220,7 @@ dsync
 dtend
 dtstamp
 DTSTART
+duckduckgo
 dups
 DWHISPER
 EDATE

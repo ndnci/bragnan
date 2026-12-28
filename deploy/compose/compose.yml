@@ -107,6 +107,7 @@ x-server-env: &server-env
   BRAGNAN_WEB_SEARCH: ${BRAGNAN_WEB_SEARCH:-}
   BRAGNAN_SEARXNG_URL: ${BRAGNAN_SEARXNG_URL:-}
   BRAGNAN_SEARCH_URL: ${BRAGNAN_SEARCH_URL:-}
+  BRAGNAN_SEARXNG_SECRET: ${BRAGNAN_SEARXNG_SECRET:-}
   BRAGNAN_WEB_SEARCH_API_KEY_FILE: ${BRAGNAN_WEB_SEARCH_API_KEY_FILE:-}
   BRAGNAN_PAPERS: ${BRAGNAN_PAPERS:-}
   BRAGNAN_PAPERS_CONTACT: ${BRAGNAN_PAPERS_CONTACT:-}
@@ -684,7 +685,9 @@ services:
   # secret is in .env (BRAGNAN_SEARXNG_SECRET, written by the installer). About 100 MB.
   # Wikipedia, Wikidata and OpenStreetMap need a contact address: BRAGNAN_SEARCH_CONTACT.
   # Yahoo, Bing and Mwmbl are off in SearXNG unless asked for: the general engines it asks by itself
-  # often refuse the address of a server, and nothing was found then.
+  # often refuse the address of a server, and nothing was found then. The engines named "away" go out by
+  # the way out of the person who searches (ADR-0137): the worker opens these ports for one search,
+  # and closes them after it.
   search:
     profiles: [search]
     image: docker.io/searxng/searxng:2026.12.20-7338ddb46@sha256:2b47da01dfc34514f5ccd2f1e20e0577393ab357647e1aeeef3154b8b34275e7
@@ -702,6 +705,17 @@ services:
       - |
         printf '%s\n' 'use_default_settings:' '  engines:' '    remove: [ahmia, torch]' 'search:' '  formats: [html, json]' 'server:' '  limiter: false' '  public_instance: false' '  image_proxy: false' 'engines:' >/etc/searxng/settings.yml
         for engine in yahoo bing mwmbl; do printf '%s\n' "  - name: $$engine" '    disabled: false'; done >>/etc/searxng/settings.yml
+        if [ -n "$$SEARXNG_SECRET" ]; then
+          for away in 1 2 3; do
+            for by in duckduckgo bing yahoo brave mwmbl; do
+              printf '%s\n' "  - name: $$by away $$away" "    engine: $$by" "    shortcut: $$by$$away" '    disabled: true' '    timeout: 12' "    network: away$$away"
+            done
+          done >>/etc/searxng/settings.yml
+          printf '%s\n' 'outgoing:' '  networks:' >>/etc/searxng/settings.yml
+          for away in 1 2 3; do
+            printf '%s\n' "    away$$away:" "      proxies: http://bragnan:$$SEARXNG_SECRET@worker:818$$away"
+          done >>/etc/searxng/settings.yml
+        fi
         exec /usr/local/searxng/entrypoint.sh
     environment:
       SEARXNG_SECRET: ${BRAGNAN_SEARXNG_SECRET:-}

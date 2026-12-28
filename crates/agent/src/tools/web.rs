@@ -15,6 +15,7 @@ use std::time::{Duration, Instant};
 
 use bragnan_core::config::{SearchService, WebSearchConfig};
 use bragnan_memory::extract::{Extracted, Kind, decode_text};
+use bragnan_net::way_out::client_by;
 use bragnan_net::{Policy, Url};
 use bragnan_providers::BoxFuture;
 use bragnan_ways_out::{Refused, Tunnels, Use};
@@ -24,6 +25,7 @@ use uuid::Uuid;
 
 use crate::ways::{self, Taken};
 
+use super::away;
 use super::documents::{self, Documents};
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
@@ -62,6 +64,7 @@ pub fn all(access: WebAccess) -> Vec<Arc<dyn Tool>> {
         tools.push(Arc::new(WebSearch {
             search,
             seen: access.seen,
+            tunnels: access.tunnels,
         }));
     }
     tools
@@ -121,6 +124,7 @@ fn normalized(url: &str) -> Option<String> {
 struct WebSearch {
     search: WebSearchConfig,
     seen: Arc<Seen>,
+    tunnels: Option<Tunnels>,
 }
 
 static SEARCH_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
@@ -148,7 +152,8 @@ static SEARCH_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     }),
     effect: Effect::Read,
     risk: Risk::Low,
-    timeout: Duration::from_secs(40),
+    // A tunnel takes up to a minute the first time.
+    timeout: Duration::from_secs(120),
     internal: false,
     // Asked for in any language: without an embedder, the words of the request may say nothing of it.
     core: true,
@@ -182,14 +187,71 @@ impl Tool for WebSearch {
             }
             let count = args["count"].as_u64().unwrap_or(8).clamp(1, MAX_RESULTS);
             let recent = args["recent"].as_str();
-            let found = search(&self.search, query, count, recent).await?;
+            let (found, by) = self.search(&ctx, query, count, recent).await?;
             self.seen.add(ctx.run_id, found.iter().map(|f| f.url.as_str()));
+            let mut content = results_text(query, &found);
+            content.extend(by.as_ref().and_then(ways::directly));
             Ok(ToolOutput {
-                content: results_text(query, &found),
+                content,
                 summary: format!("Searched the web: {} result(s).", found.len()),
                 subject: None,
             })
         })
+    }
+}
+
+impl WebSearch {
+    /// Searches by the way out the person chose for it. The search engine of this server is asked once more by the one
+    /// kept for refusals, when the engines it asks refuse the server; a service with a key refuses no address.
+    async fn search(
+        &self,
+        ctx: &ToolCtx,
+        query: &str,
+        count: u64,
+        recent: Option<&str>,
+    ) -> Result<(Vec<Found>, Option<Taken>), ToolError> {
+        let cfg = &self.search;
+        let ask = async |by: Option<&Taken>| ask(cfg, query, count, recent, by).await;
+        let picked = match (cfg.service, &cfg.away) {
+            // It goes out by itself, from somewhere else.
+            (SearchService::Searxng, None) => None,
+            // Each engine it asks is a site of its own: the relay knows which ones go this way.
+            (SearchService::Searxng, Some(_)) => ways::of(ctx, Use::Searches).await?,
+            _ => ways::of(ctx, Use::Searches)
+                .await?
+                .filter(|p| !p.only_when_refused && p.sites.hold(&host_of(&cfg.url))),
+        };
+        let tunnels = self.tunnels.as_ref();
+        let (by, spare) = match picked {
+            Some(p) if p.only_when_refused => (None, Some(p)),
+            Some(p) => (Some(ways::open(&p, tunnels).await?), None),
+            None => (None, None),
+        };
+        let mut answer = ask(by.as_ref()).await?;
+        let mut taken = by;
+        if let (Some(_), Some(spare)) = (&answer.silent, &spare) {
+            let other = ways::open(spare, tunnels).await?;
+            answer = ask(Some(&other)).await?;
+            taken = Some(other);
+        }
+        let Some(silent) = answer.silent else {
+            return Ok((answer.found, taken));
+        };
+        let help = match (&taken, &cfg.away) {
+            (Some(t), _) => format!("The way out “{}” was tried too.", t.label),
+            (None, Some(_)) => format!(
+                "They often refuse the address of a server: a way out can help, so that they see another one \
+                 ([Ways out]({})), or a search service with a key, which an administrator chooses in \
+                 Administration → Connected services.",
+                ways::PLACE
+            ),
+            (None, None) => String::new(),
+        };
+        Err(ToolError::Failed(format!(
+            "The search engines gave nothing because they did not answer ({silent}): other words change nothing. \
+             Do not search again now: open pages whose address you know, or say that web search does not work at \
+             the moment. {help}"
+        )))
     }
 }
 
@@ -245,13 +307,26 @@ fn one_line(s: &str, max: usize) -> String {
     }
 }
 
-/// Asks the search service.
-pub async fn search(
+/// What a search service answered.
+struct Answer {
+    found: Vec<Found>,
+    /// Nothing was found, because the engines SearXNG asks did not answer: which ones, and why.
+    silent: Option<String>,
+}
+
+/// Asks the search service, by a way out when there is one.
+async fn ask(
     cfg: &WebSearchConfig,
     query: &str,
     count: u64,
     recent: Option<&str>,
-) -> Result<Vec<Found>, ToolError> {
+    by: Option<&Taken>,
+) -> Result<Answer, ToolError> {
+    let out = by.map(|t| &t.out);
+    let failed = || match by.and_then(|t| Some((t, t.out.why()?))) {
+        Some((t, why)) => ways::broken(&t.label, why),
+        None => unavailable(cfg),
+    };
     let key = cfg
         .api_key
         .as_ref()
@@ -265,9 +340,17 @@ pub async fn search(
         _ => (cfg.url.clone(), Policy::PublicOnly),
     };
     let parsed = bragnan_net::validate_url(&url).map_err(|_| unavailable(cfg))?;
-    let client = bragnan_net::client_for(&parsed, policy, Duration::from_secs(30))
+    // The search engine of this server goes out by the way out itself; Bragnan reaches it on the server.
+    let relay = match (out, &cfg.away) {
+        (Some(out), Some(secret)) => Some(away::open(out, secret).await.map_err(|error| {
+            tracing::warn!(%error, "a search by a way out");
+            unavailable(cfg)
+        })?),
+        _ => None,
+    };
+    let client = client_by(&parsed, policy, Duration::from_secs(30), out)
         .await
-        .map_err(|_| unavailable(cfg))?;
+        .map_err(|_| failed())?;
     let request = match cfg.service {
         SearchService::Searxng => {
             let mut q = vec![
@@ -277,6 +360,9 @@ pub async fn search(
             ];
             if let Some(r) = recent {
                 q.push(("time_range", r.to_owned()));
+            }
+            if let Some(relay) = &relay {
+                q.push(("engines", relay.engines.clone()));
             }
             client.get(with_query(parsed, &q))
         }
@@ -341,7 +427,7 @@ pub async fn search(
             client.post(parsed).header("X-API-KEY", key).json(&body)
         }
     };
-    let res = request.send().await.map_err(|_| unavailable(cfg))?;
+    let res = request.send().await.map_err(|_| failed())?;
     let status = res.status();
     let body = bounded(res, MAX_ANSWER).await.ok_or_else(|| unavailable(cfg))?;
     if !status.is_success() {
@@ -371,18 +457,17 @@ pub async fn search(
         ))
     })?;
     let mut found = parse(cfg.service, &answer);
-    if found.is_empty()
-        && let Some(silent) = silent_engines(cfg.service, &answer)
-    {
-        return Err(ToolError::Failed(format!(
-            "The search engines gave nothing because they did not answer ({silent}): other words change nothing. \
-             Do not search again now: open pages whose address you know, or say that web search does not work at \
-             the moment."
-        )));
+    let mut silent = None;
+    if found.is_empty() {
+        // Nothing came through the way out: what is said is why, not what each engine made of it.
+        if out.is_some_and(|o| o.why().is_some()) {
+            return Err(failed());
+        }
+        silent = silent_engines(cfg.service, &answer);
     }
     found.retain(|f| normalized(&f.url).is_some());
     found.truncate(count as usize);
-    Ok(found)
+    Ok(Answer { found, silent })
 }
 
 /// The engines SearXNG asked in vain, and why: they refuse a server that searches a lot. Without this, their
@@ -680,6 +765,9 @@ impl Tool for WebRead {
                     }
                 }
             }
+            if let Some(note) = text.metadata["directly"].as_str() {
+                content.push_str(note);
+            }
             // With the first part: it is often the only one read.
             if part == 1 && !pictures.is_empty() {
                 content.push_str(PICTURES_OF_PAGE);
@@ -823,6 +911,7 @@ async fn read(ctx: &ToolCtx, tool: &WebRead, url: &str) -> Result<Extracted, Too
     };
     text.metadata["links"] = json!(links);
     text.metadata["pictures"] = json!(pictures);
+    text.metadata["directly"] = json!(by.as_ref().and_then(ways::directly));
     Ok(text)
 }
 

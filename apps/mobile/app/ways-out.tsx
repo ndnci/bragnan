@@ -4,6 +4,7 @@ import { Alert, View } from "react-native";
 import { Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
+import { ownChoices } from "@bragnan/client/waysOut";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
@@ -172,7 +173,11 @@ function Shown({ way: w }: { way: WayOut }) {
       <Note>
         {[
           ...w.uses.map((u) => t(`use.${u}`)),
-          w.rule === "sites" ? t("sitesShort", { count: w.sites.length }) : t(`rules.${w.rule}`),
+          ownChoices(w)
+            ? t("ownShort")
+            : w.rule === "sites"
+              ? t("sitesShort", { count: w.sites.length })
+              : t(`rules.${w.rule}`),
         ].join(" · ")}
       </Note>
     </>

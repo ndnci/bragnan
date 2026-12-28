@@ -88,6 +88,7 @@ impl Service {
                 allow_private: true,
                 token: None,
                 mask: None,
+                out: None,
             },
             Mode::Test,
         )

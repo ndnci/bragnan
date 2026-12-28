@@ -202,6 +202,7 @@ impl Configured {
         let oauth = bragnan_oauth::Clients::from_config(cfg);
         // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
         bragnan_agent::providers::set_sign_in_clients(oauth.clone());
+        bragnan_ways_out::set_tunnels(bragnan_ways_out::Tunnels::from_config(cfg));
         let drives = bragnan_drives::Service::from_config(cfg, envelope.clone());
         let calendar = bragnan_calendar::Settings::from_config(cfg);
         let chats = bragnan_channels::Clients::from_config(cfg).unwrap_or_else(|e| {
@@ -244,6 +245,7 @@ impl Configured {
                 .with_mail(bragnan_mail::Settings {
                     private_hosts: cfg.mail_private_hosts.clone(),
                     oauth: oauth.clone(),
+                    out: None,
                 })
                 .with_calendar(calendar.clone())
                 .with_apis(std::sync::Arc::new(cfg.api_private.clone()))

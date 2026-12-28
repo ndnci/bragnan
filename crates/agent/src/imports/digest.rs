@@ -1069,6 +1069,7 @@ impl Digester {
                         | "provider_quota_exceeded"
                         | "provider_model_not_found"
                         | "provider_destination_blocked"
+                        | "provider_way_out"
                 );
                 if no_model || code == "agent_halted" {
                     Self::back_to_pending(&mut tx, piece_id).await?;

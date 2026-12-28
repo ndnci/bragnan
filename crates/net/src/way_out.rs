@@ -4,11 +4,15 @@
 //! The egress guard comes first and is not theirs to bend. The name of a site is resolved and checked
 //! here, and the way out is given an address, never a name: at the other end of a tunnel to a home, a
 //! name could be a printer. A way out that fails is a failure: nothing goes directly instead, or the
-//! site would see the address the person wanted to keep from it.
+//! site would see the address the person wanted to keep from it, unless they said that going out matters more
+//! ([`Out::or_directly`]).
 
+use std::collections::HashMap;
 use std::fmt;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
-use std::sync::{Arc, Mutex, PoisonError};
+use std::pin::Pin;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use base64::Engine as _;
@@ -16,6 +20,7 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::time::timeout;
 use url::Url;
+use uuid::Uuid;
 
 use crate::{NetError, Policy, check_ip, proxy, validate_url};
 
@@ -304,9 +309,29 @@ pub struct Written {
     /// Only these sites; every one without it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     sites: Option<Vec<String>>,
+    /// [`Out::or_directly`].
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    or_directly: Option<Uuid>,
 }
 
 impl Written {
+    /// `None` for one that is not open.
+    pub fn of(o: &Out) -> Option<Self> {
+        let Way::Open(way) = &o.way else { return None };
+        Some(Self {
+            socks5: way.kind == Kind::Socks5,
+            host: way.host.clone(),
+            port: way.port,
+            login: way.login.clone(),
+            internal: way.policy == Policy::AllowPrivate,
+            sites: match &o.sites {
+                Sites::All => None,
+                Sites::These(names) => Some(names.clone()),
+            },
+            or_directly: o.or_directly,
+        })
+    }
+
     /// It goes by a tunnel of the instance, which only what is on its internal network reaches.
     pub fn internal(&self) -> bool {
         self.internal
@@ -322,22 +347,6 @@ impl fmt::Debug for Written {
     }
 }
 
-impl From<&Out> for Written {
-    fn from(o: &Out) -> Self {
-        Self {
-            socks5: o.way.kind == Kind::Socks5,
-            host: o.way.host.clone(),
-            port: o.way.port,
-            login: o.way.login.clone(),
-            internal: o.way.policy == Policy::AllowPrivate,
-            sites: match &o.sites {
-                Sites::All => None,
-                Sites::These(names) => Some(names.clone()),
-            },
-        }
-    }
-}
-
 impl TryFrom<Written> for Out {
     type Error = NetError;
 
@@ -349,40 +358,175 @@ impl TryFrom<Written> for Out {
             Policy::PublicOnly
         };
         let way = WayOut::new(kind, &w.host, w.port, w.login, policy)?;
-        Ok(Self::new(way, w.sites.map_or(Sites::All, Sites::These)))
+        let out = Self::new(way, w.sites.map_or(Sites::All, Sites::These));
+        Ok(match w.or_directly {
+            Some(id) => out.or_directly(id),
+            None => out,
+        })
     }
 }
 
 #[derive(Debug, Default)]
-struct Last(Mutex<Option<(Failure, Instant)>>);
+struct Last {
+    failure: Mutex<Option<(Failure, Instant)>>,
+    directly: AtomicBool,
+}
+
+/// How long one that did not answer is not asked again, when what goes out by it may go directly: every request
+/// would wait for it otherwise.
+const DOWN: Duration = Duration::from_secs(60);
+static LAST_DOWN: LazyLock<Mutex<HashMap<Uuid, Instant>>> = LazyLock::new(Mutex::default);
+
+/// Whether the way out `id` did not answer a moment ago.
+pub fn down(id: Uuid) -> bool {
+    let mut down = LAST_DOWN.lock().unwrap_or_else(PoisonError::into_inner);
+    down.retain(|_, at| at.elapsed() < DOWN);
+    down.contains_key(&id)
+}
+
+/// The way out `id` does not answer.
+pub fn is_down(id: Uuid) {
+    let mut down = LAST_DOWN.lock().unwrap_or_else(PoisonError::into_inner);
+    down.insert(id, Instant::now());
+}
+
+/// The way out `id` works again: a check has just gone out by it.
+pub fn is_up(id: Uuid) {
+    let mut down = LAST_DOWN.lock().unwrap_or_else(PoisonError::into_inner);
+    down.remove(&id);
+}
+
+/// Opens a way out: a tunnel takes seconds the first time.
+pub type Opener =
+    Arc<dyn Fn() -> Pin<Box<dyn Future<Output = Result<WayOut, Failure>> + Send>> + Send + Sync>;
+
+#[derive(Clone)]
+enum Way {
+    Open(WayOut),
+    /// Opened when a request first needs it.
+    Later(Opener),
+    /// It could not be opened, and nothing goes out by it.
+    Closed(Failure),
+}
 
 /// A way out and the sites that use it.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct Out {
-    pub way: WayOut,
+    way: Way,
     /// The others go directly.
     pub sites: Sites,
+    or_directly: Option<Uuid>,
     last: Arc<Last>,
+}
+
+impl fmt::Debug for Out {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let mut shown = f.debug_struct("Out");
+        match &self.way {
+            Way::Open(way) => shown.field("way", way),
+            Way::Later(_) => shown.field("way", &"not opened yet"),
+            Way::Closed(why) => shown.field("closed", why),
+        };
+        shown.field("sites", &self.sites).finish_non_exhaustive()
+    }
 }
 
 impl Out {
     pub fn new(way: WayOut, sites: Sites) -> Self {
         Self {
-            way,
+            way: Way::Open(way),
             sites,
+            or_directly: None,
             last: Arc::default(),
         }
     }
 
-    pub(crate) fn failed(&self, f: Failure) {
-        *self.last.0.lock().unwrap_or_else(PoisonError::into_inner) = Some((f, Instant::now()));
+    /// When it fails, what goes out by it goes directly: the person chose it for the way out `id`.
+    #[must_use]
+    pub fn or_directly(mut self, id: Uuid) -> Self {
+        self.or_directly = Some(id);
+        self
+    }
+
+    /// One that is opened by the first request that needs it, for what is prepared while a transaction is open.
+    pub fn later(open: Opener, sites: Sites) -> Self {
+        Self {
+            way: Way::Later(open),
+            sites,
+            or_directly: None,
+            last: Arc::default(),
+        }
+    }
+
+    /// One that could not be opened: every request by it says why, or goes directly with [`Self::or_directly`].
+    pub fn closed(why: Failure, sites: Sites) -> Self {
+        Self {
+            way: Way::Closed(why),
+            sites,
+            or_directly: None,
+            last: Arc::default(),
+        }
+    }
+
+    /// Whether something went directly because it failed: who asked says so.
+    pub fn went_directly(&self) -> bool {
+        self.last.directly.load(Ordering::Relaxed)
+    }
+
+    /// A connection to a site by one of its addresses, already checked by the guard; `None` to go directly.
+    pub async fn connect(&self, site: &[SocketAddr]) -> Result<Option<TcpStream>, Failure> {
+        let asked = match &self.way {
+            Way::Closed(why) => Err(*why),
+            _ if self.or_directly.is_some_and(down) => Err(Failure::Unreachable),
+            Way::Open(way) => way.connect(site).await,
+            Way::Later(open) => match open().await {
+                Ok(way) => way.connect(site).await,
+                Err(why) => Err(why),
+            },
+        };
+        match (asked, self.or_directly) {
+            (Ok(s), _) => Ok(Some(s)),
+            (Err(f), Some(id)) => {
+                // A site it cannot reach says nothing of the others.
+                if !matches!(self.way, Way::Closed(_)) && f != Failure::Site && !down(id) {
+                    is_down(id);
+                }
+                self.last.directly.store(true, Ordering::Relaxed);
+                Ok(None)
+            }
+            (Err(f), None) => {
+                self.failed(f);
+                Err(f)
+            }
+        }
+    }
+
+    fn failed(&self, f: Failure) {
+        *self.last.failure.lock().unwrap_or_else(PoisonError::into_inner) = Some((f, Instant::now()));
     }
 
     /// Why a request that has just failed did: an HTTP client only knows that its proxy said no.
     pub fn why(&self) -> Option<Failure> {
-        let last = *self.last.0.lock().unwrap_or_else(PoisonError::into_inner);
+        let last = *self.last.failure.lock().unwrap_or_else(PoisonError::into_inner);
         last.filter(|(_, at)| at.elapsed() < STEP).map(|(f, _)| f)
     }
+}
+
+/// A connection to a host by one of its addresses, already checked by the guard for the internet: by the way
+/// out when the host uses it.
+pub async fn dial(host: &str, addrs: &[SocketAddr], out: Option<&Out>) -> Result<TcpStream, NetError> {
+    let host = host.trim_start_matches('[').trim_end_matches(']');
+    if let Some(out) = out.filter(|o| o.sites.hold(host))
+        && let Some(s) = out.connect(addrs).await?
+    {
+        return Ok(s);
+    }
+    for a in addrs {
+        if let Ok(Ok(s)) = timeout(STEP, TcpStream::connect(a)).await {
+            return Ok(s);
+        }
+    }
+    Err(NetError::Client)
 }
 
 /// [`crate::client_for`], by a way out. The client talks to a proxy inside this process, which checks
@@ -410,11 +554,15 @@ pub async fn client_by(
         login: Some(basic("bragnan", &password)),
         log: None,
     };
-    // As long as the client: a request may take all its time, and one client makes a few of them.
-    let serving = tokio::spawn(timeout(wait * 10, proxy::serve_by(listener, service)));
-    let through = reqwest::Proxy::all(format!("http://127.0.0.1:{port}"))
-        .map_err(|_| NetError::Client)?
-        .basic_auth("bragnan", &password);
+    // As long as the client, which holds `alive`, then until the last answer is read: a request may take all its
+    // time, and one client makes a few of them.
+    let (alive, gone) = tokio::sync::oneshot::channel::<()>();
+    let serving = tokio::spawn(timeout(wait * 10, proxy::serve_until(listener, service, gone)));
+    let address = format!("http://bragnan:{password}@127.0.0.1:{port}");
+    let through = reqwest::Proxy::custom(move |_| {
+        let _held = &alive;
+        Some(address.clone())
+    });
     let client = reqwest::Client::builder()
         .redirect(reqwest::redirect::Policy::none())
         .connect_timeout(STEP * 3)
@@ -560,6 +708,45 @@ mod tests {
         }
         let w = WayOut::new(Kind::Http, "169.254.169.254", 80, None, Policy::AllowPrivate).unwrap();
         assert_eq!(w.connect(&site()).await.unwrap_err(), Failure::Address);
+    }
+
+    #[tokio::test]
+    async fn one_that_fails_lets_go_directly_only_when_the_person_said_so() {
+        let nobody = || {
+            let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+            way(Kind::Http, l.local_addr().unwrap().port(), None)
+        };
+        let strict = Out::new(nobody(), Sites::All);
+        assert_eq!(strict.connect(&site()).await.unwrap_err(), Failure::Unreachable);
+        assert_eq!(strict.why(), Some(Failure::Unreachable));
+        assert!(!strict.went_directly());
+
+        let id = Uuid::new_v4();
+        let open = Out::new(nobody(), Sites::All).or_directly(id);
+        assert!(!down(id));
+        assert!(open.connect(&site()).await.unwrap().is_none());
+        assert!(open.went_directly() && open.why().is_none());
+        // The next ones do not wait for it.
+        assert!(down(id));
+
+        // It works, and does not reach this site: the others still go out by it.
+        let ask = "CONNECT 93.184.216.34:443 HTTP/1.1\r\nHost: 93.184.216.34:443\r\n\r\n".len();
+        let (port, _) = proxy(vec![(ask, b"HTTP/1.1 502 Bad Gateway\r\n\r\n".to_vec())]).await;
+        let id = Uuid::new_v4();
+        let out = Out::new(way(Kind::Http, port, None), Sites::All).or_directly(id);
+        assert!(out.connect(&site()[1..]).await.unwrap().is_none());
+        assert!(out.went_directly() && !down(id));
+
+        let closed = Out::closed(Failure::DeviceOff, Sites::All);
+        assert_eq!(closed.connect(&site()).await.unwrap_err(), Failure::DeviceOff);
+        assert_eq!(closed.why(), Some(Failure::DeviceOff));
+        assert!(Written::of(&closed).is_none());
+        let later = Out::later(Arc::new(|| Box::pin(async { Err(Failure::Device) })), Sites::All);
+        assert_eq!(later.connect(&site()).await.unwrap_err(), Failure::Device);
+        let closed = closed.or_directly(id);
+        assert!(closed.connect(&site()).await.unwrap().is_none() && closed.went_directly());
+        let again = Out::try_from(Written::of(&open).unwrap()).unwrap();
+        assert_eq!(again.or_directly, open.or_directly);
     }
 
     #[test]

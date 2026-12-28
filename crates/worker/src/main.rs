@@ -314,10 +314,12 @@ impl Process {
         let oauth = bragnan_oauth::Clients::from_config(cfg);
         // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
         bragnan_agent::providers::set_sign_in_clients(oauth.clone());
+        bragnan_ways_out::set_tunnels(bragnan_ways_out::Tunnels::from_config(cfg));
         let calendar_settings = bragnan_calendar::Settings::from_config(cfg);
         let mail_settings = bragnan_mail::Settings {
             private_hosts: cfg.mail_private_hosts.clone(),
             oauth: oauth.clone(),
+            out: None,
         };
         // App writing (ADR-0032): JavaScript apps always (ADR-0046); Rust apps when the sandbox can
         // build them and the instance allows it (ADR-0045).

@@ -10,6 +10,8 @@ its Conventional Commits.
 - **A proposed answer asks for what it needs.** When you press "I give you my email", a field opens under it, and your message leaves with the address in
   it. Before, only the words of the button were sent. On the web, on the phone and in the terminal.
   ([Questions with answers to press](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#viewchoices))
+- **Fixed:** an empty **Answer** card could show while Bragnan was still working. Some models send a line break before they act or think, and it was
+  taken for the beginning of the answer. The card now comes with the first word.
 
 ### Web search
 - **Fixed:** the search engine installed with Bragnan (SearXNG) could find nothing at all, because the few general engines it asked refuse the addresses
@@ -34,15 +36,19 @@ its Conventional Commits.
 - When a website refuses it without saying why, Bragnan now tells you that a way out exists, for the case where your server's address is what is
   blocked.
 
-### Answers
-- **Fixed:** an empty **Answer** card could show while Bragnan was still working. Some models send a line break before they act or think, and it was
-  taken for the beginning of the answer. The card now comes with the first word.
-
 ### What you ask again and again can come by itself
 - When you ask for nearly the same thing on three different days (the weather, a rate, a summary), Bragnan proposes under its answer to do it by itself.
   One button, then you choose the day and the hour, and approve before it starts. It proposes this once for the same thing, and not when one of your
   automations does it already. The switch is the one of advice: **My Bragnan → Assistant → Advice**.
   ([Advice](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#advice))
+
+### Ways out for everything
+- **You choose what goes through a way out**: besides pages, the browser, APIs and programs, there are now searches, email, calendars and
+  contacts, and AI models. One choice for all of them, or one for each: always, for some sites, or only when a site refuses your server. Email,
+  calendars and models stay off until you choose them. ([Ways out](https://github.com/ndnci/bragnan/blob/main/docs/guide/ways-out.md))
+- **Searches take your way out when search engines refuse your server.** The ways out that already read pages do it from this version on;
+  untick **Searches** to stop it.
+- **If your home or your VPN stops working, Bragnan can go on without it.** It is a choice of each way out. At first, it still stops and says why.
 
 ## 0.23.0 — 2026-12-28
 

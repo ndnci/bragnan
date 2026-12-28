@@ -18,6 +18,7 @@ export const MODEL_FAILURES = [
   "capability_unsupported",
   "model_without_tools",
   "model_without_pictures",
+  "way_out",
 ] as const;
 /** A model that wrote nothing at all, even asked again: Bragnan's own word, no provider said anything. */
 const NOTHING_SAID = "empty_response";

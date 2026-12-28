@@ -809,6 +809,7 @@ mod tests {
                 allow_private: false,
                 token: None,
                 mask: None,
+                out: None,
             },
             request: TalkRequest {
                 model: "x".into(),

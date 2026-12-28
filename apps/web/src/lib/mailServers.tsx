@@ -32,6 +32,7 @@ export const mailServers: Record<string, { label: string; imap?: Server; smtp: S
 const SERVER_ERRORS = new Set([
   "auth_failed",
   "unreachable",
+  "way_out",
   "tls",
   "not_allowed",
   "tls_required",

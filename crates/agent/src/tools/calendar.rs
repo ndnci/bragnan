@@ -19,6 +19,8 @@ use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+use crate::ways;
+
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
 pub const LIST: &str = "calendar_list_events";
@@ -522,10 +524,11 @@ impl CreateEvent {
             time_zone: Some(zone_name),
             repeat: repeat_of(args),
         };
+        let by = ways::calendars(&ctx.db, ctx.scope, &ctx.envelope, &self.0).await?;
         let e = write::create(
             &ctx.db,
             &ctx.envelope,
-            &self.0,
+            &by,
             ctx.scope,
             cal.id,
             change,
@@ -608,7 +611,8 @@ impl MoveEvent {
             time_zone: current.time_zone.clone().or(Some(zone_name)),
             repeat: None,
         };
-        let e = write::update(&ctx.db, &ctx.envelope, &self.0, ctx.scope, current.id, change)
+        let by = ways::calendars(&ctx.db, ctx.scope, &ctx.envelope, &self.0).await?;
+        let e = write::update(&ctx.db, &ctx.envelope, &by, ctx.scope, current.id, change)
             .await
             .map_err(refused)?;
         let line = describe(&e, cal.as_ref(), &zone);
@@ -678,7 +682,8 @@ impl Tool for DeleteEvent {
             let (_, zone) = person_zone(&ctx).await?;
             let (current, cal) = event_of(&ctx, &args).await?;
             let line = describe(&current, cal.as_ref(), &zone);
-            write::delete(&ctx.db, &ctx.envelope, &self.0, ctx.scope, current.id)
+            let by = ways::calendars(&ctx.db, ctx.scope, &ctx.envelope, &self.0).await?;
+            write::delete(&ctx.db, &ctx.envelope, &by, ctx.scope, current.id)
                 .await
                 .map_err(refused)?;
             Ok(ToolOutput {

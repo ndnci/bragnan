@@ -13,6 +13,7 @@ use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_core::ids::new_id;
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_identity::preferences::Preferences;
+use bragnan_net::way_out::Out;
 use bragnan_providers::{Mask, ModelInfo, ModelUse, ProviderConfig, ProviderKind};
 use bragnan_vault::{Envelope, Sealed};
 use serde::Serialize;
@@ -279,7 +280,12 @@ async fn check_new(tx: &mut Tx, mode: Mode, new: &NewProvider) -> Result<Checked
 
 /// The adapter configuration a new provider would have, checked as [`create`] checks it: what its
 /// key is tested with before anything is stored.
-pub async fn candidate(tx: &mut Tx, mode: Mode, new: &NewProvider) -> Result<ProviderConfig, Error> {
+pub async fn candidate(
+    tx: &mut Tx,
+    env: &Envelope,
+    mode: Mode,
+    new: &NewProvider,
+) -> Result<ProviderConfig, Error> {
     let c = check_new(tx, mode, new).await?;
     Ok(ProviderConfig {
         kind: c.kind,
@@ -288,6 +294,7 @@ pub async fn candidate(tx: &mut Tx, mode: Mode, new: &NewProvider) -> Result<Pro
         allow_private: new.allow_private,
         token: None,
         mask: None,
+        out: way_out(tx, env, new.allow_private).await?,
     })
 }
 
@@ -803,6 +810,16 @@ async fn mask(tx: &mut Tx, row: &ProviderRow) -> Result<Option<Mask>, Error> {
     }))
 }
 
+/// The way out of the caller's requests to models (ADR-0137): never to a server of their own network, which no way
+/// out leads to.
+async fn way_out(tx: &mut Tx, env: &Envelope, private: bool) -> Result<Option<Out>, Error> {
+    if private {
+        return Ok(None);
+    }
+    let picked = bragnan_ways_out::pick(tx, env, bragnan_ways_out::Use::Models).await?;
+    Ok(picked.map(|p| p.later()))
+}
+
 /// Decrypts the provider's settings into an adapter configuration.
 pub async fn config(
     tx: &mut Tx,
@@ -843,6 +860,7 @@ pub async fn config(
         allow_private: row.allow_private,
         token: None,
         mask: mask(tx, &row).await?,
+        out: way_out(tx, env, row.allow_private).await?,
     };
     Ok((row, cfg))
 }

@@ -56,6 +56,7 @@ fn every_tool() -> Registry {
                     service: bragnan_core::config::SearchService::Searxng,
                     url: "http://search:8080".into(),
                     api_key: None,
+                    away: None,
                 }),
                 papers: true,
                 ..Default::default()

@@ -1675,6 +1675,7 @@
       "invalid_country": "Valitse maa listasta.",
       "auth_failed": "Palvelin hylkäsi tämän käyttäjätunnuksen ja salasanan.",
       "unreachable": "Palvelin ei vastannut tässä osoitteessa.",
+      "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
       "needs_tls": "Tämä osoite on Internetissä, jossa muut voisivat lukea, mitä kulkee: sen on alettava wss:// tai https://.",
       "tls": "Suojattua yhteyttä ei voitu muodostaa.",
       "tls_required": "Tähän palvelimeen on otettava yhteys TLS:llä tai STARTTLS:llä.",
@@ -1833,7 +1834,6 @@
       "wireguard_file": "Tämä ei ole WireGuard-tiedosto.",
       "wireguard_route": "Tämä tiedosto ei päästä kaikkea liikennettä läpi: sen ”AllowedIPs”-kentän on oltava 0.0.0.0/0.",
       "wireguard_endpoint": "Tämä tiedosto ei kerro, mihin yhdistää (sen ”Endpoint”-kenttä).",
-      "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
       "again": "Kirjoita se uudelleen: Bragnan ei lähetä sitä toiseen osoitteeseen ilman sinua.",
       "nothing_to_keep": "Tässä vastauksessa ei ole mitään, mitä säilyttää sovelluksena: ei asetuksia, ei määriä eikä API:a.",
       "api_gone": "Tämän vastauksen käyttämä API ei ole enää yhdistetty. Yhdistä se ensin uudelleen.",
@@ -8202,6 +8202,7 @@
     "errors": {
       "auth_failed": "Palvelin hylkäsi tämän käyttäjätunnuksen ja salasanan.",
       "unreachable": "Palvelin ei vastannut tähän osoitteeseen ja porttiin.",
+      "way_out": "Sähköpostille valittu ulostie ei päästänyt mitään läpi, eikä palvelin lähettänyt mitään sen sijaan. Tarkista se kohdasta Oma Bragnan, Internet-reitit.",
       "tls": "Suojattua yhteyttä tähän palvelimeen ei voitu muodostaa.",
       "not_allowed": "Tämä palvelin on yksityisessä verkossa, jota ylläpitäjäsi ei ole sallinut.",
       "tls_required": "Tähän palvelimeen on otettava yhteys TLS:llä tai STARTTLS:llä. Ylläpitäjä voi sallia verkkosi palvelimen ilman sitä kohdassa Hallinta, Verkko ja luottamus.",
@@ -10920,6 +10921,7 @@
     "problems": {
       "auth_failed": "Palvelu hylkäsi tämän käyttäjätunnuksen ja salasanan. Käytä sovellussalasanaa.",
       "unreachable": "Palvelu ei vastannut. Bragnan yrittää myöhemmin uudelleen.",
+      "way_out": "Kalentereille valittu ulostie ei päästänyt mitään läpi. Tarkista se kohdasta Oma Bragnan, Internet-reitit.",
       "needs_sign_in": "Kirjautuminen päättyi: kirjaudu uudelleen pitääksesi tämän kalenterin ajan tasalla.",
       "not_allowed": "Tätä osoitetta ei sallita tältä palvelimelta.",
       "not_calendar": "Tästä osoitteesta ei löytynyt kalenteria.",
@@ -11037,6 +11039,7 @@
     "problems": {
       "auth_failed": "Palvelu hylkäsi tämän käyttäjätunnuksen ja salasanan. Käytä sovellussalasanaa.",
       "unreachable": "Palvelu ei vastannut.",
+      "way_out": "Yhteystiedoille valittu ulostie ei päästänyt mitään läpi. Tarkista se kohdasta Oma Bragnan, Internet-reitit.",
       "needs_sign_in": "Kirjautuminen päättyi: kirjaudu uudelleen pitääksesi nämä yhteystiedot ajan tasalla.",
       "not_allowed": "Tätä osoitetta ei ole sallittu tältä palvelimelta.",
       "not_contacts": "Tästä osoitteesta ei löytynyt osoitekirjaa.",
@@ -12282,6 +12285,7 @@
       "capability_unsupported": "Tämä malli ei pysty siihen, mitä pyyntö vaatii. Valitse toinen malli.",
       "model_without_tools": "Tämä malli ei osaa käyttää työkaluja, ja pyyntö tarvitsee niitä. Valitse toinen malli.",
       "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee.",
+      "way_out": "AI-malleille valittu ulospääsy ei päästänyt mitään läpi, eikä palvelin lähettänyt mitään sen tilalle. Tarkista se kohdasta Oma Bragnan, Internet-reitit.",
       "empty_response": "Tämä malli ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
     },
     "pictures": {
@@ -15144,14 +15148,22 @@
     "use": {
       "pages": "Sivujen lukeminen",
       "browser": "Selain",
+      "searches": "Haut",
       "apis": "Yhdistetyt API:t",
-      "code": "Ohjelmat"
+      "code": "Ohjelmat",
+      "mail": "Sähköposti",
+      "calendars": "Kalenterit ja yhteystiedot",
+      "models": "Tekoälymallit"
     },
     "useHint": {
       "pages": "Sivut ja asiakirjat, joita avustajasi lukee.",
       "browser": "Kun avustajasi avaa sivuston ja napsauttaa siinä.",
+      "searches": "Haut verkossa ja tieteellisissä artikkeleissa.",
       "apis": "Palvelut, jotka on yhdistetty kohdassa ”API:t”.",
-      "code": "Hiekkalaatikon ohjelmat, jotka saavat käyttää internetiä."
+      "code": "Hiekkalaatikon ohjelmat, jotka saavat käyttää internetiä.",
+      "mail": "Yhdistetyt postilaatikot: lukeminen, lähettäminen ja luonnokset.",
+      "calendars": "Yhdistetyt kalenterit ja osoitekirjat.",
+      "models": "Mitä lähetetään internetin tekoälypalveluille. Oman verkon mallit eivät koskaan ota sitä."
     },
     "rule": "Milloin",
     "rules": {
@@ -15165,6 +15177,21 @@
       "always": "Kaikki sivustot näkevät internet-reitin. Sivut tulevat sen nopeudella."
     },
     "codeRefused": "Ohjelma ei kerro, että sivusto torjui sen: tällä valinnalla ohjelmat menevät ulos palvelimen kautta.",
+    "dailyRefused": "Tällä valinnalla sähköposti, kalenterit ja mallit käyttävät aina internet-reittiä: ne eivät koskaan kerro, että osoite hylättiin.",
+    "perUse": "Valitse milloin kullekin",
+    "sameRule": "Kuten valittu kaikille",
+    "whenOf": "Milloin: {name}",
+    "ownShort": "Kullakin oma valinta",
+    "onFailure": "Jos se lakkaa toimimasta",
+    "onFailures": {
+      "stop": "Pysähdy ja kerro miksi",
+      "server": "Jatka ilman sitä"
+    },
+    "onFailureHint": {
+      "stop": "Palvelin ei lähetä mitään sen sijaan.",
+      "server": "Bragnan lähtee palvelimen kautta, jonka osoite silloin näkyy, ja yrittää ulostietä uudelleen hetken kuluttua."
+    },
+    "keepGoing": "Jos ulostie lakkaa toimimasta, sähköpostisi, kalenterisi tai mallisi lakkaavat sen mukana. ”{choice}” pitää ne toiminnassa.",
     "sites": "Sivustot",
     "sitesHint": "Yksi riviä kohden. Myös sivuston alaiset osoitteet lasketaan: shop.example.com kuuluu osoitteeseen example.com.",
     "sitesShort": "{count, plural, one {# sivustolle} other {# sivustolle}}",

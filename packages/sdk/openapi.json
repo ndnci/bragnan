@@ -59864,6 +59864,19 @@
           "label": {
             "type": "string"
           },
+          "on_failure": {
+            "$ref": "#/components/schemas/WayOutOnFailure"
+          },
+          "own_rules": {
+            "type": "object",
+            "description": "The uses that have a rule of their own: `{\"models\": \"always\"}`.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WayOutRule"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
           "port": {
             "type": [
               "integer",
@@ -75612,7 +75625,9 @@
           "has_secret",
           "uses",
           "rule",
+          "own_rules",
           "sites",
+          "on_failure",
           "enabled",
           "status",
           "seen_address",
@@ -75660,6 +75675,19 @@
           },
           "label": {
             "type": "string"
+          },
+          "on_failure": {
+            "$ref": "#/components/schemas/WayOutOnFailure"
+          },
+          "own_rules": {
+            "type": "object",
+            "description": "The uses that have a rule of their own.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WayOutRule"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           },
           "port": {
             "type": [
@@ -75740,6 +75768,28 @@
               "string",
               "null"
             ]
+          },
+          "on_failure": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WayOutOnFailure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "own_rules": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WayOutRule"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           },
           "port": {
             "type": [
@@ -75866,6 +75916,14 @@
           }
         }
       },
+      "WayOutOnFailure": {
+        "type": "string",
+        "description": "What becomes of a request when the way out lets nothing through.",
+        "enum": [
+          "stop",
+          "server"
+        ]
+      },
       "WayOutRule": {
         "type": "string",
         "enum": [
@@ -75880,8 +75938,12 @@
         "enum": [
           "pages",
           "browser",
+          "searches",
           "apis",
-          "code"
+          "code",
+          "mail",
+          "calendars",
+          "models"
         ]
       },
       "WebhookAccepted": {
