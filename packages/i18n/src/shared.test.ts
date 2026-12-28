@@ -67,7 +67,7 @@ interface Web {
     schedules: Texts;
   };
   agentImports: Texts &
-    Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
+    Record<"preview" | "folder" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
     tour: Record<"sphere" | "inbox" | "composer", { title: string; body: string }>;
   };
@@ -196,14 +196,18 @@ function shared() {
               tab: web.settings.tabs.import,
               ...only(
                 web.agentImports,
-                "title intro sources choose uploading reading history platforms providers status cards check undo",
+                "title intro sources choose uploading reading history platforms providers status cards check undo look",
               ),
               preview: only(
                 web.agentImports.preview,
-                "title intro choose all none nothing secrets secretsIntro asProvider kept run cancel",
+                "title intro choose all none nothing secrets secretsIntro asProvider kept run cancel programs programsIntro programOff",
               ),
+              folder: {
+                ...only(web.agentImports.folder, "label hint"),
+                ...only(web.files, "newFolder folderName create"),
+              },
               cancelling: web.confirms.importing,
-              report: only(web.agentImports.report, "title failed paused byHand left"),
+              report: only(web.agentImports.report, "title failed paused byHand left filesKnown programs"),
               digest: only(
                 web.agentImports.digest,
                 "choose chooseIntro documents files conversations none recent all nothing estimate title progress count status",

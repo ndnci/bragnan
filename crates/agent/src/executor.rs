@@ -337,7 +337,8 @@ async fn load_context(
     let moving = match run.purpose.as_deref() {
         Some(crate::moving::MOVING) => {
             let server = crate::imports::remote::of_conversation(&mut tx, run.conversation_id).await?;
-            Some(crate::moving::told(server.as_ref()))
+            let import = crate::imports::of_conversation(&mut tx, run.conversation_id).await?;
+            Some(crate::moving::told(server.as_ref(), import.as_ref()))
         }
         _ => None,
     };
@@ -1428,7 +1429,9 @@ async fn work(
     let mut here = every_tool.for_features(on);
     if !moving {
         // A person's old server is reached from the conversation that has its key, and from no other.
-        here = here.without(&crate::tools::old_server::ALL);
+        here = here
+            .without(&crate::tools::old_server::ALL)
+            .without(&crate::tools::import_work::ALL);
     }
     // Requests that work together (ADR-0173): not private ones, nor when the person turned it off.
     let (apart, beside) = {

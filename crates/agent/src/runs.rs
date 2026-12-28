@@ -292,6 +292,8 @@ pub struct StartRun {
     /// It takes care of this server, whose key was checked (`crate::moving`), in a conversation of its own. What
     /// follows there does too, until the key is deleted.
     pub moving: Option<Uuid>,
+    /// It looks at this import before it starts, or finishes its work once it is done (`crate::moving`).
+    pub import: Option<Uuid>,
     /// Asked from the screen of this automation (`crate::about_automation`), in a conversation of its own: what follows
     /// there is about it too.
     pub about_automation: Option<Uuid>,
@@ -460,7 +462,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         |(_, p)| p,
     );
     let moving = match existing {
-        _ if input.moving.is_some() => true,
+        _ if input.moving.is_some() || input.import.is_some() => true,
         Some((id, None)) => crate::moving::goes_on(&mut tx, id).await?,
         _ => false,
     };
@@ -522,6 +524,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
 
     if let Some(server) = input.moving {
         crate::imports::remote::give(&mut tx, server, conversation_id).await?;
+    }
+    if let Some(import) = input.import {
+        crate::imports::give(&mut tx, import, conversation_id).await?;
     }
 
     let message_id = new_id();

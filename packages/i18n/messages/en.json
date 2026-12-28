@@ -10071,7 +10071,7 @@
       "channel": "A {channel} bot token. Bragnan reaches you through this server's own bot: link your chat in My Bragnan, Chats.",
       "logins": "Sign-ins that stay behind",
       "loginsIntro": "Sign-ins to another product's subscription are never imported. Sign in to that service again where you need it.",
-      "files": "Copied into Files, Imports, {platform}",
+      "files": "Copied into Files, in a folder made for this import alone, as they were.",
       "filesMore": "and {count} more",
       "notImported": "Not imported",
       "run": "Import",
@@ -10091,7 +10091,10 @@
       "choose": "Untick what you do not want: it stays in the original archive, and you can import it later.",
       "all": "Tick everything",
       "none": "Untick everything",
-      "nothing": "Nothing is ticked."
+      "nothing": "Nothing is ticked.",
+      "programs": "Scripts it ran without a model",
+      "programsIntro": "They only work on the other computer. Their files are copied, and Bragnan writes them again as automations here: you say yes to each one.",
+      "programOff": "it was off"
     },
     "report": {
       "title": "Imported from {platform}",
@@ -10118,7 +10121,9 @@
         "choose": "Choose the keys to keep",
         "keep": "Keep these keys",
         "none": "Tick at least one key."
-      }
+      },
+      "programs": "They only worked on the other computer. Their files are in Files, and Bragnan writes them again as automations when it finishes the work.",
+      "filesKnown": "{count, plural, one {# file was already here from an earlier import: it was not copied twice.} other {# files were already here from an earlier import: they were not copied twice.}}"
     },
     "outcomes": {
       "vault": "In your vault",
@@ -10317,7 +10322,7 @@
         },
         "assistant": {
           "name": "Ask Bragnan to take care of it",
-          "about": "Bragnan looks at the server, finds the assistant, brings what it has, checks that nothing is missing, then offers to pause it."
+          "about": "Bragnan looks at the server, finds the assistant, asks it what it does and brings what it has. You then see the same list as with a file, with what Bragnan says of it, and nothing is imported before you choose. Afterwards, it finishes the work and offers to pause the old one."
         }
       },
       "freedom": {
@@ -10329,7 +10334,7 @@
         },
         "alone": {
           "name": "Do the simple things alone",
-          "about": "Pausing the old assistant, starting it again, its own export, a new folder or a copy that replaces nothing go without asking. Anything else still waits for your answer.",
+          "about": "Pausing the old assistant, starting it again, asking it a question, its own export, a new folder or a copy that replaces nothing go without asking. Anything else still waits for your answer.",
           "care": "Do this only on a server of yours. For one day at most, this key lets Bragnan run commands there, as the account you name, and it may pause the old assistant without asking you."
         }
       },
@@ -10339,15 +10344,15 @@
         "go": "Start",
         "offer": "Ask Bragnan to take care of it",
         "intro": {
-          "ask": "A conversation opens, where you see each step. Bragnan asks you before it changes anything on the server, and before it pauses the old assistant. It has no reason to delete anything there: say no if it asks.",
-          "alone": "A conversation opens, where you see each step. Bragnan pauses, starts again and exports the old assistant without asking; anything else waits for your answer. It has no reason to delete anything there: say no if it asks."
+          "ask": "A conversation opens, where you see each step. What Bragnan finds is then listed here, for you to choose. Bragnan asks you before it changes anything on the server, and before it pauses the old assistant. It has no reason to delete anything there: say no if it asks.",
+          "alone": "A conversation opens, where you see each step. What Bragnan finds is then listed here, for you to choose. Bragnan pauses, starts again, questions and exports the old assistant without asking; anything else waits for your answer. It has no reason to delete anything there: say no if it asks."
         },
-        "ask": "Move me in from the assistant on my server {host}, in {path}: look at what it has, bring it here, check that nothing is missing, then tell me what is left to do.",
-        "askUnknown": "Move me in from the assistant on my server {host}: find it, look at what it has, bring it here, check that nothing is missing, then tell me what is left to do."
+        "ask": "Move me in from the assistant on my server {host}, in {path}: look at what it has and what it does by itself, bring it here, then tell me what will work and what will not before I choose what to import.",
+        "askUnknown": "Move me in from the assistant on my server {host}: find it, look at what it has and what it does by itself, bring it here, then tell me what will work and what will not before I choose what to import."
       },
       "working": {
         "title": "Bragnan is taking care of {where}",
-        "about": "Its key is deleted when it is done, when you stop it, or after a day.",
+        "about": "What it brings is listed below, for you to choose. Its key is deleted when it is done, when you stop it, or after a day.",
         "open": "Open the conversation",
         "stop": "Stop and delete the key",
         "stopConfirm": "Bragnan can no longer reach this server. What it already brought stays here, and what it changed there stays as it is."
@@ -10384,7 +10389,7 @@
         "tasks": "to Tasks",
         "vault": "only what you tick",
         "skills": "to Skills, for you to review",
-        "files": "to Files, Imports",
+        "files": "to Files, in a folder of their own",
         "behind": "see why"
       },
       "there": {
@@ -10395,7 +10400,7 @@
         "tasks": "in Tasks",
         "vault": "in your vault",
         "skills": "in Skills, for you to review",
-        "files": "in Files, Imports",
+        "files": "in Files, in a folder of their own",
         "behind": "see why"
       },
       "peopleLater": "found while Bragnan reads",
@@ -10466,6 +10471,32 @@
       "again": "Import it again",
       "backups": "See the backups",
       "failed": "The import could not be undone. Nothing was taken away: try again."
+    },
+    "look": {
+      "title": "What Bragnan says of it",
+      "open": "Open the conversation",
+      "again": "Ask again",
+      "finish": "Bragnan finishes the work once it is done",
+      "finishHint": "It writes again the scripts the other assistant ran, puts right what does not work here, and tells you what is left. It asks you before it turns anything on.",
+      "before": {
+        "ask": "Look at what was found from {platform}, and tell me in a few words, above the list, what will work here as it is and what will not.",
+        "offer": "Ask Bragnan to look at it",
+        "offerHint": "Bragnan reads what was found, except the keys, and says here what will work and what will not.",
+        "busy": "Bragnan is looking at what was found. You can already choose below.",
+        "over": "Bragnan did not write its summary. Its conversation says why."
+      },
+      "after": {
+        "ask": "The import from {platform} is done. Finish the work: make again what it ran by itself, put right what does not work here, then tell me what is left for me to do.",
+        "offer": "Let Bragnan finish the work",
+        "offerHint": "Bragnan can write again the scripts the other assistant ran, put right what does not work here, and tell you what is left. It asks you before it turns anything on.",
+        "busy": "Bragnan is finishing the work. You can leave this page, or follow it in the conversation.",
+        "over": "Bragnan worked on what was imported. Its conversation says what it did, and what is left for you."
+      }
+    },
+    "folder": {
+      "label": "Where its files go",
+      "hint": "A folder is made there for this import alone, with the name of the assistant, the date and the time. The files of two imports never mix.",
+      "usual": "The usual place"
     }
   },
   "outgoing": {
@@ -12486,6 +12517,9 @@
       "old_server_change": "Change something on the old server",
       "old_server_fetch": "Bring a folder from the old server",
       "old_server_leave": "Leave the old server",
+      "old_server_ask": "Ask the old assistant what it has",
+      "import_look": "Look into an import",
+      "import_say": "Say what an import will bring",
       "list_tables": "Look at the tables",
       "find_rows": "Find rows in a table",
       "save_rows": "Write rows in a table",
@@ -12654,8 +12688,11 @@
       "delete_requests": "Deletes past requests you choose, with their answers.",
       "old_server_look": "Runs a command that only reads on the server you move in from.",
       "old_server_change": "Runs any other command on the server you move in from, after your answer.",
-      "old_server_fetch": "Brings the folder of your old assistant and imports it, except its keys.",
+      "old_server_fetch": "Brings the folder of your old assistant here, for you to choose what to import.",
       "old_server_leave": "Deletes the key of the server you move in from.",
+      "old_server_ask": "Asks your old assistant, on its server, for a list of what it does and needs.",
+      "import_look": "Reads what was found in the data of your old assistant, except its keys.",
+      "import_say": "Writes the short message above the list of what was found in an import.",
       "list_tables": "Reads the list of your tables and their columns.",
       "find_rows": "Finds rows of a table, counts them and adds them up.",
       "save_rows": "Adds rows to a table or changes them, without adding one twice.",
@@ -12824,8 +12861,11 @@
       "delete_requests": "Deletes the requests you ask it to delete, for example the copies of one you sent several times, each with its answer and its steps. This is for good, and it shows you the list first. What they made, such as files or tasks, and your memories stay. It cannot delete the request it is answering, nor one that is still at work.",
       "old_server_look": "Lists folders, reads files and logs, and asks the services and the old assistant how they are, on the server whose key you gave in Import. Only commands of a closed list, that read and change nothing. Files that hold keys and passwords are never read, and what looks like one in an answer is hidden. It is there in the conversation you started from Import only, until its key is deleted, after a day at most.",
       "old_server_change": "Runs a command that is not on the list of those that only read: pausing the old assistant, starting it again, its export, or anything else. You read the whole command first, and each one waits for your answer, unless you let Bragnan pause, start again, export and copy by itself when you made the key. What it does over there cannot be undone from Bragnan. At most {$oldServerCommands} commands are run on one server.",
-      "old_server_fetch": "Archives a folder of the old server, brings it here over SSH and imports it: memories, conversations, skills, files, tasks, and automations, which stay paused. The keys and passwords found wait for you on the screen of the import. Everything it brought can be taken away again, whole, from that screen.",
+      "old_server_fetch": "Archives a folder of the old server, from its Docker container when it runs in one, and brings it here over SSH. Nothing of it is imported: the list of what was found waits for you on the screen of the import, where you untick what you do not want and press Import. An archive you leave there is deleted after a day.",
       "old_server_leave": "Ends the work on the old server and deletes its key from Bragnan. Nothing can be reached there any more, unless you make another key in Import.",
+      "old_server_ask": "Asks one question, always the same, to the assistant you leave: what it runs, where it keeps things, and what would not work elsewhere. The question asks it to change nothing and to give no password. It answers with its own model, so it uses its account there. You are asked first, unless you let Bragnan do the simple things alone when you made the key.",
+      "import_look": "Reads the list of what an import holds, and, before you press Import, the files of its archive, such as a script your old assistant ran. Files that hold keys and passwords are never read, and what looks like one is hidden. It is there only in the conversation that takes care of that import.",
+      "import_say": "Writes, on the screen of the import, whether all of it will work here, and what will not. It imports nothing: only you can press Import. It is there only in the conversation that takes care of that import.",
       "list_tables": "Reads the names of your tables and of those shared in your spaces, how many rows they have, and the columns of one. It changes nothing.",
       "find_rows": "Finds rows of one of your tables with conditions, words and an order, or counts them and adds up their numbers. It reads your tables and those shared in your spaces, and changes nothing.",
       "save_rows": "Adds rows to one of your tables, or changes those that are there: all of them, or none if one is wrong. A row that is already there is changed instead of being added again. Each change stays in the history of the row, with the request that made it. In a shared space, the others see it. A password or a key is refused.",
@@ -13950,9 +13990,9 @@
       },
       "feature_import_assistant": {
         "name": "Moving in with the help of the assistant",
-        "about": "In Import, a person may let Bragnan take care of the server of their old assistant, over SSH, with a key that lasts a day. It asks them before it changes anything there, unless they let it do the simple things alone. Fetching a folder over SSH stays possible either way.",
+        "about": "In Import, Bragnan looks at what was found, says what will work here and what will not, and finishes the work once it is imported. A person may also let it take care of the server of their old assistant, over SSH, with a key that lasts a day. It asks them before it changes anything there, unless they let it do the simple things alone. Importing a file or a folder stays possible either way.",
         "value_on": "On: offered in Import",
-        "value_off": "Off: a folder can still be fetched"
+        "value_off": "Off: a file or a folder can still be imported"
       },
       "feature_tables": {
         "name": "Tables",

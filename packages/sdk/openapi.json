@@ -19066,6 +19066,83 @@
         }
       }
     },
+    "/api/v1/imports/{id}/ask": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Asks the assistant to look at an import that waits, and to say what will not work as it is, or to finish the work of\none that is done (ADR-0233). It imports nothing by itself.",
+        "operationId": "askAgentImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskAgentImport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedRun"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/imports/{id}/digest/cancel": {
       "post": {
         "tags": [
@@ -39282,7 +39359,8 @@
           "preview",
           "steps",
           "digest",
-          "created_at"
+          "created_at",
+          "busy"
         ],
         "properties": {
           "archive_bytes": {
@@ -39311,6 +39389,10 @@
             ],
             "format": "uuid",
             "description": "The backup made by itself just before it."
+          },
+          "busy": {
+            "type": "boolean",
+            "description": "Whether that request goes on."
           },
           "created_at": {
             "type": "string",
@@ -39364,6 +39446,14 @@
               }
             ]
           },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The latest request of the conversation where Bragnan takes care of it."
+          },
           "status": {
             "type": "string",
             "description": "`previewed`, `running`, `done`, `failed`, `cancelled`, `undoing` or `undone`."
@@ -39374,6 +39464,13 @@
               "$ref": "#/components/schemas/AgentImportStep"
             },
             "description": "Where it is, once started."
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What Bragnan says of it, above the list: what comes well, what does not, and what it does about it (ADR-0233)."
           },
           "undo_backup_id": {
             "type": [
@@ -39404,6 +39501,15 @@
               "files": false
             }
           },
+          "folder": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The folder of Files its own folder is made in; `Imports` when nobody chose one.",
+            "default": null
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -39418,6 +39524,14 @@
             },
             "description": "What stays in the archive.",
             "default": []
+          },
+          "then": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What Bragnan is asked once it is done, in the person's words: it finishes the work (ADR-0233). Nothing: the\nperson does the rest.",
+            "default": null
           }
         }
       },
@@ -39983,6 +40097,7 @@
           "skills",
           "conversations",
           "automations",
+          "programs",
           "projects",
           "secrets",
           "logins",
@@ -40052,6 +40167,13 @@
           "platform": {
             "$ref": "#/components/schemas/Platform"
           },
+          "programs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportProgram"
+            },
+            "description": "What it ran without a model: Bragnan writes them again once the import is done (ADR-0233)."
+          },
           "projects": {
             "type": "array",
             "items": {
@@ -40096,6 +40218,33 @@
           "output_per_mtok": {
             "type": "integer",
             "format": "int64"
+          }
+        }
+      },
+      "AgentImportProgram": {
+        "type": "object",
+        "description": "A program the other agent ran by itself, without a model.",
+        "required": [
+          "name",
+          "command",
+          "rhythm",
+          "was_on"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "The file or the command it ran, in the other agent's words."
+          },
+          "name": {
+            "type": "string"
+          },
+          "rhythm": {
+            "type": "string",
+            "description": "The rhythm in the other agent's words."
+          },
+          "was_on": {
+            "type": "boolean",
+            "description": "It was running there."
           }
         }
       },
@@ -40236,11 +40385,13 @@
           "automations",
           "automations_by_hand",
           "automations_known",
+          "programs",
           "projects",
           "tasks",
           "tasks_known",
           "secrets",
           "files_copied",
+          "files_known",
           "files_bytes",
           "logins",
           "not_imported",
@@ -40317,13 +40468,18 @@
             "type": "integer",
             "minimum": 0
           },
+          "files_known": {
+            "type": "integer",
+            "description": "Of them, those an earlier import had brought, the same to the letter: they stay where they are.",
+            "minimum": 0
+          },
           "folder_id": {
             "type": [
               "string",
               "null"
             ],
             "format": "uuid",
-            "description": "`Imports/<platform>` in Files."
+            "description": "Its own folder in Files, named after the assistant and the moment: in `Imports`, or in the folder the person chose."
           },
           "instructions": {
             "type": "integer",
@@ -40357,6 +40513,13 @@
             "items": {
               "$ref": "#/components/schemas/AgentImportNote"
             }
+          },
+          "programs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportProgram"
+            },
+            "description": "What it ran without a model: their files are in Files, and Bragnan writes them again (ADR-0233)."
           },
           "projects": {
             "type": "integer",
@@ -43391,6 +43554,18 @@
             "description": "What to repair or to change, in the person's words. Which automation it is, its settings and its last runs are\nalready known to the assistant.",
             "maxLength": 4000,
             "minLength": 1
+          }
+        }
+      },
+      "AskAgentImport": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "What the person asks, in their language: a message of the conversation that takes care of the import."
           }
         }
       },
@@ -66125,6 +66300,14 @@
             "$ref": "#/components/schemas/AgentImportDigestChoice",
             "description": "What Bragnan reads of it afterwards, to learn from it (ADR-0056). Nothing by default."
           },
+          "folder": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The folder of the person's Files its own folder is made in. `Imports` by default."
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -66138,6 +66321,13 @@
               "$ref": "#/components/schemas/AgentImportPart"
             },
             "description": "What stays in the archive, to import later or never. Everything comes by default."
+          },
+          "then": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the assistant is asked once it is done, in the person's language: it writes again what the old assistant ran\nby itself, and says what is left (ADR-0233). Nothing by default."
           }
         }
       },

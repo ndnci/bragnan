@@ -5656,6 +5656,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/imports/{id}/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Asks the assistant to look at an import that waits, and to say what will not work as it is, or to finish the work of
+         *     one that is done (ADR-0233). It imports nothing by itself.
+         */
+        post: operations["askAgentImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/imports/{id}/digest/cancel": {
         parameters: {
             query?: never;
@@ -11795,6 +11815,8 @@ export interface components {
              * @description The backup made by itself just before it.
              */
             backup_id?: string | null;
+            /** @description Whether that request goes on. */
+            busy: boolean;
             /** Format: date-time */
             created_at: string;
             /** @description The reading of what was imported (ADR-0056). */
@@ -11808,10 +11830,17 @@ export interface components {
             preview: components["schemas"]["AgentImportPreview"];
             price?: components["schemas"]["AgentImportPrice"] | null;
             report?: components["schemas"]["AgentImportReport"] | null;
+            /**
+             * Format: uuid
+             * @description The latest request of the conversation where Bragnan takes care of it.
+             */
+            run_id?: string | null;
             /** @description `previewed`, `running`, `done`, `failed`, `cancelled`, `undoing` or `undone`. */
             status: string;
             /** @description Where it is, once started. */
             steps: components["schemas"]["AgentImportStep"][];
+            /** @description What Bragnan says of it, above the list: what comes well, what does not, and what it does about it (ADR-0233). */
+            summary?: string | null;
             /**
              * Format: uuid
              * @description The one made just before it was undone.
@@ -11830,6 +11859,12 @@ export interface components {
              *     }
              */
             digest: components["schemas"]["AgentImportDigestChoice"];
+            /**
+             * Format: uuid
+             * @description The folder of Files its own folder is made in; `Imports` when nobody chose one.
+             * @default null
+             */
+            folder: string | null;
             /** @default [] */
             secrets: components["schemas"]["AgentImportChoice"][];
             /**
@@ -11837,6 +11872,12 @@ export interface components {
              * @default []
              */
             skip: components["schemas"]["AgentImportPart"][];
+            /**
+             * @description What Bragnan is asked once it is done, in the person's words: it finishes the work (ADR-0233). Nothing: the
+             *     person does the rest.
+             * @default null
+             */
+            then: string | null;
         };
         /** @description Something the other agent ran by itself. It arrives paused. */
         AgentImportAutomation: {
@@ -12081,6 +12122,8 @@ export interface components {
             memory: components["schemas"]["AgentImportDoc"][];
             not_imported: components["schemas"]["AgentImportNote"][];
             platform: components["schemas"]["Platform"];
+            /** @description What it ran without a model: Bragnan writes them again once the import is done (ADR-0233). */
+            programs: components["schemas"]["AgentImportProgram"][];
             projects: components["schemas"]["AgentImportProject"][];
             secrets: components["schemas"]["AgentImportSecret"][];
             skills: components["schemas"]["AgentImportSkill"][];
@@ -12096,6 +12139,16 @@ export interface components {
             model: string;
             /** Format: int64 */
             output_per_mtok: number;
+        };
+        /** @description A program the other agent ran by itself, without a model. */
+        AgentImportProgram: {
+            /** @description The file or the command it ran, in the other agent's words. */
+            command: string;
+            name: string;
+            /** @description The rhythm in the other agent's words. */
+            rhythm: string;
+            /** @description It was running there. */
+            was_on: boolean;
         };
         AgentImportProject: {
             name: string;
@@ -12166,9 +12219,11 @@ export interface components {
             /** Format: int64 */
             files_bytes: number;
             files_copied: number;
+            /** @description Of them, those an earlier import had brought, the same to the letter: they stay where they are. */
+            files_known: number;
             /**
              * Format: uuid
-             * @description `Imports/<platform>` in Files.
+             * @description Its own folder in Files, named after the assistant and the moment: in `Imports`, or in the folder the person chose.
              */
             folder_id?: string | null;
             /** @description Instructions files that became memory documents. */
@@ -12180,6 +12235,8 @@ export interface components {
             memory_documents: number;
             messages: number;
             not_imported: components["schemas"]["AgentImportNote"][];
+            /** @description What it ran without a model: their files are in Files, and Bragnan writes them again (ADR-0233). */
+            programs: components["schemas"]["AgentImportProgram"][];
             projects: number;
             secrets: components["schemas"]["AgentImportSecretResult"][];
             skills: components["schemas"]["AgentImportSkillResult"][];
@@ -13132,6 +13189,10 @@ export interface components {
              * @description What to repair or to change, in the person's words. Which automation it is, its settings and its last runs are
              *     already known to the assistant.
              */
+            text: string;
+        };
+        AskAgentImport: {
+            /** @description What the person asks, in their language: a message of the conversation that takes care of the import. */
             text: string;
         };
         Assessment: {
@@ -21129,10 +21190,20 @@ export interface components {
         RunAgentImport: {
             /** @description What Bragnan reads of it afterwards, to learn from it (ADR-0056). Nothing by default. */
             digest?: components["schemas"]["AgentImportDigestChoice"];
+            /**
+             * Format: uuid
+             * @description The folder of the person's Files its own folder is made in. `Imports` by default.
+             */
+            folder?: string | null;
             /** @description The secrets to import, by their id in the preview; the others are left out. */
             secrets?: components["schemas"]["AgentImportChoice"][];
             /** @description What stays in the archive, to import later or never. Everything comes by default. */
             skip?: components["schemas"]["AgentImportPart"][];
+            /**
+             * @description What the assistant is asked once it is done, in the person's language: it writes again what the old assistant ran
+             *     by itself, and says what is left (ADR-0233). Nothing by default.
+             */
+            then?: string | null;
         };
         RunDto: {
             /**
@@ -39233,6 +39304,63 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    askAgentImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskAgentImport"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

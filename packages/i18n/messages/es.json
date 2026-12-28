@@ -10071,7 +10071,7 @@
       "channel": "Un token de bot de {channel}. Bragnan te contacta mediante el bot propio de este servidor: vincula tu chat en Mi Bragnan, Chats.",
       "logins": "Inicios de sesión que se quedan atrás",
       "loginsIntro": "Los inicios de sesión en la suscripción de otro producto nunca se importan. Vuelve a iniciar sesión en ese servicio donde lo necesites.",
-      "files": "Copiados en Archivos, Imports, {platform}",
+      "files": "Se copian en Archivos, en una carpeta hecha solo para esta importación, tal como estaban.",
       "filesMore": "y {count} más",
       "notImported": "No importado",
       "run": "Importar",
@@ -10091,7 +10091,10 @@
       "choose": "Desmarca lo que no quieras: permanece en el archivo comprimido original y puedes importarlo más tarde.",
       "all": "Marcar todo",
       "none": "Desmarcar todo",
-      "nothing": "No hay nada marcado."
+      "nothing": "No hay nada marcado.",
+      "programs": "Scripts que ejecutó sin un modelo",
+      "programsIntro": "Solo funcionan en el otro ordenador. Sus archivos se copian y Bragnan los vuelve a escribir aquí como automatizaciones: dices sí a cada una.",
+      "programOff": "estaba desactivado"
     },
     "report": {
       "title": "Importado desde {platform}",
@@ -10118,7 +10121,9 @@
         "choose": "Elegir las claves a conservar",
         "keep": "Conservar estas claves",
         "none": "Marca al menos una clave."
-      }
+      },
+      "programs": "Solo funcionaban en el otro ordenador. Sus archivos están en Archivos y Bragnan los vuelve a escribir como automatizaciones cuando termina el trabajo.",
+      "filesKnown": "{count, plural, one {# archivo ya estaba aquí de una importación anterior: no se copió dos veces.} other {# archivos ya estaban aquí de una importación anterior: no se copiaron dos veces.}}"
     },
     "outcomes": {
       "vault": "En tu bóveda",
@@ -10317,7 +10322,7 @@
         },
         "assistant": {
           "name": "Pedirle a Bragnan que se encargue",
-          "about": "Bragnan mira el servidor, encuentra al asistente, trae lo que tiene, verifica que no falte nada y luego ofrece pausarlo."
+          "about": "Bragnan mira el servidor, encuentra al asistente, le pregunta qué hace y trae lo que tiene. Luego ves la misma lista que con un archivo, con lo que Bragnan dice de ella, y no se importa nada antes de que elijas. Después, termina el trabajo y ofrece pausar el antiguo."
         }
       },
       "freedom": {
@@ -10329,7 +10334,7 @@
         },
         "alone": {
           "name": "Hacer las cosas simples solo",
-          "about": "Pausar el asistente antiguo, reiniciarlo, su propia exportación, una nueva carpeta o una copia que no reemplace nada continúan sin preguntar. Cualquier otra cosa aún espera tu respuesta.",
+          "about": "Pausar al asistente antiguo, volver a iniciarlo, hacerle una pregunta, su propia exportación, una carpeta nueva o una copia que no reemplaza nada se hacen sin preguntar. Cualquier otra cosa sigue esperando tu respuesta.",
           "care": "Haz esto solo en un servidor tuyo. Por un día como máximo, esta clave permite que Bragnan ejecute comandos allí, como la cuenta que nombras, y puede pausar el asistente antiguo sin preguntarte."
         }
       },
@@ -10339,15 +10344,15 @@
         "go": "Comenzar",
         "offer": "Pedirle a Bragnan que se encargue",
         "intro": {
-          "ask": "Se abre una conversación donde ves cada paso. Bragnan te pregunta antes de cambiar algo en el servidor y antes de pausar al asistente antiguo. No tiene razón para eliminar nada allí: di que no si lo pregunta.",
-          "alone": "Se abre una conversación donde ves cada paso. Bragnan pausa, reinicia y exporta al asistente antiguo sin preguntar; cualquier otra cosa espera tu respuesta. No tiene razón para eliminar nada allí: di que no si lo pregunta."
+          "ask": "Se abre una conversación, donde ves cada paso. Lo que Bragnan encuentra se lista luego aquí, para que elijas. Bragnan te pregunta antes de cambiar nada en el servidor y antes de pausar al asistente antiguo. No tiene motivo para borrar nada allí: di que no si lo pide.",
+          "alone": "Se abre una conversación, donde ves cada paso. Lo que Bragnan encuentra se lista luego aquí, para que elijas. Bragnan pausa, vuelve a iniciar, pregunta y exporta al asistente antiguo sin preguntar; cualquier otra cosa espera tu respuesta. No tiene motivo para borrar nada allí: di que no si lo pide."
         },
-        "ask": "Trasládame desde el asistente en mi servidor {host}, en {path}: mira lo que tiene, tráelo aquí, verifica que no falte nada y luego dime qué queda por hacer.",
-        "askUnknown": "Trasládame desde el asistente en mi servidor {host}: encuéntralo, mira lo que tiene, tráelo aquí, verifica que no falte nada y luego dime qué queda por hacer."
+        "ask": "Tráeme desde el asistente de mi servidor {host}, en {path}: mira qué tiene y qué hace por sí solo, tráelo aquí y luego dime qué funcionará y qué no antes de que elija qué importar.",
+        "askUnknown": "Tráeme desde el asistente de mi servidor {host}: encuéntralo, mira qué tiene y qué hace por sí solo, tráelo aquí y luego dime qué funcionará y qué no antes de que elija qué importar."
       },
       "working": {
         "title": "Bragnan se está encargando de {where}",
-        "about": "Su clave se elimina cuando termina, cuando lo detienes o después de un día.",
+        "about": "Lo que trae se lista abajo, para que elijas. Su clave se elimina cuando termina, cuando lo detienes o después de un día.",
         "open": "Abrir la conversación",
         "stop": "Detener y eliminar la clave",
         "stopConfirm": "Bragnan ya no puede acceder a este servidor. Lo que ya trajo se queda aquí, y lo que cambió allí se queda como está."
@@ -10384,7 +10389,7 @@
         "tasks": "a Tareas",
         "vault": "solo lo que marques",
         "skills": "a Skills, para que las revises",
-        "files": "a Archivos, Imports",
+        "files": "a Archivos, en una carpeta propia",
         "behind": "ver por qué"
       },
       "there": {
@@ -10395,7 +10400,7 @@
         "tasks": "en Tareas",
         "vault": "en tu bóveda",
         "skills": "en Skills, para que las revises",
-        "files": "en Archivos, Imports",
+        "files": "en Archivos, en una carpeta propia",
         "behind": "ver por qué"
       },
       "peopleLater": "se encuentran mientras Bragnan lee",
@@ -10466,6 +10471,32 @@
       "again": "Importar de nuevo",
       "backups": "Ver las copias de seguridad",
       "failed": "No se pudo deshacer la importación. No se eliminó nada: inténtalo de nuevo."
+    },
+    "look": {
+      "title": "Lo que Bragnan dice de ello",
+      "open": "Abrir la conversación",
+      "again": "Preguntar de nuevo",
+      "finish": "Bragnan termina el trabajo cuando está hecho",
+      "finishHint": "Vuelve a escribir los scripts que ejecutaba el otro asistente, corrige lo que no funciona aquí y te dice qué queda. Te pregunta antes de activar nada.",
+      "before": {
+        "ask": "Mira lo que se encontró de {platform} y dime en pocas palabras, encima de la lista, qué funcionará aquí tal como está y qué no.",
+        "offer": "Pedir a Bragnan que lo mire",
+        "offerHint": "Bragnan lee lo que se encontró, excepto las claves, y dice aquí qué funcionará y qué no.",
+        "busy": "Bragnan está mirando lo que se encontró. Ya puedes elegir abajo.",
+        "over": "Bragnan no escribió su resumen. Su conversación dice por qué."
+      },
+      "after": {
+        "ask": "La importación de {platform} está hecha. Termina el trabajo: vuelve a hacer lo que ejecutaba por sí solo, corrige lo que no funciona aquí y luego dime qué me queda por hacer.",
+        "offer": "Dejar que Bragnan termine el trabajo",
+        "offerHint": "Bragnan puede volver a escribir los scripts que ejecutaba el otro asistente, corregir lo que no funciona aquí y decirte qué queda. Te pregunta antes de activar nada.",
+        "busy": "Bragnan está terminando el trabajo. Puedes salir de esta página o seguirlo en la conversación.",
+        "over": "Bragnan trabajó en lo que se importó. Su conversación dice qué hizo y qué te queda."
+      }
+    },
+    "folder": {
+      "label": "Adónde van sus archivos",
+      "hint": "Se crea allí una carpeta solo para esta importación, con el nombre del asistente, la fecha y la hora. Los archivos de dos importaciones nunca se mezclan.",
+      "usual": "El lugar habitual"
     }
   },
   "outgoing": {
@@ -12486,6 +12517,9 @@
       "old_server_change": "Cambiar algo en el servidor antiguo",
       "old_server_fetch": "Traer una carpeta del servidor antiguo",
       "old_server_leave": "Abandonar el servidor antiguo",
+      "old_server_ask": "Preguntar al asistente antiguo qué tiene",
+      "import_look": "Mirar dentro de una importación",
+      "import_say": "Decir qué traerá una importación",
       "list_tables": "Mirar las tablas",
       "find_rows": "Buscar filas en una tabla",
       "save_rows": "Escribir filas en una tabla",
@@ -12654,8 +12688,11 @@
       "delete_requests": "Elimina las solicitudes pasadas que elijas, junto con sus respuestas.",
       "old_server_look": "Ejecuta un comando que solo lee en el servidor del que te mudas.",
       "old_server_change": "Ejecuta cualquier otro comando en el servidor del que te mudas, después de tu respuesta.",
-      "old_server_fetch": "Trae la carpeta de tu asistente antiguo y la importa, excepto sus claves.",
+      "old_server_fetch": "Trae aquí la carpeta de tu asistente antiguo, para que elijas qué importar.",
       "old_server_leave": "Elimina la clave del servidor del que te mudas.",
+      "old_server_ask": "Pregunta a tu asistente antiguo, en su servidor, por una lista de lo que hace y necesita.",
+      "import_look": "Lee lo que se encontró en los datos de tu asistente antiguo, excepto sus claves.",
+      "import_say": "Escribe el mensaje breve encima de la lista de lo que se encontró en una importación.",
       "list_tables": "Lee la lista de tus tablas y sus columnas.",
       "find_rows": "Busca filas de una tabla, las cuenta y las suma.",
       "save_rows": "Añade filas a una tabla o las modifica, sin añadir una fila dos veces.",
@@ -12824,8 +12861,11 @@
       "delete_requests": "Elimina las solicitudes que le pidas eliminar, por ejemplo, las copias de una que enviaste varias veces, cada una con su respuesta y sus pasos. Esto es para siempre, y primero te muestra la lista. Lo que hicieron, como archivos o tareas, y tus recuerdos permanecen. No puede eliminar la solicitud que está respondiendo, ni una que aún esté en proceso.",
       "old_server_look": "Lista carpetas, lee archivos y registros, y pregunta a los servicios y al asistente antiguo cómo están, en el servidor cuya clave diste en Import. Solo comandos de una lista cerrada, que leen y no cambian nada. Los archivos que contienen claves y contraseñas nunca se leen, y lo que parezca una en una respuesta se oculta. Está presente solo en la conversación que iniciaste desde Import, hasta que su clave se elimine, después de un día como máximo.",
       "old_server_change": "Ejecuta un comando que no está en la lista de los que solo leen: pausar al asistente antiguo, reiniciarlo, su exportación o cualquier otra cosa. Lees el comando completo primero, y cada uno espera tu respuesta, a menos que permitas que Bragnan pause, reinicie, exporte y copie por sí mismo cuando creaste la clave. Lo que haga allí no se puede deshacer desde Bragnan. Como máximo se ejecutan {$oldServerCommands} comandos en un servidor.",
-      "old_server_fetch": "Archiva una carpeta del servidor antiguo, la trae aquí por SSH y la importa: recuerdos, conversaciones, skills, archivos, tareas y automatizaciones, que permanecen en pausa. Las claves y contraseñas encontradas te esperan en la pantalla de la importación. Todo lo que trajo se puede retirar nuevamente, por completo, desde esa pantalla.",
+      "old_server_fetch": "Archiva una carpeta del servidor antiguo, desde su contenedor Docker cuando se ejecuta en uno, y la trae aquí por SSH. No se importa nada de ella: la lista de lo que se encontró te espera en la pantalla de la importación, donde desmarcas lo que no quieres y pulsas Importar. Un archivo que dejes allí se elimina después de un día.",
       "old_server_leave": "Finaliza el trabajo en el servidor antiguo y elimina su clave de Bragnan. Ya no se puede acceder a nada allí, a menos que crees otra clave en Import.",
+      "old_server_ask": "Hace una pregunta, siempre la misma, al asistente que dejas: qué ejecuta, dónde guarda las cosas y qué no funcionaría en otro lugar. La pregunta le pide que no cambie nada y que no dé ninguna contraseña. Responde con su propio modelo, así que usa su cuenta allí. Se te pregunta primero, a menos que dejaras que Bragnan haga solo las cosas sencillas cuando creaste la clave.",
+      "import_look": "Lee la lista de lo que contiene una importación y, antes de que pulses Importar, los archivos de su archivo comprimido, como un script que ejecutaba tu asistente antiguo. Los archivos que contienen claves y contraseñas nunca se leen, y lo que parece uno se oculta. Solo está en la conversación que se encarga de esa importación.",
+      "import_say": "Escribe, en la pantalla de la importación, si todo funcionará aquí y qué no. No importa nada: solo tú puedes pulsar Importar. Solo está en la conversación que se encarga de esa importación.",
       "list_tables": "Lee los nombres de tus tablas y de las compartidas en tus espacios, cuántas filas tienen y las columnas de una. No cambia nada.",
       "find_rows": "Busca filas de una de tus tablas con condiciones, palabras y un orden, o las cuenta y suma sus números. Lee tus tablas y las compartidas en tus espacios, y no cambia nada.",
       "save_rows": "Añade filas a una de tus tablas, o modifica las que ya están: todas, o ninguna si una es incorrecta. Una fila que ya existe se modifica en lugar de añadirse de nuevo. Cada cambio queda en el historial de la fila, con la solicitud que lo hizo. En un espacio compartido, los demás lo ven. Se rechaza una contraseña o una clave.",
@@ -13950,9 +13990,9 @@
       },
       "feature_import_assistant": {
         "name": "Mudanza con la ayuda del asistente",
-        "about": "En Import, una persona puede permitir que Bragnan se encargue del servidor de su antiguo asistente, a través de SSH, con una clave que dura un día. Le pregunta antes de cambiar cualquier cosa allí, a menos que le permita hacer las cosas simples solo. Obtener una carpeta a través de SSH sigue siendo posible de cualquier manera.",
+        "about": "En Importar, Bragnan mira lo que se encontró, dice qué funcionará aquí y qué no, y termina el trabajo una vez importado. Una persona también puede dejar que se encargue del servidor de su asistente antiguo, por SSH, con una clave que dura un día. Le pregunta antes de cambiar nada allí, a menos que le deje hacer solo las cosas sencillas. Importar un archivo o una carpeta sigue siendo posible de cualquier forma.",
         "value_on": "Activado: ofrecido en Import",
-        "value_off": "Desactivado: aún se puede obtener una carpeta"
+        "value_off": "Desactivado: todavía se puede importar un archivo o una carpeta"
       },
       "feature_tables": {
         "name": "Tablas",

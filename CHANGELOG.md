@@ -6,6 +6,18 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Moving in from another assistant
+- **Bragnan looks at what was found and says what it thinks of it**, in a short message above the list: whether it is fine as a whole, and what will not
+  work here as it is. You still choose what to import.
+- **It finishes the work after the import.** Scripts that the other assistant ran by itself only work on its own computer: Bragnan writes them again as
+  automations here, puts right what does not work, and tells you what is left. You say yes to each one, and nothing is turned on before you say that the
+  other assistant has stopped.
+- **Over SSH, you now see the same list as with a file when Bragnan takes care of the server.** It used to import at once. It also asks the old assistant
+  what it does, and finds one that runs in a Docker container.
+- **You choose where the files go**, and can create a folder there. Each import has a folder of its own, with the name of the assistant, the date and the
+  time, so that two of them never mix. A file that was already imported is not copied twice.
+  ([Moving from another assistant](https://github.com/ndnci/bragnan/blob/main/docs/guide/import-from-another-assistant.md))
+
 ### Community
 - **Bragnan is on Reddit, X and Facebook**, beside Discord: [r/bragnan](https://www.reddit.com/r/bragnan/), [@bragnan_](https://x.com/bragnan_) and
   [bragnan.agent](https://www.facebook.com/bragnan.agent). The links are in **My Bragnan → Support**, in the README and at the top of the documentation.

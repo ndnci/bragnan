@@ -10071,7 +10071,7 @@
       "channel": "A {channel} -botin tunnus. Bragnan tavoittaa sinut tämän palvelimen oman botin kautta: linkitä keskustelusi kohtaan Oma Bragnan, Keskustelut.",
       "logins": "Kirjautumiset, jotka jäävät taakse",
       "loginsIntro": "Toisen tuotteen tilaukseen liittyviä kirjautumisia ei koskaan tuoda. Kirjaudu uudelleen siihen palveluun, jossa tarvitset sitä.",
-      "files": "Kopioitu kohteeseen Tiedostot, Tuonnit, {platform}",
+      "files": "Kopioitu Tiedostoihin, tätä tuontia varten tehtyyn kansioon, sellaisinaan.",
       "filesMore": "ja {count} lisää",
       "notImported": "Ei tuotu",
       "run": "Tuo",
@@ -10091,7 +10091,10 @@
       "choose": "Poista valinta niistä, joita et halua: ne jäävät alkuperäiseen arkistoon, ja voit tuoda ne myöhemmin.",
       "all": "Valitse kaikki",
       "none": "Poista kaikki valinnat",
-      "nothing": "Mitään ei ole valittu."
+      "nothing": "Mitään ei ole valittu.",
+      "programs": "Skriptit, jotka se ajoi ilman mallia",
+      "programsIntro": "Ne toimivat vain toisella tietokoneella. Niiden tiedostot kopioidaan, ja Bragnan kirjoittaa ne uudelleen automaatioiksi tänne: sanot kyllä jokaiselle erikseen.",
+      "programOff": "se oli pois päältä"
     },
     "report": {
       "title": "Tuotu kohteesta {platform}",
@@ -10118,7 +10121,9 @@
         "choose": "Valitse säilytettävät avaimet",
         "keep": "Säilytä nämä avaimet",
         "none": "Valitse vähintään yksi avain."
-      }
+      },
+      "programs": "Ne toimivat vain toisella tietokoneella. Niiden tiedostot ovat Tiedostoissa, ja Bragnan kirjoittaa ne uudelleen automaatioiksi, kun se saa työn valmiiksi.",
+      "filesKnown": "{count, plural, one {# tiedosto oli jo täällä aiemmasta tuonnista: sitä ei kopioitu kahdesti.} other {# tiedostoa oli jo täällä aiemmasta tuonnista: niitä ei kopioitu kahdesti.}}"
     },
     "outcomes": {
       "vault": "Holvissasi",
@@ -10317,7 +10322,7 @@
         },
         "assistant": {
           "name": "Pyydä Bragnania hoitamaan se",
-          "about": "Bragnan tarkastelee palvelinta, löytää avustajan, tuo sen sisällön, tarkistaa ettei mitään puutu, ja tarjoaa sitten sen pysäyttämistä."
+          "about": "Bragnan katsoo palvelinta, löytää avustajan, kysyy siltä, mitä se tekee, ja tuo sen sisällön. Näet sitten saman listan kuin tiedoston kohdalla, Bragnanin siitä kertoman kera, eikä mitään tuoda ennen kuin valitset. Sen jälkeen se saa työn valmiiksi ja tarjoutuu pysäyttämään vanhan."
         }
       },
       "freedom": {
@@ -10329,7 +10334,7 @@
         },
         "alone": {
           "name": "Tee yksinkertaiset asiat itse",
-          "about": "Vanhan avustajan pysäyttäminen, sen uudelleenkäynnistäminen, oma vienti, uusi kansio tai kopio, joka ei korvaa mitään, tapahtuvat ilman kysymistä. Kaikki muu odottaa silti vastaustasi.",
+          "about": "Vanhan avustajan pysäyttäminen, sen käynnistäminen uudelleen, siltä kysyminen, sen oma vienti, uusi kansio tai kopio, joka ei korvaa mitään, menevät ilman kysymistä. Kaikki muu odottaa yhä vastaustasi.",
           "care": "Tee tämä vain omalla palvelimellasi. Enintään yhden päivän ajan tämä avain antaa Bragnanin suorittaa komentoja siellä nimeämäsi tilin kautta, ja se voi pysäyttää vanhan avustajan kysymättä sinulta."
         }
       },
@@ -10339,15 +10344,15 @@
         "go": "Aloita",
         "offer": "Pyydä Bragnania hoitamaan se",
         "intro": {
-          "ask": "Aukeaa keskustelu, jossa näet jokaisen vaiheen. Bragnan kysyy sinulta ennen kuin se muuttaa mitään palvelimella ja ennen kuin se pysäyttää vanhan avustajan. Sillä ei ole syytä poistaa mitään sieltä: sano ei, jos se kysyy.",
-          "alone": "Aukeaa keskustelu, jossa näet jokaisen vaiheen. Bragnan pysäyttää, käynnistää uudelleen ja vie vanhan avustajan kysymättä; kaikki muu odottaa vastaustasi. Sillä ei ole syytä poistaa mitään sieltä: sano ei, jos se kysyy."
+          "ask": "Keskustelu avautuu, ja näet siinä jokaisen vaiheen. Bragnanin löytämät asiat luetellaan sitten tässä valittaviksesi. Bragnan kysyy sinulta ennen kuin se muuttaa mitään palvelimella ja ennen kuin se pysäyttää vanhan avustajan. Sillä ei ole syytä poistaa mitään siellä: sano ei, jos se kysyy.",
+          "alone": "Keskustelu avautuu, ja näet siinä jokaisen vaiheen. Bragnanin löytämät asiat luetellaan sitten tässä valittaviksesi. Bragnan pysäyttää vanhan avustajan, käynnistää sen uudelleen, kysyy siltä ja vie sen ilman kysymistä; kaikki muu odottaa vastaustasi. Sillä ei ole syytä poistaa mitään siellä: sano ei, jos se kysyy."
         },
-        "ask": "Siirrä minut palvelimellani {host} olevasta avustajasta polussa {path}: katso mitä sillä on, tuo se tänne, tarkista ettei mitään puutu, ja kerro sitten mitä on vielä tehtävänä.",
-        "askUnknown": "Siirrä minut palvelimellani {host} olevasta avustajasta: löydä se, katso mitä sillä on, tuo se tänne, tarkista ettei mitään puutu, ja kerro sitten mitä on vielä tehtävänä."
+        "ask": "Siirrä minut palvelimeni {host} avustajasta, polusta {path}: katso, mitä sillä on ja mitä se tekee itsestään, tuo se tänne ja kerro sitten, mikä toimii ja mikä ei, ennen kuin valitsen, mitä tuon.",
+        "askUnknown": "Siirrä minut palvelimeni {host} avustajasta: löydä se, katso, mitä sillä on ja mitä se tekee itsestään, tuo se tänne ja kerro sitten, mikä toimii ja mikä ei, ennen kuin valitsen, mitä tuon."
       },
       "working": {
         "title": "Bragnan hoitaa kohdetta {where}",
-        "about": "Sen avain poistetaan, kun se on valmis, kun pysäytät sen tai päivän kuluttua.",
+        "about": "Sen tuomat asiat luetellaan alla valittaviksesi. Sen avain poistetaan, kun se on valmis, kun pysäytät sen tai vuorokauden kuluttua.",
         "open": "Avaa keskustelu",
         "stop": "Pysäytä ja poista avain",
         "stopConfirm": "Bragnan ei voi enää tavoittaa tätä palvelinta. Se, mitä se jo toi, jää tänne, ja se, mitä se muutti siellä, pysyy ennallaan."
@@ -10384,7 +10389,7 @@
         "tasks": "tehtäviin",
         "vault": "vain se, minkä valitset",
         "skills": "kohtaan Taidot, sinun tarkistettavaksesi",
-        "files": "kohtaan Tiedostot, Imports",
+        "files": "Tiedostoihin, omaan kansioonsa",
         "behind": "katso miksi"
       },
       "there": {
@@ -10395,7 +10400,7 @@
         "tasks": "tehtävissä",
         "vault": "holvissasi",
         "skills": "kohdassa Taidot, sinun tarkistettavanasi",
-        "files": "kohdassa Tiedostot, Imports",
+        "files": "Tiedostoissa, omassa kansiossaan",
         "behind": "katso miksi"
       },
       "peopleLater": "löytyvät, kun Bragnan lukee",
@@ -10466,6 +10471,32 @@
       "again": "Tuo se uudelleen",
       "backups": "Näytä varmuuskopiot",
       "failed": "Tuontia ei voitu perua. Mitään ei poistettu: yritä uudelleen."
+    },
+    "look": {
+      "title": "Mitä Bragnan siitä sanoo",
+      "open": "Avaa keskustelu",
+      "again": "Kysy uudelleen",
+      "finish": "Bragnan saa työn valmiiksi, kun se on tehty",
+      "finishHint": "Se kirjoittaa uudelleen skriptit, joita toinen avustaja ajoi, korjaa sen, mikä ei toimi täällä, ja kertoo, mitä on jäljellä. Se kysyy sinulta ennen kuin se kytkee mitään päälle.",
+      "before": {
+        "ask": "Katso, mitä kohteesta {platform} löytyi, ja kerro muutamalla sanalla listan yläpuolella, mikä toimii täällä sellaisenaan ja mikä ei.",
+        "offer": "Pyydä Bragnania katsomaan sitä",
+        "offerHint": "Bragnan lukee löydetyt asiat avaimia lukuun ottamatta ja kertoo tässä, mikä toimii ja mikä ei.",
+        "busy": "Bragnan katsoo löydettyjä asioita. Voit jo valita alta.",
+        "over": "Bragnan ei kirjoittanut yhteenvetoaan. Sen keskustelu kertoo miksi."
+      },
+      "after": {
+        "ask": "Tuonti kohteesta {platform} on valmis. Saa työ valmiiksi: tee uudelleen se, mitä se ajoi itsestään, korjaa se, mikä ei toimi täällä, ja kerro sitten, mitä minun on vielä tehtävä.",
+        "offer": "Anna Bragnanin saattaa työ valmiiksi",
+        "offerHint": "Bragnan voi kirjoittaa uudelleen skriptit, joita toinen avustaja ajoi, korjata sen, mikä ei toimi täällä, ja kertoa, mitä on jäljellä. Se kysyy sinulta ennen kuin se kytkee mitään päälle.",
+        "busy": "Bragnan saattaa työtä valmiiksi. Voit poistua tältä sivulta tai seurata sitä keskustelussa.",
+        "over": "Bragnan työskenteli tuodun parissa. Sen keskustelu kertoo, mitä se teki ja mitä sinulle on jäljellä."
+      }
+    },
+    "folder": {
+      "label": "Minne sen tiedostot menevät",
+      "hint": "Sinne tehdään kansio vain tätä tuontia varten, avustajan nimellä, päivämäärällä ja kellonajalla. Kahden tuonnin tiedostot eivät koskaan sekoitu.",
+      "usual": "Tavallinen paikka"
     }
   },
   "outgoing": {
@@ -12486,6 +12517,9 @@
       "old_server_change": "Muuta jotain vanhalla palvelimella",
       "old_server_fetch": "Tuo kansio vanhalta palvelimelta",
       "old_server_leave": "Poistu vanhalta palvelimelta",
+      "old_server_ask": "Kysy vanhalta avustajalta, mitä sillä on",
+      "import_look": "Tutki tuontia",
+      "import_say": "Kerro, mitä tuonti tuo",
       "list_tables": "Katso taulukoita",
       "find_rows": "Etsi rivejä taulukosta",
       "save_rows": "Kirjoita rivejä taulukkoon",
@@ -12654,8 +12688,11 @@
       "delete_requests": "Poistaa valitsemasi menneet pyynnöt vastauksineen.",
       "old_server_look": "Suorittaa komennon, joka vain lukee palvelimelta, jolta siirryt.",
       "old_server_change": "Suorittaa minkä tahansa muun komennon palvelimella, jolta siirryt, vastauksesi jälkeen.",
-      "old_server_fetch": "Tuo vanhan avustajasi kansion ja tuo sen, paitsi sen avaimet.",
+      "old_server_fetch": "Tuo vanhan avustajasi kansion tänne, jotta voit valita, mitä tuot.",
       "old_server_leave": "Poistaa palvelimen avaimen, jolta siirryt.",
+      "old_server_ask": "Kysyy vanhalta avustajaltasi sen palvelimella listan siitä, mitä se tekee ja tarvitsee.",
+      "import_look": "Lukee vanhan avustajasi datasta löydetyt asiat avaimia lukuun ottamatta.",
+      "import_say": "Kirjoittaa lyhyen viestin tuonnista löydettyjen asioiden listan yläpuolelle.",
       "list_tables": "Lukee taulukoidesi ja niiden sarakkeiden listan.",
       "find_rows": "Etsii taulukon rivejä, laskee ne ja summaa ne.",
       "save_rows": "Lisää rivejä taulukkoon tai muuttaa niitä, lisäämättä samaa kahdesti.",
@@ -12824,8 +12861,11 @@
       "delete_requests": "Poistaa pyynnöt, jotka pyydät sitä poistamaan, esimerkiksi kopiot pyynnöstä, jonka lähetit useita kertoja, jokainen vastauksineen ja vaiheineen. Tämä on lopullista, ja se näyttää sinulle listan ensin. Mitä ne loivat, kuten tiedostot tai tehtävät, ja muistosi säilyvät. Se ei voi poistaa pyyntöä, johon se vastaa, eikä sellaista, joka on vielä työn alla.",
       "old_server_look": "Listaa kansioita, lukee tiedostoja ja lokitiedostoja ja kysyy palveluilta ja vanhalta avustajalta, miten heillä menee, palvelimella, jonka avaimen annoit tuonnissa. Vain suljetun listan komentoja, jotka lukevat eivätkä muuta mitään. Tiedostoja, jotka sisältävät avaimia ja salasanoja, ei koskaan lueta, ja se, mikä näyttää sellaiselta vastauksessa, piilotetaan. Se on olemassa vain tuonnista aloittamassasi keskustelussa, kunnes sen avain poistetaan, enintään päivän kuluttua.",
       "old_server_change": "Suorittaa komennon, joka ei ole vain lukevien listalla: vanhan avustajan pysäyttäminen, sen uudelleenkäynnistäminen, sen vienti tai mikä tahansa muu. Luet koko komennon ensin, ja jokainen odottaa vastaustasi, ellet antanut Bragnanin pysäyttää, käynnistää uudelleen, viedä ja kopioida itse, kun teit avaimen. Sitä, mitä se tekee siellä, ei voi peruuttaa Bragnanista. Enintään {$oldServerCommands} komentoa suoritetaan yhdellä palvelimella.",
-      "old_server_fetch": "Arkistoi vanhan palvelimen kansion, tuo sen tänne SSH:n yli ja tuo sen: muistot, keskustelut, taidot, tiedostot, tehtävät ja automaatiot, jotka pysyvät pysäytettyinä. Löydetyt avaimet ja salasanat odottavat sinua tuonnin näytöllä. Kaiken, mitä se toi, voi poistaa kokonaan uudelleen samalta näytöltä.",
+      "old_server_fetch": "Arkistoi vanhan palvelimen kansion sen Docker-kontista, kun se ajaa sellaisessa, ja tuo sen tänne SSH:n kautta. Siitä ei tuoda mitään: lista löydetyistä odottaa sinua tuonnin näytöllä, jossa poistat valinnan niistä, joita et halua, ja painat Tuo. Arkisto, jonka jätät sinne, poistetaan vuorokauden kuluttua.",
       "old_server_leave": "Lopettaa työn vanhalla palvelimella ja poistaa sen avaimen Bragnanista. Sinne ei voi enää ottaa yhteyttä, ellet tee toista avainta tuonnissa.",
+      "old_server_ask": "Kysyy avustajalta, jonka jätät, yhden kysymyksen, aina saman: mitä se ajaa, mihin se säilyttää asioita ja mikä ei toimisi muualla. Kysymys pyytää sitä olemaan muuttamatta mitään ja antamatta salasanaa. Se vastaa omalla mallillaan, joten se käyttää tiliään siellä. Sinulta kysytään ensin, ellet antanut Bragnanin tehdä yksinkertaisia asioita yksin avainta tehdessäsi.",
+      "import_look": "Lukee listan siitä, mitä tuonti sisältää, ja ennen kuin painat Tuo, sen arkiston tiedostot, kuten skriptin, jota vanha avustajasi ajoi. Tiedostoja, joissa on avaimia ja salasanoja, ei koskaan lueta, ja sellaiselta näyttävä piilotetaan. Se on käytettävissä vain siinä keskustelussa, joka hoitaa kyseistä tuontia.",
+      "import_say": "Kirjoittaa tuonnin näytölle, toimiiko kaikki täällä ja mikä ei. Se ei tuo mitään: vain sinä voit painaa Tuo. Se on käytettävissä vain siinä keskustelussa, joka hoitaa kyseistä tuontia.",
       "list_tables": "Lukee taulukoidesi ja tiloissasi jaettujen taulukoiden nimet, niiden rivimäärät ja yhden taulukon sarakkeet. Se ei muuta mitään.",
       "find_rows": "Etsii yhden taulukkosi rivejä ehdoilla, sanoilla ja järjestyksellä, tai laskee ne ja summaa niiden luvut. Se lukee taulukoitasi ja tiloissasi jaettuja, eikä muuta mitään.",
       "save_rows": "Lisää rivejä yhteen taulukkoosi tai muuttaa olemassa olevia: kaikki tai ei yhtään, jos yksi on virheellinen. Jo olemassa oleva rivi muutetaan sen sijaan, että se lisättäisiin uudelleen. Jokainen muutos jää rivin historiaan yhdessä sen tehneen pyynnön kanssa. Jaetussa tilassa muut näkevät sen. Salasana tai avain hylätään.",
@@ -13950,9 +13990,9 @@
       },
       "feature_import_assistant": {
         "name": "Muutto avustajan avulla",
-        "about": "Tuonnissa henkilö voi antaa Bragnanin huolehtia vanhan avustajansa palvelimesta SSH:n yli, avaimella, joka kestää päivän. Se kysyy heiltä ennen kuin se muuttaa siellä mitään, elleivät he anna sen tehdä yksinkertaisia asioita yksin. Kansion hakeminen SSH:n yli on silti mahdollista kummassakin tapauksessa.",
+        "about": "Tuonnissa Bragnan katsoo löydettyjä asioita, kertoo, mikä toimii täällä ja mikä ei, ja saattaa työn valmiiksi, kun se on tuotu. Henkilö voi myös antaa sen hoitaa vanhan avustajansa palvelinta SSH:n kautta avaimella, joka kestää vuorokauden. Se kysyy häneltä ennen kuin se muuttaa mitään siellä, ellei hän anna sen tehdä yksinkertaisia asioita yksin. Tiedoston tai kansion tuonti on mahdollista kummassakin tapauksessa.",
         "value_on": "Päällä: tarjotaan tuonnissa",
-        "value_off": "Pois: kansio voidaan silti hakea"
+        "value_off": "Pois: tiedoston tai kansion voi silti tuoda"
       },
       "feature_tables": {
         "name": "Taulukot",
