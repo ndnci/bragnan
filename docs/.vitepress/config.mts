@@ -115,6 +115,7 @@ export default defineConfig({
           },
           { text: "API", link: "/reference/api" },
           { text: "Architecture", link: "/architecture/overview" },
+          { text: "Changelog", link: "/changelog" },
           ...(cloudUrl ? [{ text: "Managed hosting", link: cloudUrl }] : []),
         ],
         sidebar: { "/": sidebar },

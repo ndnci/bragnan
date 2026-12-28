@@ -11,7 +11,7 @@ its Conventional Commits.
   and what happens when the computer sleeps. ([Installing](https://github.com/ndnci/bragnan/blob/main/docs/operations/install.md))
 - The installer recognises WSL, macOS and Git Bash, and says what to do there instead of stopping halfway.
 - **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
-- The menu of the documentation is sorted by subject.
+- The menu of the documentation is sorted by subject, and the changelog is at the top of every page, at `/changelog`.
 
 ## 0.24.0 — 2026-12-28
 
