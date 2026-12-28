@@ -102,7 +102,7 @@ fn change(id: &str, values: Value) -> String {
 #[tokio::test]
 async fn a_search_for_a_setting_gives_the_best_first_and_says_when_there_is_none() {
     let db = fresh_db().await;
-    let (admin, _) = people(&db).await;
+    let (admin, ada) = people(&db).await;
 
     // The best first, and nothing that barely fits beside it.
     let found = said(
@@ -128,9 +128,9 @@ async fn a_search_for_a_setting_gives_the_best_first_and_says_when_there_is_none
     assert!(found.len() < 3_500, "{}", found.len());
     // A site refuses the server: what gives it another address is found by the problem, with what to do about it.
     for query in ["IP address", "website blocked"] {
-        let found = said(&db, admin, FIND_SETTINGS, json!({ "query": query })).await;
+        let found = said(&db, ada, FIND_SETTINGS, json!({ "query": query })).await;
         assert!(found.contains("(/account/ways-out)"), "{query}: {found}");
-        let found = said(&db, admin, ABOUT, json!({ "query": query })).await;
+        let found = said(&db, ada, ABOUT, json!({ "query": query })).await;
         assert!(found.contains("(/account/ways-out)"), "{query}: {found}");
     }
 }
