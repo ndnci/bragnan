@@ -756,6 +756,21 @@ One question with answers to press, sent back to you as the next message.
 ```
 ````
 
+An answer that needs something from you says so in `asks`, with the fields of a [form](#viewform). Press it, and its fields open under it; your message leaves once
+they are filled in. In the terminal they are asked one after the other. A chat app sends the words of the button, and the assistant then asks for the rest.
+
+````text
+```view:choices
+{
+  "question": "How do we go on?",
+  "options": [
+    { "label": "I give you my email", "asks": [{ "label": "Email address", "type": "text" }] },
+    { "label": "Later" }
+  ]
+}
+```
+````
+
 ### `view:quiz`
 
 Questions to learn with, checked at once.

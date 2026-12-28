@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Answers
+- **A proposed answer asks for what it needs.** When you press "I give you my email", a field opens under it, and your message leaves with the address in
+  it. Before, only the words of the button were sent. On the web, on the phone and in the terminal.
+  ([Questions with answers to press](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#viewchoices))
+
 ### Web search
 - **Fixed:** the search engine installed with Bragnan (SearXNG) could find nothing at all, because the few general engines it asked refuse the addresses
   of many servers. It now asks Yahoo, Bing and Mwmbl too. Nothing to do: it comes with the update.

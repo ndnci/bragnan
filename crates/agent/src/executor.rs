@@ -548,7 +548,9 @@ static VIEWS: LazyLock<String> = LazyLock::new(|| {
          cards in a list, each with a quantity, and a total. Figures that change over time or that add up: \
          chart; two to four that matter: stats. Something to do in order: steps. Dates: timeline or \
          calendar. Places: map. A calculation with something to vary: controls. A question back with a \
-         few answers: choices. A page to keep: document. No view for small talk, for one fact or for what \
+         few answers: choices, where an answer that gives you something has it in asks. When a message says that it \
+         gives you something and it is not there, they pressed such an answer: ask for it with a form, and do not say \
+         that it is missing. A page to keep: document. No view for small talk, for one fact or for what \
          one or two sentences say, and rarely more than two in an answer. A view is a fenced block whose \
          language is view:NAME and whose body is one JSON object, such as\n\
          ```view:facts\n{{\"items\": [{{\"label\": \"Platform\", \"value\": \"4\"}}]}}\n```\n\
