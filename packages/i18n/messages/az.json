@@ -8392,7 +8392,7 @@
       "unnamedTopic": "Adsız mövzu",
       "outside": "Hər hansı bir mövzudan kənar",
       "private": "Şəxsi söhbətinizdə",
-      "since": "{date} tarixindən birləşdirilib",
+      "since": "{date} birləşdirilib",
       "used": "Son mesaj {date}",
       "answers": "Köməkçinizin cavab verdiyi şeylər",
       "all": "Hər mesaj",
@@ -12202,7 +12202,7 @@
         "diverged": "Kimsə GitHub-da branch-i dəyişdi: Bragnan öz başına onun üzərinə göndərmir.",
         "failed": "Son göndərmə uğursuz oldu: səbəbini aşağıda görün."
       },
-      "pushedLine": "Reviziya {revision} {date} tarixində göndərildi",
+      "pushedLine": "Reviziya {revision} {date} göndərildi",
       "notPushed": "Hələ göndərilməyib",
       "behind": "reviziya {revision} gözləyir",
       "open": "Açıq",

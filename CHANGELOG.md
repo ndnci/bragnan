@@ -29,6 +29,10 @@ its Conventional Commits.
 - **Fixed:** after a text made to steer the assistant, an address that you did not give is asked about even if you had allowed any address.
 - **Fewer doubts for nothing.** The second look read your last message alone. "Try again" now goes on with what you said before.
 
+### Languages
+- **Fixed:** times such as "6 hours ago" were joined to words made for a date ("used on 6 hours ago"). This is put right in ten languages, on
+  the screens of APIs, banks, email, calendars, contacts and others. The permission of a bank now gives the day it ends.
+
 ### Server
 - **Fixed:** in **Administration → Server activity**, the chart of the disk over thirty days had no readable date.
 

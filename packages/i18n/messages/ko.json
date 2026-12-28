@@ -8392,7 +8392,7 @@
       "unnamedTopic": "이름 없는 주제",
       "outside": "주제 외부",
       "private": "비공개 채팅",
-      "since": "{date}에 연결됨",
+      "since": "{date} 연결됨",
       "used": "마지막 메시지 {date}",
       "answers": "어시스턴트가 답변하는 대상",
       "all": "모든 메시지",

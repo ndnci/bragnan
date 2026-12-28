@@ -3,7 +3,7 @@
 import { Button, FileButton, TextInput } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { IconBuildingBank, IconFileText, IconLink, type Icon } from "@tabler/icons-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { ApiError } from "@bragnan/sdk";
 import { confirmAction } from "@/components/Confirm";
@@ -205,6 +205,7 @@ function SourceRow({
   onRename: () => void;
 }) {
   const t = useTranslations("bank");
+  const format = useFormatter();
   const ago = useRelativeTime();
   const notify = useNotify();
   const sync = useSyncBankSource();
@@ -232,7 +233,9 @@ function SourceRow({
               t(`kinds.${s.kind}`),
               s.bank !== s.label && s.bank,
               s.synced_at && t(isFile ? "given" : "read", { date: ago(s.synced_at) }),
-              !isFile && s.valid_until && t("until", { date: ago(s.valid_until) }),
+              !isFile &&
+                s.valid_until &&
+                t("until", { date: format.dateTime(new Date(s.valid_until), { dateStyle: "medium" }) }),
             ]
               .filter(Boolean)
               .join(" · ")}

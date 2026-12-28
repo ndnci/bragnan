@@ -8516,7 +8516,7 @@
     "checkOf": "{name} controleren",
     "remove": "{name} verwijderen",
     "removeConfirm": "{name} verwijderen? Je assistent zal het niet meer gebruiken. De sleutel blijft in je kluis.",
-    "used": "gebruikt op {date}",
+    "used": "gebruikt {date}",
     "keyIn": "Sleutel bewaard in jouw kluis, in",
     "checked": {
       "ok": "{name} antwoordt en accepteert de sleutel",
@@ -9293,7 +9293,7 @@
     "added": "Server toegevoegd",
     "enabled": "In gebruik",
     "check": "Controleren",
-    "checked": "gecontroleerd op {date}",
+    "checked": "gecontroleerd {date}",
     "remove": "{name} verwijderen",
     "removeConfirm": "{name} verwijderen? Je assistent stopt met het gebruik van de tools.",
     "tools": "{count, plural, =0 {Geen tools} one {# tool} other {# tools}}",
@@ -12093,7 +12093,7 @@
     "disconnect": "Verbinding verbreken",
     "disconnectConfirm": "Het GitHub-account {login} verbreken? Bragnan vergeet de token en GitHub trekt deze in. App-ontwerpen worden niet meer gepusht.",
     "disconnected": "GitHub-verbinding verbroken",
-    "synced": "Repositories gecontroleerd op {date}",
+    "synced": "Repositories gecontroleerd {date}",
     "status": {
       "active": "Verbonden",
       "needs_reconnect": "Opnieuw verbinden"
