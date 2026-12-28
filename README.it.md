@@ -62,21 +62,28 @@ hardware. Non invia nulla su di te o su ciò che fai alle persone che lo creano.
 dice loro una volta alla settimana che esiste un'installazione in più: [un numero casuale e la sua
 versione](docs/operations/install-count.md), nient'altro.
 
-<!-- from a87c3da18d78 -->
+<!-- from a2811940f50b -->
 ## Avvio rapido
 
-**[Prova la demo](https://docs.bragnan.com/demo/)** prima, nel tuo browser: l'interfaccia reale con dati fittizi, niente da installare.
+**[Prova la demo](https://docs.bragnan.com/demo/)** per prima cosa, nel browser: l'interfaccia reale con
+dati fittizi, niente da installare.
 
-**Preferisci non gestire un server?** [Bragnan Cloud](https://www.bragnan.com) è l'hosting gestito di questo stesso software open-source: installato, aggiornato e sottoposto a backup per te. L'auto-hosting rimane gratuito e completo; nulla in questo repository dipende dal servizio ospitato.
+**Preferisci non avviare un server?** [Bragnan Cloud](https://www.bragnan.com) è l'hosting gestito di questo
+stesso software open source: installato, aggiornato e con backup gestiti per te. L'hosting autonomo resta gratuito e
+completo; nulla in questo repository dipende dal servizio gestito.
 
-**Provalo con un solo comando**, con Docker su qualsiasi macchina: PostgreSQL, l'API, il worker e l'app web in un unico contenitore, tutto in un unico volume.
+**Provalo con un solo comando**, con Docker su qualsiasi macchina: PostgreSQL, l'API, il worker e la
+web app in un unico container, tutto in un unico volume.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-Poi apri `http://localhost:3000`. Vedi [Tutto in un contenitore](docs/operations/all-in-one.md).
+Poi apri `http://localhost:3000`. Vedi [Tutto in un unico container](docs/operations/all-in-one.md).
+
+**Sul tuo PC**, senza affittare un server: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) o [Linux](docs/operations/install-linux.md).
 
 **Su un server, con il tuo dominio e HTTPS:**
 
@@ -92,21 +99,29 @@ Lo stesso installer, direttamente dall'ultima release su GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com reindirizza solo a quel file, e l'installer si verifica comunque rispetto agli `SHA256SUMS` della release.
+get.bragnan.com reindirizza solo a quel file e l'installer verifica in ogni caso la propria
+integrità rispetto a `SHA256SUMS` della release.
 </details>
 
-L'installer chiede il dominio, controlla la macchina, offre di installare Docker se manca, installa accanto a qualsiasi cosa già in esecuzione, ottiene un certificato, crea il primo amministratore e termina con l'indirizzo da aprire. Preferisci controllare prima di eseguire? La [guida all'installazione](https://docs.bragnan.com/operations/install) mostra come verificare prima lo script e la sua firma, e ogni opzione (`check` si limita a guardare; `--dry-run` mostra cosa farebbe).
+L'installer chiede il dominio, controlla la macchina, propone di installare Docker se manca,
+si installa accanto a ciò che già gira lì, ottiene un certificato, crea il primo amministratore
+e termina mostrando l'indirizzo da aprire. Preferisci controllare prima di eseguirlo? La
+[guida all'installazione](https://docs.bragnan.com/operations/install) mostra come verificare prima lo script
+e la sua firma, e ogni opzione (`check` controlla soltanto; `--dry-run` mostra cosa
+farebbe).
 
-| | Un contenitore | Installer |
+| | Un container | Installer |
 |---|---|---|
-| Necessita | qualsiasi motore di container | Linux, Docker con Compose (offerto) |
-| HTTPS | il tuo proxy o piattaforma | Caddy, o il tuo proxy |
-| Sandbox di codice, browser, voce | no | sì |
-| Servizi induriti uno per uno | no | sì |
+| Requisiti | qualsiasi motore per container | Linux, Docker con Compose (proposto) |
+| HTTPS | il tuo proxy o la tua piattaforma | Caddy, o il tuo proxy |
+| Sandbox del codice, browser, voce | no | sì |
+| Servizi rafforzati uno per uno | no | sì |
 
-I template per **Coolify**, **Dokploy** e **OpenShip** si trovano in [`deploy/platforms`](deploy/platforms): vedi [la guida alle piattaforme](docs/operations/platforms.md).
+I template per **Coolify**, **Dokploy** e **OpenShip** sono in
+[`deploy/platforms`](deploy/platforms): vedi [la guida alle piattaforme](docs/operations/platforms.md).
 
-A riposo i quattro servizi usano insieme circa 150 MiB di memoria; vedi [Utilizzo delle risorse](docs/operations/resources.md) per le misurazioni a riposo e sotto carico.
+A riposo i quattro servizi usano insieme circa 150 MiB di memoria; vedi
+[Uso delle risorse](docs/operations/resources.md) per le misurazioni a riposo e sotto carico.
 
 <!-- from a79f434873e9 -->
 ## Trasferimento da un altro assistente

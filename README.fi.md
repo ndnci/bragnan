@@ -62,51 +62,53 @@ laitteistollasi. Se ei lähetä mitään sinusta tai tekemisistäsi sen tekijöi
 kertoo heille kerran viikossa, että yksi asennus lisää on olemassa: [satunnainen numero ja sen
 versio](docs/operations/install-count.md), ei muuta.
 
-<!-- from a87c3da18d78 -->
+<!-- from a2811940f50b -->
 ## Pika-aloitus
 
-**[Kokeile demoa](https://docs.bragnan.com/demo/)** ensin selaimessasi: oikea käyttöliittymä, jossa on kuvitteellista dataa, eikä mitään tarvitse asentaa.
+**[Kokeile demoa](https://docs.bragnan.com/demo/)** ensin selaimessasi: oikea käyttöliittymä kuvitteellisella datalla, mitään ei tarvitse asentaa.
 
-**Etkö halua pyörittää palvelinta?** [Bragnan Cloud](https://www.bragnan.com) on tämän saman avoimen lähdekoodin ohjelmiston hallinnoitu isännöinti: asennettu, päivitetty ja varmuuskopioitu puolestasi. Itseisännöinti on edelleen ilmaista ja täydellistä; mikään tässä repositoriossa ei riipu isännöidystä palvelusta.
+**Etkö halua pyörittää palvelinta?** [Bragnan Cloud](https://www.bragnan.com) on tämän saman avoimen lähdekoodin ohjelmiston hallinnoitu hostingpalvelu: asennettu, päivitetty ja varmuuskopioitu puolestasi. Itse isännöinti pysyy ilmaisena ja täydellisenä; mikään tässä tietovarastossa ei riipu hostingpalvelusta.
 
-**Kokeile yhdellä komennolla** Dockerilla millä tahansa koneella: PostgreSQL, API, työntekijä ja verkkosovellus yhdessä kontissa, kaikki yhdessä taltiossa.
+**Kokeile yhdellä komennolla** Dockerilla millä tahansa koneella: PostgreSQL, API, worker ja verkkosovellus yhdessä kontissa, kaikki yhdessä taltiossa.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
 Avaa sitten `http://localhost:3000`. Katso [Kaikki yhdessä kontissa](docs/operations/all-in-one.md).
 
-**Palvelimella, omalla verkkotunnuksella ja HTTPS:llä:**
+**Omalla tietokoneellasi** ilman vuokrattavaa palvelinta: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) tai [Linux](docs/operations/install-linux.md).
+
+**Palvelimella, omalla verkkotunnuksellasi ja HTTPS:llä:**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>get.bragnan.com ei vastaa?</summary>
+<details><summary>Eikö get.bragnan.com vastaa?</summary>
 
-Sama asennusohjelma, suoraan GitHubin uusimmasta versiosta:
+Sama asentaja suoraan GitHubin uusimmasta julkaisusta:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com ohjaa vain tuohon tiedostoon, ja asennusohjelma tarkistaa itsensä julkaisun `SHA256SUMS`-tiedostoa vastaan joka tapauksessa.
+get.bragnan.com ohjaa vain siihen tiedostoon, ja asentaja tarkistaa itsensä julkaisun `SHA256SUMS`-tiedostoa vasten kummassakin tapauksessa.
 </details>
 
-Asennusohjelma kysyy verkkotunnusta, tarkistaa koneen, tarjoaa Dockerin asennusta, jos se puuttuu, asentaa sen viereen, mitä siellä jo pyörii, hakea varmenteen, luo ensimmäisen ylläpitäjän ja päättyy osoitteeseen, joka avataan. Haluatko tarkistaa ensin? [Asennusohje](https://docs.bragnan.com/operations/install) näyttää, miten skripti ja sen allekirjoitus tarkistetaan ensin, ja jokainen vaihtoehto (`check` vain tarkistaa; `--dry-run` näyttää, mitä se tekisi).
+Asentaja kysyy verkkotunnuksen, tarkistaa koneen, tarjoaa asentaa Dockerin, jos se puuttuu, asentaa sen jo siellä pyörivän rinnalle, hankkii sertifikaatin, luo ensimmäisen ylläpitäjän ja päättyy osoitteeseen, jonka avaat. Haluatko tarkistaa ennen ajoa? [Asennusopas](https://docs.bragnan.com/operations/install) näyttää, miten skripti ja sen allekirjoitus tarkistetaan ensin, ja kaikki valinnat (`check` vain katsoo; `--dry-run` näyttää, mitä se tekisi).
 
-| | Yksi kontti | Asennusohjelma |
+| | Yksi kontti | Asentaja |
 |---|---|---|
-| Tarvitsee | minkä tahansa konttiohjelmiston | Linux, Docker Compose (tarjotaan) |
+| Tarvitsee | minkä tahansa konttimoottorin | Linux, Docker ja Compose (tarjotaan) |
 | HTTPS | oma välityspalvelin tai alusta | Caddy tai oma välityspalvelin |
 | Koodihiekkalaatikko, selain, ääni | ei | kyllä |
 | Palvelut kovennettu yksitellen | ei | kyllä |
 
-**Coolify**-, **Dokploy**- ja **OpenShip**-mallit löytyvät [`deploy/platforms`](deploy/platforms)-kansiosta: katso [alustojen opas](docs/operations/platforms.md).
+Mallit Coolifylle, Dokploylle ja OpenShipille ovat kansiossa [`deploy/platforms`](deploy/platforms): katso [alustojen opas](docs/operations/platforms.md).
 
-Levossa neljä palvelua käyttävät yhteensä noin 150 MiB muistia; katso [Resurssien käyttö](docs/operations/resources.md) mittauksista levossa ja kuormituksen alla.
+Lepotilassa neljä palvelua käyttää yhdessä noin 150 MiB muistia; katso [Resurssien käyttö](docs/operations/resources.md) -kohdasta mittaukset lepotilassa ja kuormituksessa.
 
 <!-- from a79f434873e9 -->
 ## Siirtyminen toisesta avustajasta

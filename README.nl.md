@@ -62,21 +62,28 @@ hardware. Het stuurt niets over jou of wat je doet naar de mensen die het maken.
 het hen één keer per week dat er nog een installatie bestaat: [een willekeurig getal en de
 versie](docs/operations/install-count.md), niets anders.
 
-<!-- from a87c3da18d78 -->
+<!-- from a2811940f50b -->
 ## Snel aan de slag
 
-**[Probeer de demo](https://docs.bragnan.com/demo/)** eerst, in je browser: de echte interface met fictieve gegevens, niets te installeren.
+**[Probeer eerst de demo](https://docs.bragnan.com/demo/)** in je browser: de echte interface met
+fictieve gegevens, niets te installeren.
 
-**Liever geen server draaien?** [Bragnan Cloud](https://www.bragnan.com) is de beheerde hosting van dezezelfde open-source software: voor jou geïnstalleerd, bijgewerkt en geback-upt. Zelf hosten blijft gratis en volledig; niets in deze repository is afhankelijk van de gehoste dienst.
+**Liever geen server draaien?** [Bragnan Cloud](https://www.bragnan.com) is de beheerde hosting van
+deze open-source software: voor je geïnstalleerd, bijgewerkt en van back-ups voorzien. Zelf hosten blijft gratis en
+volledig; niets in deze repository hangt af van de gehoste dienst.
 
-**Probeer het met één commando**, met Docker op elke machine: PostgreSQL, de API, de worker en de webapp in één container, alles in één volume.
+**Probeer het met één commando**, met Docker op elke machine: PostgreSQL, de API, de worker en de
+webapp in één container, alles in één volume.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
 Open dan `http://localhost:3000`. Zie [Alles in één container](docs/operations/all-in-one.md).
+
+**Op je eigen pc**, zonder server te huren: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) of [Linux](docs/operations/install-linux.md).
 
 **Op een server, met je domein en HTTPS:**
 
@@ -84,29 +91,34 @@ Open dan `http://localhost:3000`. Zie [Alles in één container](docs/operations
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>get.bragnan.com reageert niet?</summary>
+<details><summary>Antwoordt get.bragnan.com niet?</summary>
 
-Dezelfde installer, rechtstreeks van de nieuwste release op GitHub:
+Dezelfde installer, rechtstreeks uit de nieuwste release op GitHub:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com verwijst alleen door naar dat bestand, en de installer controleert zichzelf hoe dan ook tegen de `SHA256SUMS` van de release.
+get.bragnan.com verwijst alleen naar dat bestand, en de installer controleert zichzelf hoe dan ook aan de hand van de
+`SHA256SUMS` van de release.
 </details>
 
-De installer vraagt naar het domein, controleert de machine, biedt aan om Docker te installeren als het ontbreekt, installeert naast wat er al draait, haalt een certificaat op, maakt de eerste beheerder aan en eindigt met het adres om te openen. Liever eerst controleren voordat je het uitvoert? De [installatiehandleiding](https://docs.bragnan.com/operations/install) laat zien hoe je het script en de handtekening eerst kunt verifiëren, en elke optie (`check` kijkt alleen; `--dry-run` laat zien wat het zou doen).
+De installer vraagt om het domein, controleert de machine, biedt aan om Docker te installeren als het ontbreekt,
+installeert naast wat er al draait, regelt een certificaat, maakt de eerste beheerder aan en eindigt met het adres om te openen. Wil je eerst controleren voordat je het uitvoert? De
+[installatiegids](https://docs.bragnan.com/operations/install) laat zien hoe je eerst het script en de handtekening controleert, en licht elke optie toe (`check` kijkt alleen; `--dry-run` laat zien wat het zou doen).
 
 | | Eén container | Installer |
 |---|---|---|
-| Benodigdheden | elke container-engine | Linux, Docker met Compose (aangeboden) |
+| Vereist | een container-engine naar keuze | Linux, Docker met Compose (wordt aangeboden) |
 | HTTPS | je proxy of platform | Caddy, of je proxy |
 | Code-sandbox, browser, spraak | nee | ja |
-| Diensten één voor één beveiligd | nee | ja |
+| Diensten stuk voor stuk gehard | nee | ja |
 
-Sjablonen voor **Coolify**, **Dokploy** en **OpenShip** staan in [`deploy/platforms`](deploy/platforms): zie [de platformsgids](docs/operations/platforms.md).
+Sjablonen voor **Coolify**, **Dokploy** en **OpenShip** staan in
+[`deploy/platforms`](deploy/platforms): zie [de platformgids](docs/operations/platforms.md).
 
-In rust gebruiken de vier diensten samen ongeveer 150 MiB geheugen; zie [Resourcegebruik](docs/operations/resources.md) voor metingen in rust en onder belasting.
+In rust gebruiken de vier diensten samen ongeveer 150 MiB geheugen; zie
+[Resourcegebruik](docs/operations/resources.md) voor metingen in rust en onder belasting.
 
 <!-- from a79f434873e9 -->
 ## Verhuizen van een andere assistent

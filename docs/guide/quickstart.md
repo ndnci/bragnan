@@ -9,12 +9,17 @@ With Docker (or Podman) on any machine, one container holds PostgreSQL, the API,
 the web app, with everything in one volume:
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/<owner>/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/<owner>/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
 Open `http://localhost:3000` and sign in. [All in one container](../operations/all-in-one.md)
 covers settings, backups and updates.
+
+## On your own computer
+
+Your PC can be the home of your Bragnan, with no server to rent: see [Windows](../operations/install-windows.md),
+[Mac](../operations/install-mac.md) or [Linux](../operations/install-linux.md). It answers while the PC is on.
 
 ## On a server, with your domain
 

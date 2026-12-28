@@ -74,11 +74,14 @@ complete; nothing in this repository depends on the hosted service.
 web app in one container, everything in one volume.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
 Then open `http://localhost:3000`. See [All in one container](docs/operations/all-in-one.md).
+
+**On your own PC**, with no server to rent: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) or [Linux](docs/operations/install-linux.md).
 
 **On a server, with your domain and HTTPS:**
 

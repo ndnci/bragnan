@@ -249,6 +249,34 @@ in_container -- "$dry"
 check "with the Docker of the machine, nothing changes" quiet_about "BRAGNAN_DOCKER_SOCKET"
 rm "$tmp/www/bragnan-deploy-9.9.9.tar.gz" "$tmp/www/SHA256SUMS"
 
+echo "A PC"
+# The kernel and the system are said by uname; systemd by a folder.
+stand_in uname <<'EOF'
+#!/bin/bash
+case "$1" in
+  -s) echo "${FAKE_SYSTEM:-Linux}" ;;
+  -r) echo "${FAKE_KERNEL:-6.12.0}" ;;
+  *) exec /usr/bin/uname "$@" ;;
+esac
+EOF
+wsl2="FAKE_KERNEL=6.6.87.2-microsoft-standard-WSL2"
+pc="/fake/install.sh check </dev/null; echo exit=\$?"
+in_container FAKE_SYSTEM=Darwin -- "$pc"
+check "on a Mac, it stops at once" says "exit=1"
+check "and says where its own way is" says "/operations/install-mac"
+in_container FAKE_SYSTEM=MINGW64_NT-10.0-26100 -- "$pc"
+check "in Git Bash, it says where the way of Windows is" says "/operations/install-windows"
+in_container "$wsl2" -- "mkdir -p /run/systemd/system; $pc"
+check "in WSL 2, it goes on" says "Windows, in WSL 2"
+check "and finds nothing wrong with it" quiet_about "systemd is off"
+in_container "$wsl2" -- "$pc"
+check "without systemd, it says how to turn it on" says "systemd=true in /etc/wsl.conf"
+in_container FAKE_KERNEL=4.4.0-26100-Microsoft WSL_DISTRO_NAME=Ubuntu -- "mkdir -p /run/systemd/system; $pc"
+check "WSL 1 is refused, with the command that moves it" says "wsl --set-version Ubuntu 2"
+in_container -- "$pc"
+check "a Linux computer hears nothing of Windows" quiet_about "WSL"
+rm "$tmp/bin/uname"
+
 echo "The domain"
 look="/fake/install.sh check --domain ai.example.org </dev/null; cat /tmp/calls 2>/dev/null; true"
 in_container FAKE_LOCAL=203.0.114.7 -- "$look"

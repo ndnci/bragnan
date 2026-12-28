@@ -56,51 +56,53 @@
 
 Bragnan은 직접 호스팅하는 비서입니다. 당신에게 중요한 것을 기억하고, 파일, 작업, 캘린더, 메일과 함께 작동하며, 외부에 영향을 미치는 작업을 수행하기 전에 먼저 묻습니다. Docker가 설치된 Linux 서버 하나에서 실행되며, 데이터는 당신의 PostgreSQL과 볼륨에 보관하고, 연결한 모델 제공자(당신의 키를 사용하는 호스팅 모델 또는 자체 하드웨어의 Ollama)와 대화합니다. 당신이나 당신이 하는 일에 대한 정보를 제작자에게 보내지 않습니다. 비서가 요청할 때 동의하면, 일주일에 한 번 설치가 하나 더 있다는 사실, 즉 [무작위 숫자와 버전](docs/operations/install-count.md)을 알립니다. 그 외에는 아무것도 보내지 않습니다.
 
-<!-- from a87c3da18d78 -->
+<!-- from a2811940f50b -->
 ## 빠른 시작
 
-**[데모 사용해보기](https://docs.bragnan.com/demo/)**를 먼저 브라우저에서 실행해 보세요. 실제 인터페이스에 가상 데이터가 있으며, 설치할 필요가 없습니다.
+먼저 브라우저에서 **[데모를 사용해 보세요](https://docs.bragnan.com/demo/)**: 가상의 데이터로 실제 인터페이스를 확인할 수 있고, 설치할 것은 없습니다.
 
-**서버를 직접 운영하지 않으시겠어요?** [Bragnan Cloud](https://www.bragnan.com)는 동일한 오픈소스 소프트웨어의 관리형 호스팅입니다. 설치, 업데이트, 백업이 모두 처리됩니다. 자체 호스팅은 무료이며 완전한 기능을 제공합니다. 이 저장소의 어떤 것도 호스팅 서비스에 의존하지 않습니다.
+**서버를 직접 운영하고 싶지 않으신가요?** [Bragnan Cloud](https://www.bragnan.com)는 바로 이 오픈소스 소프트웨어를 관리형으로 호스팅하는 서비스입니다. 설치, 업데이트, 백업을 대신 해 드립니다. 셀프 호스팅은 계속 무료이고 모든 기능을 갖추고 있으며, 이 저장소의 어떤 부분도 호스팅 서비스에 의존하지 않습니다.
 
-**한 줄 명령어로 시도해 보세요**. Docker가 있는 모든 머신에서 PostgreSQL, API, 워커, 웹 앱이 하나의 컨테이너에, 모든 것이 하나의 볼륨에 포함됩니다.
+**어떤 머신에서든 Docker로 명령 하나로 사용해 보세요**: PostgreSQL, API, 워커, 웹 앱이 하나의 컨테이너에 들어 있고, 모든 것이 하나의 볼륨에 있습니다.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-그런 다음 `http://localhost:3000`을 열어 보세요. [올인원 컨테이너](docs/operations/all-in-one.md)를 참고하세요.
+그다음 `http://localhost:3000`을 여세요. [하나의 컨테이너에 모두 담기](docs/operations/all-in-one.md)를 참고하세요.
 
-**서버에서 도메인과 HTTPS 사용하기:**
+**임대할 서버 없이 내 PC에서**: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) 또는 [Linux](docs/operations/install-linux.md).
+
+**서버에서 내 도메인과 HTTPS로 운영하려면:**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>get.bragnan.com이 응답하지 않나요?</summary>
+<details><summary>get.bragnan.com에 응답이 없나요?</summary>
 
-GitHub 최신 릴리스에서 바로 받을 수 있는 동일한 설치 프로그램입니다:
+GitHub의 최신 릴리스에서 바로 받는 동일한 설치 프로그램입니다:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com은 해당 파일로 리디렉션만 하며, 설치 프로그램은 어느 쪽이든 릴리스의 `SHA256SUMS`와 대조하여 자체 검증을 수행합니다.
+get.bragnan.com은 해당 파일로 리디렉션만 하며, 설치 프로그램은 어느 경로로 받든 릴리스의 `SHA256SUMS`로 자체 검증합니다.
 </details>
 
-설치 프로그램은 도메인을 물어보고, 머신을 확인하며, Docker가 없으면 설치를 제안하고, 기존에 실행 중인 것과 함께 설치되며, 인증서를 발급받고, 첫 번째 관리자를 생성한 후 열어야 할 주소를 알려줍니다. 실행 전에 확인하고 싶으신가요? [설치 가이드](https://docs.bragnan.com/operations/install)에서 스크립트와 서명을 먼저 확인하는 방법과 모든 옵션(`check`는 확인만, `--dry-run`은 예상 동작 표시)을 볼 수 있습니다.
+설치 프로그램은 도메인을 묻고, 머신을 점검하고, Docker가 없으면 설치를 제안하고, 이미 실행 중인 것 옆에 설치하고, 인증서를 발급하고, 첫 관리자를 만들고, 마지막에 열어 볼 주소를 알려 줍니다. 실행하기 전에 확인하고 싶으신가요? [설치 가이드](https://docs.bragnan.com/operations/install)에서 스크립트와 서명을 먼저 검증하는 방법과 모든 옵션(`check`는 확인만 하고, `--dry-run`은 수행할 작업을 보여 줍니다)을 확인할 수 있습니다.
 
-| | One container | Installer |
+| | 컨테이너 하나 | 설치 프로그램 |
 |---|---|---|
-| 필요 사항 | 모든 컨테이너 엔진 | Linux, Docker + Compose (제공됨) |
-| HTTPS | 자체 프록시 또는 플랫폼 | Caddy 또는 자체 프록시 |
+| 필요한 것 | 컨테이너 엔진 아무거나 | Linux, Docker와 Compose(설치 제안) |
+| HTTPS | 사용자의 프록시 또는 플랫폼 | Caddy 또는 사용자의 프록시 |
 | 코드 샌드박스, 브라우저, 음성 | 아니요 | 예 |
-| 서비스별 개별 강화 | 아니요 | 예 |
+| 서비스를 하나씩 보안 강화 | 아니요 | 예 |
 
 **Coolify**, **Dokploy**, **OpenShip**용 템플릿은 [`deploy/platforms`](deploy/platforms)에 있습니다. [플랫폼 가이드](docs/operations/platforms.md)를 참고하세요.
 
-대기 상태에서 네 서비스가 함께 약 150MiB의 메모리를 사용합니다. 대기 및 부하 상태의 측정값은 [리소스 사용량](docs/operations/resources.md)을 참고하세요.
+유휴 상태에서 네 서비스는 메모리를 합쳐 약 150 MiB 사용합니다. 유휴 상태와 부하 상태의 측정값은 [리소스 사용량](docs/operations/resources.md)을 참고하세요.
 
 <!-- from a79f434873e9 -->
 ## 다른 어시스턴트에서 이동하기

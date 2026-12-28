@@ -6,6 +6,13 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Bragnan on your own computer
+- **The documentation says how to install Bragnan on a PC**: one page each for Windows, macOS and Linux beside the one for a server, with what is included or not,
+  and what happens when the computer sleeps. ([Installing](https://github.com/ndnci/bragnan/blob/main/docs/operations/install.md))
+- The installer recognises WSL, macOS and Git Bash, and says what to do there instead of stopping halfway.
+- **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
+- The menu of the documentation is sorted by subject.
+
 ### Models
 - **You choose how much the models of Vercel AI Gateway think.** **Quick** and **Deep** now work with them as they do with OpenRouter. The small calls of
   Bragnan, such as finding a title, no longer wait for a model to think when it can answer without.

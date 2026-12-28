@@ -62,21 +62,28 @@ hardware. Não envia nada sobre si ou sobre o que faz às pessoas que o criam. S
 uma vez por semana que existe mais uma instalação: [um número aleatório e a sua
 versão](docs/operations/install-count.md), nada mais.
 
-<!-- from a87c3da18d78 -->
+<!-- from a2811940f50b -->
 ## Início rápido
 
-**[Experimente a demonstração](https://docs.bragnan.com/demo/)** primeiro, no seu navegador: a interface real com dados fictícios, nada a instalar.
+**[Experimente a demonstração](https://docs.bragnan.com/demo/)** primeiro, no seu navegador: a interface real com
+dados fictícios, sem nada para instalar.
 
-**Prefere não executar um servidor?** O [Bragnan Cloud](https://www.bragnan.com) é o alojamento gerido deste mesmo software de código aberto: instalado, atualizado e com cópias de segurança para si. O auto-alojamento continua gratuito e completo; nada neste repositório depende do serviço alojado.
+**Prefere não executar um servidor?** O [Bragnan Cloud](https://www.bragnan.com) é o alojamento gerido deste
+mesmo software de código aberto: instalado, atualizado e com cópia de segurança assegurada. O alojamento próprio continua gratuito e
+completo; nada neste repositório depende do serviço alojado.
 
-**Experimente com um único comando**, com Docker em qualquer máquina: PostgreSQL, a API, o worker e a aplicação web num único contentor, tudo num único volume.
+**Experimente com um único comando**, com Docker em qualquer máquina: PostgreSQL, a API, o worker e a
+aplicação web num único contentor, tudo num único volume.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-Depois abra `http://localhost:3000`. Consulte [Tudo num contentor](docs/operations/all-in-one.md).
+Depois abra `http://localhost:3000`. Consulte [Tudo num único contentor](docs/operations/all-in-one.md).
+
+**No seu próprio PC**, sem servidor para alugar: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) ou [Linux](docs/operations/install-linux.md).
 
 **Num servidor, com o seu domínio e HTTPS:**
 
@@ -92,21 +99,29 @@ O mesmo instalador, diretamente da versão mais recente no GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-O get.bragnan.com apenas redireciona para esse ficheiro, e o instalador verifica-se a si próprio contra os `SHA256SUMS` da versão de qualquer forma.
+O get.bragnan.com limita-se a redirecionar para esse ficheiro, e o instalador verifica a sua
+integridade face ao `SHA256SUMS` da versão de qualquer forma.
 </details>
 
-O instalador pergunta pelo domínio, verifica a máquina, oferece-se para instalar o Docker se estiver em falta, instala ao lado do que já estiver a correr, obtém um certificado, cria o primeiro administrador e termina no endereço a abrir. Prefere verificar antes de executar? O [guia de instalação](https://docs.bragnan.com/operations/install) mostra como verificar o script e a sua assinatura primeiro, e todas as opções (`check` apenas verifica; `--dry-run` mostra o que faria).
+O instalador pede o domínio, verifica a máquina, propõe instalar o Docker se este faltar,
+instala ao lado do que já estiver a correr, obtém um certificado, cria o primeiro administrador
+e termina com o endereço a abrir. Prefere verificar antes de executar? O
+[guia de instalação](https://docs.bragnan.com/operations/install) mostra como verificar primeiro o script
+e a respetiva assinatura, e todas as opções (`check` apenas verifica; `--dry-run` mostra o que
+faria).
 
 | | Um contentor | Instalador |
 |---|---|---|
-| Necessita | qualquer motor de contentores | Linux, Docker com Compose (oferecido) |
+| Requer | qualquer motor de contentores | Linux, Docker com Compose (oferecido) |
 | HTTPS | o seu proxy ou plataforma | Caddy, ou o seu proxy |
 | Sandbox de código, navegador, voz | não | sim |
-| Serviços endurecidos um a um | não | sim |
+| Serviços reforçados um a um | não | sim |
 
-Os modelos para **Coolify**, **Dokploy** e **OpenShip** estão em [`deploy/platforms`](deploy/platforms): consulte [o guia de plataformas](docs/operations/platforms.md).
+Os modelos para **Coolify**, **Dokploy** e **OpenShip** estão em
+[`deploy/platforms`](deploy/platforms): consulte [o guia das plataformas](docs/operations/platforms.md).
 
-Em repouso, os quatro serviços usam cerca de 150 MiB de memória no total; consulte [Uso de recursos](docs/operations/resources.md) para medições em repouso e sob carga.
+Em repouso, os quatro serviços utilizam cerca de 150 MiB de memória no total; consulte
+[Utilização de recursos](docs/operations/resources.md) para medições em repouso e sob carga.
 
 <!-- from a79f434873e9 -->
 ## Mudar de outro assistente

@@ -63,21 +63,23 @@ və ya etdikləriniz haqqında heç nəyi onu hazırlayanlara göndərmir. Əgə
 həftədə bir dəfə onlara daha bir quraşdırmanın mövcud olduğunu bildirir: [təsadüfi bir nömrə və
 onun versiyası](docs/operations/install-count.md), başqa heç nə.
 
-<!-- from a87c3da18d78 -->
-## Tez başlama
+<!-- from a2811940f50b -->
+## Sürətli başlanğıc
 
-**Əvvəlcə [demo versiyasını sınayın](https://docs.bragnan.com/demo/)** brauzerinizdə: real interfeys, uydurma məlumatlarla, heç nə quraşdırmağa ehtiyac yoxdur.
+Əvvəlcə brauzerinizdə **[Demonu sınayın](https://docs.bragnan.com/demo/)**: real interfeys, uydurma məlumatlarla, heç nə quraşdırmaq lazım deyil.
 
-**Server işlətmək istəmirsiniz?** [Bragnan Cloud](https://www.bragnan.com) bu eyni açıq mənbə proqramının idarə olunan hostinq xidmətidir: sizin üçün quraşdırılır, yenilənir və ehtiyat nüsxəsi alınır. Öz serverinizdə quraşdırmaq pulsuz və tam funksionaldır; bu depoda heç bir şey hostinq xidmətindən asılı deyil.
+**Server işlətmək istəmirsiniz?** [Bragnan Cloud](https://www.bragnan.com) məhz bu açıq mənbəli proqram təminatının idarə olunan hostinqidir: sizin üçün quraşdırılır, yenilənir və ehtiyat nüsxəsi çıxarılır. Öz serverinizdə yerləşdirmə pulsuz və tam olaraq qalır; bu repozitoriyada heç nə hostinq xidmətindən asılı deyil.
 
-**Bir əmrlə sınayın**, Docker ilə istənilən maşında: PostgreSQL, API, işçi proses və veb tətbiq bir konteynerdə, hər şey bir həcmdə.
+**Bir əmrlə sınayın**, istənilən maşında Docker ilə: PostgreSQL, API, işçi və veb tətbiq bir konteynerdə, hər şey bir həcmdə.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-Sonra `http://localhost:3000` ünvanını açın. [Tək konteyner haqqında](docs/operations/all-in-one.md) baxın.
+Sonra `http://localhost:3000` ünvanını açın. [Hamısı bir konteynerdə](docs/operations/all-in-one.md) bölməsinə baxın.
+
+**Öz kompüterinizdə**, server icarəyə götürmədən: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) və ya [Linux](docs/operations/install-linux.md).
 
 **Serverdə, öz domeniniz və HTTPS ilə:**
 
@@ -93,22 +95,21 @@ Eyni quraşdırıcı, birbaşa GitHub-dakı ən son buraxılışdan:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com sadəcə həmin fayla yönləndirir və quraşdırıcı hər halda buraxılışın `SHA256SUMS` faylına qarşı özünü yoxlayır.
+get.bragnan.com yalnız həmin fayla yönləndirir, quraşdırıcı isə hər halda özünü buraxılışın `SHA256SUMS` faylı ilə yoxlayır.
 </details>
 
-Quraşdırıcı domeni soruşur, maşını yoxlayır, Docker yoxdursa onu quraşdırmağı təklif edir, mövcud olanların yanında quraşdırır, sertifikat alır, ilk administratoru yaradır və açılacaq ünvanı göstərir. İşə salmadan əvvəl yoxlamaq istəyirsiniz? [Quraşdırma bələdçisi](https://docs.bragnan.com/operations/install) skripti və onun imzasını əvvəlcə necə yoxlamağı, həmçinin bütün seçimləri göstərir (`check` yalnız yoxlayır; `--dry-run` nə edəcəyini göstərir).
+Quraşdırıcı domeni soruşur, maşını yoxlayır, Docker yoxdursa onu quraşdırmağı təklif edir, orada artıq işləyənlərin yanında quraşdırır, sertifikat alır, ilk administratoru yaradır və açılacaq ünvanı göstərməklə yekunlaşır. İşlətməzdən əvvəl yoxlamağa üstünlük verirsiniz? [Quraşdırma təlimatı](https://docs.bragnan.com/operations/install) əvvəlcə skriptin və imzasının necə yoxlanılacağını, həmçinin bütün seçimləri göstərir (`check` yalnız baxır; `--dry-run` nə edəcəyini göstərir).
 
-| | Tək konteyner | Quraşdırıcı |
+| | Bir konteyner | Quraşdırıcı |
 |---|---|---|
-| Tələb edir | istənilən konteyner mühərriki | Linux, Docker Compose ilə (təklif olunur) |
-| HTTPS | sizin proksi və ya platformanız | Caddy, və ya sizin proksiniz |
-| Kod qum qutusu, brauzer, səs | yox | bəli |
-| Xidmətlər bir-bir möhkəmləndirilib | yox | bəli |
+| Tələb edir | istənilən konteyner mühərriki | Linux, Compose ilə Docker (təklif olunur) |
+| HTTPS | sizin proksiniz və ya platforma | Caddy və ya sizin proksiniz |
+| Kod sandbox-u, brauzer, səs | yox | var |
+| Xidmətlərin tək-tək sərtləşdirilməsi | yox | var |
 
-**Coolify**, **Dokploy** və **OpenShip** üçün şablonlar
-[`deploy/platforms`](deploy/platforms) qovluğundadır: [platformalar bələdçisinə](docs/operations/platforms.md) baxın.
+**Coolify**, **Dokploy** və **OpenShip** üçün şablonlar [`deploy/platforms`](deploy/platforms) daxilindədir: [platformalar təlimatına](docs/operations/platforms.md) baxın.
 
-İstirahət halında dörd xidmət birlikdə təxminən 150 MiB yaddaş istifadə edir; istirahət və yük altında ölçmələr üçün [Resurs istifadəsi](docs/operations/resources.md) bölməsinə baxın.
+Sakit vəziyyətdə dörd xidmət birlikdə təxminən 150 MiB yaddaşdan istifadə edir; sakit vəziyyətdə və yük altında ölçmələr üçün [Resurslardan istifadə](docs/operations/resources.md) bölməsinə baxın.
 
 <!-- from a79f434873e9 -->
 ## Başqa bir köməkçidən köçmə
