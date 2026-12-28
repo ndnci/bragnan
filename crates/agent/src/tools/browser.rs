@@ -814,6 +814,22 @@ impl Shared {
         }
     }
 
+    /// What may help when a site answered an ordinary refusal; nothing when this browser goes by a way out already.
+    async fn other_address(&self, ctx: &ToolCtx) -> Result<Option<String>, ToolError> {
+        if self.access.client.browses_elsewhere() {
+            return Ok(None);
+        }
+        let row = {
+            let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+            sessions::get(&mut tx, ctx.run_id).await.map_err(failed)?
+        };
+        if row.is_some_and(|b| b.way_out.is_some()) {
+            return Ok(None);
+        }
+        let kept = ways::of(ctx, Use::Browser).await?;
+        Ok(Some(ways::perhaps(kept.as_ref().map(|p| p.label.as_str()))))
+    }
+
     async fn call_by(
         &self,
         ctx: &ToolCtx,
@@ -1664,6 +1680,13 @@ impl Tool for BrowserTool {
                         };
                         format!("{known}Use browser_read to see it.")
                     });
+                    let next = match r["status"].as_u64() {
+                        Some(403 | 451) => match s.other_address(&ctx).await? {
+                            Some(hint) => format!("{next} {hint}"),
+                            None => next,
+                        },
+                        _ => next,
+                    };
                     Ok(ToolOutput {
                         content: format!("Opened {}{status}. {next}", place(&r)),
                         summary: format!(

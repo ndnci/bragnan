@@ -70,15 +70,14 @@ pub(crate) fn accepts(field: &Field) -> String {
     }
 }
 
-/// The settings of the instance that `query` names, for the model, and how each is changed: with their
+/// The settings `found`, for the model, and how each is changed: with their
 /// values when the role covers them, and only what they accept otherwise. Each with how well it fits.
 pub async fn describe(
     environment: &Environment,
     ctx: &ToolCtx,
     has: Capabilities,
-    query: &str,
+    found: Vec<(usize, &'static Unit)>,
 ) -> Result<Vec<(usize, String)>, Error> {
-    let found = find(query);
     if found.is_empty() {
         return Ok(Vec::new());
     }
@@ -134,17 +133,21 @@ pub async fn describe(
         .collect())
 }
 
-fn find(query: &str) -> Vec<(usize, &'static Unit)> {
-    lookup::best(UNITS, query, MOST, |u| {
-        let fields = u.fields.iter().filter_map(|f| texts::field("en", u, f));
-        (
-            format!("{} {}", u.id.replace('_', " "), texts::name("en", u)),
-            std::iter::once(texts::about(u))
-                .chain(fields)
-                .collect::<Vec<_>>()
-                .join(" "),
-        )
-    })
+/// The settings of the instance that `query` names, each with how well it fits.
+pub fn find(query: &str) -> Vec<(usize, &'static Unit)> {
+    lookup::best(UNITS, query, MOST, text)
+}
+
+/// The name of a setting, and what is said about it.
+pub fn text(u: &'static Unit) -> (String, String) {
+    let fields = u.fields.iter().filter_map(|f| texts::field("en", u, f));
+    (
+        format!("{} {}", u.id.replace('_', " "), texts::name("en", u)),
+        std::iter::once(texts::about(u))
+            .chain(fields)
+            .collect::<Vec<_>>()
+            .join(" "),
+    )
 }
 
 /// The ids of the settings a role covers.

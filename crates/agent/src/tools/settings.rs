@@ -14,6 +14,7 @@ use bragnan_db::db_err;
 use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE};
 use bragnan_providers::BoxFuture;
 use bragnan_settings::Environment;
+use bragnan_settings::catalog::{UNITS, Unit};
 use serde_json::{Value, json};
 
 use super::{
@@ -100,7 +101,37 @@ impl Tool for FindSettings {
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let query = args["query"].as_str().unwrap_or_default();
-            let mine = catalog::find(query);
+            let mut mine = catalog::find(query);
+            let mut shared = match &self.instance {
+                Some(_) => instance_settings::find(query),
+                None => Vec::new(),
+            };
+            let subject = match (mine.as_slice(), shared.len()) {
+                ([(_, only)], 0) => Subject::new("settings", only.section),
+                _ => None,
+            };
+            // What means the same in other words comes after what has the words.
+            let units: &[&Unit] = if self.instance.is_some() { &ALL_UNITS } else { &[] };
+            let texts: Vec<String> = catalog::CATALOG
+                .iter()
+                .map(catalog::text)
+                .chain(units.iter().map(|u| instance_settings::text(u)))
+                .map(|(name, about)| format!("{name}: {about}"))
+                .collect();
+            for at in lookup::by_meaning(ctx.embedder.as_deref(), query, &texts).await {
+                match catalog::CATALOG.get(at) {
+                    Some(s) if mine.iter().all(|(_, m)| m.id != s.id) => mine.push((0, s)),
+                    Some(_) => {}
+                    None => {
+                        let unit = units[at - catalog::CATALOG.len()];
+                        if shared.iter().all(|(_, u)| u.id != unit.id) {
+                            shared.push((0, unit));
+                        }
+                    }
+                }
+            }
+            let mut shown: Vec<&str> = mine.iter().map(|(_, s)| s.id).collect();
+            shown.extend(shared.iter().map(|(_, u)| u.id));
             let now = catalog::snapshot(&ctx.db, ctx.scope).await?;
             let mut found: Vec<(usize, String)> = mine
                 .iter()
@@ -112,7 +143,7 @@ impl Tool for FindSettings {
                 let mut tx = ctx.db.scoped(ctx.scope).await?;
                 let has = bragnan_db::capabilities(&mut tx).await?;
                 tx.commit().await.map_err(db_err)?;
-                found.extend(instance_settings::describe(environment, &ctx, has, query).await?);
+                found.extend(instance_settings::describe(environment, &ctx, has, shared).await?);
                 // One switch for each feature: a long list of its own, that `about_bragnan` tells better.
                 let (features, others): (Vec<_>, Vec<_>) = instance_settings::names(has)
                     .into_iter()
@@ -120,28 +151,25 @@ impl Tool for FindSettings {
                 names.extend(others);
                 switches = !features.is_empty();
             }
+            names.retain(|id| !shown.contains(id));
+            let mut names = names.join(", ");
+            if switches {
+                names.push_str(", and the switch of each feature that about_bragnan lists");
+            }
             // The best first, whosever setting it is.
             found.sort_by_key(|(fits, _)| std::cmp::Reverse(*fits));
-            let subject = match (mine.as_slice(), found.len()) {
-                ([(_, only)], 1) => Subject::new("settings", only.section),
-                _ => None,
-            };
             let lines: Vec<&str> = found.iter().map(|(_, line)| line.as_str()).collect();
             let content = if lines.is_empty() {
-                let mut names = names.join(", ");
-                if switches {
-                    names.push_str(", and the switch of each feature that about_bragnan lists");
-                }
                 if lookup::names_something(query) {
-                    format!("No setting fits these words. {ENOUGH} All there are: {names}.")
+                    format!("No setting has these words. All there are: {names}. {NOT_FOUND}")
                 } else {
                     format!("Search for one of these to see it: {names}.")
                 }
             } else {
                 format!(
                     "Settings that fit, the best first (change_setting changes those of the person that accept \
-                     a value; link to a screen in your answer as written here):\n{}\nNothing else fits these \
-                     words. {ENOUGH}",
+                     a value; link to a screen in your answer as written here):\n{}\nThe others there are: \
+                     {names}. {NOT_FOUND}",
                     lines.join("\n")
                 )
             };
@@ -154,10 +182,16 @@ impl Tool for FindSettings {
     }
 }
 
-/// Said with every answer: a model that is not told so tries other words until its request is stopped.
-const ENOUGH: &str = "Compare what they ask with the value now: it may already allow it. When none is what \
-                      they want, Bragnan has no such setting: do not search again with words that mean the \
-                      same, say so and give the closest screen.";
+/// Every setting of the instance, to be found by its meaning.
+static ALL_UNITS: LazyLock<Vec<&'static Unit>> = LazyLock::new(|| UNITS.iter().collect());
+
+/// Said with every answer. A search that misses proves nothing: a model that is told so once said that Bragnan had no such
+/// setting, and it had it. One that is told nothing tries other words until its request is stopped.
+const NOT_FOUND: &str = "Compare what they ask with the value now: it may already allow it. When none of these is what they \
+                         want, this search may have missed it: search once more, by the closest name in that list or by what \
+                         the setting would be for, or look in about_bragnan. Two searches are enough: do not go on with words \
+                         that mean the same. Say then that you found none and give the closest screen, never that Bragnan \
+                         has none.";
 
 struct ChangeSetting;
 

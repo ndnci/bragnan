@@ -746,7 +746,8 @@ async fn refusal_of(res: &mut bragnan_net::reqwest::Response) -> Option<Refused>
 /// Fetches `url` and extracts its text, with the links of a page.
 async fn read(ctx: &ToolCtx, tool: &WebRead, url: &str) -> Result<Extracted, ToolError> {
     let documents = &tool.documents;
-    let (by, spare) = ways::for_site(ctx, Use::Pages, &host_of(url), tool.tunnels.as_ref()).await?;
+    let (mut by, spare) = ways::for_site(ctx, Use::Pages, &host_of(url), tool.tunnels.as_ref()).await?;
+    let kept = spare.as_ref().map(|p| p.label.clone());
     let mut res = fetch(url, by.as_ref()).await?;
     if let Some(refusal) = refusal_of(&mut res).await {
         // Once more, by the way out kept for this; never twice by the same one.
@@ -759,11 +760,16 @@ async fn read(ctx: &ToolCtx, tool: &WebRead, url: &str) -> Result<Extracted, Too
         if let Some(refusal) = refusal_of(&mut res).await {
             return Err(ways::refused(refusal, Some(&other.label), &host_of(url)));
         }
+        by = Some(other);
     }
     let status = res.status();
     if !status.is_success() {
+        let hint = match (status.as_u16(), &by) {
+            (403 | 451, None) => format!(" {}", ways::perhaps(kept.as_deref())),
+            _ => String::new(),
+        };
         return Err(ToolError::Failed(format!(
-            "The site answered {}{}.",
+            "The site answered {}{}.{hint}",
             status.as_u16(),
             match status.as_u16() {
                 401 | 403 => ": it may need a sign-in, or refuse automated reading; try the browser",
