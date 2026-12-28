@@ -2376,7 +2376,15 @@
       "over": "Denne anmodning er slut.",
       "researchNotAllowed": "Din rolle inkluderer ikke dybdegående research."
     },
-    "readsPictures": "Skiftede til {model}, som læser billeder"
+    "readsPictures": "Skiftede til {model}, som læser billeder",
+    "work": {
+      "label": "Hvad der blev gjort undervejs",
+      "worked": "Arbejdede i {time}",
+      "working": "Arbejder i {time}",
+      "thought": "Tænker",
+      "more": "Læs det hele",
+      "less": "Vis mindre"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13924,6 +13932,12 @@
         "about": "Folk ændrer en besked, de har sendt, og Bragnan svarer igen derfra. Den første version af samtalen forbliver, og pile under beskeden går fra den ene til den anden. Slået fra kan ingen besked længere ændres; de allerede eksisterende versioner kan stadig læses.",
         "value_on": "Til: folk ændrer de beskeder, de har sendt",
         "value_off": "Fra: en besked forbliver, som den blev sendt"
+      },
+      "feature_thoughts": {
+        "name": "Hvad Bragnan tænker",
+        "about": "Mens en anmodning behandles, ser folk, hvad modellen tænker ved hvert trin, når dens udbyder giver det. Det bliver hos svaret, foldet sammen. Det koster ikke mere: modellen tænker lige så meget uden det.",
+        "value_on": "Til: folk ser, hvad den tænker",
+        "value_off": "Fra: folk ser kun, hvad den siger og gør"
       },
       "feature_advice": {
         "name": "Råd under et svar",

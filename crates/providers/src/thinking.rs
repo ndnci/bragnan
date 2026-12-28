@@ -325,6 +325,27 @@ pub fn by_name(kind: ProviderKind, id: &str) -> Option<Thinks> {
         .map(|(_, levels, usual)| Thinks::new(levels.to_vec(), Some(*usual)))
 }
 
+/// Whether what a model thinks is only shown when it is asked to, and can be without making it think more
+/// (ADR-0236). The other services send it by themselves, or never do.
+pub fn shown_when_asked(kind: ProviderKind, id: &str) -> bool {
+    match kind {
+        ProviderKind::Anthropic => usually_thinks(id),
+        ProviderKind::Gemini | ProviderKind::Openai => by_name(kind, id).is_some(),
+        ProviderKind::Chatgpt => true,
+        _ => false,
+    }
+}
+
+/// The models of Anthropic that think when nothing is asked, from their fifth generation on
+/// (platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration): `claude-opus-5-6`.
+fn usually_thinks(id: &str) -> bool {
+    let mut parts = id.strip_prefix("claude-").unwrap_or_default().split('-').skip(1);
+    parts
+        .next()
+        .and_then(|n| n.parse::<u32>().ok())
+        .is_some_and(|n| (5..100).contains(&n))
+}
+
 /// The name without the date of its version (`gpt-5.5-2026-04-23`).
 fn undated(id: &str) -> &str {
     let Some(at) = id.len().checked_sub(11).filter(|at| id.is_char_boundary(*at)) else {

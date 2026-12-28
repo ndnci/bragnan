@@ -1,0 +1,89 @@
+// What a request does on the way to its answer, as it does it, then folded away (ADR-0236).
+import { expect, test } from "@playwright/test";
+import { answer, ask, started, succeeded, type Event } from "./play";
+
+const thought = (text: string): Event => ["run.aloud", { kind: "thought", text }];
+const says = (text: string): Event => ["run.aloud", { kind: "said", text }];
+const action = (id: string, tool: string, title: string, summary: string): Event[] => [
+  ["step.created", { step_id: id, kind: "tool", tool, title }],
+  ["step.updated", { step_id: id, status: "succeeded", summary }],
+];
+
+const FIRST = "I look at what the calendar already says about these three days.";
+const THEN = "Two evenings are free: I check the weather before I choose what to do outside.";
+const ANSWER = "Pack light shoes and a rain jacket, and book the tram for Friday morning.";
+
+const WORK: Event[] = [
+  ...started,
+  thought(
+    "The person leaves on Friday. I need the dates first, then the weather.\n\nTheir notes may name a hotel. The list should stay short: papers, clothes, bookings.",
+  ),
+  says(FIRST),
+  ...action("s1", "list_events", "List calendar events", "3 events from Friday to Sunday"),
+  thought("Friday evening and Sunday are free."),
+  says(THEN),
+  ...action("s2", "web_search", "Search the web", "6 results"),
+];
+
+test("what it thinks, says and does shows while it works", async ({ page }) => {
+  // It goes on: nothing says that it ended.
+  await ask(page, WORK);
+  const work = page.getByTestId("work-log");
+  const head = work.getByRole("button", { name: /^Working for/ });
+  await expect(head).toHaveAttribute("aria-expanded", "true");
+  const lines = work.getByRole("listitem");
+  await expect(lines).toHaveCount(6);
+  await expect(lines.nth(0)).toContainText("The person leaves on Friday.");
+  await expect(lines.nth(1)).toHaveText(FIRST);
+  await expect(lines.nth(2)).toContainText("3 events from Friday to Sunday");
+  await expect(lines.nth(4)).toHaveText(THEN);
+  // Nothing of it is an answer.
+  await expect(page.getByTestId("answer-card")).toHaveCount(0);
+  await head.click();
+  await expect(lines).toHaveCount(0);
+});
+
+test("it folds once it has answered, and opens again", async ({ page }) => {
+  await ask(page, [...WORK, answer(ANSWER), succeeded]);
+  const work = page.getByTestId("work-log");
+  const head = work.getByRole("button", { name: /^Worked for/ });
+  await expect(head).toHaveAttribute("aria-expanded", "false", { timeout: 30_000 });
+  await expect(work.getByRole("listitem")).toHaveCount(0);
+  const card = page.getByTestId("answer-card");
+  await expect(card).toContainText(ANSWER);
+  // What was said on the way is not in the answer.
+  await expect(card).not.toContainText(FIRST);
+  await expect(card).not.toContainText(THEN);
+
+  await head.click();
+  await expect(work.getByRole("listitem")).toHaveCount(6);
+  await work.getByRole("button", { name: "Read all of it" }).click();
+  await expect(work.getByText("The list should stay short")).toBeVisible();
+  await work.getByRole("button", { name: "Show less" }).click();
+});
+
+test("what a page put in its words is never a link nor a picture", async ({ page }) => {
+  const trap =
+    "See [this](https://trap.example/a) ![x](https://trap.example/b.png) <img src=https://trap.example/c.png>";
+  const asked: string[] = [];
+  page.on("request", (r) => r.url().includes("trap.example") && asked.push(r.url()));
+  await ask(page, [
+    ...started,
+    thought(trap),
+    says(trap),
+    ...action("s1", "web_search", "Search the web", "1 result"),
+    answer(ANSWER),
+    succeeded,
+  ]);
+  const work = page.getByTestId("work-log");
+  await work.getByRole("button", { name: /^Worked for/ }).click({ timeout: 30_000 });
+  await expect(work.getByRole("listitem")).toHaveCount(3);
+  await expect(work.locator("a, img")).toHaveCount(0);
+  expect(asked).toEqual([]);
+});
+
+test("an answer without any work has no list", async ({ page }) => {
+  await ask(page, [...started, answer(ANSWER), succeeded]);
+  await expect(page.getByTestId("answer-card")).toContainText(ANSWER);
+  await expect(page.getByTestId("work-log")).toHaveCount(0);
+});

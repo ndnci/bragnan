@@ -185,6 +185,10 @@ pub enum EventType {
     /// What a long request found so far, in a few words (`share_progress`).
     #[serde(rename = "run.report")]
     RunReport,
+    /// What it said or thought on the way to its answer (ADR-0236): `kind` is `said`, words written before its actions,
+    /// which leave the answer they were shown in, or `thought`, where its provider gives it.
+    #[serde(rename = "run.aloud")]
+    RunAloud,
 }
 
 impl EventType {
@@ -210,6 +214,7 @@ impl EventType {
             EventType::MediaCreated => "media.created",
             EventType::RunLimits => "run.limits",
             EventType::RunReport => "run.report",
+            EventType::RunAloud => "run.aloud",
         }
     }
 }
@@ -217,6 +222,8 @@ impl EventType {
 /// The answer being written: `message.delta` carries a piece of it, or all of it so far with `whole`.
 /// Kept only until the answer is a message.
 pub const DELTA_EVENT: &str = "message.delta";
+/// A piece of what the model thinks, for those who watch now; whole in `run.aloud` once it is thought.
+pub const THOUGHT_EVENT: &str = "thought.delta";
 /// NOTIFY channels.
 pub const EVENTS_CHANNEL: &str = "bragnan_run_events";
 pub const DELTAS_CHANNEL: &str = "bragnan_run_deltas";

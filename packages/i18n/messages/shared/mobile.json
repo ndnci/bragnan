@@ -661,6 +661,15 @@
         "hidden": "This text held words in characters that nobody sees, a known way of giving orders to an assistant. Bragnan took them out. What leaves this request now waits for you.",
         "orders": "This text seems to give orders to an assistant. Bragnan does not follow them. What leaves this request now waits for you."
       },
+      "work": {
+        "label": "What was done on the way",
+        "worked": "Worked for {time}",
+        "working": "Working for {time}",
+        "thought": "Thinks",
+        "more": "Read all of it",
+        "less": "Show less",
+        "seconds": "{seconds} s"
+      },
       "stage": {
         "label": "Steps of your request",
         "understand": "Understanding",
@@ -2317,6 +2326,15 @@
       "trap": {
         "hidden": "Ce texte contenait des mots en caractères que personne ne voit, une façon connue de donner des ordres à un assistant. Bragnan les a retirés. Ce qui sort de cette demande vous attend maintenant.",
         "orders": "Ce texte semble donner des ordres à un assistant. Bragnan ne les suit pas. Ce qui sort de cette demande vous attend maintenant."
+      },
+      "work": {
+        "label": "Ce qui a été fait en chemin",
+        "worked": "A travaillé {time}",
+        "working": "Travaille depuis {time}",
+        "thought": "Réfléchit",
+        "more": "Tout lire",
+        "less": "Réduire",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Étapes de votre demande",
@@ -3975,6 +3993,15 @@
         "hidden": "Este texto contenía palabras en caracteres que nadie ve, una forma conocida de dar órdenes a un asistente. Bragnan los eliminó. Lo que sale de esta solicitud ahora te espera.",
         "orders": "Este texto parece dar órdenes a un asistente. Bragnan no las sigue. Lo que sale de esta solicitud ahora te espera."
       },
+      "work": {
+        "label": "Qué se hizo en el camino",
+        "worked": "Trabajó durante {time}",
+        "working": "Trabaja desde hace {time}",
+        "thought": "Piensa",
+        "more": "Leer todo",
+        "less": "Mostrar menos",
+        "seconds": "{seconds} s"
+      },
       "stage": {
         "label": "Pasos de tu solicitud",
         "understand": "Comprensión",
@@ -5631,6 +5658,15 @@
       "trap": {
         "hidden": "Questo testo conteneva parole in caratteri che nessuno vede, un modo noto per dare ordini a un assistente. Bragnan li ha rimossi. Ciò che esce da questa richiesta ora ti aspetta.",
         "orders": "Questo testo sembra dare ordini a un assistente. Bragnan non li segue. Ciò che esce da questa richiesta ora ti aspetta."
+      },
+      "work": {
+        "label": "Cosa è stato fatto lungo il percorso",
+        "worked": "Ha lavorato per {time}",
+        "working": "Lavora da {time}",
+        "thought": "Pensa",
+        "more": "Leggi tutto",
+        "less": "Mostra meno",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Passaggi della tua richiesta",
@@ -7289,6 +7325,15 @@
         "hidden": "Dieser Text enthielt Wörter in Zeichen, die niemand sieht, eine bekannte Methode, um einem Assistenten Anweisungen zu geben. Bragnan hat sie entfernt. Was diese Anfrage nun verlässt, wartet auf dich.",
         "orders": "Dieser Text scheint einem Assistenten Anweisungen zu geben. Bragnan befolgt sie nicht. Was diese Anfrage nun verlässt, wartet auf dich."
       },
+      "work": {
+        "label": "Was unterwegs erledigt wurde",
+        "worked": "Hat {time} lang gearbeitet",
+        "working": "Arbeitet seit {time}",
+        "thought": "Denkt",
+        "more": "Alles lesen",
+        "less": "Weniger anzeigen",
+        "seconds": "{seconds} s"
+      },
       "stage": {
         "label": "Schritte deiner Anfrage",
         "understand": "Verstehen",
@@ -8945,6 +8990,15 @@
       "trap": {
         "hidden": "Deze tekst bevatte woorden in tekens die niemand ziet, een bekende manier om een assistent opdrachten te geven. Bragnan heeft ze verwijderd. Wat dit verzoek nu verlaat, wacht op jou.",
         "orders": "Deze tekst lijkt opdrachten te geven aan een assistent. Bragnan volgt ze niet op. Wat dit verzoek nu verlaat, wacht op jou."
+      },
+      "work": {
+        "label": "Wat er onderweg is gedaan",
+        "worked": "{time} gewerkt",
+        "working": "{time} bezig",
+        "thought": "Denkt",
+        "more": "Alles lezen",
+        "less": "Minder tonen",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Stappen van jouw verzoek",
@@ -10603,6 +10657,15 @@
         "hidden": "Este texto continha palavras em caracteres que ninguém vê, uma forma conhecida de dar ordens a um assistente. Bragnan removeu-os. O que sai deste pedido agora aguarda pela pessoa.",
         "orders": "Este texto parece dar ordens a um assistente. Bragnan não as segue. O que sai deste pedido agora aguarda pela pessoa."
       },
+      "work": {
+        "label": "O que foi feito no caminho",
+        "worked": "Trabalhou durante {time}",
+        "working": "A trabalhar há {time}",
+        "thought": "Pensa",
+        "more": "Ler tudo",
+        "less": "Mostrar menos",
+        "seconds": "{seconds} s"
+      },
       "stage": {
         "label": "Etapas do seu pedido",
         "understand": "Entendimento",
@@ -12259,6 +12322,15 @@
       "trap": {
         "hidden": "Denna text innehöll ord i tecken som ingen ser, ett känt sätt att ge order till en assistent. Bragnan tog bort dem. Det som lämnar denna förfrågan väntar nu på dig.",
         "orders": "Denna text verkar ge order till en assistent. Bragnan följer dem inte. Det som lämnar denna förfrågan väntar nu på dig."
+      },
+      "work": {
+        "label": "Vad som gjordes på vägen",
+        "worked": "Arbetade i {time}",
+        "working": "Arbetar i {time}",
+        "thought": "Tänker",
+        "more": "Läs allt",
+        "less": "Visa mindre",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Steg i din förfrågan",
@@ -13917,6 +13989,15 @@
         "hidden": "Denne tekst indeholdt ord i tegn, som ingen ser, en kendt måde at give ordrer til en assistent. Bragnan fjernede dem. Det, der forlader denne anmodning nu, venter på dig.",
         "orders": "Denne tekst ser ud til at give ordrer til en assistent. Bragnan følger dem ikke. Det, der forlader denne anmodning nu, venter på dig."
       },
+      "work": {
+        "label": "Hvad der blev gjort undervejs",
+        "worked": "Arbejdede i {time}",
+        "working": "Arbejder i {time}",
+        "thought": "Tænker",
+        "more": "Læs det hele",
+        "less": "Vis mindre",
+        "seconds": "{seconds} s"
+      },
       "stage": {
         "label": "Trin i din anmodning",
         "understand": "Forståelse",
@@ -15573,6 +15654,15 @@
       "trap": {
         "hidden": "Denne teksten inneholdt ord i tegn som ingen ser, en kjent måte å gi ordre til en assistent. Bragnan fjernet dem. Det som forlater denne forespørselen venter nå på deg.",
         "orders": "Denne teksten ser ut til å gi ordre til en assistent. Bragnan følger dem ikke. Det som forlater denne forespørselen venter nå på deg."
+      },
+      "work": {
+        "label": "Hva som ble gjort underveis",
+        "worked": "Jobbet i {time}",
+        "working": "Jobber i {time}",
+        "thought": "Tenker",
+        "more": "Les alt",
+        "less": "Vis mindre",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Trinn i forespørselen din",
@@ -17231,6 +17321,15 @@
         "hidden": "Tämä teksti sisälsi sanoja merkeissä, joita kukaan ei näe, tunnettu tapa antaa käskyjä avustajalle. Bragnan poisti ne. Tästä pyynnöstä lähtevä odottaa nyt sinua.",
         "orders": "Tämä teksti näyttää antavan käskyjä avustajalle. Bragnan ei noudata niitä. Tästä pyynnöstä lähtevä odottaa nyt sinua."
       },
+      "work": {
+        "label": "Mitä matkan varrella tehtiin",
+        "worked": "Työskenteli {time}",
+        "working": "Työskentelee {time}",
+        "thought": "Ajattelee",
+        "more": "Lue kaikki",
+        "less": "Näytä vähemmän",
+        "seconds": "{seconds} s"
+      },
       "stage": {
         "label": "Pyyntösi vaiheet",
         "understand": "Ymmärtäminen",
@@ -18887,6 +18986,15 @@
       "trap": {
         "hidden": "这段文本包含了一些无人可见的字符，这是一种向助手下达指令的已知方式。Bragnan已将其移除。此请求现在发出的内容正在等待您。",
         "orders": "这段文本似乎是在向助手下达指令。Bragnan不会遵循这些指令。此请求现在发出的内容正在等待您。"
+      },
+      "work": {
+        "label": "过程中做了什么",
+        "worked": "工作了 {time}",
+        "working": "已工作 {time}",
+        "thought": "思考",
+        "more": "阅读全部",
+        "less": "收起",
+        "seconds": "{seconds} 秒"
       },
       "stage": {
         "label": "您的请求步骤",
@@ -20545,6 +20653,15 @@
         "hidden": "このテキストには、誰にも見えない文字で書かれた言葉が含まれていました。これはアシスタントに指示を与える既知の方法です。Bragnanはそれらを取り除きました。このリクエストから送信されるものは、あなたの承認を待ちます。",
         "orders": "このテキストはアシスタントに指示を与えているようです。Bragnanはそれに従いません。このリクエストから送信されるものは、あなたの承認を待ちます。"
       },
+      "work": {
+        "label": "途中で行われたこと",
+        "worked": "{time}作業しました",
+        "working": "{time}作業中",
+        "thought": "思考",
+        "more": "すべて読む",
+        "less": "折りたたむ",
+        "seconds": "{seconds} 秒"
+      },
       "stage": {
         "label": "リクエストのステップ",
         "understand": "理解中",
@@ -22201,6 +22318,15 @@
       "trap": {
         "hidden": "이 텍스트는 아무도 볼 수 없는 문자로 된 단어를 포함했습니다. 이는 어시스턴트에게 명령을 내리는 알려진 방법입니다. Bragnan이 이를 제거했습니다. 이 요청에서 나가는 것은 이제 당신을 기다립니다.",
         "orders": "이 텍스트는 어시스턴트에게 명령을 내리는 것처럼 보입니다. Bragnan은 이를 따르지 않습니다. 이 요청에서 나가는 것은 이제 당신을 기다립니다."
+      },
+      "work": {
+        "label": "진행 중 수행한 작업",
+        "worked": "{time} 동안 작업했습니다",
+        "working": "{time} 동안 작업 중입니다",
+        "thought": "생각합니다",
+        "more": "전체 읽기",
+        "less": "간단히 보기",
+        "seconds": "{seconds}초"
       },
       "stage": {
         "label": "요청 단계",
@@ -23859,6 +23985,15 @@
         "hidden": "احتوى هذا النص على كلمات بأحرف لا يراها أحد، وهي طريقة معروفة لإعطاء أوامر لمساعد. قام Bragnan بإزالتها. ما يخرج من هذا الطلب ينتظرك الآن.",
         "orders": "يبدو أن هذا النص يعطي أوامر لمساعد. لا يتبعها Bragnan. ما يخرج من هذا الطلب ينتظرك الآن."
       },
+      "work": {
+        "label": "ما تم إنجازه على طول الطريق",
+        "worked": "عمل لمدة {time}",
+        "working": "يعمل منذ {time}",
+        "thought": "يفكر",
+        "more": "قراءة الكل",
+        "less": "عرض أقل",
+        "seconds": "{seconds} ث"
+      },
       "stage": {
         "label": "خطوات طلبك",
         "understand": "الفهم",
@@ -25515,6 +25650,15 @@
       "trap": {
         "hidden": "इस पाठ में ऐसे अक्षरों में शब्द थे जो कोई नहीं देखता, जो किसी सहायक को आदेश देने का एक ज्ञात तरीका है। Bragnan ने उन्हें निकाल दिया। यह अनुरोध अब जो कुछ भी छोड़ता है वह आपकी प्रतीक्षा करता है।",
         "orders": "यह पाठ किसी सहायक को आदेश देता प्रतीत होता है। Bragnan उनका पालन नहीं करता। यह अनुरोध अब जो कुछ भी छोड़ता है वह आपकी प्रतीक्षा करता है।"
+      },
+      "work": {
+        "label": "रास्ते में क्या किया गया",
+        "worked": "{time} तक काम किया",
+        "working": "{time} से काम कर रहा है",
+        "thought": "सोचता है",
+        "more": "पूरा पढ़ें",
+        "less": "कम दिखाएं",
+        "seconds": "{seconds} सेकंड"
       },
       "stage": {
         "label": "आपके अनुरोध के चरण",
@@ -27173,6 +27317,15 @@
         "hidden": "Bu mətndə heç kimin görmədiyi simvollarda sözlər var idi, köməkçiyə əmr verməyin məlum bir yolu. Bragnan onları çıxardı. Bu sorğudan çıxan hər şey indi sizi gözləyir.",
         "orders": "Bu mətn köməkçiyə əmr verir kimi görünür. Bragnan onlara əməl etmir. Bu sorğudan çıxan hər şey indi sizi gözləyir."
       },
+      "work": {
+        "label": "Yolda nə edildi",
+        "worked": "{time} işlədi",
+        "working": "{time} işləyir",
+        "thought": "Düşünür",
+        "more": "Hamısını oxu",
+        "less": "Daha az göstər",
+        "seconds": "{seconds} s"
+      },
       "stage": {
         "label": "Sorğunuzun addımları",
         "understand": "Anlama",
@@ -28829,6 +28982,15 @@
       "trap": {
         "hidden": "Այս տեքստը պարունակում էր բառեր, որոնք ոչ ոք չի տեսնում, օգնականին հրամաններ տալու հայտնի միջոց։ Bragnan-ը հանեց դրանք։ Այն, ինչ դուրս է գալիս այս հարցումից, այժմ սպասում է ձեզ։",
         "orders": "Այս տեքստը կարծես հրամաններ է տալիս օգնականին։ Bragnan-ը չի հետևում դրանց։ Այն, ինչ դուրս է գալիս այս հարցումից, այժմ սպասում է ձեզ։"
+      },
+      "work": {
+        "label": "Ինչ է արվել ճանապարհին",
+        "worked": "Աշխատել է {time}",
+        "working": "Աշխատում է {time}",
+        "thought": "Մտածում է",
+        "more": "Կարդալ ամբողջը",
+        "less": "Ցույց տալ ավելի քիչ",
+        "seconds": "{seconds} վ"
       },
       "stage": {
         "label": "Ձեր հարցման քայլերը",
@@ -30487,6 +30649,15 @@
         "hidden": "ეს ტექსტი შეიცავდა სიტყვებს სიმბოლოებში, რომლებსაც ვერავინ ხედავს, ასისტენტისთვის ბრძანებების მიცემის ცნობილი გზა. Bragnan-მა ისინი ამოიღო. რაც ახლა ტოვებს ამ მოთხოვნას, გელოდებათ.",
         "orders": "ეს ტექსტი, როგორც ჩანს, ასისტენტს ბრძანებებს აძლევს. Bragnan არ მიჰყვება მათ. რაც ახლა ტოვებს ამ მოთხოვნას, გელოდებათ."
       },
+      "work": {
+        "label": "რა გაკეთდა გზაში",
+        "worked": "მუშაობდა {time}",
+        "working": "მუშაობს {time}",
+        "thought": "ფიქრობს",
+        "more": "ყველაფრის წაკითხვა",
+        "less": "ნაკლების ჩვენება",
+        "seconds": "{seconds} წმ"
+      },
       "stage": {
         "label": "თქვენი მოთხოვნის ნაბიჯები",
         "understand": "გაგება",
@@ -32143,6 +32314,15 @@
       "trap": {
         "hidden": "Bu metin, kimsenin görmediği karakterlerde kelimeler barındırıyordu; bir asistana emir vermenin bilinen bir yolu. Bragnan onları çıkardı. Bu istekten çıkan şey artık sizi bekliyor.",
         "orders": "Bu metin bir asistana emir veriyor gibi görünüyor. Bragnan bunlara uymaz. Bu istekten çıkan şey artık sizi bekliyor."
+      },
+      "work": {
+        "label": "Yol boyunca yapılanlar",
+        "worked": "{time} boyunca çalıştı",
+        "working": "{time} boyunca çalışıyor",
+        "thought": "Düşünüyor",
+        "more": "Tümünü okuyun",
+        "less": "Daha az gösterin",
+        "seconds": "{seconds} sn"
       },
       "stage": {
         "label": "İsteğinizin adımları",
@@ -33801,6 +33981,15 @@
         "hidden": "Этот текст содержал слова в символах, которые никто не видит, — известный способ отдавать команды ассистенту. Bragnan удалил их. То, что выходит из этого запроса, теперь ожидает вас.",
         "orders": "Этот текст, похоже, отдаёт команды ассистенту. Bragnan не следует им. То, что выходит из этого запроса, теперь ожидает вас."
       },
+      "work": {
+        "label": "Что было сделано по пути",
+        "worked": "Работал {time}",
+        "working": "Работает {time}",
+        "thought": "Думает",
+        "more": "Прочитать всё",
+        "less": "Показать меньше",
+        "seconds": "{seconds} с"
+      },
       "stage": {
         "label": "Шаги вашего запроса",
         "understand": "Понимание",
@@ -35457,6 +35646,15 @@
       "trap": {
         "hidden": "Цей текст містив слова в символах, яких ніхто не бачить, відомий спосіб віддавати команди помічнику. Bragnan їх вилучив. Те, що виходить із цього запиту, тепер чекає на вас.",
         "orders": "Цей текст, схоже, віддає команди помічнику. Bragnan їх не виконує. Те, що виходить із цього запиту, тепер чекає на вас."
+      },
+      "work": {
+        "label": "Що було зроблено по дорозі",
+        "worked": "Працювало {time}",
+        "working": "Працює {time}",
+        "thought": "Думає",
+        "more": "Прочитати все",
+        "less": "Показати менше",
+        "seconds": "{seconds} с"
       },
       "stage": {
         "label": "Кроки вашого запиту",

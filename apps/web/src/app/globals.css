@@ -545,7 +545,7 @@ textarea {
   }
 }
 /* The words that already came are read first: the light gives them its room. */
-main:has(.answer-card) .hologram {
+main:has(.answer-card, .work-log-box) .hologram {
   --high: clamp(80px, 13dvh, 130px);
 }
 /* On a low window the steps stay in sight: the light and the sphere (Presence.tsx) take less. */

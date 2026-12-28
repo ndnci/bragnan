@@ -2376,7 +2376,15 @@
       "over": "Este pedido terminou.",
       "researchNotAllowed": "O seu perfil não inclui pesquisa aprofundada."
     },
-    "readsPictures": "Mudança para {model}, que lê imagens"
+    "readsPictures": "Mudança para {model}, que lê imagens",
+    "work": {
+      "label": "O que foi feito no caminho",
+      "worked": "Trabalhou durante {time}",
+      "working": "A trabalhar há {time}",
+      "thought": "Pensa",
+      "more": "Ler tudo",
+      "less": "Mostrar menos"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13924,6 +13932,12 @@
         "about": "As pessoas alteram uma mensagem que enviaram, e o Bragnan responde novamente a partir daí. A primeira versão da conversa permanece, e setas abaixo da mensagem vão de uma para a outra. Desativado, nenhuma mensagem pode mais ser alterada; as versões já existentes ainda podem ser lidas.",
         "value_on": "Ativado: as pessoas alteram as mensagens que enviaram",
         "value_off": "Desativado: uma mensagem permanece como foi enviada"
+      },
+      "feature_thoughts": {
+        "name": "O que Bragnan pensa",
+        "about": "Enquanto um pedido está a ser processado, as pessoas veem o que o modelo pensa a cada passo, quando o fornecedor o permite. Isso fica junto com a resposta, recolhido. Não tem custo adicional: o modelo pensa o mesmo sem isso.",
+        "value_on": "Ativado: as pessoas veem o que ele pensa",
+        "value_off": "Desativado: as pessoas só veem o que ele diz e faz"
       },
       "feature_advice": {
         "name": "Conselhos por baixo de uma resposta",

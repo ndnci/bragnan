@@ -2376,7 +2376,15 @@
       "over": "Diese Anfrage ist beendet.",
       "researchNotAllowed": "Deine Rolle beinhaltet kein Deep Research."
     },
-    "readsPictures": "Gewechselt zu {model}, das Bilder liest"
+    "readsPictures": "Gewechselt zu {model}, das Bilder liest",
+    "work": {
+      "label": "Was unterwegs erledigt wurde",
+      "worked": "Hat {time} lang gearbeitet",
+      "working": "Arbeitet seit {time}",
+      "thought": "Denkt",
+      "more": "Alles lesen",
+      "less": "Weniger anzeigen"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13924,6 +13932,12 @@
         "about": "Personen ändern eine von ihnen gesendete Nachricht, und Bragnan antwortet erneut von dort aus. Die erste Version der Unterhaltung bleibt erhalten, und Pfeile unter der Nachricht zeigen von einer zur anderen. Wenn deaktiviert, kann keine Nachricht mehr geändert werden; die bereits vorhandenen Versionen können weiterhin gelesen werden.",
         "value_on": "Ein: Personen ändern die von ihnen gesendeten Nachrichten",
         "value_off": "Aus: Eine Nachricht bleibt so, wie sie gesendet wurde"
+      },
+      "feature_thoughts": {
+        "name": "Was Bragnan denkt",
+        "about": "Während eine Anfrage bearbeitet wird, sehen die Nutzer, was das Modell bei jedem Schritt denkt, sofern der Anbieter dies bereitstellt. Es bleibt bei der Antwort erhalten und ist eingeklappt. Es kostet nichts zusätzlich: Das Modell denkt genauso viel ohne diese Anzeige.",
+        "value_on": "An: Nutzer sehen, was es denkt",
+        "value_off": "Aus: Nutzer sehen nur, was es sagt und tut"
       },
       "feature_advice": {
         "name": "Tipps unter einer Antwort",

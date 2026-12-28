@@ -2376,7 +2376,15 @@
       "over": "This request is over.",
       "researchNotAllowed": "Your role does not include deep research."
     },
-    "readsPictures": "Moved to {model}, which reads pictures"
+    "readsPictures": "Moved to {model}, which reads pictures",
+    "work": {
+      "label": "What was done on the way",
+      "worked": "Worked for {time}",
+      "working": "Working for {time}",
+      "thought": "Thinks",
+      "more": "Read all of it",
+      "less": "Show less"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13924,6 +13932,12 @@
         "about": "People change a message they sent, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more; the versions already there can still be read.",
         "value_on": "On: people change the messages they sent",
         "value_off": "Off: a message stays as it was sent"
+      },
+      "feature_thoughts": {
+        "name": "What Bragnan thinks",
+        "about": "While a request works, people see what the model thinks at each step, when its provider gives it. It stays with the answer, folded away. It costs nothing more: the model thinks as much without it.",
+        "value_on": "On: people see what it thinks",
+        "value_off": "Off: people only see what it says and does"
       },
       "feature_advice": {
         "name": "Advice under an answer",

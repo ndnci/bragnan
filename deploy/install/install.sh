@@ -314,6 +314,7 @@ contacts|on|||Contacts|Bragnan finds an address or a number in the address books
 bank_accounts|off||sensitive, experimental|Bank accounts|Bragnan reads the balances and payments of the bank accounts people connect, or of a statement file, and answers questions about them. It can never move money
 health_data|off||sensitive, experimental|Health data|The phone app sends what the phone says of each day: steps, sleep, heart rate, weight, workouts. The assistant answers questions about them, with models of their own network unless they allow others
 edit_messages|on|||Changing a message|People ask an earlier message again in other words, and go from one version of the conversation to the other
+thoughts|on|||What Bragnan thinks|While a request works, people see what the model thinks at each step, when its provider gives it; it stays in the details of the answer
 advice|on|||Advice under an answer|When it would help, Bragnan proposes to think longer, to ask other models, to start a deep research, or to let an urgent request go first; the person decides
 compare_models|on|||Comparing models|Several models answer the same message side by side, with what each one cost, and the person keeps one answer
 office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox

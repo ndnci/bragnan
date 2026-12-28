@@ -143,6 +143,7 @@ function shared() {
               ),
               ...only(web.run.say, "queued held doing answering concluding done"),
               trap: web.run.trap,
+              work: { ...web.run.work, seconds: web.activity.seconds },
               stage: only(web.run.stage, "label understand understandAbout answer answerAbout helper state"),
             },
             atLimit: only(web.run.atLimit, "why more change conclude hint hintOwn hintCost wentOn"),

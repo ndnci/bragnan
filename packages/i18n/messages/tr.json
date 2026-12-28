@@ -2376,7 +2376,15 @@
       "over": "Bu istek bitti.",
       "researchNotAllowed": "Rolünüz derin araştırma içermiyor."
     },
-    "readsPictures": "Resimleri okuyan {model} modeline geçildi"
+    "readsPictures": "Resimleri okuyan {model} modeline geçildi",
+    "work": {
+      "label": "Yol boyunca yapılanlar",
+      "worked": "{time} boyunca çalıştı",
+      "working": "{time} boyunca çalışıyor",
+      "thought": "Düşünüyor",
+      "more": "Tümünü okuyun",
+      "less": "Daha az gösterin"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13924,6 +13932,12 @@
         "about": "İnsanlar gönderdikleri bir mesajı değiştirir ve Bragnan oradan tekrar cevap verir. Konuşmanın ilk versiyonu kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken, hiçbir mesaj artık değiştirilemez; zaten var olan versiyonlar hâlâ okunabilir.",
         "value_on": "Açık: insanlar gönderdikleri mesajları değiştirir",
         "value_off": "Kapalı: bir mesaj gönderildiği gibi kalır"
+      },
+      "feature_thoughts": {
+        "name": "Bragnan'ın düşündükleri",
+        "about": "Bir istek işlenirken, sağlayıcısı bunu sağladığında insanlar modelin her adımda ne düşündüğünü görür. Yanıtla birlikte, katlanmış olarak kalır. Ek bir maliyeti yoktur: model bu olmadan da aynı ölçüde düşünür.",
+        "value_on": "Açık: insanlar ne düşündüğünü görür",
+        "value_off": "Kapalı: insanlar yalnızca ne söylediğini ve yaptığını görür"
       },
       "feature_advice": {
         "name": "Yanıtın altındaki öneriler",

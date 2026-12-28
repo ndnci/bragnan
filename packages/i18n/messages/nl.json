@@ -2376,7 +2376,15 @@
       "over": "Dit verzoek is afgelopen.",
       "researchNotAllowed": "Jouw rol omvat geen diepgaand onderzoek."
     },
-    "readsPictures": "Overgestapt op {model}, dat afbeeldingen leest"
+    "readsPictures": "Overgestapt op {model}, dat afbeeldingen leest",
+    "work": {
+      "label": "Wat er onderweg is gedaan",
+      "worked": "{time} gewerkt",
+      "working": "{time} bezig",
+      "thought": "Denkt",
+      "more": "Alles lezen",
+      "less": "Minder tonen"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13924,6 +13932,12 @@
         "about": "Mensen wijzigen een bericht dat ze hebben verzonden, en Bragnan antwoordt opnieuw vanaf dat punt. De eerste versie van het gesprek blijft behouden en pijlen onder het bericht gaan van de ene naar de andere. Uitgeschakeld kan er geen bericht meer worden gewijzigd; de reeds aanwezige versies kunnen nog worden gelezen.",
         "value_on": "Aan: mensen wijzigen de berichten die ze hebben verzonden",
         "value_off": "Uit: een bericht blijft zoals het is verzonden"
+      },
+      "feature_thoughts": {
+        "name": "Wat Bragnan denkt",
+        "about": "Terwijl een verzoek wordt verwerkt, zien mensen wat het model bij elke stap denkt, wanneer de provider dat doorgeeft. Het blijft bij het antwoord, ingeklapt. Het kost niets extra: het model denkt evenveel zonder dit.",
+        "value_on": "Aan: mensen zien wat het denkt",
+        "value_off": "Uit: mensen zien alleen wat het zegt en doet"
       },
       "feature_advice": {
         "name": "Advies onder een antwoord",

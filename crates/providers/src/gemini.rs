@@ -12,6 +12,7 @@ use zeroize::Zeroizing;
 use crate::http::{self, Decoder, SHORT_TIMEOUT};
 use crate::media::{self, Wire};
 use crate::prompt::lay_out;
+use crate::thinking::shown_when_asked;
 use crate::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, CreateRequest, EmbedRequest, Embeddings,
     Endpoint, ErrorKind, ModelInfo, Part, Progress, ProviderConfig, ProviderError, ProviderKind, Role,
@@ -97,10 +98,7 @@ fn part(p: &Part) -> Value {
                 call["id"] = json!(id);
             }
             let mut v = json!({ "functionCall": call });
-            if let Some(sig) = signature
-                .as_ref()
-                .filter(|s| !s.starts_with(crate::responses::MARK))
-            {
+            if let Some(sig) = signature.as_ref().filter(|s| !crate::marked(s)) {
                 v["thoughtSignature"] = json!(sig);
             }
             v
@@ -146,6 +144,9 @@ pub(crate) fn body(req: &ChatRequest) -> Value {
     if let Some(level) = req.thinking.filter(|_| !req.brief) {
         gen_cfg["thinkingConfig"] = json!({ "thinkingLevel": level.word() });
     }
+    if req.show_thoughts && !req.brief && shown_when_asked(ProviderKind::Gemini, &req.model) {
+        gen_cfg["thinkingConfig"]["includeThoughts"] = json!(true);
+    }
     let mut b = json!({ "contents": contents, "generationConfig": gen_cfg });
     // Only stable text here: Gemini caches the prefixes that repeat by itself.
     if let Some(s) = &layout.system {
@@ -185,11 +186,10 @@ impl Decoder for ChunkDecoder {
         if let Some(cand) = v.pointer("/candidates/0") {
             if let Some(parts) = cand.pointer("/content/parts").and_then(Value::as_array) {
                 for p in parts {
-                    // Skip "thought" parts: Bragnan never requests nor stores chain-of-thought.
+                    let text = p.get("text").and_then(Value::as_str).filter(|t| !t.is_empty());
                     if p.get("thought").and_then(Value::as_bool) == Some(true) {
-                        continue;
-                    }
-                    if let Some(call) = p.get("functionCall") {
+                        out.extend(text.map(|t| ChatEvent::Thought(t.to_string())));
+                    } else if let Some(call) = p.get("functionCall") {
                         let id = call
                             .get("id")
                             .and_then(Value::as_str)
@@ -209,7 +209,7 @@ impl Decoder for ChunkDecoder {
                                 .and_then(Value::as_str)
                                 .map(str::to_string),
                         });
-                    } else if let Some(t) = p.get("text").and_then(Value::as_str).filter(|t| !t.is_empty()) {
+                    } else if let Some(t) = text {
                         out.push(ChatEvent::Delta(t.to_string()));
                     }
                 }
@@ -415,20 +415,21 @@ mod tests {
     use crate::{ChatMessage, ToolSpec};
 
     #[test]
-    fn parses_chunks_and_skips_thoughts() {
+    fn parses_chunks_and_tells_thoughts_apart() {
         let mut d = ChunkDecoder::default();
         let c = r#"{"candidates":[{"content":{"parts":[{"text":"plan","thought":true},{"text":"Hello"}]},"finishReason":"STOP"}],
                     "usageMetadata":{"promptTokenCount":9,"candidatesTokenCount":2}}"#;
         let e = d.feed(None, c).unwrap();
-        assert_eq!(e[0], ChatEvent::Delta("Hello".into()));
+        assert_eq!(e[0], ChatEvent::Thought("plan".into()));
+        assert_eq!(e[1], ChatEvent::Delta("Hello".into()));
         assert_eq!(
-            e[1],
+            e[2],
             ChatEvent::Done {
                 finish_reason: Some("stop".into())
             }
         );
         assert_eq!(
-            e[2],
+            e[3],
             ChatEvent::Usage(Usage {
                 input_tokens: 9,
                 output_tokens: 2,
@@ -464,6 +465,7 @@ mod tests {
             reuse_history: false,
             brief: false,
             thinking: None,
+            show_thoughts: false,
             session: None,
             messages: vec![
                 ChatMessage {

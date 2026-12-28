@@ -2376,7 +2376,15 @@
       "over": "Bu sorğu bitdi.",
       "researchNotAllowed": "Rolunuz dərin araşdırmanı əhatə etmir."
     },
-    "readsPictures": "Şəkilləri oxuyan {model} modelinə keçildi"
+    "readsPictures": "Şəkilləri oxuyan {model} modelinə keçildi",
+    "work": {
+      "label": "Yolda nə edildi",
+      "worked": "{time} işlədi",
+      "working": "{time} işləyir",
+      "thought": "Düşünür",
+      "more": "Hamısını oxu",
+      "less": "Daha az göstər"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13924,6 +13932,12 @@
         "about": "İnsanlar göndərdikləri mesajı dəyişir və Bragnan yenidən oradan cavab verir. Söhbətin ilk versiyası qalır və mesajın altındakı oxlar birindən digərinə keçir. Söndürüldükdə, heç bir mesaj dəyişdirilə bilməz; artıq mövcud olan versiyalar hələ də oxuna bilər.",
         "value_on": "Açıq: insanlar göndərdikləri mesajları dəyişir",
         "value_off": "Bağlı: mesaj göndərildiyi kimi qalır"
+      },
+      "feature_thoughts": {
+        "name": "Bragnan nə düşünür",
+        "about": "Sorğu işləyərkən insanlar modelin hər addımda nə düşündüyünü görür, provayderi bunu təqdim etdikdə. Bu, cavabla birlikdə qalır, qatlanmış vəziyyətdə saxlanılır. Əlavə xərc tələb etmir: model onsuz da eyni dərəcədə düşünür.",
+        "value_on": "Aktiv: insanlar nə düşündüyünü görür",
+        "value_off": "Deaktiv: insanlar yalnız nə dediyini və etdiyini görür"
       },
       "feature_advice": {
         "name": "Cavabın altında məsləhətlər",

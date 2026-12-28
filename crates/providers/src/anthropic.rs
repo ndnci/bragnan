@@ -9,7 +9,7 @@ use zeroize::Zeroizing;
 
 use crate::http::{self, Decoder};
 use crate::prompt::{in_tool_loop, lay_out};
-use crate::thinking::Level;
+use crate::thinking::{Level, shown_when_asked};
 use crate::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, Endpoint, ErrorKind,
     MAX_TOOL_ARGUMENT_BYTES, ModelInfo, Part, ProviderConfig, ProviderError, ProviderKind, Role, Usage,
@@ -130,6 +130,11 @@ pub(crate) fn body(req: &ChatRequest) -> Value {
             b["thinking"] = json!({ "type": "adaptive" });
         }
     }
+    // The text of the thoughts is empty unless it is asked for; what is thought and billed stays the same.
+    let thinks = b.get("thinking").is_some() || shown_when_asked(ProviderKind::Anthropic, &req.model);
+    if req.show_thoughts && !req.brief && thinks {
+        b["thinking"] = json!({ "type": "adaptive", "display": "summarized" });
+    }
     if !req.tools.is_empty() {
         b["tools"] = Value::Array(
             req.tools
@@ -233,6 +238,10 @@ impl Decoder for EventDecoder {
                     }
                     vec![]
                 }
+                Some("thinking_delta") => match v.pointer("/delta/thinking").and_then(Value::as_str) {
+                    Some(t) if !t.is_empty() => vec![ChatEvent::Thought(t.to_string())],
+                    _ => vec![],
+                },
                 _ => match v.pointer("/delta/text").and_then(Value::as_str) {
                     Some(t) if !t.is_empty() => vec![ChatEvent::Delta(t.to_string())],
                     _ => vec![],
@@ -387,6 +396,10 @@ mod tests {
                 signature: None
             }]
         );
+        assert_eq!(
+            d.feed(None, r#"{"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"The sky first."}}"#).unwrap(),
+            vec![ChatEvent::Thought("The sky first.".into())]
+        );
         // A text block stop emits nothing.
         assert!(
             d.feed(None, r#"{"type":"content_block_stop","index":0}"#)
@@ -404,6 +417,7 @@ mod tests {
             reuse_history: false,
             brief: false,
             thinking: None,
+            show_thoughts: false,
             session: None,
             messages: vec![
                 ChatMessage {
@@ -465,6 +479,7 @@ mod tests {
             reuse_history: false,
             brief: false,
             thinking: None,
+            show_thoughts: false,
             session: None,
             messages: vec![ChatMessage::text(Role::User, "hi")],
             max_tokens: 50,

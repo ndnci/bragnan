@@ -2376,7 +2376,15 @@
       "over": "Denna förfrågan är över.",
       "researchNotAllowed": "Din roll inkluderar inte djup forskning."
     },
-    "readsPictures": "Bytte till {model}, som läser bilder"
+    "readsPictures": "Bytte till {model}, som läser bilder",
+    "work": {
+      "label": "Vad som gjordes på vägen",
+      "worked": "Arbetade i {time}",
+      "working": "Arbetar i {time}",
+      "thought": "Tänker",
+      "more": "Läs allt",
+      "less": "Visa mindre"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13924,6 +13932,12 @@
         "about": "Personer ändrar ett meddelande de har skickat, och Bragnan svarar igen från det. Den första versionen av konversationen finns kvar, och pilar under meddelandet går från en till den andra. Stängs av, inget meddelande kan ändras längre; de versioner som redan finns kan fortfarande läsas.",
         "value_on": "På: personer ändrar meddelanden de har skickat",
         "value_off": "Av: ett meddelande förblir som det skickades"
+      },
+      "feature_thoughts": {
+        "name": "Vad Bragnan tänker",
+        "about": "Medan en förfrågan bearbetas ser folk vad modellen tänker vid varje steg, när dess leverantör tillhandahåller det. Det stannar med svaret, ihopfällt. Det kostar inget extra: modellen tänker lika mycket utan det.",
+        "value_on": "På: folk ser vad den tänker",
+        "value_off": "Av: folk ser bara vad den säger och gör"
       },
       "feature_advice": {
         "name": "Råd under ett svar",
