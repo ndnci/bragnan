@@ -67,7 +67,7 @@ interface Web {
     schedules: Texts;
   };
   agentImports: Texts &
-    Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
+    Record<"preview" | "folder" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
     tour: Record<"sphere" | "inbox" | "composer", { title: string; body: string }>;
   };
