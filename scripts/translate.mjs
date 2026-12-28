@@ -40,6 +40,7 @@ ai:
   api_key_env: ${KEY}
   verify: true
   temperature: 0
+  wait_on_rate_limit: true
 `;
 
 const locales = [
@@ -285,7 +286,7 @@ try {
       mkdirSync(messages);
       write(join(messages, "en.json"), toObjects(english));
       write(join(messages, `${code}.json`), before);
-      const args = ["--yes", "@ndnci/translify@2.0.0", "translate", "--locale", code, "--no-details"];
+      const args = ["--yes", "@ndnci/translify@2.2.0", "translate", "--locale", code, "--no-details"];
       execFileSync("npx", args, { cwd: work, env, stdio: "inherit" });
       const translated = read(join(messages, `${code}.json`));
       await reread(code, toObjects(english), before, translated);
