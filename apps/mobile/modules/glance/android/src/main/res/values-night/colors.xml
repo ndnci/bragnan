@@ -1,0 +1,7 @@
+<resources>
+  <color name="glance_surface">#141722</color>
+  <color name="glance_text">#F1F0F7</color>
+  <color name="glance_muted">#9194A7</color>
+  <color name="glance_accent">#B9B1FF</color>
+  <color name="glance_on_accent">#0B0D13</color>
+</resources>

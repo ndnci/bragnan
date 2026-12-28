@@ -29,6 +29,38 @@ pub async fn of_person(
     bragnan_ways_out::pick(&mut tx, envelope, what).await
 }
 
+/// The way out of a mailbox or a calendar, opened by the first connection that needs it. One that cannot be opened
+/// makes that connection fail and say why.
+pub async fn later(db: &Db, scope: Scope, envelope: &Envelope, what: Use) -> Result<Option<Out>, Error> {
+    Ok(of_person(db, scope, envelope, what).await?.map(|p| p.later()))
+}
+
+/// The settings of mailboxes, with the way out of this person.
+pub async fn mail(
+    db: &Db,
+    scope: Scope,
+    envelope: &Envelope,
+    settings: &bragnan_mail::Settings,
+) -> Result<bragnan_mail::Settings, Error> {
+    Ok(bragnan_mail::Settings {
+        out: later(db, scope, envelope, Use::Mail).await?,
+        ..settings.clone()
+    })
+}
+
+/// The settings of calendars and address books, with the way out of this person.
+pub async fn calendars(
+    db: &Db,
+    scope: Scope,
+    envelope: &Envelope,
+    settings: &bragnan_calendar::Settings,
+) -> Result<bragnan_calendar::Settings, Error> {
+    Ok(bragnan_calendar::Settings {
+        out: later(db, scope, envelope, Use::Calendars).await?,
+        ..settings.clone()
+    })
+}
+
 /// A way out that is open.
 pub struct Taken {
     pub label: String,
@@ -64,9 +96,20 @@ pub async fn for_site(
 /// taken from the start serves it.
 pub async fn of_program(ctx: &ToolCtx, tunnels: Option<&Tunnels>) -> Result<Option<Written>, ToolError> {
     match of(ctx, Use::Code).await? {
-        Some(p) if !p.only_when_refused => Ok(Some(Written::from(&open(&p, tunnels).await?.out))),
+        Some(p) if !p.only_when_refused => Ok(Written::of(&open(&p, tunnels).await?.out)),
         _ => Ok(None),
     }
+}
+
+/// What the model is told when a way out failed and the person lets what goes out by it go out by the server.
+pub fn directly(t: &Taken) -> Option<String> {
+    t.out.went_directly().then(|| {
+        format!(
+            "\n(The way out “{}” did not work: this went out by the server, as the person chose. They can check it in \
+             [Ways out]({PLACE}).)",
+            t.label
+        )
+    })
 }
 
 /// The way out let nothing through.
@@ -113,6 +156,25 @@ pub fn refused(by: Refused, tried: Option<&str>, host: &str) -> ToolError {
     }
 }
 
+/// An ordinary refusal (403) does not say why: what may help when the page says that it is the address. `kept`: the way
+/// out the person keeps for certain refusals only, which this one is not.
+pub fn perhaps(kept: Option<&str>) -> String {
+    let how = match kept {
+        Some(label) => format!(
+            "the way out “{label}” of the person is taken only after a certain refusal, which this one is not: they \
+             can have it taken always, or for this site"
+        ),
+        None => "a way out gives it another one: the person's own connection at home, which is free, or a VPN, for this site \
+                 alone if they want"
+            .to_owned(),
+    };
+    format!(
+        "If the page says that it blocks the address or the network of this server, trying again changes nothing, but {how}. \
+         Bragnan has this, and they set it up in [Ways out]({PLACE}): tell them. Never to get round a ban of their account or \
+         the rules of the site."
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -126,5 +188,12 @@ mod tests {
         let told = e.told();
         assert!(told.contains("“Home”") && !told.contains(PLACE), "{told}");
         assert_eq!(e.into_subject(), None);
+    }
+
+    #[test]
+    fn an_ordinary_refusal_says_that_ways_out_exist() {
+        assert!(perhaps(None).contains(PLACE));
+        let kept = perhaps(Some("Home"));
+        assert!(kept.contains("“Home”") && kept.contains(PLACE), "{kept}");
     }
 }

@@ -224,6 +224,8 @@
       "group_off": "Denna grupp är inte längre ansluten: Jag slutar svara här.",
       "group_unknown": "Denna grupp är inte ansluten till din assistent. För att ansluta den, skicka {here}",
       "group_taken": "Denna grupp är ansluten till någon annans assistent.",
+      "group_space": "Denna grupp är kopplad till det delade utrymmet ”{space}”: jag svarar dess medlemmar här när de nämner mig eller skickar mig ett kommando, med filerna och uppgifterna från det utrymmet och inget annat. Alla i denna grupp kan läsa mina svar.",
+      "group_own": "Detta handlar om dina egna saker: fråga mig i vår privata chatt.",
       "help": "Vad jag kan skicka här",
       "unlink": "Ta bort länk till denna chatt",
       "can": "Vad du kan skicka här:",
@@ -322,5 +324,22 @@
     "turns": "Alla dess omgångar är förbrukade. Öppna målet för att ge det fler.",
     "failed": "Något gick fel, så jag stannade där. Öppna målet för att se vad som hände, eller för att låta mig fortsätta.",
     "see": "Öppna dess konversation för att se resultatet."
+  },
+  "call": {
+    "guest": "AI-anteckningar för {name}",
+    "hello": "Hej. Jag är en AI som tar anteckningar för {name}. Jag lyssnar och talar aldrig, och inget ljud sparas. Om någon här inte vill det, säg till {name} eller ta bort mig från samtalet.",
+    "voice": "Röst",
+    "written": "Nedskrivet av en maskin från vad som hördes: ord kan vara fel, och ingen är namngiven. Numret är tiden sedan samtalet påbörjades.",
+    "notes": "Samtalet ”{title}” är över och det som sades finns i den bifogade filen. Gör anteckningarna åt mig: huvudpunkterna, vad som beslutades, vad som är kvar att göra och av vem när det sades, samt de öppna frågorna. Säg vad som är oklart istället för att gissa, och erbjud dig att lägga till det som är kvar till mig i mina uppgifter.",
+    "over": "Samtalet är slut, anteckningarna görs: {title}",
+    "silent": "Inget hördes i samtalet: {title}",
+    "not_joined": "Samtalet anslöts inte: {title}",
+    "see": "Öppna samtalen för att se varför.",
+    "no_room": "Inget utrymme för samtalets ord: {title}",
+    "no_room_body": "Dina filer är fulla. Skapa lite utrymme, och spara sedan orden från samtalen."
+  },
+  "files": {
+    "made_folder": "Skapade av Bragnan",
+    "sent_folder": "Skickade i samtal"
   }
 }

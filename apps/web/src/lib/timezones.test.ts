@@ -1,7 +1,7 @@
 // Sample text in another language, on purpose. cspell:ignore centrale
 import { describe, expect, it } from "vitest";
 import { filterOptions } from "./options";
-import { cityOf, offsetOf, timeZoneOptions, timeZones } from "./timezones";
+import { offsetOf, timeZoneOptions, timeZones } from "./timezones";
 
 const winter = new Date("2026-01-15T12:00:00Z");
 const summer = new Date("2026-07-15T12:00:00Z");
@@ -13,12 +13,6 @@ describe("time zones", () => {
     expect(offsetOf("Asia/Kolkata", winter)).toBe("UTC+05:30");
     expect(offsetOf("UTC", winter)).toBe("UTC+00:00");
     expect(offsetOf("Mars/Olympus", winter)).toBe("");
-  });
-
-  it("put the city first", () => {
-    expect(cityOf("America/New_York")).toBe("New York");
-    expect(cityOf("America/Indiana/Knox")).toBe("Knox, Indiana");
-    expect(cityOf("UTC")).toBe("UTC");
   });
 
   it("keep the zone in use, even one the browser does not list", () => {

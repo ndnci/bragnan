@@ -51,6 +51,26 @@ documentation again, asked the person again, and often guessed wrong.
   enough. A new key typed on the connection replaces the value of the item that the connection made; a key
   the vault already has is used from there, never saved twice. The item says what signs in with it.
 
+### Headers filled in from the vault (added 2026-12-28)
+An API may want a second key beside the first. A header of a connection described by hand names an item of the vault
+(`secret_headers`: the item, and the text before its value), opened for each call like the key, hidden from every answer
+like it, and part of where keys go: sent to a new origin, it has to be chosen again. Only the person chooses one. A proposal
+of the assistant keeps those that are there when it stays at the same origin, and loses them otherwise; an app made from a
+connection never carries them. A key typed as a plain header is still refused.
+
+### A refused key (added 2026-12-28)
+A connection to Discord described by the assistant sent its key as `Bearer`, where Discord wants `Bot`. Every call was
+refused, "Check" read an address that answers whatever the key is and took the refusal back, and the person was told to
+replace a key that may have been good.
+- A description made by hand at the address of a ready-made service takes that service's rules (`Setup::or_ready_made`),
+  and its check when no test address was given.
+- When such a connection is refused, the same key is tried once more the way the service wants it, only when it goes
+  to the same origins. What works is kept, and written in the audit log.
+- The path of the last refused `GET` is kept, without its parameters: "Check" reads it again. An answer that proves nothing
+  never takes back a refusal.
+- The assistant is told how the key was sent, and that a refusal has two possible reasons. Ways of sending a key are
+  never tried one after the other at an address nobody knows: that is guessing with somebody's key.
+
 ### What the assistant may set up
 - `api_connect` and `api_update` let it describe an API it read the documentation of. An address, a way
   to sign in and the right to change things are **proposals**: kept apart, contacted by nothing and used

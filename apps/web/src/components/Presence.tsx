@@ -34,9 +34,11 @@ import { useGrowSmoothly } from "@/lib/growSmoothly";
 import { takeFragment } from "@/lib/fragment";
 import { takeNext } from "@/lib/nextPage";
 import { HOME, routeOf, signInPath } from "@/lib/routes";
+import { stillThere } from "@bragnan/client/draft";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
 import { topicWays } from "@bragnan/client/topic";
+import { useZoneQuestion } from "@/lib/deviceZone";
 import { usePhone } from "@/lib/screen";
 import { useSwipe } from "@/lib/swipe";
 import { arrangement } from "@/lib/layouts";
@@ -236,6 +238,7 @@ export function Presence({ opening }: { opening?: string }) {
   });
 
   const notify = useNotify();
+  const zone = useZoneQuestion();
   const fail = (e: unknown) => {
     if (e instanceof ApiError && e.blocked) return notify.error(e);
     notifications.show({
@@ -267,7 +270,9 @@ export function Presence({ opening }: { opening?: string }) {
       try {
         for (const [i, { file, name, sent }] of files.entries()) {
           const id =
-            sent ?? (await uploadFile(file, { name }, (p) => setUploading((i + p) / files.length))).id;
+            sent ??
+            (await uploadFile(file, { name, for_message: true }, (p) => setUploading((i + p) / files.length)))
+              .id;
           attachments.push(id);
         }
       } catch (e) {
@@ -398,8 +403,9 @@ export function Presence({ opening }: { opening?: string }) {
     }
     try {
       const whole = await qc.fetchQuery(requestQuery(run.id));
-      const ids = whole.attachments ?? [];
-      await send(whole.question ?? run.question, [], false, NO_OPTIONS, { ids, names: run.files ?? [] });
+      const files = stillThere(whole.files);
+      const again = { ids: files.map((f) => f.id), names: files.map((f) => f.name) };
+      await send(whole.question ?? run.question, [], false, NO_OPTIONS, again);
     } catch (e) {
       fail(e);
     }
@@ -467,9 +473,9 @@ export function Presence({ opening }: { opening?: string }) {
     const { route } = useUi.getState();
     const section = route.panel === "account" ? route.section : null;
     const connected = outcome === "connected";
-    // Calendars and contacts have words of their own for what the service answered.
+    // Calendars, contacts and banks have words of their own for what the service answered.
     const own = `${section}.outcome.${outcome}`;
-    const mine = (section === "calendars" || section === "contacts") && t.has(own);
+    const mine = (section === "calendars" || section === "contacts" || section === "bank") && t.has(own);
     const key = mine ? own : `oauth.outcome.${outcome}`;
     notifications.show({
       message: connected ? t("oauth.outcome.connected") : t.has(key) ? t(key) : t("oauth.outcome.failed"),
@@ -551,24 +557,41 @@ export function Presence({ opening }: { opening?: string }) {
   // Who may connect no model at all is told to ask for one.
   const connectModel =
     lends || can(role, "own_models") ? () => useUi.getState().connectModel(lends) : undefined;
-  const speech: Speech[] = speechTopics({ unconfigured, waiting, presence }).map((topic) =>
-    topic.kind === "noModel"
-      ? {
+  const topics = speechTopics({ unconfigured, waiting, presence, otherZone: zone !== null });
+  const speech = topics.flatMap((topic): Speech[] => {
+    if (topic.kind === "noModel")
+      return [
+        {
           id: topic.id,
           text: t(connectModel ? "presence.speech.noModel" : "presence.speech.noModelAsk"),
           tone: "danger",
           ...(connectModel && {
             action: { label: t("presence.speech.connect"), onClick: connectModel },
           }),
-        }
-      : {
+        },
+      ];
+    if (topic.kind === "approvals")
+      return [
+        {
           id: topic.id,
           text: t("presence.speech.approvals", { count: topic.count }),
           tone: "warn",
           action: { label: t("presence.speech.see"), onClick: () => setInboxOpen(true) },
           dismissible: true,
         },
-  );
+      ];
+    if (!zone) return [];
+    const { device, account } = zone;
+    return [
+      {
+        id: topic.id,
+        text: t("settings.deviceZone.ask", { device, account }),
+        tone: "accent",
+        action: { label: t("settings.deviceZone.use", { place: device }), onClick: zone.follow },
+        other: { label: t("settings.deviceZone.keep", { place: account }), onClick: zone.keep },
+      },
+    ];
+  });
 
   const result = run && (
     <RunResult
@@ -591,7 +614,7 @@ export function Presence({ opening }: { opening?: string }) {
       bare={!sphere || apart}
       projection={projection}
       discreet={!!run.private}
-      onAsk={(text) => void send(text, [], false)}
+      onAsk={(text, given) => void send(text, [], false, { ...NO_OPTIONS, ...given })}
       onRetry={(failed) => (failed ? retry() : void askAgain())}
       asking={startRun.isPending || retryRun.isPending}
       topic={apart ? undefined : topic}
@@ -696,7 +719,7 @@ export function Presence({ opening }: { opening?: string }) {
               openInTopic(r, how === "answer");
               if (how === "details") useUi.getState().showDetails(true);
             }}
-            onAsk={(text) => void send(text, [], false)}
+            onAsk={(text, given) => void send(text, [], false, { ...NO_OPTIONS, ...given })}
             asking={startRun.isPending}
           >
             {apart ? <Beside runId={run.id} question={run.question} busy={running} /> : result}

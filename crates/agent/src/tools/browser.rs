@@ -273,10 +273,11 @@ impl Shared {
             env: self.person(ctx).await?,
             network: true,
             allow,
-            out: by.map(|t| Written::from(&t.out)),
+            out: by.and_then(|t| Written::of(&t.out)),
             browser: true,
             engine: light.map(str::to_owned),
             own: None,
+            call: false,
         };
         let opened = tokio::select! {
             r = self.access.client.open_session(&req) => r,
@@ -813,6 +814,22 @@ impl Shared {
         }
     }
 
+    /// What may help when a site answered an ordinary refusal; nothing when this browser goes by a way out already.
+    async fn other_address(&self, ctx: &ToolCtx) -> Result<Option<String>, ToolError> {
+        if self.access.client.browses_elsewhere() {
+            return Ok(None);
+        }
+        let row = {
+            let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
+            sessions::get(&mut tx, ctx.run_id).await.map_err(failed)?
+        };
+        if row.is_some_and(|b| b.way_out.is_some()) {
+            return Ok(None);
+        }
+        let kept = ways::of(ctx, Use::Browser).await?;
+        Ok(Some(ways::perhaps(kept.as_ref().map(|p| p.label.as_str()))))
+    }
+
     async fn call_by(
         &self,
         ctx: &ToolCtx,
@@ -910,8 +927,8 @@ impl Shared {
         )
         .await;
         staged.discard().await;
-        let file = stored.map_err(|e| ToolError::Failed(e.message))?;
-        crate::habits::file_made(&ctx.db, ctx.scope, &file).await;
+        let mut file = stored.map_err(|e| ToolError::Failed(e.message))?;
+        crate::habits::file_made(&ctx.db, ctx.scope, &mut file).await;
         Ok(file)
     }
 
@@ -1663,6 +1680,13 @@ impl Tool for BrowserTool {
                         };
                         format!("{known}Use browser_read to see it.")
                     });
+                    let next = match r["status"].as_u64() {
+                        Some(403 | 451) => match s.other_address(&ctx).await? {
+                            Some(hint) => format!("{next} {hint}"),
+                            None => next,
+                        },
+                        _ => next,
+                    };
                     Ok(ToolOutput {
                         content: format!("Opened {}{status}. {next}", place(&r)),
                         summary: format!(

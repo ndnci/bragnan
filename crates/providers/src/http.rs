@@ -1,5 +1,5 @@
 //! HTTP plumbing shared by the adapters: SSE streaming with a stateful decoder, JSON and binary
-//! requests. Every client comes from [`bragnan_net::client_for`] (egress guard, pinned addresses).
+//! requests. Every client comes from [`Endpoint::client`] (egress guard, pinned addresses, way out).
 
 use std::time::Duration;
 
@@ -70,7 +70,7 @@ pub(crate) async fn stream_sse(
     key: Option<Zeroizing<String>>,
     mut decoder: Box<dyn Decoder>,
 ) -> Result<ChatStream, ProviderError> {
-    let client = bragnan_net::client_for(&url, endpoint.policy, endpoint.patience).await?;
+    let client = endpoint.client(&url, endpoint.patience).await?;
     let res = client
         .post(url)
         .headers(headers)
@@ -78,7 +78,7 @@ pub(crate) async fn stream_sse(
         .json(&body)
         .send()
         .await
-        .map_err(|e| network_error(&e))?;
+        .map_err(|e| endpoint.failed(&e))?;
     if !res.status().is_success() {
         return Err(error_from(res, &key).await);
     }
@@ -118,14 +118,15 @@ pub(crate) async fn stream_sse(
 
 /// Sends a prepared request and parses a JSON answer.
 pub(crate) async fn send_json(
+    endpoint: &Endpoint,
     req: reqwest::RequestBuilder,
     key: &Option<Zeroizing<String>>,
 ) -> Result<Value, ProviderError> {
-    let res = req.send().await.map_err(|e| network_error(&e))?;
+    let res = req.send().await.map_err(|e| endpoint.failed(&e))?;
     if !res.status().is_success() {
         return Err(error_from(res, key).await);
     }
-    let text = res.text().await.map_err(|e| network_error(&e))?;
+    let text = res.text().await.map_err(|e| endpoint.failed(&e))?;
     serde_json::from_str(&text)
         .map_err(|_| ProviderError::new(ErrorKind::Protocol, "unexpected answer from the provider"))
 }
@@ -137,8 +138,8 @@ pub(crate) async fn get_json(
     key: &Option<Zeroizing<String>>,
 ) -> Result<Value, ProviderError> {
     let url = endpoint.join(path)?;
-    let client = bragnan_net::client_for(&url, endpoint.policy, SHORT_TIMEOUT).await?;
-    send_json(client.get(url).headers(headers), key).await
+    let client = endpoint.client(&url, SHORT_TIMEOUT).await?;
+    send_json(endpoint, client.get(url).headers(headers), key).await
 }
 
 pub(crate) async fn post_json(
@@ -150,8 +151,8 @@ pub(crate) async fn post_json(
     timeout: Duration,
 ) -> Result<Value, ProviderError> {
     let url = endpoint.join(path)?;
-    let client = bragnan_net::client_for(&url, endpoint.policy, timeout).await?;
-    send_json(client.post(url).headers(headers).json(body), key).await
+    let client = endpoint.client(&url, timeout).await?;
+    send_json(endpoint, client.post(url).headers(headers).json(body), key).await
 }
 
 /// POSTs JSON and returns the binary body with its content type (speech synthesis).
@@ -164,19 +165,20 @@ pub(crate) async fn post_for_bytes(
     max_bytes: usize,
 ) -> Result<(String, Vec<u8>), ProviderError> {
     let url = endpoint.join(path)?;
-    let client = bragnan_net::client_for(&url, endpoint.policy, endpoint.patience).await?;
+    let client = endpoint.client(&url, endpoint.patience).await?;
     let req = client.post(url).headers(headers).json(body);
-    let (_, mime, out) = send_for_bytes(req, key, max_bytes).await?;
+    let (_, mime, out) = send_for_bytes(endpoint, req, key, max_bytes).await?;
     Ok((mime, out))
 }
 
 /// Sends a prepared request and returns its status, the type of its body and the body.
 pub(crate) async fn send_for_bytes(
+    endpoint: &Endpoint,
     req: reqwest::RequestBuilder,
     key: &Option<Zeroizing<String>>,
     max_bytes: usize,
 ) -> Result<(u16, String, Vec<u8>), ProviderError> {
-    let res = req.send().await.map_err(|e| network_error(&e))?;
+    let res = req.send().await.map_err(|e| endpoint.failed(&e))?;
     let status = res.status().as_u16();
     if !res.status().is_success() {
         return Err(error_from(res, key).await);
@@ -194,7 +196,7 @@ pub(crate) async fn send_for_bytes(
     let mut out = Vec::new();
     let mut stream = res.bytes_stream();
     while let Some(chunk) = stream.next().await {
-        let chunk = chunk.map_err(|e| network_error(&e))?;
+        let chunk = chunk.map_err(|e| endpoint.failed(&e))?;
         if out.len() + chunk.len() > max_bytes {
             return Err(ProviderError::new(ErrorKind::Protocol, "the answer is too large"));
         }

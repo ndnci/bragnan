@@ -45,6 +45,16 @@ service's documentation says both.
 An API that gives tokens for a client ID and a secret (OAuth 2, client credentials) works too. One that
 only lets you sign in on its own page does not: look for a personal key or token in its settings.
 
+### A second key, in a header
+
+Some APIs want more than one key: one for you, one for your application. Under **More options**, **Fixed headers** are
+sent with every call. Type `@` where the value goes, or press the key, and choose an item of your vault. What you type
+before it is kept: `Token @` sends the word `Token`, a space, then the value.
+
+Bragnan keeps which item it is, never what it holds. The value is read in your vault for each call, sent to this API only,
+removed from what the API answers, and never shown to your assistant. A change made in the vault is enough. Your assistant
+cannot choose an item there itself, and a connection it proposes to move elsewhere loses these headers.
+
 ## What your assistant may do there
 
 - **It reads** as soon as the API is connected.
@@ -62,7 +72,12 @@ decline. It cannot use, move or open a connection before that.
 
 ## Changing, checking, removing
 
-- **Check** tries the key again and reads the API's document again.
+- **Check** tries the key again and reads the API's document again. Without a test address, it reads the place where
+  the API last refused the key. When nothing there can tell, a refusal stays shown until a call works.
+- **"The API refused this key"** has two possible reasons: the key is wrong or expired, or it is right and sent the
+  wrong way. Discord, for example, wants `Bot` before the key of a bot, not `Bearer`. For a service of the list above,
+  Bragnan knows the right way: **Check** tries it, and keeps it when it works. For any other API, compare **How the key
+  is sent** with its documentation before you replace the key.
 - A connection can be turned off and on again without losing anything.
 - If you move a connection to another address, choose the key again: it never goes somewhere new by itself.
 - Removing a connection leaves its key in the vault.

@@ -17,6 +17,8 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::events;
+use crate::group_space::InSpace;
+use crate::long_past::Said;
 use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::private::Private;
 use crate::protocol::{EventType, RunStatus};
@@ -90,6 +92,8 @@ pub struct Run {
     pub parent_step_id: Option<Uuid>,
     /// How its conversation is private (`with_memory`, `blank`), if it is.
     pub private: Option<String>,
+    /// The shared space its conversation is about, in a group of a chat app (ADR-0221).
+    pub space_id: Option<Uuid>,
     /// The version of the conversation it was asked in (ADR-0199); none for the first one.
     pub branch_id: Option<Uuid>,
     /// Its answer is compared with those of other models to the same message (ADR-0200).
@@ -101,6 +105,8 @@ pub struct Run {
     pub purpose: Option<String>,
     /// The person's other requests give way to it (ADR-0172).
     pub urgent: bool,
+    /// What it proposed the person (ADR-0230): `think`, `compare`, `research`, or `urgent` for the request itself.
+    pub advice: Option<String>,
     /// The urgent request it lets go first; it goes on by itself after it.
     pub gives_way_to: Option<Uuid>,
     /// What that one was asked, shortened.
@@ -167,7 +173,8 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
          AS spent_micros,
      time_limit_min, research, research_reason, thinking, thinking_unheard, rounds, went_on, worked_ms, conclude, parent_step_id,
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
-     purpose, branch_id, compared, interprets, urgent, gives_way_to,
+     (SELECT v.space_id FROM conversations v WHERE v.id = runs.conversation_id) AS space_id,
+     purpose, branch_id, compared, interprets, urgent, advice, gives_way_to,
      (SELECT left(m.content, 120) FROM runs u JOIN messages m ON m.id = u.input_message_id
       WHERE u.id = runs.gives_way_to AND NOT m.ephemeral) AS gives_way_to_request,
      handed_by,
@@ -191,7 +198,7 @@ pub struct Message {
     pub context_id: Option<Uuid>,
     /// Written in private mode: not remembered, deleted after a day.
     pub ephemeral: bool,
-    /// Attached files, in order (those the sender can still read).
+    /// Attached files, in the order they were sent: one that was deleted keeps its place, which is its number.
     pub attachments: Vec<Uuid>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
@@ -199,8 +206,12 @@ pub struct Message {
 
 const MESSAGE_COLUMNS: &str =
     "id, conversation_id, role::text AS role, content, run_id, context_id, ephemeral,
-    ARRAY(SELECT a.file_id FROM message_attachments a WHERE a.message_id = messages.id ORDER BY a.position)
-        AS attachments,
+    ARRAY(SELECT x.file_id FROM (
+              SELECT a.file_id, a.position FROM message_attachments a WHERE a.message_id = messages.id
+              UNION
+              SELECT g.file_id, g.position FROM runs r JOIN run_files_gone g ON g.run_id = r.id
+              WHERE r.input_message_id = messages.id AND g.position IS NOT NULL) x
+          ORDER BY x.position) AS attachments,
     created_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
@@ -256,6 +267,9 @@ pub struct StartRun {
     pub time_limit_min: Option<i32>,
     /// A private request (ADR-0118). What follows in its conversation is private too.
     pub private: Option<Private>,
+    /// Written in a group tied to a shared space (ADR-0221): private without memory, with the files and tasks of that
+    /// space. What follows in its conversation is about it too.
+    pub space: Option<InSpace>,
     /// An earlier message asked again in other words: it opens another version of the conversation (ADR-0199).
     pub edits: Option<Uuid>,
     /// With `edits`: this request is whole. No file, deep research, thinking, budget or time of that message is added.
@@ -278,6 +292,8 @@ pub struct StartRun {
     /// It takes care of this server, whose key was checked (`crate::moving`), in a conversation of its own. What
     /// follows there does too, until the key is deleted.
     pub moving: Option<Uuid>,
+    /// It looks at this import before it starts, or finishes its work once it is done (`crate::moving`).
+    pub import: Option<Uuid>,
     /// Asked from the screen of this automation (`crate::about_automation`), in a conversation of its own: what follows
     /// there is about it too.
     pub about_automation: Option<Uuid>,
@@ -416,8 +432,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     let existing = match (input.conversation_id, input.new_topic) {
         (_, true) => None,
         (Some(id), false) => {
-            let (id, imported, private): (Uuid, bool, Option<String>) = sqlx::query_as(
-                "SELECT id, imported_from IS NOT NULL, private FROM conversations
+            let (id, imported, private, space): (Uuid, bool, Option<String>, Option<Uuid>) = sqlx::query_as(
+                "SELECT id, imported_from IS NOT NULL, private, space_id FROM conversations
                  WHERE id = $1 AND archived_at IS NULL AND forget_at IS NULL",
             )
             .bind(id)
@@ -434,13 +450,19 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
             }
             let private = private.as_deref().and_then(Private::parse);
             // Private in another way than the conversation on screen: one of its own.
-            (input.private.is_none() || input.private == private).then_some((id, private))
+            let same = input.private.is_none() || input.private == private;
+            // A group tied to a space since, or to another one: what was said before stays apart.
+            let same_space = input.space.is_none_or(|s| space == Some(s.space));
+            (same && same_space).then_some((id, private))
         }
         (None, false) => None,
     };
-    let private = existing.map_or(input.private, |(_, private)| private);
+    let private = existing.map_or(
+        input.space.map_or(input.private, |_| Some(Private::Blank)),
+        |(_, p)| p,
+    );
     let moving = match existing {
-        _ if input.moving.is_some() => true,
+        _ if input.moving.is_some() || input.import.is_some() => true,
         Some((id, None)) => crate::moving::goes_on(&mut tx, id).await?,
         _ => false,
     };
@@ -479,8 +501,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         None => {
             let id = new_id();
             sqlx::query(
-                "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, private, automation_id)
-                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
+                "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, private, automation_id,
+                                            space_id, place_id)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)",
             )
             .bind(id)
             .bind(scope.tenant_id)
@@ -490,6 +513,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
             .bind(input.handed.as_ref().map_or_else(|| title_from(text), |h| title_from(&h.title)))
             .bind(private.map(Private::as_str))
             .bind(input.about_automation)
+            .bind(input.space.map(|s| s.space))
+            .bind(input.space.map(|s| s.place))
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
@@ -499,6 +524,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
 
     if let Some(server) = input.moving {
         crate::imports::remote::give(&mut tx, server, conversation_id).await?;
+    }
+    if let Some(import) = input.import {
+        crate::imports::give(&mut tx, import, conversation_id).await?;
     }
 
     let message_id = new_id();
@@ -821,18 +849,29 @@ pub struct SentFile {
     pub name: String,
     pub mime: String,
     pub size: i64,
+    /// Since when it is in the trash, or was deleted for good.
+    pub deleted_at: Option<OffsetDateTime>,
+    /// It was deleted for good: only its name is left (ADR-0228).
+    pub gone: bool,
 }
 
-/// These files, in this order: those the person can still open.
-pub async fn sent_files(tx: &mut Tx, ids: &[Uuid]) -> Result<Vec<SentFile>, Error> {
+/// The files that came with a message, in its order: those the person can open, and what is remembered of those that
+/// are no more.
+pub async fn sent_files(tx: &mut Tx, message: Uuid) -> Result<Vec<SentFile>, Error> {
     sqlx::query_as(
-        "SELECT f.id, f.name, v.mime, v.size
-         FROM unnest($1::uuid[]) WITH ORDINALITY AS asked (id, place)
-         JOIN files f ON f.id = asked.id AND f.deleted_at IS NULL AND f.scan_status <> 'infected'
-         JOIN file_versions v ON v.file_id = f.id AND v.version = f.current_version
-         ORDER BY asked.place",
+        "SELECT id, name, mime, size, deleted_at, gone FROM (
+             SELECT f.id, f.name, v.mime, v.size, f.deleted_at, false AS gone, a.position
+             FROM message_attachments a
+             JOIN files f ON f.id = a.file_id AND f.scan_status <> 'infected'
+             JOIN file_versions v ON v.file_id = f.id AND v.version = f.current_version
+             WHERE a.message_id = $1
+             UNION ALL
+             SELECT g.file_id, g.name, g.mime, 0, g.deleted_at, true, g.position
+             FROM run_files_gone g JOIN runs r ON r.id = g.run_id
+             WHERE r.input_message_id = $1 AND g.position IS NOT NULL AND NOT EXISTS (SELECT 1 FROM files f WHERE f.id = g.file_id)
+         ) x ORDER BY position",
     )
-    .bind(ids)
+    .bind(message)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)
@@ -912,11 +951,13 @@ pub async fn messages(tx: &mut Tx, conversation_id: Uuid, limit: i64) -> Result<
     Ok(rows)
 }
 
-/// What was said in a run's conversation up to its own request, oldest first. Later messages are other
-/// requests', even when this run starts or goes on after them; instructions given while it works reach
-/// the model through its transcript. A request that failed and was then sent again word for word is
-/// there once. Of a message asked again in other words, only the version this run goes on from (ADR-0199).
-pub async fn history(tx: &mut Tx, run: &Run, topic: Option<Uuid>, limit: i64) -> Result<Vec<Message>, Error> {
+/// Which messages a request goes on from: those of its versions, and of what is filed beside them (ADR-0199).
+struct Seen {
+    filed: Vec<bool>,
+    path: versions::Path,
+}
+
+async fn seen(tx: &mut Tx, run: &Run, topic: Option<Uuid>) -> Result<Seen, Error> {
     let own = versions::branch_of(tx, run.id).await?;
     let mut path = versions::path(tx, own).await?;
     let mut filed = vec![true; path.branches.len()];
@@ -930,39 +971,89 @@ pub async fn history(tx: &mut Tx, run: &Run, topic: Option<Uuid>, limit: i64) ->
     filed.resize(path.branches.len() + aside.branches.len(), false);
     path.branches.extend(aside.branches);
     path.until.extend(aside.until);
+    Ok(Seen { filed, path })
+}
+
+/// The messages of [`Seen`]: $1 the conversation, $2 the run, $3 its own request, $4 the topic, $5 to $7 the versions.
+const PAST: &str = "FROM messages
+     WHERE (conversation_id = $1 OR (context_id = $4 AND NOT EXISTS (
+              SELECT 1 FROM conversations v WHERE v.id = messages.conversation_id AND v.imported_from IS NOT NULL)))
+       AND (run_id IS DISTINCT FROM $2 OR id = $3)
+       AND created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')
+       AND (run_id IS NULL OR id = $3 OR EXISTS (
+              SELECT 1 FROM runs x JOIN unnest($5::boolean[], $6::uuid[], $7::timestamptz[]) AS p(filed, branch, until)
+                ON p.branch = coalesce(x.branch_id, '00000000-0000-0000-0000-000000000000')
+               AND (p.until IS NULL OR x.created_at < p.until)
+              WHERE x.id = messages.run_id
+                AND p.filed = (messages.context_id IS NOT DISTINCT FROM $4::uuid)))
+       AND NOT (role = 'user' AND EXISTS (
+              SELECT 1 FROM runs f JOIN messages n ON n.conversation_id = f.conversation_id
+              WHERE f.id = messages.run_id AND f.status = 'failed' AND f.input_message_id = messages.id
+                AND n.role = 'user' AND n.id <> messages.id AND n.content = messages.content
+                AND n.created_at > messages.created_at
+                AND n.created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')))";
+
+/// What was said in a run's conversation up to its own request, oldest first. Later messages are other
+/// requests', even when this run starts or goes on after them; instructions given while it works reach
+/// the model through its transcript. A request that failed and was then sent again word for word is
+/// there once. Of a message asked again in other words, only the version this run goes on from (ADR-0199).
+/// `after`: only what follows this message, whose notes stand for the rest (ADR-0232).
+pub async fn history(
+    tx: &mut Tx,
+    run: &Run,
+    topic: Option<Uuid>,
+    after: Option<Uuid>,
+    limit: i64,
+) -> Result<Vec<Message>, Error> {
+    let Seen { filed, path } = seen(tx, run, topic).await?;
     let mut rows = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
-        "SELECT {MESSAGE_COLUMNS} FROM messages
-         WHERE (conversation_id = $1 OR (context_id = $5 AND NOT EXISTS (
-                  SELECT 1 FROM conversations v WHERE v.id = messages.conversation_id AND v.imported_from IS NOT NULL)))
-           AND (run_id IS DISTINCT FROM $2 OR id = $3)
-           AND created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')
-           AND (run_id IS NULL OR id = $3 OR EXISTS (
-                  SELECT 1 FROM runs x JOIN unnest($6::boolean[], $7::uuid[], $8::timestamptz[]) AS p(filed, branch, until)
-                    ON p.branch = coalesce(x.branch_id, '00000000-0000-0000-0000-000000000000')
-                   AND (p.until IS NULL OR x.created_at < p.until)
-                  WHERE x.id = messages.run_id
-                    AND p.filed = (messages.context_id IS NOT DISTINCT FROM $5::uuid)))
-           AND NOT (role = 'user' AND EXISTS (
-                  SELECT 1 FROM runs f JOIN messages n ON n.conversation_id = f.conversation_id
-                  WHERE f.id = messages.run_id AND f.status = 'failed' AND f.input_message_id = messages.id
-                    AND n.role = 'user' AND n.id <> messages.id AND n.content = messages.content
-                    AND n.created_at > messages.created_at
-                    AND n.created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')))
-         ORDER BY created_at DESC, id DESC LIMIT $4"
+        "SELECT {MESSAGE_COLUMNS} {PAST}
+           AND ($8::uuid IS NULL OR (created_at, id) > (SELECT a.created_at, a.id FROM messages a WHERE a.id = $8))
+         ORDER BY created_at DESC, id DESC LIMIT $9"
     )))
     .bind(run.conversation_id)
     .bind(run.id)
     .bind(run.input_message_id)
+    .bind(topic)
+    .bind(filed)
+    .bind(path.branches)
+    .bind(path.until)
+    .bind(after)
     .bind(limit)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    rows.reverse();
+    Ok(rows)
+}
+
+/// The same messages, all of them, without their words.
+pub(crate) async fn past(tx: &mut Tx, run: &Run, topic: Option<Uuid>) -> Result<Vec<Said>, Error> {
+    let Seen { filed, path } = seen(tx, run, topic).await?;
+    sqlx::query_as::<_, Said>(sqlx::AssertSqlSafe(format!(
+        "SELECT id, context_id {PAST} ORDER BY created_at, id"
+    )))
+    .bind(run.conversation_id)
+    .bind(run.id)
+    .bind(run.input_message_id)
     .bind(topic)
     .bind(filed)
     .bind(path.branches)
     .bind(path.until)
     .fetch_all(&mut **tx)
     .await
-    .map_err(db_err)?;
-    rows.reverse();
-    Ok(rows)
+    .map_err(db_err)
+}
+
+/// These messages, oldest first.
+pub(crate) async fn by_ids(tx: &mut Tx, ids: &[Uuid]) -> Result<Vec<Message>, Error> {
+    sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
+        "SELECT {MESSAGE_COLUMNS} FROM messages WHERE id = ANY ($1) ORDER BY created_at, id"
+    )))
+    .bind(ids)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
 }
 
 /// Why another request of the conversation has no answer.
@@ -2271,12 +2362,24 @@ pub async fn last_answer(db: &Db, scope: Scope, id: Uuid) -> Result<Option<Strin
     Ok(answer)
 }
 
-/// Worker: stores the agent's reply and emits `message.created`.
+/// Worker: stores the agent's reply and emits `message.created`. It proposes nothing: see [`add_answer`].
 pub async fn add_agent_message(db: &Db, scope: Scope, run: &Run, content: &str) -> Result<Message, Error> {
+    add_answer(db, scope, run, content, crate::advice::Ways::default()).await
+}
+
+/// Worker: the same, for an answer that may propose one of `open` (ADR-0230).
+pub async fn add_answer(
+    db: &Db,
+    scope: Scope,
+    run: &Run,
+    content: &str,
+    open: crate::advice::Ways,
+) -> Result<Message, Error> {
+    let content = open.only(content);
     let mut tx = db.scoped(scope).await?;
     let content = match run.trigger == "automation" {
-        true => crate::automation_care::answered(&mut tx, run.id, content).await?,
-        false => content.to_owned(),
+        true => crate::automation_care::answered(&mut tx, run.id, &content).await?,
+        false => content,
     };
     let message = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, run_id, context_id, ephemeral)
@@ -2303,6 +2406,9 @@ pub async fn add_agent_message(db: &Db, scope: Scope, run: &Run, content: &str) 
         json!({ "message_id": message.id, "role": "agent", "content": content }),
     )
     .await?;
+    if let Some(way) = bragnan_views::advised(&content) {
+        crate::advice::keep(&mut tx, run.id, way).await?;
+    }
     events::forget_written(&mut tx, run.id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(message)

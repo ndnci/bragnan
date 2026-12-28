@@ -1,0 +1,16 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <receiver android:name="com.bragnan.glance.AskWidget" android:exported="false" android:label="@string/glance_ask">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_ask" />
+    </receiver>
+    <receiver android:name="com.bragnan.glance.TodayWidget" android:exported="false" android:label="@string/glance_today">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_today" />
+    </receiver>
+  </application>
+</manifest>

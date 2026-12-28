@@ -77,6 +77,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ),
     ("/tables/{id}/rows/{row}", Api("GET /tables/{id}/rows/{row_id}")),
     ("/calendar", Api("GET /calendar/events")),
+    ("/calendar/calls", Command("calls")),
     ("/calendar/day", Api("GET /calendar/events")),
     ("/calendar/day/{date}", Api("GET /calendar/events")),
     ("/calendar/week", Api("GET /calendar/events")),
@@ -124,7 +125,7 @@ pub const PLACES: &[(&str, Way)] = &[
     (
         "/account/support",
         Screen(
-            "it only has three links: https://discord.gg/mxJagshw8j, https://github.com/ndnci/bragnan/issues and, to give to the project, https://github.com/sponsors/ndnci",
+            "it only has links: https://discord.gg/mxJagshw8j, https://github.com/ndnci/bragnan/issues, https://www.reddit.com/r/bragnan/, https://x.com/bragnan_, https://www.facebook.com/bragnan.agent and, to give to the project, https://github.com/sponsors/ndnci",
         ),
     ),
     ("/account/agent", Api("GET /skills/learning")),
@@ -143,6 +144,8 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/account/email", Api("GET /mail/accounts")),
     ("/account/calendars", Api("GET /calendar/accounts")),
     ("/account/contacts", Command("contacts books")),
+    ("/account/bank", Command("bank")),
+    ("/account/health-data", Command("health-data")),
     ("/account/addresses", Api("GET /me/addresses")),
     ("/account/chats", Command("chats")),
     ("/account/connections", Api("GET /oauth/connections")),

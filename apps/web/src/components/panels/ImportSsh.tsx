@@ -24,6 +24,7 @@ import {
   useCreateAgentImportRemote,
   useFetchAgentImportRemote,
   useStartAgentImportRemote,
+  type AgentImport,
   type AgentImportHostKey,
   type AgentImportRemote,
   type NewAgentImportRemote,
@@ -36,6 +37,7 @@ import { useSure } from "@/lib/useSure";
 import { useUi } from "@/lib/store";
 import { ServiceMark } from "../BrandLogo";
 import { DisabledReason } from "../Explain";
+import { ASSISTANT } from "./agentImport/LookedAt";
 import { OpenOption } from "./OptionsSettings";
 import { ListSkeleton } from "./ui";
 import { Select } from "../Select";
@@ -56,9 +58,6 @@ type Freedom = NonNullable<NewAgentImportRemote["freedom"]>;
 
 /** What was written for a server, to try the other way without writing it again. */
 type Draft = Pick<AgentImportRemote, "host" | "port" | "user" | "folder" | "path">;
-
-/** The switch of the instance (contracts/features.json). */
-const ASSISTANT = "import_assistant";
 
 /** Failures the assistant can sort out by looking at the server. */
 const IT_CAN_HELP = new Set(["remote_failed", "not_from_an_agent"]);
@@ -81,7 +80,7 @@ const SSH_ERRORS = new Set([
  * My Bragnan → Import → From a server (ADR-0057): this instance fetches the folder over SSH, or the assistant takes
  * care of the server (ADR-0181).
  */
-export function SshImport({ onFetched }: { onFetched: (id: string) => void }) {
+export function SshImport({ onFetched }: { onFetched: (item: AgentImport) => void }) {
   const remotes = useAgentImportRemotes();
   const [again, setAgain] = useState<Draft | null>(null);
   if (remotes.isPending) return <ListSkeleton rows={2} />;
@@ -304,7 +303,7 @@ function Steps({
   onAsk,
 }: {
   remote: AgentImportRemote;
-  onFetched: (id: string) => void;
+  onFetched: (item: AgentImport) => void;
   onAsk: () => void;
 }) {
   const t = useTranslations("agentImports.ssh");
@@ -354,7 +353,7 @@ function Steps({
       );
       return;
     }
-    fetch.mutate({ id: remote.id, hostKey: key.fingerprint }, { onSuccess: (i) => onFetched(i.id), onError });
+    fetch.mutate({ id: remote.id, hostKey: key.fingerprint }, { onSuccess: onFetched, onError });
   };
   /** The same server, by the other way: this key can only archive a folder, another one is made. */
   const ask = () => {

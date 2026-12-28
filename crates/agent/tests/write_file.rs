@@ -105,7 +105,7 @@ async fn text_files_are_written_and_changed_as_versions() {
         .content
         .split("file id ")
         .nth(1)
-        .and_then(|s| s.trim_end_matches('.').parse().ok())
+        .and_then(|s| s.split('.').next()?.parse().ok())
         .unwrap();
     let (file, text) = w.content(me, id).await;
     assert_eq!(
@@ -113,6 +113,7 @@ async fn text_files_are_written_and_changed_as_versions() {
         ("plan.md", "text/markdown")
     );
     assert_eq!(file.provenance["source"], "agent");
+    assert!(out.content.contains("Made by Bragnan") && file.folder_id.is_some());
     assert_eq!(text, "# Plan\n\n- one\n- two\n");
 
     // A passage, then the whole text: a version more each time, under the same name.

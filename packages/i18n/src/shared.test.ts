@@ -41,23 +41,33 @@ interface Web {
   memberBackups: Texts;
   blocks: Texts;
   waysOut: Texts;
+  healthData: Texts & { days: Texts };
+  files: Texts & { linked: Texts; comments: Texts };
   menu: { items: { tables: { label: string } } };
   tables: Texts & { phone: Texts; empty: string; none: { about: string } };
   corrections: { proposals: Texts };
   inbox: { kinds: Texts };
   settings: {
+    timezone: string;
+    deviceZone: Texts;
     tabs: { permissions: string; notifications: string; import: string };
     layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string } };
   };
   thinking: Texts;
   urgent: Texts;
+  advice: Texts;
   together: Texts;
   thread: Texts;
   message: Texts;
   interpreter: Texts;
-  confirms: { importing: Texts };
+  confirms: {
+    importing: Texts;
+    healthData: { title: string; do: string };
+    fileComment: Texts;
+    schedules: Texts;
+  };
   agentImports: Texts &
-    Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
+    Record<"preview" | "folder" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
     tour: Record<"sphere" | "inbox" | "composer", { title: string; body: string }>;
   };
@@ -115,6 +125,11 @@ function shared() {
               sphere: web.settings.layout.sphere.label,
               preview: web.settings.layout.preview.label,
             },
+            zone: {
+              label: web.settings.timezone,
+              ...only(web.settings.deviceZone, "ask use keep here same take"),
+              sure: web.confirms.schedules,
+            },
             steered: web.run.steered,
             makeApp: {
               ...only(web.answer.app, "title intro keeps keys private name nameHint make"),
@@ -124,7 +139,7 @@ function shared() {
             run: {
               ...only(
                 web.run,
-                "pause resume resumeNow paused pauseRequested givesWay givesWayUnnamed waitsFor waitsForUnnamed stopping thinking success",
+                "fileNumber pause resume resumeNow paused pauseRequested givesWay givesWayUnnamed waitsFor waitsForUnnamed stopping thinking success",
               ),
               ...only(web.run.say, "queued held doing answering concluding done"),
               trap: web.run.trap,
@@ -138,7 +153,7 @@ function shared() {
               ),
               attachments: only(
                 web.composer.attachments,
-                "list viewNamed remove removeTitle removeBody insert insertNamed insertTooLong pastedText see characters cut tooMany",
+                "list numberHint viewNamed remove removeTitle removeBody insert insertNamed insertTooLong pastedText see characters cut tooMany",
               ),
               recent: only(web.composer.recent, "open title search empty noMatch error topic"),
               voice: only(web.composer.voice, "label starting transcribing finish cancel elapsed nothing"),
@@ -149,6 +164,7 @@ function shared() {
             ),
             thinking: web.thinking,
             urgent: only(web.urgent, "title hint remove mark unmark"),
+            advice: only(web.advice, "title think compare research automate urgent"),
             together: only(web.together, "handedBy handedByUnnamed"),
             blocks: only(web.blocks, "kinds buttons wait waited raise room noRoom ask"),
             proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },
@@ -172,7 +188,7 @@ function shared() {
             computers: {
               ...only(
                 web.computers,
-                "title unnamed nothingAllowed allows allowsScreen allowsSites chosenThere disconnect disconnectAsk",
+                "title unnamed nothingAllowed allows allowsAgents allowsScreen allowsHands allowsSites chosenThere disconnect disconnectAsk",
               ),
               state: only(web.computers.state, "there paused away"),
             },
@@ -180,14 +196,18 @@ function shared() {
               tab: web.settings.tabs.import,
               ...only(
                 web.agentImports,
-                "title intro sources choose uploading reading history platforms providers status cards check undo",
+                "title intro sources choose uploading reading history platforms providers status cards check undo look",
               ),
               preview: only(
                 web.agentImports.preview,
-                "title intro choose all none nothing secrets secretsIntro asProvider kept run cancel",
+                "title intro choose all none nothing secrets secretsIntro asProvider kept run cancel programs programsIntro programOff",
               ),
+              folder: {
+                ...only(web.agentImports.folder, "label hint"),
+                ...only(web.files, "newFolder folderName create"),
+              },
               cancelling: web.confirms.importing,
-              report: only(web.agentImports.report, "title failed paused byHand left"),
+              report: only(web.agentImports.report, "title failed paused byHand left filesKnown programs"),
               digest: only(
                 web.agentImports.digest,
                 "choose chooseIntro documents files conversations none recent all nothing estimate title progress count status",
@@ -196,6 +216,23 @@ function shared() {
                 web.agentImports.steps,
                 "title titleFailed names checkHint nothing of stoppedHere closable failed progress",
               ),
+            },
+            health: {
+              ...only(web.healthData, "title off delete measures workouts"),
+              ...only(web.healthData.days, "hours beats minutes"),
+              sureTitle: web.confirms.healthData.title,
+              sureDo: web.confirms.healthData.do,
+            },
+            fileNotes: {
+              ...only(web.files, "deletedOn gone"),
+              linked: only(web.files.linked, "title from fromNone names namesNone missing"),
+              comments: only(
+                web.files.comments,
+                "title empty showSettled hideSettled yours send yourAnswer answer settle reopen settled someone byAssistant edited delete",
+              ),
+              sureTitle: web.confirms.fileComment.title,
+              sureWhat: web.confirms.fileComment.what,
+              sureDo: web.confirms.fileComment.do,
             },
             waysOut: {
               // The empty screen, the notes for administrators and the marks explained by a pointer are the web's.

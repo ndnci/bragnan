@@ -10,6 +10,8 @@ describe("the addresses of the app", () => {
       "/files",
       `/files/${ID}/edit`,
       `/files/drives/${ID}/a/b`,
+      `/tables/${ID}/rows/${ID}`,
+      `/requests/${ID}/helpers/${ID}`,
       "/calendar/day/2026-12-22",
       "/admin/network",
     ])

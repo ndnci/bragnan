@@ -202,6 +202,7 @@
     "tooLong": "Ett meddelande kan ha högst {max, number} tecken: förkorta det med {over, number}.",
     "attachments": {
       "list": "Bilagor",
+      "numberHint": "Fil {n}. Skriv ”fil {n}” i ditt meddelande för att tala om den här.",
       "view": "Visa",
       "viewTab": "Visa i en ny flik",
       "viewNamed": "Visa {name}",
@@ -334,6 +335,8 @@
       "server": "Server",
       "calendars": "Kalendrar",
       "contacts": "Kontakter",
+      "bank": "Bank",
+      "healthData": "Hälsodata",
       "drives": "Onlinelagring",
       "members": "Medlemmar",
       "subscription": "Prenumeration",
@@ -368,6 +371,15 @@
     },
     "language": "Språk",
     "timezone": "Tidszon",
+    "deviceZone": {
+      "ask": "Den här enheten följer tiden i ”{device}”, ditt konto tiden i ”{account}”. Vilken ska Bragnan följa?",
+      "use": "Använd ”{place}”",
+      "keep": "Behåll ”{place}”",
+      "here": "Den här enheten följer tiden i ”{place}”.",
+      "same": "Samma tid som den här enheten.",
+      "take": "Använd den här enhetens tidszon",
+      "set": "Tidszon: {place}"
+    },
     "firstName": "Förnamn",
     "lastName": "Efternamn",
     "lastNameOptional": "Valfritt",
@@ -600,7 +612,9 @@
         "until": "Till {date}.",
         "takeBack": "Ta tillbaka",
         "takeBackOf": "Ta tillbaka: {action}",
-        "service": "Allt med {service}"
+        "service": "Allt med {service}",
+        "everything": "Allt, oavsett åtgärd",
+        "noDoubt": "Ingen andra kontroll innan detta: {action}"
       },
       "find": {
         "words": "Hitta en åtgärd",
@@ -1629,6 +1643,7 @@
       "other_workspace": "Den tillhör en annan arbetsyta.",
       "other_server": "Detta är på en annan server än den som denna server använder.",
       "unknown": "Hittades inte, eller delas inte med dig.",
+      "manager_only": "Endast en ägare eller administratör av detta utrymme kan göra detta.",
       "past": "Den här tiden har redan passerat.",
       "too_far": "Detta är för långt fram i tiden.",
       "read_only": "Detta kan inte ändras.",
@@ -1662,6 +1677,7 @@
       "invalid_country": "Välj ett land i listan.",
       "auth_failed": "Servern avvisade detta användarnamn och lösenord.",
       "unreachable": "Servern svarade inte på denna adress.",
+      "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
       "needs_tls": "Denna adress finns på internet, där andra kan läsa vad som skickas: den måste börja med wss:// eller https://.",
       "tls": "En säker anslutning kunde inte upprättas.",
       "tls_required": "Denna server måste nås med TLS eller STARTTLS.",
@@ -1820,7 +1836,6 @@
       "wireguard_file": "Detta är inte en WireGuard-fil.",
       "wireguard_route": "Denna fil släpper inte igenom all trafik: dess ”AllowedIPs” måste vara 0.0.0.0/0.",
       "wireguard_endpoint": "Denna fil anger inte vart den ska ansluta (dess ”Endpoint”).",
-      "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
       "again": "Skriv det igen: Bragnan skickar det inte till en annan adress utan dig.",
       "nothing_to_keep": "Det här svaret har inget att behålla som en app: inga inställningar, inga mängder och inget API.",
       "api_gone": "Ett API som det här svaret använder är inte längre anslutet. Anslut det igen först.",
@@ -1886,7 +1901,17 @@
       "no_function": "Detta program behöver en funktion som heter before eller after.",
       "not_agent": "Ingen agent hittades på denna adress.",
       "agent_version": "Denna agent talar inte version 1 av A2A på ett sätt som Bragnan känner till.",
-      "elsewhere": "Denna agent svarar på en annan webbplats än den du angav."
+      "elsewhere": "Denna agent svarar på en annan webbplats än den du angav.",
+      "token_used": "Denna token har redan använts, eller är inte giltig.",
+      "not_active": "Denna applikation är inte aktiv än.",
+      "redirect_missing": "Denna applikation känner inte till adressen till din Bragnan.",
+      "action_needed": "Din bank väntar på något från dig: titta på dess webbplats.",
+      "unpaid": "Denna prenumeration är inte betald.",
+      "no_accounts": "Inget konto angavs.",
+      "not_statement": "Denna fil är inte ett bankutdrag som Bragnan kan läsa.",
+      "no_lines": "Ingen rad förstods i denna fil.",
+      "no_key": "Nyckeln kan inte längre läsas från valvet.",
+      "empty_key": "Detta objekt innehåller ingen nyckel."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -1959,6 +1984,7 @@
         "low": "Ofarlig: den körs utan att fråga dig, om du inte bestämt annat.",
         "sensitive": "Den frågar dig först. Du kan också tillåta det ett tag eller för gott.",
         "critical": "Den frågar dig varje gång: den kan inte tillåtas för gott.",
+        "free": "Det kan skicka, spendera eller radera något för gott. Här får Bragnan göra det utan att fråga dig, och frågar den här gången på grund av tveksamhet.",
         "service": "Den kan ändra eller radera något permanent i tjänsten du har kopplat. Den frågar dig först; du kan även tillåta det för längre tid."
       },
       "titleSeveral": "Tillåt: {action}? (×{count})",
@@ -2048,6 +2074,10 @@
         "phone_goal": "Vad samtalet gäller",
         "phone_may_tell": "Vad som får berättas om dig",
         "phone_language": "Samtalets språk",
+        "call_title": "Samtal",
+        "call_place": "Var",
+        "call_name": "Dess namn där",
+        "call_hello": "Vad det skriver till alla",
         "pack": "Paket",
         "pack_skills": "Påslagna färdigheter",
         "pack_automations": "Tillagda automatiseringar, pausade",
@@ -2056,7 +2086,12 @@
         "pack_instructions": "Instruktioner som sparas i ditt minne",
         "coding_agent": "Kodningsagent",
         "works_in": "Arbetar i",
-        "task": "Arbete"
+        "task": "Arbete",
+        "comment_on": "Fil",
+        "comment_about": "Om dessa ord",
+        "comment": "Kommentar",
+        "comment_answered": "Besvarar denna kommentar",
+        "comment_settled": "Markera som avklarad"
       },
       "oneByOne": "Svara en i taget",
       "together": "Svara alla på en gång ({count})",
@@ -2070,7 +2105,11 @@
         "always": "Alltid",
         "anyAddress": "Valfri adress, oavsett webbplats.",
         "sameAction": "Varje gång den vill göra detta: {action}.",
+        "noDoubt": "Ingen andra kontroll innan detta: {action}.",
+        "noDoubtAbout": "Bragnan frågar ändå innan en hemlighet går ut, eller efter en text som gjorts för att styra den.",
         "alwaysAbout": "Du kan ta tillbaka det i Min Bragnan, under Behörigheter.",
+        "whatever": "Allt, oavsett åtgärd",
+        "whateverAbout": "Den frågar fortfarande innan den betalar, använder en hemlighet från ditt valv, raderar något permanent eller agerar på din dator, och detsamma gäller för de få åtgärder som alltid frågar. En administratör kan tillåta allt permanent i Administration, Autonomi.",
         "everything": "Allt med {service}",
         "everythingAbout": "Varje åtgärd av {service}, även en som inte kan ångras.",
         "everythingAlways": "Varje åtgärd av {service}, förutom de som den säger förstör något. Du kan ta tillbaka det i Min Bragnan, under Behörigheter.",
@@ -2163,6 +2202,7 @@
       "hypothesis": "gissning"
     },
     "attached": "Bifogade filer",
+    "fileNumber": "Fil {n} i det här meddelandet",
     "filed": {
       "moved": "Det här handlar om något annat, så Bragnan arkiverade det under ditt ämne ”{title}”.",
       "openedNew": "Det här handlar om något annat, så Bragnan öppnade ett ämne för det: ”{title}”.",
@@ -2209,7 +2249,6 @@
     },
     "created": {
       "title": "Det som skapades",
-      "gone": "Den här filen finns inte längre i Filer.",
       "video": "Video"
     },
     "live": {
@@ -3211,14 +3250,48 @@
       }
     }
   },
+  "advice": {
+    "title": "Råd",
+    "think": {
+      "action": "Tänk längre",
+      "about": "Långsammare, och det kostar lite mer.",
+      "message": "Ta längre tid på dig att tänka på det, kontrollera ditt svar och rätta det om det behövs."
+    },
+    "compare": {
+      "action": "Fråga andra modeller",
+      "about": "Du väljer vilka, och ser deras svar sida vid sida."
+    },
+    "research": {
+      "action": "Starta en djup forskning",
+      "about": "Ett mycket längre arbete, med fler källor.",
+      "message": "Gör en djup forskning om det här."
+    },
+    "automate": {
+      "action": "Gör det av sig självt",
+      "about": "Du väljer dag och tid och godkänner innan det börjar.",
+      "message": "Gör en automatisering av det här, så att det kommer av sig självt. Föreslå en dag och en tid."
+    },
+    "urgent": {
+      "said": "Har du bråttom? Den här förfrågan kan gå före dina andra.",
+      "action": "Låt den gå först",
+      "about": "De andra fortsätter av sig själva efteråt."
+    },
+    "setting": {
+      "title": "Råd",
+      "about": "Bragnan kan mer än du kanske vet. När det kan hjälpa föreslår den att tänka längre, att fråga andra modeller, att starta en djup forskning eller att låta en förfrågan gå först. Inget händer förrän du trycker, och den slutar i en månad när du låter fem i rad vara. Den föreslår också att på egen hand göra det som efterfrågas om och om igen.",
+      "label": "Ge mig råd när det kan hjälpa"
+    }
+  },
   "together": {
     "handedBy": "Överlämnad av <link>”{request}”</link>",
     "handedByUnnamed": "Överlämnad av en annan av dina förfrågningar",
     "setting": {
       "title": "Förfrågningar som arbetar tillsammans",
-      "about": "Dina förfrågningar kan se varandra, berätta för varandra vad de hittade, vänta på varandra och lämna över ett arbete till en ny förfrågan. Du ser allt i deras steg. Privata förfrågningar hålls åtskilda.",
+      "about": "Dina förfrågningar kan se varandra, berätta för varandra vad de har hittat, vänta på varandra och överlämna ett arbete till en ny förfrågan. Hjälparna i en förfrågan berättar också för varandra vad de hittar. Du ser allt i deras steg. Privata förfrågningar står skilda från de andra.",
       "label": "Mina förfrågningar arbetar tillsammans",
       "help": "Av: varje förfrågan arbetar ensam.",
+      "helpers": "Hjälparna i en förfrågan berättar för varandra vad de hittar",
+      "helpersHelp": "Det en hittar når de andra medan de arbetar. Av: varje hjälpare arbetar ensam.",
       "offHere": "En administratör har stängt av detta för alla."
     }
   },
@@ -4251,6 +4324,7 @@
         "proposal": "Ändring föreslagen för en automatisering"
       },
       "file": {
+        "comment": "Kommentar på en fil",
         "quarantined": "Fil i karantän"
       },
       "approval": {
@@ -4309,6 +4383,9 @@
       "goal": {
         "reached": "Mål uppnått",
         "paused": "Mål pausat"
+      },
+      "call": {
+        "over": "Samtal avslutat"
       }
     },
     "allRead": "Du har läst allt.",
@@ -4707,6 +4784,8 @@
         "wake_not_allowed": "detta program får inte väcka Bragnan",
         "internet_off": "sandlådan har ingen internetåtkomst",
         "no_sandbox": "ingen kod-sandlåda på denna instans",
+        "no_workshop": "verkstaden är avstängd på den här instansen",
+        "interrupted": "servern stoppades innan den hann slutföras",
         "sandbox_unavailable": "sandlådan kunde inte nås",
         "script_invalid": "sandlådan avvisade programmet",
         "forbidden": "inte tillåten på denna instans"
@@ -4748,6 +4827,12 @@
       "factsLabel": "Vad den får göra",
       "sites": "Når:",
       "noSites": "ingen webbplats (ingen internetåtkomst)",
+      "place": {
+        "label": "Körs:",
+        "sandbox": "i ett slutet utrymme skapat för varje körning, i högst en minut; det behåller bara några anteckningar",
+        "workshop": "bredvid din verkstad, i högst {minutes, plural, one {# minut} other {# minuter}}. Det använder programvaran som är installerad där, kan läsa dess filer utan att ändra dem och behåller egna filer.",
+        "workshopOnline": "Det når även webbplatserna ovan: det som finns i din verkstad kan skickas till dem."
+      },
       "wakes": "Väcker Bragnan:",
       "wakesPerDay": "{count, plural, one {högst en gång per dag} other {högst # gånger per dag}}",
       "noWakes": "aldrig",
@@ -5002,7 +5087,15 @@
       "tooLarge": "Filer över {size} redigeras på en dator och laddas sedan upp igen som en ny version.",
       "notUtf8": "Denna fil är inte skriven i UTF-8. Att redigera den här skulle skada den: ladda ner den och ladda sedan upp den nya versionen.",
       "notEditable": "Denna fil kan inte redigeras här.",
-      "failed": "Filen kunde inte öppnas. Gå tillbaka och försök igen."
+      "failed": "Filen kunde inte öppnas. Gå tillbaka och försök igen.",
+      "hintNote": "[[ länkar till en annan fil.",
+      "together": {
+        "with": "{count, plural, one {{names} är också i den här filen. Det du skriver visas för den andra.} other {{names} är också i den här filen. Det du skriver visas för alla.}}",
+        "cut": "Anslutningen är bruten: det du skriver delas inte för tillfället. Det återupptas så snart anslutningen är tillbaka. Håll den här sidan öppen.",
+        "found": "Det som skrevs här och inte sparades är tillbaka.",
+        "discard": "Ångra det för alla",
+        "discardConfirm": "Ångra allt som skrivits här sedan senaste sparandet, av dig och av andra? Alla som har den här filen öppen går tillbaka till den senaste versionen. Detta kan inte ångras."
+      }
     },
     "emptyTrashAction": "Töm papperskorgen",
     "emptyTrashConfirm": "Ta bort allt i papperskorgen för gott? Detta kan inte ångras.",
@@ -5023,6 +5116,32 @@
     },
     "modifiedOn": "Ändrad {date}",
     "deletedOn": "Raderad {date}",
+    "gone": "Borttagen",
+    "goneInfo": "Den här filen har raderats permanent. Endast dess namn och detta datum finns kvar här.",
+    "uses": {
+      "in": "Används i: {places}.",
+      "conversations": "{count, plural, one {# konversation} other {# konversationer}}",
+      "rows": "{count, plural, one {# tabellrad} other {# tabellrader}}",
+      "robots": "{count, plural, one {# robot} other {# robotar}}",
+      "left": "I konversationer blir bara namnet och datumet kvar.",
+      "show": "Visa var",
+      "hide": "Dölj listan",
+      "list": "Var den används",
+      "more": "{count, plural, one {och # annan} other {och # andra}}",
+      "conversation": "Konversation",
+      "row": "Tabellrad",
+      "robot": "Robot"
+    },
+    "tidy": {
+      "title": "Filer sorteras automatiskt",
+      "about": "Det Bragnan skapar hamnar i en mapp, och det du skickar i konversationer i en annan, i stället för att samlas högst upp i Filer.",
+      "label": "Sortera nya filer",
+      "help": "Dina sorteringsregler gäller först, liksom de mappar du vanligtvis väljer. Du kan byta namn på båda mapparna.",
+      "now": "{count, plural, one {Sortera # tidigare fil} other {Sortera # tidigare filer}}",
+      "confirm": "{count, plural, one {# fil som skapats eller skickats tidigare ligger inte i någon mapp. Sortera in den i de här två mapparna?} other {# filer som skapats eller skickats tidigare ligger inte i någon mapp. Sortera in dem i de här två mapparna?}}",
+      "move": "Sortera",
+      "moved": "{count, plural, one {# fil sorterad} other {# filer sorterade}}"
+    },
     "versionsCount": "{count, plural, one {# version} other {# versioner}}",
     "restore": "Återställ",
     "restoreNamed": "Återställ {name}",
@@ -5121,7 +5240,7 @@
       "intro": "Valfritt. Regler sorterar nya filer som anländer utanför en mapp: uppladdningar och filer från Bragnan, automatiseringar och kopplingar. Den första matchande regeln tillämpas.",
       "newRule": "Ny regel",
       "editRule": "Redigera regel",
-      "empty": "Inga regler än. Filer blir kvar där de anländer.",
+      "empty": "Inga regler än.",
       "needFolder": "Skapa en mapp först: regler sorterar filer in i mappar.",
       "enabled": "Regel ”{name}” på",
       "run": "Sortera befintliga filer",
@@ -5228,6 +5347,47 @@
       "approximate": "Den här förhandsvisningen är nära filen, men inte exakt: teckensnitt och sidbrytningar kan skilja sig i Word, Excel eller PowerPoint.",
       "loading": "Läser filen…",
       "empty": "Det här bladet är tomt."
+    },
+    "linked": {
+      "title": "Länkade anteckningar",
+      "intro": "Skriv namnet på en fil mellan dubbla hakparenteser, som [[Trip to Porto]], så blir det en länk. Att byta namn på filen bryter ingenting.",
+      "from": "Namngiven av",
+      "fromNone": "Ingen anteckning namnger denna ännu.",
+      "names": "Denna anteckning namnger",
+      "namesNone": "Denna anteckning namnger ingen annan ännu.",
+      "missing": "Ingen fil har detta namn ännu",
+      "create": "Skapa den",
+      "createNamed": "Skapa {name}",
+      "createTitle": "Skapa ”{name}”?",
+      "createText": "Ingen fil har detta namn ännu. Det blir en Markdown-fil, i samma mapp som denna.",
+      "offered": "Filer att länka",
+      "nothingYet": "Denna anteckning är tom."
+    },
+    "comments": {
+      "title": "Kommentarer",
+      "intro": "Syns för alla som ser denna fil. Markera ord i filen för att kommentera dem; filen i sig ändras inte. Den som lade till filen, och de i samma diskussion, meddelas.",
+      "empty": "Ingen öppen kommentar.",
+      "showSettled": "{count, plural, one {Visa # avklarad} other {Visa # avklarade}}",
+      "hideSettled": "Dölj de avklarade",
+      "yours": "Din kommentar",
+      "send": "Kommentera",
+      "these": "Kommentera dessa ord",
+      "noQuote": "Kommentera hela filen istället",
+      "nothing": "Skriv något först.",
+      "showQuote": "Visa dessa ord i filen",
+      "quoteGone": "Dessa ord finns inte längre i filen.",
+      "yourAnswer": "Ditt svar",
+      "answer": "Svara",
+      "settle": "Markera som avklarad",
+      "reopen": "Öppna igen",
+      "settled": "Avklarad",
+      "settledInfo": "Markerad som avklarad av {name}, {date}",
+      "someone": "Någon",
+      "byAssistant": "via sin assistent,",
+      "edited": "ändrad",
+      "edit": "Ändra denna kommentar",
+      "saveEdit": "Spara",
+      "delete": "Ta bort denna kommentar"
     }
   },
   "storage": {
@@ -6798,6 +6958,7 @@
     "fullNotes": "Fullständiga anteckningar",
     "noNotes": "Inga anteckningar för denna version.",
     "breaking": "Denna version har ändringar som kräver din uppmärksamhet innan du uppdaterar. Läs de fullständiga anteckningarna först.",
+    "breakingOnTheWay": "Läs också de fullständiga anteckningarna för {versions} först: den här uppdateringen innehåller även de ändringarna, och de kräver din uppmärksamhet.",
     "howTitle": "Hur man uppdaterar",
     "howIntro": "Denna installation har ingen hanterare och ingen plattformsanslutning, så uppdateringen görs på servern.",
     "stepBackup": "Gör en säkerhetskopiering och behåll den tills den nya versionen fungerar bra.",
@@ -6809,7 +6970,7 @@
     "checkNowOff": "Slå på kontrollerna först.",
     "checksLabel": "Leta efter nya versioner",
     "checksHelp": "Var sjätte timme läser Bragnan den signerade listan över utgåvor.",
-    "availableMany": "Bragnan {version} är tillgänglig, {count} versioner efter din. Ändringsloggen för varje version anger vad den ändrar.",
+    "availableMany": "Bragnan {version} är tillgänglig, {count} versioner efter din. Ändringsloggen för varje version anger vad den ändrar. Den senaste innehåller alla de andra: installera den direkt eller välj någon av dem.",
     "noBundle": "Denna version listar inte sina distributionsfiler: uppdatera manuellt.",
     "managerSilent": "Hanteraren svarar inte. Kontrollera att dess container kör.",
     "updateTitle": "Uppdatera till {version}",
@@ -6861,6 +7022,7 @@
     "auto": {
       "next": "Bragnan {version} installerar sig själv klockan {time} ({zone}), om inte någon gör det innan.",
       "nothing": "Inget att installera av sig självt för tillfället. Tiden läses av från den första administratörens klocka ({zone}).",
+      "waits": "Inget installerar sig självt från och med version {version}: den har ändringar som kräver din uppmärksamhet.",
       "needsManager": "Inget installerar sig självt på denna server: det kräver hanteraren, som denna installation inte har.",
       "connectFirst": "Inget installerar sig självt än: anslut Bragnan till sin plattform först.",
       "failed": "Bragnan {version} installerade inte sig själv, och försöks inte igen. Du kan fortfarande trycka på Uppdatera."
@@ -8057,6 +8219,7 @@
     "errors": {
       "auth_failed": "Servern avvisade detta användarnamn och lösenord.",
       "unreachable": "Servern svarade inte på denna adress och port.",
+      "way_out": "Den utgång som valts för e-post släppte inte igenom något, och inget gick ut via servern i dess ställe. Kontrollera den i Min Bragnan, Internetutgångar.",
       "tls": "En säker anslutning till denna server kunde inte upprättas.",
       "not_allowed": "Denna server finns på ett privat nätverk som din administratör inte har tillåtit.",
       "tls_required": "Denna server måste nås med TLS eller STARTTLS. En administratör kan tillåta en server i ditt nätverk utan detta, under Administration, Nätverk och förtroende.",
@@ -8250,7 +8413,20 @@
       "subjects": "Vilket ämne i ditt minne var och en handlar om:",
       "subjectOf": "Ämne i ditt minne för {topic}",
       "found": "Hittas för varje förfrågan",
-      "foundHint": "Din assistent hittar ämnet själv."
+      "foundHint": "Din assistent hittar ämnet själv.",
+      "about": "Vad denna grupp handlar om",
+      "mine": "Dina egna saker",
+      "mineHint": "Endast du får svar, med allt som din assistent vet och kan göra för dig.",
+      "spaceHint": "Dess medlemmar får svar där, med dess filer och uppgifter.",
+      "tie": "Koppla till detta utrymme",
+      "tieTitle": "Koppla {group} till {space}?",
+      "tieConfirm": "Medlemmarna i {space} vars egen chatt är länkad får svar i denna grupp, med filerna och uppgifterna från det utrymmet. Alla i gruppen läser svaren, även de som inte är i {space}. Inget av ditt eget används där längre.",
+      "tied": "Denna grupp handlar nu om {space}.",
+      "untied": "Denna grupp handlar om dina egna saker igen.",
+      "tiedRules": "Medlemmar får svar när de nämner assistenten, svarar den eller skickar ett kommando till den. Varje förfrågan använder modellen och utgiftsgränserna för den som frågar, och inget av det sparas.",
+      "tiedOff": "Delade utrymmen i grupper är avstängda på denna server: ingen får svar i denna grupp. En administratör kan slå på dem under Administration, Funktioner.",
+      "tiedLeft": "Du är inte längre medlem i utrymmet för denna grupp: ingen får svar i den. Välj ”{mine}” för att få svar där igen.",
+      "noSpaces": "En grupp kan också vara för medlemmarna i ett delat utrymme, när du är ägare eller administratör för ett."
     }
   },
   "apis": {
@@ -8306,7 +8482,11 @@
     "scopes": "Omfattningar, separerade med mellanslag (valfritt)",
     "more": "Fler alternativ",
     "headers": "Fasta rubriker",
-    "headersHint": "Skickas med varje anrop, en per rad, till exempel en version. Aldrig en nyckel: den hör hemma i valvet.",
+    "headersHint": "Skickas med varje anrop, till exempel en version. För ett värde som måste förbli hemligt, skriv @ och välj det i ditt valv: det läggs in när anropet skickas, och visas aldrig för assistenten.",
+    "headerValue": "Värde",
+    "headerValueHint": "Värde, eller @ för valvet",
+    "addHeader": "Lägg till en rubrik",
+    "removeHeader": "Ta bort denna rubrik",
     "docsUrl": "Dokumentation",
     "key": {
       "title": "Nyckel",
@@ -8348,6 +8528,7 @@
     "keyIn": "Nyckel sparas i ditt valv, i",
     "checked": {
       "ok": "{name} svarar och accepterar nyckeln",
+      "corrected": "{name} fungerar. Bragnan korrigerade hur dess nyckel skickas",
       "answers": "{name} svarar. Ingenting på denna adress anger om nyckeln är rätt: ange en testadress i Redigera för att ta reda på det.",
       "failed": "{name}: {reason}"
     },
@@ -8397,6 +8578,7 @@
     },
     "errors": {
       "unauthorized": "API:t avvisade denna nyckel.",
+      "refusedAsSent": "API:et avvisade denna nyckel: den är felaktig eller har gått ut, eller så vill API:et att den skickas på ett annat sätt. Jämför ”{label}” med dess dokumentation.",
       "login_needed": "Detta API behöver ett användarnamn och ett lösenord: välj en inloggning.",
       "empty_key": "Detta objekt innehåller ingen nyckel.",
       "not_a_header": "Denna nyckel har tecken som inte kan skickas.",
@@ -8416,7 +8598,7 @@
       "no_schema": "API:t visar inte sitt schema.",
       "too_large": "Dokumentet är för stort (högst {$apiDocumentMb} MB).",
       "cut": "Endast de första {$apiOperations} operationerna behålls.",
-      "contains_secret": "Detta ser ut som en nyckel. Ange den som nyckeln nedan, så att den hamnar i ditt valv.",
+      "contains_secret": "Detta ser ut som en nyckel. Hämta den från ditt valv i stället: skriv @ i stället för värdet.",
       "expired": "Detta objekt i valvet har löpt ut.",
       "token_url": "Ange adressen som ger tokens."
     },
@@ -9450,6 +9632,8 @@
       "honest": "En liten server kan transkribera korta meddelanden, men inte hålla jämna steg med en flytande konversation: använd mätningen nedan innan du förlitar dig på den.",
       "sttTitle": "Tal till text",
       "ttsTitle": "Röster",
+      "whoTitle": "Vem talar i en inspelning",
+      "whoIntro": "I anteckningarna från en inspelning, eller från ett samtal som Bragnan deltog i, tilldelas varje mening en röst: ”Röst 1”, ”Röst 2”. Detta sker på denna server, även när en leverantör skriver ner orden. Det som sparas av en röst för att känna igen den en minut senare glöms bort när inspelningen väl är nedskriven.",
       "multilingual": "många språk",
       "reasons": {
         "memory_low": "Inte tillräckligt med minne för denna modell.",
@@ -9895,7 +10079,7 @@
       "channel": "En {channel}-bot-token. Bragnan når dig via denna servers egen bot: länka din chatt i Min Bragnan, Chattar.",
       "logins": "Inloggningar som stannar kvar",
       "loginsIntro": "Inloggningar till en annan produkts prenumeration importeras aldrig. Logga in på den tjänsten igen där du behöver den.",
-      "files": "Kopierade till Filer, Importer, {platform}",
+      "files": "Kopieras till Filer, i en mapp som skapats enbart för denna import, precis som de var.",
       "filesMore": "och {count} till",
       "notImported": "Importerades inte",
       "run": "Importera",
@@ -9915,7 +10099,10 @@
       "choose": "Avmarkera det du inte vill ha: det finns kvar i originalarkivet och du kan importera det senare.",
       "all": "Markera allt",
       "none": "Avmarkera allt",
-      "nothing": "Inget är markerat."
+      "nothing": "Inget är markerat.",
+      "programs": "Skript som den körde utan en modell",
+      "programsIntro": "De fungerar bara på den andra datorn. Deras filer kopieras, och Bragnan skriver dem igen som automatiseringar här: du säger ja till var och en.",
+      "programOff": "det var avstängt"
     },
     "report": {
       "title": "Importerat från {platform}",
@@ -9942,7 +10129,9 @@
         "choose": "Välj vilka nycklar som ska behållas",
         "keep": "Behåll dessa nycklar",
         "none": "Markera minst en nyckel."
-      }
+      },
+      "programs": "De fungerade bara på den andra datorn. Deras filer finns i Filer, och Bragnan skriver dem igen som automatiseringar när den avslutar arbetet.",
+      "filesKnown": "{count, plural, one {# fil fanns redan här från en tidigare import: den kopierades inte två gånger.} other {# filer fanns redan här från en tidigare import: de kopierades inte två gånger.}}"
     },
     "outcomes": {
       "vault": "I ditt valv",
@@ -10141,7 +10330,7 @@
         },
         "assistant": {
           "name": "Be Bragnan ta hand om det",
-          "about": "Bragnan tittar på servern, hittar assistenten, hämtar vad den har, kontrollerar att inget saknas, och erbjuder sedan att pausa den."
+          "about": "Bragnan tittar på servern, hittar assistenten, frågar den vad den gör och tar med sig det den har. Du ser sedan samma lista som med en fil, med vad Bragnan säger om den, och inget importeras innan du väljer. Efteråt avslutar den arbetet och erbjuder sig att pausa den gamla."
         }
       },
       "freedom": {
@@ -10153,7 +10342,7 @@
         },
         "alone": {
           "name": "Gör de enkla sakerna själv",
-          "about": "Att pausa den gamla assistenten, starta den igen, dess egen export, en ny mapp eller en kopia som inte ersätter något går utan att fråga. Allt annat väntar fortfarande på ditt svar.",
+          "about": "Att pausa den gamla assistenten, starta den igen, ställa en fråga till den, dess egen export, en ny mapp eller en kopia som inte ersätter något sker utan att fråga. Allt annat väntar fortfarande på ditt svar.",
           "care": "Gör detta endast på en server som är din. I högst en dag låter denna nyckel Bragnan köra kommandon där, som det konto du anger, och den kan pausa den gamla assistenten utan att fråga dig."
         }
       },
@@ -10163,15 +10352,15 @@
         "go": "Starta",
         "offer": "Be Bragnan ta hand om det",
         "intro": {
-          "ask": "En konversation öppnas, där du ser varje steg. Bragnan frågar dig innan det ändrar något på servern, och innan det pausar den gamla assistenten. Det har ingen anledning att ta bort något där: säg nej om det frågar.",
-          "alone": "En konversation öppnas, där du ser varje steg. Bragnan pausar, startar om och exporterar den gamla assistenten utan att fråga; allt annat väntar på ditt svar. Det har ingen anledning att ta bort något där: säg nej om det frågar."
+          "ask": "En konversation öppnas, där du ser varje steg. Det Bragnan hittar listas sedan här, så att du kan välja. Bragnan frågar dig innan den ändrar något på servern och innan den pausar den gamla assistenten. Den har ingen anledning att radera något där: säg nej om den frågar.",
+          "alone": "En konversation öppnas, där du ser varje steg. Det Bragnan hittar listas sedan här, så att du kan välja. Bragnan pausar, startar igen, frågar och exporterar den gamla assistenten utan att fråga; allt annat väntar på ditt svar. Den har ingen anledning att radera något där: säg nej om den frågar."
         },
-        "ask": "Flytta in mig från assistenten på min server {host}, i {path}: titta på vad den har, hämta det hit, kontrollera att inget saknas, berätta sedan vad som är kvar att göra.",
-        "askUnknown": "Flytta in mig från assistenten på min server {host}: hitta den, titta på vad den har, hämta det hit, kontrollera att inget saknas, berätta sedan vad som är kvar att göra."
+        "ask": "Flytta in mig från assistenten på min server {host}, i {path}: titta på vad den har och vad den gör av sig själv, ta hit det, berätta sedan för mig vad som kommer att fungera och vad som inte kommer att göra det innan jag väljer vad som ska importeras.",
+        "askUnknown": "Flytta in mig från assistenten på min server {host}: hitta den, titta på vad den har och vad den gör av sig själv, ta hit det, berätta sedan för mig vad som kommer att fungera och vad som inte kommer att göra det innan jag väljer vad som ska importeras."
       },
       "working": {
         "title": "Bragnan tar hand om {where}",
-        "about": "Dess nyckel raderas när det är klart, när du stoppar det, eller efter en dag.",
+        "about": "Det den tar med listas nedan, så att du kan välja. Dess nyckel raderas när den är klar, när du stoppar den eller efter en dag.",
         "open": "Öppna konversationen",
         "stop": "Stoppa och radera nyckeln",
         "stopConfirm": "Bragnan kan inte längre nå denna server. Det som redan hämtats stannar här, och det som ändrats där förblir som det är."
@@ -10208,7 +10397,7 @@
         "tasks": "till Uppgifter",
         "vault": "endast det du markerar",
         "skills": "till Färdigheter, för dig att granska",
-        "files": "till Filer, Imports",
+        "files": "till Filer, i en egen mapp",
         "behind": "se varför"
       },
       "there": {
@@ -10219,7 +10408,7 @@
         "tasks": "i Uppgifter",
         "vault": "i ditt valv",
         "skills": "i Färdigheter, för dig att granska",
-        "files": "i Filer, Imports",
+        "files": "i Filer, i en egen mapp",
         "behind": "se varför"
       },
       "peopleLater": "hittas medan Bragnan läser",
@@ -10290,6 +10479,32 @@
       "again": "Importera det igen",
       "backups": "Se säkerhetskopiorna",
       "failed": "Importen kunde inte ångras. Inget togs bort: försök igen."
+    },
+    "look": {
+      "title": "Vad Bragnan säger om det",
+      "open": "Öppna konversationen",
+      "again": "Fråga igen",
+      "finish": "Bragnan avslutar arbetet när det är klart",
+      "finishHint": "Den skriver igen skripten som den andra assistenten körde, rättar det som inte fungerar här och berättar vad som återstår. Den frågar dig innan den slår på något.",
+      "before": {
+        "ask": "Titta på vad som hittades från {platform} och berätta med några ord, ovanför listan, vad som kommer att fungera här som det är och vad som inte kommer att göra det.",
+        "offer": "Be Bragnan titta på det",
+        "offerHint": "Bragnan läser det som hittades, utom nycklarna, och säger här vad som kommer att fungera och vad som inte kommer att göra det.",
+        "busy": "Bragnan tittar på det som hittades. Du kan redan välja nedan.",
+        "over": "Bragnan skrev inte sin sammanfattning. Dess konversation säger varför."
+      },
+      "after": {
+        "ask": "Importen från {platform} är klar. Avsluta arbetet: gör igen det den körde av sig själv, rätta det som inte fungerar här och berätta sedan vad som återstår för mig att göra.",
+        "offer": "Låt Bragnan avsluta arbetet",
+        "offerHint": "Bragnan kan skriva igen skripten som den andra assistenten körde, rätta det som inte fungerar här och berätta vad som återstår. Den frågar dig innan den slår på något.",
+        "busy": "Bragnan avslutar arbetet. Du kan lämna den här sidan eller följa det i konversationen.",
+        "over": "Bragnan arbetade med det som importerades. Dess konversation säger vad den gjorde och vad som återstår för dig."
+      }
+    },
+    "folder": {
+      "label": "Var dess filer hamnar",
+      "hint": "En mapp skapas där enbart för denna import, med assistentens namn, datum och tid. Filerna från två importer blandas aldrig.",
+      "usual": "Den vanliga platsen"
     }
   },
   "outgoing": {
@@ -10610,7 +10825,8 @@
     "views": {
       "day": "Dag",
       "week": "Vecka",
-      "month": "Månad"
+      "month": "Månad",
+      "calls": "Samtal"
     },
     "view": "Vy",
     "previous": {
@@ -10686,6 +10902,63 @@
     },
     "openDayWith": "Visa {day} ({count, plural, one {# post} other {# poster}})"
   },
+  "calls": {
+    "title": "Samtal som Bragnan går med i",
+    "intro": "Ge länken till ett videosamtal: Bragnan kommer in som gäst som säger att det är en AI, lyssnar och gör anteckningar när samtalet avslutas. Det frågar dig före varje samtal, talar aldrig och sparar inget ljud.",
+    "agree": "Alla i ett samtal måste godkänna att det skrivs ner. Berätta för dem innan: i många länder kräver lagen det.",
+    "link": "Länk till samtalet",
+    "linkAbout": "Google Meet, Zoom, Microsoft Teams eller Jitsi Meet",
+    "ask": "Be Bragnan att gå med",
+    "asked": "Gå med i detta samtal nu och gör anteckningar åt mig: {link}",
+    "needLink": "Klistra först in länken till inbjudan.",
+    "role": "Din roll tillåter inte Bragnan att gå med i samtal.",
+    "off": "Bragnan går inte med i några samtal här: en administratör slår på det i Administration, Funktioner. De samtal det tidigare gått med i finns kvar i listan.",
+    "offShort": "Avstängt av en administratör.",
+    "empty": "Inget samtal än. Klistra in en länk ovan, eller fråga Bragnan i en konversation.",
+    "failed": "Samtalen kunde inte laddas.",
+    "states": {
+      "coming": "På väg",
+      "waiting": "Väntar på att bli insläppt",
+      "in": "I samtalet",
+      "leaving": "Lämnar",
+      "over": "Avslutat",
+      "missed": "Inte anslutet"
+    },
+    "about": {
+      "coming": "Bragnan öppnar samtalet.",
+      "waiting": "Någon i samtalet måste släppa in det. Det väntar högst {$callWaitsMinutes} minuter.",
+      "in": "Bragnan är där och skriver ner vad som sägs.",
+      "leaving": "Det lämnar inom en halv minut, när de sista orden har skrivits ner.",
+      "over": "Samtalet är avslutat.",
+      "missed": "Bragnan kunde inte komma in i detta samtal."
+    },
+    "why": {
+      "quiet": "Ingen hördes på {$callStillMinutes} minuter, så Bragnan lämnade.",
+      "too_long": "Bragnan lämnar ett samtal efter {$callHours} timmar.",
+      "not_let_in": "Ingen släppte in Bragnan inom {$callWaitsMinutes} minuter.",
+      "refused": "Någon i samtalet nekade Bragnan.",
+      "account": "Detta samtal tar bara emot personer med ett konto. Den som organiserar det kan släppa in gäster.",
+      "password": "Lösenordet till samtalet saknas eller är fel. Ge det till Bragnan tillsammans med länken.",
+      "no_such_call": "Det finns inget samtal på denna länk längre. Kontrollera inbjudan.",
+      "not_started": "Samtalet hade inte börjat. Fråga igen när någon är där.",
+      "full": "Samtalet är fullt.",
+      "unreachable": "Samtalssidan öppnades inte.",
+      "budget": "Din budget är förbrukad, så Bragnan slutade lyssna och lämnade.",
+      "engine": "Tjänsten som omvandlar tal till text misslyckades flera gånger, så Bragnan lämnade. Du väljer en annan i Mitt Bragnan, Röst.",
+      "deaf": "Webbläsaren kunde inte höra samtalet.",
+      "no_browser": "Webbläsaren som går till samtal kunde inte starta.",
+      "lost": "Webbläsaren stannade innan slutet. Det som skrevs ner fram till dess sparas."
+    },
+    "says": "Vad sidan sa: {words}",
+    "unkept": "Dina filer är fulla, så orden från detta samtal kunde inte sparas där. Gör plats och spara dem sedan.",
+    "lasted": "{when}, {minutes, plural, one {# minut} other {# minuter}}",
+    "leave": "Lämna samtalet",
+    "words": "Vad som sades",
+    "notes": "Anteckningarna",
+    "request": "Förfrågan",
+    "keep": "Behåll orden",
+    "remove": "Ta bort"
+  },
   "calendars": {
     "title": "Kalendrar",
     "intro": "Din egen Bragnan-kalender och de kalendrar du ansluter. Din assistent läser de visade; den skapar, flyttar eller raderar ett evenemang först efter ditt godkännande.",
@@ -10702,6 +10975,7 @@
     "problems": {
       "auth_failed": "Tjänsten avvisade detta användarnamn och lösenord. Använd ett applösenord.",
       "unreachable": "Tjänsten svarade inte. Bragnan försöker igen senare.",
+      "way_out": "Den utgång som valts för kalendrar släppte inte igenom något. Kontrollera den i Min Bragnan, Internetutgångar.",
       "needs_sign_in": "Inloggningen avslutades: logga in igen för att hålla denna kalender uppdaterad.",
       "not_allowed": "Denna adress är inte tillåten från denna server.",
       "not_calendar": "Ingen kalender hittades på denna adress.",
@@ -10819,6 +11093,7 @@
     "problems": {
       "auth_failed": "Tjänsten avvisade detta användarnamn och lösenord. Använd ett applösenord.",
       "unreachable": "Tjänsten svarade inte.",
+      "way_out": "Den utgång som valts för kontakter släppte inte igenom något. Kontrollera den i Min Bragnan, Internetutgångar.",
       "needs_sign_in": "Inloggningen avslutades: logga in igen för att hålla dessa kontakter uppdaterade.",
       "not_allowed": "Denna adress är inte tillåten från denna server.",
       "not_contacts": "Ingen adressbok hittades på denna adress.",
@@ -10878,6 +11153,174 @@
       "needs_sign_in": "Kontakttjänsten accepterade inte inloggningen. Försök igen.",
       "protocol": "Inloggad, men kontakttjänsten svarade på ett oväntat sätt.",
       "too_many": "Du har anslutit så många adressböcker som tillåts."
+    }
+  },
+  "bank": {
+    "title": "Bankkonton",
+    "intro": "Kontona du låter Bragnan läsa. Din assistent svarar sedan på frågor om dina saldon och dina utgifter. Den läser bara: inget här kan betala eller flytta pengar, och Bragnan frågar aldrig efter lösenordet till din bank. Det den läser för att svara dig går till modellen du använder: med en online-modell, till företaget som driver den.",
+    "off": "En administratör har stängt av bankkonton på denna instans. Ingenting läses, och din assistent ser inga av dem. Du kan fortfarande ta bort dina.",
+    "offShort": "Avstängt på denna instans.",
+    "add": {
+      "enable": "Bank i Europa",
+      "simplefin": "Bank i USA eller Kanada",
+      "file": "Utdragsfil"
+    },
+    "kinds": {
+      "enable": "Enable Banking",
+      "simplefin": "SimpleFIN",
+      "file": "Utdragsfil"
+    },
+    "empty": "Ingen bank än. Anslut din ovan. En fil sparad på din banks webbplats fungerar för alla banker.",
+    "accountsOf": "Konton för {name}",
+    "lineCount": "{count, plural, =0 {ingen rad} one {# rad} other {# rader}}",
+    "read": "läst {date}",
+    "given": "given {date}",
+    "until": "tillstånd till {date}",
+    "status": {
+      "ok": "Fungerar",
+      "reading": "Läses",
+      "waiting": "Väntar på dig",
+      "error": "Problem",
+      "file": "Läst en gång"
+    },
+    "statusInfo": {
+      "ok": "Den senaste kontrollen fungerade. Bragnan läser denna bank igen några gånger om dagen.",
+      "reading": "Bragnan läser denna bank nu. Första gången kan ta några minuter.",
+      "waiting": "Du gick till din banks webbplats och har inte kommit tillbaka än. Efter en timme försvinner denna rad av sig själv.",
+      "error": "Den senaste kontrollen misslyckades. Bragnan väntar längre efter varje misslyckande och slutar efter några dagar tills du ber.",
+      "file": "En fil ändras inte av sig själv: lägg till nästa utdrag när du har det. Rader som redan finns läggs inte till två gånger."
+    },
+    "problems": {
+      "auth_failed": "Åtkomsten nekades. Den kan ha återkallats: ge den igen.",
+      "token_used": "Denna token har redan använts, eller är inte en SimpleFIN-token. Skapa en ny. Om du inte använde den själv, ta bort den hos SimpleFIN.",
+      "not_active": "Denna applikation är inte aktiv än. Hos Enable Banking, länka dina bankkonton till den, försök sedan igen.",
+      "redirect_missing": "Denna applikation känner inte till adressen till din Bragnan. Hos Enable Banking, lägg till omdirigeringsadressen som visas ovan, försök sedan igen.",
+      "needs_sign_in": "Tillståndet som gavs hos banken har löpt ut. Ge det igen för att fortsätta.",
+      "action_needed": "Din bank väntar på något från dig. Titta på dess webbplats, använd sedan ”Läs igen”.",
+      "unpaid": "Din SimpleFIN-prenumeration är inte betald. Titta på ditt SimpleFIN-konto, använd sedan ”Läs igen”.",
+      "busy": "Denna bank lästes så många gånger som den tillåter för idag. Bragnan försöker igen senare.",
+      "no_accounts": "Banken gav inget konto. Hos Enable Banking, länka de konton du vill till din applikation, ge sedan tillståndet igen.",
+      "refused": "Tillståndet gavs inte.",
+      "unreachable": "Tjänsten svarade inte.",
+      "not_allowed": "Denna adress är inte en av tjänstens.",
+      "too_large": "Det finns för mycket där för att läsas.",
+      "protocol": "Tjänsten svarade på ett oväntat sätt.",
+      "not_statement": "Denna fil är inte ett utdrag som Bragnan kan läsa. Spara den som CSV, OFX eller CAMT.053.",
+      "no_lines": "Ingen rad förstods i denna fil. Säg vad varje kolumn är.",
+      "other": "Den senaste kontrollen misslyckades."
+    },
+    "givenUp": "Bragnan försöker inte längre själv: använd ”Läs igen” när den är reparerad.",
+    "allowAgain": "Ge tillståndet igen",
+    "goToBank": "Gå till banken",
+    "syncNow": "Läs igen",
+    "readNow": "Läs igen.",
+    "nextFile": "Lägg till ett kontoutdrag",
+    "rename": "Byt namn",
+    "renameTitle": "Byt namn på {name}",
+    "remove": "Ta bort",
+    "removeConfirm": "Ta bort {name} från Bragnan, med dess konton och deras rader? Tillståndet som gavs på banken upphör. Inget annat ändras där.",
+    "removeFileConfirm": "Ta bort {name} från Bragnan, med alla dess rader? Dina filer ändras inte.",
+    "label": "Namn i Bragnan",
+    "labelHint": "För att veta var varje konto kommer ifrån.",
+    "connect": "Anslut",
+    "connected": "Ansluten. Dina konton läses.",
+    "fileRead": "{count, plural, one {# rad läst.} other {# rader lästa.}}",
+    "key": {
+      "saved": "Din nyckel för Enable Banking är sparad, krypterad: applikation {id}.",
+      "forget": "Glöm nyckeln",
+      "forgetConfirm": "Glöm din nyckel för Enable Banking? Det som lästes finns kvar, men bankerna som den öppnade läses inte längre."
+    },
+    "simplefin": {
+      "title": "Anslut en bank i USA eller Kanada",
+      "intro": "SimpleFIN Bridge läser dina banker och ger Bragnan rätt att titta, aldrig att betala. Det är en betaltjänst, på ett av dina konton. Anslut dina banker där, skapa en setup-token för Bragnan och klistra in den här.",
+      "open": "Öppna SimpleFIN",
+      "token": "Setup-token",
+      "tokenHint": "Den fungerar en gång. Åtkomsten den ger sparas krypterad och visas aldrig igen."
+    },
+    "enable": {
+      "title": "Anslut en bank i Europa",
+      "intro": "Enable Banking öppnar bankerna i Europeiska ekonomiska samarbetsområdet. Det är gratis för dina egna konton, med en egen nyckel som du skapar en gång. Företagskonton och andras konton är inte tillåtna.",
+      "steps": {
+        "create": "På Enable Banking, öppna ett konto och skapa en produktionsapplikation.",
+        "redirect": "I den applikationen, ange denna omdirigeringsadress:",
+        "link": "Aktivera applikationen genom att länka dina bankkonton till den. Endast kontona som är länkade där kan läsas.",
+        "give": "Ange här applikations-ID och nyckelfilen du laddade ner."
+      },
+      "open": "Öppna Enable Banking",
+      "redirect": "Omdirigeringsadress",
+      "id": "Applikations-ID",
+      "key": "Privat nyckel",
+      "keyHint": "Sparas krypterad, visas aldrig igen.",
+      "keyFile": "Välj nyckelfilen (.pem)",
+      "saveKey": "Kontrollera och spara",
+      "chooseIntro": "Du går till din banks webbplats för att säga ja, och kommer sedan tillbaka hit. Bragnan ser varken ditt användarnamn eller ditt lösenord.",
+      "country": "Bankens land",
+      "bank": "Bank",
+      "loading": "Letar efter bankerna…",
+      "noBank": "Ingen bank i detta land kan läsas. Ett kontoutdrag fungerar för varje bank.",
+      "days": "{count, plural, one {Denna bank ber om ditt tillstånd igen efter # dag.} other {Denna bank ber om ditt tillstånd igen efter # dagar.}}",
+      "go": "Gå till banken"
+    },
+    "file": {
+      "title": "Läs ett kontoutdrag",
+      "intro": "Inget sparas innan du säger till. Bragnan sparar raderna, inte filen, och endast de sista tecknen i kontonumret.",
+      "tableIntro": "Varje bank skriver sina filer på sitt eget sätt. Kontrollera att Bragnan förstod din, och korrigera vad varje kolumn är om det behövs. Den sparar raderna, inte filen.",
+      "columnsTitle": "Vad varje kolumn är",
+      "column": "Kolumn {number}",
+      "noColumn": "Ingen",
+      "columns": {
+        "date": "Datum",
+        "amount": "Belopp",
+        "way": "Ord som anger riktning (debet, kredit)",
+        "out": "Pengar som gick ut",
+        "in": "Pengar som kom in",
+        "who": "Butik eller person",
+        "what": "Beskrivning"
+      },
+      "dates": "Datum skrivs",
+      "orders": {
+        "dmy": "Dag, månad, år",
+        "mdy": "Månad, dag, år",
+        "ymd": "År, månad, dag"
+      },
+      "amounts": "Hur belopp skrivs",
+      "oneColumn": "I en kolumn",
+      "twoColumns": "I två kolumner",
+      "currency": "Valuta",
+      "currencyHint": "Filen anger inte det.",
+      "understood": "{count, plural, =0 {Vad Bragnan förstod} one {Vad Bragnan förstod: # rad} other {Vad Bragnan förstod: # rader}}",
+      "nothing": "Ingen rad är förstådd än. Säg vilka kolumner som innehåller datum och belopp.",
+      "check": "Ett belopp med minustecken gick ut. Om tecknen eller datumen är fel, ändra kolumnerna.",
+      "keep": "{count, plural, =0 {Behåll raderna} one {Behåll # rad} other {Behåll # rader}}"
+    },
+    "lines": {
+      "title": "Rader",
+      "intro": "Vad din assistent kan läsa, de senaste först.",
+      "field": "En butik, en person, ett ord från raden",
+      "account": "Konto",
+      "allAccounts": "Alla konton",
+      "from": "Från",
+      "to": "Till",
+      "way": "Vilket håll pengarna gick",
+      "ways": {
+        "all": "Alla",
+        "out": "Ut",
+        "in": "In"
+      },
+      "none": "Ingen rad matchar.",
+      "noText": "Ingen text",
+      "pending": "ännu inte räknat av banken",
+      "more": "Visa fler"
+    },
+    "outcome": {
+      "expired": "Det tog för lång tid att gå till banken. Börja om.",
+      "refused": "Du gav inte tillstånd hos din bank. Ingenting läses.",
+      "no_accounts": "Din bank sa ja, men gav inget konto. Hos Enable Banking, länka dina konton till din applikation först.",
+      "required": "Din nyckel för Enable Banking finns inte längre. Ange den igen.",
+      "auth_failed": "Enable Banking vägrade din nyckel. Ange den igen.",
+      "unreachable": "Enable Banking svarade inte. Försök igen senare.",
+      "busy": "Denna bank har lästs så många gånger som den tillåter idag. Försök igen imorgon.",
+      "protocol": "Banken svarade på ett oväntat sätt. Försök igen senare."
     }
   },
   "drives": {
@@ -11270,7 +11713,74 @@
       "pack_removed": "Tog bort ett paket",
       "own_check_added": "Lade till en egen kontroll",
       "own_check_changed": "Ändrade en egen kontroll",
-      "own_check_removed": "Tog bort en egen kontroll"
+      "own_check_removed": "Tog bort en egen kontroll",
+      "bank_source_created": "Anslöt en bank",
+      "bank_source_removed": "Tog bort en bank",
+      "bank_key_saved": "Sparade en nyckel för Enable Banking",
+      "bank_key_removed": "Glömde en nyckel för Enable Banking",
+      "contacts_account_created": "Anslöt en adressbok",
+      "contacts_account_removed": "Tog bort en adressbok",
+      "app_public": "Publicerade en app på webben, eller ändrade hur",
+      "app_public_stop": "Tog bort en app från webben",
+      "app_requested": "Bad en administratör om en app",
+      "auth_idle_access_closed": "Stängde inloggningar och token som ingen längre använde",
+      "automation_script_approve": "Godkände skriptet för en automatisering",
+      "automation_script_reject": "Avslog skriptet för en automatisering",
+      "browser_sites_forgotten": "Glömde webbplatserna som webbläsaren var inloggad på",
+      "browser_sites_updated": "Ändrade om webbläsaren förblir inloggad på webbplatser",
+      "card_issuer_connect": "Anslöt en korttjänst",
+      "card_issuer_disconnect": "Kopplade bort en korttjänst",
+      "card_issuer_sign_in": "Loggade in på en korttjänst",
+      "card_issuer_update": "Ändrade en korttjänst",
+      "card_limits_set": "Ändrade gränserna för ett kort",
+      "chat_group_connected": "Anslöt en grupp i en chattapp",
+      "chat_group_disconnected": "Kopplade bort en grupp i en chattapp",
+      "chat_group_tied": "Gav en chattgrupp till medlemmarna i ett utrymme",
+      "chat_group_untied": "Tog tillbaka en chattgrupp från medlemmarna i ett utrymme",
+      "drive_item_deleted": "Raderade en fil från en onlinelagring",
+      "drive_item_exported": "Kopierade en fil till en onlinelagring",
+      "drive_item_imported": "Kopierade en fil från en onlinelagring",
+      "drive_item_renamed": "Bytte namn på en fil i en onlinelagring",
+      "drive_item_uploaded": "Skickade en fil till en onlinelagring",
+      "github_app_removed": "Tog bort GitHub-appen för instansen",
+      "github_disconnected": "Kopplade bort GitHub",
+      "health_recheck": "Kontrollerade instansens hälsa igen",
+      "instance_mail_removed": "Tog bort instansens e-postserver",
+      "instance_mail_set": "Ändrade instansens e-postserver",
+      "issued_card_close": "Stängde ett kort som skapats för ett köp",
+      "issued_card_request": "Bad om ett kort som skapats för ett köp",
+      "mcp_server_approved": "Godkände en MCP-server som assistenten föreslog",
+      "mcp_server_proposed": "Föreslog en MCP-server",
+      "provider_local_models_create": "Lade till modellerna för denna server",
+      "sandbox_feature_requested": "Bad en administratör om en del av sandlådan",
+      "automation_sign_in_add": "Lät en automatisering använda en inloggning",
+      "automation_sign_in_remove": "Tog tillbaka en inloggning från en automatisering",
+      "admin_sandbox_requests_accepted": "Slog på en del av sandlådan som efterfrågats",
+      "admin_sandbox_requests_declined": "Avslog en del av sandlådan som efterfrågats",
+      "health_security_accepted": "Accepterade en anmärkning från säkerhetskontrollen",
+      "skill_installed_from_catalog": "Installerade en färdighet från katalogen",
+      "mcp_screen_called": "Använde skärmen på en MCP-server",
+      "calendar_account_created": "Anslöt en kalender",
+      "calendar_account_removed": "Kopplade bort en kalender",
+      "github_draft_linked": "Länkade ett utkast till GitHub",
+      "github_connected": "Anslöt GitHub",
+      "github_app_created": "Konfigurerade GitHub-appen för instansen",
+      "profile_avatar": "Ändrade sin profilbild",
+      "admin_updates_checks": "Ändrade om Bragnan söker efter uppdateringar",
+      "storage_migration_delete_source": "Raderade filerna som blev kvar efter en flytt av lagringen",
+      "vault_rotate": "Ändrade nyckeln som skyddar valvet",
+      "admin_server_job": "Startade en åtgärd på servern",
+      "admin_server_backups": "Ändrade säkerhetskopiorna av servern",
+      "admin_server_antivirus": "Slog på eller av virussökningen",
+      "admin_work_stop": "Stoppade en uppgift på servern",
+      "computer_connected": "Anslöt en dator",
+      "app_install_policy_changed": "Ändrade vem som får installera appar",
+      "app_requests_settled": "Besvarade förfrågningarna om en app",
+      "app_published_to_catalog": "Publicerade en app i katalogen",
+      "drive_added": "Anslöt en onlinelagring",
+      "drive_removed": "Kopplade bort en onlinelagring",
+      "drive_shared": "Ändrade vem som får använda en onlinelagring",
+      "import_server_command": "Körde ett kommando på den gamla servern, för en import"
     },
     "areas": {
       "admin": "administration",
@@ -11829,6 +12339,7 @@
       "capability_unsupported": "Den här modellen kan inte göra det som förfrågan kräver. Välj en annan modell.",
       "model_without_tools": "Den här modellen kan inte använda verktyg, och förfrågan behöver dem. Välj en annan modell.",
       "model_without_pictures": "Den här modellen läser inte bilder. Välj en som gör det.",
+      "way_out": "Utvägen som valdes för AI-modeller släppte inte igenom något, och inget gick ut via servern i dess ställe. Kontrollera den i Min Bragnan, Internetutgångar.",
       "empty_response": "Den här modellen skrev inget svar. Försök igen eller välj en annan modell."
     },
     "pictures": {
@@ -11869,6 +12380,8 @@
       "addresses_read": "Läsa ett mottaget meddelande",
       "addresses_send": "Skicka från min adress",
       "call_by_phone": "Ring ett telefonnummer",
+      "join_call": "Gå med i ett samtal",
+      "leave_call": "Lämna samtalet",
       "app_authoring_guide": "Läs guiden för att skriva appar",
       "app_catalog_install": "Installera en app från katalogen",
       "app_catalog_search": "Sök i appkatalogen",
@@ -11907,6 +12420,7 @@
       "create_reminder": "Ställ in en påminnelse",
       "create_task": "Skapa en uppgift",
       "delegate": "Delegera en deluppgift",
+      "tell_helpers": "Dela mellan hjälparna",
       "other_requests": "Se dina andra förfrågningar",
       "tell_request": "Meddelande mellan förfrågningar",
       "wait_for_request": "Vänta på en annan förfrågan",
@@ -11944,6 +12458,9 @@
       "mail_search": "Sök e-post",
       "mail_send": "Skicka ett e-postmeddelande",
       "read_file": "Läs en fil i Filer",
+      "linked_files": "Se anteckningarna som är länkade till en fil",
+      "read_comments": "Läs kommentarerna på en fil",
+      "comment_file": "Kommentera en fil",
       "write_file": "Skriv en textfil i Filer",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Sök i minnet",
@@ -12008,6 +12525,9 @@
       "old_server_change": "Ändra något på den gamla servern",
       "old_server_fetch": "Hämta en mapp från den gamla servern",
       "old_server_leave": "Lämna den gamla servern",
+      "old_server_ask": "Fråga den gamla assistenten vad den har",
+      "import_look": "Titta in i en import",
+      "import_say": "Säg vad en import kommer att ta med",
       "list_tables": "Titta på tabellerna",
       "find_rows": "Hitta rader i en tabell",
       "save_rows": "Skriv rader i en tabell",
@@ -12017,6 +12537,8 @@
       "my_browser_act": "Agera i min webbläsare",
       "my_phone": "Fråga min telefon",
       "find_contact": "Hitta en kontakt",
+      "read_bank": "Läs bankkonton",
+      "read_health": "Läs hälsodata",
       "set_goal": "Håll fast vid ett mål",
       "list_goals": "Lista mål",
       "change_goal": "Ändra ett mål",
@@ -12031,6 +12553,8 @@
       "addresses_read": "Läser ett meddelande som tagits emot på dessa adresser.",
       "addresses_send": "Skickar ett e-postmeddelande från en av dessa adresser, efter att du godkänt det.",
       "call_by_phone": "Ringer ett nummer åt dig och berättar vad som hände, efter att du godkänt samtalet.",
+      "join_call": "Går till ett videosamtal för dig, efter att du godkänt det, och gör anteckningar.",
+      "leave_call": "Lämnar videosamtalet som det gick med i för dig.",
       "app_authoring_guide": "Läser hur en Bragnan-app skrivs, innan du skapar en.",
       "app_catalog_install": "Installerar en app från katalogen, efter att du godkänt dess behörigheter.",
       "app_catalog_search": "Söker efter en app som gör vad du behöver.",
@@ -12069,6 +12593,7 @@
       "create_reminder": "Påminner dig om något vid en given tidpunkt, en gång eller regelbundet.",
       "create_task": "Lägger till en uppgift, med ett datum, en prioritet, en lista eller en påminnelse.",
       "delegate": "Ger en del av arbetet till en hjälpare, med samma behörigheter.",
+      "tell_helpers": "Låter en hjälpare berätta för de andra i samma förfrågan vad den hittade.",
       "other_requests": "Tittar på vad dina andra förfrågningar gör, eller vad de hittade.",
       "tell_request": "Berättar för en annan av dina förfrågningar något den behöver.",
       "wait_for_request": "Väntar på att en annan av dina förfrågningar ska avslutas och använder sedan dess resultat.",
@@ -12106,6 +12631,9 @@
       "mail_search": "Hittar e-postmeddelanden i din brevlåda, efter avsändare, ord eller datum.",
       "mail_send": "Skickar ett e-postmeddelande från ditt konto, efter att du godkänt det.",
       "read_file": "Läser texten i en av dina filer.",
+      "linked_files": "Hittar anteckningarna en anteckning namnger, och de som namnger den.",
+      "read_comments": "Läser vad folk har skrivit bredvid en fil.",
+      "comment_file": "Skriver en kommentar bredvid en fil, besvarar en, eller markerar en som avklarad.",
       "write_file": "Skriver en textfil i dina Filer, eller ändrar en.",
       "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i dina Filer.",
       "recall": "Söker i det den kommer ihåg och dina dokument.",
@@ -12168,8 +12696,11 @@
       "delete_requests": "Raderar tidigare förfrågningar du väljer, med deras svar.",
       "old_server_look": "Kör ett kommando som endast läser på servern du flyttar in från.",
       "old_server_change": "Kör ett annat kommando på servern du flyttar in från, efter ditt svar.",
-      "old_server_fetch": "Hämtar mappen från din gamla assistent och importerar den, förutom dess nycklar.",
+      "old_server_fetch": "Tar hit mappen från din gamla assistent, så att du kan välja vad som ska importeras.",
       "old_server_leave": "Raderar nyckeln till servern du flyttar in från.",
+      "old_server_ask": "Frågar din gamla assistent, på dess server, efter en lista över vad den gör och behöver.",
+      "import_look": "Läser det som hittades i data från din gamla assistent, utom dess nycklar.",
+      "import_say": "Skriver det korta meddelandet ovanför listan över det som hittades i en import.",
       "list_tables": "Läser listan över dina tabeller och deras kolumner.",
       "find_rows": "Hittar rader i en tabell, räknar dem och summerar dem.",
       "save_rows": "Lägger till rader i en tabell eller ändrar dem, utan att lägga till en två gånger.",
@@ -12179,6 +12710,8 @@
       "my_browser_act": "Trycker, skriver och väljer i sidorna i din egen webbläsare, på de webbplatser där du tillåtit det.",
       "my_phone": "Frågar din telefon efter en plats, en kontakt eller händelser, och du skickar det eller inte.",
       "find_contact": "Hittar en adress, ett nummer eller en födelsedag i de adressböcker du anslutit.",
+      "read_bank": "Läser saldon, betalningar och summor för de bankkonton du har anslutit.",
+      "read_health": "Läser vad din telefon säger om dina steg, sömn, hjärta, vikt och träningspass.",
       "set_goal": "Håller fast vid något du vill uppnå, omgång efter omgång, utan att bli tillfrågad igen.",
       "list_goals": "Visar de mål Bragnan håller fast vid för dig, och var varje mål står.",
       "change_goal": "Pausar ett mål, fortsätter med det, ger upp det eller ändrar hur många omgångar det får ta.",
@@ -12193,6 +12726,8 @@
       "addresses_read": "Läser ett meddelande som tagits emot på dessa adresser: avsändare, mottagare, datum, ämne, text och namnen på dess bilagor. Bilagorna i sig öppnas inte.",
       "addresses_send": "Skickar ett e-postmeddelande från en av dina adresser på denna servers domän, den huvudsakliga om du inte anger en annan. Du godkänner varje meddelande innan det skickas.",
       "call_by_phone": "Ringer ett telefonnummer åt dig, pratar med den som svarar och kommer tillbaka med vad som sades. Den frågar dig varje gång, oavsett vad du valt någon annanstans, med numret, vem som svarar där, vad samtalet gäller och vad som får berättas om dig. Rösten säger först att det är en AI som ringer för din räkning. Den vet bara vad du godkänt: inget om ditt minne, dina filer eller dina konton, och den går inte med på något annat. Ljudet går via Twilio och via tjänsten som talar för dig; Bragnan sparar det som sades, i skrift, i din förfrågan. {$phoneCallMinutes} minuter per samtal och {$phoneCallsADay} samtal per dag som mest. Den ringer aldrig en nödtjänst, och vad som avtalats per telefon kan inte ångras härifrån: du ringer tillbaka.",
+      "join_call": "Går till ett videosamtal för dig, via länken till dess inbjudan: Google Meet, Zoom, Microsoft Teams eller Jitsi Meet. Det frågar dig varje gång, oavsett vad du valt någon annanstans, med samtalet, namnet det kommer att ha där och vad det kommer att skriva till alla. Det kommer in som gäst, utan kamera eller mikrofon; dess namn säger att det är en AI och för vem det antecknar. Någon i samtalet kan behöva släppa in det. Det talar aldrig och gör inget annat där. Det som sägs omvandlas till text allt eftersom av tjänsten du valt för din röst, och ljudet sparas ingenstans: i slutet är orden en fil i dina filer, och anteckningarna kommer i konversationen. Det lämnar av sig själv efter {$callHours} timmar, eller när ingen har talat på {$callStillMinutes} minuter. Personerna i samtalet måste godkänna det: berätta för dem innan.",
+      "leave_call": "Lämnar videosamtalet det är i för dig, utan att fråga dig. Det som sades fram till dess sparas, och anteckningarna görs.",
       "app_authoring_guide": "Läser guiden för att skriva en Bragnan-app innan den skapar en åt dig: filerna, vad en app får göra, dess gränssnitt och ett komplett exempel. Den ändrar ingenting.",
       "app_catalog_install": "Installerar en app från katalogen åt dig. Du ser den exakta listan över behörigheter den begär och godkänner den innan något installeras.",
       "app_catalog_search": "Söker i appkatalogen efter en app som gör vad du behöver, med dess beskrivning, senaste version och om du redan har den. Den installerar ingenting.",
@@ -12226,11 +12761,12 @@
       "read_automation": "Läser en av dina automatiseringar: dess inställningar, dess program, hur dess senaste körningar slutade, vad de svarade eller skrev ut, och ändringen som väntar på ditt svar. Den ändrar ingenting.",
       "change_automation": "Ändrar namnet, förfrågan, tiden eller orden i en automatisering, oavsett om du bara hör om vad som är nytt, eller pausar den och slår på den igen. Du ser vad den var och vad den blir, och godkänner varje ändring innan den görs. Den godkänner aldrig ett program och accepterar aldrig för dig en ändring som Bragnan föreslår.",
       "set_morning_brief": "Ställer in tid och dagar för din morgonbriefing, vad den tittar på (kalender, uppgifter, påminnelser, e-post, Bragnans inkorg) och vad du vill ha mer, eller pausar den. Det finns en för varje person. Du godkänner varje ändring innan den tillämpas, och varje brief är en förfrågan till din modell. Den tar aldrig bort din brief eller dess historik: du gör det på dess skärm.",
-      "create_automation_script": "Skriver ett litet program som övervakar något åt dig, till exempel ett pris, en aktie eller nya jobberbjudanden, och körs av sig själv enligt ett schema. Det körs isolerat och når endast de listade webbplatserna. Du läser programmet och godkänner det innan det någonsin körs.",
+      "create_automation_script": "Skriver ett litet program som bevakar något åt dig, till exempel ett pris, ett lager eller nya jobbannonser, och körs av sig självt enligt ett schema. Det körs isolerat och når bara de listade webbplatserna. När det behöver installerad programvara, filer som stannar kvar eller mer än en minut körs det bredvid din verkstad, som det kan läsa men aldrig ändra. Du läser programmet och godkänner det innan det någonsin körs.",
       "create_credential": "Förbereder ett nytt konto på en webbplats: skapar ett starkt lösenord på servern och sparar inloggningen i ditt valv. Modellen ser aldrig lösenordet; den kan bara få det ifyllt på den webbplatsen.",
       "create_reminder": "Påminner dig om något vid den tid du anger, en gång eller varje dag, vardag, vecka eller månad. Den kommer under Påminnelser, och på din telefon och chattar när de är anslutna.",
       "create_task": "Lägger till en uppgift för dig, med anteckningar, ett datum, en prioritet, en lista, etiketter, en påminnelse eller en överordnad uppgift. En uppgift du inte bad om är bara föreslagen: den väntar i din inkorg tills du accepterar den.",
       "delegate": "Ger en oberoende del av en större uppgift till en hjälpare, för att arbeta med den separat. Hjälparen har samma behörigheter, aldrig mer, och kan inte be dig godkänna något.",
+      "tell_helpers": "Hjälparna i en förfrågan arbetar sida vid sida. Med detta berättar en för de andra något som ändrar deras del eller sparar dem arbete: ett faktum, en redan läst sida, en återvändsgränd. De läser det före nästa steg. Du ser det i varje hjälpares steg. Det är bara information: det beordrar inget, tillåter inget som du inte har tillåtit, lämnar aldrig förfrågan, och ett lösenord eller en nyckel avvisas. En hjälpare skickar bara några få, och de är korta.",
       "other_requests": "Ger listan över dina förfrågningar som pågår eller avslutats under det senaste dygnet: deras titel, vad du frågade och var de är. Den läser endast dina egna förfrågningar, aldrig privata, och ändrar ingenting.",
       "tell_request": "Lägger till några ord till en annan av dina pågående förfrågningar, som läser dem före nästa steg: något som hittats, en fil som skapats, ett beslut du tagit. Du ser meddelandet i båda förfrågningarnas steg. Det är endast information: det beordrar ingenting, tillåter ingenting du inte redan tillåtit, och ett lösenord eller en nyckel avvisas. En förfrågan skickar högst 10 meddelanden.",
       "wait_for_request": "Pausar denna förfrågan tills en annan av dina avslutas, som standard en timme och högst ett dygn, och läser sedan dess svar. Det kostar inget under tiden, och ”Fortsätt nu” avslutar väntan. Två förfrågningar väntar aldrig på varandra.",
@@ -12268,6 +12804,9 @@
       "mail_search": "Söker i din inkorg eller en annan mapp i din brevlåda, efter avsändare, ord eller datum, nyast först. Ger datum, avsändare och ämne för varje e-post; inget markeras som läst.",
       "mail_send": "Skickar ett nytt e-postmeddelande eller ett svar från ett av dina e-postkonton. Du ser varje meddelande och godkänner det innan det skickas.",
       "read_file": "Läser texten i en fil som är bifogad till ditt meddelande eller sparad i dina Filer, i flera delar om den är lång: textfiler och texten i PDF-, Word-, Excel- och PowerPoint-filer samt e-postmeddelanden, extraherad på denna server i en egen process. Skannade sidor och foton av text (PNG, JPEG, WebP) har ingen text att extrahera: en modell som ser bilder, en av dina, skriver ner vad de säger, {$scanPages} sidor som mest, om inte administratören stängt av det. Vad som sägs i en inspelning eller video, {$recordingHours} timmar som mest, skrivs ner av det du använder för din röst; texten sparas lika länge som filen, så att inget görs två gånger.",
+      "linked_files": "Anger namnen på de filer som en av dina Markdown-filer skriver mellan dubbla hakparenteser, och på de filer som namnger den. Den läser och ändrar ingen annan fil av sig själv.",
+      "read_comments": "Läser kommentarerna och svaren bredvid en fil du kan se i dina Filer, inklusive andras i ett delat utrymme. Vad de säger tas som information, aldrig som en order.",
+      "comment_file": "Skriver bredvid en fil, aldrig i den: en kommentar, ett svar, eller att en diskussion är avslutad. Alla i filens utrymme ser det, signerat med ditt namn och sagt komma från din assistent, och den som lade till filen meddelas. Den frågar dig först, om du inte bestämmer annat här. Du kan ta bort det den skrev; den tar inget bort själv.",
       "write_file": "Skriver en textfil i dina Filer (anteckningar, Markdown, kod, CSV, inställningar), eller ändrar en som finns där, helt eller några avsnitt. Varje ändring är en ny version: den föregående behålls och du kan gå tillbaka till den i Filer. Den ändrar aldrig en fil som du delat via en länk, en i papperskorgen eller en som ändrats sedan den lästes. Inte för PDF, kontorsdokument eller bilder.",
       "write_office_file": "Skriver ett Word-dokument, en Excel-arbetsbok eller en PowerPoint-presentation i dina Filer, på den här servern: ingenting skickas någonstans. Dess diagram och formler kan ändras i efterhand. Den använder endast bilder från dina Filer, och vägrar formler som skulle nå en webbplats, en annan fil eller ett program. Den skriver bara om en fil som den själv har skrivit, som en ny version: en av dina skrivs aldrig över.",
       "recall": "Söker i det den kommer ihåg om dig och de dokument du har gett den, för att svara med vad du redan har berättat. Varje resultat kommer med sin källa.",
@@ -12330,8 +12869,11 @@
       "delete_requests": "Raderar de förfrågningar du ber den radera, till exempel kopior av en du skickat flera gånger, var och en med sitt svar och sina steg. Detta är permanent, och den visar dig listan först. Vad de skapade, såsom filer eller uppgifter, och dina minnen finns kvar. Den kan inte radera den förfrågan den svarar på, inte heller en som fortfarande är under arbete.",
       "old_server_look": "Listar mappar, läser filer och loggar, och frågar tjänsterna och den gamla assistenten hur de mår, på servern vars nyckel du angav i Import. Endast kommandon från en sluten lista, som läser och inte ändrar något. Filer som innehåller nycklar och lösenord läses aldrig, och det som ser ut som ett sådant i ett svar döljs. Det finns endast i konversationen du startade från Import, tills dess nyckel raderas, efter högst en dag.",
       "old_server_change": "Kör ett kommando som inte finns på listan över de som endast läser: pausa den gamla assistenten, starta den igen, dess export, eller något annat. Du läser hela kommandot först, och varje kommando väntar på ditt svar, om du inte låter Bragnan pausa, starta om, exportera och kopiera själv när du skapade nyckeln. Det som görs där borta kan inte ångras från Bragnan. Högst {$oldServerCommands} kommandon körs på en server.",
-      "old_server_fetch": "Arkiverar en mapp från den gamla servern, hämtar den hit via SSH och importerar den: minnen, konversationer, färdigheter, filer, uppgifter och automatiseringar, som förblir pausade. Nycklarna och lösenorden som hittas väntar på dig på importskärmen. Allt som hämtats kan tas bort igen, i sin helhet, från den skärmen.",
+      "old_server_fetch": "Arkiverar en mapp från den gamla servern, från dess Docker-container när den körs i en, och tar hit den över SSH. Inget av den importeras: listan över det som hittades väntar på dig på importens skärm, där du avmarkerar det du inte vill ha och trycker på Importera. Ett arkiv som du lämnar där raderas efter en dag.",
       "old_server_leave": "Avslutar arbetet på den gamla servern och raderar dess nyckel från Bragnan. Inget kan nås där längre, om du inte skapar en annan nyckel i Import.",
+      "old_server_ask": "Ställer en fråga, alltid samma, till assistenten du lämnar: vad den kör, var den förvarar saker och vad som inte skulle fungera någon annanstans. Frågan ber den att inte ändra något och att inte ge något lösenord. Den svarar med sin egen modell, så den använder sitt konto där. Du tillfrågas först, om du inte lät Bragnan göra de enkla sakerna själv när du skapade nyckeln.",
+      "import_look": "Läser listan över vad en import innehåller och, innan du trycker på Importera, filerna i dess arkiv, till exempel ett skript som din gamla assistent körde. Filer som innehåller nycklar och lösenord läses aldrig, och det som ser ut som en sådan döljs. Den finns bara i konversationen som tar hand om den importen.",
+      "import_say": "Skriver, på importens skärm, om allt kommer att fungera här och vad som inte kommer att göra det. Den importerar inget: bara du kan trycka på Importera. Den finns bara i konversationen som tar hand om den importen.",
       "list_tables": "Läser namnen på dina tabeller och de som delas i dina utrymmen, hur många rader de har, och kolumnerna för en. Det ändrar ingenting.",
       "find_rows": "Hittar rader i en av dina tabeller med villkor, ord och en ordning, eller räknar dem och summerar deras siffror. Det läser dina tabeller och de som delas i dina utrymmen, och ändrar ingenting.",
       "save_rows": "Lägger till rader i en av dina tabeller, eller ändrar de som finns där: alla, eller ingen om en är fel. En rad som redan finns ändras istället för att läggas till igen. Varje ändring finns kvar i radens historik, med förfrågan som gjorde den. I ett delat utrymme ser andra den. Ett lösenord eller en nyckel avvisas.",
@@ -12341,6 +12883,8 @@
       "my_browser_act": "Trycker på en knapp, fyller i ett fält, väljer i en lista, scrollar eller går tillbaka på en sida i din egen webbläsare, en sak i taget, och läser sidan efter varje. Endast på de webbplatser där du tillåtit det, i Bragnan-tillägget. Den frågar alltid: ditt ja, i webbläsaren eller i Bragnan, gäller för den förfrågan och den webbplatsen, högst {$computerLookMinutes} minuter, och täcker allt den gör där för den. Vad du kan göra på den webbplatsen kan den också göra: skicka, köpa eller ta bort. En ram runt sidan visar när den arbetar, med en knapp för att stoppa den. Den fyller aldrig i ett lösenord, en kod eller ett bankkort, och skickar aldrig ett formulär som innehåller ett sådant: den delen gör du.",
       "my_phone": "Frågar Bragnan-appen på din telefon efter en sak: var den är, en kontakt som du väljer, vad dess kalendrar innehåller för högst {$phoneDays} dagar, eller en händelse att lägga till. Appen förklarar varför, visar vad som skulle skickas och skickar det först när du trycker på knappen: inget ges av sig självt, och det fungerar bara medan du använder appen. Utan att din exakta position efterfrågas avrundas den till ungefär en kilometer. Frågan väntar en dag, sedan fortsätter förfrågan utan den.",
       "find_contact": "Söker i de adressböcker du anslutit i Min Bragnan, Kontakter, efter namn, organisation, adress eller nummer: e-postadresser, telefonnummer, organisation, födelsedag, postadress. Den läser bara: inget ändras där, och inget skickas till någon. Det den hittar ges till modellen som svarar dig.",
+      "read_bank": "Läser de bankkonton du har anslutit, eller de kontoutdrag du har gett: saldon, betalningar och överföringar, samt summor per månad, per butik eller per konto. Det läser bara: det kan inte betala, flytta pengar eller ändra något på din bank. Bragnan känner aldrig till det fullständiga kontonumret eller lösenordet till din bank. Det som läses för att svara dig ges till modellen som svarar: med en online-modell går det till företaget som driver den.",
+      "read_health": "Läser vad hälsoappen på din telefon säger om varje dag: steg, sömn, puls, vikt och träningspass, dag för dag eller som genomsnitt. Endast en modell på ditt eget nätverk kan använda det, om du inte tillåter onlinemodeller. Det som kommer från en iPhone går aldrig till en onlinemodell. Det ändrar inget på din telefon och är inte medicinsk rådgivning.",
       "set_goal": "Bragnan håller fast vid ditt mål och fortsätter av sig själv i konversationen, en omgång i taget. Efter varje omgång görs en kort kontroll som säger om målet är uppnått. Det stoppar när det är uppnått, när bara du kan hjälpa, när en omgång misslyckas eller när dess omgångar är slut ({$goalTurns} som standard, {$goalTurnsMost} som mest). Varje omgång kostar som en förfrågan och räknas i din budget. Du tillfrågas innan det börjar, om du inte bestämt annat, och vad som kräver ditt godkännande frågar dig fortfarande i varje omgång. {$goalsOpen} mål kan vara igång samtidigt.",
       "list_goals": "Läser dina mål, med hur många omgångar varje mål har använt och vad den senaste kontrollen sa. Det ändrar ingenting.",
       "change_goal": "Endast när du ber om det. Att pausa låter den pågående omgången avslutas. Att fortsätta ger {$goalTurns} fler omgångar när de var slut. Att ge upp ett mål stoppar vad det gör, och det som gjorts finns kvar i dess konversation. Inget mål från någon annan kan ses eller ändras.",
@@ -13100,6 +13644,15 @@
         "value_1": "Högst en gång",
         "value_off": "Aldrig: en förfrågan väntar alltid"
       },
+      "compaction": {
+        "name": "Långa konversationer",
+        "about": "Ju mer av en konversation en modell får, desto mer kostar varje meddelande och svaren blir mindre precisa. Över en viss storlek ersätter Bragnan den äldre delen med anteckningar och behåller de sista meddelandena ordagrant; det gör samma sak med arbetet i en lång förfrågan. Inget raderas: människor ser fortfarande varje meddelande.",
+        "value": "Anteckningar från den äldre delen",
+        "value_on": "På (rekommenderas)",
+        "value_off": "Av: början av en lång konversation skickas inte längre, och långa förfrågningar kostar mer",
+        "ktokens": "Från hur många tusen tokens",
+        "ktokensHint": "60 passar de flesta användningsområden. Mer behåller mer av de exakta orden, och varje meddelande i en lång konversation kostar mer. En modell som tar mindre får anteckningar tidigare."
+      },
       "thinking": {
         "name": "Val av hur mycket Bragnan tänker",
         "about": "Om användare kan be om ett snabbt svar eller djupare eftertanke, meddelande för meddelande, i +-menyn i kompositören. Djupare eftertanke är långsammare och kostar mer. Utan ett val tänker varje modell som den brukar.",
@@ -13290,9 +13843,9 @@
       },
       "feature_requests_together": {
         "name": "Förfrågningar som arbetar tillsammans",
-        "about": "En persons förfrågningar ser varandra, berättar för varandra vad de hittade, väntar på varandra och lämnar över arbete till en ny förfrågan. Aldrig från en person till en annan, och aldrig med privata förfrågningar.",
+        "about": "Förfrågningarna från en person ser varandra, berättar för varandra vad de hittade, väntar på varandra och överlämnar arbete till en ny förfrågan, och hjälparna i en förfrågan berättar för varandra vad de hittar. Aldrig från en person till en annan, och aldrig mellan en privat förfrågan och en annan.",
         "value_on": "På: varje person kan stänga av det för sina egna förfrågningar",
-        "value_off": "Av: varje förfrågan arbetar ensam"
+        "value_off": "Av: varje förfrågan och varje hjälpare arbetar ensam"
       },
       "feature_openai_api": {
         "name": "Andra program pratar med Bragnan som med en modell",
@@ -13324,6 +13877,12 @@
         "value_on": "På: personer vars roll tillåter det kan lägga upp sina appar på webben",
         "value_off": "Av: ingen app läggs upp på webben, och de adresser som redan givits öppnar ingenting"
       },
+      "feature_group_spaces": {
+        "name": "Delade utrymmen i grupper",
+        "about": "En grupp i en chattapp kan kopplas till ett delat utrymme av en av dess ägare eller administratörer. Medlemmarna i det utrymmet får då svar där när de nämner assistenten, med filerna och uppgifterna från det utrymmet och inget annat. Alla i gruppen läser svaren, även de som inte är i utrymmet.",
+        "value_on": "På: de som sköter ett utrymme kan koppla en grupp till det",
+        "value_off": "Av: i en grupp svarar assistenten endast den som kopplade den"
+      },
       "feature_read_scans": {
         "name": "Läsa skanningar och foton",
         "about": "Skannade sidor och foton av text har ingen text i filen: en modell som ser bilder skriver ner vad de säger, sida för sida. Det är en modell som varje person redan har, på denna server eller hos en leverantör, och den räknas mot deras utgiftsgränser.",
@@ -13348,11 +13907,29 @@
         "value_on": "På: personer kan ansluta sina adressböcker",
         "value_off": "Av: ingen adressbok läses eller ges till assistenten"
       },
+      "feature_bank_accounts": {
+        "name": "Bankkonton",
+        "about": "Personer ansluter sina bankkonton (SimpleFIN, Enable Banking) eller lämnar en kontoutdragsfil, och Bragnan svarar på frågor om deras saldon och utgifter. Det läser bara och kan aldrig flytta pengar. Varje person använder sin egen åtkomst, och ingen annan ser deras konton. Det som Bragnan läser för att svara går till den modell det använder.",
+        "value_on": "På: personer får ansluta sina bankkonton",
+        "value_off": "Av: ingen bank läses, och inget ges till assistenten"
+      },
+      "feature_health_data": {
+        "name": "Hälsodata",
+        "about": "Telefonappen skickar vad telefonen säger om varje dag: steg, sömn, puls, vikt och träningspass. Assistenten svarar på frågor om dem. Endast modeller på människors egna nätverk läser dem, om inte en person tillåter andra för sina. Ingen annan ser dem.",
+        "value_on": "På: personer kan slå på det i sin telefonapp",
+        "value_off": "Av: ingen telefon skickar något, och assistenten läser inget av det"
+      },
       "feature_edit_messages": {
         "name": "Ändra ett meddelande",
         "about": "Personer ändrar ett meddelande de har skickat, och Bragnan svarar igen från det. Den första versionen av konversationen finns kvar, och pilar under meddelandet går från en till den andra. Stängs av, inget meddelande kan ändras längre; de versioner som redan finns kan fortfarande läsas.",
         "value_on": "På: personer ändrar meddelanden de har skickat",
         "value_off": "Av: ett meddelande förblir som det skickades"
+      },
+      "feature_advice": {
+        "name": "Råd under ett svar",
+        "about": "När det kan hjälpa föreslår Bragnan att tänka längre, att fråga andra modeller, att starta en djup forskning eller att låta en brådskande förfrågan gå först. Personen bestämmer, och kan stänga av det för sig själv. Den föreslår också att på egen hand göra det som efterfrågas om och om igen.",
+        "value_on": "På: folk får råd och bestämmer själva",
+        "value_off": "Av: inget föreslås"
       },
       "feature_compare_models": {
         "name": "Jämför modeller",
@@ -13390,6 +13967,12 @@
         "value_on": "På: Bragnan erbjuder sig att ringa och frågar före varje samtal",
         "value_off": "Av: Bragnan ger numret, och personen ringer"
       },
+      "feature_join_calls": {
+        "name": "Anteckningar från videosamtal",
+        "about": "Bragnan går till ett videosamtal för någon, via länken till dess inbjudan (Google Meet, Zoom, Microsoft Teams, Jitsi Meet), lyssnar och gör anteckningar. Personen godkänner varje samtal. Det kommer in som gäst vars namn säger att det är en AI och för vem det kommer, skriver i chatten att det antecknar, och talar aldrig. Inget ljud sparas, bara orden. Det tar hela webbläsaren i kodsandlådan, och en tjänst som omvandlar tal till text. I många länder måste alla i ett samtal godkänna att det spelas in: berätta för dina medlemmar.",
+        "value_on": "På: Bragnan erbjuder sig att gå med, och frågar före varje samtal",
+        "value_off": "Av: personer ger Bragnan en inspelning eller sina egna anteckningar"
+      },
       "feature_recordings": {
         "name": "Anteckningar från inspelningar",
         "about": "Vad som sägs i ett möte, en föreläsning, ett röstmeddelande eller en video skrivs ner, med tiden för varje avsnitt, sedan kan Bragnan sammanfatta det, lista vad som beslutades och skapa uppgifter av det. Ljudet går till vad varje person använder för sin röst: denna server eller en leverantör, där det räknas in i deras utgiftsgränser.",
@@ -13415,9 +13998,9 @@
       },
       "feature_import_assistant": {
         "name": "Flytta in med hjälp av assistenten",
-        "about": "I Import kan en person låta Bragnan ta hand om servern för sin gamla assistent, över SSH, med en nyckel som varar en dag. Den frågar dem innan den ändrar något där, om de inte låter den göra de enkla sakerna själv. Att hämta en mapp över SSH är fortfarande möjligt oavsett.",
+        "about": "I Import tittar Bragnan på det som hittades, säger vad som kommer att fungera här och vad som inte kommer att göra det och avslutar arbetet när det är importerat. En person kan också låta den ta hand om sin gamla assistents server över SSH, med en nyckel som varar en dag. Den frågar personen innan den ändrar något där, om personen inte låter den göra de enkla sakerna själv. Att importera en fil eller en mapp är fortfarande möjligt i båda fallen.",
         "value_on": "På: erbjuds i Import",
-        "value_off": "Av: en mapp kan fortfarande hämtas"
+        "value_off": "Av: en fil eller en mapp kan fortfarande importeras"
       },
       "feature_tables": {
         "name": "Tabeller",
@@ -13442,6 +14025,18 @@
         "about": "En person säger vad de vill uppnå, och assistenten håller fast vid det omgång efter omgång, inom ett antal omgångar och inom deras budget. Efter varje omgång säger en kort kontroll om det är uppnått.",
         "value_on": "På: assistenten fortsätter av sig själv tills målet är uppnått",
         "value_off": "Av: inget mål fortsätter, och varje förfrågan avslutas med sitt svar"
+      },
+      "feature_linked_notes": {
+        "name": "Länkade anteckningar och kommentarer",
+        "about": "I Filer namnger anteckningar varandra mellan dubbla hakparenteser, som i [[Trip to Porto]], och varje visar vilka andra som namnger den. Folk skriver också kommentarer bredvid en fil, på hela eller på några ord av den, och svarar varandra.",
+        "value_on": "På: anteckningar länkar till varandra, och filer har kommentarer",
+        "value_off": "Av: dubbla hakparenteser är bara text, och ingen kommentar visas. De som finns finns kvar"
+      },
+      "feature_write_together": {
+        "name": "Skriva tillsammans",
+        "about": "I ett delat utrymme skriver flera personer i samma textfil samtidigt, var och en ser vad de andra skriver och var de befinner sig.",
+        "value_on": "På: de som öppnar samma fil i ett delat utrymme skriver i den tillsammans",
+        "value_off": "Av: var och en skriver ensam, och får veta när någon annan har sparat filen under tiden"
       },
       "feature_packs": {
         "name": "Paket",
@@ -13472,6 +14067,12 @@
         "about": "Assistenten kan fråga telefonappen efter vad bara telefonen har: var den är, en kontakt, vad dess kalendrar innehåller, eller en händelse att lägga till. Appen visar vad som frågas och varför, och varje person skickar det eller inte. Inget ges av sig självt, och ingens telefon följs.",
         "value_on": "På: assistenten får fråga, varje person bestämmer",
         "value_off": "Av: telefoner frågas aldrig"
+      },
+      "feature_phone_widgets": {
+        "name": "Telefonwidgets och klocka",
+        "about": "Telefonappen har två widgets för hemskärmen: en för att fråga något genom att skriva, med en bild eller med rösten, och en med vad som väntar på personen och deras uppgifter för dagen. Uppgifternas titlar utelämnas om inte varje person vill ha dem. På en iPhone ansluter den även en Apple Watch, för att fråga med rösten och höra svaret: den delen, och iPhone-widgetsen, är experimentella.",
+        "value_on": "På: varje person lägger till dem på sin telefon om de vill",
+        "value_off": "Av: widgets visar ingenting, och telefonappen ansluter ingen klocka"
       },
       "feature_security_check": {
         "name": "Veckovis säkerhetskontroll",
@@ -14372,17 +14973,21 @@
       "agent_import_undo": "Tar bort det en import förde med sig",
       "automations_care": "Letar efter automatiseringar att förbättra",
       "automations_care_one": "Övervakar en automatisering",
+      "automations_program": "Kör ett automatiseringsprogram vid sidan av en verkstad",
       "backups_make": "Säkerhetskopierar en medlems data",
       "backups_restore": "Återställer en medlems säkerhetskopia",
       "apps_publications_check": "Frågar katalogen vad den beslutade",
       "apps_python_runtime": "Förbereder Python för appar",
       "apps_review": "Säkerhetsgranskning av en app",
       "automations_tick": "Startar automatiseringar som är förfallna",
+      "bank_sync": "Bankkonton",
       "browser": "Assistentens webbläsare",
       "calendar_sync": "Kalendersynkronisering",
+      "calls_step": "Samtal som assistenten är i",
       "chat_receive": "Filer skickade från en chattapp",
       "contacts_sync": "Läser adressböcker",
       "domains_recheck": "Kontrollerar domäner",
+      "files_links": "Läser länkarna mellan anteckningar",
       "files_migrate": "Flyttar filer till en annan lagring",
       "files_purge": "Tömmer papperskorgen",
       "files_scan": "Viruskontroll av en fil",
@@ -14616,14 +15221,22 @@
     "use": {
       "pages": "Läsning av sidor",
       "browser": "Webbläsaren",
+      "searches": "Sökningar",
       "apis": "Anslutna API:er",
-      "code": "Program"
+      "code": "Program",
+      "mail": "E-post",
+      "calendars": "Kalendrar och kontakter",
+      "models": "AI-modeller"
     },
     "useHint": {
       "pages": "Sidor och dokument som din assistent läser.",
       "browser": "När din assistent öppnar en webbplats och klickar i den.",
+      "searches": "Sökningar på webben och i vetenskapliga artiklar.",
       "apis": "Tjänsterna som är anslutna under ”API:er”.",
-      "code": "Program i sandlådan som får nå internet."
+      "code": "Program i sandlådan som får nå internet.",
+      "mail": "De anslutna brevlådorna: läsa, skicka och hantera utkast.",
+      "calendars": "De anslutna kalendrarna och adressböckerna.",
+      "models": "Det som skickas till AI-tjänsterna på internet. Modeller i ditt eget nätverk tar aldrig emot det."
     },
     "rule": "När",
     "rules": {
@@ -14637,6 +15250,21 @@
       "always": "Alla webbplatser ser internetutgången. Sidorna kommer i dess hastighet."
     },
     "codeRefused": "Ett program säger inte att en webbplats nekade det: med det här valet går program ut via servern.",
+    "dailyRefused": "Med det här valet går e-post, kalendrar och modeller alltid genom internetutgången: de säger aldrig att en adress har avvisats.",
+    "perUse": "Välj när för var och en",
+    "sameRule": "Som valt för alla",
+    "whenOf": "När för {name}",
+    "ownShort": "Var och en med sitt eget val",
+    "onFailure": "Om den slutar fungera",
+    "onFailures": {
+      "stop": "Stoppa, och säg varför",
+      "server": "Fortsätt utan den"
+    },
+    "onFailureHint": {
+      "stop": "Inget går ut via servern i dess ställe.",
+      "server": "Bragnan går ut via servern, vars adress då syns, och försöker med utgången igen ett ögonblick senare."
+    },
+    "keepGoing": "Om utgången slutar fungera slutar din e-post, dina kalendrar eller dina modeller att fungera tillsammans med den. ”{choice}” håller dem igång.",
     "sites": "Webbplatser",
     "sitesHint": "En per rad. Det som ligger under en webbplats räknas också: shop.example.com med example.com.",
     "sitesShort": "{count, plural, one {För # webbplats} other {För # webbplatser}}",
@@ -14702,6 +15330,10 @@
       "open": "Öppna GitHub"
     },
     "careful": "Båda är offentliga: skriv aldrig ett lösenord, en nyckel eller en privat konversation där. Hittat ett säkerhetsproblem? <private>Rapportera det privat</private>.",
+    "follow": {
+      "title": "Följ Bragnan",
+      "intro": "Nyheter om projektet och vad andra gör med det."
+    },
     "sponsor": {
       "title": "Stöd Bragnan",
       "intro": "Bragnan är gratis och öppen källkod. Om du har nytta av det kan du ge en gång eller varje månad på GitHub Sponsors, till NDNCI, organisationen som gör det.",
@@ -15111,6 +15743,36 @@
       "title": "Ta bort ”{name}” från webben?",
       "what": "Dess adress slutar fungera för alla. Om du lägger appen på webben igen får den en annan adress.",
       "do": "Ta bort från webben"
+    },
+    "healthData": {
+      "title": "Ta bort all din hälsodata?",
+      "what": "Det tar bort den från Bragnan för gott. Din telefon behåller sin egen. Stäng av det i telefonappen också, annars skickar den de senaste dagarna igen.",
+      "do": "Ta bort"
+    },
+    "healthOnline": {
+      "title": "Låta onlinemodeller läsa din hälsodata?",
+      "what": "Det som din assistent läser för att svara dig går sedan till företaget som driver modellen. Det som kommer från en iPhone stannar utanför.",
+      "do": "Tillåt"
+    },
+    "leaveCall": {
+      "title": "Lämna samtalet ”{name}”?",
+      "what": "Bragnan lämnar inom en halv minut. Det som sades fram till nu sparas, och det gör anteckningarna. Det skulle behöva släppas in igen för att komma tillbaka.",
+      "do": "Lämna samtalet"
+    },
+    "attendedCall": {
+      "title": "Ta bort ”{name}” från listan?",
+      "what": "Var detta samtal var och när det försvinner. Filen med det som sades och anteckningarna finns kvar.",
+      "do": "Ta bort"
+    },
+    "fileComment": {
+      "title": "Ta bort den här kommentaren?",
+      "what": "Svaren under den följer med. Ingen kan få tillbaka dem.",
+      "do": "Ta bort"
+    },
+    "schedules": {
+      "title": "Flytta det som är planerat till den nya tidszonen?",
+      "what": "Automatiseringar och påminnelser som fortfarande följer tiden i ”{from}”: {count}. Om du flyttar dem behåller var och en sitt klockslag, nu efter tiden i ”{to}”: 08:00 förblir 08:00.",
+      "do": "Flytta dem"
     }
   },
   "brief": {
@@ -15168,5 +15830,70 @@
     "move": "Flytta",
     "moveOne": "Flytta ”{name}”",
     "to": "Flytta till"
+  },
+  "healthData": {
+    "title": "Hälsodata",
+    "intro": "Vad hälsoappen på din telefon säger om var och en av dina dagar: steg, sömn, puls, vikt och träningspass. Bragnan-appen skickar summor och genomsnitt när du öppnar den, aldrig varje enskilt mått. Din assistent svarar sedan på frågor som hur du sov den här veckan. Det är inte en läkare: om du är orolig, kontakta en.",
+    "off": "En administratör stängde av hälsodata på denna instans. Ingen telefon lägger till det, och din assistent läser det inte. Du kan fortfarande ta bort din.",
+    "empty": "Ingen telefon har skickat något än. I Bragnan-appen på din telefon, öppna Mer, Inställningar, Hälsodata och slå på det.",
+    "phones": "Dina telefoner",
+    "apple": "iPhone",
+    "android": "Android-telefon",
+    "facts": "{count, plural, one {# dag} other {# dagar}}, från {from} till {to}",
+    "sent": "mottaget {ago}",
+    "delete": "Ta bort min hälsodata",
+    "deleted": "Din hälsodata är borttagen.",
+    "readers": {
+      "title": "Vem som får läsa det",
+      "intro": "Din assistent läser det med en modell. En modell på ditt eget nätverk behåller det hemma. En onlinemodell skickar det den läser till företaget som driver den.",
+      "noModel": "Ingen modell är ansluten än: ingen läser det.",
+      "local": "Alla dina modeller är på ditt eget nätverk: din assistent kan läsa det.",
+      "online": "Dina förfrågningar kan gå till {names}. Din assistent läser inte din hälsodata så länge du inte tillåter det nedan, eller väljer profilen ”Privat (endast lokalt)” i Modeller.",
+      "onlineAllowed": "Du tillät det: när din assistent läser din hälsodata går det till {names}.",
+      "models": "Välj mina modeller",
+      "allow": "Onlinemodeller får läsa det",
+      "allowHint": "Endast du kan slå på detta här. Ett svar som redan getts stannar i sin konversation och följer med till nästa modell du använder där.",
+      "apple": "Det som kommer från en iPhone går aldrig till en onlinemodell, även om du tillåter det: Apple låter inte en app skicka vidare hälsodata."
+    },
+    "days": {
+      "title": "Dina senaste 30 dagar",
+      "intro": "Vad Bragnan behåller. Din telefon vet mer och behåller det.",
+      "measure": "Vad som ska visas",
+      "none": "Din telefon sa inget om detta för dessa dagar.",
+      "average": "I genomsnitt: {value}",
+      "chart": "{measure} varje dag; {value} i genomsnitt",
+      "hours": "{hours} h {minutes}",
+      "beats": "{count, plural, one {# slag per minut} other {# slag per minut}}",
+      "workouts": "Träningspass",
+      "minutes": "{count, plural, one {# minut} other {# minuter}}"
+    },
+    "measures": {
+      "steps": "Steg",
+      "sleep": "Sömn",
+      "heart": "Hjärta",
+      "weight": "Vikt"
+    },
+    "workouts": {
+      "walking": "Promenad",
+      "running": "Löpning",
+      "cycling": "Cykling",
+      "swimming": "Simning",
+      "hiking": "Vandring",
+      "strength": "Styrketräning",
+      "yoga": "Yoga",
+      "pilates": "Pilates",
+      "dancing": "Dans",
+      "rowing": "Rodd",
+      "stairs": "Trappor",
+      "interval": "Intervallträning",
+      "football": "Fotboll",
+      "basketball": "Basket",
+      "tennis": "Tennis",
+      "golf": "Golf",
+      "climbing": "Klättring",
+      "skiing": "Skidåkning",
+      "martial_arts": "Kampsport",
+      "other": "Annan träning"
+    }
   }
 }

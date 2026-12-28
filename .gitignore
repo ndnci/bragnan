@@ -60,6 +60,9 @@ apps/mobile/assets/demo-data.json.part
 # The native projects of the phone app, made from its configuration (expo prebuild)
 apps/mobile/android/
 apps/mobile/ios/
+# Its widgets' and watch's texts, made from the catalogs with them
+apps/mobile/targets/*/*.lproj/
+apps/mobile/targets/*/Assets.xcassets/
 .demo-site/
 
 # Example apps: build outputs

@@ -25,6 +25,7 @@ use std::collections::BTreeMap;
 use bragnan_core::error::Error;
 use bragnan_net::{Policy, Url};
 use serde::{Deserialize, Serialize};
+use uuid::Uuid;
 
 /// Largest document (OpenAPI or GraphQL schema) read from an API.
 pub const MAX_DOCUMENT: usize = 12 * 1024 * 1024;
@@ -78,6 +79,18 @@ pub enum Auth {
 }
 
 impl Auth {
+    /// How the key leaves, for the assistant: without the key.
+    pub fn told(&self) -> String {
+        match self {
+            Auth::None => "without a key".into(),
+            Auth::Bearer => "as `Authorization: Bearer <key>`".into(),
+            Auth::Basic { .. } => "as a user name and a password (Basic)".into(),
+            Auth::Header { name, prefix } => format!("as `{name}: {}<key>`", Auth::sent_prefix(prefix)),
+            Auth::Query { name, .. } => format!("in the address, as `{name}=<key>`"),
+            Auth::Oauth2 { .. } => "as a token exchanged for the client ID and secret (OAuth 2)".into(),
+        }
+    }
+
     /// The word before a key in a header as it is sent: a word (`Bot`) is set apart from the key by a
     /// space, which people leave out; `key=` is not.
     pub fn sent_prefix(prefix: &str) -> String {
@@ -154,6 +167,18 @@ pub enum Setup {
     Custom(Custom),
 }
 
+/// A header whose value is in the vault: only which item, never what it holds.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[serde(deny_unknown_fields)]
+#[schema(as = ApiSecretHeader)]
+pub struct SecretHeader {
+    /// A login or an API key of the vault.
+    pub item: Uuid,
+    /// What is written before its value, as it is.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub before: String,
+}
+
 /// An API described by hand, or by its document.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Custom {
@@ -164,6 +189,9 @@ pub struct Custom {
     /// Fixed headers the API asks for (a version); never a secret.
     #[serde(default)]
     pub headers: BTreeMap<String, String>,
+    /// Headers filled in from the vault, for an API that wants more than one key. Only the person chooses them.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub secret_headers: BTreeMap<String, SecretHeader>,
     #[serde(default)]
     pub openapi_url: Option<String>,
     #[serde(default)]
@@ -173,6 +201,67 @@ pub struct Custom {
     pub test_path: Option<String>,
 }
 
+impl Custom {
+    /// The ready-made service at this address: its rules, when it is the same kind of API.
+    fn known(&self) -> Option<(Setup, Target)> {
+        let (service, address) = services::at(&self.base_url)?;
+        let target = service.target(address.as_deref()).ok()?;
+        let setup = Setup::Service {
+            service: service.id.clone(),
+            address,
+        };
+        (target.kind == self.kind).then_some((setup, target))
+    }
+
+    /// What tells whether a key works at this address, when Bragnan knows the service there and calls it with
+    /// the headers it needs.
+    fn known_check(&self) -> Option<services::Check> {
+        let (_, target) = self.known()?;
+        let sent = |name: &String| self.headers.keys().any(|h| h.eq_ignore_ascii_case(name));
+        target.check.filter(|_| target.headers.keys().all(sent))
+    }
+}
+
+impl Setup {
+    /// The ready-made service at the address of a description made by hand, or its way of signing in when the
+    /// description says more than the service does. Anything else stays as it is.
+    pub fn or_ready_made(self) -> Setup {
+        let Setup::Custom(c) = self else {
+            return self;
+        };
+        let Some((service, target)) = c.known() else {
+            return Setup::Custom(c);
+        };
+        let more = c.openapi_url.is_some()
+            || c.test_path.is_some()
+            || !c.secret_headers.is_empty()
+            || c.headers.keys().any(|h| !target.headers.contains_key(h));
+        if more {
+            Setup::Custom(Custom {
+                auth: target.auth,
+                ..c
+            })
+        } else {
+            service
+        }
+    }
+
+    /// The same connection, its key sent the way the service at its address wants it. `None` when it is sent
+    /// so already, and when the key would go somewhere it does not go today.
+    pub fn signed_as_its_service(&self, private: &[String]) -> Option<Setup> {
+        let Setup::Custom(c) = self else {
+            return None;
+        };
+        let (_, target) = c.known()?;
+        let other = Setup::Custom(Custom {
+            auth: target.auth,
+            ..c.clone()
+        });
+        let (today, then) = (self.target(private).ok()?, other.target(private).ok()?);
+        (today.auth != then.auth && today.key_stays_with(&then)).then_some(other)
+    }
+}
+
 /// A connection's rules, ready to use.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Target {
@@ -180,6 +269,7 @@ pub struct Target {
     pub base_url: String,
     pub auth: Auth,
     pub headers: BTreeMap<String, String>,
+    pub secret_headers: BTreeMap<String, SecretHeader>,
     pub openapi_url: Option<String>,
     pub docs_url: Option<String>,
     /// POST paths that only read.
@@ -202,6 +292,7 @@ impl Setup {
                 base_url: c.base_url.trim().trim_end_matches('/').to_owned(),
                 auth: c.auth.clone(),
                 headers: c.headers.clone(),
+                secret_headers: c.secret_headers.clone(),
                 openapi_url: c.openapi_url.clone().filter(|u| !u.trim().is_empty()),
                 docs_url: c.docs_url.clone().filter(|u| !u.trim().is_empty()),
                 read_posts: Vec::new(),
@@ -213,7 +304,8 @@ impl Setup {
                     .map(|path| services::Check::Rest {
                         method: "GET".into(),
                         path: path.to_owned(),
-                    }),
+                    })
+                    .or_else(|| c.known_check()),
                 operations: Vec::new(),
             },
         };
@@ -242,7 +334,7 @@ impl Target {
         {
             return Err(Error::field("test_path", "invalid"));
         }
-        if self.headers.len() > 20 {
+        if self.headers.len() + self.secret_headers.len() > 20 {
             return Err(Error::field("headers", "too_many"));
         }
         for (name, value) in &self.headers {
@@ -254,6 +346,17 @@ impl Target {
             let shown = serde_json::json!({ name: value });
             if bragnan_core::redact::redact_json(&shown) != shown {
                 return Err(Error::field("headers", "contains_secret"));
+            }
+        }
+        for (name, value) in &self.secret_headers {
+            let twice = self.headers.keys().any(|h| h.eq_ignore_ascii_case(name))
+                || matches!(&self.auth, Auth::Header { name: key, .. } if key.trim().eq_ignore_ascii_case(name));
+            if twice
+                || http::header_name(name).is_err()
+                || value.before.len() > 100
+                || value.before.chars().any(char::is_control)
+            {
+                return Err(Error::field("headers", "invalid"));
             }
         }
         match &self.auth {
@@ -294,7 +397,7 @@ impl Target {
     /// Every place the key is sent to, as origins: the API, and what exchanges the key for a token.
     pub fn key_origins(&self) -> Vec<String> {
         let token_url = match &self.auth {
-            Auth::None => return Vec::new(),
+            Auth::None if self.secret_headers.is_empty() => return Vec::new(),
             Auth::Oauth2 { token_url, .. } => Some(token_url),
             _ => None,
         };
@@ -389,12 +492,60 @@ pub(crate) fn short(text: &str, max: usize) -> String {
 mod tests {
     use super::*;
 
+    #[test]
+    fn a_header_from_the_vault_is_named_never_written() {
+        let named = |name: &str, before: &str| {
+            let mut c = custom();
+            c.auth = Auth::None;
+            let header = SecretHeader {
+                item: Uuid::nil(),
+                before: before.into(),
+            };
+            c.secret_headers.insert(name.into(), header);
+            Setup::Custom(c).target(&[])
+        };
+        let target = named("X-App-Key", "Token ").unwrap();
+        // It goes to the API like any key: elsewhere, it is chosen again.
+        assert_eq!(target.key_origins(), ["https://api.example.com"]);
+        assert!(
+            !Setup::Custom(Custom {
+                auth: Auth::None,
+                ..custom()
+            })
+            .target(&[])
+            .unwrap()
+            .key_stays_with(&target)
+        );
+        for (name, before) in [
+            ("Authorization", ""),
+            ("Host", ""),
+            ("a b", ""),
+            ("X-Key", "a\nb"),
+        ] {
+            assert!(named(name, before).is_err(), "{name}");
+        }
+        let mut twice = custom();
+        twice.headers.insert("X-App-Key".into(), "1".into());
+        let header = SecretHeader {
+            item: Uuid::nil(),
+            before: String::new(),
+        };
+        twice.secret_headers.insert("x-app-key".into(), header);
+        assert!(Setup::Custom(twice).target(&[]).is_err());
+        let kept = serde_json::to_value(Setup::Custom(custom())).unwrap();
+        assert!(
+            kept.get("secret_headers").is_none(),
+            "nothing changes for the others: {kept}"
+        );
+    }
+
     fn custom() -> Custom {
         Custom {
             kind: Kind::Rest,
             base_url: "https://api.example.com/v1/".into(),
             auth: Auth::Bearer,
             headers: BTreeMap::new(),
+            secret_headers: BTreeMap::new(),
             openapi_url: None,
             docs_url: None,
             test_path: None,
@@ -447,6 +598,7 @@ mod tests {
                 base_url: base_url.into(),
                 auth,
                 headers: BTreeMap::new(),
+                secret_headers: BTreeMap::new(),
                 openapi_url: None,
                 docs_url: None,
                 test_path: None,

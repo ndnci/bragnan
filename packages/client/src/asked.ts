@@ -55,6 +55,14 @@ export function whyAsked(
   }
 }
 
+/**
+ * What an answer that counts for longer is about, as a key of the texts: any address, every call of the action, or
+ * no second look before it, for an action that runs without asking and that a doubt stopped (ADR-0195).
+ */
+export function longerAbout(reason: string | null | undefined): "anyAddress" | "sameAction" | "noDoubt" {
+  return reason === "unknown_address" ? "anyAddress" : reason === "second_opinion" ? "noDoubt" : "sameAction";
+}
+
 export type WhyAsked =
   | "outsideContent"
   | "unknownAddress"

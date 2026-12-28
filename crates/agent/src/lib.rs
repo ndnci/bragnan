@@ -12,6 +12,7 @@
 pub mod about;
 pub mod about_automation;
 pub mod activity;
+pub mod advice;
 pub mod alone;
 pub mod answer_apps;
 pub mod answer_links;
@@ -47,7 +48,9 @@ pub mod first_install;
 pub mod given;
 pub mod goals;
 pub mod grants;
+pub mod group_space;
 pub mod habits;
+pub mod health_data;
 pub mod helpers;
 pub mod hub;
 pub mod imports;
@@ -59,10 +62,12 @@ pub mod learning;
 pub mod limits;
 pub mod live;
 pub mod local_models;
+pub mod long_past;
 pub mod lookup;
 pub mod mcp_server;
 pub mod media_jobs;
 pub mod media_routes;
+pub mod meetings;
 pub mod memory;
 pub mod memory_tidy;
 pub mod missing;
@@ -118,6 +123,7 @@ pub mod voice;
 pub mod voice_local;
 pub mod wake;
 pub mod ways;
+pub mod who;
 pub mod workshops;
 
 /// Queue and job kind used to execute runs.

@@ -324,7 +324,7 @@ export function AutomationEditor({
                     size="xs"
                     label={t("fields.rule")}
                     description={kind === "cron" ? t("fields.cronHelp") : t("fields.rruleHelp")}
-                    className="font-mono"
+                    classNames={{ input: "font-mono" }}
                     maxLength={500}
                     value={rule}
                     error={errs.schedule}

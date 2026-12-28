@@ -5,13 +5,17 @@ mod api;
 mod apps;
 mod ask;
 mod automations;
+mod bank;
 mod brief;
+mod calls;
 mod checks;
 mod computer;
 mod contacts;
 mod features;
 mod goals;
+mod health_data;
 mod layouts;
+mod notes;
 mod packs;
 mod places;
 mod proposals;
@@ -158,6 +162,23 @@ enum Cmd {
         /// A name, an organization, an address or a number
         words: Vec<String>,
     },
+    /// Your bank accounts, read only: their balances, their lines, a statement file
+    Bank {
+        #[command(subcommand)]
+        action: Option<BankCmd>,
+    },
+    /// What your phone says of your steps, sleep, heart, weight and workouts
+    #[command(args_conflicts_with_subcommands = true)]
+    HealthData {
+        /// The first day (2026-05-04); the last 30 days by default
+        #[arg(long)]
+        from: Option<String>,
+        /// The last day
+        #[arg(long)]
+        to: Option<String>,
+        #[command(subcommand)]
+        action: Option<HealthDataCmd>,
+    },
     /// What waits for your answer, and what you did not read
     Inbox {
         /// Answer what waits, one by one
@@ -211,6 +232,11 @@ enum Cmd {
     Checks {
         #[command(subcommand)]
         action: Option<CheckCmd>,
+    },
+    /// The video calls your assistant joins for you, to make the notes
+    Calls {
+        #[command(subcommand)]
+        action: Option<CallCmd>,
     },
     /// What your assistant keeps at by itself, turn after turn
     Goals {
@@ -412,6 +438,62 @@ enum ContactsCmd {
 }
 
 #[derive(Subcommand)]
+enum BankCmd {
+    /// Payments and transfers, the latest first
+    Lines {
+        /// Words of the other side or of the text of a line
+        words: Vec<String>,
+        /// The first day (2026-05-04)
+        #[arg(long)]
+        from: Option<String>,
+        /// The last day
+        #[arg(long)]
+        to: Option<String>,
+        /// One account, by its name or its id
+        #[arg(long)]
+        account: Option<String>,
+        /// Only what went out
+        #[arg(long, conflicts_with = "came_in")]
+        out: bool,
+        /// Only what came in
+        #[arg(long = "in")]
+        came_in: bool,
+    },
+    /// Read a statement saved on the site of your bank (CSV, OFX, CAMT.053)
+    Import {
+        file: PathBuf,
+        /// The statement read before, whose lines these ones join
+        #[arg(long)]
+        into: Option<String>,
+        /// The currency of a CSV file, such as EUR
+        #[arg(long)]
+        currency: Option<String>,
+        /// Without asking whether its lines are well understood
+        #[arg(long)]
+        yes: bool,
+    },
+    /// Read a bank again now
+    Sync { bank: String },
+    /// Take a bank out of Bragnan, with its lines
+    Remove {
+        bank: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum HealthDataCmd {
+    /// Delete all of it from Bragnan; your phone keeps its own
+    Remove {
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+#[derive(Subcommand)]
 enum BriefCmd {
     /// Set it up or change it; what you leave out stays as it is
     Set {
@@ -531,6 +613,29 @@ enum FileCmd {
     Edit { file: String },
     /// Put one in the trash
     Trash { file: String },
+    /// The notes a note names between double brackets, and those that name it
+    Linked { file: String },
+    /// What people wrote beside one
+    Comments { file: String },
+    /// Write a comment beside one
+    Comment {
+        file: String,
+        #[arg(required = true)]
+        text: Vec<String>,
+        /// The words of the file it is about
+        #[arg(long, value_name = "WORDS", conflicts_with = "answers")]
+        about: Option<String>,
+        /// The comment it answers
+        #[arg(long, value_name = "ID")]
+        answers: Option<String>,
+    },
+    /// Mark a comment as settled
+    Settle {
+        comment: String,
+        /// Open it again
+        #[arg(long)]
+        open: bool,
+    },
 }
 
 #[derive(Subcommand)]
@@ -734,6 +839,16 @@ enum CheckCmd {
 }
 
 #[derive(Subcommand)]
+enum CallCmd {
+    /// Leave the one it is in; what was said until then is kept
+    Leave {
+        /// Do not ask first
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+#[derive(Subcommand)]
 enum GoalCmd {
     /// Give one: its first turn begins at once
     Add {
@@ -819,6 +934,14 @@ enum PackCmd {
 enum ChatsCmd {
     /// What is answered in a group: everything you write there, or only what mentions your assistant
     Answer { group: String, what: things::Heard },
+    /// Tie a group to a shared space: its members are answered there, about that space. Without one: about your own things
+    Space {
+        group: String,
+        /// Its name or its ID: a shared space you are an owner or administrator of
+        space: Option<String>,
+        #[arg(long)]
+        yes: bool,
+    },
     /// Disconnect a group: nothing is answered there any more
     Leave {
         group: String,
@@ -836,8 +959,14 @@ enum ChatsCmd {
 
 #[derive(Subcommand)]
 enum SettingsCmd {
-    /// Change one
-    Set { name: String, value: String },
+    /// Change one: `bragnan settings set timezone here` takes the time zone of this computer
+    Set {
+        name: String,
+        value: String,
+        /// With `timezone`: the automations and reminders that go by this zone go by the new one, at the same hour
+        #[arg(long, value_name = "ZONE")]
+        schedules_from: Option<String>,
+    },
     /// How the home screen can be arranged, each drawn
     Layouts {
         /// Only this one
@@ -1082,6 +1211,38 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(BriefCmd::Now) => brief::now(c, out).await?,
             Some(BriefCmd::Remove) => brief::remove(c, out).await?,
         },
+        Cmd::Bank { action } => match action {
+            None => bank::accounts(c, out).await?,
+            Some(BankCmd::Lines {
+                words,
+                from,
+                to,
+                account,
+                out: went_out,
+                came_in,
+            }) => {
+                let which = bank::Which {
+                    words: words.join(" "),
+                    from,
+                    to,
+                    account,
+                    way: went_out.then_some("out").or(came_in.then_some("in")),
+                };
+                bank::lines(c, which, out).await?
+            }
+            Some(BankCmd::Import {
+                file,
+                into,
+                currency,
+                yes,
+            }) => bank::import(c, &file, into.as_deref(), currency.as_deref(), yes, out).await?,
+            Some(BankCmd::Sync { bank }) => bank::sync(c, &bank, out).await?,
+            Some(BankCmd::Remove { bank, yes }) => bank::remove(c, &bank, yes, out).await?,
+        },
+        Cmd::HealthData { from, to, action } => match action {
+            None => health_data::days(c, from.as_deref(), to.as_deref(), out).await?,
+            Some(HealthDataCmd::Remove { yes }) => health_data::remove(c, yes, out).await?,
+        },
         Cmd::Contacts { action, words } => match action {
             None => contacts::find(c, &words.join(" "), out).await?,
             Some(ContactsCmd::Books) => contacts::books(c, out).await?,
@@ -1130,6 +1291,18 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(FileCmd::Put { files, folder }) => things::put(c, &files, folder.as_deref(), out).await?,
             Some(FileCmd::Edit { file }) => things::edit(c, &file, out).await?,
             Some(FileCmd::Trash { file }) => things::trash(c, &file, out).await?,
+            Some(FileCmd::Linked { file }) => notes::linked(c, &file, out).await?,
+            Some(FileCmd::Comments { file }) => notes::comments(c, &file, out).await?,
+            Some(FileCmd::Comment {
+                file,
+                text,
+                about,
+                answers,
+            }) => {
+                let text = text.join(" ");
+                notes::comment(c, &file, &text, about.as_deref(), answers.as_deref(), out).await?
+            }
+            Some(FileCmd::Settle { comment, open }) => notes::settle(c, &comment, open, out).await?,
         },
         Cmd::Tasks { action, search, all } => match action {
             None => things::tasks(c, search.as_deref(), all, out).await?,
@@ -1268,6 +1441,10 @@ async fn run(cli: Cli) -> Result<u8> {
             }) => checks::attempt(c, &file, &tool, args.as_deref(), result.as_deref(), out).await?,
             Some(CheckCmd::Remove { check, yes }) => checks::remove(c, &check, yes, out).await?,
         },
+        Cmd::Calls { action } => match action {
+            None => calls::list(c, out).await?,
+            Some(CallCmd::Leave { yes }) => calls::leave(c, yes, out).await?,
+        },
         Cmd::Goals { action } => match action {
             None => goals::list(c, out).await?,
             Some(GoalCmd::Add { goal, when, turns }) => {
@@ -1320,6 +1497,9 @@ async fn run(cli: Cli) -> Result<u8> {
         Cmd::Chats { action } => match action {
             None => things::chats(c, out).await?,
             Some(ChatsCmd::Answer { group, what }) => things::chat_answer(c, &group, what, out).await?,
+            Some(ChatsCmd::Space { group, space, yes }) => {
+                things::chat_space(c, &group, space.as_deref(), yes, out).await?;
+            }
             Some(ChatsCmd::Leave { group, yes }) => things::chat_leave(c, &group, yes, out).await?,
             Some(ChatsCmd::Subject { place, topic }) => {
                 things::chat_subject(c, &place, topic.as_deref(), out).await?;
@@ -1327,7 +1507,15 @@ async fn run(cli: Cli) -> Result<u8> {
         },
         Cmd::Settings { action } => match action {
             None => settings::mine(c, out).await?,
-            Some(SettingsCmd::Set { name, value }) => settings::set_mine(c, &name, &value, out).await?,
+            Some(SettingsCmd::Set {
+                name,
+                value,
+                schedules_from,
+            }) => match name.as_str() {
+                "timezone" => settings::set_zone(c, &value, schedules_from.as_deref(), out).await?,
+                _ if schedules_from.is_some() => anyhow::bail!("--schedules-from goes with timezone"),
+                _ => settings::set_mine(c, &name, &value, out).await?,
+            },
             Some(SettingsCmd::Layouts {
                 phone,
                 ask: Some(words),

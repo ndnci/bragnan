@@ -13,6 +13,7 @@ import { Icon } from "../icons";
 import { Sheet } from "../Sheet";
 import { mix, useTheme } from "../theme";
 import { CompareModels } from "./CompareModels";
+import { FirstNote } from "./FirstNote";
 import { MessageVersions, type Versions } from "./MessageVersions";
 import { MessageMenu } from "./MessageMenu";
 import { Text } from "@/ui/Text";
@@ -146,23 +147,26 @@ export function Asked({
             <Icon name={copied ? "check" : "more"} color={copied ? theme.accent : theme.muted} size={18} />
           </Pressable>
         </View>
-        <Pressable
-          accessible={cut}
-          accessibilityRole={cut ? "button" : undefined}
-          accessibilityLabel={cut ? children : undefined}
-          accessibilityHint={cut ? tm("whole") : undefined}
-          onPress={cut ? () => void show() : undefined}
-          onLongPress={() => setMenu(true)}
-          style={[
-            styles.bubble,
-            styles.asked,
-            { backgroundColor: theme.accent },
-            edited && [styles.edited, { outlineColor: theme.accent }],
-          ]}
-        >
-          <Text style={[styles.question, { color: theme.accentText }]}>{children}</Text>
-          <Tail color={theme.accent} side="end" />
-        </Pressable>
+        {/* Files alone, or the part of a helper, which nobody wrote here: no empty message. */}
+        {children.trim() !== "" && (
+          <Pressable
+            accessible={cut}
+            accessibilityRole={cut ? "button" : undefined}
+            accessibilityLabel={cut ? children : undefined}
+            accessibilityHint={cut ? tm("whole") : undefined}
+            onPress={cut ? () => void show() : undefined}
+            onLongPress={() => setMenu(true)}
+            style={[
+              styles.bubble,
+              styles.asked,
+              { backgroundColor: theme.accent },
+              edited && [styles.edited, { outlineColor: theme.accent }],
+            ]}
+          >
+            <Text style={[styles.question, { color: theme.accentText }]}>{children}</Text>
+            <Tail color={theme.accent} side="end" />
+          </Pressable>
+        )}
         <MessageMenu
           runId={id}
           open={menu}
@@ -198,6 +202,7 @@ export function Asked({
           </ScrollView>
         </Sheet>
       </View>
+      {busy && !handedBy && <FirstNote runId={id} />}
     </>
   );
 }

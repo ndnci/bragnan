@@ -62,51 +62,60 @@ laitteistollasi. Se ei lähetä mitään sinusta tai tekemisistäsi sen tekijöi
 kertoo heille kerran viikossa, että yksi asennus lisää on olemassa: [satunnainen numero ja sen
 versio](docs/operations/install-count.md), ei muuta.
 
-<!-- from a87c3da18d78 -->
+<!-- from a767f3b6ffd7 -->
+## Katso se 30 sekunnissa
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Katso video Bragnanista: pallo ja sen hologrammi toiminnassa, 30 sekuntia, äänellä" width="800"></a>
+</p>
+
+<!-- from a2811940f50b -->
 ## Pika-aloitus
 
-**[Kokeile demoa](https://docs.bragnan.com/demo/)** ensin selaimessasi: oikea käyttöliittymä, jossa on kuvitteellista dataa, eikä mitään tarvitse asentaa.
+**[Kokeile demoa](https://docs.bragnan.com/demo/)** ensin selaimessasi: oikea käyttöliittymä kuvitteellisilla tiedoilla, mitään ei tarvitse asentaa.
 
-**Etkö halua pyörittää palvelinta?** [Bragnan Cloud](https://www.bragnan.com) on tämän saman avoimen lähdekoodin ohjelmiston hallinnoitu isännöinti: asennettu, päivitetty ja varmuuskopioitu puolestasi. Itseisännöinti on edelleen ilmaista ja täydellistä; mikään tässä repositoriossa ei riipu isännöidystä palvelusta.
+**Etkö halua pyörittää palvelinta?** [Bragnan Cloud](https://www.bragnan.com) on tämän saman avoimen lähdekoodin ohjelmiston hallinnoitu isännöintipalvelu: asennettu, päivitetty ja varmuuskopioitu puolestasi. Itse ylläpitäminen pysyy ilmaisena ja täysin kattavana; mikään tässä tietovarastossa ei riipu isännöidystä palvelusta.
 
-**Kokeile yhdellä komennolla** Dockerilla millä tahansa koneella: PostgreSQL, API, työntekijä ja verkkosovellus yhdessä kontissa, kaikki yhdessä taltiossa.
+**Kokeile yhdellä komennolla** Dockerilla millä tahansa koneella: PostgreSQL, API, worker ja web-sovellus yhdessä kontissa, kaikki yhdessä taltiossa.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
 Avaa sitten `http://localhost:3000`. Katso [Kaikki yhdessä kontissa](docs/operations/all-in-one.md).
 
-**Palvelimella, omalla verkkotunnuksella ja HTTPS:llä:**
+**Omalla tietokoneellasi** ilman vuokrattavaa palvelinta: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) tai [Linux](docs/operations/install-linux.md).
+
+**Palvelimella, omalla verkkotunnuksellasi ja HTTPS:llä:**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>get.bragnan.com ei vastaa?</summary>
+<details><summary>Eikö get.bragnan.com vastaa?</summary>
 
-Sama asennusohjelma, suoraan GitHubin uusimmasta versiosta:
+Sama asennusohjelma suoraan GitHubin uusimmasta julkaisusta:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com ohjaa vain tuohon tiedostoon, ja asennusohjelma tarkistaa itsensä julkaisun `SHA256SUMS`-tiedostoa vastaan joka tapauksessa.
+get.bragnan.com ohjaa vain kyseiseen tiedostoon, ja asennusohjelma tarkistaa itsensä julkaisun `SHA256SUMS`-tiedostoa vasten kummassakin tapauksessa.
 </details>
 
-Asennusohjelma kysyy verkkotunnusta, tarkistaa koneen, tarjoaa Dockerin asennusta, jos se puuttuu, asentaa sen viereen, mitä siellä jo pyörii, hakea varmenteen, luo ensimmäisen ylläpitäjän ja päättyy osoitteeseen, joka avataan. Haluatko tarkistaa ensin? [Asennusohje](https://docs.bragnan.com/operations/install) näyttää, miten skripti ja sen allekirjoitus tarkistetaan ensin, ja jokainen vaihtoehto (`check` vain tarkistaa; `--dry-run` näyttää, mitä se tekisi).
+Asennusohjelma kysyy verkkotunnuksen, tarkistaa koneen, tarjoaa asentaa Dockerin, jos se puuttuu, asentaa sen koneella jo pyörivien palveluiden rinnalle, hankkii sertifikaatin, luo ensimmäisen ylläpitäjän ja lopuksi näyttää osoitteen, jonka avaat. Haluatko tarkistaa ennen suorittamista? [Asennusopas](https://docs.bragnan.com/operations/install) näyttää, miten skripti ja sen allekirjoitus tarkistetaan ensin, sekä kaikki valinnat (`check` vain katsoo; `--dry-run` näyttää, mitä se tekisi).
 
 | | Yksi kontti | Asennusohjelma |
 |---|---|---|
-| Tarvitsee | minkä tahansa konttiohjelmiston | Linux, Docker Compose (tarjotaan) |
+| Vaatii | minkä tahansa konttimoottorin | Linux, Docker ja Compose (tarjotaan) |
 | HTTPS | oma välityspalvelin tai alusta | Caddy tai oma välityspalvelin |
-| Koodihiekkalaatikko, selain, ääni | ei | kyllä |
+| Koodin hiekkalaatikko, selain, ääni | ei | kyllä |
 | Palvelut kovennettu yksitellen | ei | kyllä |
 
-**Coolify**-, **Dokploy**- ja **OpenShip**-mallit löytyvät [`deploy/platforms`](deploy/platforms)-kansiosta: katso [alustojen opas](docs/operations/platforms.md).
+Mallit **Coolifylle**, **Dokploylle** ja **OpenShipille** löytyvät polusta [`deploy/platforms`](deploy/platforms): katso [alustojen opas](docs/operations/platforms.md).
 
-Levossa neljä palvelua käyttävät yhteensä noin 150 MiB muistia; katso [Resurssien käyttö](docs/operations/resources.md) mittauksista levossa ja kuormituksen alla.
+Lepotilassa neljä palvelua käyttää yhdessä noin 150 MiB muistia; katso mittaukset lepotilassa ja kuormituksessa [Resurssien käyttö](docs/operations/resources.md)-sivulta.
 
 <!-- from a79f434873e9 -->
 ## Siirtyminen toisesta avustajasta
@@ -123,7 +132,7 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. Nykyinen sisältösi varmuuskopioidaan juuri ennen tuontia, tuonnin voi peruuttaa, ja automaatiot saapuvat pysäytettyinä. Alkuperäinen arkisto säilytetään salattuna, kunnes poistat sen. [Oppaassa](docs/guide/import-from-another-assistant.md) kerrotaan, miten tiedoston saa
 kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 
-<!-- from aa566601c961 -->
+<!-- from b994173df60e -->
 ## Mitä se tekee
 
 - **Muisti, jonka voit nähdä.** Se, mitä se oppii, arkistoidaan aiheiden ja projektien alle, ja siinä näkyy, mistä se tuli. Sinä korjaat sitä, viet sen tai saat sen unohtamaan; yksityinen tila estää sitä oppimasta.
@@ -132,6 +141,11 @@ kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 - **Tavoitteet, joista se pitää kiinni.** Sano, mikä on saavutettava: se työskentelee vuoro vuorolta, tarkistaa jokaisen jälkeen ja kertoo, kun se on valmis tai kun se tarvitsee sinua, budjettisi puitteissa.
 - **Omat taulukot.** Työhakemukset, potentiaaliset asiakkaat, varasto, kulut: valitsemasi sarakkeet, näytettynä taulukkona, kortteina, kalenterina tai kaaviona. Avustaja ja automaatiosi täyttävät niitä, laskevat niissä eivätkä koskaan lisää samaa asiaa kahdesti. CSV- ja Excel-tiedostot sekä Notionin ja Airtablen viennit tuodaan sisään.
 - **Tallenteesta muistiinpanoiksi.** Liitä kokous tai äänimuistio: sanottu kirjoitetaan ylös aikaleimoineen, sitten tiivistetään päätöksineen ja tehtävineen.
+- **Videopuhelun muistiinpanot.** Anna Google Meet-, Zoom-, Teams- tai Jitsi-puhelun linkki ja hyväksy se: vieras, joka sanoo olevansa tekoäly, tulee sisään, kuuntelee ja tekee muistiinpanot. Ääntä ei tallenneta. Kokeellinen ja oletuksena pois käytöstä.
+- **Äänet eroteltuina.** Tallenteen tai puhelun muistiinpanot voivat kertoa, mikä ääni puhuu, selvitettynä omalla palvelimellasi.
+- **Muistiinpanot ja tiedostot yhdessä.** Muistiinpanot nimeävät toisensa ja kantavat kommentteja, ja useat ihmiset kirjoittavat samaan jaetun tilan tiedostoon samanaikaisesti.
+- **Tiedostot, jotka järjestyvät itsekseen.** Mitä Bragnan tekee ja mitä lähetät sille, menee omiin kansioihinsa sääntöjesi ja tapojesi mukaan. Ennen kuin tiedosto poistetaan pysyvästi, näet, missä sitä käytetään.
+- **Pankkisi ja terveytesi, vain luku.** Kysy, mitä käytit tai miten nukuit. Bragnan ei voi maksaa tai siirtää rahaa, eivätkä terveystiedot mene mihinkään verkossa toimivaan malliin, ellet salli sitä. Kokeellinen ja oletuksena pois käytöstä.
 - **Kysy uudelleen ja vertaa.** Muuta lähettämääsi viestiä, ja Bragnan vastaa siitä eteenpäin, ensimmäinen versio säilytettynä sen rinnalla. Anna sama kysymys useille malleille ja lue niiden vastaukset rinnakkain, kunkin kustannuksineen.
 - **Tulkki.** Kaksi ihmistä, joilla ei ole yhteistä kieltä, puhuvat kumpikin omaansa: Bragnan kirjoittaa ja sanoo sen toisella, eikä muista siitä mitään.
 - **Puhu kuin puhelimessa.** Oman reaaliaikaisen mallin kanssa se vastaa heti ja pysähtyy, kun puhut, ja voit näyttää sille kamerasi tai näyttösi. Se voi myös soittaa puhelun puolestasi, kun olet hyväksynyt puhelun. Molemmat ovat kokeellisia ja poistettu käytöstä aluksi.
@@ -142,13 +156,18 @@ kustakin avustajasta ja mitä jotkut niistä jättävät siitä pois.
 - **Holvi.** Kirjautumiset, API-avaimet, muistiinpanot ja kertakäyttökoodit, salattu instanssin avaimella, avustajan käyttämä välittäjän kautta, joka ei koskaan näytä sille salaisuutta.
 - **Hiekkalaatikko ja selain.** Koodi toimii lukituissa säiliöissä; selain toimii myös siellä, ja voit ottaa hallinnan live-näkymästä kirjautuaksesi sisään.
 - **Sovellukset ja MCP.** Allekirjoitetut WebAssembly-sovellukset tarkistetuilla käyttöoikeuksilla ja rekistereillä, Rust SDK, sovellukset, jotka avustaja kirjoittaa ja testaa sinulle, ja MCP-palvelimet HTTP:n tai stdio:n yli.
+- **Paketit.** Taidot, automaatiot ja yhteydet yhtä tarkoitusta varten, lisätty kerralla: itsenäinen työ, opinnot, työnhaku. Ota vain haluamasi tai tee oma pakettisi ja anna se muille.
+- **Agentit, jotka työskentelevät omiesi kanssa.** Avustajasi antaa työtä oman tietokoneesi koodausagentille, kuten Claude Code tai Codex, ja kysyy muiden agenteilta, jotka puhuvat A2A:ta. Koodieditorissasi Bragnan on yksi agenteista. Aluksi pois päältä.
 - **Vastaukset, jotka voit nähdä ja käyttää.** Aseteltu korttiin, kaavioineen, taulukoineen, karttoineen ja diagrammeineen, sekä liukusäätimineen, lomakkeineen ja valintoineen, jotka vastaavat painalluksella. Osa, robotti tai simuloitu liike näkyy 3D:nä, jota voi kääntää ja toistaa. Kysy useita asioita kerralla: jokaisella aiheella on oma korttinsa pallon vieressä.
 - **Se tuntee itsensä.** Kysy, mitä Bragnan osaa: se kertoo, mikä on valmis, mikä on pois päältä ja miten sen saa, ja sen vastaukset linkittävät sovelluksen näyttöihin. Ylläpitäjät muuttavat asetuksia kysymällä.
 - **Se oppii työstään.** Vaikean pyynnön jälkeen se säilyttää toimineen taitona ja korjaa taidon, joka johti sen harhaan. Muutokset tulevat voimaan itsestään tai odottavat sinua, kuten valitset, ja mikä tahansa aiempi teksti voidaan palauttaa.
+- **Näytä sille kerran.** Jaa ikkuna, tee työ ja kerro, mitä teet: Bragnan tekee siitä taidon. Kokeellinen ja aluksi pois päältä.
 - **Syvätutkimus, budjetin puitteissa.** Se etsii verkosta ja tieteellisistä artikkeleista, lukee PDF- ja toimistoasiakirjoja, lähettää avustajia rinnakkain ja raportoi matkan varrella; jokaisella pyynnöllä voi olla oma budjetti ja aika, joita voidaan muuttaa sen suorituksen aikana. Tiedepaketit (data, R, CAD, kemia, biologia…) antavat sen verstaalle alan työkalut.
 - **Roolit ja autonomia.** Roolit kertovat, mitä kukin henkilö saa tehdä ja kuluttaa; kolme tilaa, varovaisesta vapaaseen, asettavat, kuinka paljon avustaja saa tehdä kysymättä, ja kaikki pysyy säädettävänä.
 - **Valvottuna toisella silmäyksellä.** Missä se toimii kysymättä, jokaista merkittävää toimenpidettä verrataan ensin pyyntöösi. Sivuihin ja sähköposteihin piilotetut käskyt poistetaan, avaimet ja korttinumerot eivät koskaan lähde ilman sinua, ja henkilötietosi voidaan piilottaa mallisi palvelulta.
+- **Omat tarkistukset.** Lyhyet ohjelmasi suoritetaan ennen toimenpidettä tai sen jälkeen. Ne voivat saada avustajan kysymään, kieltäytymään tai piilottamaan osan lukemastaan; ne eivät koskaan salli enempää.
 - **Kaikkialla missä olet.** Verkkosovellus, puhelinsovellus, selainlaajennus ja komento päätteellesi, yhdistetty suoraan instanssiisi; mitä jaat sen kanssa mistä tahansa puhelimesi sovelluksesta; 22 chattisovellusta Telegramista, WhatsAppista, Signalista, Slackista, Teamsista ja Matrixista IRC:hen, XMPP:hen, LINEen, Zaloon, Feishuun ja DingTalkiin; ilmoitukset ntfy:ssä, Gotifyssa, Pushoverissa tai omassa allekirjoitetussa webhookissasi; ääni selaimessa tai palvelimella, ja sanelu missä tahansa tietokoneesi ohjelmassa. 22 kielellä, englannista arabiaan, kiinaan ja ukrainaan.
+- **Ryhmissäsi ja aloitusnäytölläsi.** Chattisovelluksen ryhmä voi koskea jaettua tilaa, ja sen jäsenet kysyvät siellä sen tiedostoista ja tehtävistä. Puhelimen widgetit kysyvät Bragnanilta jotain ja näyttävät, mikä odottaa.
 - **Rakennettu ajettavaksi.** Terveyskeskus, tilastot, Prometheus-mittarit, allekirjoitetut päivitysilmoitukset, salatut varmuuskopiot ja turvalliset palautukset.
 - **Kotona tai yrityksessä.** Kotipalvelimeen pääsee avaamatta porttia. Tiimi kirjautuu sisään OpenID Connectilla, SAML:lla tai LDAP:lla, ja sen hakemisto luo ja sulkee tilit. Ohjelmat ja selaimet voivat toimia muilla koneillasi, ja kunkin pyynnön aika ja kustannus voidaan lähettää Langfuseen tai mihin tahansa OpenTelemetry-työkaluun.
 
@@ -271,15 +290,18 @@ Bragnan hallitsee sähköpostisi, tiedostojesi ja rahojesi avaimia, joten se on 
 ominaisuudelle, mallit ja kustannukset, varmuuskopiot ja palautukset, laitteiden yhdistäminen, sovellusten kirjoittaminen, API, turvallisuus
 ja arkkitehtuuri. Lähdetiedostot ovat kansiossa [`docs/`](docs); `make docs-dev` tarjoilee ne paikallisesti.
 
-<!-- from adb58dea2bde -->
+<!-- from 291032325f74 -->
 ## Yhteisö
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: kysy kysymys, saa apua asennukseen, näytä mitä olet tehnyt.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: ilmoita bugista tai ehdota ideaa. Turvallisuusongelma hoidetaan
-  [SECURITY.md](SECURITY.md):n kautta, ei koskaan julkisena ongelmana.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: lahjoita kerran tai joka kuukausi NDNCI:lle, Bragnania tekevälle organisaatiolle, jos siitä on sinulle hyötyä.
+- **[Discord](https://discord.gg/mxJagshw8j)**: esitä kysymys, saa apua asennukseen, näytä, mitä olet tehnyt.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: puhu Bragnanista ihmisten kanssa, jotka käyttävät sitä.
+- **[X](https://x.com/bragnan_)** ja **[Facebook](https://www.facebook.com/bragnan.agent)**: projektin uutiset.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: ilmoita virheestä tai ehdota ideaa. Tietoturvaongelma ilmoitetaan
+  [SECURITY.md](SECURITY.md):n kautta, ei koskaan julkisen issuen kautta.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: lahjoita kerran tai joka kuukausi NDNCI:lle, organisaatiolle, joka tekee
+  Bragnanin, jos Bragnanista on sinulle hyötyä.
 
-Sovelluksessa kaikki kolme löytyvät kohdasta **Oma Bragnan → Tuki**.
+Sovelluksessa ne kaikki ovat kohdassa **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Osallistuminen

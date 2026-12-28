@@ -61,21 +61,30 @@ Sizinle veya yaptıklarınızla ilgili hiçbir şeyi onu yapan kişilere gönder
 haftada bir kez onlara bir kurulum daha olduğunu söyler: [rastgele bir sayı ve
 sürümü](docs/operations/install-count.md), başka hiçbir şey.
 
-<!-- from a87c3da18d78 -->
+<!-- from a767f3b6ffd7 -->
+## 30 saniyede görün
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bragnan'ın videosunu izleyin: küre ve hologramı iş başında, 30 saniye, sesli" width="800"></a>
+</p>
+
+<!-- from a2811940f50b -->
 ## Hızlı başlangıç
 
-Önce **[demoyu deneyin](https://docs.bragnan.com/demo/)** tarayıcınızda: gerçek arayüz, kurgusal verilerle; kurulum gerektirmez.
+Önce tarayıcınızda **[demoyu deneyin](https://docs.bragnan.com/demo/)**: kurgusal verilerle gerçek arayüz, kurulum gerekmez.
 
-**Sunucu çalıştırmak istemiyor musunuz?** [Bragnan Cloud](https://www.bragnan.com), bu açık kaynaklı yazılımın yönetilen barındırma hizmetidir: sizin için kurulur, güncellenir ve yedeklenir. Kendi kendine barındırma ücretsiz ve eksiksiz kalır; bu depodaki hiçbir şey barındırılan hizmete bağımlı değildir.
+**Sunucu çalıştırmamayı mı tercih edersiniz?** [Bragnan Cloud](https://www.bragnan.com), bu aynı açık kaynak yazılımın yönetilen barındırma hizmetidir: sizin için kurulur, güncellenir ve yedeklenir. Kendi sunucunuzda barındırma ücretsiz ve eksiksiz kalır; bu depodaki hiçbir şey barındırılan hizmete bağlı değildir.
 
-**Tek komutla deneyin**, Docker ile herhangi bir makinede: PostgreSQL, API, işçi ve web uygulaması tek bir kapsayıcıda, her şey tek bir birimde.
+**Tek komutla deneyin**, herhangi bir makinede Docker ile: PostgreSQL, API, worker ve web uygulaması tek kapsayıcıda, her şey tek bir birimde.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-Ardından `http://localhost:3000` adresini açın. [Tek kapsayıcıda her şey](docs/operations/all-in-one.md) bölümüne bakın.
+Ardından `http://localhost:3000` adresini açın. [Hepsi tek kapsayıcıda](docs/operations/all-in-one.md) bölümüne bakın.
+
+**Kendi bilgisayarınızda**, sunucu kiralamadan: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) veya [Linux](docs/operations/install-linux.md).
 
 **Bir sunucuda, kendi alan adınız ve HTTPS ile:**
 
@@ -85,27 +94,27 @@ curl -fsSL https://get.bragnan.com | sudo bash
 
 <details><summary>get.bragnan.com yanıt vermiyor mu?</summary>
 
-GitHub'daki en son sürümden doğrudan indirilen aynı kurulum programı:
+Aynı kurulum betiği, doğrudan GitHub'daki en son sürümden:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com yalnızca o dosyaya yönlendirir ve kurulum programı, sürümün `SHA256SUMS` dosyasına karşı kendini her iki durumda da doğrular.
+get.bragnan.com yalnızca o dosyaya yönlendirir; kurulum betiği her iki durumda da kendini sürümün `SHA256SUMS` dosyasına göre doğrular.
 </details>
 
-Kurulum programı alan adını sorar, makineyi kontrol eder, eksikse Docker kurulumunu önerir, zaten çalışan her şeyin yanına kurulum yapar, sertifika alır, ilk yöneticiyi oluşturur ve açılacak adresle sonlanır. Çalıştırmadan önce kontrol etmek mi istersiniz? [Kurulum rehberi](https://docs.bragnan.com/operations/install), betiği ve imzasını önceden nasıl doğrulayacağınızı ve her seçeneği (`check` yalnızca bakar; `--dry-run` ne yapacağını gösterir) nasıl kullanacağınızı açıklar.
+Kurulum betiği alan adını sorar, makineyi denetler, Docker yoksa kurmayı önerir, orada zaten çalışan ne varsa onun yanına kurar, bir sertifika alır, ilk yöneticiyi oluşturur ve açmanız gereken adresle sona erer. Çalıştırmadan önce denetlemeyi mi tercih ediyorsunuz? [Kurulum kılavuzu](https://docs.bragnan.com/operations/install), betiği ve imzasını önce nasıl doğrulayacağınızı ve tüm seçenekleri gösterir (`check` yalnızca bakar; `--dry-run` ne yapacağını gösterir).
 
-| | Tek kapsayıcı | Kurulum programı |
+| | Tek kapsayıcı | Kurulum betiği |
 |---|---|---|
-| Gereksinim | herhangi bir kapsayıcı motoru | Linux, Docker ile Compose (önerilir) |
+| Gereksinimler | herhangi bir kapsayıcı motoru | Linux, Compose ile Docker (sunulur) |
 | HTTPS | kendi proxy'niz veya platformunuz | Caddy veya kendi proxy'niz |
 | Kod korumalı alanı, tarayıcı, ses | hayır | evet |
-| Hizmetler tek tek sıkılaştırılmış | hayır | evet |
+| Hizmetlerin tek tek sıkılaştırılması | hayır | evet |
 
-**Coolify**, **Dokploy** ve **OpenShip** şablonları [`deploy/platforms`](deploy/platforms) klasöründedir: [platformlar rehberine](docs/operations/platforms.md) bakın.
+**Coolify**, **Dokploy** ve **OpenShip** için şablonlar [`deploy/platforms`](deploy/platforms) içinde: [platformlar kılavuzuna](docs/operations/platforms.md) bakın.
 
-Dinlenme hâlinde dört hizmet birlikte yaklaşık 150 MiB bellek kullanır; dinlenme ve yük altındaki ölçümler için [Kaynak kullanımı](docs/operations/resources.md) bölümüne bakın.
+Dört hizmet birlikte, boştayken yaklaşık 150 MiB bellek kullanır; boşta ve yük altındaki ölçümler için [Kaynak kullanımı](docs/operations/resources.md) bölümüne bakın.
 
 <!-- from a79f434873e9 -->
 ## Başka bir asistandan taşıma
@@ -121,7 +130,7 @@ Başka bir yerde oluşturduklarınız sizinle birlikte gelir: konuşmalar, belle
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan ve
 Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri alınabilir ve otomasyonlar duraklatılmış olarak gelir. Orijinal arşiv, siz silene kadar şifrelenmiş olarak saklanır. [Kılavuz](docs/guide/import-from-another-assistant.md), her birinden dosyanın nasıl alınacağını ve bazılarının neleri dışarıda bıraktığını anlatır.
 
-<!-- from aa566601c961 -->
+<!-- from b994173df60e -->
 ## Ne İşe Yarar
 
 - **Görebildiğiniz bellek.** Öğrendikleri, nereden geldikleriyle birlikte konulara ve projelere göre dosyalanır. Siz düzeltir, dışa aktarır veya unutturursunuz; gizli mod öğrenmeyi durdurur.
@@ -130,6 +139,11 @@ Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri al�
 - **Peşini bırakmadığı hedefler.** Ulaşılması gerekeni söyleyin: sıra sıra çalışır, her adımdan sonra kontrol eder ve bittiğinde ya da size ihtiyacı olduğunda, bütçeniz dahilinde haber verir.
 - **Kendi tablolarınız.** İş başvuruları, potansiyel müşteriler, stok, giderler: seçtiğiniz sütunlar; tablo, kart, takvim veya grafik olarak görüntülenir. Asistan ve otomasyonlarınız bunları doldurur, içlerinde sayar ve aynı şeyi asla iki kez eklemez. CSV ve Excel dosyaları ile Notion ve Airtable dışa aktarımları içe aktarılır.
 - **Bir kayıttan notlarına.** Bir toplantı veya sesli not ekleyin: söylenenler, zaman damgalarıyla yazılır, ardından özetlenir, alınan kararlar ve yapılacak görevlerle birlikte.
+- **Bir görüntülü görüşmenin notları.** Bir Google Meet, Zoom, Teams veya Jitsi görüşmesinin bağlantısını verin ve onaylayın: yapay zeka olduğunu söyleyen bir konuk girer, dinler ve notları alır. Hiçbir ses kaydedilmez. Deneyseldir ve başlangıçta kapalıdır.
+- **Ayırt edilen sesler.** Bir kaydın veya görüşmenin notları, hangi sesin konuştuğunu söyleyebilir; bu, kendi sunucunuzda çalışılır.
+- **Notlar ve dosyalar bir arada.** Notlar birbirine atıfta bulunur ve yorum taşır; birden çok kişi aynı anda ortak bir alanın aynı dosyasında yazabilir.
+- **Kendiliğinden yerleşen dosyalar.** Bragnan'ın ürettikleri ve sizin gönderdikleriniz, kurallarınıza ve alışkanlıklarınıza göre kendi klasörlerine gider. Bir dosya kalıcı olarak silinmeden önce, nerede kullanıldığını görürsünüz.
+- **Banka ve sağlık, yalnızca okuma.** Ne harcadığınızı veya nasıl uyuduğunuzu sorun. Bragnan ödeme yapamaz veya para taşıyamaz; sağlık verileri, izin vermediğiniz sürece hiçbir çevrimiçi modele gitmez. Deneyseldir ve başlangıçta kapalıdır.
 - **Tekrar sorun ve karşılaştırın.** Gönderdiğiniz bir mesajı değiştirin ve Bragnan oradan yanıtlasın, ilk sürüm yanında saklanır. Aynı soruyu birkaç modele verin ve yanıtlarını yan yana okuyun, her birinin maliyetiyle birlikte.
 - **Bir tercüman.** Ortak bir dili olmayan iki kişi kendi dillerini konuşur: Bragnan diğerinde yazar ve söyler, ve hiçbir şey hatırlamaz.
 - **Telefonda konuşur gibi.** Kendi gerçek zamanlı modelinizle, anında yanıt verir ve siz konuştuğunuzda durur, ve ona kameranızı veya ekranınızı gösterebilirsiniz. Aramayı onayladıktan sonra sizin için bir numarayı da arayabilir. Her ikisi de deneyseldir ve başlangıçta kapalıdır.
@@ -140,13 +154,18 @@ Chatbox. Sahip olduklarınız hemen öncesinde yedeklenir, içe aktarma geri al�
 - **Bir kasa.** Giriş bilgileri, API anahtarları, notlar ve tek kullanımlık kodlar; örneğin anahtarıyla şifrelenir ve asistan tarafından, sırrı asla göstermeyen bir aracı üzerinden kullanılır.
 - **Bir kum havuzu ve bir tarayıcı.** Kod, kilitli konteynırlarda çalışır; tarayıcı da orada çalışır ve canlı görünümden devralarak oturum açabilirsiniz.
 - **Uygulamalar ve MCP.** İncelenmiş izinler ve kayıtlarla imzalı WebAssembly uygulamaları, bir Rust SDK'sı, asistanın sizin için yazıp test ettiği uygulamalar ve HTTP veya stdio üzerinden MCP sunucuları.
+- **Paketler.** Tek bir amaç için beceriler, otomasyonlar ve bağlantılar, bir kerede eklenir: serbest çalışma, eğitim, iş arama. Sadece istediğinizi alın veya kendi paketinizi yapıp başkalarına verin.
+- **Sizinkiyle çalışan ajanlar.** Asistanınız, kendi bilgisayarınızın kodlama ajanına (Claude Code veya Codex gibi) iş verir ve A2A konuşan başkalarının ajanlarına sorar. Kod düzenleyicinizde Bragnan ajanlardan biridir. Başlangıçta kapalıdır.
 - **Görebileceğiniz ve kullanabileceğiniz yanıtlar.** Grafikler, tablolar, haritalar ve diyagramlar içeren bir kartta düzenlenir; kaydırıcılar, formlar ve seçenekler tek bir dokunuşla yanıt verir. Bir parça, bir robot veya simüle edilmiş bir hareket 3 boyutlu olarak gösterilir; döndürülebilir ve tekrar oynatılabilir. Aynı anda birden fazla şey sorun: her konunun kürenin yanında kendi kartı vardır.
 - **Kendini bilir.** Bragnan'ın ne yapabileceğini sorun: neyin hazır olduğunu, neyin kapalı olduğunu ve nasıl açılacağını söyler; yanıtları uygulamanın ekranlarına bağlanır. Yöneticiler sorarak ayarları değiştirir.
 - **Çalışmasından öğrenir.** Zor bir istekten sonra, işe yarayanı beceri olarak saklar ve onu yanlış yönlendiren beceriyi düzeltir. Değişiklikler sizin seçiminize göre kendiliğinden uygulanır veya sizi bekler; daha önceki herhangi bir metin geri getirilebilir.
+- **Bir kez gösterin.** Bir pencereyi paylaşın, işi yapın ve ne yaptığınızı söyleyin: Bragnan bundan bir beceri çıkarır. Deneyseldir ve başlangıçta kapalıdır.
 - **Bütçe dahilinde derin araştırma.** Web ve bilimsel makaleleri arar, PDF ve ofis belgelerini okur, yan yana yardımcılar gönderir ve yol boyunca rapor verir; her isteğin kendi bütçesi ve süresi olabilir, çalışırken değiştirilebilir. Bilim kitleri (veri, R, CAD, kimya, biyoloji…) atölyesine bir alanın araçlarını verir.
 - **Roller ve özerklik.** Roller, her kişinin ne yapabileceğini ve ne kadar harcayabileceğini belirler; temkinliden özgüre üç mod, asistanın sormadan ne kadar yapabileceğini ayarlar ve her şey ayarlanabilir kalır.
 - **İkinci bir bakışla izlenir.** Sormadan hareket ettiği yerlerde, her önemli eylem önce isteğinizle karşılaştırılır. Sayfalara ve e-postalara gizlenmiş emirler çıkarılır, anahtarlar ve kart numaraları sizsiz asla çıkmaz ve kişisel verileriniz modelinizin hizmetinden gizlenebilir.
+- **Kendi kontrolleriniz.** Bir eylemden önce veya sonra çalışan kısa programlarınız. Asistanın sormasını, reddetmesini veya okuduğunun bir kısmını gizlemesini sağlayabilirler; asla daha fazlasına izin vermezler.
 - **Olduğunuz her yerde.** Web uygulaması, bir telefon uygulaması, bir tarayıcı uzantısı ve terminaliniz için bir komut, doğrudan örneğinize bağlanır; telefonunuzdaki herhangi bir uygulamadan onunla paylaştıklarınız; Telegram, WhatsApp, Signal, Slack, Teams ve Matrix'ten IRC, XMPP, LINE, Zalo, Feishu ve DingTalk'a kadar 22 sohbet uygulaması; ntfy, Gotify, Pushover veya imzalı bir webhook'unuz aracılığıyla bildirimler; tarayıcıda veya sunucuda ses ve bilgisayarınızdaki herhangi bir programda dikte. İngilizceden Arapça, Çince ve Ukraynacaya 22 dilde.
+- **Gruplarınızda ve ana ekranınızda.** Bir sohbet uygulamasının grubu, ortak bir alan hakkında olabilir ve üyeleri orada dosyalarını ve görevlerini sorabilir. Telefonun widget'ları Bragnan'a bir şey sorar ve bekleyenleri gösterir.
 - **Çalıştırılmak üzere inşa edildi.** Bir sağlık merkezi, istatistikler, Prometheus metrikleri, imzalı güncelleme bildirimleri, şifrelenmiş yedeklemeler ve güvenli geri yüklemeler.
 - **Evde veya bir şirkette.** Evdeki bir sunucuya port açmadan ulaşılır. Bir ekip OpenID Connect, SAML
   veya LDAP ile oturum açar ve dizini hesapları oluşturur ve kapatır. Programlar ve tarayıcılar diğer makinelerinizde çalışabilir ve
@@ -263,15 +282,17 @@ Bragnan, e-postanızın, dosyalarınızın ve paranızın anahtarlarını elinde
 
 **<https://docs.bragnan.com>**: kurulum, kurulum asistanı, her bir özellik için kılavuzlar, modeller ve maliyetler, yedekleme ve geri yükleme, cihaz eşleme, uygulama yazma, API, güvenlik ve mimari. Kaynaklar [`docs/`](docs) dizininde yer alır; `make docs-dev` komutu bunları yerel olarak sunar.
 
-<!-- from adb58dea2bde -->
+<!-- from 291032325f74 -->
 ## Topluluk
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: soru sorun, kurulumla ilgili yardım alın, yaptıklarınızı gösterin.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: bir hata bildirin veya bir fikir önerin. Güvenlik sorunları
-  [SECURITY.md](SECURITY.md) üzerinden iletilir, asla herkese açık bir konu olarak açılmaz.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: işinize yarıyorsa, Bragnan'ı geliştiren kuruluş NDNCI'ye bir kez veya her ay bağış yapın.
+- **[Discord](https://discord.gg/mxJagshw8j)**: soru sorun, kurulumda yardım alın, yaptıklarınızı gösterin.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: Bragnan hakkında, onu kullananlarla konuşun.
+- **[X](https://x.com/bragnan_)** ve **[Facebook](https://www.facebook.com/bragnan.agent)**: projeyle ilgili haberler.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: hata bildirin ya da bir fikir önerin. Güvenlik sorunu
+  [SECURITY.md](SECURITY.md) üzerinden ele alınır; asla herkese açık bir sorun kaydı üzerinden değil.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Bragnan'ı geliştiren kuruluş NDNCI'ya, size faydalıysa bir kez ya da her ay bağış yapın.
 
-Uygulamada üçü de **Bragnan'ım → Destek** bölümünde yer alır.
+Uygulamada bunların tümü **Bragnan'ım → Destek** bölümünde.
 
 <!-- from 0d743703ccfd -->
 ## Katkıda Bulunma

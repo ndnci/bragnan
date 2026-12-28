@@ -24,6 +24,8 @@ import { cleanExtension, EXTENSIONS, type ExtensionGroup } from "@/lib/extension
 import { rich } from "@/lib/rich";
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
+import { useCurrentWorkspace } from "../../WorkspaceIcon";
+import { SortFilesSettings } from "../SortFilesSettings";
 import { Card, Empty, useNotify } from "../ui";
 import { folderPaths } from "./format";
 import { MultiSelect, Select } from "../../Select";
@@ -48,11 +50,14 @@ export function Sorting({ workspace }: { workspace?: string }) {
   const pathOf = (id: string) => paths.find((p) => p.value === id)?.label;
   const [editing, setEditing] = useState<FileRule | "new" | null>(null);
 
+  // How the files of a shared space are arranged is not one person's choice.
+  const own = useCurrentWorkspace()?.kind === "personal";
   const open = sorting.data?.filter((a) => a.status === "suggested") ?? [];
   const history = sorting.data?.filter((a) => a.status !== "suggested") ?? [];
 
   return (
     <>
+      {own && <SortFilesSettings />}
       {open.length > 0 && (
         <Card id="files-suggestions" title={t("suggestions")} intro={t("suggestionsIntro")}>
           <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("suggestions")}>

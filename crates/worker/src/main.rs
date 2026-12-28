@@ -314,10 +314,12 @@ impl Process {
         let oauth = bragnan_oauth::Clients::from_config(cfg);
         // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
         bragnan_agent::providers::set_sign_in_clients(oauth.clone());
+        bragnan_ways_out::set_tunnels(bragnan_ways_out::Tunnels::from_config(cfg));
         let calendar_settings = bragnan_calendar::Settings::from_config(cfg);
         let mail_settings = bragnan_mail::Settings {
             private_hosts: cfg.mail_private_hosts.clone(),
             oauth: oauth.clone(),
+            out: None,
         };
         // App writing (ADR-0032): JavaScript apps always (ADR-0046); Rust apps when the sandbox can
         // build them and the instance allows it (ADR-0045).
@@ -351,6 +353,13 @@ impl Process {
                 scanning: cfg.files.clamav_addr.is_some(),
             },
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
+        };
+        let automations = bragnan_worker::automation_jobs::Tick {
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+            initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
+            envelope: envelope.clone(),
+            tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
+            briefs: cfg.features.has(bragnan_automations::brief::FEATURE),
         };
         let worker = Worker::new(
             self.queue.clone(),
@@ -389,6 +398,11 @@ impl Process {
         .register(bragnan_worker::workshop_jobs::WorkOn {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
         })
+        .register(bragnan_worker::call_jobs::Step::from_config(
+            cfg,
+            envelope.clone(),
+            stores.clone(),
+        ))
         .register(bragnan_worker::training_jobs::Step(training.clone()))
         .register(bragnan_worker::training_jobs::Predict(training.clone()))
         .register(bragnan_worker::training_jobs::Robot(training))
@@ -420,13 +434,8 @@ impl Process {
             envelope: envelope.clone(),
             mode: cfg.mode,
         })
-        .register(bragnan_worker::automation_jobs::Tick {
-            sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
-            initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
-            envelope: envelope.clone(),
-            tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
-            briefs: cfg.features.has(bragnan_automations::brief::FEATURE),
-        })
+        .register(bragnan_worker::automation_jobs::Program(automations.clone()))
+        .register(automations)
         .register(bragnan_worker::service_jobs::Events::from_config(
             cfg, envelope, &oauth,
         ))
@@ -437,6 +446,11 @@ impl Process {
         .register(bragnan_worker::calendar_jobs::Sync {
             envelope: envelope.clone(),
             settings: calendar_settings.clone(),
+        })
+        .register(bragnan_worker::bank_jobs::Sync {
+            on: cfg.features.has(bragnan_bank::FEATURE),
+            envelope: envelope.clone(),
+            settings: bragnan_bank::Settings::from_config(cfg),
         })
         .register(bragnan_worker::contact_jobs::Sync {
             on: cfg.features.has(bragnan_calendar::contacts::FEATURE),
@@ -450,6 +464,10 @@ impl Process {
         .register(bragnan_worker::file_jobs::Scan {
             stores: stores.clone(),
             clamd: cfg.files.clamav_addr.clone(),
+        })
+        .register(bragnan_worker::file_jobs::Links {
+            stores: stores.clone(),
+            on: cfg.features.has(bragnan_files::notes::FEATURE),
         })
         .register(bragnan_worker::file_jobs::Migrate {
             stores: stores.clone(),
@@ -602,6 +620,7 @@ impl Process {
                     cfg.sms.as_ref(),
                     &cfg.public_url,
                 ))
+                .with_calls(bragnan_worker::sound::of_calls(cfg))
                 .with_old_server(&bragnan_agent::imports::remote::Access::from_config(
                     cfg,
                     envelope.clone(),

@@ -249,6 +249,34 @@ in_container -- "$dry"
 check "with the Docker of the machine, nothing changes" quiet_about "BRAGNAN_DOCKER_SOCKET"
 rm "$tmp/www/bragnan-deploy-9.9.9.tar.gz" "$tmp/www/SHA256SUMS"
 
+echo "A PC"
+# The kernel and the system are said by uname; systemd by a folder.
+stand_in uname <<'EOF'
+#!/bin/bash
+case "$1" in
+  -s) echo "${FAKE_SYSTEM:-Linux}" ;;
+  -r) echo "${FAKE_KERNEL:-6.12.0}" ;;
+  *) exec /usr/bin/uname "$@" ;;
+esac
+EOF
+wsl2="FAKE_KERNEL=6.6.87.2-microsoft-standard-WSL2"
+pc="/fake/install.sh check </dev/null; echo exit=\$?"
+in_container FAKE_SYSTEM=Darwin -- "$pc"
+check "on a Mac, it stops at once" says "exit=1"
+check "and says where its own way is" says "/operations/install-mac"
+in_container FAKE_SYSTEM=MINGW64_NT-10.0-26100 -- "$pc"
+check "in Git Bash, it says where the way of Windows is" says "/operations/install-windows"
+in_container "$wsl2" -- "mkdir -p /run/systemd/system; $pc"
+check "in WSL 2, it goes on" says "Windows, in WSL 2"
+check "and finds nothing wrong with it" quiet_about "systemd is off"
+in_container "$wsl2" -- "$pc"
+check "without systemd, it says how to turn it on" says "systemd=true in /etc/wsl.conf"
+in_container FAKE_KERNEL=4.4.0-26100-Microsoft WSL_DISTRO_NAME=Ubuntu -- "mkdir -p /run/systemd/system; $pc"
+check "WSL 1 is refused, with the command that moves it" says "wsl --set-version Ubuntu 2"
+in_container -- "$pc"
+check "a Linux computer hears nothing of Windows" quiet_about "WSL"
+rm "$tmp/bin/uname"
+
 echo "The domain"
 look="/fake/install.sh check --domain ai.example.org </dev/null; cat /tmp/calls 2>/dev/null; true"
 in_container FAKE_LOCAL=203.0.114.7 -- "$look"
@@ -433,6 +461,30 @@ check "an update lets go of the earlier versions, not of what a container uses o
   "ghcr.io/o/bragnan-sandbox-browser:0.9.0 ghcr.io/o/bragnan-web:0.7.0 "
 bash -eu "$tmp/old-images.sh" bragnan-server >"$log" 2>&1
 check "images built on the server stay: nothing could bring them back" test ! -s "$log"
+
+echo "Going back to the version before"
+# Real containers, of a project of its own: one that fails and is started again, one that the older files do not name,
+# one that never started. What Docker says of each is the point.
+units="bragnan-units-$$"
+trap 'docker compose -p "$units" -f "$tmp/newer.yml" down -t 0 --remove-orphans >/dev/null 2>&1 || true; rm -rf "$tmp"' EXIT
+service() { printf '  %s:\n    image: %s\n    network_mode: none\n    init: true\n    restart: unless-stopped\n    command: ["sh", "-c", "%s"]\n' "$1" "$IMAGE" "$2"; }
+{ echo "services:"; service postgres "sleep 600"; service api "exit 1"; service later "sleep 600"; } >"$tmp/older.yml"
+{ cat "$tmp/older.yml"; service added "sleep 600"; } >"$tmp/newer.yml"
+docker compose -p "$units" -f "$tmp/newer.yml" up -d postgres api added >/dev/null 2>&1
+docker compose -p "$units" -f "$tmp/newer.yml" create later >/dev/null 2>&1
+states() { docker ps -a --filter "label=com.docker.compose.project=$units" --format '{{.Label "com.docker.compose.service"}}={{.State}}' | sort | tr '\n' ' '; }
+# What the loop saw is what counts: between two tries this service runs for an instant, and a second look could fall on it.
+again=""
+for _ in $(seq 60); do case "$(states)" in *api=restarting*) again=1; break ;; esac; sleep 0.25; done
+check "a service that fails is being started again" test -n "$again"
+{
+  echo "dc() { docker compose -p $units -f $tmp/older.yml \"\$@\"; }"
+  sed -n '/^stop_all_but_postgres() {/,/^}/p' "$tmp/install.sh"
+  echo stop_all_but_postgres
+} >"$tmp/stop-all.sh"
+bash -eu -o pipefail "$tmp/stop-all.sh" >"$log" 2>&1 || die "FAILED: everything stops: $(cat "$log")"
+states >"$log"
+check "nothing but the database runs, or will" test "$(cat "$log")" = "added=exited api=exited later=created postgres=running "
 
 echo "A copy piped from curl"
 cp "$tmp/install.sh" "$tmp/www/install.sh"

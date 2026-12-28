@@ -15,7 +15,11 @@ const MINE: &[(&str, &str, &str)] = &[
     ("first-name", "first_name", "how your assistant calls you"),
     ("last-name", "last_name", "nothing between quotes for none"),
     ("language", "locale", "a language code, such as fr"),
-    ("timezone", "timezone", "such as Europe/Paris"),
+    (
+        "timezone",
+        "timezone",
+        "such as Europe/Paris; here for the one of this computer",
+    ),
     ("theme", "theme", "system, light or dark"),
     (
         "learning",
@@ -73,6 +77,16 @@ const MINE: &[(&str, &str, &str)] = &[
         "how many times a request goes on by itself at a limit of the instance: 0 (never), 1, 2, 3, 5 or 10",
     ),
     (
+        "requests-together",
+        "preferences.together",
+        "your requests see each other, wait for one another and hand work over: true or false",
+    ),
+    (
+        "helpers-talk",
+        "preferences.helpers_talk",
+        "the helpers of a request tell each other what they find: true or false",
+    ),
+    (
         "tasks-alone",
         "preferences.tasks_alone",
         "it begins by itself the tasks you leave to it: true or false",
@@ -81,6 +95,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "automation-care",
         "preferences.automation_care",
         "it proposes better automations and repairs programs that fail: true or false",
+    ),
+    (
+        "sort-files",
+        "preferences.sort_files",
+        "what Bragnan makes and what you send it go to a folder each: true or false",
     ),
     (
         "memory-tidy",
@@ -93,6 +112,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "a second look at the weighty actions nobody asks you about: free (where it acts without asking), always or never",
     ),
     (
+        "advice",
+        "preferences.advice",
+        "it proposes what you could have chosen, such as thinking longer or letting a request go first: true or false",
+    ),
+    (
         "hide-personal",
         "preferences.hide_personal",
         "your personal data is taken out of what is sent to models elsewhere: true or false",
@@ -101,6 +125,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "hidden-words",
         "preferences.hidden_words",
         "what is hidden besides addresses and numbers: a street,the name of a relative… or none",
+    ),
+    (
+        "health-online",
+        "preferences.health_online",
+        "online models may read what your phone says of your health: true or false",
     ),
     (
         "cards-hours",
@@ -204,6 +233,68 @@ pub async fn set_mine(client: &mut Client, name: &str, value: &str, out: Out) ->
         .call(Method::PATCH, "/api/v1/me", Some(&change(name, value)?))
         .await?;
     out.done(&me["user"], "Changed.");
+    Ok(())
+}
+
+/// The time zone this computer is set to.
+fn here() -> Result<String> {
+    jiff::tz::TimeZone::system()
+        .iana_name()
+        .map(str::to_owned)
+        .context("this computer does not say its time zone: give it, such as Europe/Paris")
+}
+
+/// Changes the time zone of the account. What was planned in the old one keeps it, unless the person wants it to follow
+/// (ADR-0227).
+pub async fn set_zone(client: &mut Client, value: &str, from: Option<&str>, out: Out) -> Result<()> {
+    let zone = if value == "here" {
+        here()?
+    } else {
+        value.to_owned()
+    };
+    let before = client.get("/api/v1/me").await?["user"].take();
+    let me = client
+        .call(Method::PATCH, "/api/v1/me", Some(&json!({ "timezone": zone })))
+        .await?;
+    out.done(&me["user"], &format!("Your time zone is {}.", clean(&zone)));
+    let old = from.unwrap_or_else(|| text(&before, "timezone"));
+    let zones = client.get("/api/v1/automations/time-zones").await?;
+    let Some(count) = rows(&zones["others"])
+        .iter()
+        .find(|z| text(z, "timezone") == old)
+        .and_then(|z| z["count"].as_i64())
+    else {
+        return Ok(());
+    };
+    let follow = from.is_some()
+        || (!out.json
+            && ask::someone()
+            && ask::sure(&format!(
+                "{count} of your automations and reminders still go by {}. Should they go by the new zone, at the same \
+                 hour?",
+                clean(old)
+            ))?);
+    if follow {
+        let done = client
+            .call(
+                Method::POST,
+                "/api/v1/automations/time-zones",
+                Some(&json!({ "from": old })),
+            )
+            .await?;
+        if !out.json {
+            println!("{} changed.", done["moved"]);
+        }
+    } else if !out.json {
+        eprintln!(
+            "{}",
+            out.ink.quiet(&format!(
+                "{count} automations and reminders still go by {0}. To change them: bragnan settings set timezone {zone} \
+                 --schedules-from {0}",
+                clean(old)
+            ))
+        );
+    }
     Ok(())
 }
 

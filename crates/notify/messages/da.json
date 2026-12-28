@@ -224,6 +224,8 @@
       "group_off": "Denne gruppe er ikke længere tilknyttet: Jeg stopper med at svare her.",
       "group_unknown": "Denne gruppe er ikke tilknyttet til din assistent. For at tilknytte den, send {here}",
       "group_taken": "Denne gruppe er tilknyttet til en andens assistent.",
+      "group_space": "Denne gruppe er knyttet til det delte rum “{space}”: Jeg svarer dets medlemmer her, når de nævner mig eller sender mig en kommando, med filerne og opgaverne i det rum og intet andet. Alle i denne gruppe kan læse mine svar.",
+      "group_own": "Dette handler om dine egne ting: spørg mig i vores private chat.",
       "help": "Hvad jeg kan sende her",
       "unlink": "Afbryd forbindelsen til denne chat",
       "can": "Hvad du kan sende her:",
@@ -322,5 +324,22 @@
     "turns": "Alle dets ture er brugt op. Åbn målet for at give det flere.",
     "failed": "Noget gik galt, så jeg stoppede der. Åbn målet for at se hvad der skete, eller for at få mig til at fortsætte.",
     "see": "Åbn dets samtale for at se resultatet."
+  },
+  "call": {
+    "guest": "AI-noter til {name}",
+    "hello": "Hej. Jeg er en AI, der tager noter for {name}. Jeg lytter og taler aldrig, og ingen lyd gemmes. Hvis nogen her ikke ønsker det, så sig det til {name} eller fjern mig fra opkaldet.",
+    "voice": "Stemme",
+    "written": "Nedskrevet af en maskine ud fra det, der blev hørt: ord kan være forkerte, og ingen er navngivet. Tallet er tiden siden opkaldet blev tilsluttet.",
+    "notes": "Opkaldet “{title}” er slut, og det, der blev sagt, er i den vedhæftede fil. Lav mig noterne: hovedpunkterne, hvad der blev besluttet, hvad der er tilbage at gøre og af hvem og hvornår det blev sagt, og de spørgsmål, der står åbne. Sig, hvad der ikke er klart, i stedet for at gætte, og tilbyd at tilføje til mine opgaver, hvad der er tilbage til mig.",
+    "over": "Opkaldet er slut, noterne bliver lavet: {title}",
+    "silent": "Intet blev hørt i opkaldet: {title}",
+    "not_joined": "Opkaldet blev ikke tilsluttet: {title}",
+    "see": "Åbn opkaldene for at se hvorfor.",
+    "no_room": "Ingen plads til ordene fra opkaldet: {title}",
+    "no_room_body": "Dine filer er fulde. Gør lidt plads, og behold så ordene fra opkaldene."
+  },
+  "files": {
+    "made_folder": "Lavet af Bragnan",
+    "sent_folder": "Sendt i samtaler"
   }
 }

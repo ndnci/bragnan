@@ -168,6 +168,9 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     word was lost. A shorter interval follows some work and ends with it, decided from what was read (`q.state.data`).
     `apps/web/src/lib/rereads.test.ts` refuses every other one, on the web and on the phone: an exception is written there with why nothing can tell of
     it, never to go faster.
+17. **Migrations** (ADR-0229): one that a version published is never changed, renamed or removed: instances that ran it would not start any
+    more. A new one has a number after all the published ones, whatever number was reserved for it, or an instance that is updated runs
+    it in another order than a new one. `scripts/check-migrations.sh` checks both, and `scripts/test-update.sh` updates a real older version.
 
 ## Disk space
 
@@ -199,6 +202,10 @@ disk. These rules are not optional.
   databases). Under 20 GB free, run `make test-db-clean` and `make prune-build APPLY=1` first.
 - **Leave nothing behind.** At the end of a task, remove the worktrees, containers, volumes,
   images and databases you created, after checking each one is yours.
+- **Stop what you started.** Before saying that a task is done, stop every development server, container,
+  virtual machine and watcher you started for it, in this repository or in another one, and delete
+  your files in `/tmp`, caches included. What was already running, or what another session uses, stays. If
+  something has to keep running, say what and why in the last message.
 
 ## Memory and processors
 

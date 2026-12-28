@@ -17,7 +17,7 @@ export const VIEWPORT = { width: 1280, height: 800 };
 
 /**
  * @typedef {{ id: string, name: string, draws: boolean, window: boolean, remote?: boolean, camouflage?: boolean }} Engine
- * @typedef {{ proxy: string | undefined, locale: string, timezone: string, camouflage?: boolean }} Person
+ * @typedef {{ proxy: string | undefined, locale: string, timezone: string, camouflage?: boolean, sound?: Record<string, string> }} Person
  */
 
 /** @type {Record<string, Omit<Engine, "id">>} */
@@ -114,7 +114,7 @@ export async function startBrowser(engine, p) {
   if (engine.id === "text") return lightpanda(p);
   if (engine.remote) return ownBrowser(process.env.BROWSER_ADDRESS, p.proxy);
   // The time zone is the one of the whole browser, rather than one put on each page.
-  const env = { ...process.env, TZ: p.timezone };
+  const env = { ...process.env, ...p.sound, TZ: p.timezone };
   return launcherOf(engine, p).launch({
     // A window, as people have: many sites refuse a browser without one, and draw their pages differently.
     headless: !engine.window,
@@ -122,7 +122,17 @@ export async function startBrowser(engine, p) {
     env: engine.window ? { ...env, DISPLAY: await startScreen() } : env,
     // The container is the sandbox: no capabilities, so Chromium's own sandbox cannot start.
     chromiumSandbox: false,
+    // Pages are silent, unless they are a call that is listened to (ADR-0222). There is no microphone and no camera
+    // to give, and what a call says goes by the proxy like everything else.
+    ...(p.sound ? { ignoreDefaultArgs: ["--mute-audio"] } : {}),
     args: [
+      ...(p.sound
+        ? [
+            "--autoplay-policy=no-user-gesture-required",
+            "--deny-permission-prompts",
+            "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+          ]
+        : []),
       "--no-first-run",
       "--disable-background-networking",
       "--disable-sync",

@@ -490,7 +490,11 @@ impl Tool for WriteOffice {
             let stored =
                 files::store_upload(&ctx.db, &self.stores, ctx.scope, &up, &staged, self.limits).await;
             staged.discard().await;
-            let f = stored.map_err(explain)?;
+            let mut f = stored.map_err(explain)?;
+            let folder = match replaced {
+                Some(_) => None,
+                None => crate::habits::file_made(&ctx.db, ctx.scope, &mut f).await,
+            };
             // It is shown under the answer, to be opened there.
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             crate::events::append(
@@ -514,14 +518,13 @@ impl Tool for WriteOffice {
                     format!("Wrote “{}” again in Files.", f.name),
                 )
             } else {
-                let folder = crate::habits::file_made(&ctx.db, ctx.scope, &f).await;
                 (
                     format!(
                         "Saved “{}” in Files ({}), file id {}.{} The person opens and downloads it from the answer.",
                         f.name,
                         size_text(f.size),
                         f.id,
-                        crate::habits::filed(folder.as_deref())
+                        crate::habits::filed(folder.as_ref())
                     ),
                     format!("Wrote “{}” in Files.", f.name),
                 )

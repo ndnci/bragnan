@@ -5,9 +5,12 @@ import Constants from "expo-constants";
 import { Stack, useRouter } from "expo-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
-import { SUPPORT } from "@bragnan/client/support";
+import { FOLLOW, SUPPORT } from "@bragnan/client/support";
+import { cityOf } from "@bragnan/client/timeZone";
 import { unwrap } from "@bragnan/sdk";
 import { disablePush, enablePush, type PushState } from "@/native";
+import { glance } from "@/glance";
+import { useGlanceOffered } from "@/glance/GlanceKeeper";
 import { useLayout } from "@/layout";
 import { choose, useChoices } from "@/phone";
 import { useApi, useApp } from "@/state";
@@ -20,6 +23,7 @@ import { useTheme } from "@/ui/theme";
 import { VoiceSettings } from "@/ui/VoiceSettings";
 import { WakeSettings } from "@/ui/wake/WakeSettings";
 import { Text } from "@/ui/Text";
+import { useZone } from "@/zone";
 
 export default function Settings() {
   const t = useTranslations("settings");
@@ -31,7 +35,12 @@ export default function Settings() {
   const app = useApp();
   const choices = useChoices();
   const home = useLayout();
+  const zone = useZone();
+  const tz = useTranslations("shared.zone");
   const tl = useTranslations("shared.layout");
+  const th = useTranslations("shared.health");
+  const to = useTranslations("outside");
+  const offered = useGlanceOffered();
   const { instance, instances, session, demo } = app;
   const leaveDemo = useLeaveDemo();
   const [push, setPush] = useState<PushState>();
@@ -39,6 +48,11 @@ export default function Settings() {
   const channels = useQuery({
     queryKey: ["settings", instance?.id, "notifications"],
     queryFn: () => unwrap(api.GET("/api/v1/notifications/settings")),
+  });
+  const health = useQuery({
+    queryKey: ["health", instance?.id, "overview"],
+    queryFn: () => unwrap(api.GET("/api/v1/health-data")),
+    enabled: !demo,
   });
   const togglePush = useMutation({
     mutationFn: async (on: boolean): Promise<PushState> => {
@@ -115,6 +129,18 @@ export default function Settings() {
           onChange={(tabNames) => void choose({ tabNames })}
         />
       </Row>
+      {zone.account && (
+        <>
+          <Row>
+            <Text style={{ flex: 1, color: theme.text, fontSize: 16 }}>{tz("label")}</Text>
+            <Text style={{ color: theme.muted, fontSize: 16 }}>{cityOf(zone.account)}</Text>
+          </Row>
+          {zone.device && <Note>{zone.same ? tz("same") : tz("here", { place: cityOf(zone.device) })}</Note>}
+          {zone.device && !zone.same && (
+            <Button kind="plain" label={tz("take")} busy={zone.saving} onPress={zone.follow} />
+          )}
+        </>
+      )}
       <Button
         kind="plain"
         label={t("guideAgain")}
@@ -148,6 +174,22 @@ export default function Settings() {
       <VoiceSettings />
       <WakeSettings />
 
+      {!demo && health.data?.on && (
+        <>
+          <Title>{th("title")}</Title>
+          <Note>{t("health")}</Note>
+          <Button kind="plain" label={t("healthOpen")} onPress={() => router.push("/health")} />
+        </>
+      )}
+
+      {!demo && glance && offered && (
+        <>
+          <Title>{to("title")}</Title>
+          <Note>{to("about")}</Note>
+          <Button kind="plain" label={to("open")} onPress={() => router.push("/outside")} />
+        </>
+      )}
+
       {!demo && <Computers />}
 
       <Title>{t("support.title")}</Title>
@@ -162,6 +204,14 @@ export default function Settings() {
         label={t("support.issues")}
         onPress={() => void Linking.openURL(SUPPORT.issues).catch(() => undefined)}
       />
+      {FOLLOW.map(({ id, name, url }) => (
+        <Button
+          key={id}
+          kind="plain"
+          label={name}
+          onPress={() => void Linking.openURL(url).catch(() => undefined)}
+        />
+      ))}
 
       <Note>{t("about", { version: Constants.expoConfig?.version ?? "" })}</Note>
     </Screen>

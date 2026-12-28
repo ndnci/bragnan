@@ -441,7 +441,9 @@ impl<P: Person> Computer<P> {
             let worked = code::work(&reach, job, asks, told, stopped).await?;
             if !worked.changed.is_empty() {
                 let some: Vec<String> = worked.changed.iter().take(50).map(|p| shown(p)).collect();
-                let line = format!("{STEPS}{} files: {}", worked.changed.len(), some.join(", "));
+                let count = worked.changed.len();
+                let files = if count == 1 { "file" } else { "files" };
+                let line = format!("{STEPS}{count} {files}: {}", some.join(", "));
                 self.write(order.number, &line, "done");
             }
             return Ok(Done::Worked(worked));
@@ -1045,7 +1047,6 @@ mod tests {
     #[cfg(unix)]
     #[tokio::test]
     async fn a_coding_agent_works_and_the_settings_of_its_folder_are_asked_about_once() {
-        use std::os::unix::fs::PermissionsExt as _;
         for says in [true, false] {
             let mut lab = Lab::new("agent", Ask::Never, says);
             let program = lab.root.join("codex-acp");
@@ -1055,8 +1056,7 @@ read -r l; echo '{"jsonrpc":"2.0","id":2,"result":{"sessionId":"s"}}'
 read -r l; echo '{"jsonrpc":"2.0","method":"session/update","params":{"update":{"sessionUpdate":"tool_call","toolCallId":"c","title":"Write","kind":"edit","status":"completed","locations":[{"path":"b.txt"}]}}}'
 echo '{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}'
 "#;
-            fs::write(&program, script).unwrap();
-            fs::set_permissions(&program, fs::Permissions::from_mode(0o755)).unwrap();
+            crate::tests::program(&program, script);
             let files = lab.root.join("files");
             let what = What::Code {
                 agent: "codex".into(),
@@ -1093,7 +1093,7 @@ echo '{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}'
                 journal
                     .lines
                     .iter()
-                    .any(|l| l.what.starts_with("coding agent: 1 files: "))
+                    .any(|l| l.what.starts_with("coding agent: 1 file: "))
             );
         }
     }

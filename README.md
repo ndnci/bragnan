@@ -61,6 +61,12 @@ hardware. It sends nothing about you or what you do to the people who make it. I
 tells them once a week that one more installation exists: [a random number and its
 version](docs/operations/install-count.md), nothing else.
 
+## See it in 30 seconds
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Watch the video of Bragnan: the sphere and its hologram at work, 30 seconds, with sound" width="800"></a>
+</p>
+
 ## Quick start
 
 **[Try the demo](https://docs.bragnan.com/demo/)** first, in your browser: the real interface with
@@ -74,11 +80,14 @@ complete; nothing in this repository depends on the hosted service.
 web app in one container, everything in one volume.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
 Then open `http://localhost:3000`. See [All in one container](docs/operations/all-in-one.md).
+
+**On your own PC**, with no server to rent: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) or [Linux](docs/operations/install-linux.md).
 
 **On a server, with your domain and HTTPS:**
 
@@ -149,6 +158,15 @@ from each one, and what some of them leave out of it.
   CSV and Excel files, and exports of Notion and Airtable, come in.
 - **From a recording to its notes.** Attach a meeting or a voice memo: what is said is written down with its times, then
   summed up, with what was decided and the tasks to do.
+- **The notes of a video call.** Give the link of a Google Meet, Zoom, Teams or Jitsi call and approve it: a guest that says it
+  is an AI comes in, listens and makes the notes. No sound is kept. Experimental, and off at first.
+- **Voices told apart.** The notes of a recording or a call can say which voice speaks, worked out on your own server.
+- **Notes and files together.** Notes name each other and carry comments, and several people write in the same file of a shared
+  space at the same time.
+- **Files that put themselves away.** What Bragnan makes and what you send it each go to a folder of their own, after your rules
+  and your habits. Before a file is deleted for good, you see where it is used.
+- **Your bank and your health, only read.** Ask what you spent or how you slept. Bragnan cannot pay or move money, and health
+  data goes to no online model unless you allow it. Experimental, and off at first.
 - **Ask again, and compare.** Change a message you sent and Bragnan answers from there, the first version kept beside it.
   Give the same question to several models and read their answers side by side, with what each one cost.
 - **An interpreter.** Two people who do not share a language each speak their own: Bragnan writes and says it in the other,
@@ -173,6 +191,10 @@ from each one, and what some of them leave out of it.
   and you can take over from a live view to sign in.
 - **Apps and MCP.** Signed WebAssembly apps with reviewed permissions and registries, a Rust SDK,
   apps the assistant writes and tests for you, and MCP servers over HTTP or stdio.
+- **Packs.** Skills, automations and connections for one purpose, added at once: self-employed work, studies, looking for a
+  job. Take only what you want, or make your own pack and give it to others.
+- **Agents that work with yours.** Your assistant gives work to the coding agent of your own computer, such as Claude Code or
+  Codex, and asks the agents of others that speak A2A. In your code editor, Bragnan is one of the agents. Off at first.
 - **Answers you can see and use.** Laid out in a card, with charts, tables, maps and diagrams, and
   sliders, forms and choices that answer with a press. A part, a robot or a simulated movement shows in
   3D, to turn around and play back. Ask several things at once: each topic has its card beside the
@@ -182,6 +204,7 @@ from each one, and what some of them leave out of it.
 - **It learns from its work.** After a hard request it keeps what worked as a skill and corrects
   the skill that led it wrong. Changes apply by themselves or wait for you, as you choose, and any
   earlier text can be put back.
+- **Show it once.** Share a window, do the work and say what you do: Bragnan makes a skill of it. Experimental, and off at first.
 - **Deep research, within a budget.** It searches the web and scientific papers, reads PDF and
   office documents, sends helpers side by side and reports on the way; each request can have its
   own budget and time, changed while it runs. Science kits (data, R, CAD, chemistry, biology…)
@@ -191,11 +214,15 @@ from each one, and what some of them leave out of it.
 - **Watched by a second look.** Where it acts without asking, each weighty action is checked against your request
   beforehand. Orders hidden in pages and emails are taken out, keys and card numbers never leave without you, and your personal data can be
   hidden from the service of your model.
+- **Your own checks.** Short programs of yours run before or after an action. They can have the assistant ask, refuse, or hide
+  a part of what it read; they never allow more.
 - **Everywhere you are.** The web app, a phone app, a browser extension and a command for your
   terminal, paired straight to your instance; what you share with it from any app of your phone; 22 chat apps, from Telegram, WhatsApp, Signal, Slack, Teams and Matrix to IRC,
   XMPP, LINE, Zalo, Feishu and DingTalk; notifications in ntfy, Gotify, Pushover or a signed
   webhook of yours; voice in the browser or on the server, and dictation in any program of your computer. In 22 languages, from English to Arabic,
   Chinese and Ukrainian.
+- **In your groups and on your home screen.** A group of a chat app can be about a shared space, and its members ask there about
+  its files and its tasks. Widgets of the phone ask Bragnan something and show what waits.
 - **Built to be run.** A health center, statistics, Prometheus metrics, signed update notices,
   encrypted backups and safe restores.
 - **At home or in a company.** A server at home is reached without opening a port. A team signs in with OpenID Connect, SAML
@@ -336,12 +363,14 @@ and architecture. The sources are in [`docs/`](docs); `make docs-dev` serves the
 ## Community
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: ask a question, get help with an installation, show what you made.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: talk about Bragnan with those who use it.
+- **[X](https://x.com/bragnan_)** and **[Facebook](https://www.facebook.com/bragnan.agent)**: the news of the project.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: report a bug or propose an idea. A security problem goes through
   [SECURITY.md](SECURITY.md), never a public issue.
 - **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: give once or every month to NDNCI, the organization that makes
   Bragnan, if it is useful to you.
 
-In the app, all three are in **My Bragnan → Support**.
+In the app, all of them are in **My Bragnan → Support**.
 
 ## Contributing
 

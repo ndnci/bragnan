@@ -279,6 +279,16 @@ pub(crate) fn body(kind: ProviderKind, req: &ChatRequest) -> Value {
             None => {}
         }
     }
+    // vercel.com/docs/ai-gateway: the same field. Not every model that can be told not to think has "none" among its efforts.
+    if kind == ProviderKind::Vercel {
+        match req.thinking {
+            _ if req.brief => b["reasoning"] = json!({ "enabled": false }),
+            Some(Level::None) => b["reasoning"] = json!({ "enabled": false }),
+            Some(Level::On) => b["reasoning"] = json!({ "enabled": true }),
+            Some(level) => b["reasoning"] = json!({ "effort": level.word() }),
+            None => {}
+        }
+    }
     if !req.tools.is_empty() {
         b["tools"] = Value::Array(
             req.tools
@@ -568,7 +578,7 @@ impl ChatProvider for OpenAiCompatible {
     fn transcribe(&self, req: TranscribeRequest) -> BoxFuture<'_, Result<Transcript, ProviderError>> {
         Box::pin(async move {
             let url = self.endpoint.join("audio/transcriptions")?;
-            let client = bragnan_net::client_for(&url, self.endpoint.policy, self.endpoint.patience).await?;
+            let client = self.endpoint.client(&url, self.endpoint.patience).await?;
             let file = multipart::Part::bytes(req.audio)
                 .file_name(format!("audio.{}", http::audio_extension(&req.mime)))
                 .mime_str(&req.mime)
@@ -588,6 +598,7 @@ impl ChatProvider for OpenAiCompatible {
                 form = form.text(language, lang);
             }
             let v = http::send_json(
+                &self.endpoint,
                 client.post(url).headers(self.headers()?).multipart(form),
                 &self.key,
             )

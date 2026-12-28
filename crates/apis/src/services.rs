@@ -108,7 +108,35 @@ pub fn all() -> &'static [Service] {
 }
 
 pub fn find(id: &str) -> Option<&'static Service> {
-    SERVICES.iter().find(|s| s.id == id)
+    every().find(|s| s.id == id)
+}
+
+#[cfg(not(feature = "testing"))]
+fn every() -> impl Iterator<Item = &'static Service> {
+    SERVICES.iter()
+}
+
+#[cfg(feature = "testing")]
+fn every() -> impl Iterator<Item = &'static Service> {
+    SERVICES.iter().chain(crate::testing::services())
+}
+
+/// The ready-made service at this very address, with what [`Service::asks`] asks for: `None` for an address
+/// nobody knows, and for a service people run on a server of their own.
+pub fn at(base_url: &str) -> Option<(&'static Service, Option<String>)> {
+    let same = |a: &str, b: &str| {
+        let read = |u: &str| bragnan_net::Url::parse(u.trim().trim_end_matches('/')).ok();
+        read(a).is_some() && read(a) == read(b)
+    };
+    every().find_map(|s| {
+        let address = match s.asks() {
+            Asks::Nothing => None,
+            Asks::Domain => Some(s.domain(base_url).ok()?),
+            Asks::Address => return None,
+        };
+        let target = s.target(address.as_deref()).ok()?;
+        same(&target.base_url, base_url).then_some((s, address))
+    })
 }
 
 impl Service {
@@ -148,6 +176,7 @@ impl Service {
             base_url,
             auth: self.auth.clone(),
             headers: self.headers.clone(),
+            secret_headers: BTreeMap::new(),
             openapi_url: self.openapi_url.clone(),
             docs_url: Some(self.docs_url.clone()),
             read_posts: self.read_posts.clone(),
@@ -248,6 +277,25 @@ pub fn search_words(o: &Operation) -> String {
 mod tests {
     use super::*;
     use std::collections::BTreeSet;
+
+    #[test]
+    fn a_service_is_known_by_its_address() {
+        let known = |url: &str| at(url).map(|(s, address)| (s.id.as_str(), address));
+        assert_eq!(known("https://discord.com/api/v10/"), Some(("discord", None)));
+        assert_eq!(
+            known("https://acme.atlassian.net"),
+            Some(("jira", Some("acme".into())))
+        );
+        for unknown in [
+            "https://discord.com/api",
+            "https://discord.com.evil.example/api/v10",
+            "http://discord.com/api/v10",
+            "https://api.example.com",
+            "",
+        ] {
+            assert_eq!(known(unknown), None, "{unknown}");
+        }
+    }
 
     #[test]
     fn every_service_is_complete() {

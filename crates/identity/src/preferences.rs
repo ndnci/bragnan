@@ -5,6 +5,8 @@
 use bragnan_core::{error::Error, layouts, personal, redact};
 use serde::{Deserialize, Serialize};
 
+use crate::validate;
+
 /// What was chosen; a choice never made has its default, one from a later version is ignored.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -35,6 +37,8 @@ pub struct Preferences {
     /// Their requests see each other, tell each other what they found, wait for one another and hand work over
     /// (ADR-0173).
     pub together: bool,
+    /// The helpers of one request tell each other what they find (ADR-0188).
+    pub helpers_talk: bool,
     /// What this person corrects by hand teaches their assistant (ADR-0134). Off, nothing is learned from it
     /// and nothing learned from it is used, whatever the ones below say.
     pub corrections: bool,
@@ -54,6 +58,8 @@ pub struct Preferences {
     pub tasks_alone: bool,
     /// The assistant looks after their automations: it proposes better ones and repairs programs (ADR-0194).
     pub automation_care: bool,
+    /// What it makes and what is sent to it go to a folder each, when nothing else says where (ADR-0228).
+    pub sort_files: bool,
     /// The limits that stop their requests again and again: better ones are proposed (ADR-0223).
     pub corrections_limits: bool,
     /// How many times one request goes on by itself at a limit of the instance: one of [`GO_ON_ALONE`], 0 never.
@@ -62,10 +68,19 @@ pub struct Preferences {
     pub memory_tidy: String,
     /// Where a weighty action that nobody is asked about is looked at once more: one of [`SECOND_OPINION`].
     pub second_opinion: String,
+    /// Bragnan proposes what they could have chosen: thinking longer, other models, letting a request go first (ADR-0230).
+    pub advice: bool,
     /// Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197).
     pub hide_personal: bool,
     /// What is hidden besides what is recognized by itself, whatever its capitals.
     pub hidden_words: Vec<String>,
+    /// Online models may read what their phone says of their health (ADR-0217).
+    pub health_online: bool,
+    /// Their time zone was guessed when the account was made, from the server or from nothing: the first device they
+    /// open the app on says the right one (ADR-0227). Written by the server alone.
+    pub timezone_guessed: bool,
+    /// The time zone of a device they prefer not to follow: they are not asked about it again.
+    pub timezone_kept: String,
     /// The rows of the avatar's menu that also have a button in the bar at the top, between the search
     /// and the notifications: what [`header_item`] knows. The app shows them in the menu's order.
     pub header: Vec<String>,
@@ -143,6 +158,7 @@ impl Default for Preferences {
             topics: TOPICS[0].into(),
             urgent: URGENT[0].into(),
             together: true,
+            helpers_talk: true,
             corrections: true,
             corrections_topics: true,
             corrections_files: true,
@@ -152,12 +168,17 @@ impl Default for Preferences {
             corrections_drafts: true,
             tasks_alone: true,
             automation_care: true,
+            sort_files: true,
             corrections_limits: true,
             go_on_alone: 0,
             memory_tidy: MEMORY_TIDY[0].into(),
             second_opinion: SECOND_OPINION[0].into(),
+            advice: true,
             hide_personal: false,
             hidden_words: Vec::new(),
+            health_online: false,
+            timezone_guessed: false,
+            timezone_kept: String::new(),
             header: Vec::new(),
         }
     }
@@ -210,6 +231,8 @@ pub struct PreferencesUpdate {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub together: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub helpers_talk: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub corrections: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub corrections_topics: Option<bool>,
@@ -228,6 +251,8 @@ pub struct PreferencesUpdate {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub automation_care: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub sort_files: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub corrections_limits: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub go_on_alone: Option<i32>,
@@ -236,9 +261,16 @@ pub struct PreferencesUpdate {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub second_opinion: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub advice: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub hide_personal: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hidden_words: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub health_online: Option<bool>,
+    /// Empty for none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timezone_kept: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub header: Option<Vec<String>>,
 }
@@ -295,6 +327,13 @@ impl PreferencesUpdate {
         }
         if let Some(words) = &self.hidden_words {
             check_words(words).map_err(|code| Error::field("hidden_words", code))?;
+        }
+        if self
+            .timezone_kept
+            .as_deref()
+            .is_some_and(|tz| !tz.is_empty() && validate::timezone(tz).is_err())
+        {
+            return Err(Error::field("timezone_kept", "invalid"));
         }
         if self.topics.as_deref().is_some_and(|how| !TOPICS.contains(&how)) {
             return Err(Error::field("topics", "invalid"));

@@ -75,6 +75,9 @@ pub const TABLES: &[Table] = &[
     t("folders", Workspace),
     t("files", Workspace),
     t("file_versions", Row("file_id", "files")),
+    t("note_links", Row("file_id", "files")),
+    t("note_names", Row("file_id", "files")),
+    t("file_comments", Row("file_id", "files")),
     t("file_favorites", Member),
     t("file_rules", Workspace),
     told("file_organize_actions", Workspace),
@@ -98,9 +101,11 @@ pub const TABLES: &[Table] = &[
     told("run_events", Row("run_id", "runs")),
     told("run_turns", Row("run_id", "runs")),
     told("run_notes", Row("run_id", "runs")),
+    told("conversation_notes", Member),
     told("run_reports", Row("run_id", "runs")),
     told("run_words", Row("run_id", "runs")),
     told("answer_pictures", Row("run_id", "runs")),
+    told("run_files_gone", Row("run_id", "runs")),
     told("approvals", Row("run_id", "runs")),
     told("automation_permission_uses", Row("automation_id", "automations")),
     told("context_events", Row("context_id", "contexts")),
@@ -167,6 +172,14 @@ pub const TABLES: &[Table] = &[
         ..t("contact_accounts", Member)
     },
     t("contacts", Row("account_id", "contact_accounts")),
+    // The bank accounts of a statement file: the others are connected again, with a permission given at the bank.
+    Table {
+        only: Some("kind = 'file'"),
+        ..t("bank_sources", Member)
+    },
+    t("bank_accounts", Row("source_id", "bank_sources")),
+    t("bank_lines", Row("account_id", "bank_accounts")),
+    t("health_days", Member),
     t("notification_settings", Member),
     t("notification_habits", Member),
     t("habit_answers", Member),
@@ -207,6 +220,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("computer_orders", ACCOUNT),
     // Its words are gone once a request read them: how many were placed, and when.
     ("phone_calls", ACCOUNT),
+    ("attended_calls", ACCOUNT),
     ("mobile_push_tokens", ACCOUNT),
     ("push_subscriptions", ACCOUNT),
     ("login_challenges", ACCOUNT),
@@ -266,6 +280,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("chatgpt_registrations", LIVE),
     ("platform_connections", LIVE),
     ("card_issuers", LIVE),
+    ("bank_keys", LIVE),
     ("skill_sync", LIVE),
     ("issued_cards", MONEY),
     ("purchase_attempts", MONEY),
@@ -284,6 +299,9 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("memory_tidy_seen", PASSING),
     ("browser_sessions", PASSING),
     // The last picture of a screen, gone when its request ends.
+    // What is being written and is not saved: the file is there, as it was last saved.
+    ("file_rooms", PASSING),
+    ("file_room_changes", PASSING),
     ("computer_sights", PASSING),
     ("notifications", PASSING),
     ("notification_deliveries", PASSING),
@@ -352,7 +370,7 @@ pub const ASIDE: &[(&str, Option<&str>)] = &[
     ("api_connections", Some("slug = left(md5(id::text), 16)")),
     ("data_fields", Some("name = id::text, key = 'x' || md5(id::text)")),
     ("files", Some("name = id::text")),
-    ("folders", Some("name = id::text")),
+    ("folders", Some("name = id::text, role = NULL")),
     ("media_routes", None),
     ("memory_items", Some("fact_key = NULL")),
     ("model_providers", Some("is_default = false")),

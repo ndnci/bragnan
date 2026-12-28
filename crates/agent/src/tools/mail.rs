@@ -20,6 +20,7 @@ use serde_json::{Value, json};
 use crate::about::Account as Mine;
 use crate::habits;
 use crate::missing::{Missing, What};
+use crate::ways;
 
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
@@ -58,7 +59,12 @@ fn list_arg(args: &Value, key: &str) -> Vec<String> {
 }
 
 /// The account and its sign-in, read in the person's scope.
-async fn open(ctx: &ToolCtx, settings: &Settings, args: &Value) -> Result<(Account, Credentials), ToolError> {
+/// The account asked for, its sign-in, and the settings its connections are made with.
+async fn open(
+    ctx: &ToolCtx,
+    settings: &Settings,
+    args: &Value,
+) -> Result<(Account, Credentials, Settings), ToolError> {
     let mut tx = ctx.db.scoped(ctx.scope).await?;
     if accounts::list(&mut tx).await?.is_empty() {
         return Err(ToolError::Missing(Missing::new(
@@ -69,7 +75,8 @@ async fn open(ctx: &ToolCtx, settings: &Settings, args: &Value) -> Result<(Accou
     let account = accounts::pick(&mut tx, str_arg(args, "account")).await?;
     tx.commit().await.map_err(db_err)?;
     let creds = accounts::credentials(&ctx.db, &ctx.envelope, settings, ctx.scope, &account).await?;
-    Ok((account, creds))
+    let by = ways::mail(&ctx.db, ctx.scope, &ctx.envelope, settings).await?;
+    Ok((account, creds, by))
 }
 
 const ACCOUNT_PROP: &str = "Which account (its address or name); the first one when absent.";
@@ -115,7 +122,7 @@ impl Tool for MailSearch {
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
-            let (account, creds) = open(&ctx, &self.0, &args).await?;
+            let (account, creds, by) = open(&ctx, &self.0, &args).await?;
             let q = Query {
                 folder: str_arg(&args, "folder").map(str::to_owned),
                 from: str_arg(&args, "from").map(str::to_owned),
@@ -133,7 +140,7 @@ impl Tool for MailSearch {
                 .and_then(Value::as_u64)
                 .unwrap_or(20)
                 .clamp(1, 50) as usize;
-            let mut s = Session::open(&account.imap(), &creds, &self.0).await?;
+            let mut s = Session::open(&account.imap(), &creds, &by).await?;
             let found = s.search(&q, limit).await;
             s.logout().await;
             let found = found?;
@@ -203,8 +210,8 @@ impl Tool for MailRead {
                 .and_then(|u| u32::try_from(u).ok())
                 .ok_or_else(|| ToolError::Invalid("uid must be a number from mail_search".into()))?;
             let folder = str_arg(&args, "folder").unwrap_or("INBOX").to_owned();
-            let (account, creds) = open(&ctx, &self.0, &args).await?;
-            let mut s = Session::open(&account.imap(), &creds, &self.0).await?;
+            let (account, creds, by) = open(&ctx, &self.0, &args).await?;
+            let mut s = Session::open(&account.imap(), &creds, &by).await?;
             let raw = s.fetch(&folder, uid).await;
             s.logout().await;
             let raw =
@@ -334,14 +341,14 @@ impl Tool for MailDraft {
                     subject: None,
                 });
             }
-            let (account, creds) = open(&ctx, &self.0, &args).await?;
+            let (account, creds, by) = open(&ctx, &self.0, &args).await?;
             let out = Outgoing {
                 key: Some(draft_key(&ctx)),
                 ..outgoing(&args)
             };
             let message = compose::build(&account.address, account.display_name.as_deref(), &out)
                 .map_err(|e| ToolError::Invalid(format!("{}: {}", e.message, field_of(&e))))?;
-            let mut s = Session::open(&account.imap(), &creds, &self.0).await?;
+            let mut s = Session::open(&account.imap(), &creds, &by).await?;
             let folder = match account.drafts_folder.clone() {
                 Some(f) => f,
                 None => {
@@ -385,11 +392,11 @@ impl Tool for MailDraft {
 
     fn reconcile(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<Option<ToolOutput>, ToolError>> {
         Box::pin(async move {
-            let (account, creds) = open(&ctx, &self.0, &args).await?;
+            let (account, creds, by) = open(&ctx, &self.0, &args).await?;
             let Some(folder) = account.drafts_folder.clone() else {
                 return Ok(None);
             };
-            let mut s = Session::open(&account.imap(), &creds, &self.0).await?;
+            let mut s = Session::open(&account.imap(), &creds, &by).await?;
             let found = s
                 .search(
                     &Query {
@@ -446,7 +453,7 @@ impl Tool for MailSend {
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
-            let (account, creds) = open(&ctx, &self.0, &args).await?;
+            let (account, creds, by) = open(&ctx, &self.0, &args).await?;
             let out = Outgoing {
                 message_id: Some(compose::stable_message_id(&ctx.idempotency_key, &account.address)),
                 ..outgoing(&args)
@@ -454,7 +461,7 @@ impl Tool for MailSend {
             let message = compose::build(&account.address, account.display_name.as_deref(), &out)
                 .map_err(|e| ToolError::Invalid(format!("{}: {}", e.message, field_of(&e))))?;
             let recipients = compose::recipients(&out);
-            bragnan_mail::smtp::send(&account.smtp(), &creds, &self.0, message).await?;
+            bragnan_mail::smtp::send(&account.smtp(), &creds, &by, message).await?;
             Ok(ToolOutput {
                 content: format!("Sent from {} to {}.", account.address, recipients.join(", ")),
                 summary: format!("Sent the email “{}” to {}.", out.subject, recipients.join(", ")),
@@ -467,12 +474,12 @@ impl Tool for MailSend {
     /// what is sent through them). Not found: unknown, never sent again automatically.
     fn reconcile(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<Option<ToolOutput>, ToolError>> {
         Box::pin(async move {
-            let (account, creds) = open(&ctx, &self.0, &args).await?;
+            let (account, creds, by) = open(&ctx, &self.0, &args).await?;
             let Some(folder) = account.sent_folder.clone() else {
                 return Ok(None);
             };
             let id = compose::stable_message_id(&ctx.idempotency_key, &account.address);
-            let mut s = Session::open(&account.imap(), &creds, &self.0).await?;
+            let mut s = Session::open(&account.imap(), &creds, &by).await?;
             let found = s
                 .search(
                     &Query {

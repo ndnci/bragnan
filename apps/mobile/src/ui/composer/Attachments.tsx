@@ -7,6 +7,7 @@ import { characters, viewOf, type DraftItem } from "@bragnan/client/draft";
 import type { PhoneFile } from "@/attach";
 import { Icon } from "../icons";
 import { Picture } from "../pictures";
+import { FileNumber } from "../FileNumber";
 import { Button } from "../kit";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
@@ -48,10 +49,11 @@ export function Attachments({
         // The last one added is in sight.
         onContentSizeChange={() => row.current?.scrollToEnd({ animated: true })}
       >
-        {items.map((item) => (
+        {items.map((item, i) => (
           <Tile
             key={item.key}
             item={item}
+            number={items.length > 1 ? i + 1 : null}
             onView={() => setViewed({ item, open: true })}
             onRemove={() => onRemove(item)}
             onInsert={() => onInsert(item)}
@@ -107,11 +109,14 @@ export function Attachments({
 
 function Tile({
   item,
+  number,
   onView,
   onRemove,
   onInsert,
 }: {
   item: Item;
+  /** Its place among several: what the message can call it. */
+  number: number | null;
   onView: () => void;
   onRemove: () => void;
   onInsert: () => void;
@@ -156,7 +161,7 @@ function Tile({
         )}
       </Pressable>
       {pasted && (
-        <View style={styles.insert}>
+        <View style={[styles.insert, number !== null && styles.beside]}>
           <Button
             small
             kind="plain"
@@ -175,6 +180,9 @@ function Tile({
       >
         <Icon name="close" color={theme.text} size={13} />
       </Pressable>
+      {number !== null && (
+        <FileNumber n={number} label={t("attachments.numberHint", { n: number })} style={styles.number} />
+      )}
     </View>
   );
 }
@@ -190,6 +198,8 @@ const styles = StyleSheet.create({
   about: { flex: 1, justifyContent: "center", gap: 3, paddingHorizontal: 9, paddingEnd: 24 },
   name: { fontSize: 12, lineHeight: 15 },
   insert: { justifyContent: "flex-end", padding: 6 },
+  beside: { paddingEnd: 30 },
+  number: { position: "absolute", bottom: 4, end: 4 },
   away: {
     position: "absolute",
     top: 4,

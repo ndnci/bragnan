@@ -1,0 +1,14 @@
+<!-- For this module to be compiled by itself. The app has the same in every language, from the catalogs (plugins/glance-texts.js),
+     and they win over these. tests/glance.test.mjs compares them. -->
+<resources>
+  <string name="glance_ask">Ask Bragnan</string>
+  <string name="glance_ask_about">Write, take a picture or talk: the app opens there.</string>
+  <string name="glance_talk">Talk</string>
+  <string name="glance_picture">Picture</string>
+  <string name="glance_today">Today</string>
+  <string name="glance_today_about">What waits for you and the tasks of the day, as the app last saw them.</string>
+  <string name="glance_waiting">Waiting for you</string>
+  <string name="glance_tasks">Tasks for today</string>
+  <string name="glance_seen">Updated: %1$s</string>
+  <string name="glance_empty">Open Bragnan once to fill this in.</string>
+</resources>

@@ -13,7 +13,7 @@ use axum::{
     },
 };
 use bragnan_agent::{
-    compare,
+    advice, compare,
     events::{self, RunEvent},
     hub::HubMessage,
     private::{self, Private},
@@ -182,6 +182,9 @@ pub struct RunDto {
     pub thinking_unheard: Option<String>,
     /// The person's other requests give way to it.
     pub urgent: bool,
+    /// What it proposed the person (ADR-0230): `think`, `compare` or `research` under its answer, or `urgent`: their
+    /// words say that it cannot wait, and it could go before their other requests.
+    pub advice: Option<String>,
     /// It is paused, or about to be, to let an urgent request go first, and goes on by itself after it.
     pub gives_way_to: Option<OtherRequestDto>,
     /// It is paused until this request ends, whose result it needs, and goes on by itself then.
@@ -215,7 +218,7 @@ pub struct RunDto {
     /// The files sent with it (ids in Files), in the same answer only: what asking again needs.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub attachments: Option<Vec<Uuid>>,
-    /// Those of them the person can still open, as they are shown with what was asked.
+    /// What came with what was asked, as it is shown there: files that were deleted since are told as such.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub files: Option<Vec<SentFileDto>>,
 }
@@ -237,6 +240,12 @@ pub struct SentFileDto {
     /// Read from its bytes: a picture (`image/…`) has a small copy at `/files/{id}/picture`.
     pub mime: String,
     pub size: i64,
+    /// Since when it is in the trash, or was deleted for good.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(format = DateTime)]
+    pub deleted_at: Option<String>,
+    /// It was deleted for good: nothing of it can be opened any more.
+    pub gone: bool,
 }
 
 impl From<runs::SentFile> for SentFileDto {
@@ -246,6 +255,8 @@ impl From<runs::SentFile> for SentFileDto {
             name: f.name,
             mime: f.mime,
             size: f.size,
+            deleted_at: f.deleted_at.map(rfc3339),
+            gone: f.gone,
         }
     }
 }
@@ -282,6 +293,7 @@ impl From<Run> for RunDto {
             thinking: r.thinking,
             thinking_unheard: r.thinking_unheard,
             urgent: r.urgent,
+            advice: r.advice,
             gives_way_to: r.gives_way_to.map(|id| OtherRequestDto {
                 id,
                 request: r.gives_way_to_request,
@@ -415,7 +427,7 @@ pub async fn create(
     if req.thinking.is_some() && !state.cfg.thinking_choice {
         return Err(Error::field("thinking", "thinking_off").into());
     }
-    let (run, message) = runs::start(
+    let (mut run, message) = runs::start(
         &state.db,
         ctx.scope(),
         StartRun {
@@ -447,10 +459,18 @@ pub async fn create(
             compared: false,
             interprets: None,
             moving: None,
+            import: None,
+            space: None,
             about_automation: None,
         },
     )
     .await?;
+    // The request is on its way: what could be proposed beside it never fails it.
+    match advised(&state, ctx.scope(), &run, &message.content).await {
+        Ok(true) => run.advice = Some("urgent".into()),
+        Ok(false) => {}
+        Err(e) => tracing::warn!(error = %e.message, "what to propose with a request could not be read"),
+    }
     Ok((
         StatusCode::CREATED,
         Json(CreatedRun {
@@ -458,6 +478,15 @@ pub async fn create(
             message: message.into(),
         }),
     ))
+}
+
+/// Notes that the person took what the answer before proposed; whether this one could go before the others (ADR-0230).
+async fn advised(state: &AppState, scope: Scope, run: &runs::Run, text: &str) -> Result<bool, Error> {
+    let mut tx = state.db.scoped(scope).await?;
+    advice::taken_by(&mut tx, run).await?;
+    let first = advice::could_go_first(&mut tx, &state.cfg.features, run, text).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(first)
 }
 
 #[derive(Deserialize, IntoParams)]
@@ -489,14 +518,15 @@ pub async fn get(
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let run = runs::get(&mut tx, id).await?;
     let asked = runs::question(&mut tx, &run).await?;
-    let (question, attachments) = asked.map(|m| (m.content, m.attachments)).unzip();
-    let files = match &attachments {
-        Some(ids) if !ids.is_empty() => {
-            let sent = runs::sent_files(&mut tx, ids).await?;
-            Some(sent.into_iter().map(Into::into).collect())
+    let files: Vec<SentFileDto> = match &asked {
+        Some(m) => {
+            let sent = runs::sent_files(&mut tx, m.id).await?;
+            sent.into_iter().map(Into::into).collect()
         }
-        _ => None,
+        None => Vec::new(),
     };
+    let files = (!files.is_empty()).then_some(files);
+    let (question, attachments) = asked.map(|m| (m.content, m.attachments)).unzip();
     tx.commit().await.map_err(bragnan_db::db_err)?;
     let waits = runs::waits(&state.db, ctx.scope(), &run).await?.map(Into::into);
     Ok(Json(RunDto {
@@ -598,6 +628,11 @@ pub async fn set_urgent(
     Json(req): Json<UrgentRequest>,
 ) -> ApiResult<Json<RunDto>> {
     let run = bragnan_agent::urgent::set(&state.db, ctx.scope(), id, req.urgent).await?;
+    if req.urgent {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        advice::taken(&mut tx, id, "urgent").await?;
+        tx.commit().await.map_err(bragnan_db::db_err)?;
+    }
     Ok(Json(run.into()))
 }
 
@@ -1029,6 +1064,9 @@ pub async fn compare_models(
     }
     let models = req.models.into_iter().map(|m| (m.provider_id, m.model)).collect();
     let started = compare::ask(&state.db, ctx.scope(), id, models, req.workspace_id).await?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    advice::taken(&mut tx, id, "compare").await?;
+    tx.commit().await.map_err(db_err)?;
     Ok((
         StatusCode::CREATED,
         Json(started.into_iter().map(Into::into).collect()),

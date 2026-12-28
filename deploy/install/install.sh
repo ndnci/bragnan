@@ -42,6 +42,18 @@ DOCS_URL="@DOCS_URL@"
 # Everything from here to the last line is one block: the shell reads all of it before it runs any of
 # it. curl has then written the whole script, and an update may replace this file while it runs.
 {
+  # Before anything else: the tools of these systems are not those this script is written for.
+  case "$(uname -s)" in
+    Darwin)
+      echo "error: this installer is for Linux. A Mac runs Bragnan in one container, with Docker Desktop:" >&2
+      echo "       $DOCS_URL/operations/install-mac" >&2
+      exit 1 ;;
+    MINGW* | MSYS* | CYGWIN*)
+      echo "error: this installer is for Linux. On Windows, run it in WSL, or use Docker Desktop:" >&2
+      echo "       $DOCS_URL/operations/install-windows" >&2
+      exit 1 ;;
+  esac
+
   if [ ! -f "${BASH_SOURCE[0]:-}" ] && [ -z "${BRAGNAN_INSTALLER_REEXEC:-}" ]; then
     case "$INSTALLER_VERSION$RELEASE_BASE_DEFAULT" in
       *@*) echo "error: this copy of the installer is not from a release: save it to a file and run it" >&2; exit 1 ;;
@@ -299,38 +311,46 @@ browser|off|sandbox||Browser|Bragnan opens, reads and uses web pages
 workshop|off|sandbox||Workshop|A space of each person where Bragnan installs software and keeps it
 app_builds|off|sandbox||Apps in Rust|Bragnan also builds apps in Rust, which takes a large image
 thinking|on|||Choosing how much Bragnan thinks|People may ask for a quick answer or for deeper thinking, message by message
-requests_together|on|||Requests that work together|A person's requests tell each other what they find, wait for one another and hand work over
+requests_together|on|||Requests that work together|A person's requests tell each other what they find, wait for one another and hand work over, and so do the helpers of a request
 wake_phrase|on|||Waking Bragnan by voice|Devices may listen for a phrase, if their owner turns it on
 openai_api|off||sensitive|Other programs talk to Bragnan like to a model|An address that speaks like OpenAI, for editors, chat apps and scripts
 scim|off||sensitive|Accounts kept by a company directory|Microsoft Entra, Okta or another directory makes the accounts here, closes them and says who is in which group
 answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or of a conversation, to anyone who has it
 public_apps|off||sensitive|Putting an app on the web|The page of an app gets an address anyone can open without an account, with a password if wanted
+group_spaces|off||sensitive|Shared spaces in groups|A group of a chat app answers the members of a shared space, with its files and tasks; everybody in the group reads it
 morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on
 read_scans|on|||Reading scans and photos|Scanned pages and photos of text are read by a model that sees pictures
 kept_folders|on|||Folders kept up to date|The documents of a folder people choose in their drives are kept in their memory, and up to date
 memory_tidy|on|||Tidying the memory|Once a week, Bragnan proposes to put together memories that say the same, and to forget what no longer holds
 contacts|on|||Contacts|Bragnan finds an address or a number in the address books people connect: Google, Outlook, iCloud, a file
+bank_accounts|off||sensitive, experimental|Bank accounts|Bragnan reads the balances and payments of the bank accounts people connect, or of a statement file, and answers questions about them. It can never move money
+health_data|off||sensitive, experimental|Health data|The phone app sends what the phone says of each day: steps, sleep, heart rate, weight, workouts. The assistant answers questions about them, with models of their own network unless they allow others
 edit_messages|on|||Changing a message|People ask an earlier message again in other words, and go from one version of the conversation to the other
+advice|on|||Advice under an answer|When it would help, Bragnan proposes to think longer, to ask other models, to start a deep research, or to let an urgent request go first; the person decides
 compare_models|on|||Comparing models|Several models answer the same message side by side, with what each one cost, and the person keeps one answer
 office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox
 outside_media|on|||Videos and sounds of other sites|A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click
-import_assistant|on|||Moving in with the help of the assistant|Over SSH, Bragnan looks at a person's old server, brings what it finds and compares
+import_assistant|on|||Moving in with the help of the assistant|Bragnan looks at what comes from the old assistant, over SSH too, and finishes the work
 tables|on|||Tables|Databases people make for what they follow, that Bragnan fills, finds and counts
 tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result
 automation_care|on|||Automations that improve|The assistant proposes better automations after a few runs, and repairs their programs when they fail
 goals|on|||Goals|The assistant keeps at what a person wants to reach, turn after turn, until it is done or they are needed
+linked_notes|on|||Linked notes and comments|Notes name each other between double brackets and show which ones name them, and people write comments beside a file
+write_together|on|||Writing together|In a shared space, several people write in the same text file at the same time, each seeing what the others type
 packs|on|||Packs|Skills, automations, connections and instructions that go together, added at once and taken away at once
 mcp_screens|on|||Screens of connected services|A connected service may show its result in a page of its own under the answer, kept apart from the rest
 interpreter|on|||Interpreter|Two people who speak two languages talk through one screen, which says aloud in one what was said in the other
 live_talk|off||sensitive, experimental|Talking in real time|Bragnan is talked with as on the telephone, through a service that hears and speaks, paid by its use
 talk_sight|off||sensitive, experimental|Showing the camera or the screen while talking|During a talk in real time, people show their camera or their screen to the service that talks with them
 phone_calls|off||sensitive, experimental|Phone calls|Bragnan calls a number for someone, who approves each call, through the Twilio account of the instance
+join_calls|off||sensitive, experimental|Notes of video calls|Bragnan joins a Meet, Zoom, Teams or Jitsi call for someone, says it is an AI, listens and makes the notes
 recordings|on|||Notes of recordings|What is said in a meeting, a memo or a video is written down, then summed up
 your_browser|off||sensitive|Acting in people's own browsers|With the browser extension, Bragnan reads and uses the sites each person allows, where they are signed in
 coding_agents|off||sensitive|Coding agents on people's computers|Bragnan gives work to Claude Code, Codex and others that people installed on their own computer
 demonstrations|off||sensitive, experimental|Learning from a demonstration|People show on their screen how they do something, and Bragnan writes a skill from the pictures they keep and from what they said
 outside_agents|off||sensitive|Agents outside Bragnan|People add agents that run elsewhere and speak A2A, and Bragnan asks them things or gives them work
 your_phone|on|||Asking people's phones|Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not
+phone_widgets|on|||Phone widgets and watch|Ask Bragnan from the home screen of a phone, and see what waits and the tasks of the day; on an Apple Watch, ask by voice
 security_check|on|||Weekly security check|Once a week, administrators are told of what is new in how the instance is set up and could let somebody in; Health has the checks at any time
 second_opinion|on|||A second opinion|Before a weighty action that nobody is asked about, the model checks that it fits what was asked, and asks if not
 own_checks|off|||Your own checks|People write a few lines of JavaScript that run before or after an action, and can have Bragnan ask, refuse, or hide part of a result
@@ -966,6 +986,9 @@ project_taken() { # name: containers or volumes of that compose project that are
   return 1
 }
 
+# The Linux of a Windows PC. sudo and curl | bash lose the variables of WSL: the kernel says it.
+in_wsl() { case $(uname -r) in *microsoft* | *Microsoft*) return 0 ;; *) return 1 ;; esac; }
+
 preflight() { # sets the port, the project and the TLS choice
   step "Looking at this machine"
   local os arch
@@ -973,7 +996,6 @@ preflight() { # sets the port, the project and the TLS choice
   arch="$(uname -m)"
   case "$os" in
     Linux) ok "Linux${D} $(. /etc/os-release 2>/dev/null && echo "${PRETTY_NAME:-}")${N}" ;;
-    Darwin) warn "macOS is not tested; Docker Desktop should work, but nothing promises it" ;;
     *) die "unsupported system: $os (Bragnan runs on Linux with Docker)" ;;
   esac
   case "$arch" in
@@ -981,6 +1003,14 @@ preflight() { # sets the port, the project and the TLS choice
     *) die "unsupported processor: $arch (images exist for amd64 and arm64)" ;;
   esac
   ok "processor $arch"
+  if in_wsl; then
+    case "$(uname -r)" in
+      *WSL2* | *microsoft-standard*) ok "Windows, in WSL 2" ;;
+      *) fail "this is WSL 1, where Docker does not run: in PowerShell, wsl --set-version ${WSL_DISTRO_NAME:-<name>} 2" ;;
+    esac
+    [ -d /run/systemd/system ] ||
+      fail "systemd is off in this Linux, and Docker needs it: write [boot] then systemd=true in /etc/wsl.conf, run wsl --shutdown in PowerShell, and open this Linux again"
+  fi
 
   local mem_kb cpus avail_kb where
   mem_kb="$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo 2>/dev/null || echo 0)"
@@ -2798,6 +2828,15 @@ abort_restore() { # new-database reason: undo, restart, stop
   die "$2; the current data was not touched and Bragnan is restarted"
 }
 
+# Everything but the database, whatever its state: a service that fails and is started again is "restarting", not
+# "running", and it would change the database that was just put back. By container, as a version that adds a service
+# leaves one that the files of the version before do not name, and Compose refuses to stop it.
+stop_all_but_postgres() {
+  local -a ids=()
+  mapfile -t ids < <(dc ps -aq | grep -vxF "$(dc ps -aq postgres)" || true)
+  [ "${#ids[@]}" -eq 0 ] || docker stop "${ids[@]}" >/dev/null
+}
+
 # Puts a dump in place of the database, which is kept under another name. Sets ts and aside.
 restore_database() { # dump file
   local dump="$1" dbname
@@ -2806,9 +2845,7 @@ restore_database() { # dump file
   aside="bragnan_before_restore_${ts,,}"
 
   step "Restoring the database"
-  local -a services=()
-  mapfile -t services < <(dc ps --services --status running | grep -vx postgres || true)
-  [ "${#services[@]}" -eq 0 ] || dc stop "${services[@]}" >/dev/null
+  stop_all_but_postgres
   dc up -d postgres >/dev/null
   wait_healthy 300 postgres || die "the database does not start"
   local psql=(dc exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q)
@@ -2843,9 +2880,7 @@ undo_restore() { # files-volume copy-of-it
   dc logs --no-color --tail 300 >"$DIR/restore-failed-$ts.log" 2>&1 || true
   chmod 600 "$DIR/restore-failed-$ts.log"
   info "what Bragnan said is kept in restore-failed-$ts.log"
-  local -a services=()
-  mapfile -t services < <(dc ps --services --all | grep -vx postgres || true)
-  [ "${#services[@]}" -eq 0 ] || dc stop "${services[@]}" >/dev/null
+  stop_all_but_postgres
   dc exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q <<SQL
 SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname IN ('bragnan', '$aside') AND pid <> pg_backend_pid();
 ALTER DATABASE bragnan RENAME TO $refused;
@@ -3316,6 +3351,7 @@ instance_set_up() { # yes when an account exists
   [ "$(dc exec -T postgres psql -U postgres -d bragnan -Atc 'SELECT EXISTS (SELECT 1 FROM users)' 2>/dev/null | tr -d '[:space:]')" = t ]
 }
 
+# A guess for the first account: the first device that opens the app gives the right one (ADR-0227).
 host_timezone() {
   local tz=""
   have timedatectl && tz="$(timedatectl show -p Timezone --value 2>/dev/null || true)"
@@ -3425,7 +3461,13 @@ summary() {
   case "$url" in
     "http://127.0.0.1:$(env_get BRAGNAN_HTTP_PORT)" | "http://localhost:$(env_get BRAGNAN_HTTP_PORT)")
       say ""
-      say "  ${D}From another computer: ssh -L $(env_get BRAGNAN_HTTP_PORT):127.0.0.1:$(env_get BRAGNAN_HTTP_PORT) <you>@<this server>, then open $url${N}"
+      if in_wsl; then
+        say "  Open this address in your browser, on Windows."
+        say "  ${Y}!${N} Windows stops this Linux, and Bragnan with it, when no window uses it. To keep it running:"
+        case "$DOCS_URL" in *@*) ;; *) say "    $(link "$DOCS_URL/operations/install-windows")" ;; esac
+      else
+        say "  ${D}From another computer: ssh -L $(env_get BRAGNAN_HTTP_PORT):127.0.0.1:$(env_get BRAGNAN_HTTP_PORT) <you>@<this server>, then open $url${N}"
+      fi
       ;;
   esac
   if [ "${#WARNINGS[@]}" -gt 0 ]; then
@@ -3523,6 +3565,8 @@ go_back() { # from-version schema-before
   dc logs --no-color --tail 300 >"$DIR/update-failed-$STAMP.log" 2>&1 || true
   chmod 600 "$DIR/update-failed-$STAMP.log"
   info "what the new version said is kept in update-failed-$STAMP.log"
+  # Before the database is looked at: the new version may still be changing it.
+  stop_all_but_postgres
   after="$(schema_version)"
   put_files_back
   if [ "$before" != "$after" ]; then

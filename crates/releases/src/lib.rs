@@ -123,8 +123,9 @@ pub fn parse(manifest: &[u8]) -> Result<Vec<(semver::Version, Release)>, CheckEr
         .collect()
 }
 
-/// The newest of `releases` that an instance on `current` installs by itself (ADR-0121). One with
-/// changes that need attention, or without its files for `through_manager`, waits for someone.
+/// The newest of `releases` that an instance on `current` installs by itself (ADR-0121). One without its
+/// files for `through_manager` waits for someone. So does one with changes that need attention, with
+/// every version after it: installing a later one makes the same changes.
 pub fn by_itself<'a>(
     releases: &'a [Release],
     current: &str,
@@ -132,21 +133,23 @@ pub fn by_itself<'a>(
     through_manager: bool,
 ) -> Option<&'a Release> {
     let now = semver::Version::parse(current).ok()?;
-    releases
+    let newer: Vec<_> = releases
         .iter()
-        .filter(|r| !r.breaking && (r.bundle.is_some() || !through_manager))
         .filter_map(|r| Some((semver::Version::parse(&r.version).ok()?, r)))
-        .filter(|(v, _)| {
-            *v > now
-                && match mode {
-                    AutoMode::None => false,
-                    AutoMode::Patch => (v.major, v.minor) == (now.major, now.minor),
-                    AutoMode::Minor => v.major == now.major,
-                    AutoMode::All => true,
-                }
+        .filter(|(v, _)| *v > now)
+        .collect();
+    let waits = newer.iter().filter(|(_, r)| r.breaking).map(|(v, _)| v).min();
+    newer
+        .iter()
+        .filter(|(v, r)| waits.is_none_or(|w| v < w) && (r.bundle.is_some() || !through_manager))
+        .filter(|(v, _)| match mode {
+            AutoMode::None => false,
+            AutoMode::Patch => (v.major, v.minor) == (now.major, now.minor),
+            AutoMode::Minor => v.major == now.major,
+            AutoMode::All => true,
         })
         .max_by(|a, b| a.0.cmp(&b.0))
-        .map(|(_, r)| r)
+        .map(|(_, r)| *r)
 }
 
 /// What a verified list says to an instance, newest first.
@@ -336,6 +339,38 @@ mod tests {
         );
         assert_eq!(check(&list, &sig, &public(&keypair())), CheckError::BadSignature);
         assert_eq!(check(&list, b"not base64!", &pk), CheckError::BadSignature);
+    }
+
+    #[test]
+    fn nothing_installs_itself_past_changes_that_need_attention() {
+        let releases = |list: &[(&str, bool)]| -> Vec<Release> {
+            list.iter()
+                .map(|(version, breaking)| {
+                    serde_json::from_value(serde_json::json!({
+                        "version": version, "date": "2027-01-10", "breaking": breaking }))
+                    .unwrap()
+                })
+                .collect()
+        };
+        let chosen = |list: &[(&str, bool)], mode| {
+            by_itself(&releases(list), "1.0.0", mode, false).map(|r| r.version.clone())
+        };
+        let list = [
+            ("1.3.0", false),
+            ("1.2.0", true),
+            ("1.1.0", false),
+            ("1.0.1", false),
+        ];
+        assert_eq!(chosen(&list, AutoMode::Minor).as_deref(), Some("1.1.0"));
+        assert_eq!(chosen(&list, AutoMode::All).as_deref(), Some("1.1.0"));
+        assert_eq!(chosen(&list, AutoMode::Patch).as_deref(), Some("1.0.1"));
+        // The next one is the one to read: everything waits.
+        assert_eq!(chosen(&list[..2], AutoMode::All), None);
+        // Already past it, it holds nothing back.
+        let past = [("1.1.0", false), ("0.9.0", true)];
+        assert_eq!(chosen(&past, AutoMode::Minor).as_deref(), Some("1.1.0"));
+        // Without its files it cannot be installed from here, and what comes after it waits all the same.
+        assert!(by_itself(&releases(&list[..2]), "1.0.0", AutoMode::All, true).is_none());
     }
 
     #[test]

@@ -85,7 +85,9 @@ pub async fn create_first_admin(
             ));
         }
     };
-    complete(
+    // The zone is the server's, not theirs: the first device they open the app on says it (ADR-0227).
+    let guessed = true;
+    make(
         db,
         BootstrapInput {
             token: token.expose().clone(),
@@ -95,10 +97,26 @@ pub async fn create_first_admin(
             locale: admin.locale,
             timezone: admin.timezone,
         },
+        guessed,
         session_ttl,
         &SessionMeta::default(),
     )
     .await
+}
+
+/// The time zone a new account starts with.
+#[derive(Debug, Clone, Copy)]
+pub struct Zone<'a> {
+    pub name: &'a str,
+    /// Nobody chose it: the first device the person opens the app on corrects it (ADR-0227).
+    pub guessed: bool,
+}
+
+impl Zone<'_> {
+    pub const UNKNOWN: Zone<'static> = Zone {
+        name: "UTC",
+        guessed: true,
+    };
 }
 
 /// Invalidates existing tokens and issues a new one (CLI: `bragnan admin bootstrap-token`).
@@ -156,6 +174,17 @@ pub async fn complete(
     session_ttl: time::Duration,
     meta: &SessionMeta,
 ) -> Result<BootstrapOutcome, Error> {
+    make(db, input, false, session_ttl, meta).await
+}
+
+/// `guessed`: nobody chose the time zone of `input`.
+async fn make(
+    db: &Db,
+    input: BootstrapInput,
+    guessed: bool,
+    session_ttl: time::Duration,
+    meta: &SessionMeta,
+) -> Result<BootstrapOutcome, Error> {
     let email = validate::email(&input.email)?;
     let locale = validate::locale(&input.locale)?;
     let timezone = validate::timezone(&input.timezone)?;
@@ -209,7 +238,10 @@ pub async fn complete(
         &email,
         &input.name,
         &locale,
-        &timezone,
+        Zone {
+            name: &timezone,
+            guessed,
+        },
         Some(&password_hash),
     )
     .await?;
@@ -266,7 +298,7 @@ pub async fn insert_first_admin(
     email: &str,
     name: &PersonName,
     locale: &str,
-    timezone: &str,
+    timezone: Zone<'_>,
     password_hash: Option<&str>,
 ) -> Result<FirstAdminIds, Error> {
     let ids = FirstAdminIds {
@@ -285,8 +317,10 @@ pub async fn insert_first_admin(
         .await
         .map_err(db_err)?;
     sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, first_name, last_name, locale, timezone, password_hash, role_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, provided_role($2, 'owner'))",
+        r#"INSERT INTO users (id, tenant_id, email, first_name, last_name, locale, timezone, password_hash, role_id,
+                            preferences)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, provided_role($2, 'owner'),
+                 CASE WHEN $9 THEN '{"timezone_guessed": true}'::jsonb ELSE '{}'::jsonb END)"#,
     )
     .bind(ids.user_id)
     .bind(ids.tenant_id)
@@ -294,8 +328,9 @@ pub async fn insert_first_admin(
     .bind(name.first())
     .bind(name.last())
     .bind(locale)
-    .bind(timezone)
+    .bind(timezone.name)
     .bind(password_hash)
+    .bind(timezone.guessed)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;

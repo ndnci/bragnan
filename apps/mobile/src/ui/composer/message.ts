@@ -4,6 +4,7 @@ import {
   emptyDraft,
   sameFiles,
   sentDraft,
+  stillThere,
   uploadName,
   type Draft,
   type SentFile,
@@ -39,7 +40,7 @@ export const emptyMessage: Message = { text: "", draft: emptyDraft, options: NO_
 
 /** The message of a request, back where it is written. */
 export function edited(run: Schemas["RunDto"], now: Message): Message {
-  const [text, files, options] = [run.question ?? "", run.files ?? [], optionsOf(run)];
+  const [text, files, options] = [run.question ?? "", stillThere(run.files), optionsOf(run)];
   return {
     text,
     draft: sentDraft(files, (f) => ({ uri: "", name: f.name, type: f.mime, size: f.size, lastModified: 0 })),
@@ -80,7 +81,9 @@ export async function uploadAll(
         continue;
       }
       const file = { uri: item.file.uri, name: uploadName(item, now) };
-      const kept = await uploadFile(session, file, null, (p) => onProgress((i + p) / items.length));
+      const kept = await uploadFile(session, file, { forMessage: true }, (p) =>
+        onProgress((i + p) / items.length),
+      );
       ids.push(kept.id);
     }
     return ids;
@@ -132,10 +135,18 @@ export function useUrgentRule(): Urgent | null {
   return said === undefined ? null : urgentRule(said);
 }
 
-/** Whether the role of the person has deep research; the instance decides, this only shows it. */
-export function useMayResearch(): boolean {
+/** Whether an administrator left this feature on for them (ADR-0157). */
+export function useFeature(id: string): boolean {
   const api = useApi();
   const { instance } = useApp();
   const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
-  return me.data?.role?.capabilities.includes("deep_research") ?? false;
+  return me.data?.features?.includes(id) ?? false;
+}
+
+/** Whether the role of the person has this; the instance decides, this only shows it. */
+export function useMay(capability: "deep_research" | "automations"): boolean {
+  const api = useApi();
+  const { instance } = useApp();
+  const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
+  return me.data?.role?.capabilities.includes(capability) ?? false;
 }

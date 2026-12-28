@@ -15,7 +15,7 @@ use uuid::Uuid;
 
 use crate::http::Key;
 use crate::services::{ListedOperation, search_words};
-use crate::{Operation, Setup};
+use crate::{Auth, Operation, Setup, Target};
 
 /// Connections one person can have.
 pub const MAX_CONNECTIONS: i64 = 50;
@@ -50,13 +50,15 @@ pub struct Connection {
     pub source_status: Option<String>,
     pub checked_at: Option<OffsetDateTime>,
     pub last_used_at: Option<OffsetDateTime>,
+    /// Where the API last refused the key: read again to know whether it takes it now.
+    pub refused_path: Option<String>,
     pub created_at: OffsetDateTime,
     /// Operations known.
     pub operations: i64,
 }
 
 const COLUMNS: &str = "id, name, slug, setup, secret_id, allow_changes, enabled, proposal, status, source,
-     source_status, checked_at, last_used_at, created_at,
+     source_status, checked_at, last_used_at, refused_path, created_at,
      (SELECT count(*) FROM api_operations o WHERE o.connection_id = api_connections.id AND o.kind <> 'type') AS operations";
 
 pub fn clean_name(name: &str) -> Result<String, Error> {
@@ -192,6 +194,52 @@ pub async fn key(
     let plain = bragnan_vault::sources::reveal(tx, env, scope, secret_id, reason).await?;
     let resolved = broker::Resolved::opened(secret_id, kind, &plain)?;
     Key::of(&resolved).map_err(|f| Error::field("secret_id", f.code()))
+}
+
+/// Opens everything a call to `target` takes from the vault: its key, and what its headers name. `None` when it
+/// takes nothing.
+pub async fn keys(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    target: &Target,
+    secret_id: Option<Uuid>,
+    reason: &str,
+) -> Result<Option<Key>, Error> {
+    let mut opened = match (&target.auth, secret_id) {
+        (Auth::None, _) => None,
+        (_, None) => return Err(Error::field("secret_id", "required")),
+        (auth, Some(id)) => Some(key(tx, env, scope, id, auth.needs_login(), reason).await?),
+    };
+    add_headers(tx, env, scope, target, &mut opened, reason).await?;
+    Ok(opened)
+}
+
+/// Adds what the headers of `target` name in the vault to a key that is already open.
+pub async fn add_headers(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    target: &Target,
+    opened: &mut Option<Key>,
+    reason: &str,
+) -> Result<(), Error> {
+    for (name, header) in &target.secret_headers {
+        let item = key(tx, env, scope, header.item, false, reason)
+            .await
+            .map_err(|e| match e.fields.first().map(|f| f.code.as_str()) {
+                Some("unknown") => Error::field("headers", "no_key"),
+                Some("expired") => Error::field("headers", "expired"),
+                Some("empty_key") => Error::field("headers", "empty_key"),
+                Some(_) => Error::field("headers", "invalid"),
+                None => e,
+            })?;
+        opened
+            .get_or_insert_with(Key::none)
+            .with_header(name, &header.before, item)
+            .map_err(|f| Error::field("headers", f.code()))?;
+    }
+    Ok(())
 }
 
 /// A connection the person made, checked.
@@ -366,7 +414,12 @@ pub async fn update(
     }
     let n = sqlx::query(
         "UPDATE api_connections SET name = coalesce($2, name), enabled = coalesce($3, enabled),
-             setup = coalesce($4, setup), proposal = CASE WHEN $4 IS NULL THEN proposal END,
+             setup = coalesce($4, setup),
+             -- What was refused at another address says nothing of this one.
+             refused_path = CASE WHEN $4 IS NULL OR ($4 -> 'base_url', $4 -> 'service', $4 -> 'address')
+                 IS NOT DISTINCT FROM (setup -> 'base_url', setup -> 'service', setup -> 'address')
+                 THEN refused_path END,
+             proposal = CASE WHEN $4 IS NULL THEN proposal END,
              secret_id = CASE WHEN $5 THEN $6 ELSE secret_id END,
              allow_changes = coalesce($7, allow_changes), updated_at = now()
          WHERE id = $1",
@@ -425,6 +478,35 @@ pub async fn delete(tx: &mut Tx, scope: Scope, actor: &'static str, id: Uuid) ->
     .await
 }
 
+/// Keeps another way of sending the key that was tried and works, unless the person changed the connection
+/// meanwhile.
+pub async fn correct(tx: &mut Tx, scope: Scope, id: Uuid, from: &Setup, to: &Setup) -> Result<(), Error> {
+    let n = sqlx::query(
+        "UPDATE api_connections SET setup = $3, updated_at = now() WHERE id = $1 AND setup = $2::jsonb",
+    )
+    .bind(id)
+    .bind(Json(from))
+    .bind(Json(to))
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    if n == 0 {
+        return Ok(());
+    }
+    audit(
+        tx,
+        entry(
+            scope,
+            "system",
+            "api.connection.corrected",
+            id,
+            json!({ "way_the_key_is_sent": true }),
+        ),
+    )
+    .await
+}
+
 /// Records whether the key works.
 pub async fn record_check(tx: &mut Tx, id: Uuid, status: &str) -> Result<(), Error> {
     sqlx::query("UPDATE api_connections SET status = $2, checked_at = now() WHERE id = $1")
@@ -437,16 +519,28 @@ pub async fn record_check(tx: &mut Tx, id: Uuid, status: &str) -> Result<(), Err
 }
 
 /// Records a use, and what the HTTP status of its answer says: the API refused the key, or it works.
-pub async fn record_use(db: &Db, scope: Scope, id: Uuid, answered: u16) -> Result<(), Error> {
+/// `read`: the path, for a call that only reads.
+pub async fn record_use(
+    db: &Db,
+    scope: Scope,
+    id: Uuid,
+    answered: u16,
+    read: Option<&str>,
+) -> Result<(), Error> {
+    let read = read
+        .and_then(|p| p.split('?').next())
+        .filter(|p| !p.is_empty() && p.len() <= 500);
     let mut tx = db.scoped(scope).await?;
     sqlx::query(
         "UPDATE api_connections SET last_used_at = now(),
              status = CASE WHEN $2 = 401 THEN 'unauthorized'
-                           WHEN $2 BETWEEN 200 AND 299 OR status = 'unauthorized' THEN 'ok' ELSE status END
+                           WHEN $2 BETWEEN 200 AND 299 OR status = 'unauthorized' THEN 'ok' ELSE status END,
+             refused_path = CASE WHEN $2 = 401 THEN coalesce($3, refused_path) ELSE refused_path END
          WHERE id = $1",
     )
     .bind(id)
     .bind(i32::from(answered))
+    .bind(read)
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -516,7 +610,8 @@ pub async fn replace_operations(
 
 /// Whether another connection than `id` uses this item of the vault.
 pub async fn shares_key(tx: &mut Tx, id: Uuid, secret_id: Uuid) -> Result<bool, Error> {
-    sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM api_connections WHERE secret_id = $2 AND id <> $1)")
+    sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM api_connections WHERE id <> $1 AND (secret_id = $2
+                 OR EXISTS (SELECT 1 FROM jsonb_each(setup -> 'secret_headers') h WHERE h.value ->> 'item' = $2::text)))")
         .bind(id)
         .bind(secret_id)
         .fetch_one(&mut **tx)

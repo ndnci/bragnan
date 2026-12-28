@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@android:id/background"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/glance_card"
+  android:orientation="vertical"
+  android:padding="14dp">
+
+  <TextView
+    android:id="@+id/glance_empty"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:gravity="center"
+    android:text="@string/glance_empty"
+    android:textColor="@color/glance_muted"
+    android:textSize="14sp" />
+
+  <LinearLayout
+    android:id="@+id/glance_numbers"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:visibility="gone">
+
+    <LinearLayout
+      android:id="@+id/glance_waiting"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:orientation="vertical">
+
+      <TextView
+        android:id="@+id/glance_waiting_count"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="viewStart"
+        android:textColor="@color/glance_accent"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="2"
+        android:text="@string/glance_waiting"
+        android:textAlignment="viewStart"
+        android:textColor="@color/glance_muted"
+        android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+      android:id="@+id/glance_tasks"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_marginStart="12dp"
+      android:layout_weight="1"
+      android:orientation="vertical">
+
+      <TextView
+        android:id="@+id/glance_tasks_count"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="viewStart"
+        android:textColor="@color/glance_text"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="2"
+        android:text="@string/glance_tasks"
+        android:textAlignment="viewStart"
+        android:textColor="@color/glance_muted"
+        android:textSize="12sp" />
+    </LinearLayout>
+  </LinearLayout>
+
+  <TextView
+    android:id="@+id/glance_titles"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_marginTop="6dp"
+    android:layout_weight="1"
+    android:lineSpacingMultiplier="1.15"
+    android:textAlignment="viewStart"
+    android:textColor="@color/glance_text"
+    android:textSize="14sp"
+    android:visibility="gone" />
+
+  <TextView
+    android:id="@+id/glance_seen"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="4dp"
+    android:maxLines="1"
+    android:textAlignment="viewStart"
+    android:textColor="@color/glance_muted"
+    android:textSize="11sp"
+    android:visibility="gone" />
+</LinearLayout>

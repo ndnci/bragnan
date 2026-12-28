@@ -12,7 +12,6 @@ use tauri::webview::{
 use tauri::{
     AppHandle, Emitter as _, Manager as _, Url, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent,
 };
-use tauri_plugin_opener::OpenerExt as _;
 
 use crate::desk::{Desk, held, host};
 use crate::texts::text;
@@ -126,9 +125,9 @@ fn stays(base: &Url, to: &Url) -> bool {
 
 /// Anything else opens where the person reads the web. Never a program of the computer: only these kinds
 /// of links.
-fn elsewhere(app: &AppHandle, to: &Url) {
+fn elsewhere(to: &Url) {
     if matches!(to.scheme(), "https" | "http" | "mailto" | "tel") {
-        app.opener().open_url(to.as_str(), None::<&str>).ok();
+        open::that_detached(to.as_str()).ok();
     }
 }
 
@@ -271,7 +270,7 @@ pub fn front(app: &AppHandle, id: &str) {
 fn build(app: &AppHandle, id: &str, base: &Url, shown: bool) -> Result<WebviewWindow> {
     let (secret, _) = bragnan_paired::pair::secret()?;
     let (word, whose) = (secret.clone(), id.to_owned());
-    let (here, links, windows) = (base.clone(), app.clone(), app.clone());
+    let (here, links) = (base.clone(), app.clone());
     let builder = WebviewWindowBuilder::new(app, label(id), WebviewUrl::App(WAITING.into()))
         .title(format!("Bragnan, {}", host(base.as_str())))
         .inner_size(1200.0, 820.0)
@@ -290,11 +289,11 @@ fn build(app: &AppHandle, id: &str, base: &Url, shown: bool) -> Result<WebviewWi
                 phrase::said(&links, &whose, said);
                 return false;
             }
-            elsewhere(&links, to);
+            elsewhere(to);
             false
         })
-        .on_new_window(move |to, _| {
-            elsewhere(&windows, &to);
+        .on_new_window(|to, _| {
+            elsewhere(&to);
             NewWindowResponse::Deny
         })
         .on_permission_request(|_, kind| match kind {

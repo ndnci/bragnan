@@ -319,6 +319,7 @@ async fn sessions_answer_json_rpc_until_closed(c: &SandboxClient) {
         browser: false,
         engine: None,
         own: None,
+        call: false,
     };
     let s = c.open_session(&req).await.unwrap();
     let init = s

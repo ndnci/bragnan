@@ -35,8 +35,9 @@ import {
   type RunView,
 } from "@bragnan/client";
 import { screensOf } from "@bragnan/client/screens";
-import { addFiles, addText, pastedBetween, withReferences } from "@bragnan/client/draft";
+import { addFiles, addText, pastedBetween, stillThere, withReferences } from "@bragnan/client/draft";
 import type { NextModel } from "@bragnan/client/modelChoice";
+import type { RequestOptions } from "@bragnan/client/requestLimits";
 import { stagesOf } from "@bragnan/client/stages";
 import { subjectOf } from "@bragnan/client/tools";
 import { spokenCode } from "@bragnan/client/views";
@@ -45,7 +46,8 @@ import { OrbSpin } from "@bragnan/presence/orbSpin";
 import { Projection } from "@bragnan/presence/projection";
 import type { PresenceState } from "@bragnan/presence/states";
 import { signalUniverse } from "@bragnan/presence/universe";
-import { forget, textFile } from "@/attach";
+import { forget, takePicture, textFile } from "@/attach";
+import { useStart } from "@/glance/useStart";
 import { useIncoming } from "@/incoming";
 import { useDeleted } from "@/deleted";
 import { useCards, useInboxCount, useInFront, type Opened, useSeen } from "@/board";
@@ -140,7 +142,11 @@ function tellUniverse(event: string, data: string) {
 }
 
 /** Only these words, whatever was being written. */
-const asking = (text: string): Message => ({ ...emptyMessage, text });
+const asking = (text: string, given: Partial<RequestOptions> = {}): Message => ({
+  ...emptyMessage,
+  text,
+  options: { ...emptyMessage.options, ...given },
+});
 
 /** The files of a request asked again: they are not sent a second time. */
 interface Kept {
@@ -199,6 +205,8 @@ export default function Chat() {
   const [seenIn, setSeenIn] = useState(0);
   /** The height of that question, over its answer. */
   const [askedIn, setAskedIn] = useState(0);
+  /** Where each question on screen is: one that becomes the last does not move, and is not measured again. */
+  const placed = useRef(new Map<string, { y: number; height: number }>());
   const land = () => {
     if (question.current.held) scroll.current?.scrollTo({ y: question.current.y, animated: false });
   };
@@ -366,6 +374,13 @@ export default function Chat() {
     setTurns((ts) => ts.filter((x) => x.runId !== runId));
     setPage((p) => (p === runId ? null : p));
     setConversation(end.conversation);
+    placed.current.delete(runId);
+    // The last one is gone: the one before takes its place at the top.
+    const before = turns.at(-1)?.runId === runId && placed.current.get(end.runId);
+    if (before) {
+      question.current = { y: before.y, held: true };
+      setAskedIn(before.height);
+    }
   });
 
   /** Shows a topic at this request, or in the version it is in. */
@@ -585,11 +600,22 @@ export default function Chat() {
     }
   };
 
+  /** Other models answer it too: one press away from it. */
+  const compared = ({ runId }: Turn, ids: string[]) =>
+    setTurns((ts) =>
+      ts.map((x) =>
+        x.runId === runId
+          ? { ...x, versions: [...(x.versions?.length ? x.versions : [x.runId]), ...ids] }
+          : x,
+      ),
+    );
+
   /** Asks the same again, with its files, to this model if there is one. */
-  const askAgain = async ({ runId, text, files = [] }: Turn, model: NextModel | null) => {
+  const askAgain = async ({ runId, text }: Turn, model: NextModel | null) => {
     try {
       const whole = await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } }));
-      const kept = { ids: whole.attachments ?? [], names: files };
+      const there = stillThere(whole.files);
+      const kept = { ids: there.map((f) => f.id), names: there.map((f) => f.name) };
       await send({ ...asking(whole.question ?? text), model }, true, false, kept);
     } catch (e) {
       setError(said(e));
@@ -665,6 +691,17 @@ export default function Chat() {
       if (whole && inFrontNow.current && voice.able && goOn) talk(true);
       else handsFree.current = false;
     };
+  });
+  // From a widget of this phone.
+  useStart(!settings.isPending, (start) => {
+    if (start === "talk" && voice.able) return talk(true);
+    if (start !== "picture") return input.current?.focus();
+    takePicture()
+      .then((files) => {
+        if (!files) return setError(t("cameraDenied"));
+        setMessage((m) => ({ ...m, draft: addFiles(m.draft, files, null) }));
+      })
+      .catch((e: unknown) => setError(said(e)));
   });
   const wake = useWake();
   const talking = voice.phase !== "idle" || voice.toRead !== null;
@@ -907,43 +944,29 @@ export default function Chat() {
                   key={`${turn.runId}-asked`}
                   style={styles.asked}
                   onLayout={(e) => {
+                    const { y, height } = e.nativeEvent.layout;
+                    placed.current.set(turn.runId, { y, height });
                     if (turn !== front) return;
-                    question.current.y = e.nativeEvent.layout.y;
-                    setAskedIn(e.nativeEvent.layout.height);
+                    question.current.y = y;
+                    setAskedIn(height);
                     land();
                   }}
                 >
-                  {!!turn.text && (
-                    <Asked
-                      id={turn.runId}
-                      busy={!isTerminal(turn.view.phase)}
-                      handedBy={turn.view.handedBy}
-                      onEdit={canEdit && !turn.view.handedBy ? () => void change(turn) : undefined}
-                      edited={message.edits?.id === turn.runId}
-                      onCompared={
-                        canCompare
-                          ? (ids) =>
-                              setTurns((ts) =>
-                                ts.map((x) =>
-                                  x.runId === turn.runId
-                                    ? {
-                                        ...x,
-                                        versions: [...(x.versions?.length ? x.versions : [x.runId]), ...ids],
-                                      }
-                                    : x,
-                                ),
-                              )
-                          : undefined
-                      }
-                      versions={{
-                        all: turn.versions ?? [],
-                        going: changing,
-                        onGo: (id) => void goToVersion(id),
-                      }}
-                    >
-                      {turn.text}
-                    </Asked>
-                  )}
+                  <Asked
+                    id={turn.runId}
+                    busy={!isTerminal(turn.view.phase)}
+                    handedBy={turn.view.handedBy}
+                    onEdit={canEdit && !turn.view.handedBy ? () => void change(turn) : undefined}
+                    edited={message.edits?.id === turn.runId}
+                    onCompared={canCompare ? (ids) => compared(turn, ids) : undefined}
+                    versions={{
+                      all: turn.versions ?? [],
+                      going: changing,
+                      onGo: (id) => void goToVersion(id),
+                    }}
+                  >
+                    {turn.text}
+                  </Asked>
                   <Sent runId={turn.runId} names={turn.files} />
                   {!(isTerminal(turn.view.phase) && turn.view.text) && !turn.loading && (
                     <RunSteps stages={stagesOf(turn.view, subjectOf)} steps={turn.view.steps} />
@@ -972,8 +995,17 @@ export default function Chat() {
                       id={turn.runId}
                       view={turn.view}
                       stages={stagesOf(turn.view, subjectOf)}
-                      ask={(answer) => void send(asking(answer), true)}
+                      ask={(answer, given) => void send(asking(answer, given), true)}
                       asking={sending || busy}
+                      followed={turn !== last}
+                      compared={
+                        canCompare
+                          ? {
+                              onStarted: (ids) => compared(turn, ids),
+                              onGo: (id) => void goToVersion(id),
+                            }
+                          : undefined
+                      }
                     />
                   )}
                   {turn.view.steps.some((s) => s.tool === "delegate") && (

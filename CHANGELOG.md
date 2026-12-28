@@ -6,6 +6,206 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Bragnan on your own computer
+- **The documentation says how to install Bragnan on a PC**: one page each for Windows, macOS and Linux beside the one for a server, with what is included or not,
+  and what happens when the computer sleeps. ([Installing](https://github.com/ndnci/bragnan/blob/main/docs/operations/install.md))
+- The installer recognises WSL, macOS and Git Bash, and says what to do there instead of stopping halfway.
+- **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
+- The menu of the documentation is sorted by subject, and the changelog is at the top of every page, at `/changelog`.
+
+## 0.24.0 — 2026-12-28
+
+### Automations
+- **The program of an automation can use your workshop.** Until now it had one minute, no installed software, and could only keep a few notes. It
+  can now use what is installed in your workshop, keep its own files from one run to another, and last up to 30 minutes. It cannot change your
+  workshop, and you still approve it once, with the sites it reaches.
+  ([Workshop](https://github.com/ndnci/bragnan/blob/main/docs/guide/workshop.md))
+
+### Moving in from another assistant
+- **Bragnan looks at what was found and says what it thinks of it**, in a short message above the list: whether it is fine as a whole, and what will not
+  work here as it is. You still choose what to import.
+- **It finishes the work after the import.** Scripts that the other assistant ran by itself only work on its own computer: Bragnan writes them again as
+  automations here, puts right what does not work, and tells you what is left. You say yes to each one, and nothing is turned on before you say that the
+  other assistant has stopped.
+- **Over SSH, you now see the same list as with a file when Bragnan takes care of the server.** It used to import at once. It also asks the old assistant
+  what it does, and finds one that runs in a Docker container.
+- **You choose where the files go**, and can create a folder there. Each import has a folder of its own, with the name of the assistant, the date and the
+  time, so that two of them never mix. A file that was already imported is not copied twice.
+  ([Moving from another assistant](https://github.com/ndnci/bragnan/blob/main/docs/guide/import-from-another-assistant.md))
+
+### Community
+- **Bragnan is on Reddit, X and Facebook**, beside Discord: [r/bragnan](https://www.reddit.com/r/bragnan/), [@bragnan_](https://x.com/bragnan_) and
+  [bragnan.agent](https://www.facebook.com/bragnan.agent). The links are in **My Bragnan → Support**, in the README and at the top of the documentation.
+
+### APIs
+- **Fixed:** a right key could be refused because it was sent the wrong way, with nothing to say so. Discord is one case: it wants `Bot` before the key of a bot.
+  Bragnan now uses the right way for the services it knows. For a connection that already has this problem, press **Check** in **My Bragnan → APIs**: it is put
+  right by itself. ([APIs](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md))
+- **Fixed:** **Check** could hide a refused key, until the next call failed again. It now reads the place that refused the key.
+- **A header can take its value from your vault**, for an API that wants a second key. In **Edit → More options → Fixed headers**, type `@` and choose the item.
+  Only the name of the item is kept: the value is put in when the call leaves, and your assistant never sees it.
+  ([A second key, in a header](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md#a-second-key-in-a-header))
+- **Buttons such as "More options" show whether they are open**, with an arrow and a filled background.
+- **Fixed:** the title and the explanation of a few fields, such as **Fixed headers**, had the font of code.
+
+### Approvals
+- **The choices of "Allow" are there after a doubt too.** When the second look found that an action may not be what you asked, you could only allow it once, again
+  and again. The arrow now has the same answers as elsewhere: until this request ends, for an hour, or always. **My Bragnan → Permissions** lists them, to take back.
+- **Allow everything for one request.** The same arrow has **Everything, whatever the action**: until this request ends, or for an hour. Bragnan still asks before it
+  pays, uses a secret of your vault, deletes for good or acts on your computer. ([Approvals](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
+- **Fixed:** after a text made to steer the assistant, an address that you did not give is asked about even if you had allowed any address.
+- **Fewer doubts for nothing.** The second look read your last message alone. "Try again" now goes on with what you said before.
+
+### Languages
+- **Fixed:** times such as "6 hours ago" were joined to words made for a date ("used on 6 hours ago"). This is put right in ten languages, on
+  the screens of APIs, banks, email, calendars, contacts and others. The permission of a bank now gives the day it ends.
+- **Fixed:** dates, delays, lists and names of countries stayed in English in Armenian, Azerbaijani and Georgian, in browsers that do not know these
+  languages: "-2 h" instead of the words. Bragnan now brings its own.
+- **Fixed:** in the public demo, the cards of requests had an English title in every language.
+- **Fixed:** titles made by Bragnan started with a capital in Georgian, which has none there.
+
+### Server
+- **Fixed:** in **Administration → Server activity**, the chart of the disk over thirty days had no readable date.
+
+### Answers
+- **A proposed answer asks for what it needs.** When you press "I give you my email", a field opens under it, and your message leaves with the address in
+  it. Before, only the words of the button were sent. On the web, on the phone and in the terminal.
+  ([Questions with answers to press](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#viewchoices))
+- **Fixed:** an empty **Answer** card could show while Bragnan was still working. Some models send a line break before they act or think, and it was
+  taken for the beginning of the answer. The card now comes with the first word.
+
+### Web search
+- **Fixed:** the search engine installed with Bragnan (SearXNG) could find nothing at all, because the few general engines it asked refuse the addresses
+  of many servers. It now asks Yahoo, Bing and Mwmbl too. Nothing to do: it comes with the update.
+  ([Web search](https://github.com/ndnci/bragnan/blob/main/docs/operations/web-search.md))
+
+### Long conversations
+- **Bragnan no longer forgets the start of a long conversation.** It used to send only the last messages to the model. The older ones now become notes, and
+  the last ones stay word for word. You wait for nothing, and every message stays on your screen.
+  ([Long conversations](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md#long-conversations))
+- **You choose from how many tokens**, or turn it off, in **Administration → Shared models**. This also counts for the work of a long request, and a model that
+  takes little gets notes sooner instead of failing.
+
+### Models
+- **You choose how much the models of Vercel AI Gateway think.** **Quick** and **Deep** now work with them as they do with OpenRouter. The small calls of
+  Bragnan, such as finding a title, no longer wait for a model to think when it can answer without.
+  ([How much it thinks](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md#how-much-it-thinks))
+
+### Bragnan knows itself better
+- **Fixed:** Bragnan could tell you that a setting does not exist when it does. Blocked by a website, it said that nothing gives it another
+  address: **My Bragnan → Ways out** does. It now finds a setting by the problem you describe, by its meaning where the search of the memory by
+  meaning is on, and it no longer says that something does not exist because one search missed it.
+- When a website refuses it without saying why, Bragnan now tells you that a way out exists, for the case where your server's address is what is
+  blocked.
+
+### What you ask again and again can come by itself
+- When you ask for nearly the same thing on three different days (the weather, a rate, a summary), Bragnan proposes under its answer to do it by itself.
+  One button, then you choose the day and the hour, and approve before it starts. It proposes this once for the same thing, and not when one of your
+  automations does it already. The switch is the one of advice: **My Bragnan → Assistant → Advice**.
+  ([Advice](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#advice))
+
+### Ways out for everything
+- **You choose what goes through a way out**: besides pages, the browser, APIs and programs, there are now searches, email, calendars and
+  contacts, and AI models. One choice for all of them, or one for each: always, for some sites, or only when a site refuses your server. Email,
+  calendars and models stay off until you choose them. ([Ways out](https://github.com/ndnci/bragnan/blob/main/docs/guide/ways-out.md))
+- **Searches take your way out when search engines refuse your server.** The ways out that already read pages do it from this version on;
+  untick **Searches** to stop it.
+- **If your home or your VPN stops working, Bragnan can go on without it.** It is a choice of each way out. At first, it still stops and says why.
+
+## 0.23.0 — 2026-12-28
+
+### Bragnan tells you what would help
+- **You no longer need to know every mode, nor when to choose it.** Under an answer to a hard question, or when you doubt it, Bragnan proposes to think
+  longer, to ask other models or to start a deep research. When you write that it is urgent while your other requests work, it offers to let this one go
+  first. One button, and nothing happens until you press it. On the web, on the phone and in the terminal.
+  ([Advice](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#advice))
+- **It does not insist**: most answers have none, and after five you left alone it stops for a month. Turn it off in **My Bragnan → Assistant**, or for
+  everyone in **Administration → Features**.
+
+### Your server
+- **Fixed:** the window that changes the main domain could stay on "Preparing…" when the change was done.
+
+## 0.22.0 — 2026-12-27
+
+### Helpers that work together
+- **The helpers of a big request tell each other what they find.** Each one knows what the others are doing and leaves it to them. When one finds
+  something that changes the work of another, or a page already read, the others know it before their next step, and you see it in the steps of
+  each. On at first, with a switch of its own in **My Bragnan → Assistant**. In our trials it made requests neither faster nor cheaper.
+
+### Your files
+- **New files put themselves away**: what Bragnan makes goes to one folder, what you send it in conversations to another. Your rules and your habits still
+  come first, a button puts the earlier files away, and it can be turned off. ([Your files](https://github.com/ndnci/bragnan/blob/main/docs/guide/files.md))
+- **Before you delete a file for good, Bragnan says where it is used**: conversations, tables, robots, with a link to each. A conversation then
+  keeps the file's name and a badge with the day it was deleted, instead of an empty place.
+- **Files sent together are numbered**, from two on: a small number on each one, while you write and once it is sent. Write “file 2” and Bragnan
+  knows which one you mean, on the web, on the phone and in the terminal.
+- **Fixed:** on the phone, **Your computers** showed the name of a text instead of the text for coding agents, the mouse and the keyboard.
+
+### Updates
+- **Several versions behind? Go straight to the newest.** **Administration → Updates** now says that it includes all the others. You can still install
+  any version in between. ([Updates](https://github.com/ndnci/bragnan/blob/main/docs/operations/updates.md#from-which-version-to-which))
+- **An update that goes past a version whose changes need your attention says so**, and names it. Updates that install themselves stop before
+  such a version, instead of going past it.
+- Every version is now tested by updating a real older one, five versions behind, in one go; and by an update that fails, after which the older version
+  must run again with everything in it.
+- **Fixed:** when a new version did not start, going back to the one before could stop halfway, or leave it unable to start: the new version was
+  still changing the database that had just been put back, or had a service that the older one does not know. Your backup was never touched.
+
+### Your time zone
+- **The time zone comes from your device.** An account made by the installer had the one of the server, often UTC: the first device that opens Bragnan
+  now gives its own. ([Your time zone](https://github.com/ndnci/bragnan/blob/main/docs/guide/profile-and-spaces.md))
+- **When your clock and your account do not agree, the home screen asks once** which one to follow, and does not ask again if you keep yours. A button
+  in **My Bragnan → Profile** takes the time zone of the device.
+- **What is already planned can follow**, on the web, on the phone, in the terminal or by asking Bragnan: each automation and reminder keeps its hour on
+  the clock.
+
+### On your computer
+- **Fixed:** a flaw in a part of the desktop app for Linux (RUSTSEC-2026-0724, published on 2026-12-27): another program of your session could cut the app off from
+  the desktop, and its notifications with it.
+
+## 0.21.0 — 2026-12-27
+
+### Notes and files together
+- **Notes name each other** between double brackets, and each one shows which others name it. **Comments** stay beside a file, on the whole or on some of its
+  words. ([Notes and comments](https://github.com/ndnci/bragnan/blob/main/docs/guide/notes.md))
+- **Several people write in the same file of a shared space at the same time**, each seeing where the others are.
+
+### Your bank and your health
+- **Bank accounts**: ask what you spent, what arrived or what is left. Bragnan reads your accounts through Enable Banking (Europe) or SimpleFIN (US and
+  Canada), with a key of yours, or a statement file. It cannot pay or move money. ([Bank accounts](https://github.com/ndnci/bragnan/blob/main/docs/guide/bank.md))
+- **Health data**: your phone tells how you slept, walked and trained, one line a day. Only models on your own network read it, unless you allow online ones.
+  ([Health data](https://github.com/ndnci/bragnan/blob/main/docs/guide/health-data.md))
+
+### Video calls
+- **Have the notes of a call made for you**: give the link of a Google Meet, Zoom, Microsoft Teams or Jitsi Meet call. A guest that says it is an AI comes in,
+  listens and makes the notes. You approve each call, and no sound is kept. Experimental and off at first. ([Notes of video calls](https://github.com/ndnci/bragnan/blob/main/docs/guide/calls.md))
+
+### Recordings
+- **The notes say which voice speaks**, "Voice 1", "Voice 2", in a recording and in a call Bragnan joined. An administrator adds the model for it in
+  **Administration → Voice models**; it runs on your server, whoever writes the words down. Tell Bragnan who is who, and the names are in your notes.
+  ([Notes of a recording](https://github.com/ndnci/bragnan/blob/main/docs/guide/recordings.md))
+
+### In your groups and on your phone
+- **A group of a chat app can be about a shared space**: its members ask the assistant there about the files and the tasks of that space, and nothing else. Off
+  at first. ([Chat apps](https://github.com/ndnci/bragnan/blob/main/docs/guide/chat-apps.md))
+- **Widgets** ask Bragnan something from the home screen and show what waits. Those of the iPhone, and the Apple Watch app, are experimental.
+
+### Screens
+- **The search finds your files in every space you can open**, by their words in any order, and one you just sent at once. Until now it looked in
+  your own space only.
+- Sizes of files are written as your language writes them.
+- When something failed, the message beside the sphere no longer goes under the bar at the top.
+- On the phone, once you delete the last request of a conversation, the one before it comes back at the top.
+- The account menu is read correctly by screen readers, and what deletes or signs out is easier to read in every menu of the light theme.
+- A request that nobody wrote any words for, files sent alone for example, no longer shows an empty message.
+- **When the search engines do not answer, Bragnan says so** and goes on without them. Until now it tried other words again and again, for nothing.
+
+### Fixes
+- **An automation that the assistant always refused to change**, saying that it held a secret: about one in 600 had an identifier that looks like the number
+  of a payment card.
+
+## 0.20.0 — 2026-12-27
+
 ### Packs
 - **Skills, automations, connections and instructions for one purpose, added at once** in **Skills → Packs**: everyday life, self-employed work, looking
   for a job, studies, content creation, software development. You see all that a pack holds first, take only what you want, and take it away
@@ -25,6 +225,12 @@ its Conventional Commits.
 - **Bragnan learns a skill by watching you work**: share a window, do the work, say what you do, and choose the pictures you give. Experimental, and off at
   first. ([Showing how you do it](https://github.com/ndnci/bragnan/blob/main/docs/guide/demonstrations.md))
 
+### What waits for you
+- **What waits for your decision is said again until you answer**: an approval, a request at its limit, a change Bragnan proposes. After 1 hour,
+  4 hours, 1 day and 3 days, then no more, all of it in one message, on the devices and in the chats you chose, never during your quiet hours.
+  Choose when and how many times in **My Bragnan → Notifications**, or turn it off; one thing can be left out from the inbox.
+  ([What waits for you](https://github.com/ndnci/bragnan/blob/main/docs/guide/inbox-subjects.md#what-waits-for-you-is-said-again))
+
 ## 0.19.0 — 2026-12-27
 
 ### Work that does not wait for you
@@ -35,10 +241,6 @@ its Conventional Commits.
   a limit**. Off until you choose it, since it can cost more. Budgets, and the time you gave, still stop it. Your automations
   follow it too. An administrator can lower that number, or turn it off.
   ([Fewer stops](https://github.com/ndnci/bragnan/blob/main/docs/guide/deep-research.md#fewer-stops))
-- **What waits for your decision is said again until you answer**: an approval, a request at its limit, a change Bragnan proposes. After 1 hour,
-  4 hours, 1 day and 3 days, then no more, all of it in one message, on the devices and in the chats you chose, never during your quiet hours.
-  Choose when and how many times in **My Bragnan → Notifications**, or turn it off; one thing can be left out from the inbox.
-  ([What waits for you](https://github.com/ndnci/bragnan/blob/main/docs/guide/inbox-subjects.md#what-waits-for-you-is-said-again))
 
 ### For whoever runs an instance
 All of these are off until you set them up.

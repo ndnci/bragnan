@@ -8,7 +8,7 @@ use std::sync::Arc;
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_automations::engine::{self, RunStarter, StartFuture};
 use bragnan_automations::{
-    self as automations, Action, CatchUp, Concurrency, Definition, RunStatus, Trigger, webhook,
+    self as automations, Action, CatchUp, Concurrency, Definition, RunStatus, Trigger, webhook, zones,
 };
 use bragnan_db::testing::{fresh_db, give_role};
 use bragnan_db::{Db, Scope, sqlx};
@@ -979,4 +979,84 @@ async fn a_table_starts_what_follows_it_and_never_what_an_automation_wrote() {
     tx.commit().await.unwrap();
     write(table, json!([{ "cells": { "Company": "Later" } }]), None).await;
     assert_eq!(engine::events(pool, now).await.unwrap(), 0);
+}
+
+#[tokio::test]
+async fn what_was_planned_follows_the_account_to_another_time_zone() {
+    let db = fresh_db().await;
+    let (ada, _) = seed(&db, "ada@example.test").await;
+    let (bob, _) = seed(&db, "bob@example.test").await;
+    let now = datetime!(2027-01-10 07:30 UTC);
+    let zone = async |scope: Scope, to: &str| {
+        sqlx::query("UPDATE users SET timezone = $2 WHERE id = $1")
+            .bind(scope.user_id)
+            .bind(to)
+            .execute(db.system())
+            .await
+            .unwrap();
+    };
+    zone(ada, "UTC").await;
+    zone(bob, "UTC").await;
+
+    // Planned while the account was set to UTC: each day at 08:00, once tomorrow at 14:00, once in half an hour.
+    let mut daily = def("Daily", Trigger::Schedule, Action::Notify, json!({"title": "Up"}));
+    daily.schedule_kind = Some("cron".into());
+    daily.schedule = Some("0 8 * * *".into());
+    let mut tomorrow = def(
+        "Tomorrow",
+        Trigger::Once,
+        Action::Notify,
+        json!({"title": "Call"}),
+    );
+    tomorrow.run_at = Some("2027-01-11T14:00:00Z".into());
+    let mut soon = def("Soon", Trigger::Once, Action::Notify, json!({"title": "Soon"}));
+    soon.run_at = Some("2027-01-10T08:00:00Z".into());
+    // In New York on purpose.
+    let mut office = daily.clone();
+    office.name = "Office".into();
+    office.timezone = Some("America/New_York".into());
+    let mut paused = daily.clone();
+    paused.name = "Paused".into();
+    let mut ids = Vec::new();
+    for d in [&daily, &tomorrow, &soon, &office, &paused] {
+        ids.push(create(&db, ada, d, now).await.id);
+    }
+    let theirs = create(&db, bob, &daily, now).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    automations::set_paused(&mut tx, ids[4], true, now).await.unwrap();
+    tx.commit().await.unwrap();
+
+    zone(ada, "Europe/Paris").await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    let others = zones::others(&mut tx, now).await.unwrap();
+    let said: Vec<(&str, i64)> = others.iter().map(|z| (z.timezone.as_str(), z.count)).collect();
+    assert_eq!(said, [("UTC", 4), ("America/New_York", 1)]);
+    assert!(zones::follow(&mut tx, "Nowhere/Land", now).await.is_err());
+    // 08:00 in Paris is past already: the one of today at 08:00 UTC stays, or it would never happen.
+    assert_eq!(zones::follow(&mut tx, "UTC", now).await.unwrap(), 3);
+    let mut all = Vec::new();
+    for id in &ids {
+        all.push(automations::get(&mut tx, *id).await.unwrap());
+    }
+    tx.commit().await.unwrap();
+    assert_eq!(all[0].timezone, "Europe/Paris");
+    assert_eq!(all[0].next_run_at, Some(datetime!(2027-01-11 07:00 UTC)));
+    assert_eq!(all[1].run_at, Some(datetime!(2027-01-11 13:00 UTC)));
+    assert_eq!(all[1].next_run_at, all[1].run_at);
+    assert_eq!(
+        (all[2].timezone.as_str(), all[2].next_run_at),
+        ("UTC", Some(datetime!(2027-01-10 08:00 UTC)))
+    );
+    assert_eq!(all[3].timezone, "America/New_York");
+    assert_eq!(
+        (all[4].timezone.as_str(), all[4].next_run_at),
+        ("Europe/Paris", None)
+    );
+    // Nobody else's.
+    let mut tx = db.scoped(bob).await.unwrap();
+    assert_eq!(
+        automations::get(&mut tx, theirs.id).await.unwrap().timezone,
+        "UTC"
+    );
+    assert!(zones::others(&mut tx, now).await.unwrap().is_empty());
 }

@@ -20,7 +20,7 @@ error.
   web, on the phone and in the terminal (`--think`, `/think`). Automatic is where everybody starts, and sends nothing: the model does as it
   usually does.
 - **The words of the services are never shown.** What a model takes and what it usually does (`Thinks`) come from the list of
-  its provider: OpenRouter, Anthropic and the ChatGPT plan say it model by model. Google says it in its documentation, by
+  its provider: OpenRouter, Vercel AI Gateway, Anthropic and the ChatGPT plan say it model by model. Google says it in its documentation, by
   name. One rule makes a level of it: **Quick is the lowest level under the usual one; Deep is the first from `high` up that is
   above the usual one.** When there is none, the choice would change nothing: it is not offered, and the reason is written in
   its place ("already thinks as much as it can"). A model nothing is known of is said so, never guessed.
@@ -47,4 +47,4 @@ error.
 - **A choice kept for every message**: the model already has a usual way, and a choice made once and forgotten costs money
   for months.
 - **Letting the assistant decide it**: models already think more on what is hard; asking another model first would cost
-  time on every request.
+  time on every request. Since [ADR-0230](0230-advice-under-an-answer.md), it may propose it under its answer; the person decides.

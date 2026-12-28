@@ -34,12 +34,22 @@ async fn build_when_missing(docker: &Docker, image: &str, dockerfile: &str) {
     if docker.image_exists(image).await.unwrap() {
         return;
     }
-    let status = std::process::Command::new("docker")
-        .args(["build", "-q", "-f", dockerfile, "-t", image, "."])
-        .current_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))
-        .status()
-        .expect("docker build");
-    assert!(status.success(), "building {image} from {dockerfile} failed");
+    // A registry or a mirror that answers badly once does not fail a test: three tries, then the failure is real.
+    for pause in [Some(10), Some(30), None] {
+        let status = tokio::process::Command::new("docker")
+            .args(["build", "-q", "-f", dockerfile, "-t", image, "."])
+            .current_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))
+            .status()
+            .await
+            .expect("docker build");
+        if status.success() {
+            return;
+        }
+        let Some(seconds) = pause else { break };
+        eprintln!("building {image} from {dockerfile} failed, tried again in {seconds} s");
+        tokio::time::sleep(std::time::Duration::from_secs(seconds)).await;
+    }
+    panic!("building {image} from {dockerfile} failed three times");
 }
 
 /// Checks that the engine answers and builds the runtime image when it is missing.

@@ -1,41 +1,17 @@
 //! The app's JSON Web Token (RS256), the way GitHub asks for it: issued a minute in the past for
 //! clock drift, valid nine minutes (GitHub allows ten), issued by the app's client id.
 
-use aws_lc_rs::rand::SystemRandom;
-use aws_lc_rs::signature::{KeyPair, RSA_PKCS1_SHA256, RsaKeyPair};
-use base64::Engine;
-use base64::engine::general_purpose::{STANDARD, URL_SAFE_NO_PAD};
+use aws_lc_rs::signature::{KeyPair, RsaKeyPair};
+use bragnan_vault::rs256;
 use serde_json::json;
 use time::OffsetDateTime;
 use zeroize::Zeroizing;
 
 use crate::Failure;
 
-/// The private key from GitHub's PEM: `RSA PRIVATE KEY` (PKCS #1, what GitHub gives) or
-/// `PRIVATE KEY` (PKCS #8).
+/// The private key from GitHub's PEM.
 pub(crate) fn key(pem: &str) -> Result<RsaKeyPair, Failure> {
-    let (label, body) = pem_body(pem).ok_or(Failure::InvalidResponse)?;
-    let der = Zeroizing::new(
-        STANDARD
-            .decode(body.as_bytes())
-            .map_err(|_| Failure::InvalidResponse)?,
-    );
-    match label.as_str() {
-        "RSA PRIVATE KEY" => RsaKeyPair::from_der(&der).map_err(|_| Failure::InvalidResponse),
-        "PRIVATE KEY" => RsaKeyPair::from_pkcs8(&der).map_err(|_| Failure::InvalidResponse),
-        _ => Err(Failure::InvalidResponse),
-    }
-}
-
-fn pem_body(pem: &str) -> Option<(String, Zeroizing<String>)> {
-    let start = pem.find("-----BEGIN ")?;
-    let rest = &pem[start + 11..];
-    let label_end = rest.find("-----")?;
-    let label = rest[..label_end].to_owned();
-    let rest = &rest[label_end + 5..];
-    let end = rest.find(&format!("-----END {label}-----"))?;
-    let body: String = rest[..end].chars().filter(|c| !c.is_whitespace()).collect();
-    Some((label, Zeroizing::new(body)))
+    rs256::key(pem).ok_or(Failure::InvalidResponse)
 }
 
 /// A token to call the API as the app.
@@ -44,24 +20,13 @@ pub(crate) fn app_token(
     client_id: &str,
     now: OffsetDateTime,
 ) -> Result<Zeroizing<String>, Failure> {
-    let key = key(pem)?;
-    let header = URL_SAFE_NO_PAD.encode(json!({ "alg": "RS256", "typ": "JWT" }).to_string());
     let iat = now.unix_timestamp() - 60;
-    let claims =
-        URL_SAFE_NO_PAD.encode(json!({ "iat": iat, "exp": iat + 600, "iss": client_id }).to_string());
-    let signing_input = format!("{header}.{claims}");
-    let mut signature = vec![0u8; key.public_modulus_len()];
-    key.sign(
-        &RSA_PKCS1_SHA256,
-        &SystemRandom::new(),
-        signing_input.as_bytes(),
-        &mut signature,
+    rs256::token(
+        pem,
+        &json!({ "alg": "RS256", "typ": "JWT" }),
+        &json!({ "iat": iat, "exp": iat + 600, "iss": client_id }),
     )
-    .map_err(|_| Failure::InvalidResponse)?;
-    Ok(Zeroizing::new(format!(
-        "{signing_input}.{}",
-        URL_SAFE_NO_PAD.encode(signature)
-    )))
+    .ok_or(Failure::InvalidResponse)
 }
 
 /// The public key of a PEM, DER-encoded (tests compare it).
@@ -76,6 +41,8 @@ mod tests {
     use aws_lc_rs::encoding::AsDer;
     use aws_lc_rs::rsa::KeySize;
     use aws_lc_rs::signature::{RSA_PKCS1_2048_8192_SHA256, UnparsedPublicKey};
+    use base64::Engine;
+    use base64::engine::general_purpose::{STANDARD, URL_SAFE_NO_PAD};
 
     use super::*;
 

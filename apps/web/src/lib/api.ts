@@ -27,6 +27,7 @@ import { appPlace } from "@bragnan/client/answerApp";
 import { underWay } from "@bragnan/client/backups";
 import { providerName } from "@bragnan/client/providers";
 import type { Thinking } from "@bragnan/client/thinking";
+import { readAgain } from "./readAgain";
 import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
 import { pollLocalModels, type LocalModelUse } from "./localModels";
@@ -61,6 +62,7 @@ export type MeUpdate = {
   theme?: string;
   timezone?: string;
   onboarding_done?: boolean;
+  preferences?: { timezone_kept?: string };
 };
 
 export function useUpdateMe() {
@@ -1615,6 +1617,7 @@ export function useDecideApproval() {
       remember,
       all,
       service,
+      everything,
       reply,
     }: {
       id: string;
@@ -1624,13 +1627,22 @@ export function useDecideApproval() {
       all?: boolean;
       /** Beyond this call, for everything of the connected service (ADR-0225). */
       service?: boolean;
+      /** Beyond this call, for whatever could be allowed one by one. */
+      everything?: boolean;
       /** What was answered to a service that asked something. */
       reply?: Record<string, Record<string, unknown>>;
     }) =>
       unwrap(
         api.POST("/api/v1/approvals/{id}/decide", {
           params: { path: { id } },
-          body: { approve, remember, all: all ?? false, service: service ?? false, reply: reply as never },
+          body: {
+            approve,
+            remember,
+            all: all ?? false,
+            service: service ?? false,
+            everything: everything ?? false,
+            reply: reply as never,
+          },
         }),
       ),
     onSuccess: () => {
@@ -3373,6 +3385,9 @@ export const fileKeys = {
   usage: ["files", "usage"] as const,
   versions: (id: string) => ["files", "versions", id] as const,
   links: (id: string) => ["files", "links", id] as const,
+  notes: (id: string) => ["files", "notes", id] as const,
+  everyComment: ["files", "comments"] as const,
+  comments: (id: string) => ["files", "comments", id] as const,
   backends: ["storage-backends"] as const,
   rules: (ws?: string) => ["files", "rules", ws ?? ""] as const,
   sorting: (ws?: string) => ["files", "sorting", ws ?? ""] as const,
@@ -3387,11 +3402,13 @@ export function fileContentUrl(id: string, opts: { version?: number; download?: 
   return `/api/v1/files/${id}/content${s ? `?${s}` : ""}`;
 }
 
+export const filesQuery = (q: FileQuery) => ({
+  queryKey: fileKeys.list(q),
+  queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: q } })),
+});
+
 export function useFiles(q: FileQuery) {
-  return useQuery({
-    queryKey: fileKeys.list(q),
-    queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: q } })),
-  });
+  return useQuery(filesQuery(q));
 }
 
 export function useFile(id: string | null) {
@@ -3470,16 +3487,51 @@ export function useRestoreFile() {
   );
 }
 
+/** Files that are no more: the requests that were read say what came with them, and are read again. */
+function useFilesGone<A, R>(fn: (a: A) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["runs", "request"] });
+      return qc.invalidateQueries({ queryKey: fileKeys.all });
+    },
+  });
+}
+
 export function useDeleteFileForever() {
-  return useFilesMutation((id: string) =>
+  return useFilesGone((id: string) =>
     unwrap(api.DELETE("/api/v1/files/{id}/forever", { params: { path: { id } } })),
   );
 }
 
 export function useEmptyTrash() {
-  return useFilesMutation((workspace_id?: string) =>
+  return useFilesGone((workspace_id?: string) =>
     unwrap(api.POST("/api/v1/files/trash/empty", { params: { query: { workspace_id } } })),
   );
+}
+
+/** What is remembered of a file that was deleted for good (ADR-0228). */
+export function useGoneFile(id: string | undefined) {
+  return useQuery({
+    queryKey: [...fileKeys.all, "gone", id ?? ""] as const,
+    enabled: !!id,
+    retry: false,
+    staleTime: Infinity,
+    queryFn: () => unwrap(api.GET("/api/v1/files/{id}/gone", { params: { path: { id: id ?? "" } } })),
+  });
+}
+
+/** The folders of what Bragnan makes and of what is sent to it, and how many files are in neither. */
+export function useFilePlaces() {
+  return useQuery({
+    queryKey: [...fileKeys.all, "places"] as const,
+    queryFn: () => unwrap(api.GET("/api/v1/files/places")),
+  });
+}
+
+export function useTidyFiles() {
+  return useFilesMutation(() => unwrap(api.POST("/api/v1/files/tidy")));
 }
 
 export function useFileVersions(id: string | null) {
@@ -3536,11 +3588,67 @@ export function useRevokeFileLink() {
   );
 }
 
+/** What a note names, and what names it (ADR-0218). */
+export function useNoteLinks(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: fileKeys.notes(id),
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/files/{id}/notes", { params: { path: { id } } })),
+  });
+}
+
+/** Where a name written in a file leads: null when no file has it. */
+export async function followNote(id: string, name: string) {
+  const to = await unwrap(
+    api.GET("/api/v1/files/{id}/notes/follow", { params: { path: { id }, query: { name } } }),
+  );
+  return to.file ?? null;
+}
+
+export type FileComment = Schemas["FileComment"];
+
+export function useFileComments(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: fileKeys.comments(id),
+    enabled,
+    refetchInterval: LIVE_REREAD_MS,
+    queryFn: () => unwrap(api.GET("/api/v1/files/{id}/comments", { params: { path: { id } } })),
+  });
+}
+
+function useCommentMutation<A, R>(file: string, fn: (a: A) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSettled: () => qc.invalidateQueries({ queryKey: fileKeys.comments(file) }),
+  });
+}
+
+export function useAddComment(file: string) {
+  return useCommentMutation(file, (body: Schemas["NewFileComment"]) =>
+    unwrap(api.POST("/api/v1/files/{id}/comments", { params: { path: { id: file } }, body })),
+  );
+}
+
+export function useChangeComment(file: string) {
+  return useCommentMutation(file, ({ id, ...body }: { id: string } & Schemas["FileCommentPatch"]) =>
+    unwrap(api.PATCH("/api/v1/files/comments/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useDeleteComment(file: string) {
+  return useCommentMutation(file, (id: string) =>
+    unwrap(api.DELETE("/api/v1/files/comments/{id}", { params: { path: { id } } })),
+  );
+}
+
 export type UploadParams = {
   name: string;
   folder_id?: string;
   workspace_id?: string;
   replace?: string;
+  /** Sent with a message: it goes to the folder of those (ADR-0228). */
+  for_message?: boolean;
   /** With `replace`: the version this one was written from; refused when there is another by now. */
   base?: number;
 };
@@ -3983,7 +4091,7 @@ export function useStartServerJob() {
   return useMutation({
     mutationFn: (body: { action: ServerAction; password?: string | null }) =>
       unwrap(api.POST("/api/v1/admin/server/jobs", { body })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: serverKey }),
+    onSuccess: () => readAgain(qc, serverKey),
   });
 }
 
@@ -4859,11 +4967,11 @@ export function useAgentImports(enabled = true) {
     queryKey: importsKey,
     enabled,
     queryFn: () => unwrap(api.GET("/api/v1/imports")),
-    // While the worker imports (ADR-0135) or Bragnan reads it (ADR-0056), it moves.
+    // While the worker imports (ADR-0135), or Bragnan reads it (ADR-0056) or looks at it (ADR-0233), it moves.
     refetchInterval: (q) =>
       q.state.data?.some((i) => i.status === "running" || i.status === "undoing")
         ? 1000
-        : q.state.data?.some((i) => i.digest.status === "running")
+        : q.state.data?.some((i) => i.digest.status === "running" || i.busy)
           ? 4000
           : false,
   });
@@ -4913,11 +5021,28 @@ export function useRunAgentImport() {
       secrets: AgentImportChoice[];
       digest: AgentImportDigestChoice;
       skip: AgentImportPart[];
+      folder?: string | null;
+      then?: string | null;
     }) =>
       unwrap(
         api.POST("/api/v1/imports/{id}/run", {
           params: { path: { id: b.id } },
-          body: { secrets: b.secrets, digest: b.digest, skip: b.skip },
+          body: { secrets: b.secrets, digest: b.digest, skip: b.skip, folder: b.folder, then: b.then },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
+/** Asks Bragnan to look at an import that waits, or to finish the work of one that is done (ADR-0233). */
+export function useAskAgentImport() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { id: string; text: string }) =>
+      unwrap(
+        api.POST("/api/v1/imports/{id}/ask", {
+          params: { path: { id: b.id } },
+          body: { text: b.text },
         }),
       ),
     onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
@@ -5232,7 +5357,7 @@ export function useDeleteChatLink() {
 }
 
 export function useUpdateChatGroup() {
-  return useChatsMutation(({ id, ...body }: { id: string; every_message: boolean }) =>
+  return useChatsMutation(({ id, ...body }: { id: string } & Schemas["ChatGroupUpdate"]) =>
     unwrap(api.PATCH("/api/v1/chats/groups/{id}", { params: { path: { id } }, body })),
   );
 }
@@ -6065,6 +6190,48 @@ export function useDeleteGoal() {
   );
 }
 
+// Calls the assistant joins (ADR-0222).
+
+export type AttendedCall = Schemas["AttendedCall"];
+
+const attendedKey = ["attended-calls"] as const;
+
+/** The calls the assistant joined; followed while it is in one. */
+export function useAttendedCalls() {
+  return useQuery({
+    queryKey: attendedKey,
+    queryFn: () => unwrap(api.GET("/api/v1/attended-calls")),
+    refetchInterval: (q) => (q.state.data?.calls.some((c) => c.state !== "over") ? 4_000 : false),
+  });
+}
+
+function useAttendedMutation(fn: (id: string) => Promise<unknown>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => void qc.invalidateQueries({ queryKey: attendedKey }),
+  });
+}
+
+export function useLeaveCall() {
+  return useAttendedMutation((id) =>
+    unwrap(api.POST("/api/v1/attended-calls/{id}/leave", { params: { path: { id } } })),
+  );
+}
+
+/** Its words go to Files once more: there was no room for them. */
+export function useKeepCall() {
+  return useAttendedMutation((id) =>
+    unwrap(api.POST("/api/v1/attended-calls/{id}/keep", { params: { path: { id } } })),
+  );
+}
+
+export function useForgetCall() {
+  return useAttendedMutation((id) =>
+    unwrap(api.DELETE("/api/v1/attended-calls/{id}", { params: { path: { id } } })),
+  );
+}
+
 // Packs (ADR-0211): skills, automations, connections and instructions that go together.
 
 export type PackView = Schemas["PackView"];
@@ -6209,6 +6376,198 @@ export function useStartContactsOAuth() {
     mutationFn: (body: { provider: "google" | "microsoft"; label?: string; account_id?: string | null }) =>
       unwrap(api.POST("/api/v1/contacts/accounts/oauth", { body: { label: "", ...body } })),
   });
+}
+
+// Bank accounts (ADR-0216): what people's banks say of their accounts, read only.
+
+export type BankSource = Schemas["BankSource"];
+export type BankAccount = Schemas["BankAccount"];
+export type BankLine = Schemas["BankLine"];
+export type Statement = Schemas["Statement"];
+export type StatementColumns = Schemas["StatementColumns"];
+
+/** Which lines: words, an account, a way, days. */
+export interface BankFilter {
+  q: string;
+  account: string | null;
+  way: "out" | "in" | null;
+  from: string;
+  to: string;
+}
+
+const bankKeys = {
+  all: ["bank"] as const,
+  overview: ["bank", "overview"] as const,
+  lines: (f: BankFilter) => ["bank", "lines", f] as const,
+  banks: (country: string) => ["bank-choices", country] as const,
+};
+
+/** The banks and their accounts, looked at again while one of them is being read. */
+export function useBank() {
+  return useQuery({
+    queryKey: bankKeys.overview,
+    queryFn: () => unwrap(api.GET("/api/v1/bank")),
+    refetchInterval: (q) => (q.state.data?.sources.some((s) => s.reading) ? 3000 : false),
+  });
+}
+
+const healthKeys = { all: ["health-data"] as const };
+
+/** What the person's phones sent, and who may read it (ADR-0217). */
+export function useHealthData() {
+  return useQuery({
+    queryKey: [...healthKeys.all, "overview"],
+    queryFn: () => unwrap(api.GET("/api/v1/health-data")),
+  });
+}
+
+export function useHealthDays(from: string, to: string) {
+  return useQuery({
+    queryKey: [...healthKeys.all, "days", from, to],
+    queryFn: () => unwrap(api.GET("/api/v1/health-data/days", { params: { query: { from, to } } })),
+  });
+}
+
+export function useDeleteHealthData() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.DELETE("/api/v1/health-data")),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: healthKeys.all }),
+  });
+}
+
+export function useBankLines(f: BankFilter) {
+  return useInfiniteQuery({
+    queryKey: bankKeys.lines(f),
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) =>
+      unwrap(
+        api.GET("/api/v1/bank/lines", {
+          params: {
+            query: {
+              q: f.q,
+              account: f.account ?? undefined,
+              way: f.way ?? undefined,
+              from: f.from || undefined,
+              to: f.to || undefined,
+              skip: pageParam,
+            },
+          },
+        }),
+      ),
+    getNextPageParam: (last, pages) =>
+      last.more ? pages.reduce((n, p) => n + p.lines.length, 0) : undefined,
+    placeholderData: (previous) => previous,
+  });
+}
+
+/** The banks of a country, asked for once a country is chosen. */
+export function useBankChoices(country: string) {
+  return useQuery({
+    queryKey: bankKeys.banks(country),
+    queryFn: () => unwrap(api.GET("/api/v1/bank/banks", { params: { query: { country } } })),
+    enabled: country !== "",
+    staleTime: 60 * 60 * 1000,
+    retry: false,
+  });
+}
+
+function useBankMutation<T, R>(fn: (v: T) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => void qc.invalidateQueries({ queryKey: bankKeys.all }),
+  });
+}
+
+export function useConnectSimplefin() {
+  return useBankMutation((b: { token: string; label: string; source_id?: string }) =>
+    unwrap(api.POST("/api/v1/bank/simplefin", { body: { ...b, source_id: b.source_id ?? null } })),
+  );
+}
+
+export function useSaveBankKey() {
+  return useBankMutation((body: Schemas["NewBankKey"]) => unwrap(api.PUT("/api/v1/bank/key", { body })));
+}
+
+export function useForgetBankKey() {
+  return useBankMutation(() => unwrap(api.DELETE("/api/v1/bank/key")));
+}
+
+/** Asks a bank for its permission; the browser then goes there. */
+export function useConnectBank() {
+  return useMutation({
+    mutationFn: (b: { bank?: string; country?: string; source_id?: string; language: string }) =>
+      unwrap(
+        api.POST("/api/v1/bank/connect", {
+          body: {
+            bank: b.bank ?? "",
+            country: b.country ?? "",
+            label: "",
+            source_id: b.source_id ?? null,
+            language: b.language,
+          },
+        }),
+      ),
+  });
+}
+
+const statement = (file: File) => ({
+  body: file as unknown as number[],
+  bodySerializer: (b: unknown) => b as BodyInit,
+  headers: { "content-type": "application/octet-stream" },
+});
+
+/** What a statement says, without keeping it. */
+export function useLookAtStatement() {
+  return useMutation({
+    mutationFn: ({ file, columns }: { file: File; columns?: StatementColumns }) =>
+      unwrap(
+        api.POST("/api/v1/bank/file/look", {
+          params: { query: { columns: columns ? JSON.stringify(columns) : undefined } },
+          ...statement(file),
+        }),
+      ),
+  });
+}
+
+export function useImportStatement() {
+  return useBankMutation(
+    (b: { file: File; label: string; source_id?: string; columns?: StatementColumns; currency?: string }) =>
+      unwrap(
+        api.POST("/api/v1/bank/file", {
+          params: {
+            query: {
+              label: b.label,
+              source_id: b.source_id,
+              columns: b.columns ? JSON.stringify(b.columns) : undefined,
+              currency: b.currency,
+            },
+          },
+          ...statement(b.file),
+        }),
+      ),
+  );
+}
+
+export function useRenameBankSource() {
+  return useBankMutation((b: { id: string; label: string }) =>
+    unwrap(
+      api.PATCH("/api/v1/bank/sources/{id}", { params: { path: { id: b.id } }, body: { label: b.label } }),
+    ),
+  );
+}
+
+export function useSyncBankSource() {
+  return useBankMutation((id: string) =>
+    unwrap(api.POST("/api/v1/bank/sources/{id}/sync", { params: { path: { id } } })),
+  );
+}
+
+export function useRemoveBankSource() {
+  return useBankMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/bank/sources/{id}", { params: { path: { id } } })),
+  );
 }
 
 /** Leaves for a service's sign-in page (same tab: it comes back to the app). */
@@ -6800,7 +7159,8 @@ export function useMakeDomainMain() {
       unwrap(api.POST("/api/v1/admin/domains/{id}/main", { params: { path: { id } }, body: { password } })),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: domainsKey });
-      void qc.invalidateQueries({ queryKey: serverKey });
+      // Its window opens and starts the job at the same moment: the state may be read for the first time then.
+      void readAgain(qc, serverKey);
       // The email domain's form offers the instance's domains.
       void qc.invalidateQueries({ queryKey: addressesAdminKey });
     },

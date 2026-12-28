@@ -214,8 +214,12 @@ async fn server() -> String {
             "/thinks/v1/chat/completions",
             post(|body: String| async move {
                 let v: serde_json::Value = serde_json::from_str(&body).unwrap();
-                let asked = v["reasoning"]["effort"].as_str().unwrap_or("as it likes");
-                if v["model"] == "lab/always" && asked == "none" {
+                let asked = match v["reasoning"]["enabled"].as_bool() {
+                    Some(false) => "off",
+                    Some(true) => "on",
+                    None => v["reasoning"]["effort"].as_str().unwrap_or("as it likes"),
+                };
+                if v["model"] == "lab/always" && ["none", "off"].contains(&asked) {
                     return Response::builder()
                         .status(400)
                         .body(Body::from("Reasoning is mandatory for this endpoint and cannot be disabled."))
@@ -243,6 +247,7 @@ fn cfg(kind: ProviderKind, base: String, key: Option<&str>) -> ProviderConfig {
         allow_private: true,
         token: None,
         mask: None,
+        out: None,
     }
 }
 
@@ -442,6 +447,7 @@ async fn fake_provider_only_in_test_or_demo() {
                 allow_private: false,
                 token: None,
                 mask: None,
+                out: None,
             },
             mode,
         )
@@ -627,6 +633,7 @@ async fn fake_provider_covers_every_capability() {
             allow_private: false,
             token: None,
             mask: None,
+            out: None,
         },
         Mode::Test,
     )
@@ -764,6 +771,15 @@ async fn a_brief_answer_is_asked_for_without_thinking() {
         asked(ProviderKind::Openrouter, "lab/always", true).await,
         "as it likes"
     );
+    assert_eq!(asked(ProviderKind::Vercel, "lab/some", true).await, "off");
+    assert_eq!(
+        asked(ProviderKind::Vercel, "lab/always", true).await,
+        "as it likes"
+    );
+    assert_eq!(
+        asked(ProviderKind::Vercel, "lab/some", false).await,
+        "as it likes"
+    );
     // An ordinary answer, and a service that has no such setting, are left alone.
     assert_eq!(
         asked(ProviderKind::Openrouter, "lab/some", false).await,
@@ -785,8 +801,46 @@ async fn how_much_to_think_is_said_and_a_refusal_is_left_to_the_caller() {
     // The person asked for it: who called says that it was not followed, instead of asking again unseen.
     let refused = p.chat(with("lab/always", Level::None)).await.err().unwrap();
     assert_eq!(refused.kind, ErrorKind::BadRequest);
+    let vercel = build(cfg(ProviderKind::Vercel, base.clone(), Some(KEY)), Mode::Test).unwrap();
+    for (level, said) in [(Level::None, "off"), (Level::On, "on"), (Level::High, "high")] {
+        let (text, _, _) = collect(vercel.as_ref(), with("lab/some", level)).await;
+        assert_eq!(text, said);
+    }
     // A service without such a setting is not told.
     let other = build(cfg(ProviderKind::Groq, base, Some(KEY)), Mode::Test).unwrap();
     let (text, _, _) = collect(other.as_ref(), with("lab/some", Level::High)).await;
     assert_eq!(text, "as it likes");
+}
+
+#[tokio::test]
+async fn a_way_out_that_lets_nothing_through_is_said_and_nothing_goes_directly() {
+    use bragnan_net::way_out::{Failure, Out, Sites};
+    // An address of the internet, which nothing here reaches.
+    let by = |sites: Sites| ProviderConfig {
+        allow_private: false,
+        out: Some(Out::closed(Failure::DeviceOff, sites)),
+        ..cfg(
+            ProviderKind::OpenaiCompatible,
+            "https://93.184.216.34/v1".into(),
+            Some(KEY),
+        )
+    };
+    let p = build(by(Sites::All), Mode::Test).unwrap();
+    let e = p.chat(req("m")).await.err().unwrap();
+    assert_eq!((e.kind, e.kind.code()), (ErrorKind::WayOut, "provider_way_out"));
+    assert!(e.message.contains("the device to go out by is off"), "{e}");
+    assert!(!e.kind.passing(), "trying again at once changes nothing");
+    let e = p.models().await.unwrap_err();
+    assert_eq!(e.kind, ErrorKind::WayOut);
+
+    // A model of one's own network is reached from here, whatever the way out.
+    let own = ProviderConfig {
+        out: Some(Out::closed(Failure::DeviceOff, Sites::All)),
+        ..cfg(
+            ProviderKind::Openai,
+            format!("{}/openai/v1", server().await),
+            Some(KEY),
+        )
+    };
+    assert!(build(own, Mode::Test).unwrap().chat(req("m")).await.is_ok());
 }

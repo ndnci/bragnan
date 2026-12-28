@@ -1,5 +1,6 @@
 "use client";
 
+import type { Ask } from "../answer/context";
 import { Skeleton, UnstyledButton } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { spokenText } from "@bragnan/client";
@@ -35,7 +36,7 @@ export function PastExchange({
   /** How high it was when it was last on screen: it takes that room until it is read again. */
   height?: number;
   onOpen: (request: Request, how: "show" | "answer" | "details") => void;
-  onAsk: (text: string) => void;
+  onAsk: Ask;
   asking: boolean;
   /** Its first lines, and the way to the rest. */
   brief: boolean;

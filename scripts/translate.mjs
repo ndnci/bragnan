@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // make translate: writes the texts missing from the catalogs of the other languages, with translify
-// (https://github.com/ndnci/translify) and a model of OpenRouter. Only texts of the interface leave
+// (https://github.com/ndnci/translify) and the model of translation-model.mjs. Only texts of the interface leave
 // this computer. A text already translated is kept: delete it to have it written again. The new texts
 // are then read once more with the wording Bragnan uses in that language (packages/i18n/wording.json).
 //   node scripts/translate.mjs [locale…]
@@ -16,6 +16,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { typography } from "../packages/i18n/src/typography.ts";
+import { BASE_URL, KEY, MODEL, NO_KEY, complete, translationKey } from "./translation-model.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CATALOGS = {
@@ -27,19 +28,20 @@ const CATALOGS = {
   server: "crates/notify/messages",
   packs: "crates/agent/packs/messages",
 };
-const KEY = "OPENROUTER_TRANSLATION_API_KEY";
-const MODEL = "deepseek/deepseek-v4-flash";
 const WORDING = JSON.parse(readFileSync(join(ROOT, "packages/i18n/wording.json"), "utf8"));
 const CONFIG = `translations:
   default_language: en
   files:
     - messages/*.json
 ai:
-  provider: openrouter
+  base_url: ${BASE_URL}
   model: ${MODEL}
   api_key_env: ${KEY}
   verify: true
   temperature: 0
+  wait_on_rate_limit: true
+  extra_body:
+    reasoning_effort: none
 `;
 
 const locales = [
@@ -60,14 +62,9 @@ if (unknown.length > 0) {
   process.exit(1);
 }
 
-const env = { ...process.env };
-const dotenv = join(ROOT, ".env");
-if (!env[KEY] && existsSync(dotenv)) {
-  const line = readFileSync(dotenv, "utf8").match(new RegExp(`^${KEY}=(.*)$`, "m"));
-  if (line) env[KEY] = line[1].trim().replace(/^["']|["']$/g, "");
-}
-if (!env[KEY] && (!mode || mode === "--review")) {
-  console.error(`Set ${KEY} (a key of https://openrouter.ai) in the environment or in .env.`);
+const key = translationKey();
+if (!key && (!mode || mode === "--review")) {
+  console.error(NO_KEY);
   process.exit(1);
 }
 
@@ -128,25 +125,14 @@ function writeCatalog(dir, code, value) {
 
 /** One question to the model, whose answer is a JSON object. */
 async function ask(system, content, reasoning = true) {
-  const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-    method: "POST",
-    // A connection that says nothing any more must not hold the other languages up.
-    signal: AbortSignal.timeout(180_000),
-    headers: { authorization: `Bearer ${env[KEY]}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      model: MODEL,
-      temperature: 0,
-      response_format: { type: "json_object" },
-      usage: { include: true },
-      ...(reasoning ? {} : { reasoning: { enabled: false } }),
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: JSON.stringify(content) },
-      ],
-    }),
+  const answer = await complete(key, {
+    response_format: { type: "json_object" },
+    ...(reasoning ? {} : { reasoning: { enabled: false } }),
+    messages: [
+      { role: "system", content: system },
+      { role: "user", content: JSON.stringify(content) },
+    ],
   });
-  if (!res.ok) throw new Error(String(res.status));
-  const answer = await res.json();
   spent += answer.usage?.cost ?? 0;
   return JSON.parse(answer.choices[0].message.content);
 }
@@ -285,8 +271,8 @@ try {
       mkdirSync(messages);
       write(join(messages, "en.json"), toObjects(english));
       write(join(messages, `${code}.json`), before);
-      const args = ["--yes", "@ndnci/translify@2.0.0", "translate", "--locale", code, "--no-details"];
-      execFileSync("npx", args, { cwd: work, env, stdio: "inherit" });
+      const args = ["--yes", "@ndnci/translify@2.2.0", "translate", "--locale", code, "--no-details"];
+      execFileSync("npx", args, { cwd: work, env: { ...process.env, [KEY]: key }, stdio: "inherit" });
       const translated = read(join(messages, `${code}.json`));
       await reread(code, toObjects(english), before, translated);
       writeCatalog(dir, code, translated);

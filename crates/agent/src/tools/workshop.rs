@@ -386,6 +386,7 @@ impl Tool for Run {
                     allow: crate::sandbox_features::read_sites(&ctx.db, ctx.scope).await?,
                     out: crate::ways::of_program(&ctx, self.tunnels.as_ref()).await?,
                     kits: Vec::new(),
+                    software_of: None,
                 }
             } else {
                 OFFLINE
@@ -664,14 +665,14 @@ impl Copy {
         )
         .await;
         staged.discard().await;
-        let f = stored.map_err(explain)?;
-        let folder = crate::habits::file_made(&ctx.db, ctx.scope, &f).await;
+        let mut f = stored.map_err(explain)?;
+        let folder = crate::habits::file_made(&ctx.db, ctx.scope, &mut f).await;
         Ok(ToolOutput {
             content: format!(
                 "Saved {path} in Files as “{}” (file_id: {}).{}",
                 f.name,
                 f.id,
-                crate::habits::filed(folder.as_deref())
+                crate::habits::filed(folder.as_ref())
             ),
             summary: format!("Saved “{}” from the workshop.", f.name),
             subject: Subject::new("file", f.id),

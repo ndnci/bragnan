@@ -59,6 +59,8 @@ pub struct AppState {
     pub oauth: bragnan_oauth::Clients,
     /// Calendar services (ADR-0071): where Google and Graph are, and private CalDAV origins.
     pub calendar: bragnan_calendar::Settings,
+    /// Bank accounts (ADR-0216): where their services are.
+    pub bank: bragnan_bank::Settings,
     /// GitHub (ADR-0078): where it is, and this instance's public address.
     pub github: bragnan_github::Settings,
     /// The code sandbox, when configured (MCP servers that run as a program are checked there).
@@ -114,6 +116,7 @@ impl AppState {
             outgoing: set.outgoing,
             oauth: set.oauth,
             calendar: set.calendar,
+            bank: bragnan_bank::Settings::from_config(&cfg),
             drives: set.drives,
             oidc: set.oidc,
             saml: set.saml,
@@ -160,6 +163,7 @@ impl AppState {
             outgoing: set.outgoing,
             oauth: set.oauth,
             calendar: set.calendar,
+            bank: bragnan_bank::Settings::from_config(&cfg),
             drives: set.drives,
             oidc: set.oidc,
             saml: set.saml,
@@ -198,6 +202,7 @@ impl Configured {
         let oauth = bragnan_oauth::Clients::from_config(cfg);
         // Models that answer through a sign-in (a ChatGPT plan) renew their tokens with these rules.
         bragnan_agent::providers::set_sign_in_clients(oauth.clone());
+        bragnan_ways_out::set_tunnels(bragnan_ways_out::Tunnels::from_config(cfg));
         let drives = bragnan_drives::Service::from_config(cfg, envelope.clone());
         let calendar = bragnan_calendar::Settings::from_config(cfg);
         let chats = bragnan_channels::Clients::from_config(cfg).unwrap_or_else(|e| {
@@ -240,6 +245,7 @@ impl Configured {
                 .with_mail(bragnan_mail::Settings {
                     private_hosts: cfg.mail_private_hosts.clone(),
                     oauth: oauth.clone(),
+                    out: None,
                 })
                 .with_calendar(calendar.clone())
                 .with_apis(std::sync::Arc::new(cfg.api_private.clone()))

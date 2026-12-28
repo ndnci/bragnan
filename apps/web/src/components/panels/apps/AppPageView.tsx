@@ -53,7 +53,7 @@ export function AppPageView({ appId, name }: { appId: string; name: string }) {
         />
       )}
       <article aria-label={name} className="app-page">
-        <AnswerValues id={appPlace(appId)} ask={ask} asking={false} written>
+        <AnswerValues id={appPlace(appId)} ask={(text) => ask(text)} asking={false} written over>
           <Markdown views source={markdown} className="answer-text" />
         </AnswerValues>
       </article>

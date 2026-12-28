@@ -52,6 +52,7 @@ use time::OffsetDateTime;
 use tokio_util::sync::CancellationToken;
 
 use crate::about::{About, Accounts, Parts, Person};
+use crate::advice;
 use crate::approvals;
 use crate::arranging::Screen;
 use crate::aside;
@@ -60,7 +61,10 @@ use crate::autonomy;
 use crate::feature_requests::Here;
 use crate::given;
 use crate::grants;
+use crate::health_data;
+use crate::helpers;
 use crate::interpreting::Languages;
+use crate::long_past::{self, Room};
 use crate::memory::{self, Embedders, Recall};
 use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::own_checks;
@@ -89,9 +93,9 @@ use crate::usage::{self, CallRecord, CallUsage, Hold};
 use crate::{RUN_JOB_KIND, events, providers, routing, toolset, turns};
 use bragnan_memory::embed::SharedEmbedder;
 
-/// History sent to the model, newest first, until this many characters.
-const HISTORY_CHAR_BUDGET: usize = 48_000;
+/// Messages of the past read at most: without notes of the older ones (ADR-0232), and with them.
 const HISTORY_MESSAGES: i64 = 40;
+const HISTORY_MESSAGES_NOTED: i64 = 400;
 const MAX_OUTPUT_TOKENS: u32 = 4096;
 /// The same, asked again after a call that used all of it up before saying anything (a model that
 /// thinks at length) or in the middle of an action (a long file).
@@ -121,10 +125,7 @@ pub const MAX_ASKED_TOGETHER: usize = 20;
 pub const MAX_TOOL_OUTPUT_CHARS: usize = 16_000;
 /// How deep helpers go (a helper cannot delegate further).
 pub const MAX_DEPTH: i16 = 1;
-/// Beyond this many characters of work sent to the model, its older part is replaced by notes,
-/// keeping about the last [`KEPT_WORK`] characters as they are.
-const NOTES_FROM: usize = 200_000;
-const KEPT_WORK: usize = 60_000;
+/// Characters kept of the notes of a request's work.
 const MAX_NOTES: usize = 60_000;
 
 pub struct RunExecutor {
@@ -273,6 +274,8 @@ struct PromptContext {
     /// What it is for, when it is made for one thing alone: finding past requests (ADR-0119), or an arrangement of
     /// the home screen (ADR-0156).
     guide: Option<String>,
+    /// It is about a shared space, before a group (ADR-0221).
+    in_space: bool,
     /// The conversation is about one automation: what reads and changes it is at hand.
     about_automation: bool,
     /// The first conversation, where it gets to know the person: how many answers it already gave there.
@@ -281,6 +284,8 @@ struct PromptContext {
     apis: Vec<(String, String)>,
     /// The names of the tables they keep (ADR-0182).
     tables: Vec<String>,
+    /// What may be proposed under the answer (ADR-0230).
+    advice: advice::Ways,
 }
 
 /// Connected APIs named to the model; it finds the others with `api_list`.
@@ -300,6 +305,7 @@ async fn load_context(
     recall: Recall,
     inline: attachments::Inline<'_>,
     can_read: bool,
+    room: Room,
 ) -> Result<PromptContext, Error> {
     // The skills that come with Bragnan, brought up to date. A failure costs skills, never the answer.
     if let Err(e) = crate::shipped_skills::sync(db, scope).await {
@@ -312,7 +318,17 @@ async fn load_context(
             .fetch_one(&mut *tx)
             .await
             .map_err(db_err)?;
-    let messages = runs::history(&mut tx, run, recall.context_id, HISTORY_MESSAGES).await?;
+    // Notes of the older messages, when there are some, then what follows them word for word (ADR-0232).
+    let noted = match room.compacts {
+        true => long_past::notes(&mut tx, run, recall.context_id).await?,
+        false => None,
+    };
+    let most = match room.compacts {
+        true => HISTORY_MESSAGES_NOTED,
+        false => HISTORY_MESSAGES,
+    };
+    let after = noted.as_ref().map(|n| n.upto);
+    let messages = runs::history(&mut tx, run, recall.context_id, after, most).await?;
     let others = runs::unanswered(&mut tx, run, recall.context_id).await?;
     let introducing = match run.purpose.as_deref() {
         Some(crate::introduction::INTRODUCTION) => Some(runs::answers_before(&mut tx, run).await?),
@@ -321,7 +337,8 @@ async fn load_context(
     let moving = match run.purpose.as_deref() {
         Some(crate::moving::MOVING) => {
             let server = crate::imports::remote::of_conversation(&mut tx, run.conversation_id).await?;
-            Some(crate::moving::told(server.as_ref()))
+            let import = crate::imports::of_conversation(&mut tx, run.conversation_id).await?;
+            Some(crate::moving::told(server.as_ref(), import.as_ref()))
         }
         _ => None,
     };
@@ -329,6 +346,7 @@ async fn load_context(
         true => Some(crate::goals::guide(&mut tx, run.id).await?),
         false => None,
     };
+    let in_space = crate::group_space::guide(db, &mut tx, run).await?;
     let automation = crate::about_automation::of_conversation(&mut tx, run.conversation_id).await?;
     let private = run.private.as_deref().and_then(Private::parse);
     // A skill may be about the person, or learned from what they do.
@@ -359,7 +377,7 @@ async fn load_context(
             .collect(),
     };
     tx.commit().await.map_err(db_err)?;
-    let mut whole = (messages.len() as i64) < HISTORY_MESSAGES;
+    let mut whole = (messages.len() as i64) < most;
 
     // Requests work side by side: what another one is doing is not to be done here as well. Only one
     // about the same topic is shown, for what it says.
@@ -399,7 +417,7 @@ async fn load_context(
             "agent" => Role::Assistant,
             _ => continue,
         };
-        if used + m.content.len() > HISTORY_CHAR_BUDGET && !picked.is_empty() {
+        if used + m.content.len() > room.at_most() && !picked.is_empty() {
             whole = false;
             break;
         }
@@ -442,7 +460,10 @@ async fn load_context(
         picked.push(msg);
     }
     picked.reverse();
-    let mut history: Vec<ChatMessage> = Vec::with_capacity(picked.len());
+    let mut history: Vec<ChatMessage> = Vec::with_capacity(picked.len() + 1);
+    if let Some(n) = &noted {
+        history.push(ChatMessage::text(Role::User, long_past::told(n)));
+    }
     for m in picked {
         if history.is_empty() && m.role == Role::Assistant {
             continue;
@@ -450,6 +471,7 @@ async fn load_context(
         push_merged(&mut history, m);
     }
     let guide = match run.purpose.as_deref() {
+        _ if in_space.is_some() => in_space,
         Some(crate::requests::FIND) => Some(crate::requests::FINDING.to_owned()),
         Some(crate::moving::MOVING) => moving,
         _ if run.compared => Some(crate::compare::GUIDE.to_owned()),
@@ -473,10 +495,12 @@ async fn load_context(
         skills,
         private,
         guide,
+        in_space: run.space_id.is_some(),
         about_automation: automation.is_some(),
         introducing,
         apis,
         tables,
+        advice: advice::Ways::default(),
     })
 }
 
@@ -486,6 +510,39 @@ fn push_merged(out: &mut Vec<ChatMessage>, m: ChatMessage) {
         Some(last) if last.role == m.role => last.parts.extend(m.parts),
         _ => out.push(m),
     }
+}
+
+/// What may be proposed under the answer of `run`, for its instructions (ADR-0230).
+#[allow(clippy::too_many_arguments)]
+async fn open_ways(
+    db: &Db,
+    env: &Envelope,
+    scope: Scope,
+    mode: Mode,
+    run: &Run,
+    main: &Candidate,
+    on: &bragnan_core::features::On,
+    limits: bragnan_core::config::RequestLimits,
+) -> Result<advice::Ways, Error> {
+    let deeper = match main.provider_id {
+        Some(id) if limits.thinking_choice => sight::thinking(db, env, mode, scope, id)
+            .await
+            .remove(&main.model)
+            .or_else(|| bragnan_providers::thinking::by_name(main.provider.kind(), &main.model))
+            .is_some_and(|t| t.level(Thinking::Deep).is_some()),
+        _ => false,
+    };
+    let mut tx = db.scoped(scope).await?;
+    let role = bragnan_db::capabilities(&mut tx).await?;
+    let can = advice::Ways {
+        think: deeper,
+        compare: on.has(crate::compare::FEATURE),
+        research: !limits.research_by_agent && role.has(Capability::DeepResearch),
+        automate: role.has(Capability::Automations),
+    };
+    let ways = advice::ways(&mut tx, on, run, can).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(ways)
 }
 
 /// The instructions in two parts: `stable` stays the same across this user's calls (cacheable by
@@ -504,7 +561,9 @@ static VIEWS: LazyLock<String> = LazyLock::new(|| {
          cards in a list, each with a quantity, and a total. Figures that change over time or that add up: \
          chart; two to four that matter: stats. Something to do in order: steps. Dates: timeline or \
          calendar. Places: map. A calculation with something to vary: controls. A question back with a \
-         few answers: choices. A page to keep: document. No view for small talk, for one fact or for what \
+         few answers: choices, where an answer that gives you something has it in asks. When a message says that it \
+         gives you something and it is not there, they pressed such an answer: ask for it with a form, and do not say \
+         that it is missing. A page to keep: document. No view for small talk, for one fact or for what \
          one or two sentences say, and rarely more than two in an answer. A view is a fenced block whose \
          language is view:NAME and whose body is one JSON object, such as\n\
          ```view:facts\n{{\"items\": [{{\"label\": \"Platform\", \"value\": \"4\"}}]}}\n```\n\
@@ -651,6 +710,11 @@ fn system_prompt(c: &PromptContext, tools: bool, can: Can, bragnan: &str) -> Pro
         String::new()
     };
     let who = match c.private {
+        Some(Private::Blank) if c.in_space => format!(
+            "You are Bragnan, a personal AI running on the server of a group of people. The user you answer is {}.\n\
+             Answer in {language} unless the user writes in another language or asks otherwise.",
+            c.display_name
+        ),
         Some(Private::Blank) => "You are Bragnan, a personal AI running on the user's own server.\n\
              This is a private request without memory: you know nothing about the user, not even their \
              name, and you have none of their data. If a request needs it, say so, and that a request that \
@@ -716,6 +780,9 @@ fn system_prompt(c: &PromptContext, tools: bool, can: Can, bragnan: &str) -> Pro
             named.join(", ")
         ));
     }
+    if let Some(advice) = c.advice.guide() {
+        context.push_str(&advice);
+    }
     if let Some(answers) = c.introducing {
         context.push_str(&crate::introduction::guide(answers));
     }
@@ -751,7 +818,9 @@ fn spoke_already(messages: &[ChatMessage]) -> bool {
                 || m.parts.iter().any(|p| match p {
                     Part::ToolResult { .. } => true,
                     Part::Text { text } => {
-                        text.starts_with(runs::STEER_PREFIX) || text.starts_with(together::WORDS_PREFIX)
+                        [runs::STEER_PREFIX, together::WORDS_PREFIX, helpers::WORDS_PREFIX]
+                            .iter()
+                            .any(|p| text.starts_with(p))
                     }
                     _ => false,
                 })
@@ -762,6 +831,12 @@ fn spoke_already(messages: &[ChatMessage]) -> bool {
                     .iter()
                     .any(|p| matches!(p, Part::Text { text } if !text.trim().is_empty()))
         })
+}
+
+/// Whether a reply says something yet. Some models send a line break before they call a tool or think: shown as
+/// it comes, it would be an answer with nothing in it.
+fn speaks(text: &str) -> bool {
+    text.contains(|c: char| !c.is_whitespace())
 }
 
 /// Splits text into NOTIFY-sized pieces on character boundaries.
@@ -809,6 +884,10 @@ pub struct Candidate {
     /// `None` for the offline model of test/demo mode.
     pub provider_id: Option<uuid::Uuid>,
     pub label: String,
+    /// It answers on the person's own network ([`routing::is_local`]).
+    pub local: bool,
+    /// The tokens it takes at once, when its service says it.
+    pub window: Option<u64>,
 }
 
 impl Candidate {
@@ -891,6 +970,8 @@ fn build_all(tx_rows: Configured, mode: Mode) -> (Vec<Candidate>, Option<(String
     for (c, _, cfg) in tx_rows {
         match build(cfg, mode) {
             Ok(p) => out.push(Candidate {
+                local: routing::is_local(&c.provider),
+                window: c.provider.window(&c.model),
                 provider: p.into(),
                 model: c.model,
                 provider_id: Some(c.provider.id),
@@ -963,6 +1044,7 @@ async fn resolve_provider(
                     allow_private: false,
                     token: None,
                     mask: None,
+                    out: None,
                 };
                 return Ok(match build(cfg, mode) {
                     Ok(p) => Ok(Models {
@@ -971,6 +1053,8 @@ async fn resolve_provider(
                             model: bragnan_providers::fake::MODEL.to_string(),
                             provider_id: None,
                             label: "Offline test model".into(),
+                            local: true,
+                            window: None,
                         }],
                         main_from: 0,
                         perf_from: None,
@@ -1286,7 +1370,12 @@ async fn work(
                 .await
                 .map_err(retry)?;
             tx.commit().await.map_err(retry_db)?;
-            let kept = tools.for_private(p, attached);
+            let kept = match run.space_id {
+                Some(_) if tools.switches().has(crate::group_space::FEATURE) => {
+                    tools.only(crate::group_space::TOOLS)
+                }
+                _ => tools.for_private(p, attached),
+            };
             Some(alone.map_or(kept.clone(), |names| kept.only(names)))
         }
         None if moving => Some(tools.only(&crate::moving::TOOLS)),
@@ -1301,21 +1390,6 @@ async fn work(
     let all_names = tools.names();
     let initial = tools.sandbox_initial();
     let on = features::read(db, scope, initial).await.map_err(retry)?;
-    let mut here = every_tool.for_features(on);
-    if !moving {
-        // A person's old server is reached from the conversation that has its key, and from no other.
-        here = here.without(&crate::tools::old_server::ALL);
-    }
-    // Requests that work together (ADR-0173): not private ones, nor when the person turned it off.
-    let (apart, beside) = {
-        let mut tx = db.scoped(scope).await.map_err(retry)?;
-        let apart = together::kept_from(&mut tx, &run).await.map_err(retry)?;
-        let beside = together::beside_others(&mut tx, &run).await.map_err(retry)?;
-        tx.commit().await.map_err(retry_db)?;
-        (apart, beside)
-    };
-    let tools = &here.without(apart);
-
     let chosen = match chosen_model(db, scope, &run).await? {
         Ok(c) => c,
         Err((code, message)) => {
@@ -1341,6 +1415,33 @@ async fn work(
             return Ok(Worked::Done);
         }
     };
+    // Health data stays with the models of the person's own network, unless they allowed others (ADR-0217).
+    let fitted = if every_tool.get(crate::tools::health_data::READ).is_some() {
+        let local = models.candidates.iter().all(|c| c.local);
+        let mut tx = db.scoped(scope).await.map_err(retry)?;
+        let allowed = !local && health_data::online_allowed(&mut tx).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        Some(every_tool.for_health(health_data::offer(local, allowed)))
+    } else {
+        None
+    };
+    let every_tool = fitted.as_ref().unwrap_or(every_tool);
+    let mut here = every_tool.for_features(on);
+    if !moving {
+        // A person's old server is reached from the conversation that has its key, and from no other.
+        here = here
+            .without(&crate::tools::old_server::ALL)
+            .without(&crate::tools::import_work::ALL);
+    }
+    // Requests that work together (ADR-0173): not private ones, nor when the person turned it off.
+    let (apart, beside) = {
+        let mut tx = db.scoped(scope).await.map_err(retry)?;
+        let apart = together::kept_from(&mut tx, &run).await.map_err(retry)?;
+        let beside = together::beside_others(&mut tx, &run).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        (apart, beside)
+    };
+    let tools = &here.without(apart);
     // The light model says which topic it is about; without one, the model that answers does. The offline
     // model of the demo has nothing to say of it.
     let aside = |c| crate::arbiter::LightArbiter::new(db, scope, &run, c);
@@ -1369,9 +1470,30 @@ async fn work(
     let opened = before.and_then(|b| b.opened).or_else(|| recall.opened.clone());
     let inline = attachments::Inline { stores: files };
     let can_read = models.candidates[models.main_from].takes_tools() && tools.get(READ_FILE).is_some();
-    let ctx = load_context(db, scope, &run, recall, inline, can_read)
+    let compact_at = reliability.limits.compact_at;
+    let room = Room::of(compact_at, main.window);
+    let topic = recall.context_id;
+    let mut ctx = load_context(db, scope, &run, recall, inline, can_read, room)
         .await
         .map_err(retry)?;
+    if ctx.introducing.is_none() {
+        // What could be proposed costs the answer nothing: a failure to read it is only said in the log.
+        ctx.advice = open_ways(
+            db,
+            env,
+            scope,
+            mode,
+            &run,
+            &models.candidates[models.main_from],
+            every_tool.switches(),
+            reliability.limits,
+        )
+        .await
+        .unwrap_or_else(|e| {
+            tracing::warn!(error = %e.message, "what to propose under an answer could not be read");
+            advice::Ways::default()
+        });
+    }
     let embedder = embedders.for_search(db, scope).await;
     // The request: the last user turn (the run's input, with any instructions merged into it).
     let (request, has_images) = ctx
@@ -1495,6 +1617,7 @@ async fn work(
         }
         None => String::new(),
     };
+    let open = ctx.advice;
     let prompt = system_prompt(
         &ctx,
         !offered.is_empty(),
@@ -1555,7 +1678,7 @@ async fn work(
                 return Ok(true);
             }
             LoopEnd::Answered(text) => {
-                runs::add_agent_message(db, scope, &run, &text)
+                runs::add_answer(db, scope, &run, &text, open)
                     .await
                     .map_err(retry)?;
                 runs::finish(db, scope, run.id, Outcome::Succeeded)
@@ -1598,6 +1721,16 @@ async fn work(
     {
         let answered = &models.candidates[active.load(Ordering::Relaxed)];
         aside(answered).name_topic(*topic, title, &request).await;
+    }
+    // Nobody waits for the notes of a long conversation: they are for the next message.
+    if room.compacts && !run.compared && runs::went_well(db, scope, run.id).await.map_err(retry)? {
+        let writer = match main_from {
+            1 => &models.candidates[0],
+            _ => &models.candidates[active.load(Ordering::Relaxed)],
+        };
+        if let Err(e) = long_past::compact(db, scope, &run, topic, room, writer).await {
+            tracing::warn!(run_id = %run.id, error = %e.message, "a long conversation could not be noted");
+        }
     }
     Ok(Worked::Done)
 }
@@ -2358,10 +2491,11 @@ impl AgentLoop<'_> {
         let from = self.notes.as_ref().map_or(0, |n| n.upto.min(transcript.len()));
         let held = self.notes.as_ref().map_or(0, |n| n.text.len());
         let size = held + transcript[from..].iter().map(message_chars).sum::<usize>();
-        if size <= NOTES_FROM {
+        let room = Room::of(self.reliability.limits.compact_at, self.current().window);
+        if size <= room.work {
             return Ok(None);
         }
-        let Some(cut) = notes_cut(transcript, from) else {
+        let Some(cut) = notes_cut(transcript, from, room.kept_work()) else {
             return Ok(None);
         };
         let mut messages = self.history.clone();
@@ -2387,7 +2521,12 @@ impl AgentLoop<'_> {
             Ok(turn) if !turn.text.trim().is_empty() => {
                 let notes = turns::Notes {
                     upto: cut,
-                    text: turn.text.trim().chars().take(MAX_NOTES).collect(),
+                    text: turn
+                        .text
+                        .trim()
+                        .chars()
+                        .take(MAX_NOTES.min(room.work / 3))
+                        .collect(),
                 };
                 turns::save_notes(self.db, self.scope, run.id, &notes)
                     .await
@@ -2489,6 +2628,10 @@ impl AgentLoop<'_> {
                     CallsOutcome::Held(None) => return self.pause_here(run).await,
                     CallsOutcome::Held(Some(rule)) => return self.hold_at_limit(run, rule).await,
                 }
+            }
+            // What the other helpers found meanwhile (ADR-0188).
+            if helpers::hear(self.db, self.scope, run).await.map_err(retry)? {
+                continue;
             }
 
             let controls = runs::controls(self.db, self.scope, self.control_run)
@@ -3432,7 +3575,7 @@ impl AgentLoop<'_> {
                 tokio::select! {
                     () = self.stop.heard.cancelled() => {
                         if let Err(e) = self.stop.by_person() {
-                            if self.publish_deltas { flush(self.db, run.id, &mut pending).await; }
+                            if self.publish_deltas && speaks(&text) { flush(self.db, run.id, &mut pending).await; }
                             return Err(e);
                         }
                         cancelled = true;
@@ -3441,12 +3584,12 @@ impl AgentLoop<'_> {
                     item = stream.next() => match item {
                         None => break,
                         Some(Ok(ChatEvent::Delta(t))) => {
-                            if apart && !t.is_empty() {
-                                apart = false;
-                                pending.push_str("\n\n");
-                            }
                             text.push_str(&t);
                             pending.push_str(&t);
+                            if apart && speaks(&text) {
+                                apart = false;
+                                pending.insert_str(0, "\n\n");
+                            }
                             if before.len() + text.len() > MAX_REPLY_CHARS { break; }
                         }
                         Some(Ok(ChatEvent::ToolCall { id, name, arguments, signature })) => {
@@ -3469,13 +3612,14 @@ impl AgentLoop<'_> {
                 }
                 if self.publish_deltas
                     && !pending.is_empty()
+                    && speaks(&text)
                     && (pending.len() > 400 || last_flush.elapsed() >= DELTA_FLUSH)
                 {
                     flush(self.db, run.id, &mut pending).await;
                     last_flush = Instant::now();
                 }
             }
-            if self.publish_deltas {
+            if self.publish_deltas && speaks(&text) {
                 flush(self.db, run.id, &mut pending).await;
             }
             let produced = !text.is_empty() || !calls.is_empty();
@@ -3970,7 +4114,7 @@ impl AgentLoop<'_> {
             && let Some(t) = registered.filter(|t| t.def().effect != Effect::Read)
         {
             let ctx = ToolCtx {
-                db: self.db.clone(),
+                db: crate::group_space::database(self.db, run, name),
                 scope: self.scope,
                 run_id: run.id,
                 step_id: step.id,
@@ -4038,7 +4182,7 @@ impl AgentLoop<'_> {
         let def = crate::tools::for_call(tool.as_ref(), &args);
         let outside = tool.minds_outside_content() && self.read_outside_content(run).await?;
         let ctx = ToolCtx {
-            db: self.db.clone(),
+            db: crate::group_space::database(self.db, run, name),
             scope: self.scope,
             run_id: run.id,
             step_id: step.id,
@@ -4525,6 +4669,14 @@ impl AgentLoop<'_> {
                     && policy::active_rule(&mut tx, def.name).await.map_err(retry)?
                         != Some(policy::Rule::Ask);
             }
+            // Everything, for this request or a time: what could be allowed by itself, and puts nothing at stake.
+            if !allowed && !def.internal && def.risk != Risk::Critical && stake.is_none() {
+                allowed = grants::covers(&mut tx, root, &grants::Kind::Everything)
+                    .await
+                    .map_err(retry)?
+                    && policy::active_rule(&mut tx, def.name).await.map_err(retry)?
+                        != Some(policy::Rule::Ask);
+            }
             if d == Decision::Ask && allowed {
                 d = Decision::Allow;
             }
@@ -4568,7 +4720,7 @@ impl AgentLoop<'_> {
         }
         // A secret on its way out, or a request that met a trap: whatever was allowed before (ADR-0196).
         if (minds || decision == Decision::Ask)
-            && let Some(found) = self.surely_asks(root, run, tool, def, args).await?
+            && let Some(found) = self.surely_asks(root, tool, def, args).await?
         {
             reason = Some(found);
         }
@@ -4586,7 +4738,6 @@ impl AgentLoop<'_> {
     async fn surely_asks(
         &self,
         root: uuid::Uuid,
-        run: &Run,
         tool: &dyn Tool,
         def: &ToolDef,
         args: &Value,
@@ -4612,9 +4763,13 @@ impl AgentLoop<'_> {
         // An address that the person gave, and nothing else, is opened as before.
         if def.risk != Risk::Critical
             && let Some(url) = tool.opens(args)
-            && self.was_given(run, url).await?
         {
-            return Ok(None);
+            let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+            let given = given::opens(&mut tx, root, url).await.map_err(retry)?;
+            tx.commit().await.map_err(retry_db)?;
+            if given {
+                return Ok(None);
+            }
         }
         Ok(Some(approvals::Reason::Trap))
     }
@@ -4645,9 +4800,16 @@ impl AgentLoop<'_> {
         let known = approvals::for_call(&mut tx, run.id, call_id)
             .await
             .map_err(retry)?;
-        let (asked, language) = second_opinion::asked(&mut tx, root).await.map_err(retry)?;
+        // The person said that this tool needs no second look.
+        let trusted = grants::covers(&mut tx, root, &grants::Kind::Doubt(def.name.to_owned()))
+            .await
+            .map_err(retry)?
+            || grants::covers(&mut tx, root, &grants::Kind::Everything)
+                .await
+                .map_err(retry)?;
+        let request = second_opinion::asked(&mut tx, root).await.map_err(retry)?;
         tx.commit().await.map_err(retry_db)?;
-        if !when.applies(&autonomy) {
+        if trusted || !when.applies(&autonomy) {
             return Ok(runs);
         }
         // Already asked about, for this or another reason: the person's answer holds.
@@ -4659,8 +4821,7 @@ impl AgentLoop<'_> {
             return Ok(runs);
         }
         let question = second_opinion::Question {
-            asked: &asked,
-            language: &language,
+            request: &request,
             read_outside: self.read_outside_content(run).await?,
             def,
             args,
@@ -4791,7 +4952,7 @@ impl AgentLoop<'_> {
             return Ok(None);
         }
         let ctx = |step_id| ToolCtx {
-            db: self.db.clone(),
+            db: crate::group_space::database(self.db, run, name),
             scope: self.scope,
             run_id: run.id,
             step_id,
@@ -4871,6 +5032,9 @@ impl AgentLoop<'_> {
         let given = grants::covers(&mut tx, root, &grants::Kind::Addresses)
             .await
             .map_err(retry)?
+            || grants::covers(&mut tx, root, &grants::Kind::Everything)
+                .await
+                .map_err(retry)?
             || given::opens(&mut tx, root, url).await.map_err(retry)?;
         tx.commit().await.map_err(retry_db)?;
         Ok(given)
@@ -4899,14 +5063,14 @@ impl AgentLoop<'_> {
             .and_then(Value::as_str)
             .unwrap_or_default()
             .to_string();
-        let goal = crate::helpers::goal(args.get("title").and_then(Value::as_str), &task);
+        let goal = helpers::goal(args.get("title").and_then(Value::as_str), &task);
         let requested: BTreeSet<String> = args
             .get("tools")
             .and_then(Value::as_array)
             .map(|a| a.iter().filter_map(Value::as_str).map(str::to_string).collect())
             .unwrap_or_default();
         // Never more than the parent: intersect, and no delegation, plan or research of its own.
-        let offered: BTreeSet<String> = requested
+        let mut offered: BTreeSet<String> = requested
             .intersection(parent_offered)
             .filter(|n| {
                 ![DELEGATE, UPDATE_PLAN, FIND_TOOLS, RESEARCH_MODE, SHARE_PROGRESS].contains(&n.as_str())
@@ -4914,6 +5078,18 @@ impl AgentLoop<'_> {
             })
             .cloned()
             .collect();
+        // Those that work beside it (ADR-0188): it leaves them their part, and tells them what it finds.
+        let turn = turns::load(self.db, self.scope, run.id).await.map_err(retry)?;
+        let beside = helpers::others(&pending_calls(&turn), args);
+        let tells = !beside.is_empty()
+            && !self.bare
+            && !offered.is_empty()
+            && self.registry.get(helpers::TELL_HELPERS).is_some()
+            && helpers::speak(self.db, self.scope).await.map_err(retry)?;
+        if tells {
+            offered.insert(helpers::TELL_HELPERS.to_owned());
+        }
+        let task = helpers::with_others(&task, &beside, tells);
         let found = runs::child_of_step(self.db, self.scope, step)
             .await
             .map_err(retry)?;
@@ -5265,16 +5441,16 @@ fn notes_message(notes: &turns::Notes, folded: &[ChatMessage]) -> ChatMessage {
 }
 
 /// Where the part of a long transcript kept as it is starts: a model turn after `from`, about the
-/// last [`KEPT_WORK`] characters. `None` when nothing before it is left to note.
-fn notes_cut(transcript: &[ChatMessage], from: usize) -> Option<usize> {
+/// last `most` characters. `None` when nothing before it is left to note.
+fn notes_cut(transcript: &[ChatMessage], from: usize, most: usize) -> Option<usize> {
     let mut kept = 0;
     let mut cut = None;
     for i in (from + 1..transcript.len()).rev() {
         kept += message_chars(&transcript[i]);
-        if transcript[i].role == Role::Assistant && (kept <= KEPT_WORK || cut.is_none()) {
+        if transcript[i].role == Role::Assistant && (kept <= most || cut.is_none()) {
             cut = Some(i);
         }
-        if kept > KEPT_WORK && cut.is_some() {
+        if kept > most && cut.is_some() {
             break;
         }
     }
@@ -5371,9 +5547,11 @@ mod tests {
                     skills: crate::skills::Index::default(),
                     private,
                     guide: None,
+                    in_space: false,
                     about_automation: false,
                     introducing: None,
                     apis: Vec::new(),
+                    advice: advice::Ways::default(),
                     tables: vec!["Applications".into()],
                 },
                 true,

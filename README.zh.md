@@ -56,51 +56,60 @@
 
 Bragnan 是您自行托管的助手。它能记住对您重要的事情，处理您的文件、任务、日历和邮件，并在执行任何可能影响外部环境的操作前征求您的同意。它运行在一台装有 Docker 的 Linux 服务器上，将您的数据保存在您自己的 PostgreSQL 和卷中，并与您连接的模型提供商对话：可以是使用您自己密钥的托管服务，也可以是您自己硬件上的 Ollama。它不会向开发者发送任何关于您或您行为的信息。如果您同意它的请求，它每周会向开发者报告一次存在一个新的安装实例：[一个随机数字及其版本](docs/operations/install-count.md)，仅此而已。
 
-<!-- from a87c3da18d78 -->
+<!-- from a767f3b6ffd7 -->
+## 30 秒速览
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="观看 Bragnan 的视频：球体及其全息影像的实际运行，时长 30 秒，带声音" width="800"></a>
+</p>
+
+<!-- from a2811940f50b -->
 ## 快速开始
 
-**[尝试演示](https://docs.bragnan.com/demo/)** 首先，在您的浏览器中：真实的界面，虚构的数据，无需安装任何东西。
+请先在浏览器中**[试用演示](https://docs.bragnan.com/demo/)**：真实界面搭配虚构数据，无需安装任何东西。
 
-**不想运行服务器？** [Bragnan Cloud](https://www.bragnan.com) 是此开源软件的托管服务：为您安装、更新和备份。自托管保持免费且完整；此仓库中的任何内容都不依赖于托管服务。
+**不想运行服务器？** [Bragnan Cloud](https://www.bragnan.com) 是这款开源软件的托管服务：为您完成安装、更新和备份。自托管始终免费且功能完整；本仓库中的任何内容都不依赖该托管服务。
 
-**用一条命令尝试**，在任何机器上使用 Docker：PostgreSQL、API、工作进程和 Web 应用都在一个容器中，所有内容都在一个卷中。
+**一条命令即可试用**：在任意机器上使用 Docker，PostgreSQL、API、工作进程和 Web 应用都放在一个容器中，所有内容都放在同一个卷中。
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-然后打开 `http://localhost:3000`。请参阅[一体化容器](docs/operations/all-in-one.md)。
+然后打开 `http://localhost:3000`。请参阅[单容器方案](docs/operations/all-in-one.md)。
 
-**在服务器上，使用您的域名和 HTTPS：**
+**在您自己的电脑上**，无需租用服务器：[Windows](docs/operations/install-windows.md)、[Mac](docs/operations/install-mac.md) 或 [Linux](docs/operations/install-linux.md)。
+
+**在服务器上，使用您自己的域名和 HTTPS：**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>get.bragnan.com 无响应？</summary>
+<details><summary>get.bragnan.com 没有响应？</summary>
 
-相同的安装程序，直接来自 GitHub 上的最新版本：
+同一个安装脚本，直接从 GitHub 上的最新发布版本获取：
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会根据版本的 `SHA256SUMS` 自行检查。
+get.bragnan.com 只是重定向到该文件，而无论通过哪种方式，安装脚本都会根据发布版本的 `SHA256SUMS` 校验自身。
 </details>
 
-安装程序会询问域名，检查机器，如果缺少 Docker 则提供安装，与已运行的程序并行安装，获取证书，创建第一个管理员，最后显示要打开的地址。想在运行前检查？[安装指南](https://docs.bragnan.com/operations/install)展示了如何先验证脚本及其签名，以及每个选项（`check` 仅查看；`--dry-run` 显示将要执行的操作）。
+安装脚本会询问域名、检查机器、在缺少 Docker 时询问是否安装、与机器上已有的服务并存安装、获取证书、创建首位管理员，最后给出要打开的地址。希望在运行前先检查？[安装指南](https://docs.bragnan.com/operations/install) 介绍了如何先验证脚本及其签名，以及每个选项（`check` 仅检查；`--dry-run` 显示将要执行的操作）。
 
-| | 单个容器 | 安装程序 |
+| | 单容器 | 安装脚本 |
 |---|---|---|
-| 需要 | 任意容器引擎 | Linux，Docker 与 Compose（提供） |
-| HTTPS | 您的代理或平台 | Caddy，或您的代理 |
+| 需要 | 任意容器引擎 | Linux、Docker 与 Compose（可代为安装） |
+| HTTPS | 您的代理或平台 | Caddy 或您的代理 |
 | 代码沙箱、浏览器、语音 | 否 | 是 |
-| 服务逐一加固 | 否 | 是 |
+| 逐个加固服务 | 否 | 是 |
 
 **Coolify**、**Dokploy** 和 **OpenShip** 的模板位于 [`deploy/platforms`](deploy/platforms)：请参阅[平台指南](docs/operations/platforms.md)。
 
-空闲时，四个服务总共使用约 150 MiB 内存；请参阅[资源使用](docs/operations/resources.md)了解空闲和负载下的测量数据。
+四个服务在空闲状态下合计占用约 150 MiB 内存；有关空闲和负载下的测量数据，请参阅[资源占用](docs/operations/resources.md)。
 
 <!-- from a79f434873e9 -->
 ## 从其他助手迁移
@@ -114,7 +123,7 @@ get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会�
 
 它支持读取24种：**OpenClaw、Hermes Agent、Claude Code、ChatGPT、Claude、Gemini**、Grok、DeepSeek、Mistral、Perplexity、OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、LibreChat、LobeHub、AnythingLLM、Khoj、Goose、Jan和Chatbox。您现有的内容会在导入前备份，导入可以撤销，自动化功能会以暂停状态导入。原始存档会以加密方式保留，直到您删除它。[指南](docs/guide/import-from-another-assistant.md)说明了如何从每种助手中获取文件，以及其中一些助手会遗漏哪些内容。
 
-<!-- from aa566601c961 -->
+<!-- from b994173df60e -->
 ## 功能概览
 
 - **看得见的记忆。** 所学内容按主题和项目分类，并标注来源。您可以纠正、导出或让它遗忘；私密模式可阻止其学习。
@@ -123,6 +132,11 @@ get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会�
 - **持续追踪的目标。** 设定需达成的目标：它会逐轮推进，每轮检查进度，并在预算范围内告知您任务完成或需要您介入。
 - **自定义数据表。** 求职申请、客户、库存、开支：您自定义列，以表格、卡片、日历或图表形式呈现。助手和自动化流程可填充数据、统计计数，且不会重复录入。支持导入CSV、Excel文件及Notion、Airtable导出数据。
 - **从录音到笔记。** 上传会议或语音备忘录：语音内容会按时间轴转录成文字，然后自动总结，包含决策事项和待办任务。
+- **视频通话的笔记。** 提供Google Meet、Zoom、Teams或Jitsi通话的链接并批准后，一个自称AI的访客会加入、收听并做笔记。不保留声音。实验性功能，默认关闭。
+- **区分声音。** 录音或通话的笔记可标明是哪个声音在说话，这一切在您自己的服务器上完成。
+- **笔记与文件合一。** 笔记可互相引用并带有评论，多人可同时在同一共享空间的同一文件中协作写作。
+- **自动归档的文件。** Bragnan 生成的内容以及您发送给它的内容，会根据您的规则和习惯自动归入相应文件夹。文件永久删除前，会显示其被引用的位置。
+- **您的银行与健康数据，仅读取。** 询问您的支出或睡眠情况。Bragnan无法支付或转账，健康数据除非您允许，否则不会发送到任何在线模型。实验性功能，默认关闭。
 - **重新提问并比较。** 修改您发送的消息，Bragnan 会基于修改后的内容回答，同时保留原始版本。将同一问题发给多个模型，并排阅读它们的回答，同时显示每个模型的成本。
 - **口译员。** 两个语言不通的人各自说自己的语言：Bragnan 用另一种语言书写和说出，并且不保留任何记忆。
 - **电话式对话。** 使用您自选的实时模型，它能即时响应并在您说话时自动静音，您还可向其展示摄像头或屏幕画面。经您批准后，它还能代拨电话。两项功能均为实验性，默认关闭。
@@ -133,13 +147,18 @@ get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会�
 - **安全保险库。** 登录凭据、API密钥、笔记和一次性验证码，使用实例密钥加密，通过代理供助手调用，代理不会向助手泄露密钥内容。
 - **沙盒与浏览器。** 代码在隔离容器中运行；浏览器也在其中运行，您可通过实时视图接管操作进行登录。
 - **应用与MCP支持。** 经审核权限的签名WebAssembly应用及注册表、Rust SDK、助手为您编写和测试的应用，以及基于HTTP或stdio的MCP服务器。
+- **包。** 为单一目的整合的技能、自动化和连接，一键添加：自由职业、学习、求职。只取您需要的，或制作自己的包并分享给他人。
+- **与您的代理协作的代理。** 您的助手将工作交给您自己计算机上的编码代理（如 Claude Code 或 Codex），并询问其他使用 A2A 协议的代理。在您的代码编辑器中，Bragnan 是代理之一。默认关闭。
 - **直观可交互的答案。** 以卡片形式呈现，包含图表、表格、地图和示意图，以及滑块、表单和选择按钮，一键即可响应。零件、机器人或模拟运动以3D形式展示，可旋转查看和回放。同时提出多个问题：每个主题的卡片并列显示在球体旁。
 - **自我认知能力。** 询问Bragnan能做什么：它会告知已就绪的功能、未启用的功能及启用方法，其回答会链接到应用对应界面。管理员可通过语音指令修改设置。
 - **从工作中学习。** 处理复杂请求后，它会将有效方法保存为技能，并修正导致错误的技能。变更可自动应用或等待您确认，所有历史文本均可回溯恢复。
+- **演示一次。** 共享一个窗口，完成操作并说明您做了什么：Bragnan 会将其制作为技能。实验性功能，默认关闭。
 - **预算内深度研究。** 可搜索网页和学术论文，阅读PDF及办公文档，并行派遣辅助工具并实时报告进度；每个请求可独立设置预算和时间限制，运行中可动态调整。科学工具包（数据、R语言、CAD、化学、生物学等）为工坊提供专业领域工具。
 - **角色与自主权限。** 角色定义每位用户的操作权限和预算额度；三种模式（从谨慎到自由）控制助手无需确认即可执行的操作范围，所有设置均可随时调整。
 - **双重审核。** 在无需询问即可执行的操作中，每项重要操作均会事先对照您的请求进行审核。隐藏在页面和邮件中的指令会被清除，密钥和卡号未经您确认绝不外泄，您的个人数据可对模型服务商隐藏。
+- **您自己的检查。** 您编写的简短程序可在操作前后运行。它们可以让助手询问、拒绝或隐藏所读内容的一部分；它们绝不允许更多权限。
 - **全平台覆盖。** Web应用、手机应用、浏览器扩展及终端命令，均直接与您的实例配对；可从手机任意应用分享内容；支持22种聊天应用，包括Telegram、WhatsApp、Signal、Slack、Teams、Matrix、IRC、XMPP、LINE、Zalo、飞书、钉钉等；支持ntfy、Gotify、Pushover或自定义签名Webhook通知；支持浏览器端或服务器端语音，以及电脑任意程序的听写功能。支持22种语言，涵盖英语、阿拉伯语、中文和乌克兰语。
+- **在您的群组和主屏幕上。** 聊天应用中的群组可与一个共享空间关联，其成员可在那里询问该空间的文件和任务。手机小组件可询问Bragnan并显示待办事项。
 - **为运维而生。** 健康中心、统计面板、Prometheus指标、签名更新通知、加密备份与安全恢复。
 - **家庭或企业皆宜。** 家庭服务器无需开放端口即可访问。团队可使用OpenID Connect、SAML或LDAP登录，其目录可自动创建和关闭账户。程序和浏览器可运行在您的其他机器上，每个请求的时间和成本可上报至Langfuse或任何OpenTelemetry工具。
 
@@ -254,14 +273,17 @@ Bragnan 掌握着您的邮件、文件和资金的密钥，因此其设计遵循
 
 **<https://docs.bragnan.com>**：安装指南、设置助手、各功能详解、模型与成本、备份与恢复、设备配对、应用开发、API 接口、安全机制及架构说明。文档源码位于 [`docs/`](docs) 目录；运行 `make docs-dev` 可在本地启动文档服务。
 
-<!-- from adb58dea2bde -->
+<!-- from 291032325f74 -->
 ## 社区
 
 - **[Discord](https://discord.gg/mxJagshw8j)**：提问、获取安装帮助、展示您的作品。
-- **[GitHub Issues](https://github.com/ndnci/bragnan/issues)**：报告错误或提出建议。安全问题请通过 [SECURITY.md](SECURITY.md) 提交，切勿公开提交 Issue。
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**：如果 Bragnan 对您有用，可以向开发它的组织 NDNCI 一次性或按月捐助。
+- **[Reddit](https://www.reddit.com/r/bragnan/)**：与使用 Bragnan 的人讨论 Bragnan。
+- **[X](https://x.com/bragnan_)** 和 **[Facebook](https://www.facebook.com/bragnan.agent)**：项目动态。
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**：报告错误或提出想法。安全问题请通过
+  [SECURITY.md](SECURITY.md) 反馈，切勿在公开 issue 中提出。
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**：如果您觉得有用，可以向 NDNCI（开发 Bragnan 的组织）一次性或每月捐赠。
 
-在应用中，这三项均位于 **我的 Bragnan → 支持** 中。
+在应用中，以上各项均位于 **My Bragnan → Support**。
 
 <!-- from 0d743703ccfd -->
 ## 贡献

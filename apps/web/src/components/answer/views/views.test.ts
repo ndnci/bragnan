@@ -17,6 +17,7 @@ import {
 import { withLimits } from "@bragnan/i18n/limits";
 import catalog from "@bragnan/i18n/messages/en.json";
 import colors from "../../../../../../contracts/answer-colors.json";
+import { modelChoiceKeys } from "@/lib/api";
 import { Markdown } from "../../Markdown";
 import { AnswerValues } from "../context";
 import { Chart } from "./Chart";
@@ -41,7 +42,14 @@ const html = (content: ReactNode, ask?: (text: string) => void) => {
     } as never,
     answer,
   );
-  const page = createElement(QueryClientProvider, { client: new QueryClient() }, intl);
+  const client = new QueryClient();
+  // The model that would answer can think longer: this is proposed only then.
+  client.setQueryData(modelChoiceKeys.place(null), {
+    allowed: true,
+    models: [],
+    thinking: { allowed: true, usual: { quick: true, deep: true } },
+  } as never);
+  const page = createElement(QueryClientProvider, { client }, intl);
   const out = renderToStaticMarkup(createElement(MantineProvider, null, page));
   expect(missing).toEqual([]);
   return out.replace(/<style[^>]*>.*?<\/style>/gs, "");

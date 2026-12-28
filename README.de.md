@@ -55,25 +55,35 @@
 
 Bragnan ist ein Assistent, den du selbst hostest. Er merkt sich, was dir wichtig ist, arbeitet mit deinen Dateien, Aufgaben, Kalender und E‑Mails und fragt nach, bevor er etwas mit Außenwirkung tut. Er läuft auf einem Linux‑Server mit Docker, bewahrt deine Daten in deiner PostgreSQL und deinen Volumes auf und spricht mit den Modellanbietern, die du anbindest: gehostete mit deinen eigenen Schlüsseln oder Ollama auf deiner eigenen Hardware. Er sendet nichts über dich oder dein Tun an die Leute, die ihn entwickeln. Wenn du zustimmst, wenn er fragt, teilt er ihnen einmal pro Woche mit, dass eine weitere Installation existiert: [eine Zufallszahl und ihre Version](docs/operations/install-count.md), sonst nichts.
 
-<!-- from a87c3da18d78 -->
+<!-- from a767f3b6ffd7 -->
+## Sieh es dir in 30 Sekunden an
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Sieh dir das Video von Bragnan an: die Kugel und ihr Hologramm in Aktion, 30 Sekunden, mit Ton" width="800"></a>
+</p>
+
+<!-- from a2811940f50b -->
 ## Schnellstart
 
-**[Probiere die Demo](https://docs.bragnan.com/demo/)** zuerst in deinem Browser aus: die echte Oberfläche mit
+**[Probier die Demo aus](https://docs.bragnan.com/demo/)** – zuerst im Browser: die echte Oberfläche mit
 fiktiven Daten, nichts zu installieren.
 
-**Lieber keinen Server betreiben?** [Bragnan Cloud](https://www.bragnan.com) ist das verwaltete Hosting derselben
-Open-Source-Software: für dich installiert, aktualisiert und gesichert. Selbsthosting bleibt kostenlos und
+**Lieber keinen Server betreiben?** [Bragnan Cloud](https://www.bragnan.com) ist das Managed Hosting
+derselben Open-Source-Software: für dich installiert, aktualisiert und gesichert. Selbsthosting bleibt kostenlos und
 vollständig; nichts in diesem Repository hängt vom gehosteten Dienst ab.
 
-**Probiere es mit einem Befehl** aus, mit Docker auf jedem Rechner: PostgreSQL, die API, der Worker und die
+**Probier es mit einem einzigen Befehl aus**, mit Docker auf jeder Maschine: PostgreSQL, die API, der Worker und die
 Web-App in einem Container, alles in einem Volume.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
 Öffne dann `http://localhost:3000`. Siehe [Alles in einem Container](docs/operations/all-in-one.md).
+
+**Auf deinem eigenen PC**, ohne einen Server mieten zu müssen: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) oder [Linux](docs/operations/install-linux.md).
 
 **Auf einem Server, mit deiner Domain und HTTPS:**
 
@@ -83,34 +93,33 @@ curl -fsSL https://get.bragnan.com | sudo bash
 
 <details><summary>get.bragnan.com antwortet nicht?</summary>
 
-Derselbe Installer, direkt vom aktuellen Release auf GitHub:
+Derselbe Installer, direkt aus dem neuesten Release auf GitHub:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com leitet nur auf diese Datei weiter, und der Installer prüft sich ohnehin gegen die
-`SHA256SUMS` des Releases.
+get.bragnan.com leitet nur auf diese Datei weiter, und der Installer gleicht sich in jedem Fall mit der
+`SHA256SUMS` des Releases ab.
 </details>
 
 Der Installer fragt nach der Domain, prüft die Maschine, bietet an, Docker zu installieren, falls es fehlt,
-installiert neben allem, was dort bereits läuft, holt ein Zertifikat, erstellt den ersten Administrator
-und endet mit der zu öffnenden Adresse. Lieber vorher prüfen? Die
-[Installationsanleitung](https://docs.bragnan.com/operations/install) zeigt, wie man das Skript und seine Signatur zuerst
-überprüft, sowie alle Optionen (`check` schaut nur; `--dry-run` zeigt, was es tun würde).
+installiert neben allem, was dort bereits läuft, holt ein Zertifikat, legt den ersten Administrator an und nennt am Ende die Adresse, die du öffnen musst. Willst du vorher prüfen? Die
+[Installationsanleitung](https://docs.bragnan.com/operations/install) zeigt, wie du das Skript
+und seine Signatur vorher prüfst, und listet alle Optionen auf (`check` schaut nur; `--dry-run` zeigt, was es tun würde).
 
 | | Ein Container | Installer |
 |---|---|---|
-| Benötigt | eine beliebige Container-Engine | Linux, Docker mit Compose (wird angeboten) |
-| HTTPS | dein Proxy oder deine Plattform | Caddy, oder dein Proxy |
-| Code-Sandbox, Browser, Sprache | nein | ja |
+| Voraussetzungen | eine beliebige Container-Engine | Linux, Docker mit Compose (wird angeboten) |
+| HTTPS | dein Proxy oder deine Plattform | Caddy oder dein Proxy |
+| Code-Sandbox, Browser, Sprachfunktion | nein | ja |
 | Dienste einzeln gehärtet | nein | ja |
 
 Vorlagen für **Coolify**, **Dokploy** und **OpenShip** findest du in
-[`deploy/platforms`](deploy/platforms): siehe [die Plattform-Anleitung](docs/operations/platforms.md).
+[`deploy/platforms`](deploy/platforms): siehe [die Anleitung zu den Plattformen](docs/operations/platforms.md).
 
-Im Ruhezustand verbrauchen die vier Dienste zusammen etwa 150 MiB Arbeitsspeicher; siehe
-[Ressourcennutzung](docs/operations/resources.md) für Messungen im Ruhezustand und unter Last.
+Im Ruhezustand nutzen die vier Dienste zusammen etwa 150 MiB Arbeitsspeicher; siehe
+[Ressourcenverbrauch](docs/operations/resources.md) für Messwerte im Ruhezustand und unter Last.
 
 <!-- from a79f434873e9 -->
 ## Wechsel von einem anderen Assistenten
@@ -126,7 +135,7 @@ Es liest 24 davon: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemin
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan und  
 Chatbox. Was du hast, wird kurz zuvor gesichert, ein Import kann rückgängig gemacht werden, und Automatisierungen kommen pausiert an. Das ursprüngliche Archiv wird verschlüsselt aufbewahrt, bis du es löschst. Der [Leitfaden](docs/guide/import-from-another-assistant.md) erklärt, wie du die Datei von jedem einzelnen bekommst und was einige davon nicht enthalten.
 
-<!-- from aa566601c961 -->
+<!-- from b994173df60e -->
 ## Was es macht
 
 - **Gedächtnis, das du sehen kannst.** Was es lernt, wird unter Themen und Projekten abgelegt, mit Herkunftsangabe. Du korrigierst es, exportierst es oder lässt es vergessen; der Privatmodus verhindert, dass es lernt.
@@ -135,6 +144,11 @@ Chatbox. Was du hast, wird kurz zuvor gesichert, ein Import kann rückgängig ge
 - **Ziele, die es im Auge behält.** Sage, was erreicht werden muss: es arbeitet Zug um Zug, prüft nach jedem und sagt dir, wenn es fertig ist oder wenn es dich braucht – innerhalb deines Budgets.
 - **Eigene Tabellen.** Bewerbungen, Interessenten, Lagerbestand, Ausgaben: die Spalten, die du wählst, angezeigt als Tabelle, Karten, Kalender oder Diagramm. Der Assistent und deine Automatisierungen füllen sie, zählen darin und fügen nie dasselbe zweimal hinzu. CSV- und Excel-Dateien sowie Exporte von Notion und Airtable kommen herein.
 - **Von der Aufnahme zu den Notizen.** Hänge ein Meeting oder eine Sprachnotiz an: Gesagtes wird mit Zeitstempeln verschriftlicht, dann zusammengefasst, mit Beschlüssen und Aufgaben.
+- **Die Notizen eines Videoanrufs.** Gib den Link eines Google Meet-, Zoom-, Teams- oder Jitsi-Anrufs und gib ihn frei: ein Gast, der sagt, dass er eine KI ist, kommt herein, hört zu und macht die Notizen. Kein Ton wird gespeichert. Experimentell und standardmäßig ausgeschaltet.
+- **Stimmen unterscheiden.** Die Notizen einer Aufnahme oder eines Anrufs können sagen, welche Stimme spricht, berechnet auf deinem eigenen Server.
+- **Notizen und Dateien zusammen.** Notizen nennen sich gegenseitig und tragen Kommentare, und mehrere Personen schreiben gleichzeitig in derselben Datei eines gemeinsamen Arbeitsbereichs.
+- **Dateien, die sich selbst wegräumen.** Was Bragnan erstellt und was du ihm sendest, landet jeweils in einem eigenen Ordner, nach deinen Regeln und Gewohnheiten. Bevor eine Datei endgültig gelöscht wird, siehst du, wo sie verwendet wird.
+- **Deine Bank und deine Gesundheit, nur lesend.** Frage, was du ausgegeben hast oder wie du geschlafen hast. Bragnan kann nicht bezahlen oder Geld bewegen, und Gesundheitsdaten gelangen in kein Online-Modell, es sei denn, du erlaubst es. Experimentell und standardmäßig ausgeschaltet.
 - **Nochmal fragen und vergleichen.** Ändere eine gesendete Nachricht und Bragnan antwortet von dort aus, die erste Version bleibt daneben erhalten. Gib dieselbe Frage mehreren Modellen und lies ihre Antworten nebeneinander, mit den Kosten jedes einzelnen.
 - **Ein Dolmetscher.** Zwei Personen, die keine gemeinsame Sprache teilen, sprechen jeweils ihre eigene: Bragnan schreibt und spricht es in der anderen und behält nichts davon.
 - **Reden wie am Telefon.** Mit einem eigenen Echtzeit-Modell antwortet es sofort und stoppt, wenn du sprichst, und du kannst ihm deine Kamera oder deinen Bildschirm zeigen. Es kann auch eine Nummer für dich anrufen, sobald du den Anruf freigegeben hast. Beides ist experimentell und zunächst ausgeschaltet.
@@ -145,13 +159,18 @@ Chatbox. Was du hast, wird kurz zuvor gesichert, ein Import kann rückgängig ge
 - **Ein Tresor.** Anmeldedaten, API-Schlüssel, Notizen und Einmalcodes, verschlüsselt mit dem Schlüssel der Instanz, vom Assistenten über einen Vermittler genutzt, der ihm das Geheimnis nie zeigt.
 - **Eine Sandbox und ein Browser.** Code läuft in abgeschotteten Containern; der Browser läuft dort auch, und du kannst von einer Live-Ansicht aus übernehmen, um dich anzumelden.
 - **Apps und MCP.** Signierte WebAssembly-Apps mit geprüften Berechtigungen und Registrierungen, ein Rust-SDK, Apps, die der Assistent für dich schreibt und testet, und MCP-Server über HTTP oder stdio.
+- **Packs.** Skills, Automatisierungen und Verbindungen für einen Zweck, auf einmal hinzugefügt: selbstständige Arbeit, Studium, Jobsuche. Nimm nur, was du willst, oder erstelle dein eigenes Pack und gib es anderen.
+- **Agenten, die mit deinen zusammenarbeiten.** Dein Assistent gibt Arbeit an den Coding-Agenten deines eigenen Computers weiter, wie Claude Code oder Codex, und befragt die Agenten anderer, die A2A sprechen. In deinem Code-Editor ist Bragnan einer der Agenten. Standardmäßig ausgeschaltet.
 - **Antworten, die du sehen und nutzen kannst.** Angeordnet in einer Karte, mit Diagrammen, Tabellen, Karten und Grafiken, sowie Schiebereglern, Formularen und Auswahlmöglichkeiten, die mit einem Druck antworten. Ein Teil, ein Roboter oder eine simulierte Bewegung wird in 3D angezeigt, zum Drehen und Abspielen. Frage mehrere Dinge auf einmal: jedes Thema hat seine Karte neben der Sphäre.
 - **Es kennt sich selbst.** Frage, was Bragnan kann: es sagt, was bereit ist, was ausgeschaltet ist und wie man es bekommt, und seine Antworten verlinken zu den Bildschirmen der App. Administratoren ändern Einstellungen durch Fragen.
 - **Es lernt aus seiner Arbeit.** Nach einer schwierigen Anfrage behält es, was funktioniert hat, als Skill und korrigiert den Skill, der es in die Irre geführt hat. Änderungen werden automatisch übernommen oder warten auf dich, wie du wählst, und jeder frühere Text kann wiederhergestellt werden.
+- **Zeig es einmal.** Teile ein Fenster, erledige die Arbeit und sag, was du tust: Bragnan macht einen Skill daraus. Experimentell und standardmäßig ausgeschaltet.
 - **Tiefenrecherche, innerhalb eines Budgets.** Es durchsucht das Web und wissenschaftliche Arbeiten, liest PDFs und Office-Dokumente, sendet Helfer nebeneinander und berichtet unterwegs; jede Anfrage kann ihr eigenes Budget und ihre eigene Zeit haben, die während des Laufs geändert werden können. Wissenschaftskits (Daten, R, CAD, Chemie, Biologie…) geben seiner Werkstatt die Werkzeuge eines Fachgebiets.
 - **Rollen und Autonomie.** Rollen legen fest, was jede Person tun und ausgeben darf; drei Modi, von vorsichtig bis frei, legen fest, wie viel der Assistent ohne Nachfrage tun darf, und alles bleibt anpassbar.
 - **Überwacht durch einen zweiten Blick.** Wo es ohne Nachfrage handelt, wird jede gewichtige Aktion vorher mit deiner Anfrage verglichen. In Seiten und E-Mails versteckte Anweisungen werden herausgefiltert, Schlüssel und Kartennummern gehen nie ohne dich hinaus, und deine persönlichen Daten können vor dem Dienst deines Modells verborgen werden.
+- **Deine eigenen Prüfungen.** Kurze Programme von dir laufen vor oder nach einer Aktion. Sie können bewirken, dass der Assistent nachfragt oder ablehnt, oder einen Teil des Gelesenen verbergen; mehr erlauben sie nie.
 - **Überall, wo du bist.** Die Web-App, eine Telefon-App, eine Browsererweiterung und ein Befehl für dein Terminal, direkt mit deiner Instanz verbunden; was du mit ihr aus jeder App deines Telefons teilst; 22 Chat-Apps, von Telegram, WhatsApp, Signal, Slack, Teams und Matrix bis zu IRC, XMPP, LINE, Zalo, Feishu und DingTalk; Benachrichtigungen in ntfy, Gotify, Pushover oder einem signierten Webhook von dir; Sprache im Browser oder auf dem Server und Diktat in jedem Programm deines Computers. In 22 Sprachen, von Englisch bis Arabisch, Chinesisch und Ukrainisch.
+- **In deinen Gruppen und auf deinem Startbildschirm.** Eine Gruppe einer Chat-App kann sich auf einen gemeinsamen Arbeitsbereich beziehen, und ihre Mitglieder fragen dort nach seinen Dateien und Aufgaben. Widgets des Telefons fragen Bragnan etwas und zeigen, was wartet.
 - **Gebaut, um betrieben zu werden.** Ein Gesundheitscenter, Statistiken, Prometheus-Metriken, signierte Update-Hinweise, verschlüsselte Sicherungen und sichere Wiederherstellungen.
 - **Zu Hause oder in einem Unternehmen.** Ein Server zu Hause wird erreicht, ohne einen Port zu öffnen. Ein Team meldet sich mit OpenID Connect, SAML oder LDAP an, und sein Verzeichnis erstellt und schließt die Konten. Programme und Browser können auf deinen anderen Rechnern laufen, und die Zeit und Kosten jeder Anfrage können an Langfuse oder ein beliebiges OpenTelemetry-Tool gehen.
 
@@ -275,15 +294,17 @@ Schwachstellen vertraulich, wie in [SECURITY.md](SECURITY.md) beschrieben.
 Funktion, Modelle und Kosten, Backups und Wiederherstellungen, Geräte koppeln, Apps schreiben, die API, Sicherheit
 und Architektur. Die Quellen sind in [`docs/`](docs); `make docs-dev` stellt sie lokal bereit.
 
-<!-- from adb58dea2bde -->
+<!-- from 291032325f74 -->
 ## Community
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: Stelle eine Frage, hol dir Hilfe bei der Installation oder zeig, was du gebaut hast.
+- **[Discord](https://discord.gg/mxJagshw8j)**: Stell eine Frage, hol dir Hilfe bei der Installation und zeig, was du gemacht hast.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: Tausch dich mit anderen, die es nutzen, über Bragnan aus.
+- **[X](https://x.com/bragnan_)** und **[Facebook](https://www.facebook.com/bragnan.agent)**: die Neuigkeiten aus dem Projekt.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: Melde einen Fehler oder schlag eine Idee vor. Ein Sicherheitsproblem meldest du über
-  [SECURITY.md](SECURITY.md), niemals über ein öffentliches Issue.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Spende einmalig oder jeden Monat an NDNCI, die Organisation, die Bragnan entwickelt, wenn es dir nützt.
+  [SECURITY.md](SECURITY.md), niemals in einem öffentlichen Issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Spende einmalig oder monatlich an NDNCI, die Organisation, die Bragnan entwickelt, wenn es dir hilft.
 
-In der App findest du alle drei unter **Mein Bragnan → Support**.
+In der App findest du sie alle unter **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Mitwirken

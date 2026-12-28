@@ -213,6 +213,7 @@ pub struct Use {
 pub async fn used_by(tx: &mut Tx, id: Uuid) -> Result<Vec<Use>, Error> {
     sqlx::query_as(
         "SELECT 'api' AS kind, id, name FROM api_connections WHERE secret_id = $1
+             OR EXISTS (SELECT 1 FROM jsonb_each(setup -> 'secret_headers') h WHERE h.value ->> 'item' = $1::text)
          UNION
          SELECT 'automation', a.id, a.name FROM automation_sign_ins s JOIN automations a ON a.id = s.automation_id
          WHERE s.secret_id = $1

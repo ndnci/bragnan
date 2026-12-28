@@ -62,21 +62,35 @@ maskinvare. Den sender ingenting om deg eller hva du gjør til de som lager den.
 forteller den dem én gang i uken at én installasjon til finnes: [et tilfeldig tall og dens
 versjon](docs/operations/install-count.md), ingenting annet.
 
-<!-- from a87c3da18d78 -->
-## Rask start
+<!-- from a767f3b6ffd7 -->
+## Se det på 30 sekunder
 
-**[Prøv demoen](https://docs.bragnan.com/demo/)** først, i nettleseren din: det virkelige grensesnittet med fiktive data, ingenting å installere.
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Se videoen av Bragnan: sfæren og hologrammet i aksjon, 30 sekunder, med lyd" width="800"></a>
+</p>
 
-**Vil du helst ikke kjøre en server?** [Bragnan Cloud](https://www.bragnan.com) er den administrerte hostingen av denne samme åpen kildekode-programvaren: installert, oppdatert og sikkerhetskopiert for deg. Selvhosting forblir gratis og komplett; ingenting i dette repositoriet er avhengig av den hostede tjenesten.
+<!-- from a2811940f50b -->
+## Hurtigstart
 
-**Prøv det med én kommando**, med Docker på hvilken som helst maskin: PostgreSQL, API-en, workeren og webappen i én container, alt i ett volum.
+**[Prøv demoen](https://docs.bragnan.com/demo/)** først, i nettleseren: det ekte grensesnittet med
+fiktive data, ingenting å installere.
+
+**Vil du helst slippe å kjøre en server?** [Bragnan Cloud](https://www.bragnan.com) er den administrerte
+hostingen av denne samme programvaren med åpen kildekode: installert, oppdatert og sikkerhetskopiert for deg. Selvhosting forblir gratis og
+komplett; ingenting i dette repositoriet avhenger av den hostede tjenesten.
+
+**Prøv det med én kommando**, med Docker på en hvilken som helst maskin: PostgreSQL, API-et, arbeideren og
+nettappen i én container, alt i ett volum.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
 Åpne deretter `http://localhost:3000`. Se [Alt i én container](docs/operations/all-in-one.md).
+
+**På din egen PC**, uten å leie server: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) eller [Linux](docs/operations/install-linux.md).
 
 **På en server, med ditt domene og HTTPS:**
 
@@ -84,29 +98,37 @@ docker exec -it bragnan bragnan admin create --email you@example.org --name "You
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>get.bragnan.com svarer ikke?</summary>
+<details><summary>Svarer ikke get.bragnan.com?</summary>
 
-Den samme installatøren, direkte fra den siste utgivelsen på GitHub:
+Det samme installasjonsprogrammet, rett fra den nyeste utgivelsen på GitHub:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com omdirigerer bare til den filen, og installatøren sjekker seg selv mot utgivelsens `SHA256SUMS` uansett.
+get.bragnan.com omdirigerer bare til den filen, og installasjonsprogrammet kontrollerer seg selv mot
+utgivelsens `SHA256SUMS` uansett.
 </details>
 
-Installatøren spør om domenet, sjekker maskinen, tilbyr å installere Docker hvis det mangler, installerer ved siden av det som allerede kjører der, henter et sertifikat, oppretter den første administratoren og avslutter med adressen du skal åpne. Foretrekker du å sjekke før du kjører? [Installasjonsguiden](https://docs.bragnan.com/operations/install) viser hvordan du verifiserer skriptet og signaturen først, og alle alternativer (`check` ser bare; `--dry-run` viser hva det ville gjort).
+Installasjonsprogrammet spør etter domenet, sjekker maskinen, tilbyr å installere Docker hvis det mangler,
+installerer ved siden av det som allerede kjører der, skaffer et sertifikat, oppretter den første administratoren
+og avslutter med adressen du skal åpne. Foretrekker du å sjekke før du kjører? 
+[Installasjonsveiledningen](https://docs.bragnan.com/operations/install) viser hvordan du verifiserer skriptet
+og signaturen først, og alle alternativene (`check` bare ser; `--dry-run` viser hva det ville
+gjøre).
 
-| | Én container | Installatør |
+| | Én container | Installasjonsprogram |
 |---|---|---|
-| Behov | en hvilken som helst containermotor | Linux, Docker med Compose (tilbys) |
+| Krever | en hvilken som helst containermotor | Linux, Docker med Compose (tilbys) |
 | HTTPS | din proxy eller plattform | Caddy, eller din proxy |
 | Kodesandkasse, nettleser, tale | nei | ja |
-| Tjenester herdet én etter én | nei | ja |
+| Tjenester herdet én for én | nei | ja |
 
-Maler for **Coolify**, **Dokploy** og **OpenShip** finnes i [`deploy/platforms`](deploy/platforms): se [plattformguiden](docs/operations/platforms.md).
+Maler for **Coolify**, **Dokploy** og **OpenShip** ligger i
+[`deploy/platforms`](deploy/platforms): se [plattformveiledningen](docs/operations/platforms.md).
 
-I hvile bruker de fire tjenestene omtrent 150 MiB minne til sammen; se [Ressursbruk](docs/operations/resources.md) for målinger i hvile og under belastning.
+I hvile bruker de fire tjenestene til sammen omtrent 150 MiB minne; se
+[Ressursbruk](docs/operations/resources.md) for målinger i hvile og under belastning.
 
 <!-- from a79f434873e9 -->
 ## Flytte fra en annen assistent
@@ -124,7 +146,7 @@ Chatbox. Det du har blir sikkerhetskopiert rett før, en import kan angres, og a
 bevares, kryptert, til du sletter det. [Veiledningen](docs/guide/import-from-another-assistant.md) forklarer hvordan du får filen
 fra hver enkelt, og hva noen av dem utelater fra den.
 
-<!-- from aa566601c961 -->
+<!-- from b994173df60e -->
 ## Hva den gjør
 
 - **Hukommelse du kan se.** Det den lærer, arkiveres under emner og prosjekter, med kilden. Du retter det, eksporterer det eller får den til å glemme; privatmodus hindrer den i å lære.
@@ -133,6 +155,11 @@ fra hver enkelt, og hva noen av dem utelater fra den.
 - **Mål den holder seg til.** Si hva som skal oppnås: den jobber runde etter runde, sjekker etter hver eneste, og forteller deg når den er ferdig eller når den trenger deg, innenfor budsjettet ditt.
 - **Dine egne tabeller.** Jobbsøknader, potensielle kunder, lager, utgifter: kolonnene du velger, vist som en tabell, kort, en kalender eller et diagram. Assistenten og dine automatiseringer fyller dem, teller i dem og legger aldri til det samme to ganger. CSV- og Excel-filer, og eksporter fra Notion og Airtable, kommer inn.
 - **Fra et opptak til notater.** Legg ved et møte eller en talemelding: det som sies, skrives ned med tidsstempler, deretter oppsummeres, med det som ble bestemt og oppgavene som skal gjøres.
+- **Notatene fra en videosamtale.** Gi lenken til en Google Meet-, Zoom-, Teams- eller Jitsi-samtale og godkjenn den: en gjest som sier den er en AI, kommer inn, lytter og lager notatene. Ingen lyd blir lagret. Eksperimentell, og av som standard.
+- **Stemmer skilles.** Notatene fra et opptak eller en samtale kan si hvilken stemme som snakker, utregnet på din egen server.
+- **Notater og filer sammen.** Notater navngir hverandre og har kommentarer, og flere personer skriver i den samme filen i et delt rom samtidig.
+- **Filer som legger seg bort.** Det Bragnan lager og det du sender den går hver til sin egen mappe, etter dine regler og vaner. Før en fil slettes for godt, ser du hvor den brukes.
+- **Banken din og helsen din, kun lesing.** Spør hva du brukte eller hvordan du sov. Bragnan kan ikke betale eller flytte penger, og helsedata går ikke til noen nettmodell med mindre du tillater det. Eksperimentell, og av som standard.
 - **Spør igjen, og sammenlign.** Endre en melding du sendte, og Bragnan svarer derfra, den første versjonen beholdes ved siden av. Gi det samme spørsmålet til flere modeller og les svarene deres side om side, med hva hver enkelt kostet.
 - **En tolk.** To personer som ikke deler et språk, snakker hvert sitt: Bragnan skriver og sier det på det andre, og husker ingenting av det.
 - **Snakk som på telefonen.** Med en sanntidsmodell av din egen, svarer den med en gang og stopper når du snakker, og du kan vise den kameraet eller skjermen din. Den kan også ringe et nummer for deg, når du har godkjent samtalen. Begge er eksperimentelle, og av som standard.
@@ -143,13 +170,18 @@ fra hver enkelt, og hva noen av dem utelater fra den.
 - **Et hvelv.** Pålogginger, API-nøkler, notater og engangskoder, kryptert med instansens nøkkel, brukt av assistenten gjennom en megler som aldri viser den hemmeligheten.
 - **En sandkasse og en nettleser.** Kode kjører i låste containere; nettleseren kjører også der, og du kan ta over fra en live-visning for å logge inn.
 - **Apper og MCP.** Signerte WebAssembly-apper med gjennomgåtte tillatelser og registre, et Rust SDK, apper assistenten skriver og tester for deg, og MCP-servere over HTTP eller stdio.
+- **Pakker.** Ferdigheter, automatiseringer og tilkoblinger for ett formål, lagt til på én gang: selvstendig næringsvirksomhet, studier, jobbsøking. Ta bare det du vil, eller lag din egen pakke og gi den til andre.
+- **Agenter som jobber med dine.** Assistenten din gir arbeid til kodeagenten på din egen datamaskin, som Claude Code eller Codex, og spør agentene til andre som snakker A2A. I kodeeditoren din er Bragnan en av agentene. Av som standard.
 - **Svar du kan se og bruke.** Lagt ut i et kort, med diagrammer, tabeller, kart og tegninger, og glidere, skjemaer og valg som svarer med et trykk. En del, en robot eller en simulert bevegelse vises i 3D, for å snu og spille av. Spør om flere ting samtidig: hvert emne har sitt kort ved siden av sfæren.
 - **Den kjenner seg selv.** Spør hva Bragnan kan gjøre: den sier hva som er klart, hva som er av og hvordan du får det, og svarene dens linker til appens skjermer. Administratorer endrer innstillinger ved å spørre.
 - **Den lærer av sitt arbeid.** Etter en vanskelig forespørsel beholder den det som fungerte som en ferdighet og retter ferdigheten som førte den på villspor. Endringer brukes selv eller venter på deg, som du velger, og enhver tidligere tekst kan settes tilbake.
+- **Vis det én gang.** Del et vindu, gjør arbeidet og si hva du gjør: Bragnan lager en ferdighet av det. Eksperimentelt, og av som standard.
 - **Dyp forskning, innenfor et budsjett.** Den søker på nettet og i vitenskapelige artikler, leser PDF- og kontordokumenter, sender hjelpere side om side og rapporterer underveis; hver forespørsel kan ha sitt eget budsjett og tid, endret mens den kjører. Vitenskapssett (data, R, CAD, kjemi, biologi…) gir verkstedet dens verktøyene til et felt.
 - **Roller og autonomi.** Roller sier hva hver person kan gjøre og bruke; tre moduser, fra forsiktig til fri, setter hvor mye assistenten kan gjøre uten å spørre, og alt forblir justerbart.
 - **Overvåket av en ekstra kontroll.** Der den handler uten å spørre, blir hver tyngre handling først sammenlignet med forespørselen din. Skjulte ordre i sider og e-poster blir tatt ut, nøkler og kortnumre sendes aldri uten deg, og dine personopplysninger kan skjules for modellens tjeneste.
+- **Dine egne sjekker.** Korte programmer av deg kjører før eller etter en handling. De kan få assistenten til å spørre, avvise eller skjule en del av det den leste; de tillater aldri mer.
 - **Overalt du er.** Nettappen, en telefonapp, en nettleserutvidelse og en kommando for terminalen din, paret direkte til instansen din; det du deler med den fra en hvilken som helst app på telefonen din; 22 chatteapper, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC, XMPP, LINE, Zalo, Feishu og DingTalk; varsler i ntfy, Gotify, Pushover eller en signert webhook av deg; tale i nettleseren eller på serveren, og diktering i et hvilket som helst program på datamaskinen din. På 22 språk, fra engelsk til arabisk, kinesisk og ukrainsk.
+- **I gruppene dine og på startskjermen din.** En gruppe i en chatteapp kan handle om et delt rom, og medlemmene spør der om filene og oppgavene. Widgets på telefonen spør Bragnan om noe og viser hva som venter.
 - **Bygget for å kjøres.** Et helsesenter, statistikk, Prometheus-metrikker, signerte oppdateringsvarsler, krypterte sikkerhetskopier og trygge gjenopprettinger.
 - **Hjemme eller i en bedrift.** En server hjemme nås uten å åpne en port. Et team logger inn med OpenID Connect, SAML
   eller LDAP, og katalogen oppretter og lukker kontoene. Programmer og nettlesere kan kjøre på andre maskiner du har, og
@@ -283,15 +315,18 @@ sårbarheter privat, som beskrevet i [SECURITY.md](SECURITY.md).
 funksjon, modeller og kostnader, sikkerhetskopiering og gjenoppretting, sammenkobling av enheter, skriving av apper, API-et, sikkerhet
 og arkitektur. Kildene ligger i [`docs/`](docs); `make docs-dev` viser dem lokalt.
 
-<!-- from adb58dea2bde -->
+<!-- from 291032325f74 -->
 ## Fellesskap
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: still et spørsmål, få hjelp med en installasjon, vis frem hva du har laget.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: rapporter en feil eller foreslå en idé. Et sikkerhetsproblem meldes via
-  [SECURITY.md](SECURITY.md), aldri via en offentlig sak.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: gi én gang eller hver måned til NDNCI, organisasjonen som lager Bragnan, hvis du har nytte av det.
+- **[Discord](https://discord.gg/mxJagshw8j)**: still et spørsmål, få hjelp med en installasjon, vis hva du har laget.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: snakk om Bragnan med dem som bruker det.
+- **[X](https://x.com/bragnan_)** og **[Facebook](https://www.facebook.com/bragnan.agent)**: nyhetene om prosjektet.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: rapporter en feil eller foreslå en idé. Et sikkerhetsproblem går gjennom
+  [SECURITY.md](SECURITY.md), aldri gjennom en offentlig sak.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: gi én gang eller hver måned til NDNCI, organisasjonen som lager
+  Bragnan, hvis det er nyttig for deg.
 
-I appen finner du alle tre under **Min Bragnan → Support**.
+I appen finner du dem alle under **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Bidra

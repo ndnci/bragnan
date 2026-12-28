@@ -42,6 +42,9 @@ Press a flame, or the number on a phone, to open **Helpers at work**:
 - a helper opens on its own steps;
 - **Stop this helper** stops it alone. The request goes on without it, and its answer says what is missing.
 
+Helpers know what the others are doing. When one finds something that changes the part of another, or spares it work, it tells them, and you
+see it in the steps of both. **My Bragnan → Assistant → Requests that work together** turns this off.
+
 In the terminal: `bragnan requests helpers`, and `--stop 3` for the third one.
 
 ## A budget and a time for one request

@@ -48,12 +48,16 @@ x-server-env: &server-env
   BRAGNAN_FEATURE_SCIM: ${BRAGNAN_FEATURE_SCIM:-}
   BRAGNAN_FEATURE_ANSWER_LINKS: ${BRAGNAN_FEATURE_ANSWER_LINKS:-}
   BRAGNAN_FEATURE_PUBLIC_APPS: ${BRAGNAN_FEATURE_PUBLIC_APPS:-}
+  BRAGNAN_FEATURE_GROUP_SPACES: ${BRAGNAN_FEATURE_GROUP_SPACES:-}
   BRAGNAN_FEATURE_MORNING_BRIEF: ${BRAGNAN_FEATURE_MORNING_BRIEF:-}
   BRAGNAN_FEATURE_READ_SCANS: ${BRAGNAN_FEATURE_READ_SCANS:-}
   BRAGNAN_FEATURE_KEPT_FOLDERS: ${BRAGNAN_FEATURE_KEPT_FOLDERS:-}
   BRAGNAN_FEATURE_MEMORY_TIDY: ${BRAGNAN_FEATURE_MEMORY_TIDY:-}
   BRAGNAN_FEATURE_CONTACTS: ${BRAGNAN_FEATURE_CONTACTS:-}
+  BRAGNAN_FEATURE_BANK_ACCOUNTS: ${BRAGNAN_FEATURE_BANK_ACCOUNTS:-}
+  BRAGNAN_FEATURE_HEALTH_DATA: ${BRAGNAN_FEATURE_HEALTH_DATA:-}
   BRAGNAN_FEATURE_EDIT_MESSAGES: ${BRAGNAN_FEATURE_EDIT_MESSAGES:-}
+  BRAGNAN_FEATURE_ADVICE: ${BRAGNAN_FEATURE_ADVICE:-}
   BRAGNAN_FEATURE_COMPARE_MODELS: ${BRAGNAN_FEATURE_COMPARE_MODELS:-}
   BRAGNAN_FEATURE_OFFICE_FILES: ${BRAGNAN_FEATURE_OFFICE_FILES:-}
   BRAGNAN_FEATURE_OUTSIDE_MEDIA: ${BRAGNAN_FEATURE_OUTSIDE_MEDIA:-}
@@ -63,6 +67,8 @@ x-server-env: &server-env
   BRAGNAN_FEATURE_TASKS_ALONE: ${BRAGNAN_FEATURE_TASKS_ALONE:-}
   BRAGNAN_FEATURE_AUTOMATION_CARE: ${BRAGNAN_FEATURE_AUTOMATION_CARE:-}
   BRAGNAN_FEATURE_GOALS: ${BRAGNAN_FEATURE_GOALS:-}
+  BRAGNAN_FEATURE_LINKED_NOTES: ${BRAGNAN_FEATURE_LINKED_NOTES:-}
+  BRAGNAN_FEATURE_WRITE_TOGETHER: ${BRAGNAN_FEATURE_WRITE_TOGETHER:-}
   BRAGNAN_FEATURE_PACKS: ${BRAGNAN_FEATURE_PACKS:-}
   BRAGNAN_FEATURE_DEMONSTRATIONS: ${BRAGNAN_FEATURE_DEMONSTRATIONS:-}
   BRAGNAN_FEATURE_MCP_SCREENS: ${BRAGNAN_FEATURE_MCP_SCREENS:-}
@@ -70,11 +76,13 @@ x-server-env: &server-env
   BRAGNAN_FEATURE_LIVE_TALK: ${BRAGNAN_FEATURE_LIVE_TALK:-}
   BRAGNAN_FEATURE_TALK_SIGHT: ${BRAGNAN_FEATURE_TALK_SIGHT:-}
   BRAGNAN_FEATURE_PHONE_CALLS: ${BRAGNAN_FEATURE_PHONE_CALLS:-}
+  BRAGNAN_FEATURE_JOIN_CALLS: ${BRAGNAN_FEATURE_JOIN_CALLS:-}
   BRAGNAN_FEATURE_RECORDINGS: ${BRAGNAN_FEATURE_RECORDINGS:-}
   BRAGNAN_FEATURE_YOUR_BROWSER: ${BRAGNAN_FEATURE_YOUR_BROWSER:-}
   BRAGNAN_FEATURE_CODING_AGENTS: ${BRAGNAN_FEATURE_CODING_AGENTS:-}
   BRAGNAN_FEATURE_OUTSIDE_AGENTS: ${BRAGNAN_FEATURE_OUTSIDE_AGENTS:-}
   BRAGNAN_FEATURE_YOUR_PHONE: ${BRAGNAN_FEATURE_YOUR_PHONE:-}
+  BRAGNAN_FEATURE_PHONE_WIDGETS: ${BRAGNAN_FEATURE_PHONE_WIDGETS:-}
   BRAGNAN_FEATURE_SECURITY_CHECK: ${BRAGNAN_FEATURE_SECURITY_CHECK:-}
   BRAGNAN_FEATURE_SECOND_OPINION: ${BRAGNAN_FEATURE_SECOND_OPINION:-}
   BRAGNAN_FEATURE_OWN_CHECKS: ${BRAGNAN_FEATURE_OWN_CHECKS:-}
@@ -88,6 +96,8 @@ x-server-env: &server-env
   BRAGNAN_REQUEST_HELPERS: ${BRAGNAN_REQUEST_HELPERS:-}
   BRAGNAN_THINKING_CHOICE: ${BRAGNAN_THINKING_CHOICE:-}
   BRAGNAN_GO_ON_ALONE: ${BRAGNAN_GO_ON_ALONE:-}
+  BRAGNAN_COMPACTION: ${BRAGNAN_COMPACTION:-}
+  BRAGNAN_COMPACT_AT_KTOKENS: ${BRAGNAN_COMPACT_AT_KTOKENS:-}
   BRAGNAN_RESEARCH_BY_AGENT: ${BRAGNAN_RESEARCH_BY_AGENT:-}
   BRAGNAN_RESEARCH_TURNS: ${BRAGNAN_RESEARCH_TURNS:-}
   BRAGNAN_RESEARCH_ACTIONS: ${BRAGNAN_RESEARCH_ACTIONS:-}
@@ -99,6 +109,7 @@ x-server-env: &server-env
   BRAGNAN_WEB_SEARCH: ${BRAGNAN_WEB_SEARCH:-}
   BRAGNAN_SEARXNG_URL: ${BRAGNAN_SEARXNG_URL:-}
   BRAGNAN_SEARCH_URL: ${BRAGNAN_SEARCH_URL:-}
+  BRAGNAN_SEARXNG_SECRET: ${BRAGNAN_SEARXNG_SECRET:-}
   BRAGNAN_WEB_SEARCH_API_KEY_FILE: ${BRAGNAN_WEB_SEARCH_API_KEY_FILE:-}
   BRAGNAN_PAPERS: ${BRAGNAN_PAPERS:-}
   BRAGNAN_PAPERS_CONTACT: ${BRAGNAN_PAPERS_CONTACT:-}
@@ -675,6 +686,10 @@ services:
   # into memory (JSON on, the limiter and the image proxy off: it serves this server alone); its
   # secret is in .env (BRAGNAN_SEARXNG_SECRET, written by the installer). About 100 MB.
   # Wikipedia, Wikidata and OpenStreetMap need a contact address: BRAGNAN_SEARCH_CONTACT.
+  # Yahoo, Bing and Mwmbl are off in SearXNG unless asked for: the general engines it asks by itself
+  # often refuse the address of a server, and nothing was found then. The engines named "away" go out by
+  # the way out of the person who searches (ADR-0137): the worker opens these ports for one search,
+  # and closes them after it.
   search:
     profiles: [search]
     image: docker.io/searxng/searxng:2026.12.20-7338ddb46@sha256:2b47da01dfc34514f5ccd2f1e20e0577393ab357647e1aeeef3154b8b34275e7
@@ -690,7 +705,19 @@ services:
       - /bin/sh
       - -c
       - |
-        printf '%s\n' 'use_default_settings:' '  engines:' '    remove: [ahmia, torch]' 'search:' '  formats: [html, json]' 'server:' '  limiter: false' '  public_instance: false' '  image_proxy: false' >/etc/searxng/settings.yml
+        printf '%s\n' 'use_default_settings:' '  engines:' '    remove: [ahmia, torch]' 'search:' '  formats: [html, json]' 'server:' '  limiter: false' '  public_instance: false' '  image_proxy: false' 'engines:' >/etc/searxng/settings.yml
+        for engine in yahoo bing mwmbl; do printf '%s\n' "  - name: $$engine" '    disabled: false'; done >>/etc/searxng/settings.yml
+        if [ -n "$$SEARXNG_SECRET" ]; then
+          for away in 1 2 3; do
+            for by in duckduckgo bing yahoo brave mwmbl; do
+              printf '%s\n' "  - name: $$by away $$away" "    engine: $$by" "    shortcut: $$by$$away" '    disabled: true' '    timeout: 12' "    network: away$$away"
+            done
+          done >>/etc/searxng/settings.yml
+          printf '%s\n' 'outgoing:' '  networks:' >>/etc/searxng/settings.yml
+          for away in 1 2 3; do
+            printf '%s\n' "    away$$away:" "      proxies: http://bragnan:$$SEARXNG_SECRET@worker:818$$away"
+          done >>/etc/searxng/settings.yml
+        fi
         exec /usr/local/searxng/entrypoint.sh
     environment:
       SEARXNG_SECRET: ${BRAGNAN_SEARXNG_SECRET:-}

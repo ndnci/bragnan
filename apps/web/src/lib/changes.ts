@@ -1,6 +1,6 @@
 import { EVERYTHING, type ChangeKind, type Changes } from "@bragnan/client/changes";
 import type { QueryClient, QueryKey } from "@tanstack/react-query";
-import { automationKeys, computerKeys, peopleKeys } from "./api";
+import { automationKeys, computerKeys, fileKeys, peopleKeys } from "./api";
 import { inboxKeys, keys } from "./queryKeys";
 import { tableKeys } from "./tables";
 
@@ -14,6 +14,7 @@ const READ: Record<ChangeKind, (ids: string[]) => QueryKey[]> = {
     ids.length === 0
       ? [tableKeys.all]
       : [tableKeys.lists, tableKeys.pins, tableKeys.imports, ...ids.flatMap(tableKeys.of)],
+  comments: (ids) => (ids.length === 0 ? [fileKeys.everyComment] : ids.map(fileKeys.comments)),
 };
 
 /** Reads again what is on screen of what changed; the rest is, the next time it is shown. */

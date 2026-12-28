@@ -497,6 +497,9 @@ async fn a_server_asks_the_person_and_goes_on_with_the_answer() {
     assert_eq!(asks.questions[0].message, "When, and for how many?");
     assert_eq!(asks.questions[0].fields.len(), 3);
     assert!(!q.can_remember());
+    // It is told by the name the action had, not by the one the model uses.
+    assert!(q.tool_title.is_some());
+    assert_eq!(q.tool_title, action.tool_title);
     // Nothing of what the server keeps for itself leaves the database.
     assert!(!serde_json::to_string(&q).unwrap().contains("table-1"));
     let title: String =
@@ -883,6 +886,7 @@ async fn allow(
     service: bool,
 ) -> Result<approvals::Approval, bragnan_core::Error> {
     let said = approvals::Answer {
+        everything: false,
         approve: true,
         remember,
         all: false,

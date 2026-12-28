@@ -383,6 +383,7 @@ impl Session {
             browser: false,
             engine: None,
             own: None,
+            call: false,
         };
         // A program's standard error may echo what it was given: it is never logged.
         sandbox

@@ -7,3 +7,10 @@ export const SUPPORT = {
   /** Where people give to the project, once or every month. */
   sponsor: "https://github.com/sponsors/ndnci",
 } as const;
+
+/** Where the project gives its news, and where people talk about it. Names of services: nothing to translate. */
+export const FOLLOW = [
+  { id: "reddit", name: "Reddit", url: "https://www.reddit.com/r/bragnan/" },
+  { id: "x", name: "X", url: "https://x.com/bragnan_" },
+  { id: "facebook", name: "Facebook", url: "https://www.facebook.com/bragnan.agent" },
+] as const;

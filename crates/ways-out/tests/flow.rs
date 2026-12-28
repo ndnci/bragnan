@@ -11,7 +11,7 @@ use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
 use bragnan_net::way_out::Failure;
 use bragnan_vault::{Envelope, Keyring};
-use bragnan_ways_out::{Changes, Kind, New, Rule, Seen, Use, WayOut};
+use bragnan_ways_out::{Changes, Kind, New, OnFailure, OwnRules, Rule, Seen, Use, WayOut};
 use uuid::Uuid;
 
 async fn user(db: &Db, tenant: Uuid, role: &str) -> Scope {
@@ -50,7 +50,9 @@ fn proxy(label: &str) -> New {
         secret: Some("a-long-secret".into()),
         uses: vec![Use::Pages, Use::Browser],
         rule: Rule::Always,
+        own_rules: OwnRules::new(),
         sites: Vec::new(),
+        on_failure: OnFailure::Stop,
         enabled: true,
     }
 }
@@ -294,5 +296,74 @@ async fn what_is_wrong_is_said_field_by_field() {
             .unwrap()
             .status,
         "login"
+    );
+}
+
+#[tokio::test]
+async fn each_use_follows_its_own_choice_and_may_go_on_by_the_server() {
+    let db = fresh_db().await;
+    let env = Envelope::new(Arc::new(Keyring::from_key(1, [7u8; 32])));
+    let w = World { db, env };
+    let me = user(&w.db, Uuid::now_v7(), "member").await;
+    let picked = |what: Use| {
+        let w = &w;
+        async move {
+            let mut tx = w.db.scoped(me).await.unwrap();
+            bragnan_ways_out::pick(&mut tx, &w.env, what).await.unwrap()
+        }
+    };
+    let n = New {
+        uses: vec![Use::Pages, Use::Mail, Use::Models],
+        rule: Rule::Refused,
+        ..proxy("mine")
+    };
+    let made = w.add(me, n.clone()).await.unwrap();
+    assert_eq!(made.on_failure, OnFailure::Stop);
+    // A page says that it refuses the server; a mailbox and a model do not.
+    let p = picked(Use::Pages).await.unwrap();
+    assert!(p.only_when_refused && !p.or_directly);
+    assert!(!picked(Use::Mail).await.unwrap().only_when_refused);
+    // Nothing that was not chosen.
+    assert!(picked(Use::Calendars).await.is_none() && picked(Use::Searches).await.is_none());
+
+    // A choice of its own that names sites needs them.
+    let own = |u: Use, r: Rule| OwnRules::from([(u.as_str().to_owned(), r)]);
+    let only_some = Changes {
+        own_rules: Some(own(Use::Models, Rule::Sites)),
+        ..Changes::default()
+    };
+    let e = w.change(me, made.id, only_some.clone()).await.unwrap_err();
+    assert_eq!(codes(e), [("sites".to_owned(), "required".to_owned())]);
+    let changed = Changes {
+        sites: Some(vec!["models.example".into()]),
+        on_failure: Some(OnFailure::Server),
+        ..only_some
+    };
+    let now = w.change(me, made.id, changed).await.unwrap();
+    assert_eq!(
+        (now.own_rules, now.on_failure),
+        (own(Use::Models, Rule::Sites), OnFailure::Server)
+    );
+    let p = picked(Use::Models).await.unwrap();
+    assert!(p.or_directly && p.sites.hold("api.models.example") && !p.sites.hold("other.example"));
+    // The others keep the choice made for all, for every site.
+    let p = picked(Use::Pages).await.unwrap();
+    assert!(p.only_when_refused && p.sites.hold("other.example"));
+    // A check looks for its failure: it never goes round it.
+    let mut tx = w.db.scoped(me).await.unwrap();
+    assert!(
+        !bragnan_ways_out::one(&mut tx, &w.env, made.id)
+            .await
+            .unwrap()
+            .or_directly
+    );
+
+    let strange = New {
+        own_rules: OwnRules::from([("files".to_owned(), Rule::Always)]),
+        ..n
+    };
+    assert_eq!(
+        codes(w.add(me, strange).await.unwrap_err()),
+        [("own_rules".to_owned(), "invalid".to_owned())]
     );
 }

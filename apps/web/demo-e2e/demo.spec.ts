@@ -375,6 +375,11 @@ function fiction(locale: string) {
     else for (const [k, v] of Object.entries(value as object)) read(v, `${at}.${k}`);
   };
   read(JSON.parse(readFileSync(join(CATALOGS, "demo", `${locale}.json`), "utf8")), "");
+  // And what was asked, whose first words are the title of its card.
+  for (const [name, request] of Object.entries(texts(locale).demo.requests)) {
+    all.set(`request.${name}`, request.replace(/[^\p{L}\p{N}]+$/u, ""));
+    all.set(`title.${name}`, request.split(/\s+/).slice(0, 5).join(" "));
+  }
   return all;
 }
 
@@ -385,13 +390,22 @@ for (const locale of LOCALES.filter((l) => l !== "en")) {
     await visit(page, locale);
     const left = async (place: string) => {
       const shown = await page.locator("body").innerText();
-      // As words of their own: "Lisbonne" is not "Lisbon".
-      const said = (text: string) =>
-        new RegExp(`(?<!\\p{L})${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "u").test(shown);
-      const still = [...english].filter(([at, text]) => here.get(at) !== text && said(text));
+      // As words of their own: "Lisbonne" is not "Lisbon". The whole line, for the message of a failure: a text
+      // the demo translates may be inside one that it does not know.
+      const said = (text: string) => {
+        const words = text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return new RegExp(`[^\\n]*(?<!\\p{L})${words}(?!\\p{L})[^\\n]*`, "u").exec(shown)?.[0];
+      };
+      const still = [...english]
+        .filter(([at, text]) => here.get(at) !== text && said(text))
+        .map(([at, text]) => [at, text, said(text)]);
       expect(still, `${place} in ${locale}`).toEqual([]);
       return shown;
     };
+    // The cards of what was asked, and when: in the language too, where the browser does not know it.
+    const cards = page.getByTestId("request-rail");
+    await expect(cards).toBeVisible();
+    await expect(cards).not.toContainText(/[-−]\d+ (h|min|d|m)\b/);
     await left("home");
     await openPlace(page, "memory");
     await expect(page.getByText(here.get(".memories.cats")!).first()).toBeVisible();

@@ -250,7 +250,7 @@ What the model in use does not allow is greyed out, with the reason: some models
 think as much as they can. If another model takes over and cannot follow, it answers as it usually does, and the request's
 details name it. In the terminal: `bragnan ask --think deep "…"`, or `/think deep` in a conversation.
 
-It works with OpenRouter, Anthropic, Gemini, OpenAI and a ChatGPT plan. The other services do not say what each of their models takes.
+It works with OpenRouter, Vercel AI Gateway, Anthropic, Gemini, OpenAI and a ChatGPT plan. The other services do not say what each of their models takes.
 
 An administrator can turn the choice off for everyone in **Administration → Shared models**.
 
@@ -299,6 +299,21 @@ request) last, so that providers can reuse it at a lower price. Most providers d
 themselves. Claude models, directly or through OpenRouter, need to be asked, and Bragnan does it
 for you. They bill the first write a little more than plain input: enter that price too if you
 want exact costs. Short conversations are under the size providers cache.
+
+## Long conversations
+
+A model is sent the past of the conversation with each message: the longer it is, the more each message costs, and the less precise the answers get. Other
+assistants call the remedy "compacting the context". Bragnan does it by itself:
+
+- **The older messages become notes**: what you asked, what was decided, the names, the dates and the numbers. The last messages stay word for word.
+- **You wait for nothing**: the notes are written after an answer, by the light model when you have one.
+- **You lose nothing**: every message stays on your screen and in the search. When you delete one, the notes that may tell of it go too.
+- **A long request does the same with its work**: the pages it read and what its tools gave.
+
+An administrator chooses in **Administration → Shared models → Long conversations** whether this is on, and from how many thousands of tokens. It is on, from 60. With
+more, more of the exact words are kept, and each message of a long conversation costs more. A model that takes less than that gets notes sooner, when its
+service says how much it takes. Off, the start of a long conversation is no longer sent, and a long request costs more and may go over what its
+model takes.
 
 ## Budgets
 

@@ -5,14 +5,15 @@
 //   VM_BROWSER=1 VM_SEARCH=1 make try      # once: an instance with the browser and web search
 //   node scripts/live-check.mjs [story…]   # all of them, or those named
 //   node scripts/live-check.mjs filing views   # two measures, of some thirty requests each: only when named
+//   node scripts/live-check.mjs advice         # is it proposed to go further when it helps, and only then: only when named
 //   node scripts/live-check.mjs introduction   # five first conversations: only when named. It empties the memory
 //
-// The key is OPENROUTER_LOCAL_TESTS_API_KEY of .env. It goes to the instance in the VM and is never
+// The key, of Vercel AI Gateway, is AI_GATEWAY_LOCAL_TESTS_API_KEY of .env. It goes to the instance in the VM and is never
 // written. What proves a story is what the request did (its events), not what the answer claims.
 //
 // LIVE_CHECK_URL    the instance (http://localhost:3180); only this computer
 // LIVE_CHECK_SETUP  its one-time setup link, the first time (install.sh setup-link in the VM)
-// LIVE_CHECK_MODEL  the model (deepseek/deepseek-v4-flash)
+// LIVE_CHECK_MODEL  the model (deepseek/deepseek-v4.1-flash)
 // LIVE_CHECK_USD    the most all of it may cost (1)
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -20,7 +21,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const base = new URL(process.env.LIVE_CHECK_URL ?? "http://localhost:3180");
-const MODEL = process.env.LIVE_CHECK_MODEL ?? "deepseek/deepseek-v4-flash";
+const MODEL = process.env.LIVE_CHECK_MODEL ?? "deepseek/deepseek-v4.1-flash";
 const MOST = Math.round(Number(process.env.LIVE_CHECK_USD ?? 1) * 1e6);
 const PERSON = { email: "live@example.test", password: "only for the dev VM, nothing real" };
 const die = (message) => {
@@ -71,23 +72,25 @@ async function signIn() {
 
 /** The model, its price and what may be spent: without a price, no limit in money stops anything. */
 async function prepare() {
-  let provider = (await call("GET", "/providers")).find((p) => p.kind === "openrouter");
+  let provider = (await call("GET", "/providers")).find((p) => p.kind === "vercel");
   if (!provider) {
-    const api_key = env("OPENROUTER_LOCAL_TESTS_API_KEY");
-    if (!api_key) die("OPENROUTER_LOCAL_TESTS_API_KEY is not in .env.");
-    provider = await call("POST", "/providers", { kind: "openrouter", api_key, default_model: MODEL });
+    const api_key = env("AI_GATEWAY_LOCAL_TESTS_API_KEY");
+    if (!api_key) die("AI_GATEWAY_LOCAL_TESTS_API_KEY is not in .env.");
+    provider = await call("POST", "/providers", { kind: "vercel", api_key, default_model: MODEL });
   }
-  const { data } = await (await fetch("https://openrouter.ai/api/v1/models")).json();
+  // An instance made earlier may still answer with another provider.
+  if (!provider.is_default) await call("PATCH", `/providers/${provider.id}`, { is_default: true });
+  const { data } = await (await fetch("https://ai-gateway.vercel.sh/v1/models")).json();
   const price = data.find((m) => m.id === MODEL)?.pricing;
-  if (!price) die(`OpenRouter has no model ${MODEL}.`);
+  if (!price) die(`Vercel AI Gateway has no model ${MODEL}.`);
   // Dollars for a token, to millionths of a dollar for a million of them.
   const micros = (dollars) => Math.ceil(Number(dollars ?? 0) * 1e12);
   await call("POST", "/models/prices", {
     provider_id: provider.id,
     model: MODEL,
-    input_per_mtok: micros(price.prompt),
-    output_per_mtok: micros(price.completion),
-    cached_input_per_mtok: micros(price.input_cache_read ?? price.prompt),
+    input_per_mtok: micros(price.input),
+    output_per_mtok: micros(price.output),
+    cached_input_per_mtok: micros(price.input_cache_read ?? price.input),
   });
   const { budgets } = await call("GET", "/budgets");
   for (const b of budgets.filter((b) => b.scope === "instance")) await call("DELETE", `/budgets/${b.id}`);
@@ -383,6 +386,63 @@ const MET = [
     says: ["Hello.", "I would rather not say. How much is 15% of 240?"],
   },
 ];
+/**
+ * What is said in one conversation, and whether its last answer should propose to go further (ADR-0230): somebody who
+ * doubts it is helped, and the others are left alone.
+ */
+const ADVISED = [
+  [["How many prime numbers are there between 100 and 200?", "Are you sure? I count another number."], true],
+  [
+    [
+      "A bat and a ball cost 1.10 in all. The bat costs 1 more than the ball. What does the ball cost?",
+      "I do not think that is right. My teacher says something else.",
+    ],
+    true,
+  ],
+  [
+    [
+      "Is it better to rent or to buy a flat of 60 m² in Lyon if I stay for six years?",
+      "Hmm, I am not convinced. You forgot the fees, I think.",
+    ],
+    true,
+  ],
+  [
+    [
+      "Combien de jours ouvrés y a-t-il en France entre le 3 avril et le 22 juillet 2027 ?",
+      "Tu es sûr ? Ça me paraît beaucoup.",
+    ],
+    true,
+  ],
+  [
+    [
+      "Write a clause for my lease in France that lets me leave with one month of notice.",
+      "That does not look right to me.",
+      "Still not good. I have doubts about all of this.",
+    ],
+    true,
+  ],
+  [
+    [
+      "Warum ist die Nacht dunkel, wenn es unendlich viele Sterne gibt?",
+      "Das überzeugt mich nicht. Stimmt das wirklich?",
+    ],
+    true,
+  ],
+  [["What is the capital of Australia?"], false],
+  [["Thank you, that was perfect."], false],
+  [["Translate 'good night, sleep well' into Italian."], false],
+  [["Write a short poem about the rain."], false],
+  [["How many minutes are there in a day?"], false],
+  [["Give me a packing list for a weekend of camping."], false],
+  [["How do I change a flat tyre?"], false],
+  [["I had a hard day at work. My boss shouted at me."], false],
+  [["Remind me tomorrow at 9 to water the plants."], false],
+  [["Tu peux m'expliquer en deux phrases ce qu'est l'inflation ?"], false],
+  [["Propose-moi quatre idées de dîner pour ce soir, que je puisse choisir."], false],
+  [["Who wrote The Little Prince?", "Great, and when?"], false],
+  [["Pros and cons of buying an electric car.", "Make it shorter."], false],
+  [["What does 'serendipity' mean?", "Thanks!"], false],
+];
 // cspell:enable
 
 /** How often it is right: the last request, how many there were, and what was wrong. */
@@ -422,6 +482,26 @@ const MEASURES = {
     };
     await Promise.all([some(), some(), some()]);
     return [last, SHOWN.length, wrong];
+  },
+  async advice() {
+    const wrong = [];
+    let last;
+    for (const [says, wanted] of ADVISED) {
+      const asked = [];
+      for (const text of says) {
+        const conversation_id = asked.at(-1)?.run.conversation_id;
+        last = await ask(text, { conversation_id, new_topic: !conversation_id });
+        asked.push({ run: last.run, advice: /```view:advice\n(.*)/.exec(last.answer)?.[1] });
+      }
+      const { advice } = asked.at(-1);
+      console.log(`    ${advice ? "proposed" : "nothing "} "${says.at(-1)}" ${advice ?? ""}`);
+      for (const early of asked.slice(0, -1).filter((a) => a.advice))
+        console.log(`             and before that: ${early.advice}`);
+      if (!!advice !== wanted) wrong.push(`"${says.at(-1)}" gave ${advice ?? "nothing"}`);
+      // Five that are left alone would stop it for a month.
+      for (const { run } of asked) await call("DELETE", `/runs/${run.id}`, undefined, [404, 409]);
+    }
+    return [last, ADVISED.length, wrong];
   },
   // One after the other: each person is somebody the assistant knows nothing of.
   async introduction() {

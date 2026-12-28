@@ -7,6 +7,7 @@ import { test } from "node:test";
 const root = join(import.meta.dirname, "..");
 /** Deletes at once, and why. */
 const AT_ONCE = {
+  "outside.tsx": "a code that the watch did not use in time: nobody has it",
   "ui/McpProposal.tsx": "says no to a proposal: nothing changes",
 };
 

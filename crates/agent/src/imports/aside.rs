@@ -8,11 +8,12 @@ use super::remote::Folder;
 use super::scan::{Noted, Platform};
 
 /// Folders that are the same whoever made them, at any depth.
-const ANYWHERE: [(&str, &str); 5] = [
+const ANYWHERE: [(&str, &str); 6] = [
     ("node_modules", "installed"),
     (".venv", "installed"),
     ("venv", "installed"),
     ("__pycache__", "installed"),
+    (".cache", "installed"),
     (".git", "git_history"),
 ];
 
@@ -28,6 +29,8 @@ fn top(platform: Platform) -> &'static [(&'static str, &'static str)] {
             ("tools", "installed"),
             ("bin", "installed"),
             ("sandboxes", "installed"),
+            ("cache", "installed"),
+            ("lazy-packages", "installed"),
             ("backups", "older_copies"),
             ("checkpoints", "older_copies"),
             ("state-snapshots", "older_copies"),
@@ -110,9 +113,10 @@ impl Left {
 }
 
 /// What `tar` leaves on the server: the program and its older copies, which can weigh gigabytes. `name` is the
-/// folder being archived. Nothing here comes from the person: the names are this file's own.
-pub fn excludes(folder: Folder, name: &str) -> String {
-    let platform = match folder {
+/// folder being archived, `known` the assistant it is of when its name does not say it (`/opt/data` in a container).
+/// Nothing here comes from the person: the names are this file's own.
+pub fn excludes(folder: Folder, name: &str, known: Option<Platform>) -> String {
+    let platform = known.or(match folder {
         Folder::Openclaw => Some(Platform::Openclaw),
         Folder::Hermes => Some(Platform::Hermes),
         Folder::ClaudeCode => Some(Platform::ClaudeCode),
@@ -125,7 +129,7 @@ pub fn excludes(folder: Folder, name: &str) -> String {
         Folder::Path if name.starts_with(".claude") => Some(Platform::ClaudeCode),
         // Named by nobody: the assistant asked for a path, or none.
         Folder::Path | Folder::Unknown => None,
-    };
+    });
     let heavy = |why: &str| matches!(why, "installed" | "older_copies");
     let mut out = String::new();
     for (n, _) in ANYWHERE.iter().filter(|(_, why)| heavy(why)) {
@@ -170,6 +174,13 @@ mod tests {
         );
         assert_eq!(never_unpacked("a/.git/HEAD"), Some(("a/.git", "git_history")));
         assert_eq!(never_unpacked("a/venv"), None, "a file of that name");
+    }
+
+    #[test]
+    fn a_folder_whose_name_says_nothing_is_the_one_of_the_assistant_it_is_of() {
+        let left = |known| excludes(Folder::Path, "data", known);
+        assert!(left(Some(Platform::Hermes)).contains("--exclude='data/lazy-packages' "));
+        assert!(!left(None).contains("data/") && left(None).contains("--exclude='.cache' "));
     }
 
     #[test]

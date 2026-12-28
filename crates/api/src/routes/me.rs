@@ -96,6 +96,8 @@ pub struct PreferencesDto {
     pub urgent: String,
     /// Their requests see each other, tell each other what they found, wait for one another and hand work over.
     pub together: bool,
+    /// The helpers of one request tell each other what they find.
+    pub helpers_talk: bool,
     /// What they correct by hand teaches their assistant; `false` turns off all the ones below.
     pub corrections: bool,
     /// The requests they file under a topic themselves teach it.
@@ -118,15 +120,26 @@ pub struct PreferencesDto {
     pub tasks_alone: bool,
     /// The assistant proposes better automations and repairs programs that fail (ADR-0194).
     pub automation_care: bool,
+    /// The files the assistant makes and those sent to it go to a folder each, when nothing else says where (ADR-0228).
+    pub sort_files: bool,
     /// What the assistant does when it tidies their memory (ADR-0191): `propose`, `apply` or `off`.
     pub memory_tidy: String,
     /// Where a weighty action that nobody is asked about is looked at once more (ADR-0195): `free` (where the
     /// assistant acts without asking), `always` or `never`.
     pub second_opinion: String,
+    /// Bragnan proposes what they could have chosen: thinking longer, other models, letting a request go first.
+    pub advice: bool,
     /// Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197).
     pub hide_personal: bool,
     /// What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most.
     pub hidden_words: Vec<String>,
+    /// Online models may read what their phone says of their health (ADR-0217). What comes from an iPhone stays out.
+    pub health_online: bool,
+    /// The time zone was guessed when the account was made (by the installer, or for a company account): a client sets
+    /// the one of the device, without asking.
+    pub timezone_guessed: bool,
+    /// The time zone of a device they prefer not to follow: a client does not ask about it again. Empty for none.
+    pub timezone_kept: String,
     /// The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
     /// (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
     pub header: Vec<String>,
@@ -215,6 +228,7 @@ impl From<Me> for MeDto {
                     topics: m.user.preferences.topics,
                     urgent: m.user.preferences.urgent,
                     together: m.user.preferences.together,
+                    helpers_talk: m.user.preferences.helpers_talk,
                     corrections: m.user.preferences.corrections,
                     corrections_topics: m.user.preferences.corrections_topics,
                     corrections_files: m.user.preferences.corrections_files,
@@ -226,10 +240,15 @@ impl From<Me> for MeDto {
                     go_on_alone: m.user.preferences.go_on_alone,
                     tasks_alone: m.user.preferences.tasks_alone,
                     automation_care: m.user.preferences.automation_care,
+                    sort_files: m.user.preferences.sort_files,
                     memory_tidy: m.user.preferences.memory_tidy,
                     second_opinion: m.user.preferences.second_opinion,
+                    advice: m.user.preferences.advice,
                     hide_personal: m.user.preferences.hide_personal,
                     hidden_words: m.user.preferences.hidden_words,
+                    health_online: m.user.preferences.health_online,
+                    timezone_guessed: m.user.preferences.timezone_guessed,
+                    timezone_kept: m.user.preferences.timezone_kept,
                     header: m.user.preferences.header,
                 },
                 avatar,
@@ -336,6 +355,7 @@ pub struct UpdatePreferencesRequest {
     /// `all`, `needed` or `off`.
     pub urgent: Option<String>,
     pub together: Option<bool>,
+    pub helpers_talk: Option<bool>,
     pub corrections: Option<bool>,
     pub corrections_topics: Option<bool>,
     pub corrections_files: Option<bool>,
@@ -348,11 +368,16 @@ pub struct UpdatePreferencesRequest {
     pub go_on_alone: Option<i32>,
     pub tasks_alone: Option<bool>,
     pub automation_care: Option<bool>,
+    pub sort_files: Option<bool>,
     pub memory_tidy: Option<String>,
     pub second_opinion: Option<String>,
+    pub advice: Option<bool>,
     pub hide_personal: Option<bool>,
     /// The whole list, empty for none; 2 to 80 characters each.
     pub hidden_words: Option<Vec<String>>,
+    pub health_online: Option<bool>,
+    /// The time zone of a device not to follow, empty for none.
+    pub timezone_kept: Option<String>,
     /// The whole list, empty for none.
     pub header: Option<Vec<String>>,
 }
@@ -388,6 +413,7 @@ pub async fn update_me(
                 topics: p.topics,
                 urgent: p.urgent,
                 together: p.together,
+                helpers_talk: p.helpers_talk,
                 corrections: p.corrections,
                 corrections_topics: p.corrections_topics,
                 corrections_files: p.corrections_files,
@@ -399,10 +425,14 @@ pub async fn update_me(
                 go_on_alone: p.go_on_alone,
                 tasks_alone: p.tasks_alone,
                 automation_care: p.automation_care,
+                sort_files: p.sort_files,
                 memory_tidy: p.memory_tidy,
                 second_opinion: p.second_opinion,
+                advice: p.advice,
                 hide_personal: p.hide_personal,
                 hidden_words: p.hidden_words,
+                health_online: p.health_online,
+                timezone_kept: p.timezone_kept,
                 header: p.header,
             }),
         },

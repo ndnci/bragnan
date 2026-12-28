@@ -43,6 +43,8 @@ pub const MAX_LIFE: Duration = Duration::from_secs(15 * 60);
 /// The same for a browser session.
 pub const BROWSER_IDLE: Duration = Duration::from_secs(5 * 60);
 pub const BROWSER_MAX_LIFE: Duration = Duration::from_secs(30 * 60);
+/// The longest call that is attended, with the time to join it and to take its last words.
+pub const CALL_MAX_LIFE: Duration = Duration::from_secs(200 * 60);
 /// The same for a workshop (ADR-0090): its home stays, so nothing is lost when it closes.
 pub const IDLE_WORKSHOP: Duration = Duration::from_secs(10 * 60);
 pub const MAX_LIFE_WORKSHOP: Duration = Duration::from_secs(60 * 60);
@@ -52,6 +54,8 @@ pub const CAMOUFLAGE: &str = "BROWSER_CAMOUFLAGE";
 pub const BROWSER_ENV: [&str; 3] = ["BROWSER_LOCALE", "BROWSER_TIMEZONE", CAMOUFLAGE];
 /// Longest wait for one answer, in seconds.
 pub const MAX_WAIT: u32 = 300;
+/// Tells the driver to listen to what the browser plays.
+const CALL: &str = "BROWSER_CALL";
 const DEFAULT_WAIT: u32 = 60;
 /// Standard error kept, from the end, to explain a program that stopped.
 const STDERR_TAIL: usize = 4096;
@@ -83,6 +87,9 @@ pub struct SessionRequest {
     /// With the engine `own`, the address of that browser (ADR-0154): all the session can reach.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub own: Option<String>,
+    /// The browser joins a call and is listened to (ADR-0222): it lives as long as a call does.
+    #[serde(default)]
+    pub call: bool,
 }
 
 /// One message to the program.
@@ -137,6 +144,9 @@ fn reserved(name: &str) -> bool {
 pub fn validate(req: &SessionRequest) -> Result<Vec<(String, String)>, RunError> {
     let invalid = |m: &str| RunError::Invalid(m.into());
     if req.browser {
+        if req.call && req.engine.as_deref() == Some(browser_engines::OWN) {
+            return Err(invalid("Somebody's own browser joins no call."));
+        }
         let plain = |v: &String| {
             (1..=64).contains(&v.len())
                 && v.bytes()
@@ -144,12 +154,16 @@ pub fn validate(req: &SessionRequest) -> Result<Vec<(String, String)>, RunError>
         };
         let known = |(k, v): (&String, &String)| BROWSER_ENV.contains(&k.as_str()) && plain(v);
         return if req.command.is_empty() && req.env.iter().all(known) {
-            Ok(req.env.clone().into_iter().collect())
+            let call = req.call.then(|| (CALL.to_owned(), "1".to_owned()));
+            Ok(req.env.clone().into_iter().chain(call).collect())
         } else {
             Err(invalid(
                 "A browser session takes no command, and only a language, a time zone and whether it hides that it is driven.",
             ))
         };
+    }
+    if req.call {
+        return Err(invalid("Only a browser joins a call."));
     }
     if req.command.is_empty() || req.command[0].trim().is_empty() {
         return Err(invalid("The command is empty."));
@@ -360,7 +374,11 @@ impl Sessions {
                 net,
                 permit,
                 idle: if req.browser { BROWSER_IDLE } else { IDLE },
-                max_life: if req.browser { BROWSER_MAX_LIFE } else { MAX_LIFE },
+                max_life: match (req.browser, req.call) {
+                    (true, true) => CALL_MAX_LIFE,
+                    (true, false) => BROWSER_MAX_LIFE,
+                    _ => MAX_LIFE,
+                },
             },
         )
         .await?;
@@ -636,6 +654,7 @@ mod tests {
             browser: false,
             engine: None,
             own: None,
+            call: false,
         }
     }
 
@@ -679,6 +698,24 @@ mod tests {
         ] {
             assert!(validate(&browser(&[bad])).is_err(), "{bad:?}");
         }
+        // A call is attended by a browser of here, which is told to listen.
+        let call = SessionRequest {
+            call: true,
+            ..browser(&[])
+        };
+        assert!(matches!(validate(&call), Ok(env) if env == [(CALL.to_owned(), "1".to_owned())]));
+        let elsewhere = SessionRequest {
+            engine: Some(browser_engines::OWN.into()),
+            ..call
+        };
+        assert!(validate(&elsewhere).is_err());
+        assert!(
+            validate(&SessionRequest {
+                call: true,
+                ..req(&["node"], &[])
+            })
+            .is_err()
+        );
         let long = "x".repeat(MAX_ARG + 1);
         assert!(validate(&req(&["node", &long], &[])).is_err());
     }

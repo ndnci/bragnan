@@ -14,6 +14,8 @@ use futures_util::TryStreamExt;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use crate::who;
+
 /// The job that installs a model (queue `default`).
 pub const INSTALL_KIND: &str = "voice.install";
 
@@ -83,7 +85,7 @@ pub struct Receiving {
 #[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
 pub struct LocalModel {
     pub id: String,
-    /// `stt` (speech to text) or `tts` (text to speech).
+    /// `stt` (speech to text), `tts` (text to speech) or `who` (tells voices apart).
     pub kind: String,
     pub name: String,
     pub languages: Vec<String>,
@@ -222,25 +224,49 @@ impl LocalVoice {
             .map_err(|_| unavailable())
     }
 
+    /// Sends a sound with what is asked of it, and reads the answer.
+    async fn heard<T: serde::de::DeserializeOwned>(
+        &self,
+        path: &str,
+        asked: &[(&str, &str)],
+        audio: Vec<u8>,
+        time: Duration,
+    ) -> Result<T, Error> {
+        let mut url = self.endpoint(path)?;
+        url.query_pairs_mut().extend_pairs(asked);
+        let client = self.client(&url, time).await?;
+        self.call(client.post(url).body(audio))
+            .await?
+            .json()
+            .await
+            .map_err(|_| unavailable())
+    }
+
     pub async fn transcribe(
         &self,
         model: &str,
         audio: Vec<u8>,
         language: Option<&str>,
     ) -> Result<String, Error> {
-        let mut url = self.endpoint("v1/transcribe")?;
-        url.query_pairs_mut().append_pair("model", model);
-        if let Some(l) = language {
-            url.query_pairs_mut().append_pair("language", l);
-        }
-        let client = self.client(&url, Duration::from_secs(300)).await?;
+        let mut asked = vec![("model", model)];
+        asked.extend(language.map(|l| ("language", l)));
         let v: Value = self
-            .call(client.post(url).body(audio))
-            .await?
-            .json()
-            .await
-            .map_err(|_| unavailable())?;
+            .heard("v1/transcribe", &asked, audio, Duration::from_secs(300))
+            .await?;
         Ok(v["text"].as_str().unwrap_or_default().to_owned())
+    }
+
+    /// What is said, and by which voice (ADR-0226).
+    pub async fn who_said(&self, model: &str, who: &str, audio: Vec<u8>) -> Result<who::Said, Error> {
+        let asked = [("model", model), ("voices", who)];
+        self.heard("v1/transcribe", &asked, audio, Duration::from_secs(480))
+            .await
+    }
+
+    /// Who speaks when, for words that are written down elsewhere.
+    pub async fn voices(&self, who: &str, audio: Vec<u8>) -> Result<who::Heard, Error> {
+        self.heard("v1/voices", &[("model", who)], audio, Duration::from_secs(300))
+            .await
     }
 
     /// Reads text aloud: a WAV file.
@@ -308,6 +334,12 @@ async fn download(raw: &str, size: u64) -> Result<reqwest::Response, Error> {
                 format!("The model could not be downloaded: {why}."),
             )
         })
+}
+
+/// The model that tells voices apart, when it is installed.
+pub fn pick_who(status: &LocalStatus) -> Option<String> {
+    let m = status.models.iter().find(|m| m.kind == "who" && m.installed)?;
+    Some(m.id.clone())
 }
 
 /// The speech-to-text model to use: the one chosen when installed, else the best installed one.

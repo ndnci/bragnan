@@ -9,10 +9,9 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { NO_KEY, complete, translationKey } from "./translation-model.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const KEY = "OPENROUTER_TRANSLATION_API_KEY";
-const MODEL = "deepseek/deepseek-v4-flash";
 const WORDING = JSON.parse(readFileSync(join(ROOT, "packages/i18n/wording.json"), "utf8"));
 
 const names = new Map(
@@ -108,35 +107,20 @@ if (checking) {
   process.exit(0);
 }
 
-const dotenv = join(ROOT, ".env");
-const key =
-  process.env[KEY] ??
-  (existsSync(dotenv) &&
-    readFileSync(dotenv, "utf8")
-      .match(new RegExp(`^${KEY}=(.*)$`, "m"))?.[1]
-      ?.trim()
-      .replace(/^["']|["']$/g, ""));
+const key = translationKey();
 if (!key) {
-  console.error(`Set ${KEY} (a key of https://openrouter.ai) in the environment or in .env.`);
+  console.error(NO_KEY);
   process.exit(1);
 }
 
 async function chat(system, user) {
-  const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-    method: "POST",
-    signal: AbortSignal.timeout(180_000),
-    headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      model: MODEL,
-      temperature: 0,
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-    }),
+  const answer = await complete(key, {
+    messages: [
+      { role: "system", content: system },
+      { role: "user", content: user },
+    ],
   });
-  if (!res.ok) throw new Error(`OpenRouter answered ${res.status}`);
-  return (await res.json()).choices[0].message.content.trim();
+  return answer.choices[0].message.content.trim();
 }
 
 async function translated(code, text) {

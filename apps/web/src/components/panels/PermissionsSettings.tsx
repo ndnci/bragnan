@@ -302,7 +302,11 @@ function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e
               ? t("addresses")
               : g.kind === "service"
                 ? t("service", { service: g.title ?? "" })
-                : title(g.tool ?? "", g.title ?? "");
+                : g.kind === "everything"
+                  ? t("everything")
+                  : g.kind === "doubt"
+                    ? t("noDoubt", { action: title(g.tool ?? "", g.title ?? "") })
+                    : title(g.tool ?? "", g.title ?? "");
           return (
             <li key={g.id} className="flex flex-wrap items-center gap-2 py-2.5">
               <div className="words">

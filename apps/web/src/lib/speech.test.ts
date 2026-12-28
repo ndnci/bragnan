@@ -30,6 +30,13 @@ describe("speechTopics", () => {
     expect(speechTopics({ unconfigured: false, waiting: 1, presence: "waitingConfirmation" })).toEqual([]);
   });
 
+  it("asks about the time zone last, and only at rest", () => {
+    const at = (presence: "idle" | "thinking") =>
+      speechTopics({ unconfigured: true, waiting: 1, presence, otherZone: true }).map((t) => t.kind);
+    expect(at("idle")).toEqual(["noModel", "approvals", "timeZone"]);
+    expect(at("thinking")).toEqual(["noModel", "approvals"]);
+  });
+
   it("changes the id of the approvals with their number, so a hidden message comes back", () => {
     const one = speechTopics({ unconfigured: false, waiting: 1, presence: "idle" })[0];
     const two = speechTopics({ unconfigured: false, waiting: 2, presence: "idle" })[0];

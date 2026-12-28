@@ -17,6 +17,16 @@ pub fn table(id: Uuid) -> String {
     format!("/tables/{id}")
 }
 
+/// A row of a table.
+pub fn table_row(table: Uuid, row: Uuid) -> String {
+    format!("/tables/{table}/rows/{row}")
+}
+
+/// A request of the person, with its conversation.
+pub fn request(run: Uuid) -> String {
+    format!("/requests/{run}")
+}
+
 /// An automation.
 pub fn automation(id: Uuid) -> String {
     format!("/automations/{id}")
@@ -92,6 +102,8 @@ const SECTIONS: &[(&str, &str)] = &[
     ("email", "/account/email"),
     ("calendars", "/account/calendars"),
     ("contacts", "/account/contacts"),
+    ("bank", "/account/bank"),
+    ("healthData", "/account/health-data"),
     ("addresses", "/account/addresses"),
     ("chats", "/account/chats"),
     ("computers", "/account/computers"),
@@ -148,6 +160,8 @@ pub fn sections() -> impl Iterator<Item = (&'static str, &'static str)> {
 
 /// The goals the assistant keeps at (ADR-0193).
 pub const GOALS: &str = "/tasks/goals";
+/// The calls the assistant joins (ADR-0222).
+pub const CALLS: &str = "/calendar/calls";
 
 /// The payments of the vault (ADR-0079).
 pub const PAYMENTS: &str = "/vault/payments";
@@ -178,7 +192,7 @@ pub fn known(link: &str) -> bool {
             parts.len() == pattern.len()
         };
         same && pattern.iter().zip(&parts).all(|(want, part)| match *want {
-            "{id}" => Uuid::parse_str(part).is_ok(),
+            "{id}" | "{row}" | "{view}" | "{helper}" => Uuid::parse_str(part).is_ok(),
             "{app}" => valid_app_id(part),
             "{word}" => {
                 (1..=64).contains(&part.len())
@@ -271,6 +285,9 @@ mod tests {
         let id = Uuid::now_v7();
         for link in [
             task(id),
+            table_row(id, id),
+            request(id),
+            robot(id),
             automation(id),
             file(id),
             person(id),

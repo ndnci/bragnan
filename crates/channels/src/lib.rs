@@ -385,6 +385,8 @@ pub struct Clients {
     db: Option<Db>,
     /// The address of this Bragnan, for the links to its screens.
     site: String,
+    /// Groups may be tied to a shared space ([`places::SPACES`]).
+    spaces: bool,
 }
 
 fn closed_window(channel: Channel) -> Error {
@@ -411,6 +413,7 @@ impl Clients {
             live,
             db: None,
             site: cfg.public_url.clone(),
+            spaces: cfg.features.has(places::SPACES),
         })
     }
 
@@ -427,6 +430,18 @@ impl Clients {
     pub fn with_db(mut self, db: Db) -> Self {
         self.db = Some(db);
         self
+    }
+
+    /// The same clients, on an instance where groups may be tied to a shared space, or not.
+    #[must_use]
+    pub fn with_spaces(mut self, on: bool) -> Self {
+        self.spaces = on;
+        self
+    }
+
+    /// Whether the members of a shared space are answered in the groups tied to it.
+    pub fn spaces(&self) -> bool {
+        self.spaces
     }
 
     /// The address of this Bragnan; empty for clients made in code.

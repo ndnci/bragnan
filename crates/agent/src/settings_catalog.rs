@@ -98,12 +98,15 @@ pub const CATALOG: &[Setting] = &[
     setting("corrections_limits", "agent", "corrections.limits.label", "When the same limit of the instance keeps stopping the person's requests, Bragnan proposes a better value once, or to ask an administrator for it; it never changes it by itself (needs corrections).", TOGGLE),
     setting("requests_go_on", "agent", "goOnAlone.label", "How many times one request goes on by itself when it reaches a limit of the instance (steps, actions, tokens, time), instead of waiting for the person. Each time it may use as much again, so it can cost more; the budgets and the time the person gave still stop it. off: it waits for them each time.", Kind::Choice { values: &["off", "1", "2", "3", "5", "10"] }),
     setting("tasks_alone", "agent", "tasksAlone.label", "Bragnan begins by itself the tasks the person leaves to it, one at a time. Off: they are only marked “For Bragnan”, and it does one when they ask.", TOGGLE),
+    setting("advice", "agent", "advice.setting.label", "Bragnan proposes what the person could have chosen, with a button: thinking longer, asking other models or making what they ask again and again come by itself under an answer, and letting a request that their words call urgent go before the others. Nothing happens until they press; five in a row left alone, and it stops for a month.", TOGGLE),
     setting("urgent", "agent", "urgent.setting.label", "Which of the person's other requests stop while one they marked as urgent works; they go on by themselves after it. all: every one of them. needed: as few as it takes for the urgent one to start at once. off: no request can be marked as urgent.", Kind::Choice { values: &URGENT }),
-    setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each request works alone.", TOGGLE),
+    setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each works alone.", TOGGLE),
+    setting("helpers_talk", "agent", "together.setting.helpers", "The helpers of one request tell each other what they find while they work. Off, each helper only knows which parts the others have.", TOGGLE),
     setting("automation_care", "agent", "automationCare.label", "Bragnan looks after the person's automations: after a few runs it proposes a better request or a calmer schedule, and it writes a corrected version of a program that keeps failing. Nothing changes before they accept.", TOGGLE),
+    setting("sort_files", "agent", "files.tidy.label", "The files you make go to a folder of their own, and those the person sends with a message to another, instead of the top of Files. The person's sorting rules and what they taught by moving files come first; they can rename both folders. Only in their own space. Off: these files stay at the top. It is also in Files, Sorting, with a button that puts away those already there.", TOGGLE),
     setting("memory_tidy", "agent", "memory.tidySetting.label", "What Bragnan does when it looks over the memory once a week: `propose`: the person answers each proposal; `apply`: memories that say the same are put together at once, and this can be undone; `off`: nothing. Nothing is ever forgotten without the person.", Kind::Choice { values: &bragnan_identity::preferences::MEMORY_TIDY }),
     setting("shortcuts", "general", "header.shortcuts", "Buttons in the bar at the top, between the search and the notifications, for rows of the avatar's menu. The person adds or removes one with the eye of its row in that menu, not on the Profile screen.", Kind::Shortcuts),
-    setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
+    setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours. The apps ask once when the device is elsewhere. Automations and reminders already made keep the zone they were made in, unless the person wants them moved: `move_schedules_from` of change_setting.", Kind::TimeZone),
     // Voice.
     setting("voice.read_aloud", "voice", "voice.speakReplies", "Read Bragnan's answers aloud.", TOGGLE),
     setting("voice.conversation", "voice", "voice.conversation", "After an answer is read aloud, listen again (needs read_aloud).", TOGGLE),
@@ -142,12 +145,14 @@ pub const CATALOG: &[Setting] = &[
     setting("email_accounts", "email", "settings.tabs.email", "Email accounts Bragnan reads and writes.", SCREEN),
     setting("calendar_accounts", "calendars", "settings.tabs.calendars", "Calendars connected to Bragnan, and which ones are shown.", SCREEN),
     setting("contact_accounts", "contacts", "settings.tabs.contacts", "Address books connected to Bragnan (Google, Outlook, iCloud and other CardDAV servers, a vCard file), read only, and what is in them.", SCREEN),
+    setting("bank_accounts", "bank", "settings.tabs.bank", "Bank accounts connected to Bragnan (SimpleFIN, Enable Banking, a statement file), read only, and their lines.", SCREEN),
+    setting("health_data", "healthData", "settings.tabs.healthData", "What the person's phone says of their steps, sleep, heart, weight and workouts: seeing it, deleting it, and whether online models may read it.", SCREEN),
     setting("own_addresses", "addresses", "settings.tabs.addresses", "The person's own addresses on this server's domain: main address, aliases, temporary addresses.", SCREEN),
-    setting("chat_apps", "chats", "settings.tabs.chats", "Chats linked to Bragnan (Telegram, WhatsApp, Discord…), and the groups and topics where it answers: every message or only when mentioned, and which topic of the memory each one is about.", SCREEN),
+    setting("chat_apps", "chats", "settings.tabs.chats", "Chats linked to Bragnan (Telegram, WhatsApp, Discord…), and the groups and topics where it answers: every message or only when mentioned, for the person alone or for the members of a shared space, and which topic of the memory each one is about.", SCREEN),
     setting("workshop", "workshop", "settings.tabs.workshop", "The software Bragnan installed for the person, the space it takes, its snapshots, starting over.", SCREEN),
     setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP. You propose one with connect_mcp_server, and can rename, turn off, check or remove one.", SCREEN),
     setting("api_connections", "apis", "settings.tabs.apis", "APIs Bragnan can call for the person (Notion, Linear, Stripe, any REST or GraphQL API), with their keys in the vault.", SCREEN),
-    setting("ways_out", "waysOut", "settings.tabs.waysOut", "The address sites see instead of the server's, for sites that refuse it: the person's home connection, a VPN or a proxy; what goes through it and when.", SCREEN),
+    setting("ways_out", "waysOut", "settings.tabs.waysOut", "The IP address that websites see instead of the server's, for sites that refuse it (Bragnan or its browser is blocked or denied, often because the server is in a data center): the person's home connection, a VPN or a proxy; what goes through it (pages, browser, searches, APIs, programs, email, calendars, AI models), when for each one, and whether Bragnan goes on without it when it stops working.", SCREEN),
     setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),
     setting("people", "people", "settings.tabs.people", "People the person shares workspaces with, and each workspace's name and icon.", SCREEN),
     setting("workspace_model_choice", "people", "modelChoice.workspace.title", "A shared space's owners and administrators: whether people may choose a model per message for work in that space, and which models (off by default).", SCREEN),
@@ -168,7 +173,7 @@ pub const CATALOG: &[Setting] = &[
     setting("single_sign_on", "signOn", "settings.tabs.signOn", "Administrators: let people sign in with an OpenID Connect identity provider.", SCREEN),
     setting("chat_app_bots", "chatApps", "settings.tabs.chatApps", "Administrators: the Telegram bot, the WhatsApp number and notifications on phones, for this server.", SCREEN),
     setting("retention", "retention", "settings.tabs.retention", "Administrators: the largest file, space per person, days in the trash, how long a sign-in or a paired device lasts, requests per minute.", SCREEN),
-    setting("shared_ways_out", "sharedWaysOut", "settings.tabs.sharedWaysOut", "Administrators: the VPN or the proxy that serves everyone, for sites that refuse the address of the server.", SCREEN),
+    setting("shared_ways_out", "sharedWaysOut", "settings.tabs.sharedWaysOut", "Administrators: the VPN or the proxy that serves everyone, for websites that refuse or blocked the IP address of the server (often because it is in a data center).", SCREEN),
     setting("network", "network", "settings.tabs.network", "Administrators: servers of the private network Bragnan may reach (mail, calendars, MCP, password managers, SSH), app catalogs and trusted publishers.", SCREEN),
     setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan, and whether beta versions are offered.", SCREEN),
     setting("server", "server", "settings.tabs.server", "Administrators: optional parts (antivirus, voice, sandbox, email addresses), backups and the antivirus address.", SCREEN),
@@ -220,9 +225,12 @@ const MOST: usize = 8;
 /// The settings that `query` names by a word of their id or of what they do, best first, each with how well
 /// it fits.
 pub fn find(query: &str) -> Vec<(usize, &'static Setting)> {
-    lookup::best(CATALOG, query, MOST, |s| {
-        (s.id.replace(['.', '_'], " "), s.about.into())
-    })
+    lookup::best(CATALOG, query, MOST, text)
+}
+
+/// The name of a setting, and what is said about it.
+pub fn text(s: &Setting) -> (String, String) {
+    (s.id.replace(['.', '_'], " "), s.about.into())
 }
 
 /// The person's current values of the comfort settings.
@@ -282,9 +290,12 @@ impl Snapshot {
                 n => json!(n.to_string()),
             },
             "tasks_alone" => json!(u.preferences.tasks_alone),
+            "advice" => json!(u.preferences.advice),
             "urgent" => json!(u.preferences.urgent),
             "requests_together" => json!(u.preferences.together),
+            "helpers_talk" => json!(u.preferences.helpers_talk),
             "automation_care" => json!(u.preferences.automation_care),
+            "sort_files" => json!(u.preferences.sort_files),
             "memory_tidy" => json!(u.preferences.memory_tidy),
             "shortcuts" if u.preferences.header.is_empty() => json!("none"),
             "shortcuts" => json!(u.preferences.header.join(", ")),
@@ -470,9 +481,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "corrections_limits"
         | "requests_go_on"
         | "tasks_alone"
+        | "advice"
         | "urgent"
         | "requests_together"
+        | "helpers_talk"
         | "automation_care"
+        | "sort_files"
         | "memory_tidy"
         | "shortcuts"
         | "timezone" => {
@@ -515,6 +529,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "requests_together" => {
                     u.preferences = Some(PreferencesUpdate {
                         together: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "helpers_talk" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        helpers_talk: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }
@@ -566,6 +586,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                         ..PreferencesUpdate::default()
                     });
                 }
+                "advice" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        advice: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
                 "tasks_alone" => {
                     u.preferences = Some(PreferencesUpdate {
                         tasks_alone: Some(on),
@@ -575,6 +601,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "automation_care" => {
                     u.preferences = Some(PreferencesUpdate {
                         automation_care: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "sort_files" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        sort_files: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }
@@ -742,6 +774,42 @@ mod tests {
             assert!(find(query).iter().any(|(_, s)| s.id == "accounts"), "{query}");
         }
         assert!(find("giraffe").is_empty());
+    }
+
+    /// What the assistant searches for when somebody meets a problem, not the name of the setting: by its words alone, for the
+    /// instances that have no embedder. A miss was once told as "Bragnan has no such setting".
+    #[test]
+    fn a_problem_finds_the_setting_that_solves_it() {
+        for (query, id) in [
+            ("IP address", "ways_out"),
+            ("outgoing IP address", "ways_out"),
+            ("browser IP address", "ways_out"),
+            ("website blocked datacenter IP", "ways_out"),
+            ("reddit blocked", "ways_out"),
+            ("bypass blocking", "ways_out"),
+            ("residential proxy", "ways_out"),
+            ("vpn", "ways_out"),
+            ("access denied by a website", "ways_out"),
+            ("stop asking me for permission", "permissions"),
+            ("spending too much money", "budgets"),
+            ("read answers aloud", "voice.read_aloud"),
+            ("connect my bank API key", "api_connections"),
+            ("move to another time zone", "timezone"),
+        ] {
+            let found: Vec<&str> = find(query).iter().map(|(_, s)| s.id).collect();
+            assert!(found.contains(&id), "{query}: {found:?}");
+        }
+        let ways = |query: &str| crate::about::find(query).iter().any(|t| t.name == "Ways out");
+        for query in [
+            "IP address",
+            "site blocks browser",
+            "website blocked",
+            "blocked by reddit",
+            "data center IP",
+            "vpn",
+        ] {
+            assert!(ways(query), "{query}");
+        }
     }
 
     /// The catalog and the web app agree: every section exists there and every label is a message.

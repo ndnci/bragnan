@@ -22,6 +22,13 @@ same kind, for example any address and not only the one shown. **My Bragnan → 
 take back. Critical actions ask one by one, every time.
 ([ADR-0117](../architecture/adr/0117-approvals-in-one-go.md))
 
+When Bragnan asks because a [second look](autonomy.md) had a doubt, the longer answers say that this action needs no second look: until this request
+ends, for an hour, or always. It still asks before a secret leaves, or after a text made to steer it.
+
+The last part of the arrow is **Everything, whatever the action**: until this request ends, or for an hour. Bragnan then does by itself whatever you could have
+allowed one by one, and nothing gets a second look. It still asks before it pays, uses a secret of your vault, deletes for good or acts on your computer, about
+what you set to **ask first**, and when what it read tried to steer it. For good, that is [Autonomy](autonomy.md).
+
 For an action of a **service you connected** (MCP), the same arrow has a second part, **Everything with** that service: until this
 request ends, for an hour, or always. "Always" leaves out the actions that the service itself says destroy something: allow these
 by themselves, if you want to. Bragnan still asks about what you set to **ask first** in Permissions, about a secret that would
@@ -201,10 +208,15 @@ unless you ask. ([Models that run on this server](../operations/local-models.md)
 
 Upload files and folders, share them in workspaces, attach them to a request: pick them, drop
 them or paste them. A text of more than 4,000 characters pasted in the composer becomes an
-attachment too; the agent reads long ones part by part. The trash keeps
+attachment too; the agent reads long ones part by part. Several files of one message are numbered: write
+“file 2”, and Bragnan knows which one you mean. The trash keeps
 deletions for 30 days by default. Optional ClamAV scanning. Storage is local, or any
 S3-compatible service; an administrator can move the files from one store to the other.
 ([Files and storage](../operations/files.md))
+
+Files put themselves away: what Bragnan makes goes to the folder “Made by Bragnan”, what you send it in conversations to “Sent in
+conversations”, unless a rule or a habit of yours says otherwise. Before a file is deleted for good, Bragnan says where it is used, and a
+conversation keeps its name and the day it was deleted. ([Your files](files.md))
 
 **Ask for a Word, Excel or PowerPoint file**: “make me a presentation of this”, “a budget for the trip, in Excel”, “write that letter in
 Word”. Bragnan writes it in your Files and shows it under its answer, where you open and download it. The headings, tables and charts are
@@ -287,6 +299,20 @@ without anything about you. Nothing is remembered, and the conversation is delet
 its last message, or at once. Until then it keeps a card of its own look beside the sphere, with the time it has left. ([Private requests](private-requests.md),
 [ADR-0118](../architecture/adr/0118-private-requests.md))
 
+## Advice
+
+You do not have to know what Bragnan can do, nor when to choose it. **When something would help, it says so, with a button:**
+
+- **Under an answer**: think longer about a hard question, ask other models when you are still not satisfied, or start a deep research.
+- **When you ask again and again**: nearly the same thing on three different days could come by itself, at the hour you choose. Bragnan proposes it
+  once, and the [automation](../operations/automations.md) starts only when you approve it.
+- **Under your message**: when you write that it is urgent while other requests of yours work, let this one go first.
+
+Nothing happens until you press, and most answers have no advice at all. The button sends a new message in the same conversation: what Bragnan
+already did is not done twice. If you leave five in a row, it stops for a month. **My Bragnan → Assistant → Advice** turns it off for
+you, and an administrator for everyone in **Administration → Features**. In the terminal, the command to use is written after the answer.
+([ADR-0230](../architecture/adr/0230-advice-under-an-answer.md))
+
 ## Quick or deep thinking
 
 In the **+** of the composer, **Thinking** asks for a quick answer, or for more thought on a hard question. Without a choice, the
@@ -319,6 +345,11 @@ and nothing goes from one person to another. **My Bragnan → Assistant → Requ
 **Administration → Features** for everyone.
 ([ADR-0173](../architecture/adr/0173-requests-that-work-together.md))
 
+The helpers of a big request do the same between them: each knows what the others are doing, and tells them at once what changes their part or
+spares them work, such as a page already read. You see it in the steps of each. It has a switch of its
+own beside the one above, and **Administration → Features** turns off both for everyone.
+([ADR-0188](../architecture/adr/0188-helpers-that-tell-each-other.md))
+
 ## Deep research and budgets
 
 Some requests need far more than a few steps: reading thirty sources, comparing them, checking a
@@ -337,7 +368,8 @@ Zulip, Matrix, Microsoft Teams, Google Chat, Messenger, LINE, Viber, text messag
 XMPP, Nextcloud Talk, Zalo, Feishu / Lark, WeCom and DingTalk, once an administrator has set them
 up. Link yours with a one-time code in **My Bragnan → Chats**, then ask, approve and get your
 notifications there, in your language. ntfy, Gotify, Pushover and a signed webhook of yours only
-receive notifications: you say where they go.
+receive notifications: you say where they go. In seven of them your assistant also answers you in a group, and, once an administrator
+allows it, the members of a shared space about its files and tasks.
 ([Chat apps](chat-apps.md), [setting them up](../operations/chat-apps.md))
 
 ## Notifications
@@ -348,6 +380,23 @@ choose per subject: at once, one daily digest, or silent. Set a reminder by aski
 Thursday at 9 to call the bank") or from the inbox. Phone notifications say only that something
 is waiting, never what. What waits for your decision is said again a few times, later each time, until you answer.
 ([Messages that never mix](inbox-subjects.md), [Notifications](../operations/notifications.md))
+
+## Linked notes and comments
+
+Notes in Files name each other between double brackets, and each one shows which others name it. Beside any file, people write comments, on the whole
+or on some words of it, answer them and mark them as settled. In a shared space, several people write in the same file at the same time.
+([Notes and comments](notes.md))
+
+## Bank accounts
+
+Let Bragnan read your accounts, and ask what you spent, what arrived or what is left. It only reads: it cannot pay or move money. Connect a bank in
+Europe or in the US and Canada, or give a statement file. Experimental, and off until an administrator turns it on.
+([Bank accounts](bank.md))
+
+## Health data
+
+Let your phone tell Bragnan how you sleep, walk and train, and ask about it. The phone app sends one line for each day, never each measure. Only models on
+your own network read it, unless you allow online ones. Off at first, and experimental. ([Health data](health-data.md))
 
 ## The vault
 
@@ -463,11 +512,16 @@ language. ([Interpreter](interpreter.md))
 **Have a number called for you**, to book a table or ask for a price: you approve each call, and read what was said. Experimental, through Twilio, and off
 until an administrator turns it on. ([Phone calls](phone-calls.md))
 
+**Have the notes of a video call made for you**: give the link of a Google Meet, Zoom, Microsoft Teams or Jitsi Meet call, and a guest that says it is an AI
+comes in, listens and makes the notes. You approve each call, and no sound is kept. Experimental, and off until an administrator turns it on.
+([Notes of video calls](calls.md))
+
 ## Phone and browser extension
 
 The phone app has the assistant, inbox, tasks, files, memory and settings. The extension shares
 the page you are on, a selection or a screenshot with Bragnan. Both pair directly with your
 instance with a one-time code and check its signed key; no third-party account is involved.
+Widgets ask it something from the home screen and show what waits; on an iPhone, its Apple Watch app answers too (experimental).
 ([Phone app](../operations/mobile.md), [Browser extension](../operations/extension.md))
 
 Once an administrator turns it on, the assistant can also read and use pages in **your own browser**, on the sites

@@ -62,51 +62,71 @@ hardware. Het stuurt niets over jou of wat je doet naar de mensen die het maken.
 het hen één keer per week dat er nog een installatie bestaat: [een willekeurig getal en de
 versie](docs/operations/install-count.md), niets anders.
 
-<!-- from a87c3da18d78 -->
+<!-- from a767f3b6ffd7 -->
+## Bekijk het in 30 seconden
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bekijk de video van Bragnan: de bol en zijn hologram aan het werk, 30 seconden, met geluid" width="800"></a>
+</p>
+
+<!-- from a2811940f50b -->
 ## Snel aan de slag
 
-**[Probeer de demo](https://docs.bragnan.com/demo/)** eerst, in je browser: de echte interface met fictieve gegevens, niets te installeren.
+**[Probeer de demo](https://docs.bragnan.com/demo/)** eerst, in je browser: de echte interface met
+fictieve gegevens, niets te installeren.
 
-**Liever geen server draaien?** [Bragnan Cloud](https://www.bragnan.com) is de beheerde hosting van dezezelfde open-source software: voor jou geïnstalleerd, bijgewerkt en geback-upt. Zelf hosten blijft gratis en volledig; niets in deze repository is afhankelijk van de gehoste dienst.
+**Liever geen server draaien?** [Bragnan Cloud](https://www.bragnan.com) is de beheerde hosting van
+dezelfde opensourcesoftware: voor je geïnstalleerd, bijgewerkt en van back-ups voorzien. Zelf hosten blijft gratis en
+volledig; niets in deze repository is afhankelijk van de gehoste dienst.
 
-**Probeer het met één commando**, met Docker op elke machine: PostgreSQL, de API, de worker en de webapp in één container, alles in één volume.
+**Probeer het met één commando**, met Docker op elke machine: PostgreSQL, de API, de worker en de
+webapp in één container, alles in één volume.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
 Open dan `http://localhost:3000`. Zie [Alles in één container](docs/operations/all-in-one.md).
 
-**Op een server, met je domein en HTTPS:**
+**Op je eigen pc**, zonder server te huren: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) of [Linux](docs/operations/install-linux.md).
+
+**Op een server, met je eigen domein en HTTPS:**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>get.bragnan.com reageert niet?</summary>
+<details><summary>Krijg je geen antwoord van get.bragnan.com?</summary>
 
-Dezelfde installer, rechtstreeks van de nieuwste release op GitHub:
+Dezelfde installer, rechtstreeks uit de nieuwste release op GitHub:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com verwijst alleen door naar dat bestand, en de installer controleert zichzelf hoe dan ook tegen de `SHA256SUMS` van de release.
+get.bragnan.com verwijst alleen door naar dat bestand, en de installer controleert zichzelf hoe dan ook aan de hand van de `SHA256SUMS` van de release.
 </details>
 
-De installer vraagt naar het domein, controleert de machine, biedt aan om Docker te installeren als het ontbreekt, installeert naast wat er al draait, haalt een certificaat op, maakt de eerste beheerder aan en eindigt met het adres om te openen. Liever eerst controleren voordat je het uitvoert? De [installatiehandleiding](https://docs.bragnan.com/operations/install) laat zien hoe je het script en de handtekening eerst kunt verifiëren, en elke optie (`check` kijkt alleen; `--dry-run` laat zien wat het zou doen).
+De installer vraagt om het domein, controleert de machine, biedt aan om Docker te installeren als het ontbreekt,
+installeert naast alles wat er al draait, regelt een certificaat, maakt de eerste beheerder aan en eindigt op het adres dat je moet openen. Wil je liever eerst controleren voordat je het uitvoert? De
+[installatiehandleiding](https://docs.bragnan.com/operations/install) laat zien hoe je het script
+en de handtekening ervan eerst kunt verifiëren, en welke opties er zijn (`check` kijkt alleen; `--dry-run` laat zien wat het zou
+doen).
 
 | | Eén container | Installer |
 |---|---|---|
-| Benodigdheden | elke container-engine | Linux, Docker met Compose (aangeboden) |
+| Vereist | elke containerengine | Linux, Docker met Compose (wordt aangeboden) |
 | HTTPS | je proxy of platform | Caddy, of je proxy |
 | Code-sandbox, browser, spraak | nee | ja |
-| Diensten één voor één beveiligd | nee | ja |
+| Diensten één voor één gehard | nee | ja |
 
-Sjablonen voor **Coolify**, **Dokploy** en **OpenShip** staan in [`deploy/platforms`](deploy/platforms): zie [de platformsgids](docs/operations/platforms.md).
+Sjablonen voor **Coolify**, **Dokploy** en **OpenShip** staan in
+[`deploy/platforms`](deploy/platforms): zie [de platformgids](docs/operations/platforms.md).
 
-In rust gebruiken de vier diensten samen ongeveer 150 MiB geheugen; zie [Resourcegebruik](docs/operations/resources.md) voor metingen in rust en onder belasting.
+In rust gebruiken de vier diensten samen ongeveer 150 MiB geheugen; zie
+[Resourcegebruik](docs/operations/resources.md) voor metingen in rust en onder belasting.
 
 <!-- from a79f434873e9 -->
 ## Verhuizen van een andere assistent
@@ -122,7 +142,7 @@ Het leest er 24: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini*
 OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan en
 Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worden gemaakt en automatiseringen komen gepauzeerd binnen. Het originele archief blijft versleuteld bewaard tot je het verwijdert. De [handleiding](docs/guide/import-from-another-assistant.md) legt uit hoe je het bestand uit elke assistent haalt en wat sommige ervan niet meenemen.
 
-<!-- from aa566601c961 -->
+<!-- from b994173df60e -->
 ## Wat het doet
 
 - **Een herinnering die je kunt zien.** Wat het leert, wordt opgeslagen onder onderwerpen en projecten, met waar het vandaan komt. Je kunt het aanpassen, exporteren of laten vergeten; de privémodus stopt het leren.
@@ -131,6 +151,11 @@ Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worde
 - **Doelen die het bijhoudt.** Zeg wat er bereikt moet worden: het werkt beurt na beurt, controleert na elke beurt, en vertelt je wanneer het klaar is of wanneer het jou nodig heeft, binnen jouw budget.
 - **Jouw eigen tabellen.** Sollicitaties, prospects, voorraad, uitgaven: de kolommen die je kiest, weergegeven als een tabel, kaarten, een kalender of een grafiek. De assistent en jouw automatiseringen vullen ze, tellen erin en voegen nooit hetzelfde twee keer toe. CSV- en Excel-bestanden, en exports van Notion en Airtable, kunnen worden geïmporteerd.
 - **Van een opname naar notities.** Voeg een vergadering of een spraakmemo toe: wat er wordt gezegd, wordt uitgeschreven met tijdsaanduidingen, vervolgens samengevat, met wat er is besloten en de taken die moeten worden gedaan.
+- **De notities van een videogesprek.** Geef de link van een Google Meet‑, Zoom‑, Teams‑ of Jitsi‑gesprek en keur het goed: er komt een gast binnen die zegt dat het een AI is, luistert en maakt de notities. Er wordt geen geluid bewaard. Experimenteel en standaard uitgeschakeld.
+- **Stemmen uit elkaar gehouden.** De notities van een opname of een gesprek kunnen aangeven welke stem spreekt, uitgewerkt op je eigen server.
+- **Notities en bestanden samen.** Notities noemen elkaar en dragen opmerkingen, en meerdere mensen schrijven tegelijkertijd in hetzelfde bestand van een gedeelde ruimte.
+- **Bestanden die zichzelf opruimen.** Wat Bragnan maakt en wat je hem stuurt, gaat elk naar een eigen map, volgens jouw regels en gewoonten. Voordat een bestand definitief wordt verwijderd, zie je waar het wordt gebruikt.
+- **Je bank en je gezondheid, alleen lezen.** Vraag wat je hebt uitgegeven of hoe je hebt geslapen. Bragnan kan niet betalen of geld overmaken, en gezondheidsgegevens gaan naar geen enkel online model tenzij je het toestaat. Experimenteel en standaard uitgeschakeld.
 - **Opnieuw vragen en vergelijken.** Wijzig een bericht dat je hebt verzonden en Bragnan antwoordt vanaf dat punt, de eerste versie blijft ernaast bewaard. Stel dezelfde vraag aan meerdere modellen en lees hun antwoorden naast elkaar, met wat elk heeft gekost.
 - **Een tolk.** Twee mensen die geen gemeenschappelijke taal delen, spreken elk hun eigen taal: Bragnan schrijft en zegt het in de andere, en onthoudt er niets van.
 - **Praten als aan de telefoon.** Met een realtime model van jezelf antwoordt het meteen en stopt het wanneer jij spreekt, en je kunt het je camera of je scherm laten zien. Het kan ook een nummer voor je bellen, zodra je het gesprek hebt goedgekeurd. Beide zijn experimenteel en staan standaard uit.
@@ -141,13 +166,18 @@ Chatbox. Wat je hebt, wordt net ervoor geback-upt, een import kan ongedaan worde
 - **Een kluis.** Inloggegevens, API-sleutels, notities en eenmalige codes, versleuteld met de sleutel van de instantie, gebruikt door de assistent via een broker die het geheim nooit laat zien.
 - **Een sandbox en een browser.** Code draait in afgesloten containers; de browser draait daar ook, en je kunt het overnemen via een liveweergave om in te loggen.
 - **Apps en MCP.** Ondertekende WebAssembly-apps met beoordeelde machtigingen en registers, een Rust SDK, apps die de assistent voor je schrijft en test, en MCP-servers via HTTP of stdio.
+- **Packs.** Vaardigheden, automatiseringen en verbindingen voor één doel, in één keer toegevoegd: zelfstandig werk, studie, zoeken naar een baan. Neem alleen wat je wilt, of maak je eigen pack en geef het aan anderen.
+- **Agenten die met de jouwe werken.** Jouw assistent geeft werk aan de codeeragent van je eigen computer, zoals Claude Code of Codex, en vraagt de agenten van anderen die A2A spreken. In je code-editor is Bragnan een van de agenten. Staat standaard uit.
 - **Antwoorden die je kunt zien en gebruiken.** Weergegeven in een kaart, met grafieken, tabellen, kaarten en diagrammen, en schuifregelaars, formulieren en keuzes die met een druk antwoorden. Een onderdeel, een robot of een gesimuleerde beweging wordt in 3D getoond, om te draaien en af te spelen. Vraag meerdere dingen tegelijk: elk onderwerp heeft zijn eigen kaart naast de bol.
 - **Het kent zichzelf.** Vraag wat Bragnan kan doen: het zegt wat klaar is, wat uit staat en hoe je het krijgt, en de antwoorden linken naar de schermen van de app. Beheerders wijzigen instellingen door te vragen.
 - **Het leert van zijn werk.** Na een moeilijk verzoek houdt het wat werkte als een vaardigheid en corrigeert het de vaardigheid die het fout leidde. Wijzigingen worden automatisch toegepast of wachten op jou, zoals jij kiest, en eerdere tekst kan worden teruggezet.
+- **Laat het één keer zien.** Deel een venster, doe het werk en zeg wat je doet: Bragnan maakt er een vaardigheid van. Experimenteel, en staat standaard uit.
 - **Diepgaand onderzoek, binnen een budget.** Het doorzoekt het web en wetenschappelijke artikelen, leest PDF- en kantoorbestanden, stuurt helpers naast elkaar en rapporteert onderweg; elk verzoek kan zijn eigen budget en tijd hebben, die tijdens het draaien kunnen worden gewijzigd. Science kits (data, R, CAD, chemie, biologie…) geven de werkplaats de tools van een vakgebied.
 - **Rollen en autonomie.** Rollen bepalen wat elke persoon mag doen en uitgeven; drie modi, van voorzichtig tot vrij, bepalen hoeveel de assistent mag doen zonder te vragen, en alles blijft aanpasbaar.
 - **Bewaakt door een tweede blik.** Waar het handelt zonder te vragen, wordt elke zware actie vooraf met jouw verzoek vergeleken. Verborgen opdrachten in pagina's en e-mails worden eruit gehaald, sleutels en kaartnummers gaan nooit weg zonder jou, en jouw persoonlijke gegevens kunnen worden verborgen voor de dienst van jouw model.
+- **Jouw eigen controles.** Korte programma's van jou draaien voor of na een actie. Ze kunnen de assistent laten vragen, weigeren of een deel van wat het las verbergen; ze staan nooit meer toe.
 - **Overal waar je bent.** De webapp, een telefoonapp, een browserextensie en een commando voor je terminal, rechtstreeks gekoppeld aan je instantie; wat je ermee deelt vanuit elke app van je telefoon; 22 chat-apps, van Telegram, WhatsApp, Signal, Slack, Teams en Matrix tot IRC, XMPP, LINE, Zalo, Feishu en DingTalk; meldingen in ntfy, Gotify, Pushover of een ondertekende webhook van jou; spraak in de browser of op de server, en dicteren in elk programma van je computer. In 22 talen, van Engels tot Arabisch, Chinees en Oekraïens.
+- **In je groepen en op je startscherm.** Een groep van een chat‑app kan over een gedeelde ruimte gaan, en de leden vragen daar naar de bestanden en taken. Widgets van de telefoon vragen Bragnan iets en tonen wat er wacht.
 - **Gebouwd om te draaien.** Een gezondheidscentrum, statistieken, Prometheus-metrieken, ondertekende updatemeldingen, versleutelde back-ups en veilige herstelbewerkingen.
 - **Thuis of in een bedrijf.** Een server thuis wordt bereikt zonder een poort te openen. Een team logt in met OpenID Connect, SAML of LDAP, en de directory maakt en sluit de accounts. Programma's en browsers kunnen op andere machines van jou draaien, en de tijd en kosten van elk verzoek kunnen naar Langfuse of een OpenTelemetry-tool worden gestuurd.
 
@@ -284,15 +314,18 @@ kwetsbaarheden privé, zoals beschreven in [SECURITY.md](SECURITY.md).
 functie, modellen en kosten, back-ups en herstel, apparaten koppelen, apps schrijven, de API, beveiliging
 en architectuur. De bronbestanden staan in [`docs/`](docs); `make docs-dev` serveert ze lokaal.
 
-<!-- from adb58dea2bde -->
-## Gemeenschap
+<!-- from 291032325f74 -->
+## Community
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: stel een vraag, krijg hulp bij een installatie, laat zien wat je hebt gemaakt.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: meld een bug of stel een idee voor. Een beveiligingsprobleem verloopt via
-  [SECURITY.md](SECURITY.md), nooit via een openbare issue.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: doneer eenmalig of elke maand aan NDNCI, de organisatie die Bragnan maakt, als je er iets aan hebt.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: praat over Bragnan met mensen die het gebruiken.
+- **[X](https://x.com/bragnan_)** en **[Facebook](https://www.facebook.com/bragnan.agent)**: het nieuws over het project.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: meld een bug of stel een idee voor. Een beveiligingsprobleem gaat via
+  [SECURITY.md](SECURITY.md), nooit via een openbaar issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: geef één keer of elke maand aan NDNCI, de organisatie die
+  Bragnan maakt, als het nuttig voor je is.
 
-In de app vind je alle drie onder **Mijn Bragnan → Ondersteuning**.
+In de app staan ze allemaal onder **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Bijdragen

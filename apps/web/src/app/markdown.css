@@ -57,6 +57,22 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+/* Another note, named between double brackets. */
+.markdown-note {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.markdown-note[data-missing] {
+  color: var(--muted);
+  text-decoration-style: dashed;
+}
 .markdown code {
   border-radius: 4px;
   background: var(--surface-2, var(--surface));

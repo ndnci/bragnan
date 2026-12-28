@@ -926,20 +926,16 @@ impl Desk<'_> {
             allow: None,
             out: None,
             kits: vec![folder.to_owned()],
+            software_of: None,
         }
     }
 
     /// Deletes a workshop now; the hourly job does it when this fails.
     pub(crate) async fn leave(&self, id: Uuid) {
-        if self.client.delete_workshop(id).await.is_err() {
-            let kept =
-                sqlx::query("INSERT INTO workshop_removals (workshop_id) VALUES ($1) ON CONFLICT DO NOTHING")
-                    .bind(id)
-                    .execute(self.db.system())
-                    .await;
-            if let Err(e) = kept {
-                tracing::warn!(error = %e, "a workshop could not be marked for removal");
-            }
+        if self.client.delete_workshop(id).await.is_err()
+            && let Err(e) = crate::workshops::remove_later(self.db, id).await
+        {
+            tracing::warn!(error = %e, "a workshop could not be marked for removal");
         }
     }
 
@@ -1051,7 +1047,12 @@ impl Desk<'_> {
         let stored = files::store_upload(self.db, self.stores, self.scope, &up, &staged, self.limits).await;
         staged.discard().await;
         match stored {
-            Ok(f) => Ok(Ok(f.id)),
+            Ok(f) => {
+                let mut tx = self.tx().await?;
+                files::places::put(&mut tx, f.id, files::places::Place::Made).await?;
+                tx.commit().await.map_err(db_err)?;
+                Ok(Ok(f.id))
+            }
             // The person's quota.
             Err(e)
                 if matches!(

@@ -12,6 +12,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use bragnan_agent::imports::digest::Choice as Read;
+use bragnan_agent::imports::job::Asked;
 use bragnan_agent::imports::reading;
 use bragnan_agent::imports::{self, AgentImport, Choice, Imports, LeftOut, Part, Platform};
 use bragnan_agent::runs::{self, StartRun};
@@ -109,6 +110,15 @@ async fn world() -> World {
     World { db, x, me }
 }
 
+fn asked(secrets: &[Choice], read: &Read, skip: &[Part]) -> Asked {
+    Asked {
+        secrets: secrets.to_vec(),
+        digest: read.clone(),
+        skip: skip.to_vec(),
+        ..Asked::default()
+    }
+}
+
 /// Starts an import, then does the worker's part.
 async fn run_import(
     x: &Imports,
@@ -117,7 +127,7 @@ async fn run_import(
     secrets: &[Choice],
     read: &Read,
 ) -> Result<AgentImport, bragnan_core::Error> {
-    let started = imports::start(x, me, id, secrets, read, &[]).await?;
+    let started = imports::start(x, me, id, &asked(secrets, read, &[])).await?;
     assert_eq!(started.status, "running");
     imports::job::carry_out(x, me, id).await?;
     let mut tx = x.db.scoped(me).await?;
@@ -162,9 +172,21 @@ fn has_document(docs: &[(String, String)], origin: &str, text: &str) -> bool {
     docs.iter().any(|(o, t)| o == origin && t.contains(text))
 }
 
+/// Where the files are, with the moment of the import taken out of the name of its folder.
 async fn file_paths(w: &World) -> Vec<String> {
     let mut tx = w.db.scoped(w.me).await.unwrap();
-    sqlx::query_scalar(
+    let dated = |path: String| {
+        let Some((folder, rest)) = path.strip_prefix("Imports/").and_then(|p| p.split_once('/')) else {
+            return path;
+        };
+        let (name, when) = folder.split_at(folder.len() - " 2026-12-28 15.04".len());
+        assert!(
+            when.chars().filter(char::is_ascii_digit).count() == 12 && when.contains('.'),
+            "{folder}"
+        );
+        format!("Imports/{name}/{rest}")
+    };
+    let paths: Vec<String> = sqlx::query_scalar(
         "WITH RECURSIVE tree(id, path) AS (
              SELECT id, name FROM folders WHERE parent_id IS NULL AND deleted_at IS NULL
              UNION ALL SELECT f.id, t.path || '/' || f.name FROM folders f JOIN tree t ON f.parent_id = t.id
@@ -173,7 +195,8 @@ async fn file_paths(w: &World) -> Vec<String> {
     )
     .fetch_all(&mut *tx)
     .await
-    .unwrap()
+    .unwrap();
+    paths.into_iter().map(dated).collect()
 }
 
 #[tokio::test]
@@ -692,9 +715,7 @@ async fn an_import_goes_on_from_its_archive_and_every_word_can_be_read() {
     let w = world().await;
     let p = upload(&w, "hermes").await;
     assert!(p.archive_bytes.is_some_and(|b| b > 0));
-    imports::start(&w.x, w.me, p.id, &[], &Read::default(), &[])
-        .await
-        .unwrap();
+    imports::start(&w.x, w.me, p.id, &Asked::default()).await.unwrap();
     // The server started again: what was unpacked is gone, the archive is not.
     tokio::fs::remove_dir_all(imports::dir_of(&w.x.stores, p.id))
         .await
@@ -788,7 +809,7 @@ async fn what_is_left_aside_comes_later_from_the_same_archive() {
         ..Read::default()
     };
     let run = async |skip: &[Part]| {
-        imports::start(&w.x, w.me, p.id, &[], &read, skip).await?;
+        imports::start(&w.x, w.me, p.id, &asked(&[], &read, skip)).await?;
         imports::job::carry_out(&w.x, w.me, p.id).await?;
         let mut tx = w.db.scoped(w.me).await?;
         imports::get(&mut tx, p.id).await
@@ -807,7 +828,7 @@ async fn what_is_left_aside_comes_later_from_the_same_archive() {
             },
             LeftOut {
                 part: Part::Automations,
-                count: p.preview.automations.len()
+                count: p.preview.automations.len() + p.preview.programs.len()
             },
             LeftOut {
                 part: Part::Files,
@@ -893,7 +914,7 @@ async fn a_picture_that_comes_after_its_conversation_is_shown_in_it() {
         .unwrap()
     };
     for (skip, there) in [(&[Part::Files][..], false), (&[], true)] {
-        imports::start(&w.x, w.me, p.id, &[], &Read::default(), skip)
+        imports::start(&w.x, w.me, p.id, &asked(&[], &Read::default(), skip))
             .await
             .unwrap();
         imports::job::carry_out(&w.x, w.me, p.id).await.unwrap();
@@ -1055,4 +1076,87 @@ async fn an_import_is_undone_whole_and_can_be_done_again() {
     imports::undo::start(&w.x, w.me, p.id).await.unwrap();
     imports::undo::carry_out(&w.x, w.me, p.id).await.unwrap();
     assert_eq!(before, all_they_have(&w).await);
+}
+
+/// The names of the folders in `parent`, or at the top.
+async fn folders_in(w: &World, parent: Option<Uuid>) -> Vec<String> {
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    sqlx::query_scalar(
+        "SELECT name FROM folders WHERE parent_id IS NOT DISTINCT FROM $1 AND deleted_at IS NULL
+         ORDER BY created_at, id",
+    )
+    .bind(parent)
+    .fetch_all(&mut *tx)
+    .await
+    .unwrap()
+}
+
+/// Brings one archive in, whose import was made at a known moment.
+async fn brought(w: &World, name: &str, folder: Option<Uuid>) -> Result<AgentImport, bragnan_core::Error> {
+    let p = upload(w, name).await;
+    sqlx::query("UPDATE agent_imports SET created_at = '2026-12-28T06:04:59Z' WHERE id = $1")
+        .bind(p.id)
+        .execute(w.db.system())
+        .await
+        .unwrap();
+    let asked = Asked {
+        folder,
+        ..Asked::default()
+    };
+    imports::start(&w.x, w.me, p.id, &asked).await?;
+    imports::job::carry_out(&w.x, w.me, p.id).await?;
+    let mut tx = w.db.scoped(w.me).await?;
+    imports::get(&mut tx, p.id).await
+}
+
+#[tokio::test]
+async fn each_import_has_its_own_folder_where_the_person_wants_it() {
+    let w = world().await;
+    sqlx::query("UPDATE users SET timezone = 'Asia/Tokyo' WHERE id = $1")
+        .bind(w.me.user_id)
+        .execute(w.db.system())
+        .await
+        .unwrap();
+    let mine = {
+        let mut tx = w.db.scoped(w.me).await.unwrap();
+        let f = bragnan_files::create_folder(&mut tx, None, None, "Old lives")
+            .await
+            .unwrap();
+        tx.commit().await.unwrap();
+        f.id
+    };
+    let first = brought(&w, "hermes", Some(mine)).await.unwrap();
+    let r = first.report.unwrap();
+    assert!(r.files_copied > 0 && r.files_known == 0 && r.check.unwrap().whole);
+    // In the time of the person, not of the server.
+    assert_eq!(
+        folders_in(&w, Some(mine)).await,
+        ["Hermes Agent 2026-12-28 15.04"]
+    );
+    // Another one at the same minute does not go into the first.
+    brought(&w, "claude-code", Some(mine)).await.unwrap();
+    assert_eq!(folders_in(&w, Some(mine)).await.len(), 2);
+
+    // The same archive again: its files are there, and no second folder is made for them.
+    let files = "SELECT count(*) FROM files WHERE deleted_at IS NULL";
+    let before = count(&w, files).await;
+    let again = brought(&w, "hermes", None).await.unwrap();
+    let known = again.report.unwrap();
+    assert_eq!(
+        (known.files_copied, known.files_known),
+        (r.files_copied, r.files_copied)
+    );
+    assert!(known.folder_id.is_none() && known.check.unwrap().whole);
+    assert_eq!(count(&w, files).await, before);
+    // Undoing it takes away what it brought, which is none of them.
+    imports::undo::start(&w.x, w.me, again.id).await.unwrap();
+    imports::undo::carry_out(&w.x, w.me, again.id).await.unwrap();
+    assert_eq!(count(&w, files).await, before);
+
+    // A folder that is not theirs, or is gone.
+    let e = brought(&w, "hermes", Some(Uuid::now_v7())).await.unwrap_err();
+    assert_eq!(
+        (e.fields[0].field.as_str(), e.fields[0].code.as_str()),
+        ("folder", "invalid")
+    );
 }

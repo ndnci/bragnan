@@ -22,6 +22,7 @@ which teaches to press "Allow" without reading.
   lists every answer that outlives its request, each with a button to take it back. Changing the rule of a tool forgets them.
 - **"Always" exists again for what is asked because of outside content.** It is now honoured: the next request that has read a web page
   does not ask either. The person decides it, on a card that says that an address can carry data out.
+- **Everything, for this request or an hour**, since the addendum of [ADR-0195](0195-second-opinion.md): never for good, and never what puts something at stake.
 - **Critical calls are out of all this**: asked one by one, every time, never covered by an answer. *Since
   [ADR-0225](0225-longer-answers-for-connected-services.md), those of a service the person connected can be.*
 - **When the third address is asked for and nothing lets the request search the web, the card says so**, with a button to choose a search

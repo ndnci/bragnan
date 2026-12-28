@@ -165,7 +165,7 @@ impl Unit {
             "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
-            | "go_on_alone" | "thinking" | "papers" | "mobile_push" | "sandbox_programs"
+            | "go_on_alone" | "compaction" | "thinking" | "papers" | "mobile_push" | "sandbox_programs"
             | "sandbox_workshops" | "sandbox_builds" | "browser_engine" | "home_layout"
             | "helpers_browser" => Accept::Apply,
             _ => Accept::Screen,
@@ -903,6 +903,10 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_PUBLIC_APPS", "off")],
     ),
     feature(
+        "feature_group_spaces",
+        &[switch("BRAGNAN_FEATURE_GROUP_SPACES", "off")],
+    ),
+    feature(
         "feature_morning_brief",
         &[switch("BRAGNAN_FEATURE_MORNING_BRIEF", "on")],
     ),
@@ -920,9 +924,18 @@ pub const UNITS: &[Unit] = &[
     ),
     feature("feature_contacts", &[switch("BRAGNAN_FEATURE_CONTACTS", "on")]),
     feature(
+        "feature_bank_accounts",
+        &[switch("BRAGNAN_FEATURE_BANK_ACCOUNTS", "off")],
+    ),
+    feature(
+        "feature_health_data",
+        &[switch("BRAGNAN_FEATURE_HEALTH_DATA", "off")],
+    ),
+    feature(
         "feature_edit_messages",
         &[switch("BRAGNAN_FEATURE_EDIT_MESSAGES", "on")],
     ),
+    feature("feature_advice", &[switch("BRAGNAN_FEATURE_ADVICE", "on")]),
     feature(
         "feature_compare_models",
         &[switch("BRAGNAN_FEATURE_COMPARE_MODELS", "on")],
@@ -949,6 +962,14 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_AUTOMATION_CARE", "on")],
     ),
     feature("feature_goals", &[switch("BRAGNAN_FEATURE_GOALS", "on")]),
+    feature(
+        "feature_linked_notes",
+        &[switch("BRAGNAN_FEATURE_LINKED_NOTES", "on")],
+    ),
+    feature(
+        "feature_write_together",
+        &[switch("BRAGNAN_FEATURE_WRITE_TOGETHER", "on")],
+    ),
     feature("feature_packs", &[switch("BRAGNAN_FEATURE_PACKS", "on")]),
     feature(
         "feature_mcp_screens",
@@ -966,6 +987,10 @@ pub const UNITS: &[Unit] = &[
     feature(
         "feature_phone_calls",
         &[switch("BRAGNAN_FEATURE_PHONE_CALLS", "off")],
+    ),
+    feature(
+        "feature_join_calls",
+        &[switch("BRAGNAN_FEATURE_JOIN_CALLS", "off")],
     ),
     feature(
         "feature_recordings",
@@ -990,6 +1015,10 @@ pub const UNITS: &[Unit] = &[
     feature(
         "feature_your_phone",
         &[switch("BRAGNAN_FEATURE_YOUR_PHONE", "on")],
+    ),
+    feature(
+        "feature_phone_widgets",
+        &[switch("BRAGNAN_FEATURE_PHONE_WIDGETS", "on")],
     ),
     feature(
         "feature_security_check",
@@ -1070,6 +1099,15 @@ pub const UNITS: &[Unit] = &[
             Kind::Choice(&["10", "5", "3", "2", "1", "off"]),
         )
         .or("10")],
+    ),
+    // From how much the older part of a long conversation, or of a long request, is replaced by notes (ADR-0232).
+    alone(
+        "compaction",
+        Group::Models,
+        &[
+            field("value", "BRAGNAN_COMPACTION", Kind::Choice(&["on", "off"])).or("on"),
+            field("ktokens", "BRAGNAN_COMPACT_AT_KTOKENS", number(10, 1000)).or("60"),
+        ],
     ),
     // Whether people may choose how much a request thinks (ADR-0170).
     alone(

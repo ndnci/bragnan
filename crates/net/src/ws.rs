@@ -11,7 +11,6 @@ use std::time::Duration;
 
 use rustls_platform_verifier::BuilderVerifierExt;
 use tokio::io::{AsyncRead, AsyncWrite};
-use tokio::net::TcpStream;
 use tokio_rustls::TlsConnector;
 use tokio_rustls::rustls::{self, ClientConfig, pki_types::ServerName};
 use tokio_tungstenite::tungstenite::client::IntoClientRequest;
@@ -21,6 +20,7 @@ use url::Url;
 pub use tokio_tungstenite::tungstenite::protocol::WebSocketConfig;
 pub use tokio_tungstenite::tungstenite::{Error as WsError, Message, Utf8Bytes};
 
+use crate::way_out::{self, Out};
 use crate::{NetError, Policy, resolve_checked, validate_url};
 
 /// A stream a WebSocket runs on: TLS, or plain TCP to a local test server.
@@ -71,19 +71,23 @@ pub async fn connect(
     headers: &[(&str, &str)],
     max_message: usize,
 ) -> Result<WebSocket, NetError> {
+    connect_by(raw, policy, headers, max_message, None).await
+}
+
+/// [`connect`], by a way out: for the internet only, a private address is reached from here.
+pub async fn connect_by(
+    raw: &str,
+    policy: Policy,
+    headers: &[(&str, &str)],
+    max_message: usize,
+    out: Option<&Out>,
+) -> Result<WebSocket, NetError> {
     let url = Url::parse(raw.trim()).map_err(|_| NetError::InvalidUrl)?;
     let (checked, secure) = checked_form(&url)?;
     let addrs = resolve_checked(&checked, policy).await?;
-    let mut tcp = None;
-    for a in addrs {
-        if let Ok(Ok(s)) = tokio::time::timeout(STEP, TcpStream::connect(a)).await {
-            tcp = Some(s);
-            break;
-        }
-    }
-    let tcp = tcp.ok_or(NetError::Client)?;
+    let host = checked.host_str().ok_or(NetError::InvalidUrl)?;
+    let tcp = way_out::dial(host, &addrs, out.filter(|_| policy == Policy::PublicOnly)).await?;
     let stream: Box<dyn Io> = if secure {
-        let host = checked.host_str().ok_or(NetError::InvalidUrl)?;
         let host = host.trim_start_matches('[').trim_end_matches(']');
         let name = ServerName::try_from(host.to_owned()).map_err(|_| NetError::InvalidUrl)?;
         let tls = tokio::time::timeout(STEP, TlsConnector::from(tls_config()?).connect(name, tcp))

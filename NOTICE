@@ -21,6 +21,10 @@ The web app contains the engine and the model that listen for the phrase that wa
 Corporation, MIT License), and the model sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20 (Copyright its
 authors), both under the Apache License 2.0 (packages/wake/model/README.md).
 
+The image of the voice service contains sherpa-onnx too, with ONNX Runtime, under the same licenses, to tell the voices of a
+recording apart. The models it uses are downloaded when an administrator asks for
+them: pyannote segmentation 3.0 (MIT License) and WeSpeaker CAM++ trained on VoxCeleb (Creative Commons Attribution 4.0).
+
 The web app, the browser extension, the phone app and the app for computers contain the Inter font (Copyright The
 Inter Project Authors), cut to the letters they use and with its zero slashed (scripts/inter-font.py), under the SIL
 Open Font License 1.1 (packages/client/fonts/LICENSE.txt).

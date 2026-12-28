@@ -13,7 +13,7 @@ use bragnan_apis::connect::{self, Checked, Found};
 use bragnan_apis::http::{Key, Net};
 use bragnan_apis::services::{self, Asks, ListedOperation};
 use bragnan_apis::store::{self, Connection, New, Update};
-use bragnan_apis::{Auth, Custom, Kind, Operation, Setup, Target};
+use bragnan_apis::{Auth, Custom, Kind, Operation, SecretHeader, Setup, Target};
 use bragnan_core::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err};
 use bragnan_identity::session::AuthContext;
@@ -49,6 +49,8 @@ pub struct SetupDto {
     pub key_hosts: Vec<String>,
     pub auth: Auth,
     pub headers: BTreeMap<String, String>,
+    /// Headers whose value is in the vault: which item, never what it holds.
+    pub secret_headers: BTreeMap<String, SecretHeader>,
     pub openapi_url: Option<String>,
     pub docs_url: Option<String>,
     /// What is read to know whether the key works, for an API described by hand.
@@ -166,6 +168,7 @@ fn setup_dto(setup: &Setup, target: &Target) -> SetupDto {
             .collect(),
         auth: target.auth.clone(),
         headers: target.headers.clone(),
+        secret_headers: target.secret_headers.clone(),
         openapi_url: target.openapi_url.clone(),
         docs_url: target.docs_url.clone(),
         test_path: match setup {
@@ -319,6 +322,8 @@ pub struct SetupInput {
     pub base_url: Option<String>,
     pub auth: Option<Auth>,
     pub headers: Option<BTreeMap<String, String>>,
+    /// Headers whose value is taken from the vault at each call.
+    pub secret_headers: Option<BTreeMap<String, SecretHeader>>,
     pub openapi_url: Option<String>,
     pub docs_url: Option<String>,
     /// A path to read to know whether the key works, `/users/@me`. Empty: the address of the API.
@@ -357,6 +362,9 @@ struct Prepared {
     source: &'static str,
 }
 
+/// Why the vault is opened, in its history.
+const REASON: &str = "api:check";
+
 /// The key to try: one typed here, or an item of the vault.
 struct Chosen<'a> {
     typed: Option<&'a KeyInput>,
@@ -365,11 +373,9 @@ struct Chosen<'a> {
 
 impl Chosen<'_> {
     /// Opened again for each request, so that it stays in memory as briefly as it can.
-    async fn open(&self, state: &AppState, ctx: &AuthContext, auth: &Auth) -> Result<Option<Key>, Error> {
-        if *auth == Auth::None {
-            return Ok(None);
-        }
-        if let Some(k) = self.typed {
+    async fn open(&self, state: &AppState, ctx: &AuthContext, target: &Target) -> Result<Option<Key>, Error> {
+        let auth = &target.auth;
+        if let Some(k) = self.typed.filter(|_| *auth != Auth::None) {
             let (user, secret) = (
                 k.username.as_deref().map(str::trim).unwrap_or_default(),
                 k.secret.trim(),
@@ -380,23 +386,29 @@ impl Chosen<'_> {
             if auth.needs_login() && user.is_empty() {
                 return Err(Error::field("key.username", "required"));
             }
-            return Ok(Some(Key::new(Some(user), secret)));
+            let mut key = Some(Key::new(Some(user), secret));
+            if !target.secret_headers.is_empty() {
+                let mut tx = state.db.scoped(ctx.scope()).await?;
+                store::add_headers(&mut tx, &state.envelope, ctx.scope(), target, &mut key, REASON).await?;
+                tx.commit().await.map_err(db_err)?;
+            }
+            return Ok(key);
         }
-        let Some(id) = self.secret_id else {
-            return Err(Error::field("secret_id", "required"));
-        };
+        if *auth == Auth::None && target.secret_headers.is_empty() {
+            return Ok(None);
+        }
         let mut tx = state.db.scoped(ctx.scope()).await?;
-        let key = store::key(
+        let key = store::keys(
             &mut tx,
             &state.envelope,
             ctx.scope(),
-            id,
-            auth.needs_login(),
-            "api:check",
+            target,
+            self.secret_id,
+            REASON,
         )
         .await;
         tx.commit().await.map_err(db_err)?;
-        key.map(Some)
+        key
     }
 }
 
@@ -443,6 +455,7 @@ impl Way {
         state: &AppState,
         ctx: &AuthContext,
         target: &Target,
+        refused_at: Option<&str>,
         key: &Chosen<'_>,
     ) -> Result<Checked, Error> {
         let private = &state.cfg.api_private;
@@ -454,8 +467,8 @@ impl Way {
         if public && matches!(self.out, Some(Err(()))) {
             return Ok(Checked::Failed("way_out"));
         }
-        let opened = key.open(state, ctx, &target.auth).await?;
-        let first = connect::check(target, opened, None, self.net(private)).await;
+        let opened = key.open(state, ctx, target).await?;
+        let first = connect::check(target, refused_at, opened, None, self.net(private)).await;
         let Some(spare) = self
             .spare
             .take()
@@ -467,8 +480,24 @@ impl Way {
         if matches!(self.out, Some(Err(()))) {
             return Ok(Checked::Failed("way_out"));
         }
-        let opened = key.open(state, ctx, &target.auth).await?;
-        Ok(connect::check(target, opened, None, self.net(private)).await)
+        let opened = key.open(state, ctx, target).await?;
+        Ok(connect::check(target, refused_at, opened, None, self.net(private)).await)
+    }
+
+    /// The same key, sent the way the service at this address wants it, once the API refused it as `setup`
+    /// sends it: the setup to keep when it works so.
+    async fn sent_otherwise(
+        &mut self,
+        state: &AppState,
+        ctx: &AuthContext,
+        setup: &Setup,
+        key: &Chosen<'_>,
+    ) -> Option<Setup> {
+        let private = &state.cfg.api_private;
+        let other = setup.signed_as_its_service(private)?;
+        let target = other.target(private).ok()?;
+        let tried = self.check(state, ctx, &target, None, key).await;
+        matches!(tried, Ok(Checked::Works)).then_some(other)
     }
 }
 
@@ -524,6 +553,7 @@ async fn described(
         base_url: base_url.trim_end_matches('/').to_owned(),
         auth: input.auth.ok_or_else(|| Error::field("auth", "required"))?,
         headers: input.headers.unwrap_or_default(),
+        secret_headers: input.secret_headers.unwrap_or_default(),
         openapi_url,
         docs_url: blank(input.docs_url),
         test_path: blank(input.test_path),
@@ -545,13 +575,21 @@ fn document_field(document: &Option<String>) -> &'static str {
 async fn prepare(
     state: &AppState,
     ctx: &AuthContext,
-    setup: Setup,
+    mut setup: Setup,
     document: Option<String>,
     key: &Chosen<'_>,
+    current: Option<&Connection>,
     written: &[ListedOperation],
 ) -> Result<Prepared, Error> {
     let private = &state.cfg.api_private;
-    let target = setup.target(private)?;
+    let mut target = setup.target(private)?;
+    // Where this API, at the same address, refused a key before.
+    let refused_at = current
+        .filter(|c| {
+            let before = c.setup.as_ref().and_then(|s| shown_target(s));
+            target.check.is_none() && before.is_some_and(|b| b.base_url == target.base_url)
+        })
+        .and_then(|c| c.refused_path.as_deref());
     // Where what does not answer is corrected.
     let address = match &setup {
         Setup::Service { address: Some(_), .. } => "address",
@@ -562,7 +600,17 @@ async fn prepare(
         _ => address,
     };
     let mut way = Way::of(state, ctx).await?;
-    let status = match way.check(state, ctx, &target, key).await? {
+    let mut checked = way.check(state, ctx, &target, refused_at, key).await?;
+    if checked == Checked::Failed("unauthorized")
+        && let Some(other) = way.sent_otherwise(state, ctx, &setup, key).await
+    {
+        target = other.target(private)?;
+        setup = other;
+        checked = Checked::Works;
+    }
+    let status = match checked {
+        // Refused at an address nobody gave: it may ask for more than this key opens. Kept, and shown so.
+        Checked::Failed(code @ "unauthorized") if refused_at.is_some() => code,
         Checked::Failed(code @ ("unauthorized" | "login_needed" | "empty_key" | "not_a_header")) => {
             let field = if key.typed.is_some() {
                 "key.secret"
@@ -586,7 +634,7 @@ async fn prepare(
     };
     let custom = matches!(setup, Setup::Custom(_));
     let field = document_field(&document);
-    let opened = key.open(state, ctx, &target.auth).await?;
+    let opened = key.open(state, ctx, &target).await?;
     let mut found = connect::discover(&target, document.as_deref(), opened, None, way.net(private)).await;
     let mut source = match target.kind {
         Kind::Graphql => "schema",
@@ -741,7 +789,7 @@ pub async fn create(
         secret_id: body.secret_id,
     };
     let (setup, title, document) = described(&state, &ctx, body.setup).await?;
-    let prepared = prepare(&state, &ctx, setup, document, &key, &[]).await?;
+    let prepared = prepare(&state, &ctx, setup, document, &key, None, &[]).await?;
     let title = title.or_else(|| prepared.found.as_ref().ok().and_then(|f| f.title.clone()));
     let target = prepared.setup.target(&state.cfg.api_private)?;
     let known = match &prepared.setup {
@@ -809,7 +857,7 @@ pub async fn update(
             None => (in_use.clone(), None),
         };
         let key = kept_key(&body.key, body.secret_id, &current, Some(&in_use), &setup)?;
-        let p = prepare(&state, &ctx, setup, document, &key, &[]).await?;
+        let p = prepare(&state, &ctx, setup, document, &key, Some(&current), &[]).await?;
         prepared = Some((p, key));
     }
     let mut tx = state.db.scoped(ctx.scope()).await?;
@@ -901,6 +949,7 @@ pub async fn approve(
         proposal.setup.clone(),
         None,
         &key,
+        Some(&current),
         &proposal.operations,
     )
     .await?;
@@ -972,18 +1021,30 @@ pub async fn check(
         typed: None,
         secret_id: current.secret_id,
     };
+    let mut corrected = None;
     let (status, found) = match &target {
         Err(_) => (Checked::Failed("not_allowed"), None),
-        Ok(target) => match way.check(&state, &ctx, target, &key).await {
+        Ok(target) => match way
+            .check(&state, &ctx, target, current.refused_path.as_deref(), &key)
+            .await
+        {
             Err(_) => (Checked::Failed("no_key"), None),
-            Ok(status) => {
+            Ok(mut status) => {
+                if status == Checked::Failed("unauthorized") {
+                    corrected = way.sent_otherwise(&state, &ctx, setup, &key).await;
+                }
+                if corrected.is_some() {
+                    status = Checked::Works;
+                }
+                let again_with = corrected.as_ref().and_then(|s| s.target(private).ok());
+                let target = again_with.as_ref().unwrap_or(target);
                 // A document given as a file, or operations the assistant wrote, are not read again.
                 let again = target.kind == Kind::Graphql
                     || target.openapi_url.is_some()
                     || !target.operations.is_empty();
                 let usable = !matches!(status, Checked::Failed(_));
                 let found = if again && usable {
-                    let opened = key.open(&state, &ctx, &target.auth).await?;
+                    let opened = key.open(&state, &ctx, target).await?;
                     Some(connect::discover(target, None, opened, None, way.net(private)).await)
                 } else {
                     None
@@ -993,7 +1054,15 @@ pub async fn check(
         },
     };
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    store::record_check(&mut tx, id, status.status()).await?;
+    if let Some(to) = &corrected {
+        store::correct(&mut tx, ctx.scope(), id, setup, to).await?;
+    }
+    // An answer that proves nothing does not take back a refusal.
+    let status = match status {
+        Checked::Answers if current.status == "unauthorized" => "unauthorized",
+        other => other.status(),
+    };
+    store::record_check(&mut tx, id, status).await?;
     match found {
         Some(Ok(f)) => {
             let source = match &target {

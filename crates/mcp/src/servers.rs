@@ -246,6 +246,7 @@ fn check_program(command: &[String], env: &BTreeMap<String, String>) -> Result<(
         browser: false,
         engine: None,
         own: None,
+        call: false,
     };
     bragnan_sandbox::session::validate(&only_command).map_err(|_| Error::field("command", "invalid"))?;
     let with_env = bragnan_sandbox::session::SessionRequest {

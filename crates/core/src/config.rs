@@ -66,8 +66,13 @@ pub struct RequestLimits {
     pub research: RunLimits,
     /// Whether the assistant may turn deep research on by itself.
     pub research_by_agent: bool,
+    /// Whether people may choose how much a request thinks (ADR-0170): the assistant proposes it only then.
+    pub thinking_choice: bool,
     /// The most times a person may let one request go on by itself at these limits; 0: never (ADR-0223).
     pub go_on_alone: u16,
+    /// The tokens of the past and of the work of a request from which their older part is replaced by notes; `None`:
+    /// never (ADR-0232).
+    pub compact_at: Option<u32>,
 }
 
 impl Default for RequestLimits {
@@ -95,7 +100,9 @@ impl RequestLimits {
             minutes: Some(120),
         },
         research_by_agent: true,
+        thinking_choice: true,
         go_on_alone: 10,
+        compact_at: Some(60_000),
     };
 
     /// The most helpers that may work side by side in a deep research, whatever the server.
@@ -154,6 +161,8 @@ impl RequestLimits {
                 )?,
                 minutes: Some(number("BRAGNAN_RESEARCH_MINUTES", 120, 5, 10_080)?),
             },
+            // Read with the features: the caller says it.
+            thinking_choice: d.thinking_choice,
             research_by_agent: match get("BRAGNAN_RESEARCH_BY_AGENT").as_deref().map(str::trim) {
                 None | Some("" | "on") => true,
                 Some("off") => false,
@@ -175,6 +184,19 @@ impl RequestLimits {
                         key: "BRAGNAN_GO_ON_ALONE",
                         reason: "must be off, 1, 2, 3, 5 or 10".into(),
                     })?,
+            },
+            compact_at: {
+                let at = number("BRAGNAN_COMPACT_AT_KTOKENS", 60, 10, 1000)? * 1000;
+                match get("BRAGNAN_COMPACTION").as_deref().map(str::trim) {
+                    None | Some("" | "on") => Some(at),
+                    Some("off") => None,
+                    Some(_) => {
+                        return Err(ConfigError::Invalid {
+                            key: "BRAGNAN_COMPACTION",
+                            reason: "must be on or off".into(),
+                        });
+                    }
+                }
             },
         })
     }
@@ -493,6 +515,9 @@ pub struct Config {
     /// The Google People API, for contacts (`BRAGNAN_CONTACTS_GOOGLE_API_URL`, default
     /// `https://people.googleapis.com`), under the same rule.
     pub contacts_google_api: String,
+    /// Enable Banking, for bank accounts (`BRAGNAN_BANK_ENABLE_API_URL`, default `https://api.enablebanking.com`),
+    /// under the same rule.
+    pub bank_enable_api: String,
     /// The instance's Telegram bot; off when `BRAGNAN_TELEGRAM_BOT_TOKEN` is unset.
     pub telegram: Option<TelegramConfig>,
     /// WhatsApp through the Cloud API; off when `BRAGNAN_WHATSAPP_PHONE_NUMBER_ID` is unset.
@@ -784,6 +809,10 @@ pub struct WebSearchConfig {
     pub url: String,
     /// `BRAGNAN_WEB_SEARCH_API_KEY` or `_FILE`, for the services that need one.
     pub api_key: Option<Secret<String>>,
+    /// What the search part of this server signs in with when a search goes out by a way out (ADR-0137):
+    /// `BRAGNAN_SEARXNG_SECRET`, written by the installer. `None` for a SearXNG somewhere else, which goes out by
+    /// itself.
+    pub away: Option<Secret<String>>,
 }
 
 /// Expo's endpoint for sending push notifications.
@@ -1846,6 +1875,12 @@ impl Config {
             "https://people.googleapis.com",
             mode,
         )?;
+        let bank_enable_api = api_url_from(
+            &get,
+            "BRAGNAN_BANK_ENABLE_API_URL",
+            "https://api.enablebanking.com",
+            mode,
+        )?;
         let telegram = telegram_from(&get, mode)?;
         let whatsapp = whatsapp_from(&get, mode)?;
         let discord = discord_from(&get, mode)?;
@@ -2077,7 +2112,10 @@ impl Config {
             features,
             thinking_choice,
             video_sites,
-            requests: RequestLimits::from_env(&get)?,
+            requests: RequestLimits {
+                thinking_choice,
+                ..RequestLimits::from_env(&get)?
+            },
             updates,
             auto_updates,
             install_count,
@@ -2105,6 +2143,7 @@ impl Config {
             calendar_google_api,
             calendar_graph_api,
             contacts_google_api,
+            bank_enable_api,
             oauth_google,
             oauth_microsoft,
             oauth_dropbox,
@@ -3067,11 +3106,18 @@ fn research_sources_from(
                     .map(|v| v.trim().trim_end_matches('/').to_owned())
                     .filter(|v| !v.is_empty())
             };
-            match given("BRAGNAN_SEARXNG_URL").or_else(|| given("BRAGNAN_SEARCH_URL")) {
+            let ours = given("BRAGNAN_SEARCH_URL");
+            let away = |url: &str| {
+                given("BRAGNAN_SEARXNG_SECRET")
+                    .filter(|_| ours.as_deref() == Some(url))
+                    .map(Secret::new)
+            };
+            match given("BRAGNAN_SEARXNG_URL").or_else(|| ours.clone()) {
                 // Without an address, nothing to search with: the setting says so.
                 None => None,
                 Some(url) if is_base_url(&url) => Some(WebSearchConfig {
                     service: SearchService::Searxng,
+                    away: away(&url),
                     url,
                     api_key: None,
                 }),
@@ -3093,6 +3139,7 @@ fn research_sources_from(
                     None => service.endpoint().to_owned(),
                 },
                 api_key: Some(api_key),
+                away: None,
             }),
         },
     };
@@ -4867,6 +4914,7 @@ mod tests {
         assert_eq!(c.calendar_google_api, "https://www.googleapis.com");
         assert_eq!(c.calendar_graph_api, "https://graph.microsoft.com");
         assert_eq!(c.contacts_google_api, "https://people.googleapis.com");
+        assert_eq!(c.bank_enable_api, "https://api.enablebanking.com");
         assert!(c.calendar_private.is_empty());
         let with = |k: &'static str, v: &'static str| {
             let mut pairs = base.to_vec();

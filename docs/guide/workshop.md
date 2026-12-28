@@ -77,12 +77,23 @@ most; a longer one is split. When the work also means reading many sources, ask 
 - **Start over** empties it: the software, the files left there and the saved copies. Your Files are not
   touched.
 
+## Automations that use it
+
+An automation can run a program that uses the software of your workshop: read pages with a real parser, keep a small database, convert
+files every night. Ask for it as for any automation. Your assistant installs what the program needs, writes it, tries it, and you approve it
+once.
+
+- It runs **beside** your workshop: it can read what is there and use its software, and cannot change anything.
+- It keeps files of its own from one run to another, 1 GB at most. They are deleted with the automation.
+- It may last up to 30 minutes, instead of one.
+- The approval says which sites it reaches. What is in your workshop could be sent to them.
+
 ## What it cannot do
 
 - **See your files or your passwords.** Files are copied in one by one, and nothing of your vault ever
   goes there.
 - **Keep something running.** A command and everything it started end together, after five minutes at
-  most. The workshop is not a server: a website or a bot that must stay on belongs on the server itself,
+  most, or thirty for the program of an automation. The workshop is not a server: a website or a bot that must stay on belongs on the server itself,
   with whoever looks after it.
 - **Use `apt` or `sudo`.** Nothing runs as an administrator; programs come from conda-forge instead.
 

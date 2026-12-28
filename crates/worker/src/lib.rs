@@ -3,7 +3,9 @@
 pub mod app_jobs;
 pub mod auto_updates;
 pub mod automation_jobs;
+pub mod bank_jobs;
 pub mod calendar_jobs;
+pub mod call_jobs;
 pub mod chat_jobs;
 pub mod contact_jobs;
 pub mod disk_jobs;
@@ -265,6 +267,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(contacts).await {
             tracing::warn!(error = %e, "could not schedule the reading of address books");
         }
+        // Bank accounts, every five minutes (only the sources whose time has come).
+        let banks = NewJob::new(DEFAULT_QUEUE, bank_jobs::SYNC_KIND, serde_json::json!({}))
+            .idempotency_key(format!("bank.sync:{}", now.unix_timestamp() / 300))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(banks).await {
+            tracing::warn!(error = %e, "could not schedule the reading of bank accounts");
+        }
         // App drafts stored on GitHub, every minute (ADR-0078; a no-op without linked drafts).
         let drafts = NewJob::new(
             DEFAULT_QUEUE,
@@ -304,6 +313,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(2);
         if let Err(e) = queue.enqueue(migrate).await {
             tracing::warn!(error = %e, "could not schedule storage migrations");
+        }
+        // The names written in notes from before, every five minutes (a no-op once all are read).
+        let links = NewJob::new(MAINTENANCE_QUEUE, file_jobs::LINKS_KIND, serde_json::json!({}))
+            .idempotency_key(format!("files.links:{}", now.unix_timestamp() / 300))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(links).await {
+            tracing::warn!(error = %e, "could not schedule the reading of notes");
         }
         // Expired trash and orphaned objects, every quarter of an hour.
         let purge = NewJob::new(MAINTENANCE_QUEUE, file_jobs::PURGE_KIND, serde_json::json!({}))

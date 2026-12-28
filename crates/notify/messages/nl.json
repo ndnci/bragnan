@@ -224,6 +224,8 @@
       "group_off": "Deze groep is niet langer verbonden: ik stop met antwoorden hier.",
       "group_unknown": "Deze groep is niet verbonden met jouw assistent. Om hem te verbinden, stuur {here}",
       "group_taken": "Deze groep is verbonden met de assistent van iemand anders.",
+      "group_space": "Deze groep is gekoppeld aan de gedeelde ruimte “{space}”: ik beantwoord hier de leden wanneer ze mij vermelden of een commando sturen, met de bestanden en taken van die ruimte en niets anders. Iedereen in deze groep kan mijn antwoorden lezen.",
+      "group_own": "Dit gaat over je eigen dingen: vraag het me in ons privégesprek.",
       "help": "Wat ik hier kan sturen",
       "unlink": "Ontkoppel deze chat",
       "can": "Wat je hier kunt sturen:",
@@ -322,5 +324,22 @@
     "turns": "Al zijn beurten zijn opgebruikt. Open het doel om er meer aan te geven.",
     "failed": "Er is iets misgegaan, dus ik ben daar gestopt. Open het doel om te zien wat er is gebeurd, of om mij verder te laten gaan.",
     "see": "Open het gesprek om het resultaat te zien."
+  },
+  "call": {
+    "guest": "AI-notities voor {name}",
+    "hello": "Hallo. Ik ben een AI die notities maakt voor {name}. Ik luister en spreek nooit, en er wordt geen geluid bewaard. Als iemand hier het niet wil, vertel het aan {name} of verwijder mij uit het gesprek.",
+    "voice": "Stem",
+    "written": "Opgeschreven door een machine van wat er werd gehoord: woorden kunnen fout zijn, en niemand wordt genoemd. Het getal is de tijd sinds het gesprek werd gestart.",
+    "notes": "Het gesprek “{title}” is voorbij, en wat er gezegd is staat in het bijgevoegde bestand. Maak voor mij de notities: de hoofdpunten, wat er is besloten, wat er nog te doen is en door wie wanneer het werd gezegd, en de openstaande vragen. Zeg wat niet duidelijk is in plaats van te raden, en bied aan om aan mijn taken toe te voegen wat aan mij is overgelaten.",
+    "over": "Het gesprek is voorbij, de notities worden gemaakt: {title}",
+    "silent": "Er is niets gehoord in het gesprek: {title}",
+    "not_joined": "Het gesprek is niet bijgewoond: {title}",
+    "see": "Open de gesprekken om te zien waarom.",
+    "no_room": "Geen ruimte voor de woorden van het gesprek: {title}",
+    "no_room_body": "Je bestanden zijn vol. Maak wat ruimte vrij en bewaar dan de woorden van de gesprekken."
+  },
+  "files": {
+    "made_folder": "Gemaakt door Bragnan",
+    "sent_folder": "Verzonden in gesprekken"
   }
 }

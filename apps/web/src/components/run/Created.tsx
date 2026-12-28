@@ -1,12 +1,14 @@
 "use client";
 
+import { ApiError } from "@bragnan/sdk";
 import { ActionIcon, Button, Tooltip } from "@mantine/core";
 import { IconDownload, IconFolderOpen } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { fileContentUrl } from "@/lib/api";
+import { fileContentUrl, useFile } from "@/lib/api";
 import type { CreatedMedia } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
+import { GoneFile } from "../answer/GoneFile";
 import { officeKind, previewKind } from "../panels/files/format";
 import { OfficePreview } from "../panels/files/OfficePreview";
 import { SceneView } from "../scene/SceneView";
@@ -35,17 +37,18 @@ function Shown({ file: f, by }: { file: Made; by: string }) {
   const tFiles = useTranslations("files");
   const openFile = useUi((s) => s.openFile);
   // Deleted from Files since: the answer stays, without an empty frame.
-  const [gone, setGone] = useState(false);
+  const [failed, setGone] = useState(false);
   const src = fileContentUrl(f.id, {});
   const kind = previewKind(f.mime, f.name);
+  // A picture, a video and a sound say it themselves when they are not there.
+  const plays = kind === "image" || kind === "video" || kind === "audio";
+  const asked = useFile(plays ? null : f.id);
+  const gone = failed || (asked.error instanceof ApiError && asked.error.status === 404);
   const missing = () => setGone(true);
+  if (gone) return <GoneFile id={f.id} name={f.name} mime={f.mime} />;
   return (
     <figure className="m-0 flex flex-col gap-2">
-      {gone ? (
-        <p className="m-0 rounded-xl border border-dashed border-line px-3 py-2 text-xs text-muted">
-          {t("created.gone")}
-        </p>
-      ) : kind === "image" ? (
+      {kind === "image" ? (
         // eslint-disable-next-line @next/next/no-img-element -- served by the API, not optimizable
         <img
           src={src}
@@ -84,31 +87,29 @@ function Shown({ file: f, by }: { file: Made; by: string }) {
           <span className="text-ink">{f.name}</span>
           {by && ` · ${by}`}
         </span>
-        {!gone && (
-          <span className="flex items-center gap-1">
-            <Button
-              size="compact-xs"
+        <span className="flex items-center gap-1">
+          <Button
+            size="compact-xs"
+            variant="subtle"
+            leftSection={<IconFolderOpen size={14} aria-hidden="true" />}
+            aria-label={`${t("openKind.file")}: ${f.name}`}
+            onClick={() => openFile(f.id)}
+          >
+            {t("openKind.file")}
+          </Button>
+          <Tooltip label={tFiles("download")}>
+            <ActionIcon
+              component="a"
+              href={fileContentUrl(f.id, { download: true })}
+              download
+              size="sm"
               variant="subtle"
-              leftSection={<IconFolderOpen size={14} aria-hidden="true" />}
-              aria-label={`${t("openKind.file")}: ${f.name}`}
-              onClick={() => openFile(f.id)}
+              aria-label={`${tFiles("download")}: ${f.name}`}
             >
-              {t("openKind.file")}
-            </Button>
-            <Tooltip label={tFiles("download")}>
-              <ActionIcon
-                component="a"
-                href={fileContentUrl(f.id, { download: true })}
-                download
-                size="sm"
-                variant="subtle"
-                aria-label={`${tFiles("download")}: ${f.name}`}
-              >
-                <IconDownload size={14} aria-hidden="true" />
-              </ActionIcon>
-            </Tooltip>
-          </span>
-        )}
+              <IconDownload size={14} aria-hidden="true" />
+            </ActionIcon>
+          </Tooltip>
+        </span>
       </figcaption>
     </figure>
   );

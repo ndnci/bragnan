@@ -9,7 +9,9 @@
 //! Every update is handled once (`chat_updates`). An unlinked chat only ever gets instructions.
 //!
 //! In a group (ADR-0186), only the person who connected it is answered, where they wrote: whatever anybody else writes
-//! there is neither answered nor kept. A topic is a conversation of its own, in a group as in a private chat.
+//! there is neither answered nor kept. Once they tied it to a shared space (ADR-0221), the members of that space are
+//! answered too when they call the assistant, about that space. A topic is a conversation of its own, in a group as in a
+//! private chat.
 //! What the assistant writes by itself is in the person's language, or in the one the chat app
 //! gives for a chat not linked yet.
 
@@ -26,6 +28,7 @@ use uuid::Uuid;
 use crate::approvals::{self, Answer, Remember};
 use crate::chat_commands::{self as commands, Asked, Command, Done};
 use crate::chat_files;
+use crate::group_space::InSpace;
 use crate::runs::{self, StartRun};
 
 fn words(locale: &str) -> &'static ChatTexts {
@@ -172,8 +175,8 @@ async fn in_private(db: &Db, room: &Room<'_>, inbound: Inbound) -> Result<(), Er
     act(db, room, link, None, inbound.kind).await
 }
 
-/// A message written in a group: only the person who connected it is answered. To anybody else, silence: a group is
-/// not told what the assistant is, nor who has an account.
+/// A message written in a group: only the person who connected it is answered, or the members of the shared space it is
+/// tied to. To anybody else, silence: a group is not told what the assistant is, nor who has an account.
 async fn in_group(db: &Db, room: &Room<'_>, inbound: Inbound) -> Result<(), Error> {
     let channel = room.channel;
     let Inbound { at, kind, .. } = inbound;
@@ -230,7 +233,16 @@ async fn in_group(db: &Db, room: &Room<'_>, inbound: Inbound) -> Result<(), Erro
         }
         return Ok(());
     };
-    if group.user_id != link.user_id {
+    let answered = match group.space_id {
+        None => group.user_id == link.user_id,
+        // Turned off on the instance: silence, rather than the things of one person before everybody.
+        Some(space) => {
+            room.clients.spaces() && places::both_in(db, space, link.user_id, group.user_id).await?
+        }
+    };
+    // Who connected it can always disconnect it.
+    let leaves = group.user_id == link.user_id && matches!(asked, Asked::Command(Command::Unlink, _));
+    if !answered && !leaves {
         return unheard(room, &kind).await;
     }
     let meant = group.every_message
@@ -276,10 +288,23 @@ async fn act(db: &Db, room: &Room<'_>, link: Link, group: Option<&Group>, kind: 
                 }
                 Asked::Command(Command::Here, after) => {
                     let said = match group {
+                        // Another member of its space: they are told what is answered there, and change nothing.
+                        Some(g) if g.user_id != link.user_id => {
+                            commands::about_space(db, &link, g.space_id).await?
+                        }
                         Some(g) => commands::connect(db, clients, &link, Some(g), "", after).await?,
                         None => Outgoing::text(words_for(db, &link).await?.commands.here_private),
                     };
                     room.reply(said).await;
+                    return Ok(());
+                }
+                Asked::Command(command, _) if group.is_some_and(|g| !commands::suits(command, g, &link)) => {
+                    let w = words_for(db, &link).await?;
+                    room.say(match command {
+                        Command::Unlink => w.commands.group_taken,
+                        _ => w.commands.group_own,
+                    })
+                    .await;
                     return Ok(());
                 }
                 Asked::Command(command, after) => {
@@ -454,21 +479,25 @@ async fn begin(
     follows: Option<Thread>,
 ) -> Result<(), Error> {
     let scope = link.scope();
+    let space = link.place.as_ref().and_then(|p| p.space_id);
     let (conversation_id, context_id) = match follows {
-        Some((conversation, topic)) => (Some(conversation), topic),
-        None => {
+        Some((conversation, topic, about)) if about == space => (Some(conversation), topic),
+        _ => {
             let mut tx = db.scoped(scope).await?;
             let last: Option<Uuid> = sqlx::query_scalar(
                 "SELECT r.conversation_id FROM chat_runs c JOIN runs r ON r.id = c.run_id
                    JOIN conversations v ON v.id = r.conversation_id AND v.archived_at IS NULL
                    JOIN chat_links l ON l.id = c.link_id LEFT JOIN chat_places p ON p.id = c.place_id
                  WHERE c.link_id = $1 AND c.place_id IS NOT DISTINCT FROM $2
+                   -- What was said before the group was tied to a space, or untied from it, stays apart (ADR-0221).
+                   AND v.space_id IS NOT DISTINCT FROM $3
                    AND r.created_at >= coalesce(CASE WHEN $2::uuid IS NULL THEN l.fresh_from ELSE p.fresh_from END,
                                                 '-infinity'::timestamptz)
                  ORDER BY r.created_at DESC LIMIT 1",
             )
             .bind(link.id)
             .bind(link.place_id())
+            .bind(space)
             .fetch_optional(&mut *tx)
             .await
             .map_err(db_err)?;
@@ -485,6 +514,9 @@ async fn begin(
             attachments,
             conversation_id,
             context_id,
+            space: space
+                .zip(link.place_id())
+                .map(|(space, place)| InSpace { space, place }),
             ..Default::default()
         },
     )
@@ -515,8 +547,8 @@ async fn begin(
     Ok(())
 }
 
-/// Where a run is: its conversation, and its subject when it has one.
-type Thread = (Uuid, Option<Uuid>);
+/// Where a run is: its conversation, its subject when it has one, and the shared space it is about.
+type Thread = (Uuid, Option<Uuid>, Option<Uuid>);
 
 /// What a chat shows beside text.
 const SHOWS: Shows = Shows {
@@ -540,9 +572,11 @@ async fn choose(
     };
     // Scoped to the chat's owner: a run of anyone else is not found.
     let mut tx = db.scoped(link.scope()).await?;
-    let found: Option<(Uuid, Option<Uuid>, String, String)> = sqlx::query_as(
-        "SELECT r.conversation_id, r.context_id, u.locale, m.content
-         FROM runs r JOIN users u ON u.id = r.user_id JOIN messages m ON m.run_id = r.id AND m.role = 'agent'
+    // The conversation, its subject, the shared space it is about; the language, and the answer.
+    type Found = (Uuid, Option<Uuid>, Option<Uuid>, String, String);
+    let found: Option<Found> = sqlx::query_as(
+        "SELECT r.conversation_id, r.context_id, v.space_id, u.locale, m.content
+         FROM runs r JOIN conversations v ON v.id = r.conversation_id JOIN users u ON u.id = r.user_id JOIN messages m ON m.run_id = r.id AND m.role = 'agent'
          WHERE r.id = $1 AND r.user_id = $2 ORDER BY m.created_at DESC LIMIT 1",
     )
     .bind(run)
@@ -551,7 +585,7 @@ async fn choose(
     .await
     .map_err(db_err)?;
     tx.commit().await.map_err(db_err)?;
-    let Some((conversation, context, locale, answer)) = found else {
+    let Some((conversation, context, space, locale, answer)) = found else {
         return Ok(());
     };
     let views = &texts(&locale).views;
@@ -566,7 +600,14 @@ async fn choose(
             .settle(link, m, &format!("{}\n✅ {option}", asked.question))
             .await;
     }
-    start(db, clients, link, option.clone(), Some((conversation, context))).await
+    start(
+        db,
+        clients,
+        link,
+        option.clone(),
+        Some((conversation, context, space)),
+    )
+    .await
 }
 
 /// Sends an answer: its charts as pictures, its text, then its last question with buttons.
@@ -644,6 +685,7 @@ async fn answer_approval(
         approve,
         remember: Remember::Once,
         service: false,
+        everything: false,
         all: true,
     };
     match approvals::answer(db, link.scope(), id, answer, None).await {

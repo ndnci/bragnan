@@ -57,6 +57,8 @@ pub struct Words {
 pub struct Choices {
     pub question: String,
     pub options: Vec<String>,
+    /// What each of them needs from the person, by its name: nothing for most.
+    pub asks: Vec<Vec<String>>,
 }
 
 /// An answer that can be read anywhere.
@@ -645,6 +647,8 @@ impl Writer<'_> {
                 format!("{out}\n{how}\n")
             }
             "choices" => return self.choices(data, asked_last),
+            // Its button is only on the screens of Bragnan: elsewhere, what it would bring is said.
+            "advice" => format!("{}\n", str(data, "why")),
             "quiz" => {
                 let (mut out, mut right) = (String::new(), Vec::new());
                 for (n, q) in rows(data, "questions").iter().enumerate() {
@@ -689,15 +693,26 @@ impl Writer<'_> {
         options.sort_by_key(|o| o["recommended"] != true);
         let many = data["many"] == true;
         let label = |o: &Value| str(o, "label").to_owned();
+        let asks = |o: &Value| -> Vec<String> {
+            let named = rows(o, "asks").iter().map(|f| str(f, "label").to_owned());
+            named.filter(|l| !l.is_empty()).collect()
+        };
+        // What it is about, then what it needs: nothing here opens a field for it.
+        let about = |o: &Value| match (some(o, "about"), asks(o).join(", ")) {
+            (about, needs) if needs.is_empty() => about.map(str::to_owned),
+            (None, needs) => Some(needs),
+            (Some(about), needs) => Some(format!("{about} ({needs})")),
+        };
         if self.shows.buttons && asked_last && !many && options.len() <= 10 {
             self.out.choices = Some(Choices {
                 question: question.clone(),
                 options: options.iter().map(|o| label(o)).collect(),
+                asks: options.iter().map(|o| asks(o)).collect(),
             });
             // What a button has no room for stays in the text.
             return options
                 .iter()
-                .filter_map(|o| match (some(o, "about"), o["recommended"] == true) {
+                .filter_map(|o| match (about(o), o["recommended"] == true) {
                     (None, false) => None,
                     (about, advised) => {
                         let name = self.advise(&format!("**{}**", label(o)), advised);
@@ -711,7 +726,7 @@ impl Writer<'_> {
             .enumerate()
             .map(|(n, o)| {
                 let name = self.advise(&label(o), o["recommended"] == true);
-                format!("{}. {}\n", n + 1, line(&name, None, some(o, "about")))
+                format!("{}. {}\n", n + 1, line(&name, None, about(o).as_deref()))
             })
             .collect();
         let how = if many {

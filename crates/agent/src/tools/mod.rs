@@ -20,6 +20,8 @@ pub mod apps;
 pub mod automation_changes;
 pub mod automation_scripts;
 pub mod automations;
+mod away;
+pub mod bank;
 pub mod browser;
 pub mod builtin;
 pub mod calendar;
@@ -33,15 +35,19 @@ pub mod features;
 pub mod files;
 pub mod github;
 pub mod goals;
+pub mod health_data;
+pub mod import_work;
 pub mod instance_settings;
 pub mod mail;
 pub mod mcp;
 pub mod mcp_servers;
 pub mod media;
+pub mod meetings;
 pub mod memory;
 pub mod my_browser;
 pub mod my_phone;
 pub mod needs;
+pub mod notes;
 pub mod office;
 pub mod old_server;
 pub mod packs;
@@ -566,6 +572,24 @@ impl Registry {
         r
     }
 
+    /// With what the models of this request may read of the person's health (ADR-0217).
+    pub fn for_health(&self, offer: crate::health_data::Offer) -> Self {
+        use crate::health_data::Offer;
+        let mut r = self.clone();
+        match offer {
+            Offer::All => {}
+            Offer::Nothing => {
+                r.tools.remove(health_data::READ);
+            }
+            Offer::NotApple => {
+                if let Some(tool) = r.tools.get_mut(health_data::READ) {
+                    *tool = Arc::new(health_data::ReadHealth { online: true });
+                }
+            }
+        }
+        r
+    }
+
     /// The tools of a private request (ADR-0118).
     pub fn for_private(&self, private: crate::private::Private, attached: bool) -> Self {
         let mut r = self.clone();
@@ -686,7 +710,10 @@ impl Registry {
 
     /// Adds the tools for a person's old server (ADR-0181), offered in the conversation that moves them in only.
     pub fn with_old_server(mut self, access: &crate::imports::remote::Access) -> Self {
-        for t in old_server::all(access) {
+        for t in old_server::all(access)
+            .into_iter()
+            .chain(import_work::all(access))
+        {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "tool of an old server rejected");
             }
@@ -755,6 +782,16 @@ impl Registry {
         self
     }
 
+    /// Adds what joins calls (ADR-0222), where the instance has a browser and something that writes down speech.
+    pub fn with_calls(mut self, access: Option<meetings::Access>) -> Self {
+        for t in access.into_iter().flat_map(meetings::all) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "call tool rejected");
+            }
+        }
+        self
+    }
+
     /// Adds the GitHub tools (ADR-0078). They work once an administrator set up the GitHub App and
     /// the person connected; until then they say so.
     pub fn with_github(mut self, settings: bragnan_github::Settings) -> Self {
@@ -790,9 +827,9 @@ impl Registry {
         self.sandbox = client.clone();
         let tunnels = self.tunnels.clone();
         let all = client.map(|c| {
-            let mut tools = code::all(c.clone().with_internet(true), tunnels);
+            let mut tools = code::all(c.clone().with_internet(true), tunnels.clone());
             // Script automations run their programs in the same sandbox (ADR-0066).
-            tools.extend(automation_scripts::all(c.clone()));
+            tools.extend(automation_scripts::all(c.clone(), tunnels));
             tools.extend(skill_scripts::all(c));
             tools
         });
@@ -998,7 +1035,7 @@ impl Registry {
         };
         for t in web::all(access)
             .into_iter()
-            .chain(papers::all(sources.clone(), seen))
+            .chain(papers::all(sources.clone(), seen, self.tunnels.clone()))
         {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "web tool rejected");
@@ -1049,18 +1086,22 @@ impl Registry {
             .into_iter()
             .chain(crate::requests::all())
             .chain(crate::together::all())
+            .chain([crate::helpers::tool()])
             .chain(crate::erase::all())
             .chain(memory::all())
             .chain(tables::all())
             .chain(tasks::all())
             .chain(goals::all())
             .chain(packs::all())
+            .chain([Arc::new(bank::ReadBank) as Arc<dyn Tool>])
+            .chain([Arc::new(health_data::ReadHealth { online: false }) as Arc<dyn Tool>])
             .chain(automations::all())
             .chain(automation_changes::all())
             .chain(reminders::all())
             .chain(credentials::all())
             .chain(virtual_cards::all())
             .chain(files::all())
+            .chain(notes::all())
             .chain(skills::all(Learning::Propose.into()))
             .chain(settings::all())
             .chain(show::all())
@@ -1136,18 +1177,22 @@ mod tests {
             builtin::all().len()
                 + crate::requests::all().len()
                 + crate::together::all().len()
+                + 1 // tell_helpers
                 + crate::erase::all().len()
                 + memory::all().len()
                 + tables::all().len()
                 + tasks::all().len()
                 + goals::all().len()
                 + packs::all().len()
+                + 1 // bank::ReadBank
+                + 1 // health_data::ReadHealth
                 + automations::all().len()
                 + automation_changes::all().len()
                 + reminders::all().len()
                 + credentials::all().len()
                 + virtual_cards::all().len()
                 + files::all().len()
+                + notes::all().len()
                 + skills::all(Learning::Propose.into()).len()
                 + settings::all().len()
                 + show::all().len()
@@ -1296,6 +1341,8 @@ mod tests {
             // What a person sends from their phone: a contact or an event somebody else may have written.
             "my_phone",
             "read_automation",
+            "read_bank",
+            "read_comments",
             "run_code_online",
             "test_automation_script",
         ];

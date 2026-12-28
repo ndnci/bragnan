@@ -9,13 +9,17 @@
 //! - The content type is sniffed from the bytes. Quarantined (infected) files are never served.
 
 pub mod backends;
+pub mod comments;
 pub mod links;
 pub mod migrate;
 pub mod names;
+pub mod notes;
 pub mod organize;
 pub mod picture;
+pub mod places;
 pub mod scan;
 pub mod sniff;
+pub mod together;
 
 use bragnan_core::blocks::{Blocked, Kind};
 use bragnan_core::error::{Error, ErrorKind};
@@ -116,8 +120,12 @@ pub async fn writable_workspace(tx: &mut Tx, ws: Option<Uuid>) -> Result<Uuid, E
             .await
             .map_err(db_err)?,
         None => sqlx::query_scalar(
+            // The only space the transaction is about, or the person's own.
             "SELECT w.id FROM workspaces w JOIN memberships m ON m.workspace_id = w.id
-             WHERE m.user_id = app_user() AND w.kind = 'personal' ORDER BY w.created_at LIMIT 1",
+             WHERE m.user_id = app_user()
+               AND CASE WHEN app_space() IS NULL THEN w.kind = 'personal'
+                        ELSE w.id = app_space() AND app_can_write(w.id) END
+             ORDER BY w.created_at LIMIT 1",
         )
         .fetch_optional(&mut **tx)
         .await
@@ -162,8 +170,11 @@ pub struct Query {
     pub workspace_id: Option<Uuid>,
     /// A folder; the workspace root when absent.
     pub folder_id: Option<Uuid>,
-    /// Name search across the workspace (ignores the folder).
+    /// Name search across the workspace (ignores the folder): every word, in any order.
     pub q: Option<String>,
+    /// With `q`: in every workspace the caller can read.
+    #[serde(default)]
+    pub everywhere: bool,
     pub tag: Option<String>,
     /// Only the caller's favorites, across the workspace.
     #[serde(default)]
@@ -258,22 +269,22 @@ pub async fn list(tx: &mut Tx, q: &Query) -> Result<Listing, Error> {
         .await
         .map_err(db_err)?
     };
-    let pattern = search.map(|s| {
-        format!(
-            "%{}%",
-            s.to_lowercase()
-                .replace('\\', "\\\\")
-                .replace('%', "\\%")
-                .replace('_', "\\_")
-        )
+    let patterns: Option<Vec<String>> = search.map(|s| {
+        s.to_lowercase()
+            .replace('\\', "\\\\")
+            .replace('%', "\\%")
+            .replace('_', "\\_")
+            .split_whitespace()
+            .map(|word| format!("%{word}%"))
+            .collect()
     });
     let files: Vec<File> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT {FILE_COLUMNS} FROM files f WHERE f.workspace_id = $1
+        "SELECT {FILE_COLUMNS} FROM files f WHERE (f.workspace_id = $1 OR ($8 AND f.workspace_id = ANY (app_workspaces())))
            AND CASE WHEN $3 THEN f.deleted_at IS NOT NULL
                       AND (f.folder_id IS NULL OR NOT EXISTS (SELECT 1 FROM folders p WHERE p.id = f.folder_id AND p.deleted_at IS NOT NULL))
                     ELSE f.deleted_at IS NULL END
            AND ($4 OR $3 OR f.folder_id IS NOT DISTINCT FROM $2)
-           AND ($5::text IS NULL OR lower(f.name) LIKE $5)
+           AND ($5::text[] IS NULL OR lower(f.name) LIKE ALL ($5))
            AND ($6::text IS NULL OR $6 = ANY (f.tags))
            AND (NOT $7 OR EXISTS (SELECT 1 FROM file_favorites ff WHERE ff.file_id = f.id AND ff.user_id = app_user()))
          ORDER BY {} LIMIT 2000",
@@ -283,9 +294,10 @@ pub async fn list(tx: &mut Tx, q: &Query) -> Result<Listing, Error> {
     .bind(q.folder_id)
     .bind(q.trash)
     .bind(across)
-    .bind(pattern)
+    .bind(patterns)
     .bind(q.tag.as_deref())
     .bind(q.favorites)
+    .bind(q.everywhere && search.is_some())
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -451,7 +463,7 @@ pub async fn trash_folder(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
                                  UNION ALL SELECT c.id FROM folders c JOIN tree t ON c.parent_id = t.id WHERE c.deleted_at IS NULL),
               f AS (UPDATE files SET deleted_at = now(), deleted_by = app_user()
                     WHERE folder_id IN (SELECT id FROM tree) AND deleted_at IS NULL)
-         UPDATE folders SET deleted_at = now() WHERE id IN (SELECT id FROM tree)",
+         UPDATE folders SET deleted_at = now(), role = NULL WHERE id IN (SELECT id FROM tree)",
     )
     .bind(id)
     .execute(&mut **tx)
@@ -564,6 +576,9 @@ pub struct Upload {
     pub base: Option<i32>,
     /// `{"source": "upload"}` by default.
     pub provenance: Option<Value>,
+    /// It is sent with a message: without a folder of its own nor a rule, it goes with the others that were
+    /// ([`places`]).
+    pub for_message: bool,
 }
 
 /// The largest text people and the assistant change in place, in bytes; past it, a file is changed
@@ -754,6 +769,9 @@ async fn record(
             if up.folder_id.is_none() {
                 // Opt-in sorting rules of the workspace (S-005): a suggestion, or a move to undo.
                 organize::on_new_file(&mut tx, id).await?;
+                if up.for_message {
+                    places::put(&mut tx, id, places::Place::Sent).await?;
+                }
             }
             id
         }
@@ -787,6 +805,10 @@ async fn insert_version(
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
+    if mime == notes::MARKDOWN && staged.size as i64 <= MAX_EDIT_BYTES {
+        let text = notes::text_at(&staged.path).await?;
+        notes::keep(tx, file, version, &text).await?;
+    }
     Ok(())
 }
 
@@ -934,7 +956,7 @@ pub async fn trash_many(tx: &mut Tx, ids: &[Uuid]) -> Result<u64, Error> {
         folders.sort_unstable();
         folders.dedup();
         let above: Vec<Option<Uuid>> = sqlx::query_scalar(
-            "UPDATE folders d SET deleted_at = now() WHERE d.id = ANY ($1) AND d.deleted_at IS NULL
+            "UPDATE folders d SET deleted_at = now(), role = NULL WHERE d.id = ANY ($1) AND d.deleted_at IS NULL
                AND NOT EXISTS (SELECT 1 FROM files f WHERE f.folder_id = d.id AND f.deleted_at IS NULL)
                AND NOT EXISTS (SELECT 1 FROM folders c WHERE c.parent_id = d.id AND c.deleted_at IS NULL)
              RETURNING d.parent_id",

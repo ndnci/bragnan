@@ -663,7 +663,6 @@ fn gone() -> Failed {
 #[allow(clippy::unwrap_used)]
 mod tests {
     use std::fs;
-    use std::os::unix::fs::PermissionsExt as _;
     use std::sync::Mutex;
     use std::time::Instant;
 
@@ -704,8 +703,7 @@ read -r line; printf '%s\n' "$line" > "$PWD/prompt"
         let site = folder.join("site");
         fs::create_dir_all(&site).unwrap();
         let program = folder.join("claude-agent-acp");
-        fs::write(&program, format!("{HELLO}{script}")).unwrap();
-        fs::set_permissions(&program, fs::Permissions::from_mode(0o755)).unwrap();
+        crate::tests::program(&program, &format!("{HELLO}{script}"));
         let mut rights = Rights::default();
         rights.allow_folder(&site, true, Ask::App).unwrap();
         rights

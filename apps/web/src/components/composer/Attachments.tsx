@@ -8,6 +8,7 @@ import { characters, viewOf, type DraftItem } from "@bragnan/client/draft";
 import { fileContentUrl } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { DisabledReason } from "../Explain";
+import { FileNumber } from "../FileNumber";
 import { FormModal } from "../FormModal";
 import { FileIcon } from "../panels/files/Rows";
 
@@ -75,10 +76,11 @@ export function Attachments({
         className="m-0 flex list-none gap-2 overflow-x-auto px-1.5 pb-2 pt-0.5"
         aria-label={t("attachments.list")}
       >
-        {items.map((item) => (
+        {items.map((item, i) => (
           <Tile
             key={item.key}
             item={item}
+            number={items.length > 1 ? i + 1 : null}
             onView={() => setViewed({ item, open: true })}
             onRemove={() => setRemoving({ item, open: true })}
             onInsert={() => onInsert(item)}
@@ -126,12 +128,15 @@ export function Attachments({
 
 function Tile({
   item,
+  number,
   onView,
   onRemove,
   onInsert,
   insertProblem,
 }: {
   item: DraftItem;
+  /** Its place among several: what the message can call it. */
+  number: number | null;
   onView: () => void;
   onRemove: () => void;
   onInsert: () => void;
@@ -167,10 +172,13 @@ function Tile({
   };
 
   const onImage = image ? "bg-surface/85 backdrop-blur-sm" : "";
+  const badge = number !== null && (
+    <FileNumber n={number} hint={t("attachments.numberHint", { n: number })} over={image} />
+  );
   return (
     <li
       className={`relative flex h-[84px] shrink-0 flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface-2 ${
-        item.text === undefined ? "w-[84px]" : "w-[196px]"
+        item.text !== undefined ? "w-[196px]" : image || !badge ? "w-[84px]" : "w-[106px]"
       }`}
     >
       {image && (
@@ -230,13 +238,14 @@ function Tile({
       </div>
       {!image && item.text === undefined && (
         // Padded by the parent: a clamped line would show in the padding.
-        <div className="px-2 pb-1.5">
+        <div className="flex items-end justify-between gap-1 pb-1.5 ps-2 pe-1.5">
           <span
             title={item.label}
             className="line-clamp-2 text-[11px] leading-[1.25] text-ink [overflow-wrap:anywhere]"
           >
             {item.label}
           </span>
+          {badge}
         </div>
       )}
       {item.text !== undefined && (
@@ -264,8 +273,10 @@ function Tile({
               </DisabledReason>
             </span>
           </Tooltip>
+          {badge}
         </div>
       )}
+      {image && badge && <span className="absolute bottom-1 end-1 inline-flex">{badge}</span>}
     </li>
   );
 }

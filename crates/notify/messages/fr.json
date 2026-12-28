@@ -224,6 +224,8 @@
       "group_off": "Ce groupe n’est plus connecté : je n’y réponds plus.",
       "group_unknown": "Ce groupe n’est pas connecté à votre assistant. Pour le connecter, envoyez {here}",
       "group_taken": "Ce groupe est connecté à l’assistant de quelqu’un d’autre.",
+      "group_space": "Ce groupe est lié à l’espace partagé « {space} » : je réponds ici à ses membres lorsqu’ils me mentionnent ou m’envoient une commande, avec les fichiers et les tâches de cet espace et rien d’autre. Tout le monde dans ce groupe peut lire mes réponses.",
+      "group_own": "Cela concerne vos propres affaires : demandez-moi dans notre discussion privée.",
       "help": "Ce que je peux envoyer ici",
       "unlink": "Dissocier ce chat",
       "can": "Ce que vous pouvez envoyer ici :",
@@ -322,5 +324,22 @@
     "turns": "Tous ses tours sont épuisés. Ouvrez l’objectif pour lui en donner plus.",
     "failed": "Quelque chose s’est mal passé, donc je me suis arrêté là. Ouvrez l’objectif pour voir ce qui s’est passé, ou pour que je continue.",
     "see": "Ouvrez sa conversation pour voir le résultat."
+  },
+  "call": {
+    "guest": "Notes IA pour {name}",
+    "hello": "Bonjour. Je suis une IA qui prend des notes pour {name}. J’écoute et ne parle jamais, et aucun son n’est conservé. Si quelqu’un ici ne le souhaite pas, dites-le à {name} ou retirez-moi de l’appel.",
+    "voice": "Voix",
+    "written": "Mis par écrit par une machine d’après ce qui a été entendu : des mots peuvent être faux, et personne n’est nommé. Le nombre est le temps écoulé depuis l’entrée dans l’appel.",
+    "notes": "L’appel « {title} » est terminé, et ce qui a été dit est dans le fichier joint. Fais-moi les notes : les points principaux, ce qui a été décidé, ce qui reste à faire et par qui quand c’est dit, et les questions encore ouvertes. Dis ce qui n’est pas clair plutôt que de deviner, et propose d’ajouter à mes tâches ce qui me revient.",
+    "over": "L’appel est terminé, les notes sont en cours de rédaction : {title}",
+    "silent": "Rien n’a été entendu dans l’appel : {title}",
+    "not_joined": "L’appel n’a pas été rejoint : {title}",
+    "see": "Ouvrez les appels pour voir pourquoi.",
+    "no_room": "Pas de place pour ce qui a été dit dans l’appel : {title}",
+    "no_room_body": "Vos fichiers sont pleins. Faites de la place, puis enregistrez ce qui a été dit depuis la liste des appels."
+  },
+  "files": {
+    "made_folder": "Créés par Bragnan",
+    "sent_folder": "Envoyés dans les conversations"
   }
 }

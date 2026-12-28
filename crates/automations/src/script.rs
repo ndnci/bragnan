@@ -14,6 +14,9 @@
 //!
 //! The program keeps a small state between runs (at most [`MAX_STATE`] bytes of JSON).
 //!
+//! One that needs installed software, files that stay or more than a minute runs beside the person's workshop
+//! instead ([`Place::Workshop`], ADR-0234), with the same rules.
+//!
 //! What the program sees and writes, in its working directory:
 //! - `in/state.json`: what the last run kept (`{}` the first time);
 //! - `in/input.json`: `{"trigger", "scheduled_for", "data"?}` (`data` from an event or webhook);
@@ -52,7 +55,7 @@ pub const MAX_PER_DAY: i64 = 50;
 /// Tools a permission may cover. Critical calls (a payment, an upload) are never covered: they
 /// ask every time, and payments follow the person's purchase rules (ADR-0054).
 pub const GRANTABLE: &[&str] = &["browser_act"];
-/// Run time of one run, in seconds.
+/// Run time of one run in the sandbox, in seconds.
 pub const TIMEOUT_SECS: u32 = 60;
 /// A schedule runs a program at most this often (minutes between two occurrences).
 pub const MIN_INTERVAL_MINUTES: i64 = 5;
@@ -71,6 +74,27 @@ pub struct Permission {
     pub label: String,
 }
 
+/// The longest a program may run beside the workshop, in minutes.
+pub const MAX_MINUTES: i16 = 30;
+/// What it gets there when nobody says.
+const USUAL_MINUTES: i16 = 10;
+
+/// Where a program runs.
+#[derive(
+    Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, sqlx::Type, utoipa::ToSchema,
+)]
+#[serde(rename_all = "snake_case")]
+#[sqlx(type_name = "text", rename_all = "snake_case")]
+#[schema(as = AutomationPlace)]
+pub enum Place {
+    /// A fresh sandbox each time: the standard library, a minute, nothing kept but the state.
+    #[default]
+    Sandbox,
+    /// Beside its person's workshop (ADR-0234): the software installed there, read-only, a folder of its own that
+    /// stays, and up to [`MAX_MINUTES`].
+    Workshop,
+}
+
 /// A program as the assistant proposes it.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Draft {
@@ -87,6 +111,10 @@ pub struct Draft {
     pub max_wakes_per_day: Option<i16>,
     #[serde(default)]
     pub permissions: Vec<Permission>,
+    #[serde(default)]
+    pub place: Place,
+    /// How long it may run, in minutes: 1 in the sandbox.
+    pub minutes: Option<i16>,
 }
 
 /// A version of an automation's program.
@@ -104,6 +132,9 @@ pub struct Version {
     pub max_wakes_per_day: i16,
     #[schema(value_type = Vec<Permission>)]
     pub permissions: Value,
+    pub place: Place,
+    /// How long it may run, in minutes.
+    pub minutes: i16,
     /// `pending` (waits for the person), `approved` (runs), `rejected` or `superseded`.
     pub status: String,
     /// The assistant's last test run: `{ok, ending, log, at}`.
@@ -118,7 +149,7 @@ pub struct Version {
 }
 
 const COLUMNS: &str = "id, automation_id, version, language, code, sites, summary, wake_prompt,
-    max_wakes_per_day, permissions, status, test, reason, created_at, decided_at";
+    max_wakes_per_day, permissions, place, minutes, status, test, reason, created_at, decided_at";
 
 fn fe(field: &str, code: &str) -> FieldError {
     FieldError {
@@ -203,6 +234,13 @@ pub fn check(d: &Draft) -> Result<Draft, Error> {
     if wakes > 0 && wake_prompt.is_none() {
         errors.push(fe("wake_prompt", "required"));
     }
+    let minutes = match d.place {
+        Place::Sandbox => 1,
+        Place::Workshop => d.minutes.unwrap_or(USUAL_MINUTES),
+    };
+    if !(1..=MAX_MINUTES).contains(&minutes) {
+        errors.push(fe("minutes", "out_of_range"));
+    }
     let mut permissions = Vec::new();
     if d.permissions.len() > MAX_PERMISSIONS {
         errors.push(fe("permissions", "too_many"));
@@ -242,6 +280,8 @@ pub fn check(d: &Draft) -> Result<Draft, Error> {
         wake_prompt,
         max_wakes_per_day: Some(wakes),
         permissions,
+        place: d.place,
+        minutes: Some(minutes),
     })
 }
 
@@ -278,8 +318,8 @@ async fn insert_version(
     let permissions = serde_json::to_value(&d.permissions).map_err(Error::internal)?;
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "INSERT INTO automation_scripts (id, tenant_id, user_id, automation_id, version, language, code, sites, summary,
-            wake_prompt, max_wakes_per_day, permissions, reason)
-         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING {COLUMNS}"
+            wake_prompt, max_wakes_per_day, permissions, reason, place, minutes)
+         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING {COLUMNS}"
     )))
     .bind(Uuid::now_v7())
     .bind(automation_id)
@@ -292,6 +332,8 @@ async fn insert_version(
     .bind(d.max_wakes_per_day.unwrap_or(0))
     .bind(permissions)
     .bind(reason)
+    .bind(d.place)
+    .bind(d.minutes.unwrap_or(1))
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)
@@ -447,7 +489,7 @@ pub async fn approve(
 }
 
 /// A version goes no further than another: no other site, no more wakes, the same request to the
-/// assistant, and no permission that the other had not.
+/// assistant, the same place or the sandbox, no longer, and no permission that the other had not.
 pub fn within(v: &Version, approved: &Version) -> bool {
     let permissions = |v: &Version| serde_json::from_value::<Vec<Permission>>(v.permissions.clone());
     let (Ok(asked), Ok(given)) = (permissions(v), permissions(approved)) else {
@@ -455,6 +497,8 @@ pub fn within(v: &Version, approved: &Version) -> bool {
     };
     let mut left = given;
     v.sites.iter().all(|s| approved.sites.contains(s))
+        && (v.place == Place::Sandbox || v.place == approved.place)
+        && v.minutes <= approved.minutes
         && v.max_wakes_per_day <= approved.max_wakes_per_day
         && (v.max_wakes_per_day == 0 || v.wake_prompt == approved.wake_prompt)
         && asked.iter().all(|p| {
@@ -680,7 +724,14 @@ pub fn allowed_sites(approved: &[String], instance: Option<&[String]>) -> Vec<St
 }
 
 /// The sandbox request for one run of a version: no network without sites, and only its sites.
-pub fn request(language: &str, code: &str, sites: &[String], state: &Value, input: &Value) -> RunRequest {
+pub fn request(
+    language: &str,
+    code: &str,
+    sites: &[String],
+    state: &Value,
+    input: &Value,
+    minutes: i16,
+) -> RunRequest {
     let file = |name: &str, v: &Value| InputFile {
         name: name.into(),
         content_base64: STANDARD.encode(v.to_string()),
@@ -693,7 +744,7 @@ pub fn request(language: &str, code: &str, sites: &[String], state: &Value, inpu
         },
         code: code.to_owned(),
         files: vec![file("state.json", state), file("input.json", input)],
-        timeout_secs: Some(TIMEOUT_SECS),
+        timeout_secs: Some(TIMEOUT_SECS * u32::from(minutes.max(1).unsigned_abs())),
         network: !sites.is_empty(),
         allow: (!sites.is_empty()).then(|| sites.to_vec()),
         out: None,
@@ -760,6 +811,12 @@ pub fn log_of(r: &RunResult) -> String {
     log
 }
 
+/// Whether a program reached at least one site. Beside a workshop nothing says which: it is taken for having
+/// done it as soon as it may.
+pub fn reached(r: &RunResult) -> bool {
+    r.network.iter().any(|d| d.refused.is_none())
+}
+
 /// Reads a run's result; the error is the code kept in the history.
 pub fn read(r: &RunResult) -> Result<Reading, &'static str> {
     match r.outcome {
@@ -768,7 +825,7 @@ pub fn read(r: &RunResult) -> Result<Reading, &'static str> {
         Outcome::Exited if r.exit_code != Some(0) => return Err("script_error"),
         Outcome::Exited => {}
     }
-    let reached_internet = r.network.iter().any(|d| d.refused.is_none());
+    let reached_internet = reached(r);
     let log = log_of(r);
     let Some(file) = r.files.iter().find(|f| f.name == "result.json") else {
         return Ok(Reading {
@@ -843,6 +900,8 @@ mod tests {
             wake_prompt: None,
             max_wakes_per_day: None,
             permissions: vec![],
+            place: Place::Sandbox,
+            minutes: None,
         }
     }
 
@@ -913,18 +972,38 @@ mod tests {
     }
 
     #[test]
+    fn a_program_beside_the_workshop_may_take_longer() {
+        let mut d = draft();
+        d.minutes = Some(20);
+        assert_eq!(
+            check(&d).unwrap().minutes,
+            Some(1),
+            "a minute in the sandbox, whatever is asked"
+        );
+        d.place = Place::Workshop;
+        assert_eq!(check(&d).unwrap().minutes, Some(20));
+        d.minutes = None;
+        assert_eq!(check(&d).unwrap().minutes, Some(USUAL_MINUTES));
+        d.minutes = Some(31);
+        assert_eq!(
+            codes(check(&d).unwrap_err()),
+            [("minutes".into(), "out_of_range".into())]
+        );
+    }
+
+    #[test]
     fn the_instance_list_narrows_the_sites() {
         let approved = vec!["www.shop.example".to_owned(), "jobs.example".to_owned()];
         assert_eq!(allowed_sites(&approved, None), approved);
         let instance = vec!["*.shop.example".to_owned()];
         assert_eq!(allowed_sites(&approved, Some(&instance)), ["www.shop.example"]);
         assert!(allowed_sites(&approved, Some(&[])).is_empty());
-        let r = request("python", "x", &[], &json!({}), &json!({}));
+        let r = request("python", "x", &[], &json!({}), &json!({}), 1);
         assert!(!r.network && r.allow.is_none());
-        let r = request("node", "x", &approved, &json!({"seen": 1}), &json!({}));
+        let r = request("node", "x", &approved, &json!({"seen": 1}), &json!({}), 5);
         assert!(r.network);
         assert_eq!(r.allow.as_deref(), Some(&approved[..]));
-        assert_eq!(r.language, Language::Node);
+        assert_eq!((r.language, r.timeout_secs), (Language::Node, Some(300)));
         assert_eq!(r.files[0].content_base64, STANDARD.encode(r#"{"seen":1}"#));
     }
 

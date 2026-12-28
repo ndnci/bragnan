@@ -1,6 +1,6 @@
 # ADR-0111: The assistant knows Bragnan, and everything is everywhere
 
-Status: Accepted · Date: 2026-12-22
+Status: Accepted, amended on 2026-12-28 (a search that misses proves nothing) · Date: 2026-12-22
 
 Amends ADR-0040 (settings from the chat) and ADR-0091 (what can be asked for).
 
@@ -51,6 +51,18 @@ check with another service: sizes, durations, limits of requests, what happens w
 approval sets those up: an administrator is given the link to the screen, anyone else sends the
 administrators a request, which says what it is for. Search and voice are answered by themselves once they
 work; for a chat app or a kit, the administrator says that it is there.
+
+### A search that misses proves nothing (2026-12-28)
+A site refused the address of a server, and the assistant told its person that no setting gives another one. The setting was there
+(ADR-0137). Its search compared words, so that "IP address" or "blocked" missed it, and the answer of the tool said: "Bragnan has no such
+setting, say so". Hence:
+- What is looked up is described with the words of the problem, not only with those of the feature. A table of what people meet and of the
+  setting that solves it is a test (`a_problem_finds_the_setting_that_solves_it`): a miss that somebody reports is a line in it.
+- Where the instance has an embedder, the three closest by their meaning are added to those that share a word.
+- Each answer also gives the names of all the others. It tells the model to search once more, then to say that it **found** none, never that
+  there is none.
+- When a page answers an ordinary refusal, the assistant is told that ways out exist, for the case where the page says that it blocks the
+  address. Nothing is tried by itself: ADR-0137 stands.
 
 ## Alternatives considered
 - **The list in the instructions.** Paid for at every request, and never exactly right for the person.

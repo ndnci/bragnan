@@ -29,6 +29,7 @@ import { ServiceMark } from "@/components/BrandLogo";
 import { confirmAction } from "@/components/Confirm";
 import { Notice } from "@/components/Notice";
 import { Select } from "@/components/Select";
+import { Unfold } from "@/components/Unfold";
 import {
   useApiConnections,
   useApiOperations,
@@ -49,12 +50,14 @@ import {
   type ApiSetupInput,
 } from "@/lib/api";
 import { brandLogos, type Brand } from "@/lib/brandLogos";
+import { headerRows, headersToSend, type HeaderRow } from "@/lib/apiHeaders";
 import { ApiError } from "@bragnan/sdk";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import type { OptionGroup } from "@/lib/options";
+import type { Option, OptionGroup } from "@/lib/options";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { InfoBadge } from "../Explain";
+import { HeaderRows } from "./apis/HeaderRows";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 type Texts = (typeof en)["apis"];
@@ -89,18 +92,21 @@ const ERRORS = [
   "token_url",
 ] as const satisfies readonly (keyof Texts["errors"])[];
 
-function useFailure() {
+/** `byHand`: for an API described by hand, whose key may be right and sent the wrong way. */
+function useFailure(byHand = false) {
   const t = useTranslations("apis.errors");
+  const ta = useTranslations("apis");
   return (code: string | null | undefined) => {
+    if (byHand && code === "unauthorized") return t("refusedAsSent", { label: ta("auth") });
     const known = ERRORS.find((e) => e === code);
     return known ? t(known) : null;
   };
 }
 
 /** What is wrong, by field, in this screen's words when it has some. */
-function useFieldErrors(err: unknown): Record<string, string> {
+function useFieldErrors(err: unknown, byHand = false): Record<string, string> {
   const tc = useTranslations();
-  const failure = useFailure();
+  const failure = useFailure(byHand);
   const errs = fieldErrors(err, tc);
   if (err instanceof ApiError) {
     for (const f of err.fields) {
@@ -176,7 +182,7 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
   const t = useTranslations("apis");
   const ago = useRelativeTime();
   const notify = useNotify();
-  const failure = useFailure();
+  const failure = useFailure(!c.setup?.service);
   const check = useCheckApiConnection();
   const update = useUpdateApiConnection();
   const remove = useDeleteApiConnection();
@@ -195,7 +201,9 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
   const verify = () =>
     check.mutate(c.id, {
       onSuccess: (now) => {
-        if (now.status === "ok") notify.saved(t("checked.ok", { name: now.name }));
+        const sentOtherwise = JSON.stringify(now.setup?.auth) !== JSON.stringify(setup.auth);
+        if (now.status === "ok")
+          notify.saved(t(sentOtherwise ? "checked.corrected" : "checked.ok", { name: now.name }));
         else if (now.status === "answers") notify.saved(t("checked.answers", { name: now.name }));
         else
           notify.warn(
@@ -324,9 +332,9 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
       </div>
       <div>
         {c.operations > 0 ? (
-          <Button size="compact-xs" variant="subtle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+          <Unfold open={open} onToggle={() => setOpen((o) => !o)}>
             {t("operations", { count: c.operations })}
-          </Button>
+          </Unfold>
         ) : (
           <small className="text-[11px] text-muted">{t("noOperations")}</small>
         )}
@@ -411,6 +419,24 @@ function keyBody(auth: ApiAuth, k: KeyChoice): { secret_id?: string; key?: ApiKe
   return { key: { secret: k.secret, username: needsLogin(auth) ? k.username : null } };
 }
 
+/** The items of the vault that can be sent to an API; `login`: only those with a user name. */
+function useKeyOptions(login = false): Option[] {
+  const { data: items } = useVaultItems({});
+  return (items ?? [])
+    .filter((i) => i.kind === "login" || (i.kind === "api_key" && !login))
+    .map((i) => ({
+      value: i.id,
+      label: i.name,
+      hint: i.url ?? undefined,
+      icon:
+        i.kind === "login" ? (
+          <IconUserKey size={16} aria-hidden="true" />
+        ) : (
+          <IconKey size={16} aria-hidden="true" />
+        ),
+    }));
+}
+
 /** What the user name is, for the services that come with Bragnan. */
 const USERNAMES = ["email", "email_token", "user_name", "any"] as const;
 
@@ -431,11 +457,10 @@ function KeyFields({
   onChange: (k: KeyChoice) => void;
 }) {
   const t = useTranslations("apis.key");
-  const { data: items } = useVaultItems({});
   const label = useId();
-  if (auth.as === "none") return null;
   const login = needsLogin(auth);
-  const usable = (items ?? []).filter((i) => i.kind === "login" || (i.kind === "api_key" && !login));
+  const usable = useKeyOptions(login);
+  if (auth.as === "none") return null;
   const said = auth.as === "basic" ? auth.username : null;
   const known = USERNAMES.find((u) => u === said);
   const username =
@@ -476,17 +501,7 @@ function KeyFields({
           value={value.item}
           error={errors.secret_id}
           onChange={(item) => onChange({ ...value, item })}
-          data={usable.map((i) => ({
-            value: i.id,
-            label: i.name,
-            hint: i.url ?? undefined,
-            icon:
-              i.kind === "login" ? (
-                <IconUserKey size={16} aria-hidden="true" />
-              ) : (
-                <IconKey size={16} aria-hidden="true" />
-              ),
-          }))}
+          data={usable}
         />
       ) : (
         <>
@@ -628,7 +643,7 @@ type Custom = {
   prefix: string;
   token_url: string;
   scopes: string;
-  headers: string;
+  headers: HeaderRow[];
   docs: "url" | "file";
   openapi_url: string;
   document: string;
@@ -644,7 +659,7 @@ const blank: Custom = {
   prefix: "",
   token_url: "",
   scopes: "",
-  headers: "",
+  headers: [],
   docs: "url",
   openapi_url: "",
   document: "",
@@ -661,9 +676,7 @@ const customOf = (s: ApiSetup): Custom => ({
   prefix: s.auth.as === "header" ? (s.auth.prefix ?? "") : "",
   token_url: s.auth.as === "oauth2" ? s.auth.token_url : "",
   scopes: s.auth.as === "oauth2" ? (s.auth.scopes ?? []).join(" ") : "",
-  headers: Object.entries(s.headers)
-    .map(([k, v]) => `${k}: ${v}`)
-    .join("\n"),
+  headers: headerRows(s),
   openapi_url: s.openapi_url ?? "",
   docs_url: s.docs_url ?? "",
   test_path: s.test_path ?? "",
@@ -688,21 +701,11 @@ function authOf(c: Custom): ApiAuth {
   }
 }
 
-/** `Name: value`, one per line. */
-const headersOf = (text: string) =>
-  Object.fromEntries(
-    text
-      .split("\n")
-      .map((l) => l.split(/:(.*)/s).map((x) => x.trim()))
-      .filter(([k]) => k)
-      .map(([k = "", v = ""]) => [k, v]),
-  );
-
 const setupOf = (c: Custom): ApiSetupInput => ({
   kind: c.kind,
   base_url: c.base_url,
   auth: authOf(c),
-  headers: headersOf(c.headers),
+  ...headersToSend(c.headers),
   openapi_url: c.kind === "rest" && c.docs === "url" ? c.openapi_url : null,
   document: c.kind === "rest" && c.docs === "file" ? c.document : null,
   docs_url: c.docs_url,
@@ -721,9 +724,12 @@ function CustomFields({
   onChange: (c: Custom) => void;
 }) {
   const t = useTranslations("apis");
-  const [more, setMore] = useState(!!c.headers || !!c.docs_url);
+  const [more, setMore] = useState(c.headers.length > 0 || !!c.docs_url);
+  // What is wrong there is never hidden.
+  const shown = more || !!errors.headers || !!errors.docs_url;
   const set = (v: Partial<Custom>) => onChange({ ...c, ...v });
   const documented = c.docs === "url" ? c.openapi_url : c.document;
+  const vault = useKeyOptions();
   return (
     <>
       <SegmentedControl
@@ -766,7 +772,7 @@ function CustomFields({
               maxRows={8}
               autosize
               spellCheck={false}
-              className="font-mono"
+              classNames={{ input: "font-mono" }}
               value={c.document}
               error={errors.document}
               onChange={(e) => set({ document: e.currentTarget.value })}
@@ -849,24 +855,17 @@ function CustomFields({
         />
       )}
       <div>
-        <Button size="compact-xs" variant="subtle" onClick={() => setMore((m) => !m)} aria-expanded={more}>
+        <Unfold open={shown} onToggle={() => setMore(!shown)}>
           {t("more")}
-        </Button>
+        </Unfold>
       </div>
-      {(more || errors.headers || errors.docs_url) && (
+      {shown && (
         <>
-          <Textarea
-            label={t("headers")}
-            description={t("headersHint")}
-            autosize
-            minRows={2}
-            maxRows={6}
-            spellCheck={false}
-            className="font-mono"
-            placeholder="X-Version: 2"
-            value={c.headers}
+          <HeaderRows
+            rows={c.headers}
+            vault={vault}
             error={errors.headers}
-            onChange={(e) => set({ headers: e.currentTarget.value })}
+            onChange={(headers) => set({ headers })}
           />
           <TextInput
             label={t("docsUrl")}
@@ -902,7 +901,6 @@ export function AddApi({
   const { data: services } = useApiServices();
   const options = useServiceOptions(services);
   const create = useCreateApiConnection();
-  const errs = useFieldErrors(create.error);
   const [chosen, setChosen] = useState<string | null>(start?.service ?? (start?.setup ? OTHER : null));
   const [name, setName] = useState(start?.name ?? "");
   const [typed, setAddress] = useState<string | null>(null);
@@ -910,6 +908,7 @@ export function AddApi({
   const [key, setKey] = useState(noKey);
   const [changes, setChanges] = useState(start?.changes ?? false);
   const service = services?.find((s) => s.id === chosen);
+  const errs = useFieldErrors(create.error, chosen === OTHER);
   const address = typed ?? firstAddress(service);
   const auth = service ? service.auth : authOf(custom);
   const close = () => {
@@ -1013,7 +1012,7 @@ function EditApi({
   const notify = useNotify();
   const { data: services } = useApiServices();
   const update = useUpdateApiConnection();
-  const errs = useFieldErrors(update.error);
+  const errs = useFieldErrors(update.error, !setup.service);
   const service = services?.find((s) => s.id === setup.service);
   const [name, setName] = useState(c.name);
   const [address, setAddress] = useState(setup.address ?? "");
@@ -1149,7 +1148,7 @@ function ProposalRow({ connection: c }: { connection: ApiConnection }) {
   const { data: services } = useApiServices();
   const approve = useApproveApiConnection();
   const decline = useDeclineApiConnection();
-  const errs = useFieldErrors(approve.error);
+  const errs = useFieldErrors(approve.error, !c.proposal?.setup.service);
   const [reading, setReading] = useState(false);
   const [asking, setAsking] = useState(false);
   const [key, setKey] = useState<KeyChoice>(() => firstKey(c));
@@ -1251,7 +1250,7 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
   const notify = useNotify();
   const { data: services } = useApiServices();
   const approve = useApproveApiConnection();
-  const errs = useFieldErrors(approve.error);
+  const errs = useFieldErrors(approve.error, !c.proposal?.setup.service);
   const [name, setName] = useState(c.name);
   const [changes, setChanges] = useState(c.allow_changes);
   const [key, setKey] = useState<KeyChoice>(() => firstKey(c));
@@ -1270,6 +1269,7 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
     ...(setup.openapi_url ? ([[t("document"), setup.openapi_url]] as [string, string][]) : []),
     ...(setup.docs_url ? ([[t("docsUrl"), setup.docs_url]] as [string, string][]) : []),
     ...Object.entries(setup.headers),
+    ...Object.entries(setup.secret_headers).map(([k, h]): [string, string] => [k, `${h.before ?? ""}••••`]),
   ];
   return (
     <Modal

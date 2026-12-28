@@ -56,6 +56,8 @@ const KINDS = [
   "task.unfinished",
   "goal.reached",
   "goal.paused",
+  "call.over",
+  "file.comment",
   "person.birthday",
   "person.birthday_soon",
 ] as const;

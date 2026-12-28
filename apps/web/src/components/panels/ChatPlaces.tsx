@@ -12,6 +12,7 @@ import {
   IconUser,
   IconUsersGroup,
 } from "@tabler/icons-react";
+import { Unfold } from "@/components/Unfold";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
@@ -19,6 +20,7 @@ import {
   useChats,
   useContexts,
   useDeleteChatGroup,
+  useMe,
   useUpdateChatGroup,
   useUpdateChatPlace,
   type ChatApp,
@@ -26,12 +28,16 @@ import {
   type ChatLink,
   type ChatPlace,
 } from "@/lib/api";
+import { useOffered } from "@/lib/access";
 import { useRelativeTime } from "@/lib/time";
+import { Notice } from "../Notice";
 import { Select } from "../Select";
 import { useNotify } from "./ui";
 
 /** The value of "no topic chosen", which no topic of the memory has. */
 const FOUND = "found";
+/** The value of a group about the person's own things, which no space has. */
+const MINE = "mine";
 
 /** The groups and topics of a linked chat app, each a conversation of its own (ADR-0186). */
 export function ChatPlaces({ app, link }: { app: ChatApp; link: ChatLink }) {
@@ -55,16 +61,16 @@ export function ChatPlaces({ app, link }: { app: ChatApp; link: ChatLink }) {
           <p className="m-0 text-xs text-muted">{t("intro")}</p>
         </div>
         {app.groups && (
-          <Button
+          <Unfold
             size="compact-sm"
-            variant="default"
+            closed="default"
             leftSection={<IconPlus size={14} aria-hidden="true" />}
-            aria-expanded={connecting}
-            aria-controls={`${id}-steps`}
-            onClick={() => setConnecting((o) => !o)}
+            controls={`${id}-steps`}
+            open={connecting}
+            onToggle={() => setConnecting((o) => !o)}
           >
             {t("connect")}
-          </Button>
+          </Unfold>
         )}
       </div>
 
@@ -166,23 +172,93 @@ function GroupRow({ group, places }: { group: ChatGroup; places: ChatPlace[] }) 
           {t("disconnect")}
         </Button>
       </div>
+      <About group={group} name={name} />
+      {!group.space_id && (
+        <Select
+          className="max-w-md"
+          size="sm"
+          label={t("answers")}
+          allowDeselect={false}
+          disabled={update.isPending}
+          value={group.every_message ? "all" : "mention"}
+          data={[
+            { value: "all", label: t("all"), hint: t("allHint"), icon: <IconMessages size={16} /> },
+            { value: "mention", label: t("mention"), hint: t("mentionHint"), icon: <IconAt size={16} /> },
+          ]}
+          onChange={(v) =>
+            update.mutate({ id: group.id, every_message: v === "all" }, { onError: notify.error })
+          }
+        />
+      )}
+      {/* Nothing said about a shared space is kept in a memory: it has no topic there. */}
+      {!group.space_id && places.length > 0 && <Topics places={places} />}
+    </li>
+  );
+}
+
+/** Whether a group is about the person's own things, or about a shared space whose members are answered there (ADR-0221). */
+function About({ group, name }: { group: ChatGroup; name: string }) {
+  const t = useTranslations("chats.places");
+  const notify = useNotify();
+  const me = useMe();
+  const update = useUpdateChatGroup();
+  const offered = useOffered("group_spaces");
+  if (!me.data || (!offered && !group.space_id)) return null;
+
+  const spaces = me.data.workspaces.filter(
+    (w) =>
+      w.kind !== "personal" && (w.id === group.space_id || (offered && ["owner", "admin"].includes(w.role))),
+  );
+  if (spaces.length === 0 && !group.space_id)
+    return <p className="m-0 text-xs text-muted">{t("noSpaces")}</p>;
+
+  const choose = async (v: string | null) => {
+    const space = spaces.find((w) => w.id === v);
+    if (
+      space &&
+      !(await confirmAction({
+        title: t("tieTitle", { group: name, space: space.name }),
+        message: t("tieConfirm", { space: space.name }),
+        confirmLabel: t("tie"),
+        danger: false,
+      }))
+    )
+      return;
+    update.mutate(
+      { id: group.id, space_id: space?.id ?? null },
+      {
+        onSuccess: () => notify.saved(space ? t("tied", { space: space.name }) : t("untied")),
+        onError: notify.error,
+      },
+    );
+  };
+  return (
+    <div className="flex flex-col gap-2">
       <Select
         className="max-w-md"
         size="sm"
-        label={t("answers")}
+        label={t("about")}
         allowDeselect={false}
         disabled={update.isPending}
-        value={group.every_message ? "all" : "mention"}
+        value={group.space_id ?? MINE}
         data={[
-          { value: "all", label: t("all"), hint: t("allHint"), icon: <IconMessages size={16} /> },
-          { value: "mention", label: t("mention"), hint: t("mentionHint"), icon: <IconAt size={16} /> },
+          { value: MINE, label: t("mine"), hint: t("mineHint"), icon: <IconUser size={16} /> },
+          ...spaces.map((w) => ({
+            value: w.id,
+            label: w.name,
+            hint: t("spaceHint"),
+            icon: <IconUsersGroup size={16} />,
+          })),
         ]}
-        onChange={(v) =>
-          update.mutate({ id: group.id, every_message: v === "all" }, { onError: notify.error })
-        }
+        onChange={(v) => void choose(v)}
       />
-      {places.length > 0 && <Topics places={places} />}
-    </li>
+      {group.space_id &&
+        (offered && spaces.some((w) => w.id === group.space_id) ? (
+          <p className="m-0 max-w-prose text-xs text-muted">{t("tiedRules")}</p>
+        ) : (
+          <Notice tone="warn">{offered ? t("tiedLeft", { mine: t("mine") }) : t("tiedOff")}</Notice>
+        ))}
+    </div>
   );
 }
 

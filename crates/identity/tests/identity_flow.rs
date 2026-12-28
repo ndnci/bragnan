@@ -241,3 +241,49 @@ async fn first_admin_from_the_console_closes_bootstrap() {
     let again = bootstrap::create_first_admin(&db, first_admin(PW), ttl, ttl).await;
     assert_eq!(again.expect_err("closed").kind, bragnan_core::ErrorKind::Conflict);
 }
+
+#[tokio::test]
+async fn a_guessed_time_zone_is_said_until_it_is_chosen() {
+    let db = fresh_db().await;
+    let ttl = time::Duration::minutes(10);
+    // On the server, as the installer does: the zone is the server's.
+    let admin = bootstrap::FirstAdmin {
+        email: "ada@example.test".into(),
+        password: PW.into(),
+        name: bragnan_identity::PersonName::split("Ada").unwrap(),
+        locale: "en".into(),
+        timezone: "UTC".into(),
+    };
+    let out = bootstrap::create_first_admin(&db, admin, ttl, ttl).await.unwrap();
+    let scope = session::authenticate(&db, out.session.token.expose())
+        .await
+        .unwrap()
+        .unwrap()
+        .scope();
+    let me = profile::me(&db, scope).await.unwrap().user;
+    assert!(me.preferences.timezone_guessed && me.timezone == "UTC");
+
+    // Another change leaves the guess.
+    let preferences = |tz: &str| bragnan_identity::preferences::PreferencesUpdate {
+        timezone_kept: Some(tz.into()),
+        ..Default::default()
+    };
+    let kept = ProfileUpdate {
+        preferences: Some(preferences("Asia/Tokyo")),
+        ..Default::default()
+    };
+    let me = profile::update(&db, scope, kept).await.unwrap().user;
+    assert!(me.preferences.timezone_guessed && me.preferences.timezone_kept == "Asia/Tokyo");
+    // Chosen, even the same one, it is no longer a guess; the device not to follow stays.
+    let chosen = ProfileUpdate {
+        timezone: Some("UTC".into()),
+        ..Default::default()
+    };
+    let me = profile::update(&db, scope, chosen).await.unwrap().user;
+    assert!(!me.preferences.timezone_guessed && me.preferences.timezone_kept == "Asia/Tokyo");
+    let wrong = ProfileUpdate {
+        preferences: Some(preferences("Nowhere; DROP")),
+        ..Default::default()
+    };
+    assert!(profile::update(&db, scope, wrong).await.is_err());
+}

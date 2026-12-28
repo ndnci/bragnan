@@ -25,6 +25,47 @@ export const serviceOf = (id: string): WayOutService | undefined => waysOutServi
 /** The kinds a program with a tunnel serves, in a part of the server that is installed apart. */
 export const needsTunnel = (kind: WayOut["kind"]) => kind === "wireguard" || kind === "tailscale";
 
+type Use = WayOut["uses"][number];
+type Rule = WayOut["rule"];
+
+/** What can go through one, in the order it is shown. */
+export const waysOutUses = [
+  "pages",
+  "browser",
+  "searches",
+  "apis",
+  "code",
+  "mail",
+  "calendars",
+  "models",
+] as const satisfies readonly Use[];
+
+/** Chosen in a new one: what meets sites that refuse servers. */
+export const waysOutFirst: Use[] = ["pages", "browser", "searches"];
+
+/** These stop working for the person when the way out does. */
+export const waysOutDaily: Use[] = ["mail", "calendars", "models"];
+
+const TELLS: Use[] = ["pages", "browser", "searches", "apis"];
+
+/** The choices of one use: only some learn that a site refused the server. */
+export const rulesOf = (use: Use): Rule[] =>
+  TELLS.includes(use) ? ["refused", "sites", "always"] : ["sites", "always"];
+
+/** When one use takes the way out, as the server decides it (`Use::rule`). */
+export function ruleOf(way: Pick<WayOut, "rule" | "own_rules">, use: Use): Rule {
+  const rule = way.own_rules[use] ?? way.rule;
+  return rule === "refused" && waysOutDaily.includes(use) ? "always" : rule;
+}
+
+/** Whether one of its uses is only for the sites it names. */
+export const namesSites = (way: Pick<WayOut, "uses" | "rule" | "own_rules">) =>
+  way.rule === "sites" || way.uses.some((u) => ruleOf(way, u) === "sites");
+
+/** Whether its uses do not all follow the same choice. */
+export const ownChoices = (way: Pick<WayOut, "uses" | "rule" | "own_rules">) =>
+  way.uses.some((u) => (way.own_rules[u] ?? way.rule) !== way.rule);
+
 export type ProxyAddress = {
   kind?: "http" | "socks5";
   host: string;

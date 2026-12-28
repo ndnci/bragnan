@@ -5,6 +5,8 @@ import * as recording from "./recording";
 // nothing here points at a hosted service by default.
 const projectId = process.env.BRAGNAN_EAS_PROJECT_ID;
 const bundle = process.env.BRAGNAN_APP_ID ?? "com.bragnan.app";
+/** Who signs the app of an iPhone, its widgets and that of the watch. Not needed for a simulator. */
+const team = process.env.BRAGNAN_APPLE_TEAM_ID;
 
 /** Why the app asks, as the phone says it. */
 const CAMERA = "Scan the pairing code of your Bragnan instance, and take pictures to send to your assistant.";
@@ -15,6 +17,9 @@ const POSITION = "Send where you are to your assistant when it asks and you say 
 const CONTACTS = "Send a contact that you choose to your assistant when it asks.";
 const CALENDARS =
   "Send what your calendars hold to your assistant, and add an event, when it asks and you say yes.";
+/** Only for who turns Health data on (ADR-0217). */
+const HEALTH =
+  "Send a summary of each day (steps, sleep, heart rate, weight, workouts) to your own Bragnan, so that your assistant can answer questions about it.";
 
 /**
  * What R8 must leave in a release build: without it, the app stops when the sphere is drawn. These are the rules
@@ -33,16 +38,19 @@ const config: ExpoConfig = {
   name: "Bragnan",
   slug: "bragnan",
   scheme: "bragnan",
-  version: "0.19.0",
+  version: "0.24.0",
   orientation: "portrait",
   userInterfaceStyle: "automatic",
   // Made from docs/assets/brand by scripts/brand-assets.mjs.
   icon: "./assets/icon.png",
   ios: {
     bundleIdentifier: bundle,
+    ...(team && { appleTeamId: team }),
     // An iPad runs the app as an iPhone does. Its own layout comes first, then this: the App Store asks
     // for pictures of what an app says it supports.
     supportsTablet: false,
+    // What the app and its widgets share (targets/widgets). The share sheet has the same one.
+    entitlements: { "com.apple.security.application-groups": [`group.${bundle}`] },
     infoPlist: {
       // HTTPS, and the check of the instance's signature: nothing to declare at each upload.
       ITSAppUsesNonExemptEncryption: false,
@@ -68,6 +76,13 @@ const config: ExpoConfig = {
       "ACCESS_FINE_LOCATION",
       "READ_CONTACTS",
       "READ_CALENDAR",
+      // Health Connect asks the person for each, when they turn Health data on.
+      "android.permission.health.READ_STEPS",
+      "android.permission.health.READ_SLEEP",
+      "android.permission.health.READ_HEART_RATE",
+      "android.permission.health.READ_RESTING_HEART_RATE",
+      "android.permission.health.READ_WEIGHT",
+      "android.permission.health.READ_EXERCISE",
     ],
     blockedPermissions: [
       "ACCESS_BACKGROUND_LOCATION",
@@ -79,7 +94,13 @@ const config: ExpoConfig = {
   },
   plugins: [
     "expo-router",
-    ["expo-build-properties", { android: { extraProguardRules: KEEP_GL } }],
+    [
+      "expo-build-properties",
+      {
+        // Android 8: Health Connect does not go below.
+        android: { extraProguardRules: KEEP_GL, minSdkVersion: 26 },
+      },
+    ],
     "expo-secure-store",
     // Said, although it is the default: Expo Go reads it here to lay Arabic out from right to left.
     ["expo-localization", { supportsRTL: true }],
@@ -125,6 +146,15 @@ const config: ExpoConfig = {
         },
       },
     ],
+    // Read only, and only while the app is open.
+    "react-native-health-connect",
+    [
+      "@kingstinct/react-native-healthkit",
+      { NSHealthShareUsageDescription: HEALTH, NSHealthUpdateUsageDescription: false, background: false },
+    ],
+    // The widgets of an iPhone and the app of its watch (targets/), then their texts. Those of Android are in modules/glance.
+    "@bacons/apple-targets",
+    "./plugins/glance-texts.js",
     ["expo-notifications", { icon: "./assets/notification-icon.png", color: "#5b3dff" }],
   ],
   experiments: { typedRoutes: false },

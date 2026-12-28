@@ -1,3 +1,4 @@
+import { capital } from "@bragnan/client/capital";
 import countries from "@bragnan/reference/countries.json";
 import currencies from "@bragnan/reference/currencies.json";
 import languages from "@bragnan/reference/languages.json";
@@ -29,8 +30,6 @@ function signOf(code: string, locale: string): string {
   const sign = parts.find((p) => p.type === "currency")?.value ?? code;
   return sign === code ? "" : sign;
 }
-
-const capital = (s: string, locale: string) => s.charAt(0).toLocaleUpperCase(locale) + s.slice(1);
 
 /** Looked for far more often than the others: first in the list. */
 const COMMON_CURRENCIES = ["EUR", "USD", "GBP", "CHF", "CAD", "AUD", "JPY", "CNY", "INR", "BRL"];

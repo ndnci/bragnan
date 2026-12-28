@@ -5,6 +5,7 @@
 use std::time::Duration;
 
 use bragnan_db::sqlx::{self, PgPool, postgres::PgListener};
+use bragnan_files::together;
 use serde_json::Value;
 use tokio::sync::broadcast;
 use tokio_util::sync::CancellationToken;
@@ -23,10 +24,10 @@ pub enum Whose {
 /// Something changed, without what: whoever may see it reads it under their own rights (ADR-0189).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Change {
-    /// `inbox`, `automations`, `computers`, `tables` or `people`.
+    /// `inbox`, `automations`, `computers`, `tables`, `people` or `comments`.
     pub kind: String,
     pub whose: Whose,
-    /// The table, for `tables`.
+    /// The table, for `tables`; the file, for `comments`.
     pub id: Option<Uuid>,
 }
 
@@ -56,6 +57,8 @@ pub enum HubMessage {
     Delta { run_id: Uuid, data: Value },
     /// Something waits for a computer, or ended, or it was disconnected (ADR-0144).
     Computer(Uuid),
+    /// Something happened where a file is written by several people (ADR-0219).
+    Room { room: Uuid, what: Value },
     /// Something shown on a screen changed (ADR-0189).
     Changed(Change),
     /// The listener reconnected: subscribers should re-read from their cursor (notifications may
@@ -67,7 +70,10 @@ impl HubMessage {
     pub fn run_id(&self) -> Option<Uuid> {
         match self {
             HubMessage::Event { run_id, .. } | HubMessage::Delta { run_id, .. } => Some(*run_id),
-            HubMessage::Computer(_) | HubMessage::Changed(_) | HubMessage::Resync => None,
+            HubMessage::Computer(_)
+            | HubMessage::Changed(_)
+            | HubMessage::Room { .. }
+            | HubMessage::Resync => None,
         }
     }
 }
@@ -95,6 +101,11 @@ fn parse(channel: &str, payload: &str) -> Option<HubMessage> {
             })
         }
         crate::computers::CHANNEL => Some(HubMessage::Computer(payload.parse().ok()?)),
+        together::CHANNEL => {
+            let what: Value = serde_json::from_str(payload).ok()?;
+            let room = what.get("room")?.as_str()?.parse().ok()?;
+            Some(HubMessage::Room { room, what })
+        }
         CHANGES_CHANNEL => Some(HubMessage::Changed(Change::parse(payload)?)),
         _ => None,
     }
@@ -141,6 +152,7 @@ async fn listen(
             DELTAS_CHANNEL,
             CHANGES_CHANNEL,
             crate::computers::CHANNEL,
+            together::CHANNEL,
         ])
         .await?;
     let _ = tx.send(HubMessage::Resync);
@@ -180,6 +192,11 @@ mod tests {
             parse(crate::computers::CHANNEL, &id.to_string()),
             Some(HubMessage::Computer(computer)) if computer == id
         ));
+        let change = serde_json::json!({ "room": id, "seq": 4 }).to_string();
+        match parse(together::CHANNEL, &change).unwrap() {
+            HubMessage::Room { room, what } => assert_eq!((room, what["seq"].as_i64()), (id, Some(4))),
+            other => panic!("{other:?}"),
+        }
         let table = Uuid::new_v4();
         assert!(matches!(
             parse(CHANGES_CHANNEL, &format!("tables:s:{id}:{table}")),

@@ -24,6 +24,7 @@ use crate::runs::Run;
 use crate::usage::{self, CallRecord, CallUsage, Hold, Made};
 use crate::voice::{self, Engine, Settings};
 use crate::voice_local::LocalVoice;
+use crate::who::{self, Known};
 use crate::{providers, routing};
 
 /// The switch of the instance (`contracts/features.json`).
@@ -44,6 +45,8 @@ const HEARD: f64 = 0.4;
 /// How long a busy service is left alone before the only other try.
 const PAUSE: Duration = Duration::from_secs(4);
 const CUT_MIME: &str = "audio/flac";
+const WAV_MIME: &str = "audio/wav";
+const WAV_HEADER: usize = 44;
 
 /// One recording is written down at a time: each may keep the engine and the processor busy for long.
 static WRITING: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(1);
@@ -124,6 +127,29 @@ impl From<Error> for Unheard {
 pub struct Line {
     pub at: f64,
     pub text: String,
+    /// Who says it: the number of their voice, from one, where this server tells voices apart (ADR-0226).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub voice: Option<u16>,
+}
+
+/// Whether somebody else than the first voice speaks.
+fn several(lines: &[Line]) -> bool {
+    lines.iter().any(|l| l.voice.is_some_and(|v| v > 1))
+}
+
+/// Lines as people and models read them: each with the moment it begins at, and with its voice when several people
+/// speak. `voice` is the word for one, in the language of who reads.
+pub fn read(lines: &[Line], voice: &str) -> Vec<String> {
+    let several = several(lines);
+    let said = lines.iter().map(|l| {
+        let who = l
+            .voice
+            .filter(|_| several)
+            .map(|n| format!("{voice} {n}: "))
+            .unwrap_or_default();
+        format!("[{}] {who}{}", clock(l.at as i32), l.text)
+    });
+    said.collect()
 }
 
 /// A recording, as far as it is written down.
@@ -135,11 +161,17 @@ pub struct Transcript {
     pub done: i32,
     pub lines: Json<Vec<Line>>,
     pub engine: Option<String>,
+    /// The voices heard so far; none once it is whole.
+    pub voices: Option<Json<Vec<Known>>>,
 }
 
 impl Transcript {
     pub fn whole(&self) -> bool {
         self.done as usize >= self.parts.len()
+    }
+
+    pub fn several_voices(&self) -> bool {
+        several(&self.lines)
     }
 
     /// Up to which second it is written down.
@@ -152,11 +184,7 @@ impl Transcript {
 
     /// The words, each part with the moment it begins at.
     pub fn text(&self) -> String {
-        let lines = self
-            .lines
-            .iter()
-            .map(|l| format!("[{}] {}", clock(l.at as i32), l.text));
-        lines.collect::<Vec<_>>().join("\n\n")
+        read(&self.lines, "Voice").join("\n\n")
     }
 }
 
@@ -236,6 +264,50 @@ enum Ear {
     },
 }
 
+/// Who writes down a recording: the engine, and what tells voices apart when this server has it.
+struct Listener {
+    ear: Ear,
+    who: Option<(LocalVoice, String)>,
+}
+
+/// Where the sound of a part comes from again, when it is cut where another voice begins.
+enum Source<'a> {
+    File {
+        sound: &'a dyn Sound,
+        file: &'a Path,
+        from: f64,
+    },
+    Wav(&'a [u8]),
+}
+
+impl Source<'_> {
+    async fn slice(&self, from: f64, to: f64) -> Result<(Vec<u8>, &'static str), Unheard> {
+        match self {
+            Self::File {
+                sound,
+                file,
+                from: at,
+            } => Ok((sound.cut(file, at + from, at + to).await?, CUT_MIME)),
+            Self::Wav(wav) => Ok((slice_wav(wav, from, to), WAV_MIME)),
+        }
+    }
+}
+
+/// A piece of a sound in 16 bits, one channel, 16 kHz, with the header it had.
+fn slice_wav(wav: &[u8], from: f64, to: f64) -> Vec<u8> {
+    const SECOND: f64 = 32_000.0;
+    let at = |t: f64| ((WAV_HEADER as f64 + t.max(0.0) * SECOND) as usize & !1).min(wav.len());
+    let sound = &wav[at(from)..at(to).max(at(from))];
+    let mut out = wav[..WAV_HEADER.min(wav.len())].to_vec();
+    if out.len() == WAV_HEADER {
+        let size = u32::try_from(sound.len()).unwrap_or(u32::MAX);
+        out[4..8].copy_from_slice(&size.saturating_add(36).to_le_bytes());
+        out[40..44].copy_from_slice(&size.to_le_bytes());
+    }
+    out.extend_from_slice(sound);
+    out
+}
+
 /// Writes down recordings, where the instance allows it.
 #[derive(Clone)]
 pub struct Ears {
@@ -244,7 +316,7 @@ pub struct Ears {
     mode: Mode,
 }
 
-const COLUMNS: &str = "id, seconds, parts, done, lines, engine";
+const COLUMNS: &str = "id, seconds, parts, done, lines, engine, voices";
 
 /// What is already written down of the recording with this content.
 pub async fn get(tx: &mut Tx, scope: Scope, sha256: &str) -> Result<Option<Transcript>, Error> {
@@ -282,7 +354,7 @@ impl Ears {
         let mut known = self.begun(&w, sha256, file).await?;
         let mut stopped = None;
         if !known.whole() {
-            match self.ear(&w).await {
+            match self.listener(&w).await {
                 Ok(ear) => {
                     while !known.whole() && Instant::now() < until {
                         match self.next(&w, &ear, file, &known).await {
@@ -302,6 +374,29 @@ impl Ears {
             Some(why) if known.lines.is_empty() => Err(why),
             None if known.whole() && known.lines.is_empty() => Err(Unheard::Silent),
             stopped => Ok((known, stopped)),
+        }
+    }
+
+    /// Whether something turns speech into text for this person.
+    pub async fn ready(&self, w: &Writer<'_>) -> Result<(), Unheard> {
+        self.ear(w).await.map(drop)
+    }
+
+    /// The words of a sound that is here and kept nowhere, as WAV: a part of a call (ADR-0222) that begins `at`.
+    /// `known` holds the voices already heard in it.
+    pub async fn words(
+        &self,
+        w: &Writer<'_>,
+        wav: Vec<u8>,
+        at: f64,
+        seconds: f64,
+        known: &mut Vec<Known>,
+    ) -> Result<Vec<Line>, Unheard> {
+        let listener = self.listener(w).await?;
+        let source = Source::Wav(&wav);
+        tokio::select! {
+            lines = said(w, &listener, &source, (wav.clone(), WAV_MIME), (at, seconds), known) => lines,
+            () = w.cancel.cancelled() => Err(Unheard::Cancelled),
         }
     }
 
@@ -343,34 +438,38 @@ impl Ears {
     async fn next(
         &self,
         w: &Writer<'_>,
-        ear: &Ear,
+        listener: &Listener,
         file: &Path,
         known: &Transcript,
     ) -> Result<Transcript, Unheard> {
         let (from, to) = known.parts[known.done as usize];
         let flac = self.sound.cut(file, from, to).await?;
-        let text = tokio::select! {
-            text = hear(w, ear, flac, to - from) => text?,
+        let mut voices = known.voices.clone().map(|v| v.0).unwrap_or_default();
+        let source = Source::File {
+            sound: self.sound.as_ref(),
+            file,
+            from,
+        };
+        let new = tokio::select! {
+            lines = said(w, listener, &source, (flac, CUT_MIME), (from, to - from), &mut voices) => lines?,
             () = w.cancel.cancelled() => return Err(Unheard::Cancelled),
         };
-        let text = text.trim();
         let mut lines = known.lines.0.clone();
-        if !text.is_empty() {
-            lines.push(Line {
-                at: from,
-                text: text.to_owned(),
-            });
-        }
+        lines.extend(new);
+        // The prints of the voices serve until the last part, and are forgotten with it.
+        let last = known.done as usize + 1 >= known.parts.len();
+        let voices = (!last && !voices.is_empty()).then_some(Json(voices));
         let mut tx = w.db.scoped(w.scope).await?;
         // Another worker may have written this part meanwhile: its words stay.
         sqlx::query(
-            "UPDATE transcripts SET lines = $3, done = done + 1, engine = $4, updated_at = now()
+            "UPDATE transcripts SET lines = $3, done = done + 1, engine = $4, voices = $5, updated_at = now()
              WHERE id = $1 AND done = $2",
         )
         .bind(known.id)
         .bind(known.done)
         .bind(Json(lines))
-        .bind(ear.name())
+        .bind(listener.ear.name())
+        .bind(voices)
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
@@ -384,6 +483,17 @@ impl Ears {
         tx.commit().await.map_err(db_err)?;
         // The file was deleted for good while it was read.
         now.ok_or(Unheard::Cancelled)
+    }
+
+    async fn listener(&self, w: &Writer<'_>) -> Result<Listener, Unheard> {
+        let ear = self.ear(w).await?;
+        let mut who = None;
+        if let Some(service) = &self.local
+            && let Ok(status) = service.status().await
+        {
+            who = crate::voice_local::pick_who(&status).map(|model| (service.clone(), model));
+        }
+        Ok(Listener { ear, who })
     }
 
     /// The engine the person chose for their voice; for whom their browser listens, the voice service of this server,
@@ -473,6 +583,7 @@ impl Ears {
             allow_private: false,
             token: None,
             mask: None,
+            out: None,
         };
         Ok(Ear::Provider {
             provider: build(cfg, self.mode).map_err(|e| Unheard::Engine(e.message))?,
@@ -497,12 +608,106 @@ impl Ear {
     }
 }
 
+/// What is said in one part, which begins `at` and lasts `seconds`, and by whom when this server tells voices apart. When
+/// it cannot, the words are written down all the same.
+async fn said(
+    w: &Writer<'_>,
+    listener: &Listener,
+    source: &Source<'_>,
+    (sound, mime): (Vec<u8>, &str),
+    (at, seconds): (f64, f64),
+    known: &mut Vec<Known>,
+) -> Result<Vec<Line>, Unheard> {
+    let ear = &listener.ear;
+    let mut voice = None;
+    if let Some((service, model)) = &listener.who {
+        let not_told =
+            |e: Error| tracing::warn!(error = %e.message, "a recording: its voices were not told apart");
+        match ear {
+            Ear::Local { service, settings } => {
+                match by_this_server(service, settings, model, sound.clone(), at, known).await {
+                    Ok(lines) => return Ok(lines),
+                    Err(e) => not_told(e),
+                }
+            }
+            Ear::Provider { .. } => match service.voices(model, sound.clone()).await {
+                Ok(heard) => {
+                    let spoken: Vec<_> = heard.turns.iter().map(|t| (t.voice, t.from, t.to)).collect();
+                    let numbers = who::numbers(known, &heard.voices, &spoken);
+                    let speeches = who::speeches(&heard.turns, &numbers, seconds);
+                    if speeches.len() > 1 {
+                        let mut lines = Vec::new();
+                        for (from, to, voice) in speeches {
+                            let (sound, mime) = source.slice(from, to).await?;
+                            let text = hear(w, ear, sound, mime, to - from).await?;
+                            lines.extend(line(at + from, &text, Some(voice)));
+                        }
+                        return Ok(lines);
+                    }
+                    // One person speaks all along: the part goes as it is.
+                    voice = speeches.first().map(|s| s.2);
+                }
+                Err(e) => not_told(e),
+            },
+        }
+    }
+    let text = hear(w, ear, sound, mime, seconds).await?;
+    Ok(line(at, &text, voice).into_iter().collect())
+}
+
+fn line(at: f64, text: &str, voice: Option<u16>) -> Option<Line> {
+    let text = text.trim();
+    (!text.is_empty()).then(|| Line {
+        at,
+        text: text.to_owned(),
+        voice,
+    })
+}
+
+/// This server writes the words down and says whose they are, in one go.
+async fn by_this_server(
+    service: &LocalVoice,
+    settings: &Settings,
+    who: &str,
+    sound: Vec<u8>,
+    at: f64,
+    known: &mut Vec<Known>,
+) -> Result<Vec<Line>, Error> {
+    let model = voice::local_ear(service, settings).await?;
+    let heard = service.who_said(&model, who, sound).await?;
+    let spoken: Vec<_> = heard
+        .said
+        .iter()
+        .filter_map(|p| Some((p.voice?, p.from, p.to)))
+        .collect();
+    let numbers = who::numbers(known, &heard.voices, &spoken);
+    let mut lines: Vec<Line> = Vec::new();
+    for p in &heard.said {
+        let voice = p.voice.and_then(|v| numbers.get(v).copied());
+        match lines.last_mut() {
+            // Two prints of one person: what they say is one.
+            Some(last) if last.voice == voice => {
+                last.text.push(' ');
+                last.text.push_str(p.text.trim());
+            }
+            _ => lines.extend(line(at + p.from, &p.text, voice)),
+        }
+    }
+    Ok(lines)
+}
+
 /// The words of one part. A busy service is asked once more, a little later, and never again.
-async fn hear(w: &Writer<'_>, ear: &Ear, flac: Vec<u8>, seconds: f64) -> Result<String, Unheard> {
-    match heard(w, ear, flac.clone(), seconds).await {
+async fn hear(
+    w: &Writer<'_>,
+    ear: &Ear,
+    sound: Vec<u8>,
+    mime: &str,
+    seconds: f64,
+) -> Result<String, Unheard> {
+    match heard(w, ear, sound.clone(), mime, seconds).await {
         Err(Unheard::Internal(e)) if matches!(e.kind, ErrorKind::RateLimited | ErrorKind::Unavailable) => {
             tokio::time::sleep(PAUSE).await;
-            match heard(w, ear, flac, seconds).await {
+            match heard(w, ear, sound, mime, seconds).await {
                 Err(Unheard::Internal(e)) => Err(Unheard::Engine(e.message)),
                 other => other,
             }
@@ -512,11 +717,17 @@ async fn hear(w: &Writer<'_>, ear: &Ear, flac: Vec<u8>, seconds: f64) -> Result<
     }
 }
 
-async fn heard(w: &Writer<'_>, ear: &Ear, flac: Vec<u8>, seconds: f64) -> Result<String, Unheard> {
+async fn heard(
+    w: &Writer<'_>,
+    ear: &Ear,
+    sound: Vec<u8>,
+    mime: &str,
+    seconds: f64,
+) -> Result<String, Unheard> {
     let (provider, kind, id, model, settings) = match ear {
         // On this server: nothing to pay.
         Ear::Local { service, settings } => {
-            return Ok(voice::transcribe_local(service, settings, flac, None).await?);
+            return Ok(voice::transcribe_local(service, settings, sound, None).await?);
         }
         Ear::Provider {
             provider,
@@ -551,7 +762,7 @@ async fn heard(w: &Writer<'_>, ear: &Ear, flac: Vec<u8>, seconds: f64) -> Result
         Hold::Granted(id) => id,
         Hold::Refused(hit) => return Err(Unheard::Budget(format!("{}. {}", hit.describe(), hit.raise()))),
     };
-    let text = match voice::transcribe_with(provider.as_ref(), kind, settings, flac, CUT_MIME, None).await {
+    let text = match voice::transcribe_with(provider.as_ref(), kind, settings, sound, mime, None).await {
         Ok(text) => text,
         Err(e) => {
             if let Err(e) = usage::release(w.db, w.scope, w.run.id, reservation).await {
@@ -631,14 +842,51 @@ mod tests {
             lines: Json(vec![Line {
                 at: 0.0,
                 text: "Hello.".into(),
+                voice: Some(1),
             }]),
             engine: None,
+            voices: None,
         };
+        // One person speaks: nobody has to be told from another.
         assert_eq!(t.text(), "[00:00] Hello.");
         assert!(!t.whole());
         assert_eq!(t.written(), 3_600);
         assert_eq!(clock(3_723), "1:02:03");
         assert_eq!(clock(63), "01:03");
+    }
+
+    #[test]
+    fn several_voices_are_named_by_their_number() {
+        let l = |at: f64, voice, text: &str| Line {
+            at,
+            text: text.into(),
+            voice,
+        };
+        let lines = [
+            l(0.0, Some(1), "Hello."),
+            l(4.2, Some(2), "Hi!"),
+            l(9.0, None, "…"),
+        ];
+        assert_eq!(
+            read(&lines, "Voice"),
+            ["[00:00] Voice 1: Hello.", "[00:04] Voice 2: Hi!", "[00:09] …"]
+        );
+        // What was kept before voices were told apart is still read.
+        let old: Line = serde_json::from_str(r#"{"at": 1.0, "text": "Hello."}"#).unwrap();
+        assert_eq!(old, l(1.0, None, "Hello."));
+    }
+
+    #[test]
+    fn a_piece_of_a_sound_has_a_header_of_its_own() {
+        let mut wav = vec![0_u8; WAV_HEADER];
+        wav[..4].copy_from_slice(b"RIFF");
+        wav.extend((0..96_000_u32).map(|i| (i / 32_000) as u8));
+        let cut = slice_wav(&wav, 1.0, 2.0);
+        assert_eq!(cut.len(), WAV_HEADER + 32_000);
+        assert!(cut.starts_with(b"RIFF") && cut[WAV_HEADER..].iter().all(|b| *b == 1));
+        assert_eq!(cut[40..44], 32_000_u32.to_le_bytes());
+        assert_eq!(slice_wav(&wav, 2.5, 90.0).len(), WAV_HEADER + 16_000);
+        assert_eq!(slice_wav(&wav, 80.0, 90.0).len(), WAV_HEADER);
     }
 
     #[test]

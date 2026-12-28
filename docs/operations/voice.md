@@ -60,6 +60,7 @@ The voice service is optional. Without it, the "This server" choice is simply no
 `bragnan-voice` is one container:
 - whisper.cpp turns speech into text;
 - Piper reads text aloud;
+- sherpa-onnx tells apart the voices of a recording;
 - ffmpeg converts recordings;
 - a small server answers the Bragnan API.
 
@@ -126,6 +127,7 @@ Rough guide:
 | Whisper base | 141 MB | ~600 MB | Everyday dictation on 2–4 cores |
 | Whisper small | 465 MB | ~1.2 GB | Better accuracy; 4 cores or more |
 | A Piper voice | 20–60 MB | ~150–300 MB | Reading answers; fast even on small machines |
+| Voices told apart | 34 MB | ~300 MB while it works | Saying who speaks in the notes of a recording or a call |
 
 After installing a model, press **Measure**. It reports the seconds of work per second of
 speech, without loading time:
@@ -133,6 +135,12 @@ speech, without loading time:
 - well above 1 means the browser or a provider will feel faster.
 
 A small VPS can handle short messages but not a fluent conversation.
+
+The model that tells voices apart is not measured: its time depends on how many people speak. On two cores of a laptop of 2020, a meeting
+of an hour takes it five to six minutes, besides the writing. It is used for [the notes of a recording](../guide/recordings.md) and for
+[those of a call](../guide/calls.md), as soon as it is installed; remove it to stop. The voices are told apart on this server, even for people whose
+words are written down by a provider: Bragnan then sends one piece of sound for each turn, which makes more requests for the same
+number of seconds. Design: ADR-0226.
 
 A GPU, if present, is reported but not used: this build runs on the processor.
 

@@ -1,6 +1,6 @@
 /** The person's files: browse folders, open a file in another app, upload one from the phone. */
 import { useState } from "react";
-import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { useRouter } from "expo-router";
@@ -39,12 +39,14 @@ export default function Files() {
     queryKey: ["files", instance?.id, here],
     queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: { folder_id: here } } })),
   });
+  const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
+  const commented = me.data?.features?.includes("linked_notes") ?? false;
   const refresh = () => void qc.invalidateQueries({ queryKey: ["files"] });
   const send = useMutation({
     mutationFn: async () => {
       const files = session ? await pickFiles() : [];
       try {
-        for (const file of files) await uploadFile(session!, file, here);
+        for (const file of files) await uploadFile(session!, file, { folder: here });
       } finally {
         forget(files);
       }
@@ -122,6 +124,16 @@ export default function Files() {
                 </View>
               </Row>
             </View>
+            {commented && f.scan_status !== "infected" && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t("notesNamed", { name: f.name })}
+                onPress={() => router.push({ pathname: "/file/notes/[id]", params: { id: f.id } })}
+                style={styles.notes}
+              >
+                <Icon name="message" color={theme.accent} size={20} />
+              </Pressable>
+            )}
             {f.can_edit && f.scan_status !== "infected" && isEditable(f.mime) && f.size <= MAX_EDIT_BYTES && (
               <Button
                 small
@@ -147,4 +159,5 @@ const styles = StyleSheet.create({
   path: { flex: 1, fontSize: 17, fontWeight: "600" },
   name: { fontSize: 16 },
   grow: { flex: 1 },
+  notes: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
 });

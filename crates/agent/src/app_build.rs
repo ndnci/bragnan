@@ -452,6 +452,7 @@ async fn capture(
         browser: true,
         engine,
         own: None,
+        call: false,
     };
     let session = sandbox.open_session(&req).await.map_err(|e| e.message)?;
     let mut out = Vec::new();

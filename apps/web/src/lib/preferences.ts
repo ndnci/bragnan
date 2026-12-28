@@ -105,11 +105,17 @@ export const useLearning = () => usePreference("learning", "instance");
 export const TOPIC_FILING = ["instance", "auto", "propose", "off"] as const;
 export const useTopicFiling = () => usePreference("topics", "instance");
 
+/** Whether Bragnan proposes what they could have chosen (ADR-0230). */
+export const useAdvice = () => usePreference("advice", true);
+
 /** Which of their requests stop while an urgent one works (ADR-0172). */
 export const useUrgentRule = () => usePreference("urgent", "all");
 
 /** Whether their requests work together (ADR-0173). */
 export const useTogether = () => usePreference("together", true);
+
+/** Whether the helpers of one request tell each other what they find (ADR-0188). */
+export const useHelpersTalk = () => usePreference("helpers_talk", true);
 
 /** Whether what the person corrects by hand teaches Bragnan (ADR-0134), and what of it does. */
 export const useCorrectionsOn = () => usePreference("corrections", true);
@@ -129,6 +135,9 @@ export const useLearnsFrom = (kind: CorrectionKind) => usePreference(`correction
 export const GO_ON_TIMES = [0, 1, 2, 3, 5, 10] as const;
 export const useGoOnAlone = () => usePreference("go_on_alone", 0);
 
+/** Whether what Bragnan makes and what is sent to it have a folder each (ADR-0228). */
+export const usePutAway = () => usePreference("sort_files", true);
+
 /** What Bragnan does when it looks over the memory (ADR-0191). */
 export const MEMORY_TIDY = ["propose", "apply", "off"] as const;
 export const useMemoryTidy = () => usePreference("memory_tidy", "propose");
@@ -140,6 +149,8 @@ export const useSecondOpinion = () => usePreference("second_opinion", "free");
 /** Whether personal data is taken out of what is sent to models, and which words besides (ADR-0197). */
 export const useHidePersonal = () => usePreference("hide_personal", false);
 export const useHiddenWords = () => usePreference("hidden_words", NONE);
+/** Whether online models may read what the person's phone says of their health (ADR-0217). */
+export const useHealthOnline = () => usePreference("health_online", false);
 /** What the server takes (`crates/core/src/personal.rs`). */
 export const HIDDEN_WORDS = { most: 100, shortest: 2, longest: 80 } as const;
 

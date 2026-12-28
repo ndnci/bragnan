@@ -62,21 +62,35 @@ hardware. Não envia nada sobre si ou sobre o que faz às pessoas que o criam. S
 uma vez por semana que existe mais uma instalação: [um número aleatório e a sua
 versão](docs/operations/install-count.md), nada mais.
 
-<!-- from a87c3da18d78 -->
+<!-- from a767f3b6ffd7 -->
+## Veja em 30 segundos
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Veja o vídeo do Bragnan: a esfera e o seu holograma em funcionamento, 30 segundos, com som" width="800"></a>
+</p>
+
+<!-- from a2811940f50b -->
 ## Início rápido
 
-**[Experimente a demonstração](https://docs.bragnan.com/demo/)** primeiro, no seu navegador: a interface real com dados fictícios, nada a instalar.
+**[Experimente a demonstração](https://docs.bragnan.com/demo/)** primeiro, no seu navegador: a interface real com
+dados fictícios, sem nada para instalar.
 
-**Prefere não executar um servidor?** O [Bragnan Cloud](https://www.bragnan.com) é o alojamento gerido deste mesmo software de código aberto: instalado, atualizado e com cópias de segurança para si. O auto-alojamento continua gratuito e completo; nada neste repositório depende do serviço alojado.
+**Prefere não correr um servidor?** O [Bragnan Cloud](https://www.bragnan.com) é o alojamento gerido deste
+mesmo software de código aberto: instalado, atualizado e com cópia de segurança assegurada. O alojamento próprio continua gratuito e
+completo; nada neste repositório depende do serviço alojado.
 
-**Experimente com um único comando**, com Docker em qualquer máquina: PostgreSQL, a API, o worker e a aplicação web num único contentor, tudo num único volume.
+**Experimente com um único comando**, com Docker em qualquer máquina: PostgreSQL, a API, o worker e a
+aplicação web num único contentor, tudo num único volume.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-Depois abra `http://localhost:3000`. Consulte [Tudo num contentor](docs/operations/all-in-one.md).
+Depois, abra `http://localhost:3000`. Consulte [Tudo num único contentor](docs/operations/all-in-one.md).
+
+**No seu próprio PC**, sem servidor para alugar: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) ou [Linux](docs/operations/install-linux.md).
 
 **Num servidor, com o seu domínio e HTTPS:**
 
@@ -92,21 +106,28 @@ O mesmo instalador, diretamente da versão mais recente no GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-O get.bragnan.com apenas redireciona para esse ficheiro, e o instalador verifica-se a si próprio contra os `SHA256SUMS` da versão de qualquer forma.
+O get.bragnan.com apenas redireciona para esse ficheiro, e o instalador verifica a sua própria
+integridade com o `SHA256SUMS` da versão, em qualquer dos casos.
 </details>
 
-O instalador pergunta pelo domínio, verifica a máquina, oferece-se para instalar o Docker se estiver em falta, instala ao lado do que já estiver a correr, obtém um certificado, cria o primeiro administrador e termina no endereço a abrir. Prefere verificar antes de executar? O [guia de instalação](https://docs.bragnan.com/operations/install) mostra como verificar o script e a sua assinatura primeiro, e todas as opções (`check` apenas verifica; `--dry-run` mostra o que faria).
+O instalador pede o domínio, verifica a máquina, propõe instalar o Docker se este faltar,
+instala ao lado do que já estiver a correr, obtém um certificado, cria o primeiro administrador
+e termina a indicar o endereço a abrir. Prefere verificar antes de executar? O
+[guia de instalação](https://docs.bragnan.com/operations/install) mostra como verificar primeiro o script
+e a sua assinatura, e todas as opções (`check` apenas verifica; `--dry-run` mostra o que faria).
 
 | | Um contentor | Instalador |
 |---|---|---|
-| Necessita | qualquer motor de contentores | Linux, Docker com Compose (oferecido) |
+| Requer | qualquer motor de contentores | Linux, Docker com Compose (oferecido) |
 | HTTPS | o seu proxy ou plataforma | Caddy, ou o seu proxy |
 | Sandbox de código, navegador, voz | não | sim |
-| Serviços endurecidos um a um | não | sim |
+| Serviços reforçados um a um | não | sim |
 
-Os modelos para **Coolify**, **Dokploy** e **OpenShip** estão em [`deploy/platforms`](deploy/platforms): consulte [o guia de plataformas](docs/operations/platforms.md).
+Os modelos para **Coolify**, **Dokploy** e **OpenShip** estão em
+[`deploy/platforms`](deploy/platforms): consulte [o guia das plataformas](docs/operations/platforms.md).
 
-Em repouso, os quatro serviços usam cerca de 150 MiB de memória no total; consulte [Uso de recursos](docs/operations/resources.md) para medições em repouso e sob carga.
+Em repouso, os quatro serviços utilizam cerca de 150 MiB de memória no total; consulte
+[Utilização de recursos](docs/operations/resources.md) para medições em repouso e sob carga.
 
 <!-- from a79f434873e9 -->
 ## Mudar de outro assistente
@@ -124,7 +145,7 @@ Chatbox. O que tem é copiado para segurança antes, uma importação pode ser d
 é mantido, encriptado, até o eliminar. O [guia](docs/guide/import-from-another-assistant.md) diz como obter o ficheiro
 de cada um, e o que alguns deles deixam de fora.
 
-<!-- from aa566601c961 -->
+<!-- from b994173df60e -->
 ## O que faz
 
 - **Memória que se vê.** O que aprende é arquivado em tópicos e projetos, com a origem.  
@@ -134,6 +155,11 @@ de cada um, e o que alguns deles deixam de fora.
 - **Objetivos que cumpre.** Diga o que tem de ser alcançado: trabalha turno após turno, verifica depois de cada um e avisa quando está feito ou quando precisa de si, dentro do seu orçamento.
 - **Tabelas próprias.** Candidaturas, potenciais clientes, stock, despesas: as colunas que escolhe, apresentadas como tabela, cartões, calendário ou gráfico. O assistente e as suas automações preenchem‑nas, contam nelas e nunca adicionam a mesma coisa duas vezes. Ficheiros CSV e Excel, e exportações do Notion e Airtable, entram.
 - **De uma gravação às suas notas.** Anexe uma reunião ou uma nota de voz: o que é dito é escrito com os seus momentos, depois resumido, com o que foi decidido e as tarefas a fazer.
+- **As notas de uma videochamada.** Dê o link de uma chamada Google Meet, Zoom, Teams ou Jitsi e aprove: um convidado que diz ser uma IA entra, ouve e faz as notas. Nenhum som é guardado. Experimental, e desligado de início.
+- **Vozes distinguidas.** As notas de uma gravação ou chamada podem dizer que voz fala, calculado no seu próprio servidor.
+- **Notas e ficheiros juntos.** As notas nomeiam-se umas às outras e têm comentários, e várias pessoas escrevem no mesmo ficheiro de um espaço partilhado ao mesmo tempo.
+- **Ficheiros que se arrumam sozinhos.** O que o Bragnan faz e o que lhe envia vão cada um para a sua pasta, segundo as suas regras e os seus hábitos. Antes de um ficheiro ser eliminado para sempre, vê onde é usado.
+- **O seu banco e a sua saúde, só de leitura.** Pergunte o que gastou ou como dormiu. O Bragnan não pode pagar nem mover dinheiro, e os dados de saúde não vão para nenhum modelo online a menos que o permita. Experimental, e desligado de início.
 - **Pergunte outra vez, e compare.** Altere uma mensagem que enviou e o Bragnan responde a partir daí, com a primeira versão guardada ao lado. Dê a mesma pergunta a vários modelos e leia as suas respostas lado a lado, com o custo de cada um.
 - **Um intérprete.** Duas pessoas que não partilham uma língua falam cada uma a sua: o Bragnan escreve-o e di-lo na outra, e não se lembra de nada.
 - **Fale como ao telefone.** Com um modelo em tempo real próprio, responde de imediato e para quando fala, e pode
@@ -145,17 +171,22 @@ de cada um, e o que alguns deles deixam de fora.
 - **Um cofre.** Logins, chaves de API, notas e códigos de uso único, encriptados com a chave da instância, usados pelo assistente através de um intermediário que nunca lhe mostra o segredo.
 - **Uma sandbox e um browser.** O código corre em contentores isolados; o browser também corre lá, e pode assumir o controlo a partir de uma vista em direto para iniciar sessão.
 - **Aplicações e MCP.** Aplicações WebAssembly assinadas com permissões e registos revistos, um SDK Rust, aplicações que o assistente escreve e testa para si, e servidores MCP sobre HTTP ou stdio.
+- **Packs.** Competências, automatizações e ligações para um propósito, adicionadas de uma vez: trabalho independente, estudos, procura de emprego. Escolha só o que quer, ou faça o seu próprio pack e dê-o a outros.
+- **Agentes que trabalham com os seus.** O seu assistente dá trabalho ao agente de programação do seu próprio computador, como Claude Code ou Codex, e pergunta aos agentes de outros que falam A2A. No seu editor de código, o Bragnan é um dos agentes. Desligado de início.
 - **Respostas que pode ver e usar.** Dispostas num cartão, com gráficos, tabelas, mapas e diagramas, e controlos deslizantes, formulários e opções que respondem com um toque. Uma peça, um robô ou um movimento simulado é mostrado em 3D, para rodar e reproduzir. Pergunte várias coisas ao mesmo tempo: cada tópico tem o seu cartão ao lado da esfera.
 - **Conhece‑se a si próprio.** Pergunte o que o Bragnan pode fazer: ele diz o que está pronto, o que está desligado e como obtê‑lo, e as suas respostas ligam para os ecrãs da aplicação. Os administradores mudam as definições perguntando.
 - **Aprende com o seu trabalho.** Após um pedido difícil, guarda o que funcionou como competência e corrige a competência que o levou ao erro. As alterações aplicam‑se por si ou aguardam por si, como escolhe, e qualquer texto anterior pode ser reposto.
+- **Mostre uma vez.** Partilhe uma janela, faça o trabalho e diga o que faz: o Bragnan cria uma competência disso. Experimental e desligado de início.
 - **Investigação aprofundada, dentro de um orçamento.** Procura na web e em artigos científicos, lê PDF e documentos de office, envia ajudantes em paralelo e reporta durante o processo; cada pedido pode ter o seu próprio orçamento e tempo, alterados enquanto decorre. Kits de ciência (dados, R, CAD, química, biologia…) fornecem à sua oficina as ferramentas de uma área.
 - **Funções e autonomia.** As funções dizem o que cada pessoa pode fazer e gastar; três modos, de cuidadoso a livre, definem o quanto o assistente pode fazer sem perguntar, e tudo permanece ajustável.
 - **Vigiado por uma segunda vista.** Onde age sem perguntar, cada ação importante é primeiro comparada com o seu pedido. Ordens escondidas em páginas e emails são retiradas, chaves e números de cartão nunca saem sem si, e os seus dados pessoais podem ser ocultados do serviço do seu modelo.
+- **As suas próprias verificações.** Pequenos programas seus correm antes ou depois de uma ação. Podem fazer com que o assistente pergunte, recuse ou oculte uma parte do que leu; nunca permitem mais.
 - **Em todo o lado onde está.** A aplicação web, uma aplicação para telemóvel, uma extensão de navegador e um comando para o seu
   terminal, emparelhados diretamente com a sua instância; o que partilha com ela de qualquer aplicação do seu telemóvel; 22 aplicações de chat, desde Telegram, WhatsApp, Signal, Slack, Teams e Matrix a IRC,
   XMPP, LINE, Zalo, Feishu e DingTalk; notificações em ntfy, Gotify, Pushover ou um webhook
   seu assinado; voz no navegador ou no servidor e ditado em qualquer programa do seu computador. Em 22 línguas, do inglês ao árabe,
   chinês e ucraniano.
+- **Nos seus grupos e no seu ecrã inicial.** Um grupo de uma aplicação de chat pode ser sobre um espaço partilhado, e os seus membros perguntam lá sobre os seus ficheiros e as suas tarefas. Widgets do telemóvel perguntam algo ao Bragnan e mostram o que espera.
 - **Construído para ser executado.** Um centro de saúde, estatísticas, métricas Prometheus, notificações de atualização assinadas, cópias de segurança encriptadas e restauros seguros.
 - **Em casa ou numa empresa.** Um servidor em casa é alcançado sem abrir uma porta. Uma equipa inicia sessão com OpenID Connect, SAML ou LDAP, e o seu diretório cria e fecha as contas. Programas e navegadores podem correr noutras máquinas suas, e o tempo e custo de cada pedido podem ir para Langfuse ou qualquer ferramenta OpenTelemetry.
 
@@ -280,15 +311,18 @@ O Bragnan detém as chaves do seu correio, dos seus ficheiros e do seu dinheiro,
 funcionalidade, modelos e custos, cópias de segurança e restauros, emparelhamento de dispositivos, criação de aplicações, a API, segurança
 e arquitetura. Os ficheiros fonte estão em [`docs/`](docs); `make docs-dev` serve-os localmente.
 
-<!-- from adb58dea2bde -->
+<!-- from 291032325f74 -->
 ## Comunidade
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: faça uma pergunta, obtenha ajuda com uma instalação, mostre o que fez.
-- **[Issues do GitHub](https://github.com/ndnci/bragnan/issues)**: reporte um erro ou proponha uma ideia. Um problema de segurança passa pelo
-  [SECURITY.md](SECURITY.md), nunca por um issue público.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: doe uma vez ou todos os meses à NDNCI, a organização que desenvolve o Bragnan, se lhe for útil.
+- **[Discord](https://discord.gg/mxJagshw8j)**: fazer uma pergunta, obter ajuda com uma instalação, mostrar o que fez.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: falar sobre o Bragnan com quem o utiliza.
+- **[X](https://x.com/bragnan_)** e **[Facebook](https://www.facebook.com/bragnan.agent)**: as novidades do projeto.
+- **[Problemas no GitHub](https://github.com/ndnci/bragnan/issues)**: comunicar um erro ou propor uma ideia. Um problema de segurança passa pelo
+  [SECURITY.md](SECURITY.md), nunca através de um problema público.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: contribuir uma vez ou todos os meses para a NDNCI, a organização que desenvolve
+  o Bragnan, se lhe for útil.
 
-Na aplicação, os três estão em **O meu Bragnan → Suporte**.
+Na aplicação, estão todos em **O meu Bragnan → Apoio**.
 
 <!-- from 0d743703ccfd -->
 ## Contribuir

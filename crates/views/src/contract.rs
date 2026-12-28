@@ -79,6 +79,9 @@ fn shape(schema: &'static Value, depth: usize) -> String {
                 // A branch of a tree holds branches.
                 let of = if key == "items" && inner["items"]["$ref"] == "#/$defs/branch" && depth > 1 {
                     "[…]".to_owned()
+                } else if key == "asks" {
+                    // Told once, where the fields are all there is.
+                    "[a field of form]".to_owned()
                 } else {
                     shape(inner, depth + 1)
                 };
@@ -459,6 +462,16 @@ pub fn read(name: &str, body: &str) -> Result<Value, String> {
     }
 }
 
+/// The way an answer proposes to go on (ADR-0230), if it does: `think`, `compare`, `research` or `automate`.
+pub fn advised(answer: &str) -> Option<&'static str> {
+    let (_, view) = answer.rsplit_once("```view:advice\n")?;
+    let (body, _) = view.split_once("\n```")?;
+    let data = read("advice", body).ok()?;
+    ["think", "compare", "research", "automate"]
+        .into_iter()
+        .find(|way| data["way"] == *way)
+}
+
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used)]
@@ -477,7 +490,7 @@ mod tests {
 
     #[test]
     fn every_example_fits_its_own_view() {
-        assert_eq!(names().count(), 29);
+        assert_eq!(names().count(), 30);
         for (name, about) in names() {
             assert!(!about.is_empty(), "{name}");
             let example = CONTRACT.views[name]["example"].to_string();
@@ -486,7 +499,7 @@ mod tests {
         }
         assert_eq!(help("teleport"), None);
         let index = index();
-        assert_eq!(index.lines().count(), 29);
+        assert_eq!(index.lines().count(), 30);
         assert!(
             index.contains("facts {items: [{label, value}], title?}: "),
             "{index}"

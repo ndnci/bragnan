@@ -1,8 +1,9 @@
 "use client";
 
-import { Button, Progress } from "@mantine/core";
+import { Progress } from "@mantine/core";
 import { Alert } from "@/components/Alert";
-import { IconChevronDown, IconChevronUp, IconCpu } from "@tabler/icons-react";
+import { IconCpu } from "@tabler/icons-react";
+import { Unfold } from "@/components/Unfold";
 import dynamic from "next/dynamic";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -68,22 +69,15 @@ export function MachineUse() {
           {disk && <DiskUse disk={disk} size={size} />}
           {now.parts.length > 0 ? (
             <div>
-              <Button
+              <Unfold
                 size="xs"
-                variant="default"
+                closed="default"
                 leftSection={<IconCpu size={14} aria-hidden="true" />}
-                rightSection={
-                  all ? (
-                    <IconChevronUp size={14} aria-hidden="true" />
-                  ) : (
-                    <IconChevronDown size={14} aria-hidden="true" />
-                  )
-                }
-                aria-expanded={all}
-                onClick={() => setAll(!all)}
+                open={all}
+                onToggle={() => setAll(!all)}
               >
                 {t("busiest")}
-              </Button>
+              </Unfold>
               {all && <Parts now={now} />}
             </div>
           ) : (

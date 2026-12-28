@@ -202,6 +202,7 @@
     "tooLong": "消息最多只能有 {max, number} 个字符：请缩短 {over, number} 个字符。",
     "attachments": {
       "list": "附件",
+      "numberHint": "文件 {n}。在消息中写“文件 {n}”即可指代这个文件。",
       "view": "查看",
       "viewTab": "在新标签页中查看",
       "viewNamed": "查看 {name}",
@@ -334,6 +335,8 @@
       "server": "服务器",
       "calendars": "日历",
       "contacts": "联系人",
+      "bank": "银行",
+      "healthData": "健康数据",
       "drives": "云盘",
       "members": "成员",
       "subscription": "订阅",
@@ -368,6 +371,15 @@
     },
     "language": "语言",
     "timezone": "时区",
+    "deviceZone": {
+      "ask": "此设备使用“{device}”的时间，您的账户使用“{account}”的时间。Bragnan 应以哪个为准？",
+      "use": "使用“{place}”",
+      "keep": "保留“{place}”",
+      "here": "此设备使用“{place}”的时间。",
+      "same": "与此设备的时间相同。",
+      "take": "使用此设备的时区",
+      "set": "时区：{place}"
+    },
     "firstName": "名",
     "lastName": "姓",
     "lastNameOptional": "可选",
@@ -600,7 +612,9 @@
         "until": "直到{date}。",
         "takeBack": "收回",
         "takeBackOf": "收回：{action}",
-        "service": "与{service}相关的一切"
+        "service": "与{service}相关的一切",
+        "everything": "一切，无论何种操作",
+        "noDoubt": "执行此操作前无需再次确认：{action}"
       },
       "find": {
         "words": "查找操作",
@@ -1629,6 +1643,7 @@
       "other_workspace": "它属于另一个工作区。",
       "other_server": "这位于另一台服务器上，而非本服务器所使用的服务器。",
       "unknown": "未找到或未与您共享。",
+      "manager_only": "只有此空间的所有者或管理员才能执行此操作。",
       "past": "此时间已过。",
       "too_far": "此时间过于遥远。",
       "read_only": "此项无法更改。",
@@ -1662,6 +1677,7 @@
       "invalid_country": "请从列表中选择一个国家。",
       "auth_failed": "服务器拒绝了此用户名和密码。",
       "unreachable": "服务器在此地址无响应。",
+      "way_out": "为 API 选择的出口没有让任何流量通过。请在“上网出口”中检查或关闭它。",
       "needs_tls": "此地址位于互联网上，他人可能读取传输的内容：必须以 wss:// 或 https:// 开头。",
       "tls": "无法建立安全连接。",
       "tls_required": "必须通过 TLS 或 STARTTLS 访问此服务器。",
@@ -1820,7 +1836,6 @@
       "wireguard_file": "这不是一个 WireGuard 文件。",
       "wireguard_route": "此文件不允许所有流量通过：其“AllowedIPs”必须为 0.0.0.0/0。",
       "wireguard_endpoint": "此文件未说明连接位置（其“Endpoint”）。",
-      "way_out": "为 API 选择的出口没有让任何流量通过。请在“上网出口”中检查或关闭它。",
       "again": "请重新输入：没有您的操作，Bragnan 不会把它发送到其他地址。",
       "nothing_to_keep": "此回答中没有可以保留为应用的内容：没有设置、数量，也没有 API。",
       "api_gone": "此回答使用的某个 API 已不再连接。请先重新连接。",
@@ -1886,7 +1901,17 @@
       "no_function": "此程序需要一个名为 before 或 after 的函数。",
       "not_agent": "在此地址未找到任何代理。",
       "agent_version": "该代理无法以Bragnan所知的A2A协议版本1进行通信。",
-      "elsewhere": "该代理在您所写的站点之外的其他站点上响应。"
+      "elsewhere": "该代理在您所写的站点之外的其他站点上响应。",
+      "token_used": "此令牌已被使用或无效。",
+      "not_active": "此应用程序尚未激活。",
+      "redirect_missing": "此应用程序不知道您的Bragnan地址。",
+      "action_needed": "您的银行在等待您的操作：请查看其网站。",
+      "unpaid": "此订阅尚未支付。",
+      "no_accounts": "未提供任何账户。",
+      "not_statement": "此文件不是Bragnan可读取的银行对账单。",
+      "no_lines": "此文件中未识别出任何行。",
+      "no_key": "无法再从保险库中读取密钥。",
+      "empty_key": "此项目不包含密钥。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -1959,6 +1984,7 @@
         "low": "无害：除非您另有决定，否则无需询问即可运行。",
         "sensitive": "它会先询问您。您也可以允许它一段时间或永久允许。",
         "critical": "每次都会询问：无法永久允许。",
+        "free": "它可能会发送、花费或永久删除某些内容。在这里，Bragnan 可以在不询问您的情况下执行，这次询问是因为存在疑虑。",
         "service": "它可能会永久更改或删除您所连接服务中的某些内容。它会先询问您；您也可以允许它更长时间地执行。"
       },
       "titleSeveral": "允许：{action}？(×{count})",
@@ -2048,6 +2074,10 @@
         "phone_goal": "通话目的",
         "phone_may_tell": "可透露的关于您的信息",
         "phone_language": "通话语言",
+        "call_title": "通话",
+        "call_place": "地点",
+        "call_name": "其名称",
+        "call_hello": "它对所有人写的内容",
         "pack": "包",
         "pack_skills": "已启用的技能",
         "pack_automations": "已添加、暂停的自动化",
@@ -2056,7 +2086,12 @@
         "pack_instructions": "保存在您记忆中的指令",
         "coding_agent": "编码代理",
         "works_in": "工作目录",
-        "task": "工作"
+        "task": "工作",
+        "comment_on": "文件",
+        "comment_about": "关于这些词",
+        "comment": "评论",
+        "comment_answered": "回答此评论",
+        "comment_settled": "标记为已解决"
       },
       "oneByOne": "逐一回答",
       "together": "一次性全部回答 ({count})",
@@ -2070,7 +2105,11 @@
         "always": "始终",
         "anyAddress": "任何地址，无论是什么网站。",
         "sameAction": "每次它想要执行此操作时：{action}。",
+        "noDoubt": "执行此操作前无需再次确认：{action}。",
+        "noDoubtAbout": "但在机密外泄前，或在收到用于引导它的文本后，Bragnan 仍会询问。",
         "alwaysAbout": "您可以在“我的 Bragnan”的“权限”下收回。",
+        "whatever": "一切，无论何种操作",
+        "whateverAbout": "它仍会在付款、使用您保险库中的密钥、永久删除某些内容或在您的计算机上执行操作之前询问，对于少数始终会询问的操作也是如此。管理员可以在“管理”的“自主性”中永久允许所有操作。",
         "everything": "与{service}相关的一切",
         "everythingAbout": "{service}的每一个操作，即使是无法撤销的。",
         "everythingAlways": "{service}的每一个操作，除了那些它说会销毁某些内容的操作。您可以在“我的 Bragnan”的“权限”下收回。",
@@ -2163,6 +2202,7 @@
       "hypothesis": "猜测"
     },
     "attached": "附件",
+    "fileNumber": "此消息的文件 {n}",
     "filed": {
       "moved": "这涉及其他内容，因此 Bragnan 将其归入您的主题“{title}”下。",
       "openedNew": "这涉及其他内容，因此 Bragnan 为其创建了一个主题：“{title}”。",
@@ -2209,7 +2249,6 @@
     },
     "created": {
       "title": "已创建的内容",
-      "gone": "此文件已不在“文件”中。",
       "video": "视频"
     },
     "live": {
@@ -3211,14 +3250,48 @@
       }
     }
   },
+  "advice": {
+    "title": "建议",
+    "think": {
+      "action": "思考更久",
+      "about": "速度较慢，费用略高。",
+      "message": "请花更长时间思考这个问题，检查你的回答，如有需要请更正。"
+    },
+    "compare": {
+      "action": "询问其他模型",
+      "about": "由您选择模型，并排查看它们的回答。"
+    },
+    "research": {
+      "action": "开始深度研究",
+      "about": "耗时长得多，查阅的来源也更多。",
+      "message": "请对此进行深度研究。"
+    },
+    "automate": {
+      "action": "自动完成",
+      "about": "由您选择日期和时间，并在开始前批准。",
+      "message": "把这个做成自动化，让它自动送来。请建议一个日期和时间。"
+    },
+    "urgent": {
+      "said": "赶时间吗？此请求可以排在您的其他请求之前。",
+      "action": "让它先进行",
+      "about": "其他请求会在它之后自动继续。"
+    },
+    "setting": {
+      "title": "建议",
+      "about": "Bragnan 能做的可能比您知道的更多。在有帮助时，它会建议思考更久、询问其他模型、开始深度研究，或让某个请求先进行。在您点按之前什么都不会发生；如果您连续五次未采用，它会停止建议一个月。对于反复提出的请求，它还会建议自动完成。",
+      "label": "在有帮助时给我建议"
+    }
+  },
   "together": {
     "handedBy": "由<link>“{request}”</link>移交",
     "handedByUnnamed": "由您的另一个请求移交",
     "setting": {
       "title": "协同工作的请求",
-      "about": "您的请求可以相互查看、告知发现、相互等待，并将工作移交给新请求。您可以在其步骤中看到所有内容。私有请求保持独立。",
+      "about": "您的请求可以相互看见，互相告知发现的内容，等待彼此，并将工作移交给新的请求。一个请求的助手们也会互相告知发现的内容。您可以在他们的步骤中看到这一切。私有请求与其他请求保持隔离。",
       "label": "我的请求协同工作",
-      "help": "关闭时，每个请求独立工作。",
+      "help": "关闭时，每个请求都独立工作。",
+      "helpers": "一个请求的助手们互相告知发现的内容",
+      "helpersHelp": "一个助手发现的内容会在其他助手工作时传给它们。关闭时，每个助手都独立工作。",
       "offHere": "管理员已为所有人关闭此功能。"
     }
   },
@@ -4251,6 +4324,7 @@
         "proposal": "为自动化提出的更改建议"
       },
       "file": {
+        "comment": "对文件的评论",
         "quarantined": "文件被隔离"
       },
       "approval": {
@@ -4309,6 +4383,9 @@
       "goal": {
         "reached": "目标已达成",
         "paused": "目标暂停"
+      },
+      "call": {
+        "over": "通话结束"
       }
     },
     "allRead": "您已阅读所有内容。",
@@ -4707,6 +4784,8 @@
         "wake_not_allowed": "此程序不得唤醒 Bragnan",
         "internet_off": "沙箱无网络访问权限",
         "no_sandbox": "此实例无代码沙箱",
+        "no_workshop": "此实例上的工坊已关闭",
+        "interrupted": "服务器在结束前停止了",
         "sandbox_unavailable": "无法访问沙箱",
         "script_invalid": "沙箱拒绝该程序",
         "forbidden": "此实例不允许"
@@ -4748,6 +4827,12 @@
       "factsLabel": "可执行的操作",
       "sites": "可访问：",
       "noSites": "无站点（无网络访问）",
+      "place": {
+        "label": "运行位置：",
+        "sandbox": "在每次运行专用的封闭空间中，最多运行一分钟；仅保留少量笔记",
+        "workshop": "在您的工坊旁，最多运行 {minutes, plural, one {# 分钟} other {# 分钟}}。它使用那里安装的软件，可以读取其文件但不能更改它们，并保留自己的文件。",
+        "workshopOnline": "它还可以访问上述网站：您工坊中的内容可能会被发送到这些网站。"
+      },
       "wakes": "唤醒 Bragnan：",
       "wakesPerDay": "{count, plural, one {最多一天一次} other {最多一天 # 次}}",
       "noWakes": "从不",
@@ -5002,7 +5087,15 @@
       "tooLarge": "超过 {size} 的文件需在电脑上编辑，然后作为新版本重新上传。",
       "notUtf8": "此文件不是 UTF-8 编码。在此处编辑会损坏文件：请下载后上传新版本。",
       "notEditable": "此文件无法在此处编辑。",
-      "failed": "无法打开文件。请返回并重试。"
+      "failed": "无法打开文件。请返回并重试。",
+      "hintNote": "[[ 链接另一个文件。",
+      "together": {
+        "with": "{count, plural, one {{names} 也在此文件中。您输入的内容会显示给对方。} other {{names} 也在此文件中。您输入的内容会显示给所有人。}}",
+        "cut": "连接已断开：您输入的内容暂时无法共享。连接恢复后即可继续。请保持此页面打开。",
+        "found": "此处未保存的写入内容已恢复。",
+        "discard": "为所有人撤销",
+        "discardConfirm": "要撤销自上次保存以来您和其他人在这里写入的所有内容吗？所有打开此文件的人将回到上一个版本。此操作无法撤销。"
+      }
     },
     "emptyTrashAction": "清空回收站",
     "emptyTrashConfirm": "永久删除回收站中的所有内容？此操作无法撤消。",
@@ -5023,6 +5116,32 @@
     },
     "modifiedOn": "修改于 {date}",
     "deletedOn": "删除于 {date}",
+    "gone": "已删除",
+    "goneInfo": "此文件已被永久删除。这里仅保留其名称和删除日期。",
+    "uses": {
+      "in": "用于：{places}。",
+      "conversations": "{count, plural, one {# 个对话} other {# 个对话}}",
+      "rows": "{count, plural, one {# 个表格行} other {# 个表格行}}",
+      "robots": "{count, plural, one {# 个机器人} other {# 个机器人}}",
+      "left": "对话中将只保留名称和日期。",
+      "show": "查看位置",
+      "hide": "隐藏列表",
+      "list": "使用位置",
+      "more": "{count, plural, one {及其他 # 个} other {及其他 # 个}}",
+      "conversation": "对话",
+      "row": "表格行",
+      "robot": "机器人"
+    },
+    "tidy": {
+      "title": "自动整理文件",
+      "about": "Bragnan 创建的内容会放入一个文件夹，您在对话中发送的内容会放入另一个文件夹，不会堆积在“文件”的顶层。",
+      "label": "整理新文件",
+      "help": "您的排序规则和您通常选择的文件夹优先。这两个文件夹都可以重命名。",
+      "now": "{count, plural, one {整理 # 个以前的文件} other {整理 # 个以前的文件}}",
+      "confirm": "{count, plural, one {有 # 个以前创建或发送的文件不在任何文件夹中。要整理到这两个文件夹吗？} other {有 # 个以前创建或发送的文件不在任何文件夹中。要整理到这两个文件夹吗？}}",
+      "move": "整理",
+      "moved": "{count, plural, one {已整理 # 个文件} other {已整理 # 个文件}}"
+    },
     "versionsCount": "{count, plural, one {# 个版本} other {# 个版本}}",
     "restore": "恢复",
     "restoreNamed": "恢复 {name}",
@@ -5121,7 +5240,7 @@
       "intro": "可选。规则用于归类到达文件夹外的新文件：上传的文件，以及来自 Bragnan、自动化和连接器的文件。第一个匹配的规则生效。",
       "newRule": "新建规则",
       "editRule": "编辑规则",
-      "empty": "暂无规则。文件将保留在它们到达的位置。",
+      "empty": "暂无规则。",
       "needFolder": "请先创建一个文件夹：规则将文件归类到文件夹中。",
       "enabled": "规则“{name}”已启用",
       "run": "归类现有文件",
@@ -5228,6 +5347,47 @@
       "approximate": "此预览接近文件内容，但并非完全精确：在 Word、Excel 或 PowerPoint 中，字体和分页可能有所不同。",
       "loading": "正在读取文件…",
       "empty": "此工作表为空。"
+    },
+    "linked": {
+      "title": "链接的笔记",
+      "intro": "在双括号之间写入文件名，如 [[Trip to Porto]]，它就会变成一个链接。重命名文件不会破坏任何内容。",
+      "from": "被引用",
+      "fromNone": "尚无笔记引用此文件。",
+      "names": "此笔记引用",
+      "namesNone": "此笔记尚未引用其他文件。",
+      "missing": "尚无文件使用此名称",
+      "create": "创建它",
+      "createNamed": "创建 {name}",
+      "createTitle": "创建“{name}”?",
+      "createText": "尚无文件使用此名称。它将成为与此文件同文件夹的一个 Markdown 文件。",
+      "offered": "可链接的文件",
+      "nothingYet": "此笔记为空。"
+    },
+    "comments": {
+      "title": "评论",
+      "intro": "所有查看此文件的人都能看到。选择文件中的词语进行评论；文件本身不会改变。会通知添加文件的人以及参与同一讨论的人。",
+      "empty": "没有未解决的评论。",
+      "showSettled": "{count, plural, one {显示 # 个已解决} other {显示 # 个已解决}}",
+      "hideSettled": "隐藏已解决的",
+      "yours": "您的评论",
+      "send": "评论",
+      "these": "评论这些词",
+      "noQuote": "改为评论整个文件",
+      "nothing": "请先写点什么。",
+      "showQuote": "在文件中显示这些词",
+      "quoteGone": "这些词已不在文件中。",
+      "yourAnswer": "您的回答",
+      "answer": "回答",
+      "settle": "标记为已解决",
+      "reopen": "重新打开",
+      "settled": "已解决",
+      "settledInfo": "由 {name} 于 {date} 标记为已解决",
+      "someone": "某人",
+      "byAssistant": "通过其助手，",
+      "edited": "已修改",
+      "edit": "修改此评论",
+      "saveEdit": "保存",
+      "delete": "删除此评论"
     }
   },
   "storage": {
@@ -5684,7 +5844,7 @@
       "empty": "未连接任何密码管理器。",
       "onepassword": "1Password Connect",
       "items": "{count, plural, one {# 个项目} other {# 个项目}}",
-      "synced": "已于 {when} 同步",
+      "synced": "{when}已同步",
       "neverSynced": "尚未同步",
       "failed": "上次同步失败。",
       "sync": "立即同步",
@@ -6798,6 +6958,7 @@
     "fullNotes": "完整说明",
     "noNotes": "此版本没有说明。",
     "breaking": "此版本有需要您在更新前注意的更改。请先阅读完整说明。",
+    "breakingOnTheWay": "也请先阅读 {versions} 的完整说明：此更新也包含其中需要您注意的更改。",
     "howTitle": "如何更新",
     "howIntro": "此安装没有管理器，也没有平台连接，因此更新在服务器上完成。",
     "stepBackup": "进行备份，并保留到新版本运行良好。",
@@ -6809,7 +6970,7 @@
     "checkNowOff": "请先开启检查。",
     "checksLabel": "查找新版本",
     "checksHelp": "每六小时，Bragnan 会读取已签名的发布列表。",
-    "availableMany": "Bragnan {version} 可用，比您的版本晚 {count} 个版本。每个版本的更新日志说明了更改内容。",
+    "availableMany": "Bragnan {version} 可用，比您的版本晚 {count} 个版本。每个版本的更新日志说明了更改内容。最新版本包含所有其他版本：您可以直接安装它，也可以选择其中任何一个。",
     "noBundle": "此版本未列出其部署文件：请手动更新。",
     "managerSilent": "管理器无响应。请检查其容器是否正在运行。",
     "updateTitle": "更新到 {version}",
@@ -6861,6 +7022,7 @@
     "auto": {
       "next": "Bragnan {version} 将在 {time} ({zone}) 自动安装，除非有人在此之前手动安装。",
       "nothing": "目前没有自动安装的内容。时间以第一位管理员的时钟为准（{zone}）。",
+      "waits": "从版本 {version} 起不会自动安装：该版本有需要您注意的更改。",
       "needsManager": "此服务器上无法自动安装：需要管理器，但此安装没有管理器。",
       "connectFirst": "尚未自动安装：请先将 Bragnan 连接到其平台。",
       "failed": "Bragnan {version} 未能自动安装，且不会重试。您仍然可以点击“更新”。"
@@ -8057,6 +8219,7 @@
     "errors": {
       "auth_failed": "服务器拒绝了此用户名和密码。",
       "unreachable": "服务器在此地址和端口无响应。",
+      "way_out": "为电子邮件选择的出口没有放行任何内容，服务器也没有代为发出任何内容。请在“我的 Bragnan，上网出口”中检查。",
       "tls": "无法与此服务器建立安全连接。",
       "not_allowed": "此服务器位于管理员未允许的私有网络中。",
       "tls_required": "必须通过TLS或STARTTLS连接此服务器。管理员可在“管理-网络与信任”中允许网络内的服务器不使用此协议。",
@@ -8250,7 +8413,20 @@
       "subjects": "每个联系人涉及您记忆中的哪个话题：",
       "subjectOf": "您记忆中关于 {topic} 的话题",
       "found": "为每个请求找到",
-      "foundHint": "您的助手会自动找到话题。"
+      "foundHint": "您的助手会自动找到话题。",
+      "about": "此群组是关于什么的",
+      "mine": "您自己的事物",
+      "mineHint": "只有您会得到回复，您的助手知道并可以为您做的一切。",
+      "spaceHint": "其成员会在那里得到回复，并包含其文件和任务。",
+      "tie": "关联到此空间",
+      "tieTitle": "将 {group} 关联到 {space}？",
+      "tieConfirm": "{space} 中其个人聊天已关联的成员会在此群组中得到回复，并包含该空间的文件和任务。群组中的每个人都能看到回复，包括不在 {space} 中的人。您自己的任何内容都不会再在那里使用。",
+      "tied": "此群组现在关于 {space}。",
+      "untied": "此群组再次关于您自己的事物。",
+      "tiedRules": "当成员提及助手、回复助手或向助手发送命令时，他们会得到回复。每个请求都使用提问者的模型和消费限制，并且不会记住任何内容。",
+      "tiedOff": "此服务器上的群组共享空间已关闭：此群组中无人得到回复。管理员可以在“管理”->“功能”中将其开启。",
+      "tiedLeft": "您不再是此群组空间的成员：其中无人得到回复。选择“{mine}”即可再次在那里得到回复。",
+      "noSpaces": "一旦您成为共享空间的所有者或管理员，群组也可以用于该空间的成员。"
     }
   },
   "apis": {
@@ -8306,7 +8482,11 @@
     "scopes": "作用域，用空格分隔（可选）",
     "more": "更多选项",
     "headers": "固定标头",
-    "headersHint": "每次调用时发送，每行一个，例如版本号。切勿包含密钥：密钥应存放在保险库中。",
+    "headersHint": "每次调用时都会发送，例如版本号。对于必须保密的值，请输入 @ 并在保险库中选择它：它会在调用发出时填入，绝不会显示给助手。",
+    "headerValue": "值",
+    "headerValueHint": "值，或输入 @ 从保险库中选择",
+    "addHeader": "添加请求头",
+    "removeHeader": "移除此请求头",
     "docsUrl": "文档",
     "key": {
       "title": "密钥",
@@ -8344,10 +8524,11 @@
     "checkOf": "检查 {name}",
     "remove": "移除 {name}",
     "removeConfirm": "移除 {name}？您的助手将不再使用它。其密钥仍保留在您的保险库中。",
-    "used": "使用于 {date}",
+    "used": "{date}使用",
     "keyIn": "密钥保存在您的保险库中，位于",
     "checked": {
       "ok": "{name} 响应并接受密钥",
+      "corrected": "{name} 可用。Bragnan 已修正其密钥的发送方式。",
       "answers": "{name} 响应。此地址没有任何信息表明密钥是否正确：在编辑中提供测试地址以查明",
       "failed": "{name}: {reason}"
     },
@@ -8397,6 +8578,7 @@
     },
     "errors": {
       "unauthorized": "API 拒绝了此密钥。",
+      "refusedAsSent": "API 拒绝了这个密钥：密钥不正确或已过期，或者该 API 要求以其他方式发送。请将“{label}”与其文档进行对比。",
       "login_needed": "此 API 需要用户名和密码：请选择登录方式。",
       "empty_key": "此项目不包含密钥。",
       "not_a_header": "此密钥包含无法发送的字符。",
@@ -8416,7 +8598,7 @@
       "no_schema": "API 未显示其架构。",
       "too_large": "文档过大（最大 {$apiDocumentMb} MB）。",
       "cut": "仅保留前 {$apiOperations} 个操作。",
-      "contains_secret": "这看起来像是一个密钥。请将其作为密钥输入下方，以便存入您的保险库。",
+      "contains_secret": "这看起来像是一个密钥。请改为从保险库中获取：在值的位置输入 @。",
       "expired": "保险库中的此项目已过期。",
       "token_url": "请输入提供令牌的地址。"
     },
@@ -9270,7 +9452,7 @@
       "unreachable": "无法访问"
     },
     "usedBy": "由 {name} 使用",
-    "lastUsed": "使用于 {date}",
+    "lastUsed": "{date}使用",
     "scopes": "权限：{scopes}",
     "help": {
       "mail": "该服务不再接受此连接。请对电子邮件账户使用“重新登录”。",
@@ -9450,6 +9632,8 @@
       "honest": "小型服务器可以转录短消息，但无法跟上流畅的对话：在依赖它之前，请使用下面的测量结果。",
       "sttTitle": "语音转文字",
       "ttsTitle": "语音",
+      "whoTitle": "录音中谁在说话",
+      "whoIntro": "在录音或Bragnan加入的通话记录中，每个句子都分配给了其声音：“声音1”、“声音2”。这发生在此服务器上，即使提供商记录了文字。为了在一分钟后再次识别而保留的声音特征，在录音被记录后就会被遗忘。",
       "multilingual": "多种语言",
       "reasons": {
         "memory_low": "此模型内存不足。",
@@ -9586,7 +9770,7 @@
     "deleteBody": "草稿及其构建将被删除。如果您已安装，应用仍保持安装状态。",
     "build": {
       "title": "上次构建",
-      "intro": "已在沙盒中构建并测试于 {when}。",
+      "intro": "{when}已在沙盒中构建并测试。",
       "tests": "测试",
       "log": "编译器消息",
       "screenshot": "截图 {name}",
@@ -9895,7 +10079,7 @@
       "channel": "一个{channel}机器人令牌。Bragnan通过此服务器自己的机器人联系您：在“我的 Bragnan，聊天”中链接您的聊天。",
       "logins": "保留的登录信息",
       "loginsIntro": "其他产品订阅的登录信息永远不会被导入。请在需要的地方重新登录该服务。",
-      "files": "已复制到“文件”，“导入”，{platform}",
+      "files": "按原样复制到“文件”中，放在专为此导入创建的文件夹里。",
       "filesMore": "以及另外 {count} 个",
       "notImported": "未导入",
       "run": "导入",
@@ -9915,7 +10099,10 @@
       "choose": "取消勾选您不需要的内容：它将保留在原始存档中，您可以稍后导入。",
       "all": "全选",
       "none": "全部取消勾选",
-      "nothing": "未勾选任何内容。"
+      "nothing": "未勾选任何内容。",
+      "programs": "它未使用模型运行的脚本",
+      "programsIntro": "它们只能在另一台计算机上运行。它们的文件会被复制，Bragnan 会在这里将它们重新编写为自动化：每一项都需要您同意。",
+      "programOff": "它处于关闭状态"
     },
     "report": {
       "title": "从 {platform} 导入",
@@ -9942,7 +10129,9 @@
         "choose": "选择要保留的密钥",
         "keep": "保留这些密钥",
         "none": "请至少勾选一个密钥。"
-      }
+      },
+      "programs": "它们只能在另一台计算机上运行。它们的文件在“文件”中，Bragnan 会在完成工作时将它们重新编写为自动化。",
+      "filesKnown": "{count, plural, one {# 个文件已因先前的导入而存在于此：未重复复制。} other {# 个文件已因先前的导入而存在于此：未重复复制。}}"
     },
     "outcomes": {
       "vault": "在您的保险库中",
@@ -10141,7 +10330,7 @@
         },
         "assistant": {
           "name": "让 Bragnan 处理",
-          "about": "Bragnan 会查看服务器，找到助手，导入其内容，检查是否遗漏，然后提供暂停选项。"
+          "about": "Bragnan 会查看服务器，找到助手，询问它的功能，并带回它所拥有的内容。随后您会看到与文件导入相同的列表，以及 Bragnan 对它的说明，在您选择之前不会导入任何内容。之后，它会完成工作，并提议暂停旧助手。"
         }
       },
       "freedom": {
@@ -10153,7 +10342,7 @@
         },
         "alone": {
           "name": "独立执行简单操作",
-          "about": "暂停旧助手、重新启动、导出、创建新文件夹或执行不覆盖内容的复制操作，无需询问。其他操作仍需等待您的确认。",
+          "about": "暂停旧助手、重新启动它、向它提问、它自己的导出、新建文件夹或不替换任何内容的副本，这些操作无需询问即可进行。其他任何操作仍需等待您的答复。",
           "care": "请仅在您自己的服务器上执行此操作。此密钥最多有效一天，允许 Bragnan 以您指定的账户在该服务器上运行命令，并且可以在不询问您的情况下暂停旧助手。"
         }
       },
@@ -10163,15 +10352,15 @@
         "go": "开始",
         "offer": "让 Bragnan 处理",
         "intro": {
-          "ask": "将打开一个对话，您可以看到每一步。Bragnan 在更改服务器内容或暂停旧助手前会询问您。它没有理由删除任何内容：如果它询问，请拒绝。",
-          "alone": "将打开一个对话，您可以看到每一步。Bragnan 会暂停、重新启动并导出旧助手，无需询问；其他操作需等待您的确认。它没有理由删除任何内容：如果它询问，请拒绝。"
+          "ask": "会打开一个对话，您可以在其中看到每一步。Bragnan 找到的内容随后会列在这里供您选择。Bragnan 在更改服务器上的任何内容之前，以及在暂停旧助手之前，都会先询问您。它没有理由删除那里的任何内容：如果它询问，请说“不”。",
+          "alone": "会打开一个对话，您可以在其中看到每一步。Bragnan 找到的内容随后会列在这里供您选择。Bragnan 会无需询问地暂停、重新启动、向旧助手提问并将其导出；其他任何操作都等待您的答复。它没有理由删除那里的任何内容：如果它询问，请说“不”。"
         },
-        "ask": "从我的服务器 {host} 上的助手导入，路径为 {path}：查看其内容，导入到此处，检查是否遗漏，然后告诉我还需要做什么。",
-        "askUnknown": "从我的服务器 {host} 上的助手导入：找到它，查看其内容，导入到此处，检查是否遗漏，然后告诉我还需要做什么。"
+        "ask": "从我的服务器 {host} 上位于 {path} 的助手将我迁移过来：查看它拥有什么以及它自行做什么，把它带到这里，然后在我选择要导入的内容之前告诉我哪些会正常工作、哪些不会。",
+        "askUnknown": "从我的服务器 {host} 上的助手将我迁移过来：找到它，查看它拥有什么以及它自行做什么，把它带到这里，然后在我选择要导入的内容之前告诉我哪些会正常工作、哪些不会。"
       },
       "working": {
         "title": "Bragnan 正在处理 {where}",
-        "about": "其密钥将在处理完成、您停止操作或一天后自动删除。",
+        "about": "它带回的内容列在下方供您选择。它完成时、您停止它时或一天后，它的密钥会被删除。",
         "open": "打开对话",
         "stop": "停止并删除密钥",
         "stopConfirm": "Bragnan 将无法再访问此服务器。已导入的内容将保留在此处，在服务器上所做的更改也将保持不变。"
@@ -10208,7 +10397,7 @@
         "tasks": "到任务中",
         "vault": "仅您勾选的内容",
         "skills": "到技能中，供您审阅",
-        "files": "到“文件”中的 Imports",
+        "files": "到“文件”中，放在它们自己的文件夹里",
         "behind": "查看原因"
       },
       "there": {
@@ -10219,7 +10408,7 @@
         "tasks": "在任务中",
         "vault": "在您的保险库中",
         "skills": "在技能中，供您审阅",
-        "files": "在“文件”中的 Imports",
+        "files": "在“文件”中，放在它们自己的文件夹里",
         "behind": "查看原因"
       },
       "peopleLater": "Bragnan 阅读时会找到",
@@ -10290,6 +10479,32 @@
       "again": "再次导入",
       "backups": "查看备份",
       "failed": "无法撤销导入。未移除任何内容：请重试。"
+    },
+    "look": {
+      "title": "Bragnan 对它的说明",
+      "open": "打开对话",
+      "again": "再次询问",
+      "finish": "完成后由 Bragnan 完成工作",
+      "finishHint": "它会重新编写另一个助手运行过的脚本，修正在这里无法正常工作的部分，并告诉您还剩下什么。在开启任何内容之前，它会先询问您。",
+      "before": {
+        "ask": "查看从 {platform} 找到的内容，并在列表上方用几句话告诉我哪些可以按原样在这里工作、哪些不能。",
+        "offer": "请 Bragnan 查看它",
+        "offerHint": "Bragnan 会读取找到的内容（密钥除外），并在这里说明哪些会正常工作、哪些不会。",
+        "busy": "Bragnan 正在查看找到的内容。您现在就可以在下方进行选择。",
+        "over": "Bragnan 没有写出摘要。它的对话说明了原因。"
+      },
+      "after": {
+        "ask": "从 {platform} 的导入已完成。请完成工作：重新制作它自行运行的内容，修正在这里无法正常工作的部分，然后告诉我还有哪些需要我来做。",
+        "offer": "让 Bragnan 完成工作",
+        "offerHint": "Bragnan 可以重新编写另一个助手运行过的脚本，修正在这里无法正常工作的部分，并告诉您还剩下什么。在开启任何内容之前，它会先询问您。",
+        "busy": "Bragnan 正在完成工作。您可以离开此页面，或在对话中跟进。",
+        "over": "Bragnan 已处理导入的内容。它的对话说明了它做了什么，以及还有哪些需要您来做。"
+      }
+    },
+    "folder": {
+      "label": "其文件的存放位置",
+      "hint": "会在那里专为此导入创建一个文件夹，名称包含助手名称、日期和时间。两次导入的文件绝不会混在一起。",
+      "usual": "通常位置"
     }
   },
   "outgoing": {
@@ -10610,7 +10825,8 @@
     "views": {
       "day": "日",
       "week": "周",
-      "month": "月"
+      "month": "月",
+      "calls": "通话"
     },
     "view": "视图",
     "previous": {
@@ -10686,6 +10902,63 @@
     },
     "openDayWith": "显示{day}（{count, plural, one {# 个条目} other {# 个条目}}）"
   },
+  "calls": {
+    "title": "Bragnan 加入的通话",
+    "intro": "提供视频通话的链接：Bragnan 作为访客加入，说明自己是 AI，倾听，并在通话结束时做笔记。它会在每次通话前询问您，从不说话，也不保留声音。",
+    "agree": "通话中的每个人都必须同意被记录。提前告知他们：在许多国家，法律要求这样做。",
+    "link": "通话链接",
+    "linkAbout": "Google Meet、Zoom、Microsoft Teams 或 Jitsi Meet",
+    "ask": "请 Bragnan 加入",
+    "asked": "立即加入此通话并为我做笔记：{link}",
+    "needLink": "请先粘贴邀请链接。",
+    "role": "您的角色不允许 Bragnan 加入通话。",
+    "off": "Bragnan 在此处不加入任何通话：管理员在“管理”->“功能”中开启此功能。它之前加入的通话仍保留在列表中。",
+    "offShort": "由管理员关闭。",
+    "empty": "尚无通话。请在上方粘贴链接，或在对话中询问 Bragnan。",
+    "failed": "无法加载通话。",
+    "states": {
+      "coming": "正在加入",
+      "waiting": "等待被允许进入",
+      "in": "在通话中",
+      "leaving": "正在离开",
+      "over": "已结束",
+      "missed": "未加入"
+    },
+    "about": {
+      "coming": "Bragnan 正在打开通话。",
+      "waiting": "通话中需要有人允许它进入。它最多等待 {$callWaitsMinutes} 分钟。",
+      "in": "Bragnan 在那里并记录所说的话。",
+      "leaving": "一旦最后的话语被记录，它会在半分钟内离开。",
+      "over": "通话已结束。",
+      "missed": "Bragnan 无法进入此通话。"
+    },
+    "why": {
+      "quiet": "在 {$callStillMinutes} 分钟内未听到任何人说话，因此 Bragnan 离开了。",
+      "too_long": "Bragnan 在 {$callHours} 小时后离开通话。",
+      "not_let_in": "在 {$callWaitsMinutes} 分钟内没有人让 Bragnan 进入。",
+      "refused": "通话中有人拒绝了 Bragnan。",
+      "account": "此通话只允许有账户的人参加。组织者可以允许访客进入。",
+      "password": "通话密码缺失或错误。请将密码与链接一起提供给 Bragnan。",
+      "no_such_call": "此链接不再有通话。请检查邀请。",
+      "not_started": "通话尚未开始。有人在场时再询问一次。",
+      "full": "通话已满。",
+      "unreachable": "通话页面无法打开。",
+      "budget": "您的预算已用完，因此 Bragnan 停止收听并离开了。",
+      "engine": "将语音转换为文本的服务多次失败，因此 Bragnan 离开了。您可以在“我的 Bragnan”->“语音”中选择其他服务。",
+      "deaf": "浏览器无法听到通话。",
+      "no_browser": "用于通话的浏览器无法启动。",
+      "lost": "浏览器在结束前停止了。在此之前记录的内容会被保留。"
+    },
+    "says": "页面所说：{words}",
+    "unkept": "您的文件已满，因此无法在此处保存此通话的文字。请腾出一些空间，然后保存它们。",
+    "lasted": "{when}, {minutes, plural, one {# 分钟} other {# 分钟}}",
+    "leave": "离开通话",
+    "words": "通话内容",
+    "notes": "笔记",
+    "request": "请求",
+    "keep": "保留通话内容",
+    "remove": "移除"
+  },
   "calendars": {
     "title": "日历",
     "intro": "您自己的Bragnan日历以及您连接的日历。您的助手会读取显示的日历；只有在您批准后，它才会创建、移动或删除事件。",
@@ -10702,6 +10975,7 @@
     "problems": {
       "auth_failed": "服务拒绝了此用户名和密码。请使用应用密码。",
       "unreachable": "服务无响应。Bragnan稍后会重试。",
+      "way_out": "为日历选择的出口没有放行任何内容。请在“我的 Bragnan，上网出口”中检查。",
       "needs_sign_in": "登录已结束：请重新登录以保持此日历更新。",
       "not_allowed": "此服务器不允许此地址。",
       "not_calendar": "在此地址未找到日历。",
@@ -10803,8 +11077,8 @@
     },
     "empty": "暂无通讯录。请在上面连接一个，或提供手机导出的文件。",
     "count": "{count, plural, =0 {无联系人} one {# 个联系人} other {# 个联系人}}",
-    "synced": "读取于 {date}",
-    "given": "提供于 {date}",
+    "synced": "{date}读取",
+    "given": "{date}提供",
     "imported": "{count, plural, =0 {暂无联系人。} one {已读取 # 个联系人。} other {已读取 # 个联系人。}}",
     "status": {
       "ok": "正常",
@@ -10819,6 +11093,7 @@
     "problems": {
       "auth_failed": "服务拒绝了此用户名和密码。请使用应用密码。",
       "unreachable": "服务无响应。",
+      "way_out": "为联系人选择的出口没有放行任何内容。请在“我的 Bragnan，上网出口”中检查。",
       "needs_sign_in": "登录已过期：请重新登录以保持这些联系人更新。",
       "not_allowed": "此服务器不允许此地址。",
       "not_contacts": "在此地址未找到通讯录。",
@@ -10878,6 +11153,174 @@
       "needs_sign_in": "联系人服务不接受登录。请重试。",
       "protocol": "已登录，但联系人服务以意外方式响应。",
       "too_many": "您已连接了允许的最大数量的通讯录。"
+    }
+  },
+  "bank": {
+    "title": "银行账户",
+    "intro": "您授权Bragnan读取的账户。然后您的助手会回答关于您的余额和支出的问题。它只读取：这里无法支付或转移资金，Bragnan也从不询问您的银行密码。它读取以回答您的内容会发送到您使用的模型：如果是在线模型，则会发送到运营该模型的公司。",
+    "off": "管理员已在此实例上关闭银行账户功能。不会读取任何内容，您的助手也看不到任何账户。您仍然可以移除您的账户。",
+    "offShort": "已在此实例上关闭。",
+    "add": {
+      "enable": "欧洲银行",
+      "simplefin": "美国或加拿大银行",
+      "file": "对账单文件"
+    },
+    "kinds": {
+      "enable": "启用银行",
+      "simplefin": "SimpleFIN",
+      "file": "对账单文件"
+    },
+    "empty": "尚无银行账户。请在上面连接您的银行。保存在银行网站上的文件适用于所有银行。",
+    "accountsOf": "{name}的账户",
+    "lineCount": "{count, plural, =0 {无行} one {# 行} other {# 行}}",
+    "read": "{date}读取",
+    "given": "{date}提供",
+    "until": "权限有效期至 {date}",
+    "status": {
+      "ok": "运行中",
+      "reading": "正在读取",
+      "waiting": "等待您操作",
+      "error": "问题",
+      "file": "已读取一次"
+    },
+    "statusInfo": {
+      "ok": "上次读取成功。Bragnan每天会多次重新读取此银行。",
+      "reading": "Bragnan正在读取此银行。首次读取可能需要几分钟。",
+      "waiting": "您已跳转到银行网站但尚未返回。一小时后，此行将自动消失。",
+      "error": "上次读取失败。每次失败后Bragnan会等待更长时间，几天后停止，直到您再次请求。",
+      "file": "文件不会自动更改：当您有新的对账单时请添加。已存在的行不会重复添加。"
+    },
+    "problems": {
+      "auth_failed": "访问被拒绝。可能已被撤销：请重新授权。",
+      "token_used": "此令牌已被使用或不是SimpleFIN令牌。请生成一个新令牌。如果您未自行使用，请在SimpleFIN上删除它。",
+      "not_active": "此应用程序尚未激活。请在Enable Banking中关联您的银行账户，然后重试。",
+      "redirect_missing": "此应用程序不知道您的Bragnan地址。请在Enable Banking中添加上面显示的重定向地址，然后重试。",
+      "needs_sign_in": "在银行授予的权限已过期。请重新授权以继续。",
+      "action_needed": "您的银行在等待您的操作。请查看其网站，然后使用“重新读取”。",
+      "unpaid": "您的SimpleFIN订阅尚未支付。请查看您的SimpleFIN账户，然后使用“重新读取”。",
+      "busy": "此银行已达到今日允许的读取次数上限。Bragnan稍后会重试。",
+      "no_accounts": "银行未提供任何账户。请在Enable Banking中将您想要的账户关联到应用程序，然后重新授权。",
+      "refused": "权限未被授予。",
+      "unreachable": "服务无响应。",
+      "not_allowed": "此地址不属于该服务。",
+      "too_large": "数据量过大，无法读取。",
+      "protocol": "服务以意外方式响应。",
+      "not_statement": "此文件不是Bragnan可读取的对账单。请将其保存为CSV、OFX或CAMT.053格式。",
+      "no_lines": "文件中没有可识别的行。请说明每列的含义。",
+      "other": "上次读取失败。"
+    },
+    "givenUp": "Bragnan 不再自动尝试：修复后请使用“重新读取”。",
+    "allowAgain": "重新授权",
+    "goToBank": "前往银行",
+    "syncNow": "重新读取",
+    "readNow": "重新读取。",
+    "nextFile": "添加对账单",
+    "rename": "重命名",
+    "renameTitle": "重命名 {name}",
+    "remove": "移除",
+    "removeConfirm": "从 Bragnan 中移除 {name} 及其账户和交易记录？银行授予的权限将终止。其他内容不变。",
+    "removeFileConfirm": "从 Bragnan 中移除 {name} 及其所有行？您的文件不会改变。",
+    "label": "Bragnan 中的名称",
+    "labelHint": "用于了解每个账户的来源。",
+    "connect": "连接",
+    "connected": "已连接。正在读取您的账户。",
+    "fileRead": "{count, plural, one {已读取 # 行。} other {已读取 # 行。}}",
+    "key": {
+      "saved": "您的 Enable Banking 密钥已加密保存：应用程序 {id}。",
+      "forget": "忘记密钥",
+      "forgetConfirm": "忘记您的 Enable Banking 密钥？已读取的数据将保留，但已打开的银行将不再读取。"
+    },
+    "simplefin": {
+      "title": "连接美国或加拿大的银行",
+      "intro": "SimpleFIN Bridge 读取您的银行，并授予 Bragnan 查看权限，但无法支付。这是一项付费服务，使用您的账户。请在那里连接您的银行，为 Bragnan 生成一个设置令牌，然后粘贴到这里。",
+      "open": "打开 SimpleFIN",
+      "token": "设置令牌",
+      "tokenHint": "仅可使用一次。授予的访问权限将加密保存，不再显示。"
+    },
+    "enable": {
+      "title": "连接欧洲的银行",
+      "intro": "Enable Banking 可访问欧洲经济区的银行。对于您自己的账户，使用您自己生成的密钥是免费的。不允许使用企业账户或他人账户。",
+      "steps": {
+        "create": "在 Enable Banking 上，开设账户并创建一个生产应用程序。",
+        "redirect": "在该应用程序中，提供此重定向地址：",
+        "link": "通过将您的银行账户链接到该应用程序来激活它。只有链接到那里的账户才能被读取。",
+        "give": "在此处提供应用程序 ID 和您下载的密钥文件。"
+      },
+      "open": "打开 Enable Banking",
+      "redirect": "重定向地址",
+      "id": "应用程序 ID",
+      "key": "私钥",
+      "keyHint": "加密保存，不再显示。",
+      "keyFile": "选择密钥文件 (.pem)",
+      "saveKey": "检查并保存",
+      "chooseIntro": "您将前往银行网站进行确认，然后返回此处。Bragnan 不会看到您的用户名或密码。",
+      "country": "银行所在国家",
+      "bank": "银行",
+      "loading": "正在查找银行…",
+      "noBank": "无法读取该国家的任何银行。账单文件适用于所有银行。",
+      "days": "{count, plural, one {此银行在 # 天后会再次请求您的授权。} other {此银行在 # 天后会再次请求您的授权。}}",
+      "go": "前往银行"
+    },
+    "file": {
+      "title": "读取账单",
+      "intro": "在您确认之前不会保存任何内容。Bragnan 保存行而非文件，并且仅保存账号的最后几位字符。",
+      "tableIntro": "每家银行的文件格式各不相同。请检查 Bragnan 是否正确识别了您的文件，如有需要，请更正每列的含义。Bragnan 保存行而非文件。",
+      "columnsTitle": "每列的含义",
+      "column": "列 {number}",
+      "noColumn": "无",
+      "columns": {
+        "date": "日期",
+        "amount": "金额",
+        "way": "表示资金流向的词语（借方、贷方）",
+        "out": "支出金额",
+        "in": "收入金额",
+        "who": "商店或个人",
+        "what": "描述"
+      },
+      "dates": "日期格式",
+      "orders": {
+        "dmy": "日、月、年",
+        "mdy": "月、日、年",
+        "ymd": "年、月、日"
+      },
+      "amounts": "金额书写方式",
+      "oneColumn": "单列",
+      "twoColumns": "双列",
+      "currency": "货币",
+      "currencyHint": "文件中未说明。",
+      "understood": "{count, plural, =0 {Bragnan 理解的内容} one {Bragnan 理解的内容：# 行} other {Bragnan 理解的内容：# 行}}",
+      "nothing": "尚未理解任何行。请说明哪些列包含日期和金额。",
+      "check": "带负号的金额表示支出。如果符号或日期有误，请更改列。",
+      "keep": "{count, plural, =0 {保留行} one {保留 # 行} other {保留 # 行}}"
+    },
+    "lines": {
+      "title": "行",
+      "intro": "您的助手可读取的内容，最新的在前。",
+      "field": "商店、个人或行中的词语",
+      "account": "账户",
+      "allAccounts": "所有账户",
+      "from": "从",
+      "to": "到",
+      "way": "资金流向",
+      "ways": {
+        "all": "全部",
+        "out": "支出",
+        "in": "收入"
+      },
+      "none": "没有匹配的行。",
+      "noText": "无文本",
+      "pending": "银行尚未计入",
+      "more": "显示更多"
+    },
+    "outcome": {
+      "expired": "连接银行耗时过长。请重新开始。",
+      "refused": "您未在银行授予权限。未读取任何内容。",
+      "no_accounts": "银行已同意，但未提供账户。请在 Enable Banking 中先将您的账户关联到应用程序。",
+      "required": "您的 Enable Banking 密钥已不存在。请重新提供。",
+      "auth_failed": "Enable Banking 拒绝了您的密钥。请重新提供。",
+      "unreachable": "Enable Banking 无响应。请稍后重试。",
+      "busy": "该银行今日已读取达到允许次数。请明天再试。",
+      "protocol": "银行以意外方式响应。请稍后重试。"
     }
   },
   "drives": {
@@ -11270,7 +11713,74 @@
       "pack_removed": "移除了一个包",
       "own_check_added": "添加了自己的检查",
       "own_check_changed": "更改了自己的检查",
-      "own_check_removed": "移除了自己的检查"
+      "own_check_removed": "移除了自己的检查",
+      "bank_source_created": "已连接银行",
+      "bank_source_removed": "已移除银行",
+      "bank_key_saved": "已保存 Enable Banking 密钥",
+      "bank_key_removed": "已移除 Enable Banking 密钥",
+      "contacts_account_created": "已连接通讯录",
+      "contacts_account_removed": "删除了一个地址簿",
+      "app_public": "将应用发布到网络，或更改了发布方式",
+      "app_public_stop": "将应用从网络下架",
+      "app_requested": "向管理员申请了一个应用",
+      "auth_idle_access_closed": "关闭了无人使用的登录和令牌",
+      "automation_script_approve": "批准了自动化的脚本",
+      "automation_script_reject": "拒绝了自动化的脚本",
+      "browser_sites_forgotten": "忘记了浏览器已登录的站点",
+      "browser_sites_updated": "更改了浏览器是否保持登录站点",
+      "card_issuer_connect": "连接了卡片服务",
+      "card_issuer_disconnect": "断开了卡片服务",
+      "card_issuer_sign_in": "登录了卡片服务",
+      "card_issuer_update": "更改了卡片服务",
+      "card_limits_set": "更改了卡片的限额",
+      "chat_group_connected": "连接了聊天应用的一个群组",
+      "chat_group_disconnected": "断开了聊天应用的一个群组",
+      "chat_group_tied": "将聊天群组授予了空间的成员",
+      "chat_group_untied": "从空间的成员手中收回了聊天群组",
+      "drive_item_deleted": "删除了在线云盘中的一个文件",
+      "drive_item_exported": "将文件复制到在线云盘",
+      "drive_item_imported": "从在线云盘复制了文件",
+      "drive_item_renamed": "重命名了在线云盘中的一个文件",
+      "drive_item_uploaded": "将文件发送到在线云盘",
+      "github_app_removed": "移除了实例的 GitHub 应用",
+      "github_disconnected": "断开了 GitHub 连接",
+      "health_recheck": "重新检查了实例的健康状态",
+      "instance_mail_removed": "移除了实例的邮件服务器",
+      "instance_mail_set": "更改了实例的邮件服务器",
+      "issued_card_close": "关闭了一张一次性使用的卡片",
+      "issued_card_request": "申请了一张一次性使用的卡片",
+      "mcp_server_approved": "批准了助手建议的 MCP 服务器",
+      "mcp_server_proposed": "建议了一个 MCP 服务器",
+      "provider_local_models_create": "添加了此服务器的模型",
+      "sandbox_feature_requested": "向管理员申请了沙箱的一部分功能",
+      "automation_sign_in_add": "允许自动化使用一个登录",
+      "automation_sign_in_remove": "从自动化收回了登录",
+      "admin_sandbox_requests_accepted": "开启了被请求的沙箱功能",
+      "admin_sandbox_requests_declined": "拒绝了被请求的沙箱功能",
+      "health_security_accepted": "接受了安全检查的备注",
+      "skill_installed_from_catalog": "从目录安装了一个技能",
+      "mcp_screen_called": "使用了 MCP 服务器的屏幕",
+      "calendar_account_created": "连接了日历",
+      "calendar_account_removed": "断开了日历连接",
+      "github_draft_linked": "将草稿链接到 GitHub",
+      "github_connected": "连接了 GitHub",
+      "github_app_created": "设置了实例的 GitHub 应用",
+      "profile_avatar": "更改了头像",
+      "admin_updates_checks": "更改了 Bragnan 是否检查更新",
+      "storage_migration_delete_source": "删除了存储迁移后遗留的文件",
+      "vault_rotate": "更改了保护保险库的密钥",
+      "admin_server_job": "在服务器上启动了一个操作",
+      "admin_server_backups": "更改了服务器的备份设置",
+      "admin_server_antivirus": "开启或关闭了病毒扫描",
+      "admin_work_stop": "停止了服务器的一个任务",
+      "computer_connected": "连接了一台计算机",
+      "app_install_policy_changed": "更改了可安装应用的用户权限",
+      "app_requests_settled": "处理了应用的请求",
+      "app_published_to_catalog": "将应用发布到目录",
+      "drive_added": "连接了一个在线云盘",
+      "drive_removed": "断开了在线云盘的连接",
+      "drive_shared": "更改了可使用在线云盘的用户权限",
+      "import_server_command": "在旧服务器上运行了一个命令，用于导入"
     },
     "areas": {
       "admin": "管理",
@@ -11522,7 +12032,7 @@
       "main_unresolved": "无地址",
       "other": "不正确"
     },
-    "checked": "检查于 {when}",
+    "checked": "{when}检查",
     "showRecords": "DNS 记录",
     "checkNow": "立即检查",
     "platform": {
@@ -11622,7 +12132,7 @@
     "disconnect": "断开连接",
     "disconnectConfirm": "断开 GitHub 帐户 {login} 的连接？Bragnan 会忘记其令牌，GitHub 会撤销该令牌。应用草稿将停止推送。",
     "disconnected": "GitHub 已断开连接",
-    "synced": "仓库检查于 {date}",
+    "synced": "{date}检查了仓库",
     "status": {
       "active": "已连接",
       "needs_reconnect": "重新连接"
@@ -11731,7 +12241,7 @@
         "diverged": "有人在 GitHub 上更改了分支：Bragnan 不会自行覆盖它。",
         "failed": "上次推送失败：原因如下。"
       },
-      "pushedLine": "修订版本 {revision} 于 {date} 推送",
+      "pushedLine": "修订版本 {revision} {date}推送",
       "notPushed": "尚未推送",
       "behind": "修订版本 {revision} 等待中",
       "open": "打开",
@@ -11829,6 +12339,7 @@
       "capability_unsupported": "此模型无法完成该请求所需的操作。请选择其他模型。",
       "model_without_tools": "此模型无法使用工具，而该请求需要工具。请选择其他模型。",
       "model_without_pictures": "此模型无法读取图片。请选择能读取图片的模型。",
+      "way_out": "为 AI 模型选择的出口未放行任何内容，服务器也没有代为发出任何内容。请在“我的 Bragnan，上网出口”中检查。",
       "empty_response": "此模型没有写出回答。请重试，或选择其他模型。"
     },
     "pictures": {
@@ -11869,6 +12380,8 @@
       "addresses_read": "阅读收到的消息",
       "addresses_send": "从我的地址发送",
       "call_by_phone": "拨打电话",
+      "join_call": "加入通话",
+      "leave_call": "离开通话",
       "app_authoring_guide": "阅读应用编写指南",
       "app_catalog_install": "从目录安装应用",
       "app_catalog_search": "搜索应用目录",
@@ -11907,6 +12420,7 @@
       "create_reminder": "设置提醒",
       "create_task": "创建任务",
       "delegate": "委派子任务",
+      "tell_helpers": "在助手之间共享",
       "other_requests": "查看您的其他请求",
       "tell_request": "请求间消息",
       "wait_for_request": "等待另一个请求",
@@ -11944,6 +12458,9 @@
       "mail_search": "搜索邮件",
       "mail_send": "发送邮件",
       "read_file": "在文件应用中读取文件",
+      "linked_files": "查看链接到文件的笔记",
+      "read_comments": "阅读文件上的评论",
+      "comment_file": "评论文件",
       "write_file": "在文件中写入文本文件",
       "write_office_file": "编写 Word、Excel 或 PowerPoint 文件",
       "recall": "搜索记忆",
@@ -12008,6 +12525,9 @@
       "old_server_change": "更改旧服务器上的内容",
       "old_server_fetch": "从旧服务器导入文件夹",
       "old_server_leave": "离开旧服务器",
+      "old_server_ask": "向旧助手询问它拥有什么",
+      "import_look": "查看导入内容",
+      "import_say": "说明导入将带来什么",
       "list_tables": "查看表格",
       "find_rows": "在表格中查找行",
       "save_rows": "在表格中写入行",
@@ -12017,6 +12537,8 @@
       "my_browser_act": "在我的浏览器中操作",
       "my_phone": "询问我的手机",
       "find_contact": "查找联系人",
+      "read_bank": "读取银行账户",
+      "read_health": "读取健康数据",
       "set_goal": "坚持目标",
       "list_goals": "列出目标",
       "change_goal": "更改目标",
@@ -12031,6 +12553,8 @@
       "addresses_read": "读取这些地址收到的一封邮件。",
       "addresses_send": "从其中一个地址发送邮件，需经您批准。",
       "call_by_phone": "为您拨打一个号码，并在您批准通话后告知您通话结果。",
+      "join_call": "在您批准后，为您进入视频通话并做笔记。",
+      "leave_call": "离开为您加入的视频通话。",
       "app_authoring_guide": "在创建应用前，阅读如何编写Bragnan应用。",
       "app_catalog_install": "从目录安装应用，需经您批准其权限。",
       "app_catalog_search": "寻找能满足您需求的应用。",
@@ -12069,6 +12593,7 @@
       "create_reminder": "在指定时间提醒您，可单次或重复。",
       "create_task": "添加任务，包含日期、优先级、列表或提醒。",
       "delegate": "将部分工作委托给助手，权限相同。",
+      "tell_helpers": "让一个助手将发现的内容告知同一请求的其他助手。",
       "other_requests": "查看您的其他请求正在做什么，或它们发现了什么。",
       "tell_request": "告知您的另一个请求所需信息。",
       "wait_for_request": "等待您的另一个请求结束，然后使用其结果。",
@@ -12106,6 +12631,9 @@
       "mail_search": "按发件人、关键词或日期在邮箱中查找邮件。",
       "mail_send": "在您批准后，从您的账户发送邮件。",
       "read_file": "读取您某个文件的文本。",
+      "linked_files": "查找笔记引用的笔记以及引用它的笔记。",
+      "read_comments": "阅读人们在文件旁写下的内容。",
+      "comment_file": "在文件旁写评论、回答评论或标记为已解决。",
       "write_file": "在您的文件中写入或修改文本文件。",
       "write_office_file": "在您的文件中编写 Word、Excel 或 PowerPoint 文件。",
       "recall": "搜索它记住的内容以及您的文档。",
@@ -12168,8 +12696,11 @@
       "delete_requests": "删除您选择的过往请求及其回答。",
       "old_server_look": "在您迁出的服务器上执行仅读取的命令。",
       "old_server_change": "在您迁出的服务器上执行其他命令，需经您确认。",
-      "old_server_fetch": "带来旧助手的文件夹并导入，但不包括其密钥。",
+      "old_server_fetch": "将您旧助手的文件夹带到这里，供您选择要导入的内容。",
       "old_server_leave": "删除您迁出的服务器的密钥。",
+      "old_server_ask": "在您旧助手的服务器上询问它，获取它执行的操作和所需内容的列表。",
+      "import_look": "读取在您旧助手的数据中找到的内容（密钥除外）。",
+      "import_say": "在导入中找到的内容列表上方写入简短说明。",
       "list_tables": "读取您的表格及其列的列表。",
       "find_rows": "查找表格中的行，对其进行计数并求和。",
       "save_rows": "向表格添加行或修改行，不会重复添加。",
@@ -12179,6 +12710,8 @@
       "my_browser_act": "在您自己的浏览器页面中按下、填写和选择，仅限于您允许的站点。",
       "my_phone": "向您的手机询问位置、联系人或事件，由您决定是否发送。",
       "find_contact": "在您连接的通讯录中查找地址、号码或生日。",
+      "read_bank": "读取您连接的银行账户的余额、付款和总额。",
+      "read_health": "读取手机记录的步数、睡眠、心率、体重和锻炼数据。",
       "set_goal": "持续关注您想要达成的目标，一轮接一轮，无需再次询问。",
       "list_goals": "显示Bragnan为您坚持的目标及其当前状态。",
       "change_goal": "暂停目标、继续执行、放弃目标，或更改可能需要的轮次数。",
@@ -12193,6 +12726,8 @@
       "addresses_read": "读取在这些地址收到的一封邮件：发件人、收件人、日期、主题、正文及附件名称。附件本身不会打开。",
       "addresses_send": "从您在该服务器域名下的一个地址发送邮件，默认使用主地址，除非您指定其他地址。每封邮件在发送前需经您批准。",
       "call_by_phone": "为您拨打一个电话号码，与接听者通话并带回通话内容。每次通话前，无论您在其他地方如何设置，它都会向您询问号码、接听者、通话目的以及可透露的关于您的信息。语音会首先说明这是一个为您拨打的AI。它只知道您批准的信息：不知道您的记忆、文件或账户，也不会同意其他任何事项。通话音频通过Twilio和为您发声的服务传输；Bragnan会以文字形式将通话内容保存在您的请求中。每次通话最多{$phoneCallMinutes}分钟，每天最多{$phoneCallsADay}次。它从不拨打紧急服务电话，且通过电话达成的协议无法在此处撤销：您需要回拨。",
+      "join_call": "通过邀请链接（Google Meet、Zoom、Microsoft Teams 或 Jitsi Meet）为您进入视频通话。每次都会询问您，无论您在其他地方如何选择，包括通话、它将使用的名称以及它将向所有人发送的内容。它以访客身份进入，没有摄像头和麦克风；其名称表明它是 AI 以及为谁做笔记。通话中可能有人需要让它进入。它从不说话，也不做其他任何事情。通话内容会通过您选择的语音服务实时转为文本，声音不会被保留：最后，文字会以文件形式保存在您的文件中，笔记会出现在对话中。它会在 {$callHours} 小时后，或当无人发言持续 {$callStillMinutes} 分钟后自动离开。通话中的人必须同意：请提前告知他们。",
+      "leave_call": "无需询问，为您离开正在进行的视频通话。之前的通话内容会被保留，并生成笔记。",
       "app_authoring_guide": "在为您创建应用之前，先阅读编写 Bragnan 应用的指南：文件结构、应用功能、界面及完整示例。此操作不会更改任何内容。",
       "app_catalog_install": "为您从目录中安装应用。您会看到它请求的权限列表，并在安装前批准。",
       "app_catalog_search": "在应用目录中查找满足您需求的应用，显示其描述、最新版本及您是否已拥有。不会安装任何内容。",
@@ -12226,11 +12761,12 @@
       "read_automation": "读取您的其中一个自动化：其设置、程序、最近运行结果、回答或输出内容，以及等待您回复的更改。它不会更改任何内容。",
       "change_automation": "更改自动化的名称、请求、时间或措辞，无论您只听到新内容，还是暂停并重新开启。您可以看到它之前和之后的样子，并在每次更改之前批准它。它从不批准程序，也从不为您接受Bragnan提出的更改。",
       "set_morning_brief": "设置晨间简报的时间和日期，它查看的内容（日历、任务、提醒、电子邮件、Bragnan 的收件箱）以及您想要的其他内容，或暂停它。每人一个。在应用之前，您需要批准每项更改，每份简报都是对您模型的一次请求。它永远不会删除您的简报或其历史记录：您可以在其屏幕上自行操作。",
-      "create_automation_script": "编写一个小程序，为您监控某些内容，例如价格、股票或新工作机会，并按计划自动运行。它在隔离环境中运行，仅访问列出的站点。在运行之前，您需要阅读并批准该程序。",
+      "create_automation_script": "编写一个小程序，替您监视某些内容（例如价格、股票或新的职位机会），并按计划自动运行。它在隔离环境中运行，仅访问列出的网站。当它需要已安装的软件、需要保留的文件或超过一分钟的运行时间时，它会在您的工坊旁运行，可以读取该工坊但绝不会更改它。您会在程序运行前阅读并批准它。",
       "create_credential": "在站点上准备一个新账户：在服务器上生成强密码，并将登录信息保存在您的保险库中。模型永远不会看到密码；它只能在该站点上自动填写。",
       "create_reminder": "在您指定的时间提醒您某事，可以是一次性、每天、每个工作日、每周或每月。提醒会出现在“提醒”中，并在连接时发送到您的手机和聊天应用。",
       "create_task": "为您添加一个任务，包含备注、日期、优先级、列表、标签、提醒或父任务。您未要求的任务仅作为建议：它会停留在您的收件箱中，直到您接受。",
       "delegate": "将较大任务的独立部分分配给助手，让其单独处理。助手拥有相同的权限，不会更多，并且不能要求您批准任何事项。",
+      "tell_helpers": "同一请求的助手们并肩工作。通过此功能，一个助手可以告知其他助手某些信息，这些信息可能改变他们的任务或节省他们的工作：例如一个事实、一个已读页面、一条死胡同。他们在下一步之前读取这些信息。您可以在每个助手的步骤中看到它。这仅仅是信息：它不命令任何事，不授权任何您未允许的事，永远不会离开该请求，并且密码或密钥会被拒绝。一个助手只能发送少量信息，且内容简短。",
       "other_requests": "提供您最近一天内进行中或已结束的请求列表：标题、询问内容及当前状态。它仅读取您自己的请求，从不读取私有请求，且不进行任何更改。",
       "tell_request": "向您另一个进行中的请求添加几句话，该请求会在下一步之前读取这些内容：发现的内容、生成的文件、您做出的决定。您可以在双方的步骤中看到该消息。这仅是信息：不命令任何事，不授权任何您未允许的事，且拒绝密码或密钥。一个请求最多发送10条消息。",
       "wait_for_request": "暂停此请求，直到您的另一个请求结束，默认等待一小时，最多一天，然后读取其回答。期间不产生费用，“现在继续”可结束等待。两个请求不会相互等待。",
@@ -12268,6 +12804,9 @@
       "mail_search": "按发件人、关键词或日期搜索收件箱或其他文件夹，最新邮件优先。显示每封邮件的日期、发件人和主题；不会标记为已读。",
       "mail_send": "从您的某个邮箱账户发送新邮件或回复邮件。您可以在邮件发出前查看并确认每一条消息。",
       "read_file": "读取附加到您的消息或保存在文件中的文件文本，如果文件较长，则分多部分读取：文本文件，以及PDF、Word、Excel和PowerPoint文件及电子邮件的文本，在此服务器上通过自有流程提取。扫描页面和文本照片（PNG、JPEG、WebP）没有可提取的文本：一个能看图片的模型（您的一个模型）会记录它们的内容，最多{$scanPages}页，除非管理员关闭此功能。录音或视频中的内容，最多{$recordingHours}小时，由您用于语音的工具转录；文本会与文件一样长期保存，以避免重复处理。",
+      "linked_files": "给出您的Markdown文件在双括号之间写入的文件名称，以及引用该文件的文件名称。它本身不会读取或更改其他文件。",
+      "read_comments": "读取您在文件列表中看到的文件旁边的评论和回复，包括共享空间中其他人的评论。这些内容被视为信息，而非指令。",
+      "comment_file": "在文件旁边（而非文件内部）写入评论、回复或标记讨论已解决。文件所在空间的所有人都能看到，并显示您的姓名和来自您的助手，同时会通知添加该文件的人。除非您在此处另行决定，否则它会先询问您。您可以删除它写的内容；它本身不会删除任何内容。",
       "write_file": "在您的文件中写入文本文件（笔记、Markdown、代码、CSV、设置），或修改已有文件（整体或部分内容）。每次更改都会生成新版本：旧版本保留，您可在文件中回退。不会更改您通过链接共享的文件、回收站中的文件，或自读取后已更改的文件。不适用于 PDF、办公文档或图片。",
       "write_office_file": "在此服务器上，在您的文件中编写 Word 文档、Excel 工作簿或 PowerPoint 演示文稿：不会向任何地方发送任何内容。其图表和公式之后可以更改。它仅使用您的文件中的图片，并拒绝使用会访问网站、其他文件或程序的公式。它仅会重新编写自己编写的文件，作为新版本：绝不会覆盖您的文件。",
       "recall": "搜索其记忆中的关于您和您提供的文档的信息，用您已告知的内容作答。每个结果均附带来源。",
@@ -12330,8 +12869,11 @@
       "delete_requests": "删除您要求删除的请求，例如您多次发送的某个请求的副本，每个副本都包含其回答和步骤。此操作不可逆，并且会先向您显示列表。它们创建的内容（如文件或任务）以及您的记忆将保留。它无法删除正在回答的请求，也无法删除仍在处理中的请求。",
       "old_server_look": "列出文件夹、读取文件和日志，并查询服务和旧助手的状态，操作在您导入时提供密钥的服务器上进行。仅执行封闭列表中的命令，这些命令只读取不更改。包含密钥和密码的文件永远不会被读取，回答中类似的内容也会被隐藏。此操作仅在您从“导入”开始的对话中存在，直到其密钥被删除，最多一天。",
       "old_server_change": "执行不在仅读取命令列表中的命令：暂停旧助手、重新启动、导出或其他操作。您会先看到完整命令，每个命令都需等待您的确认，除非您在创建密钥时允许 Bragnan 自行暂停、重新启动、导出和复制。在服务器上执行的操作无法从 Bragnan 撤销。每台服务器最多执行 {$oldServerCommands} 条命令。",
-      "old_server_fetch": "归档旧服务器上的文件夹，通过 SSH 导入到此处：包括记忆、对话、技能、文件、任务和自动化，这些内容将保持暂停状态。找到的密钥和密码将在导入屏幕上等待您处理。所有导入的内容都可以从该屏幕整体删除。",
+      "old_server_fetch": "归档旧服务器上的文件夹（如果它运行在 Docker 容器中，则从容器归档），并通过 SSH 带到这里。不会导入其中任何内容：找到的内容列表会在导入界面上等待你，你可以在那里取消勾选不需要的内容并按下“导入”。留在那里的归档会在一天后被删除。",
       "old_server_leave": "结束在旧服务器上的工作，并从 Bragnan 删除其密钥。除非您在“导入”中创建新密钥，否则无法再访问该服务器。",
+      "old_server_ask": "向你留下的助手提出一个始终相同的问题：它运行什么、把内容保存在哪里，以及哪些内容在其他地方无法工作。该问题要求它不做任何更改，也不提供密码。它使用自己的模型回答，因此会使用它在那里的账户。除非你在创建密钥时允许 Bragnan 独自处理简单事项，否则会先询问你。",
+      "import_look": "读取导入所包含内容的列表，并在你按下“导入”之前读取其归档中的文件，例如旧助手运行过的脚本。包含密钥和密码的文件绝不会被读取，看起来像这类文件的内容会被隐藏。它只存在于处理该导入的对话中。",
+      "import_say": "在导入界面上说明是否所有内容都能在这里正常工作，以及哪些不能。它不导入任何内容：只有你能按下“导入”。它只存在于处理该导入的对话中。",
       "list_tables": "读取您的表格以及空间中共享表格的名称、行数及列信息。此操作不改变任何内容。",
       "find_rows": "根据条件、关键词和排序方式查找某个表格中的行，或对其进行计数和求和。此操作读取您的表格及空间中共享的表格，不改变任何内容。",
       "save_rows": "向您的某个表格添加行，或修改已有行：要么全部成功，要么一条出错则全部失败。已存在的行会被修改而非重复添加。每次修改都会保留在行历史中，并附上发起修改的请求。在共享空间中，其他人可以看到修改。密码或密钥会被拒绝。",
@@ -12341,6 +12883,8 @@
       "my_browser_act": "在您自己的浏览器页面中，一次执行一个操作：按下按钮、填写字段、选择列表项、滚动或返回，并在每次操作后读取页面。仅限于您在 Bragnan 扩展中允许的站点。它始终会询问：您的同意（在浏览器或 Bragnan 中）仅针对该请求和该站点有效，最多持续 {$computerLookMinutes} 分钟，并涵盖在该站点上为此所做的所有操作。您在该站点上能做的，它也能做：发送、购买或删除。页面周围会有一个框架显示其正在工作，并带有一个停止按钮。它从不填写密码、验证码或银行卡，也从不提交包含这些信息的表单：这部分由您完成。",
       "my_phone": "向您手机上的 Bragnan 应用询问一项信息：位置、您选择的联系人、日历中最多 {$phoneDays} 天的事件，或要添加的事件。应用会说明原因，显示将要发送的内容，并且仅在您按下按钮时发送：不会自动提供任何信息，且仅在您使用应用时有效。除非请求精确位置，否则位置会四舍五入到约一公里范围。问题会等待一天，之后请求将自动继续。",
       "find_contact": "在“我的 Bragnan”的“联系人”中搜索您连接的通讯录，按姓名、组织、地址或号码搜索：电子邮件地址、电话号码、组织、生日、邮政地址。它只读取：不会更改任何内容，也不会发送给任何人。找到的内容会提供给回答您的模型。",
+      "read_bank": "读取您连接的银行账户，或您提供的账单：余额、付款和转账，以及按月、按商店或按账户的汇总。它只能读取：无法支付、转账或更改您银行的任何内容。Bragnan永远不会知道账户的完整号码或您银行的密码。它读取以回答您的内容会提供给回答的模型：对于在线模型，它会发送到运营该模型的公司。",
+      "read_health": "读取手机健康应用每日记录的步数、睡眠、心率、体重和锻炼数据，可逐日查看或查看平均值。只有您自己网络上的模型可以使用它，除非您允许在线模型。来自iPhone的数据永远不会发送到在线模型。它不会更改您手机上的任何内容，并且不是医疗建议。",
       "set_goal": "Bragnan会坚持您的目标，并在对话中自动推进，一轮接一轮。每轮结束后会进行简短检查，判断目标是否达成。当目标达成、仅需您协助、某轮失败或轮次用尽（默认{$goalTurns}轮，最多{$goalTurnsMost}轮）时停止。每轮消耗一次请求并计入您的预算。除非您另有决定，否则开始前会询问您，任何需要您同意的事项仍会在每轮中询问。同一时间最多可进行{$goalsOpen}个目标。",
       "list_goals": "读取您的目标，显示每个目标已使用的轮数及上次检查结果。此操作不会改变任何内容。",
       "change_goal": "仅在您要求时执行。暂停会让当前轮次结束。继续执行会在轮次用尽后增加{$goalTurns}轮。放弃目标会停止当前操作，已完成的内容保留在对话中。无法查看或更改他人的目标。",
@@ -13100,6 +13644,15 @@
         "value_1": "最多一次",
         "value_off": "从不：请求始终等待"
       },
+      "compaction": {
+        "name": "长对话",
+        "about": "发送给模型的对话内容越多，每条消息的成本就越高，回答也会变得不够精确。超过一定规模后，Bragnan 会用笔记替换较早的部分，并逐字保留最后几条消息；对长请求的工作内容也是如此。不会删除任何内容：人们仍然可以看到每一条消息。",
+        "value": "较早部分的笔记",
+        "value_on": "开启（推荐）",
+        "value_off": "关闭：长对话的开头不再发送，长请求的成本会更高",
+        "ktokens": "从多少千个 token 开始",
+        "ktokensHint": "60 适合大多数用途。数值越大，保留的原文越多，长对话中每条消息的成本也越高。容量较小的模型会更早收到笔记。"
+      },
       "thinking": {
         "name": "选择 Bragnan 思考的程度",
         "about": "人们是否可以在编辑器的 + 菜单中逐条消息地要求快速回答或更深入的思考。更深入的思考速度较慢且成本更高。如果没有选择，每个模型都会像往常一样思考。",
@@ -13290,9 +13843,9 @@
       },
       "feature_requests_together": {
         "name": "协同工作的请求",
-        "about": "一个人的请求可以相互查看、告知发现、相互等待，并将工作移交给新请求。不会在人与人之间进行，也不会涉及私有请求。",
+        "about": "同一个人的请求可以相互看见，互相告知发现的内容，等待彼此，并将工作移交给新的请求；同时，一个请求的助手们也会互相告知发现的内容。这些交互不会发生在不同人之间，也不会发生在私有请求与其他请求之间。",
         "value_on": "开启：每个人可以为自己关闭此功能",
-        "value_off": "关闭：每个请求独立工作"
+        "value_off": "关闭：每个请求和每个助手都独立工作"
       },
       "feature_openai_api": {
         "name": "其他程序像与模型一样与Bragnan对话",
@@ -13324,6 +13877,12 @@
         "value_on": "开启：角色允许的用户可以将他们的应用发布到网上",
         "value_off": "关闭：没有应用被发布到网上，已有的地址也无法打开任何内容"
       },
+      "feature_group_spaces": {
+        "name": "群组中的共享空间",
+        "about": "聊天应用的群组可以由其所有者或管理员关联到共享空间。该空间的成员在提及助手时会得到回复，并包含该空间的文件和任务，不包含其他内容。群组中的每个人都能看到回复，包括不在该空间中的人。",
+        "value_on": "开启：管理空间的人员可以将群组关联到该空间",
+        "value_off": "关闭：在群组中，助手只回复连接它的人"
+      },
       "feature_read_scans": {
         "name": "读取扫描件和照片",
         "about": "扫描页面和文字照片的文件中不包含文本：一个能看图片的模型会逐页写下它们的内容。这是每个人在服务器或提供商处已有的模型，并且计入其支出限制。",
@@ -13348,11 +13907,29 @@
         "value_on": "开启：人们可以连接他们的通讯录",
         "value_off": "关闭：不读取任何通讯录，也不提供给助手"
       },
+      "feature_bank_accounts": {
+        "name": "银行账户",
+        "about": "人们连接他们的银行账户（SimpleFIN、Enable Banking）或提供账单文件，Bragnan回答关于他们余额和支出的问题。它只能读取，永远无法移动资金。每个人使用自己的访问权限，其他人看不到他们的账户。Bragnan读取以回答的内容会发送到它使用的模型。",
+        "value_on": "开启：人们可以连接他们的银行账户",
+        "value_off": "关闭：不读取任何银行信息，也不提供给助手"
+      },
+      "feature_health_data": {
+        "name": "健康数据",
+        "about": "手机应用发送每日记录的步数、睡眠、心率、体重和锻炼数据。助手回答关于这些数据的问题。只有用户自己网络上的模型才能读取，除非用户允许其他人使用他们的模型。其他人看不到这些数据。",
+        "value_on": "开启：用户可以在手机应用中启用",
+        "value_off": "关闭：手机不发送任何数据，助手也不读取"
+      },
       "feature_edit_messages": {
         "name": "修改消息",
         "about": "用户可以修改已发送的消息，Bragnan 会从修改后的消息重新回答。对话的第一个版本会保留，消息下方的箭头会指向不同版本。关闭后，消息将无法再修改，但已有的版本仍可查看。",
         "value_on": "开启：用户可以修改已发送的消息",
         "value_off": "关闭：消息保持发送时的状态"
+      },
+      "feature_advice": {
+        "name": "回答下方的建议",
+        "about": "在有帮助时，Bragnan 会建议思考更久、询问其他模型、开始深度研究，或让紧急请求先进行。由用户自己决定，也可以为自己关闭。对于反复提出的请求，它还会建议自动完成。",
+        "value_on": "开启：用户会收到建议，并自行决定",
+        "value_off": "关闭：不提出任何建议"
       },
       "feature_compare_models": {
         "name": "比较模型",
@@ -13390,6 +13967,12 @@
         "value_on": "开启：Bragnan提供拨打电话选项，并在每次通话前询问",
         "value_off": "关闭：Bragnan提供号码，由用户自行拨打"
       },
+      "feature_join_calls": {
+        "name": "视频通话笔记",
+        "about": "Bragnan 通过邀请链接（Google Meet、Zoom、Microsoft Teams、Jitsi Meet）为某人进入视频通话，聆听并做笔记。每次通话需经此人批准。它以访客身份进入，名称表明它是 AI 以及为谁而来，在聊天中说明它在做笔记，并且从不说话。不保留声音，只保留文字。它会占用代码沙箱的完整浏览器，以及一个将语音转为文本的服务。在许多国家，通话中的每个人都必须同意被记录：请告知您的成员。",
+        "value_on": "开启：Bragnan 提供加入选项，并在每次通话前询问",
+        "value_off": "关闭：用户向 Bragnan 提供录音或自己的笔记"
+      },
       "feature_recordings": {
         "name": "录音笔记",
         "about": "会议、讲座、语音备忘录或视频中的内容会被转录，并标注每段的时间，然后Bragnan可以总结内容、列出决定事项并生成任务。音频会发送到每个人使用的语音工具：此服务器或某个提供商，并计入其使用限额。",
@@ -13415,9 +13998,9 @@
       },
       "feature_import_assistant": {
         "name": "在助手帮助下迁移",
-        "about": "在导入功能中，用户可以让 Bragnan 通过 SSH 管理其旧助手的服务器，使用的密钥有效期为一天。除非用户允许它独自处理简单事务，否则在更改任何内容之前，它会先询问用户。无论哪种方式，通过 SSH 获取文件夹的功能仍然可用。",
+        "about": "在“导入”中，Bragnan 会查看找到的内容，说明哪些能在这里正常工作、哪些不能，并在导入完成后完成工作。用户也可以允许它通过 SSH 使用有效期为一天的密钥来管理旧助手的服务器。除非用户允许它独自处理简单事项，否则它在更改那里的任何内容之前都会先询问。无论哪种方式，仍然可以导入文件或文件夹。",
         "value_on": "开启：在导入功能中提供",
-        "value_off": "关闭：仍可获取文件夹"
+        "value_off": "关闭：仍可导入文件或文件夹"
       },
       "feature_tables": {
         "name": "表格",
@@ -13442,6 +14025,18 @@
         "about": "用户说明想要达成的目标，助手会一轮接一轮地坚持，在限定轮次和预算内。每轮结束后进行简短检查，判断目标是否达成。",
         "value_on": "开启：助手自动推进直至目标达成",
         "value_off": "关闭：不推进任何目标，每次请求以回答结束"
+      },
+      "feature_linked_notes": {
+        "name": "链接笔记与评论",
+        "about": "在文件列表中，笔记通过双括号相互引用，例如[[波尔图之旅]]，每个笔记会显示哪些其他笔记引用了它。人们还可以在文件旁边对整个文件或部分文字发表评论，并相互回复。",
+        "value_on": "开启：笔记相互链接，文件带有评论",
+        "value_off": "关闭：双括号仅作为文本，不显示评论。已有的评论保留"
+      },
+      "feature_write_together": {
+        "name": "协同写作",
+        "about": "在共享空间中，多人可同时在同一个文本文件中写作，每个人都能看到其他人输入的内容及其位置。",
+        "value_on": "开启：打开同一共享空间文件的人可协同写作",
+        "value_off": "关闭：各自独立写作，当其他人同时保存文件时会收到通知"
       },
       "feature_packs": {
         "name": "包",
@@ -13472,6 +14067,12 @@
         "about": "助手可以询问手机应用中仅手机拥有的信息：位置、联系人、日历事件或要添加的事件。应用会显示询问的内容和原因，每个人自行决定是否发送。不会自动提供任何信息，也不会跟踪任何人的手机。",
         "value_on": "开启：助手可以询问，每个人自行决定",
         "value_off": "关闭：从不询问手机"
+      },
+      "feature_phone_widgets": {
+        "name": "手机小部件与手表",
+        "about": "手机应用有两个主屏幕小部件：一个用于通过文字、图片或语音提问，另一个显示待办事项和当日任务。除非每个人主动要求，否则任务标题不会显示。在iPhone上，它还能连接Apple Watch，通过语音提问并听取回答：该功能以及iPhone的小部件目前处于实验阶段。",
+        "value_on": "开启：每个人可根据需要自行添加至手机",
+        "value_off": "关闭：小部件不显示任何内容，手机应用不连接手表"
       },
       "feature_security_check": {
         "name": "每周安全检查",
@@ -14123,7 +14724,7 @@
     "deleteSure": "消息、步骤和答案将被永久删除。仍在运行的内容将被停止。",
     "deleted": "私密对话已删除。",
     "left": "尚未删除的私密对话",
-    "when": "最后一条消息 {last}，删除于 {gone}",
+    "when": "最后一条消息 {last}，{gone}删除",
     "open": "再次打开"
   },
   "allRequests": {
@@ -14337,7 +14938,7 @@
     },
     "disk": {
       "title": "磁盘被什么占用",
-      "readAt": "测量于{ago}",
+      "readAt": "{ago}测量",
       "reading": "正在测量…",
       "never": "尚未测量",
       "again": "现在测量",
@@ -14372,17 +14973,21 @@
       "agent_import_undo": "移除导入带来的内容",
       "automations_care": "寻找需要改进的自动化",
       "automations_care_one": "查看自动化",
+      "automations_program": "在工坊旁运行自动化程序",
       "backups_make": "备份成员数据",
       "backups_restore": "恢复成员备份",
       "apps_publications_check": "询问目录它决定了什么",
       "apps_python_runtime": "为应用准备 Python",
       "apps_review": "应用安全审查",
       "automations_tick": "启动到期的自动化任务",
+      "bank_sync": "银行账户",
       "browser": "助手浏览器",
       "calendar_sync": "日历同步",
+      "calls_step": "助手正在参与的通话",
       "chat_receive": "从聊天应用接收的文件",
       "contacts_sync": "读取通讯录",
       "domains_recheck": "检查域名",
+      "files_links": "读取笔记之间的链接",
       "files_migrate": "移动文件到其他存储",
       "files_purge": "清空回收站",
       "files_scan": "文件病毒检查",
@@ -14616,14 +15221,22 @@
     "use": {
       "pages": "阅读页面",
       "browser": "浏览器",
+      "searches": "搜索",
       "apis": "已连接的 API",
-      "code": "程序"
+      "code": "程序",
+      "mail": "电子邮件",
+      "calendars": "日历和联系人",
+      "models": "AI 模型"
     },
     "useHint": {
       "pages": "您的助手阅读的页面和文档。",
       "browser": "当您的助手打开一个网站并在其中点击时。",
+      "searches": "网页搜索和科学论文搜索。",
       "apis": "在“API”中连接的服务。",
-      "code": "沙箱中允许访问互联网的程序。"
+      "code": "沙箱中允许访问互联网的程序。",
+      "mail": "已连接的邮箱：读取、发送和草稿。",
+      "calendars": "已连接的日历和通讯录。",
+      "models": "发送到互联网上 AI 服务的内容。您自己网络中的模型绝不会使用该出口。"
     },
     "rule": "何时",
     "rules": {
@@ -14637,6 +15250,21 @@
       "always": "所有网站都看到出口的地址。网页按出口的速度加载。"
     },
     "codeRefused": "程序不会报告网站拒绝了它：选择此项时，程序通过服务器上网。",
+    "dailyRefused": "选择此项时，电子邮件、日历和模型始终经由出口：它们从不提示某个地址被拒绝。",
+    "perUse": "为每一项选择何时使用",
+    "sameRule": "与为所有项选择的一致",
+    "whenOf": "{name} 的使用时机",
+    "ownShort": "各自单独选择",
+    "onFailure": "如果它停止工作",
+    "onFailures": {
+      "stop": "停止，并说明原因",
+      "server": "不使用它，继续"
+    },
+    "onFailureHint": {
+      "stop": "服务器不会代为发出任何内容。",
+      "server": "Bragnan 会通过服务器发出，此时会看到服务器的地址，并稍后再次尝试该出口。"
+    },
+    "keepGoing": "如果出口停止，您的电子邮件、日历或模型也会随之停止。“{choice}”可让它们继续工作。",
     "sites": "网站",
     "sitesHint": "每行一个。网站的子域名也算在内：填写 example.com 时也包括 shop.example.com。",
     "sitesShort": "{count, plural, one {用于 # 个网站} other {用于 # 个网站}}",
@@ -14657,7 +15285,7 @@
     "foundIn": "有效：网站看到 {address}（{country}）",
     "seen": "网站看到 {address}",
     "seenIn": "网站看到 {address}（{country}）",
-    "checkedAt": "检查于{date}",
+    "checkedAt": "{date}检查",
     "never": "如果它停止工作，也不会改由服务器出去：您的助手会告诉您。",
     "status": {
       "unchecked": "未检查",
@@ -14702,6 +15330,10 @@
       "open": "打开 GitHub"
     },
     "careful": "两者都是公开的：切勿在那里发布密码、密钥或私人对话。发现安全问题？<private>请私下报告</private>。",
+    "follow": {
+      "title": "关注 Bragnan",
+      "intro": "项目动态，以及其他人用它做什么。"
+    },
     "sponsor": {
       "title": "赞助 Bragnan",
       "intro": "Bragnan 免费且开源。如果它对您有用，您可以在 GitHub Sponsors 上向开发它的组织 NDNCI 一次性或按月捐助。",
@@ -15111,6 +15743,36 @@
       "title": "将“{name}”从网络上移除？",
       "what": "其地址将对所有人失效。如果您再次将该应用发布到网络，它将获得另一个地址。",
       "do": "从网络移除"
+    },
+    "healthData": {
+      "title": "删除所有健康数据？",
+      "what": "这将永久删除Bragnan中的数据。您的手机保留其数据。也请在手机应用中关闭，否则它会再次发送最近几天的数据。",
+      "do": "删除"
+    },
+    "healthOnline": {
+      "title": "允许在线模型读取您的健康数据？",
+      "what": "您的助手读取并回答您的问题时，数据会发送到运行该模型的公司。来自iPhone的数据则不会发送。",
+      "do": "允许"
+    },
+    "leaveCall": {
+      "title": "离开通话“{name}”？",
+      "what": "Bragnan 将在半分钟内离开。之前的通话内容会被保留，并生成笔记。如需返回，必须再次被允许进入。",
+      "do": "离开通话"
+    },
+    "attendedCall": {
+      "title": "从列表中移除“{name}”？",
+      "what": "通话的地点和时间信息将被删除。通话内容的文件和笔记将保留。",
+      "do": "移除"
+    },
+    "fileComment": {
+      "title": "删除此评论？",
+      "what": "其下的回复也将一并删除。无法恢复。",
+      "do": "删除"
+    },
+    "schedules": {
+      "title": "将已计划的内容移到新时区？",
+      "what": "仍按“{from}”时间运行的自动化和提醒：{count}。移动后，每一项保持原来的钟点，但改用“{to}”的时间：08:00 仍是 08:00。",
+      "do": "移动"
     }
   },
   "brief": {
@@ -15168,5 +15830,70 @@
     "move": "移动",
     "moveOne": "移动“{name}”",
     "to": "移动到"
+  },
+  "healthData": {
+    "title": "健康数据",
+    "intro": "您的手机健康应用记录的每日数据：步数、睡眠、心率、体重和锻炼。Bragnan应用在您打开时发送总和与平均值，而非每次测量值。您的助手随后回答诸如您这周睡眠如何等问题。它并非医生：如有担忧，请咨询医生。",
+    "off": "管理员已在此实例上关闭健康数据。手机不会添加数据，您的助手也不读取。您仍可以删除您的数据。",
+    "empty": "尚未有手机发送数据。在您的手机Bragnan应用中，打开更多、设置、健康数据，然后开启。",
+    "phones": "您的手机",
+    "apple": "iPhone",
+    "android": "Android手机",
+    "facts": "{count, plural, one {# 天} other {# 天}}, 从{from}到{to}",
+    "sent": "收到{ago}",
+    "delete": "删除我的健康数据",
+    "deleted": "您的健康数据已删除。",
+    "readers": {
+      "title": "谁可以读取",
+      "intro": "您的助手使用模型读取数据。您自己网络上的模型将数据保留在家中。在线模型会将读取的数据发送到运行该模型的公司。",
+      "noModel": "尚未连接任何模型：无人读取。",
+      "local": "您的所有模型都在您本地网络上：您的助手可以读取。",
+      "online": "您的请求可能发送到{names}。只要您不在下面允许它，或者选择了Models中的“私有（仅本地）”配置文件，您的助手就不会读取您的健康数据。",
+      "onlineAllowed": "您已允许：当您的助手读取您的健康数据时，数据将发送到{names}。",
+      "models": "选择我的模型",
+      "allow": "在线模型可以读取",
+      "allowHint": "只有您能在这里开启此选项。已给出的回答会保留在其对话中，并随您切换到那里使用的下一个模型。",
+      "apple": "来自iPhone的数据永远不会发送到在线模型，即使您允许：Apple不允许应用传递健康数据。"
+    },
+    "days": {
+      "title": "最近30天",
+      "intro": "Bragnan保留的数据。您的手机知道更多，并保留所有数据。",
+      "measure": "显示内容",
+      "none": "您的手机在这几天没有记录此项数据。",
+      "average": "平均值：{value}",
+      "chart": "每日{measure}；平均值{value}",
+      "hours": "{hours}小时{minutes}分钟",
+      "beats": "{count, plural, one {每分钟 # 次} other {每分钟 # 次}}",
+      "workouts": "锻炼",
+      "minutes": "{count, plural, one {# 分钟} other {# 分钟}}"
+    },
+    "measures": {
+      "steps": "步数",
+      "sleep": "睡眠",
+      "heart": "心率",
+      "weight": "体重"
+    },
+    "workouts": {
+      "walking": "步行",
+      "running": "跑步",
+      "cycling": "骑行",
+      "swimming": "游泳",
+      "hiking": "徒步",
+      "strength": "力量训练",
+      "yoga": "瑜伽",
+      "pilates": "普拉提",
+      "dancing": "舞蹈",
+      "rowing": "划船",
+      "stairs": "爬楼梯",
+      "interval": "间歇训练",
+      "football": "足球",
+      "basketball": "篮球",
+      "tennis": "网球",
+      "golf": "高尔夫",
+      "climbing": "攀岩",
+      "skiing": "滑雪",
+      "martial_arts": "武术",
+      "other": "其他锻炼"
+    }
   }
 }

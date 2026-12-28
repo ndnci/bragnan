@@ -170,7 +170,7 @@ async fn project(j: &Job<'_>, p: &Project, copied: &Copied, report: &mut Report)
             continue;
         }
         let mut notes = t.notes.clone();
-        let files: Vec<String> = t.files.iter().map(|f| copied.place(f, platform)).collect();
+        let files: Vec<String> = t.files.iter().map(|f| copied.place(f)).collect();
         if !files.is_empty() {
             notes = format!("{notes}\n\n---\n\n{}", files.join("\n"));
         }

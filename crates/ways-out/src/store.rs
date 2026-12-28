@@ -1,6 +1,9 @@
 //! The ways out in the database. Row-level security says who sees and changes which: those of the instance are
 //! seen by everyone, and changed by who manages the server; a member's own are theirs alone.
 
+use std::collections::BTreeMap;
+use std::sync::{Arc, PoisonError, RwLock};
+
 use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err, sqlx};
 use bragnan_net::Policy;
@@ -14,7 +17,10 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 use zeroize::Zeroizing;
 
-use crate::{Kind, MAX_SECRET, MAX_SITES, MAX_WAYS, Rule, SECRET_PURPOSE, Use, services, site};
+use crate::{Kind, MAX_SECRET, MAX_SITES, MAX_WAYS, OnFailure, Rule, SECRET_PURPOSE, Use, services, site};
+
+/// The uses that do not follow the rule of their way out, by their word.
+pub type OwnRules = BTreeMap<String, Rule>;
 
 /// A way out as the screens show it: never its secret.
 #[derive(Debug, Clone, Serialize, utoipa::ToSchema)]
@@ -39,7 +45,11 @@ pub struct WayOut {
     pub has_secret: bool,
     pub uses: Vec<Use>,
     pub rule: Rule,
+    /// The uses that have a rule of their own.
+    #[schema(value_type = std::collections::HashMap<String, Rule>)]
+    pub own_rules: OwnRules,
     pub sites: Vec<String>,
+    pub on_failure: OnFailure,
     pub enabled: bool,
     /// `unchecked`, `ok`, `same_address` (sites still see the server's), or why nothing came through:
     /// `unreachable`, `login`, `site`, `address`, `protocol`.
@@ -68,7 +78,9 @@ struct Row {
     ciphertext: Option<Vec<u8>>,
     uses: Vec<String>,
     rule: String,
+    own_rules: sqlx::types::Json<OwnRules>,
     sites: Vec<String>,
+    on_failure: String,
     enabled: bool,
     status: String,
     seen_address: Option<String>,
@@ -77,7 +89,7 @@ struct Row {
 }
 
 const SELECT: &str = "SELECT id, tenant_id, user_id, label, service, kind, config, key_version, wrapped_dek,
-        ciphertext, uses, rule, sites, enabled, status, seen_address, seen_country, checked_at
+        ciphertext, uses, rule, own_rules, sites, on_failure, enabled, status, seen_address, seen_country, checked_at
      FROM ways_out";
 
 impl Row {
@@ -101,6 +113,8 @@ impl Row {
             has_secret: self.ciphertext.is_some(),
             uses: self.uses.iter().filter_map(|u| Use::parse(u)).collect(),
             rule: Rule::parse(&self.rule)?,
+            own_rules: self.own_rules.0,
+            on_failure: OnFailure::parse(&self.on_failure)?,
             label: self.label,
             service: self.service,
             sites: self.sites,
@@ -194,6 +208,10 @@ fn all_enabled() -> bool {
     true
 }
 
+fn stop() -> OnFailure {
+    OnFailure::Stop
+}
+
 #[derive(Clone, Deserialize, utoipa::ToSchema)]
 #[schema(as = NewWayOut)]
 pub struct New {
@@ -216,8 +234,14 @@ pub struct New {
     pub secret: Option<String>,
     pub uses: Vec<Use>,
     pub rule: Rule,
+    /// The uses that have a rule of their own: `{"models": "always"}`.
+    #[serde(default)]
+    #[schema(value_type = std::collections::HashMap<String, Rule>)]
+    pub own_rules: OwnRules,
     #[serde(default)]
     pub sites: Vec<String>,
+    #[serde(default = "stop")]
+    pub on_failure: OnFailure,
     #[serde(default = "all_enabled")]
     pub enabled: bool,
 }
@@ -234,7 +258,10 @@ pub struct Changes {
     pub secret: Option<String>,
     pub uses: Option<Vec<Use>>,
     pub rule: Option<Rule>,
+    #[schema(value_type = Option<std::collections::HashMap<String, Rule>>)]
+    pub own_rules: Option<OwnRules>,
     pub sites: Option<Vec<String>>,
+    pub on_failure: Option<OnFailure>,
     pub enabled: Option<bool>,
 }
 
@@ -297,7 +324,17 @@ fn check(n: &New, has_secret: bool) -> Result<Vec<String>, Error> {
         }
     }
     say("sites", sites.len() <= MAX_SITES, "too_many");
-    say("sites", n.rule != Rule::Sites || !sites.is_empty(), "required");
+    // One kept of a use that is no longer chosen says nothing, and comes back with it.
+    say(
+        "own_rules",
+        n.own_rules.keys().all(|u| Use::parse(u).is_some()),
+        "invalid",
+    );
+    let named = n.rule == Rule::Sites
+        || n.uses
+            .iter()
+            .any(|u| n.own_rules.get(u.as_str()) == Some(&Rule::Sites));
+    say("sites", !named || !sites.is_empty(), "required");
     if wrong.is_empty() {
         Ok(sites)
     } else {
@@ -349,8 +386,8 @@ pub async fn create(tx: &mut Tx, env: &Envelope, scope: Scope, mut n: New) -> Re
     };
     sqlx::query(
         "INSERT INTO ways_out (id, tenant_id, user_id, label, service, kind, config, key_version, wrapped_dek,
-                               ciphertext, uses, rule, sites, enabled)
-         VALUES ($1, app_tenant(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)",
+                               ciphertext, uses, rule, sites, enabled, own_rules, on_failure)
+         VALUES ($1, app_tenant(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)",
     )
     .bind(id)
     .bind(owner)
@@ -365,6 +402,8 @@ pub async fn create(tx: &mut Tx, env: &Envelope, scope: Scope, mut n: New) -> Re
     .bind(n.rule.as_str())
     .bind(&sites)
     .bind(n.enabled)
+    .bind(sqlx::types::Json(&n.own_rules))
+    .bind(n.on_failure.as_str())
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -399,6 +438,8 @@ pub async fn update(
         secret,
         uses: c.uses.unwrap_or(now.uses),
         rule: c.rule.unwrap_or(now.rule),
+        own_rules: c.own_rules.unwrap_or(now.own_rules),
+        on_failure: c.on_failure.unwrap_or(now.on_failure),
         sites: c.sites.unwrap_or(now.sites),
         enabled: c.enabled.unwrap_or(now.enabled),
     };
@@ -410,6 +451,7 @@ pub async fn update(
     }
     let done = sqlx::query(
         "UPDATE ways_out SET label = $2, config = $3, uses = $4, rule = $5, sites = $6, enabled = $7,
+                own_rules = $9, on_failure = $10,
                 status = CASE WHEN $8 THEN 'unchecked' ELSE status END, updated_at = now()
           WHERE id = $1",
     )
@@ -421,6 +463,8 @@ pub async fn update(
     .bind(&sites)
     .bind(n.enabled)
     .bind(moved)
+    .bind(sqlx::types::Json(&n.own_rules))
+    .bind(n.on_failure.as_str())
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -480,6 +524,9 @@ pub enum Seen {
 
 /// Writes down what a check saw.
 pub async fn checked(tx: &mut Tx, id: Uuid, seen: &Seen) -> Result<WayOut, Error> {
+    if matches!(seen, Seen::Address(..)) {
+        way_out::is_up(id);
+    }
     let (status, address, country) = match seen {
         Seen::Address(a, c) => ("ok", Some(a), c.as_ref()),
         Seen::Same(a, c) => ("same_address", Some(a), c.as_ref()),
@@ -505,6 +552,17 @@ enum By {
     Tunnel(bragnan_tunnels::Ask),
 }
 
+static TUNNELS: RwLock<Option<Tunnels>> = RwLock::new(None);
+
+/// The service of the tunnels of this process, for [`Picked::later`]: `None` without one.
+pub fn set_tunnels(tunnels: Option<Tunnels>) {
+    *TUNNELS.write().unwrap_or_else(PoisonError::into_inner) = tunnels;
+}
+
+fn tunnels() -> Option<Tunnels> {
+    TUNNELS.read().unwrap_or_else(PoisonError::into_inner).clone()
+}
+
 /// The way out a request takes. Nothing is opened before [`Picked::open`].
 #[derive(Clone)]
 pub struct Picked {
@@ -513,6 +571,8 @@ pub struct Picked {
     /// Taken only after a site refused the server's address.
     pub only_when_refused: bool,
     pub sites: Sites,
+    /// When it fails, what goes out by it goes out by the server.
+    pub or_directly: bool,
     by: By,
 }
 
@@ -521,20 +581,64 @@ impl Picked {
     /// seconds the first time.
     pub async fn open(&self, tunnels: Option<&Tunnels>) -> Result<Out, Closed> {
         let way = match (&self.by, tunnels) {
-            (By::Proxy(way), _) => way.clone(),
-            (By::Tunnel(ask), Some(t)) => t.open(self.id, ask).await?,
-            (By::Tunnel(_), None) => return Err(Failure::Unreachable.into()),
+            (By::Proxy(way), _) => Ok(way.clone()),
+            (By::Tunnel(_), _) if self.or_directly && way_out::down(self.id) => {
+                Err(Failure::Unreachable.into())
+            }
+            (By::Tunnel(ask), Some(t)) => {
+                let way = t.open(self.id, ask).await;
+                if way.is_err() && self.or_directly {
+                    way_out::is_down(self.id);
+                }
+                way
+            }
+            (By::Tunnel(_), None) => Err(Failure::Unreachable.into()),
         };
-        Ok(Out::new(way, self.sites.clone()))
+        match way {
+            Ok(way) => Ok(self.chosen(Out::new(way, self.sites.clone()))),
+            Err(closed) if self.or_directly => Ok(self.chosen(Out::closed(closed.why, self.sites.clone()))),
+            Err(closed) => Err(closed),
+        }
+    }
+
+    /// The same, opened by the first request that needs it: for what is prepared while a transaction is open.
+    /// One that cannot be opened makes each request fail and say why.
+    pub fn later(&self) -> Out {
+        let out = match &self.by {
+            By::Proxy(way) => Out::new(way.clone(), self.sites.clone()),
+            By::Tunnel(ask) => {
+                let (id, ask) = (self.id, ask.clone());
+                let open: way_out::Opener = Arc::new(move || {
+                    let ask = ask.clone();
+                    Box::pin(async move {
+                        match tunnels() {
+                            Some(t) => t.open(id, &ask).await.map_err(|closed| closed.why),
+                            None => Err(Failure::Unreachable),
+                        }
+                    })
+                });
+                Out::later(open, self.sites.clone())
+            }
+        };
+        self.chosen(out)
+    }
+
+    fn chosen(&self, out: Out) -> Out {
+        if self.or_directly {
+            out.or_directly(self.id)
+        } else {
+            out
+        }
     }
 }
 
-fn picked(r: Row, env: &Envelope) -> Result<Option<Picked>, Error> {
+fn picked(r: Row, env: &Envelope, rule: Rule) -> Result<Option<Picked>, Error> {
     let Some(by) = r.by(env)? else { return Ok(None) };
     Ok(Some(Picked {
         id: r.id,
-        only_when_refused: r.rule == Rule::Refused.as_str(),
-        sites: if r.rule == Rule::Sites.as_str() {
+        only_when_refused: rule == Rule::Refused,
+        or_directly: r.on_failure == OnFailure::Server.as_str(),
+        sites: if rule == Rule::Sites {
             Sites::These(r.sites)
         } else {
             Sites::All
@@ -547,8 +651,9 @@ fn picked(r: Row, env: &Envelope) -> Result<Option<Picked>, Error> {
 /// One way out, whatever it is for: to check it.
 pub async fn one(tx: &mut Tx, env: &Envelope, id: Uuid) -> Result<Picked, Error> {
     let r = row(tx, id).await?;
-    let mut p = picked(r, env)?.ok_or_else(Error::not_found)?;
-    p.sites = Sites::All;
+    // Every site goes by it, and its failure is what is looked for.
+    let mut p = picked(r, env, Rule::Always)?.ok_or_else(Error::not_found)?;
+    p.or_directly = false;
     Ok(p)
 }
 
@@ -563,5 +668,8 @@ pub async fn pick(tx: &mut Tx, env: &Envelope, what: Use) -> Result<Option<Picke
     .fetch_optional(&mut **tx)
     .await
     .map_err(db_err)?;
-    first.map_or(Ok(None), |r| picked(r, env))
+    let Some(r) = first else { return Ok(None) };
+    let of_all = Rule::parse(&r.rule).unwrap_or(Rule::Always);
+    let own = r.own_rules.get(what.as_str()).copied();
+    picked(r, env, what.rule(of_all, own))
 }

@@ -183,10 +183,11 @@ fn described(c: &Connection, private: &[String]) -> String {
     } else if let Some(docs) = target.as_ref().and_then(|t| t.docs_url.as_ref()) {
         line.push_str(&format!(", documentation: {docs}"));
     }
-    if target.is_some_and(|t| t.auth != Auth::None) && c.secret_id.is_none() {
+    if target.as_ref().is_some_and(|t| t.auth != Auth::None) && c.secret_id.is_none() {
         line.push_str(". No key: the person has to choose one in My Bragnan → APIs");
     } else if c.status == "unauthorized" {
-        line.push_str(". It refused the saved key last time");
+        let sent = target.map_or_else(String::new, |t| format!(", sent {}", t.auth.told()));
+        line.push_str(&format!(". It refused the saved key last time{sent}"));
     }
     if c.proposal.is_some() {
         line.push_str(". A change you proposed waits for the person");
@@ -513,16 +514,18 @@ impl Caller<'_> {
             (_, m) => Method::from_bytes(m.unwrap_or("GET").as_bytes())
                 .map_err(|_| Unsent::Invalid("unsupported method".into()))?,
         };
+        let path = text(args, "path").unwrap_or_default();
+        let read = (target.kind == Kind::Rest && method == Method::GET).then_some(path);
         let request = Request {
             method: Some(method),
-            path: text(args, "path").unwrap_or_default(),
+            path,
             query: args.get("query"),
             headers,
             body,
             max: MAX_ANSWER,
         };
         let answer = self.by_the_way_out(c, target, request).await?;
-        if let Err(e) = store::record_use(self.db, self.scope, c.id, answer.status).await {
+        if let Err(e) = store::record_use(self.db, self.scope, c.id, answer.status, read).await {
             tracing::warn!(error = %e.message, "could not record the use of an API connection");
         }
         Ok(answer)
@@ -560,7 +563,7 @@ impl Caller<'_> {
             None => (None, None),
         };
         loop {
-            let key = self.key(c, &target.auth).await?;
+            let key = self.key(c, target).await?;
             let net = Net {
                 private: self.private,
                 out: by.as_ref().map(|t| &t.out),
@@ -591,33 +594,24 @@ impl Caller<'_> {
     }
 
     /// Opened last, just before the call, and never out of it.
-    async fn key(&self, c: &Connection, auth: &Auth) -> Result<Option<Key>, Unsent> {
-        let id = match (auth, c.secret_id) {
-            (Auth::None, _) => return Ok(None),
-            (_, None) => {
-                return Err(Unsent::NotReady(
-                    "no_key",
-                    format!(
-                        "{} has no key. The person has to choose one in My Bragnan → APIs.",
-                        c.name
-                    ),
-                ));
-            }
-            (_, Some(id)) => id,
-        };
+    async fn key(&self, c: &Connection, target: &Target) -> Result<Option<Key>, Unsent> {
+        if target.auth == Auth::None && target.secret_headers.is_empty() {
+            return Ok(None);
+        }
+        if target.auth != Auth::None && c.secret_id.is_none() {
+            return Err(Unsent::NotReady(
+                "no_key",
+                format!(
+                    "{} has no key. The person has to choose one in My Bragnan → APIs.",
+                    c.name
+                ),
+            ));
+        }
         let mut tx = self.db.scoped(self.scope).await?;
         let reason = format!("api:{}", c.slug);
-        let key = store::key(
-            &mut tx,
-            self.envelope,
-            self.scope,
-            id,
-            auth.needs_login(),
-            &reason,
-        )
-        .await;
+        let key = store::keys(&mut tx, self.envelope, self.scope, target, c.secret_id, &reason).await;
         tx.commit().await.map_err(db_err)?;
-        key.map(Some).map_err(|_| {
+        key.map_err(|_| {
             Unsent::NotReady(
                 "no_key",
                 format!(
@@ -655,7 +649,7 @@ impl CallTool {
             () = ctx.cancel.cancelled() => return Err(ToolError::Failed("cancelled".into())),
         };
         Ok(ToolOutput {
-            content: written(&c, &answer, text(args, "pick"))?,
+            content: written(&c, &target, &self.private, &answer, text(args, "pick"))?,
             summary: format!("{} ({}).", shown(&c, args), answer.status),
             subject: subject(c.id),
         })
@@ -670,8 +664,40 @@ fn read_only(c: &Connection) -> String {
     )
 }
 
+/// Why an API may have refused the key: a wrong key, or a right one sent the wrong way. Told together, or the
+/// person replaces a key that was good.
+fn key_refused(c: &Connection, target: &Target, private: &[String]) -> String {
+    let known = c
+        .setup
+        .as_ref()
+        .and_then(|s| s.signed_as_its_service(private))
+        .and_then(|s| s.target(private).ok());
+    let way = match known {
+        Some(service) => format!(
+            "Bragnan knows this service, which wants it {}: propose that with {UPDATE}.",
+            service.auth.told()
+        ),
+        None => format!(
+            "Either the key is wrong or expired, or this API wants it sent another way. Read its documentation \
+             before you say which: propose the right way with {UPDATE}, or tell the person to replace the key in \
+             My Bragnan → APIs."
+        ),
+    };
+    format!(
+        "{} refused the saved key, sent {}. {way}",
+        c.name,
+        target.auth.told()
+    )
+}
+
 /// The answer as the model reads it: its status, then the part asked for, framed as data.
-fn written(c: &Connection, answer: &Answer, pick: Option<&str>) -> Result<String, ToolError> {
+fn written(
+    c: &Connection,
+    target: &Target,
+    private: &[String],
+    answer: &Answer,
+    pick: Option<&str>,
+) -> Result<String, ToolError> {
     let mut out = format!("HTTP {}", answer.status);
     if let Some(seconds) = answer.retry_after {
         out.push_str(&format!(
@@ -682,10 +708,8 @@ fn written(c: &Connection, answer: &Answer, pick: Option<&str>) -> Result<String
         out.push_str(&format!("\nLocation (not followed): {location}"));
     }
     if answer.status == 401 {
-        out.push_str(&format!(
-            "\n{} refused the saved key: the person can replace it in My Bragnan → APIs.",
-            c.name
-        ));
+        out.push('\n');
+        out.push_str(&key_refused(c, target, private));
     }
     let parsed: Option<Value> = (!answer.truncated)
         .then(|| serde_json::from_str(&answer.body).ok())
@@ -795,7 +819,7 @@ fn setup_properties() -> serde_json::Map<String, Value> {
         "kind": { "type": "string", "enum": ["rest", "graphql"] },
         "base_url": { "type": "string", "maxLength": 1000, "description": "Address every call starts with, e.g. https://api.example.com/v2" },
         "auth": auth_schema(),
-        "headers": { "type": "object", "maxProperties": 20, "additionalProperties": { "type": "string", "maxLength": 1000 }, "description": "Fixed headers the API requires (a version), never a key" },
+        "headers": { "type": "object", "maxProperties": 20, "additionalProperties": { "type": "string", "maxLength": 1000 }, "description": "Fixed headers the API requires (a version), never a key: when it wants a second key in a header, tell the person to add it in Edit, More options, where @ takes it from their vault" },
         "openapi_url": { "type": "string", "maxLength": 1000, "description": "Its OpenAPI document, when it has one" },
         "docs_url": { "type": "string", "maxLength": 1000 },
         "test_path": { "type": "string", "maxLength": 500, "description": "REST: a GET path that answers only with a right key and changes nothing, from the documentation, e.g. /users/@me. It is read to check the key" },
@@ -967,6 +991,13 @@ fn setup_of(args: &Value, current: Option<&Setup>, private: &[String]) -> Result
                 .map_err(|_| ToolError::Invalid("headers: names and texts".into()))?,
             None => before.map(|b| b.headers.clone()).unwrap_or_default(),
         };
+        // Only the person puts something of their vault in a header. What they put there never follows the
+        // connection to another place.
+        let place = |url: &str| bragnan_net::Url::parse(url.trim()).ok().map(|u| u.origin());
+        let secret_headers = before
+            .filter(|b| text(args, "base_url").is_none_or(|url| place(url) == place(&b.base_url)))
+            .map(|b| b.secret_headers.clone())
+            .unwrap_or_default();
         let or = |key: &str, before: Option<&String>| text(args, key).map(str::to_owned).or(before.cloned());
         Setup::Custom(Custom {
             kind,
@@ -974,10 +1005,13 @@ fn setup_of(args: &Value, current: Option<&Setup>, private: &[String]) -> Result
                 .ok_or_else(|| ToolError::Invalid("base_url or service is required".into()))?,
             auth,
             headers,
+            secret_headers,
             openapi_url: or("openapi_url", before.and_then(|b| b.openapi_url.as_ref())),
             docs_url: or("docs_url", before.and_then(|b| b.docs_url.as_ref())),
             test_path: or("test_path", before.and_then(|b| b.test_path.as_ref())),
         })
+        // Described from memory, a service Bragnan knows would get its key the wrong way.
+        .or_ready_made()
     };
     setup.target(private).map_err(explain)?;
     Ok(Some(setup))

@@ -7,6 +7,7 @@ import {
   FileButton,
   PasswordInput,
   SegmentedControl,
+  Switch,
   Textarea,
   TextInput,
 } from "@mantine/core";
@@ -19,11 +20,21 @@ import { Select } from "@/components/Select";
 import { useAddWayOut, useUpdateWayOut, type WayOut } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import type { OptionGroup } from "@/lib/options";
-import { readProxy, serviceOf, waysOutServices, type WayOutService } from "@bragnan/client/waysOut";
+import {
+  namesSites,
+  readProxy,
+  ruleOf,
+  rulesOf,
+  serviceOf,
+  waysOutDaily,
+  waysOutFirst,
+  waysOutServices,
+  waysOutUses,
+  type WayOutService,
+} from "@bragnan/client/waysOut";
 import { useNotify } from "./ui";
 import { CostBadge, TunnelsMissing, usable, useServiceName, WayMark } from "./WaysOutSettings";
 
-const USES = ["pages", "browser", "apis", "code"] as const;
 const RULES = ["refused", "sites", "always"] as const;
 /** The largest file the server takes. */
 const MAX_FILE = 8 * 1024;
@@ -57,14 +68,21 @@ export function WayOutForm({
   const [port, setPort] = useState(way?.port ? String(way.port) : "");
   const [username, setUsername] = useState(way?.username ?? "");
   const [secret, setSecret] = useState("");
-  const [uses, setUses] = useState<WayOut["uses"]>(way?.uses ?? ["pages", "browser"]);
+  const [uses, setUses] = useState<WayOut["uses"]>(way?.uses ?? waysOutFirst);
   const [rule, setRule] = useState<WayOut["rule"]>(way?.rule ?? "refused");
+  const [own, setOwn] = useState<WayOut["own_rules"]>(way?.own_rules ?? {});
+  const [perUse, setPerUse] = useState(!!way && Object.keys(way.own_rules).length > 0);
+  const [onFailure, setOnFailure] = useState<WayOut["on_failure"]>(way?.on_failure ?? "stop");
   const [sites, setSites] = useState(way?.sites.join("\n") ?? "");
   const s = service ? serviceOf(service) : undefined;
   const kind = s ? (picked && s.kinds.includes(picked) ? picked : s.kinds[0]!) : null;
   const proxy = kind === "http" || kind === "socks5";
   const errs = fieldErrors(add.error ?? update.error, tc);
   const busy = add.isPending || update.isPending;
+  const chosen = { uses, rule, own_rules: perUse ? own : {} };
+  // What follows the choice made for all, and does not say that a site refused it.
+  const follows = (u: WayOut["uses"][number]) =>
+    uses.includes(u) && rule === "refused" && !chosen.own_rules[u];
 
   const option = (x: WayOutService) => ({
     value: x.id,
@@ -107,8 +125,8 @@ export function WayOutForm({
       label: label.trim() || nameOf(s),
       ...(proxy ? { host: host.trim(), port: Number(port) || 0, username: username.trim() } : {}),
       ...(secret ? { secret } : {}),
-      uses,
-      rule,
+      ...chosen,
+      on_failure: onFailure,
       sites: sites.split(/[\n,;]+/).flatMap((x) => x.trim() || []),
     };
     const done = {
@@ -254,8 +272,31 @@ export function WayOutForm({
             error={errs.uses}
           >
             <div className="mt-2 grid gap-3 sm:grid-cols-2">
-              {USES.map((u) => (
-                <Checkbox key={u} value={u} label={t(`use.${u}`)} description={t(`useHint.${u}`)} />
+              {waysOutUses.map((u) => (
+                <div key={u} className="flex flex-col gap-2">
+                  <Checkbox value={u} label={t(`use.${u}`)} description={t(`useHint.${u}`)} />
+                  {perUse && uses.includes(u) && (
+                    <Select
+                      aria-label={t("whenOf", { name: t(`use.${u}`) })}
+                      className="ps-8"
+                      size="xs"
+                      data={[
+                        {
+                          value: "",
+                          label: t("sameRule"),
+                          hint: t(`rules.${ruleOf({ rule, own_rules: {} }, u)}`),
+                        },
+                        ...rulesOf(u).map((r) => ({ value: r, label: t(`rules.${r}`) })),
+                      ]}
+                      value={own[u] ?? ""}
+                      onChange={(v) => {
+                        const { [u]: _, ...others } = own;
+                        setOwn(v ? { ...others, [u]: v as WayOut["rule"] } : others);
+                      }}
+                      allowDeselect={false}
+                    />
+                  )}
+                </div>
               ))}
             </div>
           </Checkbox.Group>
@@ -267,10 +308,10 @@ export function WayOutForm({
             onChange={(v) => v && setRule(v as WayOut["rule"])}
             allowDeselect={false}
           />
-          {rule === "refused" && uses.includes("code") && (
-            <p className="m-0 -mt-2 text-xs text-muted">{t("codeRefused")}</p>
-          )}
-          {rule === "sites" && (
+          {follows("code") && <p className="m-0 -mt-2 text-xs text-muted">{t("codeRefused")}</p>}
+          {waysOutDaily.some(follows) && <p className="m-0 -mt-2 text-xs text-muted">{t("dailyRefused")}</p>}
+          <Switch label={t("perUse")} checked={perUse} onChange={(e) => setPerUse(e.currentTarget.checked)} />
+          {namesSites(chosen) && (
             <Textarea
               label={t("sites")}
               description={t("sitesHint")}
@@ -285,6 +326,23 @@ export function WayOutForm({
               error={errs.sites}
               required
             />
+          )}
+          <Select
+            label={t("onFailure")}
+            description={t(`onFailureHint.${onFailure}`)}
+            data={(["stop", "server"] as const).map((f) => ({
+              value: f,
+              label: t(`onFailures.${f}`),
+              hint: t(`onFailureHint.${f}`),
+            }))}
+            value={onFailure}
+            onChange={(v) => v && setOnFailure(v as WayOut["on_failure"])}
+            allowDeselect={false}
+          />
+          {onFailure === "stop" && waysOutDaily.some((u) => uses.includes(u)) && (
+            <Alert color="yellow" variant="light" role="note" p="xs">
+              {t("keepGoing", { choice: t("onFailures.server") })}
+            </Alert>
           )}
           <TextInput
             label={t("label")}
