@@ -15,7 +15,7 @@ nothing of Windows is replaced.
 
 ## Before you start
 
-- **Bragnan answers while your PC is on.** Asleep or turned off, it answers nobody, on your phone neither. An automation missed meanwhile does what
+- **Bragnan answers while your PC is on.** Asleep or turned off, it answers nobody, not even on your phone. An automation missed meanwhile does what
   you chose for it: skipped, or done when the PC is back ([Automations](automations.md)). For an assistant that never sleeps, take a [server](install.md).
 - **Your PC**: Windows 11, or Windows 10 version 2004 and later, with 8 GB of memory and 20 GB free. Virtualization has to be on: the Task Manager says so in
   **Performance → CPU**.

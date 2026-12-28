@@ -108,7 +108,11 @@ export default defineConfig({
           { text: "Guide", link: "/guide/quickstart" },
           // The static demo is published next to the site (ADR-0047), not one of its pages.
           { text: "Demo", link: "/demo/", target: "_blank" },
-          { text: "Install", link: "/operations/install" },
+          {
+            text: "Install",
+            link: "/operations/install",
+            activeMatch: "^/operations/install(-(windows|mac|linux))?$",
+          },
           { text: "API", link: "/reference/api" },
           { text: "Architecture", link: "/architecture/overview" },
           ...(cloudUrl ? [{ text: "Managed hosting", link: cloudUrl }] : []),
