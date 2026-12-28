@@ -3257,6 +3257,11 @@
       "about": "Et mye lengre arbeid, med flere kilder.",
       "message": "Gjør en dyp forskning på dette."
     },
+    "automate": {
+      "action": "Gjør det av seg selv",
+      "about": "Du velger dag og klokkeslett, og godkjenner før det begynner.",
+      "message": "Gjør dette til en automatisering, så det kommer av seg selv. Foreslå en dag og et klokkeslett."
+    },
     "urgent": {
       "said": "Har du det travelt? Denne forespørselen kan gå foran de andre.",
       "action": "La den gå først",
@@ -3264,7 +3269,7 @@
     },
     "setting": {
       "title": "Råd",
-      "about": "Bragnan kan mer enn du kanskje vet. Når det kan hjelpe, foreslår den å tenke lenger, å spørre andre modeller, å starte en dyp forskning eller å la en forespørsel gå først. Ingenting skjer før du trykker, og den slutter i en måned når du lar fem på rad ligge.",
+      "about": "Bragnan kan mer enn du kanskje vet. Når det kan hjelpe, foreslår den å tenke lenger, å spørre andre modeller, å starte en dyp forskning eller å la en forespørsel gå først. Ingenting skjer før du trykker, og den slutter i en måned når du lar fem på rad ligge. Den foreslår også å gjøre av seg selv det som blir bedt om igjen og igjen.",
       "label": "Gi meg råd når det kan hjelpe"
     }
   },
@@ -13855,7 +13860,7 @@
       },
       "feature_advice": {
         "name": "Råd under et svar",
-        "about": "Når det kan hjelpe, foreslår Bragnan å tenke lenger, å spørre andre modeller, å starte en dyp forskning eller å la en forespørsel som haster gå først. Personen bestemmer, og kan slå det av for seg selv.",
+        "about": "Når det kan hjelpe, foreslår Bragnan å tenke lenger, å spørre andre modeller, å starte en dyp forskning eller å la en forespørsel som haster gå først. Personen bestemmer, og kan slå det av for seg selv. Den foreslår også å gjøre av seg selv det som blir bedt om igjen og igjen.",
         "value_on": "På: personer får råd og bestemmer selv",
         "value_off": "Av: ingenting foreslås"
       },

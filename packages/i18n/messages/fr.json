@@ -3257,6 +3257,11 @@
       "about": "Un travail bien plus long, avec plus de sources.",
       "message": "Fais une recherche approfondie là-dessus."
     },
+    "automate": {
+      "action": "Le faire tout seul",
+      "about": "Vous choisissez le jour et l’heure, et donnez votre accord avant que cela commence.",
+      "message": "Fais-en une automatisation, pour que cela vienne tout seul. Propose-moi un jour et une heure."
+    },
     "urgent": {
       "said": "C’est pressé ? Cette demande peut passer avant les autres.",
       "action": "La faire passer d’abord",
@@ -3264,7 +3269,7 @@
     },
     "setting": {
       "title": "Conseils",
-      "about": "Bragnan sait faire plus de choses que vous ne le pensez peut-être. Quand cela peut aider, il propose de réfléchir plus longtemps, de demander à d’autres modèles, de lancer une recherche approfondie ou de faire passer une demande d’abord. Rien ne se passe tant que vous n’appuyez pas, et il s’arrête pendant un mois si vous en laissez cinq de suite.",
+      "about": "Bragnan sait faire plus de choses que vous ne le pensez peut-être. Quand cela peut aider, il propose de réfléchir plus longtemps, de demander à d’autres modèles, de lancer une recherche approfondie ou de faire passer une demande d’abord. Rien ne se passe tant que vous n’appuyez pas, et il s’arrête pendant un mois si vous en laissez cinq de suite. Il propose aussi de faire tout seul ce qui est demandé encore et encore.",
       "label": "Me conseiller quand cela peut aider"
     }
   },
@@ -13855,7 +13860,7 @@
       },
       "feature_advice": {
         "name": "Conseils sous une réponse",
-        "about": "Quand cela peut aider, Bragnan propose de réfléchir plus longtemps, de demander à d’autres modèles, de lancer une recherche approfondie ou de faire passer d’abord une demande urgente. La personne décide, et peut les désactiver pour elle.",
+        "about": "Quand cela peut aider, Bragnan propose de réfléchir plus longtemps, de demander à d’autres modèles, de lancer une recherche approfondie ou de faire passer d’abord une demande urgente. La personne décide, et peut les désactiver pour elle. Il propose aussi de faire tout seul ce qui est demandé encore et encore.",
         "value_on": "Activé : les gens sont conseillés, et décident",
         "value_off": "Désactivé : rien n’est proposé"
       },

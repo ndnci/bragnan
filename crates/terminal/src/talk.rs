@@ -9,7 +9,7 @@ use rustyline::error::ReadlineError;
 use serde_json::{Value, json};
 
 use crate::run::{End, Filed, Look, Run, follow};
-use crate::show::{Ink, choices, clean, short};
+use crate::show::{Ink, Proposed, choices, clean, short};
 use crate::things::{self, Out, json_text, pick, rows, text};
 use crate::{ask, places};
 use bragnan_core::reference;
@@ -262,6 +262,7 @@ fn advised(answer: &str, request: &str, talking: bool) -> Option<String> {
         ("think", false) => "To let it think longer: bragnan ask --think deep MESSAGE".to_owned(),
         ("research", true) => "For a deep research: /deep, then your message".to_owned(),
         ("research", false) => "For a deep research: bragnan ask --deep MESSAGE".to_owned(),
+        ("automate", _) => "To have it come by itself: ask for it, with a day and an hour".to_owned(),
         _ => format!(
             "To ask other models: bragnan requests compare {} --model NAME",
             things::tail(request)
@@ -498,9 +499,11 @@ enum Line<'a> {
     Nothing,
     Order(&'a str, &'a str),
     Say(String),
+    /// A proposed answer that needs something before it is sent.
+    Fill(Proposed),
 }
 
-fn read<'a>(line: &'a str, proposed: &[String]) -> Line<'a> {
+fn read<'a>(line: &'a str, proposed: &[Proposed]) -> Line<'a> {
     let line = line.trim();
     if line.is_empty() {
         return Line::Nothing;
@@ -513,12 +516,26 @@ fn read<'a>(line: &'a str, proposed: &[String]) -> Line<'a> {
         }
     }
     let number = line.parse::<usize>().ok().and_then(|n| n.checked_sub(1));
-    Line::Say(
-        number
-            .and_then(|n| proposed.get(n))
-            .cloned()
-            .unwrap_or_else(|| line.to_owned()),
-    )
+    match number.and_then(|n| proposed.get(n)) {
+        Some(p) if p.asks.is_empty() => Line::Say(p.label.clone()),
+        Some(p) => Line::Fill(p.clone()),
+        None => Line::Say(line.to_owned()),
+    }
+}
+
+/// A proposed answer with what the person gave for it, a line each; nothing when they gave nothing.
+fn filled(chosen: &Proposed, given: &[String]) -> Option<String> {
+    let lines: Vec<String> = chosen
+        .asks
+        .iter()
+        .zip(given)
+        .filter(|(_, g)| !g.trim().is_empty())
+        .map(|(ask, g)| match ask.trim_end().ends_with([':', '?']) {
+            true => format!("{} {}", ask.trim_end(), g.trim()),
+            false => format!("{ask}: {}", g.trim()),
+        })
+        .collect();
+    (!lines.is_empty()).then(|| format!("{}\n{}", chosen.label, lines.join("\n")))
 }
 
 struct Chat {
@@ -526,7 +543,7 @@ struct Chat {
     locale: String,
     conversation: Option<String>,
     last: Option<String>,
-    proposed: Vec<String>,
+    proposed: Vec<Proposed>,
     /// The last request before each message that was asked again, the latest last.
     versions: Vec<String>,
     /// Where the last message was filed by itself, or could be.
@@ -764,6 +781,25 @@ pub async fn chat(client: &mut Client, store: &Store, with: With, ink: Ink) -> R
         let done = match read(&line, &chat.proposed) {
             Line::Nothing => Ok(true),
             Line::Order(name, rest) => chat.order(client, name, rest, ink).await,
+            // What the answer needs is asked first; nothing given, nothing is sent.
+            Line::Fill(chosen) => {
+                let mut given = Vec::new();
+                for ask in &chosen.asks {
+                    let prompt = format!("{}: ", clean(ask).trim_end_matches([':', ' ']));
+                    match tokio::task::block_in_place(|| editor.readline(&prompt)) {
+                        Ok(text) => given.push(text),
+                        Err(_) => break,
+                    }
+                }
+                match filled(&chosen, &given) {
+                    Some(message) => {
+                        let sent = chat.message(client, &message, ink).await;
+                        println!();
+                        sent.map(|()| true)
+                    }
+                    None => Ok(true),
+                }
+            }
             Line::Say(message) => {
                 let sent = chat.message(client, &message, ink).await;
                 println!();
@@ -791,6 +827,18 @@ mod tests {
     use super::*;
 
     #[test]
+    fn each_advice_says_how_to_follow_it_here() {
+        let told = |way: &str| {
+            let answer =
+                format!("Sunny.\n\n```view:advice\n{{\"way\": \"{way}\", \"why\": \"It helps.\"}}\n```");
+            advised(&answer, "0193", true).unwrap_or_default()
+        };
+        assert!(told("think").contains("/think deep") && told("research").contains("/deep"));
+        assert!(told("compare").contains("requests compare"));
+        assert!(told("automate").contains("a day and an hour"));
+    }
+
+    #[test]
     fn a_model_that_ends_says_when() {
         assert_eq!(
             named(&json!({ "model": "a", "ends": "2027-02-10" })),
@@ -809,14 +857,25 @@ mod tests {
 
     #[test]
     fn a_line_is_an_order_an_answer_or_a_message() {
-        let proposed = ["Red".to_owned(), "Blue".to_owned()];
+        let answer = |label: &str, asks: &[&str]| Proposed {
+            label: label.into(),
+            asks: asks.iter().map(|a| (*a).to_owned()).collect(),
+        };
+        let mine = answer("Here is my address", &["Email", "Since when?"]);
+        let proposed = [answer("Red", &[]), answer("Blue", &[]), mine.clone()];
+        assert_eq!(read("3", &proposed), Line::Fill(mine.clone()));
+        assert_eq!(
+            filled(&mine, &["ada@example.test ".into(), "May".into()]).as_deref(),
+            Some("Here is my address\nEmail: ada@example.test\nSince when? May")
+        );
+        assert_eq!(filled(&mine, &[" ".into()]), None);
         assert_eq!(read(" /topic The trip ", &[]), Line::Order("topic", "The trip"));
         assert_eq!(
             read("/etc/hosts is odd", &[]),
             Line::Say("/etc/hosts is odd".into())
         );
         assert_eq!(read("2", &proposed), Line::Say("Blue".into()));
-        assert_eq!(read("3", &proposed), Line::Say("3".into()));
+        assert_eq!(read("4", &proposed), Line::Say("4".into()));
         assert_eq!(read("0", &proposed), Line::Say("0".into()));
         assert_eq!(read("  ", &proposed), Line::Nothing);
     }

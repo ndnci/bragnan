@@ -19,6 +19,7 @@ const ALL: Ways = Ways {
     think: true,
     compare: true,
     research: true,
+    automate: false,
 };
 const ANSWER: &str = "It may be 42.\n\n```view:advice\n{\"way\": \"think\", \"why\": \"To check it.\"}\n```";
 
@@ -65,6 +66,33 @@ impl World {
     async fn ways(&self, run: &Run, on: &On) -> Ways {
         let mut tx = self.db.scoped(self.me).await.unwrap();
         advice::ways(&mut tx, on, run, ALL).await.unwrap()
+    }
+
+    /// Whether it is proposed that what `run` asks for comes by itself.
+    async fn again(&self, run: &Run) -> bool {
+        let can = Ways {
+            automate: true,
+            ..Ways::default()
+        };
+        let mut tx = self.db.scoped(self.me).await.unwrap();
+        advice::ways(&mut tx, &features("on"), run, can)
+            .await
+            .unwrap()
+            .automate
+    }
+
+    /// Said some days ago.
+    async fn said(&self, text: &str, days: i32) -> Run {
+        let run = self.say(text).await;
+        sqlx::query(
+            "UPDATE runs SET created_at = created_at - make_interval(days => $2), status = 'succeeded' WHERE id = $1",
+        )
+        .bind(run.id)
+        .bind(days)
+        .execute(self.db.system())
+        .await
+        .unwrap();
+        run
     }
 
     async fn first(&self, run: &Run, text: &str) -> bool {
@@ -205,4 +233,79 @@ async fn an_advice_that_nobody_opened_is_not_shown() {
     ] {
         assert_eq!(ALL.only(wrote), shown);
     }
+}
+
+#[tokio::test]
+async fn what_is_asked_on_three_days_could_come_by_itself_and_is_proposed_once() {
+    let w = World::new().await;
+    w.said("What is the weather in Paris on 12/26?", 2).await;
+    // Twice the same day is one day, and another subject does not count.
+    w.said("Weather in Paris?", 1).await;
+    let run = w.said("Paris weather please", 1).await;
+    assert!(!w.again(&run).await, "two days only");
+    let other = w.say("What is the news in Paris?").await;
+    assert!(!w.again(&other).await);
+    let run = w.say("What's the weather in Paris?").await;
+    assert!(w.again(&run).await);
+
+    // A word or two that are said every day are not a subject.
+    for days in 1..4 {
+        w.said("Thank you!", days).await;
+    }
+    let thanks = w.say("Thank you!").await;
+    assert!(!w.again(&thanks).await);
+
+    // Proposed once, it is not proposed again, taken or not.
+    let open = Ways {
+        automate: true,
+        ..Ways::default()
+    };
+    let answer = "Sunny.\n\n```view:advice\n{\"way\": \"automate\", \"why\": \"Each morning at 7.\"}\n```";
+    runs::add_answer(&w.db, w.me, &run, answer, open).await.unwrap();
+    assert_eq!(w.kept(&run).await, (Some("automate".into()), false));
+    let later = w.say("Weather in Paris?").await;
+    assert!(!w.again(&later).await);
+
+    // The automation made in that conversation is what it proposed.
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    advice::automated(&mut tx, run.id).await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(w.kept(&run).await, (Some("automate".into()), true));
+}
+
+#[tokio::test]
+async fn what_an_automation_does_already_or_is_old_or_private_is_not_proposed() {
+    const RATE: &str = "Show me the exchange rate of the dollar";
+    let w = World::new().await;
+    for days in [80, 70, 1] {
+        w.said(RATE, days).await;
+    }
+    let run = w.say(RATE).await;
+    assert!(!w.again(&run).await, "too long ago");
+    w.said(RATE, 2).await;
+    assert!(w.again(&run).await);
+    let private = w
+        .ask(StartRun {
+            text: RATE.into(),
+            private: Some(Private::Blank),
+            ..StartRun::default()
+        })
+        .await;
+    assert!(!w.again(&private).await);
+
+    let definition = serde_json::from_value(serde_json::json!({
+        "name": "Dollar",
+        "trigger": "schedule",
+        "schedule_kind": "cron",
+        "schedule": "0 8 * * *",
+        "action": "agent_run",
+        "action_config": { "prompt": "Each morning, tell me the exchange rate of the dollar in euros." }
+    }))
+    .unwrap();
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    bragnan_automations::create(&mut tx, &definition, false, time::OffsetDateTime::now_utc())
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert!(!w.again(&run).await, "it comes by itself already");
 }

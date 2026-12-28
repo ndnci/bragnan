@@ -77,8 +77,15 @@ pub fn plain(markdown: &str, locale: &str, site: &str) -> String {
     }
 }
 
+/// An answer the last question proposes, and what it needs from the person.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Proposed {
+    pub label: String,
+    pub asks: Vec<String>,
+}
+
 /// The answers its last question proposes, in the order they are numbered.
-pub fn choices(markdown: &str, locale: &str) -> Vec<String> {
+pub fn choices(markdown: &str, locale: &str) -> Vec<Proposed> {
     let shows = Shows {
         buttons: true,
         ..Shows::default()
@@ -87,7 +94,10 @@ pub fn choices(markdown: &str, locale: &str) -> Vec<String> {
         .get(locale)
         .or_else(|| WORDS.get("en"))
         .and_then(|words| bragnan_views::plain(markdown, words, locale, shows).choices)
-        .map(|c| c.options)
+        .map(|c| {
+            let both = c.options.into_iter().zip(c.asks);
+            both.map(|(label, asks)| Proposed { label, asks }).collect()
+        })
         .unwrap_or_default()
 }
 

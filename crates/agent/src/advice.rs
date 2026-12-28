@@ -1,14 +1,17 @@
 //! What the person could have chosen, proposed where it helps (ADR-0230): thinking longer, asking other models, a deep
-//! research, or letting a request that cannot wait go first. People do not know every choice of the composer, nor when
+//! research, letting something they ask again and again come by itself, or a request that cannot wait go first. People do not know every choice of the composer, nor when
 //! each is worth it.
 //!
-//! The assistant writes the first three with its answer, as a view: no model is asked anything more. The last one is
-//! read in the words of the person, without a model. None of them does anything by itself: the person presses.
+//! The assistant writes the first four with its answer, as a view: no model is asked anything more. What was asked again
+//! is counted here, and the last one is read in the words of the person, without a model. None of them does anything by itself: the person presses.
+
+use std::collections::BTreeSet;
 
 use bragnan_core::error::Error;
 use bragnan_core::features::On;
 use bragnan_db::{Tx, db_err, sqlx};
 use bragnan_providers::thinking::Thinking;
+use time::Date;
 use uuid::Uuid;
 
 use crate::private::Private;
@@ -21,6 +24,18 @@ pub const FEATURE: &str = "advice";
 const IGNORED: i64 = 5;
 /// How long it stops, in days. The next one that nobody takes stops it again.
 const QUIET_DAYS: i32 = 30;
+
+/// On how many days, today included, nearly the same thing was asked before it is proposed that it comes by itself.
+const DAYS: usize = 3;
+/// How far back, in days, and how many of the latest messages are looked at.
+const LOOKED_BACK: i32 = 60;
+const LOOKED_AT: i64 = 300;
+/// Longer than this, a message is a text they pasted.
+const SHORT: i32 = 600;
+/// The share of the words of two messages that both have, to ask for the same thing.
+const ALIKE: f32 = 0.5;
+/// With fewer words that say something, two messages are alike by chance ("Go on", "Thank you").
+const ENOUGH: usize = 2;
 
 /// Words that say that it cannot wait, in every language of Bragnan: exact ones only. cspell:disable
 const PRESSING: [&str; 25] = [
@@ -58,6 +73,8 @@ pub struct Ways {
     pub think: bool,
     pub compare: bool,
     pub research: bool,
+    /// They asked for nearly the same thing on several days: it could come by itself.
+    pub automate: bool,
 }
 
 impl Ways {
@@ -66,6 +83,7 @@ impl Ways {
             "think" => self.think,
             "compare" => self.compare,
             "research" => self.research,
+            "automate" => self.automate,
             _ => false,
         }
     }
@@ -107,14 +125,24 @@ impl Ways {
         .into_iter()
         .filter_map(|(open, what)| open.then_some(what))
         .collect();
-        (!open.is_empty()).then(|| {
-            format!(
+        let mut told = String::new();
+        if !open.is_empty() {
+            told = format!(
                 "\nThe person may not know what else Bragnan can do with this request. When one of these would clearly \
                  give them a better answer, end yours with one view:advice, and do not speak of it in the text: {}. Most \
                  answers need none: never after small talk, a simple question, or something you did for them.",
                 open.join("; ")
-            )
-        })
+            );
+        }
+        if self.automate {
+            told.push_str(
+                "\nThe person asked for nearly the same thing on several days lately, and may not know that you can do it by \
+                 yourself at a fixed hour. If a new answer each day or week would serve them, end yours with one view:advice \
+                 whose way is automate, even after a simple question, and whose why says what would come and how often; do \
+                 not speak of it in the text. Not when their message is a remark about an answer, or something to do once.",
+            );
+        }
+        (!told.is_empty()).then_some(told)
     }
 }
 
@@ -155,10 +183,141 @@ pub async fn ways(tx: &mut Tx, features: &On, run: &Run, can: Ways) -> Result<Wa
         return Ok(Ways::default());
     }
     Ok(Ways {
+        automate: can.automate && asked_again(tx, run).await?,
         think: can.think && run.thinking() != Some(Thinking::Deep),
         compare: can.compare,
         research: can.research && run.research.is_none(),
     })
+}
+
+/// A message of the person, among the latest.
+#[derive(sqlx::FromRow)]
+struct Asked {
+    run: Uuid,
+    text: String,
+    /// The day it was sent, where they are.
+    day: Date,
+    /// Under its answer, it was proposed that it comes by itself.
+    proposed: bool,
+}
+
+/// Whether the message of `run` asks for what the person asked for on other days, and nothing does it by itself yet. It is
+/// proposed once for the same thing, whatever they made of it.
+async fn asked_again(tx: &mut Tx, run: &Run) -> Result<bool, Error> {
+    let asked: Vec<Asked> = sqlx::query_as(
+        "SELECT r.id AS run, m.content AS text, (r.created_at AT TIME ZONE u.timezone)::date AS day,
+                r.advice IS NOT DISTINCT FROM 'automate' AS proposed
+           FROM runs r JOIN messages m ON m.id = r.input_message_id
+           JOIN conversations v ON v.id = r.conversation_id JOIN users u ON u.id = r.user_id
+          WHERE r.user_id = app_user() AND r.trigger = 'user' AND r.parent_run_id IS NULL AND r.purpose IS NULL
+            AND r.interprets IS NULL AND NOT r.compared AND v.private IS NULL
+            AND r.created_at > now() - make_interval(days => $2) AND char_length(m.content) <= $3
+          ORDER BY r.id = $1 DESC, r.created_at DESC LIMIT $4",
+    )
+    .bind(run.id)
+    .bind(LOOKED_BACK)
+    .bind(SHORT)
+    .bind(LOOKED_AT)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    // Its own message comes first, unless it is a text they pasted or a private one.
+    if asked.first().is_none_or(|a| a.run != run.id) {
+        return Ok(false);
+    }
+    let done: Vec<String> = sqlx::query_scalar(
+        "SELECT concat_ws(' ', name, description, action_config->>'prompt') FROM automations
+          WHERE user_id = app_user() AND status = 'active'",
+    )
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let texts: Vec<&str> = asked
+        .iter()
+        .map(|a| a.text.as_str())
+        .chain(done.iter().map(String::as_str))
+        .collect();
+    let words = words(tx, &texts).await?;
+    let (said, automated) = words.split_at(asked.len().min(words.len()));
+    let Some((now, before)) = said.split_first() else {
+        return Ok(false);
+    };
+    if now.len() < ENOUGH || automated.iter().any(|a| within(now, a)) {
+        return Ok(false);
+    }
+    let alike: Vec<&Asked> = asked
+        .iter()
+        .skip(1)
+        .zip(before)
+        .filter(|(_, words)| alike(now, words))
+        .map(|(a, _)| a)
+        .collect();
+    let days: BTreeSet<Date> = alike.iter().map(|a| a.day).chain([asked[0].day]).collect();
+    Ok(days.len() >= DAYS && alike.iter().all(|a| !a.proposed))
+}
+
+/// The words of each text that say what it is about: without the empty ones of the person's language, nor their endings.
+async fn words(tx: &mut Tx, texts: &[&str]) -> Result<Vec<BTreeSet<String>>, Error> {
+    let locale: String = sqlx::query_scalar("SELECT locale FROM users WHERE id = app_user()")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let texts: Vec<String> = texts.iter().map(|t| spaced(t)).collect();
+    let words: Vec<Vec<String>> = sqlx::query_scalar(
+        "SELECT tsvector_to_array(to_tsvector($1::regconfig, t)) FROM unnest($2::text[]) WITH ORDINALITY AS x (t, n)
+          ORDER BY n",
+    )
+    .bind(bragnan_memory::lang::ts_config(&locale))
+    .bind(&texts)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(words.into_iter().map(BTreeSet::from_iter).collect())
+}
+
+/// `text` without its numbers and its marks: a date changes each time. What is written without spaces between words is cut
+/// in pairs of letters.
+fn spaced(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut last: Option<char> = None;
+    for c in text.chars() {
+        if joined(c) {
+            if let Some(last) = last {
+                out.extend([' ', last, c, ' ']);
+            }
+            last = Some(c);
+            continue;
+        }
+        last = None;
+        out.push(if c.is_alphabetic() || is_mark(c) { c } else { ' ' });
+    }
+    out
+}
+
+/// Whether both say mostly the same.
+fn alike(a: &BTreeSet<String>, b: &BTreeSet<String>) -> bool {
+    let both = a.intersection(b).count();
+    both >= ENOUGH && both as f32 >= ALIKE * (a.len() + b.len() - both) as f32
+}
+
+/// Whether most of what `a` says is in `b`, which may say much more.
+fn within(a: &BTreeSet<String>, b: &BTreeSet<String>) -> bool {
+    let both = a.intersection(b).count();
+    both >= ENOUGH && both as f32 >= ALIKE * a.len() as f32
+}
+
+/// The person had something made that comes by itself, in the conversation of `run`: the last advice to do so is followed.
+pub async fn automated(tx: &mut Tx, run: Uuid) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE runs SET advice_taken = true
+          WHERE id = (SELECT r.id FROM runs r JOIN runs now ON now.conversation_id = r.conversation_id
+                       WHERE now.id = $1 AND r.advice = 'automate' ORDER BY r.created_at DESC LIMIT 1)",
+    )
+    .bind(run)
+    .execute(&mut **tx)
+    .await
+    .map(|_| ())
+    .map_err(db_err)
 }
 
 /// Keeps what `run` proposed.
@@ -209,16 +368,17 @@ pub async fn taken_by(tx: &mut Tx, next: &Run) -> Result<(), Error> {
 fn pressing(text: &str) -> bool {
     let text = text.to_lowercase();
     PRESSING.iter().any(|word| {
-        // These are written without spaces between words.
-        if word
-            .chars()
-            .all(|c| matches!(c, '\u{3000}'..='\u{9fff}' | '\u{ac00}'..='\u{d7af}'))
-        {
+        if word.chars().all(joined) {
             return text.contains(word);
         }
         text.split(|c: char| !c.is_alphanumeric() && !is_mark(c))
             .any(|w| w == *word)
     })
+}
+
+/// Written without spaces between words, or with endings that stay on them.
+fn joined(c: char) -> bool {
+    matches!(c, '\u{3000}'..='\u{9fff}' | '\u{ac00}'..='\u{d7af}')
 }
 
 /// The vowel signs of Hindi belong to their word.
@@ -261,6 +421,61 @@ mod tests {
         .guide()
         .unwrap_or_default();
         assert!(think.contains("think (") && !think.contains("compare (") && !think.contains("research ("));
+    }
+
+    #[test]
+    fn what_comes_by_itself_is_told_alone_or_with_the_others() {
+        let automate = Ways {
+            automate: true,
+            ..Ways::default()
+        };
+        let alone = automate.guide().unwrap_or_default();
+        assert!(
+            alone.contains("way is automate") && !alone.contains("clearly"),
+            "{alone}"
+        );
+        let both = Ways {
+            think: true,
+            ..automate
+        }
+        .guide()
+        .unwrap_or_default();
+        assert!(
+            both.contains("think (") && both.contains("way is automate"),
+            "{both}"
+        );
+        let answer =
+            "Sunny.\n\n```view:advice\n{\"way\": \"automate\", \"why\": \"Each morning at 7.\"}\n```";
+        assert_eq!(automate.only(answer), answer);
+        assert_eq!(Ways::default().only(answer), "Sunny.");
+    }
+
+    #[test]
+    fn two_messages_are_alike_by_what_they_say() {
+        let words = |text: &str| -> BTreeSet<String> {
+            spaced(&text.to_lowercase())
+                .split_whitespace()
+                .map(str::to_owned)
+                .collect()
+        };
+        assert!(alike(&words("weather Paris"), &words("Weather in Paris, 12/01")));
+        assert!(!alike(&words("weather Paris"), &words("news Paris")));
+        assert!(
+            !alike(&words("continue"), &words("Continue!")),
+            "one word says too little"
+        );
+        // cspell:disable
+        assert!(alike(&words("東京の天気は?"), &words("東京の天気は")));
+        assert!(!alike(&words("東京の天気は?"), &words("明日の予定は?")));
+        // cspell:enable
+        assert!(within(
+            &words("weather Paris"),
+            &words("Each morning, tell me the weather in Paris and Lyon")
+        ));
+        assert!(!within(
+            &words("weather Paris"),
+            &words("Each morning, sum up my email")
+        ));
     }
 
     #[test]

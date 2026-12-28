@@ -297,6 +297,8 @@ its last message, or at once. Until then it keeps a card of its own look beside 
 You do not have to know what Bragnan can do, nor when to choose it. **When something would help, it says so, with a button:**
 
 - **Under an answer**: think longer about a hard question, ask other models when you are still not satisfied, or start a deep research.
+- **When you ask again and again**: nearly the same thing on three different days could come by itself, at the hour you choose. Bragnan proposes it
+  once, and the [automation](../operations/automations.md) starts only when you approve it.
 - **Under your message**: when you write that it is urgent while other requests of yours work, let this one go first.
 
 Nothing happens until you press, and most answers have no advice at all. The button sends a new message in the same conversation: what Bragnan

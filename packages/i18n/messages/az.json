@@ -3257,6 +3257,11 @@
       "about": "Daha çox mənbə ilə xeyli uzun iş.",
       "message": "Bu barədə dərin araşdırma apar."
     },
+    "automate": {
+      "action": "Özü etsin",
+      "about": "Günü və saatı siz seçirsiniz və başlamazdan əvvəl təsdiqləyirsiniz.",
+      "message": "Bunu avtomatlaşdır ki, öz-özünə gəlsin. Bir gün və saat təklif et."
+    },
     "urgent": {
       "said": "Tələsirsiniz? Bu sorğu digərlərindən qabağa keçə bilər.",
       "action": "Qabağa keçsin",
@@ -3264,7 +3269,7 @@
     },
     "setting": {
       "title": "Məsləhətlər",
-      "about": "Bragnan bildiyinizdən daha çox şey edə bilər. Faydası olanda daha uzun düşünməyi, başqa modellərdən soruşmağı, dərin araşdırmaya başlamağı və ya bir sorğunu qabağa keçirməyi təklif edir. Siz basmayınca heç nə baş vermir və ardıcıl beşini cavabsız qoysanız, bir ay dayanır.",
+      "about": "Bragnan bildiyinizdən daha çox şey edə bilər. Faydası olanda daha uzun düşünməyi, başqa modellərdən soruşmağı, dərin araşdırmaya başlamağı və ya bir sorğunu qabağa keçirməyi təklif edir. Siz basmayınca heç nə baş vermir və ardıcıl beşini cavabsız qoysanız, bir ay dayanır. Təkrar-təkrar istənilən işi özü etməyi də təklif edir.",
       "label": "Faydası olanda mənə məsləhət ver"
     }
   },
@@ -13855,7 +13860,7 @@
       },
       "feature_advice": {
         "name": "Cavabın altında məsləhətlər",
-        "about": "Faydası olanda Bragnan daha uzun düşünməyi, başqa modellərdən soruşmağı, dərin araşdırmaya başlamağı və ya təcili sorğunu qabağa keçirməyi təklif edir. Qərarı insan verir və bunu özü üçün söndürə bilər.",
+        "about": "Faydası olanda Bragnan daha uzun düşünməyi, başqa modellərdən soruşmağı, dərin araşdırmaya başlamağı və ya təcili sorğunu qabağa keçirməyi təklif edir. Qərarı insan verir və bunu özü üçün söndürə bilər. Təkrar-təkrar istənilən işi özü etməyi də təklif edir.",
         "value_on": "Aktiv: insanlara məsləhət verilir, qərarı özləri verirlər",
         "value_off": "Deaktiv: heç nə təklif olunmur"
       },

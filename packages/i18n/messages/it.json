@@ -3257,6 +3257,11 @@
       "about": "Un lavoro molto più lungo, con più fonti.",
       "message": "Fai una ricerca approfondita su questo."
     },
+    "automate": {
+      "action": "Farlo da solo",
+      "about": "Scegli il giorno e l’ora, e approvi prima che cominci.",
+      "message": "Fanne un’automazione, così arriva da sola. Proponi un giorno e un’ora."
+    },
     "urgent": {
       "said": "Hai fretta? Questa richiesta può passare prima delle altre.",
       "action": "Falla passare prima",
@@ -3264,7 +3269,7 @@
     },
     "setting": {
       "title": "Consigli",
-      "about": "Bragnan sa fare più di quanto forse immagini. Quando può essere utile, propone di pensarci più a lungo, di chiedere ad altri modelli, di avviare una ricerca approfondita o di far passare prima una richiesta. Non succede nulla finché non premi, e smette per un mese quando ne ignori cinque di fila.",
+      "about": "Bragnan sa fare più di quanto forse immagini. Quando può essere utile, propone di pensarci più a lungo, di chiedere ad altri modelli, di avviare una ricerca approfondita o di far passare prima una richiesta. Non succede nulla finché non premi, e smette per un mese quando ne ignori cinque di fila. Propone anche di fare da solo ciò che viene chiesto più e più volte.",
       "label": "Consigliami quando può essere utile"
     }
   },
@@ -13855,7 +13860,7 @@
       },
       "feature_advice": {
         "name": "Consigli sotto una risposta",
-        "about": "Quando può essere utile, Bragnan propone di pensarci più a lungo, di chiedere ad altri modelli, di avviare una ricerca approfondita o di far passare prima una richiesta urgente. La persona decide, e può disattivarli per sé.",
+        "about": "Quando può essere utile, Bragnan propone di pensarci più a lungo, di chiedere ad altri modelli, di avviare una ricerca approfondita o di far passare prima una richiesta urgente. La persona decide, e può disattivarli per sé. Propone anche di fare da solo ciò che viene chiesto più e più volte.",
         "value_on": "Attivo: le persone ricevono consigli e decidono",
         "value_off": "Disattivo: non viene proposto nulla"
       },

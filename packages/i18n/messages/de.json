@@ -3257,6 +3257,11 @@
       "about": "Eine viel längere Arbeit mit mehr Quellen.",
       "message": "Mach dazu eine Deep Research."
     },
+    "automate": {
+      "action": "Von selbst erledigen",
+      "about": "Du wählst Tag und Uhrzeit und stimmst zu, bevor es losgeht.",
+      "message": "Mach daraus eine Automation, damit es von selbst kommt. Schlag einen Tag und eine Uhrzeit vor."
+    },
     "urgent": {
       "said": "Eilig? Diese Anfrage kann vor deinen anderen drankommen.",
       "action": "Zuerst drannehmen",
@@ -3264,7 +3269,7 @@
     },
     "setting": {
       "title": "Tipps",
-      "about": "Bragnan kann mehr, als du vielleicht weißt. Wenn es hilft, schlägt es vor, länger nachzudenken, andere Modelle zu fragen, eine Deep Research zu starten oder eine Anfrage zuerst dranzunehmen. Es passiert nichts, bis du drückst, und es hört für einen Monat auf, wenn du fünf hintereinander liegen lässt.",
+      "about": "Bragnan kann mehr, als du vielleicht weißt. Wenn es hilft, schlägt es vor, länger nachzudenken, andere Modelle zu fragen, eine Deep Research zu starten oder eine Anfrage zuerst dranzunehmen. Es passiert nichts, bis du drückst, und es hört für einen Monat auf, wenn du fünf hintereinander liegen lässt. Es schlägt auch vor, von selbst zu erledigen, worum immer wieder gebeten wird.",
       "label": "Gib mir Tipps, wenn es hilft"
     }
   },
@@ -13855,7 +13860,7 @@
       },
       "feature_advice": {
         "name": "Tipps unter einer Antwort",
-        "about": "Wenn es hilft, schlägt Bragnan vor, länger nachzudenken, andere Modelle zu fragen, eine Deep Research zu starten oder eine dringende Anfrage zuerst dranzunehmen. Die Person entscheidet und kann es für sich ausschalten.",
+        "about": "Wenn es hilft, schlägt Bragnan vor, länger nachzudenken, andere Modelle zu fragen, eine Deep Research zu starten oder eine dringende Anfrage zuerst dranzunehmen. Die Person entscheidet und kann es für sich ausschalten. Es schlägt auch vor, von selbst zu erledigen, worum immer wieder gebeten wird.",
         "value_on": "Ein: Personen bekommen Tipps und entscheiden selbst",
         "value_off": "Aus: Es wird nichts vorgeschlagen"
       },

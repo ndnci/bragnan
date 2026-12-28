@@ -59,6 +59,32 @@ test("an answer chosen is the next message, once", async ({ page }) => {
   expect(JSON.stringify((await sent())[1])).toContain("Sunday");
 });
 
+test("an answer that needs something asks for it before it is sent", async ({ page }) => {
+  const sent = await sentFrom(page);
+  await show(
+    page,
+    view("choices", {
+      question: "How do we go on?",
+      options: [
+        { label: "I give you my email", recommended: true, asks: [{ label: "Email address", type: "text" }] },
+        { label: "Later" },
+      ],
+    }),
+  );
+  await card(page).getByRole("button", { name: "I give you my email" }).click();
+  const field = card(page).getByRole("textbox", { name: "Email address" });
+  await expect(field).toBeFocused();
+  expect((await sent()).length).toBe(1);
+  const send = card(page).getByRole("button", { name: "Send" });
+  await expect(send).toBeDisabled();
+  await field.fill("ada@example.test");
+  await send.click();
+  await expect.poll(async () => (await sent()).length).toBe(2);
+  expect(JSON.stringify((await sent())[1])).toContain(
+    "I give you my email\\nEmail address: ada@example.test",
+  );
+});
+
 test("what the assistant advises comes first, and one's own answer is welcome", async ({ page }) => {
   const sent = await sentFrom(page);
   await show(
@@ -70,7 +96,7 @@ test("what the assistant advises comes first, and one's own answer is welcome", 
     }),
   );
   const answers = card(page).getByRole("group", { name: "Which day?" }).getByRole("button");
-  await expect(answers).toHaveText(["SundayRecommended", "Friday", "Another answer…"]);
+  await expect(answers).toHaveText(["Sunday Recommended", "Friday", "Another answer…"]);
   await answers.last().click();
   const send = card(page).getByRole("button", { name: "Send" });
   await expect(send).toBeDisabled();

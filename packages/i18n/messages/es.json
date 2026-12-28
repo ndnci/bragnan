@@ -3257,6 +3257,11 @@
       "about": "Un trabajo mucho más largo, con más fuentes.",
       "message": "Haz una investigación profunda sobre esto."
     },
+    "automate": {
+      "action": "Hacerlo solo",
+      "about": "Eliges el día y la hora, y das tu aprobación antes de que empiece.",
+      "message": "Conviértelo en una automatización, para que llegue solo. Propón un día y una hora."
+    },
     "urgent": {
       "said": "¿Tienes prisa? Esta solicitud puede ir antes que las demás.",
       "action": "Que vaya primero",
@@ -3264,7 +3269,7 @@
     },
     "setting": {
       "title": "Consejos",
-      "about": "Bragnan puede hacer más de lo que quizá sabes. Cuando puede ayudar, propone pensar más tiempo, preguntar a otros modelos, iniciar una investigación profunda o dejar que una solicitud vaya primero. No pasa nada hasta que pulsas, y deja de hacerlo durante un mes si dejas cinco seguidos.",
+      "about": "Bragnan puede hacer más de lo que quizá sabes. Cuando puede ayudar, propone pensar más tiempo, preguntar a otros modelos, iniciar una investigación profunda o dejar que una solicitud vaya primero. No pasa nada hasta que pulsas, y deja de hacerlo durante un mes si dejas cinco seguidos. También propone hacer por sí solo lo que se pide una y otra vez.",
       "label": "Aconséjame cuando pueda ayudar"
     }
   },
@@ -13855,7 +13860,7 @@
       },
       "feature_advice": {
         "name": "Consejos bajo una respuesta",
-        "about": "Cuando puede ayudar, Bragnan propone pensar más tiempo, preguntar a otros modelos, iniciar una investigación profunda o dejar que una solicitud urgente vaya primero. La persona decide, y puede desactivarlo para sí misma.",
+        "about": "Cuando puede ayudar, Bragnan propone pensar más tiempo, preguntar a otros modelos, iniciar una investigación profunda o dejar que una solicitud urgente vaya primero. La persona decide, y puede desactivarlo para sí misma. También propone hacer por sí solo lo que se pide una y otra vez.",
         "value_on": "Activado: las personas reciben consejos y deciden",
         "value_off": "Desactivado: no se propone nada"
       },
