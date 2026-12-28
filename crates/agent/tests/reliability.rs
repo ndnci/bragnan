@@ -34,12 +34,14 @@ enum Reply {
     /// A call cut in the middle of its arguments.
     CutCall(&'static str, &'static str),
     Call(&'static str, Value),
+    /// Words, then a call.
+    SayCall(&'static str, &'static str, Value),
     /// Several calls in one turn.
     Calls(Vec<(&'static str, Value)>),
     /// A status, and the seconds in its `Retry-After`.
     Fail(u16, Option<u32>),
 }
-use Reply::{Call, Calls, Cut, CutCall, Fail, Say};
+use Reply::{Call, Calls, Cut, CutCall, Fail, Say, SayCall};
 
 /// What a model answers to its n-th request (from 0), given the request.
 type Script = Box<dyn Fn(usize, &Value) -> Reply + Send + Sync>;
@@ -92,6 +94,10 @@ async fn answer(State(models): State<Models>, Path(name): Path<String>, body: St
             "function": { "name": tool, "arguments": args } }] }),
         Call(tool, args) => json!({ "tool_calls": [{ "index": 0, "id": format!("call_{n}"),
             "function": { "name": tool, "arguments": args.to_string() } }] }),
+        SayCall(text, tool, args) => {
+            json!({ "content": text, "tool_calls": [{ "index": 0, "id": format!("call_{n}"),
+            "function": { "name": tool, "arguments": args.to_string() } }] })
+        }
         Calls(calls) => json!({ "tool_calls": calls.into_iter().enumerate().map(|(i, (tool, args))| json!({
             "index": i, "id": format!("call_{n}_{i}"),
             "function": { "name": tool, "arguments": args.to_string() } })).collect::<Vec<_>>() }),
@@ -1600,6 +1606,44 @@ async fn a_view_that_cannot_be_drawn_is_written_again_once() {
     assert_eq!(r.status, "succeeded");
     assert_eq!(w.answer(&r).await, WRONG);
     assert_eq!(w.models.hits("main"), 4);
+}
+
+#[tokio::test]
+async fn a_line_break_before_an_action_is_not_shown_as_an_answer() {
+    let find = || json!({ "query": "tyres" });
+    let w = world(vec![(
+        "main",
+        Box::new(move |n, _| match n {
+            0 => SayCall("\n\n", "recall", find()),
+            1 => SayCall("I look further.", "recall", json!({ "query": "winter tyres" })),
+            2 => SayCall(" \n", "recall", json!({ "query": "summer tyres" })),
+            _ => Say("\nHere they are."),
+        }),
+    )])
+    .await;
+    w.provider("main").await;
+    let mut told = sqlx::postgres::PgListener::connect_with(w.db.system())
+        .await
+        .unwrap();
+    told.listen(bragnan_agent::protocol::DELTAS_CHANNEL)
+        .await
+        .unwrap();
+    let r = w.run("find my tyres", FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.models.hits("main"), 4);
+    let mut shown = Vec::new();
+    while let Ok(piece) = tokio::time::timeout(Duration::from_secs(1), told.recv()).await {
+        let piece: Value = serde_json::from_str(piece.unwrap().payload()).unwrap();
+        shown.push(piece["data"]["text"].as_str().unwrap().to_owned());
+    }
+    // Nothing before its first words, and what it says after an action is a paragraph of its own.
+    assert_eq!(shown[0], "I look further.", "{shown:?}");
+    assert!(shown.iter().all(|piece| !piece.trim().is_empty()), "{shown:?}");
+    assert_eq!(
+        shown.concat().split_whitespace().collect::<Vec<_>>().join(" "),
+        "I look further. Here they are."
+    );
+    assert!(shown[1].starts_with("\n\n"), "{shown:?}");
 }
 
 #[tokio::test]

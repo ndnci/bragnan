@@ -817,6 +817,12 @@ fn spoke_already(messages: &[ChatMessage]) -> bool {
         })
 }
 
+/// Whether a reply says something yet. Some models send a line break before they call a tool or think: shown as
+/// it comes, it would be an answer with nothing in it.
+fn speaks(text: &str) -> bool {
+    text.contains(|c: char| !c.is_whitespace())
+}
+
 /// Splits text into NOTIFY-sized pieces on character boundaries.
 fn chunks(text: &str, max_bytes: usize) -> Vec<&str> {
     let mut out = Vec::new();
@@ -3527,7 +3533,7 @@ impl AgentLoop<'_> {
                 tokio::select! {
                     () = self.stop.heard.cancelled() => {
                         if let Err(e) = self.stop.by_person() {
-                            if self.publish_deltas { flush(self.db, run.id, &mut pending).await; }
+                            if self.publish_deltas && speaks(&text) { flush(self.db, run.id, &mut pending).await; }
                             return Err(e);
                         }
                         cancelled = true;
@@ -3536,12 +3542,12 @@ impl AgentLoop<'_> {
                     item = stream.next() => match item {
                         None => break,
                         Some(Ok(ChatEvent::Delta(t))) => {
-                            if apart && !t.is_empty() {
-                                apart = false;
-                                pending.push_str("\n\n");
-                            }
                             text.push_str(&t);
                             pending.push_str(&t);
+                            if apart && speaks(&text) {
+                                apart = false;
+                                pending.insert_str(0, "\n\n");
+                            }
                             if before.len() + text.len() > MAX_REPLY_CHARS { break; }
                         }
                         Some(Ok(ChatEvent::ToolCall { id, name, arguments, signature })) => {
@@ -3564,13 +3570,14 @@ impl AgentLoop<'_> {
                 }
                 if self.publish_deltas
                     && !pending.is_empty()
+                    && speaks(&text)
                     && (pending.len() > 400 || last_flush.elapsed() >= DELTA_FLUSH)
                 {
                     flush(self.db, run.id, &mut pending).await;
                     last_flush = Instant::now();
                 }
             }
-            if self.publish_deltas {
+            if self.publish_deltas && speaks(&text) {
                 flush(self.db, run.id, &mut pending).await;
             }
             let produced = !text.is_empty() || !calls.is_empty();

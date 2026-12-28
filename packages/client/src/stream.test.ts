@@ -84,6 +84,17 @@ describe("run view", () => {
     expect(at({ title: "Car", apart: "Tyres", learned: true })?.learned).toBe(true);
   });
 
+  it("has no answer yet when all that came is a line break", () => {
+    const delta = (v: typeof emptyRun, text: string, whole?: boolean) =>
+      applyEvent(v, "message.delta", JSON.stringify({ text, whole }));
+    expect(delta(emptyRun, "\n\n").text).toBe("");
+    expect(delta(emptyRun, " \n", true).text).toBe("");
+    const blank = JSON.stringify({ payload: { role: "agent", content: "\n\n" } });
+    expect(applyEvent(emptyRun, "message.created", blank).text).toBe("");
+    // Between two words, it is part of what is written.
+    expect(delta(delta(delta(emptyRun, "Hello"), "\n\n"), "world").text).toBe("Hello\n\nworld");
+  });
+
   it("streams the answer, lists actions and approvals, and ends with the saved message", () => {
     const ev = (name: string, payload: unknown) => JSON.stringify({ payload });
     let v = emptyRun;

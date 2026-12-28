@@ -212,7 +212,8 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
   }
   if (event === "message.delta") {
     const text = str(parsed.text) ?? "";
-    if (!text) return v;
+    // A line break before the first word is no answer yet.
+    if (!text || (!v.text && !text.trim())) return v;
     // A piece to add, or all of it so far for somebody who comes in the middle of it.
     return {
       ...v,
@@ -226,7 +227,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       // Instructions the person added while it worked do not replace the answer.
       if (p.role === "user") return v;
       const content = str(p.content);
-      return content ? { ...v, text: content } : v;
+      return content?.trim() ? { ...v, text: content } : v;
     }
     case "context.routed":
       return { ...v, filed: filed(p) };

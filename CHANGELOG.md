@@ -23,6 +23,10 @@ its Conventional Commits.
 - When a website refuses it without saying why, Bragnan now tells you that a way out exists, for the case where your server's address is what is
   blocked.
 
+### Answers
+- **Fixed:** an empty **Answer** card could show while Bragnan was still working. Some models send a line break before they act or think, and it was
+  taken for the beginning of the answer. The card now comes with the first word.
+
 ## 0.23.0 — 2026-12-28
 
 ### Bragnan tells you what would help
