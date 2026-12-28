@@ -612,7 +612,9 @@
         "until": "{date} tarixinə qədər.",
         "takeBack": "Geri götür",
         "takeBackOf": "Geri götür: {action}",
-        "service": "{service} ilə hər şey"
+        "service": "{service} ilə hər şey",
+        "everything": "Hər şey, hansı fəaliyyət olursa olsun",
+        "noDoubt": "Bundan əvvəl ikinci baxış yoxdur: {action}"
       },
       "find": {
         "words": "Bir əməliyyat tap",
@@ -1980,6 +1982,7 @@
         "low": "Zərərsiz: sizdən soruşmadan işləyir, başqa qərar vermədiyiniz halda.",
         "sensitive": "Əvvəlcə sizdən soruşur. Siz bir müddət və ya həmişəlik icazə verə bilərsiniz.",
         "critical": "Hər dəfə soruşur: onu həmişəlik icazə vermək olmaz.",
+        "free": "Bu, nəyisə göndərə, xərcləyə və ya həmişəlik silə bilər. Burada Bragnan bunu sizdən soruşmadan edə bilər və bu dəfə şübhə üzündən soruşur.",
         "service": "Qoşulduğunuz xidmətdə bir şeyi daimi olaraq dəyişdirə və ya silə bilər. Əvvəlcə sizdən soruşur; daha uzun müddətə də icazə verə bilərsiniz."
       },
       "titleSeveral": "İcazə ver: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Həmişə",
         "anyAddress": "Sayt nə olursa olsun, istənilən ünvan.",
         "sameAction": "Bunu etmək istədiyi hər dəfə: {action}.",
+        "noDoubt": "Bundan əvvəl ikinci baxış yoxdur: {action}.",
+        "noDoubtAbout": "Bragnan yenə də bir sirr çıxmazdan əvvəl və ya onu yönləndirmək üçün yaradılmış mətndən sonra soruşur.",
         "alwaysAbout": "Bunu Mənim Bragnan-da, İcazələr altında geri götürə bilərsiniz.",
+        "whatever": "Hər şey, hansı fəaliyyət olursa olsun",
+        "whateverAbout": "O, ödəniş etməzdən əvvəl, seyfinizin sirrini istifadə etməzdən əvvəl, nəyisə həmişəlik silməzdən əvvəl və ya kompüterinizdə hərəkət etməzdən əvvəl, həmçinin həmişə soruşulması tələb olunan bir neçə əməliyyat üçün də yenə də soruşur. Administrator İdarəetmə, Muxtariyyət bölməsində hər şeyə daimi icazə verə bilər.",
         "everything": "{service} ilə hər şey",
         "everythingAbout": "{service}-in hər bir hərəkəti, hətta geri qaytarıla bilməyənlər belə.",
         "everythingAlways": "{service}-in bütün hərəkətləri, bir şeyi məhv etdiyini söylədiyi hərəkətlər istisna olmaqla. Bunu Mənim Bragnan-da, İcazələr altında geri götürə bilərsiniz.",

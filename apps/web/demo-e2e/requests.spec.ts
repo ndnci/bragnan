@@ -737,6 +737,43 @@ test("everything of a service is not allowed for good from an action that destro
   await expect(always.last()).toContainText("the service says that this action destroys something");
 });
 
+test("after a doubt, an answer can count for longer too", async ({ page }) => {
+  const doubt: Event = [
+    "approval.requested",
+    {
+      approval_id: "a3",
+      tool: "mail_send",
+      title: "Send an email",
+      risk: "critical",
+      summary: "To Sam Rivera <sam@example.org>",
+      can_remember: true,
+      reason: "second_opinion",
+      reason_detail: "You did not name Sam.",
+      expires_at: 4_000_000_000,
+    },
+  ];
+  await ask(page, [...started, doubt, ["run.status", { status: "waiting_user" }]]);
+  const card = page.getByTestId("approval-card");
+  await expect(card.getByTestId("approval-why")).toContainText("You did not name Sam.");
+  await card.getByRole("button", { name: "For longer" }).click();
+  const answers = page.getByTestId("approval-longer").getByRole("menuitem");
+  await expect(answers).toHaveText([
+    /^This time/,
+    /^Until this request/,
+    /^For an hour/,
+    /^Always/,
+    // Everything, never for good.
+    /^Until this request/,
+    /^For an hour/,
+  ]);
+  const covers = page.getByTestId("approval-longer").getByRole("group");
+  await expect(covers.first()).toContainText("No second look before this: Send an email.");
+  await expect(covers.last()).toContainText("Everything, whatever the action");
+  await expect(covers.last()).toContainText("It still asks before it pays");
+  // All of it is seen at once.
+  await expect(answers.last()).toBeInViewport({ ratio: 1 });
+});
+
 /** Three changes at one service, each with a screen of its own (ADR-0165). */
 const withScreens: Event[] = [
   ...started,

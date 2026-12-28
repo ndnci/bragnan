@@ -612,7 +612,9 @@
         "until": "Hasta el {date}.",
         "takeBack": "Revoca",
         "takeBackOf": "Revoca: {action}",
-        "service": "Todo con {service}"
+        "service": "Todo con {service}",
+        "everything": "Todo, sea cual sea la acción",
+        "noDoubt": "Sin una segunda revisión antes de esto: {action}"
       },
       "find": {
         "words": "Buscar una acción",
@@ -1980,6 +1982,7 @@
         "low": "Inofensivo: se ejecuta sin preguntarte, salvo que hayas decidido otra cosa.",
         "sensitive": "Primero te pregunta. También puedes permitirlo por un tiempo o de forma permanente.",
         "critical": "Te pregunta cada vez: no se puede permitir para siempre.",
+        "free": "Puede enviar, gastar o eliminar algo de forma permanente. Aquí Bragnan puede hacerlo sin preguntarte, y esta vez pregunta por una duda.",
         "service": "Puede cambiar o eliminar algo definitivamente en el servicio que conectaste. Te lo pregunta primero; también puedes permitirlo por más tiempo."
       },
       "titleSeveral": "¿Permitir: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Siempre",
         "anyAddress": "Cualquier dirección, sea cual sea el sitio.",
         "sameAction": "Cada vez que quiera hacer esto: {action}.",
+        "noDoubt": "Sin una segunda revisión antes de esto: {action}.",
+        "noDoubtAbout": "Bragnan sigue preguntando antes de que salga un secreto, o después de un texto hecho para dirigirlo.",
         "alwaysAbout": "Puedes revocarlo en Mi Bragnan, en Permisos.",
+        "whatever": "Todo, sea cual sea la acción",
+        "whateverAbout": "Sigue preguntando antes de pagar, usar un secreto de tu bóveda, eliminar algo definitivamente o actuar en tu ordenador, y también para las pocas acciones que siempre preguntan. Un administrador puede permitirlo todo de forma permanente en Administración, Autonomía.",
         "everything": "Todo con {service}",
         "everythingAbout": "Cada acción de {service}, incluso una que no se pueda deshacer.",
         "everythingAlways": "Cada acción de {service}, excepto aquellas que dice que destruyen algo. Puedes revocarlo en Mi Bragnan, en Permisos.",

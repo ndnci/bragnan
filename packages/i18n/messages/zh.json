@@ -612,7 +612,9 @@
         "until": "直到{date}。",
         "takeBack": "收回",
         "takeBackOf": "收回：{action}",
-        "service": "与{service}相关的一切"
+        "service": "与{service}相关的一切",
+        "everything": "一切，无论何种操作",
+        "noDoubt": "执行此操作前无需再次确认：{action}"
       },
       "find": {
         "words": "查找操作",
@@ -1980,6 +1982,7 @@
         "low": "无害：除非您另有决定，否则无需询问即可运行。",
         "sensitive": "它会先询问您。您也可以允许它一段时间或永久允许。",
         "critical": "每次都会询问：无法永久允许。",
+        "free": "它可能会发送、花费或永久删除某些内容。在这里，Bragnan 可以在不询问您的情况下执行，这次询问是因为存在疑虑。",
         "service": "它可能会永久更改或删除您所连接服务中的某些内容。它会先询问您；您也可以允许它更长时间地执行。"
       },
       "titleSeveral": "允许：{action}？(×{count})",
@@ -2100,7 +2103,11 @@
         "always": "始终",
         "anyAddress": "任何地址，无论是什么网站。",
         "sameAction": "每次它想要执行此操作时：{action}。",
+        "noDoubt": "执行此操作前无需再次确认：{action}。",
+        "noDoubtAbout": "但在机密外泄前，或在收到用于引导它的文本后，Bragnan 仍会询问。",
         "alwaysAbout": "您可以在“我的 Bragnan”的“权限”下收回。",
+        "whatever": "一切，无论何种操作",
+        "whateverAbout": "它仍会在付款、使用您保险库中的密钥、永久删除某些内容或在您的计算机上执行操作之前询问，对于少数始终会询问的操作也是如此。管理员可以在“管理”的“自主性”中永久允许所有操作。",
         "everything": "与{service}相关的一切",
         "everythingAbout": "{service}的每一个操作，即使是无法撤销的。",
         "everythingAlways": "{service}的每一个操作，除了那些它说会销毁某些内容的操作。您可以在“我的 Bragnan”的“权限”下收回。",

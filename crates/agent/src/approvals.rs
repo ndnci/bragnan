@@ -149,8 +149,12 @@ pub struct Approval {
 
 impl Approval {
     /// Whether the answer may count for longer than this call. A critical one asks every time, unless it goes to a
-    /// service the person connected (ADR-0225).
+    /// service the person connected (ADR-0225). After a doubt it only says that no second look is needed: what the
+    /// rules ask about is still asked.
     pub fn can_remember(&self) -> bool {
+        if self.reason.as_deref() == Some(SECOND_OPINION) {
+            return self.question.is_none();
+        }
         (self.risk != Risk::Critical.as_str() || self.service_id.is_some())
             && self.question.is_none()
             && !self.reason.as_deref().is_some_and(alone)
@@ -160,6 +164,7 @@ impl Approval {
     pub fn kind(&self) -> Kind {
         match self.reason.as_deref() {
             Some(UNKNOWN_ADDRESS) => Kind::Addresses,
+            Some(SECOND_OPINION) => Kind::Doubt(self.tool.clone()),
             _ => Kind::Tool(self.tool.clone()),
         }
     }
@@ -235,6 +240,8 @@ pub struct Answer {
     pub all: bool,
     /// Beyond this call, it is about everything of the connected service (ADR-0225).
     pub service: bool,
+    /// Beyond this call, it is about whatever could be allowed one by one: for this request or an hour.
+    pub everything: bool,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -874,6 +881,7 @@ pub async fn decide(
         remember,
         all: false,
         service: false,
+        everything: false,
     };
     answer(db, scope, id, said, def).await
 }
@@ -927,10 +935,14 @@ pub async fn answer(
     if remember == Remember::Site && current.site.is_none() {
         return Err(Error::field("remember", "invalid"));
     }
+    if said.everything && (said.service || !matches!(remember, Remember::Request | Remember::Hour)) {
+        return Err(Error::field("everything", "invalid"));
+    }
     // Everything of its service, for longer than this call.
     let whole = current.service_id.filter(|_| said.service);
     if said.service && remember != Remember::Once {
-        if whole.is_none() || remember == Remember::Site {
+        // After a doubt, the question is not whether the service is allowed.
+        if whole.is_none() || remember == Remember::Site || matches!(current.kind(), Kind::Doubt(_)) {
             return Err(Error::field("service", "invalid"));
         }
         // What the service says destroys something is allowed by itself.
@@ -947,6 +959,9 @@ pub async fn answer(
     match (reach, whole) {
         (Some(reach), Some(service)) => {
             grants::give(&mut tx, scope, &Kind::Service(service), None, reach).await?;
+        }
+        (Some(reach), None) if said.everything => {
+            grants::give(&mut tx, scope, &Kind::Everything, None, reach).await?;
         }
         (Some(reach), None) => allow(&mut tx, scope, &current, reach, def).await?,
         (None, _) => {}
@@ -1019,6 +1034,10 @@ async fn allow(
     reach: Reach,
     def: Option<&ToolDef>,
 ) -> Result<(), Error> {
+    // The tool runs already: only the second look goes.
+    if let kind @ Kind::Doubt(_) = a.kind() {
+        return grants::give(tx, scope, &kind, a.tool_title.as_deref(), reach).await;
+    }
     // Whether the tool would ask by its own rule, whatever the request read.
     let by_rule = match def {
         Some(def) => {
