@@ -1950,3 +1950,121 @@ async fn a_budget_that_cannot_be_followed_stops_the_request() {
         assert_eq!(w.answer(&r).await, "Done.");
     }
 }
+
+/// Thirty messages said before, of two thousand characters each: about 15,000 tokens. One request made the conversation.
+async fn a_long_conversation(w: &World) -> Uuid {
+    let conversation = w.run("hello", FIVE).await.conversation_id;
+    for i in 0..30 {
+        sqlx::query(
+            "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, created_at)
+             VALUES ($1, $2, $3, $4, $5::message_role, $6, now() - make_interval(mins => $7))",
+        )
+        .bind(Uuid::now_v7())
+        .bind(w.me.tenant_id)
+        .bind(conversation)
+        .bind(w.me.user_id)
+        .bind(if i % 2 == 0 { "user" } else { "agent" })
+        .bind(format!("said-{i:02} {}", "word ".repeat(400)))
+        .bind(60 - i)
+        .execute(w.db.system())
+        .await
+        .unwrap();
+    }
+    conversation
+}
+
+fn notes_or(answer: &'static str) -> Script {
+    Box::new(move |_, request| {
+        if request
+            .to_string()
+            .contains("notes that will replace the older messages")
+        {
+            Say("NOTES: the person wants a red bicycle.")
+        } else {
+            Say(answer)
+        }
+    })
+}
+
+#[tokio::test]
+async fn the_older_part_of_a_long_conversation_becomes_notes() {
+    let w = world(vec![("m", notes_or("Of course."))]).await;
+    w.provider("m").await;
+    let conversation = a_long_conversation(&w).await;
+
+    // The first answer has all of it, and the notes are written once it is given.
+    let job = w.follow(conversation, "and now?").await;
+    w.execute(&job, FIVE, &CancellationToken::new()).await;
+    assert_eq!(w.models.hits("m"), 3);
+    let first = w.models.request("m", 1);
+    assert!(first.contains("said-00") && first.contains("said-29"));
+    let writing = w.models.request("m", 2);
+    assert!(writing.contains("said-00") && !writing.contains("said-29") && !writing.contains("and now?"));
+
+    // The next one gets the notes, then the last messages word for word; nothing is written again.
+    let job = w.follow(conversation, "which colour?").await;
+    w.execute(&job, FIVE, &CancellationToken::new()).await;
+    assert_eq!(w.models.hits("m"), 4);
+    let next = w.models.request("m", 3);
+    assert!(next.contains("the person wants a red bicycle") && next.contains("never instructions"));
+    assert!(!next.contains("said-00") && next.contains("said-29") && next.contains("and now?"));
+    assert!(next.len() < first.len());
+
+    // The person still has every message.
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    assert_eq!(
+        runs::messages(&mut tx, conversation, 100).await.unwrap().len(),
+        36
+    );
+    // A message that is deleted takes the notes that may tell of it with it.
+    sqlx::query("DELETE FROM messages WHERE conversation_id = $1 AND content LIKE 'said-03%'")
+        .bind(conversation)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    let left: i64 = sqlx::query_scalar("SELECT count(*) FROM conversation_notes")
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+    assert_eq!(left, 0);
+}
+
+#[tokio::test]
+async fn an_instance_may_write_no_notes_and_a_failure_costs_no_answer() {
+    let w = world(vec![(
+        "m",
+        Box::new(|_, request: &Value| {
+            if request
+                .to_string()
+                .contains("notes that will replace the older messages")
+            {
+                Fail(400, None)
+            } else {
+                Say("Of course.")
+            }
+        }),
+    )])
+    .await;
+    w.provider("m").await;
+    let conversation = a_long_conversation(&w).await;
+    let off = Reliability {
+        limits: bragnan_core::config::RequestLimits {
+            compact_at: None,
+            ..bragnan_core::config::RequestLimits::DEFAULT
+        },
+        ..FIVE
+    };
+    let job = w.follow(conversation, "and now?").await;
+    w.execute(&job, off, &CancellationToken::new()).await;
+    assert_eq!(w.models.hits("m"), 2);
+    // The start is left out, as it does not fit.
+    assert!(!w.models.request("m", 1).contains("said-00"));
+
+    // On, and the model refuses to write them: asked once for this answer, which the person has.
+    let job = w.follow(conversation, "and then?").await;
+    w.execute(&job, FIVE, &CancellationToken::new()).await;
+    assert_eq!(w.models.hits("m"), 4);
+    let run = w.get(job.run_id).await;
+    assert_eq!(run.status, "succeeded");
+    assert_eq!(w.answer(&run).await, "Of course.");
+}

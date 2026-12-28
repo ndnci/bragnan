@@ -13577,6 +13577,15 @@
         "value_1": "Enintään kerran",
         "value_off": "Ei koskaan: pyyntö odottaa aina"
       },
+      "compaction": {
+        "name": "Pitkät keskustelut",
+        "about": "Mitä enemmän keskustelua mallille lähetetään, sitä enemmän jokainen viesti maksaa ja vastauksista tulee epätarkempia. Tietyn koon jälkeen Bragnan korvaa vanhemman osan muistiinpanoilla ja säilyttää viimeiset viestit sanatarkasti; se tekee saman pitkän pyynnön työlle. Mitään ei poisteta: ihmiset näkevät edelleen jokaisen viestin.",
+        "value": "Vanhemman osan muistiinpanot",
+        "value_on": "Päällä (suositeltu)",
+        "value_off": "Pois: pitkän keskustelun alkua ei enää lähetetä, ja pitkät pyynnöt maksavat enemmän",
+        "ktokens": "Kuinka monesta tuhannesta tokenista alkaen",
+        "ktokensHint": "60 sopii useimpiin käyttötarkoituksiin. Suurempi säilyttää enemmän tarkkoja sanoja, ja jokainen pitkän keskustelun viesti maksaa enemmän. Malli, joka ottaa vähemmän vastaan, saa muistiinpanot aiemmin."
+      },
       "thinking": {
         "name": "Valinta, kuinka paljon Bragnan ajattelee",
         "about": "Voivatko ihmiset pyytää nopeaa vastausta tai syvällisempää ajattelua viesti kerrallaan kirjoittajan +-valikossa. Syvällisempi ajattelu on hitaampaa ja maksaa enemmän. Ilman valintaa jokainen malli ajattelee kuten tavallisesti.",

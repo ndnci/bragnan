@@ -402,6 +402,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.requests",
       "options.units.request_limits",
       "options.units.research",
+      "options.units.compaction",
       "options.units.thinking",
       "options.units.model_retries",
       "options.units.model_failover",

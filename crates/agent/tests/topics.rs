@@ -58,9 +58,13 @@ async fn a_request_sent_alone_has_what_was_said_in_the_topic_it_joins() {
     assert_ne!(alone.conversation_id, first.conversation_id);
     let mut tx = db.scoped(ada).await.unwrap();
     let contents = |all: Vec<runs::Message>| all.into_iter().map(|m| m.content).collect::<Vec<_>>();
-    let without = contents(runs::history(&mut tx, &alone, None, 20).await.unwrap());
+    let without = contents(runs::history(&mut tx, &alone, None, None, 20).await.unwrap());
     assert_eq!(without, ["Which roses grow in the shade?"]);
-    let with = contents(runs::history(&mut tx, &alone, Some(garden), 20).await.unwrap());
+    let with = contents(
+        runs::history(&mut tx, &alone, Some(garden), None, 20)
+            .await
+            .unwrap(),
+    );
     assert_eq!(
         with.first().map(String::as_str),
         Some("Plan the garden of the cabin")
@@ -76,7 +80,11 @@ async fn a_request_sent_alone_has_what_was_said_in_the_topic_it_joins() {
         .execute(db.system())
         .await
         .unwrap();
-    let with = contents(runs::history(&mut tx, &alone, Some(garden), 20).await.unwrap());
+    let with = contents(
+        runs::history(&mut tx, &alone, Some(garden), None, 20)
+            .await
+            .unwrap(),
+    );
     assert_eq!(with, ["Which roses grow in the shade?"]);
 }
 

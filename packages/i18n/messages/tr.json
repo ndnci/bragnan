@@ -13577,6 +13577,15 @@
         "value_1": "En fazla bir kez",
         "value_off": "Asla: istek her zaman bekler"
       },
+      "compaction": {
+        "name": "Uzun konuşmalar",
+        "about": "Bir modele bir konuşmanın ne kadarı gönderilirse her mesajın maliyeti o kadar artar ve yanıtlar daha az kesin olur. Belirli bir boyutun ötesinde Bragnan, eski kısmı notlarla değiştirir ve son mesajları kelimesi kelimesine korur; uzun bir isteğin işi için de aynısını yapar. Hiçbir şey silinmez: insanlar yine de her mesajı görür.",
+        "value": "Eski kısmın notları",
+        "value_on": "Açık (önerilir)",
+        "value_off": "Kapalı: uzun bir konuşmanın başlangıcı artık gönderilmez ve uzun istekler daha pahalıya mal olur",
+        "ktokens": "Kaç bin tokenden itibaren",
+        "ktokensHint": "60 çoğu kullanım için uygundur. Daha fazlası, tam kelimelerin daha fazlasını korur ve uzun bir konuşmanın her mesajı daha pahalıya mal olur. Daha azını alan bir model notları daha erken alır."
+      },
       "thinking": {
         "name": "Bragnan'ın ne kadar düşüneceğini seçme",
         "about": "Kişilerin, oluşturucunun + menüsünden mesaj mesaj hızlı yanıt veya daha derin düşünme isteyip isteyemeyeceği. Daha derin düşünme daha yavaş ve daha pahalıdır. Seçenek olmadan her model her zamanki gibi düşünür.",

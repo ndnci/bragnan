@@ -18,6 +18,7 @@ use uuid::Uuid;
 
 use crate::events;
 use crate::group_space::InSpace;
+use crate::long_past::Said;
 use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::private::Private;
 use crate::protocol::{EventType, RunStatus};
@@ -945,11 +946,13 @@ pub async fn messages(tx: &mut Tx, conversation_id: Uuid, limit: i64) -> Result<
     Ok(rows)
 }
 
-/// What was said in a run's conversation up to its own request, oldest first. Later messages are other
-/// requests', even when this run starts or goes on after them; instructions given while it works reach
-/// the model through its transcript. A request that failed and was then sent again word for word is
-/// there once. Of a message asked again in other words, only the version this run goes on from (ADR-0199).
-pub async fn history(tx: &mut Tx, run: &Run, topic: Option<Uuid>, limit: i64) -> Result<Vec<Message>, Error> {
+/// Which messages a request goes on from: those of its versions, and of what is filed beside them (ADR-0199).
+struct Seen {
+    filed: Vec<bool>,
+    path: versions::Path,
+}
+
+async fn seen(tx: &mut Tx, run: &Run, topic: Option<Uuid>) -> Result<Seen, Error> {
     let own = versions::branch_of(tx, run.id).await?;
     let mut path = versions::path(tx, own).await?;
     let mut filed = vec![true; path.branches.len()];
@@ -963,39 +966,89 @@ pub async fn history(tx: &mut Tx, run: &Run, topic: Option<Uuid>, limit: i64) ->
     filed.resize(path.branches.len() + aside.branches.len(), false);
     path.branches.extend(aside.branches);
     path.until.extend(aside.until);
+    Ok(Seen { filed, path })
+}
+
+/// The messages of [`Seen`]: $1 the conversation, $2 the run, $3 its own request, $4 the topic, $5 to $7 the versions.
+const PAST: &str = "FROM messages
+     WHERE (conversation_id = $1 OR (context_id = $4 AND NOT EXISTS (
+              SELECT 1 FROM conversations v WHERE v.id = messages.conversation_id AND v.imported_from IS NOT NULL)))
+       AND (run_id IS DISTINCT FROM $2 OR id = $3)
+       AND created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')
+       AND (run_id IS NULL OR id = $3 OR EXISTS (
+              SELECT 1 FROM runs x JOIN unnest($5::boolean[], $6::uuid[], $7::timestamptz[]) AS p(filed, branch, until)
+                ON p.branch = coalesce(x.branch_id, '00000000-0000-0000-0000-000000000000')
+               AND (p.until IS NULL OR x.created_at < p.until)
+              WHERE x.id = messages.run_id
+                AND p.filed = (messages.context_id IS NOT DISTINCT FROM $4::uuid)))
+       AND NOT (role = 'user' AND EXISTS (
+              SELECT 1 FROM runs f JOIN messages n ON n.conversation_id = f.conversation_id
+              WHERE f.id = messages.run_id AND f.status = 'failed' AND f.input_message_id = messages.id
+                AND n.role = 'user' AND n.id <> messages.id AND n.content = messages.content
+                AND n.created_at > messages.created_at
+                AND n.created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')))";
+
+/// What was said in a run's conversation up to its own request, oldest first. Later messages are other
+/// requests', even when this run starts or goes on after them; instructions given while it works reach
+/// the model through its transcript. A request that failed and was then sent again word for word is
+/// there once. Of a message asked again in other words, only the version this run goes on from (ADR-0199).
+/// `after`: only what follows this message, whose notes stand for the rest (ADR-0232).
+pub async fn history(
+    tx: &mut Tx,
+    run: &Run,
+    topic: Option<Uuid>,
+    after: Option<Uuid>,
+    limit: i64,
+) -> Result<Vec<Message>, Error> {
+    let Seen { filed, path } = seen(tx, run, topic).await?;
     let mut rows = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
-        "SELECT {MESSAGE_COLUMNS} FROM messages
-         WHERE (conversation_id = $1 OR (context_id = $5 AND NOT EXISTS (
-                  SELECT 1 FROM conversations v WHERE v.id = messages.conversation_id AND v.imported_from IS NOT NULL)))
-           AND (run_id IS DISTINCT FROM $2 OR id = $3)
-           AND created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')
-           AND (run_id IS NULL OR id = $3 OR EXISTS (
-                  SELECT 1 FROM runs x JOIN unnest($6::boolean[], $7::uuid[], $8::timestamptz[]) AS p(filed, branch, until)
-                    ON p.branch = coalesce(x.branch_id, '00000000-0000-0000-0000-000000000000')
-                   AND (p.until IS NULL OR x.created_at < p.until)
-                  WHERE x.id = messages.run_id
-                    AND p.filed = (messages.context_id IS NOT DISTINCT FROM $5::uuid)))
-           AND NOT (role = 'user' AND EXISTS (
-                  SELECT 1 FROM runs f JOIN messages n ON n.conversation_id = f.conversation_id
-                  WHERE f.id = messages.run_id AND f.status = 'failed' AND f.input_message_id = messages.id
-                    AND n.role = 'user' AND n.id <> messages.id AND n.content = messages.content
-                    AND n.created_at > messages.created_at
-                    AND n.created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')))
-         ORDER BY created_at DESC, id DESC LIMIT $4"
+        "SELECT {MESSAGE_COLUMNS} {PAST}
+           AND ($8::uuid IS NULL OR (created_at, id) > (SELECT a.created_at, a.id FROM messages a WHERE a.id = $8))
+         ORDER BY created_at DESC, id DESC LIMIT $9"
     )))
     .bind(run.conversation_id)
     .bind(run.id)
     .bind(run.input_message_id)
+    .bind(topic)
+    .bind(filed)
+    .bind(path.branches)
+    .bind(path.until)
+    .bind(after)
     .bind(limit)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    rows.reverse();
+    Ok(rows)
+}
+
+/// The same messages, all of them, without their words.
+pub(crate) async fn past(tx: &mut Tx, run: &Run, topic: Option<Uuid>) -> Result<Vec<Said>, Error> {
+    let Seen { filed, path } = seen(tx, run, topic).await?;
+    sqlx::query_as::<_, Said>(sqlx::AssertSqlSafe(format!(
+        "SELECT id, context_id {PAST} ORDER BY created_at, id"
+    )))
+    .bind(run.conversation_id)
+    .bind(run.id)
+    .bind(run.input_message_id)
     .bind(topic)
     .bind(filed)
     .bind(path.branches)
     .bind(path.until)
     .fetch_all(&mut **tx)
     .await
-    .map_err(db_err)?;
-    rows.reverse();
-    Ok(rows)
+    .map_err(db_err)
+}
+
+/// These messages, oldest first.
+pub(crate) async fn by_ids(tx: &mut Tx, ids: &[Uuid]) -> Result<Vec<Message>, Error> {
+    sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
+        "SELECT {MESSAGE_COLUMNS} FROM messages WHERE id = ANY ($1) ORDER BY created_at, id"
+    )))
+    .bind(ids)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
 }
 
 /// Why another request of the conversation has no answer.

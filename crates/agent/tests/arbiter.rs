@@ -59,6 +59,7 @@ fn light(model: Answers) -> Candidate {
         provider_id: None,
         label: "Light".into(),
         local: false,
+        window: None,
     }
 }
 
