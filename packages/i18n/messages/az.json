@@ -15266,6 +15266,10 @@
       "open": "GitHub-ı aç"
     },
     "careful": "Hər ikisi hamıya açıqdır: orada heç vaxt parol, açar və ya şəxsi söhbət yerləşdirməyin. Təhlükəsizlik problemi tapmısınız? <private>Onu gizli şəkildə bildirin</private>.",
+    "follow": {
+      "title": "Bragnanı izləyin",
+      "intro": "Layihə ilə bağlı xəbərlər və başqalarının onunla nə etdiyi."
+    },
     "sponsor": {
       "title": "Bragnan-ı dəstəklə",
       "intro": "Bragnan pulsuz və açıq mənbəlidir. Sizə faydalıdırsa, GitHub Sponsors-da onu hazırlayan NDNCI təşkilatına bir dəfə və ya hər ay ianə edə bilərsiniz.",

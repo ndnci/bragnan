@@ -273,15 +273,17 @@ Bragnan, e-postanızın, dosyalarınızın ve paranızın anahtarlarını elinde
 
 **<https://docs.bragnan.com>**: kurulum, kurulum asistanı, her bir özellik için kılavuzlar, modeller ve maliyetler, yedekleme ve geri yükleme, cihaz eşleme, uygulama yazma, API, güvenlik ve mimari. Kaynaklar [`docs/`](docs) dizininde yer alır; `make docs-dev` komutu bunları yerel olarak sunar.
 
-<!-- from adb58dea2bde -->
+<!-- from 291032325f74 -->
 ## Topluluk
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: soru sorun, kurulumla ilgili yardım alın, yaptıklarınızı gösterin.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: bir hata bildirin veya bir fikir önerin. Güvenlik sorunları
-  [SECURITY.md](SECURITY.md) üzerinden iletilir, asla herkese açık bir konu olarak açılmaz.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: işinize yarıyorsa, Bragnan'ı geliştiren kuruluş NDNCI'ye bir kez veya her ay bağış yapın.
+- **[Discord](https://discord.gg/mxJagshw8j)**: soru sorun, kurulumda yardım alın, yaptıklarınızı gösterin.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: Bragnan hakkında, onu kullananlarla konuşun.
+- **[X](https://x.com/bragnan_)** ve **[Facebook](https://www.facebook.com/bragnan.agent)**: projeyle ilgili haberler.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: hata bildirin ya da bir fikir önerin. Güvenlik sorunu
+  [SECURITY.md](SECURITY.md) üzerinden ele alınır; asla herkese açık bir sorun kaydı üzerinden değil.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Bragnan'ı geliştiren kuruluş NDNCI'ya, size faydalıysa bir kez ya da her ay bağış yapın.
 
-Uygulamada üçü de **Bragnan'ım → Destek** bölümünde yer alır.
+Uygulamada bunların tümü **Bragnan'ım → Destek** bölümünde.
 
 <!-- from 0d743703ccfd -->
 ## Katkıda Bulunma

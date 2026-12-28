@@ -269,15 +269,17 @@ Bragnan आपके मेल, आपकी फ़ाइलों और आप
 
 **<https://docs.bragnan.com>**: इंस्टॉलेशन, सेटअप सहायक, प्रत्येक सुविधा के लिए गाइड, मॉडल और लागत, बैकअप और पुनर्स्थापना, उपकरणों को जोड़ना, ऐप्स लिखना, API, सुरक्षा और आर्किटेक्चर। स्रोत [`docs/`](docs) में हैं; `make docs-dev` उन्हें स्थानीय रूप से प्रस्तुत करता है।
 
-<!-- from adb58dea2bde -->
+<!-- from 291032325f74 -->
 ## समुदाय
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: प्रश्न पूछें, इंस्टॉलेशन में सहायता प्राप्त करें, अपनी बनाई चीज़ें दिखाएँ।
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: बग की रिपोर्ट करें या कोई विचार प्रस्तावित करें। सुरक्षा संबंधी समस्या
-  [SECURITY.md](SECURITY.md) के माध्यम से जाती है, कभी सार्वजनिक issue से नहीं।
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: अगर Bragnan आपके काम आता है, तो इसे बनाने वाले संगठन NDNCI को एक बार या हर महीने दान दें।
+- **[Discord](https://discord.gg/mxJagshw8j)**: सवाल पूछें, इंस्टॉलेशन के लिए मदद पाएँ, और जो आपने बनाया है उसे दिखाएँ।
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: Bragnan के बारे में उन लोगों से बात करें जो इसे इस्तेमाल करते हैं।
+- **[X](https://x.com/bragnan_)** और **[Facebook](https://www.facebook.com/bragnan.agent)**: प्रोजेक्ट की खबरें।
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: बग रिपोर्ट करें या कोई विचार सुझाएँ। सुरक्षा संबंधी समस्या
+  [SECURITY.md](SECURITY.md) के ज़रिए भेजें, सार्वजनिक इश्यू के ज़रिए कभी नहीं।
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: अगर Bragnan आपके लिए उपयोगी है, तो NDNCI—जो Bragnan बनाने वाला संगठन है—को एक बार या हर महीने सहयोग दें।
 
-ऐप में, ये तीनों **मेरा Bragnan → सहायता** में हैं।
+ऐप में ये सभी **My Bragnan → Support** में हैं।
 
 <!-- from 0d743703ccfd -->
 ## योगदान

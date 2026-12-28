@@ -280,14 +280,18 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 **<https://docs.bragnan.com>**: التثبيت، مساعد الإعداد، أدلة لكل ميزة، النماذج والتكاليف، النسخ الاحتياطي والاستعادة، إقران الأجهزة، كتابة التطبيقات، API، الأمان والبنية. المصادر موجودة في [`docs/`](docs)؛ `make docs-dev` يعرضها محليًا.
 
-<!-- from adb58dea2bde -->
+<!-- from 291032325f74 -->
 ## المجتمع
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: اطرح سؤالاً، احصل على مساعدة في التثبيت، اعرض ما صنعته.
-- **[مشكلات GitHub](https://github.com/ndnci/bragnan/issues)**: أبلغ عن خطأ أو اقترح فكرة. أي مشكلة أمنية تُعالج عبر [SECURITY.md](SECURITY.md)، وليس عبر مشكلة عامة.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: تبرّع مرة واحدة أو كل شهر لمنظمة NDNCI التي تطوّر Bragnan، إن كان مفيدًا لك.
+- **[Discord](https://discord.gg/mxJagshw8j)**: طرح سؤال، والحصول على مساعدة في التثبيت، وعرض ما أنجزته.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: التحدث عن Bragnan مع من يستخدمونه.
+- **[X](https://x.com/bragnan_)** و**[Facebook](https://www.facebook.com/bragnan.agent)**: أخبار المشروع.
+- **[مشكلات GitHub](https://github.com/ndnci/bragnan/issues)**: الإبلاغ عن خطأ أو اقتراح فكرة. يُبلَّغ عن أي مشكلة أمنية عبر
+  [SECURITY.md](SECURITY.md)، ولا تُطرح أبدًا كمشكلة عامة.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: التبرع مرة واحدة أو شهريًا لـ NDNCI، المنظمة التي تصنع
+  Bragnan، إن كان مفيدًا لك.
 
-في التطبيق، الثلاثة موجودة في **Bragnan الخاص بي → الدعم**.
+وفي التطبيق، تجدها جميعًا في **Bragnan الخاص بي → الدعم**.
 
 <!-- from 0d743703ccfd -->
 ## المساهمة

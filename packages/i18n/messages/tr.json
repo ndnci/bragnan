@@ -15266,6 +15266,10 @@
       "open": "GitHub'ı aç"
     },
     "careful": "İkisi de herkese açıktır: oraya asla parola, anahtar veya özel bir konuşma koymayın. Bir güvenlik sorunu mu buldunuz? <private>Özel olarak bildirin</private>.",
+    "follow": {
+      "title": "Bragnan'ı takip edin",
+      "intro": "Projeyle ilgili haberler ve başkalarının onunla neler yaptığı."
+    },
     "sponsor": {
       "title": "Bragnan'ı destekle",
       "intro": "Bragnan ücretsiz ve açık kaynaklıdır. İşinize yarıyorsa, GitHub Sponsors üzerinden onu geliştiren kuruluş NDNCI'ye bir kez veya her ay bağış yapabilirsiniz.",

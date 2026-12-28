@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Community
+- **Bragnan is on Reddit, X and Facebook**, beside Discord: [r/bragnan](https://www.reddit.com/r/bragnan/), [@bragnan_](https://x.com/bragnan_) and
+  [bragnan.agent](https://www.facebook.com/bragnan.agent). The links are in **My Bragnan → Support**, in the README and at the top of the documentation.
+
 ### Server
 - **Fixed:** in **Administration → Server activity**, the chart of the disk over thirty days had no readable date.
 
