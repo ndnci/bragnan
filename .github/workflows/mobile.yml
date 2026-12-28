@@ -50,11 +50,11 @@ jobs:
         run: pnpm exec expo prebuild --platform android --no-install
       - name: Gradle and its plugins
         # The first thing Gradle asks for comes from its plugin repository, which sometimes says that it does
-        # not have it: three tries, before the long build.
+        # not have it, for several minutes on 2026-12-28: five tries within ten minutes, before the long build.
         working-directory: apps/mobile/android
         run: |
           ./gradlew help --no-daemon --quiet && exit 0
-          for wait in 20 60; do
+          for wait in 20 60 180 300; do
             sleep "$wait"
             # What it was told is missing is asked for again.
             ./gradlew help --no-daemon --quiet --refresh-dependencies && exit 0
@@ -116,7 +116,7 @@ jobs:
         working-directory: apps/mobile/ios
         run: |
           pod install && exit 0
-          for wait in 20 60; do
+          for wait in 20 60 180 300; do
             sleep "$wait"
             pod install && exit 0
           done
