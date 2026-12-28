@@ -379,6 +379,7 @@ impl Eyes {
             allow_private: false,
             token: None,
             mask: None,
+            out: None,
         };
         let provider = build(cfg, self.mode).map_err(|e| Unread::Model(e.message))?;
         Ok(vec![Seeing {

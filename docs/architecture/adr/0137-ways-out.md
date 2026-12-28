@@ -1,6 +1,6 @@
 # ADR-0137: Ways out to the internet
 
-Status: Accepted, amended by ADR-0151 (a page that asks for a person, a site asked too much) and ADR-0111 (what is said after an ordinary refusal) · Date: 2026-12-24
+Status: Accepted, extended on 2026-12-28 (searches, email, calendars and models, a choice for each use, going on without it), amended by ADR-0151 (a page that asks for a person, a site asked too much) and ADR-0111 (what is said after an ordinary refusal) · Date: 2026-12-24
 
 ## Context
 Some sites refuse every address of a data center, whatever is asked and however politely: an online supermarket refused the
@@ -17,13 +17,19 @@ network, the model provider), says nothing when it fails, and is out of reach of
   infected devices of people who do not know it.
 - **Of the instance or of one member.** The instance's serves everyone. A member's own serves their requests only, comes first, and
   is seen by nobody else, administrators included. Row-level security holds it; the secret is sealed.
-- **It says what goes through it** (pages, browser, connected APIs, programs) **and when**: always, for listed sites, or once
-  more after a site refused the server's address. The last one is the default: it slows nothing down.
+- **It says what goes through it** (pages, browser, searches, connected APIs, programs, email, calendars and contacts, models) **and
+  when**: always, for listed sites, or once more after a site refused the server's address. The last one is the default: it slows nothing
+  down. Each use can have a choice of its own. Email, calendars and models are off until they are chosen: they work from a server, and would
+  depend on a home for nothing.
 - **The egress guard decides first.** The name of a site is resolved and checked by the core, and the way out is given an address, never a
   name: at the other end of a tunnel to a home, a name could be a printer. Private destinations never go through it, and the
   address of a member's proxy must be public.
-- **No fallback.** When a way out fails, the request fails and says why. Going directly instead would show the address the person
-  wanted to keep to themselves.
+- **No fallback unless it is chosen.** When a way out fails, the request fails and says why. Going directly instead would show the address the
+  person wanted to keep to themselves. Somebody who only wants to be let in can choose the other way for each way out: Bragnan goes on by the
+  server, does not ask the way out again for a minute, and tells the assistant.
+- **A search by a way out goes through a relay.** SearXNG has its proxies in its settings, the same for everyone. It gets engines "away" that
+  go out by three ports of the worker, closed until a search needs one: the worker then opens one for the time of the search, with a password only
+  SearXNG has, and sends what comes by the way out of the person who asks.
 - **"Connected" means that sites see another address.** A check compares the address seen through it with the server's own. The same
   address is an error, and such a way out is not used: Tailscale goes out directly, without a word, when no device lets it through.
 - **Only a certain refusal of the address counts**: Cloudflare's errors 1005 to 1009 and 1106. A plain 403 proves nothing, a 429 asks to
@@ -42,5 +48,6 @@ network, the model provider), says nothing when it fails, and is out of reach of
 - A site can still refuse the address of a VPN. The screen says so before the person pays for one.
 - A tunnel to a home needs something that stays on there.
 - Whoever runs the way out sees the names of the sites and the amount of traffic, never what HTTPS protects. The screen says it.
-- What goes out by itself still goes out directly: the programs of an MCP server that Bragnan starts in the sandbox, and the emails,
-  calendars and models. The screen lists what a way out is for.
+- What goes out by itself still goes out directly: the programs of an MCP server that Bragnan starts in the sandbox, the sign-in with Google or
+  Microsoft, and the emails of the server itself. The screen lists what a way out is for.
+- The relay of searches expects one worker: with several copies, SearXNG may ask one that did not open it, and find nothing.

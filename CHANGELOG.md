@@ -49,6 +49,14 @@ its Conventional Commits.
   automations does it already. The switch is the one of advice: **My Bragnan → Assistant → Advice**.
   ([Advice](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#advice))
 
+### Ways out for everything
+- **You choose what goes through a way out**: besides pages, the browser, APIs and programs, there are now searches, email, calendars and
+  contacts, and AI models. One choice for all of them, or one for each: always, for some sites, or only when a site refuses your server. Email,
+  calendars and models stay off until you choose them. ([Ways out](https://github.com/ndnci/bragnan/blob/main/docs/guide/ways-out.md))
+- **Searches take your way out when search engines refuse your server.** The ways out that already read pages do it from this version on;
+  untick **Searches** to stop it.
+- **If your home or your VPN stops working, Bragnan can go on without it.** It is a choice of each way out. At first, it still stops and says why.
+
 ## 0.23.0 — 2026-12-28
 
 ### Bragnan tells you what would help

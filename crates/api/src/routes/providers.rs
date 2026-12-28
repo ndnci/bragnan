@@ -367,7 +367,7 @@ pub async fn test(
 ) -> ApiResult<Json<Vec<ModelDto>>> {
     let cfg = {
         let mut tx = state.db.scoped(ctx.scope()).await?;
-        providers::candidate(&mut tx, state.cfg.mode, &req.new_provider()).await?
+        providers::candidate(&mut tx, &state.envelope, state.cfg.mode, &req.new_provider()).await?
     };
     let models = reach(&state, cfg).await?;
     Ok(Json(models.into_iter().map(Into::into).collect()))
@@ -385,7 +385,7 @@ pub async fn create(
     // Tested before anything is stored, outside any transaction: the provider may be slow.
     let cfg = {
         let mut tx = state.db.scoped(ctx.scope()).await?;
-        providers::candidate(&mut tx, state.cfg.mode, &new).await?
+        providers::candidate(&mut tx, &state.envelope, state.cfg.mode, &new).await?
     };
     if skip && !may_skip(cfg.kind) {
         return Err(Error::field("skip_test", "not_allowed").into());

@@ -37,6 +37,7 @@ use std::sync::Arc;
 
 use bragnan_core::config::Config;
 use bragnan_core::error::Error;
+use bragnan_net::way_out::Out;
 use jiff::civil::Date;
 use serde::Serialize;
 use time::OffsetDateTime;
@@ -209,6 +210,8 @@ pub struct Settings {
     /// Origins on private networks that CalDAV and ICS addresses may use
     /// (`BRAGNAN_CALENDAR_PRIVATE`), and the loopback stand-ins of the configured APIs.
     pub private_origins: Arc<Vec<String>>,
+    /// The way out of the person whose calendar it is (ADR-0137); never to a private origin.
+    pub out: Option<Out>,
 }
 
 impl Default for Settings {
@@ -219,6 +222,7 @@ impl Default for Settings {
             graph_api: "https://graph.microsoft.com".into(),
             google_people_api: "https://people.googleapis.com".into(),
             private_origins: Arc::new(Vec::new()),
+            out: None,
         }
     }
 }
@@ -245,6 +249,7 @@ impl Settings {
             graph_api,
             google_people_api,
             private_origins: Arc::new(private),
+            out: None,
         }
     }
 }
@@ -255,6 +260,8 @@ pub enum Failure {
     /// The address is not allowed by the egress guard.
     NotAllowed,
     Unreachable,
+    /// The way out chosen for calendars let nothing through (ADR-0137).
+    WayOut,
     /// The service refused the sign-in (wrong password, revoked access).
     AuthFailed,
     /// The service answered something that is not a calendar.
@@ -275,6 +282,7 @@ impl Failure {
         match self {
             Failure::NotAllowed => "not_allowed",
             Failure::Unreachable => "unreachable",
+            Failure::WayOut => "way_out",
             Failure::AuthFailed => "auth_failed",
             Failure::NotCalendar => "not_calendar",
             Failure::NotContacts => "not_contacts",

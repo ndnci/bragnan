@@ -237,7 +237,7 @@ impl Session {
     /// Connects and signs in.
     pub async fn open(server: &Server, creds: &Credentials, settings: &Settings) -> Result<Self, Error> {
         let addrs = crate::resolve(server, settings).await?;
-        let tcp = crate::connect(&addrs).await?;
+        let tcp = crate::connect(server, &addrs, settings).await?;
         let conn = match server.security {
             Security::Tls => tls(tcp, &server.host).await?,
             Security::None => Conn::Plain(tcp),

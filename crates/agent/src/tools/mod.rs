@@ -20,6 +20,7 @@ pub mod apps;
 pub mod automation_changes;
 pub mod automation_scripts;
 pub mod automations;
+mod away;
 pub mod bank;
 pub mod browser;
 pub mod builtin;
@@ -1030,7 +1031,7 @@ impl Registry {
         };
         for t in web::all(access)
             .into_iter()
-            .chain(papers::all(sources.clone(), seen))
+            .chain(papers::all(sources.clone(), seen, self.tunnels.clone()))
         {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "web tool rejected");

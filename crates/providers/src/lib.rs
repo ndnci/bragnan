@@ -36,6 +36,7 @@ pub use retired::in_service;
 use std::pin::Pin;
 use std::time::Duration;
 
+use bragnan_net::way_out::{Out, client_by};
 use bragnan_net::{Policy, Url};
 use futures_core::Stream;
 use serde::{Deserialize, Serialize};
@@ -315,6 +316,8 @@ pub enum ErrorKind {
     NoTools,
     /// This very model does not see pictures, whatever its provider can: it answers without them (ADR-0145).
     NoPictures,
+    /// The way out the person chose for models let nothing through (ADR-0137).
+    WayOut,
 }
 
 impl ErrorKind {
@@ -341,6 +344,7 @@ impl ErrorKind {
             ErrorKind::Unsupported => "provider_capability_unsupported",
             ErrorKind::NoTools => "provider_model_without_tools",
             ErrorKind::NoPictures => "provider_model_without_pictures",
+            ErrorKind::WayOut => "provider_way_out",
         }
     }
 }
@@ -449,6 +453,15 @@ impl From<bragnan_net::NetError> for ProviderError {
     fn from(e: bragnan_net::NetError) -> Self {
         let kind = match e {
             bragnan_net::NetError::Unresolvable | bragnan_net::NetError::Client => ErrorKind::Network,
+            bragnan_net::NetError::WayOut(why) => {
+                return Self::new(
+                    ErrorKind::WayOut,
+                    format!(
+                        "{why}. Nothing was sent to the model directly instead: check it in My Bragnan → Ways out, \
+                         or choose there that models go out by the server when it fails."
+                    ),
+                );
+            }
             _ => ErrorKind::Blocked,
         };
         Self::new(kind, e.to_string())
@@ -551,6 +564,8 @@ pub struct ProviderConfig {
     pub token: Option<TokenSource>,
     /// Personal data is taken out of the conversations sent to it, and put back in its answers (ADR-0197).
     pub mask: Option<Mask>,
+    /// The way out its requests take (ADR-0137); never those to a private address.
+    pub out: Option<Out>,
 }
 
 /// What to take out besides what is recognized by itself (addresses, numbers).
@@ -572,9 +587,27 @@ pub(crate) struct Endpoint {
     pub base: Url,
     pub policy: Policy,
     pub patience: Duration,
+    pub out: Option<Out>,
 }
 
 impl Endpoint {
+    /// A client for one address of the service, by the way out if there is one.
+    pub(crate) async fn client(
+        &self,
+        url: &Url,
+        wait: Duration,
+    ) -> Result<bragnan_net::reqwest::Client, ProviderError> {
+        Ok(client_by(url, self.policy, wait, self.out.as_ref()).await?)
+    }
+
+    /// Why a request failed: the way out first, as the client only knows that nothing came through.
+    pub(crate) fn failed(&self, e: &bragnan_net::reqwest::Error) -> ProviderError {
+        match self.out.as_ref().and_then(Out::why) {
+            Some(why) => bragnan_net::NetError::WayOut(why).into(),
+            None => network_error(e),
+        }
+    }
+
     pub(crate) fn join(&self, path: &str) -> Result<Url, ProviderError> {
         self.base
             .join(path)
@@ -615,6 +648,7 @@ pub(crate) fn endpoint(cfg: &ProviderConfig) -> Result<Endpoint, ProviderError> 
         base,
         policy,
         patience,
+        out: cfg.out.clone(),
     })
 }
 
@@ -922,6 +956,7 @@ mod tests {
                 allow_private: false,
                 token: None,
                 mask: None,
+                out: None,
             },
             Mode::Test,
         )
@@ -938,6 +973,7 @@ mod tests {
             allow_private: false,
             token: None,
             mask: None,
+            out: None,
         };
         let fake = || ProviderConfig {
             kind: ProviderKind::Fake,
@@ -946,6 +982,7 @@ mod tests {
             allow_private: false,
             token: None,
             mask: None,
+            out: None,
         };
         for mode in [Mode::Development, Mode::Demo] {
             let e = build_in(real(), mode, Isolation::Host).err().unwrap();

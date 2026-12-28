@@ -41,7 +41,7 @@ impl AgentStarter {
         drop(tx);
         match picked {
             Some(p) if !p.only_when_refused => match p.open(self.tunnels.as_ref()).await {
-                Ok(out) => Ok(Some(Written::from(&out))),
+                Ok(out) => Ok(Written::of(&out)),
                 Err(_) => Err(Error::new(ErrorKind::Unavailable, "The way out does not open.")),
             },
             _ => Ok(None),

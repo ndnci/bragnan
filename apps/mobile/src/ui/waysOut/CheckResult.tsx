@@ -92,7 +92,7 @@ export function CheckResult({
       <Notice tone={works ? "ok" : "warn"}>
         {way ? (works ? seen(way, true) : why(way.status)) : failure(error)}
       </Notice>
-      {works && <Note>{t("never")}</Note>}
+      {works && <Note>{t(way.on_failure === "server" ? "onFailureHint.server" : "never")}</Note>}
       {way && toChoose && <Devices key={way.id} way={way} devices={devices} onChosen={onAgain} />}
       {works ? (
         <Button label={t("close")} onPress={onClose} />

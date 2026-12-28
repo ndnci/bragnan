@@ -273,7 +273,7 @@ impl Shared {
             env: self.person(ctx).await?,
             network: true,
             allow,
-            out: by.map(|t| Written::from(&t.out)),
+            out: by.and_then(|t| Written::of(&t.out)),
             browser: true,
             engine: light.map(str::to_owned),
             own: None,

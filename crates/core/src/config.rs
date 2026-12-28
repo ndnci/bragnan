@@ -809,6 +809,10 @@ pub struct WebSearchConfig {
     pub url: String,
     /// `BRAGNAN_WEB_SEARCH_API_KEY` or `_FILE`, for the services that need one.
     pub api_key: Option<Secret<String>>,
+    /// What the search part of this server signs in with when a search goes out by a way out (ADR-0137):
+    /// `BRAGNAN_SEARXNG_SECRET`, written by the installer. `None` for a SearXNG somewhere else, which goes out by
+    /// itself.
+    pub away: Option<Secret<String>>,
 }
 
 /// Expo's endpoint for sending push notifications.
@@ -3102,11 +3106,18 @@ fn research_sources_from(
                     .map(|v| v.trim().trim_end_matches('/').to_owned())
                     .filter(|v| !v.is_empty())
             };
-            match given("BRAGNAN_SEARXNG_URL").or_else(|| given("BRAGNAN_SEARCH_URL")) {
+            let ours = given("BRAGNAN_SEARCH_URL");
+            let away = |url: &str| {
+                given("BRAGNAN_SEARXNG_SECRET")
+                    .filter(|_| ours.as_deref() == Some(url))
+                    .map(Secret::new)
+            };
+            match given("BRAGNAN_SEARXNG_URL").or_else(|| ours.clone()) {
                 // Without an address, nothing to search with: the setting says so.
                 None => None,
                 Some(url) if is_base_url(&url) => Some(WebSearchConfig {
                     service: SearchService::Searxng,
+                    away: away(&url),
                     url,
                     api_key: None,
                 }),
@@ -3128,6 +3139,7 @@ fn research_sources_from(
                     None => service.endpoint().to_owned(),
                 },
                 api_key: Some(api_key),
+                away: None,
             }),
         },
     };
