@@ -612,7 +612,9 @@
         "until": "Indtil {date}.",
         "takeBack": "Træk tilbage",
         "takeBackOf": "Træk tilbage: {action}",
-        "service": "Alt med {service}"
+        "service": "Alt med {service}",
+        "everything": "Alt, uanset handlingen",
+        "noDoubt": "Intet ekstra blik før dette: {action}"
       },
       "find": {
         "words": "Find en handling",
@@ -1980,6 +1982,7 @@
         "low": "Ufarligt: det kører uden at spørge dig, medmindre du har besluttet andet.",
         "sensitive": "Den spørger dig først. Du kan også tillade det i et stykke tid eller for altid.",
         "critical": "Det spørger dig hver eneste gang: det kan ikke tillades for altid.",
+        "free": "Det kan sende, bruge eller slette noget permanent. Her må Bragnan gøre det uden at spørge dig, og spørger denne gang på grund af tvivl.",
         "service": "Det kan ændre eller slette noget permanent på den tjeneste, du har tilknyttet. Det spørger dig først; du kan også tillade det i længere tid."
       },
       "titleSeveral": "Tillad: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Altid",
         "anyAddress": "Enhver adresse, uanset hvilket websted.",
         "sameAction": "Hver gang den vil gøre dette: {action}.",
+        "noDoubt": "Intet ekstra blik før dette: {action}.",
+        "noDoubtAbout": "Bragnan spørger stadig, før en hemmelighed forlader systemet, eller efter en tekst, der er lavet for at styre det.",
         "alwaysAbout": "Du kan trække det tilbage i Min Bragnan, under Tilladelser.",
+        "whatever": "Alt, uanset handlingen",
+        "whateverAbout": "Den spørger stadig, før den betaler, før den bruger en hemmelighed fra din boks, før den sletter noget for altid, eller før den handler på din computer – og det gælder også de få handlinger, der altid kræver det. En administrator kan tillade alt permanent under Administration, Autonomi.",
         "everything": "Alt med {service}",
         "everythingAbout": "Alle handlinger fra {service}, også dem der ikke kan fortrydes.",
         "everythingAlways": "Alle handlinger fra {service}, undtagen dem der siger, at de ødelægger noget. Du kan trække det tilbage i Min Bragnan, under Tilladelser.",

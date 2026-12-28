@@ -612,7 +612,9 @@
         "until": "Fino al {date}.",
         "takeBack": "Revoca",
         "takeBackOf": "Revoca: {action}",
-        "service": "Tutto con {service}"
+        "service": "Tutto con {service}",
+        "everything": "Tutto, qualunque sia l'azione",
+        "noDoubt": "Nessun secondo controllo prima di questo: {action}"
       },
       "find": {
         "words": "Trova un'azione",
@@ -1980,6 +1982,7 @@
         "low": "Innocuo: viene eseguito senza chiederti nulla, a meno che tu abbia deciso diversamente.",
         "sensitive": "Ti chiede prima. Puoi anche consentirlo per un po' o per sempre.",
         "critical": "Ti viene chiesto ogni volta: non si può consentire per sempre.",
+        "free": "Potrebbe inviare, spendere o eliminare qualcosa in modo definitivo. Qui Bragnan può farlo senza chiedertelo, e questa volta chiede per via di un dubbio.",
         "service": "Potrebbe modificare o eliminare definitivamente qualcosa nel servizio che hai collegato. Ti chiede prima; puoi anche consentirlo per più tempo."
       },
       "titleSeveral": "Consentire: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Sempre",
         "anyAddress": "Qualsiasi indirizzo, indipendentemente dal sito.",
         "sameAction": "Ogni volta che vuole fare questo: {action}.",
+        "noDoubt": "Nessun secondo controllo prima di questo: {action}.",
+        "noDoubtAbout": "Bragnan chiede comunque prima che un segreto esca, o dopo un testo creato per influenzarlo.",
         "alwaysAbout": "Puoi revocarlo in Il mio Bragnan, nella sezione Permessi.",
+        "whatever": "Tutto, qualunque sia l'azione",
+        "whateverAbout": "Chiede comunque prima di pagare, usare un segreto della tua cassaforte, eliminare qualcosa definitivamente o agire sul tuo computer, e per le poche azioni che lo richiedono sempre. Un amministratore può consentire tutto in modo permanente in Amministrazione, Autonomia.",
         "everything": "Tutto con {service}",
         "everythingAbout": "Ogni azione di {service}, anche quelle che non possono essere annullate.",
         "everythingAlways": "Ogni azione di {service}, tranne quelle che, secondo il servizio, distruggono qualcosa. Puoi revocarlo in Il mio Bragnan, nella sezione Permessi.",

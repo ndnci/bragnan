@@ -57,9 +57,10 @@ pub struct ToolDto {
 #[derive(Serialize, ToSchema)]
 pub struct ToolGrantDto {
     pub id: Uuid,
-    /// `addresses` (opening an address nobody gave), `tool`, or `service` (everything of a connected service).
+    /// `addresses` (opening an address nobody gave), `tool`, `service` (everything of a connected service),
+    /// `doubt` (no second look before a tool) or `everything`.
     pub kind: String,
-    /// The tool, and its title, for `tool`. For `service`, the title is the name of the service.
+    /// The tool, and its title, for `tool` and `doubt`. For `service`, the title is the name of the service.
     pub tool: Option<String>,
     pub title: Option<String>,
     /// Absent: until it is taken back.
@@ -72,6 +73,8 @@ fn grant_dto(g: Lasting, tools: &[ToolDto]) -> ToolGrantDto {
         Kind::Addresses => ("addresses", None),
         Kind::Tool(name) => ("tool", Some(name)),
         Kind::Service(_) => ("service", None),
+        Kind::Doubt(name) => ("doubt", Some(name)),
+        Kind::Everything => ("everything", None),
     };
     ToolGrantDto {
         id: g.id,
@@ -414,6 +417,10 @@ pub struct DecideApprovalRequest {
     /// the service says destroys something.
     #[serde(default)]
     pub service: bool,
+    /// `remember` (`request` or `hour`) counts for whatever could be allowed one by one. What spends, uses a secret,
+    /// deletes for good or asks every time still asks.
+    #[serde(default)]
+    pub everything: bool,
     /// The same answer for those asked at the same time (`batch_id`).
     #[serde(default)]
     pub all: bool,
@@ -459,6 +466,7 @@ pub async fn decide_approval(
         remember,
         all: req.all,
         service: req.service,
+        everything: req.everything,
     };
     let a = approvals::answer(&state.db, ctx.scope(), id, answer, def.as_ref()).await?;
     Ok(Json(approval_dto(&state, a)))

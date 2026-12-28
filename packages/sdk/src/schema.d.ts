@@ -15270,6 +15270,11 @@ export interface components {
             all?: boolean;
             approve: boolean;
             /**
+             * @description `remember` (`request` or `hour`) counts for whatever could be allowed one by one. What spends, uses a secret,
+             *     deletes for good or asks every time still asks.
+             */
+            everything?: boolean;
+            /**
              * @description How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any
              *     address): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.
              *     `site`, for an approval with a site: that site, until this request ends. Only `once` is accepted
@@ -23407,10 +23412,13 @@ export interface components {
             expires_at?: string | null;
             /** Format: uuid */
             id: string;
-            /** @description `addresses` (opening an address nobody gave), `tool`, or `service` (everything of a connected service). */
+            /**
+             * @description `addresses` (opening an address nobody gave), `tool`, `service` (everything of a connected service),
+             *     `doubt` (no second look before a tool) or `everything`.
+             */
             kind: string;
             title?: string | null;
-            /** @description The tool, and its title, for `tool`. For `service`, the title is the name of the service. */
+            /** @description The tool, and its title, for `tool` and `doubt`. For `service`, the title is the name of the service. */
             tool?: string | null;
         };
         ToolsDto: {

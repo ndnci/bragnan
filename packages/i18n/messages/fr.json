@@ -612,7 +612,9 @@
         "until": "Jusqu’au {date}.",
         "takeBack": "Reprendre",
         "takeBackOf": "Reprendre : {action}",
-        "service": "Tout avec {service}"
+        "service": "Tout avec {service}",
+        "everything": "Tout, quelle que soit l’action",
+        "noDoubt": "Aucune vérification supplémentaire avant ceci : {action}"
       },
       "find": {
         "words": "Trouver une action",
@@ -1980,6 +1982,7 @@
         "low": "Sans danger : s’exécute sans vous demander, sauf si vous en avez décidé autrement.",
         "sensitive": "Il vous demande d’abord. Vous pouvez également l’autoriser pour un moment ou pour de bon.",
         "critical": "Votre accord est demandé à chaque fois : impossible d’autoriser définitivement.",
+        "free": "Cela peut envoyer, dépenser ou supprimer quelque chose de façon définitive. Ici, Bragnan peut le faire sans vous demander, et vous demande cette fois-ci en raison d’un doute.",
         "service": "Elle peut modifier ou supprimer quelque chose pour de bon dans le service que vous avez connecté. Votre accord est demandé d’abord ; vous pouvez aussi l’autoriser plus longtemps."
       },
       "titleSeveral": "Autoriser : {action} ? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Toujours",
         "anyAddress": "N’importe quelle adresse, quel que soit le site.",
         "sameAction": "Chaque fois qu’il veut faire ceci : {action}.",
+        "noDoubt": "Aucune vérification supplémentaire avant ceci : {action}.",
+        "noDoubtAbout": "Bragnan demande tout de même avant qu’un secret ne soit divulgué, ou après un texte conçu pour l’orienter.",
         "alwaysAbout": "Vous pouvez le reprendre dans Mon Bragnan, sous Permissions.",
+        "whatever": "Tout, quelle que soit l’action",
+        "whateverAbout": "Il demande toujours avant de payer, d’utiliser un secret de votre coffre, de supprimer définitivement quelque chose ou d’agir sur votre ordinateur, ainsi que pour les quelques actions qui demandent toujours confirmation. Un administrateur peut tout autoriser de façon permanente dans Administration, Autonomie.",
         "everything": "Tout avec {service}",
         "everythingAbout": "Toutes les actions de {service}, même celles qu’on ne peut pas annuler.",
         "everythingAlways": "Toutes les actions de {service}, sauf celles qu’il déclare destructrices. Vous pouvez revenir dessus dans Mon Bragnan, sous Permissions.",

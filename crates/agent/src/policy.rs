@@ -293,6 +293,7 @@ pub async fn set(
 pub async fn reset(tx: &mut Tx, tool: &str) -> Result<(), Error> {
     // What was allowed by an answer goes with the rule: the last word counts.
     grants::take_back(tx, &grants::Kind::Tool(tool.into())).await?;
+    grants::take_back(tx, &grants::Kind::Doubt(tool.into())).await?;
     sqlx::query("UPDATE tool_policies SET revoked_at = now() WHERE tool = $1 AND revoked_at IS NULL")
         .bind(tool)
         .execute(&mut **tx)
