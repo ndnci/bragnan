@@ -445,8 +445,10 @@ service() { printf '  %s:\n    image: %s\n    network_mode: none\n    init: true
 docker compose -p "$units" -f "$tmp/newer.yml" up -d postgres api added >/dev/null 2>&1
 docker compose -p "$units" -f "$tmp/newer.yml" create later >/dev/null 2>&1
 states() { docker ps -a --filter "label=com.docker.compose.project=$units" --format '{{.Label "com.docker.compose.service"}}={{.State}}' | sort | tr '\n' ' '; }
-for _ in $(seq 30); do case "$(states)" in *api=restarting*) break ;; esac; sleep 0.5; done
-check "a service that fails is being started again" grep -q "api=restarting" <<<"$(states)"
+# What the loop saw is what counts: between two tries this service runs for an instant, and a second look could fall on it.
+again=""
+for _ in $(seq 60); do case "$(states)" in *api=restarting*) again=1; break ;; esac; sleep 0.25; done
+check "a service that fails is being started again" test -n "$again"
 {
   echo "dc() { docker compose -p $units -f $tmp/older.yml \"\$@\"; }"
   sed -n '/^stop_all_but_postgres() {/,/^}/p' "$tmp/install.sh"
