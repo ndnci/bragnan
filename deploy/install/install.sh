@@ -987,7 +987,7 @@ project_taken() { # name: containers or volumes of that compose project that are
 }
 
 # The Linux of a Windows PC. sudo and curl | bash lose the variables of WSL: the kernel says it.
-in_wsl() { uname -r | grep -qi microsoft; }
+in_wsl() { [[ "$(uname -r)" == *[Mm]icrosoft* ]]; }
 
 preflight() { # sets the port, the project and the TLS choice
   step "Looking at this machine"
