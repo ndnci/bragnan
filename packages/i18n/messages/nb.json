@@ -15275,6 +15275,10 @@
       "open": "Åpne GitHub"
     },
     "careful": "Begge er offentlige: aldri legg ut et passord, en nøkkel eller en privat samtale der. Funnet et sikkerhetsproblem? <private>Rapporter det privat</private>.",
+    "follow": {
+      "title": "Følg Bragnan",
+      "intro": "Nyheter om prosjektet, og hva andre gjør med det."
+    },
     "sponsor": {
       "title": "Støtt Bragnan",
       "intro": "Bragnan er gratis og åpen kildekode. Hvis du har nytte av det, kan du gi én gang eller hver måned på GitHub Sponsors, til NDNCI, organisasjonen som lager det.",

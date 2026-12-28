@@ -15275,6 +15275,10 @@
       "open": "GitHub 열기"
     },
     "careful": "둘 다 공개되어 있습니다: 비밀번호, 키 또는 개인 대화를 절대 게시하지 마세요. 보안 문제를 발견하셨나요? <private>비공개로 신고하세요</private>.",
+    "follow": {
+      "title": "Bragnan을 팔로우하세요",
+      "intro": "프로젝트 소식과 다른 사람들이 프로젝트로 하는 일을 확인하세요."
+    },
     "sponsor": {
       "title": "Bragnan 후원하기",
       "intro": "Bragnan은 무료 오픈 소스 소프트웨어입니다. 도움이 되었다면 GitHub Sponsors에서 Bragnan을 만드는 조직인 NDNCI에 한 번 또는 매달 후원할 수 있습니다.",
