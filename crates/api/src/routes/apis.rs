@@ -13,7 +13,7 @@ use bragnan_apis::connect::{self, Checked, Found};
 use bragnan_apis::http::{Key, Net};
 use bragnan_apis::services::{self, Asks, ListedOperation};
 use bragnan_apis::store::{self, Connection, New, Update};
-use bragnan_apis::{Auth, Custom, Kind, Operation, Setup, Target};
+use bragnan_apis::{Auth, Custom, Kind, Operation, SecretHeader, Setup, Target};
 use bragnan_core::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err};
 use bragnan_identity::session::AuthContext;
@@ -49,6 +49,8 @@ pub struct SetupDto {
     pub key_hosts: Vec<String>,
     pub auth: Auth,
     pub headers: BTreeMap<String, String>,
+    /// Headers whose value is in the vault: which item, never what it holds.
+    pub secret_headers: BTreeMap<String, SecretHeader>,
     pub openapi_url: Option<String>,
     pub docs_url: Option<String>,
     /// What is read to know whether the key works, for an API described by hand.
@@ -166,6 +168,7 @@ fn setup_dto(setup: &Setup, target: &Target) -> SetupDto {
             .collect(),
         auth: target.auth.clone(),
         headers: target.headers.clone(),
+        secret_headers: target.secret_headers.clone(),
         openapi_url: target.openapi_url.clone(),
         docs_url: target.docs_url.clone(),
         test_path: match setup {
@@ -319,6 +322,8 @@ pub struct SetupInput {
     pub base_url: Option<String>,
     pub auth: Option<Auth>,
     pub headers: Option<BTreeMap<String, String>>,
+    /// Headers whose value is taken from the vault at each call.
+    pub secret_headers: Option<BTreeMap<String, SecretHeader>>,
     pub openapi_url: Option<String>,
     pub docs_url: Option<String>,
     /// A path to read to know whether the key works, `/users/@me`. Empty: the address of the API.
@@ -357,6 +362,9 @@ struct Prepared {
     source: &'static str,
 }
 
+/// Why the vault is opened, in its history.
+const REASON: &str = "api:check";
+
 /// The key to try: one typed here, or an item of the vault.
 struct Chosen<'a> {
     typed: Option<&'a KeyInput>,
@@ -365,11 +373,9 @@ struct Chosen<'a> {
 
 impl Chosen<'_> {
     /// Opened again for each request, so that it stays in memory as briefly as it can.
-    async fn open(&self, state: &AppState, ctx: &AuthContext, auth: &Auth) -> Result<Option<Key>, Error> {
-        if *auth == Auth::None {
-            return Ok(None);
-        }
-        if let Some(k) = self.typed {
+    async fn open(&self, state: &AppState, ctx: &AuthContext, target: &Target) -> Result<Option<Key>, Error> {
+        let auth = &target.auth;
+        if let Some(k) = self.typed.filter(|_| *auth != Auth::None) {
             let (user, secret) = (
                 k.username.as_deref().map(str::trim).unwrap_or_default(),
                 k.secret.trim(),
@@ -380,23 +386,29 @@ impl Chosen<'_> {
             if auth.needs_login() && user.is_empty() {
                 return Err(Error::field("key.username", "required"));
             }
-            return Ok(Some(Key::new(Some(user), secret)));
+            let mut key = Some(Key::new(Some(user), secret));
+            if !target.secret_headers.is_empty() {
+                let mut tx = state.db.scoped(ctx.scope()).await?;
+                store::add_headers(&mut tx, &state.envelope, ctx.scope(), target, &mut key, REASON).await?;
+                tx.commit().await.map_err(db_err)?;
+            }
+            return Ok(key);
         }
-        let Some(id) = self.secret_id else {
-            return Err(Error::field("secret_id", "required"));
-        };
+        if *auth == Auth::None && target.secret_headers.is_empty() {
+            return Ok(None);
+        }
         let mut tx = state.db.scoped(ctx.scope()).await?;
-        let key = store::key(
+        let key = store::keys(
             &mut tx,
             &state.envelope,
             ctx.scope(),
-            id,
-            auth.needs_login(),
-            "api:check",
+            target,
+            self.secret_id,
+            REASON,
         )
         .await;
         tx.commit().await.map_err(db_err)?;
-        key.map(Some)
+        key
     }
 }
 
@@ -455,7 +467,7 @@ impl Way {
         if public && matches!(self.out, Some(Err(()))) {
             return Ok(Checked::Failed("way_out"));
         }
-        let opened = key.open(state, ctx, &target.auth).await?;
+        let opened = key.open(state, ctx, target).await?;
         let first = connect::check(target, refused_at, opened, None, self.net(private)).await;
         let Some(spare) = self
             .spare
@@ -468,7 +480,7 @@ impl Way {
         if matches!(self.out, Some(Err(()))) {
             return Ok(Checked::Failed("way_out"));
         }
-        let opened = key.open(state, ctx, &target.auth).await?;
+        let opened = key.open(state, ctx, target).await?;
         Ok(connect::check(target, refused_at, opened, None, self.net(private)).await)
     }
 
@@ -541,6 +553,7 @@ async fn described(
         base_url: base_url.trim_end_matches('/').to_owned(),
         auth: input.auth.ok_or_else(|| Error::field("auth", "required"))?,
         headers: input.headers.unwrap_or_default(),
+        secret_headers: input.secret_headers.unwrap_or_default(),
         openapi_url,
         docs_url: blank(input.docs_url),
         test_path: blank(input.test_path),
@@ -621,7 +634,7 @@ async fn prepare(
     };
     let custom = matches!(setup, Setup::Custom(_));
     let field = document_field(&document);
-    let opened = key.open(state, ctx, &target.auth).await?;
+    let opened = key.open(state, ctx, &target).await?;
     let mut found = connect::discover(&target, document.as_deref(), opened, None, way.net(private)).await;
     let mut source = match target.kind {
         Kind::Graphql => "schema",
@@ -1031,7 +1044,7 @@ pub async fn check(
                     || !target.operations.is_empty();
                 let usable = !matches!(status, Checked::Failed(_));
                 let found = if again && usable {
-                    let opened = key.open(&state, &ctx, &target.auth).await?;
+                    let opened = key.open(&state, &ctx, target).await?;
                     Some(connect::discover(target, None, opened, None, way.net(private)).await)
                 } else {
                     None

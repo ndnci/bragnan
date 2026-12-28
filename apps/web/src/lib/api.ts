@@ -4967,11 +4967,11 @@ export function useAgentImports(enabled = true) {
     queryKey: importsKey,
     enabled,
     queryFn: () => unwrap(api.GET("/api/v1/imports")),
-    // While the worker imports (ADR-0135) or Bragnan reads it (ADR-0056), it moves.
+    // While the worker imports (ADR-0135), or Bragnan reads it (ADR-0056) or looks at it (ADR-0233), it moves.
     refetchInterval: (q) =>
       q.state.data?.some((i) => i.status === "running" || i.status === "undoing")
         ? 1000
-        : q.state.data?.some((i) => i.digest.status === "running")
+        : q.state.data?.some((i) => i.digest.status === "running" || i.busy)
           ? 4000
           : false,
   });
@@ -5021,11 +5021,28 @@ export function useRunAgentImport() {
       secrets: AgentImportChoice[];
       digest: AgentImportDigestChoice;
       skip: AgentImportPart[];
+      folder?: string | null;
+      then?: string | null;
     }) =>
       unwrap(
         api.POST("/api/v1/imports/{id}/run", {
           params: { path: { id: b.id } },
-          body: { secrets: b.secrets, digest: b.digest, skip: b.skip },
+          body: { secrets: b.secrets, digest: b.digest, skip: b.skip, folder: b.folder, then: b.then },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
+/** Asks Bragnan to look at an import that waits, or to finish the work of one that is done (ADR-0233). */
+export function useAskAgentImport() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { id: string; text: string }) =>
+      unwrap(
+        api.POST("/api/v1/imports/{id}/ask", {
+          params: { path: { id: b.id } },
+          body: { text: b.text },
         }),
       ),
     onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),

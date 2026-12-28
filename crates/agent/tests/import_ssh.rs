@@ -11,10 +11,11 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use bragnan_agent::approvals::{self, Remember};
+use bragnan_agent::imports::job::Asked;
 use bragnan_agent::imports::remote::{self, Access, Folder, Freedom, NewRemote, Remote, Settings};
-use bragnan_agent::imports::{self, AgentImport, Choice, Imports, Platform, digest};
+use bragnan_agent::imports::{self, AgentImport, Choice, Imports, Platform};
 use bragnan_agent::runs::{self, StartRun};
-use bragnan_agent::tools::{Registry, old_server};
+use bragnan_agent::tools::{Registry, import_work, old_server};
 use bragnan_core::config::Mode;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::testing::fresh_db;
@@ -682,32 +683,57 @@ async fn it_does_alone_what_is_undone_as_easily_and_brings_the_folder_without_it
     m.goes(asked).await;
     assert!(m.commands().iter().all(|c| !c.contains("rm -r")));
 
-    let bring = asks(old_server::FETCH, json!({ "folder": "~/.openclaw" }));
+    let bring = asks(
+        old_server::FETCH,
+        json!({ "folder": "~/.openclaw", "assistant": "openclaw" }),
+    );
     let fetches = m.says(run.conversation_id, &bring).await;
-    let imported = async {
-        loop {
-            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
-            let mut tx = m.w.db.scoped(m.w.me).await.unwrap();
-            let all = imports::list(&m.w.x, &mut tx).await.unwrap();
-            tx.commit().await.unwrap();
-            if let Some(i) = all.iter().find(|i| i.status == "running") {
-                imports::job::carry_out(&m.w.x, m.w.me, i.id).await.unwrap();
-                break i.id;
-            }
-        }
-    };
-    let ((status, waiting), id) = tokio::join!(m.goes(fetches), imported);
+    let (status, waiting) = m.goes(fetches).await;
     assert_eq!((status.as_str(), waiting.len()), ("succeeded", 0));
-    assert_eq!(m.now().await.import_id, Some(id));
+    let id = m.now().await.import_id.unwrap();
     let get = async || -> AgentImport {
         let mut tx = m.w.db.scoped(m.w.me).await.unwrap();
         imports::get(&mut tx, id).await.unwrap()
     };
-    let done = get().await;
+    // It is here, and the person has not said yes to anything.
+    let found = get().await;
     assert_eq!(
-        (done.status.as_str(), done.platform),
-        ("done", Platform::Openclaw)
+        (found.status.as_str(), found.platform),
+        ("previewed", Platform::Openclaw)
     );
+    assert_eq!(
+        (found.run_id, found.busy, found.summary),
+        (Some(fetches), false, None)
+    );
+
+    // It says what it found, above the list.
+    let says = asks(
+        import_work::SAY,
+        json!({ "words": "All fine but **one** program." }),
+    );
+    let said = m.says(run.conversation_id, &says).await;
+    let (status, waiting) = m.goes(said).await;
+    assert_eq!((status.as_str(), waiting.len()), ("succeeded", 0));
+    assert_eq!(
+        get().await.summary.as_deref(),
+        Some("All fine but **one** program.")
+    );
+
+    // The person presses Import: once it is done, the same conversation goes on by itself.
+    let asked = Asked {
+        then: Some("Finish the work.".into()),
+        ..Asked::default()
+    };
+    imports::start(&m.w.x, m.w.me, id, &asked).await.unwrap();
+    imports::job::carry_out(&m.w.x, m.w.me, id).await.unwrap();
+    let done = get().await;
+    assert_eq!(done.status, "done");
+    assert!(done.busy && done.run_id != Some(said));
+    {
+        let mut tx = m.w.db.scoped(m.w.me).await.unwrap();
+        let next = runs::get(&mut tx, done.run_id.unwrap()).await.unwrap();
+        assert_eq!(next.conversation_id, run.conversation_id);
+    }
     let report = done.report.unwrap();
     assert!(!report.secrets.is_empty() && report.secrets.iter().all(|s| s.outcome == "not_chosen"));
 
@@ -716,9 +742,17 @@ async fn it_does_alone_what_is_undone_as_easily_and_brings_the_folder_without_it
         id: report.secrets[0].id.clone(),
         as_provider: false,
     };
-    imports::start(&m.w.x, m.w.me, id, &[choice], &digest::Choice::default(), &[])
-        .await
-        .unwrap();
+    imports::start(
+        &m.w.x,
+        m.w.me,
+        id,
+        &Asked {
+            secrets: vec![choice],
+            ..Asked::default()
+        },
+    )
+    .await
+    .unwrap();
     imports::job::carry_out(&m.w.x, m.w.me, id).await.unwrap();
     let kept = get().await.report.unwrap();
     assert_eq!(kept.secrets.iter().filter(|s| s.outcome == "vault").count(), 1);
@@ -753,9 +787,18 @@ async fn a_command_is_stopped_and_there_is_an_end_to_them() {
     let before = m.commands().len();
     let e = run("ls", 5_000, &stop).await.unwrap_err();
     assert_eq!(code(&e), "too_many_commands");
-    let e = remote::bring(&m.w.db, &m.access, m.w.me, m.server.id, "~/.openclaw")
-        .await
-        .unwrap_err();
+    let e = remote::bring(
+        &m.w.db,
+        &m.access,
+        m.w.me,
+        m.server.id,
+        &remote::Bring {
+            folder: "~/.openclaw".into(),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap_err();
     assert_eq!(code(&e), "too_many_commands");
     assert_eq!(m.commands().len(), before);
 
@@ -764,4 +807,29 @@ async fn a_command_is_stopped_and_there_is_an_end_to_them() {
     assert_eq!(stopped.status, "cancelled");
     assert_eq!(key_columns(&m.w.db, m.server.id).await.1, None);
     assert_eq!(code(&run("ls", 5_000, &stop).await.unwrap_err()), "not_waiting");
+}
+
+#[tokio::test]
+async fn the_old_assistant_is_asked_one_question_that_is_ours() {
+    let m = Moving::new(Freedom::Ask).await;
+    let hermes = json!({ "assistant": "hermes", "container": "hermes-1", "as_root": true });
+    let run = begins(&m.w, m.server.id, &asks(old_server::ASK, hermes))
+        .await
+        .unwrap();
+    let (status, waiting) = m.goes(run.id).await;
+    assert_eq!((status.as_str(), waiting.len()), ("waiting_user", 1));
+    approvals::decide(&m.w.db, m.w.me, waiting[0].id, true, Remember::Once, None)
+        .await
+        .unwrap();
+    m.goes(run.id).await;
+    let sent = m.commands().last().unwrap().clone();
+    assert!(sent.contains("sudo -n docker exec hermes-1 hermes -z"), "{sent}");
+
+    // A name that is none is refused before anybody is asked.
+    let bad = json!({ "assistant": "hermes", "container": "-it x" });
+    let before = m.commands().len();
+    let again = m.says(run.conversation_id, &asks(old_server::ASK, bad)).await;
+    let (_, waiting) = m.goes(again).await;
+    assert!(waiting.is_empty());
+    assert_eq!(m.commands().len(), before);
 }

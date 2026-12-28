@@ -45,6 +45,16 @@ service's documentation says both.
 An API that gives tokens for a client ID and a secret (OAuth 2, client credentials) works too. One that
 only lets you sign in on its own page does not: look for a personal key or token in its settings.
 
+### A second key, in a header
+
+Some APIs want more than one key: one for you, one for your application. Under **More options**, **Fixed headers** are
+sent with every call. Type `@` where the value goes, or press the key, and choose an item of your vault. What you type
+before it is kept: `Token @` sends the word `Token`, a space, then the value.
+
+Bragnan keeps which item it is, never what it holds. The value is read in your vault for each call, sent to this API only,
+removed from what the API answers, and never shown to your assistant. A change made in the vault is enough. Your assistant
+cannot choose an item there itself, and a connection it proposes to move elsewhere loses these headers.
+
 ## What your assistant may do there
 
 - **It reads** as soon as the API is connected.

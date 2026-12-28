@@ -51,6 +51,10 @@ type Common = {
   /** What the list can do besides choosing, always at its end: make what is missing, manage the list. */
   actions?: ListAction[];
   comboboxProps?: ComboboxProps;
+  /** Opens at once: the list was just asked for, by something typed or pressed elsewhere. */
+  startOpen?: boolean;
+  /** The list was closed, with or without a choice. */
+  onClosed?: () => void;
   /** The search, for a list whose options come from the server as someone types. */
   searchValue?: string;
   onSearchChange?: (search: string) => void;
@@ -95,10 +99,21 @@ export function Select({
   comboboxProps,
   searchValue,
   onSearchChange,
+  startOpen,
+  onClosed,
   ...field
 }: SelectProps) {
   const tf = useTranslations("errors.fields");
-  const list = useList({ data, filter, creatable, actions, searchValue, onSearchChange });
+  const list = useList({
+    data,
+    filter,
+    creatable,
+    actions,
+    searchValue,
+    onSearchChange,
+    startOpen,
+    onClosed,
+  });
   // The chosen option may leave the list, when the server answers another search.
   const [kept, setKept] = useState<Option | null>(null);
   const chosen =
@@ -165,11 +180,22 @@ export function MultiSelect({
   comboboxProps,
   searchValue,
   onSearchChange,
+  startOpen,
+  onClosed,
   "aria-label": ariaLabel,
   "data-autofocus": autofocus,
   ...field
 }: MultiSelectProps) {
-  const list = useList({ data, filter, creatable, actions, searchValue, onSearchChange });
+  const list = useList({
+    data,
+    filter,
+    creatable,
+    actions,
+    searchValue,
+    onSearchChange,
+    startOpen,
+    onClosed,
+  });
   const without = (v: string) => onChange(value.filter((x) => x !== v));
   const full = maxValues !== undefined && value.length >= maxValues;
 
@@ -241,9 +267,12 @@ type ListState = {
 };
 
 function useList(
-  props: Pick<Common, "data" | "filter" | "creatable" | "actions" | "searchValue" | "onSearchChange">,
+  props: Pick<
+    Common,
+    "data" | "filter" | "creatable" | "actions" | "searchValue" | "onSearchChange" | "startOpen" | "onClosed"
+  >,
 ): ListState {
-  const { data, filter, creatable, actions = [], searchValue, onSearchChange } = props;
+  const { data, filter, creatable, actions = [], searchValue, onSearchChange, startOpen, onClosed } = props;
   const [own, setOwn] = useState("");
   const search = searchValue ?? own;
   const setSearch = (next: string) => {
@@ -259,8 +288,13 @@ function useList(
     onDropdownClose: () => {
       store.resetSelectedOption();
       if (search) setSearch("");
+      onClosed?.();
     },
   });
+  useEffect(() => {
+    if (startOpen) store.openDropdown("keyboard");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when it comes on screen
+  }, []);
   const all = optionsOf(data);
   const typed = search.trim();
 

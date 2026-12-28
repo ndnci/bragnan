@@ -62,6 +62,13 @@ laitteistollasi. Se ei lähetä mitään sinusta tai tekemisistäsi sen tekijöi
 kertoo heille kerran viikossa, että yksi asennus lisää on olemassa: [satunnainen numero ja sen
 versio](docs/operations/install-count.md), ei muuta.
 
+<!-- from a767f3b6ffd7 -->
+## Katso se 30 sekunnissa
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Katso video Bragnanista: pallo ja sen hologrammi toiminnassa, 30 sekuntia, äänellä" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## Pika-aloitus
 

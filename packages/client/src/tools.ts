@@ -173,6 +173,9 @@ export const TOOL_GROUPS = {
     "old_server_change",
     "old_server_fetch",
     "old_server_leave",
+    "old_server_ask",
+    "import_look",
+    "import_say",
   ],
   apps: [
     "app_authoring_guide",

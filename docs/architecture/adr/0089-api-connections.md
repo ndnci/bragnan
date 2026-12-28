@@ -51,6 +51,13 @@ documentation again, asked the person again, and often guessed wrong.
   enough. A new key typed on the connection replaces the value of the item that the connection made; a key
   the vault already has is used from there, never saved twice. The item says what signs in with it.
 
+### Headers filled in from the vault (added 2026-12-28)
+An API may want a second key beside the first. A header of a connection described by hand names an item of the vault
+(`secret_headers`: the item, and the text before its value), opened for each call like the key, hidden from every answer
+like it, and part of where keys go: sent to a new origin, it has to be chosen again. Only the person chooses one. A proposal
+of the assistant keeps those that are there when it stays at the same origin, and loses them otherwise; an app made from a
+connection never carries them. A key typed as a plain header is still refused.
+
 ### A refused key (added 2026-12-28)
 A connection to Discord described by the assistant sent its key as `Bearer`, where Discord wants `Bot`. Every call was
 refused, "Check" read an address that answers whatever the key is and took the refusal back, and the person was told to

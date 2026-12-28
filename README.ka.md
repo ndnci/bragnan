@@ -62,6 +62,13 @@ Bragnan არის ასისტენტი, რომელსაც თ�
 მათ კვირაში ერთხელ ატყობინებს, რომ კიდევ ერთი ინსტალაცია არსებობს: [შემთხვევითი რიცხვი და მისი
 ვერსია](docs/operations/install-count.md), სხვა არაფერი.
 
+<!-- from a767f3b6ffd7 -->
+## ნახეთ 30 წამში
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="ნახეთ Bragnan-ის ვიდეო: სფერო და მისი ჰოლოგრამა მოქმედებაში, 30 წამი, ხმით" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## სწრაფი დაწყება
 

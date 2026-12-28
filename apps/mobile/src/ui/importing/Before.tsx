@@ -2,12 +2,14 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
-import { cardsOfPreview, costOf, IMPORT_PARTS, isPart, priceOf } from "@bragnan/client/imports";
+import { cardsOfPreview, costOf, IMPORT_PARTS, isPart, priceOf, programsOf } from "@bragnan/client/imports";
 import type { Schemas } from "@bragnan/sdk";
 import { Button, Card, Label, Note, Notice, Row, Title, Toggle } from "../kit";
 import { Pick } from "../Pick";
 import { useTheme } from "../theme";
 import { ImportCards, Tick } from "./Cards";
+import { FolderChoice } from "./FolderChoice";
+import { Programs } from "./LookedAt";
 import { Text } from "@/ui/Text";
 
 export type Asked = Schemas["RunAgentImport"];
@@ -21,12 +23,15 @@ export function Before({
   item,
   starting,
   cancelling,
+  finishes,
   onStart,
   onCancel,
 }: {
   item: Schemas["AgentImport"];
   starting: boolean;
   cancelling: boolean;
+  /** What Bragnan is asked once it is done, when the instance lets it. */
+  finishes: string | null;
   onStart: (asked: Asked) => void;
   onCancel: () => void;
 }) {
@@ -43,6 +48,8 @@ export function Before({
   const [keys, setKeys] = useState<Record<string, Choice>>(everyKey);
   const kept = Object.keys(keys).length;
   const comes = (part: Part) => !skip.includes(part);
+  const [folder, setFolder] = useState<string | null>(null);
+  const [finish, setFinish] = useState(true);
   const total = p.digest.conversations.length;
   const [documents, setDocuments] = useState(true);
   const [files, setFiles] = useState(false);
@@ -89,6 +96,8 @@ export function Before({
         }}
       />
 
+      {comes("automations") && <Programs programs={programsOf(p)} about={t("preview.programsIntro")} />}
+
       {p.secrets.length > 0 && (
         <Card>
           <Label>{t("preview.secrets")}</Label>
@@ -127,6 +136,8 @@ export function Before({
           })}
         </Card>
       )}
+
+      {parts.includes("files") && comes("files") && <FolderChoice value={folder} onChange={setFolder} />}
 
       <Card>
         <Label>{t("digest.choose")}</Label>
@@ -176,6 +187,12 @@ export function Before({
         </Text>
       </Card>
 
+      {finishes && (
+        <Card>
+          <Choose label={t("look.finish")} value={finish} onChange={setFinish} />
+          <Note>{t("look.finishHint")}</Note>
+        </Card>
+      )}
       <Note>{t("preview.kept")}</Note>
       {nothing && <Notice tone="warn">{t("preview.nothing")}</Notice>}
       <Button
@@ -187,6 +204,8 @@ export function Before({
             secrets: Object.values(keys),
             digest,
             skip: skip.filter((s) => parts.some((x) => x === s)),
+            folder,
+            then: finish ? finishes : null,
           })
         }
       />

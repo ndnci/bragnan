@@ -82,8 +82,13 @@ pub fn kind(command: &[String], with_input: bool, names: &[String]) -> Kind {
         return Kind::Other;
     }
     if looks(name, args) {
-        // What only the administrator of the server may read was not given with the account.
-        return if as_root { Kind::Other } else { Kind::Look };
+        return match (as_root, name) {
+            (false, _) => Kind::Look,
+            // An account that has to ask for its rights to reach Docker is one that has them.
+            (true, "docker" | "podman") => Kind::Light,
+            // What only the administrator of the server may read was not given with the account.
+            (true, _) => Kind::Other,
+        };
     }
     if light(name, args, names) {
         Kind::Light
@@ -193,6 +198,14 @@ fn looks(name: &str, args: &[&str]) -> bool {
                 .contains(&verb)
             })
         }
+        // Looking inside a container is looking: the same programs, with the same options.
+        "docker" | "podman" if args.first() == Some(&"exec") => match args {
+            [_, container, inside, rest @ ..] => {
+                container_name(container)
+                    && program(inside).is_some_and(|p| !matches!(p, "docker" | "podman") && looks(p, rest))
+            }
+            _ => false,
+        },
         "docker" | "podman" => match args {
             [
                 "ps" | "images" | "inspect" | "version" | "info" | "port" | "top",
@@ -231,6 +244,16 @@ fn looks(name: &str, args: &[&str]) -> bool {
         },
         _ => false,
     }
+}
+
+/// A name Docker gives, never an option or a path.
+pub fn container_name(word: &str) -> bool {
+    !word.is_empty()
+        && word.len() <= 200
+        && word.starts_with(|c: char| c.is_ascii_alphanumeric())
+        && word
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '.' | '-'))
 }
 
 /// A short option, alone or among others (`-af`).
@@ -532,6 +555,8 @@ mod tests {
             "docker ps -a",
             "docker compose -f /srv/bot/compose.yml ps",
             "docker logs --tail 50 hermes",
+            "docker exec hermes ls -la /opt/data",
+            "docker exec hermes cat /opt/data/cron/jobs.json",
             "openclaw --version",
             "openclaw cron list",
             "date +%Z",
@@ -560,6 +585,11 @@ mod tests {
             "journalctl --vacuum-time=1s",
             "docker -H tcp://other ps",
             "docker exec bot sh",
+            "docker exec -it bot ls",
+            "docker exec bot rm -r /opt/data",
+            "docker exec bot docker ps",
+            "docker exec bot tail -f /var/log/x",
+            "sudo cat /etc/hosts",
             "docker run alpine",
             "docker rm hermes",
             "docker compose down -v",
@@ -595,6 +625,8 @@ mod tests {
             "sudo systemctl disable --now hermes.service",
             "sudo -n systemctl start mybot",
             "docker stop -t5 hermes",
+            "sudo -n docker ps",
+            "sudo -n docker exec hermes ls /opt/data",
             "docker compose -f /srv/openclaw/compose.yml stop",
             "pm2 restart nanobot",
             "openclaw gateway stop",

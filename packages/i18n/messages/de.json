@@ -1909,7 +1909,9 @@
       "unpaid": "Dieses Abonnement ist nicht bezahlt.",
       "no_accounts": "Es wurde kein Konto angegeben.",
       "not_statement": "Diese Datei ist kein Kontoauszug, den Bragnan lesen kann.",
-      "no_lines": "In dieser Datei wurde keine Zeile erkannt."
+      "no_lines": "In dieser Datei wurde keine Zeile erkannt.",
+      "no_key": "Der Schlüssel kann nicht mehr aus dem Tresor gelesen werden.",
+      "empty_key": "Dieses Element enthält keinen Schlüssel."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -8480,7 +8482,11 @@
     "scopes": "Scopes, durch Leerzeichen getrennt (optional)",
     "more": "Weitere Optionen",
     "headers": "Feste Header",
-    "headersHint": "Wird mit jedem Aufruf gesendet, eine pro Zeile, z.B. eine Version. Niemals ein Schlüssel: Der gehört in den Tresor.",
+    "headersHint": "Wird bei jedem Aufruf mitgesendet, zum Beispiel eine Version. Für einen Wert, der geheim bleiben muss, tippe @ ein und wähle ihn in deinem Tresor aus: Er wird beim Absenden des Aufrufs eingesetzt und dem Assistenten nie angezeigt.",
+    "headerValue": "Wert",
+    "headerValueHint": "Wert oder @ für den Tresor",
+    "addHeader": "Header hinzufügen",
+    "removeHeader": "Diesen Header entfernen",
     "docsUrl": "Dokumentation",
     "key": {
       "title": "Schlüssel",
@@ -8592,7 +8598,7 @@
       "no_schema": "Die API zeigt ihr Schema nicht an.",
       "too_large": "Das Dokument ist zu groß (maximal {$apiDocumentMb} MB).",
       "cut": "Nur die ersten {$apiOperations} Operationen werden behalten.",
-      "contains_secret": "Dies sieht wie ein Schlüssel aus. Gib ihn unten als Schlüssel ein, damit er in deinen Tresor gelangt.",
+      "contains_secret": "Das sieht wie ein Schlüssel aus. Hol ihn stattdessen aus deinem Tresor: Tippe @ anstelle des Werts ein.",
       "expired": "Dieses Element des Tresors ist abgelaufen.",
       "token_url": "Gib die Adresse ein, die Token ausgibt."
     },
@@ -10073,7 +10079,7 @@
       "channel": "Ein {channel}-Bot-Token. Bragnan erreicht dich über den eigenen Bot dieses Servers: Verknüpfe deinen Chat unter Mein Bragnan, Chats.",
       "logins": "Anmeldungen, die zurückbleiben",
       "loginsIntro": "Anmeldungen beim Abonnement eines anderen Produkts werden nie importiert. Melde dich dort erneut an, wo du sie brauchst.",
-      "files": "Kopiert nach Dateien, Imports, {platform}",
+      "files": "Unverändert in Dateien kopiert, in einen Ordner, der nur für diesen Import angelegt wurde.",
       "filesMore": "und {count} weitere",
       "notImported": "Nicht importiert",
       "run": "Importieren",
@@ -10093,7 +10099,10 @@
       "choose": "Deaktiviere, was du nicht möchtest: Es bleibt im ursprünglichen Archiv und du kannst es später importieren.",
       "all": "Alles aktivieren",
       "none": "Alles deaktivieren",
-      "nothing": "Es ist nichts aktiviert."
+      "nothing": "Es ist nichts aktiviert.",
+      "programs": "Skripte, die es ohne Modell ausgeführt hat",
+      "programsIntro": "Sie funktionieren nur auf dem anderen Computer. Ihre Dateien werden kopiert, und Bragnan schreibt sie hier als Automatisierungen neu: Du stimmst jeder einzelnen zu.",
+      "programOff": "es war aus"
     },
     "report": {
       "title": "Aus {platform} importiert",
@@ -10120,7 +10129,9 @@
         "choose": "Wähle die zu behaltenden Schlüssel",
         "keep": "Behalte diese Schlüssel",
         "none": "Wähle mindestens einen Schlüssel aus."
-      }
+      },
+      "programs": "Sie funktionierten nur auf dem anderen Computer. Ihre Dateien sind in Dateien, und Bragnan schreibt sie als Automatisierungen neu, wenn es die Arbeit beendet.",
+      "filesKnown": "{count, plural, one {# Datei war bereits von einem früheren Import hier: Sie wurde nicht doppelt kopiert.} other {# Dateien waren bereits von einem früheren Import hier: Sie wurden nicht doppelt kopiert.}}"
     },
     "outcomes": {
       "vault": "In deinem Tresor",
@@ -10319,7 +10330,7 @@
         },
         "assistant": {
           "name": "Bragnan bitten, sich darum zu kümmern",
-          "about": "Bragnan schaut auf den Server, findet den Assistenten, bringt, was er hat, prüft, ob nichts fehlt, und bietet dann an, ihn zu pausieren."
+          "about": "Bragnan sieht sich den Server an, findet den Assistenten, fragt ihn, was er tut, und holt herüber, was er hat. Du siehst dann dieselbe Liste wie bei einer Datei, mit dem, was Bragnan dazu sagt, und nichts wird importiert, bevor du wählst. Danach beendet es die Arbeit und bietet an, den alten zu pausieren."
         }
       },
       "freedom": {
@@ -10331,7 +10342,7 @@
         },
         "alone": {
           "name": "Einfache Dinge allein erledigen",
-          "about": "Den alten Assistenten pausieren, neu starten, seinen eigenen Export, einen neuen Ordner oder eine Kopie, die nichts ersetzt, geschehen ohne Nachfrage. Alles andere wartet noch auf deine Antwort.",
+          "about": "Den alten Assistenten pausieren, ihn wieder starten, ihm eine Frage stellen, sein eigener Export, ein neuer Ordner oder eine Kopie, die nichts ersetzt, gehen ohne Nachfrage. Alles andere wartet weiterhin auf deine Antwort.",
           "care": "Tu dies nur auf einem eigenen Server. Für höchstens einen Tag erlaubt dieser Schlüssel Bragnan, dort Befehle als das von dir genannte Konto auszuführen, und es darf den alten Assistenten ohne deine Zustimmung pausieren."
         }
       },
@@ -10341,15 +10352,15 @@
         "go": "Starten",
         "offer": "Bragnan bitten, sich darum zu kümmern",
         "intro": {
-          "ask": "Es öffnet sich eine Unterhaltung, in der du jeden Schritt siehst. Bragnan fragt dich, bevor es etwas auf dem Server ändert und bevor es den alten Assistenten pausiert. Es hat keinen Grund, dort etwas zu löschen: Sag Nein, wenn es fragt.",
-          "alone": "Es öffnet sich eine Unterhaltung, in der du jeden Schritt siehst. Bragnan pausiert, startet neu und exportiert den alten Assistenten ohne Nachfrage; alles andere wartet auf deine Antwort. Es hat keinen Grund, dort etwas zu löschen: Sag Nein, wenn es fragt."
+          "ask": "Eine Unterhaltung öffnet sich, in der du jeden Schritt siehst. Was Bragnan findet, wird dann hier aufgelistet, damit du wählen kannst. Bragnan fragt dich, bevor es etwas auf dem Server ändert, und bevor es den alten Assistenten pausiert. Es hat keinen Grund, dort etwas zu löschen: Sag Nein, wenn es fragt.",
+          "alone": "Eine Unterhaltung öffnet sich, in der du jeden Schritt siehst. Was Bragnan findet, wird dann hier aufgelistet, damit du wählen kannst. Bragnan pausiert, startet neu, befragt und exportiert den alten Assistenten ohne Nachfrage; alles andere wartet auf deine Antwort. Es hat keinen Grund, dort etwas zu löschen: Sag Nein, wenn es fragt."
         },
-        "ask": "Hol mich vom Assistenten auf meinem Server {host} in {path} herüber: Schau, was er hat, bring es hierher, prüf, ob nichts fehlt, und sag mir dann, was noch zu tun ist.",
-        "askUnknown": "Hol mich vom Assistenten auf meinem Server {host} herüber: Find ihn, schau, was er hat, bring es hierher, prüf, ob nichts fehlt, und sag mir dann, was noch zu tun ist."
+        "ask": "Hol mich vom Assistenten auf meinem Server {host} in {path} herüber: Sieh dir an, was er hat und was er von selbst tut, bring es hierher und sag mir dann, was funktionieren wird und was nicht, bevor ich wähle, was ich importiere.",
+        "askUnknown": "Hol mich vom Assistenten auf meinem Server {host} herüber: Finde ihn, sieh dir an, was er hat und was er von selbst tut, bring es hierher und sag mir dann, was funktionieren wird und was nicht, bevor ich wähle, was ich importiere."
       },
       "working": {
         "title": "Bragnan kümmert sich um {where}",
-        "about": "Sein Schlüssel wird gelöscht, wenn es fertig ist, wenn du es stoppst oder nach einem Tag.",
+        "about": "Was es herüberbringt, wird unten aufgelistet, damit du wählen kannst. Sein Schlüssel wird gelöscht, wenn es fertig ist, wenn du es stoppst oder nach einem Tag.",
         "open": "Unterhaltung öffnen",
         "stop": "Stoppen und Schlüssel löschen",
         "stopConfirm": "Bragnan kann diesen Server nicht mehr erreichen. Was es bereits herübergeholt hat, bleibt hier, und was es dort geändert hat, bleibt wie es ist."
@@ -10386,7 +10397,7 @@
         "tasks": "zu Aufgaben",
         "vault": "nur was du auswählst",
         "skills": "zu Skills, zur Überprüfung",
-        "files": "zu Dateien, Imports",
+        "files": "in Dateien, in einen eigenen Ordner",
         "behind": "Grund ansehen"
       },
       "there": {
@@ -10397,7 +10408,7 @@
         "tasks": "in Aufgaben",
         "vault": "in deinem Tresor",
         "skills": "in Skills, zur Überprüfung",
-        "files": "in Dateien, Imports",
+        "files": "in Dateien, in einem eigenen Ordner",
         "behind": "Grund ansehen"
       },
       "peopleLater": "werden gefunden, während Bragnan liest",
@@ -10468,6 +10479,32 @@
       "again": "Erneut importieren",
       "backups": "Backups anzeigen",
       "failed": "Der Import konnte nicht rückgängig gemacht werden. Es wurde nichts entfernt: Versuche es erneut."
+    },
+    "look": {
+      "title": "Was Bragnan dazu sagt",
+      "open": "Die Unterhaltung öffnen",
+      "again": "Erneut fragen",
+      "finish": "Bragnan beendet die Arbeit, sobald sie erledigt ist",
+      "finishHint": "Es schreibt die Skripte, die der andere Assistent ausgeführt hat, neu, korrigiert, was hier nicht funktioniert, und sagt dir, was übrig bleibt. Es fragt dich, bevor es etwas einschaltet.",
+      "before": {
+        "ask": "Sieh dir an, was von {platform} gefunden wurde, und sag mir in wenigen Worten, über der Liste, was hier unverändert funktionieren wird und was nicht.",
+        "offer": "Bragnan bitten, es sich anzusehen",
+        "offerHint": "Bragnan liest, was gefunden wurde, außer den Schlüsseln, und sagt hier, was funktionieren wird und was nicht.",
+        "busy": "Bragnan sieht sich an, was gefunden wurde. Du kannst unten bereits wählen.",
+        "over": "Bragnan hat seine Zusammenfassung nicht geschrieben. Seine Unterhaltung sagt, warum."
+      },
+      "after": {
+        "ask": "Der Import von {platform} ist abgeschlossen. Beende die Arbeit: Erstelle neu, was es von selbst ausgeführt hat, korrigiere, was hier nicht funktioniert, und sag mir dann, was für mich noch zu tun bleibt.",
+        "offer": "Bragnan die Arbeit beenden lassen",
+        "offerHint": "Bragnan kann die Skripte, die der andere Assistent ausgeführt hat, neu schreiben, korrigieren, was hier nicht funktioniert, und dir sagen, was übrig bleibt. Es fragt dich, bevor es etwas einschaltet.",
+        "busy": "Bragnan beendet die Arbeit. Du kannst diese Seite verlassen oder es in der Unterhaltung verfolgen.",
+        "over": "Bragnan hat am Importierten gearbeitet. Seine Unterhaltung sagt, was es getan hat und was für dich übrig bleibt."
+      }
+    },
+    "folder": {
+      "label": "Wohin seine Dateien gehen",
+      "hint": "Dort wird ein Ordner nur für diesen Import angelegt, mit dem Namen des Assistenten, dem Datum und der Uhrzeit. Die Dateien zweier Importe vermischen sich nie.",
+      "usual": "Der übliche Ort"
     }
   },
   "outgoing": {
@@ -12488,6 +12525,9 @@
       "old_server_change": "Etwas auf dem alten Server ändern",
       "old_server_fetch": "Einen Ordner vom alten Server holen",
       "old_server_leave": "Alten Server verlassen",
+      "old_server_ask": "Den alten Assistenten fragen, was er hat",
+      "import_look": "Einen Import untersuchen",
+      "import_say": "Sagen, was ein Import mitbringt",
       "list_tables": "Tabellen anzeigen",
       "find_rows": "Zeilen in einer Tabelle suchen",
       "save_rows": "Zeilen in eine Tabelle schreiben",
@@ -12656,8 +12696,11 @@
       "delete_requests": "Löscht von dir ausgewählte vergangene Anfragen zusammen mit ihren Antworten.",
       "old_server_look": "Führt einen Befehl aus, der auf dem Server, von dem du umziehst, nur liest.",
       "old_server_change": "Führt nach deiner Antwort einen anderen Befehl auf dem Server aus, von dem du umziehst.",
-      "old_server_fetch": "Holt den Ordner deines alten Assistenten und importiert ihn, außer seinen Schlüsseln.",
+      "old_server_fetch": "Holt den Ordner deines alten Assistenten hierher, damit du wählen kannst, was du importierst.",
       "old_server_leave": "Löscht den Schlüssel des Servers, von dem du umziehst.",
+      "old_server_ask": "Fragt deinen alten Assistenten auf seinem Server nach einer Liste dessen, was er tut und braucht.",
+      "import_look": "Liest, was in den Daten deines alten Assistenten gefunden wurde, außer seinen Schlüsseln.",
+      "import_say": "Schreibt die kurze Nachricht über der Liste dessen, was bei einem Import gefunden wurde.",
       "list_tables": "Liest die Liste deiner Tabellen und ihrer Spalten.",
       "find_rows": "Findet Zeilen einer Tabelle, zählt sie und summiert sie auf.",
       "save_rows": "Fügt Zeilen zu einer Tabelle hinzu oder ändert sie, ohne eine doppelt hinzuzufügen.",
@@ -12826,8 +12869,11 @@
       "delete_requests": "Löscht die Anfragen, die du zum Löschen aufforderst, zum Beispiel die Kopien einer Anfrage, die du mehrfach gesendet hast, jeweils mit Antwort und Schritten. Dies ist endgültig, und es zeigt dir zuerst die Liste. Was sie erstellt haben, wie Dateien oder Aufgaben, und deine Erinnerungen bleiben erhalten. Es kann nicht die Anfrage löschen, die es gerade beantwortet, noch eine, die noch in Arbeit ist.",
       "old_server_look": "Listet Ordner auf, liest Dateien und Protokolle und fragt die Dienste und den alten Assistenten, wie es ihnen geht, auf dem Server, dessen Schlüssel du beim Import angegeben hast. Nur Befehle einer geschlossenen Liste, die lesen und nichts ändern. Dateien mit Schlüsseln und Passwörtern werden nie gelesen, und was in einer Antwort danach aussieht, wird ausgeblendet. Es ist nur in der Unterhaltung vorhanden, die du beim Import gestartet hast, bis sein Schlüssel gelöscht wird, nach höchstens einem Tag.",
       "old_server_change": "Führt einen Befehl aus, der nicht auf der Liste derer steht, die nur lesen: den alten Assistenten pausieren, neu starten, seinen Export oder etwas anderes. Du liest zuerst den gesamten Befehl, und jeder wartet auf deine Antwort, es sei denn, du hast Bragnan erlaubt, beim Erstellen des Schlüssels selbstständig zu pausieren, neu zu starten, zu exportieren und zu kopieren. Was es dort tut, kann von Bragnan nicht rückgängig gemacht werden. Es werden höchstens {$oldServerCommands} Befehle auf einem Server ausgeführt.",
-      "old_server_fetch": "Archiviert einen Ordner des alten Servers, holt ihn per SSH hierher und importiert ihn: Erinnerungen, Unterhaltungen, Skills, Dateien, Aufgaben und Automatisierungen, die pausiert bleiben. Die gefundenen Schlüssel und Passwörter warten auf dem Importbildschirm auf dich. Alles, was es herübergeholt hat, kann von diesem Bildschirm aus wieder vollständig entfernt werden.",
+      "old_server_fetch": "Archiviert einen Ordner des alten Servers, aus seinem Docker-Container, wenn er in einem läuft, und holt ihn über SSH hierher. Nichts davon wird importiert: Die Liste des Gefundenen wartet auf dem Bildschirm des Imports auf dich, wo du abwählst, was du nicht willst, und auf Importieren drückst. Ein Archiv, das du dort lässt, wird nach einem Tag gelöscht.",
       "old_server_leave": "Beendet die Arbeit auf dem alten Server und löscht seinen Schlüssel von Bragnan. Nichts dort kann mehr erreicht werden, es sei denn, du erstellst einen weiteren Schlüssel im Import.",
+      "old_server_ask": "Stellt dem Assistenten, den du zurücklässt, immer dieselbe Frage: was er ausführt, wo er Dinge aufbewahrt und was anderswo nicht funktionieren würde. Die Frage bittet ihn, nichts zu ändern und kein Passwort preiszugeben. Er antwortet mit seinem eigenen Modell und nutzt dafür sein Konto dort. Du wirst zuerst gefragt, es sei denn, du hast Bragnan beim Erstellen des Schlüssels erlaubt, die einfachen Dinge allein zu erledigen.",
+      "import_look": "Liest die Liste dessen, was ein Import enthält, und vor dem Drücken von Importieren die Dateien seines Archivs, etwa ein Skript, das dein alter Assistent ausgeführt hat. Dateien, die Schlüssel und Passwörter enthalten, werden nie gelesen, und was wie eine solche aussieht, wird verborgen. Es ist nur in der Unterhaltung verfügbar, die sich um diesen Import kümmert.",
+      "import_say": "Schreibt auf dem Bildschirm des Imports, ob alles davon hier funktionieren wird und was nicht. Es importiert nichts: Nur du kannst auf Importieren drücken. Es ist nur in der Unterhaltung verfügbar, die sich um diesen Import kümmert.",
       "list_tables": "Liest die Namen deiner Tabellen und der in deinen Räumen geteilten, wie viele Zeilen sie haben, und die Spalten einer. Es ändert nichts.",
       "find_rows": "Findet Zeilen einer deiner Tabellen mit Bedingungen, Wörtern und einer Reihenfolge, oder zählt sie und summiert ihre Zahlen. Es liest deine Tabellen und die in deinen Räumen geteilten und ändert nichts.",
       "save_rows": "Fügt Zeilen zu einer deiner Tabellen hinzu oder ändert die vorhandenen: alle oder keine, wenn eine falsch ist. Eine bereits vorhandene Zeile wird geändert, anstatt erneut hinzugefügt zu werden. Jede Änderung bleibt im Verlauf der Zeile, mit der Anfrage, die sie ausgelöst hat. In einem geteilten Raum sehen die anderen sie. Ein Passwort oder ein Schlüssel wird abgelehnt.",
@@ -13952,9 +13998,9 @@
       },
       "feature_import_assistant": {
         "name": "Umzug mit Hilfe des Assistenten",
-        "about": "Beim Import kann eine Person Bragnan erlauben, sich per SSH um den Server ihres alten Assistenten zu kümmern, mit einem Schlüssel, der einen Tag lang gültig ist. Es fragt sie, bevor es dort etwas ändert, es sei denn, sie lassen es die einfachen Dinge allein erledigen. Das Abrufen eines Ordners per SSH bleibt in beiden Fällen möglich.",
+        "about": "Unter Import sieht sich Bragnan an, was gefunden wurde, sagt, was hier funktionieren wird und was nicht, und beendet die Arbeit, sobald es importiert ist. Eine Person kann es auch über SSH mit einem Schlüssel, der einen Tag gilt, um den Server ihres alten Assistenten kümmern lassen. Es fragt sie, bevor es dort etwas ändert, es sei denn, sie lässt es die einfachen Dinge allein erledigen. Das Importieren einer Datei oder eines Ordners bleibt in jedem Fall möglich.",
         "value_on": "Ein: im Import angeboten",
-        "value_off": "Aus: ein Ordner kann weiterhin abgerufen werden"
+        "value_off": "Aus: Eine Datei oder ein Ordner kann weiterhin importiert werden"
       },
       "feature_tables": {
         "name": "Tabellen",

@@ -235,6 +235,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   each time. No shell reads the command, a character that cannot be seen refuses it, files of keys are not read, what looks
   like a key is taken out of the answers, 200 commands are the most, and the tools exist in that conversation alone, which
   has none that writes to somebody.
+- The conversation that takes care of an import (ADR-0233) reads what another assistant kept, which strangers may have
+  written. It reads no file of keys, has no tool that starts the import, and copies no script to run it: what it writes is a
+  program of its own, with the limits of ADR-0066, approved by the person. The question asked to the old assistant is written in
+  the code.
 
 - Chat apps' API base URLs are set by the administrator only; they must be HTTPS in production,
   except a server the administrator runs (Mattermost, Matrix, Nextcloud, Gotify…), which may be on

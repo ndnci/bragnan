@@ -63,6 +63,13 @@ və ya etdikləriniz haqqında heç nəyi onu hazırlayanlara göndərmir. Əgə
 həftədə bir dəfə onlara daha bir quraşdırmanın mövcud olduğunu bildirir: [təsadüfi bir nömrə və
 onun versiyası](docs/operations/install-count.md), başqa heç nə.
 
+<!-- from a767f3b6ffd7 -->
+## 30 saniyədə baxın
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bragnan videosunu izləyin: sfera və onun holoqramı iş başında, 30 saniyəlik, səsli" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## Tez başlama
 

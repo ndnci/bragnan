@@ -36,6 +36,7 @@ pub mod files;
 pub mod github;
 pub mod goals;
 pub mod health_data;
+pub mod import_work;
 pub mod instance_settings;
 pub mod mail;
 pub mod mcp;
@@ -709,7 +710,10 @@ impl Registry {
 
     /// Adds the tools for a person's old server (ADR-0181), offered in the conversation that moves them in only.
     pub fn with_old_server(mut self, access: &crate::imports::remote::Access) -> Self {
-        for t in old_server::all(access) {
+        for t in old_server::all(access)
+            .into_iter()
+            .chain(import_work::all(access))
+        {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "tool of an old server rejected");
             }

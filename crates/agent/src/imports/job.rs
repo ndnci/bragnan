@@ -29,7 +29,7 @@ use crate::RUN_QUEUE;
 
 pub const RUN_KIND: &str = "agent_import.run";
 /// Written once an archive is unpacked whole.
-pub(super) const WHOLE: &str = ".whole";
+pub(crate) const WHOLE: &str = ".whole";
 const KEPT: &str = "kept.file";
 /// How often a step that goes on writes where it is.
 const TELL_EVERY: Duration = Duration::from_millis(700);
@@ -70,7 +70,15 @@ pub struct Asked {
     pub digest: digest::Choice,
     /// What stays in the archive.
     pub skip: Vec<Part>,
+    /// The folder of Files its own folder is made in; `Imports` when nobody chose one.
+    pub folder: Option<Uuid>,
+    /// What Bragnan is asked once it is done, in the person's words: it finishes the work (ADR-0233). Nothing: the
+    /// person does the rest.
+    pub then: Option<String>,
 }
+
+/// The longest request made at the end of an import.
+pub const MAX_THEN: usize = 2_000;
 
 #[derive(Debug, Serialize, Deserialize)]
 pub(super) struct RunJob {
@@ -215,7 +223,7 @@ pub async fn archive_file(x: &Imports, scope: Scope, id: Uuid) -> Result<tokio::
 }
 
 /// The unpacked archive: what the preview left, or made again from the archive kept.
-async fn unpacked(x: &Imports, scope: Scope, id: Uuid) -> Result<PathBuf, Error> {
+pub(crate) async fn unpacked(x: &Imports, scope: Scope, id: Uuid) -> Result<PathBuf, Error> {
     let dir = dir_of(&x.stores, id);
     if tokio::fs::metadata(dir.join(WHOLE)).await.is_ok() {
         return Ok(dir);
@@ -352,17 +360,22 @@ fn waiting(totals: &HashMap<&'static str, usize>) -> Vec<Step> {
 }
 
 /// Starts a previewed import, one that failed, one that was undone, or one that left something or a key aside, with the
-/// secrets the person ticked, what stays in the archive and what Bragnan reads of it afterwards (ADR-0056). The
-/// worker does it, and passes over what this import had already made.
-pub async fn start(
-    x: &Imports,
-    scope: Scope,
-    id: Uuid,
-    secrets: &[Choice],
-    read: &digest::Choice,
-    skip: &[Part],
-) -> Result<AgentImport, Error> {
+/// secrets the person ticked, what stays in the archive, where the files go, and what Bragnan reads and does of it
+/// afterwards (ADR-0056, ADR-0233). The worker does it, and passes over what this import had already made.
+pub async fn start(x: &Imports, scope: Scope, id: Uuid, asked: &Asked) -> Result<AgentImport, Error> {
+    if asked
+        .then
+        .as_ref()
+        .is_some_and(|t| t.trim().is_empty() || t.chars().count() > MAX_THEN)
+    {
+        return Err(Error::field("then", "invalid"));
+    }
     let mut tx = x.db.scoped(scope).await?;
+    if let Some(folder) = asked.folder
+        && super::path_of_folder(&mut tx, folder).await?.is_none()
+    {
+        return Err(Error::field("folder", "invalid"));
+    }
     if bragnan_memory::store::private_mode(&mut tx).await? {
         return Err(Error::conflict(
             "memory",
@@ -379,7 +392,7 @@ pub async fn start(
          FROM agent_imports i WHERE i.id = $1 FOR UPDATE"#,
     )
     .bind(id)
-    .bind(secrets.iter().map(|s| s.id.clone()).collect::<Vec<_>>())
+    .bind(asked.secrets.iter().map(|s| s.id.clone()).collect::<Vec<_>>())
     .fetch_optional(&mut *tx)
     .await
     .map_err(db_err)?
@@ -397,11 +410,6 @@ pub async fn start(
             "This import is no longer waiting: upload the archive again.",
         ));
     }
-    let asked = Asked {
-        secrets: secrets.to_vec(),
-        digest: read.clone(),
-        skip: skip.to_vec(),
-    };
     sqlx::query(
         "UPDATE agent_imports SET status = 'running', asked = $2, steps = $3, report = NULL, finished_at = NULL,
                 -- Undoing it looks at what was made since the first time it ran.
@@ -411,7 +419,7 @@ pub async fn start(
          WHERE id = $1",
     )
     .bind(id)
-    .bind(serde_json::to_value(&asked).map_err(Error::internal)?)
+    .bind(serde_json::to_value(asked).map_err(Error::internal)?)
     .bind(serde_json::to_value(waiting(&HashMap::new())).map_err(Error::internal)?)
     .execute(&mut *tx)
     .await
@@ -493,7 +501,7 @@ pub async fn carry_out(x: &Imports, scope: Scope, id: Uuid) -> Result<(), Error>
     };
     let done = async {
         save(&job, saved).await?;
-        super::perform(&job, found, &asked.secrets, left_out).await
+        super::perform(&job, found, &asked.secrets, left_out, asked.folder).await
     }
     .await;
     let (report, pieces) = match done {
@@ -511,7 +519,58 @@ pub async fn carry_out(x: &Imports, scope: Scope, id: Uuid) -> Result<(), Error>
     tracing::info!(import = %id, documents = report.memory_documents + report.documents,
         conversations = report.conversations, files = report.files_copied, tasks = report.tasks,
         automations = report.automations, "agent import finished");
+    if let Some(words) = asked.then {
+        // What was imported is there whatever becomes of this: its screen offers to ask again.
+        if let Err(e) = ask(&x.db, scope, id, words).await {
+            tracing::warn!(import = %id, error = %e.message, "the work after an import did not start");
+        }
+    }
     Ok(())
+}
+
+/// Asks Bragnan to look at an import that waits, or to finish the work of one that is done (ADR-0233), in the
+/// conversation that already takes care of it, or in one of its own.
+pub async fn ask(
+    db: &bragnan_db::Db,
+    scope: Scope,
+    id: Uuid,
+    words: String,
+) -> Result<(crate::runs::Run, crate::runs::Message), Error> {
+    let then = words.clone();
+    let conversation: Option<Uuid> = {
+        let mut tx = db.scoped(scope).await?;
+        sqlx::query_scalar("SELECT conversation_id FROM agent_imports WHERE id = $1")
+            .bind(id)
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(db_err)?
+            .ok_or_else(Error::not_found)?
+    };
+    let started = crate::runs::start(
+        db,
+        scope,
+        crate::runs::StartRun {
+            text: words,
+            conversation_id: conversation,
+            new_topic: conversation.is_none(),
+            import: Some(id),
+            ..crate::runs::StartRun::default()
+        },
+    )
+    .await?;
+    // Asked by hand after an import that did not ask for it: written with the rest of what was asked.
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query(
+        "UPDATE agent_imports SET asked = jsonb_set(coalesce(asked, '{}'), '{then}', to_jsonb($2::text))
+         WHERE id = $1 AND status = 'done'",
+    )
+    .bind(id)
+    .bind(then)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(started)
 }
 
 /// Backs up everything the member has, before anything changes: without it, nothing is imported.

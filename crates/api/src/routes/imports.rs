@@ -117,6 +117,46 @@ pub struct RunRequest {
     /// What stays in the archive, to import later or never. Everything comes by default.
     #[serde(default)]
     pub skip: Vec<Part>,
+    /// The folder of the person's Files its own folder is made in. `Imports` by default.
+    #[serde(default)]
+    pub folder: Option<Uuid>,
+    /// What the assistant is asked once it is done, in the person's language: it writes again what the old assistant ran
+    /// by itself, and says what is left (ADR-0233). Nothing by default.
+    #[serde(default)]
+    pub then: Option<String>,
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = AskAgentImport)]
+pub struct AskRequest {
+    /// What the person asks, in their language: a message of the conversation that takes care of the import.
+    pub text: String,
+}
+
+/// Asks the assistant to look at an import that waits, and to say what will not work as it is, or to finish the work of
+/// one that is done (ADR-0233). It imports nothing by itself.
+#[utoipa::path(post, operation_id = "askAgentImport", path = "/api/v1/imports/{id}/ask", tag = "imports",
+    params(("id" = Uuid, Path)), request_body = AskRequest,
+    responses((status = 201, body = CreatedRun), (status = 403, body = Problem), (status = 404, body = Problem),
+        (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn ask(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<AskRequest>,
+) -> ApiResult<(StatusCode, Json<CreatedRun>)> {
+    assistant_on(&state)?;
+    if req.text.trim().is_empty() || req.text.chars().count() > ASKED {
+        return Err(Error::field("text", "invalid").into());
+    }
+    let (run, message) = imports::job::ask(&state.db, ctx.scope(), id, req.text).await?;
+    Ok((
+        StatusCode::CREATED,
+        Json(CreatedRun {
+            run: run.into(),
+            message: message.into(),
+        }),
+    ))
 }
 
 /// Starts a previewed import, one that failed, one that was undone, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan
@@ -130,16 +170,18 @@ pub async fn run(
     Path(id): Path<Uuid>,
     Json(req): Json<RunRequest>,
 ) -> ApiResult<Json<AgentImport>> {
+    if req.then.is_some() {
+        assistant_on(&state)?;
+    }
+    let asked = imports::job::Asked {
+        secrets: req.secrets,
+        digest: req.digest,
+        skip: req.skip,
+        folder: req.folder,
+        then: req.then,
+    };
     Ok(Json(
-        imports::start(
-            &imports_of(&state),
-            ctx.scope(),
-            id,
-            &req.secrets,
-            &req.digest,
-            &req.skip,
-        )
-        .await?,
+        imports::start(&imports_of(&state), ctx.scope(), id, &asked).await?,
     ))
 }
 

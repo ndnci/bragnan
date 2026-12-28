@@ -1909,7 +1909,9 @@
       "unpaid": "Bu abunə ödənilməyib.",
       "no_accounts": "Heç bir hesab verilməyib.",
       "not_statement": "Bu fayl Bragnanın oxuya biləcəyi bank çıxarışı deyil.",
-      "no_lines": "Bu faylda heç bir sətir başa düşülmədi."
+      "no_lines": "Bu faylda heç bir sətir başa düşülmədi.",
+      "no_key": "Açar artıq seyfdən oxuna bilmir.",
+      "empty_key": "Bu elementdə açar yoxdur."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -8398,7 +8400,7 @@
       "unnamedTopic": "Adsız mövzu",
       "outside": "Hər hansı bir mövzudan kənar",
       "private": "Şəxsi söhbətinizdə",
-      "since": "{date} tarixindən birləşdirilib",
+      "since": "{date} birləşdirilib",
       "used": "Son mesaj {date}",
       "answers": "Köməkçinizin cavab verdiyi şeylər",
       "all": "Hər mesaj",
@@ -8480,7 +8482,11 @@
     "scopes": "Boşluqlarla ayrılmış əhatə dairələri (istəyə bağlı)",
     "more": "Daha çox seçim",
     "headers": "Sabit başlıqlar",
-    "headersHint": "Hər çağırışla göndərilir, hər sətirdə bir, məsələn versiya. Heç vaxt açar: o, seyfə aiddir.",
+    "headersHint": "Hər çağırışla göndərilir, məsələn versiya. Gizli qalmalı olan dəyər üçün @ yazın və seyfinizdən seçin: çağırış gedərkən əlavə edilir və köməkçiyə heç vaxt göstərilmir.",
+    "headerValue": "Dəyər",
+    "headerValueHint": "Dəyər və ya seyf üçün @",
+    "addHeader": "Başlıq əlavə et",
+    "removeHeader": "Bu başlığı sil",
     "docsUrl": "Sənədlər",
     "key": {
       "title": "Açar",
@@ -8592,7 +8598,7 @@
       "no_schema": "API öz sxemini göstərmir.",
       "too_large": "Sənəd çox böyükdür (ən çoxu {$apiDocumentMb} MB).",
       "cut": "Yalnız ilk {$apiOperations} əməliyyat saxlanılır.",
-      "contains_secret": "Bu açar kimi görünür. Onu aşağıda açar kimi daxil edin ki, seyfinizə getsin.",
+      "contains_secret": "Bu açar kimi görünür. Bunun əvəzinə seyfinizdən götürün: dəyərin yerinə @ yazın.",
       "expired": "Seyfin bu elementinin vaxtı keçib.",
       "token_url": "Token verən ünvanı daxil edin."
     },
@@ -10073,7 +10079,7 @@
       "channel": "{channel} bot tokeni. Bragnan sizə bu serverin öz botu vasitəsilə çatır: Mənim Bragnan, Söhbətlər bölməsində çatınızı bağlayın.",
       "logins": "Geri qalan girişlər",
       "loginsIntro": "Başqa bir məhsulun abunəsinə olan girişlər heç vaxt idxal olunmur. Həmin xidmətə ehtiyacınız olan yerdə yenidən daxil olun.",
-      "files": "Fayllar, İdxal, {platform} bölməsinə kopyalanıb",
+      "files": "Fayllara, yalnız bu idxal üçün yaradılmış qovluğa, olduğu kimi kopyalandı.",
       "filesMore": "və {count} daha",
       "notImported": "İdxal edilməmişdir",
       "run": "İdxal",
@@ -10093,7 +10099,10 @@
       "choose": "İstəmədiklərinizin işarəsini götürün: onlar orijinal arxivdə qalır və daha sonra idxal edə bilərsiniz.",
       "all": "Hamısını işarələ",
       "none": "Bütün işarələri götür",
-      "nothing": "Heç nə işarələnməyib."
+      "nothing": "Heç nə işarələnməyib.",
+      "programs": "Model olmadan işlətdiyi skriptlər",
+      "programsIntro": "Onlar yalnız digər kompüterdə işləyir. Faylları kopyalanır və Bragnan onları burada avtomatlaşdırma kimi yenidən yazır: hər birinə siz bəli deyirsiniz.",
+      "programOff": "söndürülmüşdü"
     },
     "report": {
       "title": "{platform} platformundan idxal edildi",
@@ -10120,7 +10129,9 @@
         "choose": "Saxlanılacaq açarları seç",
         "keep": "Bu açarları saxla",
         "none": "Ən azı bir açar seçin."
-      }
+      },
+      "programs": "Onlar yalnız digər kompüterdə işləyirdi. Faylları Fayllardadır və Bragnan işi bitirdikdə onları avtomatlaşdırma kimi yenidən yazır.",
+      "filesKnown": "{count, plural, one {# fayl əvvəlki idxaldan artıq burada idi: iki dəfə kopyalanmadı.} other {# fayl əvvəlki idxaldan artıq burada idi: iki dəfə kopyalanmadı.}}"
     },
     "outcomes": {
       "vault": "Seyfinizdə",
@@ -10319,7 +10330,7 @@
         },
         "assistant": {
           "name": "Bragnan-dan bununla məşğul olmasını xahiş et",
-          "about": "Bragnan serverə baxır, köməkçini tapır, nəyi varsa gətirir, heç nəyin əskik olmadığını yoxlayır, sonra onu dayandırmağı təklif edir."
+          "about": "Bragnan serverə baxır, köməkçini tapır, ondan nə etdiyini soruşur və malik olduğunu gətirir. Sonra siz fayldakı kimi eyni siyahını görürsünüz, Bragnanın onun haqqında dedikləri ilə birlikdə və siz seçməzdən əvvəl heç nə idxal olunmur. Sonra o, işi bitirir və köhnəni fasiləyə qoymağı təklif edir."
         }
       },
       "freedom": {
@@ -10331,7 +10342,7 @@
         },
         "alone": {
           "name": "Sadə işləri təkbaşına et",
-          "about": "Köhnə köməkçini dayandırmaq, yenidən başlatmaq, onun öz ixracı, yeni qovluq və ya heç nəyi əvəz etməyən surət soruşmadan gedir. Qalan hər şey yenə də cavabınızı gözləyir.",
+          "about": "Köhnə köməkçini fasiləyə qoymaq, onu yenidən başlatmaq, ona sual vermək, onun öz ixracı, yeni qovluq və ya heç nəyi əvəz etməyən kopya soruşmadan gedir. Başqa hər şey hələ də cavabınızı gözləyir.",
           "care": "Bunu yalnız öz serverinizdə edin. Ən çoxu bir günlük, bu açar Bragnan-a orada, sizin adlandırdığınız hesab kimi əmrləri işə salmağa icazə verir və o, sizdən soruşmadan köhnə köməkçini dayandıra bilər."
         }
       },
@@ -10341,15 +10352,15 @@
         "go": "Başla",
         "offer": "Bragnan-dan bununla məşğul olmasını xahiş et",
         "intro": {
-          "ask": "Hər addımı gördüyünüz bir söhbət açılır. Bragnan serverdə bir şey dəyişməzdən və köhnə köməkçini dayandırmazdan əvvəl sizdən soruşur. Orada heç nə silməyə əsası yoxdur: soruşarsa, yox deyin.",
-          "alone": "Hər addımı gördüyünüz bir söhbət açılır. Bragnan köhnə köməkçini soruşmadan dayandırır, yenidən başladır və ixrac edir; qalan hər şey cavabınızı gözləyir. Orada heç nə silməyə əsası yoxdur: soruşarsa, yox deyin."
+          "ask": "Hər addımı gördüyünüz bir söhbət açılır. Bragnanın tapdıqları sonra seçməniz üçün burada siyahıya alınır. Bragnan serverdə hər hansı bir şeyi dəyişməzdən əvvəl və köhnə köməkçini fasiləyə qoymazdan əvvəl sizdən soruşur. Orada hər hansı bir şeyi silməyə əsası yoxdur: soruşsa, xeyr deyin.",
+          "alone": "Hər addımı gördüyünüz bir söhbət açılır. Bragnanın tapdıqları sonra seçməniz üçün burada siyahıya alınır. Bragnan köhnə köməkçini soruşmadan fasiləyə qoyur, yenidən başladır, sual verir və ixrac edir; başqa hər şey cavabınızı gözləyir. Orada hər hansı bir şeyi silməyə əsası yoxdur: soruşsa, xeyr deyin."
         },
-        "ask": "Məni serverim {host} üzərindəki köməkçidən {path} yolunda köçürün: nəyi varsa baxın, buraya gətirin, heç nəyin əskik olmadığını yoxlayın, sonra mənə nə qaldığını deyin.",
-        "askUnknown": "Məni serverim {host} üzərindəki köməkçidən köçürün: onu tapın, nəyi varsa baxın, buraya gətirin, heç nəyin əskik olmadığını yoxlayın, sonra mənə nə qaldığını deyin."
+        "ask": "Məni {host} serverimdəki köməkçidən, {path} yolundan köçür: onun nəyə malik olduğuna və özü nə etdiyinə bax, buraya gətir, sonra nəyi idxal edəcəyimi seçməzdən əvvəl mənə nəyin işləyəcəyini və nəyin işləməyəcəyini de.",
+        "askUnknown": "Məni {host} serverimdəki köməkçidən köçür: onu tap, nəyə malik olduğuna və özü nə etdiyinə bax, buraya gətir, sonra nəyi idxal edəcəyimi seçməzdən əvvəl mənə nəyin işləyəcəyini və nəyin işləməyəcəyini de."
       },
       "working": {
         "title": "Bragnan {where} ilə məşğuldur",
-        "about": "Onun açarı iş bitdikdə, siz dayandırdıqda və ya bir gündən sonra silinir.",
+        "about": "Gətirdikləri seçməniz üçün aşağıda siyahıya alınır. Açarı iş bitdikdə, siz onu dayandırdıqda və ya bir gündən sonra silinir.",
         "open": "Söhbəti aç",
         "stop": "Dayandır və açarı sil",
         "stopConfirm": "Bragnan artıq bu serverə çata bilməz. Artıq gətirdikləri burada qalır və orada dəyişdirdikləri olduğu kimi qalır."
@@ -10386,7 +10397,7 @@
         "tasks": "Tapşırıqlara",
         "vault": "yalnız işarələdikləriniz seyfə",
         "skills": "Bacarıqlara, nəzərdən keçirməyiniz üçün",
-        "files": "Fayllar, Imports bölməsinə",
+        "files": "Fayllara, öz qovluğunda",
         "behind": "səbəbini gör"
       },
       "there": {
@@ -10397,7 +10408,7 @@
         "tasks": "Tapşırıqlarda",
         "vault": "seyfinizdə",
         "skills": "Bacarıqlarda, nəzərdən keçirməyiniz üçün",
-        "files": "Fayllar, Imports bölməsində",
+        "files": "Fayllarda, öz qovluğunda",
         "behind": "səbəbini görün"
       },
       "peopleLater": "Bragnan oxuduqca tapılır",
@@ -10468,6 +10479,32 @@
       "again": "Onu yenidən idxal et",
       "backups": "Ehtiyat nüsxələrə bax",
       "failed": "İdxal ləğv edilə bilmədi. Heç nə götürülmədi: yenidən cəhd edin."
+    },
+    "look": {
+      "title": "Bragnanın onun haqqında dedikləri",
+      "open": "Söhbəti aç",
+      "again": "Yenidən soruş",
+      "finish": "Bragnan iş bitdikdə işi tamamlayır",
+      "finishHint": "Digər köməkçinin işlətdiyi skriptləri yenidən yazır, burada işləməyənləri düzəldir və nəyin qaldığını sizə deyir. Hər hansı bir şeyi işə salmazdan əvvəl sizdən soruşur.",
+      "before": {
+        "ask": "{platform} platformasından tapılanlara bax və siyahının üstündə bir neçə sözlə mənə de ki, burada nə olduğu kimi işləyəcək və nə işləməyəcək.",
+        "offer": "Bragnandan ona baxmağı xahiş et",
+        "offerHint": "Bragnan açarlar istisna olmaqla tapılanları oxuyur və burada nəyin işləyəcəyini və nəyin işləməyəcəyini deyir.",
+        "busy": "Bragnan tapılanlara baxır. Siz artıq aşağıda seçim edə bilərsiniz.",
+        "over": "Bragnan xülasəsini yazmadı. Söhbəti səbəbini deyir."
+      },
+      "after": {
+        "ask": "{platform} platformasından idxal tamamlandı. İşi bitir: özü işlətdiklərini yenidən yarat, burada işləməyənləri düzəlt, sonra mənim üçün nəyin qaldığını de.",
+        "offer": "Qoy Bragnan işi tamamlasın",
+        "offerHint": "Bragnan digər köməkçinin işlətdiyi skriptləri yenidən yaza, burada işləməyənləri düzəldə və nəyin qaldığını sizə deyə bilər. Hər hansı bir şeyi işə salmazdan əvvəl sizdən soruşur.",
+        "busy": "Bragnan işi tamamlayır. Bu səhifəni tərk edə və ya söhbətdə izləyə bilərsiniz.",
+        "over": "Bragnan idxal olunanlar üzərində işlədi. Söhbəti nə etdiyini və sizin üçün nəyin qaldığını deyir."
+      }
+    },
+    "folder": {
+      "label": "Fayllarının getdiyi yer",
+      "hint": "Orada yalnız bu idxal üçün, köməkçinin adı, tarix və saat göstərilməklə bir qovluq yaradılır. İki idxalın faylları heç vaxt qarışmır.",
+      "usual": "Adi yer"
     }
   },
   "outgoing": {
@@ -12204,7 +12241,7 @@
         "diverged": "Kimsə GitHub-da branch-i dəyişdi: Bragnan öz başına onun üzərinə göndərmir.",
         "failed": "Son göndərmə uğursuz oldu: səbəbini aşağıda görün."
       },
-      "pushedLine": "Reviziya {revision} {date} tarixində göndərildi",
+      "pushedLine": "Reviziya {revision} {date} göndərildi",
       "notPushed": "Hələ göndərilməyib",
       "behind": "reviziya {revision} gözləyir",
       "open": "Açıq",
@@ -12488,6 +12525,9 @@
       "old_server_change": "Köhnə serverdə bir şey dəyiş",
       "old_server_fetch": "Köhnə serverdən qovluq gətir",
       "old_server_leave": "Köhnə serveri tərk et",
+      "old_server_ask": "Köhnə köməkçidən nəyə malik olduğunu soruş",
+      "import_look": "İdxala bax",
+      "import_say": "İdxalın nə gətirəcəyini de",
       "list_tables": "Cədvəllərə baxın",
       "find_rows": "Cədvəldə sətirləri tapın",
       "save_rows": "Cədvələ sətirlər yazın",
@@ -12656,8 +12696,11 @@
       "delete_requests": "Seçdiyiniz keçmiş sorğuları cavabları ilə birlikdə silir.",
       "old_server_look": "Köçdüyünüz serverdə yalnız oxuyan bir əmr işə salır.",
       "old_server_change": "Köçdüyünüz serverdə cavabınızdan sonra hər hansı digər əmri işə salır.",
-      "old_server_fetch": "Köhnə köməkçinizin qovluğunu gətirir və açarlarından başqa hər şeyi idxal edir.",
+      "old_server_fetch": "Köhnə köməkçinizin qovluğunu buraya gətirir, nəyi idxal edəcəyinizi seçməniz üçün.",
       "old_server_leave": "Köçdüyünüz serverin açarını silir.",
+      "old_server_ask": "Köhnə köməkçinizdən, onun serverində, nə etdiyi və nəyə ehtiyacı olduğunun siyahısını soruşur.",
+      "import_look": "Köhnə köməkçinizin məlumatlarında tapılanları, açarları istisna olmaqla oxuyur.",
+      "import_say": "İdxalda tapılanların siyahısının üstündə qısa mesaj yazır.",
       "list_tables": "Cədvəllərinizin və onların sütunlarının siyahısını oxuyur.",
       "find_rows": "Cədvəlin sətirlərini tapır, onları sayır və cəmləyir.",
       "save_rows": "Cədvələ sətirlər əlavə edir və ya onları dəyişdirir, eyni sətri iki dəfə əlavə etmədən.",
@@ -12826,8 +12869,11 @@
       "delete_requests": "Sizin silməsini istədiyiniz sorğuları silir, məsələn, bir neçə dəfə göndərdiyiniz bir sorğunun surətlərini, hər biri cavabı və addımları ilə birlikdə. Bu, tamamilə silinir və o, sizə əvvəlcə siyahını göstərir. Onların yaratdıqları, məsələn fayllar və ya tapşırıqlar, və yaddaşlarınız qalır. O, cavab verdiyi sorğunu və ya hələ işləyən sorğunu silə bilməz.",
       "old_server_look": "İdxalda açarını verdiyiniz serverdə qovluqları siyahılayır, faylları və jurnalları oxuyur, xidmətlərin və köhnə köməkçinin vəziyyətini soruşur. Yalnız qapalı siyahıdakı, oxuyan və heç nəyi dəyişməyən əmrlər. Açarları və şifrələri saxlayan fayllar heç vaxt oxunmur və cavabda onlara bənzəyən bir şey gizlədilir. O, yalnız İdxaldan başlatdığınız söhbətdə, açarı silinənə qədər, ən çoxu bir gün mövcuddur.",
       "old_server_change": "Yalnız oxuyanlar siyahısında olmayan bir əmri işə salır: köhnə köməkçini dayandırmaq, yenidən başlatmaq, onun ixracı və ya başqa bir şey. Siz əvvəlcə bütün əmri oxuyursunuz və hər biri cavabınızı gözləyir, açarı yaradarkən Bragnan-a təkbaşına dayandırmağa, yenidən başlatmağa, ixrac etməyə və surət çıxarmağa icazə verməmisinizsə. Orada etdikləri Bragnan-dan geri qaytarıla bilməz. Bir serverdə ən çoxu {$oldServerCommands} əmr işə salınır.",
-      "old_server_fetch": "Köhnə serverin qovluğunu arxivləşdirir, SSH üzərindən buraya gətirir və idxal edir: xatirələr, söhbətlər, bacarıqlar, fayllar, tapşırıqlar və avtomatlaşdırmalar, dayandırılmış vəziyyətdə qalır. Tapılan açarlar və şifrələr idxal ekranında sizi gözləyir. Gətirilən hər şey həmin ekrandan tamamilə geri götürülə bilər.",
+      "old_server_fetch": "Köhnə serverin qovluğunu, Docker konteynerində işləyirsə ondan arxivləşdirir və SSH vasitəsilə buraya gətirir. Ondan heç nə idxal olunmur: tapılanların siyahısı idxal ekranında sizi gözləyir, orada istəmədiklərinizin işarəsini çıxarır və İdxal düyməsini basırsınız. Orada qoyduğunuz arxiv bir gündən sonra silinir.",
       "old_server_leave": "Köhnə serverdəki işi bitirir və onun açarını Bragnan-dan silir. Başqa bir açar yaratmadığınız müddətcə oraya daha heç nə çata bilməz.",
+      "old_server_ask": "Qoyduğunuz köməkçiyə həmişə eyni bir sual verir: nə işlədir, şeyləri harada saxlayır və başqa yerdə nə işləməzdi. Sual ondan heç nəyi dəyişməməyi və şifrə verməməyi xahiş edir. Öz modeli ilə cavab verir, ona görə də oradakı hesabından istifadə edir. Açarı yaradarkən Bragnana sadə işləri tək etməyə icazə verməmisinizsə, əvvəlcə sizdən soruşulur.",
+      "import_look": "İdxalın nə saxladığının siyahısını və İdxal düyməsini basmazdan əvvəl onun arxivinin fayllarını, məsələn köhnə köməkçinizin işlətdiyi skripti oxuyur. Açar və şifrə saxlayan fayllar heç vaxt oxunmur və birinə bənzəyən gizlədilir. Yalnız həmin idxalla məşğul olan söhbətdə mövcuddur.",
+      "import_say": "İdxal ekranında onun hamısının burada işləyib-işləməyəcəyini və nəyin işləməyəcəyini yazır. Heç nə idxal etmir: yalnız siz İdxal düyməsini basa bilərsiniz. Yalnız həmin idxalla məşğul olan söhbətdə mövcuddur.",
       "list_tables": "Cədvəllərinizin və məkanlarınızda paylaşılanların adlarını, neçə sətir olduqlarını və birinin sütunlarını oxuyur. Heç nəyi dəyişmir.",
       "find_rows": "Cədvəllərinizdən birinin sətirlərini şərtlər, sözlər və sıra ilə tapır, ya da onları sayır və nömrələrini cəmləyir. Cədvəllərinizi və məkanlarınızda paylaşılanları oxuyur və heç nəyi dəyişmir.",
       "save_rows": "Cədvəllərinizdən birinə sətirlər əlavə edir və ya orada olanları dəyişdirir: hamısını, ya da biri səhvdirsə heç birini. Artıq orada olan sətir yenidən əlavə edilmək əvəzinə dəyişdirilir. Hər dəyişiklik sətrin tarixçəsində, onu edən sorğu ilə birlikdə qalır. Paylaşılan məkanda başqaları onu görür. Şifrə və ya açar rədd edilir.",
@@ -13952,9 +13998,9 @@
       },
       "feature_import_assistant": {
         "name": "Köməkçinin köməyi ilə köçmək",
-        "about": "Import-da, bir şəxs Bragnan-a köhnə köməkçisinin serverinə SSH vasitəsilə, bir günlük açar ilə qulluq etməyə icazə verə bilər. O, orada bir şey dəyişməzdən əvvəl onlardan soruşur, sadə işləri təkbaşına etməsinə icazə vermədikləri təqdirdə. Hər halda SSH vasitəsilə qovluq əldə etmək mümkün olaraq qalır.",
+        "about": "İdxalda Bragnan tapılanlara baxır, burada nəyin işləyəcəyini və nəyin işləməyəcəyini deyir və idxal olunduqdan sonra işi tamamlayır. Bir şəxs ona həmçinin bir gün davam edən açarla, SSH vasitəsilə köhnə köməkçisinin serveri ilə məşğul olmağa icazə verə bilər. Orada hər hansı bir şeyi dəyişməzdən əvvəl onlardan soruşur, sadə işləri tək etməyə icazə vermədikcə. Fayl və ya qovluq idxal etmək hər iki halda mümkün qalır.",
         "value_on": "Açıq: Import-da təklif olunur",
-        "value_off": "Bağlı: qovluq hələ də əldə edilə bilər"
+        "value_off": "Söndürülüb: fayl və ya qovluq yenə də idxal edilə bilər"
       },
       "feature_tables": {
         "name": "Cədvəllər",

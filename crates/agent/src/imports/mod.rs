@@ -195,6 +195,10 @@ pub struct Report {
     #[serde(default)]
     #[schema(required = true)]
     pub automations_known: usize,
+    /// What it ran without a model: their files are in Files, and Bragnan writes them again (ADR-0233).
+    #[serde(default)]
+    #[schema(required = true)]
+    pub programs: Vec<stores::Program>,
     #[serde(default)]
     #[schema(required = true)]
     pub projects: usize,
@@ -206,8 +210,12 @@ pub struct Report {
     pub tasks_known: usize,
     pub secrets: Vec<SecretResult>,
     pub files_copied: usize,
+    /// Of them, those an earlier import had brought, the same to the letter: they stay where they are.
+    #[serde(default)]
+    #[schema(required = true)]
+    pub files_known: usize,
     pub files_bytes: u64,
-    /// `Imports/<platform>` in Files.
+    /// Its own folder in Files, named after the assistant and the moment: in `Imports`, or in the folder the person chose.
     pub folder_id: Option<Uuid>,
     pub logins: Vec<Noted>,
     pub not_imported: Vec<Noted>,
@@ -252,6 +260,12 @@ pub struct AgentImport {
     pub undo_backup_id: Option<Uuid>,
     /// Why it could not be undone: nothing was taken away.
     pub undo_error: Option<String>,
+    /// What Bragnan says of it, above the list: what comes well, what does not, and what it does about it (ADR-0233).
+    pub summary: Option<String>,
+    /// The latest request of the conversation where Bragnan takes care of it.
+    pub run_id: Option<Uuid>,
+    /// Whether that request goes on.
+    pub busy: bool,
 }
 
 type Row = (
@@ -269,10 +283,11 @@ type Row = (
     Option<Uuid>,
     Option<Uuid>,
     Option<String>,
+    Option<String>,
 );
 
 const COLUMNS: &str = "id, platform, file_name, status, preview, report, created_at, finished_at, steps,
-    (SELECT a.plain_size FROM kept_files a WHERE a.id = agent_imports.id), asked, backup_id, undo_backup_id, undo_error";
+    (SELECT a.plain_size FROM kept_files a WHERE a.id = agent_imports.id), asked, backup_id, undo_backup_id, undo_error, summary";
 
 fn from_row(r: Row) -> Result<AgentImport, Error> {
     Ok(AgentImport {
@@ -300,13 +315,80 @@ fn from_row(r: Row) -> Result<AgentImport, Error> {
         backup_id: r.11,
         undo_backup_id: r.12,
         undo_error: r.13,
+        summary: r.14,
+        run_id: None,
+        busy: false,
     })
 }
 
 async fn with_progress(tx: &mut Tx, row: Row) -> Result<AgentImport, Error> {
     let mut out = from_row(row)?;
     out.digest = digest::progress(tx, out.id).await?;
+    let last: Option<(Uuid, bool)> = sqlx::query_as(
+        "SELECT r.id, r.status IN ('queued', 'running', 'waiting_user') FROM runs r
+         JOIN agent_imports i ON i.conversation_id = r.conversation_id
+         WHERE i.id = $1 AND r.parent_run_id IS NULL ORDER BY r.created_at DESC, r.id DESC LIMIT 1",
+    )
+    .bind(out.id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if let Some((run, busy)) = last {
+        (out.run_id, out.busy) = (Some(run), busy);
+    }
     Ok(out)
+}
+
+/// The latest import of a conversation, when it takes care of one (ADR-0233).
+pub async fn of_conversation(tx: &mut Tx, conversation: Uuid) -> Result<Option<AgentImport>, Error> {
+    let row: Option<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM agent_imports WHERE conversation_id = $1 AND status <> 'cancelled'
+         ORDER BY created_at DESC LIMIT 1"
+    )))
+    .bind(conversation)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    match row {
+        Some(r) => Ok(Some(with_progress(tx, r).await?)),
+        None => Ok(None),
+    }
+}
+
+/// Gives an import to a conversation: before it starts, or once it is done.
+pub async fn give(tx: &mut Tx, id: Uuid, conversation: Uuid) -> Result<(), Error> {
+    let given = sqlx::query(
+        "UPDATE agent_imports SET conversation_id = $2 WHERE id = $1 AND status IN ('previewed', 'done')",
+    )
+    .bind(id)
+    .bind(conversation)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    if given == 0 {
+        return Err(Error::conflict(
+            "import",
+            "import_not_waiting",
+            "This import is no longer waiting.",
+        ));
+    }
+    Ok(())
+}
+
+/// What Bragnan says of an import, at most, in characters.
+pub const MAX_SUMMARY: usize = 2_000;
+
+/// Writes the few words shown above the list of what was found.
+pub async fn say(tx: &mut Tx, id: Uuid, words: &str) -> Result<(), Error> {
+    let words: String = words.trim().chars().take(MAX_SUMMARY).collect();
+    sqlx::query("UPDATE agent_imports SET summary = nullif($2, '') WHERE id = $1")
+        .bind(id)
+        .bind(words)
+        .execute(&mut **tx)
+        .await
+        .map(|_| ())
+        .map_err(db_err)
 }
 
 /// The private directory an import is unpacked into.
@@ -569,8 +651,14 @@ async fn perform(
     found: Scan,
     choices: &[Choice],
     left_out: Vec<LeftOut>,
+    folder: Option<Uuid>,
 ) -> Result<(Report, Vec<digest::Piece>), Error> {
     let mut report = Report {
+        programs: if left_out.iter().any(|l| l.part == Part::Automations) {
+            Vec::new()
+        } else {
+            found.kept.programs.clone()
+        },
         logins: found.logins.clone(),
         not_imported: found.not_imported.clone(),
         left_out,
@@ -590,7 +678,7 @@ async fn perform(
     j.end("secrets").await?;
     // Before the conversations: a picture of a message is one of these files.
     j.begin("files").await?;
-    let copied = copy_files(j, &found, &copy, &mut report, &mut pieces).await?;
+    let mut copied = copy_files(j, &found, &copy, folder, &mut report, &mut pieces).await?;
     show_files(j, &copied).await?;
     let files = Counted {
         what: "files".into(),
@@ -599,7 +687,7 @@ async fn perform(
     };
     j.end("files").await?;
     j.begin("conversations").await?;
-    import_conversations(j, &found, &copied, &mut report, &mut pieces).await?;
+    import_conversations(j, &found, &mut copied, &mut report, &mut pieces).await?;
     j.end("conversations").await?;
     j.begin("projects").await?;
     kept::import(j, &found.kept, &copied, &mut report).await?;
@@ -630,7 +718,10 @@ fn leave_out(found: &mut Scan, skip: &[Part]) -> Vec<LeftOut> {
                     .iter()
                     .map(|c| c.plan.conversations + c.plan.branches)
                     .sum(),
-                Part::Automations => std::mem::take(&mut found.kept.automations).len(),
+                Part::Automations => {
+                    std::mem::take(&mut found.kept.automations).len()
+                        + std::mem::take(&mut found.kept.programs).len()
+                }
                 Part::Tasks => std::mem::take(&mut found.kept.projects)
                     .iter()
                     .map(|p| p.tasks.len())
@@ -920,21 +1011,58 @@ async fn import_skills(
 /// Where the files of an import went, to give each message its own.
 #[derive(Default)]
 struct Copied {
+    /// The folder the person chose, to make its own in.
+    chosen: Option<Uuid>,
+    /// Its own folder, made with the first file: an archive that was imported before may bring nothing new.
+    own: Option<Uuid>,
+    /// The path of that folder in Files.
+    folder: String,
     by_path: std::collections::HashMap<String, Uuid>,
+    /// Those an earlier import brought, by their path in Files.
+    elsewhere: std::collections::HashMap<Uuid, String>,
 }
 
 impl Copied {
+    /// What an import taken up again had made.
+    async fn of(j: &Job<'_>, chosen: Option<Uuid>, report: &mut Report) -> Result<Self, Error> {
+        let mut out = Self {
+            chosen,
+            ..Self::default()
+        };
+        if let Some(id) = j.earlier("folder", OWN_FOLDER) {
+            let mut tx = j.x.db.scoped(j.scope).await?;
+            if let Some(path) = path_of_folder(&mut tx, id).await? {
+                (out.own, out.folder, report.folder_id) = (Some(id), path, Some(id));
+            }
+        }
+        Ok(out)
+    }
+
+    /// Its own folder, made when it is not there yet.
+    async fn own(&mut self, j: &Job<'_>, tx: &mut Tx, report: &mut Report) -> Result<Uuid, Error> {
+        if let Some(id) = self.own {
+            return Ok(id);
+        }
+        let id = own_folder(j, tx, self.chosen).await?;
+        self.folder = path_of_folder(tx, id).await?.unwrap_or_default();
+        report.folder_id = Some(id);
+        Ok(*self.own.insert(id))
+    }
+
     fn add(&mut self, path: &str, id: Uuid) {
         self.by_path.insert(path.to_owned(), id);
     }
 
     /// Where a file of the other agent is in Files, or was there when it was not copied.
-    fn place(&self, path: &str, platform: Platform) -> String {
+    fn place(&self, path: &str) -> String {
         let id = self.find(path);
-        self.by_path.iter().find(|(_, i)| Some(**i) == id).map_or_else(
-            || path.to_owned(),
-            |(p, _)| format!("Imports/{}/{p}", platform.label()),
-        )
+        if let Some(there) = id.and_then(|id| self.elsewhere.get(&id)) {
+            return there.clone();
+        }
+        self.by_path
+            .iter()
+            .find(|(_, i)| Some(**i) == id)
+            .map_or_else(|| path.to_owned(), |(p, _)| format!("{}/{p}", self.folder))
     }
 
     /// The file a message shows: where the other agent had it, seen from any folder above it, or
@@ -989,7 +1117,7 @@ fn conversations_of(
 async fn import_conversations(
     j: &Job<'_>,
     found: &Scan,
-    copied: &Copied,
+    copied: &mut Copied,
     report: &mut Report,
     pieces: &mut Vec<digest::Piece>,
 ) -> Result<(), Error> {
@@ -1065,7 +1193,7 @@ async fn import_conversations(
 /// written there now.
 async fn attach(
     j: &Job<'_>,
-    copied: &Copied,
+    copied: &mut Copied,
     c: &mut conv::Conversation,
     report: &mut Report,
 ) -> Result<(), Error> {
@@ -1079,9 +1207,10 @@ async fn attach(
         let into = match folder {
             Some(f) => f,
             None => {
-                let parts = ["Imports", platform.label(), "Pictures"].map(str::to_owned);
                 let mut tx = x.db.scoped(scope).await?;
-                let f = folder_for(&mut tx, &parts, &mut std::collections::HashMap::new()).await?;
+                let own = copied.own(j, &mut tx, report).await?;
+                let parts = ["Pictures".to_owned()];
+                let f = folder_for(&mut tx, Some(own), &parts, &mut std::collections::HashMap::new()).await?;
                 tx.commit().await.map_err(db_err)?;
                 *folder.insert(f)
             }
@@ -1351,13 +1480,109 @@ async fn import_secrets(
     Ok(())
 }
 
-/// The folder `Imports/<platform>/<dirs…>` in the person's Files, made as needed.
+/// The folder of this import and of no other, by the assistant and the moment it came, in the person's time: in the
+/// folder they chose, or in `Imports`.
+async fn own_folder(j: &Job<'_>, tx: &mut Tx, chosen: Option<Uuid>) -> Result<Uuid, Error> {
+    let above = match chosen {
+        // Deleted since: where it would have gone without a choice.
+        Some(id) if path_of_folder(tx, id).await?.is_some() => id,
+        _ => {
+            folder_for(
+                tx,
+                None,
+                &["Imports".to_owned()],
+                &mut std::collections::HashMap::new(),
+            )
+            .await?
+        }
+    };
+    let (at, zone): (OffsetDateTime, String) = sqlx::query_as(
+        "SELECT i.created_at, u.timezone FROM agent_imports i JOIN users u ON u.id = i.user_id WHERE i.id = $1",
+    )
+    .bind(j.id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let when = jiff::Timestamp::from_second(at.unix_timestamp())
+        .map_err(Error::internal)?
+        .in_tz(&zone)
+        .or_else(|_| jiff::Timestamp::from_second(at.unix_timestamp()).and_then(|t| t.in_tz("UTC")))
+        .map_err(Error::internal)?
+        .strftime("%Y-%m-%d %H.%M")
+        .to_string();
+    let name = format!("{} {when}", j.platform.label());
+    let mut free = name.clone();
+    for n in 2..100 {
+        let taken: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM folders WHERE parent_id = $1 AND lower(name) = lower($2) AND deleted_at IS NULL)",
+        )
+        .bind(above)
+        .bind(&free)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+        if !taken {
+            break;
+        }
+        free = format!("{name} ({n})");
+    }
+    let id = bragnan_files::create_folder(tx, None, Some(above), &free)
+        .await?
+        .id;
+    kept::made(tx, j.scope, j.id, "folder", id, Some(OWN_FOLDER)).await?;
+    Ok(id)
+}
+
+/// How the folder of an import is written among what it made.
+const OWN_FOLDER: &str = "the import";
+
+/// The same file, brought by an earlier import and still there: it is not copied twice.
+async fn earlier_file(
+    tx: &mut Tx,
+    platform: Platform,
+    path: &str,
+    sha256: &str,
+) -> Result<Option<(Uuid, Option<Uuid>)>, Error> {
+    sqlx::query_as(
+        "SELECT f.id, f.folder_id FROM agent_import_items i JOIN agent_imports a ON a.id = i.import_id JOIN files f ON f.id = i.object_id
+         WHERE i.kind = 'file' AND i.source_key = left($1, 300) AND a.platform = $2 AND f.sha256 = $3
+           AND f.deleted_at IS NULL LIMIT 1",
+    )
+    .bind(path)
+    .bind(platform.as_str())
+    .bind(sha256)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// The path of a folder of the person's own Files, when it is there.
+pub(super) async fn path_of_folder(tx: &mut Tx, id: Uuid) -> Result<Option<String>, Error> {
+    let own = bragnan_files::writable_workspace(tx, None).await?;
+    sqlx::query_scalar(
+        "WITH RECURSIVE up AS (
+             SELECT id, parent_id, name, 1 AS depth FROM folders
+              WHERE id = $1 AND workspace_id = $2 AND deleted_at IS NULL
+             UNION ALL
+             SELECT f.id, f.parent_id, f.name, up.depth + 1 FROM folders f JOIN up ON f.id = up.parent_id
+              WHERE up.depth < 64
+         ) SELECT string_agg(name, '/' ORDER BY depth DESC) FROM up",
+    )
+    .bind(id)
+    .bind(own)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// The folder `<root>/<dirs…>` in the person's Files, made as needed.
 async fn folder_for(
     tx: &mut Tx,
+    root: Option<Uuid>,
     parts: &[String],
     cache: &mut std::collections::HashMap<String, Uuid>,
 ) -> Result<Uuid, Error> {
-    let mut parent: Option<Uuid> = None;
+    let mut parent = root;
     let mut key = String::new();
     for part in parts {
         let name = bragnan_files::names::clean(part).unwrap_or_else(|| "_".into());
@@ -1476,21 +1701,16 @@ async fn copy_files(
     j: &Job<'_>,
     found: &Scan,
     copy: &[(String, u64)],
+    folder: Option<Uuid>,
     report: &mut Report,
     pieces: &mut Vec<digest::Piece>,
 ) -> Result<Copied, Error> {
     let (x, scope, dir, platform) = (j.x, j.scope, j.dir, j.platform);
-    let mut copied = Copied::default();
+    let mut copied = Copied::of(j, folder, report).await?;
     if copy.is_empty() {
         return Ok(copied);
     }
     let mut cache = std::collections::HashMap::new();
-    let base = vec!["Imports".to_owned(), platform.label().to_owned()];
-    {
-        let mut tx = x.db.scoped(scope).await?;
-        report.folder_id = Some(folder_for(&mut tx, &base, &mut cache).await?);
-        tx.commit().await.map_err(db_err)?;
-    }
     let mut full = false;
     for (path, size) in copy {
         j.one_more("files").await?;
@@ -1508,17 +1728,34 @@ async fn copy_files(
             });
             continue;
         }
-        let mut parts = base.clone();
+        let staged = staged_of(dir.join(path)).await?;
         let segments: Vec<&str> = path.split('/').collect();
-        parts.extend(segments[..segments.len() - 1].iter().map(|s| (*s).to_owned()));
+        let parts: Vec<String> = segments[..segments.len() - 1]
+            .iter()
+            .map(|s| (*s).to_owned())
+            .collect();
         let name = segments.last().copied().unwrap_or("file");
         let folder = {
             let mut tx = x.db.scoped(scope).await?;
-            let id = folder_for(&mut tx, &parts, &mut cache).await?;
+            if let Some((id, there)) = earlier_file(&mut tx, platform, path, &staged.sha256).await? {
+                let above = match there {
+                    Some(folder) => path_of_folder(&mut tx, folder).await?,
+                    None => None,
+                };
+                tx.commit().await.map_err(db_err)?;
+                copied.add(path, id);
+                let at = above.map_or_else(|| name.to_owned(), |a| format!("{a}/{name}"));
+                copied.elsewhere.insert(id, at);
+                report.files_copied += 1;
+                report.files_known += 1;
+                report.files_bytes += size;
+                continue;
+            }
+            let root = copied.own(j, &mut tx, report).await?;
+            let id = folder_for(&mut tx, Some(root), &parts, &mut cache).await?;
             tx.commit().await.map_err(db_err)?;
             id
         };
-        let staged = staged_of(dir.join(path)).await?;
         let up = Upload {
             folder_id: Some(folder),
             name: bragnan_files::names::clean(name).unwrap_or_else(|| "file".into()),

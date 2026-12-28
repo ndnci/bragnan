@@ -353,6 +353,7 @@ async fn what_the_assistant_proposes_is_the_persons_to_decide() {
             base_url: format!("{}{path}", api.origin),
             auth: Auth::Bearer,
             headers: Default::default(),
+            secret_headers: Default::default(),
             openapi_url: Some(format!("{}/openapi.json", api.origin)),
             docs_url: None,
             test_path: None,
@@ -615,4 +616,63 @@ async fn a_known_service_gets_its_key_the_way_it_wants_it() {
     wrong["key"]["secret"] = json!("nk-wrong");
     let (_, v) = i.ask("POST", "/api/v1/apis", wrong).await;
     assert_eq!(refused(&v), ("key.secret", "unauthorized"), "{v}");
+}
+
+#[tokio::test]
+async fn a_header_takes_its_value_from_the_vault() {
+    let api = testing::start(KEY).await;
+    let i = instance(api.origin.clone()).await;
+    let item = |name: &str, key: &str| json!({ "kind": "api_key", "name": name, "fields": { "key": key } });
+    let (s, app) = i
+        .ask("POST", "/api/v1/vault/items", item("App", testing::APP_KEY))
+        .await;
+    assert_eq!(s, StatusCode::CREATED, "{app}");
+    let (_, other) = i
+        .ask("POST", "/api/v1/vault/items", item("Other", "nk-other-key"))
+        .await;
+    let setup = |item: &Value, before: &str| {
+        json!({ "base_url": format!("{}/two", api.origin), "auth": { "as": "bearer" }, "test_path": "/echo",
+                "headers": { "X-Version": "2" },
+                "secret_headers": { "X-App-Key": { "item": item["id"], "before": before } } })
+    };
+    let add = |setup: Value| json!({ "name": "Two keys", "setup": setup, "key": { "secret": KEY } });
+    for wrong in [setup(&other, "App "), setup(&app, "")] {
+        let (s, v) = i.ask("POST", "/api/v1/apis", add(wrong)).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    }
+    let nobody = json!({ "id": uuid::Uuid::now_v7() });
+    let (_, v) = i.ask("POST", "/api/v1/apis", add(setup(&nobody, "App "))).await;
+    assert_eq!(refused(&v), ("headers", "no_key"), "{v}");
+
+    let (s, v) = i.ask("POST", "/api/v1/apis", add(setup(&app, "App "))).await;
+    assert_eq!(
+        (s, v["status"].as_str()),
+        (StatusCode::CREATED, Some("ok")),
+        "{v}"
+    );
+    assert_eq!(v["setup"]["secret_headers"]["X-App-Key"]["item"], app["id"]);
+    assert!(!v.to_string().contains(testing::APP_KEY), "{v}");
+    let kept: String = sqlx::query_scalar("SELECT setup::text FROM api_connections")
+        .fetch_one(i.db.system())
+        .await
+        .unwrap();
+    assert!(!kept.contains(testing::APP_KEY), "{kept}");
+
+    // The item says what would stop without it, and the connection says when it is gone.
+    let mut tx = i.db.scoped(i.scope().await).await.unwrap();
+    let id = app["id"].as_str().unwrap().parse().unwrap();
+    let uses = bragnan_vault::items::used_by(&mut tx, id).await.unwrap();
+    drop(tx);
+    assert_eq!(
+        uses.iter().map(|u| u.name.as_str()).collect::<Vec<_>>(),
+        ["Two keys"]
+    );
+    sqlx::query("DELETE FROM secrets WHERE id = $1")
+        .bind(id)
+        .execute(i.db.system())
+        .await
+        .unwrap();
+    let uri = format!("/api/v1/apis/{}/check", v["id"].as_str().unwrap());
+    let (_, v) = i.ask("POST", &uri, Value::Null).await;
+    assert_eq!(v["status"], "no_key", "{v}");
 }

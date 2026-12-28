@@ -1909,7 +1909,9 @@
       "unpaid": "Dette abonnement er ikke betalt.",
       "no_accounts": "Ingen konto blev angivet.",
       "not_statement": "Denne fil er ikke et bankkontoudtog, som Bragnan kan læse.",
-      "no_lines": "Ingen linje blev forstået i denne fil."
+      "no_lines": "Ingen linje blev forstået i denne fil.",
+      "no_key": "Nøglen kan ikke længere læses fra boksen.",
+      "empty_key": "Dette element indeholder ingen nøgle."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -8480,7 +8482,11 @@
     "scopes": "Områder, adskilt med mellemrum (valgfrit)",
     "more": "Flere muligheder",
     "headers": "Faste headere",
-    "headersHint": "Sendes med hvert kald, én pr. linje, for eksempel en version. Aldrig en nøgle: den hører til i boksen.",
+    "headersHint": "Sendes med hvert kald, f.eks. en version. For en værdi, der skal forblive hemmelig, skriv @ og vælg den i din boks: den indsættes, når kaldet sendes, og vises aldrig for assistenten.",
+    "headerValue": "Værdi",
+    "headerValueHint": "Værdi, eller @ for boksen",
+    "addHeader": "Tilføj en header",
+    "removeHeader": "Fjern denne header",
     "docsUrl": "Dokumentation",
     "key": {
       "title": "Nøgle",
@@ -8592,7 +8598,7 @@
       "no_schema": "API'en viser ikke sit skema.",
       "too_large": "Dokumentet er for stort (højst {$apiDocumentMb} MB).",
       "cut": "Kun de første {$apiOperations} operationer bevares.",
-      "contains_secret": "Dette ligner en nøgle. Indtast den som nøglen nedenfor, så den bliver gemt i din boks.",
+      "contains_secret": "Dette ligner en nøgle. Hent den fra din boks i stedet: skriv @ i stedet for værdien.",
       "expired": "Dette element i boksen er udløbet.",
       "token_url": "Indtast adressen, der udsteder tokens."
     },
@@ -10073,7 +10079,7 @@
       "channel": "En {channel} bot-token. Bragnan når dig gennem denne servers egen bot: link din chat i Min Bragnan, Chats.",
       "logins": "Logins, der bliver tilbage",
       "loginsIntro": "Logins til et andet produkts abonnement importeres aldrig. Log ind på den tjeneste igen, hvor du har brug for det.",
-      "files": "Kopieret til Filer, Importer, {platform}",
+      "files": "Kopieret til Filer, i en mappe lavet kun til denne import, som de var.",
       "filesMore": "og {count} flere",
       "notImported": "Ikke importeret",
       "run": "Importer",
@@ -10093,7 +10099,10 @@
       "choose": "Fravælg det, du ikke ønsker: det forbliver i det originale arkiv, og du kan importere det senere.",
       "all": "Vælg alt",
       "none": "Fravælg alt",
-      "nothing": "Intet er valgt."
+      "nothing": "Intet er valgt.",
+      "programs": "Scripts, den kørte uden en model",
+      "programsIntro": "De virker kun på den anden computer. Deres filer kopieres, og Bragnan skriver dem igen som automatiseringer her: du siger ja til hver enkelt.",
+      "programOff": "den var slået fra"
     },
     "report": {
       "title": "Importeret fra {platform}",
@@ -10120,7 +10129,9 @@
         "choose": "Vælg nøglerne, der skal beholdes",
         "keep": "Behold disse nøgler",
         "none": "Marker mindst én nøgle."
-      }
+      },
+      "programs": "De virkede kun på den anden computer. Deres filer er i Filer, og Bragnan skriver dem igen som automatiseringer, når den er færdig med arbejdet.",
+      "filesKnown": "{count, plural, one {# fil var allerede her fra en tidligere import: den blev ikke kopieret to gange.} other {# filer var allerede her fra en tidligere import: de blev ikke kopieret to gange.}}"
     },
     "outcomes": {
       "vault": "I din boks",
@@ -10319,7 +10330,7 @@
         },
         "assistant": {
           "name": "Bed Bragnan om at tage sig af det",
-          "about": "Bragnan kigger på serveren, finder assistenten, henter, hvad den har, kontrollerer, at intet mangler, og tilbyder derefter at sætte den på pause."
+          "about": "Bragnan kigger på serveren, finder assistenten, spørger den, hvad den laver, og henter det, den har. Du ser derefter den samme liste som med en fil, med det, Bragnan siger om den, og intet importeres, før du vælger. Bagefter gør den arbejdet færdigt og tilbyder at sætte den gamle på pause."
         }
       },
       "freedom": {
@@ -10331,7 +10342,7 @@
         },
         "alone": {
           "name": "Gør de simple ting alene",
-          "about": "At sætte den gamle assistent på pause, starte den igen, dens egen eksport, en ny mappe eller en kopi, der ikke erstatter noget, foregår uden at spørge. Alt andet venter stadig på dit svar.",
+          "about": "At sætte den gamle assistent på pause, starte den igen, stille den et spørgsmål, dens egen eksport, en ny mappe eller en kopi, der ikke erstatter noget, sker uden at spørge. Alt andet venter stadig på dit svar.",
           "care": "Gør dette kun på en af dine servere. I højst én dag lader denne nøgle Bragnan køre kommandoer der, som den konto, du nævner, og den må sætte den gamle assistent på pause uden at spørge dig."
         }
       },
@@ -10341,15 +10352,15 @@
         "go": "Start",
         "offer": "Bed Bragnan om at tage sig af det",
         "intro": {
-          "ask": "En samtale åbnes, hvor du ser hvert trin. Bragnan spørger dig, før det ændrer noget på serveren, og før det sætter den gamle assistent på pause. Det har ingen grund til at slette noget der: sig nej, hvis det spørger.",
-          "alone": "En samtale åbnes, hvor du ser hvert trin. Bragnan sætter på pause, starter igen og eksporterer den gamle assistent uden at spørge; alt andet venter på dit svar. Det har ingen grund til at slette noget der: sig nej, hvis det spørger."
+          "ask": "En samtale åbnes, hvor du ser hvert skridt. Det, Bragnan finder, vises derefter her, så du kan vælge. Bragnan spørger dig, før den ændrer noget på serveren, og før den sætter den gamle assistent på pause. Den har ingen grund til at slette noget der: sig nej, hvis den spørger.",
+          "alone": "En samtale åbnes, hvor du ser hvert skridt. Det, Bragnan finder, vises derefter her, så du kan vælge. Bragnan sætter den gamle assistent på pause, starter den igen, spørger den og eksporterer den uden at spørge; alt andet venter på dit svar. Den har ingen grund til at slette noget der: sig nej, hvis den spørger."
         },
-        "ask": "Flyt mig ind fra assistenten på min server {host}, i {path}: se på, hvad den har, hent det her, kontroller, at intet mangler, og fortæl mig så, hvad der er tilbage at gøre.",
-        "askUnknown": "Flyt mig ind fra assistenten på min server {host}: find den, se på, hvad den har, hent det her, kontroller, at intet mangler, og fortæl mig så, hvad der er tilbage at gøre."
+        "ask": "Flyt mig ind fra assistenten på min server {host}, i {path}: kig på, hvad den har, og hvad den gør af sig selv, hent det her, og fortæl mig derefter, hvad der vil virke, og hvad der ikke vil, før jeg vælger, hvad der skal importeres.",
+        "askUnknown": "Flyt mig ind fra assistenten på min server {host}: find den, kig på, hvad den har, og hvad den gør af sig selv, hent det her, og fortæl mig derefter, hvad der vil virke, og hvad der ikke vil, før jeg vælger, hvad der skal importeres."
       },
       "working": {
         "title": "Bragnan tager sig af {where}",
-        "about": "Dens nøgle slettes, når det er færdigt, når du stopper det, eller efter en dag.",
+        "about": "Det, den henter, vises nedenfor, så du kan vælge. Dens nøgle slettes, når den er færdig, når du stopper den, eller efter en dag.",
         "open": "Åbn samtalen",
         "stop": "Stop og slet nøglen",
         "stopConfirm": "Bragnan kan ikke længere nå denne server. Det, det allerede har hentet, bliver her, og det, det ændrede der, forbliver, som det er."
@@ -10386,7 +10397,7 @@
         "tasks": "til Opgaver",
         "vault": "kun det, du markerer",
         "skills": "til Færdigheder, så du kan gennemgå dem",
-        "files": "til Filer, Imports",
+        "files": "til Filer, i en mappe for sig selv",
         "behind": "se hvorfor"
       },
       "there": {
@@ -10397,7 +10408,7 @@
         "tasks": "i Opgaver",
         "vault": "i din boks",
         "skills": "i Færdigheder, så du kan gennemgå dem",
-        "files": "i Filer, Imports",
+        "files": "i Filer, i en mappe for sig selv",
         "behind": "se hvorfor"
       },
       "peopleLater": "findes, mens Bragnan læser",
@@ -10468,6 +10479,32 @@
       "again": "Importer det igen",
       "backups": "Se sikkerhedskopierne",
       "failed": "Importen kunne ikke fortrydes. Intet blev fjernet. Prøv igen."
+    },
+    "look": {
+      "title": "Det, Bragnan siger om den",
+      "open": "Åbn samtalen",
+      "again": "Spørg igen",
+      "finish": "Bragnan gør arbejdet færdigt, når det er gjort",
+      "finishHint": "Den skriver de scripts igen, som den anden assistent kørte, retter det, der ikke virker her, og fortæller dig, hvad der er tilbage. Den spørger dig, før den slår noget til.",
+      "before": {
+        "ask": "Kig på det, der blev fundet fra {platform}, og fortæl mig med få ord, over listen, hvad der vil virke her som det er, og hvad der ikke vil.",
+        "offer": "Bed Bragnan om at kigge på det",
+        "offerHint": "Bragnan læser det, der blev fundet, undtagen nøglerne, og siger her, hvad der vil virke, og hvad der ikke vil.",
+        "busy": "Bragnan kigger på det, der blev fundet. Du kan allerede vælge nedenfor.",
+        "over": "Bragnan skrev ikke sit resumé. Samtalen siger hvorfor."
+      },
+      "after": {
+        "ask": "Importen fra {platform} er færdig. Gør arbejdet færdigt: lav igen det, den kørte af sig selv, ret det, der ikke virker her, og fortæl mig derefter, hvad der er tilbage for mig at gøre.",
+        "offer": "Lad Bragnan gøre arbejdet færdigt",
+        "offerHint": "Bragnan kan skrive de scripts igen, som den anden assistent kørte, rette det, der ikke virker her, og fortælle dig, hvad der er tilbage. Den spørger dig, før den slår noget til.",
+        "busy": "Bragnan gør arbejdet færdigt. Du kan forlade denne side eller følge med i samtalen.",
+        "over": "Bragnan arbejdede på det, der blev importeret. Samtalen siger, hvad den gjorde, og hvad der er tilbage for dig."
+      }
+    },
+    "folder": {
+      "label": "Hvor dens filer skal hen",
+      "hint": "Der laves en mappe kun til denne import, med assistentens navn, datoen og klokkeslættet. Filerne fra to importer blandes aldrig.",
+      "usual": "Det sædvanlige sted"
     }
   },
   "outgoing": {
@@ -12488,6 +12525,9 @@
       "old_server_change": "Ændre noget på den gamle server",
       "old_server_fetch": "Hent en mappe fra den gamle server",
       "old_server_leave": "Forlad den gamle server",
+      "old_server_ask": "Spørg den gamle assistent, hvad den har",
+      "import_look": "Kig ind i en import",
+      "import_say": "Sig, hvad en import vil bringe",
       "list_tables": "Se på tabellerne",
       "find_rows": "Find rækker i en tabel",
       "save_rows": "Skriv rækker i en tabel",
@@ -12656,8 +12696,11 @@
       "delete_requests": "Sletter tidligere anmodninger, du vælger, sammen med deres svar.",
       "old_server_look": "Kører en kommando, der kun læser på serveren, du flytter ind fra.",
       "old_server_change": "Kører enhver anden kommando på serveren, du flytter ind fra, efter dit svar.",
-      "old_server_fetch": "Henter mappen fra din gamle assistent og importerer den, undtagen dens nøgler.",
+      "old_server_fetch": "Henter mappen fra din gamle assistent her, så du kan vælge, hvad der skal importeres.",
       "old_server_leave": "Sletter nøglen til serveren, du flytter ind fra.",
+      "old_server_ask": "Spørger din gamle assistent på dens server om en liste over, hvad den gør, og hvad den har brug for.",
+      "import_look": "Læser det, der blev fundet i din gamle assistents data, undtagen dens nøgler.",
+      "import_say": "Skriver den korte besked over listen over det, der blev fundet i en import.",
       "list_tables": "Læser listen over dine tabeller og deres kolonner.",
       "find_rows": "Finder rækker i en tabel, tæller dem og summerer dem.",
       "save_rows": "Tilføjer rækker til en tabel eller ændrer dem, uden at tilføje en to gange.",
@@ -12826,8 +12869,11 @@
       "delete_requests": "Sletter de anmodninger, du beder den om at slette, for eksempel kopier af en, du har sendt flere gange, hver med sit svar og sine trin. Dette er permanent, og den viser dig først listen. Det, de har oprettet, såsom filer eller opgaver, og dine erindringer forbliver. Den kan ikke slette den anmodning, den svarer på, eller en, der stadig er i gang.",
       "old_server_look": "Lister mapper, læser filer og logfiler og spørger tjenesterne og den gamle assistent, hvordan de har det, på serveren, hvis nøgle du gav i Import. Kun kommandoer fra en lukket liste, der læser og ikke ændrer noget. Filer, der indeholder nøgler og adgangskoder, læses aldrig, og hvad der ligner en i et svar, skjules. Det er der i samtalen, du startede fra Import, kun indtil dens nøgle slettes, efter højst én dag.",
       "old_server_change": "Kører en kommando, der ikke er på listen over dem, der kun læser: sætte den gamle assistent på pause, starte den igen, dens eksport eller noget andet. Du læser hele kommandoen først, og hver enkelt venter på dit svar, medmindre du lod Bragnan sætte på pause, starte igen, eksportere og kopiere af sig selv, da du lavede nøglen. Hvad det gør derovre, kan ikke fortrydes fra Bragnan. Højst {$oldServerCommands} kommandoer køres på én server.",
-      "old_server_fetch": "Arkiverer en mappe fra den gamle server, henter den her via SSH og importerer den: erindringer, samtaler, færdigheder, filer, opgaver og automatiseringer, som forbliver sat på pause. De nøgler og adgangskoder, der findes, venter på dig på importskærmen. Alt, hvad det hentede, kan fjernes igen, helt, fra den skærm.",
+      "old_server_fetch": "Arkiverer en mappe fra den gamle server, fra dens Docker-container, når den kører i en, og henter den her over SSH. Intet af det importeres: listen over det, der blev fundet, venter på dig på importskærmen, hvor du fjerner fluebenet ved det, du ikke vil have, og trykker på Importér. En arkivfil, du lader ligge der, slettes efter en dag.",
       "old_server_leave": "Afslutter arbejdet på den gamle server og sletter dens nøgle fra Bragnan. Intet kan længere nås der, medmindre du laver en anden nøgle i Import.",
+      "old_server_ask": "Stiller ét spørgsmål, altid det samme, til den assistent, du forlader: hvad den kører, hvor den opbevarer ting, og hvad der ikke ville virke andre steder. Spørgsmålet beder den om ikke at ændre noget og ikke at give nogen adgangskode. Den svarer med sin egen model, så den bruger sin konto der. Du bliver spurgt først, medmindre du lod Bragnan klare de simple ting alene, da du lavede nøglen.",
+      "import_look": "Læser listen over, hvad en import indeholder, og, før du trykker på Importér, filerne i dens arkiv, såsom et script, din gamle assistent kørte. Filer, der indeholder nøgler og adgangskoder, læses aldrig, og det, der ligner en, skjules. Det findes kun i samtalen, der tager sig af den import.",
+      "import_say": "Skriver på importskærmen, om det hele vil virke her, og hvad der ikke vil. Det importerer intet: kun du kan trykke på Importér. Det findes kun i samtalen, der tager sig af den import.",
       "list_tables": "Læser navnene på dine tabeller og dem, der er delt i dine rum, hvor mange rækker de har, og kolonnerne i én. Det ændrer intet.",
       "find_rows": "Finder rækker i en af dine tabeller med betingelser, ord og en sortering, eller tæller dem og summerer deres tal. Det læser dine tabeller og dem, der er delt i dine rum, og ændrer intet.",
       "save_rows": "Tilføjer rækker til en af dine tabeller, eller ændrer dem, der er der: alle sammen, eller ingen hvis én er forkert. En række, der allerede er der, ændres i stedet for at blive tilføjet igen. Hver ændring forbliver i rækkens historik, med den anmodning, der lavede den. I et delt rum ser de andre det. En adgangskode eller en nøgle afvises.",
@@ -13952,9 +13998,9 @@
       },
       "feature_import_assistant": {
         "name": "Flytte ind med hjælp fra assistenten",
-        "about": "I Import kan en person lade Bragnan tage sig af serveren til deres gamle assistent via SSH med en nøgle, der varer en dag. Den spørger dem, før den ændrer noget der, medmindre de lader den klare de simple ting alene. At hente en mappe via SSH forbliver muligt under alle omstændigheder.",
+        "about": "I Import kigger Bragnan på det, der blev fundet, siger, hvad der vil virke her, og hvad der ikke vil, og gør arbejdet færdigt, når det er importeret. En person kan også lade den tage sig af sin gamle assistents server over SSH med en nøgle, der varer en dag. Den spørger vedkommende, før den ændrer noget der, medmindre vedkommende lader den klare de simple ting alene. Import af en fil eller en mappe er stadig mulig i begge tilfælde.",
         "value_on": "Til: tilbydes i Import",
-        "value_off": "Fra: en mappe kan stadig hentes"
+        "value_off": "Fra: en fil eller en mappe kan stadig importeres"
       },
       "feature_tables": {
         "name": "Tabeller",

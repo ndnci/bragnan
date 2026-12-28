@@ -1495,6 +1495,7 @@ pub fn router(state: AppState) -> Router {
             get(routes::imports::get).delete(routes::imports::cancel),
         )
         .route("/imports/{id}/run", post(routes::imports::run))
+        .route("/imports/{id}/ask", post(routes::imports::ask))
         .route("/imports/{id}/undo", post(routes::imports::undo))
         .route(
             "/imports/{id}/archive",
