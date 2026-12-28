@@ -1,3 +1,4 @@
+import { capital } from "@bragnan/client/capital";
 import type en from "@bragnan/i18n/messages/en.json";
 import { useTranslations } from "next-intl";
 import type { Skill } from "./api";
@@ -30,7 +31,7 @@ export function categoryOf(skill: Pick<Skill, "origin">): string | undefined {
 /** "weekly-review" → "Weekly review": the title proposed when a skill is published. */
 export function titleOf(name: string): string {
   const words = name.replace(/-+/g, " ").trim();
-  return words.charAt(0).toUpperCase() + words.slice(1);
+  return capital(words);
 }
 
 /** Whether a skill answers a search, by any of the words people see and by its technical name. */

@@ -10,6 +10,8 @@ its Conventional Commits.
 - **A proposed answer asks for what it needs.** When you press "I give you my email", a field opens under it, and your message leaves with the address in
   it. Before, only the words of the button were sent. On the web, on the phone and in the terminal.
   ([Questions with answers to press](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#viewchoices))
+- **Fixed:** an empty **Answer** card could show while Bragnan was still working. Some models send a line break before they act or think, and it was
+  taken for the beginning of the answer. The card now comes with the first word.
 
 ### Web search
 - **Fixed:** the search engine installed with Bragnan (SearXNG) could find nothing at all, because the few general engines it asked refuse the addresses
@@ -23,6 +25,12 @@ its Conventional Commits.
 - **You choose from how many tokens**, or turn it off, in **Administration → Shared models**. This also counts for the work of a long request, and a model that
   takes little gets notes sooner instead of failing.
 
+### Languages
+- **Fixed:** dates, delays, lists and names of countries stayed in English in Armenian, Azerbaijani and Georgian, in browsers that do not know these
+  languages: "-2 h" instead of the words. Bragnan now brings its own.
+- **Fixed:** in the public demo, the cards of requests had an English title in every language.
+- **Fixed:** titles made by Bragnan started with a capital in Georgian, which has none there.
+
 ### Models
 - **You choose how much the models of Vercel AI Gateway think.** **Quick** and **Deep** now work with them as they do with OpenRouter. The small calls of
   Bragnan, such as finding a title, no longer wait for a model to think when it can answer without.
@@ -34,10 +42,6 @@ its Conventional Commits.
   meaning is on, and it no longer says that something does not exist because one search missed it.
 - When a website refuses it without saying why, Bragnan now tells you that a way out exists, for the case where your server's address is what is
   blocked.
-
-### Answers
-- **Fixed:** an empty **Answer** card could show while Bragnan was still working. Some models send a line break before they act or think, and it was
-  taken for the beginning of the answer. The card now comes with the first word.
 
 ### What you ask again and again can come by itself
 - When you ask for nearly the same thing on three different days (the weather, a rate, a summary), Bragnan proposes under its answer to do it by itself.
