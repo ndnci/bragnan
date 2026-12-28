@@ -8514,6 +8514,7 @@
     "keyIn": "Nøgle gemt i din boks, i",
     "checked": {
       "ok": "{name} svarer og accepterer nøglen",
+      "corrected": "{name} virker. Bragnan rettede måden, dets nøgle sendes på",
       "answers": "{name} svarer. Intet på denne adresse fortæller om nøglen er korrekt: angiv en testadresse i Rediger for at finde ud af det",
       "failed": "{name}: {reason}"
     },
@@ -8563,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "API'en afviste denne nøgle.",
+      "refusedAsSent": "API'et afviste denne nøgle: den er forkert eller udløbet, eller også vil dette API have den sendt på en anden måde. Sammenlign “{label}” med dets dokumentation.",
       "login_needed": "Denne API kræver et brugernavn og en adgangskode: vælg et login.",
       "empty_key": "Dette element indeholder ingen nøgle.",
       "not_a_header": "Denne nøgle har tegn, der ikke kan sendes.",

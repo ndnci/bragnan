@@ -8514,6 +8514,7 @@
     "keyIn": "Chiave conservata nella tua cassaforte, in",
     "checked": {
       "ok": "{name} risponde e accetta la chiave",
+      "corrected": "{name} funziona. Bragnan ha corretto il modo in cui viene inviata la sua chiave",
       "answers": "{name} risponde. Niente a questo indirizzo dice se la chiave è corretta: fornisci un indirizzo di test in Modifica per scoprirlo",
       "failed": "{name}: {reason}"
     },
@@ -8563,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "L'API ha rifiutato questa chiave.",
+      "refusedAsSent": "L'API ha rifiutato questa chiave: è errata o scaduta, oppure questa API vuole che venga inviata in un altro modo. Confronta «{label}» con la sua documentazione.",
       "login_needed": "Questa API richiede un nome utente e una password: scegli un login.",
       "empty_key": "Questo elemento non contiene alcuna chiave.",
       "not_a_header": "Questa chiave contiene caratteri che non possono essere inviati.",

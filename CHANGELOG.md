@@ -10,6 +10,14 @@ its Conventional Commits.
 - **Bragnan is on Reddit, X and Facebook**, beside Discord: [r/bragnan](https://www.reddit.com/r/bragnan/), [@bragnan_](https://x.com/bragnan_) and
   [bragnan.agent](https://www.facebook.com/bragnan.agent). The links are in **My Bragnan → Support**, in the README and at the top of the documentation.
 
+### APIs
+- **Fixed:** a right key could be refused because it was sent the wrong way, with nothing to say so. Discord is one case: it wants `Bot` before the key of a bot.
+  Bragnan now uses the right way for the services it knows. For a connection that already has this problem, press **Check** in **My Bragnan → APIs**: it is put
+  right by itself. ([APIs](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md))
+- **Fixed:** **Check** could hide a refused key, until the next call failed again. It now reads the place that refused the key.
+- **Buttons such as "More options" show whether they are open**, with an arrow and a filled background.
+- **Fixed:** the title and the explanation of a few fields, such as **Fixed headers**, had the font of code.
+
 ### Approvals
 - **The choices of "Allow" are there after a doubt too.** When the second look found that an action may not be what you asked, you could only allow it once, again
   and again. The arrow now has the same answers as elsewhere: until this request ends, for an hour, or always. **My Bragnan → Permissions** lists them, to take back.

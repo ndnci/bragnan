@@ -8514,6 +8514,7 @@
     "keyIn": "Chave mantida no seu cofre, em",
     "checked": {
       "ok": "{name} responde e aceita a chave",
+      "corrected": "{name} funciona. Bragnan corrigiu a forma como a chave é enviada",
       "answers": "{name} responde. Nada neste endereço indica se a chave está correta: forneça um endereço de teste em Editar para descobrir",
       "failed": "{name}: {reason}"
     },
@@ -8563,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "A API recusou esta chave.",
+      "refusedAsSent": "A API recusou esta chave: ela está incorreta ou expirada, ou esta API exige que seja enviada de outra forma. Compare “{label}” com a sua documentação.",
       "login_needed": "Esta API precisa de um nome de utilizador e palavra-passe: escolha um login.",
       "empty_key": "Este item não contém chave.",
       "not_a_header": "Esta chave tem caracteres que não podem ser enviados.",

@@ -62,7 +62,12 @@ decline. It cannot use, move or open a connection before that.
 
 ## Changing, checking, removing
 
-- **Check** tries the key again and reads the API's document again.
+- **Check** tries the key again and reads the API's document again. Without a test address, it reads the place where
+  the API last refused the key. When nothing there can tell, a refusal stays shown until a call works.
+- **"The API refused this key"** has two possible reasons: the key is wrong or expired, or it is right and sent the
+  wrong way. Discord, for example, wants `Bot` before the key of a bot, not `Bearer`. For a service of the list above,
+  Bragnan knows the right way: **Check** tries it, and keeps it when it works. For any other API, compare **How the key
+  is sent** with its documentation before you replace the key.
 - A connection can be turned off and on again without losing anything.
 - If you move a connection to another address, choose the key again: it never goes somewhere new by itself.
 - Removing a connection leaves its key in the vault.

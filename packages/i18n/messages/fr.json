@@ -8514,6 +8514,7 @@
     "keyIn": "Clé conservée dans votre coffre, dans",
     "checked": {
       "ok": "{name} répond et accepte la clé",
+      "corrected": "{name} fonctionne. Bragnan a corrigé la façon dont sa clé est envoyée.",
       "answers": "{name} répond. Rien à cette adresse n’indique si la clé est correcte : donnez une adresse de test dans Modifier pour le savoir",
       "failed": "{name} : {reason}"
     },
@@ -8563,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "L’API a refusé cette clé.",
+      "refusedAsSent": "L’API a refusé cette clé : elle est erronée ou expirée, ou cette API souhaite qu’elle soit envoyée autrement. Comparez « {label} » avec sa documentation.",
       "login_needed": "Cette API nécessite un nom d’utilisateur et un mot de passe : choisissez un identifiant.",
       "empty_key": "Cet élément ne contient aucune clé.",
       "not_a_header": "Cette clé contient des caractères qui ne peuvent pas être envoyés.",

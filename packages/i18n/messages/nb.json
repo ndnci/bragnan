@@ -8514,6 +8514,7 @@
     "keyIn": "Nøkkel lagret i hvelvet ditt, i",
     "checked": {
       "ok": "{name} svarer og godtar nøkkelen",
+      "corrected": "{name} fungerer. Bragnan korrigerte måten nøkkelen sendes på.",
       "answers": "{name} svarer. Ingenting på denne adressen forteller om nøkkelen er riktig: oppgi en testadresse i Rediger for å finne ut",
       "failed": "{name}: {reason}"
     },
@@ -8563,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "API-en avviste denne nøkkelen.",
+      "refusedAsSent": "API-et avviste denne nøkkelen: den er feil eller utløpt, eller dette API-et vil at den skal sendes på en annen måte. Sammenlign «{label}» med dokumentasjonen.",
       "login_needed": "Denne API-en trenger et brukernavn og et passord: velg en innlogging.",
       "empty_key": "Dette elementet inneholder ingen nøkkel.",
       "not_a_header": "Denne nøkkelen har tegn som ikke kan sendes.",

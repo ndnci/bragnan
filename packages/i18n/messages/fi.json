@@ -8514,6 +8514,7 @@
     "keyIn": "Avain säilytetty holvissasi, kohteessa",
     "checked": {
       "ok": "{name} vastaa ja hyväksyy avaimen",
+      "corrected": "{name} toimii. Bragnan korjasi tavan, jolla sen avain lähetetään.",
       "answers": "{name} vastaa. Mikään tässä osoitteessa ei kerro, onko avain oikea: anna testiosoite muokkauksessa saadaksesi selville",
       "failed": "{name}: {reason}"
     },
@@ -8563,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "API hylkäsi tämän avaimen.",
+      "refusedAsSent": "API hylkäsi tämän avaimen: se on väärä tai vanhentunut, tai tämä API haluaa sen lähetettävän toisella tavalla. Vertaa ”{label}” sen dokumentaatioon.",
       "login_needed": "Tämä API tarvitsee käyttäjänimen ja salasanan: valitse kirjautuminen.",
       "empty_key": "Tässä kohteessa ei ole avainta.",
       "not_a_header": "Tässä avaimessa on merkkejä, joita ei voida lähettää.",

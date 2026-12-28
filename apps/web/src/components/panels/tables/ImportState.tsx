@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, Progress } from "@mantine/core";
+import { Unfold } from "@/components/Unfold";
 import { Alert } from "@/components/Alert";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
@@ -85,9 +86,9 @@ function Over({ of }: { of: TableImport }) {
           <p className="m-0">{new Intl.ListFormat(locale, { type: "unit" }).format(kept)}</p>
         )}
         {of.notes.length > 0 && (
-          <Button size="compact-sm" variant="default" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Unfold size="compact-sm" closed="default" open={open} onToggle={() => setOpen(!open)}>
             {open ? t("hideNotes") : t("showNotes")}
-          </Button>
+          </Unfold>
         )}
         {open && (
           <ul className="m-0 flex max-h-60 w-full list-none flex-col gap-1 overflow-y-auto p-0 text-xs">

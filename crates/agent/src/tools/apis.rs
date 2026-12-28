@@ -183,10 +183,11 @@ fn described(c: &Connection, private: &[String]) -> String {
     } else if let Some(docs) = target.as_ref().and_then(|t| t.docs_url.as_ref()) {
         line.push_str(&format!(", documentation: {docs}"));
     }
-    if target.is_some_and(|t| t.auth != Auth::None) && c.secret_id.is_none() {
+    if target.as_ref().is_some_and(|t| t.auth != Auth::None) && c.secret_id.is_none() {
         line.push_str(". No key: the person has to choose one in My Bragnan → APIs");
     } else if c.status == "unauthorized" {
-        line.push_str(". It refused the saved key last time");
+        let sent = target.map_or_else(String::new, |t| format!(", sent {}", t.auth.told()));
+        line.push_str(&format!(". It refused the saved key last time{sent}"));
     }
     if c.proposal.is_some() {
         line.push_str(". A change you proposed waits for the person");
@@ -513,16 +514,18 @@ impl Caller<'_> {
             (_, m) => Method::from_bytes(m.unwrap_or("GET").as_bytes())
                 .map_err(|_| Unsent::Invalid("unsupported method".into()))?,
         };
+        let path = text(args, "path").unwrap_or_default();
+        let read = (target.kind == Kind::Rest && method == Method::GET).then_some(path);
         let request = Request {
             method: Some(method),
-            path: text(args, "path").unwrap_or_default(),
+            path,
             query: args.get("query"),
             headers,
             body,
             max: MAX_ANSWER,
         };
         let answer = self.by_the_way_out(c, target, request).await?;
-        if let Err(e) = store::record_use(self.db, self.scope, c.id, answer.status).await {
+        if let Err(e) = store::record_use(self.db, self.scope, c.id, answer.status, read).await {
             tracing::warn!(error = %e.message, "could not record the use of an API connection");
         }
         Ok(answer)
@@ -655,7 +658,7 @@ impl CallTool {
             () = ctx.cancel.cancelled() => return Err(ToolError::Failed("cancelled".into())),
         };
         Ok(ToolOutput {
-            content: written(&c, &answer, text(args, "pick"))?,
+            content: written(&c, &target, &self.private, &answer, text(args, "pick"))?,
             summary: format!("{} ({}).", shown(&c, args), answer.status),
             subject: subject(c.id),
         })
@@ -670,8 +673,40 @@ fn read_only(c: &Connection) -> String {
     )
 }
 
+/// Why an API may have refused the key: a wrong key, or a right one sent the wrong way. Told together, or the
+/// person replaces a key that was good.
+fn key_refused(c: &Connection, target: &Target, private: &[String]) -> String {
+    let known = c
+        .setup
+        .as_ref()
+        .and_then(|s| s.signed_as_its_service(private))
+        .and_then(|s| s.target(private).ok());
+    let way = match known {
+        Some(service) => format!(
+            "Bragnan knows this service, which wants it {}: propose that with {UPDATE}.",
+            service.auth.told()
+        ),
+        None => format!(
+            "Either the key is wrong or expired, or this API wants it sent another way. Read its documentation \
+             before you say which: propose the right way with {UPDATE}, or tell the person to replace the key in \
+             My Bragnan → APIs."
+        ),
+    };
+    format!(
+        "{} refused the saved key, sent {}. {way}",
+        c.name,
+        target.auth.told()
+    )
+}
+
 /// The answer as the model reads it: its status, then the part asked for, framed as data.
-fn written(c: &Connection, answer: &Answer, pick: Option<&str>) -> Result<String, ToolError> {
+fn written(
+    c: &Connection,
+    target: &Target,
+    private: &[String],
+    answer: &Answer,
+    pick: Option<&str>,
+) -> Result<String, ToolError> {
     let mut out = format!("HTTP {}", answer.status);
     if let Some(seconds) = answer.retry_after {
         out.push_str(&format!(
@@ -682,10 +717,8 @@ fn written(c: &Connection, answer: &Answer, pick: Option<&str>) -> Result<String
         out.push_str(&format!("\nLocation (not followed): {location}"));
     }
     if answer.status == 401 {
-        out.push_str(&format!(
-            "\n{} refused the saved key: the person can replace it in My Bragnan → APIs.",
-            c.name
-        ));
+        out.push('\n');
+        out.push_str(&key_refused(c, target, private));
     }
     let parsed: Option<Value> = (!answer.truncated)
         .then(|| serde_json::from_str(&answer.body).ok())
@@ -978,6 +1011,8 @@ fn setup_of(args: &Value, current: Option<&Setup>, private: &[String]) -> Result
             docs_url: or("docs_url", before.and_then(|b| b.docs_url.as_ref())),
             test_path: or("test_path", before.and_then(|b| b.test_path.as_ref())),
         })
+        // Described from memory, a service Bragnan knows would get its key the wrong way.
+        .or_ready_made()
     };
     setup.target(private).map_err(explain)?;
     Ok(Some(setup))

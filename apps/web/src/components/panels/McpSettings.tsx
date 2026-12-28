@@ -20,6 +20,7 @@ import {
   IconTrash,
   IconX,
 } from "@tabler/icons-react";
+import { Unfold } from "@/components/Unfold";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -443,9 +444,9 @@ function ServerRow({ server: s }: { server: McpServer }) {
       )}
 
       <div>
-        <Button size="compact-xs" variant="subtle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        <Unfold open={open} onToggle={() => setOpen((o) => !o)}>
           {t("tools", { count: s.tools.length })}
-        </Button>
+        </Unfold>
         {open && (
           <ul className="m-0 list-none divide-y divide-line p-0" aria-label={t("toolsOf", { name: s.name })}>
             {s.tools.map((tool) => (
@@ -709,7 +710,7 @@ function AddServer({
               minRows={2}
               maxRows={8}
               spellCheck={false}
-              className="font-mono"
+              classNames={{ input: "font-mono" }}
               value={command}
               error={errs.command}
               onChange={(e) => setCommand(e.currentTarget.value)}
