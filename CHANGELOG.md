@@ -14,6 +14,13 @@ its Conventional Commits.
   rest of the work, and the card holds the answer alone.
 - An administrator can turn off what the model thinks, in Administration, Features.
 
+### Better answers
+- **Bragnan can check its answer before it gives it.** For a request with many conditions, such as a menu for a month without pork, choose **Check before
+  answering** in the **+** beside your message. It writes down what you asked for in a few points, goes over its answer point by point, and corrects what does not
+  fit before you see it. If something is still not right, it says so. It is slower and costs more, and Bragnan proposes it by itself when it would help.
+  ([Check before answering](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#check-before-answering))
+- **A thumb down under each answer** asks what is wrong, in a press or in your own words, and has the answer written again, checked if you like.
+
 ## 0.24.0 — 2026-12-28
 
 ### Automations

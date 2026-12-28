@@ -1,6 +1,6 @@
 /**
  * What the paperclip opens, the files to add, and what the "+" opens, what the request is given (deep
- * research, how much it thinks, its urgency, a budget, a model), in the order of the web.
+ * research, a check of its answer, how much it thinks, its urgency, a budget, a model), in the order of the web.
  * One sheet whose content changes: a phone does not open a second one over the first.
  */
 import { useRef, useState } from "react";
@@ -15,7 +15,7 @@ import { SEARCH_FROM } from "../Pick";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
 import { LimitsForm } from "./LimitsForm";
-import { useMay, useModels, useUrgentRule, type Change, type Message } from "./message";
+import { useFeature, useMay, useModels, useUrgentRule, type Change, type Message } from "./message";
 import { Text } from "@/ui/Text";
 
 export type Pane = "attach" | "more" | "thinking" | "model" | "budget";
@@ -47,7 +47,9 @@ export function More({
   const ts = useTranslations("shared.composer");
   const tk = useTranslations("shared.thinking");
   const tu = useTranslations("shared.urgent");
+  const tv = useTranslations("shared.selfCheck");
   const mayResearch = useMay("deep_research");
+  const checks = useFeature("self_check");
   const urgent = useUrgentRule();
   const { choice } = useModels(message.model);
   // Its content stays while it goes down.
@@ -106,6 +108,18 @@ export function More({
               close();
             }}
           />
+          {checks && (
+            <Line
+              icon="checked"
+              label={tv("title")}
+              hint={tv("hint")}
+              on={options.check}
+              onPress={() => {
+                onChange((m) => ({ ...m, options: { ...m.options, check: !m.options.check } }));
+                close();
+              }}
+            />
+          )}
           {offersThinking(choice) && (
             <Line
               icon="thinking"

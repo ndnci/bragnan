@@ -3288,6 +3288,11 @@
       "title": "Conseils",
       "about": "Bragnan sait faire plus de choses que vous ne le pensez peut-être. Quand cela peut aider, il propose de réfléchir plus longtemps, de demander à d’autres modèles, de lancer une recherche approfondie ou de faire passer une demande d’abord. Rien ne se passe tant que vous n’appuyez pas, et il s’arrête pendant un mois si vous en laissez cinq de suite. Il propose aussi de faire tout seul ce qui est demandé encore et encore.",
       "label": "Me conseiller quand cela peut aider"
+    },
+    "check": {
+      "action": "Vérifier et corriger",
+      "about": "Bragnan la relit point par point. Plus lent, et un peu plus cher.",
+      "message": "Relis ta réponse par rapport à tout ce que j’ai demandé, et corrige ce qui ne va pas."
     }
   },
   "together": {
@@ -14161,6 +14166,12 @@
         "about": "Les utilisateurs peuvent ajouter des agents qui s’exécutent ailleurs et parlent A2A, le protocole ouvert entre agents. L’assistant leur pose des questions ou leur confie du travail, et demande à la personne avant d’envoyer quoi que ce soit. Ce qu’un agent répond n’est jamais pris comme un ordre.",
         "value_on": "Activé : les utilisateurs peuvent ajouter des agents extérieurs",
         "value_off": "Désactivé : personne ne peut en ajouter, et ceux ajoutés auparavant ne sont pas utilisés"
+      },
+      "feature_self_check": {
+        "name": "Vérification avant de répondre",
+        "about": "Chacun peut demander à Bragnan de relire sa réponse point par point par rapport à la demande, et de la corriger avant de la donner. Il le propose lui-même quand une demande a beaucoup de conditions. Chaque vérification utilise de nouveau le modèle, avec {$answerCorrections} corrections au plus.",
+        "value_on": "Activé : chacun le choisit pour une demande",
+        "value_off": "Désactivé : on ne peut pas le choisir"
       }
     },
     "amounts": {
@@ -15909,5 +15920,66 @@
       "martial_arts": "Arts martiaux",
       "other": "Autre séance"
     }
+  },
+  "selfCheck": {
+    "title": "Vérifier avant de répondre",
+    "hint": "Bragnan relit sa réponse point par point et la corrige avant que vous la voyiez. Plus lent, et plus cher.",
+    "remove": "Répondre sans vérifier",
+    "stage": {
+      "title": "Vérification",
+      "listing": "Ce que votre demande attend",
+      "writing": "Une première réponse, pas encore montrée",
+      "checking": "Point par point",
+      "correcting": "Corrige ce qui ne va pas",
+      "done": "Comparée à votre demande",
+      "unavailable": "N’a pas pu être faite"
+    },
+    "doing": {
+      "writing": "Écrit une première réponse en tenant compte de ces points",
+      "checking": "Vérifie la réponse sur chaque point",
+      "correcting": "Corrige ce qui ne va pas"
+    },
+    "points": "Ce que la réponse doit respecter",
+    "state": {
+      "todo": "pas encore vérifié",
+      "holds": "respecté",
+      "broken": "non respecté"
+    },
+    "held": "Vérifié : {count} sur {total, plural, one {# point respecté} other {# points respectés}}",
+    "corrected": "corrigé {count, plural, one {une fois} other {# fois}}",
+    "broken": "{count, plural, one {Un point ne va toujours pas} other {# points ne vont toujours pas}}",
+    "quote": "Dans la réponse : « {quote} »",
+    "unavailable": "Cette réponse n’a pas pu être vérifiée avant d’être donnée."
+  },
+  "dislike": {
+    "label": "Je n’aime pas cette réponse",
+    "hint": "Je n’aime pas : dites pourquoi, et recevez-en une meilleure",
+    "title": "Qu’est-ce qui ne va pas dans cette réponse ?",
+    "intro": "Bragnan tient compte de ce que vous dites et répond de nouveau.",
+    "reasons": "Raisons",
+    "reason": {
+      "asked": "Pas ce que j’ai demandé",
+      "wrong": "Il y a une erreur",
+      "missing": "Il manque quelque chose",
+      "long": "Trop long",
+      "short": "Trop court",
+      "unclear": "Difficile à comprendre"
+    },
+    "words": "Avec vos mots",
+    "wordsHint": "Ce qui doit changer, si vous voulez en dire plus.",
+    "redo": "Refaire",
+    "redoAbout": "Bragnan écrit une nouvelle réponse avec ce que vous avez dit.",
+    "redoChecked": "Refaire en vérifiant",
+    "redoCheckedAbout": "En plus, il relit sa réponse point par point avant que vous la voyiez. Plus lent, et plus cher.",
+    "said": {
+      "asked": "Ce n’est pas ce que j’ai demandé.",
+      "wrong": "Il y a une erreur dans ta réponse.",
+      "missing": "Il manque quelque chose dans ta réponse.",
+      "long": "Ta réponse est trop longue.",
+      "short": "Ta réponse est trop courte.",
+      "unclear": "Ta réponse est difficile à comprendre."
+    },
+    "aboutAnswer": "À propos de ta réponse à « {question} » :",
+    "again": "Réponds de nouveau en en tenant compte."
   }
 }

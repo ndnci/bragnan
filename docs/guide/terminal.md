@@ -49,6 +49,7 @@ The computer then has a session of its own. You see it in **Devices**, where you
 | `/start` | you do not know where to begin: your assistant gets to know you in a few questions |
 | `/deep` | make the next message a deep research |
 | `/think quick`, `/think deep` | answer the next message at once, or think about it longer |
+| `/check` | the answer to the next message is [checked](answers.md#check-before-answering) against what you asked before you get it |
 | `/urgent` | the next message goes first; your other requests go on by themselves after it |
 | `/stop` | stop the last request |
 | `/open files` | open a screen of the app |

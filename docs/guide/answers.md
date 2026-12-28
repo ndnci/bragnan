@@ -77,6 +77,32 @@ What it thinks comes from the model, when its provider gives it: some models sho
 whatever your language, and it is not always right: the answer is what counts. It costs nothing more. An administrator can turn it off in
 **Administration → Features → What Bragnan thinks**; what it says and does stays.
 
+## Check before answering
+
+Models make mistakes, above all when a request has many conditions: a menu for a month without pork, and there is ham on the second Tuesday. For such a
+request, choose **Check before answering** in the **+** beside your message:
+
+1. Bragnan writes down what your request asks for, in a few points: thirty days, no pork, two people, under 200 euros.
+2. It writes its answer with these points in mind. You do not see this first answer yet.
+3. It goes over it point by point, as somebody who did not write it. What does not fit is corrected, then all the points are checked again, three
+   times at most.
+4. You get the answer, with **Checked: 4 of 4 points respected** above it. Press it to read them.
+
+You follow the points while it works. When something is still not right in the end, it is said above the answer, with the reason: you never have
+to guess.
+
+It is slower, since nothing shows before the check is over, and it costs more: a request usually uses the model three times instead of once. It is made for what can be
+said right or wrong. It does not know whether a fact of the world is true: for that, ask for sources or a [deep research](deep-research.md).
+
+Bragnan proposes it by itself, under an answer to a request with many conditions. An administrator can turn it off in **Administration →
+Features → Checking before it answers**. ([ADR-0237](../architecture/adr/0237-an-answer-checked-before-it-is-given.md))
+
+## When you do not like an answer
+
+Press the thumb down under it. Say why with a press (not what you asked, something is wrong or missing, too long, too short, hard to understand), add your own words if
+you like, then choose **Answer again**, or **Answer again and check**. It becomes your next message, in the same conversation. Nothing else is kept of
+it, and nobody else sees it.
+
 ## Videos and sounds of other sites
 
 A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify, alone on its line in an answer, has a **Play here** button. PeerTube has it
@@ -804,7 +830,7 @@ Questions to learn with, checked at once.
 
 ### `view:advice`
 
-One better way to go on, last in the answer: `think`, `compare`, `research` or `automate`. Bragnan writes it only when it would clearly help, and it is
+One better way to go on, last in the answer: `think`, `check`, `compare`, `research` or `automate`. Bragnan writes it only when it would clearly help, and it is
 shown only where it can be taken.
 
 ````text

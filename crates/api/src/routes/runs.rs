@@ -99,6 +99,11 @@ pub struct CreateRunRequest {
     /// `urgent_off` (field `urgent`) when they turned it off.
     #[serde(default)]
     pub urgent: bool,
+    /// It checks its answer before it gives it (ADR-0237): what was asked becomes a few points, the answer is judged against them by
+    /// a call apart, and what does not hold is corrected, three times at most. It takes longer and costs more; the `run.check` events
+    /// say where it is. Refused with `feature_off` (field `check`) when an administrator turned it off.
+    #[serde(default)]
+    pub check: bool,
     /// The most it may cost, its helpers included, in millionths of the instance currency unit
     /// (1 to 10^12). Reached, the request waits for the person (`stop_reason` `request_budget`).
     pub budget_micros: Option<i64>,
@@ -182,7 +187,9 @@ pub struct RunDto {
     pub thinking_unheard: Option<String>,
     /// The person's other requests give way to it.
     pub urgent: bool,
-    /// What it proposed the person (ADR-0230): `think`, `compare` or `research` under its answer, or `urgent`: their
+    /// It checks its answer before it gives it (ADR-0237).
+    pub check: bool,
+    /// What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate` or `check` under its answer, or `urgent`: their
     /// words say that it cannot wait, and it could go before their other requests.
     pub advice: Option<String>,
     /// It is paused, or about to be, to let an urgent request go first, and goes on by itself after it.
@@ -293,6 +300,7 @@ impl From<Run> for RunDto {
             thinking: r.thinking,
             thinking_unheard: r.thinking_unheard,
             urgent: r.urgent,
+            check: r.self_check,
             advice: r.advice,
             gives_way_to: r.gives_way_to.map(|id| OtherRequestDto {
                 id,
@@ -424,6 +432,9 @@ pub async fn create(
     if req.edits.is_some() && !state.cfg.features.has(versions::FEATURE) {
         return Err(Error::field("edits", "feature_off").into());
     }
+    if req.check && !state.cfg.features.has(bragnan_agent::self_check::FEATURE) {
+        return Err(Error::field("check", "feature_off").into());
+    }
     if req.thinking.is_some() && !state.cfg.thinking_choice {
         return Err(Error::field("thinking", "thinking_off").into());
     }
@@ -446,6 +457,7 @@ pub async fn create(
             research: req.research,
             thinking: req.thinking.map(Into::into),
             urgent: req.urgent,
+            self_check: req.check,
             handed: None,
             budget_micros: req.budget_micros,
             time_limit_min: req.time_limit_min,

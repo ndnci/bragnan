@@ -15,6 +15,7 @@ import { canBeApp } from "@bragnan/client/answerApp";
 import { useApi, useApp } from "@/state";
 import { AnswerValues, type Ask, type Compared } from "./answer/context";
 import { CopyAnswer } from "./answer/CopyAnswer";
+import { Dislike } from "./answer/Dislike";
 import { Icon } from "./icons";
 import { Button, Card } from "./kit";
 import { MakeApp } from "./MakeApp";
@@ -76,6 +77,7 @@ export function AnswerHead({ id, view }: { id: string; view: RunView }) {
 
 export function AnswerCard({
   id,
+  question,
   view,
   stages,
   ask,
@@ -85,6 +87,8 @@ export function AnswerCard({
 }: {
   /** The request it answers. */
   id: string;
+  /** What was asked. */
+  question: string;
   view: RunView;
   stages: readonly PhoneStage[];
   /** Sends what a form or a choice of the answer says as the next message. */
@@ -125,6 +129,9 @@ export function AnswerCard({
             </AnswerValues>
           </View>
           {canMakeApp && <MakeApp runId={id} />}
+          {view.phase === "succeeded" && (
+            <Dislike question={question} over={followed} ask={ask} asking={asking} />
+          )}
         </Card>
       )}
     </>

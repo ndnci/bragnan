@@ -3288,6 +3288,11 @@
       "title": "Məsləhətlər",
       "about": "Bragnan bildiyinizdən daha çox şey edə bilər. Faydası olanda daha uzun düşünməyi, başqa modellərdən soruşmağı, dərin araşdırmaya başlamağı və ya bir sorğunu qabağa keçirməyi təklif edir. Siz basmayınca heç nə baş vermir və ardıcıl beşini cavabsız qoysanız, bir ay dayanır. Təkrar-təkrar istənilən işi özü etməyi də təklif edir.",
       "label": "Faydası olanda mənə məsləhət ver"
+    },
+    "check": {
+      "action": "Yoxla və düzəlt",
+      "about": "Bragnan bunu bənd-bənd nəzərdən keçirir. Daha yavaşdır və bir az da baha başa gəlir.",
+      "message": "Cavabınızı soruşduğum hər şeylə müqayisə edin və uyğun gəlməyəni düzəldin."
     }
   },
   "together": {
@@ -14161,6 +14166,12 @@
         "about": "İnsanlar başqa yerdə işləyən və A2A, agentlər arasında açıq protokol danışan agentlər əlavə edə bilər. Köməkçi onlardan bir şey soruşur və ya onlara iş verir və hər şey göndərilməzdən əvvəl şəxsdən soruşur. Agentin cavabı heç vaxt əmr kimi qəbul edilmir.",
         "value_on": "Açıq: insanlar kənar agentlər əlavə edə bilər",
         "value_off": "Bağlı: heç kim əlavə edə bilməz və əvvəllər əlavə edilənlər istifadə edilmir"
+      },
+      "feature_self_check": {
+        "name": "Cavab verməzdən əvvəl yoxlama",
+        "about": "İnsanlar Bragnandan cavabını soruşduqları şeylərlə bənd-bənd müqayisə etməsini və onu görməzdən əvvəl düzəltməsini xahiş edə bilərlər. Sorğuda çoxlu şərt olduqda o, bunu özü təklif edir. Hər yoxlama modeli yenidən istifadə edir, ən çoxu {$answerCorrections} düzəliş.",
+        "value_on": "Aktiv: insanlar sorğu üçün bunu seçir",
+        "value_off": "Deaktiv: seçilə bilməz"
       }
     },
     "amounts": {
@@ -15909,5 +15920,66 @@
       "martial_arts": "Döyüş sənətləri",
       "other": "Digər məşq"
     }
+  },
+  "selfCheck": {
+    "title": "Cavab verməzdən əvvəl yoxlayın",
+    "hint": "Bragnan cavabını bənd-bənd nəzərdən keçirir və siz onu görməzdən əvvəl düzəldir. Daha yavaşdır və daha baha başa gəlir.",
+    "remove": "Yoxlamadan cavab ver",
+    "stage": {
+      "title": "Yoxlama",
+      "listing": "Sorğunuzun tələb etdikləri",
+      "writing": "İlk cavab, hələ göstərilməyib",
+      "checking": "Bənd-bənd",
+      "correcting": "Uyğun gəlməyəni düzəldir",
+      "done": "Sorğunuzla müqayisə edildi",
+      "unavailable": "Həyata keçirilə bilmədi"
+    },
+    "doing": {
+      "writing": "Bu bəndləri nəzərə alaraq ilk cavab yazılır",
+      "checking": "Cavab hər bəndlə müqayisə edilir",
+      "correcting": "Uyğun gəlməyən düzəldilir"
+    },
+    "points": "Cavabın riayət etməli olduğu şeylər",
+    "state": {
+      "todo": "hələ yoxlanılmayıb",
+      "holds": "riayət olunub",
+      "broken": "riayət olunmayıb"
+    },
+    "held": "Yoxlanıldı: {total, plural, one {# bənddən} other {# bənddən}} {count} {total, plural, one {bəndinə} other {bəndinə}} riayət olunub",
+    "corrected": "{count, plural, one {bir dəfə} other {# dəfə}} düzəldildi",
+    "broken": "{count, plural, one {Bir bənd hələ də düzgün deyil} other {# bənd hələ də düzgün deyil}}",
+    "quote": "Cavabda: “{quote}”",
+    "unavailable": "Bu cavab verilməzdən əvvəl yoxlana bilmədi."
+  },
+  "dislike": {
+    "label": "Bu cavabı bəyənmirəm",
+    "hint": "Bəyənmirəm: səbəbini deyin və daha yaxşısını alın",
+    "title": "Bu cavabda nə səhvdir?",
+    "intro": "Bragnan dediklərinizi nəzərə alır və yenidən cavab verir.",
+    "reasons": "Səbəblər",
+    "reason": {
+      "asked": "Soruşduğum bu deyil",
+      "wrong": "Nəsə səhvdir",
+      "missing": "Nəsə çatışmır",
+      "long": "Çox uzundur",
+      "short": "Çox qısadır",
+      "unclear": "Anlamaq çətindir"
+    },
+    "words": "Öz sözlərinizlə",
+    "wordsHint": "Daha çox demək istəsəniz, nə dəyişməlidir.",
+    "redo": "Yenidən cavab ver",
+    "redoAbout": "Bragnan dediklərinizlə yeni cavab yazır.",
+    "redoChecked": "Yenidən cavab ver və yoxla",
+    "redoCheckedAbout": "O, həmçinin siz onu görməzdən əvvəl cavabını bənd-bənd nəzərdən keçirir. Daha yavaşdır və daha baha başa gəlir.",
+    "said": {
+      "asked": "Soruşduğum bu deyil.",
+      "wrong": "Cavabınızda nəsə səhvdir.",
+      "missing": "Cavabınızda nəsə çatışmır.",
+      "long": "Cavabınız çox uzundur.",
+      "short": "Cavabınız çox qısadır.",
+      "unclear": "Cavabınızı başa düşmək çətindir."
+    },
+    "aboutAnswer": "“{question}” sualına cavabınız haqqında:",
+    "again": "Bunu nəzərə alaraq yenidən cavab verin."
   }
 }

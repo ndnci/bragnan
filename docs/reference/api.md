@@ -74,6 +74,10 @@ of the answer also streams as `message.delta` events, which have no id: `text` i
 `"whole": true`, all of the answer so far, sent when you come in the middle of it. When an action follows, what was written was not the answer: a `run.aloud`
 event with `"kind": "said"` holds it, and you empty the answer. What the model thinks comes the same way, in pieces as `thought.delta`, then whole in a
 `run.aloud` event with `"kind": "thought"`.
+
+With `"check": true` in the request, the answer is checked before it is given. Its drafts are not streamed: `run.check` events say where the check is
+(`listing`, `writing`, `checking`, `correcting`, then `done`, or `unavailable` when no model could check), with the points drawn from the request and whether each
+one `holds`. The answer then comes whole, in `message.created`.
 `GET /api/v1/runs/{id}/events` returns the same events as pages, without streaming. The protocol
 is described in [ADR-0005](../architecture/adr/0005-run-event-protocol.md).
 

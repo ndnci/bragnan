@@ -548,6 +548,10 @@ style attributes. A style injection could change how a page looks, but it cannot
   before anything is added; hidden characters, secrets, programs and automations started from outside are refused when it is read. Its
   skills wait for a review, its automations arrive paused, its instructions are not ticked, and the assistant neither reads nor adds one
   from a file. What stays: a person who adds an instruction without reading it.
+- **An answer checked before it is given** ([ADR-0237](../architecture/adr/0237-an-answer-checked-before-it-is-given.md)): the check has no tool, gets the
+  request, the draft and what was done as data, without the secrets in them, and can only say that a point does not hold with words that are in the draft. What it says is shown as words
+  alone. It is not one of the protections: the rules on what may be done are the same with and without it, and an action is never made again
+  because of it without the usual questions. What stays: a page that misleads the writer and the check alike.
 - **Your own checks** ([ADR-0212](../architecture/adr/0212-own-checks.md)) are programs that people write. They run in the WebAssembly runtime
   of apps without any permission, 32 MB and two seconds, and are forgotten after each run. They can only tighten what the rules decided; one that fails
   has the person decide. No tool writes one, and those of the instance are written by its administrators, who learn that one failed but not in whose

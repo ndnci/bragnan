@@ -3288,6 +3288,11 @@
       "title": "Neuvot",
       "about": "Bragnan osaa enemmän kuin ehkä tiedät. Kun siitä on apua, se ehdottaa pidempää miettimistä, muilta malleilta kysymistä, syvätutkimuksen aloittamista tai pyynnön päästämistä ensin. Mitään ei tapahdu ennen kuin painat, ja se lopettaa kuukaudeksi, jos jätät viisi peräkkäin huomiotta. Se ehdottaa myös tekevänsä itsestään sen, mitä pyydetään yhä uudelleen.",
       "label": "Neuvo minua, kun siitä on apua"
+    },
+    "check": {
+      "action": "Tarkista ja korjaa se",
+      "about": "Bragnan käy sen läpi kohta kohdalta. Hitaampaa, ja se maksaa hieman enemmän.",
+      "message": "Käy vastauksesi läpi kaiken pyytämäni osalta ja korjaa se, mikä ei sovi."
     }
   },
   "together": {
@@ -14161,6 +14166,12 @@
         "about": "Ihmiset voivat lisätä agentteja, jotka toimivat muualla ja puhuvat A2A:ta, avointa agenttien välistä protokollaa. Avustaja kysyy niiltä asioita tai antaa niille töitä, ja kysyy henkilöltä ennen kuin mitään lähetetään. Agentin vastausta ei koskaan oteta käskynä.",
         "value_on": "Päällä: ihmiset voivat lisätä ulkopuolisia agentteja",
         "value_off": "Pois: kukaan ei voi lisätä uutta, eikä aiemmin lisättyjä käytetä"
+      },
+      "feature_self_check": {
+        "name": "Tarkistaminen ennen vastaamista",
+        "about": "Ihmiset voivat pyytää Bragnania käymään vastauksensa läpi kohta kohdalta sen suhteen, mitä he pyysivät, ja korjaamaan sen ennen kuin he näkevät sen. Se ehdottaa tätä itse, kun pyynnössä on monia ehtoja. Jokainen tarkistus käyttää mallia uudelleen, enintään {$answerCorrections} korjausta.",
+        "value_on": "Päällä: ihmiset valitsevat sen pyyntöä varten",
+        "value_off": "Pois: sitä ei voi valita"
       }
     },
     "amounts": {
@@ -15909,5 +15920,66 @@
       "martial_arts": "Kamppailulajit",
       "other": "Muu harjoitus"
     }
+  },
+  "selfCheck": {
+    "title": "Tarkista ennen vastaamista",
+    "hint": "Bragnan käy vastauksensa läpi kohta kohdalta ja korjaa sen ennen kuin näet sen. Hitaampaa, ja se maksaa enemmän.",
+    "remove": "Vastaa tarkistamatta",
+    "stage": {
+      "title": "Tarkistus",
+      "listing": "Mitä pyyntösi vaatii",
+      "writing": "Ensimmäinen vastaus, jota ei ole vielä näytetty",
+      "checking": "Kohta kohdalta",
+      "correcting": "Korjaa sen, mikä ei sovi",
+      "done": "Verrattu pyyntöösi",
+      "unavailable": "Ei voitu tehdä"
+    },
+    "doing": {
+      "writing": "Kirjoitetaan ensimmäistä vastausta nämä kohdat mielessä",
+      "checking": "Tarkistetaan vastausta kutakin kohtaa vasten",
+      "correcting": "Korjataan se, mikä ei sovi"
+    },
+    "points": "Mitä vastauksen on noudatettava",
+    "state": {
+      "todo": "ei vielä tarkistettu",
+      "holds": "noudatettu",
+      "broken": "ei noudatettu"
+    },
+    "held": "Tarkistettu: {count} / {total, plural, one {# kohta} other {# kohtaa}} noudatettu",
+    "corrected": "korjattu {count, plural, one {kerran} other {# kertaa}}",
+    "broken": "{count, plural, one {Yksi kohta ei ole vieläkään oikein} other {# kohtaa ei ole vieläkään oikein}}",
+    "quote": "Vastauksessa: ”{quote}”",
+    "unavailable": "Tätä vastausta ei voitu tarkistaa ennen sen antamista."
+  },
+  "dislike": {
+    "label": "En pidä tästä vastauksesta",
+    "hint": "En pidä siitä: kerro miksi ja saat paremman",
+    "title": "Mikä tässä vastauksessa on vialla?",
+    "intro": "Bragnan ottaa huomioon sen, mitä sanot, ja vastaa uudelleen.",
+    "reasons": "Syyt",
+    "reason": {
+      "asked": "Ei sitä, mitä pyysin",
+      "wrong": "Jokin on väärin",
+      "missing": "Jotain puuttuu",
+      "long": "Liian pitkä",
+      "short": "Liian lyhyt",
+      "unclear": "Vaikea ymmärtää"
+    },
+    "words": "Omin sanoin",
+    "wordsHint": "Mitä pitäisi muuttaa, jos haluat sanoa enemmän.",
+    "redo": "Vastaa uudelleen",
+    "redoAbout": "Bragnan kirjoittaa uuden vastauksen sanomiesi perusteella.",
+    "redoChecked": "Vastaa uudelleen ja tarkista",
+    "redoCheckedAbout": "Se käy myös vastauksensa läpi kohta kohdalta ennen kuin näet sen. Hitaampaa, ja se maksaa enemmän.",
+    "said": {
+      "asked": "Tämä ei ole sitä, mitä pyysin.",
+      "wrong": "Jokin vastauksessasi on väärin.",
+      "missing": "Jotain puuttuu vastauksestasi.",
+      "long": "Vastauksesi on liian pitkä.",
+      "short": "Vastauksesi on liian lyhyt.",
+      "unclear": "Vastauksesi on vaikea ymmärtää."
+    },
+    "aboutAnswer": "Vastauksestasi kysymykseen ”{question}”:",
+    "again": "Vastaa uudelleen ottaen tämän huomioon."
   }
 }

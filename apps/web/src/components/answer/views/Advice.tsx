@@ -2,7 +2,7 @@
 
 import { thinkingOff } from "@bragnan/client/thinking";
 import type { AdviceView, AdviceWay } from "@bragnan/client/views";
-import { IconBulb, IconColumns3, IconRepeat, IconSearch, type Icon } from "@tabler/icons-react";
+import { IconBulb, IconColumns3, IconRepeat, IconSearch, IconShieldCheck, type Icon } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCan, useOffered } from "@/lib/access";
 import { useModelChoice } from "@/lib/api";
@@ -17,6 +17,7 @@ const signs: Record<AdviceWay, Icon> = {
   think: IconBulb,
   compare: IconColumns3,
   research: IconSearch,
+  check: IconShieldCheck,
   automate: IconRepeat,
 };
 
@@ -25,9 +26,10 @@ function useOpen(way: AdviceWay): boolean {
   const choice = useModelChoice(choicePlace(useCurrentWorkspace()), way === "think").data;
   const compares = useOffered("compare_models");
   const researches = useCan("deep_research");
+  const checks = useOffered("self_check");
   const automates = useCan("automations");
   if (way === "think") return thinkingOff(choice, null, "deep") === null;
-  return { compare: compares, research: researches, automate: automates }[way];
+  return { compare: compares, research: researches, check: checks, automate: automates }[way];
 }
 
 /**
@@ -45,6 +47,7 @@ export function Advice({ way, why }: AdviceView) {
     if (way === "compare") return openCompare(id);
     if (way === "think") return ask(t("think.message"), { thinking: "deep" });
     if (way === "research") return ask(t("research.message"), { research: true });
+    if (way === "check") return ask(t("check.message"), { check: true });
     ask(t("automate.message"));
   };
   return (
