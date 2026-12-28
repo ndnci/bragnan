@@ -5,7 +5,7 @@ import Constants from "expo-constants";
 import { Stack, useRouter } from "expo-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
-import { SUPPORT } from "@bragnan/client/support";
+import { FOLLOW, SUPPORT } from "@bragnan/client/support";
 import { cityOf } from "@bragnan/client/timeZone";
 import { unwrap } from "@bragnan/sdk";
 import { disablePush, enablePush, type PushState } from "@/native";
@@ -204,6 +204,14 @@ export default function Settings() {
         label={t("support.issues")}
         onPress={() => void Linking.openURL(SUPPORT.issues).catch(() => undefined)}
       />
+      {FOLLOW.map(({ id, name, url }) => (
+        <Button
+          key={id}
+          kind="plain"
+          label={name}
+          onPress={() => void Linking.openURL(url).catch(() => undefined)}
+        />
+      ))}
 
       <Note>{t("about", { version: Constants.expoConfig?.version ?? "" })}</Note>
     </Screen>

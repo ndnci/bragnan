@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Community
+- **Bragnan is on Reddit, X and Facebook**, beside Discord: [r/bragnan](https://www.reddit.com/r/bragnan/), [@bragnan_](https://x.com/bragnan_) and
+  [bragnan.agent](https://www.facebook.com/bragnan.agent). The links are in **My Bragnan → Support**, in the README and at the top of the documentation.
+
 ### APIs
 - **Fixed:** a right key could be refused because it was sent the wrong way, with nothing to say so. Discord is one case: it wants `Bot` before the key of a bot.
   Bragnan now uses the right way for the services it knows. For a connection that already has this problem, press **Check** in **My Bragnan → APIs**: it is put

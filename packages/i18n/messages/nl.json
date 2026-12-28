@@ -15281,6 +15281,10 @@
       "open": "GitHub openen"
     },
     "careful": "Beide zijn openbaar: plaats nooit een wachtwoord, een sleutel of een privégesprek. Een beveiligingsprobleem gevonden? <private>Meld het privé</private>.",
+    "follow": {
+      "title": "Volg Bragnan",
+      "intro": "Het nieuws over het project en wat anderen ermee doen."
+    },
     "sponsor": {
       "title": "Bragnan steunen",
       "intro": "Bragnan is gratis en open source. Als je er iets aan hebt, kun je eenmalig of elke maand doneren via GitHub Sponsors, aan NDNCI, de organisatie die het maakt.",
