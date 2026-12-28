@@ -777,7 +777,7 @@ Questions to learn with, checked at once.
 
 ### `view:advice`
 
-One better way to go on, last in the answer: `think`, `compare` or `research`. Bragnan writes it only when it would clearly help, and it is
+One better way to go on, last in the answer: `think`, `compare`, `research` or `automate`. Bragnan writes it only when it would clearly help, and it is
 shown only where it can be taken.
 
 ````text

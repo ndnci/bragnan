@@ -3257,6 +3257,11 @@
       "about": "Et meget længere arbejde med flere kilder.",
       "message": "Lav en dybdegående research om det her."
     },
+    "automate": {
+      "action": "Gør det af sig selv",
+      "about": "Du vælger dag og klokkeslæt og godkender, før det går i gang.",
+      "message": "Lav det til en automatisering, så det kommer af sig selv. Foreslå en dag og et klokkeslæt."
+    },
     "urgent": {
       "said": "Har du travlt? Denne anmodning kan komme før dine andre.",
       "action": "Lad den komme først",
@@ -3264,7 +3269,7 @@
     },
     "setting": {
       "title": "Råd",
-      "about": "Bragnan kan mere, end du måske ved. Når det kan hjælpe, foreslår den at tænke længere, at spørge andre modeller, at starte en dybdegående research eller at lade en anmodning komme først. Der sker intet, før du trykker, og den holder op i en måned, når du lader fem i træk ligge.",
+      "about": "Bragnan kan mere, end du måske ved. Når det kan hjælpe, foreslår den at tænke længere, at spørge andre modeller, at starte en dybdegående research eller at lade en anmodning komme først. Der sker intet, før du trykker, og den holder op i en måned, når du lader fem i træk ligge. Den foreslår også af sig selv at gøre det, der bliver bedt om igen og igen.",
       "label": "Giv mig råd, når det kan hjælpe"
     }
   },
@@ -13846,7 +13851,7 @@
       },
       "feature_advice": {
         "name": "Råd under et svar",
-        "about": "Når det kan hjælpe, foreslår Bragnan at tænke længere, at spørge andre modeller, at starte en dybdegående research eller at lade en hastende anmodning komme først. Personen bestemmer og kan slå det fra for sig selv.",
+        "about": "Når det kan hjælpe, foreslår Bragnan at tænke længere, at spørge andre modeller, at starte en dybdegående research eller at lade en hastende anmodning komme først. Personen bestemmer og kan slå det fra for sig selv. Den foreslår også af sig selv at gøre det, der bliver bedt om igen og igen.",
         "value_on": "Til: folk får råd og bestemmer selv",
         "value_off": "Fra: intet foreslås"
       },

@@ -525,6 +525,7 @@ async fn open_ways(
         think: deeper,
         compare: on.has(crate::compare::FEATURE),
         research: !limits.research_by_agent && role.has(Capability::DeepResearch),
+        automate: role.has(Capability::Automations),
     };
     let ways = advice::ways(&mut tx, on, run, can).await?;
     tx.commit().await.map_err(db_err)?;

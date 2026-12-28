@@ -823,6 +823,11 @@
         "about": "Much longer work, with more sources.",
         "message": "Do a deep research on this."
       },
+      "automate": {
+        "action": "Do it by itself",
+        "about": "You choose the day and the hour, and approve before it starts.",
+        "message": "Make this an automation, so that it comes by itself. Propose a day and an hour."
+      },
       "urgent": {
         "said": "In a hurry? This request can go before your others.",
         "action": "Let it go first",
@@ -2414,6 +2419,11 @@
         "action": "Lancer une recherche approfondie",
         "about": "Un travail bien plus long, avec plus de sources.",
         "message": "Fais une recherche approfondie là-dessus."
+      },
+      "automate": {
+        "action": "Le faire tout seul",
+        "about": "Vous choisissez le jour et l’heure, et donnez votre accord avant que cela commence.",
+        "message": "Fais-en une automatisation, pour que cela vienne tout seul. Propose-moi un jour et une heure."
       },
       "urgent": {
         "said": "C’est pressé ? Cette demande peut passer avant les autres.",
@@ -4007,6 +4017,11 @@
         "about": "Un trabajo mucho más largo, con más fuentes.",
         "message": "Haz una investigación profunda sobre esto."
       },
+      "automate": {
+        "action": "Hacerlo solo",
+        "about": "Eliges el día y la hora, y das tu aprobación antes de que empiece.",
+        "message": "Conviértelo en una automatización, para que llegue solo. Propón un día y una hora."
+      },
       "urgent": {
         "said": "¿Tienes prisa? Esta solicitud puede ir antes que las demás.",
         "action": "Que vaya primero",
@@ -5598,6 +5613,11 @@
         "action": "Avviare una ricerca approfondita",
         "about": "Un lavoro molto più lungo, con più fonti.",
         "message": "Fai una ricerca approfondita su questo."
+      },
+      "automate": {
+        "action": "Farlo da solo",
+        "about": "Scegli il giorno e l’ora, e approvi prima che cominci.",
+        "message": "Fanne un’automazione, così arriva da sola. Proponi un giorno e un’ora."
       },
       "urgent": {
         "said": "Hai fretta? Questa richiesta può passare prima delle altre.",
@@ -7191,6 +7211,11 @@
         "about": "Eine viel längere Arbeit mit mehr Quellen.",
         "message": "Mach dazu eine Deep Research."
       },
+      "automate": {
+        "action": "Von selbst erledigen",
+        "about": "Du wählst Tag und Uhrzeit und stimmst zu, bevor es losgeht.",
+        "message": "Mach daraus eine Automation, damit es von selbst kommt. Schlag einen Tag und eine Uhrzeit vor."
+      },
       "urgent": {
         "said": "Eilig? Diese Anfrage kann vor deinen anderen drankommen.",
         "action": "Zuerst drannehmen",
@@ -8782,6 +8807,11 @@
         "action": "Een diepgaand onderzoek starten",
         "about": "Veel langer werk, met meer bronnen.",
         "message": "Doe hier een diepgaand onderzoek naar."
+      },
+      "automate": {
+        "action": "Vanzelf laten doen",
+        "about": "Jij kiest de dag en het uur, en geeft toestemming voordat het begint.",
+        "message": "Maak hier een automatisering van, zodat het vanzelf komt. Stel een dag en een uur voor."
       },
       "urgent": {
         "said": "Haast? Deze aanvraag kan voor je andere gaan.",
@@ -10375,6 +10405,11 @@
         "about": "Um trabalho muito mais longo, com mais fontes.",
         "message": "Faz uma pesquisa aprofundada sobre isto."
       },
+      "automate": {
+        "action": "Fazê-lo sozinho",
+        "about": "Escolhe o dia e a hora, e aprova antes de começar.",
+        "message": "Faz disto uma automação, para que chegue sozinha. Propõe um dia e uma hora."
+      },
       "urgent": {
         "said": "Tem pressa? Este pedido pode passar à frente dos outros.",
         "action": "Deixá-lo ir primeiro",
@@ -11966,6 +12001,11 @@
         "action": "Starta en djup forskning",
         "about": "Ett mycket längre arbete, med fler källor.",
         "message": "Gör en djup forskning om det här."
+      },
+      "automate": {
+        "action": "Gör det av sig självt",
+        "about": "Du väljer dag och tid och godkänner innan det börjar.",
+        "message": "Gör en automatisering av det här, så att det kommer av sig självt. Föreslå en dag och en tid."
       },
       "urgent": {
         "said": "Har du bråttom? Den här förfrågan kan gå före dina andra.",
@@ -13559,6 +13599,11 @@
         "about": "Et meget længere arbejde med flere kilder.",
         "message": "Lav en dybdegående research om det her."
       },
+      "automate": {
+        "action": "Gør det af sig selv",
+        "about": "Du vælger dag og klokkeslæt og godkender, før det går i gang.",
+        "message": "Lav det til en automatisering, så det kommer af sig selv. Foreslå en dag og et klokkeslæt."
+      },
       "urgent": {
         "said": "Har du travlt? Denne anmodning kan komme før dine andre.",
         "action": "Lad den komme først",
@@ -15150,6 +15195,11 @@
         "action": "Start en dyp forskning",
         "about": "Et mye lengre arbeid, med flere kilder.",
         "message": "Gjør en dyp forskning på dette."
+      },
+      "automate": {
+        "action": "Gjør det av seg selv",
+        "about": "Du velger dag og klokkeslett, og godkjenner før det begynner.",
+        "message": "Gjør dette til en automatisering, så det kommer av seg selv. Foreslå en dag og et klokkeslett."
       },
       "urgent": {
         "said": "Har du det travelt? Denne forespørselen kan gå foran de andre.",
@@ -16743,6 +16793,11 @@
         "about": "Paljon pidempi työ, jossa on enemmän lähteitä.",
         "message": "Tee tästä syvätutkimus."
       },
+      "automate": {
+        "action": "Tee se itsestään",
+        "about": "Valitset päivän ja kellonajan ja hyväksyt ennen kuin se alkaa.",
+        "message": "Tee tästä automaatio, jotta se tulee itsestään. Ehdota päivää ja kellonaikaa."
+      },
       "urgent": {
         "said": "Onko kiire? Tämä pyyntö voi mennä muiden edelle.",
         "action": "Päästä se ensin",
@@ -18334,6 +18389,11 @@
         "action": "开始深度研究",
         "about": "耗时长得多，查阅的来源也更多。",
         "message": "请对此进行深度研究。"
+      },
+      "automate": {
+        "action": "自动完成",
+        "about": "由您选择日期和时间，并在开始前批准。",
+        "message": "把这个做成自动化，让它自动送来。请建议一个日期和时间。"
       },
       "urgent": {
         "said": "赶时间吗？此请求可以排在您的其他请求之前。",
@@ -19927,6 +19987,11 @@
         "about": "より多くの情報源を使う、ずっと長い作業です。",
         "message": "これについてディープリサーチをしてください。"
       },
+      "automate": {
+        "action": "自動で行う",
+        "about": "曜日と時刻はあなたが選び、始まる前に承認します。",
+        "message": "これを自動化して、自動で届くようにしてください。曜日と時刻を提案してください。"
+      },
       "urgent": {
         "said": "お急ぎですか？このリクエストをほかのリクエストより先に進められます。",
         "action": "先に進める",
@@ -21518,6 +21583,11 @@
         "action": "심층 연구 시작",
         "about": "더 많은 출처를 살펴보는 훨씬 긴 작업입니다.",
         "message": "이 내용을 심층 연구해 주세요."
+      },
+      "automate": {
+        "action": "알아서 하기",
+        "about": "요일과 시간을 직접 고르고, 시작하기 전에 승인합니다.",
+        "message": "이것을 자동화로 만들어 저절로 오게 해 주세요. 요일과 시간을 제안해 주세요."
       },
       "urgent": {
         "said": "급하신가요? 이 요청을 다른 요청보다 먼저 처리할 수 있습니다.",
@@ -23111,6 +23181,11 @@
         "about": "عمل أطول بكثير، بمصادر أكثر.",
         "message": "أجرِ بحثًا عميقًا حول هذا."
       },
+      "automate": {
+        "action": "افعل ذلك تلقائيًا",
+        "about": "تختار اليوم والساعة، وتوافق قبل أن يبدأ.",
+        "message": "اجعل هذا أتمتة ليصل من تلقاء نفسه. اقترح يومًا وساعة."
+      },
       "urgent": {
         "said": "هل أنت مستعجل؟ يمكن لهذا الطلب أن يسبق طلباتك الأخرى.",
         "action": "تقديمه على غيره",
@@ -24702,6 +24777,11 @@
         "action": "गहन शोध शुरू करें",
         "about": "कहीं लंबा काम, ज़्यादा स्रोतों के साथ।",
         "message": "इस पर गहन शोध करो।"
+      },
+      "automate": {
+        "action": "इसे अपने-आप करना",
+        "about": "दिन और समय आप चुनते हैं, और शुरू होने से पहले मंज़ूरी देते हैं।",
+        "message": "इसे ऑटोमेशन बना दो, ताकि यह अपने-आप आए। कोई दिन और समय सुझाओ।"
       },
       "urgent": {
         "said": "जल्दी में हैं? यह अनुरोध आपके बाकी अनुरोधों से पहले जा सकता है।",
@@ -26295,6 +26375,11 @@
         "about": "Daha çox mənbə ilə xeyli uzun iş.",
         "message": "Bu barədə dərin araşdırma apar."
       },
+      "automate": {
+        "action": "Özü etsin",
+        "about": "Günü və saatı siz seçirsiniz və başlamazdan əvvəl təsdiqləyirsiniz.",
+        "message": "Bunu avtomatlaşdır ki, öz-özünə gəlsin. Bir gün və saat təklif et."
+      },
       "urgent": {
         "said": "Tələsirsiniz? Bu sorğu digərlərindən qabağa keçə bilər.",
         "action": "Qabağa keçsin",
@@ -27886,6 +27971,11 @@
         "action": "Սկսել խորը հետազոտություն",
         "about": "Շատ ավելի երկար աշխատանք՝ ավելի շատ աղբյուրներով։",
         "message": "Խորը հետազոտություն արա այս մասին։"
+      },
+      "automate": {
+        "action": "Անել ինքնուրույն",
+        "about": "Դուք եք ընտրում օրն ու ժամը և հաստատում, նախքան այն կսկսվի։",
+        "message": "Դարձրու սա ավտոմատացում, որ ինքնուրույն գա։ Առաջարկիր օր և ժամ։"
       },
       "urgent": {
         "said": "Շտապո՞ւմ եք։ Այս հարցումը կարող է առաջ անցնել մյուսներից։",
@@ -29479,6 +29569,11 @@
         "about": "ბევრად უფრო ხანგრძლივი სამუშაო, მეტი წყაროთი.",
         "message": "ჩაატარე ღრმა კვლევა ამაზე."
       },
+      "automate": {
+        "action": "თავისით გაკეთება",
+        "about": "დღესა და საათს თქვენ ირჩევთ და დაწყებამდე ადასტურებთ.",
+        "message": "გააკეთე ამისგან ავტომატიზაცია, რომ თავისით მოვიდეს. შემომთავაზე დღე და საათი."
+      },
       "urgent": {
         "said": "გეჩქარებათ? ეს მოთხოვნა შეიძლება სხვებზე წინ წავიდეს.",
         "action": "წინ გაშვება",
@@ -31070,6 +31165,11 @@
         "action": "Derin araştırma başlat",
         "about": "Daha çok kaynakla çok daha uzun bir çalışma.",
         "message": "Bu konuda derin araştırma yap."
+      },
+      "automate": {
+        "action": "Kendiliğinden yapsın",
+        "about": "Günü ve saati siz seçer, başlamadan önce onaylarsınız.",
+        "message": "Bunu bir otomasyon yap, kendiliğinden gelsin. Bir gün ve saat öner."
       },
       "urgent": {
         "said": "Aceleniz mi var? Bu istek diğerlerinin önüne geçebilir.",
@@ -32663,6 +32763,11 @@
         "about": "Гораздо более долгая работа, с большим числом источников.",
         "message": "Проведи глубокое исследование на эту тему."
       },
+      "automate": {
+        "action": "Делать это автоматически",
+        "about": "Вы выбираете день и время и даёте согласие до начала.",
+        "message": "Сделай из этого автоматизацию, чтобы это приходило само. Предложи день и время."
+      },
       "urgent": {
         "said": "Спешите? Этот запрос может пройти раньше остальных.",
         "action": "Пропустить его вперёд",
@@ -34254,6 +34359,11 @@
         "action": "Почати глибоке дослідження",
         "about": "Набагато довша робота, з більшою кількістю джерел.",
         "message": "Проведи глибоке дослідження на цю тему."
+      },
+      "automate": {
+        "action": "Робити це автоматично",
+        "about": "Ви обираєте день і час та даєте згоду до початку.",
+        "message": "Зроби з цього автоматизацію, щоб це надходило саме. Запропонуй день і час."
       },
       "urgent": {
         "said": "Поспішаєте? Цей запит може пройти раніше за інші.",

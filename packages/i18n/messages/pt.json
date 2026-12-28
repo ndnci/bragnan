@@ -3257,6 +3257,11 @@
       "about": "Um trabalho muito mais longo, com mais fontes.",
       "message": "Faz uma pesquisa aprofundada sobre isto."
     },
+    "automate": {
+      "action": "Fazê-lo sozinho",
+      "about": "Escolhe o dia e a hora, e aprova antes de começar.",
+      "message": "Faz disto uma automação, para que chegue sozinha. Propõe um dia e uma hora."
+    },
     "urgent": {
       "said": "Tem pressa? Este pedido pode passar à frente dos outros.",
       "action": "Deixá-lo ir primeiro",
@@ -3264,7 +3269,7 @@
     },
     "setting": {
       "title": "Conselhos",
-      "about": "O Bragnan sabe fazer mais do que talvez imagine. Quando pode ajudar, propõe pensar mais tempo, perguntar a outros modelos, iniciar uma pesquisa aprofundada ou deixar um pedido ir primeiro. Nada acontece até carregar, e para durante um mês quando ignora cinco seguidos.",
+      "about": "O Bragnan sabe fazer mais do que talvez imagine. Quando pode ajudar, propõe pensar mais tempo, perguntar a outros modelos, iniciar uma pesquisa aprofundada ou deixar um pedido ir primeiro. Nada acontece até carregar, e para durante um mês quando ignora cinco seguidos. Também propõe fazer sozinho o que é pedido vezes sem conta.",
       "label": "Aconselhar-me quando pode ajudar"
     }
   },
@@ -13846,7 +13851,7 @@
       },
       "feature_advice": {
         "name": "Conselhos por baixo de uma resposta",
-        "about": "Quando pode ajudar, o Bragnan propõe pensar mais tempo, perguntar a outros modelos, iniciar uma pesquisa aprofundada ou deixar um pedido urgente ir primeiro. A pessoa decide, e pode desativá-los para si.",
+        "about": "Quando pode ajudar, o Bragnan propõe pensar mais tempo, perguntar a outros modelos, iniciar uma pesquisa aprofundada ou deixar um pedido urgente ir primeiro. A pessoa decide, e pode desativá-los para si. Também propõe fazer sozinho o que é pedido vezes sem conta.",
         "value_on": "Ativado: as pessoas recebem conselhos e decidem",
         "value_off": "Desativado: nada é proposto"
       },

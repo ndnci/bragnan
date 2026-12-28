@@ -3257,6 +3257,11 @@
       "about": "Paljon pidempi työ, jossa on enemmän lähteitä.",
       "message": "Tee tästä syvätutkimus."
     },
+    "automate": {
+      "action": "Tee se itsestään",
+      "about": "Valitset päivän ja kellonajan ja hyväksyt ennen kuin se alkaa.",
+      "message": "Tee tästä automaatio, jotta se tulee itsestään. Ehdota päivää ja kellonaikaa."
+    },
     "urgent": {
       "said": "Onko kiire? Tämä pyyntö voi mennä muiden edelle.",
       "action": "Päästä se ensin",
@@ -3264,7 +3269,7 @@
     },
     "setting": {
       "title": "Neuvot",
-      "about": "Bragnan osaa enemmän kuin ehkä tiedät. Kun siitä on apua, se ehdottaa pidempää miettimistä, muilta malleilta kysymistä, syvätutkimuksen aloittamista tai pyynnön päästämistä ensin. Mitään ei tapahdu ennen kuin painat, ja se lopettaa kuukaudeksi, jos jätät viisi peräkkäin huomiotta.",
+      "about": "Bragnan osaa enemmän kuin ehkä tiedät. Kun siitä on apua, se ehdottaa pidempää miettimistä, muilta malleilta kysymistä, syvätutkimuksen aloittamista tai pyynnön päästämistä ensin. Mitään ei tapahdu ennen kuin painat, ja se lopettaa kuukaudeksi, jos jätät viisi peräkkäin huomiotta. Se ehdottaa myös tekevänsä itsestään sen, mitä pyydetään yhä uudelleen.",
       "label": "Neuvo minua, kun siitä on apua"
     }
   },
@@ -13846,7 +13851,7 @@
       },
       "feature_advice": {
         "name": "Neuvot vastauksen alla",
-        "about": "Kun siitä on apua, Bragnan ehdottaa pidempää miettimistä, muilta malleilta kysymistä, syvätutkimuksen aloittamista tai kiireellisen pyynnön päästämistä ensin. Ihminen päättää ja voi poistaa neuvot käytöstä omalta kohdaltaan.",
+        "about": "Kun siitä on apua, Bragnan ehdottaa pidempää miettimistä, muilta malleilta kysymistä, syvätutkimuksen aloittamista tai kiireellisen pyynnön päästämistä ensin. Ihminen päättää ja voi poistaa neuvot käytöstä omalta kohdaltaan. Se ehdottaa myös tekevänsä itsestään sen, mitä pyydetään yhä uudelleen.",
         "value_on": "Päällä: ihmiset saavat neuvoja ja päättävät itse",
         "value_off": "Pois: mitään ei ehdoteta"
       },
