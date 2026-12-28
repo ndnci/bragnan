@@ -1909,7 +1909,9 @@
       "unpaid": "Esta subscrição não está paga.",
       "no_accounts": "Nenhuma conta foi fornecida.",
       "not_statement": "Este ficheiro não é um extrato bancário que o Bragnan consiga ler.",
-      "no_lines": "Nenhuma linha foi compreendida neste ficheiro."
+      "no_lines": "Nenhuma linha foi compreendida neste ficheiro.",
+      "no_key": "A chave não pode mais ser lida do cofre.",
+      "empty_key": "Este item não contém chave."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -8472,7 +8474,11 @@
     "scopes": "Escopos, separados por espaços (opcional)",
     "more": "Mais opções",
     "headers": "Cabeçalhos fixos",
-    "headersHint": "Enviados em cada chamada, um por linha, por exemplo uma versão. Nunca uma chave: ela pertence ao cofre.",
+    "headersHint": "Enviado com cada chamada, por exemplo, uma versão. Para um valor que deve permanecer secreto, digite @ e escolha-o no seu cofre: ele é inserido quando a chamada é enviada e nunca é mostrado ao assistente.",
+    "headerValue": "Valor",
+    "headerValueHint": "Valor, ou @ para o cofre",
+    "addHeader": "Adicionar um cabeçalho",
+    "removeHeader": "Remover este cabeçalho",
     "docsUrl": "Documentação",
     "key": {
       "title": "Chave",
@@ -8584,7 +8590,7 @@
       "no_schema": "A API não mostra o seu esquema.",
       "too_large": "O documento é muito grande (no máximo {$apiDocumentMb} MB).",
       "cut": "Apenas as primeiras {$apiOperations} operações são mantidas.",
-      "contains_secret": "Isto parece uma chave. Insira-a como a chave abaixo, para que vá para o seu cofre.",
+      "contains_secret": "Isto parece uma chave. Em vez disso, obtenha-a do seu cofre: digite @ no lugar do valor.",
       "expired": "Este item do cofre expirou.",
       "token_url": "Insira o endereço que fornece tokens."
     },

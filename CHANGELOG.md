@@ -11,6 +11,9 @@ its Conventional Commits.
   Bragnan now uses the right way for the services it knows. For a connection that already has this problem, press **Check** in **My Bragnan → APIs**: it is put
   right by itself. ([APIs](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md))
 - **Fixed:** **Check** could hide a refused key, until the next call failed again. It now reads the place that refused the key.
+- **A header can take its value from your vault**, for an API that wants a second key. In **Edit → More options → Fixed headers**, type `@` and choose the item.
+  Only the name of the item is kept: the value is put in when the call leaves, and your assistant never sees it.
+  ([A second key, in a header](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md#a-second-key-in-a-header))
 - **Buttons such as "More options" show whether they are open**, with an arrow and a filled background.
 - **Fixed:** the title and the explanation of a few fields, such as **Fixed headers**, had the font of code.
 

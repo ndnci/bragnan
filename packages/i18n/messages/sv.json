@@ -1909,7 +1909,9 @@
       "unpaid": "Denna prenumeration är inte betald.",
       "no_accounts": "Inget konto angavs.",
       "not_statement": "Denna fil är inte ett bankutdrag som Bragnan kan läsa.",
-      "no_lines": "Ingen rad förstods i denna fil."
+      "no_lines": "Ingen rad förstods i denna fil.",
+      "no_key": "Nyckeln kan inte längre läsas från valvet.",
+      "empty_key": "Detta objekt innehåller ingen nyckel."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -8472,7 +8474,11 @@
     "scopes": "Omfattningar, separerade med mellanslag (valfritt)",
     "more": "Fler alternativ",
     "headers": "Fasta rubriker",
-    "headersHint": "Skickas med varje anrop, en per rad, till exempel en version. Aldrig en nyckel: den hör hemma i valvet.",
+    "headersHint": "Skickas med varje anrop, till exempel en version. För ett värde som måste förbli hemligt, skriv @ och välj det i ditt valv: det läggs in när anropet skickas, och visas aldrig för assistenten.",
+    "headerValue": "Värde",
+    "headerValueHint": "Värde, eller @ för valvet",
+    "addHeader": "Lägg till en rubrik",
+    "removeHeader": "Ta bort denna rubrik",
     "docsUrl": "Dokumentation",
     "key": {
       "title": "Nyckel",
@@ -8584,7 +8590,7 @@
       "no_schema": "API:t visar inte sitt schema.",
       "too_large": "Dokumentet är för stort (högst {$apiDocumentMb} MB).",
       "cut": "Endast de första {$apiOperations} operationerna behålls.",
-      "contains_secret": "Detta ser ut som en nyckel. Ange den som nyckeln nedan, så att den hamnar i ditt valv.",
+      "contains_secret": "Detta ser ut som en nyckel. Hämta den från ditt valv i stället: skriv @ i stället för värdet.",
       "expired": "Detta objekt i valvet har löpt ut.",
       "token_url": "Ange adressen som ger tokens."
     },

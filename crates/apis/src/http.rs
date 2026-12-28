@@ -129,6 +129,8 @@ pub fn key_header(name: &str) -> Result<HeaderName, Failure> {
 pub struct Key {
     username: Option<Zeroizing<String>>,
     secret: Zeroizing<String>,
+    /// Headers filled in from the vault, beside the key itself.
+    headers: Vec<(HeaderName, Zeroizing<String>)>,
     /// Every value to remove from an answer.
     hidden: Vec<Zeroizing<String>>,
 }
@@ -141,6 +143,7 @@ impl Key {
         Self {
             username,
             secret: Zeroizing::new(secret.to_owned()),
+            headers: Vec::new(),
             hidden: vec![Zeroizing::new(secret.to_owned())],
         }
     }
@@ -180,8 +183,22 @@ impl Key {
         self.hidden.push(Zeroizing::new(value.to_owned()));
     }
 
-    /// Also hides everything `other` hides.
-    pub(crate) fn hide_all(&mut self, other: Key) {
+    /// No key of its own, for an API that wants nothing but headers.
+    pub fn none() -> Self {
+        Self::new(None, "")
+    }
+
+    /// Also sends what `item` holds in this header, after `before`, and hides everything it hides.
+    pub fn with_header(&mut self, name: &str, before: &str, item: Key) -> Result<(), Failure> {
+        let value = Zeroizing::new(format!("{before}{}", item.secret()));
+        self.headers.push((header_name(name)?, value));
+        self.hidden.extend(item.hidden);
+        Ok(())
+    }
+
+    /// Takes the headers of `other`, which it was exchanged for, and hides everything `other` hides.
+    pub(crate) fn follow(&mut self, other: Key) {
+        self.headers.extend(other.headers);
         self.hidden.extend(other.hidden);
     }
 
@@ -211,6 +228,9 @@ impl Key {
             value.set_sensitive(true);
             Ok::<_, Failure>(value)
         };
+        for (name, value) in &self.headers {
+            headers.insert(name.clone(), sensitive(value)?);
+        }
         match auth {
             Auth::None => {}
             Auth::Bearer => {

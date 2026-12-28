@@ -1909,7 +1909,9 @@
       "unpaid": "Cet abonnement n’est pas payé.",
       "no_accounts": "Aucun compte n’a été fourni.",
       "not_statement": "Ce fichier n’est pas un relevé bancaire que Bragnan peut lire.",
-      "no_lines": "Aucune ligne n’a été comprise dans ce fichier."
+      "no_lines": "Aucune ligne n’a été comprise dans ce fichier.",
+      "no_key": "La clé ne peut plus être lue depuis le coffre.",
+      "empty_key": "Cet élément ne contient aucune clé."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -8472,7 +8474,11 @@
     "scopes": "Portées, séparées par des espaces (facultatif)",
     "more": "Plus d’options",
     "headers": "En-têtes fixes",
-    "headersHint": "Envoyé à chaque appel, un par ligne, par exemple une version. Jamais une clé : elle appartient au coffre.",
+    "headersHint": "Envoyé avec chaque appel, par exemple une version. Pour une valeur qui doit rester secrète, tapez @ et choisissez-la dans votre coffre : elle est insérée au moment de l’envoi de l’appel et n’est jamais montrée à l’assistant.",
+    "headerValue": "Valeur",
+    "headerValueHint": "Valeur, ou @ pour le coffre",
+    "addHeader": "Ajouter un en-tête",
+    "removeHeader": "Supprimer cet en-tête",
     "docsUrl": "Documentation",
     "key": {
       "title": "Clé",
@@ -8584,7 +8590,7 @@
       "no_schema": "L’API n’affiche pas son schéma.",
       "too_large": "Le document est trop volumineux ({$apiDocumentMb} Mo maximum).",
       "cut": "Seules les {$apiOperations} premières opérations sont conservées.",
-      "contains_secret": "Cela ressemble à une clé. Saisissez-la comme clé ci-dessous, afin qu’elle aille dans votre coffre.",
+      "contains_secret": "Cela ressemble à une clé. Prenez-la plutôt dans votre coffre : tapez @ à la place de la valeur.",
       "expired": "Cet élément du coffre a expiré.",
       "token_url": "Saisissez l’adresse qui fournit les jetons."
     },

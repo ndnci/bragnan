@@ -50,12 +50,14 @@ import {
   type ApiSetupInput,
 } from "@/lib/api";
 import { brandLogos, type Brand } from "@/lib/brandLogos";
+import { headerRows, headersToSend, type HeaderRow } from "@/lib/apiHeaders";
 import { ApiError } from "@bragnan/sdk";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import type { OptionGroup } from "@/lib/options";
+import type { Option, OptionGroup } from "@/lib/options";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { InfoBadge } from "../Explain";
+import { HeaderRows } from "./apis/HeaderRows";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 type Texts = (typeof en)["apis"];
@@ -417,6 +419,24 @@ function keyBody(auth: ApiAuth, k: KeyChoice): { secret_id?: string; key?: ApiKe
   return { key: { secret: k.secret, username: needsLogin(auth) ? k.username : null } };
 }
 
+/** The items of the vault that can be sent to an API; `login`: only those with a user name. */
+function useKeyOptions(login = false): Option[] {
+  const { data: items } = useVaultItems({});
+  return (items ?? [])
+    .filter((i) => i.kind === "login" || (i.kind === "api_key" && !login))
+    .map((i) => ({
+      value: i.id,
+      label: i.name,
+      hint: i.url ?? undefined,
+      icon:
+        i.kind === "login" ? (
+          <IconUserKey size={16} aria-hidden="true" />
+        ) : (
+          <IconKey size={16} aria-hidden="true" />
+        ),
+    }));
+}
+
 /** What the user name is, for the services that come with Bragnan. */
 const USERNAMES = ["email", "email_token", "user_name", "any"] as const;
 
@@ -437,11 +457,10 @@ function KeyFields({
   onChange: (k: KeyChoice) => void;
 }) {
   const t = useTranslations("apis.key");
-  const { data: items } = useVaultItems({});
   const label = useId();
-  if (auth.as === "none") return null;
   const login = needsLogin(auth);
-  const usable = (items ?? []).filter((i) => i.kind === "login" || (i.kind === "api_key" && !login));
+  const usable = useKeyOptions(login);
+  if (auth.as === "none") return null;
   const said = auth.as === "basic" ? auth.username : null;
   const known = USERNAMES.find((u) => u === said);
   const username =
@@ -482,17 +501,7 @@ function KeyFields({
           value={value.item}
           error={errors.secret_id}
           onChange={(item) => onChange({ ...value, item })}
-          data={usable.map((i) => ({
-            value: i.id,
-            label: i.name,
-            hint: i.url ?? undefined,
-            icon:
-              i.kind === "login" ? (
-                <IconUserKey size={16} aria-hidden="true" />
-              ) : (
-                <IconKey size={16} aria-hidden="true" />
-              ),
-          }))}
+          data={usable}
         />
       ) : (
         <>
@@ -634,7 +643,7 @@ type Custom = {
   prefix: string;
   token_url: string;
   scopes: string;
-  headers: string;
+  headers: HeaderRow[];
   docs: "url" | "file";
   openapi_url: string;
   document: string;
@@ -650,7 +659,7 @@ const blank: Custom = {
   prefix: "",
   token_url: "",
   scopes: "",
-  headers: "",
+  headers: [],
   docs: "url",
   openapi_url: "",
   document: "",
@@ -667,9 +676,7 @@ const customOf = (s: ApiSetup): Custom => ({
   prefix: s.auth.as === "header" ? (s.auth.prefix ?? "") : "",
   token_url: s.auth.as === "oauth2" ? s.auth.token_url : "",
   scopes: s.auth.as === "oauth2" ? (s.auth.scopes ?? []).join(" ") : "",
-  headers: Object.entries(s.headers)
-    .map(([k, v]) => `${k}: ${v}`)
-    .join("\n"),
+  headers: headerRows(s),
   openapi_url: s.openapi_url ?? "",
   docs_url: s.docs_url ?? "",
   test_path: s.test_path ?? "",
@@ -694,21 +701,11 @@ function authOf(c: Custom): ApiAuth {
   }
 }
 
-/** `Name: value`, one per line. */
-const headersOf = (text: string) =>
-  Object.fromEntries(
-    text
-      .split("\n")
-      .map((l) => l.split(/:(.*)/s).map((x) => x.trim()))
-      .filter(([k]) => k)
-      .map(([k = "", v = ""]) => [k, v]),
-  );
-
 const setupOf = (c: Custom): ApiSetupInput => ({
   kind: c.kind,
   base_url: c.base_url,
   auth: authOf(c),
-  headers: headersOf(c.headers),
+  ...headersToSend(c.headers),
   openapi_url: c.kind === "rest" && c.docs === "url" ? c.openapi_url : null,
   document: c.kind === "rest" && c.docs === "file" ? c.document : null,
   docs_url: c.docs_url,
@@ -727,11 +724,12 @@ function CustomFields({
   onChange: (c: Custom) => void;
 }) {
   const t = useTranslations("apis");
-  const [more, setMore] = useState(!!c.headers || !!c.docs_url);
+  const [more, setMore] = useState(c.headers.length > 0 || !!c.docs_url);
   // What is wrong there is never hidden.
   const shown = more || !!errors.headers || !!errors.docs_url;
   const set = (v: Partial<Custom>) => onChange({ ...c, ...v });
   const documented = c.docs === "url" ? c.openapi_url : c.document;
+  const vault = useKeyOptions();
   return (
     <>
       <SegmentedControl
@@ -863,18 +861,11 @@ function CustomFields({
       </div>
       {shown && (
         <>
-          <Textarea
-            label={t("headers")}
-            description={t("headersHint")}
-            autosize
-            minRows={2}
-            maxRows={6}
-            spellCheck={false}
-            classNames={{ input: "font-mono" }}
-            placeholder="X-Version: 2"
-            value={c.headers}
+          <HeaderRows
+            rows={c.headers}
+            vault={vault}
             error={errors.headers}
-            onChange={(e) => set({ headers: e.currentTarget.value })}
+            onChange={(headers) => set({ headers })}
           />
           <TextInput
             label={t("docsUrl")}
@@ -1278,6 +1269,7 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
     ...(setup.openapi_url ? ([[t("document"), setup.openapi_url]] as [string, string][]) : []),
     ...(setup.docs_url ? ([[t("docsUrl"), setup.docs_url]] as [string, string][]) : []),
     ...Object.entries(setup.headers),
+    ...Object.entries(setup.secret_headers).map(([k, h]): [string, string] => [k, `${h.before ?? ""}••••`]),
   ];
   return (
     <Modal

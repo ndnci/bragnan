@@ -19,6 +19,9 @@ use serde_json::{Value, json};
 
 use crate::services::Service;
 
+/// The second key that everything under `/two` asks for.
+pub const APP_KEY: &str = "app-key-1234567890";
+
 static SERVICES: Mutex<Vec<&'static Service>> = Mutex::new(Vec::new());
 
 /// The services the tests of this process added to the ready-made ones.
@@ -147,6 +150,18 @@ async fn handle(
     if auth != format!("{word} {}", s.key) {
         return (StatusCode::UNAUTHORIZED, Json(json!({ "error": "wrong key" }))).into_response();
     }
+    // An application key beside the person's own, as some APIs want: `X-App-Key: App <key>`.
+    let app = headers
+        .get("x-app-key")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or_default();
+    if path.starts_with("/two") && app != format!("App {APP_KEY}") {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(json!({ "error": "wrong application" })),
+        )
+            .into_response();
+    }
     if path == "/openapi.json" {
         return Json(document()).into_response();
     }
@@ -179,6 +194,7 @@ async fn handle(
         ("POST", "/v1/notes") => (StatusCode::CREATED, Json(json!({ "id": 2 }))).into_response(),
         ("DELETE", _) => StatusCode::NO_CONTENT.into_response(),
         ("GET", "/bot/me") => Json(json!({ "id": 1 })).into_response(),
+        ("GET", "/two/echo") => Json(json!({ "you_sent": auth, "and": app })).into_response(),
         ("GET", "/v1/echo") => Json(json!({ "you_sent": auth, "to": uri.to_string() })).into_response(),
         ("GET", "/v1/moved") => {
             let to = [(header::LOCATION, "https://elsewhere.example/")];

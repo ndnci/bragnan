@@ -1909,7 +1909,9 @@
       "unpaid": "Tätä tilausta ei ole maksettu.",
       "no_accounts": "Yhtään tiliä ei annettu.",
       "not_statement": "Tämä tiedosto ei ole pankkitiliote, jota Bragnan osaa lukea.",
-      "no_lines": "Tästä tiedostosta ei ymmärretty yhtään riviä."
+      "no_lines": "Tästä tiedostosta ei ymmärretty yhtään riviä.",
+      "no_key": "Avainta ei voida enää lukea holvista.",
+      "empty_key": "Tässä kohteessa ei ole avainta."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -8472,7 +8474,11 @@
     "scopes": "Laajuudet, erotettuina välilyönneillä (valinnainen)",
     "more": "Lisää vaihtoehtoja",
     "headers": "Kiinteät otsikot",
-    "headersHint": "Lähetetään jokaisen kutsun mukana, yksi per rivi, esimerkiksi versio. Ei koskaan avainta: se kuuluu holviin.",
+    "headersHint": "Lähetetään jokaisen kutsun mukana, esimerkiksi versio. Jos arvon on pysyttävä salaisena, kirjoita @ ja valitse se holvistasi: se lisätään, kun kutsu lähtee, eikä sitä koskaan näytetä avustajalle.",
+    "headerValue": "Arvo",
+    "headerValueHint": "Arvo tai @ holvia varten",
+    "addHeader": "Lisää otsake",
+    "removeHeader": "Poista tämä otsake",
     "docsUrl": "Dokumentaatio",
     "key": {
       "title": "Avain",
@@ -8584,7 +8590,7 @@
       "no_schema": "API ei näytä skeemaansa.",
       "too_large": "Dokumentti on liian suuri (enintään {$apiDocumentMb} MB).",
       "cut": "Vain ensimmäiset {$apiOperations} operaatiota säilytetään.",
-      "contains_secret": "Tämä näyttää avaimelta. Kirjoita se alla olevaksi avaimeksi, jotta se menee holviisi.",
+      "contains_secret": "Tämä näyttää avaimelta. Hae se sen sijaan holvistasi: kirjoita @ arvon tilalle.",
       "expired": "Tämä holvin kohde on vanhentunut.",
       "token_url": "Anna osoite, joka antaa tokeneita."
     },
