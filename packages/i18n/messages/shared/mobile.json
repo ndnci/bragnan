@@ -937,6 +937,7 @@
         "capability_unsupported": "This model cannot do what the request needs. Choose another model.",
         "model_without_tools": "This model cannot use tools, and the request needs some. Choose another model.",
         "model_without_pictures": "This model does not read pictures. Choose one that does.",
+        "way_out": "The way out chosen for AI models let nothing through, and nothing went out by the server in its place. Check it in My Bragnan, Ways out.",
         "empty_response": "This model did not write an answer. Try again, or choose another model."
       },
       "pictures": {
@@ -1392,14 +1393,22 @@
       "use": {
         "pages": "Reading pages",
         "browser": "The browser",
+        "searches": "Searches",
         "apis": "Connected APIs",
-        "code": "Programs"
+        "code": "Programs",
+        "mail": "Email",
+        "calendars": "Calendars and contacts",
+        "models": "AI models"
       },
       "useHint": {
         "pages": "Pages and documents your assistant reads.",
         "browser": "When your assistant opens a site and clicks in it.",
+        "searches": "Searches on the web and of scientific papers.",
         "apis": "The services connected in “APIs”.",
-        "code": "Programs of the sandbox that may reach the internet."
+        "code": "Programs of the sandbox that may reach the internet.",
+        "mail": "The mailboxes that are connected: reading, sending and drafts.",
+        "calendars": "The calendars and address books that are connected.",
+        "models": "What is sent to the AI services on the internet. Models on your own network never take it."
       },
       "rule": "When",
       "rules": {
@@ -1413,6 +1422,21 @@
         "always": "Every site sees the way out. Pages come at its speed."
       },
       "codeRefused": "Programs do not say that a site refused them: with this choice, they go out by the server.",
+      "dailyRefused": "With this choice, email, calendars and models always take the way out: they never say that an address was refused.",
+      "perUse": "Choose when for each one",
+      "sameRule": "As chosen for all",
+      "whenOf": "When for {name}",
+      "ownShort": "Each with its own choice",
+      "onFailure": "If it stops working",
+      "onFailures": {
+        "stop": "Stop, and say why",
+        "server": "Go on without it"
+      },
+      "onFailureHint": {
+        "stop": "Nothing goes out by the server in its place.",
+        "server": "Bragnan goes out by the server, whose address is then seen, and tries the way out again a moment later."
+      },
+      "keepGoing": "If the way out stops, your email, your calendars or your models stop with it. “{choice}” keeps them working.",
       "sites": "Sites",
       "sitesHint": "One per line. What is under a site counts too: shop.example.com with example.com.",
       "sitesShort": "{count, plural, one {For # site} other {For # sites}}",
@@ -2534,6 +2558,7 @@
         "capability_unsupported": "Ce modèle ne sait pas faire ce que la demande exige. Choisissez un autre modèle.",
         "model_without_tools": "Ce modèle ne sait pas utiliser d’outils, et la demande en a besoin. Choisissez un autre modèle.",
         "model_without_pictures": "Ce modèle ne lit pas les images. Choisissez-en un qui les lit.",
+        "way_out": "La voie de sortie choisie pour les modèles d’IA n’a rien laissé passer, et rien n’est sorti par le serveur à sa place. Vérifiez-la dans Mon Bragnan, Voies de sortie.",
         "empty_response": "Ce modèle n’a pas écrit de réponse. Réessayez, ou choisissez un autre modèle."
       },
       "pictures": {
@@ -2989,14 +3014,22 @@
       "use": {
         "pages": "La lecture de pages",
         "browser": "Le navigateur",
+        "searches": "Recherches",
         "apis": "Les API connectées",
-        "code": "Les programmes"
+        "code": "Les programmes",
+        "mail": "E-mails",
+        "calendars": "Calendriers et contacts",
+        "models": "Modèles d’IA"
       },
       "useHint": {
         "pages": "Les pages et les documents que lit votre assistant.",
         "browser": "Quand votre assistant ouvre un site et clique dedans.",
+        "searches": "Recherches sur le web et dans les articles scientifiques.",
         "apis": "Les services connectés dans « API ».",
-        "code": "Les programmes du bac à sable qui ont accès à Internet."
+        "code": "Les programmes du bac à sable qui ont accès à Internet.",
+        "mail": "Les boîtes mail connectées : lecture, envoi et brouillons.",
+        "calendars": "Les calendriers et carnets d’adresses connectés.",
+        "models": "Ce qui est envoyé aux services d’IA sur Internet. Les modèles de votre propre réseau ne passent jamais par elle."
       },
       "rule": "Quand",
       "rules": {
@@ -3010,6 +3043,21 @@
         "always": "Tous les sites voient la voie de sortie. Les pages arrivent à sa vitesse."
       },
       "codeRefused": "Un programme ne dit pas qu’un site l’a refusé : avec ce choix, les programmes sortent par le serveur.",
+      "dailyRefused": "Avec ce choix, les e-mails, les calendriers et les modèles passent toujours par la voie de sortie : ils ne disent jamais qu’une adresse a été refusée.",
+      "perUse": "Choisir quand, pour chaque usage",
+      "sameRule": "Comme pour tous",
+      "whenOf": "Quand, pour {name}",
+      "ownShort": "Un choix pour chaque usage",
+      "onFailure": "Si elle cesse de fonctionner",
+      "onFailures": {
+        "stop": "S’arrêter et dire pourquoi",
+        "server": "Continuer sans elle"
+      },
+      "onFailureHint": {
+        "stop": "Rien ne sort par le serveur à sa place.",
+        "server": "Bragnan sort par le serveur, dont l’adresse est alors visible, et réessaie la voie de sortie un peu plus tard."
+      },
+      "keepGoing": "Si la voie de sortie s’arrête, vos e-mails, vos calendriers ou vos modèles s’arrêtent avec elle. « {choice} » leur permet de continuer.",
       "sites": "Sites",
       "sitesHint": "Un par ligne. Ce qui dépend d’un site compte aussi : shop.example.com avec example.com.",
       "sitesShort": "{count, plural, one {Pour # site} other {Pour # sites}}",
@@ -4131,6 +4179,7 @@
         "capability_unsupported": "Este modelo no puede hacer lo que necesita la solicitud. Elige otro modelo.",
         "model_without_tools": "Este modelo no puede usar herramientas, y la solicitud las necesita. Elige otro modelo.",
         "model_without_pictures": "Este modelo no lee imágenes. Elige uno que las lea.",
+        "way_out": "La salida elegida para los modelos de IA no dejó pasar nada, y el servidor no envió nada en su lugar. Compruébala en Mi Bragnan, Vías de salida.",
         "empty_response": "Este modelo no escribió ninguna respuesta. Vuelve a intentarlo o elige otro modelo."
       },
       "pictures": {
@@ -4586,14 +4635,22 @@
       "use": {
         "pages": "La lectura de páginas",
         "browser": "El navegador",
+        "searches": "Búsquedas",
         "apis": "Las API conectadas",
-        "code": "Los programas"
+        "code": "Los programas",
+        "mail": "Correo electrónico",
+        "calendars": "Calendarios y contactos",
+        "models": "Modelos de IA"
       },
       "useHint": {
         "pages": "Páginas y documentos que lee tu asistente.",
         "browser": "Cuando tu asistente abre un sitio y hace clic en él.",
+        "searches": "Búsquedas en la web y de artículos científicos.",
         "apis": "Los servicios conectados en «APIs».",
-        "code": "Los programas del sandbox que pueden acceder a internet."
+        "code": "Los programas del sandbox que pueden acceder a internet.",
+        "mail": "Los buzones conectados: lectura, envío y borradores.",
+        "calendars": "Los calendarios y las libretas de direcciones conectados.",
+        "models": "Lo que se envía a los servicios de IA en internet. Los modelos de tu propia red nunca lo reciben."
       },
       "rule": "Cuándo",
       "rules": {
@@ -4607,6 +4664,21 @@
         "always": "Todos los sitios ven la vía de salida. Las páginas llegan a su velocidad."
       },
       "codeRefused": "Un programa no dice que un sitio lo rechazó: con esta opción, los programas salen por el servidor.",
+      "dailyRefused": "Con esta opción, el correo, los calendarios y los modelos pasan siempre por la vía de salida: nunca dicen que se ha rechazado una dirección.",
+      "perUse": "Elegir cuándo para cada uno",
+      "sameRule": "Como se eligió para todos",
+      "whenOf": "Cuándo para {name}",
+      "ownShort": "Cada uno con su propia elección",
+      "onFailure": "Si deja de funcionar",
+      "onFailures": {
+        "stop": "Detenerse y decir por qué",
+        "server": "Seguir sin ella"
+      },
+      "onFailureHint": {
+        "stop": "Nada sale por el servidor en su lugar.",
+        "server": "Bragnan sale por el servidor, cuya dirección se ve entonces, e intenta la salida de nuevo un momento después."
+      },
+      "keepGoing": "Si la salida se detiene, tu correo, tus calendarios o tus modelos se detienen con ella. «{choice}» los mantiene funcionando.",
       "sites": "Sitios",
       "sitesHint": "Uno por línea. Lo que depende de un sitio también cuenta: shop.example.com con example.com.",
       "sitesShort": "{count, plural, one {Para # sitio} other {Para # sitios}}",
@@ -5728,6 +5800,7 @@
         "capability_unsupported": "Questo modello non sa fare ciò che serve alla richiesta. Scegli un altro modello.",
         "model_without_tools": "Questo modello non sa usare gli strumenti, e la richiesta ne ha bisogno. Scegli un altro modello.",
         "model_without_pictures": "Questo modello non legge le immagini. Scegline uno che le legge.",
+        "way_out": "La via d'uscita scelta per i modelli AI non ha lasciato passare nulla e il server non ha inviato nulla al suo posto. Controllala in Il mio Bragnan, Vie d'uscita.",
         "empty_response": "Questo modello non ha scritto alcuna risposta. Riprova o scegli un altro modello."
       },
       "pictures": {
@@ -6183,14 +6256,22 @@
       "use": {
         "pages": "La lettura delle pagine",
         "browser": "Il browser",
+        "searches": "Ricerche",
         "apis": "Le API connesse",
-        "code": "I programmi"
+        "code": "I programmi",
+        "mail": "Email",
+        "calendars": "Calendari e contatti",
+        "models": "Modelli di IA"
       },
       "useHint": {
         "pages": "Pagine e documenti letti dal tuo assistente.",
         "browser": "Quando il tuo assistente apre un sito e ci clicca dentro.",
+        "searches": "Ricerche sul web e di articoli scientifici.",
         "apis": "I servizi connessi in «API».",
-        "code": "I programmi della sandbox che possono raggiungere internet."
+        "code": "I programmi della sandbox che possono raggiungere internet.",
+        "mail": "Le caselle di posta collegate: lettura, invio e bozze.",
+        "calendars": "I calendari e le rubriche collegati.",
+        "models": "Ciò che viene inviato ai servizi di IA su internet. I modelli sulla tua rete non lo ricevono mai."
       },
       "rule": "Quando",
       "rules": {
@@ -6204,6 +6285,21 @@
         "always": "Tutti i siti vedono la via d'uscita. Le pagine arrivano alla sua velocità."
       },
       "codeRefused": "Un programma non dice che un sito lo ha rifiutato: con questa scelta, i programmi escono dal server.",
+      "dailyRefused": "Con questa scelta, email, calendari e modelli passano sempre dalla via d'uscita: non dicono mai che un indirizzo è stato rifiutato.",
+      "perUse": "Scegli quando per ciascuno",
+      "sameRule": "Come scelto per tutti",
+      "whenOf": "Quando per {name}",
+      "ownShort": "Ciascuno con la propria scelta",
+      "onFailure": "Se smette di funzionare",
+      "onFailures": {
+        "stop": "Fermati e spiega il motivo",
+        "server": "Continua senza"
+      },
+      "onFailureHint": {
+        "stop": "Nulla esce dal server al suo posto.",
+        "server": "Bragnan esce dal server, il cui indirizzo viene quindi visto, e riprova la via d'uscita un momento dopo."
+      },
+      "keepGoing": "Se la via d'uscita si ferma, la tua email, i tuoi calendari o i tuoi modelli si fermano con essa. «{choice}» li mantiene in funzione.",
       "sites": "Siti",
       "sitesHint": "Uno per riga. Conta anche ciò che è sotto un sito: shop.example.com con example.com.",
       "sitesShort": "{count, plural, one {Per # sito} other {Per # siti}}",
@@ -7325,6 +7421,7 @@
         "capability_unsupported": "Dieses Modell kann nicht, was die Anfrage braucht. Wähle ein anderes Modell.",
         "model_without_tools": "Dieses Modell kann keine Werkzeuge benutzen, und die Anfrage braucht welche. Wähle ein anderes Modell.",
         "model_without_pictures": "Dieses Modell liest keine Bilder. Wähle eines, das sie liest.",
+        "way_out": "Der für KI-Modelle gewählte Ausgang ließ nichts durch, und stattdessen ging nichts vom Server aus. Prüfe ihn in Mein Bragnan, Internet-Ausgänge.",
         "empty_response": "Dieses Modell hat keine Antwort geschrieben. Versuche es erneut oder wähle ein anderes Modell."
       },
       "pictures": {
@@ -7780,14 +7877,22 @@
       "use": {
         "pages": "Seiten lesen",
         "browser": "Der Browser",
+        "searches": "Suchen",
         "apis": "Verbundene APIs",
-        "code": "Programme"
+        "code": "Programme",
+        "mail": "E-Mail",
+        "calendars": "Kalender und Kontakte",
+        "models": "KI-Modelle"
       },
       "useHint": {
         "pages": "Seiten und Dokumente, die dein Assistent liest.",
         "browser": "Wenn dein Assistent eine Website öffnet und darin klickt.",
+        "searches": "Suchen im Web und in wissenschaftlichen Artikeln.",
         "apis": "Die unter „APIs“ verbundenen Dienste.",
-        "code": "Programme der Sandbox, die ins Internet dürfen."
+        "code": "Programme der Sandbox, die ins Internet dürfen.",
+        "mail": "Die verbundenen Postfächer: Lesen, Senden und Entwürfe.",
+        "calendars": "Die verbundenen Kalender und Adressbücher.",
+        "models": "Was an die KI-Dienste im Internet gesendet wird. Modelle in deinem eigenen Netzwerk nehmen ihn nie."
       },
       "rule": "Wann",
       "rules": {
@@ -7801,6 +7906,21 @@
         "always": "Alle Websites sehen den Internet-Ausgang. Seiten kommen in seiner Geschwindigkeit an."
       },
       "codeRefused": "Ein Programm meldet nicht, dass eine Website es abgelehnt hat: Mit dieser Wahl gehen Programme über den Server hinaus.",
+      "dailyRefused": "Bei dieser Wahl nehmen E-Mails, Kalender und Modelle immer den Internet-Ausgang: Sie melden nie, dass eine Adresse abgelehnt wurde.",
+      "perUse": "Für jede einzelne wählen, wann",
+      "sameRule": "Wie für alle gewählt",
+      "whenOf": "Wann für {name}",
+      "ownShort": "Jede mit eigener Wahl",
+      "onFailure": "Wenn er nicht mehr funktioniert",
+      "onFailures": {
+        "stop": "Stoppen und sagen, warum",
+        "server": "Ohne ihn weitermachen"
+      },
+      "onFailureHint": {
+        "stop": "Stattdessen geht nichts über den Server hinaus.",
+        "server": "Bragnan geht über den Server hinaus, dessen Adresse dann sichtbar ist, und versucht den Ausgang einen Moment später erneut."
+      },
+      "keepGoing": "Wenn der Ausgang nicht mehr funktioniert, funktionieren deine E-Mails, deine Kalender oder deine Modelle mit ihm nicht mehr. „{choice}“ hält sie am Laufen.",
       "sites": "Websites",
       "sitesHint": "Eine pro Zeile. Was zu einer Website gehört, zählt auch: shop.example.com mit example.com.",
       "sitesShort": "{count, plural, one {Für # Website} other {Für # Websites}}",
@@ -8922,6 +9042,7 @@
         "capability_unsupported": "Dit model kan niet wat het verzoek nodig heeft. Kies een ander model.",
         "model_without_tools": "Dit model kan geen hulpmiddelen gebruiken, en het verzoek heeft die nodig. Kies een ander model.",
         "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet.",
+        "way_out": "De gekozen uitweg voor AI-modellen liet niets door, en er ging niets via de server naar buiten in plaats daarvan. Controleer dit in Mijn Bragnan, Internetuitgangen.",
         "empty_response": "Dit model schreef geen antwoord. Probeer het opnieuw of kies een ander model."
       },
       "pictures": {
@@ -9377,14 +9498,22 @@
       "use": {
         "pages": "Pagina's lezen",
         "browser": "De browser",
+        "searches": "Zoekopdrachten",
         "apis": "Verbonden API's",
-        "code": "Programma's"
+        "code": "Programma's",
+        "mail": "E-mail",
+        "calendars": "Agenda's en contacten",
+        "models": "AI-modellen"
       },
       "useHint": {
         "pages": "Pagina's en documenten die je assistent leest.",
         "browser": "Wanneer je assistent een site opent en erin klikt.",
+        "searches": "Zoekopdrachten op het web en in wetenschappelijke artikelen.",
         "apis": "De diensten die zijn verbonden in “API's”.",
-        "code": "Programma's van de sandbox die op internet mogen."
+        "code": "Programma's van de sandbox die op internet mogen.",
+        "mail": "De verbonden mailboxen: lezen, verzenden en concepten.",
+        "calendars": "De verbonden agenda's en adresboeken.",
+        "models": "Wat naar de AI-diensten op internet wordt gestuurd. Modellen op je eigen netwerk nemen hem nooit."
       },
       "rule": "Wanneer",
       "rules": {
@@ -9398,6 +9527,21 @@
         "always": "Elke site ziet de internetuitgang. Pagina's komen op zijn snelheid binnen."
       },
       "codeRefused": "Een programma zegt niet dat een site het weigerde: met deze keuze gaan programma's via de server naar buiten.",
+      "dailyRefused": "Met deze keuze gaan e-mail, agenda's en modellen altijd via de internetuitgang: ze melden nooit dat een adres geweigerd is.",
+      "perUse": "Kies voor elk afzonderlijk wanneer",
+      "sameRule": "Zoals gekozen voor alles",
+      "whenOf": "Wanneer voor {name}",
+      "ownShort": "Elk met een eigen keuze",
+      "onFailure": "Als hij stopt met werken",
+      "onFailures": {
+        "stop": "Stoppen, en zeggen waarom",
+        "server": "Doorgaan zonder hem"
+      },
+      "onFailureHint": {
+        "stop": "Er gaat niets via de server naar buiten in plaats daarvan.",
+        "server": "Bragnan gaat via de server naar buiten, waarvan het adres dan zichtbaar is, en probeert de uitweg een ogenblik later opnieuw."
+      },
+      "keepGoing": "Als de uitweg stopt, stoppen je e-mail, je agenda's of je modellen mee. “{choice}” houdt ze aan de gang.",
       "sites": "Sites",
       "sitesHint": "Eén per regel. Wat onder een site valt, telt ook mee: shop.example.com met example.com.",
       "sitesShort": "{count, plural, one {Voor # site} other {Voor # sites}}",
@@ -10519,6 +10663,7 @@
         "capability_unsupported": "Este modelo não consegue fazer o que o pedido exige. Escolha outro modelo.",
         "model_without_tools": "Este modelo não consegue usar ferramentas, e o pedido precisa delas. Escolha outro modelo.",
         "model_without_pictures": "Este modelo não lê imagens. Escolha um que as leia.",
+        "way_out": "A saída escolhida para os modelos de IA não deixou passar nada, e nada saiu pelo servidor no seu lugar. Verifique no meu Bragnan, Vias de saída.",
         "empty_response": "Este modelo não escreveu nenhuma resposta. Tente novamente ou escolha outro modelo."
       },
       "pictures": {
@@ -10974,14 +11119,22 @@
       "use": {
         "pages": "A leitura de páginas",
         "browser": "O navegador",
+        "searches": "Pesquisas",
         "apis": "As APIs ligadas",
-        "code": "Os programas"
+        "code": "Os programas",
+        "mail": "E-mail",
+        "calendars": "Calendários e contactos",
+        "models": "Modelos de IA"
       },
       "useHint": {
         "pages": "Páginas e documentos que o seu assistente lê.",
         "browser": "Quando o seu assistente abre um site e clica nele.",
+        "searches": "Pesquisas na web e em artigos científicos.",
         "apis": "Os serviços ligados em “APIs”.",
-        "code": "Os programas da sandbox que podem aceder à internet."
+        "code": "Os programas da sandbox que podem aceder à internet.",
+        "mail": "As caixas de correio ligadas: leitura, envio e rascunhos.",
+        "calendars": "Os calendários e catálogos de endereços ligados.",
+        "models": "O que é enviado aos serviços de IA na internet. Os modelos na sua própria rede nunca o recebem."
       },
       "rule": "Quando",
       "rules": {
@@ -10995,6 +11148,21 @@
         "always": "Todos os sites veem a via de saída. As páginas chegam à velocidade dela."
       },
       "codeRefused": "Um programa não diz que um site o recusou: com esta opção, os programas saem pelo servidor.",
+      "dailyRefused": "Com esta opção, o e-mail, os calendários e os modelos passam sempre pela via de saída: nunca dizem que um endereço foi recusado.",
+      "perUse": "Escolher quando para cada um",
+      "sameRule": "Tal como escolhido para todos",
+      "whenOf": "Quando para {name}",
+      "ownShort": "Cada um com a sua própria escolha",
+      "onFailure": "Se parar de funcionar",
+      "onFailures": {
+        "stop": "Parar e dizer porquê",
+        "server": "Continuar sem ela"
+      },
+      "onFailureHint": {
+        "stop": "Nada sai pelo servidor no seu lugar.",
+        "server": "O Bragnan sai pelo servidor, cujo endereço fica então visível, e tenta novamente a saída um momento depois."
+      },
+      "keepGoing": "Se a saída parar, o seu e-mail, os seus calendários ou os seus modelos param com ela. “{choice}” mantém tudo a funcionar.",
       "sites": "Sites",
       "sitesHint": "Um por linha. O que depende de um site também conta: shop.example.com com example.com.",
       "sitesShort": "{count, plural, one {Para # site} other {Para # sites}}",
@@ -12116,6 +12284,7 @@
         "capability_unsupported": "Den här modellen kan inte göra det som förfrågan kräver. Välj en annan modell.",
         "model_without_tools": "Den här modellen kan inte använda verktyg, och förfrågan behöver dem. Välj en annan modell.",
         "model_without_pictures": "Den här modellen läser inte bilder. Välj en som gör det.",
+        "way_out": "Utvägen som valdes för AI-modeller släppte inte igenom något, och inget gick ut via servern i dess ställe. Kontrollera den i Min Bragnan, Internetutgångar.",
         "empty_response": "Den här modellen skrev inget svar. Försök igen eller välj en annan modell."
       },
       "pictures": {
@@ -12571,14 +12740,22 @@
       "use": {
         "pages": "Läsning av sidor",
         "browser": "Webbläsaren",
+        "searches": "Sökningar",
         "apis": "Anslutna API:er",
-        "code": "Program"
+        "code": "Program",
+        "mail": "E-post",
+        "calendars": "Kalendrar och kontakter",
+        "models": "AI-modeller"
       },
       "useHint": {
         "pages": "Sidor och dokument som din assistent läser.",
         "browser": "När din assistent öppnar en webbplats och klickar i den.",
+        "searches": "Sökningar på webben och i vetenskapliga artiklar.",
         "apis": "Tjänsterna som är anslutna under ”API:er”.",
-        "code": "Program i sandlådan som får nå internet."
+        "code": "Program i sandlådan som får nå internet.",
+        "mail": "De anslutna brevlådorna: läsa, skicka och hantera utkast.",
+        "calendars": "De anslutna kalendrarna och adressböckerna.",
+        "models": "Det som skickas till AI-tjänsterna på internet. Modeller i ditt eget nätverk tar aldrig emot det."
       },
       "rule": "När",
       "rules": {
@@ -12592,6 +12769,21 @@
         "always": "Alla webbplatser ser internetutgången. Sidorna kommer i dess hastighet."
       },
       "codeRefused": "Ett program säger inte att en webbplats nekade det: med det här valet går program ut via servern.",
+      "dailyRefused": "Med det här valet går e-post, kalendrar och modeller alltid genom internetutgången: de säger aldrig att en adress har avvisats.",
+      "perUse": "Välj när för var och en",
+      "sameRule": "Som valt för alla",
+      "whenOf": "När för {name}",
+      "ownShort": "Var och en med sitt eget val",
+      "onFailure": "Om den slutar fungera",
+      "onFailures": {
+        "stop": "Stoppa, och säg varför",
+        "server": "Fortsätt utan den"
+      },
+      "onFailureHint": {
+        "stop": "Inget går ut via servern i dess ställe.",
+        "server": "Bragnan går ut via servern, vars adress då syns, och försöker med utgången igen ett ögonblick senare."
+      },
+      "keepGoing": "Om utgången slutar fungera slutar din e-post, dina kalendrar eller dina modeller att fungera tillsammans med den. ”{choice}” håller dem igång.",
       "sites": "Webbplatser",
       "sitesHint": "En per rad. Det som ligger under en webbplats räknas också: shop.example.com med example.com.",
       "sitesShort": "{count, plural, one {För # webbplats} other {För # webbplatser}}",
@@ -13713,6 +13905,7 @@
         "capability_unsupported": "Denne model kan ikke det, anmodningen kræver. Vælg en anden model.",
         "model_without_tools": "Denne model kan ikke bruge værktøjer, og anmodningen har brug for dem. Vælg en anden model.",
         "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør.",
+        "way_out": "Den udgang, der er valgt til AI-modeller, lod intet komme igennem, og serveren sendte intet ud i stedet. Kontroller den i Min Bragnan, Internetudgange.",
         "empty_response": "Denne model skrev ikke noget svar. Prøv igen, eller vælg en anden model."
       },
       "pictures": {
@@ -14168,14 +14361,22 @@
       "use": {
         "pages": "Læsning af sider",
         "browser": "Browseren",
+        "searches": "Søgninger",
         "apis": "Tilsluttede API'er",
-        "code": "Programmer"
+        "code": "Programmer",
+        "mail": "E-mail",
+        "calendars": "Kalendere og kontakter",
+        "models": "AI-modeller"
       },
       "useHint": {
         "pages": "Sider og dokumenter, din assistent læser.",
         "browser": "Når din assistent åbner et websted og klikker i det.",
+        "searches": "Søgninger på nettet og i videnskabelige artikler.",
         "apis": "Tjenesterne tilsluttet under “API'er”.",
-        "code": "Programmer i sandkassen, der må komme på internettet."
+        "code": "Programmer i sandkassen, der må komme på internettet.",
+        "mail": "De tilknyttede postkasser: læsning, afsendelse og kladder.",
+        "calendars": "De tilknyttede kalendere og adressebøger.",
+        "models": "Det, der sendes til AI-tjenesterne på internettet. Modeller på dit eget netværk modtager det aldrig."
       },
       "rule": "Hvornår",
       "rules": {
@@ -14189,6 +14390,21 @@
         "always": "Alle websteder ser internetudgangen. Siderne kommer med dens hastighed."
       },
       "codeRefused": "Et program siger ikke, at et websted afviste det: med dette valg går programmer ud via serveren.",
+      "dailyRefused": "Med dette valg går e-mail, kalendere og modeller altid gennem internetudgangen: de siger aldrig, at en adresse blev afvist.",
+      "perUse": "Vælg hvornår for hver enkelt",
+      "sameRule": "Som valgt for alle",
+      "whenOf": "Hvornår for {name}",
+      "ownShort": "Hver med sit eget valg",
+      "onFailure": "Hvis den holder op med at virke",
+      "onFailures": {
+        "stop": "Stop, og sig hvorfor",
+        "server": "Fortsæt uden den"
+      },
+      "onFailureHint": {
+        "stop": "Intet går ud via serveren i stedet.",
+        "server": "Bragnan går ud via serveren, hvis adresse så ses, og prøver udgangen igen et øjeblik senere."
+      },
+      "keepGoing": "Hvis udgangen holder op, stopper din e-mail, dine kalendere eller dine modeller med den. “{choice}” holder dem i gang.",
       "sites": "Websteder",
       "sitesHint": "Ét pr. linje. Det, der er under et websted, tæller også: shop.example.com med example.com.",
       "sitesShort": "{count, plural, one {For # websted} other {For # websteder}}",
@@ -15310,6 +15526,7 @@
         "capability_unsupported": "Denne modellen kan ikke gjøre det forespørselen krever. Velg en annen modell.",
         "model_without_tools": "Denne modellen kan ikke bruke verktøy, og forespørselen trenger det. Velg en annen modell.",
         "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det.",
+        "way_out": "Utveien som ble valgt for AI-modeller slapp ingenting gjennom, og ingenting gikk ut via serveren i stedet. Sjekk den i Min Bragnan, Internettutganger.",
         "empty_response": "Denne modellen skrev ikke noe svar. Prøv igjen, eller velg en annen modell."
       },
       "pictures": {
@@ -15765,14 +15982,22 @@
       "use": {
         "pages": "Lesing av sider",
         "browser": "Nettleseren",
+        "searches": "Søk",
         "apis": "Tilkoblede API-er",
-        "code": "Programmer"
+        "code": "Programmer",
+        "mail": "E-post",
+        "calendars": "Kalendere og kontakter",
+        "models": "KI-modeller"
       },
       "useHint": {
         "pages": "Sider og dokumenter assistenten din leser.",
         "browser": "Når assistenten din åpner et nettsted og klikker i det.",
+        "searches": "Søk på nettet og i vitenskapelige artikler.",
         "apis": "Tjenestene som er tilkoblet under «API-er».",
-        "code": "Programmer i sandkassen som får nå internett."
+        "code": "Programmer i sandkassen som får nå internett.",
+        "mail": "Postkassene som er tilkoblet: lesing, sending og utkast.",
+        "calendars": "Kalenderne og adressebøkene som er tilkoblet.",
+        "models": "Det som sendes til KI-tjenestene på internett. Modeller på ditt eget nettverk mottar det aldri."
       },
       "rule": "Når",
       "rules": {
@@ -15786,6 +16011,21 @@
         "always": "Alle nettsteder ser internettutgangen. Sidene kommer i dens hastighet."
       },
       "codeRefused": "Et program sier ikke at et nettsted avviste det: med dette valget går programmer ut via serveren.",
+      "dailyRefused": "Med dette valget går e-post, kalendere og modeller alltid gjennom internettutgangen: de sier aldri at en adresse ble avvist.",
+      "perUse": "Velg når for hver enkelt",
+      "sameRule": "Som valgt for alle",
+      "whenOf": "Når for {name}",
+      "ownShort": "Hver med sitt eget valg",
+      "onFailure": "Hvis den slutter å virke",
+      "onFailures": {
+        "stop": "Stopp, og si hvorfor",
+        "server": "Fortsett uten den"
+      },
+      "onFailureHint": {
+        "stop": "Ingenting går ut via serveren i stedet.",
+        "server": "Bragnan går ut via serveren, hvis adresse da blir synlig, og prøver utveien igjen et øyeblikk senere."
+      },
+      "keepGoing": "Hvis utveien stopper, stopper e-posten, kalenderne eller modellene dine med den. «{choice}» holder dem i gang.",
       "sites": "Nettsteder",
       "sitesHint": "Én per linje. Det som er under et nettsted teller også: shop.example.com med example.com.",
       "sitesShort": "{count, plural, one {For # nettsted} other {For # nettsteder}}",
@@ -16907,6 +17147,7 @@
         "capability_unsupported": "Tämä malli ei pysty siihen, mitä pyyntö vaatii. Valitse toinen malli.",
         "model_without_tools": "Tämä malli ei osaa käyttää työkaluja, ja pyyntö tarvitsee niitä. Valitse toinen malli.",
         "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee.",
+        "way_out": "AI-malleille valittu ulospääsy ei päästänyt mitään läpi, eikä palvelin lähettänyt mitään sen tilalle. Tarkista se kohdasta Oma Bragnan, Internet-reitit.",
         "empty_response": "Tämä malli ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
       },
       "pictures": {
@@ -17362,14 +17603,22 @@
       "use": {
         "pages": "Sivujen lukeminen",
         "browser": "Selain",
+        "searches": "Haut",
         "apis": "Yhdistetyt API:t",
-        "code": "Ohjelmat"
+        "code": "Ohjelmat",
+        "mail": "Sähköposti",
+        "calendars": "Kalenterit ja yhteystiedot",
+        "models": "Tekoälymallit"
       },
       "useHint": {
         "pages": "Sivut ja asiakirjat, joita avustajasi lukee.",
         "browser": "Kun avustajasi avaa sivuston ja napsauttaa siinä.",
+        "searches": "Haut verkossa ja tieteellisissä artikkeleissa.",
         "apis": "Palvelut, jotka on yhdistetty kohdassa ”API:t”.",
-        "code": "Hiekkalaatikon ohjelmat, jotka saavat käyttää internetiä."
+        "code": "Hiekkalaatikon ohjelmat, jotka saavat käyttää internetiä.",
+        "mail": "Yhdistetyt postilaatikot: lukeminen, lähettäminen ja luonnokset.",
+        "calendars": "Yhdistetyt kalenterit ja osoitekirjat.",
+        "models": "Mitä lähetetään internetin tekoälypalveluille. Oman verkon mallit eivät koskaan ota sitä."
       },
       "rule": "Milloin",
       "rules": {
@@ -17383,6 +17632,21 @@
         "always": "Kaikki sivustot näkevät internet-reitin. Sivut tulevat sen nopeudella."
       },
       "codeRefused": "Ohjelma ei kerro, että sivusto torjui sen: tällä valinnalla ohjelmat menevät ulos palvelimen kautta.",
+      "dailyRefused": "Tällä valinnalla sähköposti, kalenterit ja mallit käyttävät aina internet-reittiä: ne eivät koskaan kerro, että osoite hylättiin.",
+      "perUse": "Valitse milloin kullekin",
+      "sameRule": "Kuten valittu kaikille",
+      "whenOf": "Milloin: {name}",
+      "ownShort": "Kullakin oma valinta",
+      "onFailure": "Jos se lakkaa toimimasta",
+      "onFailures": {
+        "stop": "Pysähdy ja kerro miksi",
+        "server": "Jatka ilman sitä"
+      },
+      "onFailureHint": {
+        "stop": "Palvelin ei lähetä mitään sen sijaan.",
+        "server": "Bragnan lähtee palvelimen kautta, jonka osoite silloin näkyy, ja yrittää ulostietä uudelleen hetken kuluttua."
+      },
+      "keepGoing": "Jos ulostie lakkaa toimimasta, sähköpostisi, kalenterisi tai mallisi lakkaavat sen mukana. ”{choice}” pitää ne toiminnassa.",
       "sites": "Sivustot",
       "sitesHint": "Yksi riviä kohden. Myös sivuston alaiset osoitteet lasketaan: shop.example.com kuuluu osoitteeseen example.com.",
       "sitesShort": "{count, plural, one {# sivustolle} other {# sivustolle}}",
@@ -18504,6 +18768,7 @@
         "capability_unsupported": "此模型无法完成该请求所需的操作。请选择其他模型。",
         "model_without_tools": "此模型无法使用工具，而该请求需要工具。请选择其他模型。",
         "model_without_pictures": "此模型无法读取图片。请选择能读取图片的模型。",
+        "way_out": "为 AI 模型选择的出口未放行任何内容，服务器也没有代为发出任何内容。请在“我的 Bragnan，上网出口”中检查。",
         "empty_response": "此模型没有写出回答。请重试，或选择其他模型。"
       },
       "pictures": {
@@ -18959,14 +19224,22 @@
       "use": {
         "pages": "阅读页面",
         "browser": "浏览器",
+        "searches": "搜索",
         "apis": "已连接的 API",
-        "code": "程序"
+        "code": "程序",
+        "mail": "电子邮件",
+        "calendars": "日历和联系人",
+        "models": "AI 模型"
       },
       "useHint": {
         "pages": "您的助手阅读的页面和文档。",
         "browser": "当您的助手打开一个网站并在其中点击时。",
+        "searches": "网页搜索和科学论文搜索。",
         "apis": "在“API”中连接的服务。",
-        "code": "沙箱中允许访问互联网的程序。"
+        "code": "沙箱中允许访问互联网的程序。",
+        "mail": "已连接的邮箱：读取、发送和草稿。",
+        "calendars": "已连接的日历和通讯录。",
+        "models": "发送到互联网上 AI 服务的内容。您自己网络中的模型绝不会使用该出口。"
       },
       "rule": "何时",
       "rules": {
@@ -18980,6 +19253,21 @@
         "always": "所有网站都看到出口的地址。网页按出口的速度加载。"
       },
       "codeRefused": "程序不会报告网站拒绝了它：选择此项时，程序通过服务器上网。",
+      "dailyRefused": "选择此项时，电子邮件、日历和模型始终经由出口：它们从不提示某个地址被拒绝。",
+      "perUse": "为每一项选择何时使用",
+      "sameRule": "与为所有项选择的一致",
+      "whenOf": "{name} 的使用时机",
+      "ownShort": "各自单独选择",
+      "onFailure": "如果它停止工作",
+      "onFailures": {
+        "stop": "停止，并说明原因",
+        "server": "不使用它，继续"
+      },
+      "onFailureHint": {
+        "stop": "服务器不会代为发出任何内容。",
+        "server": "Bragnan 会通过服务器发出，此时会看到服务器的地址，并稍后再次尝试该出口。"
+      },
+      "keepGoing": "如果出口停止，您的电子邮件、日历或模型也会随之停止。“{choice}”可让它们继续工作。",
       "sites": "网站",
       "sitesHint": "每行一个。网站的子域名也算在内：填写 example.com 时也包括 shop.example.com。",
       "sitesShort": "{count, plural, one {用于 # 个网站} other {用于 # 个网站}}",
@@ -20101,6 +20389,7 @@
         "capability_unsupported": "このモデルでは、依頼に必要な処理ができません。別のモデルを選択してください。",
         "model_without_tools": "このモデルはツールを使えませんが、依頼にはツールが必要です。別のモデルを選択してください。",
         "model_without_pictures": "このモデルは画像を読み取れません。画像を読み取れるモデルを選択してください。",
+        "way_out": "AIモデル用に選択された出口は何も通過させず、その代わりにサーバーからも何も送信されませんでした。「マイBragnan」の「ネットへの出口」で確認してください。",
         "empty_response": "このモデルは回答を書きませんでした。もう一度お試しいただくか、別のモデルを選択してください。"
       },
       "pictures": {
@@ -20556,14 +20845,22 @@
       "use": {
         "pages": "ページの閲覧",
         "browser": "ブラウザ",
+        "searches": "検索",
         "apis": "接続した API",
-        "code": "プログラム"
+        "code": "プログラム",
+        "mail": "メール",
+        "calendars": "カレンダーと連絡先",
+        "models": "AIモデル"
       },
       "useHint": {
         "pages": "アシスタントが読むページやドキュメント。",
         "browser": "アシスタントがサイトを開いてクリックするとき。",
+        "searches": "ウェブ検索および科学論文の検索。",
         "apis": "「API」で接続したサービス。",
-        "code": "インターネットの利用を許可されたサンドボックスのプログラム。"
+        "code": "インターネットの利用を許可されたサンドボックスのプログラム。",
+        "mail": "接続済みのメールボックス：閲覧、送信、下書き。",
+        "calendars": "接続済みのカレンダーとアドレス帳。",
+        "models": "インターネット上のAIサービスに送信される内容。お使いのネットワーク上のモデルがそれを受け取ることはありません。"
       },
       "rule": "使うとき",
       "rules": {
@@ -20577,6 +20874,21 @@
         "always": "すべてのサイトに出口のアドレスが見えます。ページは出口の速度で届きます。"
       },
       "codeRefused": "プログラムは、サイトに拒否されたことを知らせません。この設定では、プログラムはサーバーから接続します。",
+      "dailyRefused": "この設定では、メール、カレンダー、モデルは常に出口を通ります。アドレスが拒否されたことを知らせないためです。",
+      "perUse": "それぞれに使用するタイミングを選択",
+      "sameRule": "すべてに同じ選択を使用",
+      "whenOf": "{name} のタイミング",
+      "ownShort": "それぞれ独自の選択",
+      "onFailure": "動作しなくなった場合",
+      "onFailures": {
+        "stop": "停止し、理由を表示",
+        "server": "それなしで続行"
+      },
+      "onFailureHint": {
+        "stop": "代わりにサーバーからは何も送信されません。",
+        "server": "Bragnanはサーバー経由で送信し、そのアドレスが表示された後、少ししてから出口を再試行します。"
+      },
+      "keepGoing": "出口が停止すると、メール、カレンダー、またはモデルも停止します。「{choice}」を選択すると動作を継続します。",
       "sites": "サイト",
       "sitesHint": "1 行に 1 つ。サイトのサブドメインも含まれます。example.com なら shop.example.com も対象です。",
       "sitesShort": "{count, plural, one {# 件のサイトのみ} other {# 件のサイトのみ}}",
@@ -21698,6 +22010,7 @@
         "capability_unsupported": "이 모델은 요청에 필요한 작업을 할 수 없습니다. 다른 모델을 선택하세요.",
         "model_without_tools": "이 모델은 도구를 사용할 수 없지만 요청에는 도구가 필요합니다. 다른 모델을 선택하세요.",
         "model_without_pictures": "이 모델은 이미지를 읽지 못합니다. 이미지를 읽는 모델을 선택하세요.",
+        "way_out": "AI 모델을 위해 선택된 출구가 아무것도 통과시키지 않았고, 그 대신 서버가 내보낸 것도 없었습니다. 내 Bragnan, 인터넷 경로에서 확인하세요.",
         "empty_response": "이 모델이 답변을 작성하지 않았습니다. 다시 시도하거나 다른 모델을 선택하세요."
       },
       "pictures": {
@@ -22153,14 +22466,22 @@
       "use": {
         "pages": "페이지 읽기",
         "browser": "브라우저",
+        "searches": "검색",
         "apis": "연결된 API",
-        "code": "프로그램"
+        "code": "프로그램",
+        "mail": "이메일",
+        "calendars": "캘린더 및 연락처",
+        "models": "AI 모델"
       },
       "useHint": {
         "pages": "어시스턴트가 읽는 페이지와 문서입니다.",
         "browser": "어시스턴트가 사이트를 열고 그 안에서 클릭할 때입니다.",
+        "searches": "웹 검색 및 과학 논문 검색.",
         "apis": "‘API’에서 연결한 서비스입니다.",
-        "code": "인터넷 사용이 허용된 샌드박스 프로그램입니다."
+        "code": "인터넷 사용이 허용된 샌드박스 프로그램입니다.",
+        "mail": "연결된 사서함: 읽기, 보내기 및 임시 보관함.",
+        "calendars": "연결된 캘린더 및 주소록.",
+        "models": "인터넷의 AI 서비스로 전송되는 내용. 자체 네트워크의 모델은 이를 받지 않습니다."
       },
       "rule": "시기",
       "rules": {
@@ -22174,6 +22495,21 @@
         "always": "모든 사이트에 이 경로가 보입니다. 페이지는 이 경로의 속도로 옵니다."
       },
       "codeRefused": "프로그램은 사이트가 거부했다는 것을 알리지 않습니다. 이 옵션에서는 프로그램이 서버를 통해 나갑니다.",
+      "dailyRefused": "이 선택에서는 이메일, 캘린더, 모델이 항상 이 경로를 사용합니다. 주소가 거부되었다고 알려 주지 않기 때문입니다.",
+      "perUse": "각각에 대해 언제 사용할지 선택하세요.",
+      "sameRule": "모두에 대해 선택한 대로",
+      "whenOf": "{name}의 사용 시점",
+      "ownShort": "각각 개별 선택",
+      "onFailure": "작동이 중단되면",
+      "onFailures": {
+        "stop": "중지하고 이유 말하기",
+        "server": "그것 없이 계속하기"
+      },
+      "onFailureHint": {
+        "stop": "그 대신 서버를 통해 나가는 것은 없습니다.",
+        "server": "Bragnan은 주소가 표시되는 서버를 통해 나가고 잠시 후 출구를 다시 시도합니다."
+      },
+      "keepGoing": "출구가 중단되면 이메일, 캘린더 또는 모델도 함께 중단됩니다. “{choice}”는 계속 작동하게 합니다.",
       "sites": "사이트",
       "sitesHint": "한 줄에 하나씩. 사이트의 하위 도메인도 포함됩니다. example.com이면 shop.example.com도 해당됩니다.",
       "sitesShort": "{count, plural, one {사이트 #개만} other {사이트 #개만}}",
@@ -23295,6 +23631,7 @@
         "capability_unsupported": "لا يستطيع هذا النموذج القيام بما يتطلبه الطلب. اختر نموذجًا آخر.",
         "model_without_tools": "لا يستطيع هذا النموذج استخدام الأدوات، والطلب يحتاج إليها. اختر نموذجًا آخر.",
         "model_without_pictures": "هذا النموذج لا يقرأ الصور. اختر نموذجًا يقرؤها.",
+        "way_out": "لم يمر أي شيء عبر المخرج المختار لنماذج الذكاء الاصطناعي، ولم يخرج أي شيء من الخادم بدلاً منه. تحقق منه في Bragnan الخاص بي، مخارج الإنترنت.",
         "empty_response": "لم يكتب هذا النموذج أي إجابة. حاول مرة أخرى، أو اختر نموذجًا آخر."
       },
       "pictures": {
@@ -23750,14 +24087,22 @@
       "use": {
         "pages": "قراءة الصفحات",
         "browser": "المتصفح",
+        "searches": "عمليات البحث",
         "apis": "واجهات برمجة التطبيقات المتصلة",
-        "code": "البرامج"
+        "code": "البرامج",
+        "mail": "البريد الإلكتروني",
+        "calendars": "التقويمات وجهات الاتصال",
+        "models": "نماذج الذكاء الاصطناعي"
       },
       "useHint": {
         "pages": "الصفحات والمستندات التي يقرأها مساعدك.",
         "browser": "عندما يفتح مساعدك موقعًا وينقر فيه.",
+        "searches": "عمليات البحث على الويب وفي الأوراق العلمية.",
         "apis": "الخدمات المتصلة في “واجهات برمجة التطبيقات”.",
-        "code": "برامج الصندوق الرملي المسموح لها بالإنترنت."
+        "code": "برامج الصندوق الرملي المسموح لها بالإنترنت.",
+        "mail": "صناديق البريد المتصلة: القراءة والإرسال والمسودات.",
+        "calendars": "التقويمات ودفاتر العناوين المتصلة.",
+        "models": "ما يُرسل إلى خدمات الذكاء الاصطناعي على الإنترنت. النماذج الموجودة على شبكتك الخاصة لا تستقبله أبدًا."
       },
       "rule": "متى",
       "rules": {
@@ -23771,6 +24116,21 @@
         "always": "ترى كل المواقع المخرج. تصل الصفحات بسرعته."
       },
       "codeRefused": "لا يقول البرنامج إن موقعًا رفضه: مع هذا الخيار، تخرج البرامج عبر الخادم.",
+      "dailyRefused": "مع هذا الاختيار، يمر البريد الإلكتروني والتقويمات والنماذج دائمًا عبر المخرج: فهي لا تُخبر أبدًا بأن عنوانًا قد رُفض.",
+      "perUse": "اختيار متى لكل منها",
+      "sameRule": "كما هو مختار للجميع",
+      "whenOf": "متى لـ {name}",
+      "ownShort": "كل منها بخياره الخاص",
+      "onFailure": "إذا توقف عن العمل",
+      "onFailures": {
+        "stop": "التوقف، وذكر السبب",
+        "server": "الاستمرار بدونه"
+      },
+      "onFailureHint": {
+        "stop": "لا يخرج شيء عبر الخادم بدلًا منه.",
+        "server": "يخرج Bragnan عبر الخادم، الذي يُرى عنوانه حينها، ويحاول المخرج مرة أخرى بعد لحظة."
+      },
+      "keepGoing": "إذا توقف المخرج، يتوقف معه بريدك الإلكتروني أو تقويماتك أو نماذجك. “{choice}” يبقيها تعمل.",
       "sites": "المواقع",
       "sitesHint": "واحد في كل سطر. ما يتبع موقعًا يُحتسب أيضًا: shop.example.com مع example.com.",
       "sitesShort": "{count, plural, zero {لا مواقع} one {لموقع واحد} two {لموقعين} few {لـ # مواقع} many {لـ # موقعًا} other {لـ # موقع}}",
@@ -24892,6 +25252,7 @@
         "capability_unsupported": "यह मॉडल वह नहीं कर सकता जो अनुरोध के लिए ज़रूरी है। दूसरा मॉडल चुनें।",
         "model_without_tools": "यह मॉडल टूल का उपयोग नहीं कर सकता, और अनुरोध को उनकी ज़रूरत है। दूसरा मॉडल चुनें।",
         "model_without_pictures": "यह मॉडल चित्र नहीं पढ़ता। ऐसा मॉडल चुनें जो पढ़ता हो।",
+        "way_out": "AI मॉडल के लिए चुने गए रास्ते ने कुछ भी पार नहीं जाने दिया, और उसकी जगह सर्वर से कुछ भी बाहर नहीं गया। इसे मेरा Bragnan, इंटरनेट के रास्ते में जाँचें।",
         "empty_response": "इस मॉडल ने कोई उत्तर नहीं लिखा। पुनः प्रयास करें, या दूसरा मॉडल चुनें।"
       },
       "pictures": {
@@ -25347,14 +25708,22 @@
       "use": {
         "pages": "पृष्ठ पढ़ना",
         "browser": "ब्राउज़र",
+        "searches": "खोजें",
         "apis": "कनेक्टेड API",
-        "code": "प्रोग्राम"
+        "code": "प्रोग्राम",
+        "mail": "ईमेल",
+        "calendars": "कैलेंडर और संपर्क",
+        "models": "AI मॉडल"
       },
       "useHint": {
         "pages": "पृष्ठ और दस्तावेज़ जो आपका सहायक पढ़ता है।",
         "browser": "जब आपका सहायक कोई साइट खोलता है और उसमें क्लिक करता है।",
+        "searches": "वेब पर और वैज्ञानिक पत्रों की खोजें।",
         "apis": "“एपीआई” में कनेक्ट की गई सेवाएँ।",
-        "code": "सैंडबॉक्स के वे प्रोग्राम जिन्हें इंटरनेट की अनुमति है।"
+        "code": "सैंडबॉक्स के वे प्रोग्राम जिन्हें इंटरनेट की अनुमति है।",
+        "mail": "कनेक्टेड मेलबॉक्स: पढ़ना, भेजना और ड्राफ़्ट।",
+        "calendars": "कनेक्टेड कैलेंडर और पता पुस्तिकाएँ।",
+        "models": "इंटरनेट पर AI सेवाओं को क्या भेजा जाता है। आपके अपने नेटवर्क के मॉडल इसे कभी नहीं लेते।"
       },
       "rule": "कब",
       "rules": {
@@ -25368,6 +25737,21 @@
         "always": "सभी साइटों को यह रास्ता दिखता है। पेज इसकी गति से आते हैं।"
       },
       "codeRefused": "प्रोग्राम यह नहीं बताते कि किसी साइट ने उन्हें अस्वीकार किया: इस विकल्प में वे सर्वर से बाहर जाते हैं।",
+      "dailyRefused": "इस विकल्प के साथ ईमेल, कैलेंडर और मॉडल हमेशा इसी रास्ते से जाते हैं: वे कभी नहीं बताते कि कोई पता अस्वीकार हुआ है।",
+      "perUse": "प्रत्येक के लिए कब चुनें",
+      "sameRule": "जैसा सभी के लिए चुना गया है",
+      "whenOf": "{name} के लिए कब",
+      "ownShort": "प्रत्येक की अपनी पसंद",
+      "onFailure": "यदि यह काम करना बंद कर दे",
+      "onFailures": {
+        "stop": "रुकें, और कारण बताएँ",
+        "server": "इसके बिना आगे बढ़ें"
+      },
+      "onFailureHint": {
+        "stop": "उसकी जगह सर्वर से कुछ बाहर नहीं जाता।",
+        "server": "Bragnan सर्वर से बाहर जाता है, जिसका पता तब दिखाई देता है, और एक क्षण बाद रास्ता फिर से आज़माता है।"
+      },
+      "keepGoing": "यदि रास्ता रुक जाता है, तो आपका ईमेल, आपके कैलेंडर या आपके मॉडल भी उसके साथ रुक जाते हैं। “{choice}” उन्हें काम करते रहने देता है।",
       "sites": "साइटें",
       "sitesHint": "हर पंक्ति में एक। साइट के अंदर की साइटें भी गिनी जाती हैं: example.com के साथ shop.example.com भी।",
       "sitesShort": "{count, plural, one {# साइट के लिए} other {# साइटों के लिए}}",
@@ -26489,6 +26873,7 @@
         "capability_unsupported": "Bu model sorğunun tələb etdiyini edə bilmir. Başqa model seçin.",
         "model_without_tools": "Bu model alətlərdən istifadə edə bilmir, sorğuya isə onlar lazımdır. Başqa model seçin.",
         "model_without_pictures": "Bu model şəkilləri oxumur. Oxuyan bir model seçin.",
+        "way_out": "AI modelləri üçün seçilmiş çıxış yolu heç nə keçirmədi və onun yerinə server tərəfindən heç nə göndərilmədi. Bunu Mənim Bragnan, İnternet çıxışları bölməsində yoxlayın.",
         "empty_response": "Bu model cavab yazmadı. Yenidən cəhd edin və ya başqa model seçin."
       },
       "pictures": {
@@ -26944,14 +27329,22 @@
       "use": {
         "pages": "Səhifələri oxumaq",
         "browser": "Brauzer",
+        "searches": "Axtarışlar",
         "apis": "Qoşulmuş API-lər",
-        "code": "Proqramlar"
+        "code": "Proqramlar",
+        "mail": "E-poçt",
+        "calendars": "Təqvimlər və kontaktlar",
+        "models": "Süni intellekt modelləri"
       },
       "useHint": {
         "pages": "Köməkçinizin oxuduğu səhifələr və sənədlər.",
         "browser": "Köməkçiniz bir sayt açıb orada kliklədikdə.",
+        "searches": "İnternetdə və elmi məqalələrdə axtarışlar.",
         "apis": "“API-lər” bölməsində qoşulmuş xidmətlər.",
-        "code": "İnternetə çata bilən sandbox proqramları."
+        "code": "İnternetə çata bilən sandbox proqramları.",
+        "mail": "Qoşulmuş poçt qutuları: oxuma, göndərmə və qaralamalar.",
+        "calendars": "Qoşulmuş təqvimlər və ünvan kitabçaları.",
+        "models": "İnternetdəki süni intellekt xidmətlərinə nə göndərilir. Öz şəbəkənizdəki modellər bunu heç vaxt qəbul etmir."
       },
       "rule": "Nə vaxt",
       "rules": {
@@ -26965,6 +27358,21 @@
         "always": "Bütün saytlar internet çıxışını görür. Səhifələr onun sürəti ilə gəlir."
       },
       "codeRefused": "Proqram saytın onu rədd etdiyini demir: bu seçimlə proqramlar server vasitəsilə çıxır.",
+      "dailyRefused": "Bu seçimlə e-poçt, təqvimlər və modellər həmişə internet çıxışından keçir: onlar ünvanın rədd edildiyini heç vaxt bildirmir.",
+      "perUse": "Hər biri üçün nə vaxt seçin",
+      "sameRule": "Hamısı üçün seçildiyi kimi",
+      "whenOf": "{name} üçün nə vaxt",
+      "ownShort": "Hər biri öz seçimi ilə",
+      "onFailure": "İşləməyi dayandırarsa",
+      "onFailures": {
+        "stop": "Dayandırın və səbəbini deyin",
+        "server": "Onsuz davam edin"
+      },
+      "onFailureHint": {
+        "stop": "Onun yerinə server vasitəsilə heç nə getmir.",
+        "server": "Bragnan server vasitəsilə çıxır, onun ünvanı sonra görünür və bir az sonra çıxış yolunu yenidən sınayır."
+      },
+      "keepGoing": "Çıxış yolu dayanarsa, e-poçtunuz, təqvimləriniz və ya modelləriniz də onunla dayanır. “{choice}” onların işləməyə davam etməsini təmin edir.",
       "sites": "Saytlar",
       "sitesHint": "Hər sətirdə bir. Saytın altında olan da sayılır: shop.example.com ilə example.com.",
       "sitesShort": "{count, plural, one {# sayt üçün} other {# sayt üçün}}",
@@ -28086,6 +28494,7 @@
         "capability_unsupported": "Այս մոդելը չի կարող անել այն, ինչ պահանջում է հարցումը։ Ընտրեք մեկ այլ մոդել։",
         "model_without_tools": "Այս մոդելը չի կարող գործիքներ օգտագործել, իսկ հարցմանը դրանք պետք են։ Ընտրեք մեկ այլ մոդել։",
         "model_without_pictures": "Այս մոդելը նկարներ չի կարդում։ Ընտրեք մեկը, որը կարդում է։",
+        "way_out": "AI մոդելների համար ընտրված ելքը ոչինչ չանցկացրեց, և դրա փոխարեն սերվերից ոչինչ դուրս չգնաց։ Ստուգեք այն Իմ Bragnan, Ելքեր դեպի ինտերնետ բաժնում։",
         "empty_response": "Այս մոդելը պատասխան չգրեց։ Փորձեք կրկին կամ ընտրեք մեկ այլ մոդել։"
       },
       "pictures": {
@@ -28541,14 +28950,22 @@
       "use": {
         "pages": "Էջերի ընթերցում",
         "browser": "Բրաուզերը",
+        "searches": "Որոնումներ",
         "apis": "Միացված API-ներ",
-        "code": "Ծրագրեր"
+        "code": "Ծրագրեր",
+        "mail": "Էլ. փոստ",
+        "calendars": "Օրացույցներ և կոնտակտներ",
+        "models": "ԱԲ մոդելներ"
       },
       "useHint": {
         "pages": "Էջեր և փաստաթղթեր, որոնք ձեր օգնականը կարդում է։",
         "browser": "Երբ ձեր օգնականը բացում է կայք և սեղմում դրա մեջ։",
+        "searches": "Որոնումներ համացանցում և գիտական հոդվածներում։",
         "apis": "Ծառայությունները, որոնք միացված են «API-ներ»-ում։",
-        "code": "Ավազարկղի ծրագրերը, որոնց թույլատրված է ինտերնետը։"
+        "code": "Ավազարկղի ծրագրերը, որոնց թույլատրված է ինտերնետը։",
+        "mail": "Միացված փոստարկղերը՝ ընթերցում, ուղարկում և սևագրեր։",
+        "calendars": "Միացված օրացույցները և հասցեագրքերը։",
+        "models": "Այն, ինչ ուղարկվում է համացանցի ԱԲ ծառայություններին։ Ձեր սեփական ցանցի մոդելները երբեք չեն ստանում այն։"
       },
       "rule": "Երբ",
       "rules": {
@@ -28562,6 +28979,21 @@
         "always": "Բոլոր կայքերը տեսնում են ելքը։ Էջերը գալիս են դրա արագությամբ։"
       },
       "codeRefused": "Ծրագիրը չի ասում, որ կայքը մերժել է իրեն. այս ընտրությամբ ծրագրերը դուրս են գալիս սերվերով։",
+      "dailyRefused": "Այս ընտրությամբ էլ. փոստը, օրացույցները և մոդելները միշտ անցնում են ելքով․ դրանք երբեք չեն հայտնում, որ հասցեն մերժվել է։",
+      "perUse": "Յուրաքանչյուրի համար ընտրեք, թե երբ",
+      "sameRule": "Ինչպես ընտրված է բոլորի համար",
+      "whenOf": "Երբ {name}-ի համար",
+      "ownShort": "Յուրաքանչյուրն իր ընտրությամբ",
+      "onFailure": "Եթե այն դադարի աշխատել",
+      "onFailures": {
+        "stop": "Կանգնել և ասել պատճառը",
+        "server": "Շարունակել առանց դրա"
+      },
+      "onFailureHint": {
+        "stop": "Սերվերը դրա փոխարեն ոչինչ չի ուղարկում։",
+        "server": "Bragnan-ը դուրս է գալիս սերվերի միջոցով, որի հասցեն այդ ժամանակ տեսանելի է, և մի պահ անց նորից փորձում է ելքը։"
+      },
+      "keepGoing": "Եթե ելքը դադարի, ձեր էլ. փոստը, ձեր օրացույցները կամ ձեր մոդելները կդադարեն դրա հետ միասին։ «{choice}»-ը թույլ է տալիս նրանց շարունակել աշխատել։",
       "sites": "Կայքեր",
       "sitesHint": "Մեկը մեկ տողում։ Կայքի ենթակայքերը նույնպես հաշվվում են. shop.example.com-ը example.com-ի հետ միասին։",
       "sitesShort": "{count, plural, one {# կայքի համար} other {# կայքերի համար}}",
@@ -29683,6 +30115,7 @@
         "capability_unsupported": "ამ მოდელს არ შეუძლია ის, რაც მოთხოვნას სჭირდება. აირჩიეთ სხვა მოდელი.",
         "model_without_tools": "ამ მოდელს არ შეუძლია ხელსაწყოების გამოყენება, მოთხოვნას კი ისინი სჭირდება. აირჩიეთ სხვა მოდელი.",
         "model_without_pictures": "ეს მოდელი სურათებს არ კითხულობს. აირჩიეთ ისეთი, რომელიც კითხულობს.",
+        "way_out": "AI მოდელებისთვის არჩეულმა გასასვლელმა არაფერი გაატარა და სერვერმა მის ნაცვლად არაფერი გაგზავნა. შეამოწმეთ ის ჩემი Bragnan, ინტერნეტ-გასასვლელები.",
         "empty_response": "ამ მოდელმა პასუხი არ დაწერა. სცადეთ ხელახლა ან აირჩიეთ სხვა მოდელი."
       },
       "pictures": {
@@ -30138,14 +30571,22 @@
       "use": {
         "pages": "გვერდების კითხვა",
         "browser": "ბრაუზერი",
+        "searches": "ძიებები",
         "apis": "დაკავშირებული API-ები",
-        "code": "პროგრამები"
+        "code": "პროგრამები",
+        "mail": "ელფოსტა",
+        "calendars": "კალენდრები და კონტაქტები",
+        "models": "AI მოდელები"
       },
       "useHint": {
         "pages": "გვერდები და დოკუმენტები, რომლებსაც თქვენი ასისტენტი კითხულობს.",
         "browser": "როდესაც თქვენი ასისტენტი ხსნის საიტს და აწკაპუნებს მასში.",
+        "searches": "ძიებები ვებზე და სამეცნიერო ნაშრომებში.",
         "apis": "სერვისები, რომლებიც დაკავშირებულია „API-ებში“.",
-        "code": "ქვიშის ყუთის პროგრამები, რომლებსაც ინტერნეტი აქვთ ნებადართული."
+        "code": "ქვიშის ყუთის პროგრამები, რომლებსაც ინტერნეტი აქვთ ნებადართული.",
+        "mail": "დაკავშირებული საფოსტო ყუთები: კითხვა, გაგზავნა და მონახაზები.",
+        "calendars": "დაკავშირებული კალენდრები და მისამართების წიგნები.",
+        "models": "რაც ინტერნეტში AI სერვისებს ეგზავნება. თქვენს საკუთარ ქსელში არსებული მოდელები მას არასოდეს იღებენ."
       },
       "rule": "როდის",
       "rules": {
@@ -30159,6 +30600,21 @@
         "always": "ყველა საიტი ხედავს გასასვლელს. გვერდები მისი სიჩქარით იტვირთება."
       },
       "codeRefused": "პროგრამა არ ამბობს, რომ საიტმა ის უარყო: ამ არჩევანით პროგრამები სერვერით გადის.",
+      "dailyRefused": "ამ არჩევანით ელფოსტა, კალენდრები და მოდელები ყოველთვის გასასვლელით გადის: ისინი არასოდეს იუწყებიან, რომ მისამართი უარყოფილია.",
+      "perUse": "თითოეულისთვის როდის არჩევა",
+      "sameRule": "როგორც ყველასთვის არჩეულია",
+      "whenOf": "როდის {name}-ისთვის",
+      "ownShort": "თითოეული საკუთარი არჩევანით",
+      "onFailure": "თუ მუშაობას შეწყვეტს",
+      "onFailures": {
+        "stop": "შეჩერება და მიზეზის თქმა",
+        "server": "გაგრძელება მის გარეშე"
+      },
+      "onFailureHint": {
+        "stop": "სერვერი მის ნაცვლად არაფერს აგზავნის.",
+        "server": "Bragnan სერვერის მეშვეობით გადის, რომლის მისამართიც შემდეგ ჩანს, და ცოტა ხანში კვლავ სცდის გასასვლელს."
+      },
+      "keepGoing": "თუ გასასვლელი შეწყვეტს მუშაობას, თქვენი ელფოსტა, კალენდრები ან მოდელები მასთან ერთად შეწყვეტს მუშაობას. „{choice}“ ინარჩუნებს მათ მუშაობას.",
       "sites": "საიტები",
       "sitesHint": "თითო ხაზზე ერთი. საიტის ქვედომენებიც ითვლება: shop.example.com example.com-თან ერთად.",
       "sitesShort": "{count, plural, one {# საიტისთვის} other {# საიტისთვის}}",
@@ -31280,6 +31736,7 @@
         "capability_unsupported": "Bu model, isteğin gerektirdiğini yapamıyor. Başka bir model seçin.",
         "model_without_tools": "Bu model araç kullanamıyor, istek ise araç gerektiriyor. Başka bir model seçin.",
         "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin.",
+        "way_out": "Yapay zeka modelleri için seçilen çıkış yolu hiçbir şeyin geçmesine izin vermedi ve sunucu tarafından onun yerine hiçbir şey dışarı gönderilmedi. Bunu Bragnan'ım, İnternet çıkışları bölümünden kontrol edin.",
         "empty_response": "Bu model bir yanıt yazmadı. Tekrar deneyin veya başka bir model seçin."
       },
       "pictures": {
@@ -31735,14 +32192,22 @@
       "use": {
         "pages": "Sayfaları okuma",
         "browser": "Tarayıcı",
+        "searches": "Aramalar",
         "apis": "Bağlı API'ler",
-        "code": "Programlar"
+        "code": "Programlar",
+        "mail": "E-posta",
+        "calendars": "Takvimler ve kişiler",
+        "models": "Yapay zekâ modelleri"
       },
       "useHint": {
         "pages": "Asistanınızın okuduğu sayfalar ve belgeler.",
         "browser": "Asistanınız bir site açtığında ve içinde tıkladığında.",
+        "searches": "Web'de ve bilimsel makalelerde aramalar.",
         "apis": "“API'ler” bölümünde bağlı olan hizmetler.",
-        "code": "Sandbox'un internete erişebilen programları."
+        "code": "Sandbox'un internete erişebilen programları.",
+        "mail": "Bağlı posta kutuları: okuma, gönderme ve taslaklar.",
+        "calendars": "Bağlı takvimler ve adres defterleri.",
+        "models": "İnternetteki yapay zekâ hizmetlerine gönderilenler. Kendi ağınızdaki modeller bunu asla almaz."
       },
       "rule": "Ne zaman",
       "rules": {
@@ -31756,6 +32221,21 @@
         "always": "Tüm siteler internet çıkışını görür. Sayfalar onun hızında gelir."
       },
       "codeRefused": "Bir program, bir sitenin onu reddettiğini söylemez: bu seçenekle programlar sunucu üzerinden çıkar.",
+      "dailyRefused": "Bu seçimle e-posta, takvimler ve modeller her zaman internet çıkışını kullanır: bir adresin reddedildiğini asla söylemezler.",
+      "perUse": "Her biri için ne zaman kullanılacağını seçin",
+      "sameRule": "Tümü için seçildiği gibi",
+      "whenOf": "{name} için ne zaman kullanılacağı",
+      "ownShort": "Her biri kendi seçimiyle",
+      "onFailure": "Çalışmayı durdurursa",
+      "onFailures": {
+        "stop": "Durdurun ve nedenini söyleyin",
+        "server": "Onsuz devam edin"
+      },
+      "onFailureHint": {
+        "stop": "Sunucu tarafından onun yerine hiçbir şey gönderilmez.",
+        "server": "Bragnan sunucu üzerinden çıkar, sunucunun adresi o zaman görülür ve bir an sonra çıkış yolunu yeniden dener."
+      },
+      "keepGoing": "Çıkış yolu durursa e-postanız, takvimleriniz veya modelleriniz de onunla birlikte durur. “{choice}” bunların çalışmaya devam etmesini sağlar.",
       "sites": "Siteler",
       "sitesHint": "Her satıra bir tane. Bir sitenin altındakiler de sayılır: shop.example.com ile example.com.",
       "sitesShort": "{count, plural, one {# site için} other {# site için}}",
@@ -32877,6 +33357,7 @@
         "capability_unsupported": "Эта модель не умеет делать то, что нужно для запроса. Выберите другую модель.",
         "model_without_tools": "Эта модель не умеет пользоваться инструментами, а для запроса они нужны. Выберите другую модель.",
         "model_without_pictures": "Эта модель не читает изображения. Выберите ту, которая читает.",
+        "way_out": "Выбранный для ИИ-моделей выход ничего не пропустил, и сервер ничего не отправил вместо него. Проверьте его в разделе «Мой Bragnan», «Выходы в интернет».",
         "empty_response": "Эта модель не написала ответ. Повторите попытку или выберите другую модель."
       },
       "pictures": {
@@ -33332,14 +33813,22 @@
       "use": {
         "pages": "Чтение страниц",
         "browser": "Браузер",
+        "searches": "Поиск",
         "apis": "Подключённые API",
-        "code": "Программы"
+        "code": "Программы",
+        "mail": "Почта",
+        "calendars": "Календари и контакты",
+        "models": "ИИ-модели"
       },
       "useHint": {
         "pages": "Страницы и документы, которые читает ваш ассистент.",
         "browser": "Когда ваш ассистент открывает сайт и нажимает на нём.",
+        "searches": "Поиск в интернете и по научным статьям.",
         "apis": "Сервисы, подключённые в разделе «API».",
-        "code": "Программы песочницы, которым разрешён интернет."
+        "code": "Программы песочницы, которым разрешён интернет.",
+        "mail": "Подключённые почтовые ящики: чтение, отправка и черновики.",
+        "calendars": "Подключённые календари и адресные книги.",
+        "models": "Что отправляется в ИИ-сервисы в интернете. Модели в вашей собственной сети никогда этого не получают."
       },
       "rule": "Когда",
       "rules": {
@@ -33353,6 +33842,21 @@
         "always": "Все сайты видят выход в интернет. Страницы приходят с его скоростью."
       },
       "codeRefused": "Программа не сообщает, что сайт ей отказал: при таком выборе программы выходят через сервер.",
+      "dailyRefused": "При этом выборе почта, календари и модели всегда идут через выход в интернет: они никогда не сообщают, что адрес отклонён.",
+      "perUse": "Выбирать для каждого отдельно",
+      "sameRule": "Как выбрано для всех",
+      "whenOf": "Когда использовать для {name}",
+      "ownShort": "У каждого свой выбор",
+      "onFailure": "Если перестанет работать",
+      "onFailures": {
+        "stop": "Остановить и объяснить причину",
+        "server": "Продолжить без него"
+      },
+      "onFailureHint": {
+        "stop": "Сервер ничего не отправит вместо него.",
+        "server": "Bragnan отправит через сервер, адрес которого тогда будет виден, и через мгновение снова попробует использовать выход."
+      },
+      "keepGoing": "Если выход перестанет работать, ваша почта, календари или модели остановятся вместе с ним. «{choice}» позволит им продолжить работу.",
       "sites": "Сайты",
       "sitesHint": "По одному на строку. То, что относится к сайту, тоже считается: shop.example.com вместе с example.com.",
       "sitesShort": "{count, plural, one {Для # сайта} few {Для # сайтов} many {Для # сайтов} other {Для # сайта}}",
@@ -34474,6 +34978,7 @@
         "capability_unsupported": "Ця модель не вміє робити те, що потрібно для запиту. Оберіть іншу модель.",
         "model_without_tools": "Ця модель не вміє користуватися інструментами, а для запиту вони потрібні. Оберіть іншу модель.",
         "model_without_pictures": "Ця модель не читає зображення. Оберіть ту, яка читає.",
+        "way_out": "Вихід, вибраний для моделей ШІ, нічого не пропустив, і сервер нічого не надіслав замість нього. Перевірте його в «Мій Bragnan», «Виходи в інтернет».",
         "empty_response": "Ця модель не написала відповіді. Спробуйте ще раз або оберіть іншу модель."
       },
       "pictures": {
@@ -34929,14 +35434,22 @@
       "use": {
         "pages": "Читання сторінок",
         "browser": "Браузер",
+        "searches": "Пошук",
         "apis": "Підключені API",
-        "code": "Програми"
+        "code": "Програми",
+        "mail": "Електронна пошта",
+        "calendars": "Календарі та контакти",
+        "models": "Моделі ШІ"
       },
       "useHint": {
         "pages": "Сторінки та документи, які читає ваш помічник.",
         "browser": "Коли ваш помічник відкриває сайт і натискає на ньому.",
+        "searches": "Пошук в інтернеті та серед наукових статей.",
         "apis": "Сервіси, підключені в розділі «API».",
-        "code": "Програми пісочниці, яким дозволено інтернет."
+        "code": "Програми пісочниці, яким дозволено інтернет.",
+        "mail": "Підключені поштові скриньки: читання, надсилання та чернетки.",
+        "calendars": "Підключені календарі та адресні книги.",
+        "models": "Те, що надсилається до сервісів ШІ в інтернеті. Моделі у вашій власній мережі ніколи цього не отримують."
       },
       "rule": "Коли",
       "rules": {
@@ -34950,6 +35463,21 @@
         "always": "Усі сайти бачать вихід в інтернет. Сторінки надходять із його швидкістю."
       },
       "codeRefused": "Програма не повідомляє, що сайт їй відмовив: з цим вибором програми виходять через сервер.",
+      "dailyRefused": "За цього вибору пошта, календарі та моделі завжди йдуть через вихід в інтернет: вони ніколи не повідомляють, що адресу відхилено.",
+      "perUse": "Вибрати, коли застосовувати для кожного",
+      "sameRule": "Як вибрано для всіх",
+      "whenOf": "Коли застосовувати для {name}",
+      "ownShort": "Кожен зі своїм вибором",
+      "onFailure": "Якщо він перестане працювати",
+      "onFailures": {
+        "stop": "Зупинити й сказати чому",
+        "server": "Продовжити без нього"
+      },
+      "onFailureHint": {
+        "stop": "Нічого не вийде через сервер замість нього.",
+        "server": "Bragnan вийде через сервер, чия адреса тоді буде видна, і спробує вихід знову за мить."
+      },
+      "keepGoing": "Якщо вихід перестане працювати, ваша електронна пошта, ваші календарі або ваші моделі зупиняться разом із ним. «{choice}» підтримує їхню роботу.",
       "sites": "Сайти",
       "sitesHint": "По одному на рядок. Те, що під сайтом, також враховується: shop.example.com з example.com.",
       "sitesShort": "{count, plural, one {Для # сайту} few {Для # сайтів} many {Для # сайтів} other {Для # сайту}}",

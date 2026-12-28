@@ -7,6 +7,7 @@ import { namedValues } from "@bragnan/client/live";
 import {
   advisedFirst,
   answersAsMessage,
+  askedBy,
   type ChecklistView,
   type ChoicesView,
   type ControlInput,
@@ -15,7 +16,9 @@ import {
   type FormField,
   type FormValue,
   type FormView,
+  givenFor,
   IN_VIEW,
+  lacking,
   type QuizView,
 } from "@bragnan/client/views";
 import { Button } from "../kit";
@@ -225,9 +228,7 @@ export function Form({ title, text, submit, actions, fields }: FormView) {
   const [sent, setSent] = useState(false);
   /** Changes with each new start: the fields forget what was typed. */
   const [round, setRound] = useState(0);
-  const empty = (v: FormValue | undefined) =>
-    v === undefined || v === "" || (Array.isArray(v) && v.length === 0);
-  const missing = fields.some((f, i) => f.required && f.type !== "switch" && empty(values[i]));
+  const missing = lacking(fields, values);
   const buttons = actions ?? [{ label: submit ?? t("send"), call: undefined }];
   const send = async (i: number) => {
     const { label, call } = buttons[i]!;
@@ -237,11 +238,7 @@ export function Form({ title, text, submit, actions, fields }: FormView) {
       return;
     }
     setSent(true);
-    const given = fields.map((f, n): [string, FormValue] => {
-      const value = values[n] ?? (f.type === "switch" ? false : "");
-      return [f.label, value];
-    });
-    ask(answersAsMessage(title, given, { yes: t("yes"), no: t("no") }));
+    ask(answersAsMessage(title, givenFor(fields, values), { yes: t("yes"), no: t("no") }));
   };
   return (
     <Frame title={title}>
@@ -426,32 +423,40 @@ export function Choices({ question, many = false, options, other = false }: Choi
   const t = useTranslations("views");
   const { ask, asking } = useAnswer();
   const [picked, setPicked] = useState<readonly string[]>([]);
+  /** What the pressed answers need, and what was given for it. */
+  const [values, setValues] = useState<Record<number, FormValue>>({});
   /** An answer in the person's own words; null while it is not asked for. */
   const [own, setOwn] = useState<string | null>(null);
   const all = [...picked, ...(own?.trim() ? [own.trim()] : [])];
   const [sent, setSent] = useState(false);
+  const fields = askedBy(options, picked);
+  const missing = lacking(fields, values);
   const send = (labels: readonly string[]) => {
-    if (asking || sent || labels.length === 0) return;
+    if (asking || sent || labels.length === 0 || missing) return;
     setSent(true);
-    setPicked(labels);
-    ask(labels.join(", "));
+    ask(answersAsMessage(labels.join(", "), givenFor(fields, values), { yes: t("yes"), no: t("no") }));
+  };
+  /** An answer that needs something waits for it; the others leave at once. */
+  const press = (label: string, needs: boolean) => {
+    if (sent) return;
+    const on = picked.includes(label);
+    if (many || needs) {
+      setValues({});
+      if (!many) setOwn(null);
+      setPicked(on ? picked.filter((p) => p !== label) : [...(many ? picked : []), label]);
+    } else if (!asking) {
+      setSent(true);
+      setOwn(null);
+      setPicked([label]);
+      ask(label);
+    }
   };
   return (
     <Frame title={question}>
-      {advisedFirst(options).map(({ label, about, recommended }, i) => {
+      {advisedFirst(options).map(({ label, about, recommended, asks }, i) => {
         const on = picked.includes(label);
         return (
-          <Choice
-            key={i}
-            on={on}
-            many={many}
-            pale={sent && !on}
-            onPress={() =>
-              many && !sent
-                ? setPicked(on ? picked.filter((p) => p !== label) : [...picked, label])
-                : send([label])
-            }
-          >
+          <Choice key={i} on={on} many={many} pale={sent && !on} onPress={() => press(label, !!asks)}>
             <Line style={styles.strong}>{label}</Line>
             {recommended && <Advised />}
             {about && <Small>{about}</Small>}
@@ -463,19 +468,39 @@ export function Choices({ question, many = false, options, other = false }: Choi
           on={own !== null}
           many={many}
           pale={sent && own === null}
-          onPress={() => !sent && setOwn(own === null ? "" : null)}
+          onPress={() => {
+            if (sent) return;
+            if (!many) setPicked([]);
+            setOwn(own === null ? "" : null);
+          }}
         >
           <Line style={styles.strong}>{t("other")}</Line>
         </Choice>
+      )}
+      {fields.length > 0 && !sent && (
+        <View key={picked.join("\n")} style={styles.fields}>
+          {fields.map((field, i) => (
+            <Field
+              key={i}
+              field={field}
+              value={values[i]}
+              onChange={(value) => setValues((v) => ({ ...v, [i]: value }))}
+            />
+          ))}
+        </View>
       )}
       {own !== null && !sent && <Typed label={t("otherAnswer")} value={own} onChange={setOwn} />}
       {sent ? (
         <Small>{t("sent")}</Small>
       ) : (
-        (many || own !== null) && (
+        (many || own !== null || fields.length > 0) && (
           <>
             {all.length === 0 && <Small>{t(many ? "chooseOne" : "writeOne")}</Small>}
-            <Button label={t("send")} disabled={all.length === 0 || asking} onPress={() => send(all)} />
+            <Button
+              label={t("send")}
+              disabled={all.length === 0 || missing || asking}
+              onPress={() => send(all)}
+            />
           </>
         )
       )}

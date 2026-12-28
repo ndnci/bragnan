@@ -35,7 +35,13 @@ import { errorMessage } from "@/lib/errors";
 import { nameOf } from "@/lib/reference";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
-import { needsTunnel, serviceOf, waysOutServices, type WayOutService } from "@bragnan/client/waysOut";
+import {
+  needsTunnel,
+  ownChoices,
+  serviceOf,
+  waysOutServices,
+  type WayOutService,
+} from "@bragnan/client/waysOut";
 import { GuideLink, InfoBadge, WordBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 import { WayOutForm } from "./WayOutForm";
@@ -327,7 +333,11 @@ function WayRow({ way: w, onEdit, onCheck }: { way: WayOut; onEdit?: () => void;
           <small className="block text-[11px] text-muted">
             {w.uses.map((u) => t(`use.${u}`)).join(" · ")}
             {" · "}
-            {w.rule === "sites" ? t("sitesShort", { count: w.sites.length }) : t(`rules.${w.rule}`)}
+            {ownChoices(w)
+              ? t("ownShort")
+              : w.rule === "sites"
+                ? t("sitesShort", { count: w.sites.length })
+                : t(`rules.${w.rule}`)}
           </small>
         </div>
         <div className="contents shrink-0 flex-col items-end gap-2 sm:flex">
@@ -467,7 +477,7 @@ function CheckResult({
           </span>
         }
       >
-        {works && t("never")}
+        {works && t(way.on_failure === "server" ? "onFailureHint.server" : "never")}
       </Alert>
       {way && toChoose && <Devices key={way.id} way={way} devices={devices} onChosen={onAgain} />}
       <div className="flex flex-wrap justify-end gap-2">

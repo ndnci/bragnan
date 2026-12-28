@@ -412,11 +412,19 @@ async fn sync_ics(
 
 /// Syncs the accounts whose time has come (the worker's tick). Failures are recorded on each
 /// account; other accounts go on.
-pub async fn due(db: &Db, env: &Envelope, settings: &Settings, limit: i64) -> Result<usize, Error> {
+/// `by` gives the settings of each person: their way out.
+pub async fn due<F>(db: &Db, env: &Envelope, limit: i64, by: impl Fn(Scope) -> F) -> Result<usize, Error>
+where
+    F: Future<Output = Result<Settings, Error>>,
+{
     let due = store::due(db, limit).await?;
     let n = due.len();
     for (scope, id) in due {
-        if let Err(e) = account(db, env, settings, scope, id).await {
+        let done = match by(scope).await {
+            Ok(settings) => account(db, env, &settings, scope, id).await.map(drop),
+            Err(e) => Err(e),
+        };
+        if let Err(e) = done {
             tracing::warn!(account = %id, error = %e.message, "calendar sync error");
         }
     }

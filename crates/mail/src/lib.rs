@@ -22,6 +22,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use bragnan_core::error::{Error, ErrorKind};
+use bragnan_net::way_out::{self, Out};
 use serde::{Deserialize, Serialize};
 use zeroize::Zeroizing;
 
@@ -37,6 +38,8 @@ pub struct Settings {
     pub private_hosts: Vec<String>,
     /// Sign-in with Google or Microsoft (XOAUTH2), when the administrator set it up (C-005).
     pub oauth: bragnan_oauth::Clients,
+    /// The way out of the person whose mailbox it is (ADR-0137); never to a private host.
+    pub out: Option<Out>,
 }
 
 impl Settings {
@@ -125,12 +128,16 @@ impl std::fmt::Debug for Credentials {
 }
 
 /// A connection problem, with a stable code for the interface: `not_allowed`, `tls_required`,
-/// `unreachable`, `tls`, `auth_failed`, `rejected` (a message, not the sign-in), `protocol`.
+/// `unreachable`, `way_out`, `tls`, `auth_failed`, `rejected` (a message, not the sign-in), `protocol`.
 pub fn fail(code: &'static str) -> Error {
     let message = match code {
         "not_allowed" => "This mail server is on a private network that is not allowed.",
         "tls_required" => "This mail server must be reached with TLS.",
         "unreachable" => "The mail server did not answer.",
+        "way_out" => {
+            "The way out chosen for mail let nothing through, and nothing was sent directly instead. It can be \
+             checked in My Bragnan → Ways out."
+        }
         "tls" => "A secure connection to the mail server could not be made.",
         "auth_failed" => "The mail server refused the sign-in.",
         "rejected" => "The mail server refused the message.",
@@ -179,16 +186,30 @@ pub async fn resolve(server: &Server, settings: &Settings) -> Result<Vec<SocketA
         })
 }
 
-/// Opens a TCP connection to the first checked address that answers.
-pub async fn connect(addrs: &[SocketAddr]) -> Result<tokio::net::TcpStream, Error> {
-    for a in addrs {
-        if let Ok(Ok(s)) =
-            tokio::time::timeout(Duration::from_secs(10), tokio::net::TcpStream::connect(a)).await
-        {
-            return Ok(s);
-        }
-    }
-    Err(fail("unreachable"))
+/// The way out this server is reached by.
+pub(crate) fn way_out<'a>(server: &Server, settings: &'a Settings) -> Option<&'a Out> {
+    let host = server.host.trim_matches(['[', ']']);
+    settings
+        .out
+        .as_ref()
+        .filter(|o| !settings.allows_private(&server.host, server.port) && o.sites.hold(host))
+}
+
+/// Opens a TCP connection to the first checked address of the server that answers, by the way out if there is one.
+pub async fn connect(
+    server: &Server,
+    addrs: &[SocketAddr],
+    settings: &Settings,
+) -> Result<tokio::net::TcpStream, Error> {
+    way_out::dial(&server.host, addrs, way_out(server, settings))
+        .await
+        .map_err(|e| match e {
+            bragnan_net::NetError::WayOut(why) => {
+                tracing::info!(%why, "the way out of a mailbox let nothing through");
+                fail("way_out")
+            }
+            _ => fail("unreachable"),
+        })
 }
 
 /// TLS client settings: the system's trusted roots, as the rest of Bragnan uses.

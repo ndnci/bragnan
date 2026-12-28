@@ -18964,6 +18964,11 @@ export interface components {
             instance?: boolean;
             kind: components["schemas"]["WayOutKind"];
             label: string;
+            on_failure?: components["schemas"]["WayOutOnFailure"];
+            /** @description The uses that have a rule of their own: `{"models": "always"}`. */
+            own_rules?: {
+                [key: string]: components["schemas"]["WayOutRule"];
+            };
             /** Format: int32 */
             port?: number | null;
             rule: components["schemas"]["WayOutRule"];
@@ -24288,6 +24293,11 @@ export interface components {
             instance: boolean;
             kind: components["schemas"]["WayOutKind"];
             label: string;
+            on_failure: components["schemas"]["WayOutOnFailure"];
+            /** @description The uses that have a rule of their own. */
+            own_rules: {
+                [key: string]: components["schemas"]["WayOutRule"];
+            };
             /** Format: int32 */
             port: number | null;
             rule: components["schemas"]["WayOutRule"];
@@ -24311,6 +24321,10 @@ export interface components {
             exit_node?: string | null;
             host?: string | null;
             label?: string | null;
+            on_failure?: components["schemas"]["WayOutOnFailure"] | null;
+            own_rules?: {
+                [key: string]: components["schemas"]["WayOutRule"];
+            } | null;
             /** Format: int32 */
             port?: number | null;
             rule?: components["schemas"]["WayOutRule"] | null;
@@ -24344,13 +24358,18 @@ export interface components {
             /** @description The caller's own first, then those of the instance. */
             ways: components["schemas"]["WayOut"][];
         };
+        /**
+         * @description What becomes of a request when the way out lets nothing through.
+         * @enum {string}
+         */
+        WayOutOnFailure: "stop" | "server";
         /** @enum {string} */
         WayOutRule: "always" | "sites" | "refused";
         /**
          * @description What can go through a way out.
          * @enum {string}
          */
-        WayOutUse: "pages" | "browser" | "apis" | "code";
+        WayOutUse: "pages" | "browser" | "searches" | "apis" | "code" | "mail" | "calendars" | "models";
         WebhookAccepted: {
             accepted: boolean;
         };

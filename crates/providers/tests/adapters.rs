@@ -247,6 +247,7 @@ fn cfg(kind: ProviderKind, base: String, key: Option<&str>) -> ProviderConfig {
         allow_private: true,
         token: None,
         mask: None,
+        out: None,
     }
 }
 
@@ -446,6 +447,7 @@ async fn fake_provider_only_in_test_or_demo() {
                 allow_private: false,
                 token: None,
                 mask: None,
+                out: None,
             },
             mode,
         )
@@ -631,6 +633,7 @@ async fn fake_provider_covers_every_capability() {
             allow_private: false,
             token: None,
             mask: None,
+            out: None,
         },
         Mode::Test,
     )
@@ -807,4 +810,37 @@ async fn how_much_to_think_is_said_and_a_refusal_is_left_to_the_caller() {
     let other = build(cfg(ProviderKind::Groq, base, Some(KEY)), Mode::Test).unwrap();
     let (text, _, _) = collect(other.as_ref(), with("lab/some", Level::High)).await;
     assert_eq!(text, "as it likes");
+}
+
+#[tokio::test]
+async fn a_way_out_that_lets_nothing_through_is_said_and_nothing_goes_directly() {
+    use bragnan_net::way_out::{Failure, Out, Sites};
+    // An address of the internet, which nothing here reaches.
+    let by = |sites: Sites| ProviderConfig {
+        allow_private: false,
+        out: Some(Out::closed(Failure::DeviceOff, sites)),
+        ..cfg(
+            ProviderKind::OpenaiCompatible,
+            "https://93.184.216.34/v1".into(),
+            Some(KEY),
+        )
+    };
+    let p = build(by(Sites::All), Mode::Test).unwrap();
+    let e = p.chat(req("m")).await.err().unwrap();
+    assert_eq!((e.kind, e.kind.code()), (ErrorKind::WayOut, "provider_way_out"));
+    assert!(e.message.contains("the device to go out by is off"), "{e}");
+    assert!(!e.kind.passing(), "trying again at once changes nothing");
+    let e = p.models().await.unwrap_err();
+    assert_eq!(e.kind, ErrorKind::WayOut);
+
+    // A model of one's own network is reached from here, whatever the way out.
+    let own = ProviderConfig {
+        out: Some(Out::closed(Failure::DeviceOff, Sites::All)),
+        ..cfg(
+            ProviderKind::Openai,
+            format!("{}/openai/v1", server().await),
+            Some(KEY),
+        )
+    };
+    assert!(build(own, Mode::Test).unwrap().chat(req("m")).await.is_ok());
 }

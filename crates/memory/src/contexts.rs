@@ -80,8 +80,9 @@ pub fn title_from(text: &str) -> String {
     }
     let mut chars = t.chars();
     match chars.next() {
+        // Georgian starts nothing with a capital: one alone is a mistake that few fonts draw.
+        Some('\u{10d0}'..='\u{10ff}') | None => t,
         Some(f) => f.to_uppercase().collect::<String>() + chars.as_str(),
-        None => t,
     }
 }
 
@@ -618,6 +619,11 @@ mod tests {
             "Plan my trip to Lisbon in may"
         );
         assert_eq!(title_from("?!"), "New topic");
+        // No capital in a Georgian sentence.
+        assert_eq!(
+            title_from("\u{10d1}\u{10d0}\u{10e6}\u{10d8}?"),
+            "\u{10d1}\u{10d0}\u{10e6}\u{10d8}"
+        );
     }
 
     #[test]

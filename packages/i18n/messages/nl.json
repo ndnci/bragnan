@@ -1677,6 +1677,7 @@
       "invalid_country": "Kies een land uit de lijst.",
       "auth_failed": "De server heeft deze gebruikersnaam en dit wachtwoord geweigerd.",
       "unreachable": "De server reageerde niet op dit adres.",
+      "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
       "needs_tls": "Dit adres staat op internet, waar anderen kunnen lezen wat er voorbij komt: het moet beginnen met wss:// of https://.",
       "tls": "Er kon geen beveiligde verbinding worden opgezet.",
       "tls_required": "Deze server moet worden bereikt met TLS of STARTTLS.",
@@ -1835,7 +1836,6 @@
       "wireguard_file": "Dit is geen WireGuard-bestand.",
       "wireguard_route": "Dit bestand laat niet al het verkeer door: de “AllowedIPs” moet 0.0.0.0/0 zijn.",
       "wireguard_endpoint": "Dit bestand geeft niet aan waar verbinding moet worden gemaakt (het “Endpoint”).",
-      "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
       "again": "Typ het opnieuw: Bragnan stuurt het niet zonder jou naar een ander adres.",
       "nothing_to_keep": "Dit antwoord heeft niets om als app te bewaren: geen instellingen, geen hoeveelheden en geen API.",
       "api_gone": "Een API die dit antwoord gebruikt, is niet meer verbonden. Verbind deze eerst opnieuw.",
@@ -8209,6 +8209,7 @@
     "errors": {
       "auth_failed": "De server weigerde deze gebruikersnaam en dit wachtwoord.",
       "unreachable": "De server reageerde niet op dit adres en deze poort.",
+      "way_out": "De gekozen uitweg voor e-mail liet niets door, en er ging niets via de server naar buiten in plaats daarvan. Controleer dit in Mijn Bragnan, Internetuitgangen.",
       "tls": "Er kon geen beveiligde verbinding met deze server worden opgezet.",
       "not_allowed": "Deze server bevindt zich op een privénetwerk dat je beheerder niet heeft toegestaan.",
       "tls_required": "Deze server moet worden bereikt met TLS of STARTTLS. Een beheerder kan een server op je netwerk zonder deze vereiste toestaan in Beheer, Netwerk en vertrouwen.",
@@ -10927,6 +10928,7 @@
     "problems": {
       "auth_failed": "De dienst weigerde deze gebruikersnaam en dit wachtwoord. Gebruik een app-wachtwoord.",
       "unreachable": "De dienst reageerde niet. Bragnan probeert het later opnieuw.",
+      "way_out": "De gekozen uitweg voor agenda's liet niets door. Controleer dit in Mijn Bragnan, Internetuitgangen.",
       "needs_sign_in": "De aanmelding is beëindigd: meld je opnieuw aan om deze agenda up-to-date te houden.",
       "not_allowed": "Dit adres is niet toegestaan vanaf deze server.",
       "not_calendar": "Er is geen agenda gevonden op dit adres.",
@@ -11044,6 +11046,7 @@
     "problems": {
       "auth_failed": "De dienst heeft deze gebruikersnaam en dit wachtwoord geweigerd. Gebruik een app-wachtwoord.",
       "unreachable": "De dienst heeft niet geantwoord.",
+      "way_out": "De gekozen uitweg voor contacten liet niets door. Controleer dit in Mijn Bragnan, Internetuitgangen.",
       "needs_sign_in": "De aanmelding is beëindigd: meld je opnieuw aan om deze contacten up-to-date te houden.",
       "not_allowed": "Dit adres is niet toegestaan vanaf deze server.",
       "not_contacts": "Er is geen adresboek gevonden op dit adres.",
@@ -12289,6 +12292,7 @@
       "capability_unsupported": "Dit model kan niet wat het verzoek nodig heeft. Kies een ander model.",
       "model_without_tools": "Dit model kan geen hulpmiddelen gebruiken, en het verzoek heeft die nodig. Kies een ander model.",
       "model_without_pictures": "Dit model leest geen afbeeldingen. Kies er een die dat wel doet.",
+      "way_out": "De gekozen uitweg voor AI-modellen liet niets door, en er ging niets via de server naar buiten in plaats daarvan. Controleer dit in Mijn Bragnan, Internetuitgangen.",
       "empty_response": "Dit model schreef geen antwoord. Probeer het opnieuw of kies een ander model."
     },
     "pictures": {
@@ -13583,6 +13587,15 @@
         "value_2": "Maximaal twee keer",
         "value_1": "Maximaal een keer",
         "value_off": "Nooit: een verzoek wacht altijd"
+      },
+      "compaction": {
+        "name": "Lange gesprekken",
+        "about": "Hoe meer van een gesprek er naar een model wordt gestuurd, hoe meer elk bericht kost en hoe minder nauwkeurig de antwoorden worden. Boven een bepaalde grootte vervangt Bragnan het oudere deel door notities en houdt het de laatste berichten woord voor woord; hetzelfde doet het met het werk van een lang verzoek. Niets wordt verwijderd: mensen zien nog steeds elk bericht.",
+        "value": "Notities van het oudere deel",
+        "value_on": "Aan (aanbevolen)",
+        "value_off": "Uit: het begin van een lang gesprek wordt niet meer gestuurd en lange verzoeken kosten meer",
+        "ktokens": "Vanaf hoeveel duizenden tokens",
+        "ktokensHint": "60 past bij de meeste toepassingen. Meer houdt meer van de exacte woorden, en elk bericht van een lang gesprek kost meer. Een model dat minder aankan, krijgt eerder notities."
       },
       "thinking": {
         "name": "Kiezen hoeveel Bragnan nadenkt",
@@ -15151,14 +15164,22 @@
     "use": {
       "pages": "Pagina's lezen",
       "browser": "De browser",
+      "searches": "Zoekopdrachten",
       "apis": "Verbonden API's",
-      "code": "Programma's"
+      "code": "Programma's",
+      "mail": "E-mail",
+      "calendars": "Agenda's en contacten",
+      "models": "AI-modellen"
     },
     "useHint": {
       "pages": "Pagina's en documenten die je assistent leest.",
       "browser": "Wanneer je assistent een site opent en erin klikt.",
+      "searches": "Zoekopdrachten op het web en in wetenschappelijke artikelen.",
       "apis": "De diensten die zijn verbonden in “API's”.",
-      "code": "Programma's van de sandbox die op internet mogen."
+      "code": "Programma's van de sandbox die op internet mogen.",
+      "mail": "De verbonden mailboxen: lezen, verzenden en concepten.",
+      "calendars": "De verbonden agenda's en adresboeken.",
+      "models": "Wat naar de AI-diensten op internet wordt gestuurd. Modellen op je eigen netwerk nemen hem nooit."
     },
     "rule": "Wanneer",
     "rules": {
@@ -15172,6 +15193,21 @@
       "always": "Elke site ziet de internetuitgang. Pagina's komen op zijn snelheid binnen."
     },
     "codeRefused": "Een programma zegt niet dat een site het weigerde: met deze keuze gaan programma's via de server naar buiten.",
+    "dailyRefused": "Met deze keuze gaan e-mail, agenda's en modellen altijd via de internetuitgang: ze melden nooit dat een adres geweigerd is.",
+    "perUse": "Kies voor elk afzonderlijk wanneer",
+    "sameRule": "Zoals gekozen voor alles",
+    "whenOf": "Wanneer voor {name}",
+    "ownShort": "Elk met een eigen keuze",
+    "onFailure": "Als hij stopt met werken",
+    "onFailures": {
+      "stop": "Stoppen, en zeggen waarom",
+      "server": "Doorgaan zonder hem"
+    },
+    "onFailureHint": {
+      "stop": "Er gaat niets via de server naar buiten in plaats daarvan.",
+      "server": "Bragnan gaat via de server naar buiten, waarvan het adres dan zichtbaar is, en probeert de uitweg een ogenblik later opnieuw."
+    },
+    "keepGoing": "Als de uitweg stopt, stoppen je e-mail, je agenda's of je modellen mee. “{choice}” houdt ze aan de gang.",
     "sites": "Sites",
     "sitesHint": "Eén per regel. Wat onder een site valt, telt ook mee: shop.example.com met example.com.",
     "sitesShort": "{count, plural, one {Voor # site} other {Voor # sites}}",

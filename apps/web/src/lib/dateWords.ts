@@ -1,4 +1,5 @@
 import { addDays, utc, weekStartOf } from "@bragnan/client/calendar";
+import { capital } from "@bragnan/client/capital";
 
 /** The words of a calendar in a language, from the browser: no catalog has the names of the months. */
 export function dateNames(locale: string) {
@@ -40,10 +41,7 @@ export function fieldNames(locale: string) {
 /** Today, tomorrow and the first day of next week, each with its name. */
 export function nearDays(today: string, locale: string): { date: string; name: string }[] {
   const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
-  const name = (n: number, unit: "day" | "week") => {
-    const [first = "", ...rest] = relative.format(n, unit);
-    return first.toLocaleUpperCase(locale) + rest.join("");
-  };
+  const name = (n: number, unit: "day" | "week") => capital(relative.format(n, unit), locale);
   const ahead = 7 - ((utc(today).getUTCDay() - weekStartOf(locale) + 7) % 7);
   return [
     { date: today, name: name(0, "day") },

@@ -1,11 +1,29 @@
 //! SMTP: sending through the account's server, connected to an address the egress guard checked.
 
+use std::net::{Ipv4Addr, SocketAddr};
+
 use bragnan_core::error::Error;
 use lettre::transport::smtp::authentication::{Credentials as SmtpCredentials, Mechanism};
 use lettre::transport::smtp::client::{Tls, TlsParameters};
 use lettre::{AsyncSmtpTransport, AsyncTransport, Message, Tokio1Executor};
+use tokio::net::{TcpListener, TcpStream};
 
 use crate::{Credentials, Security, Server, Settings, TIMEOUT, fail};
+
+/// lettre opens its connections itself: it is given an address of this process, which leads to the one already
+/// opened by the way out. For one connection, as each transport sends one message.
+async fn relay(mut server: TcpStream) -> Result<SocketAddr, Error> {
+    let lost = |_| fail("unreachable");
+    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).await.map_err(lost)?;
+    let at = listener.local_addr().map_err(lost)?;
+    tokio::spawn(tokio::time::timeout(TIMEOUT * 10, async move {
+        if let Ok((mut client, _)) = listener.accept().await {
+            drop(listener);
+            let _ = tokio::io::copy_bidirectional(&mut client, &mut server).await;
+        }
+    }));
+    Ok(at)
+}
 
 async fn transport(
     server: &Server,
@@ -15,7 +33,11 @@ async fn transport(
     let addrs = crate::resolve(server, settings).await?;
     // lettre resolves the name it is given: give it the checked address, and the real host name
     // for TLS so the certificate is still verified against it.
-    let ip = addrs.first().ok_or_else(|| fail("unreachable"))?.ip();
+    let at = if crate::way_out(server, settings).is_some() {
+        relay(crate::connect(server, &addrs, settings).await?).await?
+    } else {
+        *addrs.first().ok_or_else(|| fail("unreachable"))?
+    };
     let tls = match server.security {
         Security::None => Tls::None,
         s => {
@@ -28,8 +50,8 @@ async fn transport(
             }
         }
     };
-    let mut builder = AsyncSmtpTransport::<Tokio1Executor>::builder_dangerous(ip.to_string())
-        .port(server.port)
+    let mut builder = AsyncSmtpTransport::<Tokio1Executor>::builder_dangerous(at.ip().to_string())
+        .port(at.port())
         .tls(tls)
         .timeout(Some(TIMEOUT));
     if let Some(creds) = creds {

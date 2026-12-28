@@ -4,10 +4,16 @@ import { Linking, View } from "react-native";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import {
-  readProxy,
-  serviceOf,
-  waysOutServices,
+  namesSites,
   needsTunnel,
+  readProxy,
+  ruleOf,
+  rulesOf,
+  serviceOf,
+  waysOutDaily,
+  waysOutFirst,
+  waysOutServices,
+  waysOutUses,
   type WayOutService,
 } from "@bragnan/client/waysOut";
 import { ApiError, unwrap, type Schemas } from "@bragnan/sdk";
@@ -19,7 +25,6 @@ import { Pick } from "../Pick";
 
 type WayOut = Schemas["WayOut"];
 
-const USES = ["pages", "browser", "apis", "code"] as const;
 const RULES = ["refused", "sites", "always"] as const;
 /** The words of a field that is wrong, as the web says them. */
 const WRONG = [
@@ -56,12 +61,19 @@ export function WayOutForm({
   const [port, setPort] = useState(way?.port ? String(way.port) : "");
   const [username, setUsername] = useState(way?.username ?? "");
   const [secret, setSecret] = useState("");
-  const [uses, setUses] = useState<WayOut["uses"]>(way?.uses ?? ["pages", "browser"]);
+  const [uses, setUses] = useState<WayOut["uses"]>(way?.uses ?? waysOutFirst);
   const [rule, setRule] = useState<WayOut["rule"]>(way?.rule ?? "refused");
+  const [own, setOwn] = useState<WayOut["own_rules"]>(way?.own_rules ?? {});
+  const [perUse, setPerUse] = useState(!!way && Object.keys(way.own_rules).length > 0);
+  const [onFailure, setOnFailure] = useState<WayOut["on_failure"]>(way?.on_failure ?? "stop");
   const [sites, setSites] = useState(way?.sites.join("\n") ?? "");
   const s = service ? serviceOf(service) : undefined;
   const kind = s ? (picked && s.kinds.includes(picked) ? picked : s.kinds[0]!) : undefined;
   const proxy = kind === "http" || kind === "socks5";
+  const chosen = { uses, rule, own_rules: perUse ? own : {} };
+  // What follows the choice made for all, and does not say that a site refused it.
+  const follows = (u: WayOut["uses"][number]) =>
+    uses.includes(u) && rule === "refused" && !chosen.own_rules[u];
 
   const nameOf = (x: WayOutService) => x.name ?? t(`services.${x.id as "home_tailscale"}.name`);
   const about = (x: WayOutService) => {
@@ -81,8 +93,8 @@ export function WayOutForm({
         label: label.trim() || nameOf(s),
         ...(proxy ? { host: host.trim(), port: Number(port) || 0, username: username.trim() } : {}),
         ...(secret ? { secret } : {}),
-        uses,
-        rule,
+        ...chosen,
+        on_failure: onFailure,
         sites: sites.split(/[\s,;]+/).filter(Boolean),
       };
       return way
@@ -227,18 +239,38 @@ export function WayOutForm({
             </>
           )}
           <Label>{t("uses")}</Label>
-          {USES.map((u) => (
-            <Row key={u}>
-              <View style={{ flex: 1, gap: 2 }}>
-                <Label>{t(`use.${u}`)}</Label>
-                <Note>{t(`useHint.${u}`)}</Note>
-              </View>
-              <Toggle
-                label={t(`use.${u}`)}
-                value={uses.includes(u)}
-                onChange={(on) => setUses(on ? [...uses, u] : uses.filter((x) => x !== u))}
-              />
-            </Row>
+          {waysOutUses.map((u) => (
+            <View key={u} style={{ gap: 6 }}>
+              <Row>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Label>{t(`use.${u}`)}</Label>
+                  <Note>{t(`useHint.${u}`)}</Note>
+                </View>
+                <Toggle
+                  label={t(`use.${u}`)}
+                  value={uses.includes(u)}
+                  onChange={(on) => setUses(on ? [...uses, u] : uses.filter((x) => x !== u))}
+                />
+              </Row>
+              {perUse && uses.includes(u) && (
+                <Pick
+                  label={t("whenOf", { name: t(`use.${u}`) })}
+                  chosen={[own[u] ?? ""]}
+                  onChange={([v]) => {
+                    const { [u]: _, ...others } = own;
+                    setOwn(v ? { ...others, [u]: v as WayOut["rule"] } : others);
+                  }}
+                  options={[
+                    {
+                      value: "",
+                      label: t("sameRule"),
+                      note: t(`rules.${ruleOf({ rule, own_rules: {} }, u)}`),
+                    },
+                    ...rulesOf(u).map((r) => ({ value: r, label: t(`rules.${r}`) })),
+                  ]}
+                />
+              )}
+            </View>
           ))}
           {wrong("uses")}
           <Pick
@@ -247,8 +279,15 @@ export function WayOutForm({
             onChange={([v]) => setRule(v as WayOut["rule"])}
             options={RULES.map((r) => ({ value: r, label: t(`rules.${r}`), note: t(`ruleHint.${r}`) }))}
           />
-          {rule === "refused" && uses.includes("code") && <Note>{t("codeRefused")}</Note>}
-          {rule === "sites" && (
+          {follows("code") && <Note>{t("codeRefused")}</Note>}
+          {waysOutDaily.some(follows) && <Note>{t("dailyRefused")}</Note>}
+          <Row>
+            <View style={{ flex: 1 }}>
+              <Label>{t("perUse")}</Label>
+            </View>
+            <Toggle label={t("perUse")} value={perUse} onChange={setPerUse} />
+          </Row>
+          {namesSites(chosen) && (
             <>
               <Field
                 label={t("sites")}
@@ -260,6 +299,19 @@ export function WayOutForm({
               />
               {wrong("sites") ?? <Note>{t("sitesHint")}</Note>}
             </>
+          )}
+          <Pick
+            label={t("onFailure")}
+            chosen={[onFailure]}
+            onChange={([v]) => setOnFailure(v as WayOut["on_failure"])}
+            options={(["stop", "server"] as const).map((f) => ({
+              value: f,
+              label: t(`onFailures.${f}`),
+              note: t(`onFailureHint.${f}`),
+            }))}
+          />
+          {onFailure === "stop" && waysOutDaily.some((u) => uses.includes(u)) && (
+            <Notice>{t("keepGoing", { choice: t("onFailures.server") })}</Notice>
           )}
           <Field label={t("label")} value={label} onChangeText={setLabel} placeholder={nameOf(s)} />
           {wrong("label") ?? <Note>{t("labelHint")}</Note>}

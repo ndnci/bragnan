@@ -263,9 +263,16 @@ export interface FormView extends Titled {
 export interface ChoicesView {
   question: string;
   many?: boolean;
-  options: { label: string; about?: string; recommended?: boolean }[];
+  options: ChoiceOption[];
   /** An answer in the person's own words is offered beside the options. */
   other?: boolean;
+}
+export interface ChoiceOption {
+  label: string;
+  about?: string;
+  recommended?: boolean;
+  /** What it needs from the person, filled in once it is pressed and before it is sent. */
+  asks?: FormField[];
 }
 export interface QuizView extends Titled {
   questions: { question: string; options: string[]; answer: number; why?: string }[];
@@ -555,6 +562,27 @@ export function answersAsMessage(
   });
   return [...(title ? [title] : []), ...lines].join("\n");
 }
+
+/** What the pressed answers of a question need. Each one is needed, unless the assistant says that it is not. */
+export const askedBy = (options: readonly ChoiceOption[], picked: readonly string[]): FormField[] =>
+  options
+    .filter((o) => picked.includes(o.label))
+    .flatMap((o) => o.asks ?? [])
+    .map((f) => ({ ...f, required: f.required ?? true }));
+
+/** Whether nothing was given for a field. */
+export const unanswered = (value: FormValue | undefined): boolean =>
+  value === undefined || (Array.isArray(value) ? value.length === 0 : String(value).trim() === "");
+
+/** Whether a field that is needed is still empty: a switch says something as it is. */
+export const lacking = (fields: readonly FormField[], values: Readonly<Record<number, FormValue>>): boolean =>
+  fields.some((f, i) => f.required && f.type !== "switch" && unanswered(values[i]));
+
+/** What was given for each field, by its label. */
+export const givenFor = (
+  fields: readonly FormField[],
+  values: Readonly<Record<number, FormValue>>,
+): [string, FormValue][] => fields.map((f, i) => [f.label, values[i] ?? (f.type === "switch" ? false : "")]);
 
 /**
  * What a view says out loud: its words, a short list read as it is, and only the title of what has

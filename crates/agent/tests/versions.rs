@@ -93,7 +93,7 @@ fn asked(topic: &Topic) -> Vec<&str> {
 async fn known(db: &Db, scope: Scope, run: Uuid) -> Vec<String> {
     let mut tx = db.scoped(scope).await.unwrap();
     let run = runs::get(&mut tx, run).await.unwrap();
-    runs::history(&mut tx, &run, run.context_id, 100)
+    runs::history(&mut tx, &run, run.context_id, None, 100)
         .await
         .unwrap()
         .into_iter()

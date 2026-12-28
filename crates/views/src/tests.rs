@@ -173,6 +173,23 @@ fn the_last_question_is_for_buttons() {
 }
 
 #[test]
+fn an_answer_that_needs_something_says_what() {
+    let ask = block(
+        "choices",
+        r#"{"question": "How do we go on?", "options": [
+            {"label": "I give you my address", "about": "I write to it", "asks": [{"label": "Email", "type": "text"}]},
+            {"label": "Later"}]}"#,
+    );
+    let out = plain(&ask, &words(), "en", CHAT);
+    let choices = out.choices.unwrap();
+    assert_eq!(choices.asks, [vec!["Email".to_owned()], Vec::new()]);
+    assert_eq!(out.markdown, "- **I give you my address**: I write to it (Email)");
+    assert!(text(&ask).contains("I write to it (Email)"));
+    // The model reads what a field is once, with the form.
+    assert_eq!(crate::contract::index().matches("select|radio").count(), 1);
+}
+
+#[test]
 fn a_long_table_says_what_is_left_out() {
     let rows: Vec<_> = (0..40).map(|i| serde_json::json!([i])).collect();
     let table =

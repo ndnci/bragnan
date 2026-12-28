@@ -4,6 +4,7 @@
 
 import { blocks } from "./play";
 import type { Item } from "./contract";
+import { titleFrom } from "./words";
 
 interface Request {
   run: Item;
@@ -30,17 +31,6 @@ interface Request {
 }
 
 const item = (v: unknown): Item => (typeof v === "object" && v !== null ? (v as Item) : {});
-
-/** A title from the first words, as the server makes one (crates/memory/src/contexts.rs). */
-function titleFrom(text: string): string {
-  const words = text
-    .split(/\s+/)
-    .map((w) => w.replace(/^[^\p{L}\p{N}'-]+|[^\p{L}\p{N}'-]+$/gu, ""))
-    .filter(Boolean)
-    .slice(0, 7)
-    .join(" ");
-  return words.charAt(0).toUpperCase() + words.slice(1);
-}
 
 const wordsOf = (q: string | null) => (q ?? "").toLowerCase().split(/\s+/).filter(Boolean);
 const holds = (text: string, words: readonly string[]) => words.every((w) => text.includes(w));

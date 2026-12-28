@@ -100,7 +100,7 @@ async fn the_answers_wait_beside_the_conversation_until_one_is_kept() {
     assert!(!there[2].waits);
     let next = start(&db, alice, "And the sun?", talk).await;
     let mut tx = db.scoped(alice).await.unwrap();
-    let said: Vec<String> = runs::history(&mut tx, &next, None, 50)
+    let said: Vec<String> = runs::history(&mut tx, &next, None, None, 50)
         .await
         .unwrap()
         .into_iter()

@@ -204,6 +204,7 @@ DGGML
 Dgreenmail
 dimen
 discordapp
+displaynames
 displayfd
 dmarc
 Dockerfiles
@@ -219,6 +220,7 @@ dsync
 dtend
 dtstamp
 DTSTART
+duckduckgo
 dups
 DWHISPER
 EDATE

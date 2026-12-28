@@ -101,6 +101,7 @@ pub const TABLES: &[Table] = &[
     told("run_events", Row("run_id", "runs")),
     told("run_turns", Row("run_id", "runs")),
     told("run_notes", Row("run_id", "runs")),
+    told("conversation_notes", Member),
     told("run_reports", Row("run_id", "runs")),
     told("run_words", Row("run_id", "runs")),
     told("answer_pictures", Row("run_id", "runs")),
