@@ -214,8 +214,12 @@ async fn server() -> String {
             "/thinks/v1/chat/completions",
             post(|body: String| async move {
                 let v: serde_json::Value = serde_json::from_str(&body).unwrap();
-                let asked = v["reasoning"]["effort"].as_str().unwrap_or("as it likes");
-                if v["model"] == "lab/always" && asked == "none" {
+                let asked = match v["reasoning"]["enabled"].as_bool() {
+                    Some(false) => "off",
+                    Some(true) => "on",
+                    None => v["reasoning"]["effort"].as_str().unwrap_or("as it likes"),
+                };
+                if v["model"] == "lab/always" && ["none", "off"].contains(&asked) {
                     return Response::builder()
                         .status(400)
                         .body(Body::from("Reasoning is mandatory for this endpoint and cannot be disabled."))
@@ -764,6 +768,15 @@ async fn a_brief_answer_is_asked_for_without_thinking() {
         asked(ProviderKind::Openrouter, "lab/always", true).await,
         "as it likes"
     );
+    assert_eq!(asked(ProviderKind::Vercel, "lab/some", true).await, "off");
+    assert_eq!(
+        asked(ProviderKind::Vercel, "lab/always", true).await,
+        "as it likes"
+    );
+    assert_eq!(
+        asked(ProviderKind::Vercel, "lab/some", false).await,
+        "as it likes"
+    );
     // An ordinary answer, and a service that has no such setting, are left alone.
     assert_eq!(
         asked(ProviderKind::Openrouter, "lab/some", false).await,
@@ -785,6 +798,11 @@ async fn how_much_to_think_is_said_and_a_refusal_is_left_to_the_caller() {
     // The person asked for it: who called says that it was not followed, instead of asking again unseen.
     let refused = p.chat(with("lab/always", Level::None)).await.err().unwrap();
     assert_eq!(refused.kind, ErrorKind::BadRequest);
+    let vercel = build(cfg(ProviderKind::Vercel, base.clone(), Some(KEY)), Mode::Test).unwrap();
+    for (level, said) in [(Level::None, "off"), (Level::On, "on"), (Level::High, "high")] {
+        let (text, _, _) = collect(vercel.as_ref(), with("lab/some", level)).await;
+        assert_eq!(text, said);
+    }
     // A service without such a setting is not told.
     let other = build(cfg(ProviderKind::Groq, base, Some(KEY)), Mode::Test).unwrap();
     let (text, _, _) = collect(other.as_ref(), with("lab/some", Level::High)).await;
