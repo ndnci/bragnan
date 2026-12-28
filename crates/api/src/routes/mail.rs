@@ -8,8 +8,9 @@ use axum::{
     extract::{Path, State},
     http::StatusCode,
 };
+use bragnan_agent::ways;
 use bragnan_core::{Error, ErrorKind};
-use bragnan_db::{db_err, sqlx};
+use bragnan_db::{Scope, db_err, sqlx};
 use bragnan_mail::accounts::{self, Account, NewAccount, NewSecret, Update};
 use bragnan_mail::{Credentials, Security, Server, imap, smtp};
 use serde::{Deserialize, Serialize};
@@ -91,6 +92,7 @@ fn settings(state: &AppState) -> bragnan_mail::Settings {
     bragnan_mail::Settings {
         private_hosts: state.cfg.mail_private_hosts.clone(),
         oauth: state.oauth.clone(),
+        out: None,
     }
 }
 
@@ -124,11 +126,12 @@ pub(crate) fn on(which: &'static str, mut e: Error) -> Error {
 /// Checks both servers; returns the folders found on the IMAP one.
 async fn check(
     state: &AppState,
+    scope: Scope,
     imap_server: &Server,
     smtp_server: &Server,
     creds: &Credentials,
 ) -> Result<imap::Folders, Error> {
-    let s = settings(state);
+    let s = ways::mail(&state.db, scope, &state.envelope, &settings(state)).await?;
     let folders = imap::test(imap_server, creds, &s)
         .await
         .map_err(|e| on("imap", e))?;
@@ -212,7 +215,7 @@ pub async fn create(
         password: Zeroizing::new(body.password.clone()),
         xoauth2: false,
     };
-    let folders = check(&state, &new.imap, &new.smtp, &creds).await?;
+    let folders = check(&state, ctx.scope(), &new.imap, &new.smtp, &creds).await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let account = accounts::create(&mut tx, &state.envelope, ctx.scope(), new, &folders).await?;
     tx.commit().await.map_err(db_err)?;
@@ -270,7 +273,7 @@ pub async fn update(
             password: p.clone(),
             xoauth2: false,
         };
-        folders = Some(check(&state, &account.imap(), &account.smtp(), &creds).await?);
+        folders = Some(check(&state, scope, &account.imap(), &account.smtp(), &creds).await?);
     }
     let mut tx = state.db.scoped(scope).await?;
     let mut account = accounts::update(
@@ -318,7 +321,7 @@ pub async fn test(
     limit(&state, &ctx)?;
     let result =
         match accounts::credentials(&state.db, &state.envelope, &settings(&state), scope, &account).await {
-            Ok(creds) => check(&state, &account.imap(), &account.smtp(), &creds).await,
+            Ok(creds) => check(&state, scope, &account.imap(), &account.smtp(), &creds).await,
             // The OAuth connection is gone or refused: a new sign-in is needed.
             Err(e) if account.auth == "oauth" && e.kind == ErrorKind::Conflict => {
                 Err(Error::field("server", "needs_sign_in"))
@@ -513,7 +516,7 @@ pub(crate) async fn finish_oauth(
         password: token,
         xoauth2: true,
     };
-    let checked = check(state, &imap_server, &smtp_server, &creds).await;
+    let checked = check(state, scope, &imap_server, &smtp_server, &creds).await;
     drop(creds);
     let code_of = |e: &Error| {
         e.fields

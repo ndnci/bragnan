@@ -612,7 +612,9 @@
         "until": "Fino al {date}.",
         "takeBack": "Revoca",
         "takeBackOf": "Revoca: {action}",
-        "service": "Tutto con {service}"
+        "service": "Tutto con {service}",
+        "everything": "Tutto, qualunque sia l'azione",
+        "noDoubt": "Nessun secondo controllo prima di questo: {action}"
       },
       "find": {
         "words": "Trova un'azione",
@@ -1675,6 +1677,7 @@
       "invalid_country": "Scegli un paese dall'elenco.",
       "auth_failed": "Il server ha rifiutato questo nome utente e questa password.",
       "unreachable": "Il server non ha risposto a questo indirizzo.",
+      "way_out": "La via d'uscita scelta per le API non ha lasciato passare nulla. Controllala o disattivala in Vie d'uscita.",
       "needs_tls": "Questo indirizzo è su Internet, dove altri potrebbero leggere ciò che passa: deve iniziare con wss:// o https://.",
       "tls": "Non è stato possibile stabilire una connessione sicura.",
       "tls_required": "Questo server va raggiunto con TLS o STARTTLS.",
@@ -1833,7 +1836,6 @@
       "wireguard_file": "Questo non è un file WireGuard.",
       "wireguard_route": "Questo file non lascia passare tutto il traffico: i suoi «AllowedIPs» devono essere 0.0.0.0/0.",
       "wireguard_endpoint": "Questo file non indica dove connettersi (il suo «Endpoint»).",
-      "way_out": "La via d'uscita scelta per le API non ha lasciato passare nulla. Controllala o disattivala in Vie d'uscita.",
       "again": "Scrivilo di nuovo: Bragnan non lo invia a un altro indirizzo senza di te.",
       "nothing_to_keep": "Questa risposta non ha nulla da mantenere come app: nessuna impostazione, nessuna quantità e nessuna API.",
       "api_gone": "Un'API utilizzata da questa risposta non è più collegata. Ricollegala prima.",
@@ -1980,6 +1982,7 @@
         "low": "Innocuo: viene eseguito senza chiederti nulla, a meno che tu abbia deciso diversamente.",
         "sensitive": "Ti chiede prima. Puoi anche consentirlo per un po' o per sempre.",
         "critical": "Ti viene chiesto ogni volta: non si può consentire per sempre.",
+        "free": "Potrebbe inviare, spendere o eliminare qualcosa in modo definitivo. Qui Bragnan può farlo senza chiedertelo, e questa volta chiede per via di un dubbio.",
         "service": "Potrebbe modificare o eliminare definitivamente qualcosa nel servizio che hai collegato. Ti chiede prima; puoi anche consentirlo per più tempo."
       },
       "titleSeveral": "Consentire: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Sempre",
         "anyAddress": "Qualsiasi indirizzo, indipendentemente dal sito.",
         "sameAction": "Ogni volta che vuole fare questo: {action}.",
+        "noDoubt": "Nessun secondo controllo prima di questo: {action}.",
+        "noDoubtAbout": "Bragnan chiede comunque prima che un segreto esca, o dopo un testo creato per influenzarlo.",
         "alwaysAbout": "Puoi revocarlo in Il mio Bragnan, nella sezione Permessi.",
+        "whatever": "Tutto, qualunque sia l'azione",
+        "whateverAbout": "Chiede comunque prima di pagare, usare un segreto della tua cassaforte, eliminare qualcosa definitivamente o agire sul tuo computer, e per le poche azioni che lo richiedono sempre. Un amministratore può consentire tutto in modo permanente in Amministrazione, Autonomia.",
         "everything": "Tutto con {service}",
         "everythingAbout": "Ogni azione di {service}, anche quelle che non possono essere annullate.",
         "everythingAlways": "Ogni azione di {service}, tranne quelle che, secondo il servizio, distruggono qualcosa. Puoi revocarlo in Il mio Bragnan, nella sezione Permessi.",
@@ -3257,6 +3264,11 @@
       "about": "Un lavoro molto più lungo, con più fonti.",
       "message": "Fai una ricerca approfondita su questo."
     },
+    "automate": {
+      "action": "Farlo da solo",
+      "about": "Scegli il giorno e l’ora, e approvi prima che cominci.",
+      "message": "Fanne un’automazione, così arriva da sola. Proponi un giorno e un’ora."
+    },
     "urgent": {
       "said": "Hai fretta? Questa richiesta può passare prima delle altre.",
       "action": "Falla passare prima",
@@ -3264,7 +3276,7 @@
     },
     "setting": {
       "title": "Consigli",
-      "about": "Bragnan sa fare più di quanto forse immagini. Quando può essere utile, propone di pensarci più a lungo, di chiedere ad altri modelli, di avviare una ricerca approfondita o di far passare prima una richiesta. Non succede nulla finché non premi, e smette per un mese quando ne ignori cinque di fila.",
+      "about": "Bragnan sa fare più di quanto forse immagini. Quando può essere utile, propone di pensarci più a lungo, di chiedere ad altri modelli, di avviare una ricerca approfondita o di far passare prima una richiesta. Non succede nulla finché non premi, e smette per un mese quando ne ignori cinque di fila. Propone anche di fare da solo ciò che viene chiesto più e più volte.",
       "label": "Consigliami quando può essere utile"
     }
   },
@@ -8197,6 +8209,7 @@
     "errors": {
       "auth_failed": "Il server ha rifiutato questo nome utente e questa password.",
       "unreachable": "Il server non ha risposto a questo indirizzo e porta.",
+      "way_out": "La via d'uscita scelta per l'email non ha lasciato passare nulla e nulla è uscito dal server al suo posto. Controllala in Il mio Bragnan, Vie d'uscita.",
       "tls": "Impossibile stabilire una connessione sicura con questo server.",
       "not_allowed": "Questo server si trova su una rete privata che il tuo amministratore non ha consentito.",
       "tls_required": "Questo server va raggiunto con TLS o STARTTLS. Un amministratore può consentire senza di essi un server della tua rete, in Amministrazione, Rete e fiducia.",
@@ -8501,6 +8514,7 @@
     "keyIn": "Chiave conservata nella tua cassaforte, in",
     "checked": {
       "ok": "{name} risponde e accetta la chiave",
+      "corrected": "{name} funziona. Bragnan ha corretto il modo in cui viene inviata la sua chiave",
       "answers": "{name} risponde. Niente a questo indirizzo dice se la chiave è corretta: fornisci un indirizzo di test in Modifica per scoprirlo",
       "failed": "{name}: {reason}"
     },
@@ -8550,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "L'API ha rifiutato questa chiave.",
+      "refusedAsSent": "L'API ha rifiutato questa chiave: è errata o scaduta, oppure questa API vuole che venga inviata in un altro modo. Confronta «{label}» con la sua documentazione.",
       "login_needed": "Questa API richiede un nome utente e una password: scegli un login.",
       "empty_key": "Questo elemento non contiene alcuna chiave.",
       "not_a_header": "Questa chiave contiene caratteri che non possono essere inviati.",
@@ -10915,6 +10930,7 @@
     "problems": {
       "auth_failed": "Il servizio ha rifiutato questo nome utente e questa password. Usa una password per app.",
       "unreachable": "Il servizio non ha risposto. Bragnan riproverà più tardi.",
+      "way_out": "La via d'uscita scelta per i calendari non ha lasciato passare nulla. Controllala in Il mio Bragnan, Vie d'uscita.",
       "needs_sign_in": "L’accesso è scaduto: accedi di nuovo per tenere aggiornato questo calendario.",
       "not_allowed": "Questo indirizzo non è consentito da questo server.",
       "not_calendar": "Nessun calendario trovato a questo indirizzo.",
@@ -11032,6 +11048,7 @@
     "problems": {
       "auth_failed": "Il servizio ha rifiutato questo nome utente e password. Usa una password per app.",
       "unreachable": "Il servizio non ha risposto.",
+      "way_out": "La via d'uscita scelta per i contatti non ha lasciato passare nulla. Controllala in Il mio Bragnan, Vie d'uscita.",
       "needs_sign_in": "L'accesso è terminato: accedi di nuovo per mantenere aggiornati questi contatti.",
       "not_allowed": "Questo indirizzo non è consentito da questo server.",
       "not_contacts": "Nessuna rubrica trovata a questo indirizzo.",
@@ -12277,6 +12294,7 @@
       "capability_unsupported": "Questo modello non sa fare ciò che serve alla richiesta. Scegli un altro modello.",
       "model_without_tools": "Questo modello non sa usare gli strumenti, e la richiesta ne ha bisogno. Scegli un altro modello.",
       "model_without_pictures": "Questo modello non legge le immagini. Scegline uno che le legge.",
+      "way_out": "La via d'uscita scelta per i modelli AI non ha lasciato passare nulla e il server non ha inviato nulla al suo posto. Controllala in Il mio Bragnan, Vie d'uscita.",
       "empty_response": "Questo modello non ha scritto alcuna risposta. Riprova o scegli un altro modello."
     },
     "pictures": {
@@ -13572,6 +13590,15 @@
         "value_1": "Al massimo una volta",
         "value_off": "Mai: una richiesta aspetta sempre"
       },
+      "compaction": {
+        "name": "Conversazioni lunghe",
+        "about": "Maggiore è la parte di conversazione inviata a un modello, più costa ogni messaggio e meno precise diventano le risposte. Oltre una certa dimensione, Bragnan sostituisce la parte più vecchia con delle note e mantiene gli ultimi messaggi parola per parola; fa lo stesso con il lavoro di una richiesta lunga. Nulla viene eliminato: le persone vedono comunque ogni messaggio.",
+        "value": "Note della parte più vecchia",
+        "value_on": "Attivo (consigliato)",
+        "value_off": "Disattivo: l'inizio di una conversazione lunga non viene più inviato e le richieste lunghe costano di più",
+        "ktokens": "Da quante migliaia di token",
+        "ktokensHint": "60 va bene per la maggior parte degli usi. Un valore più alto mantiene più parole esatte e ogni messaggio di una conversazione lunga costa di più. Un modello che ne accetta meno riceve le note prima."
+      },
       "thinking": {
         "name": "Scegliere quanto Bragnan pensa",
         "about": "Se le persone possono chiedere una risposta rapida o un pensiero più profondo, messaggio per messaggio, nel menu + del compositore. Il pensiero profondo è più lento e costa di più. Senza scelta, ogni modello pensa come fa di solito.",
@@ -13846,7 +13873,7 @@
       },
       "feature_advice": {
         "name": "Consigli sotto una risposta",
-        "about": "Quando può essere utile, Bragnan propone di pensarci più a lungo, di chiedere ad altri modelli, di avviare una ricerca approfondita o di far passare prima una richiesta urgente. La persona decide, e può disattivarli per sé.",
+        "about": "Quando può essere utile, Bragnan propone di pensarci più a lungo, di chiedere ad altri modelli, di avviare una ricerca approfondita o di far passare prima una richiesta urgente. La persona decide, e può disattivarli per sé. Propone anche di fare da solo ciò che viene chiesto più e più volte.",
         "value_on": "Attivo: le persone ricevono consigli e decidono",
         "value_off": "Disattivo: non viene proposto nulla"
       },
@@ -15139,14 +15166,22 @@
     "use": {
       "pages": "La lettura delle pagine",
       "browser": "Il browser",
+      "searches": "Ricerche",
       "apis": "Le API connesse",
-      "code": "I programmi"
+      "code": "I programmi",
+      "mail": "Email",
+      "calendars": "Calendari e contatti",
+      "models": "Modelli di IA"
     },
     "useHint": {
       "pages": "Pagine e documenti letti dal tuo assistente.",
       "browser": "Quando il tuo assistente apre un sito e ci clicca dentro.",
+      "searches": "Ricerche sul web e di articoli scientifici.",
       "apis": "I servizi connessi in «API».",
-      "code": "I programmi della sandbox che possono raggiungere internet."
+      "code": "I programmi della sandbox che possono raggiungere internet.",
+      "mail": "Le caselle di posta collegate: lettura, invio e bozze.",
+      "calendars": "I calendari e le rubriche collegati.",
+      "models": "Ciò che viene inviato ai servizi di IA su internet. I modelli sulla tua rete non lo ricevono mai."
     },
     "rule": "Quando",
     "rules": {
@@ -15160,6 +15195,21 @@
       "always": "Tutti i siti vedono la via d'uscita. Le pagine arrivano alla sua velocità."
     },
     "codeRefused": "Un programma non dice che un sito lo ha rifiutato: con questa scelta, i programmi escono dal server.",
+    "dailyRefused": "Con questa scelta, email, calendari e modelli passano sempre dalla via d'uscita: non dicono mai che un indirizzo è stato rifiutato.",
+    "perUse": "Scegli quando per ciascuno",
+    "sameRule": "Come scelto per tutti",
+    "whenOf": "Quando per {name}",
+    "ownShort": "Ciascuno con la propria scelta",
+    "onFailure": "Se smette di funzionare",
+    "onFailures": {
+      "stop": "Fermati e spiega il motivo",
+      "server": "Continua senza"
+    },
+    "onFailureHint": {
+      "stop": "Nulla esce dal server al suo posto.",
+      "server": "Bragnan esce dal server, il cui indirizzo viene quindi visto, e riprova la via d'uscita un momento dopo."
+    },
+    "keepGoing": "Se la via d'uscita si ferma, la tua email, i tuoi calendari o i tuoi modelli si fermano con essa. «{choice}» li mantiene in funzione.",
     "sites": "Siti",
     "sitesHint": "Uno per riga. Conta anche ciò che è sotto un sito: shop.example.com con example.com.",
     "sitesShort": "{count, plural, one {Per # sito} other {Per # siti}}",
@@ -15225,6 +15275,10 @@
       "open": "Apri GitHub"
     },
     "careful": "Entrambi sono pubblici: non pubblicare mai una password, una chiave o una conversazione privata. Hai trovato un problema di sicurezza? <private>Segnalalo in privato</private>.",
+    "follow": {
+      "title": "Segui Bragnan",
+      "intro": "Le novità del progetto e ciò che gli altri ne fanno."
+    },
     "sponsor": {
       "title": "Sostieni Bragnan",
       "intro": "Bragnan è gratuito e open source. Se ti è utile, puoi donare una volta o ogni mese su GitHub Sponsors, a NDNCI, l’organizzazione che lo sviluppa.",

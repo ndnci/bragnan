@@ -202,8 +202,8 @@ function SourceRow({ source: s }: { source: Source }) {
           )}
           <DisabledReason reason={s.status === "indexed" ? null : t(`documents.statusesInfo.${s.status}`)}>
             <ActionIcon
-              variant="subtle"
-              color="gray"
+              variant={open ? "light" : "subtle"}
+              color={open ? "accent" : "gray"}
               aria-label={t("documents.passagesButton")}
               aria-expanded={open}
               disabled={s.status !== "indexed"}

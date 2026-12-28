@@ -291,15 +291,18 @@ Bragnan detiene le chiavi della tua posta, dei tuoi file e del tuo denaro, quind
 
 **<https://docs.bragnan.com>**: installazione, l'assistente di configurazione, guide per ogni funzionalità, modelli e costi, backup e ripristini, abbinamento dei dispositivi, creazione di app, l'API, sicurezza e architettura. I sorgenti sono in [`docs/`](docs); `make docs-dev` li serve in locale.
 
-<!-- from adb58dea2bde -->
-## Community
+<!-- from 291032325f74 -->
+## Comunità
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: fai una domanda, ottieni aiuto con un'installazione, mostra cosa hai creato.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: segnala un bug o proponi un'idea. Un problema di sicurezza passa attraverso
-  [SECURITY.md](SECURITY.md), mai un issue pubblico.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: dona una volta o ogni mese a NDNCI, l'organizzazione che sviluppa Bragnan, se ti è utile.
+- **[Discord](https://discord.gg/mxJagshw8j)**: fai una domanda, ricevi aiuto con un'installazione, mostra quello che hai fatto.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: parla di Bragnan con chi lo usa.
+- **[X](https://x.com/bragnan_)** e **[Facebook](https://www.facebook.com/bragnan.agent)**: le novità del progetto.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: segnala un bug o proponi un'idea. Un problema di sicurezza va segnalato tramite
+  [SECURITY.md](SECURITY.md), mai con una issue pubblica.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: dona una volta o ogni mese a NDNCI, l'organizzazione che realizza
+  Bragnan, se ti è utile.
 
-Nell'app, tutti e tre sono in **Il mio Bragnan → Supporto**.
+Nell'app, li trovi tutti in **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Contribuire

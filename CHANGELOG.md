@@ -13,6 +13,54 @@ its Conventional Commits.
 - **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
 - The menu of the documentation is sorted by subject.
 
+### Community
+- **Bragnan is on Reddit, X and Facebook**, beside Discord: [r/bragnan](https://www.reddit.com/r/bragnan/), [@bragnan_](https://x.com/bragnan_) and
+  [bragnan.agent](https://www.facebook.com/bragnan.agent). The links are in **My Bragnan → Support**, in the README and at the top of the documentation.
+
+### APIs
+- **Fixed:** a right key could be refused because it was sent the wrong way, with nothing to say so. Discord is one case: it wants `Bot` before the key of a bot.
+  Bragnan now uses the right way for the services it knows. For a connection that already has this problem, press **Check** in **My Bragnan → APIs**: it is put
+  right by itself. ([APIs](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md))
+- **Fixed:** **Check** could hide a refused key, until the next call failed again. It now reads the place that refused the key.
+- **Buttons such as "More options" show whether they are open**, with an arrow and a filled background.
+- **Fixed:** the title and the explanation of a few fields, such as **Fixed headers**, had the font of code.
+
+### Approvals
+- **The choices of "Allow" are there after a doubt too.** When the second look found that an action may not be what you asked, you could only allow it once, again
+  and again. The arrow now has the same answers as elsewhere: until this request ends, for an hour, or always. **My Bragnan → Permissions** lists them, to take back.
+- **Allow everything for one request.** The same arrow has **Everything, whatever the action**: until this request ends, or for an hour. Bragnan still asks before it
+  pays, uses a secret of your vault, deletes for good or acts on your computer. ([Approvals](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
+- **Fixed:** after a text made to steer the assistant, an address that you did not give is asked about even if you had allowed any address.
+- **Fewer doubts for nothing.** The second look read your last message alone. "Try again" now goes on with what you said before.
+
+### Server
+- **Fixed:** in **Administration → Server activity**, the chart of the disk over thirty days had no readable date.
+
+### Answers
+- **A proposed answer asks for what it needs.** When you press "I give you my email", a field opens under it, and your message leaves with the address in
+  it. Before, only the words of the button were sent. On the web, on the phone and in the terminal.
+  ([Questions with answers to press](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#viewchoices))
+- **Fixed:** an empty **Answer** card could show while Bragnan was still working. Some models send a line break before they act or think, and it was
+  taken for the beginning of the answer. The card now comes with the first word.
+
+### Web search
+- **Fixed:** the search engine installed with Bragnan (SearXNG) could find nothing at all, because the few general engines it asked refuse the addresses
+  of many servers. It now asks Yahoo, Bing and Mwmbl too. Nothing to do: it comes with the update.
+  ([Web search](https://github.com/ndnci/bragnan/blob/main/docs/operations/web-search.md))
+
+### Long conversations
+- **Bragnan no longer forgets the start of a long conversation.** It used to send only the last messages to the model. The older ones now become notes, and
+  the last ones stay word for word. You wait for nothing, and every message stays on your screen.
+  ([Long conversations](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md#long-conversations))
+- **You choose from how many tokens**, or turn it off, in **Administration → Shared models**. This also counts for the work of a long request, and a model that
+  takes little gets notes sooner instead of failing.
+
+### Languages
+- **Fixed:** dates, delays, lists and names of countries stayed in English in Armenian, Azerbaijani and Georgian, in browsers that do not know these
+  languages: "-2 h" instead of the words. Bragnan now brings its own.
+- **Fixed:** in the public demo, the cards of requests had an English title in every language.
+- **Fixed:** titles made by Bragnan started with a capital in Georgian, which has none there.
+
 ### Models
 - **You choose how much the models of Vercel AI Gateway think.** **Quick** and **Deep** now work with them as they do with OpenRouter. The small calls of
   Bragnan, such as finding a title, no longer wait for a model to think when it can answer without.
@@ -24,6 +72,20 @@ its Conventional Commits.
   meaning is on, and it no longer says that something does not exist because one search missed it.
 - When a website refuses it without saying why, Bragnan now tells you that a way out exists, for the case where your server's address is what is
   blocked.
+
+### What you ask again and again can come by itself
+- When you ask for nearly the same thing on three different days (the weather, a rate, a summary), Bragnan proposes under its answer to do it by itself.
+  One button, then you choose the day and the hour, and approve before it starts. It proposes this once for the same thing, and not when one of your
+  automations does it already. The switch is the one of advice: **My Bragnan → Assistant → Advice**.
+  ([Advice](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#advice))
+
+### Ways out for everything
+- **You choose what goes through a way out**: besides pages, the browser, APIs and programs, there are now searches, email, calendars and
+  contacts, and AI models. One choice for all of them, or one for each: always, for some sites, or only when a site refuses your server. Email,
+  calendars and models stay off until you choose them. ([Ways out](https://github.com/ndnci/bragnan/blob/main/docs/guide/ways-out.md))
+- **Searches take your way out when search engines refuse your server.** The ways out that already read pages do it from this version on;
+  untick **Searches** to stop it.
+- **If your home or your VPN stops working, Bragnan can go on without it.** It is a choice of each way out. At first, it still stops and says why.
 
 ## 0.23.0 — 2026-12-28
 

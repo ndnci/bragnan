@@ -2,6 +2,7 @@
 
 import { ActionIcon, Button, Checkbox, Collapse, Switch, Tooltip } from "@mantine/core";
 import { IconTrash } from "@tabler/icons-react";
+import { Unfold } from "@/components/Unfold";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
@@ -203,15 +204,9 @@ function LearnedLine({ line, busy, onForget }: { line: Line; busy: boolean; onFo
         </p>
         {line.texts && (
           <>
-            <Button
-              size="compact-xs"
-              variant="subtle"
-              className="-ms-2 mt-1"
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-            >
+            <Unfold className="-ms-2 mt-1" open={open} onToggle={() => setOpen((v) => !v)}>
               {t("both")}
-            </Button>
+            </Unfold>
             <Collapse expanded={open}>
               <div className="mt-1 grid gap-2 sm:grid-cols-2">
                 {(["written", "sent"] as const).map((which) => (

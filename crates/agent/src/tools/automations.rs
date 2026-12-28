@@ -286,6 +286,7 @@ impl Tool for CreateAutomation {
             let a = automations::create(&mut tx, &d, true, now)
                 .await
                 .map_err(tool_error)?;
+            crate::advice::automated(&mut tx, ctx.run_id).await?;
             tx.commit().await.map_err(db_err)?;
             let next = if preview.next_runs_local.is_empty() {
                 String::new()

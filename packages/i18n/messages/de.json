@@ -612,7 +612,9 @@
         "until": "Bis {date}.",
         "takeBack": "Zurücknehmen",
         "takeBackOf": "Zurücknehmen: {action}",
-        "service": "Alles mit {service}"
+        "service": "Alles mit {service}",
+        "everything": "Alles, unabhängig von der Aktion",
+        "noDoubt": "Kein zweiter Blick, bevor dies passiert: {action}"
       },
       "find": {
         "words": "Aktion suchen",
@@ -1675,6 +1677,7 @@
       "invalid_country": "Wähle ein Land aus der Liste.",
       "auth_failed": "Der Server hat Benutzername und Passwort abgelehnt.",
       "unreachable": "Der Server hat unter dieser Adresse nicht geantwortet.",
+      "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
       "needs_tls": "Diese Adresse befindet sich im Internet, wo andere mitlesen könnten, was übertragen wird: Sie muss mit wss:// oder https:// beginnen.",
       "tls": "Es konnte keine sichere Verbindung aufgebaut werden.",
       "tls_required": "Dieser Server muss über TLS oder STARTTLS erreicht werden.",
@@ -1833,7 +1836,6 @@
       "wireguard_file": "Dies ist keine WireGuard-Datei.",
       "wireguard_route": "Diese Datei lässt nicht den gesamten Verkehr durch: Ihre „AllowedIPs“ müssen 0.0.0.0/0 sein.",
       "wireguard_endpoint": "Diese Datei gibt nicht an, wohin eine Verbindung hergestellt werden soll (ihr „Endpoint“).",
-      "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
       "again": "Gib es erneut ein: Bragnan sendet es nicht ohne dich an eine andere Adresse.",
       "nothing_to_keep": "Diese Antwort hat nichts, was als App taugt: keine Einstellungen, keine Mengen und keine API.",
       "api_gone": "Eine API, die diese Antwort verwendet, ist nicht mehr verbunden. Verbinde sie zuerst wieder.",
@@ -1980,6 +1982,7 @@
         "low": "Harmlos: läuft ohne Rückfrage, sofern du nichts anderes festgelegt hast.",
         "sensitive": "Es fragt dich zuerst. Du kannst es auch für eine Weile oder für immer erlauben.",
         "critical": "Du wirst jedes Mal gefragt: Eine dauerhafte Erlaubnis gibt es nicht.",
+        "free": "Es könnte etwas endgültig senden, ausgeben oder löschen. Hier darf Bragnan es ohne Nachfrage tun und fragt diesmal wegen eines Zweifels.",
         "service": "Es kann etwas in dem von dir verbundenen Dienst dauerhaft ändern oder löschen. Es fragt dich zuerst; du kannst es auch länger erlauben."
       },
       "titleSeveral": "Erlauben: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Immer",
         "anyAddress": "Jede Adresse, egal welche Seite.",
         "sameAction": "Jedes Mal, wenn es dies tun möchte: {action}.",
+        "noDoubt": "Kein zweiter Blick, bevor dies passiert: {action}.",
+        "noDoubtAbout": "Bragnan fragt dennoch, bevor ein Geheimnis hinausgeht, oder nach einem Text, der es steuern soll.",
         "alwaysAbout": "Du kannst es in Mein Bragnan unter Berechtigungen zurücknehmen.",
+        "whatever": "Alles, unabhängig von der Aktion",
+        "whateverAbout": "Es fragt weiterhin nach, bevor es zahlt, ein Geheimnis deines Tresors verwendet, etwas endgültig löscht oder auf deinem Computer handelt, und bei den wenigen Aktionen, die immer nachfragen. Ein Administrator kann in der Verwaltung unter Autonomie alles dauerhaft erlauben.",
         "everything": "Alles mit {service}",
         "everythingAbout": "Jede Aktion von {service}, auch solche, die nicht rückgängig gemacht werden können.",
         "everythingAlways": "Jede Aktion von {service}, außer denen, die etwas zerstören. Du kannst es in Mein Bragnan unter Berechtigungen zurücknehmen.",
@@ -3257,6 +3264,11 @@
       "about": "Eine viel längere Arbeit mit mehr Quellen.",
       "message": "Mach dazu eine Deep Research."
     },
+    "automate": {
+      "action": "Von selbst erledigen",
+      "about": "Du wählst Tag und Uhrzeit und stimmst zu, bevor es losgeht.",
+      "message": "Mach daraus eine Automation, damit es von selbst kommt. Schlag einen Tag und eine Uhrzeit vor."
+    },
     "urgent": {
       "said": "Eilig? Diese Anfrage kann vor deinen anderen drankommen.",
       "action": "Zuerst drannehmen",
@@ -3264,7 +3276,7 @@
     },
     "setting": {
       "title": "Tipps",
-      "about": "Bragnan kann mehr, als du vielleicht weißt. Wenn es hilft, schlägt es vor, länger nachzudenken, andere Modelle zu fragen, eine Deep Research zu starten oder eine Anfrage zuerst dranzunehmen. Es passiert nichts, bis du drückst, und es hört für einen Monat auf, wenn du fünf hintereinander liegen lässt.",
+      "about": "Bragnan kann mehr, als du vielleicht weißt. Wenn es hilft, schlägt es vor, länger nachzudenken, andere Modelle zu fragen, eine Deep Research zu starten oder eine Anfrage zuerst dranzunehmen. Es passiert nichts, bis du drückst, und es hört für einen Monat auf, wenn du fünf hintereinander liegen lässt. Es schlägt auch vor, von selbst zu erledigen, worum immer wieder gebeten wird.",
       "label": "Gib mir Tipps, wenn es hilft"
     }
   },
@@ -8197,6 +8209,7 @@
     "errors": {
       "auth_failed": "Der Server hat Benutzername und Passwort abgelehnt.",
       "unreachable": "Der Server hat unter dieser Adresse und diesem Port nicht geantwortet.",
+      "way_out": "Der für E-Mails gewählte Ausgang ließ nichts durch, und stattdessen ging nichts über den Server hinaus. Prüfe ihn in Mein Bragnan, Internet-Ausgänge.",
       "tls": "Es konnte keine sichere Verbindung zu diesem Server aufgebaut werden.",
       "not_allowed": "Dieser Server liegt in einem privaten Netz, das dein Administrator nicht erlaubt hat.",
       "tls_required": "Dieser Server muss über TLS oder STARTTLS erreicht werden. Dein Administrator kann einen Server in deinem Netz ohne erlauben, in der Verwaltung unter „Netzwerk und Vertrauen“.",
@@ -8501,6 +8514,7 @@
     "keyIn": "Schlüssel in deinem Tresor aufbewahrt, in",
     "checked": {
       "ok": "{name} antwortet und akzeptiert den Schlüssel",
+      "corrected": "{name} funktioniert. Bragnan hat die Art und Weise korrigiert, wie der Schlüssel gesendet wird.",
       "answers": "{name} antwortet. Nichts an dieser Adresse verrät, ob der Schlüssel richtig ist: Gib in „Bearbeiten“ eine Testadresse an, um dies herauszufinden",
       "failed": "{name}: {reason}"
     },
@@ -8550,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "Die API hat diesen Schlüssel abgelehnt.",
+      "refusedAsSent": "Die API hat diesen Schlüssel abgelehnt: Er ist falsch oder abgelaufen, oder diese API möchte ihn auf eine andere Art gesendet haben. Vergleiche „{label}“ mit ihrer Dokumentation.",
       "login_needed": "Diese API benötigt einen Benutzernamen und ein Passwort: Wähle eine Anmeldung.",
       "empty_key": "Dieses Element enthält keinen Schlüssel.",
       "not_a_header": "Dieser Schlüssel enthält Zeichen, die nicht gesendet werden können.",
@@ -10915,6 +10930,7 @@
     "problems": {
       "auth_failed": "Der Dienst hat diesen Benutzernamen und dieses Passwort abgelehnt. Verwende ein App-Passwort.",
       "unreachable": "Der Dienst hat nicht geantwortet. Bragnan versucht es später erneut.",
+      "way_out": "Der für Kalender gewählte Ausgang ließ nichts durch. Prüfe ihn in Mein Bragnan, Internet-Ausgänge.",
       "needs_sign_in": "Die Anmeldung ist abgelaufen: Melde dich erneut an, damit dieser Kalender aktuell bleibt.",
       "not_allowed": "Diese Adresse ist von diesem Server aus nicht erlaubt.",
       "not_calendar": "Unter dieser Adresse wurde kein Kalender gefunden.",
@@ -11032,6 +11048,7 @@
     "problems": {
       "auth_failed": "Der Dienst hat diesen Benutzernamen und dieses Passwort abgelehnt. Verwende ein App-Passwort.",
       "unreachable": "Der Dienst hat nicht geantwortet.",
+      "way_out": "Der für Kontakte gewählte Ausgang ließ nichts durch. Prüfe ihn in Mein Bragnan, Internet-Ausgänge.",
       "needs_sign_in": "Die Anmeldung ist abgelaufen: Melde dich erneut an, um diese Kontakte aktuell zu halten.",
       "not_allowed": "Diese Adresse ist von diesem Server nicht erlaubt.",
       "not_contacts": "Unter dieser Adresse wurde kein Adressbuch gefunden.",
@@ -12277,6 +12294,7 @@
       "capability_unsupported": "Dieses Modell kann nicht, was die Anfrage braucht. Wähle ein anderes Modell.",
       "model_without_tools": "Dieses Modell kann keine Werkzeuge benutzen, und die Anfrage braucht welche. Wähle ein anderes Modell.",
       "model_without_pictures": "Dieses Modell liest keine Bilder. Wähle eines, das sie liest.",
+      "way_out": "Der für KI-Modelle gewählte Ausgang ließ nichts durch, und stattdessen ging nichts vom Server aus. Prüfe ihn in Mein Bragnan, Internet-Ausgänge.",
       "empty_response": "Dieses Modell hat keine Antwort geschrieben. Versuche es erneut oder wähle ein anderes Modell."
     },
     "pictures": {
@@ -13572,6 +13590,15 @@
         "value_1": "Höchstens einmal",
         "value_off": "Nie: eine Anfrage wartet immer"
       },
+      "compaction": {
+        "name": "Lange Unterhaltungen",
+        "about": "Je mehr von einer Unterhaltung ein Modell erhält, desto mehr kostet jede Nachricht und desto ungenauer werden die Antworten. Ab einer bestimmten Größe ersetzt Bragnan den älteren Teil durch Notizen und behält die letzten Nachrichten wortwörtlich; dasselbe tut es mit der Arbeit einer langen Anfrage. Nichts wird gelöscht: Die Menschen sehen weiterhin jede Nachricht.",
+        "value": "Notizen des älteren Teils",
+        "value_on": "Ein (empfohlen)",
+        "value_off": "Aus: Der Anfang einer langen Unterhaltung wird nicht mehr gesendet, und lange Anfragen kosten mehr",
+        "ktokens": "Ab wie vielen tausend Tokens",
+        "ktokensHint": "60 passt für die meisten Anwendungsfälle. Mehr behält mehr von den genauen Wörtern, und jede Nachricht einer langen Unterhaltung kostet mehr. Ein Modell, das weniger aufnimmt, erhält früher Notizen."
+      },
       "thinking": {
         "name": "Auswählen, wie viel Bragnan denkt",
         "about": "Ob Personen im +-Menü des Composers von Nachricht zu Nachricht eine schnelle Antwort oder tieferes Nachdenken anfordern können. Tieferes Nachdenken ist langsamer und kostet mehr. Ohne Auswahl denkt jedes Modell wie gewohnt.",
@@ -13846,7 +13873,7 @@
       },
       "feature_advice": {
         "name": "Tipps unter einer Antwort",
-        "about": "Wenn es hilft, schlägt Bragnan vor, länger nachzudenken, andere Modelle zu fragen, eine Deep Research zu starten oder eine dringende Anfrage zuerst dranzunehmen. Die Person entscheidet und kann es für sich ausschalten.",
+        "about": "Wenn es hilft, schlägt Bragnan vor, länger nachzudenken, andere Modelle zu fragen, eine Deep Research zu starten oder eine dringende Anfrage zuerst dranzunehmen. Die Person entscheidet und kann es für sich ausschalten. Es schlägt auch vor, von selbst zu erledigen, worum immer wieder gebeten wird.",
         "value_on": "Ein: Personen bekommen Tipps und entscheiden selbst",
         "value_off": "Aus: Es wird nichts vorgeschlagen"
       },
@@ -15139,14 +15166,22 @@
     "use": {
       "pages": "Seiten lesen",
       "browser": "Der Browser",
+      "searches": "Suchen",
       "apis": "Verbundene APIs",
-      "code": "Programme"
+      "code": "Programme",
+      "mail": "E-Mail",
+      "calendars": "Kalender und Kontakte",
+      "models": "KI-Modelle"
     },
     "useHint": {
       "pages": "Seiten und Dokumente, die dein Assistent liest.",
       "browser": "Wenn dein Assistent eine Website öffnet und darin klickt.",
+      "searches": "Suchen im Web und in wissenschaftlichen Artikeln.",
       "apis": "Die unter „APIs“ verbundenen Dienste.",
-      "code": "Programme der Sandbox, die ins Internet dürfen."
+      "code": "Programme der Sandbox, die ins Internet dürfen.",
+      "mail": "Die verbundenen Postfächer: Lesen, Senden und Entwürfe.",
+      "calendars": "Die verbundenen Kalender und Adressbücher.",
+      "models": "Was an die KI-Dienste im Internet gesendet wird. Modelle in deinem eigenen Netzwerk nehmen ihn nie."
     },
     "rule": "Wann",
     "rules": {
@@ -15160,6 +15195,21 @@
       "always": "Alle Websites sehen den Internet-Ausgang. Seiten kommen in seiner Geschwindigkeit an."
     },
     "codeRefused": "Ein Programm meldet nicht, dass eine Website es abgelehnt hat: Mit dieser Wahl gehen Programme über den Server hinaus.",
+    "dailyRefused": "Bei dieser Wahl nehmen E-Mails, Kalender und Modelle immer den Internet-Ausgang: Sie melden nie, dass eine Adresse abgelehnt wurde.",
+    "perUse": "Für jede einzelne wählen, wann",
+    "sameRule": "Wie für alle gewählt",
+    "whenOf": "Wann für {name}",
+    "ownShort": "Jede mit eigener Wahl",
+    "onFailure": "Wenn er nicht mehr funktioniert",
+    "onFailures": {
+      "stop": "Stoppen und sagen, warum",
+      "server": "Ohne ihn weitermachen"
+    },
+    "onFailureHint": {
+      "stop": "Stattdessen geht nichts über den Server hinaus.",
+      "server": "Bragnan geht über den Server hinaus, dessen Adresse dann sichtbar ist, und versucht den Ausgang einen Moment später erneut."
+    },
+    "keepGoing": "Wenn der Ausgang nicht mehr funktioniert, funktionieren deine E-Mails, deine Kalender oder deine Modelle mit ihm nicht mehr. „{choice}“ hält sie am Laufen.",
     "sites": "Websites",
     "sitesHint": "Eine pro Zeile. Was zu einer Website gehört, zählt auch: shop.example.com mit example.com.",
     "sitesShort": "{count, plural, one {Für # Website} other {Für # Websites}}",
@@ -15225,6 +15275,10 @@
       "open": "GitHub öffnen"
     },
     "careful": "Beide sind öffentlich: Poste niemals ein Passwort, einen Schlüssel oder ein privates Gespräch dort. Ein Sicherheitsproblem gefunden? <private>Melde es privat</private>.",
+    "follow": {
+      "title": "Bragnan folgen",
+      "intro": "Die Neuigkeiten zum Projekt und was andere damit machen."
+    },
     "sponsor": {
       "title": "Bragnan unterstützen",
       "intro": "Bragnan ist kostenlos und Open Source. Wenn es dir nützt, kannst du einmalig oder jeden Monat über GitHub Sponsors spenden, an NDNCI, die Organisation, die es entwickelt.",

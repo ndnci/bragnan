@@ -36,6 +36,7 @@ pub struct Part {
 #[schema(as = ServerDiskDay)]
 pub struct Day {
     #[schema(value_type = String, format = Date)]
+    #[serde(serialize_with = "as_date")]
     pub day: Date,
     pub used_bytes: i64,
     pub total_bytes: i64,
@@ -55,6 +56,11 @@ pub struct Disk {
     pub full_in_days: Option<i32>,
     /// It is being read now.
     pub reading: bool,
+}
+
+/// `YYYY-MM-DD`: by itself, a `Date` is written as its year and the number of the day in it.
+fn as_date<S: serde::Serializer>(day: &Date, to: S) -> Result<S::Ok, S::Error> {
+    to.collect_str(day)
 }
 
 type Row = (

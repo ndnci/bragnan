@@ -123,11 +123,19 @@ async fn token(
         })
 }
 
-/// The accounts whose time has come, one after the other. Returns how many.
-pub async fn due(db: &Db, env: &Envelope, settings: &Settings, limit: i64) -> Result<usize, Error> {
+/// The accounts whose time has come, one after the other. Returns how many. `by` gives the settings of each person: their
+/// way out.
+pub async fn due<F>(db: &Db, env: &Envelope, limit: i64, by: impl Fn(Scope) -> F) -> Result<usize, Error>
+where
+    F: Future<Output = Result<Settings, Error>>,
+{
     let all = store::due(db, limit).await?;
     for (scope, id) in &all {
-        if let Err(e) = account(db, env, settings, *scope, *id).await {
+        let done = match by(*scope).await {
+            Ok(settings) => account(db, env, &settings, *scope, *id).await.map(drop),
+            Err(e) => Err(e),
+        };
+        if let Err(e) = done {
             tracing::warn!(account = %id, error = %e.message, "the contacts could not be kept");
         }
     }

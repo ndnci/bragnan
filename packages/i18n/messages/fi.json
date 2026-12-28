@@ -612,7 +612,9 @@
         "until": "{date} asti.",
         "takeBack": "Peru",
         "takeBackOf": "Peru: {action}",
-        "service": "Kaikki {service}:n kanssa"
+        "service": "Kaikki {service}:n kanssa",
+        "everything": "Kaikki, toiminnosta riippumatta",
+        "noDoubt": "Ei toista katsausta ennen tätä: {action}"
       },
       "find": {
         "words": "Etsi toimintoa",
@@ -1675,6 +1677,7 @@
       "invalid_country": "Valitse maa listasta.",
       "auth_failed": "Palvelin hylkäsi tämän käyttäjätunnuksen ja salasanan.",
       "unreachable": "Palvelin ei vastannut tässä osoitteessa.",
+      "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
       "needs_tls": "Tämä osoite on Internetissä, jossa muut voisivat lukea, mitä kulkee: sen on alettava wss:// tai https://.",
       "tls": "Suojattua yhteyttä ei voitu muodostaa.",
       "tls_required": "Tähän palvelimeen on otettava yhteys TLS:llä tai STARTTLS:llä.",
@@ -1833,7 +1836,6 @@
       "wireguard_file": "Tämä ei ole WireGuard-tiedosto.",
       "wireguard_route": "Tämä tiedosto ei päästä kaikkea liikennettä läpi: sen ”AllowedIPs”-kentän on oltava 0.0.0.0/0.",
       "wireguard_endpoint": "Tämä tiedosto ei kerro, mihin yhdistää (sen ”Endpoint”-kenttä).",
-      "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
       "again": "Kirjoita se uudelleen: Bragnan ei lähetä sitä toiseen osoitteeseen ilman sinua.",
       "nothing_to_keep": "Tässä vastauksessa ei ole mitään, mitä säilyttää sovelluksena: ei asetuksia, ei määriä eikä API:a.",
       "api_gone": "Tämän vastauksen käyttämä API ei ole enää yhdistetty. Yhdistä se ensin uudelleen.",
@@ -1980,6 +1982,7 @@
         "low": "Vaaraton: se toimii ilman kysymistä, ellei toisin ole päätetty.",
         "sensitive": "Se kysyy sinulta ensin. Voit myös sallia sen hetkeksi tai pysyvästi.",
         "critical": "Se kysyy aina lupaasi: sitä ei voi sallia pysyvästi.",
+        "free": "Se voi lähettää, käyttää tai poistaa jotain pysyvästi. Täällä Bragnan voi tehdä sen kysymättä sinulta, ja kysyy tällä kertaa epäilyksen vuoksi.",
         "service": "Se voi muuttaa tai poistaa jotain pysyvästi siinä palvelussa, johon olet yhdistänyt. Se kysyy sinulta ensin; voit myös sallia sen pidemmäksi aikaa."
       },
       "titleSeveral": "Salli: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Aina",
         "anyAddress": "Mikä tahansa osoite, sivustosta riippumatta.",
         "sameAction": "Aina kun se haluaa tehdä tämän: {action}.",
+        "noDoubt": "Ei toista katsausta ennen tätä: {action}.",
+        "noDoubtAbout": "Bragnan kysyy silti ennen kuin salaisuus lähtee, tai ohjailevan tekstin jälkeen.",
         "alwaysAbout": "Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet.",
+        "whatever": "Kaikki, toiminnosta riippumatta",
+        "whateverAbout": "Se kysyy silti ennen kuin se maksaa, käyttää holvisi salaisuutta, poistaa jotain pysyvästi tai toimii tietokoneellasi, ja se kysyy myös niiden harvojen toimintojen kohdalla, jotka kysyvät aina. Ylläpitäjä voi sallia kaiken pysyvästi kohdassa Hallinta, Autonomia.",
         "everything": "Kaikki {service}:n kanssa",
         "everythingAbout": "Jokainen {service}:n toiminto, jopa sellainen, jota ei voi peruuttaa.",
         "everythingAlways": "Jokainen {service}:n toiminto, paitsi ne, joiden se sanoo tuhoavan jotain. Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet.",
@@ -3257,6 +3264,11 @@
       "about": "Paljon pidempi työ, jossa on enemmän lähteitä.",
       "message": "Tee tästä syvätutkimus."
     },
+    "automate": {
+      "action": "Tee se itsestään",
+      "about": "Valitset päivän ja kellonajan ja hyväksyt ennen kuin se alkaa.",
+      "message": "Tee tästä automaatio, jotta se tulee itsestään. Ehdota päivää ja kellonaikaa."
+    },
     "urgent": {
       "said": "Onko kiire? Tämä pyyntö voi mennä muiden edelle.",
       "action": "Päästä se ensin",
@@ -3264,7 +3276,7 @@
     },
     "setting": {
       "title": "Neuvot",
-      "about": "Bragnan osaa enemmän kuin ehkä tiedät. Kun siitä on apua, se ehdottaa pidempää miettimistä, muilta malleilta kysymistä, syvätutkimuksen aloittamista tai pyynnön päästämistä ensin. Mitään ei tapahdu ennen kuin painat, ja se lopettaa kuukaudeksi, jos jätät viisi peräkkäin huomiotta.",
+      "about": "Bragnan osaa enemmän kuin ehkä tiedät. Kun siitä on apua, se ehdottaa pidempää miettimistä, muilta malleilta kysymistä, syvätutkimuksen aloittamista tai pyynnön päästämistä ensin. Mitään ei tapahdu ennen kuin painat, ja se lopettaa kuukaudeksi, jos jätät viisi peräkkäin huomiotta. Se ehdottaa myös tekevänsä itsestään sen, mitä pyydetään yhä uudelleen.",
       "label": "Neuvo minua, kun siitä on apua"
     }
   },
@@ -8197,6 +8209,7 @@
     "errors": {
       "auth_failed": "Palvelin hylkäsi tämän käyttäjätunnuksen ja salasanan.",
       "unreachable": "Palvelin ei vastannut tähän osoitteeseen ja porttiin.",
+      "way_out": "Sähköpostille valittu ulostie ei päästänyt mitään läpi, eikä palvelin lähettänyt mitään sen sijaan. Tarkista se kohdasta Oma Bragnan, Internet-reitit.",
       "tls": "Suojattua yhteyttä tähän palvelimeen ei voitu muodostaa.",
       "not_allowed": "Tämä palvelin on yksityisessä verkossa, jota ylläpitäjäsi ei ole sallinut.",
       "tls_required": "Tähän palvelimeen on otettava yhteys TLS:llä tai STARTTLS:llä. Ylläpitäjä voi sallia verkkosi palvelimen ilman sitä kohdassa Hallinta, Verkko ja luottamus.",
@@ -8501,6 +8514,7 @@
     "keyIn": "Avain säilytetty holvissasi, kohteessa",
     "checked": {
       "ok": "{name} vastaa ja hyväksyy avaimen",
+      "corrected": "{name} toimii. Bragnan korjasi tavan, jolla sen avain lähetetään.",
       "answers": "{name} vastaa. Mikään tässä osoitteessa ei kerro, onko avain oikea: anna testiosoite muokkauksessa saadaksesi selville",
       "failed": "{name}: {reason}"
     },
@@ -8550,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "API hylkäsi tämän avaimen.",
+      "refusedAsSent": "API hylkäsi tämän avaimen: se on väärä tai vanhentunut, tai tämä API haluaa sen lähetettävän toisella tavalla. Vertaa ”{label}” sen dokumentaatioon.",
       "login_needed": "Tämä API tarvitsee käyttäjänimen ja salasanan: valitse kirjautuminen.",
       "empty_key": "Tässä kohteessa ei ole avainta.",
       "not_a_header": "Tässä avaimessa on merkkejä, joita ei voida lähettää.",
@@ -10915,6 +10930,7 @@
     "problems": {
       "auth_failed": "Palvelu hylkäsi tämän käyttäjätunnuksen ja salasanan. Käytä sovellussalasanaa.",
       "unreachable": "Palvelu ei vastannut. Bragnan yrittää myöhemmin uudelleen.",
+      "way_out": "Kalentereille valittu ulostie ei päästänyt mitään läpi. Tarkista se kohdasta Oma Bragnan, Internet-reitit.",
       "needs_sign_in": "Kirjautuminen päättyi: kirjaudu uudelleen pitääksesi tämän kalenterin ajan tasalla.",
       "not_allowed": "Tätä osoitetta ei sallita tältä palvelimelta.",
       "not_calendar": "Tästä osoitteesta ei löytynyt kalenteria.",
@@ -11032,6 +11048,7 @@
     "problems": {
       "auth_failed": "Palvelu hylkäsi tämän käyttäjätunnuksen ja salasanan. Käytä sovellussalasanaa.",
       "unreachable": "Palvelu ei vastannut.",
+      "way_out": "Yhteystiedoille valittu ulostie ei päästänyt mitään läpi. Tarkista se kohdasta Oma Bragnan, Internet-reitit.",
       "needs_sign_in": "Kirjautuminen päättyi: kirjaudu uudelleen pitääksesi nämä yhteystiedot ajan tasalla.",
       "not_allowed": "Tätä osoitetta ei ole sallittu tältä palvelimelta.",
       "not_contacts": "Tästä osoitteesta ei löytynyt osoitekirjaa.",
@@ -12277,6 +12294,7 @@
       "capability_unsupported": "Tämä malli ei pysty siihen, mitä pyyntö vaatii. Valitse toinen malli.",
       "model_without_tools": "Tämä malli ei osaa käyttää työkaluja, ja pyyntö tarvitsee niitä. Valitse toinen malli.",
       "model_without_pictures": "Tämä malli ei lue kuvia. Valitse malli, joka lukee.",
+      "way_out": "AI-malleille valittu ulospääsy ei päästänyt mitään läpi, eikä palvelin lähettänyt mitään sen tilalle. Tarkista se kohdasta Oma Bragnan, Internet-reitit.",
       "empty_response": "Tämä malli ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
     },
     "pictures": {
@@ -13572,6 +13590,15 @@
         "value_1": "Enintään kerran",
         "value_off": "Ei koskaan: pyyntö odottaa aina"
       },
+      "compaction": {
+        "name": "Pitkät keskustelut",
+        "about": "Mitä enemmän keskustelua mallille lähetetään, sitä enemmän jokainen viesti maksaa ja vastauksista tulee epätarkempia. Tietyn koon jälkeen Bragnan korvaa vanhemman osan muistiinpanoilla ja säilyttää viimeiset viestit sanatarkasti; se tekee saman pitkän pyynnön työlle. Mitään ei poisteta: ihmiset näkevät edelleen jokaisen viestin.",
+        "value": "Vanhemman osan muistiinpanot",
+        "value_on": "Päällä (suositeltu)",
+        "value_off": "Pois: pitkän keskustelun alkua ei enää lähetetä, ja pitkät pyynnöt maksavat enemmän",
+        "ktokens": "Kuinka monesta tuhannesta tokenista alkaen",
+        "ktokensHint": "60 sopii useimpiin käyttötarkoituksiin. Suurempi säilyttää enemmän tarkkoja sanoja, ja jokainen pitkän keskustelun viesti maksaa enemmän. Malli, joka ottaa vähemmän vastaan, saa muistiinpanot aiemmin."
+      },
       "thinking": {
         "name": "Valinta, kuinka paljon Bragnan ajattelee",
         "about": "Voivatko ihmiset pyytää nopeaa vastausta tai syvällisempää ajattelua viesti kerrallaan kirjoittajan +-valikossa. Syvällisempi ajattelu on hitaampaa ja maksaa enemmän. Ilman valintaa jokainen malli ajattelee kuten tavallisesti.",
@@ -13846,7 +13873,7 @@
       },
       "feature_advice": {
         "name": "Neuvot vastauksen alla",
-        "about": "Kun siitä on apua, Bragnan ehdottaa pidempää miettimistä, muilta malleilta kysymistä, syvätutkimuksen aloittamista tai kiireellisen pyynnön päästämistä ensin. Ihminen päättää ja voi poistaa neuvot käytöstä omalta kohdaltaan.",
+        "about": "Kun siitä on apua, Bragnan ehdottaa pidempää miettimistä, muilta malleilta kysymistä, syvätutkimuksen aloittamista tai kiireellisen pyynnön päästämistä ensin. Ihminen päättää ja voi poistaa neuvot käytöstä omalta kohdaltaan. Se ehdottaa myös tekevänsä itsestään sen, mitä pyydetään yhä uudelleen.",
         "value_on": "Päällä: ihmiset saavat neuvoja ja päättävät itse",
         "value_off": "Pois: mitään ei ehdoteta"
       },
@@ -15139,14 +15166,22 @@
     "use": {
       "pages": "Sivujen lukeminen",
       "browser": "Selain",
+      "searches": "Haut",
       "apis": "Yhdistetyt API:t",
-      "code": "Ohjelmat"
+      "code": "Ohjelmat",
+      "mail": "Sähköposti",
+      "calendars": "Kalenterit ja yhteystiedot",
+      "models": "Tekoälymallit"
     },
     "useHint": {
       "pages": "Sivut ja asiakirjat, joita avustajasi lukee.",
       "browser": "Kun avustajasi avaa sivuston ja napsauttaa siinä.",
+      "searches": "Haut verkossa ja tieteellisissä artikkeleissa.",
       "apis": "Palvelut, jotka on yhdistetty kohdassa ”API:t”.",
-      "code": "Hiekkalaatikon ohjelmat, jotka saavat käyttää internetiä."
+      "code": "Hiekkalaatikon ohjelmat, jotka saavat käyttää internetiä.",
+      "mail": "Yhdistetyt postilaatikot: lukeminen, lähettäminen ja luonnokset.",
+      "calendars": "Yhdistetyt kalenterit ja osoitekirjat.",
+      "models": "Mitä lähetetään internetin tekoälypalveluille. Oman verkon mallit eivät koskaan ota sitä."
     },
     "rule": "Milloin",
     "rules": {
@@ -15160,6 +15195,21 @@
       "always": "Kaikki sivustot näkevät internet-reitin. Sivut tulevat sen nopeudella."
     },
     "codeRefused": "Ohjelma ei kerro, että sivusto torjui sen: tällä valinnalla ohjelmat menevät ulos palvelimen kautta.",
+    "dailyRefused": "Tällä valinnalla sähköposti, kalenterit ja mallit käyttävät aina internet-reittiä: ne eivät koskaan kerro, että osoite hylättiin.",
+    "perUse": "Valitse milloin kullekin",
+    "sameRule": "Kuten valittu kaikille",
+    "whenOf": "Milloin: {name}",
+    "ownShort": "Kullakin oma valinta",
+    "onFailure": "Jos se lakkaa toimimasta",
+    "onFailures": {
+      "stop": "Pysähdy ja kerro miksi",
+      "server": "Jatka ilman sitä"
+    },
+    "onFailureHint": {
+      "stop": "Palvelin ei lähetä mitään sen sijaan.",
+      "server": "Bragnan lähtee palvelimen kautta, jonka osoite silloin näkyy, ja yrittää ulostietä uudelleen hetken kuluttua."
+    },
+    "keepGoing": "Jos ulostie lakkaa toimimasta, sähköpostisi, kalenterisi tai mallisi lakkaavat sen mukana. ”{choice}” pitää ne toiminnassa.",
     "sites": "Sivustot",
     "sitesHint": "Yksi riviä kohden. Myös sivuston alaiset osoitteet lasketaan: shop.example.com kuuluu osoitteeseen example.com.",
     "sitesShort": "{count, plural, one {# sivustolle} other {# sivustolle}}",
@@ -15225,6 +15275,10 @@
       "open": "Avaa GitHub"
     },
     "careful": "Molemmat ovat julkisia: älä koskaan julkaise siellä salasanaa, avainta tai yksityistä keskustelua. Löysitkö tietoturvaongelman? <private>Ilmoita siitä yksityisesti</private>.",
+    "follow": {
+      "title": "Seuraa Bragnan",
+      "intro": "Projektin uutiset ja se, mitä muut tekevät sen parissa."
+    },
     "sponsor": {
       "title": "Tue Bragnania",
       "intro": "Bragnan on ilmainen ja avointa lähdekoodia. Jos siitä on sinulle hyötyä, voit lahjoittaa kerran tai joka kuukausi GitHub Sponsorsissa NDNCI:lle, organisaatiolle, joka tekee sitä.",

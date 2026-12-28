@@ -9,12 +9,16 @@ use std::sync::{Arc, LazyLock, Mutex};
 use std::time::{Duration, Instant};
 
 use bragnan_core::config::ResearchSourcesConfig;
+use bragnan_net::way_out::client_by;
 use bragnan_net::{Policy, Url};
 use bragnan_providers::BoxFuture;
+use bragnan_ways_out::{Tunnels, Use};
 use futures_util::future::join_all;
 use quick_xml::Reader;
 use quick_xml::events::Event;
 use serde_json::{Value, json};
+
+use crate::ways::{self, Taken};
 
 use super::web::{Seen, bounded, with_query};
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
@@ -138,13 +142,18 @@ pub struct Paper {
 pub struct Papers {
     pub config: ResearchSourcesConfig,
     pub seen: Arc<Seen>,
+    pub tunnels: Option<Tunnels>,
 }
 
-pub fn all(config: ResearchSourcesConfig, seen: Arc<Seen>) -> Vec<Arc<dyn Tool>> {
+pub fn all(config: ResearchSourcesConfig, seen: Arc<Seen>, tunnels: Option<Tunnels>) -> Vec<Arc<dyn Tool>> {
     if !config.papers {
         return Vec::new();
     }
-    vec![Arc::new(Papers { config, seen })]
+    vec![Arc::new(Papers {
+        config,
+        seen,
+        tunnels,
+    })]
 }
 
 static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
@@ -180,7 +189,8 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     }),
     effect: Effect::Read,
     risk: Risk::Low,
-    timeout: Duration::from_secs(60),
+    // A tunnel takes up to a minute the first time.
+    timeout: Duration::from_secs(140),
     internal: false,
     core: false,
 });
@@ -231,7 +241,12 @@ impl Tool for Papers {
                     .collect(),
                 None => Source::ALL.to_vec(),
             };
-            let answers = join_all(sources.iter().map(|s| self.ask(*s, &ask))).await;
+            // These sources refuse nobody for their address: only a way out taken from the start serves them.
+            let by = match ways::of(&ctx, Use::Searches).await? {
+                Some(p) if !p.only_when_refused => Some(ways::open(&p, self.tunnels.as_ref()).await?),
+                _ => None,
+            };
+            let answers = join_all(sources.iter().map(|s| self.ask(*s, &ask, by.as_ref()))).await;
             let mut lists = Vec::new();
             let mut missing = Vec::new();
             for (source, answer) in sources.iter().zip(answers) {
@@ -261,7 +276,8 @@ impl Tool for Papers {
                 .collect();
             self.seen.add(ctx.run_id, shown.iter().map(String::as_str));
             Ok(ToolOutput {
-                content: papers_text(&ask.query, &papers, &missing),
+                content: papers_text(&ask.query, &papers, &missing)
+                    + &by.as_ref().and_then(ways::directly).unwrap_or_default(),
                 summary: format!("Searched scientific papers: {} found.", papers.len()),
                 subject: None,
             })
@@ -278,17 +294,24 @@ impl Papers {
         }
     }
 
-    async fn ask(&self, source: Source, ask: &Ask) -> Result<Vec<Paper>, String> {
+    async fn ask(&self, source: Source, ask: &Ask, by: Option<&Taken>) -> Result<Vec<Paper>, String> {
         if !take_turn(source).await {
             return Err("busy with other searches, left out this time.".into());
         }
         let (url, policy) = self.url(source);
         let parsed = bragnan_net::validate_url(&url).map_err(|_| "unreachable.".to_owned())?;
-        let client = bragnan_net::client_for(&parsed, policy, Duration::from_secs(30))
+        let out = by.map(|t| &t.out);
+        let client = client_by(&parsed, policy, Duration::from_secs(30), out)
             .await
             .map_err(|_| "unreachable.".to_owned())?;
         let request = self.request(&client, source, parsed, ask);
-        let res = request.send().await.map_err(|_| "did not answer.".to_owned())?;
+        let res = request
+            .send()
+            .await
+            .map_err(|_| match by.and_then(|t| Some((t, t.out.why()?))) {
+                Some((t, why)) => ways::broken(&t.label, why).shown().to_owned(),
+                None => "did not answer.".to_owned(),
+            })?;
         let status = res.status().as_u16();
         let body = bounded(res, MAX_ANSWER)
             .await

@@ -76,11 +76,22 @@ pub async fn claimed(db: &Db) {
 }
 
 pub async fn run_job(db: &Db, scope: Scope, text: &str) -> RunJob {
+    start_job(db, scope, text, None).await
+}
+
+/// The same, in a conversation that exists.
+#[allow(dead_code)]
+pub async fn run_job_in(db: &Db, scope: Scope, text: &str, conversation: Uuid) -> RunJob {
+    start_job(db, scope, text, Some(conversation)).await
+}
+
+async fn start_job(db: &Db, scope: Scope, text: &str, conversation_id: Option<Uuid>) -> RunJob {
     let (run, _) = runs::start(
         db,
         scope,
         StartRun {
             text: text.into(),
+            conversation_id,
             ..Default::default()
         },
     )

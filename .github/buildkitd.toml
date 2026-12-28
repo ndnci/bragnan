@@ -1,0 +1,5 @@
+# For the jobs of ci.yml that build images to check them: the base images come from Google's copy of Docker Hub,
+# and from Docker Hub itself when the copy does not answer. One of them being down does not fail a check.
+# What is published (images.yml) is built from Docker Hub alone.
+[registry."docker.io"]
+  mirrors = ["mirror.gcr.io"]

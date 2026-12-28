@@ -211,8 +211,8 @@ function Row({ source: s, workspace, manage }: { source: Source; workspace: stri
         <div className="flex shrink-0 items-center gap-1">
           <DisabledReason reason={s.status === "indexed" ? null : tm(`documents.statusesInfo.${s.status}`)}>
             <ActionIcon
-              variant="subtle"
-              color="gray"
+              variant={open ? "light" : "subtle"}
+              color={open ? "accent" : "gray"}
               aria-label={tm("documents.passagesButton")}
               aria-expanded={open}
               disabled={s.status !== "indexed"}

@@ -612,7 +612,9 @@
         "until": "Frem til {date}.",
         "takeBack": "Trekk tilbake",
         "takeBackOf": "Trekk tilbake: {action}",
-        "service": "Alt med {service}"
+        "service": "Alt med {service}",
+        "everything": "Alt, uansett handling",
+        "noDoubt": "Ingen ekstra sjekk før dette: {action}"
       },
       "find": {
         "words": "Finn en handling",
@@ -1675,6 +1677,7 @@
       "invalid_country": "Velg et land i listen.",
       "auth_failed": "Serveren avviste dette brukernavnet og passordet.",
       "unreachable": "Serveren svarte ikke på denne adressen.",
+      "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
       "needs_tls": "Denne adressen er på Internett, hvor andre kan lese det som sendes: den må starte med wss:// eller https://.",
       "tls": "En sikker tilkobling kunne ikke opprettes.",
       "tls_required": "Denne serveren må nås med TLS eller STARTTLS.",
@@ -1833,7 +1836,6 @@
       "wireguard_file": "Dette er ikke en WireGuard-fil.",
       "wireguard_route": "Denne filen slipper ikke all trafikk gjennom: «AllowedIPs» må være 0.0.0.0/0.",
       "wireguard_endpoint": "Denne filen sier ikke hvor den skal koble til (dens «Endpoint»).",
-      "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
       "again": "Skriv det på nytt: Bragnan sender det ikke til en annen adresse uten deg.",
       "nothing_to_keep": "Dette svaret har ingenting å beholde som en app: ingen innstillinger, ingen mengder og ingen API.",
       "api_gone": "En API som dette svaret bruker, er ikke lenger tilkoblet. Koble den til igjen først.",
@@ -1980,6 +1982,7 @@
         "low": "Ufarlig: den kjører uten å spørre deg, med mindre du har bestemt noe annet.",
         "sensitive": "Den spør deg først. Du kan også tillate det en stund eller for godt.",
         "critical": "Den spør deg hver eneste gang: den kan ikke tillates for godt.",
+        "free": "Det kan sende, bruke eller slette noe for godt. Her kan Bragnan gjøre det uten å spørre deg, og spør denne gangen fordi det er tvil.",
         "service": "Den kan endre eller slette noe permanent i tjenesten du har koblet til. Den spør deg først; du kan også tillate det for lengre tid."
       },
       "titleSeveral": "Tillat: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Alltid",
         "anyAddress": "Enhver adresse, uansett nettsted.",
         "sameAction": "Hver gang den vil gjøre dette: {action}.",
+        "noDoubt": "Ingen ekstra sjekk før dette: {action}.",
+        "noDoubtAbout": "Bragnan spør likevel før en hemmelighet forlater systemet, eller etter en tekst laget for å styre det.",
         "alwaysAbout": "Du kan trekke det tilbake i Min Bragnan, under Tillatelser.",
+        "whatever": "Alt, uansett handling",
+        "whateverAbout": "Den spør fortsatt før den betaler, bruker en hemmelighet fra hvelvet ditt, sletter noe for godt eller handler på datamaskinen din, og for de få handlingene som alltid spør. En administrator kan tillate alt permanent under Administrasjon, Autonomi.",
         "everything": "Alt med {service}",
         "everythingAbout": "Hver handling av {service}, også en som ikke kan angres.",
         "everythingAlways": "Hver handling av {service}, bortsett fra de som den sier ødelegger noe. Du kan trekke det tilbake i Min Bragnan, under Tillatelser.",
@@ -3257,6 +3264,11 @@
       "about": "Et mye lengre arbeid, med flere kilder.",
       "message": "Gjør en dyp forskning på dette."
     },
+    "automate": {
+      "action": "Gjør det av seg selv",
+      "about": "Du velger dag og klokkeslett, og godkjenner før det begynner.",
+      "message": "Gjør dette til en automatisering, så det kommer av seg selv. Foreslå en dag og et klokkeslett."
+    },
     "urgent": {
       "said": "Har du det travelt? Denne forespørselen kan gå foran de andre.",
       "action": "La den gå først",
@@ -3264,7 +3276,7 @@
     },
     "setting": {
       "title": "Råd",
-      "about": "Bragnan kan mer enn du kanskje vet. Når det kan hjelpe, foreslår den å tenke lenger, å spørre andre modeller, å starte en dyp forskning eller å la en forespørsel gå først. Ingenting skjer før du trykker, og den slutter i en måned når du lar fem på rad ligge.",
+      "about": "Bragnan kan mer enn du kanskje vet. Når det kan hjelpe, foreslår den å tenke lenger, å spørre andre modeller, å starte en dyp forskning eller å la en forespørsel gå først. Ingenting skjer før du trykker, og den slutter i en måned når du lar fem på rad ligge. Den foreslår også å gjøre av seg selv det som blir bedt om igjen og igjen.",
       "label": "Gi meg råd når det kan hjelpe"
     }
   },
@@ -8197,6 +8209,7 @@
     "errors": {
       "auth_failed": "Serveren avviste dette brukernavnet og passordet.",
       "unreachable": "Serveren svarte ikke på denne adressen og porten.",
+      "way_out": "Utveien som er valgt for e-post, slapp ingenting gjennom, og ingenting gikk ut via serveren i stedet. Sjekk den i Min Bragnan, Internettutganger.",
       "tls": "En sikker tilkobling til denne serveren kunne ikke opprettes.",
       "not_allowed": "Denne serveren er på et privat nettverk som administratoren din ikke har tillatt.",
       "tls_required": "Denne serveren må nås med TLS eller STARTTLS. En administrator kan tillate en server på nettverket ditt uten dette, under Administrasjon, Nettverk og tillit.",
@@ -8501,6 +8514,7 @@
     "keyIn": "Nøkkel lagret i hvelvet ditt, i",
     "checked": {
       "ok": "{name} svarer og godtar nøkkelen",
+      "corrected": "{name} fungerer. Bragnan korrigerte måten nøkkelen sendes på.",
       "answers": "{name} svarer. Ingenting på denne adressen forteller om nøkkelen er riktig: oppgi en testadresse i Rediger for å finne ut",
       "failed": "{name}: {reason}"
     },
@@ -8550,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "API-en avviste denne nøkkelen.",
+      "refusedAsSent": "API-et avviste denne nøkkelen: den er feil eller utløpt, eller dette API-et vil at den skal sendes på en annen måte. Sammenlign «{label}» med dokumentasjonen.",
       "login_needed": "Denne API-en trenger et brukernavn og et passord: velg en innlogging.",
       "empty_key": "Dette elementet inneholder ingen nøkkel.",
       "not_a_header": "Denne nøkkelen har tegn som ikke kan sendes.",
@@ -10915,6 +10930,7 @@
     "problems": {
       "auth_failed": "Tjenesten avviste dette brukernavnet og passordet. Bruk et app-passord.",
       "unreachable": "Tjenesten svarte ikke. Bragnan prøver igjen senere.",
+      "way_out": "Utveien som er valgt for kalendere, slapp ingenting gjennom. Sjekk den i Min Bragnan, Internettutganger.",
       "needs_sign_in": "Innloggingen ble avsluttet: logg inn igjen for å holde denne kalenderen oppdatert.",
       "not_allowed": "Denne adressen er ikke tillatt fra denne serveren.",
       "not_calendar": "Ingen kalender ble funnet på denne adressen.",
@@ -11032,6 +11048,7 @@
     "problems": {
       "auth_failed": "Tjenesten avviste dette brukernavnet og passordet. Bruk et app-passord.",
       "unreachable": "Tjenesten svarte ikke.",
+      "way_out": "Utveien som er valgt for kontakter, slapp ingenting gjennom. Sjekk den i Min Bragnan, Internettutganger.",
       "needs_sign_in": "Innloggingen ble avsluttet: logg inn igjen for å holde disse kontaktene oppdatert.",
       "not_allowed": "Denne adressen er ikke tillatt fra denne serveren.",
       "not_contacts": "Ingen adressebok ble funnet på denne adressen.",
@@ -12277,6 +12294,7 @@
       "capability_unsupported": "Denne modellen kan ikke gjøre det forespørselen krever. Velg en annen modell.",
       "model_without_tools": "Denne modellen kan ikke bruke verktøy, og forespørselen trenger det. Velg en annen modell.",
       "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det.",
+      "way_out": "Utveien som ble valgt for AI-modeller slapp ingenting gjennom, og ingenting gikk ut via serveren i stedet. Sjekk den i Min Bragnan, Internettutganger.",
       "empty_response": "Denne modellen skrev ikke noe svar. Prøv igjen, eller velg en annen modell."
     },
     "pictures": {
@@ -13572,6 +13590,15 @@
         "value_1": "Maks én gang",
         "value_off": "Aldri: en forespørsel venter alltid"
       },
+      "compaction": {
+        "name": "Lange samtaler",
+        "about": "Jo mer av en samtale en modell får tilsendt, jo mer koster hver melding, og svarene blir mindre presise. Over en viss størrelse erstatter Bragnan den eldre delen med notater og beholder de siste meldingene ordrett; det samme gjør den med arbeidet i en lang forespørsel. Ingenting slettes: personer ser fortsatt hver melding.",
+        "value": "Notater fra den eldre delen",
+        "value_on": "På (anbefalt)",
+        "value_off": "Av: starten av en lang samtale sendes ikke lenger, og lange forespørsler koster mer",
+        "ktokens": "Fra hvor mange tusen tokens",
+        "ktokensHint": "60 passer for de fleste bruksområder. Mer beholder mer av de eksakte ordene, og hver melding i en lang samtale koster mer. En modell som tar mindre, får notater tidligere."
+      },
       "thinking": {
         "name": "Velge hvor mye Bragnan tenker",
         "about": "Om personer kan be om et raskt svar eller dypere tenkning, melding for melding, i +-menyen i komponisten. Dypere tenkning er tregere og koster mer. Uten et valg tenker hver modell som den vanligvis gjør.",
@@ -13846,7 +13873,7 @@
       },
       "feature_advice": {
         "name": "Råd under et svar",
-        "about": "Når det kan hjelpe, foreslår Bragnan å tenke lenger, å spørre andre modeller, å starte en dyp forskning eller å la en forespørsel som haster gå først. Personen bestemmer, og kan slå det av for seg selv.",
+        "about": "Når det kan hjelpe, foreslår Bragnan å tenke lenger, å spørre andre modeller, å starte en dyp forskning eller å la en forespørsel som haster gå først. Personen bestemmer, og kan slå det av for seg selv. Den foreslår også å gjøre av seg selv det som blir bedt om igjen og igjen.",
         "value_on": "På: personer får råd og bestemmer selv",
         "value_off": "Av: ingenting foreslås"
       },
@@ -15139,14 +15166,22 @@
     "use": {
       "pages": "Lesing av sider",
       "browser": "Nettleseren",
+      "searches": "Søk",
       "apis": "Tilkoblede API-er",
-      "code": "Programmer"
+      "code": "Programmer",
+      "mail": "E-post",
+      "calendars": "Kalendere og kontakter",
+      "models": "KI-modeller"
     },
     "useHint": {
       "pages": "Sider og dokumenter assistenten din leser.",
       "browser": "Når assistenten din åpner et nettsted og klikker i det.",
+      "searches": "Søk på nettet og i vitenskapelige artikler.",
       "apis": "Tjenestene som er tilkoblet under «API-er».",
-      "code": "Programmer i sandkassen som får nå internett."
+      "code": "Programmer i sandkassen som får nå internett.",
+      "mail": "Postkassene som er tilkoblet: lesing, sending og utkast.",
+      "calendars": "Kalenderne og adressebøkene som er tilkoblet.",
+      "models": "Det som sendes til KI-tjenestene på internett. Modeller på ditt eget nettverk mottar det aldri."
     },
     "rule": "Når",
     "rules": {
@@ -15160,6 +15195,21 @@
       "always": "Alle nettsteder ser internettutgangen. Sidene kommer i dens hastighet."
     },
     "codeRefused": "Et program sier ikke at et nettsted avviste det: med dette valget går programmer ut via serveren.",
+    "dailyRefused": "Med dette valget går e-post, kalendere og modeller alltid gjennom internettutgangen: de sier aldri at en adresse ble avvist.",
+    "perUse": "Velg når for hver enkelt",
+    "sameRule": "Som valgt for alle",
+    "whenOf": "Når for {name}",
+    "ownShort": "Hver med sitt eget valg",
+    "onFailure": "Hvis den slutter å virke",
+    "onFailures": {
+      "stop": "Stopp, og si hvorfor",
+      "server": "Fortsett uten den"
+    },
+    "onFailureHint": {
+      "stop": "Ingenting går ut via serveren i stedet.",
+      "server": "Bragnan går ut via serveren, hvis adresse da blir synlig, og prøver utveien igjen et øyeblikk senere."
+    },
+    "keepGoing": "Hvis utveien stopper, stopper e-posten, kalenderne eller modellene dine med den. «{choice}» holder dem i gang.",
     "sites": "Nettsteder",
     "sitesHint": "Én per linje. Det som er under et nettsted teller også: shop.example.com med example.com.",
     "sitesShort": "{count, plural, one {For # nettsted} other {For # nettsteder}}",
@@ -15225,6 +15275,10 @@
       "open": "Åpne GitHub"
     },
     "careful": "Begge er offentlige: aldri legg ut et passord, en nøkkel eller en privat samtale der. Funnet et sikkerhetsproblem? <private>Rapporter det privat</private>.",
+    "follow": {
+      "title": "Følg Bragnan",
+      "intro": "Nyheter om prosjektet, og hva andre gjør med det."
+    },
     "sponsor": {
       "title": "Støtt Bragnan",
       "intro": "Bragnan er gratis og åpen kildekode. Hvis du har nytte av det, kan du gi én gang eller hver måned på GitHub Sponsors, til NDNCI, organisasjonen som lager det.",

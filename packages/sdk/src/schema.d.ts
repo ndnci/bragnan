@@ -15270,6 +15270,11 @@ export interface components {
             all?: boolean;
             approve: boolean;
             /**
+             * @description `remember` (`request` or `hour`) counts for whatever could be allowed one by one. What spends, uses a secret,
+             *     deletes for good or asks every time still asks.
+             */
+            everything?: boolean;
+            /**
              * @description How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any
              *     address): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.
              *     `site`, for an approval with a site: that site, until this request ends. Only `once` is accepted
@@ -18959,6 +18964,11 @@ export interface components {
             instance?: boolean;
             kind: components["schemas"]["WayOutKind"];
             label: string;
+            on_failure?: components["schemas"]["WayOutOnFailure"];
+            /** @description The uses that have a rule of their own: `{"models": "always"}`. */
+            own_rules?: {
+                [key: string]: components["schemas"]["WayOutRule"];
+            };
             /** Format: int32 */
             port?: number | null;
             rule: components["schemas"]["WayOutRule"];
@@ -23407,10 +23417,13 @@ export interface components {
             expires_at?: string | null;
             /** Format: uuid */
             id: string;
-            /** @description `addresses` (opening an address nobody gave), `tool`, or `service` (everything of a connected service). */
+            /**
+             * @description `addresses` (opening an address nobody gave), `tool`, `service` (everything of a connected service),
+             *     `doubt` (no second look before a tool) or `everything`.
+             */
             kind: string;
             title?: string | null;
-            /** @description The tool, and its title, for `tool`. For `service`, the title is the name of the service. */
+            /** @description The tool, and its title, for `tool` and `doubt`. For `service`, the title is the name of the service. */
             tool?: string | null;
         };
         ToolsDto: {
@@ -24280,6 +24293,11 @@ export interface components {
             instance: boolean;
             kind: components["schemas"]["WayOutKind"];
             label: string;
+            on_failure: components["schemas"]["WayOutOnFailure"];
+            /** @description The uses that have a rule of their own. */
+            own_rules: {
+                [key: string]: components["schemas"]["WayOutRule"];
+            };
             /** Format: int32 */
             port: number | null;
             rule: components["schemas"]["WayOutRule"];
@@ -24303,6 +24321,10 @@ export interface components {
             exit_node?: string | null;
             host?: string | null;
             label?: string | null;
+            on_failure?: components["schemas"]["WayOutOnFailure"] | null;
+            own_rules?: {
+                [key: string]: components["schemas"]["WayOutRule"];
+            } | null;
             /** Format: int32 */
             port?: number | null;
             rule?: components["schemas"]["WayOutRule"] | null;
@@ -24336,13 +24358,18 @@ export interface components {
             /** @description The caller's own first, then those of the instance. */
             ways: components["schemas"]["WayOut"][];
         };
+        /**
+         * @description What becomes of a request when the way out lets nothing through.
+         * @enum {string}
+         */
+        WayOutOnFailure: "stop" | "server";
         /** @enum {string} */
         WayOutRule: "always" | "sites" | "refused";
         /**
          * @description What can go through a way out.
          * @enum {string}
          */
-        WayOutUse: "pages" | "browser" | "apis" | "code";
+        WayOutUse: "pages" | "browser" | "searches" | "apis" | "code" | "mail" | "calendars" | "models";
         WebhookAccepted: {
             accepted: boolean;
         };

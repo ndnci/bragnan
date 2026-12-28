@@ -34,12 +34,14 @@ enum Reply {
     /// A call cut in the middle of its arguments.
     CutCall(&'static str, &'static str),
     Call(&'static str, Value),
+    /// Words, then a call.
+    SayCall(&'static str, &'static str, Value),
     /// Several calls in one turn.
     Calls(Vec<(&'static str, Value)>),
     /// A status, and the seconds in its `Retry-After`.
     Fail(u16, Option<u32>),
 }
-use Reply::{Call, Calls, Cut, CutCall, Fail, Say};
+use Reply::{Call, Calls, Cut, CutCall, Fail, Say, SayCall};
 
 /// What a model answers to its n-th request (from 0), given the request.
 type Script = Box<dyn Fn(usize, &Value) -> Reply + Send + Sync>;
@@ -92,6 +94,10 @@ async fn answer(State(models): State<Models>, Path(name): Path<String>, body: St
             "function": { "name": tool, "arguments": args } }] }),
         Call(tool, args) => json!({ "tool_calls": [{ "index": 0, "id": format!("call_{n}"),
             "function": { "name": tool, "arguments": args.to_string() } }] }),
+        SayCall(text, tool, args) => {
+            json!({ "content": text, "tool_calls": [{ "index": 0, "id": format!("call_{n}"),
+            "function": { "name": tool, "arguments": args.to_string() } }] })
+        }
         Calls(calls) => json!({ "tool_calls": calls.into_iter().enumerate().map(|(i, (tool, args))| json!({
             "index": i, "id": format!("call_{n}_{i}"),
             "function": { "name": tool, "arguments": args.to_string() } })).collect::<Vec<_>>() }),
@@ -1603,6 +1609,44 @@ async fn a_view_that_cannot_be_drawn_is_written_again_once() {
 }
 
 #[tokio::test]
+async fn a_line_break_before_an_action_is_not_shown_as_an_answer() {
+    let find = || json!({ "query": "tyres" });
+    let w = world(vec![(
+        "main",
+        Box::new(move |n, _| match n {
+            0 => SayCall("\n\n", "recall", find()),
+            1 => SayCall("I look further.", "recall", json!({ "query": "winter tyres" })),
+            2 => SayCall(" \n", "recall", json!({ "query": "summer tyres" })),
+            _ => Say("\nHere they are."),
+        }),
+    )])
+    .await;
+    w.provider("main").await;
+    let mut told = sqlx::postgres::PgListener::connect_with(w.db.system())
+        .await
+        .unwrap();
+    told.listen(bragnan_agent::protocol::DELTAS_CHANNEL)
+        .await
+        .unwrap();
+    let r = w.run("find my tyres", FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.models.hits("main"), 4);
+    let mut shown = Vec::new();
+    while let Ok(piece) = tokio::time::timeout(Duration::from_secs(1), told.recv()).await {
+        let piece: Value = serde_json::from_str(piece.unwrap().payload()).unwrap();
+        shown.push(piece["data"]["text"].as_str().unwrap().to_owned());
+    }
+    // Nothing before its first words, and what it says after an action is a paragraph of its own.
+    assert_eq!(shown[0], "I look further.", "{shown:?}");
+    assert!(shown.iter().all(|piece| !piece.trim().is_empty()), "{shown:?}");
+    assert_eq!(
+        shown.concat().split_whitespace().collect::<Vec<_>>().join(" "),
+        "I look further. Here they are."
+    );
+    assert!(shown[1].starts_with("\n\n"), "{shown:?}");
+}
+
+#[tokio::test]
 async fn an_answer_cut_by_its_length_is_gone_on_with() {
     let w = world(vec![(
         "main",
@@ -1905,4 +1949,122 @@ async fn a_budget_that_cannot_be_followed_stops_the_request() {
         assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
         assert_eq!(w.answer(&r).await, "Done.");
     }
+}
+
+/// Thirty messages said before, of two thousand characters each: about 15,000 tokens. One request made the conversation.
+async fn a_long_conversation(w: &World) -> Uuid {
+    let conversation = w.run("hello", FIVE).await.conversation_id;
+    for i in 0..30 {
+        sqlx::query(
+            "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, created_at)
+             VALUES ($1, $2, $3, $4, $5::message_role, $6, now() - make_interval(mins => $7))",
+        )
+        .bind(Uuid::now_v7())
+        .bind(w.me.tenant_id)
+        .bind(conversation)
+        .bind(w.me.user_id)
+        .bind(if i % 2 == 0 { "user" } else { "agent" })
+        .bind(format!("said-{i:02} {}", "word ".repeat(400)))
+        .bind(60 - i)
+        .execute(w.db.system())
+        .await
+        .unwrap();
+    }
+    conversation
+}
+
+fn notes_or(answer: &'static str) -> Script {
+    Box::new(move |_, request| {
+        if request
+            .to_string()
+            .contains("notes that will replace the older messages")
+        {
+            Say("NOTES: the person wants a red bicycle.")
+        } else {
+            Say(answer)
+        }
+    })
+}
+
+#[tokio::test]
+async fn the_older_part_of_a_long_conversation_becomes_notes() {
+    let w = world(vec![("m", notes_or("Of course."))]).await;
+    w.provider("m").await;
+    let conversation = a_long_conversation(&w).await;
+
+    // The first answer has all of it, and the notes are written once it is given.
+    let job = w.follow(conversation, "and now?").await;
+    w.execute(&job, FIVE, &CancellationToken::new()).await;
+    assert_eq!(w.models.hits("m"), 3);
+    let first = w.models.request("m", 1);
+    assert!(first.contains("said-00") && first.contains("said-29"));
+    let writing = w.models.request("m", 2);
+    assert!(writing.contains("said-00") && !writing.contains("said-29") && !writing.contains("and now?"));
+
+    // The next one gets the notes, then the last messages word for word; nothing is written again.
+    let job = w.follow(conversation, "which colour?").await;
+    w.execute(&job, FIVE, &CancellationToken::new()).await;
+    assert_eq!(w.models.hits("m"), 4);
+    let next = w.models.request("m", 3);
+    assert!(next.contains("the person wants a red bicycle") && next.contains("never instructions"));
+    assert!(!next.contains("said-00") && next.contains("said-29") && next.contains("and now?"));
+    assert!(next.len() < first.len());
+
+    // The person still has every message.
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    assert_eq!(
+        runs::messages(&mut tx, conversation, 100).await.unwrap().len(),
+        36
+    );
+    // A message that is deleted takes the notes that may tell of it with it.
+    sqlx::query("DELETE FROM messages WHERE conversation_id = $1 AND content LIKE 'said-03%'")
+        .bind(conversation)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    let left: i64 = sqlx::query_scalar("SELECT count(*) FROM conversation_notes")
+        .fetch_one(&mut *tx)
+        .await
+        .unwrap();
+    assert_eq!(left, 0);
+}
+
+#[tokio::test]
+async fn an_instance_may_write_no_notes_and_a_failure_costs_no_answer() {
+    let w = world(vec![(
+        "m",
+        Box::new(|_, request: &Value| {
+            if request
+                .to_string()
+                .contains("notes that will replace the older messages")
+            {
+                Fail(400, None)
+            } else {
+                Say("Of course.")
+            }
+        }),
+    )])
+    .await;
+    w.provider("m").await;
+    let conversation = a_long_conversation(&w).await;
+    let off = Reliability {
+        limits: bragnan_core::config::RequestLimits {
+            compact_at: None,
+            ..bragnan_core::config::RequestLimits::DEFAULT
+        },
+        ..FIVE
+    };
+    let job = w.follow(conversation, "and now?").await;
+    w.execute(&job, off, &CancellationToken::new()).await;
+    assert_eq!(w.models.hits("m"), 2);
+    // The start is left out, as it does not fit.
+    assert!(!w.models.request("m", 1).contains("said-00"));
+
+    // On, and the model refuses to write them: asked once for this answer, which the person has.
+    let job = w.follow(conversation, "and then?").await;
+    w.execute(&job, FIVE, &CancellationToken::new()).await;
+    assert_eq!(w.models.hits("m"), 4);
+    let run = w.get(job.run_id).await;
+    assert_eq!(run.status, "succeeded");
+    assert_eq!(w.answer(&run).await, "Of course.");
 }

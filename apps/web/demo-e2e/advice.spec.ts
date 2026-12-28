@@ -32,6 +32,19 @@ test("asking other models opens their window and sends nothing", async ({ page }
   expect(await sent()).toHaveLength(1);
 });
 
+test("what is asked again and again is made to come by itself in a new message", async ({ page }) => {
+  const sent = await sentFrom(page);
+  await show(page, "automate", "The weather in Paris could come each morning at 7.");
+  await expect(proposed(page)).toContainText("each morning at 7");
+  await expect(proposed(page)).toContainText("approve before it starts");
+  expect(await sent()).toHaveLength(1);
+  await proposed(page).getByRole("button", { name: "Do it by itself" }).click();
+  await expect.poll(async () => (await sent()).length).toBe(2);
+  expect((await sent())[1]).toMatchObject({
+    text: "Make this an automation, so that it comes by itself. Propose a day and an hour.",
+  });
+});
+
 test("a closed advice does not come back", async ({ page }) => {
   await show(page, "think", "I can take longer to check it.");
   await proposed(page).getByRole("button", { name: "Close" }).click();

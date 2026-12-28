@@ -346,6 +346,7 @@ impl Tool for CreateScript {
                 .await
                 .map_err(tool_error)?;
             notify_pending(&mut tx, ctx.scope, &a.name, &v).await?;
+            crate::advice::automated(&mut tx, ctx.run_id).await?;
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("Created automation [{}]. {}", a.id, waiting(&a.name, &v)),

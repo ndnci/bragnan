@@ -612,7 +612,9 @@
         "until": "{date} tarihine kadar.",
         "takeBack": "Geri al",
         "takeBackOf": "Geri al: {action}",
-        "service": "{service} ile ilgili her şey"
+        "service": "{service} ile ilgili her şey",
+        "everything": "Her şey, eylem ne olursa olsun",
+        "noDoubt": "Bundan önce ikinci kez bakılmaz: {action}"
       },
       "find": {
         "words": "Bir eylem bul",
@@ -1675,6 +1677,7 @@
       "invalid_country": "Listeden bir ülke seçin.",
       "auth_failed": "Sunucu bu kullanıcı adı ve parolayı reddetti.",
       "unreachable": "Sunucu bu adreste yanıt vermedi.",
+      "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
       "needs_tls": "Bu adres internette, başkalarının geçen verileri okuyabileceği bir yerde: wss:// veya https:// ile başlamalıdır.",
       "tls": "Güvenli bir bağlantı kurulamadı.",
       "tls_required": "Bu sunucuya TLS veya STARTTLS ile erişilmelidir.",
@@ -1833,7 +1836,6 @@
       "wireguard_file": "Bu bir WireGuard dosyası değil.",
       "wireguard_route": "Bu dosya tüm trafiğin geçmesine izin vermiyor: “AllowedIPs” değeri 0.0.0.0/0 olmalıdır.",
       "wireguard_endpoint": "Bu dosya nereye bağlanacağını belirtmiyor (“Endpoint” alanı).",
-      "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
       "again": "Tekrar yazın: Bragnan onu siz olmadan başka bir adrese göndermez.",
       "nothing_to_keep": "Bu yanıtta uygulama olarak saklanacak bir şey yok: ayar, miktar veya API içermiyor.",
       "api_gone": "Bu yanıtın kullandığı bir API artık bağlı değil. Önce onu yeniden bağlayın.",
@@ -1980,6 +1982,7 @@
         "low": "Zararsız: aksi karar vermediğiniz sürece size sormadan çalışır.",
         "sensitive": "Önce size sorar. Bir süreliğine veya kalıcı olarak da izin verebilirsiniz.",
         "critical": "Her seferinde sorar: kalıcı olarak izin verilemez.",
+        "free": "Kalıcı olarak bir şey gönderebilir, harcayabilir veya silebilir. Burada Bragnan bunu size sormadan yapabilir ve bu sefer bir şüphe nedeniyle soruyor.",
         "service": "Bağlandığınız hizmette kalıcı olarak bir şeyi değiştirebilir veya silebilir. Önce size sorar; daha uzun süreliğine de izin verebilirsiniz."
       },
       "titleSeveral": "İzin ver: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Her zaman",
         "anyAddress": "Site ne olursa olsun, herhangi bir adres.",
         "sameAction": "Bunu yapmak istediği her seferinde: {action}.",
+        "noDoubt": "Bundan önce ikinci kez bakılmaz: {action}.",
+        "noDoubtAbout": "Bragnan yine de bir sır dışarı çıkmadan önce veya onu yönlendirmek için yazılmış bir metinden sonra sorar.",
         "alwaysAbout": "Bunu, Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz.",
+        "whatever": "Her şey, eylem ne olursa olsun",
+        "whateverAbout": "Ödeme yapmadan, kasanızdaki bir sırrı kullanmadan, bir şeyi kalıcı olarak silmeden veya bilgisayarınızda işlem yapmadan önce yine de onay ister; ayrıca her zaman onay isteyen birkaç işlem için de onay ister. Bir yönetici, Yönetim, Özerklik bölümünde her şeye kalıcı olarak izin verebilir.",
         "everything": "{service} ile ilgili her şey",
         "everythingAbout": "{service}'in geri alınamayacak olanlar da dahil her eylemi.",
         "everythingAlways": "{service}'in bir şeyi yok ettiğini söylediği eylemler dışındaki her eylemi. Bunu, Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz.",
@@ -3257,6 +3264,11 @@
       "about": "Daha çok kaynakla çok daha uzun bir çalışma.",
       "message": "Bu konuda derin araştırma yap."
     },
+    "automate": {
+      "action": "Kendiliğinden yapsın",
+      "about": "Günü ve saati siz seçer, başlamadan önce onaylarsınız.",
+      "message": "Bunu bir otomasyon yap, kendiliğinden gelsin. Bir gün ve saat öner."
+    },
     "urgent": {
       "said": "Aceleniz mi var? Bu istek diğerlerinin önüne geçebilir.",
       "action": "Öne geçsin",
@@ -3264,7 +3276,7 @@
     },
     "setting": {
       "title": "Öneriler",
-      "about": "Bragnan bildiğinizden fazlasını yapabilir. Yararı olacağında daha uzun düşünmeyi, başka modellere sormayı, derin araştırma başlatmayı veya bir isteği öne geçirmeyi önerir. Siz basana kadar hiçbir şey olmaz ve art arda beşini kullanmazsanız bir ay boyunca durur.",
+      "about": "Bragnan bildiğinizden fazlasını yapabilir. Yararı olacağında daha uzun düşünmeyi, başka modellere sormayı, derin araştırma başlatmayı veya bir isteği öne geçirmeyi önerir. Siz basana kadar hiçbir şey olmaz ve art arda beşini kullanmazsanız bir ay boyunca durur. Tekrar tekrar istenen şeyi kendiliğinden yapmayı da önerir.",
       "label": "Yararı olacağında bana öneride bulun"
     }
   },
@@ -8197,6 +8209,7 @@
     "errors": {
       "auth_failed": "Sunucu bu kullanıcı adını ve parolayı reddetti.",
       "unreachable": "Sunucu bu adres ve portta yanıt vermedi.",
+      "way_out": "E-posta için seçilen çıkış yolu hiçbir şeyin geçmesine izin vermedi ve sunucu tarafından da onun yerine hiçbir şey gönderilmedi. Bunu Bragnan'ım, İnternet çıkışları bölümünden kontrol edin.",
       "tls": "Bu sunucuya güvenli bir bağlantı kurulamadı.",
       "not_allowed": "Bu sunucu, yöneticinizin izin vermediği özel bir ağda.",
       "tls_required": "Bu sunucuya TLS veya STARTTLS ile erişilmelidir. Bir yönetici, ağınızdaki bir sunucuya bu olmadan izin verebilir: Yönetim, Ağ ve güven bölümünde.",
@@ -8501,6 +8514,7 @@
     "keyIn": "Kasanızda saklanan anahtar,",
     "checked": {
       "ok": "{name} yanıt verir ve anahtarı kabul eder",
+      "corrected": "{name} çalışıyor. Bragnan, anahtarının gönderilme şeklini düzeltti",
       "answers": "{name} yanıt verir. Bu adreste anahtarın doğru olup olmadığını söyleyen hiçbir şey yok: öğrenmek için Düzenle'de bir test adresi verin",
       "failed": "{name}: {reason}"
     },
@@ -8550,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "API bu anahtarı reddetti.",
+      "refusedAsSent": "API bu anahtarı reddetti: anahtar yanlış veya süresi dolmuş ya da bu API anahtarın başka bir şekilde gönderilmesini istiyor. “{label}” ifadesini belgeleriyle karşılaştırın.",
       "login_needed": "Bu API bir kullanıcı adı ve parola gerektiriyor: bir giriş seçin.",
       "empty_key": "Bu öğe anahtar içermiyor.",
       "not_a_header": "Bu anahtar gönderilemeyen karakterler içeriyor.",
@@ -10915,6 +10930,7 @@
     "problems": {
       "auth_failed": "Hizmet bu kullanıcı adı ve parolayı reddetti. Bir uygulama parolası kullanın.",
       "unreachable": "Hizmet yanıt vermedi. Bragnan daha sonra tekrar dener.",
+      "way_out": "Takvimler için seçilen çıkış yolu hiçbir şeyin geçmesine izin vermedi. Bunu Bragnan'ım, İnternet çıkışları bölümünden kontrol edin.",
       "needs_sign_in": "Oturum sona erdi: bu takvimi güncel tutmak için tekrar oturum açın.",
       "not_allowed": "Bu adrese bu sunucudan izin verilmiyor.",
       "not_calendar": "Bu adreste takvim bulunamadı.",
@@ -11032,6 +11048,7 @@
     "problems": {
       "auth_failed": "Hizmet bu kullanıcı adını ve parolayı reddetti. Bir uygulama parolası kullanın.",
       "unreachable": "Hizmet yanıt vermedi.",
+      "way_out": "Kişiler için seçilen çıkış yolu hiçbir şeyin geçmesine izin vermedi. Bunu Bragnan'ım, İnternet çıkışları bölümünden kontrol edin.",
       "needs_sign_in": "Oturum açma sona erdi: bu kişileri güncel tutmak için tekrar oturum açın.",
       "not_allowed": "Bu adrese bu sunucudan izin verilmiyor.",
       "not_contacts": "Bu adreste adres defteri bulunamadı.",
@@ -12277,6 +12294,7 @@
       "capability_unsupported": "Bu model, isteğin gerektirdiğini yapamıyor. Başka bir model seçin.",
       "model_without_tools": "Bu model araç kullanamıyor, istek ise araç gerektiriyor. Başka bir model seçin.",
       "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin.",
+      "way_out": "Yapay zeka modelleri için seçilen çıkış yolu hiçbir şeyin geçmesine izin vermedi ve sunucu tarafından onun yerine hiçbir şey dışarı gönderilmedi. Bunu Bragnan'ım, İnternet çıkışları bölümünden kontrol edin.",
       "empty_response": "Bu model bir yanıt yazmadı. Tekrar deneyin veya başka bir model seçin."
     },
     "pictures": {
@@ -13572,6 +13590,15 @@
         "value_1": "En fazla bir kez",
         "value_off": "Asla: istek her zaman bekler"
       },
+      "compaction": {
+        "name": "Uzun konuşmalar",
+        "about": "Bir modele bir konuşmanın ne kadarı gönderilirse her mesajın maliyeti o kadar artar ve yanıtlar daha az kesin olur. Belirli bir boyutun ötesinde Bragnan, eski kısmı notlarla değiştirir ve son mesajları kelimesi kelimesine korur; uzun bir isteğin işi için de aynısını yapar. Hiçbir şey silinmez: insanlar yine de her mesajı görür.",
+        "value": "Eski kısmın notları",
+        "value_on": "Açık (önerilir)",
+        "value_off": "Kapalı: uzun bir konuşmanın başlangıcı artık gönderilmez ve uzun istekler daha pahalıya mal olur",
+        "ktokens": "Kaç bin tokenden itibaren",
+        "ktokensHint": "60 çoğu kullanım için uygundur. Daha fazlası, tam kelimelerin daha fazlasını korur ve uzun bir konuşmanın her mesajı daha pahalıya mal olur. Daha azını alan bir model notları daha erken alır."
+      },
       "thinking": {
         "name": "Bragnan'ın ne kadar düşüneceğini seçme",
         "about": "Kişilerin, oluşturucunun + menüsünden mesaj mesaj hızlı yanıt veya daha derin düşünme isteyip isteyemeyeceği. Daha derin düşünme daha yavaş ve daha pahalıdır. Seçenek olmadan her model her zamanki gibi düşünür.",
@@ -13846,7 +13873,7 @@
       },
       "feature_advice": {
         "name": "Yanıtın altındaki öneriler",
-        "about": "Yararı olacağında Bragnan daha uzun düşünmeyi, başka modellere sormayı, derin araştırma başlatmayı veya acil bir isteği öne geçirmeyi önerir. Kararı kişi verir ve bunu kendisi için kapatabilir.",
+        "about": "Yararı olacağında Bragnan daha uzun düşünmeyi, başka modellere sormayı, derin araştırma başlatmayı veya acil bir isteği öne geçirmeyi önerir. Kararı kişi verir ve bunu kendisi için kapatabilir. Tekrar tekrar istenen şeyi kendiliğinden yapmayı da önerir.",
         "value_on": "Açık: insanlara öneride bulunulur, kararı onlar verir",
         "value_off": "Kapalı: hiçbir şey önerilmez"
       },
@@ -15139,14 +15166,22 @@
     "use": {
       "pages": "Sayfaları okuma",
       "browser": "Tarayıcı",
+      "searches": "Aramalar",
       "apis": "Bağlı API'ler",
-      "code": "Programlar"
+      "code": "Programlar",
+      "mail": "E-posta",
+      "calendars": "Takvimler ve kişiler",
+      "models": "Yapay zekâ modelleri"
     },
     "useHint": {
       "pages": "Asistanınızın okuduğu sayfalar ve belgeler.",
       "browser": "Asistanınız bir site açtığında ve içinde tıkladığında.",
+      "searches": "Web'de ve bilimsel makalelerde aramalar.",
       "apis": "“API'ler” bölümünde bağlı olan hizmetler.",
-      "code": "Sandbox'un internete erişebilen programları."
+      "code": "Sandbox'un internete erişebilen programları.",
+      "mail": "Bağlı posta kutuları: okuma, gönderme ve taslaklar.",
+      "calendars": "Bağlı takvimler ve adres defterleri.",
+      "models": "İnternetteki yapay zekâ hizmetlerine gönderilenler. Kendi ağınızdaki modeller bunu asla almaz."
     },
     "rule": "Ne zaman",
     "rules": {
@@ -15160,6 +15195,21 @@
       "always": "Tüm siteler internet çıkışını görür. Sayfalar onun hızında gelir."
     },
     "codeRefused": "Bir program, bir sitenin onu reddettiğini söylemez: bu seçenekle programlar sunucu üzerinden çıkar.",
+    "dailyRefused": "Bu seçimle e-posta, takvimler ve modeller her zaman internet çıkışını kullanır: bir adresin reddedildiğini asla söylemezler.",
+    "perUse": "Her biri için ne zaman kullanılacağını seçin",
+    "sameRule": "Tümü için seçildiği gibi",
+    "whenOf": "{name} için ne zaman kullanılacağı",
+    "ownShort": "Her biri kendi seçimiyle",
+    "onFailure": "Çalışmayı durdurursa",
+    "onFailures": {
+      "stop": "Durdurun ve nedenini söyleyin",
+      "server": "Onsuz devam edin"
+    },
+    "onFailureHint": {
+      "stop": "Sunucu tarafından onun yerine hiçbir şey gönderilmez.",
+      "server": "Bragnan sunucu üzerinden çıkar, sunucunun adresi o zaman görülür ve bir an sonra çıkış yolunu yeniden dener."
+    },
+    "keepGoing": "Çıkış yolu durursa e-postanız, takvimleriniz veya modelleriniz de onunla birlikte durur. “{choice}” bunların çalışmaya devam etmesini sağlar.",
     "sites": "Siteler",
     "sitesHint": "Her satıra bir tane. Bir sitenin altındakiler de sayılır: shop.example.com ile example.com.",
     "sitesShort": "{count, plural, one {# site için} other {# site için}}",
@@ -15225,6 +15275,10 @@
       "open": "GitHub'ı aç"
     },
     "careful": "İkisi de herkese açıktır: oraya asla parola, anahtar veya özel bir konuşma koymayın. Bir güvenlik sorunu mu buldunuz? <private>Özel olarak bildirin</private>.",
+    "follow": {
+      "title": "Bragnan'ı takip edin",
+      "intro": "Projeyle ilgili haberler ve başkalarının onunla neler yaptığı."
+    },
     "sponsor": {
       "title": "Bragnan'ı destekle",
       "intro": "Bragnan ücretsiz ve açık kaynaklıdır. İşinize yarıyorsa, GitHub Sponsors üzerinden onu geliştiren kuruluş NDNCI'ye bir kez veya her ay bağış yapabilirsiniz.",

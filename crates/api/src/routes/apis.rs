@@ -443,6 +443,7 @@ impl Way {
         state: &AppState,
         ctx: &AuthContext,
         target: &Target,
+        refused_at: Option<&str>,
         key: &Chosen<'_>,
     ) -> Result<Checked, Error> {
         let private = &state.cfg.api_private;
@@ -455,7 +456,7 @@ impl Way {
             return Ok(Checked::Failed("way_out"));
         }
         let opened = key.open(state, ctx, &target.auth).await?;
-        let first = connect::check(target, opened, None, self.net(private)).await;
+        let first = connect::check(target, refused_at, opened, None, self.net(private)).await;
         let Some(spare) = self
             .spare
             .take()
@@ -468,7 +469,23 @@ impl Way {
             return Ok(Checked::Failed("way_out"));
         }
         let opened = key.open(state, ctx, &target.auth).await?;
-        Ok(connect::check(target, opened, None, self.net(private)).await)
+        Ok(connect::check(target, refused_at, opened, None, self.net(private)).await)
+    }
+
+    /// The same key, sent the way the service at this address wants it, once the API refused it as `setup`
+    /// sends it: the setup to keep when it works so.
+    async fn sent_otherwise(
+        &mut self,
+        state: &AppState,
+        ctx: &AuthContext,
+        setup: &Setup,
+        key: &Chosen<'_>,
+    ) -> Option<Setup> {
+        let private = &state.cfg.api_private;
+        let other = setup.signed_as_its_service(private)?;
+        let target = other.target(private).ok()?;
+        let tried = self.check(state, ctx, &target, None, key).await;
+        matches!(tried, Ok(Checked::Works)).then_some(other)
     }
 }
 
@@ -545,13 +562,21 @@ fn document_field(document: &Option<String>) -> &'static str {
 async fn prepare(
     state: &AppState,
     ctx: &AuthContext,
-    setup: Setup,
+    mut setup: Setup,
     document: Option<String>,
     key: &Chosen<'_>,
+    current: Option<&Connection>,
     written: &[ListedOperation],
 ) -> Result<Prepared, Error> {
     let private = &state.cfg.api_private;
-    let target = setup.target(private)?;
+    let mut target = setup.target(private)?;
+    // Where this API, at the same address, refused a key before.
+    let refused_at = current
+        .filter(|c| {
+            let before = c.setup.as_ref().and_then(|s| shown_target(s));
+            target.check.is_none() && before.is_some_and(|b| b.base_url == target.base_url)
+        })
+        .and_then(|c| c.refused_path.as_deref());
     // Where what does not answer is corrected.
     let address = match &setup {
         Setup::Service { address: Some(_), .. } => "address",
@@ -562,7 +587,17 @@ async fn prepare(
         _ => address,
     };
     let mut way = Way::of(state, ctx).await?;
-    let status = match way.check(state, ctx, &target, key).await? {
+    let mut checked = way.check(state, ctx, &target, refused_at, key).await?;
+    if checked == Checked::Failed("unauthorized")
+        && let Some(other) = way.sent_otherwise(state, ctx, &setup, key).await
+    {
+        target = other.target(private)?;
+        setup = other;
+        checked = Checked::Works;
+    }
+    let status = match checked {
+        // Refused at an address nobody gave: it may ask for more than this key opens. Kept, and shown so.
+        Checked::Failed(code @ "unauthorized") if refused_at.is_some() => code,
         Checked::Failed(code @ ("unauthorized" | "login_needed" | "empty_key" | "not_a_header")) => {
             let field = if key.typed.is_some() {
                 "key.secret"
@@ -741,7 +776,7 @@ pub async fn create(
         secret_id: body.secret_id,
     };
     let (setup, title, document) = described(&state, &ctx, body.setup).await?;
-    let prepared = prepare(&state, &ctx, setup, document, &key, &[]).await?;
+    let prepared = prepare(&state, &ctx, setup, document, &key, None, &[]).await?;
     let title = title.or_else(|| prepared.found.as_ref().ok().and_then(|f| f.title.clone()));
     let target = prepared.setup.target(&state.cfg.api_private)?;
     let known = match &prepared.setup {
@@ -809,7 +844,7 @@ pub async fn update(
             None => (in_use.clone(), None),
         };
         let key = kept_key(&body.key, body.secret_id, &current, Some(&in_use), &setup)?;
-        let p = prepare(&state, &ctx, setup, document, &key, &[]).await?;
+        let p = prepare(&state, &ctx, setup, document, &key, Some(&current), &[]).await?;
         prepared = Some((p, key));
     }
     let mut tx = state.db.scoped(ctx.scope()).await?;
@@ -901,6 +936,7 @@ pub async fn approve(
         proposal.setup.clone(),
         None,
         &key,
+        Some(&current),
         &proposal.operations,
     )
     .await?;
@@ -972,11 +1008,23 @@ pub async fn check(
         typed: None,
         secret_id: current.secret_id,
     };
+    let mut corrected = None;
     let (status, found) = match &target {
         Err(_) => (Checked::Failed("not_allowed"), None),
-        Ok(target) => match way.check(&state, &ctx, target, &key).await {
+        Ok(target) => match way
+            .check(&state, &ctx, target, current.refused_path.as_deref(), &key)
+            .await
+        {
             Err(_) => (Checked::Failed("no_key"), None),
-            Ok(status) => {
+            Ok(mut status) => {
+                if status == Checked::Failed("unauthorized") {
+                    corrected = way.sent_otherwise(&state, &ctx, setup, &key).await;
+                }
+                if corrected.is_some() {
+                    status = Checked::Works;
+                }
+                let again_with = corrected.as_ref().and_then(|s| s.target(private).ok());
+                let target = again_with.as_ref().unwrap_or(target);
                 // A document given as a file, or operations the assistant wrote, are not read again.
                 let again = target.kind == Kind::Graphql
                     || target.openapi_url.is_some()
@@ -993,7 +1041,15 @@ pub async fn check(
         },
     };
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    store::record_check(&mut tx, id, status.status()).await?;
+    if let Some(to) = &corrected {
+        store::correct(&mut tx, ctx.scope(), id, setup, to).await?;
+    }
+    // An answer that proves nothing does not take back a refusal.
+    let status = match status {
+        Checked::Answers if current.status == "unauthorized" => "unauthorized",
+        other => other.status(),
+    };
+    store::record_check(&mut tx, id, status).await?;
     match found {
         Some(Ok(f)) => {
             let source = match &target {

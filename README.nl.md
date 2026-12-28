@@ -306,15 +306,18 @@ kwetsbaarheden privé, zoals beschreven in [SECURITY.md](SECURITY.md).
 functie, modellen en kosten, back-ups en herstel, apparaten koppelen, apps schrijven, de API, beveiliging
 en architectuur. De bronbestanden staan in [`docs/`](docs); `make docs-dev` serveert ze lokaal.
 
-<!-- from adb58dea2bde -->
-## Gemeenschap
+<!-- from 291032325f74 -->
+## Community
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: stel een vraag, krijg hulp bij een installatie, laat zien wat je hebt gemaakt.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: meld een bug of stel een idee voor. Een beveiligingsprobleem verloopt via
-  [SECURITY.md](SECURITY.md), nooit via een openbare issue.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: doneer eenmalig of elke maand aan NDNCI, de organisatie die Bragnan maakt, als je er iets aan hebt.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: praat over Bragnan met mensen die het gebruiken.
+- **[X](https://x.com/bragnan_)** en **[Facebook](https://www.facebook.com/bragnan.agent)**: het nieuws over het project.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: meld een bug of stel een idee voor. Een beveiligingsprobleem gaat via
+  [SECURITY.md](SECURITY.md), nooit via een openbaar issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: geef één keer of elke maand aan NDNCI, de organisatie die
+  Bragnan maakt, als het nuttig voor je is.
 
-In de app vind je alle drie onder **Mijn Bragnan → Ondersteuning**.
+In de app staan ze allemaal onder **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Bijdragen

@@ -33,7 +33,10 @@ export function MonthNav({
           <IconChevronLeft size={16} />
         </ActionIcon>
       </Tooltip>
-      <h3 id={id} className="m-0 min-w-[10rem] text-center text-sm font-semibold first-letter:uppercase">
+      <h3
+        id={id}
+        className="m-0 min-w-[10rem] text-center text-sm font-semibold [&:not(:lang(ka))]:first-letter:uppercase"
+      >
         {format.dateTime(utc(`${month}-01`), { month: "long", year: "numeric", timeZone: "UTC" })}
       </h3>
       <Tooltip label={t("next")}>

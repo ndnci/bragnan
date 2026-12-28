@@ -78,6 +78,18 @@ pub enum Auth {
 }
 
 impl Auth {
+    /// How the key leaves, for the assistant: without the key.
+    pub fn told(&self) -> String {
+        match self {
+            Auth::None => "without a key".into(),
+            Auth::Bearer => "as `Authorization: Bearer <key>`".into(),
+            Auth::Basic { .. } => "as a user name and a password (Basic)".into(),
+            Auth::Header { name, prefix } => format!("as `{name}: {}<key>`", Auth::sent_prefix(prefix)),
+            Auth::Query { name, .. } => format!("in the address, as `{name}=<key>`"),
+            Auth::Oauth2 { .. } => "as a token exchanged for the client ID and secret (OAuth 2)".into(),
+        }
+    }
+
     /// The word before a key in a header as it is sent: a word (`Bot`) is set apart from the key by a
     /// space, which people leave out; `key=` is not.
     pub fn sent_prefix(prefix: &str) -> String {
@@ -173,6 +185,66 @@ pub struct Custom {
     pub test_path: Option<String>,
 }
 
+impl Custom {
+    /// The ready-made service at this address: its rules, when it is the same kind of API.
+    fn known(&self) -> Option<(Setup, Target)> {
+        let (service, address) = services::at(&self.base_url)?;
+        let target = service.target(address.as_deref()).ok()?;
+        let setup = Setup::Service {
+            service: service.id.clone(),
+            address,
+        };
+        (target.kind == self.kind).then_some((setup, target))
+    }
+
+    /// What tells whether a key works at this address, when Bragnan knows the service there and calls it with
+    /// the headers it needs.
+    fn known_check(&self) -> Option<services::Check> {
+        let (_, target) = self.known()?;
+        let sent = |name: &String| self.headers.keys().any(|h| h.eq_ignore_ascii_case(name));
+        target.check.filter(|_| target.headers.keys().all(sent))
+    }
+}
+
+impl Setup {
+    /// The ready-made service at the address of a description made by hand, or its way of signing in when the
+    /// description says more than the service does. Anything else stays as it is.
+    pub fn or_ready_made(self) -> Setup {
+        let Setup::Custom(c) = self else {
+            return self;
+        };
+        let Some((service, target)) = c.known() else {
+            return Setup::Custom(c);
+        };
+        let more = c.openapi_url.is_some()
+            || c.test_path.is_some()
+            || c.headers.keys().any(|h| !target.headers.contains_key(h));
+        if more {
+            Setup::Custom(Custom {
+                auth: target.auth,
+                ..c
+            })
+        } else {
+            service
+        }
+    }
+
+    /// The same connection, its key sent the way the service at its address wants it. `None` when it is sent
+    /// so already, and when the key would go somewhere it does not go today.
+    pub fn signed_as_its_service(&self, private: &[String]) -> Option<Setup> {
+        let Setup::Custom(c) = self else {
+            return None;
+        };
+        let (_, target) = c.known()?;
+        let other = Setup::Custom(Custom {
+            auth: target.auth,
+            ..c.clone()
+        });
+        let (today, then) = (self.target(private).ok()?, other.target(private).ok()?);
+        (today.auth != then.auth && today.key_stays_with(&then)).then_some(other)
+    }
+}
+
 /// A connection's rules, ready to use.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Target {
@@ -213,7 +285,8 @@ impl Setup {
                     .map(|path| services::Check::Rest {
                         method: "GET".into(),
                         path: path.to_owned(),
-                    }),
+                    })
+                    .or_else(|| c.known_check()),
                 operations: Vec::new(),
             },
         };

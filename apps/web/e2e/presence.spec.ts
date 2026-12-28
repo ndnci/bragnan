@@ -1179,11 +1179,15 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   // The arrow says how long the answer counts, and for what.
   await card.getByRole("button", { name: "For longer" }).click();
   const longer = page.getByTestId("approval-longer");
+  await expect(longer.getByRole("group").first()).toContainText("Delete a task");
   await expect(longer.getByRole("menuitem")).toHaveText([
     /^This time/,
-    /^Until this request ends.*Delete a task/,
+    /^Until this request ends/,
     /^For an hour/,
     /^Always.*Permissions/,
+    // Everything, whatever the action: never for good.
+    /^Until this request ends/,
+    /^For an hour/,
   ]);
   await longer.getByRole("menuitem", { name: /^Always/ }).click();
   await expect(card).toHaveCount(0);
@@ -1245,7 +1249,10 @@ test("second opinion: an allowed action that does not fit what was asked is put 
   const asked = page.getByTestId("approval-card");
   await expect(asked).toBeVisible({ timeout: 30_000 });
   await expect(asked.getByTestId("approval-why")).toContainText("Nobody asked for this.");
-  await expect(asked.getByRole("button", { name: "For longer" })).toHaveCount(0);
+  await asked.getByRole("button", { name: "For longer" }).click();
+  await expect(page.getByTestId("approval-longer")).toContainText("No second look before this");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menuitem", { name: /^Always/ })).toBeHidden();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/second-opinion-asks.png" });
   await asked.getByRole("button", { name: "Refuse", exact: true }).click();
@@ -1329,7 +1336,10 @@ test("tools: similar actions ask on one card, answered one by one or at once, fo
   await expect(card.getByRole("listitem")).toHaveCount(2);
   await page.screenshot({ path: "e2e/.results/approvals-together.png" });
   await card.getByRole("button", { name: "For longer" }).click();
-  await page.getByRole("menuitem", { name: /^For an hour/ }).click();
+  await page
+    .getByRole("menuitem", { name: /^For an hour/ })
+    .first()
+    .click();
   await expect(card).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   const gone = async (id: string) => (await page.request.get(`/api/v1/tasks/${id}`)).status();
@@ -8031,7 +8041,8 @@ test("apis: connect one with a key of the vault, let it change things, and decid
   await add.getByRole("textbox", { name: /^Address of the API/ }).fill(`${api.origin}/v1`);
   await add.getByLabel("Key", { exact: true }).last().fill("wrong");
   await add.getByRole("button", { name: "Check and connect" }).click();
-  await expect(add).toContainText("The API refused this key.");
+  await expect(add).toContainText("The API refused this key: it is wrong or expired");
+  await expect(add).toContainText("Compare “How the key is sent” with its documentation.");
   await page.screenshot({ path: "e2e/.results/apis-add.png" });
   await add.getByLabel("Key", { exact: true }).last().fill(key);
   await add.getByRole("textbox", { name: /^Name/ }).fill("Garden");

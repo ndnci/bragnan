@@ -283,15 +283,17 @@ bildirin, [SECURITY.md](SECURITY.md) faylında təsvir edildiyi kimi.
 
 **<https://docs.bragnan.com>**: quraşdırma, qurulum asistenti, hər bir xüsusiyyət üçün təlimatlar, modellər və xərclər, ehtiyat nüsxələr və bərpalar, cihazları cütləşdirmə, tətbiqlər yazmaq, API, təhlükəsizlik və arxitektura. Mənbələr [`docs/`](docs) qovluğundadır; `make docs-dev` onları lokal olaraq təqdim edir.
 
-<!-- from adb58dea2bde -->
+<!-- from 291032325f74 -->
 ## İcma
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: sual verin, quraşdırma ilə bağlı kömək alın, hazırladıqlarınızı göstərin.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: xəta bildirin və ya ideya təklif edin. Təhlükəsizlik problemi
-  [SECURITY.md](SECURITY.md) səhifəsi vasitəsilə bildirilir, heç vaxt ictimai issue kimi deyil.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: sizə faydalıdırsa, Bragnan-ı hazırlayan NDNCI təşkilatına bir dəfə və ya hər ay ianə edin.
+- **[Discord](https://discord.gg/mxJagshw8j)**: sual verin, quraşdırma ilə bağlı kömək alın, hazırladığınızı göstərin.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: Bragnan haqqında ondan istifadə edənlərlə danışın.
+- **[X](https://x.com/bragnan_)** və **[Facebook](https://www.facebook.com/bragnan.agent)**: layihənin xəbərləri.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: xəta barədə məlumat verin və ya ideya təklif edin. Təhlükəsizlik problemi
+  [SECURITY.md](SECURITY.md) vasitəsilə bildirilməlidir, heç vaxt ictimai issue vasitəsilə bildirilməməlidir.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: sizə faydalıdırsa, Bragnanı hazırlayan NDNCI təşkilatına bir dəfəlik və ya hər ay dəstək verin.
 
-Tətbiqdə hər üçü **Mənim Bragnan → Dəstək** bölməsində yerləşir.
+Tətbiqdə onların hamısı **My Bragnan → Dəstək** bölməsindədir.
 
 <!-- from 0d743703ccfd -->
 ## Töhfə vermək

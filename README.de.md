@@ -288,15 +288,17 @@ Schwachstellen vertraulich, wie in [SECURITY.md](SECURITY.md) beschrieben.
 Funktion, Modelle und Kosten, Backups und Wiederherstellungen, Geräte koppeln, Apps schreiben, die API, Sicherheit
 und Architektur. Die Quellen sind in [`docs/`](docs); `make docs-dev` stellt sie lokal bereit.
 
-<!-- from adb58dea2bde -->
+<!-- from 291032325f74 -->
 ## Community
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: Stelle eine Frage, hol dir Hilfe bei der Installation oder zeig, was du gebaut hast.
+- **[Discord](https://discord.gg/mxJagshw8j)**: Stell eine Frage, hol dir Hilfe bei der Installation und zeig, was du gemacht hast.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: Tausch dich mit anderen, die es nutzen, über Bragnan aus.
+- **[X](https://x.com/bragnan_)** und **[Facebook](https://www.facebook.com/bragnan.agent)**: die Neuigkeiten aus dem Projekt.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: Melde einen Fehler oder schlag eine Idee vor. Ein Sicherheitsproblem meldest du über
-  [SECURITY.md](SECURITY.md), niemals über ein öffentliches Issue.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Spende einmalig oder jeden Monat an NDNCI, die Organisation, die Bragnan entwickelt, wenn es dir nützt.
+  [SECURITY.md](SECURITY.md), niemals in einem öffentlichen Issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Spende einmalig oder monatlich an NDNCI, die Organisation, die Bragnan entwickelt, wenn es dir hilft.
 
-In der App findest du alle drei unter **Mein Bragnan → Support**.
+In der App findest du sie alle unter **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Mitwirken

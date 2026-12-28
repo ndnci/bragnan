@@ -5,8 +5,9 @@
 //!   only. A member's own comes first.
 //! - It says what goes through it ([`Use`]) and when ([`Rule`]): always, for a list of sites, or once more
 //!   when a site refuses the server's address.
-//! - The egress guard decides before it, and nothing goes directly in place of one that fails
-//!   (`bragnan_net::way_out`).
+//! - Each use can have a rule of its own.
+//! - The egress guard decides before it, and nothing goes directly in place of one that fails, unless the person
+//!   chose it ([`OnFailure`], `bragnan_net::way_out`).
 //! - Its password, its WireGuard file or its key are sealed with the envelope encryption, and never leave
 //!   the server.
 
@@ -21,7 +22,10 @@ pub use bragnan_tunnels::Device;
 pub use bragnan_tunnels::client::{Closed, Tunnels};
 pub use check::look;
 pub use refused::{Refused, by_address};
-pub use store::{Changes, New, Picked, Seen, WayOut, checked, create, delete, get, list, one, pick, update};
+pub use store::{
+    Changes, New, OwnRules, Picked, Seen, WayOut, checked, create, delete, get, list, one, pick, set_tunnels,
+    update,
+};
 
 /// AAD purpose of the sealed secret (also listed for key rotation).
 pub const SECRET_PURPOSE: &str = "way_out.secret";
@@ -74,10 +78,18 @@ words! {
         Pages = "pages",
         /// The assistant's browser.
         Browser = "browser",
+        /// Searches on the web and of scientific papers.
+        Searches = "searches",
         /// APIs the person connected.
         Apis = "apis",
         /// Programs of the code sandbox that are allowed some network.
         Code = "code",
+        /// Mail servers and the calls of mail services.
+        Mail = "mail",
+        /// Calendars and contacts.
+        Calendars = "calendars",
+        /// Models of a service on the internet; never those of the person's own network.
+        Models = "models",
     }
 }
 
@@ -89,6 +101,34 @@ words! {
         Sites = "sites",
         /// Once more by it, when a site refuses the server's address.
         Refused = "refused",
+    }
+}
+
+words! {
+    /// What becomes of a request when the way out lets nothing through.
+    #[schema(as = WayOutOnFailure)]
+    OnFailure {
+        /// It fails and says why.
+        Stop = "stop",
+        /// It goes out by the server, which the site then sees.
+        Server = "server",
+    }
+}
+
+impl Use {
+    /// Whether what goes out this way learns that a site refused the server's address, and can be sent once more.
+    /// Of the others, a program goes out by the server with [`Rule::Refused`], as nothing tells it apart; mail,
+    /// calendars and models, chosen one by one, always take the way out.
+    pub fn tells(self) -> bool {
+        matches!(self, Use::Pages | Use::Browser | Use::Searches | Use::Apis)
+    }
+
+    /// The rule it follows, from the one of the way out and its own.
+    pub fn rule(self, of_all: Rule, own: Option<Rule>) -> Rule {
+        match own.unwrap_or(of_all) {
+            Rule::Refused if !self.tells() && self != Use::Code => Rule::Always,
+            rule => rule,
+        }
     }
 }
 
@@ -128,16 +168,31 @@ mod tests {
 
     #[test]
     fn words_are_those_of_the_database() {
-        let sql = include_str!("../../db/migrations/20270413000001_ways_out.sql");
+        let sql = [
+            include_str!("../../db/migrations/20270413000001_ways_out.sql"),
+            include_str!("../../db/migrations/20270705000002_ways_out_for_everything.sql"),
+        ]
+        .concat();
         for w in Kind::ALL
             .iter()
             .map(|k| k.as_str())
             .chain(Use::ALL.iter().map(|k| k.as_str()))
             .chain(Rule::ALL.iter().map(|k| k.as_str()))
+            .chain(OnFailure::ALL.iter().map(|k| k.as_str()))
         {
             assert!(sql.contains(&format!("'{w}'")), "{w}");
         }
         assert_eq!(Kind::parse("wireguard"), Some(Kind::Wireguard));
-        assert_eq!(Use::parse("mail"), None);
+        assert_eq!(Use::parse("files"), None);
+    }
+
+    #[test]
+    fn what_cannot_tell_a_refusal_takes_the_way_out_once_chosen() {
+        assert_eq!(Use::Pages.rule(Rule::Refused, None), Rule::Refused);
+        assert_eq!(Use::Pages.rule(Rule::Refused, Some(Rule::Always)), Rule::Always);
+        assert_eq!(Use::Models.rule(Rule::Refused, None), Rule::Always);
+        assert_eq!(Use::Models.rule(Rule::Always, Some(Rule::Sites)), Rule::Sites);
+        // Programs went out by the server with this rule before the others could be chosen.
+        assert_eq!(Use::Code.rule(Rule::Refused, None), Rule::Refused);
     }
 }

@@ -472,7 +472,7 @@ async fn a_key_is_sent_with_the_word_before_it_and_really_tried() {
     assert_eq!(api.calls().len(), before + 1, "a check is a request");
     let id = v["id"].as_str().unwrap().parse().unwrap();
     let scope = i.scope().await;
-    bragnan_apis::store::record_use(&i.db, scope, id, 404)
+    bragnan_apis::store::record_use(&i.db, scope, id, 404, None)
         .await
         .unwrap();
     let (_, all) = i.ask("GET", "/api/v1/apis", Value::Null).await;
@@ -481,7 +481,7 @@ async fn a_key_is_sent_with_the_word_before_it_and_really_tried() {
         one.unwrap()["status"].as_str().unwrap().to_owned()
     };
     assert_eq!(status(&all), "answers");
-    bragnan_apis::store::record_use(&i.db, scope, id, 200)
+    bragnan_apis::store::record_use(&i.db, scope, id, 200, None)
         .await
         .unwrap();
     let (_, all) = i.ask("GET", "/api/v1/apis", Value::Null).await;
@@ -532,4 +532,87 @@ async fn a_new_key_takes_the_place_of_the_old_one_in_the_vault() {
     assert_eq!(s, StatusCode::OK, "{v}");
     assert_ne!(v["key"]["id"], secret);
     assert_eq!(i.count("secrets").await, 2);
+}
+
+#[tokio::test]
+async fn a_refusal_is_not_taken_back_by_an_answer_that_proves_nothing() {
+    let api = testing::start(KEY).await;
+    let i = instance(api.origin.clone()).await;
+    let setup = json!({ "base_url": format!("{}/silent", api.origin), "auth": { "as": "bearer" } });
+    let new = json!({ "name": "Silent", "setup": setup, "key": { "secret": KEY } });
+    let (_, v) = i.ask("POST", "/api/v1/apis", new).await;
+    assert_eq!(v["status"], "answers", "{v}");
+    let uri = format!("/api/v1/apis/{}", v["id"].as_str().unwrap());
+    let id = v["id"].as_str().unwrap().parse().unwrap();
+    let scope = i.scope().await;
+    let used = async |status: u16, read: Option<&str>| {
+        bragnan_apis::store::record_use(&i.db, scope, id, status, read)
+            .await
+            .unwrap();
+    };
+    let check = async || {
+        let (_, v) = i.ask("POST", &format!("{uri}/check"), Value::Null).await;
+        v["status"].as_str().unwrap().to_owned()
+    };
+
+    // Refused while it changed something: nothing can be read again, and its address says nothing.
+    used(401, None).await;
+    assert_eq!(check().await, "unauthorized");
+    // Refused while it read: the same place tells.
+    api.change_key("another-key");
+    used(401, Some("/notes?limit=3")).await;
+    assert_eq!(check().await, "unauthorized");
+    api.change_key(KEY);
+    assert_eq!(check().await, "ok");
+    assert_eq!(api.calls(), ["GET /silent/notes"]);
+
+    // A key refused there does not keep the person from saving: they see it at once.
+    let wrong = json!({ "key": { "secret": "nk-wrong" } });
+    let (s, v) = i.ask("PATCH", &uri, wrong).await;
+    assert_eq!(
+        (s, v["status"].as_str()),
+        (StatusCode::OK, Some("unauthorized")),
+        "{v}"
+    );
+    // At another address, nothing of it counts.
+    let moved = json!({ "setup": { "base_url": format!("{}/silent/", api.origin.replace("127.0.0.1", "localhost")),
+                                   "auth": { "as": "none" } } });
+    let (_, v) = i.ask("PATCH", &uri, moved).await;
+    assert_ne!(v["status"], "unauthorized", "{v}");
+}
+
+#[tokio::test]
+async fn a_known_service_gets_its_key_the_way_it_wants_it() {
+    let api = testing::start(KEY).await;
+    let i = instance(api.origin.clone()).await;
+    let bearer = json!({ "base_url": format!("{}/bot", api.origin), "auth": { "as": "bearer" } });
+    let new = json!({ "name": "Bot", "setup": bearer, "key": { "secret": KEY } });
+    // Nobody knows this address yet: the key looks wrong.
+    let (s, _) = i.ask("POST", "/api/v1/apis", new.clone()).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let mut as_bot = new.clone();
+    as_bot["setup"]["auth"] = json!({ "as": "header", "name": "Authorization", "prefix": "Bot" });
+    let (_, v) = i.ask("POST", "/api/v1/apis", as_bot).await;
+    let uri = format!("/api/v1/apis/{}", v["id"].as_str().unwrap());
+    // A connection that somebody described wrongly, before Bragnan knew the service.
+    sqlx::query("UPDATE api_connections SET setup = jsonb_set(setup, '{auth}', '{\"as\": \"bearer\"}')")
+        .execute(i.db.system())
+        .await
+        .unwrap();
+    api.becomes_known();
+
+    let (_, v) = i.ask("POST", &format!("{uri}/check"), Value::Null).await;
+    assert_eq!(v["status"], "ok", "{v}");
+    assert_eq!(v["setup"]["auth"]["prefix"], "Bot ", "kept as it works: {v}");
+    // A new one is right from the start, and a wrong key stays a wrong key.
+    let (s, v) = i.ask("POST", "/api/v1/apis", new.clone()).await;
+    assert_eq!(
+        (s, &v["setup"]["auth"]["prefix"]),
+        (StatusCode::CREATED, &json!("Bot ")),
+        "{v}"
+    );
+    let mut wrong = new;
+    wrong["key"]["secret"] = json!("nk-wrong");
+    let (_, v) = i.ask("POST", "/api/v1/apis", wrong).await;
+    assert_eq!(refused(&v), ("key.secret", "unauthorized"), "{v}");
 }

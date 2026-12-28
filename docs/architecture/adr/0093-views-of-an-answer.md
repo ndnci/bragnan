@@ -64,3 +64,9 @@ every stored answer would depend on Mantine, and the phone app has no Mantine.
   answer, can load nothing by itself, and its links are links: it is worth no more than the text it
   replaces.
 - Answers with views cost more tokens than a sentence; the instructions say that a short answer needs none.
+
+## Addendum (2026-12-28): a proposed answer asks for what it needs
+A choice such as "I give you my email" sent its own words and nothing else: the person thought they would be asked, the assistant waited for an address. A choice
+now says what it needs (`asks`, the fields of a form). They open under it once it is pressed, all of them needed unless it says otherwise, and the message holds
+the words and what was given. A model may still forget it: its instructions tell it to ask with a form when a message gives something that is not there.
+Buttons of chat apps open no field: there, that second way is the one.

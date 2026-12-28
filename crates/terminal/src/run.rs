@@ -26,6 +26,8 @@ pub struct Approval {
     pub service: Option<(String, bool)>,
     /// Asked because of an address that nobody gave: a longer answer is about any address.
     pub address: bool,
+    /// Asked because of a doubt: a longer answer means no second look.
+    pub doubt: bool,
     pub site: Option<String>,
     /// Why it asks beyond its own rule, when that needs care.
     pub why: Option<String>,
@@ -71,6 +73,7 @@ impl Approval {
             can_remember: a["can_remember"] == true,
             service: text(&a["service"]["name"]).map(|name| (name, a["service"]["always"] == true)),
             address: a["reason"] == "unknown_address",
+            doubt: a["reason"] == "second_opinion",
             site: text(&a["site"]),
             why: why(a),
             batch: text(&a["batch_id"]).unwrap_or_else(|| id.clone()),
@@ -546,6 +549,8 @@ pub enum Said {
     Allow(&'static str),
     /// The same for everything of the connected service.
     AllowService(&'static str),
+    /// The same for everything, for a time.
+    AllowAll(&'static str),
     Refuse,
     OneByOne,
 }
@@ -564,6 +569,8 @@ pub fn ways(asked: &[Approval]) -> Vec<(char, String, Said)> {
     if first.can_remember {
         let what = if first.address {
             "any address".to_owned()
+        } else if first.doubt {
+            format!("“{}”, without a second look,", short(&clean(&first.title), 60))
         } else {
             format!("“{}”", short(&clean(&first.title), 60))
         };
@@ -574,7 +581,7 @@ pub fn ways(asked: &[Approval]) -> Vec<(char, String, Said)> {
         ));
         ways.push(('h', format!("allow {what} for an hour"), Said::Allow("hour")));
         ways.push(('a', format!("always allow {what}"), Said::Allow("always")));
-        if let Some((name, always)) = &first.service {
+        if let Some((name, always)) = first.service.as_ref().filter(|_| !first.doubt) {
             let all = format!("everything with “{}”", short(&clean(name), 60));
             ways.push((
                 'e',
@@ -593,6 +600,13 @@ pub fn ways(asked: &[Approval]) -> Vec<(char, String, Said)> {
                     Said::AllowService("always"),
                 ));
             }
+        }
+        for (key, how, until) in [
+            ('t', "request", "until this request ends"),
+            ('u', "hour", "for an hour"),
+        ] {
+            let all = format!("allow everything that can be allowed one by one {until}");
+            ways.push((key, all, Said::AllowAll(how)));
         }
     }
     if several {
@@ -618,7 +632,7 @@ pub async fn decide_all(client: &mut Client, mut waiting: Vec<Approval>, ink: In
                         None => return Ok(false),
                         // It covers the others too.
                         Some(Said::Allow(how)) if how != "once" => break,
-                        Some(Said::AllowService(_)) => break,
+                        Some(Said::AllowService(_) | Said::AllowAll(_)) => break,
                         Some(_) => {}
                     }
                 }
@@ -694,6 +708,9 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
             Said::Allow(how) => json!({ "approve": true, "remember": how, "all": asked.len() > 1 }),
             Said::AllowService(how) => {
                 json!({ "approve": true, "remember": how, "service": true, "all": asked.len() > 1 })
+            }
+            Said::AllowAll(how) => {
+                json!({ "approve": true, "remember": how, "everything": true, "all": asked.len() > 1 })
             }
             Said::Refuse => json!({ "approve": false, "all": asked.len() > 1 }),
         };
@@ -1001,7 +1018,7 @@ mod tests {
         let asked = json!({ "approval_id": "b", "can_remember": true, "site": "a.example",
                             "reason": "unknown_address" });
         heard(&mut run, "approval.requested", asked);
-        assert_eq!(keys(&run.approvals[1..]), "yrhan");
+        assert_eq!(keys(&run.approvals[1..]), "yrhatun");
         // Beyond this time, it is about any address, not about that site.
         assert!(ways(&run.approvals[1..])[1].1.contains("any address"));
         heard(&mut run, "approval.resolved", json!({ "approval_id": "a" }));
@@ -1010,13 +1027,19 @@ mod tests {
         let mut asked = json!({ "approval_id": "c", "title": "Shop: Change", "risk": "critical", "can_remember": true,
                                 "service": { "name": "Shop", "always": true } });
         heard(&mut run, "approval.requested", asked.clone());
-        // cspell:ignore yrhaefgn yrhaefn
-        assert_eq!(keys(&run.approvals[1..]), "yrhaefgn");
+        // cspell:ignore yrhatun yrhaefgtun yrhaeftun yrhatuon
+        assert_eq!(keys(&run.approvals[1..]), "yrhaefgtun");
         assert!(ways(&run.approvals[1..])[4].1.contains("everything with “Shop”"));
         asked["approval_id"] = json!("d");
         asked["service"]["always"] = json!(false);
+        heard(&mut run, "approval.requested", asked.clone());
+        assert_eq!(keys(&run.approvals[2..]), "yrhaeftun");
+        // After a doubt, the service is not the question.
+        asked["approval_id"] = json!("e");
+        asked["reason"] = json!("second_opinion");
         heard(&mut run, "approval.requested", asked);
-        assert_eq!(keys(&run.approvals[2..]), "yrhaefn");
+        assert_eq!(keys(&run.approvals[3..]), "yrhatun");
+        assert!(ways(&run.approvals[3..])[3].1.contains("without a second look"));
     }
 
     #[test]
@@ -1029,7 +1052,7 @@ mod tests {
         let mine = listed(&waiting, Some("r"));
         assert_eq!(mine.iter().map(|a| a.id.as_str()).collect::<Vec<_>>(), ["a", "b"]);
         let ways = ways(&mine);
-        assert_eq!(ways.iter().map(|w| w.0).collect::<String>(), "yrhaon");
+        assert_eq!(ways.iter().map(|w| w.0).collect::<String>(), "yrhatuon");
         assert_eq!(ways[0].1, "allow these");
         assert_eq!(listed(&waiting, None).len(), 3);
     }

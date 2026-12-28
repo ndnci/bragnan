@@ -87,7 +87,15 @@ export default defineConfig({
     i18nRouting: false,
     logo: "/logo.png",
     search: { provider: "local" },
-    socialLinks: repo ? [{ icon: "github", link: repo }] : [],
+    socialLinks: repo
+      ? [
+          { icon: "github", link: repo },
+          { icon: "discord", link: "https://discord.gg/mxJagshw8j" },
+          { icon: "reddit", link: "https://www.reddit.com/r/bragnan/" },
+          { icon: "x", link: "https://x.com/bragnan_" },
+          { icon: "facebook", link: "https://www.facebook.com/bragnan.agent" },
+        ]
+      : [],
     editLink: repo ? { pattern: `${repo}/edit/main/docs/:path` } : undefined,
     footer: { message: "Apache-2.0 licensed." },
   },

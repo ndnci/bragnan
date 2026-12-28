@@ -148,9 +148,11 @@ impl Instance {
             .execute(self.db.system())
             .await
             .unwrap();
-        sync::due(&self.db, &self.envelope, &self.settings, 10)
-            .await
-            .unwrap()
+        sync::due(&self.db, &self.envelope, 10, |_| async {
+            Ok(self.settings.clone())
+        })
+        .await
+        .unwrap()
     }
 }
 

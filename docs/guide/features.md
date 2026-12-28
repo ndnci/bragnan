@@ -22,6 +22,13 @@ same kind, for example any address and not only the one shown. **My Bragnan → 
 take back. Critical actions ask one by one, every time.
 ([ADR-0117](../architecture/adr/0117-approvals-in-one-go.md))
 
+When Bragnan asks because a [second look](autonomy.md) had a doubt, the longer answers say that this action needs no second look: until this request
+ends, for an hour, or always. It still asks before a secret leaves, or after a text made to steer it.
+
+The last part of the arrow is **Everything, whatever the action**: until this request ends, or for an hour. Bragnan then does by itself whatever you could have
+allowed one by one, and nothing gets a second look. It still asks before it pays, uses a secret of your vault, deletes for good or acts on your computer, about
+what you set to **ask first**, and when what it read tried to steer it. For good, that is [Autonomy](autonomy.md).
+
 For an action of a **service you connected** (MCP), the same arrow has a second part, **Everything with** that service: until this
 request ends, for an hour, or always. "Always" leaves out the actions that the service itself says destroy something: allow these
 by themselves, if you want to. Bragnan still asks about what you set to **ask first** in Permissions, about a secret that would
@@ -297,6 +304,8 @@ its last message, or at once. Until then it keeps a card of its own look beside 
 You do not have to know what Bragnan can do, nor when to choose it. **When something would help, it says so, with a button:**
 
 - **Under an answer**: think longer about a hard question, ask other models when you are still not satisfied, or start a deep research.
+- **When you ask again and again**: nearly the same thing on three different days could come by itself, at the hour you choose. Bragnan proposes it
+  once, and the [automation](../operations/automations.md) starts only when you approve it.
 - **Under your message**: when you write that it is urgent while other requests of yours work, let this one go first.
 
 Nothing happens until you press, and most answers have no advice at all. The button sends a new message in the same conversation: what Bragnan

@@ -49371,6 +49371,10 @@
           "approve": {
             "type": "boolean"
           },
+          "everything": {
+            "type": "boolean",
+            "description": "`remember` (`request` or `hour`) counts for whatever could be allowed one by one. What spends, uses a secret,\ndeletes for good or asks every time still asks."
+          },
           "remember": {
             "type": [
               "string",
@@ -59863,6 +59867,19 @@
           },
           "label": {
             "type": "string"
+          },
+          "on_failure": {
+            "$ref": "#/components/schemas/WayOutOnFailure"
+          },
+          "own_rules": {
+            "type": "object",
+            "description": "The uses that have a rule of their own: `{\"models\": \"always\"}`.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WayOutRule"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           },
           "port": {
             "type": [
@@ -72993,7 +73010,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "`addresses` (opening an address nobody gave), `tool`, or `service` (everything of a connected service)."
+            "description": "`addresses` (opening an address nobody gave), `tool`, `service` (everything of a connected service),\n`doubt` (no second look before a tool) or `everything`."
           },
           "title": {
             "type": [
@@ -73006,7 +73023,7 @@
               "string",
               "null"
             ],
-            "description": "The tool, and its title, for `tool`. For `service`, the title is the name of the service."
+            "description": "The tool, and its title, for `tool` and `doubt`. For `service`, the title is the name of the service."
           }
         }
       },
@@ -75612,7 +75629,9 @@
           "has_secret",
           "uses",
           "rule",
+          "own_rules",
           "sites",
+          "on_failure",
           "enabled",
           "status",
           "seen_address",
@@ -75660,6 +75679,19 @@
           },
           "label": {
             "type": "string"
+          },
+          "on_failure": {
+            "$ref": "#/components/schemas/WayOutOnFailure"
+          },
+          "own_rules": {
+            "type": "object",
+            "description": "The uses that have a rule of their own.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WayOutRule"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           },
           "port": {
             "type": [
@@ -75740,6 +75772,28 @@
               "string",
               "null"
             ]
+          },
+          "on_failure": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WayOutOnFailure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "own_rules": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WayOutRule"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           },
           "port": {
             "type": [
@@ -75866,6 +75920,14 @@
           }
         }
       },
+      "WayOutOnFailure": {
+        "type": "string",
+        "description": "What becomes of a request when the way out lets nothing through.",
+        "enum": [
+          "stop",
+          "server"
+        ]
+      },
       "WayOutRule": {
         "type": "string",
         "enum": [
@@ -75880,8 +75942,12 @@
         "enum": [
           "pages",
           "browser",
+          "searches",
           "apis",
-          "code"
+          "code",
+          "mail",
+          "calendars",
+          "models"
         ]
       },
       "WebhookAccepted": {

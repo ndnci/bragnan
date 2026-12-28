@@ -10,7 +10,9 @@ Before a weighty action that nobody is asked about, such as an email where the a
 compares the action with what you asked. When it does not fit, the assistant asks you, and the card says why.
 
 - It only makes the assistant ask **more**, never less. Without a clear yes, you are asked.
-- The request holds your message and the action, without passwords or keys. It has no tool.
+- The request holds your message, up to eight others of yours in the same conversation, and the action, without passwords or keys. It has no tool.
+- Doubts that are not useful can stop. The arrow of **Allow** says that this action needs no second look, until this request ends, for an hour, or always. You can take
+  it back in Permissions. It allows nothing else: the other protections below still ask.
 - It counts in the budget of the request, and the action comes a few seconds later.
 
 Choose where in **My Bragnan → Permissions**, or with `bragnan settings set second-opinion` in a [terminal](../guide/terminal.md):

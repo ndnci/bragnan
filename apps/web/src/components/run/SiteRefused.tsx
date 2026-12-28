@@ -7,7 +7,11 @@ import { useState } from "react";
 import { useCan } from "@/lib/access";
 import { useUpdateWayOut, useWaysOut } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import { ruleOf } from "@bragnan/client/waysOut";
 import { useNotify } from "../panels/ui";
+
+/** What meets a site that refuses. */
+const READS = ["pages", "browser"] as const;
 
 /**
  * Under an answer, a site that refused the address of the server (ADR-0137): the way out the person has and
@@ -30,9 +34,9 @@ export function SiteRefused({ site, onRetry }: { site: string; onRetry?: () => v
         id: w.id,
         body: {
           enabled: true,
-          uses: [...new Set([...w.uses, "pages" as const, "browser" as const])],
+          uses: [...new Set([...w.uses, ...READS])],
           // One kept for some sites gets this one too; the others take it when a site refuses.
-          ...(w.rule === "sites" ? { sites: [...new Set([...w.sites, site])] } : {}),
+          ...(READS.some((u) => ruleOf(w, u) === "sites") ? { sites: [...new Set([...w.sites, site])] } : {}),
         },
       },
       { onSuccess: () => setNow(w.label), onError: notify.error },

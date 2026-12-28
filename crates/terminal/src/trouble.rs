@@ -22,6 +22,9 @@ pub fn plainly(code: &str) -> Option<&'static str> {
         "capability_unsupported" => "This model cannot do what the request needs.",
         "model_without_tools" => "This model cannot use tools, and the request needs some.",
         "model_without_pictures" => "This model does not read pictures.",
+        "way_out" => {
+            "The way out chosen for AI models let nothing through. Check it in My Bragnan, Ways out."
+        }
         _ => return None,
     })
 }

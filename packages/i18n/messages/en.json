@@ -612,7 +612,9 @@
         "until": "Until {date}.",
         "takeBack": "Take back",
         "takeBackOf": "Take back: {action}",
-        "service": "Everything with {service}"
+        "service": "Everything with {service}",
+        "everything": "Everything, whatever the action",
+        "noDoubt": "No second look before this: {action}"
       },
       "find": {
         "words": "Find an action",
@@ -1675,6 +1677,7 @@
       "invalid_country": "Choose a country in the list.",
       "auth_failed": "The server refused this user name and password.",
       "unreachable": "The server did not answer at this address.",
+      "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
       "needs_tls": "This address is on the Internet, where others could read what goes by: it has to start with wss:// or https://.",
       "tls": "A secure connection could not be set up.",
       "tls_required": "This server must be reached with TLS or STARTTLS.",
@@ -1833,7 +1836,6 @@
       "wireguard_file": "This is not a WireGuard file.",
       "wireguard_route": "This file does not let all traffic through: its “AllowedIPs” must be 0.0.0.0/0.",
       "wireguard_endpoint": "This file does not say where to connect (its “Endpoint”).",
-      "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
       "again": "Type it again: Bragnan does not send it to another address without you.",
       "nothing_to_keep": "This answer has nothing to keep as an app: no settings, no quantities and no API.",
       "api_gone": "An API this answer uses is no longer connected. Connect it again first.",
@@ -1980,6 +1982,7 @@
         "low": "Harmless: it runs without asking you, unless you decided otherwise.",
         "sensitive": "It asks you first. You can also allow it for a while or for good.",
         "critical": "It asks you every single time: it cannot be allowed for good.",
+        "free": "It may send, spend or delete something for good. Here Bragnan may do it without asking you, and asks this time because of a doubt.",
         "service": "It may change or delete something for good at the service you connected. It asks you first; you can also allow it for longer."
       },
       "titleSeveral": "Allow: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Always",
         "anyAddress": "Any address, whatever the site.",
         "sameAction": "Every time it wants to do this: {action}.",
+        "noDoubt": "No second look before this: {action}.",
+        "noDoubtAbout": "Bragnan still asks before a secret leaves, or after a text made to steer it.",
         "alwaysAbout": "You can take it back in My Bragnan, under Permissions.",
+        "whatever": "Everything, whatever the action",
+        "whateverAbout": "It still asks before it pays, uses a secret of your vault, deletes something for good or acts on your computer, and for the few actions that always ask. An administrator can allow everything permanently in Administration, Autonomy.",
         "everything": "Everything with {service}",
         "everythingAbout": "Every action of {service}, even one that cannot be undone.",
         "everythingAlways": "Every action of {service}, except those it says destroy something. You can take it back in My Bragnan, under Permissions.",
@@ -3257,6 +3264,11 @@
       "about": "Much longer work, with more sources.",
       "message": "Do a deep research on this."
     },
+    "automate": {
+      "action": "Do it by itself",
+      "about": "You choose the day and the hour, and approve before it starts.",
+      "message": "Make this an automation, so that it comes by itself. Propose a day and an hour."
+    },
     "urgent": {
       "said": "In a hurry? This request can go before your others.",
       "action": "Let it go first",
@@ -3264,7 +3276,7 @@
     },
     "setting": {
       "title": "Advice",
-      "about": "Bragnan can do more than you may know. When it would help, it proposes to think longer, to ask other models, to start a deep research, or to let a request go first. Nothing happens until you press, and it stops for a month when you leave five in a row.",
+      "about": "Bragnan can do more than you may know. When it would help, it proposes to think longer, to ask other models, to start a deep research, or to let a request go first. Nothing happens until you press, and it stops for a month when you leave five in a row. It also proposes to do by itself what is asked for again and again.",
       "label": "Advise me when it would help"
     }
   },
@@ -8197,6 +8209,7 @@
     "errors": {
       "auth_failed": "The server refused this user name and password.",
       "unreachable": "The server did not answer at this address and port.",
+      "way_out": "The way out chosen for email let nothing through, and nothing went out by the server in its place. Check it in My Bragnan, Ways out.",
       "tls": "A secure connection to this server could not be set up.",
       "not_allowed": "This server is on a private network that your administrator has not allowed.",
       "tls_required": "This server must be reached with TLS or STARTTLS. An administrator can allow a server on your network without it, in Administration, Network and trust.",
@@ -8501,6 +8514,7 @@
     "keyIn": "Key kept in your vault, in",
     "checked": {
       "ok": "{name} answers and accepts the key",
+      "corrected": "{name} works. Bragnan corrected the way its key is sent",
       "answers": "{name} answers. Nothing at this address tells whether the key is right: give a test address in Edit to find out",
       "failed": "{name}: {reason}"
     },
@@ -8550,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "The API refused this key.",
+      "refusedAsSent": "The API refused this key: it is wrong or expired, or this API wants it sent another way. Compare “{label}” with its documentation.",
       "login_needed": "This API needs a user name and a password: choose a login.",
       "empty_key": "This item holds no key.",
       "not_a_header": "This key has characters that cannot be sent.",
@@ -10915,6 +10930,7 @@
     "problems": {
       "auth_failed": "The service refused this user name and password. Use an app password.",
       "unreachable": "The service did not answer. Bragnan tries again later.",
+      "way_out": "The way out chosen for calendars let nothing through. Check it in My Bragnan, Ways out.",
       "needs_sign_in": "The sign-in ended: sign in again to keep this calendar up to date.",
       "not_allowed": "This address is not allowed from this server.",
       "not_calendar": "No calendar was found at this address.",
@@ -11032,6 +11048,7 @@
     "problems": {
       "auth_failed": "The service refused this user name and password. Use an app password.",
       "unreachable": "The service did not answer.",
+      "way_out": "The way out chosen for contacts let nothing through. Check it in My Bragnan, Ways out.",
       "needs_sign_in": "The sign-in ended: sign in again to keep these contacts up to date.",
       "not_allowed": "This address is not allowed from this server.",
       "not_contacts": "No address book was found at this address.",
@@ -12277,6 +12294,7 @@
       "capability_unsupported": "This model cannot do what the request needs. Choose another model.",
       "model_without_tools": "This model cannot use tools, and the request needs some. Choose another model.",
       "model_without_pictures": "This model does not read pictures. Choose one that does.",
+      "way_out": "The way out chosen for AI models let nothing through, and nothing went out by the server in its place. Check it in My Bragnan, Ways out.",
       "empty_response": "This model did not write an answer. Try again, or choose another model."
     },
     "pictures": {
@@ -13572,6 +13590,15 @@
         "value_1": "Once at most",
         "value_off": "Never: a request always waits"
       },
+      "compaction": {
+        "name": "Long conversations",
+        "about": "The more of a conversation a model is sent, the more each message costs, and answers get less precise. Beyond a size, Bragnan replaces the older part with notes and keeps the last messages word for word; it does the same with the work of a long request. Nothing is deleted: people still see every message.",
+        "value": "Notes of the older part",
+        "value_on": "On (recommended)",
+        "value_off": "Off: the start of a long conversation is no longer sent, and long requests cost more",
+        "ktokens": "From how many thousands of tokens",
+        "ktokensHint": "60 suits most uses. More keeps more of the exact words, and each message of a long conversation costs more. A model that takes less gets notes sooner."
+      },
       "thinking": {
         "name": "Choosing how much Bragnan thinks",
         "about": "Whether people may ask for a quick answer or for deeper thinking, message by message, in the + menu of the composer. Deeper thinking is slower and costs more. Without a choice, each model thinks as it usually does.",
@@ -13846,7 +13873,7 @@
       },
       "feature_advice": {
         "name": "Advice under an answer",
-        "about": "When it would help, Bragnan proposes to think longer, to ask other models, to start a deep research, or to let an urgent request go first. The person decides, and can turn it off for themselves.",
+        "about": "When it would help, Bragnan proposes to think longer, to ask other models, to start a deep research, or to let an urgent request go first. The person decides, and can turn it off for themselves. It also proposes to do by itself what is asked for again and again.",
         "value_on": "On: people are advised, and decide",
         "value_off": "Off: nothing is proposed"
       },
@@ -15139,14 +15166,22 @@
     "use": {
       "pages": "Reading pages",
       "browser": "The browser",
+      "searches": "Searches",
       "apis": "Connected APIs",
-      "code": "Programs"
+      "code": "Programs",
+      "mail": "Email",
+      "calendars": "Calendars and contacts",
+      "models": "AI models"
     },
     "useHint": {
       "pages": "Pages and documents your assistant reads.",
       "browser": "When your assistant opens a site and clicks in it.",
+      "searches": "Searches on the web and of scientific papers.",
       "apis": "The services connected in “APIs”.",
-      "code": "Programs of the sandbox that may reach the internet."
+      "code": "Programs of the sandbox that may reach the internet.",
+      "mail": "The mailboxes that are connected: reading, sending and drafts.",
+      "calendars": "The calendars and address books that are connected.",
+      "models": "What is sent to the AI services on the internet. Models on your own network never take it."
     },
     "rule": "When",
     "rules": {
@@ -15160,6 +15195,21 @@
       "always": "Every site sees the way out. Pages come at its speed."
     },
     "codeRefused": "Programs do not say that a site refused them: with this choice, they go out by the server.",
+    "dailyRefused": "With this choice, email, calendars and models always take the way out: they never say that an address was refused.",
+    "perUse": "Choose when for each one",
+    "sameRule": "As chosen for all",
+    "whenOf": "When for {name}",
+    "ownShort": "Each with its own choice",
+    "onFailure": "If it stops working",
+    "onFailures": {
+      "stop": "Stop, and say why",
+      "server": "Go on without it"
+    },
+    "onFailureHint": {
+      "stop": "Nothing goes out by the server in its place.",
+      "server": "Bragnan goes out by the server, whose address is then seen, and tries the way out again a moment later."
+    },
+    "keepGoing": "If the way out stops, your email, your calendars or your models stop with it. “{choice}” keeps them working.",
     "sites": "Sites",
     "sitesHint": "One per line. What is under a site counts too: shop.example.com with example.com.",
     "sitesShort": "{count, plural, one {For # site} other {For # sites}}",
@@ -15225,6 +15275,10 @@
       "open": "Open GitHub"
     },
     "careful": "Both are public: never post a password, a key or a private conversation there. Found a security problem? <private>Report it in private</private>.",
+    "follow": {
+      "title": "Follow Bragnan",
+      "intro": "The news of the project, and what others do with it."
+    },
     "sponsor": {
       "title": "Sponsor Bragnan",
       "intro": "Bragnan is free and open source. If it is useful to you, you can give once or every month on GitHub Sponsors, to NDNCI, the organization that makes it.",

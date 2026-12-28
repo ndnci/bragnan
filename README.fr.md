@@ -301,15 +301,18 @@ worker, et un [modèle de menace](docs/security/threat-model.md) publié. Veuill
 
 **<https://docs.bragnan.com>** : l’installation, l’assistant de configuration, des guides pour chaque fonctionnalité, les modèles et les coûts, les sauvegardes et restaurations, l’appairage d’appareils, l’écriture d’applications, l’API, la sécurité et l’architecture. Les sources se trouvent dans [`docs/`](docs) ; `make docs-dev` les sert localement.
 
-<!-- from adb58dea2bde -->
+<!-- from 291032325f74 -->
 ## Communauté
 
-- **[Discord](https://discord.gg/mxJagshw8j)** : posez une question, obtenez de l’aide pour une installation, montrez ce que vous avez fait.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)** : signalez un bug ou proposez une idée. Un problème de sécurité passe par
+- **[Discord](https://discord.gg/mxJagshw8j)** : poser une question, obtenir de l’aide pour une installation, montrer ce que vous avez créé.
+- **[Reddit](https://www.reddit.com/r/bragnan/)** : parler de Bragnan avec les personnes qui l’utilisent.
+- **[X](https://x.com/bragnan_)** et **[Facebook](https://www.facebook.com/bragnan.agent)** : les actualités du projet.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)** : signaler un bug ou proposer une idée. Un problème de sécurité passe par
   [SECURITY.md](SECURITY.md), jamais par une issue publique.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)** : donnez une fois ou chaque mois à NDNCI, l’organisation qui développe Bragnan, s’il vous est utile.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)** : faire un don unique ou mensuel à NDNCI, l’organisation qui développe
+  Bragnan, si cela vous est utile.
 
-Dans l’application, les trois se trouvent dans **Mon Bragnan → Support**.
+Dans l’app, tous ces liens se trouvent dans **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Contribution

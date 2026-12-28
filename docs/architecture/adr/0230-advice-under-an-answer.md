@@ -1,6 +1,6 @@
 # ADR-0230: Advice under an answer
 
-- Status: Accepted (2026-12-27)
+- Status: Accepted (2026-12-27), completed on 2026-12-28 (what is asked again and again)
 - Amends: ADR-0170 (how much a request thinks), ADR-0172 (a request that cannot wait)
 - Uses: ADR-0093 (views of an answer), ADR-0157 (features and their switches), ADR-0200 (comparing models)
 
@@ -35,6 +35,15 @@ an email it sent would be sent twice. Asking other models opens the window of AD
 **Under a message, "this can go first".** When its words say that it cannot wait and other requests of the person work, a note offers to let it
 go first. The words are a short list in each language (`advice::pressing`), looked for in what the person typed: not in a file, a page or an
 answer, so nothing that is read can call itself urgent. No model is asked.
+
+**What is asked again and again could come by itself** (2026-12-28, the way `automate`). People ask for the same weather, the same rate or
+the same summary each day, without knowing of automations. The server counts, without a model: messages of the last 60 days that share at
+least half of their words (without the empty ones, the endings, the numbers and the dates), sent on three different days or more. Only then do
+the instructions name this way, and the model judges whether a new answer each day or week would serve the person: "go on" is also said every day.
+- It is proposed once for the same thing, whatever they made of it, and not when an automation of theirs is about it already.
+- Pasted texts, private conversations, automations and helpers do not count. Nothing new is kept: the messages are there.
+- The button asks for it in a new message. The automation is made with `create_automation`, which shows its next runs and asks as always. The
+  advice is followed when an automation is made in that conversation, not when the button is pressed.
 
 **It stops when it is not wanted.** Each advice is kept on its request with whether it was followed (`runs.advice`, `runs.advice_taken`).
 After five in a row left alone, nothing is proposed for thirty days. Each one can be closed, and the person turns all of them off in My Bragnan,
