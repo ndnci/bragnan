@@ -2,6 +2,8 @@
 // and their replies, and everything the fictional account holds (packages/i18n/messages/demo). Each
 // text is found by its English one, so a recording with another text still works.
 
+import { capital } from "@bragnan/client/capital";
+
 export interface DemoTexts {
   /** The requests the recorder sends (apps/web/screenshots/readme.spec.ts), by name. */
   requests: Record<string, string>;
@@ -185,7 +187,7 @@ export function titleFrom(text: string): string {
     .filter(Boolean)
     .slice(0, 7)
     .join(" ");
-  return words.charAt(0).toUpperCase() + words.slice(1);
+  return capital(words);
 }
 
 /** What one language of the demo says, each text by its name. */

@@ -15,6 +15,7 @@ its Conventional Commits.
 - **Fixed:** dates, delays, lists and names of countries stayed in English in Armenian, Azerbaijani and Georgian, in browsers that do not know these
   languages: "-2 h" instead of the words. Bragnan now brings its own.
 - **Fixed:** in the public demo, the cards of requests had an English title in every language.
+- **Fixed:** titles made by Bragnan started with a capital in Georgian, which has none there.
 
 ### Models
 - **You choose how much the models of Vercel AI Gateway think.** **Quick** and **Deep** now work with them as they do with OpenRouter. The small calls of
