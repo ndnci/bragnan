@@ -6,7 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Web search
+- **Fixed:** the search engine installed with Bragnan (SearXNG) could find nothing at all, because the few general engines it asked refuse the addresses
+  of many servers. It now asks Yahoo, Bing and Mwmbl too. Nothing to do: it comes with the update.
+  ([Web search](https://github.com/ndnci/bragnan/blob/main/docs/operations/web-search.md))
 
 ## 0.23.0 — 2026-12-28
 
