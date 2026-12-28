@@ -71,6 +71,14 @@ impl ProviderRow {
             .collect()
     }
 
+    /// The tokens one of its models takes at once, when its list says it.
+    pub fn window(&self, model: &str) -> Option<u64> {
+        self.listed()
+            .into_iter()
+            .find(|m| m.id == model)
+            .and_then(|m| m.context_window)
+    }
+
     /// What can be asked of one of its models about thinking, as far as is known (ADR-0170). A list kept from before it
     /// was read there says it of no model: both can be asked then, and the request reads the list again.
     pub fn can_think(&self, model: &str) -> Option<bragnan_providers::CanThink> {

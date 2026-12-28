@@ -13577,6 +13577,15 @@
         "value_1": "Once at most",
         "value_off": "Never: a request always waits"
       },
+      "compaction": {
+        "name": "Long conversations",
+        "about": "The more of a conversation a model is sent, the more each message costs, and answers get less precise. Beyond a size, Bragnan replaces the older part with notes and keeps the last messages word for word; it does the same with the work of a long request. Nothing is deleted: people still see every message.",
+        "value": "Notes of the older part",
+        "value_on": "On (recommended)",
+        "value_off": "Off: the start of a long conversation is no longer sent, and long requests cost more",
+        "ktokens": "From how many thousands of tokens",
+        "ktokensHint": "60 suits most uses. More keeps more of the exact words, and each message of a long conversation costs more. A model that takes less gets notes sooner."
+      },
       "thinking": {
         "name": "Choosing how much Bragnan thinks",
         "about": "Whether people may ask for a quick answer or for deeper thinking, message by message, in the + menu of the composer. Deeper thinking is slower and costs more. Without a choice, each model thinks as it usually does.",

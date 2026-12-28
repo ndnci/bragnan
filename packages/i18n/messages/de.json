@@ -13577,6 +13577,15 @@
         "value_1": "Höchstens einmal",
         "value_off": "Nie: eine Anfrage wartet immer"
       },
+      "compaction": {
+        "name": "Lange Unterhaltungen",
+        "about": "Je mehr von einer Unterhaltung ein Modell erhält, desto mehr kostet jede Nachricht und desto ungenauer werden die Antworten. Ab einer bestimmten Größe ersetzt Bragnan den älteren Teil durch Notizen und behält die letzten Nachrichten wortwörtlich; dasselbe tut es mit der Arbeit einer langen Anfrage. Nichts wird gelöscht: Die Menschen sehen weiterhin jede Nachricht.",
+        "value": "Notizen des älteren Teils",
+        "value_on": "Ein (empfohlen)",
+        "value_off": "Aus: Der Anfang einer langen Unterhaltung wird nicht mehr gesendet, und lange Anfragen kosten mehr",
+        "ktokens": "Ab wie vielen tausend Tokens",
+        "ktokensHint": "60 passt für die meisten Anwendungsfälle. Mehr behält mehr von den genauen Wörtern, und jede Nachricht einer langen Unterhaltung kostet mehr. Ein Modell, das weniger aufnimmt, erhält früher Notizen."
+      },
       "thinking": {
         "name": "Auswählen, wie viel Bragnan denkt",
         "about": "Ob Personen im +-Menü des Composers von Nachricht zu Nachricht eine schnelle Antwort oder tieferes Nachdenken anfordern können. Tieferes Nachdenken ist langsamer und kostet mehr. Ohne Auswahl denkt jedes Modell wie gewohnt.",

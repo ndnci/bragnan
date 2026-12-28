@@ -70,6 +70,9 @@ pub struct RequestLimits {
     pub thinking_choice: bool,
     /// The most times a person may let one request go on by itself at these limits; 0: never (ADR-0223).
     pub go_on_alone: u16,
+    /// The tokens of the past and of the work of a request from which their older part is replaced by notes; `None`:
+    /// never (ADR-0232).
+    pub compact_at: Option<u32>,
 }
 
 impl Default for RequestLimits {
@@ -99,6 +102,7 @@ impl RequestLimits {
         research_by_agent: true,
         thinking_choice: true,
         go_on_alone: 10,
+        compact_at: Some(60_000),
     };
 
     /// The most helpers that may work side by side in a deep research, whatever the server.
@@ -180,6 +184,19 @@ impl RequestLimits {
                         key: "BRAGNAN_GO_ON_ALONE",
                         reason: "must be off, 1, 2, 3, 5 or 10".into(),
                     })?,
+            },
+            compact_at: {
+                let at = number("BRAGNAN_COMPACT_AT_KTOKENS", 60, 10, 1000)? * 1000;
+                match get("BRAGNAN_COMPACTION").as_deref().map(str::trim) {
+                    None | Some("" | "on") => Some(at),
+                    Some("off") => None,
+                    Some(_) => {
+                        return Err(ConfigError::Invalid {
+                            key: "BRAGNAN_COMPACTION",
+                            reason: "must be on or off".into(),
+                        });
+                    }
+                }
             },
         })
     }

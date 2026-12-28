@@ -360,6 +360,7 @@ impl Eyes {
         providers::attach_token(&mut cfg, &row, r.db, r.envelope, &sign_in, r.scope);
         Some(Candidate {
             local: routing::is_local(&row),
+            window: row.window(&model),
             provider: build(cfg, self.mode).ok()?.into(),
             model,
             provider_id: Some(id),
@@ -383,6 +384,7 @@ impl Eyes {
         Ok(vec![Seeing {
             candidate: Candidate {
                 local: true,
+                window: None,
                 provider: provider.into(),
                 model: bragnan_providers::fake::MODEL.to_string(),
                 provider_id: None,
