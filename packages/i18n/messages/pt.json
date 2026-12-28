@@ -2345,7 +2345,14 @@
       "setting": "Alterar este limite para cada pedido",
       "hintAdmin": "Um administrador pode aumentá-lo para cada pedido, em {tab}.",
       "alone": "Deixar os pedidos prosseguirem sozinhos",
-      "wentOn": "Atingi um limite da instância e prossegui sozinho: {count} de {most}."
+      "wentOn": "Atingi um limite da instância e prossegui sozinho: {count} de {most}.",
+      "info": {
+        "more": "Outro tanto quanto a instância permite num pedido. Continua de onde está.",
+        "change": "Escolha quanto este pedido pode gastar e por quanto tempo pode trabalhar. Continua dentro do que lhe der.",
+        "conclude": "Escreve a sua conclusão com base no que encontrou, sem iniciar nada novo.",
+        "setting": "Abre os limites da instância: quantos passos, ações e tokens um pedido pode usar. O que alterar ali vale para todos.",
+        "alone": "Um pedido que atinge um limite continua por conta própria em vez de esperar por si, até {most, plural, one {# vez} other {# vezes}}. De cada vez, pode usar outro tanto, por isso pode custar mais. Isto abre a definição: nada muda até que escolha."
+      }
     },
     "reports": {
       "title": "O que partilhou pelo caminho"

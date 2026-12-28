@@ -13,6 +13,7 @@ its Conventional Commits.
 - **The answer no longer starts, then stops.** A sentence written before an action used to sit in the card of the answer until the end. It now goes with the
   rest of the work, and the card holds the answer alone.
 - An administrator can turn off what the model thinks, in Administration, Features.
+- When a request reaches one of its limits, each button now says what it does before you press it.
 
 ## 0.24.0 — 2026-12-28
 

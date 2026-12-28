@@ -2345,7 +2345,14 @@
       "setting": "Muuta tätä rajaa jokaiselle pyynnölle",
       "hintAdmin": "Ylläpitäjä voi nostaa sitä jokaiselle pyynnölle {tab}-välilehdellä.",
       "alone": "Anna pyyntöjen jatkaa itsekseen",
-      "wentOn": "Saavutin instanssin rajan ja jatkoin itsekseni: {count} / {most}."
+      "wentOn": "Saavutin instanssin rajan ja jatkoin itsekseni: {count} / {most}.",
+      "info": {
+        "more": "Yhtä paljon lisää kuin instanssi sallii yhdelle pyynnölle. Se jatkuu siitä, mihin se jäi.",
+        "change": "Valitse, kuinka paljon tämä pyyntö saa käyttää ja kuinka kauan se saa toimia. Se jatkuu antamiesi rajojen puitteissa.",
+        "conclude": "Se kirjoittaa johtopäätöksensä löytämiensä perusteella aloittamatta mitään uutta.",
+        "setting": "Avaa instanssin rajat: kuinka monta vaihetta, toimintoa ja tokenia yksi pyyntö saa käyttää. Siellä tekemäsi muutokset koskevat kaikkia.",
+        "alone": "Rajan saavuttanut pyyntö jatkuu itsestään odottamatta sinua, enintään {most, plural, one {# kerran} other {# kertaa}}. Joka kerralla se saa käyttää yhtä paljon lisää, joten se voi maksaa enemmän. Tämä avaa asetuksen: mikään ei muutu ennen kuin valitset."
+      }
     },
     "reports": {
       "title": "Mitä se jakoi matkan varrella"

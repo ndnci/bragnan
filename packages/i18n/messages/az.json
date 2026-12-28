@@ -2345,7 +2345,14 @@
       "setting": "Hər sorğu üçün bu limiti dəyişdir",
       "hintAdmin": "Administrator hər sorğu üçün onu {tab} bölməsində artıra bilər.",
       "alone": "Sorğuların özbaşına davam etməsinə icazə verin",
-      "wentOn": "Nümunənin limitinə çatdım və özbaşına davam etdim: {count} / {most}."
+      "wentOn": "Nümunənin limitinə çatdım və özbaşına davam etdim: {count} / {most}.",
+      "info": {
+        "more": "Nümunənin bir sorğuya icazə verdiyi qədər yenə. O, dayandığı yerdən davam edir.",
+        "change": "Bu sorğunun nə qədər xərcləyə biləcəyini və nə qədər işləyə biləcəyini seçin. O, verdiyiniz hüdudlar daxilində davam edir.",
+        "conclude": "O, tapdıqları əsasında nəticəsini yazır, yeni heç nəyə başlamadan.",
+        "setting": "Nümunənin limitlərini açır: bir sorğunun neçə addım, əməliyyat və token istifadə edə biləcəyi. Orada dəyişdirdikləriniz hamı üçün keçərlidir.",
+        "alone": "Limitə çatan sorğu sizi gözləmək əvəzinə özü davam edir, {most, plural, one {# dəfə} other {# dəfə}} qədər. Hər dəfə yenidən eyni qədər istifadə edə bilər, buna görə daha çox xərcləyə bilər. Bu, tənzimləməni açır: siz seçənə qədər heç nə dəyişmir."
+      }
     },
     "reports": {
       "title": "Yolda paylaşdıqları"

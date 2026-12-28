@@ -2345,7 +2345,14 @@
       "setting": "Changer cette limite pour toutes les demandes",
       "hintAdmin": "Un administrateur peut l’augmenter pour toutes les demandes, dans {tab}.",
       "alone": "Laisser les demandes continuer toutes seules",
-      "wentOn": "J’ai atteint une limite de l’instance et j’ai continué tout seul : {count} sur {most}."
+      "wentOn": "J’ai atteint une limite de l’instance et j’ai continué tout seul : {count} sur {most}.",
+      "info": {
+        "more": "Encore autant que ce que l’instance permet à une demande. Elle reprend là où elle en est.",
+        "change": "Choisissez combien cette demande peut dépenser et combien de temps elle peut travailler. Elle continue dans ce que vous lui donnez.",
+        "conclude": "Elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
+        "setting": "Ouvre les limites de l’instance : combien d’étapes, d’actions et de tokens une demande peut utiliser. Ce que vous y changez vaut pour tout le monde.",
+        "alone": "Une demande qui atteint une limite continue d’elle-même au lieu de vous attendre, jusqu’à {most, plural, one {# fois} other {# fois}}. Chaque fois, elle peut utiliser encore autant, donc coûter plus cher. Ce bouton ouvre le réglage : rien ne change tant que vous n’avez pas choisi."
+      }
     },
     "reports": {
       "title": "Ce qu’elle a partagé en chemin"

@@ -2345,7 +2345,14 @@
       "setting": "Diese Grenze für jede Anfrage ändern",
       "hintAdmin": "Ein Administrator kann sie für jede Anfrage erhöhen, in {tab}.",
       "alone": "Anfragen von selbst weiterlaufen lassen",
-      "wentOn": "Ich habe ein Limit der Instanz erreicht und bin von selbst weitergelaufen: {count} von {most}."
+      "wentOn": "Ich habe ein Limit der Instanz erreicht und bin von selbst weitergelaufen: {count} von {most}.",
+      "info": {
+        "more": "Noch einmal so viel, wie die Instanz für eine Anfrage zulässt. Sie macht dort weiter, wo sie gerade ist.",
+        "change": "Wähle, wie viel diese Anfrage verbrauchen darf und wie lange sie arbeiten darf. Sie macht innerhalb dessen, was du ihr gibst, weiter.",
+        "conclude": "Sie schreibt ihre Schlussfolgerung aus dem, was sie gefunden hat, ohne etwas Neues zu beginnen.",
+        "setting": "Öffnet die Grenzen der Instanz: wie viele Schritte, Aktionen und Tokens eine Anfrage verwenden darf. Was du dort änderst, gilt für alle.",
+        "alone": "Eine Anfrage, die ein Limit erreicht, macht von selbst weiter, statt auf dich zu warten, bis zu {most, plural, one {# Mal} other {# Mal}}. Jedes Mal darf sie noch einmal so viel verwenden, sodass sie mehr kosten kann. Dies öffnet die Einstellung: Nichts ändert sich, bis du wählst."
+      }
     },
     "reports": {
       "title": "Was es unterwegs geteilt hat"

@@ -2345,7 +2345,14 @@
       "setting": "Ændr denne grænse for hver anmodning",
       "hintAdmin": "En administrator kan hæve den for hver anmodning i {tab}.",
       "alone": "Lad anmodninger fortsætte af sig selv",
-      "wentOn": "Jeg nåede en grænse for instansen og fortsatte selv: {count} ud af {most}."
+      "wentOn": "Jeg nåede en grænse for instansen og fortsatte selv: {count} ud af {most}.",
+      "info": {
+        "more": "Lige så meget igen, som instansen tillader én anmodning. Den fortsætter fra, hvor den er.",
+        "change": "Vælg, hvor meget denne anmodning må bruge, og hvor længe den må arbejde. Den fortsætter inden for det, du giver den.",
+        "conclude": "Den skriver sin konklusion ud fra det, den har fundet, uden at starte noget nyt.",
+        "setting": "Åbner instansens grænser: hvor mange trin, handlinger og tokens én anmodning må bruge. Det, du ændrer der, gælder for alle.",
+        "alone": "En anmodning, der når en grænse, fortsætter af sig selv i stedet for at vente på dig, op til {most, plural, one {# gang} other {# gange}}. Hver gang må den bruge lige så meget igen, så den kan koste mere. Dette åbner indstillingen: intet ændres, før du vælger."
+      }
     },
     "reports": {
       "title": "Hvad den delte undervejs"

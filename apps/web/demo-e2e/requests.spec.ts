@@ -341,6 +341,30 @@ test("at a limit it says so beside the small sphere, and leads to the ways on", 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
+test("at a limit, each way on says what it does", async ({ page }) => {
+  await ask(
+    page,
+    [
+      ...started,
+      ["run.choices", { reason: "max_steps", choices: [], limit: true }],
+      ["run.status", { status: "paused", limit: "max_steps" }],
+    ],
+    undefined,
+    undefined,
+    { go_on_alone_most: 3 },
+  );
+  const ways = page.getByRole("group", { name: "A limit was reached" });
+  for (const [name, does] of [
+    ["Give it more", "As much again"],
+    ["Change the budget or the time", "how much this request may spend"],
+    ["Give me what you have", "without starting anything new"],
+    ["Let requests go on by themselves", "up to 3 times"],
+  ] as const) {
+    await ways.getByRole("button", { name }).hover();
+    await expect(page.getByRole("tooltip")).toContainText(does);
+  }
+});
+
 test("on a phone the sphere speaks in the page while it works, and three steps fit", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await ask(page, [...started, plan(many(5), 2), action("1", "web_search", "Search the web")]);

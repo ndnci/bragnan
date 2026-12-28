@@ -2345,7 +2345,14 @@
       "setting": "Cambia questo limite per ogni richiesta",
       "hintAdmin": "Un amministratore può aumentarlo per ogni richiesta, in {tab}.",
       "alone": "Lascia che le richieste procedano da sole",
-      "wentOn": "Ho raggiunto un limite dell'istanza e sono andato avanti da solo: {count} di {most}."
+      "wentOn": "Ho raggiunto un limite dell'istanza e sono andato avanti da solo: {count} di {most}.",
+      "info": {
+        "more": "Altrettanto quanto l'istanza consente a una richiesta. Prosegue da dove si trova.",
+        "change": "Scegli quanto questa richiesta può spendere e per quanto tempo può lavorare. Prosegue entro i limiti che le assegni.",
+        "conclude": "Scrive la sua conclusione da ciò che ha trovato, senza avviare nulla di nuovo.",
+        "setting": "Apre i limiti dell'istanza: quanti passaggi, azioni e token può usare una richiesta. Ciò che modifichi lì vale per tutti.",
+        "alone": "Una richiesta che raggiunge un limite prosegue da sola invece di attendere te, fino a {most, plural, one {# volta} other {# volte}}. Ogni volta può usarne altrettanto, quindi può costare di più. Questo apre l'impostazione: nulla cambia finché non scegli."
+      }
     },
     "reports": {
       "title": "Cosa ha condiviso lungo il percorso"

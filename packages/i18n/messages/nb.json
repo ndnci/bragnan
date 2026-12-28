@@ -2345,7 +2345,14 @@
       "setting": "Endre denne grensen for hver forespørsel",
       "hintAdmin": "En administrator kan øke den for hver forespørsel, i {tab}.",
       "alone": "La forespørsler gå videre av seg selv",
-      "wentOn": "Jeg nådde en grense for instansen og gikk videre av meg selv: {count} av {most}."
+      "wentOn": "Jeg nådde en grense for instansen og gikk videre av meg selv: {count} av {most}.",
+      "info": {
+        "more": "Like mye til som instansen tillater for én forespørsel. Den fortsetter der den er.",
+        "change": "Velg hvor mye denne forespørselen kan bruke og hvor lenge den kan jobbe. Den fortsetter innenfor det du gir den.",
+        "conclude": "Den skriver konklusjonen sin ut fra det den fant, uten å starte noe nytt.",
+        "setting": "Åpner grensene for instansen: hvor mange steg, handlinger og tokens én forespørsel kan bruke. Det du endrer der, gjelder for alle.",
+        "alone": "En forespørsel som når en grense, fortsetter av seg selv i stedet for å vente på deg, opptil {most, plural, one {# gang} other {# ganger}}. Hver gang kan den bruke like mye til, så den kan koste mer. Dette åpner innstillingen: ingenting endres før du velger."
+      }
     },
     "reports": {
       "title": "Hva den delte underveis"

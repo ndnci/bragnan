@@ -2345,7 +2345,14 @@
       "setting": "Deze limiet voor elk verzoek wijzigen",
       "hintAdmin": "Een beheerder kan deze voor elk verzoek verhogen, in {tab}.",
       "alone": "Laat verzoeken zelf doorgaan",
-      "wentOn": "Ik heb een limiet van de instantie bereikt en ben zelf doorgegaan: {count} van {most}."
+      "wentOn": "Ik heb een limiet van de instantie bereikt en ben zelf doorgegaan: {count} van {most}.",
+      "info": {
+        "more": "Nogmaals evenveel als de instantie voor één verzoek toestaat. Het gaat verder waar het gebleven is.",
+        "change": "Kies hoeveel dit verzoek mag besteden en hoe lang het mag werken. Het gaat verder binnen wat je het geeft.",
+        "conclude": "Het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te beginnen.",
+        "setting": "Opent de limieten van de instantie: hoeveel stappen, acties en tokens één verzoek mag gebruiken. Wat je daar wijzigt, geldt voor iedereen.",
+        "alone": "Een verzoek dat een limiet bereikt, gaat vanzelf verder in plaats van op jou te wachten, tot {most, plural, one {# keer} other {# keer}}. Elke keer mag het nogmaals evenveel gebruiken, dus het kan meer kosten. Dit opent de instelling: er verandert niets tot je kiest."
+      }
     },
     "reports": {
       "title": "Wat het onderweg deelde"

@@ -2345,7 +2345,14 @@
       "setting": "Bu sınırı her istek için değiştir",
       "hintAdmin": "Bir yönetici, {tab} içinde, her istek için bunu yükseltebilir.",
       "alone": "İsteklerin kendi kendine devam etmesine izin ver",
-      "wentOn": "Sistemin bir sınırına ulaştım ve kendi kendime devam ettim: {count} / {most}."
+      "wentOn": "Sistemin bir sınırına ulaştım ve kendi kendime devam ettim: {count} / {most}.",
+      "info": {
+        "more": "Bir isteğe örneğin izin verdiği kadar daha fazlası. Kaldığı yerden devam eder.",
+        "change": "Bu isteğin ne kadar harcayabileceğini ve ne kadar süre çalışabileceğini seçin. Verdiğiniz sınırlar içinde devam eder.",
+        "conclude": "Bulduklarından sonucunu yazar, yeni bir şey başlatmaz.",
+        "setting": "Örnek için sınırları açar: bir isteğin kaç adım, eylem ve token kullanabileceğini. Orada değiştirdikleriniz herkes için geçerlidir.",
+        "alone": "Bir sınıra ulaşan istek, sizi beklemek yerine kendi kendine devam eder, en fazla {most, plural, one {# kez} other {# kez}}. Her seferinde aynı miktarda daha kullanabilir, bu yüzden daha fazla maliyete yol açabilir. Bu ayarı açar: siz seçene kadar hiçbir şey değişmez."
+      }
     },
     "reports": {
       "title": "Yolda paylaştıkları"

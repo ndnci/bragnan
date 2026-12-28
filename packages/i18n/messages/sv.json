@@ -2345,7 +2345,14 @@
       "setting": "Ändra denna gräns för varje förfrågan",
       "hintAdmin": "En administratör kan höja den för varje förfrågan, i {tab}.",
       "alone": "Låt förfrågningar fortsätta på egen hand",
-      "wentOn": "Jag nådde en gräns för instansen och fortsatte på egen hand: {count} av {most}."
+      "wentOn": "Jag nådde en gräns för instansen och fortsatte på egen hand: {count} av {most}.",
+      "info": {
+        "more": "Lika mycket igen som instansen tillåter för en förfrågan. Den fortsätter där den är.",
+        "change": "Välj hur mycket denna förfrågan får förbruka och hur länge den får arbeta. Den fortsätter inom det du ger den.",
+        "conclude": "Den skriver sin slutsats utifrån det den hittade, utan att starta något nytt.",
+        "setting": "Öppnar instansens gränser: hur många steg, åtgärder och tokens en förfrågan får använda. Det du ändrar där gäller för alla.",
+        "alone": "En förfrågan som når en gräns fortsätter av sig själv i stället för att vänta på dig, upp till {most, plural, one {# gång} other {# gånger}}. Varje gång får den använda lika mycket igen, så den kan kosta mer. Detta öppnar inställningen: inget ändras förrän du väljer."
+      }
     },
     "reports": {
       "title": "Vad den delade på vägen"

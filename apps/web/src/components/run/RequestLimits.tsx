@@ -30,7 +30,7 @@ import { ownLimit } from "@/lib/requestLimits";
 import { isTerminal, LIMIT_REASONS, type RunView } from "@/lib/runStream";
 import { useGoOnAlone } from "@/lib/preferences";
 import { openGoOnAlone, openRequestLimits } from "@/lib/showCard";
-import { DisabledReason } from "../Explain";
+import { DisabledReason, Explained } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { LimitProposal } from "../LimitProposal";
 import { useNotify } from "../panels/ui";
@@ -166,61 +166,71 @@ export function AtLimit({ runId, view }: { runId: string; view: RunView }) {
       </p>
       <div className="flex flex-wrap gap-2">
         {!own && (
-          <Button
-            size="compact-sm"
-            radius="xl"
-            leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
-            loading={change.isPending && !editing}
-            disabled={busy}
-            onClick={() => set({ more: true })}
-          >
-            {t("more")}
-          </Button>
+          <Explained info={t("info.more")}>
+            <Button
+              size="compact-sm"
+              radius="xl"
+              leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
+              loading={change.isPending && !editing}
+              disabled={busy}
+              onClick={() => set({ more: true })}
+            >
+              {t("more")}
+            </Button>
+          </Explained>
         )}
-        <Button
-          size="compact-sm"
-          radius="xl"
-          variant={own ? "filled" : "light"}
-          leftSection={<IconCoins size={14} aria-hidden="true" />}
-          disabled={busy}
-          onClick={() => setEditing(true)}
-        >
-          {t("change")}
-        </Button>
-        <Button
-          size="compact-sm"
-          radius="xl"
-          variant="light"
-          leftSection={<IconMessageCircle size={14} aria-hidden="true" />}
-          loading={conclude.isPending}
-          disabled={busy}
-          onClick={() => conclude.mutate(runId, { onError: notify.error })}
-        >
-          {t("conclude")}
-        </Button>
-        {!own && sets && (
+        <Explained info={t("info.change")}>
           <Button
             size="compact-sm"
             radius="xl"
-            variant="subtle"
-            styles={longLabel}
-            leftSection={<IconSettings size={14} aria-hidden="true" />}
-            onClick={openRequestLimits}
+            variant={own ? "filled" : "light"}
+            leftSection={<IconCoins size={14} aria-hidden="true" />}
+            disabled={busy}
+            onClick={() => setEditing(true)}
           >
-            {t("setting")}
+            {t("change")}
           </Button>
+        </Explained>
+        <Explained info={t("info.conclude")}>
+          <Button
+            size="compact-sm"
+            radius="xl"
+            variant="light"
+            leftSection={<IconMessageCircle size={14} aria-hidden="true" />}
+            loading={conclude.isPending}
+            disabled={busy}
+            onClick={() => conclude.mutate(runId, { onError: notify.error })}
+          >
+            {t("conclude")}
+          </Button>
+        </Explained>
+        {!own && sets && (
+          <Explained info={t("info.setting")}>
+            <Button
+              size="compact-sm"
+              radius="xl"
+              variant="subtle"
+              styles={longLabel}
+              leftSection={<IconSettings size={14} aria-hidden="true" />}
+              onClick={openRequestLimits}
+            >
+              {t("setting")}
+            </Button>
+          </Explained>
         )}
         {!own && alone === 0 && most > 0 && (
-          <Button
-            size="compact-sm"
-            radius="xl"
-            variant="subtle"
-            styles={longLabel}
-            leftSection={<IconRepeat size={14} aria-hidden="true" />}
-            onClick={openGoOnAlone}
-          >
-            {t("alone")}
-          </Button>
+          <Explained info={t("info.alone", { most })}>
+            <Button
+              size="compact-sm"
+              radius="xl"
+              variant="subtle"
+              styles={longLabel}
+              leftSection={<IconRepeat size={14} aria-hidden="true" />}
+              onClick={openGoOnAlone}
+            >
+              {t("alone")}
+            </Button>
+          </Explained>
         )}
       </div>
       <p className="m-0 text-[11px] text-muted">
