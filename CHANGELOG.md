@@ -6,6 +6,9 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Server
+- **Fixed:** in **Administration → Server activity**, the chart of the disk over thirty days had no readable date.
+
 ### Answers
 - **A proposed answer asks for what it needs.** When you press "I give you my email", a field opens under it, and your message leaves with the address in
   it. Before, only the words of the button were sent. On the web, on the phone and in the terminal.
