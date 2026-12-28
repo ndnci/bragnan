@@ -13,6 +13,7 @@ use bragnan_files::{Download, Stores};
 use bragnan_queue::{NewJob, Queue};
 use bragnan_sandbox::client::SandboxClient;
 use bragnan_sandbox::workshop::{OpenRequest, Reach, SNAPSHOTS};
+use bragnan_sandbox::{RunRequest, RunResult};
 use bragnan_storage::stage::{Staged, stage};
 use futures_util::{StreamExt, stream};
 use serde::{Deserialize, Serialize};
@@ -36,12 +37,14 @@ pub const OFFLINE: OpenRequest = OpenRequest {
     allow: None,
     out: None,
     kits: Vec::new(),
+    software_of: None,
 };
 const REGISTRIES: OpenRequest = OpenRequest {
     reach: Reach::Registries,
     allow: None,
     out: None,
     kits: Vec::new(),
+    software_of: None,
 };
 
 /// Where software comes from.
@@ -277,6 +280,13 @@ impl Bench<'_> {
         let w = self.workshop().await?;
         let kits = crate::kits::folders(self.db).await?;
         Ok((w.id, OpenRequest { kits, ..open.clone() }))
+    }
+
+    /// Runs the program of an automation beside the workshop (ADR-0234): `home` holds what it keeps.
+    pub async fn beside(&self, home: Uuid, req: &RunRequest) -> Result<RunResult, Error> {
+        let w = self.workshop().await?;
+        let kits = crate::kits::folders(self.db).await?;
+        self.client.run_beside_workshop(home, w.id, kits, req).await
     }
 
     /// Archives the home. `before`: what is about to be installed.
@@ -686,6 +696,16 @@ impl Opened<'_> {
             .await
             .map_err(|_| Error::new(ErrorKind::Unavailable, "The file could not be copied."))
     }
+}
+
+/// Has a home deleted by the job of every hour.
+pub async fn remove_later(db: &Db, id: Uuid) -> Result<(), Error> {
+    sqlx::query("INSERT INTO workshop_removals (workshop_id) VALUES ($1) ON CONFLICT DO NOTHING")
+        .bind(id)
+        .execute(db.system())
+        .await
+        .map_err(db_err)?;
+    Ok(())
 }
 
 /// Deletes, at the controller, the homes of workshops that are gone: started over, or of people

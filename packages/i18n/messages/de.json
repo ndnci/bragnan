@@ -4782,6 +4782,8 @@
         "wake_not_allowed": "dieses Programm darf Bragnan nicht wecken",
         "internet_off": "die Sandbox hat keinen Internetzugang",
         "no_sandbox": "keine Code-Sandbox auf dieser Instanz",
+        "no_workshop": "die Werkstatt ist auf dieser Instanz ausgeschaltet",
+        "interrupted": "Der Server wurde gestoppt, bevor er fertig war",
         "sandbox_unavailable": "die Sandbox war nicht erreichbar",
         "script_invalid": "die Sandbox hat das Programm abgelehnt",
         "forbidden": "auf dieser Instanz nicht erlaubt"
@@ -4823,6 +4825,12 @@
       "factsLabel": "Was es darf",
       "sites": "Erreicht:",
       "noSites": "keine Website (kein Internetzugang)",
+      "place": {
+        "label": "Läufe:",
+        "sandbox": "in einem für jeden Lauf eingerichteten abgeschlossenen Bereich, höchstens eine Minute lang; er speichert nur wenige Notizen",
+        "workshop": "neben deiner Werkstatt, höchstens {minutes, plural, one {# Minute} other {# Minuten}} lang. Es nutzt die dort installierte Software, kann deren Dateien lesen, ohne sie zu ändern, und speichert eigene Dateien.",
+        "workshopOnline": "Es erreicht außerdem die oben genannten Websites: Was sich in deiner Werkstatt befindet, könnte an sie gesendet werden."
+      },
       "wakes": "Weckt Bragnan:",
       "wakesPerDay": "{count, plural, one {höchstens einmal am Tag} other {höchstens #-mal am Tag}}",
       "noWakes": "nie",
@@ -12710,7 +12718,7 @@
       "read_automation": "Liest eine deiner Automatisierungen: ihre Einstellungen, ihr Programm, wie ihre letzten Durchläufe endeten, was sie geantwortet oder ausgegeben haben, und die Änderung, die auf deine Antwort wartet. Es ändert nichts.",
       "change_automation": "Ändert den Namen, die Anfrage, die Zeit oder die Wörter einer Automatisierung, unabhängig davon, ob du nur von dem Neuen hörst, oder ob sie pausiert und wieder eingeschaltet wird. Du siehst, was sie war und was sie wird, und gibst jede Änderung frei, bevor sie vorgenommen wird. Sie gibt niemals ein Programm frei und akzeptiert niemals für dich eine Änderung, die Bragnan vorschlägt.",
       "set_morning_brief": "Legt die Uhrzeit und die Tage deines Morgenbriefings fest, was es durchsucht (Kalender, Aufgaben, Erinnerungen, E-Mail, den Posteingang von Bragnan) und was du zusätzlich wünschst, oder pausiert es. Es gibt eines pro Person. Du gibst jede Änderung frei, bevor sie wirksam wird, und jedes Briefing ist eine Anfrage an dein Modell. Es entfernt niemals dein Briefing oder dessen Verlauf: Du tust dies auf dem entsprechenden Bildschirm.",
-      "create_automation_script": "Schreibt ein kleines Programm, das etwas für dich beobachtet, etwa einen Preis, einen Bestand oder neue Stellenangebote, und nach Zeitplan von selbst läuft. Es läuft isoliert und erreicht nur die aufgeführten Websites. Du liest das Programm und genehmigst es, bevor es zum ersten Mal läuft.",
+      "create_automation_script": "Schreibt ein kleines Programm, das etwas für dich beobachtet, etwa einen Preis, einen Lagerbestand oder neue Stellenangebote, und nach einem Zeitplan von selbst läuft. Es läuft isoliert und erreicht nur die aufgeführten Websites. Wenn es installierte Software, dauerhaft gespeicherte Dateien oder mehr als eine Minute benötigt, läuft es neben deiner Werkstatt, die es lesen, aber niemals ändern kann. Du liest das Programm und gibst es frei, bevor es jemals läuft.",
       "create_credential": "Bereitet ein neues Konto auf einer Website vor: erzeugt auf dem Server ein starkes Passwort und legt die Zugangsdaten in deinem Tresor ab. Das Modell sieht das Passwort nie; es kann es nur auf dieser Website eintragen lassen.",
       "create_reminder": "Erinnert dich zur genannten Zeit an etwas, einmal oder jeden Tag, Werktag, jede Woche oder jeden Monat. Die Erinnerung kommt unter Erinnerungen an, und auf deinem Telefon und in deinen Chats, wenn sie verbunden sind.",
       "create_task": "Legt eine Aufgabe für dich an, mit Notizen, Datum, Priorität, Liste, Labels, Erinnerung oder übergeordneter Aufgabe. Eine Aufgabe, um die du nicht gebeten hast, wird nur vorgeschlagen: Sie wartet im Posteingang auf deine Zustimmung.",

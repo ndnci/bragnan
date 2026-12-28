@@ -4782,6 +4782,8 @@
         "wake_not_allowed": "detta program får inte väcka Bragnan",
         "internet_off": "sandlådan har ingen internetåtkomst",
         "no_sandbox": "ingen kod-sandlåda på denna instans",
+        "no_workshop": "verkstaden är avstängd på den här instansen",
+        "interrupted": "servern stoppades innan den hann slutföras",
         "sandbox_unavailable": "sandlådan kunde inte nås",
         "script_invalid": "sandlådan avvisade programmet",
         "forbidden": "inte tillåten på denna instans"
@@ -4823,6 +4825,12 @@
       "factsLabel": "Vad den får göra",
       "sites": "Når:",
       "noSites": "ingen webbplats (ingen internetåtkomst)",
+      "place": {
+        "label": "Körs:",
+        "sandbox": "i ett slutet utrymme skapat för varje körning, i högst en minut; det behåller bara några anteckningar",
+        "workshop": "bredvid din verkstad, i högst {minutes, plural, one {# minut} other {# minuter}}. Det använder programvaran som är installerad där, kan läsa dess filer utan att ändra dem och behåller egna filer.",
+        "workshopOnline": "Det når även webbplatserna ovan: det som finns i din verkstad kan skickas till dem."
+      },
       "wakes": "Väcker Bragnan:",
       "wakesPerDay": "{count, plural, one {högst en gång per dag} other {högst # gånger per dag}}",
       "noWakes": "aldrig",
@@ -12710,7 +12718,7 @@
       "read_automation": "Läser en av dina automatiseringar: dess inställningar, dess program, hur dess senaste körningar slutade, vad de svarade eller skrev ut, och ändringen som väntar på ditt svar. Den ändrar ingenting.",
       "change_automation": "Ändrar namnet, förfrågan, tiden eller orden i en automatisering, oavsett om du bara hör om vad som är nytt, eller pausar den och slår på den igen. Du ser vad den var och vad den blir, och godkänner varje ändring innan den görs. Den godkänner aldrig ett program och accepterar aldrig för dig en ändring som Bragnan föreslår.",
       "set_morning_brief": "Ställer in tid och dagar för din morgonbriefing, vad den tittar på (kalender, uppgifter, påminnelser, e-post, Bragnans inkorg) och vad du vill ha mer, eller pausar den. Det finns en för varje person. Du godkänner varje ändring innan den tillämpas, och varje brief är en förfrågan till din modell. Den tar aldrig bort din brief eller dess historik: du gör det på dess skärm.",
-      "create_automation_script": "Skriver ett litet program som övervakar något åt dig, till exempel ett pris, en aktie eller nya jobberbjudanden, och körs av sig själv enligt ett schema. Det körs isolerat och når endast de listade webbplatserna. Du läser programmet och godkänner det innan det någonsin körs.",
+      "create_automation_script": "Skriver ett litet program som bevakar något åt dig, till exempel ett pris, ett lager eller nya jobbannonser, och körs av sig självt enligt ett schema. Det körs isolerat och når bara de listade webbplatserna. När det behöver installerad programvara, filer som stannar kvar eller mer än en minut körs det bredvid din verkstad, som det kan läsa men aldrig ändra. Du läser programmet och godkänner det innan det någonsin körs.",
       "create_credential": "Förbereder ett nytt konto på en webbplats: skapar ett starkt lösenord på servern och sparar inloggningen i ditt valv. Modellen ser aldrig lösenordet; den kan bara få det ifyllt på den webbplatsen.",
       "create_reminder": "Påminner dig om något vid den tid du anger, en gång eller varje dag, vardag, vecka eller månad. Den kommer under Påminnelser, och på din telefon och chattar när de är anslutna.",
       "create_task": "Lägger till en uppgift för dig, med anteckningar, ett datum, en prioritet, en lista, etiketter, en påminnelse eller en överordnad uppgift. En uppgift du inte bad om är bara föreslagen: den väntar i din inkorg tills du accepterar den.",

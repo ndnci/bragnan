@@ -4782,6 +4782,8 @@
         "wake_not_allowed": "this program may not wake Bragnan",
         "internet_off": "the sandbox has no internet access",
         "no_sandbox": "no code sandbox on this instance",
+        "no_workshop": "the workshop is turned off on this instance",
+        "interrupted": "the server stopped before its end",
         "sandbox_unavailable": "the sandbox could not be reached",
         "script_invalid": "the sandbox refused the program",
         "forbidden": "not allowed on this instance"
@@ -4823,6 +4825,12 @@
       "factsLabel": "What it may do",
       "sites": "Reaches:",
       "noSites": "no site (no internet access)",
+      "place": {
+        "label": "Runs:",
+        "sandbox": "in a closed space made for each run, for one minute at most; it keeps only a few notes",
+        "workshop": "beside your workshop, for {minutes, plural, one {# minute} other {# minutes}} at most. It uses the software installed there, can read its files without changing them, and keeps files of its own.",
+        "workshopOnline": "It also reaches the sites above: what is in your workshop could be sent to them."
+      },
       "wakes": "Wakes Bragnan:",
       "wakesPerDay": "{count, plural, one {at most once a day} other {at most # times a day}}",
       "noWakes": "never",
@@ -12710,7 +12718,7 @@
       "read_automation": "Reads one of your automations: its settings, its program, how its last runs ended, what they answered or printed, and the change that waits for your answer. It changes nothing.",
       "change_automation": "Changes the name, the request, the time or the words of an automation, whether you hear only of what is new, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program and never accepts for you a change that Bragnan proposes.",
       "set_morning_brief": "Sets the time and the days of your morning brief, what it looks at (calendar, tasks, reminders, email, the inbox of Bragnan) and what you want more, or pauses it. There is one for each person. You approve each change before it applies, and each brief is a request to your model. It never removes your brief or its history: you do it on its screen.",
-      "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. You read the program and approve it before it ever runs.",
+      "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. When it needs installed software, files that stay or more than a minute, it runs beside your workshop, which it can read and never change. You read the program and approve it before it ever runs.",
       "create_credential": "Prepares a new account on a site: makes a strong password on the server and keeps the login in your vault. The model never sees the password; it can only have it filled in on that site.",
       "create_reminder": "Reminds you of something at the time you give, once or every day, weekday, week or month. It arrives under Reminders, and on your phone and chats when they are connected.",
       "create_task": "Adds a task for you, with notes, a date, a priority, a list, labels, a reminder or a parent task. A task you did not ask for is only proposed: it waits in your inbox until you accept it.",

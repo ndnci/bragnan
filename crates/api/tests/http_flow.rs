@@ -1748,6 +1748,8 @@ async fn automation_programs_wait_for_approval_and_change_schedule() {
         wake_prompt: None,
         max_wakes_per_day: Some(0),
         permissions: vec![],
+        place: Default::default(),
+        minutes: None,
     };
     let (a, v1) = bragnan_automations::script::create(
         &mut tx,

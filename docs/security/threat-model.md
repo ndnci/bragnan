@@ -344,6 +344,8 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   [Software kept in a workshop](#software-kept-in-a-workshop).
 - Automation programs (ADR-0066) run as ordinary sandbox runs: a fresh container, 60 seconds,
   no network unless the approved version lists sites, then only those through the egress proxy.
+  One that runs beside a workshop (ADR-0234) has a container and a home of its own and mounts the workshop read-only; it lasts 30
+  minutes at most, with the same limits on sites. What is in the workshop could leave to the sites it lists, and the approval says so.
   Trying one (`test_automation_script`) is an external, sensitive tool. The controller's API refuses requests
   from the networks of runs in progress.
 - **Residual:** without gVisor a run shares the host's kernel, and a kernel vulnerability

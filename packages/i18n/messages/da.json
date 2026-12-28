@@ -4782,6 +4782,8 @@
         "wake_not_allowed": "dette program må ikke vække Bragnan",
         "internet_off": "sandkassen har ingen internetadgang",
         "no_sandbox": "ingen kodesandkasse på denne instans",
+        "no_workshop": "værkstedet er slået fra på denne instans",
+        "interrupted": "serveren stoppede før dens afslutning",
         "sandbox_unavailable": "sandkassen kunne ikke nås",
         "script_invalid": "sandkassen afviste programmet",
         "forbidden": "ikke tilladt på denne instans"
@@ -4823,6 +4825,12 @@
       "factsLabel": "Hvad den må gøre",
       "sites": "Når:",
       "noSites": "intet websted (ingen internetadgang)",
+      "place": {
+        "label": "Kører:",
+        "sandbox": "i et lukket rum lavet til hver kørsel, i højst ét minut; det gemmer kun et par noter",
+        "workshop": "ved siden af dit værksted, i højst {minutes, plural, one {# minut} other {# minutter}}. Det bruger softwaren installeret der, kan læse dets filer uden at ændre dem og gemmer sine egne filer.",
+        "workshopOnline": "Det når også de ovenstående websteder: det, der er i dit værksted, kan blive sendt til dem."
+      },
       "wakes": "Vækker Bragnan:",
       "wakesPerDay": "{count, plural, one {højst én gang om dagen} other {højst # gange om dagen}}",
       "noWakes": "aldrig",
@@ -12710,7 +12718,7 @@
       "read_automation": "Læser en af dine automationer: dens indstillinger, dens program, hvordan dens sidste kørsler endte, hvad de svarede eller udskrev, og den ændring, der venter på dit svar. Den ændrer intet.",
       "change_automation": "Ændrer navnet, anmodningen, tidspunktet eller ordene i en automatisering, uanset om du kun hører om det nye, eller sætter den på pause og tænder den igen. Du ser, hvad den var, og hvad den bliver, og godkender hver ændring, før den foretages. Den godkender aldrig et program og accepterer aldrig en ændring for dig, som Bragnan foreslår.",
       "set_morning_brief": "Indstiller tidspunktet og dagene for din morgenbriefing, hvad den ser på (kalender, opgaver, påmindelser, e-mail, Bragnans indbakke) og hvad du ønsker mere, eller sætter den på pause. Der er én for hver person. Du godkender hver ændring, før den træder i kraft, og hver brief er en anmodning til din model. Den fjerner aldrig din brief eller dens historik: du gør det på dens skærm.",
-      "create_automation_script": "Skriver et lille program, der overvåger noget for dig, såsom en pris, en aktie eller nye jobtilbud, og kører af sig selv efter en tidsplan. Det kører isoleret og når kun de angivne websteder. Du læser programmet og godkender det, før det nogensinde kører.",
+      "create_automation_script": "Skriver et lille program, der holder øje med noget for dig, såsom en pris, et lager eller nye jobtilbud, og kører af sig selv efter en tidsplan. Det kører isoleret og når kun de listede websteder. Når det har brug for installeret software, filer der bliver liggende eller mere end et minut, kører det ved siden af dit værksted, som det kan læse og aldrig ændre. Du læser programmet og godkender det, før det nogensinde kører.",
       "create_credential": "Forbereder en ny konto på et websted: laver en stærk adgangskode på serveren og gemmer login i din boks. Modellen ser aldrig adgangskoden; den kan kun få den udfyldt på det pågældende websted.",
       "create_reminder": "Minder dig om noget på det tidspunkt, du angiver, én gang eller hver dag, hverdag, uge eller måned. Det ankommer under Påmindelser og på din telefon og chats, når de er tilsluttet.",
       "create_task": "Tilføjer en opgave for dig med noter, en dato, en prioritet, en liste, etiketter, en påmindelse eller en overordnet opgave. En opgave, du ikke bad om, bliver kun foreslået: den venter i din indbakke, indtil du accepterer den.",

@@ -44146,6 +44146,14 @@
           }
         }
       },
+      "AutomationPlace": {
+        "type": "string",
+        "description": "Where a program runs.",
+        "enum": [
+          "sandbox",
+          "workshop"
+        ]
+      },
       "AutomationPreview": {
         "type": "object",
         "description": "What a dry run shows: the next occurrences and what the action would do, without doing it.",
@@ -44378,6 +44386,8 @@
           "summary",
           "max_wakes_per_day",
           "permissions",
+          "place",
+          "minutes",
           "status",
           "created_at"
         ],
@@ -44411,11 +44421,19 @@
             "type": "integer",
             "format": "int32"
           },
+          "minutes": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How long it may run, in minutes."
+          },
           "permissions": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AutomationPermission"
             }
+          },
+          "place": {
+            "$ref": "#/components/schemas/AutomationPlace"
           },
           "reason": {
             "type": [

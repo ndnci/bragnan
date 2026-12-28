@@ -4782,6 +4782,8 @@
         "wake_not_allowed": "este programa no puede despertar a Bragnan",
         "internet_off": "el entorno aislado no tiene acceso a internet",
         "no_sandbox": "no hay entorno aislado de código en esta instancia",
+        "no_workshop": "el taller está desactivado en esta instancia",
+        "interrupted": "el servidor se detuvo antes de que terminara",
         "sandbox_unavailable": "no se pudo acceder al entorno aislado",
         "script_invalid": "el entorno aislado rechazó el programa",
         "forbidden": "no permitido en esta instancia"
@@ -4823,6 +4825,12 @@
       "factsLabel": "Lo que puede hacer",
       "sites": "Accede a:",
       "noSites": "ningún sitio (sin acceso a internet)",
+      "place": {
+        "label": "Se ejecuta:",
+        "sandbox": "en un espacio cerrado creado para cada ejecución, durante un minuto como máximo; solo conserva unas pocas notas",
+        "workshop": "junto a tu taller, durante {minutes, plural, one {# minuto} other {# minutos}} como máximo. Usa el software instalado allí, puede leer sus archivos sin modificarlos y conserva archivos propios.",
+        "workshopOnline": "También accede a los sitios anteriores: lo que hay en tu taller podría enviarse a ellos."
+      },
       "wakes": "Despierta a Bragnan:",
       "wakesPerDay": "{count, plural, one {como mucho una vez al día} other {como mucho # veces al día}}",
       "noWakes": "nunca",
@@ -12710,7 +12718,7 @@
       "read_automation": "Lee una de tus automatizaciones: su configuración, su programa, cómo terminaron sus últimas ejecuciones, qué respondieron o imprimieron, y el cambio que espera tu respuesta. No cambia nada.",
       "change_automation": "Cambia el nombre, la solicitud, la hora o las palabras de una automatización, ya sea que solo oigas de lo nuevo, o la pauses y la enciendas de nuevo. Ves lo que era y en lo que se convierte, y apruebas cada cambio antes de que se realice. Nunca aprueba un programa y nunca acepta por ti un cambio que Bragnan propone.",
       "set_morning_brief": "Establece la hora y los días de tu resumen matutino, qué revisa (calendario, tareas, recordatorios, correo electrónico, la bandeja de entrada de Bragnan) y qué más quieres, o lo pausa. Hay uno para cada persona. Apruebas cada cambio antes de que se aplique, y cada resumen es una solicitud a tu modelo. Nunca elimina tu resumen ni su historial: lo haces tú en su pantalla.",
-      "create_automation_script": "Escribe un pequeño programa que vigila algo por ti, como un precio, unas existencias o nuevas ofertas de empleo, y que se ejecuta solo según un horario. Está aislado y solo accede a los sitios indicados. Lees el programa y lo apruebas antes de que se ejecute por primera vez.",
+      "create_automation_script": "Escribe un pequeño programa que vigila algo por ti, como un precio, un stock o nuevas ofertas de empleo, y se ejecuta por sí solo según un horario. Se ejecuta de forma aislada y solo accede a los sitios indicados. Cuando necesita software instalado, archivos que permanezcan o más de un minuto, se ejecuta junto a tu taller, que puede leer y nunca modificar. Lees el programa y lo apruebas antes de que se ejecute.",
       "create_credential": "Prepara una cuenta nueva en un sitio: crea una contraseña segura en el servidor y guarda el acceso en tu bóveda. El modelo nunca ve la contraseña; solo puede hacer que se rellene en ese sitio.",
       "create_reminder": "Te recuerda algo a la hora que indiques, una vez o cada día, día laborable, semana o mes. Llega a Recordatorios, y a tu teléfono y tus chats si están conectados.",
       "create_task": "Añade una tarea para ti, con notas, fecha, prioridad, lista, etiquetas, recordatorio o tarea principal. Una tarea que no has pedido solo se propone: espera tu aceptación en la bandeja de entrada.",

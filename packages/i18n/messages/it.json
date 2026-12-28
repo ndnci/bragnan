@@ -4782,6 +4782,8 @@
         "wake_not_allowed": "questo programma non può svegliare Bragnan",
         "internet_off": "la sandbox non ha accesso a internet",
         "no_sandbox": "nessuna sandbox di codice su questa istanza",
+        "no_workshop": "l’officina è disattivata su questa istanza",
+        "interrupted": "il server si è fermato prima della fine",
         "sandbox_unavailable": "la sandbox non è raggiungibile",
         "script_invalid": "la sandbox ha rifiutato il programma",
         "forbidden": "non consentito su questa istanza"
@@ -4823,6 +4825,12 @@
       "factsLabel": "Cosa può fare",
       "sites": "Raggiunge:",
       "noSites": "nessun sito (senza accesso a internet)",
+      "place": {
+        "label": "Esecuzioni:",
+        "sandbox": "in uno spazio chiuso creato per ogni esecuzione, per al massimo un minuto; conserva solo poche note",
+        "workshop": "accanto alla tua officina, per al massimo {minutes, plural, one {# minuto} other {# minuti}}. Usa il software installato lì, può leggere i suoi file senza modificarli e conserva file propri.",
+        "workshopOnline": "Raggiunge anche i siti sopra indicati: ciò che si trova nella tua officina potrebbe essere inviato loro."
+      },
       "wakes": "Sveglia Bragnan:",
       "wakesPerDay": "{count, plural, one {al massimo una volta al giorno} other {al massimo # volte al giorno}}",
       "noWakes": "mai",
@@ -12710,7 +12718,7 @@
       "read_automation": "Legge una delle tue automazioni: le sue impostazioni, il suo programma, come sono terminate le sue ultime esecuzioni, cosa hanno risposto o stampato, e la modifica che attende la tua risposta. Non modifica nulla.",
       "change_automation": "Modifica il nome, la richiesta, l'orario o le parole di un'automazione, sia che tu senta solo ciò che è nuovo, o che venga messa in pausa e riattivata. Vedi com'era e cosa diventa, e approvi ogni modifica prima che venga effettuata. Non approva mai un programma e non accetta mai per te una modifica che Bragnan propone.",
       "set_morning_brief": "Imposta l'ora e i giorni del tuo riepilogo mattutino, cosa controlla (calendario, attività, promemoria, email, la posta in arrivo di Bragnan) e cosa vuoi in più, o lo mette in pausa. Ce n'è uno per ogni persona. Approvi ogni modifica prima che venga applicata, e ogni riepilogo è una richiesta al tuo modello. Non rimuove mai il tuo riepilogo o la sua cronologia: lo fai tu nella sua schermata.",
-      "create_automation_script": "Scrive un piccolo programma che tiene d’occhio qualcosa per te, come un prezzo, una disponibilità o nuove offerte di lavoro, e gira da solo a orari fissi. È isolato e raggiunge solo i siti indicati. Leggi il programma e lo approvi prima che giri per la prima volta.",
+      "create_automation_script": "Scrive un piccolo programma che tiene d'occhio qualcosa per te, come un prezzo, una disponibilità o nuove offerte di lavoro, e si esegue da solo secondo una pianificazione. Viene eseguito in isolamento e raggiunge solo i siti elencati. Quando ha bisogno di software installato, di file che restano o di più di un minuto, viene eseguito accanto alla tua officina, che può leggere e mai modificare. Leggi il programma e lo approvi prima che venga eseguito.",
       "create_credential": "Prepara un nuovo account su un sito: crea una password sicura sul server e conserva l’accesso nella tua cassaforte. Il modello non vede mai la password; può solo farla inserire in quel sito.",
       "create_reminder": "Ti ricorda qualcosa all’ora che indichi, una volta oppure ogni giorno, giorno feriale, settimana o mese. Arriva in Promemoria, e sul telefono e nelle chat se sono collegati.",
       "create_task": "Aggiunge un’attività per te, con note, data, priorità, elenco, etichette, promemoria o attività principale. Un’attività che non hai chiesto viene solo proposta: aspetta il tuo consenso nella posta in arrivo.",

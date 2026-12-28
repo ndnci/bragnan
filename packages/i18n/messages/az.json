@@ -4782,6 +4782,8 @@
         "wake_not_allowed": "bu proqram Bragnanı oyada bilməz",
         "internet_off": "sandboxun internetə çıxışı yoxdur",
         "no_sandbox": "bu nüsxədə kod sandboxu yoxdur",
+        "no_workshop": "bu instansiyada emalatxana söndürülüb",
+        "interrupted": "server bitməzdən əvvəl dayandı",
         "sandbox_unavailable": "sandboxa çatmaq mümkün olmadı",
         "script_invalid": "sandbox proqramı rədd etdi",
         "forbidden": "bu nüsxədə icazə verilmir"
@@ -4823,6 +4825,12 @@
       "factsLabel": "Nə edə bilər",
       "sites": "Çatır:",
       "noSites": "heç bir sayt (internetə çıxış yoxdur)",
+      "place": {
+        "label": "İşləyir:",
+        "sandbox": "hər işləmə üçün yaradılan qapalı məkanda, ən çoxu bir dəqiqə; yalnız bir neçə qeyd saxlayır",
+        "workshop": "emalatxananızın yanında, ən çoxu {minutes, plural, one {# dəqiqə} other {# dəqiqə}}. Orada quraşdırılmış proqram təminatından istifadə edir, fayllarını dəyişmədən oxuya bilir və öz fayllarını saxlayır.",
+        "workshopOnline": "O, həmçinin yuxarıdakı saytlara çatır: emalatxananızda olanlar onlara göndərilə bilər."
+      },
       "wakes": "Bragnanı oyandırır:",
       "wakesPerDay": "{count, plural, one {gündə ən çox bir dəfə} other {gündə ən çox # dəfə}}",
       "noWakes": "heç vaxt",
@@ -12710,7 +12718,7 @@
       "read_automation": "Avtomatlaşdırmalarınızdan birini oxuyur: onun parametrləri, proqramı, son işləmələrinin necə bitdiyi, nə cavab verdikləri və ya çap etdikləri və cavabınızı gözləyən dəyişiklik. Heç nəyi dəyişmir.",
       "change_automation": "Avtomatlaşdırmanın adını, sorğusunu, vaxtını və ya sözlərini dəyişir, istər yalnız yenilikləri eşidəsiniz, istərsə də onu dayandırıb yenidən işə salasınız. Onun nə olduğunu və nəyə çevrildiyini görürsünüz, hər dəyişikliyi edilməzdən əvvəl təsdiq edirsiniz. O, heç vaxt proqramı təsdiq etmir və Bragnanın təklif etdiyi dəyişikliyi sizin üçün qəbul etmir.",
       "set_morning_brief": "Səhər brifinqinin vaxtını və günlərini, nəyə baxdığını (təqvim, tapşırıqlar, xatırlatmalar, e-poçt, Bragnanın gələn qutusu) və daha nə istəsəniz, ya da onu dayandırır. Hər şəxs üçün bir var. Hər dəyişikliyi tətbiq etməzdən əvvəl təsdiq edirsiniz və hər brifinq modelinizə edilən sorğudur. O, heç vaxt brifinqinizi və ya onun tarixçəsini silmir: bunu onun ekranında edirsiniz.",
-      "create_automation_script": "Sizin üçün bir şeyi izləyən kiçik proqram yazır, məsələn qiymət, stok və ya yeni iş təklifləri və cədvəl üzrə öz-özünə işləyir. Təcrid olunmuş şəkildə işləyir və yalnız siyahıdakı saytlara çatır. Proqramı oxuyursunuz və işə düşməzdən əvvəl təsdiq edirsiniz.",
+      "create_automation_script": "Sizin üçün nəyisə, məsələn, qiyməti, ehtiyatı və ya yeni iş təkliflərini izləyən və cədvəl üzrə özü işləyən kiçik proqram yazır. O, təcrid olunmuş şəkildə işləyir və yalnız sadalanan saytlara çatır. Quraşdırılmış proqram təminatına, qalan fayllara və ya bir dəqiqədən çox vaxta ehtiyac olduqda, emalatxananızın yanında işləyir; onu oxuya bilir, lakin heç vaxt dəyişdirə bilməz. Proqramı işləməzdən əvvəl oxuyursunuz və təsdiq edirsiniz.",
       "create_credential": "Saytda yeni hesab hazırlayır: serverdə güclü şifrə yaradır və girişi anbarınızda saxlayır. Model şifrəni heç vaxt görmür; onu yalnız həmin saytda doldurula bilər.",
       "create_reminder": "Verdiyiniz vaxtda sizə bir şeyi xatırladır, bir dəfə və ya hər gün, iş günü, həftə və ya ay. Xatırlatmalar altında gəlir və telefonunuza və söhbətlərinizə bağlı olduqda gəlir.",
       "create_task": "Sizin üçün tapşırıq əlavə edir, qeydlər, tarix, prioritet, siyahı, etiketlər, xatırlatma və ya ana tapşırıq ilə. İstəmədiyiniz tapşırıq yalnız təklif olunur: onu qəbul edənədək gələnlər qutunuzda gözləyir.",

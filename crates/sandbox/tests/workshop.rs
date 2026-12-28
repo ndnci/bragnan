@@ -19,6 +19,7 @@ const OFFLINE: OpenRequest = OpenRequest {
     allow: None,
     out: None,
     kits: Vec::new(),
+    software_of: None,
 };
 
 async fn run(c: &SandboxClient, id: Uuid, command: &str) -> Value {
@@ -93,6 +94,7 @@ async fn a_workshop_keeps_its_home_and_nothing_else() {
         allow: None,
         out: None,
         kits: Vec::new(),
+        software_of: None,
     };
     let ps = json!({ "command": "tool; ps -eo comm | grep -c sleep" });
     let out = c.workshop_call(id, &registries, "run", &ps).await.unwrap();
@@ -292,6 +294,7 @@ async fn kits_are_read_only_and_series_run_side_by_side() {
         allow: None,
         out: None,
         kits: vec![folder.clone()],
+        software_of: None,
     };
     let command =
         "kit-hello; echo \"${LD_PRELOAD:-none} ${OTHER:-none}\"; touch /opt/kits/x 2>&1 | grep -c Read-only";
@@ -380,4 +383,76 @@ async fn a_kit_that_cannot_be_downloaded_leaves_nothing_behind() {
         ..recipe
     };
     assert!(c.install_kit(&bad).await.is_err());
+}
+
+#[tokio::test]
+async fn the_program_of_an_automation_reads_the_workshop_and_keeps_its_own_files() {
+    use bragnan_sandbox::{InputFile, Language, Outcome, RunRequest};
+    let (c, docker) = controller_with_workshops(256).await;
+    let (person, program) = (Uuid::new_v4(), Uuid::new_v4());
+    // Software of the person: a tool on the path, a Python environment, a package of Node.js.
+    let made = run(
+        &c,
+        person,
+        "mkdir -p bin .npm-global/lib/node_modules/hello && printf '#!/bin/sh\necho tool\n' > bin/tool && chmod +x bin/tool \
+         && python3 -m venv --without-pip .python && printf 'NAME=\"module\"\n' > .python/lib/python3.13/site-packages/mine.py \
+         && printf 'module.exports=\"package\"' > .npm-global/lib/node_modules/hello/index.js",
+    )
+    .await;
+    assert_eq!(made["exit_code"], 0, "{made}");
+    let ask = |language, code: &str, seconds| RunRequest {
+        language,
+        code: code.into(),
+        files: vec![InputFile {
+            name: "state.json".into(),
+            content_base64: STANDARD.encode("{}"),
+        }],
+        timeout_secs: Some(seconds),
+        network: false,
+        allow: None,
+        out: None,
+    };
+    let python = "import json, mine, pathlib, subprocess
+print(mine.NAME, subprocess.run(['tool'], capture_output=True, text=True).stdout.strip())
+kept = pathlib.Path('kept.txt'); kept.write_text((kept.read_text() if kept.exists() else '') + 'x')
+try:
+    pathlib.Path('/home/workshop/bin/tool').write_text('changed')
+except OSError as e:
+    print(e.strerror)
+assert json.load(open('in/state.json')) == {}
+if len(kept.read_text()) == 1: json.dump({'state': {'n': 1}}, open('out/result.json', 'w'))
+print(len(kept.read_text()))
+";
+    let r = c
+        .run_beside_workshop(program, person, vec![], &ask(Language::Python, python, 60))
+        .await
+        .unwrap();
+    assert_eq!((r.outcome, r.exit_code), (Outcome::Exited, Some(0)), "{r:?}");
+    assert_eq!(r.stdout, "module tool\nRead-only file system\n1\n");
+    assert_eq!(r.files.len(), 1);
+    // The person's work goes on beside it, in a container of its own.
+    let theirs = run(&c, person, "tool").await;
+    assert_eq!(theirs["stdout"], "tool\n");
+    // Its files stay; what it answered last time is not taken for this time's answer.
+    let r = c
+        .run_beside_workshop(program, person, vec![], &ask(Language::Python, python, 60))
+        .await
+        .unwrap();
+    assert!(r.stdout.ends_with("\n2\n") && r.files.is_empty(), "{r:?}");
+    let node = "import hello from 'hello'; console.log(hello); setTimeout(() => {}, 60000)";
+    let r = c
+        .run_beside_workshop(program, person, vec![], &ask(Language::Node, node, 3))
+        .await
+        .unwrap();
+    assert_eq!(
+        (r.outcome, r.stdout.as_str()),
+        (Outcome::TimedOut, "package\n"),
+        "{r:?}"
+    );
+    // Deleted with its automation; the person's workshop stays.
+    c.delete_workshop(program).await.unwrap();
+    let volume = |id: Uuid| format!("bragnan-workshop-{}", id.simple());
+    assert!(!docker.volume_exists(&volume(program)).await.unwrap());
+    assert!(docker.volume_exists(&volume(person)).await.unwrap());
+    c.delete_workshop(person).await.unwrap();
 }

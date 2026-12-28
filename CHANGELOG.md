@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Automations
+- **The program of an automation can use your workshop.** Until now it had one minute, no installed software, and could only keep a few notes. It
+  can now use what is installed in your workshop, keep its own files from one run to another, and last up to 30 minutes. It cannot change your
+  workshop, and you still approve it once, with the sites it reaches.
+  ([Workshop](https://github.com/ndnci/bragnan/blob/main/docs/guide/workshop.md))
+
 ### APIs
 - **Fixed:** a right key could be refused because it was sent the wrong way, with nothing to say so. Discord is one case: it wants `Bot` before the key of a bot.
   Bragnan now uses the right way for the services it knows. For a connection that already has this problem, press **Check** in **My Bragnan → APIs**: it is put

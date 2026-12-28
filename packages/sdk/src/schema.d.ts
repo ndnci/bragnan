@@ -13389,6 +13389,11 @@ export interface components {
             /** @description A tool of [`GRANTABLE`]. */
             tool: string;
         };
+        /**
+         * @description Where a program runs.
+         * @enum {string}
+         */
+        AutomationPlace: "sandbox" | "workshop";
         /** @description What a dry run shows: the next occurrences and what the action would do, without doing it. */
         AutomationPreview: {
             /** @description What the action would do with these settings (e.g. the task title for the first run). */
@@ -13473,7 +13478,13 @@ export interface components {
             language: string;
             /** Format: int32 */
             max_wakes_per_day: number;
+            /**
+             * Format: int32
+             * @description How long it may run, in minutes.
+             */
+            minutes: number;
             permissions: components["schemas"]["AutomationPermission"][];
+            place: components["schemas"]["AutomationPlace"];
             /** @description Why Bragnan wrote it, when nobody asked: the program failed (ADR-0194). */
             reason?: string | null;
             sites: string[];
