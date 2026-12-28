@@ -56,12 +56,19 @@
 
 Bragnan er en assistent, du selv hoster. Den husker, hvad der betyder noget for dig, arbejder med dine filer, opgaver, kalender og mail, og spørger, før den gør noget, der har en effekt udenfor. Den kører på én Linux-server med Docker, gemmer dine data i din PostgreSQL og dine volumes, og taler med de modeludbydere, du tilslutter: hostede med dine egne nøgler, eller Ollama på din egen hardware. Den sender intet om dig eller hvad du laver til dem, der har lavet den. Hvis du accepterer, når den spørger, fortæller den dem én gang om ugen, at der findes én installation mere: [et tilfældigt tal og dens version](docs/operations/install-count.md), intet andet.
 
+<!-- from a767f3b6ffd7 -->
+## Se det på 30 sekunder
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Se videoen om Bragnan: kuglen og dens hologram i aktion, 30 sekunder, med lyd" width="800"></a>
+</p>
+
 <!-- from a2811940f50b -->
-## Kom godt i gang
+## Hurtig start
 
-**[Prøv demoen](https://docs.bragnan.com/demo/)** først i din browser: den rigtige brugergrænseflade med fiktive data, intet at installere.
+**[Prøv demoen](https://docs.bragnan.com/demo/)** først, i din browser: den rigtige grænseflade med fiktive data, intet at installere.
 
-**Vil du hellere undgå at køre en server?** [Bragnan Cloud](https://www.bragnan.com) er den administrerede hosting af den samme open source-software: installeret, opdateret og sikkerhedskopieret for dig. Selvhosting forbliver gratis og komplet; intet i dette repository afhænger af den hostede tjeneste.
+**Vil du hellere undgå at køre en server?** [Bragnan Cloud](https://www.bragnan.com) er den administrerede hosting af den samme open source-software: installeret, opdateret og sikkerhedskopieret for dig. Selvhosting er fortsat gratis og komplet; intet i dette repository afhænger af den hostede tjeneste.
 
 **Prøv det med én kommando**, med Docker på en vilkårlig maskine: PostgreSQL, API'et, workeren og webappen i én container, alt i ét volume.
 
@@ -74,7 +81,7 @@ docker exec -it bragnan bragnan admin create --email you@example.org --name "You
 
 **På din egen pc**, uden at skulle leje en server: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) eller [Linux](docs/operations/install-linux.md).
 
-**På en server med dit domæne og HTTPS:**
+**På en server, med dit domæne og HTTPS:**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
@@ -88,19 +95,19 @@ Det samme installationsprogram, direkte fra den seneste udgivelse på GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com viderestiller kun til den fil, og installationsprogrammet kontrollerer sig selv mod udgivelsens `SHA256SUMS` i begge tilfælde.
+get.bragnan.com omdirigerer kun til den fil, og installationsprogrammet tjekker sig selv mod udgivelsens `SHA256SUMS` under alle omstændigheder.
 </details>
 
-Installationsprogrammet spørger efter domænet, kontrollerer maskinen, tilbyder at installere Docker, hvis det mangler, installerer ved siden af det, der allerede kører der, skaffer et certifikat, opretter den første administrator og slutter med adressen, du skal åbne. Vil du hellere kontrollere, før du kører det? [installationsvejledningen](https://docs.bragnan.com/operations/install) viser, hvordan du først verificerer scriptet og dets signatur, og alle muligheder (`check` ser kun efter; `--dry-run` viser, hvad det ville gøre).
+Installationsprogrammet spørger efter domænet, kontrollerer maskinen, tilbyder at installere Docker, hvis det mangler, installerer ved siden af det, der allerede kører der, skaffer et certifikat, opretter den første administrator og slutter med adressen, du skal åbne. Vil du hellere kontrollere, før du kører det? [Installationsvejledningen](https://docs.bragnan.com/operations/install) viser, hvordan du først verificerer scriptet og dets signatur, og alle muligheder (`check` kigger kun; `--dry-run` viser, hvad det ville gøre).
 
 | | Én container | Installationsprogram |
 |---|---|---|
-| Kræver | en vilkårlig containermotor | Linux, Docker med Compose (tilbydes) |
+| Kræver | en vilkårlig container-motor | Linux, Docker med Compose (tilbydes) |
 | HTTPS | din proxy eller platform | Caddy eller din proxy |
 | Kodesandkasse, browser, stemme | nej | ja |
 | Tjenester hærdet én ad gangen | nej | ja |
 
-Skabeloner til **Coolify**, **Dokploy** og **OpenShip** findes i [`deploy/platforms`](deploy/platforms): se [platformsvejledningen](docs/operations/platforms.md).
+Skabeloner til **Coolify**, **Dokploy** og **OpenShip** findes i [`deploy/platforms`](deploy/platforms): se [vejledningen til platforme](docs/operations/platforms.md).
 
 I hvile bruger de fire tjenester tilsammen omkring 150 MiB hukommelse; se [Ressourceforbrug](docs/operations/resources.md) for målinger i hvile og under belastning.
 

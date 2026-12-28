@@ -15,7 +15,7 @@ use uuid::Uuid;
 
 use crate::http::Key;
 use crate::services::{ListedOperation, search_words};
-use crate::{Operation, Setup};
+use crate::{Auth, Operation, Setup, Target};
 
 /// Connections one person can have.
 pub const MAX_CONNECTIONS: i64 = 50;
@@ -194,6 +194,52 @@ pub async fn key(
     let plain = bragnan_vault::sources::reveal(tx, env, scope, secret_id, reason).await?;
     let resolved = broker::Resolved::opened(secret_id, kind, &plain)?;
     Key::of(&resolved).map_err(|f| Error::field("secret_id", f.code()))
+}
+
+/// Opens everything a call to `target` takes from the vault: its key, and what its headers name. `None` when it
+/// takes nothing.
+pub async fn keys(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    target: &Target,
+    secret_id: Option<Uuid>,
+    reason: &str,
+) -> Result<Option<Key>, Error> {
+    let mut opened = match (&target.auth, secret_id) {
+        (Auth::None, _) => None,
+        (_, None) => return Err(Error::field("secret_id", "required")),
+        (auth, Some(id)) => Some(key(tx, env, scope, id, auth.needs_login(), reason).await?),
+    };
+    add_headers(tx, env, scope, target, &mut opened, reason).await?;
+    Ok(opened)
+}
+
+/// Adds what the headers of `target` name in the vault to a key that is already open.
+pub async fn add_headers(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    target: &Target,
+    opened: &mut Option<Key>,
+    reason: &str,
+) -> Result<(), Error> {
+    for (name, header) in &target.secret_headers {
+        let item = key(tx, env, scope, header.item, false, reason)
+            .await
+            .map_err(|e| match e.fields.first().map(|f| f.code.as_str()) {
+                Some("unknown") => Error::field("headers", "no_key"),
+                Some("expired") => Error::field("headers", "expired"),
+                Some("empty_key") => Error::field("headers", "empty_key"),
+                Some(_) => Error::field("headers", "invalid"),
+                None => e,
+            })?;
+        opened
+            .get_or_insert_with(Key::none)
+            .with_header(name, &header.before, item)
+            .map_err(|f| Error::field("headers", f.code()))?;
+    }
+    Ok(())
 }
 
 /// A connection the person made, checked.
@@ -564,7 +610,8 @@ pub async fn replace_operations(
 
 /// Whether another connection than `id` uses this item of the vault.
 pub async fn shares_key(tx: &mut Tx, id: Uuid, secret_id: Uuid) -> Result<bool, Error> {
-    sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM api_connections WHERE secret_id = $2 AND id <> $1)")
+    sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM api_connections WHERE id <> $1 AND (secret_id = $2
+                 OR EXISTS (SELECT 1 FROM jsonb_each(setup -> 'secret_headers') h WHERE h.value ->> 'item' = $2::text)))")
         .bind(id)
         .bind(secret_id)
         .fetch_one(&mut **tx)

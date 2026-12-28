@@ -1,5 +1,6 @@
 /** What an import of another assistant holds and brings, card by card, for the web and the phone (ADR-0135). */
 import type { Schemas } from "@bragnan/sdk";
+import { folderPaths } from "./folders";
 
 type AgentImport = Schemas["AgentImport"];
 type AgentImportPart = Schemas["AgentImportPart"];
@@ -43,6 +44,9 @@ export interface ImportCard {
   short?: boolean;
 }
 
+/** What it ran without a model. An instance older than the phone app says nothing of it. */
+export const programsOf = (x: { programs?: Schemas["AgentImportProgram"][] }) => x.programs ?? [];
+
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
 /** Whether Bragnan can meet people in it: only what is read tells it who they are. */
@@ -61,7 +65,7 @@ export function cardsOfPreview(p: AgentImportPreview): ImportCard[] {
       },
     },
     { place: "people", count: null, more: {} },
-    { place: "automations", count: p.automations.length, more: {} },
+    { place: "automations", count: p.automations.length + programsOf(p).length, more: {} },
     {
       place: "tasks",
       count: sum(p.projects.map((x) => x.tasks)),
@@ -103,7 +107,7 @@ export function cardsOfReport(item: AgentImport): ImportCard[] {
     },
     {
       place: "automations",
-      count: r.automations + r.automations_known,
+      count: r.automations + r.automations_known + programsOf(r).length,
       more: {},
       short: missing("automations"),
     },
@@ -134,6 +138,10 @@ export function cardsOfReport(item: AgentImport): ImportCard[] {
   ];
   return cards.filter((c) => (c.count ?? 0) > 0 || c.short || hasMore(c));
 }
+
+/** The folders an import can go in. `Imports` itself is offered apart, made already or not. */
+export const importFolders = (folders: Parameters<typeof folderPaths>[0]) =>
+  folderPaths(folders).filter((f) => f.label !== "Imports");
 
 /** How far an import is, between 0 and 1: every step weighs what it has to do. */
 export function progressOf(steps: AgentImport["steps"]): number {

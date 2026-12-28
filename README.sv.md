@@ -62,6 +62,13 @@ hårdvara. Den skickar inget om dig eller vad du gör till dem som skapat den. O
 berättar den en gång i veckan att ytterligare en installation finns: [ett slumpmässigt nummer och dess
 version](docs/operations/install-count.md), inget annat.
 
+<!-- from a767f3b6ffd7 -->
+## Se det på 30 sekunder
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Se videon med Bragnan: sfären och dess hologram i arbete, 30 sekunder, med ljud" width="800"></a>
+</p>
+
 <!-- from a2811940f50b -->
 ## Snabbstart
 
@@ -69,11 +76,11 @@ version](docs/operations/install-count.md), inget annat.
 påhittade data, inget att installera.
 
 **Vill du hellre slippa köra en server?** [Bragnan Cloud](https://www.bragnan.com) är den hanterade
-värdtjänsten för samma programvara med öppen källkod: installerad, uppdaterad och
-säkerhetskopierad åt dig. Att driva det själv är fortfarande gratis och
-komplett; inget i det här arkivet beror på den hanterade tjänsten.
+hostingtjänsten för samma programvara med öppen källkod: installerad, uppdaterad och
+säkerhetskopierad åt dig. Att drifta själv är fortfarande gratis och
+komplett; inget i det här repot beror på den hanterade tjänsten.
 
-**Prova med ett enda kommando**, med Docker på valfri maskin: PostgreSQL, API:et, workern och
+**Prova det med ett enda kommando**, med Docker på vilken maskin som helst: PostgreSQL, API:et, workern och
 webbappen i en container, allt i en volym.
 
 ```sh
@@ -100,12 +107,12 @@ Samma installationsprogram, direkt från den senaste utgåvan på GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com omdirigerar bara till filen, och installationsprogrammet kontrollerar sig självt mot
+get.bragnan.com omdirigerar bara till den filen, och installationsprogrammet verifierar sig självt mot
 utgåvans `SHA256SUMS` i båda fallen.
 </details>
 
 Installationsprogrammet frågar efter domänen, kontrollerar maskinen, erbjuder att installera Docker om det saknas,
-installerar bredvid det som redan körs där, skaffar ett certifikat, skapar den första administratören
+installerar vid sidan av det som redan körs där, skaffar ett certifikat, skapar den första administratören
 och avslutar med adressen du ska öppna. Vill du hellre kontrollera innan du kör?
 [Installationsguiden](https://docs.bragnan.com/operations/install) visar hur du först verifierar skriptet
 och dess signatur, och alla alternativ (`check` tittar bara; `--dry-run` visar vad det skulle
@@ -116,7 +123,7 @@ göra).
 | Kräver | valfri containermotor | Linux, Docker med Compose (erbjuds) |
 | HTTPS | din proxy eller plattform | Caddy, eller din proxy |
 | Kodsandlåda, webbläsare, röst | nej | ja |
-| Tjänster härdade var för sig | nej | ja |
+| Tjänster härdade en och en | nej | ja |
 
 Mallar för **Coolify**, **Dokploy** och **OpenShip** finns i
 [`deploy/platforms`](deploy/platforms): se [plattformsguiden](docs/operations/platforms.md).

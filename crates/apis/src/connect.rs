@@ -85,7 +85,9 @@ pub async fn request(
             }
             Ok(answer)
         }
-        None if target.auth == crate::Auth::None => send(call, &target.auth, None, net.out).await,
+        None if target.auth == crate::Auth::None && target.secret_headers.is_empty() => {
+            send(call, &target.auth, None, net.out).await
+        }
         None => Err(Failure::Key("no_key")),
     }
 }

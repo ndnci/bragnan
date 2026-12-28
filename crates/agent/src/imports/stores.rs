@@ -6,6 +6,7 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use time::OffsetDateTime;
 use time::format_description::well_known::Rfc3339;
@@ -74,12 +75,26 @@ pub struct Project {
     pub tasks: Vec<Task>,
 }
 
+/// A program the other agent ran by itself, without a model.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportProgram)]
+pub struct Program {
+    pub name: String,
+    /// The file or the command it ran, in the other agent's words.
+    pub command: String,
+    /// The rhythm in the other agent's words.
+    pub rhythm: String,
+    /// It was running there.
+    pub was_on: bool,
+}
+
 /// One file of them.
 #[derive(Debug, Clone, Default)]
 pub struct Store {
     pub automations: Vec<Automation>,
-    /// Programs run without the assistant: named, and their file goes to Files.
-    pub programs: Vec<String>,
+    /// Programs run without the assistant: their file goes to Files, and Bragnan writes them again as programs of its
+    /// own (ADR-0233).
+    pub programs: Vec<Program>,
     pub projects: Vec<Project>,
 }
 
@@ -127,7 +142,7 @@ pub fn read(kind: Kind, path: &Path) -> Result<Store, String> {
 
 enum Job {
     Prompt(Automation),
-    Program(String),
+    Program(Program),
 }
 
 fn jobs(v: &Value, one: fn(&Value) -> Option<Job>) -> Store {
@@ -141,7 +156,7 @@ fn jobs(v: &Value, one: fn(&Value) -> Option<Job>) -> Store {
     for j in each {
         match one(j) {
             Some(Job::Prompt(a)) => out.automations.push(a),
-            Some(Job::Program(name)) => out.programs.push(name),
+            Some(Job::Program(p)) => out.programs.push(p),
             None => {}
         }
     }
@@ -209,6 +224,27 @@ fn name_from(prompt: &str) -> String {
     first.chars().take(80).collect()
 }
 
+/// The rhythm of a job of Hermes, as it says it.
+fn said_by_hermes(j: &Value) -> String {
+    let schedule = j.get("schedule").unwrap_or(&Value::Null);
+    schedule
+        .as_str()
+        .or_else(|| words(j, "schedule_display"))
+        .or_else(|| words(schedule, "display"))
+        .or_else(|| words(schedule, "expr"))
+        .unwrap_or_default()
+        .to_owned()
+}
+
+fn hermes_is_on(j: &Value) -> bool {
+    j.get("enabled").and_then(Value::as_bool).unwrap_or(true)
+        && !matches!(
+            words(j, "state").unwrap_or_default(),
+            "paused" | "completed" | "error"
+        )
+        && j.get("paused_at").is_none_or(Value::is_null)
+}
+
 fn hermes_job(j: &Value) -> Option<Job> {
     let prompt = words(j, "prompt").unwrap_or_default();
     let skills: Vec<&str> = match j.get("skills").or_else(|| j.get("skill")) {
@@ -220,9 +256,11 @@ fn hermes_job(j: &Value) -> Option<Job> {
     let alone = j.get("no_agent").and_then(Value::as_bool).unwrap_or(false);
     if alone || (prompt.is_empty() && skills.is_empty()) {
         let script = words(j, "script")?;
-        return Some(Job::Program(match name {
-            Some(n) => format!("{n} ({script})"),
-            None => script.to_owned(),
+        return Some(Job::Program(Program {
+            name: name.unwrap_or_else(|| name_from(script)),
+            command: script.chars().take(500).collect(),
+            rhythm: said_by_hermes(j),
+            was_on: hermes_is_on(j),
         }));
     }
     let mut text = prompt.to_owned();
@@ -241,11 +279,9 @@ fn hermes_job(j: &Value) -> Option<Job> {
                 Some("once") => moment(s.get("run_at")).map_or(When::ByHand, When::Once),
                 _ => When::ByHand,
             };
-            let said = words(j, "schedule_display").or_else(|| words(s, "display"));
-            (when, said.unwrap_or_default().to_owned())
+            (when, said_by_hermes(j))
         }
     };
-    let state = words(j, "state").unwrap_or_default();
     Some(Job::Prompt(Automation {
         key: words(j, "id").map_or_else(|| name_from(&text), str::to_owned),
         name: name.unwrap_or_else(|| name_from(&text)),
@@ -253,9 +289,7 @@ fn hermes_job(j: &Value) -> Option<Job> {
         when,
         rhythm: said,
         timezone: words(j, "timezone").map(str::to_owned),
-        was_on: j.get("enabled").and_then(Value::as_bool).unwrap_or(true)
-            && !matches!(state, "paused" | "completed" | "error")
-            && j.get("paused_at").is_none_or(Value::is_null),
+        was_on: hermes_is_on(j),
         prompt: text,
     }))
 }
@@ -269,7 +303,18 @@ fn openclaw_job(j: &Value) -> Option<Job> {
     let Some(prompt) = prompt else {
         // A command: a program, whatever it is called.
         let command = words(payload, "command").or_else(|| words(j, "command"))?;
-        return Some(Job::Program(name.unwrap_or_else(|| name_from(command))));
+        let s = j.get("schedule").unwrap_or(&Value::Null);
+        let every = s
+            .get("everyMs")
+            .or_else(|| s.get("every_ms"))
+            .and_then(Value::as_f64)
+            .map(|ms| format!("{} min", ms / 60_000.0));
+        return Some(Job::Program(Program {
+            name: name.unwrap_or_else(|| name_from(command)),
+            command: command.chars().take(500).collect(),
+            rhythm: words(s, "expr").map(str::to_owned).or(every).unwrap_or_default(),
+            was_on: j.get("enabled").and_then(Value::as_bool).unwrap_or(true),
+        }));
     };
     let s = j.get("schedule").unwrap_or(&Value::Null);
     let state = j.get("state").unwrap_or(&Value::Null);
@@ -749,12 +794,24 @@ mod tests {
              "schedule": {"kind": "cron", "expr": "0 8 * * 1-5"}},
             {"id": "b", "prompt": "Look at the garden.\nThen tell me.", "enabled": false, "state": "paused",
              "schedule": {"kind": "interval", "minutes": 45, "display": "every 45m"}},
-            {"id": "c", "name": "Disk", "no_agent": true, "script": "disk.sh", "schedule": {"kind": "interval", "minutes": 5}},
+            {"id": "c", "name": "Disk", "no_agent": true, "script": "disk.sh",
+             "schedule": {"kind": "interval", "minutes": 5, "display": "every 5m"}},
             {"id": "d", "prompt": "Wish Nora a happy birthday.",
              "schedule": {"kind": "once", "run_at": "2027-03-01T09:00:00+01:00"}}
         ]});
         let s = jobs(&v, hermes_job);
-        assert_eq!(s.programs, vec!["Disk (disk.sh)"]);
+        let [disk] = s.programs.as_slice() else {
+            panic!("{s:?}")
+        };
+        assert_eq!(
+            (
+                disk.name.as_str(),
+                disk.command.as_str(),
+                disk.rhythm.as_str(),
+                disk.was_on
+            ),
+            ("Disk", "disk.sh", "every 5m", true)
+        );
         let [news, garden, birthday] = s.automations.as_slice() else {
             panic!("{s:?}")
         };

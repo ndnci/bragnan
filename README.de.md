@@ -55,14 +55,21 @@
 
 Bragnan ist ein Assistent, den du selbst hostest. Er merkt sich, was dir wichtig ist, arbeitet mit deinen Dateien, Aufgaben, Kalender und E‑Mails und fragt nach, bevor er etwas mit Außenwirkung tut. Er läuft auf einem Linux‑Server mit Docker, bewahrt deine Daten in deiner PostgreSQL und deinen Volumes auf und spricht mit den Modellanbietern, die du anbindest: gehostete mit deinen eigenen Schlüsseln oder Ollama auf deiner eigenen Hardware. Er sendet nichts über dich oder dein Tun an die Leute, die ihn entwickeln. Wenn du zustimmst, wenn er fragt, teilt er ihnen einmal pro Woche mit, dass eine weitere Installation existiert: [eine Zufallszahl und ihre Version](docs/operations/install-count.md), sonst nichts.
 
+<!-- from a767f3b6ffd7 -->
+## Sieh es dir in 30 Sekunden an
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Sieh dir das Video von Bragnan an: die Kugel und ihr Hologramm in Aktion, 30 Sekunden, mit Ton" width="800"></a>
+</p>
+
 <!-- from a2811940f50b -->
 ## Schnellstart
 
-**[Probier die Demo zuerst aus](https://docs.bragnan.com/demo/)** in deinem Browser: die echte Oberfläche mit
+**[Probier die Demo aus](https://docs.bragnan.com/demo/)** – zuerst im Browser: die echte Oberfläche mit
 fiktiven Daten, nichts zu installieren.
 
-**Lieber keinen Server betreiben?** [Bragnan Cloud](https://www.bragnan.com) ist das Managed Hosting genau dieser
-Open-Source-Software: für dich installiert, aktualisiert und gesichert. Selbsthosting bleibt kostenlos und
+**Lieber keinen Server betreiben?** [Bragnan Cloud](https://www.bragnan.com) ist das Managed Hosting
+derselben Open-Source-Software: für dich installiert, aktualisiert und gesichert. Selbsthosting bleibt kostenlos und
 vollständig; nichts in diesem Repository hängt vom gehosteten Dienst ab.
 
 **Probier es mit einem einzigen Befehl aus**, mit Docker auf jeder Maschine: PostgreSQL, die API, der Worker und die
@@ -92,28 +99,27 @@ Derselbe Installer, direkt aus dem neuesten Release auf GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com leitet nur auf diese Datei weiter, und der Installer prüft sich in jedem Fall gegen die
-`SHA256SUMS` des Releases.
+get.bragnan.com leitet nur auf diese Datei weiter, und der Installer gleicht sich in jedem Fall mit der
+`SHA256SUMS` des Releases ab.
 </details>
 
-Der Installer fragt nach der Domain, prüft die Maschine, bietet an, Docker zu installieren, falls Docker fehlt,
-installiert neben allem, was dort bereits läuft, besorgt ein Zertifikat, legt den ersten Administrator an
-und endet mit der Adresse, die du öffnen musst. Willst du lieber vor dem Ausführen prüfen? Der
-[Installationsleitfaden](https://docs.bragnan.com/operations/install) zeigt, wie du zuerst das Skript
-und seine Signatur überprüfst, und alle Optionen (`check` prüft nur; `--dry-run` zeigt, was es tun würde).
+Der Installer fragt nach der Domain, prüft die Maschine, bietet an, Docker zu installieren, falls es fehlt,
+installiert neben allem, was dort bereits läuft, holt ein Zertifikat, legt den ersten Administrator an und nennt am Ende die Adresse, die du öffnen musst. Willst du vorher prüfen? Die
+[Installationsanleitung](https://docs.bragnan.com/operations/install) zeigt, wie du das Skript
+und seine Signatur vorher prüfst, und listet alle Optionen auf (`check` schaut nur; `--dry-run` zeigt, was es tun würde).
 
 | | Ein Container | Installer |
 |---|---|---|
-| Benötigt | eine beliebige Container-Engine | Linux, Docker mit Compose (wird angeboten) |
+| Voraussetzungen | eine beliebige Container-Engine | Linux, Docker mit Compose (wird angeboten) |
 | HTTPS | dein Proxy oder deine Plattform | Caddy oder dein Proxy |
 | Code-Sandbox, Browser, Sprachfunktion | nein | ja |
 | Dienste einzeln gehärtet | nein | ja |
 
 Vorlagen für **Coolify**, **Dokploy** und **OpenShip** findest du in
-[`deploy/platforms`](deploy/platforms): siehe [den Leitfaden zu den Plattformen](docs/operations/platforms.md).
+[`deploy/platforms`](deploy/platforms): siehe [die Anleitung zu den Plattformen](docs/operations/platforms.md).
 
 Im Ruhezustand nutzen die vier Dienste zusammen etwa 150 MiB Arbeitsspeicher; siehe
-[Ressourcennutzung](docs/operations/resources.md) für Messungen im Ruhezustand und unter Last.
+[Ressourcenverbrauch](docs/operations/resources.md) für Messwerte im Ruhezustand und unter Last.
 
 <!-- from a79f434873e9 -->
 ## Wechsel von einem anderen Assistenten

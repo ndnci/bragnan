@@ -126,6 +126,6 @@ pub async fn exchange(
 /// The token, with the values it came from still hidden from every answer.
 fn signed(key: Key, token: &str) -> Key {
     let mut signed = Key::new(None, token);
-    signed.hide_all(key);
+    signed.follow(key);
     signed
 }

@@ -57,7 +57,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         "card_issue" => &[Cards, Payments],
         "call_api" | super::phone::CALL | super::meetings::JOIN => &[Connect],
         // The person's old server, and what comes from it (ADR-0181).
-        "old_server_look" | "old_server_change" | "old_server_leave" => &[Connect],
+        "old_server_look" | "old_server_change" | "old_server_ask" | "old_server_leave" => &[Connect],
         "old_server_fetch" => &[Connect, Write],
         "list_mcp_servers" | "connect_mcp_server" | "update_mcp_server" | "check_mcp_server"
         | "remove_mcp_server" => &[Connect],

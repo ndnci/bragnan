@@ -45,3 +45,24 @@ export function describeTrigger(
       return t("when.manual");
   }
 }
+
+/** The rhythm of an automation of another assistant, in words; as it was written when there are none for it. */
+export function describeRhythm(rhythm: string, t: T) {
+  const rule = rhythm.trim().replace(/^RRULE:/i, "");
+  const schedule_kind = /^FREQ=/i.test(rule) ? "rrule" : "cron";
+  const known =
+    schedule_kind === "rrule" ? fromRrule(rule) : /^\*\/\d+ \* \* \* \*$/.test(rule) || fromCron(rule);
+  return known
+    ? describeTrigger(
+        {
+          trigger: "schedule",
+          schedule: rule,
+          schedule_kind,
+          event_kind: null,
+          event_filter: {},
+          follows: null,
+        },
+        t,
+      )
+    : rhythm;
+}

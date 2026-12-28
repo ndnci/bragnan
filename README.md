@@ -61,6 +61,12 @@ hardware. It sends nothing about you or what you do to the people who make it. I
 tells them once a week that one more installation exists: [a random number and its
 version](docs/operations/install-count.md), nothing else.
 
+## See it in 30 seconds
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Watch the video of Bragnan: the sphere and its hologram at work, 30 seconds, with sound" width="800"></a>
+</p>
+
 ## Quick start
 
 **[Try the demo](https://docs.bragnan.com/demo/)** first, in your browser: the real interface with

@@ -6,7 +6,8 @@ It reads twenty-four assistants, listed below, and sees by itself which one an a
 see everything before anything is imported, you choose the secrets one by one, and the original archive is
 kept, encrypted, until you delete it.
 ([ADR-0055](../architecture/adr/0055-imports-from-other-agents.md),
-[ADR-0135](../architecture/adr/0135-imports-that-lose-nothing.md))
+[ADR-0135](../architecture/adr/0135-imports-that-lose-nothing.md),
+[ADR-0233](../architecture/adr/0233-an-import-that-takes-care.md))
 
 ## 1. Make an archive, or let Bragnan fetch the folder
 
@@ -53,7 +54,13 @@ Open **My Bragnan → Import** and choose the archive, or, in the phone app, **M
 ChatGPT emails you can be opened there. Bragnan unpacks it on the server and shows a card for
 each kind of thing it found, with how many there are and where they will go. Every card has a box: untick
 what you do not want. It stays in the archive, and the result offers to import it later. Nothing is
-imported yet:
+imported yet.
+
+**Above the list, Bragnan says what it thinks of it**: whether it is fine as a whole, what will not work here as it is, and
+what it will do about it. It reads what was found for that, except the keys, in a conversation you can open. You can choose
+below without waiting for it. This uses your model; an administrator can turn it off in **Administration → Features**.
+
+What the cards hold:
 
 - **Memory**: instructions (`SOUL.md`, `AGENTS.md`, `IDENTITY.md`, `CLAUDE.md`, …) and memory files
   (`MEMORY.md`, `USER.md`, daily notes, Claude Code's memory files) become documents of your memory, which
@@ -70,7 +77,8 @@ imported yet:
   step 3, Bragnan adds the people it finds to **Memory → People**.
 - **Automations** arrive **paused**, so that nothing runs twice while the other assistant is still
   there. Turn each one on when it no longer does it. One whose timing has no equal in Bragnan is started
-  by hand, and its description says when it ran.
+  by hand, and its description says when it ran. **Scripts that the other assistant ran without a model** are listed there too:
+  they only work on its own computer, so their files are copied and [Bragnan writes them again](#_5-bragnan-finishes-the-work).
 - **Tasks** and projects go to **Tasks**, with their state, their priority and their notes.
 - **Vault**: the secrets found in settings files (`.env`, `openclaw.json`, `settings.json`, …) are listed
   by name with their value hidden. They are all ticked: untick those you do not want to keep. A key of OpenAI, Anthropic,
@@ -79,10 +87,12 @@ imported yet:
   Bragnan reaches you through this server's own bot once you link your chat in **My Bragnan → Chats**.
 - **Skills** are imported with their references and scripts and **wait for your review** before the agent
   can use them ([Skills](../apps/skills.md)).
-- **Files**: every other file is copied into **Files → Imports**, in a folder named after the assistant,
-  keeping its folders. A file in which a secret is detected is not copied, and is listed with that reason.
+- **Files**: every other file is copied into a folder made for this import alone, named after the assistant, the date and the
+  time (`Hermes Agent 2026-12-28 15.04`), keeping its folders. It is made in **Files → Imports**, or in the folder you choose
+  under **Where its files go**, where you can also create one. A file in which a secret is detected is not copied, and is
+  listed with that reason.
 - **Not imported** says what stays behind and why: the assistant's own program and the libraries it
-  installed, its logs, its older copies of the same data, links to other places, and **sign-ins to a
+  installed, its caches, its logs, its older copies of the same data, links to other places, and **sign-ins to a
   subscription** (Claude Code's login, Hermes Agent's `auth.json`, OpenClaw's OAuth profiles). Sign in again
   to those services where you need them. A database that was copied while the assistant was writing in it is
   named there too: stop the assistant and make the archive again.
@@ -113,7 +123,8 @@ stops meanwhile, the import goes on from where it was.
 The last step counts everything again and compares it with the archive: the result says that everything is
 here, or what is missing and why. Each card then opens the place where things now are.
 
-Importing the same archive again adds nothing twice. The unpacked files are deleted when the import ends,
+Importing the same archive again adds nothing twice: a file that an earlier import brought, and that is still there, is not
+copied again. The unpacked files are deleted when the import ends,
 and a preview you leave is deleted after a day. **The original archive** stays, encrypted, for you alone:
 download it, or delete it once you are sure that nothing is missing.
 
@@ -122,6 +133,23 @@ or stop it. When it ends, it lists what Bragnan learned (new and updated memorie
 topics, the tokens and cost) and what it could not read. It uses your spending limits and pauses
 when one is reached, when you turn on private mode, or when no model can read; resume it from the
 same place.
+
+## 5. Bragnan finishes the work
+
+With **Bragnan finishes the work once it is done** ticked, as it is at first, the same conversation goes on by itself after
+the import. Bragnan:
+
+1. compares what came with what was there;
+2. writes again each script the other assistant ran without a model, as a program of its own that runs at the same rhythm, or
+   as an automation with a request when a program cannot do it alone; you say yes to each one;
+3. puts right the automations that only made sense on the other computer: paths, commands, its browser;
+4. answers with what is there, what is here, and only what is left for you.
+
+Everything stays paused until you say that the other assistant no longer does it, so that nothing runs twice. You can also
+press **Let Bragnan finish the work** on the result, later.
+
+A program of Bragnan has limits a script on your own server did not have, which
+[Automations](features.md#tasks-and-automations) lists. Bragnan says so when one of them is in the way.
 
 ## Undo an import
 
@@ -165,19 +193,22 @@ key you do not use is deleted after a day; **Delete this key** does it at once.
 
 You do not know where the folder is, the first way failed, or you would rather not do the rest by hand: choose **Ask Bragnan
 to take care of it**. You allow a key and check the server's fingerprint in the same way, then press **Start**. A
-conversation opens, where Bragnan ([ADR-0181](../architecture/adr/0181-the-assistant-moves-a-person-in.md)):
+conversation opens, where Bragnan ([ADR-0181](../architecture/adr/0181-the-assistant-moves-a-person-in.md),
+[ADR-0233](../architecture/adr/0233-an-import-that-takes-care.md)):
 
-1. looks at the server: which assistant it is, where its data is, how it runs, what it does by itself;
-2. reads its current documentation if it needs to;
-3. brings its folder here and imports it, except the keys and passwords: you tick those yourself on the screen of the
-   import;
-4. compares what was there with what arrived;
-5. tells you what did not come and how to have it here, then asks whether to pause the old assistant, and with which command
-   it starts again.
+1. looks at the server: which assistant it is, where its data is, how it runs, in a Docker container or not, what it does by
+   itself;
+2. asks the old assistant itself for a list of what it does and needs, when it is Hermes Agent, OpenClaw or Claude Code: it
+   knows things that no file says;
+3. reads its current documentation if it needs to;
+4. brings its folder here. **Nothing is imported yet**: you find the same list as with a file on the screen of the import,
+   with what Bragnan says of it above, you untick what you do not want, and you press **Import**;
+5. finishes the work ([step 5](#_5-bragnan-finishes-the-work)), then asks whether to pause the old assistant, and with which
+   command it starts again.
 
 **What it may change there** is your choice. With **Ask me before changing anything**, looking and bringing go on
 without you, and every other command is shown to you whole and waits for your answer. With **Do the simple things alone**, it
-also pauses, starts again and exports the old assistant without asking; the rest still waits for you. It has no reason to delete
+also pauses, starts again, questions and exports the old assistant without asking; the rest still waits for you. It has no reason to delete
 anything there: say no if it asks.
 
 Know what you allow: until it is done, or for a day at most, **this key lets Bragnan run commands on that server** as the

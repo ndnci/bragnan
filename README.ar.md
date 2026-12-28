@@ -58,25 +58,32 @@
 
 Bragnan هو مساعد تستضيفه بنفسك. يتذكر ما يهمك، ويعمل مع ملفاتك ومهامك وتقويمك وبريدك، ويطلب الإذن قبل القيام بأي إجراء له تأثير خارجي. يعمل على خادم Linux واحد باستخدام Docker، ويحتفظ ببياناتك في PostgreSQL والحجوم الخاصة بك، ويتواصل مع مزودي النماذج الذين توصلهم به: المستضافة بمفاتيحك الخاصة، أو Ollama على أجهزتك الخاصة. لا يرسل أي شيء عنك أو عن أفعالك إلى من صنعوه. إذا وافقت عندما يطلب، يخبرهم مرة واحدة في الأسبوع أن هناك تثبيتًا إضافيًا واحدًا موجودًا: [رقم عشوائي وإصداره](docs/operations/install-count.md)، ولا شيء غير ذلك.
 
+<!-- from a767f3b6ffd7 -->
+## شاهده في 30 ثانية
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="شاهد فيديو Bragnan: الكرة وهولوغرامها أثناء العمل، مدة 30 ثانية، مع الصوت" width="800"></a>
+</p>
+
 <!-- from a2811940f50b -->
 ## البدء السريع
 
-**[جرّب العرض التوضيحي](https://docs.bragnan.com/demo/)** أولًا، في متصفحك: الواجهة الحقيقية ببيانات وهمية، دون أي تثبيت.
+**[تجربة العرض التوضيحي](https://docs.bragnan.com/demo/)** أولًا، في متصفحك: الواجهة الحقيقية ببيانات وهمية، دون أي تثبيت.
 
-**هل تفضّل عدم تشغيل خادم؟** [Bragnan Cloud](https://www.bragnan.com) هي الاستضافة المُدارة لهذا البرنامج مفتوح المصدر نفسه: يُثبَّت ويُحدَّث ويُنسخ احتياطيًا لك. تبقى الاستضافة الذاتية مجانية وكاملة؛ ولا شيء في هذا المستودع يعتمد على الخدمة المستضافة.
+**أتفضّل ألا تشغّل خادمًا؟** [Bragnan Cloud](https://www.bragnan.com) هي الاستضافة المُدارة لهذا البرنامج مفتوح المصدر نفسه: تُثبَّت وتُحدَّث وتُنسخ احتياطيًا لك. تبقى الاستضافة الذاتية مجانية وكاملة؛ ولا شيء في هذا المستودع يعتمد على الخدمة المستضافة.
 
-**جرّبه بأمر واحد**، باستخدام Docker على أي جهاز: PostgreSQL وواجهة API والعامل وتطبيق الويب في حاوية واحدة، وكل شيء في وحدة تخزين واحدة.
+**جرّبه بأمر واحد**، باستخدام Docker على أي جهاز: PostgreSQL وواجهة API وعامل المهام وتطبيق الويب في حاوية واحدة، وكل شيء في وحدة تخزين واحدة.
 
 ```sh
 docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-ثم افتح `http://localhost:3000`. انظر [كل شيء في حاوية واحدة](docs/operations/all-in-one.md).
+ثم افتح `http://localhost:3000`. راجع [كل شيء في حاوية واحدة](docs/operations/all-in-one.md).
 
-**على حاسوبك الشخصي**، دون استئجار خادم: [Windows](docs/operations/install-windows.md)، [Mac](docs/operations/install-mac.md) أو [Linux](docs/operations/install-linux.md).
+**على حاسوبك الشخصي**، دون خادم تستأجره: [Windows](docs/operations/install-windows.md)، [Mac](docs/operations/install-mac.md) أو [Linux](docs/operations/install-linux.md).
 
-**على خادم، مع نطاقك وHTTPS:**
+**على خادم، بنطاقك وHTTPS:**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
@@ -84,27 +91,27 @@ curl -fsSL https://get.bragnan.com | sudo bash
 
 <details><summary>ألا يستجيب get.bragnan.com؟</summary>
 
-المثبّت ذاته، مباشرةً من أحدث إصدار على GitHub:
+المثبّت نفسه، مباشرةً من أحدث إصدار على GitHub:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-لا يفعل get.bragnan.com سوى إعادة التوجيه إلى ذلك الملف، ويتحقق المثبّت من نفسه مقابل `SHA256SUMS` الخاص بالإصدار في كلتا الحالتين.
+get.bragnan.com لا يفعل سوى إعادة التوجيه إلى ذلك الملف، والمثبّت يتحقق من نفسه مقابل `SHA256SUMS` الخاص بالإصدار في كلتا الحالتين.
 </details>
 
-يطلب المثبّت النطاق، ويفحص الجهاز، ويعرض تثبيت Docker إن كان مفقودًا، ويثبّت إلى جانب أي شيء يعمل هناك بالفعل، ويحصل على شهادة، وينشئ أول مسؤول، وينتهي بالعنوان المطلوب فتحه. هل تفضّل التحقق قبل التشغيل؟ يوضّح [دليل التثبيت](https://docs.bragnan.com/operations/install) كيفية التحقق أولًا من السكربت وتوقيعه، وكل خيار (`check` يفحص فقط؛ `--dry-run` يعرض ما سيفعله).
+يطلب المثبّت النطاق، ويفحص الجهاز، ويعرض تثبيت Docker إن كان مفقودًا، ويثبّت إلى جانب أي شيء يعمل هناك بالفعل، ويحصل على شهادة، وينشئ أول مسؤول، وينتهي بعرض العنوان الذي يجب فتحه. أتفضل التحقق قبل التشغيل؟ يوضح [دليل التثبيت](https://docs.bragnan.com/operations/install) كيفية التحقق من السكربت ومن توقيعه أولًا، وكل خيار (`check` يفحص فقط؛ `--dry-run` يعرض ما سيفعله).
 
 | | حاوية واحدة | المثبّت |
 |---|---|---|
 | المتطلبات | أي محرك حاويات | Linux، وDocker مع Compose (يُعرض تثبيته) |
 | HTTPS | وكيلك أو منصتك | Caddy، أو وكيلك |
-| بيئة معزولة للكود، متصفح، صوت | لا | نعم |
+| بيئة معزولة للرموز، متصفح، صوت | لا | نعم |
 | خدمات مُحصّنة واحدة تلو الأخرى | لا | نعم |
 
-قوالب لـ **Coolify** و**Dokploy** و**OpenShip** في [`deploy/platforms`](deploy/platforms): انظر [دليل المنصات](docs/operations/platforms.md).
+قوالب لـ **Coolify**، و**Dokploy** و**OpenShip** موجودة في [`deploy/platforms`](deploy/platforms): راجع [دليل المنصات](docs/operations/platforms.md).
 
-في حالة السكون، تستخدم الخدمات الأربع نحو 150 MiB من الذاكرة معًا؛ انظر [استخدام الموارد](docs/operations/resources.md) للقياسات في حالة السكون وتحت الحمل.
+في وضع السكون، تستهلك الخدمات الأربع نحو 150 MiB من الذاكرة معًا؛ راجع [استخدام الموارد](docs/operations/resources.md) لقياسات في وضع السكون وتحت الحمل.
 
 <!-- from a79f434873e9 -->
 ## الانتقال من مساعد آخر

@@ -62,14 +62,21 @@ laitteistollasi. Se ei lähetä mitään sinusta tai tekemisistäsi sen tekijöi
 kertoo heille kerran viikossa, että yksi asennus lisää on olemassa: [satunnainen numero ja sen
 versio](docs/operations/install-count.md), ei muuta.
 
+<!-- from a767f3b6ffd7 -->
+## Katso se 30 sekunnissa
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Katso video Bragnanista: pallo ja sen hologrammi toiminnassa, 30 sekuntia, äänellä" width="800"></a>
+</p>
+
 <!-- from a2811940f50b -->
 ## Pika-aloitus
 
-**[Kokeile demoa](https://docs.bragnan.com/demo/)** ensin selaimessasi: oikea käyttöliittymä kuvitteellisella datalla, mitään ei tarvitse asentaa.
+**[Kokeile demoa](https://docs.bragnan.com/demo/)** ensin selaimessasi: oikea käyttöliittymä kuvitteellisilla tiedoilla, mitään ei tarvitse asentaa.
 
-**Etkö halua pyörittää palvelinta?** [Bragnan Cloud](https://www.bragnan.com) on tämän saman avoimen lähdekoodin ohjelmiston hallinnoitu hostingpalvelu: asennettu, päivitetty ja varmuuskopioitu puolestasi. Itse isännöinti pysyy ilmaisena ja täydellisenä; mikään tässä tietovarastossa ei riipu hostingpalvelusta.
+**Etkö halua pyörittää palvelinta?** [Bragnan Cloud](https://www.bragnan.com) on tämän saman avoimen lähdekoodin ohjelmiston hallinnoitu isännöintipalvelu: asennettu, päivitetty ja varmuuskopioitu puolestasi. Itse ylläpitäminen pysyy ilmaisena ja täysin kattavana; mikään tässä tietovarastossa ei riipu isännöidystä palvelusta.
 
-**Kokeile yhdellä komennolla** Dockerilla millä tahansa koneella: PostgreSQL, API, worker ja verkkosovellus yhdessä kontissa, kaikki yhdessä taltiossa.
+**Kokeile yhdellä komennolla** Dockerilla millä tahansa koneella: PostgreSQL, API, worker ja web-sovellus yhdessä kontissa, kaikki yhdessä taltiossa.
 
 ```sh
 docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
@@ -88,27 +95,27 @@ curl -fsSL https://get.bragnan.com | sudo bash
 
 <details><summary>Eikö get.bragnan.com vastaa?</summary>
 
-Sama asentaja suoraan GitHubin uusimmasta julkaisusta:
+Sama asennusohjelma suoraan GitHubin uusimmasta julkaisusta:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com ohjaa vain siihen tiedostoon, ja asentaja tarkistaa itsensä julkaisun `SHA256SUMS`-tiedostoa vasten kummassakin tapauksessa.
+get.bragnan.com ohjaa vain kyseiseen tiedostoon, ja asennusohjelma tarkistaa itsensä julkaisun `SHA256SUMS`-tiedostoa vasten kummassakin tapauksessa.
 </details>
 
-Asentaja kysyy verkkotunnuksen, tarkistaa koneen, tarjoaa asentaa Dockerin, jos se puuttuu, asentaa sen jo siellä pyörivän rinnalle, hankkii sertifikaatin, luo ensimmäisen ylläpitäjän ja päättyy osoitteeseen, jonka avaat. Haluatko tarkistaa ennen ajoa? [Asennusopas](https://docs.bragnan.com/operations/install) näyttää, miten skripti ja sen allekirjoitus tarkistetaan ensin, ja kaikki valinnat (`check` vain katsoo; `--dry-run` näyttää, mitä se tekisi).
+Asennusohjelma kysyy verkkotunnuksen, tarkistaa koneen, tarjoaa asentaa Dockerin, jos se puuttuu, asentaa sen koneella jo pyörivien palveluiden rinnalle, hankkii sertifikaatin, luo ensimmäisen ylläpitäjän ja lopuksi näyttää osoitteen, jonka avaat. Haluatko tarkistaa ennen suorittamista? [Asennusopas](https://docs.bragnan.com/operations/install) näyttää, miten skripti ja sen allekirjoitus tarkistetaan ensin, sekä kaikki valinnat (`check` vain katsoo; `--dry-run` näyttää, mitä se tekisi).
 
-| | Yksi kontti | Asentaja |
+| | Yksi kontti | Asennusohjelma |
 |---|---|---|
-| Tarvitsee | minkä tahansa konttimoottorin | Linux, Docker ja Compose (tarjotaan) |
+| Vaatii | minkä tahansa konttimoottorin | Linux, Docker ja Compose (tarjotaan) |
 | HTTPS | oma välityspalvelin tai alusta | Caddy tai oma välityspalvelin |
-| Koodihiekkalaatikko, selain, ääni | ei | kyllä |
+| Koodin hiekkalaatikko, selain, ääni | ei | kyllä |
 | Palvelut kovennettu yksitellen | ei | kyllä |
 
-Mallit Coolifylle, Dokploylle ja OpenShipille ovat kansiossa [`deploy/platforms`](deploy/platforms): katso [alustojen opas](docs/operations/platforms.md).
+Mallit **Coolifylle**, **Dokploylle** ja **OpenShipille** löytyvät polusta [`deploy/platforms`](deploy/platforms): katso [alustojen opas](docs/operations/platforms.md).
 
-Lepotilassa neljä palvelua käyttää yhdessä noin 150 MiB muistia; katso [Resurssien käyttö](docs/operations/resources.md) -kohdasta mittaukset lepotilassa ja kuormituksessa.
+Lepotilassa neljä palvelua käyttää yhdessä noin 150 MiB muistia; katso mittaukset lepotilassa ja kuormituksessa [Resurssien käyttö](docs/operations/resources.md)-sivulta.
 
 <!-- from a79f434873e9 -->
 ## Siirtyminen toisesta avustajasta

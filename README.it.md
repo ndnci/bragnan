@@ -62,18 +62,25 @@ hardware. Non invia nulla su di te o su ciò che fai alle persone che lo creano.
 dice loro una volta alla settimana che esiste un'installazione in più: [un numero casuale e la sua
 versione](docs/operations/install-count.md), nient'altro.
 
+<!-- from a767f3b6ffd7 -->
+## Guardalo in 30 secondi
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Guarda il video di Bragnan: la sfera e il suo ologramma in azione, 30 secondi, con audio" width="800"></a>
+</p>
+
 <!-- from a2811940f50b -->
 ## Avvio rapido
 
-**[Prova la demo](https://docs.bragnan.com/demo/)** per prima cosa, nel browser: l'interfaccia reale con
+**[Prova la demo](https://docs.bragnan.com/demo/)** prima, nel tuo browser: l'interfaccia reale con
 dati fittizi, niente da installare.
 
 **Preferisci non avviare un server?** [Bragnan Cloud](https://www.bragnan.com) è l'hosting gestito di questo
-stesso software open source: installato, aggiornato e con backup gestiti per te. L'hosting autonomo resta gratuito e
-completo; nulla in questo repository dipende dal servizio gestito.
+stesso software open source: installato, aggiornato e con backup per te. L'hosting autonomo resta gratuito e
+completo; nulla in questo repository dipende dal servizio ospitato.
 
-**Provalo con un solo comando**, con Docker su qualsiasi macchina: PostgreSQL, l'API, il worker e la
-web app in un unico container, tutto in un unico volume.
+**Provalo con un solo comando**, con Docker su qualsiasi macchina: PostgreSQL, l'API, il worker e
+l'app web in un unico container, tutto in un unico volume.
 
 ```sh
 docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
@@ -99,23 +106,22 @@ Lo stesso installer, direttamente dall'ultima release su GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com reindirizza solo a quel file e l'installer verifica in ogni caso la propria
-integrità rispetto a `SHA256SUMS` della release.
+get.bragnan.com reindirizza solo a quel file e in ogni caso l'installer verifica la propria integrità rispetto a `SHA256SUMS` della release.
 </details>
 
 L'installer chiede il dominio, controlla la macchina, propone di installare Docker se manca,
 si installa accanto a ciò che già gira lì, ottiene un certificato, crea il primo amministratore
-e termina mostrando l'indirizzo da aprire. Preferisci controllare prima di eseguirlo? La
+e termina con l'indirizzo da aprire. Preferisci controllare prima di eseguirlo? La
 [guida all'installazione](https://docs.bragnan.com/operations/install) mostra come verificare prima lo script
-e la sua firma, e ogni opzione (`check` controlla soltanto; `--dry-run` mostra cosa
+e la sua firma, e tutte le opzioni (`check` controlla soltanto; `--dry-run` mostra cosa
 farebbe).
 
 | | Un container | Installer |
 |---|---|---|
-| Requisiti | qualsiasi motore per container | Linux, Docker con Compose (proposto) |
-| HTTPS | il tuo proxy o la tua piattaforma | Caddy, o il tuo proxy |
+| Richiede | qualsiasi motore per container | Linux, Docker con Compose (proposto) |
+| HTTPS | il tuo proxy o la tua piattaforma | Caddy o il tuo proxy |
 | Sandbox del codice, browser, voce | no | sì |
-| Servizi rafforzati uno per uno | no | sì |
+| Servizi messi in sicurezza uno per uno | no | sì |
 
 I template per **Coolify**, **Dokploy** e **OpenShip** sono in
 [`deploy/platforms`](deploy/platforms): vedi [la guida alle piattaforme](docs/operations/platforms.md).

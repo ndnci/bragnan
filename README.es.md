@@ -62,14 +62,21 @@ hardware. No envía nada sobre ti ni sobre lo que haces a quienes lo crean. Si a
 les dice una vez a la semana que existe una instalación más: [un número aleatorio y su
 versión](docs/operations/install-count.md), nada más.
 
+<!-- from a767f3b6ffd7 -->
+## Míralo en 30 segundos
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Mira el vídeo de Bragnan: la esfera y su holograma en funcionamiento, 30 segundos, con sonido" width="800"></a>
+</p>
+
 <!-- from a2811940f50b -->
 ## Inicio rápido
 
 **[Prueba la demo](https://docs.bragnan.com/demo/)** primero, en tu navegador: la interfaz real con
 datos ficticios, sin instalar nada.
 
-**¿Prefieres no montar un servidor?** [Bragnan Cloud](https://www.bragnan.com) es el alojamiento gestionado de este
-mismo software de código abierto: se encarga de instalarlo, actualizarlo y hacer copias de seguridad. El alojamiento propio sigue siendo gratuito y
+**¿Prefieres no tener que ejecutar un servidor?** [Bragnan Cloud](https://www.bragnan.com) es el alojamiento gestionado de este
+mismo software de código abierto: se instala, se actualiza y se le hacen copias de seguridad para ti. El autoalojamiento sigue siendo gratuito y
 completo; nada de este repositorio depende del servicio alojado.
 
 **Pruébalo con un solo comando**, con Docker en cualquier máquina: PostgreSQL, la API, el worker y la
@@ -80,7 +87,7 @@ docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v 
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-Después, abre `http://localhost:3000`. Consulta [Todo en un contenedor](docs/operations/all-in-one.md).
+Después abre `http://localhost:3000`. Consulta [Todo en un contenedor](docs/operations/all-in-one.md).
 
 **En tu propio ordenador**, sin alquilar ningún servidor: [Windows](docs/operations/install-windows.md),
 [Mac](docs/operations/install-mac.md) o [Linux](docs/operations/install-linux.md).
@@ -99,13 +106,13 @@ El mismo instalador, directamente desde la última versión publicada en GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com solo redirige a ese archivo, y el instalador se comprueba a sí mismo en cualquier caso con el
+get.bragnan.com solo redirige a ese archivo, y el instalador se comprueba en cualquier caso con el
 `SHA256SUMS` de la versión.
 </details>
 
-El instalador te pide el dominio, comprueba la máquina, te ofrece instalar Docker si falta,
+El instalador pide el dominio, comprueba la máquina, ofrece instalar Docker si falta,
 se instala junto a lo que ya se esté ejecutando allí, obtiene un certificado, crea el primer administrador
-y termina en la dirección que hay que abrir. ¿Prefieres comprobarlo antes de ejecutarlo? La
+y termina mostrando la dirección que hay que abrir. ¿Prefieres comprobarlo antes de ejecutarlo? La
 [guía de instalación](https://docs.bragnan.com/operations/install) explica cómo verificar primero el script
 y su firma, y todas las opciones (`check` solo mira; `--dry-run` muestra lo que
 haría).
@@ -117,7 +124,7 @@ haría).
 | Sandbox de código, navegador, voz | no | sí |
 | Servicios reforzados uno a uno | no | sí |
 
-Hay plantillas para **Coolify**, **Dokploy** y **OpenShip** en
+Las plantillas para **Coolify**, **Dokploy** y **OpenShip** están en
 [`deploy/platforms`](deploy/platforms): consulta [la guía de plataformas](docs/operations/platforms.md).
 
 En reposo, los cuatro servicios usan juntos unos 150 MiB de memoria; consulta

@@ -62,13 +62,20 @@ hardware. Não envia nada sobre si ou sobre o que faz às pessoas que o criam. S
 uma vez por semana que existe mais uma instalação: [um número aleatório e a sua
 versão](docs/operations/install-count.md), nada mais.
 
+<!-- from a767f3b6ffd7 -->
+## Veja em 30 segundos
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Veja o vídeo do Bragnan: a esfera e o seu holograma em funcionamento, 30 segundos, com som" width="800"></a>
+</p>
+
 <!-- from a2811940f50b -->
 ## Início rápido
 
 **[Experimente a demonstração](https://docs.bragnan.com/demo/)** primeiro, no seu navegador: a interface real com
 dados fictícios, sem nada para instalar.
 
-**Prefere não executar um servidor?** O [Bragnan Cloud](https://www.bragnan.com) é o alojamento gerido deste
+**Prefere não correr um servidor?** O [Bragnan Cloud](https://www.bragnan.com) é o alojamento gerido deste
 mesmo software de código aberto: instalado, atualizado e com cópia de segurança assegurada. O alojamento próprio continua gratuito e
 completo; nada neste repositório depende do serviço alojado.
 
@@ -80,7 +87,7 @@ docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v 
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-Depois abra `http://localhost:3000`. Consulte [Tudo num único contentor](docs/operations/all-in-one.md).
+Depois, abra `http://localhost:3000`. Consulte [Tudo num único contentor](docs/operations/all-in-one.md).
 
 **No seu próprio PC**, sem servidor para alugar: [Windows](docs/operations/install-windows.md),
 [Mac](docs/operations/install-mac.md) ou [Linux](docs/operations/install-linux.md).
@@ -99,16 +106,15 @@ O mesmo instalador, diretamente da versão mais recente no GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-O get.bragnan.com limita-se a redirecionar para esse ficheiro, e o instalador verifica a sua
-integridade face ao `SHA256SUMS` da versão de qualquer forma.
+O get.bragnan.com apenas redireciona para esse ficheiro, e o instalador verifica a sua própria
+integridade com o `SHA256SUMS` da versão, em qualquer dos casos.
 </details>
 
 O instalador pede o domínio, verifica a máquina, propõe instalar o Docker se este faltar,
 instala ao lado do que já estiver a correr, obtém um certificado, cria o primeiro administrador
-e termina com o endereço a abrir. Prefere verificar antes de executar? O
+e termina a indicar o endereço a abrir. Prefere verificar antes de executar? O
 [guia de instalação](https://docs.bragnan.com/operations/install) mostra como verificar primeiro o script
-e a respetiva assinatura, e todas as opções (`check` apenas verifica; `--dry-run` mostra o que
-faria).
+e a sua assinatura, e todas as opções (`check` apenas verifica; `--dry-run` mostra o que faria).
 
 | | Um contentor | Instalador |
 |---|---|---|

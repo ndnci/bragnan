@@ -55,53 +55,60 @@
 
 Bragnanは、あなたが自分でホストするアシスタントです。あなたにとって重要なことを覚え、あなたのファイル、タスク、カレンダー、メールを扱い、外部に影響を及ぼす何かを行う前には必ず確認を求めます。1台のLinuxサーバー上でDockerを使って動作し、あなたのデータはあなたのPostgreSQLとボリュームに保存し、あなたが接続するモデルプロバイダー（自分自身のキーを使うホスト型、または自分のハードウェア上のOllama）と通信します。Bragnanは、あなたやあなたの行動に関する情報を開発者に送信することは一切ありません。もしあなたが同意すれば、週に一度、新たなインストールが1つ存在することを開発者に通知します。その内容は、[ランダムな番号とそのバージョン](docs/operations/install-count.md)のみで、他には何も送信しません。
 
+<!-- from a767f3b6ffd7 -->
+## 30秒でご覧ください
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bragnanの動画を視聴する：球体とそのホログラムが動作している様子（30秒、音声付き）" width="800"></a>
+</p>
+
 <!-- from a2811940f50b -->
 ## クイックスタート
 
-まずはブラウザで **[デモを試す](https://docs.bragnan.com/demo/)** から始めてください。実際のインターフェースを架空のデータで操作でき、インストールは不要です。
+まずはブラウザで**[デモを試してください](https://docs.bragnan.com/demo/)**。実際のインターフェースを架空のデータで体験でき、インストールは不要です。
 
-**サーバーを自分で動かしたくない場合は？** [Bragnan Cloud](https://www.bragnan.com) は、この同じオープンソースソフトウェアのマネージドホスティングです。インストール、更新、バックアップを代行します。セルフホストは無料のままで、すべての機能を利用できます。このリポジトリには、ホスト型サービスに依存するものは何もありません。
+**サーバーを自分で動かしたくないですか？** [Bragnan Cloud](https://www.bragnan.com) は、この同じオープンソースソフトウェアのマネージドホスティングです。インストール、更新、バックアップはお任せいただけます。セルフホスティングは引き続き無料で、すべての機能を利用できます。このリポジトリのどの部分も、ホスティングサービスに依存しません。
 
-**任意のマシンでDockerを使い、コマンド1つで試せます。** PostgreSQL、API、ワーカー、Webアプリが1つのコンテナにまとまり、すべてが1つのボリュームに格納されます。
+**コマンド1つで試せます**。Docker がある任意のマシンで、PostgreSQL、API、ワーカー、Web アプリが1つのコンテナに入り、すべてが1つのボリュームに収まります。
 
 ```sh
 docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-次に `http://localhost:3000` を開いてください。詳しくは [オールインワンコンテナ](docs/operations/all-in-one.md) をご覧ください。
+次に `http://localhost:3000` を開きます。[オールインワンコンテナ](docs/operations/all-in-one.md) を参照してください。
 
-**サーバーを借りずに、ご自身のPCで動かす場合：** [Windows](docs/operations/install-windows.md)、[Mac](docs/operations/install-mac.md)、[Linux](docs/operations/install-linux.md) をご覧ください。
+**自分の PC で**、サーバーを借りずに: [Windows](docs/operations/install-windows.md)、[Mac](docs/operations/install-mac.md)、[Linux](docs/operations/install-linux.md)。
 
-**サーバー上で、ご自身のドメインとHTTPSを使って動かす場合：**
+**サーバー上で、自分のドメインと HTTPS を使って:**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>get.bragnan.com に応答がない場合は？</summary>
+<details><summary>get.bragnan.com が応答しない場合は？</summary>
 
-同じインストーラーを、GitHubの最新リリースから直接取得できます：
+同じインストーラーは、GitHub の最新リリースから直接入手できます:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com はそのファイルへリダイレクトするだけです。どちらの場合も、インストーラーはリリースの `SHA256SUMS` と照合して自身を検証します。
+get.bragnan.com はそのファイルへリダイレクトするだけです。いずれの場合も、インストーラーはリリースの `SHA256SUMS` と照合して自身を検証します。
 </details>
 
-インストーラーはドメインを尋ね、マシンを確認し、Dockerがなければインストールを提案します。既にそこで稼働しているものと共存する形でインストールし、証明書を取得し、最初の管理者を作成して、最後に開くべきアドレスを案内します。実行前に確認したい場合は？ [インストールガイド](https://docs.bragnan.com/operations/install) では、スクリプトとその署名を最初に検証する方法と、すべてのオプション（`check` は確認のみ、`--dry-run` は実行内容を表示）を確認できます。
+インストーラーはドメインを尋ね、マシンを確認し、Docker がなければインストールを提案し、既に動いているものと共存する形でインストールし、証明書を取得し、最初の管理者を作成し、最後に開くべきアドレスを表示します。実行前に確認したい場合は？ [インストールガイド](https://docs.bragnan.com/operations/install) では、スクリプトとその署名を先に検証する方法と、すべてのオプション（`check` は確認のみ、`--dry-run` は実行内容を表示）を説明しています。
 
 | | 1つのコンテナ | インストーラー |
 |---|---|---|
-| 必要なもの | 任意のコンテナエンジン | Linux、Docker（Compose付き。インストールを提案） |
+| 必要なもの | 任意のコンテナエンジン | Linux、Docker と Compose（必要に応じて提案） |
 | HTTPS | お使いのプロキシまたはプラットフォーム | Caddy、またはお使いのプロキシ |
 | コードサンドボックス、ブラウザ、音声 | なし | あり |
-| 各サービスを個別に堅牢化 | なし | あり |
+| サービスを1つずつ堅牢化 | なし | あり |
 
-**Coolify**、**Dokploy**、**OpenShip** 向けのテンプレートは [`deploy/platforms`](deploy/platforms) にあります。[プラットフォームガイド](docs/operations/platforms.md) をご覧ください。
+**Coolify**、**Dokploy**、**OpenShip** 用のテンプレートは [`deploy/platforms`](deploy/platforms) にあります。[プラットフォームガイド](docs/operations/platforms.md) を参照してください。
 
-待機時には、4つのサービスが合わせて約150 MiBのメモリを使用します。待機時と負荷時の測定値については [リソース使用量](docs/operations/resources.md) をご覧ください。
+待機時、4つのサービスが合わせて使用するメモリは約 150 MiB です。待機時と負荷時の測定値については[リソース使用量](docs/operations/resources.md) を参照してください。
 
 <!-- from a79f434873e9 -->
 ## 他のアシスタントからの移行

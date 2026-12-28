@@ -62,15 +62,22 @@ hardware. Het stuurt niets over jou of wat je doet naar de mensen die het maken.
 het hen één keer per week dat er nog een installatie bestaat: [een willekeurig getal en de
 versie](docs/operations/install-count.md), niets anders.
 
+<!-- from a767f3b6ffd7 -->
+## Bekijk het in 30 seconden
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bekijk de video van Bragnan: de bol en zijn hologram aan het werk, 30 seconden, met geluid" width="800"></a>
+</p>
+
 <!-- from a2811940f50b -->
 ## Snel aan de slag
 
-**[Probeer eerst de demo](https://docs.bragnan.com/demo/)** in je browser: de echte interface met
+**[Probeer de demo](https://docs.bragnan.com/demo/)** eerst, in je browser: de echte interface met
 fictieve gegevens, niets te installeren.
 
 **Liever geen server draaien?** [Bragnan Cloud](https://www.bragnan.com) is de beheerde hosting van
-deze open-source software: voor je geïnstalleerd, bijgewerkt en van back-ups voorzien. Zelf hosten blijft gratis en
-volledig; niets in deze repository hangt af van de gehoste dienst.
+dezelfde opensourcesoftware: voor je geïnstalleerd, bijgewerkt en van back-ups voorzien. Zelf hosten blijft gratis en
+volledig; niets in deze repository is afhankelijk van de gehoste dienst.
 
 **Probeer het met één commando**, met Docker op elke machine: PostgreSQL, de API, de worker en de
 webapp in één container, alles in één volume.
@@ -85,13 +92,13 @@ Open dan `http://localhost:3000`. Zie [Alles in één container](docs/operations
 **Op je eigen pc**, zonder server te huren: [Windows](docs/operations/install-windows.md),
 [Mac](docs/operations/install-mac.md) of [Linux](docs/operations/install-linux.md).
 
-**Op een server, met je domein en HTTPS:**
+**Op een server, met je eigen domein en HTTPS:**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>Antwoordt get.bragnan.com niet?</summary>
+<details><summary>Krijg je geen antwoord van get.bragnan.com?</summary>
 
 Dezelfde installer, rechtstreeks uit de nieuwste release op GitHub:
 
@@ -99,20 +106,21 @@ Dezelfde installer, rechtstreeks uit de nieuwste release op GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com verwijst alleen naar dat bestand, en de installer controleert zichzelf hoe dan ook aan de hand van de
-`SHA256SUMS` van de release.
+get.bragnan.com verwijst alleen door naar dat bestand, en de installer controleert zichzelf hoe dan ook aan de hand van de `SHA256SUMS` van de release.
 </details>
 
 De installer vraagt om het domein, controleert de machine, biedt aan om Docker te installeren als het ontbreekt,
-installeert naast wat er al draait, regelt een certificaat, maakt de eerste beheerder aan en eindigt met het adres om te openen. Wil je eerst controleren voordat je het uitvoert? De
-[installatiegids](https://docs.bragnan.com/operations/install) laat zien hoe je eerst het script en de handtekening controleert, en licht elke optie toe (`check` kijkt alleen; `--dry-run` laat zien wat het zou doen).
+installeert naast alles wat er al draait, regelt een certificaat, maakt de eerste beheerder aan en eindigt op het adres dat je moet openen. Wil je liever eerst controleren voordat je het uitvoert? De
+[installatiehandleiding](https://docs.bragnan.com/operations/install) laat zien hoe je het script
+en de handtekening ervan eerst kunt verifiëren, en welke opties er zijn (`check` kijkt alleen; `--dry-run` laat zien wat het zou
+doen).
 
 | | Eén container | Installer |
 |---|---|---|
-| Vereist | een container-engine naar keuze | Linux, Docker met Compose (wordt aangeboden) |
+| Vereist | elke containerengine | Linux, Docker met Compose (wordt aangeboden) |
 | HTTPS | je proxy of platform | Caddy, of je proxy |
 | Code-sandbox, browser, spraak | nee | ja |
-| Diensten stuk voor stuk gehard | nee | ja |
+| Diensten één voor één gehard | nee | ja |
 
 Sjablonen voor **Coolify**, **Dokploy** en **OpenShip** staan in
 [`deploy/platforms`](deploy/platforms): zie [de platformgids](docs/operations/platforms.md).

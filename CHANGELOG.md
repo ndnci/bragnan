@@ -13,6 +13,18 @@ its Conventional Commits.
 - **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
 - The menu of the documentation is sorted by subject.
 
+### Moving in from another assistant
+- **Bragnan looks at what was found and says what it thinks of it**, in a short message above the list: whether it is fine as a whole, and what will not
+  work here as it is. You still choose what to import.
+- **It finishes the work after the import.** Scripts that the other assistant ran by itself only work on its own computer: Bragnan writes them again as
+  automations here, puts right what does not work, and tells you what is left. You say yes to each one, and nothing is turned on before you say that the
+  other assistant has stopped.
+- **Over SSH, you now see the same list as with a file when Bragnan takes care of the server.** It used to import at once. It also asks the old assistant
+  what it does, and finds one that runs in a Docker container.
+- **You choose where the files go**, and can create a folder there. Each import has a folder of its own, with the name of the assistant, the date and the
+  time, so that two of them never mix. A file that was already imported is not copied twice.
+  ([Moving from another assistant](https://github.com/ndnci/bragnan/blob/main/docs/guide/import-from-another-assistant.md))
+
 ### Community
 - **Bragnan is on Reddit, X and Facebook**, beside Discord: [r/bragnan](https://www.reddit.com/r/bragnan/), [@bragnan_](https://x.com/bragnan_) and
   [bragnan.agent](https://www.facebook.com/bragnan.agent). The links are in **My Bragnan → Support**, in the README and at the top of the documentation.
@@ -22,6 +34,9 @@ its Conventional Commits.
   Bragnan now uses the right way for the services it knows. For a connection that already has this problem, press **Check** in **My Bragnan → APIs**: it is put
   right by itself. ([APIs](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md))
 - **Fixed:** **Check** could hide a refused key, until the next call failed again. It now reads the place that refused the key.
+- **A header can take its value from your vault**, for an API that wants a second key. In **Edit → More options → Fixed headers**, type `@` and choose the item.
+  Only the name of the item is kept: the value is put in when the call leaves, and your assistant never sees it.
+  ([A second key, in a header](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md#a-second-key-in-a-header))
 - **Buttons such as "More options" show whether they are open**, with an arrow and a filled background.
 - **Fixed:** the title and the explanation of a few fields, such as **Fixed headers**, had the font of code.
 
@@ -32,6 +47,14 @@ its Conventional Commits.
   pays, uses a secret of your vault, deletes for good or acts on your computer. ([Approvals](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
 - **Fixed:** after a text made to steer the assistant, an address that you did not give is asked about even if you had allowed any address.
 - **Fewer doubts for nothing.** The second look read your last message alone. "Try again" now goes on with what you said before.
+
+### Languages
+- **Fixed:** times such as "6 hours ago" were joined to words made for a date ("used on 6 hours ago"). This is put right in ten languages, on
+  the screens of APIs, banks, email, calendars, contacts and others. The permission of a bank now gives the day it ends.
+- **Fixed:** dates, delays, lists and names of countries stayed in English in Armenian, Azerbaijani and Georgian, in browsers that do not know these
+  languages: "-2 h" instead of the words. Bragnan now brings its own.
+- **Fixed:** in the public demo, the cards of requests had an English title in every language.
+- **Fixed:** titles made by Bragnan started with a capital in Georgian, which has none there.
 
 ### Server
 - **Fixed:** in **Administration → Server activity**, the chart of the disk over thirty days had no readable date.
@@ -54,12 +77,6 @@ its Conventional Commits.
   ([Long conversations](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md#long-conversations))
 - **You choose from how many tokens**, or turn it off, in **Administration → Shared models**. This also counts for the work of a long request, and a model that
   takes little gets notes sooner instead of failing.
-
-### Languages
-- **Fixed:** dates, delays, lists and names of countries stayed in English in Armenian, Azerbaijani and Georgian, in browsers that do not know these
-  languages: "-2 h" instead of the words. Bragnan now brings its own.
-- **Fixed:** in the public demo, the cards of requests had an English title in every language.
-- **Fixed:** titles made by Bragnan started with a capital in Georgian, which has none there.
 
 ### Models
 - **You choose how much the models of Vercel AI Gateway think.** **Quick** and **Deep** now work with them as they do with OpenRouter. The small calls of
