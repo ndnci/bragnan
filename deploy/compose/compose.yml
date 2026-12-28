@@ -683,6 +683,8 @@ services:
   # into memory (JSON on, the limiter and the image proxy off: it serves this server alone); its
   # secret is in .env (BRAGNAN_SEARXNG_SECRET, written by the installer). About 100 MB.
   # Wikipedia, Wikidata and OpenStreetMap need a contact address: BRAGNAN_SEARCH_CONTACT.
+  # Yahoo, Bing and Mwmbl are off in SearXNG unless asked for: the general engines it asks by itself
+  # often refuse the address of a server, and nothing was found then.
   search:
     profiles: [search]
     image: docker.io/searxng/searxng:2026.12.20-7338ddb46@sha256:2b47da01dfc34514f5ccd2f1e20e0577393ab357647e1aeeef3154b8b34275e7
@@ -698,7 +700,8 @@ services:
       - /bin/sh
       - -c
       - |
-        printf '%s\n' 'use_default_settings:' '  engines:' '    remove: [ahmia, torch]' 'search:' '  formats: [html, json]' 'server:' '  limiter: false' '  public_instance: false' '  image_proxy: false' >/etc/searxng/settings.yml
+        printf '%s\n' 'use_default_settings:' '  engines:' '    remove: [ahmia, torch]' 'search:' '  formats: [html, json]' 'server:' '  limiter: false' '  public_instance: false' '  image_proxy: false' 'engines:' >/etc/searxng/settings.yml
+        for engine in yahoo bing mwmbl; do printf '%s\n' "  - name: $$engine" '    disabled: false'; done >>/etc/searxng/settings.yml
         exec /usr/local/searxng/entrypoint.sh
     environment:
       SEARXNG_SECRET: ${BRAGNAN_SEARXNG_SECRET:-}

@@ -58,10 +58,13 @@ How it runs:
 - on the internal network, where only Bragnan reaches it, and on the egress network to ask search
   engines;
 - its settings are written at each start: JSON answers on, the limiter, the public mode and the image
-  proxy off (only Bragnan asks it), onion search engines left out;
+  proxy off (only Bragnan asks it), onion search engines left out, and Yahoo, Bing and Mwmbl asked too, which
+  SearXNG leaves off by itself;
 - `BRAGNAN_SEARXNG_SECRET` is created by the installer.
 
-Search engines see the address of your server, and may limit it if the assistant searches a lot.
+Search engines see the address of your server, and may limit it if the assistant searches a lot. Some refuse the addresses of
+servers from the first search, which is why several are asked. If all of them refuse yours, choose a service with a key above: a
+[way out](../guide/ways-out.md) does not help, since SearXNG goes out by the server.
 When none of them answers, the assistant is told which ones and why, and stops searching instead of trying other words.
 Wikipedia, Wikidata and OpenStreetMap require a contact: set `BRAGNAN_SEARCH_CONTACT`
 (`mailto:you@example.org` or a web page), or SearXNG leaves them out.

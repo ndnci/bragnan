@@ -54,6 +54,8 @@ for an address of your own: it is often free.
   place, without you knowing.
 - It is not made to get round a site's decision: Bragnan answers no "are you a person?" test for you, slows
   down when a site asks it to, and you still answer for the rules of the sites you use.
+- The search engine installed with Bragnan (SearXNG) always goes out by the server: a way out changes nothing when search engines refuse
+  it. [What to do then](../operations/web-search.md#searxng-on-this-server).
 - Your home network stays closed: only addresses of the internet can be reached through it.
 
 Whoever runs the way out sees which sites are visited and how much is exchanged, never what HTTPS protects:
