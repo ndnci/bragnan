@@ -15283,6 +15283,10 @@
       "open": "Ouvrir GitHub"
     },
     "careful": "Les deux sont publics : n’y publiez jamais un mot de passe, une clé ou une conversation privée. Vous avez trouvé un problème de sécurité ? <private>Signalez-le en privé</private>.",
+    "follow": {
+      "title": "Suivre Bragnan",
+      "intro": "Les actualités du projet, et ce que d’autres en font."
+    },
     "sponsor": {
       "title": "Soutenir Bragnan",
       "intro": "Bragnan est un logiciel libre et gratuit. S’il vous est utile, vous pouvez donner une fois ou chaque mois sur GitHub Sponsors, à NDNCI, l’organisation qui le développe.",

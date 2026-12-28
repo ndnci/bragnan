@@ -8041,7 +8041,8 @@ test("apis: connect one with a key of the vault, let it change things, and decid
   await add.getByRole("textbox", { name: /^Address of the API/ }).fill(`${api.origin}/v1`);
   await add.getByLabel("Key", { exact: true }).last().fill("wrong");
   await add.getByRole("button", { name: "Check and connect" }).click();
-  await expect(add).toContainText("The API refused this key.");
+  await expect(add).toContainText("The API refused this key: it is wrong or expired");
+  await expect(add).toContainText("Compare “How the key is sent” with its documentation.");
   await page.screenshot({ path: "e2e/.results/apis-add.png" });
   await add.getByLabel("Key", { exact: true }).last().fill(key);
   await add.getByRole("textbox", { name: /^Name/ }).fill("Garden");
