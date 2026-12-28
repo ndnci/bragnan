@@ -10,6 +10,7 @@ import {
   inLanguage,
   offlineReply,
   replyTo,
+  titleFrom,
   translator,
   type DemoTexts,
   type Fiction,
@@ -89,6 +90,7 @@ describe("the demo's requests in the page's language", () => {
       expect(shown).not.toBe(request);
       expect(inLanguage(shown, other, en)).toBe(request);
       expect(say(replyTo(en, name))).toBe(replyTo(other, name));
+      expect(say(titleFrom(request))).toBe(titleFrom(shown));
     }
     expect(Object.keys(other.plan)).toEqual(Object.keys(en.plan));
     for (const [name, step] of Object.entries(en.plan)) {

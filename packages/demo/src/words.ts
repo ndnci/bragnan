@@ -177,6 +177,17 @@ export interface Fiction {
 /** A document as it was added to the memory: its title, then its text. */
 export const documentText = (d: { title: string; text: string }) => `# ${d.title}\n\n${d.text}`;
 
+/** A title from the first words, as the server makes one (crates/memory/src/contexts.rs). */
+export function titleFrom(text: string): string {
+  const words = text
+    .split(/\s+/)
+    .map((w) => w.replace(/^[^\p{L}\p{N}'-]+|[^\p{L}\p{N}'-]+$/gu, ""))
+    .filter(Boolean)
+    .slice(0, 7)
+    .join(" ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 /** What one language of the demo says, each text by its name. */
 function texts(demo: DemoTexts, fiction: Fiction): Map<string, string> {
   const all = new Map<string, string>();
@@ -194,6 +205,8 @@ function texts(demo: DemoTexts, fiction: Fiction): Map<string, string> {
   }
   for (const [name, request] of Object.entries(demo.requests)) {
     all.set(`request.${name}`, request);
+    // The card of a request whose topic has no title of its own.
+    all.set(`request.${name}.title`, titleFrom(request));
     all.set(`reply.${name}`, replyTo(demo, name));
   }
   for (const [name, step] of Object.entries(demo.plan)) {

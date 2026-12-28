@@ -11,6 +11,11 @@ its Conventional Commits.
   of many servers. It now asks Yahoo, Bing and Mwmbl too. Nothing to do: it comes with the update.
   ([Web search](https://github.com/ndnci/bragnan/blob/main/docs/operations/web-search.md))
 
+### Languages
+- **Fixed:** dates, delays, lists and names of countries stayed in English in Armenian, Azerbaijani and Georgian, in browsers that do not know these
+  languages: "-2 h" instead of the words. Bragnan now brings its own.
+- **Fixed:** in the public demo, the cards of requests had an English title in every language.
+
 ### Models
 - **You choose how much the models of Vercel AI Gateway think.** **Quick** and **Deep** now work with them as they do with OpenRouter. The small calls of
   Bragnan, such as finding a title, no longer wait for a model to think when it can answer without.
