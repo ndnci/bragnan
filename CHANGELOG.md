@@ -13,6 +13,8 @@ its Conventional Commits.
 - **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
 - The menu of the documentation is sorted by subject.
 
+## 0.24.0 — 2026-12-28
+
 ### Automations
 - **The program of an automation can use your workshop.** Until now it had one minute, no installed software, and could only keep a few notes. It
   can now use what is installed in your workshop, keep its own files from one run to another, and last up to 30 minutes. It cannot change your
