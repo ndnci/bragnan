@@ -149,7 +149,10 @@ function ViewName({ icon: Sign, children }: { icon: Icon; children: ReactNode })
 
 function InSight({ children }: { children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => box.current?.scrollIntoView({ block: "nearest" }), []);
+  // In braces: a recent browser gives a promise back, which React would call when this leaves the screen.
+  useEffect(() => {
+    void box.current?.scrollIntoView({ block: "nearest" });
+  }, []);
   return <div ref={box}>{children}</div>;
 }
 
