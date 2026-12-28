@@ -22,6 +22,7 @@ interface Web {
     stage: Texts;
     say: Texts;
     trap: Texts;
+    work: Texts;
   };
   composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
   requestLimits: Texts;
