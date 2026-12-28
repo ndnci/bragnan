@@ -4823,6 +4823,12 @@ test("my browser: a site allowed in the extension is read and used after an appr
     const settings = page.getByRole("dialog").first();
     const computers = settings.getByRole("list", { name: "My computers" });
     await expect(computers).toContainText("1 site", { timeout: 20_000 });
+    // Each choice is sent on its own, the site first: a request made before the last one came is refused.
+    await computers.getByRole("button").first().click();
+    const choices = settings.getByRole("list", { name: "What you allow there" });
+    await expect(choices).toContainText("Read the pages and act in them", { timeout: 40_000 });
+    await expect(choices).toContainText("asks you in Bragnan", { timeout: 40_000 });
+    await settings.getByRole("button", { name: "All my computers" }).click();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
 
