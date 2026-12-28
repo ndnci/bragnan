@@ -8,12 +8,12 @@
 //   node scripts/live-check.mjs advice         # is it proposed to go further when it helps, and only then: only when named
 //   node scripts/live-check.mjs introduction   # five first conversations: only when named. It empties the memory
 //
-// The key is OPENROUTER_LOCAL_TESTS_API_KEY of .env. It goes to the instance in the VM and is never
+// The key, of Vercel AI Gateway, is AI_GATEWAY_LOCAL_TESTS_API_KEY of .env. It goes to the instance in the VM and is never
 // written. What proves a story is what the request did (its events), not what the answer claims.
 //
 // LIVE_CHECK_URL    the instance (http://localhost:3180); only this computer
 // LIVE_CHECK_SETUP  its one-time setup link, the first time (install.sh setup-link in the VM)
-// LIVE_CHECK_MODEL  the model (deepseek/deepseek-v4-flash)
+// LIVE_CHECK_MODEL  the model (deepseek/deepseek-v4.1-flash)
 // LIVE_CHECK_USD    the most all of it may cost (1)
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const base = new URL(process.env.LIVE_CHECK_URL ?? "http://localhost:3180");
-const MODEL = process.env.LIVE_CHECK_MODEL ?? "deepseek/deepseek-v4-flash";
+const MODEL = process.env.LIVE_CHECK_MODEL ?? "deepseek/deepseek-v4.1-flash";
 const MOST = Math.round(Number(process.env.LIVE_CHECK_USD ?? 1) * 1e6);
 const PERSON = { email: "live@example.test", password: "only for the dev VM, nothing real" };
 const die = (message) => {
@@ -72,23 +72,25 @@ async function signIn() {
 
 /** The model, its price and what may be spent: without a price, no limit in money stops anything. */
 async function prepare() {
-  let provider = (await call("GET", "/providers")).find((p) => p.kind === "openrouter");
+  let provider = (await call("GET", "/providers")).find((p) => p.kind === "vercel");
   if (!provider) {
-    const api_key = env("OPENROUTER_LOCAL_TESTS_API_KEY");
-    if (!api_key) die("OPENROUTER_LOCAL_TESTS_API_KEY is not in .env.");
-    provider = await call("POST", "/providers", { kind: "openrouter", api_key, default_model: MODEL });
+    const api_key = env("AI_GATEWAY_LOCAL_TESTS_API_KEY");
+    if (!api_key) die("AI_GATEWAY_LOCAL_TESTS_API_KEY is not in .env.");
+    provider = await call("POST", "/providers", { kind: "vercel", api_key, default_model: MODEL });
   }
-  const { data } = await (await fetch("https://openrouter.ai/api/v1/models")).json();
+  // An instance made earlier may still answer with another provider.
+  if (!provider.is_default) await call("PATCH", `/providers/${provider.id}`, { is_default: true });
+  const { data } = await (await fetch("https://ai-gateway.vercel.sh/v1/models")).json();
   const price = data.find((m) => m.id === MODEL)?.pricing;
-  if (!price) die(`OpenRouter has no model ${MODEL}.`);
+  if (!price) die(`Vercel AI Gateway has no model ${MODEL}.`);
   // Dollars for a token, to millionths of a dollar for a million of them.
   const micros = (dollars) => Math.ceil(Number(dollars ?? 0) * 1e12);
   await call("POST", "/models/prices", {
     provider_id: provider.id,
     model: MODEL,
-    input_per_mtok: micros(price.prompt),
-    output_per_mtok: micros(price.completion),
-    cached_input_per_mtok: micros(price.input_cache_read ?? price.prompt),
+    input_per_mtok: micros(price.input),
+    output_per_mtok: micros(price.output),
+    cached_input_per_mtok: micros(price.input_cache_read ?? price.input),
   });
   const { budgets } = await call("GET", "/budgets");
   for (const b of budgets.filter((b) => b.scope === "instance")) await call("DELETE", `/budgets/${b.id}`);
