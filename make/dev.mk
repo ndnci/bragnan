@@ -36,5 +36,5 @@ dev-web: ## Run only the web app (Next.js dev server on :3000)
 	@$(GUARD_SERVER) pnpm --filter @bragnan/web dev
 
 .PHONY: translate
-translate: ## Write the texts missing from the other languages (LOCALE=code for one; needs an OpenRouter key)
+translate: ## Write the texts missing from the other languages (LOCALE=code for one; needs a Vercel AI Gateway key)
 	node scripts/translate.mjs $(LOCALE)

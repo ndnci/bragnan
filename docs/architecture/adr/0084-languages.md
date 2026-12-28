@@ -18,7 +18,7 @@ left, uses another alphabet, or has more than two plurals.
 - **Every text is in a JSON catalog**, the emails and notifications of the server included
   (`crates/notify/messages`). A missing or extra text, or a variable that differs, fails the tests.
 - **Translated by a model, corrected by people.** `make translate` fills in what is missing with
-  translify and OpenRouter. Only texts of the interface are sent. What is already there is never
+  translify and Vercel AI Gateway. Only texts of the interface are sent. What is already there is never
   written again, so corrections stay.
 - **Plurals** use ICU in the apps. The server has no plural rules: where a language needs several
   forms, its text puts the number apart ("New messages: 3").
