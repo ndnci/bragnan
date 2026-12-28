@@ -1,5 +1,6 @@
 "use client";
 
+import type { Ask } from "./answer/context";
 import { canBeApp } from "@bragnan/client/answerApp";
 import { useMediaQuery } from "@mantine/hooks";
 import { useQueryClient } from "@tanstack/react-query";
@@ -24,6 +25,7 @@ import { RunSteps } from "./run/RunSteps";
 import { TopicNote } from "./run/TopicNote";
 import { AnswerBody, isAnswered } from "./answer/AnswerBody";
 import { Asked } from "./thread/Asked";
+import { FirstNote } from "./thread/FirstNote";
 import { MessageVersions } from "./thread/MessageVersions";
 import { useEditMessage, useIsEdited } from "@/lib/versions";
 import { HandedBy } from "./thread/HandedBy";
@@ -91,7 +93,7 @@ export function RunResult({
   /** A private request. */
   discreet: boolean;
   /** Sends the next message of this conversation. */
-  onAsk: (text: string) => void;
+  onAsk: Ask;
   /** Tries again: the same request taken up again if it failed, else the same thing asked again. */
   onRetry: (failed: boolean) => void;
   /** A message is being sent. */
@@ -322,6 +324,7 @@ export function RunResult({
         )}
         {!thread && <MessageVersions runId={runId} />}
         <Attached runId={runId} names={files} />
+        {!thread && !done && !reading && !view.handedBy && <FirstNote runId={runId} />}
         {aside && view.context && (
           <div className="speech-low">
             <TopicNote key={`${runId}-${view.context.id}`} filed={view.context} runId={runId} />

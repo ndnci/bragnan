@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Consiglio",
+    "think": {
+      "action": "Pensarci più a lungo",
+      "about": "Più lento, e costa un po' di più.",
+      "message": "Prenditi più tempo per pensarci, controlla la tua risposta e correggila se serve."
+    },
+    "compare": {
+      "action": "Chiedere ad altri modelli",
+      "about": "Scegli tu quali, e vedi le loro risposte fianco a fianco."
+    },
+    "research": {
+      "action": "Avviare una ricerca approfondita",
+      "about": "Un lavoro molto più lungo, con più fonti.",
+      "message": "Fai una ricerca approfondita su questo."
+    },
+    "urgent": {
+      "said": "Hai fretta? Questa richiesta può passare prima delle altre.",
+      "action": "Falla passare prima",
+      "about": "Le altre riprendono da sole dopo di essa."
+    },
+    "setting": {
+      "title": "Consigli",
+      "about": "Bragnan sa fare più di quanto forse immagini. Quando può essere utile, propone di pensarci più a lungo, di chiedere ad altri modelli, di avviare una ricerca approfondita o di far passare prima una richiesta. Non succede nulla finché non premi, e smette per un mese quando ne ignori cinque di fila.",
+      "label": "Consigliami quando può essere utile"
+    }
+  },
   "together": {
     "handedBy": "Affidata da <link>«{request}»</link>",
     "handedByUnnamed": "Affidata da un'altra delle tue richieste",
@@ -13816,6 +13843,12 @@
         "about": "Le persone modificano un messaggio che hanno inviato, e Bragnan risponde di nuovo da lì. La prima versione della conversazione rimane, e le frecce sotto il messaggio vanno dall'una all'altra. Disattivato, nessun messaggio può più essere modificato; le versioni già presenti possono ancora essere lette.",
         "value_on": "Attivo: le persone modificano i messaggi che hanno inviato",
         "value_off": "Disattivo: un messaggio rimane come inviato"
+      },
+      "feature_advice": {
+        "name": "Consigli sotto una risposta",
+        "about": "Quando può essere utile, Bragnan propone di pensarci più a lungo, di chiedere ad altri modelli, di avviare una ricerca approfondita o di far passare prima una richiesta urgente. La persona decide, e può disattivarli per sé.",
+        "value_on": "Attivo: le persone ricevono consigli e decidono",
+        "value_off": "Disattivo: non viene proposto nulla"
       },
       "feature_compare_models": {
         "name": "Confronto modelli",

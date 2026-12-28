@@ -112,6 +112,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "a second look at the weighty actions nobody asks you about: free (where it acts without asking), always or never",
     ),
     (
+        "advice",
+        "preferences.advice",
+        "it proposes what you could have chosen, such as thinking longer or letting a request go first: true or false",
+    ),
+    (
         "hide-personal",
         "preferences.hide_personal",
         "your personal data is taken out of what is sent to models elsewhere: true or false",

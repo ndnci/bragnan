@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Bragnan tells you what would help
+- **You no longer need to know every mode, nor when to choose it.** Under an answer to a hard question, or when you doubt it, Bragnan proposes to think
+  longer, to ask other models or to start a deep research. When you write that it is urgent while your other requests work, it offers to let this one go
+  first. One button, and nothing happens until you press it. On the web, on the phone and in the terminal.
+  ([Advice](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#advice))
+- **It does not insist**: most answers have none, and after five you left alone it stops for a month. Turn it off in **My Bragnan → Assistant**, or for
+  everyone in **Administration → Features**.
+
 ### Your server
 - **Fixed:** the window that changes the main domain could stay on "Preparing…" when the change was done.
 

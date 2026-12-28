@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Advies",
+    "think": {
+      "action": "Langer nadenken",
+      "about": "Trager, en het kost iets meer.",
+      "message": "Neem meer tijd om erover na te denken, controleer je antwoord en verbeter het als dat nodig is."
+    },
+    "compare": {
+      "action": "Andere modellen vragen",
+      "about": "Je kiest welke, en ziet hun antwoorden naast elkaar."
+    },
+    "research": {
+      "action": "Een diepgaand onderzoek starten",
+      "about": "Veel langer werk, met meer bronnen.",
+      "message": "Doe hier een diepgaand onderzoek naar."
+    },
+    "urgent": {
+      "said": "Haast? Deze aanvraag kan voor je andere gaan.",
+      "action": "Deze eerst laten gaan",
+      "about": "De andere gaan daarna vanzelf verder."
+    },
+    "setting": {
+      "title": "Advies",
+      "about": "Bragnan kan meer dan je misschien weet. Als het helpt, stelt het voor om langer na te denken, andere modellen te vragen, een diepgaand onderzoek te starten of een aanvraag eerst te laten gaan. Er gebeurt niets tot je drukt, en het stopt een maand als je er vijf op rij laat liggen.",
+      "label": "Geef me advies als het helpt"
+    }
+  },
   "together": {
     "handedBy": "Overgedragen door <link>“{request}”</link>",
     "handedByUnnamed": "Overgedragen door een ander van je verzoeken",
@@ -13816,6 +13843,12 @@
         "about": "Mensen wijzigen een bericht dat ze hebben verzonden, en Bragnan antwoordt opnieuw vanaf dat punt. De eerste versie van het gesprek blijft behouden en pijlen onder het bericht gaan van de ene naar de andere. Uitgeschakeld kan er geen bericht meer worden gewijzigd; de reeds aanwezige versies kunnen nog worden gelezen.",
         "value_on": "Aan: mensen wijzigen de berichten die ze hebben verzonden",
         "value_off": "Uit: een bericht blijft zoals het is verzonden"
+      },
+      "feature_advice": {
+        "name": "Advies onder een antwoord",
+        "about": "Als het helpt, stelt Bragnan voor om langer na te denken, andere modellen te vragen, een diepgaand onderzoek te starten of een urgente aanvraag eerst te laten gaan. De persoon beslist, en kan het voor zichzelf uitzetten.",
+        "value_on": "Aan: mensen krijgen advies en beslissen zelf",
+        "value_off": "Uit: er wordt niets voorgesteld"
       },
       "feature_compare_models": {
         "name": "Modellen vergelijken",

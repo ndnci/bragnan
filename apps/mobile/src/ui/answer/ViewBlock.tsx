@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl";
 import type { Block } from "@bragnan/client";
 import { readView, type View as AnswerView, type ViewName, type Views } from "@bragnan/client/views";
 import { useTheme } from "../theme";
+import { Advice } from "./Advice";
 import { Checklist, Choices, Controls, Form, Quiz } from "./asks";
 import { Cards, DocumentOf } from "./Cards";
 import { Chart } from "./Chart";
@@ -59,6 +60,7 @@ const components: { [N in ViewName]: ComponentType<Views[N]> } = {
   form: Form,
   choices: Choices,
   quiz: Quiz,
+  advice: Advice,
 };
 
 /** A view of an answer: drawn, being written, or, when it is not one, the code it was written as. */

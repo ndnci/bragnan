@@ -645,6 +645,8 @@ impl Writer<'_> {
                 format!("{out}\n{how}\n")
             }
             "choices" => return self.choices(data, asked_last),
+            // Its button is only on the screens of Bragnan: elsewhere, what it would bring is said.
+            "advice" => format!("{}\n", str(data, "why")),
             "quiz" => {
                 let (mut out, mut right) = (String::new(), Vec::new());
                 for (n, q) in rows(data, "questions").iter().enumerate() {

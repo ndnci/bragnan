@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Məsləhət",
+    "think": {
+      "action": "Daha uzun düşün",
+      "about": "Daha yavaşdır və bir az baha başa gəlir.",
+      "message": "Bunun üzərində daha uzun düşün, cavabını yoxla və lazım gələrsə düzəlt."
+    },
+    "compare": {
+      "action": "Başqa modellərdən soruş",
+      "about": "Hansılar olacağını siz seçirsiniz və cavablarını yan-yana görürsünüz."
+    },
+    "research": {
+      "action": "Dərin araşdırmaya başla",
+      "about": "Daha çox mənbə ilə xeyli uzun iş.",
+      "message": "Bu barədə dərin araşdırma apar."
+    },
+    "urgent": {
+      "said": "Tələsirsiniz? Bu sorğu digərlərindən qabağa keçə bilər.",
+      "action": "Qabağa keçsin",
+      "about": "Digərləri ondan sonra özləri davam edir."
+    },
+    "setting": {
+      "title": "Məsləhətlər",
+      "about": "Bragnan bildiyinizdən daha çox şey edə bilər. Faydası olanda daha uzun düşünməyi, başqa modellərdən soruşmağı, dərin araşdırmaya başlamağı və ya bir sorğunu qabağa keçirməyi təklif edir. Siz basmayınca heç nə baş vermir və ardıcıl beşini cavabsız qoysanız, bir ay dayanır.",
+      "label": "Faydası olanda mənə məsləhət ver"
+    }
+  },
   "together": {
     "handedBy": "<link>“{request}”</link> tərəfindən təhvil verildi",
     "handedByUnnamed": "Digər sorğunuz tərəfindən təhvil verildi",
@@ -13816,6 +13843,12 @@
         "about": "İnsanlar göndərdikləri mesajı dəyişir və Bragnan yenidən oradan cavab verir. Söhbətin ilk versiyası qalır və mesajın altındakı oxlar birindən digərinə keçir. Söndürüldükdə, heç bir mesaj dəyişdirilə bilməz; artıq mövcud olan versiyalar hələ də oxuna bilər.",
         "value_on": "Açıq: insanlar göndərdikləri mesajları dəyişir",
         "value_off": "Bağlı: mesaj göndərildiyi kimi qalır"
+      },
+      "feature_advice": {
+        "name": "Cavabın altında məsləhətlər",
+        "about": "Faydası olanda Bragnan daha uzun düşünməyi, başqa modellərdən soruşmağı, dərin araşdırmaya başlamağı və ya təcili sorğunu qabağa keçirməyi təklif edir. Qərarı insan verir və bunu özü üçün söndürə bilər.",
+        "value_on": "Aktiv: insanlara məsləhət verilir, qərarı özləri verirlər",
+        "value_off": "Deaktiv: heç nə təklif olunmur"
       },
       "feature_compare_models": {
         "name": "Modellərin müqayisəsi",

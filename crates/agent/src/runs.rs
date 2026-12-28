@@ -104,6 +104,8 @@ pub struct Run {
     pub purpose: Option<String>,
     /// The person's other requests give way to it (ADR-0172).
     pub urgent: bool,
+    /// What it proposed the person (ADR-0230): `think`, `compare`, `research`, or `urgent` for the request itself.
+    pub advice: Option<String>,
     /// The urgent request it lets go first; it goes on by itself after it.
     pub gives_way_to: Option<Uuid>,
     /// What that one was asked, shortened.
@@ -171,7 +173,7 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
      time_limit_min, research, research_reason, thinking, thinking_unheard, rounds, went_on, worked_ms, conclude, parent_step_id,
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
      (SELECT v.space_id FROM conversations v WHERE v.id = runs.conversation_id) AS space_id,
-     purpose, branch_id, compared, interprets, urgent, gives_way_to,
+     purpose, branch_id, compared, interprets, urgent, advice, gives_way_to,
      (SELECT left(m.content, 120) FROM runs u JOIN messages m ON m.id = u.input_message_id
       WHERE u.id = runs.gives_way_to AND NOT m.ephemeral) AS gives_way_to_request,
      handed_by,
@@ -2302,12 +2304,24 @@ pub async fn last_answer(db: &Db, scope: Scope, id: Uuid) -> Result<Option<Strin
     Ok(answer)
 }
 
-/// Worker: stores the agent's reply and emits `message.created`.
+/// Worker: stores the agent's reply and emits `message.created`. It proposes nothing: see [`add_answer`].
 pub async fn add_agent_message(db: &Db, scope: Scope, run: &Run, content: &str) -> Result<Message, Error> {
+    add_answer(db, scope, run, content, crate::advice::Ways::default()).await
+}
+
+/// Worker: the same, for an answer that may propose one of `open` (ADR-0230).
+pub async fn add_answer(
+    db: &Db,
+    scope: Scope,
+    run: &Run,
+    content: &str,
+    open: crate::advice::Ways,
+) -> Result<Message, Error> {
+    let content = open.only(content);
     let mut tx = db.scoped(scope).await?;
     let content = match run.trigger == "automation" {
-        true => crate::automation_care::answered(&mut tx, run.id, content).await?,
-        false => content.to_owned(),
+        true => crate::automation_care::answered(&mut tx, run.id, &content).await?,
+        false => content,
     };
     let message = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, run_id, context_id, ephemeral)
@@ -2334,6 +2348,9 @@ pub async fn add_agent_message(db: &Db, scope: Scope, run: &Run, content: &str) 
         json!({ "message_id": message.id, "role": "agent", "content": content }),
     )
     .await?;
+    if let Some(way) = bragnan_views::advised(&content) {
+        crate::advice::keep(&mut tx, run.id, way).await?;
+    }
     events::forget_written(&mut tx, run.id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(message)

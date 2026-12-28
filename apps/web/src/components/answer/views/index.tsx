@@ -6,6 +6,7 @@ import type { ViewName, Views } from "@bragnan/client/views";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { Component, type ComponentType, type ReactNode } from "react";
+import { Advice } from "./Advice";
 import { Checklist, Choices, Controls, Form, Quiz } from "./asks";
 import { Cards } from "./Cards";
 import { DocumentOf } from "./DocumentOf";
@@ -75,6 +76,7 @@ const components: { [N in ViewName]: ComponentType<Views[N]> } = {
   form: Form,
   choices: Choices,
   quiz: Quiz,
+  advice: Advice,
 };
 
 /** A view that breaks leaves the rest of the answer alone, and shows what it was written as. */

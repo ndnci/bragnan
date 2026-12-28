@@ -13,7 +13,7 @@ use axum::{
     },
 };
 use bragnan_agent::{
-    compare,
+    advice, compare,
     events::{self, RunEvent},
     hub::HubMessage,
     private::{self, Private},
@@ -182,6 +182,9 @@ pub struct RunDto {
     pub thinking_unheard: Option<String>,
     /// The person's other requests give way to it.
     pub urgent: bool,
+    /// What it proposed the person (ADR-0230): `think`, `compare` or `research` under its answer, or `urgent`: their
+    /// words say that it cannot wait, and it could go before their other requests.
+    pub advice: Option<String>,
     /// It is paused, or about to be, to let an urgent request go first, and goes on by itself after it.
     pub gives_way_to: Option<OtherRequestDto>,
     /// It is paused until this request ends, whose result it needs, and goes on by itself then.
@@ -290,6 +293,7 @@ impl From<Run> for RunDto {
             thinking: r.thinking,
             thinking_unheard: r.thinking_unheard,
             urgent: r.urgent,
+            advice: r.advice,
             gives_way_to: r.gives_way_to.map(|id| OtherRequestDto {
                 id,
                 request: r.gives_way_to_request,
@@ -423,7 +427,7 @@ pub async fn create(
     if req.thinking.is_some() && !state.cfg.thinking_choice {
         return Err(Error::field("thinking", "thinking_off").into());
     }
-    let (run, message) = runs::start(
+    let (mut run, message) = runs::start(
         &state.db,
         ctx.scope(),
         StartRun {
@@ -460,6 +464,12 @@ pub async fn create(
         },
     )
     .await?;
+    // The request is on its way: what could be proposed beside it never fails it.
+    match advised(&state, ctx.scope(), &run, &message.content).await {
+        Ok(true) => run.advice = Some("urgent".into()),
+        Ok(false) => {}
+        Err(e) => tracing::warn!(error = %e.message, "what to propose with a request could not be read"),
+    }
     Ok((
         StatusCode::CREATED,
         Json(CreatedRun {
@@ -467,6 +477,15 @@ pub async fn create(
             message: message.into(),
         }),
     ))
+}
+
+/// Notes that the person took what the answer before proposed; whether this one could go before the others (ADR-0230).
+async fn advised(state: &AppState, scope: Scope, run: &runs::Run, text: &str) -> Result<bool, Error> {
+    let mut tx = state.db.scoped(scope).await?;
+    advice::taken_by(&mut tx, run).await?;
+    let first = advice::could_go_first(&mut tx, &state.cfg.features, run, text).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(first)
 }
 
 #[derive(Deserialize, IntoParams)]
@@ -608,6 +627,11 @@ pub async fn set_urgent(
     Json(req): Json<UrgentRequest>,
 ) -> ApiResult<Json<RunDto>> {
     let run = bragnan_agent::urgent::set(&state.db, ctx.scope(), id, req.urgent).await?;
+    if req.urgent {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        advice::taken(&mut tx, id, "urgent").await?;
+        tx.commit().await.map_err(bragnan_db::db_err)?;
+    }
     Ok(Json(run.into()))
 }
 
@@ -1039,6 +1063,9 @@ pub async fn compare_models(
     }
     let models = req.models.into_iter().map(|m| (m.provider_id, m.model)).collect();
     let started = compare::ask(&state.db, ctx.scope(), id, models, req.workspace_id).await?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    advice::taken(&mut tx, id, "compare").await?;
+    tx.commit().await.map_err(db_err)?;
     Ok((
         StatusCode::CREATED,
         Json(started.into_iter().map(Into::into).collect()),

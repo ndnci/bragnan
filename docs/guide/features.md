@@ -292,6 +292,18 @@ without anything about you. Nothing is remembered, and the conversation is delet
 its last message, or at once. Until then it keeps a card of its own look beside the sphere, with the time it has left. ([Private requests](private-requests.md),
 [ADR-0118](../architecture/adr/0118-private-requests.md))
 
+## Advice
+
+You do not have to know what Bragnan can do, nor when to choose it. **When something would help, it says so, with a button:**
+
+- **Under an answer**: think longer about a hard question, ask other models when you are still not satisfied, or start a deep research.
+- **Under your message**: when you write that it is urgent while other requests of yours work, let this one go first.
+
+Nothing happens until you press, and most answers have no advice at all. The button sends a new message in the same conversation: what Bragnan
+already did is not done twice. If you leave five in a row, it stops for a month. **My Bragnan → Assistant → Advice** turns it off for
+you, and an administrator for everyone in **Administration → Features**. In the terminal, the command to use is written after the answer.
+([ADR-0230](../architecture/adr/0230-advice-under-an-answer.md))
+
 ## Quick or deep thinking
 
 In the **+** of the composer, **Thinking** asks for a quick answer, or for more thought on a hard question. Without a choice, the

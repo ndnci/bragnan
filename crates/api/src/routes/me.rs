@@ -127,6 +127,8 @@ pub struct PreferencesDto {
     /// Where a weighty action that nobody is asked about is looked at once more (ADR-0195): `free` (where the
     /// assistant acts without asking), `always` or `never`.
     pub second_opinion: String,
+    /// Bragnan proposes what they could have chosen: thinking longer, other models, letting a request go first.
+    pub advice: bool,
     /// Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197).
     pub hide_personal: bool,
     /// What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most.
@@ -241,6 +243,7 @@ impl From<Me> for MeDto {
                     sort_files: m.user.preferences.sort_files,
                     memory_tidy: m.user.preferences.memory_tidy,
                     second_opinion: m.user.preferences.second_opinion,
+                    advice: m.user.preferences.advice,
                     hide_personal: m.user.preferences.hide_personal,
                     hidden_words: m.user.preferences.hidden_words,
                     health_online: m.user.preferences.health_online,
@@ -368,6 +371,7 @@ pub struct UpdatePreferencesRequest {
     pub sort_files: Option<bool>,
     pub memory_tidy: Option<String>,
     pub second_opinion: Option<String>,
+    pub advice: Option<bool>,
     pub hide_personal: Option<bool>,
     /// The whole list, empty for none; 2 to 80 characters each.
     pub hidden_words: Option<Vec<String>>,
@@ -424,6 +428,7 @@ pub async fn update_me(
                 sort_files: p.sort_files,
                 memory_tidy: p.memory_tidy,
                 second_opinion: p.second_opinion,
+                advice: p.advice,
                 hide_personal: p.hide_personal,
                 hidden_words: p.hidden_words,
                 health_online: p.health_online,

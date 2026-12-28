@@ -1,19 +1,33 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { useLocale } from "use-intl";
 import type { Scope } from "@bragnan/client/formula";
+import type { RequestOptions } from "@bragnan/client/requestLimits";
 import { fillIn, writeNumber, type Measure } from "@bragnan/client/measure";
+
+/** Sends the message that follows in the conversation, with what it is given besides its words. */
+export type Ask = (text: string, given?: Partial<RequestOptions>) => void;
+
+/** Where the answers of other models go (ADR-0200): the requests that begin, and the way to one of them. */
+export interface Compared {
+  onStarted: (ids: string[]) => void;
+  onGo: (id: string) => void;
+}
 
 interface Answer {
   /** What the sliders and fields of this answer are at, by the name formulas call them. */
   scope: Scope;
   set: (name: string, value: number) => void;
   /** Sends the next message of this conversation. */
-  ask: (text: string) => void;
+  ask: Ask;
   asking: boolean;
   /** The request it answers: the server keeps the pictures of its pages under it. */
   id: string;
   /** The answer is whole and kept: the server knows what it holds. */
   written: boolean;
+  /** Something else was asked after it, or it is only read. */
+  over?: boolean;
+  /** Not there where comparing is turned off. */
+  compared?: Compared;
 }
 
 const AnswerContext = createContext<Answer>({
@@ -32,12 +46,16 @@ export function AnswerValues({
   ask,
   asking,
   written,
+  over = false,
+  compared,
   children,
 }: {
   id: string;
-  ask: (text: string) => void;
+  ask: Ask;
   asking: boolean;
   written: boolean;
+  over?: boolean;
+  compared?: Compared;
   children: ReactNode;
 }) {
   const [scope, setScope] = useState<Scope>({});
@@ -46,8 +64,8 @@ export function AnswerValues({
     [],
   );
   const answer = useMemo(
-    () => ({ scope, set, ask, asking, id, written }),
-    [scope, set, ask, asking, id, written],
+    () => ({ scope, set, ask, asking, id, written, over, compared }),
+    [scope, set, ask, asking, id, written, over, compared],
   );
   return <AnswerContext.Provider value={answer}>{children}</AnswerContext.Provider>;
 }

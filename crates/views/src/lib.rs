@@ -17,7 +17,7 @@ mod still;
 mod text;
 
 pub use chart::Picture;
-pub use contract::{LIVE, help, index, names, read};
+pub use contract::{LIVE, advised, help, index, names, read};
 pub use copy::{Copy, copy};
 pub use still::{for_visitors, still};
 pub use text::{Choices, Plain, Problem, Shows, Words, mend, plain, problems};

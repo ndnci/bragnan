@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Conseil",
+    "think": {
+      "action": "Réfléchir plus longtemps",
+      "about": "Plus lent, et un peu plus cher.",
+      "message": "Prends plus de temps pour y réfléchir, vérifie ta réponse et corrige-la si besoin."
+    },
+    "compare": {
+      "action": "Demander à d’autres modèles",
+      "about": "Vous choisissez lesquels, et voyez leurs réponses côte à côte."
+    },
+    "research": {
+      "action": "Lancer une recherche approfondie",
+      "about": "Un travail bien plus long, avec plus de sources.",
+      "message": "Fais une recherche approfondie là-dessus."
+    },
+    "urgent": {
+      "said": "C’est pressé ? Cette demande peut passer avant les autres.",
+      "action": "La faire passer d’abord",
+      "about": "Les autres reprendront toutes seules après elle."
+    },
+    "setting": {
+      "title": "Conseils",
+      "about": "Bragnan sait faire plus de choses que vous ne le pensez peut-être. Quand cela peut aider, il propose de réfléchir plus longtemps, de demander à d’autres modèles, de lancer une recherche approfondie ou de faire passer une demande d’abord. Rien ne se passe tant que vous n’appuyez pas, et il s’arrête pendant un mois si vous en laissez cinq de suite.",
+      "label": "Me conseiller quand cela peut aider"
+    }
+  },
   "together": {
     "handedBy": "Confiée par <link>« {request} »</link>",
     "handedByUnnamed": "Confiée par une autre de vos demandes",
@@ -13816,6 +13843,12 @@
         "about": "Chacun peut modifier un message déjà envoyé, et Bragnan y répond à nouveau à partir de là. La première version de la conversation reste, et des flèches sous le message permettent de passer de l’une à l’autre. Désactivé, aucun message ne peut plus être modifié ; les versions déjà existantes peuvent encore être lues.",
         "value_on": "Activé : chacun peut modifier les messages envoyés",
         "value_off": "Désactivé : un message reste tel qu’il a été envoyé"
+      },
+      "feature_advice": {
+        "name": "Conseils sous une réponse",
+        "about": "Quand cela peut aider, Bragnan propose de réfléchir plus longtemps, de demander à d’autres modèles, de lancer une recherche approfondie ou de faire passer d’abord une demande urgente. La personne décide, et peut les désactiver pour elle.",
+        "value_on": "Activé : les gens sont conseillés, et décident",
+        "value_off": "Désactivé : rien n’est proposé"
       },
       "feature_compare_models": {
         "name": "Comparer les modèles",

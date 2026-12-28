@@ -1995,6 +1995,25 @@
           }
         ]
       }
+    },
+    "advice": {
+      "about": "one better way to go on, with its button, last in the answer; only when the notes of this request say which ways are open",
+      "schema": {
+        "type": "object",
+        "required": ["way", "why"],
+        "properties": {
+          "way": { "type": "string", "enum": ["think", "compare", "research"] },
+          "why": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "what it would bring here, in one plain sentence, in the person's language"
+          }
+        }
+      },
+      "example": {
+        "way": "think",
+        "why": "Two of the figures do not agree: I can take longer to check them."
+      }
     }
   },
   "live": {

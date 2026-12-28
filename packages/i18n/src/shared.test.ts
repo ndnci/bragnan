@@ -55,6 +55,7 @@ interface Web {
   };
   thinking: Texts;
   urgent: Texts;
+  advice: Texts;
   together: Texts;
   thread: Texts;
   message: Texts;
@@ -163,6 +164,7 @@ function shared() {
             ),
             thinking: web.thinking,
             urgent: only(web.urgent, "title hint remove mark unmark"),
+            advice: only(web.advice, "title think compare research urgent"),
             together: only(web.together, "handedBy handedByUnnamed"),
             blocks: only(web.blocks, "kinds buttons wait waited raise room noRoom ask"),
             proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },

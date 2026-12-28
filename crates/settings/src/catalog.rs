@@ -935,6 +935,7 @@ pub const UNITS: &[Unit] = &[
         "feature_edit_messages",
         &[switch("BRAGNAN_FEATURE_EDIT_MESSAGES", "on")],
     ),
+    feature("feature_advice", &[switch("BRAGNAN_FEATURE_ADVICE", "on")]),
     feature(
         "feature_compare_models",
         &[switch("BRAGNAN_FEATURE_COMPARE_MODELS", "on")],

@@ -84,6 +84,7 @@ export const OPTION_CARDS = {
     "feature_bank_accounts",
     "feature_health_data",
     "feature_edit_messages",
+    "feature_advice",
     "feature_compare_models",
     "feature_office_files",
     "feature_outside_media",

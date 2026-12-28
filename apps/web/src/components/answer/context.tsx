@@ -1,22 +1,28 @@
 "use client";
 
 import type { Scope } from "@bragnan/client/formula";
+import type { RequestOptions } from "@bragnan/client/requestLimits";
 import { fillIn, writeNumber, type Measure } from "@bragnan/client/measure";
 import { useLocale } from "next-intl";
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+
+/** Sends the next message of the conversation, with what it is given besides its words. */
+export type Ask = (text: string, given?: Partial<RequestOptions>) => void;
 
 interface Answer {
   /** What the sliders and fields of this answer are at, by the name formulas call them. */
   scope: Scope;
   set: (name: string, value: number) => void;
   /** Sends the next message of this conversation; absent where an answer is only read. */
-  ask?: (text: string) => void;
+  ask?: Ask;
   asking: boolean;
   /** The request it answers, or the app it is the page of (`appPlace`): what is ticked in it is kept under
    *  this name, in this browser. */
   id: string;
   /** The answer is whole and kept: the server knows what it holds. */
   written: boolean;
+  /** Something else was asked after it, or it is the page of an app: nothing more is proposed. */
+  over?: boolean;
 }
 
 const AnswerContext = createContext<Answer>({
@@ -40,12 +46,14 @@ export function AnswerValues({
   ask,
   asking,
   written,
+  over = false,
   children,
 }: {
   id: string;
-  ask?: (text: string) => void;
+  ask?: Ask;
   asking: boolean;
   written: boolean;
+  over?: boolean;
   children: ReactNode;
 }) {
   const [scope, setScope] = useState<Scope>({});
@@ -54,8 +62,8 @@ export function AnswerValues({
     [],
   );
   const answer = useMemo(
-    () => ({ scope, set, ask, asking, id, written }),
-    [scope, set, ask, asking, id, written],
+    () => ({ scope, set, ask, asking, id, written, over }),
+    [scope, set, ask, asking, id, written, over],
   );
   return <AnswerContext.Provider value={answer}>{children}</AnswerContext.Provider>;
 }

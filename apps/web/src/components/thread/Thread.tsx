@@ -1,5 +1,6 @@
 "use client";
 
+import type { Ask } from "../answer/context";
 import { ActionIcon, Button, Loader, Tooltip } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { IconChevronsDown } from "@tabler/icons-react";
@@ -53,7 +54,7 @@ export function Thread({
   topicReadAt: number;
   onOpen: (request: ThreadRequest, how: "show" | "answer" | "details") => void;
   /** Sends the next message. */
-  onAsk: (text: string) => void;
+  onAsk: Ask;
   asking: boolean;
   /** The other answers are cut short: the whole of the one on screen is beside. */
   brief?: boolean;

@@ -3241,6 +3241,33 @@
       }
     }
   },
+  "advice": {
+    "title": "Neuvo",
+    "think": {
+      "action": "Mieti pidempään",
+      "about": "Hitaampi ja maksaa hieman enemmän.",
+      "message": "Mieti asiaa pidempään, tarkista vastauksesi ja korjaa se tarvittaessa."
+    },
+    "compare": {
+      "action": "Kysy muilta malleilta",
+      "about": "Valitset mallit ja näet niiden vastaukset vierekkäin."
+    },
+    "research": {
+      "action": "Aloita syvätutkimus",
+      "about": "Paljon pidempi työ, jossa on enemmän lähteitä.",
+      "message": "Tee tästä syvätutkimus."
+    },
+    "urgent": {
+      "said": "Onko kiire? Tämä pyyntö voi mennä muiden edelle.",
+      "action": "Päästä se ensin",
+      "about": "Muut jatkuvat itsestään sen jälkeen."
+    },
+    "setting": {
+      "title": "Neuvot",
+      "about": "Bragnan osaa enemmän kuin ehkä tiedät. Kun siitä on apua, se ehdottaa pidempää miettimistä, muilta malleilta kysymistä, syvätutkimuksen aloittamista tai pyynnön päästämistä ensin. Mitään ei tapahdu ennen kuin painat, ja se lopettaa kuukaudeksi, jos jätät viisi peräkkäin huomiotta.",
+      "label": "Neuvo minua, kun siitä on apua"
+    }
+  },
   "together": {
     "handedBy": "Luovuttanut <link>”{request}”</link>",
     "handedByUnnamed": "Luovuttanut toinen pyyntösi",
@@ -13816,6 +13843,12 @@
         "about": "Ihmiset muuttavat lähettämäänsä viestiä, ja Bragnan vastaa siihen uudelleen. Keskustelun ensimmäinen versio säilyy, ja viestin alla olevat nuolet osoittavat versiosta toiseen. Pois päältä kytkettynä viestiä ei voi enää muuttaa; jo olemassa olevia versioita voi edelleen lukea.",
         "value_on": "Päällä: ihmiset muuttavat lähettämiään viestejä",
         "value_off": "Pois: viesti pysyy sellaisena kuin se lähetettiin"
+      },
+      "feature_advice": {
+        "name": "Neuvot vastauksen alla",
+        "about": "Kun siitä on apua, Bragnan ehdottaa pidempää miettimistä, muilta malleilta kysymistä, syvätutkimuksen aloittamista tai kiireellisen pyynnön päästämistä ensin. Ihminen päättää ja voi poistaa neuvot käytöstä omalta kohdaltaan.",
+        "value_on": "Päällä: ihmiset saavat neuvoja ja päättävät itse",
+        "value_off": "Pois: mitään ei ehdoteta"
       },
       "feature_compare_models": {
         "name": "Mallien vertailu",

@@ -66,6 +66,8 @@ pub struct RequestLimits {
     pub research: RunLimits,
     /// Whether the assistant may turn deep research on by itself.
     pub research_by_agent: bool,
+    /// Whether people may choose how much a request thinks (ADR-0170): the assistant proposes it only then.
+    pub thinking_choice: bool,
     /// The most times a person may let one request go on by itself at these limits; 0: never (ADR-0223).
     pub go_on_alone: u16,
 }
@@ -95,6 +97,7 @@ impl RequestLimits {
             minutes: Some(120),
         },
         research_by_agent: true,
+        thinking_choice: true,
         go_on_alone: 10,
     };
 
@@ -154,6 +157,8 @@ impl RequestLimits {
                 )?,
                 minutes: Some(number("BRAGNAN_RESEARCH_MINUTES", 120, 5, 10_080)?),
             },
+            // Read with the features: the caller says it.
+            thinking_choice: d.thinking_choice,
             research_by_agent: match get("BRAGNAN_RESEARCH_BY_AGENT").as_deref().map(str::trim) {
                 None | Some("" | "on") => true,
                 Some("off") => false,
@@ -2086,7 +2091,10 @@ impl Config {
             features,
             thinking_choice,
             video_sites,
-            requests: RequestLimits::from_env(&get)?,
+            requests: RequestLimits {
+                thinking_choice,
+                ..RequestLimits::from_env(&get)?
+            },
             updates,
             auto_updates,
             install_count,
