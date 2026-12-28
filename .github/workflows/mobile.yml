@@ -110,9 +110,17 @@ jobs:
         run: pnpm --filter @bragnan/mobile recording
       - name: The iOS project, from the app's configuration
         working-directory: apps/mobile
+        run: pnpm exec expo prebuild --platform ios --no-install
+      - name: The iOS packages
+        # React Native is a download of about 100 MB, sometimes cut on the way: three tries. What came is kept.
+        working-directory: apps/mobile/ios
         run: |
-          pnpm exec expo prebuild --platform ios --no-install
-          cd ios && pod install
+          pod install && exit 0
+          for wait in 20 60; do
+            sleep "$wait"
+            pod install && exit 0
+          done
+          exit 1
       - name: Build
         # For the simulator: a build for a phone needs an Apple account to be signed. No -sdk: the watch has its own.
         working-directory: apps/mobile/ios
