@@ -204,6 +204,7 @@ DGGML
 Dgreenmail
 dimen
 discordapp
+displaynames
 displayfd
 dmarc
 Dockerfiles

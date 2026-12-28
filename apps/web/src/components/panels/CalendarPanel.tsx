@@ -226,7 +226,7 @@ function Events({ chosen }: { chosen?: View }) {
         </DisabledReason>
         <h3
           id="calendar-title"
-          className="m-0 min-w-[8.5rem] flex-1 truncate text-sm font-semibold first-letter:uppercase"
+          className="m-0 min-w-[8.5rem] flex-1 truncate text-sm font-semibold [&:not(:lang(ka))]:first-letter:uppercase"
           aria-live="polite"
         >
           {title}
