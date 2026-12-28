@@ -1,7 +1,7 @@
 # Updates
 
 Bragnan tells administrators when a new version exists and shows what changed in each version
-since theirs. How it updates depends on the install:
+since theirs. Every version is in the [changelog](../changelog.md). How it updates depends on the install:
 
 | Install | **Update** button |
 |---|---|

@@ -17,6 +17,7 @@ export const menu = (adrs: Item[]): Item[] => [
       page("First steps", "/guide/first-steps"),
       page("A tour of the features", "/guide/features"),
       page("Moving from another assistant", "/guide/import-from-another-assistant"),
+      page("Changelog", "/changelog"),
     ],
     false,
   ),
@@ -142,7 +143,6 @@ export const menu = (adrs: Item[]): Item[] => [
       page("Overview, curl and SDK", "/reference/api"),
       page("Endpoints", "/reference/api-endpoints"),
       page("Protocols and versions", "/reference/protocols"),
-      page("Changelog", "/reference/changelog"),
     ]),
     section("Architecture", [
       page("Overview", "/architecture/overview"),
