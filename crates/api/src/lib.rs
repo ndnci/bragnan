@@ -594,6 +594,8 @@ pub fn router(state: AppState) -> Router {
         .route("/me/answer-links/{id}", delete(routes::answer_links::stop))
         .route("/shared/answer", post(routes::answer_links::open))
         .route("/runs/{id}/picture", get(routes::runs::answer_picture))
+        .route("/runs/{id}/link", get(routes::runs::link_preview))
+        .route("/runs/{id}/sources", get(routes::runs::run_sources))
         .route(
             "/runs/{id}/live",
             post(routes::live::read).put(routes::live::settle),

@@ -2189,9 +2189,6 @@
       "month": "월간",
       "total": "전체"
     },
-    "costUnknown": "비용 알 수 없음",
-    "estimated": "추정",
-    "costNote": "비용: {note}",
     "topic": "주제: {title}",
     "topicNew": "새 주제: {title}",
     "memoryUsed": "{count, plural, one {메모리 #개 사용됨} other {메모리 #개 사용됨}}",
@@ -2359,11 +2356,6 @@
     },
     "limits": {
       "title": "이 요청의 한계",
-      "spent": "사용됨 {spent}",
-      "spentOf": "사용됨 {spent} / {budget}",
-      "spentUnknown": "사용된 내용이 아직 알려지지 않았습니다.",
-      "worked": "작업 시간 {worked}",
-      "workedOf": "작업 시간 {worked} / {limit}",
       "research": {
         "person": "요청하신 심층 연구",
         "agent": "Bragnan이 켠 심층 연구: {reason}",
@@ -2380,7 +2372,6 @@
       "change": "예산 또는 시간 변경",
       "researchOn": "심층 연구 켜기",
       "researchOff": "심층 연구 끄기",
-      "over": "이 요청이 종료되었습니다.",
       "researchNotAllowed": "귀하의 역할에는 심층 연구가 포함되지 않습니다."
     },
     "readsPictures": "이미지를 읽는 모델로 전환: {model}",
@@ -2547,6 +2538,9 @@
       "mine": "내 답변에 대한 링크",
       "mineIntro": "각 링크는 답변의 복사본을 가진 사람에게 보여줍니다. 더 이상 필요하지 않은 링크는 중지하세요.",
       "summary": "{count, plural, one {#개 답변} other {#개 답변}} · 생성 {created} · 만료 {expires} · 열람 {opened, plural, one {#회} other {#회}}"
+    },
+    "links": {
+      "nothing": "이 페이지는 자신에 대해 더 이상 말하지 않습니다."
     }
   },
   "thread": {
@@ -5575,6 +5569,11 @@
     "helpers": "{count, plural, one {# 도우미} other {# 도우미}}",
     "approvals": "{count, plural, one {# 승인 대기 중} other {# 승인 대기 중}}",
     "tokens": "{count} 토큰",
+    "ofLimit": "{limit} 중 {used}",
+    "costUnknown": "알 수 없음",
+    "costUnknownWhy": "이 모델의 가격은 여기에서 알 수 없습니다.",
+    "costPartly": "최소: 모델 중 하나의 가격은 여기에서 알 수 없습니다.",
+    "costEstimated": "추정: 서비스가 무엇을 계산했는지 밝히지 않았습니다.",
     "calls": "{count, plural, one {# 호출} other {# 호출}} 연속",
     "seconds": "{seconds}초",
     "view": "보기",
@@ -5594,8 +5593,12 @@
       "tool": "도구",
       "model": "모델",
       "duration": "소요 시간",
+      "worked": "작업 시간",
+      "cost": "비용",
       "usage": "사용",
-      "summary": "발생한 일"
+      "summary": "발생한 일",
+      "asked": "질문한 날짜",
+      "helpers": "도우미"
     },
     "kind": {
       "interpret": "이해",
@@ -5633,6 +5636,14 @@
       "writes_code": "코드 작성을 위해 성능 모델로 이동했습니다.",
       "code_helper": "도우미가 성능 모델에서 코드를 작성했습니다.",
       "stuck": "같은 내용을 반복하고 있어서 성능 모델로 새로 시작했습니다."
+    },
+    "sources": {
+      "title": "출처",
+      "read": "{count, plural, one {#개 페이지 열림} other {#개 페이지 열림}}",
+      "found": "{count, plural, one {#개의 다른 결과} other {#개의 다른 결과}}",
+      "opened": "열림",
+      "openedInfo": "Bragnan이 이 페이지를 열어 읽었습니다. 다른 사람들은 검색 결과에만 나타났습니다.",
+      "all": "모두 보기 ({count})"
     }
   },
   "vault": {
@@ -13885,6 +13896,12 @@
         "about": "YouTube, Vimeo, Dailymotion, SoundCloud 또는 Spotify로의 링크가 답변 내에서 재생됩니다. 사용자가 “여기에서 재생”을 누르기 전에는 사이트에 아무것도 요청되지 않습니다. 그 후에 사이트가 사용자의 주소를 받게 됩니다. PeerTube도 작동하며, 네트워크 및 신뢰에 지정된 서버에서 작동합니다.",
         "value_on": "켜짐: 해당 링크에 “여기에서 재생” 버튼이 있습니다.",
         "value_off": "꺼짐: 해당 링크는 링크로 유지됩니다."
+      },
+      "feature_link_previews": {
+        "name": "링크 미리보기",
+        "about": "답변의 링크는 해당 페이지의 제목, 그림, 아이콘을 보여 주며, 연이은 링크는 카드가 됩니다. 서버가 각 페이지를 한 번 읽습니다. 사용자의 기기는 사이트에 접속하지 않으며, 누구도, 어떤 검색도 제공하지 않은 주소는 읽지 않습니다.",
+        "value_on": "켜짐: 링크가 어디로 이어지는지 보여 줍니다",
+        "value_off": "꺼짐: 링크는 일반 링크로 표시됩니다"
       },
       "feature_public_apps": {
         "name": "앱을 웹에 올리기",

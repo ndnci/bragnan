@@ -2189,9 +2189,6 @@
       "month": "aylıq",
       "total": "ümumi"
     },
-    "costUnknown": "xərc məlum deyil",
-    "estimated": "təxmini",
-    "costNote": "Xərc: {note}",
     "topic": "Mövzu: {title}",
     "topicNew": "Yeni mövzu: {title}",
     "memoryUsed": "{count, plural, one {# yaddaş istifadə edildi} other {# yaddaş istifadə edildi}}",
@@ -2359,11 +2356,6 @@
     },
     "limits": {
       "title": "Bu sorğunun limitləri",
-      "spent": "Xərclənib {spent}",
-      "spentOf": "Xərclənib {spent} / {budget}",
-      "spentUnknown": "Nə xərclədiyi hələ məlum deyil.",
-      "worked": "İşləyib {worked}",
-      "workedOf": "İşləyib {worked} / {limit}",
       "research": {
         "person": "Sizin istədiyiniz dərin araşdırma",
         "agent": "Bragnan tərəfindən açılan dərin araşdırma: {reason}",
@@ -2380,7 +2372,6 @@
       "change": "Büdcəni və ya vaxtı dəyiş",
       "researchOn": "Dərin araşdırmanı aç",
       "researchOff": "Dərin araşdırmanı bağla",
-      "over": "Bu sorğu bitdi.",
       "researchNotAllowed": "Rolunuz dərin araşdırmanı əhatə etmir."
     },
     "readsPictures": "Şəkilləri oxuyan {model} modelinə keçildi",
@@ -2547,6 +2538,9 @@
       "mine": "Cavablarıma bağlantılar",
       "mineIntro": "Bu bağlantıların hər biri ona sahib olan hər kəsə bir cavabın nüsxəsini göstərir. Artıq ehtiyacınız olmayanları dayandırın.",
       "summary": "{count, plural, one {# cavab} other {# cavab}} · yaradıldı {created} · sonlanır {expires} · açıldı {opened, plural, one {# dəfə} other {# dəfə}}"
+    },
+    "links": {
+      "nothing": "Bu səhifə özü haqqında başqa heç nə demir."
     }
   },
   "thread": {
@@ -5575,6 +5569,11 @@
     "helpers": "{count, plural, one {# köməkçi} other {# köməkçi}}",
     "approvals": "{count, plural, one {# təsdiq gözləyir} other {# təsdiq gözləyir}}",
     "tokens": "{count} token",
+    "ofLimit": "{used} / {limit}",
+    "costUnknown": "Naməlum",
+    "costUnknownWhy": "Bu modelin qiyməti burada məlum deyil.",
+    "costPartly": "Ən azı: modellərindən birinin qiyməti burada məlum deyil.",
+    "costEstimated": "Təxmini: xidmət nəyi hesabladığını bildirmədi.",
     "calls": "{count, plural, one {# çağırış} other {# çağırış}} ardıcıl",
     "seconds": "{seconds} s",
     "view": "Görünüş",
@@ -5594,8 +5593,12 @@
       "tool": "Alət",
       "model": "Model",
       "duration": "Müddət",
+      "worked": "İşlənmiş vaxt",
+      "cost": "Xərc",
       "usage": "İstifadə",
-      "summary": "Nə baş verdi"
+      "summary": "Nə baş verdi",
+      "asked": "Sorğu tarixi",
+      "helpers": "Köməkçilər"
     },
     "kind": {
       "interpret": "Anlama",
@@ -5633,6 +5636,14 @@
       "writes_code": "Kod yazmaq üçün performans modellərinə keçdi.",
       "code_helper": "Köməkçi performans modellərində kod yazdı.",
       "stuck": "Eyni yerdə fırlanırdı: performans modelləri ilə yenidən başladı."
+    },
+    "sources": {
+      "title": "Mənbələr",
+      "read": "{count, plural, one {# səhifə açıldı} other {# səhifə açıldı}}",
+      "found": "{count, plural, one {# başqa nəticə} other {# başqa nəticə}}",
+      "opened": "Açıldı",
+      "openedInfo": "Bragnan bu səhifəni açıb oxudu. Digərləri yalnız axtarış nəticələrində göründü.",
+      "all": "Hamısını göstər ({count})"
     }
   },
   "vault": {
@@ -13885,6 +13896,12 @@
         "about": "YouTube, Vimeo, Dailymotion, SoundCloud və ya Spotify-a keçid cavab daxilində oynayır. Şəxs “Burada çal” düyməsini basmazdan əvvəl saytdan heç nə tələb olunmur; o, daha sonra onun ünvanını alır. PeerTube da işləyir, Şəbəkə və etibarda adlandırılmış serverlərdə.",
         "value_on": "Aktiv: belə bir keçiddə “Burada çal” düyməsi var",
         "value_off": "Deaktiv: belə bir keçid link olaraq qalır"
+      },
+      "feature_link_previews": {
+        "name": "Keçid önizləmələri",
+        "about": "Cavabdakı keçid öz səhifəsinin başlığını, şəklini və ikonunu göstərir; bir-birinin ardınca gələn keçidlər kartlara çevrilir. Server hər səhifəni bir dəfə oxuyur: istifadəçinin cihazı sayta heç vaxt müraciət etmir və heç kimin və heç bir axtarışın vermədiyi ünvan oxunmur.",
+        "value_on": "Aktiv: keçidlər hara apardığını göstərir",
+        "value_off": "Deaktiv: keçidlər sadə keçidlərdir"
       },
       "feature_public_apps": {
         "name": "Tətbiqi internetə qoymaq",

@@ -88,7 +88,7 @@ export default function AnswerScreen() {
               onError={(e) => setFailed(failure(e))}
             />
             <RunHeld runId={id} view={view} />
-            <RunSteps stages={stages} steps={view.steps} />
+            <RunSteps runId={id} stages={stages} steps={view.steps} />
             <WorkLog key={`${id}-work`} view={view} done={false} />
           </>
         ) : view.text ? (

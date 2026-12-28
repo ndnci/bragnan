@@ -5,10 +5,12 @@ and one volume for everything they keep. It needs only a container engine (Docke
 platform such as Coolify or Dokploy), not Compose.
 
 ```sh
-docker run -d --name bragnan --restart unless-stopped \
-  -p 3000:3000 -v bragnan-data:/data \
-  ghcr.io/<owner>/bragnan:<version>
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/<owner>/bragnan:<version>
 ```
+
+It is one line, the same in a terminal of Linux or macOS and in PowerShell. It opens on this machine only; a reverse proxy on the same machine
+reaches it there, and `-p 3000:3000` opens it to your network.
+On a PC, see also [Windows](install-windows.md), [Mac](install-mac.md) or [Linux](install-linux.md).
 
 Open `http://localhost:3000`. To create the first administrator, run this in a terminal (the
 password is asked without showing it):
@@ -96,8 +98,7 @@ Back up, then start the new version on the same volume; the database is migrated
 docker exec bragnan bragnan-backup
 docker pull ghcr.io/<owner>/bragnan:latest
 docker rm -f bragnan
-docker run -d --name bragnan --restart unless-stopped -p 3000:3000 -v bragnan-data:/data \
-  ghcr.io/<owner>/bragnan:latest
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/<owner>/bragnan:latest
 ```
 
 The image keeps PostgreSQL 17. If a release moves to another major version of PostgreSQL, its

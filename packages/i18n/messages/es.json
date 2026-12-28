@@ -2189,9 +2189,6 @@
       "month": "mensual",
       "total": "total"
     },
-    "costUnknown": "coste desconocido",
-    "estimated": "estimado",
-    "costNote": "Coste: {note}",
     "topic": "Tema: {title}",
     "topicNew": "Nuevo tema: {title}",
     "memoryUsed": "{count, plural, one {# recuerdo usado} other {# recuerdos usados}}",
@@ -2359,11 +2356,6 @@
     },
     "limits": {
       "title": "Límites de esta solicitud",
-      "spent": "Gastado {spent}",
-      "spentOf": "Gastado {spent} de {budget}",
-      "spentUnknown": "Lo que gastó aún no se sabe.",
-      "worked": "Trabajó {worked}",
-      "workedOf": "Trabajó {worked} de {limit}",
       "research": {
         "person": "Investigación profunda, que solicitaste",
         "agent": "Investigación profunda, activada por Bragnan: {reason}",
@@ -2380,7 +2372,6 @@
       "change": "Cambia el presupuesto o el tiempo",
       "researchOn": "Activa investigación profunda",
       "researchOff": "Desactiva investigación profunda",
-      "over": "Esta solicitud ha terminado.",
       "researchNotAllowed": "Tu rol no incluye investigación profunda."
     },
     "readsPictures": "Cambio a {model}, que lee imágenes",
@@ -2547,6 +2538,9 @@
       "mine": "Enlaces a mis respuestas",
       "mineIntro": "Cada uno de estos enlaces muestra una copia de una respuesta a cualquiera que lo tenga. Detén los que ya no necesites.",
       "summary": "{count, plural, one {# respuesta} other {# respuestas}} · creado {created} · caduca el {expires} · abierto {opened, plural, one {# vez} other {# veces}}"
+    },
+    "links": {
+      "nothing": "Esta página no dice nada más sobre sí misma."
     }
   },
   "thread": {
@@ -5575,6 +5569,11 @@
     "helpers": "{count, plural, one {# ayudante} other {# ayudantes}}",
     "approvals": "{count, plural, one {# aprobación pendiente} other {# aprobaciones pendientes}}",
     "tokens": "{count} tokens",
+    "ofLimit": "{used} de {limit}",
+    "costUnknown": "Desconocido",
+    "costUnknownWhy": "El precio de este modelo no se conoce aquí.",
+    "costPartly": "Al menos: el precio de uno de sus modelos no se conoce aquí.",
+    "costEstimated": "Estimado: el servicio no indicó qué contabilizó.",
     "calls": "{count, plural, one {# llamada} other {# llamadas}} seguidas",
     "seconds": "{seconds} s",
     "view": "Vista",
@@ -5594,8 +5593,12 @@
       "tool": "Herramienta",
       "model": "Modelo",
       "duration": "Duración",
+      "worked": "Tiempo trabajado",
+      "cost": "Costo",
       "usage": "Consumo",
-      "summary": "Qué pasó"
+      "summary": "Qué pasó",
+      "asked": "Preguntado el",
+      "helpers": "Ayudantes"
     },
     "kind": {
       "interpret": "Comprensión",
@@ -5633,6 +5636,14 @@
       "writes_code": "Pasó a los modelos de alto rendimiento para escribir código.",
       "code_helper": "Un ayudante escribió código en los modelos de alto rendimiento.",
       "stuck": "Daba vueltas en círculos: empezó de nuevo con los modelos de alto rendimiento."
+    },
+    "sources": {
+      "title": "Fuentes",
+      "read": "{count, plural, one {# página abierta} other {# páginas abiertas}}",
+      "found": "{count, plural, one {# otro resultado} other {# otros resultados}}",
+      "opened": "Abierta",
+      "openedInfo": "Bragnan abrió esta página y la leyó. Los demás solo aparecieron en una búsqueda.",
+      "all": "Mostrarlas todas ({count})"
     }
   },
   "vault": {
@@ -13885,6 +13896,12 @@
         "about": "Un enlace a YouTube, Vimeo, Dailymotion, SoundCloud o Spotify se reproduce dentro de la respuesta. No se le pide nada al sitio antes de que la persona presione «Reproducir aquí»; entonces recibe su dirección. PeerTube también funciona, en los servidores nombrados en Red y confianza.",
         "value_on": "Activado: dicho enlace tiene un botón «Reproducir aquí»",
         "value_off": "Desactivado: dicho enlace sigue siendo un enlace"
+      },
+      "feature_link_previews": {
+        "name": "Vistas previas de enlaces",
+        "about": "Un enlace en una respuesta muestra el título, la imagen y el icono de su página; los enlaces que se suceden se convierten en tarjetas. El servidor lee cada página una vez: el dispositivo de la persona nunca llama al sitio, y una dirección que nadie ni ninguna búsqueda proporcionó no se lee.",
+        "value_on": "Activado: los enlaces muestran a dónde llevan",
+        "value_off": "Desactivado: los enlaces son enlaces simples"
       },
       "feature_public_apps": {
         "name": "Publicar una app en la web",

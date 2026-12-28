@@ -69,21 +69,28 @@ versão](docs/operations/install-count.md), nada mais.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Veja o vídeo do Bragnan: a esfera e o seu holograma em funcionamento, 30 segundos, com som" width="800"></a>
 </p>
 
-<!-- from a87c3da18d78 -->
+<!-- from a2811940f50b -->
 ## Início rápido
 
-**[Experimente a demonstração](https://docs.bragnan.com/demo/)** primeiro, no seu navegador: a interface real com dados fictícios, nada a instalar.
+**[Experimente a demonstração](https://docs.bragnan.com/demo/)** primeiro, no seu navegador: a interface real com
+dados fictícios, sem nada para instalar.
 
-**Prefere não executar um servidor?** O [Bragnan Cloud](https://www.bragnan.com) é o alojamento gerido deste mesmo software de código aberto: instalado, atualizado e com cópias de segurança para si. O auto-alojamento continua gratuito e completo; nada neste repositório depende do serviço alojado.
+**Prefere não correr um servidor?** O [Bragnan Cloud](https://www.bragnan.com) é o alojamento gerido deste
+mesmo software de código aberto: instalado, atualizado e com cópia de segurança assegurada. O alojamento próprio continua gratuito e
+completo; nada neste repositório depende do serviço alojado.
 
-**Experimente com um único comando**, com Docker em qualquer máquina: PostgreSQL, a API, o worker e a aplicação web num único contentor, tudo num único volume.
+**Experimente com um único comando**, com Docker em qualquer máquina: PostgreSQL, a API, o worker e a
+aplicação web num único contentor, tudo num único volume.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-Depois abra `http://localhost:3000`. Consulte [Tudo num contentor](docs/operations/all-in-one.md).
+Depois, abra `http://localhost:3000`. Consulte [Tudo num único contentor](docs/operations/all-in-one.md).
+
+**No seu próprio PC**, sem servidor para alugar: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) ou [Linux](docs/operations/install-linux.md).
 
 **Num servidor, com o seu domínio e HTTPS:**
 
@@ -99,21 +106,28 @@ O mesmo instalador, diretamente da versão mais recente no GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-O get.bragnan.com apenas redireciona para esse ficheiro, e o instalador verifica-se a si próprio contra os `SHA256SUMS` da versão de qualquer forma.
+O get.bragnan.com apenas redireciona para esse ficheiro, e o instalador verifica a sua própria
+integridade com o `SHA256SUMS` da versão, em qualquer dos casos.
 </details>
 
-O instalador pergunta pelo domínio, verifica a máquina, oferece-se para instalar o Docker se estiver em falta, instala ao lado do que já estiver a correr, obtém um certificado, cria o primeiro administrador e termina no endereço a abrir. Prefere verificar antes de executar? O [guia de instalação](https://docs.bragnan.com/operations/install) mostra como verificar o script e a sua assinatura primeiro, e todas as opções (`check` apenas verifica; `--dry-run` mostra o que faria).
+O instalador pede o domínio, verifica a máquina, propõe instalar o Docker se este faltar,
+instala ao lado do que já estiver a correr, obtém um certificado, cria o primeiro administrador
+e termina a indicar o endereço a abrir. Prefere verificar antes de executar? O
+[guia de instalação](https://docs.bragnan.com/operations/install) mostra como verificar primeiro o script
+e a sua assinatura, e todas as opções (`check` apenas verifica; `--dry-run` mostra o que faria).
 
 | | Um contentor | Instalador |
 |---|---|---|
-| Necessita | qualquer motor de contentores | Linux, Docker com Compose (oferecido) |
+| Requer | qualquer motor de contentores | Linux, Docker com Compose (oferecido) |
 | HTTPS | o seu proxy ou plataforma | Caddy, ou o seu proxy |
 | Sandbox de código, navegador, voz | não | sim |
-| Serviços endurecidos um a um | não | sim |
+| Serviços reforçados um a um | não | sim |
 
-Os modelos para **Coolify**, **Dokploy** e **OpenShip** estão em [`deploy/platforms`](deploy/platforms): consulte [o guia de plataformas](docs/operations/platforms.md).
+Os modelos para **Coolify**, **Dokploy** e **OpenShip** estão em
+[`deploy/platforms`](deploy/platforms): consulte [o guia das plataformas](docs/operations/platforms.md).
 
-Em repouso, os quatro serviços usam cerca de 150 MiB de memória no total; consulte [Uso de recursos](docs/operations/resources.md) para medições em repouso e sob carga.
+Em repouso, os quatro serviços utilizam cerca de 150 MiB de memória no total; consulte
+[Utilização de recursos](docs/operations/resources.md) para medições em repouso e sob carga.
 
 <!-- from a79f434873e9 -->
 ## Mudar de outro assistente
@@ -297,18 +311,19 @@ O Bragnan detém as chaves do seu correio, dos seus ficheiros e do seu dinheiro,
 funcionalidade, modelos e custos, cópias de segurança e restauros, emparelhamento de dispositivos, criação de aplicações, a API, segurança
 e arquitetura. Os ficheiros fonte estão em [`docs/`](docs); `make docs-dev` serve-os localmente.
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## Comunidade
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: fazer uma pergunta, obter ajuda com uma instalação, mostrar o que fez.
-- **[Reddit](https://www.reddit.com/r/bragnan/)**: falar sobre o Bragnan com quem o utiliza.
+- **[Discord](https://discord.gg/mxJagshw8j)**: faça uma pergunta, obtenha ajuda com uma instalação, mostre o que fez.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: fale sobre o Bragnan com quem o utiliza.
 - **[X](https://x.com/bragnan_)** e **[Facebook](https://www.facebook.com/bragnan.agent)**: as novidades do projeto.
-- **[Problemas no GitHub](https://github.com/ndnci/bragnan/issues)**: comunicar um erro ou propor uma ideia. Um problema de segurança passa pelo
-  [SECURITY.md](SECURITY.md), nunca através de um problema público.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: contribuir uma vez ou todos os meses para a NDNCI, a organização que desenvolve
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: os seus vídeos.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: comunique um erro ou proponha uma ideia. Um problema de segurança passa por
+  [SECURITY.md](SECURITY.md), nunca por um issue público.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: contribua uma vez ou todos os meses para a NDNCI, a organização que desenvolve
   o Bragnan, se lhe for útil.
 
-Na aplicação, estão todos em **O meu Bragnan → Apoio**.
+Na aplicação, estão todos em **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Contribuir

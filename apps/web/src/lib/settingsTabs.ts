@@ -340,6 +340,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_compare_models",
       "options.units.feature_office_files",
       "options.units.feature_outside_media",
+      "options.units.feature_link_previews",
       "options.units.feature_import_assistant",
       "options.units.feature_tables",
       "options.units.feature_tasks_alone",

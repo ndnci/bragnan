@@ -3,7 +3,7 @@
 Formats that other programs depend on carry a version. Within a version, changes only add:
 new optional fields, new endpoints, new event kinds that clients may ignore. Anything else gets
 a new version, and the previous one keeps working for at least one release with a deprecation
-note in the [changelog](changelog.md).
+note in the [changelog](../changelog.md).
 
 | Format                     | Version                   | Where it is described                                                       |
 | -------------------------- | ------------------------- | --------------------------------------------------------------------------- |
