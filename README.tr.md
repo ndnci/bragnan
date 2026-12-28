@@ -68,21 +68,23 @@ sürümü](docs/operations/install-count.md), başka hiçbir şey.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bragnan'ın videosunu izleyin: küre ve hologramı iş başında, 30 saniye, sesli" width="800"></a>
 </p>
 
-<!-- from a87c3da18d78 -->
+<!-- from a2811940f50b -->
 ## Hızlı başlangıç
 
-Önce **[demoyu deneyin](https://docs.bragnan.com/demo/)** tarayıcınızda: gerçek arayüz, kurgusal verilerle; kurulum gerektirmez.
+Önce tarayıcınızda **[demoyu deneyin](https://docs.bragnan.com/demo/)**: kurgusal verilerle gerçek arayüz, kurulum gerekmez.
 
-**Sunucu çalıştırmak istemiyor musunuz?** [Bragnan Cloud](https://www.bragnan.com), bu açık kaynaklı yazılımın yönetilen barındırma hizmetidir: sizin için kurulur, güncellenir ve yedeklenir. Kendi kendine barındırma ücretsiz ve eksiksiz kalır; bu depodaki hiçbir şey barındırılan hizmete bağımlı değildir.
+**Sunucu çalıştırmamayı mı tercih edersiniz?** [Bragnan Cloud](https://www.bragnan.com), bu aynı açık kaynak yazılımın yönetilen barındırma hizmetidir: sizin için kurulur, güncellenir ve yedeklenir. Kendi sunucunuzda barındırma ücretsiz ve eksiksiz kalır; bu depodaki hiçbir şey barındırılan hizmete bağlı değildir.
 
-**Tek komutla deneyin**, Docker ile herhangi bir makinede: PostgreSQL, API, işçi ve web uygulaması tek bir kapsayıcıda, her şey tek bir birimde.
+**Tek komutla deneyin**, herhangi bir makinede Docker ile: PostgreSQL, API, worker ve web uygulaması tek kapsayıcıda, her şey tek bir birimde.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-Ardından `http://localhost:3000` adresini açın. [Tek kapsayıcıda her şey](docs/operations/all-in-one.md) bölümüne bakın.
+Ardından `http://localhost:3000` adresini açın. [Hepsi tek kapsayıcıda](docs/operations/all-in-one.md) bölümüne bakın.
+
+**Kendi bilgisayarınızda**, sunucu kiralamadan: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) veya [Linux](docs/operations/install-linux.md).
 
 **Bir sunucuda, kendi alan adınız ve HTTPS ile:**
 
@@ -92,27 +94,27 @@ curl -fsSL https://get.bragnan.com | sudo bash
 
 <details><summary>get.bragnan.com yanıt vermiyor mu?</summary>
 
-GitHub'daki en son sürümden doğrudan indirilen aynı kurulum programı:
+Aynı kurulum betiği, doğrudan GitHub'daki en son sürümden:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com yalnızca o dosyaya yönlendirir ve kurulum programı, sürümün `SHA256SUMS` dosyasına karşı kendini her iki durumda da doğrular.
+get.bragnan.com yalnızca o dosyaya yönlendirir; kurulum betiği her iki durumda da kendini sürümün `SHA256SUMS` dosyasına göre doğrular.
 </details>
 
-Kurulum programı alan adını sorar, makineyi kontrol eder, eksikse Docker kurulumunu önerir, zaten çalışan her şeyin yanına kurulum yapar, sertifika alır, ilk yöneticiyi oluşturur ve açılacak adresle sonlanır. Çalıştırmadan önce kontrol etmek mi istersiniz? [Kurulum rehberi](https://docs.bragnan.com/operations/install), betiği ve imzasını önceden nasıl doğrulayacağınızı ve her seçeneği (`check` yalnızca bakar; `--dry-run` ne yapacağını gösterir) nasıl kullanacağınızı açıklar.
+Kurulum betiği alan adını sorar, makineyi denetler, Docker yoksa kurmayı önerir, orada zaten çalışan ne varsa onun yanına kurar, bir sertifika alır, ilk yöneticiyi oluşturur ve açmanız gereken adresle sona erer. Çalıştırmadan önce denetlemeyi mi tercih ediyorsunuz? [Kurulum kılavuzu](https://docs.bragnan.com/operations/install), betiği ve imzasını önce nasıl doğrulayacağınızı ve tüm seçenekleri gösterir (`check` yalnızca bakar; `--dry-run` ne yapacağını gösterir).
 
-| | Tek kapsayıcı | Kurulum programı |
+| | Tek kapsayıcı | Kurulum betiği |
 |---|---|---|
-| Gereksinim | herhangi bir kapsayıcı motoru | Linux, Docker ile Compose (önerilir) |
+| Gereksinimler | herhangi bir kapsayıcı motoru | Linux, Compose ile Docker (sunulur) |
 | HTTPS | kendi proxy'niz veya platformunuz | Caddy veya kendi proxy'niz |
 | Kod korumalı alanı, tarayıcı, ses | hayır | evet |
-| Hizmetler tek tek sıkılaştırılmış | hayır | evet |
+| Hizmetlerin tek tek sıkılaştırılması | hayır | evet |
 
-**Coolify**, **Dokploy** ve **OpenShip** şablonları [`deploy/platforms`](deploy/platforms) klasöründedir: [platformlar rehberine](docs/operations/platforms.md) bakın.
+**Coolify**, **Dokploy** ve **OpenShip** için şablonlar [`deploy/platforms`](deploy/platforms) içinde: [platformlar kılavuzuna](docs/operations/platforms.md) bakın.
 
-Dinlenme hâlinde dört hizmet birlikte yaklaşık 150 MiB bellek kullanır; dinlenme ve yük altındaki ölçümler için [Kaynak kullanımı](docs/operations/resources.md) bölümüne bakın.
+Dört hizmet birlikte, boştayken yaklaşık 150 MiB bellek kullanır; boşta ve yük altındaki ölçümler için [Kaynak kullanımı](docs/operations/resources.md) bölümüne bakın.
 
 <!-- from a79f434873e9 -->
 ## Başka bir asistandan taşıma

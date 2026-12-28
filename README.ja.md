@@ -62,51 +62,53 @@ Bragnanは、あなたが自分でホストするアシスタントです。あ�
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bragnanの動画を視聴する：球体とそのホログラムが動作している様子（30秒、音声付き）" width="800"></a>
 </p>
 
-<!-- from a87c3da18d78 -->
+<!-- from a2811940f50b -->
 ## クイックスタート
 
-まずはお使いのブラウザで **[デモをお試しください](https://docs.bragnan.com/demo/)**。実際のインターフェースに架空のデータを表示していますので、インストールは不要です。
+まずはブラウザで**[デモを試してください](https://docs.bragnan.com/demo/)**。実際のインターフェースを架空のデータで体験でき、インストールは不要です。
 
-**サーバーを運用したくない場合**は、[Bragnan Cloud](https://www.bragnan.com) が同じオープンソースソフトウェアのマネージドホスティングサービスです。インストール、アップデート、バックアップを代行します。セルフホスティングは引き続き無料で全機能をご利用いただけます。このリポジトリの内容はホスティングサービスに依存していません。
+**サーバーを自分で動かしたくないですか？** [Bragnan Cloud](https://www.bragnan.com) は、この同じオープンソースソフトウェアのマネージドホスティングです。インストール、更新、バックアップはお任せいただけます。セルフホスティングは引き続き無料で、すべての機能を利用できます。このリポジトリのどの部分も、ホスティングサービスに依存しません。
 
-**1つのコマンドで試す**には、Dockerが動作する任意のマシンで以下を実行してください。PostgreSQL、API、ワーカー、Webアプリが1つのコンテナにまとめられ、すべてが1つのボリュームに格納されます。
+**コマンド1つで試せます**。Docker がある任意のマシンで、PostgreSQL、API、ワーカー、Web アプリが1つのコンテナに入り、すべてが1つのボリュームに収まります。
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-その後、`http://localhost:3000` を開いてください。詳細は[オールインワンコンテナ](docs/operations/all-in-one.md)をご覧ください。
+次に `http://localhost:3000` を開きます。[オールインワンコンテナ](docs/operations/all-in-one.md) を参照してください。
 
-**サーバー上で、独自ドメインとHTTPSを使用する場合:**
+**自分の PC で**、サーバーを借りずに: [Windows](docs/operations/install-windows.md)、[Mac](docs/operations/install-mac.md)、[Linux](docs/operations/install-linux.md)。
+
+**サーバー上で、自分のドメインと HTTPS を使って:**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>get.bragnan.com が応答しない場合</summary>
+<details><summary>get.bragnan.com が応答しない場合は？</summary>
 
-GitHubの最新リリースから直接、同じインストーラーを入手できます:
+同じインストーラーは、GitHub の最新リリースから直接入手できます:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com はそのファイルへのリダイレクトのみを行い、インストーラーはリリースの `SHA256SUMS` に対して自身を検証します。
+get.bragnan.com はそのファイルへリダイレクトするだけです。いずれの場合も、インストーラーはリリースの `SHA256SUMS` と照合して自身を検証します。
 </details>
 
-インストーラーはドメインを尋ね、マシンを確認し、Dockerが不足していればインストールを提案し、既存の環境の隣にインストールし、証明書を取得し、最初の管理者を作成し、最後にアクセス先のアドレスを表示します。実行前に確認したい場合は、[インストールガイド](https://docs.bragnan.com/operations/install)でスクリプトとその署名を検証する方法、および各オプション（`check` は確認のみ、`--dry-run` は実行内容の表示）を確認できます。
+インストーラーはドメインを尋ね、マシンを確認し、Docker がなければインストールを提案し、既に動いているものと共存する形でインストールし、証明書を取得し、最初の管理者を作成し、最後に開くべきアドレスを表示します。実行前に確認したい場合は？ [インストールガイド](https://docs.bragnan.com/operations/install) では、スクリプトとその署名を先に検証する方法と、すべてのオプション（`check` は確認のみ、`--dry-run` は実行内容を表示）を説明しています。
 
 | | 1つのコンテナ | インストーラー |
 |---|---|---|
-| 必要なもの | 任意のコンテナエンジン | Linux、Docker with Compose（提供あり） |
+| 必要なもの | 任意のコンテナエンジン | Linux、Docker と Compose（必要に応じて提案） |
 | HTTPS | お使いのプロキシまたはプラットフォーム | Caddy、またはお使いのプロキシ |
 | コードサンドボックス、ブラウザ、音声 | なし | あり |
-| サービスごとの堅牢化 | なし | あり |
+| サービスを1つずつ堅牢化 | なし | あり |
 
-**Coolify**、**Dokploy**、**OpenShip** 用のテンプレートは [`deploy/platforms`](deploy/platforms) にあります。[プラットフォームガイド](docs/operations/platforms.md)をご覧ください。
+**Coolify**、**Dokploy**、**OpenShip** 用のテンプレートは [`deploy/platforms`](deploy/platforms) にあります。[プラットフォームガイド](docs/operations/platforms.md) を参照してください。
 
-アイドル時には4つのサービスで合計約150 MiBのメモリを使用します。アイドル時と負荷時の測定値については[リソース使用量](docs/operations/resources.md)をご覧ください。
+待機時、4つのサービスが合わせて使用するメモリは約 150 MiB です。待機時と負荷時の測定値については[リソース使用量](docs/operations/resources.md) を参照してください。
 
 <!-- from a79f434873e9 -->
 ## 他のアシスタントからの移行

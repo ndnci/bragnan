@@ -65,52 +65,53 @@ Bragnan هو مساعد تستضيفه بنفسك. يتذكر ما يهمك، و
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="شاهد فيديو Bragnan: الكرة وهولوغرامها أثناء العمل، مدة 30 ثانية، مع الصوت" width="800"></a>
 </p>
 
-<!-- from a87c3da18d78 -->
-## بدء سريع
+<!-- from a2811940f50b -->
+## البدء السريع
 
-**[جرّب العرض التوضيحي](https://docs.bragnan.com/demo/)** أولاً في متصفحك: واجهة حقيقية ببيانات وهمية، لا حاجة لتثبيت أي شيء.
+**[تجربة العرض التوضيحي](https://docs.bragnan.com/demo/)** أولًا، في متصفحك: الواجهة الحقيقية ببيانات وهمية، دون أي تثبيت.
 
-**لا ترغب في تشغيل خادم؟** [Bragnan Cloud](https://www.bragnan.com) هو الاستضافة المُدارة لهذا البرنامج مفتوح المصدر نفسه: مُثبّت ومُحدّث ومدعوم بالنسخ الاحتياطي نيابة عنك. تبقى الاستضافة الذاتية مجانية وكاملة؛ لا يعتمد أي شيء في هذا المستودع على الخدمة المُدارة.
+**أتفضّل ألا تشغّل خادمًا؟** [Bragnan Cloud](https://www.bragnan.com) هي الاستضافة المُدارة لهذا البرنامج مفتوح المصدر نفسه: تُثبَّت وتُحدَّث وتُنسخ احتياطيًا لك. تبقى الاستضافة الذاتية مجانية وكاملة؛ ولا شيء في هذا المستودع يعتمد على الخدمة المستضافة.
 
-**جرّبه بأمر واحد** باستخدام Docker على أي جهاز: PostgreSQL، واجهة API، العامل، وتطبيق الويب في حاوية واحدة، كل شيء في مجلد واحد.
+**جرّبه بأمر واحد**، باستخدام Docker على أي جهاز: PostgreSQL وواجهة API وعامل المهام وتطبيق الويب في حاوية واحدة، وكل شيء في وحدة تخزين واحدة.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-ثم افتح `http://localhost:3000`. اطلع على [كل شيء في حاوية واحدة](docs/operations/all-in-one.md).
+ثم افتح `http://localhost:3000`. راجع [كل شيء في حاوية واحدة](docs/operations/all-in-one.md).
 
-**على خادم، مع نطاقك الخاص وHTTPS:**
+**على حاسوبك الشخصي**، دون خادم تستأجره: [Windows](docs/operations/install-windows.md)، [Mac](docs/operations/install-mac.md) أو [Linux](docs/operations/install-linux.md).
+
+**على خادم، بنطاقك وHTTPS:**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>get.bragnan.com لا يستجيب؟</summary>
+<details><summary>ألا يستجيب get.bragnan.com؟</summary>
 
-نفس المُثبّت، مباشرة من أحدث إصدار على GitHub:
+المثبّت نفسه، مباشرةً من أحدث إصدار على GitHub:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com يعيد التوجيه فقط إلى ذلك الملف، والمُثبّت يتحقق من نفسه مقابل ملف `SHA256SUMS` الخاص بالإصدار على أي حال.
+get.bragnan.com لا يفعل سوى إعادة التوجيه إلى ذلك الملف، والمثبّت يتحقق من نفسه مقابل `SHA256SUMS` الخاص بالإصدار في كلتا الحالتين.
 </details>
 
-يسأل المُثبّت عن النطاق، ويتحقق من الجهاز، ويعرض تثبيت Docker إذا كان مفقودًا، ويُثبّت بجانب أي شيء يعمل بالفعل هناك، ويحصل على شهادة، وينشئ أول مسؤول، وينتهي بالعنوان الذي يجب فتحه. هل تفضل التحقق قبل التشغيل؟ يوضح [دليل التثبيت](https://docs.bragnan.com/operations/install) كيفية التحقق من البرنامج النصي وتوقيعه أولاً، وكل خيار (`check` يفحص فقط؛ `--dry-run` يُظهر ما سيفعله).
+يطلب المثبّت النطاق، ويفحص الجهاز، ويعرض تثبيت Docker إن كان مفقودًا، ويثبّت إلى جانب أي شيء يعمل هناك بالفعل، ويحصل على شهادة، وينشئ أول مسؤول، وينتهي بعرض العنوان الذي يجب فتحه. أتفضل التحقق قبل التشغيل؟ يوضح [دليل التثبيت](https://docs.bragnan.com/operations/install) كيفية التحقق من السكربت ومن توقيعه أولًا، وكل خيار (`check` يفحص فقط؛ `--dry-run` يعرض ما سيفعله).
 
-| | حاوية واحدة | المُثبّت |
+| | حاوية واحدة | المثبّت |
 |---|---|---|
-| المتطلبات | أي محرك حاويات | Linux، Docker مع Compose (مُقدّم) |
+| المتطلبات | أي محرك حاويات | Linux، وDocker مع Compose (يُعرض تثبيته) |
 | HTTPS | وكيلك أو منصتك | Caddy، أو وكيلك |
-| صندوق الرمل للمتصفح، المتصفح، الصوت | لا | نعم |
-| الخدمات مُحصّنة واحدة تلو الأخرى | لا | نعم |
+| بيئة معزولة للرموز، متصفح، صوت | لا | نعم |
+| خدمات مُحصّنة واحدة تلو الأخرى | لا | نعم |
 
-قوالب لـ **Coolify** و **Dokploy** و **OpenShip** موجودة في
-[`deploy/platforms`](deploy/platforms): اطلع على [دليل المنصات](docs/operations/platforms.md).
+قوالب لـ **Coolify**، و**Dokploy** و**OpenShip** موجودة في [`deploy/platforms`](deploy/platforms): راجع [دليل المنصات](docs/operations/platforms.md).
 
-في حالة السكون، تستهلك الخدمات الأربع حوالي 150 ميجابايت من الذاكرة معًا؛ اطلع على [استخدام الموارد](docs/operations/resources.md) لقياسات في حالة السكون وتحت الحمل.
+في وضع السكون، تستهلك الخدمات الأربع نحو 150 MiB من الذاكرة معًا؛ راجع [استخدام الموارد](docs/operations/resources.md) لقياسات في وضع السكون وتحت الحمل.
 
 <!-- from a79f434873e9 -->
 ## الانتقال من مساعد آخر
