@@ -2189,9 +2189,6 @@
       "month": "månedlig",
       "total": "samlet"
     },
-    "costUnknown": "omkostning ukendt",
-    "estimated": "estimeret",
-    "costNote": "Omkostning: {note}",
     "topic": "Emne: {title}",
     "topicNew": "Nyt emne: {title}",
     "memoryUsed": "{count, plural, one {brugte # erindring} other {brugte # erindringer}}",
@@ -2352,11 +2349,6 @@
     },
     "limits": {
       "title": "Grænser for denne anmodning",
-      "spent": "Brugt {spent}",
-      "spentOf": "Brugt {spent} af {budget}",
-      "spentUnknown": "Hvad den har brugt er ikke kendt endnu.",
-      "worked": "Arbejdede {worked}",
-      "workedOf": "Arbejdede {worked} af {limit}",
       "research": {
         "person": "Dybdegående research, som du bad om",
         "agent": "Dybdegående research, slået til af Bragnan: {reason}",
@@ -2373,7 +2365,6 @@
       "change": "Ændr budgettet eller tiden",
       "researchOn": "Slå dybdegående research til",
       "researchOff": "Slå dybdegående research fra",
-      "over": "Denne anmodning er slut.",
       "researchNotAllowed": "Din rolle inkluderer ikke dybdegående research."
     },
     "readsPictures": "Skiftede til {model}, som læser billeder"
@@ -2532,6 +2523,9 @@
       "mine": "Links til mine svar",
       "mineIntro": "Hvert af disse links viser en kopi af et svar til alle, der har det. Stop dem, du ikke længere har brug for.",
       "summary": "{count, plural, one {# svar} other {# svar}} · oprettet {created} · stopper den {expires} · åbnet {opened, plural, one {# gang} other {# gange}}"
+    },
+    "links": {
+      "nothing": "Denne side siger ikke mere om sig selv."
     }
   },
   "thread": {
@@ -5560,6 +5554,11 @@
     "helpers": "{count, plural, one {# hjælper} other {# hjælpere}}",
     "approvals": "{count, plural, one {# godkendelse venter} other {# godkendelser venter}}",
     "tokens": "{count} tokens",
+    "ofLimit": "{used} af {limit}",
+    "costUnknown": "Ukendt",
+    "costUnknownWhy": "Prisen for denne model er ikke kendt her.",
+    "costPartly": "Mindst: prisen for en af dens modeller er ikke kendt her.",
+    "costEstimated": "Anslået: tjenesten oplyste ikke, hvad den medregnede.",
     "calls": "{count, plural, one {# kald} other {# kald}} i træk",
     "seconds": "{seconds} s",
     "view": "Vis",
@@ -5579,8 +5578,12 @@
       "tool": "Værktøj",
       "model": "Model",
       "duration": "Varighed",
+      "worked": "Arbejdstid",
+      "cost": "Omkostning",
       "usage": "Brug",
-      "summary": "Hvad skete der"
+      "summary": "Hvad skete der",
+      "asked": "Spurgt den",
+      "helpers": "Hjælpere"
     },
     "kind": {
       "interpret": "Forståelse",
@@ -5618,6 +5621,14 @@
       "writes_code": "Den skiftede til præstationsmodellerne for at skrive kode.",
       "code_helper": "En hjælper skrev kode på præstationsmodellerne.",
       "stuck": "Den kørte i ring og startede forfra med præstationsmodellerne."
+    },
+    "sources": {
+      "title": "Kilder",
+      "read": "{count, plural, one {# side åbnet} other {# sider åbnet}}",
+      "found": "{count, plural, one {# andet resultat} other {# andre resultater}}",
+      "opened": "Åbnet",
+      "openedInfo": "Bragnan åbnede denne side og læste den. De andre dukkede kun op i en søgning.",
+      "all": "Vis dem alle ({count})"
     }
   },
   "vault": {
@@ -13870,6 +13881,12 @@
         "about": "Et link til YouTube, Vimeo, Dailymotion, SoundCloud eller Spotify afspilles inde i svaret. Webstedet bliver ikke bedt om noget, før personen trykker på “Afspil her”; det modtager derefter deres adresse. PeerTube fungerer også på de servere, der er angivet under Netværk og tillid.",
         "value_on": "Til: et sådant link har en “Afspil her”-knap",
         "value_off": "Fra: et sådant link forbliver et link"
+      },
+      "feature_link_previews": {
+        "name": "Forhåndsvisning af links",
+        "about": "Et link i et svar viser titlen, billedet og ikonet for dets side; links, der følger efter hinanden, bliver til kort. Serveren læser hver side én gang: personens enhed kontakter aldrig webstedet, og en adresse, som hverken nogen person eller nogen søgning har givet, bliver ikke læst.",
+        "value_on": "Til: links viser, hvor de fører hen",
+        "value_off": "Fra: links er almindelige links"
       },
       "feature_public_apps": {
         "name": "Lægge en app på nettet",

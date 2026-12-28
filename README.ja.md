@@ -278,17 +278,18 @@ Bragnan はメール、ファイル、そして資金の鍵を保持するため
 
 **<https://docs.bragnan.com>**: インストール、セットアップアシスタント、機能ごとのガイド、モデルとコスト、バックアップと復元、デバイスのペアリング、アプリの作成、API、セキュリティ、アーキテクチャについて解説しています。ソースコードは[`docs/`](docs)にあります。`make docs-dev`でローカルにドキュメントサーバーを立ち上げられます。
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## コミュニティ
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: 質問したり、インストールのサポートを受けたり、作ったものを見せたりできます。
-- **[Reddit](https://www.reddit.com/r/bragnan/)**: Bragnanについて、使っている人たちと話せます。
-- **[X](https://x.com/bragnan_)** と **[Facebook](https://www.facebook.com/bragnan.agent)**: プロジェクトのニュースです。
+- **[Discord](https://discord.gg/mxJagshw8j)**: 質問したり、インストールについて助けを得たり、作ったものを見せたりできます。
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: Bragnan を使っている人たちと Bragnan について話せます。
+- **[X](https://x.com/bragnan_)** と **[Facebook](https://www.facebook.com/bragnan.agent)**: プロジェクトのニュースを発信しています。
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: プロジェクトの動画を公開しています。
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: バグを報告したり、アイデアを提案したりできます。セキュリティ上の問題は
-  [SECURITY.md](SECURITY.md)を通じて報告してください。公開のIssueには絶対に投稿しないでください。
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: お役に立つ場合は、Bragnanを開発している団体であるNDNCIに、一度だけまたは毎月寄付できます。
+  [SECURITY.md](SECURITY.md) を通じて報告してください。公開の issue では決して報告しないでください。
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Bragnan を作っている組織 NDNCI に、役に立っていると感じたら、一度だけでも毎月でも寄付できます。
 
-アプリ内では、これらはすべて**My Bragnan → Support**にあります。
+アプリ内では、これらはすべて **My Bragnan → サポート** にあります。
 
 <!-- from 0d743703ccfd -->
 ## コントリビューション

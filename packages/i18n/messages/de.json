@@ -2189,9 +2189,6 @@
       "month": "monatlich",
       "total": "gesamt"
     },
-    "costUnknown": "Kosten unbekannt",
-    "estimated": "geschätzt",
-    "costNote": "Kosten: {note}",
     "topic": "Thema: {title}",
     "topicNew": "Neues Thema: {title}",
     "memoryUsed": "{count, plural, one {# Erinnerung verwendet} other {# Erinnerungen verwendet}}",
@@ -2352,11 +2349,6 @@
     },
     "limits": {
       "title": "Grenzen dieser Anfrage",
-      "spent": "Verbraucht {spent}",
-      "spentOf": "Verbraucht {spent} von {budget}",
-      "spentUnknown": "Was es verbraucht hat, ist noch nicht bekannt.",
-      "worked": "Gearbeitet {worked}",
-      "workedOf": "Gearbeitet {worked} von {limit}",
       "research": {
         "person": "Deep Research, das du angefordert hast",
         "agent": "Deep Research, von Bragnan eingeschaltet: {reason}",
@@ -2373,7 +2365,6 @@
       "change": "Ändere das Budget oder die Zeit",
       "researchOn": "Deep Research einschalten",
       "researchOff": "Deep Research ausschalten",
-      "over": "Diese Anfrage ist beendet.",
       "researchNotAllowed": "Deine Rolle beinhaltet kein Deep Research."
     },
     "readsPictures": "Gewechselt zu {model}, das Bilder liest"
@@ -2532,6 +2523,9 @@
       "mine": "Links zu meinen Antworten",
       "mineIntro": "Jeder dieser Links zeigt eine Kopie einer Antwort für jeden, der ihn hat. Deaktiviere diejenigen, die du nicht mehr benötigst.",
       "summary": "{count, plural, one {# Antwort} other {# Antworten}} · erstellt {created} · endet am {expires} · geöffnet {opened, plural, one {# Mal} other {# Mal}}"
+    },
+    "links": {
+      "nothing": "Diese Seite sagt nichts weiter über sich selbst."
     }
   },
   "thread": {
@@ -5560,6 +5554,11 @@
     "helpers": "{count, plural, one {# Helfer} other {# Helfer}}",
     "approvals": "{count, plural, one {# Freigabe offen} other {# Freigaben offen}}",
     "tokens": "{count} Tokens",
+    "ofLimit": "{used} von {limit}",
+    "costUnknown": "Unbekannt",
+    "costUnknownWhy": "Der Preis dieses Modells ist hier nicht bekannt.",
+    "costPartly": "Mindestens: Der Preis eines seiner Modelle ist hier nicht bekannt.",
+    "costEstimated": "Geschätzt: Der Dienst hat nicht angegeben, was er gezählt hat.",
     "calls": "{count, plural, one {# Aufruf} other {# Aufrufe}} hintereinander",
     "seconds": "{seconds} s",
     "view": "Ansicht",
@@ -5579,8 +5578,12 @@
       "tool": "Werkzeug",
       "model": "Modell",
       "duration": "Dauer",
+      "worked": "Arbeitszeit",
+      "cost": "Kosten",
       "usage": "Verbrauch",
-      "summary": "Was passiert ist"
+      "summary": "Was passiert ist",
+      "asked": "Gefragt am",
+      "helpers": "Helfer"
     },
     "kind": {
       "interpret": "Verstehen",
@@ -5618,6 +5621,14 @@
       "writes_code": "Es ist zu den Leistungsmodellen gewechselt, um Code zu schreiben.",
       "code_helper": "Ein Helfer hat Code auf den Leistungsmodellen geschrieben.",
       "stuck": "Es drehte sich im Kreis und hat mit den Leistungsmodellen neu begonnen."
+    },
+    "sources": {
+      "title": "Quellen",
+      "read": "{count, plural, one {# Seite geöffnet} other {# Seiten geöffnet}}",
+      "found": "{count, plural, one {# weiteres Ergebnis} other {# weitere Ergebnisse}}",
+      "opened": "Geöffnet",
+      "openedInfo": "Bragnan hat diese Seite geöffnet und gelesen. Die anderen sind nur in einer Suche aufgetaucht.",
+      "all": "Alle anzeigen ({count})"
     }
   },
   "vault": {
@@ -13870,6 +13881,12 @@
         "about": "Ein Link zu YouTube, Vimeo, Dailymotion, SoundCloud oder Spotify wird innerhalb der Antwort abgespielt. Die Seite wird vor dem Drücken von „Hier abspielen“ um nichts gebeten; sie erhält dann deine Adresse. PeerTube funktioniert ebenfalls, auf den unter Netzwerk und Vertrauen genannten Servern.",
         "value_on": "Ein: Ein solcher Link hat einen „Hier abspielen“-Button",
         "value_off": "Aus: Ein solcher Link bleibt ein Link"
+      },
+      "feature_link_previews": {
+        "name": "Linkvorschauen",
+        "about": "Ein Link in einer Antwort zeigt den Titel, das Bild und das Symbol seiner Seite; aufeinanderfolgende Links werden zu Karten. Der Server liest jede Seite einmal: Das Gerät der Person ruft die Website nie auf, und eine Adresse, die weder jemand noch eine Suche angegeben hat, wird nicht gelesen.",
+        "value_on": "An: Links zeigen, wohin sie führen",
+        "value_off": "Aus: Links sind einfache Links"
       },
       "feature_public_apps": {
         "name": "Eine App ins Netz stellen",

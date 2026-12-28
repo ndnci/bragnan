@@ -24,7 +24,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/requests/canvas", Command("requests topics --sort requests")),
     ("/requests/search", Command("requests search <words>")),
     ("/requests/find", Command("requests find <what you remember>")),
-    ("/requests/{id}/details", Api("GET /runs/{id}/events")),
+    ("/requests/{id}/details", Command("requests sources <request>")),
     ("/requests/{id}/answer", Command("requests follow <request>")),
     ("/interpreter", Command("interpret --to <language> <words>")),
     (
@@ -125,7 +125,7 @@ pub const PLACES: &[(&str, Way)] = &[
     (
         "/account/support",
         Screen(
-            "it only has links: https://discord.gg/mxJagshw8j, https://github.com/ndnci/bragnan/issues, https://www.reddit.com/r/bragnan/, https://x.com/bragnan_, https://www.facebook.com/bragnan.agent and, to give to the project, https://github.com/sponsors/ndnci",
+            "it only has links: https://discord.gg/mxJagshw8j, https://github.com/ndnci/bragnan/issues, https://www.reddit.com/r/bragnan/, https://x.com/bragnan_, https://www.facebook.com/bragnan.agent, https://www.youtube.com/@bragnan_official and, to give to the project, https://github.com/sponsors/ndnci",
         ),
     ),
     ("/account/agent", Api("GET /skills/learning")),

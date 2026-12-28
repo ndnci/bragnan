@@ -3,20 +3,25 @@
 //! with the request: the device of the person never calls the site.
 //!
 //! An address can carry what the request knows. So only one that `web_read` or `web_search` gave, in
-//! the same conversation and word for word, is ever fetched: never one the model wrote.
+//! the same conversation and word for word, or that the preview of a link holds ([`crate::link_previews`]), is ever
+//! fetched: never one the model wrote.
 
 use std::time::Duration;
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Scope, db_err, sqlx};
 use bragnan_files::picture::{self, Picture};
-use bragnan_net::Policy;
+use bragnan_net::reqwest::Response;
+use bragnan_net::{Policy, download, way_out};
 use bragnan_providers::{ChatMessage, Part};
+use bragnan_vault::Envelope;
+use bragnan_ways_out::{Tunnels, Use};
 use sha2::{Digest, Sha256};
 use tokio::sync::Semaphore;
 use uuid::Uuid;
 
 use crate::tools::web::{WEB_READ, WEB_SEARCH, bounded, pictures_shown};
+use crate::{given, link_previews, ways};
 
 /// The largest side kept, in pixels: sharp across a card on a dense screen.
 const SIDE: u32 = 720;
@@ -24,17 +29,61 @@ const MAX_BYTES: usize = 8 * 1024 * 1024;
 const MAX_KEPT_BYTES: usize = 2 * 1024 * 1024;
 const TIMEOUT: Duration = Duration::from_secs(12);
 /// Pictures kept for one request, those that failed included.
-const MAX_OF_RUN: i64 = 80;
+const MAX_OF_RUN: i64 = 200;
 /// Fetched and decoded at the same time: a page of cards asks for many at once.
 static WORKING: Semaphore = Semaphore::const_new(4);
 
+/// By what the server goes out for a person: what an answer shows of a page takes the way out of the pages they have
+/// read for them (ADR-0137).
+pub struct Way<'a> {
+    pub envelope: &'a Envelope,
+    pub tunnels: Option<&'a Tunnels>,
+}
+
+/// What `url` answers, by the way out of this person when they have one for it. None when nothing answers, or when that
+/// way out lets nothing through: never by the address of the server instead.
+pub(crate) async fn by_way(
+    db: &Db,
+    scope: Scope,
+    way: &Way<'_>,
+    url: &str,
+    timeout: Duration,
+) -> Option<Response> {
+    let host = given::site(url)?;
+    let picked = ways::of_person(db, scope, way.envelope, Use::Pages)
+        .await
+        .ok()?
+        .filter(|p| p.sites.hold(&host));
+    let by = async |out: Option<&way_out::Out>| {
+        download::fetch_by(url, Policy::PublicOnly, timeout, out)
+            .await
+            .ok()
+    };
+    let Some(picked) = picked else {
+        return by(None).await;
+    };
+    if picked.only_when_refused {
+        let answer = by(None).await;
+        if !matches!(
+            answer.as_ref().map(|r| r.status().as_u16()),
+            Some(403 | 429 | 451)
+        ) {
+            return answer;
+        }
+    }
+    let taken = ways::open(&picked, way.tunnels).await.ok()?;
+    by(Some(&taken.out)).await
+}
+
 /// The picture at `url` for the request `run_id` of the person: kept, or fetched now.
-pub async fn get(db: &Db, scope: Scope, run_id: Uuid, url: &str) -> Result<Picture, Error> {
+pub async fn get(db: &Db, scope: Scope, way: &Way<'_>, run_id: Uuid, url: &str) -> Result<Picture, Error> {
     let address = Sha256::digest(url.as_bytes()).to_vec();
     if let Some(known) = kept(db, scope, run_id, &address).await? {
         return known.ok_or_else(Error::not_found);
     }
-    if !was_shown(db, scope, run_id, url).await? {
+    if !was_shown(db, scope, run_id, url).await?
+        && !link_previews::holds_picture(db, scope, run_id, url).await?
+    {
         return Err(Error::not_found());
     }
     let _permit = WORKING
@@ -45,7 +94,7 @@ pub async fn get(db: &Db, scope: Scope, run_id: Uuid, url: &str) -> Result<Pictu
     if let Some(known) = kept(db, scope, run_id, &address).await? {
         return known.ok_or_else(Error::not_found);
     }
-    let found = fetch(url).await;
+    let found = fetch(db, scope, way, url).await;
     keep(db, scope, run_id, &address, found.as_ref()).await?;
     found.ok_or_else(Error::not_found)
 }
@@ -157,15 +206,13 @@ fn gives(message: &ChatMessage, url: &str) -> bool {
     })
 }
 
-async fn fetch(url: &str) -> Option<Picture> {
-    let res = bragnan_net::download::fetch(url, Policy::PublicOnly, TIMEOUT)
-        .await
-        .ok()?;
+async fn fetch(db: &Db, scope: Scope, way: &Way<'_>, url: &str) -> Option<Picture> {
+    let res = by_way(db, scope, way, url, TIMEOUT).await?;
     if !res.status().is_success() {
         return None;
     }
     let raw = bounded(res, MAX_BYTES).await?;
-    tokio::task::spawn_blocking(move || picture::fitted(&raw, SIDE).ok())
+    tokio::task::spawn_blocking(move || picture::fitted_or_icon(&raw, SIDE).ok())
         .await
         .ok()?
         .filter(|p| p.bytes.len() <= MAX_KEPT_BYTES)

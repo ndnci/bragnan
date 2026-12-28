@@ -334,14 +334,15 @@ vulnerabilidades de forma privada, como se describe en [SECURITY.md](SECURITY.md
 función, modelos y costes, copias de seguridad y restauraciones, emparejamiento de dispositivos, escritura de apps, la API, seguridad
 y arquitectura. Las fuentes están en [`docs/`](docs); `make docs-dev` las sirve localmente.
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## Comunidad
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: haz una pregunta, recibe ayuda con una instalación, muestra lo que has hecho.
 - **[Reddit](https://www.reddit.com/r/bragnan/)**: habla de Bragnan con quienes lo usan.
 - **[X](https://x.com/bragnan_)** y **[Facebook](https://www.facebook.com/bragnan.agent)**: las novedades del proyecto.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: informa de un error o propón una idea. Un problema de seguridad se comunica a través de
-  [SECURITY.md](SECURITY.md), nunca mediante una incidencia pública.
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: sus vídeos.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: informa de un error o propón una idea. Un problema de seguridad va por
+  [SECURITY.md](SECURITY.md), nunca por una incidencia pública.
 - **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: dona una vez o cada mes a NDNCI, la organización que hace
   Bragnan, si te resulta útil.
 

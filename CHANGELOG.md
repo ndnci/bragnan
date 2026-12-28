@@ -6,6 +6,15 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Links and sources
+- **Stay on a link of an answer to see where it leads**: the picture, the title, a few words and the true site. Several links one after another are now cards,
+  two on a line on a computer, one on a phone. Your server reads the pages: the sites do not know that you read the answer. An administrator can turn it
+  off in **Administration → Features**. ([Previews of links](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#previews-of-links))
+- **The details of a request list its sources**: every page it opened, and what else its searches found.
+- **The details of a request are easier to read**: what matters on the left, the map of its steps on the right, the rest below. What it cost and how long it worked
+  are cards, with how much of its budget or of its time is used while it works.
+- **Bragnan is on YouTube**: [@bragnan_official](https://www.youtube.com/@bragnan_official), in **My Bragnan → Support** beside the others.
+
 ### Bragnan on your own computer
 - **The documentation says how to install Bragnan on a PC**: one page each for Windows, macOS and Linux beside the one for a server, with what is included or not,
   and what happens when the computer sleeps. ([Installing](https://github.com/ndnci/bragnan/blob/main/docs/operations/install.md))

@@ -51,6 +51,7 @@ The computer then has a session of its own. You see it in **Devices**, where you
 | `/think quick`, `/think deep` | answer the next message at once, or think about it longer |
 | `/urgent` | the next message goes first; your other requests go on by themselves after it |
 | `/stop` | stop the last request |
+| `/sources` | the pages the last answer comes from |
 | `/open files` | open a screen of the app |
 | a number | choose one of the answers proposed |
 
@@ -94,6 +95,7 @@ itself: see [Bragnan in your code editor](coding-agents.md#bragnan-in-your-code-
 | `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |
 | `bragnan requests delete <id>` | deletes one for good, with its answer; asks first, unless `--yes` |
 | `bragnan requests helpers` | the helpers of a request and what each does; `--stop 3` stops the third alone |
+| `bragnan requests sources` | the pages a request opened, and what else its searches found |
 | `bragnan requests compare` | the same message answered by other models: `--model <name>`, up to three times, then `--keep 2` to go on with one |
 | `bragnan interpret --to polish` | says in another language what you type, a line at a time, or the words you give it; `--from` when it is not your language |
 | `bragnan requests share` | a link that shows a copy of an answer to anyone who has it; `--whole`, `--days 30`; `requests links --stop` ends one |
