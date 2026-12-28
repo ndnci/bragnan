@@ -412,3 +412,28 @@ async fn sharing_stays_within_the_tenant_and_with_administrators() {
         .unwrap_err();
     assert!(e.to_string().contains("your role does not let you see"), "{e}");
 }
+
+/// OpenRouter is told that the requests come from Bragnan, until whoever added it says otherwise (ADR-0240).
+#[tokio::test]
+async fn openrouter_is_told_of_the_project_until_it_is_turned_off() {
+    let (_db, ada, bob) = instance().await;
+    let new = |more: Value| {
+        let mut body = json!({ "kind": "openrouter", "api_key": "sk-or-test", "skip_test": true });
+        body.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        body
+    };
+    let said_nothing = ada.add(new(json!({ "shared": true }))).await;
+    let refused = ada.add(new(json!({ "names_app": false }))).await;
+    assert_eq!(ada.provider(&said_nothing).await.unwrap()["names_app"], true);
+    assert_eq!(ada.provider(&refused).await.unwrap()["names_app"], false);
+
+    let off = json!({ "names_app": false });
+    let uri = format!("/providers/{said_nothing}");
+    // A shared service is the administrators' to change.
+    assert_ne!(bob.send("PATCH", &uri, off.clone()).await.0, StatusCode::OK);
+    let (s, v) = ada.send("PATCH", &uri, off).await;
+    assert_eq!((s, v["names_app"].as_bool()), (StatusCode::OK, Some(false)));
+    // Another change leaves it as it was.
+    let (_, v) = ada.send("PATCH", &uri, json!({ "name": "Ours" })).await;
+    assert_eq!(v["names_app"], false);
+}

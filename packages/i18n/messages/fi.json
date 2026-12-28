@@ -3425,6 +3425,11 @@
     "serviceHint": "Osoitteet, numerot ja nimet korvataan ennen kuin keskustelu lähtee tähän palveluun, kaikille sitä käyttäville, ja palautetaan vastaukseen.",
     "badge": "Henkilötiedot piilotettu"
   },
+  "namesApp": {
+    "label": "Kerro OpenRouterille, että käytän Bragnania",
+    "about": "Tämä ei lähetä henkilötietoja. OpenRouter saa jokaisesta pyynnöstä kolme tietoa, samat kaikille: projektin nimen, sen verkkosivuston ja sen luokan. Se laskee ne julkisella sivulla, joka koskee Bragnania kokonaisuutena. Nimesi, viestisi ja palvelimesi osoite eivät ole mukana. Viestisi menevät OpenRouterille vain vastattaviksi, kuten minkä tahansa palvelun kohdalla.",
+    "connect": "OpenRouterille kerrotaan, että pyynnöt tulevat Bragnanista, ilman henkilötietoja. Voit poistaa tämän käytöstä sen kortilta, kun se on yhdistetty."
+  },
   "tasks": {
     "place": "Näytä",
     "search": "Hae",

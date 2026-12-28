@@ -3425,6 +3425,11 @@
     "serviceHint": "Adresser, nummer och namn ersätts innan en konversation skickas till denna tjänst, för alla som använder den, och sätts tillbaka i svaret.",
     "badge": "Personuppgifter dolda"
   },
+  "namesApp": {
+    "label": "Berätta för OpenRouter att jag använder Bragnan",
+    "about": "Detta skickar inga personuppgifter. OpenRouter får veta tre saker med varje förfrågan, samma för alla: projektets namn, dess webbplats och dess kategori. De räknas på en offentlig sida om Bragnan som helhet. Ditt namn, dina meddelanden och adressen till din server finns inte med. Dina meddelanden skickas till OpenRouter endast för att besvaras, precis som med alla tjänster.",
+    "connect": "OpenRouter får veta att förfrågningarna kommer från Bragnan, utan personuppgifter. Du stänger av detta på dess kort när den är ansluten."
+  },
   "tasks": {
     "place": "Visa",
     "search": "Sök",

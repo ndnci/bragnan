@@ -188,6 +188,7 @@ export type ProviderPatch = {
   is_default?: boolean;
   shared?: boolean;
   mask_personal?: boolean;
+  names_app?: boolean;
 };
 
 /** Who else uses a provider, as counts, and why it must stay shared if so (administrators only). */

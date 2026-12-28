@@ -1044,6 +1044,7 @@ async fn resolve_provider(
                     allow_private: false,
                     token: None,
                     mask: None,
+                    names_app: true,
                     out: None,
                 };
                 return Ok(match build(cfg, mode) {

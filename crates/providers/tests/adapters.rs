@@ -247,6 +247,7 @@ fn cfg(kind: ProviderKind, base: String, key: Option<&str>) -> ProviderConfig {
         allow_private: true,
         token: None,
         mask: None,
+        names_app: true,
         out: None,
     }
 }
@@ -447,6 +448,7 @@ async fn fake_provider_only_in_test_or_demo() {
                 allow_private: false,
                 token: None,
                 mask: None,
+                names_app: true,
                 out: None,
             },
             mode,
@@ -633,6 +635,7 @@ async fn fake_provider_covers_every_capability() {
             allow_private: false,
             token: None,
             mask: None,
+            names_app: true,
             out: None,
         },
         Mode::Test,

@@ -513,6 +513,9 @@ function ProviderCard({
               onChange={(e) => patch({ enabled: e.currentTarget.checked })}
             />
             <HidesPersonal provider={p} onChange={(on) => patch({ mask_personal: on })} />
+            {p.kind === "openrouter" && (
+              <NamesApp on={p.names_app} onChange={(on) => patch({ names_app: on })} />
+            )}
             {isAdmin && !p.connection && <ProviderSharing provider={p} notice={entry?.notice} />}
             {answers && !p.is_default && (
               <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
@@ -569,6 +572,34 @@ function HidesPersonal({ provider: p, onChange }: { provider: Provider; onChange
         checked={p.mask_personal}
         onChange={(e) => onChange(e.currentTarget.checked)}
       />
+    </Tooltip>
+  );
+}
+
+/** Whether OpenRouter is told that its requests come from Bragnan (ADR-0240), and what exactly it is told. */
+function NamesApp({
+  on,
+  onChange,
+  explained = false,
+}: {
+  on: boolean;
+  onChange: (on: boolean) => void;
+  /** The explanation under the switch, where the service is added; on its card, in a tooltip. */
+  explained?: boolean;
+}) {
+  const t = useTranslations("namesApp");
+  const control = (
+    <Switch
+      label={t("label")}
+      description={explained ? t("about") : undefined}
+      checked={on}
+      onChange={(e) => onChange(e.currentTarget.checked)}
+    />
+  );
+  if (explained) return control;
+  return (
+    <Tooltip label={t("about")} multiline w={320} events={{ hover: true, focus: true, touch: true }}>
+      {control}
     </Tooltip>
   );
 }
@@ -694,6 +725,7 @@ function AddProvider({
   const [baseUrl, setBaseUrl] = useState("");
   const [shared, setShared] = useState(share);
   const [allowPrivate, setAllowPrivate] = useState(false);
+  const [namesApp, setNamesApp] = useState(true);
   const entry = catalog.find((c) => c.kind === kind);
   const isAdmin = can(me.data?.role, "models");
   const errors = fieldErrors(create.error, tAll);
@@ -711,6 +743,7 @@ function AddProvider({
         base_url: entry.custom_base_url && baseUrl.trim() ? baseUrl.trim() : undefined,
         shared,
         allow_private: shared && allowPrivate,
+        names_app: entry.kind === "openrouter" ? namesApp : undefined,
         skip_test: skipTest,
       },
       { onSuccess: onAdded },
@@ -790,6 +823,7 @@ function AddProvider({
               error={errors.base_url}
             />
           )}
+          {entry.kind === "openrouter" && <NamesApp explained on={namesApp} onChange={setNamesApp} />}
           {isAdmin ? (
             <>
               {!share && (

@@ -127,6 +127,8 @@ ARG BRAGNAN_DEFAULT_UPDATE_PUBLIC_KEY=""
 # Where the installations of these images are counted, once an administrator said yes (ADR-0125). Empty:
 # never, as in any build of one's own.
 ARG BRAGNAN_DEFAULT_INSTALL_COUNT_URL=""
+# The website of the project, told to OpenRouter by who uses it and left it on (ADR-0240). Empty: only the name.
+ARG BRAGNAN_PROJECT_URL=""
 COPY . .
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     set -eu; \

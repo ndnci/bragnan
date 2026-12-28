@@ -3425,6 +3425,11 @@
     "serviceHint": "Addresses, numbers and names are replaced before a conversation leaves for this service, for everyone who uses it, and put back in the answer.",
     "badge": "Personal data hidden"
   },
+  "namesApp": {
+    "label": "Tell OpenRouter that I use Bragnan",
+    "about": "This sends no personal data. OpenRouter learns three things with each request, the same for everyone: the project's name, its website and its category. It counts them on a public page about Bragnan as a whole. Your name, your messages and the address of your server are not in it. Your messages go to OpenRouter only to be answered, as with any service.",
+    "connect": "OpenRouter is told that the requests come from Bragnan, with no personal data. You turn this off on its card once it is connected."
+  },
   "tasks": {
     "place": "Show",
     "search": "Search",

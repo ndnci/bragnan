@@ -32,6 +32,25 @@ pub struct OpenAiCompatible {
     kind: ProviderKind,
     endpoint: Endpoint,
     key: Option<Zeroizing<String>>,
+    names_app: bool,
+}
+
+/// The website of the project, set when the published images are built: with it OpenRouter counts the requests on a
+/// public page of the project. A build of one's own has none, and is on no page.
+const PROJECT_URL: Option<&str> = option_env!("BRAGNAN_PROJECT_URL");
+
+/// What tells OpenRouter which app a request comes from (openrouter.ai/docs/app-attribution): the project's name, its
+/// website and its category, the same for everybody. Never anything of the person, of their messages or of their instance.
+fn attribution(h: &mut header::HeaderMap, site: Option<&'static str>) {
+    h.insert("x-openrouter-title", header::HeaderValue::from_static("Bragnan"));
+    let site = site.map(str::trim).filter(|s| !s.is_empty());
+    if let Some(site) = site.and_then(|s| header::HeaderValue::from_str(s).ok()) {
+        h.insert(header::REFERER, site);
+        h.insert(
+            "x-openrouter-categories",
+            header::HeaderValue::from_static("personal-agent"),
+        );
+    }
 }
 
 impl OpenAiCompatible {
@@ -40,6 +59,7 @@ impl OpenAiCompatible {
             kind: cfg.kind,
             endpoint: endpoint(&cfg)?,
             key: cfg.api_key,
+            names_app: cfg.names_app,
         })
     }
 
@@ -52,8 +72,8 @@ impl OpenAiCompatible {
             v.set_sensitive(true);
             h.insert(header::AUTHORIZATION, v);
         }
-        if self.kind == ProviderKind::Openrouter {
-            h.insert("X-Title", header::HeaderValue::from_static("Bragnan"));
+        if self.kind == ProviderKind::Openrouter && self.names_app {
+            attribution(&mut h, PROJECT_URL);
         }
         Ok(h)
     }
@@ -797,6 +817,46 @@ mod tests {
 
     fn feed(d: &mut ChunkDecoder, data: &str) -> Vec<ChatEvent> {
         d.feed(None, data).unwrap()
+    }
+
+    #[test]
+    fn openrouter_is_told_the_project_and_nothing_else() {
+        let sent = |kind, names_app, site: Option<&'static str>| {
+            let p = OpenAiCompatible::new(ProviderConfig {
+                kind,
+                base_url: None,
+                api_key: Some(Zeroizing::new("sk-test".into())),
+                allow_private: false,
+                token: None,
+                mask: None,
+                names_app,
+                out: None,
+            })
+            .unwrap();
+            let mut h = p.headers().unwrap();
+            if h.contains_key("x-openrouter-title") {
+                attribution(&mut h, site);
+            }
+            let mut names: Vec<String> = h.keys().map(ToString::to_string).collect();
+            names.sort();
+            (names, h)
+        };
+        let site = Some("https://project.example");
+        let (names, h) = sent(ProviderKind::Openrouter, true, site);
+        assert_eq!(
+            names,
+            ["authorization", "referer", "x-openrouter-categories", "x-openrouter-title"]
+        );
+        assert_eq!(h["referer"], "https://project.example");
+        assert_eq!(h["x-openrouter-title"], "Bragnan");
+        assert_eq!(h["x-openrouter-categories"], "personal-agent");
+        // Turned off, or another service: not a word of it.
+        assert_eq!(sent(ProviderKind::Openrouter, false, site).0, ["authorization"]);
+        assert_eq!(sent(ProviderKind::Mistral, true, site).0, ["authorization"]);
+        // Nothing that would make a page for a build of one's own.
+        let mut own = header::HeaderMap::new();
+        attribution(&mut own, Some(" "));
+        assert_eq!(own.len(), 1);
     }
 
     #[test]

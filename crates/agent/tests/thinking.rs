@@ -92,7 +92,7 @@ async fn ask(model: &str, thinking: Option<Thinking>) -> (runs::Run, Vec<(Value,
             default_model: Some(model.into()),
             shared: true,
             allow_private: false,
-        },
+        names_app: None,},
     )
     .await
     .unwrap();

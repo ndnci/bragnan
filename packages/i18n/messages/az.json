@@ -3425,6 +3425,11 @@
     "serviceHint": "Ünvanlar, nömrələr və adlar söhbət bu xidmətə getməzdən əvvəl, onu istifadə edən hər kəs üçün əvəz edilir və cavabda yenidən qaytarılır.",
     "badge": "Şəxsi məlumatlar gizlədilib"
   },
+  "namesApp": {
+    "label": "OpenRouter-ə bildirin ki, mən Bragnan-dan istifadə edirəm",
+    "about": "Bu, heç bir şəxsi məlumat göndərmir. OpenRouter hər sorğu ilə üç şey öyrənir, hamı üçün eyni: layihənin adı, vebsaytı və kateqoriyası. O, bunları Bragnan haqqında ümumi ictimai səhifədə sayır. Sizin adınız, mesajlarınız və serverinizin ünvanı orada yoxdur. Mesajlarınız OpenRouter-ə yalnız cavablandırılmaq üçün gedir, hər hansı xidmətdə olduğu kimi.",
+    "connect": "OpenRouter-ə bildirilir ki, sorğular Bragnan-dan gəlir, şəxsi məlumat olmadan. Qoşulduqdan sonra bunu onun kartında söndürə bilərsiniz."
+  },
   "tasks": {
     "place": "Göstər",
     "search": "Axtar",

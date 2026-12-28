@@ -102,7 +102,7 @@ async fn someone(db: &Db, models: &[(&str, Option<bool>)]) -> (Scope, Asked) {
         default_model: Some(models[0].0.into()),
         shared: true,
         allow_private: true,
-    };
+    names_app: None,};
     let row = providers::create(&mut tx, &env(), ada, Mode::Production, new)
         .await
         .unwrap();

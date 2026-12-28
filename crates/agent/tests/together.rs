@@ -95,7 +95,7 @@ async fn world() -> World {
         default_model: Some("scripted".into()),
         shared: true,
         allow_private: true,
-    };
+    names_app: None,};
     providers::create(&mut tx, &env(), me, Mode::Production, new)
         .await
         .unwrap();

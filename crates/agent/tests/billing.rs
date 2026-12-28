@@ -111,7 +111,7 @@ async fn local_provider(db: &Db, scope: Scope, base: &str, path: &str, label: &s
             default_model: Some("m".into()),
             shared: true,
             allow_private: true,
-        },
+        names_app: None,},
     )
     .await
     .unwrap();

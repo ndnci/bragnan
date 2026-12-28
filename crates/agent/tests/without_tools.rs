@@ -79,7 +79,7 @@ async fn with_model(db: &Db, base_url: String, model: &str) -> Scope {
             default_model: Some(model.into()),
             shared: true,
             allow_private: true,
-        },
+        names_app: None,},
     )
     .await
     .unwrap();
