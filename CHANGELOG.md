@@ -6,7 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Models
+- **You choose how much the models of Vercel AI Gateway think.** **Quick** and **Deep** now work with them as they do with OpenRouter. The small calls of
+  Bragnan, such as finding a title, no longer wait for a model to think when it can answer without.
+  ([How much it thinks](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md#how-much-it-thinks))
 
 ## 0.23.0 — 2026-12-28
 
