@@ -8506,6 +8506,7 @@
     "keyIn": "Schlüssel in deinem Tresor aufbewahrt, in",
     "checked": {
       "ok": "{name} antwortet und akzeptiert den Schlüssel",
+      "corrected": "{name} funktioniert. Bragnan hat die Art und Weise korrigiert, wie der Schlüssel gesendet wird.",
       "answers": "{name} antwortet. Nichts an dieser Adresse verrät, ob der Schlüssel richtig ist: Gib in „Bearbeiten“ eine Testadresse an, um dies herauszufinden",
       "failed": "{name}: {reason}"
     },
@@ -8555,6 +8556,7 @@
     },
     "errors": {
       "unauthorized": "Die API hat diesen Schlüssel abgelehnt.",
+      "refusedAsSent": "Die API hat diesen Schlüssel abgelehnt: Er ist falsch oder abgelaufen, oder diese API möchte ihn auf eine andere Art gesendet haben. Vergleiche „{label}“ mit ihrer Dokumentation.",
       "login_needed": "Diese API benötigt einen Benutzernamen und ein Passwort: Wähle eine Anmeldung.",
       "empty_key": "Dieses Element enthält keinen Schlüssel.",
       "not_a_header": "Dieser Schlüssel enthält Zeichen, die nicht gesendet werden können.",

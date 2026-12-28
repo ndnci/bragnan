@@ -8506,6 +8506,7 @@
     "keyIn": "Clave guardada en tu bóveda, en",
     "checked": {
       "ok": "{name} responde y acepta la clave",
+      "corrected": "{name} funciona. Bragnan corrigió la forma en que se envía su clave",
       "answers": "{name} responde. Nada en esta dirección indica si la clave es correcta: proporciona una dirección de prueba en Editar para averiguarlo",
       "failed": "{name}: {reason}"
     },
@@ -8555,6 +8556,7 @@
     },
     "errors": {
       "unauthorized": "La API rechazó esta clave.",
+      "refusedAsSent": "La API rechazó esta clave: es incorrecta o ha caducado, o esta API quiere que se envíe de otra forma. Compara «{label}» con su documentación.",
       "login_needed": "Esta API necesita un nombre de usuario y una contraseña: elige un inicio de sesión.",
       "empty_key": "Este elemento no contiene ninguna clave.",
       "not_a_header": "Esta clave tiene caracteres que no se pueden enviar.",

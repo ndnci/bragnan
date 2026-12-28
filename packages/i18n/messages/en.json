@@ -8506,6 +8506,7 @@
     "keyIn": "Key kept in your vault, in",
     "checked": {
       "ok": "{name} answers and accepts the key",
+      "corrected": "{name} works. Bragnan corrected the way its key is sent",
       "answers": "{name} answers. Nothing at this address tells whether the key is right: give a test address in Edit to find out",
       "failed": "{name}: {reason}"
     },
@@ -8555,6 +8556,7 @@
     },
     "errors": {
       "unauthorized": "The API refused this key.",
+      "refusedAsSent": "The API refused this key: it is wrong or expired, or this API wants it sent another way. Compare “{label}” with its documentation.",
       "login_needed": "This API needs a user name and a password: choose a login.",
       "empty_key": "This item holds no key.",
       "not_a_header": "This key has characters that cannot be sent.",

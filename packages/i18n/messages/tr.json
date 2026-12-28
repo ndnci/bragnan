@@ -8506,6 +8506,7 @@
     "keyIn": "Kasanızda saklanan anahtar,",
     "checked": {
       "ok": "{name} yanıt verir ve anahtarı kabul eder",
+      "corrected": "{name} çalışıyor. Bragnan, anahtarının gönderilme şeklini düzeltti",
       "answers": "{name} yanıt verir. Bu adreste anahtarın doğru olup olmadığını söyleyen hiçbir şey yok: öğrenmek için Düzenle'de bir test adresi verin",
       "failed": "{name}: {reason}"
     },
@@ -8555,6 +8556,7 @@
     },
     "errors": {
       "unauthorized": "API bu anahtarı reddetti.",
+      "refusedAsSent": "API bu anahtarı reddetti: anahtar yanlış veya süresi dolmuş ya da bu API anahtarın başka bir şekilde gönderilmesini istiyor. “{label}” ifadesini belgeleriyle karşılaştırın.",
       "login_needed": "Bu API bir kullanıcı adı ve parola gerektiriyor: bir giriş seçin.",
       "empty_key": "Bu öğe anahtar içermiyor.",
       "not_a_header": "Bu anahtar gönderilemeyen karakterler içeriyor.",

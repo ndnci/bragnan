@@ -8506,6 +8506,7 @@
     "keyIn": "Seyfinizdə saxlanılan açar, içərisində",
     "checked": {
       "ok": "{name} cavab verir və açarı qəbul edir",
+      "corrected": "{name} işləyir. Bragnan onun açarının göndərilmə üsulunu düzəltdi.",
       "answers": "{name} cavab verir. Bu ünvanda heç nə açarın düzgün olub-olmadığını bildirmir: öyrənmək üçün Redaktə et bölməsində sınaq ünvanı verin",
       "failed": "{name}: {reason}"
     },
@@ -8555,6 +8556,7 @@
     },
     "errors": {
       "unauthorized": "API bu açarı rədd etdi.",
+      "refusedAsSent": "API bu açarı rədd etdi: o, yanlışdır və ya müddəti bitib, ya da bu API onun başqa cür göndərilməsini istəyir. “{label}” ilə onun sənədlərini müqayisə edin.",
       "login_needed": "Bu API istifadəçi adı və şifrə tələb edir: bir giriş seçin.",
       "empty_key": "Bu elementdə açar yoxdur.",
       "not_a_header": "Bu açar göndərilə bilməyən simvollara malikdir.",

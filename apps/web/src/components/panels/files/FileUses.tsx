@@ -1,15 +1,8 @@
 "use client";
 
-import { Button } from "@mantine/core";
 import { unwrap, type Schemas } from "@bragnan/sdk";
-import {
-  IconChevronDown,
-  IconChevronRight,
-  IconChevronUp,
-  IconMessage,
-  IconRobot,
-  IconTable,
-} from "@tabler/icons-react";
+import { IconChevronRight, IconMessage, IconRobot, IconTable } from "@tabler/icons-react";
+import { Unfold } from "@/components/Unfold";
 import { useFormatter, useTranslations } from "next-intl";
 import { useId, useState, type ReactNode } from "react";
 import { api } from "@/lib/api";
@@ -61,23 +54,9 @@ function UsedIn({ question, uses, names }: { question: string; uses: Uses; names
         </strong>
         {uses.conversations > 0 && ` ${t("left")}`}
       </p>
-      <Button
-        size="compact-sm"
-        variant="light"
-        color="accent"
-        rightSection={
-          open ? (
-            <IconChevronUp size={14} aria-hidden="true" />
-          ) : (
-            <IconChevronDown size={14} aria-hidden="true" />
-          )
-        }
-        aria-expanded={open}
-        aria-controls={list}
-        onClick={() => setOpen(!open)}
-      >
+      <Unfold size="compact-sm" closed="default" controls={list} open={open} onToggle={() => setOpen(!open)}>
         {open ? t("hide") : t("show")}
-      </Button>
+      </Unfold>
       {open && (
         <ul
           id={list}

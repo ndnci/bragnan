@@ -6,6 +6,7 @@ import {
   IconArchive,
   IconArrowBackUp,
   IconBrain,
+  IconChevronDown,
   IconClock,
   IconMessage,
   IconPencil,
@@ -129,11 +130,16 @@ function TopicRow({
           {renaming === null ? (
             <button
               type="button"
-              className="m-0 cursor-pointer border-0 bg-transparent p-0 text-start text-sm font-medium text-inherit"
+              className="m-0 flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-start text-sm font-medium text-inherit"
               aria-expanded={open}
               onClick={onToggle}
             >
               {c.title}
+              <IconChevronDown
+                size={14}
+                aria-hidden="true"
+                className={`shrink-0 text-muted transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+              />
             </button>
           ) : (
             <form

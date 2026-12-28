@@ -8506,6 +8506,7 @@
     "keyIn": "密钥保存在您的保险库中，位于",
     "checked": {
       "ok": "{name} 响应并接受密钥",
+      "corrected": "{name} 可用。Bragnan 已修正其密钥的发送方式。",
       "answers": "{name} 响应。此地址没有任何信息表明密钥是否正确：在编辑中提供测试地址以查明",
       "failed": "{name}: {reason}"
     },
@@ -8555,6 +8556,7 @@
     },
     "errors": {
       "unauthorized": "API 拒绝了此密钥。",
+      "refusedAsSent": "API 拒绝了这个密钥：密钥不正确或已过期，或者该 API 要求以其他方式发送。请将“{label}”与其文档进行对比。",
       "login_needed": "此 API 需要用户名和密码：请选择登录方式。",
       "empty_key": "此项目不包含密钥。",
       "not_a_header": "此密钥包含无法发送的字符。",

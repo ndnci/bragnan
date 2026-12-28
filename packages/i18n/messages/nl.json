@@ -8506,6 +8506,7 @@
     "keyIn": "Sleutel bewaard in jouw kluis, in",
     "checked": {
       "ok": "{name} antwoordt en accepteert de sleutel",
+      "corrected": "{name} werkt. Bragnan heeft gecorrigeerd hoe de sleutel wordt verzonden",
       "answers": "{name} antwoordt. Niets op dit adres vertelt of de sleutel juist is: geef een testadres op in Bewerken om erachter te komen.",
       "failed": "{name}: {reason}"
     },
@@ -8555,6 +8556,7 @@
     },
     "errors": {
       "unauthorized": "De API heeft deze sleutel geweigerd.",
+      "refusedAsSent": "De API heeft deze sleutel geweigerd: hij is onjuist of verlopen, of deze API wil dat hij op een andere manier wordt verzonden. Vergelijk “{label}” met de documentatie.",
       "login_needed": "Deze API heeft een gebruikersnaam en wachtwoord nodig: kies een login.",
       "empty_key": "Dit item bevat geen sleutel.",
       "not_a_header": "Deze sleutel bevat tekens die niet kunnen worden verzonden.",

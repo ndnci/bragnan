@@ -29,6 +29,7 @@ import { ServiceMark } from "@/components/BrandLogo";
 import { confirmAction } from "@/components/Confirm";
 import { Notice } from "@/components/Notice";
 import { Select } from "@/components/Select";
+import { Unfold } from "@/components/Unfold";
 import {
   useApiConnections,
   useApiOperations,
@@ -89,18 +90,21 @@ const ERRORS = [
   "token_url",
 ] as const satisfies readonly (keyof Texts["errors"])[];
 
-function useFailure() {
+/** `byHand`: for an API described by hand, whose key may be right and sent the wrong way. */
+function useFailure(byHand = false) {
   const t = useTranslations("apis.errors");
+  const ta = useTranslations("apis");
   return (code: string | null | undefined) => {
+    if (byHand && code === "unauthorized") return t("refusedAsSent", { label: ta("auth") });
     const known = ERRORS.find((e) => e === code);
     return known ? t(known) : null;
   };
 }
 
 /** What is wrong, by field, in this screen's words when it has some. */
-function useFieldErrors(err: unknown): Record<string, string> {
+function useFieldErrors(err: unknown, byHand = false): Record<string, string> {
   const tc = useTranslations();
-  const failure = useFailure();
+  const failure = useFailure(byHand);
   const errs = fieldErrors(err, tc);
   if (err instanceof ApiError) {
     for (const f of err.fields) {
@@ -176,7 +180,7 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
   const t = useTranslations("apis");
   const ago = useRelativeTime();
   const notify = useNotify();
-  const failure = useFailure();
+  const failure = useFailure(!c.setup?.service);
   const check = useCheckApiConnection();
   const update = useUpdateApiConnection();
   const remove = useDeleteApiConnection();
@@ -195,7 +199,9 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
   const verify = () =>
     check.mutate(c.id, {
       onSuccess: (now) => {
-        if (now.status === "ok") notify.saved(t("checked.ok", { name: now.name }));
+        const sentOtherwise = JSON.stringify(now.setup?.auth) !== JSON.stringify(setup.auth);
+        if (now.status === "ok")
+          notify.saved(t(sentOtherwise ? "checked.corrected" : "checked.ok", { name: now.name }));
         else if (now.status === "answers") notify.saved(t("checked.answers", { name: now.name }));
         else
           notify.warn(
@@ -324,9 +330,9 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
       </div>
       <div>
         {c.operations > 0 ? (
-          <Button size="compact-xs" variant="subtle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+          <Unfold open={open} onToggle={() => setOpen((o) => !o)}>
             {t("operations", { count: c.operations })}
-          </Button>
+          </Unfold>
         ) : (
           <small className="text-[11px] text-muted">{t("noOperations")}</small>
         )}
@@ -722,6 +728,8 @@ function CustomFields({
 }) {
   const t = useTranslations("apis");
   const [more, setMore] = useState(!!c.headers || !!c.docs_url);
+  // What is wrong there is never hidden.
+  const shown = more || !!errors.headers || !!errors.docs_url;
   const set = (v: Partial<Custom>) => onChange({ ...c, ...v });
   const documented = c.docs === "url" ? c.openapi_url : c.document;
   return (
@@ -766,7 +774,7 @@ function CustomFields({
               maxRows={8}
               autosize
               spellCheck={false}
-              className="font-mono"
+              classNames={{ input: "font-mono" }}
               value={c.document}
               error={errors.document}
               onChange={(e) => set({ document: e.currentTarget.value })}
@@ -849,11 +857,11 @@ function CustomFields({
         />
       )}
       <div>
-        <Button size="compact-xs" variant="subtle" onClick={() => setMore((m) => !m)} aria-expanded={more}>
+        <Unfold open={shown} onToggle={() => setMore(!shown)}>
           {t("more")}
-        </Button>
+        </Unfold>
       </div>
-      {(more || errors.headers || errors.docs_url) && (
+      {shown && (
         <>
           <Textarea
             label={t("headers")}
@@ -862,7 +870,7 @@ function CustomFields({
             minRows={2}
             maxRows={6}
             spellCheck={false}
-            className="font-mono"
+            classNames={{ input: "font-mono" }}
             placeholder="X-Version: 2"
             value={c.headers}
             error={errors.headers}
@@ -902,7 +910,6 @@ export function AddApi({
   const { data: services } = useApiServices();
   const options = useServiceOptions(services);
   const create = useCreateApiConnection();
-  const errs = useFieldErrors(create.error);
   const [chosen, setChosen] = useState<string | null>(start?.service ?? (start?.setup ? OTHER : null));
   const [name, setName] = useState(start?.name ?? "");
   const [typed, setAddress] = useState<string | null>(null);
@@ -910,6 +917,7 @@ export function AddApi({
   const [key, setKey] = useState(noKey);
   const [changes, setChanges] = useState(start?.changes ?? false);
   const service = services?.find((s) => s.id === chosen);
+  const errs = useFieldErrors(create.error, chosen === OTHER);
   const address = typed ?? firstAddress(service);
   const auth = service ? service.auth : authOf(custom);
   const close = () => {
@@ -1013,7 +1021,7 @@ function EditApi({
   const notify = useNotify();
   const { data: services } = useApiServices();
   const update = useUpdateApiConnection();
-  const errs = useFieldErrors(update.error);
+  const errs = useFieldErrors(update.error, !setup.service);
   const service = services?.find((s) => s.id === setup.service);
   const [name, setName] = useState(c.name);
   const [address, setAddress] = useState(setup.address ?? "");
@@ -1149,7 +1157,7 @@ function ProposalRow({ connection: c }: { connection: ApiConnection }) {
   const { data: services } = useApiServices();
   const approve = useApproveApiConnection();
   const decline = useDeclineApiConnection();
-  const errs = useFieldErrors(approve.error);
+  const errs = useFieldErrors(approve.error, !c.proposal?.setup.service);
   const [reading, setReading] = useState(false);
   const [asking, setAsking] = useState(false);
   const [key, setKey] = useState<KeyChoice>(() => firstKey(c));
@@ -1251,7 +1259,7 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
   const notify = useNotify();
   const { data: services } = useApiServices();
   const approve = useApproveApiConnection();
-  const errs = useFieldErrors(approve.error);
+  const errs = useFieldErrors(approve.error, !c.proposal?.setup.service);
   const [name, setName] = useState(c.name);
   const [changes, setChanges] = useState(c.allow_changes);
   const [key, setKey] = useState<KeyChoice>(() => firstKey(c));

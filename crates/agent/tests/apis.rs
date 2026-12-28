@@ -242,6 +242,10 @@ async fn an_api_is_searched_read_and_changed_without_showing_its_key() {
         .said("api_read", json!({ "api": "mynotes", "path": "/notes" }))
         .await;
     assert!(refused.contains("refused the saved key"), "{refused}");
+    assert!(
+        refused.contains("`Authorization: Bearer <key>`") && refused.contains("sent another way"),
+        "both reasons are told: {refused}"
+    );
     let mut tx = db.scoped(ada).await.unwrap();
     assert_eq!(store::get(&mut tx, c.id).await.unwrap().status, "unauthorized");
     sqlx::query("DELETE FROM secrets WHERE id = $1")
@@ -330,7 +334,7 @@ async fn a_graphql_api_reads_with_queries_and_changes_with_mutations() {
     };
     let opened = || Some(bragnan_apis::http::Key::new(None, KEY));
     assert_eq!(
-        connect::check(&target, opened(), None, net).await,
+        connect::check(&target, None, opened(), None, net).await,
         connect::Checked::Works
     );
     let found = connect::discover(&target, None, opened(), None, net)
@@ -540,4 +544,59 @@ async fn what_the_assistant_proposes_waits_for_the_person() {
         .await
         .unwrap();
     assert_eq!(left, 1);
+}
+
+#[tokio::test]
+async fn a_service_bragnan_knows_is_proposed_as_it_works() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let api = testing::start(KEY).await;
+    let hand = Hand::new(&db, ada, &api).await;
+    let described = json!({ "name": "Discord Bragnan", "base_url": "https://discord.com/api/v10",
+                            "auth": { "as": "bearer" }, "reason": "To read your server" });
+    hand.said("api_connect", described).await;
+    let mut more = json!({ "name": "Notes of a bot", "base_url": "https://api.notion.com", "reason": "x",
+                           "auth": { "as": "header", "name": "X-Key" }, "headers": { "X-Team": "blue" } });
+    hand.said("api_connect", more.clone()).await;
+    more["name"] = json!("Mine");
+    more["base_url"] = json!("https://api.example.com/v1");
+    hand.said("api_connect", more).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    let all = store::list(&mut tx).await.unwrap();
+    drop(tx);
+    let proposed = |name: &str| {
+        let c = all.iter().find(|c| c.name == name).unwrap();
+        c.proposal.as_ref().unwrap().setup.clone()
+    };
+    assert_eq!(
+        proposed("Discord Bragnan"),
+        Setup::Service {
+            service: "discord".into(),
+            address: None
+        }
+    );
+    // What the assistant adds is kept, with the service's own way of signing in.
+    let Setup::Custom(notion) = proposed("Notes of a bot") else {
+        panic!("described by hand");
+    };
+    assert_eq!((notion.auth, notion.headers.len()), (Auth::Bearer, 1));
+    let Setup::Custom(mine) = proposed("Mine") else {
+        panic!("described by hand");
+    };
+    assert!(matches!(mine.auth, Auth::Header { .. }), "nobody knows this one");
+
+    // One that is already connected the wrong way says how to put it right.
+    api.becomes_known();
+    let key = secret(&db, ada, SecretKind::ApiKey, json!({ "key": KEY })).await;
+    let rules = setup(Kind::Rest, format!("{}/bot", api.origin), Auth::Bearer);
+    connected(&db, ada, "Bots", &rules, key).await;
+    let told = hand
+        .said("api_read", json!({ "api": "bots", "path": "/me" }))
+        .await;
+    assert!(
+        told.contains("`Authorization: Bot <key>`") && told.contains("api_update"),
+        "{told}"
+    );
+    let list = hand.said("api_list", json!({})).await;
+    assert!(list.contains("sent as `Authorization: Bearer <key>`"), "{list}");
 }

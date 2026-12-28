@@ -113,8 +113,17 @@ impl Checked {
     }
 }
 
-/// Whether the API answers and the key works. A request is always made.
-pub async fn check(target: &Target, key: Option<Key>, secret_id: Option<Uuid>, net: Net<'_>) -> Checked {
+/// Whether the API answers and the key works. A request is always made. `refused_at`: a path where this API
+/// refused a key before, read when nothing better is known: what asked "who are you?" once tells a right key
+/// from a wrong one.
+pub async fn check(
+    target: &Target,
+    refused_at: Option<&str>,
+    key: Option<Key>,
+    secret_id: Option<Uuid>,
+    net: Net<'_>,
+) -> Checked {
+    let refused_at = refused_at.filter(|_| target.check.is_none() && target.kind == Kind::Rest);
     let graphql_query;
     let asked = match (&target.check, target.kind) {
         (Some(Check::Rest { method, path }), _) => Request {
@@ -140,6 +149,7 @@ pub async fn check(target: &Target, key: Option<Key>, secret_id: Option<Uuid>, n
             }
         }
         (None, Kind::Rest) => Request {
+            path: refused_at.unwrap_or_default(),
             max: 64 * 1024,
             ..Request::default()
         },
@@ -150,6 +160,9 @@ pub async fn check(target: &Target, key: Option<Key>, secret_id: Option<Uuid>, n
     };
     if answer.refused.is_some() {
         return Checked::Failed(ADDRESS_REFUSED);
+    }
+    if refused_at.is_some() {
+        return where_it_refused(&answer);
     }
     if target.check.is_none() && target.kind == Kind::Rest {
         return at_its_address(target, &answer);
@@ -171,6 +184,18 @@ fn at_its_address(target: &Target, answer: &Answer) -> Checked {
         401 => Checked::Failed("unauthorized"),
         s if (200..300).contains(&s) && target.auth == crate::Auth::None => Checked::Works,
         _ => Checked::Answers,
+    }
+}
+
+/// What the answer says at a path that asked who is calling: anything but the same question knows the key, even
+/// when what was there is gone, or closed to this key.
+fn where_it_refused(answer: &Answer) -> Checked {
+    match answer.status {
+        400 | 403..=428 => Checked::Works,
+        _ => match state_of(Kind::Rest, answer) {
+            Ok(()) => Checked::Works,
+            Err(code) => Checked::Failed(code),
+        },
     }
 }
 

@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### APIs
+- **Fixed:** a right key could be refused because it was sent the wrong way, with nothing to say so. Discord is one case: it wants `Bot` before the key of a bot.
+  Bragnan now uses the right way for the services it knows. For a connection that already has this problem, press **Check** in **My Bragnan → APIs**: it is put
+  right by itself. ([APIs](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md))
+- **Fixed:** **Check** could hide a refused key, until the next call failed again. It now reads the place that refused the key.
+- **Buttons such as "More options" show whether they are open**, with an arrow and a filled background.
+- **Fixed:** the title and the explanation of a few fields, such as **Fixed headers**, had the font of code.
+
 ### Answers
 - **A proposed answer asks for what it needs.** When you press "I give you my email", a field opens under it, and your message leaves with the address in
   it. Before, only the words of the button were sent. On the web, on the phone and in the terminal.
