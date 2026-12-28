@@ -55,7 +55,8 @@ It comes back by itself with Docker Desktop. [All in one container](all-in-one.m
 
 WSL is the Linux that Microsoft makes for Windows.
 
-1. Open **PowerShell** as an administrator (right click on it, in the Start menu) and paste this line. Restart the PC if it asks.
+1. Open **PowerShell** as an administrator (right click on it, in the Start menu) and paste this line. On a PC that never had WSL, it only turns WSL on: restart
+   the PC when it says so, then paste **the same line again** to get Ubuntu.
 
    ```powershell
    wsl --install -d Ubuntu-24.04
@@ -86,7 +87,8 @@ $link.Save()
 Start-Process $file
 ```
 
-It puts **Bragnan** among the programs that start with your session. Delete it there to go back (`shell:startup` in the Run window).
+It puts **Bragnan** among the programs that start with your session: it answers about a minute after you sign in. Its window, a penguin, stays small in the
+taskbar: leave it there, closing it stops Bragnan. To go back, delete the shortcut (`shell:startup` in the Run window).
 
 ### From your phone
 
