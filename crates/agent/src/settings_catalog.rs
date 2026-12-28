@@ -152,7 +152,7 @@ pub const CATALOG: &[Setting] = &[
     setting("workshop", "workshop", "settings.tabs.workshop", "The software Bragnan installed for the person, the space it takes, its snapshots, starting over.", SCREEN),
     setting("mcp_servers", "mcp", "settings.tabs.mcp", "Other apps connected through MCP. You propose one with connect_mcp_server, and can rename, turn off, check or remove one.", SCREEN),
     setting("api_connections", "apis", "settings.tabs.apis", "APIs Bragnan can call for the person (Notion, Linear, Stripe, any REST or GraphQL API), with their keys in the vault.", SCREEN),
-    setting("ways_out", "waysOut", "settings.tabs.waysOut", "The address sites see instead of the server's, for sites that refuse it: the person's home connection, a VPN or a proxy; what goes through it and when.", SCREEN),
+    setting("ways_out", "waysOut", "settings.tabs.waysOut", "The IP address that websites see instead of the server's, for sites that refuse it (Bragnan or its browser is blocked or denied, often because the server is in a data center): the person's home connection, a VPN or a proxy; what goes through it (pages, browser, APIs, programs) and when.", SCREEN),
     setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),
     setting("people", "people", "settings.tabs.people", "People the person shares workspaces with, and each workspace's name and icon.", SCREEN),
     setting("workspace_model_choice", "people", "modelChoice.workspace.title", "A shared space's owners and administrators: whether people may choose a model per message for work in that space, and which models (off by default).", SCREEN),
@@ -173,7 +173,7 @@ pub const CATALOG: &[Setting] = &[
     setting("single_sign_on", "signOn", "settings.tabs.signOn", "Administrators: let people sign in with an OpenID Connect identity provider.", SCREEN),
     setting("chat_app_bots", "chatApps", "settings.tabs.chatApps", "Administrators: the Telegram bot, the WhatsApp number and notifications on phones, for this server.", SCREEN),
     setting("retention", "retention", "settings.tabs.retention", "Administrators: the largest file, space per person, days in the trash, how long a sign-in or a paired device lasts, requests per minute.", SCREEN),
-    setting("shared_ways_out", "sharedWaysOut", "settings.tabs.sharedWaysOut", "Administrators: the VPN or the proxy that serves everyone, for sites that refuse the address of the server.", SCREEN),
+    setting("shared_ways_out", "sharedWaysOut", "settings.tabs.sharedWaysOut", "Administrators: the VPN or the proxy that serves everyone, for websites that refuse or blocked the IP address of the server (often because it is in a data center).", SCREEN),
     setting("network", "network", "settings.tabs.network", "Administrators: servers of the private network Bragnan may reach (mail, calendars, MCP, password managers, SSH), app catalogs and trusted publishers.", SCREEN),
     setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan, and whether beta versions are offered.", SCREEN),
     setting("server", "server", "settings.tabs.server", "Administrators: optional parts (antivirus, voice, sandbox, email addresses), backups and the antivirus address.", SCREEN),
@@ -225,9 +225,12 @@ const MOST: usize = 8;
 /// The settings that `query` names by a word of their id or of what they do, best first, each with how well
 /// it fits.
 pub fn find(query: &str) -> Vec<(usize, &'static Setting)> {
-    lookup::best(CATALOG, query, MOST, |s| {
-        (s.id.replace(['.', '_'], " "), s.about.into())
-    })
+    lookup::best(CATALOG, query, MOST, text)
+}
+
+/// The name of a setting, and what is said about it.
+pub fn text(s: &Setting) -> (String, String) {
+    (s.id.replace(['.', '_'], " "), s.about.into())
 }
 
 /// The person's current values of the comfort settings.
@@ -771,6 +774,42 @@ mod tests {
             assert!(find(query).iter().any(|(_, s)| s.id == "accounts"), "{query}");
         }
         assert!(find("giraffe").is_empty());
+    }
+
+    /// What the assistant searches for when somebody meets a problem, not the name of the setting: by its words alone, for the
+    /// instances that have no embedder. A miss was once told as "Bragnan has no such setting".
+    #[test]
+    fn a_problem_finds_the_setting_that_solves_it() {
+        for (query, id) in [
+            ("IP address", "ways_out"),
+            ("outgoing IP address", "ways_out"),
+            ("browser IP address", "ways_out"),
+            ("website blocked datacenter IP", "ways_out"),
+            ("reddit blocked", "ways_out"),
+            ("bypass blocking", "ways_out"),
+            ("residential proxy", "ways_out"),
+            ("vpn", "ways_out"),
+            ("access denied by a website", "ways_out"),
+            ("stop asking me for permission", "permissions"),
+            ("spending too much money", "budgets"),
+            ("read answers aloud", "voice.read_aloud"),
+            ("connect my bank API key", "api_connections"),
+            ("move to another time zone", "timezone"),
+        ] {
+            let found: Vec<&str> = find(query).iter().map(|(_, s)| s.id).collect();
+            assert!(found.contains(&id), "{query}: {found:?}");
+        }
+        let ways = |query: &str| crate::about::find(query).iter().any(|t| t.name == "Ways out");
+        for query in [
+            "IP address",
+            "site blocks browser",
+            "website blocked",
+            "blocked by reddit",
+            "data center IP",
+            "vpn",
+        ] {
+            assert!(ways(query), "{query}");
+        }
     }
 
     /// The catalog and the web app agree: every section exists there and every label is a message.

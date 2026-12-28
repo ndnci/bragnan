@@ -9,8 +9,9 @@ use bragnan_providers::BoxFuture;
 use serde_json::{Value, json};
 
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
-use crate::about::{Accounts, Parts, Person, THINGS, find};
+use crate::about::{Accounts, Parts, Person, THINGS, Thing, find};
 use crate::feature_requests::Here;
+use crate::lookup;
 use crate::sandbox_features::{self as features, Features};
 
 pub const ABOUT: &str = "about_bragnan";
@@ -52,6 +53,22 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
 const HOW: &str = "Link to a screen in your answer as written here, [words](/address): it opens in the app. \
                    Never invent an address. find_settings lists the settings, with their addresses.";
 
+/// The names of what was not found: what the person means may be one of them, in other words.
+fn others(found: &[&Thing]) -> String {
+    if found.is_empty() {
+        return String::new();
+    }
+    let names: Vec<&str> = THINGS
+        .iter()
+        .map(|t| t.name)
+        .filter(|name| found.iter().all(|t| t.name != *name))
+        .collect();
+    format!(
+        "What else Bragnan does: {}. Look one of these up before you say that something does not exist.\n",
+        names.join(", ")
+    )
+}
+
 impl Tool for About {
     fn def(&self) -> &ToolDef {
         &DEF
@@ -76,14 +93,25 @@ impl Tool for About {
                 has,
                 tools: &self.tools,
             };
-            let found = find(args["query"].as_str().unwrap_or_default());
+            let query = args["query"].as_str().unwrap_or_default();
+            let mut found = find(query);
+            // What means the same in other words comes after what has the words.
+            let texts: Vec<String> = THINGS
+                .iter()
+                .map(|t| format!("{}: {}", t.name, t.about))
+                .collect();
+            for at in lookup::by_meaning(ctx.embedder.as_deref(), query, &texts).await {
+                if found.iter().all(|t| t.name != THINGS[at].name) {
+                    found.push(&THINGS[at]);
+                }
+            }
             let lines: Vec<String> = if found.is_empty() {
                 THINGS.iter().map(|t| person.line(t, false)).collect()
             } else {
                 found.iter().map(|t| person.line(t, true)).collect()
             };
             Ok(ToolOutput {
-                content: format!("{}\n{HOW}", lines.join("\n")),
+                content: format!("{}\n{}{HOW}", lines.join("\n"), others(&found)),
                 summary: format!("Looked up {} features of Bragnan.", lines.len()),
                 subject: None,
             })

@@ -11,6 +11,13 @@ its Conventional Commits.
   Bragnan, such as finding a title, no longer wait for a model to think when it can answer without.
   ([How much it thinks](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md#how-much-it-thinks))
 
+### Bragnan knows itself better
+- **Fixed:** Bragnan could tell you that a setting does not exist when it does. Blocked by a website, it said that nothing gives it another
+  address: **My Bragnan → Ways out** does. It now finds a setting by the problem you describe, by its meaning where the search of the memory by
+  meaning is on, and it no longer says that something does not exist because one search missed it.
+- When a website refuses it without saying why, Bragnan now tells you that a way out exists, for the case where your server's address is what is
+  blocked.
+
 ## 0.23.0 — 2026-12-28
 
 ### Bragnan tells you what would help

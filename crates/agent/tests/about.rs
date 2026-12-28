@@ -119,12 +119,20 @@ async fn a_search_for_a_setting_gives_the_best_first_and_says_when_there_is_none
     assert!(found.contains("There is no open registration"), "{found}");
     let found = said(&db, admin, FIND_SETTINGS, json!({ "query": "giraffe" })).await;
     assert!(
-        found.contains("No setting fits")
-            && found.contains("do not search again")
+        found.contains("No setting has these words")
+            && found.contains("Two searches are enough")
+            && found.contains("never that Bragnan has none")
             && found.contains("max_upload"),
         "{found}"
     );
-    assert!(found.len() < 3_000, "{}", found.len());
+    assert!(found.len() < 3_500, "{}", found.len());
+    // A site refuses the server: what gives it another address is found by the problem, with what to do about it.
+    for query in ["IP address", "website blocked"] {
+        let found = said(&db, admin, FIND_SETTINGS, json!({ "query": query })).await;
+        assert!(found.contains("(/account/ways-out)"), "{query}: {found}");
+        let found = said(&db, admin, ABOUT, json!({ "query": query })).await;
+        assert!(found.contains("(/account/ways-out)"), "{query}: {found}");
+    }
 }
 
 #[tokio::test]
