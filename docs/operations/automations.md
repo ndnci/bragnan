@@ -91,7 +91,12 @@ sandbox, without a model ([ADR-0066](../architecture/adr/0066-automation-program
   back on the automation's screen or with `bragnan automations always <automation> off` (ADR-0187).
   Approvals and refusals are in the audit log (`automation.script.approve`,
   `automation.script.reject`).
-- **Limits.** At most one run every 5 minutes, 60 seconds each; 100 000 characters of code; 20
+- **Beside the workshop.** A program that needs installed software, files that stay or more than a minute runs beside its
+  owner's [workshop](../guide/workshop.md) instead ([ADR-0234](../architecture/adr/0234-programs-beside-the-workshop.md)): the software
+  installed there is read-only for it, it keeps up to 1 GB of files of its own, and it lasts 30 minutes at most. The approval says so. The
+  workshop has to be on (**Administration → Instance → Code sandbox**), and such a run takes one of the workshops that may be open at the
+  same time; without a free one it waits. If the server stops while it runs, the history says so, and it is not started again before its time.
+- **Limits.** At most one run every 5 minutes, 60 seconds each in the sandbox; 100 000 characters of code; 20
   sites; 16 KiB of state kept between runs; the last 4000 characters of output kept per run; at
   most 24 wakes of the assistant a day, within the automation's monthly budget; at most 5
   permissions, each 50 uses a day at most.

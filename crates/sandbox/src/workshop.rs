@@ -8,7 +8,9 @@
 //!
 //! A second container, without network and with the home read-only, measures it every few seconds
 //! for as long as it is open. Volumes have no quota on common file systems: a workshop over its
-//! limit, or a disk nearly full, stops the workshop. Snapshots live in a second volume that the
+//! limit, or a disk nearly full, stops the workshop. The program of an automation (ADR-0234) is opened the
+//! same way with a home of its own, and reads the software of its person's workshop without being able to
+//! change it: their work there is never stopped nor touched. Snapshots live in a second volume that the
 //! workshop's own container never sees.
 
 use std::collections::HashMap;
@@ -40,6 +42,10 @@ const FIRST_MEASURE: Duration = Duration::from_secs(60);
 const KEEP_TIMEOUT: Duration = Duration::from_secs(600);
 /// What a workshop already over its limit may still write, to be able to clean itself up.
 const SLACK: u64 = 16 << 20;
+/// How much the program of an automation may keep, at most.
+pub const PROGRAM_HOME: u64 = 1 << 30;
+/// Where the program of an automation has its own home, beside the workshop it reads.
+const OWN: &str = "/home/automation";
 /// Processes and open files of a workshop, its container's `/tmp`, and the memory of the helpers.
 const PIDS: i64 = 512;
 const FILES: i64 = 8192;
@@ -88,6 +94,19 @@ pub struct OpenRequest {
     /// The folders of the instance's kits to see, read-only (ADR-0100).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub kits: Vec<String>,
+    /// The home opened is that of an automation's program, which sees the software of this workshop, read-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub software_of: Option<Uuid>,
+}
+
+impl OpenRequest {
+    /// What this home may hold.
+    fn limit(&self, w: &Workshop) -> u64 {
+        match self.software_of {
+            Some(_) => w.home_bytes.min(PROGRAM_HOME),
+            None => w.home_bytes,
+        }
+    }
 }
 
 /// An archive of the home.
@@ -135,19 +154,27 @@ impl Settings {
         w: &Workshop,
         net: Option<&runner::RunNet>,
         id: Uuid,
-        kits: &[String],
+        req: &OpenRequest,
     ) -> Value {
+        let kits = &req.kits;
         let mut spec = self.spec_for(net);
         spec["Image"] = json!(w.image);
         spec["Entrypoint"] = Value::Null;
         spec["Cmd"] = Value::Null;
-        spec["WorkingDir"] = json!("/home/workshop");
+        spec["WorkingDir"] = json!(if req.software_of.is_some() {
+            OWN
+        } else {
+            "/home/workshop"
+        });
         spec["Labels"] = json!({ "bragnan.sandbox": "run", "bragnan.sandbox.kind": "workshop" });
         if let Some(env) = spec["Env"].as_array_mut() {
             // Node.js of this image reads the proxy variables by itself.
             env.retain(|v| !v.as_str().unwrap_or_default().starts_with("NODE_OPTIONS="));
             if !kits.is_empty() {
                 env.push(json!(format!("BRAGNAN_KITS={}", kits.join(":"))));
+            }
+            if req.software_of.is_some() {
+                env.push(json!(format!("BRAGNAN_OWN_HOME={OWN}")));
             }
         }
         let host = &mut spec["HostConfig"];
@@ -160,7 +187,13 @@ impl Settings {
             { "Name": "core", "Soft": 0, "Hard": 0 }
         ]);
         host["Tmpfs"] = json!({ "/tmp": format!("rw,nosuid,nodev,exec,size={TMP},mode=1777") });
-        let mut mounts = vec![mount(&home(id), "/home/workshop", false)];
+        let mut mounts = match req.software_of {
+            Some(of) => vec![
+                mount(&home(of), "/home/workshop", true),
+                mount(&home(id), OWN, false),
+            ],
+            None => vec![mount(&home(id), "/home/workshop", false)],
+        };
         if !kits.is_empty() {
             mounts.push(mount(kits::VOLUME, kits::MOUNT, true));
         }
@@ -191,6 +224,8 @@ struct Open {
     reach: Reach,
     allow: Option<Vec<String>>,
     kits: Vec<String>,
+    software_of: Option<Uuid>,
+    limit: u64,
     meter: Meter,
 }
 
@@ -251,12 +286,16 @@ impl Workshops {
         if req.kits.len() > 30 || !req.kits.iter().all(|k| kits::valid_folder(k)) {
             return Err(RunError::Invalid("The kits asked for are not valid.".into()));
         }
+        if req.software_of == Some(id) {
+            return Err(RunError::Invalid("A program has a home of its own.".into()));
+        }
         let slot = self.slot(id);
         let mut slot = slot.lock().await;
         if let Some(o) = slot.as_ref()
             && o.reach == req.reach
             && o.allow == req.allow
             && o.kits == req.kits
+            && o.software_of == req.software_of
             && sessions.renew(&o.session)
         {
             return Ok(o.session.clone());
@@ -267,10 +306,12 @@ impl Workshops {
             .await
             .map_err(|_| RunError::Busy)?
             .map_err(|_| RunError::Busy)?;
-        docker
-            .create_volume(&home(id), &json!({ "bragnan.sandbox": "workshop" }))
-            .await
-            .map_err(failed("workshop: home not created"))?;
+        for home in [Some(id), req.software_of].into_iter().flatten().map(home) {
+            docker
+                .create_volume(&home, &json!({ "bragnan.sandbox": "workshop" }))
+                .await
+                .map_err(failed("workshop: home not created"))?;
+        }
         if !req.kits.is_empty() {
             docker
                 .create_volume(kits::VOLUME, &json!({ "bragnan.sandbox": "kits" }))
@@ -293,7 +334,7 @@ impl Workshops {
                 Some(runner::open_network(docker, egress, rules, req.out.clone(), &name).await?)
             }
         };
-        let spec = settings.workshop_spec(w, net.as_ref(), id, &req.kits);
+        let spec = settings.workshop_spec(w, net.as_ref(), id, req);
         let container = sessions
             .launch(
                 docker,
@@ -308,7 +349,8 @@ impl Workshops {
                 },
             )
             .await?;
-        let meter = match self.measure(docker, settings, w, id, container).await {
+        let limit = req.limit(w);
+        let meter = match self.measure(docker, settings, w, id, container, limit).await {
             Ok(m) => m,
             Err(e) => {
                 let _ = sessions.close(docker, &session).await;
@@ -320,6 +362,8 @@ impl Workshops {
             reach: req.reach,
             allow: req.allow.clone(),
             kits: req.kits.clone(),
+            software_of: req.software_of,
+            limit,
             meter,
         });
         Ok(session)
@@ -334,6 +378,7 @@ impl Workshops {
         w: &Workshop,
         id: Uuid,
         container: String,
+        limit: u64,
     ) -> Result<Meter, RunError> {
         let spec = settings.keeper_spec(w, &["watch"], json!([mount(&home(id), "/home/workshop", false)]));
         let name = format!("bragnan-sbx-{}", Uuid::new_v4().simple());
@@ -344,7 +389,7 @@ impl Workshops {
             docker.clone(),
             container,
             stream,
-            w.home_bytes,
+            limit,
             w.keep_free_bytes,
             seen.clone(),
             first,
@@ -499,10 +544,10 @@ impl Workshops {
         open: Option<Open>,
     ) {
         let Some(o) = open else { return };
-        let (low, since) = (o.meter.seen.low.load(Ordering::Relaxed), o.meter.since);
+        let (low, since, limit) = (o.meter.seen.low.load(Ordering::Relaxed), o.meter.since, o.limit);
         close(docker, sessions, Some(o)).await;
         if let (true, Ok(w)) = (low, ready(settings)) {
-            let (limit, since) = ((w.home_bytes / 1024).to_string(), since.to_string());
+            let (limit, since) = ((limit / 1024).to_string(), since.to_string());
             match self
                 .keep(docker, settings, w, id, &["trim", &limit, &since])
                 .await
@@ -751,7 +796,14 @@ mod tests {
         let s = settings();
         let w = ready(&s).unwrap_or_else(|e| panic!("{e}"));
         let id = Uuid::nil();
-        let spec = s.workshop_spec(w, None, id, &[]);
+        let req = |software_of| OpenRequest {
+            reach: Reach::Nothing,
+            allow: None,
+            out: None,
+            kits: vec![],
+            software_of,
+        };
+        let spec = s.workshop_spec(w, None, id, &req(None));
         let h = &spec["HostConfig"];
         assert_eq!(spec["Image"], "workshop:test");
         assert_eq!(spec["User"], "65534:65534");
@@ -773,6 +825,27 @@ mod tests {
                 "ReadOnly": false
             }])
         );
+        // The program of an automation: it reads the workshop, and writes in its own home alone.
+        let own = Uuid::max();
+        let program = s.workshop_spec(w, None, own, &req(Some(id)));
+        assert_eq!(program["WorkingDir"], OWN);
+        assert_eq!(
+            program["HostConfig"]["Mounts"],
+            json!([
+                mount(&home(id), "/home/workshop", true),
+                mount(&home(own), OWN, false)
+            ])
+        );
+        for same in [
+            "NetworkMode",
+            "Runtime",
+            "ReadonlyRootfs",
+            "CapDrop",
+            "Memory",
+            "PidsLimit",
+        ] {
+            assert_eq!(program["HostConfig"][same], h[same], "{same}");
+        }
         let keeper = s.keeper_spec(w, &["watch"], json!([mount(&home(id), "/home/workshop", false)]));
         assert_eq!(keeper["HostConfig"]["NetworkMode"], "none");
         assert_eq!(keeper["HostConfig"]["CapDrop"], json!(["ALL"]));

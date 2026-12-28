@@ -354,6 +354,13 @@ impl Process {
             },
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
         };
+        let automations = bragnan_worker::automation_jobs::Tick {
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+            initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
+            envelope: envelope.clone(),
+            tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
+            briefs: cfg.features.has(bragnan_automations::brief::FEATURE),
+        };
         let worker = Worker::new(
             self.queue.clone(),
             WorkerConfig {
@@ -427,13 +434,8 @@ impl Process {
             envelope: envelope.clone(),
             mode: cfg.mode,
         })
-        .register(bragnan_worker::automation_jobs::Tick {
-            sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
-            initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
-            envelope: envelope.clone(),
-            tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
-            briefs: cfg.features.has(bragnan_automations::brief::FEATURE),
-        })
+        .register(bragnan_worker::automation_jobs::Program(automations.clone()))
+        .register(automations)
         .register(bragnan_worker::service_jobs::Events::from_config(
             cfg, envelope, &oauth,
         ))

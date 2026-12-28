@@ -13,6 +13,12 @@ its Conventional Commits.
 - **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
 - The menu of the documentation is sorted by subject.
 
+### Automations
+- **The program of an automation can use your workshop.** Until now it had one minute, no installed software, and could only keep a few notes. It
+  can now use what is installed in your workshop, keep its own files from one run to another, and last up to 30 minutes. It cannot change your
+  workshop, and you still approve it once, with the sites it reaches.
+  ([Workshop](https://github.com/ndnci/bragnan/blob/main/docs/guide/workshop.md))
+
 ### Moving in from another assistant
 - **Bragnan looks at what was found and says what it thinks of it**, in a short message above the list: whether it is fine as a whole, and what will not
   work here as it is. You still choose what to import.

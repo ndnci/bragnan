@@ -347,6 +347,8 @@ pub async fn look(
                 wake_prompt: v.wake_prompt.clone(),
                 max_wakes_per_day: Some(v.max_wakes_per_day),
                 permissions: serde_json::from_value(v.permissions.clone()).unwrap_or_default(),
+                place: v.place,
+                minutes: Some(v.minutes),
             };
             let mut tx = db.scoped(scope).await?;
             // A version the person asked for meanwhile is not replaced by this one.

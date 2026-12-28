@@ -4784,6 +4784,8 @@
         "wake_not_allowed": "ce programme ne peut pas réveiller Bragnan",
         "internet_off": "le bac à sable n’a pas accès à internet",
         "no_sandbox": "pas de bac à sable de code sur cette instance",
+        "no_workshop": "l’atelier est désactivé sur cette instance",
+        "interrupted": "le serveur s’est arrêté avant la fin",
         "sandbox_unavailable": "le bac à sable n’a pas pu être joint",
         "script_invalid": "le bac à sable a refusé le programme",
         "forbidden": "non autorisé sur cette instance"
@@ -4825,6 +4827,12 @@
       "factsLabel": "Ce qu’il peut faire",
       "sites": "Joint :",
       "noSites": "aucun site (pas d’accès à internet)",
+      "place": {
+        "label": "S’exécute :",
+        "sandbox": "dans un espace clos créé pour chaque exécution, pendant une minute au maximum ; il ne conserve que quelques notes",
+        "workshop": "à côté de votre atelier, pendant {minutes, plural, one {# minute} other {# minutes}} au maximum. Il utilise les logiciels qui y sont installés, peut lire ses fichiers sans les modifier et conserve ses propres fichiers.",
+        "workshopOnline": "Il accède aussi aux sites ci-dessus : ce qui se trouve dans votre atelier pourrait leur être envoyé."
+      },
       "wakes": "Réveille Bragnan :",
       "wakesPerDay": "{count, plural, one {au plus une fois par jour} other {au plus # fois par jour}}",
       "noWakes": "jamais",
@@ -12753,7 +12761,7 @@
       "read_automation": "Lit une de vos automatisations : ses réglages, son programme, comment ses dernières exécutions se sont terminées, ce qu’elles ont répondu ou imprimé, et la modification qui attend votre réponse. Il ne change rien.",
       "change_automation": "Modifie le nom, la demande, l’heure ou les mots d’une automatisation, choisit si elle ne vous prévient que du nouveau, ou la met en pause et la réactive. Vous voyez ce qu’elle était et ce qu’elle devient, et approuvez chaque modification avant qu’elle ne soit effectuée. Elle n’approuve jamais un programme et n’accepte jamais pour vous un changement que Bragnan propose.",
       "set_morning_brief": "Définit l’heure et les jours de votre résumé matinal, ce qu’il consulte (calendrier, tâches, rappels, e-mail, la boîte de réception de Bragnan) et ce que vous souhaitez de plus, ou le met en pause. Il y en a un par personne. Vous approuvez chaque modification avant qu’elle ne s’applique, et chaque résumé est une demande à votre modèle. Il ne supprime jamais votre résumé ni son historique : vous le faites sur son écran.",
-      "create_automation_script": "Écrit un petit programme qui surveille quelque chose pour vous, comme un prix, un stock ou de nouvelles offres d’emploi, et qui tourne seul à heures fixes. Il est isolé et n’accède qu’aux sites indiqués. Vous lisez le programme et l’approuvez avant sa première exécution.",
+      "create_automation_script": "Écrit un petit programme qui surveille quelque chose pour vous, comme un prix, un stock ou de nouvelles offres d’emploi, et s’exécute tout seul selon un planning. Il s’exécute de manière isolée et n’accède qu’aux sites listés. Lorsqu’il a besoin de logiciels installés, de fichiers persistants ou de plus d’une minute, il s’exécute à côté de votre atelier, qu’il peut lire sans jamais le modifier. Vous lisez le programme et l’approuvez avant sa première exécution.",
       "create_credential": "Prépare un nouveau compte sur un site : crée un mot de passe solide sur le serveur et garde l’identifiant dans votre coffre. Le modèle ne voit jamais le mot de passe ; il peut seulement le faire remplir sur ce site.",
       "create_reminder": "Vous rappelle quelque chose à l’heure donnée, une fois ou chaque jour, jour ouvré, semaine ou mois. Le rappel arrive dans Rappels, et sur votre téléphone et vos messageries s’ils sont connectés.",
       "create_task": "Ajoute une tâche pour vous, avec des notes, une date, une priorité, une liste, des étiquettes, un rappel ou une tâche parente. Une tâche que vous n’avez pas demandée est seulement proposée : elle attend votre accord dans la boîte de réception.",
@@ -14965,6 +14973,7 @@
       "agent_import_undo": "Annulation de ce qu’une importation a apporté",
       "automations_care": "Recherche d’automatisations à améliorer",
       "automations_care_one": "Examen d’une automatisation",
+      "automations_program": "Exécution du programme d’une automatisation à côté d’un atelier",
       "backups_make": "Sauvegarde des données d’un membre",
       "backups_restore": "Restauration de la sauvegarde d’un membre",
       "apps_publications_check": "Demander au catalogue ce qu’il a décidé",

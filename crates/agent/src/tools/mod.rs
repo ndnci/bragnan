@@ -827,9 +827,9 @@ impl Registry {
         self.sandbox = client.clone();
         let tunnels = self.tunnels.clone();
         let all = client.map(|c| {
-            let mut tools = code::all(c.clone().with_internet(true), tunnels);
+            let mut tools = code::all(c.clone().with_internet(true), tunnels.clone());
             // Script automations run their programs in the same sandbox (ADR-0066).
-            tools.extend(automation_scripts::all(c.clone()));
+            tools.extend(automation_scripts::all(c.clone(), tunnels));
             tools.extend(skill_scripts::all(c));
             tools
         });

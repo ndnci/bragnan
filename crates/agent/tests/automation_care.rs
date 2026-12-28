@@ -56,7 +56,7 @@ impl RunStarter for Starts {
         })
     }
 
-    fn run_script<'a>(&'a self, _scope: Scope, _req: RunRequest) -> ScriptFuture<'a> {
+    fn run_script<'a>(&'a self, _scope: Scope, _req: RunRequest, _beside: Option<Uuid>) -> ScriptFuture<'a> {
         Box::pin(async move { unreachable!("no program runs in these tests") })
     }
 }
@@ -483,6 +483,8 @@ async fn a_program_that_fails_gets_a_version_that_waits() {
         wake_prompt: None,
         max_wakes_per_day: Some(0),
         permissions: vec![],
+        place: Default::default(),
+        minutes: None,
     };
     let mut tx = db.scoped(me).await.unwrap();
     let (a, v1) = scripts::create(&mut tx, &d, &draft, now(), false).await.unwrap();
@@ -643,6 +645,8 @@ async fn the_assistant_changes_when_a_program_runs() {
         wake_prompt: None,
         max_wakes_per_day: Some(0),
         permissions: vec![],
+        place: Default::default(),
+        minutes: None,
     };
     let mut tx = db.scoped(me).await.unwrap();
     let (a, v1) = scripts::create(&mut tx, &d, &draft, now(), false).await.unwrap();

@@ -4784,6 +4784,8 @@
         "wake_not_allowed": "dette programmet kan ikke vekke Bragnan",
         "internet_off": "sandkassen har ingen internettilgang",
         "no_sandbox": "ingen kodesandkasse på denne instansen",
+        "no_workshop": "verkstedet er slått av på denne instansen",
+        "interrupted": "serveren stoppet før den var ferdig",
         "sandbox_unavailable": "sandkassen kunne ikke nås",
         "script_invalid": "sandkassen avviste programmet",
         "forbidden": "ikke tillatt på denne instansen"
@@ -4825,6 +4827,12 @@
       "factsLabel": "Hva den kan gjøre",
       "sites": "Når:",
       "noSites": "ingen nettsted (ingen internettilgang)",
+      "place": {
+        "label": "Kjøres:",
+        "sandbox": "i et lukket rom laget for hver kjøring, i maks ett minutt; det beholder bare noen få notater",
+        "workshop": "ved siden av verkstedet ditt, i maks {minutes, plural, one {# minutt} other {# minutter}}. Det bruker programvaren som er installert der, kan lese filene der uten å endre dem, og beholder egne filer.",
+        "workshopOnline": "Det når også nettstedene ovenfor: det som er i verkstedet ditt, kan bli sendt til dem."
+      },
       "wakes": "Vekker Bragnan:",
       "wakesPerDay": "{count, plural, one {høyst én gang om dagen} other {høyst # ganger om dagen}}",
       "noWakes": "aldri",
@@ -12753,7 +12761,7 @@
       "read_automation": "Leser én av automatiseringene dine: innstillingene, programmet, hvordan de siste kjøringene endte, hva de svarte eller skrev ut, og endringen som venter på svaret ditt. Den endrer ingenting.",
       "change_automation": "Endrer navnet, forespørselen, tiden eller ordene til en automasjon, enten du bare hører om det som er nytt, eller setter den på pause og slår den på igjen. Du ser hva den var og hva den blir, og godkjenner hver endring før den blir gjort. Den godkjenner aldri et program og godtar aldri en endring som Bragnan foreslår for deg.",
       "set_morning_brief": "Setter tid og dager for morgenbriefingen, hva den ser på (kalender, oppgaver, påminnelser, e-post, innboksen til Bragnan) og hva du ønsker mer, eller setter den på pause. Det er én per person. Du godkjenner hver endring før den trer i kraft, og hver brief er en forespørsel til modellen din. Den fjerner aldri briefen eller historikken: du gjør det på skjermen.",
-      "create_automation_script": "Skriver et lite program som overvåker noe for deg, for eksempel en pris, en aksje eller nye jobbtilbud, og kjører av seg selv på en tidsplan. Det kjører isolert og når bare nettstedene som er oppført. Du leser programmet og godkjenner det før det noen gang kjører.",
+      "create_automation_script": "Skriver et lite program som overvåker noe for deg, for eksempel en pris, en lagerbeholdning eller nye jobbtilbud, og kjører av seg selv etter en tidsplan. Det kjører isolert og når bare nettstedene som er oppført. Når det trenger installert programvare, filer som blir liggende eller mer enn ett minutt, kjører det ved siden av verkstedet ditt, som det kan lese og aldri endre. Du leser programmet og godkjenner det før det noen gang kjører.",
       "create_credential": "Forbereder en ny konto på et nettsted: lager et sterkt passord på serveren og holder påloggingen i hvelvet ditt. Modellen ser aldri passordet; den kan bare få det fylt inn på det nettstedet.",
       "create_reminder": "Minner deg på noe på det tidspunktet du gir, én gang eller hver dag, ukedag, uke eller måned. Det kommer under Påminnelser, og på telefonen og chatter når de er tilkoblet.",
       "create_task": "Legger til en oppgave for deg, med notater, en dato, en prioritet, en liste, etiketter, en påminnelse eller en overordnet oppgave. En oppgave du ikke ba om blir bare foreslått: den venter i innboksen din til du godtar den.",
@@ -14965,6 +14973,7 @@
       "agent_import_undo": "Tar bort det en import brakte",
       "automations_care": "Ser etter automatiseringer å forbedre",
       "automations_care_one": "Ser over en automatisering",
+      "automations_program": "Kjører programmet for en automatisering ved siden av et verksted",
       "backups_make": "Sikkerhetskopierer et medlems data",
       "backups_restore": "Setter tilbake et medlems sikkerhetskopi",
       "apps_publications_check": "Forespørsel til katalogen om hva den bestemte",

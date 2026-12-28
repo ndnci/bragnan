@@ -386,6 +386,7 @@ impl Tool for Run {
                     allow: crate::sandbox_features::read_sites(&ctx.db, ctx.scope).await?,
                     out: crate::ways::of_program(&ctx, self.tunnels.as_ref()).await?,
                     kits: Vec::new(),
+                    software_of: None,
                 }
             } else {
                 OFFLINE

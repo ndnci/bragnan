@@ -4784,6 +4784,8 @@
         "wake_not_allowed": "tämä ohjelma ei saa herättää Bragnania",
         "internet_off": "hiekkalaatikolla ei ole internetyhteyttä",
         "no_sandbox": "tässä instanssissa ei ole koodihiekkalaatikkoa",
+        "no_workshop": "verstas on poistettu käytöstä tässä instanssissa",
+        "interrupted": "palvelin pysähtyi ennen sen päättymistä",
         "sandbox_unavailable": "hiekkalaatikkoon ei saatu yhteyttä",
         "script_invalid": "hiekkalaatikko hylkäsi ohjelman",
         "forbidden": "ei sallittu tässä instanssissa"
@@ -4825,6 +4827,12 @@
       "factsLabel": "Mitä se saa tehdä",
       "sites": "Tavoittaa:",
       "noSites": "ei sivustoa (ei internetyhteyttä)",
+      "place": {
+        "label": "Suorituspaikka:",
+        "sandbox": "suljetussa tilassa, joka luodaan jokaista suoritusta varten, enintään yhden minuutin ajan; se säilyttää vain muutaman muistiinpanon",
+        "workshop": "verstaasi vieressä, enintään {minutes, plural, one {# minuutin} other {# minuutin}} ajan. Se käyttää siellä asennettua ohjelmistoa, voi lukea sen tiedostoja niitä muuttamatta ja säilyttää omia tiedostojaan.",
+        "workshopOnline": "Se tavoittaa myös yllä olevat sivustot: verstaassasi olevaa sisältöä voitaisiin lähettää niille."
+      },
       "wakes": "Herättää Bragnan:",
       "wakesPerDay": "{count, plural, one {enintään kerran päivässä} other {enintään # kertaa päivässä}}",
       "noWakes": "ei koskaan",
@@ -12753,7 +12761,7 @@
       "read_automation": "Lukee yhden automaatiosi: sen asetukset, ohjelman, miten sen viimeisimmät suoritukset päättyivät, mitä ne vastasivat tai tulostivat, ja muutoksen, joka odottaa vastaustasi. Se ei muuta mitään.",
       "change_automation": "Muuttaa automaation nimeä, pyyntöä, aikaa tai sanoja, riippumatta siitä, kuuletko vain uudesta, vai keskeytätkö sen ja käynnistät sen uudelleen. Näet, mikä se oli ja mikä siitä tulee, ja hyväksyt jokaisen muutoksen ennen kuin se tehdään. Se ei koskaan hyväksy ohjelmaa eikä koskaan hyväksy puolestasi muutosta, jota Bragnan ehdottaa.",
       "set_morning_brief": "Asettaa aamukatsauksesi ajan ja päivät, mitä se tarkastelee (kalenteri, tehtävät, muistutukset, sähköposti, Bragnanin saapuneet) ja mitä haluat lisää, tai keskeyttää sen. Jokaisella on oma. Hyväksyt jokaisen muutoksen ennen sen voimaantuloa, ja jokainen brief on pyyntö mallillesi. Se ei koskaan poista briefiäsi tai sen historiaa: sinä teet sen sen näytöllä.",
-      "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee jotain puolestasi, kuten hintaa, osaketta tai uusia työtarjouksia, ja suorittaa itsestään aikataulun mukaan. Se toimii eristettynä ja tavoittaa vain listatut sivustot. Luet ohjelman ja hyväksyt sen ennen kuin se koskaan suoritetaan.",
+      "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee puolestasi jotakin, kuten hintaa, varastoa tai uusia työpaikkailmoituksia, ja joka suoritetaan automaattisesti aikataulun mukaan. Se suoritetaan eristettynä ja tavoittaa vain luetellut sivustot. Kun se tarvitsee asennettua ohjelmistoa, pysyviä tiedostoja tai yli minuutin aikaa, se suoritetaan verstaasi vieressä, jota se voi lukea mutta ei koskaan muuttaa. Luet ohjelman ja hyväksyt sen ennen kuin se suoritetaan.",
       "create_credential": "Valmistelee uuden tilin sivustolla: luo vahvan salasanan palvelimella ja säilyttää kirjautumistiedot holvissasi. Malli ei koskaan näe salasanaa; se voi vain täyttää sen kyseisellä sivustolla.",
       "create_reminder": "Muistuttaa sinua jostakin antamallasi ajalla, kerran tai joka päivä, arkipäivä, viikko tai kuukausi. Se saapuu Muistutuksiin sekä puhelimeesi ja keskusteluihisi, kun ne on yhdistetty.",
       "create_task": "Lisää tehtävän puolestasi, muistiinpanoilla, päivämäärällä, prioriteetilla, listalla, tunnisteilla, muistutuksella tai ylätehtävällä. Tehtävä, jota et pyytänyt, on vain ehdotus: se odottaa saapuneissa-kansiossasi, kunnes hyväksyt sen.",
@@ -14965,6 +14973,7 @@
       "agent_import_undo": "Poistetaan tuonnin tuomat tiedot",
       "automations_care": "Etsitään parannettavia automaatioita",
       "automations_care_one": "Automaation tarkkailu",
+      "automations_program": "Automaatio-ohjelman suorittaminen verstaan ohella",
       "backups_make": "Varmuuskopioidaan jäsenen tiedot",
       "backups_restore": "Palautetaan jäsenen varmuuskopio",
       "apps_publications_check": "Kysytään luettelolta, mitä se päätti",

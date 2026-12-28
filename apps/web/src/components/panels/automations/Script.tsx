@@ -48,6 +48,11 @@ function Facts({ v }: { v: AutomationScript }) {
         {v.sites.length > 0 ? v.sites.join(", ") : t("noSites")}
       </li>
       <li>
+        <span className="text-muted">{t("place.label")} </span>
+        {v.place === "workshop" ? t("place.workshop", { minutes: v.minutes }) : t("place.sandbox")}
+        {v.place === "workshop" && v.sites.length > 0 && ` ${t("place.workshopOnline")}`}
+      </li>
+      <li>
         <span className="text-muted">{t("wakes")} </span>
         {v.max_wakes_per_day > 0 ? t("wakesPerDay", { count: v.max_wakes_per_day }) : t("noWakes")}
       </li>

@@ -25,7 +25,7 @@ use uuid::Uuid;
 
 use bragnan_sandbox::{RunRequest, RunResult};
 
-use crate::script::{self, End};
+use crate::script::{self, End, Place};
 use crate::{
     Action, CatchUp, Concurrency, MAX_RUNS_PER_HOUR, Schedule, from_jiff, render_title, schedule, to_jiff,
 };
@@ -43,6 +43,11 @@ const BODY: usize = 2000;
 /// The pass of every minute, asked for at once when words start something.
 pub const TICK_KIND: &str = "automations.tick";
 
+/// The job of a program that may take long (ADR-0234).
+pub const PROGRAM_KIND: &str = "automations.program";
+/// After its time and this long, a program that said nothing is taken for lost: the server restarted, most often.
+const LOST_AFTER: Duration = Duration::minutes(15);
+
 pub type StartFuture<'a> = Pin<Box<dyn Future<Output = Result<Uuid, Error>> + Send + 'a>>;
 pub type ScriptFuture<'a> = Pin<Box<dyn Future<Output = Result<RunResult, Error>> + Send + 'a>>;
 
@@ -56,11 +61,17 @@ pub trait RunStarter: Send + Sync {
         true
     }
 
+    /// Gives a run a job of its own ([`PROGRAM_KIND`]), which calls [`apart`].
+    fn run_apart<'a>(&'a self, _run: Uuid) -> Pin<Box<dyn Future<Output = Result<(), Error>> + Send + 'a>> {
+        Box::pin(async { Ok(()) })
+    }
+
     /// Runs a script automation's program in the code sandbox. The request names the approved
     /// sites; the implementation narrows them to what the instance allows. Errors:
     /// `Unavailable` (try again), `RateLimited` (busy), `Forbidden` with a field error naming why
     /// it cannot run here (`sandbox:missing`, `sandbox:internet_off`), `Validation`.
-    fn run_script<'a>(&'a self, _scope: Scope, _req: RunRequest) -> ScriptFuture<'a> {
+    /// `beside`: the automation whose program runs beside its person's workshop, with its own files (ADR-0234).
+    fn run_script<'a>(&'a self, _scope: Scope, _req: RunRequest, _beside: Option<Uuid>) -> ScriptFuture<'a> {
         Box::pin(async {
             Err(Error {
                 kind: ErrorKind::Forbidden,
@@ -320,6 +331,8 @@ enum Outcome {
         notification_id: Option<Uuid>,
     },
     Started(Uuid),
+    /// A program that may take long: it runs in a job of its own, and nothing else waits for it.
+    Apart,
     Skip(&'static str),
     Cancel(&'static str),
     /// Try again later without counting an attempt (busy, or too many agent runs right now).
@@ -606,7 +619,13 @@ async fn run_one(
             }
             start_agent(pool, starter, c, text).await
         }
-        Action::Script => run_script(db, starter, c, now).await,
+        Action::Script => match approved_script(pool, c).await? {
+            // Its files are in one place: one at a time, whatever the automation says.
+            Some(s) if s.place == Place::Workshop && running > 0 => Ok(Outcome::Later("busy")),
+            Some(s) if s.place == Place::Workshop => Ok(Outcome::Apart),
+            Some(s) => run_script(db, starter, c, s, now).await,
+            None => Ok(Outcome::Cancel("not_approved")),
+        },
     }
 }
 
@@ -693,6 +712,25 @@ struct ApprovedScript {
     sites: Vec<String>,
     wake_prompt: Option<String>,
     max_wakes_per_day: i16,
+    place: Place,
+    minutes: i16,
+}
+
+/// The version that the person approved. Nothing runs before (defence in depth: such runs are never queued by the
+/// schedule, and "Run now" refuses them).
+async fn approved_script(pool: &PgPool, c: &Claimed) -> Result<Option<ApprovedScript>, Error> {
+    let Some(script_id) = c.script_id else {
+        return Ok(None);
+    };
+    sqlx::query_as(
+        "SELECT version, language, code, sites, wake_prompt, max_wakes_per_day, place, minutes FROM automation_scripts
+         WHERE id = $1 AND automation_id = $2 AND status = 'approved'",
+    )
+    .bind(script_id)
+    .bind(c.automation_id)
+    .fetch_optional(pool)
+    .await
+    .map_err(db_err)
 }
 
 /// What the assistant reads when a program wakes it: the approved request, then the program's
@@ -745,37 +783,22 @@ async fn run_script(
     db: &Db,
     starter: &dyn RunStarter,
     c: &Claimed,
+    s: ApprovedScript,
     now: OffsetDateTime,
 ) -> Result<Outcome, Error> {
     let pool = db.system();
-    // Nothing runs before the person approved a version (defence in depth: such runs are never
-    // queued by the schedule, and "Run now" refuses them).
-    let Some(script_id) = c.script_id else {
-        return Ok(Outcome::Cancel("not_approved"));
-    };
-    let approved: Option<ApprovedScript> = sqlx::query_as(
-        "SELECT version, language, code, sites, wake_prompt, max_wakes_per_day FROM automation_scripts
-         WHERE id = $1 AND automation_id = $2 AND status = 'approved'",
-    )
-    .bind(script_id)
-    .bind(c.automation_id)
-    .fetch_optional(pool)
-    .await
-    .map_err(db_err)?;
-    let Some(s) = approved else {
-        return Ok(Outcome::Cancel("not_approved"));
-    };
     let input = json!({
         "trigger": c.trigger,
         "scheduled_for": c.scheduled_for.format(&time::format_description::well_known::Rfc3339).unwrap_or_default(),
         "data": c.input,
     });
-    let req = script::request(&s.language, &s.code, &s.sites, &c.script_state, &input);
+    let req = script::request(&s.language, &s.code, &s.sites, &c.script_state, &input, s.minutes);
+    let beside = (s.place == Place::Workshop).then_some(c.automation_id);
     let owner = Scope {
         tenant_id: c.tenant_id,
         user_id: c.user_id,
     };
-    let result = match starter.run_script(owner, req).await {
+    let result = match starter.run_script(owner, req, beside).await {
         Ok(r) => r,
         Err(e) if e.kind == ErrorKind::RateLimited => return Ok(Outcome::Later("sandbox_busy")),
         Err(e) if e.kind == ErrorKind::Unavailable => {
@@ -789,6 +812,7 @@ async fn run_script(
                 .unwrap_or_else(|| "forbidden".into());
             let code = match code.as_str() {
                 "missing" => "no_sandbox",
+                "no_workshop" => "no_workshop",
                 "internet_off" => "internet_off",
                 _ => "forbidden",
             };
@@ -799,7 +823,7 @@ async fn run_script(
     let reading = match script::read(&result) {
         Ok(r) => r,
         Err(code) => {
-            let outside = result.network.iter().any(|d| d.refused.is_none());
+            let outside = script::reached(&result);
             record_script(pool, c.id, s.version, None, &script::log_of(&result), outside).await?;
             return Ok(Outcome::Fail(code.into()));
         }
@@ -914,7 +938,16 @@ pub async fn execute(db: &Db, starter: &dyn RunStarter, now: OffsetDateTime) -> 
     if claimed.is_empty() {
         return Ok(stats);
     }
-    let rows: Vec<Claimed> = sqlx::query_as(
+    for c in claimed_runs(pool, &claimed).await? {
+        let outcome = run_one(db, starter, &c, now).await?;
+        settle(db, starter, &c, outcome, now, &mut stats).await?;
+    }
+    Ok(stats)
+}
+
+/// Runs, as they are when they are executed.
+async fn claimed_runs(pool: &PgPool, ids: &[Uuid]) -> Result<Vec<Claimed>, Error> {
+    sqlx::query_as(
         "SELECT r.id, r.tenant_id, r.user_id, r.automation_id, r.trigger, r.scheduled_for, r.attempt, r.input,
                 a.name, a.goal, a.workspace_id, a.status, a.action, a.action_config, a.concurrency, a.max_attempts,
                 a.monthly_budget_micros, a.timezone, u.disabled_at IS NOT NULL AS disabled,
@@ -926,45 +959,93 @@ pub async fn execute(db: &Db, starter: &dyn RunStarter, now: OffsetDateTime) -> 
               JOIN roles ro ON ro.id = u.role_id
          WHERE r.id = ANY ($1) ORDER BY r.next_attempt_at",
     )
-    .bind(&claimed)
+    .bind(ids)
     .fetch_all(pool)
     .await
+    .map_err(db_err)
+}
+
+/// Runs the program of a run that was given a job of its own ([`Outcome::Apart`]). One that is no longer
+/// waiting for it (given up, or already done) is left alone.
+pub async fn apart(db: &Db, starter: &dyn RunStarter, run: Uuid) -> Result<(), Error> {
+    let pool = db.system();
+    let waits: Option<Uuid> = sqlx::query_scalar(
+        "UPDATE automation_runs SET apart = 'running' WHERE id = $1 AND status = 'running' AND apart = 'waiting' RETURNING id",
+    )
+    .bind(run)
+    .fetch_optional(pool)
+    .await
     .map_err(db_err)?;
-    for c in rows {
-        let outcome = run_one(db, starter, &c, now).await?;
-        let (status, code, next, run_id, task_id, notification_id, finished, started) = match outcome {
-            Outcome::Done {
-                task_id,
-                notification_id,
-            } => {
-                stats.succeeded += 1;
-                ("succeeded", None, now, None, task_id, notification_id, true, true)
-            }
-            Outcome::Started(run) => {
-                stats.started += 1;
-                ("running", None, now, Some(run), None, None, false, true)
-            }
-            Outcome::Skip(r) => {
-                stats.skipped += 1;
-                ("skipped", Some(r.to_owned()), now, None, None, None, true, false)
-            }
-            Outcome::Cancel(r) => {
-                stats.skipped += 1;
-                (
-                    "cancelled",
-                    Some(r.to_owned()),
-                    now,
-                    None,
-                    None,
-                    None,
-                    true,
-                    false,
-                )
-            }
-            Outcome::Later(r) => {
-                // Not an attempt: give it back.
-                sqlx::query(
-                    "UPDATE automation_runs SET attempt = attempt - 1, lease_until = NULL, next_attempt_at = $2, error_code = $3
+    let Some(id) = waits else { return Ok(()) };
+    for c in claimed_runs(pool, &[id]).await? {
+        let outcome = match approved_script(pool, &c).await? {
+            _ if c.disabled => Outcome::Cancel("user_disabled"),
+            _ if !c.allowed => Outcome::Cancel("role"),
+            Some(s) => run_script(db, starter, &c, s, OffsetDateTime::now_utc()).await?,
+            None => Outcome::Cancel("not_approved"),
+        };
+        settle(
+            db,
+            starter,
+            &c,
+            outcome,
+            OffsetDateTime::now_utc(),
+            &mut Stats::default(),
+        )
+        .await?;
+    }
+    Ok(())
+}
+
+/// Writes how a run went, and what comes next.
+async fn settle(
+    db: &Db,
+    starter: &dyn RunStarter,
+    c: &Claimed,
+    outcome: Outcome,
+    now: OffsetDateTime,
+    stats: &mut Stats,
+) -> Result<(), Error> {
+    let pool = db.system();
+    let apart = matches!(outcome, Outcome::Apart);
+    let (status, code, next, run_id, task_id, notification_id, finished, started) = match outcome {
+        Outcome::Done {
+            task_id,
+            notification_id,
+        } => {
+            stats.succeeded += 1;
+            ("succeeded", None, now, None, task_id, notification_id, true, true)
+        }
+        Outcome::Started(run) => {
+            stats.started += 1;
+            ("running", None, now, Some(run), None, None, false, true)
+        }
+        Outcome::Apart => {
+            stats.started += 1;
+            ("running", None, now, None, None, None, false, true)
+        }
+        Outcome::Skip(r) => {
+            stats.skipped += 1;
+            ("skipped", Some(r.to_owned()), now, None, None, None, true, false)
+        }
+        Outcome::Cancel(r) => {
+            stats.skipped += 1;
+            (
+                "cancelled",
+                Some(r.to_owned()),
+                now,
+                None,
+                None,
+                None,
+                true,
+                false,
+            )
+        }
+        Outcome::Later(r) => {
+            // Not an attempt: give it back.
+            sqlx::query(
+                    "UPDATE automation_runs SET attempt = attempt - 1, lease_until = NULL, next_attempt_at = $2, error_code = $3,
+                            status = 'queued', apart = NULL
                      WHERE id = $1",
                 )
                 .bind(c.id)
@@ -973,44 +1054,45 @@ pub async fn execute(db: &Db, starter: &dyn RunStarter, now: OffsetDateTime) -> 
                 .execute(pool)
                 .await
                 .map_err(db_err)?;
-                continue;
-            }
-            Outcome::Retry(code) if c.attempt < c.max_attempts => {
-                stats.retried += 1;
-                (
-                    "queued",
-                    Some(code),
-                    now + backoff(c.attempt),
-                    None,
-                    None,
-                    None,
-                    false,
-                    false,
-                )
-            }
-            Outcome::Retry(code) | Outcome::Fail(code) => {
-                stats.failed += 1;
-                notify_owner(
-                    pool,
-                    &c,
-                    "automation.failed",
-                    c.name.clone(),
-                    Some(code.clone()),
-                    Priority::Normal,
-                    format!("automation.failed:{}", c.id),
-                )
-                .await?;
-                ("failed", Some(code), now, None, None, None, true, false)
-            }
-        };
-        // `create_task` already recorded its success with the task.
-        sqlx::query(
+            return Ok(());
+        }
+        Outcome::Retry(code) if c.attempt < c.max_attempts => {
+            stats.retried += 1;
+            (
+                "queued",
+                Some(code),
+                now + backoff(c.attempt),
+                None,
+                None,
+                None,
+                false,
+                false,
+            )
+        }
+        Outcome::Retry(code) | Outcome::Fail(code) => {
+            stats.failed += 1;
+            notify_owner(
+                pool,
+                c,
+                "automation.failed",
+                c.name.clone(),
+                Some(code.clone()),
+                Priority::Normal,
+                format!("automation.failed:{}", c.id),
+            )
+            .await?;
+            ("failed", Some(code), now, None, None, None, true, false)
+        }
+    };
+    // `create_task` already recorded its success with the task.
+    sqlx::query(
             "UPDATE automation_runs SET
                 status = CASE WHEN status = 'succeeded' THEN status ELSE $2::automation_run_status END,
                 error_code = $3, next_attempt_at = $4, lease_until = NULL,
                 run_id = COALESCE($5, run_id), task_id = COALESCE($6, task_id), notification_id = COALESCE($7, notification_id),
                 finished_at = CASE WHEN $8 THEN COALESCE(finished_at, $9) ELSE finished_at END,
-                started_at = CASE WHEN $10 THEN COALESCE(started_at, $9) ELSE started_at END
+                started_at = CASE WHEN $10 THEN COALESCE(started_at, $9) ELSE started_at END,
+                apart = CASE WHEN $11 THEN 'waiting' END
              WHERE id = $1",
         )
         .bind(c.id)
@@ -1023,22 +1105,26 @@ pub async fn execute(db: &Db, starter: &dyn RunStarter, now: OffsetDateTime) -> 
         .bind(finished)
         .bind(now)
         .bind(started)
+        .bind(apart)
         .execute(pool)
         .await
         .map_err(db_err)?;
-        if status == "failed" {
-            pause_when_hopeless(pool, c.automation_id, c.user_id, &c.name, now).await?;
-        }
-        if started {
-            sqlx::query("UPDATE automations SET last_run_at = $2 WHERE id = $1")
-                .bind(c.automation_id)
-                .bind(now)
-                .execute(pool)
-                .await
-                .map_err(db_err)?;
-        }
+    if status == "failed" {
+        pause_when_hopeless(pool, c.automation_id, c.user_id, &c.name, now).await?;
     }
-    Ok(stats)
+    if started {
+        sqlx::query("UPDATE automations SET last_run_at = $2 WHERE id = $1")
+            .bind(c.automation_id)
+            .bind(now)
+            .execute(pool)
+            .await
+            .map_err(db_err)?;
+    }
+    if apart {
+        // Last: its job may start at once.
+        starter.run_apart(c.id).await?;
+    }
+    Ok(())
 }
 
 /// An automation that keeps failing is paused: after [`FAILURES`] in a row over at least
@@ -1129,6 +1215,55 @@ pub async fn stop_following(pool: &PgPool, id: Uuid, now: OffsetDateTime) -> Res
 
 // ── 4. Agent run outcomes ───────────────────────────────────────────────────
 
+/// Programs that ran apart and never ended: said once, and never started again by themselves.
+async fn lost(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error> {
+    let gone: Vec<(Uuid, Uuid, Uuid, String)> = sqlx::query_as(
+        "UPDATE automation_runs r SET status = 'failed', error_code = 'interrupted', finished_at = $1, apart = NULL
+         FROM automations a LEFT JOIN automation_scripts s ON s.id = a.script_id
+         WHERE a.id = r.automation_id AND r.status = 'running' AND r.apart IS NOT NULL
+           AND r.started_at < $1 - $2 - make_interval(mins => coalesce(s.minutes, 30))
+         RETURNING r.id, r.automation_id, r.user_id, a.name",
+    )
+    .bind(now)
+    .bind(LOST_AFTER)
+    .fetch_all(pool)
+    .await
+    .map_err(db_err)?;
+    let n = gone.len() as u64;
+    for (id, automation, user, name) in gone {
+        failed(pool, id, automation, user, &name, Some("interrupted".into()), now).await?;
+    }
+    Ok(n)
+}
+
+/// Tells the person that a run failed, and pauses an automation that keeps failing.
+async fn failed(
+    pool: &PgPool,
+    id: Uuid,
+    automation: Uuid,
+    user: Uuid,
+    name: &str,
+    code: Option<String>,
+    now: OffsetDateTime,
+) -> Result<(), Error> {
+    bragnan_notify::notify_system(
+        pool,
+        New {
+            user_id: user,
+            kind: "automation.failed",
+            title: name.to_owned(),
+            body: code,
+            subject: json!({ "kind": "automation", "id": automation }),
+            priority: Priority::Normal,
+            group_key: Some(format!("automation:{automation}")),
+            dedup_key: Some(format!("automation.failed:{id}")),
+        },
+    )
+    .await?;
+    pause_when_hopeless(pool, automation, user, name, now).await?;
+    Ok(())
+}
+
 pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error> {
     type Row = (Uuid, Uuid, Uuid, String, String, i64, Option<String>, bool);
     let done: Vec<Row> = sqlx::query_as(
@@ -1198,24 +1333,10 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
             }
         }
         if status == "failed" {
-            bragnan_notify::notify_system(
-                pool,
-                New {
-                    user_id: user,
-                    kind: "automation.failed",
-                    title: name.clone(),
-                    body: code,
-                    subject: json!({ "kind": "automation", "id": automation }),
-                    priority: Priority::Normal,
-                    group_key: Some(format!("automation:{automation}")),
-                    dedup_key: Some(format!("automation.failed:{id}")),
-                },
-            )
-            .await?;
-            pause_when_hopeless(pool, automation, user, &name, now).await?;
+            failed(pool, id, automation, user, &name, code, now).await?;
         }
     }
-    Ok(n)
+    Ok(n + lost(pool, now).await?)
 }
 
 /// One full pass.
