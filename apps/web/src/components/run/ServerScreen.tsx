@@ -10,6 +10,7 @@ import {
   IconChevronDown,
   IconHistory,
 } from "@tabler/icons-react";
+import { Unfold } from "@/components/Unfold";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { useOffered } from "@/lib/access";
@@ -53,16 +54,14 @@ export function ServerScreens({ screens }: { screens: readonly ScreenStep[] }) {
   return (
     <div className="flex flex-col gap-2" data-testid="server-screens" data-page>
       {earlier > 0 && (
-        <Button
-          size="compact-xs"
-          variant="subtle"
+        <Unfold
           className="self-start"
           leftSection={<IconHistory size={14} aria-hidden="true" />}
-          aria-expanded={all}
-          onClick={() => setAll(!all)}
+          open={all}
+          onToggle={() => setAll(!all)}
         >
           {t("earlier", { count: earlier })}
-        </Button>
+        </Unfold>
       )}
       {/* Hidden and not taken away, in their order: a frame that moves in the page starts again. */}
       {screens.map((s) => (

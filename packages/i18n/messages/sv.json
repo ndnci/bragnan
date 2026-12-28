@@ -8514,6 +8514,7 @@
     "keyIn": "Nyckel sparas i ditt valv, i",
     "checked": {
       "ok": "{name} svarar och accepterar nyckeln",
+      "corrected": "{name} fungerar. Bragnan korrigerade hur dess nyckel skickas",
       "answers": "{name} svarar. Ingenting på denna adress anger om nyckeln är rätt: ange en testadress i Redigera för att ta reda på det.",
       "failed": "{name}: {reason}"
     },
@@ -8563,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "API:t avvisade denna nyckel.",
+      "refusedAsSent": "API:et avvisade denna nyckel: den är felaktig eller har gått ut, eller så vill API:et att den skickas på ett annat sätt. Jämför ”{label}” med dess dokumentation.",
       "login_needed": "Detta API behöver ett användarnamn och ett lösenord: välj en inloggning.",
       "empty_key": "Detta objekt innehåller ingen nyckel.",
       "not_a_header": "Denna nyckel har tecken som inte kan skickas.",

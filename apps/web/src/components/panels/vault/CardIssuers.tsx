@@ -409,7 +409,7 @@ function CredentialFields({
                 autosize
                 minRows={3}
                 maxRows={8}
-                className="font-mono"
+                classNames={{ input: "font-mono" }}
                 onChange={(e) => onChange(f.key, e.currentTarget.value)}
               />
             );
