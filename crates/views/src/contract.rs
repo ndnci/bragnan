@@ -79,6 +79,9 @@ fn shape(schema: &'static Value, depth: usize) -> String {
                 // A branch of a tree holds branches.
                 let of = if key == "items" && inner["items"]["$ref"] == "#/$defs/branch" && depth > 1 {
                     "[…]".to_owned()
+                } else if key == "asks" {
+                    // Told once, where the fields are all there is.
+                    "[a field of form]".to_owned()
                 } else {
                     shape(inner, depth + 1)
                 };

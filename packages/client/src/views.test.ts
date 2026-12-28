@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import { parseMarkdown, type Block } from "./markdown";
 import { fillIn, writeNumber } from "./measure";
 import {
+  answersAsMessage,
+  askedBy,
   chartPoints,
+  givenFor,
+  lacking,
   misfit,
   readView,
   quantitiesAsMessage,
@@ -19,6 +23,32 @@ const block = (name: string, body: unknown, closed = true): Extract<Block, { kin
   lang: `view:${name}`,
   text: typeof body === "string" ? body : JSON.stringify(body),
   closed,
+});
+
+describe("an answer that needs something", () => {
+  const options = [
+    { label: "I give you my email", asks: [{ label: "Email", type: "text" as const }] },
+    { label: "Next week", asks: [{ label: "Which day?", type: "date" as const, required: false }] },
+    { label: "Later" },
+  ];
+
+  it("waits for it, unless the assistant says that it is not needed", () => {
+    expect(askedBy(options, ["Later"])).toEqual([]);
+    const fields = askedBy(options, ["I give you my email"]);
+    expect(lacking(fields, {})).toBe(true);
+    expect(lacking(fields, { 0: "  " })).toBe(true);
+    expect(lacking(fields, { 0: "ada@example.test" })).toBe(false);
+    expect(lacking(askedBy(options, ["Next week"]), {})).toBe(false);
+  });
+
+  it("leaves with what was given", () => {
+    const fields = askedBy(options, ["I give you my email"]);
+    const said = { yes: "Yes", no: "No" };
+    expect(answersAsMessage("I give you my email", givenFor(fields, { 0: "ada@example.test" }), said)).toBe(
+      "I give you my email\nEmail: ada@example.test",
+    );
+    expect(answersAsMessage("Later", [], said)).toBe("Later");
+  });
 });
 
 describe("what an answer shows besides text", () => {

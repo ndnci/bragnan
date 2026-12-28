@@ -28,10 +28,19 @@ import type {
 } from "@bragnan/client/views";
 import { niceStep } from "@bragnan/client/chart";
 import { namedValues } from "@bragnan/client/live";
-import { advisedFirst, answersAsMessage, fieldOptions, type FormValue, IN_VIEW } from "@bragnan/client/views";
+import {
+  advisedFirst,
+  answersAsMessage,
+  askedBy,
+  fieldOptions,
+  type FormValue,
+  givenFor,
+  IN_VIEW,
+  lacking,
+} from "@bragnan/client/views";
 import { IconCheck, IconRestore, IconSend, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MultiSelect, Select } from "../../Select";
 import { DisabledReason, SubmitButton } from "../../Explain";
 import { Came, useSend } from "../useSend";
@@ -147,19 +156,11 @@ export function Form({ title, text, submit, actions, fields }: FormView) {
   const [sent, setSent] = useState(false);
   /** Changes with each new start: the fields forget what was typed. */
   const [round, setRound] = useState(0);
-  const empty = (v: FormValue | undefined) =>
-    v === undefined || v === "" || (Array.isArray(v) && v.length === 0);
-  const missing = fields.some((f, i) => f.required && f.type !== "switch" && empty(values[i]));
+  const missing = lacking(fields, values);
   const said = { yes: t("yes"), no: t("no") };
   const tell = () => {
     setSent(true);
-    ask?.(
-      answersAsMessage(
-        title,
-        fields.map((f, i) => [f.label, values[i] ?? (f.type === "switch" ? false : "")]),
-        said,
-      ),
-    );
+    ask?.(answersAsMessage(title, givenFor(fields, values), said));
   };
   const buttons = actions ?? [{ label: submit ?? t("send"), call: undefined }];
   const off = (call: ApiCall | undefined) => {
@@ -263,7 +264,15 @@ export function Form({ title, text, submit, actions, fields }: FormView) {
 /** Beside what the assistant advises. */
 function Advised() {
   const t = useTranslations("views");
-  return <span className="ms-2 text-xs font-semibold text-accent">{t("recommended")}</span>;
+  // Whole on the next line when there is no room beside the answer: the space before it is then not drawn.
+  return (
+    <>
+      {" "}
+      <span className="inline-block text-xs font-semibold whitespace-nowrap text-accent">
+        {t("recommended")}
+      </span>
+    </>
+  );
 }
 
 /**
@@ -347,10 +356,13 @@ function InView({
 function Field({
   field,
   value,
+  autoFocus,
   onChange,
 }: {
   field: FormField;
   value: FormValue | undefined;
+  /** The person just pressed the answer that asks for it: they write at once. */
+  autoFocus?: boolean;
   onChange: (value: FormValue) => void;
 }) {
   const t = useTranslations("views");
@@ -369,6 +381,7 @@ function Field({
       return (
         <Textarea
           {...common}
+          autoFocus={autoFocus}
           autosize
           minRows={2}
           maxRows={8}
@@ -432,6 +445,7 @@ function Field({
       return (
         <TextInput
           {...common}
+          autoFocus={autoFocus}
           type={field.type === "date" ? "date" : "text"}
           value={text}
           onChange={(e) => onChange(e.currentTarget.value)}
@@ -443,22 +457,47 @@ function Field({
 /** One question with answers to press. */
 export function Choices({ question, many = false, options, other = false }: ChoicesView) {
   const t = useTranslations("views");
+  const tc = useTranslations("common");
   const { ask, asking } = useAnswer();
   const [picked, setPicked] = useState<readonly string[]>([]);
+  /** What the pressed answers need, and what was given for it. */
+  const [values, setValues] = useState<Record<number, FormValue>>({});
   /** An answer in the person's own words; null while it is not asked for. */
   const [own, setOwn] = useState<string | null>(null);
   const all = [...picked, ...(own?.trim() ? [own.trim()] : [])];
   const [sent, setSent] = useState(false);
+  const fields = askedBy(options, picked);
+  const missing = lacking(fields, values);
+  /** What opens under the answers is brought into view, down to its button. */
+  const opened = useRef<HTMLDivElement>(null);
+  const opens = fields.length > 0;
+  useEffect(() => {
+    if (opens) opened.current?.scrollIntoView({ block: "nearest" });
+  }, [opens, picked]);
   const send = (labels: readonly string[]) => {
-    if (!ask || asking || sent || labels.length === 0) return;
+    if (!ask || asking || sent || labels.length === 0 || missing) return;
     setSent(true);
-    setPicked(labels);
-    ask(labels.join(", "));
+    ask(answersAsMessage(labels.join(", "), givenFor(fields, values), { yes: t("yes"), no: t("no") }));
+  };
+  /** An answer that needs something waits for it; the others leave at once. */
+  const press = (label: string, needs: boolean) => {
+    if (!ask || sent) return;
+    const on = picked.includes(label);
+    if (many || needs) {
+      setValues({});
+      if (!many) setOwn(null);
+      setPicked(on ? picked.filter((p) => p !== label) : [...(many ? picked : []), label]);
+    } else if (!asking) {
+      setSent(true);
+      setOwn(null);
+      setPicked([label]);
+      ask(label);
+    }
   };
   return (
     <Frame title={question}>
       <div role="group" aria-label={question} className="view-choices">
-        {advisedFirst(options).map(({ label, about, recommended }, i) => {
+        {advisedFirst(options).map(({ label, about, recommended, asks }, i) => {
           const on = picked.includes(label);
           return (
             <UnstyledButton
@@ -467,11 +506,8 @@ export function Choices({ question, many = false, options, other = false }: Choi
               data-on={on || undefined}
               data-off={(sent && !on) || !ask || undefined}
               aria-disabled={sent || !ask || undefined}
-              onClick={() =>
-                many && !sent && ask
-                  ? setPicked(on ? picked.filter((p) => p !== label) : [...picked, label])
-                  : send([label])
-              }
+              aria-expanded={asks ? on : undefined}
+              onClick={() => press(label, !!asks)}
             >
               {many && <span className="markdown-box" data-on={on || undefined} aria-hidden="true" />}
               <span className="min-w-0">
@@ -494,49 +530,85 @@ export function Choices({ question, many = false, options, other = false }: Choi
             data-on={own !== null || undefined}
             data-off={(sent && own === null) || !ask || undefined}
             aria-disabled={sent || !ask || undefined}
-            onClick={() => ask && !sent && setOwn(own === null ? "" : null)}
+            onClick={() => {
+              if (!ask || sent) return;
+              if (!many) setPicked([]);
+              setOwn(own === null ? "" : null);
+            }}
           >
             {many && <span className="markdown-box" data-on={own !== null || undefined} aria-hidden="true" />}
             <span className="block text-sm font-medium">{t("other")}</span>
           </UnstyledButton>
         )}
       </div>
-      {own !== null && (
-        <TextInput
-          className="mt-3"
-          aria-label={t("otherAnswer")}
-          placeholder={t("otherAnswer")}
-          autoFocus
-          maxLength={500}
-          disabled={sent}
-          data-reason-shown
-          value={own}
-          onChange={(e) => setOwn(e.currentTarget.value)}
-          onKeyDown={(e) => {
-            if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
-            e.preventDefault();
-            send(all);
-          }}
-        />
-      )}
-      {(many || own !== null) && (
-        <DisabledReason
-          className="mt-3 inline-flex"
-          reason={
-            sent
-              ? t("sent")
-              : !ask
-                ? t("readOnly")
-                : all.length > 0
-                  ? null
-                  : t(many ? "chooseOne" : "writeOne")
-          }
-        >
-          <Button size="sm" disabled={sent || !ask || all.length === 0} onClick={() => send(all)}>
-            {sent ? t("sentShort") : t("send")}
-          </Button>
-        </DisabledReason>
-      )}
+      <div ref={opened} className="scroll-mb-16">
+        {opens && (
+          <fieldset
+            key={picked.join("\n")}
+            disabled={sent}
+            data-reason-shown
+            className="m-0 mt-3 flex min-w-0 flex-col gap-4 border-0 p-0"
+            onKeyDown={(e) => {
+              if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+              if (!(e.target instanceof HTMLInputElement) || e.target.role === "combobox") return;
+              e.preventDefault();
+              send(all);
+            }}
+          >
+            {fields.map((field, i) => (
+              <Field
+                key={i}
+                field={field}
+                autoFocus={i === 0}
+                value={values[i]}
+                onChange={(value) => setValues((v) => ({ ...v, [i]: value }))}
+              />
+            ))}
+          </fieldset>
+        )}
+        {own !== null && (
+          <TextInput
+            className="mt-3"
+            aria-label={t("otherAnswer")}
+            placeholder={t("otherAnswer")}
+            autoFocus
+            maxLength={500}
+            disabled={sent}
+            data-reason-shown
+            value={own}
+            onChange={(e) => setOwn(e.currentTarget.value)}
+            onKeyDown={(e) => {
+              if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+              e.preventDefault();
+              send(all);
+            }}
+          />
+        )}
+        {(many || own !== null || opens) && (
+          <DisabledReason
+            className="mt-3 inline-flex"
+            reason={
+              sent
+                ? t("sent")
+                : !ask
+                  ? t("readOnly")
+                  : all.length === 0
+                    ? t(many ? "chooseOne" : "writeOne")
+                    : missing
+                      ? tc("fillRequired")
+                      : null
+            }
+          >
+            <Button
+              size="sm"
+              disabled={sent || !ask || all.length === 0 || missing}
+              onClick={() => send(all)}
+            >
+              {sent ? t("sentShort") : t("send")}
+            </Button>
+          </DisabledReason>
+        )}
+      </div>
     </Frame>
   );
 }
