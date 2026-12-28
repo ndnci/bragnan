@@ -13572,6 +13572,15 @@
         "value_1": "No máximo uma vez",
         "value_off": "Nunca: um pedido espera sempre"
       },
+      "compaction": {
+        "name": "Conversas longas",
+        "about": "Quanto mais conteúdo de uma conversa é enviado a um modelo, mais cada mensagem custa e as respostas ficam menos precisas. A partir de um certo tamanho, o Bragnan substitui a parte mais antiga por notas e mantém as últimas mensagens palavra por palavra; faz o mesmo com o trabalho de um pedido longo. Nada é eliminado: as pessoas continuam a ver todas as mensagens.",
+        "value": "Notas da parte mais antiga",
+        "value_on": "Ativado (recomendado)",
+        "value_off": "Desativado: o início de uma conversa longa deixa de ser enviado, e os pedidos longos custam mais",
+        "ktokens": "A partir de quantos milhares de tokens",
+        "ktokensHint": "60 é adequado à maioria dos casos. Um valor mais alto mantém mais palavras exatas, e cada mensagem de uma conversa longa custa mais. Um modelo que aceita menos recebe notas mais cedo."
+      },
       "thinking": {
         "name": "Escolher quanto o Bragnan pensa",
         "about": "Se as pessoas podem pedir uma resposta rápida ou um pensamento mais profundo, mensagem por mensagem, no menu + do compositor. Pensamento mais profundo é mais lento e custa mais. Sem escolha, cada modelo pensa como de costume.",

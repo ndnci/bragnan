@@ -62,6 +62,7 @@ pub mod learning;
 pub mod limits;
 pub mod live;
 pub mod local_models;
+pub mod long_past;
 pub mod lookup;
 pub mod mcp_server;
 pub mod media_jobs;

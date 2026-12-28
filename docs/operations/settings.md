@@ -103,6 +103,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | How far a request goes: model turns, actions, thousands of tokens, helpers | `BRAGNAN_REQUEST_TURNS`, `BRAGNAN_REQUEST_ACTIONS`, `BRAGNAN_REQUEST_KTOKENS`, `BRAGNAN_REQUEST_HELPERS` |
 | Deep research: started by the assistant (`on` or `off`), model turns, actions, thousands of tokens, minutes, helpers, helpers at once | `BRAGNAN_RESEARCH_BY_AGENT`, `BRAGNAN_RESEARCH_TURNS`, `BRAGNAN_RESEARCH_ACTIONS`, `BRAGNAN_RESEARCH_KTOKENS`, `BRAGNAN_RESEARCH_MINUTES`, `BRAGNAN_RESEARCH_HELPERS`, `BRAGNAN_RESEARCH_HELPERS_AT_ONCE` |
 | How many times people may let one request go on by itself at these limits (`1`, `2`, `3`, `5`, `10` or `off`; `10` by default) | `BRAGNAN_GO_ON_ALONE` |
+| Long conversations and long requests: notes in place of their older part (`on` or `off`; `on` by default), from how many thousands of tokens (10 to 1000; `60` by default) | `BRAGNAN_COMPACTION`, `BRAGNAN_COMPACT_AT_KTOKENS` |
 | Whether people may choose how much a request thinks (`on` or `off`; `on` by default) | `BRAGNAN_THINKING_CHOICE` |
 | Whether requests are filed under topics by themselves (`auto`, `propose` or `off`), for who chose nothing | `BRAGNAN_TOPICS` |
 | The arrangement of the home screen in a browser (`presence`, `presence-thread`, `presence-wide`, `classic`, `workbench`, `workbench-flow`, `focus`), for who chose nothing | `BRAGNAN_HOME_LAYOUT` |

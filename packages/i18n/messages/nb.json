@@ -13572,6 +13572,15 @@
         "value_1": "Maks én gang",
         "value_off": "Aldri: en forespørsel venter alltid"
       },
+      "compaction": {
+        "name": "Lange samtaler",
+        "about": "Jo mer av en samtale en modell får tilsendt, jo mer koster hver melding, og svarene blir mindre presise. Over en viss størrelse erstatter Bragnan den eldre delen med notater og beholder de siste meldingene ordrett; det samme gjør den med arbeidet i en lang forespørsel. Ingenting slettes: personer ser fortsatt hver melding.",
+        "value": "Notater fra den eldre delen",
+        "value_on": "På (anbefalt)",
+        "value_off": "Av: starten av en lang samtale sendes ikke lenger, og lange forespørsler koster mer",
+        "ktokens": "Fra hvor mange tusen tokens",
+        "ktokensHint": "60 passer for de fleste bruksområder. Mer beholder mer av de eksakte ordene, og hver melding i en lang samtale koster mer. En modell som tar mindre, får notater tidligere."
+      },
       "thinking": {
         "name": "Velge hvor mye Bragnan tenker",
         "about": "Om personer kan be om et raskt svar eller dypere tenkning, melding for melding, i +-menyen i komponisten. Dypere tenkning er tregere og koster mer. Uten et valg tenker hver modell som den vanligvis gjør.",

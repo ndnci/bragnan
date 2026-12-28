@@ -13572,6 +13572,15 @@
         "value_1": "Ən çoxu 1 dəfə",
         "value_off": "Heç vaxt: sorğu həmişə gözləyir"
       },
+      "compaction": {
+        "name": "Uzun söhbətlər",
+        "about": "Modelə söhbətin nə qədər çox hissəsi göndərilirsə, hər mesaj bir o qədər baha başa gəlir və cavablar daha az dəqiq olur. Müəyyən ölçüdən sonra Bragnan köhnə hissəni qeydlərlə əvəz edir və son mesajları sözbəsöz saxlayır; uzun sorğunun işi ilə də eyni şeyi edir. Heç nə silinmir: insanlar yenə də hər mesajı görür.",
+        "value": "Köhnə hissənin qeydləri",
+        "value_on": "Açıq (tövsiyə olunur)",
+        "value_off": "Bağlı: uzun söhbətin başlanğıcı artıq göndərilmir və uzun sorğular daha baha başa gəlir",
+        "ktokens": "Neçə min tokendən",
+        "ktokensHint": "60 əksər istifadə halları üçün uyğundur. Daha çoxu dəqiq sözlərin daha çoxunu saxlayır və uzun söhbətin hər mesajı daha baha başa gəlir. Daha az qəbul edən model qeydləri daha tez alır."
+      },
       "thinking": {
         "name": "Bragnan'ın nə qədər düşünəcəyini seçmək",
         "about": "İstifadəçilərin kompozitorun + menyusunda, mesajdan mesaja, sürətli cavab və ya daha dərin düşüncə tələb edə bilməsi. Dərin düşüncə daha yavaş və daha bahalıdır. Seçim olmadan, hər model adətən etdiyi kimi düşünür.",

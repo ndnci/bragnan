@@ -64,6 +64,7 @@ use crate::grants;
 use crate::health_data;
 use crate::helpers;
 use crate::interpreting::Languages;
+use crate::long_past::{self, Room};
 use crate::memory::{self, Embedders, Recall};
 use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::own_checks;
@@ -92,9 +93,9 @@ use crate::usage::{self, CallRecord, CallUsage, Hold};
 use crate::{RUN_JOB_KIND, events, providers, routing, toolset, turns};
 use bragnan_memory::embed::SharedEmbedder;
 
-/// History sent to the model, newest first, until this many characters.
-const HISTORY_CHAR_BUDGET: usize = 48_000;
+/// Messages of the past read at most: without notes of the older ones (ADR-0232), and with them.
 const HISTORY_MESSAGES: i64 = 40;
+const HISTORY_MESSAGES_NOTED: i64 = 400;
 const MAX_OUTPUT_TOKENS: u32 = 4096;
 /// The same, asked again after a call that used all of it up before saying anything (a model that
 /// thinks at length) or in the middle of an action (a long file).
@@ -124,10 +125,7 @@ pub const MAX_ASKED_TOGETHER: usize = 20;
 pub const MAX_TOOL_OUTPUT_CHARS: usize = 16_000;
 /// How deep helpers go (a helper cannot delegate further).
 pub const MAX_DEPTH: i16 = 1;
-/// Beyond this many characters of work sent to the model, its older part is replaced by notes,
-/// keeping about the last [`KEPT_WORK`] characters as they are.
-const NOTES_FROM: usize = 200_000;
-const KEPT_WORK: usize = 60_000;
+/// Characters kept of the notes of a request's work.
 const MAX_NOTES: usize = 60_000;
 
 pub struct RunExecutor {
@@ -307,6 +305,7 @@ async fn load_context(
     recall: Recall,
     inline: attachments::Inline<'_>,
     can_read: bool,
+    room: Room,
 ) -> Result<PromptContext, Error> {
     // The skills that come with Bragnan, brought up to date. A failure costs skills, never the answer.
     if let Err(e) = crate::shipped_skills::sync(db, scope).await {
@@ -319,7 +318,17 @@ async fn load_context(
             .fetch_one(&mut *tx)
             .await
             .map_err(db_err)?;
-    let messages = runs::history(&mut tx, run, recall.context_id, HISTORY_MESSAGES).await?;
+    // Notes of the older messages, when there are some, then what follows them word for word (ADR-0232).
+    let noted = match room.compacts {
+        true => long_past::notes(&mut tx, run, recall.context_id).await?,
+        false => None,
+    };
+    let most = match room.compacts {
+        true => HISTORY_MESSAGES_NOTED,
+        false => HISTORY_MESSAGES,
+    };
+    let after = noted.as_ref().map(|n| n.upto);
+    let messages = runs::history(&mut tx, run, recall.context_id, after, most).await?;
     let others = runs::unanswered(&mut tx, run, recall.context_id).await?;
     let introducing = match run.purpose.as_deref() {
         Some(crate::introduction::INTRODUCTION) => Some(runs::answers_before(&mut tx, run).await?),
@@ -367,7 +376,7 @@ async fn load_context(
             .collect(),
     };
     tx.commit().await.map_err(db_err)?;
-    let mut whole = (messages.len() as i64) < HISTORY_MESSAGES;
+    let mut whole = (messages.len() as i64) < most;
 
     // Requests work side by side: what another one is doing is not to be done here as well. Only one
     // about the same topic is shown, for what it says.
@@ -407,7 +416,7 @@ async fn load_context(
             "agent" => Role::Assistant,
             _ => continue,
         };
-        if used + m.content.len() > HISTORY_CHAR_BUDGET && !picked.is_empty() {
+        if used + m.content.len() > room.at_most() && !picked.is_empty() {
             whole = false;
             break;
         }
@@ -450,7 +459,10 @@ async fn load_context(
         picked.push(msg);
     }
     picked.reverse();
-    let mut history: Vec<ChatMessage> = Vec::with_capacity(picked.len());
+    let mut history: Vec<ChatMessage> = Vec::with_capacity(picked.len() + 1);
+    if let Some(n) = &noted {
+        history.push(ChatMessage::text(Role::User, long_past::told(n)));
+    }
     for m in picked {
         if history.is_empty() && m.role == Role::Assistant {
             continue;
@@ -870,6 +882,8 @@ pub struct Candidate {
     pub label: String,
     /// It answers on the person's own network ([`routing::is_local`]).
     pub local: bool,
+    /// The tokens it takes at once, when its service says it.
+    pub window: Option<u64>,
 }
 
 impl Candidate {
@@ -953,6 +967,7 @@ fn build_all(tx_rows: Configured, mode: Mode) -> (Vec<Candidate>, Option<(String
         match build(cfg, mode) {
             Ok(p) => out.push(Candidate {
                 local: routing::is_local(&c.provider),
+                window: c.provider.window(&c.model),
                 provider: p.into(),
                 model: c.model,
                 provider_id: Some(c.provider.id),
@@ -1034,6 +1049,7 @@ async fn resolve_provider(
                             provider_id: None,
                             label: "Offline test model".into(),
                             local: true,
+                            window: None,
                         }],
                         main_from: 0,
                         perf_from: None,
@@ -1447,7 +1463,10 @@ async fn work(
     let opened = before.and_then(|b| b.opened).or_else(|| recall.opened.clone());
     let inline = attachments::Inline { stores: files };
     let can_read = models.candidates[models.main_from].takes_tools() && tools.get(READ_FILE).is_some();
-    let mut ctx = load_context(db, scope, &run, recall, inline, can_read)
+    let compact_at = reliability.limits.compact_at;
+    let room = Room::of(compact_at, main.window);
+    let topic = recall.context_id;
+    let mut ctx = load_context(db, scope, &run, recall, inline, can_read, room)
         .await
         .map_err(retry)?;
     if ctx.introducing.is_none() {
@@ -1695,6 +1714,16 @@ async fn work(
     {
         let answered = &models.candidates[active.load(Ordering::Relaxed)];
         aside(answered).name_topic(*topic, title, &request).await;
+    }
+    // Nobody waits for the notes of a long conversation: they are for the next message.
+    if room.compacts && !run.compared && runs::went_well(db, scope, run.id).await.map_err(retry)? {
+        let writer = match main_from {
+            1 => &models.candidates[0],
+            _ => &models.candidates[active.load(Ordering::Relaxed)],
+        };
+        if let Err(e) = long_past::compact(db, scope, &run, topic, room, writer).await {
+            tracing::warn!(run_id = %run.id, error = %e.message, "a long conversation could not be noted");
+        }
     }
     Ok(Worked::Done)
 }
@@ -2455,10 +2484,11 @@ impl AgentLoop<'_> {
         let from = self.notes.as_ref().map_or(0, |n| n.upto.min(transcript.len()));
         let held = self.notes.as_ref().map_or(0, |n| n.text.len());
         let size = held + transcript[from..].iter().map(message_chars).sum::<usize>();
-        if size <= NOTES_FROM {
+        let room = Room::of(self.reliability.limits.compact_at, self.current().window);
+        if size <= room.work {
             return Ok(None);
         }
-        let Some(cut) = notes_cut(transcript, from) else {
+        let Some(cut) = notes_cut(transcript, from, room.kept_work()) else {
             return Ok(None);
         };
         let mut messages = self.history.clone();
@@ -2484,7 +2514,12 @@ impl AgentLoop<'_> {
             Ok(turn) if !turn.text.trim().is_empty() => {
                 let notes = turns::Notes {
                     upto: cut,
-                    text: turn.text.trim().chars().take(MAX_NOTES).collect(),
+                    text: turn
+                        .text
+                        .trim()
+                        .chars()
+                        .take(MAX_NOTES.min(room.work / 3))
+                        .collect(),
                 };
                 turns::save_notes(self.db, self.scope, run.id, &notes)
                     .await
@@ -5379,16 +5414,16 @@ fn notes_message(notes: &turns::Notes, folded: &[ChatMessage]) -> ChatMessage {
 }
 
 /// Where the part of a long transcript kept as it is starts: a model turn after `from`, about the
-/// last [`KEPT_WORK`] characters. `None` when nothing before it is left to note.
-fn notes_cut(transcript: &[ChatMessage], from: usize) -> Option<usize> {
+/// last `most` characters. `None` when nothing before it is left to note.
+fn notes_cut(transcript: &[ChatMessage], from: usize, most: usize) -> Option<usize> {
     let mut kept = 0;
     let mut cut = None;
     for i in (from + 1..transcript.len()).rev() {
         kept += message_chars(&transcript[i]);
-        if transcript[i].role == Role::Assistant && (kept <= KEPT_WORK || cut.is_none()) {
+        if transcript[i].role == Role::Assistant && (kept <= most || cut.is_none()) {
             cut = Some(i);
         }
-        if kept > KEPT_WORK && cut.is_some() {
+        if kept > most && cut.is_some() {
             break;
         }
     }

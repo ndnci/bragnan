@@ -13572,6 +13572,15 @@
         "value_1": "Högst en gång",
         "value_off": "Aldrig: en förfrågan väntar alltid"
       },
+      "compaction": {
+        "name": "Långa konversationer",
+        "about": "Ju mer av en konversation en modell får, desto mer kostar varje meddelande och svaren blir mindre precisa. Över en viss storlek ersätter Bragnan den äldre delen med anteckningar och behåller de sista meddelandena ordagrant; det gör samma sak med arbetet i en lång förfrågan. Inget raderas: människor ser fortfarande varje meddelande.",
+        "value": "Anteckningar från den äldre delen",
+        "value_on": "På (rekommenderas)",
+        "value_off": "Av: början av en lång konversation skickas inte längre, och långa förfrågningar kostar mer",
+        "ktokens": "Från hur många tusen tokens",
+        "ktokensHint": "60 passar de flesta användningsområden. Mer behåller mer av de exakta orden, och varje meddelande i en lång konversation kostar mer. En modell som tar mindre får anteckningar tidigare."
+      },
       "thinking": {
         "name": "Val av hur mycket Bragnan tänker",
         "about": "Om användare kan be om ett snabbt svar eller djupare eftertanke, meddelande för meddelande, i +-menyn i kompositören. Djupare eftertanke är långsammare och kostar mer. Utan ett val tänker varje modell som den brukar.",

@@ -11,6 +11,13 @@ its Conventional Commits.
   of many servers. It now asks Yahoo, Bing and Mwmbl too. Nothing to do: it comes with the update.
   ([Web search](https://github.com/ndnci/bragnan/blob/main/docs/operations/web-search.md))
 
+### Long conversations
+- **Bragnan no longer forgets the start of a long conversation.** It used to send only the last messages to the model. The older ones now become notes, and
+  the last ones stay word for word. You wait for nothing, and every message stays on your screen.
+  ([Long conversations](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md#long-conversations))
+- **You choose from how many tokens**, or turn it off, in **Administration → Shared models**. This also counts for the work of a long request, and a model that
+  takes little gets notes sooner instead of failing.
+
 ### Models
 - **You choose how much the models of Vercel AI Gateway think.** **Quick** and **Deep** now work with them as they do with OpenRouter. The small calls of
   Bragnan, such as finding a title, no longer wait for a model to think when it can answer without.

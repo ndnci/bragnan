@@ -13572,6 +13572,15 @@
         "value_1": "Maximaal een keer",
         "value_off": "Nooit: een verzoek wacht altijd"
       },
+      "compaction": {
+        "name": "Lange gesprekken",
+        "about": "Hoe meer van een gesprek er naar een model wordt gestuurd, hoe meer elk bericht kost en hoe minder nauwkeurig de antwoorden worden. Boven een bepaalde grootte vervangt Bragnan het oudere deel door notities en houdt het de laatste berichten woord voor woord; hetzelfde doet het met het werk van een lang verzoek. Niets wordt verwijderd: mensen zien nog steeds elk bericht.",
+        "value": "Notities van het oudere deel",
+        "value_on": "Aan (aanbevolen)",
+        "value_off": "Uit: het begin van een lang gesprek wordt niet meer gestuurd en lange verzoeken kosten meer",
+        "ktokens": "Vanaf hoeveel duizenden tokens",
+        "ktokensHint": "60 past bij de meeste toepassingen. Meer houdt meer van de exacte woorden, en elk bericht van een lang gesprek kost meer. Een model dat minder aankan, krijgt eerder notities."
+      },
       "thinking": {
         "name": "Kiezen hoeveel Bragnan nadenkt",
         "about": "Of mensen per bericht in het +-menu van de opsteller om een snel antwoord of dieper nadenken kunnen vragen. Dieper nadenken is langzamer en kost meer. Zonder keuze denkt elk model zoals het gewoonlijk doet.",
