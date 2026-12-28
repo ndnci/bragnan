@@ -390,10 +390,15 @@ for (const locale of LOCALES.filter((l) => l !== "en")) {
     await visit(page, locale);
     const left = async (place: string) => {
       const shown = await page.locator("body").innerText();
-      // As words of their own: "Lisbonne" is not "Lisbon".
-      const said = (text: string) =>
-        new RegExp(`(?<!\\p{L})${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "u").test(shown);
-      const still = [...english].filter(([at, text]) => here.get(at) !== text && said(text));
+      // As words of their own: "Lisbonne" is not "Lisbon". The whole line, for the message of a failure: a text
+      // the demo translates may be inside one that it does not know.
+      const said = (text: string) => {
+        const words = text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return new RegExp(`[^\\n]*(?<!\\p{L})${words}(?!\\p{L})[^\\n]*`, "u").exec(shown)?.[0];
+      };
+      const still = [...english]
+        .filter(([at, text]) => here.get(at) !== text && said(text))
+        .map(([at, text]) => [at, text, said(text)]);
       expect(still, `${place} in ${locale}`).toEqual([]);
       return shown;
     };
