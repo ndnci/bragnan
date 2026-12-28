@@ -401,6 +401,12 @@ async fn what_fills_the_disk_is_shown_as_it_was_read_and_read_again_when_asked()
     let (_, v) = json_of(&app, get("/api/v1/admin/server/disk", &ada)).await;
     assert_eq!(v["days"].as_array().unwrap().len(), 8);
     assert_eq!(v["days"][7]["used_bytes"], 50_000);
+    // As the screen reads it: a chart without its dates is seen from the second day on only.
+    let today: String = sqlx::query_scalar("SELECT current_date::text")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(v["days"][7]["day"], today);
     assert_eq!(v["full_in_days"], 10);
     assert_eq!(
         v["parts"],
