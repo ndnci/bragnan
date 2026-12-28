@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import en from "../../i18n/messages/en.json";
-import { readProxy, serviceOf, waysOutServices } from "./waysOut";
+import {
+  namesSites,
+  ownChoices,
+  readProxy,
+  ruleOf,
+  rulesOf,
+  serviceOf,
+  waysOutServices,
+  waysOutUses,
+} from "./waysOut";
 
 describe("the address of a proxy", () => {
   it("is taken apart as services write it", () => {
@@ -45,5 +54,33 @@ describe("the services", () => {
     const own = waysOutServices.filter((s) => s.own);
     expect(waysOutServices.slice(0, own.length)).toEqual(own);
     expect(own.every((s) => s.cost === "free")).toBe(true);
+  });
+});
+
+describe("what goes through it", () => {
+  const way = { uses: ["pages", "mail"], rule: "refused", own_rules: {} } as const;
+
+  it("follows the choice made for all, or its own", () => {
+    expect(ruleOf({ ...way }, "pages")).toBe("refused");
+    // A mailbox does not say that it refuses an address.
+    expect(ruleOf({ ...way }, "mail")).toBe("always");
+    expect(ruleOf({ rule: "always", own_rules: { mail: "sites" } }, "mail")).toBe("sites");
+  });
+
+  it("asks for sites as soon as one of its uses needs them", () => {
+    const uses: ["pages", "mail"] = ["pages", "mail"];
+    expect(namesSites({ ...way, uses })).toBe(false);
+    expect(namesSites({ uses, rule: "refused", own_rules: { mail: "sites" } })).toBe(true);
+    // Of a use that is not chosen: nothing needs them.
+    expect(namesSites({ uses, rule: "refused", own_rules: { models: "sites" } })).toBe(false);
+    expect(ownChoices({ uses, rule: "refused", own_rules: { mail: "refused" } })).toBe(false);
+    expect(ownChoices({ uses, rule: "refused", own_rules: { mail: "always" } })).toBe(true);
+  });
+
+  it("has a name, a line and at least two choices", () => {
+    for (const u of waysOutUses) {
+      expect(en.waysOut.use[u] && en.waysOut.useHint[u], u).toBeTruthy();
+      expect(rulesOf(u).length, u).toBeGreaterThan(1);
+    }
   });
 });

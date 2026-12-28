@@ -1675,6 +1675,7 @@
       "invalid_country": "Scegli un paese dall'elenco.",
       "auth_failed": "Il server ha rifiutato questo nome utente e questa password.",
       "unreachable": "Il server non ha risposto a questo indirizzo.",
+      "way_out": "La via d'uscita scelta per le API non ha lasciato passare nulla. Controllala o disattivala in Vie d'uscita.",
       "needs_tls": "Questo indirizzo è su Internet, dove altri potrebbero leggere ciò che passa: deve iniziare con wss:// o https://.",
       "tls": "Non è stato possibile stabilire una connessione sicura.",
       "tls_required": "Questo server va raggiunto con TLS o STARTTLS.",
@@ -1833,7 +1834,6 @@
       "wireguard_file": "Questo non è un file WireGuard.",
       "wireguard_route": "Questo file non lascia passare tutto il traffico: i suoi «AllowedIPs» devono essere 0.0.0.0/0.",
       "wireguard_endpoint": "Questo file non indica dove connettersi (il suo «Endpoint»).",
-      "way_out": "La via d'uscita scelta per le API non ha lasciato passare nulla. Controllala o disattivala in Vie d'uscita.",
       "again": "Scrivilo di nuovo: Bragnan non lo invia a un altro indirizzo senza di te.",
       "nothing_to_keep": "Questa risposta non ha nulla da mantenere come app: nessuna impostazione, nessuna quantità e nessuna API.",
       "api_gone": "Un'API utilizzata da questa risposta non è più collegata. Ricollegala prima.",
@@ -8202,6 +8202,7 @@
     "errors": {
       "auth_failed": "Il server ha rifiutato questo nome utente e questa password.",
       "unreachable": "Il server non ha risposto a questo indirizzo e porta.",
+      "way_out": "La via d'uscita scelta per l'email non ha lasciato passare nulla e nulla è uscito dal server al suo posto. Controllala in Il mio Bragnan, Vie d'uscita.",
       "tls": "Impossibile stabilire una connessione sicura con questo server.",
       "not_allowed": "Questo server si trova su una rete privata che il tuo amministratore non ha consentito.",
       "tls_required": "Questo server va raggiunto con TLS o STARTTLS. Un amministratore può consentire senza di essi un server della tua rete, in Amministrazione, Rete e fiducia.",
@@ -10922,6 +10923,7 @@
     "problems": {
       "auth_failed": "Il servizio ha rifiutato questo nome utente e questa password. Usa una password per app.",
       "unreachable": "Il servizio non ha risposto. Bragnan riproverà più tardi.",
+      "way_out": "La via d'uscita scelta per i calendari non ha lasciato passare nulla. Controllala in Il mio Bragnan, Vie d'uscita.",
       "needs_sign_in": "L’accesso è scaduto: accedi di nuovo per tenere aggiornato questo calendario.",
       "not_allowed": "Questo indirizzo non è consentito da questo server.",
       "not_calendar": "Nessun calendario trovato a questo indirizzo.",
@@ -11039,6 +11041,7 @@
     "problems": {
       "auth_failed": "Il servizio ha rifiutato questo nome utente e password. Usa una password per app.",
       "unreachable": "Il servizio non ha risposto.",
+      "way_out": "La via d'uscita scelta per i contatti non ha lasciato passare nulla. Controllala in Il mio Bragnan, Vie d'uscita.",
       "needs_sign_in": "L'accesso è terminato: accedi di nuovo per mantenere aggiornati questi contatti.",
       "not_allowed": "Questo indirizzo non è consentito da questo server.",
       "not_contacts": "Nessuna rubrica trovata a questo indirizzo.",
@@ -12284,6 +12287,7 @@
       "capability_unsupported": "Questo modello non sa fare ciò che serve alla richiesta. Scegli un altro modello.",
       "model_without_tools": "Questo modello non sa usare gli strumenti, e la richiesta ne ha bisogno. Scegli un altro modello.",
       "model_without_pictures": "Questo modello non legge le immagini. Scegline uno che le legge.",
+      "way_out": "La via d'uscita scelta per i modelli AI non ha lasciato passare nulla e il server non ha inviato nulla al suo posto. Controllala in Il mio Bragnan, Vie d'uscita.",
       "empty_response": "Questo modello non ha scritto alcuna risposta. Riprova o scegli un altro modello."
     },
     "pictures": {
@@ -15155,14 +15159,22 @@
     "use": {
       "pages": "La lettura delle pagine",
       "browser": "Il browser",
+      "searches": "Ricerche",
       "apis": "Le API connesse",
-      "code": "I programmi"
+      "code": "I programmi",
+      "mail": "Email",
+      "calendars": "Calendari e contatti",
+      "models": "Modelli di IA"
     },
     "useHint": {
       "pages": "Pagine e documenti letti dal tuo assistente.",
       "browser": "Quando il tuo assistente apre un sito e ci clicca dentro.",
+      "searches": "Ricerche sul web e di articoli scientifici.",
       "apis": "I servizi connessi in «API».",
-      "code": "I programmi della sandbox che possono raggiungere internet."
+      "code": "I programmi della sandbox che possono raggiungere internet.",
+      "mail": "Le caselle di posta collegate: lettura, invio e bozze.",
+      "calendars": "I calendari e le rubriche collegati.",
+      "models": "Ciò che viene inviato ai servizi di IA su internet. I modelli sulla tua rete non lo ricevono mai."
     },
     "rule": "Quando",
     "rules": {
@@ -15176,6 +15188,21 @@
       "always": "Tutti i siti vedono la via d'uscita. Le pagine arrivano alla sua velocità."
     },
     "codeRefused": "Un programma non dice che un sito lo ha rifiutato: con questa scelta, i programmi escono dal server.",
+    "dailyRefused": "Con questa scelta, email, calendari e modelli passano sempre dalla via d'uscita: non dicono mai che un indirizzo è stato rifiutato.",
+    "perUse": "Scegli quando per ciascuno",
+    "sameRule": "Come scelto per tutti",
+    "whenOf": "Quando per {name}",
+    "ownShort": "Ciascuno con la propria scelta",
+    "onFailure": "Se smette di funzionare",
+    "onFailures": {
+      "stop": "Fermati e spiega il motivo",
+      "server": "Continua senza"
+    },
+    "onFailureHint": {
+      "stop": "Nulla esce dal server al suo posto.",
+      "server": "Bragnan esce dal server, il cui indirizzo viene quindi visto, e riprova la via d'uscita un momento dopo."
+    },
+    "keepGoing": "Se la via d'uscita si ferma, la tua email, i tuoi calendari o i tuoi modelli si fermano con essa. «{choice}» li mantiene in funzione.",
     "sites": "Siti",
     "sitesHint": "Uno per riga. Conta anche ciò che è sotto un sito: shop.example.com con example.com.",
     "sitesShort": "{count, plural, one {Per # sito} other {Per # siti}}",

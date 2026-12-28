@@ -136,6 +136,7 @@ async fn search_the_web_and_papers_as_each_service_documents_it() {
             service: SearchService::Searxng,
             url: base.clone(),
             api_key: None,
+            away: None,
         }),
         papers: true,
         papers_contact: Some("admin@example.test".into()),
@@ -322,4 +323,119 @@ async fn read_file_reads_the_text_of_a_pdf_through_the_extractor() {
     );
     assert!(out.content.contains("end of the text"));
     let _ = std::fs::remove_dir_all(dir);
+}
+
+/// SearXNG as the compose file sets it: its own engines are refused, and those named "away" go out by the port it was
+/// given, which it signs in to.
+async fn searxng(asked: Asked) -> String {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    let app = Router::new().route(
+        "/search",
+        get(
+            move |axum::extract::RawQuery(q): axum::extract::RawQuery| async move {
+                let q = q.unwrap_or_default();
+                asked
+                    .lock()
+                    .unwrap()
+                    .push(("search".into(), q.clone(), Vec::new()));
+                if let Some((_, port)) = q.split_once("engines=duckduckgo+away+") {
+                    let port = 8180 + u16::from(port.as_bytes()[0] - b'0');
+                    let through = async |login: &str| {
+                        let mut s = tokio::net::TcpStream::connect(("127.0.0.1", port)).await.unwrap();
+                        let login = bragnan_net::way_out::basic("bragnan", login);
+                        let ask = format!(
+                            "CONNECT 93.184.216.34:443 HTTP/1.1\r\nHost: x\r\nProxy-Authorization: {login}\r\n\r\n"
+                        );
+                        s.write_all(ask.as_bytes()).await.unwrap();
+                        let mut said = String::new();
+                        s.read_to_string(&mut said).await.unwrap();
+                        said
+                    };
+                    assert!(through("another").await.starts_with("HTTP/1.1 407"));
+                    assert!(through("shared").await.starts_with("HTTP/1.1 502"));
+                }
+                axum::Json(json!({ "results": [], "unresponsive_engines": [["google", "access denied"]] }))
+            },
+        ),
+    );
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    base
+}
+
+#[tokio::test]
+async fn a_search_its_engines_refuse_is_made_again_by_the_way_out_of_the_person() {
+    let asked = Asked::default();
+    let base = searxng(asked.clone()).await;
+    let db = fresh_db().await;
+    let me = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let web = |away: Option<&str>| ResearchSourcesConfig {
+        web: Some(WebSearchConfig {
+            service: SearchService::Searxng,
+            url: base.clone(),
+            api_key: None,
+            away: away.map(|s| Secret::new(s.to_owned())),
+        }),
+        papers: false,
+        papers_contact: None,
+        openalex_key: None,
+        semantic_scholar_key: None,
+        papers_url: None,
+    };
+    let said = async |sources: &ResearchSourcesConfig| {
+        let registry = Registry::builtin().with_web(sources, documents());
+        let search = registry.get(WEB_SEARCH).unwrap().clone();
+        let c = ctx(&db, me, WEB_SEARCH).await;
+        match search.call(c, json!({ "query": "rail" })).await {
+            Err(ToolError::Failed(m)) => m,
+            other => panic!("{other:?}"),
+        }
+    };
+    // Without one, what can help is said.
+    let m = said(&web(Some("shared"))).await;
+    assert!(
+        m.contains("Do not search again") && m.contains("/account/ways-out"),
+        "{m}"
+    );
+
+    let home = bragnan_ways_out::New {
+        instance: false,
+        label: "Home".into(),
+        service: "own_proxy".into(),
+        kind: bragnan_ways_out::Kind::Http,
+        // Not reached: a member's proxy is at a public address.
+        host: Some("127.0.0.1".into()),
+        port: Some(9),
+        username: None,
+        exit_node: None,
+        secret: None,
+        uses: vec![bragnan_ways_out::Use::Searches],
+        rule: bragnan_ways_out::Rule::Refused,
+        own_rules: Default::default(),
+        sites: Vec::new(),
+        on_failure: bragnan_ways_out::OnFailure::Stop,
+        enabled: true,
+    };
+    let mut tx = db.scoped(me).await.unwrap();
+    bragnan_ways_out::create(&mut tx, &common::env(), me, home)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    asked.lock().unwrap().clear();
+    let m = said(&web(Some("shared"))).await;
+    assert!(m.contains("“Home” let nothing through"), "{m}");
+    let engines: Vec<bool> = asked
+        .lock()
+        .unwrap()
+        .iter()
+        .map(|(_, q, _)| q.contains("away"))
+        .collect();
+    assert_eq!(engines, [false, true], "the server first, then the way out");
+
+    // One somewhere else goes out by itself: it is asked once.
+    asked.lock().unwrap().clear();
+    let m = said(&web(None)).await;
+    assert!(m.contains("Do not search again") && !m.contains("Home"), "{m}");
+    assert_eq!(asked.lock().unwrap().len(), 1);
 }

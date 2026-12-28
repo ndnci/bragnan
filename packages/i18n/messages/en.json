@@ -1675,6 +1675,7 @@
       "invalid_country": "Choose a country in the list.",
       "auth_failed": "The server refused this user name and password.",
       "unreachable": "The server did not answer at this address.",
+      "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
       "needs_tls": "This address is on the Internet, where others could read what goes by: it has to start with wss:// or https://.",
       "tls": "A secure connection could not be set up.",
       "tls_required": "This server must be reached with TLS or STARTTLS.",
@@ -1833,7 +1834,6 @@
       "wireguard_file": "This is not a WireGuard file.",
       "wireguard_route": "This file does not let all traffic through: its “AllowedIPs” must be 0.0.0.0/0.",
       "wireguard_endpoint": "This file does not say where to connect (its “Endpoint”).",
-      "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
       "again": "Type it again: Bragnan does not send it to another address without you.",
       "nothing_to_keep": "This answer has nothing to keep as an app: no settings, no quantities and no API.",
       "api_gone": "An API this answer uses is no longer connected. Connect it again first.",
@@ -8202,6 +8202,7 @@
     "errors": {
       "auth_failed": "The server refused this user name and password.",
       "unreachable": "The server did not answer at this address and port.",
+      "way_out": "The way out chosen for email let nothing through, and nothing went out by the server in its place. Check it in My Bragnan, Ways out.",
       "tls": "A secure connection to this server could not be set up.",
       "not_allowed": "This server is on a private network that your administrator has not allowed.",
       "tls_required": "This server must be reached with TLS or STARTTLS. An administrator can allow a server on your network without it, in Administration, Network and trust.",
@@ -10922,6 +10923,7 @@
     "problems": {
       "auth_failed": "The service refused this user name and password. Use an app password.",
       "unreachable": "The service did not answer. Bragnan tries again later.",
+      "way_out": "The way out chosen for calendars let nothing through. Check it in My Bragnan, Ways out.",
       "needs_sign_in": "The sign-in ended: sign in again to keep this calendar up to date.",
       "not_allowed": "This address is not allowed from this server.",
       "not_calendar": "No calendar was found at this address.",
@@ -11039,6 +11041,7 @@
     "problems": {
       "auth_failed": "The service refused this user name and password. Use an app password.",
       "unreachable": "The service did not answer.",
+      "way_out": "The way out chosen for contacts let nothing through. Check it in My Bragnan, Ways out.",
       "needs_sign_in": "The sign-in ended: sign in again to keep these contacts up to date.",
       "not_allowed": "This address is not allowed from this server.",
       "not_contacts": "No address book was found at this address.",
@@ -12284,6 +12287,7 @@
       "capability_unsupported": "This model cannot do what the request needs. Choose another model.",
       "model_without_tools": "This model cannot use tools, and the request needs some. Choose another model.",
       "model_without_pictures": "This model does not read pictures. Choose one that does.",
+      "way_out": "The way out chosen for AI models let nothing through, and nothing went out by the server in its place. Check it in My Bragnan, Ways out.",
       "empty_response": "This model did not write an answer. Try again, or choose another model."
     },
     "pictures": {
@@ -15155,14 +15159,22 @@
     "use": {
       "pages": "Reading pages",
       "browser": "The browser",
+      "searches": "Searches",
       "apis": "Connected APIs",
-      "code": "Programs"
+      "code": "Programs",
+      "mail": "Email",
+      "calendars": "Calendars and contacts",
+      "models": "AI models"
     },
     "useHint": {
       "pages": "Pages and documents your assistant reads.",
       "browser": "When your assistant opens a site and clicks in it.",
+      "searches": "Searches on the web and of scientific papers.",
       "apis": "The services connected in “APIs”.",
-      "code": "Programs of the sandbox that may reach the internet."
+      "code": "Programs of the sandbox that may reach the internet.",
+      "mail": "The mailboxes that are connected: reading, sending and drafts.",
+      "calendars": "The calendars and address books that are connected.",
+      "models": "What is sent to the AI services on the internet. Models on your own network never take it."
     },
     "rule": "When",
     "rules": {
@@ -15176,6 +15188,21 @@
       "always": "Every site sees the way out. Pages come at its speed."
     },
     "codeRefused": "Programs do not say that a site refused them: with this choice, they go out by the server.",
+    "dailyRefused": "With this choice, email, calendars and models always take the way out: they never say that an address was refused.",
+    "perUse": "Choose when for each one",
+    "sameRule": "As chosen for all",
+    "whenOf": "When for {name}",
+    "ownShort": "Each with its own choice",
+    "onFailure": "If it stops working",
+    "onFailures": {
+      "stop": "Stop, and say why",
+      "server": "Go on without it"
+    },
+    "onFailureHint": {
+      "stop": "Nothing goes out by the server in its place.",
+      "server": "Bragnan goes out by the server, whose address is then seen, and tries the way out again a moment later."
+    },
+    "keepGoing": "If the way out stops, your email, your calendars or your models stop with it. “{choice}” keeps them working.",
     "sites": "Sites",
     "sitesHint": "One per line. What is under a site counts too: shop.example.com with example.com.",
     "sitesShort": "{count, plural, one {For # site} other {For # sites}}",

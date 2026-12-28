@@ -1043,6 +1043,7 @@ async fn resolve_provider(
                     allow_private: false,
                     token: None,
                     mask: None,
+                    out: None,
                 };
                 return Ok(match build(cfg, mode) {
                     Ok(p) => Ok(Models {

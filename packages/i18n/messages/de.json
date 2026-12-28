@@ -1675,6 +1675,7 @@
       "invalid_country": "Wähle ein Land aus der Liste.",
       "auth_failed": "Der Server hat Benutzername und Passwort abgelehnt.",
       "unreachable": "Der Server hat unter dieser Adresse nicht geantwortet.",
+      "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
       "needs_tls": "Diese Adresse befindet sich im Internet, wo andere mitlesen könnten, was übertragen wird: Sie muss mit wss:// oder https:// beginnen.",
       "tls": "Es konnte keine sichere Verbindung aufgebaut werden.",
       "tls_required": "Dieser Server muss über TLS oder STARTTLS erreicht werden.",
@@ -1833,7 +1834,6 @@
       "wireguard_file": "Dies ist keine WireGuard-Datei.",
       "wireguard_route": "Diese Datei lässt nicht den gesamten Verkehr durch: Ihre „AllowedIPs“ müssen 0.0.0.0/0 sein.",
       "wireguard_endpoint": "Diese Datei gibt nicht an, wohin eine Verbindung hergestellt werden soll (ihr „Endpoint“).",
-      "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
       "again": "Gib es erneut ein: Bragnan sendet es nicht ohne dich an eine andere Adresse.",
       "nothing_to_keep": "Diese Antwort hat nichts, was als App taugt: keine Einstellungen, keine Mengen und keine API.",
       "api_gone": "Eine API, die diese Antwort verwendet, ist nicht mehr verbunden. Verbinde sie zuerst wieder.",
@@ -8202,6 +8202,7 @@
     "errors": {
       "auth_failed": "Der Server hat Benutzername und Passwort abgelehnt.",
       "unreachable": "Der Server hat unter dieser Adresse und diesem Port nicht geantwortet.",
+      "way_out": "Der für E-Mails gewählte Ausgang ließ nichts durch, und stattdessen ging nichts über den Server hinaus. Prüfe ihn in Mein Bragnan, Internet-Ausgänge.",
       "tls": "Es konnte keine sichere Verbindung zu diesem Server aufgebaut werden.",
       "not_allowed": "Dieser Server liegt in einem privaten Netz, das dein Administrator nicht erlaubt hat.",
       "tls_required": "Dieser Server muss über TLS oder STARTTLS erreicht werden. Dein Administrator kann einen Server in deinem Netz ohne erlauben, in der Verwaltung unter „Netzwerk und Vertrauen“.",
@@ -10922,6 +10923,7 @@
     "problems": {
       "auth_failed": "Der Dienst hat diesen Benutzernamen und dieses Passwort abgelehnt. Verwende ein App-Passwort.",
       "unreachable": "Der Dienst hat nicht geantwortet. Bragnan versucht es später erneut.",
+      "way_out": "Der für Kalender gewählte Ausgang ließ nichts durch. Prüfe ihn in Mein Bragnan, Internet-Ausgänge.",
       "needs_sign_in": "Die Anmeldung ist abgelaufen: Melde dich erneut an, damit dieser Kalender aktuell bleibt.",
       "not_allowed": "Diese Adresse ist von diesem Server aus nicht erlaubt.",
       "not_calendar": "Unter dieser Adresse wurde kein Kalender gefunden.",
@@ -11039,6 +11041,7 @@
     "problems": {
       "auth_failed": "Der Dienst hat diesen Benutzernamen und dieses Passwort abgelehnt. Verwende ein App-Passwort.",
       "unreachable": "Der Dienst hat nicht geantwortet.",
+      "way_out": "Der für Kontakte gewählte Ausgang ließ nichts durch. Prüfe ihn in Mein Bragnan, Internet-Ausgänge.",
       "needs_sign_in": "Die Anmeldung ist abgelaufen: Melde dich erneut an, um diese Kontakte aktuell zu halten.",
       "not_allowed": "Diese Adresse ist von diesem Server nicht erlaubt.",
       "not_contacts": "Unter dieser Adresse wurde kein Adressbuch gefunden.",
@@ -12284,6 +12287,7 @@
       "capability_unsupported": "Dieses Modell kann nicht, was die Anfrage braucht. Wähle ein anderes Modell.",
       "model_without_tools": "Dieses Modell kann keine Werkzeuge benutzen, und die Anfrage braucht welche. Wähle ein anderes Modell.",
       "model_without_pictures": "Dieses Modell liest keine Bilder. Wähle eines, das sie liest.",
+      "way_out": "Der für KI-Modelle gewählte Ausgang ließ nichts durch, und stattdessen ging nichts vom Server aus. Prüfe ihn in Mein Bragnan, Internet-Ausgänge.",
       "empty_response": "Dieses Modell hat keine Antwort geschrieben. Versuche es erneut oder wähle ein anderes Modell."
     },
     "pictures": {
@@ -15155,14 +15159,22 @@
     "use": {
       "pages": "Seiten lesen",
       "browser": "Der Browser",
+      "searches": "Suchen",
       "apis": "Verbundene APIs",
-      "code": "Programme"
+      "code": "Programme",
+      "mail": "E-Mail",
+      "calendars": "Kalender und Kontakte",
+      "models": "KI-Modelle"
     },
     "useHint": {
       "pages": "Seiten und Dokumente, die dein Assistent liest.",
       "browser": "Wenn dein Assistent eine Website öffnet und darin klickt.",
+      "searches": "Suchen im Web und in wissenschaftlichen Artikeln.",
       "apis": "Die unter „APIs“ verbundenen Dienste.",
-      "code": "Programme der Sandbox, die ins Internet dürfen."
+      "code": "Programme der Sandbox, die ins Internet dürfen.",
+      "mail": "Die verbundenen Postfächer: Lesen, Senden und Entwürfe.",
+      "calendars": "Die verbundenen Kalender und Adressbücher.",
+      "models": "Was an die KI-Dienste im Internet gesendet wird. Modelle in deinem eigenen Netzwerk nehmen ihn nie."
     },
     "rule": "Wann",
     "rules": {
@@ -15176,6 +15188,21 @@
       "always": "Alle Websites sehen den Internet-Ausgang. Seiten kommen in seiner Geschwindigkeit an."
     },
     "codeRefused": "Ein Programm meldet nicht, dass eine Website es abgelehnt hat: Mit dieser Wahl gehen Programme über den Server hinaus.",
+    "dailyRefused": "Bei dieser Wahl nehmen E-Mails, Kalender und Modelle immer den Internet-Ausgang: Sie melden nie, dass eine Adresse abgelehnt wurde.",
+    "perUse": "Für jede einzelne wählen, wann",
+    "sameRule": "Wie für alle gewählt",
+    "whenOf": "Wann für {name}",
+    "ownShort": "Jede mit eigener Wahl",
+    "onFailure": "Wenn er nicht mehr funktioniert",
+    "onFailures": {
+      "stop": "Stoppen und sagen, warum",
+      "server": "Ohne ihn weitermachen"
+    },
+    "onFailureHint": {
+      "stop": "Stattdessen geht nichts über den Server hinaus.",
+      "server": "Bragnan geht über den Server hinaus, dessen Adresse dann sichtbar ist, und versucht den Ausgang einen Moment später erneut."
+    },
+    "keepGoing": "Wenn der Ausgang nicht mehr funktioniert, funktionieren deine E-Mails, deine Kalender oder deine Modelle mit ihm nicht mehr. „{choice}“ hält sie am Laufen.",
     "sites": "Websites",
     "sitesHint": "Eine pro Zeile. Was zu einer Website gehört, zählt auch: shop.example.com mit example.com.",
     "sitesShort": "{count, plural, one {Für # Website} other {Für # Websites}}",

@@ -1155,11 +1155,13 @@ address than the server's.
 - The egress guard decides first. The core resolves and checks the name of the site, and gives the way out the
   address it checked, never the name: at the other end of a tunnel to a home, a name could be a printer. Private
   addresses never go through one, and the address of a proxy must be public itself.
-- Nothing goes directly in place of one that fails. Tailscale goes out directly, without a word, when its device is
+- Nothing goes directly in place of one that fails, unless its owner chose it for this way out. Tailscale goes out directly, without a word, when its device is
   gone: the tunnels ask for its state before and after each connection, and refuse it then. A way out by which
   sites still see the server's address is not used.
 - A member's own is seen and used by them alone (row-level security). Its password, its file or its key is
   sealed with the envelope encryption, never sent back, and asked again when its address changes.
+- The relay of a search listens on the internal network, for the time of one search, and asks for a password that only the
+  worker and SearXNG have. The same guard decides where it leads: never to a private address.
 - The tunnels run in a container of their own: not root, no capability, read-only, no port published. The commands
   a WireGuard file can hold are never run: only the fields Bragnan knows are kept.
 - The model cannot add, change or turn one on. It is told of a refusal only on a sign that means the address and

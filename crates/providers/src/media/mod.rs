@@ -36,6 +36,7 @@ use std::time::Duration;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_net::reqwest::{self, header};
+use bragnan_net::way_out::client_by;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use zeroize::Zeroizing;
@@ -444,12 +445,13 @@ impl<'a> Wire<'a> {
         accept: &'static str,
     ) -> Result<(u16, Creation), ProviderError> {
         let url = self.endpoint.join(path)?;
-        let client = bragnan_net::client_for(&url, self.endpoint.policy, self.endpoint.patience).await?;
+        let client = self.endpoint.client(&url, self.endpoint.patience).await?;
         let req = client
             .get(url)
             .headers(self.headers.clone())
             .header(header::ACCEPT, accept);
-        let (status, mime, bytes) = crate::http::send_for_bytes(req, self.key, MAX_ANSWER_BYTES).await?;
+        let (status, mime, bytes) =
+            crate::http::send_for_bytes(self.endpoint, req, self.key, MAX_ANSWER_BYTES).await?;
         Ok((status, Creation::sent(mime, bytes)))
     }
 
@@ -459,7 +461,7 @@ impl<'a> Wire<'a> {
         form: reqwest::multipart::Form,
     ) -> Result<reqwest::RequestBuilder, ProviderError> {
         let url = self.endpoint.join(path)?;
-        let client = bragnan_net::client_for(&url, self.endpoint.policy, self.endpoint.patience).await?;
+        let client = self.endpoint.client(&url, self.endpoint.patience).await?;
         Ok(client.post(url).headers(self.headers.clone()).multipart(form))
     }
 
@@ -468,7 +470,7 @@ impl<'a> Wire<'a> {
         path: &str,
         form: reqwest::multipart::Form,
     ) -> Result<Value, ProviderError> {
-        crate::http::send_json(self.form(path, form).await?, self.key).await
+        crate::http::send_json(self.endpoint, self.form(path, form).await?, self.key).await
     }
 
     pub(crate) async fn post_form_for_file(
@@ -477,7 +479,8 @@ impl<'a> Wire<'a> {
         form: reqwest::multipart::Form,
     ) -> Result<Creation, ProviderError> {
         let req = self.form(path, form).await?.header(header::ACCEPT, "audio/*");
-        let (_, mime, bytes) = crate::http::send_for_bytes(req, self.key, MAX_ANSWER_BYTES).await?;
+        let (_, mime, bytes) =
+            crate::http::send_for_bytes(self.endpoint, req, self.key, MAX_ANSWER_BYTES).await?;
         Ok(Creation::sent(mime, bytes))
     }
 
@@ -488,8 +491,13 @@ impl<'a> Wire<'a> {
     /// For an answer that holds the creation itself.
     pub(crate) async fn get_long(&self, path: &str) -> Result<Value, ProviderError> {
         let url = self.endpoint.join(path)?;
-        let client = bragnan_net::client_for(&url, self.endpoint.policy, self.endpoint.patience).await?;
-        crate::http::send_json(client.get(url).headers(self.headers.clone()), self.key).await
+        let client = self.endpoint.client(&url, self.endpoint.patience).await?;
+        crate::http::send_json(
+            self.endpoint,
+            client.get(url).headers(self.headers.clone()),
+            self.key,
+        )
+        .await
     }
 
     /// The service may work as long as it needs before it answers (an image takes a minute).
@@ -817,6 +825,7 @@ pub(crate) async fn open(
     timeout: Duration,
 ) -> Result<reqwest::Response, ProviderError> {
     let mut at = bragnan_net::validate_url(url)?;
+    let out = wire.endpoint.out.as_ref();
     let own = |u: &bragnan_net::Url| u.origin() == wire.endpoint.base.origin();
     let trusted = |u: &bragnan_net::Url| wire.trusts(u);
     // A server of one's own gives files from its own address; everyone else's are public.
@@ -828,13 +837,13 @@ pub(crate) async fn open(
         }
     };
     if with_key && trusted(&at) {
-        let res = bragnan_net::client_for(&at, policy(&at), timeout)
+        let res = client_by(&at, policy(&at), timeout, out)
             .await?
             .get(at.clone())
             .headers(wire.headers.clone())
             .send()
             .await
-            .map_err(|e| crate::network_error(&e))?;
+            .map_err(|e| wire.endpoint.failed(&e))?;
         if !res.status().is_redirection() {
             return readable(res);
         }
@@ -845,7 +854,7 @@ pub(crate) async fn open(
             .and_then(|l| at.join(l).ok())
             .ok_or_else(|| ProviderError::new(ErrorKind::Protocol, "the file has no address"))?;
     }
-    readable(bragnan_net::download::fetch(at.as_str(), policy(&at), timeout).await?)
+    readable(bragnan_net::download::fetch_by(at.as_str(), policy(&at), timeout, out).await?)
 }
 
 fn readable(res: reqwest::Response) -> Result<reqwest::Response, ProviderError> {

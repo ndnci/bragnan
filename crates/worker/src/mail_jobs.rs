@@ -3,6 +3,7 @@
 //! authenticated (see `bragnan_mail::inbound`). Refused messages are only recorded.
 
 use bragnan_agent::runs::{self, StartRun};
+use bragnan_agent::ways;
 use bragnan_mail::{Settings, inbound};
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
 use bragnan_vault::Envelope;
@@ -31,7 +32,11 @@ impl Handler for Commands {
                 .await
                 .map_err(|e| JobError::Retryable(e.to_string()))?;
             for (scope, account) in due {
-                let outcome = match inbound::poll(&db, &envelope, &settings, scope, account).await {
+                let polled = match ways::mail(&db, scope, &envelope, &settings).await {
+                    Ok(by) => inbound::poll(&db, &envelope, &by, scope, account).await,
+                    Err(e) => Err(e),
+                };
+                let outcome = match polled {
                     Ok(o) => o,
                     Err(e) => {
                         // The account shows the problem in Settings; other accounts go on.

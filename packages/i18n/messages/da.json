@@ -1675,6 +1675,7 @@
       "invalid_country": "Vælg et land på listen.",
       "auth_failed": "Serveren afviste dette brugernavn og denne adgangskode.",
       "unreachable": "Serveren svarede ikke på denne adresse.",
+      "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
       "needs_tls": "Denne adresse er på internettet, hvor andre kunne læse, hvad der går forbi: den skal starte med wss:// eller https://.",
       "tls": "En sikker forbindelse kunne ikke oprettes.",
       "tls_required": "Denne server skal nås med TLS eller STARTTLS.",
@@ -1833,7 +1834,6 @@
       "wireguard_file": "Dette er ikke en WireGuard-fil.",
       "wireguard_route": "Denne fil tillader ikke al trafik igennem: dens “AllowedIPs” skal være 0.0.0.0/0.",
       "wireguard_endpoint": "Denne fil angiver ikke, hvor der skal forbindes til (dens “Endpoint”).",
-      "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
       "again": "Skriv det igen: Bragnan sender det ikke til en anden adresse uden dig.",
       "nothing_to_keep": "Dette svar har intet at beholde som en app: ingen indstillinger, ingen mængder og intet API.",
       "api_gone": "Et API, som dette svar bruger, er ikke længere tilsluttet. Tilslut det igen først.",
@@ -8202,6 +8202,7 @@
     "errors": {
       "auth_failed": "Serveren afviste dette brugernavn og adgangskode.",
       "unreachable": "Serveren svarede ikke på denne adresse og port.",
+      "way_out": "Den udgang, der er valgt til e-mail, lod intet slippe igennem, og intet gik ud via serveren i stedet. Kontroller den i Min Bragnan, Internetudgange.",
       "tls": "En sikker forbindelse til denne server kunne ikke oprettes.",
       "not_allowed": "Denne server er på et privat netværk, som din administrator ikke har tilladt.",
       "tls_required": "Denne server skal nås med TLS eller STARTTLS. En administrator kan tillade en server på dit netværk uden dette under Administration, Netværk og tillid.",
@@ -10922,6 +10923,7 @@
     "problems": {
       "auth_failed": "Tjenesten afviste dette brugernavn og denne adgangskode. Brug en app-adgangskode.",
       "unreachable": "Tjenesten svarede ikke. Bragnan prøver igen senere.",
+      "way_out": "Den udgang, der er valgt til kalendere, lod intet slippe igennem. Kontroller den i Min Bragnan, Internetudgange.",
       "needs_sign_in": "Log ind sluttede: log ind igen for at holde denne kalender opdateret.",
       "not_allowed": "Denne adresse er ikke tilladt fra denne server.",
       "not_calendar": "Der blev ikke fundet nogen kalender på denne adresse.",
@@ -11039,6 +11041,7 @@
     "problems": {
       "auth_failed": "Tjenesten afviste dette brugernavn og denne adgangskode. Brug en app-adgangskode.",
       "unreachable": "Tjenesten svarede ikke.",
+      "way_out": "Den udgang, der er valgt til kontakter, lod intet slippe igennem. Kontroller den i Min Bragnan, Internetudgange.",
       "needs_sign_in": "Log ind sluttede: log ind igen for at holde disse kontakter opdaterede.",
       "not_allowed": "Denne adresse er ikke tilladt fra denne server.",
       "not_contacts": "Der blev ikke fundet nogen adressebog på denne adresse.",
@@ -12284,6 +12287,7 @@
       "capability_unsupported": "Denne model kan ikke det, anmodningen kræver. Vælg en anden model.",
       "model_without_tools": "Denne model kan ikke bruge værktøjer, og anmodningen har brug for dem. Vælg en anden model.",
       "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør.",
+      "way_out": "Den udgang, der er valgt til AI-modeller, lod intet komme igennem, og serveren sendte intet ud i stedet. Kontroller den i Min Bragnan, Internetudgange.",
       "empty_response": "Denne model skrev ikke noget svar. Prøv igen, eller vælg en anden model."
     },
     "pictures": {
@@ -15155,14 +15159,22 @@
     "use": {
       "pages": "Læsning af sider",
       "browser": "Browseren",
+      "searches": "Søgninger",
       "apis": "Tilsluttede API'er",
-      "code": "Programmer"
+      "code": "Programmer",
+      "mail": "E-mail",
+      "calendars": "Kalendere og kontakter",
+      "models": "AI-modeller"
     },
     "useHint": {
       "pages": "Sider og dokumenter, din assistent læser.",
       "browser": "Når din assistent åbner et websted og klikker i det.",
+      "searches": "Søgninger på nettet og i videnskabelige artikler.",
       "apis": "Tjenesterne tilsluttet under “API'er”.",
-      "code": "Programmer i sandkassen, der må komme på internettet."
+      "code": "Programmer i sandkassen, der må komme på internettet.",
+      "mail": "De tilknyttede postkasser: læsning, afsendelse og kladder.",
+      "calendars": "De tilknyttede kalendere og adressebøger.",
+      "models": "Det, der sendes til AI-tjenesterne på internettet. Modeller på dit eget netværk modtager det aldrig."
     },
     "rule": "Hvornår",
     "rules": {
@@ -15176,6 +15188,21 @@
       "always": "Alle websteder ser internetudgangen. Siderne kommer med dens hastighed."
     },
     "codeRefused": "Et program siger ikke, at et websted afviste det: med dette valg går programmer ud via serveren.",
+    "dailyRefused": "Med dette valg går e-mail, kalendere og modeller altid gennem internetudgangen: de siger aldrig, at en adresse blev afvist.",
+    "perUse": "Vælg hvornår for hver enkelt",
+    "sameRule": "Som valgt for alle",
+    "whenOf": "Hvornår for {name}",
+    "ownShort": "Hver med sit eget valg",
+    "onFailure": "Hvis den holder op med at virke",
+    "onFailures": {
+      "stop": "Stop, og sig hvorfor",
+      "server": "Fortsæt uden den"
+    },
+    "onFailureHint": {
+      "stop": "Intet går ud via serveren i stedet.",
+      "server": "Bragnan går ud via serveren, hvis adresse så ses, og prøver udgangen igen et øjeblik senere."
+    },
+    "keepGoing": "Hvis udgangen holder op, stopper din e-mail, dine kalendere eller dine modeller med den. “{choice}” holder dem i gang.",
     "sites": "Websteder",
     "sitesHint": "Ét pr. linje. Det, der er under et websted, tæller også: shop.example.com med example.com.",
     "sitesShort": "{count, plural, one {For # websted} other {For # websteder}}",

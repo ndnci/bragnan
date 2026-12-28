@@ -1675,6 +1675,7 @@
       "invalid_country": "Listeden bir ülke seçin.",
       "auth_failed": "Sunucu bu kullanıcı adı ve parolayı reddetti.",
       "unreachable": "Sunucu bu adreste yanıt vermedi.",
+      "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
       "needs_tls": "Bu adres internette, başkalarının geçen verileri okuyabileceği bir yerde: wss:// veya https:// ile başlamalıdır.",
       "tls": "Güvenli bir bağlantı kurulamadı.",
       "tls_required": "Bu sunucuya TLS veya STARTTLS ile erişilmelidir.",
@@ -1833,7 +1834,6 @@
       "wireguard_file": "Bu bir WireGuard dosyası değil.",
       "wireguard_route": "Bu dosya tüm trafiğin geçmesine izin vermiyor: “AllowedIPs” değeri 0.0.0.0/0 olmalıdır.",
       "wireguard_endpoint": "Bu dosya nereye bağlanacağını belirtmiyor (“Endpoint” alanı).",
-      "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
       "again": "Tekrar yazın: Bragnan onu siz olmadan başka bir adrese göndermez.",
       "nothing_to_keep": "Bu yanıtta uygulama olarak saklanacak bir şey yok: ayar, miktar veya API içermiyor.",
       "api_gone": "Bu yanıtın kullandığı bir API artık bağlı değil. Önce onu yeniden bağlayın.",
@@ -8202,6 +8202,7 @@
     "errors": {
       "auth_failed": "Sunucu bu kullanıcı adını ve parolayı reddetti.",
       "unreachable": "Sunucu bu adres ve portta yanıt vermedi.",
+      "way_out": "E-posta için seçilen çıkış yolu hiçbir şeyin geçmesine izin vermedi ve sunucu tarafından da onun yerine hiçbir şey gönderilmedi. Bunu Bragnan'ım, İnternet çıkışları bölümünden kontrol edin.",
       "tls": "Bu sunucuya güvenli bir bağlantı kurulamadı.",
       "not_allowed": "Bu sunucu, yöneticinizin izin vermediği özel bir ağda.",
       "tls_required": "Bu sunucuya TLS veya STARTTLS ile erişilmelidir. Bir yönetici, ağınızdaki bir sunucuya bu olmadan izin verebilir: Yönetim, Ağ ve güven bölümünde.",
@@ -10922,6 +10923,7 @@
     "problems": {
       "auth_failed": "Hizmet bu kullanıcı adı ve parolayı reddetti. Bir uygulama parolası kullanın.",
       "unreachable": "Hizmet yanıt vermedi. Bragnan daha sonra tekrar dener.",
+      "way_out": "Takvimler için seçilen çıkış yolu hiçbir şeyin geçmesine izin vermedi. Bunu Bragnan'ım, İnternet çıkışları bölümünden kontrol edin.",
       "needs_sign_in": "Oturum sona erdi: bu takvimi güncel tutmak için tekrar oturum açın.",
       "not_allowed": "Bu adrese bu sunucudan izin verilmiyor.",
       "not_calendar": "Bu adreste takvim bulunamadı.",
@@ -11039,6 +11041,7 @@
     "problems": {
       "auth_failed": "Hizmet bu kullanıcı adını ve parolayı reddetti. Bir uygulama parolası kullanın.",
       "unreachable": "Hizmet yanıt vermedi.",
+      "way_out": "Kişiler için seçilen çıkış yolu hiçbir şeyin geçmesine izin vermedi. Bunu Bragnan'ım, İnternet çıkışları bölümünden kontrol edin.",
       "needs_sign_in": "Oturum açma sona erdi: bu kişileri güncel tutmak için tekrar oturum açın.",
       "not_allowed": "Bu adrese bu sunucudan izin verilmiyor.",
       "not_contacts": "Bu adreste adres defteri bulunamadı.",
@@ -12284,6 +12287,7 @@
       "capability_unsupported": "Bu model, isteğin gerektirdiğini yapamıyor. Başka bir model seçin.",
       "model_without_tools": "Bu model araç kullanamıyor, istek ise araç gerektiriyor. Başka bir model seçin.",
       "model_without_pictures": "Bu model resimleri okumuyor. Okuyan bir model seçin.",
+      "way_out": "Yapay zeka modelleri için seçilen çıkış yolu hiçbir şeyin geçmesine izin vermedi ve sunucu tarafından onun yerine hiçbir şey dışarı gönderilmedi. Bunu Bragnan'ım, İnternet çıkışları bölümünden kontrol edin.",
       "empty_response": "Bu model bir yanıt yazmadı. Tekrar deneyin veya başka bir model seçin."
     },
     "pictures": {
@@ -15155,14 +15159,22 @@
     "use": {
       "pages": "Sayfaları okuma",
       "browser": "Tarayıcı",
+      "searches": "Aramalar",
       "apis": "Bağlı API'ler",
-      "code": "Programlar"
+      "code": "Programlar",
+      "mail": "E-posta",
+      "calendars": "Takvimler ve kişiler",
+      "models": "Yapay zekâ modelleri"
     },
     "useHint": {
       "pages": "Asistanınızın okuduğu sayfalar ve belgeler.",
       "browser": "Asistanınız bir site açtığında ve içinde tıkladığında.",
+      "searches": "Web'de ve bilimsel makalelerde aramalar.",
       "apis": "“API'ler” bölümünde bağlı olan hizmetler.",
-      "code": "Sandbox'un internete erişebilen programları."
+      "code": "Sandbox'un internete erişebilen programları.",
+      "mail": "Bağlı posta kutuları: okuma, gönderme ve taslaklar.",
+      "calendars": "Bağlı takvimler ve adres defterleri.",
+      "models": "İnternetteki yapay zekâ hizmetlerine gönderilenler. Kendi ağınızdaki modeller bunu asla almaz."
     },
     "rule": "Ne zaman",
     "rules": {
@@ -15176,6 +15188,21 @@
       "always": "Tüm siteler internet çıkışını görür. Sayfalar onun hızında gelir."
     },
     "codeRefused": "Bir program, bir sitenin onu reddettiğini söylemez: bu seçenekle programlar sunucu üzerinden çıkar.",
+    "dailyRefused": "Bu seçimle e-posta, takvimler ve modeller her zaman internet çıkışını kullanır: bir adresin reddedildiğini asla söylemezler.",
+    "perUse": "Her biri için ne zaman kullanılacağını seçin",
+    "sameRule": "Tümü için seçildiği gibi",
+    "whenOf": "{name} için ne zaman kullanılacağı",
+    "ownShort": "Her biri kendi seçimiyle",
+    "onFailure": "Çalışmayı durdurursa",
+    "onFailures": {
+      "stop": "Durdurun ve nedenini söyleyin",
+      "server": "Onsuz devam edin"
+    },
+    "onFailureHint": {
+      "stop": "Sunucu tarafından onun yerine hiçbir şey gönderilmez.",
+      "server": "Bragnan sunucu üzerinden çıkar, sunucunun adresi o zaman görülür ve bir an sonra çıkış yolunu yeniden dener."
+    },
+    "keepGoing": "Çıkış yolu durursa e-postanız, takvimleriniz veya modelleriniz de onunla birlikte durur. “{choice}” bunların çalışmaya devam etmesini sağlar.",
     "sites": "Siteler",
     "sitesHint": "Her satıra bir tane. Bir sitenin altındakiler de sayılır: shop.example.com ile example.com.",
     "sitesShort": "{count, plural, one {# site için} other {# site için}}",

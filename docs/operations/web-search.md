@@ -63,8 +63,11 @@ How it runs:
 - `BRAGNAN_SEARXNG_SECRET` is created by the installer.
 
 Search engines see the address of your server, and may limit it if the assistant searches a lot. Some refuse the addresses of
-servers from the first search, which is why several are asked. If all of them refuse yours, choose a service with a key above: a
-[way out](../guide/ways-out.md) does not help, since SearXNG goes out by the server.
+servers from the first search, which is why several are asked. If all of them refuse yours, a [way out](../guide/ways-out.md) lets them see
+another address: your home's, for example. **Searches** is on in a new one. For each search, the worker opens a relay to the way out of
+the person who asks, which only SearXNG can use, and closes it after. It takes `BRAGNAN_SEARXNG_SECRET` and a single
+worker: with several copies of it, SearXNG may ask one that did not open the relay, and find nothing. The searches of a SearXNG you installed
+elsewhere go out by its own server. A service with a key above needs no way out.
 When none of them answers, the assistant is told which ones and why, and stops searching instead of trying other words.
 Wikipedia, Wikidata and OpenStreetMap require a contact: set `BRAGNAN_SEARCH_CONTACT`
 (`mailto:you@example.org` or a web page), or SearXNG leaves them out.

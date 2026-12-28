@@ -1675,6 +1675,7 @@
       "invalid_country": "Siyahıdan bir ölkə seçin.",
       "auth_failed": "Server bu istifadəçi adı və şifrəni rədd etdi.",
       "unreachable": "Server bu ünvana cavab vermədi.",
+      "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
       "needs_tls": "Bu ünvan İnternetdədir, burada başqaları ötürülənləri oxuya bilər: wss:// və ya https:// ilə başlamalıdır.",
       "tls": "Təhlükəsiz əlaqə qurula bilmədi.",
       "tls_required": "Bu serverə TLS və ya STARTTLS ilə çatmaq lazımdır.",
@@ -1833,7 +1834,6 @@
       "wireguard_file": "Bu WireGuard faylı deyil.",
       "wireguard_route": "Bu fayl bütün trafikin keçməsinə icazə vermir: onun “AllowedIPs” hissəsi 0.0.0.0/0 olmalıdır.",
       "wireguard_endpoint": "Bu fayl hara qoşulacağını göstərmir (onun “Endpoint” hissəsi).",
-      "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
       "again": "Yenidən yazın: Bragnan onu sizsiz başqa ünvana göndərmir.",
       "nothing_to_keep": "Bu cavabda tətbiq kimi saxlanacaq heç nə yoxdur: nə parametr, nə miqdar, nə də API var.",
       "api_gone": "Bu cavabın istifadə etdiyi API artıq qoşulu deyil. Əvvəlcə onu yenidən qoşun.",
@@ -8202,6 +8202,7 @@
     "errors": {
       "auth_failed": "Server bu istifadəçi adını və şifrəni rədd etdi.",
       "unreachable": "Server bu ünvana və porta cavab vermədi.",
+      "way_out": "E-poçt üçün seçilmiş çıxış yolu heç nə keçirmədi və onun yerinə server vasitəsilə heç nə getmədi. Bunu Mənim Bragnan, İnternet çıxışları bölməsində yoxlayın.",
       "tls": "Bu serverə təhlükəsiz əlaqə qurmaq mümkün olmadı.",
       "not_allowed": "Bu server administratorunuzun icazə vermədiyi şəxsi şəbəkədə yerləşir.",
       "tls_required": "Bu serverə TLS və ya STARTTLS ilə qoşulmaq lazımdır. Administrator, İdarəetmə, Şəbəkə və etibar bölməsində şəbəkənizdəki serverə onsuz icazə verə bilər.",
@@ -10922,6 +10923,7 @@
     "problems": {
       "auth_failed": "Xidmət bu istifadəçi adı və şifrəni rədd etdi. Tətbiq şifrəsindən istifadə edin.",
       "unreachable": "Xidmət cavab vermədi. Bragnan daha sonra yenidən cəhd edir.",
+      "way_out": "Təqvimlər üçün seçilmiş çıxış yolu heç nə keçirmədi. Bunu Mənim Bragnan, İnternet çıxışları bölməsində yoxlayın.",
       "needs_sign_in": "Daxil olma bitdi: bu təqvimi yeniləmək üçün yenidən daxil olun.",
       "not_allowed": "Bu ünvana bu serverdən icazə verilmir.",
       "not_calendar": "Bu ünvanda təqvim tapılmadı.",
@@ -11039,6 +11041,7 @@
     "problems": {
       "auth_failed": "Xidmət bu istifadəçi adı və şifrəni rədd etdi. Tətbiq şifrəsindən istifadə edin.",
       "unreachable": "Xidmət cavab vermədi.",
+      "way_out": "Kontaktlar üçün seçilmiş çıxış yolu heç nə keçirmədi. Bunu Mənim Bragnan, İnternet çıxışları bölməsində yoxlayın.",
       "needs_sign_in": "Daxil olma bitdi: bu kontaktları yeniləmək üçün yenidən daxil olun.",
       "not_allowed": "Bu ünvana bu serverdən icazə verilmir.",
       "not_contacts": "Bu ünvanda heç bir ünvan kitabı tapılmadı.",
@@ -12284,6 +12287,7 @@
       "capability_unsupported": "Bu model sorğunun tələb etdiyini edə bilmir. Başqa model seçin.",
       "model_without_tools": "Bu model alətlərdən istifadə edə bilmir, sorğuya isə onlar lazımdır. Başqa model seçin.",
       "model_without_pictures": "Bu model şəkilləri oxumur. Oxuyan bir model seçin.",
+      "way_out": "AI modelləri üçün seçilmiş çıxış yolu heç nə keçirmədi və onun yerinə server tərəfindən heç nə göndərilmədi. Bunu Mənim Bragnan, İnternet çıxışları bölməsində yoxlayın.",
       "empty_response": "Bu model cavab yazmadı. Yenidən cəhd edin və ya başqa model seçin."
     },
     "pictures": {
@@ -15155,14 +15159,22 @@
     "use": {
       "pages": "Səhifələri oxumaq",
       "browser": "Brauzer",
+      "searches": "Axtarışlar",
       "apis": "Qoşulmuş API-lər",
-      "code": "Proqramlar"
+      "code": "Proqramlar",
+      "mail": "E-poçt",
+      "calendars": "Təqvimlər və kontaktlar",
+      "models": "Süni intellekt modelləri"
     },
     "useHint": {
       "pages": "Köməkçinizin oxuduğu səhifələr və sənədlər.",
       "browser": "Köməkçiniz bir sayt açıb orada kliklədikdə.",
+      "searches": "İnternetdə və elmi məqalələrdə axtarışlar.",
       "apis": "“API-lər” bölməsində qoşulmuş xidmətlər.",
-      "code": "İnternetə çata bilən sandbox proqramları."
+      "code": "İnternetə çata bilən sandbox proqramları.",
+      "mail": "Qoşulmuş poçt qutuları: oxuma, göndərmə və qaralamalar.",
+      "calendars": "Qoşulmuş təqvimlər və ünvan kitabçaları.",
+      "models": "İnternetdəki süni intellekt xidmətlərinə nə göndərilir. Öz şəbəkənizdəki modellər bunu heç vaxt qəbul etmir."
     },
     "rule": "Nə vaxt",
     "rules": {
@@ -15176,6 +15188,21 @@
       "always": "Bütün saytlar internet çıxışını görür. Səhifələr onun sürəti ilə gəlir."
     },
     "codeRefused": "Proqram saytın onu rədd etdiyini demir: bu seçimlə proqramlar server vasitəsilə çıxır.",
+    "dailyRefused": "Bu seçimlə e-poçt, təqvimlər və modellər həmişə internet çıxışından keçir: onlar ünvanın rədd edildiyini heç vaxt bildirmir.",
+    "perUse": "Hər biri üçün nə vaxt seçin",
+    "sameRule": "Hamısı üçün seçildiyi kimi",
+    "whenOf": "{name} üçün nə vaxt",
+    "ownShort": "Hər biri öz seçimi ilə",
+    "onFailure": "İşləməyi dayandırarsa",
+    "onFailures": {
+      "stop": "Dayandırın və səbəbini deyin",
+      "server": "Onsuz davam edin"
+    },
+    "onFailureHint": {
+      "stop": "Onun yerinə server vasitəsilə heç nə getmir.",
+      "server": "Bragnan server vasitəsilə çıxır, onun ünvanı sonra görünür və bir az sonra çıxış yolunu yenidən sınayır."
+    },
+    "keepGoing": "Çıxış yolu dayanarsa, e-poçtunuz, təqvimləriniz və ya modelləriniz də onunla dayanır. “{choice}” onların işləməyə davam etməsini təmin edir.",
     "sites": "Saytlar",
     "sitesHint": "Hər sətirdə bir. Saytın altında olan da sayılır: shop.example.com ilə example.com.",
     "sitesShort": "{count, plural, one {# sayt üçün} other {# sayt üçün}}",

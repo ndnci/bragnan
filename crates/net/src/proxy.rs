@@ -66,7 +66,7 @@ pub enum Refusal {
     Limit,
     /// Not a request the proxy understands.
     BadRequest,
-    /// The way out the person chose let nothing through. Nothing went directly instead.
+    /// The way out the person chose let nothing through, and they do not let it go directly instead.
     WayOut(Failure),
 }
 
@@ -292,10 +292,12 @@ async fn connect(rules: &Rules, host: &str, port: u16, out: Option<&Out>) -> Res
     if policy == Policy::PublicOnly
         && let Some(out) = out.filter(|o| o.sites.hold(&host))
     {
-        return out.way.connect(&addrs).await.map_err(|f| {
-            out.failed(f);
-            Refusal::WayOut(f)
-        });
+        match out.connect(&addrs).await {
+            Ok(Some(s)) => return Ok(s),
+            // The person lets it go directly when the way out fails.
+            Ok(None) => {}
+            Err(f) => return Err(Refusal::WayOut(f)),
+        }
     }
     for a in addrs {
         if let Ok(Ok(s)) = timeout(CONNECT_TIMEOUT, TcpStream::connect(a)).await {
@@ -534,7 +536,13 @@ pub async fn serve(listener: TcpListener, rules: Arc<Rules>, log: Log) {
 
 /// [`serve`], with a way out, a password, or without a log.
 pub async fn serve_by(listener: TcpListener, service: Service) {
+    serve_until(listener, service, std::future::pending::<()>()).await;
+}
+
+/// [`serve_by`], until `gone`: then no new connection is taken, and those that are open end by themselves.
+pub(crate) async fn serve_until(listener: TcpListener, service: Service, gone: impl Future) {
     let mut conns = JoinSet::new();
+    let mut gone = std::pin::pin!(gone);
     loop {
         tokio::select! {
             accepted = listener.accept() => {
@@ -542,14 +550,39 @@ pub async fn serve_by(listener: TcpListener, service: Service) {
                 conns.spawn(handle(stream, service.clone()));
             }
             Some(_) = conns.join_next(), if !conns.is_empty() => {}
+            _ = &mut gone => break,
         }
     }
+    drop(listener);
+    while conns.join_next().await.is_some() {}
 }
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
+
+    /// A program that makes many requests would otherwise keep a port open for each.
+    #[tokio::test]
+    async fn it_ends_with_what_uses_it() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let at = listener.local_addr().unwrap();
+        let service = Service {
+            rules: Arc::new(Rules::public()),
+            ..Service::default()
+        };
+        let (alive, gone) = tokio::sync::oneshot::channel::<()>();
+        let serving = tokio::spawn(serve_until(listener, service, gone));
+        let mut open = TcpStream::connect(at).await.unwrap();
+        // It is served: the answer to something that is not a request.
+        open.write_all(b"x\r\n\r\n").await.unwrap();
+        let mut answer = Vec::new();
+        open.read_to_end(&mut answer).await.unwrap();
+        assert!(answer.starts_with(b"HTTP/1.1 400"));
+        drop(alive);
+        timeout(Duration::from_secs(5), serving).await.unwrap().unwrap();
+        assert!(TcpStream::connect(at).await.is_err());
+    }
 
     #[test]
     fn rules_are_parsed_and_applied() {

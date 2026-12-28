@@ -21,6 +21,7 @@ use zeroize::Zeroizing;
 use crate::{
     auth::Authed,
     error::{ApiResult, Problem},
+    routes::calendar::by,
     state::AppState,
 };
 
@@ -55,9 +56,16 @@ async fn read_account(state: &AppState, scope: Scope, id: Uuid) -> Result<Accoun
     Ok(account)
 }
 
-/// Reads an account just made or signed in again; what went wrong is written on it.
+/// Reads an account now; what went wrong is written on it.
+async fn sync_account(state: &AppState, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let by = by(state, scope).await?;
+    let _ = sync::account(&state.db, &state.envelope, &by, scope, id).await?;
+    Ok(())
+}
+
+/// Reads an account just made or signed in again.
 async fn first_sync(state: &AppState, scope: Scope, id: Uuid) {
-    if let Err(e) = sync::account(&state.db, &state.envelope, &state.calendar, scope, id).await {
+    if let Err(e) = sync_account(state, scope, id).await {
         tracing::warn!(error = %e.message, "the first look at the contacts failed");
     }
 }
@@ -112,16 +120,22 @@ fn address(url: &str) -> Result<String, Error> {
 }
 
 /// The server is asked for its address books before anything is kept; a failure names the field to fix.
-async fn check(state: &AppState, user: Uuid, url: &str, username: &str, password: &str) -> Result<(), Error> {
+async fn check(
+    state: &AppState,
+    scope: Scope,
+    url: &str,
+    username: &str,
+    password: &str,
+) -> Result<(), Error> {
     if password.is_empty() {
         return Err(Error::field("password", "required"));
     }
     if password.len() > 1000 {
         return Err(Error::field("password", "too_long"));
     }
-    limit(state, user)?;
+    limit(state, scope.user_id)?;
     let conn = Conn {
-        settings: &state.calendar,
+        settings: &by(state, scope).await?,
         username,
         password,
     };
@@ -151,8 +165,8 @@ pub async fn create(
         return Err(Error::field("username", "too_long").into());
     }
     let password = Zeroizing::new(body.password);
-    check(&state, ctx.user_id, &url, &username, &password).await?;
     let scope = ctx.scope();
+    check(&state, scope, &url, &username, &password).await?;
     let new = NewAccount {
         kind: Kind::Carddav,
         label: body.label,
@@ -271,7 +285,7 @@ pub async fn update(
         offered(&state)?;
         let url = current.url.as_deref().unwrap_or_default();
         let username = current.username.as_deref().unwrap_or_default();
-        check(&state, ctx.user_id, url, username, p).await?;
+        check(&state, scope, url, username, p).await?;
     }
     let mut tx = state.db.scoped(scope).await?;
     if let Some(label) = &body.label {
@@ -322,7 +336,7 @@ pub async fn sync_now(
     // Unknown accounts are refused before anything is counted.
     read_account(&state, scope, id).await?;
     limit(&state, ctx.user_id)?;
-    let _ = sync::account(&state.db, &state.envelope, &state.calendar, scope, id).await?;
+    sync_account(&state, scope, id).await?;
     Ok(Json(read_account(&state, scope, id).await?))
 }
 
@@ -396,6 +410,7 @@ pub(crate) async fn finish_oauth(
         Provider::Microsoft => Kind::Microsoft,
         _ => return Err("invalid_response".into()),
     };
+    let settings = by(state, scope).await.map_err(|e| e.message)?;
     let token = bragnan_oauth::connections::access_token(
         &state.db,
         &state.envelope,
@@ -405,8 +420,8 @@ pub(crate) async fn finish_oauth(
     )
     .await;
     let checked = match token {
-        Ok(token) if kind == Kind::Google => google::reachable(&state.calendar, &token).await,
-        Ok(token) => microsoft::reachable(&state.calendar, &token).await,
+        Ok(token) if kind == Kind::Google => google::reachable(&settings, &token).await,
+        Ok(token) => microsoft::reachable(&settings, &token).await,
         Err(_) => Err(Failure::NeedsSignIn),
     };
     let outcome: Result<Uuid, Error> = async {

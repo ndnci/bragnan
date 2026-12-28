@@ -9,9 +9,10 @@ use axum::{
     extract::{Path, Query, State},
     http::StatusCode,
 };
+use bragnan_agent::ways;
 use bragnan_calendar::store::{self, Account, Calendar, Event, NewAccount, Occurrence, Secret};
 use bragnan_calendar::write::{Change, Repeat};
-use bragnan_calendar::{EventTime, Failure, Kind, caldav, google, graph, ics, sync};
+use bragnan_calendar::{EventTime, Failure, Kind, Settings, caldav, google, graph, ics, sync};
 use bragnan_core::{Error, ErrorKind};
 use bragnan_db::{Scope, db_err};
 use bragnan_oauth::Provider;
@@ -113,9 +114,21 @@ fn checked(f: Failure, kind: Kind) -> Error {
     }
 }
 
-/// Syncs an account just made or signed in again; a failure is recorded on it.
+/// How the calendars and the address books of this person are reached: by their way out, if they have one for them.
+pub(crate) async fn by(state: &AppState, scope: Scope) -> Result<Settings, Error> {
+    ways::calendars(&state.db, scope, &state.envelope, &state.calendar).await
+}
+
+/// Syncs an account now; a failure of its service is recorded on it.
+async fn sync_account(state: &AppState, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let by = by(state, scope).await?;
+    let _ = sync::account(&state.db, &state.envelope, &by, scope, id).await?;
+    Ok(())
+}
+
+/// Syncs an account just made or signed in again.
 async fn first_sync(state: &AppState, scope: Scope, id: Uuid) {
-    if let Err(e) = sync::account(&state.db, &state.envelope, &state.calendar, scope, id).await {
+    if let Err(e) = sync_account(state, scope, id).await {
         tracing::warn!(error = %e.message, "first calendar sync failed");
     }
 }
@@ -161,7 +174,7 @@ pub async fn create(
             }
             limit(&state, ctx.user_id)?;
             let conn = caldav::Conn {
-                settings: &state.calendar,
+                settings: &by(&state, scope).await?,
                 username: &username,
                 password: &password,
             };
@@ -189,7 +202,7 @@ pub async fn create(
             }
             let url = ics::normalise(&body.url).map_err(|_| Error::field("url", "invalid"))?;
             limit(&state, ctx.user_id)?;
-            let feed = ics::fetch(&state.calendar, &url, None)
+            let feed = ics::fetch(&by(&state, scope).await?, &url, None)
                 .await
                 .map_err(|f| checked(f, kind))?
                 .ok_or_else(|| Error::field("url", "protocol"))?;
@@ -251,7 +264,7 @@ pub async fn update(
             limit(&state, ctx.user_id)?;
             let username = current.username.clone().unwrap_or_default();
             let conn = caldav::Conn {
-                settings: &state.calendar,
+                settings: &by(&state, scope).await?,
                 username: &username,
                 password: p,
             };
@@ -326,7 +339,7 @@ pub async fn sync_now(
     tx.commit().await.map_err(db_err)?;
     limit(&state, ctx.user_id)?;
     // A failure is recorded on the account and shown from there.
-    let _ = sync::account(&state.db, &state.envelope, &state.calendar, scope, id).await?;
+    sync_account(&state, scope, id).await?;
     let mut tx = state.db.scoped(scope).await?;
     let account = store::get_account(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
@@ -420,6 +433,7 @@ pub(crate) async fn finish_oauth(
             return Err("invalid_response".into());
         }
     };
+    let settings = by(state, scope).await.map_err(|e| e.message)?;
     let checked = match bragnan_oauth::connections::access_token(
         &state.db,
         &state.envelope,
@@ -429,8 +443,8 @@ pub(crate) async fn finish_oauth(
     )
     .await
     {
-        Ok(token) if kind == Kind::Google => google::calendars(&state.calendar, &token).await.map(|_| ()),
-        Ok(token) => graph::calendars(&state.calendar, &token).await.map(|_| ()),
+        Ok(token) if kind == Kind::Google => google::calendars(&settings, &token).await.map(|_| ()),
+        Ok(token) => graph::calendars(&settings, &token).await.map(|_| ()),
         Err(_) => Err(Failure::NeedsSignIn),
     };
     let outcome: Result<Uuid, Error> = async {
@@ -681,7 +695,7 @@ pub async fn create_event(
     let e = bragnan_calendar::write::create(
         &state.db,
         &state.envelope,
-        &state.calendar,
+        &by(&state, ctx.scope()).await?,
         ctx.scope(),
         calendar,
         change,
@@ -705,7 +719,7 @@ pub async fn update_event(
     let e = bragnan_calendar::write::update(
         &state.db,
         &state.envelope,
-        &state.calendar,
+        &by(&state, ctx.scope()).await?,
         ctx.scope(),
         id,
         change,
@@ -722,7 +736,8 @@ pub async fn delete_event(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<StatusCode> {
-    bragnan_calendar::write::delete(&state.db, &state.envelope, &state.calendar, ctx.scope(), id).await?;
+    let by = by(&state, ctx.scope()).await?;
+    bragnan_calendar::write::delete(&state.db, &state.envelope, &by, ctx.scope(), id).await?;
     Ok(StatusCode::NO_CONTENT)
 }
 

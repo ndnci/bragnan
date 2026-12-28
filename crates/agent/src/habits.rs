@@ -699,7 +699,8 @@ impl CompareDraft {
         since: OffsetDateTime,
     ) -> Result<Option<String>, Error> {
         let creds = accounts::credentials(db, &self.envelope, &self.settings, scope, account).await?;
-        let mut s = Session::open(&account.imap(), &creds, &self.settings).await?;
+        let by = crate::ways::mail(db, scope, &self.envelope, &self.settings).await?;
+        let mut s = Session::open(&account.imap(), &creds, &by).await?;
         // A mail server takes a short text to search for.
         let mut searched = subject.replace(['\r', '\n'], " ");
         while searched.len() > 190 {

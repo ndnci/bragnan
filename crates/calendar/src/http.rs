@@ -5,6 +5,7 @@
 use std::time::Duration;
 
 use bragnan_net::reqwest::{self, Method};
+use bragnan_net::way_out::{Out, client_by};
 use bragnan_net::{NetError, Policy, Url};
 use futures_util::StreamExt;
 
@@ -97,12 +98,12 @@ pub(crate) fn method(name: &str) -> Method {
 
 pub(crate) async fn send(settings: &Settings, req: Request<'_>) -> Result<Response, Failure> {
     let (url, policy) = checked(settings, req.url)?;
-    let client = bragnan_net::client_for(&url, policy, TIMEOUT)
-        .await
-        .map_err(|e| match e {
-            NetError::Unresolvable | NetError::Client => Failure::Unreachable,
-            _ => Failure::NotAllowed,
-        })?;
+    let out = settings.out.as_ref();
+    let client = client_by(&url, policy, TIMEOUT, out).await.map_err(|e| match e {
+        NetError::Unresolvable | NetError::Client => Failure::Unreachable,
+        NetError::WayOut(_) => Failure::WayOut,
+        _ => Failure::NotAllowed,
+    })?;
     let mut b = client.request(req.method, url);
     for (k, v) in req.headers {
         b = b.header(k, v);
@@ -110,7 +111,13 @@ pub(crate) async fn send(settings: &Settings, req: Request<'_>) -> Result<Respon
     if let Some(body) = req.body {
         b = b.body(body);
     }
-    let res = b.send().await.map_err(|_| Failure::Unreachable)?;
+    let res = b.send().await.map_err(|_| match out.and_then(Out::why) {
+        Some(why) => {
+            tracing::info!(%why, "the way out of a calendar let nothing through");
+            Failure::WayOut
+        }
+        None => Failure::Unreachable,
+    })?;
     let status = res.status().as_u16();
     let headers = res.headers().clone();
     if res.content_length().is_some_and(|n| n as usize > req.limit) {
@@ -130,4 +137,22 @@ pub(crate) async fn send(settings: &Settings, req: Request<'_>) -> Result<Respon
         headers,
         body,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use bragnan_net::way_out::{Failure as Why, Sites};
+
+    #[tokio::test]
+    async fn a_way_out_that_lets_nothing_through_is_said() {
+        // An address of the internet kept for examples: nobody answers there.
+        let url = "https://93.184.216.34/dav";
+        let settings = |sites: Sites| Settings {
+            out: Some(Out::closed(Why::DeviceOff, sites)),
+            ..Settings::default()
+        };
+        let sent = send(&settings(Sites::All), Request::new(Method::GET, url)).await;
+        assert_eq!(sent.err(), Some(Failure::WayOut));
+    }
 }
