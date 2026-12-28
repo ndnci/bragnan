@@ -612,7 +612,9 @@
         "until": "Frem til {date}.",
         "takeBack": "Trekk tilbake",
         "takeBackOf": "Trekk tilbake: {action}",
-        "service": "Alt med {service}"
+        "service": "Alt med {service}",
+        "everything": "Alt, uansett handling",
+        "noDoubt": "Ingen ekstra sjekk før dette: {action}"
       },
       "find": {
         "words": "Finn en handling",
@@ -1980,6 +1982,7 @@
         "low": "Ufarlig: den kjører uten å spørre deg, med mindre du har bestemt noe annet.",
         "sensitive": "Den spør deg først. Du kan også tillate det en stund eller for godt.",
         "critical": "Den spør deg hver eneste gang: den kan ikke tillates for godt.",
+        "free": "Det kan sende, bruke eller slette noe for godt. Her kan Bragnan gjøre det uten å spørre deg, og spør denne gangen fordi det er tvil.",
         "service": "Den kan endre eller slette noe permanent i tjenesten du har koblet til. Den spør deg først; du kan også tillate det for lengre tid."
       },
       "titleSeveral": "Tillat: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Alltid",
         "anyAddress": "Enhver adresse, uansett nettsted.",
         "sameAction": "Hver gang den vil gjøre dette: {action}.",
+        "noDoubt": "Ingen ekstra sjekk før dette: {action}.",
+        "noDoubtAbout": "Bragnan spør likevel før en hemmelighet forlater systemet, eller etter en tekst laget for å styre det.",
         "alwaysAbout": "Du kan trekke det tilbake i Min Bragnan, under Tillatelser.",
+        "whatever": "Alt, uansett handling",
+        "whateverAbout": "Den spør fortsatt før den betaler, bruker en hemmelighet fra hvelvet ditt, sletter noe for godt eller handler på datamaskinen din, og for de få handlingene som alltid spør. En administrator kan tillate alt permanent under Administrasjon, Autonomi.",
         "everything": "Alt med {service}",
         "everythingAbout": "Hver handling av {service}, også en som ikke kan angres.",
         "everythingAlways": "Hver handling av {service}, bortsett fra de som den sier ødelegger noe. Du kan trekke det tilbake i Min Bragnan, under Tillatelser.",
@@ -8507,6 +8514,7 @@
     "keyIn": "Nøkkel lagret i hvelvet ditt, i",
     "checked": {
       "ok": "{name} svarer og godtar nøkkelen",
+      "corrected": "{name} fungerer. Bragnan korrigerte måten nøkkelen sendes på.",
       "answers": "{name} svarer. Ingenting på denne adressen forteller om nøkkelen er riktig: oppgi en testadresse i Rediger for å finne ut",
       "failed": "{name}: {reason}"
     },
@@ -8556,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "API-en avviste denne nøkkelen.",
+      "refusedAsSent": "API-et avviste denne nøkkelen: den er feil eller utløpt, eller dette API-et vil at den skal sendes på en annen måte. Sammenlign «{label}» med dokumentasjonen.",
       "login_needed": "Denne API-en trenger et brukernavn og et passord: velg en innlogging.",
       "empty_key": "Dette elementet inneholder ingen nøkkel.",
       "not_a_header": "Denne nøkkelen har tegn som ikke kan sendes.",
@@ -15306,6 +15315,10 @@
       "open": "Åpne GitHub"
     },
     "careful": "Begge er offentlige: aldri legg ut et passord, en nøkkel eller en privat samtale der. Funnet et sikkerhetsproblem? <private>Rapporter det privat</private>.",
+    "follow": {
+      "title": "Følg Bragnan",
+      "intro": "Nyheter om prosjektet, og hva andre gjør med det."
+    },
     "sponsor": {
       "title": "Støtt Bragnan",
       "intro": "Bragnan er gratis og åpen kildekode. Hvis du har nytte av det, kan du gi én gang eller hver måned på GitHub Sponsors, til NDNCI, organisasjonen som lager det.",

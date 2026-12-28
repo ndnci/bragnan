@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { readService, whatIsAsked } from "./asked";
+import { longerAbout, readService, whatIsAsked } from "./asked";
 
 it("leaves out the name of the action, and nothing else", () => {
   expect(whatIsAsked("Delete a task", "Delete a task: Renew the passport")).toBe("Renew the passport");
@@ -14,4 +14,11 @@ it("reads which connected service an action goes to", () => {
   expect(readService({ name: "Shop" })).toEqual({ name: "Shop", always: false });
   for (const nothing of [null, undefined, {}, { name: "" }, { always: true }])
     expect(readService(nothing)).toBeNull();
+});
+
+it("says what an answer that counts for longer is about", () => {
+  expect(longerAbout("unknown_address")).toBe("anyAddress");
+  expect(longerAbout("second_opinion")).toBe("noDoubt");
+  expect(longerAbout("outside_content")).toBe("sameAction");
+  expect(longerAbout(null)).toBe("sameAction");
 });

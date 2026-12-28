@@ -1,10 +1,13 @@
 "use client";
 
-import { SUPPORT } from "@bragnan/client/support";
+import { FOLLOW, SUPPORT } from "@bragnan/client/support";
 import { Anchor, Button } from "@mantine/core";
 import {
   IconBrandDiscord,
+  IconBrandFacebook,
   IconBrandGithub,
+  IconBrandReddit,
+  IconBrandX,
   IconExternalLink,
   IconHeart,
   type Icon,
@@ -16,6 +19,12 @@ const PLACES: { id: "discord" | "issues"; icon: Icon; color: string }[] = [
   { id: "discord", icon: IconBrandDiscord, color: "#5865f2" },
   { id: "issues", icon: IconBrandGithub, color: "var(--ink)" },
 ];
+
+const NEWS: Record<(typeof FOLLOW)[number]["id"], { icon: Icon; color: string }> = {
+  reddit: { icon: IconBrandReddit, color: "#ff4500" },
+  x: { icon: IconBrandX, color: "var(--ink)" },
+  facebook: { icon: IconBrandFacebook, color: "#0866ff" },
+};
 
 /** My Bragnan → Support: where to ask, where to say that something is wrong, and where to give. */
 export function SupportSettings() {
@@ -55,6 +64,28 @@ export function SupportSettings() {
             ),
           })}
         </p>
+      </Card>
+      <Card id="follow-title" title={t("follow.title")} intro={t("follow.intro")}>
+        <div className="flex flex-wrap gap-2">
+          {FOLLOW.map(({ id, name, url }) => {
+            const { icon: Logo, color } = NEWS[id];
+            return (
+              <Button
+                key={id}
+                component="a"
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                size="xs"
+                variant="default"
+                leftSection={<Logo size={16} stroke={1.6} color={color} aria-hidden="true" />}
+                rightSection={<IconExternalLink size={14} aria-hidden="true" />}
+              >
+                {name}
+              </Button>
+            );
+          })}
+        </div>
       </Card>
       <Card
         id="sponsor-title"

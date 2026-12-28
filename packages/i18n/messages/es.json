@@ -612,7 +612,9 @@
         "until": "Hasta el {date}.",
         "takeBack": "Revoca",
         "takeBackOf": "Revoca: {action}",
-        "service": "Todo con {service}"
+        "service": "Todo con {service}",
+        "everything": "Todo, sea cual sea la acción",
+        "noDoubt": "Sin una segunda revisión antes de esto: {action}"
       },
       "find": {
         "words": "Buscar una acción",
@@ -1980,6 +1982,7 @@
         "low": "Inofensivo: se ejecuta sin preguntarte, salvo que hayas decidido otra cosa.",
         "sensitive": "Primero te pregunta. También puedes permitirlo por un tiempo o de forma permanente.",
         "critical": "Te pregunta cada vez: no se puede permitir para siempre.",
+        "free": "Puede enviar, gastar o eliminar algo de forma permanente. Aquí Bragnan puede hacerlo sin preguntarte, y esta vez pregunta por una duda.",
         "service": "Puede cambiar o eliminar algo definitivamente en el servicio que conectaste. Te lo pregunta primero; también puedes permitirlo por más tiempo."
       },
       "titleSeveral": "¿Permitir: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Siempre",
         "anyAddress": "Cualquier dirección, sea cual sea el sitio.",
         "sameAction": "Cada vez que quiera hacer esto: {action}.",
+        "noDoubt": "Sin una segunda revisión antes de esto: {action}.",
+        "noDoubtAbout": "Bragnan sigue preguntando antes de que salga un secreto, o después de un texto hecho para dirigirlo.",
         "alwaysAbout": "Puedes revocarlo en Mi Bragnan, en Permisos.",
+        "whatever": "Todo, sea cual sea la acción",
+        "whateverAbout": "Sigue preguntando antes de pagar, usar un secreto de tu bóveda, eliminar algo definitivamente o actuar en tu ordenador, y también para las pocas acciones que siempre preguntan. Un administrador puede permitirlo todo de forma permanente en Administración, Autonomía.",
         "everything": "Todo con {service}",
         "everythingAbout": "Cada acción de {service}, incluso una que no se pueda deshacer.",
         "everythingAlways": "Cada acción de {service}, excepto aquellas que dice que destruyen algo. Puedes revocarlo en Mi Bragnan, en Permisos.",
@@ -8507,6 +8514,7 @@
     "keyIn": "Clave guardada en tu bóveda, en",
     "checked": {
       "ok": "{name} responde y acepta la clave",
+      "corrected": "{name} funciona. Bragnan corrigió la forma en que se envía su clave",
       "answers": "{name} responde. Nada en esta dirección indica si la clave es correcta: proporciona una dirección de prueba en Editar para averiguarlo",
       "failed": "{name}: {reason}"
     },
@@ -8556,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "La API rechazó esta clave.",
+      "refusedAsSent": "La API rechazó esta clave: es incorrecta o ha caducado, o esta API quiere que se envíe de otra forma. Compara «{label}» con su documentación.",
       "login_needed": "Esta API necesita un nombre de usuario y una contraseña: elige un inicio de sesión.",
       "empty_key": "Este elemento no contiene ninguna clave.",
       "not_a_header": "Esta clave tiene caracteres que no se pueden enviar.",
@@ -15306,6 +15315,10 @@
       "open": "Abrir GitHub"
     },
     "careful": "Ambos son públicos: nunca publiques allí una contraseña, una clave o una conversación privada. ¿Has encontrado un problema de seguridad? <private>Infórmanos en privado</private>.",
+    "follow": {
+      "title": "Sigue a Bragnan",
+      "intro": "Las novedades del proyecto y lo que otros hacen con él."
+    },
     "sponsor": {
       "title": "Apoyar Bragnan",
       "intro": "Bragnan es gratuito y de código abierto. Si te resulta útil, puedes donar una vez o cada mes en GitHub Sponsors, a NDNCI, la organización que lo desarrolla.",

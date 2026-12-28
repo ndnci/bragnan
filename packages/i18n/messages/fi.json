@@ -612,7 +612,9 @@
         "until": "{date} asti.",
         "takeBack": "Peru",
         "takeBackOf": "Peru: {action}",
-        "service": "Kaikki {service}:n kanssa"
+        "service": "Kaikki {service}:n kanssa",
+        "everything": "Kaikki, toiminnosta riippumatta",
+        "noDoubt": "Ei toista katsausta ennen tätä: {action}"
       },
       "find": {
         "words": "Etsi toimintoa",
@@ -1980,6 +1982,7 @@
         "low": "Vaaraton: se toimii ilman kysymistä, ellei toisin ole päätetty.",
         "sensitive": "Se kysyy sinulta ensin. Voit myös sallia sen hetkeksi tai pysyvästi.",
         "critical": "Se kysyy aina lupaasi: sitä ei voi sallia pysyvästi.",
+        "free": "Se voi lähettää, käyttää tai poistaa jotain pysyvästi. Täällä Bragnan voi tehdä sen kysymättä sinulta, ja kysyy tällä kertaa epäilyksen vuoksi.",
         "service": "Se voi muuttaa tai poistaa jotain pysyvästi siinä palvelussa, johon olet yhdistänyt. Se kysyy sinulta ensin; voit myös sallia sen pidemmäksi aikaa."
       },
       "titleSeveral": "Salli: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Aina",
         "anyAddress": "Mikä tahansa osoite, sivustosta riippumatta.",
         "sameAction": "Aina kun se haluaa tehdä tämän: {action}.",
+        "noDoubt": "Ei toista katsausta ennen tätä: {action}.",
+        "noDoubtAbout": "Bragnan kysyy silti ennen kuin salaisuus lähtee, tai ohjailevan tekstin jälkeen.",
         "alwaysAbout": "Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet.",
+        "whatever": "Kaikki, toiminnosta riippumatta",
+        "whateverAbout": "Se kysyy silti ennen kuin se maksaa, käyttää holvisi salaisuutta, poistaa jotain pysyvästi tai toimii tietokoneellasi, ja se kysyy myös niiden harvojen toimintojen kohdalla, jotka kysyvät aina. Ylläpitäjä voi sallia kaiken pysyvästi kohdassa Hallinta, Autonomia.",
         "everything": "Kaikki {service}:n kanssa",
         "everythingAbout": "Jokainen {service}:n toiminto, jopa sellainen, jota ei voi peruuttaa.",
         "everythingAlways": "Jokainen {service}:n toiminto, paitsi ne, joiden se sanoo tuhoavan jotain. Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet.",
@@ -8507,6 +8514,7 @@
     "keyIn": "Avain säilytetty holvissasi, kohteessa",
     "checked": {
       "ok": "{name} vastaa ja hyväksyy avaimen",
+      "corrected": "{name} toimii. Bragnan korjasi tavan, jolla sen avain lähetetään.",
       "answers": "{name} vastaa. Mikään tässä osoitteessa ei kerro, onko avain oikea: anna testiosoite muokkauksessa saadaksesi selville",
       "failed": "{name}: {reason}"
     },
@@ -8556,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "API hylkäsi tämän avaimen.",
+      "refusedAsSent": "API hylkäsi tämän avaimen: se on väärä tai vanhentunut, tai tämä API haluaa sen lähetettävän toisella tavalla. Vertaa ”{label}” sen dokumentaatioon.",
       "login_needed": "Tämä API tarvitsee käyttäjänimen ja salasanan: valitse kirjautuminen.",
       "empty_key": "Tässä kohteessa ei ole avainta.",
       "not_a_header": "Tässä avaimessa on merkkejä, joita ei voida lähettää.",
@@ -15306,6 +15315,10 @@
       "open": "Avaa GitHub"
     },
     "careful": "Molemmat ovat julkisia: älä koskaan julkaise siellä salasanaa, avainta tai yksityistä keskustelua. Löysitkö tietoturvaongelman? <private>Ilmoita siitä yksityisesti</private>.",
+    "follow": {
+      "title": "Seuraa Bragnan",
+      "intro": "Projektin uutiset ja se, mitä muut tekevät sen parissa."
+    },
     "sponsor": {
       "title": "Tue Bragnania",
       "intro": "Bragnan on ilmainen ja avointa lähdekoodia. Jos siitä on sinulle hyötyä, voit lahjoittaa kerran tai joka kuukausi GitHub Sponsorsissa NDNCI:lle, organisaatiolle, joka tekee sitä.",

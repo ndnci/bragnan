@@ -886,6 +886,7 @@ async fn allow(
     service: bool,
 ) -> Result<approvals::Approval, bragnan_core::Error> {
     let said = approvals::Answer {
+        everything: false,
         approve: true,
         remember,
         all: false,

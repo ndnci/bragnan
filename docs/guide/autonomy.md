@@ -47,7 +47,7 @@ Two things ask in every mode: turning on a feature that is off, and changing a s
   part of Administration) and one for **everyone else**.
 - A [role](roles.md) of the instance can say otherwise: *as the instance*, *careful* or *free*.
 - **Someone looks twice.** Where the assistant acts freely, a short second look compares each weighty action with what you asked, and
-  asks you when it does not fit ([Watched actions](../security/watched-actions.md)).
+  asks you when it does not fit. The arrow of **Allow** says that this action needs no second look any more ([Watched actions](../security/watched-actions.md)).
 - **Your own rules come first.** In My Bragnan → Permissions, "Ask" and "Block" hold whatever the mode is.
 
 [Programs connected to Bragnan](../operations/mcp.md) and apps made by others always follow the careful rules.

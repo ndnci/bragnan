@@ -17,6 +17,15 @@ use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use serde_json::{Value, json};
 
+use crate::services::Service;
+
+static SERVICES: Mutex<Vec<&'static Service>> = Mutex::new(Vec::new());
+
+/// The services the tests of this process added to the ready-made ones.
+pub fn services() -> Vec<&'static Service> {
+    SERVICES.lock().unwrap().clone()
+}
+
 /// The login that gets tokens at `/token`, and the token it gets.
 pub const CLIENT: (&str, &str) = ("client-1", "client-secret-1");
 pub const GIVEN_TOKEN: &str = "short-lived-token-1";
@@ -43,6 +52,24 @@ impl FakeApi {
 
     pub fn tokens_given(&self) -> usize {
         self.shared.lock().unwrap().tokens_given
+    }
+
+    /// Adds what is under `/bot` to the services Bragnan knows: one that wants the word `Bot` before its key.
+    pub fn becomes_known(&self) {
+        let service = serde_json::from_value(json!({
+            "id": format!("bots{}", self.origin.rsplit(':').next().unwrap()),
+            "name": "Bots",
+            "kind": "rest",
+            "category": "messages",
+            "base_url": format!("{}/bot", self.origin),
+            "auth": { "as": "header", "name": "Authorization", "prefix": "Bot " },
+            "docs_url": "https://bots.example/docs",
+            "check": { "method": "GET", "path": "/me" }
+        }));
+        SERVICES
+            .lock()
+            .unwrap()
+            .push(Box::leak(Box::new(service.unwrap())));
     }
 
     /// From now on only `key` opens it.
@@ -111,6 +138,10 @@ async fn handle(
         let given = json!({ "access_token": GIVEN_TOKEN, "token_type": "Bearer", "expires_in": 3600 });
         return Json(given).into_response();
     }
+    // As many APIs, Discord among them: nothing at their own address, whatever the key is.
+    if path == "/silent" {
+        return StatusCode::NOT_FOUND.into_response();
+    }
     // Like the bots of Discord: another word before the key.
     let word = if path.starts_with("/bot") { "Bot" } else { "Bearer" };
     if auth != format!("{word} {}", s.key) {
@@ -142,7 +173,7 @@ async fn handle(
             "error code: 1006",
         )
             .into_response(),
-        ("GET", "/v1/notes") => {
+        ("GET", "/v1/notes" | "/silent/notes") => {
             Json(json!({ "results": [{ "id": 1, "text": "buy milk" }], "next": null })).into_response()
         }
         ("POST", "/v1/notes") => (StatusCode::CREATED, Json(json!({ "id": 2 }))).into_response(),

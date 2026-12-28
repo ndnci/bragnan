@@ -612,7 +612,9 @@
         "until": "{date} tarihine kadar.",
         "takeBack": "Geri al",
         "takeBackOf": "Geri al: {action}",
-        "service": "{service} ile ilgili her şey"
+        "service": "{service} ile ilgili her şey",
+        "everything": "Her şey, eylem ne olursa olsun",
+        "noDoubt": "Bundan önce ikinci kez bakılmaz: {action}"
       },
       "find": {
         "words": "Bir eylem bul",
@@ -1980,6 +1982,7 @@
         "low": "Zararsız: aksi karar vermediğiniz sürece size sormadan çalışır.",
         "sensitive": "Önce size sorar. Bir süreliğine veya kalıcı olarak da izin verebilirsiniz.",
         "critical": "Her seferinde sorar: kalıcı olarak izin verilemez.",
+        "free": "Kalıcı olarak bir şey gönderebilir, harcayabilir veya silebilir. Burada Bragnan bunu size sormadan yapabilir ve bu sefer bir şüphe nedeniyle soruyor.",
         "service": "Bağlandığınız hizmette kalıcı olarak bir şeyi değiştirebilir veya silebilir. Önce size sorar; daha uzun süreliğine de izin verebilirsiniz."
       },
       "titleSeveral": "İzin ver: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Her zaman",
         "anyAddress": "Site ne olursa olsun, herhangi bir adres.",
         "sameAction": "Bunu yapmak istediği her seferinde: {action}.",
+        "noDoubt": "Bundan önce ikinci kez bakılmaz: {action}.",
+        "noDoubtAbout": "Bragnan yine de bir sır dışarı çıkmadan önce veya onu yönlendirmek için yazılmış bir metinden sonra sorar.",
         "alwaysAbout": "Bunu, Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz.",
+        "whatever": "Her şey, eylem ne olursa olsun",
+        "whateverAbout": "Ödeme yapmadan, kasanızdaki bir sırrı kullanmadan, bir şeyi kalıcı olarak silmeden veya bilgisayarınızda işlem yapmadan önce yine de onay ister; ayrıca her zaman onay isteyen birkaç işlem için de onay ister. Bir yönetici, Yönetim, Özerklik bölümünde her şeye kalıcı olarak izin verebilir.",
         "everything": "{service} ile ilgili her şey",
         "everythingAbout": "{service}'in geri alınamayacak olanlar da dahil her eylemi.",
         "everythingAlways": "{service}'in bir şeyi yok ettiğini söylediği eylemler dışındaki her eylemi. Bunu, Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz.",
@@ -8507,6 +8514,7 @@
     "keyIn": "Kasanızda saklanan anahtar,",
     "checked": {
       "ok": "{name} yanıt verir ve anahtarı kabul eder",
+      "corrected": "{name} çalışıyor. Bragnan, anahtarının gönderilme şeklini düzeltti",
       "answers": "{name} yanıt verir. Bu adreste anahtarın doğru olup olmadığını söyleyen hiçbir şey yok: öğrenmek için Düzenle'de bir test adresi verin",
       "failed": "{name}: {reason}"
     },
@@ -8556,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "API bu anahtarı reddetti.",
+      "refusedAsSent": "API bu anahtarı reddetti: anahtar yanlış veya süresi dolmuş ya da bu API anahtarın başka bir şekilde gönderilmesini istiyor. “{label}” ifadesini belgeleriyle karşılaştırın.",
       "login_needed": "Bu API bir kullanıcı adı ve parola gerektiriyor: bir giriş seçin.",
       "empty_key": "Bu öğe anahtar içermiyor.",
       "not_a_header": "Bu anahtar gönderilemeyen karakterler içeriyor.",
@@ -15306,6 +15315,10 @@
       "open": "GitHub'ı aç"
     },
     "careful": "İkisi de herkese açıktır: oraya asla parola, anahtar veya özel bir konuşma koymayın. Bir güvenlik sorunu mu buldunuz? <private>Özel olarak bildirin</private>.",
+    "follow": {
+      "title": "Bragnan'ı takip edin",
+      "intro": "Projeyle ilgili haberler ve başkalarının onunla neler yaptığı."
+    },
     "sponsor": {
       "title": "Bragnan'ı destekle",
       "intro": "Bragnan ücretsiz ve açık kaynaklıdır. İşinize yarıyorsa, GitHub Sponsors üzerinden onu geliştiren kuruluş NDNCI'ye bir kez veya her ay bağış yapabilirsiniz.",

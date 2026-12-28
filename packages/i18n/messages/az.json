@@ -612,7 +612,9 @@
         "until": "{date} tarixinə qədər.",
         "takeBack": "Geri götür",
         "takeBackOf": "Geri götür: {action}",
-        "service": "{service} ilə hər şey"
+        "service": "{service} ilə hər şey",
+        "everything": "Hər şey, hansı fəaliyyət olursa olsun",
+        "noDoubt": "Bundan əvvəl ikinci baxış yoxdur: {action}"
       },
       "find": {
         "words": "Bir əməliyyat tap",
@@ -1980,6 +1982,7 @@
         "low": "Zərərsiz: sizdən soruşmadan işləyir, başqa qərar vermədiyiniz halda.",
         "sensitive": "Əvvəlcə sizdən soruşur. Siz bir müddət və ya həmişəlik icazə verə bilərsiniz.",
         "critical": "Hər dəfə soruşur: onu həmişəlik icazə vermək olmaz.",
+        "free": "Bu, nəyisə göndərə, xərcləyə və ya həmişəlik silə bilər. Burada Bragnan bunu sizdən soruşmadan edə bilər və bu dəfə şübhə üzündən soruşur.",
         "service": "Qoşulduğunuz xidmətdə bir şeyi daimi olaraq dəyişdirə və ya silə bilər. Əvvəlcə sizdən soruşur; daha uzun müddətə də icazə verə bilərsiniz."
       },
       "titleSeveral": "İcazə ver: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Həmişə",
         "anyAddress": "Sayt nə olursa olsun, istənilən ünvan.",
         "sameAction": "Bunu etmək istədiyi hər dəfə: {action}.",
+        "noDoubt": "Bundan əvvəl ikinci baxış yoxdur: {action}.",
+        "noDoubtAbout": "Bragnan yenə də bir sirr çıxmazdan əvvəl və ya onu yönləndirmək üçün yaradılmış mətndən sonra soruşur.",
         "alwaysAbout": "Bunu Mənim Bragnan-da, İcazələr altında geri götürə bilərsiniz.",
+        "whatever": "Hər şey, hansı fəaliyyət olursa olsun",
+        "whateverAbout": "O, ödəniş etməzdən əvvəl, seyfinizin sirrini istifadə etməzdən əvvəl, nəyisə həmişəlik silməzdən əvvəl və ya kompüterinizdə hərəkət etməzdən əvvəl, həmçinin həmişə soruşulması tələb olunan bir neçə əməliyyat üçün də yenə də soruşur. Administrator İdarəetmə, Muxtariyyət bölməsində hər şeyə daimi icazə verə bilər.",
         "everything": "{service} ilə hər şey",
         "everythingAbout": "{service}-in hər bir hərəkəti, hətta geri qaytarıla bilməyənlər belə.",
         "everythingAlways": "{service}-in bütün hərəkətləri, bir şeyi məhv etdiyini söylədiyi hərəkətlər istisna olmaqla. Bunu Mənim Bragnan-da, İcazələr altında geri götürə bilərsiniz.",
@@ -8507,6 +8514,7 @@
     "keyIn": "Seyfinizdə saxlanılan açar, içərisində",
     "checked": {
       "ok": "{name} cavab verir və açarı qəbul edir",
+      "corrected": "{name} işləyir. Bragnan onun açarının göndərilmə üsulunu düzəltdi.",
       "answers": "{name} cavab verir. Bu ünvanda heç nə açarın düzgün olub-olmadığını bildirmir: öyrənmək üçün Redaktə et bölməsində sınaq ünvanı verin",
       "failed": "{name}: {reason}"
     },
@@ -8556,6 +8564,7 @@
     },
     "errors": {
       "unauthorized": "API bu açarı rədd etdi.",
+      "refusedAsSent": "API bu açarı rədd etdi: o, yanlışdır və ya müddəti bitib, ya da bu API onun başqa cür göndərilməsini istəyir. “{label}” ilə onun sənədlərini müqayisə edin.",
       "login_needed": "Bu API istifadəçi adı və şifrə tələb edir: bir giriş seçin.",
       "empty_key": "Bu elementdə açar yoxdur.",
       "not_a_header": "Bu açar göndərilə bilməyən simvollara malikdir.",
@@ -15306,6 +15315,10 @@
       "open": "GitHub-ı aç"
     },
     "careful": "Hər ikisi hamıya açıqdır: orada heç vaxt parol, açar və ya şəxsi söhbət yerləşdirməyin. Təhlükəsizlik problemi tapmısınız? <private>Onu gizli şəkildə bildirin</private>.",
+    "follow": {
+      "title": "Bragnanı izləyin",
+      "intro": "Layihə ilə bağlı xəbərlər və başqalarının onunla nə etdiyi."
+    },
     "sponsor": {
       "title": "Bragnan-ı dəstəklə",
       "intro": "Bragnan pulsuz və açıq mənbəlidir. Sizə faydalıdırsa, GitHub Sponsors-da onu hazırlayan NDNCI təşkilatına bir dəfə və ya hər ay ianə edə bilərsiniz.",

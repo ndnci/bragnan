@@ -22,6 +22,13 @@ same kind, for example any address and not only the one shown. **My Bragnan → 
 take back. Critical actions ask one by one, every time.
 ([ADR-0117](../architecture/adr/0117-approvals-in-one-go.md))
 
+When Bragnan asks because a [second look](autonomy.md) had a doubt, the longer answers say that this action needs no second look: until this request
+ends, for an hour, or always. It still asks before a secret leaves, or after a text made to steer it.
+
+The last part of the arrow is **Everything, whatever the action**: until this request ends, or for an hour. Bragnan then does by itself whatever you could have
+allowed one by one, and nothing gets a second look. It still asks before it pays, uses a secret of your vault, deletes for good or acts on your computer, about
+what you set to **ask first**, and when what it read tried to steer it. For good, that is [Autonomy](autonomy.md).
+
 For an action of a **service you connected** (MCP), the same arrow has a second part, **Everything with** that service: until this
 request ends, for an hour, or always. "Always" leaves out the actions that the service itself says destroy something: allow these
 by themselves, if you want to. Bragnan still asks about what you set to **ask first** in Permissions, about a secret that would

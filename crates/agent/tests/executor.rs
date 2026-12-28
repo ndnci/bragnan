@@ -1518,6 +1518,7 @@ async fn similar_calls_ask_together_and_are_answered_at_once_or_one_by_one() {
         remember: Remember::Once,
         all: true,
         service: false,
+        everything: false,
     };
     approvals::answer(&db, ada, asked[1].id, all, None).await.unwrap();
     assert!(waiting(&db, ada).await.is_empty());
@@ -1542,6 +1543,7 @@ async fn similar_calls_ask_together_and_are_answered_at_once_or_one_by_one() {
         remember: Remember::Hour,
         all: true,
         service: false,
+        everything: false,
     };
     approvals::answer(&db, ada, asked[1].id, hour, None)
         .await

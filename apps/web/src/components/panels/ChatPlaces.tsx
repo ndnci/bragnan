@@ -12,6 +12,7 @@ import {
   IconUser,
   IconUsersGroup,
 } from "@tabler/icons-react";
+import { Unfold } from "@/components/Unfold";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
@@ -60,16 +61,16 @@ export function ChatPlaces({ app, link }: { app: ChatApp; link: ChatLink }) {
           <p className="m-0 text-xs text-muted">{t("intro")}</p>
         </div>
         {app.groups && (
-          <Button
+          <Unfold
             size="compact-sm"
-            variant="default"
+            closed="default"
             leftSection={<IconPlus size={14} aria-hidden="true" />}
-            aria-expanded={connecting}
-            aria-controls={`${id}-steps`}
-            onClick={() => setConnecting((o) => !o)}
+            controls={`${id}-steps`}
+            open={connecting}
+            onToggle={() => setConnecting((o) => !o)}
           >
             {t("connect")}
-          </Button>
+          </Unfold>
         )}
       </div>
 

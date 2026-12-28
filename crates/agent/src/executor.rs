@@ -4669,6 +4669,14 @@ impl AgentLoop<'_> {
                     && policy::active_rule(&mut tx, def.name).await.map_err(retry)?
                         != Some(policy::Rule::Ask);
             }
+            // Everything, for this request or a time: what could be allowed by itself, and puts nothing at stake.
+            if !allowed && !def.internal && def.risk != Risk::Critical && stake.is_none() {
+                allowed = grants::covers(&mut tx, root, &grants::Kind::Everything)
+                    .await
+                    .map_err(retry)?
+                    && policy::active_rule(&mut tx, def.name).await.map_err(retry)?
+                        != Some(policy::Rule::Ask);
+            }
             if d == Decision::Ask && allowed {
                 d = Decision::Allow;
             }
@@ -4712,7 +4720,7 @@ impl AgentLoop<'_> {
         }
         // A secret on its way out, or a request that met a trap: whatever was allowed before (ADR-0196).
         if (minds || decision == Decision::Ask)
-            && let Some(found) = self.surely_asks(root, run, tool, def, args).await?
+            && let Some(found) = self.surely_asks(root, tool, def, args).await?
         {
             reason = Some(found);
         }
@@ -4730,7 +4738,6 @@ impl AgentLoop<'_> {
     async fn surely_asks(
         &self,
         root: uuid::Uuid,
-        run: &Run,
         tool: &dyn Tool,
         def: &ToolDef,
         args: &Value,
@@ -4756,9 +4763,13 @@ impl AgentLoop<'_> {
         // An address that the person gave, and nothing else, is opened as before.
         if def.risk != Risk::Critical
             && let Some(url) = tool.opens(args)
-            && self.was_given(run, url).await?
         {
-            return Ok(None);
+            let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+            let given = given::opens(&mut tx, root, url).await.map_err(retry)?;
+            tx.commit().await.map_err(retry_db)?;
+            if given {
+                return Ok(None);
+            }
         }
         Ok(Some(approvals::Reason::Trap))
     }
@@ -4789,9 +4800,16 @@ impl AgentLoop<'_> {
         let known = approvals::for_call(&mut tx, run.id, call_id)
             .await
             .map_err(retry)?;
-        let (asked, language) = second_opinion::asked(&mut tx, root).await.map_err(retry)?;
+        // The person said that this tool needs no second look.
+        let trusted = grants::covers(&mut tx, root, &grants::Kind::Doubt(def.name.to_owned()))
+            .await
+            .map_err(retry)?
+            || grants::covers(&mut tx, root, &grants::Kind::Everything)
+                .await
+                .map_err(retry)?;
+        let request = second_opinion::asked(&mut tx, root).await.map_err(retry)?;
         tx.commit().await.map_err(retry_db)?;
-        if !when.applies(&autonomy) {
+        if trusted || !when.applies(&autonomy) {
             return Ok(runs);
         }
         // Already asked about, for this or another reason: the person's answer holds.
@@ -4803,8 +4821,7 @@ impl AgentLoop<'_> {
             return Ok(runs);
         }
         let question = second_opinion::Question {
-            asked: &asked,
-            language: &language,
+            request: &request,
             read_outside: self.read_outside_content(run).await?,
             def,
             args,
@@ -5015,6 +5032,9 @@ impl AgentLoop<'_> {
         let given = grants::covers(&mut tx, root, &grants::Kind::Addresses)
             .await
             .map_err(retry)?
+            || grants::covers(&mut tx, root, &grants::Kind::Everything)
+                .await
+                .map_err(retry)?
             || given::opens(&mut tx, root, url).await.map_err(retry)?;
         tx.commit().await.map_err(retry_db)?;
         Ok(given)
