@@ -62,6 +62,13 @@ hardware. No envía nada sobre ti ni sobre lo que haces a quienes lo crean. Si a
 les dice una vez a la semana que existe una instalación más: [un número aleatorio y su
 versión](docs/operations/install-count.md), nada más.
 
+<!-- from a767f3b6ffd7 -->
+## Míralo en 30 segundos
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Mira el vídeo de Bragnan: la esfera y su holograma en funcionamiento, 30 segundos, con sonido" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## Inicio rápido
 

@@ -62,6 +62,13 @@ hardware. Non invia nulla su di te o su ciò che fai alle persone che lo creano.
 dice loro una volta alla settimana che esiste un'installazione in più: [un numero casuale e la sua
 versione](docs/operations/install-count.md), nient'altro.
 
+<!-- from a767f3b6ffd7 -->
+## Guardalo in 30 secondi
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Guarda il video di Bragnan: la sfera e il suo ologramma in azione, 30 secondi, con audio" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## Avvio rapido
 

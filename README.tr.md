@@ -61,6 +61,13 @@ Sizinle veya yaptıklarınızla ilgili hiçbir şeyi onu yapan kişilere gönder
 haftada bir kez onlara bir kurulum daha olduğunu söyler: [rastgele bir sayı ve
 sürümü](docs/operations/install-count.md), başka hiçbir şey.
 
+<!-- from a767f3b6ffd7 -->
+## 30 saniyede görün
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bragnan'ın videosunu izleyin: küre ve hologramı iş başında, 30 saniye, sesli" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## Hızlı başlangıç
 

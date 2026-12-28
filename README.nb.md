@@ -62,6 +62,13 @@ maskinvare. Den sender ingenting om deg eller hva du gjør til de som lager den.
 forteller den dem én gang i uken at én installasjon til finnes: [et tilfeldig tall og dens
 versjon](docs/operations/install-count.md), ingenting annet.
 
+<!-- from a767f3b6ffd7 -->
+## Se det på 30 sekunder
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Se videoen av Bragnan: sfæren og hologrammet i aksjon, 30 sekunder, med lyd" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## Rask start
 

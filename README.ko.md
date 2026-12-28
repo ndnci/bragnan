@@ -56,6 +56,13 @@
 
 Bragnan은 직접 호스팅하는 비서입니다. 당신에게 중요한 것을 기억하고, 파일, 작업, 캘린더, 메일과 함께 작동하며, 외부에 영향을 미치는 작업을 수행하기 전에 먼저 묻습니다. Docker가 설치된 Linux 서버 하나에서 실행되며, 데이터는 당신의 PostgreSQL과 볼륨에 보관하고, 연결한 모델 제공자(당신의 키를 사용하는 호스팅 모델 또는 자체 하드웨어의 Ollama)와 대화합니다. 당신이나 당신이 하는 일에 대한 정보를 제작자에게 보내지 않습니다. 비서가 요청할 때 동의하면, 일주일에 한 번 설치가 하나 더 있다는 사실, 즉 [무작위 숫자와 버전](docs/operations/install-count.md)을 알립니다. 그 외에는 아무것도 보내지 않습니다.
 
+<!-- from a767f3b6ffd7 -->
+## 30초 만에 보기
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bragnan 영상 보기: 구체와 그 홀로그램이 작동하는 모습을 담은 30초 영상, 소리 포함" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## 빠른 시작
 

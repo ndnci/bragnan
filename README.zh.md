@@ -56,6 +56,13 @@
 
 Bragnan 是您自行托管的助手。它能记住对您重要的事情，处理您的文件、任务、日历和邮件，并在执行任何可能影响外部环境的操作前征求您的同意。它运行在一台装有 Docker 的 Linux 服务器上，将您的数据保存在您自己的 PostgreSQL 和卷中，并与您连接的模型提供商对话：可以是使用您自己密钥的托管服务，也可以是您自己硬件上的 Ollama。它不会向开发者发送任何关于您或您行为的信息。如果您同意它的请求，它每周会向开发者报告一次存在一个新的安装实例：[一个随机数字及其版本](docs/operations/install-count.md)，仅此而已。
 
+<!-- from a767f3b6ffd7 -->
+## 30 秒速览
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="观看 Bragnan 的视频：球体及其全息影像的实际运行，时长 30 秒，带声音" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## 快速开始
 

@@ -62,6 +62,13 @@ hardware. Het stuurt niets over jou of wat je doet naar de mensen die het maken.
 het hen één keer per week dat er nog een installatie bestaat: [een willekeurig getal en de
 versie](docs/operations/install-count.md), niets anders.
 
+<!-- from a767f3b6ffd7 -->
+## Bekijk het in 30 seconden
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bekijk de video van Bragnan: de bol en zijn hologram aan het werk, 30 seconden, met geluid" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## Snel aan de slag
 

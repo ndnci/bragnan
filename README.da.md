@@ -56,6 +56,13 @@
 
 Bragnan er en assistent, du selv hoster. Den husker, hvad der betyder noget for dig, arbejder med dine filer, opgaver, kalender og mail, og spørger, før den gør noget, der har en effekt udenfor. Den kører på én Linux-server med Docker, gemmer dine data i din PostgreSQL og dine volumes, og taler med de modeludbydere, du tilslutter: hostede med dine egne nøgler, eller Ollama på din egen hardware. Den sender intet om dig eller hvad du laver til dem, der har lavet den. Hvis du accepterer, når den spørger, fortæller den dem én gang om ugen, at der findes én installation mere: [et tilfældigt tal og dens version](docs/operations/install-count.md), intet andet.
 
+<!-- from a767f3b6ffd7 -->
+## Se det på 30 sekunder
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Se videoen om Bragnan: kuglen og dens hologram i aktion, 30 sekunder, med lyd" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## Hurtig start
 
