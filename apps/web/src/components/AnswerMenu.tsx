@@ -2,7 +2,7 @@
 
 import { Button, Menu, Tooltip } from "@mantine/core";
 import { IconChevronDown, type Icon } from "@tabler/icons-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 /** One way to say yes: for how long, and what it covers. */
 export interface Answer<T extends string> {
@@ -39,10 +39,20 @@ export function AnswerMenu<T extends string>({
   position?: "bottom-start" | "bottom-end";
 }) {
   const [open, setOpen] = useState(false);
+  const arrow = useRef<HTMLButtonElement>(null);
+  const [above, setAbove] = useState(false);
+  // A long menu opens on the side that has the most room. It is asked before it opens: once its height is
+  // limited to the room it has, it fits everywhere.
+  const change = (opened: boolean) => {
+    const at = arrow.current?.getBoundingClientRect();
+    if (opened && wider && at) setAbove(at.top > window.innerHeight - at.bottom);
+    setOpen(opened);
+  };
   const item = ({ value, icon: Mark, name, about, disabled }: Answer<T>) => (
     <Menu.Item
       key={value}
       disabled={disabled}
+      py={wider ? 4 : undefined}
       data-reason-shown
       leftSection={<Mark size={16} aria-hidden="true" />}
       onClick={() => onPick(value)}
@@ -55,13 +65,14 @@ export function AnswerMenu<T extends string>({
   );
   return (
     <Menu
-      position={position}
+      position={wider && above ? "top-end" : position}
       withinPortal
-      width={270}
+      width={wider ? "min(400px, calc(100vw - 16px))" : 270}
       opened={open}
-      onChange={setOpen}
+      onChange={change}
       // Never past the edge of the window: it scrolls instead.
       middlewares={{
+        flip: !wider,
         size: {
           padding: 8,
           apply: ({ availableHeight, elements }) => {
@@ -73,6 +84,7 @@ export function AnswerMenu<T extends string>({
       <Tooltip label={label} disabled={open}>
         <Menu.Target>
           <Button
+            ref={arrow}
             size="compact-sm"
             radius="xl"
             px={6}
@@ -91,7 +103,7 @@ export function AnswerMenu<T extends string>({
         {wider?.map((group) => (
           <div key={group.title} role="group" aria-label={group.title}>
             <Menu.Divider />
-            <Menu.Label className="flex flex-col">
+            <Menu.Label className="flex flex-col" py={4}>
               <span className="[overflow-wrap:anywhere]">{group.title}</span>
               {group.about && <span className="text-[11px] font-normal">{group.about}</span>}
             </Menu.Label>

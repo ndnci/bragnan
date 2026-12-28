@@ -612,7 +612,9 @@
         "until": "Till {date}.",
         "takeBack": "Ta tillbaka",
         "takeBackOf": "Ta tillbaka: {action}",
-        "service": "Allt med {service}"
+        "service": "Allt med {service}",
+        "everything": "Allt, oavsett åtgärd",
+        "noDoubt": "Ingen andra kontroll innan detta: {action}"
       },
       "find": {
         "words": "Hitta en åtgärd",
@@ -1980,6 +1982,7 @@
         "low": "Ofarlig: den körs utan att fråga dig, om du inte bestämt annat.",
         "sensitive": "Den frågar dig först. Du kan också tillåta det ett tag eller för gott.",
         "critical": "Den frågar dig varje gång: den kan inte tillåtas för gott.",
+        "free": "Det kan skicka, spendera eller radera något för gott. Här får Bragnan göra det utan att fråga dig, och frågar den här gången på grund av tveksamhet.",
         "service": "Den kan ändra eller radera något permanent i tjänsten du har kopplat. Den frågar dig först; du kan även tillåta det för längre tid."
       },
       "titleSeveral": "Tillåt: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Alltid",
         "anyAddress": "Valfri adress, oavsett webbplats.",
         "sameAction": "Varje gång den vill göra detta: {action}.",
+        "noDoubt": "Ingen andra kontroll innan detta: {action}.",
+        "noDoubtAbout": "Bragnan frågar ändå innan en hemlighet går ut, eller efter en text som gjorts för att styra den.",
         "alwaysAbout": "Du kan ta tillbaka det i Min Bragnan, under Behörigheter.",
+        "whatever": "Allt, oavsett åtgärd",
+        "whateverAbout": "Den frågar fortfarande innan den betalar, använder en hemlighet från ditt valv, raderar något permanent eller agerar på din dator, och detsamma gäller för de få åtgärder som alltid frågar. En administratör kan tillåta allt permanent i Administration, Autonomi.",
         "everything": "Allt med {service}",
         "everythingAbout": "Varje åtgärd av {service}, även en som inte kan ångras.",
         "everythingAlways": "Varje åtgärd av {service}, förutom de som den säger förstör något. Du kan ta tillbaka det i Min Bragnan, under Behörigheter.",

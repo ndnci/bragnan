@@ -10,6 +10,14 @@ its Conventional Commits.
 - **Bragnan is on Reddit, X and Facebook**, beside Discord: [r/bragnan](https://www.reddit.com/r/bragnan/), [@bragnan_](https://x.com/bragnan_) and
   [bragnan.agent](https://www.facebook.com/bragnan.agent). The links are in **My Bragnan → Support**, in the README and at the top of the documentation.
 
+### Approvals
+- **The choices of "Allow" are there after a doubt too.** When the second look found that an action may not be what you asked, you could only allow it once, again
+  and again. The arrow now has the same answers as elsewhere: until this request ends, for an hour, or always. **My Bragnan → Permissions** lists them, to take back.
+- **Allow everything for one request.** The same arrow has **Everything, whatever the action**: until this request ends, or for an hour. Bragnan still asks before it
+  pays, uses a secret of your vault, deletes for good or acts on your computer. ([Approvals](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
+- **Fixed:** after a text made to steer the assistant, an address that you did not give is asked about even if you had allowed any address.
+- **Fewer doubts for nothing.** The second look read your last message alone. "Try again" now goes on with what you said before.
+
 ### Server
 - **Fixed:** in **Administration → Server activity**, the chart of the disk over thirty days had no readable date.
 

@@ -5,6 +5,11 @@
 //! chosen applies again. "Always" writes a rule as well (`tool_policies`), which Permissions shows on the
 //! tool. Critical calls never look here, except those of a service the person connected (ADR-0225): these
 //! are allowed by themselves, or with everything of their service, and never write a rule.
+//!
+//! A grant can also be about a doubt: no second look before a tool that runs without asking (ADR-0195). It
+//! allows nothing that the rules do not.
+//!
+//! "Everything" is for one request or a time, never for good: that is the autonomy of the instance (ADR-0097).
 
 use bragnan_core::Error;
 use bragnan_core::ids::new_id;
@@ -17,6 +22,8 @@ use crate::tools::Service;
 const ADDRESSES: &str = "addresses";
 const TOOL: &str = "tool:";
 const SERVICE: &str = "service:";
+const DOUBT: &str = "doubt:";
+const EVERYTHING: &str = "everything";
 
 /// What requests have in common.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -27,6 +34,10 @@ pub enum Kind {
     Tool(String),
     /// Any call of any tool of this connected service.
     Service(Uuid),
+    /// No second look before a call of this tool.
+    Doubt(String),
+    /// Whatever could be allowed one by one, and no second look.
+    Everything,
 }
 
 impl Kind {
@@ -35,12 +46,20 @@ impl Kind {
             Kind::Addresses => ADDRESSES.into(),
             Kind::Tool(name) => format!("{TOOL}{name}"),
             Kind::Service(id) => format!("{SERVICE}{id}"),
+            Kind::Doubt(name) => format!("{DOUBT}{name}"),
+            Kind::Everything => EVERYTHING.into(),
         }
     }
 
     fn parse(key: &str) -> Self {
         if let Some(id) = key.strip_prefix(SERVICE).and_then(|id| id.parse().ok()) {
             return Kind::Service(id);
+        }
+        if key == EVERYTHING {
+            return Kind::Everything;
+        }
+        if let Some(name) = key.strip_prefix(DOUBT) {
+            return Kind::Doubt(name.into());
         }
         match key.strip_prefix(TOOL) {
             Some(name) => Kind::Tool(name.into()),

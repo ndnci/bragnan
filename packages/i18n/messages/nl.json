@@ -612,7 +612,9 @@
         "until": "Tot {date}.",
         "takeBack": "Intrekken",
         "takeBackOf": "Intrekken: {action}",
-        "service": "Alles met {service}"
+        "service": "Alles met {service}",
+        "everything": "Alles, welke actie dan ook",
+        "noDoubt": "Geen tweede blik vooraf: {action}"
       },
       "find": {
         "words": "Zoek een actie",
@@ -1980,6 +1982,7 @@
         "low": "Onschadelijk: het wordt uitgevoerd zonder het je te vragen, tenzij je anders hebt besloten.",
         "sensitive": "Het vraagt jou eerst. Je kunt het ook voor een tijdje of voor altijd toestaan.",
         "critical": "Het vraagt het elke keer: het kan niet voor altijd worden toegestaan.",
+        "free": "Het kan iets definitief verzenden, uitgeven of verwijderen. Hier mag Bragnan het doen zonder het je te vragen, en vraagt het deze keer vanwege twijfel.",
         "service": "Het kan iets permanent wijzigen of verwijderen bij de service die je hebt verbonden. Het vraagt je eerst; je kunt het ook voor langere tijd toestaan."
       },
       "titleSeveral": "Toestaan: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Altijd",
         "anyAddress": "Elk adres, ongeacht de site.",
         "sameAction": "Elke keer dat het dit wil doen: {action}.",
+        "noDoubt": "Geen tweede blik vooraf: {action}.",
+        "noDoubtAbout": "Bragnan vraagt het toch voordat een geheim naar buiten gaat, of na een tekst die bedoeld is om het bij te sturen.",
         "alwaysAbout": "Je kunt het intrekken in Mijn Bragnan, onder Machtigingen.",
+        "whatever": "Alles, welke actie dan ook",
+        "whateverAbout": "Het vraagt nog steeds om toestemming voordat het betaalt, een geheim uit je kluis gebruikt, iets definitief verwijdert of op je computer acties uitvoert, en voor de weinige acties die altijd om toestemming vragen. Een beheerder kan alles permanent toestaan in Beheer, Autonomie.",
         "everything": "Alles met {service}",
         "everythingAbout": "Elke actie van {service}, zelfs een die niet ongedaan kan worden gemaakt.",
         "everythingAlways": "Elke actie van {service}, behalve die waarvan het zegt dat het iets vernietigt. Je kunt het intrekken in Mijn Bragnan, onder Machtigingen.",

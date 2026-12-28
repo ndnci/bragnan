@@ -1617,6 +1617,7 @@ export function useDecideApproval() {
       remember,
       all,
       service,
+      everything,
       reply,
     }: {
       id: string;
@@ -1626,13 +1627,22 @@ export function useDecideApproval() {
       all?: boolean;
       /** Beyond this call, for everything of the connected service (ADR-0225). */
       service?: boolean;
+      /** Beyond this call, for whatever could be allowed one by one. */
+      everything?: boolean;
       /** What was answered to a service that asked something. */
       reply?: Record<string, Record<string, unknown>>;
     }) =>
       unwrap(
         api.POST("/api/v1/approvals/{id}/decide", {
           params: { path: { id } },
-          body: { approve, remember, all: all ?? false, service: service ?? false, reply: reply as never },
+          body: {
+            approve,
+            remember,
+            all: all ?? false,
+            service: service ?? false,
+            everything: everything ?? false,
+            reply: reply as never,
+          },
         }),
       ),
     onSuccess: () => {
