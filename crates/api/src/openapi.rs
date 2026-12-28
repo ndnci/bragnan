@@ -156,6 +156,7 @@ use crate::{error, routes};
         routes::imports::list,
         routes::imports::get,
         routes::imports::run,
+        routes::imports::ask,
         routes::imports::undo,
         routes::imports::cancel,
         routes::imports::archive,

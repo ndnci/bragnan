@@ -1066,9 +1066,6 @@ pub fn scan(dir: &Path, files: &[String], any: bool) -> Option<Scan> {
     }
     s.not_imported.extend(left.into_notes());
     s.kept = stores::together(kept);
-    for p in &s.kept.programs {
-        s.not_imported.push(noted(p, "program"));
-    }
     s.secrets = finish_secrets(found);
     Some(s)
 }
@@ -1187,6 +1184,10 @@ pub struct Preview {
     #[serde(default)]
     #[schema(required = true)]
     pub automations: Vec<AutomationPlan>,
+    /// What it ran without a model: Bragnan writes them again once the import is done (ADR-0233).
+    #[serde(default)]
+    #[schema(required = true)]
+    pub programs: Vec<stores::Program>,
     #[serde(default)]
     #[schema(required = true)]
     pub projects: Vec<ProjectPlan>,
@@ -1272,6 +1273,7 @@ impl Scan {
                     by_hand: a.when == stores::When::ByHand,
                 })
                 .collect(),
+            programs: self.kept.programs.clone(),
             projects: self
                 .kept
                 .projects

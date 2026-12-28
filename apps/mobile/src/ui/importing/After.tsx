@@ -1,12 +1,13 @@
 /** An import under way, then what it brought: its steps, what is there against what was expected, and the rest. */
 import { StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
-import { cardsOfReport, progressOf } from "@bragnan/client/imports";
+import { cardsOfReport, progressOf, programsOf } from "@bragnan/client/imports";
 import type { Schemas } from "@bragnan/sdk";
 import { Icon } from "../icons";
 import { Button, Card, Label, Note, Notice, Title } from "../kit";
 import { mix, useTheme } from "../theme";
 import { ImportCards } from "./Cards";
+import { Programs } from "./LookedAt";
 import { Text } from "@/ui/Text";
 
 type Item = Schemas["AgentImport"];
@@ -54,6 +55,8 @@ export function After({
           <ImportCards done cards={cardsOfReport(item)} />
           {r.automations > 0 && <Note>{t("report.paused", { count: r.automations })}</Note>}
           {r.automations_by_hand > 0 && <Note>{t("report.byHand", { count: r.automations_by_hand })}</Note>}
+          {r.files_known > 0 && <Note>{t("report.filesKnown", { count: r.files_known })}</Note>}
+          <Programs programs={programsOf(r)} about={t("report.programs")} />
           {r.left_out.length > 0 && (
             <Card>
               <Label>{t("report.left.title")}</Label>

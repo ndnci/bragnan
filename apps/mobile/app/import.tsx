@@ -10,6 +10,7 @@ import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { After } from "@/ui/importing/After";
 import { Before, type Asked } from "@/ui/importing/Before";
+import { LookedAt } from "@/ui/importing/LookedAt";
 import { UndoButton, Undone } from "@/ui/importing/Undo";
 import { Button, Label, Note, Notice, Row, Screen, Title } from "@/ui/kit";
 import { Tag } from "@/ui/answer/parts";
@@ -29,6 +30,8 @@ export default function Import() {
   const api = useApi();
   const { instance, session } = useApp();
   const qc = useQueryClient();
+  const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
+  const offered = me.data?.features?.includes("import_assistant") ?? false;
   const [shown, setShown] = useState<string>();
   const [said, setSaid] = useState<string>();
   /** How much of the archive is sent. */
@@ -51,7 +54,7 @@ export default function Import() {
     refetchInterval: ({ state: { data } }) =>
       data?.some((i) => i.status === "running" || i.status === "undoing")
         ? 1500
-        : data?.some((i) => i.digest.status === "running")
+        : data?.some((i) => i.digest.status === "running" || i.busy)
           ? 5000
           : false,
   });
@@ -69,11 +72,29 @@ export default function Import() {
     },
     onMutate: () => setSaid(undefined),
     onSuccess: (item) => {
-      if (item) show(item.id);
+      if (item) {
+        show(item.id);
+        // Bragnan looks at it while the person does.
+        if (offered) ask.mutate(item);
+      }
       return refresh();
     },
     onError: fail,
     onSettled: () => setSent(undefined),
+  });
+  const words = (item: Pick<Item, "platform">, stage: "before" | "after") =>
+    t(`look.${stage}.ask`, { platform: t(`platforms.${item.platform}`) });
+  const ask = useMutation({
+    mutationFn: (item: Item) =>
+      unwrap(
+        api.POST("/api/v1/imports/{id}/ask", {
+          params: { path: { id: item.id } },
+          body: { text: words(item, item.status === "done" ? "after" : "before") },
+        }),
+      ),
+    onMutate: () => setSaid(undefined),
+    onSuccess: refresh,
+    onError: fail,
   });
   const run = useMutation({
     mutationFn: ({ id, asked }: { id: string; asked: Asked }) =>
@@ -111,6 +132,8 @@ export default function Import() {
         secrets: item.asked?.secrets ?? [],
         digest: item.asked?.digest ?? NOT_READ,
         skip: item.asked?.skip ?? [],
+        folder: item.asked?.folder,
+        then: item.asked?.then,
       },
     });
   /** One of the things left aside. A reading that was stopped stays so. */
@@ -121,6 +144,8 @@ export default function Import() {
         secrets: item.asked?.secrets ?? [],
         digest: item.digest.status === "cancelled" ? NOT_READ : (item.asked?.digest ?? NOT_READ),
         skip: (item.report?.left_out ?? []).map((l) => l.part).filter((p) => p !== part),
+        folder: item.asked?.folder,
+        then: item.asked?.then,
       },
     });
 
@@ -147,12 +172,16 @@ export default function Import() {
 
       {now && now.status !== "cancelled" && (
         <View style={{ gap: 12 }} onLayout={(e) => (top.current = e.nativeEvent.layout.y)}>
+          {(now.status === "previewed" || now.status === "done") && (
+            <LookedAt item={now} offered={offered} asking={ask.isPending} onAsk={() => ask.mutate(now)} />
+          )}
           {now?.status === "previewed" && (
             <Before
               key={now.id}
               item={now}
               starting={run.isPending}
               cancelling={cancel.isPending}
+              finishes={offered ? words(now, "after") : null}
               onStart={(asked) => run.mutate({ id: now.id, asked })}
               onCancel={() =>
                 Alert.alert(t("cancelling.title"), t("cancelling.what"), [

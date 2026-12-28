@@ -257,6 +257,15 @@ pub fn valid_user(user: &str) -> bool {
 /// absolute or from the home directory (where an SSH command starts); quotes, `..`, options and
 /// the whole home directory are refused.
 pub fn folder_command(folder: Folder, path: Option<&str>) -> Result<(String, String), Error> {
+    command_for(folder, path, None)
+}
+
+/// The same, for a folder known to be of the assistant `known`.
+fn command_for(
+    folder: Folder,
+    path: Option<&str>,
+    known: Option<super::Platform>,
+) -> Result<(String, String), Error> {
     let raw = match folder {
         Folder::Openclaw => "~/.openclaw",
         Folder::Hermes => "~/.hermes",
@@ -306,7 +315,7 @@ pub fn folder_command(folder: Folder, path: Option<&str>) -> Result<(String, Str
         (false, true) => String::new(),
         (false, false) => format!("-C '{parent}' "),
     };
-    let without = aside::excludes(folder, name);
+    let without = aside::excludes(folder, name, known);
     let command = format!("tar {without}-czf - {from}'{name}'");
     Ok((shown, command))
 }
@@ -1159,16 +1168,67 @@ pub async fn run(
     Ok(heard)
 }
 
-/// Brings a folder from the server and previews it, whatever assistant it is from.
+/// A folder to bring, and how it is reached.
+#[derive(Debug, Clone, Default)]
+pub struct Bring {
+    pub folder: String,
+    /// The assistant it is of, when it is known: what is its own program stays there.
+    pub platform: Option<super::Platform>,
+    /// The container it is in, when the assistant runs in one.
+    pub inside: Option<Inside>,
+}
+
+/// A container of the old server.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Inside {
+    pub container: String,
+    /// The account reaches Docker with `sudo`, without a password.
+    pub as_root: bool,
+}
+
+impl Inside {
+    /// The words before a program that runs in the container.
+    pub fn words(&self) -> Result<Vec<String>, Error> {
+        if !super::commands::container_name(&self.container) {
+            return Err(Error::field("container", "invalid"));
+        }
+        let sudo: &[&str] = if self.as_root { &["sudo", "-n"] } else { &[] };
+        Ok(sudo
+            .iter()
+            .chain(&["docker", "exec", self.container.as_str()])
+            .map(|w| (*w).to_owned())
+            .collect())
+    }
+}
+
+impl Bring {
+    /// Where it is, as a person reads it, and the command that archives it.
+    fn command(&self) -> Result<(String, String), Error> {
+        let (path, command) = command_for(Folder::Path, Some(&self.folder), self.platform)?;
+        let Some(inside) = &self.inside else {
+            return Ok((path, command));
+        };
+        // From where a program starts in a container, `~` says nothing.
+        if !path.starts_with('/') {
+            return Err(Error::field("path", "invalid"));
+        }
+        Ok((
+            format!("{}:{path}", inside.container),
+            format!("{} {command}", inside.words()?.join(" ")),
+        ))
+    }
+}
+
+/// Brings a folder from the server and previews it, whatever assistant it is from. Nothing is imported yet.
 pub async fn bring(
     db: &Db,
     access: &Access,
     scope: Scope,
     id: Uuid,
-    folder: &str,
+    what: &Bring,
 ) -> Result<AgentImport, Error> {
     let x = &access.imports(db);
-    let (path, command) = folder_command(Folder::Path, Some(folder))?;
+    let (path, command) = what.command()?;
     let (remote, sealed) = keyed(&x.db, scope, id, "working").await?;
     count(&x.db, scope, id).await?;
     let confirmed = remote.host_key.clone().unwrap_or_default();
@@ -1194,6 +1254,17 @@ pub async fn bring(
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
+    // The conversation that brought it goes on with it.
+    sqlx::query(
+        "UPDATE agent_imports SET conversation_id =
+             (SELECT conversation_id FROM agent_import_remotes WHERE id = $1) WHERE id = $2",
+    )
+    .bind(id)
+    .bind(import.id)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let import = super::get(&mut tx, import.id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(import)
 }
@@ -1267,6 +1338,44 @@ mod tests {
             "a\\b",
         ] {
             assert_eq!(c(Folder::Path, Some(bad)), Err("invalid".into()), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn a_folder_in_a_container_is_archived_from_inside_it() {
+        let bring = |folder: &str, container: &str, as_root| {
+            Bring {
+                folder: folder.into(),
+                platform: Some(super::super::Platform::Hermes),
+                inside: Some(Inside {
+                    container: container.into(),
+                    as_root,
+                }),
+            }
+            .command()
+        };
+        let (shown, command) = bring("/opt/data", "hermes-1", true).unwrap();
+        assert_eq!(shown, "hermes-1:/opt/data");
+        assert!(
+            command.starts_with("sudo -n docker exec hermes-1 tar --exclude="),
+            "{command}"
+        );
+        assert!(
+            command.contains("--exclude='data/installs' ") && command.ends_with("-czf - -C '/opt' 'data'")
+        );
+        assert!(
+            bring("/opt/data", "hermes-1", false)
+                .unwrap()
+                .1
+                .starts_with("docker exec hermes-1 tar ")
+        );
+        for (folder, container) in [
+            ("~/.hermes", "hermes"),
+            ("/opt/data", "-it"),
+            ("/opt/data", "a b"),
+            ("/opt/data", "a;id"),
+        ] {
+            assert!(bring(folder, container, false).is_err(), "{folder} {container}");
         }
     }
 

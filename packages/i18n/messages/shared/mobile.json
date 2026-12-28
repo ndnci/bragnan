@@ -152,6 +152,9 @@
       "old_server_change": "Change something on the old server",
       "old_server_fetch": "Bring a folder from the old server",
       "old_server_leave": "Leave the old server",
+      "old_server_ask": "Ask the old assistant what it has",
+      "import_look": "Look into an import",
+      "import_say": "Say what an import will bring",
       "list_tables": "Look at the tables",
       "find_rows": "Find rows in a table",
       "save_rows": "Write rows in a table",
@@ -1121,7 +1124,7 @@
           "tasks": "to Tasks",
           "vault": "only what you tick",
           "skills": "to Skills, for you to review",
-          "files": "to Files, Imports",
+          "files": "to Files, in a folder of their own",
           "behind": "see why"
         },
         "there": {
@@ -1132,7 +1135,7 @@
           "tasks": "in Tasks",
           "vault": "in your vault",
           "skills": "in Skills, for you to review",
-          "files": "in Files, Imports",
+          "files": "in Files, in a folder of their own",
           "behind": "see why"
         },
         "peopleLater": "found while Bragnan reads",
@@ -1173,6 +1176,27 @@
         "backups": "See the backups",
         "failed": "The import could not be undone. Nothing was taken away: try again."
       },
+      "look": {
+        "title": "What Bragnan says of it",
+        "open": "Open the conversation",
+        "again": "Ask again",
+        "finish": "Bragnan finishes the work once it is done",
+        "finishHint": "It writes again the scripts the other assistant ran, puts right what does not work here, and tells you what is left. It asks you before it turns anything on.",
+        "before": {
+          "ask": "Look at what was found from {platform}, and tell me in a few words, above the list, what will work here as it is and what will not.",
+          "offer": "Ask Bragnan to look at it",
+          "offerHint": "Bragnan reads what was found, except the keys, and says here what will work and what will not.",
+          "busy": "Bragnan is looking at what was found. You can already choose below.",
+          "over": "Bragnan did not write its summary. Its conversation says why."
+        },
+        "after": {
+          "ask": "The import from {platform} is done. Finish the work: make again what it ran by itself, put right what does not work here, then tell me what is left for me to do.",
+          "offer": "Let Bragnan finish the work",
+          "offerHint": "Bragnan can write again the scripts the other assistant ran, put right what does not work here, and tell you what is left. It asks you before it turns anything on.",
+          "busy": "Bragnan is finishing the work. You can leave this page, or follow it in the conversation.",
+          "over": "Bragnan worked on what was imported. Its conversation says what it did, and what is left for you."
+        }
+      },
       "preview": {
         "title": "Before importing from {platform}",
         "intro": "Nothing is imported yet. Check what goes where, then import.",
@@ -1185,7 +1209,17 @@
         "asProvider": "Use it as a model provider ({provider})",
         "kept": "The original archive is kept, encrypted, until you delete it.",
         "run": "Import",
-        "cancel": "Cancel"
+        "cancel": "Cancel",
+        "programs": "Scripts it ran without a model",
+        "programsIntro": "They only work on the other computer. Their files are copied, and Bragnan writes them again as automations here: you say yes to each one.",
+        "programOff": "it was off"
+      },
+      "folder": {
+        "label": "Where its files go",
+        "hint": "A folder is made there for this import alone, with the name of the assistant, the date and the time. The files of two imports never mix.",
+        "newFolder": "New folder",
+        "folderName": "Folder name",
+        "create": "Create"
       },
       "cancelling": {
         "title": "Cancel this import?",
@@ -1202,7 +1236,9 @@
           "hint": "It is still in the original archive.",
           "gone": "The original archive was deleted: upload it again to import this.",
           "run": "Import it now"
-        }
+        },
+        "filesKnown": "{count, plural, one {# file was already here from an earlier import: it was not copied twice.} other {# files were already here from an earlier import: they were not copied twice.}}",
+        "programs": "They only worked on the other computer. Their files are in Files, and Bragnan writes them again as automations when it finishes the work."
       },
       "digest": {
         "choose": "What Bragnan reads to learn from it",
@@ -1773,6 +1809,9 @@
       "old_server_change": "Changer quelque chose sur l’ancien serveur",
       "old_server_fetch": "Rapporter un dossier de l’ancien serveur",
       "old_server_leave": "Quitter l’ancien serveur",
+      "old_server_ask": "Demander à l’ancien assistant ce qu’il possède",
+      "import_look": "Examiner un import",
+      "import_say": "Dire ce qu’un import apportera",
       "list_tables": "Regarder les tableaux",
       "find_rows": "Trouver des lignes dans un tableau",
       "save_rows": "Écrire des lignes dans un tableau",
@@ -2742,7 +2781,7 @@
           "tasks": "vers Tâches",
           "vault": "seulement ce que vous cochez",
           "skills": "vers Skills, à relire par vous",
-          "files": "vers Fichiers, dossier Imports",
+          "files": "vers Fichiers, dans un dossier à eux",
           "behind": "voir pourquoi"
         },
         "there": {
@@ -2753,7 +2792,7 @@
           "tasks": "dans Tâches",
           "vault": "dans votre coffre",
           "skills": "dans Skills, à relire par vous",
-          "files": "dans Fichiers, dossier Imports",
+          "files": "dans Fichiers, dans un dossier à eux",
           "behind": "voir pourquoi"
         },
         "peopleLater": "trouvées pendant que Bragnan lit",
@@ -2794,6 +2833,27 @@
         "backups": "Voir les sauvegardes",
         "failed": "L’importation n’a pas pu être annulée. Rien n’a été retiré : réessayez."
       },
+      "look": {
+        "title": "Ce que Bragnan en dit",
+        "open": "Ouvrir la conversation",
+        "again": "Demander à nouveau",
+        "finish": "Bragnan termine le travail une fois l’import fait",
+        "finishHint": "Il réécrit les scripts que l’autre assistant exécutait, corrige ce qui ne fonctionne pas ici, et vous dit ce qui reste. Il vous demande avant d’activer quoi que ce soit.",
+        "before": {
+          "ask": "Examinez ce qui a été trouvé depuis {platform}, et dites-moi en quelques mots, au-dessus de la liste, ce qui fonctionnera ici tel quel et ce qui ne fonctionnera pas.",
+          "offer": "Demander à Bragnan de l’examiner",
+          "offerHint": "Bragnan lit ce qui a été trouvé, sauf les clés, et indique ici ce qui fonctionnera et ce qui ne fonctionnera pas.",
+          "busy": "Bragnan examine ce qui a été trouvé. Vous pouvez déjà choisir ci-dessous.",
+          "over": "Bragnan n’a pas écrit son résumé. Sa conversation dit pourquoi."
+        },
+        "after": {
+          "ask": "L’import depuis {platform} est terminé. Terminez le travail : refaites ce qu’il exécutait tout seul, corrigez ce qui ne fonctionne pas ici, puis dites-moi ce qu’il me reste à faire.",
+          "offer": "Laisser Bragnan terminer le travail",
+          "offerHint": "Bragnan peut réécrire les scripts que l’autre assistant exécutait, corriger ce qui ne fonctionne pas ici, et vous dire ce qui reste. Il vous demande avant d’activer quoi que ce soit.",
+          "busy": "Bragnan termine le travail. Vous pouvez quitter cette page, ou le suivre dans la conversation.",
+          "over": "Bragnan a travaillé sur ce qui a été importé. Sa conversation dit ce qu’il a fait, et ce qu’il vous reste à faire."
+        }
+      },
       "preview": {
         "title": "Avant d’importer depuis {platform}",
         "intro": "Rien n’est encore importé. Vérifiez ce qui va où, puis importez.",
@@ -2806,7 +2866,17 @@
         "asProvider": "L’utiliser comme fournisseur de modèles ({provider})",
         "kept": "L’archive d’origine est conservée, chiffrée, jusqu’à ce que vous la supprimiez.",
         "run": "Importer",
-        "cancel": "Annuler"
+        "cancel": "Annuler",
+        "programs": "Scripts qu’il exécutait sans modèle",
+        "programsIntro": "Ils ne fonctionnent que sur l’autre ordinateur. Leurs fichiers sont copiés, et Bragnan les réécrit ici sous forme d’automatisations : vous dites oui à chacune.",
+        "programOff": "il était désactivé"
+      },
+      "folder": {
+        "label": "Où vont ses fichiers",
+        "hint": "Un dossier y est créé pour cet import uniquement, avec le nom de l’assistant, la date et l’heure. Les fichiers de deux imports ne se mélangent jamais.",
+        "newFolder": "Nouveau dossier",
+        "folderName": "Nom du dossier",
+        "create": "Créer"
       },
       "cancelling": {
         "title": "Annuler cette importation ?",
@@ -2823,7 +2893,9 @@
           "hint": "C’est toujours dans l’archive d’origine.",
           "gone": "L’archive d’origine a été supprimée : envoyez-la à nouveau pour importer ceci.",
           "run": "Importer maintenant"
-        }
+        },
+        "filesKnown": "{count, plural, one {# fichier était déjà là depuis un import antérieur : il n’a pas été copié deux fois.} other {# fichiers étaient déjà là depuis un import antérieur : ils n’ont pas été copiés deux fois.}}",
+        "programs": "Ils ne fonctionnaient que sur l’autre ordinateur. Leurs fichiers sont dans Fichiers, et Bragnan les réécrit sous forme d’automatisations lorsqu’il termine le travail."
       },
       "digest": {
         "choose": "Ce que Bragnan lit pour en apprendre",
@@ -3394,6 +3466,9 @@
       "old_server_change": "Cambiar algo en el servidor antiguo",
       "old_server_fetch": "Traer una carpeta del servidor antiguo",
       "old_server_leave": "Abandonar el servidor antiguo",
+      "old_server_ask": "Preguntar al asistente antiguo qué tiene",
+      "import_look": "Mirar dentro de una importación",
+      "import_say": "Decir qué traerá una importación",
       "list_tables": "Mirar las tablas",
       "find_rows": "Buscar filas en una tabla",
       "save_rows": "Escribir filas en una tabla",
@@ -4363,7 +4438,7 @@
           "tasks": "a Tareas",
           "vault": "solo lo que marques",
           "skills": "a Skills, para que las revises",
-          "files": "a Archivos, Imports",
+          "files": "a Archivos, en una carpeta propia",
           "behind": "ver por qué"
         },
         "there": {
@@ -4374,7 +4449,7 @@
           "tasks": "en Tareas",
           "vault": "en tu bóveda",
           "skills": "en Skills, para que las revises",
-          "files": "en Archivos, Imports",
+          "files": "en Archivos, en una carpeta propia",
           "behind": "ver por qué"
         },
         "peopleLater": "se encuentran mientras Bragnan lee",
@@ -4415,6 +4490,27 @@
         "backups": "Ver las copias de seguridad",
         "failed": "No se pudo deshacer la importación. No se eliminó nada: inténtalo de nuevo."
       },
+      "look": {
+        "title": "Lo que Bragnan dice de ello",
+        "open": "Abrir la conversación",
+        "again": "Preguntar de nuevo",
+        "finish": "Bragnan termina el trabajo cuando está hecho",
+        "finishHint": "Vuelve a escribir los scripts que ejecutaba el otro asistente, corrige lo que no funciona aquí y te dice qué queda. Te pregunta antes de activar nada.",
+        "before": {
+          "ask": "Mira lo que se encontró de {platform} y dime en pocas palabras, encima de la lista, qué funcionará aquí tal como está y qué no.",
+          "offer": "Pedir a Bragnan que lo mire",
+          "offerHint": "Bragnan lee lo que se encontró, excepto las claves, y dice aquí qué funcionará y qué no.",
+          "busy": "Bragnan está mirando lo que se encontró. Ya puedes elegir abajo.",
+          "over": "Bragnan no escribió su resumen. Su conversación dice por qué."
+        },
+        "after": {
+          "ask": "La importación de {platform} está hecha. Termina el trabajo: vuelve a hacer lo que ejecutaba por sí solo, corrige lo que no funciona aquí y luego dime qué me queda por hacer.",
+          "offer": "Dejar que Bragnan termine el trabajo",
+          "offerHint": "Bragnan puede volver a escribir los scripts que ejecutaba el otro asistente, corregir lo que no funciona aquí y decirte qué queda. Te pregunta antes de activar nada.",
+          "busy": "Bragnan está terminando el trabajo. Puedes salir de esta página o seguirlo en la conversación.",
+          "over": "Bragnan trabajó en lo que se importó. Su conversación dice qué hizo y qué te queda."
+        }
+      },
       "preview": {
         "title": "Antes de importar desde {platform}",
         "intro": "Aún no se ha importado nada. Revisa qué va dónde y luego importa.",
@@ -4427,7 +4523,17 @@
         "asProvider": "Usarla como proveedor de modelos ({provider})",
         "kept": "El archivo comprimido original se conserva, cifrado, hasta que lo elimines.",
         "run": "Importar",
-        "cancel": "Cancelar"
+        "cancel": "Cancelar",
+        "programs": "Scripts que ejecutó sin un modelo",
+        "programsIntro": "Solo funcionan en el otro ordenador. Sus archivos se copian y Bragnan los vuelve a escribir aquí como automatizaciones: dices sí a cada una.",
+        "programOff": "estaba desactivado"
+      },
+      "folder": {
+        "label": "Adónde van sus archivos",
+        "hint": "Se crea allí una carpeta solo para esta importación, con el nombre del asistente, la fecha y la hora. Los archivos de dos importaciones nunca se mezclan.",
+        "newFolder": "Nueva carpeta",
+        "folderName": "Nombre de la carpeta",
+        "create": "Crear"
       },
       "cancelling": {
         "title": "¿Cancelar esta importación?",
@@ -4444,7 +4550,9 @@
           "hint": "Todavía está en el archivo comprimido original.",
           "gone": "El archivo comprimido original fue eliminado: súbelo de nuevo para importar esto.",
           "run": "Importar ahora"
-        }
+        },
+        "filesKnown": "{count, plural, one {# archivo ya estaba aquí de una importación anterior: no se copió dos veces.} other {# archivos ya estaban aquí de una importación anterior: no se copiaron dos veces.}}",
+        "programs": "Solo funcionaban en el otro ordenador. Sus archivos están en Archivos y Bragnan los vuelve a escribir como automatizaciones cuando termina el trabajo."
       },
       "digest": {
         "choose": "Lo que Bragnan lee para aprender de ello",
@@ -5015,6 +5123,9 @@
       "old_server_change": "Cambia qualcosa sul vecchio server",
       "old_server_fetch": "Porta una cartella dal vecchio server",
       "old_server_leave": "Lascia il vecchio server",
+      "old_server_ask": "Chiedi al vecchio assistente cosa ha",
+      "import_look": "Esamina un'importazione",
+      "import_say": "Di' cosa porterà un'importazione",
       "list_tables": "Guarda le tabelle",
       "find_rows": "Trova righe in una tabella",
       "save_rows": "Scrivi righe in una tabella",
@@ -5984,7 +6095,7 @@
           "tasks": "ad Attività",
           "vault": "solo ciò che spunti",
           "skills": "a Skill, per la tua revisione",
-          "files": "a File, Imports",
+          "files": "in File, in una cartella propria",
           "behind": "scopri perché"
         },
         "there": {
@@ -5995,7 +6106,7 @@
           "tasks": "in Attività da fare",
           "vault": "nella tua cassaforte",
           "skills": "in Skill, per la tua revisione",
-          "files": "in File, Imports",
+          "files": "in File, in una cartella propria",
           "behind": "scopri perché"
         },
         "peopleLater": "si trovano mentre Bragnan legge",
@@ -6036,6 +6147,27 @@
         "backups": "Vedi i backup",
         "failed": "Impossibile annullare l'importazione. Non è stato rimosso nulla: riprova."
       },
+      "look": {
+        "title": "Cosa ne dice Bragnan",
+        "open": "Apri la conversazione",
+        "again": "Chiedi di nuovo",
+        "finish": "Bragnan finisce il lavoro una volta completata l'importazione",
+        "finishHint": "Riscrive gli script che l'altro assistente eseguiva, sistema ciò che qui non funziona e ti dice cosa resta. Ti chiede prima di attivare qualsiasi cosa.",
+        "before": {
+          "ask": "Guarda cosa è stato trovato da {platform} e dimmi in poche parole, sopra l'elenco, cosa funzionerà qui così com'è e cosa no.",
+          "offer": "Chiedi a Bragnan di guardarlo",
+          "offerHint": "Bragnan legge ciò che è stato trovato, tranne le chiavi, e dice qui cosa funzionerà e cosa no.",
+          "busy": "Bragnan sta guardando ciò che è stato trovato. Puoi già scegliere qui sotto.",
+          "over": "Bragnan non ha scritto il suo riepilogo. La sua conversazione dice perché."
+        },
+        "after": {
+          "ask": "L'importazione da {platform} è completata. Finisci il lavoro: ricrea ciò che eseguiva da solo, sistema ciò che qui non funziona, poi dimmi cosa resta da fare per me.",
+          "offer": "Lascia che Bragnan finisca il lavoro",
+          "offerHint": "Bragnan può riscrivere gli script che l'altro assistente eseguiva, sistemare ciò che qui non funziona e dirti cosa resta. Ti chiede prima di attivare qualsiasi cosa.",
+          "busy": "Bragnan sta finendo il lavoro. Puoi lasciare questa pagina o seguirlo nella conversazione.",
+          "over": "Bragnan ha lavorato su ciò che è stato importato. La sua conversazione dice cosa ha fatto e cosa resta per te."
+        }
+      },
       "preview": {
         "title": "Prima di importare da {platform}",
         "intro": "Niente è ancora stato importato. Controlla cosa va dove, poi importa.",
@@ -6048,7 +6180,17 @@
         "asProvider": "Usala come fornitore di modelli ({provider})",
         "kept": "L'archivio originale viene conservato crittografato finché non lo elimini.",
         "run": "Importa",
-        "cancel": "Annulla"
+        "cancel": "Annulla",
+        "programs": "Script che ha eseguito senza un modello",
+        "programsIntro": "Funzionano solo sull'altro computer. I loro file vengono copiati e Bragnan li riscrive qui come automazioni: dici sì a ciascuna.",
+        "programOff": "era disattivato"
+      },
+      "folder": {
+        "label": "Dove vanno i suoi file",
+        "hint": "Lì viene creata una cartella solo per questa importazione, con il nome dell'assistente, la data e l'ora. I file di due importazioni non si mescolano mai.",
+        "newFolder": "Nuova cartella",
+        "folderName": "Nome della cartella",
+        "create": "Crea"
       },
       "cancelling": {
         "title": "Annullare questa importazione?",
@@ -6065,7 +6207,9 @@
           "hint": "È ancora nell'archivio originale.",
           "gone": "L'archivio originale è stato eliminato: caricalo di nuovo per importarlo.",
           "run": "Importalo ora"
-        }
+        },
+        "filesKnown": "{count, plural, one {# file era già qui da un'importazione precedente: non è stato copiato due volte.} other {# file erano già qui da un'importazione precedente: non sono stati copiati due volte.}}",
+        "programs": "Funzionavano solo sull'altro computer. I loro file sono in File e Bragnan li riscrive come automazioni quando finisce il lavoro."
       },
       "digest": {
         "choose": "Cosa legge Bragnan per imparare",
@@ -6636,6 +6780,9 @@
       "old_server_change": "Etwas auf dem alten Server ändern",
       "old_server_fetch": "Einen Ordner vom alten Server holen",
       "old_server_leave": "Alten Server verlassen",
+      "old_server_ask": "Den alten Assistenten fragen, was er hat",
+      "import_look": "Einen Import untersuchen",
+      "import_say": "Sagen, was ein Import mitbringt",
       "list_tables": "Tabellen anzeigen",
       "find_rows": "Zeilen in einer Tabelle suchen",
       "save_rows": "Zeilen in eine Tabelle schreiben",
@@ -7605,7 +7752,7 @@
           "tasks": "zu Aufgaben",
           "vault": "nur was du auswählst",
           "skills": "zu Skills, zur Überprüfung",
-          "files": "zu Dateien, Imports",
+          "files": "in Dateien, in einen eigenen Ordner",
           "behind": "Grund ansehen"
         },
         "there": {
@@ -7616,7 +7763,7 @@
           "tasks": "in Aufgaben",
           "vault": "in deinem Tresor",
           "skills": "in Skills, zur Überprüfung",
-          "files": "in Dateien, Imports",
+          "files": "in Dateien, in einem eigenen Ordner",
           "behind": "Grund ansehen"
         },
         "peopleLater": "werden gefunden, während Bragnan liest",
@@ -7657,6 +7804,27 @@
         "backups": "Backups anzeigen",
         "failed": "Der Import konnte nicht rückgängig gemacht werden. Es wurde nichts entfernt: Versuche es erneut."
       },
+      "look": {
+        "title": "Was Bragnan dazu sagt",
+        "open": "Die Unterhaltung öffnen",
+        "again": "Erneut fragen",
+        "finish": "Bragnan beendet die Arbeit, sobald sie erledigt ist",
+        "finishHint": "Es schreibt die Skripte, die der andere Assistent ausgeführt hat, neu, korrigiert, was hier nicht funktioniert, und sagt dir, was übrig bleibt. Es fragt dich, bevor es etwas einschaltet.",
+        "before": {
+          "ask": "Sieh dir an, was von {platform} gefunden wurde, und sag mir in wenigen Worten, über der Liste, was hier unverändert funktionieren wird und was nicht.",
+          "offer": "Bragnan bitten, es sich anzusehen",
+          "offerHint": "Bragnan liest, was gefunden wurde, außer den Schlüsseln, und sagt hier, was funktionieren wird und was nicht.",
+          "busy": "Bragnan sieht sich an, was gefunden wurde. Du kannst unten bereits wählen.",
+          "over": "Bragnan hat seine Zusammenfassung nicht geschrieben. Seine Unterhaltung sagt, warum."
+        },
+        "after": {
+          "ask": "Der Import von {platform} ist abgeschlossen. Beende die Arbeit: Erstelle neu, was es von selbst ausgeführt hat, korrigiere, was hier nicht funktioniert, und sag mir dann, was für mich noch zu tun bleibt.",
+          "offer": "Bragnan die Arbeit beenden lassen",
+          "offerHint": "Bragnan kann die Skripte, die der andere Assistent ausgeführt hat, neu schreiben, korrigieren, was hier nicht funktioniert, und dir sagen, was übrig bleibt. Es fragt dich, bevor es etwas einschaltet.",
+          "busy": "Bragnan beendet die Arbeit. Du kannst diese Seite verlassen oder es in der Unterhaltung verfolgen.",
+          "over": "Bragnan hat am Importierten gearbeitet. Seine Unterhaltung sagt, was es getan hat und was für dich übrig bleibt."
+        }
+      },
       "preview": {
         "title": "Vor dem Import aus {platform}",
         "intro": "Es wurde noch nichts importiert. Überprüfe, was wohin gehört, und importiere dann.",
@@ -7669,7 +7837,17 @@
         "asProvider": "Als Modellanbieter verwenden ({provider})",
         "kept": "Das ursprüngliche Archiv wird verschlüsselt aufbewahrt, bis du es löschst.",
         "run": "Importieren",
-        "cancel": "Abbrechen"
+        "cancel": "Abbrechen",
+        "programs": "Skripte, die es ohne Modell ausgeführt hat",
+        "programsIntro": "Sie funktionieren nur auf dem anderen Computer. Ihre Dateien werden kopiert, und Bragnan schreibt sie hier als Automatisierungen neu: Du stimmst jeder einzelnen zu.",
+        "programOff": "es war aus"
+      },
+      "folder": {
+        "label": "Wohin seine Dateien gehen",
+        "hint": "Dort wird ein Ordner nur für diesen Import angelegt, mit dem Namen des Assistenten, dem Datum und der Uhrzeit. Die Dateien zweier Importe vermischen sich nie.",
+        "newFolder": "Neuer Ordner",
+        "folderName": "Ordnername",
+        "create": "Erstellen"
       },
       "cancelling": {
         "title": "Diesen Import abbrechen?",
@@ -7686,7 +7864,9 @@
           "hint": "Es befindet sich noch im ursprünglichen Archiv.",
           "gone": "Das ursprüngliche Archiv wurde gelöscht: Lade es erneut hoch, um dies zu importieren.",
           "run": "Jetzt importieren"
-        }
+        },
+        "filesKnown": "{count, plural, one {# Datei war bereits von einem früheren Import hier: Sie wurde nicht doppelt kopiert.} other {# Dateien waren bereits von einem früheren Import hier: Sie wurden nicht doppelt kopiert.}}",
+        "programs": "Sie funktionierten nur auf dem anderen Computer. Ihre Dateien sind in Dateien, und Bragnan schreibt sie als Automatisierungen neu, wenn es die Arbeit beendet."
       },
       "digest": {
         "choose": "Was Bragnan liest, um daraus zu lernen",
@@ -8257,6 +8437,9 @@
       "old_server_change": "Iets wijzigen op de oude server",
       "old_server_fetch": "Een map ophalen van de oude server",
       "old_server_leave": "Oude server verlaten",
+      "old_server_ask": "Vraag de oude assistent wat hij heeft",
+      "import_look": "Een import bekijken",
+      "import_say": "Zeggen wat een import zal brengen",
       "list_tables": "Bekijk de tabellen",
       "find_rows": "Zoek rijen in een tabel",
       "save_rows": "Schrijf rijen in een tabel",
@@ -9226,7 +9409,7 @@
           "tasks": "naar Taken",
           "vault": "alleen wat je aanvinkt",
           "skills": "naar Vaardigheden, ter beoordeling",
-          "files": "naar Bestanden, Imports",
+          "files": "naar Bestanden, in een eigen map",
           "behind": "bekijk waarom"
         },
         "there": {
@@ -9237,7 +9420,7 @@
           "tasks": "in Taken",
           "vault": "in je kluis",
           "skills": "in Vaardigheden, ter beoordeling",
-          "files": "in Bestanden, Imports",
+          "files": "in Bestanden, in een eigen map",
           "behind": "bekijk waarom"
         },
         "peopleLater": "worden gevonden terwijl Bragnan leest",
@@ -9278,6 +9461,27 @@
         "backups": "Back-ups bekijken",
         "failed": "De import kon niet ongedaan worden gemaakt. Er is niets weggehaald: probeer het opnieuw."
       },
+      "look": {
+        "title": "Wat Bragnan ervan zegt",
+        "open": "Het gesprek openen",
+        "again": "Opnieuw vragen",
+        "finish": "Bragnan maakt het werk af zodra het klaar is",
+        "finishHint": "Het schrijft de scripts die de andere assistent uitvoerde opnieuw, herstelt wat hier niet werkt en vertelt je wat er overblijft. Het vraagt je voordat het iets inschakelt.",
+        "before": {
+          "ask": "Bekijk wat er is gevonden van {platform} en vertel me in een paar woorden, boven de lijst, wat hier zo zal werken en wat niet.",
+          "offer": "Bragnan vragen ernaar te kijken",
+          "offerHint": "Bragnan leest wat er is gevonden, behalve de sleutels, en zegt hier wat zal werken en wat niet.",
+          "busy": "Bragnan bekijkt wat er is gevonden. Je kunt hieronder al kiezen.",
+          "over": "Bragnan heeft zijn samenvatting niet geschreven. In zijn gesprek staat waarom."
+        },
+        "after": {
+          "ask": "De import van {platform} is klaar. Maak het werk af: maak opnieuw wat het zelfstandig uitvoerde, herstel wat hier niet werkt en vertel me dan wat er voor mij overblijft om te doen.",
+          "offer": "Bragnan het werk laten afmaken",
+          "offerHint": "Bragnan kan de scripts die de andere assistent uitvoerde opnieuw schrijven, herstellen wat hier niet werkt en je vertellen wat er overblijft. Het vraagt je voordat het iets inschakelt.",
+          "busy": "Bragnan maakt het werk af. Je kunt deze pagina verlaten of het volgen in het gesprek.",
+          "over": "Bragnan heeft aan het geïmporteerde gewerkt. In zijn gesprek staat wat het heeft gedaan en wat er voor jou overblijft."
+        }
+      },
       "preview": {
         "title": "Voor het importeren van {platform}",
         "intro": "Er is nog niets geïmporteerd. Controleer wat waar naartoe gaat en importeer dan.",
@@ -9290,7 +9494,17 @@
         "asProvider": "Gebruik het als een modelprovider ({provider})",
         "kept": "Het originele archief wordt bewaard, versleuteld, totdat je het verwijdert.",
         "run": "Importeren",
-        "cancel": "Annuleren"
+        "cancel": "Annuleren",
+        "programs": "Scripts die het zonder model heeft uitgevoerd",
+        "programsIntro": "Ze werken alleen op de andere computer. Hun bestanden worden gekopieerd en Bragnan schrijft ze hier opnieuw als automatiseringen: je zegt ja tegen elk ervan.",
+        "programOff": "het stond uit"
+      },
+      "folder": {
+        "label": "Waar de bestanden naartoe gaan",
+        "hint": "Daar wordt een map gemaakt die alleen voor deze import is, met de naam van de assistent, de datum en de tijd. De bestanden van twee imports raken nooit vermengd.",
+        "newFolder": "Nieuwe map",
+        "folderName": "Mapnaam",
+        "create": "Aanmaken"
       },
       "cancelling": {
         "title": "Deze import annuleren?",
@@ -9307,7 +9521,9 @@
           "hint": "Het staat nog in het oorspronkelijke archief.",
           "gone": "Het oorspronkelijke archief is verwijderd: upload het opnieuw om dit te importeren.",
           "run": "Nu importeren"
-        }
+        },
+        "filesKnown": "{count, plural, one {# bestand stond hier al van een eerdere import: het is niet twee keer gekopieerd.} other {# bestanden stonden hier al van een eerdere import: ze zijn niet twee keer gekopieerd.}}",
+        "programs": "Ze werkten alleen op de andere computer. Hun bestanden staan in Bestanden en Bragnan schrijft ze opnieuw als automatiseringen wanneer het het werk afmaakt."
       },
       "digest": {
         "choose": "Wat Bragnan leest om ervan te leren",
@@ -9878,6 +10094,9 @@
       "old_server_change": "Alterar algo no servidor antigo",
       "old_server_fetch": "Trazer uma pasta do servidor antigo",
       "old_server_leave": "Sair do servidor antigo",
+      "old_server_ask": "Perguntar ao assistente antigo o que ele tem",
+      "import_look": "Examinar uma importação",
+      "import_say": "Dizer o que uma importação vai trazer",
       "list_tables": "Ver as tabelas",
       "find_rows": "Encontrar linhas numa tabela",
       "save_rows": "Escrever linhas numa tabela",
@@ -10847,7 +11066,7 @@
           "tasks": "para Tarefas",
           "vault": "apenas o que marcar",
           "skills": "para Competências, para rever",
-          "files": "para Ficheiros, Imports",
+          "files": "para Ficheiros, numa pasta própria",
           "behind": "veja porquê"
         },
         "there": {
@@ -10858,7 +11077,7 @@
           "tasks": "em Tarefas",
           "vault": "no seu cofre",
           "skills": "em Competências, para rever",
-          "files": "em Ficheiros, Imports",
+          "files": "em Ficheiros, numa pasta própria",
           "behind": "veja o porquê"
         },
         "peopleLater": "encontram-se enquanto o Bragnan lê",
@@ -10899,6 +11118,27 @@
         "backups": "Ver as cópias de segurança",
         "failed": "Não foi possível desfazer a importação. Nada foi removido: tente novamente."
       },
+      "look": {
+        "title": "O que o Bragnan diz sobre isso",
+        "open": "Abrir a conversa",
+        "again": "Perguntar de novo",
+        "finish": "O Bragnan termina o trabalho quando ele estiver feito",
+        "finishHint": "Ele reescreve os scripts que o outro assistente executou, corrige o que não funciona aqui e diz o que resta. Pergunta-lhe antes de ligar qualquer coisa.",
+        "before": {
+          "ask": "Veja o que foi encontrado de {platform} e diga-me em poucas palavras, acima da lista, o que vai funcionar aqui como está e o que não vai.",
+          "offer": "Pedir ao Bragnan para olhar",
+          "offerHint": "O Bragnan lê o que foi encontrado, exceto as chaves, e diz aqui o que vai funcionar e o que não vai.",
+          "busy": "O Bragnan está a olhar para o que foi encontrado. Já pode escolher abaixo.",
+          "over": "O Bragnan não escreveu o seu resumo. A conversa dele diz porquê."
+        },
+        "after": {
+          "ask": "A importação de {platform} está concluída. Termine o trabalho: refaça o que ele executou por conta própria, corrija o que não funciona aqui e depois diga-me o que resta para eu fazer.",
+          "offer": "Deixar o Bragnan terminar o trabalho",
+          "offerHint": "O Bragnan pode reescrever os scripts que o outro assistente executou, corrigir o que não funciona aqui e dizer o que resta. Pergunta-lhe antes de ligar qualquer coisa.",
+          "busy": "O Bragnan está a terminar o trabalho. Pode sair desta página ou acompanhar na conversa.",
+          "over": "O Bragnan trabalhou no que foi importado. A conversa dele diz o que fez e o que resta para si."
+        }
+      },
       "preview": {
         "title": "Antes de importar de {platform}",
         "intro": "Nada foi importado ainda. Verifique o que vai para onde e depois importe.",
@@ -10911,7 +11151,17 @@
         "asProvider": "Use como fornecedor de modelo ({provider})",
         "kept": "O arquivo comprimido original é guardado, encriptado, até que o elimine.",
         "run": "Importar",
-        "cancel": "Cancelar"
+        "cancel": "Cancelar",
+        "programs": "Scripts que ele executou sem um modelo",
+        "programsIntro": "Eles só funcionam no outro computador. Os ficheiros deles são copiados, e o Bragnan reescreve-os aqui como automações: basta dizer sim a cada um.",
+        "programOff": "estava desligado"
+      },
+      "folder": {
+        "label": "Para onde vão os ficheiros dele",
+        "hint": "Uma pasta é criada ali só para esta importação, com o nome do assistente, a data e a hora. Os ficheiros de duas importações nunca se misturam.",
+        "newFolder": "Nova pasta",
+        "folderName": "Nome da pasta",
+        "create": "Criar"
       },
       "cancelling": {
         "title": "Cancelar esta importação?",
@@ -10928,7 +11178,9 @@
           "hint": "Ainda está no arquivo comprimido original.",
           "gone": "O arquivo comprimido original foi eliminado: carregue-o novamente para importar isto.",
           "run": "Importar agora"
-        }
+        },
+        "filesKnown": "{count, plural, one {# ficheiro já estava aqui de uma importação anterior: não foi copiado duas vezes.} other {# ficheiros já estavam aqui de uma importação anterior: não foram copiados duas vezes.}}",
+        "programs": "Eles só funcionavam no outro computador. Os ficheiros deles estão em Ficheiros, e o Bragnan reescreve-os como automações quando termina o trabalho."
       },
       "digest": {
         "choose": "O que o Bragnan lê para aprender com isso",
@@ -11499,6 +11751,9 @@
       "old_server_change": "Ändra något på den gamla servern",
       "old_server_fetch": "Hämta en mapp från den gamla servern",
       "old_server_leave": "Lämna den gamla servern",
+      "old_server_ask": "Fråga den gamla assistenten vad den har",
+      "import_look": "Titta in i en import",
+      "import_say": "Säg vad en import kommer att ta med",
       "list_tables": "Titta på tabellerna",
       "find_rows": "Hitta rader i en tabell",
       "save_rows": "Skriv rader i en tabell",
@@ -12468,7 +12723,7 @@
           "tasks": "till Uppgifter",
           "vault": "endast det du markerar",
           "skills": "till Färdigheter, för dig att granska",
-          "files": "till Filer, Imports",
+          "files": "till Filer, i en egen mapp",
           "behind": "se varför"
         },
         "there": {
@@ -12479,7 +12734,7 @@
           "tasks": "i Uppgifter",
           "vault": "i ditt valv",
           "skills": "i Färdigheter, för dig att granska",
-          "files": "i Filer, Imports",
+          "files": "i Filer, i en egen mapp",
           "behind": "se varför"
         },
         "peopleLater": "hittas medan Bragnan läser",
@@ -12520,6 +12775,27 @@
         "backups": "Se säkerhetskopiorna",
         "failed": "Importen kunde inte ångras. Inget togs bort: försök igen."
       },
+      "look": {
+        "title": "Vad Bragnan säger om det",
+        "open": "Öppna konversationen",
+        "again": "Fråga igen",
+        "finish": "Bragnan avslutar arbetet när det är klart",
+        "finishHint": "Den skriver igen skripten som den andra assistenten körde, rättar det som inte fungerar här och berättar vad som återstår. Den frågar dig innan den slår på något.",
+        "before": {
+          "ask": "Titta på vad som hittades från {platform} och berätta med några ord, ovanför listan, vad som kommer att fungera här som det är och vad som inte kommer att göra det.",
+          "offer": "Be Bragnan titta på det",
+          "offerHint": "Bragnan läser det som hittades, utom nycklarna, och säger här vad som kommer att fungera och vad som inte kommer att göra det.",
+          "busy": "Bragnan tittar på det som hittades. Du kan redan välja nedan.",
+          "over": "Bragnan skrev inte sin sammanfattning. Dess konversation säger varför."
+        },
+        "after": {
+          "ask": "Importen från {platform} är klar. Avsluta arbetet: gör igen det den körde av sig själv, rätta det som inte fungerar här och berätta sedan vad som återstår för mig att göra.",
+          "offer": "Låt Bragnan avsluta arbetet",
+          "offerHint": "Bragnan kan skriva igen skripten som den andra assistenten körde, rätta det som inte fungerar här och berätta vad som återstår. Den frågar dig innan den slår på något.",
+          "busy": "Bragnan avslutar arbetet. Du kan lämna den här sidan eller följa det i konversationen.",
+          "over": "Bragnan arbetade med det som importerades. Dess konversation säger vad den gjorde och vad som återstår för dig."
+        }
+      },
       "preview": {
         "title": "Innan import från {platform}",
         "intro": "Inget har importerats än. Kontrollera vad som hamnar var och importera sedan.",
@@ -12532,7 +12808,17 @@
         "asProvider": "Använd den som en modellleverantör ({provider})",
         "kept": "Det ursprungliga arkivet sparas, krypterat, tills du tar bort det.",
         "run": "Importera",
-        "cancel": "Avbryt"
+        "cancel": "Avbryt",
+        "programs": "Skript som den körde utan en modell",
+        "programsIntro": "De fungerar bara på den andra datorn. Deras filer kopieras, och Bragnan skriver dem igen som automatiseringar här: du säger ja till var och en.",
+        "programOff": "det var avstängt"
+      },
+      "folder": {
+        "label": "Var dess filer hamnar",
+        "hint": "En mapp skapas där enbart för denna import, med assistentens namn, datum och tid. Filerna från två importer blandas aldrig.",
+        "newFolder": "Ny mapp",
+        "folderName": "Mappnamn",
+        "create": "Skapa"
       },
       "cancelling": {
         "title": "Avbryt denna import?",
@@ -12549,7 +12835,9 @@
           "hint": "Det finns fortfarande i originalarkivet.",
           "gone": "Originalarkivet har tagits bort: ladda upp det igen för att importera detta.",
           "run": "Importera det nu"
-        }
+        },
+        "filesKnown": "{count, plural, one {# fil fanns redan här från en tidigare import: den kopierades inte två gånger.} other {# filer fanns redan här från en tidigare import: de kopierades inte två gånger.}}",
+        "programs": "De fungerade bara på den andra datorn. Deras filer finns i Filer, och Bragnan skriver dem igen som automatiseringar när den avslutar arbetet."
       },
       "digest": {
         "choose": "Vad Bragnan läser för att lära sig av det",
@@ -13120,6 +13408,9 @@
       "old_server_change": "Ændre noget på den gamle server",
       "old_server_fetch": "Hent en mappe fra den gamle server",
       "old_server_leave": "Forlad den gamle server",
+      "old_server_ask": "Spørg den gamle assistent, hvad den har",
+      "import_look": "Kig ind i en import",
+      "import_say": "Sig, hvad en import vil bringe",
       "list_tables": "Se på tabellerne",
       "find_rows": "Find rækker i en tabel",
       "save_rows": "Skriv rækker i en tabel",
@@ -14089,7 +14380,7 @@
           "tasks": "til Opgaver",
           "vault": "kun det, du markerer",
           "skills": "til Færdigheder, så du kan gennemgå dem",
-          "files": "til Filer, Imports",
+          "files": "til Filer, i en mappe for sig selv",
           "behind": "se hvorfor"
         },
         "there": {
@@ -14100,7 +14391,7 @@
           "tasks": "i Opgaver",
           "vault": "i din boks",
           "skills": "i Færdigheder, så du kan gennemgå dem",
-          "files": "i Filer, Imports",
+          "files": "i Filer, i en mappe for sig selv",
           "behind": "se hvorfor"
         },
         "peopleLater": "findes, mens Bragnan læser",
@@ -14141,6 +14432,27 @@
         "backups": "Se sikkerhedskopierne",
         "failed": "Importen kunne ikke fortrydes. Intet blev fjernet. Prøv igen."
       },
+      "look": {
+        "title": "Det, Bragnan siger om den",
+        "open": "Åbn samtalen",
+        "again": "Spørg igen",
+        "finish": "Bragnan gør arbejdet færdigt, når det er gjort",
+        "finishHint": "Den skriver de scripts igen, som den anden assistent kørte, retter det, der ikke virker her, og fortæller dig, hvad der er tilbage. Den spørger dig, før den slår noget til.",
+        "before": {
+          "ask": "Kig på det, der blev fundet fra {platform}, og fortæl mig med få ord, over listen, hvad der vil virke her som det er, og hvad der ikke vil.",
+          "offer": "Bed Bragnan om at kigge på det",
+          "offerHint": "Bragnan læser det, der blev fundet, undtagen nøglerne, og siger her, hvad der vil virke, og hvad der ikke vil.",
+          "busy": "Bragnan kigger på det, der blev fundet. Du kan allerede vælge nedenfor.",
+          "over": "Bragnan skrev ikke sit resumé. Samtalen siger hvorfor."
+        },
+        "after": {
+          "ask": "Importen fra {platform} er færdig. Gør arbejdet færdigt: lav igen det, den kørte af sig selv, ret det, der ikke virker her, og fortæl mig derefter, hvad der er tilbage for mig at gøre.",
+          "offer": "Lad Bragnan gøre arbejdet færdigt",
+          "offerHint": "Bragnan kan skrive de scripts igen, som den anden assistent kørte, rette det, der ikke virker her, og fortælle dig, hvad der er tilbage. Den spørger dig, før den slår noget til.",
+          "busy": "Bragnan gør arbejdet færdigt. Du kan forlade denne side eller følge med i samtalen.",
+          "over": "Bragnan arbejdede på det, der blev importeret. Samtalen siger, hvad den gjorde, og hvad der er tilbage for dig."
+        }
+      },
       "preview": {
         "title": "Før import fra {platform}",
         "intro": "Intet er importeret endnu. Tjek hvad der går hvor, og importer derefter.",
@@ -14153,7 +14465,17 @@
         "asProvider": "Brug det som en modeludbyder ({provider})",
         "kept": "Det originale arkiv opbevares krypteret, indtil du sletter det.",
         "run": "Importer",
-        "cancel": "Annuller"
+        "cancel": "Annuller",
+        "programs": "Scripts, den kørte uden en model",
+        "programsIntro": "De virker kun på den anden computer. Deres filer kopieres, og Bragnan skriver dem igen som automatiseringer her: du siger ja til hver enkelt.",
+        "programOff": "den var slået fra"
+      },
+      "folder": {
+        "label": "Hvor dens filer skal hen",
+        "hint": "Der laves en mappe kun til denne import, med assistentens navn, datoen og klokkeslættet. Filerne fra to importer blandes aldrig.",
+        "newFolder": "Ny mappe",
+        "folderName": "Mappenavn",
+        "create": "Opret"
       },
       "cancelling": {
         "title": "Annullér denne import?",
@@ -14170,7 +14492,9 @@
           "hint": "Det er stadig i det originale arkiv.",
           "gone": "Det originale arkiv blev slettet: upload det igen for at importere dette.",
           "run": "Importer det nu"
-        }
+        },
+        "filesKnown": "{count, plural, one {# fil var allerede her fra en tidligere import: den blev ikke kopieret to gange.} other {# filer var allerede her fra en tidligere import: de blev ikke kopieret to gange.}}",
+        "programs": "De virkede kun på den anden computer. Deres filer er i Filer, og Bragnan skriver dem igen som automatiseringer, når den er færdig med arbejdet."
       },
       "digest": {
         "choose": "Hvad Bragnan læser for at lære af det",
@@ -14741,6 +15065,9 @@
       "old_server_change": "Endre noe på den gamle serveren",
       "old_server_fetch": "Hent en mappe fra den gamle serveren",
       "old_server_leave": "Forlat den gamle serveren",
+      "old_server_ask": "Spør den gamle assistenten hva den har",
+      "import_look": "Se inn i en import",
+      "import_say": "Si hva en import vil hente",
       "list_tables": "Se på tabellene",
       "find_rows": "Finn rader i en tabell",
       "save_rows": "Skriv rader i en tabell",
@@ -15710,7 +16037,7 @@
           "tasks": "til Oppgaver",
           "vault": "bare det du huker av for",
           "skills": "til Ferdigheter, så du kan gå gjennom dem",
-          "files": "til Filer, Imports",
+          "files": "til Filer, i en egen mappe",
           "behind": "se hvorfor"
         },
         "there": {
@@ -15721,7 +16048,7 @@
           "tasks": "i Oppgaver",
           "vault": "i ditt hvelv",
           "skills": "i Ferdigheter, så du kan gå gjennom dem",
-          "files": "i Filer, Imports",
+          "files": "i Filer, i en egen mappe",
           "behind": "se hvorfor"
         },
         "peopleLater": "blir funnet mens Bragnan leser",
@@ -15762,6 +16089,27 @@
         "backups": "Se sikkerhetskopiene",
         "failed": "Importen kunne ikke angres. Ingenting ble fjernet: prøv igjen."
       },
+      "look": {
+        "title": "Det Bragnan sier om det",
+        "open": "Åpne samtalen",
+        "again": "Spør igjen",
+        "finish": "Bragnan fullfører arbeidet når det er gjort",
+        "finishHint": "Den skriver på nytt skriptene den andre assistenten kjørte, retter det som ikke virker her, og forteller deg hva som gjenstår. Den spør deg før den slår på noe.",
+        "before": {
+          "ask": "Se på det som ble funnet fra {platform}, og fortell meg med noen få ord, over listen, hva som vil virke her som det er og hva som ikke vil.",
+          "offer": "Be Bragnan se på det",
+          "offerHint": "Bragnan leser det som ble funnet, unntatt nøklene, og sier her hva som vil virke og hva som ikke vil.",
+          "busy": "Bragnan ser på det som ble funnet. Du kan allerede velge nedenfor.",
+          "over": "Bragnan skrev ikke sammendraget sitt. Samtalen dens sier hvorfor."
+        },
+        "after": {
+          "ask": "Importen fra {platform} er ferdig. Fullfør arbeidet: lag på nytt det den kjørte av seg selv, rett det som ikke virker her, og fortell meg deretter hva som gjenstår for meg å gjøre.",
+          "offer": "La Bragnan fullføre arbeidet",
+          "offerHint": "Bragnan kan skrive på nytt skriptene den andre assistenten kjørte, rette det som ikke virker her, og fortelle deg hva som gjenstår. Den spør deg før den slår på noe.",
+          "busy": "Bragnan fullfører arbeidet. Du kan forlate denne siden, eller følge det i samtalen.",
+          "over": "Bragnan arbeidet med det som ble importert. Samtalen dens sier hva den gjorde, og hva som gjenstår for deg."
+        }
+      },
       "preview": {
         "title": "Før import fra {platform}",
         "intro": "Ingenting er importert ennå. Sjekk hva som går hvor, og importer deretter.",
@@ -15774,7 +16122,17 @@
         "asProvider": "Bruk den som en modellleverandør ({provider})",
         "kept": "Det opprinnelige arkivet blir oppbevart, kryptert, til du sletter det.",
         "run": "Importer",
-        "cancel": "Avbryt"
+        "cancel": "Avbryt",
+        "programs": "Skript den kjørte uten en modell",
+        "programsIntro": "De virker bare på den andre datamaskinen. Filene deres kopieres, og Bragnan skriver dem på nytt som automatiseringer her: du sier ja til hver enkelt.",
+        "programOff": "det var av"
+      },
+      "folder": {
+        "label": "Hvor filene dens skal ligge",
+        "hint": "En mappe lages der kun for denne importen, med navnet på assistenten, datoen og klokkeslettet. Filene fra to importer blandes aldri.",
+        "newFolder": "Ny mappe",
+        "folderName": "Mappenavn",
+        "create": "Opprett"
       },
       "cancelling": {
         "title": "Avbryte denne importen?",
@@ -15791,7 +16149,9 @@
           "hint": "Det er fortsatt i det opprinnelige arkivet.",
           "gone": "Det opprinnelige arkivet ble slettet: last det opp igjen for å importere dette.",
           "run": "Importer det nå"
-        }
+        },
+        "filesKnown": "{count, plural, one {# fil var allerede her fra en tidligere import: den ble ikke kopiert to ganger.} other {# filer var allerede her fra en tidligere import: de ble ikke kopiert to ganger.}}",
+        "programs": "De virket bare på den andre datamaskinen. Filene deres ligger i Filer, og Bragnan skriver dem på nytt som automatiseringer når den er ferdig med arbeidet."
       },
       "digest": {
         "choose": "Hva Bragnan leser for å lære av det",
@@ -16362,6 +16722,9 @@
       "old_server_change": "Muuta jotain vanhalla palvelimella",
       "old_server_fetch": "Tuo kansio vanhalta palvelimelta",
       "old_server_leave": "Poistu vanhalta palvelimelta",
+      "old_server_ask": "Kysy vanhalta avustajalta, mitä sillä on",
+      "import_look": "Tutki tuontia",
+      "import_say": "Kerro, mitä tuonti tuo",
       "list_tables": "Katso taulukoita",
       "find_rows": "Etsi rivejä taulukosta",
       "save_rows": "Kirjoita rivejä taulukkoon",
@@ -17331,7 +17694,7 @@
           "tasks": "tehtäviin",
           "vault": "vain se, minkä valitset",
           "skills": "kohtaan Taidot, sinun tarkistettavaksesi",
-          "files": "kohtaan Tiedostot, Imports",
+          "files": "Tiedostoihin, omaan kansioonsa",
           "behind": "katso miksi"
         },
         "there": {
@@ -17342,7 +17705,7 @@
           "tasks": "tehtävissä",
           "vault": "holvissasi",
           "skills": "kohdassa Taidot, sinun tarkistettavanasi",
-          "files": "kohdassa Tiedostot, Imports",
+          "files": "Tiedostoissa, omassa kansiossaan",
           "behind": "katso miksi"
         },
         "peopleLater": "löytyvät, kun Bragnan lukee",
@@ -17383,6 +17746,27 @@
         "backups": "Näytä varmuuskopiot",
         "failed": "Tuontia ei voitu perua. Mitään ei poistettu: yritä uudelleen."
       },
+      "look": {
+        "title": "Mitä Bragnan siitä sanoo",
+        "open": "Avaa keskustelu",
+        "again": "Kysy uudelleen",
+        "finish": "Bragnan saa työn valmiiksi, kun se on tehty",
+        "finishHint": "Se kirjoittaa uudelleen skriptit, joita toinen avustaja ajoi, korjaa sen, mikä ei toimi täällä, ja kertoo, mitä on jäljellä. Se kysyy sinulta ennen kuin se kytkee mitään päälle.",
+        "before": {
+          "ask": "Katso, mitä kohteesta {platform} löytyi, ja kerro muutamalla sanalla listan yläpuolella, mikä toimii täällä sellaisenaan ja mikä ei.",
+          "offer": "Pyydä Bragnania katsomaan sitä",
+          "offerHint": "Bragnan lukee löydetyt asiat avaimia lukuun ottamatta ja kertoo tässä, mikä toimii ja mikä ei.",
+          "busy": "Bragnan katsoo löydettyjä asioita. Voit jo valita alta.",
+          "over": "Bragnan ei kirjoittanut yhteenvetoaan. Sen keskustelu kertoo miksi."
+        },
+        "after": {
+          "ask": "Tuonti kohteesta {platform} on valmis. Saa työ valmiiksi: tee uudelleen se, mitä se ajoi itsestään, korjaa se, mikä ei toimi täällä, ja kerro sitten, mitä minun on vielä tehtävä.",
+          "offer": "Anna Bragnanin saattaa työ valmiiksi",
+          "offerHint": "Bragnan voi kirjoittaa uudelleen skriptit, joita toinen avustaja ajoi, korjata sen, mikä ei toimi täällä, ja kertoa, mitä on jäljellä. Se kysyy sinulta ennen kuin se kytkee mitään päälle.",
+          "busy": "Bragnan saattaa työtä valmiiksi. Voit poistua tältä sivulta tai seurata sitä keskustelussa.",
+          "over": "Bragnan työskenteli tuodun parissa. Sen keskustelu kertoo, mitä se teki ja mitä sinulle on jäljellä."
+        }
+      },
       "preview": {
         "title": "Ennen tuontia kohteesta {platform}",
         "intro": "Mitään ei ole vielä tuotu. Tarkista, mitä menee minne, ja tuo sitten.",
@@ -17395,7 +17779,17 @@
         "asProvider": "Käytä sitä mallipalveluntarjoajana ({provider})",
         "kept": "Alkuperäinen arkisto säilytetään salattuna, kunnes poistat sen.",
         "run": "Tuo",
-        "cancel": "Peruuta"
+        "cancel": "Peruuta",
+        "programs": "Skriptit, jotka se ajoi ilman mallia",
+        "programsIntro": "Ne toimivat vain toisella tietokoneella. Niiden tiedostot kopioidaan, ja Bragnan kirjoittaa ne uudelleen automaatioiksi tänne: sanot kyllä jokaiselle erikseen.",
+        "programOff": "se oli pois päältä"
+      },
+      "folder": {
+        "label": "Minne sen tiedostot menevät",
+        "hint": "Sinne tehdään kansio vain tätä tuontia varten, avustajan nimellä, päivämäärällä ja kellonajalla. Kahden tuonnin tiedostot eivät koskaan sekoitu.",
+        "newFolder": "Uusi kansio",
+        "folderName": "Kansion nimi",
+        "create": "Luo"
       },
       "cancelling": {
         "title": "Peruutetaanko tämä tuonti?",
@@ -17412,7 +17806,9 @@
           "hint": "Se on edelleen alkuperäisessä arkistossa.",
           "gone": "Alkuperäinen arkisto poistettiin: lataa se uudelleen tuodaksesi tämän.",
           "run": "Tuo se nyt"
-        }
+        },
+        "filesKnown": "{count, plural, one {# tiedosto oli jo täällä aiemmasta tuonnista: sitä ei kopioitu kahdesti.} other {# tiedostoa oli jo täällä aiemmasta tuonnista: niitä ei kopioitu kahdesti.}}",
+        "programs": "Ne toimivat vain toisella tietokoneella. Niiden tiedostot ovat Tiedostoissa, ja Bragnan kirjoittaa ne uudelleen automaatioiksi, kun se saa työn valmiiksi."
       },
       "digest": {
         "choose": "Mitä Bragnan lukee oppiakseen siitä",
@@ -17983,6 +18379,9 @@
       "old_server_change": "更改旧服务器上的内容",
       "old_server_fetch": "从旧服务器导入文件夹",
       "old_server_leave": "离开旧服务器",
+      "old_server_ask": "向旧助手询问它拥有什么",
+      "import_look": "查看导入内容",
+      "import_say": "说明导入将带来什么",
       "list_tables": "查看表格",
       "find_rows": "在表格中查找行",
       "save_rows": "在表格中写入行",
@@ -18952,7 +19351,7 @@
           "tasks": "到任务中",
           "vault": "仅您勾选的内容",
           "skills": "到技能中，供您审阅",
-          "files": "到“文件”中的 Imports",
+          "files": "到“文件”中，放在它们自己的文件夹里",
           "behind": "查看原因"
         },
         "there": {
@@ -18963,7 +19362,7 @@
           "tasks": "在任务中",
           "vault": "在您的保险库中",
           "skills": "在技能中，供您审阅",
-          "files": "在“文件”中的 Imports",
+          "files": "在“文件”中，放在它们自己的文件夹里",
           "behind": "查看原因"
         },
         "peopleLater": "Bragnan 阅读时会找到",
@@ -19004,6 +19403,27 @@
         "backups": "查看备份",
         "failed": "无法撤销导入。未移除任何内容：请重试。"
       },
+      "look": {
+        "title": "Bragnan 对它的说明",
+        "open": "打开对话",
+        "again": "再次询问",
+        "finish": "完成后由 Bragnan 完成工作",
+        "finishHint": "它会重新编写另一个助手运行过的脚本，修正在这里无法正常工作的部分，并告诉您还剩下什么。在开启任何内容之前，它会先询问您。",
+        "before": {
+          "ask": "查看从 {platform} 找到的内容，并在列表上方用几句话告诉我哪些可以按原样在这里工作、哪些不能。",
+          "offer": "请 Bragnan 查看它",
+          "offerHint": "Bragnan 会读取找到的内容（密钥除外），并在这里说明哪些会正常工作、哪些不会。",
+          "busy": "Bragnan 正在查看找到的内容。您现在就可以在下方进行选择。",
+          "over": "Bragnan 没有写出摘要。它的对话说明了原因。"
+        },
+        "after": {
+          "ask": "从 {platform} 的导入已完成。请完成工作：重新制作它自行运行的内容，修正在这里无法正常工作的部分，然后告诉我还有哪些需要我来做。",
+          "offer": "让 Bragnan 完成工作",
+          "offerHint": "Bragnan 可以重新编写另一个助手运行过的脚本，修正在这里无法正常工作的部分，并告诉您还剩下什么。在开启任何内容之前，它会先询问您。",
+          "busy": "Bragnan 正在完成工作。您可以离开此页面，或在对话中跟进。",
+          "over": "Bragnan 已处理导入的内容。它的对话说明了它做了什么，以及还有哪些需要您来做。"
+        }
+      },
       "preview": {
         "title": "从{platform}导入前",
         "intro": "尚未导入任何内容。请检查各项的对应位置，然后进行导入。",
@@ -19016,7 +19436,17 @@
         "asProvider": "将其用作模型提供者（{provider}）",
         "kept": "原始存档将被加密保存，直到您删除它。",
         "run": "导入",
-        "cancel": "取消"
+        "cancel": "取消",
+        "programs": "它未使用模型运行的脚本",
+        "programsIntro": "它们只能在另一台计算机上运行。它们的文件会被复制，Bragnan 会在这里将它们重新编写为自动化：每一项都需要您同意。",
+        "programOff": "它处于关闭状态"
+      },
+      "folder": {
+        "label": "其文件的存放位置",
+        "hint": "会在那里专为此导入创建一个文件夹，名称包含助手名称、日期和时间。两次导入的文件绝不会混在一起。",
+        "newFolder": "新建文件夹",
+        "folderName": "文件夹名称",
+        "create": "创建"
       },
       "cancelling": {
         "title": "取消此导入？",
@@ -19033,7 +19463,9 @@
           "hint": "它仍在原始存档中。",
           "gone": "原始存档已被删除：请重新上传以导入此项。",
           "run": "立即导入"
-        }
+        },
+        "filesKnown": "{count, plural, one {# 个文件已因先前的导入而存在于此：未重复复制。} other {# 个文件已因先前的导入而存在于此：未重复复制。}}",
+        "programs": "它们只能在另一台计算机上运行。它们的文件在“文件”中，Bragnan 会在完成工作时将它们重新编写为自动化。"
       },
       "digest": {
         "choose": "Bragnan 读取以从中学习的内容",
@@ -19604,6 +20036,9 @@
       "old_server_change": "古いサーバーで変更",
       "old_server_fetch": "古いサーバーからフォルダーを持ち込む",
       "old_server_leave": "古いサーバーから離脱",
+      "old_server_ask": "古いアシスタントに持っているものを尋ねる",
+      "import_look": "インポートを調べる",
+      "import_say": "インポートで持ち込まれるものを伝える",
       "list_tables": "テーブルを表示する",
       "find_rows": "テーブル内の行を検索",
       "save_rows": "テーブルに行を書き込む",
@@ -20573,7 +21008,7 @@
           "tasks": "タスクへ",
           "vault": "チェックしたもののみ",
           "skills": "スキルへ、確認用",
-          "files": "「ファイル」のImportsへ",
+          "files": "ファイル内の専用フォルダーへ",
           "behind": "理由を見る"
         },
         "there": {
@@ -20584,7 +21019,7 @@
           "tasks": "タスク内",
           "vault": "保管庫内",
           "skills": "スキル内、確認用",
-          "files": "「ファイル」のImports内",
+          "files": "ファイル内の専用フォルダーに",
           "behind": "理由を見る"
         },
         "peopleLater": "Bragnanが読むと見つかります",
@@ -20625,6 +21060,27 @@
         "backups": "バックアップを表示",
         "failed": "インポートを取り消せませんでした。何も削除されていません：もう一度お試しください。"
       },
+      "look": {
+        "title": "Bragnan の説明",
+        "open": "会話を開く",
+        "again": "もう一度尋ねる",
+        "finish": "完了後、Bragnan が作業を終えます",
+        "finishHint": "他のアシスタントが実行したスクリプトを書き直し、ここで動かないものを修正し、残っていることを伝えます。何かをオンにする前に、あなたに確認します。",
+        "before": {
+          "ask": "{platform} から見つかったものを確認し、リストの上に、ここでそのまま動くものと動かないものを短く教えてください。",
+          "offer": "Bragnan に確認してもらう",
+          "offerHint": "Bragnan はキーを除いて見つかったものを読み、ここで何が動いて何が動かないかを伝えます。",
+          "busy": "Bragnan が見つかったものを確認しています。下で既に選択できます。",
+          "over": "Bragnan は要約を書きませんでした。理由は会話にあります。"
+        },
+        "after": {
+          "ask": "{platform} からのインポートが完了しました。作業を終えてください。自動で実行していたものを再作成し、ここで動かないものを修正し、私がやるべき残りのことを教えてください。",
+          "offer": "Bragnan に作業を終えてもらう",
+          "offerHint": "Bragnan は他のアシスタントが実行したスクリプトを書き直し、ここで動かないものを修正し、残っていることを伝えることができます。何かをオンにする前に、あなたに確認します。",
+          "busy": "Bragnan が作業を仕上げています。このページを離れることも、会話で追うこともできます。",
+          "over": "Bragnan はインポートされたものに取り組みました。何をしたか、あなたに残っていることは会話にあります。"
+        }
+      },
       "preview": {
         "title": "{platform}からインポートする前に",
         "intro": "まだ何もインポートされていません。何がどこに行くのか確認してから、インポートしてください。",
@@ -20637,7 +21093,17 @@
         "asProvider": "モデルプロバイダーとして使用する ({provider})",
         "kept": "元のアーカイブは、削除するまで暗号化されて保持されます。",
         "run": "インポート",
-        "cancel": "キャンセル"
+        "cancel": "キャンセル",
+        "programs": "モデルなしで実行したスクリプト",
+        "programsIntro": "これらは別のコンピューターでしか動きません。ファイルはコピーされ、Bragnan がここで自動化として書き直します。それぞれを承認します。",
+        "programOff": "オフでした"
+      },
+      "folder": {
+        "label": "ファイルの保存先",
+        "hint": "そこに、このインポート専用のフォルダーが、アシスタント名、日付、時刻を付けて作成されます。2つのインポートのファイルが混ざることはありません。",
+        "newFolder": "新しいフォルダ",
+        "folderName": "フォルダ名",
+        "create": "作成"
       },
       "cancelling": {
         "title": "このインポートをキャンセルしますか？",
@@ -20654,7 +21120,9 @@
           "hint": "元のアーカイブにまだあります。",
           "gone": "元のアーカイブは削除されました。これをインポートするには、再度アップロードしてください。",
           "run": "今すぐインポート"
-        }
+        },
+        "filesKnown": "{count, plural, other {# 個のファイルは以前のインポートからすでにここにありました。二重にはコピーされていません。}}",
+        "programs": "これらは別のコンピューターでしか動きませんでした。それらのファイルはファイル内にあり、Bragnan が作業を終えるときに自動化として書き直します。"
       },
       "digest": {
         "choose": "Bragnan が学習のために読み取るもの",
@@ -21225,6 +21693,9 @@
       "old_server_change": "이전 서버에서 변경",
       "old_server_fetch": "이전 서버에서 폴더 가져오기",
       "old_server_leave": "이전 서버 나가기",
+      "old_server_ask": "기존 어시스턴트에게 가진 것 묻기",
+      "import_look": "가져오기 살펴보기",
+      "import_say": "가져오기가 가져올 내용 설명하기",
       "list_tables": "테이블 보기",
       "find_rows": "테이블에서 행 찾기",
       "save_rows": "테이블에 행 쓰기",
@@ -22194,7 +22665,7 @@
           "tasks": "작업으로",
           "vault": "선택한 항목만",
           "skills": "스킬로, 검토용",
-          "files": "파일의 Imports로",
+          "files": "Files의 별도 폴더로",
           "behind": "이유 보기"
         },
         "there": {
@@ -22205,7 +22676,7 @@
           "tasks": "작업에",
           "vault": "보관함에",
           "skills": "스킬에, 검토용",
-          "files": "파일의 Imports에",
+          "files": "Files의 별도 폴더에",
           "behind": "이유 보기"
         },
         "peopleLater": "Bragnan이 읽으면서 찾습니다",
@@ -22246,6 +22717,27 @@
         "backups": "백업 보기",
         "failed": "가져오기를 실행 취소할 수 없습니다. 제거된 내용이 없습니다: 다시 시도하십시오."
       },
+      "look": {
+        "title": "Bragnan의 설명",
+        "open": "대화 열기",
+        "again": "다시 묻기",
+        "finish": "완료되면 Bragnan이 작업을 마칩니다",
+        "finishHint": "다른 어시스턴트가 실행한 스크립트를 다시 작성하고, 여기서 작동하지 않는 것을 고치고, 남은 것을 알려 줍니다. 무엇이든 켜기 전에 사용자에게 묻습니다.",
+        "before": {
+          "ask": "{platform}에서 찾은 내용을 살펴보고, 목록 위에 짧게 무엇이 여기서 그대로 작동하고 무엇이 작동하지 않을지 알려 주세요.",
+          "offer": "Bragnan에게 살펴보도록 요청",
+          "offerHint": "Bragnan은 키를 제외하고 찾은 내용을 읽고, 무엇이 작동하고 무엇이 작동하지 않을지 여기에 말합니다.",
+          "busy": "Bragnan이 찾은 내용을 살펴보고 있습니다. 아래에서 이미 선택할 수 있습니다.",
+          "over": "Bragnan이 요약을 작성하지 않았습니다. 이유는 대화에 나와 있습니다."
+        },
+        "after": {
+          "ask": "{platform}에서의 가져오기가 완료되었습니다. 작업을 마무리해 주세요. 스스로 실행한 것을 다시 만들고, 여기서 작동하지 않는 것을 고치고, 제가 해야 할 일을 알려 주세요.",
+          "offer": "Bragnan이 작업을 마치도록 하기",
+          "offerHint": "Bragnan은 다른 어시스턴트가 실행한 스크립트를 다시 작성하고, 여기서 작동하지 않는 것을 고치고, 남은 것을 알려 줄 수 있습니다. 무엇이든 켜기 전에 사용자에게 묻습니다.",
+          "busy": "Bragnan이 작업을 마무리하고 있습니다. 이 페이지를 떠나거나 대화에서 따라갈 수 있습니다.",
+          "over": "Bragnan이 가져온 내용을 작업했습니다. 무엇을 했고 무엇이 남았는지는 대화에 나와 있습니다."
+        }
+      },
       "preview": {
         "title": "{platform}에서 가져오기 전",
         "intro": "아직 가져온 항목이 없습니다. 어디에 무엇이 들어가는지 확인한 후 가져오세요.",
@@ -22258,7 +22750,17 @@
         "asProvider": "모델 제공자({provider})로 사용",
         "kept": "원본 아카이브는 삭제할 때까지 암호화된 상태로 보관됩니다.",
         "run": "가져오기",
-        "cancel": "취소"
+        "cancel": "취소",
+        "programs": "모델 없이 실행한 스크립트",
+        "programsIntro": "이 스크립트들은 다른 컴퓨터에서만 작동합니다. 파일은 복사되고, Bragnan이 여기서 자동화로 다시 작성합니다. 각각에 대해 승인하시면 됩니다.",
+        "programOff": "꺼져 있었습니다"
+      },
+      "folder": {
+        "label": "파일이 저장될 위치",
+        "hint": "거기에 이 가져오기만을 위한 폴더가 어시스턴트 이름, 날짜, 시간으로 만들어집니다. 두 가져오기의 파일은 절대 섞이지 않습니다.",
+        "newFolder": "새 폴더",
+        "folderName": "폴더 이름",
+        "create": "만들기"
       },
       "cancelling": {
         "title": "이 가져오기를 취소할까요?",
@@ -22275,7 +22777,9 @@
           "hint": "원본 아카이브에 여전히 있습니다.",
           "gone": "원본 아카이브가 삭제되었습니다: 이 항목을 가져오려면 다시 업로드하세요.",
           "run": "지금 가져오기"
-        }
+        },
+        "filesKnown": "{count, plural, one {#개의 파일이 이전 가져오기에서 이미 있었으므로 두 번 복사되지 않았습니다.} other {#개의 파일이 이전 가져오기에서 이미 있었으므로 두 번 복사되지 않았습니다.}}",
+        "programs": "이 스크립트들은 다른 컴퓨터에서만 작동했습니다. 파일은 Files에 있으며, Bragnan이 작업을 마치면 자동화로 다시 작성합니다."
       },
       "digest": {
         "choose": "Bragnan이 학습을 위해 읽는 내용",
@@ -22846,6 +23350,9 @@
       "old_server_change": "تغيير شيء على الخادم القديم",
       "old_server_fetch": "إحضار مجلد من الخادم القديم",
       "old_server_leave": "ترك الخادم القديم",
+      "old_server_ask": "اسأل المساعد القديم عما لديه",
+      "import_look": "انظر في استيراد",
+      "import_say": "قل ما سيجلب الاستيراد",
       "list_tables": "انظر إلى الجداول",
       "find_rows": "ابحث عن صفوف في جدول",
       "save_rows": "اكتب صفوفًا في جدول",
@@ -23815,7 +24322,7 @@
           "tasks": "إلى المهام",
           "vault": "فقط ما تحدده",
           "skills": "إلى المهارات، لتراجعها",
-          "files": "إلى الملفات، Imports",
+          "files": "إلى الملفات، في مجلد خاص بها",
           "behind": "انظر لماذا"
         },
         "there": {
@@ -23826,7 +24333,7 @@
           "tasks": "في المهام",
           "vault": "في خزنتك",
           "skills": "في المهارات، لتراجعها",
-          "files": "في الملفات، Imports",
+          "files": "في الملفات، في مجلد خاص بها",
           "behind": "انظر لماذا"
         },
         "peopleLater": "يُعثر عليهم أثناء قراءة Bragnan",
@@ -23867,6 +24374,27 @@
         "backups": "عرض النسخ الاحتياطية",
         "failed": "تعذر التراجع عن الاستيراد. لم تتم إزالة أي شيء: حاول مرة أخرى."
       },
+      "look": {
+        "title": "ما يقوله Bragnan عنه",
+        "open": "فتح المحادثة",
+        "again": "إعادة السؤال",
+        "finish": "ينهي Bragnan العمل بمجرد اكتماله",
+        "finishHint": "يعيد كتابة السكربتات التي شغّلها المساعد الآخر، ويصلح ما لا يعمل هنا، ويخبرك بما تبقى. يسألك قبل أن يشغّل أي شيء.",
+        "before": {
+          "ask": "انظر إلى ما وُجد من {platform}، وأخبرني بكلمات قليلة، فوق القائمة، بما سيعمل هنا كما هو وما لن يعمل.",
+          "offer": "طلب من Bragnan النظر إليه",
+          "offerHint": "يقرأ Bragnan ما وُجد، باستثناء المفاتيح، ويقول هنا ما سيعمل وما لن يعمل.",
+          "busy": "ينظر Bragnan إلى ما وُجد. يمكنك الاختيار أدناه بالفعل.",
+          "over": "لم يكتب Bragnan ملخصه. تقول محادثته السبب."
+        },
+        "after": {
+          "ask": "اكتمل الاستيراد من {platform}. أنهِ العمل: أعد إنشاء ما شغّله بنفسه، وأصلح ما لا يعمل هنا، ثم أخبرني بما تبقى لي لفعله.",
+          "offer": "السماح لـ Bragnan بإنهاء العمل",
+          "offerHint": "يمكن لـ Bragnan أن يعيد كتابة السكربتات التي شغّلها المساعد الآخر، ويصلح ما لا يعمل هنا، ويخبرك بما تبقى. يسألك قبل أن يشغّل أي شيء.",
+          "busy": "ينهي Bragnan العمل. يمكنك مغادرة هذه الصفحة، أو متابعته في المحادثة.",
+          "over": "عمل Bragnan على ما استُورد. تقول محادثته ما فعله، وما تبقى لك."
+        }
+      },
       "preview": {
         "title": "قبل الاستيراد من {platform}",
         "intro": "لم يتم استيراد أي شيء بعد. تحقق من أين يذهب كل شيء، ثم قم بالاستيراد.",
@@ -23879,7 +24407,17 @@
         "asProvider": "استخدمها كمزود نموذج ({provider})",
         "kept": "يتم الاحتفاظ بالأرشيف الأصلي مشفرًا حتى تقوم بحذفه.",
         "run": "استيراد",
-        "cancel": "إلغاء"
+        "cancel": "إلغاء",
+        "programs": "السكربتات التي شغّلها دون نموذج",
+        "programsIntro": "تعمل فقط على الحاسوب الآخر. تُنسخ ملفاتها، ويعيد Bragnan كتابتها هنا كأتمتة: تقول نعم لكل واحدة منها.",
+        "programOff": "كان متوقفًا"
+      },
+      "folder": {
+        "label": "إلى أين تذهب ملفاته",
+        "hint": "يُنشأ مجلد هناك لهذا الاستيراد وحده، باسم المساعد والتاريخ والوقت. لا تختلط ملفات استيرادين أبدًا.",
+        "newFolder": "مجلد جديد",
+        "folderName": "اسم المجلد",
+        "create": "إنشاء"
       },
       "cancelling": {
         "title": "إلغاء هذا الاستيراد؟",
@@ -23896,7 +24434,9 @@
           "hint": "لا يزال في الأرشيف الأصلي.",
           "gone": "تم حذف الأرشيف الأصلي: قم برفعه مرة أخرى لاستيراد هذا.",
           "run": "استيراده الآن"
-        }
+        },
+        "filesKnown": "{count, plural, one {# ملف كان موجودًا هنا من استيراد سابق: لم يُنسخ مرتين.} other {# ملفات كانت موجودة هنا من استيراد سابق: لم تُنسخ مرتين.}}",
+        "programs": "كانت تعمل فقط على الحاسوب الآخر. ملفاتها في الملفات، ويعيد Bragnan كتابتها كأتمتة عندما ينهي العمل."
       },
       "digest": {
         "choose": "ما يقرؤه Bragnan للتعلم منه",
@@ -24467,6 +25007,9 @@
       "old_server_change": "पुराने सर्वर पर कुछ बदलें",
       "old_server_fetch": "पुराने सर्वर से एक फ़ोल्डर लाएँ",
       "old_server_leave": "पुराने सर्वर को छोड़ें",
+      "old_server_ask": "पुराने सहायक से पूछें कि उसके पास क्या है",
+      "import_look": "आयात में देखें",
+      "import_say": "बताएँ कि आयात क्या लाएगा",
       "list_tables": "तालिकाएँ देखें",
       "find_rows": "तालिका में पंक्तियाँ खोजें",
       "save_rows": "तालिका में पंक्तियाँ लिखें",
@@ -25436,7 +25979,7 @@
           "tasks": "कार्यों में",
           "vault": "केवल वही जो आप चिह्नित करते हैं",
           "skills": "कौशल में, आपकी समीक्षा के लिए",
-          "files": "फ़ाइलें, Imports में",
+          "files": "फ़ाइलों में, अपने अलग फ़ोल्डर में",
           "behind": "कारण देखें"
         },
         "there": {
@@ -25447,7 +25990,7 @@
           "tasks": "कार्यों में",
           "vault": "आपके वॉल्ट में",
           "skills": "कौशल में, आपकी समीक्षा के लिए",
-          "files": "फ़ाइलें, Imports में",
+          "files": "फ़ाइलों में, अपने अलग फ़ोल्डर में",
           "behind": "कारण देखें"
         },
         "peopleLater": "Bragnan के पढ़ने पर मिलेंगे",
@@ -25488,6 +26031,27 @@
         "backups": "बैकअप देखें",
         "failed": "आयात पूर्ववत नहीं किया जा सका। कुछ भी नहीं हटाया गया: पुनः प्रयास करें।"
       },
+      "look": {
+        "title": "Bragnan इसके बारे में क्या कहता है",
+        "open": "बातचीत खोलें",
+        "again": "फिर से पूछें",
+        "finish": "आयात पूरा होने पर Bragnan काम पूरा करता है",
+        "finishHint": "वह दूसरे सहायक द्वारा चलाई गई स्क्रिप्टें फिर से लिखता है, जो यहाँ काम नहीं करता उसे ठीक करता है, और बताता है कि क्या बचा है। कुछ भी चालू करने से पहले वह आपसे पूछता है।",
+        "before": {
+          "ask": "{platform} से जो मिला है उसे देखें, और सूची के ऊपर कुछ शब्दों में बताएँ कि यहाँ क्या जैसा है वैसा काम करेगा और क्या नहीं।",
+          "offer": "Bragnan से इसे देखने को कहें",
+          "offerHint": "Bragnan जो मिला है उसे पढ़ता है, कुंजियों को छोड़कर, और यहाँ बताता है कि क्या काम करेगा और क्या नहीं।",
+          "busy": "Bragnan जो मिला है उसे देख रहा है। आप नीचे पहले से चुन सकते हैं।",
+          "over": "Bragnan ने अपना सारांश नहीं लिखा। उसकी बातचीत बताती है क्यों।"
+        },
+        "after": {
+          "ask": "{platform} से आयात हो गया है। काम पूरा करें: जो उसने अपने आप चलाया उसे फिर से बनाएँ, जो यहाँ काम नहीं करता उसे ठीक करें, फिर मुझे बताएँ कि मेरे लिए क्या बचा है।",
+          "offer": "Bragnan को काम पूरा करने दें",
+          "offerHint": "Bragnan दूसरे सहायक द्वारा चलाई गई स्क्रिप्टें फिर से लिख सकता है, जो यहाँ काम नहीं करता उसे ठीक कर सकता है, और बता सकता है कि क्या बचा है। कुछ भी चालू करने से पहले वह आपसे पूछता है।",
+          "busy": "Bragnan काम पूरा कर रहा है। आप यह पृष्ठ छोड़ सकते हैं, या बातचीत में उसे देख सकते हैं।",
+          "over": "Bragnan ने जो आयात किया गया था, उस पर काम किया। उसकी बातचीत बताती है कि उसने क्या किया, और आपके लिए क्या बचा है।"
+        }
+      },
       "preview": {
         "title": "{platform} से आयात करने से पहले",
         "intro": "अभी तक कुछ भी आयात नहीं किया गया है। देखें कि क्या कहाँ जाता है, फिर आयात करें।",
@@ -25500,7 +26064,17 @@
         "asProvider": "इसे एक मॉडल प्रदाता के रूप में उपयोग करें ({provider})",
         "kept": "मूल संग्रह तब तक एन्क्रिप्टेड रखा जाता है जब तक आप इसे हटा नहीं देते।",
         "run": "आयात करें",
-        "cancel": "रद्द करें"
+        "cancel": "रद्द करें",
+        "programs": "बिना मॉडल के चलाई गई स्क्रिप्टें",
+        "programsIntro": "ये केवल दूसरे कंप्यूटर पर काम करती हैं। इनकी फ़ाइलें कॉपी की जाती हैं, और Bragnan इन्हें यहाँ ऑटोमेशन के रूप में फिर से लिखता है: आप हर एक के लिए हाँ कहते हैं।",
+        "programOff": "यह बंद था"
+      },
+      "folder": {
+        "label": "इसकी फ़ाइलें कहाँ जाती हैं",
+        "hint": "वहाँ इस आयात के लिए अलग फ़ोल्डर बनाया जाता है, सहायक के नाम, तारीख और समय के साथ। दो आयातों की फ़ाइलें कभी नहीं मिलतीं।",
+        "newFolder": "नया फ़ोल्डर",
+        "folderName": "फ़ोल्डर का नाम",
+        "create": "बनाएँ"
       },
       "cancelling": {
         "title": "इस आयात को रद्द करें?",
@@ -25517,7 +26091,9 @@
           "hint": "यह अभी भी मूल संग्रह में है।",
           "gone": "मूल संग्रह हटा दिया गया था: इसे आयात करने के लिए इसे फिर से अपलोड करें।",
           "run": "अभी आयात करें"
-        }
+        },
+        "filesKnown": "{count, plural, one {# फ़ाइल पहले के आयात से यहाँ पहले से थी: उसे दो बार कॉपी नहीं किया गया।} other {# फ़ाइलें पहले के आयात से यहाँ पहले से थीं: उन्हें दो बार कॉपी नहीं किया गया।}}",
+        "programs": "ये केवल दूसरे कंप्यूटर पर काम करती थीं। इनकी फ़ाइलें फ़ाइलों में हैं, और काम पूरा होने पर Bragnan इन्हें ऑटोमेशन के रूप में फिर से लिखता है।"
       },
       "digest": {
         "choose": "Bragnan इससे सीखने के लिए क्या पढ़ता है",
@@ -26088,6 +26664,9 @@
       "old_server_change": "Köhnə serverdə bir şey dəyiş",
       "old_server_fetch": "Köhnə serverdən qovluq gətir",
       "old_server_leave": "Köhnə serveri tərk et",
+      "old_server_ask": "Köhnə köməkçidən nəyə malik olduğunu soruş",
+      "import_look": "İdxala bax",
+      "import_say": "İdxalın nə gətirəcəyini de",
       "list_tables": "Cədvəllərə baxın",
       "find_rows": "Cədvəldə sətirləri tapın",
       "save_rows": "Cədvələ sətirlər yazın",
@@ -27057,7 +27636,7 @@
           "tasks": "Tapşırıqlara",
           "vault": "yalnız işarələdikləriniz seyfə",
           "skills": "Bacarıqlara, nəzərdən keçirməyiniz üçün",
-          "files": "Fayllar, Imports bölməsinə",
+          "files": "Fayllara, öz qovluğunda",
           "behind": "səbəbini gör"
         },
         "there": {
@@ -27068,7 +27647,7 @@
           "tasks": "Tapşırıqlarda",
           "vault": "seyfinizdə",
           "skills": "Bacarıqlarda, nəzərdən keçirməyiniz üçün",
-          "files": "Fayllar, Imports bölməsində",
+          "files": "Fayllarda, öz qovluğunda",
           "behind": "səbəbini görün"
         },
         "peopleLater": "Bragnan oxuduqca tapılır",
@@ -27109,6 +27688,27 @@
         "backups": "Ehtiyat nüsxələrə bax",
         "failed": "İdxal ləğv edilə bilmədi. Heç nə götürülmədi: yenidən cəhd edin."
       },
+      "look": {
+        "title": "Bragnanın onun haqqında dedikləri",
+        "open": "Söhbəti aç",
+        "again": "Yenidən soruş",
+        "finish": "Bragnan iş bitdikdə işi tamamlayır",
+        "finishHint": "Digər köməkçinin işlətdiyi skriptləri yenidən yazır, burada işləməyənləri düzəldir və nəyin qaldığını sizə deyir. Hər hansı bir şeyi işə salmazdan əvvəl sizdən soruşur.",
+        "before": {
+          "ask": "{platform} platformasından tapılanlara bax və siyahının üstündə bir neçə sözlə mənə de ki, burada nə olduğu kimi işləyəcək və nə işləməyəcək.",
+          "offer": "Bragnandan ona baxmağı xahiş et",
+          "offerHint": "Bragnan açarlar istisna olmaqla tapılanları oxuyur və burada nəyin işləyəcəyini və nəyin işləməyəcəyini deyir.",
+          "busy": "Bragnan tapılanlara baxır. Siz artıq aşağıda seçim edə bilərsiniz.",
+          "over": "Bragnan xülasəsini yazmadı. Söhbəti səbəbini deyir."
+        },
+        "after": {
+          "ask": "{platform} platformasından idxal tamamlandı. İşi bitir: özü işlətdiklərini yenidən yarat, burada işləməyənləri düzəlt, sonra mənim üçün nəyin qaldığını de.",
+          "offer": "Qoy Bragnan işi tamamlasın",
+          "offerHint": "Bragnan digər köməkçinin işlətdiyi skriptləri yenidən yaza, burada işləməyənləri düzəldə və nəyin qaldığını sizə deyə bilər. Hər hansı bir şeyi işə salmazdan əvvəl sizdən soruşur.",
+          "busy": "Bragnan işi tamamlayır. Bu səhifəni tərk edə və ya söhbətdə izləyə bilərsiniz.",
+          "over": "Bragnan idxal olunanlar üzərində işlədi. Söhbəti nə etdiyini və sizin üçün nəyin qaldığını deyir."
+        }
+      },
       "preview": {
         "title": "{platform} platformundan idxal etməzdən əvvəl",
         "intro": "Hələ heç nə idxal edilməyib. Nəyin hara getdiyini yoxlayın, sonra idxal edin.",
@@ -27121,7 +27721,17 @@
         "asProvider": "{provider} kimi model təminatçısı kimi istifadə edin",
         "kept": "Orijinal arxiv siz onu silənə qədər şifrələnmiş şəkildə saxlanılır.",
         "run": "İdxal",
-        "cancel": "Ləğv et"
+        "cancel": "Ləğv et",
+        "programs": "Model olmadan işlətdiyi skriptlər",
+        "programsIntro": "Onlar yalnız digər kompüterdə işləyir. Faylları kopyalanır və Bragnan onları burada avtomatlaşdırma kimi yenidən yazır: hər birinə siz bəli deyirsiniz.",
+        "programOff": "söndürülmüşdü"
+      },
+      "folder": {
+        "label": "Fayllarının getdiyi yer",
+        "hint": "Orada yalnız bu idxal üçün, köməkçinin adı, tarix və saat göstərilməklə bir qovluq yaradılır. İki idxalın faylları heç vaxt qarışmır.",
+        "newFolder": "Yeni qovluq",
+        "folderName": "Qovluq adı",
+        "create": "Yarat"
       },
       "cancelling": {
         "title": "Bu idxal ləğv edilsin?",
@@ -27138,7 +27748,9 @@
           "hint": "O, hələ də orijinal arxivdədir.",
           "gone": "Orijinal arxiv silindi: bunu idxal etmək üçün yenidən yükləyin.",
           "run": "İndi idxal et"
-        }
+        },
+        "filesKnown": "{count, plural, one {# fayl əvvəlki idxaldan artıq burada idi: iki dəfə kopyalanmadı.} other {# fayl əvvəlki idxaldan artıq burada idi: iki dəfə kopyalanmadı.}}",
+        "programs": "Onlar yalnız digər kompüterdə işləyirdi. Faylları Fayllardadır və Bragnan işi bitirdikdə onları avtomatlaşdırma kimi yenidən yazır."
       },
       "digest": {
         "choose": "Bragnanın ondan öyrənmək üçün oxuduğu şey",
@@ -27709,6 +28321,9 @@
       "old_server_change": "Փոխեք ինչ-որ բան հին սերվերում",
       "old_server_fetch": "Բերեք թղթապանակ հին սերվերից",
       "old_server_leave": "Թողնել հին սերվերը",
+      "old_server_ask": "Հարցնել հին օգնականին, թե ինչ ունի",
+      "import_look": "Նայել ներմուծման մեջ",
+      "import_say": "Ասել, թե ինչ կբերի ներմուծումը",
       "list_tables": "Դիտել աղյուսակները",
       "find_rows": "Գտնել տողեր աղյուսակում",
       "save_rows": "Գրել տողեր աղյուսակում",
@@ -28678,7 +29293,7 @@
           "tasks": "Առաջադրանքներին",
           "vault": "միայն այն, ինչ նշում եք",
           "skills": "Հմտություններին՝ ձեր վերանայման համար",
-          "files": "Ֆայլեր, Imports",
+          "files": "Ֆայլեր՝ իրենց սեփական պանակում",
           "behind": "տեսնել ինչու"
         },
         "there": {
@@ -28689,7 +29304,7 @@
           "tasks": "Առաջադրանքներում",
           "vault": "ձեր պահոցում",
           "skills": "Հմտություններում՝ ձեր վերանայման համար",
-          "files": "Ֆայլեր, Imports",
+          "files": "Ֆայլերում՝ իրենց սեփական պանակում",
           "behind": "տեսնել ինչու"
         },
         "peopleLater": "կգտնվեն, երբ Bragnan-ը կարդա",
@@ -28730,6 +29345,27 @@
         "backups": "Տեսնել պահուստները",
         "failed": "Ներմուծումը չհաջողվեց հետարկել։ Ոչինչ չի հեռացվել. փորձեք կրկին։"
       },
+      "look": {
+        "title": "Ինչ է ասում Bragnan-ը դրա մասին",
+        "open": "Բացել զրույցը",
+        "again": "Հարցնել նորից",
+        "finish": "Bragnan-ը ավարտում է աշխատանքը, երբ այն արված է",
+        "finishHint": "Նա նորից գրում է այն սկրիպտները, որոնք գործարկել է մյուս օգնականը, ուղղում է այն, ինչ այստեղ չի աշխատում, և ասում է քեզ, թե ինչ է մնացել։ Նա հարցնում է քեզ նախքան որևէ բան միացնելը։",
+        "before": {
+          "ask": "Նայիր, թե ինչ է գտնվել {platform}-ից, և մի քանի բառով ասա ինձ՝ ցանկից վեր, թե ինչ կաշխատի այստեղ ինչպես կա, և ինչ չի աշխատի։",
+          "offer": "Խնդրել Bragnan-ին նայել դրան",
+          "offerHint": "Bragnan-ը կարդում է այն, ինչ գտնվել է, բացի բանալիներից, և այստեղ ասում է, թե ինչ կաշխատի և ինչ չի աշխատի։",
+          "busy": "Bragnan-ը նայում է այն, ինչ գտնվել է։ Դու արդեն կարող ես ընտրել ստորև։",
+          "over": "Bragnan-ը չգրեց իր ամփոփումը։ Նրա զրույցը ասում է, թե ինչու։"
+        },
+        "after": {
+          "ask": "Ներմուծումը {platform}-ից ավարտված է։ Ավարտիր աշխատանքը. նորից ստեղծիր այն, ինչ նա գործարկում էր ինքնուրույն, ուղղիր այն, ինչ այստեղ չի աշխատում, ապա ասա ինձ, թե ինչ է մնացել ինձ անելու։",
+          "offer": "Թող Bragnan-ը ավարտի աշխատանքը",
+          "offerHint": "Bragnan-ը կարող է նորից գրել այն սկրիպտները, որոնք գործարկել է մյուս օգնականը, ուղղել այն, ինչ այստեղ չի աշխատում, և ասել քեզ, թե ինչ է մնացել։ Նա հարցնում է քեզ նախքան որևէ բան միացնելը։",
+          "busy": "Bragnan-ը ավարտում է աշխատանքը։ Դու կարող ես լքել այս էջը կամ հետևել նրան զրույցում։",
+          "over": "Bragnan-ը աշխատել է ներմուծվածի վրա։ Նրա զրույցը ասում է, թե ինչ է արել և ինչ է մնացել քեզ։"
+        }
+      },
       "preview": {
         "title": "Նախքան {platform}-ից ներմուծելը",
         "intro": "Դեռ ոչինչ ներմուծված չէ։ Ստուգեք, թե ինչն ուր է գնում, այնուհետև ներմուծեք։",
@@ -28742,7 +29378,17 @@
         "asProvider": "Օգտագործել որպես մոդելի մատակարար ({provider})",
         "kept": "Բնօրինակ արխիվը պահվում է գաղտնագրված, մինչև ջնջեք այն։",
         "run": "Ներմուծել",
-        "cancel": "Չեղարկել"
+        "cancel": "Չեղարկել",
+        "programs": "Սկրիպտներ, որոնք այն գործարկել է առանց մոդելի",
+        "programsIntro": "Դրանք աշխատում են միայն մյուս համակարգչում։ Դրանց ֆայլերը պատճենվում են, և Bragnan-ը դրանք նորից գրում է այստեղ որպես ավտոմատացումներ. դու համաձայնում ես յուրաքանչյուրին։",
+        "programOff": "այն անջատված էր"
+      },
+      "folder": {
+        "label": "Ուր են գնում նրա ֆայլերը",
+        "hint": "Այնտեղ ստեղծվում է պանակ հենց այս ներմուծման համար՝ օգնականի անունով, ամսաթվով և ժամով։ Երկու ներմուծումների ֆայլերը երբեք չեն խառնվում։",
+        "newFolder": "Նոր թղթապանակ",
+        "folderName": "Թղթապանակի անուն",
+        "create": "Ստեղծել"
       },
       "cancelling": {
         "title": "Չեղարկել այս ներմուծումը?",
@@ -28759,7 +29405,9 @@
           "hint": "Այն դեռ սկզբնական արխիվում է։",
           "gone": "Սկզբնական արխիվը ջնջվել է. վերբեռնեք այն կրկին՝ սա ներմուծելու համար։",
           "run": "Ներմուծել հիմա"
-        }
+        },
+        "filesKnown": "{count, plural, one {# ֆայլ արդեն այստեղ էր ավելի վաղ ներմուծումից. այն երկու անգամ չի պատճենվել։} other {# ֆայլ արդեն այստեղ էին ավելի վաղ ներմուծումից. դրանք երկու անգամ չեն պատճենվել։}}",
+        "programs": "Դրանք աշխատում էին միայն մյուս համակարգչում։ Դրանց ֆայլերը Ֆայլերում են, և Bragnan-ը դրանք նորից գրում է որպես ավտոմատացումներ, երբ ավարտում է աշխատանքը։"
       },
       "digest": {
         "choose": "Այն, ինչ Bragnan-ը կարդում է դրանից սովորելու համար",
@@ -29330,6 +29978,9 @@
       "old_server_change": "რაღაცის შეცვლა ძველ სერვერზე",
       "old_server_fetch": "საქაღალდის მოტანა ძველი სერვერიდან",
       "old_server_leave": "ძველი სერვერის დატოვება",
+      "old_server_ask": "ძველი ასისტენტის გამოკითხვა, რა აქვს",
+      "import_look": "იმპორტში შეხედვა",
+      "import_say": "თქმა, რა მოიტანს იმპორტი",
       "list_tables": "ცხრილების ნახვა",
       "find_rows": "ცხრილში სტრიქონების მოძებნა",
       "save_rows": "ცხრილში სტრიქონების ჩაწერა",
@@ -30299,7 +30950,7 @@
           "tasks": "დავალებებში",
           "vault": "მხოლოდ ის, რასაც მონიშნავთ",
           "skills": "უნარებში, თქვენი განხილვის მოლოდინში",
-          "files": "ფაილებში, Imports საქაღალდეში",
+          "files": "Files-ში, საკუთარ საქაღალდეში",
           "behind": "ნახეთ რატომ"
         },
         "there": {
@@ -30310,7 +30961,7 @@
           "tasks": "დავალებებში",
           "vault": "თქვენს სეიფში",
           "skills": "უნარებში, თქვენი განხილვის მოლოდინში",
-          "files": "ფაილებში, Imports საქაღალდეში",
+          "files": "Files-ში, საკუთარ საქაღალდეში",
           "behind": "ნახეთ რატომ"
         },
         "peopleLater": "Bragnan მათ კითხვისას იპოვის",
@@ -30351,6 +31002,27 @@
         "backups": "სარეზერვო ასლების ნახვა",
         "failed": "იმპორტის გაუქმება ვერ მოხერხდა. არაფერი მოშორებულა: სცადეთ თავიდან."
       },
+      "look": {
+        "title": "რას ამბობს Bragnan მასზე",
+        "open": "საუბრის გახსნა",
+        "again": "ხელახლა კითხვა",
+        "finish": "Bragnan ასრულებს სამუშაოს, როცა ის მზად იქნება",
+        "finishHint": "ის ხელახლა წერს სკრიპტებს, რომლებიც სხვა ასისტენტმა გაუშვა, ასწორებს იმას, რაც აქ არ მუშაობს და გეუბნებათ რა დარჩა. ის გკითხავთ სანამ რამეს ჩართავს.",
+        "before": {
+          "ask": "ნახეთ რა იპოვა {platform}-დან და მითხარით რამდენიმე სიტყვით, სიის ზემოთ, რა იმუშავებს აქ ისე როგორც არის და რა არა.",
+          "offer": "Bragnan-ს მასზე შეხედვის თხოვნა",
+          "offerHint": "Bragnan კითხულობს ნაპოვნს, გასაღებების გარდა, და აქ ამბობს რა იმუშავებს და რა არა.",
+          "busy": "Bragnan ათვალიერებს ნაპოვნს. თქვენ უკვე შეგიძლიათ ქვემოთ აირჩიოთ.",
+          "over": "Bragnan-მა თავისი შეჯამება არ დაწერა. მისი საუბარი ამბობს რატომ."
+        },
+        "after": {
+          "ask": "იმპორტი {platform}-დან დასრულდა. დაასრულეთ სამუშაო: ხელახლა გააკეთეთ ის, რაც თავისით გაუშვა, ასწორეთ ის, რაც აქ არ მუშაობს, შემდეგ მითხარით რა დარჩა ჩემთვის გასაკეთებელი.",
+          "offer": "Bragnan-ს სამუშაოს დასრულების საშუალების მიცემა",
+          "offerHint": "Bragnan-ს შეუძლია ხელახლა დაწეროს სკრიპტები, რომლებიც სხვა ასისტენტმა გაუშვა, ასწოროს ის, რაც აქ არ მუშაობს და გითხრათ რა დარჩა. ის გკითხავთ სანამ რამეს ჩართავს.",
+          "busy": "Bragnan ასრულებს სამუშაოს. შეგიძლიათ დატოვოთ ეს გვერდი ან მიჰყვეთ საუბარში.",
+          "over": "Bragnan მუშაობდა იმპორტირებულზე. მისი საუბარი ამბობს რა გააკეთა და რა დარჩა თქვენთვის."
+        }
+      },
       "preview": {
         "title": "იმპორტამდე {platform}-დან",
         "intro": "ჯერ არაფერია იმპორტირებული. შეამოწმეთ რა სად მიდის, შემდეგ იმპორტი გააკეთეთ.",
@@ -30363,7 +31035,17 @@
         "asProvider": "გამოიყენეთ როგორც მოდელის პროვაიდერი ({provider})",
         "kept": "ორიგინალი არქივი ინახება დაშიფრულად, სანამ არ წაშლით.",
         "run": "იმპორტი",
-        "cancel": "გაუქმება"
+        "cancel": "გაუქმება",
+        "programs": "სკრიპტები, რომლებიც მან მოდელის გარეშე გაუშვა",
+        "programsIntro": "ისინი მხოლოდ სხვა კომპიუტერზე მუშაობენ. მათი ფაილები კოპირდება და Bragnan აქ მათ ხელახლა ავტომატიზაციებად წერს: თითოეულზე თქვენ ამბობთ დიახ.",
+        "programOff": "გამორთული იყო"
+      },
+      "folder": {
+        "label": "სად მიდის მისი ფაილები",
+        "hint": "იქ იქმნება საქაღალდე მხოლოდ ამ იმპორტისთვის, ასისტენტის სახელით, თარიღითა და დროით. ორი იმპორტის ფაილები არასოდეს ერევა ერთმანეთს.",
+        "newFolder": "ახალი საქაღალდე",
+        "folderName": "საქაღალდის სახელი",
+        "create": "შექმნა"
       },
       "cancelling": {
         "title": "გავაუქმოთ ეს იმპორტი?",
@@ -30380,7 +31062,9 @@
           "hint": "ის ჯერ კიდევ ორიგინალ არქივშია.",
           "gone": "ორიგინალი არქივი წაიშალა: ატვირთეთ იგი ხელახლა, რომ ეს იმპორტიროთ.",
           "run": "ახლავე იმპორტირება"
-        }
+        },
+        "filesKnown": "{count, plural, one {# ფაილი უკვე აქ იყო ადრინდელი იმპორტიდან: ორჯერ არ დაკოპირდა.} other {# ფაილი უკვე აქ იყო ადრინდელი იმპორტიდან: ორჯერ არ დაკოპირდა.}}",
+        "programs": "ისინი მხოლოდ სხვა კომპიუტერზე მუშაობდნენ. მათი ფაილები Files-შია და Bragnan სამუშაოს დასრულებისას მათ ხელახლა ავტომატიზაციებად წერს."
       },
       "digest": {
         "choose": "რას კითხულობს Bragnan, რომ ისწავლოს მისგან",
@@ -30951,6 +31635,9 @@
       "old_server_change": "Eski sunucuda bir şeyi değiştir",
       "old_server_fetch": "Eski sunucudan bir klasör getir",
       "old_server_leave": "Eski sunucudan ayrılın",
+      "old_server_ask": "Eski asistana neleri olduğunu sor",
+      "import_look": "Bir içe aktarmaya bak",
+      "import_say": "Bir içe aktarmanın ne getireceğini söyle",
       "list_tables": "Tablolara bakın",
       "find_rows": "Bir tablodaki satırları bulun",
       "save_rows": "Bir tabloya satır yazın",
@@ -31920,7 +32607,7 @@
           "tasks": "Görevler'e",
           "vault": "yalnızca işaretledikleriniz",
           "skills": "Beceriler'e, incelemenizi bekler",
-          "files": "Dosyalar, İçe Aktarılanlar",
+          "files": "Dosyalar'a, kendilerine ait bir klasöre",
           "behind": "nedenini gör"
         },
         "there": {
@@ -31931,7 +32618,7 @@
           "tasks": "Görevler'de",
           "vault": "kasanızda",
           "skills": "Beceriler'de, incelemenizi bekler",
-          "files": "Dosyalar, İçe Aktarılanlar",
+          "files": "Dosyalar'da, kendilerine ait bir klasörde",
           "behind": "nedenini görün"
         },
         "peopleLater": "Bragnan okurken bulacak",
@@ -31972,6 +32659,27 @@
         "backups": "Yedekleri görün",
         "failed": "İçe aktarma geri alınamadı. Hiçbir şey geri alınmadı: tekrar deneyin."
       },
+      "look": {
+        "title": "Bragnan'ın onun hakkında söyledikleri",
+        "open": "Konuşmayı aç",
+        "again": "Tekrar sor",
+        "finish": "Bragnan, içe aktarma bittiğinde işi tamamlar",
+        "finishHint": "Diğer asistanın çalıştırdığı betikleri yeniden yazar, burada çalışmayanları düzeltir ve size neyin kaldığını söyler. Bir şeyi açmadan önce size sorar.",
+        "before": {
+          "ask": "{platform} üzerinden bulunanlara bakın ve listenin üstünde birkaç kelimeyle burada olduğu gibi neyin çalışacağını ve neyin çalışmayacağını söyleyin.",
+          "offer": "Bragnan'dan ona bakmasını iste",
+          "offerHint": "Bragnan anahtarlar dışında bulunanları okur ve burada neyin çalışacağını ve neyin çalışmayacağını söyler.",
+          "busy": "Bragnan bulunanlara bakıyor. Aşağıdan zaten seçim yapabilirsiniz.",
+          "over": "Bragnan özetini yazmadı. Konuşması nedenini söylüyor."
+        },
+        "after": {
+          "ask": "{platform} üzerinden içe aktarma tamamlandı. İşi bitirin: kendi başına çalıştırdıklarını yeniden yapın, burada çalışmayanları düzeltin, sonra benim yapmam için neyin kaldığını söyleyin.",
+          "offer": "Bragnan'ın işi bitirmesine izin ver",
+          "offerHint": "Bragnan diğer asistanın çalıştırdığı betikleri yeniden yazabilir, burada çalışmayanları düzeltebilir ve size neyin kaldığını söyleyebilir. Bir şeyi açmadan önce size sorar.",
+          "busy": "Bragnan işi bitiriyor. Bu sayfadan ayrılabilir veya konuşmada takip edebilirsiniz.",
+          "over": "Bragnan içe aktarılanlar üzerinde çalıştı. Konuşması ne yaptığını ve sizin için neyin kaldığını söylüyor."
+        }
+      },
       "preview": {
         "title": "{platform}'dan içe aktarmadan önce",
         "intro": "Henüz hiçbir şey içe aktarılmadı. Neyin nereye gittiğini kontrol edin, ardından içe aktarın.",
@@ -31984,7 +32692,17 @@
         "asProvider": "Bir model sağlayıcı olarak kullan ({provider})",
         "kept": "Orijinal arşiv, siz silene kadar şifreli olarak saklanır.",
         "run": "İçe Aktar",
-        "cancel": "İptal"
+        "cancel": "İptal",
+        "programs": "Model olmadan çalıştırdığı betikler",
+        "programsIntro": "Yalnızca diğer bilgisayarda çalışırlar. Dosyaları kopyalanır ve Bragnan bunları burada otomasyon olarak yeniden yazar: her birine siz evet dersiniz.",
+        "programOff": "kapalıydı"
+      },
+      "folder": {
+        "label": "Dosyalarının gideceği yer",
+        "hint": "Orada yalnızca bu içe aktarma için, asistanın adı, tarih ve saatle bir klasör oluşturulur. İki içe aktarmanın dosyaları asla karışmaz.",
+        "newFolder": "Yeni klasör",
+        "folderName": "Klasör adı",
+        "create": "Oluştur"
       },
       "cancelling": {
         "title": "Bu içe aktarma iptal edilsin mi?",
@@ -32001,7 +32719,9 @@
           "hint": "Hâlâ orijinal arşivde.",
           "gone": "Orijinal arşiv silindi: bunu içe aktarmak için tekrar yükleyin.",
           "run": "Şimdi içe aktar"
-        }
+        },
+        "filesKnown": "{count, plural, one {# dosya daha önceki bir içe aktarmadan zaten buradaydı: iki kez kopyalanmadı.} other {# dosya daha önceki bir içe aktarmadan zaten buradaydı: iki kez kopyalanmadı.}}",
+        "programs": "Yalnızca diğer bilgisayarda çalışıyorlardı. Dosyaları Dosyalar'da ve Bragnan işi bitirdiğinde bunları otomasyon olarak yeniden yazar."
       },
       "digest": {
         "choose": "Bragnan'ın ondan öğrenmek için okuduğu şey",
@@ -32572,6 +33292,9 @@
       "old_server_change": "Изменить что-то на старом сервере",
       "old_server_fetch": "Перенести папку со старого сервера",
       "old_server_leave": "Покинуть старый сервер",
+      "old_server_ask": "Спросить старого ассистента, что у него есть",
+      "import_look": "Изучить импорт",
+      "import_say": "Сказать, что принесёт импорт",
       "list_tables": "Посмотреть таблицы",
       "find_rows": "Найти строки в таблице",
       "save_rows": "Записать строки в таблицу",
@@ -33541,7 +34264,7 @@
           "tasks": "в Задачи",
           "vault": "только то, что вы отметите",
           "skills": "в Навыки, ждут вашей проверки",
-          "files": "в Файлы, Imports",
+          "files": "в «Файлы», в отдельную папку",
           "behind": "узнать почему"
         },
         "there": {
@@ -33552,7 +34275,7 @@
           "tasks": "в Задачах",
           "vault": "в вашем хранилище",
           "skills": "в Навыках, ждут вашей проверки",
-          "files": "в Файлах, Imports",
+          "files": "в «Файлах», в отдельной папке",
           "behind": "узнать почему"
         },
         "peopleLater": "Bragnan найдёт их, пока читает",
@@ -33593,6 +34316,27 @@
         "backups": "Посмотреть резервные копии",
         "failed": "Не удалось отменить импорт. Никакие данные не были удалены: попробуйте снова."
       },
+      "look": {
+        "title": "Что Bragnan о нём говорит",
+        "open": "Открыть беседу",
+        "again": "Спросить снова",
+        "finish": "Bragnan завершает работу, когда она сделана",
+        "finishHint": "Он переписывает скрипты, которые запускал другой ассистент, исправляет то, что здесь не работает, и сообщает вам, что осталось. Он спрашивает вас, прежде чем что-либо включить.",
+        "before": {
+          "ask": "Посмотри на то, что найдено из {platform}, и скажи мне в нескольких словах, над списком, что здесь будет работать как есть, а что нет.",
+          "offer": "Попросить Bragnan посмотреть",
+          "offerHint": "Bragnan читает то, что найдено, кроме ключей, и говорит здесь, что будет работать, а что нет.",
+          "busy": "Bragnan смотрит на то, что найдено. Вы уже можете выбрать ниже.",
+          "over": "Bragnan не написал своё резюме. В его беседе сказано почему."
+        },
+        "after": {
+          "ask": "Импорт из {platform} завершён. Заверши работу: заново сделай то, что он запускал сам, исправь то, что здесь не работает, а затем скажи мне, что осталось сделать мне.",
+          "offer": "Позволить Bragnan завершить работу",
+          "offerHint": "Bragnan может переписать скрипты, которые запускал другой ассистент, исправить то, что здесь не работает, и сообщить вам, что осталось. Он спрашивает вас, прежде чем что-либо включить.",
+          "busy": "Bragnan завершает работу. Вы можете покинуть эту страницу или следить за ним в беседе.",
+          "over": "Bragnan поработал над импортированным. В его беседе сказано, что он сделал и что осталось для вас."
+        }
+      },
       "preview": {
         "title": "Перед импортом из {platform}",
         "intro": "Пока ничего не импортировано. Проверьте, что куда попадает, затем импортируйте.",
@@ -33605,7 +34349,17 @@
         "asProvider": "Использовать как провайдера моделей ({provider})",
         "kept": "Исходный архив хранится в зашифрованном виде, пока вы его не удалите.",
         "run": "Импортировать",
-        "cancel": "Отмена"
+        "cancel": "Отмена",
+        "programs": "Скрипты, которые он запускал без модели",
+        "programsIntro": "Они работают только на другом компьютере. Их файлы скопированы, а Bragnan переписывает их здесь как автоматизации: вы подтверждаете каждую.",
+        "programOff": "он был выключен"
+      },
+      "folder": {
+        "label": "Куда идут его файлы",
+        "hint": "Там создаётся папка только для этого импорта, с именем ассистента, датой и временем. Файлы двух импортов никогда не смешиваются.",
+        "newFolder": "Новая папка",
+        "folderName": "Имя папки",
+        "create": "Создать"
       },
       "cancelling": {
         "title": "Отменить этот импорт?",
@@ -33622,7 +34376,9 @@
           "hint": "Оно всё ещё в исходном архиве.",
           "gone": "Исходный архив был удалён: загрузите его снова, чтобы импортировать это.",
           "run": "Импортировать сейчас"
-        }
+        },
+        "filesKnown": "{count, plural, one {# файл уже был здесь после более раннего импорта: он не был скопирован дважды.} other {# файлов уже были здесь после более раннего импорта: они не были скопированы дважды.}}",
+        "programs": "Они работали только на другом компьютере. Их файлы находятся в «Файлах», а Bragnan переписывает их как автоматизации, когда завершает работу."
       },
       "digest": {
         "choose": "Что Bragnan читает, чтобы учиться",
@@ -34193,6 +34949,9 @@
       "old_server_change": "Змінити щось на старому сервері",
       "old_server_fetch": "Принести папку зі старого сервера",
       "old_server_leave": "Залишити старий сервер",
+      "old_server_ask": "Запитати старого асистента, що в нього є",
+      "import_look": "Зазирнути в імпорт",
+      "import_say": "Сказати, що принесе імпорт",
       "list_tables": "Переглянути таблиці",
       "find_rows": "Знайти рядки в таблиці",
       "save_rows": "Записати рядки в таблицю",
@@ -35162,7 +35921,7 @@
           "tasks": "до Завдань",
           "vault": "лише те, що ви позначите",
           "skills": "до Навичок, для вашого перегляду",
-          "files": "до Файлів, Imports",
+          "files": "до «Файлів», у власну папку",
           "behind": "дізнатися чому"
         },
         "there": {
@@ -35173,7 +35932,7 @@
           "tasks": "у Завданнях",
           "vault": "у вашому сховищі",
           "skills": "у Навичках, для перегляду",
-          "files": "у Файлах, Imports",
+          "files": "у «Файлах», у власній папці",
           "behind": "дізнатися чому"
         },
         "peopleLater": "їх знаходить Bragnan під час читання",
@@ -35214,6 +35973,27 @@
         "backups": "Переглянути резервні копії",
         "failed": "Не вдалося скасувати імпорт. Нічого не було прибрано: спробуйте ще раз."
       },
+      "look": {
+        "title": "Що Bragnan про це каже",
+        "open": "Відкрити розмову",
+        "again": "Запитати ще раз",
+        "finish": "Bragnan завершує роботу, коли її виконано",
+        "finishHint": "Він знову записує скрипти, які запускав інший асистент, виправляє те, що тут не працює, і повідомляє вам, що залишилося. Він запитує вас, перш ніж щось увімкнути.",
+        "before": {
+          "ask": "Подивися на те, що знайдено з {platform}, і скажи мені кількома словами, над списком, що тут працюватиме як є, а що ні.",
+          "offer": "Попросити Bragnan подивитися на це",
+          "offerHint": "Bragnan читає те, що знайдено, крім ключів, і каже тут, що працюватиме, а що ні.",
+          "busy": "Bragnan дивиться на те, що знайдено. Ви вже можете вибрати нижче.",
+          "over": "Bragnan не написав свого підсумку. У його розмові сказано чому."
+        },
+        "after": {
+          "ask": "Імпорт з {platform} завершено. Заверши роботу: знову зроби те, що він запускав сам, виправ те, що тут не працює, а потім скажи мені, що залишилося зробити мені.",
+          "offer": "Дозволити Bragnan завершити роботу",
+          "offerHint": "Bragnan може знову записати скрипти, які запускав інший асистент, виправити те, що тут не працює, і повідомити вам, що залишилося. Він запитує вас, перш ніж щось увімкнути.",
+          "busy": "Bragnan завершує роботу. Ви можете залишити цю сторінку або стежити за нею в розмові.",
+          "over": "Bragnan працював над імпортованим. У його розмові сказано, що він зробив і що залишилося вам."
+        }
+      },
       "preview": {
         "title": "Перед імпортом з {platform}",
         "intro": "Поки що нічого не імпортовано. Перевірте, що куди йде, а потім імпортуйте.",
@@ -35226,7 +36006,17 @@
         "asProvider": "Використовувати як постачальника моделей ({provider})",
         "kept": "Оригінальний архів зберігається зашифрованим, доки ви його не видалите.",
         "run": "Імпортувати",
-        "cancel": "Скасувати"
+        "cancel": "Скасувати",
+        "programs": "Скрипти, які він запускав без моделі",
+        "programsIntro": "Вони працюють лише на іншому комп’ютері. Їхні файли скопійовано, а Bragnan запише їх знову як автоматизації тут: ви погоджуєтеся з кожною.",
+        "programOff": "він був вимкнений"
+      },
+      "folder": {
+        "label": "Куди йдуть його файли",
+        "hint": "Там створюється папка лише для цього імпорту, з назвою асистента, датою й часом. Файли двох імпортів ніколи не змішуються.",
+        "newFolder": "Нова папка",
+        "folderName": "Назва папки",
+        "create": "Створити"
       },
       "cancelling": {
         "title": "Скасувати цей імпорт?",
@@ -35243,7 +36033,9 @@
           "hint": "Воно все ще в оригінальному архіві.",
           "gone": "Оригінальний архів було видалено: завантажте його знову, щоб імпортувати це.",
           "run": "Імпортувати зараз"
-        }
+        },
+        "filesKnown": "{count, plural, one {# файл уже був тут з попереднього імпорту: його не скопійовано двічі.} other {# файлів уже були тут з попереднього імпорту: їх не скопійовано двічі.}}",
+        "programs": "Вони працювали лише на іншому комп’ютері. Їхні файли є у «Файлах», а Bragnan запише їх знову як автоматизації, коли завершить роботу."
       },
       "digest": {
         "choose": "Що Bragnan читає, щоб навчитися з цього",

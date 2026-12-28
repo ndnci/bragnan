@@ -21,10 +21,11 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { assistantBrands } from "@/lib/brands";
 import {
   useAgentImportDigest,
+  useAgentImportRemotes,
   useAgentImports,
   useCancelAgentImport,
   useDeleteAgentImportArchive,
@@ -52,10 +53,13 @@ import { useSure } from "@/lib/useSure";
 import { ServiceMark } from "../BrandLogo";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge } from "../Explain";
+import { FolderChoice } from "./agentImport/FolderChoice";
 import { ImportCards, useFileSize } from "./agentImport/ImportCards";
 import { ImportedConversations } from "./agentImport/ImportedConversations";
 import { Counted, ImportProgress, ProgressLine } from "./agentImport/ImportProgress";
+import { LookedAt, useLooks } from "./agentImport/LookedAt";
 import { NotUndone, UndoButton, UndoneImport } from "./agentImport/UndoImport";
+import { describeRhythm } from "./automations/describe";
 import { SshImport } from "./ImportSsh";
 import { Select } from "../Select";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
@@ -72,6 +76,17 @@ const STATUS_COLOR: Record<string, string> = {
 
 const NOT_READ: AgentImportDigestChoice = { documents: false, files: false, conversations: 0 };
 
+/** What the person chose of an import. */
+interface Wanted {
+  secrets: AgentImportChoice[];
+  digest: AgentImportDigestChoice;
+  skip: AgentImportPart[];
+  /** Where its own folder is made; `Imports` without one. */
+  folder?: string | null;
+  /** What Bragnan is asked once it is done. */
+  then?: string | null;
+}
+
 /** My Bragnan → Import (ADR-0055, ADR-0135): bring what another assistant knows, after seeing all of it. */
 export function ImportSettings() {
   const t = useTranslations("agentImports");
@@ -83,14 +98,22 @@ export function ImportSettings() {
   const [shown, setShown] = useState<string | null>(null);
   const [steps, setSteps] = useState(false);
   const current = imports.data?.find((i) => i.id === shown) ?? imports.data?.[0];
-  const start = (
-    item: AgentImport,
-    secrets: AgentImportChoice[],
-    digest: AgentImportDigestChoice,
-    skip: AgentImportPart[],
-  ) =>
+  const looks = useLooks();
+  // What the assistant brings from a server comes while the person looks at this screen.
+  const remotes = useAgentImportRemotes();
+  const brought = remotes.data?.find((r) => r.import_id)?.import_id;
+  const { refetch } = imports;
+  useEffect(() => {
+    if (brought) void refetch();
+  }, [brought, refetch]);
+  /** It is here: Bragnan looks at it while the person does. It can be asked again when that fails. */
+  const uploaded = (item: AgentImport) => {
+    setShown(item.id);
+    if (looks.offered) looks.ask(item);
+  };
+  const start = (item: AgentImport, wanted: Wanted) =>
     run.mutate(
-      { id: item.id, secrets, digest, skip },
+      { id: item.id, ...wanted },
       {
         onSuccess: () => {
           setShown(item.id);
@@ -100,15 +123,15 @@ export function ImportSettings() {
       },
     );
   const again = (item: AgentImport) =>
-    start(item, item.asked?.secrets ?? [], item.asked?.digest ?? NOT_READ, item.asked?.skip ?? []);
+    start(item, { secrets: [], skip: [], digest: NOT_READ, ...item.asked });
   /** More of the same archive: what stays aside is `skip`. A reading that was stopped stays so. */
   const more = (item: AgentImport, secrets: AgentImportChoice[], skip: AgentImportPart[]) =>
-    start(
-      item,
-      [...(item.asked?.secrets ?? []), ...secrets],
-      item.digest.status === "cancelled" ? NOT_READ : (item.asked?.digest ?? NOT_READ),
+    start(item, {
+      ...item.asked,
+      secrets: [...(item.asked?.secrets ?? []), ...secrets],
+      digest: item.digest.status === "cancelled" ? NOT_READ : (item.asked?.digest ?? NOT_READ),
       skip,
-    );
+    });
   const leftOut = (item: AgentImport) => (item.report?.left_out ?? []).map((l) => l.part);
   const alsoImport = (item: AgentImport, part: AgentImportPart) =>
     more(
@@ -120,13 +143,13 @@ export function ImportSettings() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Upload onUploaded={setShown} />
+      <Upload onUploaded={uploaded} />
       {current?.status === "previewed" && (
         <PreviewCard
           key={current.id}
           item={current}
           starting={run.isPending}
-          onStart={(secrets, digest, skip) => start(current, secrets, digest, skip)}
+          onStart={(wanted) => start(current, wanted)}
         />
       )}
       {current?.status === "running" && (
@@ -214,7 +237,7 @@ function StepsButton({ onClick }: { onClick: () => void }) {
   );
 }
 
-function Upload({ onUploaded }: { onUploaded: (id: string) => void }) {
+function Upload({ onUploaded }: { onUploaded: (item: AgentImport) => void }) {
   const t = useTranslations("agentImports");
   const tc = useTranslations();
   const upload = useUploadAgentImport();
@@ -233,7 +256,7 @@ function Upload({ onUploaded }: { onUploaded: (id: string) => void }) {
     upload.mutate(
       { file, onProgress: setProgress },
       {
-        onSuccess: (i) => onUploaded(i.id),
+        onSuccess: onUploaded,
         onError: (e) => setError(fieldErrors(e, tc).file ?? errorMessage(e, tc)),
         onSettled: () => setProgress(null),
       },
@@ -340,9 +363,28 @@ function Paths({ rows }: { rows: { path: string; detail?: string }[] }) {
   );
 }
 
+/** What it ran without a model: Bragnan writes them again (ADR-0233). */
+function Programs({ programs }: { programs: AgentImport["preview"]["programs"] }) {
+  const t = useTranslations("agentImports.preview");
+  const said = useTranslations("automations");
+  return (
+    <ul className="m-0 flex list-none flex-col gap-1 p-0">
+      {programs.map((p, i) => (
+        <li key={i} className="flex flex-wrap items-baseline gap-2 text-[13px]">
+          <span className="font-medium">{p.name}</span>
+          {p.rhythm && <span className="text-xs text-muted">{describeRhythm(p.rhythm, said)}</span>}
+          <code className="break-all text-[11px] text-muted">{p.command}</code>
+          {!p.was_on && <small className="text-[11px] text-muted">{t("programOff")}</small>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** What one of the cards holds, by name. */
 function Held({ item, place }: { item: AgentImport; place: ImportPlace }) {
   const t = useTranslations("agentImports");
+  const said = useTranslations("automations");
   const size = useFileSize();
   const p = item.preview;
   const reasons = (rows: typeof p.logins) => (
@@ -395,11 +437,17 @@ function Held({ item, place }: { item: AgentImport; place: ImportPlace }) {
             {p.automations.map((a, i) => (
               <li key={i} className="flex flex-wrap items-baseline gap-2 text-[13px]">
                 <span className="font-medium">{a.name}</span>
-                <code className="text-[11px] text-muted">{a.rhythm}</code>
+                {a.rhythm && <span className="text-xs text-muted">{describeRhythm(a.rhythm, said)}</span>}
                 {a.by_hand && <small className="text-[11px] text-muted">{t("preview.byHand")}</small>}
               </li>
             ))}
           </ul>
+          {p.programs.length > 0 && (
+            <Section title={t("preview.programs")} count={p.programs.length}>
+              <p className="m-0 text-xs text-muted">{t("preview.programsIntro")}</p>
+              <Programs programs={p.programs} />
+            </Section>
+          )}
         </>
       );
     case "tasks":
@@ -427,9 +475,7 @@ function Held({ item, place }: { item: AgentImport; place: ImportPlace }) {
     case "files":
       return (
         <>
-          <p className="m-0 text-xs text-muted">
-            {t("preview.files", { platform: t(`platforms.${item.platform}`) })}
-          </p>
+          <p className="m-0 text-xs text-muted">{t("preview.files")}</p>
           <div className="max-h-80 overflow-auto">
             <Paths rows={p.files.map((f) => ({ path: f.path, detail: size(f.bytes) }))} />
           </div>
@@ -535,7 +581,7 @@ function PreviewCard({
 }: {
   item: AgentImport;
   starting: boolean;
-  onStart: (secrets: AgentImportChoice[], digest: AgentImportDigestChoice, skip: AgentImportPart[]) => void;
+  onStart: (wanted: Wanted) => void;
 }) {
   const t = useTranslations("agentImports");
   const format = useFormatter();
@@ -551,6 +597,9 @@ function PreviewCard({
   const kept = Object.keys(chosen).length;
   const keepAll = (on: boolean) => setChosen(on ? allOf(p.secrets, chosen) : {});
   const [skip, setSkip] = useState<AgentImportPart[]>([]);
+  const [folder, setFolder] = useState<string | null>(null);
+  const looks = useLooks();
+  const [finish, setFinish] = useState(true);
   const comes = (part: AgentImportPart) => !skip.includes(part);
   const conversationsTotal = p.digest.conversations.length;
   const [documents, setDocuments] = useState(true);
@@ -581,6 +630,7 @@ function PreviewCard({
 
   return (
     <Card id="agent-import-preview" title={t("preview.title", { platform })} intro={t("preview.intro")}>
+      <LookedAt item={item} />
       {parts.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="m-0 min-w-0 flex-1 basis-56 text-xs text-muted">{t("preview.choose")}</p>
@@ -627,6 +677,7 @@ function PreviewCard({
           <KeysToTick secrets={p.secrets} chosen={chosen} onChange={setChosen} />
         </Section>
       )}
+      {parts.includes("files") && comes("files") && <FolderChoice value={folder} onChange={setFolder} />}
       <Section title={t("digest.choose")} count={estimate.pieces}>
         <p className="m-0 text-xs text-muted">{t("digest.chooseIntro")}</p>
         {comes("memory") && p.digest.documents.pieces > 0 && (
@@ -681,6 +732,14 @@ function PreviewCard({
               })}
         </p>
       </Section>
+      {looks.offered && (
+        <Checkbox
+          checked={finish}
+          onChange={(e) => setFinish(e.currentTarget.checked)}
+          label={<b className="text-[13px] font-medium">{t("look.finish")}</b>}
+          description={t("look.finishHint")}
+        />
+      )}
       <p className="m-0 text-xs text-muted">{t("preview.kept")}</p>
       <div className="flex flex-wrap gap-2">
         <DisabledReason reason={nothing ? t("preview.nothing") : null}>
@@ -688,11 +747,13 @@ function PreviewCard({
             loading={starting}
             disabled={nothing}
             onClick={() =>
-              onStart(
-                Object.values(chosen),
-                read,
-                skip.filter((part) => parts.includes(part)),
-              )
+              onStart({
+                secrets: Object.values(chosen),
+                digest: read,
+                skip: skip.filter((part) => parts.includes(part)),
+                folder,
+                then: looks.offered && finish ? looks.words(item, "after") : null,
+              })
             }
           >
             {t("preview.run")}
@@ -767,6 +828,7 @@ function ReportCard({
       actions={actions}
     >
       <NotUndone item={item} />
+      <LookedAt item={item} />
       {r.check && <Counted check={r.check} some={r.left_out.length > 0} />}
       <ImportCards
         done
@@ -791,6 +853,7 @@ function ReportCard({
       <ul className="m-0 flex list-disc flex-col gap-1 ps-5 text-[13px] empty:hidden">
         {r.automations > 0 && <li>{t("report.paused", { count: r.automations })}</li>}
         {r.automations_by_hand > 0 && <li>{t("report.byHand", { count: r.automations_by_hand })}</li>}
+        {r.files_known > 0 && <li>{t("report.filesKnown", { count: r.files_known })}</li>}
         {r.documents_known + r.conversation_duplicates > 0 && (
           <li>{t("report.duplicates", { count: r.documents_known + r.conversation_duplicates })}</li>
         )}
@@ -798,6 +861,12 @@ function ReportCard({
           <li key={why}>{t(`report.aside.${why}`, { count })}</li>
         ))}
       </ul>
+      {r.programs.length > 0 && (
+        <Section title={t("preview.programs")} count={r.programs.length}>
+          <p className="m-0 text-xs text-muted">{t("report.programs")}</p>
+          <Programs programs={r.programs} />
+        </Section>
+      )}
       {r.left_out.length > 0 && (
         <Section title={t("report.left.title")} count={r.left_out.length}>
           <p className="m-0 text-xs text-muted">

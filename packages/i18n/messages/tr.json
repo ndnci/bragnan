@@ -10056,7 +10056,7 @@
       "channel": "Bir {channel} bot token'ı. Bragnan size bu sunucunun kendi botu aracılığıyla ulaşır: sohbetinizi Bragnan'ım, Sohbetler bölümünde bağlayın.",
       "logins": "Arkada kalan oturum açmalar",
       "loginsIntro": "Başka bir ürünün aboneliğine yapılan oturum açmalar asla içe aktarılmaz. İhtiyacınız olan yerde o hizmete tekrar oturum açın.",
-      "files": "Dosyalar, İçe Aktarımlar, {platform} klasörüne kopyalandı",
+      "files": "Dosyalar'a, yalnızca bu içe aktarma için oluşturulmuş bir klasöre oldukları gibi kopyalandı.",
       "filesMore": "ve {count} tane daha",
       "notImported": "İçe aktarılmadı",
       "run": "İçe Aktar",
@@ -10076,7 +10076,10 @@
       "choose": "İstemediklerinizin işaretini kaldırın: orijinal arşivde kalır ve daha sonra içe aktarabilirsiniz.",
       "all": "Hepsini işaretle",
       "none": "Tüm işaretleri kaldır",
-      "nothing": "Hiçbir şey işaretlenmedi."
+      "nothing": "Hiçbir şey işaretlenmedi.",
+      "programs": "Model olmadan çalıştırdığı betikler",
+      "programsIntro": "Yalnızca diğer bilgisayarda çalışırlar. Dosyaları kopyalanır ve Bragnan bunları burada otomasyon olarak yeniden yazar: her birine siz evet dersiniz.",
+      "programOff": "kapalıydı"
     },
     "report": {
       "title": "{platform} kaynağından içe aktarıldı",
@@ -10103,7 +10106,9 @@
         "choose": "Saklanacak anahtarları seçin",
         "keep": "Bu anahtarları sakla",
         "none": "En az bir anahtar işaretleyin."
-      }
+      },
+      "programs": "Yalnızca diğer bilgisayarda çalışıyorlardı. Dosyaları Dosyalar'da ve Bragnan işi bitirdiğinde bunları otomasyon olarak yeniden yazar.",
+      "filesKnown": "{count, plural, one {# dosya daha önceki bir içe aktarmadan zaten buradaydı: iki kez kopyalanmadı.} other {# dosya daha önceki bir içe aktarmadan zaten buradaydı: iki kez kopyalanmadı.}}"
     },
     "outcomes": {
       "vault": "Kasanızda",
@@ -10302,7 +10307,7 @@
         },
         "assistant": {
           "name": "Bragnan'ın halletmesini iste",
-          "about": "Bragnan sunucuya bakar, asistanı bulur, sahip olduklarını getirir, hiçbir şeyin eksik olmadığını kontrol eder, ardından duraklatmayı teklif eder."
+          "about": "Bragnan sunucuya bakar, asistanı bulur, ne yaptığını sorar ve elindekileri getirir. Ardından bir dosyadakiyle aynı listeyi, Bragnan'ın onun hakkında söyledikleriyle birlikte görürsünüz ve siz seçmeden hiçbir şey içe aktarılmaz. Sonrasında işi bitirir ve eskisini duraklatmayı önerir."
         }
       },
       "freedom": {
@@ -10314,7 +10319,7 @@
         },
         "alone": {
           "name": "Basit şeyleri kendi başına yap",
-          "about": "Eski asistanı duraklatma, yeniden başlatma, kendi dışa aktarımı, yeni bir klasör veya hiçbir şeyin yerini almayan bir kopya sormadan yapılır. Bunun dışındaki her şey yine de yanıtınızı bekler.",
+          "about": "Eski asistanı duraklatmak, yeniden başlatmak, ona bir soru sormak, kendi dışa aktarımı, yeni bir klasör veya hiçbir şeyin üzerine yazmayan bir kopya sormadan yapılır. Başka her şey hâlâ yanıtınızı bekler.",
           "care": "Bunu yalnızca kendi sunucunuzda yapın. En fazla bir günlüğüne, bu anahtar Bragnan'ın, adını verdiğiniz hesap olarak orada komut çalıştırmasına izin verir ve size sormadan eski asistanı duraklatabilir."
         }
       },
@@ -10324,15 +10329,15 @@
         "go": "Başlat",
         "offer": "Bragnan'ın halletmesini iste",
         "intro": {
-          "ask": "Her adımı gördüğünüz bir konuşma açılır. Bragnan, sunucuda bir şey değiştirmeden ve eski asistanı duraklatmadan önce size sorar. Orada herhangi bir şeyi silmek için bir nedeni yoktur: sorarsa hayır deyin.",
-          "alone": "Her adımı gördüğünüz bir konuşma açılır. Bragnan, eski asistanı sormadan duraklatır, yeniden başlatır ve dışa aktarır; diğer her şey yanıtınızı bekler. Orada herhangi bir şeyi silmek için bir nedeni yoktur: sorarsa hayır deyin."
+          "ask": "Her adımı gördüğünüz bir konuşma açılır. Bragnan'ın buldukları ardından seçmeniz için burada listelenir. Bragnan sunucuda bir şeyi değiştirmeden önce ve eski asistanı duraklatmadan önce size sorar. Orada bir şeyi silmek için bir nedeni yoktur: sorarsa hayır deyin.",
+          "alone": "Her adımı gördüğünüz bir konuşma açılır. Bragnan'ın buldukları ardından seçmeniz için burada listelenir. Bragnan eski asistanı sormadan duraklatır, yeniden başlatır, sorgular ve dışa aktarır; başka her şey yanıtınızı bekler. Orada bir şeyi silmek için bir nedeni yoktur: sorarsa hayır deyin."
         },
-        "ask": "Beni sunucum {host} üzerindeki asistanın {path} konumundan taşı: neye sahip olduğuna bak, buraya getir, hiçbir şeyin eksik olmadığını kontrol et, sonra bana yapılacakları söyle.",
-        "askUnknown": "Beni sunucum {host} üzerindeki asistandan taşı: onu bul, neye sahip olduğuna bak, buraya getir, hiçbir şeyin eksik olmadığını kontrol et, sonra bana yapılacakları söyle."
+        "ask": "Beni {host} sunucumdaki asistanımdan, {path} konumundan taşıyın: neleri olduğuna ve kendi başına neler yaptığına bakın, buraya getirin, sonra neyin çalışacağını ve neyin çalışmayacağını ben neyi içe aktaracağımı seçmeden önce söyleyin.",
+        "askUnknown": "Beni {host} sunucumdaki asistanımdan taşıyın: onu bulun, neleri olduğuna ve kendi başına neler yaptığına bakın, buraya getirin, sonra neyin çalışacağını ve neyin çalışmayacağını ben neyi içe aktaracağımı seçmeden önce söyleyin."
       },
       "working": {
         "title": "Bragnan {where} ile ilgileniyor",
-        "about": "Anahtarı, iş bittiğinde, siz durdurduğunuzda veya bir gün sonra silinir.",
+        "about": "Getirdikleri seçmeniz için aşağıda listelenir. Anahtarı iş bittiğinde, siz durdurduğunuzda veya bir gün sonra silinir.",
         "open": "Konuşmayı aç",
         "stop": "Durdur ve anahtarı sil",
         "stopConfirm": "Bragnan artık bu sunucuya erişemez. Halihazırda getirdikleri burada kalır ve orada değiştirdikleri olduğu gibi kalır."
@@ -10369,7 +10374,7 @@
         "tasks": "Görevler'e",
         "vault": "yalnızca işaretledikleriniz",
         "skills": "Beceriler'e, incelemenizi bekler",
-        "files": "Dosyalar, İçe Aktarılanlar",
+        "files": "Dosyalar'a, kendilerine ait bir klasöre",
         "behind": "nedenini gör"
       },
       "there": {
@@ -10380,7 +10385,7 @@
         "tasks": "Görevler'de",
         "vault": "kasanızda",
         "skills": "Beceriler'de, incelemenizi bekler",
-        "files": "Dosyalar, İçe Aktarılanlar",
+        "files": "Dosyalar'da, kendilerine ait bir klasörde",
         "behind": "nedenini görün"
       },
       "peopleLater": "Bragnan okurken bulacak",
@@ -10451,6 +10456,32 @@
       "again": "Tekrar içe aktarın",
       "backups": "Yedekleri görün",
       "failed": "İçe aktarma geri alınamadı. Hiçbir şey geri alınmadı: tekrar deneyin."
+    },
+    "look": {
+      "title": "Bragnan'ın onun hakkında söyledikleri",
+      "open": "Konuşmayı aç",
+      "again": "Tekrar sor",
+      "finish": "Bragnan, içe aktarma bittiğinde işi tamamlar",
+      "finishHint": "Diğer asistanın çalıştırdığı betikleri yeniden yazar, burada çalışmayanları düzeltir ve size neyin kaldığını söyler. Bir şeyi açmadan önce size sorar.",
+      "before": {
+        "ask": "{platform} üzerinden bulunanlara bakın ve listenin üstünde birkaç kelimeyle burada olduğu gibi neyin çalışacağını ve neyin çalışmayacağını söyleyin.",
+        "offer": "Bragnan'dan ona bakmasını iste",
+        "offerHint": "Bragnan anahtarlar dışında bulunanları okur ve burada neyin çalışacağını ve neyin çalışmayacağını söyler.",
+        "busy": "Bragnan bulunanlara bakıyor. Aşağıdan zaten seçim yapabilirsiniz.",
+        "over": "Bragnan özetini yazmadı. Konuşması nedenini söylüyor."
+      },
+      "after": {
+        "ask": "{platform} üzerinden içe aktarma tamamlandı. İşi bitirin: kendi başına çalıştırdıklarını yeniden yapın, burada çalışmayanları düzeltin, sonra benim yapmam için neyin kaldığını söyleyin.",
+        "offer": "Bragnan'ın işi bitirmesine izin ver",
+        "offerHint": "Bragnan diğer asistanın çalıştırdığı betikleri yeniden yazabilir, burada çalışmayanları düzeltebilir ve size neyin kaldığını söyleyebilir. Bir şeyi açmadan önce size sorar.",
+        "busy": "Bragnan işi bitiriyor. Bu sayfadan ayrılabilir veya konuşmada takip edebilirsiniz.",
+        "over": "Bragnan içe aktarılanlar üzerinde çalıştı. Konuşması ne yaptığını ve sizin için neyin kaldığını söylüyor."
+      }
+    },
+    "folder": {
+      "label": "Dosyalarının gideceği yer",
+      "hint": "Orada yalnızca bu içe aktarma için, asistanın adı, tarih ve saatle bir klasör oluşturulur. İki içe aktarmanın dosyaları asla karışmaz.",
+      "usual": "Her zamanki yer"
     }
   },
   "outgoing": {
@@ -12471,6 +12502,9 @@
       "old_server_change": "Eski sunucuda bir şeyi değiştir",
       "old_server_fetch": "Eski sunucudan bir klasör getir",
       "old_server_leave": "Eski sunucudan ayrılın",
+      "old_server_ask": "Eski asistana neleri olduğunu sor",
+      "import_look": "Bir içe aktarmaya bak",
+      "import_say": "Bir içe aktarmanın ne getireceğini söyle",
       "list_tables": "Tablolara bakın",
       "find_rows": "Bir tablodaki satırları bulun",
       "save_rows": "Bir tabloya satır yazın",
@@ -12639,8 +12673,11 @@
       "delete_requests": "Seçtiğiniz geçmiş istekleri, yanıtlarıyla birlikte siler.",
       "old_server_look": "Eski sunucunuzda yalnızca okuyan bir komut çalıştırır.",
       "old_server_change": "Yanıtınızdan sonra, eski sunucunuzda başka herhangi bir komutu çalıştırır.",
-      "old_server_fetch": "Eski asistanınızın klasörünü getirir ve anahtarları hariç içe aktarır.",
+      "old_server_fetch": "Eski asistanınızın klasörünü, neyi içe aktaracağınızı seçmeniz için buraya getirir.",
       "old_server_leave": "Eski sunucunuzun anahtarını siler.",
+      "old_server_ask": "Eski asistanınıza, kendi sunucusunda, neler yaptığını ve neler gerektirdiğini sorar.",
+      "import_look": "Eski asistanınızın verilerinde bulunanları, anahtarları dışında okur.",
+      "import_say": "Bir içe aktarmada bulunanların listesinin üstündeki kısa mesajı yazar.",
       "list_tables": "Tablolarınızın ve sütunlarının listesini okur.",
       "find_rows": "Bir tablonun satırlarını bulur, sayar ve toplar.",
       "save_rows": "Bir tabloya satır ekler veya onları değiştirir, aynı satırı iki kez eklemez.",
@@ -12809,8 +12846,11 @@
       "delete_requests": "Silmek istediğiniz istekleri siler; örneğin, birkaç kez gönderdiğiniz bir isteğin kopyalarını, her birini yanıtı ve adımlarıyla birlikte. Bu kalıcıdır ve önce listeyi size gösterir. Oluşturdukları dosyalar veya görevler gibi şeyler ve anılarınız kalır. Yanıtlamakta olduğu isteği veya hâlâ çalışmakta olan bir isteği silemez.",
       "old_server_look": "İçe Aktarma'da anahtarını verdiğiniz sunucuda klasörleri listeler, dosyaları ve günlükleri okur ve hizmetlere ve eski asistana nasıl olduklarını sorar. Yalnızca kapalı bir listedeki, okuyan ve hiçbir şeyi değiştirmeyen komutlar. Anahtar ve parola içeren dosyalar asla okunmaz ve bir yanıtta öyle görünen bir şey gizlenir. Yalnızca İçe Aktarma'dan başlattığınız konuşmada, anahtarı silinene kadar, en fazla bir gün boyunca bulunur.",
       "old_server_change": "Yalnızca okuyanlar listesinde olmayan bir komutu çalıştırır: eski asistanı duraklatma, yeniden başlatma, dışa aktarma veya başka herhangi bir şey. Önce tüm komutu okursunuz ve her biri yanıtınızı bekler; anahtarı oluştururken Bragnan'ın kendi başına duraklatmasına, yeniden başlatmasına, dışa aktarmasına ve kopyalamasına izin vermediyseniz. Orada yaptıkları Bragnan'dan geri alınamaz. Bir sunucuda en fazla {$oldServerCommands} komut çalıştırılır.",
-      "old_server_fetch": "Eski sunucunun bir klasörünü arşivler, SSH üzerinden buraya getirir ve içe aktarır: anılar, konuşmalar, beceriler, dosyalar, görevler ve duraklatılmış halde kalan otomasyonlar. Bulunan anahtarlar ve parolalar içe aktarma ekranında sizi bekler. Getirdiği her şey, o ekrandan bütünüyle tekrar kaldırılabilir.",
+      "old_server_fetch": "Eski sunucunun bir klasörünü, Docker kapsayıcısında çalışıyorsa oradan arşivler ve SSH üzerinden buraya getirir. İçinden hiçbir şey içe aktarılmaz: bulunanların listesi içe aktarma ekranında sizi bekler; orada istemediklerinizin işaretini kaldırıp İçe Aktar'a basarsınız. Orada bıraktığınız bir arşiv bir gün sonra silinir.",
       "old_server_leave": "Eski sunucudaki çalışmayı sonlandırır ve anahtarını Bragnan'dan siler. Artık orada hiçbir şeye erişilemez, İçe Aktarma'da başka bir anahtar oluşturmadığınız sürece.",
+      "old_server_ask": "Bıraktığınız asistana her zaman aynı olan tek bir soru sorar: neleri çalıştırdığı, şeyleri nerede tuttuğu ve başka bir yerde neyin çalışmayacağı. Soru, hiçbir şeyi değiştirmemesini ve parola vermemesini ister. Kendi modeliyle yanıtlar, bu yüzden oradaki hesabını kullanır. Anahtarı oluşturduğunuzda Bragnan'ın basit şeyleri tek başına yapmasına izin vermediyseniz önce size sorulur.",
+      "import_look": "Bir içe aktarmanın içerdiklerinin listesini ve İçe Aktar'a basmadan önce arşivinin dosyalarını, örneğin eski asistanınızın çalıştırdığı bir betiği okur. Anahtar ve parola içeren dosyalar asla okunmaz ve öyle görünenler gizlenir. Yalnızca o içe aktarmayla ilgilenen konuşmada bulunur.",
+      "import_say": "İçe aktarma ekranında, tamamının burada çalışıp çalışmayacağını ve neyin çalışmayacağını yazar. Hiçbir şeyi içe aktarmaz: yalnızca siz İçe Aktar'a basabilirsiniz. Yalnızca o içe aktarmayla ilgilenen konuşmada bulunur.",
       "list_tables": "Tablolarınızın ve alanlarınızda paylaşılanların adlarını, kaç satıra sahip olduklarını ve birinin sütunlarını okur. Hiçbir şeyi değiştirmez.",
       "find_rows": "Tablolarınızdan birinin satırlarını koşullar, kelimeler ve bir sıra ile bulur veya onları sayar ve sayılarını toplar. Tablolarınızı ve alanlarınızda paylaşılanları okur ve hiçbir şeyi değiştirmez.",
       "save_rows": "Tablolarınızdan birine satır ekler veya orada olanları değiştirir: tümü veya biri yanlışsa hiçbiri. Zaten orada olan bir satır tekrar eklenmek yerine değiştirilir. Her değişiklik, onu yapan istekle birlikte satırın geçmişinde kalır. Paylaşılan bir alanda, diğerleri onu görür. Bir parola veya anahtar reddedilir.",
@@ -13935,9 +13975,9 @@
       },
       "feature_import_assistant": {
         "name": "Asistan yardımıyla taşınma",
-        "about": "İçe Aktarma'da, bir kişi, bir gün geçerli bir anahtarla, eski asistanının sunucusuyla SSH üzerinden Bragnan'ın ilgilenmesine izin verebilir. Orada bir şey değiştirmeden önce kişiye sorar, basit şeyleri tek başına yapmasına kişi izin vermediği sürece. Her iki durumda da SSH üzerinden bir klasör getirmek mümkün kalır.",
+        "about": "İçe Aktarma'da Bragnan bulunanlara bakar, burada neyin çalışacağını ve neyin çalışmayacağını söyler ve içe aktarıldığında işi bitirir. Bir kişi ayrıca, bir gün süren bir anahtarla, eski asistanının sunucusunu SSH üzerinden Bragnan'ın ele almasına izin verebilir. Orada bir şeyi değiştirmeden önce ona sorar; basit şeyleri tek başına yapmasına izin vermedikçe. Bir dosya veya klasör içe aktarmak her iki durumda da mümkün kalır.",
         "value_on": "Açık: İçe Aktarma'da sunulur",
-        "value_off": "Kapalı: bir klasör yine de getirilebilir"
+        "value_off": "Kapalı: bir dosya veya klasör yine de içe aktarılabilir"
       },
       "feature_tables": {
         "name": "Tablolar",

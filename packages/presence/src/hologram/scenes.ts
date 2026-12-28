@@ -206,6 +206,9 @@ export const SCENE_OF_TOOL = {
   old_server_change: "code",
   old_server_fetch: "download",
   old_server_leave: "act",
+  old_server_ask: "find",
+  import_look: "find",
+  import_say: "write",
 
   github_repos: "github",
   github_read: "github",
