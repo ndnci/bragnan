@@ -38,7 +38,7 @@ const config: ExpoConfig = {
   name: "Bragnan",
   slug: "bragnan",
   scheme: "bragnan",
-  version: "0.22.0",
+  version: "0.23.0",
   orientation: "portrait",
   userInterfaceStyle: "automatic",
   // Made from docs/assets/brand by scripts/brand-assets.mjs.

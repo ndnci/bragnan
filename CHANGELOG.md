@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.23.0 — 2026-12-28
+
 ### Bragnan tells you what would help
 - **You no longer need to know every mode, nor when to choose it.** Under an answer to a hard question, or when you doubt it, Bragnan proposes to think
   longer, to ask other models or to start a deep research. When you write that it is urgent while your other requests work, it offers to let this one go
