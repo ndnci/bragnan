@@ -80,11 +80,14 @@ complete; nothing in this repository depends on the hosted service.
 web app in one container, everything in one volume.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
 Then open `http://localhost:3000`. See [All in one container](docs/operations/all-in-one.md).
+
+**On your own PC**, with no server to rent: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) or [Linux](docs/operations/install-linux.md).
 
 **On a server, with your domain and HTTPS:**
 
@@ -362,6 +365,7 @@ and architecture. The sources are in [`docs/`](docs); `make docs-dev` serves the
 - **[Discord](https://discord.gg/mxJagshw8j)**: ask a question, get help with an installation, show what you made.
 - **[Reddit](https://www.reddit.com/r/bragnan/)**: talk about Bragnan with those who use it.
 - **[X](https://x.com/bragnan_)** and **[Facebook](https://www.facebook.com/bragnan.agent)**: the news of the project.
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: its videos.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: report a bug or propose an idea. A security problem goes through
   [SECURITY.md](SECURITY.md), never a public issue.
 - **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: give once or every month to NDNCI, the organization that makes

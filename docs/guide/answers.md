@@ -114,6 +114,23 @@ too, on the servers an administrator names in **Administration → Network and t
 - In a chat app, in an email and in an answer you share, it is a link.
 - An administrator turns this off for everyone in **Administration → Features**.
 
+## Previews of links
+
+- Stay on a link with the pointer: a card shows the picture, the title and a few words of its page, and the site it really leads to.
+- Several links one after another are cards, two on a line on a computer, one on a phone.
+
+**The sites do not know that you read the answer.** Your Bragnan reads each page once, by your
+[way out](ways-out.md) if you chose one for pages, and your device asks nothing of them before you press. It only reads the addresses that a search, a page or
+you gave in the conversation. For any other, it reads the home page of the site alone, and the card says only which site it is.
+
+In a chat app, in an email and in an answer you share, a link is a plain link. An administrator turns the previews off for everyone in **Administration → Features**.
+
+## Where an answer comes from
+
+Open the details of a request, from the button above its answer. **Sources** lists the pages it opened, then the other results of its searches, those of its
+helpers included. The list comes from what was really read, not from what the answer says. On the phone, touch the steps of the request. In the
+terminal: `bragnan requests sources`, or `/sources` in a conversation.
+
 ## Play with the numbers
 
 Ask for something you can adjust: "How much would the trip cost, depending on how many we are?" The answer

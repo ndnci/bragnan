@@ -2189,9 +2189,6 @@
       "month": "maandelijks",
       "total": "totaal"
     },
-    "costUnknown": "kosten onbekend",
-    "estimated": "geschat",
-    "costNote": "Kosten: {note}",
     "topic": "Onderwerp: {title}",
     "topicNew": "Nieuw onderwerp: {title}",
     "memoryUsed": "{count, plural, one {gebruikt # herinnering} other {gebruikt # herinneringen}}",
@@ -2345,18 +2342,20 @@
       "setting": "Deze limiet voor elk verzoek wijzigen",
       "hintAdmin": "Een beheerder kan deze voor elk verzoek verhogen, in {tab}.",
       "alone": "Laat verzoeken zelf doorgaan",
-      "wentOn": "Ik heb een limiet van de instantie bereikt en ben zelf doorgegaan: {count} van {most}."
+      "wentOn": "Ik heb een limiet van de instantie bereikt en ben zelf doorgegaan: {count} van {most}.",
+      "info": {
+        "more": "Nogmaals evenveel als de instantie voor één verzoek toestaat. Het gaat verder waar het gebleven is.",
+        "change": "Kies hoeveel dit verzoek mag besteden en hoe lang het mag werken. Het gaat verder binnen wat je het geeft.",
+        "conclude": "Het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te beginnen.",
+        "setting": "Opent de limieten van de instantie: hoeveel stappen, acties en tokens één verzoek mag gebruiken. Wat je daar wijzigt, geldt voor iedereen.",
+        "alone": "Een verzoek dat een limiet bereikt, gaat vanzelf verder in plaats van op jou te wachten, tot {most, plural, one {# keer} other {# keer}}. Elke keer mag het nogmaals evenveel gebruiken, dus het kan meer kosten. Dit opent de instelling: er verandert niets tot je kiest."
+      }
     },
     "reports": {
       "title": "Wat het onderweg deelde"
     },
     "limits": {
       "title": "Limieten van dit verzoek",
-      "spent": "Besteed {spent}",
-      "spentOf": "Besteed {spent} van {budget}",
-      "spentUnknown": "Wat het heeft besteed is nog niet bekend.",
-      "worked": "Gewerkt {worked}",
-      "workedOf": "Gewerkt {worked} van {limit}",
       "research": {
         "person": "Diepgaand onderzoek, waar je om vroeg",
         "agent": "Diepgaand onderzoek, ingeschakeld door Bragnan: {reason}",
@@ -2373,7 +2372,6 @@
       "change": "Wijzig het budget of de tijd",
       "researchOn": "Zet diepgaand onderzoek aan",
       "researchOff": "Zet diepgaand onderzoek uit",
-      "over": "Dit verzoek is afgelopen.",
       "researchNotAllowed": "Jouw rol omvat geen diepgaand onderzoek."
     },
     "readsPictures": "Overgestapt op {model}, dat afbeeldingen leest",
@@ -2540,6 +2538,9 @@
       "mine": "Links naar mijn antwoorden",
       "mineIntro": "Elk van deze links toont een kopie van een antwoord aan iedereen die de link heeft. Stop de links die je niet meer nodig hebt.",
       "summary": "{count, plural, one {# antwoord} other {# antwoorden}} · gemaakt {created} · stopt op {expires} · geopend {opened, plural, one {# keer} other {# keer}}"
+    },
+    "links": {
+      "nothing": "Deze pagina zegt niets meer over zichzelf."
     }
   },
   "thread": {
@@ -5573,6 +5574,11 @@
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
     "approvals": "{count, plural, one {# goedkeuring wachtend} other {# goedkeuringen wachtend}}",
     "tokens": "{count} tokens",
+    "ofLimit": "{used} van {limit}",
+    "costUnknown": "Onbekend",
+    "costUnknownWhy": "De prijs van dit model is hier niet bekend.",
+    "costPartly": "Ten minste: de prijs van een van de modellen is hier niet bekend.",
+    "costEstimated": "Geschat: de service heeft niet aangegeven wat er is geteld.",
     "calls": "{count, plural, one {# aanroep} other {# aanroepen}} op rij",
     "seconds": "{seconds} s",
     "view": "Weergave",
@@ -5592,8 +5598,12 @@
       "tool": "Tool",
       "model": "Model",
       "duration": "Duur",
+      "worked": "Gewerkte tijd",
+      "cost": "Kosten",
       "usage": "Gebruik",
-      "summary": "Wat er gebeurde"
+      "summary": "Wat er gebeurde",
+      "asked": "Gevraagd op",
+      "helpers": "Helpers"
     },
     "kind": {
       "interpret": "Begrip",
@@ -5631,6 +5641,14 @@
       "writes_code": "Het is overgestapt naar de prestatiemodellen om code te schrijven.",
       "code_helper": "Een helper heeft code geschreven op de prestatiemodellen.",
       "stuck": "Het draaide in een kringetje rond en is opnieuw begonnen met de prestatiemodellen."
+    },
+    "sources": {
+      "title": "Bronnen",
+      "read": "{count, plural, one {# pagina geopend} other {# pagina's geopend}}",
+      "found": "{count, plural, one {# ander resultaat} other {# andere resultaten}}",
+      "opened": "Geopend",
+      "openedInfo": "Bragnan heeft deze pagina geopend en gelezen. De anderen kwamen alleen naar voren bij een zoekopdracht.",
+      "all": "Ze allemaal tonen ({count})"
     }
   },
   "vault": {
@@ -13883,6 +13901,12 @@
         "about": "Een link naar YouTube, Vimeo, Dailymotion, SoundCloud of Spotify wordt in het antwoord afgespeeld. De site wordt niets gevraagd voordat de persoon op “Hier afspelen” drukt; het ontvangt dan hun adres. PeerTube werkt ook, op de servers die zijn genoemd in Netwerk en vertrouwen.",
         "value_on": "Aan: zo'n link heeft een knop “Hier afspelen”",
         "value_off": "Uit: zo'n link blijft een link"
+      },
+      "feature_link_previews": {
+        "name": "Voorvertoningen van links",
+        "about": "Een link in een antwoord toont de titel, de afbeelding en het pictogram van de pagina; links die op elkaar volgen, worden kaarten. De server leest elke pagina één keer: het apparaat van de persoon roept de site nooit aan, en een adres dat niemand heeft opgegeven en dat geen enkele zoekopdracht heeft aangedragen, wordt niet gelezen.",
+        "value_on": "Aan: links tonen waar ze naartoe leiden",
+        "value_off": "Uit: links zijn gewone links"
       },
       "feature_public_apps": {
         "name": "Een app op het web zetten",

@@ -20,6 +20,8 @@
 // Lines of their own:
 //   <!-- if-short-install --> … <!-- /if-short-install -->
 //       kept only when BRAGNAN_INSTALL_URL gives a short address (the fallback to GitHub's)
+//   <!-- tabs --> … <!-- /tabs -->
+//       a list of links to pages beside this one, drawn as tabs; the one in bold is this page
 //
 // The latest release is the newest v* tag reachable from HEAD (CI checks out with tags). Without
 // one, files come from the working tree, filled with the code's version, under a warning. Without
@@ -132,6 +134,9 @@ export function expand(root: string, rel: Release, src: string): string {
     /^<!--\s*if-short-install\s*-->\n([\s\S]*?)^<!--\s*\/if-short-install\s*-->$/gm,
     (_, body: string) => (rel.installUrl ? body : ""),
   );
+  out = out
+    .replace(/^<!--\s*tabs\s*-->$/gm, '<nav class="br-tabs">')
+    .replace(/^<!--\s*\/tabs\s*-->$/gm, "</nav>");
   if (!rel.repo || !rel.owner) return out;
   const source = rel.tag ? `${rel.repo}/blob/${rel.tag}` : `${rel.repo}/blob/main`;
   const installUrl = rel.installUrl ?? `${rel.repo}/releases/latest/download/install.sh`;

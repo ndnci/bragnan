@@ -2189,9 +2189,6 @@
       "month": "月次",
       "total": "合計"
     },
-    "costUnknown": "コスト不明",
-    "estimated": "推定",
-    "costNote": "コスト：{note}",
     "topic": "トピック：{title}",
     "topicNew": "新しいトピック：{title}",
     "memoryUsed": "{count, plural, one {# 件の記憶を使用} other {# 件の記憶を使用}}",
@@ -2345,18 +2342,20 @@
       "setting": "すべてのリクエストに対してこの制限を変更する",
       "hintAdmin": "管理者は {tab} ですべてのリクエストに対してこれを引き上げることができます。",
       "alone": "リクエストを自動的に続行させます",
-      "wentOn": "インスタンスの制限に達したため、自分で続行しました: {count} / {most}"
+      "wentOn": "インスタンスの制限に達したため、自分で続行しました: {count} / {most}",
+      "info": {
+        "more": "インスタンスが1回のリクエストに許可している量と同量を追加で使います。現在の位置から続行します。",
+        "change": "このリクエストが使える量と作業できる時間を選択します。指定した範囲内で続行します。",
+        "conclude": "新たに何も開始せず、見つけた内容から結論を書きます。",
+        "setting": "インスタンスの上限を開きます。1回のリクエストで使用できるステップ数、アクション数、トークン数です。そこで変更した内容は全員に適用されます。",
+        "alone": "上限に達したリクエストは、あなたを待たずに自動で続行します。最大{most, plural, one {# time} other {# times}}までです。そのたびに同じ量をさらに使用できるため、コストが増える場合があります。この操作で設定が開きます。選択するまで何も変更されません。"
+      }
     },
     "reports": {
       "title": "途中で共有された内容"
     },
     "limits": {
       "title": "このリクエストの制限",
-      "spent": "消費 {spent}",
-      "spentOf": "消費 {spent} / {budget}",
-      "spentUnknown": "消費量はまだ不明です。",
-      "worked": "作業時間 {worked}",
-      "workedOf": "作業時間 {worked} / {limit}",
       "research": {
         "person": "あなたがリクエストしたディープリサーチ",
         "agent": "Bragnanによって有効化されたディープリサーチ：{reason}",
@@ -2373,7 +2372,6 @@
       "change": "予算または時間を変更する",
       "researchOn": "ディープリサーチを有効にする",
       "researchOff": "ディープリサーチを無効にする",
-      "over": "このリクエストは終了しました。",
       "researchNotAllowed": "あなたのロールにはディープリサーチは含まれていません。"
     },
     "readsPictures": "画像を読み取れる {model} に切り替えました",
@@ -2540,6 +2538,9 @@
       "mine": "自分の回答へのリンク",
       "mineIntro": "これらのリンクはそれぞれ、リンクを持つ人に回答のコピーを表示します。不要になったリンクは停止してください。",
       "summary": "{count, plural, other {#件の回答}} · 作成 {created} · 終了 {expires} · 開封 {opened, plural, other {#回}}"
+    },
+    "links": {
+      "nothing": "このページには、これ以上このページについて何も書かれていません。"
     }
   },
   "thread": {
@@ -5573,6 +5574,11 @@
     "helpers": "{count, plural, one {# ヘルパー} other {# ヘルパー}}",
     "approvals": "{count, plural, one {# 承認待ち} other {# 承認待ち}}",
     "tokens": "{count} トークン",
+    "ofLimit": "{used} / {limit}",
+    "costUnknown": "不明",
+    "costUnknownWhy": "このモデルの価格はここでは不明です。",
+    "costPartly": "少なくとも、そのモデルのうち1つの価格はここでは不明です。",
+    "costEstimated": "推定：サービスは何をカウントしたかを示していません。",
     "calls": "{count, plural, one {# 回の呼び出し} other {# 回の呼び出し}} 連続",
     "seconds": "{seconds} 秒",
     "view": "表示",
@@ -5592,8 +5598,12 @@
       "tool": "ツール",
       "model": "モデル",
       "duration": "所要時間",
+      "worked": "作業時間",
+      "cost": "コスト",
       "usage": "使用法",
-      "summary": "何が起こったか"
+      "summary": "何が起こったか",
+      "asked": "質問日",
+      "helpers": "ヘルパー"
     },
     "kind": {
       "interpret": "理解",
@@ -5631,6 +5641,14 @@
       "writes_code": "コードを書くためにパフォーマンスモデルに移行しました。",
       "code_helper": "ヘルパーがパフォーマンスモデルでコードを書きました。",
       "stuck": "同じことを繰り返していたため、パフォーマンスモデルで最初からやり直しました。"
+    },
+    "sources": {
+      "title": "ソース",
+      "read": "{count, plural, other {# ページを開きました}}",
+      "found": "{count, plural, other {# 件のその他の結果}}",
+      "opened": "開いた",
+      "openedInfo": "Bragnanがこのページを開いて読みました。他の人物は検索で見つかっただけです。",
+      "all": "すべて表示 ({count})"
     }
   },
   "vault": {
@@ -13883,6 +13901,12 @@
         "about": "YouTube、Vimeo、Dailymotion、SoundCloud、Spotifyへのリンクは回答内で再生されます。ユーザーが「ここで再生」を押すまでは、サイトに何も要求されません。その後、サイトはユーザーのアドレスを受け取ります。PeerTubeも、ネットワークと信頼で指定されたサーバーで動作します。",
         "value_on": "オン：そのようなリンクには「ここで再生」ボタンが表示されます",
         "value_off": "オフ：そのようなリンクはリンクのままです"
+      },
+      "feature_link_previews": {
+        "name": "リンクのプレビュー",
+        "about": "回答内のリンクには、そのページのタイトル、画像、アイコンが表示されます。連続するリンクはカードになります。サーバーは各ページを一度だけ読み込みます。利用者の端末がサイトにアクセスすることはなく、誰からも検索からも提供されていないアドレスは読み込まれません。",
+        "value_on": "オン: リンクはリンク先を表示します",
+        "value_off": "オフ: リンクは通常のリンクになります"
       },
       "feature_public_apps": {
         "name": "アプリのウェブ公開",

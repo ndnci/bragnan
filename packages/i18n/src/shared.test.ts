@@ -35,6 +35,7 @@ interface Web {
   hologram: { label: string };
   cards: Texts;
   answer: Texts & { copy: Texts; app: Texts };
+  activity: Texts & { sources: Texts };
   wake: Texts & { state: Texts };
   demo: Texts;
   errors: { demo: string; fields: Record<string, string> };
@@ -118,6 +119,7 @@ function shared() {
               none: web.answer.none,
               full: web.answer.fullScreen,
             },
+            sources: only(web.activity.sources, "title opened all"),
             thread: only(web.thread, "reading notRead again"),
             message: web.message,
             interpreter: web.interpreter,

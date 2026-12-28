@@ -2189,9 +2189,6 @@
       "month": "mensile",
       "total": "totale"
     },
-    "costUnknown": "costo sconosciuto",
-    "estimated": "stimato",
-    "costNote": "Costo: {note}",
     "topic": "Argomento: {title}",
     "topicNew": "Nuovo argomento: {title}",
     "memoryUsed": "{count, plural, one {# ricordo usato} other {# ricordi usati}}",
@@ -2345,18 +2342,20 @@
       "setting": "Cambia questo limite per ogni richiesta",
       "hintAdmin": "Un amministratore può aumentarlo per ogni richiesta, in {tab}.",
       "alone": "Lascia che le richieste procedano da sole",
-      "wentOn": "Ho raggiunto un limite dell'istanza e sono andato avanti da solo: {count} di {most}."
+      "wentOn": "Ho raggiunto un limite dell'istanza e sono andato avanti da solo: {count} di {most}.",
+      "info": {
+        "more": "Altrettanto quanto l'istanza consente a una richiesta. Prosegue da dove si trova.",
+        "change": "Scegli quanto questa richiesta può spendere e per quanto tempo può lavorare. Prosegue entro i limiti che le assegni.",
+        "conclude": "Scrive la sua conclusione da ciò che ha trovato, senza avviare nulla di nuovo.",
+        "setting": "Apre i limiti dell'istanza: quanti passaggi, azioni e token può usare una richiesta. Ciò che modifichi lì vale per tutti.",
+        "alone": "Una richiesta che raggiunge un limite prosegue da sola invece di attendere te, fino a {most, plural, one {# volta} other {# volte}}. Ogni volta può usarne altrettanto, quindi può costare di più. Questo apre l'impostazione: nulla cambia finché non scegli."
+      }
     },
     "reports": {
       "title": "Cosa ha condiviso lungo il percorso"
     },
     "limits": {
       "title": "Limiti di questa richiesta",
-      "spent": "Speso {spent}",
-      "spentOf": "Speso {spent} di {budget}",
-      "spentUnknown": "Cosa ha speso non è ancora noto.",
-      "worked": "Lavorato {worked}",
-      "workedOf": "Lavorato {worked} di {limit}",
       "research": {
         "person": "Ricerca approfondita, che hai richiesto",
         "agent": "Ricerca approfondita, attivata da Bragnan: {reason}",
@@ -2373,7 +2372,6 @@
       "change": "Modifica il budget o il tempo",
       "researchOn": "Attiva la ricerca approfondita",
       "researchOff": "Disattiva la ricerca approfondita",
-      "over": "Questa richiesta è terminata.",
       "researchNotAllowed": "Il tuo ruolo non include la ricerca approfondita."
     },
     "readsPictures": "Passaggio a {model}, che legge le immagini",
@@ -2540,6 +2538,9 @@
       "mine": "Link alle mie risposte",
       "mineIntro": "Ciascuno di questi link mostra una copia di una risposta a chiunque lo possieda. Interrompi quelli di cui non hai più bisogno.",
       "summary": "{count, plural, one {# risposta} other {# risposte}} · creato {created} · scade il {expires} · aperto {opened, plural, one {# volta} other {# volte}}"
+    },
+    "links": {
+      "nothing": "Questa pagina non dice altro su di sé."
     }
   },
   "thread": {
@@ -5573,6 +5574,11 @@
     "helpers": "{count, plural, one {# assistente} other {# assistenti}}",
     "approvals": "{count, plural, one {# approvazione in attesa} other {# approvazioni in attesa}}",
     "tokens": "{count} token",
+    "ofLimit": "{used} di {limit}",
+    "costUnknown": "Sconosciuto",
+    "costUnknownWhy": "Il prezzo di questo modello non è noto qui.",
+    "costPartly": "Almeno: il prezzo di uno dei suoi modelli non è noto qui.",
+    "costEstimated": "Stimato: il servizio non ha indicato cosa ha conteggiato.",
     "calls": "{count, plural, one {# chiamata} other {# chiamate}} di seguito",
     "seconds": "{seconds} s",
     "view": "Vista",
@@ -5592,8 +5598,12 @@
       "tool": "Strumento",
       "model": "Modello",
       "duration": "Durata",
+      "worked": "Tempo lavorato",
+      "cost": "Costo",
       "usage": "Consumo",
-      "summary": "Cosa è successo"
+      "summary": "Cosa è successo",
+      "asked": "Domanda del",
+      "helpers": "Assistenti"
     },
     "kind": {
       "interpret": "Comprensione",
@@ -5631,6 +5641,14 @@
       "writes_code": "È passato ai modelli performanti per scrivere codice.",
       "code_helper": "Un aiutante ha scritto codice sui modelli performanti.",
       "stuck": "Girava a vuoto: ha ricominciato da capo con i modelli performanti."
+    },
+    "sources": {
+      "title": "Fonti",
+      "read": "{count, plural, one {# pagina aperta} other {# pagine aperte}}",
+      "found": "{count, plural, one {# altro risultato} other {# altri risultati}}",
+      "opened": "Aperta",
+      "openedInfo": "Bragnan ha aperto questa pagina e l'ha letta. Gli altri sono comparsi solo in una ricerca.",
+      "all": "Mostrale tutte ({count})"
     }
   },
   "vault": {
@@ -13883,6 +13901,12 @@
         "about": "Un collegamento a YouTube, Vimeo, Dailymotion, SoundCloud o Spotify viene riprodotto all'interno della risposta. Al sito non viene chiesto nulla prima che la persona prema «Riproduci qui»; riceve quindi il tuo indirizzo. PeerTube funziona anche sui server indicati in Rete e fiducia.",
         "value_on": "Attivo: tale collegamento ha un pulsante «Riproduci qui»",
         "value_off": "Disattivo: tale collegamento rimane un collegamento"
+      },
+      "feature_link_previews": {
+        "name": "Anteprime dei link",
+        "about": "Un link in una risposta mostra il titolo, l'immagine e l'icona della sua pagina; i link che si susseguono diventano schede. Il server legge ogni pagina una volta: il dispositivo della persona non contatta mai il sito e un indirizzo che nessuno e nessun motore di ricerca ha fornito non viene letto.",
+        "value_on": "Attivo: i link mostrano dove portano",
+        "value_off": "Disattivo: i link sono semplici link"
       },
       "feature_public_apps": {
         "name": "Pubblicare un'app sul web",

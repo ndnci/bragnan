@@ -20,6 +20,7 @@ import { useTranslations } from "use-intl";
 import type { RunStep } from "@bragnan/client";
 import { currentStage, isInner, type StageState } from "@bragnan/client/stages";
 import { useStill } from "@/presence/still";
+import { Sources } from "../answer/links";
 import { Icon, type IconName } from "../icons";
 import { Note, Notice } from "../kit";
 import { Sheet } from "../Sheet";
@@ -55,7 +56,15 @@ const colorOf = (state: StageState, theme: Theme): string =>
 /** How many are side by side in this width, as on the web. */
 const roomIn = (width: number) => (width >= 560 ? 5 : width >= 440 ? 4 : 3);
 
-export function RunSteps({ stages, steps }: { stages: readonly PhoneStage[]; steps: readonly RunStep[] }) {
+export function RunSteps({
+  runId,
+  stages,
+  steps,
+}: {
+  runId: string;
+  stages: readonly PhoneStage[];
+  steps: readonly RunStep[];
+}) {
   const t = useTranslations("shared.run.stage");
   const still = useStill();
   const row = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -106,7 +115,7 @@ export function RunSteps({ stages, steps }: { stages: readonly PhoneStage[]; ste
           />
         ))}
       </ScrollView>
-      <Whole open={open} onClose={() => setOpen(false)} stages={stages} steps={steps} />
+      <Whole runId={runId} open={open} onClose={() => setOpen(false)} stages={stages} steps={steps} />
     </View>
   );
 }
@@ -280,11 +289,13 @@ function useLoop(on: boolean, duration: number, back: boolean): Animated.Value {
 
 /** The steps one under the other, in full, each with what was done; a plan's actions come after it. */
 function Whole({
+  runId,
   open,
   onClose,
   stages,
   steps,
 }: {
+  runId: string;
   open: boolean;
   onClose: () => void;
   stages: readonly PhoneStage[];
@@ -323,6 +334,7 @@ function Whole({
             <Done steps={done} />
           </View>
         )}
+        {open && <Sources runId={runId} />}
       </ScrollView>
     </Sheet>
   );

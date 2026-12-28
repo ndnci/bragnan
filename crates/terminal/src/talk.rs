@@ -492,6 +492,7 @@ const HELP: &str = "\
 /urgent         the next message cannot wait: your other requests stop, and go on by themselves after it
 /check          the next answer is checked against what you asked, and corrected, before you get it
 /stop           stop the last request
+/sources        the pages the last answer comes from
 /open [screen]  open the app, or one of its screens
 /quit           leave (Ctrl+D). Requests go on without this terminal
 Alone, the number of a proposed answer sends it. A \\ at the end of a line goes on to the next.";
@@ -688,6 +689,10 @@ impl Chat {
                     .call(Method::POST, &format!("/api/v1/runs/{}/cancel", part(id)), None)
                     .await?;
                 said("Stopped.");
+            }
+            "sources" => {
+                let id = self.last.clone().context("nothing was asked here yet")?;
+                things::sources(client, Some(&id), Out { json: false, ink }).await?;
             }
             "open" => {
                 let url = format!("{}{}", client.site(), places::address(rest)?);

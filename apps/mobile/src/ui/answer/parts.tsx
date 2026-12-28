@@ -1,17 +1,12 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import {
-  Pressable,
-  StyleSheet,
-  View,
-  type LayoutChangeEvent,
-  type StyleProp,
-  type TextStyle,
-} from "react-native";
+import { StyleSheet, View, type LayoutChangeEvent, type StyleProp, type TextStyle } from "react-native";
 import { parseInline } from "@bragnan/client";
 import type { Tone } from "@bragnan/client/views";
 import { Markdown, Words } from "../Markdown";
 import { useTheme, type Theme } from "../theme";
 import { Text } from "@/ui/Text";
+
+export { Act } from "./Act";
 
 /** One line of text: its marks, and its formulas with the values of now. */
 export function Line({ children, style }: { children: string; style?: StyleProp<TextStyle> }) {
@@ -69,16 +64,6 @@ export function Frame({
   );
 }
 
-/** Something to press at the end of a title: a word, large enough for a finger. */
-export function Act({ label, onPress }: { label: string; onPress: () => void }) {
-  const theme = useTheme();
-  return (
-    <Pressable accessibilityRole="button" hitSlop={8} onPress={onPress} style={styles.act}>
-      <Text style={[styles.small, { color: theme.accent }]}>{label}</Text>
-    </Pressable>
-  );
-}
-
 /** The ink of a tone; a word or a sign says the same thing beside it. */
 export const toneInk = (theme: Theme, tone: Tone = "info"): string =>
   ({
@@ -115,7 +100,6 @@ const styles = StyleSheet.create({
   grow: { flex: 1 },
   around: { flexDirection: "row", alignItems: "center" },
   title: { fontWeight: "600" },
-  act: { minHeight: 32, justifyContent: "center" },
   tag: {
     alignSelf: "flex-start",
     borderWidth: 1,

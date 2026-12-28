@@ -107,7 +107,7 @@ export function AnswerCard({
     <>
       {text !== "" && (
         <Card style={styles.body}>
-          {over(view) && stepped(view) && open && <RunSteps stages={stages} steps={steps} />}
+          {over(view) && stepped(view) && open && <RunSteps runId={id} stages={stages} steps={steps} />}
           {/* Kept as a view of its own: a picture is taken of it. */}
           <View
             ref={(sheet) => {

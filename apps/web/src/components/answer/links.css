@@ -1,0 +1,145 @@
+/* Where a link leads: a card beside the pointer, or cards in the answer (links.tsx). */
+.link-icon {
+  flex-shrink: 0;
+  border-radius: 4px;
+  object-fit: contain;
+}
+/* Most sites draw their icon in black, for a pale page. */
+[data-mantine-color-scheme="dark"] .link-icon {
+  box-sizing: content-box;
+  margin: -2px;
+  padding: 2px;
+  background: #fff;
+}
+.link-site {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.link-title {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.link-about {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.link-said {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.link-hover {
+  overflow: hidden;
+}
+.link-hover-picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.91;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.link-hover-picture img,
+.link-card-picture > img:not(.link-icon) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.link-hover-words {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 13px 13px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .link-waits {
+    animation: link-waits 1.2s ease-in-out infinite alternate;
+  }
+}
+@keyframes link-waits {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* Two on a line where there is room for two, one on a phone. */
+.markdown .link-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(max(230px, 50% - 6px), 100%), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.markdown > * + .link-cards {
+  margin-top: 0.75em;
+}
+.markdown .link-cards[data-one] {
+  max-width: 420px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.markdown .link-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-2) 45%, var(--surface));
+  transition: border-color 120ms;
+}
+.markdown .link-card:hover {
+  border-color: var(--accent);
+}
+.link-card-picture {
+  display: grid;
+  aspect-ratio: 1.91;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.link-card-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 13px 13px;
+}
+.markdown .link-card a.link-title {
+  color: var(--ink);
+  text-decoration: none;
+}
+.markdown .link-card a.link-title::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  content: "";
+}
+.markdown .link-card a.link-title:focus-visible {
+  outline: none;
+}
+.markdown .link-card a.link-title:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}

@@ -972,7 +972,11 @@ export default function Chat() {
                   </Asked>
                   <Sent runId={turn.runId} names={turn.files} />
                   {!(isTerminal(turn.view.phase) && turn.view.text) && !turn.loading && (
-                    <RunSteps stages={stagesOf(turn.view, subjectOf)} steps={turn.view.steps} />
+                    <RunSteps
+                      runId={turn.runId}
+                      stages={stagesOf(turn.view, subjectOf)}
+                      steps={turn.view.steps}
+                    />
                   )}
                   {!turn.loading && (
                     <>

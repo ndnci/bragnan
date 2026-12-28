@@ -2189,9 +2189,6 @@
       "month": "månedlig",
       "total": "totalt"
     },
-    "costUnknown": "kostnad ukjent",
-    "estimated": "estimert",
-    "costNote": "Kostnad: {note}",
     "topic": "Emne: {title}",
     "topicNew": "Nytt emne: {title}",
     "memoryUsed": "{count, plural, one {brukt # minne} other {brukt # minner}}",
@@ -2345,18 +2342,20 @@
       "setting": "Endre denne grensen for hver forespørsel",
       "hintAdmin": "En administrator kan øke den for hver forespørsel, i {tab}.",
       "alone": "La forespørsler gå videre av seg selv",
-      "wentOn": "Jeg nådde en grense for instansen og gikk videre av meg selv: {count} av {most}."
+      "wentOn": "Jeg nådde en grense for instansen og gikk videre av meg selv: {count} av {most}.",
+      "info": {
+        "more": "Like mye til som instansen tillater for én forespørsel. Den fortsetter der den er.",
+        "change": "Velg hvor mye denne forespørselen kan bruke og hvor lenge den kan jobbe. Den fortsetter innenfor det du gir den.",
+        "conclude": "Den skriver konklusjonen sin ut fra det den fant, uten å starte noe nytt.",
+        "setting": "Åpner grensene for instansen: hvor mange steg, handlinger og tokens én forespørsel kan bruke. Det du endrer der, gjelder for alle.",
+        "alone": "En forespørsel som når en grense, fortsetter av seg selv i stedet for å vente på deg, opptil {most, plural, one {# gang} other {# ganger}}. Hver gang kan den bruke like mye til, så den kan koste mer. Dette åpner innstillingen: ingenting endres før du velger."
+      }
     },
     "reports": {
       "title": "Hva den delte underveis"
     },
     "limits": {
       "title": "Grenser for denne forespørselen",
-      "spent": "Brukt {spent}",
-      "spentOf": "Brukt {spent} av {budget}",
-      "spentUnknown": "Hva den brukte er ikke kjent ennå.",
-      "worked": "Jobbet {worked}",
-      "workedOf": "Jobbet {worked} av {limit}",
       "research": {
         "person": "Dyp forskning, som du ba om",
         "agent": "Dyp forskning, slått på av Bragnan: {reason}",
@@ -2373,7 +2372,6 @@
       "change": "Endre budsjettet eller tiden",
       "researchOn": "Slå på dyp forskning",
       "researchOff": "Slå av dyp forskning",
-      "over": "Denne forespørselen er over.",
       "researchNotAllowed": "Rollen din inkluderer ikke dyp forskning."
     },
     "readsPictures": "Byttet til {model}, som leser bilder",
@@ -2540,6 +2538,9 @@
       "mine": "Lenker til svarene mine",
       "mineIntro": "Hver av disse lenkene viser en kopi av et svar til alle som har den. Stopp dem du ikke lenger trenger.",
       "summary": "{count, plural, one {# svar} other {# svar}} · opprettet {created} · stopper {expires} · åpnet {opened, plural, one {# gang} other {# ganger}}"
+    },
+    "links": {
+      "nothing": "Denne siden sier ikke mer om seg selv."
     }
   },
   "thread": {
@@ -5573,6 +5574,11 @@
     "helpers": "{count, plural, one {# hjelper} other {# hjelpere}}",
     "approvals": "{count, plural, one {# godkjenning venter} other {# godkjenninger venter}}",
     "tokens": "{count} tokens",
+    "ofLimit": "{used} av {limit}",
+    "costUnknown": "Ukjent",
+    "costUnknownWhy": "Prisen for denne modellen er ikke kjent her.",
+    "costPartly": "Minst: prisen for én av modellene er ikke kjent her.",
+    "costEstimated": "Anslått: tjenesten oppga ikke hva den regnet med.",
     "calls": "{count, plural, one {# kall} other {# kall}} på rad",
     "seconds": "{seconds} s",
     "view": "Vis",
@@ -5592,8 +5598,12 @@
       "tool": "Verktøy",
       "model": "Modell",
       "duration": "Varighet",
+      "worked": "Arbeidstid",
+      "cost": "Kostnad",
       "usage": "Bruk",
-      "summary": "Hva skjedde"
+      "summary": "Hva skjedde",
+      "asked": "Spurt den",
+      "helpers": "Hjelpere"
     },
     "kind": {
       "interpret": "Forståelse",
@@ -5631,6 +5641,14 @@
       "writes_code": "Den flyttet til ytelsesmodellene for å skrive kode.",
       "code_helper": "En hjelper skrev kode på ytelsesmodellene.",
       "stuck": "Den gikk i ring og startet på nytt med ytelsesmodellene."
+    },
+    "sources": {
+      "title": "Kilder",
+      "read": "{count, plural, one {# side åpnet} other {# sider åpnet}}",
+      "found": "{count, plural, one {# annet resultat} other {# andre resultater}}",
+      "opened": "Åpnet",
+      "openedInfo": "Bragnan åpnet denne siden og leste den. De andre dukket bare opp i et søk.",
+      "all": "Vis alle ({count})"
     }
   },
   "vault": {
@@ -13883,6 +13901,12 @@
         "about": "En lenke til YouTube, Vimeo, Dailymotion, SoundCloud eller Spotify spilles inne i svaret. Nettstedet blir ikke spurt om noe før personen trykker på «Spill her»; det mottar da adressen deres. PeerTube fungerer også, på tjenerne som er navngitt i Nettverk og tillit.",
         "value_on": "På: en slik lenke har en «Spill her»-knapp",
         "value_off": "Av: en slik lenke forblir en lenke"
+      },
+      "feature_link_previews": {
+        "name": "Forhåndsvisning av lenker",
+        "about": "En lenke i et svar viser tittelen, bildet og ikonet til siden den fører til; lenker som følger etter hverandre blir kort. Serveren leser hver side én gang: personens enhet kontakter aldri nettstedet, og en adresse som verken noen person eller noen søkemotor har oppgitt, blir ikke lest.",
+        "value_on": "På: lenker viser hvor de fører",
+        "value_off": "Av: lenker er vanlige lenker"
       },
       "feature_public_apps": {
         "name": "Legge ut en app på nettet",

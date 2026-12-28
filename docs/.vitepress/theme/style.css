@@ -180,3 +180,46 @@ a.br-feature:hover {
     transform: none;
   }
 }
+
+/* Pages beside each other, drawn as tabs (`<!-- tabs -->`, release-files.mts): the one in bold is open. */
+.vp-doc .br-tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 24px 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+.vp-doc .br-tabs li {
+  display: flex;
+  flex: 1 1 auto;
+  margin: 0;
+}
+.vp-doc .br-tabs li > * {
+  flex: 1;
+  padding: 6px 14px;
+  border-radius: 8px;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--vp-c-text-2);
+}
+.vp-doc .br-tabs a:hover,
+.vp-doc .br-tabs a:focus-visible {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+.vp-doc .br-tabs strong {
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.dark .vp-doc .br-tabs strong {
+  background: var(--vp-c-default-soft);
+}

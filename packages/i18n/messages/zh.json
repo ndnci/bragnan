@@ -2189,9 +2189,6 @@
       "month": "每月",
       "total": "总计"
     },
-    "costUnknown": "成本未知",
-    "estimated": "估算",
-    "costNote": "成本：{note}",
     "topic": "主题：{title}",
     "topicNew": "新主题：{title}",
     "memoryUsed": "{count, plural, one {使用了 # 条记忆} other {使用了 # 条记忆}}",
@@ -2345,18 +2342,20 @@
       "setting": "为每个请求更改此限制",
       "hintAdmin": "管理员可以在{tab}中为每个请求提高此限制。",
       "alone": "让请求自行继续",
-      "wentOn": "我达到了实例的一个限制并自行继续：{count} / {most}。"
+      "wentOn": "我达到了实例的一个限制并自行继续：{count} / {most}。",
+      "info": {
+        "more": "再增加与实例允许单次请求相同的量。它会从当前位置继续。",
+        "change": "选择此请求可以消耗多少以及可以运行多久。它会在您给定的范围内继续。",
+        "conclude": "它会根据已发现的内容写出结论，不会启动任何新内容。",
+        "setting": "打开实例的限制设置：单次请求可以使用多少步骤、操作和令牌。您在那里所做的更改对所有人都生效。",
+        "alone": "达到限制的请求会自行继续，而不是等待您，最多 {most, plural, one {# 次} other {# 次}}。每次它都可以再使用同样多的量，因此可能花费更多。这会打开设置：在您选择之前不会发生任何更改。"
+      }
     },
     "reports": {
       "title": "途中分享的内容"
     },
     "limits": {
       "title": "此请求的限制",
-      "spent": "已花费 {spent}",
-      "spentOf": "已花费 {spent}，预算 {budget}",
-      "spentUnknown": "尚不清楚已花费多少。",
-      "worked": "已工作 {worked}",
-      "workedOf": "已工作 {worked}，限制 {limit}",
       "research": {
         "person": "深度研究，您要求的",
         "agent": "深度研究，由 Bragnan 开启：{reason}",
@@ -2373,7 +2372,6 @@
       "change": "更改预算或时间",
       "researchOn": "开启深度研究",
       "researchOff": "关闭深度研究",
-      "over": "此请求已结束。",
       "researchNotAllowed": "您的角色不包括深度研究。"
     },
     "readsPictures": "已切换到能读取图片的 {model}",
@@ -2540,6 +2538,9 @@
       "mine": "我的回答的链接",
       "mineIntro": "这些链接中的每一个都会向拥有它的人显示一个回答的副本。停止那些您不再需要的链接。",
       "summary": "{count, plural, one {# 回答} other {# 回答}} · 创建于 {created} · 停止于 {expires} · 已打开 {opened, plural, one {# 次} other {# 次}}"
+    },
+    "links": {
+      "nothing": "此页面没有更多关于自身的信息。"
     }
   },
   "thread": {
@@ -5573,6 +5574,11 @@
     "helpers": "{count, plural, one {# 个助手} other {# 个助手}}",
     "approvals": "{count, plural, one {# 个审批等待} other {# 个审批等待}}",
     "tokens": "{count} 令牌",
+    "ofLimit": "{used} / {limit}",
+    "costUnknown": "未知",
+    "costUnknownWhy": "此处无法获知该模型的价格。",
+    "costPartly": "至少：此处无法获知其中一个模型的价格。",
+    "costEstimated": "估算：该服务未说明其计算依据。",
     "calls": "{count, plural, one {# 次调用} other {# 次调用}} 连续",
     "seconds": "{seconds} 秒",
     "view": "查看",
@@ -5592,8 +5598,12 @@
       "tool": "工具",
       "model": "模型",
       "duration": "持续时间",
+      "worked": "工作时间",
+      "cost": "费用",
       "usage": "使用情况",
-      "summary": "发生了什么"
+      "summary": "发生了什么",
+      "asked": "提问于",
+      "helpers": "助手"
     },
     "kind": {
       "interpret": "理解",
@@ -5631,6 +5641,14 @@
       "writes_code": "已切换到性能模型来编写代码。",
       "code_helper": "一个助手在性能模型上编写了代码。",
       "stuck": "它一直在原地打转：已在性能模型上重新开始。"
+    },
+    "sources": {
+      "title": "来源",
+      "read": "{count, plural, other {已打开 # 个页面}}",
+      "found": "{count, plural, other {# 个其他结果}}",
+      "opened": "已打开",
+      "openedInfo": "Bragnan 打开了此页面并阅读了它。其他来源只是在搜索中出现。",
+      "all": "显示全部（{count}）"
     }
   },
   "vault": {
@@ -13883,6 +13901,12 @@
         "about": "指向YouTube、Vimeo、Dailymotion、SoundCloud或Spotify的链接会在答案内播放。在用户按下“在此播放”之前，不会向该网站请求任何信息；之后，该网站会收到用户的地址。PeerTube同样适用，但仅限于“网络与信任”中指定的服务器。",
         "value_on": "开启：此类链接会显示“在此播放”按钮",
         "value_off": "关闭：此类链接保持为普通链接"
+      },
+      "feature_link_previews": {
+        "name": "链接预览",
+        "about": "答案中的链接会显示其页面的标题、图片和图标；连续的链接会变成卡片。服务器会读取每个页面一次：您的设备从不访问该网站，且不会读取没有任何人或任何搜索提供的地址。",
+        "value_on": "开启：链接显示其指向何处",
+        "value_off": "关闭：链接为普通链接"
       },
       "feature_public_apps": {
         "name": "将应用发布到网上",

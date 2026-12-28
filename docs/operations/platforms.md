@@ -1,5 +1,15 @@
 # Coolify, Dokploy and OpenShip
 
+<!-- tabs -->
+
+- [Server or VPS](install.md)
+- [Windows](install-windows.md)
+- [Mac](install-mac.md)
+- [Linux computer](install-linux.md)
+- **Coolify, Dokploy…**
+
+<!-- /tabs -->
+
 Templates for three self-hosting platforms run the same four services as the
 [Compose file](docker-compose.md): PostgreSQL with pgvector, the API, the worker and the web app,
 plus `init`, which prepares the database and the vault key once before the server starts. The

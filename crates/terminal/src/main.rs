@@ -368,6 +368,8 @@ enum RequestCmd {
         #[arg(long, value_name = "NUMBER")]
         stop: Option<u32>,
     },
+    /// The pages a request opened, and what else its searches found; the last request without an id
+    Sources { request: Option<String> },
     /// The answers of several models to the same message, one after the other; the last request without an id
     Compare {
         request: Option<String>,
@@ -1167,6 +1169,7 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Helpers { request, stop }) => {
                 things::helpers(c, request.as_deref(), stop, out).await?;
             }
+            Some(RequestCmd::Sources { request }) => things::sources(c, request.as_deref(), out).await?,
             Some(RequestCmd::Compare {
                 request,
                 models,

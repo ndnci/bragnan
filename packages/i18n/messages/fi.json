@@ -2189,9 +2189,6 @@
       "month": "kuukausittainen",
       "total": "kokonais"
     },
-    "costUnknown": "kustannus tuntematon",
-    "estimated": "arvioitu",
-    "costNote": "Kustannus: {note}",
     "topic": "Aihe: {title}",
     "topicNew": "Uusi aihe: {title}",
     "memoryUsed": "{count, plural, one {käytetty # muisti} other {käytetty # muistia}}",
@@ -2345,18 +2342,20 @@
       "setting": "Muuta tätä rajaa jokaiselle pyynnölle",
       "hintAdmin": "Ylläpitäjä voi nostaa sitä jokaiselle pyynnölle {tab}-välilehdellä.",
       "alone": "Anna pyyntöjen jatkaa itsekseen",
-      "wentOn": "Saavutin instanssin rajan ja jatkoin itsekseni: {count} / {most}."
+      "wentOn": "Saavutin instanssin rajan ja jatkoin itsekseni: {count} / {most}.",
+      "info": {
+        "more": "Yhtä paljon lisää kuin instanssi sallii yhdelle pyynnölle. Se jatkuu siitä, mihin se jäi.",
+        "change": "Valitse, kuinka paljon tämä pyyntö saa käyttää ja kuinka kauan se saa toimia. Se jatkuu antamiesi rajojen puitteissa.",
+        "conclude": "Se kirjoittaa johtopäätöksensä löytämiensä perusteella aloittamatta mitään uutta.",
+        "setting": "Avaa instanssin rajat: kuinka monta vaihetta, toimintoa ja tokenia yksi pyyntö saa käyttää. Siellä tekemäsi muutokset koskevat kaikkia.",
+        "alone": "Rajan saavuttanut pyyntö jatkuu itsestään odottamatta sinua, enintään {most, plural, one {# kerran} other {# kertaa}}. Joka kerralla se saa käyttää yhtä paljon lisää, joten se voi maksaa enemmän. Tämä avaa asetuksen: mikään ei muutu ennen kuin valitset."
+      }
     },
     "reports": {
       "title": "Mitä se jakoi matkan varrella"
     },
     "limits": {
       "title": "Tämän pyynnön rajat",
-      "spent": "Käytetty {spent}",
-      "spentOf": "Käytetty {spent} / {budget}",
-      "spentUnknown": "Mitä se käytti, ei ole vielä tiedossa.",
-      "worked": "Työskenteli {worked}",
-      "workedOf": "Työskenteli {worked} / {limit}",
       "research": {
         "person": "Syvätutkimus, jota pyysit",
         "agent": "Syvätutkimus, Bragnanin käynnistämä: {reason}",
@@ -2373,7 +2372,6 @@
       "change": "Muuta budjettia tai aikaa",
       "researchOn": "Ota syvätutkimus käyttöön",
       "researchOff": "Poista syvätutkimus käytöstä",
-      "over": "Tämä pyyntö on päättynyt.",
       "researchNotAllowed": "Roolisi ei sisällä syvätutkimusta."
     },
     "readsPictures": "Vaihdettiin malliin {model}, joka lukee kuvia",
@@ -2540,6 +2538,9 @@
       "mine": "Linkit vastauksiini",
       "mineIntro": "Jokainen näistä linkeistä näyttää kopion vastauksesta kenelle tahansa, jolla se on. Lopeta ne, joita et enää tarvitse.",
       "summary": "{count, plural, one {# vastaus} other {# vastausta}} · luotu {created} · päättyy {expires} · avattu {opened, plural, one {# kerta} other {# kertaa}}"
+    },
+    "links": {
+      "nothing": "Tämä sivu ei kerro itsestään enempää."
     }
   },
   "thread": {
@@ -5573,6 +5574,11 @@
     "helpers": "{count, plural, one {# apuri} other {# apuria}}",
     "approvals": "{count, plural, one {# hyväksyntä odottaa} other {# hyväksyntää odottaa}}",
     "tokens": "{count} tokenia",
+    "ofLimit": "{used} / {limit}",
+    "costUnknown": "Tuntematon",
+    "costUnknownWhy": "Tämän mallin hintaa ei tiedetä täällä.",
+    "costPartly": "Vähintään: yhden sen malleista hinta ei ole tiedossa täällä.",
+    "costEstimated": "Arvio: palvelu ei kertonut, mitä se laski.",
     "calls": "{count, plural, one {# kutsu} other {# kutsua}} peräkkäin",
     "seconds": "{seconds} s",
     "view": "Näytä",
@@ -5592,8 +5598,12 @@
       "tool": "Työkalu",
       "model": "Malli",
       "duration": "Kesto",
+      "worked": "Työaika",
+      "cost": "Kustannus",
       "usage": "Käyttö",
-      "summary": "Mitä tapahtui"
+      "summary": "Mitä tapahtui",
+      "asked": "Kysytty",
+      "helpers": "Auttajat"
     },
     "kind": {
       "interpret": "Ymmärtäminen",
@@ -5631,6 +5641,14 @@
       "writes_code": "Se siirtyi suorituskykymalleihin kirjoittaakseen koodia.",
       "code_helper": "Avustaja kirjoitti koodia suorituskykymalleilla.",
       "stuck": "Se kiersi kehää ja aloitti alusta suorituskykymalleilla."
+    },
+    "sources": {
+      "title": "Lähteet",
+      "read": "{count, plural, one {# sivu avattu} other {# sivua avattu}}",
+      "found": "{count, plural, one {# muu tulos} other {# muuta tulosta}}",
+      "opened": "Avattu",
+      "openedInfo": "Bragnan avasi tämän sivun ja luki sen. Muut löytyivät vain haussa.",
+      "all": "Näytä kaikki ({count})"
     }
   },
   "vault": {
@@ -13883,6 +13901,12 @@
         "about": "Linkki YouTubeen, Vimeoon, Dailymotioniin, SoundCloudiin tai Spotifyhin toistetaan vastauksen sisällä. Sivustolta ei kysytä mitään ennen kuin henkilö painaa ”Toista tästä”; se saa silloin tietää osoitteesi. PeerTube toimii myös palvelimilla, jotka on nimetty kohdassa Verkko ja luottamus.",
         "value_on": "Päällä: tällaisessa linkissä on ”Toista tästä” -painike",
         "value_off": "Pois: tällainen linkki pysyy linkkinä"
+      },
+      "feature_link_previews": {
+        "name": "Linkkien esikatselut",
+        "about": "Vastauksessa oleva linkki näyttää sivunsa otsikon, kuvan ja kuvakkeen; peräkkäiset linkit muuttuvat korteiksi. Palvelin lukee kunkin sivun kerran: henkilön laite ei koskaan kutsu sivustoa, eikä osoitetta, jota kukaan tai mikään haku ei antanut, lueta.",
+        "value_on": "Päällä: linkit näyttävät, minne ne johtavat",
+        "value_off": "Pois: linkit ovat tavallisia linkkejä"
       },
       "feature_public_apps": {
         "name": "Sovelluksen laittaminen verkkoon",

@@ -69,21 +69,29 @@ version](docs/operations/install-count.md), inget annat.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Se videon med Bragnan: sfären och dess hologram i arbete, 30 sekunder, med ljud" width="800"></a>
 </p>
 
-<!-- from a87c3da18d78 -->
+<!-- from a2811940f50b -->
 ## Snabbstart
 
-**[Prova demon](https://docs.bragnan.com/demo/)** först i din webbläsare: det riktiga gränssnittet med påhittad data, inget att installera.
+**[Prova demon](https://docs.bragnan.com/demo/)** först, i din webbläsare: det riktiga gränssnittet med
+påhittade data, inget att installera.
 
-**Vill du hellre inte köra en server?** [Bragnan Cloud](https://www.bragnan.com) är den hanterade driften av samma programvara med öppen källkod: installerad, uppdaterad och säkerhetskopierad åt dig. Egen drift är fortfarande gratis och komplett; inget i detta arkiv är beroende av den hanterade tjänsten.
+**Vill du hellre slippa köra en server?** [Bragnan Cloud](https://www.bragnan.com) är den hanterade
+hostingtjänsten för samma programvara med öppen källkod: installerad, uppdaterad och
+säkerhetskopierad åt dig. Att drifta själv är fortfarande gratis och
+komplett; inget i det här repot beror på den hanterade tjänsten.
 
-**Prova med ett kommando**, med Docker på valfri maskin: PostgreSQL, API:t, arbetaren och webbappen i en container, allt i en volym.
+**Prova det med ett enda kommando**, med Docker på vilken maskin som helst: PostgreSQL, API:et, workern och
+webbappen i en container, allt i en volym.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
 Öppna sedan `http://localhost:3000`. Se [Allt i en container](docs/operations/all-in-one.md).
+
+**På din egen dator**, utan att hyra någon server: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) eller [Linux](docs/operations/install-linux.md).
 
 **På en server, med din domän och HTTPS:**
 
@@ -91,7 +99,7 @@ docker exec -it bragnan bragnan admin create --email you@example.org --name "You
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>get.bragnan.com svarar inte?</summary>
+<details><summary>Svarar inte get.bragnan.com?</summary>
 
 Samma installationsprogram, direkt från den senaste utgåvan på GitHub:
 
@@ -99,21 +107,29 @@ Samma installationsprogram, direkt från den senaste utgåvan på GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com omdirigerar bara till den filen, och installationsprogrammet kontrollerar sig självt mot utgåvans `SHA256SUMS` oavsett.
+get.bragnan.com omdirigerar bara till den filen, och installationsprogrammet verifierar sig självt mot
+utgåvans `SHA256SUMS` i båda fallen.
 </details>
 
-Installationsprogrammet frågar efter domänen, kontrollerar maskinen, erbjuder sig att installera Docker om det saknas, installerar bredvid vad som redan körs där, hämtar ett certifikat, skapar den första administratören och avslutar med adressen att öppna. Föredrar du att kontrollera innan du kör? [Installationsguiden](https://docs.bragnan.com/operations/install) visar hur du verifierar skriptet och dess signatur först, och alla alternativ (`check` tittar bara; `--dry-run` visar vad det skulle göra).
+Installationsprogrammet frågar efter domänen, kontrollerar maskinen, erbjuder att installera Docker om det saknas,
+installerar vid sidan av det som redan körs där, skaffar ett certifikat, skapar den första administratören
+och avslutar med adressen du ska öppna. Vill du hellre kontrollera innan du kör?
+[Installationsguiden](https://docs.bragnan.com/operations/install) visar hur du först verifierar skriptet
+och dess signatur, och alla alternativ (`check` tittar bara; `--dry-run` visar vad det skulle
+göra).
 
 | | En container | Installationsprogram |
 |---|---|---|
-| Behöver | valfri containermotor | Linux, Docker med Compose (erbjuds) |
+| Kräver | valfri containermotor | Linux, Docker med Compose (erbjuds) |
 | HTTPS | din proxy eller plattform | Caddy, eller din proxy |
-| Kod-sandlåda, webbläsare, röst | nej | ja |
+| Kodsandlåda, webbläsare, röst | nej | ja |
 | Tjänster härdade en och en | nej | ja |
 
-Mallar för **Coolify**, **Dokploy** och **OpenShip** finns i [`deploy/platforms`](deploy/platforms): se [plattformsguiden](docs/operations/platforms.md).
+Mallar för **Coolify**, **Dokploy** och **OpenShip** finns i
+[`deploy/platforms`](deploy/platforms): se [plattformsguiden](docs/operations/platforms.md).
 
-I vila använder de fyra tjänsterna tillsammans cirka 150 MiB minne; se [Resursanvändning](docs/operations/resources.md) för mätningar i vila och under belastning.
+I vila använder de fyra tjänsterna tillsammans cirka 150 MiB minne; se
+[Resursanvändning](docs/operations/resources.md) för mätningar i vila och under belastning.
 
 <!-- from a79f434873e9 -->
 ## Flytta från en annan assistent
@@ -296,18 +312,19 @@ sårbarheter privat, som beskrivs i [SECURITY.md](SECURITY.md).
 funktion, modeller och kostnader, säkerhetskopiering och återställning, ihopparning av enheter, skrivande av appar, API:et, säkerhet
 och arkitektur. Du hittar källorna i [`docs/`](docs); `make docs-dev` serverar dem lokalt.
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## Gemenskap
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: ställ en fråga, få hjälp med en installation, visa vad du har gjort.
-- **[Reddit](https://www.reddit.com/r/bragnan/)**: prata om Bragnan med dem som använder det.
-- **[X](https://x.com/bragnan_)** och **[Facebook](https://www.facebook.com/bragnan.agent)**: nyheter om projektet.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: prata om Bragnan med andra som använder det.
+- **[X](https://x.com/bragnan_)** och **[Facebook](https://www.facebook.com/bragnan.agent)**: projektets nyheter.
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: videorna.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: rapportera en bugg eller föreslå en idé. Ett säkerhetsproblem hanteras via
   [SECURITY.md](SECURITY.md), aldrig via en offentlig issue.
 - **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: ge en gång eller varje månad till NDNCI, organisationen som gör
   Bragnan, om du har nytta av det.
 
-I appen finns alla under **My Bragnan → Support**.
+I appen hittar du alla under **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Bidra

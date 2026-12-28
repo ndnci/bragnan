@@ -70,23 +70,25 @@ onun versiyası](docs/operations/install-count.md), başqa heç nə.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bragnan videosunu izləyin: sfera və onun holoqramı iş başında, 30 saniyəlik, səsli" width="800"></a>
 </p>
 
-<!-- from a87c3da18d78 -->
-## Tez başlama
+<!-- from a2811940f50b -->
+## Sürətli başlanğıc
 
-**Əvvəlcə [demo versiyasını sınayın](https://docs.bragnan.com/demo/)** brauzerinizdə: real interfeys, uydurma məlumatlarla, heç nə quraşdırmağa ehtiyac yoxdur.
+Əvvəlcə brauzerinizdə **[demonu sınayın](https://docs.bragnan.com/demo/)**: uydurma məlumatlarla real interfeys, heç nə quraşdırmaq lazım deyil.
 
-**Server işlətmək istəmirsiniz?** [Bragnan Cloud](https://www.bragnan.com) bu eyni açıq mənbə proqramının idarə olunan hostinq xidmətidir: sizin üçün quraşdırılır, yenilənir və ehtiyat nüsxəsi alınır. Öz serverinizdə quraşdırmaq pulsuz və tam funksionaldır; bu depoda heç bir şey hostinq xidmətindən asılı deyil.
+**Server işlətmək istəmirsiniz?** [Bragnan Cloud](https://www.bragnan.com) bu eyni açıq mənbəli proqram təminatının idarə olunan hostinqidir: sizin üçün quraşdırılır, yenilənir və ehtiyat nüsxəsi çıxarılır. Öz serverinizdə yerləşdirmə pulsuz və tam qalır; bu repozitoriyada heç bir şey hostinq xidmətindən asılı deyil.
 
-**Bir əmrlə sınayın**, Docker ilə istənilən maşında: PostgreSQL, API, işçi proses və veb tətbiq bir konteynerdə, hər şey bir həcmdə.
+**İstənilən maşında Docker ilə bir əmrlə sınayın**: PostgreSQL, API, worker və veb tətbiq bir konteynerdə, hər şey bir volume daxilində.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-Sonra `http://localhost:3000` ünvanını açın. [Tək konteyner haqqında](docs/operations/all-in-one.md) baxın.
+Sonra `http://localhost:3000` ünvanını açın. [Hər şey bir konteynerdə](docs/operations/all-in-one.md) bölməsinə baxın.
 
-**Serverdə, öz domeniniz və HTTPS ilə:**
+**Öz kompüterinizdə, server icarəyə götürmədən:** [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) və ya [Linux](docs/operations/install-linux.md).
+
+**Bir serverdə, öz domeninizlə və HTTPS ilə:**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
@@ -100,22 +102,21 @@ Eyni quraşdırıcı, birbaşa GitHub-dakı ən son buraxılışdan:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com sadəcə həmin fayla yönləndirir və quraşdırıcı hər halda buraxılışın `SHA256SUMS` faylına qarşı özünü yoxlayır.
+get.bragnan.com yalnız həmin fayla yönləndirir, quraşdırıcı isə hər iki halda özünü buraxılışın `SHA256SUMS` faylı ilə yoxlayır.
 </details>
 
-Quraşdırıcı domeni soruşur, maşını yoxlayır, Docker yoxdursa onu quraşdırmağı təklif edir, mövcud olanların yanında quraşdırır, sertifikat alır, ilk administratoru yaradır və açılacaq ünvanı göstərir. İşə salmadan əvvəl yoxlamaq istəyirsiniz? [Quraşdırma bələdçisi](https://docs.bragnan.com/operations/install) skripti və onun imzasını əvvəlcə necə yoxlamağı, həmçinin bütün seçimləri göstərir (`check` yalnız yoxlayır; `--dry-run` nə edəcəyini göstərir).
+Quraşdırıcı domeni soruşur, maşını yoxlayır, Docker yoxdursa onu quraşdırmağı təklif edir, orada artıq nə işləyirsə onun yanında quraşdırır, sertifikat alır, ilk administratoru yaradır və sonunda açılacaq ünvanı göstərir. İşlətməzdən əvvəl yoxlamaq istəyirsiniz? [Quraşdırma təlimatı](https://docs.bragnan.com/operations/install) əvvəlcə skripti və onun imzasını necə yoxlamağı, həmçinin bütün seçimləri göstərir (`check` yalnız baxır; `--dry-run` nə edəcəyini göstərir).
 
-| | Tək konteyner | Quraşdırıcı |
+| | Bir konteyner | Quraşdırıcı |
 |---|---|---|
 | Tələb edir | istənilən konteyner mühərriki | Linux, Docker Compose ilə (təklif olunur) |
-| HTTPS | sizin proksi və ya platformanız | Caddy, və ya sizin proksiniz |
-| Kod qum qutusu, brauzer, səs | yox | bəli |
-| Xidmətlər bir-bir möhkəmləndirilib | yox | bəli |
+| HTTPS | sizin proxy və ya platformanız | Caddy və ya sizin proxy |
+| Kod sandbox-u, brauzer, səs | yox | bəli |
+| Xidmətlərin bir-bir təhlükəsizləşdirilməsi | yox | bəli |
 
-**Coolify**, **Dokploy** və **OpenShip** üçün şablonlar
-[`deploy/platforms`](deploy/platforms) qovluğundadır: [platformalar bələdçisinə](docs/operations/platforms.md) baxın.
+**Coolify**, **Dokploy** və **OpenShip** üçün şablonlar [`deploy/platforms`](deploy/platforms) qovluğundadır: [platformalar təlimatına](docs/operations/platforms.md) baxın.
 
-İstirahət halında dörd xidmət birlikdə təxminən 150 MiB yaddaş istifadə edir; istirahət və yük altında ölçmələr üçün [Resurs istifadəsi](docs/operations/resources.md) bölməsinə baxın.
+İstirahət vəziyyətində dörd xidmət birlikdə təxminən 150 MiB yaddaş istifadə edir; istirahətdə və yük altındakı ölçmələr üçün [Resurs istifadəsi](docs/operations/resources.md) bölməsinə baxın.
 
 <!-- from a79f434873e9 -->
 ## Başqa bir köməkçidən köçmə
@@ -289,15 +290,17 @@ bildirin, [SECURITY.md](SECURITY.md) faylında təsvir edildiyi kimi.
 
 **<https://docs.bragnan.com>**: quraşdırma, qurulum asistenti, hər bir xüsusiyyət üçün təlimatlar, modellər və xərclər, ehtiyat nüsxələr və bərpalar, cihazları cütləşdirmə, tətbiqlər yazmaq, API, təhlükəsizlik və arxitektura. Mənbələr [`docs/`](docs) qovluğundadır; `make docs-dev` onları lokal olaraq təqdim edir.
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## İcma
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: sual verin, quraşdırma ilə bağlı kömək alın, hazırladığınızı göstərin.
-- **[Reddit](https://www.reddit.com/r/bragnan/)**: Bragnan haqqında ondan istifadə edənlərlə danışın.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: Bragnan haqqında ondan istifadə edənlərlə söhbət edin.
 - **[X](https://x.com/bragnan_)** və **[Facebook](https://www.facebook.com/bragnan.agent)**: layihənin xəbərləri.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: xəta barədə məlumat verin və ya ideya təklif edin. Təhlükəsizlik problemi
-  [SECURITY.md](SECURITY.md) vasitəsilə bildirilməlidir, heç vaxt ictimai issue vasitəsilə bildirilməməlidir.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: sizə faydalıdırsa, Bragnanı hazırlayan NDNCI təşkilatına bir dəfəlik və ya hər ay dəstək verin.
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: layihənin videoları.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: xəta bildirin və ya ideya təklif edin. Təhlükəsizlik problemi
+  [SECURITY.md](SECURITY.md) vasitəsilə bildirilməlidir, heç vaxt açıq issue vasitəsilə deyil.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Bragnanı hazırlayan NDNCI təşkilatına, əgər sizə faydalıdırsa,
+  birdəfəlik və ya hər ay dəstək verin.
 
 Tətbiqdə onların hamısı **My Bragnan → Dəstək** bölməsindədir.
 

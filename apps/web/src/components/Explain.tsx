@@ -3,7 +3,7 @@
 import { Badge, Button, Tooltip, type BadgeProps, type ButtonProps } from "@mantine/core";
 import { IconBook2, type Icon as TablerIcon } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { docsUrl } from "@/lib/docs";
 
 /**
@@ -39,6 +39,21 @@ export function DisabledReason({
       >
         {children}
       </span>
+    </Tooltip>
+  );
+}
+
+/** A button whose name alone does not say what it does, or what it changes: says it on hover, focus or touch. */
+export function Explained({ info, children }: { info: ReactNode; children: ReactElement }) {
+  return (
+    <Tooltip
+      label={info}
+      multiline
+      w="max-content"
+      maw={280}
+      events={{ hover: true, focus: true, touch: true }}
+    >
+      {children}
     </Tooltip>
   );
 }
