@@ -612,7 +612,9 @@
         "until": "Until {date}.",
         "takeBack": "Take back",
         "takeBackOf": "Take back: {action}",
-        "service": "Everything with {service}"
+        "service": "Everything with {service}",
+        "everything": "Everything, whatever the action",
+        "noDoubt": "No second look before this: {action}"
       },
       "find": {
         "words": "Find an action",
@@ -1980,6 +1982,7 @@
         "low": "Harmless: it runs without asking you, unless you decided otherwise.",
         "sensitive": "It asks you first. You can also allow it for a while or for good.",
         "critical": "It asks you every single time: it cannot be allowed for good.",
+        "free": "It may send, spend or delete something for good. Here Bragnan may do it without asking you, and asks this time because of a doubt.",
         "service": "It may change or delete something for good at the service you connected. It asks you first; you can also allow it for longer."
       },
       "titleSeveral": "Allow: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Always",
         "anyAddress": "Any address, whatever the site.",
         "sameAction": "Every time it wants to do this: {action}.",
+        "noDoubt": "No second look before this: {action}.",
+        "noDoubtAbout": "Bragnan still asks before a secret leaves, or after a text made to steer it.",
         "alwaysAbout": "You can take it back in My Bragnan, under Permissions.",
+        "whatever": "Everything, whatever the action",
+        "whateverAbout": "It still asks before it pays, uses a secret of your vault, deletes something for good or acts on your computer, and for the few actions that always ask. An administrator can allow everything permanently in Administration, Autonomy.",
         "everything": "Everything with {service}",
         "everythingAbout": "Every action of {service}, even one that cannot be undone.",
         "everythingAlways": "Every action of {service}, except those it says destroy something. You can take it back in My Bragnan, under Permissions.",

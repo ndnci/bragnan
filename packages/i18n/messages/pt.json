@@ -612,7 +612,9 @@
         "until": "Até {date}.",
         "takeBack": "Retirar",
         "takeBackOf": "Retirar permissão: {action}",
-        "service": "Tudo com {service}"
+        "service": "Tudo com {service}",
+        "everything": "Tudo, qualquer que seja a ação",
+        "noDoubt": "Sem segunda verificação antes disto: {action}"
       },
       "find": {
         "words": "Encontrar uma ação",
@@ -1980,6 +1982,7 @@
         "low": "Inofensivo: é executado sem perguntar, a menos que decida o contrário.",
         "sensitive": "Ele pergunta primeiro. Também pode permitir por um tempo ou permanentemente.",
         "critical": "Pergunta todas as vezes: não pode ser permitido permanentemente.",
+        "free": "Pode enviar, gastar ou eliminar algo permanentemente. Aqui, o Bragnan pode fazê-lo sem lhe perguntar, e pergunta desta vez por causa de uma dúvida.",
         "service": "Pode alterar ou eliminar permanentemente algo no serviço a que se ligou. Ele pede a sua permissão primeiro; também pode permiti-lo por mais tempo."
       },
       "titleSeveral": "Permitir: {action}? (×{count})",
@@ -2100,7 +2103,11 @@
         "always": "Sempre",
         "anyAddress": "Qualquer endereço, independentemente do site.",
         "sameAction": "Sempre que ele quiser fazer isto: {action}.",
+        "noDoubt": "Sem segunda verificação antes disto: {action}.",
+        "noDoubtAbout": "O Bragnan ainda pergunta antes de um segredo sair, ou depois de um texto feito para o direcionar.",
         "alwaysAbout": "Pode retirar a permissão no Meu Bragnan, em Permissões.",
+        "whatever": "Tudo, qualquer que seja a ação",
+        "whateverAbout": "Ainda pede confirmação antes de pagar, de usar um segredo do seu cofre, de eliminar algo definitivamente ou de atuar no seu computador, e para as poucas ações que pedem sempre confirmação. Um administrador pode permitir tudo permanentemente em Administração, Autonomia.",
         "everything": "Tudo com {service}",
         "everythingAbout": "Toda ação de {service}, mesmo aquela que não pode ser desfeita.",
         "everythingAlways": "Todas as ações de {service}, exceto aquelas que ele diz que destroem algo. Pode retirar a permissão no Meu Bragnan, em Permissões.",

@@ -11,7 +11,7 @@ import {
   IconSearch,
   IconShieldQuestion,
 } from "@tabler/icons-react";
-import { whatIsAsked, whyAsked, type Shown, type AskedService } from "@bragnan/client/asked";
+import { longerAbout, whatIsAsked, whyAsked, type Shown, type AskedService } from "@bragnan/client/asked";
 import type { ServerAsks } from "@bragnan/client/question";
 import { useTranslations } from "next-intl";
 import { useId, useState, type ReactNode } from "react";
@@ -94,10 +94,21 @@ function ActionCard({
   const handover = onLive !== undefined;
   const action = title(first.tool, first.title);
   const why = whyAsked(first.reason, first.reasonDetail);
-  const answer = (approve: boolean, remember: Remember = "once", service = false) =>
-    decide.mutate({ id: first.id, approve, remember, all: several, service }, { onError: notify.error });
+  const answer = (approve: boolean, remember: Remember = "once", covers: Covers = "action") =>
+    decide.mutate(
+      {
+        id: first.id,
+        approve,
+        remember,
+        all: several,
+        service: covers === "service",
+        everything: covers === "everything",
+      },
+      { onError: notify.error },
+    );
   /** A critical action of a connected service can be allowed for longer (ADR-0225); one of Bragnan cannot. */
   const everyTime = first.risk === "critical" && !first.canRemember;
+  const about = longerAbout(first.reason);
   return (
     <div
       role="group"
@@ -115,7 +126,9 @@ function ActionCard({
               : t("title", { action })}
         </p>
         <InfoBadge
-          info={t(`riskInfo.${first.risk === "critical" && !everyTime ? "service" : first.risk}`)}
+          info={t(
+            `riskInfo.${first.risk !== "critical" || everyTime ? first.risk : about === "noDoubt" ? "free" : "service"}`,
+          )}
           size="xs"
           variant="light"
           color={first.risk === "critical" ? "red" : "yellow"}
@@ -192,14 +205,13 @@ function ActionCard({
             </Button>
             <Longer
               several={several}
-              about={
-                first.reason === "unknown_address"
-                  ? t("longer.anyAddress")
-                  : t("longer.sameAction", { action })
-              }
-              service={first.reason === "unknown_address" ? null : first.service}
+              about={{
+                title: t(`longer.${about}`, { action }),
+                more: about === "noDoubt" ? t("longer.noDoubtAbout") : undefined,
+              }}
+              service={about === "sameAction" ? first.service : null}
               busy={decide.isPending}
-              onPick={(remember, service) => answer(true, remember, service)}
+              onPick={(remember, covers) => answer(true, remember, covers)}
             />
           </Button.Group>
         ) : (
@@ -250,11 +262,13 @@ function What({ asked: a }: { asked: Asked }) {
 }
 
 const LONGER = [
-  { value: "once", icon: IconCheck },
   { value: "request", icon: IconMessageCheck },
   { value: "hour", icon: IconClock },
   { value: "always", icon: IconInfinity },
 ] as const;
+
+/** What a longer answer covers: this action, its connected service, or everything. */
+type Covers = "action" | "service" | "everything";
 
 /** The arrow of "Allow": how long the answer counts, and for what. */
 function Longer({
@@ -266,51 +280,52 @@ function Longer({
 }: {
   several: boolean;
   /** What a longer answer covers. */
-  about: string;
+  about: { title: string; more?: string };
   /** The connected service it goes to: everything of it can be allowed too. */
   service: AskedService | null;
   /** An answer is on its way. */
   busy: boolean;
-  onPick: (remember: Remember, service: boolean) => void;
+  onPick: (remember: Remember, covers: Covers) => void;
 }) {
   const t = useTranslations("run.approval.longer");
   type For = Exclude<Remember, "once">;
-  type Way = Remember | `service.${For}`;
-  const longer = LONGER.flatMap(({ value, icon }) => (value === "once" ? [] : [{ value, icon }]));
+  type Way = Remember | `${Exclude<Covers, "action">}.${For}`;
   return (
     <AnswerMenu<Way>
       label={t("label")}
       busy={busy}
-      onPick={(way) =>
-        way.startsWith("service.")
-          ? onPick(way.slice("service.".length) as Remember, true)
-          : onPick(way as Remember, false)
-      }
+      onPick={(way) => {
+        const [covers, remember] = way.split(".") as [Covers, Remember | undefined];
+        if (remember) onPick(remember, covers);
+        else onPick(way as Remember, "action");
+      }}
       testId="approval-longer"
-      // For a service, this action and everything of it are two groups: what each covers is said once, over them.
-      answers={LONGER.filter(({ value }) => !service || value === "once").map(({ value, icon }) => ({
-        value,
-        icon,
-        name: t(value === "once" && several ? "these" : value),
-        about:
-          value === "once" ? t("onceAbout") : value === "always" ? `${about} ${t("alwaysAbout")}` : about,
-      }))}
-      wider={
-        service
+      // What each group covers is said once, over it.
+      answers={[
+        {
+          value: "once",
+          icon: IconCheck,
+          name: t(several ? "these" : "once"),
+          about: t("onceAbout"),
+        },
+      ]}
+      wider={[
+        {
+          title: about.title,
+          about: about.more,
+          answers: LONGER.map(({ value, icon }) => ({
+            value,
+            icon,
+            name: t(value),
+            about: value === "always" ? t("alwaysAbout") : undefined,
+          })),
+        },
+        ...(service
           ? [
-              {
-                title: about,
-                answers: longer.map(({ value, icon }) => ({
-                  value,
-                  icon,
-                  name: t(value),
-                  about: value === "always" ? t("alwaysAbout") : undefined,
-                })),
-              },
               {
                 title: t("everything", { service: service.name }),
                 about: t("everythingAbout", { service: service.name }),
-                answers: longer.map(({ value, icon }) => ({
+                answers: LONGER.map(({ value, icon }) => ({
                   value: `service.${value}` as const,
                   icon,
                   name: t(value),
@@ -324,8 +339,18 @@ function Longer({
                 })),
               },
             ]
-          : undefined
-      }
+          : []),
+        // Never for good from here: that is the autonomy of the instance.
+        {
+          title: t("whatever"),
+          about: t("whateverAbout"),
+          answers: LONGER.filter(({ value }) => value !== "always").map(({ value, icon }) => ({
+            value: `everything.${value}` as const,
+            icon,
+            name: t(value),
+          })),
+        },
+      ]}
     />
   );
 }

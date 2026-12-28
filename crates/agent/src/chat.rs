@@ -685,6 +685,7 @@ async fn answer_approval(
         approve,
         remember: Remember::Once,
         service: false,
+        everything: false,
         all: true,
     };
     match approvals::answer(db, link.scope(), id, answer, None).await {

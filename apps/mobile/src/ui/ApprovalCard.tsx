@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
-import { whatIsAsked, whyAsked, type Shown, type AskedService } from "@bragnan/client/asked";
+import { whatIsAsked, longerAbout, whyAsked, type Shown, type AskedService } from "@bragnan/client/asked";
 import type { ServerAsks } from "@bragnan/client/question";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
@@ -117,19 +117,26 @@ function ActionCard({ asked }: Asked) {
     );
   const several = asked.length > 1;
   const why = whyAsked(a.reason, a.reasonDetail);
+  const about = longerAbout(a.reason);
   const decide = async (
     approve: boolean,
     remember: "once" | (typeof LONGER)[number],
-    /** For everything of the connected service (ADR-0225). */
-    service = false,
+    /** This action, everything of its connected service (ADR-0225), or everything. */
+    covers: "action" | "service" | "everything" = "action",
   ) => {
-    setBusy(approve ? (service ? `service.${remember}` : remember) : "deny");
+    setBusy(approve ? (covers === "action" ? remember : `${covers}.${remember}`) : "deny");
     setError(false);
     try {
       const r = await unwrap(
         api.POST("/api/v1/approvals/{id}/decide", {
           params: { path: { id: a.id } },
-          body: { approve, remember, all: several, service },
+          body: {
+            approve,
+            remember,
+            all: several,
+            service: covers === "service",
+            everything: covers === "everything",
+          },
         }),
       );
       setStatus(r.status);
@@ -200,8 +207,8 @@ function ActionCard({ asked }: Asked) {
                   />
                 ))}
               </View>
-              <Note>{t(a.reason === "unknown_address" ? "anyAddress" : "sameAction")}</Note>
-              {a.service && a.reason !== "unknown_address" && (
+              <Note>{t(about)}</Note>
+              {a.service && about === "sameAction" && (
                 <>
                   <Label>{t("everything", { service: a.service.name })}</Label>
                   <View style={styles.row}>
@@ -213,7 +220,7 @@ function ActionCard({ asked }: Asked) {
                           label={t(remember)}
                           busy={busy === `service.${remember}`}
                           disabled={!!busy}
-                          onPress={() => void decide(true, remember, true)}
+                          onPress={() => void decide(true, remember, "service")}
                         />
                       ),
                     )}
@@ -225,6 +232,20 @@ function ActionCard({ asked }: Asked) {
                   </Note>
                 </>
               )}
+              <Label>{t("whatever")}</Label>
+              <View style={styles.row}>
+                {LONGER.filter((remember) => remember !== "always").map((remember) => (
+                  <Button
+                    key={remember}
+                    kind="plain"
+                    label={t(remember)}
+                    busy={busy === `everything.${remember}`}
+                    disabled={!!busy}
+                    onPress={() => void decide(true, remember, "everything")}
+                  />
+                ))}
+              </View>
+              <Note>{t("whateverAbout")}</Note>
             </>
           )}
         </>
