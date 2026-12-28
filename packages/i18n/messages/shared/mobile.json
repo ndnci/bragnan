@@ -19285,7 +19285,7 @@
       "foundIn": "有效：网站看到 {address}（{country}）",
       "seen": "网站看到 {address}",
       "seenIn": "网站看到 {address}（{country}）",
-      "checkedAt": "检查于{date}",
+      "checkedAt": "{date}检查",
       "never": "如果它停止工作，也不会改由服务器出去：您的助手会告诉您。",
       "status": {
         "unchecked": "未检查",

@@ -5834,7 +5834,7 @@
       "empty": "未连接任何密码管理器。",
       "onepassword": "1Password Connect",
       "items": "{count, plural, one {# 个项目} other {# 个项目}}",
-      "synced": "已于 {when} 同步",
+      "synced": "{when}已同步",
       "neverSynced": "尚未同步",
       "failed": "上次同步失败。",
       "sync": "立即同步",
@@ -8510,7 +8510,7 @@
     "checkOf": "检查 {name}",
     "remove": "移除 {name}",
     "removeConfirm": "移除 {name}？您的助手将不再使用它。其密钥仍保留在您的保险库中。",
-    "used": "使用于 {date}",
+    "used": "{date}使用",
     "keyIn": "密钥保存在您的保险库中，位于",
     "checked": {
       "ok": "{name} 响应并接受密钥",
@@ -9438,7 +9438,7 @@
       "unreachable": "无法访问"
     },
     "usedBy": "由 {name} 使用",
-    "lastUsed": "使用于 {date}",
+    "lastUsed": "{date}使用",
     "scopes": "权限：{scopes}",
     "help": {
       "mail": "该服务不再接受此连接。请对电子邮件账户使用“重新登录”。",
@@ -9756,7 +9756,7 @@
     "deleteBody": "草稿及其构建将被删除。如果您已安装，应用仍保持安装状态。",
     "build": {
       "title": "上次构建",
-      "intro": "已在沙盒中构建并测试于 {when}。",
+      "intro": "{when}已在沙盒中构建并测试。",
       "tests": "测试",
       "log": "编译器消息",
       "screenshot": "截图 {name}",
@@ -11032,8 +11032,8 @@
     },
     "empty": "暂无通讯录。请在上面连接一个，或提供手机导出的文件。",
     "count": "{count, plural, =0 {无联系人} one {# 个联系人} other {# 个联系人}}",
-    "synced": "读取于 {date}",
-    "given": "提供于 {date}",
+    "synced": "{date}读取",
+    "given": "{date}提供",
     "imported": "{count, plural, =0 {暂无联系人。} one {已读取 # 个联系人。} other {已读取 # 个联系人。}}",
     "status": {
       "ok": "正常",
@@ -11128,8 +11128,8 @@
     "empty": "尚无银行账户。请在上面连接您的银行。保存在银行网站上的文件适用于所有银行。",
     "accountsOf": "{name}的账户",
     "lineCount": "{count, plural, =0 {无行} one {# 行} other {# 行}}",
-    "read": "读取于 {date}",
-    "given": "提供于 {date}",
+    "read": "{date}读取",
+    "given": "{date}提供",
     "until": "权限有效期至 {date}",
     "status": {
       "ok": "运行中",
@@ -11987,7 +11987,7 @@
       "main_unresolved": "无地址",
       "other": "不正确"
     },
-    "checked": "检查于 {when}",
+    "checked": "{when}检查",
     "showRecords": "DNS 记录",
     "checkNow": "立即检查",
     "platform": {
@@ -12087,7 +12087,7 @@
     "disconnect": "断开连接",
     "disconnectConfirm": "断开 GitHub 帐户 {login} 的连接？Bragnan 会忘记其令牌，GitHub 会撤销该令牌。应用草稿将停止推送。",
     "disconnected": "GitHub 已断开连接",
-    "synced": "仓库检查于 {date}",
+    "synced": "{date}检查了仓库",
     "status": {
       "active": "已连接",
       "needs_reconnect": "重新连接"
@@ -12196,7 +12196,7 @@
         "diverged": "有人在 GitHub 上更改了分支：Bragnan 不会自行覆盖它。",
         "failed": "上次推送失败：原因如下。"
       },
-      "pushedLine": "修订版本 {revision} 于 {date} 推送",
+      "pushedLine": "修订版本 {revision} {date}推送",
       "notPushed": "尚未推送",
       "behind": "修订版本 {revision} 等待中",
       "open": "打开",
@@ -14670,7 +14670,7 @@
     "deleteSure": "消息、步骤和答案将被永久删除。仍在运行的内容将被停止。",
     "deleted": "私密对话已删除。",
     "left": "尚未删除的私密对话",
-    "when": "最后一条消息 {last}，删除于 {gone}",
+    "when": "最后一条消息 {last}，{gone}删除",
     "open": "再次打开"
   },
   "allRequests": {
@@ -14884,7 +14884,7 @@
     },
     "disk": {
       "title": "磁盘被什么占用",
-      "readAt": "测量于{ago}",
+      "readAt": "{ago}测量",
       "reading": "正在测量…",
       "never": "尚未测量",
       "again": "现在测量",
@@ -15230,7 +15230,7 @@
     "foundIn": "有效：网站看到 {address}（{country}）",
     "seen": "网站看到 {address}",
     "seenIn": "网站看到 {address}（{country}）",
-    "checkedAt": "检查于{date}",
+    "checkedAt": "{date}检查",
     "never": "如果它停止工作，也不会改由服务器出去：您的助手会告诉您。",
     "status": {
       "unchecked": "未检查",

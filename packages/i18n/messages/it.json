@@ -8510,7 +8510,7 @@
     "checkOf": "Verifica {name}",
     "remove": "Rimuovi {name}",
     "removeConfirm": "Rimuovere {name}? Il tuo assistente non la userà più. La sua chiave rimane nella tua cassaforte.",
-    "used": "Usata il {date}",
+    "used": "usata {date}",
     "keyIn": "Chiave conservata nella tua cassaforte, in",
     "checked": {
       "ok": "{name} risponde e accetta la chiave",

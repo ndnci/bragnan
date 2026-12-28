@@ -8510,7 +8510,7 @@
     "checkOf": "{name}を確認",
     "remove": "{name}を削除",
     "removeConfirm": "{name}を削除しますか？アシスタントはこれを使用しなくなります。キーは保管庫に残ります。",
-    "used": "使用日: {date}",
+    "used": "{date}に使用",
     "keyIn": "あなたの保管庫に保持されているキー（",
     "checked": {
       "ok": "{name} が応答し、キーを受け入れました",
@@ -11032,8 +11032,8 @@
     },
     "empty": "まだアドレス帳がありません。上から接続するか、スマートフォンがエクスポートするファイルを指定してください。",
     "count": "{count, plural, =0 {連絡先なし} one {# 件の連絡先} other {# 件の連絡先}}",
-    "synced": "読み取り日 {date}",
-    "given": "提供日 {date}",
+    "synced": "{date}に読み取り",
+    "given": "{date}に提供",
     "imported": "{count, plural, =0 {まだ連絡先はありません。} one {# 件の連絡先を読み取りました。} other {# 件の連絡先を読み取りました。}}",
     "status": {
       "ok": "正常",

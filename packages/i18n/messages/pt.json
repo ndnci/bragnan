@@ -8169,7 +8169,7 @@
     "intro": "Caixas de correio que o seu assistente pode pesquisar, ler e escrever rascunhos. Ele envia uma mensagem apenas após aprová-la.",
     "add": "Adicionar uma conta",
     "empty": "Nenhuma conta de e-mail ainda.",
-    "checked": "verificado em {date}",
+    "checked": "verificado {date}",
     "test": "Testar",
     "testOk": "Ambos os servidores responderam e aceitaram a palavra-passe.",
     "edit": "Editar",
@@ -9287,7 +9287,7 @@
     "added": "Servidor adicionado",
     "enabled": "Em uso",
     "check": "Verificar",
-    "checked": "verificado em {date}",
+    "checked": "verificado {date}",
     "remove": "Remover {name}",
     "removeConfirm": "Remover {name}? O seu assistente deixará de usar as suas ferramentas.",
     "tools": "{count, plural, =0 {Nenhuma ferramenta} one {# ferramenta} other {# ferramentas}}",
@@ -12087,7 +12087,7 @@
     "disconnect": "Desligar",
     "disconnectConfirm": "Desligar a conta do GitHub {login}? O Bragnan esquece o seu token e o GitHub revoga-o. Os rascunhos de aplicações deixam de ser enviados.",
     "disconnected": "GitHub desligado",
-    "synced": "Repositórios verificados em {date}",
+    "synced": "Repositórios verificados {date}",
     "status": {
       "active": "Ligado",
       "needs_reconnect": "Ligar novamente"
