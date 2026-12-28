@@ -459,12 +459,12 @@ pub fn read(name: &str, body: &str) -> Result<Value, String> {
     }
 }
 
-/// The way an answer proposes to go on (ADR-0230), if it does: `think`, `compare` or `research`.
+/// The way an answer proposes to go on (ADR-0230), if it does: `think`, `compare`, `research` or `automate`.
 pub fn advised(answer: &str) -> Option<&'static str> {
     let (_, view) = answer.rsplit_once("```view:advice\n")?;
     let (body, _) = view.split_once("\n```")?;
     let data = read("advice", body).ok()?;
-    ["think", "compare", "research"]
+    ["think", "compare", "research", "automate"]
         .into_iter()
         .find(|way| data["way"] == *way)
 }

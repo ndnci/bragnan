@@ -15,7 +15,7 @@ import { SEARCH_FROM } from "../Pick";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
 import { LimitsForm } from "./LimitsForm";
-import { useMayResearch, useModels, useUrgentRule, type Change, type Message } from "./message";
+import { useMay, useModels, useUrgentRule, type Change, type Message } from "./message";
 import { Text } from "@/ui/Text";
 
 export type Pane = "attach" | "more" | "thinking" | "model" | "budget";
@@ -47,7 +47,7 @@ export function More({
   const ts = useTranslations("shared.composer");
   const tk = useTranslations("shared.thinking");
   const tu = useTranslations("shared.urgent");
-  const mayResearch = useMayResearch();
+  const mayResearch = useMay("deep_research");
   const urgent = useUrgentRule();
   const { choice } = useModels(message.model);
   // Its content stays while it goes down.

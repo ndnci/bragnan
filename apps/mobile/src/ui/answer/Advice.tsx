@@ -5,7 +5,7 @@ import { useTranslations } from "use-intl";
 import { thinkingOff } from "@bragnan/client/thinking";
 import type { AdviceView, AdviceWay } from "@bragnan/client/views";
 import { closeNote, useChoices } from "@/phone";
-import { useFeature, useMayResearch, useModels } from "../composer/message";
+import { useFeature, useMay, useModels } from "../composer/message";
 import { Icon, type IconName } from "../icons";
 import { Button } from "../kit";
 import { CompareModels } from "../run/CompareModels";
@@ -13,15 +13,21 @@ import { useTheme } from "../theme";
 import { useAnswer } from "./context";
 import { Line, Small } from "./parts";
 
-const signs: Record<AdviceWay, IconName> = { think: "thinking", compare: "columns", research: "research" };
+const signs: Record<AdviceWay, IconName> = {
+  think: "thinking",
+  compare: "columns",
+  research: "research",
+  automate: "repeat",
+};
 
 /** Whether `way` can be taken now: the model, the role or an administrator may have changed since it was written. */
 function useOpen(way: AdviceWay): boolean {
   const { choice } = useModels(null);
   const compares = useFeature("compare_models");
-  const researches = useMayResearch();
+  const researches = useMay("deep_research");
+  const automates = useMay("automations");
   if (way === "think") return thinkingOff(choice, null, "deep") === null;
-  return way === "compare" ? compares : researches;
+  return { compare: compares, research: researches, automate: automates }[way];
 }
 
 export function Advice({ way, why }: AdviceView) {
@@ -39,7 +45,9 @@ export function Advice({ way, why }: AdviceView) {
     return null;
   const go = () => {
     if (way === "compare") return setComparing(true);
-    ask(t(`${way}.message`), way === "think" ? { thinking: "deep" } : { research: true });
+    if (way === "think") return ask(t("think.message"), { thinking: "deep" });
+    if (way === "research") return ask(t("research.message"), { research: true });
+    ask(t("automate.message"));
   };
   return (
     <View accessibilityLabel={t("title")} style={[styles.card, { borderColor: theme.line }]}>

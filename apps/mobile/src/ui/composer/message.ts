@@ -143,10 +143,10 @@ export function useFeature(id: string): boolean {
   return me.data?.features?.includes(id) ?? false;
 }
 
-/** Whether the role of the person has deep research; the instance decides, this only shows it. */
-export function useMayResearch(): boolean {
+/** Whether the role of the person has this; the instance decides, this only shows it. */
+export function useMay(capability: "deep_research" | "automations"): boolean {
   const api = useApi();
   const { instance } = useApp();
   const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
-  return me.data?.role?.capabilities.includes("deep_research") ?? false;
+  return me.data?.role?.capabilities.includes(capability) ?? false;
 }

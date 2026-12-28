@@ -262,6 +262,7 @@ fn advised(answer: &str, request: &str, talking: bool) -> Option<String> {
         ("think", false) => "To let it think longer: bragnan ask --think deep MESSAGE".to_owned(),
         ("research", true) => "For a deep research: /deep, then your message".to_owned(),
         ("research", false) => "For a deep research: bragnan ask --deep MESSAGE".to_owned(),
+        ("automate", _) => "To have it come by itself: ask for it, with a day and an hour".to_owned(),
         _ => format!(
             "To ask other models: bragnan requests compare {} --model NAME",
             things::tail(request)
@@ -789,6 +790,18 @@ pub async fn chat(client: &mut Client, store: &Store, with: With, ink: Ink) -> R
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn each_advice_says_how_to_follow_it_here() {
+        let told = |way: &str| {
+            let answer =
+                format!("Sunny.\n\n```view:advice\n{{\"way\": \"{way}\", \"why\": \"It helps.\"}}\n```");
+            advised(&answer, "0193", true).unwrap_or_default()
+        };
+        assert!(told("think").contains("/think deep") && told("research").contains("/deep"));
+        assert!(told("compare").contains("requests compare"));
+        assert!(told("automate").contains("a day and an hour"));
+    }
 
     #[test]
     fn a_model_that_ends_says_when() {

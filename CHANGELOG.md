@@ -27,6 +27,12 @@ its Conventional Commits.
 - **Fixed:** an empty **Answer** card could show while Bragnan was still working. Some models send a line break before they act or think, and it was
   taken for the beginning of the answer. The card now comes with the first word.
 
+### What you ask again and again can come by itself
+- When you ask for nearly the same thing on three different days (the weather, a rate, a summary), Bragnan proposes under its answer to do it by itself.
+  One button, then you choose the day and the hour, and approve before it starts. It proposes this once for the same thing, and not when one of your
+  automations does it already. The switch is the one of advice: **My Bragnan → Assistant → Advice**.
+  ([Advice](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md#advice))
+
 ## 0.23.0 — 2026-12-28
 
 ### Bragnan tells you what would help

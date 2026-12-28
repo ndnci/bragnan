@@ -3257,6 +3257,11 @@
       "about": "Daha çok kaynakla çok daha uzun bir çalışma.",
       "message": "Bu konuda derin araştırma yap."
     },
+    "automate": {
+      "action": "Kendiliğinden yapsın",
+      "about": "Günü ve saati siz seçer, başlamadan önce onaylarsınız.",
+      "message": "Bunu bir otomasyon yap, kendiliğinden gelsin. Bir gün ve saat öner."
+    },
     "urgent": {
       "said": "Aceleniz mi var? Bu istek diğerlerinin önüne geçebilir.",
       "action": "Öne geçsin",
@@ -3264,7 +3269,7 @@
     },
     "setting": {
       "title": "Öneriler",
-      "about": "Bragnan bildiğinizden fazlasını yapabilir. Yararı olacağında daha uzun düşünmeyi, başka modellere sormayı, derin araştırma başlatmayı veya bir isteği öne geçirmeyi önerir. Siz basana kadar hiçbir şey olmaz ve art arda beşini kullanmazsanız bir ay boyunca durur.",
+      "about": "Bragnan bildiğinizden fazlasını yapabilir. Yararı olacağında daha uzun düşünmeyi, başka modellere sormayı, derin araştırma başlatmayı veya bir isteği öne geçirmeyi önerir. Siz basana kadar hiçbir şey olmaz ve art arda beşini kullanmazsanız bir ay boyunca durur. Tekrar tekrar istenen şeyi kendiliğinden yapmayı da önerir.",
       "label": "Yararı olacağında bana öneride bulun"
     }
   },
@@ -13846,7 +13851,7 @@
       },
       "feature_advice": {
         "name": "Yanıtın altındaki öneriler",
-        "about": "Yararı olacağında Bragnan daha uzun düşünmeyi, başka modellere sormayı, derin araştırma başlatmayı veya acil bir isteği öne geçirmeyi önerir. Kararı kişi verir ve bunu kendisi için kapatabilir.",
+        "about": "Yararı olacağında Bragnan daha uzun düşünmeyi, başka modellere sormayı, derin araştırma başlatmayı veya acil bir isteği öne geçirmeyi önerir. Kararı kişi verir ve bunu kendisi için kapatabilir. Tekrar tekrar istenen şeyi kendiliğinden yapmayı da önerir.",
         "value_on": "Açık: insanlara öneride bulunulur, kararı onlar verir",
         "value_off": "Kapalı: hiçbir şey önerilmez"
       },

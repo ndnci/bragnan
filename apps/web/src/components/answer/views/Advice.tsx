@@ -2,7 +2,7 @@
 
 import { thinkingOff } from "@bragnan/client/thinking";
 import type { AdviceView, AdviceWay } from "@bragnan/client/views";
-import { IconBulb, IconColumns3, IconSearch, type Icon } from "@tabler/icons-react";
+import { IconBulb, IconColumns3, IconRepeat, IconSearch, type Icon } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCan, useOffered } from "@/lib/access";
 import { useModelChoice } from "@/lib/api";
@@ -13,15 +13,21 @@ import { useCurrentWorkspace } from "../../WorkspaceIcon";
 import { useAnswer } from "../context";
 import { Line } from "./parts";
 
-const signs: Record<AdviceWay, Icon> = { think: IconBulb, compare: IconColumns3, research: IconSearch };
+const signs: Record<AdviceWay, Icon> = {
+  think: IconBulb,
+  compare: IconColumns3,
+  research: IconSearch,
+  automate: IconRepeat,
+};
 
 /** Whether `way` can be taken now: the model, the role or an administrator may have changed since it was written. */
 function useOpen(way: AdviceWay): boolean {
   const choice = useModelChoice(choicePlace(useCurrentWorkspace()), way === "think").data;
   const compares = useOffered("compare_models");
   const researches = useCan("deep_research");
+  const automates = useCan("automations");
   if (way === "think") return thinkingOff(choice, null, "deep") === null;
-  return way === "compare" ? compares : researches;
+  return { compare: compares, research: researches, automate: automates }[way];
 }
 
 /**
@@ -37,7 +43,9 @@ export function Advice({ way, why }: AdviceView) {
   if (!ask || over || !open) return null;
   const go = () => {
     if (way === "compare") return openCompare(id);
-    ask(t(`${way}.message`), way === "think" ? { thinking: "deep" } : { research: true });
+    if (way === "think") return ask(t("think.message"), { thinking: "deep" });
+    if (way === "research") return ask(t("research.message"), { research: true });
+    ask(t("automate.message"));
   };
   return (
     <AdviceCard

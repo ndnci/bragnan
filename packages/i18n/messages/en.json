@@ -3257,6 +3257,11 @@
       "about": "Much longer work, with more sources.",
       "message": "Do a deep research on this."
     },
+    "automate": {
+      "action": "Do it by itself",
+      "about": "You choose the day and the hour, and approve before it starts.",
+      "message": "Make this an automation, so that it comes by itself. Propose a day and an hour."
+    },
     "urgent": {
       "said": "In a hurry? This request can go before your others.",
       "action": "Let it go first",
@@ -3264,7 +3269,7 @@
     },
     "setting": {
       "title": "Advice",
-      "about": "Bragnan can do more than you may know. When it would help, it proposes to think longer, to ask other models, to start a deep research, or to let a request go first. Nothing happens until you press, and it stops for a month when you leave five in a row.",
+      "about": "Bragnan can do more than you may know. When it would help, it proposes to think longer, to ask other models, to start a deep research, or to let a request go first. Nothing happens until you press, and it stops for a month when you leave five in a row. It also proposes to do by itself what is asked for again and again.",
       "label": "Advise me when it would help"
     }
   },
@@ -13846,7 +13851,7 @@
       },
       "feature_advice": {
         "name": "Advice under an answer",
-        "about": "When it would help, Bragnan proposes to think longer, to ask other models, to start a deep research, or to let an urgent request go first. The person decides, and can turn it off for themselves.",
+        "about": "When it would help, Bragnan proposes to think longer, to ask other models, to start a deep research, or to let an urgent request go first. The person decides, and can turn it off for themselves. It also proposes to do by itself what is asked for again and again.",
         "value_on": "On: people are advised, and decide",
         "value_off": "Off: nothing is proposed"
       },

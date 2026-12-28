@@ -3257,6 +3257,11 @@
       "about": "Ett mycket längre arbete, med fler källor.",
       "message": "Gör en djup forskning om det här."
     },
+    "automate": {
+      "action": "Gör det av sig självt",
+      "about": "Du väljer dag och tid och godkänner innan det börjar.",
+      "message": "Gör en automatisering av det här, så att det kommer av sig självt. Föreslå en dag och en tid."
+    },
     "urgent": {
       "said": "Har du bråttom? Den här förfrågan kan gå före dina andra.",
       "action": "Låt den gå först",
@@ -3264,7 +3269,7 @@
     },
     "setting": {
       "title": "Råd",
-      "about": "Bragnan kan mer än du kanske vet. När det kan hjälpa föreslår den att tänka längre, att fråga andra modeller, att starta en djup forskning eller att låta en förfrågan gå först. Inget händer förrän du trycker, och den slutar i en månad när du låter fem i rad vara.",
+      "about": "Bragnan kan mer än du kanske vet. När det kan hjälpa föreslår den att tänka längre, att fråga andra modeller, att starta en djup forskning eller att låta en förfrågan gå först. Inget händer förrän du trycker, och den slutar i en månad när du låter fem i rad vara. Den föreslår också att på egen hand göra det som efterfrågas om och om igen.",
       "label": "Ge mig råd när det kan hjälpa"
     }
   },
@@ -13846,7 +13851,7 @@
       },
       "feature_advice": {
         "name": "Råd under ett svar",
-        "about": "När det kan hjälpa föreslår Bragnan att tänka längre, att fråga andra modeller, att starta en djup forskning eller att låta en brådskande förfrågan gå först. Personen bestämmer, och kan stänga av det för sig själv.",
+        "about": "När det kan hjälpa föreslår Bragnan att tänka längre, att fråga andra modeller, att starta en djup forskning eller att låta en brådskande förfrågan gå först. Personen bestämmer, och kan stänga av det för sig själv. Den föreslår också att på egen hand göra det som efterfrågas om och om igen.",
         "value_on": "På: folk får råd och bestämmer själva",
         "value_off": "Av: inget föreslås"
       },
