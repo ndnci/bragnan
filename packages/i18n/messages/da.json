@@ -14973,6 +14973,7 @@
       "agent_import_undo": "Fjerner, hvad en import bragte",
       "automations_care": "Leder efter automationer at forbedre",
       "automations_care_one": "Ser over en automation",
+      "automations_program": "Kører programmet for en automatisering ved siden af et værksted",
       "backups_make": "Sikkerhedskopierer et medlems data",
       "backups_restore": "Gendanner et medlems sikkerhedskopi",
       "apps_publications_check": "Spørger kataloget, hvad det besluttede",

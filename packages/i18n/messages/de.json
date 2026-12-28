@@ -14973,6 +14973,7 @@
       "agent_import_undo": "Entfernen von dem, was ein Import gebracht hat",
       "automations_care": "Suche nach zu verbessernden Automatisierungen",
       "automations_care_one": "Überwachung einer Automatisierung",
+      "automations_program": "Das Programm einer Automatisierung neben einer Werkstatt ausführen",
       "backups_make": "Sichern der Daten eines Mitglieds",
       "backups_restore": "Wiederherstellen eines Backups eines Mitglieds",
       "apps_publications_check": "Den Katalog fragen, was er entschieden hat",

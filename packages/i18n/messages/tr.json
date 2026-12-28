@@ -14973,6 +14973,7 @@
       "agent_import_undo": "Bir içe aktarmanın getirdikleri geri alınıyor",
       "automations_care": "İyileştirilecek otomasyonlar aranıyor",
       "automations_care_one": "Bir otomasyonu gözden geçirme",
+      "automations_program": "Bir atölyenin yanında bir otomasyonun programını çalıştırma",
       "backups_make": "Bir üyenin verileri yedekleniyor",
       "backups_restore": "Bir üyenin yedeği geri yükleniyor",
       "apps_publications_check": "Kataloğa ne karar verdiğini sorma",

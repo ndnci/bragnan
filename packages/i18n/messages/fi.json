@@ -14973,6 +14973,7 @@
       "agent_import_undo": "Poistetaan tuonnin tuomat tiedot",
       "automations_care": "Etsitään parannettavia automaatioita",
       "automations_care_one": "Automaation tarkkailu",
+      "automations_program": "Automaatio-ohjelman suorittaminen verstaan ohella",
       "backups_make": "Varmuuskopioidaan jäsenen tiedot",
       "backups_restore": "Palautetaan jäsenen varmuuskopio",
       "apps_publications_check": "Kysytään luettelolta, mitä se päätti",

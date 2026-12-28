@@ -14973,6 +14973,7 @@
       "agent_import_undo": "Taking away what an import brought",
       "automations_care": "Looking for automations to improve",
       "automations_care_one": "Looking over an automation",
+      "automations_program": "Running the program of an automation beside a workshop",
       "backups_make": "Backing up a member's data",
       "backups_restore": "Putting a member's backup back",
       "apps_publications_check": "Asking the catalog what it decided",

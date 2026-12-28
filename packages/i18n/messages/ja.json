@@ -14973,6 +14973,7 @@
       "agent_import_undo": "インポートで取り込んだものを取り除いています",
       "automations_care": "改善すべき自動化を探す",
       "automations_care_one": "自動化の見守り",
+      "automations_program": "工房のそばで自動化のプログラムを実行します",
       "backups_make": "メンバーのデータをバックアップしています",
       "backups_restore": "メンバーのバックアップを復元しています",
       "apps_publications_check": "カタログに問い合わせて、その判断を確認中",

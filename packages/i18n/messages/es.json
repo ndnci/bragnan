@@ -14973,6 +14973,7 @@
       "agent_import_undo": "Eliminando lo que una importación trajo",
       "automations_care": "Buscando automatizaciones para mejorar",
       "automations_care_one": "Revisando una automatización",
+      "automations_program": "Ejecutar el programa de una automatización junto a un taller",
       "backups_make": "Haciendo una copia de seguridad de los datos de un miembro",
       "backups_restore": "Restaurando la copia de seguridad de un miembro",
       "apps_publications_check": "Preguntando al catálogo qué decidió",

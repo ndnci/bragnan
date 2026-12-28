@@ -14973,6 +14973,7 @@
       "agent_import_undo": "Annulation de ce qu’une importation a apporté",
       "automations_care": "Recherche d’automatisations à améliorer",
       "automations_care_one": "Examen d’une automatisation",
+      "automations_program": "Exécution du programme d’une automatisation à côté d’un atelier",
       "backups_make": "Sauvegarde des données d’un membre",
       "backups_restore": "Restauration de la sauvegarde d’un membre",
       "apps_publications_check": "Demander au catalogue ce qu’il a décidé",

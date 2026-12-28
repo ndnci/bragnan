@@ -14973,6 +14973,7 @@
       "agent_import_undo": "移除导入带来的内容",
       "automations_care": "寻找需要改进的自动化",
       "automations_care_one": "查看自动化",
+      "automations_program": "在工坊旁运行自动化程序",
       "backups_make": "备份成员数据",
       "backups_restore": "恢复成员备份",
       "apps_publications_check": "询问目录它决定了什么",
