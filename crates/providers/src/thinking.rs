@@ -130,7 +130,7 @@ impl ProviderKind {
     pub fn lists_thinking(self) -> bool {
         matches!(
             self,
-            ProviderKind::Openrouter | ProviderKind::Anthropic | ProviderKind::Chatgpt
+            ProviderKind::Openrouter | ProviderKind::Vercel | ProviderKind::Anthropic | ProviderKind::Chatgpt
         )
     }
 }
@@ -139,6 +139,7 @@ impl ProviderKind {
 pub(crate) fn listed(kind: ProviderKind, m: &Value) -> Option<Thinks> {
     match kind {
         ProviderKind::Openrouter => openrouter(m),
+        ProviderKind::Vercel => vercel(m),
         ProviderKind::Anthropic => anthropic(m),
         ProviderKind::Chatgpt => chatgpt(m),
         _ => None,
@@ -188,6 +189,30 @@ fn openrouter(m: &Value) -> Option<Thinks> {
         _ => None,
     };
     Some(Thinks::new(levels, usual))
+}
+
+/// vercel.com/docs/ai-gateway/models-and-providers, `reasoning_options`: the efforts a model takes, whether it can be
+/// told not to think, and whether it takes a number of tokens, which is not asked of any model here. What it does when
+/// nothing is asked is not said.
+fn vercel(m: &Value) -> Option<Thinks> {
+    let options = m
+        .get("reasoning_options")
+        .and_then(Value::as_array)
+        .filter(|o| !o.is_empty());
+    let Some(options) = options else {
+        // Some that think say nothing of what can be chosen: nothing is known of them.
+        let tags = m.get("tags").and_then(Value::as_array)?;
+        return (!tags.iter().any(|t| t == "reasoning")).then(Thinks::default);
+    };
+    let of = |kind: &str| options.iter().find(|o| o["type"] == kind);
+    let mut levels = of("effort").map(|o| words(&o["values"])).unwrap_or_default();
+    if of("toggle").is_some() {
+        if levels.is_empty() {
+            levels.push(Level::On);
+        }
+        levels.push(Level::None);
+    }
+    Some(Thinks::new(levels, None))
 }
 
 /// platform.claude.com/docs/en/api/models/list and .../build-with-claude/effort. A model that thinks only when
@@ -388,6 +413,41 @@ mod tests {
             listed(ProviderKind::Groq, &json!({"reasoning": {"mandatory": false}})),
             None
         );
+    }
+
+    /// The entries are those of the list of Vercel on 2026-12-28.
+    #[test]
+    fn vercel_says_it_with_its_options() {
+        let vercel = |m: Value| listed(ProviderKind::Vercel, &m);
+        let with = |options: Value| asked(&vercel(json!({ "reasoning_options": options })).unwrap());
+        // DeepSeek V4.1 Flash.
+        assert_eq!(
+            with(json!([{"type": "toggle"}, {"type": "effort", "values": ["none", "low", "high", "max"]}])),
+            (Some(Level::None), Some(High))
+        );
+        // Claude Sonnet 5.6: it cannot be told not to think.
+        assert_eq!(
+            with(json!([{"type": "effort", "values": ["low", "medium", "high", "xhigh", "max"]}])),
+            (Some(Low), Some(High))
+        );
+        // Gemini 3 Flash: "none" is not one of its efforts, and it can be told not to think.
+        assert_eq!(
+            with(
+                json!([{"type": "toggle"}, {"type": "effort", "values": ["minimal", "low", "medium", "high"]}])
+            ),
+            (Some(Level::None), Some(High))
+        );
+        // On or off, nothing between.
+        assert_eq!(
+            with(json!([{"type": "toggle"}, {"type": "budget_tokens", "min": 1024}])),
+            (Some(Level::None), Some(On))
+        );
+        // Nothing but a number of tokens.
+        assert_eq!(with(json!([{"type": "budget_tokens"}])), (None, None));
+        // It never thinks; it thinks and nothing more is said; nothing is said at all.
+        assert_eq!(vercel(json!({"tags": ["tool-use"]})), Some(Thinks::default()));
+        assert_eq!(vercel(json!({"tags": ["reasoning"]})), None);
+        assert_eq!(vercel(json!({"id": "a"})), None);
     }
 
     #[test]

@@ -279,6 +279,16 @@ pub(crate) fn body(kind: ProviderKind, req: &ChatRequest) -> Value {
             None => {}
         }
     }
+    // vercel.com/docs/ai-gateway: the same field. Not every model that can be told not to think has "none" among its efforts.
+    if kind == ProviderKind::Vercel {
+        match req.thinking {
+            _ if req.brief => b["reasoning"] = json!({ "enabled": false }),
+            Some(Level::None) => b["reasoning"] = json!({ "enabled": false }),
+            Some(Level::On) => b["reasoning"] = json!({ "enabled": true }),
+            Some(level) => b["reasoning"] = json!({ "effort": level.word() }),
+            None => {}
+        }
+    }
     if !req.tools.is_empty() {
         b["tools"] = Value::Array(
             req.tools
