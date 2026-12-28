@@ -55,6 +55,13 @@
 
 Bragnanは、あなたが自分でホストするアシスタントです。あなたにとって重要なことを覚え、あなたのファイル、タスク、カレンダー、メールを扱い、外部に影響を及ぼす何かを行う前には必ず確認を求めます。1台のLinuxサーバー上でDockerを使って動作し、あなたのデータはあなたのPostgreSQLとボリュームに保存し、あなたが接続するモデルプロバイダー（自分自身のキーを使うホスト型、または自分のハードウェア上のOllama）と通信します。Bragnanは、あなたやあなたの行動に関する情報を開発者に送信することは一切ありません。もしあなたが同意すれば、週に一度、新たなインストールが1つ存在することを開発者に通知します。その内容は、[ランダムな番号とそのバージョン](docs/operations/install-count.md)のみで、他には何も送信しません。
 
+<!-- from a767f3b6ffd7 -->
+## 30秒でご覧ください
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bragnanの動画を視聴する：球体とそのホログラムが動作している様子（30秒、音声付き）" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## クイックスタート
 

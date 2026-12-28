@@ -62,6 +62,13 @@ matériel. Il n’envoie rien sur vous ou ce que vous faites à ses créateurs. 
 leur indique une fois par semaine qu’une installation supplémentaire existe : [un nombre aléatoire et sa
 version](docs/operations/install-count.md), rien d’autre.
 
+<!-- from a767f3b6ffd7 -->
+## Voyez-le en 30 secondes
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Regardez la vidéo de Bragnan : la sphère et son hologramme en action, 30 secondes, avec du son" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## Démarrage rapide
 

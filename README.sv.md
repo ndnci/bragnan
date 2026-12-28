@@ -62,6 +62,13 @@ hårdvara. Den skickar inget om dig eller vad du gör till dem som skapat den. O
 berättar den en gång i veckan att ytterligare en installation finns: [ett slumpmässigt nummer och dess
 version](docs/operations/install-count.md), inget annat.
 
+<!-- from a767f3b6ffd7 -->
+## Se det på 30 sekunder
+
+<p align="center">
+  <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Se videon med Bragnan: sfären och dess hologram i arbete, 30 sekunder, med ljud" width="800"></a>
+</p>
+
 <!-- from a87c3da18d78 -->
 ## Snabbstart
 
