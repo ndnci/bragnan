@@ -69,21 +69,28 @@ version](docs/operations/install-count.md), rien d’autre.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Regardez la vidéo de Bragnan : la sphère et son hologramme en action, 30 secondes, avec du son" width="800"></a>
 </p>
 
-<!-- from a87c3da18d78 -->
+<!-- from a2811940f50b -->
 ## Démarrage rapide
 
-**[Essayez la démo](https://docs.bragnan.com/demo/)** d’abord, dans votre navigateur : l’interface réelle avec des données fictives, rien à installer.
+**[Essayez la démo](https://docs.bragnan.com/demo/)** d’abord, dans votre navigateur : la vraie interface avec
+des données fictives, rien à installer.
 
-**Vous préférez ne pas gérer de serveur ?** [Bragnan Cloud](https://www.bragnan.com) est l’hébergement géré de ce même logiciel open-source : installé, mis à jour et sauvegardé pour vous. L’auto-hébergement reste gratuit et complet ; rien dans ce dépôt ne dépend du service hébergé.
+**Vous préférez ne pas lancer de serveur ?** [Bragnan Cloud](https://www.bragnan.com) est l’hébergement géré de ce
+même logiciel open source : installé, mis à jour et sauvegardé pour vous. L’auto-hébergement reste gratuit et
+complet ; rien dans ce dépôt ne dépend du service hébergé.
 
-**Essayez-le en une commande**, avec Docker sur n’importe quelle machine : PostgreSQL, l’API, le worker et l’application web dans un seul conteneur, le tout dans un seul volume.
+**Essayez-le en une commande**, avec Docker sur n’importe quelle machine : PostgreSQL, l’API, le worker et
+l’app web dans un seul conteneur, le tout dans un seul volume.
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-Ouvrez ensuite `http://localhost:3000`. Voir [Conteneur tout-en-un](docs/operations/all-in-one.md).
+Ouvrez ensuite `http://localhost:3000`. Voir [Tout dans un conteneur](docs/operations/all-in-one.md).
+
+**Sur votre propre PC**, sans serveur à louer : [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) ou [Linux](docs/operations/install-linux.md).
 
 **Sur un serveur, avec votre domaine et HTTPS :**
 
@@ -93,27 +100,34 @@ curl -fsSL https://get.bragnan.com | sudo bash
 
 <details><summary>get.bragnan.com ne répond pas ?</summary>
 
-Le même installateur, directement depuis la dernière version sur GitHub :
+Le même installateur, directement depuis la dernière version publiée sur GitHub :
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com redirige uniquement vers ce fichier, et l’installateur se vérifie lui-même par rapport aux `SHA256SUMS` de la version de toute façon.
+get.bragnan.com redirige seulement vers ce fichier, et l’installateur se vérifie lui-même par rapport au
+`SHA256SUMS` de la version publiée dans tous les cas.
 </details>
 
-L’installateur demande le domaine, vérifie la machine, propose d’installer Docker s’il manque, s’installe à côté de ce qui tourne déjà, obtient un certificat, crée le premier administrateur et se termine sur l’adresse à ouvrir. Vous préférez vérifier avant d’exécuter ? Le [guide d’installation](https://docs.bragnan.com/operations/install) montre comment vérifier d’abord le script et sa signature, ainsi que chaque option (`check` se contente de regarder ; `--dry-run` montre ce qu’il ferait).
+L’installateur demande le domaine, vérifie la machine, propose d’installer Docker s’il manque,
+s’installe à côté de ce qui tourne déjà là, obtient un certificat, crée le premier administrateur
+et termine sur l’adresse à ouvrir. Vous préférez vérifier avant de lancer ? Le
+[guide d’installation](https://docs.bragnan.com/operations/install) montre comment vérifier d’abord le script
+et sa signature, ainsi que chaque option (`check` se contente de regarder ; `--dry-run` montre ce qu’il ferait).
 
 | | Un conteneur | Installateur |
 |---|---|---|
-| Besoins | tout moteur de conteneur | Linux, Docker avec Compose (proposé) |
-| HTTPS | votre proxy ou plateforme | Caddy, ou votre proxy |
-| Sandbox de code, navigateur, voix | non | oui |
+| Prérequis | n’importe quel moteur de conteneurs | Linux, Docker avec Compose (proposé) |
+| HTTPS | votre proxy ou votre plateforme | Caddy, ou votre proxy |
+| Bac à sable de code, navigateur, voix | non | oui |
 | Services durcis un par un | non | oui |
 
-Les modèles pour **Coolify**, **Dokploy** et **OpenShip** se trouvent dans [`deploy/platforms`](deploy/platforms) : voir [le guide des plateformes](docs/operations/platforms.md).
+Des modèles pour **Coolify**, **Dokploy** et **OpenShip** se trouvent dans
+[`deploy/platforms`](deploy/platforms) : voir [le guide des plateformes](docs/operations/platforms.md).
 
-Au repos, les quatre services utilisent ensemble environ 150 Mio de mémoire ; voir [Utilisation des ressources](docs/operations/resources.md) pour les mesures au repos et en charge.
+Au repos, les quatre services utilisent ensemble environ 150 MiB de mémoire vive ; voir
+[Utilisation des ressources](docs/operations/resources.md) pour des mesures au repos et sous charge.
 
 <!-- from a79f434873e9 -->
 ## Passer d’un autre assistant

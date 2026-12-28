@@ -13,11 +13,16 @@ Avec Docker (ou Podman), sur n’importe quelle machine, un seul conteneur conti
 l’API, le worker et l’application web, et toutes les données sont dans un seul volume :
 
 ```sh
-docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/<owner>/bragnan
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/<owner>/bragnan
 docker exec -it bragnan bragnan admin create --email vous@example.org --name "Votre nom"
 ```
 
 Ouvrez `http://localhost:3000` et connectez-vous.
+
+## Sur votre ordinateur
+
+Votre Bragnan peut vivre sur votre PC, sans louer de serveur : voir [Windows](../../operations/install-windows.md),
+[Mac](../../operations/install-mac.md) ou [Linux](../../operations/install-linux.md) (en anglais). Il répond quand le PC est allumé.
 
 ## Sur un serveur, avec votre domaine
 

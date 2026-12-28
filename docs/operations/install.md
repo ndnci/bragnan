@@ -1,5 +1,19 @@
 # Installing Bragnan
 
+Where do you want to install it?
+
+<!-- tabs -->
+
+- **Server or VPS**
+- [Windows](install-windows.md)
+- [Mac](install-mac.md)
+- [Linux computer](install-linux.md)
+- [Coolify, Dokploy…](platforms.md)
+
+<!-- /tabs -->
+
+On a server, or a VPS you rent, Bragnan answers at any hour, from your phone and your computers, at an address of yours.
+
 `install.sh` installs Bragnan on a Linux server, then updates it, backs it up, restores it and
 removes it. It uses the production [Compose file](docker-compose.md); this page covers the
 installer, and that page covers what runs. To only try Bragnan, the
@@ -143,7 +157,7 @@ changing anything if one fails:
 
 | Check | Stops when | Warns when |
 |---|---|---|
-| System | not Linux (macOS is allowed, untested) or not amd64/arm64 | |
+| System | not Linux ([Windows](install-windows.md) and [Mac](install-mac.md) have their own way), or not amd64/arm64 | WSL without systemd |
 | Memory, processors, disk | under 1.5 GB of memory or 2 GB free | under 4 GB, 2 cores, 10 GB |
 | Docker, Compose | missing, not answering, Compose older than 2.20, after the offer to install them | |
 | Install directory | not empty and not a Bragnan install | |

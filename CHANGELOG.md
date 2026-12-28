@@ -6,7 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Bragnan on your own computer
+- **The documentation says how to install Bragnan on a PC**: one page each for Windows, macOS and Linux beside the one for a server, with what is included or not,
+  and what happens when the computer sleeps. ([Installing](https://github.com/ndnci/bragnan/blob/main/docs/operations/install.md))
+- The installer recognises WSL, macOS and Git Bash, and says what to do there instead of stopping halfway.
+- **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
+- The menu of the documentation is sorted by subject.
 
 ## 0.24.0 — 2026-12-28
 

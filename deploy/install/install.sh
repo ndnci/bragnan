@@ -42,6 +42,18 @@ DOCS_URL="@DOCS_URL@"
 # Everything from here to the last line is one block: the shell reads all of it before it runs any of
 # it. curl has then written the whole script, and an update may replace this file while it runs.
 {
+  # Before anything else: the tools of these systems are not those this script is written for.
+  case "$(uname -s)" in
+    Darwin)
+      echo "error: this installer is for Linux. A Mac runs Bragnan in one container, with Docker Desktop:" >&2
+      echo "       $DOCS_URL/operations/install-mac" >&2
+      exit 1 ;;
+    MINGW* | MSYS* | CYGWIN*)
+      echo "error: this installer is for Linux. On Windows, run it in WSL, or use Docker Desktop:" >&2
+      echo "       $DOCS_URL/operations/install-windows" >&2
+      exit 1 ;;
+  esac
+
   if [ ! -f "${BASH_SOURCE[0]:-}" ] && [ -z "${BRAGNAN_INSTALLER_REEXEC:-}" ]; then
     case "$INSTALLER_VERSION$RELEASE_BASE_DEFAULT" in
       *@*) echo "error: this copy of the installer is not from a release: save it to a file and run it" >&2; exit 1 ;;
@@ -974,6 +986,9 @@ project_taken() { # name: containers or volumes of that compose project that are
   return 1
 }
 
+# The Linux of a Windows PC. sudo and curl | bash lose the variables of WSL: the kernel says it.
+in_wsl() { case $(uname -r) in *microsoft* | *Microsoft*) return 0 ;; *) return 1 ;; esac; }
+
 preflight() { # sets the port, the project and the TLS choice
   step "Looking at this machine"
   local os arch
@@ -981,7 +996,6 @@ preflight() { # sets the port, the project and the TLS choice
   arch="$(uname -m)"
   case "$os" in
     Linux) ok "Linux${D} $(. /etc/os-release 2>/dev/null && echo "${PRETTY_NAME:-}")${N}" ;;
-    Darwin) warn "macOS is not tested; Docker Desktop should work, but nothing promises it" ;;
     *) die "unsupported system: $os (Bragnan runs on Linux with Docker)" ;;
   esac
   case "$arch" in
@@ -989,6 +1003,14 @@ preflight() { # sets the port, the project and the TLS choice
     *) die "unsupported processor: $arch (images exist for amd64 and arm64)" ;;
   esac
   ok "processor $arch"
+  if in_wsl; then
+    case "$(uname -r)" in
+      *WSL2* | *microsoft-standard*) ok "Windows, in WSL 2" ;;
+      *) fail "this is WSL 1, where Docker does not run: in PowerShell, wsl --set-version ${WSL_DISTRO_NAME:-<name>} 2" ;;
+    esac
+    [ -d /run/systemd/system ] ||
+      fail "systemd is off in this Linux, and Docker needs it: write [boot] then systemd=true in /etc/wsl.conf, run wsl --shutdown in PowerShell, and open this Linux again"
+  fi
 
   local mem_kb cpus avail_kb where
   mem_kb="$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo 2>/dev/null || echo 0)"
@@ -3439,7 +3461,13 @@ summary() {
   case "$url" in
     "http://127.0.0.1:$(env_get BRAGNAN_HTTP_PORT)" | "http://localhost:$(env_get BRAGNAN_HTTP_PORT)")
       say ""
-      say "  ${D}From another computer: ssh -L $(env_get BRAGNAN_HTTP_PORT):127.0.0.1:$(env_get BRAGNAN_HTTP_PORT) <you>@<this server>, then open $url${N}"
+      if in_wsl; then
+        say "  Open this address in your browser, on Windows."
+        say "  ${Y}!${N} Windows stops this Linux, and Bragnan with it, when no window uses it. To keep it running:"
+        case "$DOCS_URL" in *@*) ;; *) say "    $(link "$DOCS_URL/operations/install-windows")" ;; esac
+      else
+        say "  ${D}From another computer: ssh -L $(env_get BRAGNAN_HTTP_PORT):127.0.0.1:$(env_get BRAGNAN_HTTP_PORT) <you>@<this server>, then open $url${N}"
+      fi
       ;;
   esac
   if [ "${#WARNINGS[@]}" -gt 0 ]; then
