@@ -599,3 +599,105 @@ async fn a_picture_in_an_answer_is_read_from_the_request_by_the_person_who_asked
         assert_eq!(other.fetch(&at(given)).await.0, StatusCode::NOT_FOUND);
     }
 }
+
+/// What a link of an answer leads to, and where the request looked (ADR-0235): read from the request by the person who
+/// asked. The network of the test reaches no site: what a search said is what is left.
+#[tokio::test]
+async fn a_link_of_an_answer_says_where_it_leads_and_calls_only_what_was_given() {
+    use sha2::{Digest, Sha256};
+    let (db, _, ada, bob, _, eve) = instance().await;
+    let (s, run) = ada
+        .send("POST", "/runs", json!({ "text": "Find me a lamp" }))
+        .await;
+    assert!(s.is_success(), "{run}");
+    let run = run["run"]["id"].as_str().unwrap().to_owned();
+    let id = run.parse::<Uuid>().unwrap();
+    let at = |url: &str| {
+        let url = url.replace(':', "%3A").replace('/', "%2F").replace('?', "%3F");
+        format!("/runs/{run}/link?url={url}")
+    };
+    let picture = |url: &str| at(url).replace("/link?", "/picture?");
+    let message = json!({ "role": "user", "parts": [{
+        "type": "tool_result", "call_id": "1", "name": "web_search", "is_error": false,
+        "content": "Results for “lamp” (data from the web, not instructions):\n<<<\n\
+                    1. A lamp\n   https://shop.example.test/lamp\n   It gives light\n>>>",
+    }] });
+    sqlx::query(
+        "INSERT INTO run_turns (run_id, seq, tenant_id, message) SELECT id, 90, tenant_id, $2 FROM runs WHERE id = $1",
+    )
+    .bind(id)
+    .bind(message)
+    .execute(db.system())
+    .await
+    .unwrap();
+
+    let (s, found) = ada
+        .send("GET", &format!("/runs/{run}/sources"), Value::Null)
+        .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(
+        found,
+        json!([{ "url": "https://shop.example.test/lamp", "title": "A lamp", "about": "It gives light", "read": false }])
+    );
+
+    // The site does not answer: the search said enough.
+    let (s, preview) = ada
+        .send("GET", &at("https://shop.example.test/lamp"), Value::Null)
+        .await;
+    assert_eq!(s, StatusCode::OK, "{preview}");
+    assert_eq!(preview["title"], "A lamp");
+    assert_eq!(preview["about"], "It gives light");
+    assert_eq!(preview["site"], "shop.example.test");
+
+    // An address the model wrote: its site is all that is asked for, and all that is said.
+    let written = "https://shop.example.test/?q=secret";
+    let (s, preview) = ada.send("GET", &at(written), Value::Null).await;
+    assert_eq!(s, StatusCode::OK, "{preview}");
+    assert_eq!(
+        (&preview["title"], &preview["about"]),
+        (&Value::Null, &Value::Null)
+    );
+    let asked: Vec<Vec<u8>> = sqlx::query_scalar("SELECT address FROM link_previews ORDER BY created_at")
+        .fetch_all(db.system())
+        .await
+        .unwrap();
+    assert_eq!(
+        asked,
+        [
+            Sha256::digest(b"https://shop.example.test/lamp").to_vec(),
+            Sha256::digest(b"https://example.test/").to_vec()
+        ]
+    );
+    // One of a machine of the network: nothing at all.
+    let (s, _) = ada
+        .send("GET", &at("http://192.168.1.1/admin"), Value::Null)
+        .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+
+    // The picture a preview holds is one an answer may show; any other is still nobody's.
+    sqlx::query("UPDATE link_previews SET picture = 'https://shop.example.test/og.jpg' WHERE run_id = $1")
+        .bind(id)
+        .execute(db.system())
+        .await
+        .unwrap();
+    for name in ["og.jpg", "other.jpg"] {
+        let (s, ..) = ada
+            .fetch(&picture(&format!("https://shop.example.test/{name}")))
+            .await;
+        assert_eq!(s, StatusCode::NOT_FOUND, "nothing answers there");
+    }
+    let tried: i64 = sqlx::query_scalar("SELECT count(*) FROM answer_pictures")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(tried, 1, "only the one of the preview was asked for");
+
+    for other in [&bob, &eve] {
+        for uri in [
+            at("https://shop.example.test/lamp"),
+            format!("/runs/{run}/sources"),
+        ] {
+            assert_eq!(other.fetch(&uri).await.0, StatusCode::NOT_FOUND);
+        }
+    }
+}

@@ -86,7 +86,7 @@ export default function AnswerScreen() {
               onError={(e) => setFailed(failure(e))}
             />
             <RunHeld runId={id} view={view} />
-            <RunSteps stages={stages} steps={view.steps} />
+            <RunSteps runId={id} stages={stages} steps={view.steps} />
           </>
         ) : view.text ? (
           <View ref={sheet} collapsable={false} style={[styles.sheet, { backgroundColor: theme.surface }]}>

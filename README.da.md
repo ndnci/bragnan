@@ -293,18 +293,19 @@ sårbarheder privat, som beskrevet i [SECURITY.md](SECURITY.md).
 funktion, modeller og omkostninger, sikkerhedskopier og gendannelser, parring af enheder, udvikling af apps, API'et, sikkerhed
 og arkitektur. Du finder kilderne i [`docs/`](docs); `make docs-dev` serverer dem lokalt.
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## Fællesskab
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: stil et spørgsmål, få hjælp til en installation, vis hvad du har lavet.
-- **[Reddit](https://www.reddit.com/r/bragnan/)**: tal om Bragnan med dem, der bruger det.
-- **[X](https://x.com/bragnan_)** og **[Facebook](https://www.facebook.com/bragnan.agent)**: nyheder om projektet.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: tal med dem, der bruger det, om Bragnan.
+- **[X](https://x.com/bragnan_)** og **[Facebook](https://www.facebook.com/bragnan.agent)**: projektets nyheder.
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: projektets videoer.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: rapportér en fejl eller foreslå en idé. Et sikkerhedsproblem går gennem
   [SECURITY.md](SECURITY.md), aldrig gennem et offentligt issue.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: giv én gang eller hver måned til NDNCI, organisationen, der laver
-  Bragnan, hvis det er nyttigt for dig.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: giv én gang eller hver måned til NDNCI, organisationen, der står bag
+  Bragnan, hvis du har gavn af det.
 
-I appen finder du dem alle under **Mit Bragnan → Support**.
+I appen finder du dem alle under **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Bidrag

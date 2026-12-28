@@ -292,15 +292,16 @@ Schwachstellen vertraulich, wie in [SECURITY.md](SECURITY.md) beschrieben.
 Funktion, Modelle und Kosten, Backups und Wiederherstellungen, Geräte koppeln, Apps schreiben, die API, Sicherheit
 und Architektur. Die Quellen sind in [`docs/`](docs); `make docs-dev` stellt sie lokal bereit.
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## Community
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: Stell eine Frage, hol dir Hilfe bei der Installation und zeig, was du gemacht hast.
-- **[Reddit](https://www.reddit.com/r/bragnan/)**: Tausch dich mit anderen, die es nutzen, über Bragnan aus.
-- **[X](https://x.com/bragnan_)** und **[Facebook](https://www.facebook.com/bragnan.agent)**: die Neuigkeiten aus dem Projekt.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: Melde einen Fehler oder schlag eine Idee vor. Ein Sicherheitsproblem meldest du über
-  [SECURITY.md](SECURITY.md), niemals in einem öffentlichen Issue.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Spende einmalig oder monatlich an NDNCI, die Organisation, die Bragnan entwickelt, wenn es dir hilft.
+- **[Discord](https://discord.gg/mxJagshw8j)**: stell eine Frage, hol dir Hilfe bei einer Installation, zeig, was du gebaut hast.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: tausch dich mit anderen, die Bragnan nutzen, über Bragnan aus.
+- **[X](https://x.com/bragnan_)** und **[Facebook](https://www.facebook.com/bragnan.agent)**: die Neuigkeiten zum Projekt.
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: die Videos von Bragnan.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: melde einen Fehler oder schlag eine Idee vor. Ein Sicherheitsproblem wird über
+  [SECURITY.md](SECURITY.md) gemeldet, nie über ein öffentliches Issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: spende einmalig oder jeden Monat an NDNCI, die Organisation, die Bragnan entwickelt, wenn es dir nützlich ist.
 
 In der App findest du sie alle unter **My Bragnan → Support**.
 

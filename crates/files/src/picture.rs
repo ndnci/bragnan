@@ -60,6 +60,10 @@ fn decoded_from(raw: &[u8], most: usize) -> Result<DynamicImage, Error> {
         "image/webp" => ImageFormat::WebP,
         _ => return Err(refused("not_image")),
     };
+    decoded_as(format, raw)
+}
+
+fn decoded_as(format: ImageFormat, raw: &[u8]) -> Result<DynamicImage, Error> {
     let mut reader = ImageReader::with_format(Cursor::new(raw), format);
     let mut limits = Limits::default();
     limits.max_image_width = Some(MAX_DIMENSION);
@@ -92,6 +96,22 @@ pub fn fitted_from(raw: &[u8], side: u32, most: usize) -> Result<(Picture, (u32,
         img = img.resize(side, side, FilterType::Lanczos3);
     }
     Ok((encoded(&img)?, (img.width(), img.height())))
+}
+
+/// How the icon of a website starts when it is in the format of Windows, which only they still use.
+const ICO: [u8; 4] = [0, 0, 1, 0];
+/// The largest file read for such an icon.
+const MAX_ICON_BYTES: usize = 512 * 1024;
+
+/// [`fitted`], for a picture that may also be the icon of a website. CPU-bound: run it on a blocking thread.
+pub fn fitted_or_icon(raw: &[u8], side: u32) -> Result<Picture, Error> {
+    if raw.starts_with(&ICO) {
+        if raw.len() > MAX_ICON_BYTES {
+            return Err(refused("too_large"));
+        }
+        return encoded(&decoded_as(ImageFormat::Ico, raw)?);
+    }
+    fitted(raw, side)
 }
 
 /// Checks an uploaded picture and makes the version that is stored. CPU-bound: run it on a
@@ -131,6 +151,19 @@ fn encoded(img: &DynamicImage) -> Result<Picture, Error> {
 mod tests {
     use super::*;
     use image::{Rgb, RgbImage, Rgba, RgbaImage};
+
+    #[test]
+    fn the_icon_of_a_website_is_read_where_it_is_expected_only() {
+        let icon = encode(
+            DynamicImage::ImageRgba8(RgbaImage::from_pixel(32, 32, Rgba([10, 20, 30, 0]))),
+            ImageFormat::Ico,
+        );
+        assert_eq!(fitted_or_icon(&icon, 720).unwrap().content_type, "image/png");
+        assert!(fitted(&icon, 720).is_err());
+        assert!(normalize(&icon).is_err());
+        assert!(fitted_or_icon(&icon[..icon.len() / 2], 720).is_err());
+        assert!(fitted_or_icon(&ICO, 720).is_err());
+    }
 
     fn encode(img: DynamicImage, format: ImageFormat) -> Vec<u8> {
         let mut out = Cursor::new(Vec::new());

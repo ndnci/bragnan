@@ -497,6 +497,11 @@
       "none": "This request has no answer.",
       "full": "Full screen"
     },
+    "sources": {
+      "title": "Sources",
+      "opened": "Opened",
+      "all": "Show all of them ({count})"
+    },
     "thread": {
       "reading": "Reading the earlier questions…",
       "notRead": "The earlier questions could not be read.",
@@ -2153,6 +2158,11 @@
       "copy": "Copier",
       "none": "Cette demande n’a pas de réponse.",
       "full": "Plein écran"
+    },
+    "sources": {
+      "title": "Sources",
+      "opened": "Ouverte",
+      "all": "Tout afficher ({count})"
     },
     "thread": {
       "reading": "Lecture des questions précédentes…",
@@ -3811,6 +3821,11 @@
       "none": "Esta solicitud no tiene respuesta.",
       "full": "Pantalla completa"
     },
+    "sources": {
+      "title": "Fuentes",
+      "opened": "Abierta",
+      "all": "Mostrarlas todas ({count})"
+    },
     "thread": {
       "reading": "Leyendo las preguntas anteriores…",
       "notRead": "No se pudieron leer las preguntas anteriores.",
@@ -5467,6 +5482,11 @@
       "copy": "Copia",
       "none": "Questa richiesta non ha risposta.",
       "full": "Schermo intero"
+    },
+    "sources": {
+      "title": "Fonti",
+      "opened": "Aperta",
+      "all": "Mostrale tutte ({count})"
     },
     "thread": {
       "reading": "Lettura delle domande precedenti…",
@@ -7125,6 +7145,11 @@
       "none": "Diese Anfrage hat keine Antwort.",
       "full": "Vollbild"
     },
+    "sources": {
+      "title": "Quellen",
+      "opened": "Geöffnet",
+      "all": "Alle anzeigen ({count})"
+    },
     "thread": {
       "reading": "Die früheren Fragen werden gelesen…",
       "notRead": "Die früheren Fragen konnten nicht gelesen werden.",
@@ -8781,6 +8806,11 @@
       "copy": "Kopiëren",
       "none": "Dit verzoek heeft geen antwoord.",
       "full": "Volledig scherm"
+    },
+    "sources": {
+      "title": "Bronnen",
+      "opened": "Geopend",
+      "all": "Ze allemaal tonen ({count})"
     },
     "thread": {
       "reading": "Eerdere vragen worden gelezen…",
@@ -10439,6 +10469,11 @@
       "none": "Este pedido não tem resposta.",
       "full": "Ecrã inteiro"
     },
+    "sources": {
+      "title": "Fontes",
+      "opened": "Aberta",
+      "all": "Mostrar todas ({count})"
+    },
     "thread": {
       "reading": "A ler as perguntas anteriores…",
       "notRead": "Não foi possível ler as perguntas anteriores.",
@@ -12095,6 +12130,11 @@
       "copy": "Kopiera",
       "none": "Denna förfrågan har inget svar.",
       "full": "Fullskärm"
+    },
+    "sources": {
+      "title": "Källor",
+      "opened": "Öppnad",
+      "all": "Visa alla ({count})"
     },
     "thread": {
       "reading": "Läser de tidigare frågorna…",
@@ -13753,6 +13793,11 @@
       "none": "Denne anmodning har intet svar.",
       "full": "Fuld skærm"
     },
+    "sources": {
+      "title": "Kilder",
+      "opened": "Åbnet",
+      "all": "Vis dem alle ({count})"
+    },
     "thread": {
       "reading": "Læser de tidligere spørgsmål…",
       "notRead": "De tidligere spørgsmål kunne ikke læses.",
@@ -15409,6 +15454,11 @@
       "copy": "Kopier",
       "none": "Denne forespørselen har ikke noe svar.",
       "full": "Fullskjerm"
+    },
+    "sources": {
+      "title": "Kilder",
+      "opened": "Åpnet",
+      "all": "Vis alle ({count})"
     },
     "thread": {
       "reading": "Leser de tidligere spørsmålene…",
@@ -17067,6 +17117,11 @@
       "none": "Tähän pyyntöön ei ole vastausta.",
       "full": "Koko näyttö"
     },
+    "sources": {
+      "title": "Lähteet",
+      "opened": "Avattu",
+      "all": "Näytä kaikki ({count})"
+    },
     "thread": {
       "reading": "Luetaan aiempia kysymyksiä…",
       "notRead": "Aiempia kysymyksiä ei voitu lukea.",
@@ -18723,6 +18778,11 @@
       "copy": "复制",
       "none": "此请求没有答案。",
       "full": "全屏"
+    },
+    "sources": {
+      "title": "来源",
+      "opened": "已打开",
+      "all": "显示全部（{count}）"
     },
     "thread": {
       "reading": "正在阅读较早的问题...",
@@ -20381,6 +20441,11 @@
       "none": "このリクエストには回答がありません。",
       "full": "全画面"
     },
+    "sources": {
+      "title": "ソース",
+      "opened": "開いた",
+      "all": "すべて表示 ({count})"
+    },
     "thread": {
       "reading": "以前の質問を読み込んでいます…",
       "notRead": "以前の質問を読み込めませんでした。",
@@ -22037,6 +22102,11 @@
       "copy": "복사",
       "none": "이 요청에 대한 답변이 없습니다.",
       "full": "전체 화면"
+    },
+    "sources": {
+      "title": "출처",
+      "opened": "열림",
+      "all": "모두 보기 ({count})"
     },
     "thread": {
       "reading": "이전 질문 읽는 중…",
@@ -23695,6 +23765,11 @@
       "none": "هذا الطلب ليس له إجابة.",
       "full": "ملء الشاشة"
     },
+    "sources": {
+      "title": "المصادر",
+      "opened": "مفتوحة",
+      "all": "عرض الكل ({count})"
+    },
     "thread": {
       "reading": "جارٍ قراءة الأسئلة السابقة…",
       "notRead": "تعذرت قراءة الأسئلة السابقة.",
@@ -25351,6 +25426,11 @@
       "copy": "कॉपी करें",
       "none": "इस अनुरोध का कोई उत्तर नहीं है।",
       "full": "पूर्ण स्क्रीन"
+    },
+    "sources": {
+      "title": "स्रोत",
+      "opened": "खोला गया",
+      "all": "सभी दिखाएँ ({count})"
     },
     "thread": {
       "reading": "पिछले प्रश्न पढ़े जा रहे हैं…",
@@ -27009,6 +27089,11 @@
       "none": "Bu sorğunun cavabı yoxdur.",
       "full": "Tam ekran"
     },
+    "sources": {
+      "title": "Mənbələr",
+      "opened": "Açıldı",
+      "all": "Hamısını göstər ({count})"
+    },
     "thread": {
       "reading": "Əvvəlki suallar oxunur…",
       "notRead": "Əvvəlki suallar oxuna bilmədi.",
@@ -28665,6 +28750,11 @@
       "copy": "Պատճենել",
       "none": "Այս հարցումը պատասխան չունի։",
       "full": "Լիաէկրան"
+    },
+    "sources": {
+      "title": "Աղբյուրներ",
+      "opened": "Բացված",
+      "all": "Ցուցադրել բոլորը ({count})"
     },
     "thread": {
       "reading": "Ընթերցվում են ավելի վաղ տրված հարցերը…",
@@ -30323,6 +30413,11 @@
       "none": "ამ მოთხოვნას პასუხი არ აქვს.",
       "full": "სრული ეკრანი"
     },
+    "sources": {
+      "title": "წყაროები",
+      "opened": "გახსნილი",
+      "all": "ყველას ჩვენება ({count})"
+    },
     "thread": {
       "reading": "წინა კითხვების წაკითხვა…",
       "notRead": "წინა კითხვების წაკითხვა ვერ მოხერხდა.",
@@ -31979,6 +32074,11 @@
       "copy": "Kopyala",
       "none": "Bu isteğin cevabı yok.",
       "full": "Tam ekran"
+    },
+    "sources": {
+      "title": "Kaynaklar",
+      "opened": "Açıldı",
+      "all": "Tümünü göster ({count})"
     },
     "thread": {
       "reading": "Önceki sorular okunuyor…",
@@ -33637,6 +33737,11 @@
       "none": "У этого запроса нет ответа.",
       "full": "Полный экран"
     },
+    "sources": {
+      "title": "Источники",
+      "opened": "Открыто",
+      "all": "Показать все ({count})"
+    },
     "thread": {
       "reading": "Чтение предыдущих вопросов…",
       "notRead": "Не удалось прочитать предыдущие вопросы.",
@@ -35293,6 +35398,11 @@
       "copy": "Копіювати",
       "none": "Цей запит не має відповіді.",
       "full": "Повний екран"
+    },
+    "sources": {
+      "title": "Джерела",
+      "opened": "Відкрито",
+      "all": "Показати всі ({count})"
     },
     "thread": {
       "reading": "Читання попередніх запитань…",

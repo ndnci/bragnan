@@ -13,13 +13,14 @@ use axum::{
     },
 };
 use bragnan_agent::{
-    advice, compare,
+    advice, answer_pictures, compare,
     events::{self, RunEvent},
     hub::HubMessage,
+    link_previews,
     private::{self, Private},
     protocol::DELTA_EVENT,
     runs::{self, Conversation, Message, Run, StartRun},
-    versions,
+    sources, versions,
 };
 use bragnan_core::Error;
 use bragnan_db::{Scope, db_err, sqlx};
@@ -1224,6 +1225,99 @@ pub struct AnswerPictureQuery {
     pub url: String,
 }
 
+/// By what the server goes out to read what an answer shows of a page.
+fn way(state: &AppState) -> answer_pictures::Way<'_> {
+    answer_pictures::Way {
+        envelope: &state.envelope,
+        tunnels: state.tunnels.as_ref(),
+    }
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct LinkPreviewQuery {
+    /// The address of the link, as the answer has it.
+    pub url: String,
+}
+
+/// What a link leads to. Everything in it was written by the site, or by the search that found it.
+#[derive(Serialize, ToSchema)]
+pub struct LinkPreviewDto {
+    /// Missing: only its site is known, and the address of the page was not asked for.
+    pub title: Option<String>,
+    pub about: Option<String>,
+    /// The name the site gives itself, or its host.
+    pub site: String,
+    /// Addresses to give to `getAnswerPicture`.
+    pub picture: Option<String>,
+    pub icon: Option<String>,
+}
+
+impl From<link_previews::Preview> for LinkPreviewDto {
+    fn from(p: link_previews::Preview) -> Self {
+        Self {
+            title: p.title,
+            about: p.about,
+            site: p.site,
+            picture: p.picture,
+            icon: p.icon,
+        }
+    }
+}
+
+/// What a link in the answer of a request leads to. The server reads the page once and keeps what it says of itself: the
+/// caller's device never calls the site. The page is read only when a search, a page or the person gave its address in
+/// the same conversation; for any other, only the home page of its site is.
+#[utoipa::path(get, operation_id = "getLinkPreview", path = "/api/v1/runs/{id}/link", tag = "runs",
+    params(("id" = Uuid, Path), LinkPreviewQuery),
+    responses((status = 200, body = LinkPreviewDto), (status = 404, description = "Nothing to show, or previews are off", body = Problem)))]
+pub async fn link_preview(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<LinkPreviewQuery>,
+) -> ApiResult<Json<LinkPreviewDto>> {
+    if !state.cfg.features.has(link_previews::FEATURE) {
+        return Err(Error::not_found().into());
+    }
+    let preview = link_previews::get(&state.db, ctx.scope(), &way(&state), id, &q.url).await?;
+    Ok(Json(preview.into()))
+}
+
+/// A page that a request found or opened.
+#[derive(Serialize, ToSchema)]
+pub struct SourceDto {
+    pub url: String,
+    pub title: Option<String>,
+    /// The few words the search gave of it.
+    pub about: Option<String>,
+    /// It was opened, not only found by a search.
+    pub read: bool,
+}
+
+/// Where a request looked: the pages it opened, then the other results of its searches, those of its helpers included.
+#[utoipa::path(get, operation_id = "listRunSources", path = "/api/v1/runs/{id}/sources", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 200, body = Vec<SourceDto>), (status = 404, body = Problem)))]
+pub async fn run_sources(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Vec<SourceDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let found = sources::of_run(&mut tx, id).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(Json(
+        found
+            .into_iter()
+            .map(|s| SourceDto {
+                url: s.url,
+                title: s.title,
+                about: s.about,
+                read: s.read,
+            })
+            .collect(),
+    ))
+}
+
 /// A picture of a web page shown in the answer of a request: the server fetches it once and keeps it,
 /// the caller's device never calls the site. Only an address a page or a search gave in the same
 /// conversation is fetched; any other is not found.
@@ -1236,7 +1330,7 @@ pub async fn answer_picture(
     Path(id): Path<Uuid>,
     Query(q): Query<AnswerPictureQuery>,
 ) -> ApiResult<Response> {
-    let p = bragnan_agent::answer_pictures::get(&state.db, ctx.scope(), id, &q.url).await?;
+    let p = answer_pictures::get(&state.db, ctx.scope(), &way(&state), id, &q.url).await?;
     // Like the whole API, never kept by the browser: nothing of a private request outlives it there.
     Ok(super::avatars::serve(StoredPicture {
         content_type: p.content_type.to_owned(),

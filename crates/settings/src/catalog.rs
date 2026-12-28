@@ -949,6 +949,10 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_OUTSIDE_MEDIA", "on")],
     ),
     feature(
+        "feature_link_previews",
+        &[switch("BRAGNAN_FEATURE_LINK_PREVIEWS", "on")],
+    ),
+    feature(
         "feature_import_assistant",
         &[switch("BRAGNAN_FEATURE_IMPORT_ASSISTANT", "on")],
     ),

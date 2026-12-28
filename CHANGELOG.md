@@ -6,6 +6,15 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Links and sources
+- **Stay on a link of an answer to see where it leads**: the picture, the title, a few words and the true site. Several links one after another are now cards,
+  two on a line on a computer, one on a phone. Your server reads the pages: the sites do not know that you read the answer. An administrator can turn it
+  off in **Administration → Features**. ([Previews of links](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#previews-of-links))
+- **The details of a request list its sources**: every page it opened, and what else its searches found.
+- **The details of a request are easier to read**: what matters on the left, the map of its steps on the right, the rest below. What it cost and how long it worked
+  are cards, with how much of its budget or of its time is used while it works.
+- **Bragnan is on YouTube**: [@bragnan_official](https://www.youtube.com/@bragnan_official), in **My Bragnan → Support** beside the others.
+
 ### Automations
 - **The program of an automation can use your workshop.** Until now it had one minute, no installed software, and could only keep a few notes. It
   can now use what is installed in your workshop, keep its own files from one run to another, and last up to 30 minutes. It cannot change your

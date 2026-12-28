@@ -278,15 +278,16 @@ Bragnan-ը պահում է ձեր նամակների, ֆայլերի և փողի
 հատկության համար, մոդելներ և ծախսեր, պահուստավորում և վերականգնում, սարքերի զուգավորում, հավելվածների գրում, API, անվտանգություն
 և ճարտարապետություն: Աղբյուրները գտնվում են [`docs/`](docs)-ում; `make docs-dev`-ը դրանք տեղական մակարդակով սպասարկում է:
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## Համայնք
 
-- **[Discord](https://discord.gg/mxJagshw8j)** — հարց տվեք, օգնություն ստացեք տեղադրման հարցով, ցույց տվեք, թե ինչ եք սարքել։
-- **[Reddit](https://www.reddit.com/r/bragnan/)** — զրուցեք Bragnan-ի մասին նրանց հետ, ովքեր օգտվում են դրանից։
-- **[X](https://x.com/bragnan_)** և **[Facebook](https://www.facebook.com/bragnan.agent)** — նախագծի նորությունները։
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)** — հայտնեք սխալի մասին կամ առաջարկեք գաղափար։ Անվտանգության խնդիրը ներկայացվում է
-  [SECURITY.md](SECURITY.md)-ի միջոցով, երբեք՝ հանրային issue-ի միջոցով։
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)** — մեկ անգամ կամ ամեն ամիս նվիրաբերեք NDNCI-ին՝ կազմակերպությանը, որը ստեղծում է Bragnan-ը, եթե դա ձեզ օգտակար է։
+- **[Discord](https://discord.gg/mxJagshw8j)**՝ հարց տվեք, օգնություն ստացեք տեղադրման հարցում, ցույց տվեք, թե ինչ եք ստեղծել։
+- **[Reddit](https://www.reddit.com/r/bragnan/)**՝ Bragnan-ի մասին զրուցեք նրանց հետ, ովքեր օգտվում են դրանից։
+- **[X](https://x.com/bragnan_)** և **[Facebook](https://www.facebook.com/bragnan.agent)**՝ նախագծի նորությունները։
+- **[YouTube](https://www.youtube.com/@bragnan_official)**՝ նախագծի տեսանյութերը։
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**՝ հայտնեք սխալի մասին կամ առաջարկեք գաղափար։ Անվտանգության խնդիրը ներկայացվում է
+  [SECURITY.md](SECURITY.md)-ի միջոցով, երբեք՝ հանրային issue-ով։
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**՝ մեկ անգամ կամ ամեն ամիս նվիրաբերեք NDNCI-ին՝ Bragnan-ը ստեղծող կազմակերպությանը, եթե Bragnan-ը ձեզ օգտակար է։
 
 Հավելվածում դրանք բոլորը գտնվում են **My Bragnan → Support** բաժնում։
 

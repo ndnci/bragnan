@@ -362,6 +362,7 @@ and architecture. The sources are in [`docs/`](docs); `make docs-dev` serves the
 - **[Discord](https://discord.gg/mxJagshw8j)**: ask a question, get help with an installation, show what you made.
 - **[Reddit](https://www.reddit.com/r/bragnan/)**: talk about Bragnan with those who use it.
 - **[X](https://x.com/bragnan_)** and **[Facebook](https://www.facebook.com/bragnan.agent)**: the news of the project.
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: its videos.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: report a bug or propose an idea. A security problem goes through
   [SECURITY.md](SECURITY.md), never a public issue.
 - **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: give once or every month to NDNCI, the organization that makes

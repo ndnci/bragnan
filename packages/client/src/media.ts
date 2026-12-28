@@ -4,7 +4,8 @@
  * a player, a link stays a link.
  */
 import contract from "../../../contracts/media-players.json";
-import type { Block, Inline } from "./markdown";
+import { wordsOf } from "./links";
+import type { Block } from "./markdown";
 
 interface Rule {
   link: string;
@@ -82,13 +83,6 @@ export function mayPlay(url: string): boolean {
   const [, server] = /^https?:\/\/([^/?#:]+)/i.exec(url) ?? [];
   return server !== undefined && playerOf(url, { sites: [server.toLowerCase()] }) !== null;
 }
-
-const wordsOf = (content: readonly Inline[]): string =>
-  content
-    .map((c) =>
-      "text" in c ? c.text : "content" in c ? wordsOf(c.content) : c.kind === "image" ? c.alt : " ",
-    )
-    .join("");
 
 /** A link alone in its paragraph, with its words when they are more than its address. */
 export function linkAlone(block: Block): { url: string; title?: string } | null {

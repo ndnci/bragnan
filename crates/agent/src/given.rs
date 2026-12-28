@@ -22,7 +22,7 @@ pub fn site(url: &str) -> Option<String> {
 
 /// An address as it is compared with what a person wrote: they leave out `https://`, `www.` or the
 /// last `/`.
-fn compared(url: &str) -> Option<String> {
+pub(crate) fn compared(url: &str) -> Option<String> {
     let site = site(url)?;
     let url = Url::parse(url.trim()).ok()?;
     if !url.username().is_empty() || url.password().is_some() {

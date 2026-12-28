@@ -94,6 +94,7 @@ const ICONS: Record<string, Icon> = {
   compare_models: IconColumns3,
   office_files: IconFileTypePpt,
   outside_media: IconPlayerPlay,
+  link_previews: IconLink,
   import_assistant: IconServerBolt,
   tables: IconTable,
   tasks_alone: IconChecklist,

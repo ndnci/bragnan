@@ -288,18 +288,19 @@ Bragnan hallitsee sähköpostisi, tiedostojesi ja rahojesi avaimia, joten se on 
 ominaisuudelle, mallit ja kustannukset, varmuuskopiot ja palautukset, laitteiden yhdistäminen, sovellusten kirjoittaminen, API, turvallisuus
 ja arkkitehtuuri. Lähdetiedostot ovat kansiossa [`docs/`](docs); `make docs-dev` tarjoilee ne paikallisesti.
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## Yhteisö
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: esitä kysymys, saa apua asennukseen, näytä, mitä olet tehnyt.
 - **[Reddit](https://www.reddit.com/r/bragnan/)**: puhu Bragnanista ihmisten kanssa, jotka käyttävät sitä.
 - **[X](https://x.com/bragnan_)** ja **[Facebook](https://www.facebook.com/bragnan.agent)**: projektin uutiset.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: ilmoita virheestä tai ehdota ideaa. Tietoturvaongelma ilmoitetaan
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: projektin videot.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: ilmoita virheestä tai ehdota ideaa. Turvallisuusongelma käsitellään
   [SECURITY.md](SECURITY.md):n kautta, ei koskaan julkisen issuen kautta.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: lahjoita kerran tai joka kuukausi NDNCI:lle, organisaatiolle, joka tekee
-  Bragnanin, jos Bragnanista on sinulle hyötyä.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: anna kerran tai joka kuukausi NDNCI:lle, Bragnanin tekevälle
+  organisaatiolle, jos siitä on sinulle hyötyä.
 
-Sovelluksessa ne kaikki ovat kohdassa **My Bragnan → Support**.
+Sovelluksessa ne ovat kaikki kohdassa **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Osallistuminen
