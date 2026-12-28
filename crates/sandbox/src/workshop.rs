@@ -796,7 +796,14 @@ mod tests {
         let s = settings();
         let w = ready(&s).unwrap_or_else(|e| panic!("{e}"));
         let id = Uuid::nil();
-        let spec = s.workshop_spec(w, None, id, &[]);
+        let req = |software_of| OpenRequest {
+            reach: Reach::Nothing,
+            allow: None,
+            out: None,
+            kits: vec![],
+            software_of,
+        };
+        let spec = s.workshop_spec(w, None, id, &req(None));
         let h = &spec["HostConfig"];
         assert_eq!(spec["Image"], "workshop:test");
         assert_eq!(spec["User"], "65534:65534");
@@ -818,6 +825,27 @@ mod tests {
                 "ReadOnly": false
             }])
         );
+        // The program of an automation: it reads the workshop, and writes in its own home alone.
+        let own = Uuid::max();
+        let program = s.workshop_spec(w, None, own, &req(Some(id)));
+        assert_eq!(program["WorkingDir"], OWN);
+        assert_eq!(
+            program["HostConfig"]["Mounts"],
+            json!([
+                mount(&home(id), "/home/workshop", true),
+                mount(&home(own), OWN, false)
+            ])
+        );
+        for same in [
+            "NetworkMode",
+            "Runtime",
+            "ReadonlyRootfs",
+            "CapDrop",
+            "Memory",
+            "PidsLimit",
+        ] {
+            assert_eq!(program["HostConfig"][same], h[same], "{same}");
+        }
         let keeper = s.keeper_spec(w, &["watch"], json!([mount(&home(id), "/home/workshop", false)]));
         assert_eq!(keeper["HostConfig"]["NetworkMode"], "none");
         assert_eq!(keeper["HostConfig"]["CapDrop"], json!(["ALL"]));
