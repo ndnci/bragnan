@@ -2,14 +2,19 @@
 //! runs and record the outcome of the agent runs they started (see `bragnan_automations::engine`).
 //! Script automations run their approved program in the code sandbox (ADR-0066).
 
+use std::future::Future;
+use std::pin::Pin;
+
+use bragnan_agent::RUN_QUEUE;
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_agent::sandbox_features::{self, Features};
+use bragnan_agent::workshops::Bench;
 use bragnan_automations::engine::{self, RunStarter, ScriptFuture, StartFuture};
 use bragnan_automations::script;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Scope};
 use bragnan_net::way_out::Written;
-use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
+use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError, NewJob, Queue};
 use bragnan_sandbox::RunRequest;
 use bragnan_sandbox::client::SandboxClient;
 use bragnan_vault::Envelope;
@@ -22,6 +27,7 @@ pub use engine::TICK_KIND;
 /// from the automation (so its changes never trigger other automations).
 pub struct AgentStarter {
     pub db: Db,
+    pub queue: Queue,
     pub sandbox: Option<SandboxClient>,
     /// The sandbox features until an administrator chooses (ADR-0045).
     pub initial: Features,
@@ -79,16 +85,30 @@ impl RunStarter for AgentStarter {
         self.briefs
     }
 
+    fn run_apart<'a>(&'a self, run: Uuid) -> Pin<Box<dyn Future<Output = Result<(), Error>> + Send + 'a>> {
+        Box::pin(async move {
+            // Once: a program that already did something is not started again because the server restarted.
+            let job = NewJob::new(RUN_QUEUE, engine::PROGRAM_KIND, serde_json::json!({ "run": run }))
+                .idempotency_key(format!("automations.program:{run}:{}", Uuid::now_v7()))
+                .max_attempts(1);
+            self.queue.enqueue(job).await.map(drop)
+        })
+    }
+
     /// The program reaches only its approved sites that the instance allows as well, and none
     /// when the instance gives the sandbox no internet access.
-    fn run_script<'a>(&'a self, scope: Scope, mut req: RunRequest) -> ScriptFuture<'a> {
+    fn run_script<'a>(&'a self, scope: Scope, mut req: RunRequest, beside: Option<Uuid>) -> ScriptFuture<'a> {
         Box::pin(async move {
             let Some(sandbox) = &self.sandbox else {
                 return Err(refused("missing"));
             };
+            let pool = self.db.system();
+            let features = sandbox_features::for_instance(pool, self.initial).await?;
+            if beside.is_some() && !(features.workshop && sandbox.workshop()) {
+                return Err(refused("no_workshop"));
+            }
             if let Some(approved) = req.allow.take() {
-                let pool = self.db.system();
-                if !sandbox_features::for_instance(pool, self.initial).await?.internet {
+                if !features.internet {
                     return Err(refused("internet_off"));
                 }
                 let instance: Option<Option<Vec<String>>> =
@@ -103,11 +123,21 @@ impl RunStarter for AgentStarter {
             if req.network {
                 req.out = self.way_out(scope).await?;
             }
-            sandbox.run(&req).await
+            let Some(home) = beside else {
+                return sandbox.run(&req).await;
+            };
+            let bench = Bench {
+                db: &self.db,
+                client: sandbox,
+                scope,
+            };
+            bench.beside(home, &req).await
         })
     }
 }
 
+/// What the jobs of automations run with.
+#[derive(Clone)]
 pub struct Tick {
     pub sandbox: Option<SandboxClient>,
     pub initial: Features,
@@ -116,24 +146,55 @@ pub struct Tick {
     pub briefs: bool,
 }
 
+impl Tick {
+    fn starter(self, ctx: &JobContext) -> AgentStarter {
+        AgentStarter {
+            db: ctx.db().clone(),
+            queue: ctx.queue.clone(),
+            sandbox: self.sandbox,
+            initial: self.initial,
+            envelope: self.envelope,
+            tunnels: self.tunnels,
+            briefs: self.briefs,
+        }
+    }
+}
+
+/// One program beside its person's workshop (ADR-0234): it may take half an hour, and nothing else waits for it.
+pub struct Program(pub Tick);
+
+impl Handler for Program {
+    fn kind(&self) -> &'static str {
+        engine::PROGRAM_KIND
+    }
+
+    fn handle(&self, job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let with = self.0.clone();
+        Box::pin(async move {
+            let run = job.payload["run"]
+                .as_str()
+                .and_then(|s| Uuid::parse_str(s).ok())
+                .ok_or_else(|| JobError::Permanent("no run".into()))?;
+            let starter = with.starter(&ctx);
+            tokio::select! {
+                r = engine::apart(ctx.db(), &starter, run) => r.map_err(|e| JobError::Permanent(e.to_string())),
+                // The server stops: the history says that it was interrupted.
+                () = ctx.cancel.cancelled() => Ok(()),
+            }
+        })
+    }
+}
+
 impl Handler for Tick {
     fn kind(&self) -> &'static str {
         TICK_KIND
     }
 
     fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
-        let (sandbox, initial) = (self.sandbox.clone(), self.initial);
-        let (envelope, tunnels, briefs) = (self.envelope.clone(), self.tunnels.clone(), self.briefs);
+        let with = self.clone();
         Box::pin(async move {
             let db = ctx.db().clone();
-            let starter = AgentStarter {
-                db: db.clone(),
-                sandbox,
-                initial,
-                envelope,
-                tunnels,
-                briefs,
-            };
+            let starter = with.starter(&ctx);
             let s = engine::tick(&db, &starter)
                 .await
                 .map_err(|e| JobError::Retryable(e.to_string()))?;

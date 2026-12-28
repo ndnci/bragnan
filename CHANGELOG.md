@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Automations
+- **The program of an automation can use your workshop.** Until now it had one minute, no installed software, and could only keep a few notes. It
+  can now use what is installed in your workshop, keep its own files from one run to another, and last up to 30 minutes. It cannot change your
+  workshop, and you still approve it once, with the sites it reaches.
+  ([Workshop](https://github.com/ndnci/bragnan/blob/main/docs/guide/workshop.md))
+
 ### Moving in from another assistant
 - **Bragnan looks at what was found and says what it thinks of it**, in a short message above the list: whether it is fine as a whole, and what will not
   work here as it is. You still choose what to import.
@@ -44,6 +50,10 @@ its Conventional Commits.
 ### Languages
 - **Fixed:** times such as "6 hours ago" were joined to words made for a date ("used on 6 hours ago"). This is put right in ten languages, on
   the screens of APIs, banks, email, calendars, contacts and others. The permission of a bank now gives the day it ends.
+- **Fixed:** dates, delays, lists and names of countries stayed in English in Armenian, Azerbaijani and Georgian, in browsers that do not know these
+  languages: "-2 h" instead of the words. Bragnan now brings its own.
+- **Fixed:** in the public demo, the cards of requests had an English title in every language.
+- **Fixed:** titles made by Bragnan started with a capital in Georgian, which has none there.
 
 ### Server
 - **Fixed:** in **Administration → Server activity**, the chart of the disk over thirty days had no readable date.
@@ -66,12 +76,6 @@ its Conventional Commits.
   ([Long conversations](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md#long-conversations))
 - **You choose from how many tokens**, or turn it off, in **Administration → Shared models**. This also counts for the work of a long request, and a model that
   takes little gets notes sooner instead of failing.
-
-### Languages
-- **Fixed:** dates, delays, lists and names of countries stayed in English in Armenian, Azerbaijani and Georgian, in browsers that do not know these
-  languages: "-2 h" instead of the words. Bragnan now brings its own.
-- **Fixed:** in the public demo, the cards of requests had an English title in every language.
-- **Fixed:** titles made by Bragnan started with a capital in Georgian, which has none there.
 
 ### Models
 - **You choose how much the models of Vercel AI Gateway think.** **Quick** and **Deep** now work with them as they do with OpenRouter. The small calls of

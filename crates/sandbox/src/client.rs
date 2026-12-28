@@ -6,6 +6,8 @@ use std::future::Future;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD;
 use bragnan_core::blocks::{Blocked, Kind};
 use bragnan_core::browser_engines;
 use bragnan_core::error::{Error, ErrorKind};
@@ -18,8 +20,8 @@ use uuid::Uuid;
 
 use crate::server::WAIT_HEADER;
 use crate::session::{CAMOUFLAGE, MAX_WAIT, MessageReply, MessageRequest, SessionRequest};
-use crate::workshop::{OpenRequest, Usage};
-use crate::{Language, MAX_TIMEOUT, RunRequest, RunResult, waiting};
+use crate::workshop::{OpenRequest, Reach, Usage};
+use crate::{Language, MAX_TIMEOUT, NetworkUse, Outcome, OutputFile, RunRequest, RunResult, waiting};
 
 /// Opening a workshop another way first waits for the command in progress there.
 const WORKSHOP_WAIT: Duration = Duration::from_secs(420);
@@ -647,6 +649,119 @@ impl SandboxClient {
         Ok(answer["result"].take())
     }
 
+    /// Runs the program of an automation beside its person's workshop (ADR-0234): in `home`, a home of its own
+    /// that stays from one run to the next, with the software of the workshop `software`, read-only. The same
+    /// contract as [`SandboxClient::run`], and as long as `req` says. Its container leaves with it.
+    pub async fn run_beside_workshop(
+        &self,
+        home: Uuid,
+        software: Uuid,
+        kits: Vec<String>,
+        req: &RunRequest,
+    ) -> Result<RunResult, Error> {
+        let open = OpenRequest {
+            reach: if req.network { Reach::Sites } else { Reach::Nothing },
+            allow: req.allow.clone(),
+            out: req.out.clone(),
+            kits,
+            software_of: Some(software),
+        };
+        let session = self.open_workshop(home, &open).await?;
+        let done = Self::beside(&session, req).await;
+        // Its place is somebody else's at once, and nothing of it stays in memory.
+        session.close().await;
+        done
+    }
+
+    async fn beside(session: &SandboxSession, req: &RunRequest) -> Result<RunResult, Error> {
+        let (file, program) = match req.language {
+            Language::Python => ("main.py", "python"),
+            Language::Node => ("main.mjs", "node"),
+            Language::Bash => ("main.sh", "bash"),
+            Language::App => {
+                return Err(Error::new(
+                    ErrorKind::Validation,
+                    "An app does not run beside a workshop.",
+                ));
+            }
+        };
+        let write = async |path: String, content: &str| {
+            let params = serde_json::json!({ "path": path, "content_base64": content });
+            session.driver("write", params).await
+        };
+        // What the last run answered is not this one's answer.
+        let ready = serde_json::json!({ "command": "rm -rf in out && mkdir -p in out" });
+        session.driver("run", ready).await?;
+        write(file.into(), &STANDARD.encode(&req.code)).await?;
+        for f in &req.files {
+            write(format!("in/{}", f.name), &f.content_base64).await?;
+        }
+        let seconds = req.timeout_secs.unwrap_or(crate::DEFAULT_TIMEOUT);
+        // Whatever the driver says, nobody waits longer than the program may last.
+        let until = Instant::now() + Duration::from_secs(u64::from(seconds) + 60);
+        let start = serde_json::json!({ "command": [program, file], "timeout_secs": seconds });
+        session.driver("start", start).await?;
+        let r = loop {
+            match session
+                .driver("state", serde_json::json!({ "wait_secs": 30 }))
+                .await?
+            {
+                // Stopped from outside: too much memory, too many files, or no room left on the disk.
+                None => break serde_json::json!({ "killed": true }),
+                Some(r) if r["running"] != true => break r,
+                Some(_) if Instant::now() > until => return Err(Self::unavailable()),
+                Some(_) => {}
+            }
+        };
+        let answer = match session
+            .driver("read", serde_json::json!({ "path": "out/result.json" }))
+            .await
+        {
+            Ok(r) => r,
+            // It wrote none.
+            Err(e) if e.kind == ErrorKind::Validation => None,
+            Err(e) => return Err(e),
+        };
+        let text = |k: &str| r[k].as_str().unwrap_or_default().to_owned();
+        let cut = r["truncated"] == true;
+        Ok(RunResult {
+            outcome: match () {
+                () if r["killed"] == true => Outcome::Killed,
+                () if r["timed_out"] == true => Outcome::TimedOut,
+                () => Outcome::Exited,
+            },
+            exit_code: r["exit_code"].as_i64().and_then(|c| i32::try_from(c).ok()),
+            stdout: text("stdout"),
+            stderr: text("stderr"),
+            stdout_truncated: cut,
+            stderr_truncated: cut,
+            files: answer
+                .map(|a| OutputFile {
+                    name: "result.json".into(),
+                    size: a["size"].as_u64().unwrap_or_default(),
+                    content_base64: a["content_base64"].as_str().map(str::to_owned),
+                })
+                .into_iter()
+                .collect(),
+            duration_ms: r["duration_ms"].as_u64().unwrap_or_default(),
+            isolation: String::new(),
+            // The proxy of a session does not say what went through: each site it could reach counts as reached.
+            network: req
+                .allow
+                .iter()
+                .flatten()
+                .filter(|_| req.network)
+                .map(|host| NetworkUse {
+                    host: host.clone(),
+                    port: 443,
+                    refused: None,
+                    sent: 0,
+                    received: 0,
+                })
+                .collect(),
+        })
+    }
+
     /// What a workshop holds, and its snapshots.
     pub async fn workshop_usage(&self, id: Uuid) -> Result<Usage, Error> {
         self.send(
@@ -993,6 +1108,33 @@ impl SandboxSession {
                 Duration::from_secs(u64::from(secs) + 15),
             )
             .await
+    }
+
+    /// One request to the driver of an open workshop, and its answer; `None` when the workshop was stopped. What
+    /// the driver refuses is a validation error, with its reason.
+    async fn driver(&self, method: &str, params: Value) -> Result<Option<Value>, Error> {
+        let request = u64::from(Uuid::new_v4().as_fields().0);
+        let message = serde_json::json!({
+            "jsonrpc": "2.0", "id": request, "method": method, "params": params
+        });
+        let wait = Duration::from_secs(MAX_WAIT.into());
+        let reply = match self.exchange(&message, Some(request), wait).await {
+            Ok(r) if r.ended => return Ok(None),
+            Ok(r) => r,
+            // Stopped between two requests.
+            Err(e) if e.kind == ErrorKind::NotFound => return Ok(None),
+            Err(e) => return Err(e),
+        };
+        let mut answer = reply.reply.unwrap_or_default();
+        match answer.get("error") {
+            Some(refused) => Err(Error::new(
+                ErrorKind::Validation,
+                refused["message"]
+                    .as_str()
+                    .unwrap_or("The workshop could not do it."),
+            )),
+            None => Ok(Some(answer["result"].take())),
+        }
     }
 
     /// Stops the program (errors are ignored: the controller closes idle sessions anyway).

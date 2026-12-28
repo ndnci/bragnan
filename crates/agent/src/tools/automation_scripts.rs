@@ -16,12 +16,14 @@
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
-use bragnan_automations::script::{self as scripts, Draft, Permission, Version};
+use bragnan_automations::script::{self as scripts, Draft, Permission, Place, Version};
 use bragnan_automations::{self as automations, Action, CatchUp, Concurrency, Definition, Trigger};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Scope, Tx, db_err, sqlx};
 use bragnan_providers::BoxFuture;
 use bragnan_sandbox::client::SandboxClient;
+use bragnan_sandbox::{RunRequest, RunResult};
+use bragnan_ways_out::Tunnels;
 use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
@@ -30,30 +32,41 @@ use super::automations::asked_by_the_person;
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 use crate::feature_requests::Feature;
 use crate::missing::{Missing, What};
+use crate::workshops::{self, Bench};
 
 pub const CREATE: &str = "create_automation_script";
 pub const UPDATE: &str = "update_automation_script";
 pub const TEST: &str = "test_automation_script";
 
-pub fn all(client: SandboxClient) -> Vec<Arc<dyn Tool>> {
-    let internet = client.internet();
+pub fn all(client: SandboxClient, tunnels: Option<Tunnels>) -> Vec<Arc<dyn Tool>> {
+    let (internet, workshop) = (client.internet(), client.workshop());
     vec![
         Arc::new(CreateScript),
         Arc::new(UpdateScript),
-        Arc::new(TestScript { client, internet }),
+        Arc::new(TestScript {
+            client,
+            tunnels,
+            internet,
+            workshop,
+        }),
     ]
 }
 
 /// How a program talks to Bragnan: shown to the model with the tools that write one.
-pub(crate) const CONTRACT: &str = "The program (Python 3 or Node.js, standard library only) runs without you, in a fresh \
-     sandbox, at most 60 seconds, reaching only the listed sites (HTTPS through a proxy already set in \
+pub(crate) const CONTRACT: &str = "The program (Python 3 or Node.js) runs without you, reaching only the listed sites (HTTPS through a proxy already set in \
      the environment: Python urllib and Node.js fetch use it). It reads in/state.json (what the last run \
      kept, {} the first time) and in/input.json ({trigger, scheduled_for, data}), and writes \
      out/result.json: {\"state\": {...} (kept for the next run, at most 16 KiB), \"end\": \"nothing\" | \
      \"notify\" | \"wake\", \"title\": \"...\", \"message\": \"...\", \"data\": {...}}. \"notify\" sends the \
      title and message to the person; \"wake\" gives you wake_prompt with the data, for what a program \
      cannot do alone (judge, use memory, fill a form), at most max_wakes_per_day times a day. Without \
-     out/result.json nothing happens and the state is kept. Print what helps to follow a run.";
+     out/result.json nothing happens and the state is kept. Print what helps to follow a run. By default \
+     (place sandbox) it is in a fresh sandbox, with the standard library only, for at most 60 seconds. With place \
+     workshop it runs beside the person's workshop: the software installed there by workshop_install is on its path \
+     and can be imported, but is read-only; the folder it starts in is its own and stays from one run to the next \
+     (a database, a cache, files it downloads; 1 GiB); it may last up to minutes (30 at most). Choose it when a \
+     program needs a package, files that stay or more than a minute, and install what it needs first. Nothing it \
+     starts outlives it.";
 
 fn draft_props() -> Value {
     json!({
@@ -64,6 +77,10 @@ fn draft_props() -> Value {
             "items": { "type": "string", "maxLength": 253 },
             "description": "Exact host names the program reaches, e.g. www.shop.example. No wildcard."
         },
+        "place": { "type": "string", "enum": ["sandbox", "workshop"],
+                   "description": "sandbox unless the program needs installed software, files that stay or more than a minute." },
+        "minutes": { "type": "integer", "minimum": 1, "maximum": scripts::MAX_MINUTES,
+                     "description": "With place workshop, how long it may run. 10 by default." },
         "summary": { "type": "string", "minLength": 1, "maxLength": 1000,
                      "description": "What the program does, in plain words, for the person to approve." },
         "wake_prompt": { "type": "string", "maxLength": 4000,
@@ -167,12 +184,16 @@ static UPDATE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
     }
 });
 
+/// How long the test of a program beside the workshop may last.
+const TEST_MINUTES: i16 = 5;
+
 static TEST_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: TEST,
     title: "Test an automation program",
     description: "Runs a version of a script automation's program once in the sandbox (the newest by \
                   default), reaching only its sites, and returns what it printed and its result. Nothing \
-                  is notified, nobody is woken and the state is not kept: pass state to try a later run.",
+                  is notified, nobody is woken and the state is not kept: pass state to try a later run. One that \
+                  runs beside the workshop starts in an empty folder, deleted afterwards, and has 5 minutes at most.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -186,7 +207,7 @@ static TEST_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     }),
     effect: Effect::External,
     risk: Risk::Sensitive,
-    timeout: Duration::from_secs(u64::from(scripts::TIMEOUT_SECS) + 120),
+    timeout: Duration::from_secs(TEST_MINUTES.unsigned_abs() as u64 * 60 + 180),
     internal: false,
     core: false,
 });
@@ -286,6 +307,16 @@ fn draft_of(args: &Value, base: Option<&Version>) -> Result<Draft, ToolError> {
         permissions: permissions
             .or_else(|| base.and_then(|b| serde_json::from_value(b.permissions.clone()).ok()))
             .unwrap_or_default(),
+        place: args
+            .get("place")
+            .and_then(|p| serde_json::from_value(p.clone()).ok())
+            .or_else(|| base.map(|b| b.place))
+            .unwrap_or_default(),
+        minutes: args
+            .get("minutes")
+            .and_then(Value::as_i64)
+            .map(|n| n.clamp(0, 100) as i16)
+            .or_else(|| base.filter(|b| b.place == Place::Workshop).map(|b| b.minutes)),
     })
 }
 
@@ -407,11 +438,54 @@ impl Tool for UpdateScript {
 
 struct TestScript {
     client: SandboxClient,
-    /// Internet access until an administrator chooses (ADR-0045).
+    tunnels: Option<Tunnels>,
+    /// Internet access and workshops until an administrator chooses (ADR-0045).
     internet: bool,
+    workshop: bool,
 }
 
 impl TestScript {
+    /// Where the version runs. Beside the workshop, in a folder that goes with the test: the files that the version
+    /// in use keeps are never touched.
+    async fn run(&self, ctx: &ToolCtx, place: Place, req: &RunRequest) -> Result<RunResult, Error> {
+        if place == Place::Sandbox {
+            return self.client.run(req).await;
+        }
+        let bench = Bench {
+            db: &ctx.db,
+            client: &self.client,
+            scope: ctx.scope,
+        };
+        let home = Uuid::now_v7();
+        let done = bench.beside(home, req).await;
+        if let Err(e) = self.client.delete_workshop(home).await {
+            tracing::warn!(error = %e, "the folder of a test was not deleted now");
+            workshops::remove_later(&ctx.db, home).await?;
+        }
+        done
+    }
+
+    /// Programs run beside the workshop only where there are workshops.
+    async fn place(&self, ctx: &ToolCtx, v: &Version) -> Result<(), ToolError> {
+        if v.place == Place::Sandbox {
+            return Ok(());
+        }
+        let initial = crate::sandbox_features::Features {
+            workshop: self.workshop,
+            ..Default::default()
+        };
+        if crate::sandbox_features::read(&ctx.db, ctx.scope, initial)
+            .await?
+            .workshop
+        {
+            return Ok(());
+        }
+        Err(ToolError::Missing(Missing::new(
+            What::Feature(Feature::Workshop),
+            "This program runs beside the workshop, which is off on this instance.",
+        )))
+    }
+
     /// The sites a run may reach now, or why it cannot reach them.
     async fn sites(&self, ctx: &ToolCtx, v: &Version) -> Result<Vec<String>, ToolError> {
         if v.sites.is_empty() {
@@ -490,6 +564,7 @@ impl Tool for TestScript {
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             let v = scripts::version(&mut tx, id, number).await.map_err(tool_error)?;
             tx.commit().await.map_err(db_err)?;
+            self.place(&ctx, &v).await?;
             let sites = self.sites(&ctx, &v).await?;
             let state = args.get("state").cloned().unwrap_or_else(|| json!({}));
             let input = json!({
@@ -499,9 +574,13 @@ impl Tool for TestScript {
                     .unwrap_or_default(),
                 "data": args.get("data"),
             });
-            let req = scripts::request(&v.language, &v.code, &sites, &state, &input);
+            let minutes = v.minutes.min(TEST_MINUTES);
+            let mut req = scripts::request(&v.language, &v.code, &sites, &state, &input, minutes);
+            if req.network {
+                req.out = crate::ways::of_program(&ctx, self.tunnels.as_ref()).await?;
+            }
             let result = tokio::select! {
-                r = self.client.run(&req) => r,
+                r = self.run(&ctx, v.place, &req) => r,
                 () = ctx.cancel.cancelled() => return Err(ToolError::Failed("Cancelled.".into())),
             };
             let r = match result {
@@ -609,6 +688,8 @@ mod tests {
             wake_prompt: None,
             max_wakes_per_day: 0,
             permissions: json!([]),
+            place: Place::Workshop,
+            minutes: 20,
             status: "approved".into(),
             test: None,
             reason: None,
@@ -622,6 +703,7 @@ mod tests {
         .unwrap();
         assert_eq!((d.language.as_str(), d.code.as_str()), ("node", "x"));
         assert_eq!(d.sites, ["b.example"]);
+        assert_eq!((d.place, d.minutes), (Place::Workshop, Some(20)));
         assert!(super::super::validate(&TEST_DEF, &json!({ "automation_id": Uuid::nil() })).is_ok());
     }
 }

@@ -18,17 +18,24 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
-HOME = "/home/workshop"
-PYTHON = f"{HOME}/.python"
-NPM = f"{HOME}/.npm-global"
-CONDA = f"{HOME}/.conda"
+# Where the software is. A program of an automation (ADR-0234) has a home of its own beside it, and
+# only reads this one.
+SOFTWARE = "/home/workshop"
+HOME = os.environ.get("BRAGNAN_OWN_HOME") or SOFTWARE
+PYTHON = f"{SOFTWARE}/.python"
+NPM = f"{SOFTWARE}/.npm-global"
+CONDA = f"{SOFTWARE}/.conda"
 CACHE = f"{HOME}/.cache"
 # Each output stream is kept from its start and its end: an error is most often at the end.
 HEAD = 16 * 1024
 TAIL = 48 * 1024
 MAX_SECONDS = 290
+# A program started without waiting for its end, and the longest one request waits for it.
+MAX_PROGRAM_SECONDS = 1800
+MAX_WAIT_SECONDS = 60
 MAX_CHUNK = 2 * 1024 * 1024
 MAX_LIST = 500
 # The science kits of the instance (ADR-0100): one folder each, read-only in a workshop.
@@ -128,7 +135,7 @@ def environment():
         # The person's own tools first, then the kits of the instance; those of conda-forge after
         # the image's.
         "PATH": ":".join(
-            [f"{PYTHON}/bin", f"{NPM}/bin", f"{HOME}/bin", f"{HOME}/.local/bin", *kit_paths]
+            [f"{PYTHON}/bin", f"{NPM}/bin", f"{SOFTWARE}/bin", f"{SOFTWARE}/.local/bin", *kit_paths]
             + ["/usr/local/bin", "/usr/bin", "/bin", f"{CONDA}/bin"]
         ),
         "VIRTUAL_ENV": PYTHON,
@@ -225,6 +232,51 @@ def run(params):
     return execute(["bash", "-c", command], cwd, limit(params))
 
 
+class Program:
+    """The one program started without waiting for its end: an automation's, in a home of its own."""
+
+    thread = None
+    result = None
+
+
+def start(params):
+    """Starts a program and answers at once: `state` says how it goes."""
+    command = params.get("command")
+    if HOME == SOFTWARE:
+        raise Refused("Only the program of an automation runs this way.")
+    if not isinstance(command, list) or not command or not all(isinstance(c, str) for c in command):
+        raise Refused("The command is empty.")
+    if Program.thread is not None and Program.thread.is_alive():
+        raise Refused("A program already runs.")
+    cwd = inside(params.get("cwd") or ".")
+    seconds = max(1, min(int(params.get("timeout_secs") or 60), MAX_PROGRAM_SECONDS))
+    # Node.js looks for packages from the folder of the program up: those of the workshop are there.
+    modules = f"{HOME}/node_modules"
+    if os.path.isdir(f"{NPM}/lib/node_modules") and not os.path.lexists(modules):
+        os.symlink(f"{NPM}/lib/node_modules", modules)
+    Program.result = None
+
+    def work():
+        try:
+            Program.result = execute(command, cwd, seconds)
+        except (Refused, OSError) as e:
+            Program.result = {"exit_code": None, "timed_out": False, "stdout": "", "stderr": str(e), "truncated": False}
+
+    Program.thread = threading.Thread(target=work, daemon=True)
+    Program.thread.start()
+    return {"running": True}
+
+
+def state(params):
+    """How the program goes, after waiting a little for its end."""
+    if Program.thread is None:
+        raise Refused("No program was started.")
+    Program.thread.join(max(0, min(int(params.get("wait_secs") or 0), MAX_WAIT_SECONDS)))
+    if Program.thread.is_alive():
+        return {"running": True}
+    return {"running": False, **(Program.result or {})}
+
+
 def packages(params):
     source = params.get("source")
     names = params.get("packages")
@@ -238,7 +290,13 @@ def packages(params):
     return source, names
 
 
+def writable():
+    if HOME != SOFTWARE:
+        raise Refused("The software of the workshop is only read here.")
+
+
 def install(params):
+    writable()
     source, names = packages(params)
     if source == "python":
         if not os.path.exists(f"{PYTHON}/bin/python"):
@@ -262,6 +320,7 @@ def install(params):
 
 
 def uninstall(params):
+    writable()
     source, names = packages(params)
     command = {
         "python": ["uv", "pip", "uninstall", "--python", f"{PYTHON}/bin/python"],
@@ -436,6 +495,8 @@ def install_kit(folder, recipe):
 METHODS = {
     "run": run,
     "batch": batch,
+    "start": start,
+    "state": state,
     "install": install,
     "uninstall": uninstall,
     "list": entries,

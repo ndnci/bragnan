@@ -48,7 +48,7 @@ COPY deploy/docker/workshop/driver.py /usr/local/lib/bragnan/workshop.py
 COPY deploy/docker/workshop/keep.sh /usr/local/bin/bragnan-workshop-keep
 # A new volume takes the owner of the folder it covers.
 RUN chmod 0755 /usr/local/bin/bragnan-workshop-keep \
-    && install -d -o 65534 -g 65534 -m 0700 /home/workshop /snapshots \
+    && install -d -o 65534 -g 65534 -m 0700 /home/workshop /home/automation /snapshots \
     && install -d -o 65534 -g 65534 -m 0755 /opt/kits
 USER 65534:65534
 WORKDIR /home/workshop

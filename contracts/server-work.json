@@ -14,6 +14,7 @@
     "apps.review": 900,
     "automations.care": 60,
     "automations.care_one": 300,
+    "automations.program": 1800,
     "automations.tick": 60,
     "backups.make": 1800,
     "backups.restore": 1800,

@@ -5,16 +5,19 @@
 //! assistant, within the daily wake limit and the monthly budget.
 
 use std::collections::VecDeque;
+use std::future::Future;
+use std::pin::Pin;
 use std::sync::Mutex;
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_automations::engine::{self, RunStarter, ScriptFuture, StartFuture};
-use bragnan_automations::script::{self as scripts, Draft, Permission};
+use bragnan_automations::script::{self as scripts, Draft, Permission, Place, Version};
 use bragnan_automations::{
     self as automations, Action, CatchUp, Concurrency, Definition, RunStatus, Trigger,
 };
+use bragnan_core::error::Error;
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
 use bragnan_sandbox::{NetworkUse, Outcome, OutputFile, RunRequest, RunResult};
@@ -28,6 +31,9 @@ struct Fake {
     db: Db,
     results: Mutex<VecDeque<RunResult>>,
     asked: Mutex<Vec<RunRequest>>,
+    /// The automations whose program ran beside the workshop, and the runs given a job of their own.
+    beside: Mutex<Vec<Uuid>>,
+    apart: Mutex<Vec<Uuid>>,
 }
 
 impl Fake {
@@ -36,6 +42,8 @@ impl Fake {
             db: db.clone(),
             results: Mutex::new(VecDeque::new()),
             asked: Mutex::new(Vec::new()),
+            beside: Mutex::new(Vec::new()),
+            apart: Mutex::new(Vec::new()),
         }
     }
 
@@ -62,8 +70,14 @@ impl RunStarter for Fake {
         })
     }
 
-    fn run_script<'a>(&'a self, _scope: Scope, req: RunRequest) -> ScriptFuture<'a> {
+    fn run_apart<'a>(&'a self, run: Uuid) -> Pin<Box<dyn Future<Output = Result<(), Error>> + Send + 'a>> {
+        self.apart.lock().unwrap().push(run);
+        Box::pin(async { Ok(()) })
+    }
+
+    fn run_script<'a>(&'a self, _scope: Scope, req: RunRequest, beside: Option<Uuid>) -> ScriptFuture<'a> {
         Box::pin(async move {
+            self.beside.lock().unwrap().extend(beside);
             self.asked.lock().unwrap().push(req);
             Ok(self
                 .results
@@ -188,6 +202,8 @@ fn program(wakes: i16) -> Draft {
         wake_prompt: (wakes > 0).then(|| "Buy the PS5 that the program found.".into()),
         max_wakes_per_day: Some(wakes),
         permissions: vec![],
+        place: Default::default(),
+        minutes: None,
     }
 }
 
@@ -683,4 +699,94 @@ async fn the_next_versions_run_alone_only_when_the_person_said_so_and_no_further
     .await
     .unwrap();
     assert_eq!(alone, 2, "what ran without the person is written as such");
+}
+
+#[tokio::test]
+async fn a_program_beside_the_workshop_has_a_job_of_its_own() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test").await;
+    let fake = Fake::new(&db);
+    let now = OffsetDateTime::now_utc();
+    let draft = Draft {
+        place: Place::Workshop,
+        minutes: Some(20),
+        ..program(0)
+    };
+    let mut tx = db.scoped(ada).await.unwrap();
+    let (a, v) = scripts::create(&mut tx, &every("0 9 * * *"), &draft, now, false)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!((v.place, v.minutes), (Place::Workshop, 20));
+    approve(&db, ada, a.id, 1, now).await;
+
+    // The pass of every minute does not wait for it.
+    let r = run_now(&db, &fake, ada, a.id, now).await;
+    assert_eq!(r.status, RunStatus::Running);
+    assert_eq!(*fake.apart.lock().unwrap(), [r.id]);
+    assert!(fake.asked().is_empty());
+    // Its job runs it once, with its time and its own files.
+    fake.will(ran(Some(
+        json!({ "end": "notify", "title": "Done", "state": { "n": 1 } }),
+    )));
+    engine::apart(&db, &fake, r.id).await.unwrap();
+    engine::apart(&db, &fake, r.id).await.unwrap();
+    let asked = fake.asked();
+    assert_eq!((asked.len(), asked[0].timeout_secs), (1, Some(1200)));
+    assert_eq!(*fake.beside.lock().unwrap(), [a.id]);
+    let done = history(&db, ada, a.id).await.remove(0);
+    assert_eq!(done.status, RunStatus::Succeeded);
+    assert!(done.notification_id.is_some());
+    assert_eq!(state(&db, a.id).await, json!({ "n": 1 }));
+
+    // The server restarted while one ran: said once, after its time, and never started again by itself.
+    let later = now + Duration::minutes(1);
+    let r = run_now(&db, &fake, ada, a.id, later).await;
+    engine::reconcile(db.system(), later + Duration::minutes(30))
+        .await
+        .unwrap();
+    assert_eq!(history(&db, ada, a.id).await[0].status, RunStatus::Running);
+    engine::reconcile(db.system(), later + Duration::minutes(36))
+        .await
+        .unwrap();
+    let gone = history(&db, ada, a.id).await.remove(0);
+    assert_eq!(
+        (gone.id, gone.status, gone.error_code.as_deref()),
+        (r.id, RunStatus::Failed, Some("interrupted"))
+    );
+    engine::apart(&db, &fake, r.id).await.unwrap();
+    assert_eq!(fake.asked().len(), 1);
+
+    // A later version that leaves for the workshop, or stays longer, goes further than what was approved.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let longer = scripts::propose(
+        &mut tx,
+        a.id,
+        &Draft {
+            minutes: Some(30),
+            ..draft.clone()
+        },
+        None,
+    )
+    .await
+    .unwrap();
+    let shorter = Version {
+        minutes: 5,
+        ..longer.clone()
+    };
+    let here = Version {
+        place: Place::Sandbox,
+        minutes: 1,
+        ..longer.clone()
+    };
+    assert!(!scripts::within(&longer, &v) && scripts::within(&shorter, &v));
+    assert!(scripts::within(&here, &v) && !scripts::within(&v, &here));
+    // Its files go with it.
+    automations::delete(&mut tx, a.id).await.unwrap();
+    tx.commit().await.unwrap();
+    let homes: Vec<Uuid> = sqlx::query_scalar("SELECT workshop_id FROM workshop_removals")
+        .fetch_all(db.system())
+        .await
+        .unwrap();
+    assert_eq!(homes, [a.id]);
 }
