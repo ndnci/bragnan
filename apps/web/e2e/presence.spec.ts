@@ -9163,6 +9163,25 @@ test("robots: what one learned, against doing nothing, and one of its tries to w
   await page.goto("/");
 });
 
+test("signing in: what is typed and sent before the page answers counts", async ({ browser }) => {
+  const context = await browser.newContext({ baseURL: test.info().project.use.baseURL });
+  const slow = await context.newPage();
+  // The page is there, its code is still on its way: a phone on a bad network.
+  let arrive = () => {};
+  const arrived = new Promise<void>((done) => (arrive = done));
+  await slow.route("**/_next/static/**/*.js", async (route) => {
+    await arrived;
+    await route.continue();
+  });
+  await slow.goto("/login", { waitUntil: "commit" });
+  await slow.getByRole("textbox", { name: "Email", exact: true }).fill(email);
+  await slow.getByRole("textbox", { name: "Password", exact: true }).fill(password);
+  await slow.getByRole("textbox", { name: "Password", exact: true }).press("Enter");
+  arrive();
+  await expect(slow.getByRole("heading", { name: /on your mind, Ada/ })).toBeVisible({ timeout: 20_000 });
+  await context.close();
+});
+
 test("settings: sections, theme and language", async () => {
   await openAccount("My Bragnan");
   await page.screenshot({ path: "e2e/.results/settings-general.png" });
