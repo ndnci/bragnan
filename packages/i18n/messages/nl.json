@@ -16147,7 +16147,8 @@
     "mailTest": "Meldt zich nu aan bij de mailbox, om te ontvangen en te verzenden. Er wordt geen bericht verstuurd.",
     "browser": {
       "take": "Je klikt en typt zelf op deze pagina, bijvoorbeeld om in te loggen. Bragnan wacht ondertussen.",
-      "giveBack": "Bragnan gaat verder vanaf de pagina zoals je die achterlaat."
+      "giveBack": "Bragnan gaat verder vanaf de pagina zoals je die achterlaat.",
+      "giveNothing": "De pagina weet dat er geen bestand is gekozen. Om er alsnog een te geven, druk je opnieuw op de knop in de pagina."
     },
     "askModel": "Stuurt je bericht opnieuw naar een model dat naar afbeeldingen kan kijken.",
     "checks": {

@@ -16147,7 +16147,8 @@
     "mailTest": "Accede ora alla casella di posta, per ricevere e inviare. Nessun messaggio viene inviato.",
     "browser": {
       "take": "Clicchi e digiti tu stesso in questa pagina, per accedere ad esempio. Bragnan aspetta nel frattempo.",
-      "giveBack": "Bragnan prosegue dalla pagina come la lasci tu."
+      "giveBack": "Bragnan prosegue dalla pagina come la lasci tu.",
+      "giveNothing": "La pagina rileva che non è stato scelto alcun file. Per fornirne comunque uno, premi di nuovo il suo pulsante nella pagina."
     },
     "askModel": "Invia di nuovo il tuo messaggio a un modello che può guardare le immagini.",
     "checks": {

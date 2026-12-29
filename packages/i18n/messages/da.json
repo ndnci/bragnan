@@ -16147,7 +16147,8 @@
     "mailTest": "Logger ind på postkassen nu for at modtage og sende. Der sendes ingen besked.",
     "browser": {
       "take": "Du klikker og skriver selv på denne side, for eksempel for at logge ind. Bragnan venter imens.",
-      "giveBack": "Bragnan fortsætter fra siden, som du efterlader den."
+      "giveBack": "Bragnan fortsætter fra siden, som du efterlader den.",
+      "giveNothing": "Siden registrerer, at der ikke blev valgt nogen fil. For at give én alligevel skal du trykke på sidens knap igen."
     },
     "askModel": "Sender din besked igen til en model, der kan se på billeder.",
     "checks": {

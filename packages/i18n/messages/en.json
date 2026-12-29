@@ -16147,7 +16147,8 @@
     "mailTest": "Signs in to the mailbox now, to receive and to send. No message is sent.",
     "browser": {
       "take": "You click and type in this page yourself, to sign in for example. Bragnan waits meanwhile.",
-      "giveBack": "Bragnan goes on from the page as you leave it."
+      "giveBack": "Bragnan goes on from the page as you leave it.",
+      "giveNothing": "The page learns that no file was chosen. To give one after all, press its button again in the page."
     },
     "askModel": "Sends your message again, to a model that can look at pictures.",
     "checks": {

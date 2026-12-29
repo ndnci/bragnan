@@ -14,6 +14,7 @@ import {
 } from "@/lib/api";
 import type { Schemas } from "@bragnan/sdk";
 import { MAX_FILES_AT_ONCE, notGiven } from "@/lib/liveBrowser";
+import { Explained } from "./Explain";
 import { Notice } from "./Notice";
 import { MultiSelect, Select } from "./Select";
 
@@ -108,6 +109,7 @@ export function useGiveFiles(
 /** The page asks for files: which ones, from where, and to whom they go. */
 export function LiveFiles({ asks, files }: { asks: AskedFiles; files: ReturnType<typeof useGiveFiles> }) {
   const t = useTranslations("live.files");
+  const tips = useTranslations("tips.browser");
   const format = useFormatter();
   const multiple = String(asks.multiple);
   const [chosen, setChosen] = useState<{ id: string; name: string }[]>([]);
@@ -136,16 +138,18 @@ export function LiveFiles({ asks, files }: { asks: AskedFiles; files: ReturnType
         <p className="m-0 min-w-0 flex-1 font-medium [overflow-wrap:anywhere]" role="status">
           {t("asks", { site: asks.host, multiple })}
         </p>
-        <Button
-          className="shrink-0"
-          size="compact-sm"
-          variant="subtle"
-          color="gray"
-          leftSection={<IconX size={14} />}
-          onClick={files.cancel}
-        >
-          {t("cancel")}
-        </Button>
+        <Explained info={tips("giveNothing")}>
+          <Button
+            className="shrink-0"
+            size="compact-sm"
+            variant="subtle"
+            color="gray"
+            leftSection={<IconX size={14} />}
+            onClick={files.cancel}
+          >
+            {t("cancel")}
+          </Button>
+        </Explained>
       </div>
       {!asks.folder && (
         <p className="m-0 text-xs text-muted [overflow-wrap:anywhere]">

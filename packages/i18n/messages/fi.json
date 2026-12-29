@@ -16147,7 +16147,8 @@
     "mailTest": "Kirjautuu postilaatikkoon nyt vastaanottaakseen ja lähettääkseen. Viestiä ei lähetetä.",
     "browser": {
       "take": "Klikkaat ja kirjoitat tällä sivulla itse esimerkiksi kirjautuaksesi sisään. Bragnan odottaa sillä välin.",
-      "giveBack": "Bragnan jatkaa siitä, mihin jätät sivun."
+      "giveBack": "Bragnan jatkaa siitä, mihin jätät sivun.",
+      "giveNothing": "Sivu saa tiedon, ettei tiedostoa valittu. Voit antaa sellaisen kuitenkin painamalla sivun painiketta uudelleen."
     },
     "askModel": "Lähettää viestisi uudelleen mallille, joka osaa katsoa kuvia.",
     "checks": {

@@ -16147,7 +16147,8 @@
     "mailTest": "Şimdi posta kutusuna giriş yapar, almak ve göndermek için. Hiçbir mesaj gönderilmez.",
     "browser": {
       "take": "Bu sayfada kendiniz tıklayıp yazarsınız, örneğin giriş yapmak için. Bragnan bu sırada bekler.",
-      "giveBack": "Bragnan sayfadan sizin bıraktığınız yerden devam eder."
+      "giveBack": "Bragnan sayfadan sizin bıraktığınız yerden devam eder.",
+      "giveNothing": "Sayfa hiçbir dosyanın seçilmediğini öğrenir. Yine de bir dosya vermek için sayfadaki düğmeye tekrar basın."
     },
     "askModel": "Mesajınızı tekrar gönderir, resimlere bakabilen bir modele.",
     "checks": {

@@ -16147,7 +16147,8 @@
     "mailTest": "Meldet sich jetzt beim Postfach an, um zu empfangen und zu senden. Es wird keine Nachricht gesendet.",
     "browser": {
       "take": "Du klickst und tippst selbst auf dieser Seite, um dich zum Beispiel anzumelden. Bragnan wartet in der Zwischenzeit.",
-      "giveBack": "Bragnan macht von der Seite aus weiter, wie du sie verlässt."
+      "giveBack": "Bragnan macht von der Seite aus weiter, wie du sie verlässt.",
+      "giveNothing": "Die Seite erfährt, dass keine Datei ausgewählt wurde. Um doch noch eine auszuwählen, drücke auf der Seite erneut ihre Schaltfläche."
     },
     "askModel": "Sendet deine Nachricht erneut an ein Modell, das Bilder ansehen kann.",
     "checks": {

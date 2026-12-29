@@ -16147,7 +16147,8 @@
     "mailTest": "Poçt qutusuna indi daxil olur ki, qəbul etsin və göndərsin. Heç bir mesaj göndərilmir.",
     "browser": {
       "take": "Bu səhifədə özünüz klikləyir və yazırsınız, məsələn daxil olmaq üçün. Bragnan bu müddətdə gözləyir.",
-      "giveBack": "Bragnan səhifəni sizin buraxdığınız vəziyyətdən davam etdirir."
+      "giveBack": "Bragnan səhifəni sizin buraxdığınız vəziyyətdən davam etdirir.",
+      "giveNothing": "Səhifə heç bir faylın seçilmədiyini öyrənir. Buna baxmayaraq, fayl vermək üçün səhifədəki düyməyə yenidən basın."
     },
     "askModel": "Mesajınızı yenidən şəkillərə baxa bilən modelə göndərir.",
     "checks": {

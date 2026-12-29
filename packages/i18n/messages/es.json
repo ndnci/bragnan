@@ -16147,7 +16147,8 @@
     "mailTest": "Inicia sesión en el buzón ahora, para recibir y enviar. No se envía ningún mensaje.",
     "browser": {
       "take": "Tú haces clic y escribes en esta página, por ejemplo para iniciar sesión. Bragnan espera mientras tanto.",
-      "giveBack": "Bragnan continúa desde la página tal como la dejas."
+      "giveBack": "Bragnan continúa desde la página tal como la dejas.",
+      "giveNothing": "La página detecta que no se eligió ningún archivo. Para elegir uno de todos modos, vuelve a pulsar su botón en la página."
     },
     "askModel": "Envía tu mensaje de nuevo, a un modelo que puede ver imágenes.",
     "checks": {

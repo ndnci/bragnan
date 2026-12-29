@@ -16147,7 +16147,8 @@
     "mailTest": "Entra na caixa de correio agora, para receber e enviar. Nenhuma mensagem é enviada.",
     "browser": {
       "take": "Você clica e digita nesta página, para entrar, por exemplo. Bragnan espera enquanto isso.",
-      "giveBack": "Bragnan continua a partir da página como você a deixou."
+      "giveBack": "Bragnan continua a partir da página como você a deixou.",
+      "giveNothing": "A página deteta que não foi escolhido nenhum ficheiro. Para fornecer um, afinal, volte a premir o botão correspondente na página."
     },
     "askModel": "Envia sua mensagem novamente, para um modelo que consegue ver imagens.",
     "checks": {

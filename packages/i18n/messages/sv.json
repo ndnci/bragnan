@@ -16147,7 +16147,8 @@
     "mailTest": "Loggar in i brevlådan nu, för att ta emot och skicka. Inget meddelande skickas.",
     "browser": {
       "take": "Du klickar och skriver på den här sidan själv, till exempel för att logga in. Bragnan väntar under tiden.",
-      "giveBack": "Bragnan fortsätter från sidan så som du lämnar den."
+      "giveBack": "Bragnan fortsätter från sidan så som du lämnar den.",
+      "giveNothing": "Sidan får veta att ingen fil valdes. För att ändå ge en, tryck på dess knapp igen på sidan."
     },
     "askModel": "Skickar ditt meddelande igen, till en modell som kan titta på bilder.",
     "checks": {

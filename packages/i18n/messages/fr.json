@@ -16147,7 +16147,8 @@
     "mailTest": "Se connecte à la boîte maintenant, pour la réception et pour l’envoi. Aucun message n’est envoyé.",
     "browser": {
       "take": "Vous cliquez et tapez vous-même dans cette page, pour vous connecter par exemple. Bragnan attend pendant ce temps.",
-      "giveBack": "Bragnan continue à partir de la page telle que vous la laissez."
+      "giveBack": "Bragnan continue à partir de la page telle que vous la laissez.",
+      "giveNothing": "La page apprend qu’aucun fichier n’a été choisi. Pour en fournir un malgré tout, appuyez à nouveau sur son bouton dans la page."
     },
     "askModel": "Envoie de nouveau votre message, à un modèle qui sait regarder les images.",
     "checks": {
