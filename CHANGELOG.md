@@ -6,7 +6,8 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Answers and a home screen that can be read
+- **Fixed:** in a window of medium width, a long answer covered half of the lines above it, "Worked for 5 minutes" and "What it shared on the way".
 
 ## 0.26.0 — 2026-12-29
 
