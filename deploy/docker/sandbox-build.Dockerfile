@@ -5,7 +5,7 @@
 # read-only, without network or capabilities, when BRAGNAN_SANDBOX_BUILD_IMAGE names it.
 #   docker build -f deploy/docker/sandbox-build.Dockerfile -t bragnan-sandbox-build .
 
-ARG RUST_IMAGE=rust:1.100.1-slim-trixie
+ARG RUST_IMAGE=rust:1.101.0-slim-trixie
 FROM ${RUST_IMAGE}
 RUN rustup target add wasm32-unknown-unknown \
     && rm -rf /usr/local/rustup/toolchains/*/share/doc

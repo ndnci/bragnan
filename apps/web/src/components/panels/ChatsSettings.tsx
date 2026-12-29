@@ -35,6 +35,7 @@ import { QrCode } from "../QrCode";
 import { ChatPlaces } from "./ChatPlaces";
 import { OpenOption } from "./OptionsSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
+import { saidHere } from "@/lib/errors";
 
 /** My Bragnan → Chats (C-002, ADR-0101): talk to the assistant from the chat apps of this server. */
 export function ChatsSettings() {
@@ -260,7 +261,9 @@ function ChannelRow({ app, link }: { app: ChatApp; link?: ChatLink }) {
 /** The code of a refusal of the destination, when the server named it. */
 function destinationCode(err: unknown): string | null {
   if (!(err instanceof ApiError)) return null;
-  return err.fields.find((f) => f.field === "destination")?.code ?? null;
+  const code = err.fields.find((f) => f.field === "destination")?.code;
+  if (code) saidHere(err, "destination");
+  return code ?? null;
 }
 
 /** An app that only receives notifications (ADR-0106): the person says where it sends them. */

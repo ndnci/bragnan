@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Notice } from "@/components/Notice";
 import { useProviderSharing, useUpdateProvider } from "@/lib/api";
-import { errorMessage } from "@/lib/errors";
+import { errorMessage, saidHere } from "@/lib/errors";
 import { DisabledReason } from "../Explain";
 import { FormModal } from "../FormModal";
 
@@ -46,6 +46,8 @@ export function ProviderSharing({
     update.error instanceof ApiError
       ? known(update.error.fields.find((f) => f.field === "shared")?.code)
       : undefined;
+
+  if (refused) saidHere(update.error, "shared");
 
   const ask = () => {
     update.reset();

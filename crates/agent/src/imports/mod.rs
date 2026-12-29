@@ -1400,6 +1400,7 @@ async fn import_secrets(
                         default_model: None,
                         shared: false,
                         allow_private: false,
+                        names_app: None,
                     },
                 )
                 .await?;

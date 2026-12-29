@@ -12,7 +12,7 @@
 #   --build-arg BRAGNAN_DEFAULT_APP_REGISTRY_URL=https://... \
 #   --build-arg BRAGNAN_DEFAULT_APP_REGISTRY_PUBLIC_KEY=<base64 Ed25519 key>
 
-ARG RUST_IMAGE=rust:1.100.1-trixie
+ARG RUST_IMAGE=rust:1.101.0-trixie
 ARG RUNTIME_IMAGE=debian:trixie-slim
 ARG FEATURES="local-embeddings"
 # The profile of Cargo.toml the programs are compiled with: `release` for every published image.
@@ -127,6 +127,8 @@ ARG BRAGNAN_DEFAULT_UPDATE_PUBLIC_KEY=""
 # Where the installations of these images are counted, once an administrator said yes (ADR-0125). Empty:
 # never, as in any build of one's own.
 ARG BRAGNAN_DEFAULT_INSTALL_COUNT_URL=""
+# The website of the project, told to OpenRouter by who uses it and left it on (ADR-0240). Empty: only the name.
+ARG BRAGNAN_PROJECT_URL=""
 COPY . .
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     set -eu; \

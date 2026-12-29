@@ -398,7 +398,9 @@
       "provider": "Provider",
       "label": "Name",
       "apiKey": "API key",
+      "apiKeyOwn": "Only if your server asks for one.",
       "baseUrl": "Server URL",
+      "baseUrlHelp": "The address before the name of a call: it often ends in /v1.",
       "shared": "Share with everyone on this instance",
       "sharedHelp": "Only administrators can share providers.",
       "allowPrivate": "Allow a private network address",
@@ -427,6 +429,7 @@
       "noModels": "Test the connection to load the available models.",
       "onlyCreates": "This service creates, it does not answer messages. What it is used for is chosen under “Models for”.",
       "replaceKey": "Replace key",
+      "addKey": "Add a key",
       "saveKey": "Save key",
       "caps": {
         "title": "Capabilities",
@@ -553,7 +556,7 @@
       "guide": {
         "choose": "Choose the service whose models you want to use.",
         "key": "Make an API key on its site, then paste it here.",
-        "keyOwn": "Start your model server and give its address.",
+        "keyOwn": "Give the address of your model server, and its key if it asks for one.",
         "keyOffline": "Nothing to set up: this model runs offline.",
         "check": "Bragnan checks the connection before saving.",
         "keyLink": "Get a key on {provider}’s site",
@@ -1800,6 +1803,7 @@
       "model_unknown": "This provider does not offer this model.",
       "kept_model_cleared": "The model you chose for every message can no longer be used, so that choice was removed. Send your message again: your settings choose the model.",
       "personal": "A personal space follows the instance's setting.",
+      "key_needed": "This server asks for a key: paste it here.",
       "key_rejected": "The provider refused this key. Check that it is copied whole and still active.",
       "key_no_credit": "This key works, but its account has no credit left. Add some at the provider, then try again.",
       "provider_unreachable": "The provider did not answer. Check the address, or try again in a moment.",
@@ -3446,6 +3450,11 @@
     "service": "Hide personal data",
     "serviceHint": "Addresses, numbers and names are replaced before a conversation leaves for this service, for everyone who uses it, and put back in the answer.",
     "badge": "Personal data hidden"
+  },
+  "namesApp": {
+    "label": "Tell OpenRouter that I use Bragnan",
+    "about": "This sends no personal data. OpenRouter learns three things with each request, the same for everyone: the project's name, its website and its category. It counts them on a public page about Bragnan as a whole. Your name, your messages and the address of your server are not in it. Your messages go to OpenRouter only to be answered, as with any service.",
+    "connect": "OpenRouter is told that the requests come from Bragnan, with no personal data. You turn this off on its card once it is connected."
   },
   "tasks": {
     "place": "Show",

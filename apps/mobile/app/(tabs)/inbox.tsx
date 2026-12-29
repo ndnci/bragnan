@@ -20,6 +20,7 @@ import { Button, Label, Note, Row, Title } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
+import { useRefused } from "@/ui/failure";
 
 export default function Inbox() {
   const t = useTranslations("inbox");
@@ -45,9 +46,11 @@ export default function Inbox() {
     queryFn: () => unwrap(api.GET("/api/v1/subjects")),
   });
   const count = useInboxCount();
+  const refused = useRefused();
   const markAll = useMutation({
     mutationFn: () => unwrap(api.POST("/api/v1/notifications/read", { body: {} })),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["inbox"] }),
+    onError: refused,
   });
   // The oldest first, as they were asked.
   const pending = (approvals.data ?? [])

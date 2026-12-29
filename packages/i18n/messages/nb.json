@@ -398,7 +398,9 @@
       "provider": "Leverandør",
       "label": "Navn",
       "apiKey": "API-nøkkel",
+      "apiKeyOwn": "Bare hvis serveren din ber om én.",
       "baseUrl": "Server-URL",
+      "baseUrlHelp": "Adressen før navnet på et kall: den slutter ofte med /v1.",
       "shared": "Del med alle på denne instansen",
       "sharedHelp": "Bare administratorer kan dele leverandører.",
       "allowPrivate": "Tillat en privat nettverksadresse",
@@ -427,6 +429,7 @@
       "noModels": "Test tilkoblingen for å laste inn tilgjengelige modeller.",
       "onlyCreates": "Denne tjenesten lager ting, den svarer ikke på meldinger. Hva den brukes til, velges under «Modeller for».",
       "replaceKey": "Erstatt nøkkel",
+      "addKey": "Legg til en nøkkel",
       "saveKey": "Lagre nøkkel",
       "caps": {
         "title": "Egenskaper",
@@ -553,7 +556,7 @@
       "guide": {
         "choose": "Velg tjenesten hvis modeller du vil bruke.",
         "key": "Lag en API-nøkkel på nettsiden deres, og lim den inn her.",
-        "keyOwn": "Start din egen modellserver og oppgi adressen.",
+        "keyOwn": "Oppgi adressen til modellserveren din, og nøkkelen hvis den ber om én.",
         "keyOffline": "Ingenting å sette opp: denne modellen kjører offline.",
         "check": "Bragnan sjekker tilkoblingen før lagring.",
         "keyLink": "Få en nøkkel på {provider}s nettside",
@@ -1800,6 +1803,7 @@
       "model_unknown": "Denne leverandøren tilbyr ikke denne modellen.",
       "kept_model_cleared": "Modellen du valgte for hver melding kan ikke lenger brukes, så det valget ble fjernet. Send meldingen på nytt: innstillingene dine velger modellen.",
       "personal": "Et personlig område følger instansens innstilling.",
+      "key_needed": "Denne serveren ber om en nøkkel: lim den inn her.",
       "key_rejected": "Leverandøren avviste denne nøkkelen. Sjekk at den er kopiert i sin helhet og fortsatt aktiv.",
       "key_no_credit": "Denne nøkkelen fungerer, men kontoen har ingen kreditt igjen. Legg til litt hos leverandøren, og prøv igjen.",
       "provider_unreachable": "Leverandøren svarte ikke. Sjekk adressen, eller prøv igjen om et øyeblikk.",
@@ -3446,6 +3450,11 @@
     "service": "Skjul personopplysninger",
     "serviceHint": "Adresser, numre og navn erstattes før en samtale sendes til denne tjenesten, for alle som bruker den, og settes tilbake i svaret.",
     "badge": "Personopplysninger skjult"
+  },
+  "namesApp": {
+    "label": "Fortell OpenRouter at jeg bruker Bragnan",
+    "about": "Dette sender ingen personopplysninger. OpenRouter får vite tre ting med hver forespørsel, det samme for alle: prosjektets navn, nettstedet og kategorien. De telles på en offentlig side om Bragnan som helhet. Navnet ditt, meldingene dine og adressen til serveren din er ikke med. Meldingene dine sendes til OpenRouter bare for å bli besvart, som med enhver tjeneste.",
+    "connect": "OpenRouter får beskjed om at forespørslene kommer fra Bragnan, uten personopplysninger. Du slår dette av på kortet når det er tilkoblet."
   },
   "tasks": {
     "place": "Vis",

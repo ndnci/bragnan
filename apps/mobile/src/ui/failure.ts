@@ -1,4 +1,5 @@
 /** Why the instance said no, in the person's language; what the screen says of any other failure. */
+import { Alert } from "react-native";
 import { useTranslations } from "use-intl";
 import { refusedByDemo, refusedByRole } from "@bragnan/client";
 import { blockedOf, blockWays, type Blocked } from "@bragnan/client/blocks";
@@ -17,4 +18,10 @@ export function useFailure() {
     if (blocked) return full(blocked);
     return refusedByDemo(e) ? t("shared.demo.refused") : refusedByRole(e) ? t("common.role") : other;
   };
+}
+
+/** Says a failure over the screen, for an action whose screen has no place for it: none fails in silence. */
+export function useRefused() {
+  const failure = useFailure();
+  return (e: unknown) => Alert.alert(failure(e));
 }

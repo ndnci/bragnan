@@ -398,7 +398,9 @@
       "provider": "Provayder",
       "label": "Ad",
       "apiKey": "API açarı",
+      "apiKeyOwn": "Yalnız serveriniz açar tələb edirsə.",
       "baseUrl": "Server URL",
+      "baseUrlHelp": "Çağırışın adından əvvəlki ünvan: çox vaxt /v1 ilə bitir.",
       "shared": "Bu nüsxədə hər kəslə paylaş",
       "sharedHelp": "Yalnız administratorlar provayderləri paylaşa bilər.",
       "allowPrivate": "Şəxsi şəbəkə ünvanına icazə ver",
@@ -427,6 +429,7 @@
       "noModels": "Mövcud modelləri yükləmək üçün bağlantını sınayın.",
       "onlyCreates": "Bu xidmət yaradır, mesajlara cavab vermir. Nə üçün istifadə edildiyi “Modellər üçün” siyahısında seçilir.",
       "replaceKey": "Açarı dəyişdir",
+      "addKey": "Açar əlavə et",
       "saveKey": "Açarı yadda saxla",
       "caps": {
         "title": "İmkanlar",
@@ -553,7 +556,7 @@
       "guide": {
         "choose": "Modellərindən istifadə etmək istədiyiniz xidməti seçin.",
         "key": "Onun saytında API açarı yaradın, sonra buraya yapışdırın.",
-        "keyOwn": "Model serverinizi işə salın və ünvanını verin.",
+        "keyOwn": "Model serverinizin ünvanını və tələb edirsə, açarını daxil edin.",
         "keyOffline": "Qurulacaq heç nə yoxdur: bu model oflayn işləyir.",
         "check": "Bragnan yadda saxlamazdan əvvəl əlaqəni yoxlayır.",
         "keyLink": "{provider} saytında açar əldə edin",
@@ -1800,6 +1803,7 @@
       "model_unknown": "Bu təminatçı bu modeli təklif etmir.",
       "kept_model_cleared": "Hər mesaj üçün seçdiyiniz model artıq istifadə edilə bilməz, ona görə də bu seçim silindi. Mesajınızı yenidən göndərin: parametrləriniz modeli seçir.",
       "personal": "Şəxsi məkan nüsxənin parametrinə uyğundur.",
+      "key_needed": "Bu server açar tələb edir: onu buraya yapışdırın.",
       "key_rejected": "Təminatçı bu açarı rədd etdi. Onun tam kopyalandığını və hələ də aktiv olduğunu yoxlayın.",
       "key_no_credit": "Bu açar işləyir, lakin onun hesabında kredit qalmayıb. Təminatçıda bir az əlavə edin, sonra yenidən cəhd edin.",
       "provider_unreachable": "Təminatçı cavab vermədi. Ünvanı yoxlayın və ya bir az sonra yenidən cəhd edin.",
@@ -3446,6 +3450,11 @@
     "service": "Şəxsi məlumatları gizlə",
     "serviceHint": "Ünvanlar, nömrələr və adlar söhbət bu xidmətə getməzdən əvvəl, onu istifadə edən hər kəs üçün əvəz edilir və cavabda yenidən qaytarılır.",
     "badge": "Şəxsi məlumatlar gizlədilib"
+  },
+  "namesApp": {
+    "label": "OpenRouter-ə bildirin ki, mən Bragnan-dan istifadə edirəm",
+    "about": "Bu, heç bir şəxsi məlumat göndərmir. OpenRouter hər sorğu ilə üç şey öyrənir, hamı üçün eyni: layihənin adı, vebsaytı və kateqoriyası. O, bunları Bragnan haqqında ümumi ictimai səhifədə sayır. Sizin adınız, mesajlarınız və serverinizin ünvanı orada yoxdur. Mesajlarınız OpenRouter-ə yalnız cavablandırılmaq üçün gedir, hər hansı xidmətdə olduğu kimi.",
+    "connect": "OpenRouter-ə bildirilir ki, sorğular Bragnan-dan gəlir, şəxsi məlumat olmadan. Qoşulduqdan sonra bunu onun kartında söndürə bilərsiniz."
   },
   "tasks": {
     "place": "Göstər",

@@ -398,7 +398,9 @@
       "provider": "Proveedor",
       "label": "Nombre",
       "apiKey": "Clave de API",
+      "apiKeyOwn": "Solo si tu servidor la solicita.",
       "baseUrl": "URL del servidor",
+      "baseUrlHelp": "La dirección antes del nombre de una llamada: a menudo termina en /v1.",
       "shared": "Compartir con todos en esta instancia",
       "sharedHelp": "Solo los administradores pueden compartir proveedores.",
       "allowPrivate": "Permitir una dirección de red privada",
@@ -427,6 +429,7 @@
       "noModels": "Prueba la conexión para cargar los modelos disponibles.",
       "onlyCreates": "Este servicio crea, no responde a los mensajes. Para qué se usa se elige en «Modelos para».",
       "replaceKey": "Reemplazar clave",
+      "addKey": "Añadir una clave",
       "saveKey": "Guardar clave",
       "caps": {
         "title": "Capacidades",
@@ -553,7 +556,7 @@
       "guide": {
         "choose": "Elige el servicio cuyos modelos quieres usar.",
         "key": "Crea una clave de API en su sitio y pégala aquí.",
-        "keyOwn": "Inicia tu servidor de modelos e indica su dirección.",
+        "keyOwn": "Indica la dirección de tu servidor de modelos y su clave si la solicita.",
         "keyOffline": "Nada que configurar: este modelo funciona sin conexión.",
         "check": "Bragnan comprueba la conexión antes de guardar.",
         "keyLink": "Obtener una clave en el sitio de {provider}",
@@ -1800,6 +1803,7 @@
       "model_unknown": "Este proveedor no ofrece este modelo.",
       "kept_model_cleared": "El modelo elegido para cada mensaje ya no se puede usar, así que esa elección se quitó. Vuelve a enviar tu mensaje: tus ajustes eligen el modelo.",
       "personal": "Un espacio personal sigue el ajuste de la instancia.",
+      "key_needed": "Este servidor solicita una clave: pégala aquí.",
       "key_rejected": "El proveedor rechazó esta clave. Comprueba que está copiada entera y sigue activa.",
       "key_no_credit": "Esta clave funciona, pero su cuenta no tiene saldo. Añade saldo en el proveedor y vuelve a intentarlo.",
       "provider_unreachable": "El proveedor no respondió. Comprueba la dirección o vuelve a intentarlo en un momento.",
@@ -3446,6 +3450,11 @@
     "service": "Ocultar datos personales",
     "serviceHint": "Las direcciones, números y nombres se reemplazan antes de que una conversación salga hacia este servicio, para todos los que lo usan, y se vuelven a poner en la respuesta.",
     "badge": "Datos personales ocultos"
+  },
+  "namesApp": {
+    "label": "Decirle a OpenRouter que uso Bragnan",
+    "about": "Esto no envía datos personales. OpenRouter conoce tres cosas con cada solicitud, las mismas para todos: el nombre del proyecto, su sitio web y su categoría. Las cuenta en una página pública sobre Bragnan en conjunto. Tu nombre, tus mensajes y la dirección de tu servidor no están incluidos. Tus mensajes van a OpenRouter solo para ser respondidos, como con cualquier servicio.",
+    "connect": "Se le dice a OpenRouter que las solicitudes provienen de Bragnan, sin datos personales. Puedes desactivar esto en su tarjeta una vez que esté conectado."
   },
   "tasks": {
     "place": "Mostrar",

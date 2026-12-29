@@ -398,7 +398,9 @@
       "provider": "Fornitore",
       "label": "Nome",
       "apiKey": "Chiave API",
+      "apiKeyOwn": "Solo se il tuo server ne richiede una.",
       "baseUrl": "URL del server",
+      "baseUrlHelp": "L'indirizzo che precede il nome di una chiamata: spesso termina con /v1.",
       "shared": "Condividi con tutti su questa istanza",
       "sharedHelp": "Solo gli amministratori possono condividere i fornitori.",
       "allowPrivate": "Consenti un indirizzo di rete privata",
@@ -427,6 +429,7 @@
       "noModels": "Verifica la connessione per caricare i modelli disponibili.",
       "onlyCreates": "Questo servizio crea, non risponde ai messaggi. A cosa serve si sceglie in «Modelli per».",
       "replaceKey": "Sostituisci chiave",
+      "addKey": "Aggiungi una chiave",
       "saveKey": "Salva chiave",
       "caps": {
         "title": "Funzionalità",
@@ -553,7 +556,7 @@
       "guide": {
         "choose": "Scegli il servizio di cui vuoi usare i modelli.",
         "key": "Crea una chiave API sul suo sito, poi incollala qui.",
-        "keyOwn": "Avvia il tuo server di modelli e indica il suo indirizzo.",
+        "keyOwn": "Inserisci l'indirizzo del tuo server di modelli e la sua chiave, se ne richiede una.",
         "keyOffline": "Niente da configurare: questo modello funziona offline.",
         "check": "Bragnan verifica la connessione prima di salvare.",
         "keyLink": "Ottieni una chiave sul sito di {provider}",
@@ -1800,6 +1803,7 @@
       "model_unknown": "Questo fornitore non offre questo modello.",
       "kept_model_cleared": "Il modello scelto per ogni messaggio non può più essere usato, quindi la scelta è stata rimossa. Invia di nuovo il messaggio: le tue impostazioni scelgono il modello.",
       "personal": "Uno spazio personale segue l'impostazione dell'istanza.",
+      "key_needed": "Questo server richiede una chiave: incollala qui.",
       "key_rejected": "Il fornitore ha rifiutato questa chiave. Verifica che sia copiata per intero e ancora attiva.",
       "key_no_credit": "Questa chiave funziona, ma il suo account non ha più credito. Ricaricalo presso il fornitore e riprova.",
       "provider_unreachable": "Il fornitore non ha risposto. Verifica l’indirizzo o riprova tra un momento.",
@@ -3446,6 +3450,11 @@
     "service": "Nascondi dati personali",
     "serviceHint": "Indirizzi, numeri e nomi vengono sostituiti prima che una conversazione parta per questo servizio, per tutti coloro che lo usano, e reinseriti nella risposta.",
     "badge": "Dati personali nascosti"
+  },
+  "namesApp": {
+    "label": "Comunica a OpenRouter che uso Bragnan",
+    "about": "Questo non invia dati personali. OpenRouter apprende tre cose con ogni richiesta, le stesse per tutti: il nome del progetto, il suo sito web e la sua categoria. Le conta in una pagina pubblica su Bragnan nel suo complesso. Il tuo nome, i tuoi messaggi e l'indirizzo del tuo server non sono inclusi. I tuoi messaggi vanno a OpenRouter solo per ricevere una risposta, come con qualsiasi servizio.",
+    "connect": "A OpenRouter viene comunicato che le richieste provengono da Bragnan, senza dati personali. Puoi disattivarlo dalla sua scheda una volta connesso."
   },
   "tasks": {
     "place": "Mostra",
