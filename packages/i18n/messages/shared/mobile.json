@@ -430,6 +430,7 @@
     },
     "inbox": {
       "delete": "Remove this notification",
+      "openRequest": "Open the request",
       "markRead": "Mark read",
       "alert": "Alert",
       "themes": {
@@ -2669,6 +2670,7 @@
     },
     "inbox": {
       "delete": "Retirer cette notification",
+      "openRequest": "Ouvrir la demande",
       "markRead": "Marquer comme lu",
       "alert": "Alerte",
       "themes": {
@@ -4908,6 +4910,7 @@
     },
     "inbox": {
       "delete": "Quitar esta notificación",
+      "openRequest": "Abrir la solicitud",
       "markRead": "Marcar como leído",
       "alert": "Alerta",
       "themes": {
@@ -7147,6 +7150,7 @@
     },
     "inbox": {
       "delete": "Rimuovi questa notifica",
+      "openRequest": "Apri la richiesta",
       "markRead": "Segna come letto",
       "alert": "Avviso",
       "themes": {
@@ -9386,6 +9390,7 @@
     },
     "inbox": {
       "delete": "Diese Benachrichtigung entfernen",
+      "openRequest": "Die Anfrage öffnen",
       "markRead": "Als gelesen markieren",
       "alert": "Alarm",
       "themes": {
@@ -11625,6 +11630,7 @@
     },
     "inbox": {
       "delete": "Deze melding verwijderen",
+      "openRequest": "Het verzoek openen",
       "markRead": "Als gelezen markeren",
       "alert": "Melding",
       "themes": {
@@ -13864,6 +13870,7 @@
     },
     "inbox": {
       "delete": "Remover esta notificação",
+      "openRequest": "Abrir o pedido",
       "markRead": "Marcar como lida",
       "alert": "Alerta",
       "themes": {
@@ -16103,6 +16110,7 @@
     },
     "inbox": {
       "delete": "Ta bort denna avisering",
+      "openRequest": "Öppna förfrågan",
       "markRead": "Markera som läst",
       "alert": "Varning",
       "themes": {
@@ -18342,6 +18350,7 @@
     },
     "inbox": {
       "delete": "Fjern denne notifikation",
+      "openRequest": "Åbn anmodningen",
       "markRead": "Markér som læst",
       "alert": "Advarsel",
       "themes": {
@@ -20581,6 +20590,7 @@
     },
     "inbox": {
       "delete": "Fjern dette varselet",
+      "openRequest": "Åpne forespørselen",
       "markRead": "Marker som lest",
       "alert": "Varsel",
       "themes": {
@@ -22820,6 +22830,7 @@
     },
     "inbox": {
       "delete": "Poista tämä ilmoitus",
+      "openRequest": "Avaa pyyntö",
       "markRead": "Merkitse luetuksi",
       "alert": "Hälytys",
       "themes": {
@@ -25059,6 +25070,7 @@
     },
     "inbox": {
       "delete": "删除此通知",
+      "openRequest": "打开请求",
       "markRead": "标为已读",
       "alert": "提醒",
       "themes": {
@@ -27298,6 +27310,7 @@
     },
     "inbox": {
       "delete": "この通知を削除する",
+      "openRequest": "リクエストを開く",
       "markRead": "既読にする",
       "alert": "アラート",
       "themes": {
@@ -29537,6 +29550,7 @@
     },
     "inbox": {
       "delete": "이 알림 삭제",
+      "openRequest": "요청 열기",
       "markRead": "읽음 표시",
       "alert": "알림",
       "themes": {
@@ -31776,6 +31790,7 @@
     },
     "inbox": {
       "delete": "إزالة هذا الإشعار",
+      "openRequest": "فتح الطلب",
       "markRead": "تحديد كمقروء",
       "alert": "تنبيه",
       "themes": {
@@ -34015,6 +34030,7 @@
     },
     "inbox": {
       "delete": "यह सूचना हटाएं",
+      "openRequest": "अनुरोध खोलें",
       "markRead": "पढ़ा हुआ चिह्नित करें",
       "alert": "चेतावनी",
       "themes": {
@@ -36254,6 +36270,7 @@
     },
     "inbox": {
       "delete": "Bu bildirişi sil",
+      "openRequest": "Sorğunu aç",
       "markRead": "Oxunmuş kimi qeyd et",
       "alert": "Xəbərdarlıq",
       "themes": {
@@ -38493,6 +38510,7 @@
     },
     "inbox": {
       "delete": "Հեռացնել այս ծանուցումը",
+      "openRequest": "Բացել հարցումը",
       "markRead": "Նշել կարդացած",
       "alert": "Զգուշացում",
       "themes": {
@@ -40732,6 +40750,7 @@
     },
     "inbox": {
       "delete": "ამ შეტყობინების წაშლა",
+      "openRequest": "მოთხოვნის გახსნა",
       "markRead": "წაკითხულად მონიშვნა",
       "alert": "გაფრთხილება",
       "themes": {
@@ -42971,6 +42990,7 @@
     },
     "inbox": {
       "delete": "Bu bildirimi kaldır",
+      "openRequest": "İsteği aç",
       "markRead": "Okundu işaretle",
       "alert": "Uyarı",
       "themes": {
@@ -45210,6 +45230,7 @@
     },
     "inbox": {
       "delete": "Удалить это уведомление",
+      "openRequest": "Открыть запрос",
       "markRead": "Отметить прочитанным",
       "alert": "Оповещение",
       "themes": {
@@ -47449,6 +47470,7 @@
     },
     "inbox": {
       "delete": "Видалити це сповіщення",
+      "openRequest": "Відкрити запит",
       "markRead": "Позначити прочитаним",
       "alert": "Попередження",
       "themes": {

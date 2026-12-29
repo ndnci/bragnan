@@ -43,7 +43,14 @@ export function LookedAt({
       {offered && !item.busy && !said && !(began && stage === "after") && (
         <Button small label={t(began ? "again" : `${stage}.offer`)} busy={asking} onPress={onAsk} />
       )}
-      {item.run_id && <Button small kind="plain" label={t("open")} onPress={() => router.push("/chat")} />}
+      {item.run_id && (
+        <Button
+          small
+          kind="plain"
+          label={t("open")}
+          onPress={() => router.push({ pathname: "/chat", params: { request: item.run_id! } })}
+        />
+      )}
     </Card>
   );
 }

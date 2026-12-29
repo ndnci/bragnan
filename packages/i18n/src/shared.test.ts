@@ -130,7 +130,7 @@ function shared() {
               states: web.tasks.alone.states,
             },
             inbox: {
-              ...only(web.inbox, "delete"),
+              ...only(web.inbox, "delete openRequest"),
               ...only(web.inbox.subjects, "markRead alert themes"),
               hour: web.inbox.subjects.delivery.hour,
               reminders: only(web.inbox.reminders, "coming none delete deleteNamed deleteConfirm repeats"),

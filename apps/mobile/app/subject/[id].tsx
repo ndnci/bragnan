@@ -11,7 +11,8 @@ import { unwrap, type components } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { hourLabel, subjectName, wayTo } from "@/subjects";
 import { ComingReminders } from "@/ui/ComingReminders";
-import { Button, Card, IconButton, Label, Note, Screen } from "@/ui/kit";
+import { Actions, Button, Card, IconButton, Label, Note, Screen } from "@/ui/kit";
+import { Markdown } from "@/ui/Markdown";
 import { Pick } from "@/ui/Pick";
 import { Segments } from "@/ui/Segments";
 import { SkeletonRows } from "@/ui/Skeleton";
@@ -134,6 +135,9 @@ export default function SubjectScreen() {
           {(messages.data?.items ?? []).length === 0 && !messages.isLoading && <Note>{t("empty")}</Note>}
           {(messages.data?.items ?? []).map((n) => {
             const open = wayTo(n.subject);
+            const { run } = n.subject as { run?: string };
+            // The name is at the top already.
+            const named = n.title.trim() === name.trim() && !!n.body;
             return (
               <View key={n.id} style={[styles.message, { borderColor: theme.line }]}>
                 <View style={styles.line}>
@@ -157,8 +161,8 @@ export default function SubjectScreen() {
                         .filter(Boolean)
                         .join(" · ")}
                     </Note>
-                    <Label>{n.title}</Label>
-                    {n.body ? <Note>{n.body}</Note> : null}
+                    {!named && <Label>{n.title}</Label>}
+                    {n.body && !n.markdown ? <Note>{n.body}</Note> : null}
                   </Pressable>
                   <IconButton
                     icon="close"
@@ -167,6 +171,19 @@ export default function SubjectScreen() {
                     onPress={() => remove.mutate(n.id)}
                   />
                 </View>
+                {n.body && n.markdown && <Markdown source={n.body} muted />}
+                {run && (
+                  <Actions>
+                    <Button
+                      small
+                      label={ts("openRequest")}
+                      onPress={() => {
+                        if (!n.read_at) markOne.mutate(n.id);
+                        router.push({ pathname: "/chat", params: { request: run } });
+                      }}
+                    />
+                  </Actions>
+                )}
                 {!n.settled && (n.next_reminder_at || stopped.includes(n.id)) && (
                   <View style={styles.again}>
                     <View style={{ flex: 1 }}>
