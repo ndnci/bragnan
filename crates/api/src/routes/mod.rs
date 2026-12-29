@@ -29,6 +29,7 @@ pub mod clips;
 pub mod company;
 pub mod computers;
 pub mod contacts;
+pub mod copies;
 pub mod disk;
 pub mod domains;
 pub mod drives;

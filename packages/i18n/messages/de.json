@@ -10652,12 +10652,16 @@
       "state": {
         "chosen": "Zu erledigen",
         "done": "Erledigt",
-        "not_done": "Nicht erledigt"
+        "not_done": "Nicht erledigt",
+        "copying": "Läuft",
+        "held": "Nicht abgeschlossen"
       },
       "stateInfo": {
         "chosen": "Du hast es angehakt. Bragnan erledigt es mit dem Rest der Arbeit, in der Unterhaltung dieses Imports.",
         "done": "Bragnan hat es erledigt. Die Karte sagt, was jetzt da ist.",
-        "not_done": "Es konnte nicht so erledigt werden, wie es gesagt wurde. Die Karte sagt, warum, und was übrig bleibt. Hake es an, um es erneut zu versuchen."
+        "not_done": "Es konnte nicht so erledigt werden, wie es gesagt wurde. Die Karte sagt, warum, und was übrig bleibt. Hake es an, um es erneut zu versuchen.",
+        "copying": "Der Ort ist bereit, und seine Daten werden dorthin kopiert. Die Karte zeigt, wie weit es ist.",
+        "held": "Der Ort ist bereit, aber die Kopie seiner Daten wurde vor dem Ende gestoppt. Die Karte zeigt, warum und was getan werden kann."
       },
       "places": {
         "calendar": "Kalender",
@@ -10680,6 +10684,16 @@
         "computers": "Computer",
         "apps": "Apps",
         "creation": "Bilder, Videos und Töne"
+      },
+      "data": {
+        "works": "Gute Nachricht: Deine Daten kommen auch mit.",
+        "worksInfo": "Bragnan hat den Schlüssel von {service} ausprobiert, und er funktioniert. Alles wird hier einmal im Hintergrund kopiert. In {service} wird nichts geändert.",
+        "missing": "Um deine Daten auch mitzubringen, füge zuerst einen Schlüssel von {service} hinzu.",
+        "missingInfo": "Ohne Schlüssel bereitet Bragnan den Platz hier vor, und er bleibt leer.",
+        "refused": "{service} lehnt den Schlüssel ab, der in deinem Import gefunden wurde. Um deine Daten auch mitzubringen, gib einen anderen an.",
+        "unanswered": "{service} hat nicht geantwortet, daher weiß Bragnan noch nicht, ob deine Daten kommen können.",
+        "add": "Schlüssel hinzufügen",
+        "addInfo": "Öffnet die Verbindung zu {service}. Sobald der Schlüssel akzeptiert ist, sagt diese Karte, dass deine Daten auch mitkommen."
       }
     },
     "advised": {
@@ -12740,7 +12754,9 @@
       "list_packs": "Pakete auflisten",
       "add_pack": "Ein Paket hinzufügen",
       "computer_code": "Arbeit an einen Coding-Agenten auf meinem Computer vergeben",
-      "import_propose": "Vorschlagen, es in Bragnan zu erledigen"
+      "import_propose": "Vorschlagen, es in Bragnan zu erledigen",
+      "copy_data": "Daten in eine Tabelle kopieren",
+      "list_data_copies": "Die Datenkopien ansehen"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -12914,7 +12930,9 @@
       "list_packs": "Listet die Pakete auf, die mit Bragnan kommen, und was jedes enthält.",
       "add_pack": "Fügt Skills, Automatisierungen und Anweisungen, die zusammengehören, auf einmal hinzu.",
       "computer_code": "Lässt einen Coding-Agenten, den du auf deinem Computer installiert hast, an einem Projekt arbeiten.",
-      "import_propose": "Zeigt Karten darüber, was Bragnan selbst tun könnte, anstelle der Dienste, die der andere Assistent genutzt hat."
+      "import_propose": "Zeigt Karten darüber, was Bragnan selbst tun könnte, anstelle der Dienste, die der andere Assistent genutzt hat.",
+      "copy_data": "Kopiert im Hintergrund, was ein verbundener Dienst enthält, in eine deiner Tabellen.",
+      "list_data_copies": "Liest, wo die Kopien deiner verbundenen Dienste sind und warum eine hängt."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -13088,7 +13106,9 @@
       "list_packs": "Bragnan sieht die Pakete, die mit ihm kommen, was jedes enthält und was du bereits davon hast. Es liest keine Pakete, die du aus einer Datei hinzugefügt hast. Es ändert nichts.",
       "add_pack": "Bragnan fügt ein Paket hinzu, das mit ihm kommt, oder einen Teil davon: seine Skills werden eingeschaltet, seine Anweisungen gehen in dein Gedächtnis, seine Automatisierungen kommen pausiert an, es sei denn, du sagst, dass sie sofort beginnen, und seine Verbindungen warten, bis du einen Schlüssel gibst. Du wirst zuerst gefragt, mit allem, was es enthält, es sei denn, du hast anders entschieden. Es kann kein Paket aus einer Datei hinzufügen: das machst du unter Skills, Pakete, wo du alles siehst. Du kannst ein Paket dort jederzeit entfernen.",
       "computer_code": "Übergibt eine Aufgabe an einen Coding-Agenten, den du auf deinem Computer installiert und angemeldet hast, wie z. B. Claude Code oder Codex, in einem Ordner, den du von Bragnan ändern lässt. Er arbeitet dort bis zu {$codingAgentMinutes} Minuten lang selbstständig, dann liest Bragnan, was er antwortet. Er fragt dich jedes Mal, auf dem Computer oder in Bragnan, es sei denn, du hast für diesen Agenten etwas anderes gewählt; nachdem er etwas von außen gelesen hat, fragt er dich immer. Der Computer fragt dich erneut vor einem Befehl, oder bevor der Agent seinen Ordner verlässt. Ein Coding-Agent hat auf diesem Computer die gleichen Rechte wie du: Einer, der nicht fragt, wird nicht zurückgehalten. Was er nutzt, wird auf deinem eigenen Konto bei seinem Hersteller gezählt.",
-      "import_propose": "Zeigt auf dem Bildschirm des Imports Karten darüber, was Bragnan selbst tun könnte, anstelle eines externen Dienstes oder eines Programms des anderen Assistenten, jeweils mit einem Kästchen. Danach schreibt es auf jede angehakte Karte, was daraus geworden ist. Vor dem Anhaken wird nichts getan, und im anderen Dienst wird nichts geändert oder gelöscht. Es ist nur in der Unterhaltung vorhanden, die sich um diesen Import kümmert."
+      "import_propose": "Zeigt auf dem Bildschirm des Imports Karten darüber, was Bragnan selbst tun könnte, anstelle eines externen Dienstes oder eines Programms des anderen Assistenten, jeweils mit einem Kästchen. Danach schreibt es auf jede angehakte Karte, was daraus geworden ist. Vor dem Anhaken wird nichts getan, und im anderen Dienst wird nichts geändert oder gelöscht. Es ist nur in der Unterhaltung vorhanden, die sich um diesen Import kümmert.",
+      "copy_data": "Kopiert eine ganze Liste eines Dienstes, den du in APIs verbunden hast, wie eine Notion-Datenbank oder eine Airtable-Tabelle, in eine deiner Tabellen. Es liest die erste Seite, bevor es beginnt, dann arbeitet dieser Server im Hintergrund weiter, langsam genug für den Dienst. Nach einem Fehler macht er bei der letzten Zeile weiter, und keine Zeile wird doppelt hinzugefügt. Es ist eine Kopie: Spätere Änderungen im Dienst kommen nicht mit. Im Dienst wird nichts geschrieben oder gelöscht, und dein Schlüssel geht nirgendwo anders hin. In einem gemeinsamen Bereich sehen die anderen die Zeilen.",
+      "list_data_copies": "Liest die Liste deiner eigenen Kopien: von welchem Dienst, in welche Tabelle, wie viele Zeilen, worauf sie wartet und was nicht behalten werden konnte. Es ändert nichts."
     }
   },
   "notFound": {
@@ -15332,6 +15352,7 @@
       "security_check": "Sicherheitsprüfung",
       "server_backup_nightly": "Starten des nächtlichen Backups",
       "server_disk": "Messen, was die Festplatte füllt",
+      "data_copy": "Kopieren der Daten eines verbundenen Dienstes",
       "tables_import": "Importieren einer Datei in eine Tabelle",
       "tasks_alone": "Starte die Aufgaben, die Bragnan überlassen wurden",
       "tasks_reminders": "Aufgabenerinnerungen",
@@ -16499,5 +16520,61 @@
     },
     "aboutAnswer": "Zu deiner Antwort auf „{question}“:",
     "again": "Antworte erneut und berücksichtige dies."
+  },
+  "copies": {
+    "running": "Kopiere von {service}",
+    "stuck": "Die Kopie von {service} hängt",
+    "stopped": "Die Kopie von {service} ist gestoppt",
+    "done": "Von {service} kopiert",
+    "progress": "{copied, plural, one {# Zeile kopiert} other {# Zeilen kopiert}}",
+    "progressOf": "{copied, number} von {total, number} Zeilen",
+    "starting": "Die ersten Zeilen sind unterwegs.",
+    "background": "Du kannst diese Seite verlassen: Es geht von selbst weiter.",
+    "waits": {
+      "rate_limited": "{service} hat darum gebeten, langsamer zu machen. Die Kopie läuft von selbst weiter. Nächster Versuch: {time}.",
+      "unreachable": "{service} antwortet nicht. Bragnan versucht es von selbst erneut. Nächster Versuch: {time}.",
+      "failed": "Auf diesem Server ist etwas schiefgelaufen. Bragnan versucht es von selbst erneut. Nächster Versuch: {time}."
+    },
+    "steps": {
+      "title": "Schritte der Kopie",
+      "key": "Schlüssel",
+      "table": "Tabelle",
+      "rows": "Zeilen",
+      "end": "Ende der Liste",
+      "states": {
+        "done": "erledigt",
+        "now": "läuft",
+        "wrong": "hängt",
+        "waits": "noch nicht"
+      }
+    },
+    "reasons": {
+      "rate_limited": "{service} bittet immer wieder darum, langsamer zu werden. Sein Limit ist möglicherweise für heute aufgebraucht.",
+      "unreachable": "{service} hat seit mehreren Stunden nicht geantwortet.",
+      "failed": "Auf diesem Server ist mehrmals etwas schiefgegangen.",
+      "key_refused": "{service} lehnt den Schlüssel ab, oder der Schlüssel sieht diese Liste nicht. Ersetze den Schlüssel oder gib ihm Zugriff in {service}.",
+      "not_connected": "{service} ist nicht mehr verbunden oder in APIs ausgeschaltet.",
+      "refused": "{service} lehnt ab, worum Bragnan bittet. Bitte Bragnan, nachzusehen: Es kann das korrigieren.",
+      "unexpected_answer": "{service} antwortet anders als zuvor. Bitte Bragnan, nachzusehen: Es kann das korrigieren.",
+      "another_address": "{service} sendet an eine andere Adresse, wohin dein Schlüssel nie geht. Bitte Bragnan, nach einem anderen Weg zu suchen.",
+      "goes_round": "{service} liefert immer wieder dieselbe Seite. Bitte Bragnan, nachzusehen: Es kann das korrigieren.",
+      "table_full": "Die Tabelle hat so viele Zeilen, wie sie aufnehmen kann ({$tableRows}).",
+      "table_gone": "Die Tabelle wurde gelöscht, oder du kannst nicht mehr hineinschreiben."
+    },
+    "said": "Was {service} antwortet: {words}",
+    "safe": "{copied, plural, =0 {Noch nichts kopiert.} one {Die bereits kopierte Zeile ist sicher.} other {Die # bereits kopierten Zeilen sind sicher.}}",
+    "resume": "Weiter",
+    "resumeInfo": "Macht bei der letzten kopierten Zeile weiter. Nichts beginnt von vorn, und keine Zeile wird doppelt hinzugefügt.",
+    "ask": "Bragnan bitten, nachzusehen",
+    "askInfo": "Bragnan liest in der Unterhaltung, die die Kopie gestartet hat, warum sie hängt, und korrigiert es, wenn es kann. Es verwendet dein Modell.",
+    "askRequest": "Die Kopie von {service} in „{table}“ hängt. Schau nach, warum, korrigiere, was du kannst, und lass sie weiterlaufen.",
+    "openApis": "APIs öffnen",
+    "openApisInfo": "Der Bildschirm, auf dem deine Verbindungen und ihre Schlüssel sind.",
+    "stop": "Stoppen",
+    "stopConfirm": "Die Kopie von {service} stoppen? {copied, plural, =0 {Es wurde noch nichts kopiert.} one {Die bereits kopierte Zeile bleibt.} other {Die # bereits kopierten Zeilen bleiben.}} Du kannst sie später weiterlaufen lassen.",
+    "skipped": "{count, plural, one {# Zeile ausgelassen} other {# Zeilen ausgelassen}}",
+    "emptied": "{count, plural, one {# Zelle leer gelassen} other {# Zellen leer gelassen}}",
+    "forget": "Dies nicht mehr anzeigen",
+    "open": "Die Tabelle öffnen"
   }
 }

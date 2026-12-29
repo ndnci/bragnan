@@ -10652,12 +10652,16 @@
       "state": {
         "chosen": "Skal gjøres",
         "done": "Ferdig",
-        "not_done": "Ikke gjort"
+        "not_done": "Ikke gjort",
+        "copying": "Pågår",
+        "held": "Ikke fullført"
       },
       "stateInfo": {
         "chosen": "Du krysset det av. Bragnan gjør det sammen med resten av arbeidet, i samtalen for denne importen.",
         "done": "Bragnan gjorde det. Kortet sier hva som er der nå.",
-        "not_done": "Det kunne ikke gjøres slik det ble sagt. Kortet sier hvorfor, og hva som gjenstår. Kryss det av for å prøve igjen."
+        "not_done": "Det kunne ikke gjøres slik det ble sagt. Kortet sier hvorfor, og hva som gjenstår. Kryss det av for å prøve igjen.",
+        "copying": "Stedet er klart, og dataene kopieres inn i det. Kortet viser hvor langt det har kommet.",
+        "held": "Stedet er klart, men kopien av dataene stoppet før den var ferdig. Kortet viser hvorfor, og hva som kan gjøres."
       },
       "places": {
         "calendar": "Kalender",
@@ -10680,6 +10684,16 @@
         "computers": "Datamaskiner",
         "apps": "Apper",
         "creation": "Bilder, videoer og lyder"
+      },
+      "data": {
+        "works": "Gode nyheter: dataene dine blir med også.",
+        "worksInfo": "Bragnan prøvde nøkkelen til {service}, og den virker. Alt kopieres hit én gang, i bakgrunnen. Ingenting endres i {service}.",
+        "missing": "For at dataene dine også skal bli med, legg til en nøkkel til {service} først.",
+        "missingInfo": "Uten en nøkkel forbereder Bragnan plassen her, og den forblir tom.",
+        "refused": "{service} avviser nøkkelen som ble funnet i importen din. For at dataene dine også skal bli med, oppgi en annen.",
+        "unanswered": "{service} svarte ikke, så Bragnan vet ennå ikke om dataene dine kan komme.",
+        "add": "Legg til en nøkkel",
+        "addInfo": "Åpner tilkoblingen til {service}. Når nøkkelen er godtatt, sier dette kortet at dataene dine blir med også."
       }
     },
     "advised": {
@@ -12740,7 +12754,9 @@
       "list_packs": "List opp pakker",
       "add_pack": "Legg til en pakke",
       "computer_code": "Gi arbeid til en kodeagent på min datamaskin",
-      "import_propose": "Foreslå å gjøre det i Bragnan"
+      "import_propose": "Foreslå å gjøre det i Bragnan",
+      "copy_data": "Kopier data til en tabell",
+      "list_data_copies": "Se kopiene av data"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -12914,7 +12930,9 @@
       "list_packs": "Lister opp pakkene som følger med Bragnan, og hva hver enkelt inneholder.",
       "add_pack": "Legger til ferdigheter, automatiseringer og instruksjoner som hører sammen, på én gang.",
       "computer_code": "Lar en kodeagent som du installerte på datamaskinen din jobbe med et prosjekt.",
-      "import_propose": "Viser kort over hva Bragnan kunne gjort selv i stedet for tjenestene den andre assistenten brukte."
+      "import_propose": "Viser kort over hva Bragnan kunne gjort selv i stedet for tjenestene den andre assistenten brukte.",
+      "copy_data": "Kopierer det en tilkoblet tjeneste inneholder til en av tabellene dine, i bakgrunnen.",
+      "list_data_copies": "Leser hvor kopiene fra de tilkoblede tjenestene dine er, og hvorfor en sitter fast."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -13088,7 +13106,9 @@
       "list_packs": "Bragnan ser pakkene som følger med, hva hver enkelt inneholder og hva du allerede har av den. Den leser ikke pakkene du har lagt til fra en fil. Den endrer ingenting.",
       "add_pack": "Bragnan legger til en pakke som følger med, eller deler av en: ferdighetene slås på, instruksjonene går til minnet ditt, automatiseringene ankommer satt på pause med mindre du sier at de skal starte med en gang, og tilkoblingene venter til du gir en nøkkel. Du blir spurt først, med alt den inneholder, med mindre du har bestemt noe annet. Den kan ikke legge til en pakke fra en fil: det gjør du i Ferdigheter, Pakker, hvor du ser alt av den. Du kan ta bort en pakke der når som helst.",
       "computer_code": "Gir en oppgave til en kodeagent som du har installert på datamaskinen og logget inn på, for eksempel Claude Code eller Codex, i én mappe som du lar Bragnan endre. Den jobber der av seg selv i maks {$codingAgentMinutes} minutter, så leser Bragnan hva den svarer. Den spør deg hver gang, på datamaskinen eller i Bragnan, med mindre du har valgt noe annet for den agenten; etter at den har lest noe utenfra, spør den deg alltid. Datamaskinen spør deg igjen før en kommando, eller før agenten forlater mappen sin. En kodeagent har samme rettigheter som deg på den datamaskinen: en som ikke spør, blir ikke holdt tilbake. Hva den bruker, telles på din egen konto hos produsenten.",
-      "import_propose": "Viser, på importskjermen, kort over hva Bragnan kunne gjort selv i stedet for en ekstern tjeneste eller et program fra den andre assistenten, hvert av dem med en avkrysningsboks. Etterpå skriver den på hvert kort du krysset av hva det ble av. Ingenting gjøres før du krysser av, og ingenting endres eller slettes i den andre tjenesten. Det er bare i samtalen som tar seg av den importen."
+      "import_propose": "Viser, på importskjermen, kort over hva Bragnan kunne gjort selv i stedet for en ekstern tjeneste eller et program fra den andre assistenten, hvert av dem med en avkrysningsboks. Etterpå skriver den på hvert kort du krysset av hva det ble av. Ingenting gjøres før du krysser av, og ingenting endres eller slettes i den andre tjenesten. Det er bare i samtalen som tar seg av den importen.",
+      "copy_data": "Kopierer en hel liste fra en tjeneste du har koblet til i API-er, for eksempel en Notion-database eller en Airtable-tabell, til en av tabellene dine. Den leser den første siden før den starter, og deretter fortsetter denne serveren i bakgrunnen, sakte nok for tjenesten. Etter en feil fortsetter den fra den siste raden, og ingen rad legges til to ganger. Det er én kopi: senere endringer i tjenesten kommer ikke med. Ingenting skrives eller slettes i tjenesten, og nøkkelen din havner ingen andre steder. I et delt rom ser de andre radene.",
+      "list_data_copies": "Leser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabell, hvor mange rader, hva den venter på, og hva som ikke kunne beholdes. Den endrer ingenting."
     }
   },
   "notFound": {
@@ -15332,6 +15352,7 @@
       "security_check": "Sikkerhetssjekk",
       "server_backup_nightly": "Starter nattens sikkerhetskopi",
       "server_disk": "Måler hva som fyller disken",
+      "data_copy": "Kopiering av data fra en tilkoblet tjeneste",
       "tables_import": "Importere en fil til en tabell",
       "tasks_alone": "Starter oppgavene som er overlatt til Bragnan",
       "tasks_reminders": "Oppgavepåminnelser",
@@ -16499,5 +16520,61 @@
     },
     "aboutAnswer": "Om svaret ditt på «{question}»:",
     "again": "Svar på nytt, og ta dette i betraktning."
+  },
+  "copies": {
+    "running": "Kopierer fra {service}",
+    "stuck": "Kopien fra {service} sitter fast",
+    "stopped": "Kopien fra {service} er stoppet",
+    "done": "Kopiert fra {service}",
+    "progress": "{copied, plural, one {# rad kopiert} other {# rader kopiert}}",
+    "progressOf": "{copied, number} av {total, number} rader",
+    "starting": "De første radene er på vei.",
+    "background": "Du kan forlate denne siden: den fortsetter av seg selv.",
+    "waits": {
+      "rate_limited": "{service} ba om å bremse ned. Kopien fortsetter av seg selv. Neste forsøk: {time}.",
+      "unreachable": "{service} svarer ikke. Bragnan prøver igjen av seg selv. Neste forsøk: {time}.",
+      "failed": "Noe gikk galt på denne serveren. Bragnan prøver igjen av seg selv. Neste forsøk: {time}."
+    },
+    "steps": {
+      "title": "Steg i kopien",
+      "key": "Nøkkel",
+      "table": "Tabell",
+      "rows": "Rader",
+      "end": "Slutten av listen",
+      "states": {
+        "done": "ferdig",
+        "now": "pågår",
+        "wrong": "sitter fast",
+        "waits": "ikke ennå"
+      }
+    },
+    "reasons": {
+      "rate_limited": "{service} ber stadig om å bremse ned. Grensen kan være brukt opp for i dag.",
+      "unreachable": "{service} har ikke svart på flere timer.",
+      "failed": "Noe gikk galt på denne serveren flere ganger.",
+      "key_refused": "{service} avviser nøkkelen, eller nøkkelen ser ikke denne listen. Bytt ut nøkkelen, eller gi den tilgang i {service}.",
+      "not_connected": "{service} er ikke lenger tilkoblet, eller er slått av i API-er.",
+      "refused": "{service} avviser det Bragnan ber om. Be Bragnan se på det: den kan rette det.",
+      "unexpected_answer": "{service} svarer på en annen måte enn før. Be Bragnan se på det: den kan rette det.",
+      "another_address": "{service} sender til en annen adresse, dit nøkkelen din aldri går. Be Bragnan lete etter en annen måte.",
+      "goes_round": "{service} gir den samme siden om og om igjen. Be Bragnan se på det: den kan rette det.",
+      "table_full": "Tabellen har så mange rader som den kan romme ({$tableRows}).",
+      "table_gone": "Tabellen ble slettet, eller du kan ikke lenger skrive i den."
+    },
+    "said": "Hva {service} svarer: {words}",
+    "safe": "{copied, plural, =0 {Ingenting er kopiert ennå.} one {Raden som allerede er kopiert, er trygg.} other {De # radene som allerede er kopiert, er trygge.}}",
+    "resume": "Fortsett",
+    "resumeInfo": "Fortsetter fra den siste raden som ble kopiert. Ingenting starter på nytt, og ingen rad legges til to ganger.",
+    "ask": "Be Bragnan se på det",
+    "askInfo": "Bragnan leser hvorfor den har stoppet, i samtalen som startet kopien, og retter det når den kan. Den bruker modellen din.",
+    "askRequest": "Kopien fra {service} til «{table}» har stoppet. Se hvorfor, rett det du kan, og få den til å fortsette.",
+    "openApis": "Åpne API-er",
+    "openApisInfo": "Skjermen der tilkoblingene dine og nøklene deres er.",
+    "stop": "Stopp",
+    "stopConfirm": "Stoppe kopien fra {service}? {copied, plural, =0 {Ingenting er kopiert ennå.} one {Raden som allerede er kopiert, blir stående.} other {De # radene som allerede er kopiert, blir stående.}} Du kan la den fortsette senere.",
+    "skipped": "{count, plural, one {# rad utelatt} other {# rader utelatt}}",
+    "emptied": "{count, plural, one {# celle står tom} other {# celler står tomme}}",
+    "forget": "Ikke vis dette mer",
+    "open": "Åpne tabellen"
   }
 }

@@ -95,6 +95,8 @@ export const SCENE_OF_TOOL = {
   save_rows: "table",
   delete_rows: "table",
   change_table: "table",
+  copy_data: "table",
+  list_data_copies: "table",
 
   calendar_list_events: "calendar",
   calendar_find_free_time: "calendar",

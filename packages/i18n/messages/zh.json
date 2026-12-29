@@ -10652,12 +10652,16 @@
       "state": {
         "chosen": "待执行",
         "done": "已完成",
-        "not_done": "未完成"
+        "not_done": "未完成",
+        "copying": "进行中",
+        "held": "未完成"
       },
       "stateInfo": {
         "chosen": "您已勾选。Bragnan 会在本次导入的对话中与其他工作一起执行。",
         "done": "Bragnan 已完成。卡片上说明了现在有什么。",
-        "not_done": "无法按所述方式完成。卡片上说明了原因以及剩余内容。勾选它以重试。"
+        "not_done": "无法按所述方式完成。卡片上说明了原因以及剩余内容。勾选它以重试。",
+        "copying": "该位置已就绪，其数据正在复制到其中。卡片显示了进度。",
+        "held": "该位置已就绪，但其数据副本在完成前已停止。卡片说明了原因以及可以采取的措施。"
       },
       "places": {
         "calendar": "日历",
@@ -10680,6 +10684,16 @@
         "computers": "计算机",
         "apps": "应用",
         "creation": "图像、视频和声音"
+      },
+      "data": {
+        "works": "好消息：您的数据也会一并迁移过来。",
+        "worksInfo": "Bragnan 试用了 {service} 的密钥，可以正常使用。所有内容都会在后台一次性复制到这里。{service} 中的任何内容都不会被更改。",
+        "missing": "要同时迁移您的数据，请先添加 {service} 的密钥。",
+        "missingInfo": "没有密钥时，Bragnan 会在这里准备好位置，但位置会保持为空。",
+        "refused": "{service} 拒绝了导入中找到的密钥。要同时迁移您的数据，请提供另一个密钥。",
+        "unanswered": "{service} 没有响应，因此 Bragnan 尚不清楚您的数据能否迁移过来。",
+        "add": "添加密钥",
+        "addInfo": "打开 {service} 的连接。密钥被接受后，此卡片会显示您的数据也会一并迁移过来。"
       }
     },
     "advised": {
@@ -12740,7 +12754,9 @@
       "list_packs": "列出包",
       "add_pack": "添加包",
       "computer_code": "在我电脑上给编码代理分配任务",
-      "import_propose": "提议在 Bragnan 中执行"
+      "import_propose": "提议在 Bragnan 中执行",
+      "copy_data": "将数据复制到表格",
+      "list_data_copies": "查看数据副本"
     },
     "about": {
       "addresses_create": "创建一个别名或临时地址，邮件将投递给您。",
@@ -12914,7 +12930,9 @@
       "list_packs": "列出 Bragnan 自带的包及其包含的内容。",
       "add_pack": "一次性添加技能、自动化和指令组合。",
       "computer_code": "让您安装在电脑上的编码代理处理项目。",
-      "import_propose": "显示 Bragnan 可以自己完成、代替另一个助手所用服务的卡片。"
+      "import_propose": "显示 Bragnan 可以自己完成、代替另一个助手所用服务的卡片。",
+      "copy_data": "在后台将已连接服务中的内容复制到您的某个表格中。",
+      "list_data_copies": "查看已连接服务的数据副本所在位置，以及某个副本卡住的原因。"
     },
     "details": {
       "addresses_create": "在此服务器的域名上创建一个地址，邮件将投递到您的主地址：可以是自定义名称的别名，也可以是随机名称的临时地址（例如用于注册）。临时地址在指定时间后停止接收邮件，时间范围从一小时到{$addressDays}天。每个地址在创建前需经您批准。",
@@ -13088,7 +13106,9 @@
       "list_packs": "Bragnan 会查看其自带的包、每个包的内容以及您已拥有的部分。它不会读取您从文件添加的包。此操作不会更改任何内容。",
       "add_pack": "Bragnan 会添加其自带的包或部分内容：技能将被启用，指令将存入您的记忆，自动化将默认暂停（除非您指定立即启动），连接将等待您提供密钥。系统会先询问您并显示所有内容，除非您另有决定。无法从文件添加包：您可以在“技能”->“包”中完成此操作，并查看所有内容。您随时可以在那里移除包。",
       "computer_code": "将一项工作交给您已在计算机上安装并登录的编码代理（如 Claude Code 或 Codex），在您允许 Bragnan 更改的一个文件夹中执行。它在那里自行工作最多 {$codingAgentMinutes} 分钟，然后 Bragnan 读取其回答。每次它都会在计算机上或 Bragnan 中询问您，除非您为该代理另行选择；在从外部读取某些内容后，它始终会询问您。计算机在执行命令前或代理离开其文件夹前会再次询问您。编码代理在该计算机上拥有与您相同的权限：不询问的代理不会受到限制。其使用的资源将计入您在其创建者处的账户。",
-      "import_propose": "在导入界面上显示 Bragnan 可以自己完成、替代外部服务或另一个助手的程序的卡片，每张卡片上都有一个复选框。之后，它会在你勾选的每张卡片上写明结果。在你勾选之前不会执行任何操作，另一个服务中的任何内容都不会被更改或删除。它只出现在处理该导入的对话中。"
+      "import_propose": "在导入界面上显示 Bragnan 可以自己完成、替代外部服务或另一个助手的程序的卡片，每张卡片上都有一个复选框。之后，它会在你勾选的每张卡片上写明结果。在你勾选之前不会执行任何操作，另一个服务中的任何内容都不会被更改或删除。它只出现在处理该导入的对话中。",
+      "copy_data": "将您在 API 中连接的服务里的整个列表（例如 Notion 数据库或 Airtable 表格）复制到您的某个表格中。它会先读取第一页，然后此服务器会在后台继续运行，速度足够慢以适应服务的要求。出错后，它会从最后一行继续，且不会重复添加任何行。这是一次性复制：服务之后的更改不会同步过来。服务中不会写入或删除任何内容，您的密钥也不会被发送到其他地方。在共享空间中，其他人可以看到这些行。",
+      "list_data_copies": "查看您自己的副本列表：来自哪个服务、复制到哪个表格、有多少行、正在等待什么，以及哪些内容无法保留。此操作不会更改任何内容。"
     }
   },
   "notFound": {
@@ -15332,6 +15352,7 @@
       "security_check": "安全检查",
       "server_backup_nightly": "启动夜间备份",
       "server_disk": "测量磁盘占用情况",
+      "data_copy": "复制已连接服务的数据",
       "tables_import": "将文件导入到表中",
       "tasks_alone": "开始处理留给Bragnan的任务",
       "tasks_reminders": "任务提醒",
@@ -16499,5 +16520,61 @@
     },
     "aboutAnswer": "关于您对“{question}”的回答：",
     "again": "请考虑到这一点，重新回答。"
+  },
+  "copies": {
+    "running": "正在从 {service} 复制",
+    "stuck": "来自 {service} 的复制已卡住",
+    "stopped": "来自 {service} 的复制已停止",
+    "done": "已从 {service} 复制",
+    "progress": "{copied, plural, one {已复制 # 行} other {已复制 # 行}}",
+    "progressOf": "{copied, number} / {total, number} 行",
+    "starting": "首批行正在传输中。",
+    "background": "您可以离开此页面：它会自行继续运行。",
+    "waits": {
+      "rate_limited": "{service} 要求放慢速度。复制会自动继续。下次尝试：{time}。",
+      "unreachable": "{service} 无响应。Bragnan 会自动重试。下次尝试：{time}。",
+      "failed": "此服务器上出现了问题。Bragnan 会自动重试。下次尝试：{time}。"
+    },
+    "steps": {
+      "title": "复制步骤",
+      "key": "键",
+      "table": "表",
+      "rows": "行",
+      "end": "列表末尾",
+      "states": {
+        "done": "已完成",
+        "now": "进行中",
+        "wrong": "卡住",
+        "waits": "尚未"
+      }
+    },
+    "reasons": {
+      "rate_limited": "{service} 不断要求放慢速度。其限额可能今天已用完。",
+      "unreachable": "{service} 已数小时没有响应。",
+      "failed": "此服务器上多次出现问题。",
+      "key_refused": "{service} 拒绝了密钥，或者该密钥无法查看此列表。请更换密钥，或在 {service} 中授予其访问权限。",
+      "not_connected": "{service} 已不再连接，或在 API 中已关闭。",
+      "refused": "{service} 拒绝了 Bragnan 的请求。请让 Bragnan 查看：它可以进行修正。",
+      "unexpected_answer": "{service} 的响应方式与之前不同。请让 Bragnan 查看：它可以进行修正。",
+      "another_address": "{service} 将请求发送到另一个地址，您的密钥绝不会发送到那里。请让 Bragnan 寻找其他方式。",
+      "goes_round": "{service} 反复返回同一页。请让 Bragnan 查看：它可以进行修正。",
+      "table_full": "表格已达到可容纳的最大行数（{$tableRows}）。",
+      "table_gone": "表格已被删除，或者您已无法在其中写入。"
+    },
+    "said": "{service} 的回复：{words}",
+    "safe": "{copied, plural, =0 {尚未复制任何内容。} one {已复制的行是安全的。} other {已复制的 # 行是安全的。}}",
+    "resume": "继续",
+    "resumeInfo": "从最后复制的行继续。不会重新开始，也不会重复添加任何行。",
+    "ask": "请 Bragnan 查看",
+    "askInfo": "Bragnan 会在启动复制的对话中读取卡住的原因，并在能够修正时进行修正。它使用您的模型。",
+    "askRequest": "从 {service} 复制到“{table}”的过程卡住了。请查看原因，修正您能修正的部分，并让它继续。",
+    "openApis": "打开 API",
+    "openApisInfo": "查看您的连接及其密钥的界面。",
+    "stop": "停止",
+    "stopConfirm": "停止从 {service} 的复制？{copied, plural, =0 {尚未复制任何内容。} one {已复制的行会保留。} other {已复制的 # 行会保留。}} 您可以稍后让它继续。",
+    "skipped": "{count, plural, one {遗漏了 # 行} other {遗漏了 # 行}}",
+    "emptied": "{count, plural, one {留空了 # 个单元格} other {留空了 # 个单元格}}",
+    "forget": "不再显示此内容",
+    "open": "打开表格"
   }
 }

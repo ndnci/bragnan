@@ -13819,6 +13819,209 @@
         }
       }
     },
+    "/api/v1/copies": {
+      "get": {
+        "tags": [
+          "copies"
+        ],
+        "summary": "The caller's copies, the newest first.",
+        "operationId": "listDataCopies",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataCopy"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/copies/{id}": {
+      "delete": {
+        "tags": [
+          "copies"
+        ],
+        "summary": "Does not show a copy any more that is done or stopped. What it copied stays.",
+        "operationId": "forgetDataCopy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/copies/{id}/ask": {
+      "post": {
+        "tags": [
+          "copies"
+        ],
+        "summary": "Asks the assistant to look at a copy that is stuck, in the conversation that started it.",
+        "operationId": "askDataCopy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskDataCopy"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedRun"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/copies/{id}/resume": {
+      "post": {
+        "tags": [
+          "copies"
+        ],
+        "summary": "Goes on with a copy from its last row, now: one that is stuck, that was stopped, or that waits.",
+        "operationId": "resumeDataCopy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataCopy"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/copies/{id}/stop": {
+      "post": {
+        "tags": [
+          "copies"
+        ],
+        "summary": "Stops a copy: what is copied stays, and it can go on later.",
+        "operationId": "stopDataCopy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataCopy"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/domains/allowed": {
       "get": {
         "tags": [
@@ -40087,6 +40290,17 @@
             "type": "boolean",
             "description": "Whether the assistant would do it: ticked at first."
           },
+          "data": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentImportData",
+                "description": "The outside service that holds its data, and whether they can come (ADR-0243)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "id": {
             "type": "string",
             "description": "Its name in this import."
@@ -40341,6 +40555,42 @@
             "description": "`conversations`, `messages`, `files`, `tasks` or `automations`."
           }
         }
+      },
+      "AgentImportData": {
+        "type": "object",
+        "description": "The outside service that holds the data of a card.",
+        "required": [
+          "service",
+          "name",
+          "key",
+          "connected"
+        ],
+        "properties": {
+          "connected": {
+            "type": "boolean",
+            "description": "The person has it connected here; otherwise the key is the one of the import, and is kept with it."
+          },
+          "key": {
+            "$ref": "#/components/schemas/AgentImportDataKey"
+          },
+          "name": {
+            "type": "string"
+          },
+          "service": {
+            "type": "string",
+            "description": "Its id among the ready-made APIs."
+          }
+        }
+      },
+      "AgentImportDataKey": {
+        "type": "string",
+        "description": "What is known of the key that would bring the data.",
+        "enum": [
+          "works",
+          "refused",
+          "unanswered",
+          "missing"
+        ]
       },
       "AgentImportDigest": {
         "type": "object",
@@ -44191,6 +44441,18 @@
           "text": {
             "type": "string",
             "description": "What the person asks, in their language: a message of the conversation that takes care of the import."
+          }
+        }
+      },
+      "AskDataCopy": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "What the person asks, in their language."
           }
         }
       },
@@ -50084,6 +50346,132 @@
           "provider_id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "DataCopy": {
+        "type": "object",
+        "required": [
+          "id",
+          "service",
+          "status",
+          "pages",
+          "copied",
+          "skipped",
+          "emptied",
+          "notes",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "card": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The card of the import it is for."
+          },
+          "conversation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "copied": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "emptied": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Cells left empty because the column cannot hold what the service says."
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it waits or is stuck: `rate_limited`, `unreachable`, `key_refused`, `not_connected`, `refused`,\n`unexpected_answer`, `another_address`, `goes_round`, `table_full`, `table_gone` or `failed`."
+          },
+          "error_said": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the service answered."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "import_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableImportNote"
+            }
+          },
+          "pages": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Pages of the service read to their end."
+          },
+          "resume_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "It waits until then, because the service asked for it or did not answer."
+          },
+          "service": {
+            "type": "string",
+            "description": "The other service, as the person named it."
+          },
+          "skipped": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Left out: empty, or refused by the table."
+          },
+          "status": {
+            "type": "string",
+            "description": "`running`, `stuck`, `done` or `stopped`."
+          },
+          "table_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "table_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "How many there are, when the service says so."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -77567,6 +77955,10 @@
     {
       "name": "tables",
       "description": "Tables people make: their columns, rows, totals and views"
+    },
+    {
+      "name": "copies",
+      "description": "What connected services hold, copied once into tables in the background (ADR-0243)"
     },
     {
       "name": "packs",

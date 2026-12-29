@@ -134,6 +134,8 @@
   "limit_body": "“{request}” er sat på pause med alt, hvad den fandt. Giv den mere, eller spørg efter, hvad den har indtil videre.",
   "api_title": "{name}: en forbindelse venter på din godkendelse",
   "api_body": "Din assistent foreslår at oprette forbindelse. Læs, hvor din nøgle ville blive brugt, vælg den, og godkend eller afvis.",
+  "copy_title": "Kopien fra {name} sidder fast",
+  "copy_body": "Det, der allerede er kopieret, er sikkert. Åbn den for at se hvorfor, og lad den derefter fortsætte fra den sidste række, eller bed din assistent om at se på det.",
   "mcp_body": "Din assistent foreslår at oprette forbindelse. Læs hvor det er og hvorfor, og opret derefter forbindelse eller afvis.",
   "script_title": "{name}: et program venter på din godkendelse",
   "script_body": "Læs det i Automatiseringer, med de sider, det kan nå, og godkend det derefter eller ej.",

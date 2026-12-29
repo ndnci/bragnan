@@ -8,7 +8,8 @@ kept, encrypted, until you delete it.
 ([ADR-0055](../architecture/adr/0055-imports-from-other-agents.md),
 [ADR-0135](../architecture/adr/0135-imports-that-lose-nothing.md),
 [ADR-0233](../architecture/adr/0233-an-import-that-takes-care.md),
-[ADR-0239](../architecture/adr/0239-what-bragnan-does-itself-after-an-import.md))
+[ADR-0239](../architecture/adr/0239-what-bragnan-does-itself-after-an-import.md),
+[ADR-0243](../architecture/adr/0243-data-copied-from-a-connected-service.md))
 
 ## 1. Make an archive, or let Bragnan fetch the folder
 
@@ -67,6 +68,10 @@ below without waiting for it. This uses your model; an administrator can turn it
 service, a paid search or keys written in a file, and Bragnan has a calendar, tables, tasks, a web search and a vault of its own. Each card
 says what it would take the place of, what changes for you, what Bragnan will do, and what to know first when there is something.
 
+- **When the card is about data kept elsewhere** (a Notion base, an Airtable list, a to-do service), it says whether that data can come too. Bragnan looks
+  for a connection you already have, or for the key your other assistant used, and tries it with one small call. When it works, the rows are
+  [copied in the background](tables.md#copying-from-a-connected-service), with where it is on the card. When there is no key, or it is refused, the card
+  asks for one.
 - The cards marked **Recommended** are ticked. Untick what you want to leave as it is.
 - What is ticked is done after the import, with [the rest of the work](#_5-bragnan-finishes-the-work). Nothing is changed or deleted in the
   other service: you keep it for as long as you like.

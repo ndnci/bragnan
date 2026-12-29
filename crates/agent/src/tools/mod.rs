@@ -28,6 +28,7 @@ pub mod calendar;
 pub mod code;
 pub mod computer;
 pub mod contacts;
+pub mod copies;
 pub mod credentials;
 pub mod documents;
 pub mod drives;
@@ -735,7 +736,8 @@ impl Registry {
     /// private networks an administrator allowed.
     pub fn with_apis(mut self, private: Arc<Vec<String>>) -> Self {
         self.apis_private = private.clone();
-        for t in apis::all(private, self.tunnels.clone()) {
+        let copies = copies::all(private.clone(), self.tunnels.clone());
+        for t in apis::all(private, self.tunnels.clone()).into_iter().chain(copies) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "API tool rejected");
             }

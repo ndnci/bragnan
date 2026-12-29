@@ -10652,12 +10652,16 @@
       "state": {
         "chosen": "Tehtävä",
         "done": "Valmis",
-        "not_done": "Ei tehty"
+        "not_done": "Ei tehty",
+        "copying": "Käynnissä",
+        "held": "Keskeytynyt"
       },
       "stateInfo": {
         "chosen": "Rastitit sen. Bragnan tekee sen muun työn ohessa tämän tuonnin keskustelussa.",
         "done": "Bragnan teki sen. Kortti kertoo, mitä siellä nyt on.",
-        "not_done": "Sitä ei voitu tehdä niin kuin sanottiin. Kortti kertoo miksi ja mitä on jäljellä. Rastita se yrittääksesi uudelleen."
+        "not_done": "Sitä ei voitu tehdä niin kuin sanottiin. Kortti kertoo miksi ja mitä on jäljellä. Rastita se yrittääksesi uudelleen.",
+        "copying": "Paikka on valmis, ja sen tiedot kopioidaan siihen. Kortti kertoo, kuinka pitkällä kopiointi on.",
+        "held": "Paikka on valmis, mutta sen tietojen kopiointi pysähtyi ennen loppua. Kortti kertoo syyn ja sen, mitä voidaan tehdä."
       },
       "places": {
         "calendar": "Kalenteri",
@@ -10680,6 +10684,16 @@
         "computers": "Tietokoneet",
         "apps": "Sovellukset",
         "creation": "Kuvat, videot ja äänet"
+      },
+      "data": {
+        "works": "Hyviä uutisia: myös tietosi tulevat.",
+        "worksInfo": "Bragnan kokeili palvelun {service} avainta, ja se toimii. Kaikki kopioidaan tänne kerran taustalla. Palvelussa {service} ei muuteta mitään.",
+        "missing": "Jotta myös tietosi tulisivat, lisää ensin palvelun {service} avain.",
+        "missingInfo": "Ilman avainta Bragnan valmistelee paikan tänne, ja se jää tyhjäksi.",
+        "refused": "{service} hylkää tuonnistasi löytyneen avaimen. Jotta myös tietosi tulisivat, anna toinen avain.",
+        "unanswered": "{service} ei vastannut, joten Bragnan ei vielä tiedä, voivatko tietosi tulla.",
+        "add": "Lisää avain",
+        "addInfo": "Avaa palvelun {service} yhteyden. Kun sen avain hyväksytään, tämä kortti kertoo, että myös tietosi tulevat."
       }
     },
     "advised": {
@@ -12740,7 +12754,9 @@
       "list_packs": "Listaa paketit",
       "add_pack": "Lisää paketti",
       "computer_code": "Anna työtä koodausagentille tietokoneellani",
-      "import_propose": "Ehdota sen tekemistä Bragnanissa"
+      "import_propose": "Ehdota sen tekemistä Bragnanissa",
+      "copy_data": "Kopioi tiedot taulukkoon",
+      "list_data_copies": "Näytä tietokopiot"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -12914,7 +12930,9 @@
       "list_packs": "Listaa Bragnanin mukana tulevat paketit ja kunkin sisällön.",
       "add_pack": "Lisää taidot, automaatiot ja ohjeet, jotka kuuluvat yhteen, kerralla.",
       "computer_code": "Antaa tietokoneellesi asentamasi koodausagentin työskennellä projektin parissa.",
-      "import_propose": "Näyttää kortteja siitä, mitä Bragnan voisi tehdä itse toisen avustajan käyttämien palvelujen sijaan."
+      "import_propose": "Näyttää kortteja siitä, mitä Bragnan voisi tehdä itse toisen avustajan käyttämien palvelujen sijaan.",
+      "copy_data": "Kopioi yhdistetyn palvelun sisällön yhteen taulukoistasi taustalla.",
+      "list_data_copies": "Lukee, missä yhdistettyjen palveluidesi kopiot ovat ja miksi jokin on juuttunut."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -13088,7 +13106,9 @@
       "list_packs": "Bragnan näkee sen mukana tulevat paketit, kunkin sisällön ja mitä sinulla on jo niistä. Se ei lue tiedostosta lisäämiäsi paketteja. Se ei muuta mitään.",
       "add_pack": "Bragnan lisää sen mukana tulevan paketin tai osan siitä: sen taidot kytketään päälle, sen ohjeet menevät muistiisi, sen automaatiot saapuvat keskeytettyinä, ellet sano, että ne alkavat heti, ja sen yhteydet odottavat, kunnes annat avaimen. Sinulta kysytään ensin, kaiken sen sisällön kanssa, ellet ole toisin päättänyt. Se ei voi lisätä pakettia tiedostosta: teet sen Taidoissa, Paketeissa, missä näet sen kokonaan. Voit poistaa paketin sieltä milloin tahansa.",
       "computer_code": "Antaa työn koodausagentille, jonka olet asentanut tietokoneellesi ja johon olet kirjautunut sisään, kuten Claude Code tai Codex, yhdessä kansiossa, jonka annat Bragnanin muuttaa. Se toimii siellä itsenäisesti enintään {$codingAgentMinutes} minuuttia, minkä jälkeen Bragnan lukee sen vastauksen. Se kysyy sinulta joka kerta tietokoneella tai Bragnanissa, ellet ole valinnut toisin kyseiselle agentille; kun se on lukenut jotain ulkopuolelta, se kysyy aina sinulta. Tietokone kysyy sinulta uudelleen ennen komentoa tai ennen kuin agentti poistuu kansiostaan. Koodausagentilla on samat oikeudet kuin sinulla tällä tietokoneella: agentti, joka ei kysy, ei ole rajoitettu. Sen käyttämä laskutetaan omalta tililtäsi sen tekijän kanssa.",
-      "import_propose": "Näyttää tuonnin näytöllä kortteja siitä, mitä Bragnan voisi tehdä itse ulkoisen palvelun tai toisen avustajan ohjelman sijaan, jokaisessa on valintaruutu. Jälkeenpäin se kirjoittaa jokaiselle rastittamallesi kortille, mitä siitä tuli. Mitään ei tehdä ennen kuin rastitat, eikä toisessa palvelussa muuteta eikä poisteta mitään. Se on vain keskustelussa, joka hoitaa kyseistä tuontia."
+      "import_propose": "Näyttää tuonnin näytöllä kortteja siitä, mitä Bragnan voisi tehdä itse ulkoisen palvelun tai toisen avustajan ohjelman sijaan, jokaisessa on valintaruutu. Jälkeenpäin se kirjoittaa jokaiselle rastittamallesi kortille, mitä siitä tuli. Mitään ei tehdä ennen kuin rastitat, eikä toisessa palvelussa muuteta eikä poisteta mitään. Se on vain keskustelussa, joka hoitaa kyseistä tuontia.",
+      "copy_data": "Kopioi kokonaisen listan palvelusta, jonka yhdistit API-asetuksissa, kuten Notion-tietokannan tai Airtable-taulukon, yhteen taulukoistasi. Se lukee ensimmäisen sivun ennen aloittamista, minkä jälkeen tämä palvelin jatkaa taustalla riittävän hitaasti palvelun tahdissa. Virheen jälkeen se jatkaa viimeisestä rivistä, eikä mitään riviä lisätä kahdesti. Kyseessä on yksi kopio: palvelun myöhemmät muutokset eivät tule. Palveluun ei kirjoiteta eikä siitä poisteta mitään, eikä avaintasi viedä muualle. Jaetussa tilassa muut näkevät rivit.",
+      "list_data_copies": "Lukee omien kopioidesi listan: mistä palvelusta, mihin taulukkoon, kuinka monta riviä, mitä se odottaa ja mitä ei voitu säilyttää. Se ei muuta mitään."
     }
   },
   "notFound": {
@@ -15332,6 +15352,7 @@
       "security_check": "Turvatarkastus",
       "server_backup_nightly": "Käynnistetään yön varmuuskopiointi",
       "server_disk": "Mittaus, mikä täyttää levyn",
+      "data_copy": "Yhdistetyn palvelun tietojen kopioiminen",
       "tables_import": "Tuodaan tiedosto taulukkoon",
       "tasks_alone": "Aloitetaan Bragnanille jääneet tehtävät",
       "tasks_reminders": "Tehtävämuistutukset",
@@ -16499,5 +16520,61 @@
     },
     "aboutAnswer": "Vastauksestasi kysymykseen ”{question}”:",
     "again": "Vastaa uudelleen ottaen tämän huomioon."
+  },
+  "copies": {
+    "running": "Kopioidaan palvelusta {service}",
+    "stuck": "Kopio palvelusta {service} on juuttunut",
+    "stopped": "Kopio palvelusta {service} on pysäytetty",
+    "done": "Kopioitu palvelusta {service}",
+    "progress": "{copied, plural, one {# rivi kopioitu} other {# riviä kopioitu}}",
+    "progressOf": "{copied, number} / {total, number} riviä",
+    "starting": "Ensimmäiset rivit ovat tulossa.",
+    "background": "Voit poistua tältä sivulta: se jatkuu itsestään.",
+    "waits": {
+      "rate_limited": "{service} pyysi hidastamaan. Kopiointi jatkuu itsestään. Seuraava yritys: {time}.",
+      "unreachable": "{service} ei vastaa. Bragnan yrittää uudelleen automaattisesti. Seuraava yritys: {time}.",
+      "failed": "Tällä palvelimella tapahtui virhe. Bragnan yrittää uudelleen automaattisesti. Seuraava yritys: {time}."
+    },
+    "steps": {
+      "title": "Kopion vaiheet",
+      "key": "Avain",
+      "table": "Taulukko",
+      "rows": "Rivit",
+      "end": "Listan loppu",
+      "states": {
+        "done": "valmis",
+        "now": "käynnissä",
+        "wrong": "juuttunut",
+        "waits": "ei vielä"
+      }
+    },
+    "reasons": {
+      "rate_limited": "{service} pyytää jatkuvasti hidastamaan. Sen raja voi olla käytetty loppuun tältä päivältä.",
+      "unreachable": "{service} ei ole vastannut useisiin tunteihin.",
+      "failed": "Tällä palvelimella meni jotain pieleen useita kertoja.",
+      "key_refused": "{service} hylkää avaimen, tai avain ei näe tätä listaa. Vaihda avain tai anna sille käyttöoikeus palvelussa {service}.",
+      "not_connected": "{service} ei ole enää yhdistetty tai se on poistettu käytöstä API-asetuksissa.",
+      "refused": "{service} hylkää sen, mitä Bragnan pyytää. Pyydä Bragnania tutkimaan: se voi korjata sen.",
+      "unexpected_answer": "{service} vastaa eri tavalla kuin ennen. Pyydä Bragnania tutkimaan: se voi korjata sen.",
+      "another_address": "{service} lähettää toiseen osoitteeseen, jonne avaintasi ei koskaan viedä. Pyydä Bragnania etsimään toista tapaa.",
+      "goes_round": "{service} antaa saman sivun uudelleen ja uudelleen. Pyydä Bragnania tutkimaan: se voi korjata sen.",
+      "table_full": "Taulukossa on niin monta riviä kuin siihen mahtuu ({$tableRows}).",
+      "table_gone": "Taulukko poistettiin, tai et voi enää kirjoittaa siihen."
+    },
+    "said": "Mitä {service} vastaa: {words}",
+    "safe": "{copied, plural, =0 {Mitään ei ole vielä kopioitu.} one {Jo kopioitu rivi on turvassa.} other {Jo kopioidut # riviä ovat turvassa.}}",
+    "resume": "Jatka",
+    "resumeInfo": "Jatkaa viimeisestä kopioidusta rivistä. Mitään ei aloiteta alusta, eikä mitään riviä lisätä kahdesti.",
+    "ask": "Pyydä Bragnania tutkimaan",
+    "askInfo": "Bragnan lukee keskustelussa, joka käynnisti kopioinnin, miksi se on juuttunut, ja korjaa sen, kun pystyy. Se käyttää sinun malliasi.",
+    "askRequest": "Kopiointi palvelusta {service} tauluun ”{table}” on juuttunut. Selvitä miksi, korjaa mitä voit ja anna sen jatkua.",
+    "openApis": "Avaa API:t",
+    "openApisInfo": "Näyttö, jossa yhteytesi ja niiden avaimet ovat.",
+    "stop": "Pysäytä",
+    "stopConfirm": "Pysäytetäänkö kopiointi palvelusta {service}? {copied, plural, =0 {Mitään ei ole vielä kopioitu.} one {Jo kopioitu rivi säilyy.} other {Jo kopioidut # riviä säilyvät.}} Voit antaa sen jatkua myöhemmin.",
+    "skipped": "{count, plural, one {# rivi jätetty pois} other {# riviä jätetty pois}}",
+    "emptied": "{count, plural, one {# solu jätetty tyhjäksi} other {# solua jätetty tyhjäksi}}",
+    "forget": "Älä näytä tätä enää",
+    "open": "Avaa taulu"
   }
 }
