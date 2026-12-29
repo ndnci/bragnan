@@ -15969,9 +15969,9 @@
       "holds": "محترمة",
       "broken": "غير محترمة"
     },
-    "held": "تم التحقق: {count} من {total, plural, one {# نقطة} other {# نقاط}} محترمة",
-    "corrected": "صُحّح {count, plural, one {مرة واحدة} other {# مرات}}",
-    "broken": "{count, plural, one {نقطة واحدة لا تزال غير صحيحة} other {# نقاط لا تزال غير صحيحة}}",
+    "held": "تم التحقق: {count} من {total, plural, zero {# نقطة} one {# نقطة} two {نقطتين} few {# نقاط} many {# نقطة} other {# نقطة}} محترمة",
+    "corrected": "صُحّح {count, plural, zero {# مرة} one {مرة واحدة} two {مرتين} few {# مرات} many {# مرة} other {# مرة}}",
+    "broken": "{count, plural, zero {# نقطة لا تزال غير صحيحة} one {نقطة واحدة لا تزال غير صحيحة} two {نقطتان لا تزالان غير صحيحتين} few {# نقاط لا تزال غير صحيحة} many {# نقطة لا تزال غير صحيحة} other {# نقطة لا تزال غير صحيحة}}",
     "quote": "في الإجابة: “{quote}”",
     "unavailable": "تعذر التحقق من هذه الإجابة قبل تقديمها."
   },

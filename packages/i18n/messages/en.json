@@ -15970,7 +15970,7 @@
       "broken": "not respected"
     },
     "held": "Checked: {count} of {total, plural, one {# point} other {# points}} respected",
-    "corrected": "corrected {count, plural, one {once} other {# times}}",
+    "corrected": "corrected {count, plural, one {# time} other {# times}}",
     "broken": "{count, plural, one {One point is still not right} other {# points are still not right}}",
     "quote": "In the answer: “{quote}”",
     "unavailable": "This answer could not be checked before it was given."

@@ -46,7 +46,7 @@ test("once it is over it says how many points hold, and shows them with a press"
   const right = POINTS.map((p) => point(p, true));
   await ask(page, [...BEFORE, check("done", right, 1), answer(MENU), succeeded], undefined, undefined, ON);
   await expect(page.getByTestId("answer-card")).toContainText(MENU);
-  const head = page.getByRole("button", { name: "Checked: 2 of 2 points respected · corrected once" });
+  const head = page.getByRole("button", { name: "Checked: 2 of 2 points respected · corrected 1 time" });
   await expect(head).toHaveAttribute("aria-expanded", "false");
   await expect(page.getByTestId("checked").getByRole("alert")).toHaveCount(0);
   await head.click();
