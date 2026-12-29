@@ -780,6 +780,11 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}/browser/frames", get(routes::browser::frames))
         .route("/runs/{id}/browser/control", post(routes::browser::control))
         .route("/runs/{id}/browser/input", post(routes::browser::input))
+        .route("/runs/{id}/browser/files/give", post(routes::browser_files::give))
+        .route(
+            "/runs/{id}/browser/files/drop",
+            post(routes::browser_files::drop_them),
+        )
         .route(
             "/browser/settings",
             get(routes::browser::get_settings).put(routes::browser::set_settings),
@@ -1458,6 +1463,14 @@ pub fn router(state: AppState) -> Router {
     let uploads = Router::new()
         .route("/files/upload", post(routes::files::upload))
         .route("/drives/{id}/upload", post(routes::drives::upload))
+        .route(
+            "/runs/{id}/browser/files",
+            post(routes::browser_files::from_device),
+        )
+        .route(
+            "/runs/{id}/browser/files/stored",
+            post(routes::browser_files::from_files),
+        )
         .layer(axum::extract::DefaultBodyLimit::disable())
         .layer(RequestBodyLimitLayer::new(
             usize::try_from(state.cfg.files.max_upload_bytes).unwrap_or(usize::MAX),

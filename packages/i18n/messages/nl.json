@@ -1917,7 +1917,12 @@
       "not_statement": "Dit bestand is geen bankafschrift dat Bragnan kan lezen.",
       "no_lines": "Er is geen regel begrepen in dit bestand.",
       "no_key": "De sleutel kan niet meer uit de kluis worden gelezen.",
-      "empty_key": "Dit item bevat geen sleutel."
+      "empty_key": "Dit item bevat geen sleutel.",
+      "browser_not_driven": "Je hebt geen controle meer over de pagina. Neem deze opnieuw over en probeer het dan nog eens.",
+      "browser_file": "Dit bestand is leeg of niet volledig aangekomen. Kies het opnieuw.",
+      "browser_too_large": "De bestanden die aan één browser worden gegeven, nemen samen maximaal {$browserFilesGb} GB in beslag.",
+      "browser_no_room": "Deze server heeft geen ruimte meer voor dit bestand. Maak wat ruimte vrij en probeer het opnieuw.",
+      "browser_over": "De pagina vraagt niet langer om een bestand. Druk opnieuw op de knop."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -9591,9 +9596,29 @@
     "surface": "Webpagina: klik op de afbeelding, typ met het toetsenbord",
     "picture": "Afbeelding van de pagina “{title}”",
     "type": "Typ op de pagina",
-    "typeHint": "Gaat naar het geselecteerde veld op de pagina. Verborgen tijdens het typen.",
+    "typeHint": "Gaat naar het veld dat op de pagina is geselecteerd. Wordt verborgen terwijl je typt. Je kunt ook in de pagina zelf plakken.",
     "send": "Verzenden",
-    "privacy": "Wat je typt, gaat alleen naar de pagina en wordt niet opgeslagen. Wachtwoorden blijven verborgen voor je assistent."
+    "privacy": "Wat je typt, gaat alleen naar de pagina en wordt niet opgeslagen. Wachtwoorden blijven verborgen voor je assistent.",
+    "files": {
+      "asks": "{site} vraagt om {multiple, select, true {bestanden} other {een bestand}}",
+      "where": "Wat je kiest, gaat naar {site} en nergens anders heen.",
+      "device": "Kies op dit apparaat",
+      "deviceHint": "Je kunt {multiple, select, true {bestanden} other {een bestand}} ook op de pagina slepen of plakken.",
+      "stored": "Of uit je Bestanden",
+      "storedPlaceholder": "Zoek in je Bestanden",
+      "none": "Er is geen bestand met deze naam.",
+      "give": "Aan de pagina geven",
+      "cancel": "Niets geven",
+      "sending": "{name} wordt verzonden…",
+      "progress": "{percent} verzonden",
+      "given": "Gegeven aan {site}. Controleer op de pagina of het er staat.",
+      "limits": "Maximaal {$browserFilesGb} GB en {$browserFilesAtOnce} bestanden tegelijk.",
+      "one": "De pagina neemt één bestand tegelijk aan.",
+      "tooMany": "Maximaal {$browserFilesAtOnce} bestanden tegelijk.",
+      "empty": "Een van deze is leeg of is een map. Kies bestanden.",
+      "folder": "Deze pagina wil een hele map, die hier niet kan worden gegeven. Zoek op de pagina naar een manier om in plaats daarvan bestanden te kiezen.",
+      "notAsked": "De pagina vraagt nog niet om een bestand. Druk op de knop om eerst een bestand toe te voegen."
+    }
   },
   "sight": {
     "title": "Wat je assistent van je scherm zag",
@@ -16174,7 +16199,8 @@
     "mailTest": "Meldt zich nu aan bij de mailbox, om te ontvangen en te verzenden. Er wordt geen bericht verstuurd.",
     "browser": {
       "take": "Je klikt en typt zelf op deze pagina, bijvoorbeeld om in te loggen. Bragnan wacht ondertussen.",
-      "giveBack": "Bragnan gaat verder vanaf de pagina zoals je die achterlaat."
+      "giveBack": "Bragnan gaat verder vanaf de pagina zoals je die achterlaat.",
+      "giveNothing": "De pagina weet dat er geen bestand is gekozen. Om er alsnog een te geven, druk je opnieuw op de knop in de pagina."
     },
     "askModel": "Stuurt je bericht opnieuw naar een model dat naar afbeeldingen kan kijken.",
     "checks": {
