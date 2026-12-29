@@ -184,3 +184,27 @@ for (const [where, size] of Object.entries({
       expect(await covered(page)).toEqual([]);
     });
   });
+
+for (const [where, size] of Object.entries({
+  "a laptop": { width: 1440, height: 900 },
+  "a low window": { width: 1200, height: 720 },
+}))
+  test.describe(where, () => {
+    test.use({ viewport: size });
+    test("an answer has room while it is written, whatever is open above it", async ({ page }) => {
+      const long = Array.from({ length: 14 }, (_, i) => `Point ${i + 1}: light shoes and a rain jacket.`);
+      await ask(page, [...working, ...shared, answer(long.join("\n\n"))]);
+      const card = page.locator(".run-page > .answer-card");
+      await expect(card).toBeVisible();
+      await expect(page.getByTestId("work-log")).toHaveAttribute("data-open");
+      await expect
+        .poll(async () => (await card.boundingBox())!.height, { timeout: 20_000 })
+        .toBeGreaterThan(125);
+      const [answered, box] = [
+        await card.boundingBox(),
+        await page.locator('[data-guide="composer"]').boundingBox(),
+      ];
+      expect(answered!.y + answered!.height).toBeLessThanOrEqual(box!.y);
+      expect(await covered(page)).toEqual([]);
+    });
+  });

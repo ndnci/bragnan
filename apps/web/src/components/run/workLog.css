@@ -148,6 +148,29 @@
     opacity: 0.55;
   }
 }
+/*
+ * Where the page does not scroll, an answer being written has room first: what is open above it gives its own, down to its
+ * first line, and comes back when an action follows.
+ */
+@media (min-width: 900px) and (min-height: 701px) {
+  .run-page > .answer-card {
+    min-height: 130px;
+  }
+  .run-page:has(> .answer-card) > .work-log[data-open] {
+    flex-shrink: 100;
+    min-height: 32px;
+    overflow: hidden;
+  }
+  .run-page:has(> .answer-card) > [data-testid="run-went-on"] {
+    display: none;
+  }
+}
+/* The steps are in the card too, behind its button. */
+@media (min-width: 900px) and (min-height: 701px) and (max-height: 860px) {
+  .run-page:has(> .answer-card) > div:has(> .run-steps) {
+    display: none;
+  }
+}
 /* Where the page scrolls (globals.css), it is as high as it needs. */
 @media (max-width: 899px), (max-height: 700px) {
   .run-page > .work-log {
