@@ -64,6 +64,7 @@ use crate::grants;
 use crate::health_data;
 use crate::helpers;
 use crate::interpreting::Languages;
+use crate::left_work::{self, Left};
 use crate::long_past::{self, Room};
 use crate::memory::{self, Embedders, Recall};
 use crate::model_choice::{self, ChosenBy, Refusal};
@@ -87,8 +88,9 @@ use crate::tiering::{self, Tier};
 use crate::together::{self, Wait};
 use crate::tools::builtin::{DELEGATE, FIND_TOOLS, UPDATE_PLAN};
 use crate::tools::files::READ_FILE;
+use crate::tools::papers::PAPER_SEARCH;
 use crate::tools::research::{RESEARCH_MODE, SHARE_PROGRESS};
-use crate::tools::web::WEB_SEARCH;
+use crate::tools::web::{WEB_READ, WEB_SEARCH};
 use crate::tools::{Effect, Registry, Risk, Tool, ToolCtx, ToolDef, ToolError};
 use crate::traps;
 use crate::usage::{self, CallRecord, CallUsage, Hold};
@@ -282,6 +284,9 @@ struct PromptContext {
     in_space: bool,
     /// The conversation is about one automation: what reads and changes it is at hand.
     about_automation: bool,
+    /// An earlier request of the conversation did a long work, which this one was told of (ADR-0249): whether it was left
+    /// unfinished.
+    goes_on: Option<bool>,
     /// The first conversation, where it gets to know the person: how many answers it already gave there.
     introducing: Option<i64>,
     /// The APIs they connected: the name calls and views give each, and the one people read.
@@ -396,6 +401,33 @@ async fn load_context(
                 || (m.context_id.is_some() && m.context_id == recall.context_id)
         })
         .collect();
+    // What the latest long request did, also when it was stopped: not found again, nor done again (ADR-0249).
+    let left = match matches!(run.trigger.as_str(), "user" | "channel")
+        && run.purpose.is_none()
+        && run.interprets.is_none()
+        && !run.compared
+    {
+        true => {
+            let mut asked: Vec<uuid::Uuid> = messages
+                .iter()
+                .rev()
+                .filter(|m| {
+                    m.role == "user"
+                        && (recall.context_id.is_none()
+                            || m.context_id.is_none()
+                            || m.context_id == recall.context_id)
+                })
+                .filter_map(|m| m.run_id)
+                .filter(|id| *id != run.id)
+                .collect();
+            asked.dedup();
+            let mut tx = db.scoped(scope).await?;
+            let left = left_work::of(&mut tx, run, &asked).await?;
+            tx.commit().await.map_err(db_err)?;
+            left
+        }
+        false => None,
+    };
     // Earlier messages about another topic stay out of the prompt (the context's memory brings
     // back what matters); the last few are always kept.
     let recent_from = messages.len().saturating_sub(RECENT_MESSAGES);
@@ -474,6 +506,11 @@ async fn load_context(
         }
         push_merged(&mut history, m);
     }
+    let goes_on = left.as_ref().map(|l| l.unfinished);
+    if let (Some(Left { told, .. }), Some(request)) = (left, history.last_mut()) {
+        // Before what is asked now, which stays the last word.
+        request.parts.insert(0, Part::Text { text: told });
+    }
     let guide = match run.purpose.as_deref() {
         _ if in_space.is_some() => in_space,
         Some(crate::moving::MOVING) => moving,
@@ -501,6 +538,7 @@ async fn load_context(
         guide,
         in_space: run.space_id.is_some(),
         about_automation: automation.is_some(),
+        goes_on,
         introducing,
         apis,
         tables,
@@ -678,7 +716,8 @@ fn system_prompt(c: &PromptContext, tools: bool, can: Can, bragnan: &str) -> Pro
          about_bragnan gave you, as [its name](/its/address): never only the way through the menus, and \
          never an address you made up. The user watches you work: before you use tools, say in one short sentence \
          what you do and why, and say it again when what you found changes what you do next. In their language, \
-         in plain words, without the name of a tool nor a command. What you write beside a tool call is shown \
+         in plain words, without the name of a tool nor a command. The user also waits: take the shortest way to a good answer, and make the calls that do \
+         not need each other's result in the same turn. What you write beside a tool call is shown \
          while you work and is not part of the answer: your last message stands on its own. For multi-step work, keep a short plan with \
          update_plan; answer simple questions directly. When the user asks for something that repeats or \
          for watching something (a stock, a price, new job offers, a weekly email), offer an automation: \
@@ -1570,6 +1609,9 @@ async fn work(
     if main_tools {
         together::bring(&mut offered, beside, |name| tools.get(name).is_some());
     }
+    if main_tools && ctx.goes_on.is_some() && tools.get(left_work::EARLIER_WORK).is_some() {
+        offered.insert(left_work::EARLIER_WORK.to_owned());
+    }
     if moving && main_tools {
         offered.extend(tools.names().into_iter().map(str::to_owned));
     }
@@ -1598,7 +1640,7 @@ async fn work(
         tx.commit().await.map_err(retry_db)?;
     }
     // More thought is not asked of a light model.
-    let tier = if main_from > 0 && run.thinking() != Some(Thinking::Deep) {
+    let tier = if main_from > 0 && run.thinking() != Some(Thinking::Deep) && ctx.goes_on != Some(true) {
         let a = tiering::assess(&request, has_images, ambiguous);
         if first_turn {
             let model = &models.candidates[if a.tier == Tier::Light { 0 } else { main_from }];
@@ -1694,6 +1736,7 @@ async fn work(
         publish_deltas: true,
         check: None,
         max_turns: None,
+        until: None,
         reliability,
         sight: Sight::new(mode),
         thought: Thought::new(run.thinking(), mode),
@@ -1872,6 +1915,7 @@ pub async fn read(
         publish_deltas: false,
         check: None,
         max_turns: Some(reading.max_turns),
+        until: None,
         reliability,
         sight: Sight::new(mode),
         thought: Thought::new(None, mode),
@@ -1939,6 +1983,8 @@ enum LoopEnd {
 /// Why a rule stopped the loop.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum StopRule {
+    /// The time of one helper ([`HELPER_TIME`]): it gives what it has, and its request goes on.
+    HelperTime,
     MaxTurns,
     MaxToolCalls,
     /// Tokens.
@@ -1961,7 +2007,7 @@ impl StopRule {
             StopRule::MaxTurns => "max_steps",
             StopRule::MaxToolCalls => "max_tool_calls",
             StopRule::Budget => "budget_exceeded",
-            StopRule::Time => "time_limit",
+            StopRule::Time | StopRule::HelperTime => "time_limit",
             StopRule::OwnBudget => "request_budget",
             StopRule::UnknownCost => "cost_unknown",
             StopRule::Asked => "concluded",
@@ -1976,6 +2022,7 @@ impl StopRule {
             StopRule::MaxToolCalls => "the maximum number of actions for one request was reached",
             StopRule::Budget => "the token budget for one request was used up",
             StopRule::Time => "the time given to this request was used up",
+            StopRule::HelperTime => "the time given to this sub-task was used up",
             StopRule::OwnBudget => "the budget the user gave this request was used up",
             StopRule::UnknownCost => {
                 "it was given a budget, and what this model costs is not known, so the budget cannot be followed"
@@ -2047,6 +2094,22 @@ fn told_to_answer(mut messages: Vec<ChatMessage>) -> Vec<ChatMessage> {
         _ => messages.push(ChatMessage::text(Role::User, ANSWER_NOW)),
     }
     messages
+}
+
+/// What looks for something on the web and reads it: calls that wait for a website and change nothing.
+const LOOKS: [&str; 3] = [WEB_SEARCH, WEB_READ, PAPER_SEARCH];
+/// Of those, how many at the same time (ADR-0249).
+const LOOKS_AT_ONCE: usize = 4;
+
+/// How many of these calls, from the first, are made at the same time.
+fn side_by_side<'a>(mut names: impl Iterator<Item = &'a str>) -> usize {
+    let Some(first) = names.next() else {
+        return 0;
+    };
+    let same = |name: &str| {
+        (first == DELEGATE && name == DELEGATE) || (LOOKS.contains(&first) && LOOKS.contains(&name))
+    };
+    1 + names.take_while(|name| same(name)).count()
 }
 
 /// The provider stopped because the reply reached its longest, in the words of each one.
@@ -2160,6 +2223,8 @@ struct AgentLoop<'a> {
     check: Option<Check>,
     /// Model turns before the step limit stops the loop; `None`: the request's limits.
     max_turns: Option<usize>,
+    /// When a helper gives what it has.
+    until: Option<Instant>,
     reliability: Reliability,
     sight: Sight,
     thought: Thought,
@@ -2912,6 +2977,9 @@ impl AgentLoop<'_> {
                 .is_some_and(|m| self.clock.worked_ms() >= i64::from(m) * 60_000)
             {
                 return self.limit(run, StopRule::Time).await;
+            }
+            if turns_done >= HELPER_TURNS && self.until.is_some_and(|until| Instant::now() >= until) {
+                return self.limit(run, StopRule::HelperTime).await;
             }
             self.follow_research(&controls, &limits, turns_done);
             if let Some(end) = self.take_notes(run, &transcript).await? {
@@ -4113,8 +4181,8 @@ impl AgentLoop<'_> {
         }
     }
 
-    /// Runs (or replays) the tool calls of the last model turn, in order; delegations that follow
-    /// one another work side by side, their results kept in the order of the calls.
+    /// Runs (or replays) the tool calls of the last model turn, in order; delegations that follow one another work
+    /// side by side, and so do readings of the web, their results kept in the order of the calls.
     async fn process_calls(
         &self,
         run: &Run,
@@ -4156,7 +4224,8 @@ impl AgentLoop<'_> {
             .collect();
         let mut results = Vec::new();
         let mut failures_in_a_row = reliability::failures_in_a_row(transcript);
-        let slots = tokio::sync::Semaphore::new(limits.helpers_at_once.max(1) as usize);
+        let helpers = tokio::sync::Semaphore::new(limits.helpers_at_once.max(1) as usize);
+        let looks = tokio::sync::Semaphore::new(LOOKS_AT_ONCE);
         let mut at = 0;
         while at < calls.len() {
             // One turn may hold many long actions: the person and the limits are heard between them.
@@ -4184,11 +4253,7 @@ impl AgentLoop<'_> {
                     stop = Some(StopRule::Time);
                 }
             }
-            let group = if calls[at].1 == DELEGATE {
-                calls[at..].iter().take_while(|c| c.1 == DELEGATE).count()
-            } else {
-                1
-            };
+            let group = side_by_side(calls[at..].iter().map(|c| c.1.as_str()));
             // Decided in order, each one seeing those before it.
             let mut seen = done.clone();
             let mut planned = Vec::with_capacity(group);
@@ -4236,7 +4301,7 @@ impl AgentLoop<'_> {
             let in_order = (0i64..).map(|i| asked + time::Duration::microseconds(i));
             let outcomes = futures_util::future::join_all(planned.iter().zip(in_order).map(
                 |((id, name, arguments, _, _, refused), asked)| {
-                    let slots = &slots;
+                    let slots = if *name == DELEGATE { &helpers } else { &looks };
                     let offered = &offered;
                     let later = &calls[at + group..];
                     async move {
@@ -5506,6 +5571,7 @@ impl AgentLoop<'_> {
             publish_deltas: false,
             check: None,
             max_turns: None,
+            until: (!for_code).then(|| Instant::now() + HELPER_TIME),
             reliability: self.reliability,
             sight: Sight::new(self.sight.mode),
             thought: Thought::new(self.thought.asked, self.thought.mode),
@@ -5730,33 +5796,52 @@ impl AgentLoop<'_> {
     }
 }
 
-/// What a deep research is asked, after the request's other per-call instructions (ADR-0098).
+/// How long a helper works before it gives what it has: its request waits for the slowest one (ADR-0249). One that writes
+/// code has no such limit.
+const HELPER_TIME: Duration = Duration::from_secs(8 * 60);
+/// Turns a helper has all the same, with a model that takes minutes for one.
+const HELPER_TURNS: usize = 5;
+
+/// What a deep research is asked, after the request's other per-call instructions (ADR-0098, ADR-0249).
 fn research_brief(own: bool, limits: &RunLimits, turns_done: usize, worked_ms: i64) -> String {
+    let worked = worked_ms / 60_000;
     let time = limits.minutes.map_or(String::new(), |m| {
-        format!(
-            ", {} of {m} minutes used",
-            (worked_ms / 60_000).clamp(0, i64::from(m))
-        )
+        format!(", {} of {m} minutes used", worked.clamp(0, i64::from(m)))
     });
     let progress = if own {
         " When you reach a milestone, tell the user with share_progress (only what is new), and go on."
     } else {
         ""
     };
+    let late = if worked >= FIRST_ANSWER_MIN {
+        " The time for a first whole answer is over: write it now from what you have, unless one precise thing that \
+         decides it is still missing."
+    } else {
+        ""
+    };
     format!(
-        "\n\nDeep research is on for this request: work in depth until the question is well answered. \
-         Split it into parts with update_plan. Hand independent parts to helpers with delegate: several \
-         delegate calls in the same turn work at the same time. Cross-check what matters in independent \
+        "\n\nDeep research is on for this request, and the user waits for it: aim for a whole and reliable answer within \
+         {FIRST_ANSWER_MIN} minutes, and go beyond only for what would change it. Begin with update_plan: a few parts. What you \
+         know well and does not change (climate, geography, food, what a place is known for) is not searched case by \
+         case; search for what changes or decides: prices, dates, rules, availability, what is disputed. Hand the \
+         independent parts to helpers with delegate, all of them in the same turn: they then work at the same time, \
+         {} minutes each at most, and give what they have. Give each a precise question that covers several \
+         similar cases, not one helper for each case, and do not do their part again yourself. Cross-check what decides the answer in independent \
          sources, prefer primary ones, and note where they disagree.{progress} End with a report: the \
-         answer first, then the findings, what stays uncertain, and the sources with their links. Steps \
+         answer first, then the findings, what stays uncertain, and the sources with their links.{late} Steps \
          used: {turns_done} of {}{time}.",
+        HELPER_TIME.as_secs() / 60,
         limits.turns
     )
 }
 
+/// Minutes in which a deep research gives a first whole answer.
+const FIRST_ANSWER_MIN: i64 = 15;
+
 /// What a helper of a deep research is told.
-const HELPER_RESEARCH: &str = "\n\nThis sub-task is part of a deep research: be thorough, and say where \
-                               each fact comes from (title and link).";
+const HELPER_RESEARCH: &str = "\n\nThis sub-task is part of a deep research, whose user waits. You have a few minutes: make several \
+                               searches in one call, open only the pages that decide, and answer as soon as you can \
+                               answer well. Say where each fact comes from (title and link), and what you did not find.";
 
 /// What the model is asked to write notes of the older part of its work.
 const TAKE_NOTES: &str = "[System notice] This request has run long. Write notes that will replace the older \
@@ -5891,6 +5976,7 @@ mod tests {
                     guide: None,
                     in_space: false,
                     about_automation: false,
+                    goes_on: None,
                     introducing: None,
                     apis: Vec::new(),
                     advice: advice::Ways::default(),
@@ -5921,6 +6007,16 @@ mod tests {
         // Tables: when one is made rather than drawn, and those that are there.
         assert!(usual.contains("make it with change_table") && usual.contains("“Applications”"));
         assert!(!blank.contains("change_table") && !blank.contains("Applications"));
+    }
+
+    #[test]
+    fn helpers_and_readings_of_the_web_go_side_by_side() {
+        let group = |names: &[&str]| side_by_side(names.iter().copied());
+        assert_eq!(group(&[DELEGATE, DELEGATE, WEB_READ]), 2);
+        assert_eq!(group(&[WEB_SEARCH, WEB_READ, WEB_READ, "create_task"]), 3);
+        assert_eq!(group(&["create_task", "create_task"]), 1);
+        assert_eq!(group(&["get_current_time", WEB_READ]), 1);
+        assert_eq!(group(&[]), 0);
     }
 
     #[test]
