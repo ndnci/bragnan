@@ -82,6 +82,7 @@ function Row({
   badge,
   what,
   next,
+  note,
   action,
 }: {
   icon: ReactNode;
@@ -90,6 +91,8 @@ function Row({
   what: string;
   /** What happens after the click. */
   next?: string;
+  /** What the service is told, and where to change it. */
+  note?: string;
   action: ReactNode;
 }) {
   return (
@@ -102,6 +105,7 @@ function Row({
         </div>
         <p className="m-0 mt-1 text-xs text-muted">{what}</p>
         {next && <p className="m-0 mt-1 text-xs text-muted">{next}</p>}
+        {note && <p className="m-0 mt-1 text-xs text-muted">{note}</p>}
       </div>
       <div className="flex flex-wrap items-center gap-2">{action}</div>
     </li>
@@ -162,6 +166,7 @@ function ChatgptRow({ info }: { info: Schemas["ChatgptPlanInfo"] }) {
 }
 
 function OpenRouterRow({ info }: { info: Schemas["OpenRouterConnectInfo"] }) {
+  const named = useTranslations("namesApp");
   const t = useTranslations("settings.models.subs");
   const start = useStartOpenRouter();
   const notify = useNotify();
@@ -173,6 +178,7 @@ function OpenRouterRow({ info }: { info: Schemas["OpenRouterConnectInfo"] }) {
       name={t("openrouter.name")}
       what={t("openrouter.what")}
       next={info.back === "paste" ? t("openrouter.nextPaste") : t("openrouter.next")}
+      note={named("connect")}
       action={
         <>
           <DisabledReason reason={reason}>

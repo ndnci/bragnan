@@ -3450,6 +3450,11 @@
     "serviceHint": "Adresser, numre og navne erstattes, før en samtale forlader denne tjeneste, for alle, der bruger den, og sættes tilbage i svaret.",
     "badge": "Personlige data skjult"
   },
+  "namesApp": {
+    "label": "Fortæl OpenRouter, at jeg bruger Bragnan",
+    "about": "Dette sender ingen personlige data. OpenRouter får tre oplysninger med hver anmodning, de samme for alle: projektets navn, dets websted og dets kategori. De tælles på en offentlig side om Bragnan som helhed. Dit navn, dine beskeder og adressen på din server er ikke med. Dine beskeder sendes kun til OpenRouter for at blive besvaret, som med enhver tjeneste.",
+    "connect": "OpenRouter får at vide, at anmodningerne kommer fra Bragnan, uden personlige data. Du slår dette fra på dets kort, når det er tilknyttet."
+  },
   "tasks": {
     "place": "Vis",
     "search": "Søg",

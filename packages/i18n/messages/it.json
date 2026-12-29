@@ -3450,6 +3450,11 @@
     "serviceHint": "Indirizzi, numeri e nomi vengono sostituiti prima che una conversazione parta per questo servizio, per tutti coloro che lo usano, e reinseriti nella risposta.",
     "badge": "Dati personali nascosti"
   },
+  "namesApp": {
+    "label": "Comunica a OpenRouter che uso Bragnan",
+    "about": "Questo non invia dati personali. OpenRouter apprende tre cose con ogni richiesta, le stesse per tutti: il nome del progetto, il suo sito web e la sua categoria. Le conta in una pagina pubblica su Bragnan nel suo complesso. Il tuo nome, i tuoi messaggi e l'indirizzo del tuo server non sono inclusi. I tuoi messaggi vanno a OpenRouter solo per ricevere una risposta, come con qualsiasi servizio.",
+    "connect": "A OpenRouter viene comunicato che le richieste provengono da Bragnan, senza dati personali. Puoi disattivarlo dalla sua scheda una volta connesso."
+  },
   "tasks": {
     "place": "Mostra",
     "search": "Cerca",

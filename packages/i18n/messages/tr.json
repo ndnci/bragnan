@@ -3450,6 +3450,11 @@
     "serviceHint": "Adresler, numaralar ve isimler, bir konuşma bu hizmete gitmeden önce, bu hizmeti kullanan herkes için değiştirilir ve yanıta geri konur.",
     "badge": "Kişisel veriler gizlendi"
   },
+  "namesApp": {
+    "label": "OpenRouter'a Bragnan kullandığımı bildirin",
+    "about": "Bu, hiçbir kişisel veri göndermez. OpenRouter her istekte herkes için aynı olan üç şeyi öğrenir: projenin adı, web sitesi ve kategorisi. Bunları Bragnan'ın tamamı hakkındaki herkese açık bir sayfada sayar. Adınız, mesajlarınız ve sunucunuzun adresi buna dahil değildir. Mesajlarınız, herhangi bir hizmette olduğu gibi yalnızca yanıtlanmak üzere OpenRouter'a gider.",
+    "connect": "OpenRouter'a isteklerin Bragnan'dan geldiği, kişisel veri olmadan bildirilir. Bağlandıktan sonra bunu kartında kapatırsınız."
+  },
   "tasks": {
     "place": "Göster",
     "search": "Ara",
