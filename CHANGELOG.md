@@ -24,6 +24,7 @@ its Conventional Commits.
   On Windows it prepares the Linux it needs, goes on by itself after the restart, and keeps Bragnan on while the PC is. On Linux it asks for your password
   once. On a Mac it is on trial. ([Bragnan on your computer](https://github.com/ndnci/bragnan/blob/main/docs/guide/desktop.md#install-bragnan-itself-on-this-computer))
 - From the same window: an address for your phone through Tailscale, a copy of everything in one file, and a clean removal.
+- **My computers marks the one you are on**, and says when the app is there already instead of proposing to download it again.
 
 ## 0.25.0 — 2026-12-29
 
