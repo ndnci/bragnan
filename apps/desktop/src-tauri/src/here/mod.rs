@@ -274,12 +274,8 @@ impl Here {
         matches!(held(&self.kept).stage, Stage::Installed { .. })
     }
 
-    /// Whether this is the address of the Bragnan that is on this computer, by its name or by its number.
     fn at(&self, base: &Url) -> bool {
-        self.installed()
-            && base.scheme() == "http"
-            && matches!(base.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"))
-            && base.port_or_known_default() == Some(held(&self.kept).port)
+        self.installed() && ours(base, held(&self.kept).port)
     }
 
     fn is(&self, base: &Url, now: &Now) -> bool {
@@ -290,6 +286,13 @@ impl Here {
 /// By its name: a browser keeps no passkey for a number.
 fn address(port: u16) -> String {
     format!("http://localhost:{port}")
+}
+
+/// Whether this is the address of the Bragnan of this computer: a person may have connected it by its number.
+fn ours(url: &Url, port: u16) -> bool {
+    url.scheme() == "http"
+        && matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"))
+        && url.port_or_known_default() == Some(port)
 }
 
 fn set(app: &AppHandle, now: Now) {
@@ -1006,9 +1009,8 @@ pub fn here_remove(app: AppHandle) -> Result<(), Trouble> {
         here.keep(|k| *k = Kept::default())?;
         *held(&here.link) = None;
         // It cannot be told: it is not there any more.
-        let ours = address(port);
         for session in app.state::<Desk>().sessions() {
-            if session.url == ours {
+            if Url::parse(&session.url).is_ok_and(|url| ours(&url, port)) {
                 window::leave(app, &session.instance_id);
             }
         }
