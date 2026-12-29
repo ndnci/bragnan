@@ -182,6 +182,8 @@
     "unavailable": "Bragnan暂时无法操作：请在“我的 Bragnan”中连接一个模型提供商。",
     "steer": "添加到当前请求",
     "steerPlaceholder": "在Bragnan工作时添加指令……",
+    "instead": "改为发送：等待中的事项将不会执行",
+    "insteadPlaceholder": "或者说明您想改为做什么…",
     "uploading": "正在上传附件……",
     "recent": {
       "open": "最近的请求",
@@ -1960,7 +1962,10 @@
       "uncertain": "结果未知"
     },
     "steered": "已添加指令。Bragnan 将予以考虑。",
+    "saidInstead": "已发送。等待中的事项将不会执行，Bragnan 会继续处理您的消息。",
     "approval": {
+      "inWords": "说点别的",
+      "inWordsAbout": "请在消息栏中写明您希望改为做什么。等待中的事项将不会执行，Bragnan 会继续处理您的消息。消息本身从不授权任何操作：只有按钮才能授权。",
       "title": "允许：{action}？",
       "risk": {
         "low": "低风险",
@@ -2389,6 +2394,7 @@
       "worked": "工作了 {time}",
       "working": "已工作 {time}",
       "thought": "思考",
+      "yours": "您写了",
       "more": "阅读全部",
       "less": "收起"
     }

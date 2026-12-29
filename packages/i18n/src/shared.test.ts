@@ -14,7 +14,15 @@ interface Web {
   common: { copy: string };
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
-    approval: { outsideContent: string; unknownAddress: string; why: Texts; named: string; fields: Texts };
+    approval: {
+      outsideContent: string;
+      unknownAddress: string;
+      why: Texts;
+      named: string;
+      fields: Texts;
+      inWords: string;
+      inWordsAbout: string;
+    };
     question: Texts & { problem: Texts };
     screen: Texts;
     phone: { want: Texts };
@@ -91,7 +99,7 @@ function shared() {
   return Object.fromEntries(
     locales.map((locale) => {
       const web = JSON.parse(readFileSync(join(messages, `${locale}.json`), "utf8")) as Web;
-      const { outsideContent, unknownAddress, why, named, fields } = web.run.approval;
+      const { outsideContent, unknownAddress, why, named, fields, inWords, inWordsAbout } = web.run.approval;
       const { next, back, done, leave, progress, tour } = web.guide;
       return [
         locale,
@@ -99,7 +107,7 @@ function shared() {
           {
             tools: web.tools.names,
             subjects: web.tools.groups,
-            approval: { outsideContent, unknownAddress, why, named, fields },
+            approval: { outsideContent, unknownAddress, why, named, fields, inWords, inWordsAbout },
             question: web.run.question,
             screen: only(web.run.screen, "elsewhere openElsewhere"),
             presence: {
@@ -136,6 +144,7 @@ function shared() {
               sure: web.confirms.schedules,
             },
             steered: web.run.steered,
+            saidInstead: web.run.saidInstead,
             makeApp: {
               ...only(web.answer.app, "title intro keeps keys private name nameHint make"),
               gone: web.errors.fields.api_gone,
@@ -144,7 +153,7 @@ function shared() {
             run: {
               ...only(
                 web.run,
-                "fileNumber pause resume resumeNow paused pauseRequested givesWay givesWayUnnamed waitsFor waitsForUnnamed stopping thinking success",
+                "fileNumber pause resume resumeNow paused pauseRequested givesWay givesWayUnnamed waitsFor waitsForUnnamed stopping thinking success goOn goOnLabel",
               ),
               ...only(web.run.say, "queued held doing answering concluding done"),
               trap: web.run.trap,
@@ -155,7 +164,7 @@ function shared() {
             composer: {
               ...only(
                 web.composer,
-                "attach more remove stopping steer steerPlaceholder uploading stopReading tooLong model modelOffInstance modelOffHere modelLoading research researchHint researchOff budget",
+                "attach more remove stopping steer steerPlaceholder instead insteadPlaceholder uploading stopReading tooLong model modelOffInstance modelOffHere modelLoading research researchHint researchOff budget",
               ),
               attachments: only(
                 web.composer.attachments,

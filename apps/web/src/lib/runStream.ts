@@ -10,7 +10,15 @@ import { useEffect, useState } from "react";
 import { picturesUnseen, type PicturesUnseen } from "@bragnan/client/modelTrouble";
 import { readAsks, type ServerAsks } from "@bragnan/client/question";
 import type { PlanStep } from "@bragnan/client/stages";
-import { NO_WORK, withAloud, withPhase, withStep, withThought, type Work } from "@bragnan/client/work";
+import {
+  NO_WORK,
+  withAloud,
+  withPhase,
+  withStep,
+  withThought,
+  withYours,
+  type Work,
+} from "@bragnan/client/work";
 import { findPlace, type GuideStep } from "./guide";
 import { LiveSource } from "./liveSource";
 import { CatchUp } from "./catchUp";
@@ -416,8 +424,11 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
     });
     source.addEventListener("message.created", (e) => {
       const payload = (parse(e as MessageEvent<string>).payload ?? {}) as { content?: string; role?: string };
-      // User messages (instructions added while working) do not replace the answer.
-      if (payload.role === "user") return;
+      // What the person wrote while it worked does not replace the answer.
+      if (payload.role === "user") {
+        setView((v) => ({ ...v, work: withYours(v.work, payload.content ?? "") }));
+        return;
+      }
       if (payload.content)
         setView((v) => ({ ...v, trouble: null, writing: false, text: payload.content ?? v.text }));
     });
@@ -802,16 +813,6 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
   }, [runId, tellPresence, qc, first, quiet]);
 
   return view;
-}
-
-/**
- * The answer of a request that asks how to go on ends with the numbered list of its choices
- * (other screens have no buttons): without it, where the choices are buttons.
- */
-export function withoutChoices(text: string, choices: readonly string[]): string {
-  if (choices.length === 0) return text;
-  const list = choices.map((c, i) => `${i + 1}. ${c}`).join("\n");
-  return text.endsWith(list) ? text.slice(0, -list.length).trimEnd() : text;
 }
 
 export function isTerminal(phase: RunPhase) {

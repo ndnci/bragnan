@@ -81,17 +81,32 @@ function What({ asked: a }: { asked: ApprovalLike }) {
 
 const LONGER = ["request", "hour", "always"] as const;
 
-type Asked = { asked: readonly [ApprovalLike, ...ApprovalLike[]] };
+type Asked = {
+  asked: readonly [ApprovalLike, ...ApprovalLike[]];
+  /** Leads to the field, where what is written answers instead of the buttons. */
+  onWords?: () => void;
+};
 
 /** What waits for the person: an action to allow, a question of a connected service, or one for this phone. */
-export function ApprovalCard({ asked }: Asked) {
+export function ApprovalCard({ asked, onWords }: Asked) {
+  const ts = useTranslations("shared.approval");
   const [a] = asked;
-  return a.question?.phone ? (
+  const card = a.question?.phone ? (
     <PhoneQuestion id={a.id} asks={a.question.phone} status={a.status} />
   ) : a.question ? (
     <ServerQuestion id={a.id} asks={a.question} status={a.status} />
   ) : (
     <ActionCard asked={asked} />
+  );
+  if (!onWords || a.status !== "pending") return card;
+  return (
+    <>
+      {card}
+      <View style={styles.words}>
+        <Button kind="plain" label={ts("inWords")} onPress={onWords} />
+        <Note>{ts("inWordsAbout")}</Note>
+      </View>
+    </>
   );
 }
 
@@ -261,6 +276,7 @@ function ActionCard({ asked }: Asked) {
 const styles = StyleSheet.create({
   row: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   what: { gap: 4 },
+  words: { gap: 4, alignItems: "flex-start" },
   code: { maxHeight: 220, borderWidth: StyleSheet.hairlineWidth, borderRadius: 10, padding: 10 },
   mono: { fontFamily: MONO, fontSize: 12, lineHeight: 17 },
 });

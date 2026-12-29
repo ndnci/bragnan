@@ -139,6 +139,8 @@ pub struct Approval {
     pub service_name: Option<String>,
     /// Whether "always, everything of this service" covers this call.
     pub service_always: bool,
+    /// The person wrote a message instead of answering ([`settle_by_words`]).
+    pub in_words: bool,
     #[serde(with = "time::serde::rfc3339")]
     pub expires_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -173,7 +175,8 @@ impl Approval {
 const COLUMNS: &str =
     "id, run_id, step_id, tool, tool_call_id, risk, summary, shown, arguments, status::text AS status,
      remember, reason, reason_detail, site, coalesce(batch_id, id) AS batch_id, search_missing, question,
-     tool_title, service_id, service_name, service_always, expires_at, decided_at, created_at";
+     tool_title, service_id, service_name, service_always, in_words, expires_at, decided_at,
+     created_at";
 
 /// How long an approval answer counts for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -594,6 +597,8 @@ pub enum Asked {
     /// The last answer, and how many times it asked.
     Answered(Answers, usize),
     Declined,
+    /// They wrote a message instead ([`settle_by_words`]).
+    Words,
     Expired,
 }
 
@@ -601,12 +606,12 @@ fn question_id(call_id: &str, round: usize) -> String {
     format!("{call_id}#q{round}")
 }
 
-type LastQuestion = (String, Option<Value>, Option<String>);
+type LastQuestion = (String, Option<Value>, Option<String>, bool);
 
 /// Where the questions of a call are.
 pub async fn asked(tx: &mut Tx, run_id: Uuid, call_id: &str) -> Result<Asked, Error> {
     let rows: Vec<LastQuestion> = sqlx::query_as(
-        "SELECT status::text, reply, server_state FROM approvals
+        "SELECT status::text, reply, server_state, in_words FROM approvals
           WHERE run_id = $1 AND question IS NOT NULL AND starts_with(tool_call_id, $2)
           ORDER BY created_at DESC, id DESC",
     )
@@ -616,7 +621,7 @@ pub async fn asked(tx: &mut Tx, run_id: Uuid, call_id: &str) -> Result<Asked, Er
     .await
     .map_err(db_err)?;
     let rounds = rows.len();
-    let Some((status, reply, state)) = rows.into_iter().next() else {
+    let Some((status, reply, state, in_words)) = rows.into_iter().next() else {
         return Ok(Asked::Nothing);
     };
     Ok(match (status.as_str(), reply) {
@@ -624,6 +629,7 @@ pub async fn asked(tx: &mut Tx, run_id: Uuid, call_id: &str) -> Result<Asked, Er
         ("approved", Some(Value::Object(responses))) => Asked::Answered(Answers { responses, state }, rounds),
         // Its answer was used and forgotten already: the call starts over.
         ("approved", _) => Asked::Nothing,
+        ("denied", _) if in_words => Asked::Words,
         ("denied", _) => Asked::Declined,
         _ => Asked::Expired,
     })
@@ -865,6 +871,52 @@ async fn requeue(tx: &mut Tx, scope: Scope, a: &Approval, status: &str) -> Resul
         .await?;
     }
     Ok(())
+}
+
+/// Locks what waits for the person in a request, before the request itself: the order of [`answer`].
+pub async fn hold(tx: &mut Tx, run_id: Uuid) -> Result<(), Error> {
+    sqlx::query(
+        "SELECT 1 FROM approvals WHERE run_id = $1 AND status = 'pending' ORDER BY created_at, id FOR UPDATE",
+    )
+    .bind(run_id)
+    .execute(&mut **tx)
+    .await
+    .map(|_| ())
+    .map_err(db_err)
+}
+
+/// The person wrote a message while a request waited for them (ADR-0241): what waits is not done, and the request goes
+/// on with what they wrote. Words never allow anything, whatever they say. The browser they were handed is the
+/// assistant's again: that allows nothing either.
+pub async fn settle_by_words(tx: &mut Tx, scope: Scope, run_id: Uuid) -> Result<(), Error> {
+    let settled: Vec<Approval> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "UPDATE approvals SET status = (CASE WHEN tool = $2 THEN 'approved' ELSE 'denied' END)::approval_status,
+                remember = 'once', decided_at = now(), in_words = true
+          WHERE run_id = $1 AND status = 'pending' RETURNING {COLUMNS}"
+    )))
+    .bind(run_id)
+    .bind(crate::tools::browser::HANDOVER)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    for a in &settled {
+        requeue(tx, scope, a, &a.status).await?;
+        settle_notification(tx, a).await?;
+    }
+    Ok(())
+}
+
+/// Whether the person wrote a message instead of saying that they are done with a call.
+pub async fn in_words(db: &Db, scope: Scope, step_id: Uuid) -> Result<bool, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let said =
+        sqlx::query_scalar("SELECT coalesce(bool_or(in_words), false) FROM approvals WHERE step_id = $1")
+            .bind(step_id)
+            .fetch_one(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(said)
 }
 
 /// The user's answer to one call. See [`answer`].

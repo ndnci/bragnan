@@ -140,6 +140,7 @@ export function Presence({ opening }: { opening?: string }) {
   const [tries, setTries] = useState(0);
   const cancelRun = useCancelRun();
   const steerRun = useSteerRun();
+  const awaits = useUi((s) => s.awaits);
   const forgetPrivate = useDeletePrivate();
   // The exchange on screen, the one of the address; the next message continues its conversation.
   // One sent or picked here is known already; one opened by its address alone is asked for.
@@ -797,6 +798,7 @@ export function Presence({ opening }: { opening?: string }) {
           })
         }
         stopping={running && run !== null && cancelRun.variables === run.id && !cancelRun.isError}
+        awaited={run !== null && awaits === run.id}
         onSteer={(text) =>
           run &&
           steerRun.mutate(
@@ -804,7 +806,7 @@ export function Presence({ opening }: { opening?: string }) {
             {
               onSuccess: () =>
                 notifications.show({
-                  message: t("run.steered"),
+                  message: t(awaits === run.id ? "run.saidInstead" : "run.steered"),
                   color: "accent",
                   closeButtonProps: { "aria-label": t("common.close") },
                 }),

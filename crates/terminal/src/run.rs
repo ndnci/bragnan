@@ -18,6 +18,8 @@ use bragnan_paired::http::{Client, part};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Approval {
     pub id: String,
+    /// The request it belongs to, when the list says it.
+    pub run: Option<String>,
     pub title: String,
     pub risk: String,
     pub summary: String,
@@ -78,6 +80,7 @@ impl Approval {
             why: why(a),
             batch: text(&a["batch_id"]).unwrap_or_else(|| id.clone()),
             search_missing: a["search_missing"] == true,
+            run: text(&a["run_id"]),
             question: a.get("question").filter(|q| q.is_object()).cloned(),
             id,
         }
@@ -618,6 +621,8 @@ pub enum Said {
     AllowAll(&'static str),
     Refuse,
     OneByOne,
+    /// A message instead: what waits is not done, and the request goes on with it.
+    Words,
 }
 
 /// The ways approvals asked together can be answered: a key, what it does, what is sent.
@@ -682,6 +687,9 @@ pub fn ways(asked: &[Approval]) -> Vec<(char, String, Said)> {
         if several { "refuse these" } else { "refuse" }.to_owned(),
         Said::Refuse,
     ));
+    if first.run.is_some() {
+        ways.push(('m', "say something else instead".to_owned(), Said::Words));
+    }
     ways
 }
 
@@ -695,6 +703,11 @@ pub async fn decide_all(client: &mut Client, mut waiting: Vec<Approval>, ink: In
                 for one in asked {
                     match decide(client, std::slice::from_ref(&one), ink).await? {
                         None => return Ok(false),
+                        // It settles all that waits in the request.
+                        Some(Said::Words) => {
+                            waiting.retain(|a| a.run != one.run);
+                            break;
+                        }
                         // It covers the others too.
                         Some(Said::Allow(how)) if how != "once" => break,
                         Some(Said::AllowService(_) | Said::AllowAll(_)) => break,
@@ -702,6 +715,7 @@ pub async fn decide_all(client: &mut Client, mut waiting: Vec<Approval>, ink: In
                     }
                 }
             }
+            Some(Said::Words) => waiting.retain(|a| Some(&a.run) != asked.first().map(|a| &a.run)),
             Some(_) => {}
             None => return Ok(false),
         }
@@ -770,6 +784,11 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
         };
         let body = match said {
             Said::OneByOne => return Ok(Some(Said::OneByOne)),
+            Said::Words => match instead(client, first).await? {
+                None => return Ok(None),
+                Some(true) => return Ok(Some(Said::Words)),
+                Some(false) => continue,
+            },
             Said::Allow(how) => json!({ "approve": true, "remember": how, "all": asked.len() > 1 }),
             Said::AllowService(how) => {
                 json!({ "approve": true, "remember": how, "service": true, "all": asked.len() > 1 })
@@ -781,6 +800,26 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
         };
         return settle(client, &first.id, &body).await.map(|()| Some(*said));
     }
+}
+
+/// Asks for a message, and sends it to the request that waits: it settles all that waits there (ADR-0241). False when
+/// nothing was written, `None` when nobody answered.
+async fn instead(client: &mut Client, a: &Approval) -> Result<Option<bool>> {
+    let Some(run) = &a.run else {
+        return Ok(Some(false));
+    };
+    eprintln!("  What do you want instead? What waits is not done, and a message never allows anything.");
+    let Some(words) = ask::line("> ")? else {
+        return Ok(None);
+    };
+    if words.trim().is_empty() {
+        return Ok(Some(false));
+    }
+    let path = format!("/api/v1/runs/{}/steer", part(run));
+    client
+        .call(Method::POST, &path, Some(&json!({ "text": words })))
+        .await
+        .map(|_| Some(true))
 }
 
 /// Sends an answer.
@@ -875,9 +914,17 @@ async fn reply(client: &mut Client, a: &Approval, question: &Value, ink: Ink) ->
     }
     loop {
         eprintln!("  [y] send it\n  [n] do not answer: the action stops");
+        if a.run.is_some() {
+            eprintln!("  [m] say something else instead");
+        }
         let (body, said) = match ask::line("> ")?.as_deref() {
             Some("y" | "Y") => (json!({ "approve": true, "reply": given }), Said::Allow("once")),
             Some("n" | "N") => (json!({ "approve": false }), Said::Refuse),
+            Some("m" | "M") => match instead(client, a).await? {
+                None => return Ok(None),
+                Some(true) => return Ok(Some(Said::Words)),
+                Some(false) => continue,
+            },
             Some(_) => continue,
             None => return Ok(None),
         };
@@ -1092,7 +1139,7 @@ mod tests {
         let mut asked = json!({ "approval_id": "c", "title": "Shop: Change", "risk": "critical", "can_remember": true,
                                 "service": { "name": "Shop", "always": true } });
         heard(&mut run, "approval.requested", asked.clone());
-        // cspell:ignore yrhatun yrhaefgtun yrhaeftun yrhatuon
+        // cspell:ignore yrhatun yrhaefgtun yrhaeftun yrhatuonm
         assert_eq!(keys(&run.approvals[1..]), "yrhaefgtun");
         assert!(ways(&run.approvals[1..])[4].1.contains("everything with “Shop”"));
         asked["approval_id"] = json!("d");
@@ -1117,7 +1164,7 @@ mod tests {
         let mine = listed(&waiting, Some("r"));
         assert_eq!(mine.iter().map(|a| a.id.as_str()).collect::<Vec<_>>(), ["a", "b"]);
         let ways = ways(&mine);
-        assert_eq!(ways.iter().map(|w| w.0).collect::<String>(), "yrhatuon");
+        assert_eq!(ways.iter().map(|w| w.0).collect::<String>(), "yrhatuonm");
         assert_eq!(ways[0].1, "allow these");
         assert_eq!(listed(&waiting, None).len(), 3);
     }

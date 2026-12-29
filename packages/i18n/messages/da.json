@@ -182,6 +182,8 @@
     "unavailable": "Bragnan kan ikke handle endnu: forbind en modeludbyder i Min Bragnan.",
     "steer": "Tilføj til den aktuelle anmodning",
     "steerPlaceholder": "Tilføj en instruktion mens Bragnan arbejder…",
+    "instead": "Send dette i stedet: det, der venter, vil ikke blive gjort",
+    "insteadPlaceholder": "Eller sig, hvad du vil i stedet…",
     "uploading": "Uploader vedhæftede filer…",
     "recent": {
       "open": "Seneste anmodninger",
@@ -1960,7 +1962,10 @@
       "uncertain": "resultat ukendt"
     },
     "steered": "Instruktion tilføjet. Bragnan tager det i betragtning.",
+    "saidInstead": "Sendt. Det, der ventede, vil ikke blive gjort, og Bragnan går videre med din besked.",
     "approval": {
+      "inWords": "Sig noget andet",
+      "inWordsAbout": "Skriv i beskedfeltet, hvad du vil i stedet. Det, der venter, vil ikke blive gjort, og Bragnan går videre med din besked. En besked tillader aldrig noget: kun knappen gør.",
       "title": "Tillad: {action}?",
       "risk": {
         "low": "Lav risiko",
@@ -2389,6 +2394,7 @@
       "worked": "Arbejdede i {time}",
       "working": "Arbejder i {time}",
       "thought": "Tænker",
+      "yours": "Du skrev",
       "more": "Læs det hele",
       "less": "Vis mindre"
     }
