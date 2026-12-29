@@ -6,7 +6,7 @@ import { DISLIKES, DISLIKE_WORDS, dislikeMessage, type Dislike as Reason } from 
 import { Text } from "@/ui/Text";
 import { useFeature } from "../composer/message";
 import { Icon } from "../icons";
-import { Button, Field, Note } from "../kit";
+import { Actions, Button, Field, Note } from "../kit";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
 import type { Ask } from "./context";
@@ -90,18 +90,16 @@ export function Dislike({
           maxLength={DISLIKE_WORDS}
           multiline
         />
-        {checks && (
-          <>
-            <Button label={t("redoChecked")} busy={asking} onPress={() => send(true)} />
-            <Note>{t("redoCheckedAbout")}</Note>
-          </>
-        )}
-        <Button
-          kind={checks ? "plain" : "primary"}
-          label={t("redo")}
-          busy={asking}
-          onPress={() => send(false)}
-        />
+        {checks && <Note>{t("redoCheckedAbout")}</Note>}
+        <Actions end>
+          <Button
+            kind={checks ? "neutral" : "primary"}
+            label={t("redo")}
+            busy={asking}
+            onPress={() => send(false)}
+          />
+          {checks && <Button label={t("redoChecked")} busy={asking} onPress={() => send(true)} />}
+        </Actions>
       </Sheet>
     </>
   );
