@@ -15203,6 +15203,8 @@ export interface components {
             default_model?: string | null;
             kind: string;
             label?: string | null;
+            /** @description For OpenRouter: tell it that the requests come from Bragnan. Yes when nothing is said. */
+            names_app?: boolean | null;
             /** @description Share with every user of the instance (administrators only). */
             shared?: boolean;
             /**
@@ -20359,6 +20361,11 @@ export interface components {
             models: components["schemas"]["ModelDto"][];
             /** Format: date-time */
             models_fetched_at?: string | null;
+            /**
+             * @description OpenRouter is told that its requests come from Bragnan: the name, the website and the category of the project, never
+             *     anything of the person or of the instance (ADR-0240). The other services are never told.
+             */
+            names_app: boolean;
             profile_models?: components["schemas"]["ProviderProfileModels"] | null;
             /** @description Shared with every user of the instance (managed by administrators). */
             shared: boolean;
@@ -23991,6 +23998,8 @@ export interface components {
             label?: string | null;
             /** @description Take personal data out of what is sent to it. The host's provider takes it too, not the models of this server. */
             mask_personal?: boolean | null;
+            /** @description For OpenRouter: tell it that the requests come from Bragnan. */
+            names_app?: boolean | null;
             /**
              * @description Share with every user of the instance, or take it back as your own (administrators only).
              *     Taking it back is refused with a code on `shared`: `managed`, `memory_search` or

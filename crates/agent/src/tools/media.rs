@@ -423,6 +423,7 @@ impl Create {
                     allow_private: false,
                     token: None,
                     mask: None,
+                    names_app: true,
                     out: None,
                 };
                 (cfg, "Offline test model".to_owned())

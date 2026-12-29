@@ -3445,6 +3445,11 @@
     "serviceHint": "Les adresses, numéros et noms sont remplacés avant qu’une conversation ne parte vers ce service, pour tous ceux qui l’utilisent, et remis dans la réponse.",
     "badge": "Données personnelles masquées"
   },
+  "namesApp": {
+    "label": "Dire à OpenRouter que j’utilise Bragnan",
+    "about": "Cela n’envoie aucune donnée personnelle. Avec chaque demande, OpenRouter apprend trois choses, les mêmes pour tout le monde : le nom du projet, son site et sa catégorie. Il les compte sur une page publique qui parle de Bragnan dans son ensemble. Votre nom, vos messages et l’adresse de votre serveur n’y figurent pas. Vos messages ne vont chez OpenRouter que pour obtenir une réponse, comme avec tout service.",
+    "connect": "OpenRouter apprend que les demandes viennent de Bragnan, sans aucune donnée personnelle. Vous désactivez cela sur sa carte une fois connecté."
+  },
   "tasks": {
     "place": "Afficher",
     "search": "Rechercher",

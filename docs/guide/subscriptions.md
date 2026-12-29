@@ -81,6 +81,18 @@ to it: its page shows a code instead, which you paste in Bragnan.
 To revoke the key, remove the provider in Bragnan and delete the key named **Bragnan** in your
 [OpenRouter keys](https://openrouter.ai/settings/keys). Adding a key by hand still works.
 
+### What OpenRouter is told of Bragnan
+
+OpenRouter has a public page for each app that uses it ([app attribution](https://openrouter.ai/docs/app-attribution)). With each request, Bragnan
+says which app it is: its name, the website of the project and the category `personal-agent`. These are the same for everybody.
+
+**No personal data is added**: not your name, your messages or the address of your server. As with any service, OpenRouter receives the messages
+it answers, with your key. What it counts for its page is how much Bragnan is used as a whole, and with which models.
+
+To send none of it, turn off **Tell OpenRouter that I use Bragnan**, when you add OpenRouter or later on its card. The other services are never told.
+A Bragnan you build yourself says its name only, and is on no page.
+([ADR-0240](../architecture/adr/0240-openrouter-knows-the-app.md))
+
 ## Claude
 
 Anthropic's terms do not let apps other than its own use Claude Free, Pro, Max or Ultra plans:

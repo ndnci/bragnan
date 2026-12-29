@@ -50,6 +50,8 @@ pub struct ProviderRow {
     pub oauth_connection_id: Option<Uuid>,
     /// Personal data is taken out of what is sent to it, for everyone who uses it (ADR-0197).
     pub mask_personal: bool,
+    /// OpenRouter is told that its requests come from Bragnan (ADR-0240).
+    pub names_app: bool,
 }
 
 impl ProviderRow {
@@ -128,7 +130,7 @@ impl ProviderRow {
 const COLUMNS: &str =
     "id, owner_user_id, kind, label, base_url, allow_private, key_hint, ciphertext IS NOT NULL AS has_key,
      default_model, enabled, is_default, managed, profile_models, models, models_fetched_at, created_at,
-     oauth_connection_id, mask_personal";
+     oauth_connection_id, mask_personal, names_app";
 
 #[derive(Debug, Default)]
 pub struct NewProvider {
@@ -141,6 +143,8 @@ pub struct NewProvider {
     pub shared: bool,
     /// Allow private/loopback destinations (administrators only, shared providers).
     pub allow_private: bool,
+    /// OpenRouter is told that its requests come from Bragnan (ADR-0240); yes when nothing is said.
+    pub names_app: Option<bool>,
 }
 
 #[derive(Debug, Default)]
@@ -155,6 +159,8 @@ pub struct ProviderUpdate {
     pub shared: Option<bool>,
     /// Take personal data out of what is sent to it.
     pub mask_personal: Option<bool>,
+    /// Tell OpenRouter that its requests come from Bragnan.
+    pub names_app: Option<bool>,
 }
 
 /// What depends on a provider besides the administrator asking, as counts.
@@ -334,6 +340,7 @@ pub async fn candidate(
         allow_private: new.allow_private,
         token: None,
         mask: None,
+        names_app: new.names_app.unwrap_or(true),
         out: way_out(tx, env, new.allow_private).await?,
     })
 }
@@ -368,8 +375,8 @@ pub async fn create(
     .map_err(db_err)?;
     let row = sqlx::query_as::<_, ProviderRow>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO model_providers (id, tenant_id, owner_user_id, kind, label, base_url, allow_private,
-             key_version, wrapped_dek, ciphertext, key_hint, default_model, is_default, created_by)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING {COLUMNS}"
+             key_version, wrapped_dek, ciphertext, key_hint, default_model, is_default, created_by, names_app)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) RETURNING {COLUMNS}"
     )))
     .bind(id)
     .bind(scope.tenant_id)
@@ -385,6 +392,7 @@ pub async fn create(
     .bind(default_model)
     .bind(!has_default && kind.thinks())
     .bind(scope.user_id)
+    .bind(new.names_app.unwrap_or(true))
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -763,6 +771,7 @@ pub async fn update(
             ciphertext = coalesce($11, ciphertext),
             key_hint = coalesce($12, key_hint),
             mask_personal = coalesce($13, mask_personal),
+            names_app = coalesce($14, names_app),
             updated_at = now()
          WHERE id = $1 RETURNING {COLUMNS}"
     )))
@@ -779,6 +788,7 @@ pub async fn update(
     .bind(sealed.as_ref().map(|s| s.ciphertext.clone()))
     .bind(up.api_key.as_deref().map(|k| key_hint(k)))
     .bind(up.mask_personal)
+    .bind(up.names_app)
     .fetch_optional(&mut **tx)
     .await
     .map_err(db_err)?
@@ -789,6 +799,9 @@ pub async fn update(
     }
     if let Some(on) = up.mask_personal {
         meta["mask_personal"] = on.into();
+    }
+    if let Some(on) = up.names_app {
+        meta["names_app"] = on.into();
     }
     audit(tx, audit_entry(scope, "provider.update", id, meta)).await?;
     Ok(row)
@@ -900,6 +913,7 @@ pub async fn config(
         allow_private: row.allow_private,
         token: None,
         mask: mask(tx, &row).await?,
+        names_app: row.names_app,
         out: way_out(tx, env, row.allow_private).await?,
     };
     Ok((row, cfg))

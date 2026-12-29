@@ -32,6 +32,12 @@ its Conventional Commits.
 - **Fixed:** an action that failed could say nothing at all, when what was wrong had no field on the screen, or when a button had no words for it. Every refusal is
   now said, whatever the screen, in the app on your phone too.
 
+
+
+### Models
+- **If you use OpenRouter, it is now told that the requests come from Bragnan**: the project's name, its website and its category, the same for everybody, for
+  a public page on the use of Bragnan as a whole. No personal data is in it. You can turn it off when you add OpenRouter, or on its card in **My Bragnan → Models**.
+  ([What OpenRouter is told](https://github.com/ndnci/bragnan/blob/main/docs/guide/subscriptions.md#what-openrouter-is-told-of-bragnan))
 ### Bragnan on your own computer
 - **The documentation says how to install Bragnan on a PC**: one page each for Windows, macOS and Linux beside the one for a server, with what is included or not,
   and what happens when the computer sleeps. ([Installing](https://github.com/ndnci/bragnan/blob/main/docs/operations/install.md))

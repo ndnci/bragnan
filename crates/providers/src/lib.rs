@@ -570,6 +570,8 @@ pub struct ProviderConfig {
     pub token: Option<TokenSource>,
     /// Personal data is taken out of the conversations sent to it, and put back in its answers (ADR-0197).
     pub mask: Option<Mask>,
+    /// OpenRouter is told that the request comes from Bragnan (ADR-0240). The other services are never told.
+    pub names_app: bool,
     /// The way out its requests take (ADR-0137); never those to a private address.
     pub out: Option<Out>,
 }
@@ -967,6 +969,7 @@ mod tests {
                 allow_private: false,
                 token: None,
                 mask: None,
+                names_app: true,
                 out: None,
             },
             Mode::Test,
@@ -984,6 +987,7 @@ mod tests {
             allow_private: false,
             token: None,
             mask: None,
+            names_app: true,
             out: None,
         };
         let fake = || ProviderConfig {
@@ -993,6 +997,7 @@ mod tests {
             allow_private: false,
             token: None,
             mask: None,
+            names_app: true,
             out: None,
         };
         for mode in [Mode::Development, Mode::Demo] {

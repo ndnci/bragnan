@@ -160,6 +160,9 @@ pub struct ProviderDto {
     pub is_default: bool,
     /// Personal data is taken out of what is sent to it, for everyone who uses it (ADR-0197).
     pub mask_personal: bool,
+    /// OpenRouter is told that its requests come from Bragnan: the name, the website and the category of the project, never
+    /// anything of the person or of the instance (ADR-0240). The other services are never told.
+    pub names_app: bool,
     /// Supplied by the host of the instance: it can be chosen as the default, never edited or removed.
     pub managed: bool,
     /// The models of this server (ADR-0087): an administrator installs and removes them, and may
@@ -236,6 +239,7 @@ pub(crate) fn dto(p: ProviderRow, is_admin: bool, connection: Option<&Connection
         enabled: p.enabled,
         is_default: p.is_default,
         mask_personal: p.mask_personal,
+        names_app: p.names_app,
         models,
         models_fetched_at: p.models_fetched_at.map(rfc3339),
         connection: connection.map(|c| ProviderConnectionDto {
@@ -286,6 +290,8 @@ pub struct CreateProviderRequest {
     /// Allow private-network destinations such as a local Ollama (administrators only, shared providers).
     #[serde(default)]
     pub allow_private: bool,
+    /// For OpenRouter: tell it that the requests come from Bragnan. Yes when nothing is said.
+    pub names_app: Option<bool>,
     /// Save without reaching the provider first: only for a server of your own (`ollama`,
     /// `openai_compatible`), which may be switched off for now. Every other key is tested.
     #[serde(default)]
@@ -302,6 +308,7 @@ impl CreateProviderRequest {
             default_model: self.default_model,
             shared: self.shared,
             allow_private: self.allow_private,
+            names_app: self.names_app,
         }
     }
 }
@@ -436,6 +443,8 @@ pub struct UpdateProviderRequest {
     pub shared: Option<bool>,
     /// Take personal data out of what is sent to it. The host's provider takes it too, not the models of this server.
     pub mask_personal: Option<bool>,
+    /// For OpenRouter: tell it that the requests come from Bragnan.
+    pub names_app: Option<bool>,
     /// Save a new key or address without reaching the provider first (a server of your own only).
     #[serde(default)]
     pub skip_test: bool,
@@ -460,6 +469,7 @@ pub async fn update(
         is_default: req.is_default,
         shared: req.shared,
         mask_personal: req.mask_personal,
+        names_app: req.names_app,
     };
     // A new key or address is tested before it replaces the one that works.
     let cfg = {
