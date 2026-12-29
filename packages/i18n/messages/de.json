@@ -4985,9 +4985,9 @@
     "trouble": {
       "badge": "Nach Fehlschlägen pausiert",
       "paused": "Bragnan hat diese Automatisierung pausiert",
-      "pausedAbout": "sie schlug ständig fehl, daher läuft sie nicht mehr. Schalte sie wieder ein, sobald das Problem behoben ist.",
+      "pausedAbout": "Sie schlug ständig fehl, daher läuft sie nicht mehr. Schalte sie wieder ein, sobald das Problem behoben ist.",
       "failing": "Diese Automatisierung schlägt ständig fehl",
-      "failingAbout": "ihre letzten {$automationFailures} Durchläufe sind fehlgeschlagen. Der Verlauf unten zeigt den Grund."
+      "failingAbout": "Ihre letzten {$automationFailures} Durchläufe sind fehlgeschlagen. Der Verlauf unten zeigt den Grund."
     },
     "templates": {
       "title": "Neue Automation",
@@ -7495,7 +7495,7 @@
       "title": "{name} im Netz",
       "intro": "Die Seite der App erhält eine Adresse. Jeder, der sie hat, öffnet die Seite ohne Konto.",
       "copy": "Besucher sehen die Seite so, wie sie heute ist. Wenn du die App änderst, entscheidest du, wann sie die neue sehen.",
-      "sends": "ihre Schaltflächen, die etwas senden, sind für Besucher deaktiviert.",
+      "sends": "Ihre Schaltflächen, die etwas senden, sind für Besucher deaktiviert.",
       "stop": "Du kannst die Seite jederzeit aus dem Netz nehmen, hier oder in Mein Bragnan, Geräte.",
       "address": "Adresse der Seite",
       "qr": "QR-Code der Adresse",
@@ -16171,7 +16171,7 @@
     "intro": "Was die Gesundheits-App deines Telefons für jeden deiner Tage sagt: Schritte, Schlaf, Herzfrequenz, Gewicht und Workouts. Die Bragnan-App sendet Summen und Durchschnitte, wenn du sie öffnest, niemals einzelne Messungen. Dein Assistent beantwortet dann Fragen wie, wie du diese Woche geschlafen hast. Es ist kein Arzt: Bei Sorgen suche einen auf.",
     "off": "Ein Administrator hat die Gesundheitsdaten auf dieser Instanz deaktiviert. Kein Telefon fügt etwas hinzu, und dein Assistent liest sie nicht. Du kannst deine dennoch löschen.",
     "empty": "Noch hat kein Telefon etwas gesendet. Öffne in der Bragnan-App deines Telefons Mehr, Einstellungen, Gesundheitsdaten und schalte es ein.",
-    "phones": "deine Telefone",
+    "phones": "Deine Telefone",
     "apple": "iPhone",
     "android": "Android-Telefon",
     "facts": "{count, plural, one {# Tag} other {# Tage}}, von {from} bis {to}",
@@ -16191,7 +16191,7 @@
       "apple": "Was von einem iPhone kommt, gelangt nie zu einem Online-Modell, selbst wenn du es erlaubst: Apple lässt nicht zu, dass eine App Gesundheitsdaten weitergibt."
     },
     "days": {
-      "title": "deine letzten 30 Tage",
+      "title": "Deine letzten 30 Tage",
       "intro": "Was Bragnan speichert. Dein Telefon weiß mehr und speichert es.",
       "measure": "Was anzeigen",
       "none": "Dein Telefon hat für diese Tage nichts dazu gesagt.",
@@ -16484,9 +16484,9 @@
       "unavailable": "Konnte nicht durchgeführt werden"
     },
     "doing": {
-      "writing": "Schreibt eine erste Antwort mit diesen Punkten im Blick",
-      "checking": "Prüft die Antwort anhand jedes Punktes",
-      "correcting": "Korrigiert, was nicht passt"
+      "writing": "Wird seine Antwort prüfen, bevor du sie siehst",
+      "checking": "Prüft seine Antwort, bevor du sie siehst",
+      "correcting": "Korrigiert seine Antwort, bevor du sie siehst"
     },
     "points": "Was die Antwort beachten muss",
     "state": {
@@ -16498,7 +16498,8 @@
     "corrected": "{count, plural, one {einmal} other {# Mal}} korrigiert",
     "broken": "{count, plural, one {Ein Punkt stimmt noch nicht} other {# Punkte stimmen noch nicht}}",
     "quote": "In der Antwort: „{quote}“",
-    "unavailable": "Diese Antwort konnte nicht geprüft werden, bevor sie gegeben wurde."
+    "unavailable": "Diese Antwort konnte nicht geprüft werden, bevor sie gegeben wurde.",
+    "about": "Das hat Bragnan von deiner Anfrage verstanden. Es schreibt einen Entwurf, vergleicht ihn mit jedem Punkt und korrigiert, was nicht passt. Du siehst dann eine Antwort, die bereits geprüft wurde. Du hast dies mit „Vor dem Antworten prüfen“ ausgewählt."
   },
   "dislike": {
     "label": "Diese Antwort gefällt mir nicht",

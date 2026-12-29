@@ -1,0 +1,154 @@
+// Whatever is written on the home screen can be read: the sky and its spheres go by behind it, so that words and signs
+// have something of their own under them.
+import { expect, test, type Page } from "@playwright/test";
+import { answer, ask, open, started, succeeded, type Event } from "./play";
+
+/** The words and the signs in the page that the sky shows through. */
+const bare = (page: Page) =>
+  page.evaluate(() => {
+    const alpha = (color: string) => {
+      const said = /(?:\/|rgba\([^)]*,)\s*([\d.]+)\)$/.exec(color);
+      return color === "transparent" ? 0 : said ? Number(said[1]) : 1;
+    };
+    const home = document.querySelector("main")!;
+    const found = new Set<string>();
+    const covered = (el: Element) => {
+      let through = 1;
+      for (let at: Element | null = el; at && at !== home; at = at.parentElement) {
+        const style = getComputedStyle(at);
+        if (Number(style.opacity) === 0 || style.visibility === "hidden") return true;
+        // The bubble of the sphere is drawn before what it says.
+        const before = getComputedStyle(at, "::before");
+        if (style.backgroundImage !== "none" || (at.matches(".speech") && before.backgroundImage !== "none"))
+          return true;
+        through *= 1 - alpha(style.backgroundColor);
+      }
+      return through < 0.35;
+    };
+    const look = (el: Element, words: string) => {
+      const { width, height } = el.getBoundingClientRect();
+      if (width < 2 || height < 2 || el.closest(".sr-only, .hologram, [aria-hidden='true']:not(svg), canvas"))
+        return;
+      if (!covered(el)) found.add(words);
+    };
+    const texts = document.createTreeWalker(home, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const words = texts.currentNode.textContent!.trim();
+      if (words) look(texts.currentNode.parentElement!, words.slice(0, 60));
+    }
+    for (const button of home.querySelectorAll("button, a"))
+      if (!button.textContent!.trim())
+        look(button, `(${button.getAttribute("aria-label") ?? button.className})`);
+    return [...found];
+  });
+
+const action = (id: string, title: string): Event[] => [
+  ["step.created", { step_id: id, kind: "tool", tool: "web_search", title }],
+  ["step.updated", { step_id: id, status: "succeeded", summary: "6 results" }],
+];
+const working: Event[] = [
+  ...started,
+  ["run.aloud", { kind: "thought", text: "The dates first, then the weather." }],
+  ["run.aloud", { kind: "said", text: "Two evenings are free." }],
+  ...action("s1", "Search the web"),
+];
+const shared: Event[] = [
+  ["run.limits", { went_on: 1, went_on_most: 3 }],
+  ["run.report", { text: "The hotels are compared, only the pictures are missing." }],
+];
+
+const STATES: Record<string, Event[]> = {
+  "a request at work": [...working, ...shared],
+  "an answer being checked": [
+    ...working,
+    ["run.check", { state: "checking", points: [{ text: "Four days.", holds: null }], corrections: 0 }],
+  ],
+  "an answer": [...working, ...shared, answer("Pack light shoes and a rain jacket."), succeeded],
+  "a request at a limit": [
+    ...working,
+    ["run.choices", { reason: "max_steps", choices: [], limit: true }],
+    ["run.status", { status: "paused" }],
+  ],
+  "a request that failed": [
+    ...working,
+    ["run.status", { status: "failed", error: { code: "internal", message: "The model is out of order." } }],
+  ],
+  "a request handed over": [
+    [
+      "run.status",
+      {
+        status: "queued",
+        handed_by: { id: "0199aaaa-0000-7000-8000-000000000001", request: "Plan the trip" },
+      },
+    ],
+    ...working,
+    answer("Pack light shoes."),
+    succeeded,
+  ],
+};
+/** What the demo knows nothing of: a topic of two questions, and a message sent in two wordings. */
+async function inTopic(page: Page) {
+  await page.addInitScript(() => {
+    let fetch = window.fetch;
+    Object.defineProperty(window, "fetch", {
+      configurable: true,
+      get: () => fetch,
+      set: (real: typeof window.fetch) => {
+        fetch = async (input, init) => {
+          const { url } = input instanceof Request ? input : new Request(input, init);
+          const id = /\/runs\/([^/]+)\/topic$/.exec(url)?.[1];
+          if (!id) return real(input, init);
+          const other = "0199aaaa-0000-7000-8000-000000000009";
+          const one = (run_id: string, versions: string[]) => ({
+            conversation_id: other,
+            created_at: "2026-12-29T09:00:00Z",
+            question: "What should I prepare?",
+            run_id,
+            status: "succeeded",
+            versions,
+          });
+          return Response.json({
+            context_id: null,
+            title: "Choose how to show the trip to Lisbon",
+            requests: [one(id, [id, other]), one(other, [])],
+          });
+        };
+      },
+    });
+  });
+}
+
+for (const [where, size] of Object.entries({
+  phone: { width: 390, height: 844 },
+  computer: { width: 1440, height: 900 },
+})) {
+  test.describe(where, () => {
+    test.use({ viewport: size });
+    test("nothing asked yet", async ({ page }) => {
+      await open(page);
+      await page.waitForTimeout(1500);
+      expect(await bare(page)).toEqual([]);
+    });
+    for (const [name, events] of Object.entries(STATES))
+      test(name, async ({ page }) => {
+        await inTopic(page);
+        await ask(page, events, process.env.SKY_THEME as "light" | undefined);
+        await expect(page.getByTestId("work-log")).toBeVisible();
+        await page.waitForTimeout(1500);
+        if (process.env.SKY_SHOTS)
+          await page.screenshot({
+            path: `${process.env.SKY_SHOTS}/${where}-${name.replaceAll(" ", "-")}.png`,
+          });
+        expect(await bare(page)).toEqual([]);
+      });
+    for (const layout of ["presence-thread", "presence-wide"])
+      test(`an answer, arranged as ${layout}`, async ({ page }) => {
+        await ask(page, STATES["an answer"]!, "light", undefined, { home_layout: layout });
+        await expect(page.getByText("Pack light shoes and a rain jacket.").first()).toBeVisible();
+        await page.waitForTimeout(1500);
+        if (process.env.SKY_SHOTS)
+          await page.screenshot({ path: `${process.env.SKY_SHOTS}/${where}-${layout}.png` });
+        expect(await bare(page)).toEqual([]);
+      });
+  });
+}

@@ -16484,9 +16484,9 @@
       "unavailable": "Kunne ikke gjøres"
     },
     "doing": {
-      "writing": "Skriver et første svar med disse punktene i tankene",
-      "checking": "Kontrollerer svaret mot hvert punkt",
-      "correcting": "Retter det som ikke passer"
+      "writing": "Vil sjekke svaret før du ser det",
+      "checking": "Sjekker svaret før du ser det",
+      "correcting": "Retter svaret før du ser det"
     },
     "points": "Hva svaret må respektere",
     "state": {
@@ -16498,7 +16498,8 @@
     "corrected": "rettet {count, plural, one {én gang} other {# ganger}}",
     "broken": "{count, plural, one {Ett punkt er fortsatt ikke riktig} other {# punkter er fortsatt ikke riktige}}",
     "quote": "I svaret: «{quote}»",
-    "unavailable": "Dette svaret kunne ikke kontrolleres før det ble gitt."
+    "unavailable": "Dette svaret kunne ikke kontrolleres før det ble gitt.",
+    "about": "Dette er hva Bragnan forsto av forespørselen din. Den skriver et utkast, sammenligner det med hvert punkt og retter det som ikke passer. Deretter ser du ett svar som allerede er sjekket. Du valgte dette med «Sjekk før svar»."
   },
   "dislike": {
     "label": "Jeg liker ikke dette svaret",

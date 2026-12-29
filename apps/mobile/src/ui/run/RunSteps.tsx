@@ -24,7 +24,7 @@ import { Sources } from "../answer/links";
 import { Icon, type IconName } from "../icons";
 import { Note, Notice } from "../kit";
 import { Sheet } from "../Sheet";
-import { mix, useTheme, type Theme } from "../theme";
+import { mix, overSky, useTheme, type Theme } from "../theme";
 import { useToolName } from "../toolName";
 import { useStageWords, type PhoneStage } from "./stageWords";
 import { Text } from "@/ui/Text";
@@ -66,6 +66,7 @@ export function RunSteps({
   steps: readonly RunStep[];
 }) {
   const t = useTranslations("shared.run.stage");
+  const theme = useTheme();
   const still = useStill();
   const row = useRef<ComponentRef<typeof ScrollView>>(null);
   const touched = useRef(0);
@@ -90,7 +91,7 @@ export function RunSteps({
 
   const hold = () => (touched.current = Date.now());
   return (
-    <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+    <View style={overSky(theme)} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
       <ScrollView
         ref={row}
         horizontal
@@ -359,7 +360,7 @@ function Done({ steps, alone }: { steps: readonly RunStep[]; alone?: string }) {
 
 const styles = StyleSheet.create({
   // Room for the light around the circles, which a scrolling box cuts.
-  row: { flexGrow: 1, justifyContent: "center", paddingTop: 16, paddingBottom: 6 },
+  row: { flexGrow: 1, justifyContent: "center", paddingTop: 16, paddingBottom: 10 },
   step: { alignItems: "center", paddingHorizontal: 4 },
   link: { position: "absolute", top: CIRCLE / 2 - 1, height: 2, borderRadius: 2 },
   lit: { flex: 1, borderRadius: 2 },

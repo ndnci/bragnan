@@ -11512,7 +11512,7 @@
       "none": "Geen regel komt overeen.",
       "noText": "Geen tekst",
       "pending": "nog niet door de bank verwerkt",
-      "more": "meer tonen"
+      "more": "Meer tonen"
     },
     "outcome": {
       "expired": "Het verbinden met de bank duurde te lang. Opnieuw beginnen.",
@@ -16484,9 +16484,9 @@
       "unavailable": "Kon niet worden gedaan"
     },
     "doing": {
-      "writing": "Een eerste antwoord schrijven, met deze punten in gedachten",
-      "checking": "Het antwoord aan elk punt toetsen",
-      "correcting": "Corrigeren wat niet past"
+      "writing": "Zal het antwoord controleren voordat je het ziet",
+      "checking": "Het antwoord controleren voordat je het ziet",
+      "correcting": "Het antwoord corrigeren voordat je het ziet"
     },
     "points": "Waar het antwoord aan moet voldoen",
     "state": {
@@ -16498,7 +16498,8 @@
     "corrected": "{count, plural, one {één keer} other {# keer}} gecorrigeerd",
     "broken": "{count, plural, one {Eén punt klopt nog niet} other {# punten kloppen nog niet}}",
     "quote": "In het antwoord: “{quote}”",
-    "unavailable": "Dit antwoord kon niet worden gecontroleerd voordat het werd gegeven."
+    "unavailable": "Dit antwoord kon niet worden gecontroleerd voordat het werd gegeven.",
+    "about": "Dit is wat Bragnan heeft begrepen van je verzoek. Het schrijft een concept, vergelijkt het met elk punt en corrigeert wat niet past. Je ziet dan één antwoord, al gecontroleerd. Je hebt dit gekozen met “Controleren voordat je antwoordt”."
   },
   "dislike": {
     "label": "Ik vind dit antwoord niet leuk",

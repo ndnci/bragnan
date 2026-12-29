@@ -1284,6 +1284,26 @@ body:has(.speech-line) .bar-shortcuts {
   flex-direction: column;
   gap: inherit;
 }
+/*
+ * Words and signs that stand on the home screen by themselves: the sky and its spheres go by behind them, and nobody
+ * could read them without something under them (demo-e2e/sky.spec.ts looks at every one).
+ */
+.over-sky,
+.run-page > .topic-nav,
+.run-steps:not(:is(.answer-card, .answer-page) *) {
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+}
+.over-sky {
+  padding: 5px 12px;
+}
+.over-sky:is(.asked-tools, .asked-versions),
+.run-page > .topic-nav {
+  padding: 0 2px;
+}
+.run-steps:not(:is(.answer-card, .answer-page) *) {
+  padding-inline: 8px;
+}
 /* Who wrote the words under it, when it is another request and not the person. */
 .handed-by {
   display: flex;

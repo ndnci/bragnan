@@ -16484,9 +16484,9 @@
       "unavailable": "无法完成"
     },
     "doing": {
-      "writing": "正在撰写初步回答，并考虑这些要点",
-      "checking": "正在对照每个要点检查回答",
-      "correcting": "正在修正不符合的部分"
+      "writing": "会在您看到之前检查其答案",
+      "checking": "正在检查其答案，之后您才会看到",
+      "correcting": "正在修正其答案，之后您才会看到"
     },
     "points": "回答必须遵守的要点",
     "state": {
@@ -16498,7 +16498,8 @@
     "corrected": "已修正 {count, plural, one {一次} other {# 次}}",
     "broken": "{count, plural, one {仍有一个要点不正确} other {仍有 # 个要点不正确}}",
     "quote": "回答中：“{quote}”",
-    "unavailable": "此回答在给出前无法检查。"
+    "unavailable": "此回答在给出前无法检查。",
+    "about": "这是 Bragnan 对您请求的理解。它会先写一份草稿，逐点进行比对，并修正不符合的内容。随后您会看到一份已经检查过的答案。您通过“回答前检查”选择了此功能。"
   },
   "dislike": {
     "label": "我不喜欢这个回答",

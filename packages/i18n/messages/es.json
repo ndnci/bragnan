@@ -16484,9 +16484,9 @@
       "unavailable": "No se pudo hacer"
     },
     "doing": {
-      "writing": "Escribiendo una primera respuesta con estos puntos en mente",
-      "checking": "Comprobando la respuesta frente a cada punto",
-      "correcting": "Corrigiendo lo que no encaja"
+      "writing": "Revisará su respuesta antes de que la veas",
+      "checking": "Revisando su respuesta antes de que la veas",
+      "correcting": "Corrigiendo su respuesta antes de que la veas"
     },
     "points": "Lo que la respuesta debe respetar",
     "state": {
@@ -16498,7 +16498,8 @@
     "corrected": "corregida {count, plural, one {una vez} other {# veces}}",
     "broken": "{count, plural, one {Un punto aún no está bien} other {# puntos aún no están bien}}",
     "quote": "En la respuesta: «{quote}»",
-    "unavailable": "Esta respuesta no se pudo comprobar antes de darla."
+    "unavailable": "Esta respuesta no se pudo comprobar antes de darla.",
+    "about": "Esto es lo que Bragnan entendió de tu solicitud. Escribe un borrador, lo compara con cada punto y corrige lo que no encaja. Luego ves una respuesta, ya revisada. Elegiste esto con «Revisar antes de responder»."
   },
   "dislike": {
     "label": "No me gusta esta respuesta",

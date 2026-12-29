@@ -11,7 +11,7 @@ export function HandedBy({ by }: { by: OtherRequest | null }) {
   const t = useTranslations("together");
   if (!by) return null;
   return (
-    <p className="handed-by">
+    <p className="handed-by over-sky">
       <IconArrowForwardUp size={14} className="request-flip shrink-0" aria-hidden="true" />
       <span className="min-w-0 [overflow-wrap:anywhere]">
         {by.request

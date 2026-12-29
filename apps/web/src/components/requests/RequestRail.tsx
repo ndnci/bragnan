@@ -157,7 +157,7 @@ export function RequestRail({ current }: { current: string | null }) {
       data-behind={menuOpen || undefined}
       inert={menuOpen}
     >
-      <div className={`flex items-center gap-1 ${open ? "ps-1.5" : "flex-col"}`}>
+      <div className={`over-sky mx-0.5 flex items-center gap-1 ${open ? "" : "flex-col"}`}>
         {open && <h2 className="m-0 flex-1 text-xs font-medium text-muted">{t("title")}</h2>}
         <PrivateAmongCards />
         <AllRequests />

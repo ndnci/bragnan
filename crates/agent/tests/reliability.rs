@@ -1802,6 +1802,82 @@ async fn an_answer_cut_by_its_length_is_gone_on_with() {
     assert_eq!(w.answer(&r).await, "Half of it");
 }
 
+/// A view in the middle of which the reply is cut: the model is told where it is, and when it goes on in Markdown all
+/// the same, what is written can be read, as can one kept before answers were put right.
+#[tokio::test]
+async fn an_answer_cut_in_the_middle_of_a_view_can_be_read() {
+    const START: &str = "Two ways.\n\n```view:tabs\n{\"items\":[{\"title\":\"By train\",\"text\":\"Three ";
+    let w = world(vec![(
+        "main",
+        Box::new(|n, _| match n {
+            0 | 2 => Cut(START),
+            1 => Say("hours.\"},{\"title\":\"By car\",\"text\":\"Five hours.\"}]}\n```"),
+            _ => Say("hours.\n\n### By car\n\nFive hours."),
+        }),
+    )])
+    .await;
+    w.provider("main").await;
+    let r = w.run("how do I get there?", Reliability::NONE).await;
+    let asked = w.models.request("main", 1);
+    assert!(asked.contains("inside its block ```view:tabs"), "{asked}");
+    assert!(w.answer(&r).await.ends_with("\"Five hours.\"}]}\n```"));
+
+    let r = w.run("and again?", Reliability::NONE).await;
+    let readable = "Two ways.\n\n### By train\n\nThree hours.\n\n### By car\n\nFive hours.";
+    assert_eq!(w.answer(&r).await, readable);
+    assert_eq!(w.models.hits("main"), 4, "nothing was left to correct");
+
+    bragnan_db::sqlx::query(
+        "INSERT INTO run_events (run_id, seq, tenant_id, type, payload)
+         SELECT run_id, seq + 1000, tenant_id, type, jsonb_set(payload, '{content}', to_jsonb($2::text))
+           FROM run_events
+          WHERE run_id = $1 AND type = 'message.created' AND payload->>'role' = 'agent'",
+    )
+    .bind(r.id)
+    .bind(format!("{START}hours.\n\n### By car\n\nFive hours."))
+    .execute(w.db.system())
+    .await
+    .unwrap();
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let events = bragnan_agent::events::list_after(&mut tx, r.id, 0, 1000)
+        .await
+        .unwrap();
+    let said: Vec<_> = events
+        .iter()
+        .filter(|e| e.kind == "message.created" && e.payload["role"] == "agent")
+        .map(|e| e.payload["content"].as_str().unwrap())
+        .collect();
+    assert_eq!(said, [readable, readable]);
+}
+
+#[tokio::test]
+async fn a_conclusion_has_its_views_corrected_as_any_answer() {
+    const WRONG: &str = "So far.\n\n```view:facts\n{\"items\": [{\"label\": \"Seats\"}]}\n```";
+    const RIGHT: &str = "```view:facts\n{\"items\": [{\"label\": \"Seats\", \"value\": \"12A\"}]}\n```";
+    let w = world(vec![(
+        "m",
+        Box::new(|n, request: &Value| {
+            if request["tools"].is_array() {
+                let content = format!("Fact number {n}");
+                return Call(
+                    "remember",
+                    json!({ "content": content, "layer": "semantic", "user_stated": true }),
+                );
+            }
+            let corrects = request["messages"].to_string().contains("cannot be drawn");
+            Say(if corrects { RIGHT } else { WRONG })
+        }),
+    )])
+    .await;
+    w.provider("m").await;
+    let r = w.run("remember all of this", FIVE).await;
+    assert_eq!(r.status, "paused");
+    runs::conclude(&w.db, w.me, r.id).await.unwrap();
+    let r = w.again(&r, FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.answer(&r).await, format!("So far.\n\n{RIGHT}"));
+}
+
 #[tokio::test]
 async fn a_model_that_thought_too_long_to_answer_gets_more_room_once() {
     let room = |w: &World, n| {
