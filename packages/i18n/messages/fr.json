@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Ce navigateur ne peut pas enregistrer le micro.",
       "denied": "L’accès au micro est bloqué. Autorisez-le dans les réglages du site de votre navigateur pour parler.",
-      "unavailable": "Aucun micro n’a pu être utilisé."
+      "unavailable": "Aucun micro n’a pu être utilisé.",
+      "recognition": "La reconnaissance vocale de ce navigateur est désactivée. Sur un iPhone ou un iPad, activez la dictée dans Réglages, Général, Clavier, puis réessayez."
     },
     "empty": "Écrivez quelque chose ou joignez un fichier d’abord.",
     "tooLong": "Un message contient au plus {max, number} caractères : raccourcissez-le de {over, number}.",
@@ -234,6 +235,10 @@
       "cancel": "Annuler la saisie vocale",
       "elapsed": "Durée d’écoute",
       "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez.",
+      "opening": "Le microphone n’est pas encore ouvert. Si votre appareil vous le demande, autorisez-le. Sinon, recommencez.",
+      "quiet": "Rien n’a encore été compris. Parlez un peu plus près du microphone, ou recommencez.",
+      "again": "Recommencer",
+      "againInfo": "Ferme le microphone et l’ouvre à nouveau. Ce qui a déjà été compris est conservé.",
       "failed": "La reconnaissance vocale du navigateur n’a pas répondu. Réessayez, ou choisissez une autre voix dans les réglages."
     },
     "more": "Modèle, recherche approfondie, budget…",

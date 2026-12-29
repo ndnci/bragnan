@@ -40,10 +40,16 @@ async function dictates(page: Page, how: Recognizes) {
     }
     Object.assign(window, { SpeechRecognition: Recognition, webkitSpeechRecognition: Recognition });
   }, how);
+  // What the browser does with the voice was read already.
+  await page.route("**/demo-data.json", async (route) => {
+    const data = await (await route.fetch()).text();
+    await route.fulfill({
+      contentType: "application/json",
+      body: data.replaceAll('\\"system_told\\":false', '\\"system_told\\":true'),
+    });
+  });
   await open(page);
-  // Read once, before the first dictation.
   await mic(page).click();
-  await page.getByRole("button", { name: "Got it, listen" }).click();
 }
 
 const mic = (page: Page) => page.getByRole("button", { name: /^Voice input/ });

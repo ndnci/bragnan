@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Denna webbläsare kan inte spela in från mikrofonen.",
       "denied": "Mikrofonåtkomst är blockerad. Tillåt det i webbläsarens webbplatsinställningar för att tala.",
-      "unavailable": "Ingen mikrofon kunde användas."
+      "unavailable": "Ingen mikrofon kunde användas.",
+      "recognition": "Taligenkänningen i den här webbläsaren är avstängd. På en iPhone eller iPad slår du på Diktering under Inställningar, Allmänt, Tangentbord och försöker sedan igen."
     },
     "empty": "Skriv något eller bifoga en fil först.",
     "tooLong": "Ett meddelande kan ha högst {max, number} tecken: förkorta det med {over, number}.",
@@ -234,6 +235,10 @@
       "cancel": "Avbryt röstinmatning",
       "elapsed": "Tid som spenderats på att lyssna",
       "nothing": "Inget hördes. Kontrollera mikrofonen och försök igen.",
+      "opening": "Mikrofonen har inte öppnats än. Om enheten frågar efter den ska du tillåta den. Annars kan du börja om.",
+      "quiet": "Inget har uppfattats än. Tala lite närmare mikrofonen eller börja om.",
+      "again": "Börja om",
+      "againInfo": "Stänger mikrofonen och öppnar den en gång till. Det som redan har uppfattats behålls.",
       "failed": "Webbläsarens taligenkänning svarade inte. Försök igen eller välj en annan röst i Inställningar."
     },
     "more": "Modell, djup forskning, budget…",
