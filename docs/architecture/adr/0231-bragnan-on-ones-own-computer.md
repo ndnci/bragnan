@@ -32,7 +32,8 @@ the simple way lacked programs, the browser and voice. Other assistants are an a
   as a computer is.
 - **The account is made in the browser**, with the one-time link. Once it exists, the app connects this computer the usual way.
 - **Only its own page can ask for any of it** (`capabilities/home.json`): the window of a Bragnan has no command, and cannot install or remove anything.
-- **Its port is chosen on the computer**, the first free from 3000, and is open on this computer alone. For a phone, the app starts the way in through Tailscale
+- **Its port is chosen on the computer**, the first free from 27246 (the first letters of Bragnan on the keys of a phone: 3000 is what many programs take), and is open on
+  this computer alone. The app never shows it: this Bragnan is called "Bragnan on this computer", and a button opens it in the browser. For a phone, the app starts the way in through Tailscale
   ([ADR-0210](0210-a-way-in-without-an-open-port.md)), and opens the page where Tailscale asks to sign in: no other address said by a program is opened.
 - **Its address is `http://localhost`**, not `127.0.0.1`: browsers keep a passkey for a name, never for a number.
 - **Its disk is told the truth.** WSL says that a disk of 1 TB is free, whatever the computer has: Bragnan would never see it fill up. The disk of its Linux

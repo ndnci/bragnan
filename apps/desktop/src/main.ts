@@ -67,6 +67,7 @@ async function draw() {
       onclick,
     });
   const trouble = mine.trouble || look.trouble;
+  const unopened = look.waiting?.page ?? look.here.page;
   const shown =
     trouble !== null &&
     trouble !== "" &&
@@ -74,7 +75,7 @@ async function draw() {
       "div",
       { class: "alert", role: "alert" },
       make("p", {}, t(`errors.${trouble}`)),
-      trouble === "browser" && look.waiting && make("code", {}, look.waiting.page),
+      trouble === "browser" && unopened !== null && make("code", {}, unopened),
     );
   // An update that failed says so where it was asked for, not among the instances.
   const ofUpdate = look.newer !== null && (trouble ?? "").startsWith("update");
@@ -133,7 +134,7 @@ async function draw() {
         make("p", { role: "status" }, t("home.waiting", { host: look.waiting.host })),
         alert,
         form(t("home.code"), "", "code", t("home.useCode"), "use_code"),
-        button(t("home.again"), () => void run("connect", { address: mine.address }), "", "connect"),
+        button(t("home.again"), () => void run("connect", { address: look.waiting?.address }), "", "connect"),
         button(t("home.cancel"), () => void run("cancel")),
       );
     return make(

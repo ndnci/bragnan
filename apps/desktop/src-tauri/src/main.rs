@@ -166,6 +166,7 @@ fn main() {
             here::here_restart,
             here::here_later,
             here::here_account,
+            here::here_open,
             here::here_start,
             here::here_copy,
             here::here_remove,

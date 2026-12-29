@@ -9,7 +9,7 @@ mod windows;
 
 use std::collections::VecDeque;
 use std::fs::{self, File, OpenOptions};
-use std::io::{BufRead as _, BufReader, Write as _};
+use std::io::{BufRead as _, BufReader, Read as _, Seek as _, SeekFrom, Write as _};
 use std::net::{Ipv4Addr, TcpListener};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
@@ -23,13 +23,16 @@ use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Manager as _, Url};
 use tauri_plugin_autostart::ManagerExt as _;
 
-use crate::desk::{Desk, held};
+use crate::desk::{Desk, held, host};
 use crate::home::{self, Trouble};
+use crate::texts::text;
 use crate::{tray, window};
 use installer::Line;
 
 /// Where the installer puts Bragnan, in its own Linux or in this one.
 const FOLDER: &str = "/opt/bragnan";
+/// The first letters of Bragnan on the keys of a phone. 3000 is what many programs take.
+const PORT: u16 = 27246;
 const GB: u64 = 1 << 30;
 /// What Bragnan needs free, in GB.
 const LEAST_FREE: u64 = 15;
@@ -144,6 +147,25 @@ struct Kept {
     room: u64,
     /// The address for the person's other devices, once there is one.
     outside: Option<String>,
+    /// Removed, and what it held is still on this system: it can be installed again on it.
+    left: bool,
+}
+
+impl Kept {
+    /// Whether what is on this system, if anything is, was put there by this app.
+    fn own(&self) -> bool {
+        self.left || self.stage != Stage::None
+    }
+
+    /// Windows and a Mac delete it all; on Linux what it held stays, and is found again where it was.
+    fn removed(&self, system: System) -> Self {
+        let left = system == System::Linux;
+        Self {
+            left,
+            port: if left { self.port } else { 0 },
+            ..Self::default()
+        }
+    }
 }
 
 /// What the page shows.
@@ -180,6 +202,8 @@ pub struct Look {
     /// What the last copy was written to.
     copy: Option<PathBuf>,
     said: Option<String>,
+    /// What no browser opened: the person opens it.
+    page: Option<String>,
 }
 
 /// What this computer has for it.
@@ -201,6 +225,7 @@ pub struct Here {
     kept: Mutex<Kept>,
     now: Mutex<Now>,
     link: Mutex<Option<(String, Instant)>>,
+    page: Mutex<Option<String>>,
     copy: Mutex<Option<PathBuf>>,
     /// What the program that failed last said, when Bragnan itself goes on.
     trouble: Mutex<Option<String>>,
@@ -229,6 +254,7 @@ impl Here {
             kept: Mutex::new(kept),
             now: Mutex::new(now),
             link: Mutex::default(),
+            page: Mutex::default(),
             copy: Mutex::default(),
             trouble: Mutex::default(),
             busy: AtomicBool::new(false),
@@ -247,6 +273,7 @@ impl Here {
             choices: kept.choices,
             copy: held(&self.copy).clone(),
             said: held(&self.trouble).clone(),
+            page: held(&self.page).clone(),
         }
     }
 
@@ -283,6 +310,30 @@ impl Here {
     }
 }
 
+/// What a person reads for a Bragnan: the one of this computer has a name, and any other its address.
+pub fn name(app: &AppHandle, url: &str) -> String {
+    match Url::parse(url) {
+        Ok(base) if app.state::<Here>().at(&base) => text("here.yours"),
+        _ => host(url),
+    }
+}
+
+/// The title of its window.
+pub fn title(app: &AppHandle, base: &Url) -> String {
+    if app.state::<Here>().at(base) {
+        "Bragnan".to_owned()
+    } else {
+        format!("Bragnan, {}", host(base.as_str()))
+    }
+}
+
+/// Whether there is a Bragnan here that this app is not connected to, which it can propose without asking for an address.
+pub fn apart(app: &AppHandle) -> bool {
+    let here = app.state::<Here>();
+    let connected = |s: &bragnan_paired::store::Session| Url::parse(&s.url).is_ok_and(|url| here.at(&url));
+    here.installed() && !app.state::<Desk>().sessions().iter().any(connected)
+}
+
 /// By its name: a browser keeps no passkey for a number.
 fn address(port: u16) -> String {
     format!("http://localhost:{port}")
@@ -295,17 +346,48 @@ fn ours(url: &Url, port: u16) -> bool {
         && url.port_or_known_default() == Some(port)
 }
 
+/// Opens a page in the browser. When there is none, the page is shown, for the person to open it.
+fn browse(app: &AppHandle, page: String) -> Result<(), Trouble> {
+    let opened = open::that_detached(&page).is_ok();
+    *held(&app.state::<Here>().page) = (!opened).then_some(page);
+    if opened { Ok(()) } else { Err("browser") }
+}
+
 fn set(app: &AppHandle, now: Now) {
     *held(&app.state::<Here>().now) = now;
     window::changed(app);
     tray::refresh(app);
 }
 
+/// Whether the system was not given the person's agreement: Windows says it itself, `pkexec` with a code for a window that
+/// is closed and another for a refusal, which depends on the desktop.
+fn declined(system: System, code: Option<i32>) -> bool {
+    match system {
+        System::Linux => matches!(code, Some(126 | 127)),
+        _ => code == Some(126),
+    }
+}
+
+/// The last words of a program that only complained, from where it began in the log.
+fn complaint(log: &Path, begins: u64) -> Option<String> {
+    let mut file = File::open(log).ok()?;
+    file.seek(SeekFrom::Start(begins)).ok()?;
+    let mut bytes = Vec::new();
+    file.read_to_end(&mut bytes).ok()?;
+    let text = String::from_utf8_lossy(&bytes);
+    text.lines()
+        .map(str::trim)
+        .rfind(|line| !line.is_empty() && !line.contains("#token="))
+        .map(str::to_owned)
+}
+
+fn is_free(port: u16) -> bool {
+    TcpListener::bind((Ipv4Addr::LOCALHOST, port)).is_ok()
+}
+
 /// The first port that nothing uses here: the Linux of Windows and of a Mac does not see what runs beside it.
 fn free_port() -> u16 {
-    (3000..3100)
-        .find(|port| TcpListener::bind((Ipv4Addr::LOCALHOST, *port)).is_ok())
-        .unwrap_or(3000)
+    (PORT..PORT + 100).find(|port| is_free(*port)).unwrap_or(PORT)
 }
 
 /// What the page names, in order.
@@ -364,6 +446,7 @@ impl Job {
     fn run(&self, mut command: Command, reads: Option<&[u8]>) -> Result<(), Stop> {
         let mut log = self.app.state::<Here>().log()?;
         writeln!(log, "\n$ {command:?}").ok();
+        let begins = log.metadata().map_or(0, |m| m.len());
         command
             .stdin(if reads.is_some() {
                 Stdio::piped()
@@ -392,7 +475,9 @@ impl Job {
                 match installer::read(text) {
                     Line::Part(part) => self.part(part),
                     Line::Link(link) if link.starts_with(TAILSCALE) => {
-                        open::that_detached(link).ok();
+                        if let Err(code) = browse(&self.app, link.to_owned()) {
+                            window::trouble(&self.app, code);
+                        }
                     }
                     Line::Address(address) => {
                         let outside = address.starts_with("https://").then(|| address.to_owned());
@@ -423,13 +508,16 @@ impl Job {
             return Ok(());
         }
         Err(Stop {
-            why: if ended.code() == Some(126) {
+            why: if declined(SYSTEM, ended.code()) {
                 "here_declined"
             } else {
                 "here"
             },
             // The problem says more than the "1 problem above" that ends it.
-            said: problem.or(stopped).or_else(|| last.pop_back()),
+            said: problem
+                .or(stopped)
+                .or_else(|| last.pop_back())
+                .or_else(|| complaint(&self.app.state::<Here>().folder.join("here.log"), begins)),
         })
     }
 
@@ -534,17 +622,17 @@ fn room(free_gb: Option<u64>) -> u64 {
     free_gb.map_or(60, |gb| gb.saturating_sub((gb / 10).max(5)).max(LEAST_FREE))
 }
 
-fn needs() -> Needs {
+fn needs(own: bool) -> Needs {
     let home = home_folder();
     let place = if SYSTEM == System::Linux {
         Path::new("/var/lib")
     } else {
         &home
     };
-    enough(SYSTEM, memory(), free(place), there_already())
+    enough(SYSTEM, memory(), free(place), there_already() && !own)
 }
 
-/// Bragnan was installed here by hand: it is left alone.
+/// One that this app did not install is left alone.
 fn there_already() -> bool {
     SYSTEM == System::Linux && Path::new(FOLDER).exists()
 }
@@ -572,8 +660,9 @@ fn enough(system: System, memory_gb: Option<u64>, free_gb: Option<u64>, already:
 }
 
 #[tauri::command]
-pub async fn here_needs() -> Result<Needs, Trouble> {
-    tauri::async_runtime::spawn_blocking(needs)
+pub async fn here_needs(app: AppHandle) -> Result<Needs, Trouble> {
+    let own = held(&app.state::<Here>().kept).own();
+    tauri::async_runtime::spawn_blocking(move || needs(own))
         .await
         .map_err(|_| "unknown")
 }
@@ -606,7 +695,8 @@ pub fn here_install(app: AppHandle, choices: Option<Choices>) -> Result<(), Trou
         if let Some(choices) = choices {
             k.choices = choices;
         }
-        if k.port == 0 {
+        // Of one that was removed, another program may have taken the port since.
+        if k.port == 0 || (k.stage == Stage::None && !is_free(k.port)) {
             k.port = free_port();
         }
         if k.room == 0 {
@@ -686,7 +776,7 @@ pub async fn here_account(app: AppHandle) -> Result<(), Trouble> {
     if !ours {
         return Err("unknown");
     }
-    open::that_detached(link).map_err(|_| "browser")
+    browse(&app, link)
 }
 
 /// The account is asked for in the browser. Once it is made, this computer is connected.
@@ -778,6 +868,17 @@ fn start(app: &AppHandle) {
         }
         set(&here, Now::Stopped);
     });
+}
+
+/// For who prefers their browser to the window of the app.
+#[tauri::command]
+pub fn here_open(app: AppHandle) -> Result<(), Trouble> {
+    let here = app.state::<Here>();
+    if *held(&here.now) != Now::Running {
+        return Err("unknown");
+    }
+    let page = address(held(&here.kept).port);
+    browse(&app, page)
 }
 
 #[tauri::command]
@@ -1006,7 +1107,7 @@ pub fn here_remove(app: AppHandle) -> Result<(), Trouble> {
             }
         }
         let port = held(&here.kept).port;
-        here.keep(|k| *k = Kept::default())?;
+        here.keep(|k| *k = k.removed(SYSTEM))?;
         *held(&here.link) = None;
         // It cannot be told: it is not there any more.
         for session in app.state::<Desk>().sessions() {
@@ -1090,6 +1191,40 @@ mod tests {
         *held(&again.now) = Now::Running;
         assert!(!again.is(&url("http://localhost:3001"), &Now::Starting));
         fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[test]
+    fn one_that_was_removed_can_come_back() {
+        let kept = Kept {
+            stage: Stage::Installed { account: true },
+            port: 27250,
+            outside: Some("https://a.example".to_owned()),
+            ..Kept::default()
+        };
+        assert!(kept.own() && !Kept::default().own());
+        let removed = kept.removed(System::Linux);
+        assert!(removed.own(), "its data is still in /opt/bragnan");
+        assert_eq!(
+            (removed.port, removed.outside, removed.stage),
+            (27250, None, Stage::None)
+        );
+        assert_eq!(kept.removed(System::Windows), Kept::default());
+    }
+
+    #[test]
+    fn a_refusal_is_told_from_a_failure() {
+        assert!(declined(System::Windows, Some(126)) && !declined(System::Windows, Some(127)));
+        assert!(declined(System::Linux, Some(126)) && declined(System::Linux, Some(127)));
+        assert!(!declined(System::Linux, Some(1)) && !declined(System::Linux, None));
+    }
+
+    #[test]
+    fn a_program_that_only_complained_is_heard() {
+        let log = std::env::temp_dir().join(format!("bragnan-desktop-log-{}", std::process::id()));
+        fs::write(&log, "before\n$ it\nNo space left on device\n\n").unwrap();
+        assert_eq!(complaint(&log, 12).as_deref(), Some("No space left on device"));
+        assert_eq!(complaint(&log, 400), None);
+        fs::remove_file(&log).unwrap();
     }
 
     #[test]

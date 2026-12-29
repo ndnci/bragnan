@@ -4,8 +4,9 @@ use std::process::Command;
 
 use super::{FOLDER, Stop};
 
-/// Reads the installer into a file of the administrator, which nobody else can change, and runs it.
-const WITH_SCRIPT: &str = r#"umask 077; f="$(mktemp)" && cat >"$f" && bash "$f" "$@" </dev/null; r=$?; rm -f "$f"; [ "$r" != 126 ] || r=1; exit "$r""#;
+/// Reads the installer into a file of the administrator, which nobody else can change, and runs it. 126 and 127 are
+/// left to `pkexec`, for a refusal.
+const WITH_SCRIPT: &str = r#"umask 077; f="$(mktemp)" && cat >"$f" && bash "$f" "$@" </dev/null; r=$?; rm -f "$f"; [ "$r" -lt 126 ] || r=1; exit "$r""#;
 
 /// A backup, then the last one and the key of the vault, in one archive on its output.
 const COPY: &str = r#"set -e; cd "$1"; bash ./install.sh backup --yes >&2; last="$(ls -t backups | grep -E '^bragnan-[A-Za-z0-9]+\.tar(\.age)?$' | head -n 1)"; exec tar -cf - "backups/$last" "backups/$last.sha256" secrets/master.key"#;

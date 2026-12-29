@@ -73,7 +73,7 @@ export function before({ look, t, button, run, again, alert }: With): HTMLElemen
     make("p", {}, t("here.what")),
     make("p", {}, t(`here.how.${here.system}`)),
     here.system === "mac" && make("p", { class: "careful" }, t("here.trial")),
-    make("p", {}, t("here.on")),
+    make("p", {}, t(here.system === "linux" ? "here.onLinux" : "here.on")),
     needs !== null &&
       needs.memory_gb !== null &&
       needs.free_gb !== null &&
@@ -195,7 +195,7 @@ export function state({ look, t, button, run, again, alert }: With): HTMLElement
       );
     const line = {
       starting: () => t("here.starting"),
-      running: () => t("here.running", { address: here.address }),
+      running: () => t("here.running"),
       stopped: () => t("here.stopped"),
       copying: () => t("here.copying"),
       opening: () => t("here.phoneOpening"),
@@ -211,6 +211,11 @@ export function state({ look, t, button, run, again, alert }: With): HTMLElement
       alert !== false && said(here.said),
       here.outside !== null && make("p", {}, t("here.phoneAt", { address: here.outside })),
       here.copy !== null && make("p", {}, t("here.copied", { path: here.copy })),
+      on &&
+        look.apart &&
+        look.waiting === null &&
+        button(t("home.connect"), () => void run("connect", { address: here.address }), "main", "connect"),
+      on && button(t("here.browser"), () => void run("here_open")),
       now.is === "stopped" && button(t("here.start"), () => void run("here_start"), "main", "here_start"),
       on &&
         mine.phone &&

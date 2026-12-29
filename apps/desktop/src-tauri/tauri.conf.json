@@ -37,6 +37,7 @@
     ],
     "linux": {
       "deb": {
+        "depends": ["desktop-file-utils", "xdg-utils"],
         "desktopTemplate": "linux.desktop",
         "section": "utils",
         "files": {
@@ -44,6 +45,7 @@
         }
       },
       "rpm": {
+        "depends": ["desktop-file-utils", "xdg-utils"],
         "desktopTemplate": "linux.desktop",
         "files": {
           "/usr/share/metainfo/com.bragnan.desktop.metainfo.xml": "linux.metainfo.xml"

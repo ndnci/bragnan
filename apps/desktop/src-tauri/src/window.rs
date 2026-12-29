@@ -13,7 +13,7 @@ use tauri::{
     AppHandle, Emitter as _, Manager as _, Url, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent,
 };
 
-use crate::desk::{Desk, held, host};
+use crate::desk::{Desk, held};
 use crate::texts::{TEXTS, text};
 use crate::{here, notes, phrase};
 
@@ -297,7 +297,7 @@ fn build(app: &AppHandle, id: &str, base: &Url, shown: bool) -> Result<WebviewWi
     let (word, whose) = (secret.clone(), id.to_owned());
     let (here, links) = (base.clone(), app.clone());
     let builder = WebviewWindowBuilder::new(app, label(id), WebviewUrl::App(WAITING.into()))
-        .title(format!("Bragnan, {}", host(base.as_str())))
+        .title(here::title(app, base))
         .inner_size(1200.0, 820.0)
         .min_inner_size(360.0, 480.0)
         .visible(shown)
@@ -436,7 +436,7 @@ fn free(folder: &Path, wanted: &Path) -> PathBuf {
 pub fn signed_out(app: &AppHandle, id: &str) {
     let desk = app.state::<Desk>();
     let url = desk.store(id).and_then(|s| s.load()).map(|s| s.url).ok();
-    let name = url.as_deref().map(host).unwrap_or_default();
+    let name = url.as_deref().map(|url| here::name(app, url)).unwrap_or_default();
     *held(&desk.closed) = url;
     leave(app, id);
     notes::signed_out(app, &name);

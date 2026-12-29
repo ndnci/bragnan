@@ -22,7 +22,7 @@ it("explains a shortcut that does not work", () => {
 
 it("tells one question from the next", () => {
   const offered = { host: "a.example", fingerprint: "SHA256:x" };
-  const waiting = { host: "a.example", page: "https://a.example/connect" };
+  const waiting = { host: "a.example", address: "https://a.example", page: "https://a.example/connect" };
   const all = [
     { offered: null, waiting: null },
     { offered: null, waiting },

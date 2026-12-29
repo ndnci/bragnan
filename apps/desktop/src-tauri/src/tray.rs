@@ -6,7 +6,7 @@ use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent}
 use tauri::{AppHandle, Manager as _, Wry};
 use tauri_plugin_dialog::{DialogExt as _, MessageDialogButtons};
 
-use crate::desk::{Desk, held, host};
+use crate::desk::{Desk, held};
 use crate::texts::{filled, text};
 use crate::{here, phrase, shortcut, window, work};
 
@@ -90,7 +90,7 @@ fn menu(app: &AppHandle) -> Result<Menu<Wry>> {
     for s in &sessions {
         let name = match sessions.len() {
             1 => text("tray.open"),
-            _ => host(&s.url),
+            _ => here::name(app, &s.url),
         };
         menu = menu.text(format!("{OPEN}{}", s.instance_id), name);
     }

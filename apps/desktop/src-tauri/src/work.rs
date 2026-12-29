@@ -29,10 +29,10 @@ use time::format_description::well_known::Rfc3339;
 use tokio::sync::oneshot;
 use uuid::Uuid;
 
-use crate::desk::{Desk, held, host};
+use crate::desk::{Desk, held};
 use crate::home::{Trouble, computer_name};
 use crate::texts::{filled, text};
-use crate::{band, notes, screen, tray, window};
+use crate::{band, here, notes, screen, tray, window};
 
 pub static COMPUTER: Program = Program {
     agent: concat!("bragnan-desktop-computer/", env!("CARGO_PKG_VERSION")),
@@ -370,7 +370,7 @@ async fn serve(app: AppHandle, id: String, store: Store, folder: PathBuf) {
                 let here = Here {
                     app: app.clone(),
                     id: id.clone(),
-                    host: host(&session.url),
+                    host: here::name(&app, &session.url),
                     last: Mutex::default(),
                 };
                 let computer = match Computer::open(&folder, known, here) {
@@ -390,7 +390,7 @@ async fn serve(app: AppHandle, id: String, store: Store, folder: PathBuf) {
                             &app,
                             None,
                             &text("notes.workClosed"),
-                            &filled("notes.workClosedBody", "host", &host(&session.url)),
+                            &filled("notes.workClosedBody", "host", &here::name(&app, &session.url)),
                         );
                         break None;
                     }
@@ -627,7 +627,7 @@ pub fn work(app: AppHandle, id: String) -> Result<Look, Trouble> {
     let changed = journal.as_ref().is_none_or(|j| j.broken.is_some());
     let gone = journal.as_ref().map_or(0, |j| j.gone);
     Ok(Look {
-        host: host(&session.url),
+        host: here::name(&app, &session.url),
         on: store.load().is_ok(),
         connected: held(&works.served).get(&id).is_some_and(|s| s.computer.is_some()),
         paused: follow::paused(&folder),

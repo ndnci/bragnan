@@ -16,6 +16,7 @@ fn main() {
         "here_restart",
         "here_later",
         "here_account",
+        "here_open",
         "here_start",
         "here_copy",
         "here_remove",

@@ -16,7 +16,7 @@ Your Bragnan can live on your own Mac, with no server to rent.
 
 - **Bragnan answers while your Mac is on.** Asleep or turned off, it answers nobody. An automation missed meanwhile does what you chose for it: skipped, or done
   when the Mac is back ([Automations](automations.md)). For an assistant that never sleeps, take a [server](install.md).
-- **Nobody else reaches it**: its address, `http://localhost:3000`, opens on this Mac only.
+- **Nobody else reaches it**: it opens on this Mac only.
 
 There are two ways:
 

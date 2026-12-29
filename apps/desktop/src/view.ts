@@ -7,11 +7,13 @@ export type Look = {
   texts: Texts;
   version: string;
   here: Here;
+  /** The Bragnan of this computer is not among the instances. */
+  apart: boolean;
   /** A later version is out. */
   newer: string | null;
   instances: { id: string; host: string }[];
   /** The browser is open on this one. */
-  waiting: { host: string; page: string } | null;
+  waiting: { host: string; address: string; page: string } | null;
   /** A link that nobody here asked for. */
   offered: { host: string; fingerprint: string | null } | null;
   /** Just connected: whether it may also work on this computer is asked. */
@@ -50,6 +52,7 @@ export type Here = {
     | { is: "copying" | "opening" | "removing" }
     | { is: "installing"; part: string; parts: string[] }
     | { is: "failed"; why: string; said: string | null };
+  /** Where this app and the browsers of this computer find it. */
   address: string;
   /** The address for the person's other devices. */
   outside: string | null;
@@ -57,6 +60,8 @@ export type Here = {
   /** Where the last copy is. */
   copy: string | null;
   said: string | null;
+  /** What no browser opened: the person opens it. */
+  page: string | null;
 };
 
 export type Needs = {
