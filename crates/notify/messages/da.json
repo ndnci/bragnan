@@ -132,6 +132,35 @@
   "phone_title": "Din assistent spørger din telefon",
   "limit_title": "En anmodning nåede sin grænse",
   "limit_body": "“{request}” er sat på pause med alt, hvad den fandt. Giv den mere, eller spørg efter, hvad den har indtil videre.",
+  "stopped": {
+    "at": {
+      "max_steps": "Jeg stoppede ved grænsen for trin i én anmodning.",
+      "max_tool_calls": "Jeg stoppede ved grænsen for handlinger i én anmodning.",
+      "budget_exceeded": "Jeg stoppede ved grænsen for tokens i én anmodning.",
+      "loop_detected": "Jeg kørte i ring, så jeg stoppede.",
+      "no_progress": "Flere handlinger i træk mislykkedes, så jeg stoppede.",
+      "time_limit": "Jeg stoppede på det tidspunkt, denne anmodning blev givet.",
+      "request_budget": "Jeg stoppede på budgettet, denne anmodning blev givet.",
+      "cost_unknown": "Jeg stoppede: denne anmodning har et budget, og hvad dens model koster er ikke kendt."
+    },
+    "go_on": "Bed mig om at fortsætte, hvis du har brug for mere.",
+    "spending": "Jeg stoppede, før jeg overskred en forbrugsgrænse: {budget}. {raise}",
+    "budgets": {
+      "instance": "budgettet for denne instans",
+      "workspace": "budgettet for dette område",
+      "agent": "budgettet for din assistent",
+      "role": "budgettet for din rolle",
+      "request": "det højeste, din rolle tillader, at én anmodning må koste",
+      "own": "dit budget"
+    },
+    "periods": {
+      "day": "pr. dag",
+      "week": "pr. uge",
+      "month": "pr. måned"
+    },
+    "raise_role": "En administrator kan hæve det under Administration, Roller.",
+    "raise_own": "Det kan hæves under Min Bragnan, Budgetter."
+  },
   "api_title": "{name}: en forbindelse venter på din godkendelse",
   "api_body": "Din assistent foreslår at oprette forbindelse. Læs, hvor din nøgle ville blive brugt, vælg den, og godkend eller afvis.",
   "copy_title": "Kopien fra {name} sidder fast",
@@ -141,6 +170,35 @@
   "script_body": "Læs det i Automatiseringer, med de sider, det kan nå, og godkend det derefter eller ej.",
   "automation_proposal_title": "{name}: en ændring er foreslået",
   "automation_list_gone": "Listen, hvor den placerer sine opgaver, blev slettet, så den fejler hver gang. Dens opgaver kan i stedet gå til din indbakke.",
+  "automation": {
+    "failed": "Denne kørsel mislykkedes: {reason}.",
+    "failed_somehow": "Denne kørsel mislykkedes. Historikken siger mere, og Bragnan kan reparere den derfra.",
+    "budget": "Dets budget for måneden er brugt: det starter igen næste måned, eller når du giver det mere.",
+    "paused": "Det mislykkedes for mange gange i træk, så det er sat på pause. Reparer det, eller genoptag det under Automatiseringer.",
+    "stopped": "Det stoppede ved en grænse. Åbn anmodningen for at bede om resten, eller lad denne automatisering overskride grænserne i dens indstillinger.",
+    "reasons": {
+      "budget": "månedligt budget nået",
+      "feature_off": "morgenbriefingen er slået fra på denne instans",
+      "rate_limited": "for mange kørsler denne time",
+      "role": "din rolle tillader det ikke længere",
+      "failed": "Bragnans kørsel mislykkedes",
+      "not_approved": "program ikke godkendt",
+      "script_error": "programmet stoppede på grund af en fejl",
+      "script_timeout": "programmet tog for lang tid",
+      "script_killed": "programmet brugte for meget hukommelse",
+      "result_invalid": "dets resultat kunne ikke læses",
+      "wake_limit": "daglig grænse for vækninger nået",
+      "wake_not_allowed": "dette program må ikke vække Bragnan",
+      "internet_off": "sandkassen har ingen internetadgang",
+      "no_sandbox": "ingen kodesandkasse på denne instans",
+      "no_workshop": "værkstedet er slået fra på denne instans",
+      "interrupted": "serveren stoppede før dens afslutning",
+      "sandbox_unavailable": "sandkassen kunne ikke nås",
+      "script_invalid": "sandkassen afviste programmet",
+      "forbidden": "ikke tilladt på denne instans",
+      "state_too_large": "det gemte for mange data"
+    }
+  },
   "nothing_new": "Intet nyt.",
   "views": {
     "yes": "Ja",

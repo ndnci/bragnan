@@ -57,31 +57,42 @@ pub struct Subject {
     #[serde(with = "time::serde::rfc3339::option")]
     pub last_at: Option<OffsetDateTime>,
     pub last_title: Option<String>,
-    /// The start of the latest message's text, for a preview line.
+    /// The start of the latest message's text, for a preview line: its words, without any mark.
     pub last_body: Option<String>,
+    #[serde(skip)]
+    last_kind: Option<String>,
 }
 
 const SELECT: &str = "SELECT s.id, s.key, COALESCE(a.name, s.name) AS name, a.id AS automation_id, a.purpose,
         s.delivery, s.digest_hour,
         (SELECT count(*) FROM notifications n WHERE n.subject_id = s.id AND n.read_at IS NULL) AS unread,
         (SELECT count(*) FROM notifications n WHERE n.subject_id = s.id) AS total,
-        l.created_at AS last_at, l.title AS last_title, left(l.body, 200) AS last_body
+        l.created_at AS last_at, l.title AS last_title, left(l.body, 400) AS last_body, l.kind AS last_kind
     FROM subjects s
     LEFT JOIN automations a ON a.id::text = substr(s.key, 12) AND s.key LIKE 'automation:%'
-    LEFT JOIN LATERAL (SELECT n.title, n.body, n.created_at FROM notifications n WHERE n.subject_id = s.id
+    LEFT JOIN LATERAL (SELECT n.kind, n.title, n.body, n.created_at FROM notifications n WHERE n.subject_id = s.id
                        ORDER BY n.created_at DESC LIMIT 1) l ON true
     WHERE s.user_id = app_user()";
+
+/// The preview line, as it is read.
+fn previewed(mut s: Subject) -> Subject {
+    if let (Some(kind), Some(body)) = (&s.last_kind, &s.last_body) {
+        s.last_body = Some(crate::clip(crate::plain(kind, body, false).trim(), 200));
+    }
+    s
+}
 
 /// The caller's subjects that hold messages (and Reminders once a reminder is set), the most
 /// recent first.
 pub async fn list(tx: &mut Tx) -> Result<Vec<Subject>, Error> {
-    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+    let all: Vec<Subject> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "{SELECT} AND (EXISTS (SELECT 1 FROM notifications n WHERE n.subject_id = s.id) OR s.key = 'reminders')
          ORDER BY l.created_at DESC NULLS LAST, s.id LIMIT 300"
     )))
     .fetch_all(&mut **tx)
     .await
-    .map_err(db_err)
+    .map_err(db_err)?;
+    Ok(all.into_iter().map(previewed).collect())
 }
 
 /// One of the caller's subjects (not found for anyone else's).
@@ -91,6 +102,7 @@ pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Subject, Error> {
         .fetch_optional(&mut **tx)
         .await
         .map_err(db_err)?
+        .map(previewed)
         .ok_or_else(Error::not_found)
 }
 

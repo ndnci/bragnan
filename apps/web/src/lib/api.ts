@@ -3205,6 +3205,21 @@ export function useSetAutomationPaused() {
   });
 }
 
+/** Whether it goes on past the limits the instance sets for one request (ADR-0244). */
+export function useSetAutomationPastLimits() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, on }: { id: string; on: boolean }) =>
+      unwrap(
+        api.PUT("/api/v1/automations/{id}/past-limits", {
+          params: { path: { id } },
+          body: { past_limits: on },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
 export function useRunAutomation() {
   const qc = useQueryClient();
   return useMutation({

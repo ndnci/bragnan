@@ -2154,7 +2154,9 @@
         "comment_about": "Riguardo a queste parole",
         "comment": "Commento",
         "comment_answered": "Risponde a questo commento",
-        "comment_settled": "Segna come risolto"
+        "comment_settled": "Segna come risolto",
+        "past_limits_on": "Prosegue oltre i limiti di una richiesta",
+        "past_limits_off": "Si ferma ai limiti di una richiesta"
       },
       "oneByOne": "Rispondi uno per uno",
       "together": "Rispondi a tutti insieme ({count})",
@@ -2381,7 +2383,8 @@
       "no_progress": "Diverse azioni di seguito non sono riuscite, quindi mi sono fermato.",
       "time_limit": "Mi sono fermato al momento in cui è stata data questa richiesta.",
       "request_budget": "Mi sono fermato al budget con cui è stata data questa richiesta.",
-      "cost_unknown": "Mi sono fermato: questa richiesta ha un budget, e il costo del suo modello non è noto."
+      "cost_unknown": "Mi sono fermato: questa richiesta ha un budget, e il costo del suo modello non è noto.",
+      "spending_limit": "Mi sono fermato prima di superare un limite di spesa."
     },
     "goOn": "Continua",
     "goOnLabel": "Modi per continuare",
@@ -3386,7 +3389,7 @@
     "title": "Quando una richiesta raggiunge un limite",
     "about": "L'istanza limita ciò che una richiesta può usare: passaggi, azioni, token e tempo. A un limite, una richiesta ti aspetta con ciò che ha trovato. Può anche andare avanti da sola, in modo che un lavoro lungo finisca senza di te.",
     "label": "Lascia che una richiesta proceda da sola",
-    "help": "Ogni volta, può usare altrettanto, quindi può costare di più. I budget la fermano comunque, così come il tempo che le hai dato. Dopo l'ultima volta, ti aspetta; un'automazione termina con ciò che ha.",
+    "help": "Ogni volta può usarne altrettanto, quindi può costare di più. I budget lo fermano comunque, e anche il tempo che gli hai dato. Dopo l'ultima volta aspetta te; un'automazione termina con ciò che ha. Un'automazione e il riepilogo del mattino hanno una scelta propria, nelle loro impostazioni.",
     "off": "No, mi aspetta",
     "times": "{count, plural, one {Una volta per richiesta} other {Fino a # volte per richiesta}}",
     "capped": "Un amministratore consente al massimo {count, plural, one {una volta} other {# volte}}.",
@@ -4537,7 +4540,8 @@
       "stop": "Smetti di ricordarmelo",
       "stopped": "Niente più promemoria su questo.",
       "start": "Ricordamelo di nuovo"
-    }
+    },
+    "openRequest": "Apri la richiesta"
   },
   "notificationSettings": {
     "test": "Invia una prova",
@@ -4825,11 +4829,8 @@
       "title": "Cronologia delle esecuzioni",
       "empty": "Ancora nessuna esecuzione.",
       "spent": "Questo mese: {spent} su {budget}",
-      "when": "Quando",
       "cause": "Avviata da",
-      "status": "Esito",
       "cost": "Costo",
-      "actions": "Azioni",
       "retry": "Riprova",
       "cancel": "Annulla",
       "causes": {
@@ -4889,7 +4890,9 @@
         "nothing": "niente di nuovo",
         "notify": "ti ha avvisato",
         "wake": "ha svegliato Bragnan"
-      }
+      },
+      "openRequest": "Apri la richiesta",
+      "goPast": "Lascialo andare oltre i limiti"
     },
     "byAgentInfo": "Il tuo assistente ha creato questa automazione. Puoi modificarla o eliminarla come le tue.",
     "pausedInfo": "Non viene eseguita finché non la riattivi.",
@@ -5108,6 +5111,11 @@
       "offInfo": "{service} è disattivato in Il mio Bragnan, Altre app: nulla avvierà questa automazione finché non sarà riattivato.",
       "noAnswer": "Nessuna risposta dal servizio",
       "againInfo": "Bragnan riprova, sempre meno spesso, poi mette in pausa l'automazione e te lo comunica."
+    },
+    "pastLimits": {
+      "label": "Va oltre i limiti di una richiesta",
+      "help": "A un limite di passaggi, azioni, token o tempo, prosegue da solo, {count, plural, one {una volta} other {fino a # volte}}, invece di fermarsi con ciò che ha: nessuno è lì per dargliene di più. Ogni volta può usarne altrettanto, quindi può costare di più. I budget lo fermano comunque.",
+      "forbidden": "Un amministratore ha deciso che nessuna richiesta va oltre un limite. Si ferma lì, con ciò che ha."
     }
   },
   "files": {
@@ -12980,8 +12988,8 @@
       "confirm_credential": "Dice com’è andata un’iscrizione: il nuovo accesso resta nella tua cassaforte se è riuscita e viene tolto se il sito l’ha rifiutata.",
       "create_automation": "Imposta qualcosa che accade senza di te: secondo una pianificazione, una volta a una data, quando un'attività viene creata, completata o assegnata, quando scrivi certe parole a Bragnan, o quando accade qualcosa in un servizio che hai collegato. Può quindi chiedere qualcosa a Bragnan, aggiungere un'attività o avvisarti. Approvi ogni automazione prima che inizi.",
       "read_automation": "Legge una delle tue automazioni: le sue impostazioni, il suo programma, come sono terminate le sue ultime esecuzioni, cosa hanno risposto o stampato, e la modifica che attende la tua risposta. Non modifica nulla.",
-      "change_automation": "Modifica il nome, la richiesta, l'orario o le parole di un'automazione, sia che tu senta solo ciò che è nuovo, o che venga messa in pausa e riattivata. Vedi com'era e cosa diventa, e approvi ogni modifica prima che venga effettuata. Non approva mai un programma e non accetta mai per te una modifica che Bragnan propone.",
-      "set_morning_brief": "Imposta l'ora e i giorni del tuo riepilogo mattutino, cosa controlla (calendario, attività, promemoria, email, la posta in arrivo di Bragnan) e cosa vuoi in più, o lo mette in pausa. Ce n'è uno per ogni persona. Approvi ogni modifica prima che venga applicata, e ogni riepilogo è una richiesta al tuo modello. Non rimuove mai il tuo riepilogo o la sua cronologia: lo fai tu nella sua schermata.",
+      "change_automation": "Cambia il nome, la richiesta, l'orario o le parole di un'automazione, se ti avvisa solo di ciò che è nuovo, se va oltre i limiti di una richiesta, oppure la mette in pausa e la riattiva. Vedi com'era e come diventa, e approvi ogni modifica prima che venga fatta. Non approva mai un programma e non accetta mai per te una modifica che Bragnan propone.",
+      "set_morning_brief": "Imposta l'orario e i giorni del tuo riepilogo del mattino, cosa guarda (calendario, attività, promemoria, email, la casella di posta di Bragnan), cosa vuoi in più e se va oltre i limiti di una richiesta, oppure lo mette in pausa. Ce n'è uno per ogni persona. Approvi ogni modifica prima che venga applicata, e ogni riepilogo è una richiesta al tuo modello. Non rimuove mai il tuo riepilogo o la sua cronologia: lo fai tu nella sua schermata.",
       "create_automation_script": "Scrive un piccolo programma che tiene d'occhio qualcosa per te, come un prezzo, una disponibilità o nuove offerte di lavoro, e si esegue da solo secondo una pianificazione. Viene eseguito in isolamento e raggiunge solo i siti elencati. Quando ha bisogno di software installato, di file che restano o di più di un minuto, viene eseguito accanto alla tua officina, che può leggere e mai modificare. Leggi il programma e lo approvi prima che venga eseguito.",
       "create_credential": "Prepara un nuovo account su un sito: crea una password sicura sul server e conserva l’accesso nella tua cassaforte. Il modello non vede mai la password; può solo farla inserire in quel sito.",
       "create_reminder": "Ti ricorda qualcosa all’ora che indichi, una volta oppure ogni giorno, giorno feriale, settimana o mese. Arriva in Promemoria, e sul telefono e nelle chat se sono collegati.",
@@ -16464,7 +16472,9 @@
       "assistant": "Invia a Bragnan cosa è andato storto, così che corregga questa vista.",
       "other": "Apre la schermata in cui questo viene riparato."
     },
-    "tryBrowser": "Apre una pagina vuota in questo browser, per vedere che si avvia e cosa i siti vedono di esso."
+    "tryBrowser": "Apre una pagina vuota in questo browser, per vedere che si avvia e cosa i siti vedono di esso.",
+    "openStopped": "Leggi tutto ciò che ha trovato prima di fermarsi e scrivi lì per chiedere il resto.",
+    "goPast": "Dalla sua prossima esecuzione, prosegue da solo a un limite invece di fermarsi lì. Può costare di più. I budget lo fermano comunque."
   },
   "selfCheck": {
     "title": "Controlla prima di rispondere",

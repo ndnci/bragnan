@@ -2154,7 +2154,9 @@
         "comment_about": "Acerca de estas palabras",
         "comment": "Comentario",
         "comment_answered": "Responde este comentario",
-        "comment_settled": "Marcar como resuelto"
+        "comment_settled": "Marcar como resuelto",
+        "past_limits_on": "Continúa más allá de los límites de una solicitud",
+        "past_limits_off": "Se detiene en los límites de una solicitud"
       },
       "oneByOne": "Responde una por una",
       "together": "Responde todas a la vez ({count})",
@@ -2381,7 +2383,8 @@
       "no_progress": "Fallaron varias acciones seguidas, así que me detuve.",
       "time_limit": "Me detuve en el momento en que se dio esta solicitud.",
       "request_budget": "Me detuve en el presupuesto que se le dio a esta solicitud.",
-      "cost_unknown": "Me detuve: esta solicitud tiene un presupuesto, y no se sabe cuánto cuesta su modelo."
+      "cost_unknown": "Me detuve: esta solicitud tiene un presupuesto, y no se sabe cuánto cuesta su modelo.",
+      "spending_limit": "Me detuve antes de superar un límite de gasto."
     },
     "goOn": "Continuar",
     "goOnLabel": "Formas de continuar",
@@ -3386,7 +3389,7 @@
     "title": "Cuando una solicitud alcanza un límite",
     "about": "La instancia limita lo que una solicitud puede usar: pasos, acciones, tokens y tiempo. En un límite, una solicitud te espera con lo que encontró. También puede continuar por sí misma, para que un trabajo largo termine sin ti.",
     "label": "Dejar que una solicitud continúe por sí misma",
-    "help": "Cada vez, puede usar la misma cantidad nuevamente, por lo que puede costar más. Los presupuestos aún la detienen, y también el tiempo que le diste. Después de la última vez, te espera; una automatización termina con lo que tiene.",
+    "help": "Cada vez, puede usar tanto de nuevo, así que puede costar más. Los presupuestos siguen deteniéndolo, y también el tiempo que le diste. Después de la última vez te espera; una automatización termina con lo que tiene. Una automatización y el resumen matutino tienen su propia elección, en sus ajustes.",
     "off": "No, me espera",
     "times": "{count, plural, one {Una vez por solicitud} other {Hasta # veces por solicitud}}",
     "capped": "Un administrador permite {count, plural, one {una vez} other {# veces}} como máximo.",
@@ -4537,7 +4540,8 @@
       "stop": "Deja de recordármelo",
       "stopped": "No más recordatorios sobre esto.",
       "start": "Recuérdamelo de nuevo"
-    }
+    },
+    "openRequest": "Abrir la solicitud"
   },
   "notificationSettings": {
     "test": "Enviar una prueba",
@@ -4825,11 +4829,8 @@
       "title": "Historial de ejecuciones",
       "empty": "Aún no hay ejecuciones.",
       "spent": "Este mes: {spent} de {budget}",
-      "when": "Cuándo",
       "cause": "Iniciada por",
-      "status": "Resultado",
       "cost": "Coste",
-      "actions": "Acciones",
       "retry": "Reintentar",
       "cancel": "Cancelar",
       "causes": {
@@ -4889,7 +4890,9 @@
         "nothing": "nada nuevo",
         "notify": "te avisó",
         "wake": "despertó a Bragnan"
-      }
+      },
+      "openRequest": "Abrir la solicitud",
+      "goPast": "Dejar que supere los límites"
     },
     "byAgentInfo": "Tu asistente ha creado esta automatización. Puedes cambiarla o borrarla como las tuyas.",
     "pausedInfo": "No se ejecuta hasta que la vuelvas a activar.",
@@ -5108,6 +5111,11 @@
       "offInfo": "{service} está desactivado en Mi Bragnan, Otras apps: nada inicia esta automatización hasta que se vuelva a activar.",
       "noAnswer": "Sin respuesta del servicio",
       "againInfo": "Bragnan vuelve a preguntar, cada vez con menos frecuencia, luego pausa la automatización y te lo comunica."
+    },
+    "pastLimits": {
+      "label": "Superar los límites de una solicitud",
+      "help": "Al alcanzar un límite de pasos, acciones, tokens o tiempo, continúa por sí sola, {count, plural, one {una vez} other {hasta # veces}}, en lugar de detenerse con lo que tiene: no hay nadie para darle más. Cada vez puede usar tanto de nuevo, así que puede costar más. Los presupuestos siguen deteniéndola.",
+      "forbidden": "Un administrador decidió que ninguna solicitud supere un límite. Se detiene ahí, con lo que tiene."
     }
   },
   "files": {
@@ -12980,8 +12988,8 @@
       "confirm_credential": "Indica cómo fue un registro: el nuevo acceso se queda en tu bóveda si funcionó, y se quita si el sitio lo rechazó.",
       "create_automation": "Configura algo que sucede sin ti: según un horario, una vez en una fecha, cuando se crea, completa o asigna una tarea, cuando escribes ciertas palabras a Bragnan, o cuando ocurre algo en un servicio que has conectado. Puede entonces preguntarle algo a Bragnan, añadir una tarea o notificarte. Apruebas cada automatización antes de que comience.",
       "read_automation": "Lee una de tus automatizaciones: su configuración, su programa, cómo terminaron sus últimas ejecuciones, qué respondieron o imprimieron, y el cambio que espera tu respuesta. No cambia nada.",
-      "change_automation": "Cambia el nombre, la solicitud, la hora o las palabras de una automatización, ya sea que solo oigas de lo nuevo, o la pauses y la enciendas de nuevo. Ves lo que era y en lo que se convierte, y apruebas cada cambio antes de que se realice. Nunca aprueba un programa y nunca acepta por ti un cambio que Bragnan propone.",
-      "set_morning_brief": "Establece la hora y los días de tu resumen matutino, qué revisa (calendario, tareas, recordatorios, correo electrónico, la bandeja de entrada de Bragnan) y qué más quieres, o lo pausa. Hay uno para cada persona. Apruebas cada cambio antes de que se aplique, y cada resumen es una solicitud a tu modelo. Nunca elimina tu resumen ni su historial: lo haces tú en su pantalla.",
+      "change_automation": "Cambia el nombre, la solicitud, el tiempo o las palabras de una automatización, si te enteras solo de lo nuevo, si supera los límites de una solicitud, o la pausa y la vuelve a activar. Ves lo que era y en qué se convierte, y apruebas cada cambio antes de que se haga. Nunca aprueba un programa ni acepta por ti un cambio que Bragnan propone.",
+      "set_morning_brief": "Establece la hora y los días de tu resumen matutino, qué revisa (calendario, tareas, recordatorios, correo, la bandeja de entrada de Bragnan), de qué quieres más, y si supera los límites de una solicitud, o lo pausa. Hay uno para cada persona. Apruebas cada cambio antes de que se aplique, y cada resumen es una solicitud a tu modelo. Nunca elimina tu resumen ni su historial: lo haces en su pantalla.",
       "create_automation_script": "Escribe un pequeño programa que vigila algo por ti, como un precio, un stock o nuevas ofertas de empleo, y se ejecuta por sí solo según un horario. Se ejecuta de forma aislada y solo accede a los sitios indicados. Cuando necesita software instalado, archivos que permanezcan o más de un minuto, se ejecuta junto a tu taller, que puede leer y nunca modificar. Lees el programa y lo apruebas antes de que se ejecute.",
       "create_credential": "Prepara una cuenta nueva en un sitio: crea una contraseña segura en el servidor y guarda el acceso en tu bóveda. El modelo nunca ve la contraseña; solo puede hacer que se rellene en ese sitio.",
       "create_reminder": "Te recuerda algo a la hora que indiques, una vez o cada día, día laborable, semana o mes. Llega a Recordatorios, y a tu teléfono y tus chats si están conectados.",
@@ -16464,7 +16472,9 @@
       "assistant": "Envía a Bragnan lo que salió mal, para que corrija esta vista.",
       "other": "Abre la pantalla donde se repara esto."
     },
-    "tryBrowser": "Abre una página en blanco en este navegador, para ver que se inicia y qué ven los sitios de él."
+    "tryBrowser": "Abre una página en blanco en este navegador, para ver que se inicia y qué ven los sitios de él.",
+    "openStopped": "Lee todo lo que encontró antes de detenerse y escribe allí para pedir el resto.",
+    "goPast": "Desde su próxima ejecución, continúa por sí sola al alcanzar un límite en lugar de detenerse ahí. Puede costar más. Los presupuestos siguen deteniéndola."
   },
   "selfCheck": {
     "title": "Comprobar antes de responder",

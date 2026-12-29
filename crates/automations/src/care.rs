@@ -50,6 +50,13 @@ pub fn only_new(config: &Value) -> bool {
     config["only_new"].as_bool().unwrap_or(false)
 }
 
+/// Whether its requests go on past the limits the instance sets for one request, as often as the
+/// administrators allow: nobody is there to give them more. They do, unless this is turned off. What
+/// is spent stays under the budgets in every case.
+pub fn past_limits(config: &Value) -> bool {
+    config["past_limits"].as_bool().unwrap_or(true)
+}
+
 /// An answer without its mark, and whether it had it.
 pub fn read(answer: &str) -> (&str, bool) {
     let text = answer.trim_end();

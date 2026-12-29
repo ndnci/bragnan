@@ -132,6 +132,35 @@
   "phone_title": "Your assistant asks your phone",
   "limit_title": "A request reached its limit",
   "limit_body": "“{request}” is paused with everything it found. Give it more, or ask for what it has so far.",
+  "stopped": {
+    "at": {
+      "max_steps": "I stopped at the limit of steps for one request.",
+      "max_tool_calls": "I stopped at the limit of actions for one request.",
+      "budget_exceeded": "I stopped at the limit of tokens for one request.",
+      "loop_detected": "I was going round in circles, so I stopped.",
+      "no_progress": "Several actions in a row failed, so I stopped.",
+      "time_limit": "I stopped at the time this request was given.",
+      "request_budget": "I stopped at the budget this request was given.",
+      "cost_unknown": "I stopped: this request has a budget, and what its model costs is not known."
+    },
+    "go_on": "Ask me to go on if you need more.",
+    "spending": "I stopped before going over a spending limit: {budget}. {raise}",
+    "budgets": {
+      "instance": "the budget of this instance",
+      "workspace": "the budget of this space",
+      "agent": "the budget of your assistant",
+      "role": "the budget of your role",
+      "request": "the most your role lets one request cost",
+      "own": "your budget"
+    },
+    "periods": {
+      "day": "per day",
+      "week": "per week",
+      "month": "per month"
+    },
+    "raise_role": "An administrator can raise it in Administration, Roles.",
+    "raise_own": "It can be raised in My Bragnan, Budgets."
+  },
   "api_title": "{name}: a connection waits for your approval",
   "api_body": "Your assistant proposes to connect it. Read where your key would go, choose it, then approve or decline.",
   "copy_title": "The copy from {name} is stuck",
@@ -141,6 +170,35 @@
   "script_body": "Read it in Automations, with the sites it may reach, then approve it or not.",
   "automation_proposal_title": "{name}: a change is proposed",
   "automation_list_gone": "The list where it puts its tasks was deleted, so it fails each time. Its tasks can go to your inbox instead.",
+  "automation": {
+    "failed": "This run failed: {reason}.",
+    "failed_somehow": "This run failed. Its history says more, and Bragnan can repair it from there.",
+    "budget": "Its budget for the month is spent: it starts again next month, or once you give it more.",
+    "paused": "It failed too many times in a row, so it is on hold. Repair it or resume it in Automations.",
+    "stopped": "It stopped at a limit. Open the request to ask for the rest, or let this automation go past the limits in its settings.",
+    "reasons": {
+      "budget": "monthly budget reached",
+      "feature_off": "the morning brief is turned off on this instance",
+      "rate_limited": "too many runs this hour",
+      "role": "your role no longer allows it",
+      "failed": "Bragnan's run failed",
+      "not_approved": "program not approved",
+      "script_error": "the program stopped on an error",
+      "script_timeout": "the program took too long",
+      "script_killed": "the program used too much memory",
+      "result_invalid": "its result could not be read",
+      "wake_limit": "daily limit of wakes reached",
+      "wake_not_allowed": "this program may not wake Bragnan",
+      "internet_off": "the sandbox has no internet access",
+      "no_sandbox": "no code sandbox on this instance",
+      "no_workshop": "the workshop is turned off on this instance",
+      "interrupted": "the server stopped before its end",
+      "sandbox_unavailable": "the sandbox could not be reached",
+      "script_invalid": "the sandbox refused the program",
+      "forbidden": "not allowed on this instance",
+      "state_too_large": "it kept too much data"
+    }
+  },
   "nothing_new": "Nothing new.",
   "views": {
     "yes": "Yes",

@@ -2154,7 +2154,9 @@
         "comment_about": "Näistä sanoista",
         "comment": "Kommentti",
         "comment_answered": "Vastaa tähän kommenttiin",
-        "comment_settled": "Merkitse käsitellyksi"
+        "comment_settled": "Merkitse käsitellyksi",
+        "past_limits_on": "Jatkaa yhden pyynnön rajojen yli",
+        "past_limits_off": "Pysähtyy yhden pyynnön rajoille"
       },
       "oneByOne": "Vastaa yksi kerrallaan",
       "together": "Vastaa kaikki kerralla ({count})",
@@ -2381,7 +2383,8 @@
       "no_progress": "Useat peräkkäiset toiminnot epäonnistuivat, joten pysähdyin.",
       "time_limit": "Pysähdyin tälle pyynnölle annettuun aikaan.",
       "request_budget": "Pysähdyin tälle pyynnölle annettuun budjettiin.",
-      "cost_unknown": "Pysähdyin: tällä pyynnöllä on budjetti, eikä sen mallin hintaa tiedetä."
+      "cost_unknown": "Pysähdyin: tällä pyynnöllä on budjetti, eikä sen mallin hintaa tiedetä.",
+      "spending_limit": "Pysähdyin ennen kuin ylitin kulutusrajan."
     },
     "goOn": "Jatka",
     "goOnLabel": "Tapoja jatkaa",
@@ -3386,7 +3389,7 @@
     "title": "Kun pyyntö saavuttaa rajan",
     "about": "Instanssi rajoittaa, mitä yksi pyyntö voi käyttää: vaiheet, toiminnot, tokenit ja aika. Rajalla pyyntö odottaa sinua löytämällään. Se voi myös jatkaa itsekseen, jotta pitkä työ päättyy ilman sinua.",
     "label": "Anna pyynnön jatkaa itsekseen",
-    "help": "Joka kerta se voi käyttää yhtä paljon uudelleen, joten se voi maksaa enemmän. Budjetit pysäyttävät sen silti, samoin kuin antamasi aika. Viimeisen kerran jälkeen se odottaa sinua; automaatio päättyy siihen, mitä sillä on.",
+    "help": "Joka kerta se voi käyttää yhtä paljon uudelleen, joten se voi maksaa enemmän. Budjetit pysäyttävät sen edelleen, samoin kuin sille antamasi aika. Viimeisen kerran jälkeen se odottaa sinua; automaatio päättyy siihen, mitä sillä on. Automaatiolla ja aamukatsauksella on oma valintansa asetuksissaan.",
     "off": "Ei, se odottaa minua",
     "times": "{count, plural, one {Kerran pyyntöä kohden} other {Enintään # kertaa pyyntöä kohden}}",
     "capped": "Ylläpitäjä sallii {count, plural, one {sen kerran} other {# kertaa}} enintään.",
@@ -4537,7 +4540,8 @@
       "stop": "Lopeta muistuttaminen",
       "stopped": "Ei enää muistutuksia tästä.",
       "start": "Muistuta minua uudelleen"
-    }
+    },
+    "openRequest": "Avaa pyyntö"
   },
   "notificationSettings": {
     "test": "Lähetä testi",
@@ -4825,11 +4829,8 @@
       "title": "Suoritushistoria",
       "empty": "Ei vielä suorituksia.",
       "spent": "Tässä kuussa: {spent} / {budget}",
-      "when": "Milloin",
       "cause": "Käynnistäjä",
-      "status": "Tulos",
       "cost": "Kustannus",
-      "actions": "Toiminnot",
       "retry": "Yritä uudelleen",
       "cancel": "Peruuta",
       "causes": {
@@ -4889,7 +4890,9 @@
         "nothing": "ei mitään uutta",
         "notify": "ilmoitti sinulle",
         "wake": "herätti Bragnanin"
-      }
+      },
+      "openRequest": "Avaa pyyntö",
+      "goPast": "Anna sen mennä rajojen yli"
     },
     "byAgentInfo": "Avustajasi loi tämän automaation. Voit muuttaa tai poistaa sen kuten omasi.",
     "pausedInfo": "Se ei suorita, ennen kuin käynnistät sen uudelleen.",
@@ -5108,6 +5111,11 @@
       "offInfo": "{service} on pois päältä kohdassa Oma Bragnan, Muut sovellukset: mikään ei käynnistä tätä automaatiota ennen kuin se on taas päällä.",
       "noAnswer": "Ei vastausta palvelulta",
       "againInfo": "Bragnan kysyy uudelleen, yhä harvemmin, sitten keskeyttää automaation ja kertoo sinulle."
+    },
+    "pastLimits": {
+      "label": "Mene yhden pyynnön rajojen yli",
+      "help": "Vaiheiden, toimintojen, tokenien tai ajan rajalla se jatkaa itsestään, {count, plural, one {kerran} other {enintään # kertaa}}, sen sijaan että pysähtyisi siihen, mitä sillä on: kukaan ei ole antamassa sille lisää. Joka kerta se voi käyttää yhtä paljon uudelleen, joten se voi maksaa enemmän. Budjetit pysäyttävät sen edelleen.",
+      "forbidden": "Järjestelmänvalvoja päätti, että mikään pyyntö ei mene rajan yli. Se pysähtyy siihen, mitä sillä on."
     }
   },
   "files": {
@@ -12980,8 +12988,8 @@
       "confirm_credential": "Kertoo, miten rekisteröityminen sujui: uusi kirjautuminen jää holviisi, jos se onnistui, ja poistetaan, jos sivusto hylkäsi sen.",
       "create_automation": "Asettaa jotain, mikä tapahtuu ilman sinua: aikataulun mukaan, kerran tiettynä päivänä, kun tehtävä luodaan, valmistuu tai määrätään, kun kirjoitat tiettyjä sanoja Bragnanille, tai kun jotain tapahtuu yhdistämässäsi palvelussa. Se voi sitten kysyä Bragnanilta jotain, lisätä tehtävän tai ilmoittaa sinulle. Hyväksyt jokaisen automaation ennen kuin se käynnistyy.",
       "read_automation": "Lukee yhden automaatiosi: sen asetukset, ohjelman, miten sen viimeisimmät suoritukset päättyivät, mitä ne vastasivat tai tulostivat, ja muutoksen, joka odottaa vastaustasi. Se ei muuta mitään.",
-      "change_automation": "Muuttaa automaation nimeä, pyyntöä, aikaa tai sanoja, riippumatta siitä, kuuletko vain uudesta, vai keskeytätkö sen ja käynnistät sen uudelleen. Näet, mikä se oli ja mikä siitä tulee, ja hyväksyt jokaisen muutoksen ennen kuin se tehdään. Se ei koskaan hyväksy ohjelmaa eikä koskaan hyväksy puolestasi muutosta, jota Bragnan ehdottaa.",
-      "set_morning_brief": "Asettaa aamukatsauksesi ajan ja päivät, mitä se tarkastelee (kalenteri, tehtävät, muistutukset, sähköposti, Bragnanin saapuneet) ja mitä haluat lisää, tai keskeyttää sen. Jokaisella on oma. Hyväksyt jokaisen muutoksen ennen sen voimaantuloa, ja jokainen brief on pyyntö mallillesi. Se ei koskaan poista briefiäsi tai sen historiaa: sinä teet sen sen näytöllä.",
+      "change_automation": "Muuttaa automaation nimeä, pyyntöä, aikaa tai sanoja, kuuletko vain uudesta, meneekö se yhden pyynnön rajojen yli, tai keskeyttääkö se sen ja kytkee sen takaisin päälle. Näet, mitä se oli ja mitä siitä tulee, ja hyväksyt jokaisen muutoksen ennen kuin se tehdään. Se ei koskaan hyväksy ohjelmaa eikä hyväksy puolestasi muutosta, jota Bragnan ehdottaa.",
+      "set_morning_brief": "Asettaa aamukatsauksesi ajan ja päivät, mitä se katsoo (kalenteri, tehtävät, muistutukset, sähköposti, Bragnanin saapuneet), mitä haluat lisää, ja meneekö se yhden pyynnön rajojen yli, tai keskeyttääkö se sen. Jokaiselle henkilölle on yksi. Hyväksyt jokaisen muutoksen ennen kuin se tulee voimaan, ja jokainen katsaus on pyyntö mallillesi. Se ei koskaan poista katsaustasi tai sen historiaa: teet sen sen näytöllä.",
       "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee puolestasi jotakin, kuten hintaa, varastoa tai uusia työpaikkailmoituksia, ja joka suoritetaan automaattisesti aikataulun mukaan. Se suoritetaan eristettynä ja tavoittaa vain luetellut sivustot. Kun se tarvitsee asennettua ohjelmistoa, pysyviä tiedostoja tai yli minuutin aikaa, se suoritetaan verstaasi vieressä, jota se voi lukea mutta ei koskaan muuttaa. Luet ohjelman ja hyväksyt sen ennen kuin se suoritetaan.",
       "create_credential": "Valmistelee uuden tilin sivustolla: luo vahvan salasanan palvelimella ja säilyttää kirjautumistiedot holvissasi. Malli ei koskaan näe salasanaa; se voi vain täyttää sen kyseisellä sivustolla.",
       "create_reminder": "Muistuttaa sinua jostakin antamallasi ajalla, kerran tai joka päivä, arkipäivä, viikko tai kuukausi. Se saapuu Muistutuksiin sekä puhelimeesi ja keskusteluihisi, kun ne on yhdistetty.",
@@ -16464,7 +16472,9 @@
       "assistant": "Lähettää Bragnanille, mikä meni pieleen, jotta se korjaa tämän näkymän.",
       "other": "Avaa näytön, jossa tämä korjataan."
     },
-    "tryBrowser": "Avaa tyhjän sivun tässä selaimessa nähdäkseen, että se käynnistyy ja mitä sivustot näkevät siitä."
+    "tryBrowser": "Avaa tyhjän sivun tässä selaimessa nähdäkseen, että se käynnistyy ja mitä sivustot näkevät siitä.",
+    "openStopped": "Lue kaikki, mitä se löysi ennen pysähtymistään, ja kirjoita sinne pyytääksesi loput.",
+    "goPast": "Seuraavasta ajostaan lähtien se jatkaa itsestään rajalla sen sijaan että pysähtyisi siihen. Se voi maksaa enemmän. Budjetit pysäyttävät sen edelleen."
   },
   "selfCheck": {
     "title": "Tarkista ennen vastaamista",

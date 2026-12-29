@@ -16,6 +16,7 @@ Everything Bragnan sends you belongs to a **subject**:
 The inbox (the bell at the top right, or the Inbox tab on the phone) lists your subjects with
 their unread count and latest message, the most recent first. Open one to read its messages,
 mark them read, or open its automation. **Mark all read** clears everything at once.
+What Bragnan writes there has its titles, its lists and its links, as in an answer, and in your chat apps too.
 
 ## How each subject reaches you
 

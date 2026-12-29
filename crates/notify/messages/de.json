@@ -132,6 +132,35 @@
   "phone_title": "Dein Assistent fragt dein Telefon",
   "limit_title": "Eine Anfrage hat ihr Limit erreicht",
   "limit_body": "„{request}“ ist pausiert mit allem, was es gefunden hat. Gib ihm mehr oder frage nach dem, was es bisher hat.",
+  "stopped": {
+    "at": {
+      "max_steps": "Ich habe am Limit der Schritte für eine Anfrage aufgehört.",
+      "max_tool_calls": "Ich habe am Limit der Aktionen für eine Anfrage aufgehört.",
+      "budget_exceeded": "Ich habe am Limit der Tokens für eine Anfrage aufgehört.",
+      "loop_detected": "Ich habe mich im Kreis gedreht und deshalb aufgehört.",
+      "no_progress": "Mehrere Aktionen hintereinander sind fehlgeschlagen, deshalb habe ich aufgehört.",
+      "time_limit": "Ich habe zu dem Zeitpunkt gestoppt, zu dem diese Anfrage erteilt wurde.",
+      "request_budget": "Ich habe beim Budget dieser Anfrage gestoppt.",
+      "cost_unknown": "Ich habe gestoppt: Diese Anfrage hat ein Budget, und die Kosten des Modells sind nicht bekannt."
+    },
+    "go_on": "Bitte mich, weiterzumachen, wenn du mehr brauchst.",
+    "spending": "Ich habe angehalten, bevor ich ein Ausgabenlimit überschritten habe: {budget}. {raise}",
+    "budgets": {
+      "instance": "das Budget dieser Instanz",
+      "workspace": "das Budget dieses Arbeitsbereichs",
+      "agent": "das Budget deines Assistenten",
+      "role": "das Budget deiner Rolle",
+      "request": "der Höchstbetrag, den deine Rolle für eine einzelne Anfrage zulässt",
+      "own": "dein Budget"
+    },
+    "periods": {
+      "day": "pro Tag",
+      "week": "pro Woche",
+      "month": "pro Monat"
+    },
+    "raise_role": "Ein Administrator kann es unter Verwaltung, Rollen erhöhen.",
+    "raise_own": "Es kann unter Mein Bragnan, Budgets erhöht werden."
+  },
   "api_title": "{name}: eine Verbindung wartet auf deine Freigabe",
   "api_body": "Dein Assistent schlägt vor, eine Verbindung herzustellen. Lies, wohin dein Schlüssel gehen würde, wähle ihn aus und gib ihn frei oder lehne ab.",
   "copy_title": "Die Kopie von {name} ist hängen geblieben",
@@ -141,6 +170,35 @@
   "script_body": "Lies es unter Automatisierungen, mit den Websites, die es erreichen darf, und gib es frei oder nicht.",
   "automation_proposal_title": "{name}: eine Änderung wird vorgeschlagen",
   "automation_list_gone": "Die Liste, in die es seine Aufgaben ablegt, wurde gelöscht, daher schlägt es jedes Mal fehl. Seine Aufgaben können stattdessen in Ihren Posteingang gehen.",
+  "automation": {
+    "failed": "Dieser Lauf ist fehlgeschlagen: {reason}.",
+    "failed_somehow": "Dieser Lauf ist fehlgeschlagen. Der Verlauf enthält weitere Informationen, und Bragnan kann ihn von dort aus reparieren.",
+    "budget": "Das Budget für den Monat ist aufgebraucht: Es beginnt nächsten Monat wieder von vorn, oder sobald du ihm mehr gibst.",
+    "paused": "Es ist zu oft hintereinander fehlgeschlagen und daher pausiert. Repariere es oder setze es unter Automatisierungen fort.",
+    "stopped": "Es hat an einem Limit angehalten. Öffne die Anfrage, um den Rest anzufordern, oder erlaube dieser Automatisierung, die Limits in ihren Einstellungen zu überschreiten.",
+    "reasons": {
+      "budget": "Monatsbudget erreicht",
+      "feature_off": "Das Morgenbriefing ist auf dieser Instanz deaktiviert",
+      "rate_limited": "zu viele Ausführungen in dieser Stunde",
+      "role": "Deine Rolle erlaubt es nicht mehr",
+      "failed": "die Ausführung von Bragnan ist fehlgeschlagen",
+      "not_approved": "Programm nicht freigegeben",
+      "script_error": "das Programm brach mit einem Fehler ab",
+      "script_timeout": "das Programm brauchte zu lange",
+      "script_killed": "das Programm brauchte zu viel Speicher",
+      "result_invalid": "sein Ergebnis war nicht lesbar",
+      "wake_limit": "Tageslimit an Weckrufen erreicht",
+      "wake_not_allowed": "dieses Programm darf Bragnan nicht wecken",
+      "internet_off": "die Sandbox hat keinen Internetzugang",
+      "no_sandbox": "keine Code-Sandbox auf dieser Instanz",
+      "no_workshop": "die Werkstatt ist auf dieser Instanz ausgeschaltet",
+      "interrupted": "Der Server wurde gestoppt, bevor er fertig war",
+      "sandbox_unavailable": "die Sandbox war nicht erreichbar",
+      "script_invalid": "die Sandbox hat das Programm abgelehnt",
+      "forbidden": "auf dieser Instanz nicht erlaubt",
+      "state_too_large": "es hat zu viele Daten behalten"
+    }
+  },
   "nothing_new": "Nichts Neues.",
   "views": {
     "yes": "Ja",

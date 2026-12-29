@@ -6,7 +6,7 @@
  * one back here. The person chooses how it is arranged (ADR-0156): with the sphere, as in a messaging app, or one
  * answer per screen.
  */
-import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type ComponentRef } from "react";
 import {
   Alert,
   Animated,
@@ -19,7 +19,7 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
@@ -496,6 +496,23 @@ export default function Chat() {
       if (opened.current === mine) setError(said(e));
     }
   };
+
+  /** Another screen opens a request here: `/chat?request=…`. */
+  const { request: asked } = useLocalSearchParams<{ request?: string }>();
+  const openAsked = useEffectEvent(async (id: string) => {
+    // Once: coming back to this screen later shows what was left on it.
+    router.setParams({ request: undefined });
+    try {
+      const run = await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id } } }));
+      await openCard({ run_id: id, conversation_id: run.conversation_id, context_id: null, title: "" });
+      setSecret((run.private as Private | null | undefined) ?? null);
+    } catch (e) {
+      setError(said(e));
+    }
+  });
+  useEffect(() => {
+    if (asked) void openAsked(asked);
+  }, [asked]);
 
   /** Reads the requests before the first one here; one page further back, that is the one shown. */
   const readEarlier = async (show = false) => {

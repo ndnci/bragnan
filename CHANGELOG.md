@@ -11,6 +11,18 @@ its Conventional Commits.
   key, so the next one installs over it and your phone stays paired.
   ([Installing the app](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md#installing-the-app))
 
+### Automations that end their work
+- **An automation and your morning brief no longer stop at the limits of one request**: they go on by themselves, as often as the instance allows. Your
+  budgets still stop them. **Go past the limits of one request**, in their settings, turns it off.
+  ([Past the limits](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#past-the-limits-of-one-request))
+- **When one is stopped all the same, you get what it found**, why it stopped, and a button to its request to ask for the rest. It was a single
+  sentence in English. The history says which limit it was.
+- **The history of an automation is a list, no longer a wide table.** On a phone, its buttons were outside of the screen.
+- **Fixed:** the messages of Bragnan showed `##` and `**` in Telegram, in the other chat apps and in the inbox. They have their titles, lists and links now;
+  an email, a digest and a push have the words alone.
+- **Fixed:** a message of an automation no longer says its name twice, and one that failed, that spent its budget or that is on hold says so in a sentence
+  instead of a code.
+
 ### Answering in your own words
 - **When Bragnan waits for you, write what you want instead of pressing a button.** What waits is not done, its card goes, and the request goes on with your
   message, on the web, on your phone, in the terminal (`m`) and in the chat apps. A message never allows anything, not even "yes": only the button does.
@@ -78,6 +90,7 @@ its Conventional Commits.
   once. On a Mac it is on trial. ([Bragnan on your computer](https://github.com/ndnci/bragnan/blob/main/docs/guide/desktop.md#install-bragnan-itself-on-this-computer))
 - From the same window: an address for your phone through Tailscale, a copy of everything in one file, and a clean removal.
 - **My computers marks the one you are on**, and says when the app is there already instead of proposing to download it again.
+- **The installer for Windows speaks your language**, 21 of the 22 of Bragnan (English in Azerbaijani, which it does not know), and has its colours.
 
 ## 0.25.0 — 2026-12-29
 

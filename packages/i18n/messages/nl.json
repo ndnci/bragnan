@@ -2154,7 +2154,9 @@
         "comment_about": "Over deze woorden",
         "comment": "Opmerking",
         "comment_answered": "Beantwoorden deze opmerking",
-        "comment_settled": "Markeren als afgehandeld"
+        "comment_settled": "Markeren als afgehandeld",
+        "past_limits_on": "Gaat verder voorbij de limieten van één verzoek",
+        "past_limits_off": "Stopt bij de limieten van één verzoek"
       },
       "oneByOne": "Beantwoord één voor één",
       "together": "Beantwoord allemaal tegelijk ({count})",
@@ -2381,7 +2383,8 @@
       "no_progress": "Meerdere acties op rij zijn mislukt, daarom ben ik gestopt.",
       "time_limit": "Ik stopte op de tijd die dit verzoek kreeg.",
       "request_budget": "Ik stopte op het budget dat dit verzoek kreeg.",
-      "cost_unknown": "Ik ben gestopt: dit verzoek heeft een budget, maar wat het model kost is niet bekend."
+      "cost_unknown": "Ik ben gestopt: dit verzoek heeft een budget, maar wat het model kost is niet bekend.",
+      "spending_limit": "Ik ben gestopt voordat ik een uitgavelimiet overschreed."
     },
     "goOn": "Doorgaan",
     "goOnLabel": "Manieren om door te gaan",
@@ -3386,7 +3389,7 @@
     "title": "Wanneer een verzoek een limiet bereikt",
     "about": "De instantie beperkt wat een verzoek mag gebruiken: stappen, acties, tokens en tijd. Bij een limiet wacht een verzoek op je met wat het heeft gevonden. Het kan ook zelf doorgaan, zodat lang werk zonder jou eindigt.",
     "label": "Laat een verzoek zelf doorgaan",
-    "help": "Elke keer mag het opnieuw evenveel gebruiken, dus het kan meer kosten. De budgetten stoppen het nog steeds, en ook de tijd die je eraan gaf. Na de laatste keer wacht het op je; een automatisering eindigt met wat het heeft.",
+    "help": "Elke keer kan het opnieuw evenveel gebruiken, dus het kan meer kosten. De budgetten stoppen het nog steeds, en ook de tijd die je het gaf. Na de laatste keer wacht het op je; een automatisering eindigt met wat het heeft. Een automatisering en het ochtendoverzicht hebben hun eigen keuze, in hun instellingen.",
     "off": "Nee, het wacht op mij",
     "times": "{count, plural, one {Een keer per verzoek} other {Tot # keer per verzoek}}",
     "capped": "Een beheerder staat {count, plural, one {het een keer} other {# keer}} maximaal toe.",
@@ -4537,7 +4540,8 @@
       "stop": "Stoppen met herinneren",
       "stopped": "Geen herinneringen meer hierover.",
       "start": "Me opnieuw herinneren"
-    }
+    },
+    "openRequest": "Het verzoek openen"
   },
   "notificationSettings": {
     "test": "Stuur een test",
@@ -4825,11 +4829,8 @@
       "title": "Uitvoeringsgeschiedenis",
       "empty": "Nog geen uitvoering.",
       "spent": "Deze maand: {spent} van {budget}",
-      "when": "Wanneer",
       "cause": "Gestart door",
-      "status": "Resultaat",
       "cost": "Kosten",
-      "actions": "Acties",
       "retry": "Opnieuw proberen",
       "cancel": "Annuleren",
       "causes": {
@@ -4889,7 +4890,9 @@
         "nothing": "niets nieuws",
         "notify": "heeft je op de hoogte gesteld",
         "wake": "heeft Bragnan gewekt"
-      }
+      },
+      "openRequest": "Het verzoek openen",
+      "goPast": "Laat het voorbij de limieten gaan"
     },
     "byAgentInfo": "Je assistent heeft deze automatisering gemaakt. Je kunt deze wijzigen of verwijderen alsof het van jou is.",
     "pausedInfo": "Het wordt niet uitgevoerd totdat je het weer inschakelt.",
@@ -5108,6 +5111,11 @@
       "offInfo": "{service} is uitgeschakeld in Mijn Bragnan, Andere apps: niets start deze automatisering totdat het weer aan staat.",
       "noAnswer": "Geen antwoord van de dienst",
       "againInfo": "Bragnan vraagt opnieuw, steeds minder vaak, pauzeert dan de automatisering en vertelt het je."
+    },
+    "pastLimits": {
+      "label": "Voorbij de limieten van één verzoek gaan",
+      "help": "Bij een limiet van stappen, acties, tokens of tijd gaat het vanzelf door, {count, plural, one {één keer} other {tot # keer}}, in plaats van te stoppen met wat het heeft: er is niemand om het meer te geven. Elke keer kan het opnieuw evenveel gebruiken, dus het kan meer kosten. De budgetten stoppen het nog steeds.",
+      "forbidden": "Een beheerder heeft besloten dat geen enkel verzoek voorbij een limiet gaat. Het stopt daar, met wat het heeft."
     }
   },
   "files": {
@@ -12980,8 +12988,8 @@
       "confirm_credential": "Geeft aan hoe een registratie is verlopen: de nieuwe inloggegevens blijven in jouw kluis als het is gelukt en worden verwijderd als de site het heeft geweigerd.",
       "create_automation": "Stelt iets in dat zonder jou gebeurt: op een schema, eenmalig op een datum, wanneer een taak wordt aangemaakt, voltooid of toegewezen, wanneer je bepaalde woorden aan Bragnan schrijft, of wanneer er iets gebeurt in een service die je hebt verbonden. Hij kan dan Bragnan iets vragen, een taak toevoegen of je op de hoogte stellen. Je keurt elke automatisering goed voordat deze start.",
       "read_automation": "Leest een van je automatiseringen: zijn instellingen, zijn programma, hoe zijn laatste uitvoeringen zijn geëindigd, wat ze hebben geantwoord of afgedrukt, en de wijziging die wacht op je antwoord. Hij verandert niets.",
-      "change_automation": "Wijzigt de naam, het verzoek, de tijd of de woorden van een automatisering, of je nu alleen hoort over wat er nieuw is, of dat de automatisering wordt gepauzeerd en weer ingeschakeld. Je ziet wat het was en wat het wordt, en keurt elke wijziging goed voordat deze wordt doorgevoerd. Het keurt nooit een programma goed en accepteert nooit namens jou een wijziging die Bragnan voorstelt.",
-      "set_morning_brief": "Stelt de tijd en de dagen van uw ochtendbriefing in, waar hij naar kijkt (agenda, taken, herinneringen, e-mail, de inbox van Bragnan) en wat u nog meer wilt, of pauzeert hem. Er is er één per persoon. U keurt elke wijziging goed voordat deze van toepassing is, en elke brief is een verzoek aan uw model. Het verwijdert nooit uw brief of de geschiedenis ervan: u doet dat op het scherm ervan.",
+      "change_automation": "Wijzigt de naam, het verzoek, de tijd of de woorden van een automatisering, of je alleen van het nieuwe hoort, of het voorbij de limieten van één verzoek gaat, of het pauzeert en weer inschakelt. Je ziet wat het was en wat het wordt, en keurt elke wijziging goed voordat die wordt doorgevoerd. Het keurt nooit een programma goed en accepteert nooit voor jou een wijziging die Bragnan voorstelt.",
+      "set_morning_brief": "Stelt de tijd en de dagen van je ochtendoverzicht in, waar het naar kijkt (agenda, taken, herinneringen, e-mail, de inbox van Bragnan), wat je meer wilt, en of het voorbij de limieten van één verzoek gaat, of het pauzeert. Er is er één voor elke persoon. Je keurt elke wijziging goed voordat die van toepassing wordt, en elk overzicht is een verzoek aan je model. Het verwijdert nooit je overzicht of de geschiedenis ervan: dat doe je op het scherm ervan.",
       "create_automation_script": "Schrijft een klein programma dat iets voor je in de gaten houdt, zoals een prijs, een voorraad of nieuwe vacatures, en draait zelfstandig volgens een schema. Het draait geïsoleerd en bereikt alleen de vermelde sites. Wanneer het geïnstalleerde software, blijvende bestanden of meer dan een minuut nodig heeft, draait het naast je werkplaats, die het kan lezen en nooit wijzigen. Je leest het programma en keurt het goed voordat het ooit draait.",
       "create_credential": "Bereidt een nieuw account op een site voor: maakt een sterk wachtwoord op de server en bewaart de inloggegevens in jouw kluis. Het model ziet het wachtwoord nooit; het kan het alleen op die site laten invullen.",
       "create_reminder": "Herinnert je aan iets op het door jou opgegeven tijdstip, eenmalig of elke dag, weekdag, week of maand. Het verschijnt onder Herinneringen en op jouw telefoon en chats wanneer deze zijn verbonden.",
@@ -16464,7 +16472,9 @@
       "assistant": "Stuurt Bragnan wat er misging, zodat het deze weergave corrigeert.",
       "other": "Opent het scherm waar dit wordt gerepareerd."
     },
-    "tryBrowser": "Opent een lege pagina in deze browser, om te zien of die start en wat de sites ervan zien."
+    "tryBrowser": "Opent een lege pagina in deze browser, om te zien of die start en wat de sites ervan zien.",
+    "openStopped": "Lees alles wat het vond voordat het stopte, en schrijf daar om de rest te vragen.",
+    "goPast": "Vanaf de volgende uitvoering gaat het vanzelf door bij een limiet in plaats van daar te stoppen. Het kan meer kosten. De budgetten stoppen het nog steeds."
   },
   "selfCheck": {
     "title": "Controleren voordat het antwoordt",

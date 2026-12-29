@@ -111,6 +111,21 @@ An automation that asks the assistant something can speak **only when something 
 me when it changes" in the chat. The assistant compares what it finds with what it told the person last time. When nothing
 changed, the run stays in the history as "nothing new", and nobody is told.
 
+## Past the limits of one request
+
+An instance limits what one request may use: steps, actions, tokens and time. A request of yours that reaches a limit waits for you. An automation has
+nobody to wait for, so it **goes on by itself**, as often as **Administration, Shared models** allows ([`BRAGNAN_GO_ON_ALONE`](settings.md)): ten
+times unless an administrator changed it. The morning brief does the same.
+
+- **The budgets always stop it**: yours, the one of the instance, and the monthly budget of the automation. Each time it goes on, it may use as much
+  again: give a budget to an automation whose model is expensive.
+- **Turn it off** with **Go past the limits of one request**, in the settings of the automation or of the brief, or with
+  `bragnan automations limits "Morning watch" stop`. The tool `change_automation` does it too, after your approval.
+- **When a limit stops it all the same**, the message gives what it found, says why it stopped, and opens its request: write there to ask for the
+  rest. The history of the automation says which limit it was.
+
+An automation that fails, that spent its budget or that was put on hold says so in a sentence, in your language, in every app.
+
 ## Rules on words
 
 An automation can start when its owner writes certain words to the assistant: "when I speak of the visa, remind me of the photos".

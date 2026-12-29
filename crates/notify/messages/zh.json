@@ -132,6 +132,35 @@
   "phone_title": "您的助手正在向您的手机发出请求",
   "limit_title": "请求已达到其限制",
   "limit_body": "“{request}”已暂停，并保留了其找到的所有内容。请您提供更多信息，或询问其目前已有的内容。",
+  "stopped": {
+    "at": {
+      "max_steps": "我因单次请求的步骤数限制而停止。",
+      "max_tool_calls": "我因单次请求的操作数限制而停止。",
+      "budget_exceeded": "我因单次请求的令牌数限制而停止。",
+      "loop_detected": "我一直在原地打转，因此停止了。",
+      "no_progress": "连续多个操作失败，因此我停止了。",
+      "time_limit": "我在给定此请求的时间点停止了。",
+      "request_budget": "我在给定此请求的预算处停止了。",
+      "cost_unknown": "我停止了：此请求有预算，但其模型成本未知。"
+    },
+    "go_on": "如果需要更多，请让我继续。",
+    "spending": "我在超出支出限额前停止了：{budget}。{raise}",
+    "budgets": {
+      "instance": "此实例的预算",
+      "workspace": "此空间的预算",
+      "agent": "您的助手的预算",
+      "role": "您的角色的预算",
+      "request": "您的角色允许单次请求的最高费用",
+      "own": "您的预算"
+    },
+    "periods": {
+      "day": "每天",
+      "week": "每周",
+      "month": "每月"
+    },
+    "raise_role": "管理员可以在“管理”的“角色”中提高它。",
+    "raise_own": "可以在“我的 Bragnan”的“预算”中提高它。"
+  },
   "api_title": "{name}：一个连接正在等待您的批准",
   "api_body": "您的助手建议建立连接。请查看您的密钥将用于何处，选择它，然后批准或拒绝。",
   "copy_title": "来自 {name} 的复制已卡住",
@@ -141,6 +170,35 @@
   "script_body": "请在“自动化”中阅读它，以及它可能访问的站点，然后批准或不批准。",
   "automation_proposal_title": "{name}：提出了一项更改",
   "automation_list_gone": "它放置任务的列表已被删除，因此每次都会失败。它的任务可以改为发送到您的收件箱。",
+  "automation": {
+    "failed": "此次运行失败：{reason}。",
+    "failed_somehow": "此次运行失败。其历史记录中有更多信息，Bragnan 可以从那里修复它。",
+    "budget": "本月的预算已用完：下个月会重新开始，或者在您给它更多预算后重新开始。",
+    "paused": "它连续失败次数过多，因此已暂停。请在“自动化”中修复它或恢复它。",
+    "stopped": "它在达到限制时停止了。打开该请求以请求继续完成剩余部分，或者在其设置中允许此自动化超出限制。",
+    "reasons": {
+      "budget": "月度预算已用尽",
+      "feature_off": "此实例上的晨间简报已关闭",
+      "rate_limited": "本小时运行次数过多",
+      "role": "您的角色不再允许此操作",
+      "failed": "Bragnan 运行失败",
+      "not_approved": "程序未获批准",
+      "script_error": "程序因错误停止",
+      "script_timeout": "程序运行时间过长",
+      "script_killed": "程序占用内存过多",
+      "result_invalid": "无法读取其结果",
+      "wake_limit": "每日唤醒次数已达上限",
+      "wake_not_allowed": "此程序不得唤醒 Bragnan",
+      "internet_off": "沙箱无网络访问权限",
+      "no_sandbox": "此实例无代码沙箱",
+      "no_workshop": "此实例上的工坊已关闭",
+      "interrupted": "服务器在结束前停止了",
+      "sandbox_unavailable": "无法访问沙箱",
+      "script_invalid": "沙箱拒绝该程序",
+      "forbidden": "此实例不允许",
+      "state_too_large": "它保留了太多数据"
+    }
+  },
   "nothing_new": "没有新内容。",
   "views": {
     "yes": "是",

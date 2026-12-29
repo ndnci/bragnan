@@ -16,6 +16,7 @@ use std::pin::Pin;
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
+use bragnan_notify::text::AutomationTexts;
 use bragnan_notify::{New, Priority};
 use bragnan_views::Shows;
 use serde_json::{Value, json};
@@ -651,7 +652,7 @@ async fn over_budget(pool: &PgPool, c: &Claimed, now: OffsetDateTime) -> Result<
         c,
         "automation.budget",
         c.name.clone(),
-        None,
+        Some(words(pool, c.user_id).await?.budget.to_owned()),
         Priority::Normal,
         format!(
             "automation.budget:{}:{}-{}",
@@ -1076,7 +1077,7 @@ async fn settle(
                 c,
                 "automation.failed",
                 c.name.clone(),
-                Some(code.clone()),
+                Some(words(pool, c.user_id).await?.why(&code)),
                 Priority::Normal,
                 format!("automation.failed:{}", c.id),
             )
@@ -1170,6 +1171,16 @@ async fn pause_when_hopeless(
     Ok(true)
 }
 
+/// What is told of automations, in the language of their owner.
+async fn words(pool: &PgPool, owner: Uuid) -> Result<&'static AutomationTexts, Error> {
+    let locale: Option<String> = sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
+        .bind(owner)
+        .fetch_optional(pool)
+        .await
+        .map_err(db_err)?;
+    Ok(&bragnan_notify::text::texts(locale.as_deref().unwrap_or("en")).automation)
+}
+
 async fn tell_paused(
     pool: &PgPool,
     id: Uuid,
@@ -1183,7 +1194,7 @@ async fn tell_paused(
             user_id: owner,
             kind: "automation.paused",
             title: name.to_owned(),
-            body: None,
+            body: Some(words(pool, owner).await?.paused.to_owned()),
             subject: json!({ "kind": "automation", "id": id }),
             priority: Priority::High,
             group_key: Some(format!("automation:{id}")),
@@ -1246,13 +1257,14 @@ async fn failed(
     code: Option<String>,
     now: OffsetDateTime,
 ) -> Result<(), Error> {
+    let why = words(pool, user).await?.why(code.as_deref().unwrap_or_default());
     bragnan_notify::notify_system(
         pool,
         New {
             user_id: user,
             kind: "automation.failed",
             title: name.to_owned(),
-            body: code,
+            body: Some(why),
             subject: json!({ "kind": "automation", "id": automation }),
             priority: Priority::Normal,
             group_key: Some(format!("automation:{automation}")),
@@ -1265,10 +1277,20 @@ async fn failed(
 }
 
 pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error> {
-    type Row = (Uuid, Uuid, Uuid, String, String, i64, Option<String>, bool);
+    type Row = (
+        Uuid,
+        Uuid,
+        Uuid,
+        String,
+        String,
+        i64,
+        Option<String>,
+        bool,
+        Option<String>,
+    );
     let done: Vec<Row> = sqlx::query_as(
         "SELECT ar.id, ar.automation_id, ar.user_id, a.name, r.status::text, r.cost_micros, r.error_code,
-                ar.ending IS NOT DISTINCT FROM 'nothing'
+                ar.ending IS NOT DISTINCT FROM 'nothing', r.stop_reason
          FROM automation_runs ar JOIN runs r ON r.id = ar.run_id JOIN automations a ON a.id = ar.automation_id
          WHERE ar.status = 'running' AND r.status IN ('succeeded', 'failed', 'cancelled') LIMIT 200",
     )
@@ -1276,18 +1298,19 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
     .await
     .map_err(db_err)?;
     let n = done.len() as u64;
-    for (id, automation, user, name, status, cost, err, nothing_new) in done {
+    for (id, automation, user, name, status, cost, err, nothing_new, stopped) in done {
         let status = match status.as_str() {
             "succeeded" => "succeeded",
             "cancelled" => "cancelled",
             _ => "failed",
         };
-        let code = (status != "succeeded").then(|| {
-            err.unwrap_or_else(|| status.to_owned())
-                .chars()
-                .take(60)
-                .collect::<String>()
-        });
+        // One that a limit stopped gave what it had: its history says which limit, and it is no failure.
+        let code = if status == "succeeded" {
+            stopped.clone()
+        } else {
+            Some(err.unwrap_or_else(|| status.to_owned()))
+        };
+        let code = code.map(|c| c.chars().take(60).collect::<String>());
         sqlx::query(
             "UPDATE automation_runs SET status = $2::automation_run_status, cost_micros = $3, error_code = $4, finished_at = $5
              WHERE id = $1",
@@ -1315,7 +1338,14 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
                 // It is read in a notification, an email or a chat: its views are written as text.
                 let words = &bragnan_notify::text::texts(&locale).views;
                 let answer = bragnan_notify::readings::with_last_reading(pool, run, &answer).await?;
-                let answer = bragnan_views::plain(&answer, words, &locale, Shows::default()).markdown;
+                let mut answer = bragnan_views::plain(&answer, words, &locale, Shows::default()).markdown;
+                let mut subject = json!({ "kind": "automation", "id": automation });
+                if stopped.is_some() {
+                    // It leads to the request, where the person asks for the rest.
+                    subject["run"] = json!(run);
+                    let more = bragnan_notify::text::texts(&locale).automation.stopped;
+                    answer = bragnan_notify::ending_with(&answer, more);
+                }
                 bragnan_notify::notify_system(
                     pool,
                     New {
@@ -1323,7 +1353,7 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
                         kind: "automation.result",
                         title: name.clone(),
                         body: Some(answer),
-                        subject: json!({ "kind": "automation", "id": automation }),
+                        subject,
                         priority: Priority::Normal,
                         group_key: None,
                         dedup_key: Some(format!("automation.result:{id}")),

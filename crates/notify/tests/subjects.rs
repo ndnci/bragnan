@@ -460,3 +460,70 @@ async fn telegram_gets_a_topic_per_subject_and_whatsapp_one_message_per_subject(
     assert_eq!(c.iter().filter(|(m, _)| m == "createForumTopic").count(), 1);
     assert_eq!(c.iter().filter(|(m, _)| m == "sendMessage").count(), 3);
 }
+
+#[tokio::test]
+async fn what_the_assistant_wrote_keeps_its_marks_in_a_chat_and_has_none_elsewhere() {
+    let db = fresh_db().await;
+    let pool = db.system();
+    let (clients, calls) = chats(true).await;
+    let ch = channels(clients);
+    let a = user(&db).await;
+    link_chat(&db, a, "telegram", "777").await;
+    let watch = automation(&db, a, "Morning watch", "automation").await;
+    let about = json!({"kind": "automation", "id": watch});
+    let now = datetime!(2027-07-02 08:00 UTC);
+    let result = send(&db, a, "automation.result", about.clone(), "Morning watch", now).await;
+    let failed = send(&db, a, "app.notification", json!({"kind": "app"}), "An app", now).await;
+    for n in [result, failed] {
+        sqlx::query("UPDATE notifications SET body = $2 WHERE id = $1")
+            .bind(n)
+            .bind("## Today\n\n- **Two** posts")
+            .execute(pool)
+            .await
+            .unwrap();
+    }
+    deliver::dispatch(pool, &ch, now).await.unwrap();
+    deliver::send_due(pool, &ch, now).await.unwrap();
+    {
+        let c = calls.lock().unwrap();
+        let sent: Vec<&Value> = c
+            .iter()
+            .filter(|(m, _)| m == "sendMessage")
+            .map(|(_, b)| b)
+            .collect();
+        assert_eq!(sent.len(), 2);
+        let of = |start: &str| {
+            sent.iter()
+                .find(|b| b["text"].as_str().unwrap().starts_with(start))
+                .unwrap_or_else(|| panic!("{start}: {sent:?}"))
+        };
+        // Not its name again: the topic has it.
+        let watch = of("Today\n");
+        let text = watch["text"].as_str().unwrap();
+        assert!(text.contains("• Two posts") && !text.contains("**"), "{text}");
+        assert!(watch["entities"].as_array().is_some_and(|e| !e.is_empty()));
+        // The words of an app stay as they are.
+        assert!(of("An app\n").get("entities").is_none());
+        assert!(
+            of("An app\n")["text"]
+                .as_str()
+                .unwrap()
+                .contains("- **Two** posts")
+        );
+    }
+    // The inbox: which texts are Markdown, and a preview without marks.
+    let mut tx = db.scoped(a).await.unwrap();
+    let all = notify::list(
+        &mut tx,
+        &notify::InboxFilter {
+            limit: 10,
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    assert!(all.iter().all(|n| n.markdown == (n.kind == "automation.result")));
+    let (subject, _) = subject_of(&db, result).await;
+    let seen = notify::subjects::get(&mut tx, subject).await.unwrap();
+    assert_eq!(seen.last_body.as_deref(), Some("Today\n\n• Two posts"));
+}
