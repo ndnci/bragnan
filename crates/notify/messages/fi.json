@@ -70,8 +70,14 @@
     "Verkkohaku",
     "Puhe tällä palvelimella",
     "Keskustelusovellus",
-    "Tiedepaketti"
+    "Tiedepaketti",
+    "Kuvien luominen",
+    "Videoiden luominen",
+    "Musiikin luominen",
+    "Äänitehosteiden luominen",
+    "Puheäänitiedostojen luominen"
   ],
+  "feature_services": "Tarvitset palvelun, joka hoitaa sen omalla avaimellasi: {services}.",
   "feature_request_title": "{name} pyytää ominaisuutta: {feature}",
   "setting_request_title": "{name} pyytää asetusta: {setting}",
   "setting_request_body": "Avaa tämä viesti hyväksyäksesi tai hylätäksesi.",

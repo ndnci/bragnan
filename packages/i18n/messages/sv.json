@@ -433,6 +433,32 @@
       "over": "{model}, standardmodellen, avslutades den {date}. Välj en annan.",
       "overTitle": "Denna modell har avslutats",
       "makeDefault": "Använd som standard",
+      "order": {
+        "help": "Den första svarar. När den misslyckas eller inte har någon kredit kvar går Bragnan vidare av sig själv med den nedanför. En administratör kan stänga av det.",
+        "up": "Flytta upp",
+        "down": "Flytta ner",
+        "upInfo": "Den svarar före den ovanför. Den första i listan blir standard.",
+        "downInfo": "Den nedanför svarar först. Den här tar över när de andra inte kan svara.",
+        "first": "Den är redan först.",
+        "last": "Den är redan sist."
+      },
+      "left": {
+        "credit": "Kredit kvar",
+        "span": {
+          "five_hours": "Femtimmesfönster",
+          "day": "I dag",
+          "week": "Den här veckan",
+          "month": "Den här månaden",
+          "plan": "Ingår i din plan",
+          "key": "Gräns satt för den här nyckeln"
+        },
+        "leftUsed": "{left} kvar · {part} använt",
+        "used": "{part} använt",
+        "renewsAt": "Förnyas kl. {when}",
+        "renewsOn": "Förnyas den {when}",
+        "exhaustedTitle": "Inget kvar hos den här tjänsten",
+        "exhausted": "Den svarar igen när du lägger till kredit där, eller när dess gräns förnyas. Under tiden går Bragnan vidare med dina andra leverantörer om det finns några."
+      },
       "enabled": "Aktiverad",
       "sharedBadge": "Delad",
       "local": "Lokal",
@@ -1125,7 +1151,12 @@
           "search": "Webbsökning",
           "voice": "Röst på denna server",
           "chat_app": "En chattapp",
-          "kit": "Ett vetenskapsset"
+          "kit": "Ett vetenskapsset",
+          "images": "Skapa bilder",
+          "videos": "Skapa videor",
+          "music": "Skapa musik",
+          "sounds": "Skapa ljudeffekter",
+          "speech": "Skapa talade ljudfiler"
         },
         "setUpFirst": "Dess skärm i Administration ställer in det. Säg sedan att det finns där: de som frågade får veta.",
         "open": "Öppna dess skärm",
@@ -1855,6 +1886,7 @@
       "key_needed": "Den här servern ber om en nyckel: klistra in den här.",
       "key_rejected": "Leverantören vägrade denna nyckel. Kontrollera att den är kopierad i sin helhet och fortfarande aktiv.",
       "key_no_credit": "Denna nyckel fungerar, men dess konto har inget kredit kvar. Lägg till kredit hos leverantören och försök igen.",
+      "providers_mixed": "Dina egna leverantörer och de som lånas ut till alla har var sin ordning.",
       "provider_unreachable": "Leverantören svarade inte. Kontrollera adressen eller försök igen om en stund.",
       "not_connected": "GitHub är inte anslutet. Anslut det under Min Bragnan, GitHub.",
       "diverged": "Grenen ändrades på GitHub sedan senaste push.",
@@ -11857,6 +11889,7 @@
       "oauth_connection_added": "Anslöt ett konto från en annan tjänst",
       "oauth_connection_removed": "Kopplade bort ett konto från en annan tjänst",
       "oauth_connection_renewed": "Förnyade anslutningen till en annan tjänst",
+      "provider_arrange": "Ändrade ordningen på modellleverantörerna",
       "provider_create": "Lade till en modellleverantör",
       "provider_delete": "Tog bort en modellleverantör",
       "provider_update": "Ändrade en modellleverantör",

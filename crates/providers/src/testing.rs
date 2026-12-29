@@ -1,6 +1,7 @@
 //! A stand-in model service for tests (feature `testing`): it answers the model list of every
 //! adapter (OpenAI-compatible, Anthropic and Gemini shapes in one body) on any path ending in
-//! `models`, and refuses with `401` a key that contains [`REFUSED`]. Never use it outside tests.
+//! `models`, says a balance the way DeepSeek does, and refuses with `401` a key that contains [`REFUSED`]. Never use it
+//! outside tests.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
@@ -25,7 +26,8 @@ fn key(headers: &HeaderMap) -> String {
 }
 
 async fn answer(uri: Uri, headers: HeaderMap) -> Response {
-    if !uri.path().ends_with("models") {
+    let balance = uri.path().ends_with("/user/balance");
+    if !balance && !uri.path().ends_with("models") {
         return StatusCode::NOT_FOUND.into_response();
     }
     if key(&headers).contains(REFUSED) {
@@ -34,6 +36,13 @@ async fn answer(uri: Uri, headers: HeaderMap) -> Response {
             Json(json!({ "error": { "message": "invalid api key" } })),
         )
             .into_response();
+    }
+    if balance {
+        return Json(
+            json!({ "is_available": true, "balance_infos": [{ "currency": "USD", "total_balance": "12.50",
+            "granted_balance": "0.00", "topped_up_balance": "12.50" }] }),
+        )
+        .into_response();
     }
     Json(json!({
         "data": [{ "id": MODEL, "display_name": "Stand-in model" }],

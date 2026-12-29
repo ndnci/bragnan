@@ -344,3 +344,73 @@ async fn what_an_administrator_sets_up_is_asked_for_too() {
     assert!(open_requests(&db, admin).await.is_empty());
     assert_eq!(told(&db, ada, "instance.feature_settled").await, 2);
 }
+
+/// A service of `scope`, or one lent to everyone, as its form saves it.
+async fn connect(db: &Db, scope: Scope, kind: &str, shared: bool) {
+    sqlx::query(
+        "INSERT INTO model_providers (id, tenant_id, owner_user_id, kind, label, created_by)
+         VALUES ($1, $2, $3, $4, $4, $5)",
+    )
+    .bind(Uuid::now_v7())
+    .bind(scope.tenant_id)
+    .bind((!shared).then_some(scope.user_id))
+    .bind(kind)
+    .bind(scope.user_id)
+    .execute(db.system())
+    .await
+    .unwrap();
+    requests::connected(db, scope).await.unwrap();
+}
+
+/// What no connected service creates (ADR-0253): a card for an administrator, who adds one on its screen, a request to them
+/// for anyone else, and both are answered by adding it.
+#[tokio::test]
+async fn what_no_service_creates_is_offered_and_answered_by_adding_one() {
+    let db = fresh_db().await;
+    let (admin, ada) = people(&db).await;
+    let bob = seed(&db, ada.tenant_id, "bob@example.test", false).await;
+    let elsewhere = seed(&db, Uuid::now_v7(), "eve@example.test", false).await;
+    let tools = registry(None);
+    let ask = r#"[[tool:request_feature {"feature":"videos","reason":"For a birthday"}]]"#;
+    let states = || async {
+        sqlx::query_scalar::<_, String>("SELECT status FROM proposals ORDER BY created_at, id")
+            .fetch_all(db.system())
+            .await
+            .unwrap()
+    };
+
+    let job = run_job(&db, admin, ask).await;
+    run(&db, &tools, &job).await;
+    assert!(pending(&db, admin).await.is_none());
+    assert_eq!(cards(&db, &job).await, ["feature videos"]);
+
+    for who in [ada, bob] {
+        let job = run_job(&db, who, ask).await;
+        run(&db, &tools, &job).await;
+        let a = pending(&db, who).await.unwrap();
+        assert!(a.summary.contains("Creating videos"), "{}", a.summary);
+        approvals::decide(&db, who, a.id, true, Remember::Once, None)
+            .await
+            .unwrap();
+        run(&db, &tools, &job).await;
+    }
+    requests::ask(&db, elsewhere, Feature::Videos, "").await.unwrap();
+    assert_eq!(told(&db, admin, "instance.feature_request").await, 2);
+    assert_eq!(states().await, ["open", "asked", "asked", "asked"]);
+
+    // One that makes no video, then one of Ada's own: the administrators still have both requests.
+    connect(&db, admin, "vercel", true).await;
+    connect(&db, ada, "fal", false).await;
+    assert_eq!(states().await, ["open", "asked", "asked", "asked"]);
+    // With hers, there is nothing to ask for any more.
+    let job = run_job(&db, ada, ask).await;
+    run(&db, &tools, &job).await;
+    assert!(pending(&db, ada).await.is_none());
+
+    // One for everyone answers the card and both requests, and nobody of another organization.
+    connect(&db, admin, "fal", true).await;
+    assert_eq!(states().await, ["accepted", "accepted", "accepted", "asked"]);
+    for (who, times) in [(admin, 0), (ada, 1), (bob, 1), (elsewhere, 0)] {
+        assert_eq!(told(&db, who, "instance.feature_settled").await, times);
+    }
+}

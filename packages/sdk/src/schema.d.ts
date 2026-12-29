@@ -8480,6 +8480,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/providers/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["orderProviders"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/providers/subscriptions": {
         parameters: {
             query?: never;
@@ -8530,6 +8546,26 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["updateProvider"];
+        trace?: never;
+    };
+    "/api/v1/providers/{id}/left": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What the service says is left. Everything is absent when it says nothing, refuses to say it to this key, or cannot be
+         *     reached: that breaks nothing. Your own providers, and those lent to everyone for administrators.
+         */
+        get: operations["getProviderLeft"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/providers/{id}/models": {
@@ -14681,6 +14717,8 @@ export interface components {
             /** @description Something to know before using it: `token_pass`, `opencode_zen` or `opencode_go`. */
             notice?: string | null;
             requires_key: boolean;
+            /** @description The service says what is left to who has a key: `GET /providers/{id}/left` (ADR-0252). */
+            says_left: boolean;
             /**
              * @description Connected by signing in at the service (ADR-0070): `chatgpt` (the only way, no key) or
              *     `openrouter` (a key OpenRouter makes; pasting one still works).
@@ -20725,6 +20763,12 @@ export interface components {
              */
             status: string;
         };
+        ProviderCredit: {
+            /** Format: double */
+            amount: number;
+            /** @description ISO 4217. */
+            currency: string;
+        };
         ProviderDto: {
             allow_private: boolean;
             base_url?: string | null;
@@ -20762,6 +20806,33 @@ export interface components {
             profile_models?: components["schemas"]["ProviderProfileModels"] | null;
             /** @description Shared with every user of the instance (managed by administrators). */
             shared: boolean;
+        };
+        ProviderLeft: {
+            credit?: components["schemas"]["ProviderCredit"] | null;
+            /** @description The service answers nothing more until credit is added or a limit is renewed. */
+            exhausted: boolean;
+            limits: components["schemas"]["ProviderLimit"][];
+        };
+        ProviderLimit: {
+            left?: components["schemas"]["ProviderCredit"] | null;
+            resets_at?: string | null;
+            /**
+             * @description `five_hours`, `day`, `week`, `month`, `plan` (what the plan includes until it is renewed) or `key` (a cap put on
+             *     this key).
+             */
+            span: string;
+            /**
+             * Format: double
+             * @description The used part, from 0 to 1.
+             */
+            used: number;
+        };
+        ProviderOrderRequest: {
+            /**
+             * @description Your own providers, or those lent to everyone, never both. The first that answers becomes the default; the others
+             *     take over in this order when it fails or has no credit left.
+             */
+            ids: string[];
         };
         /** @description The models of the host's provider. A profile the host left out uses the default model. */
         ProviderProfileModels: {
@@ -21958,7 +22029,7 @@ export interface components {
          * @description What may be off, or not set up, on an instance.
          * @enum {string}
          */
-        SandboxFeature: "code" | "internet" | "browser" | "app_builds" | "workshop" | "search" | "voice" | "chat_app" | "kit";
+        SandboxFeature: "code" | "internet" | "browser" | "app_builds" | "workshop" | "search" | "voice" | "chat_app" | "kit" | "images" | "videos" | "music" | "sounds" | "speech";
         /** @description Which optional features of the code sandbox are on. */
         SandboxFeatures: {
             /**
@@ -46303,6 +46374,43 @@ export interface operations {
             };
         };
     };
+    orderProviders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProviderOrderRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getSubscriptions: {
         parameters: {
             query?: never;
@@ -46452,6 +46560,43 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getProviderLeft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderLeft"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

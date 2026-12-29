@@ -1,9 +1,20 @@
 "use client";
 
-import { Anchor, Button, Checkbox, PasswordInput, Switch, TextInput, Tooltip } from "@mantine/core";
+import {
+  ActionIcon,
+  Anchor,
+  Button,
+  Checkbox,
+  PasswordInput,
+  Switch,
+  TextInput,
+  Tooltip,
+} from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { notifications } from "@mantine/notifications";
 import {
+  IconArrowDown,
+  IconArrowUp,
   IconExternalLink,
   IconFeather,
   IconKey,
@@ -20,6 +31,7 @@ import {
   useCreateProvider,
   useDeleteProvider,
   useMe,
+  useOrderProviders,
   useProviderCatalog,
   useProviders,
   useRefreshModels,
@@ -43,6 +55,7 @@ import { HidePersonalSettings } from "./HidePersonalSettings";
 import { ModelChoiceAdmin } from "./ModelChoiceSettings";
 import { OptionCard } from "./OptionsSettings";
 import { ProfileSettings } from "./ProfileSettings";
+import { ProviderLeft } from "./ProviderLeft";
 import { ProviderSharing } from "./ProviderSharing";
 import { Subscriptions } from "./Subscriptions";
 import { PanelSkeleton, useNotify } from "./ui";
@@ -146,8 +159,20 @@ function ProviderList({
   hideDefault?: boolean;
   action?: ReactNode;
 }) {
+  const t = useTranslations("settings.models.order");
   const catalog = useProviderCatalog();
   const titleId = useId();
+  const order = useOrderProviders();
+  const notify = useNotify();
+  // What was asked for is shown at once, until the server says it too.
+  const asked = order.isPending ? order.variables : null;
+  const shown = asked ? [...providers].sort((a, b) => asked.indexOf(a.id) - asked.indexOf(b.id)) : providers;
+  const ordered = manage && providers.length > 1;
+  const move = (at: number, by: 1 | -1) => {
+    const ids = shown.map((p) => p.id);
+    [ids[at], ids[at + by]] = [ids[at + by]!, ids[at]!];
+    order.mutate(ids, { onError: notify.error });
+  };
   return (
     <section className="flex flex-col gap-2" aria-labelledby={title && titleId}>
       {(title || action) && (
@@ -158,18 +183,65 @@ function ProviderList({
           {action}
         </div>
       )}
+      {ordered && <p className="m-0 text-xs text-muted">{t("help")}</p>}
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
-        {providers.map((p) => (
+        {shown.map((p, i) => (
           <ProviderCard
             key={p.id}
             provider={p}
             entry={catalog.data?.find((k) => k.kind === p.kind)}
             manage={manage}
             hideDefault={hideDefault}
+            place={
+              ordered && (
+                <Place
+                  first={i === 0}
+                  last={i === shown.length - 1}
+                  waits={order.isPending}
+                  onMove={(by) => move(i, by)}
+                />
+              )
+            }
           />
         ))}
       </ul>
     </section>
+  );
+}
+
+/** Moves a provider up or down in the order in which they answer (ADR-0251). */
+function Place({
+  first,
+  last,
+  waits,
+  onMove,
+}: {
+  first: boolean;
+  last: boolean;
+  waits: boolean;
+  onMove: (by: 1 | -1) => void;
+}) {
+  const t = useTranslations("settings.models.order");
+  const buttons = [
+    { by: -1, off: first, name: t("up"), info: t("upInfo"), why: t("first"), Icon: IconArrowUp },
+    { by: 1, off: last, name: t("down"), info: t("downInfo"), why: t("last"), Icon: IconArrowDown },
+  ] as const;
+  return (
+    <span className="flex gap-1">
+      {buttons.map(({ by, off, name, info, why, Icon }) => (
+        <DisabledReason key={by} reason={off ? why : null} info={info}>
+          <ActionIcon
+            variant="subtle"
+            color="gray"
+            aria-label={name}
+            disabled={off || waits}
+            onClick={() => onMove(by)}
+          >
+            <Icon size={16} aria-hidden="true" />
+          </ActionIcon>
+        </DisabledReason>
+      ))}
+    </span>
   );
 }
 
@@ -331,12 +403,15 @@ function ProviderCard({
   entry,
   manage,
   hideDefault,
+  place,
 }: {
   provider: Provider;
   entry?: CatalogEntry;
   /** Shows its controls; a shared provider has them in Administration. */
   manage: boolean;
   hideDefault: boolean;
+  /** Its buttons to go up and down in the list. */
+  place?: ReactNode;
 }) {
   const tips = useTranslations("tips");
   const t = useTranslations("settings.models");
@@ -395,22 +470,27 @@ function ProviderCard({
             {tAll("hidePersonal.badge")}
           </InfoBadge>
         )}
-        {!p.managed && !p.built_in && manage && (
-          <span className="ms-auto text-xs text-muted">
-            {p.connection
+        <span className="ms-auto flex items-center gap-2 text-xs text-muted">
+          {!p.managed &&
+            !p.built_in &&
+            manage &&
+            (p.connection
               ? p.connection.account && t("subs.card.account", { email: p.connection.account })
               : p.has_key
                 ? t("keyHint", { hint: p.key_hint ?? "" })
                 : entry?.requires_key
                   ? t("noKey")
-                  : null}
-          </span>
-        )}
+                  : null)}
+          {place}
+        </span>
       </div>
       {p.base_url && !p.managed && manage && (
         <p className="m-0 mt-1 break-all text-xs text-muted">{p.base_url}</p>
       )}
       {p.built_in ? <InstalledUses provider={p} /> : <CapabilityList entry={entry} />}
+      {entry?.says_left && manage && p.has_key && p.enabled && !p.managed && (isAdmin || !p.shared) && (
+        <ProviderLeft id={p.id} />
+      )}
 
       {p.built_in ? (
         <ThisServer provider={p} manage={manage && isAdmin} options={modelOptions} patch={patch} />

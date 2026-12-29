@@ -540,6 +540,12 @@ pub(super) async fn settle(
 }
 
 pub(super) async fn is_on(state: &AppState, scope: Scope, feature: Feature) -> Result<bool, Error> {
+    if feature.creates().is_some() {
+        let mut tx = state.db.scoped(scope).await?;
+        let there = requests::created(&mut tx, feature, true).await?;
+        tx.commit().await.map_err(db_err)?;
+        return Ok(there);
+    }
     let on = features_on(state, scope).await?;
     Ok(feature.is_on(&here(state, on)))
 }

@@ -70,8 +70,14 @@
     "Zoeken op het web",
     "Spraak op deze server",
     "Een chatapp",
-    "Een wetenschapskit"
+    "Een wetenschapskit",
+    "Afbeeldingen maken",
+    "Video's maken",
+    "Muziek maken",
+    "Geluidseffecten maken",
+    "Gesproken audiobestanden maken"
   ],
+  "feature_services": "Er is een dienst voor nodig die dit doet, met een sleutel van jou: {services}.",
   "feature_request_title": "{name} vraagt om een functie: {feature}",
   "setting_request_title": "{name} vraagt om een instelling: {setting}",
   "setting_request_body": "Open dit bericht om te accepteren of te weigeren.",

@@ -70,8 +70,14 @@
     "Search on the web",
     "Voice on this server",
     "A chat app",
-    "A science kit"
+    "A science kit",
+    "Creating images",
+    "Creating videos",
+    "Creating music",
+    "Creating sound effects",
+    "Creating spoken audio files"
   ],
+  "feature_services": "It takes a service that does it, with a key of yours: {services}.",
   "feature_request_title": "{name} asks for a feature: {feature}",
   "setting_request_title": "{name} asks for a setting: {setting}",
   "setting_request_body": "Open this message to accept or decline.",

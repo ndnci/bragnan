@@ -433,6 +433,32 @@
       "over": "{model}, het standaardmodel, is beëindigd op {date}. Kies een andere.",
       "overTitle": "Dit model is beëindigd",
       "makeDefault": "Standaard gebruiken",
+      "order": {
+        "help": "De eerste antwoordt. Wanneer die faalt of geen tegoed meer heeft, gaat Bragnan vanzelf verder met de volgende eronder. Een beheerder kan dat uitschakelen.",
+        "up": "Omhoog verplaatsen",
+        "down": "Omlaag verplaatsen",
+        "upInfo": "Deze antwoordt vóór de optie erboven. De eerste in de lijst wordt de standaard.",
+        "downInfo": "De optie eronder antwoordt eerst. Deze neemt het over wanneer de anderen niet kunnen antwoorden.",
+        "first": "Deze staat al bovenaan.",
+        "last": "Deze staat al onderaan."
+      },
+      "left": {
+        "credit": "Resterend tegoed",
+        "span": {
+          "five_hours": "Venster van vijf uur",
+          "day": "Vandaag",
+          "week": "Deze week",
+          "month": "Deze maand",
+          "plan": "Inbegrepen in je abonnement",
+          "key": "Limiet ingesteld op deze sleutel"
+        },
+        "leftUsed": "{left} over · {part} gebruikt",
+        "used": "{part} gebruikt",
+        "renewsAt": "Vernieuwd om {when}",
+        "renewsOn": "Vernieuwd op {when}",
+        "exhaustedTitle": "Niets meer over bij deze dienst",
+        "exhausted": "Deze antwoordt weer zodra je daar tegoed toevoegt, of wanneer de limiet wordt vernieuwd. Ondertussen gaat Bragnan verder met je andere providers als je die hebt."
+      },
       "enabled": "Ingeschakeld",
       "sharedBadge": "Gedeeld",
       "local": "Lokaal",
@@ -1125,7 +1151,12 @@
           "search": "Web zoeken",
           "voice": "Spraak op deze server",
           "chat_app": "Een chat-app",
-          "kit": "Een wetenschapsset"
+          "kit": "Een wetenschapsset",
+          "images": "Afbeeldingen maken",
+          "videos": "Video's maken",
+          "music": "Muziek maken",
+          "sounds": "Geluidseffecten maken",
+          "speech": "Gesproken audiobestanden maken"
         },
         "setUpFirst": "Het scherm in Beheer stelt het in. Zeg dan dat het er is: de mensen die het vroegen worden verteld.",
         "open": "Open het scherm",
@@ -1855,6 +1886,7 @@
       "key_needed": "Deze server vraagt om een sleutel: plak deze hier.",
       "key_rejected": "De provider heeft deze sleutel geweigerd. Controleer of deze volledig is gekopieerd en nog actief is.",
       "key_no_credit": "Deze sleutel werkt, maar het account heeft geen tegoed meer. Voeg wat toe bij de provider en probeer het opnieuw.",
+      "providers_mixed": "Je eigen providers en de providers die aan iedereen zijn uitgeleend, hebben elk hun eigen volgorde.",
       "provider_unreachable": "De provider reageerde niet. Controleer het adres of probeer het later opnieuw.",
       "not_connected": "GitHub is niet verbonden. Verbind het in Mijn Bragnan, GitHub.",
       "diverged": "De branch is op GitHub gewijzigd sinds de laatste push.",
@@ -11857,6 +11889,7 @@
       "oauth_connection_added": "Account van andere service verbonden",
       "oauth_connection_removed": "Account van andere service ontkoppeld",
       "oauth_connection_renewed": "Verbinding met andere service vernieuwd",
+      "provider_arrange": "De volgorde van de modelproviders gewijzigd",
       "provider_create": "Modelprovider toegevoegd",
       "provider_delete": "Modelprovider verwijderd",
       "provider_update": "Modelprovider gewijzigd",

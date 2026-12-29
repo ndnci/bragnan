@@ -433,6 +433,32 @@
       "over": "{model} varsayılan modeli {date} tarihinde sona erdi. Lütfen başka bir tane seçin.",
       "overTitle": "Bu model sona erdi",
       "makeDefault": "Varsayılan olarak kullan",
+      "order": {
+        "help": "İlk sıradaki yanıt verir. Başarısız olduğunda veya kredisi kalmadığında, Bragnan kendiliğinden alttakiyle devam eder. Bir yönetici bunu kapatabilir.",
+        "up": "Yukarı taşı",
+        "down": "Aşağı taşı",
+        "upInfo": "Üstündekinden önce yanıt verir. Listenin ilki varsayılan olur.",
+        "downInfo": "Altındaki önce yanıt verir. Diğerleri yanıt veremediğinde bu devreye girer.",
+        "first": "Zaten ilk sırada.",
+        "last": "Zaten son sırada."
+      },
+      "left": {
+        "credit": "Kalan kredi",
+        "span": {
+          "five_hours": "Beş saatlik pencere",
+          "day": "Bugün",
+          "week": "Bu hafta",
+          "month": "Bu ay",
+          "plan": "Planınıza dahil",
+          "key": "Bu anahtar için belirlenen üst sınır"
+        },
+        "leftUsed": "{left} kaldı · {part} kullanıldı",
+        "used": "{part} kullanıldı",
+        "renewsAt": "{when} saatinde yenilenir",
+        "renewsOn": "{when} tarihinde yenilenir",
+        "exhaustedTitle": "Bu hizmette hiçbir şey kalmadı",
+        "exhausted": "Oraya kredi eklediğinizde veya limiti yenilendiğinde tekrar yanıt verir. Bu arada, başka sağlayıcılarınız varsa Bragnan onlarla devam eder."
+      },
       "enabled": "Etkin",
       "sharedBadge": "Paylaşılan",
       "local": "Yerel",
@@ -1125,7 +1151,12 @@
           "search": "Web araması",
           "voice": "Bu sunucuda ses",
           "chat_app": "Bir sohbet uygulaması",
-          "kit": "Bir bilim seti"
+          "kit": "Bir bilim seti",
+          "images": "Görsel oluşturma",
+          "videos": "Video oluşturma",
+          "music": "Müzik oluşturma",
+          "sounds": "Ses efekti oluşturma",
+          "speech": "Konuşma ses dosyaları oluşturma"
         },
         "setUpFirst": "Yönetimdeki ekranı kurar. Sonra orada olduğunu söyleyin: isteyen kişilere bildirilir.",
         "open": "Ekranını açın",
@@ -1855,6 +1886,7 @@
       "key_needed": "Bu sunucu bir anahtar istiyor: buraya yapıştırın.",
       "key_rejected": "Sağlayıcı bu anahtarı reddetti. Tam olarak kopyalandığından ve hala aktif olduğundan emin olun.",
       "key_no_credit": "Bu anahtar çalışıyor ancak hesabında kredi kalmamış. Sağlayıcıya kredi ekleyin, ardından tekrar deneyin.",
+      "providers_mixed": "Kendi sağlayıcılarınızın ve herkese ödünç verilen sağlayıcıların her birinin kendi sırası vardır.",
       "provider_unreachable": "Sağlayıcı yanıt vermedi. Adresi kontrol edin veya bir süre sonra tekrar deneyin.",
       "not_connected": "GitHub bağlı değil. Bragnan'ım, GitHub bölümünden bağlayın.",
       "diverged": "Son gönderimden bu yana GitHub'daki dal değişti.",
@@ -11857,6 +11889,7 @@
       "oauth_connection_added": "Başka bir hizmetin hesabı bağlandı",
       "oauth_connection_removed": "Başka bir hizmetin hesabının bağlantısı kesildi",
       "oauth_connection_renewed": "Başka bir hizmete olan bağlantı yenilendi",
+      "provider_arrange": "Model sağlayıcılarının sırası değiştirildi",
       "provider_create": "Bir model sağlayıcısı eklendi",
       "provider_delete": "Bir model sağlayıcısı kaldırıldı",
       "provider_update": "Bir model sağlayıcısı değiştirildi",

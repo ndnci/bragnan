@@ -70,8 +70,14 @@
     "Søk på nettet",
     "Stemme på denne serveren",
     "En chatteapp",
-    "En vitenskapspakke"
+    "En vitenskapspakke",
+    "Opprette bilder",
+    "Opprette videoer",
+    "Lage musikk",
+    "Lage lydeffekter",
+    "Lage talte lydfiler"
   ],
+  "feature_services": "Det krever en tjeneste som gjør det, med en nøkkel fra deg: {services}.",
   "feature_request_title": "{name} ber om en funksjon: {feature}",
   "setting_request_title": "{name} ber om en innstilling: {setting}",
   "setting_request_body": "Åpne denne meldingen for å godta eller avslå.",

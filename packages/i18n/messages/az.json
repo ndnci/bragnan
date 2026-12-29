@@ -433,6 +433,32 @@
       "over": "{model}, standart model, {date} tarixində sona çatdı. Başqa birini seçin.",
       "overTitle": "Bu model sona çatdı",
       "makeDefault": "Varsayılan olaraq istifadə et",
+      "order": {
+        "help": "Birinci cavab verir. O uğursuz olduqda və ya krediti qalmadıqda, Bragnan avtomatik olaraq aşağıdakı ilə davam edir. Administrator bunu söndürə bilər.",
+        "up": "Yuxarı qaldır",
+        "down": "Aşağı endir",
+        "upInfo": "O, yuxarıdakından əvvəl cavab verir. Siyahının birincisi standart olur.",
+        "downInfo": "Aşağıdakı əvvəl cavab verir. Digərləri cavab verə bilmədikdə bu, onların yerini alır.",
+        "first": "O, artıq birincidir.",
+        "last": "O, artıq sonuncudur."
+      },
+      "left": {
+        "credit": "Qalan kredit",
+        "span": {
+          "five_hours": "Beş saatlıq pəncərə",
+          "day": "Bu gün",
+          "week": "Bu həftə",
+          "month": "Bu ay",
+          "plan": "Planınıza daxildir",
+          "key": "Bu açar üçün müəyyən edilmiş limit"
+        },
+        "leftUsed": "{left} qalıb · {part} istifadə olunub",
+        "used": "{part} istifadə olunub",
+        "renewsAt": "{when} vaxtı yenilənir",
+        "renewsOn": "{when} tarixində yenilənir",
+        "exhaustedTitle": "Bu xidmətdə heç nə qalmayıb",
+        "exhausted": "Orada kredit əlavə etdikdə və ya limiti yeniləndikdə yenidən cavab verəcək. Bu arada, əgər varsa, Bragnan digər provayderlərinizlə davam edir."
+      },
       "enabled": "Aktiv",
       "sharedBadge": "Paylaşılan",
       "local": "Yerli",
@@ -1125,7 +1151,12 @@
           "search": "Veb axtarış",
           "voice": "Bu serverdə səs",
           "chat_app": "Söhbət tətbiqi",
-          "kit": "Elm dəsti"
+          "kit": "Elm dəsti",
+          "images": "Şəkillərin yaradılması",
+          "videos": "Videoların yaradılması",
+          "music": "Musiqinin yaradılması",
+          "sounds": "Səs effektlərinin yaradılması",
+          "speech": "Səsləndirilmiş audio faylların yaradılması"
         },
         "setUpFirst": "İdarəetmədəki ekranı onu qurur. Sonra onun olduğunu deyin: soruşanlara bildirilir.",
         "open": "Onun ekranını açın",
@@ -1855,6 +1886,7 @@
       "key_needed": "Bu server açar tələb edir: onu buraya yapışdırın.",
       "key_rejected": "Təminatçı bu açarı rədd etdi. Onun tam kopyalandığını və hələ də aktiv olduğunu yoxlayın.",
       "key_no_credit": "Bu açar işləyir, lakin onun hesabında kredit qalmayıb. Təminatçıda bir az əlavə edin, sonra yenidən cəhd edin.",
+      "providers_mixed": "Öz provayderlərinizin və hamıya verilənlərin hər birinin öz sırası var.",
       "provider_unreachable": "Təminatçı cavab vermədi. Ünvanı yoxlayın və ya bir az sonra yenidən cəhd edin.",
       "not_connected": "GitHub qoşulmayıb. Onu Mənim Bragnan, GitHub-da qoşun.",
       "diverged": "Son göndərmədən sonra GitHub-da budaq dəyişdi.",
@@ -11857,6 +11889,7 @@
       "oauth_connection_added": "Başqa xidmətin hesabını bağladı",
       "oauth_connection_removed": "Başqa xidmətin hesabının əlaqəsini kəsdi",
       "oauth_connection_renewed": "Başqa xidmətə qoşulmanı yenilədi",
+      "provider_arrange": "Model provayderlərinin sırası dəyişdirildi",
       "provider_create": "Model provayderi əlavə etdi",
       "provider_delete": "Model provayderini sildi",
       "provider_update": "Model provayderini dəyişdi",

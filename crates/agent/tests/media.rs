@@ -580,7 +580,7 @@ async fn nothing_is_asked_when_nothing_can_make_it() {
     let tool = registry.get(CREATE_AUDIO).unwrap();
     let no = tool.refusal(&ctx, &args).await.unwrap();
     assert!(
-        no.told.contains("No connected service makes music"),
+        no.told.contains("No connected service makes music") && no.told.contains("request_feature `music`"),
         "{}",
         no.told
     );
