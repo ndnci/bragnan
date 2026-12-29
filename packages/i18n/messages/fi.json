@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Tämä selain ei pysty tallentamaan mikrofonia.",
       "denied": "Mikrofonin käyttö on estetty. Salli se selaimen sivuston asetuksissa puhuaksesi.",
-      "unavailable": "Mikrofonia ei voitu käyttää."
+      "unavailable": "Mikrofonia ei voitu käyttää.",
+      "recognition": "Tämän selaimen puheentunnistus on pois päältä. Kytke sanelu päälle iPhonessa tai iPadissa kohdasta Asetukset, Yleiset, Näppäimistö ja yritä sitten uudelleen."
     },
     "empty": "Kirjoita jotain tai liitä tiedosto ensin.",
     "tooLong": "Viesti voi olla enintään {max, number} merkkiä: lyhennä sitä {over, number} merkillä.",
@@ -234,6 +235,10 @@
       "cancel": "Peruuta äänisyöte",
       "elapsed": "Kuunteluaika",
       "nothing": "Mitään ei kuultu. Tarkista mikrofoni ja yritä uudelleen.",
+      "opening": "Mikrofoni ei ole vielä avautunut. Jos laitteesi pyytää lupaa, salli se. Muussa tapauksessa aloita uudelleen.",
+      "quiet": "Mitään ei ole vielä ymmärretty. Puhu hieman lähempänä mikrofonia tai aloita uudelleen.",
+      "again": "Aloita uudelleen",
+      "againInfo": "Sulkee mikrofonin ja avaa sen uudelleen. Jo ymmärretty sisältö säilytetään.",
       "failed": "Selaimen puheentunnistus ei vastannut. Yritä uudelleen tai valitse toinen ääni asetuksista."
     },
     "more": "Malli, syvätutkimus, budjetti…",

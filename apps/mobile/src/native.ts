@@ -100,9 +100,10 @@ export type PushState = "on" | "off" | "denied" | "no_build";
 
 /** Asks for permission, gets this phone's Expo push token and registers it with the instance. */
 export async function enablePush(session: Session, label: string): Promise<PushState> {
-  const projectId = (Constants.expoConfig?.extra as { eas?: { projectId?: string } } | undefined)?.eas
-    ?.projectId;
-  if (!projectId) return "no_build";
+  const extra = Constants.expoConfig?.extra as
+    { androidPush?: boolean; eas?: { projectId?: string } } | undefined;
+  const projectId = extra?.eas?.projectId;
+  if (!projectId || (Platform.OS === "android" && !extra?.androidPush)) return "no_build";
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync("default", {
       name: "Bragnan",

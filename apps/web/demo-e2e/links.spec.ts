@@ -122,6 +122,8 @@ test("staying on a link says where it leads, and its page is asked for only then
   );
   const link = card(page).getByRole("link", { name: "the tram" });
   await expect(link).toBeVisible();
+  // What comes under a whole answer pushes it up: a pointer put on the link before would no longer be on it.
+  await expect(page.getByRole("button", { name: "I do not like this answer" })).toBeVisible();
   expect(asked).toEqual([]);
   await link.hover();
   const about = page.getByTestId("link-preview");

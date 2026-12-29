@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Dieser Browser kann das Mikrofon nicht aufnehmen.",
       "denied": "Der Mikrofonzugriff ist gesperrt. Erlaube ihn in den Website-Einstellungen deines Browsers, um zu sprechen.",
-      "unavailable": "Es konnte kein Mikrofon verwendet werden."
+      "unavailable": "Es konnte kein Mikrofon verwendet werden.",
+      "recognition": "Die Spracherkennung dieses Browsers ist ausgeschaltet. Schalte auf einem iPhone oder iPad unter Einstellungen, Allgemein, Tastatur die Diktierfunktion ein und versuche es dann erneut."
     },
     "empty": "Schreibe zuerst etwas oder hänge eine Datei an.",
     "tooLong": "Eine Nachricht fasst höchstens {max, number} Zeichen: Kürze sie um {over, number}.",
@@ -234,6 +235,10 @@
       "cancel": "Spracheingabe abbrechen",
       "elapsed": "Dauer des Zuhörens",
       "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal.",
+      "opening": "Das Mikrofon wurde noch nicht geöffnet. Wenn dein Gerät danach fragt, erlaube den Zugriff. Andernfalls starte erneut.",
+      "quiet": "Es wurde noch nichts verstanden. Sprich etwas näher ans Mikrofon oder starte erneut.",
+      "again": "Erneut starten",
+      "againInfo": "Schließt das Mikrofon und öffnet es noch einmal. Was bereits verstanden wurde, bleibt erhalten.",
       "failed": "Die Spracherkennung des Browsers hat nicht geantwortet. Versuche es noch einmal oder wähle in den Einstellungen eine andere Stimme."
     },
     "more": "Modell, Deep Research, Budget…",

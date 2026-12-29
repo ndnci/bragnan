@@ -55,7 +55,7 @@ export async function record(
 
   // Listening for speech and pauses.
   const timer = window.setInterval(() => {
-    if (listener.over(meter.level(), performance.now())) end(false, !pauses);
+    if (listener.over(meter.measures() ? meter.level() : null, performance.now())) end(false, !pauses);
   }, 100);
 
   const release = () => {
@@ -68,7 +68,7 @@ export async function record(
   };
   recorder.onstop = () => {
     release();
-    const keep = !cancelled && (listener.heard || manual) && parts.length > 0;
+    const keep = !cancelled && (listener.heard || listener.unmeasured || manual) && parts.length > 0;
     onDone(keep ? new Blob(parts, { type: mime.split(";")[0] }) : null);
   };
   const end = (cancel: boolean, byPerson: boolean) => {
@@ -79,5 +79,8 @@ export async function record(
     if (recorder.state !== "inactive") recorder.stop();
     else release();
   };
+  // The device took the microphone back (a call, another app): what was said until then is kept.
+  for (const track of stream.getAudioTracks()) track.addEventListener("ended", () => end(false, true));
+  recorder.onerror = () => end(false, true);
   return { stop: () => end(false, true), cancel: () => end(true, true), meter };
 }

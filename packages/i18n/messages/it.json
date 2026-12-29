@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Questo browser non può registrare il microfono.",
       "denied": "L’accesso al microfono è bloccato. Consentilo nelle impostazioni del sito del tuo browser per parlare.",
-      "unavailable": "Non è stato possibile usare nessun microfono."
+      "unavailable": "Non è stato possibile usare nessun microfono.",
+      "recognition": "Il riconoscimento vocale di questo browser è disattivato. Su iPhone o iPad, attiva Dettatura in Impostazioni, Generali, Tastiera, quindi riprova."
     },
     "empty": "Scrivi qualcosa o allega un file prima.",
     "tooLong": "Un messaggio può contenere al massimo {max, number} caratteri: accorcialo di {over, number}.",
@@ -234,6 +235,10 @@
       "cancel": "Annulla l’input vocale",
       "elapsed": "Tempo di ascolto",
       "nothing": "Non si è sentito nulla. Controlla il microfono e riprova.",
+      "opening": "Il microfono non si è ancora aperto. Se il dispositivo lo chiede, consentilo. Altrimenti, ricomincia.",
+      "quiet": "Non è stato ancora compreso nulla. Parla un po' più vicino al microfono, oppure ricomincia.",
+      "again": "Ricomincia",
+      "againInfo": "Chiude il microfono e lo riapre ancora una volta. Ciò che è già stato compreso viene mantenuto.",
       "failed": "Il riconoscimento vocale del browser non ha risposto. Riprova o scegli un’altra voce nelle Impostazioni."
     },
     "more": "Modello, ricerca approfondita, budget…",

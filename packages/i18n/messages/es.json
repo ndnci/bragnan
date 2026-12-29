@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Este navegador no puede grabar el micrófono.",
       "denied": "El acceso al micrófono está bloqueado. Permítelo en la configuración del sitio de tu navegador para hablar.",
-      "unavailable": "No se pudo usar ningún micrófono."
+      "unavailable": "No se pudo usar ningún micrófono.",
+      "recognition": "El reconocimiento de voz de este navegador está desactivado. En un iPhone o iPad, activa el Dictado en Ajustes, General, Teclado y vuelve a intentarlo."
     },
     "empty": "Escribe algo o adjunta un archivo primero.",
     "tooLong": "Un mensaje admite como máximo {max, number} caracteres: acórtalo en {over, number}.",
@@ -234,6 +235,10 @@
       "cancel": "Cancelar la entrada de voz",
       "elapsed": "Tiempo de escucha",
       "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo.",
+      "opening": "El micrófono aún no se ha abierto. Si tu dispositivo lo solicita, permite el acceso. De lo contrario, vuelve a empezar.",
+      "quiet": "Todavía no se ha entendido nada. Habla un poco más cerca del micrófono o vuelve a empezar.",
+      "again": "Volver a empezar",
+      "againInfo": "Cierra el micrófono y lo vuelve a abrir. Se conserva lo que ya se había entendido.",
       "failed": "El reconocimiento de voz del navegador no ha respondido. Inténtalo de nuevo o elige otra voz en Ajustes."
     },
     "more": "Modelo, investigación profunda, presupuesto…",

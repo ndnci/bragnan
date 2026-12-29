@@ -593,11 +593,17 @@
     "now": "Envoyer maintenant",
     "choose": "Choisir ce que Bragnan peut lire",
     "privacyTitle": "Ce qui quitte ce téléphone",
-    "privacy": "Une ligne par jour, avec des sommes et des moyennes : jamais chaque mesure, ni où vous avez couru, ni quoi que ce soit d’autre. Elle va à votre propre Bragnan et nulle part ailleurs. La première fois : les 30 derniers jours.",
+    "privacy": "Une ligne par jour, avec des sommes et des moyennes : jamais chaque mesure, ni où vous avez couru, ni quoi que ce soit d’autre. Ce téléphone ne l’envoie qu’à votre propre Bragnan. La première fois : les 30 derniers jours.",
     "readers": "Là, seul un modèle sur votre propre réseau les lit. Vous pouvez autoriser les modèles en ligne sur le web, dans Mon Bragnan. Ce qui vient d’un iPhone ne leur parvient jamais.",
     "there": "Ce que votre Bragnan possède",
     "none": "Rien pour l’instant.",
     "deleteBody": "Elles quittent votre Bragnan pour de bon, et ce téléphone cesse d’envoyer. Votre téléphone garde les siennes."
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "intro": "Ce que vous écrivez et joignez dans cette app va au Bragnan avec lequel vous l’avez appairée. L’app n’a ni publicité ni mesure d’audience.",
+    "others": "Les notifications passent par Expo, puis par Apple ou Google, sans dire de quoi elles parlent. La reconnaissance vocale de votre téléphone peut envoyer votre voix à Apple ou à Google.",
+    "policy": "Lire la politique de confidentialité"
   },
   "glance": {
     "ask": "Demander à Bragnan",

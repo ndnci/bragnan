@@ -593,11 +593,17 @@
     "now": "Enviar ahora",
     "choose": "Elegir qué puede leer Bragnan",
     "privacyTitle": "Lo que sale de este teléfono",
-    "privacy": "Una línea por cada día, con sumas y promedios: nunca cada medida, dónde corriste, ni nada más. Va a tu propio Bragnan y a ningún otro lugar. La primera vez, los últimos 30 días.",
+    "privacy": "Una línea por cada día, con sumas y promedios: nunca cada medida, dónde corriste, ni nada más. Este teléfono la envía solo a tu propio Bragnan. La primera vez, los últimos 30 días.",
     "readers": "Allí, solo un modelo en tu propia red lo lee. Puedes permitir modelos en línea en la web, en Mi Bragnan. Lo que proviene de un iPhone nunca va hacia ellos.",
     "there": "Lo que tiene tu Bragnan",
     "none": "Nada aún.",
     "deleteBody": "Desaparece de tu Bragnan para siempre, y este teléfono deja de enviar. Tu teléfono conserva lo suyo."
+  },
+  "privacy": {
+    "title": "Privacidad",
+    "intro": "Lo que escribes y adjuntas en esta app va al Bragnan con el que la vinculaste. La app no tiene publicidad ni herramientas de análisis.",
+    "others": "Las notificaciones pasan por Expo y después por Apple o Google, sin decir de qué tratan. El reconocimiento de voz de tu teléfono puede enviar tu voz a Apple o Google.",
+    "policy": "Leer la política de privacidad"
   },
   "glance": {
     "ask": "Preguntar a Bragnan",

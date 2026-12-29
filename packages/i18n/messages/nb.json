@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Denne nettleseren kan ikke ta opp mikrofonen.",
       "denied": "Mikrofontilgang er blokkert. Tillat det i nettleserens nettstedsinnstillinger for å snakke.",
-      "unavailable": "Ingen mikrofon kunne brukes."
+      "unavailable": "Ingen mikrofon kunne brukes.",
+      "recognition": "Talegjenkjenningen i denne nettleseren er av. På en iPhone eller iPad kan du slå på diktering under Innstillinger, Generelt, Tastatur, og deretter prøve igjen."
     },
     "empty": "Skriv noe eller legg ved en fil først.",
     "tooLong": "En melding kan ha maks {max, number} tegn: forkort den med {over, number}.",
@@ -234,6 +235,10 @@
       "cancel": "Avbryt taleinntasting",
       "elapsed": "Tid brukt på lytting",
       "nothing": "Ingenting ble hørt. Sjekk mikrofonen og prøv igjen.",
+      "opening": "Mikrofonen er ikke åpnet ennå. Hvis enheten din ber om tillatelse, må du gi den. Ellers kan du starte på nytt.",
+      "quiet": "Ingenting ble forstått ennå. Snakk litt nærmere mikrofonen, eller start på nytt.",
+      "again": "Start på nytt",
+      "againInfo": "Lukker mikrofonen og åpner den på nytt. Det som allerede er forstått, beholdes.",
       "failed": "Nettleserens talegjenkjenning svarte ikke. Prøv igjen, eller velg en annen stemme i Innstillinger."
     },
     "more": "Modell, dybdeforskning, budsjett…",
