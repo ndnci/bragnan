@@ -126,10 +126,7 @@ export function AnswerCard({
               over={followed}
               compared={compared}
             >
-              <Markdown
-                source={followed ? text : withoutChoices(text, choices ?? [])}
-                writing={!done}
-              />
+              <Markdown source={followed ? text : withoutChoices(text, choices ?? [])} writing={!done} />
             </AnswerValues>
           </View>
           {canMakeApp && <MakeApp runId={id} />}

@@ -42,6 +42,7 @@ export function Composer({
   onSend,
   onStop,
   busy: answering,
+  awaited,
   stopping,
   sending,
   uploading,
@@ -241,7 +242,14 @@ export function Composer({
           {busy ? (
             <>
               {!empty && (
-                <Main icon="send" label={ts(awaited ? "instead" : "steer")} soft busy={sending} off={!!problem} onPress={onSend} />
+                <Main
+                  icon="send"
+                  label={ts(awaited ? "instead" : "steer")}
+                  soft
+                  busy={sending}
+                  off={!!problem}
+                  onPress={onSend}
+                />
               )}
               <Main
                 icon="stop"

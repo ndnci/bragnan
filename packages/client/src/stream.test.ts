@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { applyEvent, approvalBatches, emptyRun, isTerminal, presenceOf, withoutChoices, type RunView } from "./run";
+import {
+  applyEvent,
+  approvalBatches,
+  emptyRun,
+  isTerminal,
+  presenceOf,
+  withoutChoices,
+  type RunView,
+} from "./run";
 import { follow, SseParser, type StreamingFetch } from "./sse";
 
 describe("server-sent events", () => {
