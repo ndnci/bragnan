@@ -28,6 +28,9 @@
     "fingerprintTitle": "Örnek anahtarını karşılaştırın",
     "fingerprintBody": "Bu, örneğinizin kodun yanında gösterdiği anahtarla eşleşmelidir. Eşleşmiyorsa, başka biri yanıt veriyordur: devam etmeyin.",
     "confirm": "Eşleşiyor, eşle",
+    "linkTitle": "Bu telefon bu adrese bağlansın mı?",
+    "linkBody": "Bir bağlantı bunu istiyor. Yalnızca bu kodu az önce kendi Bragnan'ınızda oluşturduysanız kabul edin: uygulamada yazdıklarınız bu adrese gidecek.",
+    "linkConfirm": "Bu telefonu bağlayın",
     "pairing": "Eşleme yapılıyor…",
     "cameraDenied": "Kodu taramak için kameraya izin verin veya bağlantıyı yapıştırın.",
     "errors": {

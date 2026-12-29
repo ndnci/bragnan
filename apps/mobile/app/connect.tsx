@@ -1,6 +1,8 @@
 /**
  * Pairing: scan the code the web app shows, paste its link, or type the address and the code and
- * compare the instance key by eye. The code is only sent once the instance proved its key.
+ * compare the instance key by eye. The code is only sent once the instance proved its key. A link that
+ * opened the app pairs nothing by itself: a page or a message may have made it, so the person sees where
+ * it leads and accepts first.
  */
 import { useEffect, useRef, useState } from "react";
 import { Image, StyleSheet, View } from "react-native";
@@ -24,7 +26,8 @@ import { Button, Card, Field, Note, Notice, Screen, Title } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
 
-type Mode = "menu" | "scan" | "paste" | "manual";
+type Mode = "menu" | "scan" | "paste" | "manual" | "opened";
+type Found = { url: string; code: string; doc: Discovery };
 
 export default function Connect() {
   const t = useTranslations("connect");
@@ -38,7 +41,7 @@ export default function Connect() {
   const [link, setLink] = useState("");
   const [url, setUrl] = useState("");
   const [code, setCode] = useState("");
-  const [found, setFound] = useState<{ url: string; doc: Discovery } | null>(null);
+  const [found, setFound] = useState<Found | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [permission, requestPermission] = useCameraPermissions();
@@ -66,17 +69,22 @@ export default function Connect() {
     }
   };
 
-  // Opened from a bragnan://pair link (the phone's own camera app, or a tap on the link).
+  // Opened from a bragnan://pair link (the phone's own camera app, or a tap on the link): it is asked first.
   useEffect(() => {
-    if (params.link) void fromLink(params.link);
+    if (!params.link) return;
+    setMode("opened");
+    setFound(null);
+    const l = readLink(params.link);
+    if (l) void check(l.url, l.code, l.fingerprint);
+    else fail(new PairingFailure("invalid_link"));
   }, [params.link]); // once per link
 
-  const check = async () => {
+  const check = async (address: string, withCode: string, fingerprint?: string) => {
     setBusy(true);
     setError(null);
     try {
-      const u = normalizeUrl(url, allowHttp);
-      setFound({ url: u, doc: await inspect(u, fetch) });
+      const u = normalizeUrl(address, allowHttp);
+      setFound({ url: u, code: withCode, doc: await inspect(u, fetch, fingerprint) });
       setBusy(false);
     } catch (e) {
       fail(e);
@@ -87,7 +95,7 @@ export default function Connect() {
     if (!found) return;
     setBusy(true);
     try {
-      await done(await redeem(found.url, code, found.doc, name, fetch));
+      await done(await redeem(found.url, found.code, found.doc, name, fetch));
     } catch (e) {
       fail(e);
     }
@@ -201,7 +209,7 @@ export default function Connect() {
             label={t("check")}
             busy={busy}
             disabled={!url.trim() || !code.trim()}
-            onPress={() => void check()}
+            onPress={() => void check(url, code)}
           />
         </View>
       )}
@@ -209,13 +217,22 @@ export default function Connect() {
       {found && (
         <Card>
           <Text accessibilityRole="header" style={[styles.h, { color: theme.text }]}>
-            {t("fingerprintTitle")}
+            {t(mode === "opened" ? "linkTitle" : "fingerprintTitle")}
           </Text>
-          <Note>{t("fingerprintBody")}</Note>
+          {mode === "opened" && (
+            <Text selectable style={[styles.address, { color: theme.text }]}>
+              {found.url}
+            </Text>
+          )}
+          <Note>{t(mode === "opened" ? "linkBody" : "fingerprintBody")}</Note>
           <Text selectable style={[styles.fp, { color: theme.text }]}>
             {found.doc.fingerprint}
           </Text>
-          <Button label={t("confirm")} busy={busy} onPress={() => void confirm()} />
+          <Button
+            label={t(mode === "opened" ? "linkConfirm" : "confirm")}
+            busy={busy}
+            onPress={() => void confirm()}
+          />
         </Card>
       )}
 
@@ -228,6 +245,7 @@ export default function Connect() {
             setFound(null);
             setError(null);
             scanned.current = false;
+            router.setParams({ link: undefined });
           }}
         />
       )}
@@ -242,5 +260,6 @@ const styles = StyleSheet.create({
   camera: { height: 360, borderRadius: 16, overflow: "hidden", justifyContent: "flex-end" },
   overlay: { textAlign: "center", padding: 12, backgroundColor: "rgba(0,0,0,0.45)" },
   h: { fontSize: 17, fontWeight: "600" },
+  address: { fontSize: 16, fontWeight: "600" },
   fp: { fontFamily: "monospace", fontSize: 14 },
 });

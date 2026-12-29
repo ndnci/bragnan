@@ -28,6 +28,9 @@
     "fingerprintTitle": "Sammenlign instansnøglen",
     "fingerprintBody": "Den skal matche nøglen, som din instans viser ved siden af koden. Hvis den ikke gør det, svarer en anden: fortsæt ikke.",
     "confirm": "Den matcher, par",
+    "linkTitle": "Vil du forbinde denne telefon til denne adresse?",
+    "linkBody": "Et link beder om det. Accepter kun, hvis du lige har oprettet denne kode i din egen Bragnan: det, du skriver i appen, vil blive sendt til denne adresse.",
+    "linkConfirm": "Forbind denne telefon",
     "pairing": "Parring…",
     "cameraDenied": "Tillad kameraet for at scanne koden, eller indsæt linket i stedet.",
     "errors": {

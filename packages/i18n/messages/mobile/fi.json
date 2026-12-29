@@ -28,6 +28,9 @@
     "fingerprintTitle": "Vertaa instanssin avainta",
     "fingerprintBody": "Sen on vastattava avainta, jonka instanssi näyttää koodin vieressä. Jos se ei vastaa, joku muu vastaa: älä jatka.",
     "confirm": "Se vastaa, yhdistä",
+    "linkTitle": "Yhdistetäänkö tämä puhelin tähän osoitteeseen?",
+    "linkBody": "Linkki pyytää tätä. Hyväksy vain, jos olet juuri luonut tämän koodin omassa Bragnanissasi: se, mitä kirjoitat sovelluksessa, lähetetään tähän osoitteeseen.",
+    "linkConfirm": "Yhdistä tämä puhelin",
     "pairing": "Yhdistetään…",
     "cameraDenied": "Salli kamera skannataksesi koodin tai liitä linkki sen sijaan.",
     "errors": {

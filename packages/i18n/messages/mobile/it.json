@@ -28,6 +28,9 @@
     "fingerprintTitle": "Confronta la chiave dell’istanza",
     "fingerprintBody": "Deve essere uguale alla chiave che la tua istanza mostra accanto al codice. Se non lo è, risponde qualcun altro: non andare avanti.",
     "confirm": "È uguale, abbina",
+    "linkTitle": "Collegare questo telefono a questo indirizzo?",
+    "linkBody": "Un link lo richiede. Accetta solo se hai appena creato questo codice nel tuo Bragnan: ciò che scrivi nell'app andrà a questo indirizzo.",
+    "linkConfirm": "Collega questo telefono",
     "pairing": "Abbinamento…",
     "cameraDenied": "Consenti la fotocamera per scansionare il codice, oppure incolla il link.",
     "errors": {

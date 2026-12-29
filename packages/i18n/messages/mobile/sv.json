@@ -28,6 +28,9 @@
     "fingerprintTitle": "Jämför instansnyckeln",
     "fingerprintBody": "Den måste matcha nyckeln som din instans visar bredvid koden. Om den inte gör det svarar någon annan: fortsätt inte.",
     "confirm": "Den matchar, para",
+    "linkTitle": "Anslut den här telefonen till den här adressen?",
+    "linkBody": "En länk ber om det. Godkänn bara om du just har skapat den här koden i din egen Bragnan: det du skriver i appen kommer att gå till den här adressen.",
+    "linkConfirm": "Anslut den här telefonen",
     "pairing": "Parar…",
     "cameraDenied": "Tillåt kameran att skanna koden, eller klistra in länken istället.",
     "errors": {
