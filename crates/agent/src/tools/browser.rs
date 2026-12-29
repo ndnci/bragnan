@@ -1238,11 +1238,12 @@ static HANDOVER_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
         "Asks the person to take over this request's browser in the live view, for a step only they \
          should do: signing in, a CAPTCHA, a bank's confirmation of a payment (3-D Secure, their \
          banking app), a choice that is theirs. Say in `reason` what \
-         they should do (they see it). The request waits until they say they are done, then you get \
+         they should do: they read it beside the page while they do it. Several steps are a numbered \
+         list, one on each line. The request waits until they say they are done, then you get \
          the page as they left it. Open the page first with browser_open.",
         json!({
             "type": "object",
-            "properties": { "reason": { "type": "string", "minLength": 1, "maxLength": 300 } },
+            "properties": { "reason": { "type": "string", "minLength": 1, "maxLength": 1500 } },
             "required": ["reason"],
             "additionalProperties": false
         }),
