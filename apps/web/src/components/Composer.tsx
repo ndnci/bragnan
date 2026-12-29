@@ -687,7 +687,7 @@ export function Composer({
             {problem}
           </Notice>
         )}
-        <VoiceTrouble voice={voice} className="mx-2 mb-1.5" />
+        {!talking && <VoiceTrouble voice={voice} className="mx-2 mb-1.5" />}
         <div className="flex items-center gap-1.5">
           {attachments && (
             <>
