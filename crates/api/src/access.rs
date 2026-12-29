@@ -8,6 +8,8 @@
 
 use bragnan_core::Error;
 use bragnan_core::access::{Capabilities, Capability as C};
+use bragnan_core::error::ErrorKind;
+use bragnan_core::features::On as Switches;
 use http::Method;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -120,6 +122,8 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/tools/{name}/policy", Nothing),
     (All, "/tool-grants/{id}", Nothing),
     (All, "/feature-requests", Nothing),
+    // Asking the administrators for one.
+    (All, "/features", Nothing),
     // Their own; for those of others, the handlers and the database ask what each one is about.
     (All, "/proposals", Nothing),
     (All, "/subjects/{id}/read", Nothing),
@@ -238,6 +242,21 @@ pub fn needs(method: &Method, template: &str) -> Needs {
         .unwrap_or(if writes(method) { One(C::Write) } else { Nothing })
 }
 
+/// Refuses to add or change something of a feature this instance does not offer (ADR-0238). What is left of it is
+/// still read and removed.
+pub fn offered(method: &Method, template: &str, switches: &Switches) -> Result<(), Error> {
+    if !writes(method) || *method == Method::DELETE {
+        return Ok(());
+    }
+    match switches.closed(template.strip_prefix("/api/v1").unwrap_or(template)) {
+        None => Ok(()),
+        Some(f) => Err(Error::new(
+            ErrorKind::Forbidden,
+            format!("{} is turned off on this instance.", f.name),
+        )),
+    }
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
@@ -256,6 +275,24 @@ mod tests {
             }
         }
         out
+    }
+
+    #[test]
+    fn what_a_feature_closes_is_an_address_of_the_api() {
+        let calls = calls();
+        let off = Switches::read(|_| Some("off".into())).unwrap();
+        for f in bragnan_core::features::own() {
+            for line in &f.paths {
+                let mut under = calls.iter().filter(|(m, p)| {
+                    writes(m) && *m != Method::DELETE && self::under(p.trim_start_matches("/api/v1"), line)
+                });
+                assert!(under.clone().count() > 0, "{}: nothing is added at {line}", f.id);
+                assert!(under.all(|(m, p)| offered(m, p, &off).is_err()), "{line}");
+            }
+        }
+        assert!(offered(&Method::GET, "/api/v1/github", &off).is_ok());
+        assert!(offered(&Method::DELETE, "/api/v1/ways-out/{id}", &off).is_ok());
+        assert!(offered(&Method::POST, "/api/v1/runs", &off).is_ok());
     }
 
     #[test]

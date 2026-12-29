@@ -17,20 +17,81 @@ use crate::tools::builtin::like_pattern;
 use crate::tools::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 use crate::versions::AGAIN;
 
-/// What a request that looks for others is for (`runs.purpose`).
-pub const FIND: &str = "find";
 pub const FIND_REQUESTS: &str = "find_requests";
-/// The only tools of a request that looks for others: they read, and nothing leaves the server but what the
-/// model needs to answer.
-pub const FINDING_TOOLS: [&str; 3] = [FIND_REQUESTS, "search_conversations", "recall"];
+
+/// Where a request that only looks for something looks (`runs.purpose`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Finding {
+    /// Among the past requests (ADR-0119).
+    Requests,
+    /// In all of Bragnan: its screens and settings, and what the person has in it (ADR-0238).
+    Everywhere,
+}
+
+impl Finding {
+    pub fn purpose(self) -> &'static str {
+        match self {
+            Self::Requests => "find",
+            Self::Everywhere => "find_anything",
+        }
+    }
+
+    pub fn of(purpose: Option<&str>) -> Option<Self> {
+        [Self::Requests, Self::Everywhere]
+            .into_iter()
+            .find(|f| purpose == Some(f.purpose()))
+    }
+
+    /// Its only tools: they read what this server holds, and nothing leaves it but what the model needs to answer.
+    pub fn tools(self) -> &'static [&'static str] {
+        match self {
+            Self::Requests => &[FIND_REQUESTS, "search_conversations", "recall"],
+            Self::Everywhere => &[
+                "about_bragnan",
+                "find_settings",
+                FIND_REQUESTS,
+                "search_conversations",
+                "recall",
+                "list_tasks",
+                "list_goals",
+                "list_reminders",
+                "list_automations",
+                "find_files",
+                "list_tables",
+                "find_rows",
+            ],
+        }
+    }
+
+    pub fn guide(self) -> &'static str {
+        match self {
+            Self::Requests => FINDING,
+            Self::Everywhere => FINDING_ANYTHING,
+        }
+    }
+}
 
 /// How such a request answers: lines a screen can show as results.
-pub const FINDING: &str = "\nThe user is looking for one of their past requests to you. Search for it with \
+const FINDING: &str = "\nThe user is looking for one of their past requests to you. Search for it with \
     find_requests, several times with other words when the first ones find little: synonyms, the other languages \
     they write in, a period when they give one. Then answer with the requests that fit, the best first, ten at \
     most, one per line and nothing else, exactly in this form:\n\
     - [title](/requests/ID): in one short sentence, why it fits, in the user's language\n\
     Use only identifiers that find_requests gave you. When nothing fits, say so in one sentence.";
+
+/// The same for anything there is in Bragnan. The addresses are those of `contracts/app-routes.json`.
+const FINDING_ANYTHING: &str = "\nThe user types in the search of Bragnan what they are looking for, in their own words, \
+    often because they do not know what it is called. It may be a screen or a setting of Bragnan, something Bragnan \
+    can do, or something of their own: a request, a task, a file, a table, an automation, what you remember. Look with \
+    the tools that can hold it, about_bragnan and find_settings first when it is something to do or to change, and with \
+    other words when the first ones find little: synonyms, English, the other languages they write in. Then answer \
+    with what fits, the best first, eight at most, one per line and nothing else, exactly in this form:\n\
+    - [title](address): in one short sentence, what they will find or do there, in the user's language\n\
+    The address is the one a tool gave you, unchanged. For what has only an identifier, it is /requests/ID, /tasks/ID, \
+    /files/ID or /automations/ID; for a memory, /memory. Never make up an address, and never one of another website. \
+    Name screens and settings in the user's language. When something is off or missing here, its sentence says so and what \
+    to do about it. Do not do what they describe, and do not offer to: they open it themselves. When nothing fits, say so \
+    in one sentence.";
 
 /// Words of a search looked for at most.
 const MAX_WORDS: usize = 12;

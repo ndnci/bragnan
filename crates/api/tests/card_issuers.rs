@@ -80,6 +80,7 @@ async fn a_person_connects_issuers_and_sees_their_cards_never_their_numbers() {
     let db = fresh_db().await;
     let cfg = Config::from_lookup(move |k| match k {
         "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_FEATURE_VIRTUAL_CARDS" => Some("on".into()),
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
         _ => None,

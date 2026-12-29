@@ -74,6 +74,7 @@ async fn instance(installer: Option<&str>, chosen: Option<&str>) -> Instance {
     let storage = std::env::temp_dir().join(format!("bragnan-autonomy-{}", Uuid::now_v7()));
     let mut vars: HashMap<String, String> = [
         ("BRAGNAN_MODE", "test"),
+        ("BRAGNAN_FEATURE_CUSTOM_ROLES", "on"),
         ("BRAGNAN_PUBLIC_URL", "http://localhost:3000"),
         ("DATABASE_URL", "postgres://unused"),
         ("BRAGNAN_STORAGE_DIR", storage.to_str().unwrap()),

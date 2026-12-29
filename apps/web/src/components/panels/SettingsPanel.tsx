@@ -1,13 +1,12 @@
 "use client";
 
-import { Button, Switch, Tabs, useMantineColorScheme } from "@mantine/core";
+import { Button, Switch, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { useMergedRef } from "@mantine/hooks";
 import { IconDeviceDesktop, IconLogout, IconMapPin, IconMoon, IconSun } from "@tabler/icons-react";
 import { cityOf, sameHours } from "@bragnan/client/timeZone";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useLogout, useMe, useRevokeSession, useSessions, useUpdateMe } from "@/lib/api";
 import { useDeviceZone, useMoveSchedules } from "@/lib/deviceZone";
 import { errorMessage, fieldErrors } from "@/lib/errors";
@@ -16,10 +15,10 @@ import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
 import { tour, useGuide } from "@/lib/guide";
 import { HomeLayout } from "@/components/layouts/HomeLayout";
 import { CARD_HOURS, useCardHours, useHologram } from "@/lib/preferences";
-import { sectionsFor } from "@/lib/access";
+import { menuFor, sectionsFor } from "@/lib/access";
 import { firstSection } from "@/lib/routes";
+import { lastSeen } from "@/lib/sections";
 import type { SectionsPanelId } from "@/lib/settingsTabs";
-import { useFades } from "@/lib/fades";
 import { usePhone } from "@/lib/screen";
 import { usePanelPage, usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
@@ -101,9 +100,14 @@ import { ServerWorkSettings } from "./ServerWorkSettings";
 import { SubscriptionSettings } from "./SubscriptionSettings";
 import { SupportSettings } from "./SupportSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
+import { CompanyDirectory } from "./CompanyDirectory";
 import { FeaturesSettings } from "./FeaturesSettings";
+import { MyFeatures } from "./MyFeatures";
+import { AccountsOverview } from "./AccountsOverview";
 import { GithubAppSettings, GithubSettings } from "./GithubSettings";
+import { NotHere } from "./NotHere";
 import { SectionsList } from "./SectionsList";
+import { SideMenu } from "./SideMenu";
 import { PanelSkeleton } from "./ui";
 import { Select } from "../Select";
 import { LanguageSelect } from "../LanguageSelect";
@@ -118,6 +122,9 @@ const THEME_ICONS = {
 /** Every section by id; the setup assistant shows them step by step. */
 export const sections: Record<string, React.ComponentType> = {
   general: General,
+  home: HomeScreen,
+  offered: MyFeatures,
+  overview: AccountsOverview,
   security: Security,
   sessions: Sessions,
   notifications: NotificationsSettings,
@@ -171,6 +178,7 @@ export const sections: Record<string, React.ComponentType> = {
   sharedWaysOut: SharedWaysOutSettings,
   updates: UpdatesSettings,
   members: AccountsSettings,
+  directory: CompanyDirectory,
   subscription: SubscriptionSettings,
   roles: RolesSettings,
   autonomy: AutonomySettings,
@@ -179,111 +187,54 @@ export const sections: Record<string, React.ComponentType> = {
 };
 
 /**
- * Sections on the left, one at a time. On a phone, the list of them, then the section that was opened, whose
- * way back is in the head of the window (PanelHost).
+ * The menu on the left, one section at a time. An entry that has several sections turns the menu into its sub-pages,
+ * with the way back above them (ADR-0238). On a phone, the list of the entries, then the section that was opened,
+ * whose way back is in the head of the window (PanelHost).
  */
 export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
-  const t = useTranslations("settings");
-  const tr = useTranslations("roles");
   const phone = usePhone();
   const { data: me } = useMe();
-  const tabs = sectionsFor(me).filter((tab) => tab.panel === panel);
+  const menu = menuFor(me, panel);
   const { section, list: atList } = usePanelRoute(panel);
   const go = useUi((s) => s.go);
   const inList = phone && !!atList;
   usePanelPage(1, inList ? "sections" : section);
-  const shown = tabs.some((tab) => tab.id === section);
-  const first = tabs[0]?.id;
+  const tab = sectionsFor(me).find((s) => s.id === section && s.panel === panel);
+  const first = menu[0]?.tabs[0]?.id;
   // Administration opens on its first section, which this role may not have: on the first it has.
-  const elsewhere = !shown && section === firstSection(panel) && first;
-  // A wide screen has a section open beside the list: the address is the one of that section.
+  const elsewhere = !tab && section === firstSection(panel) && first;
+  // A wide screen has a section open beside the menu: the address is the one of that section.
   const opens = elsewhere || (atList && !phone && section);
   useEffect(() => {
     if (opens && !inList) go({ panel, section: opens }, { replace: true });
   }, [opens, inList, go, panel]);
   const guided = useGuide((g) => g.steps.length > 0);
   const place = useScrollMemoryAround<HTMLSpanElement>(usePanelPlace(panel), !guided);
-  const list = useRef<HTMLDivElement>(null);
-  const fades = useFades<HTMLDivElement>();
-  const listRef = useMergedRef(list, fades);
-  // The section on screen is in sight in the list, also after a reload or from a link.
-  useEffect(() => {
-    list.current
-      ?.querySelector('[role="tab"][aria-selected="true"]')
-      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [section, phone]);
-  const about = !shown && <p className="m-0 min-w-0 flex-1 text-sm text-muted">{tr("notice.admin")}</p>;
-  const open = ({ id, uses }: (typeof tabs)[number]) => {
-    const Section = sections[id]!;
-    return (
-      <>
-        <span hidden ref={place} />
-        {panel === "admin" && <InstallCountAsk />}
-        <RoleNotice capability={uses} />
-        <Section />
-      </>
-    );
-  };
   if (inList)
     return (
       <>
         <span hidden ref={place} />
         {panel === "admin" && <InstallCountAsk />}
-        <SectionsList panel={panel} tabs={tabs} last={section} />
+        <SectionsList panel={panel} menu={menu} last={lastSeen(panel)} />
       </>
     );
-  if (phone)
-    return about || <Fragment key={section}>{open(tabs.find((tab) => tab.id === section)!)}</Fragment>;
+  const Section = sections[section];
+  const content =
+    tab && Section ? (
+      <>
+        <span hidden ref={place} />
+        {panel === "admin" && <InstallCountAsk />}
+        <RoleNotice capability={tab.uses} />
+        <Section />
+      </>
+    ) : (
+      me && <NotHere section={section} />
+    );
+  if (phone) return <Fragment key={section}>{content}</Fragment>;
   return (
-    <Tabs
-      className="panel-columns"
-      value={section}
-      onChange={(id) => id && go({ panel, section: id })}
-      variant="pills"
-      radius="md"
-      // A section loads (and refreshes) when it is shown, not every section when the panel opens.
-      keepMounted={false}
-      orientation="vertical"
-      classNames={{ panel: "panel-column min-w-0 ps-5" }}
-      styles={{
-        // Names may take two lines: in some languages they are twice as long as in English.
-        tabLabel: { textAlign: "start", overflowWrap: "break-word", minWidth: 0 },
-        tab: { padding: "7px 12px", fontSize: 13, whiteSpace: "normal", lineHeight: 1.3 },
-        list: { width: 220, gap: 2 },
-      }}
-    >
-      <Tabs.List
-        ref={listRef}
-        aria-label={t(`sectionsOf.${panel}`)}
-        className="panel-sections fades shrink-0 border-e border-line pe-4"
-      >
-        {tabs.map(({ id, icon: Icon, group }, i) => (
-          <Fragment key={id}>
-            {group !== tabs[i - 1]?.group && (
-              <span
-                aria-hidden="true"
-                className="px-3 pb-1 pt-3 text-[11px] font-medium text-muted first:pt-0"
-              >
-                {t(`groups.${group}`)}
-              </span>
-            )}
-            <Tabs.Tab
-              value={id}
-              data-guide={`section.${id}`}
-              leftSection={<Icon size={16} aria-hidden="true" />}
-            >
-              {t(`tabs.${id}`)}
-            </Tabs.Tab>
-          </Fragment>
-        ))}
-      </Tabs.List>
-      {about && <div className="min-w-0 flex-1 ps-5">{about}</div>}
-      {tabs.map((tab) => (
-        <Tabs.Panel key={tab.id} value={tab.id}>
-          {open(tab)}
-        </Tabs.Panel>
-      ))}
-    </Tabs>
+    <SideMenu panel={panel} menu={menu} section={section}>
+      {content}
+    </SideMenu>
   );
 }
 
@@ -373,11 +324,7 @@ function General() {
           description={t("settings.pointer.help")}
           checked={pointerLight}
           onChange={(e) => setPointerLight(e.currentTarget.checked)}
-          mb="sm"
         />
-        <HomeLayout />
-        <HologramSwitch />
-        <CardHours />
       </section>
       <ProfileForm
         key={`${me.user.first_name}|${me.user.last_name}`}
@@ -394,6 +341,17 @@ function General() {
       />
       <MyRole />
     </div>
+  );
+}
+
+/** My Bragnan → Profile → Home screen: what is on it and how it is arranged. */
+function HomeScreen() {
+  return (
+    <section className="max-w-xl rounded-2xl border border-line bg-bg p-4">
+      <HomeLayout />
+      <HologramSwitch />
+      <CardHours />
+    </section>
   );
 }
 

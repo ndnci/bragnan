@@ -7,7 +7,8 @@ import { useApi, useApp } from "@/state";
 type Me = Schemas["MeDto"];
 type Preferences = Partial<Schemas["Preferences"]>;
 
-export function useLayout() {
+/** What the person chose for themselves, and a way to change it: on screen at once. */
+export function usePreferences() {
   const api = useApi();
   const { instance } = useApp();
   const qc = useQueryClient();
@@ -31,7 +32,12 @@ export function useLayout() {
     },
     onSettled: () => qc.invalidateQueries({ queryKey: key }),
   });
-  const wide = layoutOf(said?.layout, me.data?.home_layout);
+  return { me: me.data, said, save };
+}
+
+export function useLayout() {
+  const { me, said, save } = usePreferences();
+  const wide = layoutOf(said?.layout, me?.home_layout);
   const layout = phoneLayoutOf(said?.layout_phone, wide);
   return {
     layout,

@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import contract from "../../../../contracts/features.json";
 import type { InstanceFeature } from "./api";
 import { FEATURE_GROUPS, shownFeatures, wordsOf } from "./features";
+import { menuItems } from "./menu";
 import { settingsTabs } from "./settingsTabs";
 
 const texts = JSON.parse(readFileSync(join(__dirname, "../../../../packages/i18n/messages/en.json"), "utf8"));
@@ -32,6 +33,22 @@ describe("what can be turned on or off", () => {
         `${f.id}: ${f.section}`,
       ).toBe(true);
     }
+  });
+
+  it("can be hidden when it has a screen in somebody's own menus, and only then", () => {
+    const here = new Set(
+      [...settingsTabs.filter((tab) => tab.panel === "account"), ...menuItems].flatMap(
+        (x) => x.offered ?? [],
+      ),
+    );
+    // Only the menu of the phone app has a screen for it.
+    here.add("interpreter");
+    expect(
+      contract.features
+        .filter((f) => "menus" in f)
+        .map((f) => f.id)
+        .sort(),
+    ).toEqual([...here].sort());
   });
 
   it("is found by the words of its name or of its description, on or off", () => {
