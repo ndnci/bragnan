@@ -25,6 +25,8 @@ export interface RequestOptions {
   thinking: Thinking | null;
   /** It cannot wait: the person's other requests let it go first (ADR-0172). */
   urgent: boolean;
+  /** It checks its answer against what was asked before it gives it (ADR-0237). */
+  check: boolean;
   budgetMicros: number | null;
   minutes: number | null;
   /** What it may use of the person: what Bragnan knows of them, or nothing (ADR-0118). */
@@ -35,6 +37,7 @@ export const NO_OPTIONS: RequestOptions = {
   research: false,
   thinking: null,
   urgent: false,
+  check: false,
   budgetMicros: null,
   minutes: null,
   private: null,
@@ -48,12 +51,14 @@ export const sameOptions = (a: RequestOptions, b: RequestOptions): boolean =>
 export const optionsOf = (run: {
   research?: string | null;
   thinking?: string | null;
+  check?: boolean;
   budget_micros?: number | null;
   time_limit_min?: number | null;
 }): RequestOptions => ({
   ...NO_OPTIONS,
   research: run.research === "person",
   thinking: run.thinking === "quick" || run.thinking === "deep" ? run.thinking : null,
+  check: run.check === true,
   budgetMicros: run.budget_micros ?? null,
   minutes: run.time_limit_min ?? null,
 });

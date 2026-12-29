@@ -3291,6 +3291,11 @@
       "title": "Tipps",
       "about": "Bragnan kann mehr, als du vielleicht weißt. Wenn es hilft, schlägt es vor, länger nachzudenken, andere Modelle zu fragen, eine Deep Research zu starten oder eine Anfrage zuerst dranzunehmen. Es passiert nichts, bis du drückst, und es hört für einen Monat auf, wenn du fünf hintereinander liegen lässt. Es schlägt auch vor, von selbst zu erledigen, worum immer wieder gebeten wird.",
       "label": "Gib mir Tipps, wenn es hilft"
+    },
+    "check": {
+      "action": "Prüfen und korrigieren",
+      "about": "Bragnan geht es Punkt für Punkt durch. Langsamer, und es kostet etwas mehr.",
+      "message": "Gleiche deine Antwort mit allem ab, worum ich gebeten habe, und korrigiere, was nicht passt."
     }
   },
   "together": {
@@ -14192,6 +14197,12 @@
         "about": "Personen können Agenten hinzufügen, die anderswo laufen und A2A sprechen, das offene Protokoll zwischen Agenten. Der Assistent fragt sie Dinge oder gibt ihnen Aufgaben und fragt die Person, bevor etwas gesendet wird. Was ein Agent antwortet, wird niemals als Befehl betrachtet.",
         "value_on": "Ein: Personen können Agenten außerhalb hinzufügen",
         "value_off": "Aus: Niemand kann einen hinzufügen, und zuvor hinzugefügte werden nicht verwendet"
+      },
+      "feature_self_check": {
+        "name": "Prüfen, bevor es antwortet",
+        "about": "Personen können Bragnan bitten, seine Antwort Punkt für Punkt anhand ihrer Anfrage durchzugehen und sie zu korrigieren, bevor sie sie sehen. Es schlägt dies von sich aus vor, wenn eine Anfrage viele Bedingungen enthält. Jede Prüfung nutzt das Modell erneut, höchstens {$answerCorrections} Korrekturen.",
+        "value_on": "An: Personen wählen es für eine Anfrage",
+        "value_off": "Aus: es kann nicht gewählt werden"
       }
     },
     "amounts": {
@@ -15940,5 +15951,66 @@
       "martial_arts": "Kampfsport",
       "other": "Sonstiges Training"
     }
+  },
+  "selfCheck": {
+    "title": "Vor dem Antworten prüfen",
+    "hint": "Bragnan geht seine Antwort Punkt für Punkt durch und korrigiert sie, bevor du sie siehst. Langsamer, und es kostet mehr.",
+    "remove": "Ohne Prüfung antworten",
+    "stage": {
+      "title": "Prüfen",
+      "listing": "Was deine Anfrage verlangt",
+      "writing": "Eine erste Antwort, noch nicht angezeigt",
+      "checking": "Punkt für Punkt",
+      "correcting": "Korrigiert, was nicht passt",
+      "done": "Mit deiner Anfrage abgeglichen",
+      "unavailable": "Konnte nicht durchgeführt werden"
+    },
+    "doing": {
+      "writing": "Schreibt eine erste Antwort mit diesen Punkten im Blick",
+      "checking": "Prüft die Antwort anhand jedes Punktes",
+      "correcting": "Korrigiert, was nicht passt"
+    },
+    "points": "Was die Antwort beachten muss",
+    "state": {
+      "todo": "noch nicht geprüft",
+      "holds": "eingehalten",
+      "broken": "nicht eingehalten"
+    },
+    "held": "Geprüft: {count} von {total, plural, one {# Punkt} other {# Punkten}} eingehalten",
+    "corrected": "{count, plural, one {einmal} other {# Mal}} korrigiert",
+    "broken": "{count, plural, one {Ein Punkt stimmt noch nicht} other {# Punkte stimmen noch nicht}}",
+    "quote": "In der Antwort: „{quote}“",
+    "unavailable": "Diese Antwort konnte nicht geprüft werden, bevor sie gegeben wurde."
+  },
+  "dislike": {
+    "label": "Diese Antwort gefällt mir nicht",
+    "hint": "Gefällt mir nicht: Sag warum und erhalte eine bessere",
+    "title": "Was stimmt an dieser Antwort nicht?",
+    "intro": "Bragnan berücksichtigt, was du sagst, und antwortet erneut.",
+    "reasons": "Gründe",
+    "reason": {
+      "asked": "Nicht das, wonach ich gefragt habe",
+      "wrong": "Etwas ist falsch",
+      "missing": "Etwas fehlt",
+      "long": "Zu lang",
+      "short": "Zu kurz",
+      "unclear": "Schwer zu verstehen"
+    },
+    "words": "In deinen eigenen Worten",
+    "wordsHint": "Was sich ändern soll, wenn du mehr sagen möchtest.",
+    "redo": "Erneut antworten",
+    "redoAbout": "Bragnan schreibt eine neue Antwort mit dem, was du gesagt hast.",
+    "redoChecked": "Erneut antworten und prüfen",
+    "redoCheckedAbout": "Es geht seine Antwort außerdem Punkt für Punkt durch, bevor du sie siehst. Langsamer, und es kostet mehr.",
+    "said": {
+      "asked": "Das ist nicht das, wonach ich gefragt habe.",
+      "wrong": "Etwas in deiner Antwort ist falsch.",
+      "missing": "In deiner Antwort fehlt etwas.",
+      "long": "Deine Antwort ist zu lang.",
+      "short": "Deine Antwort ist zu kurz.",
+      "unclear": "Deine Antwort ist schwer zu verstehen."
+    },
+    "aboutAnswer": "Zu deiner Antwort auf „{question}“:",
+    "again": "Antworte erneut und berücksichtige dies."
   }
 }

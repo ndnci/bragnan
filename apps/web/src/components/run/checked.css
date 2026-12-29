@@ -1,0 +1,68 @@
+/* The check of an answer before it is given (Checked.tsx). */
+.checked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  flex-shrink: 0;
+}
+.checked-doing {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  /* The sky goes by behind it. */
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.checked-points {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  list-style: none;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.checked-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.checked-points li > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--muted);
+}
+.checked [data-point="holds"] > svg,
+.checked [data-mark="holds"] {
+  color: var(--ok);
+}
+.checked [data-point="broken"] > svg,
+.checked [data-mark="broken"] {
+  color: var(--warn);
+}
+.checked-why {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.checked-head > svg:first-child {
+  transform: none;
+}
+.checked-head[aria-expanded="true"] > svg:last-child {
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .checked-doing [data-live] {
+    animation: work-log-live 1.8s ease-in-out infinite;
+  }
+}

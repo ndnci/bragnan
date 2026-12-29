@@ -58,6 +58,8 @@ interface Web {
   thinking: Texts;
   urgent: Texts;
   advice: Texts;
+  selfCheck: Texts;
+  dislike: Texts;
   together: Texts;
   thread: Texts;
   message: Texts;
@@ -81,7 +83,7 @@ const only = (texts: Texts, keys: string) => Object.fromEntries(keys.split(" ").
 /**
  * The texts of the web app that the phone app says too: the names of the tools and of their subjects,
  * why an action asks, what the sphere is doing, the steps of a request, everything a message can be sent
- * with, what it proposes to decide once, how an answer is read and copied, an app made of an answer, the
+ * with, what it proposes to decide once, the check of an answer and what is not liked in one, how an answer is read and copied, an app made of an answer, the
  * person's own backups, and the steps of the guide that are the same.
  * Their catalogs are too big for a phone, and a second translation could say something else.
  */
@@ -168,7 +170,12 @@ function shared() {
             ),
             thinking: web.thinking,
             urgent: only(web.urgent, "title hint remove mark unmark"),
-            advice: only(web.advice, "title think compare research automate urgent"),
+            advice: only(web.advice, "title think compare research check automate urgent"),
+            selfCheck: web.selfCheck,
+            dislike: only(
+              web.dislike,
+              "label title intro reason words wordsHint redo redoChecked redoCheckedAbout said aboutAnswer again",
+            ),
             together: only(web.together, "handedBy handedByUnnamed"),
             blocks: only(web.blocks, "kinds buttons wait waited raise room noRoom ask"),
             proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },

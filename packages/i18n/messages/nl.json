@@ -3291,6 +3291,11 @@
       "title": "Advies",
       "about": "Bragnan kan meer dan je misschien weet. Als het helpt, stelt het voor om langer na te denken, andere modellen te vragen, een diepgaand onderzoek te starten of een aanvraag eerst te laten gaan. Er gebeurt niets tot je drukt, en het stopt een maand als je er vijf op rij laat liggen. Het stelt ook voor om vanzelf te doen wat steeds opnieuw wordt gevraagd.",
       "label": "Geef me advies als het helpt"
+    },
+    "check": {
+      "action": "Controleren en corrigeren",
+      "about": "Bragnan loopt het punt voor punt na. Langzamer, en het kost iets meer.",
+      "message": "Loop je antwoord na aan de hand van alles wat ik heb gevraagd, en corrigeer wat niet past."
     }
   },
   "together": {
@@ -14192,6 +14197,12 @@
         "about": "Mensen kunnen agenten toevoegen die elders draaien en A2A spreken, het open protocol tussen agenten. De assistent stelt ze vragen of geeft ze werk, en vraagt de persoon voordat er iets wordt verzonden. Wat een agent antwoordt, wordt nooit als een opdracht beschouwd.",
         "value_on": "Aan: mensen kunnen agenten buiten toevoegen",
         "value_off": "Uit: niemand kan er een toevoegen, en eerder toegevoegde worden niet gebruikt"
+      },
+      "feature_self_check": {
+        "name": "Controleren voordat het antwoordt",
+        "about": "Mensen kunnen Bragnan vragen om zijn antwoord punt voor punt te toetsen aan wat ze hebben gevraagd, en het te corrigeren voordat ze het zien. Het stelt dit zelf voor wanneer een verzoek veel voorwaarden heeft. Elke controle gebruikt het model opnieuw, maximaal {$answerCorrections} correcties.",
+        "value_on": "Aan: mensen kiezen het voor een verzoek",
+        "value_off": "Uit: het kan niet worden gekozen"
       }
     },
     "amounts": {
@@ -15940,5 +15951,66 @@
       "martial_arts": "Vechtsport",
       "other": "Andere training"
     }
+  },
+  "selfCheck": {
+    "title": "Controleren voordat het antwoordt",
+    "hint": "Bragnan loopt zijn antwoord punt voor punt na, en corrigeert het voordat je het ziet. Langzamer, en het kost meer.",
+    "remove": "Antwoorden zonder te controleren",
+    "stage": {
+      "title": "Controleren",
+      "listing": "Waar je verzoek om vraagt",
+      "writing": "Een eerste antwoord, nog niet getoond",
+      "checking": "Punt voor punt",
+      "correcting": "Corrigeert wat niet past",
+      "done": "Vergeleken met je verzoek",
+      "unavailable": "Kon niet worden gedaan"
+    },
+    "doing": {
+      "writing": "Een eerste antwoord schrijven, met deze punten in gedachten",
+      "checking": "Het antwoord aan elk punt toetsen",
+      "correcting": "Corrigeren wat niet past"
+    },
+    "points": "Waar het antwoord aan moet voldoen",
+    "state": {
+      "todo": "nog niet gecontroleerd",
+      "holds": "voldaan",
+      "broken": "niet voldaan"
+    },
+    "held": "Gecontroleerd: aan {count} van {total, plural, one {# punt} other {# punten}} voldaan",
+    "corrected": "{count, plural, one {één keer} other {# keer}} gecorrigeerd",
+    "broken": "{count, plural, one {Eén punt klopt nog niet} other {# punten kloppen nog niet}}",
+    "quote": "In het antwoord: “{quote}”",
+    "unavailable": "Dit antwoord kon niet worden gecontroleerd voordat het werd gegeven."
+  },
+  "dislike": {
+    "label": "Ik vind dit antwoord niet leuk",
+    "hint": "Ik vind het niet leuk: zeg waarom, en krijg een beter antwoord",
+    "title": "Wat is er mis met dit antwoord?",
+    "intro": "Bragnan houdt rekening met wat je zegt en antwoordt opnieuw.",
+    "reasons": "Redenen",
+    "reason": {
+      "asked": "Niet wat ik vroeg",
+      "wrong": "Er is iets fout",
+      "missing": "Er ontbreekt iets",
+      "long": "Te lang",
+      "short": "Te kort",
+      "unclear": "Moeilijk te begrijpen"
+    },
+    "words": "In je eigen woorden",
+    "wordsHint": "Wat er moet veranderen als je meer wilt zeggen.",
+    "redo": "Opnieuw antwoorden",
+    "redoAbout": "Bragnan schrijft een nieuw antwoord met wat je zei.",
+    "redoChecked": "Opnieuw antwoorden en controleren",
+    "redoCheckedAbout": "Het loopt zijn antwoord ook punt voor punt na voordat je het ziet. Langzamer, en het kost meer.",
+    "said": {
+      "asked": "Dit is niet wat ik vroeg.",
+      "wrong": "Er is iets fout in je antwoord.",
+      "missing": "Er ontbreekt iets in je antwoord.",
+      "long": "Je antwoord is te lang.",
+      "short": "Je antwoord is te kort.",
+      "unclear": "Je antwoord is moeilijk te begrijpen."
+    },
+    "aboutAnswer": "Over je antwoord op “{question}”:",
+    "again": "Antwoord opnieuw en houd hier rekening mee."
   }
 }

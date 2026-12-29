@@ -27,6 +27,8 @@ pub struct With {
     pub think: Option<Think>,
     /// The person's other requests let the next message go first.
     pub urgent: bool,
+    /// The next answer is gone over before it is given.
+    pub check: bool,
     pub model: Option<String>,
     /// The conversation started with it is private.
     pub private: Option<Private>,
@@ -185,7 +187,7 @@ pub async fn say(
     }
     let mut body = json!({
         "text": message, "attachments": attachments, "new_topic": with.new, "research": with.deep,
-        "thinking": with.think.map(Think::said), "urgent": with.urgent,
+        "thinking": with.think.map(Think::said), "urgent": with.urgent, "check": with.check,
         "conversation_id": conversation, "private": with.private.map(Private::said),
         "introduction": with.introduction, "edits": with.edits,
     });
@@ -488,6 +490,7 @@ const HELP: &str = "\
 /deep           the next message is a deep research
 /think <how>    quick: the next message is answered at once; deep: it is thought about longer, and costs more
 /urgent         the next message cannot wait: your other requests stop, and go on by themselves after it
+/check          the next answer is checked against what you asked, and corrected, before you get it
 /stop           stop the last request
 /sources        the pages the last answer comes from
 /open [screen]  open the app, or one of its screens
@@ -667,6 +670,10 @@ impl Chat {
                 self.with.urgent = true;
                 said("The next message goes first; your other requests go on by themselves after it.");
             }
+            "check" => {
+                self.with.check = true;
+                said("The next answer is checked before you get it. It takes longer and costs more.");
+            }
             "think" => {
                 let how = <Think as clap::ValueEnum>::from_str(rest, true)
                     .map_err(|_| anyhow::anyhow!("say /think quick or /think deep"))?;
@@ -705,7 +712,7 @@ impl Chat {
         // These were for one message.
         self.with.files.clear();
         (self.with.new, self.with.deep, self.with.introduction) = (false, false, false);
-        (self.with.think, self.with.urgent) = (None, false);
+        (self.with.think, self.with.urgent, self.with.check) = (None, false, false);
         let look = Look {
             ink,
             locale: &self.locale,

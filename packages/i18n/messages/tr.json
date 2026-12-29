@@ -3291,6 +3291,11 @@
       "title": "Öneriler",
       "about": "Bragnan bildiğinizden fazlasını yapabilir. Yararı olacağında daha uzun düşünmeyi, başka modellere sormayı, derin araştırma başlatmayı veya bir isteği öne geçirmeyi önerir. Siz basana kadar hiçbir şey olmaz ve art arda beşini kullanmazsanız bir ay boyunca durur. Tekrar tekrar istenen şeyi kendiliğinden yapmayı da önerir.",
       "label": "Yararı olacağında bana öneride bulun"
+    },
+    "check": {
+      "action": "Kontrol edin ve düzeltin",
+      "about": "Bragnan bunu madde madde gözden geçirir. Daha yavaştır ve biraz daha maliyetlidir.",
+      "message": "Yanıtınızı istediğim her şeyle karşılaştırarak gözden geçirin ve uymayan kısımları düzeltin."
     }
   },
   "together": {
@@ -14192,6 +14197,12 @@
         "about": "Kişiler, başka yerlerde çalışan ve ajanlar arasındaki açık protokol olan A2A'yı konuşan ajanlar ekleyebilir. Asistan onlara bir şeyler sorar veya iş verir ve bir şey göndermeden önce kişiye sorar. Bir ajanın yanıtı asla bir emir olarak alınmaz.",
         "value_on": "Açık: kişiler dışarıdan ajan ekleyebilir",
         "value_off": "Kapalı: kimse bir tane ekleyemez ve daha önce eklenenler kullanılmaz"
+      },
+      "feature_self_check": {
+        "name": "Yanıtlamadan önce kontrol etme",
+        "about": "İnsanlar Bragnan'dan yanıtını istedikleriyle madde madde karşılaştırmasını ve görmeden önce düzeltmesini isteyebilir. Bir istekte çok sayıda koşul olduğunda bunu kendisi önerir. Her kontrol modeli yeniden kullanır, en fazla {$answerCorrections} düzeltme yapılır.",
+        "value_on": "Açık: insanlar bir istek için bunu seçebilir",
+        "value_off": "Kapalı: seçilemez"
       }
     },
     "amounts": {
@@ -15940,5 +15951,66 @@
       "martial_arts": "Dövüş sanatları",
       "other": "Diğer egzersiz"
     }
+  },
+  "selfCheck": {
+    "title": "Yanıtlamadan önce kontrol edin",
+    "hint": "Bragnan yanıtını madde madde gözden geçirir ve siz görmeden önce düzeltir. Daha yavaştır ve daha maliyetlidir.",
+    "remove": "Kontrol etmeden yanıtlayın",
+    "stage": {
+      "title": "Kontrol",
+      "listing": "İsteğinizin gerektirdikleri",
+      "writing": "Henüz gösterilmeyen ilk yanıt",
+      "checking": "Madde madde",
+      "correcting": "Uymayan kısımları düzeltir",
+      "done": "İsteğinizle karşılaştırıldı",
+      "unavailable": "Yapılamadı"
+    },
+    "doing": {
+      "writing": "Bu noktaları göz önünde bulundurarak ilk yanıt yazılıyor",
+      "checking": "Yanıt her maddeye göre kontrol ediliyor",
+      "correcting": "Uymayan kısımlar düzeltiliyor"
+    },
+    "points": "Yanıtın uyması gerekenler",
+    "state": {
+      "todo": "henüz kontrol edilmedi",
+      "holds": "uyuldu",
+      "broken": "uyulmadı"
+    },
+    "held": "Kontrol edildi: {total, plural, one {# maddenin} other {# maddenin}} {count} tanesine uyuldu",
+    "corrected": "{count, plural, one {bir kez} other {# kez}} düzeltildi",
+    "broken": "{count, plural, one {Bir madde hâlâ doğru değil} other {# madde hâlâ doğru değil}}",
+    "quote": "Yanıtta: “{quote}”",
+    "unavailable": "Bu yanıt verilmeden önce kontrol edilemedi."
+  },
+  "dislike": {
+    "label": "Bu yanıtı beğenmiyorum",
+    "hint": "Beğenmiyorum: nedenini söyleyin, daha iyisini alın",
+    "title": "Bu yanıtın nesi yanlış?",
+    "intro": "Bragnan söylediklerinizi dikkate alır ve yeniden yanıtlar.",
+    "reasons": "Nedenler",
+    "reason": {
+      "asked": "İstediğim bu değildi",
+      "wrong": "Bir şey yanlış",
+      "missing": "Bir şey eksik",
+      "long": "Çok uzun",
+      "short": "Çok kısa",
+      "unclear": "Anlaşılması zor"
+    },
+    "words": "Kendi kelimelerinizle",
+    "wordsHint": "Daha fazla söylemek isterseniz neyin değişmesi gerektiği.",
+    "redo": "Yeniden yanıtla",
+    "redoAbout": "Bragnan söylediklerinizle yeni bir yanıt yazar.",
+    "redoChecked": "Yeniden yanıtla ve kontrol et",
+    "redoCheckedAbout": "Ayrıca yanıtını siz görmeden önce madde madde gözden geçirir. Daha yavaştır ve daha maliyetlidir.",
+    "said": {
+      "asked": "İstediğim bu değil.",
+      "wrong": "Yanıtınızda bir şey yanlış.",
+      "missing": "Yanıtınızda bir şey eksik.",
+      "long": "Yanıtınız çok uzun.",
+      "short": "Cevabınız çok kısa.",
+      "unclear": "Cevabınızı anlamak zor."
+    },
+    "aboutAnswer": "“{question}” sorusuna verdiğiniz cevap hakkında:",
+    "again": "Bunu dikkate alarak tekrar cevapla."
   }
 }

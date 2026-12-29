@@ -3291,6 +3291,11 @@
       "title": "Råd",
       "about": "Bragnan kan mer enn du kanskje vet. Når det kan hjelpe, foreslår den å tenke lenger, å spørre andre modeller, å starte en dyp forskning eller å la en forespørsel gå først. Ingenting skjer før du trykker, og den slutter i en måned når du lar fem på rad ligge. Den foreslår også å gjøre av seg selv det som blir bedt om igjen og igjen.",
       "label": "Gi meg råd når det kan hjelpe"
+    },
+    "check": {
+      "action": "Kontroller og rett det",
+      "about": "Bragnan går gjennom det punkt for punkt. Tregere, og det koster litt mer.",
+      "message": "Gå gjennom svaret ditt mot alt jeg ba om, og rett det som ikke passer."
     }
   },
   "together": {
@@ -14192,6 +14197,12 @@
         "about": "Folk kan legge til agenter som kjører andre steder og snakker A2A, den åpne protokollen mellom agenter. Assistenten spør dem om ting eller gir dem arbeid, og spør personen før noe sendes. Det en agent svarer blir aldri tatt som en ordre.",
         "value_on": "På: folk kan legge til agenter utenfor",
         "value_off": "Av: ingen kan legge til en, og de som er lagt til tidligere blir ikke brukt"
+      },
+      "feature_self_check": {
+        "name": "Kontroll før det svarer",
+        "about": "Personer kan be Bragnan om å gå gjennom svaret sitt punkt for punkt mot det de ba om, og rette det før de ser det. Det foreslår dette selv når en forespørsel har mange betingelser. Hver kontroll bruker modellen igjen, maksimalt {$answerCorrections} rettelser.",
+        "value_on": "På: personer velger det for en forespørsel",
+        "value_off": "Av: det kan ikke velges"
       }
     },
     "amounts": {
@@ -15940,5 +15951,66 @@
       "martial_arts": "Kampsport",
       "other": "Annen trening"
     }
+  },
+  "selfCheck": {
+    "title": "Kontroller før det svarer",
+    "hint": "Bragnan går gjennom svaret sitt punkt for punkt, og retter det før du ser det. Tregere, og det koster mer.",
+    "remove": "Svar uten kontroll",
+    "stage": {
+      "title": "Kontroll",
+      "listing": "Hva forespørselen din ber om",
+      "writing": "Et første svar, ikke vist ennå",
+      "checking": "Punkt for punkt",
+      "correcting": "Retter det som ikke passer",
+      "done": "Sammenlignet med forespørselen din",
+      "unavailable": "Kunne ikke gjøres"
+    },
+    "doing": {
+      "writing": "Skriver et første svar med disse punktene i tankene",
+      "checking": "Kontrollerer svaret mot hvert punkt",
+      "correcting": "Retter det som ikke passer"
+    },
+    "points": "Hva svaret må respektere",
+    "state": {
+      "todo": "ikke kontrollert ennå",
+      "holds": "respektert",
+      "broken": "ikke respektert"
+    },
+    "held": "Kontrollert: {count} av {total, plural, one {# punkt} other {# punkter}} respektert",
+    "corrected": "rettet {count, plural, one {én gang} other {# ganger}}",
+    "broken": "{count, plural, one {Ett punkt er fortsatt ikke riktig} other {# punkter er fortsatt ikke riktige}}",
+    "quote": "I svaret: «{quote}»",
+    "unavailable": "Dette svaret kunne ikke kontrolleres før det ble gitt."
+  },
+  "dislike": {
+    "label": "Jeg liker ikke dette svaret",
+    "hint": "Jeg liker det ikke: si hvorfor, og få et bedre svar",
+    "title": "Hva er galt med dette svaret?",
+    "intro": "Bragnan tar hensyn til det du sier og svarer igjen.",
+    "reasons": "Årsaker",
+    "reason": {
+      "asked": "Ikke det jeg ba om",
+      "wrong": "Noe er galt",
+      "missing": "Noe mangler",
+      "long": "For langt",
+      "short": "For kort",
+      "unclear": "Vanskelig å forstå"
+    },
+    "words": "Med egne ord",
+    "wordsHint": "Hva bør endres, hvis du vil si mer.",
+    "redo": "Svar igjen",
+    "redoAbout": "Bragnan skriver et nytt svar med det du sa.",
+    "redoChecked": "Svar igjen og kontroller",
+    "redoCheckedAbout": "Det går også gjennom svaret sitt punkt for punkt før du ser det. Tregere, og det koster mer.",
+    "said": {
+      "asked": "Dette er ikke det jeg ba om.",
+      "wrong": "Noe i svaret ditt er galt.",
+      "missing": "Noe mangler i svaret ditt.",
+      "long": "Svaret ditt er for langt.",
+      "short": "Svaret ditt er for kort.",
+      "unclear": "Svaret ditt er vanskelig å forstå."
+    },
+    "aboutAnswer": "Om svaret ditt på «{question}»:",
+    "again": "Svar på nytt, og ta dette i betraktning."
   }
 }

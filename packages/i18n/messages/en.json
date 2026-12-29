@@ -3291,6 +3291,11 @@
       "title": "Advice",
       "about": "Bragnan can do more than you may know. When it would help, it proposes to think longer, to ask other models, to start a deep research, or to let a request go first. Nothing happens until you press, and it stops for a month when you leave five in a row. It also proposes to do by itself what is asked for again and again.",
       "label": "Advise me when it would help"
+    },
+    "check": {
+      "action": "Check and correct it",
+      "about": "Bragnan goes over it point by point. Slower, and it costs a little more.",
+      "message": "Go over your answer against everything I asked for, and correct what does not fit."
     }
   },
   "together": {
@@ -14192,6 +14197,12 @@
         "about": "People can add agents that run elsewhere and speak A2A, the open protocol between agents. The assistant asks them things or gives them work, and asks the person before anything is sent. What an agent answers is never taken as an order.",
         "value_on": "On: people can add agents outside",
         "value_off": "Off: nobody can add one, and those added before are not used"
+      },
+      "feature_self_check": {
+        "name": "Checking before it answers",
+        "about": "People can ask Bragnan to go over its answer point by point against what they asked, and to correct it before they see it. It proposes this itself when a request has many conditions. Each check uses the model again, {$answerCorrections} corrections at most.",
+        "value_on": "On: people choose it for a request",
+        "value_off": "Off: it cannot be chosen"
       }
     },
     "amounts": {
@@ -15940,5 +15951,66 @@
       "martial_arts": "Martial arts",
       "other": "Other workout"
     }
+  },
+  "selfCheck": {
+    "title": "Check before answering",
+    "hint": "Bragnan goes over its answer point by point, and corrects it before you see it. Slower, and it costs more.",
+    "remove": "Answer without checking",
+    "stage": {
+      "title": "Check",
+      "listing": "What your request asks for",
+      "writing": "A first answer, not shown yet",
+      "checking": "Point by point",
+      "correcting": "Corrects what does not fit",
+      "done": "Compared with your request",
+      "unavailable": "Could not be done"
+    },
+    "doing": {
+      "writing": "Writing a first answer, with these points in mind",
+      "checking": "Checking the answer against each point",
+      "correcting": "Correcting what does not fit"
+    },
+    "points": "What the answer has to respect",
+    "state": {
+      "todo": "not checked yet",
+      "holds": "respected",
+      "broken": "not respected"
+    },
+    "held": "Checked: {count} of {total, plural, one {# point} other {# points}} respected",
+    "corrected": "corrected {count, plural, one {# time} other {# times}}",
+    "broken": "{count, plural, one {One point is still not right} other {# points are still not right}}",
+    "quote": "In the answer: “{quote}”",
+    "unavailable": "This answer could not be checked before it was given."
+  },
+  "dislike": {
+    "label": "I do not like this answer",
+    "hint": "I do not like it: say why, and get a better one",
+    "title": "What is wrong with this answer?",
+    "intro": "Bragnan takes what you say into account and answers again.",
+    "reasons": "Reasons",
+    "reason": {
+      "asked": "Not what I asked",
+      "wrong": "Something is wrong",
+      "missing": "Something is missing",
+      "long": "Too long",
+      "short": "Too short",
+      "unclear": "Hard to understand"
+    },
+    "words": "In your own words",
+    "wordsHint": "What should change, if you want to say more.",
+    "redo": "Answer again",
+    "redoAbout": "Bragnan writes a new answer with what you said.",
+    "redoChecked": "Answer again and check",
+    "redoCheckedAbout": "It also goes over its answer point by point before you see it. Slower, and it costs more.",
+    "said": {
+      "asked": "This is not what I asked.",
+      "wrong": "Something in your answer is wrong.",
+      "missing": "Something is missing in your answer.",
+      "long": "Your answer is too long.",
+      "short": "Your answer is too short.",
+      "unclear": "Your answer is hard to understand."
+    },
+    "aboutAnswer": "About your answer to “{question}”:",
+    "again": "Answer again, taking this into account."
   }
 }

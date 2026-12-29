@@ -184,6 +184,30 @@ fn text(v: &Value) -> Option<String> {
     v.as_str().map(str::to_owned)
 }
 
+/// What is told of the check of an answer before it is given (ADR-0237): its points, what is corrected, what is left.
+fn checked(p: &Value) -> Option<String> {
+    let all = |key: &str, only: bool| -> Vec<String> {
+        p["points"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|point| !only || point["holds"] == false)
+            .filter_map(|point| text(&point[key]))
+            .collect()
+    };
+    let wrong = || all("why", true).join(" ");
+    match p["state"].as_str()? {
+        "writing" => Some(format!("It will check: {}", all("text", false).join(" "))),
+        "correcting" => Some(format!("To correct: {}", wrong())),
+        "done" if all("text", true).is_empty() => {
+            Some("Checked: the answer respects each of these points.".to_owned())
+        }
+        "done" => Some(format!("Checked, and still not right: {}", wrong())),
+        "unavailable" => Some("No model could check the answer: it is given as it is.".to_owned()),
+        _ => None,
+    }
+}
+
 impl Run {
     pub fn over(&self) -> bool {
         matches!(self.status.as_str(), "succeeded" | "failed" | "cancelled")
@@ -222,6 +246,7 @@ impl Run {
                     News::Aloud { thought, text }
                 })
             }
+            "run.check" => checked(p).map_or(News::Nothing, |text| News::Aloud { thought: true, text }),
             "step.created" if p["kind"] != "model" => {
                 let Some(id) = text(&p["step_id"]) else {
                     return News::Nothing;
