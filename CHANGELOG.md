@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Answers and a home screen that can be read
+- **Fixed:** in a window of medium width, a long answer covered half of the lines above it, "Worked for 5 minutes" and "What it shared on the way".
+
+## 0.26.0 — 2026-12-29
+
 ### Bragnan on your own computer
 - **The app for computers installs Bragnan on your PC**, with no server and no command: open it, choose **Install Bragnan on this computer**, tick what you want.
   On Windows it prepares the Linux it needs, goes on by itself after the restart, and keeps Bragnan on while the PC is. On Linux it asks for your password

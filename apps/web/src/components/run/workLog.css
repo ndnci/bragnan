@@ -7,6 +7,10 @@
   width: 100%;
   min-height: 0;
 }
+/* Folded, it is one line: a long answer takes its room from what is open, never from it. */
+.work-log:not([data-open]) {
+  flex-shrink: 0;
+}
 /* It takes the room there is, and its last lines stay in view. */
 .work-log[data-open] {
   min-height: 130px;
