@@ -22,6 +22,12 @@ its Conventional Commits.
 - **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
 - The menu of the documentation is sorted by subject, and the changelog is at the top of every page, at `/changelog`.
 
+### Security
+- **Every known flaw with a fix is repaired** in the libraries of Bragnan and in the programs of its images: the tunnels of the ways out (Tailscale
+  and WireGuard) are now built with a repaired Go, and the browsers of the sandbox no longer carry npm.
+- One stays for now: the archive reader inside npm, in the workshop only. npm cannot use the repaired one yet; it runs there in the sandbox.
+- **Every published image is looked at for known flaws**, after each change and every week, not only the three main ones.
+
 ## 0.24.0 — 2026-12-28
 
 ### Automations
