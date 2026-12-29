@@ -39,21 +39,23 @@ ARG X_NET
 ARG X_CRYPTO
 ENV CGO_ENABLED=0
 WORKDIR /src
+# The tag comes with the commit: Go writes its version in the program, and the image scan compares the known flaws with it.
 RUN set -eu; \
     sources() { \
       git init -q "$1"; \
-      git -C "$1" fetch -q --depth 1 "$2" "$3"; \
-      git -C "$1" checkout -q FETCH_HEAD; \
+      git -C "$1" fetch -q --depth 1 "$2" "refs/tags/$3:refs/tags/$3"; \
+      git -C "$1" checkout -q "$4"; \
+      [ "$(git -C "$1" rev-parse "$3^{commit}")" = "$4" ]; \
       cd "$1"; \
       go get "golang.org/x/net@$X_NET" "golang.org/x/crypto@$X_CRYPTO"; \
     }; \
     mkdir -p /out; \
-    (sources tailscale https://github.com/tailscale/tailscale.git "$TAILSCALE_COMMIT"; \
+    (sources tailscale https://github.com/tailscale/tailscale.git "$TAILSCALE_VERSION" "$TAILSCALE_COMMIT"; \
       v="${TAILSCALE_VERSION#v}"; \
       go build -mod=mod -trimpath -o /out/ \
         -ldflags "-s -w -X tailscale.com/version.longStamp=$v -X tailscale.com/version.shortStamp=$v -X tailscale.com/version.gitCommitStamp=$TAILSCALE_COMMIT" \
         ./cmd/tailscale ./cmd/tailscaled); \
-    (sources wireproxy https://github.com/windtf/wireproxy.git "$WIREPROXY_COMMIT"; \
+    (sources wireproxy https://github.com/windtf/wireproxy.git "$WIREPROXY_VERSION" "$WIREPROXY_COMMIT"; \
       go build -mod=mod -trimpath -o /out/ -ldflags "-s -w -X main.version=$WIREPROXY_VERSION" ./cmd/wireproxy); \
     /out/tailscale version; \
     /out/wireproxy --version
