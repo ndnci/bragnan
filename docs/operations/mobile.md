@@ -85,7 +85,7 @@ The app can send the person's own instance one line for each day of their health
 Health Connect on Android, only while it is open, and only after the person turned it on and chose what may be read. Expo Go has neither: a built app is needed.
 
 - **Android**: version 8 at least (`minSdkVersion` 26, set in `apps/mobile/app.config.ts`). The six permissions `android.permission.health.READ_*` are in the
-  manifest. Google Play asks for its health apps declaration before it takes a build that has them, also for a closed test.
+  manifest. When Android asks why the app reads health data, the app opens on its screen about privacy (`WhyActivity`). Google Play asks for its health apps declaration before it takes a build that has them, also for a closed test.
 - **iPhone**: the build has the HealthKit capability, which the identifier of the app needs in your Apple developer account. Apple reviews what
   the data is for.
 
@@ -206,6 +206,7 @@ Push tokens come from an Expo project, so the build needs one:
 | Build variable | Meaning |
 | --- | --- |
 | `BRAGNAN_EAS_PROJECT_ID` | The Expo (EAS) project id. Without it the app still works, but it cannot receive notifications and says so in Settings. |
+| `BRAGNAN_PRIVACY_POLICY_URL` | The privacy policy that the app opens, in **Settings** and on **Health data**. The official app has its own; a build with another `BRAGNAN_APP_ID` shows none until you give one, and both stores ask for it. |
 | `BRAGNAN_APP_ID` | iOS bundle id and Android package. Defaults to `com.bragnan.app`, the one of the official app; use your own for a build of your own. |
 
 Commands:

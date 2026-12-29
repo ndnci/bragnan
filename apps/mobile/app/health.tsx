@@ -12,6 +12,7 @@ import { choose, useChoices } from "@/phone";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { Button, Card, Label, Note, Notice, Row, Screen, Title, Toggle } from "@/ui/kit";
+import { PolicyLink } from "@/ui/PolicyLink";
 import { SkeletonRows } from "@/ui/Skeleton";
 
 type Day = Schemas["HealthDay"];
@@ -149,6 +150,7 @@ export default function Health() {
       <Title>{t("privacyTitle")}</Title>
       <Note>{t("privacy")}</Note>
       <Note>{t("readers")}</Note>
+      <PolicyLink />
 
       <Title>{t("there")}</Title>
       {last.isLoading && <SkeletonRows />}
