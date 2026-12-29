@@ -153,9 +153,13 @@ for (const [where, size] of Object.entries({
   });
 }
 
-/** The folded lines above the answer that something else covers, in part or whole. */
-const covered = (page: Page) =>
-  page.evaluate(() =>
+/** The folded lines above the answer that something else of the app covers, in part or whole. */
+const covered = async (page: Page) => {
+  // The note of the demo floats over the page in a low window: no instance has it.
+  await page
+    .locator(".demo-note")
+    .evaluateAll((notes) => notes.forEach((n) => (n.style.visibility = "hidden")));
+  return page.evaluate(() =>
     [...document.querySelectorAll(".run-page > .work-log > .work-log-head")].flatMap((head) => {
       const { left, top, bottom } = head.getBoundingClientRect();
       const whole = [top + 2, bottom - 2].every((y) =>
@@ -164,6 +168,7 @@ const covered = (page: Page) =>
       return whole ? [] : [head.textContent!.trim()];
     }),
   );
+};
 
 for (const [where, size] of Object.entries({
   "a window of half a screen": { width: 900, height: 1000 },
@@ -181,6 +186,30 @@ for (const [where, size] of Object.entries({
       );
       await expect(page.getByText("Point 14").first()).toBeVisible();
       await page.waitForTimeout(1500);
+      expect(await covered(page)).toEqual([]);
+    });
+  });
+
+for (const [where, size] of Object.entries({
+  "a laptop": { width: 1440, height: 900 },
+  "a low window": { width: 1200, height: 720 },
+}))
+  test.describe(where, () => {
+    test.use({ viewport: size });
+    test("an answer has room while it is written, whatever is open above it", async ({ page }) => {
+      const long = Array.from({ length: 14 }, (_, i) => `Point ${i + 1}: light shoes and a rain jacket.`);
+      await ask(page, [...working, ...shared, answer(long.join("\n\n"))]);
+      const card = page.locator(".run-page > .answer-card");
+      await expect(card).toBeVisible();
+      await expect(page.getByTestId("work-log")).toHaveAttribute("data-open");
+      await expect
+        .poll(async () => (await card.boundingBox())!.height, { timeout: 20_000 })
+        .toBeGreaterThan(125);
+      const [answered, box] = [
+        await card.boundingBox(),
+        await page.locator('[data-guide="composer"]').boundingBox(),
+      ];
+      expect(answered!.y + answered!.height).toBeLessThanOrEqual(box!.y);
       expect(await covered(page)).toEqual([]);
     });
   });

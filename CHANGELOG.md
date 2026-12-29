@@ -8,6 +8,8 @@ its Conventional Commits.
 
 ### Answers and a home screen that can be read
 - **Fixed:** in a window of medium width, a long answer covered half of the lines above it, "Worked for 5 minutes" and "What it shared on the way".
+- **Fixed:** on a computer, an answer had almost no room while it was written when what Bragnan does was open above it. That now folds to its first line as long as the
+  answer needs the room.
 
 ## 0.26.0 — 2026-12-29
 
