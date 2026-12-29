@@ -9,7 +9,7 @@ import { modelFailure, picturesUnseen, type ModelFailure, type PicturesUnseen } 
 import { readAsks, type ServerAsks } from "./question";
 import type { PlanStep } from "./stages";
 import { givesWay, handedBy, type GivesWay, type OtherRequest } from "./urgent";
-import { NO_WORK, withAloud, withPhase, withStep, withThought, type Work } from "./work";
+import { NO_WORK, withAloud, withPhase, withStep, withThought, withYours, type Work } from "./work";
 
 export type RunPhase =
   "queued" | "running" | "waiting_user" | "paused" | "succeeded" | "failed" | "cancelled";
@@ -146,6 +146,8 @@ export interface RunView {
    * others are the instance's.
    */
   limit: string | null;
+  /** Set when it stopped before its end: the answers it offers to go on, or none of its own. */
+  choices: string[] | null;
   /** Asked to pause, which it does once its step ends. */
   pausing: boolean;
   /** The request it waits for (ADR-0172, ADR-0173): it goes on by itself after it. */
@@ -173,6 +175,7 @@ export const emptyRun: RunView = {
   failure: null,
   unseen: null,
   limit: null,
+  choices: null,
   pausing: false,
   givesWay: null,
   handedBy: null,
@@ -198,6 +201,16 @@ export function presenceOf(
     return "waitingConfirmation";
   if (v.steps.some((s) => s.status === "running")) return "working";
   return v.text ? "speaking" : "thinking";
+}
+
+/**
+ * The answer of a request that asks how to go on ends with the numbered list of its choices
+ * (other screens have no buttons): without it, where the choices are buttons.
+ */
+export function withoutChoices(text: string, choices: readonly string[]): string {
+  if (choices.length === 0) return text;
+  const list = choices.map((c, i) => `${i + 1}. ${c}`).join("\n");
+  return text.endsWith(list) ? text.slice(0, -list.length).trimEnd() : text;
 }
 
 export function isTerminal(phase: RunPhase): boolean {
@@ -237,8 +250,8 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       return { ...v, text: p.kind === "said" ? "" : v.text, work: withAloud(v.work, p) };
     case "message.created": {
       // Instructions the person added while it worked do not replace the answer.
-      if (p.role === "user") return v;
       const content = str(p.content);
+      if (p.role === "user") return { ...v, work: withYours(v.work, content ?? "") };
       return content?.trim() ? { ...v, text: content } : v;
     }
     case "run.check":
@@ -325,7 +338,11 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
     case "pictures.unseen":
       return { ...v, unseen: picturesUnseen(p) };
     case "run.choices":
-      return p.limit === true ? { ...v, limit: str(p.reason) ?? null } : v;
+      return {
+        ...v,
+        limit: p.limit === true ? (str(p.reason) ?? null) : v.limit,
+        choices: Array.isArray(p.choices) ? p.choices.filter((c) => typeof c === "string") : [],
+      };
     case "run.status": {
       const phase = str(p.status) as RunPhase | undefined;
       if (!phase) return v;
@@ -341,6 +358,8 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
         error: error?.message ?? (works ? null : v.error),
         failure: error ? modelFailure(error.code) : works ? null : v.failure,
         limit: phase === "paused" ? v.limit : null,
+        // Going on again: what stopped it is over.
+        choices: works ? null : v.choices,
         pausing: phase === "running" && told(p.pause_requested, v.pausing),
         givesWay: givesWay(p),
         handedBy: handedBy(p) ?? v.handedBy,

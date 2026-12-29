@@ -41,6 +41,15 @@ An administrator can take each one off the list. The screen says what it risks, 
 Two things ask in every mode: turning on a feature that is off, and changing a setting of the instance. A
 [program written for an automation](inbox-subjects.md) also waits for its owner's approval.
 
+## Answering in your own words
+
+When Bragnan waits for you, you can also **write what you want instead** in the message field, or dictate it: "not this one, the cheaper one". What waits is
+not done, its card goes, and Bragnan goes on at once with your message. It works the same on the web, on your phone, in the
+[terminal](terminal.md) and in the [chat apps](chat-apps.md). The link **Say something else** under the card leads to the field.
+
+**A message never allows anything**, not even "yes, go ahead": only the button does. If your message still wants the action, Bragnan asks
+again.
+
 ## Who it is free for
 
 - Administration → Autonomy has one choice for **the people who run this instance** (everyone whose role opens a

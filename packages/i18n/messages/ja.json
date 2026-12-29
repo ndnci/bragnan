@@ -182,6 +182,8 @@
     "unavailable": "Bragnanはまだ動作できません：マイBragnanでモデルプロバイダーを接続してください。",
     "steer": "現在のリクエストに追加",
     "steerPlaceholder": "Bragnanが作業中に指示を追加…",
+    "instead": "代わりにこれを送信してください：待機中のものは実行されません",
+    "insteadPlaceholder": "または、代わりにしたいことを入力…",
     "uploading": "添付ファイルをアップロード中…",
     "recent": {
       "open": "最近のリクエスト",
@@ -1955,7 +1957,10 @@
       "uncertain": "結果不明"
     },
     "steered": "指示が追加されました。Bragnan が考慮します。",
+    "saidInstead": "送信しました。待機中のものは実行されず、Bragnanはあなたのメッセージで続行します。",
     "approval": {
+      "inWords": "別のことを言ってください",
+      "inWordsAbout": "代わりにしたいことをメッセージ欄に書いてください。待機中のものは実行されず、Bragnanはあなたのメッセージで続行します。メッセージは決して何も許可しません。許可するのはボタンだけです。",
       "title": "{action} を許可しますか？",
       "risk": {
         "low": "低リスク",
@@ -2384,6 +2389,7 @@
       "worked": "{time}作業しました",
       "working": "{time}作業中",
       "thought": "思考",
+      "yours": "あなたが書きました",
       "more": "すべて読む",
       "less": "折りたたむ"
     }
