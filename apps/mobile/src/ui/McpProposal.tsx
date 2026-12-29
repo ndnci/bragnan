@@ -4,12 +4,12 @@
  * the browser back; one that wants a token takes it here.
  */
 import { useState } from "react";
-import { Linking, StyleSheet, View } from "react-native";
+import { Linking } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { ApiError, unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
-import { Button, Card, Field, Label, Note, Notice } from "./kit";
+import { Actions, Button, Card, Field, Heading, Note, Notice } from "./kit";
 
 export function McpProposal({ id }: { id: string }) {
   const t = useTranslations("mcp");
@@ -57,7 +57,7 @@ export function McpProposal({ id }: { id: string }) {
   };
   return (
     <Card>
-      <Label>{t("title", { name: s.name })}</Label>
+      <Heading icon="plug">{t("title", { name: s.name })}</Heading>
       <Note>{s.proposal.reason}</Note>
       <Note>{t("address", { url: s.url ?? "" })}</Note>
       {s.proposal.outside && <Notice>{t("outside")}</Notice>}
@@ -75,26 +75,24 @@ export function McpProposal({ id }: { id: string }) {
         </>
       )}
       {error && <Notice>{error}</Notice>}
-      <View style={styles.row}>
+      <Actions>
         <Button
+          small
           label={t("connect")}
           busy={busy === "approve"}
           disabled={!!busy || (asking && !token.trim())}
           onPress={() => void decide(true)}
         />
         <Button
-          kind="danger"
+          small
+          kind="neutral"
           label={t("decline")}
           busy={busy === "decline"}
           disabled={!!busy}
           onPress={() => void decide(false)}
         />
-        {site && <Button kind="plain" label={t("onSite")} onPress={onSite} />}
-      </View>
+        {site && <Button small kind="light" label={t("onSite")} onPress={onSite} />}
+      </Actions>
     </Card>
   );
 }
-
-const styles = StyleSheet.create({
-  row: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-});

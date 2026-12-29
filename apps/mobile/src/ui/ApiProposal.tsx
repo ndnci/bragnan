@@ -9,7 +9,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { ApiError, unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
-import { Button, Card, Field, Label, Note, Notice, Toggle } from "./kit";
+import { Actions, Button, Card, Field, Heading, Note, Notice, Toggle } from "./kit";
 
 export function ApiProposal({ id }: { id: string }) {
   const t = useTranslations("api");
@@ -21,6 +21,8 @@ export function ApiProposal({ id }: { id: string }) {
   const [secret, setSecret] = useState("");
   const [username, setUsername] = useState("");
   const [changes, setChanges] = useState(false);
+  /** The key is asked for once they say yes. */
+  const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState<"approve" | "decline" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const c = data?.find((x) => x.id === id);
@@ -33,6 +35,7 @@ export function ApiProposal({ id }: { id: string }) {
   // A change that sends the key nowhere new goes on with today's.
   const needsKey = auth.as !== "none" && (p.new_host || !c.key);
   const decide = async (approve: boolean) => {
+    if (approve && needsKey && !asking) return setAsking(true);
     setBusy(approve ? "approve" : "decline");
     setError(null);
     try {
@@ -61,10 +64,10 @@ export function ApiProposal({ id }: { id: string }) {
   const site = session?.instance.url.replace(/\/$/, "");
   return (
     <Card>
-      <Label>{t("title", { name: c.name })}</Label>
+      <Heading icon="api">{t("title", { name: c.name })}</Heading>
       {p.reason ? <Note>{p.reason}</Note> : null}
       <Note>{t("address", { url: p.setup.base_url })}</Note>
-      {needsKey && (
+      {needsKey && asking && (
         <>
           {login && (
             <Field
@@ -93,15 +96,17 @@ export function ApiProposal({ id }: { id: string }) {
         <Toggle label={t("changes")} value={changes} onChange={setChanges} />
       </View>
       {error && <Notice tone="danger">{error}</Notice>}
-      <View style={styles.row}>
+      <Actions>
         <Button
+          small
           label={t("approve")}
           busy={busy === "approve"}
-          disabled={!!busy || (needsKey && (!secret.trim() || (login && !username.trim())))}
+          disabled={!!busy || (needsKey && asking && (!secret.trim() || (login && !username.trim())))}
           onPress={() => void decide(true)}
         />
         <Button
-          kind="danger"
+          small
+          kind="neutral"
           label={t("decline")}
           busy={busy === "decline"}
           disabled={!!busy}
@@ -109,18 +114,18 @@ export function ApiProposal({ id }: { id: string }) {
         />
         {site && (
           <Button
-            kind="plain"
+            small
+            kind="light"
             label={t("onSite")}
             onPress={() => void Linking.openURL(`${site}/account/apis`).catch(() => undefined)}
           />
         )}
-      </View>
+      </Actions>
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   line: { flexDirection: "row", alignItems: "center", gap: 12 },
   fill: { flex: 1 },
 });

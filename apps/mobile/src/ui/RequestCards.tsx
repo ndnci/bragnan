@@ -19,6 +19,7 @@ import type { Schemas } from "@bragnan/sdk";
 import { stagesOf, type StageState } from "@bragnan/client/stages";
 import { subjectOf } from "@bragnan/client/tools";
 import { useCardsDown, useFoundRequests, usePutAway, type Opened } from "@/board";
+import { Icon } from "./icons";
 import { Button, Field, Note, Notice } from "./kit";
 import { useForgetPrivate, type Private } from "./PrivateTalk";
 import { useStageWords } from "./run/stageWords";
@@ -77,7 +78,8 @@ export function RequestPill({
       </Pressable>
       <Sheet open={open} title={t("title")} close={pick("close")} closeLabel={t("close")} onClose={close}>
         <Button
-          kind="plain"
+          kind="light"
+          icon="plus"
           label={t("new")}
           onPress={() => {
             close();
@@ -182,6 +184,7 @@ function Item({
     secret &&
       isOver(card) &&
       t("gone", { time: format.relativeTime(new Date(secret.deleted_at), new Date()) }),
+    !secret && isOver(card) && format.relativeTime(new Date(card.finished_at ?? card.created_at), new Date()),
     card.requests > 1 && t("count", { count: card.requests }),
   ].filter(Boolean);
   const fill: Record<StageState, string> = {
@@ -233,7 +236,7 @@ function Item({
           onPress={() => (secret ? forget(card.conversation_id) : onAway())}
           style={styles.away}
         >
-          <Text style={[styles.cross, { color: theme.muted }]}>×</Text>
+          <Icon name={secret ? "trash" : "close"} color={secret ? theme.danger : theme.muted} size={18} />
         </Pressable>
       )}
     </View>

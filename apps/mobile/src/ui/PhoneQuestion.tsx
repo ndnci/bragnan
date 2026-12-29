@@ -2,7 +2,7 @@
  * The assistant asks this phone for one thing (ADR-0171): what it wants and why, then what would be sent, and only then
  * the button that sends it. Not answering lets the request go on without it.
  */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Linking, ScrollView, StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
@@ -10,7 +10,7 @@ import { eventLines, wantOf, whenOf, type PhoneAsks, type Written } from "@bragn
 import { unwrap } from "@bragnan/sdk";
 import { give, type Given, type Without } from "@/given";
 import { useApi } from "@/state";
-import { Button, Card, Label, Note, Notice } from "./kit";
+import { Actions, Button, Card, Heading, Label, Note, Notice } from "./kit";
 import { useTheme } from "./theme";
 import { Text } from "@/ui/Text";
 
@@ -56,7 +56,18 @@ function Preview({ given, say }: { given: Given; say: Say }) {
   );
 }
 
-export function PhoneQuestion({ id, asks, status }: { id: string; asks: PhoneAsks; status: string }) {
+export function PhoneQuestion({
+  id,
+  asks,
+  status,
+  children,
+}: {
+  id: string;
+  asks: PhoneAsks;
+  status: string;
+  /** Another way to answer, beside its buttons. */
+  children?: ReactNode;
+}) {
   const t = useTranslations("phoneAsks");
   const tw = useTranslations("shared.phoneWant");
   const ta = useTranslations("approval");
@@ -105,7 +116,7 @@ export function PhoneQuestion({ id, asks, status }: { id: string; asks: PhoneAsk
   const now = status === "pending" ? (answered ?? status) : status;
   return (
     <Card>
-      <Label>{t("title")}</Label>
+      <Heading icon="phoneAsk">{t("title")}</Heading>
       <Label>{tw(want, names)}</Label>
       {eventLines(asks.want, say).map((line) => (
         <Note key={line}>{line}</Note>
@@ -120,9 +131,28 @@ export function PhoneQuestion({ id, asks, status }: { id: string; asks: PhoneAsk
             </Notice>
           )}
           {error && <Notice tone="danger">{tc("error")}</Notice>}
-          <View style={styles.buttons}>
+          <Actions end start={children}>
+            <Button
+              small
+              kind="neutral"
+              label={t("decline")}
+              busy={busy === "decline"}
+              // Looking for a position takes a while: nobody has to wait for it to say no.
+              disabled={!!busy && busy !== "get"}
+              onPress={() => void decide(null)}
+            />
+            {without === "denied" && (
+              <Button
+                small
+                kind="light"
+                label={t("openSettings")}
+                disabled={!!busy}
+                onPress={() => void Linking.openSettings()}
+              />
+            )}
             {given ? (
               <Button
+                small
                 label={t("send")}
                 busy={busy === "send"}
                 disabled={!!busy}
@@ -131,6 +161,7 @@ export function PhoneQuestion({ id, asks, status }: { id: string; asks: PhoneAsk
             ) : (
               without !== "unavailable" && (
                 <Button
+                  small
                   label={t(`get.${asks.want.what}`)}
                   busy={busy === "get"}
                   disabled={!!busy}
@@ -138,23 +169,7 @@ export function PhoneQuestion({ id, asks, status }: { id: string; asks: PhoneAsk
                 />
               )
             )}
-            {without === "denied" && (
-              <Button
-                kind="plain"
-                label={t("openSettings")}
-                disabled={!!busy}
-                onPress={() => void Linking.openSettings()}
-              />
-            )}
-            <Button
-              kind="danger"
-              label={t("decline")}
-              busy={busy === "decline"}
-              // Looking for a position takes a while: nobody has to wait for it to say no.
-              disabled={!!busy && busy !== "get"}
-              onPress={() => void decide(null)}
-            />
-          </View>
+          </Actions>
         </>
       ) : (
         <Note tone={now === "approved" ? "ok" : undefined}>
@@ -166,7 +181,6 @@ export function PhoneQuestion({ id, asks, status }: { id: string; asks: PhoneAsk
 }
 
 const styles = StyleSheet.create({
-  buttons: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   preview: { maxHeight: 240, borderWidth: StyleSheet.hairlineWidth, borderRadius: 10 },
   lines: { padding: 10, gap: 8 },
   line: { fontSize: 14, lineHeight: 19 },
