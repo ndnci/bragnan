@@ -644,7 +644,9 @@ export function Composer({
           data-composer
           aria-label={t("label")}
           aria-describedby={editing ? "composer-editing" : undefined}
-          placeholder={working && onSteer ? t(awaited ? "insteadPlaceholder" : "steerPlaceholder") : t("placeholder")}
+          placeholder={
+            working && onSteer ? t(awaited ? "insteadPlaceholder" : "steerPlaceholder") : t("placeholder")
+          }
           value={text}
           readOnly={replacing}
           onChange={(e) => {
