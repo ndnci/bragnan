@@ -114,6 +114,25 @@ describe("the demo's requests in the page's language", () => {
     }
   });
 
+  it("say what the steps did as the server does", () => {
+    const steps = (locale: string) =>
+      JSON.parse(readFileSync(join(root, `crates/agent/messages/${locale}.json`), "utf8")) as Record<
+        string,
+        string
+      >;
+    const [from, to] = [steps("en"), steps("fr")];
+    const say = translator({ ...spoken("en"), steps: from }, { ...spoken("fr"), steps: to });
+    const key = (english: string) => Object.keys(from).find((k) => from[k] === english)!;
+    const looked = "Looked at {n} task(s).";
+    expect(say("Looked at 6 task(s).")).toBe(to[key(looked)]!.replace("{n}", "6"));
+    const [id, title] = Object.entries(fiction("en").tasks!)[0]!;
+    const updated = Object.keys(from).find((k) => /^Updated the task “\{\w+\}”\.$/.test(from[k]!))!;
+    expect(say(`Updated the task “${title as string}”.`)).toBe(
+      to[updated]!.replace(/\{\w+\}/, fiction("fr").tasks![id] as string),
+    );
+    expect(say("Sam Rivera")).toBe("Sam Rivera");
+  });
+
   it("leave a text they do not know as it is", () => {
     expect(inLanguage("Book a flight", en, texts("fr"))).toBe("Book a flight");
     const say = translator(spoken("en"), spoken("fr"));

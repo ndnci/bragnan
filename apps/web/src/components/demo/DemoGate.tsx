@@ -58,6 +58,15 @@ async function fictionOf(locale: Locale): Promise<Fiction> {
   return (await import(`@bragnan/i18n/messages/demo/${locale}.json`)).default as Fiction;
 }
 
+/** What the steps say they did, in one language: the server's own catalogs (ADR-0254). */
+async function stepsOf(locale: Locale): Promise<Record<string, string>> {
+  if (process.env.NEXT_PUBLIC_BRAGNAN_DEMO !== "1") throw new Error("not the demo");
+  return (await import(`../../../../../crates/agent/messages/${locale}.json`)).default as Record<
+    string,
+    string
+  >;
+}
+
 type Loaded = { data: DemoData; account: AccountName };
 
 async function messagesOf(locale: Locale): Promise<AbstractIntlMessages> {
@@ -104,18 +113,20 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
   const choose = useCallback(
     async (locale: Locale) => {
       window.sessionStorage.setItem(LOCALE, locale);
-      const [messages, told, recorded] = await Promise.all([
+      const [messages, told, recorded, steps, recordedSteps] = await Promise.all([
         messagesOf(locale),
         fictionOf(locale),
         fictionOf("en"),
+        stepsOf(locale),
+        stepsOf("en"),
         missingFormats(locale),
       ]);
       document.documentElement.lang = locale;
       document.documentElement.dir = direction(locale);
       said.current = messages as unknown as Said;
       shown.current = translator(
-        { demo: source.demo, fiction: recorded },
-        { demo: said.current.demo, fiction: told },
+        { demo: source.demo, fiction: recorded, steps: recordedSteps },
+        { demo: said.current.demo, fiction: told, steps },
       );
       setIntl({ locale, messages });
       // What was read before is in the other language.
