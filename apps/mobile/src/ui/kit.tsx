@@ -168,7 +168,8 @@ export function Actions({
   return (
     <View style={[styles.actions, end && { justifyContent: "flex-end" }]}>
       {start && <View style={styles.start}>{start}</View>}
-      {children}
+      {/* Together on one line, even when that has to be the next one. */}
+      {start ? <View style={[styles.actions, styles.together]}>{children}</View> : children}
     </View>
   );
 }
@@ -453,6 +454,7 @@ const styles = StyleSheet.create({
   },
   link: { fontSize: 13, lineHeight: 18, fontWeight: "500" },
   heading: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
+  together: { flexGrow: 1, justifyContent: "flex-end" },
   actions: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
   icon: { width: 38, height: 38, alignItems: "center", justifyContent: "center" },
   small: { minHeight: 34, borderRadius: 17, paddingHorizontal: 13 },
