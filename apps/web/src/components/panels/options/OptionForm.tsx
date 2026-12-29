@@ -18,7 +18,7 @@ import {
 import { ServiceMark } from "../../BrandLogo";
 import { CopyIcon } from "../../Copy";
 import { searchBrands } from "@/lib/brands";
-import { errorMessage, fieldErrors } from "@/lib/errors";
+import { codeMessage, drawn, errorMessage } from "@/lib/errors";
 import { useHour } from "@/lib/hour";
 import {
   draftOf,
@@ -44,12 +44,14 @@ function useOptionErrors(error: unknown): Record<string, string> {
   const tc = useTranslations();
   if (!(error instanceof ApiError) || !error.fields.length)
     return error ? { setting: errorMessage(error, tc) } : {};
-  const general = fieldErrors(error, tc);
-  return Object.fromEntries(
-    error.fields.map((f) => [
-      f.field,
-      f.field !== "password" && t.has(f.code) ? t(f.code) : (general[f.field] ?? errorMessage(error, tc)),
-    ]),
+  return drawn(
+    error,
+    Object.fromEntries(
+      error.fields.map((f) => [
+        f.field,
+        f.field !== "password" && t.has(f.code) ? t(f.code) : codeMessage(f.code, tc),
+      ]),
+    ),
   );
 }
 

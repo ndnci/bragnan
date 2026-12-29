@@ -160,6 +160,9 @@ pub struct ProviderDto {
     pub is_default: bool,
     /// Personal data is taken out of what is sent to it, for everyone who uses it (ADR-0197).
     pub mask_personal: bool,
+    /// OpenRouter is told that its requests come from Bragnan: the name, the website and the category of the project, never
+    /// anything of the person or of the instance (ADR-0240). The other services are never told.
+    pub names_app: bool,
     /// Supplied by the host of the instance: it can be chosen as the default, never edited or removed.
     pub managed: bool,
     /// The models of this server (ADR-0087): an administrator installs and removes them, and may
@@ -236,6 +239,7 @@ pub(crate) fn dto(p: ProviderRow, is_admin: bool, connection: Option<&Connection
         enabled: p.enabled,
         is_default: p.is_default,
         mask_personal: p.mask_personal,
+        names_app: p.names_app,
         models,
         models_fetched_at: p.models_fetched_at.map(rfc3339),
         connection: connection.map(|c| ProviderConnectionDto {
@@ -286,6 +290,8 @@ pub struct CreateProviderRequest {
     /// Allow private-network destinations such as a local Ollama (administrators only, shared providers).
     #[serde(default)]
     pub allow_private: bool,
+    /// For OpenRouter: tell it that the requests come from Bragnan. Yes when nothing is said.
+    pub names_app: Option<bool>,
     /// Save without reaching the provider first: only for a server of your own (`ollama`,
     /// `openai_compatible`), which may be switched off for now. Every other key is tested.
     #[serde(default)]
@@ -302,6 +308,7 @@ impl CreateProviderRequest {
             default_model: self.default_model,
             shared: self.shared,
             allow_private: self.allow_private,
+            names_app: self.names_app,
         }
     }
 }
@@ -309,12 +316,13 @@ impl CreateProviderRequest {
 /// How long a key test may take before the provider counts as unreachable.
 const TEST_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(20);
 
-/// A refused test, as a field error: `api_key` `key_rejected` (the provider refused the key) or
-/// `key_no_credit` (no credit left); `provider_unreachable` (no answer, or one Bragnan could not
+/// A refused test, as a field error: `api_key` `key_rejected` (the provider refused the key), `key_needed` (it wants
+/// one, and none was given) or `key_no_credit` (no credit left); `provider_unreachable` (no answer, or one Bragnan could not
 /// read) on `base_url` for a server of your own, otherwise on `api_key`.
-fn test_failure(kind: ProviderKind, e: &bragnan_providers::ProviderError) -> Error {
+fn test_failure(kind: ProviderKind, keyed: bool, e: &bragnan_providers::ProviderError) -> Error {
     use bragnan_providers::ErrorKind as K;
     match e.kind {
+        K::Auth if !keyed => Error::field("api_key", "key_needed"),
         K::Auth => Error::field("api_key", "key_rejected"),
         K::Quota => Error::field("api_key", "key_no_credit"),
         _ if kind.custom_base_url() => Error::field("base_url", "provider_unreachable"),
@@ -325,18 +333,21 @@ fn test_failure(kind: ProviderKind, e: &bragnan_providers::ProviderError) -> Err
 /// Reaches the provider with `cfg` and returns its models, with free calls that prove a key works.
 async fn reach(state: &AppState, mut cfg: ProviderConfig) -> Result<Vec<ModelInfo>, Error> {
     let kind = cfg.kind;
+    let keyed = cfg.api_key.is_some() || cfg.token.is_some();
     // Tests send the vendors' own APIs to a stand-in; a server of one's own keeps its address.
     let vendor = kind != ProviderKind::Fake && !kind.custom_base_url();
     if let Some(url) = state.model_stand_in.as_ref().filter(|_| vendor) {
         cfg.base_url = Some(url.clone());
         cfg.allow_private = true;
     }
-    let provider = bragnan_providers::build(cfg, state.cfg.mode).map_err(|e| test_failure(kind, &e))?;
+    let provider =
+        bragnan_providers::build(cfg, state.cfg.mode).map_err(|e| test_failure(kind, keyed, &e))?;
     let models = tokio::time::timeout(TEST_TIMEOUT, provider.check_key())
         .await
         .map_err(|_| {
             test_failure(
                 kind,
+                keyed,
                 &bragnan_providers::ProviderError::new(bragnan_providers::ErrorKind::Unavailable, "timeout"),
             )
         })?
@@ -346,7 +357,7 @@ async fn reach(state: &AppState, mut cfg: ProviderConfig) -> Result<Vec<ModelInf
                 error = e.kind.code(),
                 "provider key test refused"
             );
-            test_failure(kind, &e)
+            test_failure(kind, keyed, &e)
         })?;
     Ok(models)
 }
@@ -432,6 +443,8 @@ pub struct UpdateProviderRequest {
     pub shared: Option<bool>,
     /// Take personal data out of what is sent to it. The host's provider takes it too, not the models of this server.
     pub mask_personal: Option<bool>,
+    /// For OpenRouter: tell it that the requests come from Bragnan.
+    pub names_app: Option<bool>,
     /// Save a new key or address without reaching the provider first (a server of your own only).
     #[serde(default)]
     pub skip_test: bool,
@@ -456,6 +469,7 @@ pub async fn update(
         is_default: req.is_default,
         shared: req.shared,
         mask_personal: req.mask_personal,
+        names_app: req.names_app,
     };
     // A new key or address is tested before it replaces the one that works.
     let cfg = {

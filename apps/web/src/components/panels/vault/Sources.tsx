@@ -22,7 +22,7 @@ import {
   useVaultSourceVaults,
   type VaultSource,
 } from "@/lib/api";
-import { errorMessage } from "@/lib/errors";
+import { errorMessage, saidHere } from "@/lib/errors";
 import { useRelativeTime } from "@/lib/time";
 import { BrandLogo } from "../../BrandLogo";
 import { InfoBadge, SubmitButton } from "../../Explain";
@@ -234,6 +234,7 @@ function ConnectForm({ onDone }: { onDone: () => void }) {
   const [error, setError] = useState<string | null>(null);
 
   function explain(e: unknown): string {
+    saidHere(e);
     if (e instanceof ApiError) {
       const field = e.fields.find((f) => f.field === "url" || f.field === "token");
       if (field && SOURCE_ERRORS.has(field.code)) return tl(`errors.${field.code}`);

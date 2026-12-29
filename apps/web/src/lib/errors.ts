@@ -27,8 +27,42 @@ const known = new Set([
   "demo",
 ]);
 
+/** What the screen said of each refusal: all of it, or the fields whose message was drawn. */
+const said = new WeakMap<object, Set<string>>();
+const ALL = "*";
+
+/** Notes that the screen says a refusal in its own words: nothing says it a second time ([`unsaid`]). */
+export function saidHere(err: unknown, field = ALL): void {
+  if (typeof err !== "object" || err === null) return;
+  const fields = said.get(err) ?? new Set<string>();
+  said.set(err, fields.add(field));
+}
+
+/** The messages of a refusal, each noted as said once something draws it: one about a field that is not on screen would be
+ *  lost otherwise. */
+export function drawn(err: unknown, messages: Record<string, string>): Record<string, string> {
+  return new Proxy(messages, {
+    get(all, field) {
+      if (typeof field === "string" && Object.hasOwn(all, field)) saidHere(err, field);
+      return Reflect.get(all, field) as string;
+    },
+  });
+}
+
+/** What no part of the screen said of a refusal, for the notification that says it (`Refusals`); null when nothing is left. */
+export function unsaid(err: unknown, t: Translator): string | null {
+  const fields = typeof err === "object" && err !== null ? said.get(err) : undefined;
+  if (fields?.has(ALL)) return null;
+  if (err instanceof ApiError && err.fields.length && !refusedByRole(err, t)) {
+    const left = err.fields.filter((f) => !fields?.has(f.field)).map((f) => codeMessage(f.code, t));
+    return left.length ? [...new Set(left)].join(" ") : null;
+  }
+  return fields?.size ? null : errorMessage(err, t);
+}
+
 /** Translates an API error into a user-facing message using stable error codes. */
 export function errorMessage(err: unknown, t: Translator): string {
+  saidHere(err);
   if (err instanceof ApiError) {
     const role = refusedByRole(err, t);
     if (role) return role;
@@ -69,6 +103,6 @@ export const codeMessage = (code: string, t: Translator) =>
 export function fieldErrors(err: unknown, t: Translator): Record<string, string> {
   if (!(err instanceof ApiError)) return {};
   const role = refusedByRole(err, t);
-  if (role) return { role };
-  return Object.fromEntries(err.fields.map((f) => [f.field, codeMessage(f.code, t)]));
+  if (role) return drawn(err, { role });
+  return drawn(err, Object.fromEntries(err.fields.map((f) => [f.field, codeMessage(f.code, t)])));
 }

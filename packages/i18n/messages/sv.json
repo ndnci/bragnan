@@ -396,7 +396,9 @@
       "provider": "Leverantör",
       "label": "Namn",
       "apiKey": "API-nyckel",
+      "apiKeyOwn": "Endast om din server ber om en.",
       "baseUrl": "Server-URL",
+      "baseUrlHelp": "Adressen före namnet på ett anrop: den slutar ofta på /v1.",
       "shared": "Dela med alla på denna instans",
       "sharedHelp": "Endast administratörer kan dela leverantörer.",
       "allowPrivate": "Tillåt en privat nätverksadress",
@@ -425,6 +427,7 @@
       "noModels": "Testa anslutningen för att ladda tillgängliga modeller.",
       "onlyCreates": "Den här tjänsten skapar, den svarar inte på meddelanden. Vad den används till väljs under ”Modeller för”.",
       "replaceKey": "Ersätt nyckel",
+      "addKey": "Lägg till en nyckel",
       "saveKey": "Spara nyckel",
       "caps": {
         "title": "Funktioner",
@@ -551,7 +554,7 @@
       "guide": {
         "choose": "Välj den tjänst vars modeller du vill använda.",
         "key": "Skapa en API-nyckel på dess webbplats och klistra in den här.",
-        "keyOwn": "Starta din modellserver och ange dess adress.",
+        "keyOwn": "Ange adressen till din modellserver och dess nyckel om den ber om en.",
         "keyOffline": "Inget att konfigurera: denna modell körs offline.",
         "check": "Bragnan kontrollerar anslutningen innan sparande.",
         "keyLink": "Hämta en nyckel på {provider}s webbplats",
@@ -1798,6 +1801,7 @@
       "model_unknown": "Denna leverantör erbjuder inte denna modell.",
       "kept_model_cleared": "Modellen du valde för varje meddelande kan inte längre användas, så det valet togs bort. Skicka ditt meddelande igen: dina inställningar väljer modell.",
       "personal": "Ett personligt utrymme följer instansens inställning.",
+      "key_needed": "Den här servern ber om en nyckel: klistra in den här.",
       "key_rejected": "Leverantören vägrade denna nyckel. Kontrollera att den är kopierad i sin helhet och fortfarande aktiv.",
       "key_no_credit": "Denna nyckel fungerar, men dess konto har inget kredit kvar. Lägg till kredit hos leverantören och försök igen.",
       "provider_unreachable": "Leverantören svarade inte. Kontrollera adressen eller försök igen om en stund.",
@@ -3440,6 +3444,11 @@
     "service": "Dölj personuppgifter",
     "serviceHint": "Adresser, nummer och namn ersätts innan en konversation skickas till denna tjänst, för alla som använder den, och sätts tillbaka i svaret.",
     "badge": "Personuppgifter dolda"
+  },
+  "namesApp": {
+    "label": "Berätta för OpenRouter att jag använder Bragnan",
+    "about": "Detta skickar inga personuppgifter. OpenRouter får veta tre saker med varje förfrågan, samma för alla: projektets namn, dess webbplats och dess kategori. De räknas på en offentlig sida om Bragnan som helhet. Ditt namn, dina meddelanden och adressen till din server finns inte med. Dina meddelanden skickas till OpenRouter endast för att besvaras, precis som med alla tjänster.",
+    "connect": "OpenRouter får veta att förfrågningarna kommer från Bragnan, utan personuppgifter. Du stänger av detta på dess kort när den är ansluten."
   },
   "tasks": {
     "place": "Visa",

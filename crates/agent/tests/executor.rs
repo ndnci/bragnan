@@ -202,6 +202,7 @@ async fn configured_provider_streams_with_decrypted_key() {
             default_model: Some("local-model".into()),
             shared: true,
             allow_private: true,
+            names_app: None,
         },
     )
     .await
@@ -1062,6 +1063,7 @@ async fn repeated_identical_calls_stop_the_loop_with_an_honest_summary() {
             // A local test server: private addresses need an administrator-shared provider.
             shared: true,
             allow_private: true,
+            names_app: None,
         },
     )
     .await

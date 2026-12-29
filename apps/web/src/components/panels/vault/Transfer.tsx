@@ -24,7 +24,7 @@ import {
   type VaultExportFormat,
   type VaultImportPreview,
 } from "@/lib/api";
-import { errorMessage, fieldErrors } from "@/lib/errors";
+import { errorMessage, fieldErrors, saidHere } from "@/lib/errors";
 import { BrandLogo } from "../../BrandLogo";
 import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
@@ -253,6 +253,7 @@ export function ImportLive({
   const [error, setError] = useState<string | null>(null);
 
   function explain(e: unknown): string {
+    saidHere(e);
     if (e instanceof ApiError) {
       const field = e.fields.find((f) => f.field === "url" || f.field === "token");
       if (field?.field === "token") return tl("errors.token");
@@ -298,6 +299,7 @@ export function ImportLive({
         },
         onError: (err) => {
           if (err instanceof ApiError && err.code === "conflict") {
+            saidHere(err);
             reset();
             setError(tl("changed"));
           } else {

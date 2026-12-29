@@ -24,6 +24,7 @@ import { formatBytes } from "./format";
 import { useIsNote, useNoteNames } from "./LinkedNotes";
 import { NamePicker } from "./NamePicker";
 import { useIsShared, useTogether } from "./useTogether";
+import { saidHere } from "@/lib/errors";
 
 /** Why a file has no Edit button to press, or null when it has. */
 export function useWhyNotEditable(file: FileEntry): string | null {
@@ -285,6 +286,7 @@ function Editing({
         await send(over);
       } catch (e) {
         if (!room || !hasChanged(e)) throw e;
+        saidHere(e);
         // Somebody of the room saved at the same moment: what they saved is in this text already.
         await new Promise((done) => setTimeout(done, 1_000));
         if (room.version <= over) throw e;
@@ -292,6 +294,7 @@ function Editing({
       }
     } catch (e) {
       if (hasChanged(e)) {
+        saidHere(e);
         await qc.invalidateQueries({ queryKey: fileKeys.all });
         setChanged(true);
       } else notify.error(e);
