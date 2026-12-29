@@ -9164,6 +9164,56 @@
         }
       }
     },
+    "/api/v1/automations/{id}/past-limits": {
+      "put": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "Whether its requests go on past the limits the instance sets for one request, as often as the administrators\nallow. The budgets still stop them.",
+        "operationId": "setAutomationPastLimits",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPastLimits"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/{id}/paused": {
       "put": {
         "tags": [
@@ -44805,7 +44855,7 @@
           },
           "action_config": {
             "type": "object",
-            "description": "`agent_run`: `{prompt, only_new?}` (`only_new`: nobody is told when nothing is new); `create_task`: `{title, notes?, list_id?, priority?,\ndue_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);\n`notify`: `{title, body?, priority?}`."
+            "description": "`agent_run`: `{prompt, only_new?, past_limits?}` (`only_new`: nobody is told when nothing is new; `past_limits`: false\nends a request at a limit of the instance, instead of going on as often as it allows); `create_task`: `{title, notes?, list_id?, priority?,\ndue_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);\n`notify`: `{title, body?, priority?}`."
           },
           "catch_up": {
             "$ref": "#/components/schemas/AutomationCatchUp"
@@ -59701,6 +59751,7 @@
           "time",
           "days",
           "reads",
+          "past_limits",
           "timezone"
         ],
         "properties": {
@@ -59732,6 +59783,10 @@
           "on": {
             "type": "boolean",
             "description": "Not paused."
+          },
+          "past_limits": {
+            "type": "boolean",
+            "description": "It goes on past the limits the instance sets for one request (the budgets still stop it)."
           },
           "reads": {
             "type": "array",
@@ -60318,6 +60373,13 @@
             "items": {
               "$ref": "#/components/schemas/BriefDay"
             }
+          },
+          "past_limits": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "It goes on past the limits the instance sets for one request, as often as the administrators allow.\nThe budgets still stop it. Left out: as it was, and yes for a new one."
           },
           "reads": {
             "type": "array",
@@ -61095,6 +61157,7 @@
           "id",
           "kind",
           "title",
+          "markdown",
           "subject",
           "priority",
           "reminders",
@@ -61124,6 +61187,10 @@
           },
           "kind": {
             "type": "string"
+          },
+          "markdown": {
+            "type": "boolean",
+            "description": "The text is Markdown, as the assistant writes; otherwise it is shown as it is."
           },
           "next_reminder_at": {
             "type": [
@@ -69517,6 +69584,17 @@
           }
         }
       },
+      "SetPastLimits": {
+        "type": "object",
+        "required": [
+          "past_limits"
+        ],
+        "properties": {
+          "past_limits": {
+            "type": "boolean"
+          }
+        }
+      },
       "SetPaused": {
         "type": "object",
         "required": [
@@ -71289,7 +71367,7 @@
               "string",
               "null"
             ],
-            "description": "The start of the latest message's text, for a preview line."
+            "description": "The start of the latest message's text, for a preview line: its words, without any mark."
           },
           "last_title": {
             "type": [

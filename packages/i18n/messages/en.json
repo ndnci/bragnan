@@ -5099,7 +5099,7 @@
     },
     "pastLimits": {
       "label": "Go past the limits of one request",
-      "help": "At a limit of steps, actions, tokens or time, it goes on by itself, {count, plural, one {once} other {up to # times}}, instead of stopping with what it has: nobody is there to give it more. Each time it may use as much again, so it can cost more. The budgets still stop it.",
+      "help": "At a limit of steps, actions, tokens or time, it goes on by itself, {count, plural, one {once more} other {up to # times}}, instead of stopping with what it has: nobody is there to give it more. Each time it may use as much again, so it can cost more. The budgets still stop it.",
       "forbidden": "An administrator decided that no request goes on past a limit. It stops there, with what it has."
     }
   },
