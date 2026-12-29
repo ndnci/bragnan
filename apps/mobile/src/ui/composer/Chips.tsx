@@ -1,4 +1,4 @@
-/** What the message goes with besides its words: its model, its urgency, deep research, its budget and its time. */
+/** What the message goes with besides its words: its model, its urgency, deep research, a check, its budget and its time. */
 import { Pressable, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { formatMoney } from "@bragnan/client/money";
@@ -25,12 +25,13 @@ export function MessageChips({
   const tm = useTranslations("shared.models");
   const tk = useTranslations("shared.thinking");
   const tu = useTranslations("shared.urgent");
+  const tv = useTranslations("shared.selfCheck");
   const rule = useUrgentRule();
   const format = useFormatter();
   const currency = useCurrency();
   const { choice, active, clear } = useModels(message.model);
   const say = useRefused();
-  const { budgetMicros, minutes, research, thinking, urgent } = message.options;
+  const { budgetMicros, minutes, research, thinking, urgent, check } = message.options;
   // The model was changed since, and cannot think as chosen.
   const lost = thinking && thinkingOff(choice, message.model, thinking);
   const amount = budgetMicros !== null && currency ? formatMoney(format, budgetMicros, currency) : null;
@@ -43,7 +44,7 @@ export function MessageChips({
         : time
           ? t("time", { time })
           : null;
-  if (!message.edits && !active && !urgent && !research && !thinking && !budget) return null;
+  if (!message.edits && !active && !urgent && !research && !check && !thinking && !budget) return null;
   const refused = active?.kind === "kept" ? active.refused : null;
   const about =
     active?.kind === "next"
@@ -95,6 +96,16 @@ export function MessageChips({
           remove={t("researchRemove")}
           onOpen={() => onOpen("more")}
           onRemove={() => onChange((m) => ({ ...m, options: { ...m.options, research: false } }))}
+        />
+      )}
+      {check && (
+        <Chip
+          icon="checked"
+          label={tv("title")}
+          name={`${tv("title")}: ${tv("hint")}`}
+          remove={tv("remove")}
+          onOpen={() => onOpen("more")}
+          onRemove={() => onChange((m) => ({ ...m, options: { ...m.options, check: false } }))}
         />
       )}
       {thinking && (

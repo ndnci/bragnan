@@ -19,6 +19,7 @@ const ALL: Ways = Ways {
     think: true,
     compare: true,
     research: true,
+    check: true,
     automate: false,
 };
 const ANSWER: &str = "It may be 42.\n\n```view:advice\n{\"way\": \"think\", \"why\": \"To check it.\"}\n```";

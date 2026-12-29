@@ -17,6 +17,7 @@ const signs: Record<AdviceWay, IconName> = {
   think: "thinking",
   compare: "columns",
   research: "research",
+  check: "checked",
   automate: "repeat",
 };
 
@@ -26,8 +27,9 @@ function useOpen(way: AdviceWay): boolean {
   const compares = useFeature("compare_models");
   const researches = useMay("deep_research");
   const automates = useMay("automations");
+  const checks = useFeature("self_check");
   if (way === "think") return thinkingOff(choice, null, "deep") === null;
-  return { compare: compares, research: researches, automate: automates }[way];
+  return { compare: compares, research: researches, check: checks, automate: automates }[way];
 }
 
 export function Advice({ way, why }: AdviceView) {
@@ -47,6 +49,7 @@ export function Advice({ way, why }: AdviceView) {
     if (way === "compare") return setComparing(true);
     if (way === "think") return ask(t("think.message"), { thinking: "deep" });
     if (way === "research") return ask(t("research.message"), { research: true });
+    if (way === "check") return ask(t("check.message"), { check: true });
     ask(t("automate.message"));
   };
   return (

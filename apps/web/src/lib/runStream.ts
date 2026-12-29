@@ -2,6 +2,7 @@
 
 import { givesWay, handedBy, type GivesWay, type OtherRequest } from "@bragnan/client/urgent";
 import { blockedOf, type Blocked } from "@bragnan/client/blocks";
+import { readCheck, type Check } from "@bragnan/client/check";
 import { trapOf, type Trap } from "@bragnan/client/run";
 import { type Shown, readService, type AskedService } from "@bragnan/client/asked";
 import { useQueryClient } from "@tanstack/react-query";
@@ -261,6 +262,8 @@ export interface RunView {
   guide: { id: string; steps: GuideStep[] } | null;
   /** What it thought, said and did on the way, and how long it worked (ADR-0236). */
   work: Work;
+  /** The check of its answer before it is given (ADR-0237). */
+  check: Check | null;
 }
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
@@ -298,6 +301,7 @@ export const NOTHING_YET: RunView = {
   unseen: null,
   guide: null,
   work: NO_WORK,
+  check: null,
 };
 
 /** It waits, for an answer or to be taken up: it writes nothing. */
@@ -405,6 +409,10 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         work: withAloud(v.work, p),
       }));
       if (said) streamed = false;
+    });
+    source.addEventListener("run.check", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as Record<string, unknown>;
+      setView((v) => ({ ...v, check: readCheck(p) ?? v.check }));
     });
     source.addEventListener("message.created", (e) => {
       const payload = (parse(e as MessageEvent<string>).payload ?? {}) as { content?: string; role?: string };

@@ -2,6 +2,7 @@
  * What a request looks like while the assistant works on it, built from the run's events (the same
  * events the web app follows): the streamed answer, the actions taken and the approvals asked.
  */
+import { readCheck, type Check } from "./check";
 import { type Shown, readService, type AskedService } from "./asked";
 import { blockedOf, type Blocked } from "./blocks";
 import { modelFailure, picturesUnseen, type ModelFailure, type PicturesUnseen } from "./modelTrouble";
@@ -158,6 +159,8 @@ export interface RunView {
   filed: Filed | null;
   /** What it thought, said and did on the way, and how long it worked. */
   work: Work;
+  /** The check of its answer before it is given (ADR-0237). */
+  check: Check | null;
 }
 
 export const emptyRun: RunView = {
@@ -177,6 +180,7 @@ export const emptyRun: RunView = {
   concluding: false,
   filed: null,
   work: NO_WORK,
+  check: null,
 };
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
@@ -237,6 +241,8 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       const content = str(p.content);
       return content?.trim() ? { ...v, text: content } : v;
     }
+    case "run.check":
+      return { ...v, check: readCheck(p) ?? v.check };
     case "context.routed":
       return { ...v, filed: filed(p) };
     case "step.created": {

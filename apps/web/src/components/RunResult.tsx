@@ -24,8 +24,10 @@ import { AtLimit, Reports, WentOn } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
 import { TopicNote } from "./run/TopicNote";
+import { Checked } from "./run/Checked";
 import { WorkLog } from "./run/WorkLog";
 import { AnswerBody, isAnswered } from "./answer/AnswerBody";
+import { Dislike } from "./answer/Dislike";
 import { Asked } from "./thread/Asked";
 import { FirstNote } from "./thread/FirstNote";
 import { MessageVersions } from "./thread/MessageVersions";
@@ -126,10 +128,10 @@ export function RunResult({
   const edit = useEditMessage(runId);
   const edited = useIsEdited(runId);
   const [folded, words] = useCut();
-  const { phase, reading, steps, plan, approvals, text } = view;
+  const { phase, reading, steps, plan, approvals, text, check } = view;
   const stages = useMemo(
-    () => stagesOf({ phase, steps, plan, approvals, text }),
-    [phase, steps, plan, approvals, text],
+    () => stagesOf({ phase, steps, plan, approvals, text, check }),
+    [phase, steps, plan, approvals, text, check],
   );
 
   useEffect(() => onPhase(done || reading), [done, reading, onPhase]);
@@ -339,7 +341,12 @@ export function RunResult({
         {flat && projected}
         {reading && !full && <Waiting />}
         {!reading && !(done && answered) && (stepsAt ? createPortal(ongoing, stepsAt) : ongoing)}
-        {!reading && !full && <WorkLog view={view} />}
+        {!reading && !full && (
+          <>
+            <WorkLog view={view} />
+            <Checked check={check} done={done} />
+          </>
+        )}
         {!thread && <AtLimit runId={runId} view={view} />}
         <WentOn view={view} />
         <Reports view={view} />
@@ -347,7 +354,15 @@ export function RunResult({
           <AnswerCard
             runId={runId}
             stages={stages}
-            work={<WorkLog view={view} />}
+            work={
+              <>
+                <WorkLog view={view} />
+                <Checked check={check} done={done} />
+              </>
+            }
+            foot={
+              phase === "succeeded" && answered && <Dislike question={whole} onAsk={onAsk} asking={asking} />
+            }
             done={done}
             reading={reading}
             writing={view.writing}
