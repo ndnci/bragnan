@@ -310,6 +310,8 @@ export function useStartRun() {
       thinking?: Thinking;
       /** The person's other requests let it go first (ADR-0172). */
       urgent?: boolean;
+      /** It checks its answer before it gives it (ADR-0237). */
+      check?: boolean;
       /** What this request may spend, in micro-units of the instance's currency. */
       budget_micros?: number;
       /** The minutes it may work. */

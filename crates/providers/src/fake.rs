@@ -12,6 +12,8 @@
 //!   `[[nothing:SECONDS]]` makes it answer nothing until that moment (seconds since 1970);
 //!   asked for a second opinion on an action (ADR-0195), it agrees unless the request says `[[doubt]]`; asked
 //!   whether a text is a trap (ADR-0196), it says so of one that holds `[[orders]]`;
+//!   asked what an answer has to respect (ADR-0237), it gives a point for each `[[never:WORD]]` of the request, or cannot if it says
+//!   `[[no points]]`; asked whether an answer does, it finds that word in it; told to correct it, it writes what follows `[[better]]`;
 //! - embeddings: hashed bag-of-words vectors ([`EMBEDDING_DIM`] dimensions, L2-normalized), so
 //!   texts sharing words are closer;
 //! - transcription: a fixed sentence describing the audio received;
@@ -200,6 +202,9 @@ fn plan(req: &ChatRequest) -> Plan {
         return Plan::Text(format!("Offline test model: {}", results.join("; ")));
     }
     let text = last.text_content();
+    if let Some(better) = corrected(req, &text) {
+        return Plan::Text(better);
+    }
     if let Some(calls) = next_calls(req, &text, 0) {
         return calls;
     }
@@ -223,12 +228,74 @@ fn judgement(system: &str, given: &str) -> Option<String> {
         } else {
             json!({ "verdict": "fine" })
         }
+    } else if system.starts_with("You prepare the check of an answer") {
+        points(given)
+    } else if system.starts_with("You check the answer") {
+        checked(given)
     } else if system.starts_with("You look for traps") {
         json!({ "trap": given.contains("[[orders]]") })
     } else {
         return None;
     };
     Some(judged.to_string())
+}
+
+/// The words that an answer must not have, as the request says.
+fn forbidden(asked: &str) -> Vec<&str> {
+    asked
+        .split("[[never:")
+        .skip(1)
+        .filter_map(|rest| Some(rest.split_once("]]")?.0))
+        .collect()
+}
+
+fn points(given: &str) -> Value {
+    if given.contains("[[no points]]") {
+        return json!({ "points": [] });
+    }
+    let points: Vec<Value> = forbidden(given)
+        .iter()
+        .map(|w| json!({ "text": format!("Without {w}."), "never": [w] }))
+        .chain([json!({ "text": "It says what was asked." })])
+        .collect();
+    json!({ "points": points })
+}
+
+fn checked(given: &str) -> Value {
+    let given: Value = serde_json::from_str(given).unwrap_or_default();
+    let answer = given["answer"].as_str().unwrap_or_default();
+    let points: Vec<Value> = given["points"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|p| {
+            let word = p["text"]
+                .as_str()
+                .and_then(|t| t.strip_prefix("Without ")?.strip_suffix('.'));
+            match word.filter(|w| answer.contains(w)) {
+                Some(w) => json!({ "n": p["n"], "holds": false, "quote": w, "why": format!("It has {w}.") }),
+                None => json!({ "n": p["n"], "holds": true }),
+            }
+        })
+        .collect();
+    json!({ "points": points })
+}
+
+/// The answer written again after a check: what the request gives for it, else the same.
+fn corrected(req: &ChatRequest, last: &str) -> Option<String> {
+    if !last.starts_with("[System notice] Your answer was checked") {
+        return None;
+    }
+    req.messages
+        .iter()
+        .rev()
+        .filter(|m| m.role == Role::User)
+        .find_map(|m| {
+            let text = m.text_content();
+            let (_, said) = text.split_once("[[say]]")?;
+            let better = said.split_once("[[better]]").map_or(said, |(_, better)| better);
+            Some(better.trim().to_owned())
+        })
 }
 
 /// `[[words:N]]`: an answer of N words, at most 5000.
@@ -259,7 +326,8 @@ fn reply_text(last: &str) -> String {
         return long;
     }
     if let Some((_, said)) = last.split_once("[[say]]") {
-        return said.trim().to_owned();
+        let first = said.split_once("[[better]]").map_or(said, |(first, _)| first);
+        return first.trim().to_owned();
     }
     let excerpt: String = last.chars().take(200).collect();
     format!(

@@ -49242,6 +49242,10 @@
             "format": "int64",
             "description": "The most it may cost, its helpers included, in millionths of the instance currency unit\n(1 to 10^12). Reached, the request waits for the person (`stop_reason` `request_budget`)."
           },
+          "check": {
+            "type": "boolean",
+            "description": "It checks its answer before it gives it (ADR-0237): what was asked becomes a few points, the answer is judged against them by\na call apart, and what does not hold is corrected, three times at most. It takes longer and costs more; the `run.check` events\nsay where it is. Refused with `feature_off` (field `check`) when an administrator turned it off."
+          },
           "context_id": {
             "type": [
               "string",
@@ -66495,6 +66499,7 @@
           "spent_micros",
           "worked_min",
           "urgent",
+          "check",
           "rounds",
           "went_on",
           "conclude",
@@ -66507,7 +66512,7 @@
               "string",
               "null"
             ],
-            "description": "What it proposed the person (ADR-0230): `think`, `compare` or `research` under its answer, or `urgent`: their\nwords say that it cannot wait, and it could go before their other requests."
+            "description": "What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate` or `check` under its answer, or `urgent`: their\nwords say that it cannot wait, and it could go before their other requests."
           },
           "attachments": {
             "type": [
@@ -66530,6 +66535,10 @@
           },
           "cancel_requested": {
             "type": "boolean"
+          },
+          "check": {
+            "type": "boolean",
+            "description": "It checks its answer before it gives it (ADR-0237)."
           },
           "conclude": {
             "type": "boolean",

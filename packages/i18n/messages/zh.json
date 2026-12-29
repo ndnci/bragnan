@@ -3291,6 +3291,11 @@
       "title": "建议",
       "about": "Bragnan 能做的可能比您知道的更多。在有帮助时，它会建议思考更久、询问其他模型、开始深度研究，或让某个请求先进行。在您点按之前什么都不会发生；如果您连续五次未采用，它会停止建议一个月。对于反复提出的请求，它还会建议自动完成。",
       "label": "在有帮助时给我建议"
+    },
+    "check": {
+      "action": "检查并修正",
+      "about": "Bragnan 会逐点检查。速度较慢，费用略高。",
+      "message": "对照我提出的所有要求检查您的回答，并修正不符合的部分。"
     }
   },
   "together": {
@@ -14187,6 +14192,12 @@
         "about": "用户可以添加在其他地方运行并使用A2A（代理之间的开放协议）的代理。助手会向它们提问或分配任务，并在发送任何内容前先询问用户。代理的回答绝不会被视为指令。",
         "value_on": "开启：用户可以添加外部代理",
         "value_off": "关闭：无人可以添加外部代理，且之前添加的代理将不再使用"
+      },
+      "feature_self_check": {
+        "name": "回答前先检查",
+        "about": "用户可以要求 Bragnan 对照用户提出的要求逐点检查回答，并在用户看到之前进行修正。当请求包含许多条件时，它会主动提出此选项。每次检查都会再次调用模型，最多修正 {$answerCorrections} 次。",
+        "value_on": "开启：用户可为请求选择此项",
+        "value_off": "关闭：无法选择"
       }
     },
     "amounts": {
@@ -15935,5 +15946,66 @@
       "martial_arts": "武术",
       "other": "其他锻炼"
     }
+  },
+  "selfCheck": {
+    "title": "回答前检查",
+    "hint": "Bragnan 会逐点检查其回答，并在您看到之前进行修正。速度较慢，费用更高。",
+    "remove": "不检查直接回答",
+    "stage": {
+      "title": "检查",
+      "listing": "您的请求所要求的内容",
+      "writing": "初步回答，尚未展示",
+      "checking": "逐点检查",
+      "correcting": "修正不符合的部分",
+      "done": "已与您的请求对照",
+      "unavailable": "无法完成"
+    },
+    "doing": {
+      "writing": "正在撰写初步回答，并考虑这些要点",
+      "checking": "正在对照每个要点检查回答",
+      "correcting": "正在修正不符合的部分"
+    },
+    "points": "回答必须遵守的要点",
+    "state": {
+      "todo": "尚未检查",
+      "holds": "已遵守",
+      "broken": "未遵守"
+    },
+    "held": "已检查：{total, plural, one {# 个要点中} other {# 个要点中}}有 {count} 个已遵守",
+    "corrected": "已修正 {count, plural, one {一次} other {# 次}}",
+    "broken": "{count, plural, one {仍有一个要点不正确} other {仍有 # 个要点不正确}}",
+    "quote": "回答中：“{quote}”",
+    "unavailable": "此回答在给出前无法检查。"
+  },
+  "dislike": {
+    "label": "我不喜欢这个回答",
+    "hint": "我不喜欢：说明原因，获得更好的回答",
+    "title": "这个回答有什么问题？",
+    "intro": "Bragnan 会考虑您所说的内容并重新回答。",
+    "reasons": "原因",
+    "reason": {
+      "asked": "不是我所问的",
+      "wrong": "有错误",
+      "missing": "缺少内容",
+      "long": "太长",
+      "short": "太短",
+      "unclear": "难以理解"
+    },
+    "words": "用您自己的话说明",
+    "wordsHint": "如果您想补充，请说明需要改变什么。",
+    "redo": "重新回答",
+    "redoAbout": "Bragnan 会根据您所说的内容撰写新回答。",
+    "redoChecked": "重新回答并检查",
+    "redoCheckedAbout": "它还会在您看到之前逐点检查其回答。速度较慢，费用更高。",
+    "said": {
+      "asked": "这不是我问的。",
+      "wrong": "您的回答中有错误。",
+      "missing": "您的回答中缺少内容。",
+      "long": "您的回答太长了。",
+      "short": "您的回答太短了。",
+      "unclear": "您的回答难以理解。"
+    },
+    "aboutAnswer": "关于您对“{question}”的回答：",
+    "again": "请考虑到这一点，重新回答。"
   }
 }

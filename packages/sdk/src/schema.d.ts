@@ -15226,6 +15226,12 @@ export interface components {
              */
             budget_micros?: number | null;
             /**
+             * @description It checks its answer before it gives it (ADR-0237): what was asked becomes a few points, the answer is judged against them by
+             *     a call apart, and what does not hold is corrected, three times at most. It takes longer and costs more; the `run.check` events
+             *     say where it is. Refused with `feature_off` (field `check`) when an administrator turned it off.
+             */
+            check?: boolean;
+            /**
              * Format: uuid
              * @description Work in this context (topic); without it the agent files the message itself.
              */
@@ -21270,7 +21276,7 @@ export interface components {
         };
         RunDto: {
             /**
-             * @description What it proposed the person (ADR-0230): `think`, `compare` or `research` under its answer, or `urgent`: their
+             * @description What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate` or `check` under its answer, or `urgent`: their
              *     words say that it cannot wait, and it could go before their other requests.
              */
             advice?: string | null;
@@ -21282,6 +21288,8 @@ export interface components {
              */
             budget_micros?: number | null;
             cancel_requested: boolean;
+            /** @description It checks its answer before it gives it (ADR-0237). */
+            check: boolean;
             /** @description The person asked for what it found so far: it writes its conclusion. */
             conclude: boolean;
             /**

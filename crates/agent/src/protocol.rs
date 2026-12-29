@@ -189,6 +189,10 @@ pub enum EventType {
     /// which leave the answer they were shown in, or `thought`, where its provider gives it.
     #[serde(rename = "run.aloud")]
     RunAloud,
+    /// The check of its answer before it is given (ADR-0237): its `state` (`listing`, `writing`, `checking`, `correcting`, `done` or
+    /// `unavailable`), its `points`, with whether each holds and why not, and how many `corrections` were made.
+    #[serde(rename = "run.check")]
+    RunCheck,
 }
 
 impl EventType {
@@ -215,6 +219,7 @@ impl EventType {
             EventType::RunLimits => "run.limits",
             EventType::RunReport => "run.report",
             EventType::RunAloud => "run.aloud",
+            EventType::RunCheck => "run.check",
         }
     }
 }

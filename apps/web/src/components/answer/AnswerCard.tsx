@@ -60,6 +60,7 @@ export function AnswerCard({
   topic,
   onTopicRequest,
   sent,
+  foot,
   children,
 }: {
   runId: string;
@@ -89,6 +90,8 @@ export function AnswerCard({
   onTopicRequest: (request: Topic["requests"][number], full: boolean) => void;
   /** The files sent with it, under what was asked in the whole window. */
   sent: ReactNode;
+  /** Under what is written, once it is over. */
+  foot?: ReactNode;
   children: ReactNode;
 }) {
   const t = useTranslations("answer");
@@ -306,6 +309,7 @@ export function AnswerCard({
           {!done && !answered && !reading && <RunSteps stages={stages} onOpen={onDetails} />}
           {!reading && work}
           {body}
+          {foot && <div className="answer-foot">{foot}</div>}
           <GoalLine runId={runId} done={done} />
         </div>
         {topic &&
@@ -333,6 +337,7 @@ export function AnswerCard({
       </div>
       {steps}
       {body}
+      {foot && <div className="answer-foot">{foot}</div>}
       <GoalLine runId={runId} done={done} />
     </section>
   );

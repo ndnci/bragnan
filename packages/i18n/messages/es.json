@@ -3291,6 +3291,11 @@
       "title": "Consejos",
       "about": "Bragnan puede hacer más de lo que quizá sabes. Cuando puede ayudar, propone pensar más tiempo, preguntar a otros modelos, iniciar una investigación profunda o dejar que una solicitud vaya primero. No pasa nada hasta que pulsas, y deja de hacerlo durante un mes si dejas cinco seguidos. También propone hacer por sí solo lo que se pide una y otra vez.",
       "label": "Aconséjame cuando pueda ayudar"
+    },
+    "check": {
+      "action": "Comprobarlo y corregirlo",
+      "about": "Bragnan lo repasa punto por punto. Más lento, y cuesta un poco más.",
+      "message": "Repasa tu respuesta frente a todo lo que pedí y corrige lo que no encaje."
     }
   },
   "together": {
@@ -14187,6 +14192,12 @@
         "about": "Las personas pueden añadir agentes que se ejecutan en otro lugar y hablan A2A, el protocolo abierto entre agentes. El asistente les pregunta cosas o les asigna trabajo, y pide permiso a la persona antes de enviar cualquier cosa. Lo que un agente responde nunca se toma como una orden.",
         "value_on": "Activado: las personas pueden añadir agentes externos",
         "value_off": "Desactivado: nadie puede añadir uno, y los añadidos anteriormente no se utilizan"
+      },
+      "feature_self_check": {
+        "name": "Comprobar antes de responder",
+        "about": "Las personas pueden pedirle a Bragnan que repase su respuesta punto por punto frente a lo que pidieron y que la corrija antes de que la vean. Lo propone por sí mismo cuando una solicitud tiene muchas condiciones. Cada comprobación vuelve a usar el modelo, con {$answerCorrections} correcciones como máximo.",
+        "value_on": "Activado: las personas lo eligen para una solicitud",
+        "value_off": "Desactivado: no se puede elegir"
       }
     },
     "amounts": {
@@ -15935,5 +15946,66 @@
       "martial_arts": "Artes marciales",
       "other": "Otro entrenamiento"
     }
+  },
+  "selfCheck": {
+    "title": "Comprobar antes de responder",
+    "hint": "Bragnan repasa su respuesta punto por punto y la corrige antes de que la veas. Más lento, y cuesta más.",
+    "remove": "Responder sin comprobar",
+    "stage": {
+      "title": "Comprobar",
+      "listing": "Lo que pide tu solicitud",
+      "writing": "Una primera respuesta, aún no mostrada",
+      "checking": "Punto por punto",
+      "correcting": "Corrige lo que no encaja",
+      "done": "Comparada con tu solicitud",
+      "unavailable": "No se pudo hacer"
+    },
+    "doing": {
+      "writing": "Escribiendo una primera respuesta con estos puntos en mente",
+      "checking": "Comprobando la respuesta frente a cada punto",
+      "correcting": "Corrigiendo lo que no encaja"
+    },
+    "points": "Lo que la respuesta debe respetar",
+    "state": {
+      "todo": "aún sin comprobar",
+      "holds": "respetado",
+      "broken": "no respetado"
+    },
+    "held": "Comprobado: {count} de {total, plural, one {# punto} other {# puntos}} respetados",
+    "corrected": "corregida {count, plural, one {una vez} other {# veces}}",
+    "broken": "{count, plural, one {Un punto aún no está bien} other {# puntos aún no están bien}}",
+    "quote": "En la respuesta: «{quote}»",
+    "unavailable": "Esta respuesta no se pudo comprobar antes de darla."
+  },
+  "dislike": {
+    "label": "No me gusta esta respuesta",
+    "hint": "No me gusta: di por qué y obtén una mejor",
+    "title": "¿Qué tiene de malo esta respuesta?",
+    "intro": "Bragnan tiene en cuenta lo que dices y responde de nuevo.",
+    "reasons": "Motivos",
+    "reason": {
+      "asked": "No es lo que pedí",
+      "wrong": "Algo está mal",
+      "missing": "Falta algo",
+      "long": "Demasiado larga",
+      "short": "Demasiado corta",
+      "unclear": "Difícil de entender"
+    },
+    "words": "Con tus propias palabras",
+    "wordsHint": "Qué debería cambiar, si quieres decir más.",
+    "redo": "Responder de nuevo",
+    "redoAbout": "Bragnan escribe una nueva respuesta con lo que dijiste.",
+    "redoChecked": "Responder de nuevo y comprobar",
+    "redoCheckedAbout": "También repasa su respuesta punto por punto antes de que la veas. Más lento, y cuesta más.",
+    "said": {
+      "asked": "Esto no es lo que pedí.",
+      "wrong": "Algo en tu respuesta está mal.",
+      "missing": "Falta algo en tu respuesta.",
+      "long": "Tu respuesta es demasiado larga.",
+      "short": "Tu respuesta es demasiado corta.",
+      "unclear": "Tu respuesta es difícil de entender."
+    },
+    "aboutAnswer": "Sobre tu respuesta a «{question}»:",
+    "again": "Responder de nuevo teniendo esto en cuenta."
   }
 }
