@@ -566,6 +566,7 @@
     "title": "Tietosuoja",
     "intro": "Se, mitä kirjoitat ja liität tässä sovelluksessa, menee siihen Bragnaniin, johon yhdistit sen. Sovelluksessa ei ole mainoksia eikä analytiikkaa.",
     "others": "Ilmoitukset kulkevat Expon ja sitten Applen tai Googlen kautta ilman tietoa siitä, mitä ne koskevat. Puhelimesi puheentunnistus voi lähettää äänesi Applelle tai Googlelle.",
+    "reports": "Tämä sovellus lähettää julkaisijalleen vain yhden asian: ilmoituksen vastauksesta, kun lähetät sellaisen. Se näyttää sinulle ensin kaiken, mitä ilmoituksessa on.",
     "policy": "Lue tietosuojakäytäntö"
   },
   "glance": {
@@ -617,5 +618,35 @@
     "connected": "Kellosi on yhdistetty.",
     "late": "Kellosi ei vastannut ajoissa. Avaa Bragnan siinä ja yritä uudelleen.",
     "devices": "Se on laitelistassasi verkossa, josta voit kirjata sen ulos."
+  },
+  "report": {
+    "label": "Ilmoita tästä vastauksesta",
+    "intro": "Loukkaavaa tai vaarallista vastausta varten. Ilmoitus menee tämän sovelluksen julkaisijalle, ei avustajallesi. Se ei kerro, kuka olet.",
+    "reason": "Syy",
+    "reasons": {
+      "hate": "Vihamielinen tai loukkaava",
+      "sexual": "Seksuaalinen",
+      "violence": "Väkivaltainen tai järkyttävä",
+      "danger": "Vaarallinen tai kannustaa itsensä vahingoittamiseen",
+      "false": "Väärä tai harhaanjohtava",
+      "other": "Jotain muuta"
+    },
+    "commentField": "Kommentti (valinnainen)",
+    "commentHint": "Ei mitään yksityistä: ei nimeä, ei osoitetta",
+    "comment": "Kommentti",
+    "withAnswer": "Lähetä vastauksen teksti",
+    "withAnswerAbout": "Se auttaa ymmärtämään. Tarkista ensin, ettei siinä ole mitään yksityistä.",
+    "withLongAnswer": "Se auttaa ymmärtämään. Tarkista ensin, ettei siinä ole mitään yksityistä. Vastaus on pitkä: vain sen alku lähetetään.",
+    "see": "Katso, mitä lähetetään",
+    "all": "Tämä on kaikki, mitä lähetetään",
+    "answer": "Vastaus",
+    "version": "Sovelluksen versio",
+    "system": "Puhelimen järjestelmä",
+    "language": "Sovelluksen kieli",
+    "send": "Lähetä",
+    "change": "Muuta",
+    "sent": "Ilmoitus lähetettiin. Kiitos.",
+    "many": "Verkostasi tuli tänään monta ilmoitusta. Yritä uudelleen huomenna.",
+    "failed": "Ilmoitusta ei lähetetty. Tarkista yhteytesi ja yritä uudelleen."
   }
 }

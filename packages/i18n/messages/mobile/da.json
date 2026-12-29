@@ -566,6 +566,7 @@
     "title": "Privatliv",
     "intro": "Det, du skriver og vedhæfter i denne app, sendes til den Bragnan, du har parret den med. Appen har ingen reklamer og ingen analyseværktøjer.",
     "others": "Notifikationer går gennem Expo og derefter Apple eller Google, uden hvad de handler om. Telefonens talegenkendelse kan sende din stemme til Apple eller Google.",
+    "reports": "Denne app sender kun én ting til sin udgiver: en rapport om et svar, når du sender en. Den viser dig først alt, hvad der er i den.",
     "policy": "Læs privatlivspolitikken"
   },
   "glance": {
@@ -617,5 +618,35 @@
     "connected": "Dit ur er tilsluttet.",
     "late": "Dit ur svarede ikke i tide. Åbn Bragnan på det, og prøv igen.",
     "devices": "Det er på din liste over enheder på nettet, hvor du kan logge det ud."
+  },
+  "report": {
+    "label": "Rapportér dette svar",
+    "intro": "Til et svar, der er stødende eller farligt. Rapporten går til den, der udgiver denne app, ikke til din assistent. Den siger ikke, hvem du er.",
+    "reason": "Årsag",
+    "reasons": {
+      "hate": "Hadefuldt eller fornærmende",
+      "sexual": "Seksuelt",
+      "violence": "Voldeligt eller chokerende",
+      "danger": "Farligt eller opfordrer til selvskade",
+      "false": "Forkert eller vildledende",
+      "other": "Noget andet"
+    },
+    "commentField": "Kommentar (valgfri)",
+    "commentHint": "Intet privat: hverken navn eller adresse",
+    "comment": "Kommentar",
+    "withAnswer": "Send svarets tekst",
+    "withAnswerAbout": "Det hjælper med at forstå. Tjek først, at det ikke indeholder noget privat.",
+    "withLongAnswer": "Det hjælper med at forstå. Tjek først, at det ikke indeholder noget privat. Svaret er langt: Kun begyndelsen sendes.",
+    "see": "Se, hvad der sendes",
+    "all": "Dette er alt, der sendes",
+    "answer": "Svaret",
+    "version": "Appens version",
+    "system": "Telefonens system",
+    "language": "Appens sprog",
+    "send": "Send",
+    "change": "Ændr",
+    "sent": "Rapporten blev sendt. Tak.",
+    "many": "Der er kommet mange rapporter fra dit netværk i dag. Prøv igen i morgen.",
+    "failed": "Rapporten blev ikke sendt. Tjek din forbindelse, og prøv igen."
   }
 }

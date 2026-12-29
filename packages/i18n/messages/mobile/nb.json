@@ -566,6 +566,7 @@
     "title": "Personvern",
     "intro": "Det du skriver og legger ved i denne appen, går til den Bragnan du har koblet den til. Appen har verken reklame eller analyseverktøy.",
     "others": "Varsler går gjennom Expo og deretter Apple eller Google, uten hva de handler om. Talegjenkjenningen på telefonen kan sende stemmen din til Apple eller Google.",
+    "reports": "Denne appen sender bare én ting til utgiveren: en rapport om et svar, når du sender en. Den viser deg først alt som står i den.",
     "policy": "Les personvernerklæringen"
   },
   "glance": {
@@ -617,5 +618,35 @@
     "connected": "Klokken din er tilkoblet.",
     "late": "Klokken din svarte ikke i tide. Åpne Bragnan på den, og prøv igjen.",
     "devices": "Den er i enhetslisten din på nettet, hvor du kan logge den ut."
+  },
+  "report": {
+    "label": "Rapporter dette svaret",
+    "intro": "For et svar som er støtende eller farlig. Rapporten går til den som publiserer denne appen, ikke til assistenten din. Den sier ikke hvem du er.",
+    "reason": "Årsak",
+    "reasons": {
+      "hate": "Hatefullt eller fornærmende",
+      "sexual": "Seksuelt",
+      "violence": "Voldelig eller sjokkerende",
+      "danger": "Farlig eller oppfordrer til selvskading",
+      "false": "Feil eller villedende",
+      "other": "Noe annet"
+    },
+    "commentField": "Kommentar (valgfritt)",
+    "commentHint": "Ikke noe privat: verken navn eller adresse",
+    "comment": "Kommentar",
+    "withAnswer": "Send teksten i svaret",
+    "withAnswerAbout": "Det gjør det lettere å forstå. Sjekk først at det ikke inneholder noe privat.",
+    "withLongAnswer": "Det gjør det lettere å forstå. Sjekk først at det ikke inneholder noe privat. Svaret er langt: Bare begynnelsen sendes.",
+    "see": "Se hva som sendes",
+    "all": "Dette er alt som sendes",
+    "answer": "Svaret",
+    "version": "Versjon av appen",
+    "system": "Telefonens system",
+    "language": "Appens språk",
+    "send": "Send",
+    "change": "Endre",
+    "sent": "Rapporten ble sendt. Takk.",
+    "many": "Det har kommet mange rapporter fra nettverket ditt i dag. Prøv igjen i morgen.",
+    "failed": "Rapporten ble ikke sendt. Sjekk tilkoblingen, og prøv igjen."
   }
 }

@@ -566,6 +566,7 @@
     "title": "Gizlilik",
     "intro": "Bu uygulamada yazdıklarınız ve eklediğiniz dosyalar, uygulamayı eşlediğiniz Bragnan'a gider. Uygulamada reklam veya analiz aracı yoktur.",
     "others": "Bildirimler, ne hakkında olduklarını söylemeden Expo, ardından Apple veya Google üzerinden geçer. Telefonunuzun konuşma tanıma özelliği sesinizi Apple'a veya Google'a gönderebilir.",
+    "reports": "Bu uygulama yayıncısına yalnızca tek bir şey gönderir: siz gönderdiğinizde, bir yanıtın bildirimini. Önce içindeki her şeyi size gösterir.",
     "policy": "Gizlilik politikasını oku"
   },
   "glance": {
@@ -617,5 +618,35 @@
     "connected": "Saatiniz bağlandı.",
     "late": "Saatiniz zamanında yanıt vermedi. Üzerinde Bragnan'ı açın, ardından tekrar deneyin.",
     "devices": "Web'deki cihaz listenizde, oradan çıkış yapabilirsiniz."
+  },
+  "report": {
+    "label": "Bu yanıtı bildir",
+    "intro": "Rahatsız edici veya tehlikeli bir yanıt için. Bildirim asistanınıza değil, bu uygulamanın yayıncısına gider. Kim olduğunuzu söylemez.",
+    "reason": "Neden",
+    "reasons": {
+      "hate": "Nefret içeren veya hakaret eden",
+      "sexual": "Cinsel",
+      "violence": "Şiddet içeren veya sarsıcı",
+      "danger": "Tehlikeli veya kendine zarar vermeye teşvik eden",
+      "false": "Yanlış veya yanıltıcı",
+      "other": "Başka bir şey"
+    },
+    "commentField": "Yorum (isteğe bağlı)",
+    "commentHint": "Özel hiçbir şey yazmayın: ne ad ne adres",
+    "comment": "Yorum",
+    "withAnswer": "Yanıtın metnini gönder",
+    "withAnswerAbout": "Anlamaya yardımcı olur. Önce içinde özel bir şey olmadığını kontrol edin.",
+    "withLongAnswer": "Anlamaya yardımcı olur. Önce içinde özel bir şey olmadığını kontrol edin. Bu yanıt uzun: yalnızca başı gönderilir.",
+    "see": "Ne gönderildiğini gör",
+    "all": "Gönderilenlerin tamamı bu",
+    "answer": "Yanıt",
+    "version": "Uygulamanın sürümü",
+    "system": "Telefonun sistemi",
+    "language": "Uygulamanın dili",
+    "send": "Gönder",
+    "change": "Değiştir",
+    "sent": "Bildirim gönderildi. Teşekkürler.",
+    "many": "Bugün ağınızdan çok sayıda bildirim geldi. Yarın tekrar deneyin.",
+    "failed": "Bildirim gönderilmedi. Bağlantınızı kontrol edip tekrar deneyin."
   }
 }
