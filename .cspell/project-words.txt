@@ -697,6 +697,7 @@ scancode
 sccache
 Schedar
 SCIM
+scode
 screencap
 sdcard
 seccomp

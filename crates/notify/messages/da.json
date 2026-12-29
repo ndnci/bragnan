@@ -70,8 +70,14 @@
     "Søg på nettet",
     "Stemme på denne server",
     "En chatapp",
-    "En videnskabspakke"
+    "En videnskabspakke",
+    "Oprettelse af billeder",
+    "Oprettelse af videoer",
+    "Oprettelse af musik",
+    "Oprettelse af lydeffekter",
+    "Oprettelse af indtalte lydfiler"
   ],
+  "feature_services": "Det kræver en tjeneste, der udfører det, med en nøgle fra dig: {services}.",
   "feature_request_title": "{name} beder om en funktion: {feature}",
   "setting_request_title": "{name} beder om en indstilling: {setting}",
   "setting_request_body": "Åbn denne besked for at acceptere eller afvise.",

@@ -433,6 +433,32 @@
       "over": "{model}, the default model, ended on {date}. Choose another one.",
       "overTitle": "This model has ended",
       "makeDefault": "Use by default",
+      "order": {
+        "help": "The first one answers. When it fails or has no credit left, Bragnan goes on by itself with the one below. An administrator can turn that off.",
+        "up": "Move up",
+        "down": "Move down",
+        "upInfo": "It answers before the one above it. The first of the list becomes the default.",
+        "downInfo": "The one below it answers first. This one takes over when the others cannot answer.",
+        "first": "It is already the first.",
+        "last": "It is already the last."
+      },
+      "left": {
+        "credit": "Credit left",
+        "span": {
+          "five_hours": "Five-hour window",
+          "day": "Today",
+          "week": "This week",
+          "month": "This month",
+          "plan": "Included in your plan",
+          "key": "Cap set on this key"
+        },
+        "leftUsed": "{left} left · {part} used",
+        "used": "{part} used",
+        "renewsAt": "Renewed at {when}",
+        "renewsOn": "Renewed on {when}",
+        "exhaustedTitle": "Nothing left at this service",
+        "exhausted": "It answers again once you add credit there, or when its limit is renewed. Meanwhile, Bragnan goes on with your other providers if there are some."
+      },
       "enabled": "Enabled",
       "sharedBadge": "Shared",
       "local": "Local",
@@ -1125,7 +1151,12 @@
           "search": "Web search",
           "voice": "Voice on this server",
           "chat_app": "A chat app",
-          "kit": "A science kit"
+          "kit": "A science kit",
+          "images": "Creating images",
+          "videos": "Creating videos",
+          "music": "Creating music",
+          "sounds": "Creating sound effects",
+          "speech": "Creating spoken audio files"
         },
         "setUpFirst": "Its screen in Administration sets it up. Then say that it is there: the people who asked are told.",
         "open": "Open its screen",
@@ -1855,6 +1886,7 @@
       "key_needed": "This server asks for a key: paste it here.",
       "key_rejected": "The provider refused this key. Check that it is copied whole and still active.",
       "key_no_credit": "This key works, but its account has no credit left. Add some at the provider, then try again.",
+      "providers_mixed": "Your own providers and those lent to everyone each have their own order.",
       "provider_unreachable": "The provider did not answer. Check the address, or try again in a moment.",
       "not_connected": "GitHub is not connected. Connect it in My Bragnan, GitHub.",
       "diverged": "The branch changed on GitHub since the last push.",
@@ -11888,6 +11920,7 @@
       "oauth_connection_added": "Connected an account of another service",
       "oauth_connection_removed": "Disconnected an account of another service",
       "oauth_connection_renewed": "Renewed the connection to another service",
+      "provider_arrange": "Changed the order of the model providers",
       "provider_create": "Added a model provider",
       "provider_delete": "Removed a model provider",
       "provider_update": "Changed a model provider",

@@ -70,8 +70,14 @@
     "Im Web suchen",
     "Sprache auf diesem Server",
     "Eine Chat-App",
-    "Ein Wissenschaftspaket"
+    "Ein Wissenschaftspaket",
+    "Bilder erstellen",
+    "Videos erstellen",
+    "Musik erstellen",
+    "Soundeffekte erstellen",
+    "Gesprochene Audiodateien erstellen"
   ],
+  "feature_services": "Dafür wird ein Dienst benötigt, der dies übernimmt, mit einem Schlüssel von dir: {services}.",
   "feature_request_title": "{name} bittet um eine Funktion: {feature}",
   "setting_request_title": "{name} bittet um eine Einstellung: {setting}",
   "setting_request_body": "Öffne diese Nachricht, um anzunehmen oder abzulehnen.",

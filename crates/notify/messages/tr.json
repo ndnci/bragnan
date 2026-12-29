@@ -70,8 +70,14 @@
     "Web'de ara",
     "Bu sunucuda ses",
     "Bir sohbet uygulaması",
-    "Bir bilim kiti"
+    "Bir bilim kiti",
+    "Görsel oluşturma",
+    "Video oluşturma",
+    "Müzik oluşturma",
+    "Ses efekti oluşturma",
+    "Konuşma ses dosyaları oluşturma"
   ],
+  "feature_services": "Bunu yapan bir hizmet ve size ait bir anahtar gerekir: {services}.",
   "feature_request_title": "{name} bir özellik istiyor: {feature}",
   "setting_request_title": "{name} bir ayar istiyor: {setting}",
   "setting_request_body": "Kabul etmek veya reddetmek için bu mesajı açın.",

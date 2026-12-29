@@ -40,7 +40,7 @@ impl Missing {
 
 impl What {
     /// How it is had.
-    fn way(self) -> String {
+    pub(crate) fn way(self) -> String {
         match self {
             Self::Feature(f) => format!(
                 "Do not answer only that you cannot: ask for it with request_feature `{}`, and do what you \

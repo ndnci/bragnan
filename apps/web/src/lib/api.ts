@@ -217,6 +217,25 @@ export function useUpdateProvider() {
   });
 }
 
+/** What a service says is left. Asked when its card is shown, and again a minute later at the earliest. */
+export function useProviderLeft(id: string) {
+  return useQuery({
+    queryKey: [...providerKeys.list, id, "left"],
+    queryFn: () => unwrap(api.GET("/api/v1/providers/{id}/left", { params: { path: { id } } })),
+    staleTime: 60_000,
+    retry: false,
+  });
+}
+
+/** The order of one's own providers, or of those lent to everyone. */
+export function useOrderProviders() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (ids: string[]) => unwrap(api.PUT("/api/v1/providers/order", { body: { ids } })),
+    onSettled: () => providersChanged(qc),
+  });
+}
+
 export function useDeleteProvider() {
   const qc = useQueryClient();
   return useMutation({

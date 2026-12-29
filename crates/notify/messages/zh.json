@@ -70,8 +70,14 @@
     "网络搜索",
     "此服务器上的语音",
     "聊天应用",
-    "科学套件"
+    "科学套件",
+    "创建图像",
+    "创建视频",
+    "创建音乐",
+    "创建音效",
+    "创建语音音频文件"
   ],
+  "feature_services": "这需要一个能完成该功能的服务，并使用您自己的密钥：{services}。",
   "feature_request_title": "{name} 请求一项功能：{feature}",
   "setting_request_title": "{name} 请求设置：{setting}",
   "setting_request_body": "打开此消息以接受或拒绝。",

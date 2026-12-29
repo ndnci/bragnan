@@ -180,7 +180,7 @@ impl<'a> Reader<'a> {
             section: thing.section().into(),
             path: bragnan_core::app_links::section(thing.section()).map(str::to_owned),
             name: thing.name(&self.locale).into(),
-            about: thing.about(&self.locale).map(str::to_owned),
+            about: thing.about(&self.locale),
             changes,
             command,
             needs_password: step == Step::Password && !self.recent,

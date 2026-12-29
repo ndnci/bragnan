@@ -543,9 +543,13 @@ pub fn attach_token(
     }));
 }
 
+/// The person's own first, then those lent to everyone; the default, then the order that was chosen (ADR-0251), then
+/// the oldest.
+const ORDER: &str = "owner_user_id IS NULL, is_default DESC, place NULLS LAST, created_at";
+
 pub async fn list(tx: &mut Tx) -> Result<Vec<ProviderRow>, Error> {
     sqlx::query_as::<_, ProviderRow>(sqlx::AssertSqlSafe(format!(
-        "SELECT {COLUMNS} FROM model_providers ORDER BY owner_user_id IS NULL, is_default DESC, created_at"
+        "SELECT {COLUMNS} FROM model_providers ORDER BY {ORDER}"
     )))
     .fetch_all(&mut **tx)
     .await
@@ -674,6 +678,7 @@ async fn set_shared(
             is_default = p.thinks AND NOT EXISTS (SELECT 1 FROM model_providers o
                                      WHERE o.tenant_id = p.tenant_id AND o.is_default
                                        AND o.owner_user_id IS NOT DISTINCT FROM $2),
+            place = NULL,
             updated_at = now()
          WHERE id = $1 RETURNING {COLUMNS}"
     )))
@@ -683,6 +688,60 @@ async fn set_shared(
     .await
     .map_err(db_err)?
     .ok_or_else(Error::forbidden)
+}
+
+/// Puts the caller's own providers in this order, or those lent to everyone when they are named (administrators only,
+/// enforced by RLS). The first that is on and answers becomes the default; one that is not named comes after them.
+pub async fn arrange(tx: &mut Tx, scope: Scope, ids: &[Uuid]) -> Result<(), Error> {
+    let known = list(tx).await?;
+    let mut rows: Vec<&ProviderRow> = Vec::with_capacity(ids.len());
+    for id in ids {
+        let row = known
+            .iter()
+            .find(|p| p.id == *id)
+            .ok_or_else(|| Error::field("ids", "unknown"))?;
+        if rows.iter().any(|r| r.id == row.id) {
+            return Err(Error::field("ids", "duplicate"));
+        }
+        if rows.first().is_some_and(|r| r.owner_user_id != row.owner_user_id) {
+            return Err(Error::field("ids", "providers_mixed"));
+        }
+        rows.push(row);
+    }
+    let Some(owner) = rows.first().map(|r| r.owner_user_id) else {
+        return Err(Error::field("ids", "required"));
+    };
+    if owner.is_none() && !bragnan_db::can(tx, Capability::Models).await? {
+        return Err(Error::forbidden());
+    }
+    let first = rows.iter().find(|r| r.enabled && r.thinks()).map(|r| r.id);
+    if first.is_some() {
+        sqlx::query("UPDATE model_providers SET is_default = false WHERE is_default AND owner_user_id IS NOT DISTINCT FROM $1")
+            .bind(owner)
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    }
+    sqlx::query(
+        "UPDATE model_providers p SET place = array_position($1::uuid[], p.id) - 1,
+                is_default = p.is_default OR p.id IS NOT DISTINCT FROM $3
+          WHERE p.owner_user_id IS NOT DISTINCT FROM $2",
+    )
+    .bind(ids)
+    .bind(owner)
+    .bind(first)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let entry = AuditEntry {
+        tenant_id: Some(scope.tenant_id),
+        actor_type: "user",
+        actor_id: Some(scope.user_id),
+        target_type: Some("model_provider"),
+        metadata: serde_json::json!({ "shared": owner.is_none(), "count": ids.len() }),
+        ..AuditEntry::new("provider.arrange", "success")
+    };
+    audit(tx, entry).await
 }
 
 /// Updates a provider the caller may edit (own, or shared when administrator — enforced by RLS).
@@ -966,7 +1025,7 @@ pub async fn store_models(tx: &mut Tx, id: Uuid, models: &[ModelInfo]) -> Result
 pub async fn resolve(tx: &mut Tx) -> Result<Option<ProviderRow>, Error> {
     sqlx::query_as::<_, ProviderRow>(sqlx::AssertSqlSafe(format!(
         "SELECT {COLUMNS} FROM model_providers WHERE enabled AND thinks
-         ORDER BY owner_user_id IS NULL, is_default DESC, created_at LIMIT 1"
+         ORDER BY {ORDER} LIMIT 1"
     )))
     .fetch_optional(&mut **tx)
     .await

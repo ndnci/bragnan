@@ -183,13 +183,23 @@ function Capacity({ workshops, memory, disk }: { workshops: number; memory: numb
 }
 
 /** The section that sets up what no switch turns on (`Feature::set_up_in` on the server). */
-const SET_UP_IN: Partial<Record<SandboxFeature, "server" | "services" | "chatApps" | "kits">> = {
-  code: "server",
-  search: "services",
-  voice: "server",
-  chat_app: "chatApps",
-  kit: "kits",
-};
+const SET_UP_IN: Partial<Record<SandboxFeature, "server" | "services" | "chatApps" | "kits" | "providers">> =
+  {
+    code: "server",
+    search: "services",
+    voice: "server",
+    chat_app: "chatApps",
+    kit: "kits",
+    images: "providers",
+    videos: "providers",
+    music: "providers",
+    sounds: "providers",
+    speech: "providers",
+  };
+
+/** The features that are a switch of the sandbox have their name there; the others are here. */
+type Switch = "internet" | "browser" | "app_builds" | "workshop";
+const isSwitch = (f: Exclude<SandboxFeature, "code">): f is Switch => !(f in SET_UP_IN);
 
 /** Who asked for a feature that is off, and what to answer (ADR-0091). */
 function Requests() {
@@ -216,11 +226,7 @@ function Asked({ feature, asked }: { feature: SandboxFeature; asked: FeatureRequ
   // What is set up on a screen of its own, where the service is chosen, and is not a switch here.
   const screen = SET_UP_IN[feature];
   const name =
-    feature === "code"
-      ? t("title")
-      : feature === "search" || feature === "voice" || feature === "chat_app" || feature === "kit"
-        ? r(`names.${feature}`)
-        : t(`${feature}.label`);
+    feature === "code" ? t("title") : isSwitch(feature) ? t(`${feature}.label`) : r(`names.${feature}`);
   const reply = (accept: boolean) =>
     answer.mutate(
       { feature, accept },

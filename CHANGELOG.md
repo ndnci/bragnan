@@ -6,6 +6,15 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Your model providers
+- **Put your providers in the order you want**, with two arrows on each card. The first that is on and answers is used; when it has no money left or
+  does not answer, Bragnan goes on with the next one. Administrators do the same for those lent to everyone.
+  ([The order of your providers](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md))
+- **See what is left at the services that say it**: your credit, how much of each limit is used and when it starts again, on the card of the provider. A service
+  that does not say it shows nothing, and an empty account says so in red.
+- **Bragnan no longer stops at "I cannot make pictures".** When none of your services makes pictures, videos, music, sounds or a voice, a card
+  says which ones do. An administrator goes straight to the screen that adds one; anyone else asks the administrators, and is told when it is ready.
+
 ### Your automations in the morning brief
 - **The morning brief can tell what your other automations find**: one message and one request to pay, instead of one each. A list on its screen takes those
   that come at the same time, or within one, two or three hours, and a button on the card of each one puts it there or takes it out. At first it takes none.

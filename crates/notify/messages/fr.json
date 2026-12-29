@@ -70,8 +70,14 @@
     "Recherche sur le web",
     "La voix sur ce serveur",
     "Une messagerie",
-    "Un kit scientifique"
+    "Un kit scientifique",
+    "Création d’images",
+    "Création de vidéos",
+    "Création de musique",
+    "Création de bruitages",
+    "Création de fichiers audio parlés"
   ],
+  "feature_services": "Il faut un service qui sache le faire, avec votre clé : {services}.",
   "feature_request_title": "{name} demande une fonctionnalité : {feature}",
   "setting_request_title": "{name} demande un réglage : {setting}",
   "setting_request_body": "Ouvrez ce message pour accepter ou refuser.",

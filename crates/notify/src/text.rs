@@ -105,7 +105,9 @@ pub struct Texts {
     pub app_declined_title: &'static str,
     /// The features people can ask for, in the order of
     /// `bragnan_agent::feature_requests::Feature::ALL` (ADR-0091).
-    pub features: [&'static str; 9],
+    pub features: [&'static str; 14],
+    /// `{services}`: under the name of one that a service of models creates (ADR-0253).
+    pub feature_services: &'static str,
     /// `{name}`, `{feature}`: to administrators, someone asks for a feature that is off; the body
     /// starts with what it is for.
     pub feature_request_title: &'static str,

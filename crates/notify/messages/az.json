@@ -70,8 +70,14 @@
     "Vebdə axtarış",
     "Bu serverdə səs",
     "Söhbət tətbiqi",
-    "Elmi dəst"
+    "Elmi dəst",
+    "Şəkillər yaratmaq",
+    "Videolar yaratmaq",
+    "Musiqi yaratmaq",
+    "Səs effektləri yaratmaq",
+    "Səsləndirilmiş audio fayllar yaratmaq"
   ],
+  "feature_services": "Bunu edən bir xidmət lazımdır, sizin açarınızla: {services}.",
   "feature_request_title": "{name} bir xüsusiyyət istəyir: {feature}",
   "setting_request_title": "{name} bir tənzimləmə tələb edir: {setting}",
   "setting_request_body": "Qəbul etmək və ya rədd etmək üçün bu mesajı açın.",
