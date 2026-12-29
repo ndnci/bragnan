@@ -8,12 +8,12 @@ import { Alert } from "@/components/Alert";
 import { useCan } from "@/lib/access";
 import { type OfferedFeature, useAskForFeature, useOfferedFeatures } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
-import { iconOf } from "@/lib/featureIcons";
 import { FEATURE_GROUPS, type FeatureFilter, shownFeatures, useFeatureWords } from "@/lib/features";
 import { useHiddenFeatures } from "@/lib/preferences";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { Explained, InfoBadge } from "../Explain";
+import { FeatureIcon } from "../FeatureIcon";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
 /** The server keeps no more (`feature_requests::MAX_NOTE`). */
@@ -121,7 +121,6 @@ function Feature({
   const id = useId();
   const [asking, setAsking] = useState(false);
   const openSettings = useUi((s) => s.openSettings);
-  const FeatureIcon = iconOf(f.id);
   return (
     <li
       className="flex flex-col gap-3 rounded-2xl border border-line bg-bg p-4"
@@ -129,7 +128,7 @@ function Feature({
       aria-labelledby={`${id}-name`}
     >
       <div className="flex items-start gap-3">
-        <FeatureIcon size={24} stroke={1.6} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+        <FeatureIcon of={f.id} size={24} stroke={1.6} className="mt-0.5 shrink-0 text-accent" />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <h4 id={`${id}-name`} className="m-0 min-w-0 flex-[1_1_140px] text-sm font-semibold">

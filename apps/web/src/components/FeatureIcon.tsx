@@ -1,5 +1,6 @@
 import {
   type Icon,
+  type IconProps,
   IconAddressBook,
   IconApi,
   IconAppWindow,
@@ -66,6 +67,7 @@ import {
   IconWorldWww,
   IconZoomExclamation,
 } from "@tabler/icons-react";
+import { createElement } from "react";
 
 const ICONS: Record<string, Icon> = {
   web_search: IconWorldSearch,
@@ -138,4 +140,5 @@ const ICONS: Record<string, Icon> = {
 };
 
 /** The mark of a feature, the same for the administrators and for everybody else. */
-export const iconOf = (feature: string): Icon => ICONS[feature] ?? IconToggleRight;
+export const FeatureIcon = ({ of, ...props }: IconProps & { of: string }) =>
+  createElement(ICONS[of] ?? IconToggleRight, { "aria-hidden": true, ...props });

@@ -20,17 +20,31 @@ import { Card } from "./ui";
 
 /** How many of each kind the person connected; nothing while it is not known, or could not be read. */
 const COUNTS: Record<string, () => number | undefined> = {
-  email: () => useMailAccounts().data?.length,
-  addresses: () => useMyAddresses().data?.addresses.length,
-  calendars: () => useCalendarAccounts().data?.accounts.length,
-  contacts: () => useContactAccounts().data?.accounts.length,
-  github: () => {
+  email: function useEmail() {
+    return useMailAccounts().data?.length;
+  },
+  addresses: function useAddresses() {
+    return useMyAddresses().data?.addresses.length;
+  },
+  calendars: function useCalendars() {
+    return useCalendarAccounts().data?.accounts.length;
+  },
+  contacts: function useContacts() {
+    return useContactAccounts().data?.accounts.length;
+  },
+  github: function useGithubAccount() {
     const { data } = useGithub();
     return data && (data.account ? 1 : 0);
   },
-  bank: () => useBank().data?.sources.length,
-  healthData: () => useHealthData().data?.phones.length,
-  connections: () => useOAuthConnections().data?.length,
+  bank: function useBanks() {
+    return useBank().data?.sources.length;
+  },
+  healthData: function usePhones() {
+    return useHealthData().data?.phones.length;
+  },
+  connections: function useConnections() {
+    return useOAuthConnections().data?.length;
+  },
 };
 
 /** My Bragnan → My accounts: every kind of account that can be connected here, and how many are. */

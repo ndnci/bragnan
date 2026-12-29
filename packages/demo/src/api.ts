@@ -56,13 +56,20 @@ const DATED = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{
 const PRESENTED = new Set(["sort", "order", "ascending", "limit", "offset", "depth"]);
 /** What asks for the rest of a list: the recording holds all of it. */
 const FURTHER = ["before", "after", "cursor"];
-/** Those that share the most words with what is described, three at most. */
-function closest<T extends { text: string }>(question: string, all: readonly T[]): T[] {
+/** Those that share the most words with what is described, three at most: a word few of them have counts for more. */
+export function closest<T extends { text: string }>(question: string, all: readonly T[]): T[] {
   const wordsOf = (text: string) =>
     new Set(text.toLowerCase().match(/[\p{L}\p{M}]{4,}|[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/gu) ?? []);
-  const asked = wordsOf(question);
-  return all
-    .map((one) => ({ one, common: [...wordsOf(one.text)].filter((w) => asked.has(w)).length }))
+  const read = all.map((one) => ({ one, words: wordsOf(one.text) }));
+  const asked = [...wordsOf(question)].map((word) => ({
+    word,
+    weight: 1 / read.filter(({ words }) => words.has(word)).length,
+  }));
+  return read
+    .map(({ one, words }) => ({
+      one,
+      common: asked.reduce((sum, { word, weight }) => (words.has(word) ? sum + weight : sum), 0),
+    }))
     .filter((a) => a.common > 0)
     .sort((a, b) => b.common - a.common)
     .slice(0, 3)

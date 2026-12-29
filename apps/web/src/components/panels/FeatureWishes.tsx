@@ -9,10 +9,10 @@ import {
   useInstanceFeatures,
   useSetInstanceFeature,
 } from "@/lib/api";
-import { iconOf } from "@/lib/featureIcons";
 import { featureOf, useFeatureWords } from "@/lib/features";
 import { useUi } from "@/lib/store";
 import { Explained } from "../Explain";
+import { FeatureIcon } from "../FeatureIcon";
 import { Card, useNotify } from "./ui";
 
 /** Administration → Features: what people asked for, above the switches, one card for each feature. */
@@ -46,7 +46,6 @@ function Wish({ id, proposals }: { id: string; proposals: Proposal[] }) {
   const set = useSetInstanceFeature();
   const decline = useDeclineProposal();
   const openSettings = useUi((s) => s.openSettings);
-  const FeatureIcon = iconOf(id);
   // What has no switch is set up on its own screen, where it answers the request once it works.
   const elsewhere = !!feature?.fixed;
   // Saving the switch answers everybody who asked.
@@ -67,7 +66,7 @@ function Wish({ id, proposals }: { id: string; proposals: Proposal[] }) {
   return (
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3" data-wish={id}>
       <div className="flex items-start gap-3">
-        <FeatureIcon size={22} stroke={1.6} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+        <FeatureIcon of={id} size={22} stroke={1.6} className="mt-0.5 shrink-0 text-accent" />
         <div className="min-w-0 flex-1">
           <h4 className="m-0 text-sm font-semibold">{name}</h4>
           <p className="m-0 text-xs text-muted">{about}</p>

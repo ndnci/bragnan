@@ -7,11 +7,11 @@ import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { type InstanceFeature, useInstanceFeatures, useSetInstanceFeature } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
-import { iconOf } from "@/lib/featureIcons";
 import { FEATURE_GROUPS, type FeatureFilter, shownFeatures, useFeatureWords } from "@/lib/features";
 import { useUi } from "@/lib/store";
 import { Command } from "../Copy";
 import { GuideLink, InfoBadge } from "../Explain";
+import { FeatureIcon } from "../FeatureIcon";
 import { FeatureWishes } from "./FeatureWishes";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
@@ -84,7 +84,6 @@ function Feature({ feature: f, name, about }: { feature: InstanceFeature; name: 
   const onboarding = useUi((s) => s.onboardingOpen);
   const notify = useNotify();
   const id = useId();
-  const FeatureIcon = iconOf(f.id);
   const why = f.fixed ? t(`fixed.${f.fixed}`) : null;
   const elsewhere = f.section !== "features" && !onboarding;
   const address = f.id === "openai_api" && f.on;
@@ -104,7 +103,7 @@ function Feature({ feature: f, name, about }: { feature: InstanceFeature; name: 
       aria-labelledby={`${id}-name`}
     >
       <div className="flex items-start gap-3">
-        <FeatureIcon size={24} stroke={1.6} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+        <FeatureIcon of={f.id} size={24} stroke={1.6} className="mt-0.5 shrink-0 text-accent" />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <h4 id={`${id}-name`} className="m-0 min-w-0 flex-[1_1_140px] text-sm font-semibold">

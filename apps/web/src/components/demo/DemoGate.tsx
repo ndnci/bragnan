@@ -30,6 +30,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { missingFormats } from "@/i18n/browser-formats";
 import { ADMINISTRATION, CAPABILITIES } from "@/lib/capabilities";
+import { pathOf } from "@/lib/routes";
 import { messageStrings } from "@/lib/search";
 import { settingsTabs } from "@/lib/settingsTabs";
 import { Hosts } from "../Hosts";
@@ -145,7 +146,7 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
           places: () => {
             const { settings, search } = said.current;
             return settingsTabs.map(({ id, panel, search: about }) => ({
-              to: `/${panel}/${id}`,
+              to: pathOf({ panel, section: id }),
               title: settings.tabs[id] ?? id,
               about: search.in[panel],
               text: `${settings.tabs[id]} ${messageStrings(said.current, about)}`,

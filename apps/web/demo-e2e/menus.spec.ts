@@ -107,7 +107,8 @@ test("somebody who is no administrator asks for what is off, with a reason", asy
   await training.getByRole("textbox", { name: "Why do you need it?" }).fill("For the robot of my class");
   await training.getByRole("button", { name: "Send the request" }).click();
   await expect(training).toContainText("Asked for");
-  await expect(training.getByRole("button")).toHaveCount(1);
+  // Asked once: nothing is left to press but the mark, which says when.
+  await expect(training.getByRole("button", { name: /^Ask for it:/ })).toHaveCount(0);
   // And for what is on to be turned off.
   await expect(
     page.locator('[data-offered="chats"]').getByRole("button", { name: /^Ask to turn it off:/ }),
