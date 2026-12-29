@@ -1251,7 +1251,8 @@ mod tests {
         ] {
             assert_eq!(
                 validate_base_url(ProviderKind::OpenaiCompatible, Some(given))
-                    .unwrap()
+                    .ok()
+                    .flatten()
                     .as_deref(),
                 Some(kept)
             );
