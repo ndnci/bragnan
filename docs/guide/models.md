@@ -58,7 +58,8 @@ exception: their replacement is used at once.
 
 Plans sold for coding tools alone (Z.AI, Alibaba and Kimi coding plans) are not offered: use the
 API key of the same service. Any other service that speaks the OpenAI API works as
-**OpenAI-compatible server**, with its address.
+**OpenAI-compatible server**, with its address (what comes before the name of a call, often ending in `/v1`) and its key
+when it asks for one.
 
 ### Sharing a provider
 

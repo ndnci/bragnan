@@ -14,6 +14,7 @@ import { Button, Card, Label, Note, Screen } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
+import { useRefused } from "@/ui/failure";
 
 type Delivery = components["schemas"]["SubjectDelivery"];
 const DELIVERIES: Delivery[] = ["immediate", "digest", "silent"];
@@ -38,18 +39,22 @@ export default function SubjectScreen() {
     enabled: !!id,
   });
   const refresh = () => void qc.invalidateQueries({ queryKey: ["inbox"] });
+  const refused = useRefused();
   const setDelivery = useMutation({
     mutationFn: (body: { delivery: Delivery; digest_hour?: number }) =>
       unwrap(api.PATCH("/api/v1/subjects/{id}", { params: { path: { id } }, body })),
     onSuccess: refresh,
+    onError: refused,
   });
   const markAll = useMutation({
     mutationFn: () => unwrap(api.POST("/api/v1/subjects/{id}/read", { params: { path: { id } } })),
     onSuccess: refresh,
+    onError: refused,
   });
   const markOne = useMutation({
     mutationFn: (n: string) => unwrap(api.POST("/api/v1/notifications/read", { body: { ids: [n] } })),
     onSuccess: refresh,
+    onError: refused,
   });
 
   const remind = useMutation({
@@ -59,6 +64,7 @@ export default function SubjectScreen() {
       setStopped((all) => (on ? all.filter((i) => i !== n) : [...all, n]));
       refresh();
     },
+    onError: refused,
   });
   // Stopped here: the way back stays on screen until it is left.
   const [stopped, setStopped] = useState<string[]>([]);

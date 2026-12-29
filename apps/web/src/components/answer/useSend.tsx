@@ -14,6 +14,7 @@ import { usePressButton } from "@/lib/live";
 import { useUi } from "@/lib/store";
 import { useNotify } from "../panels/ui";
 import { useAnswer, WrittenAs } from "./context";
+import { saidHere } from "@/lib/errors";
 
 export type Outcome =
   { done: string } | { problem: LiveProblem; api: string; said: string | null; title: string };
@@ -73,6 +74,7 @@ export function useSend() {
       return true;
     } catch (e) {
       if (e instanceof ApiError && e.status === 409) {
+        saidHere(e);
         void qc.invalidateQueries({ queryKey: ["live", id] });
         notify.warn(t("changed"));
       } else notify.error(e);
