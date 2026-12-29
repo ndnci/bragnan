@@ -1,6 +1,6 @@
 # Installing Bragnan on a Mac
 
-Your Bragnan can live on your own Mac, with no server to rent. It runs in Docker, beside your other apps.
+Your Bragnan can live on your own Mac, with no server to rent.
 
 <!-- tabs -->
 
@@ -16,9 +16,22 @@ Your Bragnan can live on your own Mac, with no server to rent. It runs in Docker
 
 - **Bragnan answers while your Mac is on.** Asleep or turned off, it answers nobody. An automation missed meanwhile does what you chose for it: skipped, or done
   when the Mac is back ([Automations](automations.md)). For an assistant that never sleeps, take a [server](install.md).
-- **Nobody else reaches it**: its address, `http://localhost:3000`, opens on this Mac only.
-- **What is not there**: programs run by the assistant, its own browser, voice on this computer, and updates with a button. They need Linux. Your conversations,
-  memory, tasks, email and calendars are all there.
+- **Nobody else reaches it**: it opens on this Mac only.
+
+There are two ways:
+
+- [**With the app**](#with-the-app), which has everything. It is **on trial**: nobody confirmed it on a real Mac yet.
+- [**With Docker Desktop**](#with-docker-desktop), which lacks the programs run by the assistant, its own browser, voice on this computer, and updates with a
+  button. Your conversations, memory, tasks, email and calendars are all there.
+
+## With the app
+
+1. Install [the app for Mac](../guide/desktop.md#install-it) and open it.
+2. Choose **Install Bragnan on this computer**, tick what you want, and press **Install**. The app makes a small Linux machine for it, apart from your files.
+3. Your browser opens to make your account.
+
+The app then keeps Bragnan on and starts with your session. [The guide of the app](../guide/desktop.md#install-bragnan-itself-on-this-computer) says the rest. If
+something goes wrong, [tell us](@REPOSITORY@/issues): that is what the trial is for.
 
 ## With Docker Desktop
 
@@ -51,9 +64,11 @@ Your backup goes with you: back up here, install on the server with the same ver
 
 ## Remove it
 
-`docker rm -f bragnan` stops and removes it. Your data stays in the volume `bragnan-data` until you delete it in Docker Desktop.
+With the app: **Remove Bragnan from this computer**, in its window.
+
+With Docker Desktop: `docker rm -f bragnan` stops and removes it. Your data stays in the volume `bragnan-data` until you delete it in Docker Desktop.
 
 ## The app for Mac
 
-[The app for computers](../guide/desktop.md) is another thing: a window for a Bragnan that already runs, here or elsewhere. Give it the address
-`http://localhost:3000`. It also lets your assistant [work on this Mac](../guide/computers.md), if you want it to.
+[The app for computers](../guide/desktop.md) installs Bragnan here, and also opens one that already runs, here or elsewhere. If you installed yours another
+way, give it the address `http://localhost:3000`. It also lets your assistant [work on this Mac](../guide/computers.md), if you want it to.

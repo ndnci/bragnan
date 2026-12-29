@@ -6522,7 +6522,13 @@
     "allowsAgents": "{count, plural, one {# agente de codificación} other {# agentes de codificación}}",
     "codingAgent": "Dar trabajo a {name}",
     "commandsAsked": "se te pregunta antes de cada uno de sus comandos",
-    "commandsAlone": "inicia comandos por sí mismo"
+    "commandsAlone": "inicia comandos por sí mismo",
+    "here": {
+      "badge": "Este ordenador",
+      "info": "Estás en él: la app Bragnan está instalada aquí y conectada.",
+      "already": "La app Bragnan ya está en este ordenador, conectada como «{name}». Lo que sigue es para otro.",
+      "alreadyUnnamed": "La app Bragnan ya está en este ordenador y conectada. Lo que sigue es para otro."
+    }
   },
   "people": {
     "forMe": "Invitaciones para ti",

@@ -56,6 +56,8 @@ pub struct PairingDto {
     pub expires_at: String,
     #[schema(value_type = Option<String>, format = DateTime)]
     pub consumed_at: Option<String>,
+    /// The session of the device, once it used the code.
+    pub session_id: Option<Uuid>,
 }
 
 fn rfc3339(t: time::OffsetDateTime) -> String {
@@ -71,6 +73,7 @@ impl From<pairing::Pairing> for PairingDto {
             label: p.label,
             expires_at: rfc3339(p.expires_at),
             consumed_at: p.consumed_at.map(rfc3339),
+            session_id: p.session_id,
         }
     }
 }

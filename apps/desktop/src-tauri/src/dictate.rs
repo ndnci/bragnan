@@ -15,8 +15,8 @@ use tauri::{
     AppHandle, LogicalPosition, LogicalSize, Manager as _, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
 };
 
-use crate::desk::{Desk, held, host};
-use crate::{typing, window};
+use crate::desk::{Desk, held};
+use crate::{here, typing, window};
 
 pub const BAND: &str = "dictation";
 /// Held for longer than this, the keys are let go to end. Pressed for less, they are pressed again to end.
@@ -260,7 +260,7 @@ pub fn dictation(app: AppHandle) -> Says {
         texts: &crate::texts::TEXTS.all,
         phase: now.phase,
         turn: now.turn,
-        host: url.map(|s| host(&s.url)).unwrap_or_default(),
+        host: url.map(|s| here::name(&app, &s.url)).unwrap_or_default(),
         words: now.words.clone(),
         trouble: now.trouble,
     }

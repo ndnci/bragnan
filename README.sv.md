@@ -69,16 +69,15 @@ version](docs/operations/install-count.md), inget annat.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Se videon med Bragnan: sfären och dess hologram i arbete, 30 sekunder, med ljud" width="800"></a>
 </p>
 
-<!-- from a2811940f50b -->
+<!-- from 6485946b76ad -->
 ## Snabbstart
 
 **[Prova demon](https://docs.bragnan.com/demo/)** först, i din webbläsare: det riktiga gränssnittet med
 påhittade data, inget att installera.
 
 **Vill du hellre slippa köra en server?** [Bragnan Cloud](https://www.bragnan.com) är den hanterade
-hostingtjänsten för samma programvara med öppen källkod: installerad, uppdaterad och
-säkerhetskopierad åt dig. Att drifta själv är fortfarande gratis och
-komplett; inget i det här repot beror på den hanterade tjänsten.
+värdtjänsten för samma öppna programvara: installerad, uppdaterad och säkerhetskopierad åt dig. Egen drift är fortfarande gratis och
+komplett; inget i det här arkivet beror på den hanterade tjänsten.
 
 **Prova det med ett enda kommando**, med Docker på vilken maskin som helst: PostgreSQL, API:et, workern och
 webbappen i en container, allt i en volym.
@@ -90,7 +89,7 @@ docker exec -it bragnan bragnan admin create --email you@example.org --name "You
 
 Öppna sedan `http://localhost:3000`. Se [Allt i en container](docs/operations/all-in-one.md).
 
-**På din egen dator**, utan att hyra någon server: [Windows](docs/operations/install-windows.md),
+**På din egen dator**, utan server att hyra och utan kommandon att skriva: [appen för datorer](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) sköter installationen. Eller för hand: [Windows](docs/operations/install-windows.md),
 [Mac](docs/operations/install-mac.md) eller [Linux](docs/operations/install-linux.md).
 
 **På en server, med din domän och HTTPS:**
@@ -101,24 +100,24 @@ curl -fsSL https://get.bragnan.com | sudo bash
 
 <details><summary>Svarar inte get.bragnan.com?</summary>
 
-Samma installationsprogram, direkt från den senaste utgåvan på GitHub:
+Samma installationsskript, direkt från den senaste utgåvan på GitHub:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com omdirigerar bara till den filen, och installationsprogrammet verifierar sig självt mot
+get.bragnan.com omdirigerar bara till den filen, och installationsskriptet verifierar sig självt mot
 utgåvans `SHA256SUMS` i båda fallen.
 </details>
 
-Installationsprogrammet frågar efter domänen, kontrollerar maskinen, erbjuder att installera Docker om det saknas,
-installerar vid sidan av det som redan körs där, skaffar ett certifikat, skapar den första administratören
+Installationsskriptet frågar efter domänen, kontrollerar maskinen, erbjuder att installera Docker om det saknas,
+installerar bredvid det som redan körs där, skaffar ett certifikat, skapar den första administratören
 och avslutar med adressen du ska öppna. Vill du hellre kontrollera innan du kör?
 [Installationsguiden](https://docs.bragnan.com/operations/install) visar hur du först verifierar skriptet
 och dess signatur, och alla alternativ (`check` tittar bara; `--dry-run` visar vad det skulle
 göra).
 
-| | En container | Installationsprogram |
+| | En container | Installationsskript |
 |---|---|---|
 | Kräver | valfri containermotor | Linux, Docker med Compose (erbjuds) |
 | HTTPS | din proxy eller plattform | Caddy, eller din proxy |

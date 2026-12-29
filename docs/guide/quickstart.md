@@ -18,7 +18,8 @@ covers settings, backups and updates.
 
 ## On your own computer
 
-Your PC can be the home of your Bragnan, with no server to rent: see [Windows](../operations/install-windows.md),
+Your PC can be the home of your Bragnan, with no server to rent: [the app for computers](desktop.md#install-bragnan-itself-on-this-computer) installs it without a
+command. By hand, see [Windows](../operations/install-windows.md),
 [Mac](../operations/install-mac.md) or [Linux](../operations/install-linux.md). It answers while the PC is on.
 
 ## On a server, with your domain

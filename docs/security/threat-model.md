@@ -1247,6 +1247,23 @@ Someone shows how they do something (ADR-0215), and a password, a bank page or s
 **Residual:** anyone who can talk near an open microphone in conversation mode, or who says the
 phrase near a device that listens for it, can send a message as the person; the usual approvals still apply to what the assistant does with it.
 
+## Bragnan installed by the app for computers
+
+ADR-0231. The app runs an installer as an administrator, on the person's own computer.
+
+- Only the app's own page can ask for it. The window of an instance has none of these commands, so a page that somebody took over cannot install, remove or
+  copy anything (`apps/desktop/src-tauri/capabilities/home.json`).
+- The installer is carried by the app, whose updates are signed. It is given to the administrator's shell as text and written in a file of the administrator:
+  no other program of the person can change it between the question and its start. Lima, on a Mac, is checked against a SHA-256 of the repository.
+- What the programs say decides nothing but what is shown. Two addresses are opened from it: the page where the account is made, only on the port the app
+  chose, and the sign-in of Tailscale, only on its own site. The one-time link is not written in the log.
+- On Windows and on a Mac, Bragnan has a Linux of its own that sees neither the disks nor the programs of the computer, and programs of the assistant run
+  under gVisor there as on a server. Bragnan listens on the loopback address alone.
+- A copy holds the key of the vault: it is written readable by its person only, and the app says what it is before.
+
+**Residual:** on Linux, Docker runs on the person's own system, as with the installer by hand. Another account of the same computer can open the address of
+Bragnan, and finds its sign-in page.
+
 ## Known gaps
 
 | Gap | Plan item |

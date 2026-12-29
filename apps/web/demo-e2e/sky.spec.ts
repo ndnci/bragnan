@@ -152,3 +152,35 @@ for (const [where, size] of Object.entries({
       });
   });
 }
+
+/** The folded lines above the answer that something else covers, in part or whole. */
+const covered = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll(".run-page > .work-log > .work-log-head")].flatMap((head) => {
+      const { left, top, bottom } = head.getBoundingClientRect();
+      const whole = [top + 2, bottom - 2].every((y) =>
+        head.contains(document.elementFromPoint(left + 20, y)),
+      );
+      return whole ? [] : [head.textContent!.trim()];
+    }),
+  );
+
+for (const [where, size] of Object.entries({
+  "a window of half a screen": { width: 900, height: 1000 },
+  "a wide window that is not high": { width: 1200, height: 760 },
+}))
+  test.describe(where, () => {
+    test.use({ viewport: size });
+    test("a long answer covers none of the lines above it", async ({ page }) => {
+      const long = Array.from({ length: 14 }, (_, i) => `Point ${i + 1}: light shoes and a rain jacket.`);
+      await ask(page, [...working, ...shared, answer(long.join("\n\n")), succeeded]);
+      await expect(page.getByTestId("work-log").locator("button").first()).toHaveAttribute(
+        "aria-expanded",
+        "false",
+        { timeout: 30_000 },
+      );
+      await expect(page.getByText("Point 14").first()).toBeVisible();
+      await page.waitForTimeout(1500);
+      expect(await covered(page)).toEqual([]);
+    });
+  });

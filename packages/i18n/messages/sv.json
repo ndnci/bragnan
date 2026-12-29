@@ -6522,7 +6522,13 @@
     "allowsAgents": "{count, plural, one {# kodningsagent} other {# kodningsagenter}}",
     "codingAgent": "Ge arbete till {name}",
     "commandsAsked": "du tillfrågas före varje av dess kommandon",
-    "commandsAlone": "den startar kommandon på egen hand"
+    "commandsAlone": "den startar kommandon på egen hand",
+    "here": {
+      "badge": "Den här datorn",
+      "info": "Du är på den: Bragnan-appen är installerad här och ansluten.",
+      "already": "Bragnan-appen finns redan på den här datorn, ansluten som ”{name}”. Det som följer gäller en annan dator.",
+      "alreadyUnnamed": "Bragnan-appen finns redan på den här datorn och är ansluten. Det som följer gäller en annan dator."
+    }
   },
   "people": {
     "forMe": "Inbjudningar till dig",
