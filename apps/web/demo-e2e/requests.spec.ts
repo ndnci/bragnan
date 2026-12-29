@@ -812,6 +812,19 @@ test("what waits can be answered in the person's own words", async ({ page }) =>
   ).toBeEnabled();
 });
 
+test("what was written meanwhile stays among what was done", async ({ page }) => {
+  await ask(page, [
+    ...started,
+    question,
+    ["run.status", { status: "waiting_user" }],
+    ["message.created", { role: "user", content: "Not Sam, Alex" }],
+    ["approval.resolved", { approval_id: "a1", status: "denied" }],
+    ["run.status", { status: "running" }],
+  ]);
+  await expect(page.getByTestId("work-log").getByRole("listitem")).toHaveText(/You wrote: *Not Sam, Alex/);
+  await expect(page.getByTestId("answer-card")).toHaveCount(0);
+});
+
 test("after a doubt, an answer can count for longer too", async ({ page }) => {
   const doubt: Event = [
     "approval.requested",

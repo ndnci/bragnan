@@ -676,6 +676,7 @@
         "worked": "Worked for {time}",
         "working": "Working for {time}",
         "thought": "Thinks",
+        "yours": "You wrote",
         "more": "Read all of it",
         "less": "Show less",
         "seconds": "{seconds} s"
@@ -2417,6 +2418,7 @@
         "worked": "A travaillé {time}",
         "working": "Travaille depuis {time}",
         "thought": "Réfléchit",
+        "yours": "Vous avez écrit",
         "more": "Tout lire",
         "less": "Réduire",
         "seconds": "{seconds} s"
@@ -4158,6 +4160,7 @@
         "worked": "Trabajó durante {time}",
         "working": "Trabaja desde hace {time}",
         "thought": "Piensa",
+        "yours": "Escribiste",
         "more": "Leer todo",
         "less": "Mostrar menos",
         "seconds": "{seconds} s"
@@ -5899,6 +5902,7 @@
         "worked": "Ha lavorato per {time}",
         "working": "Lavora da {time}",
         "thought": "Pensa",
+        "yours": "Hai scritto",
         "more": "Leggi tutto",
         "less": "Mostra meno",
         "seconds": "{seconds} s"
@@ -7640,6 +7644,7 @@
         "worked": "Hat {time} lang gearbeitet",
         "working": "Arbeitet seit {time}",
         "thought": "Denkt",
+        "yours": "Du hast geschrieben",
         "more": "Alles lesen",
         "less": "Weniger anzeigen",
         "seconds": "{seconds} s"
@@ -9381,6 +9386,7 @@
         "worked": "{time} gewerkt",
         "working": "{time} bezig",
         "thought": "Denkt",
+        "yours": "Je schreef",
         "more": "Alles lezen",
         "less": "Minder tonen",
         "seconds": "{seconds} s"
@@ -11122,6 +11128,7 @@
         "worked": "Trabalhou durante {time}",
         "working": "A trabalhar há {time}",
         "thought": "Pensa",
+        "yours": "Escreveu",
         "more": "Ler tudo",
         "less": "Mostrar menos",
         "seconds": "{seconds} s"
@@ -12863,6 +12870,7 @@
         "worked": "Arbetade i {time}",
         "working": "Arbetar i {time}",
         "thought": "Tänker",
+        "yours": "Du skrev",
         "more": "Läs allt",
         "less": "Visa mindre",
         "seconds": "{seconds} s"
@@ -14604,6 +14612,7 @@
         "worked": "Arbejdede i {time}",
         "working": "Arbejder i {time}",
         "thought": "Tænker",
+        "yours": "Du skrev",
         "more": "Læs det hele",
         "less": "Vis mindre",
         "seconds": "{seconds} s"
@@ -16345,6 +16354,7 @@
         "worked": "Jobbet i {time}",
         "working": "Jobber i {time}",
         "thought": "Tenker",
+        "yours": "Du skrev",
         "more": "Les alt",
         "less": "Vis mindre",
         "seconds": "{seconds} s"
@@ -18086,6 +18096,7 @@
         "worked": "Työskenteli {time}",
         "working": "Työskentelee {time}",
         "thought": "Ajattelee",
+        "yours": "Sinä kirjoitit",
         "more": "Lue kaikki",
         "less": "Näytä vähemmän",
         "seconds": "{seconds} s"
@@ -19827,6 +19838,7 @@
         "worked": "工作了 {time}",
         "working": "已工作 {time}",
         "thought": "思考",
+        "yours": "您写了",
         "more": "阅读全部",
         "less": "收起",
         "seconds": "{seconds} 秒"
@@ -21568,6 +21580,7 @@
         "worked": "{time}作業しました",
         "working": "{time}作業中",
         "thought": "思考",
+        "yours": "あなたが書きました",
         "more": "すべて読む",
         "less": "折りたたむ",
         "seconds": "{seconds} 秒"
@@ -23309,6 +23322,7 @@
         "worked": "{time} 동안 작업했습니다",
         "working": "{time} 동안 작업 중입니다",
         "thought": "생각합니다",
+        "yours": "작성하셨습니다",
         "more": "전체 읽기",
         "less": "간단히 보기",
         "seconds": "{seconds}초"
@@ -25050,6 +25064,7 @@
         "worked": "عمل لمدة {time}",
         "working": "يعمل منذ {time}",
         "thought": "يفكر",
+        "yours": "لقد كتبت",
         "more": "قراءة الكل",
         "less": "عرض أقل",
         "seconds": "{seconds} ث"
@@ -26791,6 +26806,7 @@
         "worked": "{time} तक काम किया",
         "working": "{time} से काम कर रहा है",
         "thought": "सोचता है",
+        "yours": "आपने लिखा",
         "more": "पूरा पढ़ें",
         "less": "कम दिखाएं",
         "seconds": "{seconds} सेकंड"
@@ -28532,6 +28548,7 @@
         "worked": "{time} işlədi",
         "working": "{time} işləyir",
         "thought": "Düşünür",
+        "yours": "Siz yazdınız",
         "more": "Hamısını oxu",
         "less": "Daha az göstər",
         "seconds": "{seconds} s"
@@ -30273,6 +30290,7 @@
         "worked": "Աշխատել է {time}",
         "working": "Աշխատում է {time}",
         "thought": "Մտածում է",
+        "yours": "Դուք գրել եք",
         "more": "Կարդալ ամբողջը",
         "less": "Ցույց տալ ավելի քիչ",
         "seconds": "{seconds} վ"
@@ -32014,6 +32032,7 @@
         "worked": "მუშაობდა {time}",
         "working": "მუშაობს {time}",
         "thought": "ფიქრობს",
+        "yours": "თქვენ დაწერეთ",
         "more": "ყველაფრის წაკითხვა",
         "less": "ნაკლების ჩვენება",
         "seconds": "{seconds} წმ"
@@ -33755,6 +33774,7 @@
         "worked": "{time} boyunca çalıştı",
         "working": "{time} boyunca çalışıyor",
         "thought": "Düşünüyor",
+        "yours": "Siz yazdınız",
         "more": "Tümünü okuyun",
         "less": "Daha az gösterin",
         "seconds": "{seconds} sn"
@@ -35496,6 +35516,7 @@
         "worked": "Работал {time}",
         "working": "Работает {time}",
         "thought": "Думает",
+        "yours": "Вы написали",
         "more": "Прочитать всё",
         "less": "Показать меньше",
         "seconds": "{seconds} с"
@@ -37237,6 +37258,7 @@
         "worked": "Працювало {time}",
         "working": "Працює {time}",
         "thought": "Думає",
+        "yours": "Ви написали",
         "more": "Прочитати все",
         "less": "Показати менше",
         "seconds": "{seconds} с"

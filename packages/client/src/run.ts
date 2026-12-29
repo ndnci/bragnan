@@ -9,7 +9,7 @@ import { modelFailure, picturesUnseen, type ModelFailure, type PicturesUnseen } 
 import { readAsks, type ServerAsks } from "./question";
 import type { PlanStep } from "./stages";
 import { givesWay, handedBy, type GivesWay, type OtherRequest } from "./urgent";
-import { NO_WORK, withAloud, withPhase, withStep, withThought, type Work } from "./work";
+import { NO_WORK, withAloud, withPhase, withStep, withThought, withYours, type Work } from "./work";
 
 export type RunPhase =
   "queued" | "running" | "waiting_user" | "paused" | "succeeded" | "failed" | "cancelled";
@@ -250,8 +250,8 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       return { ...v, text: p.kind === "said" ? "" : v.text, work: withAloud(v.work, p) };
     case "message.created": {
       // Instructions the person added while it worked do not replace the answer.
-      if (p.role === "user") return v;
       const content = str(p.content);
+      if (p.role === "user") return { ...v, work: withYours(v.work, content ?? "") };
       return content?.trim() ? { ...v, text: content } : v;
     }
     case "run.check":

@@ -1,12 +1,14 @@
 /**
  * What a request did on the way to its answer, in its order (ADR-0236): what it thought, what it said before its
- * actions, and the actions. Shown as it comes, then folded away under the time it worked.
+ * actions, the actions, and what the person wrote meanwhile. Shown as it comes, then folded away under the time it worked.
  */
 
 import { isInner } from "./stages";
 
 export type WorkLine =
   | { kind: "said" | "thought"; text: string; /** It is still being thought. */ live?: boolean }
+  /** What the person wrote meanwhile. */
+  | { kind: "yours"; text: string }
   /** The id of a step of the request. */
   | { kind: "step"; id: string };
 
@@ -43,6 +45,10 @@ export function withAloud(work: Work, payload: Record<string, unknown>): Work {
   if (!text) return lines === work.lines ? work : { ...work, lines };
   return { ...work, lines: [...lines, { kind, text: payload.cut === true ? `${text}…` : text }] };
 }
+
+/** With what the person wrote meanwhile, in their words. */
+export const withYours = (work: Work, text: string): Work =>
+  text.trim() ? { ...work, lines: [...work.lines, { kind: "yours", text: text.trim() }] } : work;
 
 /** With an action. */
 export function withStep(work: Work, id: string): Work {
