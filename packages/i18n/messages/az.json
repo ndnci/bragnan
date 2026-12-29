@@ -1917,7 +1917,12 @@
       "not_statement": "Bu fayl Bragnanın oxuya biləcəyi bank çıxarışı deyil.",
       "no_lines": "Bu faylda heç bir sətir başa düşülmədi.",
       "no_key": "Açar artıq seyfdən oxuna bilmir.",
-      "empty_key": "Bu elementdə açar yoxdur."
+      "empty_key": "Bu elementdə açar yoxdur.",
+      "browser_not_driven": "Səhifəyə artıq nəzarətiniz yoxdur. Yenidən nəzarəti ələ alın, sonra bir daha cəhd edin.",
+      "browser_file": "Bu fayl boşdur və ya tam gəlməyib. Onu yenidən seçin.",
+      "browser_too_large": "Bir brauzerə verilən fayllar birlikdə ən çox {$browserFilesGb} GB tutur.",
+      "browser_no_room": "Bu serverdə bu fayl üçün yer qalmayıb. Bir az yer boşaldın, sonra yenidən cəhd edin.",
+      "browser_over": "Səhifə artıq fayl istəmir. Onun düyməsini yenidən basın."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -9597,9 +9602,29 @@
     "surface": "Veb səhifə: şəkilə klikləyin, klaviatura ilə yazın",
     "picture": "“{title}” səhifəsinin şəkli",
     "type": "Səhifəyə yazın",
-    "typeHint": "Səhifədə seçilmiş sahəyə keçir. Yazdıqca gizlənir.",
+    "typeHint": "Səhifədə seçilmiş sahəyə keçir. Yazdıqca gizlənir. Səhifənin özünə də yapışdıra bilərsiniz.",
     "send": "Göndər",
-    "privacy": "Yazdıqlarınız yalnız səhifəyə gedir və saxlanılmır. Şifrələr köməkçinizdən gizli qalır."
+    "privacy": "Yazdıqlarınız yalnız səhifəyə gedir və saxlanılmır. Şifrələr köməkçinizdən gizli qalır.",
+    "files": {
+      "asks": "{site} {multiple, select, true {fayllar} other {bir fayl}} istəyir",
+      "where": "Seçdiyiniz {site} ünvanına gedir, başqa heç yerə yox.",
+      "device": "Bu cihazdan seçin",
+      "deviceHint": "Səhifəyə {multiple, select, true {fayllar} other {bir fayl}} da atıb yerləşdirə və ya yapışdıra bilərsiniz.",
+      "stored": "Və ya Fayllarınızdan",
+      "storedPlaceholder": "Fayllarınızda axtarın",
+      "none": "Bu adda fayl yoxdur.",
+      "give": "Səhifəyə verin",
+      "cancel": "Heç nə verməyin",
+      "sending": "{name} göndərilir…",
+      "progress": "{percent} göndərildi",
+      "given": "{site} ünvanına verildi. Səhifədə onun orada olduğunu yoxlayın.",
+      "limits": "Ən çox {$browserFilesGb} GB və bir dəfəyə {$browserFilesAtOnce} fayl.",
+      "one": "Səhifə bir dəfəyə bir fayl qəbul edir.",
+      "tooMany": "Bir dəfəyə ən çox {$browserFilesAtOnce} fayl.",
+      "empty": "Bunlardan biri boşdur və ya qovluqdur. Faylları seçin.",
+      "folder": "Bu səhifə bütöv bir qovluq istəyir, onu burada vermək mümkün deyil. Əvəzində fayl seçmək üçün səhifədə bir yol axtarın.",
+      "notAsked": "Səhifə hələ fayl istəmir. Əvvəlcə fayl əlavə etmək üçün onun düyməsini basın."
+    }
   },
   "sight": {
     "title": "Köməkçinizin ekranınızdan gördükləri",
@@ -16180,7 +16205,8 @@
     "mailTest": "Poçt qutusuna indi daxil olur ki, qəbul etsin və göndərsin. Heç bir mesaj göndərilmir.",
     "browser": {
       "take": "Bu səhifədə özünüz klikləyir və yazırsınız, məsələn daxil olmaq üçün. Bragnan bu müddətdə gözləyir.",
-      "giveBack": "Bragnan səhifəni sizin buraxdığınız vəziyyətdən davam etdirir."
+      "giveBack": "Bragnan səhifəni sizin buraxdığınız vəziyyətdən davam etdirir.",
+      "giveNothing": "Səhifə heç bir faylın seçilmədiyini öyrənir. Buna baxmayaraq, fayl vermək üçün səhifədəki düyməyə yenidən basın."
     },
     "askModel": "Mesajınızı yenidən şəkillərə baxa bilən modelə göndərir.",
     "checks": {

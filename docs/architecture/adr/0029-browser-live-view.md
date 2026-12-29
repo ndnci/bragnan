@@ -60,5 +60,5 @@ rewrites, which do not reliably pass WebSocket upgrades.
   and nowhere else; the model only sees the page afterwards, with password fields hidden.
 - Watching costs about one picture exchange every 250 ms per viewer while the page changes; a long
   action of the agent delays pictures until it ends (the controller serializes exchanges).
-- Not yet: several viewers driving at once (the last input wins), touch gestures beyond a tap,
-  clipboard and file uploads from the person.
+- Not yet: several viewers driving at once (the last input wins), touch gestures beyond a tap.
+- Files and pasted text from the person came with [ADR-0242](0242-files-given-in-the-live-view.md).

@@ -1917,7 +1917,12 @@
       "not_statement": "Este ficheiro não é um extrato bancário que o Bragnan consiga ler.",
       "no_lines": "Nenhuma linha foi compreendida neste ficheiro.",
       "no_key": "A chave não pode mais ser lida do cofre.",
-      "empty_key": "Este item não contém chave."
+      "empty_key": "Este item não contém chave.",
+      "browser_not_driven": "Já não tem o controlo da página. Volte a assumi-lo e tente novamente.",
+      "browser_file": "Este ficheiro está vazio ou não chegou inteiro. Escolha-o novamente.",
+      "browser_too_large": "Os ficheiros dados a um navegador ocupam, no máximo, {$browserFilesGb} GB, todos juntos.",
+      "browser_no_room": "Este servidor já não tem espaço para este ficheiro. Liberte algum espaço e tente novamente.",
+      "browser_over": "A página já não pede um ficheiro. Prima o respetivo botão novamente."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -9597,9 +9602,29 @@
     "surface": "Página web: clique na imagem, digite com o teclado",
     "picture": "Imagem da página “{title}”",
     "type": "Digitar na página",
-    "typeHint": "Vai para o campo selecionado na página. Fica oculto enquanto digita.",
+    "typeHint": "Vai para o campo selecionado na página. Fica oculto à medida que escreve. Também pode colar diretamente na página.",
     "send": "Enviar",
-    "privacy": "O que digita vai apenas para a página e não é guardado. Palavras-passe permanecem ocultas do seu assistente."
+    "privacy": "O que digita vai apenas para a página e não é guardado. Palavras-passe permanecem ocultas do seu assistente.",
+    "files": {
+      "asks": "{site} pede {multiple, select, true {arquivos} other {um arquivo}}",
+      "where": "O que escolher vai para {site}, e para mais nenhum lugar.",
+      "device": "Escolher neste dispositivo",
+      "deviceHint": "Você também pode arrastar ou colar {multiple, select, true {arquivos} other {um arquivo}} na página.",
+      "stored": "Ou dos seus Ficheiros",
+      "storedPlaceholder": "Pesquisar nos seus Ficheiros",
+      "none": "Nenhum ficheiro tem este nome.",
+      "give": "Dar à página",
+      "cancel": "Não dar nada",
+      "sending": "A enviar {name}…",
+      "progress": "{percent} enviado",
+      "given": "Entregue a {site}. Verifique na página se está lá.",
+      "limits": "No máximo {$browserFilesGb} GB e {$browserFilesAtOnce} ficheiros de cada vez.",
+      "one": "A página aceita um ficheiro de cada vez.",
+      "tooMany": "No máximo {$browserFilesAtOnce} ficheiros de cada vez.",
+      "empty": "Um destes está vazio ou é uma pasta. Escolha ficheiros.",
+      "folder": "Esta página quer uma pasta inteira, que não pode ser dada aqui. Procure na página uma forma de escolher ficheiros em vez disso.",
+      "notAsked": "A página ainda não pede um ficheiro. Prima o respetivo botão para adicionar um ficheiro primeiro."
+    }
   },
   "sight": {
     "title": "O que o seu assistente viu do seu ecrã",
@@ -16180,7 +16205,8 @@
     "mailTest": "Entra na caixa de correio agora, para receber e enviar. Nenhuma mensagem é enviada.",
     "browser": {
       "take": "Você clica e digita nesta página, para entrar, por exemplo. Bragnan espera enquanto isso.",
-      "giveBack": "Bragnan continua a partir da página como você a deixou."
+      "giveBack": "Bragnan continua a partir da página como você a deixou.",
+      "giveNothing": "A página deteta que não foi escolhido nenhum ficheiro. Para fornecer um, afinal, volte a premir o botão correspondente na página."
     },
     "askModel": "Envia sua mensagem novamente, para um modelo que consegue ver imagens.",
     "checks": {

@@ -28,7 +28,9 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 COPY services/browser/src/ ./src/
 COPY deploy/docker/sandbox-node-proxy.cjs /usr/local/lib/bragnan/node-proxy.cjs
-RUN chmod -R a+rX /opt/bragnan-browser /opt/browsers /usr/local/lib/bragnan
+# /files: what a person gives to a page they drive (ADR-0242). A volume of the container, gone with it.
+RUN chmod -R a+rX /opt/bragnan-browser /opt/browsers /usr/local/lib/bragnan \
+    && install -d -o 65534 -g 65534 -m 0700 /files
 USER 65534:65534
 WORKDIR /tmp
 # tini: the many processes of Chromium leave nothing behind.

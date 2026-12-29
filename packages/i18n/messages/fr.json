@@ -1917,7 +1917,12 @@
       "not_statement": "Ce fichier n’est pas un relevé bancaire que Bragnan peut lire.",
       "no_lines": "Aucune ligne n’a été comprise dans ce fichier.",
       "no_key": "La clé ne peut plus être lue depuis le coffre.",
-      "empty_key": "Cet élément ne contient aucune clé."
+      "empty_key": "Cet élément ne contient aucune clé.",
+      "browser_not_driven": "Vous n’avez plus le contrôle de la page. Reprenez-le, puis réessayez.",
+      "browser_file": "Ce fichier est vide ou n’est pas arrivé en entier. Choisissez-le à nouveau.",
+      "browser_too_large": "Les fichiers donnés à un navigateur prennent au maximum {$browserFilesGb} Go, tous ensemble.",
+      "browser_no_room": "Ce serveur n’a plus de place pour ce fichier. Libérez de l’espace, puis réessayez.",
+      "browser_over": "La page ne demande plus de fichier. Appuyez à nouveau sur son bouton."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -9597,9 +9602,29 @@
     "surface": "Page web : cliquez sur l’image, tapez au clavier",
     "picture": "Image de la page « {title} »",
     "type": "Taper dans la page",
-    "typeHint": "Va dans le champ sélectionné sur la page. Masqué pendant la saisie.",
+    "typeHint": "Va dans le champ sélectionné sur la page. Masqué pendant la saisie. Vous pouvez aussi coller directement dans la page.",
     "send": "Envoyer",
-    "privacy": "Ce que vous tapez va seulement à la page et n’est pas enregistré. Les mots de passe restent cachés à votre assistant."
+    "privacy": "Ce que vous tapez va seulement à la page et n’est pas enregistré. Les mots de passe restent cachés à votre assistant.",
+    "files": {
+      "asks": "{site} demande {multiple, select, true {des fichiers} other {un fichier}}",
+      "where": "Ce que vous choisissez va à {site}, et nulle part ailleurs.",
+      "device": "Choisir sur cet appareil",
+      "deviceHint": "Vous pouvez aussi déposer ou coller {multiple, select, true {des fichiers} other {un fichier}} sur la page.",
+      "stored": "Ou depuis vos Fichiers",
+      "storedPlaceholder": "Rechercher dans vos Fichiers",
+      "none": "Aucun fichier ne porte ce nom.",
+      "give": "Donner à la page",
+      "cancel": "Ne rien donner",
+      "sending": "Envoi de {name}…",
+      "progress": "{percent} envoyé",
+      "given": "Donné à {site}. Vérifiez sur la page qu’il est bien là.",
+      "limits": "Au maximum {$browserFilesGb} Go, et {$browserFilesAtOnce} fichiers à la fois.",
+      "one": "La page prend un fichier à la fois.",
+      "tooMany": "Au maximum {$browserFilesAtOnce} fichiers à la fois.",
+      "empty": "L’un d’eux est vide ou est un dossier. Choisissez des fichiers.",
+      "folder": "Cette page veut un dossier entier, qui ne peut pas être donné ici. Cherchez sur la page un moyen de choisir des fichiers à la place.",
+      "notAsked": "La page ne demande pas encore de fichier. Appuyez d’abord sur le bouton de la page qui ajoute un fichier."
+    }
   },
   "sight": {
     "title": "Ce que votre assistant a vu de votre écran",
@@ -16180,7 +16205,8 @@
     "mailTest": "Se connecte à la boîte maintenant, pour la réception et pour l’envoi. Aucun message n’est envoyé.",
     "browser": {
       "take": "Vous cliquez et tapez vous-même dans cette page, pour vous connecter par exemple. Bragnan attend pendant ce temps.",
-      "giveBack": "Bragnan continue à partir de la page telle que vous la laissez."
+      "giveBack": "Bragnan continue à partir de la page telle que vous la laissez.",
+      "giveNothing": "La page apprend qu’aucun fichier n’a été choisi. Pour en fournir un malgré tout, appuyez à nouveau sur son bouton dans la page."
     },
     "askModel": "Envoie de nouveau votre message, à un modèle qui sait regarder les images.",
     "checks": {

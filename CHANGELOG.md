@@ -25,6 +25,11 @@ its Conventional Commits.
   does it after the import, and writes on each card what became of it. Nothing is changed or deleted in the other service.
 - **From a server (SSH)** has the mark *Recommended*, with the reason; for ChatGPT, Claude and others that only give a file, the mark is on the file.
 
+### Your assistant's browser
+- **Give a page a file while you drive.** When a site asks for a photo, a video or a document, the live view says which site wants it, and you choose it on your
+  device or in your Files, 1 GB at most. It goes to that site, and is kept nowhere else. ([The browser](https://github.com/ndnci/bragnan/blob/main/docs/operations/sandbox.md))
+- **Paste in the page**, a text of any length or files, or drop files on it. Pasting did nothing before.
+
 ### Bragnan on your own computer
 - **The app for computers installs Bragnan on your PC**, with no server and no command: open it, choose **Install Bragnan on this computer**, tick what you want.
   On Windows it prepares the Linux it needs, goes on by itself after the restart, and keeps Bragnan on while the PC is. On Linux it asks for your password
