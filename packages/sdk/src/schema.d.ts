@@ -9067,8 +9067,9 @@ export interface paths {
          *     interleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,
          *     or all of it so far when `whole` is true, for a reader who comes in the middle of it. A `run.aloud` event of
          *     kind `said` takes what was written out of the answer: it was said before some actions. `thought.delta` events
-         *     are pieces of what the model thinks, which `run.aloud` of kind `thought` then says whole. The stream ends
-         *     after the terminal status.
+         *     are pieces of what the model thinks, which `run.aloud` of kind `thought` then says whole. `past` says that what
+         *     happened before follows (`read` is false), then that all of it was given (`read` is true): what comes next happens
+         *     now. The stream ends after the terminal status.
          */
         get: operations["streamRunEvents"];
         put?: never;

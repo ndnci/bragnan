@@ -2511,6 +2511,8 @@
       "nameHint": "Lämna tomt för att ta svarets titel.",
       "make": "Skapa appen"
     },
+    "awaits": "{count, plural, one {Något längre ner väntar på dig} other {# saker längre ner väntar på dig}}",
+    "goThere": "Gå dit",
     "none": "Denna förfrågan har inget svar.",
     "copy": {
       "label": "Kopiera svaret",

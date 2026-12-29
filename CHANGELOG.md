@@ -14,6 +14,8 @@ its Conventional Commits.
   rest of the work, and the card holds the answer alone.
 - An administrator can turn off what the model thinks, in Administration, Features.
 - When a request reaches one of its limits, each button now says what it does before you press it.
+- **An answer that waits for you says so at its top.** When a choice or a decision is further down a long answer, a line under its title says it, and leads there.
+- **Fixed:** a long request that was over seemed to start again when you opened it: beyond 500 steps, its end came 15 seconds after the rest.
 
 ### Links and sources
 - **Stay on a link of an answer to see where it leads**: the picture, the title, a few words and the true site. Several links one after another are now cards,
