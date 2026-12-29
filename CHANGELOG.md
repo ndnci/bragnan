@@ -27,6 +27,9 @@ its Conventional Commits.
 - **Fixed:** on a computer, an answer had almost no room while it was written when what Bragnan does was open above it. That now folds to its first line as long as the
   answer needs the room.
 
+### The app for computers
+- **Security:** on Linux, one message of another program could stop the app from hearing the others, or use up its memory (RUSTSEC-2026-0740).
+
 ## 0.26.0 — 2026-12-29
 
 ### Bragnan on your own computer
