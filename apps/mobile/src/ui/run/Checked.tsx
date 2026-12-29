@@ -98,7 +98,7 @@ function Points({ points }: { points: CheckPoint[] }) {
       accessibilityLabel={t("points")}
       style={[styles.points, { borderColor: theme.line, backgroundColor: theme.surface }]}
     >
-      {points.map((p) => {
+      {points.map((p, i) => {
         const state = p.holds === null ? "todo" : p.holds ? "holds" : "broken";
         const [icon, color]: [IconName, string] = {
           todo: ["point", theme.muted] as [IconName, string],
@@ -108,7 +108,7 @@ function Points({ points }: { points: CheckPoint[] }) {
         const why = [p.why, p.quote && t("quote", { quote: p.quote })].filter(Boolean).join(" ");
         return (
           <View
-            key={p.text}
+            key={i}
             accessible
             accessibilityLabel={`${p.text} ${t(`state.${state}`)}. ${why}`}
             style={styles.point}

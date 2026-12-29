@@ -69,8 +69,8 @@ function Result({ check }: { check: Check }) {
       {wrong.length > 0 && (
         <Alert color="orange" title={t("broken", { count: wrong.length })} className="w-full">
           <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
-            {wrong.map((p) => (
-              <li key={p.text}>
+            {wrong.map((p, i) => (
+              <li key={i}>
                 <Point point={p} />
               </li>
             ))}
@@ -101,11 +101,11 @@ function Points({ points, about }: { points: CheckPoint[]; about?: string }) {
   const t = useTranslations("selfCheck");
   const list = (
     <ul className="checked-points" aria-label={t("points")}>
-      {points.map((p) => {
+      {points.map((p, i) => {
         const state = p.holds === null ? "todo" : p.holds ? "holds" : "broken";
         const Icon = { todo: IconCircle, holds: IconCircleCheck, broken: IconCircleX }[state];
         return (
-          <li key={p.text} data-point={state}>
+          <li key={i} data-point={state}>
             <Icon size={17} stroke={1.8} aria-hidden="true" />
             <div className="min-w-0">
               <Point point={p} />

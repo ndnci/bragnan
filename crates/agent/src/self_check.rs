@@ -6,7 +6,7 @@
 //! is missing. Only those are corrected, and all are checked again, a few times at most. What is given is the best
 //! draft, with what still does not hold.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashSet};
 use std::fmt::Write as _;
 use std::time::Duration;
 
@@ -259,6 +259,7 @@ pub(crate) fn listed(answer: &str) -> Vec<Point> {
     let Some(Ok(found)) = inside(answer).map(serde_json::from_str::<Listed>) else {
         return Vec::new();
     };
+    let mut said = HashSet::new();
     found
         .points
         .into_iter()
@@ -272,7 +273,8 @@ pub(crate) fn listed(answer: &str) -> Vec<Point> {
                 .take(MOST_WORDS)
                 .collect(),
         })
-        .filter(|p| !p.text.is_empty())
+        // A point that is written twice is one.
+        .filter(|p| !p.text.is_empty() && said.insert(p.text.clone()))
         .take(MOST_POINTS)
         .collect()
 }
@@ -574,13 +576,15 @@ mod tests {
 
     #[test]
     fn the_points_are_short_and_few() {
-        let many = format!(
-            r#"Here: {{"points":[{}]}}"#,
-            [r#"{"text":" No\n pork. ","never":["Ham",""]}"#; 12].join(",")
-        );
+        let points: Vec<_> = (0..12)
+            .map(|n| format!(r#"{{"text":" No\n pork {n}. ","never":["Ham",""]}}"#))
+            .collect();
+        let many = format!(r#"Here: {{"points":[{}]}}"#, points.join(","));
         let points = listed(&many);
         assert_eq!(points.len(), MOST_POINTS);
-        assert_eq!(points[0], point("No pork.", &["ham"]));
+        assert_eq!(points[0], point("No pork 0.", &["ham"]));
         assert!(listed("I cannot.").is_empty());
+        let twice = r#"{"points": [{"text": "No pork.", "never": ["ham"]}, {"text": "No pork."}]}"#;
+        assert_eq!(listed(twice).len(), 1);
     }
 }
