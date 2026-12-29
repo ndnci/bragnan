@@ -39,6 +39,7 @@ import { DateTimeField, TimeField } from "../../DateField";
 import { Select } from "../../Select";
 import { PriorityIcon } from "../tasks/meta";
 import { TimeZoneSelect } from "../../TimeZoneSelect";
+import { PastLimits } from "./PastLimits";
 import { ServiceEvent, useServiceEvent } from "./ServiceEvent";
 import { followedFilter, ROW_ADDED, TableTrigger, VALUE_SET, type Followed } from "./TableTrigger";
 
@@ -135,6 +136,7 @@ export function AutomationEditor({
   const [action, setAction] = useState<Action>(a?.action ?? "create_task");
   const [prompt, setPrompt] = useState(str(cfg.prompt));
   const [onlyNew, setOnlyNew] = useState(cfg.only_new === true);
+  const [pastLimits, setPastLimits] = useState(cfg.past_limits !== false);
   const [title, setTitle] = useState(str(cfg.title));
   const [body, setBody] = useState(str(cfg.body) || str(cfg.notes));
   const [priority, setPriority] = useState(String(num(cfg.priority, action === "notify" ? 0 : 0)));
@@ -157,7 +159,7 @@ export function AutomationEditor({
   const definition = (): AutomationDefinition => {
     const config: Record<string, unknown> =
       action === "agent_run"
-        ? { prompt, ...(onlyNew ? { only_new: true } : {}) }
+        ? { prompt, ...(onlyNew ? { only_new: true } : {}), ...(pastLimits ? {} : { past_limits: false }) }
         : action === "create_task"
           ? {
               title,
@@ -496,6 +498,7 @@ export function AutomationEditor({
                 checked={onlyNew}
                 onChange={(e) => setOnlyNew(e.currentTarget.checked)}
               />
+              <PastLimits size="xs" on={pastLimits} onChange={setPastLimits} />
             </>
           ) : (
             <>

@@ -2154,7 +2154,9 @@
         "comment_about": "About these words",
         "comment": "Comment",
         "comment_answered": "Answers this comment",
-        "comment_settled": "Marks as settled"
+        "comment_settled": "Marks as settled",
+        "past_limits_on": "Goes on past the limits of one request",
+        "past_limits_off": "Stops at the limits of one request"
       },
       "oneByOne": "Answer one by one",
       "together": "Answer all at once ({count})",
@@ -2381,7 +2383,8 @@
       "no_progress": "Several actions in a row failed, so I stopped.",
       "time_limit": "I stopped at the time this request was given.",
       "request_budget": "I stopped at the budget this request was given.",
-      "cost_unknown": "I stopped: this request has a budget, and what its model costs is not known."
+      "cost_unknown": "I stopped: this request has a budget, and what its model costs is not known.",
+      "spending_limit": "I stopped before going over a spending limit."
     },
     "goOn": "Continue",
     "goOnLabel": "Ways to go on",
@@ -3386,7 +3389,7 @@
     "title": "When a request reaches a limit",
     "about": "The instance limits what one request may use: steps, actions, tokens and time. At a limit, a request waits for you with what it found. It can also go on by itself, so that long work ends without you.",
     "label": "Let a request go on by itself",
-    "help": "Each time, it may use as much again, so it can cost more. The budgets still stop it, and so does the time you gave it. After the last time it waits for you; an automation ends with what it has.",
+    "help": "Each time, it may use as much again, so it can cost more. The budgets still stop it, and so does the time you gave it. After the last time it waits for you; an automation ends with what it has. An automation and the morning brief have their own choice, in their settings.",
     "off": "No, it waits for me",
     "times": "{count, plural, one {Once per request} other {Up to # times per request}}",
     "capped": "An administrator allows {count, plural, one {it once} other {# times}} at most.",
@@ -4537,7 +4540,8 @@
       "stop": "Stop reminding me",
       "stopped": "No more reminders about this.",
       "start": "Remind me again"
-    }
+    },
+    "openRequest": "Open the request"
   },
   "notificationSettings": {
     "test": "Send a test",
@@ -4825,11 +4829,8 @@
       "title": "Run history",
       "empty": "No run yet.",
       "spent": "This month: {spent} of {budget}",
-      "when": "When",
       "cause": "Started by",
-      "status": "Result",
       "cost": "Cost",
-      "actions": "Actions",
       "retry": "Retry",
       "cancel": "Cancel",
       "causes": {
@@ -4889,7 +4890,9 @@
         "nothing": "nothing new",
         "notify": "notified you",
         "wake": "woke Bragnan"
-      }
+      },
+      "openRequest": "Open the request",
+      "goPast": "Let it go past the limits"
     },
     "byAgentInfo": "Your assistant created this automation. You can change or delete it like your own.",
     "pausedInfo": "It does not run until you turn it on again.",
@@ -5108,6 +5111,11 @@
       "offInfo": "{service} is turned off in My Bragnan, Other apps: nothing starts this automation until it is on again.",
       "noAnswer": "No answer from the service",
       "againInfo": "Bragnan asks again, less and less often, then pauses the automation and tells you."
+    },
+    "pastLimits": {
+      "label": "Go past the limits of one request",
+      "help": "At a limit of steps, actions, tokens or time, it goes on by itself, {count, plural, one {once more} other {up to # times}}, instead of stopping with what it has: nobody is there to give it more. Each time it may use as much again, so it can cost more. The budgets still stop it.",
+      "forbidden": "An administrator decided that no request goes on past a limit. It stops there, with what it has."
     }
   },
   "files": {
@@ -12974,8 +12982,8 @@
       "confirm_credential": "Says how a sign-up went: the new login stays in your vault if it worked, and is removed if the site refused it.",
       "create_automation": "Sets up something that happens without you: on a schedule, once at a date, when a task is created, completed or assigned, when you write certain words to Bragnan, or when something happens in a service you connected. It can then ask Bragnan something, add a task or notify you. You approve each automation before it starts.",
       "read_automation": "Reads one of your automations: its settings, its program, how its last runs ended, what they answered or printed, and the change that waits for your answer. It changes nothing.",
-      "change_automation": "Changes the name, the request, the time or the words of an automation, whether you hear only of what is new, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program and never accepts for you a change that Bragnan proposes.",
-      "set_morning_brief": "Sets the time and the days of your morning brief, what it looks at (calendar, tasks, reminders, email, the inbox of Bragnan) and what you want more, or pauses it. There is one for each person. You approve each change before it applies, and each brief is a request to your model. It never removes your brief or its history: you do it on its screen.",
+      "change_automation": "Changes the name, the request, the time or the words of an automation, whether you hear only of what is new, whether it goes past the limits of one request, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program and never accepts for you a change that Bragnan proposes.",
+      "set_morning_brief": "Sets the time and the days of your morning brief, what it looks at (calendar, tasks, reminders, email, the inbox of Bragnan), what you want more, and whether it goes past the limits of one request, or pauses it. There is one for each person. You approve each change before it applies, and each brief is a request to your model. It never removes your brief or its history: you do it on its screen.",
       "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. When it needs installed software, files that stay or more than a minute, it runs beside your workshop, which it can read and never change. You read the program and approve it before it ever runs.",
       "create_credential": "Prepares a new account on a site: makes a strong password on the server and keeps the login in your vault. The model never sees the password; it can only have it filled in on that site.",
       "create_reminder": "Reminds you of something at the time you give, once or every day, weekday, week or month. It arrives under Reminders, and on your phone and chats when they are connected.",
@@ -16458,7 +16466,9 @@
       "assistant": "Sends Bragnan what went wrong, so that it corrects this view.",
       "other": "Opens the screen where this is repaired."
     },
-    "tryBrowser": "Opens a blank page in this browser, to see that it starts and what the sites see of it."
+    "tryBrowser": "Opens a blank page in this browser, to see that it starts and what the sites see of it.",
+    "openStopped": "Read all it found before it stopped, and write there to ask for the rest.",
+    "goPast": "From its next run, it goes on by itself at a limit instead of stopping there. It can cost more. The budgets still stop it."
   },
   "selfCheck": {
     "title": "Check before answering",

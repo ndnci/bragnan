@@ -1,17 +1,20 @@
 "use client";
 
-import { Button, Table } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   useAutomationRunAction,
   useAutomationRuns,
   useBudgets,
+  useMe,
+  useSetAutomationPastLimits,
   type Automation,
   type AutomationRun,
 } from "@/lib/api";
+import { useUi } from "@/lib/store";
 import { formatMoney } from "@bragnan/client/money";
-import { InfoBadge } from "../../Explain";
+import { Explained, InfoBadge } from "../../Explain";
 import { FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { RepairRun } from "./Ask";
@@ -28,11 +31,17 @@ const COLORS: Record<AutomationRun["status"], string> = {
 /** The last runs of an automation: when, why, outcome and cost, with retry and cancel. */
 export function RunHistory({ automation: a }: { automation: Automation }) {
   const t = useTranslations("automations.history");
+  const tips = useTranslations("tips");
+  const stopped = useTranslations("run.stoppedAt");
   const format = useFormatter();
   const notify = useNotify();
   const runs = useAutomationRuns(a.id);
   const budgets = useBudgets();
   const act = useAutomationRunAction();
+  const past = useSetAutomationPastLimits();
+  const go = useUi((s) => s.go);
+  const most = useMe().data?.go_on_alone_most ?? 0;
+  const stops = (a.action_config as { past_limits?: boolean }).past_limits === false;
   const currency = budgets.data?.currency ?? "EUR";
   // A script run's output, read in a window of its own.
   const [log, setLog] = useState<AutomationRun | null>(null);
@@ -55,93 +64,117 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
       ) : runs.data.length === 0 ? (
         <Empty>{t("empty")}</Empty>
       ) : (
-        <Table.ScrollContainer minWidth={560}>
-          <Table verticalSpacing={6} horizontalSpacing="xs" fz="xs">
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th>{t("when")}</Table.Th>
-                <Table.Th>{t("cause")}</Table.Th>
-                <Table.Th>{t("status")}</Table.Th>
-                <Table.Th>{t("cost")}</Table.Th>
-                <Table.Th>
-                  <span className="sr-only">{t("actions")}</span>
-                </Table.Th>
-              </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-              {runs.data.map((r) => (
-                <Table.Tr key={r.id}>
-                  <Table.Td>
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          {runs.data.map((r) => (
+            <li
+              key={r.id}
+              className="flex flex-col gap-1.5 rounded-xl border border-line bg-surface px-3 py-2.5 text-xs"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <span className="flex min-w-0 flex-col">
+                  <b className="font-medium">
                     {format.dateTime(new Date(r.scheduled_for), {
                       dateStyle: "medium",
                       timeStyle: "short",
                       timeZone: a.timezone,
                     })}
-                  </Table.Td>
-                  <Table.Td>{t(`causes.${r.trigger}`)}</Table.Td>
-                  <Table.Td>
-                    <span className="flex flex-wrap items-center gap-2">
-                      <InfoBadge
-                        info={t(`statusesInfo.${r.status}`)}
-                        size="xs"
-                        variant="light"
-                        color={COLORS[r.status]}
-                      >
-                        {t(`statuses.${r.status}`)}
-                      </InfoBadge>
-                      {r.ending && r.status !== "failed" && (
-                        <span className="text-muted">{t(`endings.${r.ending}`)}</span>
-                      )}
-                      {r.error_code && (r.status !== "cancelled" || r.error_code === "not_approved") && (
-                        <span className="text-muted">
-                          {t.has(`errors.${r.error_code}`) ? t(`errors.${r.error_code}`) : r.error_code}
-                        </span>
-                      )}
-                      {r.log && (
-                        <Button size="compact-xs" variant="subtle" onClick={() => setLog(r)}>
-                          {t("log")}
-                        </Button>
-                      )}
+                  </b>
+                  <span className="flex flex-wrap gap-x-3 text-muted">
+                    <span>
+                      {t("cause")} <span className="text-ink">{t(`causes.${r.trigger}`)}</span>
                     </span>
-                  </Table.Td>
-                  <Table.Td>
-                    {r.cost_micros > 0 ? formatMoney(format, r.cost_micros, currency) : "—"}
-                  </Table.Td>
-                  <Table.Td>
-                    <span className="flex flex-wrap items-center justify-end gap-1">
-                      {r.status === "failed" && <RepairRun automation={a} run={r} />}
-                      {(r.status === "queued" || r.status === "running") && (
-                        <Button
-                          size="compact-xs"
-                          variant="default"
-                          loading={act.isPending}
-                          onClick={() =>
-                            act.mutate({ runId: r.id, action: "cancel" }, { onError: notify.error })
-                          }
-                        >
-                          {t("cancel")}
-                        </Button>
-                      )}
-                      {(r.status === "failed" || r.status === "skipped" || r.status === "cancelled") &&
-                        a.status === "active" && (
-                          <Button
-                            size="compact-xs"
-                            variant="default"
-                            loading={act.isPending}
-                            onClick={() =>
-                              act.mutate({ runId: r.id, action: "retry" }, { onError: notify.error })
-                            }
-                          >
-                            {t("retry")}
-                          </Button>
-                        )}
-                    </span>
-                  </Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
-        </Table.ScrollContainer>
+                    {r.cost_micros > 0 && (
+                      <span>
+                        {t("cost")}{" "}
+                        <span className="text-ink">{formatMoney(format, r.cost_micros, currency)}</span>
+                      </span>
+                    )}
+                  </span>
+                </span>
+                <InfoBadge
+                  info={t(`statusesInfo.${r.status}`)}
+                  size="xs"
+                  className="shrink-0"
+                  variant="light"
+                  // Done, but stopped at a limit before its end.
+                  color={r.status === "succeeded" && r.error_code ? "yellow" : COLORS[r.status]}
+                >
+                  {t(`statuses.${r.status}`)}
+                </InfoBadge>
+              </div>
+              {r.ending && r.status !== "failed" && (
+                <span className="text-muted">{t(`endings.${r.ending}`)}</span>
+              )}
+              {r.error_code && (r.status !== "cancelled" || r.error_code === "not_approved") && (
+                <span className="text-muted">
+                  {t.has(`errors.${r.error_code}`)
+                    ? t(`errors.${r.error_code}`)
+                    : stopped.has(r.error_code)
+                      ? stopped(r.error_code)
+                      : t("errors.failed")}
+                </span>
+              )}
+              <div className="flex flex-wrap items-center gap-1.5 empty:hidden">
+                {r.status === "failed" && <RepairRun automation={a} run={r} />}
+                {/* A limit stopped it before its end: what it found is in its request. */}
+                {r.status === "succeeded" && r.error_code && r.run_id && (
+                  <Explained info={tips("openStopped")}>
+                    <Button
+                      size="compact-xs"
+                      variant="light"
+                      onClick={() => go({ panel: null, request: r.run_id! })}
+                    >
+                      {t("openRequest")}
+                    </Button>
+                  </Explained>
+                )}
+                {r.status === "succeeded" && r.error_code && stops && most > 0 && (
+                  <Explained info={tips("goPast")}>
+                    <Button
+                      size="compact-xs"
+                      variant="default"
+                      loading={past.isPending}
+                      onClick={() =>
+                        past.mutate(
+                          { id: a.id, on: true },
+                          { onSuccess: () => notify.saved(), onError: notify.error },
+                        )
+                      }
+                    >
+                      {t("goPast")}
+                    </Button>
+                  </Explained>
+                )}
+                {(r.status === "queued" || r.status === "running") && (
+                  <Button
+                    size="compact-xs"
+                    variant="default"
+                    loading={act.isPending}
+                    onClick={() => act.mutate({ runId: r.id, action: "cancel" }, { onError: notify.error })}
+                  >
+                    {t("cancel")}
+                  </Button>
+                )}
+                {(r.status === "failed" || r.status === "skipped" || r.status === "cancelled") &&
+                  a.status === "active" && (
+                    <Button
+                      size="compact-xs"
+                      variant="default"
+                      loading={act.isPending}
+                      onClick={() => act.mutate({ runId: r.id, action: "retry" }, { onError: notify.error })}
+                    >
+                      {t("retry")}
+                    </Button>
+                  )}
+                {r.log && (
+                  <Button size="compact-xs" variant="subtle" onClick={() => setLog(r)}>
+                    {t("log")}
+                  </Button>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
       )}
       <FormModal
         opened={log !== null}

@@ -343,7 +343,9 @@
         "comment_about": "About these words",
         "comment": "Comment",
         "comment_answered": "Answers this comment",
-        "comment_settled": "Marks as settled"
+        "comment_settled": "Marks as settled",
+        "past_limits_on": "Goes on past the limits of one request",
+        "past_limits_off": "Stops at the limits of one request"
       },
       "inWords": "Say something else",
       "inWordsAbout": "Write in the message field what you want instead. What waits will not be done, and Bragnan goes on with your message. A message never allows anything: only the button does."
@@ -430,6 +432,7 @@
     },
     "inbox": {
       "delete": "Remove this notification",
+      "openRequest": "Open the request",
       "markRead": "Mark read",
       "alert": "Alert",
       "themes": {
@@ -2653,7 +2656,9 @@
         "comment_about": "À propos de ces mots",
         "comment": "Commentaire",
         "comment_answered": "Répond à ce commentaire",
-        "comment_settled": "Marque comme résolu"
+        "comment_settled": "Marque comme résolu",
+        "past_limits_on": "Continue au-delà des limites d’une demande",
+        "past_limits_off": "S’arrête aux limites d’une demande"
       },
       "inWords": "Dites autre chose",
       "inWordsAbout": "Écrivez dans le champ du message ce que vous voulez à la place. Ce qui est en attente ne sera pas fait, et Bragnan continue avec votre message. Un message n’autorise jamais rien : seul le bouton le fait."
@@ -2740,6 +2745,7 @@
     },
     "inbox": {
       "delete": "Retirer cette notification",
+      "openRequest": "Ouvrir la demande",
       "markRead": "Marquer comme lu",
       "alert": "Alerte",
       "themes": {
@@ -4963,7 +4969,9 @@
         "comment_about": "Acerca de estas palabras",
         "comment": "Comentario",
         "comment_answered": "Responde este comentario",
-        "comment_settled": "Marcar como resuelto"
+        "comment_settled": "Marcar como resuelto",
+        "past_limits_on": "Continúa más allá de los límites de una solicitud",
+        "past_limits_off": "Se detiene en los límites de una solicitud"
       },
       "inWords": "Decir otra cosa",
       "inWordsAbout": "Escribe en el campo del mensaje lo que quieres en su lugar. Lo que está esperando no se hará, y Bragnan continúa con tu mensaje. Un mensaje nunca permite nada: solo el botón lo hace."
@@ -5050,6 +5058,7 @@
     },
     "inbox": {
       "delete": "Quitar esta notificación",
+      "openRequest": "Abrir la solicitud",
       "markRead": "Marcar como leído",
       "alert": "Alerta",
       "themes": {
@@ -7273,7 +7282,9 @@
         "comment_about": "Riguardo a queste parole",
         "comment": "Commento",
         "comment_answered": "Risponde a questo commento",
-        "comment_settled": "Segna come risolto"
+        "comment_settled": "Segna come risolto",
+        "past_limits_on": "Prosegue oltre i limiti di una richiesta",
+        "past_limits_off": "Si ferma ai limiti di una richiesta"
       },
       "inWords": "Scrivi qualcos'altro",
       "inWordsAbout": "Scrivi nel campo del messaggio cosa vuoi invece. Ciò che è in attesa non verrà fatto, e Bragnan prosegue con il tuo messaggio. Un messaggio non consente mai nulla: solo il pulsante lo fa."
@@ -7360,6 +7371,7 @@
     },
     "inbox": {
       "delete": "Rimuovi questa notifica",
+      "openRequest": "Apri la richiesta",
       "markRead": "Segna come letto",
       "alert": "Avviso",
       "themes": {
@@ -9583,7 +9595,9 @@
         "comment_about": "Über diese Wörter",
         "comment": "Kommentar",
         "comment_answered": "Beantwortet diesen Kommentar",
-        "comment_settled": "Markiert als erledigt"
+        "comment_settled": "Markiert als erledigt",
+        "past_limits_on": "Geht über die Grenzen einer Anfrage hinaus",
+        "past_limits_off": "Stoppt an den Grenzen einer Anfrage"
       },
       "inWords": "Sag etwas anderes",
       "inWordsAbout": "Schreibe in das Nachrichtenfeld, was du stattdessen möchtest. Was wartet, wird nicht ausgeführt, und Bragnan fährt mit deiner Nachricht fort. Eine Nachricht erlaubt niemals etwas: Nur die Schaltfläche tut das."
@@ -9670,6 +9684,7 @@
     },
     "inbox": {
       "delete": "Diese Benachrichtigung entfernen",
+      "openRequest": "Die Anfrage öffnen",
       "markRead": "Als gelesen markieren",
       "alert": "Alarm",
       "themes": {
@@ -11893,7 +11908,9 @@
         "comment_about": "Over deze woorden",
         "comment": "Opmerking",
         "comment_answered": "Beantwoorden deze opmerking",
-        "comment_settled": "Markeren als afgehandeld"
+        "comment_settled": "Markeren als afgehandeld",
+        "past_limits_on": "Gaat verder voorbij de limieten van één verzoek",
+        "past_limits_off": "Stopt bij de limieten van één verzoek"
       },
       "inWords": "Zeg iets anders",
       "inWordsAbout": "Schrijf in het berichtveld wat je in plaats daarvan wilt. Wat wacht, zal niet worden gedaan, en Bragnan gaat verder met je bericht. Een bericht staat nooit iets toe: alleen de knop doet dat."
@@ -11980,6 +11997,7 @@
     },
     "inbox": {
       "delete": "Deze melding verwijderen",
+      "openRequest": "Het verzoek openen",
       "markRead": "Als gelezen markeren",
       "alert": "Melding",
       "themes": {
@@ -14203,7 +14221,9 @@
         "comment_about": "Sobre estas palavras",
         "comment": "Comentário",
         "comment_answered": "Responde a este comentário",
-        "comment_settled": "Marca como resolvido"
+        "comment_settled": "Marca como resolvido",
+        "past_limits_on": "Continua além dos limites de um pedido",
+        "past_limits_off": "Para nos limites de um pedido"
       },
       "inWords": "Diga outra coisa",
       "inWordsAbout": "Escreva no campo de mensagem o que quer em vez disso. O que está à espera não será feito, e Bragnan segue com a sua mensagem. Uma mensagem nunca permite nada: só o botão permite."
@@ -14290,6 +14310,7 @@
     },
     "inbox": {
       "delete": "Remover esta notificação",
+      "openRequest": "Abrir o pedido",
       "markRead": "Marcar como lida",
       "alert": "Alerta",
       "themes": {
@@ -16513,7 +16534,9 @@
         "comment_about": "Om dessa ord",
         "comment": "Kommentar",
         "comment_answered": "Besvarar denna kommentar",
-        "comment_settled": "Markera som avklarad"
+        "comment_settled": "Markera som avklarad",
+        "past_limits_on": "Fortsätter förbi gränserna för en förfrågan",
+        "past_limits_off": "Stannar vid gränserna för en förfrågan"
       },
       "inWords": "Säg något annat",
       "inWordsAbout": "Skriv i meddelandefältet vad du vill i stället. Det som väntar kommer inte att göras, och Bragnan går vidare med ditt meddelande. Ett meddelande tillåter aldrig något: bara knappen gör det."
@@ -16600,6 +16623,7 @@
     },
     "inbox": {
       "delete": "Ta bort denna avisering",
+      "openRequest": "Öppna förfrågan",
       "markRead": "Markera som läst",
       "alert": "Varning",
       "themes": {
@@ -18823,7 +18847,9 @@
         "comment_about": "Om disse ord",
         "comment": "Kommentar",
         "comment_answered": "Besvarer denne kommentar",
-        "comment_settled": "Marker som afsluttet"
+        "comment_settled": "Marker som afsluttet",
+        "past_limits_on": "Fortsætter forbi grænserne for én anmodning",
+        "past_limits_off": "Stopper ved grænserne for én anmodning"
       },
       "inWords": "Sig noget andet",
       "inWordsAbout": "Skriv i beskedfeltet, hvad du vil i stedet. Det, der venter, vil ikke blive gjort, og Bragnan går videre med din besked. En besked tillader aldrig noget: kun knappen gør."
@@ -18910,6 +18936,7 @@
     },
     "inbox": {
       "delete": "Fjern denne notifikation",
+      "openRequest": "Åbn anmodningen",
       "markRead": "Markér som læst",
       "alert": "Advarsel",
       "themes": {
@@ -21133,7 +21160,9 @@
         "comment_about": "Om disse ordene",
         "comment": "Kommentar",
         "comment_answered": "Svarer på denne kommentaren",
-        "comment_settled": "Marker som avsluttet"
+        "comment_settled": "Marker som avsluttet",
+        "past_limits_on": "Går forbi grensene for én forespørsel",
+        "past_limits_off": "Stopper ved grensene for én forespørsel"
       },
       "inWords": "Si noe annet",
       "inWordsAbout": "Skriv i meldingsfeltet hva du vil i stedet. Det som venter, vil ikke bli gjort, og Bragnan går videre med meldingen din. En melding tillater aldri noe: bare knappen gjør det."
@@ -21220,6 +21249,7 @@
     },
     "inbox": {
       "delete": "Fjern dette varselet",
+      "openRequest": "Åpne forespørselen",
       "markRead": "Marker som lest",
       "alert": "Varsel",
       "themes": {
@@ -23443,7 +23473,9 @@
         "comment_about": "Näistä sanoista",
         "comment": "Kommentti",
         "comment_answered": "Vastaa tähän kommenttiin",
-        "comment_settled": "Merkitse käsitellyksi"
+        "comment_settled": "Merkitse käsitellyksi",
+        "past_limits_on": "Jatkaa yhden pyynnön rajojen yli",
+        "past_limits_off": "Pysähtyy yhden pyynnön rajoille"
       },
       "inWords": "Sano jotain muuta",
       "inWordsAbout": "Kirjoita viestikenttään, mitä haluat sen sijaan. Odottavaa ei tehdä, ja Bragnan jatkaa viestilläsi. Viesti ei koskaan salli mitään: vain painike sallii."
@@ -23530,6 +23562,7 @@
     },
     "inbox": {
       "delete": "Poista tämä ilmoitus",
+      "openRequest": "Avaa pyyntö",
       "markRead": "Merkitse luetuksi",
       "alert": "Hälytys",
       "themes": {
@@ -25753,7 +25786,9 @@
         "comment_about": "关于这些词",
         "comment": "评论",
         "comment_answered": "回答此评论",
-        "comment_settled": "标记为已解决"
+        "comment_settled": "标记为已解决",
+        "past_limits_on": "超出单次请求的限制继续运行",
+        "past_limits_off": "在单次请求的限制处停止"
       },
       "inWords": "说点别的",
       "inWordsAbout": "请在消息栏中写明您希望改为做什么。等待中的事项将不会执行，Bragnan 会继续处理您的消息。消息本身从不授权任何操作：只有按钮才能授权。"
@@ -25840,6 +25875,7 @@
     },
     "inbox": {
       "delete": "删除此通知",
+      "openRequest": "打开请求",
       "markRead": "标为已读",
       "alert": "提醒",
       "themes": {
@@ -28063,7 +28099,9 @@
         "comment_about": "これらの言葉について",
         "comment": "コメント",
         "comment_answered": "このコメントに回答",
-        "comment_settled": "解決済みにする"
+        "comment_settled": "解決済みにする",
+        "past_limits_on": "1回のリクエストの上限を超えて続行する",
+        "past_limits_off": "1回のリクエストの上限で停止する"
       },
       "inWords": "別のことを言ってください",
       "inWordsAbout": "代わりにしたいことをメッセージ欄に書いてください。待機中のものは実行されず、Bragnanはあなたのメッセージで続行します。メッセージは決して何も許可しません。許可するのはボタンだけです。"
@@ -28150,6 +28188,7 @@
     },
     "inbox": {
       "delete": "この通知を削除する",
+      "openRequest": "リクエストを開く",
       "markRead": "既読にする",
       "alert": "アラート",
       "themes": {
@@ -30373,7 +30412,9 @@
         "comment_about": "이 단어들에 대하여",
         "comment": "댓글",
         "comment_answered": "이 댓글에 답변",
-        "comment_settled": "해결로 표시"
+        "comment_settled": "해결로 표시",
+        "past_limits_on": "한 요청의 한도를 넘어 계속 진행합니다",
+        "past_limits_off": "한 요청의 한도에서 멈춥니다"
       },
       "inWords": "다른 말을 하세요",
       "inWordsAbout": "메시지 필드에 대신 원하는 내용을 적으세요. 기다리던 일은 실행되지 않으며, Bragnan이 당신의 메시지로 계속 진행합니다. 메시지로는 아무것도 허용되지 않습니다. 오직 버튼만이 허용합니다."
@@ -30460,6 +30501,7 @@
     },
     "inbox": {
       "delete": "이 알림 삭제",
+      "openRequest": "요청 열기",
       "markRead": "읽음 표시",
       "alert": "알림",
       "themes": {
@@ -32683,7 +32725,9 @@
         "comment_about": "حول هذه الكلمات",
         "comment": "تعليق",
         "comment_answered": "إجابة على هذا التعليق",
-        "comment_settled": "وضع علامة كمُسوّى"
+        "comment_settled": "وضع علامة كمُسوّى",
+        "past_limits_on": "يستمر متجاوزًا حدود طلب واحد",
+        "past_limits_off": "يتوقف عند حدود طلب واحد"
       },
       "inWords": "قول شيء آخر",
       "inWordsAbout": "اكتب في حقل الرسالة ما تريده بدلاً من ذلك. ما ينتظر لن يُنفَّذ، ويمضي Bragnan برسالتك. الرسالة لا تسمح بأي شيء أبدًا: الزر وحده هو من يسمح."
@@ -32770,6 +32814,7 @@
     },
     "inbox": {
       "delete": "إزالة هذا الإشعار",
+      "openRequest": "فتح الطلب",
       "markRead": "تحديد كمقروء",
       "alert": "تنبيه",
       "themes": {
@@ -34993,7 +35038,9 @@
         "comment_about": "इन शब्दों के बारे में",
         "comment": "टिप्पणी",
         "comment_answered": "इस टिप्पणी का उत्तर देता है",
-        "comment_settled": "निपटाए गए के रूप में चिह्नित करें"
+        "comment_settled": "निपटाए गए के रूप में चिह्नित करें",
+        "past_limits_on": "एक अनुरोध की सीमाओं से आगे बढ़ता है",
+        "past_limits_off": "एक अनुरोध की सीमाओं पर रुक जाता है"
       },
       "inWords": "कुछ और कहें",
       "inWordsAbout": "संदेश फ़ील्ड में लिखें कि आप इसके बजाय क्या चाहते हैं। जो प्रतीक्षा में है वह नहीं किया जाएगा, और Bragnan आपके संदेश के साथ आगे बढ़ता है। एक संदेश कभी किसी चीज़ की अनुमति नहीं देता: केवल बटन ही अनुमति देता है।"
@@ -35080,6 +35127,7 @@
     },
     "inbox": {
       "delete": "यह सूचना हटाएं",
+      "openRequest": "अनुरोध खोलें",
       "markRead": "पढ़ा हुआ चिह्नित करें",
       "alert": "चेतावनी",
       "themes": {
@@ -37303,7 +37351,9 @@
         "comment_about": "Bu sözlər haqqında",
         "comment": "Şərh",
         "comment_answered": "Bu şərhə cavab verir",
-        "comment_settled": "Həll olunmuş kimi qeyd edir"
+        "comment_settled": "Həll olunmuş kimi qeyd edir",
+        "past_limits_on": "Bir sorğunun hüdudlarını aşaraq davam edir",
+        "past_limits_off": "Bir sorğunun hüdudlarında dayanır"
       },
       "inWords": "Başqa bir şey söyləyin",
       "inWordsAbout": "Mesaj sahəsinə əvəzinə nə istədiyinizi yazın. Gözləyən yerinə yetirilməyəcək və Bragnan sizin mesajınızla davam edir. Mesaj heç vaxt heç nəyə icazə vermir: yalnız düymə icazə verir."
@@ -37390,6 +37440,7 @@
     },
     "inbox": {
       "delete": "Bu bildirişi sil",
+      "openRequest": "Sorğunu aç",
       "markRead": "Oxunmuş kimi qeyd et",
       "alert": "Xəbərdarlıq",
       "themes": {
@@ -39613,7 +39664,9 @@
         "comment_about": "Այս բառերի մասին",
         "comment": "Մեկնաբանություն",
         "comment_answered": "Պատասխանում է այս մեկնաբանությանը",
-        "comment_settled": "Նշում է որպես լուծված"
+        "comment_settled": "Նշում է որպես լուծված",
+        "past_limits_on": "Անցնում է մեկ հարցումի սահմանափակումներից այն կողմ",
+        "past_limits_off": "Կանգ է առնում մեկ հարցումի սահմանափակումների հասնելիս"
       },
       "inWords": "Ասեք այլ բան",
       "inWordsAbout": "Հաղորդագրության դաշտում գրեք, թե փոխարենը ինչ եք ուզում։ Այն, ինչ սպասում է, չի կատարվի, և Bragnan-ը շարունակում է ձեր հաղորդագրությամբ։ Հաղորդագրությունը երբեք ոչինչ չի թույլատրում՝ միայն կոճակն է դա անում։"
@@ -39700,6 +39753,7 @@
     },
     "inbox": {
       "delete": "Հեռացնել այս ծանուցումը",
+      "openRequest": "Բացել հարցումը",
       "markRead": "Նշել կարդացած",
       "alert": "Զգուշացում",
       "themes": {
@@ -41923,7 +41977,9 @@
         "comment_about": "ამ სიტყვების შესახებ",
         "comment": "კომენტარი",
         "comment_answered": "პასუხობს ამ კომენტარს",
-        "comment_settled": "მონიშნავს როგორც მოგვარებულს"
+        "comment_settled": "მონიშნავს როგორც მოგვარებულს",
+        "past_limits_on": "ერთი მოთხოვნის ლიმიტებს სცდება",
+        "past_limits_off": "ერთი მოთხოვნის ლიმიტებზე ჩერდება"
       },
       "inWords": "სხვა რამის თქმა",
       "inWordsAbout": "შეტყობინების ველში დაწერეთ, რისი გაკეთება გსურთ ამის ნაცვლად. რაც ელოდება, არ შესრულდება და Bragnan თქვენი შეტყობინებით განაგრძობს. შეტყობინება არასოდეს არაფრის ნებას არ რთავს: მხოლოდ ღილაკი აკეთებს ამას."
@@ -42010,6 +42066,7 @@
     },
     "inbox": {
       "delete": "ამ შეტყობინების წაშლა",
+      "openRequest": "მოთხოვნის გახსნა",
       "markRead": "წაკითხულად მონიშვნა",
       "alert": "გაფრთხილება",
       "themes": {
@@ -44233,7 +44290,9 @@
         "comment_about": "Bu kelimeler hakkında",
         "comment": "Yorum",
         "comment_answered": "Bu yorumu yanıtlar",
-        "comment_settled": "Çözüldü olarak işaretler"
+        "comment_settled": "Çözüldü olarak işaretler",
+        "past_limits_on": "Tek bir isteğin sınırlarını aşarak devam eder",
+        "past_limits_off": "Tek bir isteğin sınırlarında durur"
       },
       "inWords": "Başka bir şey söyleyin",
       "inWordsAbout": "Mesaj alanına bunun yerine ne istediğinizi yazın. Bekleyen şey yapılmayacak ve Bragnan mesajınızla devam edecek. Bir mesaj hiçbir şeye izin vermez: yalnızca düğme izin verir."
@@ -44320,6 +44379,7 @@
     },
     "inbox": {
       "delete": "Bu bildirimi kaldır",
+      "openRequest": "İsteği aç",
       "markRead": "Okundu işaretle",
       "alert": "Uyarı",
       "themes": {
@@ -46543,7 +46603,9 @@
         "comment_about": "Об этих словах",
         "comment": "Комментарий",
         "comment_answered": "Ответить на этот комментарий",
-        "comment_settled": "Отметить как решённый"
+        "comment_settled": "Отметить как решённый",
+        "past_limits_on": "Продолжает работу за пределами лимитов одного запроса",
+        "past_limits_off": "Останавливается при достижении лимитов одного запроса"
       },
       "inWords": "Сказать что-то другое",
       "inWordsAbout": "Напишите в поле сообщения, что вы хотите вместо этого. То, что ждёт, выполнено не будет, и Bragnan продолжит с вашим сообщением. Сообщение никогда ничего не разрешает: только кнопка."
@@ -46630,6 +46692,7 @@
     },
     "inbox": {
       "delete": "Удалить это уведомление",
+      "openRequest": "Открыть запрос",
       "markRead": "Отметить прочитанным",
       "alert": "Оповещение",
       "themes": {
@@ -48853,7 +48916,9 @@
         "comment_about": "Про ці слова",
         "comment": "Коментар",
         "comment_answered": "Відповідає на цей коментар",
-        "comment_settled": "Позначити як вирішене"
+        "comment_settled": "Позначити як вирішене",
+        "past_limits_on": "Продовжує роботу, виходячи за ліміти одного запиту",
+        "past_limits_off": "Зупиняється на лімітах одного запиту"
       },
       "inWords": "Сказати щось інше",
       "inWordsAbout": "Напишіть у полі повідомлення, що ви хочете натомість. Те, що очікує, не буде виконано, і Bragnan продовжить із вашим повідомленням. Повідомлення ніколи нічого не дозволяє: лише кнопка."
@@ -48940,6 +49005,7 @@
     },
     "inbox": {
       "delete": "Видалити це сповіщення",
+      "openRequest": "Відкрити запит",
       "markRead": "Позначити прочитаним",
       "alert": "Попередження",
       "themes": {

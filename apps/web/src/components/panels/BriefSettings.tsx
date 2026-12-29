@@ -19,6 +19,7 @@ import { WEEKDAYS, type Weekday } from "@/lib/schedule";
 import { useUi } from "@/lib/store";
 import { TimeField } from "../DateField";
 import { DisabledReason, InfoBadge } from "../Explain";
+import { PastLimits } from "./automations/PastLimits";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 const SOURCES = ["calendar", "tasks", "reminders", "mail", "inbox"] as const;
@@ -43,7 +44,7 @@ export function BriefSettings({ onClose }: { onClose?: () => void }) {
   const b = brief.data.brief ?? null;
   return (
     <BriefForm
-      key={b ? `${b.automation_id}-${b.time}-${b.days}-${b.reads}-${b.words}` : "none"}
+      key={b ? `${b.automation_id}-${b.time}-${b.days}-${b.reads}-${b.words}-${b.past_limits}` : "none"}
       brief={b}
       hasMail={!!mail.data?.length}
       onClose={onClose}
@@ -77,6 +78,7 @@ function BriefForm({
     brief?.reads ?? (hasMail ? [...FIRST.reads, "mail"] : FIRST.reads),
   );
   const [words, setWords] = useState(brief?.words ?? FIRST.words);
+  const [pastLimits, setPastLimits] = useState(brief?.past_limits ?? true);
   const errors = fieldErrors(save.error, tc);
   const state = brief ? (brief.on ? "on" : "paused") : "off";
   const next =
@@ -93,7 +95,7 @@ function BriefForm({
 
   const submit = () =>
     save.mutate(
-      { time, days, reads, words: words.trim() || null },
+      { time, days, reads, words: words.trim() || null, past_limits: pastLimits },
       { onSuccess: () => notify.saved(brief ? undefined : t("turnedOn")), onError: notify.error },
     );
 
@@ -175,6 +177,7 @@ function BriefForm({
         onChange={(e) => setWords(e.currentTarget.value)}
         error={errors.words}
       />
+      <PastLimits on={pastLimits} onChange={setPastLimits} />
       <p className="m-0 text-xs text-muted">{t("cost")}</p>
       <div className="flex flex-wrap items-center gap-2">
         <Button loading={save.isPending} onClick={submit}>

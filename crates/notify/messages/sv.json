@@ -132,6 +132,35 @@
   "phone_title": "Din assistent frågar din telefon",
   "limit_title": "En förfrågan har nått sin gräns",
   "limit_body": "”{request}” är pausad med allt den hittade. Ge den mer, eller fråga efter vad den har hittills.",
+  "stopped": {
+    "at": {
+      "max_steps": "Jag stannade vid gränsen för steg i en förfrågan.",
+      "max_tool_calls": "Jag stannade vid gränsen för åtgärder i en förfrågan.",
+      "budget_exceeded": "Jag stannade vid gränsen för tokens i en förfrågan.",
+      "loop_detected": "Jag gick runt i cirklar, så jag stannade.",
+      "no_progress": "Flera åtgärder i rad misslyckades, så jag stannade.",
+      "time_limit": "Jag stannade vid den tid som denna förfrågan gavs.",
+      "request_budget": "Jag stannade vid budgeten som denna förfrågan gavs.",
+      "cost_unknown": "Jag stoppade: denna förfrågan har en budget, och vad dess modell kostar är inte känt."
+    },
+    "go_on": "Be mig att fortsätta om du behöver mer.",
+    "spending": "Jag stannade innan jag överskred en utgiftsgräns: {budget}. {raise}",
+    "budgets": {
+      "instance": "budgeten för den här instansen",
+      "workspace": "budgeten för det här utrymmet",
+      "agent": "budgeten för din assistent",
+      "role": "budgeten för din roll",
+      "request": "det högsta din roll tillåter en förfrågan att kosta",
+      "own": "din budget"
+    },
+    "periods": {
+      "day": "per dag",
+      "week": "per vecka",
+      "month": "per månad"
+    },
+    "raise_role": "En administratör kan höja den i Administration, Roller.",
+    "raise_own": "Den kan höjas i Min Bragnan, Budgetar."
+  },
   "api_title": "{name}: en anslutning väntar på ditt godkännande",
   "api_body": "Din assistent föreslår att ansluta den. Läs var din nyckel skulle gå, välj den, godkänn eller avböj.",
   "copy_title": "Kopian från {name} har fastnat",
@@ -141,6 +170,35 @@
   "script_body": "Läs det i Automatiseringar, tillsammans med webbplatserna det kan nå, och godkänn det eller inte.",
   "automation_proposal_title": "{name}: en förändring föreslås",
   "automation_list_gone": "Listan där den lägger sina uppgifter togs bort, så den misslyckas varje gång. Dess uppgifter kan istället gå till din inkorg.",
+  "automation": {
+    "failed": "Den här körningen misslyckades: {reason}.",
+    "failed_somehow": "Den här körningen misslyckades. Dess historik säger mer, och Bragnan kan reparera den därifrån.",
+    "budget": "Dess budget för månaden är förbrukad: den börjar om nästa månad, eller så snart du ger den mer.",
+    "paused": "Den misslyckades för många gånger i rad, så den är pausad. Reparera den eller återuppta den i Automatiseringar.",
+    "stopped": "Den stannade vid en gräns. Öppna förfrågan för att be om resten, eller låt den här automatiseringen gå förbi gränserna i dess inställningar.",
+    "reasons": {
+      "budget": "månadsbudget nådd",
+      "feature_off": "morgonbriefingen är avstängd på denna instans",
+      "rate_limited": "för många körningar denna timme",
+      "role": "din roll tillåter det inte längre",
+      "failed": "Bragnans körning misslyckades",
+      "not_approved": "program inte godkänt",
+      "script_error": "programmet stannade på ett fel",
+      "script_timeout": "programmet tog för lång tid",
+      "script_killed": "programmet använde för mycket minne",
+      "result_invalid": "dess resultat kunde inte läsas",
+      "wake_limit": "daglig gräns för uppvaknanden nådd",
+      "wake_not_allowed": "detta program får inte väcka Bragnan",
+      "internet_off": "sandlådan har ingen internetåtkomst",
+      "no_sandbox": "ingen kod-sandlåda på denna instans",
+      "no_workshop": "verkstaden är avstängd på den här instansen",
+      "interrupted": "servern stoppades innan den hann slutföras",
+      "sandbox_unavailable": "sandlådan kunde inte nås",
+      "script_invalid": "sandlådan avvisade programmet",
+      "forbidden": "inte tillåten på denna instans",
+      "state_too_large": "den behöll för mycket data"
+    }
+  },
   "nothing_new": "Inget nytt.",
   "views": {
     "yes": "Ja",

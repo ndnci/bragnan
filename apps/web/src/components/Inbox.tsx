@@ -28,7 +28,8 @@ import { useState, type ComponentType } from "react";
 import { confirmAction } from "./Confirm";
 import { ApprovalCard, type Asked } from "./run/ApprovalCard";
 import { ProposalCard } from "./run/Proposal";
-import { DisabledReason, InfoBadge, SubmitButton } from "./Explain";
+import { DisabledReason, Explained, InfoBadge, SubmitButton } from "./Explain";
+import { Markdown } from "./Markdown";
 import { FormActions, FormModal, useFormOpen } from "./FormModal";
 import { HabitProposals } from "./HabitProposals";
 import { ListSkeleton, useNotify } from "./panels/ui";
@@ -276,6 +277,7 @@ function DeliveryMark({ subject }: { subject: Subject }) {
 }
 
 function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; onLeave: () => void }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("inbox");
   const ago = useRelativeTime();
   const subjects = useSubjects(true);
@@ -350,7 +352,9 @@ function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; 
         ) : (
           <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("subjects.messages", { name })}>
             {inbox.data.items.map((n) => {
-              const about = n.subject as { kind?: string; id?: string; url?: string };
+              const about = n.subject as { kind?: string; id?: string; url?: string; run?: string };
+              // The name is at the top already.
+              const named = n.title.trim() === name.trim() && !!n.body;
               const kind = t.has(`kinds.${n.kind}`) ? t(`kinds.${n.kind}`) : n.kind;
               return (
                 <li
@@ -375,13 +379,32 @@ function SubjectView({ id, onBack, onLeave }: { id: string; onBack: () => void; 
                       <span className="block text-[11px] text-muted">
                         {kind} · {ago(n.created_at)}
                       </span>
-                      <span className="block text-sm">{n.title}</span>
-                      {n.body && (
+                      {!named && <span className="block text-sm">{n.title}</span>}
+                      {n.body && !n.markdown && (
                         <span className="block whitespace-pre-wrap break-words text-xs text-muted">
                           {n.body}
                         </span>
                       )}
                     </button>
+                    {n.body && n.markdown && (
+                      <Markdown source={n.body} className="mt-1 text-[13px] text-muted" />
+                    )}
+                    {about.run && (
+                      <Explained info={tips("openStopped")}>
+                        <Button
+                          size="compact-xs"
+                          variant="light"
+                          className="mt-2"
+                          onClick={() => {
+                            if (!n.read_at) markRead.mutate([n.id]);
+                            go({ panel: null, request: about.run! });
+                            onLeave();
+                          }}
+                        >
+                          {t("openRequest")}
+                        </Button>
+                      </Explained>
+                    )}
                     <WaitingReminder id={n.id} next={n.next_reminder_at} settled={n.settled} />
                   </div>
                   <Tooltip label={t("delete")}>

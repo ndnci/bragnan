@@ -132,6 +132,35 @@
   "phone_title": "Avustajasi kysyy puhelimeltasi",
   "limit_title": "Pyyntö saavutti rajansa",
   "limit_body": "”{request}” on keskeytetty kaikkien löytyneiden tulosten kanssa. Anna sille lisää, tai kysy, mitä se on tähän mennessä löytänyt.",
+  "stopped": {
+    "at": {
+      "max_steps": "Pysähdyin yhden pyynnön vaiheiden rajaan.",
+      "max_tool_calls": "Pysähdyin yhden pyynnön toimintojen rajaan.",
+      "budget_exceeded": "Pysähdyin yhden pyynnön tokenien rajaan.",
+      "loop_detected": "Kiersin kehää, joten pysähdyin.",
+      "no_progress": "Useat peräkkäiset toiminnot epäonnistuivat, joten pysähdyin.",
+      "time_limit": "Pysähdyin tälle pyynnölle annettuun aikaan.",
+      "request_budget": "Pysähdyin tälle pyynnölle annettuun budjettiin.",
+      "cost_unknown": "Pysähdyin: tällä pyynnöllä on budjetti, eikä sen mallin hintaa tiedetä."
+    },
+    "go_on": "Pyydä minua jatkamaan, jos tarvitset lisää.",
+    "spending": "Pysähdyin ennen kulutusrajan ylittämistä: {budget}. {raise}",
+    "budgets": {
+      "instance": "tämän instanssin budjetti",
+      "workspace": "tämän tilan budjetti",
+      "agent": "avustajasi budjetti",
+      "role": "roolisi budjetti",
+      "request": "enimmäismäärä, jonka roolisi sallii yhden pyynnön maksavan",
+      "own": "budjettisi"
+    },
+    "periods": {
+      "day": "päivässä",
+      "week": "viikossa",
+      "month": "kuukaudessa"
+    },
+    "raise_role": "Järjestelmänvalvoja voi korottaa sitä kohdassa Hallinta, Roolit.",
+    "raise_own": "Sitä voi korottaa kohdassa Oma Bragnan, Budjetit."
+  },
   "api_title": "{name}: yhteys odottaa hyväksyntääsi",
   "api_body": "Avustajasi ehdottaa yhteyden muodostamista. Lue, minne avaimesi menisi, valitse se ja hyväksy tai hylkää.",
   "copy_title": "Kopio kohteesta {name} on jumissa",
@@ -141,6 +170,35 @@
   "script_body": "Lue se kohdasta Automaatiot, yhdessä sivustojen kanssa, joihin se voi päästä, ja hyväksy tai hylkää se.",
   "automation_proposal_title": "{name}: muutosta ehdotetaan",
   "automation_list_gone": "Lista, johon se laittaa tehtävänsä, poistettiin, joten se epäonnistuu joka kerta. Sen tehtävät voivat mennä sen sijaan saapuneisiisi.",
+  "automation": {
+    "failed": "Tämä ajo epäonnistui: {reason}.",
+    "failed_somehow": "Tämä ajo epäonnistui. Sen historia kertoo enemmän, ja Bragnan voi korjata sen sieltä.",
+    "budget": "Sen kuukausibudjetti on käytetty: se uusiutuu ensi kuussa tai heti, kun annat sille lisää.",
+    "paused": "Se epäonnistui liian monta kertaa peräkkäin, joten se on pidossa. Korjaa se tai jatka sitä kohdassa Automaatiot.",
+    "stopped": "Se pysähtyi rajaan. Avaa pyyntö ja pyydä loput, tai anna tämän automaation ylittää asetustensa rajat.",
+    "reasons": {
+      "budget": "kuukausibudjetti saavutettu",
+      "feature_off": "aamukatsaus on poistettu käytöstä tässä instanssissa",
+      "rate_limited": "liian monta suoritusta tällä tunnilla",
+      "role": "roolisi ei enää salli sitä",
+      "failed": "Bragnanin suoritus epäonnistui",
+      "not_approved": "ohjelmaa ei hyväksytty",
+      "script_error": "ohjelma pysähtyi virheeseen",
+      "script_timeout": "ohjelma kesti liian kauan",
+      "script_killed": "ohjelma käytti liikaa muistia",
+      "result_invalid": "sen tulosta ei voitu lukea",
+      "wake_limit": "päivittäinen herätysraja saavutettu",
+      "wake_not_allowed": "tämä ohjelma ei saa herättää Bragnania",
+      "internet_off": "hiekkalaatikolla ei ole internetyhteyttä",
+      "no_sandbox": "tässä instanssissa ei ole koodihiekkalaatikkoa",
+      "no_workshop": "verstas on poistettu käytöstä tässä instanssissa",
+      "interrupted": "palvelin pysähtyi ennen sen päättymistä",
+      "sandbox_unavailable": "hiekkalaatikkoon ei saatu yhteyttä",
+      "script_invalid": "hiekkalaatikko hylkäsi ohjelman",
+      "forbidden": "ei sallittu tässä instanssissa",
+      "state_too_large": "se säilytti liikaa dataa"
+    }
+  },
   "nothing_new": "Ei mitään uutta.",
   "views": {
     "yes": "Kyllä",

@@ -1854,14 +1854,26 @@ pub async fn went_well(db: &Db, scope: Scope, id: Uuid) -> Result<bool, Error> {
     .map_err(db_err)
 }
 
-/// How many times a request of this person may go on by itself at a limit of the instance: what they chose,
-/// as far as the instance lets them (ADR-0223).
-pub async fn goes_on_alone(db: &Db, scope: Scope, most: u16) -> Result<i16, Error> {
+/// How many times this request may go on by itself at a limit of the instance: what its person chose, as far
+/// as the instance lets them (ADR-0223). One an automation started goes on as often as the instance allows,
+/// unless its person turned that off for it: nobody is there to give it more.
+pub async fn goes_on_alone(db: &Db, scope: Scope, id: Uuid, most: u16) -> Result<i16, Error> {
     if most == 0 {
         return Ok(0);
     }
     let mut tx = db.scoped(scope).await?;
-    let wanted = bragnan_identity::profile::preferences(&mut tx).await?.go_on_alone;
+    let config: Option<serde_json::Value> = sqlx::query_scalar(
+        "SELECT a.action_config FROM runs r JOIN automations a ON a.id = r.automation_id WHERE r.id = $1",
+    )
+    .bind(id)
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let wanted = match config {
+        Some(c) if bragnan_automations::care::past_limits(&c) => i32::from(most),
+        Some(_) => 0,
+        None => bragnan_identity::profile::preferences(&mut tx).await?.go_on_alone,
+    };
     tx.commit().await.map_err(db_err)?;
     Ok(i16::try_from(wanted.clamp(0, i32::from(most))).unwrap_or(0))
 }

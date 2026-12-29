@@ -3,6 +3,7 @@
 //! the languages of the interface. Everything else is localized by the clients.
 
 use serde::Deserialize;
+use std::collections::BTreeMap;
 use std::sync::LazyLock;
 
 #[derive(Deserialize)]
@@ -216,6 +217,10 @@ pub struct Texts {
     pub limit_title: &'static str,
     /// `{request}`: the start of what was asked.
     pub limit_body: &'static str,
+    /// What is answered when a request stopped before its end and its model said nothing (ADR-0244).
+    pub stopped: StoppedTexts,
+    /// What is told of the runs of an automation, besides their answers.
+    pub automation: AutomationTexts,
     /// The words of the views of an answer, where it is written as text (ADR-0093).
     pub views: bragnan_views::Words,
     /// What the assistant says in chat apps (ADR-0101).
@@ -263,6 +268,73 @@ pub struct Texts {
 pub struct FileTexts {
     pub made_folder: &'static str,
     pub sent_folder: &'static str,
+}
+
+/// A request that stopped before its end, for a person who reads it in any app.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StoppedTexts {
+    /// Why, by the reason kept with the request (`max_steps`, `budget_exceeded`…).
+    pub at: BTreeMap<&'static str, &'static str>,
+    /// After it.
+    pub go_on: &'static str,
+    /// `{budget}`, `{raise}`
+    pub spending: &'static str,
+    /// Whose budget it is: `instance`, `workspace`, `agent`, `role`, `request`, `own`.
+    pub budgets: BTreeMap<&'static str, &'static str>,
+    /// `day`, `week`, `month`.
+    pub periods: BTreeMap<&'static str, &'static str>,
+    /// Who can raise it, and where.
+    pub raise_role: &'static str,
+    pub raise_own: &'static str,
+}
+
+impl StoppedTexts {
+    /// Why it stopped, and that it can go on. None: a reason that is not a stop.
+    pub fn why(&self, reason: &str) -> Option<String> {
+        Some(format!("{} {}", self.at.get(reason)?, self.go_on))
+    }
+
+    /// A budget that would be passed. `scope`: whose it is; `period`: what it is for.
+    pub fn over(&self, scope: &str, period: &str) -> String {
+        let whose = self.budgets.get(scope).or_else(|| self.budgets.get("own"));
+        let whose = whose.copied().unwrap_or_default();
+        let budget = match self.periods.get(period) {
+            Some(p) if scope != "request" => format!("{whose} ({p})"),
+            _ => whose.to_owned(),
+        };
+        let raise = match scope {
+            "role" | "request" => self.raise_role,
+            _ => self.raise_own,
+        };
+        fill(self.spending, &[("budget", &budget), ("raise", raise)])
+    }
+}
+
+/// What is told of an automation by itself, wherever it is read: a chat app shows no name for a kind of
+/// message, as the inbox does.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AutomationTexts {
+    /// `{reason}`
+    pub failed: &'static str,
+    /// The same for a reason that has no words.
+    pub failed_somehow: &'static str,
+    pub budget: &'static str,
+    pub paused: &'static str,
+    /// After the answer of a run that a limit stopped.
+    pub stopped: &'static str,
+    /// Why a run failed, by its code.
+    pub reasons: BTreeMap<&'static str, &'static str>,
+}
+
+impl AutomationTexts {
+    pub fn why(&self, code: &str) -> String {
+        match self.reasons.get(code) {
+            Some(reason) => fill(self.failed, &[("reason", reason)]),
+            None => self.failed_somehow.to_owned(),
+        }
+    }
 }
 
 /// What the assistant is asked when it does a task by itself (ADR-0163): the request of the person, in their
@@ -587,6 +659,12 @@ mod tests {
                     v["chat"].clone(),
                     v["brief"].clone(),
                     v["task"].clone(),
+                    v["stopped"].clone(),
+                    v["stopped"]["at"].clone(),
+                    v["stopped"]["budgets"].clone(),
+                    v["stopped"]["periods"].clone(),
+                    v["automation"].clone(),
+                    v["automation"]["reasons"].clone(),
                     v["chat"]["commands"].clone(),
                 ]
             };
@@ -625,5 +703,27 @@ mod tests {
         assert_eq!(theme_name("en", "reminders"), "Reminders");
         assert_eq!(theme_name("fr", "approvals"), "En attente de vous");
         assert_eq!(theme_name("en", "nope"), "Other");
+    }
+
+    #[test]
+    fn a_stop_and_a_failure_are_said_in_words() {
+        let t = &texts("en").stopped;
+        assert_eq!(
+            t.why("budget_exceeded").unwrap(),
+            "I stopped at the limit of tokens for one request. Ask me to go on if you need more."
+        );
+        assert_eq!(t.why("concluded"), None);
+        assert_eq!(
+            t.over("role", "month"),
+            "I stopped before going over a spending limit: the budget of your role (per month). An administrator can \
+             raise it in Administration, Roles."
+        );
+        assert!(t.over("someone", "ever").contains("limit: your budget. It can"));
+        let t = &texts("en").automation;
+        assert_eq!(
+            t.why("script_timeout"),
+            "This run failed: the program took too long."
+        );
+        assert_eq!(t.why("provider_error"), t.failed_somehow);
     }
 }

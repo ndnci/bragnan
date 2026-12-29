@@ -132,6 +132,35 @@
   "phone_title": "Je assistent vraagt je telefoon",
   "limit_title": "Een verzoek heeft zijn limiet bereikt",
   "limit_body": "“{request}” is gepauzeerd met alles wat het heeft gevonden. Geef het meer, of vraag om wat het tot nu toe heeft.",
+  "stopped": {
+    "at": {
+      "max_steps": "Ik ben gestopt bij de limiet van stappen voor één aanvraag.",
+      "max_tool_calls": "Ik ben gestopt bij de limiet van acties voor één aanvraag.",
+      "budget_exceeded": "Ik ben gestopt bij de limiet van tokens voor één aanvraag.",
+      "loop_detected": "Ik draaide in een kringetje rond en ben daarom gestopt.",
+      "no_progress": "Meerdere acties op rij zijn mislukt, daarom ben ik gestopt.",
+      "time_limit": "Ik stopte op de tijd die dit verzoek kreeg.",
+      "request_budget": "Ik stopte op het budget dat dit verzoek kreeg.",
+      "cost_unknown": "Ik ben gestopt: dit verzoek heeft een budget, maar wat het model kost is niet bekend."
+    },
+    "go_on": "Vraag me om verder te gaan als je meer nodig hebt.",
+    "spending": "Ik ben gestopt voordat ik een bestedingslimiet zou overschrijden: {budget}. {raise}",
+    "budgets": {
+      "instance": "het budget van deze instantie",
+      "workspace": "het budget van deze ruimte",
+      "agent": "het budget van je assistent",
+      "role": "het budget van je rol",
+      "request": "het maximale dat je rol één verzoek laat kosten",
+      "own": "je budget"
+    },
+    "periods": {
+      "day": "per dag",
+      "week": "per week",
+      "month": "per maand"
+    },
+    "raise_role": "Een beheerder kan het verhogen in Beheer, Rollen.",
+    "raise_own": "Het kan worden verhoogd in Mijn Bragnan, Budgetten."
+  },
   "api_title": "{name}: een verbinding wacht op jouw goedkeuring",
   "api_body": "Je assistent stelt voor om het te verbinden. Lees waar je sleutel naartoe zou gaan, kies deze en keur goed of wijs af.",
   "copy_title": "De kopie van {name} is vastgelopen",
@@ -141,6 +170,35 @@
   "script_body": "Lees het in Automatiseringen, met de sites die het kan bereiken, en keur het vervolgens goed of af.",
   "automation_proposal_title": "{name}: er wordt een wijziging voorgesteld",
   "automation_list_gone": "De lijst waar het zijn taken in plaatst is verwijderd, waardoor het elke keer mislukt. Zijn taken kunnen in plaats daarvan naar jouw inbox gaan.",
+  "automation": {
+    "failed": "Deze uitvoering is mislukt: {reason}.",
+    "failed_somehow": "Deze uitvoering is mislukt. De geschiedenis ervan bevat meer informatie, en Bragnan kan deze van daaruit repareren.",
+    "budget": "Het budget voor de maand is op: het begint volgende maand opnieuw, of zodra je het meer geeft.",
+    "paused": "Het is te vaak achter elkaar mislukt, dus het is gepauzeerd. Repareer het of hervat het in Automatiseringen.",
+    "stopped": "Het is gestopt bij een limiet. Open het verzoek om de rest aan te vragen, of laat deze automatisering de limieten in de instellingen overschrijden.",
+    "reasons": {
+      "budget": "maandelijks budget bereikt",
+      "feature_off": "de ochtendbriefing is uitgeschakeld op deze instantie",
+      "rate_limited": "te veel uitvoeringen dit uur",
+      "role": "je rol staat het niet langer toe",
+      "failed": "Bragnan's uitvoering mislukt",
+      "not_approved": "programma niet goedgekeurd",
+      "script_error": "het programma stopte vanwege een fout",
+      "script_timeout": "het programma duurde te lang",
+      "script_killed": "het programma gebruikte te veel geheugen",
+      "result_invalid": "het resultaat kon niet worden gelezen",
+      "wake_limit": "dagelijkse limiet van wekkingen bereikt",
+      "wake_not_allowed": "dit programma mag Bragnan niet wekken",
+      "internet_off": "de sandbox heeft geen internettoegang",
+      "no_sandbox": "geen code-sandbox op deze instantie",
+      "no_workshop": "de werkplaats is uitgeschakeld op deze instantie",
+      "interrupted": "de server is gestopt voordat het einde was bereikt",
+      "sandbox_unavailable": "de sandbox kon niet worden bereikt",
+      "script_invalid": "de sandbox weigerde het programma",
+      "forbidden": "niet toegestaan op deze instantie",
+      "state_too_large": "het bewaarde te veel gegevens"
+    }
+  },
   "nothing_new": "Niets nieuws.",
   "views": {
     "yes": "Ja",
