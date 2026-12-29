@@ -162,6 +162,7 @@ export type NewProvider = {
   allow_private?: boolean;
   /** Save without reaching it first (a server of one's own only): it may be switched off. */
   skip_test?: boolean;
+  names_app?: boolean;
 };
 
 /** Connecting, changing or removing a provider may also change what creates images and sounds. */
