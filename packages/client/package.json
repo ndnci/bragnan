@@ -37,6 +37,7 @@
     "./capital": "./src/capital.ts",
     "./cards": "./src/cards.ts",
     "./changes": "./src/changes.ts",
+    "./copies": "./src/copies.ts",
     "./map": "./src/map.ts",
     "./media": "./src/media.ts",
     "./money": "./src/money.ts",

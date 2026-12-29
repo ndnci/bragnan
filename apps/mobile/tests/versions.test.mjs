@@ -4,6 +4,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { join } from "node:path";
 import { test } from "node:test";
 
 const require = createRequire(import.meta.url);
@@ -33,4 +34,13 @@ test("store builds use the tools of the repository", () => {
   const { node, pnpm } = require("../eas.json").build.base;
   assert.equal(`pnpm@${pnpm}`, require("../../../package.json").packageManager);
   assert.equal(node.split(".")[0], readFileSync(new URL("../../../.nvmrc", import.meta.url), "utf8").trim());
+});
+
+test("a newer version is a newer build for the phone and the stores", () => {
+  // As Expo reads it.
+  const { exp: config } = require("expo/config").getConfig(join(import.meta.dirname, ".."));
+  const [major, minor, patch] = config.version.replace(/-.*$/, "").split(".").map(Number);
+  assert.ok(minor < 100 && patch < 100);
+  assert.equal(config.android.versionCode, major * 100_000 + minor * 1_000 + patch * 10);
+  assert.equal(config.ios.buildNumber, String(config.android.versionCode));
 });

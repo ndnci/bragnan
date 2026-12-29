@@ -8,6 +8,7 @@ pub mod calendar_jobs;
 pub mod call_jobs;
 pub mod chat_jobs;
 pub mod contact_jobs;
+pub mod copy_jobs;
 pub mod disk_jobs;
 pub mod file_jobs;
 pub mod github_jobs;

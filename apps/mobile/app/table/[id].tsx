@@ -4,13 +4,16 @@ import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-n
 import { Stack, useLocalSearchParams } from "expo-router";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
+import { ofTable } from "@bragnan/client/copies";
 import { unwrap, type Schemas } from "@bragnan/sdk";
+import { useCopies } from "@/copies";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { Button, Field as TextField, Note, Notice, Screen } from "@/ui/kit";
 import { Pick } from "@/ui/Pick";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { inkOf, isEmpty, titleField, useWords, type Field, type Labels, type Row } from "@/ui/tables/cells";
+import { CopyState } from "@/ui/tables/CopyState";
 import { RowForm } from "@/ui/tables/RowForm";
 import { mix, useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
@@ -56,6 +59,7 @@ export default function Table() {
     placeholderData: keepPreviousData,
     queryFn: () => unwrap(api.POST("/api/v1/tables/{id}/rows/find", { params: { path: { id } }, body })),
   });
+  const copy = ofTable(useCopies().data, id);
   const labels: Labels = rows.data?.labels ?? {};
   const title = <Stack.Screen options={{ title: table.data?.name ?? "" }} />;
 
@@ -94,6 +98,7 @@ export default function Table() {
       }
     >
       {title}
+      {copy && <CopyState of={copy} />}
       <TextField label={t("search")} value={typed} onChangeText={setTyped} returnKeyType="search" />
       {stage && (
         <>

@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Este navegador não pode gravar o microfone.",
       "denied": "O acesso ao microfone está bloqueado. Permita-o nas definições do site do seu navegador para falar.",
-      "unavailable": "Nenhum microfone pôde ser usado."
+      "unavailable": "Nenhum microfone pôde ser usado.",
+      "recognition": "O reconhecimento de fala deste navegador está desativado. Num iPhone ou iPad, ative o Ditado em Definições, Geral, Teclado e tente novamente."
     },
     "empty": "Escreva algo ou anexe um ficheiro primeiro.",
     "tooLong": "Uma mensagem tem no máximo {max, number} caracteres: encurte-a em {over, number}.",
@@ -234,6 +235,10 @@
       "cancel": "Cancelar entrada de voz",
       "elapsed": "Tempo gasto a ouvir",
       "nothing": "Nada foi ouvido. Verifique o microfone e tente novamente.",
+      "opening": "O microfone ainda não foi aberto. Se o seu dispositivo pedir, permita. Caso contrário, comece novamente.",
+      "quiet": "Nada foi entendido ainda. Fale um pouco mais perto do microfone ou comece novamente.",
+      "again": "Começar novamente",
+      "againInfo": "Fecha o microfone e abre-o mais uma vez. O que já foi entendido é mantido.",
       "failed": "O reconhecimento de fala do navegador não respondeu. Tente novamente, ou escolha outra voz em Definições."
     },
     "more": "Modelo, pesquisa aprofundada, orçamento…",
@@ -252,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Ainda não disponível nesta versão",
     "unavailableBody": "Este módulo faz parte do Bragnan e está a ser implementado. Nada aqui é simulado.",
-    "backTo": "Voltar para {screen}"
+    "backTo": "Voltar para {screen}",
+    "notLoaded": {
+      "offlineTitle": "Este ecrã precisa da ligação",
+      "offlineBody": "Este dispositivo guarda os pedidos, as tarefas, o calendário, as automações e os nomes dos ficheiros. Este ecrã abre sozinho assim que a ligação voltar.",
+      "title": "Este ecrã não carregou",
+      "body": "Os ficheiros dele não vieram do servidor. A ligação pode ter sido interrompida por um momento, ou o Bragnan acabou de ser atualizado.",
+      "retry": "Tentar novamente"
+    }
   },
   "setup": {
     "title": "Bem-vindo ao Bragnan",
@@ -1187,6 +1199,12 @@
     "pointer": {
       "label": "Ponteiro com luz",
       "help": "O próprio ponteiro do Bragnan, com uma luz suave ao redor. Apenas neste dispositivo."
+    },
+    "offline": {
+      "label": "Abrir sem ligação",
+      "help": "Este dispositivo guarda a aplicação e uma cópia do que lê: os seus últimos pedidos e as respetivas respostas, tarefas, notificações, calendário e os nomes dos seus ficheiros, durante {$offlineDays} dias. Também abre mais depressa. Nunca o seu cofre, o seu banco, os seus dados de saúde ou os seus pedidos privados. Tudo é eliminado quando termina sessão. Deixe-o desativado num computador que outras pessoas utilizem.",
+      "off": "Um administrador desativou isto para todos neste Bragnan.",
+      "unable": "Este navegador não consegue abrir o Bragnan sozinho: precisa de um endereço em https e de um navegador recente."
     },
     "hologram": {
       "label": "Holograma acima da esfera",
@@ -2136,7 +2154,9 @@
         "comment_about": "Sobre estas palavras",
         "comment": "Comentário",
         "comment_answered": "Responde a este comentário",
-        "comment_settled": "Marca como resolvido"
+        "comment_settled": "Marca como resolvido",
+        "past_limits_on": "Continua além dos limites de um pedido",
+        "past_limits_off": "Para nos limites de um pedido"
       },
       "oneByOne": "Responder um por um",
       "together": "Responder todos de uma vez ({count})",
@@ -2363,7 +2383,8 @@
       "no_progress": "Várias ações seguidas falharam, por isso parei.",
       "time_limit": "Parei no tempo estipulado para este pedido.",
       "request_budget": "Parei no orçamento estipulado para este pedido.",
-      "cost_unknown": "Parei: este pedido tem um orçamento, mas o custo do seu modelo não é conhecido."
+      "cost_unknown": "Parei: este pedido tem um orçamento, mas o custo do seu modelo não é conhecido.",
+      "spending_limit": "Parei antes de ultrapassar um limite de gastos."
     },
     "goOn": "Continuar",
     "goOnLabel": "Formas de continuar",
@@ -3368,7 +3389,7 @@
     "title": "Quando um pedido atinge um limite",
     "about": "A instância limita o que um pedido pode usar: etapas, ações, tokens e tempo. Ao atingir um limite, o pedido espera por si com o que encontrou. Também pode prosseguir sozinho, para que trabalhos longos terminem sem si.",
     "label": "Deixar um pedido prosseguir sozinho",
-    "help": "Cada vez, pode usar a mesma quantidade novamente, pelo que pode custar mais. Os orçamentos ainda o param, assim como o tempo que lhe deu. Após a última vez, espera por si; uma automação termina com o que tem.",
+    "help": "A cada vez, pode usar outra vez a mesma quantidade, por isso pode custar mais. Os orçamentos continuam a pará-lo, e também o tempo que lhe deu. Depois da última vez, espera por si; uma automação termina com o que tem. Uma automação e o resumo matinal têm a sua própria escolha, nas suas definições.",
     "off": "Não, espera por mim",
     "times": "{count, plural, one {Uma vez por pedido} other {Até # vezes por pedido}}",
     "capped": "Um administrador permite {count, plural, one {apenas uma vez} other {# vezes}} no máximo.",
@@ -4519,7 +4540,8 @@
       "stop": "Deixar de me lembrar",
       "stopped": "Sem mais lembretes sobre isso.",
       "start": "Lembrar-me novamente"
-    }
+    },
+    "openRequest": "Abrir o pedido"
   },
   "notificationSettings": {
     "test": "Enviar um teste",
@@ -4807,11 +4829,8 @@
       "title": "Histórico de execuções",
       "empty": "Nenhuma execução ainda.",
       "spent": "Este mês: {spent} de {budget}",
-      "when": "Quando",
       "cause": "Iniciado por",
-      "status": "Resultado",
       "cost": "Custo",
-      "actions": "Ações",
       "retry": "Repetir",
       "cancel": "Cancelar",
       "causes": {
@@ -4871,7 +4890,9 @@
         "nothing": "nada novo",
         "notify": "notificou-o",
         "wake": "acordou Bragnan"
-      }
+      },
+      "openRequest": "Abrir o pedido",
+      "goPast": "Deixar ultrapassar os limites"
     },
     "byAgentInfo": "O seu assistente criou esta automação. Pode alterá-la ou eliminá-la como se fosse sua.",
     "pausedInfo": "Não é executada até que a ative novamente.",
@@ -5090,6 +5111,11 @@
       "offInfo": "{service} está desligado no meu Bragnan, outras aplicações: nada inicia esta automação até que seja ligado novamente.",
       "noAnswer": "Nenhuma resposta do serviço",
       "againInfo": "Bragnan pergunta novamente, cada vez menos, então pausa a automação e avisa-o."
+    },
+    "pastLimits": {
+      "label": "Ultrapassar os limites de um pedido",
+      "help": "Num limite de etapas, ações, tokens ou tempo, ele continua por conta própria, {count, plural, one {uma vez} other {até # vezes}}, em vez de parar com o que tem: ninguém está ali para lhe dar mais. A cada vez, pode usar outra vez a mesma quantidade, por isso pode custar mais. Os orçamentos continuam a pará-lo.",
+      "forbidden": "Um administrador decidiu que nenhum pedido ultrapassa um limite. Ele para ali, com o que tem."
     }
   },
   "files": {
@@ -10634,12 +10660,16 @@
       "state": {
         "chosen": "A fazer",
         "done": "Feito",
-        "not_done": "Não feito"
+        "not_done": "Não feito",
+        "copying": "Em curso",
+        "held": "Não concluído"
       },
       "stateInfo": {
         "chosen": "Marcou. O Bragnan faz isso com o restante do trabalho, na conversa desta importação.",
         "done": "O Bragnan fez. O cartão diz o que há agora.",
-        "not_done": "Não foi possível fazer como foi dito. O cartão diz porquê e o que resta. Marque para tentar de novo."
+        "not_done": "Não foi possível fazer como foi dito. O cartão diz porquê e o que resta. Marque para tentar de novo.",
+        "copying": "O local está pronto e os seus dados estão a ser copiados para ele. O cartão indica o progresso.",
+        "held": "O local está pronto, mas a cópia dos seus dados parou antes do fim. O cartão indica o motivo e o que pode ser feito."
       },
       "places": {
         "calendar": "Calendário",
@@ -10662,6 +10692,16 @@
         "computers": "Computadores",
         "apps": "Aplicações",
         "creation": "Imagens, vídeos e sons"
+      },
+      "data": {
+        "works": "Boas notícias: os seus dados também vêm.",
+        "worksInfo": "Bragnan experimentou a chave de {service} e funciona. Tudo é copiado aqui uma vez, em segundo plano. Nada é alterado em {service}.",
+        "missing": "Para trazer também os seus dados, adicione primeiro uma chave de {service}.",
+        "missingInfo": "Sem uma chave, Bragnan prepara o lugar aqui, e ele fica vazio.",
+        "refused": "{service} recusa a chave encontrada na sua importação. Para trazer também os seus dados, forneça outra.",
+        "unanswered": "{service} não respondeu, então Bragnan ainda não sabe se os seus dados podem vir.",
+        "add": "Adicionar uma chave",
+        "addInfo": "Abre a ligação de {service}. Assim que a chave for aceita, este cartão diz que os seus dados também vêm."
       }
     },
     "advised": {
@@ -12722,7 +12762,9 @@
       "list_packs": "Listar pacotes",
       "add_pack": "Adicionar um pacote",
       "computer_code": "Dar trabalho a um agente de codificação no meu computador",
-      "import_propose": "Propor fazer no Bragnan"
+      "import_propose": "Propor fazer no Bragnan",
+      "copy_data": "Copiar dados para uma tabela",
+      "list_data_copies": "Ver as cópias de dados"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -12896,7 +12938,9 @@
       "list_packs": "Lista os pacotes que vêm com o Bragnan e o que cada um contém.",
       "add_pack": "Adiciona competências, automações e instruções que andam juntas, de uma só vez.",
       "computer_code": "Faz com que um agente de codificação que instalou no seu computador trabalhe num projeto.",
-      "import_propose": "Mostra cartões do que o Bragnan poderia fazer sozinho em vez dos serviços que o outro assistente usou."
+      "import_propose": "Mostra cartões do que o Bragnan poderia fazer sozinho em vez dos serviços que o outro assistente usou.",
+      "copy_data": "Copia o que um serviço ligado contém para uma das suas tabelas, em segundo plano.",
+      "list_data_copies": "Lê onde estão as cópias dos seus serviços ligados e por que razão uma está bloqueada."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a {$addressDays} dias. Aprova cada endereço antes de existir.",
@@ -12938,8 +12982,8 @@
       "confirm_credential": "Informa como foi um registo: o novo início de sessão permanece no seu cofre se funcionou e é removido se o site o recusou.",
       "create_automation": "Configura algo que acontece sem si: num agendamento, uma vez numa data, quando uma tarefa é criada, concluída ou atribuída, quando escreve certas palavras para Bragnan, ou quando algo acontece num serviço que conectou. Pode então perguntar algo a Bragnan, adicionar uma tarefa ou notificá-lo. Aprova cada automação antes de ela começar.",
       "read_automation": "Lê uma das suas automações: as suas definições, o seu programa, como terminaram as suas últimas execuções, o que responderam ou imprimiram, e a mudança que aguarda a sua resposta. Não altera nada.",
-      "change_automation": "Altera o nome, a solicitação, o tempo ou as palavras de uma automação, quer você ouça apenas o que é novo, ou a pause e a ligue novamente. Você vê o que era e o que se torna, e aprova cada alteração antes que seja feita. Ela nunca aprova um programa e nunca aceita por você uma alteração que Bragnan propõe.",
-      "set_morning_brief": "Define o horário e os dias do seu resumo matinal, o que ele verifica (calendário, tarefas, lembretes, e-mail, a caixa de entrada do Bragnan) e o que desejar mais, ou o pausa. Há um para cada pessoa. Aprova cada alteração antes de ser aplicada, e cada resumo é um pedido ao seu modelo. Ele nunca remove o seu resumo ou o seu histórico: faz isso no ecrã dele.",
+      "change_automation": "Altera o nome, o pedido, o horário ou as palavras de uma automação, se apenas ouve o que é novo, se ultrapassa os limites de um pedido, ou a pausa e a liga novamente. Vê o que era e o que se torna, e aprova cada alteração antes que seja feita. Nunca aprova um programa e nunca aceita por si uma alteração que Bragnan propõe.",
+      "set_morning_brief": "Define o horário e os dias do seu resumo matinal, o que ele examina (calendário, tarefas, lembretes, e-mail, a caixa de entrada de Bragnan), o que quer mais, e se ele ultrapassa os limites de um pedido, ou o pausa. Há um para cada pessoa. Aprova cada alteração antes que se aplique, e cada resumo é um pedido ao seu modelo. Nunca remove o seu resumo ou o seu histórico: faz isso no ecrã dele.",
       "create_automation_script": "Escreve um pequeno programa que monitoriza algo para si, como um preço, um stock ou novas ofertas de emprego, e é executado automaticamente num horário definido. É executado em isolamento e acede apenas aos sites listados. Quando precisa de software instalado, de ficheiros persistentes ou de mais de um minuto, é executado ao lado da sua oficina, que pode ler e nunca alterar. Lê o programa e aprova-o antes de ele ser executado.",
       "create_credential": "Prepara uma nova conta num site: gera uma palavra-passe forte no servidor e guarda o início de sessão no seu cofre. O modelo nunca vê a palavra-passe; só pode tê-la preenchida nesse site.",
       "create_reminder": "Lembra-o de algo na hora que fornecer, uma vez ou todos os dias, dias úteis, semanas ou meses. Chega em Lembretes, e no seu telemóvel e chats quando estiverem ligados.",
@@ -13070,7 +13114,9 @@
       "list_packs": "O Bragnan vê os pacotes que vêm com ele, o que cada um contém e o que já tem dele. Não lê os pacotes que adicionou a partir de um ficheiro. Não altera nada.",
       "add_pack": "O Bragnan adiciona um pacote que vem com ele, ou parte dele: as suas competências são ativadas, as suas instruções vão para a sua memória, as suas automações chegam pausadas a menos que diga que comecem de imediato, e as suas ligações esperam até que dê uma chave. É perguntado primeiro, com tudo o que contém, a menos que tenha decidido o contrário. Não pode adicionar um pacote a partir de um ficheiro: faz isso em Competências, Pacotes, onde vê tudo. Pode remover um pacote de lá a qualquer momento.",
       "computer_code": "Atribui uma tarefa a um agente de codificação que instalou no seu computador e no qual iniciou sessão, como Claude Code ou Codex, numa pasta que permitiu que o Bragnan alterasse. Ele trabalha lá sozinho por no máximo {$codingAgentMinutes} minutos, depois o Bragnan lê o que ele responde. Ele pergunta-lhe de cada vez, no computador ou no Bragnan, a menos que tenha escolhido o contrário para esse agente; depois de ler algo vindo de fora, ele pergunta sempre. O computador pergunta-lhe novamente antes de um comando, ou antes de o agente sair da sua pasta. Um agente de codificação tem os mesmos direitos que você naquele computador: um que não pergunta não é impedido. O que ele usa é contado na sua própria conta com o seu criador.",
-      "import_propose": "Mostra, no ecrã da importação, cartões do que o Bragnan poderia fazer sozinho em vez de um serviço externo ou de um programa do outro assistente, cada um com uma caixa. Depois, escreve em cada cartão assinalado o que aconteceu com isso. Nada é feito antes de assinalar, e nada é alterado ou eliminado no outro serviço. Só está disponível na conversa que trata dessa importação."
+      "import_propose": "Mostra, no ecrã da importação, cartões do que o Bragnan poderia fazer sozinho em vez de um serviço externo ou de um programa do outro assistente, cada um com uma caixa. Depois, escreve em cada cartão assinalado o que aconteceu com isso. Nada é feito antes de assinalar, e nada é alterado ou eliminado no outro serviço. Só está disponível na conversa que trata dessa importação.",
+      "copy_data": "Copia uma lista inteira de um serviço que ligou em APIs, como uma base de dados do Notion ou uma tabela do Airtable, para uma das suas tabelas. Lê a primeira página antes de começar; depois, este servidor continua em segundo plano, devagar o suficiente para o serviço. Após um erro, continua a partir da última linha e nenhuma linha é adicionada duas vezes. É uma única cópia: alterações posteriores no serviço não são trazidas. Nada é escrito ou eliminado no serviço, e a sua chave não vai para mais nenhum lugar. Num espaço partilhado, os outros veem as linhas.",
+      "list_data_copies": "Lê a lista das suas próprias cópias: de qual serviço, para qual tabela, quantas linhas, o que ela espera e o que não pôde ser mantido. Não altera nada."
     }
   },
   "notFound": {
@@ -14346,6 +14392,12 @@
         "value_on": "Ligado: as pessoas podem ligar os seus computadores",
         "value_off": "Desligado: nenhum computador está ligado nem é acedido"
       },
+      "feature_offline_copies": {
+        "name": "Abrir sem conexão",
+        "about": "Cada pessoa escolhe se o seu dispositivo guarda o aplicativo web e uma cópia do que leu recentemente, para abri-lo sem conexão. Fica ativado automaticamente apenas no aplicativo adicionado à tela inicial. O cofre, o banco, os dados de saúde e os pedidos privados nunca são guardados.",
+        "value_on": "Ativado: cada pessoa decide para o seu dispositivo",
+        "value_off": "Desativado: nenhum dispositivo guarda nada, e o que guardou é apagado na próxima vez que abrir o Bragnan"
+      },
       "feature_chats": {
         "name": "Aplicações de chat",
         "about": "As pessoas conversam com o Bragnan pelo WhatsApp, Telegram, Discord e outras, depois de as configurar, e recebem informações por lá. Desligado, ninguém recebe resposta por lá.",
@@ -15081,6 +15133,10 @@
     },
     "kept": "Nada se perde: os seus pedidos continuam de onde pararam, e a mensagem que estava a escrever é mantida.",
     "silent": "Bragnan não responde. Esta página continua a tentar, e a mensagem que estava a escrever é mantida.",
+    "silentKept": "O Bragnan não responde. Esta página continua a tentar e mostra o que este dispositivo guardou em {when}.",
+    "offline": "Sem ligação. O que escreve fica aqui até a ligação voltar.",
+    "offlineKept": "Sem ligação. Pode ver o que este dispositivo guardou em {when}.",
+    "notKept": "Sem ligação. Este dispositivo não guardou tudo deste ecrã: o resto chega sozinho assim que a ligação voltar.",
     "renewed": "Bragnan agora está na versão {version}. Termine o que estava a escrever e recarregue a página.",
     "reload": "Recarregar"
   },
@@ -15304,6 +15360,7 @@
       "security_check": "Verificação de segurança",
       "server_backup_nightly": "A iniciar a cópia de segurança da noite",
       "server_disk": "A medir o que ocupa o disco",
+      "data_copy": "A copiar os dados de um serviço ligado",
       "tables_import": "Importar um ficheiro para uma tabela",
       "tasks_alone": "Iniciando as tarefas deixadas para Bragnan",
       "tasks_reminders": "Lembretes de tarefas",
@@ -16409,7 +16466,9 @@
       "assistant": "Envia a Bragnan o que correu mal, para que ele corrija esta visualização.",
       "other": "Abre o ecrã onde isto é corrigido."
     },
-    "tryBrowser": "Abre uma página em branco neste navegador, para ver se ele inicia e o que os sites veem dele."
+    "tryBrowser": "Abre uma página em branco neste navegador, para ver se ele inicia e o que os sites veem dele.",
+    "openStopped": "Leia tudo o que ele encontrou antes de parar, e escreva ali para pedir o restante.",
+    "goPast": "A partir da próxima execução, ele continua por conta própria num limite em vez de parar ali. Pode custar mais. Os orçamentos continuam a pará-lo."
   },
   "selfCheck": {
     "title": "Verificar antes de responder",
@@ -16471,5 +16530,61 @@
     },
     "aboutAnswer": "Sobre a sua resposta a “{question}”:",
     "again": "Responder novamente, tendo isso em conta."
+  },
+  "copies": {
+    "running": "A copiar de {service}",
+    "stuck": "A cópia de {service} está bloqueada",
+    "stopped": "A cópia de {service} está parada",
+    "done": "Copiado de {service}",
+    "progress": "{copied, plural, one {# linha copiada} other {# linhas copiadas}}",
+    "progressOf": "{copied, number} de {total, number} linhas",
+    "starting": "As primeiras linhas estão a caminho.",
+    "background": "Pode sair desta página: a cópia continua sozinha.",
+    "waits": {
+      "rate_limited": "{service} pediu para abrandar. A cópia continua automaticamente. Próxima tentativa: {time}.",
+      "unreachable": "{service} não responde. O Bragnan volta a tentar automaticamente. Próxima tentativa: {time}.",
+      "failed": "Algo correu mal neste servidor. O Bragnan volta a tentar automaticamente. Próxima tentativa: {time}."
+    },
+    "steps": {
+      "title": "Passos da cópia",
+      "key": "Chave",
+      "table": "Tabela",
+      "rows": "Linhas",
+      "end": "Fim da lista",
+      "states": {
+        "done": "concluído",
+        "now": "em curso",
+        "wrong": "bloqueado",
+        "waits": "ainda não"
+      }
+    },
+    "reasons": {
+      "rate_limited": "{service} continua a pedir para abrandar. O limite dele pode estar esgotado por hoje.",
+      "unreachable": "{service} não responde há várias horas.",
+      "failed": "Algo correu mal neste servidor várias vezes.",
+      "key_refused": "{service} recusa a chave, ou a chave não vê esta lista. Substitua a chave ou dê acesso a ela em {service}.",
+      "not_connected": "{service} já não está ligado, ou está desativado em APIs.",
+      "refused": "{service} recusa o que Bragnan pede. Peça a Bragnan para verificar: ele pode corrigir.",
+      "unexpected_answer": "{service} responde de outra forma do que antes. Peça a Bragnan para verificar: ele pode corrigir.",
+      "another_address": "{service} envia para outro endereço, para onde a sua chave nunca vai. Peça a Bragnan para procurar outra forma.",
+      "goes_round": "{service} entrega a mesma página repetidamente. Peça a Bragnan para verificar: ele pode corrigir.",
+      "table_full": "A tabela tem tantas linhas quanto pode conter ({$tableRows}).",
+      "table_gone": "A tabela foi eliminada, ou já não pode escrever nela."
+    },
+    "said": "O que {service} responde: {words}",
+    "safe": "{copied, plural, =0 {Nada foi copiado ainda.} one {A linha já copiada está segura.} other {As # linhas já copiadas estão seguras.}}",
+    "resume": "Continuar",
+    "resumeInfo": "Continua a partir da última linha que foi copiada. Nada recomeça, e nenhuma linha é adicionada duas vezes.",
+    "ask": "Pedir a Bragnan para verificar",
+    "askInfo": "Bragnan lê o motivo por que está travada, na conversa que iniciou a cópia, e corrige quando pode. Ele usa o seu modelo.",
+    "askRequest": "A cópia de {service} para “{table}” está travada. Veja porquê, corrija o que puder e faça-a continuar.",
+    "openApis": "Abrir APIs",
+    "openApisInfo": "O ecrã onde estão as suas ligações e as respetivas chaves.",
+    "stop": "Parar",
+    "stopConfirm": "Parar a cópia de {service}? {copied, plural, =0 {Nada foi copiado ainda.} one {A linha já copiada permanece.} other {As # linhas já copiadas permanecem.}} Pode deixá-la continuar depois.",
+    "skipped": "{count, plural, one {# linha deixada de fora} other {# linhas deixadas de fora}}",
+    "emptied": "{count, plural, one {# célula deixada vazia} other {# células deixadas vazias}}",
+    "forget": "Não mostrar isso novamente",
+    "open": "Abrir a tabela"
   }
 }

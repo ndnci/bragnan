@@ -6,7 +6,7 @@
  * one back here. The person chooses how it is arranged (ADR-0156): with the sphere, as in a messaging app, or one
  * answer per screen.
  */
-import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type ComponentRef } from "react";
 import {
   Alert,
   Animated,
@@ -19,7 +19,7 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
@@ -71,7 +71,7 @@ import { ServerScreen } from "@/ui/ServerScreen";
 
 import { PicturesNote, RunFailed } from "@/ui/ModelTrouble";
 import { SitesRefused } from "@/ui/SitesRefused";
-import { Composer } from "@/ui/composer/Composer";
+import { Composer, type OtherWay } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
 import { HabitProposalCard, useHabits } from "@/ui/HabitProposals";
 import type { Pane } from "@/ui/composer/More";
@@ -88,7 +88,7 @@ import { DemoRequests, LEAVE_HEIGHT, LeaveDemo } from "@/ui/Demo";
 import { useFailure } from "@/ui/failure";
 import { goGuide, places as guided } from "@/ui/guideSteps";
 import { Helpers } from "@/ui/Helpers";
-import { PrivateChip, PrivateStart, type Private } from "@/ui/PrivateTalk";
+import { PrivateChip, type Private } from "@/ui/PrivateTalk";
 import { TopicNote } from "@/ui/TopicNote";
 import { AboveKeyboard, Button, Note, Notice } from "@/ui/kit";
 import { PageArrows } from "@/ui/PageArrows";
@@ -497,6 +497,23 @@ export default function Chat() {
     }
   };
 
+  /** Another screen opens a request here: `/chat?request=…`. */
+  const { request: asked } = useLocalSearchParams<{ request?: string }>();
+  const openAsked = useEffectEvent(async (id: string) => {
+    // Once: coming back to this screen later shows what was left on it.
+    router.setParams({ request: undefined });
+    try {
+      const run = await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id } } }));
+      await openCard({ run_id: id, conversation_id: run.conversation_id, context_id: null, title: "" });
+      setSecret((run.private as Private | null | undefined) ?? null);
+    } catch (e) {
+      setError(said(e));
+    }
+  });
+  useEffect(() => {
+    if (asked) void openAsked(asked);
+  }, [asked]);
+
   /** Reads the requests before the first one here; one page further back, that is the one shown. */
   const readEarlier = async (show = false) => {
     const first = turns[0];
@@ -581,7 +598,13 @@ export default function Chat() {
   /** Sends what is written with all that goes with it, or an answer picked in a card (`apart`).
    *  `introduction`: the first conversation, where the assistant gets to know the person. `kept`: files the
    *  instance has already. */
-  const send = async (m: Message, apart = false, introduction = false, kept: Kept = NOTHING_KEPT) => {
+  const send = async (
+    m: Message,
+    apart = false,
+    introduction = false,
+    kept: Kept = NOTHING_KEPT,
+    alone?: { how: Private | null },
+  ) => {
     const text = m.text.trim();
     const { items } = m.draft;
     if (!session || sending) return;
@@ -590,7 +613,7 @@ export default function Chat() {
     // The room it took is for the sphere, its hologram and the answer.
     Keyboard.dismiss();
     if (m.edits) return unchanged(m) ? undefined : askInstead(m, m.edits);
-    if (busy) return text ? steer(text) : undefined;
+    if (busy && !alone) return text ? steer(text) : undefined;
     if (!text && items.length === 0 && kept.ids.length === 0) return;
     setSending(true);
     signalUniverse({ type: "sent" });
@@ -600,9 +623,9 @@ export default function Chat() {
         api.POST("/api/v1/runs", {
           body: {
             ...bodyOf(m, attachments),
-            conversation_id: conversation ?? undefined,
-            near_context_id: held?.id,
-            private: secret ?? undefined,
+            conversation_id: alone ? undefined : (conversation ?? undefined),
+            near_context_id: alone ? undefined : held?.id,
+            private: (alone ? alone.how : secret) ?? undefined,
             introduction: introduction || undefined,
           },
         }),
@@ -628,6 +651,15 @@ export default function Chat() {
     } finally {
       setSending(false);
     }
+  };
+
+  /** Out of the conversation on screen, as a topic of its own or privately: with what is written, or before it is. */
+  const sendAlone = (way: OtherWay) => {
+    const how = way === "apart" ? null : way;
+    leave();
+    setSecret(how);
+    if (message.text.trim() || message.draft.items.length > 0)
+      void send(message, false, false, NOTHING_KEPT, { how });
   };
 
   /** Other models answer it too: one press away from it. */
@@ -1100,10 +1132,18 @@ export default function Chat() {
                     .map((s) => (
                       <ServerScreen key={s.id} id={s.id} runId={turn.runId} />
                     ))}
-                  <SitesRefused steps={turn.view.steps} />
+                  <SitesRefused
+                    steps={turn.view.steps}
+                    onRetry={
+                      isTerminal(turn.view.phase) && !busy && !sending
+                        ? () => void askAgain(turn, null)
+                        : undefined
+                    }
+                  />
                   {turn.view.unseen && (
                     <PicturesNote
                       unseen={turn.view.unseen}
+                      onChoose={() => setPane("model")}
                       busy={sending || busy}
                       onAgain={
                         isTerminal(turn.view.phase)
@@ -1148,14 +1188,6 @@ export default function Chat() {
             <RequestPill cards={cards} current={current} onOpen={(c) => void openCard(c)} onNew={leave} />
             {turns.length > 0 && <Button small kind="plain" label={tn("new")} onPress={leave} />}
             <WakeChip short={turns.length > 0} />
-            {!secret && (
-              <PrivateStart
-                onStart={(how) => {
-                  leave();
-                  setSecret(how);
-                }}
-              />
-            )}
           </View>
           {secret && <PrivateChip how={secret} conversation={conversation} onLeave={leave} />}
           {held && <TopicChip title={held.title} onLeave={() => setHeld(null)} />}
@@ -1171,6 +1203,8 @@ export default function Chat() {
             }}
             onSend={() => void send(message)}
             onStop={() => last && stop(last.runId)}
+            apart={turns.length > 0}
+            onAlone={message.edits ? undefined : sendAlone}
             busy={busy}
             awaited={awaited}
             stopping={busy && stopping === last?.runId}

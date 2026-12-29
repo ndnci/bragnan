@@ -18,8 +18,8 @@ import {
   type Picks,
 } from "@bragnan/client/imports";
 import type { Schemas } from "@bragnan/sdk";
-import { Button, Card, Label, Note, Notice, Row, Title, Toggle } from "../kit";
-import { Pick } from "../Pick";
+import { Actions, Button, Card, Label, Note, Notice, Row, Title, Toggle } from "../kit";
+import { Segments } from "../Segments";
 import { useTheme } from "../theme";
 import { BetterBefore } from "./Better";
 import { ImportCards, Tick } from "./Cards";
@@ -121,7 +121,7 @@ export function Before({
 
       {comes("automations") && <Programs programs={programsOf(p)} about={t("preview.programsIntro")} />}
 
-      <BetterBefore proposals={proposals} ticked={picked} onTick={tick} />
+      <BetterBefore item={item.id} proposals={proposals} ticked={picked} onTick={tick} />
 
       {p.secrets.length > 0 && (
         <Card>
@@ -184,18 +184,18 @@ export function Before({
         {comes("conversations") && total > 0 && (
           <View style={{ gap: 6 }}>
             <Label>{t("digest.conversations")}</Label>
-            <Pick
+            <Segments
               label={t("digest.conversations")}
               options={[
-                { value: "none", label: t("digest.none") },
+                { value: "none" as const, label: t("digest.none") },
                 // The last twenty are all of them when there are no more.
                 ...(recent < total
-                  ? [{ value: "recent", label: `${t("digest.recent")} (${format.number(recent)})` }]
+                  ? [{ value: "recent" as const, label: `${t("digest.recent")} (${format.number(recent)})` }]
                   : []),
-                { value: "all", label: t("digest.all", { count: total }) },
+                { value: "all" as const, label: t("digest.all", { count: total }) },
               ]}
-              chosen={[last === "recent" && recent === total ? "all" : last]}
-              onChange={([v]) => setLast(v as typeof last)}
+              value={last === "recent" && recent === total ? "all" : last}
+              onChange={setLast}
             />
           </View>
         )}
@@ -220,28 +220,30 @@ export function Before({
       )}
       <Note>{t("preview.kept")}</Note>
       {nothing && <Notice tone="warn">{t("preview.nothing")}</Notice>}
-      <Button
-        label={t("preview.run")}
-        busy={starting}
-        disabled={nothing || cancelling}
-        onPress={() =>
-          onStart({
-            secrets: Object.values(keys),
-            digest,
-            skip: skip.filter((s) => parts.some((x) => x === s)),
-            folder,
-            then: finish ? finishes : null,
-            proposals: finish ? pickedIds(proposals, picks) : [],
-          })
-        }
-      />
-      <Button
-        kind="plain"
-        label={t("preview.cancel")}
-        busy={cancelling}
-        disabled={starting}
-        onPress={onCancel}
-      />
+      <Actions end>
+        <Button
+          kind="neutral"
+          label={t("preview.cancel")}
+          busy={cancelling}
+          disabled={starting}
+          onPress={onCancel}
+        />
+        <Button
+          label={t("preview.run")}
+          busy={starting}
+          disabled={nothing || cancelling}
+          onPress={() =>
+            onStart({
+              secrets: Object.values(keys),
+              digest,
+              skip: skip.filter((s) => parts.some((x) => x === s)),
+              folder,
+              then: finish ? finishes : null,
+              proposals: finish ? pickedIds(proposals, picks) : [],
+            })
+          }
+        />
+      </Actions>
     </>
   );
 }

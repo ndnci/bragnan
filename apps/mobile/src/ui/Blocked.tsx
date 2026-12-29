@@ -46,6 +46,7 @@ export function BlockedNote({ blocked, since }: { blocked: Blocked; since?: stri
             <Button
               key={way}
               small
+              kind="light"
               label={way === "raise" ? t("raise") : t(`buttons.${ways.kind}`)}
               onPress={() => void Linking.openURL(`${site}${path}`).catch(() => undefined)}
             />

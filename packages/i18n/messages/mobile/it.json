@@ -323,52 +323,21 @@
     "notReached": "Impossibile connetterlo. Il sito spiega il motivo."
   },
   "approval": {
-    "title": "Consentire: {title}?",
-    "allow": "Consenti",
-    "deny": "Rifiuta",
-    "critical": "Le azioni critiche chiedono ogni volta.",
     "status": {
       "approved": "Consentito",
       "denied": "Rifiutato",
       "expired": "Scaduto",
       "pending": "In attesa"
-    },
-    "titleSeveral": "Consenti: {title}? (×{count})",
-    "allowAll": "Consenti questi",
-    "request": "Fino al termine di questa richiesta",
-    "hour": "Per un'ora",
-    "always": "Sempre",
-    "anyAddress": "Le altre scelte riguardano qualsiasi indirizzo, indipendentemente dal sito.",
-    "sameAction": "Le altre scelte riguardano ogni volta che vuole farlo.",
-    "whatever": "Tutto, qualunque sia l'azione",
-    "whateverAbout": "Chiede comunque prima di pagare, di usare un segreto della tua cassaforte, di eliminare qualcosa definitivamente o di agire sul tuo computer, e per le poche azioni che lo chiedono sempre.",
-    "noDoubt": "Con le altre scelte, non c'è un secondo controllo prima che lo faccia di nuovo. Chiede comunque prima che un segreto venga divulgato, o dopo un testo creato per orientarlo.",
-    "oneByOne": "Uno per uno",
-    "denyAll": "Rifiuta questi",
-    "everything": "Tutto con {service}",
-    "everythingAbout": "Ogni azione di {service}, anche una che non può essere annullata. «Sempre» lascia fuori quelle che dice distruggono qualcosa.",
-    "everythingDestroys": "Ogni azione di {service}. Non «sempre»: il servizio dice che questa distrugge qualcosa. Consentilo da solo, sopra."
+    }
   },
   "inbox": {
     "approvals": "In attesa della tua risposta",
     "proposals": "Chiesto da persone",
-    "notifications": "Notifiche",
     "empty": "Niente di nuovo.",
     "markAll": "Segna tutto come letto",
     "openUnread": "{name}, {count, plural, =0 {niente di nuovo} one {# da leggere} other {# da leggere}}",
     "unreadItem": "Da leggere: {title}",
     "markOneHint": "Segna questo messaggio come letto",
-    "markRead": "Segna questo argomento come letto",
-    "themes": {
-      "approvals": "In attesa di te",
-      "reminders": "Promemoria",
-      "tasks": "Attività",
-      "people": "Persone",
-      "files": "File",
-      "apps": "App",
-      "system": "Amministrazione",
-      "general": "Altro"
-    },
     "delivery": {
       "label": "Come ti arrivano questi messaggi",
       "immediate": "Subito",
@@ -377,9 +346,7 @@
       "digestAt": "Riepilogo giornaliero alle {hour}",
       "immediateInfo": "Ogni messaggio arriva appena c'è, anche su questo telefono e nelle chat. Le ore di silenzio restano valide.",
       "digestInfo": "Un solo messaggio al giorno alle {hour} con tutte le novità, invece di uno per evento.",
-      "silentInfo": "Restano solo in questa casella: nessuna notifica su questo telefono, nelle chat o per e-mail.",
-      "earlier": "Un'ora prima",
-      "later": "Un'ora dopo"
+      "silentInfo": "Restano solo in questa casella: nessuna notifica su questo telefono, nelle chat o per e-mail."
     },
     "again": {
       "next": "Promemoria {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Aggiungi un’attività",
     "placeholder": "Compra il pane",
-    "empty": "Nessuna attività da fare.",
     "due": "Scadenza {date}",
     "complete": "Segna {title} come fatta",
     "reopen": "Segna {title} come da fare",
-    "showDone": "Mostra le attività fatte",
-    "hideDone": "Nascondi le attività fatte",
     "repeats": {
       "daily": "Ogni giorno",
       "weekdays": "Dal lunedì al venerdì",
@@ -413,7 +377,6 @@
     "root": "File",
     "open": "Apri {name}",
     "size": "{size} · {date}",
-    "edit": "Modifica",
     "editNamed": "Modifica {name}",
     "notesNamed": "Commenti e link di {name}",
     "textOf": "Testo di {name}",
@@ -603,6 +566,7 @@
     "title": "Privacy",
     "intro": "Ciò che scrivi e alleghi in questa app va al Bragnan a cui l’hai abbinata. L’app non ha pubblicità né strumenti di analisi.",
     "others": "Le notifiche passano da Expo e poi da Apple o Google, senza dire di cosa parlano. Il riconoscimento vocale del tuo telefono può inviare la tua voce ad Apple o Google.",
+    "reports": "Questa app invia al suo editore una sola cosa: la segnalazione di una risposta, quando ne invii una. Prima ti mostra tutto ciò che contiene.",
     "policy": "Leggi l’informativa sulla privacy"
   },
   "glance": {
@@ -654,5 +618,35 @@
     "connected": "Il tuo orologio è collegato.",
     "late": "Il tuo orologio non ha risposto in tempo. Apri Bragnan su di esso, poi riprova.",
     "devices": "È nella tua lista di dispositivi, sul web, dove puoi disconnetterlo."
+  },
+  "report": {
+    "label": "Segnala questa risposta",
+    "intro": "Per una risposta offensiva o pericolosa. La segnalazione va a chi pubblica questa app, non al tuo assistente. Non dice chi sei.",
+    "reason": "Motivo",
+    "reasons": {
+      "hate": "Che incita all'odio o insultante",
+      "sexual": "Sessuale",
+      "violence": "Violenta o scioccante",
+      "danger": "Pericolosa o che incoraggia l'autolesionismo",
+      "false": "Falsa o fuorviante",
+      "other": "Altro"
+    },
+    "commentField": "Commento (facoltativo)",
+    "commentHint": "Niente di privato: né nome né indirizzo",
+    "comment": "Commento",
+    "withAnswer": "Invia il testo della risposta",
+    "withAnswerAbout": "Aiuta a capire. Verifica prima che non contenga nulla di privato.",
+    "withLongAnswer": "Aiuta a capire. Verifica prima che non contenga nulla di privato. Questa risposta è lunga: viene inviato solo l'inizio.",
+    "see": "Vedi cosa viene inviato",
+    "all": "Questo è tutto ciò che viene inviato",
+    "answer": "La risposta",
+    "version": "Versione dell'app",
+    "system": "Sistema del telefono",
+    "language": "Lingua dell'app",
+    "send": "Invia",
+    "change": "Modifica",
+    "sent": "La segnalazione è stata inviata. Grazie.",
+    "many": "Oggi sono arrivate molte segnalazioni dalla tua rete. Riprova domani.",
+    "failed": "La segnalazione non è stata inviata. Controlla la connessione, poi riprova."
   }
 }

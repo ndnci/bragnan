@@ -323,52 +323,21 @@
     "notReached": "Birləşdirilə bilmədi. Sayt səbəbini izah edir."
   },
   "approval": {
-    "title": "İcazə ver: {title}?",
-    "allow": "İcazə ver",
-    "deny": "Rədd et",
-    "critical": "Kritik əməliyyatlar hər dəfə soruşur.",
     "status": {
       "approved": "İcazə verildi",
       "denied": "Rədd edildi",
       "expired": "Müddəti bitdi",
       "pending": "Gözləyir"
-    },
-    "titleSeveral": "İcazə ver: {title}? (×{count})",
-    "allowAll": "Bunlara icazə ver",
-    "request": "Bu sorğu bitənə qədər",
-    "hour": "Bir saatlığa",
-    "always": "Həmişə",
-    "anyAddress": "Digər seçimlər istənilən ünvana aiddir, saytdan asılı olmayaraq.",
-    "sameAction": "Digər seçimlər bunu etmək istədiyi hər dəfəyə aiddir.",
-    "whatever": "Hər şey, hansı fəaliyyət olursa olsun",
-    "whateverAbout": "Ödəniş etməzdən əvvəl, seyfinizin bir sirrini istifadə etməzdən, nəyisə həmişəlik silməzdən və ya kompüterinizdə nəsə etməzdən əvvəl, həmçinin həmişə soruşulmasını tələb edən bir neçə əməliyyat üçün də yenə soruşur.",
-    "noDoubt": "Digər seçimlərdə, bunu yenidən etməzdən əvvəl ikinci baxış yoxdur. O, yenə də bir sirrin çıxmasından əvvəl və ya onu yönləndirmək üçün yaradılmış mətndən sonra soruşur.",
-    "oneByOne": "Bir-bir",
-    "denyAll": "Bunları rədd et",
-    "everything": "{service} ilə hər şey",
-    "everythingAbout": "{service}-in hər bir hərəkəti, hətta geri qaytarıla bilməyən. “Həmişə” bir şeyi məhv etdiyini söyləyənləri kənarda qoyur.",
-    "everythingDestroys": "{service}-in hər bir hərəkəti. “Həmişə” deyil: xidmət bunun bir şeyi məhv etdiyini söyləyir. Yuxarıda, təkbaşına icazə verin."
+    }
   },
   "inbox": {
     "approvals": "Cavabınızı gözləyir",
     "proposals": "İnsanlar tərəfindən soruşulub",
-    "notifications": "Bildirişlər",
     "empty": "Yeni heç nə yoxdur.",
     "markAll": "Hamısını oxunmuş kimi qeyd et",
     "openUnread": "{name}, {count, plural, =0 {yeni heç nə yoxdur} one {# oxunmamış} other {# oxunmamış}}",
     "unreadItem": "Oxunmamış: {title}",
     "markOneHint": "Bu mesajı oxunmuş kimi qeyd edir",
-    "markRead": "Bu mövzunu oxunmuş kimi qeyd et",
-    "themes": {
-      "approvals": "Sizi gözləyir",
-      "reminders": "Xatırlatmalar",
-      "tasks": "Tapşırıqlar",
-      "people": "İnsanlar",
-      "files": "Fayllar",
-      "apps": "Tətbiqlər",
-      "system": "İdarəetmə",
-      "general": "Digər"
-    },
     "delivery": {
       "label": "Bu mesajlar sizə necə çatır",
       "immediate": "Dərhal",
@@ -377,9 +346,7 @@
       "digestAt": "Gündəlik xülasə saat {hour}-da",
       "immediateInfo": "Hər mesaj gəldiyi kimi çatır, bu telefonda və söhbətlərinizdə də. Sakit saatlar hələ də tətbiq olunur.",
       "digestInfo": "Hər hadisə üçün bir mesaj əvəzinə, gündə bir dəfə saat {hour}-da bütün yeniliklərlə bir mesaj.",
-      "silentInfo": "Yalnız bu gələn qutusunda saxlanılır: bu telefonda, söhbətlərinizdə və ya e-poçtda bildiriş yoxdur.",
-      "earlier": "Bir saat əvvəl",
-      "later": "Bir saat sonra"
+      "silentInfo": "Yalnız bu gələn qutusunda saxlanılır: bu telefonda, söhbətlərinizdə və ya e-poçtda bildiriş yoxdur."
     },
     "again": {
       "next": "Xatırlatma {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Tapşırıq əlavə et",
     "placeholder": "Çörək al",
-    "empty": "Görüləcək tapşırıq yoxdur.",
     "due": "{date} tarixinə qədər",
     "complete": "{title} tapşırığını tamamlanmış kimi qeyd et",
     "reopen": "{title} tapşırığını tamamlanmamış kimi qeyd et",
-    "showDone": "Tamamlanmış tapşırıqları göstər",
-    "hideDone": "Tamamlanmış tapşırıqları gizlət",
     "repeats": {
       "daily": "Hər gün",
       "weekdays": "Bazar ertəsindən cüməyə",
@@ -413,7 +377,6 @@
     "root": "Fayllar",
     "open": "{name} faylını aç",
     "size": "{size} · {date}",
-    "edit": "Redaktə et",
     "editNamed": "{name} redaktə et",
     "notesNamed": "{name} şərhləri və keçidləri",
     "textOf": "{name} mətni",
@@ -603,6 +566,7 @@
     "title": "Məxfilik",
     "intro": "Bu tətbiqdə yazdıqlarınız və əlavə etdikləriniz onu cütləşdirdiyiniz Bragnan-a gedir. Tətbiqdə nə reklam, nə də analitika var.",
     "others": "Bildirişlər nə haqqında olduğu göstərilmədən Expo, sonra Apple və ya Google vasitəsilə keçir. Telefonunuzun nitq tanıması səsinizi Apple və ya Google-a göndərə bilər.",
+    "reports": "Bu tətbiq naşirinə yalnız bir şey göndərir: siz göndərdikdə, cavab haqqında şikayəti. Əvvəlcə onun içindəki hər şeyi sizə göstərir.",
     "policy": "Məxfilik siyasətini oxu"
   },
   "glance": {
@@ -654,5 +618,35 @@
     "connected": "Saatınız qoşuldu.",
     "late": "Saatınız vaxtında cavab vermədi. Bragnan'ı saatda açın, sonra yenidən cəhd edin.",
     "devices": "Veb-də cihazlar siyahınızdadır, onu orada çıxış edə bilərsiniz."
+  },
+  "report": {
+    "label": "Bu cavabı şikayət et",
+    "intro": "Təhqiramiz və ya təhlükəli cavab üçün. Şikayət köməkçinizə yox, bu tətbiqin naşirinə gedir. Orada kim olduğunuz deyilmir.",
+    "reason": "Səbəb",
+    "reasons": {
+      "hate": "Nifrət dolu və ya təhqiramiz",
+      "sexual": "Seksual",
+      "violence": "Zorakı və ya şok edici",
+      "danger": "Təhlükəli və ya özünə zərər verməyə təşviq edir",
+      "false": "Yalan və ya yanıltıcı",
+      "other": "Başqa bir şey"
+    },
+    "commentField": "Şərh (istəyə bağlı)",
+    "commentHint": "Şəxsi heç nə yazmayın: nə ad, nə ünvan",
+    "comment": "Şərh",
+    "withAnswer": "Cavabın mətnini göndər",
+    "withAnswerAbout": "Anlamağa kömək edir. Əvvəlcə yoxlayın ki, orada şəxsi məlumat yoxdur.",
+    "withLongAnswer": "Anlamağa kömək edir. Əvvəlcə yoxlayın ki, orada şəxsi məlumat yoxdur. Bu cavab uzundur: yalnız başlanğıcı göndərilir.",
+    "see": "Göndərilənə bax",
+    "all": "Göndərilən hər şey budur",
+    "answer": "Cavab",
+    "version": "Tətbiqin versiyası",
+    "system": "Telefonun sistemi",
+    "language": "Tətbiqin dili",
+    "send": "Göndər",
+    "change": "Dəyişdir",
+    "sent": "Şikayət göndərildi. Təşəkkür edirik.",
+    "many": "Bu gün şəbəkənizdən çoxlu şikayət gəldi. Sabah yenidən cəhd edin.",
+    "failed": "Şikayət göndərilmədi. Bağlantınızı yoxlayın, sonra yenidən cəhd edin."
   }
 }

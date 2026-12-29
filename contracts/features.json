@@ -105,6 +105,15 @@
       "section": "features"
     },
     {
+      "id": "offline_copies",
+      "name": "Opening without a connection",
+      "about": "A device keeps the web app and copies of what its person read lately, until they sign out",
+      "group": "share",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
       "id": "chats",
       "name": "Chat apps",
       "about": "People talk to Bragnan from WhatsApp, Telegram, Discord and others, and are told things there",

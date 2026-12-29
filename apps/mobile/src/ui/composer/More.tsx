@@ -10,7 +10,7 @@ import { currentKey, groupModels, modelKey } from "@bragnan/client/modelChoice";
 import { fold } from "@bragnan/client/table";
 import { offersThinking, THINKING, thinkingOff } from "@bragnan/client/thinking";
 import { Icon, type IconName } from "../icons";
-import { Button, Field, Note, Notice } from "../kit";
+import { Actions, Button, Field, Note, Notice } from "../kit";
 import { SEARCH_FROM } from "../Pick";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
@@ -304,43 +304,52 @@ function Models({ message, onChange, onDone }: { message: Message; onChange: Cha
         {models.length > 0 && found.length === 0 && <Note>{tp("nothing")}</Note>}
       </ScrollView>
       {(keep.isError || clear.isError) && <Notice tone="danger">{tc("error")}</Notice>}
-      {models.length > 0 && (
-        <>
-          <Button
-            label={t("forNext")}
-            disabled={!selected}
-            onPress={() => {
-              if (!selected) return;
-              const { provider_id, provider_label, model } = selected;
-              next({ provider_id, provider_label, model });
-              onDone();
-            }}
-          />
-          <Button
-            kind="plain"
-            label={t("forAll")}
-            disabled={!selected}
-            busy={keep.isPending}
-            onPress={() => {
-              if (!selected) return;
-              const { provider_id, model } = selected;
-              keep.mutate({ provider_id, model }, { onSuccess: () => (next(null), onDone()) });
-            }}
-          />
-        </>
-      )}
-      {active && (
-        <Button
-          kind="plain"
-          label={t("useSettings")}
-          busy={clear.isPending}
-          onPress={() => {
-            next(null);
-            if (!choice?.kept) return onDone();
-            clear.mutate(undefined, { onSuccess: onDone });
-          }}
-        />
-      )}
+      <Actions
+        end
+        start={
+          active && (
+            <Button
+              small
+              kind="quiet"
+              label={t("useSettings")}
+              busy={clear.isPending}
+              onPress={() => {
+                next(null);
+                if (!choice?.kept) return onDone();
+                clear.mutate(undefined, { onSuccess: onDone });
+              }}
+            />
+          )
+        }
+      >
+        {models.length > 0 && (
+          <>
+            <Button
+              small
+              kind="neutral"
+              label={t("forNext")}
+              disabled={!selected}
+              onPress={() => {
+                if (!selected) return;
+                const { provider_id, provider_label, model } = selected;
+                next({ provider_id, provider_label, model });
+                onDone();
+              }}
+            />
+            <Button
+              small
+              label={t("forAll")}
+              disabled={!selected}
+              busy={keep.isPending}
+              onPress={() => {
+                if (!selected) return;
+                const { provider_id, model } = selected;
+                keep.mutate({ provider_id, model }, { onSuccess: () => (next(null), onDone()) });
+              }}
+            />
+          </>
+        )}
+      </Actions>
     </>
   );
 }

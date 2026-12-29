@@ -27,6 +27,7 @@ import { appPlace } from "@bragnan/client/answerApp";
 import { underWay } from "@bragnan/client/backups";
 import { providerName } from "@bragnan/client/providers";
 import type { Thinking } from "@bragnan/client/thinking";
+import { copies, forgetHere } from "./offline/device";
 import { readAgain } from "./readAgain";
 import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
@@ -36,8 +37,11 @@ import type { Private } from "./requestLimits";
 
 export { inboxKeys, keys, providerKeys };
 
-/** Same-origin client: the web app is served behind the same origin as the API. */
-export const api = createBragnanClient();
+/**
+ * Same-origin client: the web app is served behind the same origin as the API. Without a connection, what this
+ * device kept answers (ADR-0245).
+ */
+export const api = createBragnanClient({ fetch: (input, init) => copies.fetch(new Request(input, init)) });
 
 export function useSetupStatus() {
   return useQuery({
@@ -122,6 +126,7 @@ export function useLogout() {
       forgetOver();
       forgetPlaces();
       forgetDrafts();
+      void forgetHere();
       // The next person to sign in starts from a closed screen, not the previous one's panel: its
       // address goes too, or it would be where signing in leads.
       useUi.getState().go(HOME, { replace: true });
@@ -3200,6 +3205,21 @@ export function useSetAutomationPaused() {
   });
 }
 
+/** Whether it goes on past the limits the instance sets for one request (ADR-0244). */
+export function useSetAutomationPastLimits() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, on }: { id: string; on: boolean }) =>
+      unwrap(
+        api.PUT("/api/v1/automations/{id}/past-limits", {
+          params: { path: { id } },
+          body: { past_limits: on },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
 export function useRunAutomation() {
   const qc = useQueryClient();
   return useMutation({
@@ -5420,6 +5440,8 @@ function useApisMutation<T, R>(fn: (v: T) => Promise<R>) {
     mutationFn: fn,
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: vaultKeys.all });
+      // The cards of an import say whether the data of a service can come (ADR-0243).
+      void qc.invalidateQueries({ queryKey: importsKey });
       return qc.invalidateQueries({ queryKey: apisKey });
     },
   });

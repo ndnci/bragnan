@@ -279,7 +279,7 @@ async fn hard_budgets_stop_before_the_call_and_say_why() {
     assert!(
         last_agent_message(&db, ada, &r)
             .await
-            .contains("your agent's monthly budget is used up")
+            .contains("the budget of your assistant (per month)")
     );
     assert_eq!(hits.load(Ordering::SeqCst), 0, "the model was never called");
     let held: i64 = sqlx::query_scalar("SELECT count(*) FROM budget_reservations")

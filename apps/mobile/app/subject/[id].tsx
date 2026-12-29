@@ -4,16 +4,19 @@
  */
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
-import { Stack, useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { unwrap, type components } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
-import { hourLabel, subjectName } from "@/subjects";
-import { Button, Card, Label, Note, Screen } from "@/ui/kit";
+import { hourLabel, subjectName, wayTo } from "@/subjects";
+import { ComingReminders } from "@/ui/ComingReminders";
+import { Actions, Button, Card, IconButton, Label, Note, Screen } from "@/ui/kit";
+import { Markdown } from "@/ui/Markdown";
+import { Pick } from "@/ui/Pick";
+import { Segments } from "@/ui/Segments";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
-import { Text } from "@/ui/Text";
 import { useRefused } from "@/ui/failure";
 
 type Delivery = components["schemas"]["SubjectDelivery"];
@@ -22,6 +25,9 @@ const DELIVERIES: Delivery[] = ["immediate", "digest", "silent"];
 export default function SubjectScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const t = useTranslations("inbox");
+  const ts = useTranslations("shared.inbox");
+  const tk = useTranslations("shared.habits.kinds");
+  const router = useRouter();
   const format = useFormatter();
   const theme = useTheme();
   const api = useApi();
@@ -57,6 +63,12 @@ export default function SubjectScreen() {
     onError: refused,
   });
 
+  const remove = useMutation({
+    mutationFn: (n: string) =>
+      unwrap(api.DELETE("/api/v1/notifications/{id}", { params: { path: { id: n } } })),
+    onSuccess: refresh,
+    onError: refused,
+  });
   const remind = useMutation({
     mutationFn: ({ n, on }: { n: string; on: boolean }) =>
       unwrap(api.POST("/api/v1/notifications/{id}/reminders", { params: { path: { id: n } }, body: { on } })),
@@ -70,41 +82,39 @@ export default function SubjectScreen() {
   const [stopped, setStopped] = useState<string[]>([]);
 
   const s = subject.data;
-  const name = s ? subjectName(s, t) : "";
+  const name = s ? subjectName(s, ts) : "";
   return (
     <Screen>
-      <Stack.Screen options={{ title: name }} />
+      <Stack.Screen
+        options={{
+          title: name,
+          headerRight:
+            s && s.unread > 0
+              ? () => (
+                  <Button
+                    small
+                    kind="quiet"
+                    icon="checks"
+                    label={ts("markRead")}
+                    busy={markAll.isPending}
+                    onPress={() => markAll.mutate()}
+                  />
+                )
+              : undefined,
+        }}
+      />
       {!s ? (
         <SkeletonRows />
       ) : (
         <>
           <Card>
             <Label>{t("delivery.label")}</Label>
-            <View style={styles.choices} accessibilityRole="radiogroup">
-              {DELIVERIES.map((d) => {
-                const on = s.delivery === d;
-                return (
-                  <Pressable
-                    key={d}
-                    accessibilityRole="radio"
-                    accessibilityState={{ checked: on, disabled: setDelivery.isPending }}
-                    disabled={setDelivery.isPending}
-                    onPress={() => setDelivery.mutate({ delivery: d })}
-                    style={[
-                      styles.choice,
-                      {
-                        borderColor: on ? theme.accent : theme.line,
-                        backgroundColor: on ? theme.accent : "transparent",
-                      },
-                    ]}
-                  >
-                    <Text style={[styles.choiceText, { color: on ? theme.accentText : theme.text }]}>
-                      {t(`delivery.${d}`)}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
+            <Segments
+              label={t("delivery.label")}
+              value={s.delivery}
+              onChange={(delivery) => setDelivery.mutate({ delivery })}
+              options={DELIVERIES.map((d) => ({ value: d, label: t(`delivery.${d}`) }))}
+            />
             <Note>
               {s.delivery === "immediate"
                 ? t("delivery.immediateInfo")
@@ -113,73 +123,90 @@ export default function SubjectScreen() {
                   : t("delivery.silentInfo")}
             </Note>
             {s.delivery === "digest" && (
-              <View style={styles.hours}>
-                <Button
-                  kind="plain"
-                  label={t("delivery.earlier")}
-                  disabled={setDelivery.isPending}
-                  onPress={() =>
-                    setDelivery.mutate({ delivery: "digest", digest_hour: (s.digest_hour + 23) % 24 })
-                  }
-                />
-                <Label>{hourLabel(s.digest_hour)}</Label>
-                <Button
-                  kind="plain"
-                  label={t("delivery.later")}
-                  disabled={setDelivery.isPending}
-                  onPress={() =>
-                    setDelivery.mutate({ delivery: "digest", digest_hour: (s.digest_hour + 1) % 24 })
-                  }
-                />
-              </View>
+              <Pick
+                label={ts("hour")}
+                options={Array.from({ length: 24 }, (_, h) => ({ value: String(h), label: hourLabel(h) }))}
+                chosen={[String(s.digest_hour)]}
+                onChange={([h]) => setDelivery.mutate({ delivery: "digest", digest_hour: Number(h) })}
+              />
             )}
           </Card>
-          {s.unread > 0 && (
-            <Button
-              kind="plain"
-              label={t("markRead")}
-              busy={markAll.isPending}
-              onPress={() => markAll.mutate()}
-            />
-          )}
+          {s.key === "reminders" && <ComingReminders />}
           {(messages.data?.items ?? []).length === 0 && !messages.isLoading && <Note>{t("empty")}</Note>}
-          {(messages.data?.items ?? []).map((n) => (
-            <View key={n.id} style={styles.message}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={n.read_at ? n.title : t("unreadItem", { title: n.title })}
-                accessibilityHint={n.read_at ? undefined : t("markOneHint")}
-                disabled={!!n.read_at || markOne.isPending}
-                onPress={() => markOne.mutate(n.id)}
-              >
-                <Card style={n.read_at ? undefined : { borderColor: theme.accent }}>
-                  <Label>{n.title}</Label>
-                  {n.body ? <Note>{n.body}</Note> : null}
-                  <Note>{format.relativeTime(new Date(n.created_at), Date.now())}</Note>
-                </Card>
-              </Pressable>
-              {!n.settled && (n.next_reminder_at || stopped.includes(n.id)) && (
-                <View style={styles.again}>
-                  <View style={{ flex: 1 }}>
+          {(messages.data?.items ?? []).map((n) => {
+            const open = wayTo(n.subject);
+            const { run } = n.subject as { run?: string };
+            // The name is at the top already.
+            const named = n.title.trim() === name.trim() && !!n.body;
+            return (
+              <View key={n.id} style={[styles.message, { borderColor: theme.line }]}>
+                <View style={styles.line}>
+                  {!n.read_at && <View style={[styles.point, { backgroundColor: theme.accent }]} />}
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={n.read_at ? n.title : t("unreadItem", { title: n.title })}
+                    accessibilityHint={n.read_at || open ? undefined : t("markOneHint")}
+                    disabled={!!n.read_at && !open}
+                    onPress={() => {
+                      if (!n.read_at) markOne.mutate(n.id);
+                      open?.(router);
+                    }}
+                    style={styles.said}
+                  >
                     <Note>
-                      {n.next_reminder_at
-                        ? t("again.next", {
-                            when: format.relativeTime(new Date(n.next_reminder_at), Date.now()),
-                          })
-                        : t("again.stopped")}
+                      {[
+                        tk.has(n.kind as "task.reminder") ? tk(n.kind as "task.reminder") : null,
+                        format.relativeTime(new Date(n.created_at), Date.now()),
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
                     </Note>
-                  </View>
-                  <Button
-                    small
-                    kind="plain"
-                    label={t(n.next_reminder_at ? "again.stop" : "again.start")}
-                    busy={remind.isPending && remind.variables?.n === n.id}
-                    onPress={() => remind.mutate({ n: n.id, on: !n.next_reminder_at })}
+                    {!named && <Label>{n.title}</Label>}
+                    {n.body && !n.markdown ? <Note>{n.body}</Note> : null}
+                  </Pressable>
+                  <IconButton
+                    icon="close"
+                    label={`${ts("delete")}: ${n.title}`}
+                    busy={remove.isPending && remove.variables === n.id}
+                    onPress={() => remove.mutate(n.id)}
                   />
                 </View>
-              )}
-            </View>
-          ))}
+                {n.body && n.markdown && <Markdown source={n.body} muted />}
+                {run && (
+                  <Actions>
+                    <Button
+                      small
+                      label={ts("openRequest")}
+                      onPress={() => {
+                        if (!n.read_at) markOne.mutate(n.id);
+                        router.push({ pathname: "/chat", params: { request: run } });
+                      }}
+                    />
+                  </Actions>
+                )}
+                {!n.settled && (n.next_reminder_at || stopped.includes(n.id)) && (
+                  <View style={styles.again}>
+                    <View style={{ flex: 1 }}>
+                      <Note>
+                        {n.next_reminder_at
+                          ? t("again.next", {
+                              when: format.relativeTime(new Date(n.next_reminder_at), Date.now()),
+                            })
+                          : t("again.stopped")}
+                      </Note>
+                    </View>
+                    <Button
+                      small
+                      kind="plain"
+                      label={t(n.next_reminder_at ? "again.stop" : "again.start")}
+                      busy={remind.isPending && remind.variables?.n === n.id}
+                      onPress={() => remind.mutate({ n: n.id, on: !n.next_reminder_at })}
+                    />
+                  </View>
+                )}
+              </View>
+            );
+          })}
         </>
       )}
     </Screen>
@@ -187,18 +214,9 @@ export default function SubjectScreen() {
 }
 
 const styles = StyleSheet.create({
-  message: { gap: 6 },
-  again: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 4 },
-  choices: { flexDirection: "row", gap: 8 },
-  choice: {
-    flex: 1,
-    minHeight: 44,
-    borderRadius: 12,
-    borderWidth: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 6,
-  },
-  choiceText: { fontSize: 14, fontWeight: "600" },
-  hours: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  message: { gap: 6, borderBottomWidth: StyleSheet.hairlineWidth, paddingBottom: 10 },
+  line: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
+  point: { width: 8, height: 8, borderRadius: 4, marginTop: 5 },
+  said: { flex: 1, gap: 2 },
+  again: { flexDirection: "row", alignItems: "center", gap: 8 },
 });

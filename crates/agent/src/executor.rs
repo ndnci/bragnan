@@ -1658,7 +1658,7 @@ async fn work(
         &bragnan,
     );
     let waits = runs::waits_for_person(db, scope, run.id).await.map_err(retry)?;
-    let goes_on = runs::goes_on_alone(db, scope, reliability.limits.go_on_alone)
+    let goes_on = runs::goes_on_alone(db, scope, run.id, reliability.limits.go_on_alone)
         .await
         .map(|most| if most > run.went_on { most } else { 0 })
         .map_err(retry)?;
@@ -3461,10 +3461,15 @@ impl AgentLoop<'_> {
         runs::set_stop_reason(self.db, self.scope, run.id, rule.code())
             .await
             .map_err(retry)?;
-        Ok(LoopEnd::Answered(format!(
-            "I stopped working on this request because {}.",
-            rule.explanation()
-        )))
+        Ok(LoopEnd::Answered(self.stopped_at(rule)))
+    }
+
+    /// Why it stopped, in the person's language, when the model did not say it.
+    fn stopped_at(&self, rule: StopRule) -> String {
+        bragnan_notify::text::texts(&self.locale)
+            .stopped
+            .why(rule.code())
+            .unwrap_or_default()
     }
 
     /// Whether a limit of the instance leaves the work where it is: someone raises it, or it goes on by itself.
@@ -3547,11 +3552,11 @@ impl AgentLoop<'_> {
         runs::set_stop_reason(self.db, self.scope, run.id, "spending_limit")
             .await
             .map_err(retry)?;
-        Ok(LoopEnd::Answered(format!(
-            "I stopped before going over a spending limit: {}. {}",
-            hit.describe(),
-            hit.raise()
-        )))
+        Ok(LoopEnd::Answered(
+            bragnan_notify::text::texts(&self.locale)
+                .stopped
+                .over(&hit.scope, &hit.period),
+        ))
     }
 
     /// Switches to the next model after a failure, which ends `step`. `false` when there is none.
@@ -5612,13 +5617,10 @@ impl AgentLoop<'_> {
                 .await
                 .map_err(retry)?;
         }
-        let fallback = format!(
-            "I stopped working on this request because {}. Ask me to continue if needed.",
-            rule.explanation()
-        );
-        if matches!(rule, StopRule::Budget | StopRule::OwnBudget) {
+        // The budget the person gave is spent: nothing more is asked of a model.
+        if rule == StopRule::OwnBudget {
             self.offer(run, rule, &[]).await?;
-            return Ok(LoopEnd::Answered(fallback));
+            return Ok(LoopEnd::Answered(self.stopped_at(rule)));
         }
         let transcript = turns::load(self.db, self.scope, run.id).await.map_err(retry)?;
         let mut messages = self.full_messages(transcript);
@@ -5646,8 +5648,10 @@ impl AgentLoop<'_> {
             self.offer(run, rule, &[]).await?;
             (
                 format!(
-                    "[System notice] You must stop now because {}. Without calling any tool, tell the user \
-                     briefly what was done, what was not, and what remains.",
+                    "[System notice] You must stop now because {}. Without calling any tool, write in the \
+                     user's language what they asked for from what you have so far: the results first, as \
+                     complete as they are, with their sources. Then say in one or two sentences that you \
+                     stopped, why, and what remains.",
                     rule.explanation()
                 ),
                 "Summarizing where things stand",
@@ -5658,7 +5662,7 @@ impl AgentLoop<'_> {
         match self.call_model(run, flatten(messages), vec![], title).await? {
             Ok(turn) if turn.cancelled => Ok(LoopEnd::Cancelled(turn.text)),
             Ok(turn) if !turn.text.trim().is_empty() => Ok(LoopEnd::Answered(turn.text.trim().to_string())),
-            _ => Ok(LoopEnd::Answered(fallback)),
+            _ => Ok(LoopEnd::Answered(self.stopped_at(rule))),
         }
     }
 

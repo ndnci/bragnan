@@ -95,6 +95,10 @@ pub struct NewBrief {
     pub reads: Vec<Source>,
     /// Something more to ask, in their own words.
     pub words: Option<String>,
+    /// It goes on past the limits the instance sets for one request, as often as the administrators allow.
+    /// The budgets still stop it. Left out: as it was, and yes for a new one.
+    #[serde(default)]
+    pub past_limits: Option<bool>,
 }
 
 #[derive(Debug, Clone, Serialize, utoipa::ToSchema)]
@@ -108,6 +112,8 @@ pub struct Brief {
     pub days: Vec<Day>,
     pub reads: Vec<Source>,
     pub words: Option<String>,
+    /// It goes on past the limits the instance sets for one request (the budgets still stop it).
+    pub past_limits: bool,
     pub timezone: String,
     #[serde(with = "time::serde::rfc3339::option")]
     pub next_at: Option<OffsetDateTime>,
@@ -220,6 +226,7 @@ pub async fn get(tx: &mut Tx) -> Result<Option<Brief>, Error> {
             days: k.days,
             reads: k.reads,
             words: k.words,
+            past_limits: crate::care::past_limits(&config),
             timezone,
             next_at,
             last_at,
@@ -236,6 +243,10 @@ pub async fn set(tx: &mut Tx, b: &NewBrief, by_agent: bool, now: OffsetDateTime)
         .await
         .map_err(db_err)?;
     let t = &texts(&locale).brief;
+    let there = get(tx).await?;
+    let past_limits = b
+        .past_limits
+        .unwrap_or_else(|| there.as_ref().is_none_or(|b| b.past_limits));
     let d = Definition {
         name: t.name.into(),
         description: None,
@@ -252,14 +263,14 @@ pub async fn set(tx: &mut Tx, b: &NewBrief, by_agent: bool, now: OffsetDateTime)
         event_filter: None,
         action: Action::AgentRun,
         // Shown in lists; what is sent is written again each time.
-        action_config: json!({ "prompt": ask(&kept, &locale, &[]) }),
+        action_config: json!({ "prompt": ask(&kept, &locale, &[]), "past_limits": past_limits }),
         concurrency: Concurrency::Skip,
         // A server that was off at seven gives the brief when it is back, once.
         catch_up: CatchUp::Latest,
         max_attempts: None,
         monthly_budget_micros: None,
     };
-    let id = match get(tx).await? {
+    let id = match there {
         Some(there) => {
             if !there.on {
                 crate::set_paused(tx, there.automation_id, false, now).await?;
@@ -366,6 +377,7 @@ mod tests {
             days: days.to_vec(),
             reads: reads.to_vec(),
             words: words.map(str::to_owned),
+            past_limits: None,
         }
     }
 

@@ -55,7 +55,8 @@ describe("audit log wording", () => {
     const actions = written();
     expect(actions.length).toBeGreaterThan(50);
     expect(actions.filter((a) => !t.has(`actions.${actionKey(a)}`))).toEqual([]);
-  });
+    // It reads all the code of the server, which a busy disk gives slowly.
+  }, 30_000);
 
   it("says each action in every language, never as its code", () => {
     for (const locale of locales) {

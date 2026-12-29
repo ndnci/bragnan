@@ -132,13 +132,73 @@
   "phone_title": "Köməkçiniz telefonunuzdan soruşur",
   "limit_title": "Sorğu limitinə çatdı",
   "limit_body": "“{request}” tapdığı hər şeylə dayandırıldı. Daha çox verin və ya indiyə qədər əldə etdiyini soruşun.",
+  "stopped": {
+    "at": {
+      "max_steps": "Bir sorğu üçün addım limitində dayandım.",
+      "max_tool_calls": "Bir sorğu üçün hərəkət limitində dayandım.",
+      "budget_exceeded": "Bir sorğu üçün token limitində dayandım.",
+      "loop_detected": "Eyni yerdə fırlanırdım, ona görə dayandım.",
+      "no_progress": "Ardıcıl bir neçə hərəkət uğursuz oldu, ona görə dayandım.",
+      "time_limit": "Bu sorğunun verildiyi vaxtda dayandım.",
+      "request_budget": "Bu sorğuya ayrılan büdcədə dayandım.",
+      "cost_unknown": "Dayandırdım: bu sorğunun büdcəsi var, lakin modelinin dəyəri məlum deyil."
+    },
+    "go_on": "Daha çox lazımdırsa, davam etməyimi mənə deyin.",
+    "spending": "Xərcləmə limitini aşmadan əvvəl dayandım: {budget}. {raise}",
+    "budgets": {
+      "instance": "bu instansiyanın büdcəsi",
+      "workspace": "bu iş sahəsinin büdcəsi",
+      "agent": "köməkçinizin büdcəsi",
+      "role": "rolunuzun büdcəsi",
+      "request": "rolunuzun bir sorğu üçün icazə verdiyi maksimum xərc",
+      "own": "sizin büdcəniz"
+    },
+    "periods": {
+      "day": "gündə",
+      "week": "həftədə",
+      "month": "ayda"
+    },
+    "raise_role": "Administrator bunu İdarəetmə, Rollar bölməsində artıra bilər.",
+    "raise_own": "Bu, Mənim Bragnan, Büdcələr bölməsində artırıla bilər."
+  },
   "api_title": "{name}: bir əlaqə təsdiqinizi gözləyir",
   "api_body": "Köməkçiniz onu birləşdirməyi təklif edir. Açarınızın hara gedəcəyini oxuyun, seçin, sonra təsdiqləyin və ya rədd edin.",
+  "copy_title": "{name} mənbəyindən kopyalama ilişib qalıb",
+  "copy_body": "Artıq kopyalanan hissə təhlükəsizdir. Səbəbini görmək üçün onu açın, sonra son sətirdən davam etdirin və ya köməkçinizdən baxmasını xahiş edin.",
   "mcp_body": "Köməkçiniz onu bağlamağı təklif edir. Onun harada və niyə olduğunu oxuyun, sonra bağlayın və ya imtina edin.",
   "script_title": "{name}: bir proqram təsdiqinizi gözləyir",
   "script_body": "Onu Avtomatlaşdırmalar bölməsində, çata biləcəyi saytlarla birlikdə oxuyun, sonra təsdiqləyin və ya rədd edin.",
   "automation_proposal_title": "{name}: dəyişiklik təklif olunur",
   "automation_list_gone": "Tapşırıqlarını yerləşdirdiyi siyahı silindi, buna görə hər dəfə uğursuz olur. Onun tapşırıqları bunun əvəzinə gələnlər qutunuza gedə bilər.",
+  "automation": {
+    "failed": "Bu icra uğursuz oldu: {reason}.",
+    "failed_somehow": "Bu icra uğursuz oldu. Tarixçəsində daha çox məlumat var və Bragnan oradan onu bərpa edə bilər.",
+    "budget": "Onun aylıq büdcəsi xərclənib: növbəti ayda yenidən başlayacaq və ya ona daha çox verdikdə.",
+    "paused": "Ardıcıl olaraq çox dəfə uğursuz oldu, buna görə dayandırılıb. Avtomatlaşdırmalar bölməsində onu bərpa edin və ya davam etdirin.",
+    "stopped": "Bir limitdə dayandı. Qalanını istəmək üçün sorğunu açın və ya bu avtomatlaşdırmanın parametrlərindəki limitləri aşmasına icazə verin.",
+    "reasons": {
+      "budget": "aylıq büdcəyə çatıldı",
+      "feature_off": "bu instansiyada səhər brifinqi söndürülüb",
+      "rate_limited": "bu saatda çox sayda işləmə",
+      "role": "rolunuz artıq buna icazə vermir",
+      "failed": "Bragnanın işləməsi uğursuz oldu",
+      "not_approved": "proqram təsdiqlənmədi",
+      "script_error": "proqram xəta səbəbindən dayandı",
+      "script_timeout": "proqram çox uzun çəkdi",
+      "script_killed": "proqram çox yaddaş istifadə etdi",
+      "result_invalid": "nəticəsi oxuna bilmədi",
+      "wake_limit": "gündəlik oyanma limitinə çatıldı",
+      "wake_not_allowed": "bu proqram Bragnanı oyada bilməz",
+      "internet_off": "sandboxun internetə çıxışı yoxdur",
+      "no_sandbox": "bu nüsxədə kod sandboxu yoxdur",
+      "no_workshop": "bu instansiyada emalatxana söndürülüb",
+      "interrupted": "server bitməzdən əvvəl dayandı",
+      "sandbox_unavailable": "sandboxa çatmaq mümkün olmadı",
+      "script_invalid": "sandbox proqramı rədd etdi",
+      "forbidden": "bu nüsxədə icazə verilmir",
+      "state_too_large": "həddindən artıq çox məlumat saxladı"
+    }
+  },
   "nothing_new": "Yeni heç nə yoxdur.",
   "views": {
     "yes": "Bəli",

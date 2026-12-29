@@ -241,6 +241,12 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   the code. The cards of what Bragnan would do itself (ADR-0239) are written by the model from that same content: they are shown as
   plain text, twelve at most, for a closed list of parts of Bragnan. Ticking one gives no right, the tools that connect an account or turn
   something on still ask, and none of them writes to the other service. One that was not ticked cannot be marked as done.
+  To say whether the data of a service can come, a key of the import is tried only on the service whose name it has, at the address written in
+  the code for it, with a call that reads.
+- A copy from a connected service into a table (ADR-0243) follows a recipe written by the model from what the service answered, which
+  strangers may have written. The recipe only says where things are: the server refuses any call that does more than read, never leaves the
+  address of the connection (a following page elsewhere stops it), writes in one table the person can write in, and starts no automation. What it
+  reads goes through no model.
 
 - Chat apps' API base URLs are set by the administrator only; they must be HTTPS in production,
   except a server the administrator runs (Mattermost, Matrix, Nextcloud, Gotify…), which may be on
@@ -500,6 +506,12 @@ style attributes. A style injection could change how a page looks, but it cannot
 - The phone app pins the instance key's fingerprint at pairing. The person compares it with the one
   the web shows next to the code, and the app refuses a pairing answer or a later address whose
   signed discovery does not match it. A moved address is only used after the person accepts it.
+- **The web app keeps copies on the device** (ADR-0245) so that it opens without a connection: by itself in the app added to a home screen, by
+  choice in a tab. A closed list of addresses says what may be kept; the vault, the bank, health, keys, the administration, the contents of files and
+  private requests are not in it, and a test checks it. Copies are erased at sign-out, when the session is refused, and when another account signs
+  in. They are not encrypted by Bragnan: somebody who can unlock the device and open its browser can read them, as they could read the session.
+  An administrator can refuse them for everyone, and each device then erases its own the next time it reaches the server.
+  Signing a lost device out from another one erases its copies the next time it reaches the server, not before.
 - Phone tokens live in the system keychain (`WHEN_UNLOCKED_THIS_DEVICE_ONLY`: no backup, no other
   device). Access tokens are short; refresh tokens are single use, and replaying one signs the
   phone out.

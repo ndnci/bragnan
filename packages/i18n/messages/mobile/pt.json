@@ -323,52 +323,21 @@
     "notReached": "Não foi possível ligar. O site informa o motivo."
   },
   "approval": {
-    "title": "Permitir: {title}?",
-    "allow": "Permitir",
-    "deny": "Negar",
-    "critical": "Ações críticas perguntam sempre.",
     "status": {
       "approved": "Permitido",
       "denied": "Negado",
       "expired": "Expirado",
       "pending": "A aguardar"
-    },
-    "titleSeveral": "Permitir: {title}? (×{count})",
-    "allowAll": "Permitir estes",
-    "request": "Até que este pedido termine",
-    "hour": "Por uma hora",
-    "always": "Sempre",
-    "anyAddress": "As outras opções são sobre qualquer endereço, independentemente do site.",
-    "sameAction": "As outras opções são sobre toda a vez que ele quiser fazer isto.",
-    "whatever": "Tudo, qualquer que seja a ação",
-    "whateverAbout": "Ele ainda pergunta antes de pagar, de usar um segredo do seu cofre, de eliminar algo permanentemente ou de agir no seu computador, e para as poucas ações que perguntam sempre.",
-    "noDoubt": "Com as outras opções, não há uma segunda verificação antes de ele voltar a fazer isto. Continua a perguntar antes de um segredo sair, ou depois de um texto feito para o direcionar.",
-    "oneByOne": "Um por um",
-    "denyAll": "Recusar estes",
-    "everything": "Tudo com {service}",
-    "everythingAbout": "Toda a ação de {service}, mesmo aquela que não pode ser desfeita. “Sempre” exclui aquelas que o serviço diz que destroem algo.",
-    "everythingDestroys": "Toda a ação de {service}. Não “sempre”: o serviço diz que esta destrói algo. Permita-a por si só, acima."
+    }
   },
   "inbox": {
     "approvals": "A aguardar a sua resposta",
     "proposals": "Solicitado por pessoas",
-    "notifications": "Notificações",
     "empty": "Nada de novo.",
     "markAll": "Marcar tudo como lido",
     "openUnread": "{name}, {count, plural, =0 {nada de novo} one {# não lido} other {# não lidos}}",
     "unreadItem": "Não lido: {title}",
     "markOneHint": "Marca esta mensagem como lida",
-    "markRead": "Marcar este assunto como lido",
-    "themes": {
-      "approvals": "A aguardar por si",
-      "reminders": "Lembretes",
-      "tasks": "Tarefas",
-      "people": "Pessoas",
-      "files": "Ficheiros",
-      "apps": "Aplicações",
-      "system": "Administração",
-      "general": "Outros"
-    },
     "delivery": {
       "label": "Como estas mensagens chegam até si",
       "immediate": "Imediatamente",
@@ -377,9 +346,7 @@
       "digestAt": "Resumo diário às {hour}",
       "immediateInfo": "Cada mensagem chega assim que é enviada, neste telemóvel e também nos seus chats. Os horários de silêncio continuam a aplicar-se.",
       "digestInfo": "Uma mensagem por dia às {hour} com tudo de novo, em vez de uma por evento.",
-      "silentInfo": "Mantido apenas nesta caixa de entrada: nenhuma notificação neste telemóvel, nos seus chats ou por e-mail.",
-      "earlier": "Uma hora antes",
-      "later": "Uma hora depois"
+      "silentInfo": "Mantido apenas nesta caixa de entrada: nenhuma notificação neste telemóvel, nos seus chats ou por e-mail."
     },
     "again": {
       "next": "Lembrete {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Adicionar uma tarefa",
     "placeholder": "Comprar pão",
-    "empty": "Nenhuma tarefa a fazer.",
     "due": "Vence em {date}",
     "complete": "Marcar {title} como concluída",
     "reopen": "Marcar {title} como não concluída",
-    "showDone": "Mostrar tarefas concluídas",
-    "hideDone": "Ocultar tarefas concluídas",
     "repeats": {
       "daily": "Todos os dias",
       "weekdays": "Segunda a sexta",
@@ -413,7 +377,6 @@
     "root": "Ficheiros",
     "open": "Abrir {name}",
     "size": "{size} · {date}",
-    "edit": "Editar",
     "editNamed": "Editar {name}",
     "notesNamed": "Comentários e links de {name}",
     "textOf": "Texto de {name}",
@@ -603,6 +566,7 @@
     "title": "Privacidade",
     "intro": "O que escreve e anexa nesta aplicação vai para o Bragnan com o qual a emparelhou. A aplicação não tem publicidade nem ferramentas de análise.",
     "others": "As notificações passam pela Expo e depois pela Apple ou pela Google, sem dizer de que tratam. O reconhecimento de voz do seu telemóvel pode enviar a sua voz à Apple ou à Google.",
+    "reports": "Esta aplicação envia ao seu editor apenas uma coisa: a denúncia de uma resposta, quando a envia. Antes, mostra-lhe tudo o que ela contém.",
     "policy": "Ler a política de privacidade"
   },
   "glance": {
@@ -654,5 +618,35 @@
     "connected": "O seu relógio está ligado.",
     "late": "O seu relógio não respondeu a tempo. Abra o Bragnan nele e tente novamente.",
     "devices": "Ele está na sua lista de dispositivos, na web, onde o pode desligar do Bragnan."
+  },
+  "report": {
+    "label": "Denunciar esta resposta",
+    "intro": "Para uma resposta ofensiva ou perigosa. A denúncia vai para o editor desta aplicação, não para o seu assistente. Não diz quem é.",
+    "reason": "Motivo",
+    "reasons": {
+      "hate": "De ódio ou insultuosa",
+      "sexual": "Sexual",
+      "violence": "Violenta ou chocante",
+      "danger": "Perigosa ou incentiva a automutilação",
+      "false": "Falsa ou enganosa",
+      "other": "Outra coisa"
+    },
+    "commentField": "Comentário (opcional)",
+    "commentHint": "Nada privado: nem nome, nem morada",
+    "comment": "Comentário",
+    "withAnswer": "Enviar o texto da resposta",
+    "withAnswerAbout": "Ajuda a entender. Verifique primeiro se não contém nada privado.",
+    "withLongAnswer": "Ajuda a entender. Verifique primeiro se não contém nada privado. Esta resposta é longa: apenas o início é enviado.",
+    "see": "Ver o que é enviado",
+    "all": "Isto é tudo o que é enviado",
+    "answer": "A resposta",
+    "version": "Versão da aplicação",
+    "system": "Sistema do telemóvel",
+    "language": "Idioma da aplicação",
+    "send": "Enviar",
+    "change": "Alterar",
+    "sent": "A denúncia foi enviada. Obrigado.",
+    "many": "Muitas denúncias vieram da sua rede hoje. Tente novamente amanhã.",
+    "failed": "A denúncia não foi enviada. Verifique a sua ligação e tente novamente."
   }
 }

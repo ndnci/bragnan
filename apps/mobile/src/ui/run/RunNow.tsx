@@ -124,6 +124,8 @@ export function RunNow({
       {phase === "paused" && (
         <Button
           small
+          kind="light"
+          icon="resume"
           label={t(view.givesWay ? "resumeNow" : "resume")}
           busy={resume.isPending}
           onPress={() => resume.mutate()}

@@ -473,7 +473,13 @@ pub fn link(public_url: &str, subject: &Value) -> String {
         Some("task") => uuid.map(app_links::task),
         Some("goal") => Some(app_links::GOALS.to_owned()),
         Some("call") => Some(app_links::CALLS.to_owned()),
-        Some("automation") => uuid.map(app_links::automation),
+        // A run that a limit stopped is gone on with in its request.
+        Some("automation") => subject["run"]
+            .as_str()
+            .and_then(|r| Uuid::parse_str(r).ok())
+            .map(app_links::request)
+            .or_else(|| uuid.map(app_links::automation)),
+        Some("run") => uuid.map(app_links::request),
         Some("file") => uuid.map(app_links::file),
         Some("person") => uuid.map(app_links::person),
         Some("skill") => uuid.map(app_links::skill),
@@ -553,6 +559,7 @@ pub async fn send_due(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
         let lines: Vec<Item> = items
             .iter()
             .map(|d| Item {
+                kind: d.kind.clone(),
                 title: d.title.clone(),
                 body: d.body.clone(),
                 link: link(&ch.public_url, &d.subject),
@@ -726,7 +733,7 @@ async fn deliver_one(
             let t = texts(&d.locale);
             let mut text = String::new();
             if let Some(b) = &d.body {
-                text.push_str(b);
+                text.push_str(&crate::plain(&d.kind, b, true));
                 text.push_str("\n\n");
             }
             text.push_str(&fill(t.open_link, &[("url", &url)]));
@@ -744,6 +751,7 @@ async fn deliver_one(
             })
         }
         Channel::Push => {
+            let body = d.body.as_deref().map(|b| crate::plain(&d.kind, b, false));
             push_to_devices(
                 pool,
                 ch,
@@ -753,7 +761,7 @@ async fn deliver_one(
                     subject_id: d.subject_id,
                     kind: &d.kind,
                     title: &d.title,
-                    body: d.body.as_deref(),
+                    body: body.as_deref(),
                     url: &url,
                     tag: d.group_key.clone(),
                     priority: d.priority,
@@ -770,6 +778,7 @@ async fn deliver_one(
 
 /// One message of a chat delivery.
 struct Item {
+    kind: String,
     title: String,
     body: Option<String>,
     link: String,
@@ -809,33 +818,60 @@ async fn subject_info(pool: &PgPool, id: Option<Uuid>, locale: &str) -> Result<O
     }))
 }
 
-/// One message in full: its title, its text and where to open it.
-fn one_text(i: &Item) -> String {
-    let mut text = i.title.clone();
-    if let Some(b) = &i.body {
-        text.push_str("\n\n");
-        text.push_str(b);
+impl Item {
+    /// The title, unless the message is shown under a subject of that name and has something else to say.
+    fn title_under(&self, subject: Option<&SubjectInfo>) -> Option<&str> {
+        let said = subject.is_some_and(|s| s.name.trim() == self.title.trim()) && self.body.is_some();
+        (!said).then_some(self.title.as_str())
     }
-    text.push_str("\n\n");
-    text.push_str(&i.link);
-    text
+}
+
+/// One message in full: its title, its text and where to open it. What the assistant wrote keeps its marks,
+/// which each chat app shows its own way.
+fn one_text(i: &Item, subject: Option<&SubjectInfo>) -> bragnan_channels::Outgoing {
+    let title = i.title_under(subject);
+    let written = crate::is_markdown(&i.kind);
+    let title = title.map(|t| if written { escaped(t) } else { t.to_owned() });
+    let parts: Vec<&str> = [title.as_deref(), i.body.as_deref(), Some(&i.link)]
+        .into_iter()
+        .flatten()
+        .collect();
+    let text = parts.join("\n\n");
+    if written {
+        bragnan_channels::Outgoing::markdown(text)
+    } else {
+        bragnan_channels::Outgoing::text(text)
+    }
+}
+
+/// Words that are not Markdown, for a text that is.
+fn escaped(words: &str) -> String {
+    let mut out = String::with_capacity(words.len());
+    for c in words.chars() {
+        if c.is_ascii_punctuation() {
+            out.push('\\');
+        }
+        out.push(c);
+    }
+    out
 }
 
 /// Several messages as one: a line each, then where to read them all.
-fn list_text(items: &[Item], link: &str) -> String {
-    format!("{}\n\n{link}", lines(items))
+fn list_text(items: &[Item], subject: Option<&SubjectInfo>, link: &str) -> String {
+    format!("{}\n\n{link}", lines(items, subject))
 }
 
 /// A line for each message.
-fn lines(items: &[Item]) -> String {
+fn lines(items: &[Item], subject: Option<&SubjectInfo>) -> String {
     let mut text = String::new();
     for i in items.iter().take(DIGEST_MAX_LINES) {
+        let body = i.body.as_deref().map(|b| in_a_line(&i.kind, b));
+        let parts: Vec<&str> = [i.title_under(subject), body.as_deref()]
+            .into_iter()
+            .flatten()
+            .collect();
         text.push_str("• ");
-        text.push_str(&i.title);
-        if let Some(b) = &i.body {
-            text.push_str(" — ");
-            text.push_str(&crate::clip(&b.replace('\n', " "), 160));
-        }
+        text.push_str(&parts.join(" — "));
         text.push('\n');
     }
     if items.len() > DIGEST_MAX_LINES {
@@ -843,6 +879,12 @@ fn lines(items: &[Item]) -> String {
     }
     text.truncate(text.trim_end().len());
     text
+}
+
+/// The start of a message, on one line.
+fn in_a_line(kind: &str, body: &str) -> String {
+    let words = crate::plain(kind, body, false);
+    crate::clip(&words.split_whitespace().collect::<Vec<_>>().join(" "), 160)
 }
 
 fn count_text(locale: &str, n: usize) -> String {
@@ -899,23 +941,20 @@ async fn to_chat(
     app: &dyn bragnan_channels::ChatChannel,
     link: &bragnan_channels::links::Link,
     subject: Option<&SubjectInfo>,
-    text: String,
+    message: bragnan_channels::Outgoing,
 ) -> Result<String, Error> {
     let thread = match subject {
         Some(s) if app.topics().await => thread_for(pool, app, link, s).await?,
         _ => None,
     };
-    let headed = |text: String| {
-        let out = bragnan_channels::Outgoing::text(text);
-        match subject {
-            Some(s) => out.headed(&s.name),
-            None => out,
-        }
+    let headed = |out: bragnan_channels::Outgoing| match subject {
+        Some(s) => out.headed(&s.name),
+        None => out,
     };
     let Some(thread) = thread else {
-        return app.send(&link.external_id, &headed(text)).await;
+        return app.send(&link.external_id, &headed(message)).await;
     };
-    let out = bragnan_channels::Outgoing::text(text.clone()).in_thread(Some(thread));
+    let out = message.clone().in_thread(Some(thread));
     match app.send(&link.external_id, &out).await {
         Err(e) if e.kind == ErrorKind::BadRequest => {
             if let Some(s) = subject {
@@ -926,7 +965,7 @@ async fn to_chat(
                     .await
                     .map_err(db_err)?;
             }
-            app.send(&link.external_id, &headed(text)).await
+            app.send(&link.external_id, &headed(message)).await
         }
         r => r,
     }
@@ -978,9 +1017,9 @@ async fn to_chats(
     );
     let combined = || {
         if items.len() == 1 && !together {
-            one_text(&items[0])
+            one_text(&items[0], subject)
         } else {
-            list_text(items, &all_link)
+            bragnan_channels::Outgoing::text(list_text(items, subject, &all_link))
         }
     };
     let (mut sent, mut retry) = (0, None);
@@ -1047,14 +1086,14 @@ async fn to_chats(
             };
             vec![app.send_late(&link.external_id, &line).await]
         } else {
-            let texts: Vec<String> = if together || channel.about().batches {
+            let messages: Vec<bragnan_channels::Outgoing> = if together || channel.about().batches {
                 vec![combined()]
             } else {
-                items.iter().map(one_text).collect()
+                items.iter().map(|i| one_text(i, subject)).collect()
             };
-            let mut out = Vec::with_capacity(texts.len());
-            for text in texts {
-                out.push(to_chat(pool, app.as_ref(), &link, subject, text).await);
+            let mut out = Vec::with_capacity(messages.len());
+            for message in messages {
+                out.push(to_chat(pool, app.as_ref(), &link, subject, message).await);
             }
             out
         };
@@ -1333,8 +1372,8 @@ pub async fn send_digests(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> 
             continue;
         }
         let mut tx = pool.begin().await.map_err(db_err)?;
-        let items: Vec<(Uuid, String, Option<String>, bool)> = sqlx::query_as(
-            "SELECT d.id, n.title, n.body, n.read_at IS NOT NULL FROM notification_deliveries d
+        let items: Vec<(Uuid, String, Option<String>, bool, String)> = sqlx::query_as(
+            "SELECT d.id, n.title, n.body, n.read_at IS NOT NULL, n.kind FROM notification_deliveries d
              JOIN notifications n ON n.id = d.notification_id
              WHERE d.user_id = $1 AND d.status = 'digest' AND NOT d.subject_digest
              ORDER BY n.created_at FOR UPDATE OF d SKIP LOCKED",
@@ -1355,12 +1394,12 @@ pub async fn send_digests(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> 
         if !unread.is_empty() {
             let t = texts(&locale);
             let mut text = format!("{}\n\n", t.digest_intro);
-            for (_, title, body, _) in unread.iter().take(DIGEST_MAX_LINES) {
+            for (_, title, body, _, kind) in unread.iter().take(DIGEST_MAX_LINES) {
                 text.push_str("• ");
                 text.push_str(title);
                 if let Some(b) = body {
                     text.push_str(" — ");
-                    text.push_str(&crate::clip(b, 160));
+                    text.push_str(&in_a_line(kind, b));
                 }
                 text.push('\n');
             }
@@ -1457,14 +1496,19 @@ pub async fn remind(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Result
             let items: Vec<Item> = about
                 .iter()
                 .map(|w| Item {
+                    kind: w.kind.clone(),
                     title: w.title.clone(),
                     body: w.body.clone(),
                     link: link(&ch.public_url, &w.subject),
                 })
                 .collect();
             let mut body = match items.as_slice() {
-                [one] => one.body.clone().unwrap_or_default(),
-                many => lines(many),
+                [one] => one
+                    .body
+                    .as_deref()
+                    .map(|b| crate::plain(&one.kind, b, true))
+                    .unwrap_or_default(),
+                many => lines(many, None),
             };
             if about.len() == 1 && first.last {
                 body.push_str(if body.is_empty() { "" } else { "\n\n" });
@@ -1493,6 +1537,7 @@ pub async fn remind(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Result
                 }
                 Channel::Chat => {
                     let one = Item {
+                        kind: "waiting.reminder".into(),
                         title,
                         body: Some(body).filter(|b| !b.is_empty()),
                         link: url,
@@ -1625,9 +1670,9 @@ pub async fn send_subject_digests(pool: &PgPool, ch: &Channels, now: OffsetDateT
         if locked.is_none() {
             continue;
         }
-        type Row = (Uuid, String, String, Option<String>, Value, bool);
+        type Row = (Uuid, String, String, Option<String>, Value, bool, String);
         let rows: Vec<Row> = sqlx::query_as(
-            "SELECT d.id, d.channel::text, n.title, n.body, n.subject, n.read_at IS NOT NULL
+            "SELECT d.id, d.channel::text, n.title, n.body, n.subject, n.read_at IS NOT NULL, n.kind
              FROM notification_deliveries d JOIN notifications n ON n.id = d.notification_id
              WHERE n.subject_id = $1 AND d.status = 'digest' AND d.subject_digest AND n.created_at <= $2
              ORDER BY n.created_at, n.id FOR UPDATE OF d SKIP LOCKED",
@@ -1649,11 +1694,12 @@ pub async fn send_subject_digests(pool: &PgPool, ch: &Channels, now: OffsetDateT
         .await
         .map_err(db_err)?;
         let mut by_channel: BTreeMap<String, Vec<(Uuid, Item)>> = BTreeMap::new();
-        for (id, channel, title, body, about, is_read) in rows {
+        for (id, channel, title, body, about, is_read, kind) in rows {
             if !is_read {
                 by_channel.entry(channel).or_default().push((
                     id,
                     Item {
+                        kind,
                         title,
                         body,
                         link: link(&ch.public_url, &about),
@@ -1713,7 +1759,7 @@ pub async fn send_subject_digests(pool: &PgPool, ch: &Channels, now: OffsetDateT
                         let t = texts(&sj.locale);
                         let mut text = fill(t.subject_digest_intro, &[("subject", &info.name)]);
                         text.push_str("\n\n");
-                        text.push_str(&list_text(&items, &url));
+                        text.push_str(&list_text(&items, Some(&info), &url));
                         text.push_str("\n\n-- \n");
                         text.push_str(t.email_footer);
                         let email = Email {
@@ -1875,26 +1921,60 @@ mod tests {
 
     #[test]
     fn several_messages_read_as_one() {
+        let item = |kind: &str, title: &str, body: Option<&str>| Item {
+            kind: kind.into(),
+            title: title.into(),
+            body: body.map(str::to_owned),
+            link: "https://b.example/".into(),
+        };
         let items = vec![
-            Item {
-                title: "Applied at Acme".into(),
-                body: Some("Backend developer,\nremote".into()),
-                link: "https://b.example/".into(),
-            },
-            Item {
-                title: "Applied at Orchard".into(),
-                body: None,
-                link: "https://b.example/".into(),
-            },
+            item(
+                "task.reminder",
+                "Applied at Acme",
+                Some("Backend developer,\nremote"),
+            ),
+            item("task.reminder", "Applied at Orchard", None),
         ];
         assert_eq!(
-            list_text(&items, "https://b.example/inbox/1"),
+            list_text(&items, None, "https://b.example/inbox/1"),
             "• Applied at Acme — Backend developer, remote\n• Applied at Orchard\n\nhttps://b.example/inbox/1"
         );
+        let one = one_text(&items[0], None);
         assert_eq!(
-            one_text(&items[0]),
+            one.text,
             "Applied at Acme\n\nBackend developer,\nremote\n\nhttps://b.example/"
         );
+        assert!(!one.markdown);
+
+        // What the assistant wrote keeps its marks where they are shown, and loses them in a line; the name of
+        // its subject is not said twice.
+        let watch = SubjectInfo {
+            id: Uuid::nil(),
+            name: "Watch *everything*".into(),
+        };
+        let found = item(
+            "automation.result",
+            "Watch *everything*",
+            Some("## Today\n\n**Two** [posts](https://p.example/1)."),
+        );
+        let one = one_text(&found, Some(&watch));
+        assert_eq!(
+            one.text,
+            "## Today\n\n**Two** [posts](https://p.example/1).\n\nhttps://b.example/"
+        );
+        assert!(one.markdown);
+        let alone = one_text(&found, None).text;
+        assert!(alone.starts_with("Watch \\*everything\\*\n\n## Today"), "{alone}");
+        let found = [found];
+        assert_eq!(lines(&found, Some(&watch)), "• Today Two posts.");
+        assert_eq!(lines(&found, None), "• Watch *everything* — Today Two posts.");
+        assert_eq!(
+            crate::plain("automation.result", found[0].body.as_deref().unwrap(), true),
+            "Today\n\nTwo posts (https://p.example/1)."
+        );
+        // Without a text of its own, a message keeps its title.
+        let bare = [item("automation.result", "Watch *everything*", None)];
+        assert_eq!(lines(&bare, Some(&watch)), "• Watch *everything*");
         assert_eq!(count_text("fr", 3), "3 nouveaux messages");
         assert_eq!(count_text("en", 1), "1 new message");
     }

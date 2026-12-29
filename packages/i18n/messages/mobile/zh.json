@@ -323,52 +323,21 @@
     "notReached": "无法连接。网站说明了原因。"
   },
   "approval": {
-    "title": "允许：{title}？",
-    "allow": "允许",
-    "deny": "拒绝",
-    "critical": "关键操作每次询问。",
     "status": {
       "approved": "已允许",
       "denied": "已拒绝",
       "expired": "已过期",
       "pending": "等待中"
-    },
-    "titleSeveral": "允许: {title}? (×{count})",
-    "allowAll": "允许这些",
-    "request": "直到此请求结束",
-    "hour": "一小时",
-    "always": "始终",
-    "anyAddress": "其他选项适用于任何地址，无论站点如何。",
-    "sameAction": "其他选项适用于每次它想要执行此操作时。",
-    "whatever": "一切，无论何种操作",
-    "whateverAbout": "它在付款前仍会询问，在使用您保险库中的机密、永久删除某些内容或在您的计算机上执行操作时也会询问，对于少数始终会询问的操作同样如此。",
-    "noDoubt": "选择其他选项后，它再次执行此操作前不会再次确认。在机密外泄之前，或在收到用于引导它的文本之后，它仍会先询问。",
-    "oneByOne": "逐一",
-    "denyAll": "拒绝这些",
-    "everything": "与 {service} 相关的一切",
-    "everythingAbout": "{service} 的每个操作，即使是那些不可撤销的。“始终”排除了那些声称会销毁某些内容的操作。",
-    "everythingDestroys": "{service} 的每个操作。不是“始终”：该服务声称此操作会销毁某些内容。请单独允许它，如上所述。"
+    }
   },
   "inbox": {
     "approvals": "等待您的答复",
     "proposals": "由他人提出",
-    "notifications": "通知",
     "empty": "没有新消息。",
     "markAll": "全部标记为已读",
     "openUnread": "{name}, {count, plural, =0 {没有新内容} one {# 条未读} other {# 条未读}}",
     "unreadItem": "未读：{title}",
     "markOneHint": "将此消息标记为已读",
-    "markRead": "将此主题标记为已读",
-    "themes": {
-      "approvals": "等待您",
-      "reminders": "提醒",
-      "tasks": "任务",
-      "people": "人员",
-      "files": "文件",
-      "apps": "应用",
-      "system": "管理",
-      "general": "其他"
-    },
     "delivery": {
       "label": "这些消息如何送达您",
       "immediate": "立即",
@@ -377,9 +346,7 @@
       "digestAt": "每日摘要于 {hour}",
       "immediateInfo": "每条消息实时到达，在此手机和您的聊天中。静默时段仍然适用。",
       "digestInfo": "每天在 {hour} 发送一条包含所有新内容的消息，而不是每个事件一条。",
-      "silentInfo": "仅保留在此收件箱：此手机、聊天或电子邮件均无通知。",
-      "earlier": "提前一小时",
-      "later": "推迟一小时"
+      "silentInfo": "仅保留在此收件箱：此手机、聊天或电子邮件均无通知。"
     },
     "again": {
       "next": "提醒 {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "添加任务",
     "placeholder": "买面包",
-    "empty": "没有待办任务。",
     "due": "截止日期 {date}",
     "complete": "将 {title} 标记为已完成",
     "reopen": "将 {title} 标记为未完成",
-    "showDone": "显示已完成任务",
-    "hideDone": "隐藏已完成任务",
     "repeats": {
       "daily": "每天",
       "weekdays": "周一至周五",
@@ -413,7 +377,6 @@
     "root": "文件",
     "open": "打开 {name}",
     "size": "{size} · {date}",
-    "edit": "编辑",
     "editNamed": "编辑 {name}",
     "notesNamed": "{name}的评论和链接",
     "textOf": "{name} 的文本",
@@ -603,6 +566,7 @@
     "title": "隐私",
     "intro": "您在此应用中输入和附加的内容会发送至与其配对的 Bragnan。应用中没有广告，也没有分析工具。",
     "others": "通知会先经过 Expo，再经过 Apple 或 Google，但不会透露其内容。手机的语音识别可能会将您的语音发送给 Apple 或 Google。",
+    "reports": "本应用只会向其发布者发送一项内容：您主动发送的回答举报。发送前会先向您展示其中的全部内容。",
     "policy": "阅读隐私政策"
   },
   "glance": {
@@ -654,5 +618,35 @@
     "connected": "您的手表已连接。",
     "late": "您的手表没有及时回应。在上面打开Bragnan，然后重试。",
     "devices": "它位于您的设备列表中，在网页上，您可以将其注销。"
+  },
+  "report": {
+    "label": "举报此回答",
+    "intro": "适用于冒犯性或危险的回答。举报会发送给本应用的发布者，而不是您的助手，也不会透露您的身份。",
+    "reason": "原因",
+    "reasons": {
+      "hate": "仇恨或侮辱性",
+      "sexual": "色情",
+      "violence": "暴力或令人不适",
+      "danger": "危险或怂恿自残",
+      "false": "虚假或误导性",
+      "other": "其他"
+    },
+    "commentField": "备注（可选）",
+    "commentHint": "请勿填写姓名、地址等隐私信息",
+    "comment": "备注",
+    "withAnswer": "发送回答文本",
+    "withAnswerAbout": "这有助于理解。请先确认其中不含隐私信息。",
+    "withLongAnswer": "这有助于理解。请先确认其中不含隐私信息。此回答较长：仅发送开头部分。",
+    "see": "查看发送内容",
+    "all": "发送的全部内容如下",
+    "answer": "回答",
+    "version": "应用版本",
+    "system": "手机系统",
+    "language": "应用语言",
+    "send": "发送",
+    "change": "修改",
+    "sent": "举报已发送。谢谢。",
+    "many": "今天来自您网络的举报过多。请明天再试。",
+    "failed": "举报未发送。请检查网络连接，然后重试。"
   }
 }

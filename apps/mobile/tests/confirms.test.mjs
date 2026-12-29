@@ -8,6 +8,8 @@ const root = join(import.meta.dirname, "..");
 /** Deletes at once, and why. */
 const AT_ONCE = {
   "outside.tsx": "a code that the watch did not use in time: nobody has it",
+  "(tabs)/files.tsx": "a file goes to the trash: the Trash view takes it back with one press",
+  "subject/[id].tsx": "puts a notification away, as the web does",
   "ui/McpProposal.tsx": "says no to a proposal: nothing changes",
 };
 

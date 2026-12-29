@@ -323,52 +323,21 @@
     "notReached": "Es konnte nicht verbunden werden. Die Website sagt warum."
   },
   "approval": {
-    "title": "Erlauben: {title}?",
-    "allow": "Erlauben",
-    "deny": "Ablehnen",
-    "critical": "Kritische Aktionen fragen jedes Mal.",
     "status": {
       "approved": "Erlaubt",
       "denied": "Abgelehnt",
       "expired": "Abgelaufen",
       "pending": "Wartet"
-    },
-    "titleSeveral": "Erlauben: {title}? (×{count})",
-    "allowAll": "Diese erlauben",
-    "request": "Bis diese Anfrage endet",
-    "hour": "Für eine Stunde",
-    "always": "Immer",
-    "anyAddress": "Die anderen Optionen beziehen sich auf jede Adresse, unabhängig von der Website.",
-    "sameAction": "Die anderen Optionen beziehen sich auf jedes Mal, wenn dies ausgeführt werden soll.",
-    "whatever": "Alles, unabhängig von der Aktion",
-    "whateverAbout": "Es fragt weiterhin nach, bevor es zahlt, ein Geheimnis deines Tresors verwendet, etwas endgültig löscht oder auf deinem Computer handelt, und bei den wenigen Aktionen, die immer nachfragen.",
-    "noDoubt": "Bei den anderen Optionen gibt es keinen zweiten Blick, bevor es dies erneut tut. Es fragt weiterhin nach, bevor ein Geheimnis hinausgeht, oder nachdem ein Text verfasst wurde, der es lenken soll.",
-    "oneByOne": "Eins nach dem anderen",
-    "denyAll": "Diese ablehnen",
-    "everything": "Alles mit {service}",
-    "everythingAbout": "Jede Aktion von {service}, selbst eine, die nicht rückgängig gemacht werden kann. „Immer“ lässt diejenigen aus, von denen der Dienst sagt, dass sie etwas zerstören.",
-    "everythingDestroys": "Jede Aktion von {service}. Nicht „immer“: der Dienst sagt, dass diese eine etwas zerstört. Erlaube es einzeln, wie oben."
+    }
   },
   "inbox": {
     "approvals": "Wartet auf deine Antwort",
     "proposals": "Von Personen angefragt",
-    "notifications": "Benachrichtigungen",
     "empty": "Nichts Neues.",
     "markAll": "Alle als gelesen markieren",
     "openUnread": "{name}, {count, plural, =0 {nichts Neues} one {# ungelesen} other {# ungelesen}}",
     "unreadItem": "Ungelesen: {title}",
     "markOneHint": "Markiert diese Nachricht als gelesen",
-    "markRead": "Dieses Thema als gelesen markieren",
-    "themes": {
-      "approvals": "Wartet auf dich",
-      "reminders": "Erinnerungen",
-      "tasks": "Aufgaben",
-      "people": "Personen",
-      "files": "Dateien",
-      "apps": "Apps",
-      "system": "Verwaltung",
-      "general": "Sonstiges"
-    },
     "delivery": {
       "label": "Wie dich diese Nachrichten erreichen",
       "immediate": "Sofort",
@@ -377,9 +346,7 @@
       "digestAt": "Tägliche Übersicht um {hour}",
       "immediateInfo": "Jede Nachricht kommt sofort an, auch auf dieses Telefon und in deine Chats. Ruhezeiten gelten weiter.",
       "digestInfo": "Eine Nachricht pro Tag um {hour} mit allem Neuen statt einer pro Ereignis.",
-      "silentInfo": "Nur in diesem Posteingang: keine Benachrichtigung auf diesem Telefon, in Chats oder per E-Mail.",
-      "earlier": "Eine Stunde früher",
-      "later": "Eine Stunde später"
+      "silentInfo": "Nur in diesem Posteingang: keine Benachrichtigung auf diesem Telefon, in Chats oder per E-Mail."
     },
     "again": {
       "next": "Erinnerung {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Aufgabe hinzufügen",
     "placeholder": "Brot kaufen",
-    "empty": "Keine offenen Aufgaben.",
     "due": "Fällig {date}",
     "complete": "{title} als erledigt markieren",
     "reopen": "{title} als offen markieren",
-    "showDone": "Erledigte Aufgaben anzeigen",
-    "hideDone": "Erledigte Aufgaben ausblenden",
     "repeats": {
       "daily": "Täglich",
       "weekdays": "Montag bis Freitag",
@@ -413,7 +377,6 @@
     "root": "Dateien",
     "open": "{name} öffnen",
     "size": "{size} · {date}",
-    "edit": "Bearbeiten",
     "editNamed": "{name} bearbeiten",
     "notesNamed": "Kommentare und Links von {name}",
     "textOf": "Text von {name}",
@@ -603,6 +566,7 @@
     "title": "Datenschutz",
     "intro": "Was du in dieser App schreibst und anhängst, geht an das Bragnan, mit dem du sie gekoppelt hast. Die App enthält weder Werbung noch Analysedienste.",
     "others": "Benachrichtigungen laufen über Expo und dann Apple oder Google, ohne ihren Inhalt. Die Spracherkennung deines Telefons kann deine Stimme an Apple oder Google senden.",
+    "reports": "Diese App sendet ihrem Herausgeber nur eines: die Meldung einer Antwort, wenn du eine abschickst. Vorher zeigt sie dir alles, was darin steht.",
     "policy": "Datenschutzerklärung lesen"
   },
   "glance": {
@@ -654,5 +618,35 @@
     "connected": "Deine Uhr ist verbunden.",
     "late": "Deine Uhr hat nicht rechtzeitig geantwortet. Öffne Bragnan darauf und versuche es erneut.",
     "devices": "Es befindet sich in deiner Geräteliste im Web, wo du es abmelden kannst."
+  },
+  "report": {
+    "label": "Diese Antwort melden",
+    "intro": "Für eine Antwort, die beleidigend oder gefährlich ist. Die Meldung geht an den Herausgeber dieser App, nicht an deinen Assistenten. Sie verrät nicht, wer du bist.",
+    "reason": "Grund",
+    "reasons": {
+      "hate": "Hasserfüllt oder beleidigend",
+      "sexual": "Sexuell",
+      "violence": "Gewalttätig oder schockierend",
+      "danger": "Gefährlich oder ermutigt zur Selbstverletzung",
+      "false": "Falsch oder irreführend",
+      "other": "Etwas anderes"
+    },
+    "commentField": "Kommentar (optional)",
+    "commentHint": "Nichts Privates: weder Name noch Adresse",
+    "comment": "Kommentar",
+    "withAnswer": "Den Text der Antwort senden",
+    "withAnswerAbout": "Das hilft beim Verstehen. Prüfe zuerst, ob er nichts Privates enthält.",
+    "withLongAnswer": "Das hilft beim Verstehen. Prüfe zuerst, ob er nichts Privates enthält. Diese Antwort ist lang: Nur ihr Anfang wird gesendet.",
+    "see": "Ansehen, was gesendet wird",
+    "all": "Das ist alles, was gesendet wird",
+    "answer": "Die Antwort",
+    "version": "Version der App",
+    "system": "System des Telefons",
+    "language": "Sprache der App",
+    "send": "Senden",
+    "change": "Ändern",
+    "sent": "Die Meldung wurde gesendet. Danke.",
+    "many": "Heute kamen viele Meldungen aus deinem Netzwerk. Versuche es morgen erneut.",
+    "failed": "Die Meldung wurde nicht gesendet. Prüfe deine Verbindung und versuche es dann erneut."
   }
 }

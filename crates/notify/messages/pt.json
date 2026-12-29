@@ -132,13 +132,73 @@
   "phone_title": "O seu assistente pede ao seu telefone",
   "limit_title": "Um pedido atingiu o seu limite",
   "limit_body": "“{request}” está pausada com tudo o que encontrou. Dê-lhe mais, ou peça o que tem até agora.",
+  "stopped": {
+    "at": {
+      "max_steps": "Parei no limite de etapas de um pedido.",
+      "max_tool_calls": "Parei no limite de ações de um pedido.",
+      "budget_exceeded": "Parei no limite de tokens de um pedido.",
+      "loop_detected": "Estava a andar em círculos, por isso parei.",
+      "no_progress": "Várias ações seguidas falharam, por isso parei.",
+      "time_limit": "Parei no tempo estipulado para este pedido.",
+      "request_budget": "Parei no orçamento estipulado para este pedido.",
+      "cost_unknown": "Parei: este pedido tem um orçamento, mas o custo do seu modelo não é conhecido."
+    },
+    "go_on": "Peça-me para continuar se precisar de mais.",
+    "spending": "Parei antes de ultrapassar um limite de gastos: {budget}. {raise}",
+    "budgets": {
+      "instance": "o orçamento desta instância",
+      "workspace": "o orçamento deste espaço",
+      "agent": "o orçamento do seu assistente",
+      "role": "o orçamento da sua função",
+      "request": "o máximo que a sua função permite que um pedido custe",
+      "own": "o seu orçamento"
+    },
+    "periods": {
+      "day": "por dia",
+      "week": "por semana",
+      "month": "por mês"
+    },
+    "raise_role": "Um administrador pode aumentá-lo em Administração, Funções.",
+    "raise_own": "Pode ser aumentado em Meu Bragnan, Orçamentos."
+  },
   "api_title": "{name}: uma ligação aguarda a sua aprovação",
   "api_body": "O seu assistente propõe conectá-la. Leia onde a sua chave seria usada, escolha-a e depois aprove ou recuse.",
+  "copy_title": "A cópia de {name} está bloqueada",
+  "copy_body": "O que já foi copiado está seguro. Abra-a para ver porquê e depois deixe-a continuar a partir da última linha, ou peça ao seu assistente para verificar.",
   "mcp_body": "O seu assistente propõe ligá-lo. Leia onde está e porquê, depois ligue-o ou recuse.",
   "script_title": "{name}: um programa aguarda a sua aprovação",
   "script_body": "Leia-o em Automações, com os sites que pode aceder, e então aprove ou não.",
   "automation_proposal_title": "{name}: uma alteração é proposta",
   "automation_list_gone": "A lista onde coloca as suas tarefas foi eliminada, então falha sempre. As suas tarefas podem ir para a sua caixa de entrada.",
+  "automation": {
+    "failed": "Esta execução falhou: {reason}.",
+    "failed_somehow": "Esta execução falhou. O histórico dela diz mais, e o Bragnan pode repará-la a partir daí.",
+    "budget": "O orçamento dela para o mês está gasto: ela recomeça no próximo mês, ou assim que lhe der mais.",
+    "paused": "Ela falhou demasiadas vezes seguidas, então está em espera. Repare-a ou retome-a em Automações.",
+    "stopped": "Ela parou num limite. Abra o pedido para pedir o resto, ou deixe esta automação ultrapassar os limites nas definições dela.",
+    "reasons": {
+      "budget": "orçamento mensal atingido",
+      "feature_off": "o resumo matinal está desativado nesta instância",
+      "rate_limited": "muitas execuções nesta hora",
+      "role": "o seu cargo já não o permite",
+      "failed": "execução de Bragnan falhou",
+      "not_approved": "programa não aprovado",
+      "script_error": "o programa parou com um erro",
+      "script_timeout": "o programa demorou muito",
+      "script_killed": "o programa usou muita memória",
+      "result_invalid": "o resultado não pôde ser lido",
+      "wake_limit": "limite diário de ativações atingido",
+      "wake_not_allowed": "este programa não pode acordar Bragnan",
+      "internet_off": "o sandbox não tem acesso à internet",
+      "no_sandbox": "nenhum sandbox nesta instância",
+      "no_workshop": "a oficina está desativada nesta instância",
+      "interrupted": "o servidor parou antes do fim",
+      "sandbox_unavailable": "o sandbox não pôde ser acedido",
+      "script_invalid": "o sandbox recusou o programa",
+      "forbidden": "não permitido nesta instância",
+      "state_too_large": "ela guardou demasiados dados"
+    }
+  },
   "nothing_new": "Nada de novo.",
   "views": {
     "yes": "Sim",

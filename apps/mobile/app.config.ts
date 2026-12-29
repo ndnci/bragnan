@@ -5,10 +5,16 @@ import * as recording from "./recording";
 // nothing here points at a hosted service by default.
 const projectId = process.env.BRAGNAN_EAS_PROJECT_ID;
 const bundle = process.env.BRAGNAN_APP_ID ?? "com.bragnan.app";
+/** The path of the google-services.json of a Firebase project: Android hands out no push token without one. */
+const firebase = process.env.BRAGNAN_GOOGLE_SERVICES_FILE;
 /** The privacy policy that the app opens. The one of the official app speaks of that app only: another build gives its own. */
 const policy =
   process.env.BRAGNAN_PRIVACY_POLICY_URL ??
   (bundle === "com.bragnan.app" ? "https://www.bragnan.com/legal/app" : undefined);
+/** Where the app sends an answer that a person reports as offensive (ADR-0248). The official app writes to the site of Bragnan; another build gives its own, or shows no way to report. */
+const reports =
+  process.env.BRAGNAN_ANSWER_REPORTS_URL ??
+  (bundle === "com.bragnan.app" ? "https://www.bragnan.com/api/v1/answer-reports" : undefined);
 /** Who signs the app of an iPhone, its widgets and that of the watch. Not needed for a simulator. */
 const team = process.env.BRAGNAN_APPLE_TEAM_ID;
 
@@ -38,17 +44,29 @@ const KEEP_GL = `
 }
 `;
 
+/**
+ * The number by which a phone and the stores know which build is newer, whoever made it: ADR-0246. A store refuses
+ * the same one twice, so a second build of one version sets `BRAGNAN_APP_BUILD`, from 1 to 9.
+ */
+const buildOf = (version: string) => {
+  const [major = 0, minor = 0, patch = 0] = version.replace(/-.*$/, "").split(".").map(Number);
+  return ((major * 100 + minor) * 100 + patch) * 10 + Number(process.env.BRAGNAN_APP_BUILD ?? 0);
+};
+
+const app = { version: "0.25.0" };
+
 const config: ExpoConfig = {
   name: "Bragnan",
   slug: "bragnan",
   scheme: "bragnan",
-  version: "0.25.0",
+  version: app.version,
   orientation: "portrait",
   userInterfaceStyle: "automatic",
   // Made from docs/assets/brand by scripts/brand-assets.mjs.
   icon: "./assets/icon.png",
   ios: {
     bundleIdentifier: bundle,
+    buildNumber: String(buildOf(app.version)),
     ...(team && { appleTeamId: team }),
     // An iPad runs the app as an iPhone does. Its own layout comes first, then this: the App Store asks
     // for pictures of what an app says it supports.
@@ -69,6 +87,8 @@ const config: ExpoConfig = {
   },
   android: {
     package: bundle,
+    versionCode: buildOf(app.version),
+    ...(firebase && { googleServicesFile: firebase }),
     adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#05021a" },
     // Written here rather than by the plugins of the packages, which ask for more: to write contacts and calendars,
     // reminders, a position in the background.
@@ -167,8 +187,11 @@ const config: ExpoConfig = {
   // Whether there is a demo to try (src/demo).
   extra: {
     demo: recording.there,
+    // Whether an Android phone can be handed a push token (src/native.ts).
+    androidPush: Boolean(firebase),
     // What the app opens as its privacy policy (src/ui/PolicyLink.tsx).
     ...(policy && { policy }),
+    ...(reports && { reports }),
     ...(projectId && { eas: { projectId } }),
   },
 };

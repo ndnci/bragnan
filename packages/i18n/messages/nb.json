@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Denne nettleseren kan ikke ta opp mikrofonen.",
       "denied": "Mikrofontilgang er blokkert. Tillat det i nettleserens nettstedsinnstillinger for å snakke.",
-      "unavailable": "Ingen mikrofon kunne brukes."
+      "unavailable": "Ingen mikrofon kunne brukes.",
+      "recognition": "Talegjenkjenningen i denne nettleseren er av. På en iPhone eller iPad kan du slå på diktering under Innstillinger, Generelt, Tastatur, og deretter prøve igjen."
     },
     "empty": "Skriv noe eller legg ved en fil først.",
     "tooLong": "En melding kan ha maks {max, number} tegn: forkort den med {over, number}.",
@@ -234,6 +235,10 @@
       "cancel": "Avbryt taleinntasting",
       "elapsed": "Tid brukt på lytting",
       "nothing": "Ingenting ble hørt. Sjekk mikrofonen og prøv igjen.",
+      "opening": "Mikrofonen er ikke åpnet ennå. Hvis enheten din ber om tillatelse, må du gi den. Ellers kan du starte på nytt.",
+      "quiet": "Ingenting ble forstått ennå. Snakk litt nærmere mikrofonen, eller start på nytt.",
+      "again": "Start på nytt",
+      "againInfo": "Lukker mikrofonen og åpner den på nytt. Det som allerede er forstått, beholdes.",
       "failed": "Nettleserens talegjenkjenning svarte ikke. Prøv igjen, eller velg en annen stemme i Innstillinger."
     },
     "more": "Modell, dybdeforskning, budsjett…",
@@ -252,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Ikke tilgjengelig i dette bygget ennå",
     "unavailableBody": "Denne modulen er en del av Bragnan og er under implementering. Ingenting her er simulert.",
-    "backTo": "Tilbake til {screen}"
+    "backTo": "Tilbake til {screen}",
+    "notLoaded": {
+      "offlineTitle": "Denne skjermen trenger tilkobling",
+      "offlineBody": "Denne enheten beholder forespørslene, oppgavene, kalenderen, automatiseringene og navnene på filene. Denne skjermen åpnes av seg selv når tilkoblingen er tilbake.",
+      "title": "Denne skjermen ble ikke lastet",
+      "body": "Filene kom ikke fra serveren. Tilkoblingen kan ha blitt brutt i et øyeblikk, eller Bragnan ble nettopp oppdatert.",
+      "retry": "Prøv igjen"
+    }
   },
   "setup": {
     "title": "Velkommen til Bragnan",
@@ -1187,6 +1199,12 @@
     "pointer": {
       "label": "Peker med lys",
       "help": "Bragnans egen peker, med et mykt lys rundt. Bare på denne enheten."
+    },
+    "offline": {
+      "label": "Åpne uten tilkobling",
+      "help": "Denne enheten beholder appen og en kopi av det du leser: dine siste forespørsler og svarene på dem, oppgaver, varsler, kalender og navnene på filene dine, i {$offlineDays} dager. Den åpnes også raskere. Aldri hvelvet ditt, banken din, helsedataene dine eller dine private forespørsler. Alt slettes når du logger ut. La den være av på en datamaskin som andre bruker.",
+      "off": "En administrator har slått dette av for alle på denne Bragnan.",
+      "unable": "Denne nettleseren kan ikke åpne Bragnan av seg selv: den trenger en https-adresse og en nyere nettleser."
     },
     "hologram": {
       "label": "Hologram over sfæren",
@@ -2136,7 +2154,9 @@
         "comment_about": "Om disse ordene",
         "comment": "Kommentar",
         "comment_answered": "Svarer på denne kommentaren",
-        "comment_settled": "Marker som avsluttet"
+        "comment_settled": "Marker som avsluttet",
+        "past_limits_on": "Går forbi grensene for én forespørsel",
+        "past_limits_off": "Stopper ved grensene for én forespørsel"
       },
       "oneByOne": "Svar én etter én",
       "together": "Svar alle på én gang ({count})",
@@ -2363,7 +2383,8 @@
       "no_progress": "Flere handlinger på rad mislyktes, så jeg stoppet.",
       "time_limit": "Jeg stoppet ved tiden for denne forespørselen.",
       "request_budget": "Jeg stoppet ved budsjettet for denne forespørselen.",
-      "cost_unknown": "Jeg stoppet: denne forespørselen har et budsjett, og hva modellen koster er ikke kjent."
+      "cost_unknown": "Jeg stoppet: denne forespørselen har et budsjett, og hva modellen koster er ikke kjent.",
+      "spending_limit": "Jeg stoppet før jeg gikk over en kostnadsgrense."
     },
     "goOn": "Fortsett",
     "goOnLabel": "Måter å fortsette på",
@@ -3368,7 +3389,7 @@
     "title": "Når en forespørsel når en grense",
     "about": "Instansen begrenser hva én forespørsel kan bruke: trinn, handlinger, tokens og tid. Ved en grense venter en forespørsel på deg med det den fant. Den kan også gå videre av seg selv, slik at langt arbeid avsluttes uten deg.",
     "label": "La en forespørsel gå videre av seg selv",
-    "help": "Hver gang kan den bruke like mye igjen, så det kan koste mer. Budsjettene stopper det fortsatt, og det samme gjør tiden du ga den. Etter siste gang venter den på deg; en automatisering avsluttes med det den har.",
+    "help": "Hver gang kan den bruke like mye igjen, så det kan koste mer. Budsjettene stopper den fortsatt, og det gjør også tiden du ga den. Etter siste gang venter den på deg; en automatisering avsluttes med det den har. En automatisering og morgenbriefen har hvert sitt valg, i innstillingene sine.",
     "off": "Nei, den venter på meg",
     "times": "{count, plural, one {Én gang per forespørsel} other {Opptil # ganger per forespørsel}}",
     "capped": "En administrator tillater {count, plural, one {det én gang} other {det # ganger}} på det meste.",
@@ -4519,7 +4540,8 @@
       "stop": "Slutt å minne meg på",
       "stopped": "Ingen flere påminnelser om dette.",
       "start": "Påminn meg igjen"
-    }
+    },
+    "openRequest": "Åpne forespørselen"
   },
   "notificationSettings": {
     "test": "Send en test",
@@ -4807,11 +4829,8 @@
       "title": "Kjøringshistorikk",
       "empty": "Ingen kjøring ennå.",
       "spent": "Denne måneden: {spent} av {budget}",
-      "when": "Når",
       "cause": "Startet av",
-      "status": "Resultat",
       "cost": "Kostnad",
-      "actions": "Handlinger",
       "retry": "Prøv på nytt",
       "cancel": "Avbryt",
       "causes": {
@@ -4871,7 +4890,9 @@
         "nothing": "ingenting nytt",
         "notify": "varslet deg",
         "wake": "vekket Bragnan"
-      }
+      },
+      "openRequest": "Åpne forespørselen",
+      "goPast": "La den gå forbi grensene"
     },
     "byAgentInfo": "Assistenten din opprettet denne automatiseringen. Du kan endre eller slette den som din egen.",
     "pausedInfo": "Den kjører ikke før du slår den på igjen.",
@@ -5090,6 +5111,11 @@
       "offInfo": "{service} er slått av i Min Bragnan, Andre apper: ingenting starter denne automasjonen før den er på igjen.",
       "noAnswer": "Ingen svar fra tjenesten",
       "againInfo": "Bragnan spør igjen, sjeldnere og sjeldnere, og setter deretter automasjonen på pause og varsler deg."
+    },
+    "pastLimits": {
+      "label": "Gå forbi grensene for én forespørsel",
+      "help": "Ved en grense for steg, handlinger, tokens eller tid går den videre av seg selv, {count, plural, one {én gang} other {opptil # ganger}}, i stedet for å stoppe med det den har: ingen er der for å gi den mer. Hver gang kan den bruke like mye igjen, så det kan koste mer. Budsjettene stopper den fortsatt.",
+      "forbidden": "En administrator har bestemt at ingen forespørsel går forbi en grense. Den stopper der, med det den har."
     }
   },
   "files": {
@@ -10634,12 +10660,16 @@
       "state": {
         "chosen": "Skal gjøres",
         "done": "Ferdig",
-        "not_done": "Ikke gjort"
+        "not_done": "Ikke gjort",
+        "copying": "Pågår",
+        "held": "Ikke fullført"
       },
       "stateInfo": {
         "chosen": "Du krysset det av. Bragnan gjør det sammen med resten av arbeidet, i samtalen for denne importen.",
         "done": "Bragnan gjorde det. Kortet sier hva som er der nå.",
-        "not_done": "Det kunne ikke gjøres slik det ble sagt. Kortet sier hvorfor, og hva som gjenstår. Kryss det av for å prøve igjen."
+        "not_done": "Det kunne ikke gjøres slik det ble sagt. Kortet sier hvorfor, og hva som gjenstår. Kryss det av for å prøve igjen.",
+        "copying": "Stedet er klart, og dataene kopieres inn i det. Kortet viser hvor langt det har kommet.",
+        "held": "Stedet er klart, men kopien av dataene stoppet før den var ferdig. Kortet viser hvorfor, og hva som kan gjøres."
       },
       "places": {
         "calendar": "Kalender",
@@ -10662,6 +10692,16 @@
         "computers": "Datamaskiner",
         "apps": "Apper",
         "creation": "Bilder, videoer og lyder"
+      },
+      "data": {
+        "works": "Gode nyheter: dataene dine blir med også.",
+        "worksInfo": "Bragnan prøvde nøkkelen til {service}, og den virker. Alt kopieres hit én gang, i bakgrunnen. Ingenting endres i {service}.",
+        "missing": "For at dataene dine også skal bli med, legg til en nøkkel til {service} først.",
+        "missingInfo": "Uten en nøkkel forbereder Bragnan plassen her, og den forblir tom.",
+        "refused": "{service} avviser nøkkelen som ble funnet i importen din. For at dataene dine også skal bli med, oppgi en annen.",
+        "unanswered": "{service} svarte ikke, så Bragnan vet ennå ikke om dataene dine kan komme.",
+        "add": "Legg til en nøkkel",
+        "addInfo": "Åpner tilkoblingen til {service}. Når nøkkelen er godtatt, sier dette kortet at dataene dine blir med også."
       }
     },
     "advised": {
@@ -12722,7 +12762,9 @@
       "list_packs": "List opp pakker",
       "add_pack": "Legg til en pakke",
       "computer_code": "Gi arbeid til en kodeagent på min datamaskin",
-      "import_propose": "Foreslå å gjøre det i Bragnan"
+      "import_propose": "Foreslå å gjøre det i Bragnan",
+      "copy_data": "Kopier data til en tabell",
+      "list_data_copies": "Se kopiene av data"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -12896,7 +12938,9 @@
       "list_packs": "Lister opp pakkene som følger med Bragnan, og hva hver enkelt inneholder.",
       "add_pack": "Legger til ferdigheter, automatiseringer og instruksjoner som hører sammen, på én gang.",
       "computer_code": "Lar en kodeagent som du installerte på datamaskinen din jobbe med et prosjekt.",
-      "import_propose": "Viser kort over hva Bragnan kunne gjort selv i stedet for tjenestene den andre assistenten brukte."
+      "import_propose": "Viser kort over hva Bragnan kunne gjort selv i stedet for tjenestene den andre assistenten brukte.",
+      "copy_data": "Kopierer det en tilkoblet tjeneste inneholder til en av tabellene dine, i bakgrunnen.",
+      "list_data_copies": "Leser hvor kopiene fra de tilkoblede tjenestene dine er, og hvorfor en sitter fast."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -12938,8 +12982,8 @@
       "confirm_credential": "Sier hvordan en registrering gikk: den nye påloggingen blir i hvelvet ditt hvis det fungerte, og fjernes hvis nettstedet avviste den.",
       "create_automation": "Setter opp noe som skjer uten deg: på en tidsplan, én gang på en dato, når en oppgave opprettes, fullføres eller tildeles, når du skriver bestemte ord til Bragnan, eller når noe skjer i en tjeneste du har koblet til. Den kan deretter spørre Bragnan om noe, legge til en oppgave eller varsle deg. Du godkjenner hver automatisering før den starter.",
       "read_automation": "Leser én av automatiseringene dine: innstillingene, programmet, hvordan de siste kjøringene endte, hva de svarte eller skrev ut, og endringen som venter på svaret ditt. Den endrer ingenting.",
-      "change_automation": "Endrer navnet, forespørselen, tiden eller ordene til en automasjon, enten du bare hører om det som er nytt, eller setter den på pause og slår den på igjen. Du ser hva den var og hva den blir, og godkjenner hver endring før den blir gjort. Den godkjenner aldri et program og godtar aldri en endring som Bragnan foreslår for deg.",
-      "set_morning_brief": "Setter tid og dager for morgenbriefingen, hva den ser på (kalender, oppgaver, påminnelser, e-post, innboksen til Bragnan) og hva du ønsker mer, eller setter den på pause. Det er én per person. Du godkjenner hver endring før den trer i kraft, og hver brief er en forespørsel til modellen din. Den fjerner aldri briefen eller historikken: du gjør det på skjermen.",
+      "change_automation": "Endrer navnet, forespørselen, tiden eller ordene til en automatisering, om du bare hører om det som er nytt, om den går forbi grensene for én forespørsel, eller setter den på pause og slår den på igjen. Du ser hva den var og hva den blir, og godkjenner hver endring før den gjøres. Den godkjenner aldri et program og godtar aldri for deg en endring som Bragnan foreslår.",
+      "set_morning_brief": "Setter tiden og dagene for morgenbriefen din, hva den ser på (kalender, oppgaver, påminnelser, e-post, innboksen til Bragnan), hva du vil ha mer av, og om den går forbi grensene for én forespørsel, eller setter den på pause. Det er én for hver person. Du godkjenner hver endring før den gjelder, og hver brief er en forespørsel til modellen din. Den fjerner aldri briefen din eller historikken dens: det gjør du på skjermen dens.",
       "create_automation_script": "Skriver et lite program som overvåker noe for deg, for eksempel en pris, en lagerbeholdning eller nye jobbtilbud, og kjører av seg selv etter en tidsplan. Det kjører isolert og når bare nettstedene som er oppført. Når det trenger installert programvare, filer som blir liggende eller mer enn ett minutt, kjører det ved siden av verkstedet ditt, som det kan lese og aldri endre. Du leser programmet og godkjenner det før det noen gang kjører.",
       "create_credential": "Forbereder en ny konto på et nettsted: lager et sterkt passord på serveren og holder påloggingen i hvelvet ditt. Modellen ser aldri passordet; den kan bare få det fylt inn på det nettstedet.",
       "create_reminder": "Minner deg på noe på det tidspunktet du gir, én gang eller hver dag, ukedag, uke eller måned. Det kommer under Påminnelser, og på telefonen og chatter når de er tilkoblet.",
@@ -13070,7 +13114,9 @@
       "list_packs": "Bragnan ser pakkene som følger med, hva hver enkelt inneholder og hva du allerede har av den. Den leser ikke pakkene du har lagt til fra en fil. Den endrer ingenting.",
       "add_pack": "Bragnan legger til en pakke som følger med, eller deler av en: ferdighetene slås på, instruksjonene går til minnet ditt, automatiseringene ankommer satt på pause med mindre du sier at de skal starte med en gang, og tilkoblingene venter til du gir en nøkkel. Du blir spurt først, med alt den inneholder, med mindre du har bestemt noe annet. Den kan ikke legge til en pakke fra en fil: det gjør du i Ferdigheter, Pakker, hvor du ser alt av den. Du kan ta bort en pakke der når som helst.",
       "computer_code": "Gir en oppgave til en kodeagent som du har installert på datamaskinen og logget inn på, for eksempel Claude Code eller Codex, i én mappe som du lar Bragnan endre. Den jobber der av seg selv i maks {$codingAgentMinutes} minutter, så leser Bragnan hva den svarer. Den spør deg hver gang, på datamaskinen eller i Bragnan, med mindre du har valgt noe annet for den agenten; etter at den har lest noe utenfra, spør den deg alltid. Datamaskinen spør deg igjen før en kommando, eller før agenten forlater mappen sin. En kodeagent har samme rettigheter som deg på den datamaskinen: en som ikke spør, blir ikke holdt tilbake. Hva den bruker, telles på din egen konto hos produsenten.",
-      "import_propose": "Viser, på importskjermen, kort over hva Bragnan kunne gjort selv i stedet for en ekstern tjeneste eller et program fra den andre assistenten, hvert av dem med en avkrysningsboks. Etterpå skriver den på hvert kort du krysset av hva det ble av. Ingenting gjøres før du krysser av, og ingenting endres eller slettes i den andre tjenesten. Det er bare i samtalen som tar seg av den importen."
+      "import_propose": "Viser, på importskjermen, kort over hva Bragnan kunne gjort selv i stedet for en ekstern tjeneste eller et program fra den andre assistenten, hvert av dem med en avkrysningsboks. Etterpå skriver den på hvert kort du krysset av hva det ble av. Ingenting gjøres før du krysser av, og ingenting endres eller slettes i den andre tjenesten. Det er bare i samtalen som tar seg av den importen.",
+      "copy_data": "Kopierer en hel liste fra en tjeneste du har koblet til i API-er, for eksempel en Notion-database eller en Airtable-tabell, til en av tabellene dine. Den leser den første siden før den starter, og deretter fortsetter denne serveren i bakgrunnen, sakte nok for tjenesten. Etter en feil fortsetter den fra den siste raden, og ingen rad legges til to ganger. Det er én kopi: senere endringer i tjenesten kommer ikke med. Ingenting skrives eller slettes i tjenesten, og nøkkelen din havner ingen andre steder. I et delt rom ser de andre radene.",
+      "list_data_copies": "Leser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabell, hvor mange rader, hva den venter på, og hva som ikke kunne beholdes. Den endrer ingenting."
     }
   },
   "notFound": {
@@ -14346,6 +14392,12 @@
         "value_on": "På: personer kan tilkoble datamaskinene sine",
         "value_off": "Av: ingen datamaskin er tilkoblet eller nås"
       },
+      "feature_offline_copies": {
+        "name": "Åpne uten tilkobling",
+        "about": "Hver person velger om enheten skal beholde nettappen og en kopi av det vedkommende nylig har lest, slik at den kan åpnes uten tilkobling. Den er slått på av seg selv bare i appen som er lagt til på en startskjerm. Hvelvet, banken, helsedata og private forespørsler blir aldri beholdt.",
+        "value_on": "På: hver person bestemmer for sin enhet",
+        "value_off": "Av: ingen enhet beholder noe, og det den har beholdt, slettes neste gang den åpner Bragnan"
+      },
       "feature_chats": {
         "name": "Chatteapper",
         "about": "Personer snakker med Bragnan fra WhatsApp, Telegram, Discord og andre når du har satt opp disse appene, og får beskjed om ting der. Av: ingen får svar der.",
@@ -15081,6 +15133,10 @@
     },
     "kept": "Ingenting går tapt: forespørslene dine fortsetter der de var, og meldingen du skrev, blir bevart.",
     "silent": "Bragnan svarer ikke. Denne siden fortsetter å prøve, og meldingen du skrev, blir bevart.",
+    "silentKept": "Bragnan svarer ikke. Denne siden prøver fortsatt, og viser det denne enheten beholdt {when}.",
+    "offline": "Ingen tilkobling. Det du skriver, blir her til tilkoblingen er tilbake.",
+    "offlineKept": "Ingen tilkobling. Du ser det denne enheten beholdt {when}.",
+    "notKept": "Ingen tilkobling. Denne enheten beholdt ikke hele dette skjermbildet: resten kommer av seg selv når tilkoblingen er tilbake.",
     "renewed": "Bragnan er nå på versjon {version}. Fullfør det du skrev, og last deretter siden på nytt.",
     "reload": "Last på nytt"
   },
@@ -15304,6 +15360,7 @@
       "security_check": "Sikkerhetssjekk",
       "server_backup_nightly": "Starter nattens sikkerhetskopi",
       "server_disk": "Måler hva som fyller disken",
+      "data_copy": "Kopiering av data fra en tilkoblet tjeneste",
       "tables_import": "Importere en fil til en tabell",
       "tasks_alone": "Starter oppgavene som er overlatt til Bragnan",
       "tasks_reminders": "Oppgavepåminnelser",
@@ -16409,7 +16466,9 @@
       "assistant": "Sender Bragnan det som gikk galt, slik at den retter denne visningen.",
       "other": "Åpner skjermen der dette repareres."
     },
-    "tryBrowser": "Åpner en tom side i denne nettleseren, for å se at den starter og hva nettstedene ser av den."
+    "tryBrowser": "Åpner en tom side i denne nettleseren, for å se at den starter og hva nettstedene ser av den.",
+    "openStopped": "Les alt den fant før den stoppet, og skriv der for å be om resten.",
+    "goPast": "Fra neste kjøring går den videre av seg selv ved en grense i stedet for å stoppe der. Det kan koste mer. Budsjettene stopper den fortsatt."
   },
   "selfCheck": {
     "title": "Kontroller før det svarer",
@@ -16471,5 +16530,61 @@
     },
     "aboutAnswer": "Om svaret ditt på «{question}»:",
     "again": "Svar på nytt, og ta dette i betraktning."
+  },
+  "copies": {
+    "running": "Kopierer fra {service}",
+    "stuck": "Kopien fra {service} sitter fast",
+    "stopped": "Kopien fra {service} er stoppet",
+    "done": "Kopiert fra {service}",
+    "progress": "{copied, plural, one {# rad kopiert} other {# rader kopiert}}",
+    "progressOf": "{copied, number} av {total, number} rader",
+    "starting": "De første radene er på vei.",
+    "background": "Du kan forlate denne siden: den fortsetter av seg selv.",
+    "waits": {
+      "rate_limited": "{service} ba om å bremse ned. Kopien fortsetter av seg selv. Neste forsøk: {time}.",
+      "unreachable": "{service} svarer ikke. Bragnan prøver igjen av seg selv. Neste forsøk: {time}.",
+      "failed": "Noe gikk galt på denne serveren. Bragnan prøver igjen av seg selv. Neste forsøk: {time}."
+    },
+    "steps": {
+      "title": "Steg i kopien",
+      "key": "Nøkkel",
+      "table": "Tabell",
+      "rows": "Rader",
+      "end": "Slutten av listen",
+      "states": {
+        "done": "ferdig",
+        "now": "pågår",
+        "wrong": "sitter fast",
+        "waits": "ikke ennå"
+      }
+    },
+    "reasons": {
+      "rate_limited": "{service} ber stadig om å bremse ned. Grensen kan være brukt opp for i dag.",
+      "unreachable": "{service} har ikke svart på flere timer.",
+      "failed": "Noe gikk galt på denne serveren flere ganger.",
+      "key_refused": "{service} avviser nøkkelen, eller nøkkelen ser ikke denne listen. Bytt ut nøkkelen, eller gi den tilgang i {service}.",
+      "not_connected": "{service} er ikke lenger tilkoblet, eller er slått av i API-er.",
+      "refused": "{service} avviser det Bragnan ber om. Be Bragnan se på det: den kan rette det.",
+      "unexpected_answer": "{service} svarer på en annen måte enn før. Be Bragnan se på det: den kan rette det.",
+      "another_address": "{service} sender til en annen adresse, dit nøkkelen din aldri går. Be Bragnan lete etter en annen måte.",
+      "goes_round": "{service} gir den samme siden om og om igjen. Be Bragnan se på det: den kan rette det.",
+      "table_full": "Tabellen har så mange rader som den kan romme ({$tableRows}).",
+      "table_gone": "Tabellen ble slettet, eller du kan ikke lenger skrive i den."
+    },
+    "said": "Hva {service} svarer: {words}",
+    "safe": "{copied, plural, =0 {Ingenting er kopiert ennå.} one {Raden som allerede er kopiert, er trygg.} other {De # radene som allerede er kopiert, er trygge.}}",
+    "resume": "Fortsett",
+    "resumeInfo": "Fortsetter fra den siste raden som ble kopiert. Ingenting starter på nytt, og ingen rad legges til to ganger.",
+    "ask": "Be Bragnan se på det",
+    "askInfo": "Bragnan leser hvorfor den har stoppet, i samtalen som startet kopien, og retter det når den kan. Den bruker modellen din.",
+    "askRequest": "Kopien fra {service} til «{table}» har stoppet. Se hvorfor, rett det du kan, og få den til å fortsette.",
+    "openApis": "Åpne API-er",
+    "openApisInfo": "Skjermen der tilkoblingene dine og nøklene deres er.",
+    "stop": "Stopp",
+    "stopConfirm": "Stoppe kopien fra {service}? {copied, plural, =0 {Ingenting er kopiert ennå.} one {Raden som allerede er kopiert, blir stående.} other {De # radene som allerede er kopiert, blir stående.}} Du kan la den fortsette senere.",
+    "skipped": "{count, plural, one {# rad utelatt} other {# rader utelatt}}",
+    "emptied": "{count, plural, one {# celle står tom} other {# celler står tomme}}",
+    "forget": "Ikke vis dette mer",
+    "open": "Åpne tabellen"
   }
 }

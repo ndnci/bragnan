@@ -5,8 +5,8 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const root = join(import.meta.dirname, "..");
-/** Not messages: the star of a field that must be filled, and the stars of a rating. */
-const SIGNS = ["ui/answer/asks.tsx"];
+/** Not messages: a date gone by on the line of a task; the star of a field that must be filled, and the stars of a rating. */
+const SIGNS = ["ui/TaskRow.tsx", "ui/answer/asks.tsx"];
 const BY_HAND = [
   /<Note\b[^>]*\btone=(\{[^}]*)?["'](danger|warn)/g,
   /<Text\b[^>]*\bcolor: (t|theme)\.(danger|warn)\b/g,
