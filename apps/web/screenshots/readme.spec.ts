@@ -578,6 +578,7 @@ test("on a phone", async ({ browser }) => {
     hasTouch: true,
   });
   page = await context.newPage();
+  await page.goto("/");
   try {
     await shoot("phone-home", async () => {
       await page.goto("/");
