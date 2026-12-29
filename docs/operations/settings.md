@@ -114,6 +114,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Programs made for a model talk to Bragnan ([Bragnan in other programs](openai-address.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_OPENAI_API` |
 | Accounts made and closed by a company directory, by SCIM ([A company directory](company-directory.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_SCIM` |
 | Links that show a copy of an answer ([Answers](../guide/answers.md#share-an-answer)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_ANSWER_LINKS` |
+| Copies of what was read, kept by a device to open without a connection ([Features](../guide/features.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OFFLINE_COPIES` |
 | Talking to Bragnan from a chat app ([Chat apps](chat-apps.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_CHATS` |
 | The page of an app on the web, for people without an account ([Apps](../guide/features.md#apps-skills-apis-and-mcp)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_PUBLIC_APPS` |
 | Groups of the chat apps tied to a shared space ([Chat apps](../guide/chat-apps.md#a-group-for-a-shared-space)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_GROUP_SPACES` |

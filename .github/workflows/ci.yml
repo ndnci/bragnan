@@ -336,12 +336,13 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
-  # Three parts of the tests, each on a runner of its own; each builds the demo. In two, the longer one reached the
-  # time limit on 2026-12-29 with every test passed until then.
+  # Four parts of the tests, each on a runner of its own; each builds the demo. In two, the longer one reached the
+  # time limit on 2026-12-29 with every test passed until then; in three, it still took 17 minutes: the slow tests
+  # are together at the beginning, and Playwright deals the tests by their number.
   demo:
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    name: Static demo (Playwright, ${{ matrix.part }} of 3)
+    name: Static demo (Playwright, ${{ matrix.part }} of 4)
     runs-on: ubuntu-24.04
     # The longer half takes 15 minutes, and a third more on a slow runner: at 20, it was cut on 2026-12-29 with
     # nothing wrong.
@@ -349,7 +350,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3]
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -361,7 +362,7 @@ jobs:
       # The demo as published, from this branch's web app and the latest recording. Whether every
       # screen has its answers recorded is checked by the screenshots workflow, on the recording
       # it makes from this tree (a new read has no answer in the published one yet).
-      - run: scripts/demo-test.sh -- --grep-invert @recording --shard=${{ matrix.part }}/3
+      - run: scripts/demo-test.sh -- --grep-invert @recording --shard=${{ matrix.part }}/4
       - name: Traces
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

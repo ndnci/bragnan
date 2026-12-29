@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### The Android app, to download
+- **Each version now has the Android app as a file on GitHub**, `bragnan-android.apk`, for who does not use Google Play. It is always signed with the same
+  key, so the next one installs over it and your phone stays paired.
+  ([Installing the app](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md#installing-the-app))
+
 ### Answering in your own words
 - **When Bragnan waits for you, write what you want instead of pressing a button.** What waits is not done, its card goes, and the request goes on with your
   message, on the web, on your phone, in the terminal (`m`) and in the chat apps. A message never allows anything, not even "yes": only the button does.
@@ -16,6 +21,10 @@ its Conventional Commits.
 - **Fixed:** when a request stopped before its end, the phone app did not show the answers it offers to go on. They are buttons there too now.
 
 ### Bragnan on your phone, from the browser
+- **Bragnan opens without a connection.** Added to the home screen of your phone, it now opens at once from the device, and shows what it kept: your
+  latest requests and their answers, tasks, notifications, calendar and the names of your files. Never your vault, your bank, your health data or your
+  private requests, and signing out erases it all. A switch in **My Bragnan → Profile** changes it on each device; it is off in a browser tab.
+  ([On your phone](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
 - **The app opens faster**, most of all on a phone and on a slow connection. All its texts came again inside the page each time it was
   opened, about 240 KB, and the page is 30 times lighter without them; your browser now keeps them until the next version.
   What you type before the page is ready counts, and a form sent too early goes as soon as it is.
@@ -23,6 +32,14 @@ its Conventional Commits.
   Bragnan took it for the end. Now letting go ends it only when you held the button while it was listening.
 - **When the microphone does not open, or nothing is understood, Bragnan says so** and offers to start again, with what you had already said.
   It used to wait without a word. What you said is also kept when you leave the app, when a call comes, or when the browser never says that it ended.
+
+### The phone app works like the web app
+- **One button with its choices instead of a wall of buttons.** Allowing an action, sending a message another way, copying an answer or proposing a
+  change use the same drop-downs, icons and quiet refusals as Bragnan in a browser on a phone.
+- **An answer keeps its title and its menu** (text, picture, save, share link), with its steps, its app and everything about the request one press away.
+- **Tasks**: a row opens the task, the box ticks it, late ones are in red, with their priority and labels. **Files**: the path, an icon for each type, a
+  search, favorites, the trash and new folders. **Inbox**: icons, unread in bold, and what each message is about opens with a press.
+- **Backups, ways out, tables, comments, memory and imports** follow the same layout as on the web.
 
 ### Understanding what a button does
 - **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More

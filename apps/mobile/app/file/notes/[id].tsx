@@ -11,7 +11,20 @@ import { useSeen } from "@/board";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
-import { Button, Card, Field, Label, Note, Notice, Row, Screen, Title } from "@/ui/kit";
+import {
+  Actions,
+  Badge,
+  Button,
+  Card,
+  Field,
+  IconButton,
+  Label,
+  Note,
+  Notice,
+  Row,
+  Screen,
+  Title,
+} from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
@@ -72,20 +85,25 @@ export default function FileNotes() {
           <Button kind="plain" label={tc("retry")} onPress={() => void comments.refetch()} />
         </>
       )}
-      <Title>{t("title")}</Title>
+      <View style={styles.head}>
+        <View style={styles.grow}>
+          <Title>{t("title")}</Title>
+        </View>
+        {settled.length > 0 && (
+          <Button
+            small
+            kind="neutral"
+            expanded={settledToo}
+            label={settledToo ? t("hideSettled") : t("showSettled", { count: settled.length })}
+            onPress={() => setSettledToo((on) => !on)}
+          />
+        )}
+      </View>
       {comments.isLoading && <SkeletonRows />}
       {comments.data && open.length === 0 && <Note>{t("empty")}</Note>}
       {[...open, ...(settledToo ? settled : [])].map(([c, answers]) => (
         <Discussion key={c.id} file={id} comment={c} answers={answers} canWrite={canWrite} />
       ))}
-      {settled.length > 0 && (
-        <Button
-          kind="plain"
-          expanded={settledToo}
-          label={settledToo ? t("hideSettled") : t("showSettled", { count: settled.length })}
-          onPress={() => setSettledToo((on) => !on)}
-        />
-      )}
       {canWrite && <Writing file={id} label={t("yours")} send={t("send")} />}
       {links.data && (
         <>
@@ -124,13 +142,16 @@ function Writing({
   send,
   parent,
   onDone,
+  onCancel,
 }: {
   file: string;
   label: string;
   send: string;
   parent?: string;
   onDone?: () => void;
+  onCancel?: () => void;
 }) {
+  const tc = useTranslations("common");
   const api = useApi();
   const failure = useFailure();
   const again = useAgain(file);
@@ -154,7 +175,10 @@ function Writing({
     <View style={styles.writing}>
       <Field label={label} value={body} onChangeText={setBody} multiline maxLength={MAX_COMMENT} />
       {add.error && <Notice tone="danger">{failure(add.error)}</Notice>}
-      <Button label={send} disabled={!words} busy={add.isPending} onPress={() => add.mutate()} />
+      <Actions end>
+        {onCancel && <Button small kind="neutral" label={tc("cancel")} onPress={onCancel} />}
+        <Button small label={send} disabled={!words} busy={add.isPending} onPress={() => add.mutate()} />
+      </Actions>
     </View>
   );
 }
@@ -206,8 +230,11 @@ function Discussion({
           {c.quote}
         </Text>
       ) : null}
-      {c.resolved_at && <Note tone="ok">{t("settled")}</Note>}
-      <Words comment={c} onDelete={canWrite && c.mine ? () => askRemove(c.id) : undefined} />
+      <Words
+        comment={c}
+        settled={!!c.resolved_at}
+        onDelete={canWrite && c.mine ? () => askRemove(c.id) : undefined}
+      />
       {answers.map((a) => (
         <View key={a.id} style={[styles.answer, { borderColor: theme.line }]}>
           <Words comment={a} onDelete={canWrite && a.mine ? () => askRemove(a.id) : undefined} />
@@ -216,22 +243,19 @@ function Discussion({
       {wrong && <Notice tone="danger">{failure(wrong)}</Notice>}
       {canWrite && (
         <>
-          <View style={styles.actions}>
-            <Button
-              small
-              kind="plain"
-              expanded={answering}
-              label={answering ? tc("cancel") : t("answer")}
-              onPress={() => setAnswering((on) => !on)}
-            />
-            <Button
-              small
-              kind="plain"
-              busy={settle.isPending}
-              label={c.resolved_at ? t("reopen") : t("settle")}
-              onPress={() => settle.mutate()}
-            />
-          </View>
+          {!answering && (
+            <Actions>
+              <Button small kind="neutral" label={t("answer")} onPress={() => setAnswering(true)} />
+              <Button
+                small
+                kind="quiet"
+                icon="check"
+                busy={settle.isPending}
+                label={c.resolved_at ? t("reopen") : t("settle")}
+                onPress={() => settle.mutate()}
+              />
+            </Actions>
+          )}
           {answering && (
             <Writing
               file={file}
@@ -239,6 +263,7 @@ function Discussion({
               send={t("answer")}
               parent={c.id}
               onDone={() => setAnswering(false)}
+              onCancel={() => setAnswering(false)}
             />
           )}
         </>
@@ -247,7 +272,15 @@ function Discussion({
   );
 }
 
-function Words({ comment: c, onDelete }: { comment: Comment; onDelete?: () => void }) {
+function Words({
+  comment: c,
+  settled,
+  onDelete,
+}: {
+  comment: Comment;
+  settled?: boolean;
+  onDelete?: () => void;
+}) {
   const t = useTranslations("shared.fileNotes.comments");
   const format = useFormatter();
   const theme = useTheme();
@@ -259,13 +292,18 @@ function Words({ comment: c, onDelete }: { comment: Comment; onDelete?: () => vo
   ];
   return (
     <View style={styles.words}>
-      <Note>{said.filter(Boolean).join(" ")}</Note>
-      <Text style={{ color: theme.text }}>{c.body}</Text>
-      {onDelete && (
-        <View style={styles.actions}>
-          <Button small kind="danger" label={t("delete")} onPress={onDelete} />
+      <View style={styles.head}>
+        <View style={styles.grow}>
+          <Note>{said.filter(Boolean).join(" ")}</Note>
         </View>
-      )}
+        {settled && (
+          <Badge tone="ok" icon="check">
+            {t("settled")}
+          </Badge>
+        )}
+        {onDelete && <IconButton icon="trash" label={t("delete")} onPress={onDelete} />}
+      </View>
+      <Text style={{ color: theme.text }}>{c.body}</Text>
     </View>
   );
 }
@@ -274,7 +312,7 @@ const styles = StyleSheet.create({
   grow: { flex: 1 },
   writing: { gap: 8 },
   words: { gap: 4 },
-  actions: { flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-end", gap: 8 },
+  head: { flexDirection: "row", alignItems: "center", gap: 8 },
   quote: { borderStartWidth: 2, paddingStart: 10 },
   answer: { borderStartWidth: 1, paddingStart: 12 },
 });

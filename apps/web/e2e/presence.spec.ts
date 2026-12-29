@@ -6910,7 +6910,7 @@ test("an app on the web: a visitor without an account uses its page, behind a pa
   const turn = async (on: boolean) => {
     await page.goto("/admin/features");
     const panel = page.getByRole("dialog", { name: "Administration" });
-    await panel.getByRole("searchbox", { name: "Search a feature" }).fill("an app on the web");
+    await panel.getByRole("searchbox", { name: "Search a feature" }).fill("Putting an app on the web");
     const feature = panel.getByRole("listitem").first();
     await feature.getByRole("switch").click();
     await expect(feature.getByRole("switch")).toBeChecked({ checked: on });
@@ -9166,6 +9166,90 @@ test("robots: what one learned, against doing nothing, and one of its tries to w
   await page.unroute(robots);
   await page.unroute(played);
   await page.goto("/");
+});
+
+test("offline: a device that keeps a copy opens and reads without a connection, and forgets it at sign-out", async ({
+  browser,
+}) => {
+  test.setTimeout(180_000);
+  // A device of its own: signing out of it leaves the others signed in.
+  const context = await browser.newContext({ baseURL: test.info().project.use.baseURL });
+  const device = await context.newPage();
+  device.on("pageerror", (e) => pageErrors.push(e.stack ?? e.message));
+  await device.goto("/login");
+  await device.getByRole("textbox", { name: "Email", exact: true }).fill(email);
+  await device.getByRole("textbox", { name: "Password", exact: true }).fill(password);
+  await device.getByRole("button", { name: "Sign in", exact: true }).click();
+  const greeting = device.getByRole("heading", { name: /on your mind, Ada/ });
+  await expect(greeting).toBeVisible();
+
+  // In a tab, nothing is kept until the person says so.
+  const keptPages = () =>
+    device.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith("bragnan-")));
+  await device.goto("/account/general");
+  const choice = device.getByRole("switch", { name: "Open without a connection" });
+  await expect(choice).not.toBeChecked();
+  expect(await keptPages()).toEqual([]);
+  // The latest answers are read ahead, in the background: the most recent request is one of them.
+  const latest = (await (await context.request.get("/api/v1/runs/recent?limit=20")).json()) as {
+    run_id: string;
+  }[];
+  const { run_id: id } = latest[0]!;
+  const ahead = device.waitForResponse((r) => r.url().endsWith(`/api/v1/runs/${id}/topic`), {
+    timeout: 90_000,
+  });
+  await choice.press("Space");
+  await ahead;
+  expect(await keptPages()).toHaveLength(2);
+
+  await context.setOffline(true);
+  await device.goto("/");
+  await expect(greeting).toBeVisible();
+  await expect(device.getByText(/^No connection\. You see what this device kept on /)).toBeVisible();
+  await device.screenshot({ path: "e2e/.results/offline.png" });
+  // Another address opens too, on the answer that was kept.
+  const { markdown } = await device.evaluate(async (path) => {
+    const db = await new Promise<IDBDatabase>((done, failed) => {
+      const opening = indexedDB.open("bragnan-offline");
+      opening.onsuccess = () => done(opening.result);
+      opening.onerror = () => failed(opening.error);
+    });
+    return new Promise<{ markdown: string }>((done) => {
+      const read = db.transaction("copies").objectStore("copies").get(path);
+      read.onsuccess = () => done(read.result.body);
+    });
+  }, `/api/v1/runs/${id}/answer`);
+  await device.goto(`/requests/${id}`);
+  const word = /[\p{L}\d]{5,}/u.exec(markdown)?.[0] ?? markdown.trim();
+  await expect(device.getByRole("main").getByText(word).first()).toBeVisible();
+  // The lists were read ahead, though this device never opened them; the vault says why it is empty.
+  await device.goto("/tasks");
+  await expect(device.getByTestId("panel-offline")).toContainText("You see what this device kept on");
+  await device.goto("/vault");
+  await expect(device.getByText("This screen needs the connection")).toBeVisible();
+  // What must not leave the server is not there.
+  const addresses = await device.evaluate(
+    () =>
+      new Promise<string[]>((done) => {
+        const opening = indexedDB.open("bragnan-offline");
+        opening.onsuccess = () => {
+          const read = opening.result.transaction("copies").objectStore("copies").getAllKeys();
+          read.onsuccess = () => done(read.result as string[]);
+        };
+      }),
+  );
+  expect(addresses.filter((a) => /vault|bank|health|admin|sessions|tokens/.test(a))).toEqual([]);
+
+  // Back by itself once the connection is.
+  await context.setOffline(false);
+  await expect(device.getByText(/^No connection/)).toHaveCount(0, { timeout: 30_000 });
+
+  await device.goto("/");
+  await device.getByRole("button", { name: /^Account menu for / }).click();
+  await device.getByRole("menuitem", { name: "Sign out of this device" }).click();
+  await expect(device).toHaveURL(/\/login$/);
+  await expect.poll(keptPages).toEqual([]);
+  await context.close();
 });
 
 test("signing in: what is typed and sent before the page answers counts", async ({ browser }) => {

@@ -329,6 +329,7 @@ wake_phrase|on|||Waking Bragnan by voice|Devices may listen for a phrase, if the
 openai_api|off||sensitive|Other programs talk to Bragnan like to a model|An address that speaks like OpenAI, for editors, chat apps and scripts
 scim|off||sensitive|Accounts kept by a company directory|Microsoft Entra, Okta or another directory makes the accounts here, closes them and says who is in which group
 answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or of a conversation, to anyone who has it
+offline_copies|on|||Opening without a connection|A device keeps the web app and copies of what its person read lately, until they sign out
 chats|on|||Chat apps|People talk to Bragnan from WhatsApp, Telegram, Discord and others, and are told things there
 public_apps|off||sensitive|Putting an app on the web|The page of an app gets an address anyone can open without an account, with a password if wanted
 group_spaces|off||sensitive|Shared spaces in groups|A group of a chat app answers the members of a shared space, with its files and tasks; everybody in the group reads it

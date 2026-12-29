@@ -96,6 +96,11 @@ export async function shareText(name: string, text: string, mimeType: string): P
   await Sharing.shareAsync(file.uri, { mimeType });
 }
 
+/** Offers a picture made here to the phone's apps, its gallery among them. */
+export async function sharePicture(uri: string): Promise<void> {
+  await Sharing.shareAsync(uri, { mimeType: "image/png", UTI: "public.png" });
+}
+
 export type PushState = "on" | "off" | "denied" | "no_build";
 
 /** Asks for permission, gets this phone's Expo push token and registers it with the instance. */

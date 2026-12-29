@@ -7,7 +7,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { unwrap, type components } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
-import { Button, Card, Label, Note, Notice, Title } from "./kit";
+import { Actions, Button, Card, Label, Note, Notice, Title } from "./kit";
+import { useTheme } from "./theme";
 import { useToolName } from "./toolName";
 
 type Proposal = components["schemas"]["HabitProposal"];
@@ -25,20 +26,39 @@ export function useHabits() {
 
 export function HabitProposals() {
   const t = useTranslations("shared.habits");
+  const theme = useTheme();
   const { data } = useHabits();
   if (!data?.proposals.length) return null;
   return (
     <View style={styles.section}>
       <Title>{t("title")}</Title>
-      {data.proposals.map((p) => (
-        <HabitProposalCard key={`${p.kind}:${p.key}`} proposal={p} />
-      ))}
+      <Card style={styles.lines}>
+        {data.proposals.map((p, i) => (
+          <View
+            key={`${p.kind}:${p.key}`}
+            style={[
+              styles.line,
+              i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderColor: theme.line },
+            ]}
+          >
+            <Said proposal={p} />
+          </View>
+        ))}
+      </Card>
     </View>
   );
 }
 
 /** `onRaised`: the request that waits at the limit it raises can go on. */
-export function HabitProposalCard({ proposal: p, onRaised }: { proposal: Proposal; onRaised?: () => void }) {
+export function HabitProposalCard(props: { proposal: Proposal; onRaised?: () => void }) {
+  return (
+    <Card>
+      <Said {...props} />
+    </Card>
+  );
+}
+
+function Said({ proposal: p, onRaised }: { proposal: Proposal; onRaised?: () => void }) {
   const t = useTranslations("shared.habits");
   const tc = useTranslations("common");
   const api = useApi();
@@ -55,7 +75,7 @@ export function HabitProposalCard({ proposal: p, onRaised }: { proposal: Proposa
   const main = p.limit?.changes[0];
   if (p.limit && main)
     return (
-      <Card>
+      <>
         <Label>{t("limit", { count: p.times, name: t(`fields.${main.field}`) })}</Label>
         {p.limit.changes.map((c) => (
           <Note key={c.field}>
@@ -63,47 +83,52 @@ export function HabitProposalCard({ proposal: p, onRaised }: { proposal: Proposa
           </Note>
         ))}
         <Note>{t("limitAbout")}</Note>
-        <View style={styles.answers}>
+        <Actions>
           <Button
+            small
             label={t(p.limit.asks ? "askAdmin" : onRaised ? "raiseGoOn" : "raise")}
             busy={answer.isPending && answer.variables === true}
             onPress={() => answer.mutate(true)}
           />
           <Button
-            kind="plain"
+            small
+            kind="neutral"
             label={t("keep")}
             busy={answer.isPending && answer.variables === false}
             onPress={() => answer.mutate(false)}
           />
-        </View>
+        </Actions>
         {answer.isError && <Notice tone="danger">{tc("error")}</Notice>}
-      </Card>
+      </>
     );
   const tool = p.kind === "approval";
   const kind = `kinds.${p.key}`;
   const name = tool ? toolName(p.key, p.title ?? p.key) : t.has(kind) ? t(kind) : p.key;
   return (
-    <Card>
+    <>
       <Label>{t(tool ? "approval" : "notification", { name, count: p.times })}</Label>
-      <View style={styles.answers}>
+      <Actions>
         <Button
+          small
           label={t(tool ? "allow" : "stop")}
           busy={answer.isPending && answer.variables === true}
           onPress={() => answer.mutate(true)}
         />
         <Button
-          kind="plain"
+          small
+          kind="neutral"
           label={t(tool ? "ask" : "send")}
           busy={answer.isPending && answer.variables === false}
           onPress={() => answer.mutate(false)}
         />
-      </View>
+      </Actions>
       {answer.isError && <Notice tone="danger">{tc("error")}</Notice>}
-    </Card>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
   section: { gap: 10 },
-  answers: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 8 },
+  lines: { gap: 0, paddingVertical: 4 },
+  line: { gap: 8, paddingVertical: 10 },
 });

@@ -898,6 +898,10 @@ pub const UNITS: &[Unit] = &[
         "feature_answer_links",
         &[switch("BRAGNAN_FEATURE_ANSWER_LINKS", "on")],
     ),
+    feature(
+        "feature_offline_copies",
+        &[switch("BRAGNAN_FEATURE_OFFLINE_COPIES", "on")],
+    ),
     feature("feature_chats", &[switch("BRAGNAN_FEATURE_CHATS", "on")]),
     feature(
         "feature_public_apps",

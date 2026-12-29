@@ -4,7 +4,7 @@
  * (deep research, the budget, the model), the last requests, and at the end what comes next. The voice
  * takes its place while it listens.
  */
-import { useState, type ComponentRef, type Ref, type RefObject } from "react";
+import { useState, type ComponentRef, type ReactNode, type Ref, type RefObject } from "react";
 import { Alert, Pressable, StyleSheet, View, type HostInstance } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import {
@@ -23,8 +23,10 @@ import type { Opened } from "@/board";
 import { forget, pickFiles, pickPhotos, scanPages, takePicture, textFile, type PhoneFile } from "@/attach";
 import { stopSpeaking, useSpeaking } from "@/speaker";
 import type { Voice } from "@/voice";
+import { MenuSheet } from "../AnswerMenu";
 import { Icon, type IconName } from "../icons";
 import { Note, Notice } from "../kit";
+import { usePrivateTime, WAYS, type Private } from "../PrivateTalk";
 import { mix, useTheme } from "../theme";
 import { Attachments } from "./Attachments";
 import { MessageChips } from "./Chips";
@@ -41,6 +43,8 @@ export function Composer({
   onChange,
   onSend,
   onStop,
+  apart,
+  onAlone,
   busy: answering,
   awaited,
   stopping,
@@ -60,6 +64,9 @@ export function Composer({
   onChange: Change;
   onSend: () => void;
   onStop: () => void;
+  /** The other ways to send; nothing while a message is changed. `apart`: there is a conversation to leave. */
+  apart: boolean;
+  onAlone?: (way: OtherWay) => void;
   /** A request is on screen and works: what is written adds to it. */
   busy: boolean;
   /** It waits for the person: what is written answers it, and what waits is not done. */
@@ -100,6 +107,10 @@ export function Composer({
     done: t("scanDone"),
     name: t("scanName", { date: format.dateTime(new Date(), { dateStyle: "medium" }) }),
   };
+  const others = (soft?: boolean) =>
+    onAlone && (
+      <OtherWays apart={apart} empty={empty} soft={soft} disabled={sending || !!problem} onPick={onAlone} />
+    );
   const see = (name: string) => ts("attachments.see", { name });
 
   const add = async (pick: () => Promise<PhoneFile[] | null>) => {
@@ -249,7 +260,9 @@ export function Composer({
                   busy={sending}
                   off={!!problem}
                   onPress={onSend}
-                />
+                >
+                  {others(true)}
+                </Main>
               )}
               <Main
                 icon="stop"
@@ -259,7 +272,9 @@ export function Composer({
               />
             </>
           ) : empty && voice.able ? (
-            <Main icon="talk" label={t("voiceMode")} onPress={() => onTalk(true)} />
+            <Main icon="talk" label={t("voiceMode")} onPress={() => onTalk(true)}>
+              {others()}
+            </Main>
           ) : (
             <Main
               icon="send"
@@ -267,7 +282,9 @@ export function Composer({
               busy={sending}
               off={empty || same || !!problem}
               onPress={onSend}
-            />
+            >
+              {others()}
+            </Main>
           )}
         </View>
       )}
@@ -285,6 +302,9 @@ export function Composer({
     </View>
   );
 }
+
+/** A conversation of its own, or a private one (ADR-0118). */
+export type OtherWay = "apart" | Private;
 
 interface Press {
   icon: IconName;
@@ -315,11 +335,24 @@ function Tool({ icon, label, on, busy, disabled, onPress }: Press & { on?: boole
 }
 
 /** What comes to hand now: send, stop, or talk; `soft` beside the one that matters more. */
-function Main({ icon, label, busy, off, soft, onPress }: Press & { off?: boolean; soft?: boolean }) {
+function Main({
+  icon,
+  label,
+  busy,
+  off,
+  soft,
+  onPress,
+  children,
+}: Press & {
+  off?: boolean;
+  soft?: boolean;
+  /** Its arrow, for the other ways. */
+  children?: ReactNode;
+}) {
   const theme = useTheme();
   const back = off ? theme.bg : soft ? mix(theme.accent, theme.surface, 0.16) : theme.accent;
   const front = off ? theme.muted : soft ? theme.accent : theme.accentText;
-  return (
+  const button = (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -328,19 +361,102 @@ function Main({ icon, label, busy, off, soft, onPress }: Press & { off?: boolean
       onPress={onPress}
       style={({ pressed }) => [
         styles.key,
+        !!children && styles.withArrow,
         {
           backgroundColor: back,
           opacity: busy ? 0.5 : pressed ? 0.8 : 1,
-          transform: [{ scale: pressed ? 0.94 : 1 }],
+          transform: [{ scale: pressed && !children ? 0.94 : 1 }],
         },
       ]}
     >
       <Icon name={icon} size={21} color={front} />
     </Pressable>
   );
+  if (!children) return button;
+  return (
+    <View style={styles.parts}>
+      {button}
+      {children}
+    </View>
+  );
+}
+
+/** The arrow of the button that sends: as a topic of its own, or privately, with what each means. */
+function OtherWays({
+  apart,
+  empty,
+  soft,
+  disabled,
+  onPick,
+}: {
+  apart: boolean;
+  /** Nothing is written yet: it starts the conversation, and sends nothing. */
+  empty: boolean;
+  soft?: boolean;
+  disabled: boolean;
+  onPick: (way: OtherWay) => void;
+}) {
+  const t = useTranslations("shared.composer");
+  const tp = useTranslations("private");
+  const ts = useTranslations("shared.privately");
+  const theme = useTheme();
+  const time = usePrivateTime();
+  const [open, setOpen] = useState(false);
+  const front = soft ? theme.accent : theme.accentText;
+  return (
+    <>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t("sendMore")}
+        accessibilityState={{ disabled, expanded: open }}
+        disabled={disabled}
+        onPress={() => setOpen(true)}
+        style={({ pressed }) => [
+          styles.key,
+          styles.arrow,
+          {
+            backgroundColor: soft ? mix(theme.accent, theme.surface, 0.16) : theme.accent,
+            borderStartColor: front + "73",
+            opacity: disabled ? 0.5 : pressed ? 0.8 : 1,
+          },
+        ]}
+      >
+        <Icon name="down" size={16} color={front} width={2} />
+      </Pressable>
+      <MenuSheet<OtherWay>
+        open={open}
+        title={t("sendMore")}
+        groups={[
+          ...(apart && !empty
+            ? [{ answers: [{ value: "apart" as const, icon: "plus" as const, name: t("sendApart") }] }]
+            : []),
+          {
+            title: tp("start"),
+            about: [time && tp("goes", { time }), tp("limits")].filter(Boolean).join(" "),
+            answers: WAYS.map((how) => ({
+              value: how,
+              icon: how === "blank" ? ("ghost" as const) : ("spy" as const),
+              name: empty ? tp(`chip.${how}`) : ts(how),
+              about: tp(`about.${how}`),
+            })),
+          },
+        ]}
+        onClose={() => setOpen(false)}
+        onPick={onPick}
+      />
+    </>
+  );
 }
 
 const styles = StyleSheet.create({
+  parts: { flexDirection: "row" },
+  withArrow: { borderStartEndRadius: 4, borderEndEndRadius: 4 },
+  arrow: {
+    width: 28,
+    borderStartWidth: 1,
+    borderStartStartRadius: 4,
+    borderEndStartRadius: 4,
+  },
   box: {
     borderWidth: 1,
     borderRadius: 26,

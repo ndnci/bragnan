@@ -15,8 +15,9 @@ import { useApi, useApp } from "@/state";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ProposalCard } from "@/ui/Proposal";
 import { HabitProposals } from "@/ui/HabitProposals";
-import { hourLabel, subjectName, subjectPreview } from "@/subjects";
-import { Button, Label, Note, Row, Title } from "@/ui/kit";
+import { hourLabel, subjectIcon, subjectName, subjectPreview } from "@/subjects";
+import { Icon } from "@/ui/icons";
+import { Button, Note, Row, Title } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
@@ -24,6 +25,7 @@ import { useRefused } from "@/ui/failure";
 
 export default function Inbox() {
   const t = useTranslations("inbox");
+  const ts = useTranslations("shared.inbox");
   const format = useFormatter();
   const theme = useTheme();
   const api = useApi();
@@ -95,6 +97,18 @@ export default function Inbox() {
         />
       }
     >
+      {(count.data?.unread ?? 0) > 0 && (
+        <View style={styles.all}>
+          <Button
+            small
+            kind="quiet"
+            icon="checks"
+            label={t("markAll")}
+            busy={markAll.isPending}
+            onPress={() => markAll.mutate()}
+          />
+        </View>
+      )}
       {pending.length > 0 && (
         <View style={styles.section}>
           <Title>{t("approvals")}</Title>
@@ -113,32 +127,50 @@ export default function Inbox() {
       )}
       <HabitProposals />
       <View style={styles.section}>
-        <Title>{t("notifications")}</Title>
         {items.length === 0 && !subjects.isLoading && <Note>{t("empty")}</Note>}
         {subjects.isLoading && <SkeletonRows />}
         <View>
           {items.map((s) => {
-            const name = subjectName(s, t);
+            const name = subjectName(s, ts);
             return (
               <Row
                 key={s.id}
                 accessibilityLabel={s.unread > 0 ? t("openUnread", { name, count: s.unread }) : name}
                 onPress={() => router.push({ pathname: "/subject/[id]", params: { id: s.id } })}
               >
+                <View style={[styles.mark, { backgroundColor: theme.surface }]}>
+                  <Icon name={subjectIcon(s)} color={theme.accent} size={18} />
+                </View>
                 <View style={styles.grow}>
-                  <Label>{name}</Label>
+                  <View style={styles.name}>
+                    <Text
+                      numberOfLines={1}
+                      style={[styles.title, { color: theme.text }, s.unread > 0 && styles.unread]}
+                    >
+                      {name}
+                    </Text>
+                    {s.delivery !== "immediate" && (
+                      <View
+                        accessible
+                        accessibilityLabel={
+                          s.delivery === "silent"
+                            ? t("delivery.silent")
+                            : t("delivery.digestAt", { hour: hourLabel(s.digest_hour) })
+                        }
+                      >
+                        <Icon
+                          name={s.delivery === "silent" ? "bellOff" : "clock"}
+                          color={theme.muted}
+                          size={14}
+                        />
+                      </View>
+                    )}
+                  </View>
                   {s.last_title ? (
-                    <Note>
+                    <Text numberOfLines={1} style={[styles.preview, { color: theme.muted }]}>
                       {subjectPreview(s, name)}
                       {s.last_at ? ` · ${format.relativeTime(new Date(s.last_at), Date.now())}` : ""}
-                    </Note>
-                  ) : null}
-                  {s.delivery !== "immediate" ? (
-                    <Note>
-                      {s.delivery === "silent"
-                        ? t("delivery.silent")
-                        : t("delivery.digestAt", { hour: hourLabel(s.digest_hour) })}
-                    </Note>
+                    </Text>
                   ) : null}
                 </View>
                 {s.unread > 0 ? (
@@ -150,14 +182,6 @@ export default function Inbox() {
             );
           })}
         </View>
-        {(count.data?.unread ?? 0) > 0 && (
-          <Button
-            kind="plain"
-            label={t("markAll")}
-            busy={markAll.isPending}
-            onPress={() => markAll.mutate()}
-          />
-        )}
       </View>
     </ScrollView>
   );
@@ -167,6 +191,13 @@ const styles = StyleSheet.create({
   body: { padding: 16, gap: 20 },
   section: { gap: 10 },
   grow: { flex: 1, gap: 2 },
+  // Over the space between the parts: alone on its line, at its end.
+  all: { alignItems: "flex-end", marginVertical: -8 },
+  mark: { width: 34, height: 34, borderRadius: 10, alignItems: "center", justifyContent: "center" },
+  name: { flexDirection: "row", alignItems: "center", gap: 6 },
+  title: { flexShrink: 1, fontSize: 16, lineHeight: 22 },
+  unread: { fontWeight: "600" },
+  preview: { fontSize: 13, lineHeight: 18 },
   badge: {
     minWidth: 24,
     paddingHorizontal: 6,

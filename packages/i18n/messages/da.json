@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Ikke tilgængelig i denne version endnu",
     "unavailableBody": "Dette modul er en del af Bragnan og er under implementering. Intet her er simuleret.",
-    "backTo": "Tilbage til {screen}"
+    "backTo": "Tilbage til {screen}",
+    "notLoaded": {
+      "offlineTitle": "Denne skærm kræver forbindelse",
+      "offlineBody": "Denne enhed gemmer anmodningerne, opgaverne, kalenderen, automatiseringerne og filnavnene. Denne skærm åbner af sig selv, når forbindelsen er tilbage.",
+      "title": "Denne skærm blev ikke indlæst",
+      "body": "Dens filer kom ikke fra serveren. Forbindelsen kan være blevet afbrudt et øjeblik, eller Bragnan er lige blevet opdateret.",
+      "retry": "Prøv igen"
+    }
   },
   "setup": {
     "title": "Velkommen til Bragnan",
@@ -1192,6 +1199,12 @@
     "pointer": {
       "label": "Markør med lys",
       "help": "Bragnans egen markør med et blødt lys omkring den. Kun på denne enhed."
+    },
+    "offline": {
+      "label": "Åbn uden forbindelse",
+      "help": "Denne enhed gemmer appen og en kopi af det, du læser: dine seneste anmodninger og deres svar, opgaver, notifikationer, kalender og navnene på dine filer, i {$offlineDays} dage. Den åbner også hurtigere. Aldrig din boks, din bank, dine sundhedsdata eller dine private anmodninger. Alt slettes, når du logger ud. Lad den være slået fra på en computer, som andre bruger.",
+      "off": "En administrator har slået dette fra for alle på denne Bragnan.",
+      "unable": "Denne browser kan ikke åbne Bragnan af sig selv: den kræver en https-adresse og en nyere browser."
     },
     "hologram": {
       "label": "Hologram over kuglen",
@@ -14357,6 +14370,12 @@
         "value_on": "Til: folk må tilknytte deres computere",
         "value_off": "Fra: ingen computer er tilknyttet eller tilgås"
       },
+      "feature_offline_copies": {
+        "name": "Åbne uden forbindelse",
+        "about": "Hver person vælger, om deres enhed beholder webappen og en kopi af det, de har læst for nylig, så den kan åbnes uden forbindelse. Den er kun slået til af sig selv i appen, der er føjet til en startskærm. Boksen, banken, sundhedsdata og private anmodninger gemmes aldrig.",
+        "value_on": "Til: hver person bestemmer for sin enhed",
+        "value_off": "Fra: ingen enhed gemmer noget, og det, den har gemt, slettes næste gang, den åbner Bragnan"
+      },
       "feature_chats": {
         "name": "Chatapps",
         "about": "Folk taler med Bragnan fra WhatsApp, Telegram, Discord og andre, når du har sat disse apps op, og får ting at vide der. Slået fra: ingen får svar der.",
@@ -15092,6 +15111,10 @@
     },
     "kept": "Intet går tabt: dine anmodninger fortsætter, hvor de var, og den besked, du var ved at skrive, bliver gemt.",
     "silent": "Bragnan svarer ikke. Denne side bliver ved med at prøve, og den besked, du var ved at skrive, bliver gemt.",
+    "silentKept": "Bragnan svarer ikke. Denne side bliver ved med at prøve og viser det, denne enhed gemte den {when}.",
+    "offline": "Ingen forbindelse. Det, du skriver, bliver her, indtil forbindelsen er tilbage.",
+    "offlineKept": "Ingen forbindelse. Du ser det, denne enhed gemte den {when}.",
+    "notKept": "Ingen forbindelse. Denne enhed gemte ikke hele denne skærm: resten kommer af sig selv, når forbindelsen er tilbage.",
     "renewed": "Bragnan er nu på version {version}. Afslut det, du var ved at skrive, og genindlæs derefter siden.",
     "reload": "Genindlæs"
   },

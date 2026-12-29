@@ -1696,6 +1696,10 @@ li[data-state="todo"] .run-step-title {
 [data-disabled-reason] > * {
   pointer-events: none;
 }
+/* The invisible box of a switch or a tick lies over it, and would show the system's arrow. */
+input:is([type="checkbox"], [type="radio"]):disabled {
+  cursor: not-allowed;
+}
 
 /*
  * The menu around the sphere opens like the hand of a clock (components/RadialMenu.tsx). Angles are

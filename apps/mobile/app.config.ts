@@ -40,17 +40,29 @@ const KEEP_GL = `
 }
 `;
 
+/**
+ * The number by which a phone and the stores know which build is newer, whoever made it: ADR-0246. A store refuses
+ * the same one twice, so a second build of one version sets `BRAGNAN_APP_BUILD`, from 1 to 9.
+ */
+const buildOf = (version: string) => {
+  const [major = 0, minor = 0, patch = 0] = version.replace(/-.*$/, "").split(".").map(Number);
+  return ((major * 100 + minor) * 100 + patch) * 10 + Number(process.env.BRAGNAN_APP_BUILD ?? 0);
+};
+
+const app = { version: "0.25.0" };
+
 const config: ExpoConfig = {
   name: "Bragnan",
   slug: "bragnan",
   scheme: "bragnan",
-  version: "0.25.0",
+  version: app.version,
   orientation: "portrait",
   userInterfaceStyle: "automatic",
   // Made from docs/assets/brand by scripts/brand-assets.mjs.
   icon: "./assets/icon.png",
   ios: {
     bundleIdentifier: bundle,
+    buildNumber: String(buildOf(app.version)),
     ...(team && { appleTeamId: team }),
     // An iPad runs the app as an iPhone does. Its own layout comes first, then this: the App Store asks
     // for pictures of what an app says it supports.
@@ -71,6 +83,7 @@ const config: ExpoConfig = {
   },
   android: {
     package: bundle,
+    versionCode: buildOf(app.version),
     ...(firebase && { googleServicesFile: firebase }),
     adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#05021a" },
     // Written here rather than by the plugins of the packages, which ask for more: to write contacts and calendars,

@@ -1,10 +1,26 @@
-# cspell:ignore ARCHS
+# cspell:ignore ARCHS Pexpo
 # The phone app, compiled for Android and iOS. The type check and the tests of CI see neither the native
 # parts nor what Metro makes of the packages. It runs only when a file the app is made of changes, and is
-# not in "CI ok": other pull requests never wait for it. Nothing here is signed or published.
+# not in "CI ok": other pull requests never wait for it. A release calls it (release.yml) for the file people
+# download: that one alone is signed with the key of the app (ADR-0246).
 name: Phone app
 
 on:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
+      signed:
+        type: boolean
+        default: false
+    secrets:
+      BRAGNAN_ANDROID_KEYSTORE:
+        required: false
+      BRAGNAN_ANDROID_KEYSTORE_PASSWORD:
+        required: false
+      BRAGNAN_GOOGLE_SERVICES:
+        required: false
   pull_request:
     paths:
       - "apps/mobile/**"
@@ -17,6 +33,11 @@ on:
       - "packages/i18n/messages/shared/**"
       - ".github/workflows/mobile.yml"
   workflow_dispatch:
+    inputs:
+      signed:
+        description: Sign the Android app as for a release, to try it. Nothing is published.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -36,6 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -45,6 +67,22 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: The demo's recording
         run: pnpm --filter @bragnan/mobile recording
+      - name: Notifications, for the app people download
+        # Without the Firebase project and the Expo project the app works, and says that it cannot be notified.
+        if: inputs.signed
+        env:
+          SERVICES: ${{ secrets.BRAGNAN_GOOGLE_SERVICES }}
+          PROJECT: ${{ vars.BRAGNAN_EAS_PROJECT_ID }}
+        run: |
+          if [ -z "$SERVICES" ] || [ -z "$PROJECT" ]; then
+            echo "::warning::BRAGNAN_GOOGLE_SERVICES or BRAGNAN_EAS_PROJECT_ID is missing: this app cannot receive notifications."
+            exit 0
+          fi
+          printf '%s' "$SERVICES" > "$RUNNER_TEMP/google-services.json"
+          {
+            echo "BRAGNAN_GOOGLE_SERVICES_FILE=$RUNNER_TEMP/google-services.json"
+            echo "BRAGNAN_EAS_PROJECT_ID=$PROJECT"
+          } >> "$GITHUB_ENV"
       - name: The Android project, from the app's configuration
         working-directory: apps/mobile
         run: pnpm exec expo prebuild --platform android --no-install
@@ -61,9 +99,20 @@ jobs:
           done
           exit 1
       - name: Build
-        # The processors of today's phones and of the emulator: the stores' builds have them all.
+        # The processors of today's phones and of the emulator; a release has the older phones too, and its native
+        # parts are compressed: the file people download is less than half as big.
         working-directory: apps/mobile/android
-        run: ./gradlew :app:assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,x86_64
+        run: ./gradlew :app:assembleRelease --no-daemon "-PreactNativeArchitectures=$PROCESSORS" "-Pexpo.useLegacyPackaging=$COMPRESSED"
+        env:
+          COMPRESSED: ${{ inputs.signed && 'true' || 'false' }}
+          PROCESSORS: ${{ inputs.signed && 'arm64-v8a,armeabi-v7a,x86_64' || 'arm64-v8a,x86_64' }}
+      - name: Signed with the key of the app
+        # Android updates an app only with one signed by the same key: another one is never published.
+        if: inputs.signed
+        env:
+          KEYSTORE: ${{ secrets.BRAGNAN_ANDROID_KEYSTORE }}
+          PASSWORD: ${{ secrets.BRAGNAN_ANDROID_KEYSTORE_PASSWORD }}
+        run: scripts/sign-android.sh apps/mobile/android/app/build/outputs/apk/release/app-release.apk
       - name: It opens, and its demo runs
         # The same emulator as make mobile-android, on a computer without a graphics card.
         run: |
@@ -83,15 +132,24 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !inputs.signed }}
         with:
           name: phone-app-android
           # Signed with the key every development build has: to try it, never to give it to people.
           path: apps/mobile/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.signed
+        with:
+          name: phone-release-android
+          path: apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 3
 
   ios:
     name: Phone app (iOS)
+    if: ${{ !inputs.signed }}
     # The oldest system whose Xcode Expo accepts (26.4). An Intel Mac builds for ARM too, and those with ARM can be
     # all taken for hours (terminal.yml): the job then fails without having started.
     runs-on: macos-26-intel

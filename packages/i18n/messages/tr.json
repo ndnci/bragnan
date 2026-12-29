@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Bu yapıda henüz mevcut değil",
     "unavailableBody": "Bu modül Bragnan'ın bir parçasıdır ve uygulanmaktadır. Burada hiçbir şey simüle edilmemiştir.",
-    "backTo": "{screen} sayfasına geri dön"
+    "backTo": "{screen} sayfasına geri dön",
+    "notLoaded": {
+      "offlineTitle": "Bu ekran için bağlantı gerekli",
+      "offlineBody": "Bu cihaz istekleri, görevleri, takvimi, otomasyonları ve dosyaların adlarını saklar. Bağlantı geri geldiğinde bu ekran kendiliğinden açılır.",
+      "title": "Bu ekran yüklenmedi",
+      "body": "Dosyaları sunucudan gelmedi. Bağlantı bir an için kesilmiş olabilir veya Bragnan az önce güncellenmiş olabilir.",
+      "retry": "Tekrar deneyin"
+    }
   },
   "setup": {
     "title": "Bragnan'a Hoş Geldiniz",
@@ -1192,6 +1199,12 @@
     "pointer": {
       "label": "Işıklı işaretçi",
       "help": "Bragnan'ın kendi işaretçisi, etrafında yumuşak bir ışıkla. Yalnızca bu cihazda."
+    },
+    "offline": {
+      "label": "Bağlantı olmadan açın",
+      "help": "Bu cihaz, uygulamayı ve okuduklarınızın bir kopyasını saklar: en son istekleriniz ve yanıtları, görevler, bildirimler, takvim ve dosyalarınızın adları, {$offlineDays} gün boyunca. Ayrıca daha hızlı açılır. Kasanız, bankanız, sağlık verileriniz veya özel istekleriniz asla saklanmaz. Oturumu kapattığınızda her şey silinir. Başkalarının kullandığı bir bilgisayarda kapalı bırakın.",
+      "off": "Bir yönetici bunu bu Bragnan'daki herkes için kapattı.",
+      "unable": "Bu tarayıcı Bragnan'ı kendi başına açamaz: bir https adresi ve güncel bir tarayıcı gerekir."
     },
     "hologram": {
       "label": "Kürenin üzerindeki hologram",
@@ -14357,6 +14370,12 @@
         "value_on": "Açık: insanlar bilgisayarlarını bağlayabilir",
         "value_off": "Kapalı: hiçbir bilgisayar bağlı değil ve hiçbirine erişilmiyor"
       },
+      "feature_offline_copies": {
+        "name": "Bağlantı olmadan açma",
+        "about": "Herkes, cihazının web uygulamasını ve son zamanlarda okuduğu şeylerin bir kopyasını bağlantı olmadan açabilmek için saklayıp saklamayacağını kendisi seçer. Yalnızca ana ekrana eklenen uygulamada kendiliğinden açıktır. Kasa, banka, sağlık verileri ve özel istekler asla saklanmaz.",
+        "value_on": "Açık: herkes kendi cihazı için karar verir",
+        "value_off": "Kapalı: hiçbir cihaz bir şey saklamaz ve sakladığı her şey Bragnan'ı bir sonraki açtığında silinir"
+      },
       "feature_chats": {
         "name": "Sohbet uygulamaları",
         "about": "İnsanlar bu uygulamaları kurduğunuzda WhatsApp, Telegram, Discord ve diğerlerinden Bragnan ile konuşur ve orada bilgilendirilir. Kapalıyken orada kimseye yanıt verilmez.",
@@ -15092,6 +15111,10 @@
     },
     "kept": "Hiçbir şey kaybolmaz: istekleriniz kaldığı yerden devam eder ve yazmakta olduğunuz mesaj korunur.",
     "silent": "Bragnan yanıt vermiyor. Bu sayfa denemeye devam eder ve yazmakta olduğunuz mesaj korunur.",
+    "silentKept": "Bragnan yanıt vermiyor. Bu sayfa denemeye devam ediyor ve bu cihazın {when} tarihinde sakladıklarını gösteriyor.",
+    "offline": "Bağlantı yok. Yazdıklarınız bağlantı geri gelene kadar burada kalır.",
+    "offlineKept": "Bağlantı yok. Bu cihazın {when} tarihinde sakladıklarını görüyorsunuz.",
+    "notKept": "Bağlantı yok. Bu cihaz bu ekranın tamamını saklamadı: geri kalanı bağlantı geri geldiğinde kendiliğinden gelir.",
     "renewed": "Bragnan artık {version} sürümünde. Yazdığınız şeyi bitirin, ardından sayfayı yeniden yükleyin.",
     "reload": "Yeniden Yükle"
   },
