@@ -2,6 +2,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import ts from "typescript";
+import en from "@bragnan/i18n/messages/en.json";
+import { PLAIN_BUTTONS } from "./plainButtons";
 
 const root = join(__dirname, "..");
 type Tag = ts.JsxOpeningElement | ts.JsxSelfClosingElement;
@@ -68,6 +70,56 @@ function unexplained(file: string, text: string): string[] {
   return found;
 }
 
+/** The words of a text of the catalog, or null. */
+function said(key: string): string | null {
+  let at: unknown = en;
+  for (const part of key.split(".")) at = (at as Record<string, unknown> | undefined)?.[part];
+  return typeof at === "string" ? at : null;
+}
+
+/** The English words of the buttons that nothing explains: no tooltip, nor `info` on what says why it is off. */
+function bareButtons(file: string, text: string): string[] {
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const found: string[] = [];
+  const words = (button: ts.JsxElement): string => {
+    let home: ts.Node = button;
+    while (home.parent && !ts.isSourceFile(home.parent)) home = home.parent;
+    const catalogs = new Map(
+      [...home.getText().matchAll(/const (\w+) = useTranslations\((?:"([^"]*)")?\)/g)].map((m) => [
+        m[1],
+        m[2],
+      ]),
+    );
+    const written = button.children.map((c) => c.getText()).join(" ");
+    const known = [...written.matchAll(/\b(\w+)\(([^)]*)/g)]
+      .filter(([, name]) => catalogs.has(name))
+      .flatMap(([, name, args]) =>
+        [...(args ?? "").matchAll(/"([\w.]+)"/g)].map(([, key]) => {
+          const at = catalogs.get(name);
+          return said(at ? `${at}.${key}` : key!);
+        }),
+      )
+      .filter((x) => x !== null);
+    return known.join(" / ");
+  };
+  const visit = (node: ts.Node, told: boolean) => {
+    if (ts.isJsxElement(node)) {
+      const tag = node.openingElement;
+      const name = tag.tagName.getText();
+      if (name === "Button" && !told) {
+        const label = words(node);
+        // What is not in the catalog is a person's own word, or is chosen elsewhere.
+        if (label) found.push(label);
+      }
+      told ||=
+        name === "Tooltip" || name === "Explained" || (name === "DisabledReason" && !!attribute(tag, "info"));
+    }
+    ts.forEachChild(node, (c) => visit(c, told));
+  };
+  visit(source, false);
+  return found;
+}
+
 describe("what the interface explains", () => {
   const check = (jsx: string) =>
     unexplained("a.tsx", `const a = ${jsx};`).map((p) => p.replace("a.tsx:1 ", ""));
@@ -100,5 +152,30 @@ describe("what the interface explains", () => {
     );
     expect(files.length).toBeGreaterThan(50);
     expect(files.flatMap((f) => unexplained(f, readFileSync(join(root, f), "utf8")))).toEqual([]);
+  });
+
+  it("wants an explanation for a button whose name is not enough", () => {
+    const bare = (jsx: string) =>
+      bareButtons("a.tsx", `function A() { const t = useTranslations("common"); return ${jsx}; }`);
+    expect(bare('<Button>{t("cancel")}</Button>')).toEqual(["Cancel"]);
+    expect(bare('<Explained info={why}><Button>{t("cancel")}</Button></Explained>')).toEqual([]);
+    expect(
+      bare('<DisabledReason info={why} reason={off}><Button>{t("cancel")}</Button></DisabledReason>'),
+    ).toEqual([]);
+    expect(bare('<DisabledReason reason={off}><Button>{t("cancel")}</Button></DisabledReason>')).toEqual([
+      "Cancel",
+    ]);
+  });
+
+  // A new button is here for the first time: what does somebody who sees it wonder? Its answer goes in `Explained`,
+  // from `tips` in the catalogs. Only words that leave no question are added to the list of plainButtons.ts.
+  it("explains every button, but those whose words are enough", () => {
+    const files = readdirSync(root, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx"));
+    const bare = files.flatMap((f) =>
+      bareButtons(f, readFileSync(join(root, f), "utf8"))
+        .filter((label) => !PLAIN_BUTTONS.has(label))
+        .map((label) => `${f}: ${label}`),
+    );
+    expect(bare).toEqual([]);
   });
 });

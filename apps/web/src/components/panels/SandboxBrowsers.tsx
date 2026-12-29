@@ -335,6 +335,7 @@ function Camouflage({ setting, used }: { setting: InstanceSetting; used?: Sandbo
 
 /** Starts the browser in use, and shows what a site sees of it. */
 function Try({ ready }: { ready: boolean }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("settings.sandbox.browsers");
   const format = useFormatter();
   const notify = useNotify();
@@ -359,7 +360,7 @@ function Try({ ready }: { ready: boolean }) {
     : [];
   return (
     <div className="flex flex-col gap-2">
-      <DisabledReason className="self-start" reason={ready ? null : t("tryLater")}>
+      <DisabledReason info={tips("tryBrowser")} className="self-start" reason={ready ? null : t("tryLater")}>
         <Button
           size="compact-sm"
           variant="default"

@@ -31,7 +31,7 @@ import { argsOf, CHECK_EXAMPLES, type CheckExample } from "@/lib/checks";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { useToolOptions, useToolTitle } from "@/lib/tools";
-import { GuideLink, WordBadge } from "../Explain";
+import { GuideLink, WordBadge, Explained } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 
 type Open = { check?: OwnCheck; example?: CheckExample };
@@ -43,6 +43,7 @@ export const SharedChecks = () => <Checks instance />;
 
 /** Nothing where they are off for all: Administration, Features turns them on. */
 function Checks({ instance }: { instance: boolean }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("ownChecks");
   const tc = useTranslations();
   const { data, isLoading, error, refetch } = useOwnChecks();
@@ -87,14 +88,16 @@ function Checks({ instance }: { instance: boolean }) {
         )}
         {given.length > 0 && <Given checks={given} />}
         <div className="flex flex-wrap items-center gap-3">
-          <Button
-            size="xs"
-            variant="default"
-            leftSection={<IconWand size={14} aria-hidden="true" />}
-            onClick={() => draftRequest(t("askRequest"))}
-          >
-            {t("ask")}
-          </Button>
+          <Explained info={tips("checks.ask")}>
+            <Button
+              size="xs"
+              variant="default"
+              leftSection={<IconWand size={14} aria-hidden="true" />}
+              onClick={() => draftRequest(t("askRequest"))}
+            >
+              {t("ask")}
+            </Button>
+          </Explained>
           <GuideLink page="docs/guide/checks" />
         </div>
       </Card>
@@ -370,6 +373,7 @@ function Trial({
   example?: CheckExample;
   options: ReturnType<typeof useToolOptions>;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("ownChecks.trial");
   const tc = useTranslations();
   const trial = useTryOwnCheck();
@@ -407,20 +411,22 @@ function Trial({
           onChange={(e) => setResult(e.currentTarget.value)}
         />
       )}
-      <Button
-        className="self-start"
-        size="xs"
-        variant="default"
-        leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
-        disabled={!tool || !read || !code.trim()}
-        data-reason-shown
-        loading={trial.isPending}
-        onClick={() =>
-          tool && read && trial.mutate({ code, tool, args: read as Record<string, never>, result })
-        }
-      >
-        {t("run")}
-      </Button>
+      <Explained info={tips("checks.try")}>
+        <Button
+          className="self-start"
+          size="xs"
+          variant="default"
+          leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
+          disabled={!tool || !read || !code.trim()}
+          data-reason-shown
+          loading={trial.isPending}
+          onClick={() =>
+            tool && read && trial.mutate({ code, tool, args: read as Record<string, never>, result })
+          }
+        >
+          {t("run")}
+        </Button>
+      </Explained>
       <div aria-live="polite" data-testid="check-tried">
         {trial.error ? (
           <Alert color="red" variant="light">

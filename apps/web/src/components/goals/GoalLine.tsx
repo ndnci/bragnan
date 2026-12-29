@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { useGoals } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { GoalBadge, isOver, lastRun, useGoalActions, whyOf, type Goal } from "./meta";
+import { Explained } from "../Explain";
 
 /**
  * Under an answer that was a turn of a goal (ADR-0193): the goal, where it stands, and a way to hold it. Nothing
@@ -25,6 +26,7 @@ export function GoalLine({ runId, done }: { runId: string; done: boolean }) {
 }
 
 function Line({ goal: g, runId }: { goal: Goal; runId: string }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("goals");
   const go = useUi((s) => s.go);
   const actions = useGoalActions(g);
@@ -52,36 +54,42 @@ function Line({ goal: g, runId }: { goal: Goal; runId: string }) {
           {t("all")}
         </Button>
         {!here && last && (
-          <Button
-            size="compact-xs"
-            variant="default"
-            rightSection={<IconArrowRight size={12} aria-hidden="true" />}
-            onClick={() => go({ panel: null, request: last })}
-          >
-            {t("last")}
-          </Button>
+          <Explained info={tips("goal.last")}>
+            <Button
+              size="compact-xs"
+              variant="default"
+              rightSection={<IconArrowRight size={12} aria-hidden="true" />}
+              onClick={() => go({ panel: null, request: last })}
+            >
+              {t("last")}
+            </Button>
+          </Explained>
         )}
         {here && !isOver(g) && g.state !== "paused" && (
-          <Button
-            size="compact-xs"
-            variant="default"
-            leftSection={<IconPlayerPause size={12} aria-hidden="true" />}
-            loading={actions.busy === "pause"}
-            onClick={actions.pause}
-          >
-            {t("pause")}
-          </Button>
+          <Explained info={tips("goal.pause")}>
+            <Button
+              size="compact-xs"
+              variant="default"
+              leftSection={<IconPlayerPause size={12} aria-hidden="true" />}
+              loading={actions.busy === "pause"}
+              onClick={actions.pause}
+            >
+              {t("pause")}
+            </Button>
+          </Explained>
         )}
         {here && g.state === "paused" && (
-          <Button
-            size="compact-xs"
-            variant="default"
-            leftSection={<IconPlayerPlay size={12} aria-hidden="true" />}
-            loading={actions.busy === "resume"}
-            onClick={actions.resume}
-          >
-            {t("resume")}
-          </Button>
+          <Explained info={tips("goal.resume")}>
+            <Button
+              size="compact-xs"
+              variant="default"
+              leftSection={<IconPlayerPlay size={12} aria-hidden="true" />}
+              loading={actions.busy === "resume"}
+              onClick={actions.resume}
+            >
+              {t("resume")}
+            </Button>
+          </Explained>
         )}
       </div>
     </section>

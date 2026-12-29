@@ -8,7 +8,7 @@ import { confirmAction } from "@/lib/confirm";
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { useCreateView, useDeleteView, useUpdateView, type TableDetail, type View } from "@/lib/tables";
-import { SubmitButton } from "../../Explain";
+import { SubmitButton, Explained } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
 import { LOOK_ICONS } from "./kinds";
@@ -24,6 +24,7 @@ export function ViewTabs({
   view: View | undefined;
   viewing: Viewing;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("tables");
   const tc = useTranslations();
   const go = useUi((s) => s.go);
@@ -106,40 +107,46 @@ export function ViewTabs({
       )}
       {viewing.changed && (
         <span className="ms-auto flex flex-wrap items-center gap-1.5">
-          <Button size="compact-sm" variant="subtle" color="gray" onClick={viewing.forget}>
-            {t("views.reset")}
-          </Button>
-          {table.can_edit && view && (
-            <Button
-              size="compact-sm"
-              variant="light"
-              loading={update.isPending}
-              leftSection={<IconDeviceFloppy size={14} aria-hidden="true" />}
-              onClick={() =>
-                update.mutate(
-                  { view: view.id, kind: viewing.kind, config: viewing.config },
-                  {
-                    onError: notify.error,
-                    onSuccess: () => {
-                      notify.saved();
-                      viewing.forget();
-                    },
-                  },
-                )
-              }
-            >
-              {t("views.save", { name: view.name })}
+          <Explained info={tips("view.reset")}>
+            <Button size="compact-sm" variant="subtle" color="gray" onClick={viewing.forget}>
+              {t("views.reset")}
             </Button>
+          </Explained>
+          {table.can_edit && view && (
+            <Explained info={tips("view.save")}>
+              <Button
+                size="compact-sm"
+                variant="light"
+                loading={update.isPending}
+                leftSection={<IconDeviceFloppy size={14} aria-hidden="true" />}
+                onClick={() =>
+                  update.mutate(
+                    { view: view.id, kind: viewing.kind, config: viewing.config },
+                    {
+                      onError: notify.error,
+                      onSuccess: () => {
+                        notify.saved();
+                        viewing.forget();
+                      },
+                    },
+                  )
+                }
+              >
+                {t("views.save", { name: view.name })}
+              </Button>
+            </Explained>
           )}
           {table.can_edit && (
-            <Button
-              size="compact-sm"
-              variant="light"
-              leftSection={<IconDeviceFloppy size={14} aria-hidden="true" />}
-              onClick={() => setNaming("new")}
-            >
-              {t("views.keep")}
-            </Button>
+            <Explained info={tips("view.saveAs")}>
+              <Button
+                size="compact-sm"
+                variant="light"
+                leftSection={<IconDeviceFloppy size={14} aria-hidden="true" />}
+                onClick={() => setNaming("new")}
+              >
+                {t("views.keep")}
+              </Button>
+            </Explained>
           )}
         </span>
       )}

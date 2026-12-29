@@ -15962,6 +15962,208 @@
       "other": "Andere training"
     }
   },
+  "tips": {
+    "habit": {
+      "allow": "Vanaf nu doet Bragnan dit zonder het je te vragen. Je kunt hierop terugkomen bij Rechten.",
+      "ask": "Er verandert niets: Bragnan vraagt het je elke keer, zoals vandaag.",
+      "stop": "Deze meldingen bereiken je niet meer. Je kunt ze weer inschakelen bij Meldingen.",
+      "send": "Er verandert niets: deze meldingen blijven je bereiken."
+    },
+    "limit": {
+      "raise": "De waarden hierboven zijn nu opgeslagen en gelden ook voor je volgende verzoeken.",
+      "raiseGoOn": "De waarden hierboven zijn opgeslagen voor dit verzoek en de volgende verzoeken, en het werk gaat verder waar het gestopt is.",
+      "askAdmin": "Deze waarden gelden voor meer dan alleen jou: er verandert niets tot een beheerder ze accepteert.",
+      "other": "Typ de waarden zelf, in plaats van de voorgestelde.",
+      "keep": "Er verandert niets: de limiet blijft op zijn waarde van vandaag."
+    },
+    "topic": {
+      "move": "Dit verzoek, met zijn antwoord, gaat naar dat onderwerp, en je volgende bericht volgt het daarheen. Bragnan leert ervan waar het de volgende verzoeken moet plaatsen.",
+      "stay": "Dit verzoek verhuist niet. Bragnan leert ervan dit niet opnieuw voor te stellen voor verzoeken zoals dit."
+    },
+    "slow": {
+      "look": "Opent de lijst van waar de server aan werkt, met het gebruikte geheugen en de processors.",
+      "tell": "De beheerders krijgen te horen dat een van je verzoeken lang duurt, met je naam. Ze zien niet wat je gevraagd hebt."
+    },
+    "siteWay": "Wat Bragnan op het web leest, kan dan via deze andere verbinding naar buiten gaan wanneer een site het weigert. Je kunt dit wijzigen in Mijn Bragnan, Uitgangen.",
+    "goOn": "Vertelt Bragnan dat het klaar is, zodat het je verzoek weer oppakt.",
+    "reminder": {
+      "stop": "Wat op je wacht blijft in de inbox, maar komt niet meer terug om je eraan te herinneren.",
+      "start": "Wat op je wacht komt af en toe terug om je eraan te herinneren."
+    },
+    "compareKeep": "Het gesprek gaat verder vanaf dit antwoord. De andere blijven één druk verwijderd, met de pijlen onder je bericht.",
+    "goal": {
+      "last": "Opent het meest recente verzoek dat Bragnan voor dit doel heeft gedaan.",
+      "pause": "Bragnan begint geen nieuwe beurt tot je zegt dat het verder mag. Niets wat al gedaan is, gaat verloren.",
+      "resume": "Bragnan begint de volgende beurt richting dit doel.",
+      "more": "Al zijn beurten zijn gebruikt. Dit geeft het {$goalTurns} extra, en elke beurt kost als een verzoek.",
+      "stop": "Bragnan stopt voorgoed met werken aan dit doel. Wat gedaan is, blijft in zijn gesprek."
+    },
+    "task": {
+      "begin": "Bragnan werkt zelfstandig aan deze taak, zoals aan een verzoek, en laat je het resultaat lezen.",
+      "again": "Bragnan begint deze taak opnieuw. Het kost als een nieuw verzoek.",
+      "notNow": "Bragnan begint niet aan deze taak. Je kunt de taak later aan Bragnan overlaten.",
+      "stop": "Bragnan stopt met werken aan deze taak. De taak blijft in je lijst."
+    },
+    "tidy": {
+      "look": "Zoekt naar herinneringen die hetzelfde zeggen of die voorbij zijn, en stelt voor wat te doen. Er verandert niets tot je antwoordt.",
+      "apart": "Beide herinneringen blijven zoals ze zijn, en je wordt niet snel opnieuw gevraagd.",
+      "keep": "De herinnering blijft zoals ze is, en je wordt niet snel opnieuw gevraagd.",
+      "merge": "Eén herinnering, met de woorden hierboven, vervangt deze. Je kunt ze {$tidyUndoDays} dagen lang weer uit elkaar halen.",
+      "forget": "Bragnan vergeet deze herinnering en gebruikt ze niet meer.",
+      "undo": "De herinneringen van daarvoor komen terug, elke herinnering zoals ze was, in plaats van deze."
+    },
+    "health": {
+      "retry": "Bragnan was zelf gestopt met proberen. Dit probeert het nu nog één keer.",
+      "leave": "Je weet ervan en accepteert het: het telt niet meer als iets om op te lossen. Het komt terug als het verandert.",
+      "take": "Het telt weer mee bij wat aandacht nodig heeft.",
+      "diagnostics": "Een bestand om bij een verzoek om hulp te voegen: versie, instellingen die wel of niet zijn ingesteld, en de resultaten van deze controles. Geen wachtwoord, geen sleutel en geen gesprek erin.",
+      "vaultKeys": "Elk geheim van de kluis wordt op de achtergrond opnieuw versleuteld met de nieuwste sleutel. Er stopt ondertussen niets met werken."
+    },
+    "file": {
+      "takeTheirs": "Opent de versie die de andere persoon of het andere apparaat heeft opgeslagen. Wat je sindsdien hebt getypt, wordt niet bewaard.",
+      "saveMine": "Wat je hebt getypt, wordt de nieuwste versie. Die van hen blijft in de versies van het bestand.",
+      "makeNotes": "Bereidt een verzoek voor om de notities van deze opname op te vragen. Je leest het voordat je het verstuurt."
+    },
+    "sortNow": "Past deze regel nu toe op de bestanden die nog in geen map zitten. Op zichzelf sorteert het alleen de bestanden die vanaf nu binnenkomen.",
+    "draft": {
+      "install": "Installeert de app alleen voor jou, nadat je hebt gezien wat hij mag doen.",
+      "publish": "Stuurt de app naar de beoordelaars van de catalogus. Niemand anders kan hem installeren voordat zij hem accepteren.",
+      "download": "Een bestand van de app, ondertekend door deze Bragnan, om het aan een andere toe te voegen.",
+      "push": "Stuurt de laatste revisie nu naar GitHub, zonder te wachten op de volgende automatische push.",
+      "anyway": "Voegt deze revisie toe bovenop wat op GitHub is veranderd. De bestanden worden die van het concept, en de geschiedenis bewaart beide."
+    },
+    "pack": {
+      "fromFile": "Opent een pakket dat iemand je heeft gegeven. Je leest wat het bevat en kiest voordat er iets wordt toegevoegd.",
+      "ask": "Bereidt een bericht voor, zodat Bragnan je de paar dingen vraagt die het nodig heeft om dit pakket nuttig voor je te maken.",
+      "remove": "Haalt weg wat dit pakket aan je Bragnan heeft toegevoegd."
+    },
+    "app": {
+      "block": "Stopt deze app onmiddellijk voor iedereen, zelfs terwijl hij draait, en niemand kan hem meer installeren. Je kunt dit later ongedaan maken.",
+      "blockPublisher": "Stopt onmiddellijk elke app die door deze uitgever is ondertekend, voor iedereen. Je kunt dit later ongedaan maken.",
+      "unblock": "Wat was geblokkeerd, kan weer worden geïnstalleerd en gebruikt."
+    },
+    "example": {
+      "more": "Bragnan schrijft meer voorbeelden zoals deze, zodat je ze kunt lezen. Het kost evenveel als een verzoek.",
+      "leaveOut": "Het model leert niet van dit voorbeeld. Het blijft in de lijst staan en je kunt het terughalen.",
+      "takeBack": "Het model leert weer van dit voorbeeld."
+    },
+    "call": {
+      "ask": "Bereidt het verzoek voor met deze link. Bragnan vraagt het je nog één keer voordat het de oproep ingaat.",
+      "keep": "Zet wat er is gezegd in je bestanden, nu er ruimte is.",
+      "words": "Opent het bestand met alles wat er is gezegd, woord voor woord.",
+      "notes": "Opent het antwoord waarin Bragnan de notities van deze oproep heeft gemaakt.",
+      "request": "Opent het verzoek waarin je Bragnan hebt gevraagd om mee te doen."
+    },
+    "model": {
+      "makeDefault": "Antwoorden gebruiken dit model, tenzij een ander model wordt gekozen voor een bericht of in je instellingen.",
+      "test": "Vraagt de dienst om zijn lijst met modellen, om te zien of het adres en de sleutel werken.",
+      "replaceKey": "Geeft een nieuwe sleutel zonder de instellingen te verliezen. De oude wordt vergeten.",
+      "addKey": "Voor een server die om een sleutel vraagt. Deze wordt in de kluis bewaard en alleen naar deze server verzonden."
+    },
+    "domain": {
+      "records": "Toont de regels die je moet toevoegen waar je het domein hebt gekocht, zodat het hierheen leidt.",
+      "check": "Kijkt nu of het domein hierheen leidt, zonder te wachten op de volgende automatische controle.",
+      "platform": "Vraagt het platform dat Bragnan draait om ook op dit adres te antwoorden, met zijn certificaat.",
+      "mail": "E-mailadressen kunnen dan eindigen op dit domein. Het volgende scherm toont wat je daarvoor moet toevoegen.",
+      "main": "Dit domein wordt het adres van deze Bragnan, het adres in zijn links en e-mails. Wat er verandert, wordt eerst getoond."
+    },
+    "storage": {
+      "test": "Schrijft, leest en verwijdert daar een klein bestand, om te zien of alles werkt.",
+      "activate": "Nieuwe bestanden worden vanaf nu daar bewaard. Bestanden die er al zijn, verhuizen niet.",
+      "preview": "Telt de bestanden die moeten worden gekopieerd en hun grootte. Er wordt nog niets gekopieerd.",
+      "switch": "Elk bestand wordt vanaf nu uit de nieuwe opslag gelezen. De oude kopieën blijven staan, zodat je kunt teruggaan.",
+      "rollback": "Bestanden worden weer uit de oude opslag gelezen.",
+      "deleteSource": "Verwijdert wat er in de oude opslag over is. Daarna kun je niet meer teruggaan."
+    },
+    "issuer": {
+      "allow": "Opent de site van de uitgever, waar je Bragnan toestemming geeft om kaarten te maken.",
+      "check": "Vraagt de uitgever of de toegang nog werkt. Er wordt geen kaart gemaakt.",
+      "makeDefault": "De assistent maakt de volgende kaarten bij deze uitgever."
+    },
+    "makeApp": "Bereidt een verzoek voor om dit programma om te zetten in een app die je opnieuw kunt openen. Je leest het voordat je het verstuurt.",
+    "github": {
+      "test": "Vraagt GitHub of de app van deze Bragnan nog werkt. Er verandert daar niets.",
+      "refresh": "Leest opnieuw tot welke repositories je toegang hebt gegeven op GitHub."
+    },
+    "wayOut": "Wat via deze weg naar buiten gaat, vertrekt nu vanaf het gekozen apparaat, met zijn adres op internet. Het moet aan blijven staan.",
+    "newCodes": "Geeft je nieuwe codes voor als je je telefoon verliest. De oude werken niet meer.",
+    "newLink": "Maakt een andere link voor deze uitnodiging. De eerder verzonden link werkt niet meer.",
+    "briefNow": "Bereidt je briefing nu voor en verstuurt deze, zonder te wachten op het geplande tijdstip. Het kost hetzelfde als de gebruikelijke.",
+    "workshop": {
+      "reinstall": "Downloadt en installeert alles in de lijst hierboven opnieuw. Je bestanden blijven staan.",
+      "save": "Bewaart een kopie van de werkplaats zoals die nu is, om er later naar terug te keren."
+    },
+    "secret": {
+      "create": "Maakt het geheim dat de andere dienst aan zijn oproepen toevoegt, om te bewijzen dat ze ervan afkomstig zijn. Het wordt één keer getoond.",
+      "rotate": "Maakt een nieuw geheim. De dienst die deze automatisering aanroept, moet het krijgen: het oude werkt niet meer."
+    },
+    "repair": "Bragnan zoekt uit waarom deze uitvoering is mislukt en stelt een reparatie voor. Je keurt elke wijziging goed.",
+    "antivirus": "Bestanden worden gecontroleerd door een antivirusprogramma dat je al hebt, op deze server of een andere.",
+    "view": {
+      "reset": "Gaat terug naar de weergave zoals die was opgeslagen. De rijen veranderen niet.",
+      "save": "Deze weergave bewaart de filters, de sortering en de kolommen van nu, voor iedereen die de tabel opent.",
+      "saveAs": "Bewaart de filters, de sortering en de kolommen van nu onder een nieuwe naam, naast de andere weergaven."
+    },
+    "address": {
+      "alias": "Nog een adres dat zijn e-mail naar jou brengt, bijvoorbeeld voor aankopen of aanmeldingen.",
+      "temporary": "Een adres dat na een tijdje vanzelf vervalt, om aan een site te geven die je niet vertrouwt."
+    },
+    "allAuto": "Maakt de velden leeg: elke limiet volgt dan het geheugen en de processors van de server. Sla op om het toe te passen.",
+    "bank": {
+      "allow": "Opent de site van je bank, waar je Bragnan toestemming geeft om deze rekening te lezen. Bragnan ziet je wachtwoord nooit.",
+      "sync": "Leest nu de laatste transacties, zonder te wachten op de volgende automatische lezing."
+    },
+    "measure": "Telt nu de ruimte op die elk onderdeel inneemt. Dit kan even duren.",
+    "vaultKeep": "De assistent had het hier geplaatst voor een aanmelding. Het blijft voorgoed in je kluis.",
+    "api": {
+      "check": "Roept de service nu aan met de opgeslagen sleutel, om te zien of die nog antwoordt. Er verandert daar niets.",
+      "read": "Opent alles wat de API zou mogen doen, zodat je het kunt controleren of corrigeren voordat je het accepteert."
+    },
+    "mailTest": "Meldt zich nu aan bij de mailbox, om te ontvangen en te verzenden. Er wordt geen bericht verstuurd.",
+    "browser": {
+      "take": "Je klikt en typt zelf op deze pagina, bijvoorbeeld om in te loggen. Bragnan wacht ondertussen.",
+      "giveBack": "Bragnan gaat verder vanaf de pagina zoals je die achterlaat."
+    },
+    "askModel": "Stuurt je bericht opnieuw naar een model dat naar afbeeldingen kan kijken.",
+    "checks": {
+      "try": "Voert het programma één keer uit op het voorbeeld hierboven. Er wordt daarvoor geen actie van Bragnan uitgevoerd.",
+      "ask": "Bereidt een verzoek voor dat je in je eigen woorden afmaakt. Bragnan schrijft het programma op basis daarvan."
+    },
+    "feature": {
+      "there": "Laat degenen die erom vroegen weten dat het nu gebruikt kan worden.",
+      "accept": "Schakelt het in voor iedereen hier en laat degenen die erom vroegen het weten."
+    },
+    "fingerprint": "Leest de markering die deze server identificeert, zodat je die kunt vergelijken met de markering die hij aan zijn eigen kant toont.",
+    "skill": {
+      "refuse": "De vaardigheid behoudt haar huidige tekst en dit voorstel verdwijnt.",
+      "useNew": "Vervangt jouw versie van deze vaardigheid door de nieuwere. Je wijzigingen eraan gaan verloren.",
+      "original": "Gaat terug naar de vaardigheid zoals die bij Bragnan kwam. Je wijzigingen eraan gaan verloren."
+    },
+    "server": {
+      "variables": "De waarden die dit programma leest wanneer het start, zoals een adres of een sleutel.",
+      "check": "Verbindt nu met deze server en leest opnieuw de lijst met zijn hulpmiddelen."
+    },
+    "appBack": "Zet de vorige versie terug. Wat de versie vraagt te doen, wordt eerst getoond.",
+    "directory": {
+      "replace": "Maakt een nieuwe sleutel voor de directory van je bedrijf. De oude stopt met werken: geef de nieuwe door.",
+      "revoke": "De directory kan hier geen accounts meer aanmaken of sluiten. De accounts die de directory heeft aangemaakt, blijven zoals ze zijn.",
+      "make": "Maakt de sleutel die de directory van je bedrijf gebruikt om hier te komen. Die wordt één keer getoond."
+    },
+    "signIn": "Laat deze automatisering zelfstandig inloggen op één site, met inloggegevens uit je kluis. Bragnan leest het wachtwoord nooit.",
+    "takeBack": "Bragnan vraagt het je opnieuw voordat het dit doet.",
+    "automatic": "Maakt de velden leeg: Bragnan kiest dan wat bij deze server past.",
+    "askTurnOn": "De beheerders ontvangen je verzoek met je naam, en je wordt op de hoogte gebracht van hun antwoord.",
+    "run": {
+      "resume": "Het verzoek gaat verder vanaf het punt waar het stopte.",
+      "resumeNow": "Dit verzoek laat een dringender verzoek voorgaan. Hierdoor gaat het nu verder, naast dat verzoek.",
+      "pause": "Bragnan stopt aan het einde van de huidige stap en wacht tot je zegt wanneer het verder moet gaan."
+    },
+    "repairView": {
+      "assistant": "Stuurt Bragnan wat er misging, zodat het deze weergave corrigeert.",
+      "other": "Opent het scherm waar dit wordt gerepareerd."
+    },
+    "tryBrowser": "Opent een lege pagina in deze browser, om te zien of die start en wat de sites ervan zien."
+  },
   "selfCheck": {
     "title": "Controleren voordat het antwoordt",
     "hint": "Bragnan loopt zijn antwoord punt voor punt na, en corrigeert het voordat je het ziet. Langzamer, en het kost meer.",

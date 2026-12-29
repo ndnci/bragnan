@@ -204,6 +204,7 @@ function SourceRow({
   onFile: (file: File | null) => void;
   onRename: () => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("bank");
   const format = useFormatter();
   const ago = useRelativeTime();
@@ -260,7 +261,7 @@ function SourceRow({
       )}
       <div className="flex flex-wrap gap-2">
         {allowAgain && !isFile && (
-          <DisabledReason reason={off ? t("offShort") : null}>
+          <DisabledReason info={tips("bank.allow")} reason={off ? t("offShort") : null}>
             <Button size="xs" disabled={off} loading={leaving} onClick={onAllow}>
               {t(s.status === "waiting" ? "goToBank" : "allowAgain")}
             </Button>
@@ -278,7 +279,7 @@ function SourceRow({
           </DisabledReason>
         ) : (
           s.status !== "waiting" && (
-            <DisabledReason reason={off ? t("offShort") : null}>
+            <DisabledReason info={tips("bank.sync")} reason={off ? t("offShort") : null}>
               <Button
                 size="xs"
                 variant="default"

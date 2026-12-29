@@ -15,6 +15,10 @@ its Conventional Commits.
   your answer" leads back to it.
 - **Fixed:** when a request stopped before its end, the phone app did not show the answers it offers to go on. They are buttons there too now.
 
+### Understanding what a button does
+- **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More
+  than a hundred of them, from memory to domains, storage, models and goals.
+
 ## 0.25.0 — 2026-12-29
 
 ### Better answers

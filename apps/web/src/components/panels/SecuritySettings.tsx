@@ -15,7 +15,7 @@ import {
   type TwoFactorProof,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { InfoBadge, SubmitButton } from "../Explain";
+import { InfoBadge, SubmitButton, Explained } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { QrCode } from "../QrCode";
 import { useNoPasswordNote } from "./PasswordSettings";
@@ -25,6 +25,7 @@ const TITLES = { setup: "turnOn", regenerate: "newCodes", disable: "turnOff" } a
 
 /** Security (B-008): two-step sign-in with an authenticator app and recovery codes. */
 export function SecuritySettings() {
+  const tips = useTranslations("tips");
   const t = useTranslations("security");
   const format = useFormatter();
   const status = useTwoFactor();
@@ -76,9 +77,11 @@ export function SecuritySettings() {
             <p className="m-0 text-sm text-muted">{t("codesLeft", { count: s.recovery_codes_left })}</p>
           )}
           <div className="flex flex-wrap gap-2">
-            <Button size="xs" variant="default" onClick={() => start("regenerate")}>
-              {t("newCodes")}
-            </Button>
+            <Explained info={tips("newCodes")}>
+              <Button size="xs" variant="default" onClick={() => start("regenerate")}>
+                {t("newCodes")}
+              </Button>
+            </Explained>
             <Button size="xs" variant="light" color="red" onClick={() => start("disable")}>
               {t("turnOff")}
             </Button>

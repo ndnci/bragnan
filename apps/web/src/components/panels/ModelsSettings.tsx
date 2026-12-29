@@ -36,7 +36,7 @@ import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
 import { ProfileIcon } from "../ProfileSelect";
 import { ProviderMark } from "../ProviderMark";
-import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
+import { DisabledReason, InfoBadge, SubmitButton, Explained } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Uses } from "./localModels/Rating";
 import { HidePersonalSettings } from "./HidePersonalSettings";
@@ -285,6 +285,7 @@ function ThisServer({
   options: { value: string; label: string }[];
   patch: (body: { default_model?: string; is_default?: boolean }) => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("settings.models");
   const tl = useTranslations("settings.localModels");
   const openSettings = useUi((s) => s.openSettings);
@@ -311,9 +312,11 @@ function ThisServer({
           {tl("manage")}
         </Button>
         {p.default_model && !p.is_default && (
-          <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
-            {t("makeDefault")}
-          </Button>
+          <Explained info={tips("model.makeDefault")}>
+            <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
+              {t("makeDefault")}
+            </Button>
+          </Explained>
         )}
       </div>
     </div>
@@ -335,6 +338,7 @@ function ProviderCard({
   manage: boolean;
   hideDefault: boolean;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("settings.models");
   const tAll = useTranslations();
   const ends = useModelEnds();
@@ -441,9 +445,11 @@ function ProviderCard({
             </dl>
           )}
           {isAdmin && manage && !p.is_default && (
-            <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
-              {t("makeDefault")}
-            </Button>
+            <Explained info={tips("model.makeDefault")}>
+              <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
+                {t("makeDefault")}
+              </Button>
+            </Explained>
           )}
           {isAdmin && manage && (
             <HidesPersonal provider={p} onChange={(on) => patch({ mask_personal: on })} />
@@ -483,27 +489,29 @@ function ProviderCard({
             ) : (
               <p className="m-0 min-w-[240px] flex-1 text-xs text-muted">{t("onlyCreates")}</p>
             )}
-            <Button
-              variant="default"
-              leftSection={<IconPlugConnected size={16} />}
-              loading={refresh.isPending}
-              onClick={() =>
-                refresh.mutate(p.id, {
-                  onSuccess: (models) => {
-                    notifications.show({
-                      message: t("testOk", { count: models.length }),
-                      color: "accent",
-                      closeButtonProps: { "aria-label": tAll("common.close") },
-                    });
-                    const first = modelsFor({ models }, "chat")[0];
-                    if (answers && !p.default_model && first) patch({ default_model: first });
-                  },
-                  onError: (e) => notifyError(e, tAll),
-                })
-              }
-            >
-              {t("test")}
-            </Button>
+            <Explained info={tips("model.test")}>
+              <Button
+                variant="default"
+                leftSection={<IconPlugConnected size={16} />}
+                loading={refresh.isPending}
+                onClick={() =>
+                  refresh.mutate(p.id, {
+                    onSuccess: (models) => {
+                      notifications.show({
+                        message: t("testOk", { count: models.length }),
+                        color: "accent",
+                        closeButtonProps: { "aria-label": tAll("common.close") },
+                      });
+                      const first = modelsFor({ models }, "chat")[0];
+                      if (answers && !p.default_model && first) patch({ default_model: first });
+                    },
+                    onError: (e) => notifyError(e, tAll),
+                  })
+                }
+              >
+                {t("test")}
+              </Button>
+            </Explained>
           </div>
           {p.kind === "chatgpt" && <PlanStatus provider={p} />}
           <div className="flex flex-wrap items-center gap-3">
@@ -518,19 +526,23 @@ function ProviderCard({
             )}
             {isAdmin && !p.connection && <ProviderSharing provider={p} notice={entry?.notice} />}
             {answers && !p.is_default && (
-              <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
-                {t("makeDefault")}
-              </Button>
+              <Explained info={tips("model.makeDefault")}>
+                <Button size="compact-sm" variant="subtle" onClick={() => patch({ is_default: true })}>
+                  {t("makeDefault")}
+                </Button>
+              </Explained>
             )}
             {entry && takesKey(entry) && !p.connection && (
-              <Button
-                size="compact-sm"
-                variant="subtle"
-                leftSection={<IconKey size={14} aria-hidden="true" />}
-                onClick={() => setReplacing(true)}
-              >
-                {t(p.has_key ? "replaceKey" : "addKey")}
-              </Button>
+              <Explained info={tips(p.has_key ? "model.replaceKey" : "model.addKey")}>
+                <Button
+                  size="compact-sm"
+                  variant="subtle"
+                  leftSection={<IconKey size={14} aria-hidden="true" />}
+                  onClick={() => setReplacing(true)}
+                >
+                  {t(p.has_key ? "replaceKey" : "addKey")}
+                </Button>
+              </Explained>
             )}
             <Button
               ml="auto"

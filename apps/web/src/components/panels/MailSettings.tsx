@@ -24,7 +24,7 @@ import { errorMessage } from "@/lib/errors";
 import { useMailErrors, useServerError } from "@/lib/mailServers";
 import { useRelativeTime } from "@/lib/time";
 import { findProvider, providerOfAccount } from "@/lib/mailProviders";
-import { DisabledReason, InfoBadge } from "../Explain";
+import { DisabledReason, InfoBadge, Explained } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { ProviderAdvice, ProviderLogo, ProviderSelect, useOAuthOff } from "./MailProviders";
 import { OpenOption } from "./OptionsSettings";
@@ -83,6 +83,7 @@ export function MailSettings() {
 }
 
 function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () => void }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("mail");
   const ago = useRelativeTime();
   const notify = useNotify();
@@ -146,22 +147,24 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
             {t("oauth.again")}
           </Button>
         )}
-        <Button
-          size="xs"
-          variant="default"
-          loading={test.isPending}
-          onClick={() =>
-            test.mutate(a.id, {
-              onSuccess: (r) =>
-                r.status === "ok"
-                  ? notify.saved(t("testOk"))
-                  : notify.warn(serverError(r.status) ?? t("status.failed")),
-              onError: notify.error,
-            })
-          }
-        >
-          {t("test")}
-        </Button>
+        <Explained info={tips("mailTest")}>
+          <Button
+            size="xs"
+            variant="default"
+            loading={test.isPending}
+            onClick={() =>
+              test.mutate(a.id, {
+                onSuccess: (r) =>
+                  r.status === "ok"
+                    ? notify.saved(t("testOk"))
+                    : notify.warn(serverError(r.status) ?? t("status.failed")),
+                onError: notify.error,
+              })
+            }
+          >
+            {t("test")}
+          </Button>
+        </Explained>
         <Button size="xs" variant="default" onClick={onEdit}>
           {t("edit")}
         </Button>

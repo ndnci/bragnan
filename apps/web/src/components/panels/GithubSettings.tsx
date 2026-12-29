@@ -31,7 +31,7 @@ import {
 import { errorMessage } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
-import { DisabledReason, InfoBadge } from "../Explain";
+import { DisabledReason, InfoBadge, Explained } from "../Explain";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 /** GitHub logins and organization names: letters, digits and single hyphens. */
@@ -130,6 +130,7 @@ function CreateApp({ defaultName }: { defaultName: string }) {
 }
 
 function AppCard() {
+  const tips = useTranslations("tips");
   const t = useTranslations("github.admin");
   const notify = useNotify();
   const { data } = useGithubAdmin();
@@ -162,20 +163,22 @@ function AppCard() {
         <dd className="m-0">{ago(app.created_at)}</dd>
       </dl>
       <div className="flex flex-wrap gap-2">
-        <Button
-          size="xs"
-          variant="default"
-          leftSection={<IconRefresh size={14} aria-hidden="true" />}
-          loading={test.isPending}
-          onClick={() =>
-            test.mutate(undefined, {
-              onSuccess: (r) => (r.ok ? notify.saved(t("testOk")) : notify.warn(t("testFailed"))),
-              onError: notify.error,
-            })
-          }
-        >
-          {t("test")}
-        </Button>
+        <Explained info={tips("github.test")}>
+          <Button
+            size="xs"
+            variant="default"
+            leftSection={<IconRefresh size={14} aria-hidden="true" />}
+            loading={test.isPending}
+            onClick={() =>
+              test.mutate(undefined, {
+                onSuccess: (r) => (r.ok ? notify.saved(t("testOk")) : notify.warn(t("testFailed"))),
+                onError: notify.error,
+              })
+            }
+          >
+            {t("test")}
+          </Button>
+        </Explained>
         <Button
           size="xs"
           variant="default"
@@ -273,6 +276,7 @@ export function GithubSettings() {
 }
 
 function Account() {
+  const tips = useTranslations("tips");
   const t = useTranslations("github");
   const notify = useNotify();
   const ago = useRelativeTime();
@@ -332,20 +336,22 @@ function Account() {
         </div>
         <div className="flex flex-wrap gap-2">
           {active ? (
-            <Button
-              size="xs"
-              variant="default"
-              leftSection={<IconRefresh size={14} aria-hidden="true" />}
-              loading={refresh.isPending}
-              onClick={() =>
-                refresh.mutate(undefined, {
-                  onSuccess: () => notify.saved(t("refreshed")),
-                  onError: notify.error,
-                })
-              }
-            >
-              {t("refresh")}
-            </Button>
+            <Explained info={tips("github.refresh")}>
+              <Button
+                size="xs"
+                variant="default"
+                leftSection={<IconRefresh size={14} aria-hidden="true" />}
+                loading={refresh.isPending}
+                onClick={() =>
+                  refresh.mutate(undefined, {
+                    onSuccess: () => notify.saved(t("refreshed")),
+                    onError: notify.error,
+                  })
+                }
+              >
+                {t("refresh")}
+              </Button>
+            </Explained>
           ) : (
             <Button
               size="xs"

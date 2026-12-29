@@ -7,6 +7,7 @@ import { useAnswerProposal, useHabits, type HabitProposal } from "@/lib/api";
 import { useToolTitle } from "@/lib/tools";
 import { LimitProposal } from "./LimitProposal";
 import { useNotify } from "./panels/ui";
+import { Explained } from "./Explain";
 
 /**
  * What the person does each time and could decide once (ADR-0134): a tool they always approve, messages they
@@ -35,6 +36,7 @@ export function HabitProposals({ enabled = true }: { enabled?: boolean }) {
 }
 
 function Proposal({ proposal: p }: { proposal: HabitProposal }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("corrections.proposals");
   const kinds = useTranslations("inbox.kinds");
   const tabs = useTranslations("settings.tabs");
@@ -69,17 +71,21 @@ function Proposal({ proposal: p }: { proposal: HabitProposal }) {
           {t(tool ? "approval" : "notification", { name, count: p.times })}
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
-          <Button size="compact-sm" loading={answer.isPending && chosen === true} onClick={() => say(true)}>
-            {t(tool ? "allow" : "stop")}
-          </Button>
-          <Button
-            size="compact-sm"
-            variant="default"
-            loading={answer.isPending && chosen === false}
-            onClick={() => say(false)}
-          >
-            {t(tool ? "ask" : "send")}
-          </Button>
+          <Explained info={tips(tool ? "habit.allow" : "habit.stop")}>
+            <Button size="compact-sm" loading={answer.isPending && chosen === true} onClick={() => say(true)}>
+              {t(tool ? "allow" : "stop")}
+            </Button>
+          </Explained>
+          <Explained info={tips(tool ? "habit.ask" : "habit.send")}>
+            <Button
+              size="compact-sm"
+              variant="default"
+              loading={answer.isPending && chosen === false}
+              onClick={() => say(false)}
+            >
+              {t(tool ? "ask" : "send")}
+            </Button>
+          </Explained>
         </div>
       </div>
     </div>

@@ -33,7 +33,7 @@ import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { useSure } from "@/lib/useSure";
 import { Avatar, type AvatarLook } from "../../Avatar";
-import { DisabledReason, SubmitButton, WordBadge } from "../../Explain";
+import { DisabledReason, SubmitButton, WordBadge, Explained } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { kindFields, VIRTUAL_CARD_TAG } from "./kinds";
@@ -65,6 +65,7 @@ export function ItemDetail({
   onEdit: () => void;
   onDeleted: () => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("vault");
   const format = useFormatter();
   const ago = useRelativeTime();
@@ -176,15 +177,17 @@ export function ItemDetail({
           <p className="m-0 text-xs" style={{ color: "var(--warn)" }}>
             {t("pending")}
           </p>
-          <Button
-            size="xs"
-            variant="default"
-            className="self-start"
-            loading={keep.isPending}
-            onClick={() => keep.mutate({ id, body: {} }, { onError: notify.error })}
-          >
-            {t("keep")}
-          </Button>
+          <Explained info={tips("vaultKeep")}>
+            <Button
+              size="xs"
+              variant="default"
+              className="self-start"
+              loading={keep.isPending}
+              onClick={() => keep.mutate({ id, body: {} }, { onError: notify.error })}
+            >
+              {t("keep")}
+            </Button>
+          </Explained>
         </div>
       )}
       {item.expired && (

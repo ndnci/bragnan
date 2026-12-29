@@ -18,7 +18,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { regionOptions } from "@/lib/reference";
-import { DisabledReason, InfoBadge } from "../Explain";
+import { DisabledReason, InfoBadge, Explained } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { formatBytes } from "./files/format";
 import { StorageMigration } from "./StorageMigration";
@@ -118,6 +118,7 @@ function Backends() {
 }
 
 function BackendRow({ backend: b }: { backend: StorageBackend }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("storage");
   const format = useFormatter();
   const notify = useNotify();
@@ -174,17 +175,22 @@ function BackendRow({ backend: b }: { backend: StorageBackend }) {
         </p>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        <Button
-          size="compact-sm"
-          variant="default"
-          leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
-          loading={test.isPending}
-          onClick={() => test.mutate(b.id, { onError: notify.error })}
-        >
-          {t("test")}
-        </Button>
+        <Explained info={tips("storage.test")}>
+          <Button
+            size="compact-sm"
+            variant="default"
+            leftSection={<IconPlugConnected size={14} aria-hidden="true" />}
+            loading={test.isPending}
+            onClick={() => test.mutate(b.id, { onError: notify.error })}
+          >
+            {t("test")}
+          </Button>
+        </Explained>
         {!b.is_active && (
-          <DisabledReason reason={b.kind === "s3" && b.last_test_ok !== true ? t("activateNeeds") : null}>
+          <DisabledReason
+            info={tips("storage.activate")}
+            reason={b.kind === "s3" && b.last_test_ok !== true ? t("activateNeeds") : null}
+          >
             <Button
               size="compact-sm"
               variant="default"

@@ -21,6 +21,7 @@ import { useToolTitle } from "@/lib/tools";
 import { DiffText } from "../../DiffText";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { SkillList } from "./SkillList";
+import { Explained } from "../../Explain";
 
 const WEEK = 7 * 24 * 3600 * 1000;
 
@@ -101,6 +102,7 @@ function useWritten(): (s: Written) => string {
 
 /** A change Bragnan proposes: what would change, why, and the person's answer. */
 export function SkillProposal({ skill }: { skill: Skill }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("skills.learning");
   const notify = useNotify();
   const written = useWritten();
@@ -139,15 +141,17 @@ export function SkillProposal({ skill }: { skill: Skill }) {
           >
             {t(`proposal.${kind}Accept`)}
           </Button>
-          <Button
-            size="compact-sm"
-            variant="default"
-            loading={busy(false)}
-            disabled={decide.isPending}
-            onClick={() => answer(false)}
-          >
-            {t("refuse")}
-          </Button>
+          <Explained info={tips("skill.refuse")}>
+            <Button
+              size="compact-sm"
+              variant="default"
+              loading={busy(false)}
+              disabled={decide.isPending}
+              onClick={() => answer(false)}
+            >
+              {t("refuse")}
+            </Button>
+          </Explained>
         </div>
       </div>
     </Alert>

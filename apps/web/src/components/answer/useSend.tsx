@@ -14,6 +14,7 @@ import { usePressButton } from "@/lib/live";
 import { useUi } from "@/lib/store";
 import { useNotify } from "../panels/ui";
 import { useAnswer, WrittenAs } from "./context";
+import { Explained } from "../Explain";
 import { saidHere } from "@/lib/errors";
 
 export type Outcome =
@@ -143,21 +144,24 @@ export function Came({ outcome }: { outcome: Outcome | null }) {
 
 /** The way out of a problem: the screen that repairs it, or the assistant that wrote the view. */
 export function Repair({ problem, say }: { problem: LiveProblem; say: string }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("views.live");
   const { ask, asking } = useAnswer();
   const openSettings = useUi((s) => s.openSettings);
   const by = repairedBy(problem);
   if (!by || (by === "assistant" && !ask)) return null;
   return (
-    <Button
-      size="compact-sm"
-      variant="light"
-      color="accent"
-      disabled={by === "assistant" && asking}
-      data-reason-shown
-      onClick={() => (by === "assistant" ? ask?.(say) : openSettings(by))}
-    >
-      {t(by === "assistant" ? "fix" : by)}
-    </Button>
+    <Explained info={tips(by === "assistant" ? "repairView.assistant" : "repairView.other")}>
+      <Button
+        size="compact-sm"
+        variant="light"
+        color="accent"
+        disabled={by === "assistant" && asking}
+        data-reason-shown
+        onClick={() => (by === "assistant" ? ask?.(say) : openSettings(by))}
+      >
+        {t(by === "assistant" ? "fix" : by)}
+      </Button>
+    </Explained>
   );
 }

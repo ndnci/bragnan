@@ -50,6 +50,7 @@ export function DraftDetails({
   /** After it was deleted. */
   onGone: () => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("drafts");
   const tc = useTranslations("common");
   const draft = useAppDraft(id);
@@ -98,13 +99,13 @@ export function DraftDetails({
         )}
         {!d.built && <p className="m-0 text-xs text-muted">{t("askBuild")}</p>}
         <div className="flex flex-wrap items-center gap-2">
-          <DisabledReason reason={d.built ? null : t("needsBuild")}>
+          <DisabledReason info={tips("draft.install")} reason={d.built ? null : t("needsBuild")}>
             <Button size="compact-sm" disabled={!d.built} onClick={() => setReviewing(true)}>
               {t("install")}
             </Button>
           </DisabledReason>
           {catalog && (
-            <DisabledReason reason={shareBlocked}>
+            <DisabledReason info={tips("draft.publish")} reason={shareBlocked}>
               <Button
                 size="compact-sm"
                 variant="default"
@@ -115,7 +116,7 @@ export function DraftDetails({
               </Button>
             </DisabledReason>
           )}
-          <DisabledReason reason={shareBlocked}>
+          <DisabledReason info={tips("draft.download")} reason={shareBlocked}>
             <Button
               size="compact-sm"
               variant="default"

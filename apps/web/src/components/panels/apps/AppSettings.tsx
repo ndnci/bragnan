@@ -16,7 +16,7 @@ import {
   type AppVersion,
 } from "@/lib/api";
 import { useSure } from "@/lib/useSure";
-import { InfoBadge, SubmitButton } from "../../Explain";
+import { InfoBadge, SubmitButton, Explained } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, useNotify } from "../ui";
 import { PermissionReview } from "./PermissionReview";
@@ -97,6 +97,7 @@ function Installed({
   inst: AppInstall;
   onRollback: (r: Review) => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("apps");
   const tc = useTranslations("common");
   const format = useFormatter();
@@ -149,19 +150,21 @@ function Installed({
             </Button>
           )}
           {previous && (
-            <Button
-              variant="default"
-              size="compact-sm"
-              onClick={() =>
-                onRollback({
-                  kind: "rollback",
-                  version: previous,
-                  permissions: inst.rollback?.new_permissions ?? [],
-                })
-              }
-            >
-              {t("installed.rollback", { version: previous.version })}
-            </Button>
+            <Explained info={tips("appBack")}>
+              <Button
+                variant="default"
+                size="compact-sm"
+                onClick={() =>
+                  onRollback({
+                    kind: "rollback",
+                    version: previous,
+                    permissions: inst.rollback?.new_permissions ?? [],
+                  })
+                }
+              >
+                {t("installed.rollback", { version: previous.version })}
+              </Button>
+            </Explained>
           )}
           <Button variant="light" color="red" size="compact-sm" onClick={() => setRemoving(true)}>
             {t("installed.uninstall")}

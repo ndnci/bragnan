@@ -6,7 +6,7 @@ import { IconBrandGithub, IconExternalLink, IconUpload } from "@tabler/icons-rea
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
-import { DisabledReason, InfoBadge } from "@/components/Explain";
+import { DisabledReason, InfoBadge, Explained } from "@/components/Explain";
 import {
   useDraftGithub,
   useGithub,
@@ -138,6 +138,7 @@ function LinkForm({ draft: d }: { draft: AppDraftDetail }) {
 }
 
 function Linked({ draft: d }: { draft: AppDraftDetail }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("github.draft");
   const notify = useNotify();
   const ago = useRelativeTime();
@@ -194,19 +195,27 @@ function Linked({ draft: d }: { draft: AppDraftDetail }) {
       {state === "diverged" && <Alert color="yellow">{t("divergedHelp", { branch: l.branch })}</Alert>}
       <div className="flex flex-wrap gap-2">
         {state === "diverged" ? (
-          <Button
-            size="compact-sm"
-            color="yellow"
-            loading={push.isPending}
-            onClick={async () => {
-              const asked = { message: t("anywayConfirm", { branch: l.branch }), confirmLabel: t("anyway") };
-              if (await confirmAction(asked)) pushNow(true);
-            }}
-          >
-            {t("anyway")}
-          </Button>
+          <Explained info={tips("draft.anyway")}>
+            <Button
+              size="compact-sm"
+              color="yellow"
+              loading={push.isPending}
+              onClick={async () => {
+                const asked = {
+                  message: t("anywayConfirm", { branch: l.branch }),
+                  confirmLabel: t("anyway"),
+                };
+                if (await confirmAction(asked)) pushNow(true);
+              }}
+            >
+              {t("anyway")}
+            </Button>
+          </Explained>
         ) : (
-          <DisabledReason reason={behind || state === "failed" ? null : t("upToDate")}>
+          <DisabledReason
+            info={tips("draft.push")}
+            reason={behind || state === "failed" ? null : t("upToDate")}
+          >
             <Button
               size="compact-sm"
               variant="default"
