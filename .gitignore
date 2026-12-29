@@ -60,6 +60,8 @@ apps/mobile/assets/demo-data.json.part
 # The native projects of the phone app, made from its configuration (expo prebuild)
 apps/mobile/android/
 apps/mobile/ios/
+# The Firebase project of a build (BRAGNAN_GOOGLE_SERVICES_FILE)
+google-services.json
 # Its widgets' and watch's texts, made from the catalogs with them
 apps/mobile/targets/*/*.lproj/
 apps/mobile/targets/*/Assets.xcassets/

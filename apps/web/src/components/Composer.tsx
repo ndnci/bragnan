@@ -66,6 +66,7 @@ import { useUi } from "@/lib/store";
 import { Attachments } from "./composer/Attachments";
 import { BrowserVoice } from "./composer/BrowserVoice";
 import { useHold } from "./composer/useHold";
+import { VoiceTrouble } from "./composer/VoiceTrouble";
 import { LiveWords } from "./composer/LiveWords";
 import { useVoice } from "./composer/useVoice";
 import { VoicePill } from "./composer/VoicePill";
@@ -568,11 +569,7 @@ export function Composer({
             />
             {working && <StopButton onStop={onStop} stopping={stopping} />}
           </div>
-          {voice.note && (
-            <p className="m-0 max-w-[480px] text-center text-[11px] text-muted" role="status">
-              {voice.note}
-            </p>
-          )}
+          <VoiceTrouble voice={voice} className="w-full" />
         </div>
       )}
       <BrowserVoice toRead={voice.toRead} />
@@ -690,11 +687,7 @@ export function Composer({
             {problem}
           </Notice>
         )}
-        {voice.note && (
-          <p className="px-2 pb-1 text-[11px] text-muted" role="status">
-            {voice.note}
-          </p>
-        )}
+        {!talking && <VoiceTrouble voice={voice} className="mx-2 mb-1.5" />}
         <div className="flex items-center gap-1.5">
           {attachments && (
             <>

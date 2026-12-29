@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "This browser cannot record the microphone.",
       "denied": "Microphone access is blocked. Allow it in your browser’s site settings to speak.",
-      "unavailable": "No microphone could be used."
+      "unavailable": "No microphone could be used.",
+      "recognition": "The speech recognition of this browser is off. On an iPhone or iPad, turn on Dictation in Settings, General, Keyboard, then try again."
     },
     "empty": "Write something or attach a file first.",
     "tooLong": "A message takes {max, number} characters at most: shorten it by {over, number}.",
@@ -234,6 +235,10 @@
       "cancel": "Cancel voice input",
       "elapsed": "Time spent listening",
       "nothing": "Nothing was heard. Check the microphone and try again.",
+      "opening": "The microphone has not opened yet. If your device asks for it, allow it. Otherwise, start again.",
+      "quiet": "Nothing was understood yet. Speak a little closer to the microphone, or start again.",
+      "again": "Start again",
+      "againInfo": "Closes the microphone and opens it once more. What was already understood is kept.",
       "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings."
     },
     "more": "Model, deep research, budget…",

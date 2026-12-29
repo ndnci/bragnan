@@ -19,6 +19,7 @@ import { useInMenus } from "@/ui/composer/message";
 import { Computers } from "@/ui/Computers";
 import { useLeaveDemo } from "@/ui/Demo";
 import { Button, Card, Label, Note, Notice, Row, Screen, Title, Toggle } from "@/ui/kit";
+import { PolicyLink } from "@/ui/PolicyLink";
 import { LayoutPicture } from "@/ui/LayoutPicture";
 import { useTheme } from "@/ui/theme";
 import { VoiceSettings } from "@/ui/VoiceSettings";
@@ -41,6 +42,7 @@ export default function Settings() {
   const tl = useTranslations("shared.layout");
   const th = useTranslations("shared.health");
   const to = useTranslations("outside");
+  const tp = useTranslations("privacy");
   const offered = useGlanceOffered();
   const computers = useInMenus("computers");
   const healthShown = useInMenus("health_data");
@@ -194,6 +196,11 @@ export default function Settings() {
       )}
 
       {!demo && computers && <Computers />}
+
+      <Title>{tp("title")}</Title>
+      <Note>{tp("intro")}</Note>
+      <Note>{tp("others")}</Note>
+      <PolicyLink />
 
       <Title>{t("support.title")}</Title>
       <Note>{t("support.about")}</Note>

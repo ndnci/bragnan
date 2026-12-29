@@ -593,11 +593,17 @@
     "now": "Send now",
     "choose": "Choose what Bragnan may read",
     "privacyTitle": "What leaves this phone",
-    "privacy": "One line for each day, with sums and averages: never each measure, where you ran, or anything else. It goes to your own Bragnan and nowhere else. The first time, the last 30 days.",
+    "privacy": "One line for each day, with sums and averages: never each measure, where you ran, or anything else. This phone sends it to your own Bragnan only. The first time, the last 30 days.",
     "readers": "There, only a model on your own network reads it. You can allow online models on the web, in My Bragnan. What comes from an iPhone never goes to them.",
     "there": "What your Bragnan has",
     "none": "Nothing yet.",
     "deleteBody": "It leaves your Bragnan for good, and this phone stops sending. Your phone keeps its own."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "What you write and attach in this app goes to the Bragnan you paired it with. The app has no advertising and no analytics.",
+    "others": "Notifications pass through Expo, then Apple or Google, without what they are about. Your phone’s speech recognition may send your voice to Apple or Google.",
+    "policy": "Read the privacy policy"
   },
   "glance": {
     "ask": "Ask Bragnan",
