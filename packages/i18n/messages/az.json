@@ -10505,6 +10505,55 @@
       "label": "Fayllarının getdiyi yer",
       "hint": "Orada yalnız bu idxal üçün, köməkçinin adı, tarix və saat göstərilməklə bir qovluq yaradılır. İki idxalın faylları heç vaxt qarışmır.",
       "usual": "Adi yer"
+    },
+    "better": {
+      "title": "Bragnanın özü nə edə bilər",
+      "intro": "Digər köməkçi bunları xarici xidmətlə və ya öz proqramı ilə edirdi. Bragnan bunları burada edə bilər: istədiklərinizi işarələyin, o, idxal bitdikdən sonra bunlarla məşğul olacaq. Digər xidmətdə heç nə dəyişdirilmir və silinmir.",
+      "introAfter": "İdxaldan əvvəl işarələdikləriniz və onların nəticəsi.",
+      "introMore": "Bragnanın xarici xidmət və ya digər köməkçinin proqramı əvəzinə burada nə edə biləcəyi. İstədiyiniz vaxt daha çoxunu işarələyə bilərsiniz: digər xidmətdə heç nə dəyişdirilmir və silinmir.",
+      "insteadOf": "{what} əvəzinə",
+      "tick": "Bragnanda edin: {title}",
+      "advised": "Tövsiyə olunur",
+      "advisedInfo": "İdxalınızda gördüklərinə əsasən, Bragnan bunu edərdi. Seçim sizindir.",
+      "do": "{count, plural, one {İşarələnəni et} other {İşarələnən #-ni et}}",
+      "doInfo": "Bragnan indi bu idxalın söhbətində işə başlayır və hər kartda nəticəni yazır. Hesab qoşmadan və ya hər hansı bir şeyi aktivləşdirməzdən əvvəl sizdən soruşur.",
+      "ask": "Təklif etdikləriniz arasından işarələdiklərimi edin: {list}. Sonra hər kartda nəticəni yazın.",
+      "state": {
+        "chosen": "Ediləcək",
+        "done": "Edildi",
+        "not_done": "Edilmədi"
+      },
+      "stateInfo": {
+        "chosen": "Siz işarələdiniz. Bragnan bunu bu idxalın söhbətində qalan işlərlə birlikdə edir.",
+        "done": "Bragnan bunu etdi. Kart indi nə olduğunu göstərir.",
+        "not_done": "Deyildiyi kimi edilə bilmədi. Kart səbəbini və nəyin qaldığını göstərir. Yenidən cəhd etmək üçün işarələyin."
+      },
+      "places": {
+        "calendar": "Təqvim",
+        "contacts": "Kontaktlar",
+        "mail": "E-poçt",
+        "tables": "Cədvəllər",
+        "notes": "Qeydlər",
+        "tasks": "Tapşırıqlar",
+        "goals": "Məqsədlər",
+        "automations": "Avtomatlaşdırmalar",
+        "files": "Fayllar",
+        "vault": "Seyf",
+        "web_search": "Veb axtarış",
+        "browser": "Brauzer",
+        "memory": "Yaddaş",
+        "voice": "Səs",
+        "apis": "Qoşulmuş xidmətlər",
+        "workshop": "Emalatxana",
+        "github": "GitHub",
+        "computers": "Kompüterlər",
+        "apps": "Tətbiqlər",
+        "creation": "Şəkillər, videolar və səslər"
+      }
+    },
+    "advised": {
+      "ssh": "Digər köməkçi SSH ilə qoşulduğunuz serverdə işləyirsə, ən yaxşı üsul budur: hazırlamağa heç nə yoxdur, qovluq tam gəlir və icazə versəniz, Bragnan digərinin necə işlədiyinə baxır, ondan nə etdiyini soruşur və sonda onu dayandırır. Faylla Bragnan yalnız göndərdiklərinizi görür, amma eyni rəyi verir, eyni təklifləri edir və eyni işi görür. ChatGPT, Claude və digər onlayn köməkçilər yalnız fayl verir.",
+      "archive": "{platform} məlumatlarınızı fayl kimi verir: qoşulmaq üçün server yoxdur. Bragnan SSH-də olduğu kimi eyni rəyi verir və eyni təklifləri edir."
     }
   },
   "outgoing": {
@@ -12544,7 +12593,8 @@
       "change_goal": "Məqsədi dəyiş",
       "list_packs": "Paketləri siyahıla",
       "add_pack": "Paket əlavə et",
-      "computer_code": "Kompüterimdə kodlaşdırma agentinə iş ver"
+      "computer_code": "Kompüterimdə kodlaşdırma agentinə iş ver",
+      "import_propose": "Bragnanda etməyi təklif edin"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -12717,7 +12767,8 @@
       "change_goal": "Məqsədi dayandırır, davam edir, ondan imtina edir və ya neçə dönüş çəkə biləcəyini dəyişir.",
       "list_packs": "Bragnan ilə gələn paketləri və hər birinin nələri ehtiva etdiyini siyahılayır.",
       "add_pack": "Bir anda birlikdə işləyən bacarıqları, avtomatlaşdırmaları və təlimatları əlavə edir.",
-      "computer_code": "Kompüterinizdə quraşdırdığınız kodlaşdırma agentinin bir layihə üzərində işləməsini təmin edir."
+      "computer_code": "Kompüterinizdə quraşdırdığınız kodlaşdırma agentinin bir layihə üzərində işləməsini təmin edir.",
+      "import_propose": "Digər köməkçinin istifadə etdiyi xidmətlər əvəzinə Bragnanın özünün nə edə biləcəyini göstərən kartları göstərir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -12890,7 +12941,8 @@
       "change_goal": "Yalnız siz istədikdə. Dayandırmaq davam edən dönüşün bitməsinə imkan verir. Davam etmək, dönüşlər bitdikdə daha {$goalTurns} dönüş verir. Məqsəddən imtina etmək onun etdiyini dayandırır və edilənlər onun söhbətində qalır. Başqasının heç bir məqsədi görünə və dəyişdirilə bilməz.",
       "list_packs": "Bragnan özü ilə gələn paketləri, hər birinin nələri ehtiva etdiyini və sizin artıq nələrə sahib olduğunuzu görür. Fayldan əlavə etdiyiniz paketləri oxumur. Heç nəyi dəyişmir.",
       "add_pack": "Bragnan özü ilə gələn bir paketi və ya onun bir hissəsini əlavə edir: bacarıqları aktivləşdirilir, təlimatları yaddaşınıza gedir, avtomatlaşdırmaları dayandırılmış vəziyyətdə gəlir (əksini deməsəniz), və əlaqələri açar verənə qədər gözləyir. Əvvəlcə sizdən soruşulur, ehtiva etdiyi hər şeylə birlikdə, əksinə qərar verməmisinizsə. Fayldan paket əlavə edə bilməz: bunu Bacarıqlar, Paketlər bölməsində edirsiniz, orada hər şeyi görürsünüz. İstənilən vaxt orada bir paketi götürə bilərsiniz.",
-      "computer_code": "Bir iş parçasını, kompüterinizdə quraşdırdığınız və daxil olduğunuz, məsələn Claude Code və ya Codex kimi bir kodlaşdırma agentinə verir, Bragnanın dəyişməsinə icazə verdiyiniz bir qovluqda. O, orada öz başına ən çox {$codingAgentMinutes} dəqiqə işləyir, sonra Bragnan onun cavabını oxuyur. Hər dəfə sizdən kompüterdə və ya Bragnanda soruşur, əgər həmin agent üçün başqa cür seçməmisinizsə; kənardan bir şey oxuduqdan sonra həmişə sizdən soruşur. Kompüter bir əmrdən əvvəl və ya agent qovluğundan çıxmazdan əvvəl sizdən yenidən soruşur. Kodlaşdırma agenti həmin kompüterdə sizinlə eyni hüquqlara malikdir: soruşmayan bir agent məhdudlaşdırılmır. Onun istifadə etdiyi şeylər sizin öz hesabınızda onun yaradıcısı ilə sayılır."
+      "computer_code": "Bir iş parçasını, kompüterinizdə quraşdırdığınız və daxil olduğunuz, məsələn Claude Code və ya Codex kimi bir kodlaşdırma agentinə verir, Bragnanın dəyişməsinə icazə verdiyiniz bir qovluqda. O, orada öz başına ən çox {$codingAgentMinutes} dəqiqə işləyir, sonra Bragnan onun cavabını oxuyur. Hər dəfə sizdən kompüterdə və ya Bragnanda soruşur, əgər həmin agent üçün başqa cür seçməmisinizsə; kənardan bir şey oxuduqdan sonra həmişə sizdən soruşur. Kompüter bir əmrdən əvvəl və ya agent qovluğundan çıxmazdan əvvəl sizdən yenidən soruşur. Kodlaşdırma agenti həmin kompüterdə sizinlə eyni hüquqlara malikdir: soruşmayan bir agent məhdudlaşdırılmır. Onun istifadə etdiyi şeylər sizin öz hesabınızda onun yaradıcısı ilə sayılır.",
+      "import_propose": "İdxal ekranında xarici xidmət və ya digər köməkçinin proqramı əvəzinə Bragnanın özünün nə edə biləcəyini göstərən, hər birində qutucuq olan kartları göstərir. Sonra işarələdiyiniz hər kartda nəticəni yazır. İşarələməzdən əvvəl heç nə edilmir və digər xidmətdə heç nə dəyişdirilmir və silinmir. Yalnız həmin idxalla məşğul olan söhbətdə mövcuddur."
     }
   },
   "notFound": {

@@ -11,6 +11,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use bragnan_agent::approvals::{self, Remember};
+use bragnan_agent::imports::better::State;
 use bragnan_agent::imports::job::Asked;
 use bragnan_agent::imports::remote::{self, Access, Folder, Freedom, NewRemote, Remote, Settings};
 use bragnan_agent::imports::{self, AgentImport, Choice, Imports, Platform};
@@ -719,9 +720,56 @@ async fn it_does_alone_what_is_undone_as_easily_and_brings_the_folder_without_it
         Some("All fine but **one** program.")
     );
 
+    // It proposes what it would do itself instead of what the old one used (ADR-0239).
+    let card = |place: &str, instead_of: &str| {
+        json!({ "place": place, "title": format!("Your {place} here"), "instead_of": instead_of,
+            "what": "I bring what is there.", "advised": true,
+            "note": { "warning": true, "text": "People share it there." } })
+    };
+    let proposes = asks(
+        import_work::PROPOSE,
+        json!({ "proposals": [card("calendar", "Google Calendar"), card("tables", "Notion")] }),
+    );
+    let proposed = m.says(run.conversation_id, &proposes).await;
+    let (status, waiting) = m.goes(proposed).await;
+    assert_eq!((status.as_str(), waiting.len()), ("succeeded", 0));
+    let states = async || -> Vec<(String, State)> {
+        let all = get().await.proposals.into_iter();
+        all.map(|p| (p.id, p.state)).collect()
+    };
+    let (calendar, tables) = ("calendar_1".to_owned(), "tables_1".to_owned());
+    assert_eq!(
+        states().await,
+        [
+            (calendar.clone(), State::Proposed),
+            (tables.clone(), State::Proposed)
+        ]
+    );
+    // Nothing is done of one that nobody ticked, whatever the assistant says.
+    let says = |id: &str| {
+        let finished = json!({ "id": id, "done": true, "words": "12 events are here." });
+        asks(import_work::PROPOSE, json!({ "finished": finished }))
+    };
+    m.goes(m.says(run.conversation_id, &says(&calendar)).await).await;
+    assert_eq!(states().await[0].1, State::Proposed);
+    // Ticked without the work that does it, or one that is not there: refused.
+    for (then, ticked) in [
+        (None, calendar.as_str()),
+        (Some("Finish the work.".into()), "mail_1"),
+    ] {
+        let asked = Asked {
+            then,
+            proposals: vec![ticked.to_owned()],
+            ..Asked::default()
+        };
+        assert!(imports::start(&m.w.x, m.w.me, id, &asked).await.is_err());
+    }
+    let said = proposed;
+
     // The person presses Import: once it is done, the same conversation goes on by itself.
     let asked = Asked {
         then: Some("Finish the work.".into()),
+        proposals: vec![calendar.clone()],
         ..Asked::default()
     };
     imports::start(&m.w.x, m.w.me, id, &asked).await.unwrap();
@@ -734,6 +782,25 @@ async fn it_does_alone_what_is_undone_as_easily_and_brings_the_folder_without_it
         let next = runs::get(&mut tx, done.run_id.unwrap()).await.unwrap();
         assert_eq!(next.conversation_id, run.conversation_id);
     }
+    assert_eq!(
+        states().await,
+        [
+            (calendar.clone(), State::Chosen),
+            (tables.clone(), State::Proposed)
+        ]
+    );
+    // What became of it is on its card, and the other one can still be asked for.
+    m.goes(done.run_id.unwrap()).await;
+    m.goes(m.says(run.conversation_id, &says(&calendar)).await).await;
+    let card = get().await.proposals.remove(0);
+    assert_eq!(
+        (card.state, card.outcome.as_deref()),
+        (State::Done, Some("12 events are here."))
+    );
+    imports::job::ask(&m.w.db, m.w.me, id, "Do the tables.".into(), &[tables])
+        .await
+        .unwrap();
+    assert_eq!(states().await[1].1, State::Chosen);
     let report = done.report.unwrap();
     assert!(!report.secrets.is_empty() && report.secrets.iter().all(|s| s.outcome == "not_chosen"));
 

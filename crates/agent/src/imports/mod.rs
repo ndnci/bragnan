@@ -7,6 +7,7 @@
 
 pub mod archive;
 mod aside;
+pub mod better;
 pub mod commands;
 pub mod conv;
 pub mod digest;
@@ -262,6 +263,8 @@ pub struct AgentImport {
     pub undo_error: Option<String>,
     /// What Bragnan says of it, above the list: what comes well, what does not, and what it does about it (ADR-0233).
     pub summary: Option<String>,
+    /// What it would do itself instead of what the old assistant used, and what became of it (ADR-0239).
+    pub proposals: Vec<better::Proposal>,
     /// The latest request of the conversation where Bragnan takes care of it.
     pub run_id: Option<Uuid>,
     /// Whether that request goes on.
@@ -284,10 +287,11 @@ type Row = (
     Option<Uuid>,
     Option<String>,
     Option<String>,
+    Value,
 );
 
 const COLUMNS: &str = "id, platform, file_name, status, preview, report, created_at, finished_at, steps,
-    (SELECT a.plain_size FROM kept_files a WHERE a.id = agent_imports.id), asked, backup_id, undo_backup_id, undo_error, summary";
+    (SELECT a.plain_size FROM kept_files a WHERE a.id = agent_imports.id), asked, backup_id, undo_backup_id, undo_error, summary, proposals";
 
 fn from_row(r: Row) -> Result<AgentImport, Error> {
     Ok(AgentImport {
@@ -316,6 +320,7 @@ fn from_row(r: Row) -> Result<AgentImport, Error> {
         undo_backup_id: r.12,
         undo_error: r.13,
         summary: r.14,
+        proposals: serde_json::from_value(r.15).map_err(Error::internal)?,
         run_id: None,
         busy: false,
     })

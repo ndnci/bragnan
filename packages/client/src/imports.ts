@@ -47,6 +47,41 @@ export interface ImportCard {
 /** What it ran without a model. An instance older than the phone app says nothing of it. */
 export const programsOf = (x: { programs?: Schemas["AgentImportProgram"][] }) => x.programs ?? [];
 
+/** What Bragnan would do itself instead of what the other assistant used (ADR-0239). */
+export type Better = Schemas["AgentImportBetter"];
+/** An instance older than the phone app proposes nothing. */
+export const betterOf = (x: { proposals?: Better[] }) => x.proposals ?? [];
+/** Those that wait for a yes. */
+export const waitingOf = (x: { proposals?: Better[] }) =>
+  betterOf(x).filter((p) => p.state === "proposed" || p.state === "not_done");
+
+/** What the person said of each: the others are ticked when Bragnan advises them. */
+export type Picks = Readonly<Record<string, boolean>>;
+/** Another one that takes the same name is not the one they answered. */
+const nameOf = (p: Better) => `${p.id} ${p.title}`;
+export const isPicked = (picks: Picks, p: Better) => picks[nameOf(p)] ?? (p.advised && p.state !== "not_done");
+export const pick = (picks: Picks, p: Better, on: boolean): Picks => ({ ...picks, [nameOf(p)]: on });
+/** Only this one, when nothing was going to be done. */
+export const pickOnly = (all: Better[], one: Better): Picks =>
+  all.reduce<Picks>((picks, p) => pick(picks, p, p.id === one.id), {});
+export const pickedIds = (all: Better[], picks: Picks) => all.filter((p) => isPicked(picks, p)).map((p) => p.id);
+
+/** They give their data as a file, or keep it on a computer without SSH: there is no server to look at. */
+const FILE_ONLY = new Set([
+  "chatgpt",
+  "claude",
+  "gemini",
+  "grok",
+  "deepseek",
+  "mistral",
+  "perplexity",
+  "jan",
+  "chatbox",
+]);
+/** The way to import that is advised for who comes from there, or from who knows where. */
+export const advisedWay = (from: string | null): "archive" | "ssh" =>
+  from !== null && FILE_ONLY.has(from) ? "archive" : "ssh";
+
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
 /** Whether Bragnan can meet people in it: only what is read tells it who they are. */

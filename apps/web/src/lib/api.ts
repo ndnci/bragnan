@@ -5038,11 +5038,11 @@ export function useRunAgentImport() {
 export function useAskAgentImport() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (b: { id: string; text: string }) =>
+    mutationFn: (b: { id: string; text: string; proposals?: string[] }) =>
       unwrap(
         api.POST("/api/v1/imports/{id}/ask", {
           params: { path: { id: b.id } },
-          body: { text: b.text },
+          body: { text: b.text, proposals: b.proposals ?? [] },
         }),
       ),
     onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),

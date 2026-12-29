@@ -10505,6 +10505,55 @@
       "label": "Waar de bestanden naartoe gaan",
       "hint": "Daar wordt een map gemaakt die alleen voor deze import is, met de naam van de assistent, de datum en de tijd. De bestanden van twee imports raken nooit vermengd.",
       "usual": "De gebruikelijke plek"
+    },
+    "better": {
+      "title": "Wat Bragnan zelf kan doen",
+      "intro": "De andere assistent deed dit met een externe dienst of met een eigen programma. Bragnan kan het hier doen: vink aan wat je wilt, en het regelt het zodra de import klaar is. Er wordt niets gewijzigd of verwijderd in de andere dienst.",
+      "introAfter": "Wat je vóór de import hebt aangevinkt, en wat ervan geworden is.",
+      "introMore": "Wat Bragnan hier kan doen in plaats van een externe dienst of een programma van de andere assistent. Vink er meer aan wanneer je wilt: er wordt niets gewijzigd of verwijderd in de andere dienst.",
+      "insteadOf": "In plaats van {what}",
+      "tick": "Doe het in Bragnan: {title}",
+      "advised": "Aanbevolen",
+      "advisedInfo": "Op basis van wat het in je import zag, zou Bragnan dit doen. De keuze is aan jou.",
+      "do": "{count, plural, one {Doe wat is aangevinkt} other {Doe de # aangevinkte}}",
+      "doInfo": "Bragnan begint er nu aan, in het gesprek van deze import, en schrijft op elke kaart wat ervan geworden is. Het vraagt je voordat het een account verbindt of iets inschakelt.",
+      "ask": "Doe wat ik heb aangevinkt uit wat je voorstelde: {list}. Zeg dan op elke kaart wat ervan geworden is.",
+      "state": {
+        "chosen": "Te doen",
+        "done": "Gedaan",
+        "not_done": "Niet gedaan"
+      },
+      "stateInfo": {
+        "chosen": "Je hebt het aangevinkt. Bragnan doet het met de rest van het werk, in het gesprek van deze import.",
+        "done": "Bragnan heeft het gedaan. De kaart zegt wat er nu is.",
+        "not_done": "Het kon niet worden gedaan zoals het gezegd was. De kaart zegt waarom, en wat er nog over is. Vink het aan om het opnieuw te proberen."
+      },
+      "places": {
+        "calendar": "Agenda",
+        "contacts": "Contacten",
+        "mail": "E-mail",
+        "tables": "Tabellen",
+        "notes": "Notities",
+        "tasks": "Taken",
+        "goals": "Doelen",
+        "automations": "Automatiseringen",
+        "files": "Bestanden",
+        "vault": "Kluis",
+        "web_search": "Webzoeken",
+        "browser": "Browser",
+        "memory": "Geheugen",
+        "voice": "Stem",
+        "apis": "Verbonden diensten",
+        "workshop": "Werkplaats",
+        "github": "GitHub",
+        "computers": "Computers",
+        "apps": "Apps",
+        "creation": "Afbeeldingen, video's en geluiden"
+      }
+    },
+    "advised": {
+      "ssh": "De beste manier wanneer de andere assistent op een server draait die je via SSH bereikt: er is niets voor te bereiden, de map komt volledig over, en als je het toestaat, kijkt Bragnan hoe de andere draait, vraagt het wat het doet en pauzeert het aan het einde. Met een bestand ziet Bragnan alleen wat je stuurt, maar het geeft dezelfde mening, doet dezelfde voorstellen en verricht hetzelfde werk. ChatGPT, Claude en andere online assistenten geven alleen een bestand.",
+      "archive": "{platform} geeft je gegevens als een bestand: er is geen server om verbinding mee te maken. Bragnan geeft dezelfde mening en doet dezelfde voorstellen als via SSH."
     }
   },
   "outgoing": {
@@ -12544,7 +12593,8 @@
       "change_goal": "Een doel wijzigen",
       "list_packs": "Pakketten weergeven",
       "add_pack": "Een pakket toevoegen",
-      "computer_code": "Werk geven aan een codeeragent op mijn computer"
+      "computer_code": "Werk geven aan een codeeragent op mijn computer",
+      "import_propose": "Voorstellen om het in Bragnan te doen"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -12717,7 +12767,8 @@
       "change_goal": "Zet een doel in de wacht, gaat ermee verder, geeft het op of wijzigt het aantal beurten dat het mag duren.",
       "list_packs": "Geeft de pakketten weer die bij Bragnan horen, en wat elk bevat.",
       "add_pack": "Voegt vaardigheden, automatiseringen en instructies die bij elkaar horen, in één keer toe.",
-      "computer_code": "Laat een codeeragent die je op je computer hebt geïnstalleerd aan een project werken."
+      "computer_code": "Laat een codeeragent die je op je computer hebt geïnstalleerd aan een project werken.",
+      "import_propose": "Toont kaarten van wat Bragnan zelf zou kunnen doen in plaats van de diensten die de andere assistent gebruikte."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -12890,7 +12941,8 @@
       "change_goal": "Alleen wanneer je erom vraagt. Pauzeren laat de lopende beurt afmaken. Doorgaan geeft {$goalTurns} extra beurten wanneer deze op waren. Een doel opgeven stopt wat het doet, en wat er is gedaan blijft in het gesprek staan. Geen enkel doel van iemand anders kan worden ingezien of gewijzigd.",
       "list_packs": "Bragnan ziet de pakketten die erbij horen, wat elk bevat en wat je er al van hebt. Het leest geen pakketten die je uit een bestand hebt toegevoegd. Het verandert niets.",
       "add_pack": "Bragnan voegt een pakket toe dat erbij hoort, of een deel ervan: de vaardigheden worden ingeschakeld, de instructies gaan naar je geheugen, de automatiseringen komen gepauzeerd aan tenzij je zegt dat ze meteen beginnen, en de verbindingen wachten tot je een sleutel geeft. Je wordt eerst gevraagd, met alles wat het bevat, tenzij je anders hebt besloten. Het kan geen pakket uit een bestand toevoegen: dat doe je in Vaardigheden, Pakketten, waar je alles ziet. Je kunt daar op elk moment een pakket verwijderen.",
-      "computer_code": "Geeft een stuk werk aan een codeeragent die je op jouw computer hebt geïnstalleerd en waarmee je bent aangemeld, zoals Claude Code of Codex, in één map die je door Bragnan laat wijzigen. Het werkt daar maximaal {$codingAgentMinutes} minuten zelfstandig, waarna Bragnan leest wat het antwoordt. Het vraagt je elke keer, op de computer of in Bragnan, tenzij je anders hebt gekozen voor die agent; nadat het iets van buitenaf heeft gelezen, vraagt het altijd aan je. De computer vraagt je opnieuw voordat een opdracht wordt uitgevoerd, of voordat de agent de map verlaat. Een codeeragent heeft dezelfde rechten als jij op die computer: een agent die niet vraagt, wordt niet tegengehouden. Wat het gebruikt, wordt op jouw eigen account bij de maker ervan geteld."
+      "computer_code": "Geeft een stuk werk aan een codeeragent die je op jouw computer hebt geïnstalleerd en waarmee je bent aangemeld, zoals Claude Code of Codex, in één map die je door Bragnan laat wijzigen. Het werkt daar maximaal {$codingAgentMinutes} minuten zelfstandig, waarna Bragnan leest wat het antwoordt. Het vraagt je elke keer, op de computer of in Bragnan, tenzij je anders hebt gekozen voor die agent; nadat het iets van buitenaf heeft gelezen, vraagt het altijd aan je. De computer vraagt je opnieuw voordat een opdracht wordt uitgevoerd, of voordat de agent de map verlaat. Een codeeragent heeft dezelfde rechten als jij op die computer: een agent die niet vraagt, wordt niet tegengehouden. Wat het gebruikt, wordt op jouw eigen account bij de maker ervan geteld.",
+      "import_propose": "Toont, op het scherm van de import, kaarten van wat Bragnan zelf zou kunnen doen in plaats van een externe dienst of een programma van de andere assistent, elk met een vakje. Daarna schrijft het op elke aangevinkte kaart wat ervan geworden is. Er wordt niets gedaan voordat je aanvinkt, en er wordt niets gewijzigd of verwijderd in de andere dienst. Het is er alleen in het gesprek dat die import afhandelt."
     }
   },
   "notFound": {

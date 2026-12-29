@@ -9,6 +9,7 @@ import { forget, pickFiles, uploadImport } from "@/attach";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { After } from "@/ui/importing/After";
+import { BetterAfter } from "@/ui/importing/Better";
 import { Before, type Asked } from "@/ui/importing/Before";
 import { LookedAt } from "@/ui/importing/LookedAt";
 import { UndoButton, Undone } from "@/ui/importing/Undo";
@@ -75,7 +76,7 @@ export default function Import() {
       if (item) {
         show(item.id);
         // Bragnan looks at it while the person does.
-        if (offered) ask.mutate(item);
+        if (offered) ask.mutate({ item });
       }
       return refresh();
     },
@@ -85,11 +86,11 @@ export default function Import() {
   const words = (item: Pick<Item, "platform">, stage: "before" | "after") =>
     t(`look.${stage}.ask`, { platform: t(`platforms.${item.platform}`) });
   const ask = useMutation({
-    mutationFn: (item: Item) =>
+    mutationFn: ({ item, text, proposals = [] }: { item: Item; text?: string; proposals?: string[] }) =>
       unwrap(
         api.POST("/api/v1/imports/{id}/ask", {
           params: { path: { id: item.id } },
-          body: { text: words(item, item.status === "done" ? "after" : "before") },
+          body: { text: text ?? words(item, item.status === "done" ? "after" : "before"), proposals },
         }),
       ),
     onMutate: () => setSaid(undefined),
@@ -134,6 +135,7 @@ export default function Import() {
         skip: item.asked?.skip ?? [],
         folder: item.asked?.folder,
         then: item.asked?.then,
+        proposals: item.asked?.proposals ?? [],
       },
     });
   /** One of the things left aside. A reading that was stopped stays so. */
@@ -146,6 +148,7 @@ export default function Import() {
         skip: (item.report?.left_out ?? []).map((l) => l.part).filter((p) => p !== part),
         folder: item.asked?.folder,
         then: item.asked?.then,
+        proposals: item.asked?.proposals ?? [],
       },
     });
 
@@ -173,7 +176,16 @@ export default function Import() {
       {now && now.status !== "cancelled" && (
         <View style={{ gap: 12 }} onLayout={(e) => (top.current = e.nativeEvent.layout.y)}>
           {(now.status === "previewed" || now.status === "done") && (
-            <LookedAt item={now} offered={offered} asking={ask.isPending} onAsk={() => ask.mutate(now)} />
+            <LookedAt item={now} offered={offered} asking={ask.isPending} onAsk={() => ask.mutate({ item: now })} />
+          )}
+          {now.status === "done" && (
+            <BetterAfter
+              key={`better-${now.id}`}
+              item={now}
+              offered={offered}
+              asking={ask.isPending}
+              onAsk={(text, proposals) => ask.mutate({ item: now, text, proposals })}
+            />
           )}
           {now?.status === "previewed" && (
             <Before

@@ -7,12 +7,15 @@ see everything before anything is imported, you choose the secrets one by one, a
 kept, encrypted, until you delete it.
 ([ADR-0055](../architecture/adr/0055-imports-from-other-agents.md),
 [ADR-0135](../architecture/adr/0135-imports-that-lose-nothing.md),
-[ADR-0233](../architecture/adr/0233-an-import-that-takes-care.md))
+[ADR-0233](../architecture/adr/0233-an-import-that-takes-care.md),
+[ADR-0239](../architecture/adr/0239-what-bragnan-does-itself-after-an-import.md))
 
 ## 1. Make an archive, or let Bragnan fetch the folder
 
 If the other assistant runs on a server you reach with SSH, you do not need an archive: see
-[From a server over SSH](#from-a-server-over-ssh) below. Otherwise:
+[From a server over SSH](#from-a-server-over-ssh) below. It is the way we recommend then: there is nothing to prepare, the folder comes
+whole, and Bragnan can look at how the other assistant runs, ask it what it does and pause it at the end, if you let it. What
+Bragnan says of the import, what it proposes and the work it finishes are the same with a file. Otherwise:
 
 | From | What to import |
 |---|---|
@@ -60,7 +63,16 @@ imported yet.
 what it will do about it. It reads what was found for that, except the keys, in a conversation you can open. You can choose
 below without waiting for it. This uses your model; an administrator can turn it off in **Administration → Features**.
 
-What the cards hold:
+**Under the list, Bragnan proposes what it can do itself.** Your other assistant may use a calendar elsewhere, a Notion base, a to-do
+service, a paid search or keys written in a file, and Bragnan has a calendar, tables, tasks, a web search and a vault of its own. Each card
+says what it would take the place of, what changes for you, what Bragnan will do, and what to know first when there is something.
+
+- The cards marked **Recommended** are ticked. Untick what you want to leave as it is.
+- What is ticked is done after the import, with [the rest of the work](#_5-bragnan-finishes-the-work). Nothing is changed or deleted in the
+  other service: you keep it for as long as you like.
+- Ticking gives no other right: Bragnan still asks you before it connects an account or turns an automation on.
+
+What the cards of the list hold:
 
 - **Memory**: instructions (`SOUL.md`, `AGENTS.md`, `IDENTITY.md`, `CLAUDE.md`, …) and memory files
   (`MEMORY.md`, `USER.md`, daily notes, Claude Code's memory files) become documents of your memory, which
@@ -143,7 +155,11 @@ the import. Bragnan:
 2. writes again each script the other assistant ran without a model, as a program of its own that runs at the same rhythm, or
    as an automation with a request when a program cannot do it alone; you say yes to each one;
 3. puts right the automations that only made sense on the other computer: paths, commands, its browser;
-4. answers with what is there, what is here, and only what is left for you.
+4. does what you ticked among its proposals, and writes on each card what became of it: done, with what is there now, or not
+   done, with the reason and what is left;
+5. answers with what is there, what is here, and only what is left for you.
+
+You can tick more proposals after the import, on its result, or tick again one that could not be done.
 
 Everything stays paused until you say that the other assistant no longer does it, so that nothing runs twice. You can also
 press **Let Bragnan finish the work** on the result, later.

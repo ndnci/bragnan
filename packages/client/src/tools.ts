@@ -176,6 +176,7 @@ export const TOOL_GROUPS = {
     "old_server_ask",
     "import_look",
     "import_say",
+    "import_propose",
   ],
   apps: [
     "app_authoring_guide",
