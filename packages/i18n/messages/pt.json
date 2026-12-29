@@ -2511,6 +2511,8 @@
       "nameHint": "Deixe em branco para usar o título da resposta.",
       "make": "Criar a aplicação"
     },
+    "awaits": "{count, plural, one {Algo mais abaixo à sua espera} other {# coisas mais abaixo à sua espera}}",
+    "goThere": "Ir para lá",
     "none": "Este pedido não tem resposta.",
     "copy": {
       "label": "Copiar a resposta",

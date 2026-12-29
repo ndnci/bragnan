@@ -39,6 +39,8 @@ use crate::{auth::Authed, error::ApiError, state::AppState};
 pub const MODEL: &str = "bragnan";
 /// Read again now and then, for an event the hub missed.
 const POLL: Duration = Duration::from_secs(15);
+/// How many events are read at once.
+const BATCH: usize = 500;
 /// How long an answer is waited for. The request itself goes on.
 const LONGEST: Duration = Duration::from_secs(60 * 60);
 
@@ -373,7 +375,7 @@ fn follow(
         loop {
             let read = async {
                 let mut tx = state.db.scoped(scope).await?;
-                let batch = events::list_after(&mut tx, run_id, cursor, 500).await?;
+                let batch = events::list_after(&mut tx, run_id, cursor, BATCH as i64).await?;
                 let run = runs::get(&mut tx, run_id).await?;
                 Ok::<_, Error>((batch, run))
             };
@@ -386,6 +388,7 @@ fn follow(
                 }
             };
             let new = !batch.is_empty();
+            let more = batch.len() == BATCH;
             for e in batch {
                 cursor = e.seq;
                 if e.kind != "message.created" || e.payload["role"] != "agent" {
@@ -398,6 +401,10 @@ fn follow(
                     yield Told::Piece(if apart { format!("\n\n{rest}") } else { rest });
                 }
                 written = Written { any: true, ..Written::default() };
+            }
+            // The rest is there already: nobody will say that it comes.
+            if more {
+                continue;
             }
             if run.status().is_terminal() {
                 // Read before its last events: they are read again, but not for ever when they are gone.
