@@ -162,7 +162,11 @@ impl Tool for MailSearch {
             }
             Ok(ToolOutput {
                 content,
-                summary: format!("Searched {}: {} message(s).", account.address, found.len()),
+                summary: said!(
+                    "Searched {address}: {n} message(s).",
+                    address = account.address,
+                    n = found.len()
+                ),
                 subject: None,
             })
         })
@@ -250,7 +254,11 @@ impl Tool for MailRead {
             }
             Ok(ToolOutput {
                 content,
-                summary: format!("Read the email “{}” from {}.", m.subject, m.from),
+                summary: said!(
+                    "Read the email “{subject}” from {from}.",
+                    subject = m.subject,
+                    from = m.from
+                ),
                 subject: None,
             })
         })
@@ -384,7 +392,11 @@ impl Tool for MailDraft {
                     account.address,
                     out.to.join(", ")
                 ),
-                summary: format!("Saved an email draft “{}” to {}.", out.subject, out.to.join(", ")),
+                summary: said!(
+                    "Saved an email draft “{subject}” to {to}.",
+                    subject = out.subject,
+                    to = out.to.join(", ")
+                ),
                 subject: None,
             })
         })
@@ -464,7 +476,11 @@ impl Tool for MailSend {
             bragnan_mail::smtp::send(&account.smtp(), &creds, &by, message).await?;
             Ok(ToolOutput {
                 content: format!("Sent from {} to {}.", account.address, recipients.join(", ")),
-                summary: format!("Sent the email “{}” to {}.", out.subject, recipients.join(", ")),
+                summary: said!(
+                    "Sent the email “{subject}” to {to}.",
+                    subject = out.subject,
+                    to = recipients.join(", ")
+                ),
                 subject: None,
             })
         })
@@ -493,7 +509,7 @@ impl Tool for MailSend {
             s.logout().await;
             Ok(found?.first().map(|m| ToolOutput {
                 content: format!("Sent from {} (found in the sent folder).", account.address),
-                summary: format!("Sent the email “{}”.", m.subject),
+                summary: said!("Sent the email “{subject}”.", subject = m.subject),
                 subject: None,
             }))
         })

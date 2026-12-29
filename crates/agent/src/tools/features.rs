@@ -249,7 +249,7 @@ impl Tool for RequestFeature {
     fn reconcile(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<Option<ToolOutput>, ToolError>> {
         Box::pin(async move {
             let asked = self.look(&ctx, &args).await?;
-            let done = |content: &str, summary: &str| {
+            let done = |content: &str, summary: &'static str| {
                 Ok(Some(ToolOutput {
                     content: content.into(),
                     summary: summary.into(),

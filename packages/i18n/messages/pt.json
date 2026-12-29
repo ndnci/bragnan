@@ -2446,6 +2446,8 @@
       "worked": "Trabalhou durante {time}",
       "working": "A trabalhar há {time}",
       "thought": "Pensa",
+      "thinking": "A pensar…",
+      "thoughtApart": "Pensou nisso, noutro idioma",
       "yours": "Escreveu",
       "more": "Ler tudo",
       "less": "Mostrar menos"

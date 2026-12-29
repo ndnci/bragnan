@@ -351,9 +351,13 @@ impl Tool for Batch {
             let r = or_cancelled(&ctx, b.call(&OFFLINE, "batch", &params)).await?;
             let (content, ok, failed) = series(&r);
             let summary = match (ok, failed) {
-                (_, 0) => format!("{ok} runs in the workshop."),
-                (0, _) => format!("{failed} runs in the workshop, all failed."),
-                _ => format!("{} runs in the workshop, {failed} failed.", ok + failed),
+                (_, 0) => said!("{ok} runs in the workshop.", ok = ok),
+                (0, _) => said!("{failed} runs in the workshop, all failed.", failed = failed),
+                _ => said!(
+                    "{all} runs in the workshop, {failed} failed.",
+                    all = ok + failed,
+                    failed = failed
+                ),
             };
             Ok(ToolOutput {
                 content,
@@ -507,7 +511,7 @@ impl Tool for Install {
                     source.registry(),
                     names.join(", ")
                 ),
-                summary: format!("Installed {} in the workshop.", names.join(", ")),
+                summary: said!("Installed {names} in the workshop.", names = names.join(", ")),
                 subject: Subject::new("workshop", "home"),
             })
         })
@@ -620,7 +624,7 @@ impl Copy {
                 d.name,
                 size_text(d.size)
             ),
-            summary: format!("Copied “{}” to the workshop.", d.name),
+            summary: said!("Copied “{name}” to the workshop.", name = d.name),
             subject: Subject::new("file", id),
         })
     }
@@ -674,7 +678,7 @@ impl Copy {
                 f.id,
                 crate::habits::filed(folder.as_ref())
             ),
-            summary: format!("Saved “{}” from the workshop.", f.name),
+            summary: said!("Saved “{name}” from the workshop.", name = f.name),
             subject: Subject::new("file", f.id),
         })
     }
@@ -805,7 +809,7 @@ impl Tool for Manage {
                     let names = names.join(", ");
                     (
                         format!("Uninstalled {names}."),
-                        format!("Uninstalled {names} from the workshop."),
+                        said!("Uninstalled {names} from the workshop.", names = names),
                     )
                 }
                 Some("snapshot") => {

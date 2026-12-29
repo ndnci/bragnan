@@ -10,11 +10,12 @@
 //! A video takes minutes. Its task is kept ([`crate::media_jobs`]): a worker that stops is followed
 //! by another one, which asks about the same task instead of paying twice.
 
+use crate::said::Said;
 use std::sync::{Arc, LazyLock};
 use std::time::{Duration, Instant};
 
 use bragnan_core::config::Mode;
-use bragnan_db::db_err;
+use bragnan_db::{db_err, sqlx};
 use bragnan_files::{self as files, File, Limits, Stores, Upload, sniff};
 use bragnan_providers::media::{
     Created, Creation, MAX_INPUT_BYTES, MAX_INPUTS, Picture, Shape, Source, Wish,
@@ -326,9 +327,9 @@ fn plural(wanted: ModelUse) -> &'static str {
 }
 
 /// "an image", "3 images", "a video"…
-fn said(wanted: ModelUse, n: usize) -> String {
+fn said(wanted: ModelUse, n: usize) -> Said {
     match wanted {
-        ModelUse::Image if n > 1 => format!("{n} images"),
+        ModelUse::Image if n > 1 => said!("{n} images", n = n),
         ModelUse::Image => "an image".into(),
         ModelUse::Video => "a video".into(),
         ModelUse::Music => "a piece of music".into(),
@@ -551,6 +552,12 @@ impl Create {
         let mut held = Instant::now();
         let mut silent = 0;
         let mut said = None;
+        let mut tx = ctx.db.scoped(ctx.scope).await?;
+        let locale: String = sqlx::query_scalar("SELECT locale FROM users WHERE id = app_user()")
+            .fetch_one(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        tx.commit().await.map_err(db_err)?;
         loop {
             match maker.provider.follow(task).await {
                 Ok(Progress::Done(c)) => return Ok(Asked::Made(c)),
@@ -559,8 +566,14 @@ impl Create {
                     let step = percent.map(|p| p / 5);
                     if said != Some(step) {
                         said = Some(step);
-                        let how_far = percent.map_or(String::new(), |p| format!(" ({p}%)"));
-                        let summary = format!("{} is making it{how_far}.", maker.label);
+                        let summary = match percent {
+                            Some(p) => said!(
+                                "{service} is making it ({percent}%).",
+                                service = maker.label,
+                                percent = p
+                            ),
+                            None => said!("{service} is making it.", service = maker.label),
+                        };
                         let running = StepStatus::Running;
                         steps::set_status(
                             &ctx.db,
@@ -568,7 +581,7 @@ impl Create {
                             ctx.run_id,
                             ctx.step_id,
                             running,
-                            Some(&summary),
+                            Some(&summary.in_language(&locale)),
                         )
                         .await?;
                     }
@@ -1013,7 +1026,12 @@ fn output(
              for. Do not repeat the list or the addresses.",
             list.join("\n")
         ),
-        summary: format!("Created {what} with {model} ({service})."),
+        summary: said!(
+            "Created with {model} ({service}): {what}.",
+            model = model,
+            service = service,
+            what = what
+        ),
         subject: files.first().and_then(|f| Subject::new("file", f.id)),
     }
 }

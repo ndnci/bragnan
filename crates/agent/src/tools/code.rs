@@ -250,10 +250,10 @@ impl Tool for RunCode {
                 Language::App => "Rust",
             };
             let summary = match r.outcome {
-                Outcome::Exited if r.exit_code == Some(0) => format!("{name} program ran."),
-                Outcome::Exited => format!("{name} program ended with an error."),
-                Outcome::TimedOut => format!("{name} program stopped at the time limit."),
-                Outcome::Killed => format!("{name} program was stopped by the sandbox."),
+                Outcome::Exited if r.exit_code == Some(0) => said!("{name} program ran.", name = name),
+                Outcome::Exited => said!("{name} program ended with an error.", name = name),
+                Outcome::TimedOut => said!("{name} program stopped at the time limit.", name = name),
+                Outcome::Killed => said!("{name} program was stopped by the sandbox.", name = name),
             };
             Ok(ToolOutput {
                 content: describe(&r),

@@ -27,8 +27,18 @@ const CATALOGS = {
   demo: "packages/i18n/messages/demo",
   server: "crates/notify/messages",
   packs: "crates/agent/packs/messages",
+  steps: "crates/agent/messages",
 };
 const WORDING = JSON.parse(readFileSync(join(ROOT, "packages/i18n/wording.json"), "utf8"));
+/** What the texts of a catalog are, when their keys and their English do not say it. */
+const ABOUT = {
+  steps:
+    "Each text is one line in the log of a request: what the assistant just did, or how it went. Nobody is named: never " +
+    "write it as if the reader did it, nor with he, she or it. Use one same impersonal form for all of them, the one a log " +
+    "has in this language (in French “Page web lue.”, “2 tâches consultées.”, not “A lu une page” nor “Lecture d’une " +
+    "page”). A table holds rows of data. A helper is another assistant that does a part of the request. A form such as " +
+    "“result(s)” stays short. ",
+};
 const CONFIG = `translations:
   default_language: en
   files:
@@ -207,7 +217,7 @@ function apply(code) {
 }
 
 /** Gives the new texts the register and the words the rest of the interface has. */
-async function reread(code, english, before, translated) {
+async function reread(code, english, before, translated, about = "") {
   const known = texts(before);
   const source = texts(english);
   const fresh = Object.entries(texts(translated)).filter(([k]) => k in source && !(k in known));
@@ -219,7 +229,7 @@ async function reread(code, english, before, translated) {
     let answer = {};
     try {
       answer = await ask(
-        `You proofread the ${code} translation of an app's interface. Rules for this language: ${WORDING[code]} ` +
+        `You proofread the ${code} translation of an app's interface. Rules for this language: ${WORDING[code]} ${about}` +
           "Correct a translation that breaks these rules, says something else than the English, or is not " +
           "what a native speaker would write; adjust gender and agreement. Keep the others as they are. " +
           "Never change what is between braces or the tags. The name Bragnan keeps its Latin letters in every " +
@@ -274,7 +284,7 @@ try {
       const args = ["--yes", "@ndnci/translify@2.2.0", "translate", "--locale", code, "--no-details"];
       execFileSync("npx", args, { cwd: work, env: { ...process.env, [KEY]: key }, stdio: "inherit" });
       const translated = read(join(messages, `${code}.json`));
-      await reread(code, toObjects(english), before, translated);
+      await reread(code, toObjects(english), before, translated, ABOUT[name]);
       writeCatalog(dir, code, translated);
     }
   }

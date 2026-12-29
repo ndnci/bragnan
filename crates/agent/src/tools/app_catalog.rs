@@ -167,7 +167,7 @@ impl Tool for SearchTool {
             };
             Ok(ToolOutput {
                 content,
-                summary: format!("Searched the app catalog for \"{query}\""),
+                summary: said!("Searched the app catalog for \"{query}\"", query = query),
                 subject: None,
             })
         })
@@ -292,7 +292,7 @@ impl Tool for InstallTool {
                      its page is under Apps.",
                     target.app_id, target.version
                 ),
-                summary: format!("Installed the app {}", target.app_id),
+                summary: said!("Installed the app {app_id}", app_id = target.app_id),
                 subject: Some(Subject {
                     kind: "app".into(),
                     id: target.app_id,
@@ -410,7 +410,11 @@ impl Tool for PublishTool {
                      person sees where it stands on its card in Apps.",
                     p.app_id, p.version
                 ),
-                summary: format!("Published {} {} to the app catalog", p.app_id, p.version),
+                summary: said!(
+                    "Published {app_id} {version} to the app catalog",
+                    app_id = p.app_id,
+                    version = p.version
+                ),
                 subject: Some(Subject {
                     kind: "app".into(),
                     id: p.app_id,

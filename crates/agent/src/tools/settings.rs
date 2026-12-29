@@ -175,7 +175,7 @@ impl Tool for FindSettings {
             };
             Ok(ToolOutput {
                 content,
-                summary: format!("Looked up {} settings.", lines.len()),
+                summary: said!("Looked up {n} settings.", n = lines.len()),
                 subject,
             })
         })
@@ -277,7 +277,7 @@ impl Tool for ChangeSetting {
                     "Changed {id} from {before} to {after}. To undo, set it back to {before}. The \
                      app shows the change once it reloads its settings.{planned}"
                 ),
-                summary: format!("Changed the setting {id}."),
+                summary: said!("Changed the setting {id}.", id = id),
                 subject: Subject::new("settings", changed.setting.section),
             })
         })

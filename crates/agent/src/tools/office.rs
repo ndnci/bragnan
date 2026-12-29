@@ -515,7 +515,7 @@ impl Tool for WriteOffice {
                         f.name,
                         size_text(f.size)
                     ),
-                    format!("Wrote “{}” again in Files.", f.name),
+                    said!("Wrote “{name}” again in Files.", name = f.name),
                 )
             } else {
                 (
@@ -526,7 +526,7 @@ impl Tool for WriteOffice {
                         f.id,
                         crate::habits::filed(folder.as_ref())
                     ),
-                    format!("Wrote “{}” in Files.", f.name),
+                    said!("Wrote “{name}” in Files.", name = f.name),
                 )
             };
             Ok(ToolOutput {

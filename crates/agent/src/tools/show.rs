@@ -235,7 +235,7 @@ impl Tool for ShowInApp {
                           it again from your answer. Answer in a sentence or two without repeating the \
                           steps."
                     .into(),
-                summary: format!("Prepared a guide of {} steps.", steps.len()),
+                summary: said!("Prepared a guide of {n} steps.", n = steps.len()),
                 subject: None,
             })
         })

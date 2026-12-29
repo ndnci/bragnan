@@ -339,7 +339,7 @@ impl Tool for ListEvents {
             content.push_str(">>>");
             Ok(ToolOutput {
                 content,
-                summary: format!("Listed {} calendar event(s).", listed.len()),
+                summary: said!("Listed {n} calendar event(s).", n = listed.len()),
                 subject: None,
             })
         })
@@ -431,7 +431,7 @@ impl Tool for FindFree {
             }
             Ok(ToolOutput {
                 content,
-                summary: format!("Found {} free gap(s).", slots.len()),
+                summary: said!("Found {n} free gap(s).", n = slots.len()),
                 subject: None,
             })
         })
@@ -539,7 +539,7 @@ impl CreateEvent {
         let line = describe(&e, Some(&cal), &zone);
         Ok(ToolOutput {
             content: format!("Created {line}. event_id {}", e.id),
-            summary: format!("Created a calendar event in {}.", cal.name),
+            summary: said!("Created a calendar event in {name}.", name = cal.name),
             subject: None,
         })
     }

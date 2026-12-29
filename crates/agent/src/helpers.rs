@@ -427,7 +427,7 @@ impl Tool for TellHelpers {
             Ok(ToolOutput {
                 content: "Said. The other helpers read it before their next step. Go on with your part."
                     .into(),
-                summary: format!("→ {finding}"),
+                summary: said!("→ {finding}", finding = finding),
                 subject: None,
             })
         })

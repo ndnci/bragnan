@@ -788,7 +788,7 @@ impl Orders {
                 f.id,
                 crate::habits::filed(folder.as_ref())
             ),
-            summary: format!("Brought “{}” from a computer.", f.name),
+            summary: said!("Brought “{name}” from a computer.", name = f.name),
             subject: Subject::new("file", f.id),
         })
     }

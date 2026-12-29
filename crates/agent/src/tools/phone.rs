@@ -1,6 +1,7 @@
 //! `call_by_phone` (ADR-0205): Bragnan calls a number for the person, who approves the call each time, with the number
 //! and what is to be said.
 
+use crate::said::Said;
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
@@ -107,7 +108,11 @@ fn told(brief: &Brief, o: Outcome) -> ToolOutput {
     }
     ToolOutput {
         content,
-        summary: format!("Called {}. {how}", brief.number),
+        summary: said!(
+            "Called {number}. {how}",
+            number = brief.number,
+            how = Said::from(how)
+        ),
         subject: None,
     }
 }

@@ -3206,7 +3206,7 @@ impl AgentLoop<'_> {
             self.sight.refused.store(true, Ordering::Relaxed);
         }
         *self.sight.error.lock().unwrap_or_else(PoisonError::into_inner) = Some(sight::words(error));
-        let said = format!("{} could not read the picture.", cand.model);
+        let said = said!("{model} could not read the picture.", model = cand.model).in_language(&self.locale);
         steps::finish(
             self.db,
             self.scope,
@@ -3577,10 +3577,15 @@ impl AgentLoop<'_> {
             run.id,
             step,
             StepStatus::Failed,
-            Some(&format!(
-                "{} failed ({reason}); switching to {}.",
-                from.model, to.model
-            )),
+            Some(
+                &said!(
+                    "{from} failed ({reason}); switching to {to}.",
+                    from = from.model,
+                    reason = reason,
+                    to = to.model
+                )
+                .in_language(&self.locale),
+            ),
             StepUsage::default(),
         )
         .await
@@ -3841,7 +3846,9 @@ impl AgentLoop<'_> {
                         AfterFailure::Over => {}
                     }
                     let said = match e.kind {
-                        ErrorKind::NoTools => format!("{} cannot use tools.", cand.model),
+                        ErrorKind::NoTools => {
+                            said!("{model} cannot use tools.", model = cand.model).in_language(&self.locale)
+                        }
                         _ => e.message.clone(),
                     };
                     steps::finish(
@@ -4027,25 +4034,38 @@ impl AgentLoop<'_> {
                 (
                     StepStatus::Failed,
                     if cut {
-                        format!(
-                            "{} spent its whole reply thinking and answered nothing.",
-                            cand.model
+                        said!(
+                            "{model} spent its whole reply thinking and answered nothing.",
+                            model = cand.model
                         )
                     } else {
-                        format!("{} answered nothing.", cand.model)
-                    },
+                        said!("{model} answered nothing.", model = cand.model)
+                    }
+                    .in_language(&self.locale),
                 )
             } else if cut {
                 (
                     StepStatus::Succeeded,
-                    format!("{} reached the longest length of one reply.", cand.model),
+                    said!(
+                        "{model} reached the longest length of one reply.",
+                        model = cand.model
+                    )
+                    .in_language(&self.locale),
                 )
             } else if calls.is_empty() {
-                (StepStatus::Succeeded, format!("Answered with {}.", cand.model))
+                (
+                    StepStatus::Succeeded,
+                    said!("Answered with {model}.", model = cand.model).in_language(&self.locale),
+                )
             } else {
                 (
                     StepStatus::Succeeded,
-                    format!("{} requested {} action(s).", cand.model, calls.len()),
+                    said!(
+                        "{model} requested {count} action(s).",
+                        model = cand.model,
+                        count = calls.len()
+                    )
+                    .in_language(&self.locale),
                 )
             };
             steps::finish(
@@ -4454,8 +4474,14 @@ impl AgentLoop<'_> {
                         blocked: None,
                         trap: None,
                     };
-                    self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
-                        .await
+                    self.finish_call(
+                        run,
+                        step.id,
+                        StepStatus::Succeeded,
+                        &out.summary.in_language(&self.locale),
+                        record,
+                    )
+                    .await
                 }
                 _ => {
                     self.finish_call(
@@ -4484,7 +4510,7 @@ impl AgentLoop<'_> {
                     run,
                     step.id,
                     StepStatus::Failed,
-                    &format!("Unknown action “{name}”."),
+                    &said!("Unknown action “{name}”.", name = name).in_language(&self.locale),
                     error_record(format!("Tool “{name}” is not available. {hint}")),
                 )
                 .await;
@@ -4555,7 +4581,7 @@ impl AgentLoop<'_> {
                         run,
                         step.id,
                         StepStatus::Failed,
-                        &format!("Blocked: {reason}"),
+                        &said!("Blocked: {reason}", reason = reason).in_language(&self.locale),
                         error_record(format!("Not allowed: {reason}")),
                     )
                     .await;
@@ -4847,8 +4873,14 @@ impl AgentLoop<'_> {
                     blocked: None,
                     trap,
                 };
-                self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
-                    .await
+                self.finish_call(
+                    run,
+                    step.id,
+                    StepStatus::Succeeded,
+                    &out.summary.in_language(&self.locale),
+                    record,
+                )
+                .await
             }
             Ok(Err(e)) => {
                 let shown = e.shown().to_owned();

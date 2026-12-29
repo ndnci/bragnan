@@ -4,7 +4,7 @@
  */
 import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { I18nManager, Pressable, ScrollView, StyleSheet, View } from "react-native";
-import { useFormatter, useTranslations } from "use-intl";
+import { useFormatter, useLocale, useTranslations } from "use-intl";
 import type { RunStep, RunView } from "@bragnan/client";
 import { formatMinutes } from "@bragnan/client/requestLimits";
 import { subjectOf } from "@bragnan/client/tools";
@@ -12,6 +12,7 @@ import {
   plain,
   shownLines,
   workedSeconds,
+  writtenIn,
   type ShownLine,
   type Work,
   type WorkLine,
@@ -95,6 +96,7 @@ function Worked({ work, done }: { work: Work; done: boolean }) {
 function Aloud({ line }: { line: Exclude<WorkLine, { kind: "step" }> }) {
   const t = useTranslations("shared.run.work");
   const theme = useTheme();
+  const locale = useLocale();
   const [whole, setWhole] = useState(false);
   if (line.kind === "yours")
     return (
@@ -107,6 +109,28 @@ function Aloud({ line }: { line: Exclude<WorkLine, { kind: "step" }> }) {
     );
   const text = plain(line.text);
   if (line.kind === "said") return <Text style={[styles.said, { color: theme.text }]}>{text}</Text>;
+  // Words that most people could not read: that it thinks is enough, and they are one touch away.
+  const written = writtenIn(text, locale);
+  if (line.live ? written !== "theirs" : written === "other")
+    return (
+      <View style={{ gap: 4 }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded: whole }}
+          onPress={() => setWhole(!whole)}
+          hitSlop={8}
+          style={styles.apart}
+        >
+          <Text style={[styles.small, { color: theme.muted }]}>
+            {t(line.live ? "thinking" : "thoughtApart")}
+          </Text>
+          <View style={{ transform: [{ rotate: whole ? "0deg" : I18nManager.isRTL ? "90deg" : "-90deg" }] }}>
+            <Icon name="down" color={theme.muted} size={13} />
+          </View>
+        </Pressable>
+        {whole && <Text style={[styles.small, { color: theme.muted }]}>{text}</Text>}
+      </View>
+    );
   // While it thinks, its last words are those to see.
   const words = line.live && !whole && text.length > 400 ? `…${text.slice(-400)}` : text;
   return (
@@ -169,5 +193,6 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   small: { fontSize: 13, lineHeight: 18 },
+  apart: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 4 },
   did: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
 });

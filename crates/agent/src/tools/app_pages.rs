@@ -115,7 +115,7 @@ impl Tool for Make {
             };
             Ok(ToolOutput {
                 content: format!("Draft {}: {name}. {state}", d.id),
-                summary: format!("Made the app {name} from an answer"),
+                summary: said!("Made the app {name} from an answer", name = name),
                 subject: Subject::new("app_draft", d.id),
             })
         })
@@ -204,7 +204,7 @@ impl Tool for Apis {
             }
             Ok(ToolOutput {
                 content: lines.join("\n"),
-                summary: format!("Looked at the APIs of {apps} app(s)"),
+                summary: said!("Looked at the APIs of {apps} app(s)", apps = apps),
                 subject: None,
             })
         })
@@ -301,7 +301,7 @@ impl Tool for Connect {
                         ""
                     }
                 ),
-                summary: format!("Connected the app {app} to {}", mine.name),
+                summary: said!("Connected the app {app} to {name}", app = app, name = mine.name),
                 subject: Subject::new("app", &app),
             })
         })

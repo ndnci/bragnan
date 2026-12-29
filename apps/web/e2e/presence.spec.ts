@@ -8653,7 +8653,7 @@ test("browser: the assistant opens a page and hands it over; the person signs in
 
   // Done: the assistant gets the page back as the person left it.
   await card.getByRole("button", { name: "Done, continue" }).click();
-  await did("The person took over the browser on localhost.", 60_000);
+  await did("You took over the browser on localhost.", 60_000);
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText(/Welcome back/).first()).toBeVisible();
   await inDetails(async (details) => {

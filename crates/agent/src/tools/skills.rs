@@ -136,7 +136,7 @@ impl Tool for UseSkill {
                 };
                 return Ok(ToolOutput {
                     content: format!("File {} of the skill {}{note}:\n\n{}", f.path, s.name, f.content),
-                    summary: format!("Read {} of the skill {}.", f.path, s.name),
+                    summary: said!("Read {path} of the skill {name}.", path = f.path, name = s.name),
                     subject: None,
                 });
             }
@@ -172,7 +172,7 @@ impl Tool for UseSkill {
                      a step is wrong or missing, correct it with {IMPROVE_SKILL} before you finish.",
                     s.name, s.version, s.description, s.instructions
                 ),
-                summary: format!("Used the skill {}.", s.name),
+                summary: said!("Used the skill {name}.", name = s.name),
                 subject: Subject::new("skill", s.id),
             })
         })
@@ -290,9 +290,12 @@ impl Tool for SaveSkill {
                     )
                 },
                 summary: if now {
-                    format!("Learned the skill {}.", saved.name)
+                    said!("Learned the skill {name}.", name = saved.name)
                 } else {
-                    format!("Proposed the skill {} (waiting for review).", saved.name)
+                    said!(
+                        "Proposed the skill {name} (waiting for review).",
+                        name = saved.name
+                    )
                 },
                 subject: Subject::new("skill", saved.id),
             })
@@ -400,19 +403,19 @@ impl Tool for ImproveSkill {
             Ok(match applied {
                 Some(s) if s.status == Status::Active => ToolOutput {
                     content: format!("{name} now has this text (version {}).", s.version),
-                    summary: format!("Improved the skill {name}."),
+                    summary: said!("Improved the skill {name}.", name = name),
                     subject: Subject::new("skill", s.id),
                 },
                 Some(s) => ToolOutput {
                     content: format!("{name} has this text; it still waits for the user's review."),
-                    summary: format!("Improved the skill {name} (waiting for review)."),
+                    summary: said!("Improved the skill {name} (waiting for review).", name = name),
                     subject: Subject::new("skill", s.id),
                 },
                 None => ToolOutput {
                     content: format!(
                         "Proposed to the user, who decides in Skills. {name} stays as it is until then."
                     ),
-                    summary: format!("Proposed a change to the skill {name}."),
+                    summary: said!("Proposed a change to the skill {name}.", name = name),
                     subject: Subject::new("skill", skill.id),
                 },
             })

@@ -135,7 +135,7 @@ impl Tool for SearchTool {
                         lines.join("\n")
                     )
                 },
-                summary: format!("Searched the skill catalog for \"{query}\""),
+                summary: said!("Searched the skill catalog for \"{query}\"", query = query),
                 subject: None,
             })
         })
@@ -183,7 +183,7 @@ impl Tool for InstallTool {
                      use it.",
                     s.name
                 ),
-                summary: format!("Installed the skill {} (waiting for review)", s.name),
+                summary: said!("Installed the skill {name} (waiting for review)", name = s.name),
                 subject: subject(s.id),
             })
         })
@@ -267,7 +267,11 @@ impl Tool for PublishTool {
                      the person sees where it stands under Skills.",
                     p.version
                 ),
-                summary: format!("Published the skill {name} {} to the catalog", p.version),
+                summary: said!(
+                    "Published the skill {name} {version} to the catalog",
+                    name = name,
+                    version = p.version
+                ),
                 subject: subject(skill.id),
             })
         })

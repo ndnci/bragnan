@@ -230,7 +230,7 @@ impl Tool for ListTasks {
             let lines: Vec<String> = found.iter().map(|t| line(t, &names)).collect();
             Ok(ToolOutput {
                 content: lines.join("\n"),
-                summary: format!("Looked at {} task(s).", found.len()),
+                summary: said!("Looked at {n} task(s).", n = found.len()),
                 subject: None,
             })
         })
@@ -387,9 +387,9 @@ impl Tool for CreateTask {
             Ok(ToolOutput {
                 content,
                 summary: if requested {
-                    format!("Created the task “{}”.", task.title)
+                    said!("Created the task “{title}”.", title = task.title)
                 } else {
-                    format!("Proposed the task “{}”.", task.title)
+                    said!("Proposed the task “{title}”.", title = task.title)
                 },
                 subject: Subject::new("task", task.id),
             })
@@ -499,7 +499,7 @@ impl Tool for UpdateTask {
                     task.title,
                     task.status.as_str()
                 ),
-                summary: format!("Updated the task “{}”.", task.title),
+                summary: said!("Updated the task “{title}”.", title = task.title),
                 subject: Subject::new("task", task.id),
             })
         })
@@ -587,7 +587,7 @@ impl Tool for TakeTask {
                     "Taken: [{}] {}. {when} The user is told when it is finished, and marks it done.",
                     task.id, task.title
                 ),
-                summary: format!("Took the task “{}” to do it alone.", task.title),
+                summary: said!("Took the task “{title}” to do it alone.", title = task.title),
                 subject: Subject::new("task", task.id),
             })
         })
@@ -641,7 +641,7 @@ impl Tool for DeleteTask {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("Deleted: {}", task.title),
-                summary: format!("Deleted the task “{}”.", task.title),
+                summary: said!("Deleted the task “{title}”.", title = task.title),
                 subject: None,
             })
         })

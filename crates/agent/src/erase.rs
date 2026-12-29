@@ -215,7 +215,7 @@ impl Tool for DeleteRequests {
             })?;
             Ok(ToolOutput {
                 content: format!("Deleted {gone} request(s) for good."),
-                summary: format!("Deleted {gone} request(s)."),
+                summary: said!("Deleted {gone} request(s).", gone = gone),
                 subject: None,
             })
         })

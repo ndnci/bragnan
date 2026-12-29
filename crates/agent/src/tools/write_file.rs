@@ -212,7 +212,7 @@ impl Tool for WriteFile {
                         f.name,
                         size_text(f.size)
                     ),
-                    format!("Changed “{}” in Files.", f.name),
+                    said!("Changed “{name}” in Files.", name = f.name),
                 )
             } else {
                 let folder = crate::habits::file_made(&ctx.db, ctx.scope, &mut f).await;
@@ -224,7 +224,7 @@ impl Tool for WriteFile {
                         f.id,
                         crate::habits::filed(folder.as_ref())
                     ),
-                    format!("Wrote “{}” in Files.", f.name),
+                    said!("Wrote “{name}” in Files.", name = f.name),
                 )
             };
             Ok(ToolOutput {

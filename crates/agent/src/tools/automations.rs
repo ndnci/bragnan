@@ -145,7 +145,7 @@ impl Tool for ListAutomations {
             }
             Ok(ToolOutput {
                 content: all.iter().map(describe).collect::<Vec<_>>().join("\n"),
-                summary: format!("Looked at {} automation(s).", all.len()),
+                summary: said!("Looked at {n} automation(s).", n = all.len()),
                 subject: None,
             })
         })
@@ -308,7 +308,7 @@ impl Tool for CreateAutomation {
             };
             Ok(ToolOutput {
                 content: format!("Created automation [{}] “{}”.{next}", a.id, a.name),
-                summary: format!("Created the automation “{}”.", a.name),
+                summary: said!("Created the automation “{name}”.", name = a.name),
                 subject: Subject::new("automation", a.id),
             })
         })

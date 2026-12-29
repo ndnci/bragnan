@@ -116,11 +116,11 @@ impl Tool for Linked {
             }
             Ok(ToolOutput {
                 content: out,
-                summary: format!(
-                    "“{}” names {} note(s), and {} name it.",
-                    file.name,
-                    around.names.len(),
-                    around.from.len()
+                summary: said!(
+                    "“{name}” names {n} note(s), and {n2} name it.",
+                    name = file.name,
+                    n = around.names.len(),
+                    n2 = around.from.len()
                 ),
                 subject: Subject::new("file", id),
             })
@@ -224,7 +224,7 @@ impl Tool for ReadComments {
             };
             Ok(ToolOutput {
                 content,
-                summary: format!("Read {n} comment(s) on “{}”.", file.name),
+                summary: said!("Read {n} comment(s) on “{name}”.", n = n, name = file.name),
                 subject: Subject::new("file", id),
             })
         })
@@ -339,10 +339,10 @@ impl Tool for CommentFile {
             Ok(ToolOutput {
                 content: format!("{} On “{}”.", told.trim(), file.name),
                 summary: match (text.is_some(), settled) {
-                    (false, Some(true)) => format!("Settled a comment on “{}”.", file.name),
-                    (false, _) => format!("Opened a comment on “{}” again.", file.name),
-                    _ if on.is_some() => format!("Answered a comment on “{}”.", file.name),
-                    _ => format!("Commented on “{}”.", file.name),
+                    (false, Some(true)) => said!("Settled a comment on “{name}”.", name = file.name),
+                    (false, _) => said!("Opened a comment on “{name}” again.", name = file.name),
+                    _ if on.is_some() => said!("Answered a comment on “{name}”.", name = file.name),
+                    _ => said!("Commented on “{name}”.", name = file.name),
                 },
                 subject: Subject::new("file", id),
             })

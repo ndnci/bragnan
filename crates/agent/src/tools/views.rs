@@ -65,7 +65,7 @@ impl Tool for ViewHelp {
             }
             Ok(ToolOutput {
                 content: found.join("\n\n"),
-                summary: format!("Read how to write: {}.", asked.join(", ")),
+                summary: said!("Read how to write: {asked}.", asked = asked.join(", ")),
                 subject: None,
             })
         })

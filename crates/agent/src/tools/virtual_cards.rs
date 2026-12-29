@@ -203,7 +203,11 @@ fn refused(w: &Wanted, e: bragnan_core::error::Error) -> Result<ToolOutput, Tool
     };
     Ok(ToolOutput {
         content,
-        summary: format!("Could not get a virtual card for {} on {}.", w.amount(), w.site),
+        summary: said!(
+            "Could not get a virtual card for {amount} on {site}.",
+            amount = w.amount(),
+            site = w.site
+        ),
         subject: None,
     })
 }
@@ -230,7 +234,10 @@ async fn answer(ctx: &ToolCtx, w: &Wanted, o: Outcome) -> Result<ToolOutput, Too
                     "The user has to approve this card in their {issuer} app, and has not yet. Tell them, \
                      then call card_issue again with the same arguments to continue."
                 ),
-                summary: format!("Waiting for the user to approve a virtual card for {}.", w.site),
+                summary: said!(
+                    "Waiting for the user to approve a virtual card for {site}.",
+                    site = w.site
+                ),
                 subject: None,
             });
         }
@@ -267,10 +274,11 @@ async fn answer(ctx: &ToolCtx, w: &Wanted, o: Outcome) -> Result<ToolOutput, Too
     };
     Ok(ToolOutput {
         content,
-        summary: format!(
-            "Got a virtual card ending {ending} for {} on {}.",
-            w.amount(),
-            w.site
+        summary: said!(
+            "Got a virtual card ending {ending} for {amount} on {site}.",
+            ending = ending,
+            amount = w.amount(),
+            site = w.site
         ),
         subject: None,
     })

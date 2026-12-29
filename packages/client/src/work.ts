@@ -95,3 +95,37 @@ export function plain(text: string): string {
     .replace(/^\s*#{1,6}\s+/gm, "")
     .trim();
 }
+
+/** Small words that say a text is English: none is a common word of another language of Bragnan. */
+const ENGLISH = new Set(
+  "the and to that this it with should would need needs are which from but then user i let their what about could will they there".split(
+    " ",
+  ),
+);
+const LATIN = new Set(["en", "fr", "es", "it", "de", "nl", "pt", "sv", "da", "nb", "fi", "az", "tr"]);
+
+/**
+ * Whether a thought is written in the language of the person (ADR-0254): many models think in English or in Chinese,
+ * whatever they are asked. Its letters and a few small words are enough to tell those from the others; `unsure` for a text
+ * too short to say.
+ */
+export function writtenIn(text: string, locale: string): "theirs" | "other" | "unsure" {
+  const letters = text.match(/\p{L}/gu)?.length ?? 0;
+  if (letters < 12) return "unsure";
+  const share = (script: RegExp) => (text.match(script)?.length ?? 0) / letters;
+  const latin = share(/\p{Script=Latin}/gu);
+  if (!LATIN.has(locale)) {
+    if (latin > 0.7) return "other";
+    const kana = share(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu);
+    if (locale === "ja") return kana < 0.05 ? "other" : "theirs";
+    if (locale === "zh") return kana > 0.05 ? "other" : "theirs";
+    const han = share(/\p{Script=Han}/gu);
+    return han > 0.5 ? "other" : "theirs";
+  }
+  if (latin < 0.5) return "other";
+  const words = text.toLowerCase().match(/\p{L}+/gu) ?? [];
+  if (words.length < 5) return "unsure";
+  const english = words.filter((w) => ENGLISH.has(w)).length / words.length;
+  if (locale === "en") return english < 0.05 && words.length >= 12 ? "other" : "theirs";
+  return english >= 0.1 ? "other" : "theirs";
+}

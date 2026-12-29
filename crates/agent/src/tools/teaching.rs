@@ -134,7 +134,7 @@ impl Tool for Teach {
                     .map_err(|e| refused(&e))?;
                 return Ok(ToolOutput {
                     content: format!("{} Do not wait for it.", described(&t)),
-                    summary: format!("Started writing examples for “{}”.", t.name),
+                    summary: said!("Started writing examples for “{name}”.", name = t.name),
                     subject: Subject::new("teaching", t.id),
                 });
             }
@@ -147,7 +147,7 @@ impl Tool for Teach {
                 tx.commit().await.map_err(db_err)?;
                 return Ok(ToolOutput {
                     content: described(&t),
-                    summary: format!("Looked at “{}”.", t.name),
+                    summary: said!("Looked at “{name}”.", name = t.name),
                     subject: Subject::new("teaching", t.id),
                 });
             }
@@ -230,7 +230,7 @@ impl Tool for Save {
                 } else {
                     format!("{new} saved; the others ask a question that exists already.")
                 },
-                summary: format!("Saved {new} examples."),
+                summary: said!("Saved {new} examples.", new = new),
                 subject: Subject::new("teaching", self.teaching),
             })
         })

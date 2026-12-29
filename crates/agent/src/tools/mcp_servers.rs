@@ -172,7 +172,7 @@ impl Tool for ListTool {
             };
             Ok(ToolOutput {
                 content,
-                summary: format!("{} MCP servers.", all.len()),
+                summary: said!("{n} MCP servers.", n = all.len()),
                 subject: None,
             })
         })
@@ -266,7 +266,7 @@ impl Tool for ConnectTool {
                     s.url.as_deref().unwrap_or_default(),
                     screen()
                 ),
-                summary: format!("Proposed to connect {}.", s.name),
+                summary: said!("Proposed to connect {name}.", name = s.name),
                 subject: subject(&s),
             })
         })
@@ -329,7 +329,7 @@ impl Tool for UpdateTool {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("Changed.\n{}", state(&s)),
-                summary: format!("Changed the MCP server {}.", s.name),
+                summary: said!("Changed the MCP server {name}.", name = s.name),
                 subject: subject(&s),
             })
         })
@@ -399,7 +399,7 @@ impl Tool for CheckTool {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("{}\nThe screen is [MCP servers]({}).", state(&s), screen()),
-                summary: format!("Checked the MCP server {}.", s.name),
+                summary: said!("Checked the MCP server {name}.", name = s.name),
                 subject: subject(&s),
             })
         })
@@ -454,7 +454,7 @@ impl Tool for RemoveTool {
             }
             Ok(ToolOutput {
                 content: format!("Removed {}.", s.name),
-                summary: format!("Removed the MCP server {}.", s.name),
+                summary: said!("Removed the MCP server {name}.", name = s.name),
                 subject: None,
             })
         })

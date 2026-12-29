@@ -2446,6 +2446,8 @@
       "worked": "Arbejdede i {time}",
       "working": "Arbejder i {time}",
       "thought": "Tænker",
+      "thinking": "Tænker…",
+      "thoughtApart": "Tænkte over det på et andet sprog",
       "yours": "Du skrev",
       "more": "Læs det hele",
       "less": "Vis mindre"

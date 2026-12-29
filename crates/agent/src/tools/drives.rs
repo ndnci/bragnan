@@ -275,7 +275,7 @@ impl Tool for Search {
                 .map_err(refused)?;
             Ok(ToolOutput {
                 content: listing("Matches", &l),
-                summary: format!("Searched a drive ({} found).", l.entries.len()),
+                summary: said!("Searched a drive ({n} found).", n = l.entries.len()),
                 subject: Subject::new("drive", id),
             })
         })

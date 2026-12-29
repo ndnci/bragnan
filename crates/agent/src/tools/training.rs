@@ -330,9 +330,11 @@ impl Tool for Train {
             Ok(ToolOutput {
                 content,
                 summary: match t.status {
-                    Status::Ready => format!("Trained “{}”.", t.name),
-                    Status::Failed | Status::Stopped => format!("“{}” could not be trained.", t.name),
-                    _ => format!("Started training “{}”.", t.name),
+                    Status::Ready => said!("Trained “{name}”.", name = t.name),
+                    Status::Failed | Status::Stopped => {
+                        said!("“{name}” could not be trained.", name = t.name)
+                    }
+                    _ => said!("Started training “{name}”.", name = t.name),
                 },
                 subject: Subject::new("training", t.id),
             })
@@ -544,15 +546,25 @@ impl Tool for Manage {
             let done = match action {
                 "rename" => training::rename(&mut tx, id, args["name"].as_str().unwrap_or_default())
                     .await
-                    .map(|t| (described(&t), format!("Renamed a model to “{}”.", t.name), true)),
-                "stop" => training::stop(&mut tx, id)
-                    .await
-                    .map(|t| (described(&t), format!("Stopped training “{}”.", t.name), true)),
+                    .map(|t| {
+                        (
+                            described(&t),
+                            said!("Renamed a model to “{name}”.", name = t.name),
+                            true,
+                        )
+                    }),
+                "stop" => training::stop(&mut tx, id).await.map(|t| {
+                    (
+                        described(&t),
+                        said!("Stopped training “{name}”.", name = t.name),
+                        true,
+                    )
+                }),
                 "delete" => match training::get(&mut tx, id).await {
                     Ok(t) => training::delete(&mut tx, id).await.map(|()| {
                         (
                             "Deleted, with its report. Its file, if any, is still in Files.".to_owned(),
-                            format!("Deleted the training “{}”.", t.name),
+                            said!("Deleted the training “{name}”.", name = t.name),
                             false,
                         )
                     }),
@@ -560,7 +572,7 @@ impl Tool for Manage {
                 },
                 _ => training::get(&mut tx, id)
                     .await
-                    .map(|t| (described(&t), format!("Looked at “{}”.", t.name), true)),
+                    .map(|t| (described(&t), said!("Looked at “{name}”.", name = t.name), true)),
             };
             let (content, summary, there) = done.map_err(|e| explain(&e))?;
             tx.commit().await.map_err(db_err)?;

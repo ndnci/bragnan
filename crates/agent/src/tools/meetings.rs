@@ -118,7 +118,11 @@ fn on_its_way(call: &AttendedCall) -> ToolOutput {
     };
     ToolOutput {
         content,
-        summary: format!("Going to the call “{}” ({}).", call.title, call.host),
+        summary: said!(
+            "Going to the call “{title}” ({host}).",
+            title = call.title,
+            host = call.host
+        ),
         subject: Subject::new("call", call.id),
     }
 }
@@ -250,7 +254,7 @@ impl Tool for Leave {
             Ok(ToolOutput {
                 content: "It leaves the call within half a minute. The notes come in the conversation that asked for it."
                     .into(),
-                summary: format!("Leaving the call “{}”.", call.title),
+                summary: said!("Leaving the call “{title}”.", title = call.title),
                 subject: Subject::new("call", call.id),
             })
         })

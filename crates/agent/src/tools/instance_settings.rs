@@ -399,7 +399,7 @@ impl Tool for ChangeInstanceSetting {
                     self.changes(&change, "en").join("; "),
                     path(change.unit)
                 ),
-                summary: format!("Changed the setting of the instance {}.", change.unit.id),
+                summary: said!("Changed the setting of the instance {id}.", id = change.unit.id),
                 subject: Subject::new("settings", section(change.unit)),
             })
         })

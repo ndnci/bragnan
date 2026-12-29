@@ -152,7 +152,7 @@ impl Tool for ReadAutomation {
             }
             Ok(ToolOutput {
                 content: out,
-                summary: format!("Read the automation “{}”.", a.name),
+                summary: said!("Read the automation “{name}”.", name = a.name),
                 subject: Subject::new("automation", a.id),
             })
         })
@@ -484,7 +484,7 @@ impl Tool for ChangeAutomation {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("Changed. It is now: {}\nSettings: {}", describe(&a), settings(&a)),
-                summary: format!("Changed the automation “{}”.", a.name),
+                summary: said!("Changed the automation “{name}”.", name = a.name),
                 subject: Subject::new("automation", a.id),
             })
         })

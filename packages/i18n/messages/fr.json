@@ -2446,6 +2446,8 @@
       "worked": "A travaillé {time}",
       "working": "Travaille depuis {time}",
       "thought": "Réfléchit",
+      "thinking": "Réfléchit…",
+      "thoughtApart": "A réfléchi, dans une autre langue",
       "yours": "Vous avez écrit",
       "more": "Tout lire",
       "less": "Réduire"

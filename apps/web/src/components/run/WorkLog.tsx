@@ -7,12 +7,13 @@ import {
   plain,
   shownLines,
   workedSeconds,
+  writtenIn,
   type ShownLine,
   type Work,
   type WorkLine,
 } from "@bragnan/client/work";
 import { IconChevronDown } from "@tabler/icons-react";
-import { useFormatter, useNow, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { useFollowEnd } from "@/lib/followEnd";
 import { isTerminal, type RunStep, type RunView } from "@/lib/runStream";
@@ -88,6 +89,7 @@ function Lines({ lines, live, label }: { lines: ShownLine<RunStep>[]; live: bool
 /** What it said or thought: words alone, since a page it read may have put a link or a picture in them. */
 function Aloud({ line }: { line: Exclude<WorkLine, { kind: "step" }> }) {
   const t = useTranslations("run.work");
+  const locale = useLocale();
   const [whole, setWhole] = useState(false);
   if (line.kind === "yours")
     return (
@@ -98,6 +100,18 @@ function Aloud({ line }: { line: Exclude<WorkLine, { kind: "step" }> }) {
     );
   const text = plain(line.text);
   if (line.kind === "said") return <p dir="auto">{text}</p>;
+  // Words that most people could not read: that it thinks is enough, and they are one press away.
+  const written = writtenIn(text, locale);
+  if (line.live ? written !== "theirs" : written === "other")
+    return (
+      <>
+        <UnstyledButton className="work-log-apart" aria-expanded={whole} onClick={() => setWhole(!whole)}>
+          {t(line.live ? "thinking" : "thoughtApart")}
+          <IconChevronDown size={13} stroke={1.8} aria-hidden="true" />
+        </UnstyledButton>
+        {whole && <p dir="auto">{text}</p>}
+      </>
+    );
   const long = text.length > 220 || text.includes("\n");
   return (
     <>

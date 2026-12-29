@@ -126,6 +126,27 @@
 .work-log-lines [data-state="failed"] {
   color: var(--warn);
 }
+/* A thought in another language than the person's: one line, that opens. */
+.work-log-apart {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.work-log-apart:hover {
+  color: var(--ink);
+}
+.work-log-apart > svg {
+  transition: transform 0.2s;
+  transform: rotate(-90deg);
+}
+[dir="rtl"] .work-log-apart > svg {
+  transform: rotate(90deg);
+}
+.work-log-apart[aria-expanded="true"] > svg {
+  transform: none;
+}
 .work-log-more {
   margin-top: 2px;
   color: var(--muted);

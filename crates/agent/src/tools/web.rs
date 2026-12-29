@@ -193,7 +193,7 @@ impl Tool for WebSearch {
             content.extend(by.as_ref().and_then(ways::directly));
             Ok(ToolOutput {
                 content,
-                summary: format!("Searched the web: {} result(s).", found.len()),
+                summary: said!("Searched the web: {n} result(s).", n = found.len()),
                 subject: None,
             })
         })
@@ -780,7 +780,11 @@ impl Tool for WebRead {
                 summary: if parts == 1 {
                     "Read a web page.".into()
                 } else {
-                    format!("Read part {part} of {parts} of a web page.")
+                    said!(
+                        "Read part {part} of {parts} of a web page.",
+                        part = part,
+                        parts = parts
+                    )
                 },
                 subject: None,
             })

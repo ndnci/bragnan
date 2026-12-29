@@ -176,7 +176,7 @@ impl Tool for AppTool {
             match outcome.result {
                 Ok(r) => Ok(ToolOutput {
                     content: r.content,
-                    summary: r.summary,
+                    summary: r.summary.into(),
                     subject: None,
                 }),
                 Err(CallError::Invalid(msg)) => Err(ToolError::Invalid(msg)),
@@ -321,7 +321,7 @@ pub async fn call_direct(
             (
                 Ok(DirectCall::Done(ToolOutput {
                     content: r.content,
-                    summary: r.summary,
+                    summary: r.summary.into(),
                     subject: None,
                 })),
                 "success",

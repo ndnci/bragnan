@@ -176,7 +176,7 @@ pub async fn call(
                 .collect();
             (
                 StepStatus::Succeeded,
-                out.summary,
+                out.summary.to_string(),
                 ToolResultRecord {
                     content: text,
                     is_error: false,

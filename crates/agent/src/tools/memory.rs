@@ -247,7 +247,7 @@ static REMEMBER: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     core: true,
 });
 
-fn describe(r: &Remembered) -> (String, String) {
+fn describe(r: &Remembered) -> (String, crate::said::Said) {
     match r {
         Remembered::Created { item } => (
             format!("Saved to memory ({}): {}", item.status, item.content),
@@ -462,7 +462,7 @@ impl Tool for Recall {
             }
             Ok(ToolOutput {
                 content: search::render_for_prompt(&hits),
-                summary: format!("Searched memory: {} result(s).", hits.len()),
+                summary: said!("Searched memory: {n} result(s).", n = hits.len()),
                 subject: None,
             })
         })
@@ -573,7 +573,7 @@ impl Tool for ForgetMemory {
                         .collect::<Vec<_>>()
                         .join("\n")
                 ),
-                summary: format!("Forgot {} memory item(s).", forgotten.len()),
+                summary: said!("Forgot {n} memory item(s).", n = forgotten.len()),
                 subject: None,
             })
         })
@@ -639,7 +639,7 @@ impl Tool for RenameTopic {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("The topic is now called “{}”.", topic.title),
-                summary: format!("Renamed the topic to “{}”.", topic.title),
+                summary: said!("Renamed the topic to “{title}”.", title = topic.title),
                 subject: None,
             })
         })
@@ -774,7 +774,12 @@ impl Tool for SavePerson {
             }
             Ok(ToolOutput {
                 content: format!("{verb} the card of {} ({}).", person.row.name, details.join(", ")),
-                summary: format!("{verb} a contact card."),
+                summary: if verb == "Created" {
+                    "Created a contact card."
+                } else {
+                    "Changed a contact card."
+                }
+                .into(),
                 subject: Subject::new("person", person.row.entity_id),
             })
         })

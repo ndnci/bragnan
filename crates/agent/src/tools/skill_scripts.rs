@@ -213,10 +213,24 @@ impl Tool for RunSkillScript {
                 Err(e) => return Err(e.into()),
             };
             let summary = match r.outcome {
-                Outcome::Exited if r.exit_code == Some(0) => format!("Ran {script} of the skill {name}."),
-                Outcome::Exited => format!("{script} of the skill {name} ended with an error."),
-                Outcome::TimedOut => format!("{script} of the skill {name} stopped at the time limit."),
-                Outcome::Killed => format!("{script} of the skill {name} was stopped by the sandbox."),
+                Outcome::Exited if r.exit_code == Some(0) => {
+                    said!("Ran {script} of the skill {name}.", script = script, name = name)
+                }
+                Outcome::Exited => said!(
+                    "{script} of the skill {name} ended with an error.",
+                    script = script,
+                    name = name
+                ),
+                Outcome::TimedOut => said!(
+                    "{script} of the skill {name} stopped at the time limit.",
+                    script = script,
+                    name = name
+                ),
+                Outcome::Killed => said!(
+                    "{script} of the skill {name} was stopped by the sandbox.",
+                    script = script,
+                    name = name
+                ),
             };
             Ok(ToolOutput {
                 content: format!("{script} of the skill {name}: {}", super::code::describe(&r)),

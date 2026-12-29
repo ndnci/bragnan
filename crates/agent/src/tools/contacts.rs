@@ -83,7 +83,7 @@ fn describe(c: &Card) -> String {
 fn said(content: String, found: usize) -> ToolOutput {
     ToolOutput {
         content,
-        summary: format!("Found {found} contact(s)."),
+        summary: said!("Found {found} contact(s).", found = found),
         subject: None,
     }
 }
