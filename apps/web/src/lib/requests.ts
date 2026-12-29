@@ -1,5 +1,6 @@
 "use client";
 
+import { routeOf } from "./routes";
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import type { CardState } from "@bragnan/client/cards";
 import { unwrap, type Schemas } from "@bragnan/sdk";
@@ -87,6 +88,14 @@ export function useFindRequests() {
   });
 }
 
+/** Looks for anything there is in Bragnan with the assistant: a screen, a setting, or something of the person's. */
+export function useFindAnything() {
+  return useMutation({
+    mutationFn: (question: string) =>
+      unwrap(api.POST("/api/v1/runs/find", { body: { question, everywhere: true } })),
+  });
+}
+
 export interface Fitting {
   id: string;
   title: string;
@@ -106,6 +115,30 @@ export function fittingRequests(text: string): { found: Fitting[]; rest: string 
     );
     if (m) {
       if (!found.some((f) => f.id === m[2])) found.push({ title: m[1]!, id: m[2]!, why: m[3]!.trim() });
+    } else if (line.trim() && !/^\s*[-*]?\s*\[/.test(line)) rest.push(line.trim());
+  }
+  return { found, rest: rest.join("\n") };
+}
+
+export interface FoundPlace {
+  /** An address of the app. */
+  to: string;
+  title: string;
+  why: string;
+}
+
+/**
+ * What the assistant found in all of Bragnan, line by line: `- [title](address): why it fits`. An address that the app
+ * does not have is left out; `rest` is what it said besides.
+ */
+export function foundPlaces(text: string): { found: FoundPlace[]; rest: string } {
+  const found: FoundPlace[] = [];
+  const rest: string[] = [];
+  for (const line of text.split("\n")) {
+    const m = /^\s*(?:[-*]|\d+[.)])?\s*\[(.+?)\]\((\/[^\s)]*)\)\s*[:：–-]?\s*(.*)$/.exec(line);
+    if (m) {
+      const [, title, to, why] = m as unknown as [string, string, string, string];
+      if (routeOf(to) && !found.some((f) => f.to === to)) found.push({ to, title, why: why.trim() });
     } else if (line.trim() && !/^\s*[-*]?\s*\[/.test(line)) rest.push(line.trim());
   }
   return { found, rest: rest.join("\n") };

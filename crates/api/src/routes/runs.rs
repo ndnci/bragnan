@@ -463,7 +463,7 @@ pub async fn create(
             budget_micros: req.budget_micros,
             time_limit_min: req.time_limit_min,
             private: req.private,
-            finding: false,
+            finding: None,
             arranging: None,
             notes: None,
             introduction: req.introduction,

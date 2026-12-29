@@ -15,6 +15,7 @@ const AT_ONCE: Record<string, [number, string]> = {
   "components/Header.tsx": [2, "signs out of this device"],
   "components/Inbox.tsx": [1, "puts a notification away"],
   "components/Presence.tsx": [1, "stops an answer being written"],
+  "components/Search.tsx": [1, "stops a search nobody waits for any more"],
   "components/composer/ModelChip.tsx": [1, "back to the default model"],
   "components/composer/ModelPicker.tsx": [1, "back to the default model"],
   "components/run/Proposal.tsx": [1, "says no to a proposal: nothing changes"],
@@ -23,6 +24,10 @@ const AT_ONCE: Record<string, [number, string]> = {
   "components/panels/ComputersSettings.tsx": [1, "a code nobody used, thrown away when the window closes"],
   "components/panels/DevicePairing.tsx": [1, "a code nobody used, thrown away when the window closes"],
   "components/panels/EmbeddingsSettings.tsx": [1, "its own window asks first"],
+  "components/panels/FeatureWishes.tsx": [
+    1,
+    "says no to a request: nothing changes, and it can be asked again",
+  ],
   "components/panels/ImportSsh.tsx": [1, "a key nobody used, thrown away for the one of the other way"],
   "components/panels/McpProposal.tsx": [1, "says no to a proposal: nothing changes"],
   "components/panels/MyAddresses.tsx": [1, "its own window asks first"],

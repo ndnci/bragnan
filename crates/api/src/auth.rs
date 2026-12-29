@@ -73,6 +73,7 @@ impl FromRequestParts<AppState> for Authed {
             .get::<MatchedPath>()
             .ok_or_else(Error::forbidden)?;
         access::needs(&parts.method, template.as_str()).check(ctx.capabilities)?;
+        access::offered(&parts.method, template.as_str(), &state.cfg.features)?;
         Ok(Authed(ctx))
     }
 }

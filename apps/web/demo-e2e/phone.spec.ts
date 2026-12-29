@@ -30,6 +30,9 @@ test.describe("on a phone", () => {
     await dialog.getByRole("button", { name: "All sections" }).tap();
     await expect(list).toBeVisible();
     expect(path(page)).toBe("/account");
+    // Where one was is unfolded; the pages of another entry come with a press on it.
+    await expect(list.getByRole("button", { name: "Voice", exact: true })).toBeVisible();
+    await list.getByRole("button", { name: /^Security and devices/ }).tap();
     await list.getByRole("button", { name: "Security", exact: true }).tap();
     await expect(list).toHaveCount(0);
     await page.goBack();

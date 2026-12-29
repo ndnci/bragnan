@@ -88,6 +88,7 @@ export const menu = (adrs: Item[]): Item[] => [
     page("Bragnan in other programs", "/operations/openai-address"),
   ]),
   section("Control and privacy", [
+    page("The features you use", "/guide/choosing-features"),
     page("Autonomy", "/guide/autonomy"),
     page("Your own checks", "/guide/checks"),
     page("Ways out", "/guide/ways-out"),

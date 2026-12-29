@@ -4467,6 +4467,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/features": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Everything Bragnan can do here, on or off, for anybody who is signed in. */
+        get: operations["listFeatures"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/features/{id}/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Asks those whose role covers it to turn a feature on, or off when it is on: they are notified, and the person is told
+         *     of the answer. 409 for what is on and is only turned off on a screen of its own.
+         */
+        post: operations["askForFeature"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files": {
         parameters: {
             query?: never;
@@ -8768,7 +8805,8 @@ export interface paths {
         put?: never;
         /**
          * Looks for past requests with the assistant: a request of its own, private, that can only search and whose
-         *     answer is a list, one line per request: `- [title](/requests/ID): why it fits`. Follow it, stop it and
+         *     answer is a list, one line per request: `- [title](/requests/ID): why it fits`. With `everywhere`, each line gives
+         *     the address of a screen of the app, or of something the person has in it. Follow it, stop it and
          *     pay for it as for any other; it is in no list, and deleted like private requests are.
          */
         post: operations["findRequests"];
@@ -16036,7 +16074,7 @@ export interface components {
          * @description Why a feature is not turned on or off from the list.
          * @enum {string}
          */
-        FeatureFixed: "elsewhere" | "no_sandbox" | "not_offered" | "server" | "role";
+        FeatureFixed: "elsewhere" | "no_sandbox" | "not_offered" | "server" | "role" | "in_use";
         /** @description A request to the administrators. */
         FeatureRequest: {
             /** Format: date-time */
@@ -16049,6 +16087,10 @@ export interface components {
             /** Format: uuid */
             user_id: string;
             user_name: string;
+        };
+        FeatureWish: {
+            /** @description What it is for, at most 500 characters. */
+            note?: string;
         };
         FetchAgentImportRemote: {
             /** @description The host key fingerprint the person confirmed (`SHA256:…`). */
@@ -16358,7 +16400,12 @@ export interface components {
             version: number;
         };
         FindRequestsRequest: {
-            /** @description What the person remembers of the request, in their own words. */
+            /**
+             * @description Look in all of Bragnan, not only among the past requests: its screens and settings, tasks, files, tables,
+             *     automations, memory.
+             */
+            everywhere?: boolean;
+            /** @description What the person looks for, in their own words. */
             question: string;
         };
         Folder: {
@@ -19479,6 +19526,27 @@ export interface components {
             /** @description Where to send the browser. */
             url: string;
         };
+        /** @description A feature as everybody sees it (ADR-0238): what this instance offers, and what it could. */
+        OfferedFeature: {
+            /** @description Whether the person can ask the administrators to change it: to turn it on, or off when it is on. */
+            askable: boolean;
+            /**
+             * Format: date-time
+             * @description When the person asked the administrators to change it, while nobody answered.
+             */
+            asked_at?: string | null;
+            /** @description It could not be tried for real by those who made it. */
+            experimental: boolean;
+            /** @description The part of the list it is in. */
+            group: string;
+            /** @description One of `contracts/features.json`. */
+            id: string;
+            /** @description It has screens in the person's menus, which they may hide (`preferences.hidden_features`). */
+            menus: boolean;
+            on: boolean;
+            /** @description It opens a way in, or lets something out. */
+            sensitive: boolean;
+        };
         OidcLinkRequest: {
             /** @description The account password: linking adds a way to sign in. */
             password: string;
@@ -20210,6 +20278,8 @@ export interface components {
             health_online: boolean;
             /** @description The helpers of one request tell each other what they find. */
             helpers_talk: boolean;
+            /** @description The features whose screens are out of this person's own menus: ids of `GET /features`. */
+            hidden_features: string[];
             /** @description What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most. */
             hidden_words: string[];
             /** @description Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197). */
@@ -24114,6 +24184,8 @@ export interface components {
             header?: string[] | null;
             health_online?: boolean | null;
             helpers_talk?: boolean | null;
+            /** @description The features whose screens are out of this person's own menus. */
+            hidden_features?: string[] | null;
             /** @description The whole list, empty for none; 2 to 80 characters each. */
             hidden_words?: string[] | null;
             hide_personal?: boolean | null;
@@ -36554,6 +36626,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FeatureRequest"][];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listFeatures: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfferedFeature"][];
+                };
+            };
+        };
+    };
+    askForFeature: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeatureWish"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfferedFeature"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
             409: {

@@ -135,7 +135,8 @@ export function Badge({
 }: {
   children: ReactNode;
   icon?: ComponentProps<typeof Icon>["name"];
-  tone: "danger" | "warn" | "ok";
+  /** `muted` for a state that asks for nothing. */
+  tone: "danger" | "warn" | "ok" | "muted";
 }) {
   const t = useTheme();
   return (
@@ -162,6 +163,7 @@ export function Button({
   disabled,
   expanded,
   accessibilityLabel,
+  accessibilityHint,
 }: {
   label: string;
   onPress: () => void;
@@ -173,6 +175,8 @@ export function Button({
   /** Whether what it shows or puts away is in sight. */
   expanded?: boolean;
   accessibilityLabel?: string;
+  /** What it does, read after its name. */
+  accessibilityHint?: string;
 }) {
   const t = useTheme();
   const off = disabled || busy;
@@ -183,6 +187,7 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: !!off, busy: !!busy, expanded }}
       disabled={off}
       onPress={onPress}

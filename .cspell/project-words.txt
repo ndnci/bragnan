@@ -51,6 +51,7 @@ appwidget
 appleid
 aresample
 asimd
+askable
 aspf
 ASPSP
 aspsp

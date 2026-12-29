@@ -362,7 +362,11 @@
       "waysOut": "Internet-reitit",
       "sharedWaysOut": "Internet-reitit",
       "support": "Tuki",
-      "brief": "Aamukatsaus"
+      "brief": "Aamukatsaus",
+      "home": "Aloitusnäyttö",
+      "offered": "Ominaisuudet",
+      "overview": "Yleiskatsaus",
+      "directory": "Yrityshakemisto"
     },
     "appearance": "Ulkoasu",
     "theme": "Teema",
@@ -975,7 +979,8 @@
     "sections": {
       "all": "Kaikki osiot",
       "search": "Etsi asetusta",
-      "none": "Yksikään asetus ei täsmää."
+      "none": "Yksikään asetus ei täsmää.",
+      "trail": "Missä olet"
     },
     "sandbox": {
       "title": "Koodihiekkalaatikko",
@@ -1164,8 +1169,10 @@
       "accounts": "Ihmiset ja säännöt",
       "intelligence": "Älykkyys",
       "integrations": "Integraatiot",
-      "addresses": "Verkkotunnukset ja sähköposti",
-      "server": "Palvelin"
+      "server": "Palvelin",
+      "data": "Tietosi",
+      "help": "Ohje",
+      "rules": "Säännöt"
     },
     "scope": {
       "account": {
@@ -1491,6 +1498,30 @@
     "stepsOpen": {
       "label": "Vaiheet vastausten yläpuolella",
       "help": "Mitä Bragnan teki pyynnön eteen, pysyy auki vastauksen yläosassa, kun se on valmis."
+    },
+    "pages": {
+      "profile": "Profiili ja aloitusnäyttö",
+      "security": "Turvallisuus ja laitteet",
+      "models": "Mallit ja ääni",
+      "workshop": "Verstas ja koulutus",
+      "mine": "Omat tilini",
+      "notifications": "Keskustelut ja ilmoitukset",
+      "apis": "API:t ja muut sovellukset",
+      "storage": "Tallennustila ja pilvitallennustilat",
+      "import": "Tuonti ja varmuuskopiot",
+      "members": "Jäsenet ja roolit",
+      "limits": "Kaikki rajat",
+      "intelligence": "Mallit ja muisti",
+      "apps": "Sovellukset ja paketit",
+      "services": "Palvelut ja keskustelusovellukset",
+      "domains": "Verkkotunnukset ja sähköposti",
+      "server": "Palvelin ja verkko"
+    },
+    "off": {
+      "title": "Täällä {name} on poistettu käytöstä",
+      "body": "Tämä Bragnan osaa sen, mutta kukaan ei ole ottanut sitä käyttöön. Voit pyytää sitä Ominaisuudet-osiossa ja kertoa, miksi tarvitset sitä.",
+      "admin": "Kukaan ei ole vielä ottanut sitä käyttöön tässä Bragnanissa. Voit tehdä sen Ominaisuudet-osiossa.",
+      "open": "Avaa Ominaisuudet"
     }
   },
   "subscription": {
@@ -5548,7 +5579,16 @@
       "account": "Oma Bragnan",
       "admin": "Hallinta"
     },
-    "topic": "Aihe: {title}"
+    "topic": "Aihe: {title}",
+    "ask": {
+      "label": "Hae Bragnanilla",
+      "words": "Hae ”{words}” Bragnanilla",
+      "about": "Etkö tiedä, mitä se on nimeltään? Sano se omin sanoin, esimerkiksi ”ei viestejä yöllä”. Bragnan etsii näytöistä, asetuksista ja siitä, mitä sinulla on täällä. Se käyttää malliasi, kuten mitä tahansa muuta pyyntöä.",
+      "off": "Mallia ei ole vielä yhdistetty, joten Bragnan ei voi etsiä puolestasi. Yllä olevat tulokset eivät tarvitse mallia.",
+      "found": "Bragnanin löytämät",
+      "working": "Bragnan etsii kaikkialta…",
+      "none": "Bragnan ei löytänyt mitään sopivaa."
+    }
   },
   "activity": {
     "search": "Hae suorituksia",
@@ -11605,7 +11645,22 @@
     "roleGiven": "{name} on nyt roolissa {role}.",
     "sameRole": "Valitse ensin toinen rooli.",
     "notYourRole": "Et voi muuttaa omaa rooliasi.",
-    "aboveYou": "Tämä henkilö voi tehdä enemmän kuin sinä: jonkun samassa tai korkeammassa roolissa on tehtävä se."
+    "aboveYou": "Tämä henkilö voi tehdä enemmän kuin sinä: jonkun samassa tai korkeammassa roolissa on tehtävä se.",
+    "overview": {
+      "title": "Mitä olet yhdistänyt",
+      "intro": "Bragnan käyttää vain sitä, minkä yhdistät täällä, eikä kukaan muu näe sitä. Valitse tilityyppi lisätäksesi tilin, muuttaaksesi sitä tai poistaaksesi sen.",
+      "count": "{count, plural, one {# yhdistetty} other {# yhdistettyä}}",
+      "about": {
+        "email": "Lue, lajittele ja kirjoita viestejäsi",
+        "addresses": "Omat sähköpostiosoitteesi täällä",
+        "calendars": "Näe ja suunnittele tapahtumiasi",
+        "contacts": "Etsi jonkun osoite",
+        "github": "Lue ja muokkaa koodia",
+        "bank": "Lue saldosi ja maksusi",
+        "healthData": "Askeleet, uni, syke ja muuta",
+        "connections": "Jokainen Bragnanin tallentama kirjautuminen toiseen palveluun"
+      }
+    }
   },
   "directory": {
     "title": "Yrityshakemisto",
@@ -14291,6 +14346,72 @@
         "value_on": "Päällä: ihmiset voivat lisätä ulkopuolisia agentteja",
         "value_off": "Pois: kukaan ei voi lisätä uutta, eikä aiemmin lisättyjä käytetä"
       },
+      "feature_computers": {
+        "name": "Omat tietokoneeni",
+        "about": "Ihmiset yhdistävät omat tietokoneensa, ja Bragnan lukee tiedostoja niissä, muuttaa niitä ja käynnistää ohjelmia kysyttyään heiltä ensin. Pois päältä: mihinkään tietokoneeseen ei oteta yhteyttä.",
+        "value_on": "Päällä: ihmiset voivat yhdistää tietokoneensa",
+        "value_off": "Pois: tietokonetta ei ole yhdistetty eikä siihen oteta yhteyttä"
+      },
+      "feature_chats": {
+        "name": "Chat-sovellukset",
+        "about": "Ihmiset puhuvat Bragnanille WhatsAppista, Telegramista, Discordista ja muista, kun olet määrittänyt nämä sovellukset, ja heille kerrotaan asioita siellä. Pois päältä: kukaan ei saa vastausta siellä.",
+        "value_on": "Päällä: ihmiset voivat puhua Bragnanille chat-sovelluksesta",
+        "value_off": "Pois: chat-sovelluksessa ei lueta eikä lähetetä mitään"
+      },
+      "feature_drives": {
+        "name": "Pilvitallennustilat",
+        "about": "Ihmiset yhdistävät Google Drivensa, OneDrivensa, Dropboxinsa ja muut, ja Bragnan löytää, lukee ja tallentaa tiedostoja sinne. Jokainen yhdistää omansa.",
+        "value_on": "Päällä: ihmiset voivat yhdistää pilvitallennustilansa",
+        "value_off": "Pois: pilvitallennustilaa ei yhdistetä eikä lueta"
+      },
+      "feature_ways_out": {
+        "name": "Ulosmenot",
+        "about": "Bragnan tavoittaa joitakin sivustoja toisesta osoitteesta kuin palvelimen: VPN:n, välityspalvelimen tai kodin kautta. Hyödyllistä, kun sivustot hylkäävät palvelimet.",
+        "value_on": "Päällä: ihmiset voivat lisätä omat ulosmenonsa",
+        "value_off": "Pois: kaikki lähtee palvelimen osoitteesta"
+      },
+      "feature_local_models": {
+        "name": "Mallit tällä palvelimella",
+        "about": "Mallit ajetaan omalla laitteistollasi: se, mitä ihmiset kirjoittavat, ei koskaan poistu sieltä. Se vaatii muistia ja osan palvelimesta asennusta varten.",
+        "value_on": "Päällä: niiden näyttö on Hallinnassa",
+        "value_off": "Pois: käytetään vain verkkopalveluiden malleja"
+      },
+      "feature_science_kits": {
+        "name": "Tiedepaketit",
+        "about": "Ohjelmistoja laskentaan, tilastotieteeseen, kemiaan, karttoihin ja muuhun, valmiina jokaisen verstaassa. Jokainen paketti vie tilaa levyltä.",
+        "value_on": "Päällä: paketteja voi asentaa",
+        "value_off": "Pois: paketteja ei tarjota"
+      },
+      "feature_training": {
+        "name": "Koulutus",
+        "about": "Ihmiset kouluttavat omia pieniä mallejaan taulukolla luvun ennustamiseen tai esimerkeillä tehtävän opettamiseen. Se vaatii palvelimelta paljon.",
+        "value_on": "Päällä: ihmiset voivat kouluttaa malleja",
+        "value_off": "Pois: kukaan ei kouluta mallia"
+      },
+      "feature_github": {
+        "name": "GitHub",
+        "about": "Bragnan lukee koodivarastoja, jotka ihmiset sallivat, kommentoi ja ehdottaa muutoksia heidän hyväksyttävikseen.",
+        "value_on": "Päällä: ihmiset voivat yhdistää GitHubin",
+        "value_off": "Pois: GitHubia ei ole yhdistetty"
+      },
+      "feature_virtual_cards": {
+        "name": "Virtuaalikortit",
+        "about": "Maksua varten Bragnan tekee kortin, jolla on raja pankissa tai palvelussa, jonka henkilö on yhdistänyt. Henkilö hyväksyy jokaisen.",
+        "value_on": "Päällä: ihmiset voivat yhdistää korttipalvelun",
+        "value_off": "Pois: korttia ei tehdä"
+      },
+      "feature_single_sign_on": {
+        "name": "Kertakirjautuminen",
+        "about": "Ihmiset kirjautuvat yrityksensä tai koulunsa tilillä tässä säilytetyn salasanan sijaan. Yhdistät palvelun, joka tuntee heidät.",
+        "value_on": "Päällä: sen näyttö on Hallinnassa",
+        "value_off": "Pois: ihmiset kirjautuvat salasanallaan tai pääsyavaimellaan"
+      },
+      "feature_custom_roles": {
+        "name": "Omat roolit",
+        "about": "Bragnanin mukana tulee kuusi roolia omistajasta vieraaseen. Tällä voit luoda muita rooleja ja valita, mitä kukin saa tehdä.",
+        "value_on": "Päällä: voit luoda rooleja",
+        "value_off": "Pois: annetaan vain Bragnanin mukana tulevat roolit"
+      },
       "feature_self_check": {
         "name": "Tarkistaminen ennen vastaamista",
         "about": "Ihmiset voivat pyytää Bragnania käymään vastauksensa läpi kohta kohdalta sen suhteen, mitä he pyysivät, ja korjaamaan sen ennen kuin he näkevät sen. Se ehdottaa tätä itse, kun pyynnössä on monia ehtoja. Jokainen tarkistus käyttää mallia uudelleen, enintään {$answerCorrections} korjausta.",
@@ -14738,7 +14859,8 @@
       "no_sandbox": "Se tarvitsee koodihiekkalaatikon, jota tällä palvelimella ei vielä ole.",
       "not_offered": "Tämän palvelimen koodihiekkalaatikko ei vielä tarjoa sitä.",
       "server": "Kuka tahansa tätä palvelinta ylläpitää päättää siitä.",
-      "role": "Roolisi ei salli sinun muuttaa sitä."
+      "role": "Roolisi ei salli sinun muuttaa sitä.",
+      "in_use": "Jokin käyttää sitä nyt, ja se lakkaisi toimimasta. Poista se ensin omalla näytöllään ja poista sitten tämä käytöstä."
     },
     "voice": {
       "name": "Puhe tällä palvelimella",
@@ -14747,6 +14869,19 @@
     "openai_api": {
       "how": "Valitse ohjelmassa ”OpenAI-yhteensopiva” palvelu ja anna sitten tämä osoite, malli {model} ja API-tunnus.",
       "token": "Luo API-tunnus"
+    },
+    "wishes": {
+      "title": "Ihmiset pyysivät tätä",
+      "intro": "Vastauksesi menee kaikille, jotka pyysivät. Se, minkä hyväksyt, muuttuu kaikkien kohdalla täällä.",
+      "someone": "Joku",
+      "accept": "Kytke päälle kaikille",
+      "acceptInfo": "Se ilmestyy heti kaikkien valikoihin, ja pyytäneille kerrotaan.",
+      "decline": "Hylkää",
+      "declineInfo": "Mikään ei muutu, ja pyytäneille kerrotaan. He voivat pyytää uudelleen myöhemmin.",
+      "declined": "Hylätty: {name}. Pyytäneille kerrotaan.",
+      "setUpInfo": "Sillä ei ole kytkintä: se määritetään omalla näytöllään, joka avautuu tästä.",
+      "acceptOff": "Poista käytöstä kaikilta",
+      "acceptOffInfo": "Poistaa sen käytöstä kaikilta nyt ja kertoo pyytäneille. Se, mitä ihmiset ovat tehneet sillä, säilytetään."
     }
   },
   "kits": {
@@ -16044,6 +16179,40 @@
       "martial_arts": "Kamppailulajit",
       "other": "Muu harjoitus"
     }
+  },
+  "offered": {
+    "title": "Mitä Bragnan voi tehdä puolestasi",
+    "intro": "Kaikki, mitä tämä Bragnan tarjoaa, ja mitä se voisi tarjota. Piilota se, mitä et käytä, ja pyydä sitä, mikä on pois päältä.",
+    "introAdmin": "Kaikki, mitä tämä Bragnan tarjoaa, ja mitä se voisi tarjota. Piilota se, mitä et käytä: se muuttaa vain omia valikkojasi.",
+    "switches": "Kytke päälle kaikille tai poista käytöstä kaikilta.",
+    "switchesInfo": "Avaa Hallinnan, jossa jokaisella ominaisuudella on oma kytkimensä. Siellä tehdyt muutokset koskevat kaikkia.",
+    "on": "Päällä",
+    "onInfo": "Voit käyttää sitä nyt.",
+    "off": "Pois",
+    "offInfo": "Kukaan ei voi käyttää sitä täällä, ennen kuin ylläpitäjä kytkee sen päälle.",
+    "hidden": "Piilotettu sinulta",
+    "hiddenInfo": "Se toimii, mutta sen näkymät on poistettu valikoistasi. Kukaan muu ei saa tästä muutosta.",
+    "asked": "Pyydetty",
+    "askedInfo": "Pyysit sitä {when}. Sinulle kerrotaan heti, kun ylläpitäjä vastaa.",
+    "hide": "Piilota",
+    "hideInfo": "Poistaa sen näkymät valikoistasi vain sinulta. Se toimii edelleen eikä mitään poisteta: voit näyttää sen uudelleen täällä.",
+    "show": "Näytä",
+    "showInfo": "Palauttaa sen näkymät takaisin valikoihisi.",
+    "ask": "Pyydä sitä",
+    "askInfo": "Lähettää pyynnön ylläpitäjille, halutessasi perusteluinesi. Mikään ei muutu ennen kuin he vastaavat.",
+    "turnOn": "Kytke päälle",
+    "turnOnInfo": "Avaa Ylläpidon, jossa voit kytkeä sen päälle kaikille.",
+    "why": "Miksi tarvitset sitä?",
+    "whyHelp": "Valinnainen. Ylläpitäjät lukevat sen ennen päätöstään.",
+    "send": "Lähetä pyyntö",
+    "sendInfo": "Ylläpitäjille kerrotaan nyt, ja sinulle kerrotaan heidän vastauksestaan.",
+    "sent": "Pyydetty: {name}. Sinulle kerrotaan vastauksesta.",
+    "askOff": "Pyydä sen poistamista käytöstä",
+    "askOffInfo": "Lähettää ylläpitäjille pyynnön poistaa se käytöstä kaikilta, halutessasi perusteluinesi. Jos haluat poistaa sen vain omista valikoistasi, piilota se.",
+    "askedOff": "Pyydetty poistettavaksi käytöstä",
+    "askedOffInfo": "Pyysit sen poistamista käytöstä {when}. Sinulle kerrotaan heti, kun ylläpitäjä vastaa.",
+    "whyOff": "Miksi se pitäisi poistaa käytöstä?",
+    "sentOff": "Pyydetty poistettavaksi käytöstä: {name}. Sinulle kerrotaan vastauksesta."
   },
   "tips": {
     "habit": {

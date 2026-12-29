@@ -362,7 +362,11 @@
       "waysOut": "İnternet çıkışları",
       "sharedWaysOut": "İnternet çıkışları",
       "support": "Destek",
-      "brief": "Sabah özeti"
+      "brief": "Sabah özeti",
+      "home": "Ana ekran",
+      "offered": "Özellikler",
+      "overview": "Genel bakış",
+      "directory": "Şirket dizini"
     },
     "appearance": "Görünüm",
     "theme": "Tema",
@@ -975,7 +979,8 @@
     "sections": {
       "all": "Tüm bölümler",
       "search": "Bir ayar ara",
-      "none": "Eşleşen ayar yok."
+      "none": "Eşleşen ayar yok.",
+      "trail": "Bulunduğunuz yer"
     },
     "sandbox": {
       "title": "Kod kum havuzu",
@@ -1164,8 +1169,10 @@
       "accounts": "Kişiler ve kurallar",
       "intelligence": "Zeka",
       "integrations": "Entegrasyonlar",
-      "addresses": "Alan adları ve e-posta",
-      "server": "Sunucu"
+      "server": "Sunucu",
+      "data": "Verileriniz",
+      "help": "Yardım",
+      "rules": "Kurallar"
     },
     "scope": {
       "account": {
@@ -1491,6 +1498,30 @@
     "stepsOpen": {
       "label": "Yanıtların üstünde adımlar",
       "help": "Bragnan'ın bir istek için yaptıkları, iş bittiğinde yanıtın üst kısmında açık kalır."
+    },
+    "pages": {
+      "profile": "Profil ve ana ekran",
+      "security": "Güvenlik ve cihazlar",
+      "models": "Modeller ve ses",
+      "workshop": "Atölye ve eğitim",
+      "mine": "Hesaplarım",
+      "notifications": "Sohbetler ve bildirimler",
+      "apis": "API'ler ve diğer uygulamalar",
+      "storage": "Depolama ve çevrimiçi depolama",
+      "import": "İçe aktarma ve yedeklemeler",
+      "members": "Üyeler ve roller",
+      "limits": "Tüm sınırlar",
+      "intelligence": "Modeller ve bellek",
+      "apps": "Uygulamalar ve kitler",
+      "services": "Hizmetler ve sohbet uygulamaları",
+      "domains": "Alan adları ve e-posta",
+      "server": "Sunucu ve ağ"
+    },
+    "off": {
+      "title": "{name} burada kapalı",
+      "body": "Bu Bragnan bunu yapabilir, ancak kimse bunu açmadı. Özellikler bölümünde bunu isteyebilir ve neden ihtiyacınız olduğunu söyleyebilirsiniz.",
+      "admin": "Bu Bragnan'da henüz kimse bunu açmadı. Bunu Özellikler bölümünde yapabilirsiniz.",
+      "open": "Özellikleri aç"
     }
   },
   "subscription": {
@@ -5548,7 +5579,16 @@
       "account": "Bragnan'ım",
       "admin": "Yönetim"
     },
-    "topic": "Konu: {title}"
+    "topic": "Konu: {title}",
+    "ask": {
+      "label": "Bragnan ile ara",
+      "words": "“{words}” için Bragnan ile ara",
+      "about": "Adını bilmiyor musunuz? Kendi kelimelerinizle söyleyin, örneğin “geceleri mesaj yok”. Bragnan ekranlarda, ayarlarda ve burada bulunanlarda arar. Diğer tüm istekler gibi sizin modelinizi kullanır.",
+      "off": "Henüz bir model bağlı değil, bu yüzden Bragnan sizin için arama yapamaz. Yukarıdaki sonuçların hiçbiri model gerektirmez.",
+      "found": "Bragnan tarafından bulundu",
+      "working": "Bragnan her yerde arıyor…",
+      "none": "Bragnan uygun bir şey bulamadı."
+    }
   },
   "activity": {
     "search": "Çalıştırmaları ara",
@@ -11605,7 +11645,22 @@
     "roleGiven": "{name} artık {role} rolüne sahip.",
     "sameRole": "Önce başka bir rol seçin.",
     "notYourRole": "Kendi rolünüzü değiştiremezsiniz.",
-    "aboveYou": "Bu kişi sizden daha fazlasını yapabiliyor: aynı veya daha yüksek bir role sahip birinin yapması gerekir."
+    "aboveYou": "Bu kişi sizden daha fazlasını yapabiliyor: aynı veya daha yüksek bir role sahip birinin yapması gerekir.",
+    "overview": {
+      "title": "Bağladıklarınız",
+      "intro": "Bragnan yalnızca burada bağladıklarınızı kullanır ve başka kimse görmez. Bir hesap eklemek, değiştirmek veya kaldırmak için bir hesap türü seçin.",
+      "count": "{count, plural, one {# bağlı} other {# bağlı}}",
+      "about": {
+        "email": "Mesajlarınızı okuyun, sıralayın ve yazın",
+        "addresses": "Burada kendi e-posta adresleriniz",
+        "calendars": "Etkinliklerinizi görün ve planlayın",
+        "contacts": "Birinin adresini bulun",
+        "github": "Kodu okuyun ve değiştirin",
+        "bank": "Bakiyelerinizi ve ödemelerinizi okuyun",
+        "healthData": "Adım sayısı, uyku, kalp atış hızı ve daha fazlası",
+        "connections": "Bragnan'ın başka bir hizmette tuttuğu her oturum açma"
+      }
+    }
   },
   "directory": {
     "title": "Şirket dizini",
@@ -14291,6 +14346,72 @@
         "value_on": "Açık: kişiler dışarıdan ajan ekleyebilir",
         "value_off": "Kapalı: kimse bir tane ekleyemez ve daha önce eklenenler kullanılmaz"
       },
+      "feature_computers": {
+        "name": "Bilgisayarlarım",
+        "about": "İnsanlar kendi bilgisayarlarını bağlar ve Bragnan oradaki dosyaları okur, değiştirir ve onlara sorduktan sonra programları başlatır. Kapalıyken hiçbir bilgisayara erişilmez.",
+        "value_on": "Açık: insanlar bilgisayarlarını bağlayabilir",
+        "value_off": "Kapalı: hiçbir bilgisayar bağlı değil ve hiçbirine erişilmiyor"
+      },
+      "feature_chats": {
+        "name": "Sohbet uygulamaları",
+        "about": "İnsanlar bu uygulamaları kurduğunuzda WhatsApp, Telegram, Discord ve diğerlerinden Bragnan ile konuşur ve orada bilgilendirilir. Kapalıyken orada kimseye yanıt verilmez.",
+        "value_on": "Açık: insanlar bir sohbet uygulamasından Bragnan ile konuşabilir",
+        "value_off": "Kapalı: bir sohbet uygulamasında hiçbir şey okunmaz ve gönderilmez"
+      },
+      "feature_drives": {
+        "name": "Çevrimiçi depolama",
+        "about": "İnsanlar Google Drive, OneDrive, Dropbox ve diğerlerini bağlar; Bragnan orada dosya bulur, okur ve koyar. Herkes kendi çevrimiçi depolamasını bağlar.",
+        "value_on": "Açık: insanlar çevrimiçi depolamalarını bağlayabilir",
+        "value_off": "Kapalı: hiçbir çevrimiçi depolama bağlanmaz ve okunmaz"
+      },
+      "feature_ways_out": {
+        "name": "Çıkış yolları",
+        "about": "Bragnan bazı sitelere sunucunun adresinden farklı bir adresten ulaşır: bir VPN, bir vekil sunucu veya bir ev. Siteler sunucuları reddettiğinde işe yarar.",
+        "value_on": "Açık: insanlar kendi çıkış yollarını ekleyebilir",
+        "value_off": "Kapalı: her şey sunucunun adresinden çıkar"
+      },
+      "feature_local_models": {
+        "name": "Bu sunucudaki modeller",
+        "about": "Modeller kendi donanımınızda çalışır: insanların yazdıkları oradan asla çıkmaz. Bellek ve kurulum için sunucunun bir bölümünü ister.",
+        "value_on": "Açık: ekranı Yönetim'de bulunur",
+        "value_off": "Kapalı: yalnızca çevrimiçi hizmetlerin modelleri kullanılır"
+      },
+      "feature_science_kits": {
+        "name": "Bilim kitleri",
+        "about": "Hesaplama, istatistik, kimya, haritalar ve daha fazlası için yazılımlar, herkesin atölyesinde hazır. Her kit diskte yer kaplar.",
+        "value_on": "Açık: kitler kurulabilir",
+        "value_off": "Kapalı: hiçbir kit sunulmaz"
+      },
+      "feature_training": {
+        "name": "Eğitim",
+        "about": "İnsanlar bir rakamı öngörmek için bir tablo üzerinde veya bir görevi öğretmek için örnekler üzerinde kendi küçük modellerini eğitir. Sunucudan çok şey ister.",
+        "value_on": "Açık: insanlar model eğitebilir",
+        "value_off": "Kapalı: kimse model eğitmez"
+      },
+      "feature_github": {
+        "name": "GitHub",
+        "about": "Bragnan insanların izin verdiği kod depolarını okur, yorum yapar ve onaylamaları için değişiklik önerir.",
+        "value_on": "Açık: insanlar GitHub'ı bağlayabilir",
+        "value_off": "Kapalı: GitHub bağlı değil"
+      },
+      "feature_virtual_cards": {
+        "name": "Sanal kartlar",
+        "about": "Bir ödeme için Bragnan, bir kişinin bağladığı bankada veya hizmette limitli bir kart oluşturur. Kişi her birini onaylar.",
+        "value_on": "Açık: insanlar bir kart hizmeti bağlayabilir",
+        "value_off": "Kapalı: hiçbir kart oluşturulmaz"
+      },
+      "feature_single_sign_on": {
+        "name": "Tek oturum açma",
+        "about": "İnsanlar burada tutulan bir parola yerine şirketlerinin veya okullarının hesabıyla oturum açar. Onları tanıyan hizmeti siz bağlarsınız.",
+        "value_on": "Açık: ekranı Yönetim'de bulunur",
+        "value_off": "Kapalı: insanlar parolalarıyla veya bir geçiş anahtarıyla oturum açar"
+      },
+      "feature_custom_roles": {
+        "name": "Kendi rolleriniz",
+        "about": "Bragnan ile sahipten misafire kadar altı rol gelir. Bununla başka roller oluşturursunuz ve her birinin ne yapabileceğini seçersiniz.",
+        "value_on": "Açık: rol oluşturabilirsiniz",
+        "value_off": "Kapalı: yalnızca Bragnan ile gelen roller verilir"
+      },
       "feature_self_check": {
         "name": "Yanıtlamadan önce kontrol etme",
         "about": "İnsanlar Bragnan'dan yanıtını istedikleriyle madde madde karşılaştırmasını ve görmeden önce düzeltmesini isteyebilir. Bir istekte çok sayıda koşul olduğunda bunu kendisi önerir. Her kontrol modeli yeniden kullanır, en fazla {$answerCorrections} düzeltme yapılır.",
@@ -14738,7 +14859,8 @@
       "no_sandbox": "Bu sunucuda henüz bulunmayan kod kum havuzuna ihtiyaç duyar.",
       "not_offered": "Bu sunucunun kod kum havuzu henüz bunu sunmuyor.",
       "server": "Bu sunucuyu kim yönetiyorsa o karar verir.",
-      "role": "Rolünüz bunu değiştirmenize izin vermiyor."
+      "role": "Rolünüz bunu değiştirmenize izin vermiyor.",
+      "in_use": "Şu anda bunu bir şey kullanıyor; kapatırsanız çalışmayı durdurur. Önce kendi ekranından kaldırın, sonra bunu kapatın."
     },
     "voice": {
       "name": "Bu sunucuda konuşma",
@@ -14747,6 +14869,19 @@
     "openai_api": {
       "how": "Programda, “OpenAI uyumlu” bir hizmet seçin, ardından bu adresi, {model} modelini ve bir API belirtecini verin.",
       "token": "API belirteci oluştur"
+    },
+    "wishes": {
+      "title": "İnsanlar bunu istedi",
+      "intro": "Yanıtınız isteyen herkese gider. Kabul ettikleriniz burada herkes için geçerli olur.",
+      "someone": "Birisi",
+      "accept": "Herkes için aç",
+      "acceptInfo": "Hemen herkesin menülerinde görünür ve isteyenlere bildirilir.",
+      "decline": "Reddet",
+      "declineInfo": "Hiçbir şey değişmez ve isteyenlere bildirilir. Daha sonra tekrar isteyebilirler.",
+      "declined": "Reddedildi: {name}. İsteyenlere bildirildi.",
+      "setUpInfo": "Anahtarı yok: kendi ekranında ayarlanır, o ekran burada açılır.",
+      "acceptOff": "Herkes için kapat",
+      "acceptOffInfo": "Şimdi herkes için kapatır ve isteyenlere bildirir. Bununla yapılanlar korunur."
     }
   },
   "kits": {
@@ -16044,6 +16179,40 @@
       "martial_arts": "Dövüş sanatları",
       "other": "Diğer egzersiz"
     }
+  },
+  "offered": {
+    "title": "Bragnan sizin için neler yapabilir",
+    "intro": "Bu Bragnan'ın sunduğu her şey ve sunabilecekleri. Kullanmadıklarınızı gizleyin ve kapalı olanları isteyin.",
+    "introAdmin": "Bu Bragnan'ın sunduğu her şey ve sunabilecekleri. Kullanmadıklarınızı gizleyin: yalnızca kendi menülerinizi değiştirir.",
+    "switches": "Herkes için aç veya kapat",
+    "switchesInfo": "Her özelliğin kendi anahtarının bulunduğu Yönetim'i açar. Orada yapılan değişiklikler herkes için geçerli olur.",
+    "on": "Açık",
+    "onInfo": "Şimdi kullanabilirsiniz.",
+    "off": "Kapalı",
+    "offInfo": "Bir yönetici açana kadar burada kimse kullanamaz.",
+    "hidden": "Sizin için gizli",
+    "hiddenInfo": "Çalışır, ancak ekranları menülerinizin dışındadır. Başka kimse etkilenmez.",
+    "asked": "İstendi",
+    "askedInfo": "Bunu {when} istediniz. Bir yönetici yanıt verir vermez size bildirilir.",
+    "hide": "Gizle",
+    "hideInfo": "Ekranlarını yalnızca sizin için menülerinizin dışına alır. Çalışmaya devam eder ve hiçbir şey silinmez: buradan yeniden gösterebilirsiniz.",
+    "show": "Göster",
+    "showInfo": "Ekranlarını menülerinize geri koyar.",
+    "ask": "İste",
+    "askInfo": "İsterseniz gerekçenizle birlikte yöneticilere bir istek gönderir. Onlar yanıtlayana kadar hiçbir şey değişmez.",
+    "turnOn": "Aç",
+    "turnOnInfo": "Herkes için açma işlemini yapacağınız Yönetim bölümünü açar.",
+    "why": "Neden buna ihtiyacınız var?",
+    "whyHelp": "İsteğe bağlı. Yöneticiler karar vermeden önce bunu okur.",
+    "send": "İsteği gönder",
+    "sendInfo": "Yöneticilere şimdi bildirilir ve yanıtları size bildirilir.",
+    "sent": "İstendi: {name}. Yanıt size bildirilecek.",
+    "askOff": "Kapatılmasını iste",
+    "askOffInfo": "İsterseniz gerekçenizle birlikte yöneticilere herkes için kapatılması yönünde bir istek gönderir. Yalnızca kendi menülerinizden çıkarmak için gizleyin.",
+    "askedOff": "Kapatılması istendi",
+    "askedOffInfo": "Bunun kapatılmasını {when} istediniz. Bir yönetici yanıt verir vermez size bildirilir.",
+    "whyOff": "Neden kapatılmalı?",
+    "sentOff": "Kapatılması istendi: {name}. Yanıt size bildirilecek."
   },
   "tips": {
     "habit": {

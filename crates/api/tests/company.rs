@@ -1106,7 +1106,7 @@ async fn the_groups_of_the_directory_give_roles_at_once() {
 
 #[tokio::test]
 async fn nobody_gives_by_a_group_what_they_cannot_give_by_hand() {
-    let i = instance(&[ON]).await;
+    let i = instance(&[ON, ("BRAGNAN_FEATURE_CUSTOM_ROLES", "on")]).await;
     let ada = i.ada().await;
     let (s, v) = i.groups(&ada, &[("Chiefs", "owner")]).await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
