@@ -183,7 +183,14 @@ export function RunSpeech({
 function InYourWords() {
   const t = useTranslations("run.approval");
   return (
-    <Tooltip label={t("inWordsAbout")} multiline maw={280}>
+    // Under it: what is asked, above, stays in sight.
+    <Tooltip
+      label={t("inWordsAbout")}
+      position="bottom"
+      multiline
+      maw={280}
+      events={{ hover: true, focus: true, touch: true }}
+    >
       <Anchor
         component="button"
         type="button"
