@@ -443,10 +443,7 @@ export function ScriptAutomation({
                 on={(a.action_config as { past_limits?: boolean }).past_limits !== false}
                 busy={past.isPending}
                 onChange={(on) =>
-                  past.mutate(
-                    { id: a.id, on },
-                    { onSuccess: () => notify.saved(), onError: notify.error },
-                  )
+                  past.mutate({ id: a.id, on }, { onSuccess: () => notify.saved(), onError: notify.error })
                 }
               />
             )}
