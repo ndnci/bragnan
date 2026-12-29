@@ -17,6 +17,7 @@ import { HomeLayout } from "@/components/layouts/HomeLayout";
 import { CARD_HOURS, useCardHours, useHologram } from "@/lib/preferences";
 import { menuFor, sectionsFor } from "@/lib/access";
 import { firstSection } from "@/lib/routes";
+import { lastSeen } from "@/lib/sections";
 import type { SectionsPanelId } from "@/lib/settingsTabs";
 import { usePhone } from "@/lib/screen";
 import { usePanelPage, usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
@@ -214,7 +215,7 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
       <>
         <span hidden ref={place} />
         {panel === "admin" && <InstallCountAsk />}
-        <SectionsList panel={panel} menu={menu} last={section} />
+        <SectionsList panel={panel} menu={menu} last={lastSeen(panel)} />
       </>
     );
   const Section = sections[section];

@@ -71,7 +71,8 @@ export function SideMenu({
         // Names may take two lines: in some languages they are twice as long as in English.
         tabLabel: { textAlign: "start", overflowWrap: "break-word", minWidth: 0, flex: 1 },
         tab: { padding: "7px 12px", fontSize: 13, whiteSpace: "normal", lineHeight: 1.3 },
-        list: { gap: 2 },
+        // On several columns, each would be as wide as its longest name on one line.
+        list: { gap: 2, flexWrap: "nowrap" },
       }}
     >
       <div

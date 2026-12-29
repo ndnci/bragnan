@@ -23,8 +23,8 @@ export function SectionsList({
 }: {
   panel: SectionsPanelId;
   menu: MenuEntry[];
-  /** The section that was open before the list: the keyboard goes on from there. */
-  last: string;
+  /** The section that was open before the list, if one was: the keyboard goes on from there. */
+  last?: string;
 }) {
   const t = useTranslations("settings");
   const messages = useMessages();
@@ -37,7 +37,7 @@ export function SectionsList({
   useEffect(() => {
     // A window that opens has the focus on its close button: it is left there.
     const lost = document.activeElement === document.body;
-    if (lost) list.current?.querySelector<HTMLElement>(`[data-section="${last}"]`)?.focus();
+    if (lost && last) list.current?.querySelector<HTMLElement>(`[data-section="${last}"]`)?.focus();
   }, [last]);
   const looking = !!query.trim();
   const found = menu

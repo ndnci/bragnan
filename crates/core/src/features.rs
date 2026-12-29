@@ -189,7 +189,7 @@ mod tests {
             on.closed("/github/connect").map(|f| f.id.as_str()),
             Some("github")
         );
-        assert!(on.closed("/githubs").is_none() && on.closed("/computers/{id}").is_none());
+        assert!(on.closed("/github-pages").is_none() && on.closed("/computers/{id}").is_none());
         on.add("github");
         on.add("no such thing");
         assert!(on.closed("/github").is_none());

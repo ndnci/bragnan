@@ -63,7 +63,7 @@ export function closest<T extends { text: string }>(question: string, all: reado
   const read = all.map((one) => ({ one, words: wordsOf(one.text) }));
   const asked = [...wordsOf(question)].map((word) => ({
     word,
-    weight: 1 / read.filter(({ words }) => words.has(word)).length,
+    weight: 1 / read.filter(({ words }) => words.has(word)).length ** 2,
   }));
   return read
     .map(({ one, words }) => ({
