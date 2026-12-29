@@ -372,6 +372,10 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
       }
     };
 
+    source.addEventListener("past", (e) => {
+      if (parse(e as MessageEvent<string>).read === true) past.end();
+      else past.expect();
+    });
     source.addEventListener("message.delta", (e) => {
       // A piece to add, or all of it so far for a page that came in the middle of it.
       const { text = "", whole = false } = parse(e as MessageEvent<string>) as {

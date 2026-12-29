@@ -2511,6 +2511,8 @@
       "nameHint": "Cavabın başlığını götürmək üçün boş buraxın.",
       "make": "Tətbiqi yarat"
     },
+    "awaits": "{count, plural, one {Aşağıda sizi bir şey gözləyir} other {Aşağıda sizi # şey gözləyir}}",
+    "goThere": "Oraya gedin",
     "none": "Bu sorğunun cavabı yoxdur.",
     "copy": {
       "label": "Cavabı kopyala",

@@ -2511,6 +2511,8 @@
       "nameHint": "Lad feltet være tomt for at bruge svarets titel.",
       "make": "Lav appen"
     },
+    "awaits": "{count, plural, one {Noget længere nede venter på dig} other {# ting længere nede venter på dig}}",
+    "goThere": "Gå derhen",
     "none": "Denne anmodning har intet svar.",
     "copy": {
       "label": "Kopiér svaret",

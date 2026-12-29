@@ -2511,6 +2511,8 @@
       "nameHint": "Jätä tyhjäksi, niin se ottaa vastauksen otsikon.",
       "make": "Tee sovellus"
     },
+    "awaits": "{count, plural, one {Jotain odottaa sinua alempana} other {# asiaa odottaa sinua alempana}}",
+    "goThere": "Mene sinne",
     "none": "Tähän pyyntöön ei ole vastausta.",
     "copy": {
       "label": "Kopioi vastaus",
