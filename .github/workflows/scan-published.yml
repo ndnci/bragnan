@@ -1,0 +1,64 @@
+# Looks for known flaws that have a fix in every published image, read from the registry under a tag: `edge` once main
+# published it (images.yml), `latest` every week (security.yml), any other by hand.
+name: Scan published images
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag to look at
+        type: string
+        default: latest
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: scan (${{ matrix.image }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          [
+            server,
+            web,
+            sandbox-runtime,
+            sandbox-data,
+            sandbox-browser,
+            sandbox-browser-light,
+            sandbox-browser-text,
+            sandbox-build,
+            sandbox-workshop,
+            voice,
+            tunnels,
+            manager,
+            aio,
+          ]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Image name
+        env:
+          OWNER: ${{ github.repository_owner }}
+          # The all-in-one image is plain `bragnan`.
+          NAME: ${{ matrix.image == 'aio' && 'bragnan' || format('bragnan-{0}', matrix.image) }}
+          TAG: ${{ inputs.tag }}
+        run: echo "IMAGE=ghcr.io/${OWNER,,}/$NAME:$TAG" >> "$GITHUB_ENV"
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+          timeout: 30m
+        env:
+          TRIVY_IMAGE_SRC: remote
+          TRIVY_IGNOREFILE: .trivyignore.yaml

@@ -8,8 +8,10 @@ FROM ${NODE_IMAGE}
 WORKDIR /opt/bragnan-browser
 ENV BROWSER_ENGINE=text
 COPY services/browser/package.json ./
+# npm and what comes with it are not used afterwards: they go in the same layer, with their own flaws.
 RUN npm install --omit=dev --no-audit --no-fund --no-package-lock --ignore-scripts \
-    && rm -rf /root/.npm
+    && rm -rf /root/.npm /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+        /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
 # upgrade: the Debian security fixes published since the base image was built.
 # The date is part of the layer, so that a build cache never keeps yesterday's packages.
 ARG UPDATES_OF=""

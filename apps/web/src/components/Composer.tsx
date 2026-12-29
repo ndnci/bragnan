@@ -17,6 +17,7 @@ import {
   IconPaperclip,
   IconPlayerStopFilled,
   IconPlus,
+  IconShieldCheck,
   IconTelescope,
   IconVolumeOff,
 } from "@tabler/icons-react";
@@ -161,6 +162,7 @@ export function Composer({
   const tk = useTranslations("thinking");
   const tm = useTranslations("message");
   const tu = useTranslations("urgent");
+  const tv = useTranslations("selfCheck");
   const urgent = urgentRule(useUrgentRule()[0]);
   const [text, setText] = useState("");
   const [draft, setDraft] = useState<Draft>(emptyDraft);
@@ -171,6 +173,7 @@ export function Composer({
   const [limitsOpen, setLimitsOpen] = useState(false);
   const [thinkingOpen, setThinkingOpen] = useState(false);
   const mayResearch = useCan("deep_research");
+  const checks = useOffered("self_check");
   const fileInput = useRef<HTMLInputElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const low = useMediaQuery(LOW, false, { getInitialValueInEffect: false });
@@ -507,6 +510,7 @@ export function Composer({
     options.research ||
     options.thinking !== null ||
     options.urgent ||
+    options.check ||
     options.budgetMicros !== null ||
     options.minutes !== null;
   const blocked = !canSend && !onUnavailable;
@@ -770,6 +774,18 @@ export function Composer({
                   </span>
                 </span>
               </Menu.Item>
+              {checks && (
+                <Menu.Item
+                  leftSection={<IconShieldCheck size={16} aria-hidden="true" />}
+                  rightSection={options.check ? <IconCheck size={14} aria-hidden="true" /> : null}
+                  onClick={() => setOptions((o) => ({ ...o, check: !o.check }))}
+                >
+                  <span className="flex flex-col" data-explained>
+                    <span>{tv("title")}</span>
+                    <span className="max-w-[240px] text-[11px] text-muted">{tv("hint")}</span>
+                  </span>
+                </Menu.Item>
+              )}
               {offersThinking(choice.data) && (
                 <Menu.Item
                   leftSection={<IconBulb size={16} aria-hidden="true" />}

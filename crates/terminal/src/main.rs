@@ -79,6 +79,9 @@ struct WithArgs {
     /// It cannot wait: your other requests stop where they are, and go on by themselves after it
     #[arg(long)]
     urgent: bool,
+    /// It checks its answer against what you asked, and corrects it, before it gives it (longer, and it costs more)
+    #[arg(long)]
+    check: bool,
     /// The model that answers
     #[arg(long, short = 'm')]
     model: Option<String>,
@@ -1043,6 +1046,7 @@ fn with(args: WithArgs) -> talk::With {
         deep: args.deep,
         think: args.think,
         urgent: args.urgent,
+        check: args.check,
         model: args.model,
         private: args.private,
         introduction: false,

@@ -8,6 +8,21 @@
 ARG RUNTIME_IMAGE=debian:trixie-slim
 ARG NODE_IMAGE=node:24-trixie-slim
 FROM ${NODE_IMAGE} AS node
+# npm reads what it downloads with `tar`, and ships an older one than the last it can use (8 has another API, that
+# npm does not know: what it leaves is in .trivyignore.yaml). An npm that comes with a newer one keeps its own.
+ARG NPM_TAR=7.5.24
+RUN set -eu; \
+    tar_of_npm=/usr/local/lib/node_modules/npm/node_modules/tar; \
+    has="$(node -p "require('$tar_of_npm/package.json').version")"; \
+    if [ "$(printf '%s\n' "$has" "$NPM_TAR" | sort -V | tail -n 1)" != "$has" ]; then \
+      cd /tmp; \
+      npm pack --silent "tar@$NPM_TAR"; \
+      rm -rf "$tar_of_npm"; \
+      mkdir "$tar_of_npm"; \
+      tar -xzf "tar-$NPM_TAR.tgz" -C "$tar_of_npm" --strip-components=1; \
+      rm "tar-$NPM_TAR.tgz"; \
+    fi; \
+    npm --version
 
 FROM ${RUNTIME_IMAGE}
 ARG TARGETARCH=amd64

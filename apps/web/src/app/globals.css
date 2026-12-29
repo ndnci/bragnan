@@ -1072,6 +1072,11 @@ body:has(.speech-line) .bar-shortcuts {
 [dir="rtl"] .answer-head {
   padding: 8px 18px 4px 8px;
 }
+.answer-foot {
+  display: flex;
+  flex-shrink: 0;
+  padding: 0 12px 8px;
+}
 /* Something in the answer waits for the person, out of sight: said on a line of its own, that leads there. */
 .answer-head:has(.answer-awaits) {
   flex-wrap: wrap;

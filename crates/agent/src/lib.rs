@@ -97,6 +97,7 @@ pub mod scans;
 pub mod script_grants;
 pub mod second_opinion;
 pub mod security_check;
+pub mod self_check;
 pub mod service_events;
 pub mod settings_catalog;
 pub mod shipped_skills;
