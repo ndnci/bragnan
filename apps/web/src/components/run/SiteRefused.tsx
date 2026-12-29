@@ -9,6 +9,7 @@ import { useUpdateWayOut, useWaysOut } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { ruleOf } from "@bragnan/client/waysOut";
 import { useNotify } from "../panels/ui";
+import { Explained } from "../Explain";
 
 /** What meets a site that refuses. */
 const READS = ["pages", "browser"] as const;
@@ -18,6 +19,7 @@ const READS = ["pages", "browser"] as const;
  * does not use for this, or the screen where one is set up. Nothing is turned on without their press.
  */
 export function SiteRefused({ site, onRetry }: { site: string; onRetry?: () => void }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("waysOut.refused");
   const notify = useNotify();
   const mayConnect = useCan("connect");
@@ -68,16 +70,18 @@ export function SiteRefused({ site, onRetry }: { site: string; onRetry?: () => v
             </Button>
           )
         ) : ready ? (
-          <Button
-            size="compact-sm"
-            radius="xl"
-            className="h-auto max-w-full py-1"
-            styles={{ label: { whiteSpace: "normal", overflowWrap: "anywhere" } }}
-            loading={update.isPending}
-            onClick={() => turnOn(ready)}
-          >
-            {t("turnOn", { name: ready.label })}
-          </Button>
+          <Explained info={tips("siteWay")}>
+            <Button
+              size="compact-sm"
+              radius="xl"
+              className="h-auto max-w-full py-1"
+              styles={{ label: { whiteSpace: "normal", overflowWrap: "anywhere" } }}
+              loading={update.isPending}
+              onClick={() => turnOn(ready)}
+            >
+              {t("turnOn", { name: ready.label })}
+            </Button>
+          </Explained>
         ) : (
           mayConnect && (
             <Button

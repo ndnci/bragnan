@@ -8,9 +8,11 @@ import { isSlow } from "@/lib/serverWork";
 import { useUi } from "@/lib/store";
 import { useNotify } from "../panels/ui";
 import { BlockedNote } from "./BlockedNote";
+import { Explained } from "../Explain";
 
 /** A request that takes far longer than it should: whom to tell, or where to look for who runs the server. */
 export function SlowNote({ runId, phase }: { runId: string; phase: string }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("work.slow");
   const run = useRunLimits(runId, true).data;
   const now = useNow({ updateInterval: 30_000 });
@@ -28,28 +30,32 @@ export function SlowNote({ runId, phase }: { runId: string; phase: string }) {
     <div className="mt-2 text-start text-xs text-muted" data-testid="slow-note">
       <p className="m-0">{t(run.status === "queued" ? "waiting" : "long")}</p>
       {runs ? (
-        <Button
-          className="mt-2"
-          size="compact-sm"
-          radius="xl"
-          variant="light"
-          onClick={() => openSettings("work")}
-        >
-          {t("look")}
-        </Button>
+        <Explained info={tips("slow.look")}>
+          <Button
+            className="mt-2"
+            size="compact-sm"
+            radius="xl"
+            variant="light"
+            onClick={() => openSettings("work")}
+          >
+            {t("look")}
+          </Button>
+        </Explained>
       ) : report.isSuccess ? (
         <p className="m-0 mt-2">{t("told")}</p>
       ) : (
-        <Button
-          className="mt-2"
-          size="compact-sm"
-          radius="xl"
-          variant="light"
-          loading={report.isPending}
-          onClick={() => report.mutate(runId, { onError: notify.error })}
-        >
-          {t("tell")}
-        </Button>
+        <Explained info={tips("slow.tell")}>
+          <Button
+            className="mt-2"
+            size="compact-sm"
+            radius="xl"
+            variant="light"
+            loading={report.isPending}
+            onClick={() => report.mutate(runId, { onError: notify.error })}
+          >
+            {t("tell")}
+          </Button>
+        </Explained>
       )}
     </div>
   );

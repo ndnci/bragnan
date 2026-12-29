@@ -26,7 +26,7 @@ import {
 import { openSubject } from "@/lib/store";
 import { formatMoney } from "@bragnan/client/money";
 import { OriginalError } from "../../run/ModelTrouble";
-import { DisabledReason, InfoBadge } from "../../Explain";
+import { DisabledReason, InfoBadge, Explained } from "../../Explain";
 import { ProfileIcon } from "../../ProfileSelect";
 import { Empty, PanelSkeleton, useNotify } from "../ui";
 import { RunMap } from "./RunMap";
@@ -130,6 +130,7 @@ function RunHeader({
   currency: string | null;
   heading?: ReactNode;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("activity");
   const tr = useTranslations("run");
   const format = useFormatter();
@@ -218,18 +219,23 @@ function RunHeader({
         {isLive(run.status) && (
           <div className="flex flex-wrap gap-2">
             {run.status === "paused" ? (
-              <Button
-                size="xs"
-                variant="default"
-                leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
-                loading={resume.isPending}
-                onClick={() => resume.mutate(run.id, after)}
-              >
-                {tr(run.gives_way ? "resumeNow" : "resume")}
-              </Button>
+              <Explained info={tips(run.gives_way ? "run.resumeNow" : "run.resume")}>
+                <Button
+                  size="xs"
+                  variant="default"
+                  leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
+                  loading={resume.isPending}
+                  onClick={() => resume.mutate(run.id, after)}
+                >
+                  {tr(run.gives_way ? "resumeNow" : "resume")}
+                </Button>
+              </Explained>
             ) : (
               running && (
-                <DisabledReason reason={run.pause_requested ? tr("pauseRequested") : null}>
+                <DisabledReason
+                  info={tips("run.pause")}
+                  reason={run.pause_requested ? tr("pauseRequested") : null}
+                >
                   <Button
                     size="xs"
                     variant="default"

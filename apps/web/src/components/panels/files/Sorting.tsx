@@ -143,6 +143,7 @@ function useSummary() {
 }
 
 function RuleRow({ rule, folder, onEdit }: { rule: FileRule; folder: string; onEdit: () => void }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("files.sorting");
   const notify = useNotify();
   const summary = useSummary();
@@ -179,7 +180,7 @@ function RuleRow({ rule, folder, onEdit }: { rule: FileRule; folder: string; onE
           save.mutate({ ...rule, id: rule.id, enabled: e.currentTarget.checked }, { onError: notify.error })
         }
       />
-      <DisabledReason reason={rule.enabled ? null : t("runNeeds")}>
+      <DisabledReason info={tips("sortNow")} reason={rule.enabled ? null : t("runNeeds")}>
         <Button
           size="xs"
           variant="subtle"

@@ -13,6 +13,10 @@ its Conventional Commits.
 - **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
 - The menu of the documentation is sorted by subject, and the changelog is at the top of every page, at `/changelog`.
 
+### Understanding what a button does
+- **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More
+  than a hundred of them, from memory to domains, storage, models and goals.
+
 ## 0.24.0 — 2026-12-28
 
 ### Automations

@@ -13,7 +13,7 @@ import {
   type AppsList,
 } from "@/lib/api";
 import { useSure } from "@/lib/useSure";
-import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
+import { DisabledReason, InfoBadge, SubmitButton, Explained } from "../../Explain";
 import { Card, Empty, useNotify } from "../ui";
 import { appName } from "./text";
 
@@ -21,6 +21,7 @@ type BlockTarget = { app_id?: string; checksum?: string; signer?: string; label:
 
 /** Administrators: add packages to the catalogue, and see or lift blocks. */
 export function AppAdmin({ list }: { list: AppsList }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("apps.admin");
   const format = useFormatter();
   const locale = useLocale();
@@ -89,14 +90,16 @@ export function AppAdmin({ list }: { list: AppsList }) {
                   {b.reason} · {format.dateTime(new Date(b.created_at), { dateStyle: "medium" })}
                 </span>
               </span>
-              <Button
-                variant="default"
-                size="compact-sm"
-                loading={unblock.isPending}
-                onClick={() => unblock.mutate(b.id, { onError: notify.error })}
-              >
-                {t("unblock")}
-              </Button>
+              <Explained info={tips("app.unblock")}>
+                <Button
+                  variant="default"
+                  size="compact-sm"
+                  loading={unblock.isPending}
+                  onClick={() => unblock.mutate(b.id, { onError: notify.error })}
+                >
+                  {t("unblock")}
+                </Button>
+              </Explained>
             </li>
           ))}
         </ul>
@@ -107,6 +110,7 @@ export function AppAdmin({ list }: { list: AppsList }) {
 
 /** Administrators, on an app's page: its versions, who uses them, removal and blocks. */
 export function AppVersions({ app }: { app: App }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("apps.admin");
   const tc = useTranslations("common");
   const format = useFormatter();
@@ -126,15 +130,17 @@ export function AppVersions({ app }: { app: App }) {
       title={t("versions")}
       intro={t("versionsIntro")}
       actions={
-        <Button
-          variant="light"
-          color="red"
-          size="compact-sm"
-          leftSection={<IconBan size={14} aria-hidden="true" />}
-          onClick={() => setTarget({ app_id: app.app_id, label: t("blockApp", { name }) })}
-        >
-          {t("blockAppShort")}
-        </Button>
+        <Explained info={tips("app.block")}>
+          <Button
+            variant="light"
+            color="red"
+            size="compact-sm"
+            leftSection={<IconBan size={14} aria-hidden="true" />}
+            onClick={() => setTarget({ app_id: app.app_id, label: t("blockApp", { name }) })}
+          >
+            {t("blockAppShort")}
+          </Button>
+        </Explained>
       }
     >
       <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("versions")}>
@@ -194,14 +200,16 @@ export function AppVersions({ app }: { app: App }) {
       </ul>
       {signer && (
         <div>
-          <Button
-            variant="subtle"
-            color="red"
-            size="compact-sm"
-            onClick={() => setTarget({ signer, label: t("blockPublisher") })}
-          >
-            {t("blockPublisher")}
-          </Button>
+          <Explained info={tips("app.blockPublisher")}>
+            <Button
+              variant="subtle"
+              color="red"
+              size="compact-sm"
+              onClick={() => setTarget({ signer, label: t("blockPublisher") })}
+            >
+              {t("blockPublisher")}
+            </Button>
+          </Explained>
         </div>
       )}
       <Modal

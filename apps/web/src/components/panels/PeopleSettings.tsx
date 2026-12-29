@@ -43,7 +43,7 @@ import { useUi } from "@/lib/store";
 import { canManage as manages, type WorkspaceLook } from "@/lib/workspaces";
 import { useSure } from "@/lib/useSure";
 import { Avatar } from "../Avatar";
-import { DisabledReason, Fact, InfoBadge, SubmitButton } from "../Explain";
+import { DisabledReason, Fact, InfoBadge, SubmitButton, Explained } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { WorkspaceModelChoice } from "./ModelChoiceSettings";
 import { WorkspaceIcon, useWorkspaceLabel } from "../WorkspaceIcon";
@@ -734,6 +734,7 @@ function Sent({
   /** The email did not leave, and the link before it is gone: the new one is shown. */
   onNotSent: (created: NewInvitation) => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("people");
   const tc = useTranslations();
   const channels = useTranslations("notificationSettings.channels");
@@ -777,14 +778,16 @@ function Sent({
                     </Button>
                   </Tooltip>
                 </DisabledReason>
-                <Button
-                  size="compact-xs"
-                  variant="subtle"
-                  leftSection={<IconRefresh size={14} aria-hidden="true" />}
-                  onClick={() => onNewLink(i)}
-                >
-                  {t("newLink")}
-                </Button>
+                <Explained info={tips("newLink")}>
+                  <Button
+                    size="compact-xs"
+                    variant="subtle"
+                    leftSection={<IconRefresh size={14} aria-hidden="true" />}
+                    onClick={() => onNewLink(i)}
+                  >
+                    {t("newLink")}
+                  </Button>
+                </Explained>
                 <Button
                   size="compact-xs"
                   variant="subtle"

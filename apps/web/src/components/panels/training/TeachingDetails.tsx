@@ -16,7 +16,7 @@ import {
 import { useFormatter, useTranslations } from "next-intl";
 import { type ReactNode, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
-import { DisabledReason, InfoBadge, SubmitButton } from "@/components/Explain";
+import { DisabledReason, InfoBadge, SubmitButton, Explained } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
 import { Select } from "@/components/Select";
 import { useCan } from "@/lib/access";
@@ -218,6 +218,7 @@ function Copied({ label, text }: { label: string; text: string }) {
 }
 
 function Examples({ teaching: x }: { teaching: TeachingDetail }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("teaching");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -260,7 +261,7 @@ function Examples({ teaching: x }: { teaching: TeachingDetail }) {
                   {t("examples.add")}
                 </Button>
               </DisabledReason>
-              <DisabledReason reason={off}>
+              <DisabledReason info={tips("example.more")} reason={off}>
                 <Button
                   size="compact-sm"
                   variant="default"
@@ -361,6 +362,7 @@ function Row({
   fixed: boolean;
   onEdit: () => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("teaching");
   const notify = useNotify();
   const change = useChangeTeachingExample();
@@ -387,16 +389,18 @@ function Row({
             <Button size="compact-xs" variant="default" onClick={onEdit}>
               {t("examples.correct")}
             </Button>
-            <Button
-              size="compact-xs"
-              variant="default"
-              loading={change.isPending}
-              onClick={() =>
-                change.mutate({ id: x.id, example: e.id, kept: !e.kept }, { onError: notify.error })
-              }
-            >
-              {e.kept ? t("examples.leaveOut") : t("examples.takeBack")}
-            </Button>
+            <Explained info={tips(e.kept ? "example.leaveOut" : "example.takeBack")}>
+              <Button
+                size="compact-xs"
+                variant="default"
+                loading={change.isPending}
+                onClick={() =>
+                  change.mutate({ id: x.id, example: e.id, kept: !e.kept }, { onError: notify.error })
+                }
+              >
+                {e.kept ? t("examples.leaveOut") : t("examples.takeBack")}
+              </Button>
+            </Explained>
           </>
         )}
       </div>

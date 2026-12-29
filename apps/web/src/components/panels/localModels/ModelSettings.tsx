@@ -12,7 +12,7 @@ import {
   type LocalModelsStatus,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { SubmitButton } from "../../Explain";
+import { SubmitButton, Explained } from "../../Explain";
 import { FormActions } from "../../FormModal";
 import { Card, ListSkeleton, useNotify } from "../ui";
 
@@ -45,6 +45,7 @@ export function ModelSettingsForm({ name, onDone }: { name: string; onDone: () =
 }
 
 function ModelFields({ name, now, onDone }: { name: string; now: Model; onDone: () => void }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("settings.localModels.advanced");
   const tAll = useTranslations();
   const save = useSetLocalModelSettings(name);
@@ -86,12 +87,14 @@ function ModelFields({ name, now, onDone }: { name: string; now: Model; onDone: 
       )}
       <FormActions onCancel={onDone}>
         {!automatic && (
-          <Button
-            variant="subtle"
-            onClick={() => setDraft({ context: null, gpu_layers: null, threads: null, parallel: null })}
-          >
-            {t("recommended")}
-          </Button>
+          <Explained info={tips("automatic")}>
+            <Button
+              variant="subtle"
+              onClick={() => setDraft({ context: null, gpu_layers: null, threads: null, parallel: null })}
+            >
+              {t("recommended")}
+            </Button>
+          </Explained>
         )}
         <SubmitButton loading={save.isPending} disabled={!changed} reason={tAll("common.nothingChanged")}>
           {tAll("common.save")}

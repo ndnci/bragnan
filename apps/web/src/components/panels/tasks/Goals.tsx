@@ -11,7 +11,7 @@ import { useCan } from "@/lib/access";
 import { useCreateGoal, useDeleteGoal, useGoals } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
-import { DisabledReason, SubmitButton } from "../../Explain";
+import { DisabledReason, SubmitButton, Explained } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { GoalBadge, isOver, lastRun, stateOf, useGoalActions, whyOf, type Goal } from "../../goals/meta";
 import { OpenOption } from "../OptionsSettings";
@@ -76,6 +76,7 @@ export function Goals() {
 }
 
 function GoalRow({ goal: g, off }: { goal: Goal; off: boolean }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("goals");
   const go = useUi((s) => s.go);
   const actions = useGoalActions(g);
@@ -128,12 +129,17 @@ function GoalRow({ goal: g, off }: { goal: Goal; off: boolean }) {
           </Button>
         )}
         {!over && g.state !== "paused" && (
-          <Button size="xs" variant="default" loading={actions.busy === "pause"} onClick={actions.pause}>
-            {t("pause")}
-          </Button>
+          <Explained info={tips("goal.pause")}>
+            <Button size="xs" variant="default" loading={actions.busy === "pause"} onClick={actions.pause}>
+              {t("pause")}
+            </Button>
+          </Explained>
         )}
         {g.state === "paused" && g.turns < MOST && (
-          <DisabledReason reason={off ? t("offShort") : null}>
+          <DisabledReason
+            info={tips(g.turns >= g.max_turns ? "goal.more" : "goal.resume")}
+            reason={off ? t("offShort") : null}
+          >
             <Button
               size="xs"
               variant="default"
@@ -159,15 +165,17 @@ function GoalRow({ goal: g, off }: { goal: Goal; off: boolean }) {
             {t("delete")}
           </Button>
         ) : (
-          <Button
-            size="xs"
-            variant="subtle"
-            color="red"
-            loading={actions.busy === "stop"}
-            onClick={actions.stop}
-          >
-            {t("stop")}
-          </Button>
+          <Explained info={tips("goal.stop")}>
+            <Button
+              size="xs"
+              variant="subtle"
+              color="red"
+              loading={actions.busy === "stop"}
+              onClick={actions.stop}
+            >
+              {t("stop")}
+            </Button>
+          </Explained>
         )}
       </div>
     </li>

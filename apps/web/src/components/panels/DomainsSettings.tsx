@@ -15,7 +15,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CopyIcon } from "../Copy";
 import { confirmAction } from "@/components/Confirm";
-import { GuideLink, InfoBadge, SubmitButton } from "@/components/Explain";
+import { GuideLink, InfoBadge, SubmitButton, Explained } from "@/components/Explain";
 import { Notice } from "@/components/Notice";
 import { FormActions, FormModal } from "@/components/FormModal";
 import {
@@ -206,6 +206,7 @@ function DomainRow({
   onRecords: () => void;
   onMain: () => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("domains");
   const notify = useNotify();
   const ago = useRelativeTime();
@@ -241,74 +242,84 @@ function DomainRow({
       {d.last_error && d.status !== "verified" && <Notice>{t(`problem.${problemKey(d.last_error)}`)}</Notice>}
       {d.checked_at && <p className="m-0 text-xs text-muted">{t("checked", { when: ago(d.checked_at) })}</p>}
       <div className="flex flex-wrap gap-2">
-        <Button size="xs" variant="default" onClick={onRecords}>
-          {t("showRecords")}
-        </Button>
-        <Button
-          size="xs"
-          variant="default"
-          leftSection={<IconRefresh size={14} />}
-          loading={check.isPending}
-          onClick={() => check.mutate(d.id, { onError: notify.error })}
-        >
-          {t("checkNow")}
-        </Button>
-        {verified && v.serving === "platform" && !d.on_platform && (
+        <Explained info={tips("domain.records")}>
+          <Button size="xs" variant="default" onClick={onRecords}>
+            {t("showRecords")}
+          </Button>
+        </Explained>
+        <Explained info={tips("domain.check")}>
           <Button
             size="xs"
             variant="default"
-            loading={serve.isPending}
-            onClick={async () => {
-              const ok = await confirmAction({
-                title: t("platform.title", { platform: platformName(v.platform) }),
-                message: t("platform.message", { domain: d.domain, platform: platformName(v.platform) }),
-                confirmLabel: t("platform.confirm"),
-                danger: false,
-              });
-              if (ok)
-                serve.mutate(d.id, {
-                  onError: notify.error,
-                  onSuccess: () => notify.saved(t("platform.done")),
-                });
-            }}
+            leftSection={<IconRefresh size={14} />}
+            loading={check.isPending}
+            onClick={() => check.mutate(d.id, { onError: notify.error })}
           >
-            {t("platform.button", { platform: platformName(v.platform) })}
+            {t("checkNow")}
           </Button>
+        </Explained>
+        {verified && v.serving === "platform" && !d.on_platform && (
+          <Explained info={tips("domain.platform")}>
+            <Button
+              size="xs"
+              variant="default"
+              loading={serve.isPending}
+              onClick={async () => {
+                const ok = await confirmAction({
+                  title: t("platform.title", { platform: platformName(v.platform) }),
+                  message: t("platform.message", { domain: d.domain, platform: platformName(v.platform) }),
+                  confirmLabel: t("platform.confirm"),
+                  danger: false,
+                });
+                if (ok)
+                  serve.mutate(d.id, {
+                    onError: notify.error,
+                    onSuccess: () => notify.saved(t("platform.done")),
+                  });
+              }}
+            >
+              {t("platform.button", { platform: platformName(v.platform) })}
+            </Button>
+          </Explained>
         )}
         {verified && v.mail_available && !d.use_for_mail && !mailDomainElsewhere && (
-          <Button
-            size="xs"
-            variant="default"
-            leftSection={<IconMail size={14} />}
-            loading={mail.isPending}
-            onClick={() =>
-              mail.mutate(d.id, {
-                onError: notify.error,
-                onSuccess: () => openSettings("addressDomain"),
-              })
-            }
-          >
-            {t("useForMail")}
-          </Button>
+          <Explained info={tips("domain.mail")}>
+            <Button
+              size="xs"
+              variant="default"
+              leftSection={<IconMail size={14} />}
+              loading={mail.isPending}
+              onClick={() =>
+                mail.mutate(d.id, {
+                  onError: notify.error,
+                  onSuccess: () => openSettings("addressDomain"),
+                })
+              }
+            >
+              {t("useForMail")}
+            </Button>
+          </Explained>
         )}
         {verified && !byTailscale(v) && (
-          <Button
-            size="xs"
-            variant="default"
-            leftSection={<IconStar size={14} />}
-            onClick={async () => {
-              // Where Bragnan cannot do it by itself, the steps are shown instead: nothing to confirm.
-              if (!v.can_make_main) return onMain();
-              const ok = await confirmAction({
-                title: t("main.confirmTitle", { domain: d.domain }),
-                message: <Consequences v={v} domain={d.domain} />,
-                confirmLabel: t("main.confirm"),
-              });
-              if (ok) onMain();
-            }}
-          >
-            {t("makeMain")}
-          </Button>
+          <Explained info={tips("domain.main")}>
+            <Button
+              size="xs"
+              variant="default"
+              leftSection={<IconStar size={14} />}
+              onClick={async () => {
+                // Where Bragnan cannot do it by itself, the steps are shown instead: nothing to confirm.
+                if (!v.can_make_main) return onMain();
+                const ok = await confirmAction({
+                  title: t("main.confirmTitle", { domain: d.domain }),
+                  message: <Consequences v={v} domain={d.domain} />,
+                  confirmLabel: t("main.confirm"),
+                });
+                if (ok) onMain();
+              }}
+            >
+              {t("makeMain")}
+            </Button>
+          </Explained>
         )}
         <Button
           size="xs"
@@ -400,6 +411,7 @@ function RecordsStep({
   domain: InstanceDomain;
   onDone: () => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("domains");
   const notify = useNotify();
   const check = useCheckInstanceDomain();
@@ -446,13 +458,15 @@ function RecordsStep({
         )
       )}
       <FormActions onCancel={onDone}>
-        <Button
-          leftSection={<IconRefresh size={14} />}
-          loading={check.isPending}
-          onClick={() => check.mutate(domain.id, { onError: notify.error })}
-        >
-          {t("checkNow")}
-        </Button>
+        <Explained info={tips("domain.check")}>
+          <Button
+            leftSection={<IconRefresh size={14} />}
+            loading={check.isPending}
+            onClick={() => check.mutate(domain.id, { onError: notify.error })}
+          >
+            {t("checkNow")}
+          </Button>
+        </Explained>
       </FormActions>
     </div>
   );

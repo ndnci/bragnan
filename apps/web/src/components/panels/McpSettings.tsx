@@ -43,7 +43,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { rich } from "@/lib/rich";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
-import { DisabledReason, InfoBadge } from "../Explain";
+import { DisabledReason, InfoBadge, Explained } from "../Explain";
 import { McpProposalCard, McpSignInOffer, useMcpFailure } from "./McpProposal";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
@@ -266,6 +266,7 @@ function ToolLine({ tool, children }: { tool: McpToolEntry; children?: React.Rea
 }
 
 function ServerRow({ server: s }: { server: McpServer }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("mcp");
   const ago = useRelativeTime();
   const notify = useNotify();
@@ -377,19 +378,23 @@ function ServerRow({ server: s }: { server: McpServer }) {
           </Button>
         )}
         {program && (
-          <Button size="compact-sm" variant="default" onClick={() => setEditing(true)}>
-            {t("variables")}
-          </Button>
+          <Explained info={tips("server.variables")}>
+            <Button size="compact-sm" variant="default" onClick={() => setEditing(true)}>
+              {t("variables")}
+            </Button>
+          </Explained>
         )}
-        <Button
-          size="compact-sm"
-          variant="default"
-          leftSection={<IconRefresh size={14} aria-hidden="true" />}
-          loading={check.isPending}
-          onClick={() => check.mutate(s.id, { onError: notify.error })}
-        >
-          {t("check")}
-        </Button>
+        <Explained info={tips("server.check")}>
+          <Button
+            size="compact-sm"
+            variant="default"
+            leftSection={<IconRefresh size={14} aria-hidden="true" />}
+            loading={check.isPending}
+            onClick={() => check.mutate(s.id, { onError: notify.error })}
+          >
+            {t("check")}
+          </Button>
+        </Explained>
         <Tooltip label={t("remove", { name: s.name })}>
           <Button
             size="compact-sm"
