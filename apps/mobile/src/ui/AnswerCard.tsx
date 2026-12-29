@@ -16,6 +16,7 @@ import { useApi, useApp } from "@/state";
 import { AnswerValues, type Ask, type Compared } from "./answer/context";
 import { CopyAnswer } from "./answer/CopyAnswer";
 import { Dislike } from "./answer/Dislike";
+import { ReportAnswer } from "./answer/ReportAnswer";
 import { Icon } from "./icons";
 import { Button, Card } from "./kit";
 import { MakeApp } from "./MakeApp";
@@ -130,8 +131,13 @@ export function AnswerCard({
             </AnswerValues>
           </View>
           {canMakeApp && <MakeApp runId={id} />}
-          {view.phase === "succeeded" && (
-            <Dislike question={question} over={followed} ask={ask} asking={asking} />
+          {done && (
+            <View style={styles.says}>
+              {view.phase === "succeeded" && (
+                <Dislike question={question} over={followed} ask={ask} asking={asking} />
+              )}
+              <ReportAnswer text={text} />
+            </View>
           )}
         </Card>
       )}
@@ -210,6 +216,7 @@ const styles = StyleSheet.create({
   body: { marginTop: -1, borderTopWidth: 0, borderTopStartRadius: 0, borderTopEndRadius: 0 },
   title: { fontSize: 13, flexShrink: 1 },
   goOn: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
+  says: { flexDirection: "row", alignItems: "center", gap: 4 },
   actions: { flexDirection: "row", alignItems: "center", flexShrink: 1 },
   round: { width: 38, height: 38, alignItems: "center", justifyContent: "center" },
 });

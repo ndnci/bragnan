@@ -9,6 +9,10 @@ const bundle = process.env.BRAGNAN_APP_ID ?? "com.bragnan.app";
 const policy =
   process.env.BRAGNAN_PRIVACY_POLICY_URL ??
   (bundle === "com.bragnan.app" ? "https://www.bragnan.com/legal/app" : undefined);
+/** Where the app sends an answer that a person reports as offensive (ADR-0248). The official app writes to the site of Bragnan; another build gives its own, or shows no way to report. */
+const reports =
+  process.env.BRAGNAN_ANSWER_REPORTS_URL ??
+  (bundle === "com.bragnan.app" ? "https://www.bragnan.com/api/v1/answer-reports" : undefined);
 /** Who signs the app of an iPhone, its widgets and that of the watch. Not needed for a simulator. */
 const team = process.env.BRAGNAN_APPLE_TEAM_ID;
 
@@ -169,6 +173,7 @@ const config: ExpoConfig = {
     demo: recording.there,
     // What the app opens as its privacy policy (src/ui/PolicyLink.tsx).
     ...(policy && { policy }),
+    ...(reports && { reports }),
     ...(projectId && { eas: { projectId } }),
   },
 };

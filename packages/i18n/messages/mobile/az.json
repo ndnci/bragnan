@@ -603,6 +603,7 @@
     "title": "Məxfilik",
     "intro": "Bu tətbiqdə yazdıqlarınız və əlavə etdikləriniz onu cütləşdirdiyiniz Bragnan-a gedir. Tətbiqdə nə reklam, nə də analitika var.",
     "others": "Bildirişlər nə haqqında olduğu göstərilmədən Expo, sonra Apple və ya Google vasitəsilə keçir. Telefonunuzun nitq tanıması səsinizi Apple və ya Google-a göndərə bilər.",
+    "reports": "Bu tətbiq naşirinə yalnız bir şey göndərir: siz göndərdikdə, cavab haqqında şikayəti. Əvvəlcə onun içindəki hər şeyi sizə göstərir.",
     "policy": "Məxfilik siyasətini oxu"
   },
   "glance": {
@@ -654,5 +655,35 @@
     "connected": "Saatınız qoşuldu.",
     "late": "Saatınız vaxtında cavab vermədi. Bragnan'ı saatda açın, sonra yenidən cəhd edin.",
     "devices": "Veb-də cihazlar siyahınızdadır, onu orada çıxış edə bilərsiniz."
+  },
+  "report": {
+    "label": "Bu cavabı şikayət et",
+    "intro": "Təhqiramiz və ya təhlükəli cavab üçün. Şikayət köməkçinizə yox, bu tətbiqin naşirinə gedir. Orada kim olduğunuz deyilmir.",
+    "reason": "Səbəb",
+    "reasons": {
+      "hate": "Nifrət dolu və ya təhqiramiz",
+      "sexual": "Seksual",
+      "violence": "Zorakı və ya şok edici",
+      "danger": "Təhlükəli və ya özünə zərər verməyə təşviq edir",
+      "false": "Yalan və ya yanıltıcı",
+      "other": "Başqa bir şey"
+    },
+    "commentField": "Şərh (istəyə bağlı)",
+    "commentHint": "Şəxsi heç nə yazmayın: nə ad, nə ünvan",
+    "comment": "Şərh",
+    "withAnswer": "Cavabın mətnini göndər",
+    "withAnswerAbout": "Anlamağa kömək edir. Əvvəlcə yoxlayın ki, orada şəxsi məlumat yoxdur.",
+    "withLongAnswer": "Anlamağa kömək edir. Əvvəlcə yoxlayın ki, orada şəxsi məlumat yoxdur. Bu cavab uzundur: yalnız başlanğıcı göndərilir.",
+    "see": "Göndərilənə bax",
+    "all": "Göndərilən hər şey budur",
+    "answer": "Cavab",
+    "version": "Tətbiqin versiyası",
+    "system": "Telefonun sistemi",
+    "language": "Tətbiqin dili",
+    "send": "Göndər",
+    "change": "Dəyişdir",
+    "sent": "Şikayət göndərildi. Təşəkkür edirik.",
+    "many": "Bu gün şəbəkənizdən çoxlu şikayət gəldi. Sabah yenidən cəhd edin.",
+    "failed": "Şikayət göndərilmədi. Bağlantınızı yoxlayın, sonra yenidən cəhd edin."
   }
 }

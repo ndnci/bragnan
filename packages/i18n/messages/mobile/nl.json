@@ -603,6 +603,7 @@
     "title": "Privacy",
     "intro": "Wat je in deze app schrijft en bijvoegt, gaat naar de Bragnan waaraan je de app hebt gekoppeld. De app heeft geen reclame en geen analyses.",
     "others": "Meldingen gaan via Expo en daarna Apple of Google, zonder te zeggen waarover ze gaan. De spraakherkenning van je telefoon kan je stem naar Apple of Google sturen.",
+    "reports": "Deze app stuurt zijn uitgever maar één ding: de melding van een antwoord, wanneer je er een verstuurt. Je ziet eerst alles wat erin staat.",
     "policy": "Het privacybeleid lezen"
   },
   "glance": {
@@ -654,5 +655,35 @@
     "connected": "Je horloge is verbonden.",
     "late": "Je horloge reageerde niet op tijd. Open Bragnan erop en probeer het opnieuw.",
     "devices": "Het staat in je lijst met apparaten, op het web, waar je het kunt afmelden."
+  },
+  "report": {
+    "label": "Dit antwoord melden",
+    "intro": "Voor een antwoord dat aanstootgevend of gevaarlijk is. De melding gaat naar de uitgever van deze app, niet naar je assistent. Er staat niet in wie je bent.",
+    "reason": "Reden",
+    "reasons": {
+      "hate": "Haatdragend of beledigend",
+      "sexual": "Seksueel",
+      "violence": "Gewelddadig of schokkend",
+      "danger": "Gevaarlijk, of moedigt zelfbeschadiging aan",
+      "false": "Onjuist of misleidend",
+      "other": "Iets anders"
+    },
+    "commentField": "Opmerking (optioneel)",
+    "commentHint": "Niets persoonlijks: geen naam en geen adres",
+    "comment": "Opmerking",
+    "withAnswer": "De tekst van het antwoord versturen",
+    "withAnswerAbout": "Het helpt om het te begrijpen. Controleer eerst dat er niets persoonlijks in staat.",
+    "withLongAnswer": "Het helpt om het te begrijpen. Controleer eerst dat er niets persoonlijks in staat. Dit antwoord is lang: alleen het begin wordt verstuurd.",
+    "see": "Bekijken wat er wordt verstuurd",
+    "all": "Dit is alles wat er wordt verstuurd",
+    "answer": "Het antwoord",
+    "version": "Versie van de app",
+    "system": "Systeem van de telefoon",
+    "language": "Taal van de app",
+    "send": "Versturen",
+    "change": "Wijzigen",
+    "sent": "De melding is verstuurd. Bedankt.",
+    "many": "Er zijn vandaag veel meldingen uit je netwerk gekomen. Probeer het morgen opnieuw.",
+    "failed": "De melding is niet verstuurd. Controleer je verbinding en probeer het opnieuw."
   }
 }

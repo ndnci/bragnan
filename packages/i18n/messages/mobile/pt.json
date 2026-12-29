@@ -603,6 +603,7 @@
     "title": "Privacidade",
     "intro": "O que escreve e anexa nesta aplicação vai para o Bragnan com o qual a emparelhou. A aplicação não tem publicidade nem ferramentas de análise.",
     "others": "As notificações passam pela Expo e depois pela Apple ou pela Google, sem dizer de que tratam. O reconhecimento de voz do seu telemóvel pode enviar a sua voz à Apple ou à Google.",
+    "reports": "Esta aplicação envia ao seu editor apenas uma coisa: a denúncia de uma resposta, quando a envia. Antes, mostra-lhe tudo o que ela contém.",
     "policy": "Ler a política de privacidade"
   },
   "glance": {
@@ -654,5 +655,35 @@
     "connected": "O seu relógio está ligado.",
     "late": "O seu relógio não respondeu a tempo. Abra o Bragnan nele e tente novamente.",
     "devices": "Ele está na sua lista de dispositivos, na web, onde o pode desligar do Bragnan."
+  },
+  "report": {
+    "label": "Denunciar esta resposta",
+    "intro": "Para uma resposta ofensiva ou perigosa. A denúncia vai para o editor desta aplicação, não para o seu assistente. Não diz quem é.",
+    "reason": "Motivo",
+    "reasons": {
+      "hate": "De ódio ou insultuosa",
+      "sexual": "Sexual",
+      "violence": "Violenta ou chocante",
+      "danger": "Perigosa ou incentiva a automutilação",
+      "false": "Falsa ou enganosa",
+      "other": "Outra coisa"
+    },
+    "commentField": "Comentário (opcional)",
+    "commentHint": "Nada privado: nem nome, nem morada",
+    "comment": "Comentário",
+    "withAnswer": "Enviar o texto da resposta",
+    "withAnswerAbout": "Ajuda a entender. Verifique primeiro se não contém nada privado.",
+    "withLongAnswer": "Ajuda a entender. Verifique primeiro se não contém nada privado. Esta resposta é longa: apenas o início é enviado.",
+    "see": "Ver o que é enviado",
+    "all": "Isto é tudo o que é enviado",
+    "answer": "A resposta",
+    "version": "Versão da aplicação",
+    "system": "Sistema do telemóvel",
+    "language": "Idioma da aplicação",
+    "send": "Enviar",
+    "change": "Alterar",
+    "sent": "A denúncia foi enviada. Obrigado.",
+    "many": "Muitas denúncias vieram da sua rede hoje. Tente novamente amanhã.",
+    "failed": "A denúncia não foi enviada. Verifique a sua ligação e tente novamente."
   }
 }

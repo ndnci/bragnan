@@ -603,6 +603,7 @@
     "title": "Privacy",
     "intro": "What you write and attach in this app goes to the Bragnan you paired it with. The app has no advertising and no analytics.",
     "others": "Notifications pass through Expo, then Apple or Google, without what they are about. Your phone’s speech recognition may send your voice to Apple or Google.",
+    "reports": "This app sends its publisher one thing only: the report of an answer, when you send one. It shows you all of it first.",
     "policy": "Read the privacy policy"
   },
   "glance": {
@@ -654,5 +655,35 @@
     "connected": "Your watch is connected.",
     "late": "Your watch did not answer in time. Open Bragnan on it, then try again.",
     "devices": "It is in your list of devices, on the web, where you can sign it out."
+  },
+  "report": {
+    "label": "Report this answer",
+    "intro": "For an answer that is offensive or dangerous. The report goes to who publishes this app, not to your assistant. It does not say who you are.",
+    "reason": "Reason",
+    "reasons": {
+      "hate": "Hateful or insulting",
+      "sexual": "Sexual",
+      "violence": "Violent or shocking",
+      "danger": "Dangerous, or encourages self-harm",
+      "false": "False or misleading",
+      "other": "Something else"
+    },
+    "commentField": "Comment (optional)",
+    "commentHint": "Nothing private: no name, no address",
+    "comment": "Comment",
+    "withAnswer": "Send the text of the answer",
+    "withAnswerAbout": "It helps to understand. Check first that it holds nothing private.",
+    "withLongAnswer": "It helps to understand. Check first that it holds nothing private. This one is long: only its beginning is sent.",
+    "see": "See what is sent",
+    "all": "This is all that is sent",
+    "answer": "The answer",
+    "version": "Version of the app",
+    "system": "System of the phone",
+    "language": "Language of the app",
+    "send": "Send",
+    "change": "Change",
+    "sent": "The report was sent. Thank you.",
+    "many": "Many reports came from your network today. Try again tomorrow.",
+    "failed": "The report was not sent. Check your connection, then try again."
   }
 }

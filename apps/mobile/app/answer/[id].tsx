@@ -17,6 +17,7 @@ import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { AnswerValues } from "@/ui/answer/context";
 import { CopyAnswer } from "@/ui/answer/CopyAnswer";
+import { ReportAnswer } from "@/ui/answer/ReportAnswer";
 import { Icon } from "@/ui/icons";
 import { useFailure } from "@/ui/failure";
 import { Note, Notice } from "@/ui/kit";
@@ -142,7 +143,10 @@ export default function AnswerScreen() {
         )}
         <View style={styles.copy}>
           {view?.text && isTerminal(view.phase) ? (
-            <CopyAnswer id={id} text={view.text} sheet={() => sheet.current} />
+            <>
+              <ReportAnswer key={id} text={view.text} />
+              <CopyAnswer id={id} text={view.text} sheet={() => sheet.current} />
+            </>
           ) : null}
         </View>
       </View>
@@ -197,5 +201,12 @@ const styles = StyleSheet.create({
   ways: { flexDirection: "row", alignItems: "center" },
   way: { width: 44, height: 48, alignItems: "center", justifyContent: "center" },
   at: { marginStart: 6, fontSize: 13, fontVariant: ["tabular-nums"] },
-  copy: { flex: 1, alignItems: "flex-end", minHeight: 48, justifyContent: "center" },
+  copy: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    minHeight: 48,
+    gap: 4,
+  },
 });

@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Reporting an offensive answer
+- **On the phone, a flag under each answer reports it to who publishes the app**: a reason, a comment and the text of the answer if you want. All
+  that is sent is shown first, and nothing says who you are or which instance you use. A build of your own gives its own address.
+  ([Build variables](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md))
+
 ### Answering in your own words
 - **When Bragnan waits for you, write what you want instead of pressing a button.** What waits is not done, its card goes, and the request goes on with your
   message, on the web, on your phone, in the terminal (`m`) and in the chat apps. A message never allows anything, not even "yes": only the button does.

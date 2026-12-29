@@ -603,6 +603,7 @@
     "title": "Privacy",
     "intro": "Ciò che scrivi e alleghi in questa app va al Bragnan a cui l’hai abbinata. L’app non ha pubblicità né strumenti di analisi.",
     "others": "Le notifiche passano da Expo e poi da Apple o Google, senza dire di cosa parlano. Il riconoscimento vocale del tuo telefono può inviare la tua voce ad Apple o Google.",
+    "reports": "Questa app invia al suo editore una sola cosa: la segnalazione di una risposta, quando ne invii una. Prima ti mostra tutto ciò che contiene.",
     "policy": "Leggi l’informativa sulla privacy"
   },
   "glance": {
@@ -654,5 +655,35 @@
     "connected": "Il tuo orologio è collegato.",
     "late": "Il tuo orologio non ha risposto in tempo. Apri Bragnan su di esso, poi riprova.",
     "devices": "È nella tua lista di dispositivi, sul web, dove puoi disconnetterlo."
+  },
+  "report": {
+    "label": "Segnala questa risposta",
+    "intro": "Per una risposta offensiva o pericolosa. La segnalazione va a chi pubblica questa app, non al tuo assistente. Non dice chi sei.",
+    "reason": "Motivo",
+    "reasons": {
+      "hate": "Che incita all'odio o insultante",
+      "sexual": "Sessuale",
+      "violence": "Violenta o scioccante",
+      "danger": "Pericolosa o che incoraggia l'autolesionismo",
+      "false": "Falsa o fuorviante",
+      "other": "Altro"
+    },
+    "commentField": "Commento (facoltativo)",
+    "commentHint": "Niente di privato: né nome né indirizzo",
+    "comment": "Commento",
+    "withAnswer": "Invia il testo della risposta",
+    "withAnswerAbout": "Aiuta a capire. Verifica prima che non contenga nulla di privato.",
+    "withLongAnswer": "Aiuta a capire. Verifica prima che non contenga nulla di privato. Questa risposta è lunga: viene inviato solo l'inizio.",
+    "see": "Vedi cosa viene inviato",
+    "all": "Questo è tutto ciò che viene inviato",
+    "answer": "La risposta",
+    "version": "Versione dell'app",
+    "system": "Sistema del telefono",
+    "language": "Lingua dell'app",
+    "send": "Invia",
+    "change": "Modifica",
+    "sent": "La segnalazione è stata inviata. Grazie.",
+    "many": "Oggi sono arrivate molte segnalazioni dalla tua rete. Riprova domani.",
+    "failed": "La segnalazione non è stata inviata. Controlla la connessione, poi riprova."
   }
 }

@@ -26,6 +26,7 @@ Design: ADR-0033.
 account. The requests it suggests are answered as they were when they were recorded, with their steps, hologram and
 charts; any other gets an answer that says it is a demo. Its inbox has an action to allow or to refuse, and its files open,
 can be changed and shared. Changes are kept in memory: they are gone once people leave. What needs a real instance (sending a file, notifications) says so.
+**Report this answer** is the one thing that leaves the phone from the demo: it goes to the address of the build, as anywhere else.
 
 **Leave the demo** is at the top of every screen, always at the same place, and in Settings. It goes back to the
 instance of the phone, or to the screen that pairs one. An instance already paired is untouched, and closing the app
@@ -207,6 +208,7 @@ Push tokens come from an Expo project, so the build needs one:
 | --- | --- |
 | `BRAGNAN_EAS_PROJECT_ID` | The Expo (EAS) project id. Without it the app still works, but it cannot receive notifications and says so in Settings. |
 | `BRAGNAN_PRIVACY_POLICY_URL` | The privacy policy that the app opens, in **Settings** and on **Health data**. The official app has its own; a build with another `BRAGNAN_APP_ID` shows none until you give one, and both stores ask for it. |
+| `BRAGNAN_ANSWER_REPORTS_URL` | Where **Report this answer** sends an offensive answer: an HTTPS address that takes the JSON of ADR-0248. The official app has its own; a build with another `BRAGNAN_APP_ID` shows no such button until you give one, and both stores ask for a way to report. |
 | `BRAGNAN_APP_ID` | iOS bundle id and Android package. Defaults to `com.bragnan.app`, the one of the official app; use your own for a build of your own. |
 
 Commands:

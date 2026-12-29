@@ -603,6 +603,7 @@
     "title": "Integritet",
     "intro": "Det du skriver och bifogar i den här appen skickas till den Bragnan du har parat ihop den med. Appen har varken reklam eller analysverktyg.",
     "others": "Aviseringar går via Expo och sedan Apple eller Google, utan vad de handlar om. Telefonens taligenkänning kan skicka din röst till Apple eller Google.",
+    "reports": "Den här appen skickar bara en sak till sin utgivare: en rapport om ett svar, när du skickar en. Först visar den allt som står i den.",
     "policy": "Läs integritetspolicyn"
   },
   "glance": {
@@ -654,5 +655,35 @@
     "connected": "Din klocka är ansluten.",
     "late": "Din klocka svarade inte i tid. Öppna Bragnan på den och försök igen.",
     "devices": "Den finns i din lista över enheter på webben, där du kan logga ut den."
+  },
+  "report": {
+    "label": "Rapportera det här svaret",
+    "intro": "För ett svar som är stötande eller farligt. Rapporten går till den som publicerar den här appen, inte till din assistent. Den säger inte vem du är.",
+    "reason": "Anledning",
+    "reasons": {
+      "hate": "Hatfullt eller förolämpande",
+      "sexual": "Sexuellt",
+      "violence": "Våldsamt eller chockerande",
+      "danger": "Farligt, eller uppmuntrar till självskada",
+      "false": "Felaktigt eller vilseledande",
+      "other": "Något annat"
+    },
+    "commentField": "Kommentar (valfritt)",
+    "commentHint": "Inget privat: varken namn eller adress",
+    "comment": "Kommentar",
+    "withAnswer": "Skicka texten i svaret",
+    "withAnswerAbout": "Det gör det lättare att förstå. Kontrollera först att den inte innehåller något privat.",
+    "withLongAnswer": "Det gör det lättare att förstå. Kontrollera först att den inte innehåller något privat. Svaret är långt: bara början skickas.",
+    "see": "Se vad som skickas",
+    "all": "Det här är allt som skickas",
+    "answer": "Svaret",
+    "version": "Appens version",
+    "system": "Telefonens system",
+    "language": "Appens språk",
+    "send": "Skicka",
+    "change": "Ändra",
+    "sent": "Rapporten skickades. Tack.",
+    "many": "Det har kommit många rapporter från ditt nätverk i dag. Försök igen i morgon.",
+    "failed": "Rapporten skickades inte. Kontrollera din anslutning och försök igen."
   }
 }
