@@ -163,6 +163,19 @@
   --font-sans: var(--font-sans);
 }
 
+/* An alert is often in a narrow card: a long button in it takes two lines, rather than leave the frame. */
+.mantine-Alert-body {
+  min-width: 0;
+}
+.mantine-Alert-body .mantine-Button-root {
+  height: auto;
+  min-height: var(--button-height);
+  max-width: 100%;
+}
+.mantine-Alert-body .mantine-Button-label {
+  white-space: normal;
+}
+
 html,
 body {
   background: var(--bg);

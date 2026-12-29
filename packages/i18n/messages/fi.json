@@ -10639,12 +10639,16 @@
       "state": {
         "chosen": "Tehtävä",
         "done": "Valmis",
-        "not_done": "Ei tehty"
+        "not_done": "Ei tehty",
+        "copying": "Käynnissä",
+        "held": "Keskeytynyt"
       },
       "stateInfo": {
         "chosen": "Rastitit sen. Bragnan tekee sen muun työn ohessa tämän tuonnin keskustelussa.",
         "done": "Bragnan teki sen. Kortti kertoo, mitä siellä nyt on.",
-        "not_done": "Sitä ei voitu tehdä niin kuin sanottiin. Kortti kertoo miksi ja mitä on jäljellä. Rastita se yrittääksesi uudelleen."
+        "not_done": "Sitä ei voitu tehdä niin kuin sanottiin. Kortti kertoo miksi ja mitä on jäljellä. Rastita se yrittääksesi uudelleen.",
+        "copying": "Paikka on valmis, ja sen tiedot kopioidaan siihen. Kortti kertoo, kuinka pitkällä kopiointi on.",
+        "held": "Paikka on valmis, mutta sen tietojen kopiointi pysähtyi ennen loppua. Kortti kertoo syyn ja sen, mitä voidaan tehdä."
       },
       "places": {
         "calendar": "Kalenteri",
@@ -15325,6 +15329,7 @@
       "security_check": "Turvatarkastus",
       "server_backup_nightly": "Käynnistetään yön varmuuskopiointi",
       "server_disk": "Mittaus, mikä täyttää levyn",
+      "data_copy": "Yhdistetyn palvelun tietojen kopioiminen",
       "tables_import": "Tuodaan tiedosto taulukkoon",
       "tasks_alone": "Aloitetaan Bragnanille jääneet tehtävät",
       "tasks_reminders": "Tehtävämuistutukset",
@@ -16503,14 +16508,14 @@
     "starting": "Ensimmäiset rivit ovat tulossa.",
     "background": "Voit poistua tältä sivulta: se jatkuu itsestään.",
     "waits": {
-      "rate_limited": "{service} pyysi hidastamaan. Se jatkuu itsestään klo {time}.",
-      "unreachable": "{service} ei vastaa. Bragnan yrittää uudelleen automaattisesti klo {time}.",
-      "failed": "Tällä palvelimella meni jotain pieleen. Bragnan yrittää uudelleen automaattisesti klo {time}."
+      "rate_limited": "{service} pyysi hidastamaan. Kopiointi jatkuu itsestään. Seuraava yritys: {time}.",
+      "unreachable": "{service} ei vastaa. Bragnan yrittää uudelleen automaattisesti. Seuraava yritys: {time}.",
+      "failed": "Tällä palvelimella tapahtui virhe. Bragnan yrittää uudelleen automaattisesti. Seuraava yritys: {time}."
     },
     "steps": {
       "title": "Kopion vaiheet",
-      "key": "Avain hyväksytty",
-      "table": "Taulukko valmis",
+      "key": "Avain",
+      "table": "Taulukko",
       "rows": "Rivit",
       "end": "Listan loppu",
       "states": {

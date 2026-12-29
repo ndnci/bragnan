@@ -10639,12 +10639,16 @@
       "state": {
         "chosen": "Yapılacak",
         "done": "Yapıldı",
-        "not_done": "Yapılmadı"
+        "not_done": "Yapılmadı",
+        "copying": "Devam ediyor",
+        "held": "Tamamlanmadı"
       },
       "stateInfo": {
         "chosen": "İşaretlediniz. Bragnan bunu bu içe aktarmanın konuşmasında işin geri kalanıyla birlikte yapar.",
         "done": "Bragnan bunu yaptı. Kart şu anda orada ne olduğunu söyler.",
-        "not_done": "Söylendiği gibi yapılamadı. Kart nedenini ve geriye ne kaldığını söyler. Tekrar denemek için işaretleyin."
+        "not_done": "Söylendiği gibi yapılamadı. Kart nedenini ve geriye ne kaldığını söyler. Tekrar denemek için işaretleyin.",
+        "copying": "Konum hazır ve verileri buraya kopyalanıyor. Kart, ne kadar ilerlediğini gösterir.",
+        "held": "Konum hazır, ancak verilerinin kopyası sona ermeden durdu. Kart, nedenini ve ne yapılabileceğini gösterir."
       },
       "places": {
         "calendar": "Takvim",
@@ -15325,6 +15329,7 @@
       "security_check": "Güvenlik kontrolü",
       "server_backup_nightly": "Gece yedeklemesini başlatma",
       "server_disk": "Diski dolduran şeyleri ölçme",
+      "data_copy": "Bağlı bir hizmetin verilerini kopyalama",
       "tables_import": "Bir dosyayı tabloya aktarma",
       "tasks_alone": "Bragnan'a bırakılan görevlere başlanıyor",
       "tasks_reminders": "Görev hatırlatıcıları",
@@ -16503,14 +16508,14 @@
     "starting": "İlk satırlar yolda.",
     "background": "Bu sayfadan ayrılabilirsiniz: kendiliğinden devam eder.",
     "waits": {
-      "rate_limited": "{service} yavaşlamanızı istedi. {time} saatinde kendiliğinden devam eder.",
-      "unreachable": "{service} yanıt vermiyor. Bragnan {time} saatinde kendiliğinden tekrar dener.",
-      "failed": "Bu sunucuda bir şeyler ters gitti. Bragnan {time} saatinde kendiliğinden tekrar dener."
+      "rate_limited": "{service} yavaşlamanızı istedi. Kopyalama kendiliğinden devam eder. Sonraki deneme: {time}.",
+      "unreachable": "{service} yanıt vermiyor. Bragnan kendiliğinden tekrar dener. Sonraki deneme: {time}.",
+      "failed": "Bu sunucuda bir sorun oluştu. Bragnan kendiliğinden tekrar dener. Sonraki deneme: {time}."
     },
     "steps": {
       "title": "Kopyalama adımları",
-      "key": "Anahtar kabul edildi",
-      "table": "Tablo hazır",
+      "key": "Anahtar",
+      "table": "Tablo",
       "rows": "Satırlar",
       "end": "Listenin sonu",
       "states": {

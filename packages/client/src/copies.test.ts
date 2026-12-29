@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  dataState,
+  timeOf,
   canBeLookedAt,
   canGoOn,
   ofCard,
@@ -89,5 +91,19 @@ describe("a copy of data", () => {
     expect(ofCard(all, "i1", "notion").map((c) => c.id)).toEqual(["new", "other"]);
     expect(ofCard(all, "i1", "calendar")).toEqual([]);
     expect(ofCard(undefined, "i1", "notion")).toEqual([]);
+  });
+
+  it("has a card that is not done before its data is there", () => {
+    expect(dataState([])).toBeNull();
+    expect(dataState([copy({ status: "done" })])).toBeNull();
+    expect(dataState([copy({ status: "done" }), copy()])).toBe("copying");
+    expect(dataState([copy(), copy({ status: "stuck" })])).toBe("held");
+    expect(dataState([copy({ status: "stopped" })])).toBe("held");
+  });
+
+  it("says the day it goes on only when it is another one", () => {
+    const now = new Date(2026, 11, 29, 14, 0);
+    expect(timeOf(new Date(2026, 11, 29, 15, 33).toISOString(), now)).not.toHaveProperty("weekday");
+    expect(timeOf(new Date(2026, 11, 30, 2, 0).toISOString(), now)).toHaveProperty("weekday", "long");
   });
 });

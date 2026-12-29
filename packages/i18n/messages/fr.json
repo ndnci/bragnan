@@ -10639,12 +10639,16 @@
       "state": {
         "chosen": "À faire",
         "done": "Fait",
-        "not_done": "Pas fait"
+        "not_done": "Pas fait",
+        "copying": "En cours",
+        "held": "Inachevé"
       },
       "stateInfo": {
         "chosen": "Vous l’avez coché. Bragnan le fait avec le reste du travail, dans la conversation de cet import.",
         "done": "Bragnan l’a fait. La carte dit ce qui est là maintenant.",
-        "not_done": "Cela n’a pas pu être fait comme prévu. La carte dit pourquoi, et ce qui reste. Cochez-la pour réessayer."
+        "not_done": "Cela n’a pas pu être fait comme prévu. La carte dit pourquoi, et ce qui reste. Cochez-la pour réessayer.",
+        "copying": "L’emplacement est prêt et ses données y sont en cours de copie. La carte indique l’avancement.",
+        "held": "L’emplacement est prêt, mais la copie de ses données s’est arrêtée avant la fin. La carte indique pourquoi et ce qui peut être fait."
       },
       "places": {
         "calendar": "Agenda",
@@ -15325,6 +15329,7 @@
       "security_check": "Vérification de sécurité",
       "server_backup_nightly": "Lancement de la sauvegarde de la nuit",
       "server_disk": "Mesure de ce qui remplit le disque",
+      "data_copy": "Copie des données d’un service connecté",
       "tables_import": "Import d’un fichier dans un tableau",
       "tasks_alone": "Démarrage des tâches laissées à Bragnan",
       "tasks_reminders": "Rappels des tâches",
@@ -16503,20 +16508,20 @@
     "starting": "Les premières lignes sont en route.",
     "background": "Vous pouvez quitter cette page : elle continue toute seule.",
     "waits": {
-      "rate_limited": "{service} a demandé de ralentir. La copie continue toute seule à {time}.",
-      "unreachable": "{service} ne répond pas. Bragnan réessaie tout seul à {time}.",
-      "failed": "Quelque chose s’est mal passé sur ce serveur. Bragnan réessaie tout seul à {time}."
+      "rate_limited": "{service} a demandé de ralentir. La copie se poursuit d’elle-même. Prochaine tentative : {time}.",
+      "unreachable": "{service} ne répond pas. Bragnan réessaie automatiquement. Prochaine tentative : {time}.",
+      "failed": "Un problème est survenu sur ce serveur. Bragnan réessaie automatiquement. Prochaine tentative : {time}."
     },
     "steps": {
       "title": "Étapes de la copie",
-      "key": "Clé acceptée",
-      "table": "Table prête",
+      "key": "Clé",
+      "table": "Tableau",
       "rows": "Lignes",
       "end": "Fin de la liste",
       "states": {
-        "done": "terminée",
+        "done": "terminé",
         "now": "en cours",
-        "wrong": "bloquée",
+        "wrong": "bloqué",
         "waits": "pas encore"
       }
     },
@@ -16525,13 +16530,13 @@
       "unreachable": "{service} n’a pas répondu depuis plusieurs heures.",
       "failed": "Quelque chose s’est mal passé sur ce serveur plusieurs fois.",
       "key_refused": "{service} refuse la clé, ou la clé ne voit pas cette liste. Remplacez la clé, ou donnez-lui accès dans {service}.",
-      "not_connected": "{service} n’est plus connecté, ou est désactivé dans APIs.",
+      "not_connected": "{service} n’est plus connecté, ou est désactivé dans les API.",
       "refused": "{service} refuse ce que Bragnan demande. Demandez à Bragnan de regarder : il peut corriger.",
       "unexpected_answer": "{service} répond d’une autre façon qu’avant. Demandez à Bragnan de regarder : il peut corriger.",
       "another_address": "{service} envoie vers une autre adresse, où votre clé ne va jamais. Demandez à Bragnan de chercher un autre moyen.",
       "goes_round": "{service} redonne la même page encore et encore. Demandez à Bragnan de regarder : il peut corriger.",
-      "table_full": "La table a autant de lignes qu’elle peut en contenir ({$tableRows}).",
-      "table_gone": "La table a été supprimée, ou vous ne pouvez plus y écrire."
+      "table_full": "Le tableau a autant de lignes qu’il peut en contenir ({$tableRows}).",
+      "table_gone": "Le tableau a été supprimé, ou vous ne pouvez plus y écrire."
     },
     "said": "Ce que {service} répond : {words}",
     "safe": "{copied, plural, =0 {Rien n’est encore copié.} one {La ligne déjà copiée est en sécurité.} other {Les # lignes déjà copiées sont en sécurité.}}",
@@ -16547,6 +16552,6 @@
     "skipped": "{count, plural, one {# ligne ignorée} other {# lignes ignorées}}",
     "emptied": "{count, plural, one {# cellule laissée vide} other {# cellules laissées vides}}",
     "forget": "Ne plus afficher ceci",
-    "open": "Ouvrir la table"
+    "open": "Ouvrir le tableau"
   }
 }

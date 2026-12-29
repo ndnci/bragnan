@@ -29,6 +29,13 @@ export function waitOf(
   return { why: why === "rate_limited" || why === "unreachable" ? why : "failed", until: c.resume_at };
 }
 
+/** How the time it waits for is written: the day too, unless it is today. */
+export const timeOf = (until: string, now = new Date()) => ({
+  ...(new Date(until).toDateString() === now.toDateString() ? {} : { weekday: "long" as const }),
+  hour: "2-digit" as const,
+  minute: "2-digit" as const,
+});
+
 /** What only the person can repair, in the connection; the assistant can look at the rest. */
 export const isOfTheKey = (c: DataCopy) => c.error_code === "key_refused" || c.error_code === "not_connected";
 /** Nothing goes on with a table that is gone. */
@@ -67,4 +74,10 @@ export const ofTable = (all: DataCopy[] | undefined, table: string) => all?.find
 export function ofCard(all: DataCopy[] | undefined, item: string, card: string): DataCopy[] {
   const mine = (all ?? []).filter((c) => c.import_id === item && c.card === card);
   return mine.filter((c, i) => mine.findIndex((x) => x.table_id === c.table_id) === i);
+}
+
+/** The card says it is done once its data is there too: until then, where its copies are. */
+export function dataState(copies: DataCopy[]): "copying" | "held" | null {
+  if (copies.some((c) => c.status === "stuck" || c.status === "stopped")) return "held";
+  return copies.some((c) => c.status === "running") ? "copying" : null;
 }

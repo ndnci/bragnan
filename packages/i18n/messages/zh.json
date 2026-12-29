@@ -10639,12 +10639,16 @@
       "state": {
         "chosen": "待执行",
         "done": "已完成",
-        "not_done": "未完成"
+        "not_done": "未完成",
+        "copying": "进行中",
+        "held": "未完成"
       },
       "stateInfo": {
         "chosen": "您已勾选。Bragnan 会在本次导入的对话中与其他工作一起执行。",
         "done": "Bragnan 已完成。卡片上说明了现在有什么。",
-        "not_done": "无法按所述方式完成。卡片上说明了原因以及剩余内容。勾选它以重试。"
+        "not_done": "无法按所述方式完成。卡片上说明了原因以及剩余内容。勾选它以重试。",
+        "copying": "该位置已就绪，其数据正在复制到其中。卡片显示了进度。",
+        "held": "该位置已就绪，但其数据副本在完成前已停止。卡片说明了原因以及可以采取的措施。"
       },
       "places": {
         "calendar": "日历",
@@ -15325,6 +15329,7 @@
       "security_check": "安全检查",
       "server_backup_nightly": "启动夜间备份",
       "server_disk": "测量磁盘占用情况",
+      "data_copy": "复制已连接服务的数据",
       "tables_import": "将文件导入到表中",
       "tasks_alone": "开始处理留给Bragnan的任务",
       "tasks_reminders": "任务提醒",
@@ -16503,14 +16508,14 @@
     "starting": "首批行正在传输中。",
     "background": "您可以离开此页面：它会自行继续运行。",
     "waits": {
-      "rate_limited": "{service} 要求放慢速度。它将在 {time} 自行继续。",
-      "unreachable": "{service} 没有响应。Bragnan 将在 {time} 自行重试。",
-      "failed": "此服务器上出现了问题。Bragnan 将在 {time} 自行重试。"
+      "rate_limited": "{service} 要求放慢速度。复制会自动继续。下次尝试：{time}。",
+      "unreachable": "{service} 无响应。Bragnan 会自动重试。下次尝试：{time}。",
+      "failed": "此服务器上出现了问题。Bragnan 会自动重试。下次尝试：{time}。"
     },
     "steps": {
       "title": "复制步骤",
-      "key": "密钥已接受",
-      "table": "表格已就绪",
+      "key": "键",
+      "table": "表",
       "rows": "行",
       "end": "列表末尾",
       "states": {

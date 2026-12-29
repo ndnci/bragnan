@@ -10639,12 +10639,16 @@
       "state": {
         "chosen": "Da fare",
         "done": "Fatto",
-        "not_done": "Non fatto"
+        "not_done": "Non fatto",
+        "copying": "In corso",
+        "held": "Non completato"
       },
       "stateInfo": {
         "chosen": "L'hai spuntato. Bragnan lo fa con il resto del lavoro, nella conversazione di questa importazione.",
         "done": "Bragnan l'ha fatto. La scheda dice cosa c'è ora.",
-        "not_done": "Non è stato possibile farlo come indicato. La scheda dice perché e cosa resta. Spuntalo per riprovare."
+        "not_done": "Non è stato possibile farlo come indicato. La scheda dice perché e cosa resta. Spuntalo per riprovare.",
+        "copying": "La posizione è pronta e i suoi dati vengono copiati al suo interno. La scheda indica a che punto è.",
+        "held": "La posizione è pronta, ma la copia dei suoi dati si è interrotta prima della fine. La scheda indica il motivo e cosa si può fare."
       },
       "places": {
         "calendar": "Calendario",
@@ -15325,6 +15329,7 @@
       "security_check": "Controllo di sicurezza",
       "server_backup_nightly": "Avvio del backup notturno",
       "server_disk": "Misurazione di cosa riempie il disco",
+      "data_copy": "Copia dei dati di un servizio connesso",
       "tables_import": "Importazione di un file in una tabella",
       "tasks_alone": "Avviando le attività lasciate a Bragnan",
       "tasks_reminders": "Promemoria attività",
@@ -16503,14 +16508,14 @@
     "starting": "Le prime righe sono in arrivo.",
     "background": "Puoi lasciare questa pagina: prosegue da sola.",
     "waits": {
-      "rate_limited": "{service} ha chiesto di rallentare. Prosegue da sola alle {time}.",
-      "unreachable": "{service} non risponde. Bragnan riprova da solo alle {time}.",
-      "failed": "Qualcosa è andato storto su questo server. Bragnan riprova da solo alle {time}."
+      "rate_limited": "{service} ha chiesto di rallentare. La copia prosegue da sola. Prossimo tentativo: {time}.",
+      "unreachable": "{service} non risponde. Bragnan riprova da solo. Prossimo tentativo: {time}.",
+      "failed": "Qualcosa è andato storto su questo server. Bragnan riprova da solo. Prossimo tentativo: {time}."
     },
     "steps": {
       "title": "Fasi della copia",
-      "key": "Chiave accettata",
-      "table": "Tabella pronta",
+      "key": "Chiave",
+      "table": "Tabella",
       "rows": "Righe",
       "end": "Fine dell'elenco",
       "states": {

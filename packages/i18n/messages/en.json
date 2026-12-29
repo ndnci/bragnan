@@ -10639,12 +10639,16 @@
       "state": {
         "chosen": "To do",
         "done": "Done",
-        "not_done": "Not done"
+        "not_done": "Not done",
+        "copying": "Under way",
+        "held": "Not over"
       },
       "stateInfo": {
         "chosen": "You ticked it. Bragnan does it with the rest of the work, in the conversation of this import.",
         "done": "Bragnan did it. The card says what is there now.",
-        "not_done": "It could not be done as it was said. The card says why, and what is left. Tick it to try again."
+        "not_done": "It could not be done as it was said. The card says why, and what is left. Tick it to try again.",
+        "copying": "The place is ready, and its data is being copied into it. The card says how far it is.",
+        "held": "The place is ready, but the copy of its data stopped before the end. The card says why, and what can be done."
       },
       "places": {
         "calendar": "Calendar",
@@ -15325,6 +15329,7 @@
       "security_check": "Security check",
       "server_backup_nightly": "Starting the backup of the night",
       "server_disk": "Measuring what fills the disk",
+      "data_copy": "Copying the data of a connected service",
       "tables_import": "Importing a file into a table",
       "tasks_alone": "Starting the tasks left to Bragnan",
       "tasks_reminders": "Task reminders",
@@ -16503,14 +16508,14 @@
     "starting": "The first rows are on their way.",
     "background": "You can leave this page: it goes on by itself.",
     "waits": {
-      "rate_limited": "{service} asked to slow down. It goes on by itself at {time}.",
-      "unreachable": "{service} does not answer. Bragnan tries again by itself at {time}.",
-      "failed": "Something went wrong on this server. Bragnan tries again by itself at {time}."
+      "rate_limited": "{service} asked to slow down. The copy goes on by itself. Next try: {time}.",
+      "unreachable": "{service} does not answer. Bragnan tries again by itself. Next try: {time}.",
+      "failed": "Something went wrong on this server. Bragnan tries again by itself. Next try: {time}."
     },
     "steps": {
       "title": "Steps of the copy",
-      "key": "Key accepted",
-      "table": "Table ready",
+      "key": "Key",
+      "table": "Table",
       "rows": "Rows",
       "end": "End of the list",
       "states": {

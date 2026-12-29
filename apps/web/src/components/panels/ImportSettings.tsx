@@ -283,6 +283,7 @@ function Upload({ onUploaded }: { onUploaded: (item: AgentImport) => void }) {
       {advised === id && (
         <InfoBadge
           size="xs"
+          className="shrink-0"
           color="violet"
           variant="light"
           info={

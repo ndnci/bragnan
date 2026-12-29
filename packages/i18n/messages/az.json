@@ -10639,12 +10639,16 @@
       "state": {
         "chosen": "Ediləcək",
         "done": "Edildi",
-        "not_done": "Edilmədi"
+        "not_done": "Edilmədi",
+        "copying": "Davam edir",
+        "held": "Bitməyib"
       },
       "stateInfo": {
         "chosen": "Siz işarələdiniz. Bragnan bunu bu idxalın söhbətində qalan işlərlə birlikdə edir.",
         "done": "Bragnan bunu etdi. Kart indi nə olduğunu göstərir.",
-        "not_done": "Deyildiyi kimi edilə bilmədi. Kart səbəbini və nəyin qaldığını göstərir. Yenidən cəhd etmək üçün işarələyin."
+        "not_done": "Deyildiyi kimi edilə bilmədi. Kart səbəbini və nəyin qaldığını göstərir. Yenidən cəhd etmək üçün işarələyin.",
+        "copying": "Yer hazırdır və onun məlumatları ora köçürülür. Kart bunun nə qədər irəlilədiyini göstərir.",
+        "held": "Yer hazırdır, lakin onun məlumatlarının surəti sona çatmadan dayanıb. Kart səbəbi və nə edilə biləcəyini göstərir."
       },
       "places": {
         "calendar": "Təqvim",
@@ -15325,6 +15329,7 @@
       "security_check": "Təhlükəsizlik yoxlaması",
       "server_backup_nightly": "Gecə ehtiyat nüsxəsinin başladılması",
       "server_disk": "Diski nə doldurduğunu ölçmək",
+      "data_copy": "Qoşulmuş xidmətin məlumatlarının kopyalanması",
       "tables_import": "Faylın cədvələ idxal edilməsi",
       "tasks_alone": "Bragnana qalan tapşırıqlara başlanılır",
       "tasks_reminders": "Tapşırıq xatırlatmaları",
@@ -16503,14 +16508,14 @@
     "starting": "İlk sətirlər yoldadır.",
     "background": "Bu səhifəni tərk edə bilərsiniz: özü davam edir.",
     "waits": {
-      "rate_limited": "{service} yavaşlamağı xahiş etdi. {time} vaxtı özü davam edir.",
-      "unreachable": "{service} cavab vermir. Bragnan {time} vaxtı özü yenidən cəhd edir.",
-      "failed": "Bu serverdə nəsə səhv getdi. Bragnan {time} vaxtı özü yenidən cəhd edir."
+      "rate_limited": "{service} yavaşlamağı xahiş etdi. Surət özü davam edir. Növbəti cəhd: {time}.",
+      "unreachable": "{service} cavab vermir. Bragnan özü yenidən cəhd edir. Növbəti cəhd: {time}.",
+      "failed": "Bu serverdə nəsə səhv getdi. Bragnan özü yenidən cəhd edir. Növbəti cəhd: {time}."
     },
     "steps": {
       "title": "Köçürmənin addımları",
-      "key": "Açar qəbul edildi",
-      "table": "Cədvəl hazırdır",
+      "key": "Açar",
+      "table": "Cədvəl",
       "rows": "Sətirlər",
       "end": "Siyahının sonu",
       "states": {

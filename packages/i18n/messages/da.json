@@ -10639,12 +10639,16 @@
       "state": {
         "chosen": "Skal gøres",
         "done": "Udført",
-        "not_done": "Ikke udført"
+        "not_done": "Ikke udført",
+        "copying": "I gang",
+        "held": "Ikke afsluttet"
       },
       "stateInfo": {
         "chosen": "Du markerede det. Bragnan gør det sammen med resten af arbejdet, i samtalen for denne import.",
         "done": "Bragnan gjorde det. Kortet siger, hvad der er der nu.",
-        "not_done": "Det kunne ikke gøres, som det blev sagt. Kortet siger hvorfor, og hvad der er tilbage. Markér det for at prøve igen."
+        "not_done": "Det kunne ikke gøres, som det blev sagt. Kortet siger hvorfor, og hvad der er tilbage. Markér det for at prøve igen.",
+        "copying": "Pladsen er klar, og dens data kopieres over til den. Kortet viser, hvor langt den er.",
+        "held": "Pladsen er klar, men kopien af dens data stoppede før slutningen. Kortet viser hvorfor, og hvad der kan gøres."
       },
       "places": {
         "calendar": "Kalender",
@@ -15325,6 +15329,7 @@
       "security_check": "Sikkerhedstjek",
       "server_backup_nightly": "Start af nattens backup",
       "server_disk": "Måler hvad der fylder disken",
+      "data_copy": "Kopiering af data fra en tilknyttet tjeneste",
       "tables_import": "Importerer en fil til en tabel",
       "tasks_alone": "Starter opgaverne, der er overladt til Bragnan",
       "tasks_reminders": "Opgavereminders",
@@ -16503,14 +16508,14 @@
     "starting": "De første rækker er på vej.",
     "background": "Du kan forlade denne side: den fortsætter af sig selv.",
     "waits": {
-      "rate_limited": "{service} bad om at sætte farten ned. Den fortsætter af sig selv kl. {time}.",
-      "unreachable": "{service} svarer ikke. Bragnan prøver igen af sig selv kl. {time}.",
-      "failed": "Noget gik galt på denne server. Bragnan prøver igen af sig selv kl. {time}."
+      "rate_limited": "{service} bad om at sætte farten ned. Kopien fortsætter af sig selv. Næste forsøg: {time}.",
+      "unreachable": "{service} svarer ikke. Bragnan prøver igen af sig selv. Næste forsøg: {time}.",
+      "failed": "Noget gik galt på denne server. Bragnan prøver igen af sig selv. Næste forsøg: {time}."
     },
     "steps": {
       "title": "Trin i kopien",
-      "key": "Nøgle accepteret",
-      "table": "Tabel klar",
+      "key": "Nøgle",
+      "table": "Tabel",
       "rows": "Rækker",
       "end": "Slutningen af listen",
       "states": {

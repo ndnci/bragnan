@@ -570,7 +570,7 @@ pub async fn go_on(x: &Copier, db: &Db, id: Uuid, turn: i32) -> Result<(), Error
             code: "refused",
             said,
         })) if matches!(place, Some(Place::Cursor(_) | Place::Address(_))) => {
-            if work.from_the_start().await? {
+            if work.start_over().await? {
                 Ok(())
             } else {
                 trouble(db, scope, id, Some(turn), Trouble::stuck("refused", said)).await
@@ -940,7 +940,7 @@ impl Work<'_> {
     }
 
     /// Reads the list from its start. False when that was done already and nothing new came of it.
-    async fn from_the_start(&self) -> Result<bool, Error> {
+    async fn start_over(&self) -> Result<bool, Error> {
         let mut tx = self.db.scoped(self.scope).await?;
         let start = self.recipe.next.as_ref().and_then(recipe::Next::start);
         let turn: Option<i32> = sqlx::query_scalar(

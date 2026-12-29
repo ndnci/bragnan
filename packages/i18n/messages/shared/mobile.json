@@ -1604,12 +1604,16 @@
         "state": {
           "chosen": "To do",
           "done": "Done",
-          "not_done": "Not done"
+          "not_done": "Not done",
+          "copying": "Under way",
+          "held": "Not over"
         },
         "stateInfo": {
           "chosen": "You ticked it. Bragnan does it with the rest of the work, in the conversation of this import.",
           "done": "Bragnan did it. The card says what is there now.",
-          "not_done": "It could not be done as it was said. The card says why, and what is left. Tick it to try again."
+          "not_done": "It could not be done as it was said. The card says why, and what is left. Tick it to try again.",
+          "copying": "The place is ready, and its data is being copied into it. The card says how far it is.",
+          "held": "The place is ready, but the copy of its data stopped before the end. The card says why, and what can be done."
         },
         "places": {
           "calendar": "Calendar",
@@ -2016,14 +2020,14 @@
       "starting": "The first rows are on their way.",
       "background": "You can leave this page: it goes on by itself.",
       "waits": {
-        "rate_limited": "{service} asked to slow down. It goes on by itself at {time}.",
-        "unreachable": "{service} does not answer. Bragnan tries again by itself at {time}.",
-        "failed": "Something went wrong on this server. Bragnan tries again by itself at {time}."
+        "rate_limited": "{service} asked to slow down. The copy goes on by itself. Next try: {time}.",
+        "unreachable": "{service} does not answer. Bragnan tries again by itself. Next try: {time}.",
+        "failed": "Something went wrong on this server. Bragnan tries again by itself. Next try: {time}."
       },
       "steps": {
         "title": "Steps of the copy",
-        "key": "Key accepted",
-        "table": "Table ready",
+        "key": "Key",
+        "table": "Table",
         "rows": "Rows",
         "end": "End of the list",
         "states": {
@@ -3761,12 +3765,16 @@
         "state": {
           "chosen": "À faire",
           "done": "Fait",
-          "not_done": "Pas fait"
+          "not_done": "Pas fait",
+          "copying": "En cours",
+          "held": "Inachevé"
         },
         "stateInfo": {
           "chosen": "Vous l’avez coché. Bragnan le fait avec le reste du travail, dans la conversation de cet import.",
           "done": "Bragnan l’a fait. La carte dit ce qui est là maintenant.",
-          "not_done": "Cela n’a pas pu être fait comme prévu. La carte dit pourquoi, et ce qui reste. Cochez-la pour réessayer."
+          "not_done": "Cela n’a pas pu être fait comme prévu. La carte dit pourquoi, et ce qui reste. Cochez-la pour réessayer.",
+          "copying": "L’emplacement est prêt et ses données y sont en cours de copie. La carte indique l’avancement.",
+          "held": "L’emplacement est prêt, mais la copie de ses données s’est arrêtée avant la fin. La carte indique pourquoi et ce qui peut être fait."
         },
         "places": {
           "calendar": "Agenda",
@@ -4173,20 +4181,20 @@
       "starting": "Les premières lignes sont en route.",
       "background": "Vous pouvez quitter cette page : elle continue toute seule.",
       "waits": {
-        "rate_limited": "{service} a demandé de ralentir. La copie continue toute seule à {time}.",
-        "unreachable": "{service} ne répond pas. Bragnan réessaie tout seul à {time}.",
-        "failed": "Quelque chose s’est mal passé sur ce serveur. Bragnan réessaie tout seul à {time}."
+        "rate_limited": "{service} a demandé de ralentir. La copie se poursuit d’elle-même. Prochaine tentative : {time}.",
+        "unreachable": "{service} ne répond pas. Bragnan réessaie automatiquement. Prochaine tentative : {time}.",
+        "failed": "Un problème est survenu sur ce serveur. Bragnan réessaie automatiquement. Prochaine tentative : {time}."
       },
       "steps": {
         "title": "Étapes de la copie",
-        "key": "Clé acceptée",
-        "table": "Table prête",
+        "key": "Clé",
+        "table": "Tableau",
         "rows": "Lignes",
         "end": "Fin de la liste",
         "states": {
-          "done": "terminée",
+          "done": "terminé",
           "now": "en cours",
-          "wrong": "bloquée",
+          "wrong": "bloqué",
           "waits": "pas encore"
         }
       },
@@ -4195,13 +4203,13 @@
         "unreachable": "{service} n’a pas répondu depuis plusieurs heures.",
         "failed": "Quelque chose s’est mal passé sur ce serveur plusieurs fois.",
         "key_refused": "{service} refuse la clé, ou la clé ne voit pas cette liste. Remplacez la clé, ou donnez-lui accès dans {service}.",
-        "not_connected": "{service} n’est plus connecté, ou est désactivé dans APIs.",
+        "not_connected": "{service} n’est plus connecté, ou est désactivé dans les API.",
         "refused": "{service} refuse ce que Bragnan demande. Demandez à Bragnan de regarder : il peut corriger.",
         "unexpected_answer": "{service} répond d’une autre façon qu’avant. Demandez à Bragnan de regarder : il peut corriger.",
         "another_address": "{service} envoie vers une autre adresse, où votre clé ne va jamais. Demandez à Bragnan de chercher un autre moyen.",
         "goes_round": "{service} redonne la même page encore et encore. Demandez à Bragnan de regarder : il peut corriger.",
-        "table_full": "La table a autant de lignes qu’elle peut en contenir (50 000).",
-        "table_gone": "La table a été supprimée, ou vous ne pouvez plus y écrire."
+        "table_full": "Le tableau a autant de lignes qu’il peut en contenir (50 000).",
+        "table_gone": "Le tableau a été supprimé, ou vous ne pouvez plus y écrire."
       },
       "said": "Ce que {service} répond : {words}",
       "safe": "{copied, plural, =0 {Rien n’est encore copié.} one {La ligne déjà copiée est en sécurité.} other {Les # lignes déjà copiées sont en sécurité.}}",
@@ -4214,7 +4222,7 @@
       "skipped": "{count, plural, one {# ligne ignorée} other {# lignes ignorées}}",
       "emptied": "{count, plural, one {# cellule laissée vide} other {# cellules laissées vides}}",
       "forget": "Ne plus afficher ceci",
-      "open": "Ouvrir la table"
+      "open": "Ouvrir le tableau"
     },
     "guide": {
       "next": "Suivant",
@@ -5918,12 +5926,16 @@
         "state": {
           "chosen": "Por hacer",
           "done": "Hecho",
-          "not_done": "No hecho"
+          "not_done": "No hecho",
+          "copying": "En curso",
+          "held": "Sin terminar"
         },
         "stateInfo": {
           "chosen": "Lo marcaste. Bragnan lo hará con el resto del trabajo, en la conversación de esta importación.",
           "done": "Bragnan lo hizo. La tarjeta dice lo que hay ahora.",
-          "not_done": "No se pudo hacer tal como se dijo. La tarjeta dice por qué y qué queda. Márcalo para intentarlo de nuevo."
+          "not_done": "No se pudo hacer tal como se dijo. La tarjeta dice por qué y qué queda. Márcalo para intentarlo de nuevo.",
+          "copying": "El lugar está listo y sus datos se están copiando en él. La tarjeta indica el progreso.",
+          "held": "El lugar está listo, pero la copia de sus datos se detuvo antes de terminar. La tarjeta indica el motivo y qué se puede hacer."
         },
         "places": {
           "calendar": "Calendario",
@@ -6330,14 +6342,14 @@
       "starting": "Las primeras filas están en camino.",
       "background": "Puedes salir de esta página: continúa por sí sola.",
       "waits": {
-        "rate_limited": "{service} pidió ir más despacio. Continúa por sí sola a las {time}.",
-        "unreachable": "{service} no responde. Bragnan lo intenta de nuevo por sí solo a las {time}.",
-        "failed": "Algo salió mal en este servidor. Bragnan lo intenta de nuevo por sí solo a las {time}."
+        "rate_limited": "{service} pidió reducir la velocidad. La copia continúa por sí sola. Próximo intento: {time}.",
+        "unreachable": "{service} no responde. Bragnan lo intenta de nuevo por sí solo. Próximo intento: {time}.",
+        "failed": "Algo salió mal en este servidor. Bragnan lo intenta de nuevo por sí solo. Próximo intento: {time}."
       },
       "steps": {
         "title": "Pasos de la copia",
-        "key": "Clave aceptada",
-        "table": "Tabla lista",
+        "key": "Clave",
+        "table": "Tabla",
         "rows": "Filas",
         "end": "Fin de la lista",
         "states": {
@@ -8075,12 +8087,16 @@
         "state": {
           "chosen": "Da fare",
           "done": "Fatto",
-          "not_done": "Non fatto"
+          "not_done": "Non fatto",
+          "copying": "In corso",
+          "held": "Non completato"
         },
         "stateInfo": {
           "chosen": "L'hai spuntato. Bragnan lo fa con il resto del lavoro, nella conversazione di questa importazione.",
           "done": "Bragnan l'ha fatto. La scheda dice cosa c'è ora.",
-          "not_done": "Non è stato possibile farlo come indicato. La scheda dice perché e cosa resta. Spuntalo per riprovare."
+          "not_done": "Non è stato possibile farlo come indicato. La scheda dice perché e cosa resta. Spuntalo per riprovare.",
+          "copying": "La posizione è pronta e i suoi dati vengono copiati al suo interno. La scheda indica a che punto è.",
+          "held": "La posizione è pronta, ma la copia dei suoi dati si è interrotta prima della fine. La scheda indica il motivo e cosa si può fare."
         },
         "places": {
           "calendar": "Calendario",
@@ -8487,14 +8503,14 @@
       "starting": "Le prime righe sono in arrivo.",
       "background": "Puoi lasciare questa pagina: prosegue da sola.",
       "waits": {
-        "rate_limited": "{service} ha chiesto di rallentare. Prosegue da sola alle {time}.",
-        "unreachable": "{service} non risponde. Bragnan riprova da solo alle {time}.",
-        "failed": "Qualcosa è andato storto su questo server. Bragnan riprova da solo alle {time}."
+        "rate_limited": "{service} ha chiesto di rallentare. La copia prosegue da sola. Prossimo tentativo: {time}.",
+        "unreachable": "{service} non risponde. Bragnan riprova da solo. Prossimo tentativo: {time}.",
+        "failed": "Qualcosa è andato storto su questo server. Bragnan riprova da solo. Prossimo tentativo: {time}."
       },
       "steps": {
         "title": "Fasi della copia",
-        "key": "Chiave accettata",
-        "table": "Tabella pronta",
+        "key": "Chiave",
+        "table": "Tabella",
         "rows": "Righe",
         "end": "Fine dell'elenco",
         "states": {
@@ -10232,12 +10248,16 @@
         "state": {
           "chosen": "Zu erledigen",
           "done": "Erledigt",
-          "not_done": "Nicht erledigt"
+          "not_done": "Nicht erledigt",
+          "copying": "Läuft",
+          "held": "Nicht abgeschlossen"
         },
         "stateInfo": {
           "chosen": "Du hast es angehakt. Bragnan erledigt es mit dem Rest der Arbeit, in der Unterhaltung dieses Imports.",
           "done": "Bragnan hat es erledigt. Die Karte sagt, was jetzt da ist.",
-          "not_done": "Es konnte nicht so erledigt werden, wie es gesagt wurde. Die Karte sagt, warum, und was übrig bleibt. Hake es an, um es erneut zu versuchen."
+          "not_done": "Es konnte nicht so erledigt werden, wie es gesagt wurde. Die Karte sagt, warum, und was übrig bleibt. Hake es an, um es erneut zu versuchen.",
+          "copying": "Der Ort ist bereit, und seine Daten werden dorthin kopiert. Die Karte zeigt, wie weit es ist.",
+          "held": "Der Ort ist bereit, aber die Kopie seiner Daten wurde vor dem Ende gestoppt. Die Karte zeigt, warum und was getan werden kann."
         },
         "places": {
           "calendar": "Kalender",
@@ -10644,14 +10664,14 @@
       "starting": "Die ersten Zeilen sind unterwegs.",
       "background": "Du kannst diese Seite verlassen: Es geht von selbst weiter.",
       "waits": {
-        "rate_limited": "{service} hat darum gebeten, langsamer zu werden. Es geht um {time} von selbst weiter.",
-        "unreachable": "{service} antwortet nicht. Bragnan versucht es um {time} von selbst erneut.",
-        "failed": "Auf diesem Server ist etwas schiefgegangen. Bragnan versucht es um {time} von selbst erneut."
+        "rate_limited": "{service} hat darum gebeten, langsamer zu machen. Die Kopie läuft von selbst weiter. Nächster Versuch: {time}.",
+        "unreachable": "{service} antwortet nicht. Bragnan versucht es von selbst erneut. Nächster Versuch: {time}.",
+        "failed": "Auf diesem Server ist etwas schiefgelaufen. Bragnan versucht es von selbst erneut. Nächster Versuch: {time}."
       },
       "steps": {
         "title": "Schritte der Kopie",
-        "key": "Schlüssel akzeptiert",
-        "table": "Tabelle bereit",
+        "key": "Schlüssel",
+        "table": "Tabelle",
         "rows": "Zeilen",
         "end": "Ende der Liste",
         "states": {
@@ -12389,12 +12409,16 @@
         "state": {
           "chosen": "Te doen",
           "done": "Gedaan",
-          "not_done": "Niet gedaan"
+          "not_done": "Niet gedaan",
+          "copying": "Bezig",
+          "held": "Niet voltooid"
         },
         "stateInfo": {
           "chosen": "Je hebt het aangevinkt. Bragnan doet het met de rest van het werk, in het gesprek van deze import.",
           "done": "Bragnan heeft het gedaan. De kaart zegt wat er nu is.",
-          "not_done": "Het kon niet worden gedaan zoals het gezegd was. De kaart zegt waarom, en wat er nog over is. Vink het aan om het opnieuw te proberen."
+          "not_done": "Het kon niet worden gedaan zoals het gezegd was. De kaart zegt waarom, en wat er nog over is. Vink het aan om het opnieuw te proberen.",
+          "copying": "De locatie is gereed en de gegevens worden erin gekopieerd. De kaart geeft aan hoe ver het is.",
+          "held": "De locatie is gereed, maar het kopiëren van de gegevens is voortijdig gestopt. De kaart geeft aan waarom en wat eraan gedaan kan worden."
         },
         "places": {
           "calendar": "Agenda",
@@ -12801,14 +12825,14 @@
       "starting": "De eerste rijen zijn onderweg.",
       "background": "Je kunt deze pagina verlaten: het gaat vanzelf verder.",
       "waits": {
-        "rate_limited": "{service} vroeg om langzamer te gaan. Het gaat vanzelf verder om {time}.",
-        "unreachable": "{service} antwoordt niet. Bragnan probeert het vanzelf opnieuw om {time}.",
-        "failed": "Er is iets misgegaan op deze server. Bragnan probeert het vanzelf opnieuw om {time}."
+        "rate_limited": "{service} heeft gevraagd om langzamer te gaan. Het kopiëren gaat vanzelf verder. Volgende poging: {time}.",
+        "unreachable": "{service} reageert niet. Bragnan probeert het vanzelf opnieuw. Volgende poging: {time}.",
+        "failed": "Er is iets misgegaan op deze server. Bragnan probeert het vanzelf opnieuw. Volgende poging: {time}."
       },
       "steps": {
         "title": "Stappen van de kopie",
-        "key": "Sleutel geaccepteerd",
-        "table": "Tabel gereed",
+        "key": "Sleutel",
+        "table": "Tabel",
         "rows": "Rijen",
         "end": "Einde van de lijst",
         "states": {
@@ -14546,12 +14570,16 @@
         "state": {
           "chosen": "A fazer",
           "done": "Feito",
-          "not_done": "Não feito"
+          "not_done": "Não feito",
+          "copying": "Em curso",
+          "held": "Não concluído"
         },
         "stateInfo": {
           "chosen": "Marcou. O Bragnan faz isso com o restante do trabalho, na conversa desta importação.",
           "done": "O Bragnan fez. O cartão diz o que há agora.",
-          "not_done": "Não foi possível fazer como foi dito. O cartão diz porquê e o que resta. Marque para tentar de novo."
+          "not_done": "Não foi possível fazer como foi dito. O cartão diz porquê e o que resta. Marque para tentar de novo.",
+          "copying": "O local está pronto e os seus dados estão a ser copiados para ele. O cartão indica o progresso.",
+          "held": "O local está pronto, mas a cópia dos seus dados parou antes do fim. O cartão indica o motivo e o que pode ser feito."
         },
         "places": {
           "calendar": "Calendário",
@@ -14958,14 +14986,14 @@
       "starting": "As primeiras linhas estão a caminho.",
       "background": "Pode sair desta página: a cópia continua sozinha.",
       "waits": {
-        "rate_limited": "{service} pediu para abrandar. A cópia continua sozinha às {time}.",
-        "unreachable": "{service} não responde. Bragnan tenta novamente sozinho às {time}.",
-        "failed": "Algo correu mal neste servidor. Bragnan tenta novamente sozinho às {time}."
+        "rate_limited": "{service} pediu para abrandar. A cópia continua automaticamente. Próxima tentativa: {time}.",
+        "unreachable": "{service} não responde. O Bragnan volta a tentar automaticamente. Próxima tentativa: {time}.",
+        "failed": "Algo correu mal neste servidor. O Bragnan volta a tentar automaticamente. Próxima tentativa: {time}."
       },
       "steps": {
         "title": "Passos da cópia",
-        "key": "Chave aceita",
-        "table": "Tabela pronta",
+        "key": "Chave",
+        "table": "Tabela",
         "rows": "Linhas",
         "end": "Fim da lista",
         "states": {
@@ -16703,12 +16731,16 @@
         "state": {
           "chosen": "Att göra",
           "done": "Klart",
-          "not_done": "Inte klart"
+          "not_done": "Inte klart",
+          "copying": "Pågår",
+          "held": "Inte klar"
         },
         "stateInfo": {
           "chosen": "Du bockade av det. Bragnan gör det med resten av arbetet, i konversationen för den här importen.",
           "done": "Bragnan gjorde det. Kortet säger vad som finns där nu.",
-          "not_done": "Det gick inte att göra som det sades. Kortet säger varför, och vad som återstår. Bocka av det för att försöka igen."
+          "not_done": "Det gick inte att göra som det sades. Kortet säger varför, och vad som återstår. Bocka av det för att försöka igen.",
+          "copying": "Platsen är redo och dess data kopieras in i den. Kortet visar hur långt det har kommit.",
+          "held": "Platsen är redo, men kopian av dess data avbröts innan den var klar. Kortet visar varför och vad som kan göras."
         },
         "places": {
           "calendar": "Kalender",
@@ -17115,14 +17147,14 @@
       "starting": "De första raderna är på väg.",
       "background": "Du kan lämna den här sidan: den fortsätter av sig själv.",
       "waits": {
-        "rate_limited": "{service} bad om att sakta ner. Den fortsätter av sig själv kl. {time}.",
-        "unreachable": "{service} svarar inte. Bragnan försöker igen av sig själv kl. {time}.",
-        "failed": "Något gick fel på den här servern. Bragnan försöker igen av sig själv kl. {time}."
+        "rate_limited": "{service} bad om att sakta ner. Kopieringen fortsätter av sig själv. Nästa försök: {time}.",
+        "unreachable": "{service} svarar inte. Bragnan försöker igen av sig själv. Nästa försök: {time}.",
+        "failed": "Något gick fel på den här servern. Bragnan försöker igen av sig själv. Nästa försök: {time}."
       },
       "steps": {
         "title": "Steg i kopian",
-        "key": "Nyckel accepterad",
-        "table": "Tabell klar",
+        "key": "Nyckel",
+        "table": "Tabell",
         "rows": "Rader",
         "end": "Slut på listan",
         "states": {
@@ -18860,12 +18892,16 @@
         "state": {
           "chosen": "Skal gøres",
           "done": "Udført",
-          "not_done": "Ikke udført"
+          "not_done": "Ikke udført",
+          "copying": "I gang",
+          "held": "Ikke afsluttet"
         },
         "stateInfo": {
           "chosen": "Du markerede det. Bragnan gør det sammen med resten af arbejdet, i samtalen for denne import.",
           "done": "Bragnan gjorde det. Kortet siger, hvad der er der nu.",
-          "not_done": "Det kunne ikke gøres, som det blev sagt. Kortet siger hvorfor, og hvad der er tilbage. Markér det for at prøve igen."
+          "not_done": "Det kunne ikke gøres, som det blev sagt. Kortet siger hvorfor, og hvad der er tilbage. Markér det for at prøve igen.",
+          "copying": "Pladsen er klar, og dens data kopieres over til den. Kortet viser, hvor langt den er.",
+          "held": "Pladsen er klar, men kopien af dens data stoppede før slutningen. Kortet viser hvorfor, og hvad der kan gøres."
         },
         "places": {
           "calendar": "Kalender",
@@ -19272,14 +19308,14 @@
       "starting": "De første rækker er på vej.",
       "background": "Du kan forlade denne side: den fortsætter af sig selv.",
       "waits": {
-        "rate_limited": "{service} bad om at sætte farten ned. Den fortsætter af sig selv kl. {time}.",
-        "unreachable": "{service} svarer ikke. Bragnan prøver igen af sig selv kl. {time}.",
-        "failed": "Noget gik galt på denne server. Bragnan prøver igen af sig selv kl. {time}."
+        "rate_limited": "{service} bad om at sætte farten ned. Kopien fortsætter af sig selv. Næste forsøg: {time}.",
+        "unreachable": "{service} svarer ikke. Bragnan prøver igen af sig selv. Næste forsøg: {time}.",
+        "failed": "Noget gik galt på denne server. Bragnan prøver igen af sig selv. Næste forsøg: {time}."
       },
       "steps": {
         "title": "Trin i kopien",
-        "key": "Nøgle accepteret",
-        "table": "Tabel klar",
+        "key": "Nøgle",
+        "table": "Tabel",
         "rows": "Rækker",
         "end": "Slutningen af listen",
         "states": {
@@ -21017,12 +21053,16 @@
         "state": {
           "chosen": "Skal gjøres",
           "done": "Ferdig",
-          "not_done": "Ikke gjort"
+          "not_done": "Ikke gjort",
+          "copying": "Pågår",
+          "held": "Ikke fullført"
         },
         "stateInfo": {
           "chosen": "Du krysset det av. Bragnan gjør det sammen med resten av arbeidet, i samtalen for denne importen.",
           "done": "Bragnan gjorde det. Kortet sier hva som er der nå.",
-          "not_done": "Det kunne ikke gjøres slik det ble sagt. Kortet sier hvorfor, og hva som gjenstår. Kryss det av for å prøve igjen."
+          "not_done": "Det kunne ikke gjøres slik det ble sagt. Kortet sier hvorfor, og hva som gjenstår. Kryss det av for å prøve igjen.",
+          "copying": "Stedet er klart, og dataene kopieres inn i det. Kortet viser hvor langt det har kommet.",
+          "held": "Stedet er klart, men kopien av dataene stoppet før den var ferdig. Kortet viser hvorfor, og hva som kan gjøres."
         },
         "places": {
           "calendar": "Kalender",
@@ -21429,14 +21469,14 @@
       "starting": "De første radene er på vei.",
       "background": "Du kan forlate denne siden: den fortsetter av seg selv.",
       "waits": {
-        "rate_limited": "{service} ba om å bremse ned. Den fortsetter av seg selv kl. {time}.",
-        "unreachable": "{service} svarer ikke. Bragnan prøver igjen av seg selv kl. {time}.",
-        "failed": "Noe gikk galt på denne serveren. Bragnan prøver igjen av seg selv kl. {time}."
+        "rate_limited": "{service} ba om å bremse ned. Kopien fortsetter av seg selv. Neste forsøk: {time}.",
+        "unreachable": "{service} svarer ikke. Bragnan prøver igjen av seg selv. Neste forsøk: {time}.",
+        "failed": "Noe gikk galt på denne serveren. Bragnan prøver igjen av seg selv. Neste forsøk: {time}."
       },
       "steps": {
         "title": "Steg i kopien",
-        "key": "Nøkkel godtatt",
-        "table": "Tabell klar",
+        "key": "Nøkkel",
+        "table": "Tabell",
         "rows": "Rader",
         "end": "Slutten av listen",
         "states": {
@@ -23174,12 +23214,16 @@
         "state": {
           "chosen": "Tehtävä",
           "done": "Valmis",
-          "not_done": "Ei tehty"
+          "not_done": "Ei tehty",
+          "copying": "Käynnissä",
+          "held": "Keskeytynyt"
         },
         "stateInfo": {
           "chosen": "Rastitit sen. Bragnan tekee sen muun työn ohessa tämän tuonnin keskustelussa.",
           "done": "Bragnan teki sen. Kortti kertoo, mitä siellä nyt on.",
-          "not_done": "Sitä ei voitu tehdä niin kuin sanottiin. Kortti kertoo miksi ja mitä on jäljellä. Rastita se yrittääksesi uudelleen."
+          "not_done": "Sitä ei voitu tehdä niin kuin sanottiin. Kortti kertoo miksi ja mitä on jäljellä. Rastita se yrittääksesi uudelleen.",
+          "copying": "Paikka on valmis, ja sen tiedot kopioidaan siihen. Kortti kertoo, kuinka pitkällä kopiointi on.",
+          "held": "Paikka on valmis, mutta sen tietojen kopiointi pysähtyi ennen loppua. Kortti kertoo syyn ja sen, mitä voidaan tehdä."
         },
         "places": {
           "calendar": "Kalenteri",
@@ -23586,14 +23630,14 @@
       "starting": "Ensimmäiset rivit ovat tulossa.",
       "background": "Voit poistua tältä sivulta: se jatkuu itsestään.",
       "waits": {
-        "rate_limited": "{service} pyysi hidastamaan. Se jatkuu itsestään klo {time}.",
-        "unreachable": "{service} ei vastaa. Bragnan yrittää uudelleen automaattisesti klo {time}.",
-        "failed": "Tällä palvelimella meni jotain pieleen. Bragnan yrittää uudelleen automaattisesti klo {time}."
+        "rate_limited": "{service} pyysi hidastamaan. Kopiointi jatkuu itsestään. Seuraava yritys: {time}.",
+        "unreachable": "{service} ei vastaa. Bragnan yrittää uudelleen automaattisesti. Seuraava yritys: {time}.",
+        "failed": "Tällä palvelimella tapahtui virhe. Bragnan yrittää uudelleen automaattisesti. Seuraava yritys: {time}."
       },
       "steps": {
         "title": "Kopion vaiheet",
-        "key": "Avain hyväksytty",
-        "table": "Taulukko valmis",
+        "key": "Avain",
+        "table": "Taulukko",
         "rows": "Rivit",
         "end": "Listan loppu",
         "states": {
@@ -25331,12 +25375,16 @@
         "state": {
           "chosen": "待执行",
           "done": "已完成",
-          "not_done": "未完成"
+          "not_done": "未完成",
+          "copying": "进行中",
+          "held": "未完成"
         },
         "stateInfo": {
           "chosen": "您已勾选。Bragnan 会在本次导入的对话中与其他工作一起执行。",
           "done": "Bragnan 已完成。卡片上说明了现在有什么。",
-          "not_done": "无法按所述方式完成。卡片上说明了原因以及剩余内容。勾选它以重试。"
+          "not_done": "无法按所述方式完成。卡片上说明了原因以及剩余内容。勾选它以重试。",
+          "copying": "该位置已就绪，其数据正在复制到其中。卡片显示了进度。",
+          "held": "该位置已就绪，但其数据副本在完成前已停止。卡片说明了原因以及可以采取的措施。"
         },
         "places": {
           "calendar": "日历",
@@ -25743,14 +25791,14 @@
       "starting": "首批行正在传输中。",
       "background": "您可以离开此页面：它会自行继续运行。",
       "waits": {
-        "rate_limited": "{service} 要求放慢速度。它将在 {time} 自行继续。",
-        "unreachable": "{service} 没有响应。Bragnan 将在 {time} 自行重试。",
-        "failed": "此服务器上出现了问题。Bragnan 将在 {time} 自行重试。"
+        "rate_limited": "{service} 要求放慢速度。复制会自动继续。下次尝试：{time}。",
+        "unreachable": "{service} 无响应。Bragnan 会自动重试。下次尝试：{time}。",
+        "failed": "此服务器上出现了问题。Bragnan 会自动重试。下次尝试：{time}。"
       },
       "steps": {
         "title": "复制步骤",
-        "key": "密钥已接受",
-        "table": "表格已就绪",
+        "key": "键",
+        "table": "表",
         "rows": "行",
         "end": "列表末尾",
         "states": {
@@ -27488,12 +27536,16 @@
         "state": {
           "chosen": "実行予定",
           "done": "完了",
-          "not_done": "未完了"
+          "not_done": "未完了",
+          "copying": "進行中",
+          "held": "未完了"
         },
         "stateInfo": {
           "chosen": "チェック済みです。Bragnanはこのインポートの会話内で、残りの作業と一緒に実行します。",
           "done": "Bragnanが実行しました。カードに現在の内容が表示されています。",
-          "not_done": "説明どおりには実行できませんでした。カードに理由と残っている内容が表示されています。再試行するにはチェックしてください。"
+          "not_done": "説明どおりには実行できませんでした。カードに理由と残っている内容が表示されています。再試行するにはチェックしてください。",
+          "copying": "場所の準備ができ、データをコピーしています。カードに進捗が表示されます。",
+          "held": "場所の準備はできましたが、データのコピーが完了前に停止しました。カードに理由と対処方法が表示されます。"
         },
         "places": {
           "calendar": "カレンダー",
@@ -27900,14 +27952,14 @@
       "starting": "最初の行を送信中です。",
       "background": "このページを離れても大丈夫です。自動的に続行されます。",
       "waits": {
-        "rate_limited": "{service}から速度を落とすよう求められました。{time}に自動的に再開します。",
-        "unreachable": "{service}から応答がありません。Bragnanが{time}に自動的に再試行します。",
-        "failed": "このサーバーで問題が発生しました。Bragnanが{time}に自動的に再試行します。"
+        "rate_limited": "{service}から速度を落とすよう求められました。コピーは自動的に続行されます。次回の試行: {time}。",
+        "unreachable": "{service}が応答しません。Bragnanが自動的に再試行します。次回の試行: {time}。",
+        "failed": "このサーバーで問題が発生しました。Bragnanが自動的に再試行します。次回の試行: {time}。"
       },
       "steps": {
         "title": "コピーの手順",
-        "key": "キーが承認されました",
-        "table": "テーブルの準備完了",
+        "key": "キー",
+        "table": "テーブル",
         "rows": "行",
         "end": "リストの終わり",
         "states": {
@@ -29645,12 +29697,16 @@
         "state": {
           "chosen": "할 일",
           "done": "완료",
-          "not_done": "미완료"
+          "not_done": "미완료",
+          "copying": "진행 중",
+          "held": "완료되지 않음"
         },
         "stateInfo": {
           "chosen": "체크하셨습니다. Bragnan이 이 가져오기의 대화에서 나머지 작업과 함께 처리합니다.",
           "done": "Bragnan이 처리했습니다. 카드에 현재 상태가 표시됩니다.",
-          "not_done": "말씀하신 대로 처리할 수 없었습니다. 카드에 이유와 남은 내용이 표시됩니다. 다시 시도하려면 체크하세요."
+          "not_done": "말씀하신 대로 처리할 수 없었습니다. 카드에 이유와 남은 내용이 표시됩니다. 다시 시도하려면 체크하세요.",
+          "copying": "장소가 준비되었으며, 해당 데이터가 그곳으로 복사되고 있습니다. 카드에 진행 정도가 표시됩니다.",
+          "held": "장소는 준비되었지만, 데이터 복사가 끝나기 전에 중단되었습니다. 카드에 이유와 수행할 수 있는 작업이 표시됩니다."
         },
         "places": {
           "calendar": "캘린더",
@@ -30057,14 +30113,14 @@
       "starting": "첫 행들이 오고 있습니다.",
       "background": "이 페이지를 떠나도 됩니다: 저절로 계속됩니다.",
       "waits": {
-        "rate_limited": "{service}가 속도를 늦추라고 요청했습니다. {time}에 저절로 계속됩니다.",
-        "unreachable": "{service}가 응답하지 않습니다. Bragnan이 {time}에 저절로 다시 시도합니다.",
-        "failed": "이 서버에서 문제가 발생했습니다. Bragnan이 {time}에 저절로 다시 시도합니다."
+        "rate_limited": "{service}에서 속도를 늦춰 달라고 요청했습니다. 복사는 자동으로 계속됩니다. 다음 시도: {time}.",
+        "unreachable": "{service}에서 응답하지 않습니다. Bragnan이 자동으로 다시 시도합니다. 다음 시도: {time}.",
+        "failed": "이 서버에서 문제가 발생했습니다. Bragnan이 자동으로 다시 시도합니다. 다음 시도: {time}."
       },
       "steps": {
         "title": "복사 단계",
-        "key": "키 수락됨",
-        "table": "테이블 준비됨",
+        "key": "키",
+        "table": "테이블",
         "rows": "행",
         "end": "목록 끝",
         "states": {
@@ -31802,12 +31858,16 @@
         "state": {
           "chosen": "للتنفيذ",
           "done": "تم",
-          "not_done": "لم يتم"
+          "not_done": "لم يتم",
+          "copying": "قيد التنفيذ",
+          "held": "لم يكتمل"
         },
         "stateInfo": {
           "chosen": "لقد علّمت عليه. سينفذه Bragnan مع بقية العمل، في محادثة هذا الاستيراد.",
           "done": "أنجزه Bragnan. توضح البطاقة ما هو موجود الآن.",
-          "not_done": "تعذّر تنفيذه كما ذُكر. توضح البطاقة السبب وما تبقّى. علّم عليه للمحاولة مرة أخرى."
+          "not_done": "تعذّر تنفيذه كما ذُكر. توضح البطاقة السبب وما تبقّى. علّم عليه للمحاولة مرة أخرى.",
+          "copying": "المكان جاهز، ويجري نسخ بياناته إليه. توضح البطاقة مدى التقدم.",
+          "held": "المكان جاهز، لكن نسخ بياناته توقف قبل الانتهاء. توضح البطاقة السبب وما يمكن فعله."
         },
         "places": {
           "calendar": "التقويم",
@@ -32214,14 +32274,14 @@
       "starting": "الصفوف الأولى في الطريق.",
       "background": "يمكنك مغادرة هذه الصفحة: إنه يستمر من تلقاء نفسه.",
       "waits": {
-        "rate_limited": "طلب {service} التباطؤ. إنه يستمر من تلقاء نفسه في {time}.",
-        "unreachable": "{service} لا يجيب. يحاول Bragnan مرة أخرى من تلقاء نفسه في {time}.",
-        "failed": "حدث خطأ ما على هذا الخادم. يحاول Bragnan مرة أخرى من تلقاء نفسه في {time}."
+        "rate_limited": "طلب {service} التباطؤ. تستمر عملية النسخ من تلقاء نفسها. المحاولة التالية: {time}.",
+        "unreachable": "{service} لا يستجيب. يحاول Bragnan مرة أخرى من تلقاء نفسه. المحاولة التالية: {time}.",
+        "failed": "حدث خطأ ما على هذا الخادم. يحاول Bragnan مرة أخرى من تلقاء نفسه. المحاولة التالية: {time}."
       },
       "steps": {
         "title": "خطوات النسخ",
-        "key": "تم قبول المفتاح",
-        "table": "الجدول جاهز",
+        "key": "المفتاح",
+        "table": "الجدول",
         "rows": "الصفوف",
         "end": "نهاية القائمة",
         "states": {
@@ -33959,12 +34019,16 @@
         "state": {
           "chosen": "करना है",
           "done": "हो गया",
-          "not_done": "नहीं हुआ"
+          "not_done": "नहीं हुआ",
+          "copying": "जारी है",
+          "held": "पूरा नहीं हुआ"
         },
         "stateInfo": {
           "chosen": "आपने इसे टिक किया। Bragnan इसे बाकी काम के साथ, इस आयात की बातचीत में करेगा।",
           "done": "Bragnan ने इसे किया। कार्ड बताता है कि अब वहाँ क्या है।",
-          "not_done": "जैसा कहा गया था वैसा नहीं हो सका। कार्ड बताता है क्यों, और क्या बाकी है। फिर से कोशिश करने के लिए इसे टिक करें।"
+          "not_done": "जैसा कहा गया था वैसा नहीं हो सका। कार्ड बताता है क्यों, और क्या बाकी है। फिर से कोशिश करने के लिए इसे टिक करें।",
+          "copying": "स्थान तैयार है, और उसका डेटा उसमें कॉपी किया जा रहा है। कार्ड बताता है कि कॉपी कितनी आगे बढ़ चुकी है।",
+          "held": "स्थान तैयार है, लेकिन उसके डेटा की कॉपी पूरी होने से पहले रुक गई। कार्ड बताता है कि ऐसा क्यों हुआ और क्या किया जा सकता है।"
         },
         "places": {
           "calendar": "कैलेंडर",
@@ -34371,14 +34435,14 @@
       "starting": "पहली पंक्तियाँ रास्ते में हैं।",
       "background": "आप यह पृष्ठ छोड़ सकते हैं: यह अपने आप आगे बढ़ता रहेगा।",
       "waits": {
-        "rate_limited": "{service} ने धीमा होने को कहा। यह {time} पर अपने आप आगे बढ़ेगा।",
-        "unreachable": "{service} जवाब नहीं दे रहा। Bragnan {time} पर अपने आप फिर कोशिश करेगा।",
-        "failed": "इस सर्वर पर कुछ गलत हुआ। Bragnan {time} पर अपने आप फिर कोशिश करेगा।"
+        "rate_limited": "{service} ने धीमा होने के लिए कहा। कॉपी अपने आप जारी रहती है। अगला प्रयास: {time}।",
+        "unreachable": "{service} जवाब नहीं दे रहा है। Bragnan अपने आप फिर से कोशिश करता है। अगला प्रयास: {time}।",
+        "failed": "इस सर्वर पर कुछ गलत हो गया। Bragnan अपने आप फिर से कोशिश करता है। अगला प्रयास: {time}।"
       },
       "steps": {
         "title": "प्रति के चरण",
-        "key": "कुंजी स्वीकार हुई",
-        "table": "तालिका तैयार",
+        "key": "कुंजी",
+        "table": "तालिका",
         "rows": "पंक्तियाँ",
         "end": "सूची का अंत",
         "states": {
@@ -36116,12 +36180,16 @@
         "state": {
           "chosen": "Ediləcək",
           "done": "Edildi",
-          "not_done": "Edilmədi"
+          "not_done": "Edilmədi",
+          "copying": "Davam edir",
+          "held": "Bitməyib"
         },
         "stateInfo": {
           "chosen": "Siz işarələdiniz. Bragnan bunu bu idxalın söhbətində qalan işlərlə birlikdə edir.",
           "done": "Bragnan bunu etdi. Kart indi nə olduğunu göstərir.",
-          "not_done": "Deyildiyi kimi edilə bilmədi. Kart səbəbini və nəyin qaldığını göstərir. Yenidən cəhd etmək üçün işarələyin."
+          "not_done": "Deyildiyi kimi edilə bilmədi. Kart səbəbini və nəyin qaldığını göstərir. Yenidən cəhd etmək üçün işarələyin.",
+          "copying": "Yer hazırdır və onun məlumatları ora köçürülür. Kart bunun nə qədər irəlilədiyini göstərir.",
+          "held": "Yer hazırdır, lakin onun məlumatlarının surəti sona çatmadan dayanıb. Kart səbəbi və nə edilə biləcəyini göstərir."
         },
         "places": {
           "calendar": "Təqvim",
@@ -36528,14 +36596,14 @@
       "starting": "İlk sətirlər yoldadır.",
       "background": "Bu səhifəni tərk edə bilərsiniz: özü davam edir.",
       "waits": {
-        "rate_limited": "{service} yavaşlamağı xahiş etdi. {time} vaxtı özü davam edir.",
-        "unreachable": "{service} cavab vermir. Bragnan {time} vaxtı özü yenidən cəhd edir.",
-        "failed": "Bu serverdə nəsə səhv getdi. Bragnan {time} vaxtı özü yenidən cəhd edir."
+        "rate_limited": "{service} yavaşlamağı xahiş etdi. Surət özü davam edir. Növbəti cəhd: {time}.",
+        "unreachable": "{service} cavab vermir. Bragnan özü yenidən cəhd edir. Növbəti cəhd: {time}.",
+        "failed": "Bu serverdə nəsə səhv getdi. Bragnan özü yenidən cəhd edir. Növbəti cəhd: {time}."
       },
       "steps": {
         "title": "Köçürmənin addımları",
-        "key": "Açar qəbul edildi",
-        "table": "Cədvəl hazırdır",
+        "key": "Açar",
+        "table": "Cədvəl",
         "rows": "Sətirlər",
         "end": "Siyahının sonu",
         "states": {
@@ -38273,12 +38341,16 @@
         "state": {
           "chosen": "Անելիք",
           "done": "Արված է",
-          "not_done": "Չի արվել"
+          "not_done": "Չի արվել",
+          "copying": "Ընթացքի մեջ",
+          "held": "Ավարտված չէ"
         },
         "stateInfo": {
           "chosen": "Դուք նշել եք այն։ Bragnan-ը կանի դա մնացած աշխատանքի հետ միասին՝ այս ներմուծման զրույցում։",
           "done": "Bragnan-ը կատարել է այն։ Քարտը ասում է, թե ինչ կա հիմա։",
-          "not_done": "Այն չհաջողվեց անել այնպես, ինչպես ասված էր։ Քարտը ասում է, թե ինչու, և ինչ է մնացել։ Նշեք այն՝ նորից փորձելու համար։"
+          "not_done": "Այն չհաջողվեց անել այնպես, ինչպես ասված էր։ Քարտը ասում է, թե ինչու, և ինչ է մնացել։ Նշեք այն՝ նորից փորձելու համար։",
+          "copying": "Տեղը պատրաստ է, և նրա տվյալները պատճենվում են դրա մեջ։ Քարտը ցույց է տալիս, թե որքան է առաջ գնացել պատճենումը։",
+          "held": "Տեղը պատրաստ է, բայց նրա տվյալների պատճենումը կանգ է առել ավարտից առաջ։ Քարտը ցույց է տալիս պատճառը և թե ինչ կարելի է անել։"
         },
         "places": {
           "calendar": "Օրացույց",
@@ -38685,14 +38757,14 @@
       "starting": "Առաջին տողերը ճանապարհին են։",
       "background": "Կարող եք լքել այս էջը։ Այն ինքնուրույն շարունակվում է։",
       "waits": {
-        "rate_limited": "{service}-ը խնդրեց դանդաղել։ Այն ինքնուրույն կշարունակվի {time}-ին։",
-        "unreachable": "{service}-ը չի պատասխանում։ Bragnan-ը ինքնուրույն կփորձի կրկին {time}-ին։",
-        "failed": "Այս սերվերում ինչ-որ բան սխալ գնաց։ Bragnan-ը ինքնուրույն կփորձի կրկին {time}-ին։"
+        "rate_limited": "{service}-ը խնդրել է դանդաղեցնել։ Պատճենումը շարունակվում է ինքնուրույն։ Հաջորդ փորձը՝ {time}։",
+        "unreachable": "{service}-ը չի պատասխանում։ Bragnan-ը նորից փորձում է ինքնուրույն։ Հաջորդ փորձը՝ {time}։",
+        "failed": "Այս սերվերում ինչ-որ բան սխալ գնաց։ Bragnan-ը նորից փորձում է ինքնուրույն։ Հաջորդ փորձը՝ {time}։"
       },
       "steps": {
         "title": "Պատճենման քայլերը",
-        "key": "Բանալին ընդունված է",
-        "table": "Աղյուսակը պատրաստ է",
+        "key": "Բանալի",
+        "table": "Աղյուսակ",
         "rows": "Տողեր",
         "end": "Ցանկի վերջը",
         "states": {
@@ -40430,12 +40502,16 @@
         "state": {
           "chosen": "გასაკეთებელი",
           "done": "შესრულებულია",
-          "not_done": "არ არის შესრულებული"
+          "not_done": "არ არის შესრულებული",
+          "copying": "მიმდინარეობს",
+          "held": "დასრულებული არ არის"
         },
         "stateInfo": {
           "chosen": "თქვენ მონიშნეთ. Bragnan ამას დანარჩენ სამუშაოსთან ერთად გააკეთებს, ამ იმპორტის საუბარში.",
           "done": "Bragnan-მა გააკეთა. ბარათი ამბობს, რა არის ახლა იქ.",
-          "not_done": "ვერ შესრულდა ისე, როგორც ითქვა. ბარათი ამბობს, რატომ და რა დარჩა. ხელახლა ცდისთვის მონიშნეთ."
+          "not_done": "ვერ შესრულდა ისე, როგორც ითქვა. ბარათი ამბობს, რატომ და რა დარჩა. ხელახლა ცდისთვის მონიშნეთ.",
+          "copying": "ადგილი მზადაა და მისი მონაცემები მასში კოპირდება. ბარათზე მითითებულია, რამდენად წინ არის პროცესი.",
+          "held": "ადგილი მზადაა, მაგრამ მისი მონაცემების ასლი დასრულებამდე შეწყდა. ბარათზე მითითებულია მიზეზი და რისი გაკეთებაა შესაძლებელი."
         },
         "places": {
           "calendar": "კალენდარი",
@@ -40842,14 +40918,14 @@
       "starting": "პირველი მწკრივები გზაშია.",
       "background": "შეგიძლიათ დატოვოთ ეს გვერდი: ის თავისით გრძელდება.",
       "waits": {
-        "rate_limited": "{service}-მა სიჩქარის შენელება სთხოვა. ის თავისით განაგრძობს {time}-ზე.",
-        "unreachable": "{service} არ პასუხობს. Bragnan თავისით კიდევ სცდის {time}-ზე.",
-        "failed": "ამ სერვერზე რაღაც შეცდა. Bragnan თავისით კიდევ სცდის {time}-ზე."
+        "rate_limited": "{service}-მა სიჩქარის შემცირება მოგვთხოვა. კოპირება თავისით გაგრძელდება. შემდეგი ცდა: {time}.",
+        "unreachable": "{service} არ პასუხობს. Bragnan კვლავ თავისით სცდის. შემდეგი ცდა: {time}.",
+        "failed": "ამ სერვერზე რაღაც შეცდომა მოხდა. Bragnan კვლავ თავისით სცდის. შემდეგი ცდა: {time}."
       },
       "steps": {
         "title": "ასლის ნაბიჯები",
-        "key": "გასაღები მიღებულია",
-        "table": "ცხრილი მზადაა",
+        "key": "გასაღები",
+        "table": "ცხრილი",
         "rows": "მწკრივები",
         "end": "სიის დასასრული",
         "states": {
@@ -42587,12 +42663,16 @@
         "state": {
           "chosen": "Yapılacak",
           "done": "Yapıldı",
-          "not_done": "Yapılmadı"
+          "not_done": "Yapılmadı",
+          "copying": "Devam ediyor",
+          "held": "Tamamlanmadı"
         },
         "stateInfo": {
           "chosen": "İşaretlediniz. Bragnan bunu bu içe aktarmanın konuşmasında işin geri kalanıyla birlikte yapar.",
           "done": "Bragnan bunu yaptı. Kart şu anda orada ne olduğunu söyler.",
-          "not_done": "Söylendiği gibi yapılamadı. Kart nedenini ve geriye ne kaldığını söyler. Tekrar denemek için işaretleyin."
+          "not_done": "Söylendiği gibi yapılamadı. Kart nedenini ve geriye ne kaldığını söyler. Tekrar denemek için işaretleyin.",
+          "copying": "Konum hazır ve verileri buraya kopyalanıyor. Kart, ne kadar ilerlediğini gösterir.",
+          "held": "Konum hazır, ancak verilerinin kopyası sona ermeden durdu. Kart, nedenini ve ne yapılabileceğini gösterir."
         },
         "places": {
           "calendar": "Takvim",
@@ -42999,14 +43079,14 @@
       "starting": "İlk satırlar yolda.",
       "background": "Bu sayfadan ayrılabilirsiniz: kendiliğinden devam eder.",
       "waits": {
-        "rate_limited": "{service} yavaşlamanızı istedi. {time} saatinde kendiliğinden devam eder.",
-        "unreachable": "{service} yanıt vermiyor. Bragnan {time} saatinde kendiliğinden tekrar dener.",
-        "failed": "Bu sunucuda bir şeyler ters gitti. Bragnan {time} saatinde kendiliğinden tekrar dener."
+        "rate_limited": "{service} yavaşlamanızı istedi. Kopyalama kendiliğinden devam eder. Sonraki deneme: {time}.",
+        "unreachable": "{service} yanıt vermiyor. Bragnan kendiliğinden tekrar dener. Sonraki deneme: {time}.",
+        "failed": "Bu sunucuda bir sorun oluştu. Bragnan kendiliğinden tekrar dener. Sonraki deneme: {time}."
       },
       "steps": {
         "title": "Kopyalama adımları",
-        "key": "Anahtar kabul edildi",
-        "table": "Tablo hazır",
+        "key": "Anahtar",
+        "table": "Tablo",
         "rows": "Satırlar",
         "end": "Listenin sonu",
         "states": {
@@ -44744,12 +44824,16 @@
         "state": {
           "chosen": "К выполнению",
           "done": "Готово",
-          "not_done": "Не выполнено"
+          "not_done": "Не выполнено",
+          "copying": "Выполняется",
+          "held": "Не завершено"
         },
         "stateInfo": {
           "chosen": "Вы отметили это. Bragnan сделает это вместе с остальной работой, в беседе этого импорта.",
           "done": "Bragnan сделал это. На карточке указано, что там теперь.",
-          "not_done": "Это не удалось сделать так, как было сказано. На карточке указано почему и что осталось. Отметьте это, чтобы попробовать снова."
+          "not_done": "Это не удалось сделать так, как было сказано. На карточке указано почему и что осталось. Отметьте это, чтобы попробовать снова.",
+          "copying": "Место готово, и его данные копируются в него. В карточке указано, насколько далеко продвинулось копирование.",
+          "held": "Место готово, но копирование его данных остановилось до завершения. В карточке указано, почему это произошло и что можно сделать."
         },
         "places": {
           "calendar": "Календарь",
@@ -45156,14 +45240,14 @@
       "starting": "Первые строки уже в пути.",
       "background": "Вы можете покинуть эту страницу: процесс продолжится сам.",
       "waits": {
-        "rate_limited": "{service} попросил замедлиться. Процесс продолжится сам в {time}.",
-        "unreachable": "{service} не отвечает. Bragnan повторит попытку сам в {time}.",
-        "failed": "На этом сервере что-то пошло не так. Bragnan повторит попытку сам в {time}."
+        "rate_limited": "{service} попросил замедлиться. Копирование продолжается само. Следующая попытка: {time}.",
+        "unreachable": "{service} не отвечает. Bragnan повторит попытку автоматически. Следующая попытка: {time}.",
+        "failed": "На этом сервере что-то пошло не так. Bragnan повторит попытку автоматически. Следующая попытка: {time}."
       },
       "steps": {
         "title": "Этапы копирования",
-        "key": "Ключ принят",
-        "table": "Таблица готова",
+        "key": "Ключ",
+        "table": "Таблица",
         "rows": "Строки",
         "end": "Конец списка",
         "states": {
@@ -46901,12 +46985,16 @@
         "state": {
           "chosen": "До виконання",
           "done": "Виконано",
-          "not_done": "Не виконано"
+          "not_done": "Не виконано",
+          "copying": "Виконується",
+          "held": "Не завершено"
         },
         "stateInfo": {
           "chosen": "Ви це позначили. Bragnan зробить це разом з рештою роботи, у розмові цього імпорту.",
           "done": "Bragnan це зробив. Картка показує, що тепер є.",
-          "not_done": "Це не вдалося зробити так, як було сказано. Картка показує чому й що залишилося. Позначте, щоб спробувати ще раз."
+          "not_done": "Це не вдалося зробити так, як було сказано. Картка показує чому й що залишилося. Позначте, щоб спробувати ще раз.",
+          "copying": "Місце готове, і його дані копіюються туди. Картка показує, наскільки це просунулося.",
+          "held": "Місце готове, але копіювання його даних зупинилося, не дійшовши до кінця. Картка показує причину та що можна зробити."
         },
         "places": {
           "calendar": "Календар",
@@ -47313,14 +47401,14 @@
       "starting": "Перші рядки вже в дорозі.",
       "background": "Ви можете залишити цю сторінку: процес продовжиться сам.",
       "waits": {
-        "rate_limited": "{service} попросив сповільнитися. Процес продовжиться сам о {time}.",
-        "unreachable": "{service} не відповідає. Bragnan спробує знову сам о {time}.",
-        "failed": "Щось пішло не так на цьому сервері. Bragnan спробує знову сам о {time}."
+        "rate_limited": "{service} попросив сповільнитися. Копіювання продовжиться автоматично. Наступна спроба: {time}.",
+        "unreachable": "{service} не відповідає. Bragnan спробує ще раз самостійно. Наступна спроба: {time}.",
+        "failed": "Щось пішло не так на цьому сервері. Bragnan спробує ще раз самостійно. Наступна спроба: {time}."
       },
       "steps": {
         "title": "Етапи копіювання",
-        "key": "Ключ прийнято",
-        "table": "Таблиця готова",
+        "key": "Ключ",
+        "table": "Таблиця",
         "rows": "Рядки",
         "end": "Кінець списку",
         "states": {

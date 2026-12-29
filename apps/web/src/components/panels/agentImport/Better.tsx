@@ -34,7 +34,7 @@ import {
   type Better as Proposal,
   type Picks,
 } from "@bragnan/client/imports";
-import { ofCard, type DataCopy } from "@bragnan/client/copies";
+import { dataState, ofCard, type DataCopy } from "@bragnan/client/copies";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Alert } from "@/components/Alert";
@@ -68,7 +68,13 @@ const LOOK: Record<Proposal["place"], { icon: Icon; color: string }> = {
   apps: { icon: IconApps, color: "lime" },
   creation: { icon: IconPhotoSpark, color: "pink" },
 };
-const STATE_COLOR = { chosen: "blue", done: "green", not_done: "yellow" } as const;
+const STATE_COLOR = {
+  chosen: "blue",
+  copying: "blue",
+  done: "green",
+  held: "orange",
+  not_done: "yellow",
+} as const;
 
 const DATA_COLOR = { works: "green", missing: "yellow", refused: "orange", unanswered: "gray" } as const;
 
@@ -128,7 +134,7 @@ function Card({
   const t = useTranslations("agentImports.better");
   const { icon: Mark, color } = LOOK[p.place];
   const tint = ticked === false ? "var(--muted)" : `var(--mantine-color-${color}-filled)`;
-  const state = p.state === "proposed" ? null : p.state;
+  const state = dataState(copies) ?? (p.state === "proposed" ? null : p.state);
   return (
     <li
       data-testid={`import-better-${p.id}`}
@@ -176,7 +182,7 @@ function Card({
       <p className="m-0 text-[13px] text-muted [overflow-wrap:anywhere]" dir="auto">
         {p.what}
       </p>
-      {p.note && state !== "done" && (
+      {p.note && p.state !== "done" && (
         <Alert color={p.note.warning ? "yellow" : "blue"} variant="light" p="xs" className="mt-auto">
           <span className="text-xs [overflow-wrap:anywhere]" dir="auto">
             {p.note.text}

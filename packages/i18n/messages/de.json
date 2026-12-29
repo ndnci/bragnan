@@ -10639,12 +10639,16 @@
       "state": {
         "chosen": "Zu erledigen",
         "done": "Erledigt",
-        "not_done": "Nicht erledigt"
+        "not_done": "Nicht erledigt",
+        "copying": "Läuft",
+        "held": "Nicht abgeschlossen"
       },
       "stateInfo": {
         "chosen": "Du hast es angehakt. Bragnan erledigt es mit dem Rest der Arbeit, in der Unterhaltung dieses Imports.",
         "done": "Bragnan hat es erledigt. Die Karte sagt, was jetzt da ist.",
-        "not_done": "Es konnte nicht so erledigt werden, wie es gesagt wurde. Die Karte sagt, warum, und was übrig bleibt. Hake es an, um es erneut zu versuchen."
+        "not_done": "Es konnte nicht so erledigt werden, wie es gesagt wurde. Die Karte sagt, warum, und was übrig bleibt. Hake es an, um es erneut zu versuchen.",
+        "copying": "Der Ort ist bereit, und seine Daten werden dorthin kopiert. Die Karte zeigt, wie weit es ist.",
+        "held": "Der Ort ist bereit, aber die Kopie seiner Daten wurde vor dem Ende gestoppt. Die Karte zeigt, warum und was getan werden kann."
       },
       "places": {
         "calendar": "Kalender",
@@ -15325,6 +15329,7 @@
       "security_check": "Sicherheitsprüfung",
       "server_backup_nightly": "Starten des nächtlichen Backups",
       "server_disk": "Messen, was die Festplatte füllt",
+      "data_copy": "Kopieren der Daten eines verbundenen Dienstes",
       "tables_import": "Importieren einer Datei in eine Tabelle",
       "tasks_alone": "Starte die Aufgaben, die Bragnan überlassen wurden",
       "tasks_reminders": "Aufgabenerinnerungen",
@@ -16503,14 +16508,14 @@
     "starting": "Die ersten Zeilen sind unterwegs.",
     "background": "Du kannst diese Seite verlassen: Es geht von selbst weiter.",
     "waits": {
-      "rate_limited": "{service} hat darum gebeten, langsamer zu werden. Es geht um {time} von selbst weiter.",
-      "unreachable": "{service} antwortet nicht. Bragnan versucht es um {time} von selbst erneut.",
-      "failed": "Auf diesem Server ist etwas schiefgegangen. Bragnan versucht es um {time} von selbst erneut."
+      "rate_limited": "{service} hat darum gebeten, langsamer zu machen. Die Kopie läuft von selbst weiter. Nächster Versuch: {time}.",
+      "unreachable": "{service} antwortet nicht. Bragnan versucht es von selbst erneut. Nächster Versuch: {time}.",
+      "failed": "Auf diesem Server ist etwas schiefgelaufen. Bragnan versucht es von selbst erneut. Nächster Versuch: {time}."
     },
     "steps": {
       "title": "Schritte der Kopie",
-      "key": "Schlüssel akzeptiert",
-      "table": "Tabelle bereit",
+      "key": "Schlüssel",
+      "table": "Tabelle",
       "rows": "Zeilen",
       "end": "Ende der Liste",
       "states": {

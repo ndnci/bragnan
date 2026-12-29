@@ -10639,12 +10639,16 @@
       "state": {
         "chosen": "A fazer",
         "done": "Feito",
-        "not_done": "Não feito"
+        "not_done": "Não feito",
+        "copying": "Em curso",
+        "held": "Não concluído"
       },
       "stateInfo": {
         "chosen": "Marcou. O Bragnan faz isso com o restante do trabalho, na conversa desta importação.",
         "done": "O Bragnan fez. O cartão diz o que há agora.",
-        "not_done": "Não foi possível fazer como foi dito. O cartão diz porquê e o que resta. Marque para tentar de novo."
+        "not_done": "Não foi possível fazer como foi dito. O cartão diz porquê e o que resta. Marque para tentar de novo.",
+        "copying": "O local está pronto e os seus dados estão a ser copiados para ele. O cartão indica o progresso.",
+        "held": "O local está pronto, mas a cópia dos seus dados parou antes do fim. O cartão indica o motivo e o que pode ser feito."
       },
       "places": {
         "calendar": "Calendário",
@@ -15325,6 +15329,7 @@
       "security_check": "Verificação de segurança",
       "server_backup_nightly": "A iniciar a cópia de segurança da noite",
       "server_disk": "A medir o que ocupa o disco",
+      "data_copy": "A copiar os dados de um serviço ligado",
       "tables_import": "Importar um ficheiro para uma tabela",
       "tasks_alone": "Iniciando as tarefas deixadas para Bragnan",
       "tasks_reminders": "Lembretes de tarefas",
@@ -16503,14 +16508,14 @@
     "starting": "As primeiras linhas estão a caminho.",
     "background": "Pode sair desta página: a cópia continua sozinha.",
     "waits": {
-      "rate_limited": "{service} pediu para abrandar. A cópia continua sozinha às {time}.",
-      "unreachable": "{service} não responde. Bragnan tenta novamente sozinho às {time}.",
-      "failed": "Algo correu mal neste servidor. Bragnan tenta novamente sozinho às {time}."
+      "rate_limited": "{service} pediu para abrandar. A cópia continua automaticamente. Próxima tentativa: {time}.",
+      "unreachable": "{service} não responde. O Bragnan volta a tentar automaticamente. Próxima tentativa: {time}.",
+      "failed": "Algo correu mal neste servidor. O Bragnan volta a tentar automaticamente. Próxima tentativa: {time}."
     },
     "steps": {
       "title": "Passos da cópia",
-      "key": "Chave aceita",
-      "table": "Tabela pronta",
+      "key": "Chave",
+      "table": "Tabela",
       "rows": "Linhas",
       "end": "Fim da lista",
       "states": {

@@ -12,6 +12,7 @@ import {
   percentOf,
   reasonOf,
   stepsOf,
+  timeOf,
   waitOf,
   type DataCopy,
   type StepState,
@@ -99,11 +100,7 @@ export function CopyState({ of, opens = false }: { of: DataCopy; opens?: boolean
         <Note>
           {t(`waits.${wait.why}`, {
             service,
-            time: format.dateTime(new Date(wait.until), {
-              weekday: "long",
-              hour: "2-digit",
-              minute: "2-digit",
-            }),
+            time: format.dateTime(new Date(wait.until), timeOf(wait.until)),
           })}
         </Note>
       )}

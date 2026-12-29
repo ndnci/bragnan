@@ -11,7 +11,7 @@ import {
   type Better as Proposal,
   type Picks,
 } from "@bragnan/client/imports";
-import { ofCard, type DataCopy } from "@bragnan/client/copies";
+import { dataState, ofCard, type DataCopy } from "@bragnan/client/copies";
 import type { Schemas } from "@bragnan/sdk";
 import { useCopies } from "@/copies";
 import { useApp } from "@/state";
@@ -65,6 +65,7 @@ function BetterCard({
   const t = useTranslations("shared.imports.better");
   const theme = useTheme();
   const tone = ticked === false ? theme.muted : theme.accent;
+  const state = dataState(copies) ?? p.state;
   const card = (
     <>
       <View style={styles.top}>
@@ -77,8 +78,8 @@ function BetterCard({
             {t("insteadOf", { what: p.instead_of })}
           </Text>
         </View>
-        {p.state !== "proposed" && (
-          <Badge tone={p.state === "not_done" ? "warn" : "ok"}>{t(`state.${p.state}`)}</Badge>
+        {state !== "proposed" && (
+          <Badge tone={state === "not_done" || state === "held" ? "warn" : "ok"}>{t(`state.${state}`)}</Badge>
         )}
         {ticked !== null && <Tick on={ticked} />}
       </View>

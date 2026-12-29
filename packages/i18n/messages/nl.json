@@ -10639,12 +10639,16 @@
       "state": {
         "chosen": "Te doen",
         "done": "Gedaan",
-        "not_done": "Niet gedaan"
+        "not_done": "Niet gedaan",
+        "copying": "Bezig",
+        "held": "Niet voltooid"
       },
       "stateInfo": {
         "chosen": "Je hebt het aangevinkt. Bragnan doet het met de rest van het werk, in het gesprek van deze import.",
         "done": "Bragnan heeft het gedaan. De kaart zegt wat er nu is.",
-        "not_done": "Het kon niet worden gedaan zoals het gezegd was. De kaart zegt waarom, en wat er nog over is. Vink het aan om het opnieuw te proberen."
+        "not_done": "Het kon niet worden gedaan zoals het gezegd was. De kaart zegt waarom, en wat er nog over is. Vink het aan om het opnieuw te proberen.",
+        "copying": "De locatie is gereed en de gegevens worden erin gekopieerd. De kaart geeft aan hoe ver het is.",
+        "held": "De locatie is gereed, maar het kopiëren van de gegevens is voortijdig gestopt. De kaart geeft aan waarom en wat eraan gedaan kan worden."
       },
       "places": {
         "calendar": "Agenda",
@@ -15325,6 +15329,7 @@
       "security_check": "Beveiligingscontrole",
       "server_backup_nightly": "De nachtback-up starten",
       "server_disk": "Meten wat de schijf vult",
+      "data_copy": "De gegevens van een verbonden service kopiëren",
       "tables_import": "Een bestand importeren in een tabel",
       "tasks_alone": "Het starten van de taken die aan Bragnan zijn overgelaten",
       "tasks_reminders": "Taakherinneringen",
@@ -16503,14 +16508,14 @@
     "starting": "De eerste rijen zijn onderweg.",
     "background": "Je kunt deze pagina verlaten: het gaat vanzelf verder.",
     "waits": {
-      "rate_limited": "{service} vroeg om langzamer te gaan. Het gaat vanzelf verder om {time}.",
-      "unreachable": "{service} antwoordt niet. Bragnan probeert het vanzelf opnieuw om {time}.",
-      "failed": "Er is iets misgegaan op deze server. Bragnan probeert het vanzelf opnieuw om {time}."
+      "rate_limited": "{service} heeft gevraagd om langzamer te gaan. Het kopiëren gaat vanzelf verder. Volgende poging: {time}.",
+      "unreachable": "{service} reageert niet. Bragnan probeert het vanzelf opnieuw. Volgende poging: {time}.",
+      "failed": "Er is iets misgegaan op deze server. Bragnan probeert het vanzelf opnieuw. Volgende poging: {time}."
     },
     "steps": {
       "title": "Stappen van de kopie",
-      "key": "Sleutel geaccepteerd",
-      "table": "Tabel gereed",
+      "key": "Sleutel",
+      "table": "Tabel",
       "rows": "Rijen",
       "end": "Einde van de lijst",
       "states": {

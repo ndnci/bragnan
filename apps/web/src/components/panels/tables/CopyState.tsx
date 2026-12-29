@@ -17,6 +17,7 @@ import {
   percentOf,
   reasonOf,
   stepsOf,
+  timeOf,
   waitOf,
   type DataCopy,
   type StepState,
@@ -80,7 +81,7 @@ export function CopyState({ of, opens = false }: { of: DataCopy; opens?: boolean
       onClose={() => forget.mutate(of.id, { onError: notify.error })}
       data-testid="copy-state"
     >
-      <div className="flex flex-col items-start gap-3">
+      <div className="flex min-w-0 flex-col items-start gap-3">
         {status !== "done" && <Steps of={of} />}
         {status !== "done" && percent !== null && (
           <Progress
@@ -102,11 +103,7 @@ export function CopyState({ of, opens = false }: { of: DataCopy; opens?: boolean
           <p className="m-0">
             {t(`waits.${wait.why}`, {
               service,
-              time: format.dateTime(new Date(wait.until), {
-                weekday: "long",
-                hour: "2-digit",
-                minute: "2-digit",
-              }),
+              time: format.dateTime(new Date(wait.until), timeOf(wait.until)),
             })}
           </p>
         )}
