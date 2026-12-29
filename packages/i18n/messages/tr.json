@@ -396,7 +396,9 @@
       "provider": "Sağlayıcı",
       "label": "Ad",
       "apiKey": "API anahtarı",
+      "apiKeyOwn": "Yalnızca sunucunuz bir anahtar isterse.",
       "baseUrl": "Sunucu URL'si",
+      "baseUrlHelp": "Bir çağrının adından önceki adres: genellikle /v1 ile biter.",
       "shared": "Bu örnekteki herkesle paylaş",
       "sharedHelp": "Yalnızca yöneticiler sağlayıcıları paylaşabilir.",
       "allowPrivate": "Özel ağ adresine izin ver",
@@ -425,6 +427,7 @@
       "noModels": "Mevcut modelleri yüklemek için bağlantıyı test edin.",
       "onlyCreates": "Bu hizmet oluşturur, mesajları yanıtlamaz. Ne için kullanılacağı “Modeller için” altında seçilir.",
       "replaceKey": "Anahtarı değiştir",
+      "addKey": "Anahtar ekle",
       "saveKey": "Anahtarı kaydet",
       "caps": {
         "title": "Yetenekler",
@@ -551,7 +554,7 @@
       "guide": {
         "choose": "Modellerini kullanmak istediğiniz hizmeti seçin.",
         "key": "Kendi sitesinde bir API anahtarı oluşturun, ardından buraya yapıştırın.",
-        "keyOwn": "Model sunucunuzu başlatın ve adresini verin.",
+        "keyOwn": "Model sunucunuzun adresini ve isterse anahtarını girin.",
         "keyOffline": "Kurulacak bir şey yok: bu model çevrimdışı çalışır.",
         "check": "Bragnan kaydetmeden önce bağlantıyı kontrol eder.",
         "keyLink": "{provider} sitesinde bir anahtar alın",
@@ -1798,6 +1801,7 @@
       "model_unknown": "Bu sağlayıcı bu modeli sunmuyor.",
       "kept_model_cleared": "Her mesaj için seçtiğiniz model artık kullanılamıyor, bu nedenle bu seçim kaldırıldı. Mesajınızı tekrar gönderin: ayarlarınız modeli seçer.",
       "personal": "Kişisel bir alan örneğin ayarını takip eder.",
+      "key_needed": "Bu sunucu bir anahtar istiyor: buraya yapıştırın.",
       "key_rejected": "Sağlayıcı bu anahtarı reddetti. Tam olarak kopyalandığından ve hala aktif olduğundan emin olun.",
       "key_no_credit": "Bu anahtar çalışıyor ancak hesabında kredi kalmamış. Sağlayıcıya kredi ekleyin, ardından tekrar deneyin.",
       "provider_unreachable": "Sağlayıcı yanıt vermedi. Adresi kontrol edin veya bir süre sonra tekrar deneyin.",
@@ -3440,6 +3444,11 @@
     "service": "Kişisel verileri gizle",
     "serviceHint": "Adresler, numaralar ve isimler, bir konuşma bu hizmete gitmeden önce, bu hizmeti kullanan herkes için değiştirilir ve yanıta geri konur.",
     "badge": "Kişisel veriler gizlendi"
+  },
+  "namesApp": {
+    "label": "OpenRouter'a Bragnan kullandığımı bildirin",
+    "about": "Bu, hiçbir kişisel veri göndermez. OpenRouter her istekte herkes için aynı olan üç şeyi öğrenir: projenin adı, web sitesi ve kategorisi. Bunları Bragnan'ın tamamı hakkındaki herkese açık bir sayfada sayar. Adınız, mesajlarınız ve sunucunuzun adresi buna dahil değildir. Mesajlarınız, herhangi bir hizmette olduğu gibi yalnızca yanıtlanmak üzere OpenRouter'a gider.",
+    "connect": "OpenRouter'a isteklerin Bragnan'dan geldiği, kişisel veri olmadan bildirilir. Bağlandıktan sonra bunu kartında kapatırsınız."
   },
   "tasks": {
     "place": "Göster",
@@ -16042,7 +16051,8 @@
     "model": {
       "makeDefault": "Bir mesaj için veya ayarlarınızda başka biri seçilmedikçe yanıtlar bunu kullanır.",
       "test": "Adresin ve anahtarın çalıştığını görmek için hizmetten model listesini ister.",
-      "replaceKey": "Ayarları kaybetmeden yeni bir anahtar verir. Eski anahtar unutulur."
+      "replaceKey": "Ayarları kaybetmeden yeni bir anahtar verir. Eski anahtar unutulur.",
+      "addKey": "Anahtar isteyen bir sunucu için. Kasada saklanır ve yalnızca bu sunucuya gönderilir."
     },
     "domain": {
       "records": "Alan adını satın aldığınız yere eklenecek satırları gösterir, böylece buraya yönlendirilir.",

@@ -583,6 +583,7 @@ impl Ears {
             allow_private: false,
             token: None,
             mask: None,
+            names_app: true,
             out: None,
         };
         Ok(Ear::Provider {

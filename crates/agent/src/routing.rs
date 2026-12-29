@@ -545,6 +545,7 @@ mod tests {
             created_at: time::OffsetDateTime::UNIX_EPOCH,
             oauth_connection_id: None,
             mask_personal: false,
+            names_app: true,
         }
     }
 

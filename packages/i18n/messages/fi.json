@@ -396,7 +396,9 @@
       "provider": "Palveluntarjoaja",
       "label": "Nimi",
       "apiKey": "API-avain",
+      "apiKeyOwn": "Vain jos palvelimesi pyytää sitä.",
       "baseUrl": "Palvelimen URL",
+      "baseUrlHelp": "Osoite ennen kutsun nimeä: se päättyy usein /v1.",
       "shared": "Jaa kaikkien tämän instanssin käyttäjien kanssa",
       "sharedHelp": "Vain ylläpitäjät voivat jakaa palveluntarjoajia.",
       "allowPrivate": "Salli yksityinen verkko-osoite",
@@ -425,6 +427,7 @@
       "noModels": "Testaa yhteys ladataksesi saatavilla olevat mallit.",
       "onlyCreates": "Tämä palvelu luo sisältöä, se ei vastaa viesteihin. Käyttötarkoitus valitaan kohdassa ”Mallit kohteelle”.",
       "replaceKey": "Vaihda avain",
+      "addKey": "Lisää avain",
       "saveKey": "Tallenna avain",
       "caps": {
         "title": "Ominaisuudet",
@@ -551,7 +554,7 @@
       "guide": {
         "choose": "Valitse palvelu, jonka malleja haluat käyttää.",
         "key": "Luo API-avain sen sivustolla ja liitä se tähän.",
-        "keyOwn": "Käynnistä mallipalvelimesi ja anna sen osoite.",
+        "keyOwn": "Anna mallipalvelimesi osoite ja sen avain, jos se pyytää sitä.",
         "keyOffline": "Ei asetettavaa: tämä malli toimii offline-tilassa.",
         "check": "Bragnan tarkistaa yhteyden ennen tallennusta.",
         "keyLink": "Hanki avain {provider}:n sivustolta",
@@ -1798,6 +1801,7 @@
       "model_unknown": "Tämä tarjoaja ei tarjoa tätä mallia.",
       "kept_model_cleared": "Jokaiselle viestille valitsemaasi mallia ei voi enää käyttää, joten valinta poistettiin. Lähetä viestisi uudelleen: asetuksesi valitsevat mallin.",
       "personal": "Henkilökohtainen tila noudattaa instanssin asetusta.",
+      "key_needed": "Tämä palvelin pyytää avainta: liitä se tähän.",
       "key_rejected": "Tarjoaja hylkäsi tämän avaimen. Tarkista, että se on kopioitu kokonaan ja edelleen aktiivinen.",
       "key_no_credit": "Tämä avain toimii, mutta sen tilillä ei ole enää saldoa. Lisää saldoa tarjoajalla ja yritä uudelleen.",
       "provider_unreachable": "Tarjoaja ei vastannut. Tarkista osoite tai yritä hetken kuluttua uudelleen.",
@@ -3440,6 +3444,11 @@
     "service": "Piilota henkilötiedot",
     "serviceHint": "Osoitteet, numerot ja nimet korvataan ennen kuin keskustelu lähtee tähän palveluun, kaikille sitä käyttäville, ja palautetaan vastaukseen.",
     "badge": "Henkilötiedot piilotettu"
+  },
+  "namesApp": {
+    "label": "Kerro OpenRouterille, että käytän Bragnania",
+    "about": "Tämä ei lähetä henkilötietoja. OpenRouter saa jokaisesta pyynnöstä kolme tietoa, samat kaikille: projektin nimen, sen verkkosivuston ja sen luokan. Se laskee ne julkisella sivulla, joka koskee Bragnania kokonaisuutena. Nimesi, viestisi ja palvelimesi osoite eivät ole mukana. Viestisi menevät OpenRouterille vain vastattaviksi, kuten minkä tahansa palvelun kohdalla.",
+    "connect": "OpenRouterille kerrotaan, että pyynnöt tulevat Bragnanista, ilman henkilötietoja. Voit poistaa tämän käytöstä sen kortilta, kun se on yhdistetty."
   },
   "tasks": {
     "place": "Näytä",
@@ -16042,7 +16051,8 @@
     "model": {
       "makeDefault": "Vastaukset käyttävät tätä, ellei viestille tai asetuksissasi valita toista.",
       "test": "Kysyy palvelulta sen mallilistan, jotta nähdään, että osoite ja avain toimivat.",
-      "replaceKey": "Antaa uuden avaimen menettämättä asetuksia. Vanha unohtuu."
+      "replaceKey": "Antaa uuden avaimen menettämättä asetuksia. Vanha unohtuu.",
+      "addKey": "Tarkoitettu palvelimelle, joka pyytää avainta. Avain säilytetään holvissa ja lähetetään vain tälle palvelimelle."
     },
     "domain": {
       "records": "Näyttää rivit, jotka lisätään sinne, mistä ostit verkkotunnuksen, jotta se ohjaa tänne.",

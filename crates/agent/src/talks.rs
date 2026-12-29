@@ -809,6 +809,7 @@ mod tests {
                 allow_private: false,
                 token: None,
                 mask: None,
+                names_app: true,
                 out: None,
             },
             request: TalkRequest {

@@ -9,6 +9,7 @@ import { TOPIC } from "./board";
 import { confirmAction } from "./confirm";
 import { HOME } from "./routes";
 import { useUi } from "./store";
+import { saidHere } from "./errors";
 
 type Topic = Schemas["TopicRequests"];
 
@@ -44,8 +45,11 @@ export function useDeleteRequest(run: string) {
       void qc.invalidateQueries({ queryKey: ["runs"] });
       notify.saved(t("deleted"));
     },
-    onError: (e) =>
-      e instanceof ApiError && e.code === "conflict" ? notify.warn(t("working")) : notify.error(e),
+    onError: (e) => {
+      if (!(e instanceof ApiError && e.code === "conflict")) return notify.error(e);
+      saidHere(e);
+      notify.warn(t("working"));
+    },
   });
   return async () => {
     if (await confirmAction({ title: t("sure"), message: t("about"), confirmLabel: t("delete") }))

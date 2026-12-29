@@ -839,7 +839,7 @@ pub async fn page(
             let new = item
                 .update
                 .as_deref()
-                .and_then(&target_permissions)
+                .and_then(target_permissions)
                 .map(|list| {
                     let before = cur.manifest.permission_list();
                     list.into_iter().filter(|p| !before.contains(p)).collect()
