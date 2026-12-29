@@ -124,10 +124,18 @@ async fn proposed(i: &Instance, id: &str, values: Value) -> Uuid {
     let run = request(i).await;
     let thing = Thing::named(id).unwrap();
     let wanted = thing.check(values.as_object().unwrap()).unwrap();
-    proposals::propose(&i.db, i.scope, run, thing, &wanted, "To send the film", false)
-        .await
-        .unwrap()
-        .unwrap()
+    proposals::propose(
+        &i.db,
+        i.scope,
+        Some(run),
+        thing,
+        &wanted,
+        "To send the film",
+        false,
+    )
+    .await
+    .unwrap()
+    .unwrap()
 }
 
 async fn request(i: &Instance) -> Uuid {
@@ -319,6 +327,99 @@ async fn someone_whose_role_does_not_cover_it_asks_and_never_accepts() {
     assert_eq!(i.setting("max_upload").await, "1024");
     let (_, v) = i.ask("GET", "/notifications/count", Value::Null).await;
     assert_eq!(v["pending_proposals"], 0);
+}
+
+#[tokio::test]
+async fn everybody_has_the_list_of_features_and_asks_for_what_is_off_or_on() {
+    let sandbox = stand_in(ImageState::Ready).await;
+    let i = instance(&sandbox.url).await;
+    let role = |r: &'static str| bragnan_db::testing::give_role(&i.db, i.scope.user_id, r);
+    let feature = async |id: &str| -> Value {
+        let (s, all) = i.ask("GET", "/features", Value::Null).await;
+        assert_eq!(s, StatusCode::OK, "{all}");
+        let mut all = all.as_array().unwrap().iter();
+        all.find(|f| f["id"] == id).unwrap().clone()
+    };
+    role("member").await;
+    let training = feature("training").await;
+    assert_eq!(
+        (&training["on"], &training["askable"]),
+        (&json!(false), &json!(true))
+    );
+    assert!(training["asked_at"].is_null());
+    // Their role does not cover the switches.
+    let (s, _) = i.ask("GET", "/admin/features", Value::Null).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+
+    let wish = json!({ "note": "For my robotics class" });
+    let (s, all) = i.ask("POST", "/features/training/ask", wish).await;
+    assert_eq!(s, StatusCode::OK, "{all}");
+    assert!(feature("training").await["asked_at"].is_string());
+    // Again: it waits already, and stays one request.
+    let (s, _) = i.ask("POST", "/features/training/ask", json!({})).await;
+    assert_eq!(s, StatusCode::OK);
+    // What is on is asked to be turned off, when it has a switch of its own.
+    let (s, _) = i.ask("POST", "/features/chats/ask", json!({})).await;
+    assert_eq!(s, StatusCode::OK);
+    let (s, _) = i.ask("POST", "/features/teleport/ask", json!({})).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let long = json!({ "note": "x".repeat(501) });
+    let (s, _) = i.ask("POST", "/features/github/ask", long).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+
+    role("owner").await;
+    let (_, asked) = i.ask("GET", "/proposals", Value::Null).await;
+    let asked: Vec<(&str, &str)> = asked
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| (p["target"].as_str().unwrap(), p["note"].as_str().unwrap()))
+        .collect();
+    assert_eq!(
+        asked,
+        [
+            ("feature_training", "For my robotics class"),
+            ("feature_chats", "")
+        ]
+    );
+    // The switch answers everybody who asked.
+    let (s, v) = i
+        .ask("PUT", "/admin/features/training", json!({ "on": true }))
+        .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    let training = feature("training").await;
+    assert_eq!(training["on"], true);
+    assert!(training["asked_at"].is_null(), "{training}");
+}
+
+#[tokio::test]
+async fn nothing_is_added_to_what_is_off_and_what_is_left_is_still_there() {
+    let sandbox = stand_in(ImageState::Ready).await;
+    let i = instance(&sandbox.url).await;
+    let role = json!({ "name": "Guests", "capabilities": [] });
+    let (s, v) = i.ask("POST", "/admin/roles", role.clone()).await;
+    assert_eq!(s, StatusCode::FORBIDDEN, "{v}");
+    let (s, _) = i
+        .ask("PUT", "/admin/features/custom_roles", json!({ "on": true }))
+        .await;
+    assert_eq!(s, StatusCode::OK);
+    let (s, v) = i.ask("POST", "/admin/roles", role).await;
+    assert!(s.is_success(), "{s} {v}");
+    let (s, _) = i
+        .ask("PUT", "/admin/features/custom_roles", json!({ "on": false }))
+        .await;
+    assert_eq!(s, StatusCode::OK);
+    let (s, all) = i.ask("GET", "/admin/roles", Value::Null).await;
+    assert_eq!(s, StatusCode::OK);
+    let made = all["roles"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["name"] == "Guests")
+        .unwrap();
+    let at = format!("/admin/roles/{}", made["id"].as_str().unwrap());
+    let (s, _) = i.ask("DELETE", &at, Value::Null).await;
+    assert!(s.is_success(), "{s}");
 }
 
 #[tokio::test]

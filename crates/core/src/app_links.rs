@@ -88,9 +88,11 @@ pub fn app_draft(id: Uuid) -> String {
 /// The sections of My Bragnan and Administration, and their address.
 const SECTIONS: &[(&str, &str)] = &[
     ("general", "/account/general"),
+    ("home", "/account/home"),
     ("security", "/account/security"),
     ("sessions", "/account/sessions"),
     ("people", "/account/people"),
+    ("offered", "/account/offered"),
     ("support", "/account/support"),
     ("agent", "/account/agent"),
     ("brief", "/account/brief"),
@@ -99,6 +101,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("permissions", "/account/permissions"),
     ("budgets", "/account/budgets"),
     ("notifications", "/account/notifications"),
+    ("overview", "/account/overview"),
     ("email", "/account/email"),
     ("calendars", "/account/calendars"),
     ("contacts", "/account/contacts"),
@@ -120,6 +123,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("backups", "/account/backups"),
     ("members", "/admin/members"),
     ("roles", "/admin/roles"),
+    ("directory", "/admin/directory"),
     ("autonomy", "/admin/autonomy"),
     ("instance", "/admin/instance"),
     ("signOn", "/admin/sign-on"),

@@ -2,7 +2,7 @@
 //! How a person likes the app to show things: small choices made on the screen itself, kept with
 //! the account so that every device shows them alike (ADR-0092).
 
-use bragnan_core::{error::Error, layouts, personal, redact};
+use bragnan_core::{error::Error, features, layouts, personal, redact};
 use serde::{Deserialize, Serialize};
 
 use crate::validate;
@@ -84,6 +84,9 @@ pub struct Preferences {
     /// The rows of the avatar's menu that also have a button in the bar at the top, between the search
     /// and the notifications: what [`header_item`] knows. The app shows them in the menu's order.
     pub header: Vec<String>,
+    /// The features of the instance this person does not use: their screens are out of this person's menus, and of no
+    /// one else's (ADR-0238). Ids of `contracts/features.json`.
+    pub hidden_features: Vec<String>,
 }
 
 /// The rows of the avatar's menu, besides the workspaces: the places of `apps/web/src/lib/menu.ts` in
@@ -180,6 +183,7 @@ impl Default for Preferences {
             timezone_guessed: false,
             timezone_kept: String::new(),
             header: Vec::new(),
+            hidden_features: Vec::new(),
         }
     }
 }
@@ -273,6 +277,8 @@ pub struct PreferencesUpdate {
     pub timezone_kept: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub header: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hidden_features: Option<Vec<String>>,
 }
 
 impl PreferencesUpdate {
@@ -348,6 +354,12 @@ impl PreferencesUpdate {
         {
             return Err(Error::field("header", "invalid"));
         }
+        if let Some(hidden) = &self.hidden_features {
+            let once: std::collections::BTreeSet<_> = hidden.iter().collect();
+            if once.len() != hidden.len() || hidden.iter().any(|id| features::get(id).is_none()) {
+                return Err(Error::field("hidden_features", "invalid"));
+            }
+        }
         Ok(())
     }
 }
@@ -404,6 +416,20 @@ mod tests {
         };
         assert!(layouts::CHOICES.iter().all(|id| check(id)));
         assert!(!check("") && !check("another"));
+    }
+
+    #[test]
+    fn only_features_there_are_can_be_hidden() {
+        let check = |ids: &[&str]| {
+            PreferencesUpdate {
+                hidden_features: Some(ids.iter().map(|i| (*i).to_owned()).collect()),
+                ..PreferencesUpdate::default()
+            }
+            .check()
+            .is_ok()
+        };
+        assert!(check(&[]) && check(&["computers", "contacts"]));
+        assert!(!check(&["computers", "computers"]) && !check(&["another"]));
     }
 
     #[test]

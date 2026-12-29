@@ -367,7 +367,11 @@
       "waysOut": "Ways out",
       "sharedWaysOut": "Ways out",
       "support": "Support",
-      "brief": "Morning brief"
+      "brief": "Morning brief",
+      "home": "Home screen",
+      "offered": "Features",
+      "overview": "Overview",
+      "directory": "Company directory"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -980,7 +984,8 @@
     "sections": {
       "all": "All sections",
       "search": "Search a setting",
-      "none": "No setting matches."
+      "none": "No setting matches.",
+      "trail": "Where you are"
     },
     "sandbox": {
       "title": "Code sandbox",
@@ -1166,11 +1171,13 @@
       "you": "You",
       "assistant": "Your assistant",
       "links": "Connections",
-      "accounts": "People and rules",
+      "accounts": "People",
       "intelligence": "Intelligence",
       "integrations": "Integrations",
-      "addresses": "Domains and email",
-      "server": "Server"
+      "server": "Server",
+      "data": "Your data",
+      "help": "Help",
+      "rules": "Rules"
     },
     "scope": {
       "account": {
@@ -1496,6 +1503,30 @@
     "stepsOpen": {
       "label": "Steps above the answers",
       "help": "What Bragnan did for a request stays unfolded at the top of its answer once it is over."
+    },
+    "pages": {
+      "profile": "Profile and home screen",
+      "security": "Security and devices",
+      "models": "Models and voice",
+      "workshop": "Workshop and training",
+      "mine": "My accounts",
+      "notifications": "Chats and notifications",
+      "apis": "APIs and other apps",
+      "storage": "Storage and drives",
+      "import": "Import and backups",
+      "members": "Members and roles",
+      "limits": "All limits",
+      "intelligence": "Models and memory",
+      "apps": "Apps and kits",
+      "services": "Services and chat apps",
+      "domains": "Domains and email",
+      "server": "Server and network"
+    },
+    "off": {
+      "title": "{name} is turned off here",
+      "body": "This Bragnan can do it, but nobody turned it on. You can ask for it in Features, and say why you need it.",
+      "admin": "Nobody turned it on yet on this Bragnan. You can do it in Features.",
+      "open": "Open Features"
     }
   },
   "subscription": {
@@ -5553,7 +5584,16 @@
       "account": "My Bragnan",
       "admin": "Administration"
     },
-    "topic": "Topic: {title}"
+    "topic": "Topic: {title}",
+    "ask": {
+      "label": "Search with Bragnan",
+      "words": "Search “{words}” with Bragnan",
+      "about": "You do not know what it is called? Say it in your own words, such as “no messages at night”. Bragnan looks in the screens, the settings and what you have here. It uses your model, like any other request.",
+      "off": "No model is connected yet, so Bragnan cannot look for you. The results above need none.",
+      "found": "Found by Bragnan",
+      "working": "Bragnan is looking everywhere…",
+      "none": "Bragnan found nothing that fits."
+    }
   },
   "activity": {
     "search": "Search runs",
@@ -11604,7 +11644,22 @@
     "roleGiven": "{name} now has the role {role}.",
     "sameRole": "Choose another role first.",
     "notYourRole": "You cannot change your own role.",
-    "aboveYou": "This person may do more than you: someone with the same role or a higher one has to do it."
+    "aboveYou": "This person may do more than you: someone with the same role or a higher one has to do it.",
+    "overview": {
+      "title": "What you connected",
+      "intro": "Bragnan only uses what you connect here, and nobody else sees it. Choose a kind of account to add one, change it or take it away.",
+      "count": "{count, plural, one {# connected} other {# connected}}",
+      "about": {
+        "email": "Read, sort and write your messages",
+        "addresses": "Email addresses of your own here",
+        "calendars": "See and plan your events",
+        "contacts": "Find the address of someone",
+        "github": "Read and change code",
+        "bank": "Read your balances and payments",
+        "healthData": "Steps, sleep, heart rate and more",
+        "connections": "Every sign-in at another service that Bragnan keeps"
+      }
+    }
   },
   "directory": {
     "title": "Company directory",
@@ -14290,6 +14345,72 @@
         "value_on": "On: people can add agents outside",
         "value_off": "Off: nobody can add one, and those added before are not used"
       },
+      "feature_computers": {
+        "name": "My computers",
+        "about": "People connect their own computers, and Bragnan reads files there, changes them and starts programs, after asking them. Off, no computer is reached.",
+        "value_on": "On: people may connect their computers",
+        "value_off": "Off: no computer is connected nor reached"
+      },
+      "feature_chats": {
+        "name": "Chat apps",
+        "about": "People talk to Bragnan from WhatsApp, Telegram, Discord and others, once you set these apps up, and are told things there. Off, nobody is answered there.",
+        "value_on": "On: people may talk to Bragnan from a chat app",
+        "value_off": "Off: nothing is read nor sent in a chat app"
+      },
+      "feature_drives": {
+        "name": "Online storage",
+        "about": "People connect their Google Drive, OneDrive, Dropbox and others, and Bragnan finds, reads and puts files there. Each person connects their own.",
+        "value_on": "On: people may connect their online storage",
+        "value_off": "Off: no online storage is connected nor read"
+      },
+      "feature_ways_out": {
+        "name": "Ways out",
+        "about": "Bragnan reaches some sites from another address than the server’s: a VPN, a proxy or a home. Useful when sites refuse servers.",
+        "value_on": "On: people may add their own ways out",
+        "value_off": "Off: everything leaves from the address of the server"
+      },
+      "feature_local_models": {
+        "name": "Models on this server",
+        "about": "Models run on your own hardware: what people write never leaves it. It asks for memory, and a part of the server to install.",
+        "value_on": "On: their screen is in Administration",
+        "value_off": "Off: only the models of online services are used"
+      },
+      "feature_science_kits": {
+        "name": "Science kits",
+        "about": "Software for calculation, statistics, chemistry, maps and more, ready in everyone’s workshop. Each kit takes room on the disk.",
+        "value_on": "On: kits can be installed",
+        "value_off": "Off: no kit is offered"
+      },
+      "feature_training": {
+        "name": "Training",
+        "about": "People train small models of their own, on a table to foresee a figure, or on examples to teach a task. It asks a lot of the server.",
+        "value_on": "On: people may train models",
+        "value_off": "Off: nobody trains a model"
+      },
+      "feature_github": {
+        "name": "GitHub",
+        "about": "Bragnan reads the code repositories people allow, comments, and proposes changes for them to approve.",
+        "value_on": "On: people may connect GitHub",
+        "value_off": "Off: GitHub is not connected"
+      },
+      "feature_virtual_cards": {
+        "name": "Virtual cards",
+        "about": "For a payment, Bragnan makes a card with a limit at the bank or service a person connected. The person approves each one.",
+        "value_on": "On: people may connect a card service",
+        "value_off": "Off: no card is made"
+      },
+      "feature_single_sign_on": {
+        "name": "Single sign-on",
+        "about": "People sign in with the account of their company or school, instead of a password kept here. You connect the service that knows them.",
+        "value_on": "On: its screen is in Administration",
+        "value_off": "Off: people sign in with their password or a passkey"
+      },
+      "feature_custom_roles": {
+        "name": "Roles of your own",
+        "about": "Six roles come with Bragnan, from owner to guest. With this, you make others and choose what each one may do.",
+        "value_on": "On: you may make roles",
+        "value_off": "Off: only the roles that come with Bragnan are given"
+      },
       "feature_self_check": {
         "name": "Checking before it answers",
         "about": "People can ask Bragnan to go over its answer point by point against what they asked, and to correct it before they see it. It proposes this itself when a request has many conditions. Each check uses the model again, {$answerCorrections} corrections at most.",
@@ -14737,7 +14858,8 @@
       "no_sandbox": "It needs the code sandbox, which this server does not have yet.",
       "not_offered": "The code sandbox of this server does not offer it yet.",
       "server": "Whoever runs this server decides it.",
-      "role": "Your role does not let you change it."
+      "role": "Your role does not let you change it.",
+      "in_use": "Something uses it now, and would stop working. Remove it on its own screen first, then turn this off."
     },
     "voice": {
       "name": "Speech on this server",
@@ -14746,6 +14868,19 @@
     "openai_api": {
       "how": "In the program, choose an “OpenAI compatible” service, then give this address, the model {model} and an API token.",
       "token": "Make an API token"
+    },
+    "wishes": {
+      "title": "People asked for this",
+      "intro": "Your answer goes to everyone who asked. What you accept changes for everyone here.",
+      "someone": "Someone",
+      "accept": "Turn on for everyone",
+      "acceptInfo": "It appears at once in everyone’s menus, and the people who asked are told.",
+      "decline": "Decline",
+      "declineInfo": "Nothing changes, and the people who asked are told. They can ask again later.",
+      "declined": "Declined: {name}. The people who asked are told.",
+      "setUpInfo": "It has no switch: it is set up on its own screen, which opens here.",
+      "acceptOff": "Turn off for everyone",
+      "acceptOffInfo": "Turns it off for everyone now, and tells those who asked. What people made with it is kept."
     }
   },
   "kits": {
@@ -16043,6 +16178,40 @@
       "martial_arts": "Martial arts",
       "other": "Other workout"
     }
+  },
+  "offered": {
+    "title": "What Bragnan can do for you",
+    "intro": "Everything this Bragnan offers, and what it could. Hide what you do not use, and ask for what is off.",
+    "introAdmin": "Everything this Bragnan offers, and what it could. Hide what you do not use: it only changes your own menus.",
+    "switches": "Turn on or off for everyone",
+    "switchesInfo": "Opens Administration, where each feature has its switch. What changes there changes for everyone.",
+    "on": "On",
+    "onInfo": "You can use it now.",
+    "off": "Off",
+    "offInfo": "Nobody can use it here until an administrator turns it on.",
+    "hidden": "Hidden for you",
+    "hiddenInfo": "It works, but its screens are out of your menus. Nobody else is affected.",
+    "asked": "Asked for",
+    "askedInfo": "You asked for it {when}. You are told as soon as an administrator answers.",
+    "hide": "Hide",
+    "hideInfo": "Takes its screens out of your menus, for you only. It keeps working and nothing is deleted: you show it again here.",
+    "show": "Show",
+    "showInfo": "Puts its screens back in your menus.",
+    "ask": "Ask for it",
+    "askInfo": "Sends a request to the administrators, with your reason if you like. Nothing changes until they answer.",
+    "turnOn": "Turn on",
+    "turnOnInfo": "Opens Administration, where you turn it on for everyone.",
+    "why": "Why do you need it?",
+    "whyHelp": "Optional. The administrators read it before they decide.",
+    "send": "Send the request",
+    "sendInfo": "The administrators are told now, and you are told of their answer.",
+    "sent": "Asked for: {name}. You are told of the answer.",
+    "askOff": "Ask to turn it off",
+    "askOffInfo": "Sends a request to the administrators to turn it off for everyone, with your reason if you like. To take it out of your own menus only, hide it.",
+    "askedOff": "Asked to turn off",
+    "askedOffInfo": "You asked for it to be turned off {when}. You are told as soon as an administrator answers.",
+    "whyOff": "Why should it be turned off?",
+    "sentOff": "Asked to turn off: {name}. You are told of the answer."
   },
   "tips": {
     "habit": {

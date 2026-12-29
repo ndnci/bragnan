@@ -31,7 +31,7 @@ to read the whole conversation as it went, by scrolling. Nobody should lose what
 - **The sphere, the live view and the steps are switches, whatever the arrangement.** `sphere` is `layout` until the
   person says otherwise. Without it the 3D scene is not loaded, what it would project is a picture in the page, what it
   would say is there too, and the guide shows the menu of the avatar, which has the same places.
-- **The choice shows what it offers**: a window with an address of its own (`/account/general/layouts`), a card for each,
+- **The choice shows what it offers**: a window with an address of its own (`/account/home/layouts`), a card for each,
   a search, and only the filters that tell some of them apart. A card shows a picture of the app itself, which opens as large as the screen. Who prefers the
   drawings has them instead, in that browser.
 - **Bragnan helps to choose** (`POST /me/layouts/suggest`): the person writes what they like, and it says which

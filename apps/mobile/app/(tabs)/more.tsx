@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
+import { useInMenus } from "@/ui/composer/message";
 import { Icon } from "@/ui/icons";
 import { Row, Screen } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
@@ -17,23 +18,30 @@ export default function More() {
   const tb = useTranslations("shared.backups");
   const tn = useTranslations("shared.interpreter");
   const tt = useTranslations("shared.tables");
+  const tf = useTranslations("shared.features");
   const theme = useTheme();
   const router = useRouter();
   const api = useApi();
   const { instance } = useApp();
   const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
+  const hidden: string[] = me.data?.user.preferences.hidden_features ?? [];
+  const waysOut = useInMenus("ways_out");
   const items = [
     // An older instance has none, and an administrator can turn them off.
-    ...(me.data?.features?.includes("tables")
+    ...(me.data?.features?.includes("tables") && !hidden.includes("tables")
       ? [{ icon: "table" as const, label: tt("title"), go: () => router.push("/tables") }]
       : []),
     { icon: "memory", label: tm("title"), go: () => router.push("/memory") },
-    ...(me.data?.features?.includes("interpreter")
+    ...(me.data?.features?.includes("interpreter") && !hidden.includes("interpreter")
       ? [{ icon: "language" as const, label: tn("title"), go: () => router.push("/interpreter") }]
       : []),
     { icon: "download", label: ti("title"), go: () => router.push("/import") },
-    { icon: "wayOut", label: tw("title"), go: () => router.push("/ways-out") },
+    ...(waysOut ? [{ icon: "wayOut" as const, label: tw("title"), go: () => router.push("/ways-out") }] : []),
     { icon: "history", label: tb("title"), go: () => router.push("/backups") },
+    // An older instance does not say what it can do to everybody.
+    ...(me.data?.user.preferences.hidden_features
+      ? [{ icon: "features" as const, label: tf("tab"), go: () => router.push("/features") }]
+      : []),
     { icon: "settings", label: ts("title"), go: () => router.push("/settings") },
   ] as const;
   return (

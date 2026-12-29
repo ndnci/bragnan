@@ -367,7 +367,11 @@
       "waysOut": "Internettutganger",
       "sharedWaysOut": "Internettutganger",
       "support": "Brukerstøtte",
-      "brief": "Morgenbriefing"
+      "brief": "Morgenbriefing",
+      "home": "Hjemmeskjerm",
+      "offered": "Funksjoner",
+      "overview": "Oversikt",
+      "directory": "Firmakatalog"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -980,7 +984,8 @@
     "sections": {
       "all": "Alle seksjoner",
       "search": "Søk etter en innstilling",
-      "none": "Ingen innstilling samsvarer."
+      "none": "Ingen innstilling samsvarer.",
+      "trail": "Hvor du er"
     },
     "sandbox": {
       "title": "Kodesandkasse",
@@ -1169,8 +1174,10 @@
       "accounts": "Personer og regler",
       "intelligence": "Intelligens",
       "integrations": "Integrasjoner",
-      "addresses": "Domener og e-post",
-      "server": "Server"
+      "server": "Server",
+      "data": "Dine data",
+      "help": "Hjelp",
+      "rules": "Regler"
     },
     "scope": {
       "account": {
@@ -1496,6 +1503,30 @@
     "stepsOpen": {
       "label": "Trinn over svarene",
       "help": "Det Bragnan gjorde for en forespørsel forblir utfoldet øverst i svaret når det er ferdig."
+    },
+    "pages": {
+      "profile": "Profil og hjemmeskjerm",
+      "security": "Sikkerhet og enheter",
+      "models": "Modeller og stemme",
+      "workshop": "Verksted og opplæring",
+      "mine": "Mine kontoer",
+      "notifications": "Samtaler og varsler",
+      "apis": "API-er og andre apper",
+      "storage": "Lagring og lagring på nett",
+      "import": "Import og sikkerhetskopier",
+      "members": "Medlemmer og roller",
+      "limits": "Alle grenser",
+      "intelligence": "Modeller og minne",
+      "apps": "Apper og sett",
+      "services": "Tjenester og chatteapper",
+      "domains": "Domener og e-post",
+      "server": "Server og nettverk"
+    },
+    "off": {
+      "title": "{name} er slått av her",
+      "body": "Denne Bragnan kan gjøre det, men ingen har slått det på. Du kan be om det i Funksjoner og si hvorfor du trenger det.",
+      "admin": "Ingen har slått det på ennå på denne Bragnan. Du kan gjøre det i Funksjoner.",
+      "open": "Åpne Funksjoner"
     }
   },
   "subscription": {
@@ -5553,7 +5584,16 @@
       "account": "Min Bragnan",
       "admin": "Administrasjon"
     },
-    "topic": "Emne: {title}"
+    "topic": "Emne: {title}",
+    "ask": {
+      "label": "Søk med Bragnan",
+      "words": "Søk etter «{words}» med Bragnan",
+      "about": "Vet du ikke hva det heter? Si det med dine egne ord, for eksempel «ingen meldinger om natten». Bragnan ser i skjermene, innstillingene og det du har her. Den bruker modellen din, som enhver annen forespørsel.",
+      "off": "Ingen modell er tilkoblet ennå, så Bragnan kan ikke lete for deg. Resultatene ovenfor trenger ingen.",
+      "found": "Funnet av Bragnan",
+      "working": "Bragnan leter overalt …",
+      "none": "Bragnan fant ingenting som passer."
+    }
   },
   "activity": {
     "search": "Søk etter kjøringer",
@@ -11604,7 +11644,22 @@
     "roleGiven": "{name} har nå rollen {role}.",
     "sameRole": "Velg en annen rolle først.",
     "notYourRole": "Du kan ikke endre din egen rolle.",
-    "aboveYou": "Denne personen kan gjøre mer enn deg: noen med samme rolle eller en høyere må gjøre det."
+    "aboveYou": "Denne personen kan gjøre mer enn deg: noen med samme rolle eller en høyere må gjøre det.",
+    "overview": {
+      "title": "Det du har tilkoblet",
+      "intro": "Bragnan bruker bare det du tilkobler her, og ingen andre ser det. Velg en kontotype for å legge til, endre eller fjerne en.",
+      "count": "{count, plural, one {# tilkoblet} other {# tilkoblet}}",
+      "about": {
+        "email": "Les, sorter og skriv meldingene dine",
+        "addresses": "Egne e-postadresser her",
+        "calendars": "Se og planlegg hendelsene dine",
+        "contacts": "Finn adressen til noen",
+        "github": "Les og endre kode",
+        "bank": "Les saldoene og betalingene dine",
+        "healthData": "Skritt, søvn, puls og mer",
+        "connections": "Hver innlogging hos en annen tjeneste som Bragnan beholder"
+      }
+    }
   },
   "directory": {
     "title": "Bedriftskatalog",
@@ -14290,6 +14345,72 @@
         "value_on": "På: folk kan legge til agenter utenfor",
         "value_off": "Av: ingen kan legge til en, og de som er lagt til tidligere blir ikke brukt"
       },
+      "feature_computers": {
+        "name": "Mine datamaskiner",
+        "about": "Personer tilkobler sine egne datamaskiner, og Bragnan leser filer der, endrer dem og starter programmer etter å ha spurt dem. Når den er av, nås ingen datamaskin.",
+        "value_on": "På: personer kan tilkoble datamaskinene sine",
+        "value_off": "Av: ingen datamaskin er tilkoblet eller nås"
+      },
+      "feature_chats": {
+        "name": "Chatteapper",
+        "about": "Personer snakker med Bragnan fra WhatsApp, Telegram, Discord og andre når du har satt opp disse appene, og får beskjed om ting der. Av: ingen får svar der.",
+        "value_on": "På: personer kan snakke med Bragnan fra en chatteapp",
+        "value_off": "Av: ingenting leses eller sendes i en chatteapp"
+      },
+      "feature_drives": {
+        "name": "Lagring på nett",
+        "about": "Personer kobler til Google Drive, OneDrive, Dropbox og andre, og Bragnan finner, leser og legger inn filer der. Hver person kobler til sin egen.",
+        "value_on": "På: personer kan koble til sin lagring på nett",
+        "value_off": "Av: ingen lagring på nett kobles til eller leses"
+      },
+      "feature_ways_out": {
+        "name": "Utveier",
+        "about": "Bragnan når noen nettsteder fra en annen adresse enn serverens: en VPN, en proxy eller et hjem. Nyttig når nettsteder avviser servere.",
+        "value_on": "På: personer kan legge til sine egne utveier",
+        "value_off": "Av: alt går ut fra serverens adresse"
+      },
+      "feature_local_models": {
+        "name": "Modeller på denne serveren",
+        "about": "Modeller kjører på din egen maskinvare: det personer skriver, forlater den aldri. Det krever minne og en del av serveren til installasjon.",
+        "value_on": "På: skjermen deres er i Administrasjon",
+        "value_off": "Av: bare modellene til nettjenester brukes"
+      },
+      "feature_science_kits": {
+        "name": "Vitenskapsverktøy",
+        "about": "Programvare for beregning, statistikk, kjemi, kart og mer, klar i alles verksted. Hvert verktøy tar plass på disken.",
+        "value_on": "På: verktøy kan installeres",
+        "value_off": "Av: intet verktøy tilbys"
+      },
+      "feature_training": {
+        "name": "Trening",
+        "about": "Personer trener små modeller av sine egne, på en tabell for å forutse et tall, eller på eksempler for å lære en oppgave. Det krever mye av serveren.",
+        "value_on": "På: personer kan trene modeller",
+        "value_off": "Av: ingen trener en modell"
+      },
+      "feature_github": {
+        "name": "GitHub",
+        "about": "Bragnan leser kodelagrene personer tillater, kommenterer og foreslår endringer som de godkjenner.",
+        "value_on": "På: personer kan koble til GitHub",
+        "value_off": "Av: GitHub er ikke tilkoblet"
+      },
+      "feature_virtual_cards": {
+        "name": "Virtuelle kort",
+        "about": "For en betaling lager Bragnan et kort med en grense hos banken eller tjenesten en person har koblet til. Personen godkjenner hvert kort.",
+        "value_on": "På: personer kan koble til en korttjeneste",
+        "value_off": "Av: ingen kort lages"
+      },
+      "feature_single_sign_on": {
+        "name": "Enkeltpålogging",
+        "about": "Personer logger inn med kontoen sin fra firmaet eller skolen, i stedet for et passord som lagres her. Du kobler til tjenesten som kjenner dem.",
+        "value_on": "På: skjermen for funksjonen er i Administrasjon",
+        "value_off": "Av: personer logger inn med passordet sitt eller en passnøkkel"
+      },
+      "feature_custom_roles": {
+        "name": "Egne roller",
+        "about": "Seks roller følger med Bragnan, fra eier til gjest. Med dette lager du andre og velger hva hver enkelt kan gjøre.",
+        "value_on": "På: du kan lage roller",
+        "value_off": "Av: bare rollene som følger med Bragnan, gis"
+      },
       "feature_self_check": {
         "name": "Kontroll før det svarer",
         "about": "Personer kan be Bragnan om å gå gjennom svaret sitt punkt for punkt mot det de ba om, og rette det før de ser det. Det foreslår dette selv når en forespørsel har mange betingelser. Hver kontroll bruker modellen igjen, maksimalt {$answerCorrections} rettelser.",
@@ -14737,7 +14858,8 @@
       "no_sandbox": "Den trenger kodesandkassen, som denne serveren ikke har ennå.",
       "not_offered": "Kodesandkassen på denne serveren tilbyr den ikke ennå.",
       "server": "Den som kjører denne serveren bestemmer det.",
-      "role": "Rollen din lar deg ikke endre det."
+      "role": "Rollen din lar deg ikke endre det.",
+      "in_use": "Noe bruker det nå, og vil slutte å virke. Fjern det på sin egen skjerm først, og slå deretter av dette."
     },
     "voice": {
       "name": "Tale på denne serveren",
@@ -14746,6 +14868,19 @@
     "openai_api": {
       "how": "I programmet velger du en «OpenAI-kompatibel» tjeneste, og gir deretter denne adressen, modellen {model} og et API-token.",
       "token": "Lag et API-token"
+    },
+    "wishes": {
+      "title": "Personer ba om dette",
+      "intro": "Svaret ditt går til alle som ba om det. Det du godtar, endres for alle her.",
+      "someone": "Noen",
+      "accept": "Slå på for alle",
+      "acceptInfo": "Det vises straks i alles menyer, og personene som ba om det, får beskjed.",
+      "decline": "Avslå",
+      "declineInfo": "Ingenting endres, og personene som ba om det, får beskjed. De kan spørre igjen senere.",
+      "declined": "Avslått: {name}. Personene som ba om det, får beskjed.",
+      "setUpInfo": "Det har ingen bryter: det settes opp på sin egen skjerm, som åpnes her.",
+      "acceptOff": "Slå av for alle",
+      "acceptOffInfo": "Slår det av for alle nå, og gir beskjed til personene som ba om det. Det som personer har laget med det, blir beholdt."
     }
   },
   "kits": {
@@ -16043,6 +16178,40 @@
       "martial_arts": "Kampsport",
       "other": "Annen trening"
     }
+  },
+  "offered": {
+    "title": "Hva Bragnan kan gjøre for deg",
+    "intro": "Alt denne Bragnan tilbyr, og hva den kan. Skjul det du ikke bruker, og be om det som er av.",
+    "introAdmin": "Alt denne Bragnan tilbyr, og hva den kan. Skjul det du ikke bruker: det endrer bare dine egne menyer.",
+    "switches": "Slå på eller av for alle",
+    "switchesInfo": "Åpner Administrasjon, der hver funksjon har sin bryter. Det som endres der, endres for alle.",
+    "on": "På",
+    "onInfo": "Du kan bruke det nå.",
+    "off": "Av",
+    "offInfo": "Ingen kan bruke det her før en administrator slår det på.",
+    "hidden": "Skjult for deg",
+    "hiddenInfo": "Det fungerer, men skjermene er ute av menyene dine. Ingen andre påvirkes.",
+    "asked": "Bedt om",
+    "askedInfo": "Du ba om det {when}. Du får beskjed så snart en administrator svarer.",
+    "hide": "Skjul",
+    "hideInfo": "Tar skjermene ut av menyene dine, bare for deg. Det fortsetter å fungere og ingenting slettes: du viser det igjen her.",
+    "show": "Vis",
+    "showInfo": "Setter skjermene tilbake i menyene dine.",
+    "ask": "Be om det",
+    "askInfo": "Sender en forespørsel til administratorene, med begrunnelsen din hvis du vil. Ingenting endres før de svarer.",
+    "turnOn": "Slå på",
+    "turnOnInfo": "Åpner Administrasjon, der du slår det på for alle.",
+    "why": "Hvorfor trenger du det?",
+    "whyHelp": "Valgfritt. Administratorene leser det før de bestemmer seg.",
+    "send": "Send forespørselen",
+    "sendInfo": "Administratorene får beskjed nå, og du får beskjed om svaret deres.",
+    "sent": "Bedt om: {name}. Du får beskjed om svaret.",
+    "askOff": "Be om å slå det av",
+    "askOffInfo": "Sender en forespørsel til administratorene om å slå det av for alle, med begrunnelsen din hvis du vil. For å fjerne det bare fra dine egne menyer, skjul det.",
+    "askedOff": "Bedt om å slå av",
+    "askedOffInfo": "Du ba om at det skulle slås av {when}. Du får beskjed så snart en administrator svarer.",
+    "whyOff": "Hvorfor bør det slås av?",
+    "sentOff": "Bedt om å slå av: {name}. Du får beskjed om svaret."
   },
   "tips": {
     "habit": {

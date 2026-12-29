@@ -367,7 +367,11 @@
       "waysOut": "Vías de salida",
       "sharedWaysOut": "Vías de salida",
       "support": "Soporte",
-      "brief": "Resumen matutino"
+      "brief": "Resumen matutino",
+      "home": "Pantalla de inicio",
+      "offered": "Funciones",
+      "overview": "Resumen",
+      "directory": "Directorio de la empresa"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -980,7 +984,8 @@
     "sections": {
       "all": "Todas las secciones",
       "search": "Buscar un ajuste",
-      "none": "No hay ajustes que coincidan."
+      "none": "No hay ajustes que coincidan.",
+      "trail": "Dónde estás"
     },
     "sandbox": {
       "title": "Sandbox de código",
@@ -1169,8 +1174,10 @@
       "accounts": "Personas y reglas",
       "intelligence": "Inteligencia",
       "integrations": "Integraciones",
-      "addresses": "Dominios y correo",
-      "server": "Servidor"
+      "server": "Servidor",
+      "data": "Tus datos",
+      "help": "Ayuda",
+      "rules": "Reglas"
     },
     "scope": {
       "account": {
@@ -1496,6 +1503,30 @@
     "stepsOpen": {
       "label": "Pasos sobre las respuestas",
       "help": "Lo que Bragnan hizo para una solicitud permanece desplegado al inicio de su respuesta una vez que termina."
+    },
+    "pages": {
+      "profile": "Perfil y pantalla de inicio",
+      "security": "Seguridad y dispositivos",
+      "models": "Modelos y voz",
+      "workshop": "Taller y formación",
+      "mine": "Mis cuentas",
+      "notifications": "Chats y notificaciones",
+      "apis": "APIs y otras apps",
+      "storage": "Almacenamiento y almacenamiento en línea",
+      "import": "Importación y copias de seguridad",
+      "members": "Miembros y roles",
+      "limits": "Todos los límites",
+      "intelligence": "Modelos y memoria",
+      "apps": "Apps y kits",
+      "services": "Servicios y apps de chat",
+      "domains": "Dominios y correo electrónico",
+      "server": "Servidor y red"
+    },
+    "off": {
+      "title": "{name} está desactivado aquí",
+      "body": "Este Bragnan puede hacerlo, pero nadie lo ha activado. Puedes solicitarlo en Funciones y explicar por qué lo necesitas.",
+      "admin": "Nadie lo ha activado todavía en este Bragnan. Puedes hacerlo en Funciones.",
+      "open": "Abrir Funciones"
     }
   },
   "subscription": {
@@ -5553,7 +5584,16 @@
       "account": "Mi Bragnan",
       "admin": "Administración"
     },
-    "topic": "Tema: {title}"
+    "topic": "Tema: {title}",
+    "ask": {
+      "label": "Buscar con Bragnan",
+      "words": "Buscar «{words}» con Bragnan",
+      "about": "¿No sabes cómo se llama? Dilo con tus propias palabras, como «sin mensajes por la noche». Bragnan busca en las pantallas, la configuración y lo que tienes aquí. Usa tu modelo, como cualquier otra solicitud.",
+      "off": "Aún no hay ningún modelo conectado, así que Bragnan no puede buscar por ti. Los resultados de arriba no lo necesitan.",
+      "found": "Encontrado por Bragnan",
+      "working": "Bragnan está buscando por todas partes…",
+      "none": "Bragnan no encontró nada que encaje."
+    }
   },
   "activity": {
     "search": "Buscar ejecuciones",
@@ -11604,7 +11644,22 @@
     "roleGiven": "{name} ahora tiene el rol {role}.",
     "sameRole": "Elige otro rol primero.",
     "notYourRole": "No puedes cambiar tu propio rol.",
-    "aboveYou": "Esta persona puede hacer más que tú: alguien con el mismo rol o uno superior debe hacerlo."
+    "aboveYou": "Esta persona puede hacer más que tú: alguien con el mismo rol o uno superior debe hacerlo.",
+    "overview": {
+      "title": "Lo que has conectado",
+      "intro": "Bragnan solo usa lo que conectas aquí, y nadie más lo ve. Elige un tipo de cuenta para añadir una, cambiarla o quitarla.",
+      "count": "{count, plural, one {# conectada} other {# conectadas}}",
+      "about": {
+        "email": "Lee, ordena y escribe tus mensajes",
+        "addresses": "Direcciones de correo electrónico propias aquí",
+        "calendars": "Consulta y planifica tus eventos",
+        "contacts": "Encuentra la dirección de alguien",
+        "github": "Lee y cambia código",
+        "bank": "Consulta tus saldos y pagos",
+        "healthData": "Pasos, sueño, frecuencia cardíaca y más",
+        "connections": "Cada inicio de sesión en otro servicio que Bragnan guarda"
+      }
+    }
   },
   "directory": {
     "title": "Directorio de la empresa",
@@ -14290,6 +14345,72 @@
         "value_on": "Activado: las personas pueden añadir agentes externos",
         "value_off": "Desactivado: nadie puede añadir uno, y los añadidos anteriormente no se utilizan"
       },
+      "feature_computers": {
+        "name": "Mis ordenadores",
+        "about": "Las personas conectan sus propios ordenadores, y Bragnan lee archivos allí, los cambia e inicia programas, después de preguntarles. Desactivado, no se accede a ningún ordenador.",
+        "value_on": "Activado: las personas pueden conectar sus ordenadores",
+        "value_off": "Desactivado: no hay ningún ordenador conectado ni se accede a ninguno"
+      },
+      "feature_chats": {
+        "name": "Apps de chat",
+        "about": "Las personas hablan con Bragnan desde WhatsApp, Telegram, Discord y otras, una vez que configuras estas apps, y allí se les informa de cosas. Desactivado, no se responde a nadie allí.",
+        "value_on": "Activado: las personas pueden hablar con Bragnan desde una app de chat",
+        "value_off": "Desactivado: no se lee ni se envía nada en una app de chat"
+      },
+      "feature_drives": {
+        "name": "Almacenamiento en línea",
+        "about": "Las personas conectan su Google Drive, OneDrive, Dropbox y otros, y Bragnan encuentra, lee y guarda archivos allí. Cada persona conecta el suyo.",
+        "value_on": "Activado: las personas pueden conectar su almacenamiento en línea",
+        "value_off": "Desactivado: no se conecta ni se lee ningún almacenamiento en línea"
+      },
+      "feature_ways_out": {
+        "name": "Vías de salida",
+        "about": "Bragnan accede a algunos sitios desde otra dirección que la del servidor: una VPN, un proxy o un hogar. Útil cuando los sitios rechazan servidores.",
+        "value_on": "Activado: las personas pueden añadir sus propias vías de salida",
+        "value_off": "Desactivado: todo sale desde la dirección del servidor"
+      },
+      "feature_local_models": {
+        "name": "Modelos en este servidor",
+        "about": "Los modelos se ejecutan en tu propio hardware: lo que las personas escriben nunca sale de él. Requiere memoria y una parte del servidor para instalarse.",
+        "value_on": "Activado: su pantalla está en Administración",
+        "value_off": "Desactivado: solo se usan los modelos de servicios en línea"
+      },
+      "feature_science_kits": {
+        "name": "Kits de ciencia",
+        "about": "Software para cálculo, estadística, química, mapas y más, listo en el taller de cada persona. Cada kit ocupa espacio en el disco.",
+        "value_on": "Activado: se pueden instalar kits",
+        "value_off": "Desactivado: no se ofrece ningún kit"
+      },
+      "feature_training": {
+        "name": "Entrenamiento",
+        "about": "Las personas entrenan pequeños modelos propios, sobre una tabla para prever una cifra, o sobre ejemplos para enseñar una tarea. Exige mucho al servidor.",
+        "value_on": "Activado: las personas pueden entrenar modelos",
+        "value_off": "Desactivado: nadie entrena un modelo"
+      },
+      "feature_github": {
+        "name": "GitHub",
+        "about": "Bragnan lee los repositorios de código que las personas permiten, comenta y propone cambios para que los aprueben.",
+        "value_on": "Activado: las personas pueden conectar GitHub",
+        "value_off": "Desactivado: GitHub no está conectado"
+      },
+      "feature_virtual_cards": {
+        "name": "Tarjetas virtuales",
+        "about": "Para un pago, Bragnan crea una tarjeta con un límite en el banco o servicio que una persona conectó. La persona aprueba cada una.",
+        "value_on": "Activado: las personas pueden conectar un servicio de tarjetas",
+        "value_off": "Desactivado: no se crea ninguna tarjeta"
+      },
+      "feature_single_sign_on": {
+        "name": "Inicio de sesión único",
+        "about": "Las personas inician sesión con la cuenta de su empresa o escuela, en lugar de una contraseña guardada aquí. Tú conectas el servicio que las conoce.",
+        "value_on": "Activado: su pantalla está en Administración",
+        "value_off": "Desactivado: las personas inician sesión con su contraseña o una clave de acceso"
+      },
+      "feature_custom_roles": {
+        "name": "Roles propios",
+        "about": "Bragnan incluye seis roles, desde propietario hasta invitado. Con esto, creas otros y eliges qué puede hacer cada uno.",
+        "value_on": "Activado: puedes crear roles",
+        "value_off": "Desactivado: solo se asignan los roles que incluye Bragnan"
+      },
       "feature_self_check": {
         "name": "Comprobar antes de responder",
         "about": "Las personas pueden pedirle a Bragnan que repase su respuesta punto por punto frente a lo que pidieron y que la corrija antes de que la vean. Lo propone por sí mismo cuando una solicitud tiene muchas condiciones. Cada comprobación vuelve a usar el modelo, con {$answerCorrections} correcciones como máximo.",
@@ -14737,7 +14858,8 @@
       "no_sandbox": "Necesita la sandbox de código, que este servidor aún no tiene.",
       "not_offered": "La sandbox de código de este servidor aún no la ofrece.",
       "server": "Quien administra este servidor lo decide.",
-      "role": "Tu rol no te permite cambiarla."
+      "role": "Tu rol no te permite cambiarla.",
+      "in_use": "Algo lo está usando ahora y dejaría de funcionar. Elimínalo primero en su propia pantalla y luego desactívalo."
     },
     "voice": {
       "name": "Voz en este servidor",
@@ -14746,6 +14868,19 @@
     "openai_api": {
       "how": "En el programa, elige un servicio «compatible con OpenAI», luego proporciona esta dirección, el modelo {model} y un token API.",
       "token": "Crear un token API"
+    },
+    "wishes": {
+      "title": "Las personas pidieron esto",
+      "intro": "Tu respuesta llega a todos los que lo pidieron. Lo que aceptes cambia para todos aquí.",
+      "someone": "Alguien",
+      "accept": "Activar para todos",
+      "acceptInfo": "Aparece de inmediato en los menús de todos y se avisa a las personas que lo pidieron.",
+      "decline": "Rechazar",
+      "declineInfo": "No cambia nada y se avisa a las personas que lo pidieron. Pueden volver a pedirlo más adelante.",
+      "declined": "Rechazado: {name}. Se avisa a las personas que lo pidieron.",
+      "setUpInfo": "No tiene interruptor: se configura en su propia pantalla, que se abre aquí.",
+      "acceptOff": "Desactivar para todos",
+      "acceptOffInfo": "Lo desactiva para todos ahora y avisa a quienes lo pidieron. Lo que la gente creó con ello se conserva."
     }
   },
   "kits": {
@@ -16043,6 +16178,40 @@
       "martial_arts": "Artes marciales",
       "other": "Otro entrenamiento"
     }
+  },
+  "offered": {
+    "title": "Lo que Bragnan puede hacer por ti",
+    "intro": "Todo lo que este Bragnan ofrece y lo que podría ofrecer. Oculta lo que no uses y pide lo que esté desactivado.",
+    "introAdmin": "Todo lo que este Bragnan ofrece y lo que podría ofrecer. Oculta lo que no uses: solo cambia tus propios menús.",
+    "switches": "Activar o desactivar para todos",
+    "switchesInfo": "Abre Administración, donde cada función tiene su interruptor. Lo que cambia allí cambia para todos.",
+    "on": "Activado",
+    "onInfo": "Puedes usarlo ahora.",
+    "off": "Desactivado",
+    "offInfo": "Nadie puede usarlo aquí hasta que un administrador lo active.",
+    "hidden": "Oculto para ti",
+    "hiddenInfo": "Funciona, pero sus pantallas están fuera de tus menús. Nadie más se ve afectado.",
+    "asked": "Solicitado",
+    "askedInfo": "Lo solicitaste {when}. Se te avisará en cuanto un administrador responda.",
+    "hide": "Ocultar",
+    "hideInfo": "Quita sus pantallas de tus menús, solo para ti. Sigue funcionando y no se elimina nada: puedes volver a mostrarlo aquí.",
+    "show": "Mostrar",
+    "showInfo": "Vuelve a poner sus pantallas en tus menús.",
+    "ask": "Solicitarlo",
+    "askInfo": "Envía una solicitud a los administradores, con tu motivo si lo deseas. Nada cambia hasta que respondan.",
+    "turnOn": "Activar",
+    "turnOnInfo": "Abre Administración, donde puedes activarlo para todos.",
+    "why": "¿Por qué lo necesitas?",
+    "whyHelp": "Opcional. Los administradores lo leen antes de decidir.",
+    "send": "Enviar la solicitud",
+    "sendInfo": "Se avisa a los administradores ahora y se te informa de su respuesta.",
+    "sent": "Solicitado: {name}. Se te informará de la respuesta.",
+    "askOff": "Solicitar desactivación",
+    "askOffInfo": "Envía una solicitud a los administradores para desactivarlo para todos, con tu motivo si lo deseas. Para quitarlo solo de tus propios menús, ocúltalo.",
+    "askedOff": "Desactivación solicitada",
+    "askedOffInfo": "Solicitaste que se desactivara {when}. Se te avisará en cuanto un administrador responda.",
+    "whyOff": "¿Por qué debería desactivarse?",
+    "sentOff": "Desactivación solicitada: {name}. Se te informará de la respuesta."
   },
   "tips": {
     "habit": {

@@ -734,6 +734,8 @@ use crate::{error, routes};
         routes::openai::chat,
         routes::features::get_all,
         routes::features::put_one,
+        routes::features::offered_to_all,
+        routes::features::ask_for,
         routes::sandbox::get_settings,
         routes::sandbox::set_features,
         routes::sandbox::set_sites,

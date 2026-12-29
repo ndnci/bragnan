@@ -5842,6 +5842,24 @@ export function useSetInstanceFeature() {
   });
 }
 
+export type OfferedFeature = Schemas["OfferedFeature"];
+const offeredKey = ["features"] as const;
+
+/** Everything Bragnan can do here, on or off, as everybody sees it (ADR-0238). */
+export function useOfferedFeatures() {
+  return useQuery({ queryKey: offeredKey, queryFn: () => unwrap(api.GET("/api/v1/features")) });
+}
+
+/** Asks the administrators to turn a feature on. */
+export function useAskForFeature() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, note }: { id: string; note: string }) =>
+      unwrap(api.POST("/api/v1/features/{id}/ask", { params: { path: { id } }, body: { note } })),
+    onSuccess: (now) => qc.setQueryData(offeredKey, now),
+  });
+}
+
 const kitsKey = ["admin", "kits"] as const;
 
 /** Read again while the worker installs or removes one. */

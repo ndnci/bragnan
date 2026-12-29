@@ -4,6 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tour, visitCorners } from "../screenshots/record";
+import { eachMenu, openSection, sectionsIn } from "../e2e/sections";
 
 const CATALOGS = join(__dirname, "../../../packages/i18n/messages");
 const LOCALES = readdirSync(CATALOGS)
@@ -96,23 +97,27 @@ for (const locale of LOCALES) {
     for (const place of ["account", "admin"]) {
       await openPlace(page, place);
       const tabs = page.getByRole("dialog").getByRole("tab");
-      await expect(tabs.first()).toBeVisible();
-      const overflowing = await tabs.evaluateAll((all) =>
-        all
-          .filter((tab) => {
-            const list = tab.closest('[role="tablist"]')!.getBoundingClientRect();
-            const box = tab.getBoundingClientRect();
-            const label = tab.querySelector(".mantine-Tabs-tabLabel");
-            const text = label?.getBoundingClientRect();
-            return (
-              box.right > list.right + 0.5 ||
-              box.left < list.left - 0.5 ||
-              (text !== undefined && text.right > box.right + 0.5) ||
-              (label !== null && label.scrollWidth > label.clientWidth + 0.5)
-            );
-          })
-          .map((tab) => tab.textContent),
-      );
+      const overflowing: (string | null)[] = [];
+      const look = async () => {
+        const here = await tabs.evaluateAll((all) =>
+          all
+            .filter((tab) => {
+              const list = tab.closest('[role="tablist"]')!.getBoundingClientRect();
+              const box = tab.getBoundingClientRect();
+              const label = tab.querySelector(".mantine-Tabs-tabLabel");
+              const text = label?.getBoundingClientRect();
+              return (
+                box.right > list.right + 0.5 ||
+                box.left < list.left - 0.5 ||
+                (text !== undefined && text.right > box.right + 0.5) ||
+                (label !== null && label.scrollWidth > label.clientWidth + 0.5)
+              );
+            })
+            .map((tab) => tab.textContent),
+        );
+        overflowing.push(...here);
+      };
+      await eachMenu(page.getByRole("dialog"), look);
       expect(overflowing, `${place} in ${locale}`).toEqual([]);
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -428,7 +433,7 @@ test("a permission can be changed", async ({ page }) => {
   const crashes = crashesOf(page);
   await visit(page);
   await openPlace(page, "account");
-  await page.locator('[data-guide="section.permissions"]').click();
+  await openSection(page, "permissions");
   await page
     .getByTestId(/^tools-/)
     .first()
@@ -450,14 +455,11 @@ for (const place of ["account", "admin"]) {
     await visit(page);
     await openPlace(page, place);
     const dialog = page.getByRole("dialog").first();
-    const sections = dialog.locator('[data-guide^="section."]');
-    for (let i = 0; i < (await sections.count()); i++) {
-      const section = sections.nth(i);
-      const name = await section.getAttribute("data-guide");
-      await section.click();
+    for (const name of await sectionsIn(dialog)) {
+      await openSection(dialog, name);
       await page.waitForTimeout(150);
       // What is folded by subject is opened first.
-      if (name === "section.permissions") {
+      if (name === "permissions") {
         await page
           .getByTestId(/^tools-/)
           .first()
@@ -486,7 +488,7 @@ for (const place of ["account", "admin"]) {
         }
       }
       expect(crashes, `${name}`).toEqual([]);
-      await expect(section, `${name}`).toBeVisible();
+      await expect(dialog.locator(".panel-sections"), name).toBeVisible();
     }
   });
 }
@@ -516,7 +518,7 @@ test("each page keeps its own scroll, and a new one starts at the top", async ({
   await openPlace(page, "account");
   const box = page.locator(".panel-modal .panel-column:visible");
   const top = () => box.evaluate((el) => el.scrollTop);
-  const section = (id: string) => page.locator(`[data-guide="section.${id}"]`).click();
+  const section = (id: string) => openSection(page, id);
   await section("notifications");
   await expect.poll(() => box.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(160);
   await box.evaluate((el) => el.scrollTo({ top: 120 }));
@@ -705,7 +707,7 @@ test("a long list is searched in a field of its own, by mouse and by keyboard", 
   await visit(page);
   await openPlace(page, "account");
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("tab", { name: "Profile", exact: true }).click();
+  await openSection(dialog, "Profile");
   const zone = dialog.getByRole("combobox", { name: "Time zone" });
   await zone.click();
   const search = page.getByRole("textbox", { name: "Search this list" });
@@ -772,7 +774,7 @@ test("each screen has its address: reloading, going back and sharing it come to 
   const dialog = page.getByRole("dialog");
   await openPlace(page, "account");
   expect(path()).toBe("/account/general/");
-  await dialog.getByRole("tab", { name: "Voice" }).click();
+  await openSection(dialog, "Voice");
   expect(path()).toBe("/account/voice/");
   await page.reload();
   await expect(dialog.getByRole("tab", { name: "Voice" })).toHaveAttribute("aria-selected", "true");
@@ -781,7 +783,7 @@ test("each screen has its address: reloading, going back and sharing it come to 
   await dialog.getByRole("button", { name: "Voice models of this server" }).click();
   await expect(dialog.getByRole("tab", { name: "Voice models" })).toHaveAttribute("aria-selected", "true");
   expect(path()).toBe("/admin/voices/");
-  await dialog.getByRole("tab", { name: "Domains" }).click();
+  await openSection(dialog, "Domains");
   expect(path()).toBe("/admin/domains/");
   await dialog.getByRole("button", { name: "Back to My Bragnan" }).click();
   await expect(dialog.getByRole("tab", { name: "Voice" })).toHaveAttribute("aria-selected", "true");

@@ -299,7 +299,7 @@ async fn the_assistant_looks_for_a_request_and_leaves_nothing() {
     .join(" ");
     let finding = StartRun {
         private: Some(Private::WithMemory),
-        finding: true,
+        finding: Some(bragnan_agent::requests::Finding::Requests),
         ..Default::default()
     };
     let run = ask(&db, ada, &text, finding).await;

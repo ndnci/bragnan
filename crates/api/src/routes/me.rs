@@ -143,6 +143,8 @@ pub struct PreferencesDto {
     /// The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
     /// (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
     pub header: Vec<String>,
+    /// The features whose screens are out of this person's own menus: ids of `GET /features`.
+    pub hidden_features: Vec<String>,
 }
 
 /// What shows a person: their picture, else a drawn avatar, else their initials (neither set).
@@ -250,6 +252,7 @@ impl From<Me> for MeDto {
                     timezone_guessed: m.user.preferences.timezone_guessed,
                     timezone_kept: m.user.preferences.timezone_kept,
                     header: m.user.preferences.header,
+                    hidden_features: m.user.preferences.hidden_features,
                 },
                 avatar,
             },
@@ -380,6 +383,8 @@ pub struct UpdatePreferencesRequest {
     pub timezone_kept: Option<String>,
     /// The whole list, empty for none.
     pub header: Option<Vec<String>>,
+    /// The features whose screens are out of this person's own menus.
+    pub hidden_features: Option<Vec<String>>,
 }
 
 #[utoipa::path(patch, path = "/api/v1/me", tag = "profile", request_body = UpdateMeRequest,
@@ -434,6 +439,7 @@ pub async fn update_me(
                 health_online: p.health_online,
                 timezone_kept: p.timezone_kept,
                 header: p.header,
+                hidden_features: p.hidden_features,
             }),
         },
     )

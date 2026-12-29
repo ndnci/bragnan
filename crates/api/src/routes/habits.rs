@@ -141,7 +141,7 @@ async fn raise(
     let made = proposals::propose(
         &state.db,
         ctx.scope(),
-        advice.run_id,
+        Some(advice.run_id),
         thing,
         &wanted,
         &note,

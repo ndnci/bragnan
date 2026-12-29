@@ -15,14 +15,17 @@ import {
 import { unwrap } from "@bragnan/sdk";
 import { useQuery } from "@tanstack/react-query";
 import { useMessages, useTranslations } from "next-intl";
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { sectionsFor } from "@/lib/access";
-import { api, fileKeys, useMe } from "@/lib/api";
+import { api, fileKeys, useAgentReady, useCancelRun, useMe } from "@/lib/api";
 import { menuFor, placesApart } from "@/lib/menu";
 import { rich } from "@/lib/rich";
+import { useFindAnything } from "@/lib/requests";
 import { matchesSearch, messageStrings } from "@/lib/search";
 import { useUi } from "@/lib/store";
 import { tableKeys } from "@/lib/tables";
+import { useNotify } from "./panels/ui";
+import { AskBragnan, FoundByBragnan } from "./SearchWithBragnan";
 
 const [store, spotlight] = createSpotlight();
 
@@ -63,6 +66,28 @@ export function Search() {
   const live = q.length >= MIN_LIVE;
   const me = useMe().data;
   const role = me?.role;
+  const notify = useNotify();
+  const agent = useAgentReady();
+  const find = useFindAnything();
+  const cancel = useCancelRun();
+  // What Bragnan was asked to look for: its results stay while these words do.
+  const [asked, setAsked] = useState<{ id: string; words: string } | null>(null);
+  const field = useRef<HTMLInputElement>(null);
+  const words = query.trim();
+  const byBragnan = asked?.words === words ? asked : null;
+  const ask = () => {
+    if (find.isPending) return;
+    find.mutate(words, {
+      onSuccess: ({ run }) => setAsked({ id: run.id, words }),
+      onError: notify.error,
+    });
+  };
+  const close = () => {
+    // Nobody reads the answer of a closed window; one that is over is left as it is.
+    if (asked) cancel.mutate(asked.id, { onError: () => undefined });
+    setAsked(null);
+    setQuery("");
+  };
 
   const files = useQuery({
     // Among the files: one that was just sent is found at once.
@@ -234,7 +259,7 @@ export function Search() {
         store={store}
         query={query}
         onQueryChange={setQuery}
-        onSpotlightClose={() => setQuery("")}
+        onSpotlightClose={close}
         shortcut={["mod + K"]}
         tagsToIgnore={[]}
         triggerOnContentEditable
@@ -247,6 +272,7 @@ export function Search() {
         styles={{ header: visuallyHidden }}
       >
         <Spotlight.Search
+          ref={field}
           data-autofocus
           placeholder={t("placeholder")}
           aria-label={t("placeholder")}
@@ -255,6 +281,7 @@ export function Search() {
           rightSectionPointerEvents="all"
         />
         <Spotlight.ActionsList>
+          {byBragnan && <FoundByBragnan key={byBragnan.id} id={byBragnan.id} />}
           {groups.map(([group, rs]) =>
             rs.length > 0 ? (
               <Spotlight.ActionsGroup key={group} label={t(`groups.${group}`)}>
@@ -271,7 +298,18 @@ export function Search() {
               </Spotlight.ActionsGroup>
             ) : null,
           )}
-          {count === 0 && <Spotlight.Empty>{loading ? t("searching") : t("empty")}</Spotlight.Empty>}
+          {count === 0 && !byBragnan && (
+            <Spotlight.Empty>{loading ? t("searching") : t("empty")}</Spotlight.Empty>
+          )}
+          {!byBragnan && (
+            <AskBragnan
+              words={words}
+              ready={agent.loading || agent.ready}
+              asking={find.isPending}
+              onAsk={ask}
+              onDescribe={() => field.current?.focus()}
+            />
+          )}
         </Spotlight.ActionsList>
         <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-2 text-xs text-muted">
           <span role="status" aria-live="polite">

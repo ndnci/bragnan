@@ -49,6 +49,13 @@ pub struct Feature {
     /// The tools the assistant has only while it is on.
     #[serde(default)]
     pub tools: Vec<String>,
+    /// The addresses of the API, without `/api/v1`, where nothing is added or changed while it is off (ADR-0238).
+    /// Reading and removing always work: what is left can be looked at, and taken away.
+    #[serde(default)]
+    pub paths: Vec<String>,
+    /// It has screens in the menus of each person, who may hide them.
+    #[serde(default)]
+    pub menus: bool,
 }
 
 impl Feature {
@@ -119,6 +126,22 @@ impl On {
         self.0.contains(id)
     }
 
+    /// Turns `id` on, whatever was chosen: the instance is set up with it.
+    pub fn add(&mut self, id: &str) {
+        if let Some(f) = own().find(|f| f.id == id) {
+            self.0.insert(f.id.as_str());
+        }
+    }
+
+    /// The feature that is off and that adding or changing something at `path` needs.
+    pub fn closed(&self, path: &str) -> Option<&'static Feature> {
+        let under = |line: &String| {
+            path.strip_prefix(line.as_str())
+                .is_some_and(|rest| rest.is_empty() || rest.starts_with('/'))
+        };
+        own().find(|f| !self.has(&f.id) && f.paths.iter().any(under))
+    }
+
     /// Those that are on.
     pub fn ids(&self) -> impl Iterator<Item = &'static str> {
         self.0.iter().copied()
@@ -155,6 +178,23 @@ mod tests {
                 "{}: what is sensitive or was not tried for real starts off",
                 f.id
             );
+        }
+    }
+
+    #[test]
+    fn what_is_off_closes_its_addresses_and_no_other() {
+        let mut on = On::default();
+        assert!(on.has("computers") && !on.has("github"));
+        assert_eq!(
+            on.closed("/github/connect").map(|f| f.id.as_str()),
+            Some("github")
+        );
+        assert!(on.closed("/github-pages").is_none() && on.closed("/computers/{id}").is_none());
+        on.add("github");
+        on.add("no such thing");
+        assert!(on.closed("/github").is_none());
+        for path in own().flat_map(|f| &f.paths) {
+            assert!(path.starts_with('/') && !path.ends_with('/'), "{path}");
         }
     }
 
