@@ -214,7 +214,7 @@ export function state({ look, t, button, run, again, alert }: With): HTMLElement
       on &&
         look.apart &&
         look.waiting === null &&
-        button(t("home.connect"), () => void run("connect", { address: here.address }), "main", "connect"),
+        button(t("here.connect"), () => void run("connect", { address: here.address }), "main", "connect"),
       on && button(t("here.browser"), () => void run("here_open")),
       now.is === "stopped" && button(t("here.start"), () => void run("here_start"), "main", "here_start"),
       on &&

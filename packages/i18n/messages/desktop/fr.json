@@ -17,6 +17,7 @@
     "open": "Ouvrir",
     "disconnect": "Déconnecter",
     "disconnectSure": "Déconnecter cet ordinateur de {host} ? Rien n’est supprimé sur votre Bragnan. Vous pouvez le reconnecter à tout moment.",
+    "disconnectOwn": "Déconnecter cette app du Bragnan de cet ordinateur ? Rien n’est supprimé. Vous pouvez la reconnecter à tout moment, depuis cette fenêtre.",
     "another": "Connecter un autre Bragnan"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "Il démarre. Cela prend une minute ou deux après le démarrage de l’ordinateur.",
     "running": "Il est allumé.",
     "browser": "L’ouvrir dans mon navigateur",
+    "connect": "Connecter cette app à celui-ci",
     "stopped": "Il est éteint, ou ne répond pas.",
     "start": "L’allumer",
     "phone": "L’ouvrir sur mon téléphone",

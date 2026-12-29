@@ -17,6 +17,7 @@
     "open": "Öppna",
     "disconnect": "Koppla från",
     "disconnectSure": "Vill du koppla från den här datorn från {host}? Ingenting raderas på din Bragnan. Du kan ansluta den igen när som helst.",
+    "disconnectOwn": "Koppla bort den här appen från Bragnan på den här datorn? Inget raderas. Du kan ansluta den igen när som helst, från det här fönstret.",
     "another": "Anslut en annan Bragnan"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "Den startar. Det tar en minut eller två efter att datorn startat.",
     "running": "Den är på.",
     "browser": "Öppna den i min webbläsare",
+    "connect": "Anslut den här appen till den",
     "stopped": "Den är av, eller svarar inte.",
     "start": "Slå på den",
     "phone": "Öppna den i min telefon",

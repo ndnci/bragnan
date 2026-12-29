@@ -39,7 +39,7 @@ pub struct Look {
     version: &'static str,
     /// Bragnan itself, when it is on this computer or can be put there.
     here: here::Look,
-    /// The Bragnan of this computer is not among the instances.
+    /// The Bragnan of this computer is there, and not among the instances.
     apart: bool,
     newer: Option<String>,
     instances: Vec<Instance>,
@@ -75,6 +75,8 @@ struct Keys {
 struct Instance {
     id: String,
     host: String,
+    /// The one of this computer.
+    own: bool,
 }
 
 /// The browser is open on this one.
@@ -107,6 +109,7 @@ pub fn look(app: AppHandle) -> Look {
             .into_iter()
             .map(|s| Instance {
                 host: here::name(&app, &s.url),
+                own: here::own(&app, &s.url),
                 id: s.instance_id,
             })
             .collect(),

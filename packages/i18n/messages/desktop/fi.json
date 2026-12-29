@@ -17,6 +17,7 @@
     "open": "Avaa",
     "disconnect": "Katkaise yhteys",
     "disconnectSure": "Katkaistaanko tämän tietokoneen yhteys osoitteeseen {host}? Bragnanistasi ei poisteta mitään. Voit yhdistää uudelleen milloin tahansa.",
+    "disconnectOwn": "Katkaistaanko tämän sovelluksen yhteys tämän tietokoneen Bragnaniin? Mitään ei poisteta. Voit yhdistää sen uudelleen milloin tahansa tästä ikkunasta.",
     "another": "Yhdistä toiseen Bragnaniin"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "Se käynnistyy. Tämä kestää minuutin tai kaksi tietokoneen käynnistymisen jälkeen.",
     "running": "Se on päällä.",
     "browser": "Avaa se selaimessani",
+    "connect": "Yhdistä tämä sovellus siihen",
     "stopped": "Se on pois päältä tai ei vastaa.",
     "start": "Kytke se päälle",
     "phone": "Avaa se puhelimessani",

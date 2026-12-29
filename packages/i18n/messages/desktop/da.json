@@ -17,6 +17,7 @@
     "open": "Åbn",
     "disconnect": "Afbryd forbindelsen",
     "disconnectSure": "Vil du afbryde denne computers forbindelse til {host}? Intet slettes på din Bragnan. Du kan oprette forbindelse igen når som helst.",
+    "disconnectOwn": "Afbryd forbindelsen mellem denne app og Bragnan på denne computer? Intet slettes. Du kan tilknytte den igen når som helst fra dette vindue.",
     "another": "Forbind en anden Bragnan"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "Den starter. Det tager et minut eller to, efter computeren er startet.",
     "running": "Den er tændt.",
     "browser": "Åbn den i min browser",
+    "connect": "Tilknyt denne app til den",
     "stopped": "Den er slukket eller svarer ikke.",
     "start": "Tænd den",
     "phone": "Åbn den på min telefon",

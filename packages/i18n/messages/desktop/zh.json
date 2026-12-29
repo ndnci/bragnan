@@ -17,6 +17,7 @@
     "open": "打开",
     "disconnect": "断开连接",
     "disconnectSure": "要断开此电脑与 {host} 的连接吗？您的 Bragnan 上不会删除任何内容。您可以随时重新连接。",
+    "disconnectOwn": "要将此应用与这台计算机的 Bragnan 断开连接吗？不会删除任何内容。您可以随时从此窗口重新连接。",
     "another": "连接另一个 Bragnan"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "正在启动。电脑启动后需要一两分钟。",
     "running": "已开启。",
     "browser": "在我的浏览器中打开",
+    "connect": "将此应用连接到它",
     "stopped": "它已关闭，或没有响应。",
     "start": "开启它",
     "phone": "在我的手机上打开它",

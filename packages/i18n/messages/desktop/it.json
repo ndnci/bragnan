@@ -17,6 +17,7 @@
     "open": "Apri",
     "disconnect": "Scollega",
     "disconnectSure": "Scollegare questo computer da {host}? Sul tuo Bragnan non viene cancellato nulla. Puoi ricollegarlo in qualsiasi momento.",
+    "disconnectOwn": "Disconnettere questa app dal Bragnan di questo computer? Nulla verrà eliminato. Puoi riconnetterla in qualsiasi momento, da questa finestra.",
     "another": "Collega un altro Bragnan"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "Si sta avviando. Ci vogliono un paio di minuti dopo l'avvio del computer.",
     "running": "È acceso.",
     "browser": "Aprilo nel mio browser",
+    "connect": "Connetti questa app a esso",
     "stopped": "È spento o non risponde.",
     "start": "Accendilo",
     "phone": "Aprilo sul mio telefono",

@@ -11,7 +11,8 @@ export type Look = {
   apart: boolean;
   /** A later version is out. */
   newer: string | null;
-  instances: { id: string; host: string }[];
+  /** `own`: the one of this computer. */
+  instances: { id: string; host: string; own: boolean }[];
   /** The browser is open on this one. */
   waiting: { host: string; address: string; page: string } | null;
   /** A link that nobody here asked for. */

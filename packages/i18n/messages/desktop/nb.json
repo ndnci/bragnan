@@ -17,6 +17,7 @@
     "open": "Åpne",
     "disconnect": "Koble fra",
     "disconnectSure": "Vil du koble denne datamaskinen fra {host}? Ingenting slettes på din Bragnan. Du kan koble den til igjen når som helst.",
+    "disconnectOwn": "Koble denne appen fra Bragnan på denne datamaskinen? Ingenting slettes. Du kan koble den til igjen når som helst, fra dette vinduet.",
     "another": "Koble til en annen Bragnan"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "Den starter. Dette tar et minutt eller to etter at datamaskinen starter.",
     "running": "Den er på.",
     "browser": "Åpne den i nettleseren min",
+    "connect": "Koble denne appen til den",
     "stopped": "Den er av, eller svarer ikke.",
     "start": "Slå den på",
     "phone": "Åpne den på telefonen min",

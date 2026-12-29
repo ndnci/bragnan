@@ -17,6 +17,7 @@
     "open": "Öffnen",
     "disconnect": "Trennen",
     "disconnectSure": "Diesen Computer von {host} trennen? Auf deinem Bragnan wird nichts gelöscht. Du kannst ihn jederzeit wieder verbinden.",
+    "disconnectOwn": "Diese App vom Bragnan dieses Computers trennen? Es wird nichts gelöscht. Du kannst sie jederzeit über dieses Fenster erneut verbinden.",
     "another": "Ein weiteres Bragnan verbinden"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "Es startet. Das dauert ein bis zwei Minuten, nachdem der Computer gestartet ist.",
     "running": "Er ist an.",
     "browser": "In meinem Browser öffnen",
+    "connect": "Diese App damit verbinden",
     "stopped": "Es ist aus oder antwortet nicht.",
     "start": "Einschalten",
     "phone": "Auf meinem Telefon öffnen",

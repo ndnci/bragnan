@@ -17,6 +17,7 @@
     "open": "Abrir",
     "disconnect": "Desligar",
     "disconnectSure": "Desligar este computador de {host}? Nada é eliminado no seu Bragnan. Pode voltar a ligá-lo a qualquer momento.",
+    "disconnectOwn": "Desligar esta aplicação do Bragnan deste computador? Nada é eliminado. Pode voltar a ligá-la a qualquer momento, a partir desta janela.",
     "another": "Ligar outro Bragnan"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "Está a iniciar. Isto leva um ou dois minutos depois de o computador ligar.",
     "running": "Está ligado.",
     "browser": "Abrir no meu navegador",
+    "connect": "Ligar esta aplicação a ele",
     "stopped": "Está desligado ou não responde.",
     "start": "Ligá-lo",
     "phone": "Abrir no meu telemóvel",

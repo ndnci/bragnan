@@ -17,6 +17,7 @@
     "open": "Aç",
     "disconnect": "Bağlantıyı kes",
     "disconnectSure": "Bu bilgisayarın {host} ile bağlantısı kesilsin mi? Bragnan'ınızda hiçbir şey silinmez. İstediğiniz zaman yeniden bağlayabilirsiniz.",
+    "disconnectOwn": "Bu uygulamanın bu bilgisayarın Bragnan'ından bağlantısını kesmek istiyor musunuz? Hiçbir şey silinmez. Bu pencereden istediğiniz zaman yeniden bağlayabilirsiniz.",
     "another": "Başka bir Bragnan bağla"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "Başlıyor. Bilgisayar başladıktan sonra bu bir iki dakika sürer.",
     "running": "Açık.",
     "browser": "Tarayıcımda açın",
+    "connect": "Bu uygulamayı ona bağlayın",
     "stopped": "Kapalı ya da yanıt vermiyor.",
     "start": "Aç",
     "phone": "Telefonumda aç",

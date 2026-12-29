@@ -17,6 +17,7 @@
     "open": "Open",
     "disconnect": "Disconnect",
     "disconnectSure": "Disconnect this computer from {host}? Nothing is deleted on your Bragnan. You can connect again at any time.",
+    "disconnectOwn": "Disconnect this app from the Bragnan of this computer? Nothing is deleted. You can connect it again at any time, from this window.",
     "another": "Connect another Bragnan"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "It is starting. This takes a minute or two after the computer starts.",
     "running": "It is on.",
     "browser": "Open it in my browser",
+    "connect": "Connect this app to it",
     "stopped": "It is off, or does not answer.",
     "start": "Turn it on",
     "phone": "Open it on my phone",

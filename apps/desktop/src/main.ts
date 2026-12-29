@@ -179,12 +179,12 @@ async function draw() {
       make(
         "ul",
         { ariaLabel: t("home.yours") },
-        ...look.instances.map(({ id, host }) =>
+        ...look.instances.map(({ id, host, own }) =>
           mine.leaving === id
             ? make(
                 "li",
                 { class: "sure" },
-                make("p", {}, t("home.disconnectSure", { host })),
+                make("p", {}, t(own ? "home.disconnectOwn" : "home.disconnectSure", { host })),
                 button(t("home.cancel"), () => ((mine.leaving = ""), void draw())),
                 button(t("home.disconnect"), () => void run("forget", { id }), "danger", "forget"),
               )

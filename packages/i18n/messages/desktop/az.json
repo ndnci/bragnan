@@ -17,6 +17,7 @@
     "open": "Aç",
     "disconnect": "Ayır",
     "disconnectSure": "Bu kompüter {host} ünvanından ayrılsın? Bragnanınızda heç nə silinmir. Onu istənilən vaxt yenidən qoşa bilərsiniz.",
+    "disconnectOwn": "Bu tətbiqi bu kompüterin Bragnanından ayırmaq istəyirsiniz? Heç nə silinmir. Onu istənilən vaxt bu pəncərədən yenidən qoşa bilərsiniz.",
     "another": "Başqa bir Bragnan qoş"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "O işə salınır. Kompüter başladıqdan sonra bu bir-iki dəqiqə çəkir.",
     "running": "O, işləyir.",
     "browser": "Onu brauzerimdə aç",
+    "connect": "Bu tətbiqi ona qoş",
     "stopped": "Söndürülüb və ya cavab vermir.",
     "start": "Onu işə sal",
     "phone": "Telefonumda aç",

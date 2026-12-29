@@ -17,6 +17,7 @@
     "open": "Openen",
     "disconnect": "Verbinding verbreken",
     "disconnectSure": "Verbinding van deze computer met {host} verbreken? Er wordt niets verwijderd op je Bragnan. Je kunt op elk moment opnieuw verbinding maken.",
+    "disconnectOwn": "Deze app loskoppelen van de Bragnan van deze computer? Er wordt niets verwijderd. Je kunt hem op elk moment opnieuw verbinden vanuit dit venster.",
     "another": "Een andere Bragnan verbinden"
   },
   "fresh": {
@@ -86,6 +87,7 @@
     "starting": "Het start op. Dit duurt een minuut of twee nadat de computer is opgestart.",
     "running": "Het staat aan.",
     "browser": "Openen in mijn browser",
+    "connect": "Deze app ermee verbinden",
     "stopped": "Het is uit, of antwoordt niet.",
     "start": "Het aanzetten",
     "phone": "Het op mijn telefoon openen",

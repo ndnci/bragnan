@@ -312,10 +312,16 @@ impl Here {
 
 /// What a person reads for a Bragnan: the one of this computer has a name, and any other its address.
 pub fn name(app: &AppHandle, url: &str) -> String {
-    match Url::parse(url) {
-        Ok(base) if app.state::<Here>().at(&base) => text("here.yours"),
-        _ => host(url),
+    if own(app, url) {
+        text("here.yours")
+    } else {
+        host(url)
     }
+}
+
+/// Whether this is the address of the Bragnan of this computer.
+pub fn own(app: &AppHandle, url: &str) -> bool {
+    Url::parse(url).is_ok_and(|base| app.state::<Here>().at(&base))
 }
 
 /// The title of its window.
@@ -329,9 +335,8 @@ pub fn title(app: &AppHandle, base: &Url) -> String {
 
 /// Whether there is a Bragnan here that this app is not connected to, which it can propose without asking for an address.
 pub fn apart(app: &AppHandle) -> bool {
-    let here = app.state::<Here>();
-    let connected = |s: &bragnan_paired::store::Session| Url::parse(&s.url).is_ok_and(|url| here.at(&url));
-    here.installed() && !app.state::<Desk>().sessions().iter().any(connected)
+    let sessions = app.state::<Desk>().sessions();
+    app.state::<Here>().installed() && !sessions.iter().any(|s| own(app, &s.url))
 }
 
 /// By its name: a browser keeps no passkey for a number.
