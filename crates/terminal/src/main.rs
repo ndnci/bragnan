@@ -335,6 +335,17 @@ enum FeatureCmd {
         /// As `bragnan features` names it, such as `browser`
         feature: String,
     },
+    /// Ask the administrators to turn one on, or off when it is on
+    Ask {
+        /// As `bragnan features` names it, such as `browser`
+        feature: String,
+        /// Why you would like it, for them
+        reason: Vec<String>,
+    },
+    /// Take the screens of one out of your own menus; it goes on working, and nobody else sees a change
+    Hide { feature: String },
+    /// Put them back in your menus
+    Show { feature: String },
 }
 
 #[derive(Subcommand)]
@@ -358,7 +369,12 @@ enum RequestCmd {
         limit: u32,
     },
     /// Let your assistant look for one, from what you remember of it
-    Find { words: Vec<String> },
+    Find {
+        words: Vec<String>,
+        /// Look in all of Bragnan: screens, settings, tasks, files, tables, automations, memory
+        #[arg(long)]
+        everywhere: bool,
+    },
     /// See it work, then its answer; the last one without an id
     Follow { request: Option<String> },
     /// The helpers of a request, and what each does; the last request without an id
@@ -1167,8 +1183,8 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Search { words, limit }) => {
                 things::search_requests(c, &some(&words)?, limit, out).await?;
             }
-            Some(RequestCmd::Find { words }) => {
-                let id = things::find_requests(c, &some(&words)?).await?;
+            Some(RequestCmd::Find { words, everywhere }) => {
+                let id = things::find_requests(c, &some(&words)?, everywhere).await?;
                 return talk::watch(c, &id, false, out).await;
             }
             Some(RequestCmd::Follow { request }) => {
@@ -1569,6 +1585,11 @@ async fn run(cli: Cli) -> Result<u8> {
             None => features::list(c, search.as_deref(), out).await?,
             Some(FeatureCmd::On { feature, yes }) => features::turn(c, &feature, true, yes, out).await?,
             Some(FeatureCmd::Off { feature }) => features::turn(c, &feature, false, true, out).await?,
+            Some(FeatureCmd::Ask { feature, reason }) => {
+                features::ask_for(c, &feature, &reason.join(" "), out).await?;
+            }
+            Some(FeatureCmd::Hide { feature }) => features::hide(c, &feature, true, out).await?,
+            Some(FeatureCmd::Show { feature }) => features::hide(c, &feature, false, out).await?,
         },
         Cmd::Admin { action } => match action {
             AdminCmd::Settings { words } => settings::instance(c, Some(&words.join(" ")), out).await?,

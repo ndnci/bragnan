@@ -56,6 +56,26 @@ const DATED = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{
 const PRESENTED = new Set(["sort", "order", "ascending", "limit", "offset", "depth"]);
 /** What asks for the rest of a list: the recording holds all of it. */
 const FURTHER = ["before", "after", "cursor"];
+/** Those that share the most words with what is described, three at most: a word few of them have counts for more. */
+export function closest<T extends { text: string }>(question: string, all: readonly T[]): T[] {
+  const wordsOf = (text: string) =>
+    new Set(text.toLowerCase().match(/[\p{L}\p{M}]{4,}|[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/gu) ?? []);
+  const read = all.map((one) => ({ one, words: wordsOf(one.text) }));
+  const asked = [...wordsOf(question)].map((word) => ({
+    word,
+    weight: 1 / read.filter(({ words }) => words.has(word)).length ** 2,
+  }));
+  return read
+    .map(({ one, words }) => ({
+      one,
+      common: asked.reduce((sum, { word, weight }) => (words.has(word) ? sum + weight : sum), 0),
+    }))
+    .filter((a) => a.common > 0)
+    .sort((a, b) => b.common - a.common)
+    .slice(0, 3)
+    .map((a) => a.one);
+}
+
 /** The field of an item a filter looks at: a folder is in its parent. */
 const FIELD = (filter: string, item: Item) =>
   filter === "folder_id" && "parent_id" in item ? "parent_id" : filter;
@@ -129,6 +149,8 @@ export interface DemoOptions {
   unknownReply: () => string;
   /** The arrangements of the home screen and their texts, in the page's language: what the demo suggests from. */
   arrangements?: (screen: "wide" | "phone") => { id: string; text: string }[];
+  /** The screens of the app with their names and texts, in the page's language: what a search in all of it finds. */
+  places?: () => { to: string; title: string; about: string; text: string }[];
   /** The recorded request that a text stands for (its translation, say), if any. */
   recordedRequest?: (text: string) => string | undefined;
   /** A recorded text in the page's language; a text the demo does not know stays as it is. */
@@ -663,30 +685,27 @@ export class DemoApi {
   private find(input: unknown): Response {
     const text = isItem(input) && typeof input.question === "string" ? input.question.trim() : "";
     const shown = this.options.shown ?? ((x: string) => x);
+    const places =
+      isItem(input) && input.everywhere === true
+        ? closest(text, this.options.places?.() ?? []).map((p) => `- [${p.title}](${p.to}): ${p.about}`)
+        : [];
     const lines = this.board
       .search(text, shown, true)
       .slice(0, 5)
       .map(
         (r) => `- [${shown(String(r.title))}](/requests/${String(r.run_id)}): ${shown(String(r.question))}`,
       );
-    return json(201, this.answered(text, lines.join("\n") || this.options.unknownReply()));
+    return json(201, this.answered(text, [...places, ...lines].join("\n") || this.options.unknownReply()));
   }
 
   /** The arrangements that share the most words with what is described, three at most. */
   private suggest(input: unknown): Response {
     const said: Item = isItem(input) ? input : {};
     const question = typeof said.question === "string" ? said.question.trim() : "";
-    const wordsOf = (text: string) =>
-      new Set(
-        text.toLowerCase().match(/[\p{L}\p{M}]{4,}|[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/gu) ?? [],
-      );
-    const asked = wordsOf(question);
-    const lines = (this.options.arrangements?.(said.screen === "phone" ? "phone" : "wide") ?? [])
-      .map((a) => ({ ...a, common: [...wordsOf(a.text)].filter((w) => asked.has(w)).length }))
-      .filter((a) => a.common > 0)
-      .sort((a, b) => b.common - a.common)
-      .slice(0, 3)
-      .map((a) => `- ${a.id}: ${a.text}`);
+    const lines = closest(
+      question,
+      this.options.arrangements?.(said.screen === "phone" ? "phone" : "wide") ?? [],
+    ).map((a) => `- ${a.id}: ${a.text}`);
     return json(201, this.answered(question, lines.join("\n") || this.options.unknownReply()));
   }
 

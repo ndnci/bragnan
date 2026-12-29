@@ -282,8 +282,8 @@ pub struct StartRun {
     pub compared: bool,
     /// What one of two people said, to be said in the language of the other (ADR-0201).
     pub interprets: Option<crate::interpreting::Languages>,
-    /// It only looks for the person's past requests, with [`crate::requests::FINDING_TOOLS`] (ADR-0119).
-    pub finding: bool,
+    /// It only looks for something, with the tools of [`crate::requests::Finding`] (ADR-0119, ADR-0238).
+    pub finding: Option<crate::requests::Finding>,
     /// It only says which arrangements of the home screen suit what is described, for this screen (ADR-0156).
     pub arranging: Option<crate::arranging::Screen>,
     /// It only translates or sums up its text, the notes of a version ([`crate::release_notes`]).
@@ -470,8 +470,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         Some((id, None)) => crate::moving::goes_on(&mut tx, id).await?,
         _ => false,
     };
-    let purpose = if input.finding {
-        Some(crate::requests::FIND)
+    let purpose = if let Some(finding) = input.finding {
+        Some(finding.purpose())
     } else if let Some(screen) = input.arranging {
         Some(screen.purpose())
     } else if let Some(wanted) = input.notes {

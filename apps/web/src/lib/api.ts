@@ -5857,6 +5857,24 @@ export function useSetInstanceFeature() {
   });
 }
 
+export type OfferedFeature = Schemas["OfferedFeature"];
+const offeredKey = ["features"] as const;
+
+/** Everything Bragnan can do here, on or off, as everybody sees it (ADR-0238). */
+export function useOfferedFeatures() {
+  return useQuery({ queryKey: offeredKey, queryFn: () => unwrap(api.GET("/api/v1/features")) });
+}
+
+/** Asks the administrators to turn a feature on. */
+export function useAskForFeature() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, note }: { id: string; note: string }) =>
+      unwrap(api.POST("/api/v1/features/{id}/ask", { params: { path: { id } }, body: { note } })),
+    onSuccess: (now) => qc.setQueryData(offeredKey, now),
+  });
+}
+
 const kitsKey = ["admin", "kits"] as const;
 
 /** Read again while the worker installs or removes one. */
@@ -6685,6 +6703,42 @@ export function sendBrowserInput(runId: string, input: Schemas["BrowserInput"]) 
   return unwrap(
     api.POST("/api/v1/runs/{id}/browser/input", { params: { path: { id: runId } }, body: input }),
   );
+}
+
+/** Sends a file of this device to the browser the person drives, with its progress; the page gets it with [`giveBrowserFiles`]. */
+export function sendBrowserFile(
+  runId: string,
+  file: File,
+  onProgress?: (fraction: number) => void,
+  signal?: AbortSignal,
+) {
+  const q = new URLSearchParams({ name: file.name, size: String(file.size) });
+  return sendFile<Schemas["BrowserFile"]>(
+    `/api/v1/runs/${runId}/browser/files?${q.toString()}`,
+    file,
+    onProgress,
+    signal,
+  );
+}
+
+/** The same with one of the person's Files, which the server reads itself. */
+export function sendBrowserStoredFile(runId: string, file_id: string) {
+  return unwrap(
+    api.POST("/api/v1/runs/{id}/browser/files/stored", {
+      params: { path: { id: runId } },
+      body: { file_id },
+    }),
+  );
+}
+
+/** Answers the page that asks for files with those that were sent. */
+export function giveBrowserFiles(runId: string, body: Schemas["GiveBrowserFiles"]) {
+  return unwrap(api.POST("/api/v1/runs/{id}/browser/files/give", { params: { path: { id: runId } }, body }));
+}
+
+/** Leaves the page without an answer (`id`), and takes back what was sent for it. */
+export function dropBrowserFiles(runId: string, body: Schemas["DropBrowserFiles"]) {
+  return unwrap(api.POST("/api/v1/runs/{id}/browser/files/drop", { params: { path: { id: runId } }, body }));
 }
 
 export const browserSettingsKey = ["browser", "settings"] as const;

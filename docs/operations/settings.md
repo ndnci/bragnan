@@ -114,6 +114,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Programs made for a model talk to Bragnan ([Bragnan in other programs](openai-address.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_OPENAI_API` |
 | Accounts made and closed by a company directory, by SCIM ([A company directory](company-directory.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_SCIM` |
 | Links that show a copy of an answer ([Answers](../guide/answers.md#share-an-answer)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_ANSWER_LINKS` |
+| Talking to Bragnan from a chat app ([Chat apps](chat-apps.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_CHATS` |
 | The page of an app on the web, for people without an account ([Apps](../guide/features.md#apps-skills-apis-and-mcp)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_PUBLIC_APPS` |
 | Groups of the chat apps tied to a shared space ([Chat apps](../guide/chat-apps.md#a-group-for-a-shared-space)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_GROUP_SPACES` |
 | The morning brief each person can turn on ([Inbox](../guide/inbox-subjects.md#the-morning-brief)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MORNING_BRIEF` |
@@ -123,6 +124,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | People's address books, read only ([Contacts](contacts.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_CONTACTS` |
 | People's bank accounts, read only ([Bank accounts](../guide/bank.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_BANK_ACCOUNTS` |
 | What people's phones say of their steps, sleep, heart, weight and workouts ([Health data](../guide/health-data.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_HEALTH_DATA` |
+| The online storage people connect ([Drives](drives.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_DRIVES` |
 | An earlier message asked again in other words, and the versions of a conversation ([Requests](../guide/features.md#change-a-message)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_EDIT_MESSAGES` |
 | What the model thinks at each step of a request, shown while it works and kept in the details of the answer, when its provider gives it ([Answers](../guide/answers.md#while-it-works)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_THOUGHTS` |
 | A request can check its answer before it gives it: what was asked becomes a few points, and what does not hold is corrected ([Answers](../guide/answers.md#check-before-answering)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_SELF_CHECK` |
@@ -141,6 +143,10 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Several people of a shared space in the same text file at the same time ([Notes](../guide/notes.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_WRITE_TOGETHER` |
 | Skills, automations, connections and instructions that go together, added at once ([Packs](../guide/packs.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_PACKS` |
 | Showing on the screen how something is done, for a skill to be written from it ([Showing how you do it](../guide/demonstrations.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_DEMONSTRATIONS` |
+| Models that run on the server ([Local models](local-models.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_LOCAL_MODELS` |
+| Software for science, ready in the workshop ([Science kits](kits.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_SCIENCE_KITS` |
+| People train small models of their own ([Training](training.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_TRAINING` |
+| Reading and changing code on GitHub ([GitHub](../guide/github.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_GITHUB` |
 | Results of connected services shown in a page of their own ([MCP](mcp.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MCP_SCREENS` |
 | Talking in real time, through a service that hears and speaks ([Talking in real time](../guide/talk.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_LIVE_TALK` |
 | Showing the camera or the screen during such a talk ([Show something](../guide/talk.md#show-something)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_TALK_SIGHT` |
@@ -149,8 +155,13 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Two people, two languages, one screen that interprets ([Interpreter](../guide/interpreter.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_INTERPRETER` |
 | What is said in recordings and videos written down ([Recordings](../guide/recordings.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_RECORDINGS` |
 | Reading and using the sites that each person allows in their own browser ([Your own browser](../guide/browser.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_YOUR_BROWSER` |
+| The computers people connect to Bragnan ([Your computer](../guide/desktop.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_COMPUTERS` |
+| Reaching the internet from another address ([Ways out](../guide/ways-out.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_WAYS_OUT` |
 | Giving work to the coding agents that people installed on their own computer ([Coding agents](../guide/coding-agents.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_CODING_AGENTS` |
 | Agents that run elsewhere, which people add and the assistant asks ([Agents outside Bragnan](mcp.md#agents-outside-bragnan-a2a)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_OUTSIDE_AGENTS` |
+| A card with a limit for a payment, that the person approves ([Virtual cards](../guide/virtual-cards.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_VIRTUAL_CARDS` |
+| Signing in with the account of a company or a school ([Single sign-on](single-sign-on.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_SINGLE_SIGN_ON` |
+| Roles made by the administrators ([Roles](../guide/roles.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_CUSTOM_ROLES` |
 | Asking the phones of people for a place, a contact or calendar events ([The phone app](mobile.md#what-your-assistant-can-ask-your-phone)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_YOUR_PHONE` |
 | Bragnan on the home screen of phones and on an Apple Watch ([The phone app](mobile.md#on-the-home-screen-and-on-a-watch)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_PHONE_WIDGETS` |
 | A message to administrators, once a week, about what is new in the [security check](health.md#security) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_SECURITY_CHECK` |

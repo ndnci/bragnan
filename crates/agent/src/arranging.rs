@@ -74,7 +74,10 @@ mod tests {
                 .collect();
             assert_eq!(told, ids);
         }
-        assert_eq!(Screen::of(Some(crate::requests::FIND)), None);
+        assert_eq!(
+            Screen::of(Some(crate::requests::Finding::Requests.purpose())),
+            None
+        );
         assert_eq!(Screen::of(None), None);
     }
 }

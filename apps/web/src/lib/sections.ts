@@ -7,10 +7,14 @@ import { useUi } from "./store";
 
 /** The section that was opened from the list: going back to the list is then going back in the history. */
 let opened: string | null = null;
+/** The section last seen on a phone, by space: the list shows where one was. */
+const seen: Partial<Record<SectionsPanelId, string>> = {};
+export const lastSeen = (panel: SectionsPanelId): string | undefined => seen[panel];
 
 export function openFromList(panel: SectionsPanelId, section: string) {
   const to: SectionRoute = { panel, section };
   opened = pathOf(to);
+  seen[panel] = section;
   useUi.getState().go(to);
 }
 
@@ -22,6 +26,7 @@ export function toList(panel: SectionsPanelId, section: string) {
   const { route, go } = useUi.getState();
   const back = cameFromList(route);
   opened = null;
+  seen[panel] = section;
   if (back) window.history.back();
   else go({ panel, section, list: true }, { replace: true });
 }

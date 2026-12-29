@@ -320,7 +320,10 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=*
 - **Watch and take over** (ADR-0029): when a request used the browser, its result offers *Watch
   the browser*: pictures of the page as the assistant works. *Take control* lets you click, scroll
   and type on the page yourself; the assistant waits until you give control back (or ten minutes
-  after your last input). When the assistant needs you (to sign in, for example) it asks in the
+  after your last input). When the page asks for a file, the live view says which site wants it, and you choose it on your
+  device or in your Files; you can also paste text or files, or drop files on the page (ADR-0242). They go through the
+  server to the disk of that browser, 1 GB at most, and are gone with it, thirty minutes at most after it started. A whole
+  folder cannot be given. When the assistant needs you (to sign in, for example) it asks in the
   result: open the live view, do what it asks, then answer *Done, continue*. What you type goes
   to the page only; it is not logged or saved, and password fields stay hidden from the
   assistant. Taking and giving back control are in the audit log. API tokens cannot use the live

@@ -528,6 +528,14 @@ export const EFFECTS: Record<string, Effect> = {
     }
     return all;
   },
+  // Nobody is there to answer: it stays asked for.
+  "POST /api/v1/features/{id}/ask": (s, { params }) => {
+    const all = items(s.entries.get(`GET ${V1}/features`)?.body);
+    const one = all.find((f) => f.id === params.id);
+    if (!one || one.askable !== true) return REFUSED;
+    one.asked_at = new Date().toISOString();
+    return all;
+  },
   "PUT /api/v1/admin/server/backups": settings("/admin/server", (b, { input }) => {
     b.backups = { ...(isItem(b.backups) ? b.backups : {}), ...input };
   }),

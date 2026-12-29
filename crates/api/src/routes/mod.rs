@@ -19,6 +19,7 @@ pub mod billing;
 pub mod board;
 pub mod brief;
 pub mod browser;
+pub mod browser_files;
 pub mod calendar;
 pub mod calls;
 pub mod card_issuers;

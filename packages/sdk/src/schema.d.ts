@@ -4467,6 +4467,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/features": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Everything Bragnan can do here, on or off, for anybody who is signed in. */
+        get: operations["listFeatures"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/features/{id}/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Asks those whose role covers it to turn a feature on, or off when it is on: they are notified, and the person is told
+         *     of the answer. 409 for what is on and is only turned off on a screen of its own.
+         */
+        post: operations["askForFeature"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files": {
         parameters: {
             query?: never;
@@ -8768,7 +8805,8 @@ export interface paths {
         put?: never;
         /**
          * Looks for past requests with the assistant: a request of its own, private, that can only search and whose
-         *     answer is a list, one line per request: `- [title](/requests/ID): why it fits`. Follow it, stop it and
+         *     answer is a list, one line per request: `- [title](/requests/ID): why it fits`. With `everywhere`, each line gives
+         *     the address of a screen of the app, or of something the person has in it. Follow it, stop it and
          *     pay for it as for any other; it is in no list, and deleted like private requests are.
          */
         post: operations["findRequests"];
@@ -8924,6 +8962,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/browser/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sends a file from the person's device to the browser they drive, as the raw body. The page gets it with
+         *     `giveRunBrowserFiles`.
+         */
+        post: operations["sendRunBrowserFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/browser/files/drop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Leaves the page without an answer, and takes back what was sent for it. */
+        post: operations["dropRunBrowserFiles"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/browser/files/give": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Answers the page that asks for files with those that were sent. */
+        post: operations["giveRunBrowserFiles"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/browser/files/stored": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sends a file of the person's Files to the browser they drive. */
+        post: operations["sendRunBrowserStoredFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/browser/frames": {
         parameters: {
             query?: never;
@@ -8933,8 +9042,8 @@ export interface paths {
         };
         /**
          * Pictures of the page as Server-Sent Events: `frame` (a JPEG in Base64 with the page's address
-         *     and title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`) and
-         *     `end` when the browser is gone.
+         *     and title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`), `files` (what the page
+         *     asks files for while the person drives it, or `null` once it no longer does) and `end` when the browser is gone.
          */
         get: operations["streamRunBrowser"];
         put?: never;
@@ -13961,6 +14070,10 @@ export interface components {
          * @enum {string}
          */
         BriefSource: "calendar" | "tasks" | "reminders" | "mail" | "inbox";
+        BrowserFile: {
+            /** @description What it is called until it is given to the page. */
+            ref: string;
+        };
         /**
          * @description What the person does on the page: a click, a wheel turn, a key or text, at the coordinates of
          *     the picture (CSS pixels of the page's viewport).
@@ -13980,7 +14093,7 @@ export interface components {
             key?: string | null;
             /** @description `click`, `move`, `wheel`, `key` or `text`. */
             kind: string;
-            /** @description Text typed as is (at most 1000 characters). */
+            /** @description Text typed or pasted as is (at most 20,000 characters). */
             text?: string | null;
             /** Format: double */
             x?: number | null;
@@ -15711,6 +15824,14 @@ export interface components {
             kind: components["schemas"]["DriveKind"];
             label?: string;
         };
+        DropBrowserFiles: {
+            /**
+             * Format: int64
+             * @description The question of the page that gets no answer.
+             */
+            id?: number | null;
+            refs?: string[];
+        };
         DuplicatePair: {
             /** Format: uuid */
             a: string;
@@ -15948,7 +16069,7 @@ export interface components {
          * @description Why a feature is not turned on or off from the list.
          * @enum {string}
          */
-        FeatureFixed: "elsewhere" | "no_sandbox" | "not_offered" | "server" | "role";
+        FeatureFixed: "elsewhere" | "no_sandbox" | "not_offered" | "server" | "role" | "in_use";
         /** @description A request to the administrators. */
         FeatureRequest: {
             /** Format: date-time */
@@ -15961,6 +16082,10 @@ export interface components {
             /** Format: uuid */
             user_id: string;
             user_name: string;
+        };
+        FeatureWish: {
+            /** @description What it is for, at most 500 characters. */
+            note?: string;
         };
         FetchAgentImportRemote: {
             /** @description The host key fingerprint the person confirmed (`SHA256:…`). */
@@ -16270,7 +16395,12 @@ export interface components {
             version: number;
         };
         FindRequestsRequest: {
-            /** @description What the person remembers of the request, in their own words. */
+            /**
+             * @description Look in all of Bragnan, not only among the past requests: its screens and settings, tasks, files, tables,
+             *     automations, memory.
+             */
+            everywhere?: boolean;
+            /** @description What the person looks for, in their own words. */
             question: string;
         };
         Folder: {
@@ -16456,6 +16586,14 @@ export interface components {
             /** @description Why not: a stable code. */
             error?: string | null;
             ok: boolean;
+        };
+        GiveBrowserFiles: {
+            /**
+             * Format: int64
+             * @description The question of the page they answer, from the `files` event of the pictures.
+             */
+            id: number;
+            refs: string[];
         };
         Goal: {
             /** Format: uuid */
@@ -19383,6 +19521,27 @@ export interface components {
             /** @description Where to send the browser. */
             url: string;
         };
+        /** @description A feature as everybody sees it (ADR-0238): what this instance offers, and what it could. */
+        OfferedFeature: {
+            /** @description Whether the person can ask the administrators to change it: to turn it on, or off when it is on. */
+            askable: boolean;
+            /**
+             * Format: date-time
+             * @description When the person asked the administrators to change it, while nobody answered.
+             */
+            asked_at?: string | null;
+            /** @description It could not be tried for real by those who made it. */
+            experimental: boolean;
+            /** @description The part of the list it is in. */
+            group: string;
+            /** @description One of `contracts/features.json`. */
+            id: string;
+            /** @description It has screens in the person's menus, which they may hide (`preferences.hidden_features`). */
+            menus: boolean;
+            on: boolean;
+            /** @description It opens a way in, or lets something out. */
+            sensitive: boolean;
+        };
         OidcLinkRequest: {
             /** @description The account password: linking adds a way to sign in. */
             password: string;
@@ -20114,6 +20273,8 @@ export interface components {
             health_online: boolean;
             /** @description The helpers of one request tell each other what they find. */
             helpers_talk: boolean;
+            /** @description The features whose screens are out of this person's own menus: ids of `GET /features`. */
+            hidden_features: string[];
             /** @description What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most. */
             hidden_words: string[];
             /** @description Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197). */
@@ -22735,6 +22896,13 @@ export interface components {
              */
             used: number;
         };
+        StoredBrowserFile: {
+            /**
+             * Format: uuid
+             * @description A file of the person's Files.
+             */
+            file_id: string;
+        };
         Subject: {
             /**
              * Format: uuid
@@ -24011,6 +24179,8 @@ export interface components {
             header?: string[] | null;
             health_online?: boolean | null;
             helpers_talk?: boolean | null;
+            /** @description The features whose screens are out of this person's own menus. */
+            hidden_features?: string[] | null;
             /** @description The whole list, empty for none; 2 to 80 characters each. */
             hidden_words?: string[] | null;
             hide_personal?: boolean | null;
@@ -36471,6 +36641,74 @@ export interface operations {
             };
         };
     };
+    listFeatures: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfferedFeature"][];
+                };
+            };
+        };
+    };
+    askForFeature: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeatureWish"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfferedFeature"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listFiles: {
         parameters: {
             query?: {
@@ -47093,6 +47331,221 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sendRunBrowserFile: {
+        parameters: {
+            query: {
+                /** @description The name the page sees. */
+                name: string;
+                /** @description Its size in bytes. */
+                size: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserFile"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    dropRunBrowserFiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DropBrowserFiles"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    giveRunBrowserFiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GiveBrowserFiles"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserInputResult"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sendRunBrowserStoredFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoredBrowserFile"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserFile"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

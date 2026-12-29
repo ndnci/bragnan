@@ -256,15 +256,33 @@ export async function tour(page: Page, view: Visit, start = "/") {
       await expect(dialog).toBeVisible();
       await settle(page);
       const tabs = dialog.getByRole("tab");
-      const count = await tabs.count();
-      if (count === 0) await eachView(page, dialog, [screen], view);
-      for (let i = 0; i < count; i++) {
-        const tab = tabs.nth(i);
-        const name = ((await tab.getAttribute("aria-label")) ?? (await tab.innerText())).trim();
-        await tab.click({ timeout: CLICK });
-        await settle(page);
-        await eachView(page, dialog, [screen, name], view);
-      }
+      const eachTab = async (from: number) => {
+        const count = await tabs.count();
+        for (let i = from; i < count; i++) {
+          const tab = tabs.nth(i);
+          const name = ((await tab.getAttribute("aria-label")) ?? (await tab.innerText())).trim();
+          await tab.click({ timeout: CLICK });
+          await settle(page);
+          // An entry of the menu with pages of its own: each of them, then the menu again.
+          const back = dialog.locator(".panel-sections .menu-back");
+          if (await back.isVisible()) {
+            const pages = await dialog.locator('.panel-sections [role="tab"]').count();
+            for (let j = 0; j < pages; j++) {
+              const one = dialog.locator('.panel-sections [role="tab"]').nth(j);
+              const called = (await one.innerText()).trim();
+              await one.click({ timeout: CLICK });
+              await settle(page);
+              await eachView(page, dialog, [screen, called], view);
+            }
+            await back.click({ timeout: CLICK });
+            await settle(page);
+          } else await eachView(page, dialog, [screen, name], view);
+        }
+      };
+      const menu = dialog.locator(".panel-sections .menu-back");
+      if (await menu.isVisible()) await menu.click({ timeout: CLICK });
+      if ((await tabs.count()) === 0) await eachView(page, dialog, [screen], view);
+      await eachTab(0);
     } catch (e) {
       console.warn(`${screen}: ${e instanceof Error ? e.message.split("\n")[0] : String(e)}`);
     }
@@ -372,8 +390,11 @@ export function withLearned(account: DemoAccount, recordedAt: string): DemoAccou
   };
 }
 
-/** What the offline model is told to do is not part of a request. */
-export const withoutOrder = (text: string) => text.replace(/\s*\[\[tool:[\s\S]*$/, "");
+/**
+ * What the offline model is told to do is not part of a request, nor of the title its first words give when the model
+ * was too slow to name it: there it has no brackets left.
+ */
+export const withoutOrder = (text: string) => text.replace(/\s*(?:\[\[|(?<=\s))tool:[\s\S]*$/, "");
 
 /** The same, taken out of every text. */
 function withoutOrders(value: unknown): unknown {

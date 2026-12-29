@@ -1,29 +1,15 @@
 import { fold } from "@bragnan/client/table";
+import { isInSandbox, isUnit, wordsOf } from "@bragnan/i18n/features";
 import { useTranslations } from "next-intl";
 import type { InstanceFeature } from "./api";
+
+export { wordsOf };
 
 /** The parts of the list, in the order they are read. */
 export const FEATURE_GROUPS = ["web", "work", "voice", "share", "access", "guard"] as const;
 
 export type FeatureFilter = "all" | "on" | "off";
 export type FeatureWords = (id: string) => { name: string; about: string };
-
-/** The switches of the code sandbox say what they do on its card: the same words here. */
-const IN_SANDBOX = ["internet", "browser", "app_builds", "workshop"] as const;
-const isInSandbox = (id: string): id is (typeof IN_SANDBOX)[number] =>
-  (IN_SANDBOX as readonly string[]).includes(id);
-
-/** Those that another setting of the instance turns on, or sets up: its words are theirs. */
-const UNITS = ["web_search", "wake_phrase", "thinking", "traces"] as const;
-const isUnit = (id: string): id is (typeof UNITS)[number] => (UNITS as readonly string[]).includes(id);
-
-/** Where the name and the description of a feature are, from the root of the catalog. */
-export function wordsOf(id: string): { name: string; about: string } {
-  if (isInSandbox(id)) return { name: `settings.sandbox.${id}.label`, about: `settings.sandbox.${id}.hint` };
-  if (id === "voice") return { name: "features.voice.name", about: "features.voice.about" };
-  const unit = isUnit(id) ? id : `feature_${id}`;
-  return { name: `options.units.${unit}.name`, about: `options.units.${unit}.about` };
-}
 
 export function useFeatureWords(): FeatureWords {
   const t = useTranslations();
@@ -33,13 +19,26 @@ export function useFeatureWords(): FeatureWords {
   };
 }
 
+/** The feature that a request to the administrators is about: a switch, or a part of the code sandbox. */
+export function featureOf(proposal: { kind: string; target: string }): string | null {
+  if (proposal.kind === "feature")
+    return proposal.target === "search"
+      ? "web_search"
+      : isInSandbox(proposal.target) || proposal.target === "voice"
+        ? proposal.target
+        : null;
+  if (proposal.kind !== "instance") return null;
+  const { target } = proposal;
+  return target.startsWith("feature_") ? target.slice("feature_".length) : isUnit(target) ? target : null;
+}
+
 /** Those with every word looked for in their name or their description, that are on or off as asked. */
-export function shownFeatures(
-  all: readonly InstanceFeature[],
+export function shownFeatures<F extends Pick<InstanceFeature, "id" | "on">>(
+  all: readonly F[],
   words: FeatureWords,
   typed: string,
   filter: FeatureFilter,
-): InstanceFeature[] {
+): F[] {
   const looked = fold(typed).split(/\s+/).filter(Boolean);
   return all.filter((f) => {
     const { name, about } = words(f.id);

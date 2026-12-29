@@ -649,6 +649,8 @@ pub fn router(state: AppState) -> Router {
             "/admin/sandbox",
             get(routes::sandbox::get_settings).put(routes::sandbox::set_features),
         )
+        .route("/features", get(routes::features::offered_to_all))
+        .route("/features/{id}/ask", post(routes::features::ask_for))
         .route("/admin/features", get(routes::features::get_all))
         .route("/admin/features/{id}", put(routes::features::put_one))
         .route(
@@ -780,6 +782,11 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}/browser/frames", get(routes::browser::frames))
         .route("/runs/{id}/browser/control", post(routes::browser::control))
         .route("/runs/{id}/browser/input", post(routes::browser::input))
+        .route("/runs/{id}/browser/files/give", post(routes::browser_files::give))
+        .route(
+            "/runs/{id}/browser/files/drop",
+            post(routes::browser_files::drop_them),
+        )
         .route(
             "/browser/settings",
             get(routes::browser::get_settings).put(routes::browser::set_settings),
@@ -1462,6 +1469,14 @@ pub fn router(state: AppState) -> Router {
     let uploads = Router::new()
         .route("/files/upload", post(routes::files::upload))
         .route("/drives/{id}/upload", post(routes::drives::upload))
+        .route(
+            "/runs/{id}/browser/files",
+            post(routes::browser_files::from_device),
+        )
+        .route(
+            "/runs/{id}/browser/files/stored",
+            post(routes::browser_files::from_files),
+        )
         .layer(axum::extract::DefaultBodyLimit::disable())
         .layer(RequestBodyLimitLayer::new(
             usize::try_from(state.cfg.files.max_upload_bytes).unwrap_or(usize::MAX),
