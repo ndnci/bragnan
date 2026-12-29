@@ -364,7 +364,9 @@
     "reminders": "i miei promemoria di oggi",
     "mail": "le email ricevute da ieri che aspettano un mio riscontro",
     "inbox": "cosa non ho ancora letto in Bragnan, riportato qui sotto",
-    "rules": "Inizia con ciò che non può aspettare e indica quando. Lascia fuori ciò che non ha nulla di nuovo. Se non puoi esaminare uno di questi, dillo in una riga alla fine. Solo leggi e racconta: non cambiare nulla, non inviare nulla e non rispondere a nessuno."
+    "rules": "Inizia con ciò che non può aspettare e indica quando. Lascia fuori ciò che non ha nulla di nuovo. Se non puoi esaminare uno di questi, dillo in una riga alla fine. Solo leggi e racconta: non cambiare nulla, non inviare nulla e non rispondere a nessuno.",
+    "together": "Poi fai ciò che chiede ciascuna delle mie automazioni qui sotto, che sarebbero arrivate da sole più o meno a quest'ora. Dedica a ciascuna una breve parte con il suo nome, dopo il resto. Quanto detto sopra sul solo leggere vale per il brief stesso: fai ciò che chiedono.",
+    "propose": "{names}: impostate intorno all'ora del tuo brief mattutino. Il brief può dirti cosa trovano le tue automazioni: un solo messaggio invece di diversi, e il tuo modello AI viene pagato una sola volta. Apri il brief per inserirle lì, o per tenerle separate."
   },
   "task": {
     "ask": "Esegui questa mia attività: {title}",

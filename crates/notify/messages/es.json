@@ -364,7 +364,9 @@
     "reminders": "mis recordatorios de hoy",
     "mail": "los correos recibidos desde ayer que esperan algo de mí",
     "inbox": "lo que aún no he leído en Bragnan, que se indica a continuación",
-    "rules": "Empieza con lo que no puede esperar, y di cuándo. Omite lo que no tiene nada nuevo. Si no puedes revisar alguno de estos, dilo en una línea al final. Solo lee y cuenta: no cambies nada, no envíes nada y no respondas a nadie."
+    "rules": "Empieza con lo que no puede esperar, y di cuándo. Omite lo que no tiene nada nuevo. Si no puedes revisar alguno de estos, dilo en una línea al final. Solo lee y cuenta: no cambies nada, no envíes nada y no respondas a nadie.",
+    "together": "Luego haz lo que pide cada una de mis automatizaciones a continuación, que habrían llegado por su cuenta alrededor de esta hora. Dale a cada una una parte breve con su nombre, después del resto. Lo que se dice arriba sobre solo leer es para el resumen en sí: haz lo que piden.",
+    "propose": "{names}: configuradas para alrededor de la hora de tu resumen matutino. El resumen puede indicarte lo que encuentran tus automatizaciones: un solo mensaje en lugar de varios, y tu modelo de IA se paga una sola vez. Abre el resumen para ponerlas allí o para mantenerlas separadas."
   },
   "task": {
     "ask": "Haz esta tarea mía: {title}",

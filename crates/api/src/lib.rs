@@ -1076,6 +1076,10 @@ pub fn router(state: AppState) -> Router {
             "/automations/{id}/past-limits",
             put(routes::automations::set_past_limits),
         )
+        .route(
+            "/automations/{id}/in-brief",
+            put(routes::automations::set_in_brief),
+        )
         .route("/automations/{id}/run", post(routes::automations::run_now))
         .route("/automations/{id}/ask", post(routes::automations::ask))
         .route(

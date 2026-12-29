@@ -126,6 +126,22 @@ times unless an administrator changed it. The morning brief does the same.
 
 An automation that fails, that spent its budget or that was put on hold says so in a sentence, in your language, in every app.
 
+## Told in the morning brief
+
+Several automations around the time of your morning brief make as many messages, and as many requests to pay. The brief can tell what they find instead: **one
+message and one request**.
+
+- **By themselves**: in **My Bragnan, Morning brief**, the list **Your other automations** takes those that come at the same time, or within one, two or three
+  hours. At first it takes none.
+- **One by one**: the button with a sunrise, on the card of an automation, puts it in the brief or takes it out. It wins over the list.
+- **Bragnan proposes it** when one comes within an hour of the brief. It knows it from the times, without asking a model, and you answer once.
+- **On the days the brief does not come**, or when it is paused, they come alone, at their time.
+- Only those that ask the assistant something, once a day at most, and tell their answer each time. One that speaks only when something is new, or that signs
+  in to a site, keeps a message of its own.
+
+In a terminal: `bragnan brief set --gathers one_hour`, and `bragnan automations brief "Morning news" in`, `out` or `auto`. The decision is
+[ADR-0250](../architecture/adr/0250-automations-told-in-the-brief.md).
+
 ## Rules on words
 
 An automation can start when its owner writes certain words to the assistant: "when I speak of the visa, remind me of the photos".

@@ -17,6 +17,7 @@
 pub mod brief;
 pub mod care;
 pub mod engine;
+pub mod gather;
 pub mod reminders;
 pub mod schedule;
 pub mod script;
@@ -237,10 +238,30 @@ pub struct Automation {
     /// A change Bragnan proposes (ADR-0194).
     #[schema(value_type = Option<care::Proposal>)]
     pub proposal: Option<sqlx::types::Json<care::Proposal>>,
+    /// Whether the morning brief tells it (ADR-0250); absent for one that cannot be told there, or without a brief.
+    #[sqlx(skip)]
+    pub in_brief: Option<gather::InBrief>,
+    /// How its runs of the last [`COUNTED_DAYS`] days ended.
+    #[schema(value_type = Counts)]
+    pub counts: sqlx::types::Json<Counts>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339")]
     pub updated_at: OffsetDateTime,
+}
+
+/// Days of runs that are counted on the card of an automation.
+pub const COUNTED_DAYS: i32 = 30;
+
+/// Runs by how they ended. One that did not begin (missed, skipped, cancelled) is not counted.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AutomationCounts)]
+pub struct Counts {
+    /// To the end.
+    pub done: i64,
+    /// A limit stopped it before its end: it gave what it had.
+    pub stopped: i64,
+    pub failed: i64,
 }
 
 /// The connected service an automation follows, and how that goes.
@@ -277,6 +298,11 @@ const COLUMNS: &str = "a.id, a.workspace_id, a.name, a.description, a.goal, a.tr
     a.gave_up,
     (SELECT jsonb_build_object('id', p.id, 'why', p.why, 'reason', p.reason, 'before', p.before, 'after', p.after)
      FROM automation_proposals p WHERE p.automation_id = a.id AND p.status = 'proposed') AS proposal,
+    (SELECT jsonb_build_object(
+        'done', count(*) FILTER (WHERE r.status = 'succeeded' AND r.error_code IS NULL),
+        'stopped', count(*) FILTER (WHERE r.status = 'succeeded' AND r.error_code IS NOT NULL),
+        'failed', count(*) FILTER (WHERE r.status = 'failed'))
+     FROM automation_runs r WHERE r.automation_id = a.id AND r.created_at > now() - make_interval(days => 30)) AS counts,
     a.created_at, a.updated_at";
 
 /// A validated definition, ready to store.
@@ -792,12 +818,14 @@ async fn check_references(tx: &mut Tx, ws: Uuid, v: &Valid) -> Result<(), Error>
 }
 
 pub async fn list(tx: &mut Tx) -> Result<Vec<Automation>, Error> {
-    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+    let mut all: Vec<Automation> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT {COLUMNS} FROM automations a WHERE a.user_id = app_user() ORDER BY a.created_at DESC LIMIT 500"
     )))
     .fetch_all(&mut **tx)
     .await
-    .map_err(db_err)
+    .map_err(db_err)?;
+    gather::stand(tx, &mut all, OffsetDateTime::now_utc()).await?;
+    Ok(all)
 }
 
 /// A planned run, for the calendar.
@@ -869,14 +897,16 @@ pub async fn occurrences(
 }
 
 pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Automation, Error> {
-    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+    let mut a: Automation = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT {COLUMNS} FROM automations a WHERE a.id = $1 AND a.user_id = app_user()"
     )))
     .bind(id)
     .fetch_optional(&mut **tx)
     .await
     .map_err(db_err)?
-    .ok_or_else(Error::not_found)
+    .ok_or_else(Error::not_found)?;
+    gather::stand(tx, std::slice::from_mut(&mut a), OffsetDateTime::now_utc()).await?;
+    Ok(a)
 }
 
 /// What an automation is for (ADR-0068).
@@ -1198,7 +1228,7 @@ pub struct AutomationRun {
     pub cost_micros: i64,
     pub error_code: Option<String>,
     /// Script runs (ADR-0066): the program's version, how it ended (`nothing`, `notify`, `wake`)
-    /// and what it printed (cut).
+    /// and what it printed (cut). `with_brief`: the morning brief did it and told it (ADR-0250).
     pub script_version: Option<i32>,
     pub ending: Option<String>,
     pub log: Option<String>,
@@ -1404,6 +1434,11 @@ mod tests {
         d.starts_at = Some("2027-01-01T00:00:00Z".into());
         let v = validate(&d, "UTC", now).unwrap();
         assert_eq!(next_run(&v, now), None, "ended");
+    }
+
+    #[test]
+    fn the_runs_that_are_counted_are_of_the_days_that_are_said() {
+        assert!(COLUMNS.contains(&format!("make_interval(days => {COUNTED_DAYS})")));
     }
 
     #[test]

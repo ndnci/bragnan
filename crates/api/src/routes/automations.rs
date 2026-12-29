@@ -192,6 +192,30 @@ pub async fn set_past_limits(
     Ok(Json(a))
 }
 
+#[derive(Deserialize, ToSchema)]
+pub struct SetInBrief {
+    /// True: the brief tells it, on the days both come. False: it always comes alone. Null: as the brief says for what comes
+    /// around its time.
+    pub in_brief: Option<bool>,
+}
+
+/// Whether the morning brief tells what it finds, in the same message and the same request (ADR-0250). Only for one that
+/// asks the assistant something, once a day at most, and only with a brief that is on.
+#[utoipa::path(put, operation_id = "setAutomationInBrief", path = "/api/v1/automations/{id}/in-brief",
+    tag = "automations", params(("id" = Uuid, Path)), request_body = SetInBrief,
+    responses((status = 200, body = Automation), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn set_in_brief(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<SetInBrief>,
+) -> ApiResult<Json<Automation>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = automations::gather::choose(&mut tx, id, req.in_brief).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(a))
+}
+
 /// The longest message about an automation.
 const ASKED: usize = 4_000;
 

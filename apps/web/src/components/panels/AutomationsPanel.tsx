@@ -19,6 +19,7 @@ import { AskBar, AskWindow } from "./automations/Ask";
 import { AutomationCare } from "./automations/Care";
 import { AutomationEditor } from "./automations/Editor";
 import { RunHistory } from "./automations/History";
+import { BriefProposal, InBriefButton, RunCounts } from "./automations/InBrief";
 import { ScriptAutomation } from "./automations/Script";
 import { SignIns } from "./automations/SignIns";
 import { describeTrigger } from "./automations/describe";
@@ -97,6 +98,7 @@ export default function AutomationsPanel() {
 
   return (
     <div className="flex flex-col gap-4">
+      <BriefProposal />
       <Card
         id="automations-list"
         title={t("title")}
@@ -225,6 +227,11 @@ function Row({
               {t("proposal.badge")}
             </InfoBadge>
           )}
+          {a.in_brief === "told" && (
+            <InfoBadge info={t("inBrief.badgeInfo")} size="xs" variant="light" color="accent">
+              {t("inBrief.badge")}
+            </InfoBadge>
+          )}
           {a.created_by_agent && (
             <InfoBadge info={t("byAgentInfo")} size="xs" variant="light" color="accent">
               {t("byAgent")}
@@ -252,9 +259,11 @@ function Row({
               })}
             </span>
           )}
+          <RunCounts automation={a} />
         </span>
       </button>
       <div className="flex items-center gap-1">
+        <InBriefButton automation={a} />
         <Tooltip label={t("ask.button")}>
           <ActionIcon
             variant="subtle"

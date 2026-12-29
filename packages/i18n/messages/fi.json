@@ -4874,7 +4874,8 @@
         "interrupted": "palvelin pysähtyi ennen sen päättymistä",
         "sandbox_unavailable": "hiekkalaatikkoon ei saatu yhteyttä",
         "script_invalid": "hiekkalaatikko hylkäsi ohjelman",
-        "forbidden": "ei sallittu tässä instanssissa"
+        "forbidden": "ei sallittu tässä instanssissa",
+        "waits_for_brief": "odottaa aamuraporttia, joka kertoo sille"
       },
       "statusesInfo": {
         "queued": "Se alkaa heti, kun sen vuoro tulee.",
@@ -4889,7 +4890,8 @@
       "endings": {
         "nothing": "ei mitään uutta",
         "notify": "ilmoitti sinulle",
-        "wake": "herätti Bragnanin"
+        "wake": "herätti Bragnanin",
+        "with_brief": "kerrottu aamuraportissa"
       },
       "openRequest": "Avaa pyyntö",
       "goPast": "Anna sen mennä rajojen yli"
@@ -5116,6 +5118,29 @@
       "label": "Mene yhden pyynnön rajojen yli",
       "help": "Vaiheiden, toimintojen, tokenien tai ajan rajalla se jatkaa itsestään, {count, plural, one {kerran} other {enintään # kertaa}}, sen sijaan että pysähtyisi siihen, mitä sillä on: kukaan ei ole antamassa sille lisää. Joka kerta se voi käyttää yhtä paljon uudelleen, joten se voi maksaa enemmän. Budjetit pysäyttävät sen edelleen.",
       "forbidden": "Järjestelmänvalvoja päätti, että mikään pyyntö ei mene rajan yli. Se pysähtyy siihen, mitä sillä on."
+    },
+    "counts": {
+      "done": "{count} valmistui",
+      "doneInfo": "Viimeisten {$automationCountedDays} päivän ajot, jotka pääsivät loppuun asti.",
+      "stopped": "{count} pysähtyi rajaan",
+      "stoppedInfo": "Viimeisten {$automationCountedDays} päivän ajot, jotka raja pysäytti ennen loppua: ne antoivat sen, mitä niillä oli. Asetuksissaan se voi mennä rajojen yli.",
+      "failed": "{count} epäonnistui",
+      "failedInfo": "Viimeisten {$automationCountedDays} päivän ajot, jotka virhe pysäytti. Avaa automaatio ja lue miksi."
+    },
+    "inBrief": {
+      "badge": "Aamuraportissa",
+      "badgeInfo": "Niinä päivinä, kun molemmat tulevat, aamuraporttisi kertoo, mitä se löytää: yksi viesti ja yksi pyyntö mallillesi. Muina päivinä se tulee yksin.",
+      "put": "Kerro se aamuraportissa: yksi viesti kahden sijaan ja yksi pyyntö mallillesi",
+      "putNamed": "Kerro ”{name}” aamuraportissa",
+      "takeOut": "Ota se pois aamuraportista: se tulee yksin, omaan aikaansa",
+      "takeOutNamed": "Ota ”{name}” pois aamuraportista",
+      "putDone": "Seuraava aamuraporttisi kertoo sen.",
+      "takenOut": "Se tulee yksin tästä eteenpäin.",
+      "keptApart": "Ne pysyvät erillään. Korttiensa painike muuttaa sen milloin tahansa.",
+      "proposeTitle": "Kerrotaanko se aamuraportissasi?",
+      "propose": "{count, plural, one {{names} tulee raporttisi aikoihin.} other {{names} tulevat raporttisi aikoihin.}} Siinä kerrottuna saat yhden viestin useiden sijaan ja maksat yhdestä mallillesi tehtävästä pyynnöstä yhden sijaan jokaisesta.",
+      "accept": "Lisää raporttiin",
+      "keepApart": "Pidä erillään"
     }
   },
   "files": {
@@ -16159,7 +16184,32 @@
     "sentNow": "Briefiäsi kirjoitetaan. Se saapuu saapuneisiisi.",
     "history": "Katso aiempia",
     "remove": "Poista",
-    "removeConfirm": "Poistetaanko aamukatsauksesi ja sen historia? Voit asettaa uuden milloin tahansa."
+    "removeConfirm": "Poistetaanko aamukatsauksesi ja sen historia? Voit asettaa uuden milloin tahansa.",
+    "gathers": {
+      "label": "Muut automaatiosi",
+      "hint": "Raportti voi kertoa, mitä ne löytävät, yhden viestin sijaan jokaiselta. Tämä on niille, jotka kysyvät Bragnanilta jotain enintään kerran päivässä ja kertovat sinulle vastauksen joka kerta.",
+      "now": "Raportissa nyt: {names}",
+      "chosen": {
+        "name": "Vain ne, jotka laitoin sinne",
+        "about": "Yksi kerrallaan korttinsa painikkeella"
+      },
+      "same_time": {
+        "name": "Samanaikaiset",
+        "about": "Asetettu täsmälleen raportin aikaan"
+      },
+      "one_hour": {
+        "name": "Tunnin sisällä",
+        "about": "Enintään tunti ennen raporttia tai sen jälkeen"
+      },
+      "two_hours": {
+        "name": "Kahden tunnin sisällä",
+        "about": "Enintään kaksi tuntia ennen raporttia tai sen jälkeen"
+      },
+      "three_hours": {
+        "name": "Kolmen tunnin sisällä",
+        "about": "Enintään kolme tuntia ennen raporttia tai sen jälkeen"
+      }
+    }
   },
   "lanes": {
     "move": "Siirrä",
@@ -16468,7 +16518,9 @@
     },
     "tryBrowser": "Avaa tyhjän sivun tässä selaimessa nähdäkseen, että se käynnistyy ja mitä sivustot näkevät siitä.",
     "openStopped": "Lue kaikki, mitä se löysi ennen pysähtymistään, ja kirjoita sinne pyytääksesi loput.",
-    "goPast": "Seuraavasta ajostaan lähtien se jatkaa itsestään rajalla sen sijaan että pysähtyisi siihen. Se voi maksaa enemmän. Budjetit pysäyttävät sen edelleen."
+    "goPast": "Seuraavasta ajostaan lähtien se jatkaa itsestään rajalla sen sijaan että pysähtyisi siihen. Se voi maksaa enemmän. Budjetit pysäyttävät sen edelleen.",
+    "putInBrief": "Seuraavasta raportista lähtien se kertoo, mitä ne löytävät. Niinä päivinä, kun raporttia ei tule, ne tulevat yksin.",
+    "keepApart": "Mikään ei muutu, eikä Bragnan ehdota sitä uudelleen näille."
   },
   "selfCheck": {
     "title": "Tarkista ennen vastaamista",

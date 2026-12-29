@@ -4874,7 +4874,8 @@
         "interrupted": "de server is gestopt voordat het einde was bereikt",
         "sandbox_unavailable": "de sandbox kon niet worden bereikt",
         "script_invalid": "de sandbox weigerde het programma",
-        "forbidden": "niet toegestaan op deze instantie"
+        "forbidden": "niet toegestaan op deze instantie",
+        "waits_for_brief": "wacht op de ochtendbrief, die het vertelt"
       },
       "statusesInfo": {
         "queued": "Het start zodra het aan de beurt is.",
@@ -4889,7 +4890,8 @@
       "endings": {
         "nothing": "niets nieuws",
         "notify": "heeft je op de hoogte gesteld",
-        "wake": "heeft Bragnan gewekt"
+        "wake": "heeft Bragnan gewekt",
+        "with_brief": "verteld in de ochtendbrief"
       },
       "openRequest": "Het verzoek openen",
       "goPast": "Laat het voorbij de limieten gaan"
@@ -5116,6 +5118,29 @@
       "label": "Voorbij de limieten van één verzoek gaan",
       "help": "Bij een limiet van stappen, acties, tokens of tijd gaat het vanzelf door, {count, plural, one {één keer} other {tot # keer}}, in plaats van te stoppen met wat het heeft: er is niemand om het meer te geven. Elke keer kan het opnieuw evenveel gebruiken, dus het kan meer kosten. De budgetten stoppen het nog steeds.",
       "forbidden": "Een beheerder heeft besloten dat geen enkel verzoek voorbij een limiet gaat. Het stopt daar, met wat het heeft."
+    },
+    "counts": {
+      "done": "{count} voltooid",
+      "doneInfo": "Uitvoeringen van de laatste {$automationCountedDays} dagen die tot hun einde zijn gekomen.",
+      "stopped": "{count} gestopt bij een limiet",
+      "stoppedInfo": "Uitvoeringen van de laatste {$automationCountedDays} dagen die een limiet vóór hun einde heeft gestopt: ze gaven wat ze hadden. In de instellingen kan het de limieten overschrijden.",
+      "failed": "{count} mislukt",
+      "failedInfo": "Uitvoeringen van de laatste {$automationCountedDays} dagen die door een fout zijn gestopt. Open de automatisering om te lezen waarom."
+    },
+    "inBrief": {
+      "badge": "In de ochtendbrief",
+      "badgeInfo": "Op de dagen dat beide komen, vertelt je ochtendbrief je wat het vindt: één bericht en één verzoek aan je model. Op de andere dagen komt het alleen.",
+      "put": "Het in de ochtendbrief vertellen: één bericht in plaats van twee, en één verzoek aan je model",
+      "putNamed": "“{name}” in de ochtendbrief vertellen",
+      "takeOut": "Het uit de ochtendbrief halen: het komt alleen, op zijn eigen tijd",
+      "takeOutNamed": "“{name}” uit de ochtendbrief halen",
+      "putDone": "Je volgende ochtendbrief vertelt het.",
+      "takenOut": "Het komt vanaf nu alleen.",
+      "keptApart": "Ze blijven gescheiden. De knop op hun kaart verandert het op elk moment.",
+      "proposeTitle": "Het in je ochtendbrief vertellen?",
+      "propose": "{count, plural, one {{names} komt rond de tijd van je brief.} other {{names} komen rond de tijd van je brief.}} Als het daarin verteld wordt, krijg je één bericht in plaats van meerdere, en betaal je voor één verzoek aan je model in plaats van één per stuk.",
+      "accept": "In de brief zetten",
+      "keepApart": "Gescheiden houden"
     }
   },
   "files": {
@@ -16159,7 +16184,32 @@
     "sentNow": "Jouw brief wordt geschreven. Hij komt in jouw inbox.",
     "history": "Bekijk de vorige",
     "remove": "Verwijderen",
-    "removeConfirm": "Jouw ochtendbriefing en de geschiedenis ervan verwijderen? Je kunt op elk moment een nieuwe instellen."
+    "removeConfirm": "Jouw ochtendbriefing en de geschiedenis ervan verwijderen? Je kunt op elk moment een nieuwe instellen.",
+    "gathers": {
+      "label": "Je andere automatiseringen",
+      "hint": "De brief kan vertellen wat ze vinden, in plaats van één bericht per stuk. Dit is voor degenen die Bragnan hooguit één keer per dag iets vragen en je elke keer het antwoord vertellen.",
+      "now": "Nu in de brief: {names}",
+      "chosen": {
+        "name": "Alleen die ik erin heb gezet",
+        "about": "Eén voor één, met de knop op hun kaart"
+      },
+      "same_time": {
+        "name": "Die van dezelfde tijd",
+        "about": "Ingesteld op precies de tijd van de brief"
+      },
+      "one_hour": {
+        "name": "Binnen één uur",
+        "about": "Tot één uur voor of na de brief"
+      },
+      "two_hours": {
+        "name": "Binnen twee uur",
+        "about": "Tot twee uur voor of na de brief"
+      },
+      "three_hours": {
+        "name": "Binnen drie uur",
+        "about": "Tot drie uur voor of na de brief"
+      }
+    }
   },
   "lanes": {
     "move": "Verplaatsen",
@@ -16468,7 +16518,9 @@
     },
     "tryBrowser": "Opent een lege pagina in deze browser, om te zien of die start en wat de sites ervan zien.",
     "openStopped": "Lees alles wat het vond voordat het stopte, en schrijf daar om de rest te vragen.",
-    "goPast": "Vanaf de volgende uitvoering gaat het vanzelf door bij een limiet in plaats van daar te stoppen. Het kan meer kosten. De budgetten stoppen het nog steeds."
+    "goPast": "Vanaf de volgende uitvoering gaat het vanzelf door bij een limiet in plaats van daar te stoppen. Het kan meer kosten. De budgetten stoppen het nog steeds.",
+    "putInBrief": "Vanaf de volgende brief vertelt het wat ze vinden. Op de dagen dat de brief niet komt, komen ze alleen.",
+    "keepApart": "Er verandert niets, en Bragnan stelt het voor deze niet opnieuw voor."
   },
   "selfCheck": {
     "title": "Controleren voordat het antwoordt",

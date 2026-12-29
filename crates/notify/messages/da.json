@@ -364,7 +364,9 @@
     "reminders": "mine påmindelser for i dag",
     "mail": "de e-mails, der er modtaget siden i går, og som venter på noget fra mig",
     "inbox": "hvad jeg endnu ikke har læst i Bragnan, angivet nedenfor",
-    "rules": "Start med det, der ikke kan vente, og sig hvornår. Udlad det, der ikke indeholder noget nyt. Hvis du ikke kan se på en af disse, så sig det i én linje til sidst. Læs og fortæl kun: ændr intet, send intet og svar ingen."
+    "rules": "Start med det, der ikke kan vente, og sig hvornår. Udlad det, der ikke indeholder noget nyt. Hvis du ikke kan se på en af disse, så sig det i én linje til sidst. Læs og fortæl kun: ændr intet, send intet og svar ingen.",
+    "together": "Så gør, hvad hver af mine automatiseringer nedenfor beder om; de ville være kommet af sig selv omkring dette tidspunkt. Giv hver en kort del med dens navn til sidst, efter resten. Det, der er sagt ovenfor om kun at læse, gælder for selve briefen: gør, hvad de beder om.",
+    "propose": "{names}: indstil til omkring tidspunktet for din morgenbriefing. Briefingen kan fortælle dig, hvad dine automatiseringer finder: én besked i stedet for flere, og din AI-model betales kun én gang. Åbn briefingen for at lægge dem der, eller for at holde dem adskilt."
   },
   "task": {
     "ask": "Udfør min opgave: {title}",

@@ -148,6 +148,11 @@
   },
   "automationAnswers": { "value": 5, "file": "crates/automations/src/care.rs", "find": "ANSWERS: i64 = " },
   "automationFailures": { "value": 3, "file": "crates/automations/src/care.rs", "find": "FAILURES: i64 = " },
+  "automationCountedDays": {
+    "value": 30,
+    "file": "crates/automations/src/lib.rs",
+    "find": "COUNTED_DAYS: i32 = "
+  },
   "runsInParallel": {
     "value": 3,
     "file": "crates/automations/src/engine.rs",

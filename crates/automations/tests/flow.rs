@@ -1133,3 +1133,201 @@ async fn a_run_that_a_limit_stopped_says_so_and_leads_to_its_request() {
         format!("https://b.example/requests/{run}")
     );
 }
+
+/// The brief tells what comes around its time, in its request; what is not there comes alone, and so does everything on a day
+/// without a brief or when it could not begin.
+#[tokio::test]
+async fn the_brief_tells_what_comes_around_its_time() {
+    use bragnan_automations::brief::{self, Day, NewBrief, Source};
+    use bragnan_automations::gather::{self, Gathers, InBrief};
+    let db = fresh_db().await;
+    let pool = db.system();
+    let starter = Starter(db.clone());
+    let (ada, _) = seed(&db, "ada@example.test").await;
+    // A Monday, once the evening has passed.
+    let made = datetime!(2027-03-01 20:00 UTC);
+    let asks = |name: &str, at: &str| {
+        let mut d = def(
+            name,
+            Trigger::Schedule,
+            Action::AgentRun,
+            json!({ "prompt": format!("Ask for {name}") }),
+        );
+        d.schedule_kind = Some("cron".into());
+        d.schedule = Some(at.into());
+        d
+    };
+    let news = create(&db, ada, &asks("News", "0 7 * * *"), made).await;
+    assert_eq!(news.in_brief, None, "no brief yet");
+    let mut tx = db.scoped(ada).await.unwrap();
+    let wanted = |gathers| NewBrief {
+        time: "07:30".into(),
+        days: Day::ALL[..5].to_vec(),
+        reads: vec![Source::Tasks],
+        words: None,
+        past_limits: None,
+        gathers,
+    };
+    let b = brief::set(&mut tx, &wanted(None), false, made).await.unwrap();
+    assert_eq!(b.gathers, Gathers::Chosen);
+    let state = automations::get(&mut tx, news.id).await.unwrap().in_brief;
+    assert_eq!(state, Some(InBrief::Proposed), "close to the brief");
+    brief::set(&mut tx, &wanted(Some(Gathers::OneHour)), false, made)
+        .await
+        .unwrap();
+    // What is not said stays.
+    let b = brief::set(&mut tx, &wanted(None), false, made).await.unwrap();
+    assert_eq!(b.gathers, Gathers::OneHour);
+    tx.commit().await.unwrap();
+    let prices = create(&db, ada, &asks("Prices", "0 8 * * *"), made).await;
+    let evening = create(&db, ada, &asks("Evening", "0 18 * * 1"), made).await;
+    let often = create(&db, ada, &asks("Often", "0 7,8 * * *"), made).await;
+    assert_eq!(prices.in_brief, Some(InBrief::Told));
+    assert_eq!((evening.in_brief, often.in_brief), (Some(InBrief::Apart), None));
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert!(gather::choose(&mut tx, often.id, Some(true)).await.is_err());
+    automations::delete(&mut tx, often.id).await.unwrap();
+    let chosen = gather::choose(&mut tx, evening.id, Some(true)).await.unwrap();
+    assert_eq!(chosen.in_brief, Some(InBrief::Told));
+    let kept_apart = gather::choose(&mut tx, prices.id, Some(false)).await.unwrap();
+    assert_eq!(kept_apart.in_brief, Some(InBrief::Apart));
+    gather::choose(&mut tx, prices.id, None).await.unwrap();
+    gather::choose(&mut tx, evening.id, None).await.unwrap();
+    tx.commit().await.unwrap();
+
+    let pass = async |now: OffsetDateTime| {
+        engine::schedule_due(pool, now).await.unwrap();
+        engine::execute(&db, &starter, now).await.unwrap();
+        engine::reconcile(pool, now).await.unwrap();
+    };
+    let asked = async || -> Vec<String> {
+        sqlx::query_scalar("SELECT content FROM messages WHERE role = 'user' ORDER BY created_at")
+            .fetch_all(pool)
+            .await
+            .unwrap()
+    };
+    let finish = async |status: &str| {
+        sqlx::query(
+            "INSERT INTO messages (id, tenant_id, conversation_id, user_id, run_id, role, content)
+             SELECT gen_random_uuid(), tenant_id, conversation_id, user_id, id, 'agent', 'Here it is.' FROM runs WHERE status = 'queued'",
+        )
+        .execute(pool)
+        .await
+        .unwrap();
+        sqlx::query("UPDATE runs SET status = $1::run_status, cost_micros = 70 WHERE status = 'queued'")
+            .bind(status)
+            .execute(pool)
+            .await
+            .unwrap();
+    };
+
+    // Tuesday 2 March, 07:00 in Paris: it waits for the brief.
+    pass(datetime!(2027-03-02 06:00 UTC)).await;
+    assert!(asked().await.is_empty());
+    let waits = &history(&db, ada, news.id).await[0];
+    assert_eq!(
+        (waits.status, waits.error_code.as_deref()),
+        (RunStatus::Queued, Some("waits_for_brief"))
+    );
+    // 07:30: one request, with both, whichever the pass takes first.
+    pass(datetime!(2027-03-02 06:30 UTC)).await;
+    pass(datetime!(2027-03-02 06:31 UTC)).await;
+    let all = asked().await;
+    assert_eq!(all.len(), 1, "{all:?}");
+    assert!(all[0].contains("## News\nAsk for News") && all[0].contains("## Prices\nAsk for Prices"));
+    assert!(!all[0].contains("Evening"));
+    // 08:00: already told, or about to be.
+    pass(datetime!(2027-03-02 07:00 UTC)).await;
+    assert_eq!(asked().await.len(), 1);
+    finish("succeeded").await;
+    pass(datetime!(2027-03-02 07:01 UTC)).await;
+    let its = &history(&db, ada, b.automation_id).await[0];
+    for a in [news.id, prices.id] {
+        let r = &history(&db, ada, a).await[0];
+        assert_eq!((r.status, r.run_id), (RunStatus::Succeeded, its.run_id));
+        assert_eq!((r.cost_micros, r.ending.as_deref()), (0, Some("with_brief")));
+    }
+    assert_eq!(its.cost_micros, 70);
+    let told: i64 = sqlx::query_scalar("SELECT count(*) FROM notifications WHERE kind = 'automation.result'")
+        .fetch_one(pool)
+        .await
+        .unwrap();
+    assert_eq!(told, 1, "one message");
+    let mut tx = db.scoped(ada).await.unwrap();
+    let counts = automations::get(&mut tx, news.id).await.unwrap().counts.0;
+    assert_eq!((counts.done, counts.stopped, counts.failed), (1, 0, 0));
+    drop(tx);
+
+    // On Wednesday the brief does not begin (the person turned it off before its time): the one that waited comes alone.
+    pass(datetime!(2027-03-03 06:00 UTC)).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    automations::set_paused(&mut tx, b.automation_id, true, datetime!(2027-03-03 06:10 UTC))
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    pass(datetime!(2027-03-03 06:30 UTC)).await;
+    let all = asked().await;
+    assert_eq!(all.len(), 2);
+    assert!(all[1].starts_with("Ask for News"));
+    finish("succeeded").await;
+    pass(datetime!(2027-03-03 06:31 UTC)).await;
+
+    // On Saturday there is no brief: alone as well, even with one that is on.
+    let mut tx = db.scoped(ada).await.unwrap();
+    automations::set_paused(&mut tx, b.automation_id, false, datetime!(2027-03-05 20:00 UTC))
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    pass(datetime!(2027-03-06 06:00 UTC)).await;
+    let all = asked().await;
+    assert!(all[2..].iter().any(|m| m.starts_with("Ask for News")), "{all:?}");
+}
+
+/// Nothing is put in the brief by itself: Bragnan proposes it, once in a while.
+#[tokio::test]
+async fn what_comes_close_to_the_brief_is_proposed_once() {
+    use bragnan_automations::brief::{self, Day, NewBrief, Source};
+    let db = fresh_db().await;
+    let pool = db.system();
+    let starter = Starter(db.clone());
+    let (ada, _) = seed(&db, "ada@example.test").await;
+    let made = datetime!(2027-03-01 12:00 UTC);
+    let mut d = def(
+        "News",
+        Trigger::Schedule,
+        Action::AgentRun,
+        json!({ "prompt": "The news" }),
+    );
+    d.schedule_kind = Some("cron".into());
+    d.schedule = Some("0 7 * * *".into());
+    create(&db, ada, &d, made).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    let wanted = NewBrief {
+        time: "07:30".into(),
+        days: Day::ALL.to_vec(),
+        reads: vec![Source::Tasks],
+        words: None,
+        past_limits: None,
+        gathers: None,
+    };
+    let b = brief::set(&mut tx, &wanted, false, made).await.unwrap();
+    tx.commit().await.unwrap();
+    for day in 2..5 {
+        let now = datetime!(2027-03-01 06:00 UTC) + Duration::days(day - 1);
+        engine::schedule_due(pool, now).await.unwrap();
+        engine::execute(&db, &starter, now).await.unwrap();
+        sqlx::query("UPDATE runs SET status = 'succeeded'")
+            .execute(pool)
+            .await
+            .unwrap();
+        engine::reconcile(pool, now).await.unwrap();
+    }
+    let told: Vec<(String, Value)> =
+        sqlx::query_as("SELECT body, subject FROM notifications WHERE kind = 'automation.in_brief'")
+            .fetch_all(pool)
+            .await
+            .unwrap();
+    assert_eq!(told.len(), 1, "{told:?}");
+    assert!(told[0].0.contains("News"));
+    assert_eq!(told[0].1["id"], json!(b.automation_id));
+}

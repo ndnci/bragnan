@@ -364,7 +364,9 @@
     "reminders": "mina påminnelser för idag",
     "mail": "e-postmeddelanden som kommit sedan igår och väntar på något från mig",
     "inbox": "vad jag inte har läst än i Bragnan, angivet nedan",
-    "rules": "Börja med det som inte kan vänta, och säg när. Utelämna det som inte har något nytt. Om du inte kan titta på något av detta, säg det i en rad i slutet. Läs och berätta bara: ändra inget, skicka inget och svara ingen."
+    "rules": "Börja med det som inte kan vänta, och säg när. Utelämna det som inte har något nytt. Om du inte kan titta på något av detta, säg det i en rad i slutet. Läs och berätta bara: ändra inget, skicka inget och svara ingen.",
+    "together": "Gör sedan det som var och en av mina automatiseringar nedan ber om, vilka skulle ha kommit av sig själva vid den här tiden. Ge var och en en kort del med sitt namn, efter resten. Det som står ovan om att bara läsa gäller själva sammanfattningen: gör det de ber om.",
+    "propose": "{names}: ställ in dem runt tiden för din morgonbrief. Briefen kan berätta vad dina automatiseringar hittar: ett meddelande i stället för flera, och du betalar bara en gång för din AI-modell. Öppna briefen för att lägga dem där, eller för att hålla dem åtskilda."
   },
   "task": {
     "ask": "Utför denna uppgift åt mig: {title}",
