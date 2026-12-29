@@ -808,7 +808,7 @@ test("what waits can be answered in the person's own words", async ({ page }) =>
   await expect(field).toHaveAttribute("placeholder", "Or say what you want instead…");
   await field.fill("Not Sam, Alex");
   await expect(
-    page.getByRole("button", { name: "Send this instead: what waits is not done" }),
+    page.getByRole("button", { name: "Send this instead: what waits will not be done" }),
   ).toBeEnabled();
 });
 
