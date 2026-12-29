@@ -13,3 +13,16 @@ overrides:
   "@expo/fingerprint>minimatch": "11.0.12"
   # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff (css-what)
   "react-native-svg>css-select": "7.0.0"
+  # GHSA-p4f5-76q4-ffq7, GHSA-587h-7wmj-h5pm and others (the development server of the documentation), with its
+  # esbuild (GHSA-67mh-4wv8-2f99)
+  "vitepress>vite": "6.4.6"
+  # GHSA-wh4c-j3r5-mjhp and others (@xmldom/xmldom 0.7, for the property lists of the iOS project)
+  "@bacons/xcode>@expo/plist": "0.5.4"
+  # GHSA-w5hq-g745-h8pq
+  "@bacons/xcode>uuid": "11.1.1"
+  # GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c, and those of the minimatch it brings
+  "@bacons/apple-targets>glob": "14.0.9"
+  "@expo/config>glob": "14.0.9"
+  "@expo/config-plugins>glob": "14.0.9"
+  # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr and others (domutils)
+  "linkedom>htmlparser2": "12.0.0"

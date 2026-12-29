@@ -1189,3 +1189,7 @@ constraintdef
 chromewebdata
 pyannote
 mwmbl
+IGNOREFILE
+argjson
+domutils
+linkedom
