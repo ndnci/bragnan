@@ -39,9 +39,10 @@ function Result({ check }: { check: Check }) {
     <View style={styles.whole}>
       {wrong.length > 0 && (
         <Notice>
-          {[t("broken", { count: wrong.length }), ...wrong.map((p) => [p.text, p.why].filter(Boolean).join(" "))].join(
-            "\n",
-          )}
+          {[
+            t("broken", { count: wrong.length }),
+            ...wrong.map((p) => [p.text, p.why].filter(Boolean).join(" ")),
+          ].join("\n")}
         </Notice>
       )}
       <Pressable

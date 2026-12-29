@@ -361,8 +361,7 @@ export function RunResult({
               </>
             }
             foot={
-              phase === "succeeded" &&
-              answered && <Dislike question={whole} onAsk={onAsk} asking={asking} />
+              phase === "succeeded" && answered && <Dislike question={whole} onAsk={onAsk} asking={asking} />
             }
             done={done}
             reading={reading}

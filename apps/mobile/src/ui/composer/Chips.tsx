@@ -42,8 +42,7 @@ export function MessageChips({
         : time
           ? t("time", { time })
           : null;
-  if (!message.edits && !active && !urgent && !research && !check && !thinking && !budget)
-    return null;
+  if (!message.edits && !active && !urgent && !research && !check && !thinking && !budget) return null;
   const refused = active?.kind === "kept" ? active.refused : null;
   const about =
     active?.kind === "next"

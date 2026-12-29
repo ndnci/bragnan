@@ -2,7 +2,14 @@
 
 import { thinkingOff } from "@bragnan/client/thinking";
 import type { AdviceView, AdviceWay } from "@bragnan/client/views";
-import { IconBulb, IconColumns3, IconRepeat, IconSearch, IconShieldCheck, type Icon } from "@tabler/icons-react";
+import {
+  IconBulb,
+  IconColumns3,
+  IconRepeat,
+  IconSearch,
+  IconShieldCheck,
+  type Icon,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCan, useOffered } from "@/lib/access";
 import { useModelChoice } from "@/lib/api";

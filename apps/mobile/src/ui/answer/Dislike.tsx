@@ -75,7 +75,9 @@ export function Dislike({
                 style={[styles.reason, { borderColor: on ? theme.accent : theme.line }]}
               >
                 {on && <Icon name="check" color={theme.accent} size={15} />}
-                <Text style={[styles.words, { color: on ? theme.accent : theme.text }]}>{t(`reason.${d}`)}</Text>
+                <Text style={[styles.words, { color: on ? theme.accent : theme.text }]}>
+                  {t(`reason.${d}`)}
+                </Text>
               </Pressable>
             );
           })}

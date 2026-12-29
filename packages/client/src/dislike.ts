@@ -13,5 +13,7 @@ export function dislikeMessage(
   say: { reason: (d: Dislike) => string; again: string; about?: string },
 ): string {
   const why = DISLIKES.filter((d) => picked.has(d)).map(say.reason);
-  return [[say.about, ...why].filter(Boolean).join(" "), words.trim(), say.again].filter(Boolean).join("\n\n");
+  return [[say.about, ...why].filter(Boolean).join(" "), words.trim(), say.again]
+    .filter(Boolean)
+    .join("\n\n");
 }
