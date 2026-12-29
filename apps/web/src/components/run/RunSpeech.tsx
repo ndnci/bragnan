@@ -39,6 +39,7 @@ import { useCurrentWorkspace } from "../WorkspaceIcon";
 import { ApprovalCard } from "./ApprovalCard";
 import { seeAtLimit } from "./RequestLimits";
 import { TopicNote } from "./TopicNote";
+import { Explained } from "../Explain";
 
 /** The bubble is narrow, and some languages are long: a button shows its whole text, on two lines if it must. */
 const WRAPS = {
@@ -244,6 +245,7 @@ function Now({
   /** The class of the line with the sentence, when it has a place of its own. */
   line?: string;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("run");
   const see = useTranslations("presence.speech");
   const title = useToolTitle();
@@ -302,17 +304,19 @@ function Now({
     <>
       {/* At a limit, the panel under the steps says how to go on. */}
       {phase === "paused" && !atLimit && (
-        <Button
-          size="compact-sm"
-          radius="xl"
-          variant="light"
-          color="yellow"
-          leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
-          loading={resume.isPending}
-          onClick={() => resume.mutate(runId, { onError: notify.error })}
-        >
-          {t(view.givesWay ? "resumeNow" : "resume")}
-        </Button>
+        <Explained info={tips(view.givesWay ? "run.resumeNow" : "run.resume")}>
+          <Button
+            size="compact-sm"
+            radius="xl"
+            variant="light"
+            color="yellow"
+            leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
+            loading={resume.isPending}
+            onClick={() => resume.mutate(runId, { onError: notify.error })}
+          >
+            {t(view.givesWay ? "resumeNow" : "resume")}
+          </Button>
+        </Explained>
       )}
       {browsing && (
         <Button

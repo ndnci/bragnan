@@ -15,6 +15,10 @@ its Conventional Commits.
   your answer" leads back to it.
 - **Fixed:** when a request stopped before its end, the phone app did not show the answers it offers to go on. They are buttons there too now.
 
+### Understanding what a button does
+- **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More
+  than a hundred of them, from memory to domains, storage, models and goals.
+
 ### Moving in from another assistant
 - **Bragnan proposes what it can do itself.** Your other assistant used a calendar elsewhere, Notion, a to-do service or keys written in a file: under
   the list of what was found, cards say what Bragnan would do here instead, what changes for you, and what to know first. Tick what you want: it

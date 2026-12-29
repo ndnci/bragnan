@@ -13,18 +13,21 @@ import { docsUrl } from "@/lib/docs";
  */
 export function DisabledReason({
   reason,
+  info,
   children,
   className,
 }: {
   /** Why it is off; null or undefined when it is on. */
   reason: ReactNode | null | undefined;
+  /** What it does, said while it is on, when its name alone does not say it (`Explained`). */
+  info?: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
   return (
     <Tooltip
-      label={reason}
-      disabled={!reason}
+      label={reason || info}
+      disabled={!reason && !info}
       multiline
       w="max-content"
       maw={280}

@@ -13,7 +13,7 @@ import { confirmAction } from "@/components/Confirm";
 import { api, fileContentUrl, fileKeys, uploadFile, type FileEntry } from "@/lib/api";
 import { forgetDraft, keepDraft, keptDraft } from "@/lib/fileDrafts";
 import { startOver, type Together } from "@/lib/together";
-import { DisabledReason } from "../../Explain";
+import { DisabledReason, Explained } from "../../Explain";
 import { Notes } from "../../answer/notes";
 import { useHoldsEscape } from "../../FormModal";
 import { Markdown } from "../../Markdown";
@@ -140,6 +140,7 @@ function Editing({
   onReload: (version: number) => Promise<void>;
   onClose: () => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("files.editor");
   const tc = useTranslations("common");
   const format = useFormatter();
@@ -399,17 +400,21 @@ function Editing({
           <div className="flex flex-col items-start gap-2 text-sm">
             {t("changedText")}
             <div className="flex flex-wrap gap-2">
-              <Button size="compact-sm" variant="default" onClick={() => void startAgain()}>
-                {t("takeTheirs")}
-              </Button>
-              <Button
-                size="compact-sm"
-                variant="default"
-                loading={busy}
-                onClick={() => void save(file.current_version)}
-              >
-                {t("saveMine")}
-              </Button>
+              <Explained info={tips("file.takeTheirs")}>
+                <Button size="compact-sm" variant="default" onClick={() => void startAgain()}>
+                  {t("takeTheirs")}
+                </Button>
+              </Explained>
+              <Explained info={tips("file.saveMine")}>
+                <Button
+                  size="compact-sm"
+                  variant="default"
+                  loading={busy}
+                  onClick={() => void save(file.current_version)}
+                >
+                  {t("saveMine")}
+                </Button>
+              </Explained>
             </div>
           </div>
         </Alert>

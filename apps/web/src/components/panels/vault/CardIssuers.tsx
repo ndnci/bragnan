@@ -42,7 +42,7 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { useSure } from "@/lib/useSure";
-import { InfoBadge, SubmitButton } from "../../Explain";
+import { InfoBadge, SubmitButton, Explained } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useNotify } from "../ui";
 import { Select } from "../../Select";
@@ -175,6 +175,7 @@ function IssuerRow({
   entry: CardIssuerEntry | undefined;
   onEdit: () => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("vault.issuers");
   const notify = useNotify();
   const check = useCheckCardIssuer();
@@ -219,48 +220,54 @@ function IssuerRow({
       )}
       <div className="flex flex-wrap gap-2">
         {c.status === "sign_in" || (entry?.capabilities.sign_in && c.status === "failed") ? (
-          <Button
-            size="xs"
-            loading={signIn.isPending}
-            leftSection={<IconExternalLink size={14} aria-hidden="true" />}
-            onClick={() =>
-              signIn.mutate(c.id, {
-                onSuccess: (r) => window.location.assign(r.url),
-                onError: (e) => notify.error(e),
-              })
-            }
-          >
-            {t("allow", { name })}
-          </Button>
+          <Explained info={tips("issuer.allow")}>
+            <Button
+              size="xs"
+              loading={signIn.isPending}
+              leftSection={<IconExternalLink size={14} aria-hidden="true" />}
+              onClick={() =>
+                signIn.mutate(c.id, {
+                  onSuccess: (r) => window.location.assign(r.url),
+                  onError: (e) => notify.error(e),
+                })
+              }
+            >
+              {t("allow", { name })}
+            </Button>
+          </Explained>
         ) : (
-          <Button
-            size="xs"
-            variant="default"
-            loading={check.isPending}
-            leftSection={<IconRefresh size={14} aria-hidden="true" />}
-            onClick={() =>
-              check.mutate(c.id, {
-                onSuccess: (r) =>
-                  r.status === "active"
-                    ? notify.saved(t("checked"))
-                    : notify.error(new Error(errorText(t, r.error))),
-                onError: (e) => notify.error(e),
-              })
-            }
-          >
-            {t("check")}
-          </Button>
+          <Explained info={tips("issuer.check")}>
+            <Button
+              size="xs"
+              variant="default"
+              loading={check.isPending}
+              leftSection={<IconRefresh size={14} aria-hidden="true" />}
+              onClick={() =>
+                check.mutate(c.id, {
+                  onSuccess: (r) =>
+                    r.status === "active"
+                      ? notify.saved(t("checked"))
+                      : notify.error(new Error(errorText(t, r.error))),
+                  onError: (e) => notify.error(e),
+                })
+              }
+            >
+              {t("check")}
+            </Button>
+          </Explained>
         )}
         {!c.is_default && (
-          <Button
-            size="xs"
-            variant="default"
-            loading={makeDefault.isPending}
-            leftSection={<IconStar size={14} aria-hidden="true" />}
-            onClick={() => makeDefault.mutate(c.id, { onError: (e) => notify.error(e) })}
-          >
-            {t("makeDefault")}
-          </Button>
+          <Explained info={tips("issuer.makeDefault")}>
+            <Button
+              size="xs"
+              variant="default"
+              loading={makeDefault.isPending}
+              leftSection={<IconStar size={14} aria-hidden="true" />}
+              onClick={() => makeDefault.mutate(c.id, { onError: (e) => notify.error(e) })}
+            >
+              {t("makeDefault")}
+            </Button>
+          </Explained>
         )}
         <Button size="xs" variant="default" onClick={onEdit}>
           {t("edit")}

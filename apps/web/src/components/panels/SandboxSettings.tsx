@@ -17,7 +17,7 @@ import {
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
-import { DisabledReason, GuideLink, InfoBadge } from "../Explain";
+import { DisabledReason, GuideLink, InfoBadge, Explained } from "../Explain";
 import { useSizes } from "./localModels/Rating";
 import { OwnBrowserImage, SandboxBrowsers } from "./SandboxBrowsers";
 import { SandboxLimits } from "./SandboxLimits";
@@ -206,6 +206,7 @@ function Requests() {
 }
 
 function Asked({ feature, asked }: { feature: SandboxFeature; asked: FeatureRequest[] }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("settings.sandbox");
   const r = useTranslations("settings.sandbox.requests");
   const format = useFormatter();
@@ -252,14 +253,16 @@ function Asked({ feature, asked }: { feature: SandboxFeature; asked: FeatureRequ
             {r("open")}
           </Button>
         )}
-        <Button
-          size="compact-sm"
-          variant={screen ? "default" : "filled"}
-          loading={answer.isPending}
-          onClick={() => reply(true)}
-        >
-          {r(screen ? "there" : "accept")}
-        </Button>
+        <Explained info={tips(screen ? "feature.there" : "feature.accept")}>
+          <Button
+            size="compact-sm"
+            variant={screen ? "default" : "filled"}
+            loading={answer.isPending}
+            onClick={() => reply(true)}
+          >
+            {r(screen ? "there" : "accept")}
+          </Button>
+        </Explained>
         <Button size="compact-sm" variant="default" loading={answer.isPending} onClick={() => reply(false)}>
           {r("decline")}
         </Button>

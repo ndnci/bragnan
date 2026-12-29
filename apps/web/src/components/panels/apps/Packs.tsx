@@ -40,7 +40,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import type { Option } from "@/lib/options";
 import { useSkillText } from "@/lib/skills";
 import { usePanelRoute, useUi } from "@/lib/store";
-import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
+import { DisabledReason, InfoBadge, SubmitButton, Explained } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { MultiSelect } from "../../Select";
 import { describeTrigger } from "../automations/describe";
@@ -70,6 +70,7 @@ type Read = { file: PackFile; view: PackView };
 
 /** Skills → Packs (ADR-0211): skills, automations, connections and instructions that go together. */
 export function Packs({ views }: { views: ReactNode }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("packs");
   const tc = useTranslations();
   const { entry } = usePanelRoute("skills");
@@ -143,7 +144,7 @@ export function Packs({ views }: { views: ReactNode }) {
           <>
             <FileButton accept=".json,application/json" onChange={(f) => void choose(f)}>
               {(props) => (
-                <DisabledReason reason={off ? t("offShort") : null}>
+                <DisabledReason info={tips("pack.fromFile")} reason={off ? t("offShort") : null}>
                   <Button
                     {...props}
                     variant="default"
@@ -274,6 +275,7 @@ function PackPage({
   onBack: () => void;
   onAdded: (pack: PackView) => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("packs");
   const notify = useNotify();
   const ask = useUi((s) => s.draftRequest);
@@ -358,9 +360,11 @@ function PackPage({
         <Alert color="green" title={t("nextTitle")}>
           <div className="flex flex-col items-start gap-2">
             {t("next")}
-            <Button size="xs" onClick={() => ask(t("firstMessage", { name: pack.name }))}>
-              {t("nextAsk")}
-            </Button>
+            <Explained info={tips("pack.ask")}>
+              <Button size="xs" onClick={() => ask(t("firstMessage", { name: pack.name }))}>
+                {t("nextAsk")}
+              </Button>
+            </Explained>
           </div>
         </Alert>
       )}
@@ -397,9 +401,11 @@ function PackPage({
       </Checkbox.Group>
       <div className="flex flex-wrap justify-end gap-2">
         {pack.added_id && !file && (
-          <Button variant="default" color="red" loading={remove.isPending} onClick={() => void takeAway()}>
-            {t("remove")}
-          </Button>
+          <Explained info={tips("pack.remove")}>
+            <Button variant="default" color="red" loading={remove.isPending} onClick={() => void takeAway()}>
+              {t("remove")}
+            </Button>
+          </Explained>
         )}
         {left.length > 0 && (
           <DisabledReason reason={off ? t("offShort") : taken.length ? null : t("chooseFirst")}>

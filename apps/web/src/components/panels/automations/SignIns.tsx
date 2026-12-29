@@ -34,6 +34,7 @@ export function hostOf(url: string | null | undefined): string {
  * person gives them, here: the assistant cannot.
  */
 export function SignIns({ automation: a }: { automation: Automation }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("automations.signIns");
   const notify = useNotify();
   const signIns = useAutomationSignIns(a.id);
@@ -50,7 +51,7 @@ export function SignIns({ automation: a }: { automation: Automation }) {
       title={t("title")}
       intro={t("intro")}
       actions={
-        <DisabledReason reason={noLogin ? t("noLogin") : null}>
+        <DisabledReason info={tips("signIn")} reason={noLogin ? t("noLogin") : null}>
           <Button
             size="xs"
             disabled={!usable.length}

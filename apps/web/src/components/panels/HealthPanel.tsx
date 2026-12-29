@@ -34,6 +34,7 @@ import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
 import { BlockedNote } from "../run/BlockedNote";
 import { PanelSkeleton, useNotify } from "./ui";
+import { Explained } from "../Explain";
 
 type Status = HealthCheck["status"];
 
@@ -138,6 +139,7 @@ function variant(c: HealthCheck): string {
 
 /** What a check that Bragnan stopped trying says besides its explanation, and the button to try again. */
 function Stopped({ check }: { check: HealthCheck }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("health");
   const format = useFormatter();
   const recheck = useRecheckHealth();
@@ -188,9 +190,11 @@ function Stopped({ check }: { check: HealthCheck }) {
         </ul>
       )}
       <div>
-        <Button size="compact-xs" variant="default" loading={recheck.isPending} onClick={again}>
-          {t("retry")}
-        </Button>
+        <Explained info={tips("health.retry")}>
+          <Button size="compact-xs" variant="default" loading={recheck.isPending} onClick={again}>
+            {t("retry")}
+          </Button>
+        </Explained>
       </div>
     </>
   );
@@ -198,6 +202,7 @@ function Stopped({ check }: { check: HealthCheck }) {
 
 /** What an administrator decides about a security check: a choice they made on purpose no longer asks for care. */
 function Decision({ check: c }: { check: HealthCheck }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("health.accept");
   const format = useFormatter();
   const accept = useAcceptCheck();
@@ -211,19 +216,21 @@ function Decision({ check: c }: { check: HealthCheck }) {
           {t("left", { date: format.dateTime(new Date(at * 1000), { dateStyle: "medium" }) })}
         </p>
       )}
-      <Button
-        size="compact-xs"
-        variant="subtle"
-        loading={accept.isPending}
-        onClick={() =>
-          accept.mutate(
-            { id: c.id, accepted: !left },
-            { onSuccess: () => (left ? undefined : notify.saved(t("saved"))), onError: notify.error },
-          )
-        }
-      >
-        {t(left ? "take" : "leave")}
-      </Button>
+      <Explained info={tips(left ? "health.take" : "health.leave")}>
+        <Button
+          size="compact-xs"
+          variant="subtle"
+          loading={accept.isPending}
+          onClick={() =>
+            accept.mutate(
+              { id: c.id, accepted: !left },
+              { onSuccess: () => (left ? undefined : notify.saved(t("saved"))), onError: notify.error },
+            )
+          }
+        >
+          {t(left ? "take" : "leave")}
+        </Button>
+      </Explained>
     </>
   );
 }
@@ -282,6 +289,7 @@ function LimitsMet({ items }: { items: LimitMet[] }) {
 
 /** Health center (H-001, W-014): what works, what needs attention and how to fix it. */
 export default function HealthPanel() {
+  const tips = useTranslations("tips");
   const t = useTranslations("health");
   const tc = useTranslations();
   const format = useFormatter();
@@ -358,15 +366,17 @@ export default function HealthPanel() {
             {t("refresh")}
           </Button>
           {admin && (
-            <Button
-              size="xs"
-              variant="default"
-              leftSection={<IconDownload size={14} />}
-              loading={diagnostics.isPending}
-              onClick={download}
-            >
-              {t("diagnostics")}
-            </Button>
+            <Explained info={tips("health.diagnostics")}>
+              <Button
+                size="xs"
+                variant="default"
+                leftSection={<IconDownload size={14} />}
+                loading={diagnostics.isPending}
+                onClick={download}
+              >
+                {t("diagnostics")}
+              </Button>
+            </Explained>
           )}
         </div>
       </div>
@@ -420,18 +430,20 @@ export default function HealthPanel() {
                   c.status === "warning" &&
                   !(c.facts as { rotating?: boolean }).rotating && (
                     <div>
-                      <Button
-                        size="compact-xs"
-                        variant="default"
-                        loading={rotate.isPending}
-                        onClick={() =>
-                          void sure("vaultKeys", {}, () =>
-                            rotate.mutate(undefined, { onError: notify.error }),
-                          )
-                        }
-                      >
-                        {t("checks.vault_keys.action")}
-                      </Button>
+                      <Explained info={tips("health.vaultKeys")}>
+                        <Button
+                          size="compact-xs"
+                          variant="default"
+                          loading={rotate.isPending}
+                          onClick={() =>
+                            void sure("vaultKeys", {}, () =>
+                              rotate.mutate(undefined, { onError: notify.error }),
+                            )
+                          }
+                        >
+                          {t("checks.vault_keys.action")}
+                        </Button>
+                      </Explained>
                     </div>
                   )}
                 {(action || c.can_accept) && (

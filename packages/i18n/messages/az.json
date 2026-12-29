@@ -16014,6 +16014,208 @@
       "other": "Digər məşq"
     }
   },
+  "tips": {
+    "habit": {
+      "allow": "Bundan sonra Bragnan bunu sizdən soruşmadan edir. İcazələrdə bunu geri qaytara bilərsiniz.",
+      "ask": "Heç nə dəyişmir: Bragnan hər dəfə, bu gün olduğu kimi, sizdən soruşur.",
+      "stop": "Bu bildirişlər artıq sizə çatmır. Onları Bildirişlərdə yenidən aktivləşdirə bilərsiniz.",
+      "send": "Heç nə dəyişmir: bu bildirişlər sizə çatmağa davam edir."
+    },
+    "limit": {
+      "raise": "Yuxarıdakı dəyərlər indi yadda saxlanıldı və növbəti sorğularınız üçün də keçərlidir.",
+      "raiseGoOn": "Yuxarıdakı dəyərlər bu sorğu və növbəti sorğular üçün yadda saxlanıldı, iş isə dayandığı yerdən davam edir.",
+      "askAdmin": "Bu dəyərlər sizdən başqalarına da aiddir: administrator təsdiq edənə qədər heç nə dəyişmir.",
+      "other": "Təklif olunanların yerinə dəyərləri özünüz yazın.",
+      "keep": "Heç nə dəyişmir: limit bu günkü dəyərində qalır."
+    },
+    "topic": {
+      "move": "Bu sorğu, cavabı ilə birlikdə həmin mövzuya keçir, növbəti mesajınız da orada onu izləyir. Bragnan bundan növbəti sorğuları hara yerləşdirəcəyini öyrənir.",
+      "stay": "Bu sorğu köçmür. Bragnan bundan belə sorğular üçün bunu yenidən təklif etməməyi öyrənir."
+    },
+    "slow": {
+      "look": "Serverin üzərində işlədiyi işlərin siyahısını, istifadə olunan yaddaş və prosessorlarla birlikdə açır.",
+      "tell": "Administratorlara sizin adınızla bir sorğunun uzun çəkdiyi bildirilir. Onlar nə soruşduğunuzu görmürlər."
+    },
+    "siteWay": "Bragnanın internetdə oxuduqları, bir sayt onu rədd etdikdə bu digər bağlantı ilə çıxa bilər. Bunu Mənim Bragnan, Çıxış yolları bölməsində dəyişə bilərsiniz.",
+    "goOn": "Bragnana işin bitdiyini bildirir, beləliklə sorğunuzu yenidən götürür.",
+    "reminder": {
+      "stop": "Sizi gözləyənlər gələnlər qutusunda qalır, amma artıq sizə xatırlatmaq üçün qayıtmır.",
+      "start": "Sizi gözləyənlər vaxtaşırı sizə xatırlatmaq üçün qayıdır."
+    },
+    "compareKeep": "Söhbət bu cavabdan davam edir. Digərləri mesajınızın altındakı oxlarla bir basış uzaqlıqda qalır.",
+    "goal": {
+      "last": "Bragnanın bu məqsəd üçün etdiyi ən son sorğunu açır.",
+      "pause": "Siz davam et deyənə qədər Bragnan yeni gedişə başlamır. Artıq edilən heç nə itmir.",
+      "resume": "Bragnan bu məqsədə doğru növbəti gedişə başlayır.",
+      "more": "Onun bütün gedişləri istifadə olunub. Bu ona {$goalTurns} əlavə gediş verir və hər biri bir sorğu kimi ödənişlidir.",
+      "stop": "Bragnan bu məqsədə doğru işləməyi birdəfəlik dayandırır. Edilənlər onun söhbətində qalır."
+    },
+    "task": {
+      "begin": "Bragnan bu tapşırıq üzərində bir sorğuda olduğu kimi özü işləyir və nəticəni oxumağınız üçün göstərir.",
+      "again": "Bragnan bu tapşırığa yenidən başlayır. Bu, yeni bir sorğu kimi ödənişlidir.",
+      "notNow": "Bragnan bu tapşırığa başlamır. Onu sonra Bragnana buraxa bilərsiniz.",
+      "stop": "Bragnan bu tapşırıq üzərində işləməyi dayandırır. Tapşırıq siyahınızda qalır."
+    },
+    "tidy": {
+      "look": "Eyni şeyi deyən və ya artıq bitmiş yaddaşları axtarır və nə etmək lazım olduğunu təklif edir. Siz cavab verənə qədər heç nə dəyişmir.",
+      "apart": "Hər iki yaddaş olduğu kimi qalır və tezliklə sizdən yenidən soruşulmur.",
+      "keep": "Yaddaş olduğu kimi qalır və tezliklə sizdən yenidən soruşulmur.",
+      "merge": "Yuxarıdakı sözlərlə bir yaddaş bunları əvəz edir. Onu {$tidyUndoDays} gün ərzində yenidən ayıra bilərsiniz.",
+      "forget": "Bragnan bu yaddaşı unudur və artıq istifadə etmir.",
+      "undo": "Əvvəlki yaddaşlar bunun yerinə, hər biri olduğu kimi qayıdır."
+    },
+    "health": {
+      "retry": "Bragnan özü cəhd etməyi dayandırmışdı. Bu, indi bir daha cəhd edir.",
+      "leave": "Bundan xəbərdarsınız və qəbul edirsiniz: artıq düzəldilməli bir şey kimi sayılmır. Dəyişsə, yenidən qayıdır.",
+      "take": "Qayğı tələb edənlər arasında yenidən sayılır.",
+      "diagnostics": "Kömək sorğusuna əlavə etmək üçün fayl: versiya, təyin edilmiş və ya edilməmiş parametrlər və bu yoxlamaların nəticələri. İçində nə şifrə, nə açar, nə də söhbət var.",
+      "vaultKeys": "Seyfin bütün sirləri arxa planda ən yeni açarla yenidən şifrələnir. Bu müddətdə heç nə işləməkdən qalmır."
+    },
+    "file": {
+      "takeTheirs": "Digər şəxsin və ya cihazın yadda saxladığı versiyanı açır. O vaxtdan yazdıqlarınız saxlanılmır.",
+      "saveMine": "Yazdıqlarınız ən yeni versiya olur. Onlarınkı faylın versiyalarında qalır.",
+      "makeNotes": "Bu yazının qeydləri üçün sorğu hazırlayır. Göndərməzdən əvvəl onu oxuyursan."
+    },
+    "sortNow": "Bu qaydanı indi hələ heç bir qovluqda olmayan fayllara tətbiq edir. Özü isə yalnız bundan sonra gələn faylları sıralayır.",
+    "draft": {
+      "install": "Tətbiqi yalnız sənin üçün quraşdırır, onun nə edə biləcəyini gördükdən sonra.",
+      "publish": "Tətbiqi kataloqun yoxlayıcılarına göndərir. Onlar qəbul edənə qədər başqa heç kim onu quraşdıra bilməz.",
+      "download": "Bu Bragnan tərəfindən imzalanmış tətbiq faylı, onu başqasına əlavə etmək üçün.",
+      "push": "Son reviziyanı növbəti avtomatik göndərməni gözləmədən indi GitHub-a göndərir.",
+      "anyway": "Bu reviziyanı GitHub-da dəyişənlərin üstünə əlavə edir. Fayllar qaralamanınkı olur, tarixçə isə hər ikisini saxlayır."
+    },
+    "pack": {
+      "fromFile": "Kimsənin sənə verdiyi paketi açır. İçindəkiləri oxuyur və nə isə əlavə edilməzdən əvvəl seçim edirsən.",
+      "ask": "Mesaj hazırlayır ki, Bragnan bu paketin sənə faydalı olması üçün lazım olan bir neçə şeyi səndən soruşsun.",
+      "remove": "Bu paketin Bragnanına əlavə etdiklərini çıxarır."
+    },
+    "app": {
+      "block": "Bu tətbiqi hər kəs üçün dərhal dayandırır, hətta işləyərkən belə, və artıq heç kim onu qura bilməz. Sonra onu ləğv edə bilərsiniz.",
+      "blockPublisher": "Bu nəşriyyatçı tərəfindən imzalanmış bütün tətbiqləri hər kəs üçün dərhal dayandırır. Sonra onu ləğv edə bilərsiniz.",
+      "unblock": "Bloklanmış olan yenidən quraşdırıla və istifadə edilə bilər."
+    },
+    "example": {
+      "more": "Bragnan oxumağınız üçün bu kimi daha çox nümunə yazır. Bir sorğu qədər xərc tələb edir.",
+      "leaveOut": "Model bu nümunədən öyrənmir. O, siyahıda qalır və siz onu geri qaytara bilərsiniz.",
+      "takeBack": "Model bu nümunədən yenidən öyrənməyə başlayır."
+    },
+    "call": {
+      "ask": "Sorğunu bu linklə hazırlayır. Zəngə keçməzdən əvvəl Bragnan sizdən bir daha soruşur.",
+      "keep": "Yer olduğu üçün deyilənləri fayllarınıza yerləşdirir.",
+      "words": "Deyilən hər şeyin söz-söz yazıldığı faylı açır.",
+      "notes": "Bragnanın bu zəngin qeydlərini apardığı cavabı açır.",
+      "request": "Bragnandan qoşulmağı xahiş etdiyiniz sorğunu açır."
+    },
+    "model": {
+      "makeDefault": "Başqa biri mesaj üçün və ya tənzimləmələrinizdə seçilmədikcə, cavablar bunu istifadə edir.",
+      "test": "Ünvanın və açarın işlədiyini görmək üçün xidmətdən modellərin siyahısını soruşur.",
+      "replaceKey": "Tənzimləmələri itirmədən yeni açar verir. Köhnə açar unudulur.",
+      "addKey": "Açar tələb edən server üçün. O, seyfdə saxlanılır və yalnız bu serverə göndərilir."
+    },
+    "domain": {
+      "records": "Domeni aldığınız yerdə əlavə ediləcək sətirləri göstərir ki, o buraya yönləndirsin.",
+      "check": "Növbəti avtomatik yoxlamanı gözləmədən, domenin indi buraya yönləndirib-yönləndirmədiyinə baxır.",
+      "platform": "Bragnanı işlədən platformadan bu ünvanda da öz sertifikatı ilə cavab verməsini xahiş edir.",
+      "mail": "E-poçt ünvanları bundan sonra bu domenlə bitə bilər. Növbəti ekran bunun üçün nə əlavə ediləcəyini göstərir.",
+      "main": "Bu domen bu Bragnanın ünvanı olur, linklərində və e-poçtlarında olan. Nəyin dəyişdiyi əvvəlcə göstərilir."
+    },
+    "storage": {
+      "test": "Hər şeyin işlədiyini görmək üçün orada kiçik bir fayl yazır, oxuyur və silir.",
+      "activate": "Yeni fayllar bundan sonra orada saxlanılır. Artıq burada olanlar köçmür.",
+      "preview": "Kopyalanacaq faylları və onların ölçüsünü sayır. Hələ heç nə kopyalanmır.",
+      "switch": "Bundan sonra hər fayl yeni yaddaşdan oxunur. Köhnə nüsxələr qalır ki, geri qayıda biləsiniz.",
+      "rollback": "Fayllar yenidən köhnə yaddaşdan oxunur.",
+      "deleteSource": "Köhnə yaddaşda qalanları silir. Bundan sonra geri qayıda bilməzsiniz."
+    },
+    "issuer": {
+      "allow": "Bragnana kartlar yaratmağa icazə verdiyiniz buraxıcının saytını açır.",
+      "check": "Girişin hələ də işlədiyini buraxıcıdan soruşur. Heç bir kart yaradılmır.",
+      "makeDefault": "Köməkçi növbəti kartları bu buraxıcıda yaradır."
+    },
+    "makeApp": "Bu proqramı yenidən aça biləcəyiniz tətbiqə çevirmək üçün sorğu hazırlayır. Göndərməzdən əvvəl onu oxuyursunuz.",
+    "github": {
+      "test": "Bu Bragnanın tətbiqinin hələ də işlədiyini GitHub-dan soruşur. Orada heç nə dəyişmir.",
+      "refresh": "GitHub-da giriş verdiyiniz repozitoriyaları yenidən oxuyur."
+    },
+    "wayOut": "Bu yolla çıxan şey artıq seçilmiş cihazdan, onun internet ünvanı ilə çıxır. Cihaz açıq qalmalıdır.",
+    "newCodes": "Telefonunuzu itirdiyiniz gün üçün yeni kodlar verir. Köhnələr işləməyi dayandırır.",
+    "newLink": "Bu dəvət üçün başqa link yaradır. Əvvəl göndərilən işləməyi dayandırır.",
+    "briefNow": "Brifinizi indi hazırlayır və vaxtını gözləmədən göndərir. Adi brif qədər xərc tələb edir.",
+    "workshop": {
+      "reinstall": "Yuxarıdakı siyahıda olan hər şeyi yenidən yükləyir və quraşdırır. Fayllarınız qalır.",
+      "save": "Emalatxananın indiki vəziyyətinin nüsxəsini saxlayır ki, sonra ona qayıda biləsiniz."
+    },
+    "secret": {
+      "create": "Digər xidmətin zənglərinə qoşduğu sirri yaradır ki, onların ondan gəldiyini sübut etsin. Bir dəfə göstərilir.",
+      "rotate": "Yeni sirr yaradır. Bu avtomatlaşdırmanı çağıran xidmətə onu vermək lazımdır: köhnəsi işləməyi dayandırır."
+    },
+    "repair": "Bragnan bu işləmənin niyə uğursuz olduğunu tapır və təmir təklif edir. Hər dəyişikliyi siz təsdiq edirsiniz.",
+    "antivirus": "Fayllar artıq malik olduğunuz antivirusla, bu serverdə və ya başqa bir serverdə yoxlanılır.",
+    "view": {
+      "reset": "Görünüşü saxlanıldığı vəziyyətə qaytarır. Sətirlər dəyişmir.",
+      "save": "Bu görünüş cədvəli açan hər kəs üçün indiki filtrləri, sıralamanı və sütunları saxlayır.",
+      "saveAs": "İndiki filtrləri, sıralamanı və sütunları digər görünüşlərin yanında yeni adla saxlayır."
+    },
+    "address": {
+      "alias": "Məktublarını sizə gətirən daha bir ünvan, məsələn alış-veriş və ya qeydiyyat üçün.",
+      "temporary": "Bir müddətdən sonra özü bitən ünvan, etibar etmədiyiniz sayta vermək üçün."
+    },
+    "allAuto": "Sahələri boşaldır: hər limit bundan sonra serverin yaddaşını və prosessorlarını izləyir. Tətbiq etmək üçün Saxla.",
+    "bank": {
+      "allow": "Bragnana bu hesabı oxumağa icazə verdiyiniz bankınızın saytını açır. Bragnan şifrənizi heç vaxt görmür.",
+      "sync": "Növbəti avtomatik oxumanı gözləmədən, son əməliyyatları indi oxuyur."
+    },
+    "measure": "Hər hissənin tutduğu yeri indi hesablayır. Bir az vaxt apara bilər.",
+    "vaultKeep": "Köməkçi bunu qeydiyyat üçün buraya qoymuşdu. O, həmişəlik sizin seyfinizdə qalır.",
+    "api": {
+      "check": "Xidmətə indi saxlanılmış açarla zəng edir ki, onun hələ də cavab verdiyini görsün. Orada heç nə dəyişmir.",
+      "read": "İcazə veriləcək hər şeyi açır ki, qəbul etməzdən əvvəl yoxlayasınız və ya düzəldəsiniz."
+    },
+    "mailTest": "Poçt qutusuna indi daxil olur ki, qəbul etsin və göndərsin. Heç bir mesaj göndərilmir.",
+    "browser": {
+      "take": "Bu səhifədə özünüz klikləyir və yazırsınız, məsələn daxil olmaq üçün. Bragnan bu müddətdə gözləyir.",
+      "giveBack": "Bragnan səhifəni sizin buraxdığınız vəziyyətdən davam etdirir."
+    },
+    "askModel": "Mesajınızı yenidən şəkillərə baxa bilən modelə göndərir.",
+    "checks": {
+      "try": "Proqramı yuxarıdakı nümunə üzərində bir dəfə işlədir. Bunun üçün Bragnanın heç bir əməliyyatı yerinə yetirilmir.",
+      "ask": "Öz sözlərinizlə tamamladığınız sorğu hazırlayır. Bragnan proqramı ondan yazır."
+    },
+    "feature": {
+      "there": "Sorğu edənlərə onun artıq istifadə oluna biləcəyini bildirir.",
+      "accept": "Onu buradakı hər kəs üçün işə salır və sorğu edənlərə bildirir."
+    },
+    "fingerprint": "Bu serveri müəyyən edən işarəni oxuyur ki, onu serverin öz tərəfində göstərdiyi ilə müqayisə edəsiniz.",
+    "skill": {
+      "refuse": "Bacarıq bugünkü mətnini saxlayır və bu təklif yox olur.",
+      "useNew": "Bu bacarığın sizin versiyanızı daha yeni ilə əvəz edir. Ona etdiyiniz dəyişikliklər itir.",
+      "original": "Bacarığı Bragnan ilə gəldiyi vəziyyətə qaytarır. Ona etdiyiniz dəyişikliklər itir."
+    },
+    "server": {
+      "variables": "Bu proqramın başladıqda oxuduğu dəyərlər, məsələn ünvan və ya açar.",
+      "check": "Bu serverə indi qoşulur və onun alətlərinin siyahısını yenidən oxuyur."
+    },
+    "appBack": "Əvvəlki versiyanı geri qaytarır. Onun nə etmək üçün sorğu verdiyi əvvəlcə göstərilir.",
+    "directory": {
+      "replace": "Şirkətinizin kataloqu üçün yeni açar yaradır. Köhnəsi işləməyi dayandırır: ona yenisini verin.",
+      "revoke": "Kataloq artıq burada hesab yarada və ya bağlaya bilməz. Yaradılanlar olduğu kimi qalır.",
+      "make": "Şirkətinizin kataloqunun buraya gəlmək üçün istifadə etdiyi açarı yaradır. O, bir dəfə göstərilir."
+    },
+    "signIn": "Bu avtomatlaşdırmaya seyfinizdəki giriş məlumatı ilə bir sayta özü daxil olmağa imkan verir. Bragnan şifrəni heç vaxt oxumur.",
+    "takeBack": "Bragnan bunu etməzdən əvvəl sizdən yenidən soruşur.",
+    "automatic": "Sahələri boşaldır: Bragnan sonra bu serverə uyğun olanı seçir.",
+    "askTurnOn": "İnzibatçılar sizin sorğunuzu adınızla alır və sizə onların cavabı bildirilir.",
+    "run": {
+      "resume": "Sorğu dayandığı yerdən davam edir.",
+      "resumeNow": "Bu sorğu daha təcili olanın qabağa keçməsinə imkan verir. Bu, onun indi, daha təcili olanın yanında davam etməsini təmin edir.",
+      "pause": "Bragnan cari addımın sonunda dayanır və nə vaxt davam etməli olduğunuzu deməyinizi gözləyir."
+    },
+    "repairView": {
+      "assistant": "Bragnana nəyin səhv getdiyini göndərir ki, bu görünüşü düzəltsin.",
+      "other": "Bunun təmir olunduğu ekranı açır."
+    },
+    "tryBrowser": "Bu brauzerdə boş səhifə açır ki, onun başladığını və saytların ondan nə gördüyünü görəsiniz."
+  },
   "selfCheck": {
     "title": "Cavab verməzdən əvvəl yoxlayın",
     "hint": "Bragnan cavabını bənd-bənd nəzərdən keçirir və siz onu görməzdən əvvəl düzəldir. Daha yavaşdır və daha baha başa gəlir.",
