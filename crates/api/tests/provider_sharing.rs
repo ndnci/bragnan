@@ -419,7 +419,9 @@ async fn openrouter_is_told_of_the_project_until_it_is_turned_off() {
     let (_db, ada, bob) = instance().await;
     let new = |more: Value| {
         let mut body = json!({ "kind": "openrouter", "api_key": "sk-or-test", "skip_test": true });
-        body.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        body.as_object_mut()
+            .unwrap()
+            .extend(more.as_object().unwrap().clone());
         body
     };
     let said_nothing = ada.add(new(json!({ "shared": true }))).await;

@@ -133,7 +133,8 @@ async fn provider(db: &Db, admin: Scope, base: &str, path: &str) -> Uuid {
             default_model: Some("m".into()),
             shared: true,
             allow_private: true,
-        names_app: None,},
+            names_app: None,
+        },
     )
     .await
     .unwrap();

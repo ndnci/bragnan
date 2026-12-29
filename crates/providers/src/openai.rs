@@ -845,7 +845,12 @@ mod tests {
         let (names, h) = sent(ProviderKind::Openrouter, true, site);
         assert_eq!(
             names,
-            ["authorization", "referer", "x-openrouter-categories", "x-openrouter-title"]
+            [
+                "authorization",
+                "referer",
+                "x-openrouter-categories",
+                "x-openrouter-title"
+            ]
         );
         assert_eq!(h["referer"], "https://project.example");
         assert_eq!(h["x-openrouter-title"], "Bragnan");

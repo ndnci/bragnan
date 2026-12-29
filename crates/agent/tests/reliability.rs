@@ -161,7 +161,8 @@ impl World {
                 default_model: Some("m".into()),
                 shared: true,
                 allow_private: true,
-            names_app: None,},
+                names_app: None,
+            },
         )
         .await
         .unwrap();

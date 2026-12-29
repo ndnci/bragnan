@@ -70,7 +70,8 @@ async fn provider(db: &Db, me: Scope, label: &str) -> Uuid {
         default_model: Some("lab/some".into()),
         shared: true,
         allow_private: false,
-    names_app: None,};
+        names_app: None,
+    };
     let row = providers::create(&mut tx, &env(), me, Mode::Production, new)
         .await
         .unwrap();

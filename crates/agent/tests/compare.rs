@@ -43,7 +43,8 @@ async fn models(db: &Db, admin: Scope, names: &[&str]) -> Vec<(Uuid, String)> {
             default_model: Some((*name).into()),
             shared: true,
             allow_private: true,
-        names_app: None,};
+            names_app: None,
+        };
         let row = providers::create(&mut tx, &env(), admin, Mode::Production, new)
             .await
             .unwrap();

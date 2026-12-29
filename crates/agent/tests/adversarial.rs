@@ -83,7 +83,8 @@ async fn use_model(db: &Db, scope: Scope, base: &str) {
             default_model: Some("hostile".into()),
             shared: true,
             allow_private: true,
-        names_app: None,},
+            names_app: None,
+        },
     )
     .await
     .unwrap();
