@@ -829,6 +829,7 @@ function AddProvider({
               error={errors.api_key}
             />
           )}
+
           {entry.kind === "openrouter" && <NamesApp explained on={namesApp} onChange={setNamesApp} />}
           {isAdmin ? (
             <>

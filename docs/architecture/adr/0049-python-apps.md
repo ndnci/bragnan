@@ -39,7 +39,7 @@ fix, like `Invalid`. Other exceptions are failures, reported with their line in 
 A manifest's `script` may be a `.py` file. Packages and drafts accept `.py` files.
 
 ### Pinned, reproducible, downloaded
-- `scripts/python-runtime.sh` builds the runtime in a pinned image (Rust 1.100.1, amd64, by
+- `scripts/python-runtime.sh` builds the runtime in a pinned image (Rust 1.101.0, amd64, by
   digest), at fixed paths. Three things make the build give the same bytes every time:
   - **Freezer order.** RustPython 0.6.0 writes the frozen standard library and some generated
     code in a `HashMap`'s order. A vendored copy of `rustpython-derive-impl` sorts it

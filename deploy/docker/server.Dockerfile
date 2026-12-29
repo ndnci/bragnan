@@ -12,7 +12,7 @@
 #   --build-arg BRAGNAN_DEFAULT_APP_REGISTRY_URL=https://... \
 #   --build-arg BRAGNAN_DEFAULT_APP_REGISTRY_PUBLIC_KEY=<base64 Ed25519 key>
 
-ARG RUST_IMAGE=rust:1.100.1-trixie
+ARG RUST_IMAGE=rust:1.101.0-trixie
 ARG RUNTIME_IMAGE=debian:trixie-slim
 ARG FEATURES="local-embeddings"
 # The profile of Cargo.toml the programs are compiled with: `release` for every published image.
