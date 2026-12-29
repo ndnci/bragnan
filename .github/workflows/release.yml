@@ -6,6 +6,8 @@
 # images. Once the release is out, this workflow starts docs.yml on main, so the documentation
 # shows the new version: a docs build started by the release commit itself can run before the
 # tag exists and keep showing the previous one.
+# The Android app follows by itself, once it is built, signed and tried (ADR-0246): nothing waits for it, and
+# a release is whole without it.
 # It can also be run by hand for an existing tag, e.g. to redo a release whose first run failed.
 # It publishes only once the full run of the tagged commit has passed (checked.yml, ADR-0131).
 name: Release
@@ -44,6 +46,38 @@ jobs:
     uses: ./.github/workflows/desktop.yml
     with:
       ref: ${{ inputs.tag || github.ref_name }}
+
+  phone:
+    uses: ./.github/workflows/mobile.yml
+    with:
+      ref: ${{ inputs.tag || github.ref_name }}
+      signed: true
+    secrets:
+      BRAGNAN_ANDROID_KEYSTORE: ${{ secrets.BRAGNAN_ANDROID_KEYSTORE }}
+      BRAGNAN_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.BRAGNAN_ANDROID_KEYSTORE_PASSWORD }}
+
+  phone-file:
+    name: The Android app, in the release
+    needs: [release, phone]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: phone-release-android
+      - run: |
+          mv app-release.apk bragnan-android.apk
+          sha256sum bragnan-android.apk | tee bragnan-android.apk.sha256
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: bragnan-android.apk
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" bragnan-android.apk bragnan-android.apk.sha256 --clobber -R "$GITHUB_REPOSITORY"
 
   release:
     needs: [checked, terminal, desktop]

@@ -44,12 +44,14 @@ anull
 anythingllm
 Aoede
 apikey
+apksigner
 appdb
 appendonly
 appex
 appwidget
 appleid
 aresample
+armeabi
 asimd
 askable
 aspf

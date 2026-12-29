@@ -139,10 +139,13 @@ An instance installed before updates with \`install.sh update --version $version
 directory, which takes a backup first. Images: \`ghcr.io/$owner/bragnan:$version\` (all in one),
 \`ghcr.io/$owner/bragnan-server:$version\` and \`ghcr.io/$owner/bragnan-web:$version\`
 (linux/amd64 and linux/arm64), with the sandbox and voice images beside them.
+
+On an Android phone: [bragnan-android.apk]($server/$repository/releases/download/$tag/bragnan-android.apk), added here a few
+minutes after the rest ([how to install it]($server/$repository/blob/$tag/docs/operations/mobile.md#installing-the-app)).
 $docs_line
 ## Check the files
 
-Every file of this release is listed in \`SHA256SUMS\`. That list is signed with Sigstore, and each
+Every file of this release but the Android app is listed in \`SHA256SUMS\`. That list is signed with Sigstore, and each
 file has a build provenance attestation from the workflow that built it (the image signatures
 need cosign 3 or newer):
 
@@ -151,6 +154,7 @@ cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \\
   --certificate-identity "$server/$repository/.github/workflows/release.yml@refs/tags/$tag" \\
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 gh attestation verify install.sh --repo $repository
+gh attestation verify bragnan-android.apk --repo $repository
 cosign verify ghcr.io/$owner/bragnan-server:$version \\
   --certificate-identity "$server/$repository/.github/workflows/images.yml@refs/tags/$tag" \\
   --certificate-oidc-issuer https://token.actions.githubusercontent.com

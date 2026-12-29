@@ -1,6 +1,6 @@
 # ADR-0129: A demo inside the phone app, and its official builds
 
-- Status: accepted
+- Status: accepted (the Android file, its key and the build number: [ADR-0246](0246-the-android-app-in-each-release.md))
 - Date: 2026-12-23
 
 ## Context
