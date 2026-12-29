@@ -304,6 +304,14 @@ It checks the `.sha256`, decrypts, shows the date and version of the backup, and
    `secrets/master.key.before-restore-<time>` if they differ;
 6. starts everything and waits for the health checks.
 
+A copy saved by [the app for computers](../guide/desktop.md#install-bragnan-itself-on-this-computer) holds a backup and the key of its vault. On a new
+installation of the same version, put both in place, then restore the backup it holds:
+
+```sh
+sudo tar -C /opt/bragnan -xpf bragnan-copy-2027-01-10.tar
+sudo sh -c 'cd /opt/bragnan && ./install.sh restore "$(ls -t backups/bragnan-*.tar | head -n 1)"'
+```
+
 If the restore fails, the current database is left as it was and Bragnan starts again. If Bragnan does not
 start with the backup, the database, the files and the master key of before come back by themselves. A
 backup made by a newer version is refused before anything changes: update Bragnan first.

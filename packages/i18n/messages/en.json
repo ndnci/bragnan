@@ -6529,7 +6529,13 @@
     "allowsAgents": "{count, plural, one {# coding agent} other {# coding agents}}",
     "codingAgent": "Give work to {name}",
     "commandsAsked": "you are asked before each of its commands",
-    "commandsAlone": "it starts commands by itself"
+    "commandsAlone": "it starts commands by itself",
+    "here": {
+      "badge": "This computer",
+      "info": "You are on it: the Bragnan app is installed here and connected.",
+      "already": "The Bragnan app is already on this computer, connected as “{name}”. What follows is for another one.",
+      "alreadyUnnamed": "The Bragnan app is already on this computer, and connected. What follows is for another one."
+    }
   },
   "people": {
     "forMe": "Invitations for you",

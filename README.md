@@ -86,7 +86,7 @@ docker exec -it bragnan bragnan admin create --email you@example.org --name "You
 
 Then open `http://localhost:3000`. See [All in one container](docs/operations/all-in-one.md).
 
-**On your own PC**, with no server to rent: [Windows](docs/operations/install-windows.md),
+**On your own PC**, with no server to rent and no command to type: [the app for computers](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) installs it. Or by hand: [Windows](docs/operations/install-windows.md),
 [Mac](docs/operations/install-mac.md) or [Linux](docs/operations/install-linux.md).
 
 **On a server, with your domain and HTTPS:**

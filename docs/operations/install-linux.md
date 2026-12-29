@@ -19,6 +19,11 @@ Your Bragnan can live on your own computer, with no server to rent. The installe
 - **Your computer**: 4 GB of memory and 10 GB free, on an Intel, AMD or ARM processor.
 - **Nobody else reaches it** unless you ask for it: its address opens on this computer only.
 
+## With the app
+
+[The app for computers](../guide/desktop.md#install-it) can do all of what follows without a command: open it, choose **Install Bragnan on this computer**, tick
+what you want, and press **Install**. Your system asks for your password. It is the same installer, and you can go on with its commands afterwards.
+
 ## Everything, with the installer
 
 ```sh

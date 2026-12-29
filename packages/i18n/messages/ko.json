@@ -6529,7 +6529,13 @@
     "allowsAgents": "{count, plural, one {코딩 에이전트 #개} other {코딩 에이전트 #개}}",
     "codingAgent": "{name}에게 작업 할당",
     "commandsAsked": "각 명령어 실행 전에 사용자에게 확인 요청",
-    "commandsAlone": "명령어를 자체적으로 실행"
+    "commandsAlone": "명령어를 자체적으로 실행",
+    "here": {
+      "badge": "이 컴퓨터",
+      "info": "현재 이 컴퓨터를 사용 중입니다: Bragnan 앱이 여기에 설치되어 연결되어 있습니다.",
+      "already": "Bragnan 앱이 이미 이 컴퓨터에 설치되어 “{name}”으로 연결되어 있습니다. 다음 내용은 다른 컴퓨터에 대한 것입니다.",
+      "alreadyUnnamed": "Bragnan 앱이 이미 이 컴퓨터에 설치되어 연결되어 있습니다. 다음 내용은 다른 컴퓨터에 대한 것입니다."
+    }
   },
   "people": {
     "forMe": "나를 위한 초대",

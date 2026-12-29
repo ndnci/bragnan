@@ -6,11 +6,15 @@ export type Look = {
   locale: string;
   texts: Texts;
   version: string;
+  here: Here;
+  /** The Bragnan of this computer is not among the instances. */
+  apart: boolean;
   /** A later version is out. */
   newer: string | null;
-  instances: { id: string; host: string }[];
+  /** `own`: the one of this computer. */
+  instances: { id: string; host: string; own: boolean }[];
   /** The browser is open on this one. */
-  waiting: { host: string; page: string } | null;
+  waiting: { host: string; address: string; page: string } | null;
   /** A link that nobody here asked for. */
   offered: { host: string; fingerprint: string | null } | null;
   /** Just connected: whether it may also work on this computer is asked. */
@@ -38,11 +42,48 @@ export type Look = {
   types: boolean;
 };
 
+/** What to install with Bragnan on this computer. */
+export type Choices = Record<"search" | "programs" | "meaning" | "voice" | "count", boolean>;
+
+/** Bragnan itself on this computer (src-tauri/src/here). */
+export type Here = {
+  system: "windows" | "mac" | "linux";
+  now:
+    | { is: "none" | "restart" | "account" | "starting" | "running" | "stopped" }
+    | { is: "copying" | "opening" | "removing" }
+    | { is: "installing"; part: string; parts: string[] }
+    | { is: "failed"; why: string; said: string | null };
+  /** Where this app and the browsers of this computer find it. */
+  address: string;
+  /** The address for the person's other devices. */
+  outside: string | null;
+  choices: Choices;
+  /** Where the last copy is. */
+  copy: string | null;
+  said: string | null;
+  /** What no browser opened: the person opens it. */
+  page: string | null;
+};
+
+export type Needs = {
+  /** Null when this computer does not say it. */
+  memory_gb: number | null;
+  free_gb: number | null;
+  least_free_gb: number;
+  good_memory_gb: number;
+  little_memory: boolean;
+  why_not: string | null;
+};
+
 export type Keys = { all: string[]; state: "works" | "system" | "taken" | "missing" | "off" };
 
 /** What the page asks about: an error of one question is not left under the next. */
 export const about = ({ offered, waiting }: Pick<Look, "offered" | "waiting">): string =>
   offered ? `offered ${offered.host} ${offered.fingerprint}` : waiting ? `waiting ${waiting.host}` : "";
+
+/** It is being installed, or waits for its first account. */
+export const beingMade = (now: Here["now"]): boolean =>
+  ["installing", "restart", "failed", "account"].includes(now.is);
 
 /** The text at `path`, its values in their places. */
 export function say(texts: Texts, path: string, values: Record<string, string> = {}): string {

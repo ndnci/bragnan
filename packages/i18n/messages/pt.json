@@ -6529,7 +6529,13 @@
     "allowsAgents": "{count, plural, one {# agente de codificação} other {# agentes de codificação}}",
     "codingAgent": "Dar trabalho a {name}",
     "commandsAsked": "É consultado antes de cada um dos seus comandos.",
-    "commandsAlone": "ele inicia comandos por conta própria"
+    "commandsAlone": "ele inicia comandos por conta própria",
+    "here": {
+      "badge": "Este computador",
+      "info": "Está neste computador: a aplicação Bragnan está instalada aqui e ligada.",
+      "already": "A aplicação Bragnan já está neste computador, ligada como “{name}”. O que segue é para outro computador.",
+      "alreadyUnnamed": "A aplicação Bragnan já está neste computador e ligada. O que segue é para outro computador."
+    }
   },
   "people": {
     "forMe": "Convites para si",

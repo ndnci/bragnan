@@ -72,6 +72,7 @@ AUTHENTICATIONFAILED
 authori
 Authserv
 autofilter
+automount
 Autonoe
 autopush
 autorename
@@ -353,6 +354,7 @@ hrefs
 hsts
 httpdate
 huggingface
+HYPERV
 Iapetus
 ical
 iconbtn
@@ -599,6 +601,7 @@ plutil
 posteo
 Posteo
 Powens
+poweroff
 PPMT
 prejoin
 preopened

@@ -29,6 +29,39 @@ system, so you may be warned:
 - **Ubuntu**'s App Center says “Potentially unsafe” and “unknown publisher” of any `.deb` that does not come from
   its store, whoever made it. Press **Install** if you took the file from the links above.
 
+## Install Bragnan itself on this computer
+
+No Bragnan yet, and no server? The app installs one here, with your data on this computer. You type no command.
+
+1. Open the app and choose **Install Bragnan on this computer**.
+2. It says what this computer has and what is needed. Tick the parts you want: search on the web, programs and a browser, memory that finds by meaning, voice.
+3. Press **Install**. It takes 10 to 30 minutes, depending on your connection. You can close the window meanwhile.
+4. Your browser opens to make your account. This computer is then connected by itself.
+
+| Computer | Where Bragnan lives | What you are asked |
+|---|---|---|
+| Windows 11, or 10 from version 2004 | a small Linux of its own that Windows runs, apart from your files | the agreement of an administrator, and one restart, if this part of Windows was off |
+| Mac, **on trial** | a small Linux machine of its own | nothing |
+| Linux | this system, with Docker | your password |
+
+**Bragnan answers while the computer is on.** Asleep or turned off, it answers nobody, not even on your phone. On Windows and on a Mac, the app keeps it on: it
+starts with your session, and **Quit Bragnan** turns both off, after telling you.
+
+The window **Connections and options** then has **Bragnan on this computer**:
+
+- **Open it in my browser**, if you prefer it to the window of the app. Its address, `http://localhost:4242`, opens on this computer only: nothing of it goes
+  through the internet. If another program uses that number, the app takes the next free one.
+- **Open it on my phone** gives it an address that your own devices reach, with [Tailscale](../operations/way-in.md). You need a Tailscale account, and its app
+  on your phone and on this computer.
+- **Save a copy** writes everything it holds in one file among your documents. The key of your vault is in it: keep it in a safe place. It holds a backup
+  and that key, which [restoring](../operations/install.md#restoring) asks for.
+- **Remove Bragnan from this computer** asks first. On Windows and on a Mac, all it holds is deleted. On Linux your data stays, and
+  [the guide](../operations/install-linux.md) says how to delete it. Install it again from the app and you find everything as it was.
+
+Updates and backups are in Bragnan, in **Administration → Updates** and **Administration → Backups**, as on a server.
+
+If it stops, the window shows the exact reason. **Try again** goes on from there, and **Show everything it said** opens the whole log.
+
 ## Connect it
 
 1. Open the app and type the address of your Bragnan, the one you type in your browser.
@@ -117,7 +150,8 @@ Open **Connections and options** in the menu of the icon by the clock, then **Un
 2. signs this computer out of each Bragnan it was connected to;
 3. deletes its keys, its options, what its windows kept and the list of what your assistant did here.
 
-Nothing is deleted on your Bragnan. If you say no to your system, nothing changes.
+Nothing is deleted on your Bragnan. One that is [on this computer](#install-bragnan-itself-on-this-computer) stays there too, turned off, with all it holds: remove
+it first if you do not want it any more. If you say no to your system, nothing changes.
 
 Without the app, `sudo apt remove bragnan` (or `sudo dnf remove bragnan`) removes the program only. What it kept is in
 `~/.local/share/com.bragnan.desktop` and `~/.config/com.bragnan.desktop`; sign this computer out in **My Bragnan → Devices**.

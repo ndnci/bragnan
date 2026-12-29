@@ -14,6 +14,9 @@ on:
       - "apps/desktop/**"
       - "crates/paired/**"
       - "packages/i18n/messages/desktop/**"
+      # Both are inside the app, which installs Bragnan with them (ADR-0231).
+      - "deploy/install/install.sh"
+      - "deploy/vm/lima.lock"
       - ".github/workflows/desktop.yml"
 
 permissions:

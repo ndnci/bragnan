@@ -34,6 +34,7 @@ import {
 import { confirmAction } from "@/lib/confirm";
 import { errorMessage } from "@/lib/errors";
 import { usePanelRoute, useUi } from "@/lib/store";
+import { useThisComputer } from "@/lib/thisComputer";
 import { useRelativeTime } from "@/lib/time";
 import { DisabledReason, GuideLink, InfoBadge } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
@@ -67,6 +68,7 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
   const allowed = useCan("connect");
   const all = useComputers();
   const sessions = useSessions();
+  const here = useThisComputer()?.id;
   const [adding, setAdding] = useState(false);
 
   if (all.isPending) return <PanelSkeleton />;
@@ -110,6 +112,7 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
                     </span>
                     <span className="block text-xs text-muted">{onALine(c.rights, t)}</span>
                   </span>
+                  {here && c.device_id === here && <Here />}
                   <State computer={c} />
                   <IconChevronRight size={16} className="shrink-0 text-muted" aria-hidden="true" />
                 </button>
@@ -128,9 +131,12 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
                   <span className="min-w-0 text-sm font-medium [overflow-wrap:anywhere]">
                     {s.device_name ?? t("unnamed")}
                   </span>
-                  <InfoBadge info={t("off.stateInfo")} variant="light" color="gray" className="shrink-0">
-                    {t("off.state")}
-                  </InfoBadge>
+                  <span className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                    {s.id === here && <Here />}
+                    <InfoBadge info={t("off.stateInfo")} variant="light" color="gray">
+                      {t("off.state")}
+                    </InfoBadge>
+                  </span>
                 </span>
                 <span className="mt-0.5 block text-xs text-muted">{t("off.how")}</span>
               </span>
@@ -142,6 +148,16 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
       <GuideLink page="docs/guide/computers" />
       <Connect opened={adding} onClose={() => setAdding(false)} />
     </Card>
+  );
+}
+
+/** The computer this page is on: nothing is left to download for it. */
+function Here() {
+  const t = useTranslations("computers.here");
+  return (
+    <InfoBadge info={t("info")} variant="light" className="shrink-0">
+      {t("badge")}
+    </InfoBadge>
   );
 }
 
@@ -445,6 +461,7 @@ function Ways({ onCancel, onCreated }: { onCancel: () => void; onCreated: (c: Ne
   const [way, setWay] = useState<Way>("desktop");
   const [label, setLabel] = useState("");
   const browsers = useOffered("your_browser");
+  const here = useThisComputer();
   const submit = (e: FormEvent) => {
     e.preventDefault();
     create.mutate({ kind: "computer", label: label.trim() || null }, { onSuccess: onCreated });
@@ -458,6 +475,11 @@ function Ways({ onCancel, onCreated }: { onCancel: () => void; onCreated: (c: Ne
         aria-label={t("way")}
         data={(["desktop", "terminal", "browser"] as const).map((w) => ({ value: w, label: t(`ways.${w}`) }))}
       />
+      {way === "desktop" && here && (
+        <Alert variant="light" color="teal">
+          {here.device_name ? t("here.already", { name: here.device_name }) : t("here.alreadyUnnamed")}
+        </Alert>
+      )}
       <p className="m-0 text-sm text-ink">{t(`waysHelp.${way}`)}</p>
       {way === "browser" && !browsers && <Alert color="yellow">{t("browserOff")}</Alert>}
       <GuideLink page={GUIDES[way]} />

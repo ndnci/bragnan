@@ -31,6 +31,9 @@ For the sites you use in your browser, and nothing else of the computer, see [Yo
 Connecting the app opens your Bragnan on that computer, and allows nothing else. Until you say yes, **My Bragnan → My computers** shows the
 computer as **Not turned on**.
 
+The computer you are looking from has the mark **This computer** in that list, in the app's own window and in the browser that connected
+the app: you see at once that there is nothing left to install there. Only that browser keeps it in mind.
+
 ### Without a window
 
 In **My Bragnan → My computers → Connect a computer**, choose **Without a window** and create a code. On the

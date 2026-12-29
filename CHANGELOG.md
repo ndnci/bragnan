@@ -6,36 +6,18 @@ its Conventional Commits.
 
 ## Unreleased
 
-### Reporting an offensive answer
-- **On the phone, a flag under each answer reports it to who publishes the app**: a reason, a comment and the text of the answer if you want. All
-  that is sent is shown first, and nothing says who you are or which instance you use. A build of your own gives its own address.
-  ([Build variables](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md))
+### Answers and a home screen that can be read
+- **Fixed:** in a window of medium width, a long answer covered half of the lines above it, "Worked for 5 minutes" and "What it shared on the way".
 
-### The Android app, to download
-- **Each version now has the Android app as a file on GitHub**, `bragnan-android.apk`, for who does not use Google Play. It is always signed with the same
-  key, so the next one installs over it and your phone stays paired.
-  ([Installing the app](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md#installing-the-app))
+## 0.26.0 — 2026-12-29
 
-### Automations that end their work
-- **An automation and your morning brief no longer stop at the limits of one request**: they go on by themselves, as often as the instance allows. Your
-  budgets still stop them. **Go past the limits of one request**, in their settings, turns it off.
-  ([Past the limits](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#past-the-limits-of-one-request))
-- **When one is stopped all the same, you get what it found**, why it stopped, and a button to its request to ask for the rest. It was a single
-  sentence in English. The history says which limit it was.
-- **The history of an automation is a list, no longer a wide table.** On a phone, its buttons were outside of the screen.
-- **Fixed:** the messages of Bragnan showed `##` and `**` in Telegram, in the other chat apps and in the inbox. They have their titles, lists and links now;
-  an email, a digest and a push have the words alone.
-- **Fixed:** a message of an automation no longer says its name twice, and one that failed, that spent its budget or that is on hold says so in a sentence
-  instead of a code.
-
-### Answering in your own words
-- **When Bragnan waits for you, write what you want instead of pressing a button.** What waits is not done, its card goes, and the request goes on with your
-  message, on the web, on your phone, in the terminal (`m`) and in the chat apps. A message never allows anything, not even "yes": only the button does.
-  ([Answering in your own words](https://github.com/ndnci/bragnan/blob/main/docs/guide/autonomy.md#answering-in-your-own-words))
-- **What you write while Bragnan works stays in sight**, at its place among what it did. It was kept, and shown nowhere.
-- **Fixed:** on the phone, what waited for your answer could stay hidden under the steps of the request. It now comes into sight by itself, and "Waiting for
-  your answer" leads back to it.
-- **Fixed:** when a request stopped before its end, the phone app did not show the answers it offers to go on. They are buttons there too now.
+### Bragnan on your own computer
+- **The app for computers installs Bragnan on your PC**, with no server and no command: open it, choose **Install Bragnan on this computer**, tick what you want.
+  On Windows it prepares the Linux it needs, goes on by itself after the restart, and keeps Bragnan on while the PC is. On Linux it asks for your password
+  once. On a Mac it is on trial. ([Bragnan on your computer](https://github.com/ndnci/bragnan/blob/main/docs/guide/desktop.md#install-bragnan-itself-on-this-computer))
+- From the same window: an address for your phone through Tailscale, a copy of everything in one file, and a clean removal.
+- **My computers marks the one you are on**, and says when the app is there already instead of proposing to download it again.
+- **The installer for Windows speaks your language**, 21 of the 22 of Bragnan (English in Azerbaijani, which it does not know), and has its colours.
 
 ### Bragnan on your phone, from the browser
 - **Bragnan opens without a connection.** Added to the home screen of your phone, it now opens at once from the device, and shows what it kept: your
@@ -62,6 +44,38 @@ its Conventional Commits.
   Press it to read what it is for and what Bragnan understood of your request.
 - **What a request shared on the way folds away once it is over**, under its name, as its work does: the answer has the room.
 
+### Shorter menus, and features you choose
+- **The menus are much shorter.** What goes together is now one entry with pages of its own, for example storage and online drives. My Bragnan goes from 31 entries to 18, and
+  Administration from 27 to 12. Every link you kept still works.
+- **What is off is no longer in the menus.** Training, GitHub, local models, science kits, ways out, virtual cards, single sign-on and roles of your
+  own each have a switch in **Administration → Features**, and are off on a new instance. If you already use one, it stays on.
+- **My Bragnan has a Features page too.** Everybody sees what this Bragnan can do, hides what they do not use from their own menus, and asks
+  the administrators to turn something on or off, with a reason.
+  ([Features](https://github.com/ndnci/bragnan/blob/main/docs/guide/choosing-features.md))
+- **Search with Bragnan.** You do not know what a thing is called? In the search (Ctrl K), say it in your own words: Bragnan looks in the screens, the settings
+  and what you have, and gives you links.
+
+### Automations that end their work
+- **An automation and your morning brief no longer stop at the limits of one request**: they go on by themselves, as often as the instance allows. Your
+  budgets still stop them. **Go past the limits of one request**, in their settings, turns it off.
+  ([Past the limits](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#past-the-limits-of-one-request))
+- **When one is stopped all the same, you get what it found**, why it stopped, and a button to its request to ask for the rest. It was a single
+  sentence in English. The history says which limit it was.
+- **The history of an automation is a list, no longer a wide table.** On a phone, its buttons were outside of the screen.
+- **Fixed:** the messages of Bragnan showed `##` and `**` in Telegram, in the other chat apps and in the inbox. They have their titles, lists and links now;
+  an email, a digest and a push have the words alone.
+- **Fixed:** a message of an automation no longer says its name twice, and one that failed, that spent its budget or that is on hold says so in a sentence
+  instead of a code.
+
+### Answering in your own words
+- **When Bragnan waits for you, write what you want instead of pressing a button.** What waits is not done, its card goes, and the request goes on with your
+  message, on the web, on your phone, in the terminal (`m`) and in the chat apps. A message never allows anything, not even "yes": only the button does.
+  ([Answering in your own words](https://github.com/ndnci/bragnan/blob/main/docs/guide/autonomy.md#answering-in-your-own-words))
+- **What you write while Bragnan works stays in sight**, at its place among what it did. It was kept, and shown nowhere.
+- **Fixed:** on the phone, what waited for your answer could stay hidden under the steps of the request. It now comes into sight by itself, and "Waiting for
+  your answer" leads back to it.
+- **Fixed:** when a request stopped before its end, the phone app did not show the answers it offers to go on. They are buttons there too now.
+
 ### The phone app works like the web app
 - **One button with its choices instead of a wall of buttons.** Allowing an action, sending a message another way, copying an answer or proposing a
   change use the same drop-downs, icons and quiet refusals as Bragnan in a browser on a phone.
@@ -70,9 +84,10 @@ its Conventional Commits.
   search, favorites, the trash and new folders. **Inbox**: icons, unread in bold, and what each message is about opens with a press.
 - **Backups, ways out, tables, comments, memory and imports** follow the same layout as on the web.
 
-### Understanding what a button does
-- **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More
-  than a hundred of them, from memory to domains, storage, models and goals.
+### The Android app, to download
+- **Each version now has the Android app as a file on GitHub**, `bragnan-android.apk`, for who does not use Google Play. It is always signed with the same
+  key, so the next one installs over it and your phone stays paired.
+  ([Installing the app](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md#installing-the-app))
 
 ### Moving in from another assistant
 - **Bragnan proposes what it can do itself.** Your other assistant used a calendar elsewhere, Notion, a to-do service or keys written in a file: under
@@ -89,17 +104,17 @@ its Conventional Commits.
 - **Give a page a file while you drive.** When a site asks for a photo, a video or a document, the live view says which site wants it, and you choose it on your
   device or in your Files, 1 GB at most. It goes to that site, and is kept nowhere else. ([The browser](https://github.com/ndnci/bragnan/blob/main/docs/operations/sandbox.md))
 - **Paste in the page**, a text of any length or files, or drop files on it. Pasting did nothing before.
+- **Fixed:** in the browser extension, two choices made quickly for one site (what your assistant may do there, then where it asks you) could reach Bragnan in the
+  wrong order, and My computers went on showing the older one. They are now sent one after the other, and again when one does not arrive.
 
-### Shorter menus, and features you choose
-- **The menus are much shorter.** What goes together is now one entry with pages of its own, for example storage and online drives. My Bragnan goes from 31 entries to 18, and
-  Administration from 27 to 12. Every link you kept still works.
-- **What is off is no longer in the menus.** Training, GitHub, local models, science kits, ways out, virtual cards, single sign-on and roles of your
-  own each have a switch in **Administration → Features**, and are off on a new instance. If you already use one, it stays on.
-- **My Bragnan has a Features page too.** Everybody sees what this Bragnan can do, hides what they do not use from their own menus, and asks
-  the administrators to turn something on or off, with a reason.
-  ([Features](https://github.com/ndnci/bragnan/blob/main/docs/guide/choosing-features.md))
-- **Search with Bragnan.** You do not know what a thing is called? In the search (Ctrl K), say it in your own words: Bragnan looks in the screens, the settings
-  and what you have, and gives you links.
+### Understanding what a button does
+- **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More
+  than a hundred of them, from memory to domains, storage, models and goals.
+
+### Reporting an offensive answer
+- **On the phone, a flag under each answer reports it to who publishes the app**: a reason, a comment and the text of the answer if you want. All
+  that is sent is shown first, and nothing says who you are or which instance you use. A build of your own gives its own address.
+  ([Build variables](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md))
 
 ## 0.25.0 — 2026-12-29
 
