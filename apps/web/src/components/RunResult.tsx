@@ -7,6 +7,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { shownLines } from "@bragnan/client/work";
 import type { Schemas } from "@bragnan/sdk";
 import { createPortal } from "react-dom";
 import { isCut, useVoiceSettings, useWholeQuestion } from "@/lib/api";
@@ -23,6 +24,7 @@ import { AtLimit, Reports, WentOn } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
 import { TopicNote } from "./run/TopicNote";
+import { WorkLog } from "./run/WorkLog";
 import { AnswerBody, isAnswered } from "./answer/AnswerBody";
 import { Asked } from "./thread/Asked";
 import { FirstNote } from "./thread/FirstNote";
@@ -231,10 +233,12 @@ export function RunResult({
   const canMakeApp = useMemo(() => done && canBeApp(text), [done, text]);
   const [making, setMaking] = useState(false);
   const answered = isAnswered(view);
+  // What it does on the way is read as its answer is: on a phone, the sphere makes room for it.
+  const toRead = answered || (!done && shownLines(view.work, steps).length > 0);
   useLayoutEffect(() => {
-    onReading(answered);
+    onReading(toRead);
     return () => onReading(false);
-  }, [answered, onReading]);
+  }, [toRead, onReading]);
   const projected = !quiet && !reading && (
     <Hologram
       view={view}
@@ -333,6 +337,7 @@ export function RunResult({
         {flat && projected}
         {reading && !full && <Waiting />}
         {!reading && !(done && answered) && (stepsAt ? createPortal(ongoing, stepsAt) : ongoing)}
+        {!reading && !full && <WorkLog view={view} />}
         {!thread && <AtLimit runId={runId} view={view} />}
         <WentOn view={view} />
         <Reports view={view} />
@@ -340,6 +345,7 @@ export function RunResult({
           <AnswerCard
             runId={runId}
             stages={stages}
+            work={<WorkLog view={view} />}
             done={done}
             reading={reading}
             writing={view.writing}

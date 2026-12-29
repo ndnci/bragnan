@@ -6590,6 +6590,45 @@ export function useRunBrowser(runId: string, enabled = true) {
   });
 }
 
+export type LinkPreview = Schemas["LinkPreviewDto"];
+
+/** What a link in the answer of a request leads to: null when there is nothing to tell (ADR-0235). */
+const linkPreview = (runId: string, url: string) => ({
+  queryKey: ["runs", runId, "link", url] as const,
+  queryFn: async (): Promise<LinkPreview | null> => {
+    try {
+      return await unwrap(
+        api.GET("/api/v1/runs/{id}/link", { params: { path: { id: runId }, query: { url } } }),
+      );
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 404) return null;
+      throw err;
+    }
+  },
+  // The server read the page once, and keeps what it said.
+  staleTime: Infinity,
+  retry: false,
+});
+
+export function useLinkPreview(runId: string, url: string) {
+  return useQuery(linkPreview(runId, url));
+}
+
+export function useLinkPreviews(runId: string, urls: string[], enabled: boolean) {
+  return useQueries({ queries: urls.map((url) => ({ ...linkPreview(runId, url), enabled })) });
+}
+
+export type RunSource = Schemas["SourceDto"];
+
+/** The pages a request opened, then the other results of its searches (ADR-0235). */
+export function useRunSources(runId: string) {
+  return useQuery({
+    queryKey: ["runs", runId, "sources"] as const,
+    queryFn: () => unwrap(api.GET("/api/v1/runs/{id}/sources", { params: { path: { id: runId } } })),
+    staleTime: 30_000,
+  });
+}
+
 /** What the assistant saw last of the person's own screen, while it works on a request (ADR-0147). */
 export function useRunSight(runId: string, enabled: boolean) {
   const qc = useQueryClient();

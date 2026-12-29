@@ -365,6 +365,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 - A player of another site (ADR-0180) opens only from a closed list of platforms, on an address made here from an identifier,
   after a click, in a sandboxed frame of another origin; `frame-src` names those addresses only. A page the assistant read can
   have a link written, not a frame opened, and cannot add a server to the list: that asks an administrator for the password.
+- A preview of a link (ADR-0235) is asked for without a click, so an address made by a steered model could carry a secret out. A page is read
+  only when a search, a page or the person gave its address in the same conversation; for any other, only the home page of its
+  registrable domain is, and nothing but the name and the icon of the site is shown. It is read by the server, through the guard of the network, by
+  the way out of the person, without cookies; its words are plain text, its pictures are drawn again, and the true host is always shown.
 - A link to an answer (ADR-0158) opens a copy made when it was, never the account: no id, no file, nothing an API of
   the person says. Its token is after the `#` of the address, stored as a hash, and works for 90 days at most. The assistant cannot
   make one, and a private conversation has none.

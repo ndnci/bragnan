@@ -29441,7 +29441,7 @@
         "tags": [
           "runs"
         ],
-        "summary": "Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)\ninterleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,\nor all of it so far when `whole` is true, for a reader who comes in the middle of it. The stream ends\nafter the terminal status.",
+        "summary": "Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)\ninterleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,\nor all of it so far when `whole` is true, for a reader who comes in the middle of it. A `run.aloud` event of\nkind `said` takes what was written out of the answer: it was said before some actions. `thought.delta` events\nare pieces of what the model thinks, which `run.aloud` of kind `thought` then says whole. The stream ends\nafter the terminal status.",
         "operationId": "streamRunEvents",
         "parameters": [
           {
@@ -29669,6 +29669,56 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/link": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "What a link in the answer of a request leads to. The server reads the page once and keeps what it says of itself: the\ncaller's device never calls the site. The page is read only when a search, a page or the person gave its address in\nthe same conversation; for any other, only the home page of its site is.",
+        "operationId": "getLinkPreview",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "description": "The address of the link, as the answer has it.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkPreviewDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing to show, or previews are off",
             "content": {
               "application/json": {
                 "schema": {
@@ -30212,6 +30262,49 @@
             }
           },
           "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/sources": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Where a request looked: the pages it opened, then the other results of its searches, those of its helpers included.",
+        "operationId": "listRunSources",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SourceDto"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -55599,6 +55692,45 @@
           "url"
         ]
       },
+      "LinkPreviewDto": {
+        "type": "object",
+        "description": "What a link leads to. Everything in it was written by the site, or by the search that found it.",
+        "required": [
+          "site"
+        ],
+        "properties": {
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "picture": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Addresses to give to `getAnswerPicture`."
+          },
+          "site": {
+            "type": "string",
+            "description": "The name the site gives itself, or its host."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Missing: only its site is known, and the address of the page was not asked for."
+          }
+        }
+      },
       "LinkRequest": {
         "type": "object",
         "required": [
@@ -69713,6 +69845,36 @@
           "workspace_id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "SourceDto": {
+        "type": "object",
+        "description": "A page that a request found or opened.",
+        "required": [
+          "url",
+          "read"
+        ],
+        "properties": {
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The few words the search gave of it."
+          },
+          "read": {
+            "type": "boolean",
+            "description": "It was opened, not only found by a search."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
           }
         }
       },

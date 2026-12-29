@@ -1,0 +1,137 @@
+/* What a request does on the way to its answer (WorkLog.tsx). */
+.work-log {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 0;
+}
+/* It takes the room there is, and its last lines stay in view. */
+.work-log[data-open] {
+  min-height: 130px;
+}
+.work-log-body {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-height: 0;
+}
+.work-log-body[hidden] {
+  display: none;
+}
+.work-log-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  /* The sky goes by behind it. */
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.work-log-head:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+.work-log-head > svg {
+  transition: transform 0.2s;
+  transform: rotate(-90deg);
+}
+[dir="rtl"] .work-log-head > svg {
+  transform: rotate(90deg);
+}
+.work-log[data-open] .work-log-head > svg {
+  transform: none;
+}
+.work-log-box {
+  overflow-y: auto;
+  min-height: 0;
+  max-height: min(38dvh, 340px);
+  margin-top: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  /* The sky goes by behind it. */
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+}
+.work-log-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-inline-start: 2px solid var(--line);
+  list-style: none;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+[dir="rtl"] .work-log-lines {
+  padding: 0 14px 0 0;
+}
+.work-log-lines p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.work-log-lines li[data-kind="thought"] {
+  color: var(--muted);
+  font-size: 13px;
+}
+.work-log-lines p[data-clamped] {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.work-log-lines p[data-clamped][data-live] {
+  -webkit-line-clamp: unset;
+  max-height: none;
+}
+.work-log-lines li[data-kind="step"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+}
+.work-log-lines li[data-kind="step"] > svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--accent);
+}
+.work-log-lines li[data-kind="step"] > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.work-log-lines [data-state="failed"] {
+  color: var(--warn);
+}
+.work-log-more {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work-log-head [data-live],
+  .work-log-lines [data-state="now"] {
+    animation: work-log-live 1.8s ease-in-out infinite;
+  }
+}
+@keyframes work-log-live {
+  50% {
+    opacity: 0.55;
+  }
+}
+/* Where the page scrolls (globals.css), it is as high as it needs. */
+@media (max-width: 899px), (max-height: 700px) {
+  .run-page > .work-log {
+    flex-shrink: 0;
+  }
+}

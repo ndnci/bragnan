@@ -22,6 +22,7 @@ interface Web {
     stage: Texts;
     say: Texts;
     trap: Texts;
+    work: Texts;
   };
   composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
   requestLimits: Texts;
@@ -35,6 +36,7 @@ interface Web {
   hologram: { label: string };
   cards: Texts;
   answer: Texts & { copy: Texts; app: Texts };
+  activity: Texts & { sources: Texts };
   wake: Texts & { state: Texts };
   demo: Texts;
   errors: { demo: string; fields: Record<string, string> };
@@ -116,6 +118,7 @@ function shared() {
               none: web.answer.none,
               full: web.answer.fullScreen,
             },
+            sources: only(web.activity.sources, "title opened all"),
             thread: only(web.thread, "reading notRead again"),
             message: web.message,
             interpreter: web.interpreter,
@@ -143,6 +146,7 @@ function shared() {
               ),
               ...only(web.run.say, "queued held doing answering concluding done"),
               trap: web.run.trap,
+              work: { ...web.run.work, seconds: web.activity.seconds },
               stage: only(web.run.stage, "label understand understandAbout answer answerAbout helper state"),
             },
             atLimit: only(web.run.atLimit, "why more change conclude hint hintOwn hintCost wentOn"),

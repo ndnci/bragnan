@@ -2189,9 +2189,6 @@
       "month": "aylık",
       "total": "toplam"
     },
-    "costUnknown": "maliyet bilinmiyor",
-    "estimated": "tahmini",
-    "costNote": "Maliyet: {note}",
     "topic": "Konu: {title}",
     "topicNew": "Yeni konu: {title}",
     "memoryUsed": "{count, plural, one {# bellek kullanıldı} other {# bellek kullanıldı}}",
@@ -2345,18 +2342,20 @@
       "setting": "Bu sınırı her istek için değiştir",
       "hintAdmin": "Bir yönetici, {tab} içinde, her istek için bunu yükseltebilir.",
       "alone": "İsteklerin kendi kendine devam etmesine izin ver",
-      "wentOn": "Sistemin bir sınırına ulaştım ve kendi kendime devam ettim: {count} / {most}."
+      "wentOn": "Sistemin bir sınırına ulaştım ve kendi kendime devam ettim: {count} / {most}.",
+      "info": {
+        "more": "Bir isteğe örneğin izin verdiği kadar daha fazlası. Kaldığı yerden devam eder.",
+        "change": "Bu isteğin ne kadar harcayabileceğini ve ne kadar süre çalışabileceğini seçin. Verdiğiniz sınırlar içinde devam eder.",
+        "conclude": "Bulduklarından sonucunu yazar, yeni bir şey başlatmaz.",
+        "setting": "Örnek için sınırları açar: bir isteğin kaç adım, eylem ve token kullanabileceğini. Orada değiştirdikleriniz herkes için geçerlidir.",
+        "alone": "Bir sınıra ulaşan istek, sizi beklemek yerine kendi kendine devam eder, en fazla {most, plural, one {# kez} other {# kez}}. Her seferinde aynı miktarda daha kullanabilir, bu yüzden daha fazla maliyete yol açabilir. Bu ayarı açar: siz seçene kadar hiçbir şey değişmez."
+      }
     },
     "reports": {
       "title": "Yolda paylaştıkları"
     },
     "limits": {
       "title": "Bu isteğin sınırları",
-      "spent": "Harcanan {spent}",
-      "spentOf": "Harcanan {spent} / {budget}",
-      "spentUnknown": "Ne harcadığı henüz bilinmiyor.",
-      "worked": "Çalışılan {worked}",
-      "workedOf": "Çalışılan {worked} / {limit}",
       "research": {
         "person": "İstediğiniz derin araştırma",
         "agent": "Bragnan tarafından açılan derin araştırma: {reason}",
@@ -2373,10 +2372,17 @@
       "change": "Bütçeyi veya süreyi değiştir",
       "researchOn": "Derin araştırmayı aç",
       "researchOff": "Derin araştırmayı kapat",
-      "over": "Bu istek bitti.",
       "researchNotAllowed": "Rolünüz derin araştırma içermiyor."
     },
-    "readsPictures": "Resimleri okuyan {model} modeline geçildi"
+    "readsPictures": "Resimleri okuyan {model} modeline geçildi",
+    "work": {
+      "label": "Yol boyunca yapılanlar",
+      "worked": "{time} boyunca çalıştı",
+      "working": "{time} boyunca çalışıyor",
+      "thought": "Düşünüyor",
+      "more": "Tümünü okuyun",
+      "less": "Daha az gösterin"
+    }
   },
   "blocks": {
     "kinds": {
@@ -2532,6 +2538,9 @@
       "mine": "Cevaplarıma bağlantılar",
       "mineIntro": "Bu bağlantıların her biri, bir cevabın kopyasını sahip olan herkese gösterir. İhtiyacınız olmayanları durdurun.",
       "summary": "{count, plural, one {# cevap} other {# cevap}} · {created} tarihinde oluşturuldu · {expires} tarihinde sona eriyor · {opened, plural, one {# kez} other {# kez}} açıldı"
+    },
+    "links": {
+      "nothing": "Bu sayfa kendisi hakkında başka bir şey söylemiyor."
     }
   },
   "thread": {
@@ -5565,6 +5574,11 @@
     "helpers": "{count, plural, one {# yardımcı} other {# yardımcı}}",
     "approvals": "{count, plural, one {# onay bekliyor} other {# onay bekliyor}}",
     "tokens": "{count} token",
+    "ofLimit": "{used} / {limit}",
+    "costUnknown": "Bilinmiyor",
+    "costUnknownWhy": "Bu modelin fiyatı burada bilinmiyor.",
+    "costPartly": "En az: modellerinden birinin fiyatı burada bilinmiyor.",
+    "costEstimated": "Tahmini: hizmet neyi saydığını belirtmedi.",
     "calls": "{count, plural, one {# çağrı} other {# çağrı}} art arda",
     "seconds": "{seconds} sn",
     "view": "Görünüm",
@@ -5584,8 +5598,12 @@
       "tool": "Araç",
       "model": "Model",
       "duration": "Süre",
+      "worked": "Çalışılan süre",
+      "cost": "Maliyet",
       "usage": "Kullanım",
-      "summary": "Ne oldu"
+      "summary": "Ne oldu",
+      "asked": "Sorulma tarihi",
+      "helpers": "Yardımcılar"
     },
     "kind": {
       "interpret": "Anlama",
@@ -5623,6 +5641,14 @@
       "writes_code": "Kod yazmak için performans modellerine geçti.",
       "code_helper": "Bir yardımcı, performans modellerinde kod yazdı.",
       "stuck": "Aynı yerde dönüp duruyordu: performans modelleriyle yeniden başladı."
+    },
+    "sources": {
+      "title": "Kaynaklar",
+      "read": "{count, plural, one {# sayfa açıldı} other {# sayfa açıldı}}",
+      "found": "{count, plural, one {# diğer sonuç} other {# diğer sonuç}}",
+      "opened": "Açıldı",
+      "openedInfo": "Bragnan bu sayfayı açıp okudu. Diğerleri yalnızca bir aramada çıktı.",
+      "all": "Tümünü göster ({count})"
     }
   },
   "vault": {
@@ -13876,6 +13902,12 @@
         "value_on": "Açık: böyle bir bağlantının “Burada oynat” düğmesi vardır.",
         "value_off": "Kapalı: böyle bir bağlantı bağlantı olarak kalır."
       },
+      "feature_link_previews": {
+        "name": "Bağlantı önizlemeleri",
+        "about": "Bir yanıttaki bağlantı, sayfasının başlığını, resmini ve simgesini gösterir; birbirini izleyen bağlantılar kartlara dönüşür. Sunucu her sayfayı bir kez okur: kişinin cihazı siteye hiçbir zaman bağlanmaz ve kimsenin ve hiçbir aramanın vermediği bir adres okunmaz.",
+        "value_on": "Açık: bağlantılar nereye götürdüğünü gösterir",
+        "value_off": "Kapalı: bağlantılar düz bağlantılardır"
+      },
       "feature_public_apps": {
         "name": "Bir uygulamayı web'e koyma",
         "about": "Bir yanıttan yapılan bir uygulama, herkesin hesap olmadan açabileceği bir adres alır, sahibi isterse bir parola arkasında. Ziyaretçiler sayfasının bir kopyasını görür: yaptıkları hiçbir şey bir şey göndermez. Sayfanın sahibinin kendi hizmetlerinden okudukları, yalnızca sahibi izin verirse gösterilir. Bağlantıyla paylaşmaya izin veren bir rol gerektirir.",
@@ -13929,6 +13961,12 @@
         "about": "İnsanlar gönderdikleri bir mesajı değiştirir ve Bragnan oradan tekrar cevap verir. Konuşmanın ilk versiyonu kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken, hiçbir mesaj artık değiştirilemez; zaten var olan versiyonlar hâlâ okunabilir.",
         "value_on": "Açık: insanlar gönderdikleri mesajları değiştirir",
         "value_off": "Kapalı: bir mesaj gönderildiği gibi kalır"
+      },
+      "feature_thoughts": {
+        "name": "Bragnan'ın düşündükleri",
+        "about": "Bir istek işlenirken, sağlayıcısı bunu sağladığında insanlar modelin her adımda ne düşündüğünü görür. Yanıtla birlikte, katlanmış olarak kalır. Ek bir maliyeti yoktur: model bu olmadan da aynı ölçüde düşünür.",
+        "value_on": "Açık: insanlar ne düşündüğünü görür",
+        "value_off": "Kapalı: insanlar yalnızca ne söylediğini ve yaptığını görür"
       },
       "feature_advice": {
         "name": "Yanıtın altındaki öneriler",

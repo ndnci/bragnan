@@ -65,6 +65,18 @@ quiz".
 | **Quiz** | Questions to learn with, checked at once |
 | **Advice** | One better way to go on, such as thinking longer, when it would help ([Advice](features.md#advice)) |
 
+## While it works
+
+You see what your assistant does as it does it, above the answer: what it thinks, a sentence that says what it looks for and why, and each action
+with what came out of it. The time it has worked is written at the top.
+
+Once the answer is there, all of it folds under **Worked for 2 minutes**. Press it to read it again. The time you took to answer a question or to
+allow something does not count.
+
+What it thinks comes from the model, when its provider gives it: some models show all of it, some a summary, some nothing. It is often in English,
+whatever your language, and it is not always right: the answer is what counts. It costs nothing more. An administrator can turn it off in
+**Administration → Features → What Bragnan thinks**; what it says and does stays.
+
 ## Videos and sounds of other sites
 
 A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify, alone on its line in an answer, has a **Play here** button. PeerTube has it
@@ -75,6 +87,23 @@ too, on the servers an administrator names in **Administration → Network and t
 - Any other link stays a link, and so does a sound or video file on another site: ask Bragnan to save it in Files to play it there.
 - In a chat app, in an email and in an answer you share, it is a link.
 - An administrator turns this off for everyone in **Administration → Features**.
+
+## Previews of links
+
+- Stay on a link with the pointer: a card shows the picture, the title and a few words of its page, and the site it really leads to.
+- Several links one after another are cards, two on a line on a computer, one on a phone.
+
+**The sites do not know that you read the answer.** Your Bragnan reads each page once, by your
+[way out](ways-out.md) if you chose one for pages, and your device asks nothing of them before you press. It only reads the addresses that a search, a page or
+you gave in the conversation. For any other, it reads the home page of the site alone, and the card says only which site it is.
+
+In a chat app, in an email and in an answer you share, a link is a plain link. An administrator turns the previews off for everyone in **Administration → Features**.
+
+## Where an answer comes from
+
+Open the details of a request, from the button above its answer. **Sources** lists the pages it opened, then the other results of its searches, those of its
+helpers included. The list comes from what was really read, not from what the answer says. On the phone, touch the steps of the request. In the
+terminal: `bragnan requests sources`, or `/sources` in a conversation.
 
 ## Play with the numbers
 

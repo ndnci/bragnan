@@ -140,6 +140,9 @@ pub struct ChatRequest {
     /// How much it thinks before it answers, when the person said it and the model takes it (ADR-0170).
     /// `brief` wins. One the service refuses is a wrong request: the caller asks again without it.
     pub thinking: Option<Level>,
+    /// Somebody may read what it thinks (ADR-0236): the services that only show it when asked to are asked.
+    /// Like `thinking`, a refusal is a wrong request.
+    pub show_thoughts: bool,
     pub messages: Vec<ChatMessage>,
     pub max_tokens: u32,
     pub temperature: Option<f32>,
@@ -183,6 +186,9 @@ pub struct Usage {
 #[derive(Debug, Clone, PartialEq)]
 pub enum ChatEvent {
     Delta(String),
+    /// A piece of what the model thinks before it says or does something, where its service shows it: for the
+    /// person who watches (ADR-0236), never part of the answer nor sent back to a model.
+    Thought(String),
     /// What the service says the call cost, in millionths of a US dollar, where it does.
     Cost {
         usd_micros: i64,
@@ -858,6 +864,11 @@ impl ChatProvider for Guarded {
     }
 }
 
+/// Whether the mark of a call was made here for one service, which alone takes it back.
+pub(crate) fn marked(signature: &str) -> bool {
+    signature.starts_with(responses::MARK) || signature.starts_with(openai::MARK)
+}
+
 /// Parses tool-call arguments; invalid JSON is kept as a string so validation can explain it.
 pub(crate) fn parse_arguments(raw: &str) -> Value {
     if raw.trim().is_empty() {
@@ -1050,6 +1061,7 @@ mod tests {
             reuse_history: false,
             brief: false,
             thinking: None,
+            show_thoughts: false,
             session: None,
             messages: vec![ChatMessage::text(Role::User, "hi")],
             max_tokens: 10,

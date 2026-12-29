@@ -36,12 +36,14 @@ enum Reply {
     Call(&'static str, Value),
     /// Words, then a call.
     SayCall(&'static str, &'static str, Value),
+    /// A thought, words, then a call.
+    ThinkCall(&'static str, &'static str, &'static str, Value),
     /// Several calls in one turn.
     Calls(Vec<(&'static str, Value)>),
     /// A status, and the seconds in its `Retry-After`.
     Fail(u16, Option<u32>),
 }
-use Reply::{Call, Calls, Cut, CutCall, Fail, Say, SayCall};
+use Reply::{Call, Calls, Cut, CutCall, Fail, Say, SayCall, ThinkCall};
 
 /// What a model answers to its n-th request (from 0), given the request.
 type Script = Box<dyn Fn(usize, &Value) -> Reply + Send + Sync>;
@@ -96,6 +98,10 @@ async fn answer(State(models): State<Models>, Path(name): Path<String>, body: St
             "function": { "name": tool, "arguments": args.to_string() } }] }),
         SayCall(text, tool, args) => {
             json!({ "content": text, "tool_calls": [{ "index": 0, "id": format!("call_{n}"),
+            "function": { "name": tool, "arguments": args.to_string() } }] })
+        }
+        ThinkCall(thought, text, tool, args) => {
+            json!({ "reasoning": thought, "content": text, "tool_calls": [{ "index": 0, "id": format!("call_{n}"),
             "function": { "name": tool, "arguments": args.to_string() } }] })
         }
         Calls(calls) => json!({ "tool_calls": calls.into_iter().enumerate().map(|(i, (tool, args))| json!({
@@ -1635,16 +1641,59 @@ async fn a_line_break_before_an_action_is_not_shown_as_an_answer() {
     let mut shown = Vec::new();
     while let Ok(piece) = tokio::time::timeout(Duration::from_secs(1), told.recv()).await {
         let piece: Value = serde_json::from_str(piece.unwrap().payload()).unwrap();
-        shown.push(piece["data"]["text"].as_str().unwrap().to_owned());
+        let piece = &piece["data"];
+        shown.push((
+            piece["at"].as_i64().unwrap(),
+            piece["text"].as_str().unwrap().to_owned(),
+        ));
     }
-    // Nothing before its first words, and what it says after an action is a paragraph of its own.
-    assert_eq!(shown[0], "I look further.", "{shown:?}");
-    assert!(shown.iter().all(|piece| !piece.trim().is_empty()), "{shown:?}");
+    // Nothing before its first words, and what it said before an action is no part of the answer after it.
+    assert_eq!(shown[0], (0, "I look further.".into()), "{shown:?}");
+    assert_eq!(shown[1], (0, "\nHere they are.".into()), "{shown:?}");
+    assert_eq!(shown.len(), 2, "{shown:?}");
+    let aloud = w.events(r.id, "run.aloud").await;
+    assert_eq!(aloud.len(), 1, "{aloud:?}");
     assert_eq!(
-        shown.concat().split_whitespace().collect::<Vec<_>>().join(" "),
-        "I look further. Here they are."
+        (aloud[0]["kind"].as_str(), aloud[0]["text"].as_str()),
+        (Some("said"), Some("I look further."))
     );
-    assert!(shown[1].starts_with("\n\n"), "{shown:?}");
+}
+
+#[tokio::test]
+async fn what_it_thinks_and_says_on_the_way_is_kept_and_is_not_the_answer() {
+    let find = || json!({ "query": "tyres" });
+    let w = world(vec![(
+        "main",
+        Box::new(move |n, _| match n {
+            0 => ThinkCall("They have a car.", "I look in your notes.", "recall", find()),
+            _ => Say("Two winter tyres."),
+        }),
+    )])
+    .await;
+    w.provider("main").await;
+    let r = w.run("find my tyres", FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.answer(&r).await, "Two winter tyres.");
+    let aloud: Vec<(String, String)> = w
+        .events(r.id, "run.aloud")
+        .await
+        .iter()
+        .map(|e| {
+            (
+                e["kind"].as_str().unwrap().into(),
+                e["text"].as_str().unwrap().into(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        aloud,
+        [
+            ("thought".to_owned(), "They have a car.".to_owned()),
+            ("said".to_owned(), "I look in your notes.".to_owned())
+        ]
+    );
+    // What it thought is for people: no model reads it again.
+    assert!(!w.models.request("main", 1).contains("They have a car."));
 }
 
 #[tokio::test]

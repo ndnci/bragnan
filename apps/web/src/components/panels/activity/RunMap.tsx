@@ -238,7 +238,7 @@ export function RunMap({
   return (
     <div
       ref={box}
-      className="h-[clamp(260px,calc(100dvh_-_430px),460px)] overflow-hidden rounded-2xl border border-line bg-bg max-sm:h-[62dvh]"
+      className="run-map overflow-hidden rounded-2xl border border-line bg-bg"
       role="group"
       // Its positions are computed from the left.
       dir="ltr"

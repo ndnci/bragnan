@@ -32,6 +32,7 @@ export function useLiveRun(runId: string | null, live: boolean) {
         timer = undefined;
         void qc.invalidateQueries({ queryKey: activityKeys.graph(runId) });
         void qc.invalidateQueries({ queryKey: ["activity", "runs"] });
+        void qc.invalidateQueries({ queryKey: ["runs", runId, "sources"] });
       }, 400);
     };
     for (const e of EVENTS) source.addEventListener(e, refresh);

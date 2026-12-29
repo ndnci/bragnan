@@ -680,7 +680,9 @@ export function Presence({ opening }: { opening?: string }) {
                     : run && threaded && !menuOpen
                       ? "w-[min(150px,18dvh)]"
                       : run && !menuOpen
-                        ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
+                        ? // What it does on the way to its answer is read first (run/WorkLog.tsx), but for what it asks: that
+                          // card stands beside the sphere, and needs the room above it.
+                          "w-[min(220px,40vw,26dvh)] [main:has(.work-log-box):not(:has(.speech-asks))_&]:w-[min(140px,17dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
                         : REST_SIZE
             }`}
           >

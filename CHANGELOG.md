@@ -6,6 +6,24 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Following what it does
+- **You see what Bragnan does as it does it.** While a request works, its screen shows what the model thinks, a sentence that says what it looks for and
+  why, and each action with what came out of it. Once the answer is there, all of it folds under "Worked for 2 minutes"; press it to read it again.
+  On the web, on the phone and in the terminal. ([Answers](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#while-it-works))
+- **The answer no longer starts, then stops.** A sentence written before an action used to sit in the card of the answer until the end. It now goes with the
+  rest of the work, and the card holds the answer alone.
+- An administrator can turn off what the model thinks, in Administration, Features.
+- When a request reaches one of its limits, each button now says what it does before you press it.
+
+### Links and sources
+- **Stay on a link of an answer to see where it leads**: the picture, the title, a few words and the true site. Several links one after another are now cards,
+  two on a line on a computer, one on a phone. Your server reads the pages: the sites do not know that you read the answer. An administrator can turn it
+  off in **Administration → Features**. ([Previews of links](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#previews-of-links))
+- **The details of a request list its sources**: every page it opened, and what else its searches found.
+- **The details of a request are easier to read**: what matters on the left, the map of its steps on the right, the rest below. What it cost and how long it worked
+  are cards, with how much of its budget or of its time is used while it works.
+- **Bragnan is on YouTube**: [@bragnan_official](https://www.youtube.com/@bragnan_official), in **My Bragnan → Support** beside the others.
+
 ### Models
 - **If you use OpenRouter, it is now told that the requests come from Bragnan**: the project's name, its website and its category, the same for everybody, for
   a public page on the use of Bragnan as a whole. No personal data is in it. You can turn it off when you add OpenRouter, or on its card in **My Bragnan → Models**.

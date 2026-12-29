@@ -9065,7 +9065,9 @@ export interface paths {
         /**
          * Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)
          *     interleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,
-         *     or all of it so far when `whole` is true, for a reader who comes in the middle of it. The stream ends
+         *     or all of it so far when `whole` is true, for a reader who comes in the middle of it. A `run.aloud` event of
+         *     kind `said` takes what was written out of the answer: it was said before some actions. `thought.delta` events
+         *     are pieces of what the model thinks, which `run.aloud` of kind `thought` then says whole. The stream ends
          *     after the terminal status.
          */
         get: operations["streamRunEvents"];
@@ -9115,6 +9117,27 @@ export interface paths {
          *     that limit.
          */
         patch: operations["setRunLimits"];
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What a link in the answer of a request leads to. The server reads the page once and keeps what it says of itself: the
+         *     caller's device never calls the site. The page is read only when a search, a page or the person gave its address in
+         *     the same conversation; for any other, only the home page of its site is.
+         */
+        get: operations["getLinkPreview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/runs/{id}/links": {
@@ -9278,6 +9301,23 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["reportSlowRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Where a request looked: the pages it opened, then the other results of its searches, those of its helpers included. */
+        get: operations["listRunSources"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -17429,6 +17469,17 @@ export interface components {
         };
         /** @enum {string} */
         LinkKind: "run" | "memory" | "source" | "person" | "context" | "url";
+        /** @description What a link leads to. Everything in it was written by the site, or by the search that found it. */
+        LinkPreviewDto: {
+            about?: string | null;
+            icon?: string | null;
+            /** @description Addresses to give to `getAnswerPicture`. */
+            picture?: string | null;
+            /** @description The name the site gives itself, or its host. */
+            site: string;
+            /** @description Missing: only its site is known, and the address of the page was not asked for. */
+            title?: string | null;
+        };
         LinkRequest: {
             kind: components["schemas"]["LinkKind"];
             /**
@@ -22397,6 +22448,15 @@ export interface components {
             version: number;
             /** Format: uuid */
             workspace_id: string;
+        };
+        /** @description A page that a request found or opened. */
+        SourceDto: {
+            /** @description The few words the search gave of it. */
+            about?: string | null;
+            /** @description It was opened, not only found by a search. */
+            read: boolean;
+            title?: string | null;
+            url: string;
         };
         SourceRef: {
             /** Format: uuid */
@@ -47414,6 +47474,39 @@ export interface operations {
             };
         };
     };
+    getLinkPreview: {
+        parameters: {
+            query: {
+                /** @description The address of the link, as the answer has it. */
+                url: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkPreviewDto"];
+                };
+            };
+            /** @description Nothing to show, or previews are off */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     shareAnswer: {
         parameters: {
             query?: never;
@@ -47808,6 +47901,35 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listRunSources: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceDto"][];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

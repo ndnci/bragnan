@@ -2189,9 +2189,6 @@
       "month": "månedlig",
       "total": "samlet"
     },
-    "costUnknown": "omkostning ukendt",
-    "estimated": "estimeret",
-    "costNote": "Omkostning: {note}",
     "topic": "Emne: {title}",
     "topicNew": "Nyt emne: {title}",
     "memoryUsed": "{count, plural, one {brugte # erindring} other {brugte # erindringer}}",
@@ -2345,18 +2342,20 @@
       "setting": "Ændr denne grænse for hver anmodning",
       "hintAdmin": "En administrator kan hæve den for hver anmodning i {tab}.",
       "alone": "Lad anmodninger fortsætte af sig selv",
-      "wentOn": "Jeg nåede en grænse for instansen og fortsatte selv: {count} ud af {most}."
+      "wentOn": "Jeg nåede en grænse for instansen og fortsatte selv: {count} ud af {most}.",
+      "info": {
+        "more": "Lige så meget igen, som instansen tillader én anmodning. Den fortsætter fra, hvor den er.",
+        "change": "Vælg, hvor meget denne anmodning må bruge, og hvor længe den må arbejde. Den fortsætter inden for det, du giver den.",
+        "conclude": "Den skriver sin konklusion ud fra det, den har fundet, uden at starte noget nyt.",
+        "setting": "Åbner instansens grænser: hvor mange trin, handlinger og tokens én anmodning må bruge. Det, du ændrer der, gælder for alle.",
+        "alone": "En anmodning, der når en grænse, fortsætter af sig selv i stedet for at vente på dig, op til {most, plural, one {# gang} other {# gange}}. Hver gang må den bruge lige så meget igen, så den kan koste mere. Dette åbner indstillingen: intet ændres, før du vælger."
+      }
     },
     "reports": {
       "title": "Hvad den delte undervejs"
     },
     "limits": {
       "title": "Grænser for denne anmodning",
-      "spent": "Brugt {spent}",
-      "spentOf": "Brugt {spent} af {budget}",
-      "spentUnknown": "Hvad den har brugt er ikke kendt endnu.",
-      "worked": "Arbejdede {worked}",
-      "workedOf": "Arbejdede {worked} af {limit}",
       "research": {
         "person": "Dybdegående research, som du bad om",
         "agent": "Dybdegående research, slået til af Bragnan: {reason}",
@@ -2373,10 +2372,17 @@
       "change": "Ændr budgettet eller tiden",
       "researchOn": "Slå dybdegående research til",
       "researchOff": "Slå dybdegående research fra",
-      "over": "Denne anmodning er slut.",
       "researchNotAllowed": "Din rolle inkluderer ikke dybdegående research."
     },
-    "readsPictures": "Skiftede til {model}, som læser billeder"
+    "readsPictures": "Skiftede til {model}, som læser billeder",
+    "work": {
+      "label": "Hvad der blev gjort undervejs",
+      "worked": "Arbejdede i {time}",
+      "working": "Arbejder i {time}",
+      "thought": "Tænker",
+      "more": "Læs det hele",
+      "less": "Vis mindre"
+    }
   },
   "blocks": {
     "kinds": {
@@ -2532,6 +2538,9 @@
       "mine": "Links til mine svar",
       "mineIntro": "Hvert af disse links viser en kopi af et svar til alle, der har det. Stop dem, du ikke længere har brug for.",
       "summary": "{count, plural, one {# svar} other {# svar}} · oprettet {created} · stopper den {expires} · åbnet {opened, plural, one {# gang} other {# gange}}"
+    },
+    "links": {
+      "nothing": "Denne side siger ikke mere om sig selv."
     }
   },
   "thread": {
@@ -5565,6 +5574,11 @@
     "helpers": "{count, plural, one {# hjælper} other {# hjælpere}}",
     "approvals": "{count, plural, one {# godkendelse venter} other {# godkendelser venter}}",
     "tokens": "{count} tokens",
+    "ofLimit": "{used} af {limit}",
+    "costUnknown": "Ukendt",
+    "costUnknownWhy": "Prisen for denne model er ikke kendt her.",
+    "costPartly": "Mindst: prisen for en af dens modeller er ikke kendt her.",
+    "costEstimated": "Anslået: tjenesten oplyste ikke, hvad den medregnede.",
     "calls": "{count, plural, one {# kald} other {# kald}} i træk",
     "seconds": "{seconds} s",
     "view": "Vis",
@@ -5584,8 +5598,12 @@
       "tool": "Værktøj",
       "model": "Model",
       "duration": "Varighed",
+      "worked": "Arbejdstid",
+      "cost": "Omkostning",
       "usage": "Brug",
-      "summary": "Hvad skete der"
+      "summary": "Hvad skete der",
+      "asked": "Spurgt den",
+      "helpers": "Hjælpere"
     },
     "kind": {
       "interpret": "Forståelse",
@@ -5623,6 +5641,14 @@
       "writes_code": "Den skiftede til præstationsmodellerne for at skrive kode.",
       "code_helper": "En hjælper skrev kode på præstationsmodellerne.",
       "stuck": "Den kørte i ring og startede forfra med præstationsmodellerne."
+    },
+    "sources": {
+      "title": "Kilder",
+      "read": "{count, plural, one {# side åbnet} other {# sider åbnet}}",
+      "found": "{count, plural, one {# andet resultat} other {# andre resultater}}",
+      "opened": "Åbnet",
+      "openedInfo": "Bragnan åbnede denne side og læste den. De andre dukkede kun op i en søgning.",
+      "all": "Vis dem alle ({count})"
     }
   },
   "vault": {
@@ -13876,6 +13902,12 @@
         "value_on": "Til: et sådant link har en “Afspil her”-knap",
         "value_off": "Fra: et sådant link forbliver et link"
       },
+      "feature_link_previews": {
+        "name": "Forhåndsvisning af links",
+        "about": "Et link i et svar viser titlen, billedet og ikonet for dets side; links, der følger efter hinanden, bliver til kort. Serveren læser hver side én gang: personens enhed kontakter aldrig webstedet, og en adresse, som hverken nogen person eller nogen søgning har givet, bliver ikke læst.",
+        "value_on": "Til: links viser, hvor de fører hen",
+        "value_off": "Fra: links er almindelige links"
+      },
       "feature_public_apps": {
         "name": "Lægge en app på nettet",
         "about": "En app lavet ud fra et svar får en adresse, som enhver kan åbne uden en konto, bag en adgangskode, hvis ejeren ønsker det. Besøgende ser en kopi af dens side: intet, de gør, sender noget. Hvad siden læser fra ejerens egne tjenester, vises kun, hvis de siger det. Det kræver en rolle, der må dele via link.",
@@ -13929,6 +13961,12 @@
         "about": "Folk ændrer en besked, de har sendt, og Bragnan svarer igen derfra. Den første version af samtalen forbliver, og pile under beskeden går fra den ene til den anden. Slået fra kan ingen besked længere ændres; de allerede eksisterende versioner kan stadig læses.",
         "value_on": "Til: folk ændrer de beskeder, de har sendt",
         "value_off": "Fra: en besked forbliver, som den blev sendt"
+      },
+      "feature_thoughts": {
+        "name": "Hvad Bragnan tænker",
+        "about": "Mens en anmodning behandles, ser folk, hvad modellen tænker ved hvert trin, når dens udbyder giver det. Det bliver hos svaret, foldet sammen. Det koster ikke mere: modellen tænker lige så meget uden det.",
+        "value_on": "Til: folk ser, hvad den tænker",
+        "value_off": "Fra: folk ser kun, hvad den siger og gør"
       },
       "feature_advice": {
         "name": "Råd under et svar",

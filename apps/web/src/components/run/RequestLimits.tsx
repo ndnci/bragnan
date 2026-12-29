@@ -30,7 +30,7 @@ import { ownLimit } from "@/lib/requestLimits";
 import { isTerminal, LIMIT_REASONS, type RunView } from "@/lib/runStream";
 import { useGoOnAlone } from "@/lib/preferences";
 import { openGoOnAlone, openRequestLimits } from "@/lib/showCard";
-import { DisabledReason } from "../Explain";
+import { DisabledReason, Explained } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { LimitProposal } from "../LimitProposal";
 import { useNotify } from "../panels/ui";
@@ -166,61 +166,71 @@ export function AtLimit({ runId, view }: { runId: string; view: RunView }) {
       </p>
       <div className="flex flex-wrap gap-2">
         {!own && (
-          <Button
-            size="compact-sm"
-            radius="xl"
-            leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
-            loading={change.isPending && !editing}
-            disabled={busy}
-            onClick={() => set({ more: true })}
-          >
-            {t("more")}
-          </Button>
+          <Explained info={t("info.more")}>
+            <Button
+              size="compact-sm"
+              radius="xl"
+              leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
+              loading={change.isPending && !editing}
+              disabled={busy}
+              onClick={() => set({ more: true })}
+            >
+              {t("more")}
+            </Button>
+          </Explained>
         )}
-        <Button
-          size="compact-sm"
-          radius="xl"
-          variant={own ? "filled" : "light"}
-          leftSection={<IconCoins size={14} aria-hidden="true" />}
-          disabled={busy}
-          onClick={() => setEditing(true)}
-        >
-          {t("change")}
-        </Button>
-        <Button
-          size="compact-sm"
-          radius="xl"
-          variant="light"
-          leftSection={<IconMessageCircle size={14} aria-hidden="true" />}
-          loading={conclude.isPending}
-          disabled={busy}
-          onClick={() => conclude.mutate(runId, { onError: notify.error })}
-        >
-          {t("conclude")}
-        </Button>
-        {!own && sets && (
+        <Explained info={t("info.change")}>
           <Button
             size="compact-sm"
             radius="xl"
-            variant="subtle"
-            styles={longLabel}
-            leftSection={<IconSettings size={14} aria-hidden="true" />}
-            onClick={openRequestLimits}
+            variant={own ? "filled" : "light"}
+            leftSection={<IconCoins size={14} aria-hidden="true" />}
+            disabled={busy}
+            onClick={() => setEditing(true)}
           >
-            {t("setting")}
+            {t("change")}
           </Button>
+        </Explained>
+        <Explained info={t("info.conclude")}>
+          <Button
+            size="compact-sm"
+            radius="xl"
+            variant="light"
+            leftSection={<IconMessageCircle size={14} aria-hidden="true" />}
+            loading={conclude.isPending}
+            disabled={busy}
+            onClick={() => conclude.mutate(runId, { onError: notify.error })}
+          >
+            {t("conclude")}
+          </Button>
+        </Explained>
+        {!own && sets && (
+          <Explained info={t("info.setting")}>
+            <Button
+              size="compact-sm"
+              radius="xl"
+              variant="subtle"
+              styles={longLabel}
+              leftSection={<IconSettings size={14} aria-hidden="true" />}
+              onClick={openRequestLimits}
+            >
+              {t("setting")}
+            </Button>
+          </Explained>
         )}
         {!own && alone === 0 && most > 0 && (
-          <Button
-            size="compact-sm"
-            radius="xl"
-            variant="subtle"
-            styles={longLabel}
-            leftSection={<IconRepeat size={14} aria-hidden="true" />}
-            onClick={openGoOnAlone}
-          >
-            {t("alone")}
-          </Button>
+          <Explained info={t("info.alone", { most })}>
+            <Button
+              size="compact-sm"
+              radius="xl"
+              variant="subtle"
+              styles={longLabel}
+              leftSection={<IconRepeat size={14} aria-hidden="true" />}
+              onClick={openGoOnAlone}
+            >
+              {t("alone")}
+            </Button>
+          </Explained>
         )}
       </div>
       <p className="m-0 text-[11px] text-muted">
@@ -284,16 +294,13 @@ export function Reports({ view }: { view: RunView }) {
 }
 
 /**
- * In the request's details: what it spent and worked against what it was given, its deep research
+ * In the request's details, under what it cost and the time it worked: how it goes about it, its deep research
  * and who turned it on, and the ways to change them while it is not over.
  */
 export function LimitsSection({ runId, view }: { runId: string; view: RunView }) {
   const t = useTranslations("run.limits");
-  const format = useFormatter();
   const notify = useNotify();
-  const currency = useCurrency();
   const may = useCan("deep_research");
-  // What it spent moves while it works.
   const run = useRunLimits(runId, !isTerminal(view.phase));
   const change = useSetRunLimits();
   const [editing, setEditing] = useState(false);
@@ -301,37 +308,16 @@ export function LimitsSection({ runId, view }: { runId: string; view: RunView })
   if (!r) return null;
   const over = isTerminal(view.phase) || isTerminal(r.status as RunView["phase"]);
   const helper = r.parent_run_id != null;
-  const money = (m: number) => (currency ? formatMoney(format, m, currency) : null);
-  const spent = money(r.spent_micros);
-  const budget = r.budget_micros != null ? money(r.budget_micros) : null;
   const research = r.research ?? null;
   const researchOn = research === "person" || research === "agent";
-  const offReason = over ? t("over") : !researchOn && !may ? t("researchNotAllowed") : null;
+  const offReason = !researchOn && !may ? t("researchNotAllowed") : null;
+  const changes = !helper && !over;
+  // An ordinary request that is over has nothing to say here.
+  if (!changes && !research && !r.thinking && r.rounds === 0) return null;
   return (
-    <section aria-label={t("title")} className="flex flex-col gap-2" data-testid="run-limits">
-      <h3 className="m-0 text-xs font-semibold text-muted">{t("title")}</h3>
+    <section aria-label={t("title")} className="run-notes" data-testid="run-limits">
+      <h4 className="m-0 text-xs font-medium text-muted">{t("title")}</h4>
       <ul className="m-0 flex list-none flex-col gap-1 p-0 text-[13px]">
-        <li className="flex items-start gap-2">
-          <IconCoins size={15} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
-          <span>
-            {spent && budget
-              ? t("spentOf", { spent, budget })
-              : spent
-                ? t("spent", { spent })
-                : t("spentUnknown")}
-          </span>
-        </li>
-        <li className="flex items-start gap-2">
-          <IconPlayerPlay size={15} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
-          <span>
-            {r.time_limit_min != null
-              ? t("workedOf", {
-                  worked: formatMinutes(format, r.worked_min),
-                  limit: formatMinutes(format, r.time_limit_min),
-                })
-              : t("worked", { worked: formatMinutes(format, r.worked_min) })}
-          </span>
-        </li>
         <li className="flex items-start gap-2">
           <IconTelescope size={15} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
           <span className="[overflow-wrap:anywhere]">
@@ -354,22 +340,20 @@ export function LimitsSection({ runId, view }: { runId: string; view: RunView })
         )}
         {r.went_on > 0 && <li className="ms-6 text-xs text-muted">{t("wentOn", { count: r.went_on })}</li>}
       </ul>
-      {!helper && (
+      {/* Once it is over, there is nothing left to change. */}
+      {changes && (
         <div className="flex flex-wrap gap-2">
-          <DisabledReason reason={over ? t("over") : null}>
-            <Button
-              size="compact-sm"
-              variant="light"
-              leftSection={<IconCoins size={14} aria-hidden="true" />}
-              disabled={over}
-              onClick={() => setEditing(true)}
-            >
-              {t("change")}
-            </Button>
-          </DisabledReason>
+          <Button
+            size="xs"
+            variant="light"
+            leftSection={<IconCoins size={14} aria-hidden="true" />}
+            onClick={() => setEditing(true)}
+          >
+            {t("change")}
+          </Button>
           <DisabledReason reason={offReason}>
             <Button
-              size="compact-sm"
+              size="xs"
               variant="light"
               leftSection={<IconTelescope size={14} aria-hidden="true" />}
               disabled={offReason !== null}

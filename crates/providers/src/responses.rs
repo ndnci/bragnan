@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 use crate::chatgpt::{NAMESPACE, plan_error};
 use crate::http::Decoder;
 use crate::prompt::lay_out;
-use crate::thinking::by_name;
+use crate::thinking::{by_name, shown_when_asked};
 use crate::{
     ChatEvent, ChatRequest, ErrorKind, MAX_TOOL_ARGUMENT_BYTES, Part, ProviderError, ProviderKind, Role,
     Usage, parse_arguments,
@@ -173,6 +173,13 @@ pub(crate) fn body(req: &ChatRequest, by: By) -> Value {
     if let Some(level) = level {
         b["reasoning"] = json!({ "effort": level.word() });
     }
+    let kind = match by {
+        By::Key => ProviderKind::Openai,
+        By::Plan => ProviderKind::Chatgpt,
+    };
+    if req.show_thoughts && !req.brief && shown_when_asked(kind, &req.model) {
+        b["reasoning"]["summary"] = json!("auto");
+    }
     if by == By::Key {
         b["max_output_tokens"] = json!(req.max_tokens);
         // The models that think refuse it.
@@ -283,6 +290,13 @@ impl Decoder for ResponsesDecoder {
                     out.push(ChatEvent::Delta(d.to_owned()));
                 }
             }
+            // What it thinks is sealed; a summary of it, in several parts, is for people.
+            "response.reasoning_summary_text.delta" => {
+                if let Some(d) = v.get("delta").and_then(Value::as_str).filter(|d| !d.is_empty()) {
+                    out.push(ChatEvent::Thought(d.to_owned()));
+                }
+            }
+            "response.reasoning_summary_part.done" => out.push(ChatEvent::Thought("\n\n".into())),
             "response.output_item.done" => {
                 let item = &v["item"];
                 if self.by == By::Key {
@@ -370,6 +384,7 @@ mod tests {
             reuse_history: true,
             brief: false,
             thinking: None,
+            show_thoughts: false,
             session: None,
             messages,
             max_tokens: 900,
