@@ -1,6 +1,6 @@
 /** What Bragnan would do itself instead of what the other assistant used, a card each with a box (ADR-0239). */
 import { useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Linking, Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import {
   betterOf,
@@ -11,9 +11,13 @@ import {
   type Better as Proposal,
   type Picks,
 } from "@bragnan/client/imports";
+import { dataState, ofCard, type DataCopy } from "@bragnan/client/copies";
 import type { Schemas } from "@bragnan/sdk";
+import { useCopies } from "@/copies";
+import { useApp } from "@/state";
 import { Icon, type IconName } from "../icons";
 import { Badge, Button, Label, Note, Notice } from "../kit";
+import { CopyState } from "../tables/CopyState";
 import { mix, useTheme } from "../theme";
 import { Tick } from "./Cards";
 import { Text } from "@/ui/Text";
@@ -47,10 +51,13 @@ const read = (...said: (string | undefined)[]) =>
 
 function BetterCard({
   proposal: p,
+  copies,
   ticked,
   onTick,
 }: {
   proposal: Proposal;
+  /** Of its data, once they are started. */
+  copies: DataCopy[];
   /** Null when there is nothing to choose any more. */
   ticked: boolean | null;
   onTick: (on: boolean) => void;
@@ -58,6 +65,7 @@ function BetterCard({
   const t = useTranslations("shared.imports.better");
   const theme = useTheme();
   const tone = ticked === false ? theme.muted : theme.accent;
+  const state = dataState(copies) ?? p.state;
   const card = (
     <>
       <View style={styles.top}>
@@ -70,8 +78,8 @@ function BetterCard({
             {t("insteadOf", { what: p.instead_of })}
           </Text>
         </View>
-        {p.state !== "proposed" && (
-          <Badge tone={p.state === "not_done" ? "warn" : "ok"}>{t(`state.${p.state}`)}</Badge>
+        {state !== "proposed" && (
+          <Badge tone={state === "not_done" || state === "held" ? "warn" : "ok"}>{t(`state.${state}`)}</Badge>
         )}
         {ticked !== null && <Tick on={ticked} />}
       </View>
@@ -86,17 +94,63 @@ function BetterCard({
     { backgroundColor: theme.surface, borderColor: ticked ? theme.accent : theme.line },
     ticked === false && styles.aside,
   ];
-  if (ticked === null) return <View style={look}>{card}</View>;
+  // Beside the box to tick, never in it: they have buttons of their own.
+  const data = (
+    <>
+      {p.data && copies.length === 0 && p.state !== "done" && <Data data={p.data} />}
+      {copies.map((c) => (
+        <CopyState key={c.id} of={c} opens />
+      ))}
+    </>
+  );
+  if (ticked === null)
+    return (
+      <View style={look}>
+        {card}
+        {data}
+      </View>
+    );
   return (
-    <Pressable
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked: ticked }}
-      accessibilityLabel={read(t("tick", { title: p.title }), p.what, p.note?.text)}
-      onPress={() => onTick(!ticked)}
-      style={look}
-    >
-      {card}
-    </Pressable>
+    <View style={look}>
+      <Pressable
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: ticked }}
+        accessibilityLabel={read(t("tick", { title: p.title }), p.what, p.note?.text)}
+        onPress={() => onTick(!ticked)}
+        style={styles.inside}
+      >
+        {card}
+      </Pressable>
+      {data}
+    </View>
+  );
+}
+
+/** Whether what the service holds can come too, and the key it lacks (ADR-0243). */
+function Data({ data }: { data: NonNullable<Proposal["data"]> }) {
+  const t = useTranslations("shared.imports.better.data");
+  const { session } = useApp();
+  const site = session?.instance.url.replace(/\/$/, "");
+  const service = data.name;
+  const lacks = data.key === "missing" || data.key === "refused";
+  return (
+    <>
+      <Notice tone={data.key === "works" ? "ok" : "warn"}>
+        {read(
+          t(data.key, { service }),
+          data.key === "works" ? t("worksInfo", { service }) : undefined,
+          data.key === "missing" ? t("missingInfo") : undefined,
+        )}
+      </Notice>
+      {lacks && site && (
+        <Button
+          small
+          kind="plain"
+          label={t("add")}
+          onPress={() => void Linking.openURL(`${site}/account/apis`).catch(() => undefined)}
+        />
+      )}
+    </>
   );
 }
 
@@ -116,22 +170,31 @@ function Aside({ warning, children }: { warning: boolean; children: string }) {
 
 /** Before the import: what is ticked is done with the rest of the work. */
 export function BetterBefore({
+  item,
   proposals,
   ticked,
   onTick,
 }: {
+  item: string;
   proposals: Proposal[];
   ticked: (p: Proposal) => boolean;
   onTick: (p: Proposal, on: boolean) => void;
 }) {
   const t = useTranslations("shared.imports.better");
+  const copies = useCopies().data;
   if (proposals.length === 0) return null;
   return (
     <View style={styles.all}>
       <Label>{t("title")}</Label>
       <Note>{t("intro")}</Note>
       {proposals.map((p) => (
-        <BetterCard key={p.id} proposal={p} ticked={ticked(p)} onTick={(on) => onTick(p, on)} />
+        <BetterCard
+          key={p.id}
+          proposal={p}
+          copies={ofCard(copies, item, p.id)}
+          ticked={ticked(p)}
+          onTick={(on) => onTick(p, on)}
+        />
       ))}
     </View>
   );
@@ -151,6 +214,7 @@ export function BetterAfter({
 }) {
   const t = useTranslations("shared.imports.better");
   const [picks, setPicks] = useState<Picks>({});
+  const copies = useCopies().data;
   // Nothing is ticked by itself any more: they had the choice before.
   const waiting = (offered && !item.busy ? waitingOf(item) : []).map((p) => ({ ...p, advised: false }));
   const chosen = waiting.filter((p) => isPicked(picks, p));
@@ -166,6 +230,7 @@ export function BetterAfter({
           <BetterCard
             key={p.id}
             proposal={p}
+            copies={ofCard(copies, item.id, p.id)}
             ticked={open ? isPicked(picks, open) : null}
             onTick={(on) => setPicks((now) => pick(now, p, on))}
           />
@@ -197,6 +262,7 @@ const styles = StyleSheet.create({
     padding: 12,
     gap: 8,
   },
+  inside: { gap: 8 },
   aside: { borderStyle: "dashed" },
   top: { flexDirection: "row", alignItems: "center", gap: 10 },
   fill: { flex: 1 },

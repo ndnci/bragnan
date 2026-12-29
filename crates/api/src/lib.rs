@@ -881,6 +881,11 @@ pub fn router(state: AppState) -> Router {
             get(routes::tables::get_import).delete(routes::tables::stop_import),
         )
         .route("/tables/imports/{id}/start", post(routes::tables::start_import))
+        .route("/copies", get(routes::copies::list))
+        .route("/copies/{id}", axum::routing::delete(routes::copies::forget))
+        .route("/copies/{id}/stop", post(routes::copies::stop))
+        .route("/copies/{id}/resume", post(routes::copies::resume))
+        .route("/copies/{id}/ask", post(routes::copies::ask))
         .route("/tables/{id}/pin", axum::routing::put(routes::tables::pin))
         .route(
             "/tables/{id}",

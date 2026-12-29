@@ -163,6 +163,8 @@
   },
   "api_title": "{name}: en tilkobling venter på godkjenning",
   "api_body": "Assistenten din foreslår å koble den til. Les hvor nøkkelen din vil gå, velg den, og godkjenn eller avvis.",
+  "copy_title": "Kopien fra {name} sitter fast",
+  "copy_body": "Det som allerede er kopiert, er trygt. Åpne den for å se hvorfor, og la den deretter fortsette fra siste rad, eller be assistenten din om å se på det.",
   "mcp_body": "Assistenten din foreslår å koble den til. Les hvor den er og hvorfor, og koble den til eller avslå.",
   "script_title": "{name}: et program venter på din godkjenning",
   "script_body": "Les det i Automatiseringer, med nettstedene det kan nå, og godkjenn det eller ikke.",

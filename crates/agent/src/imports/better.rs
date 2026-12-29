@@ -7,6 +7,8 @@ use bragnan_db::{Tx, db_err, sqlx};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
+use super::reach::Data;
+
 /// Proposals of one import, at most: more would not be read.
 pub const MAX: usize = 12;
 /// Characters of a title, and of what it takes the place of.
@@ -193,6 +195,9 @@ pub struct Proposal {
     pub note: Option<Note>,
     /// Whether the assistant would do it: ticked at first.
     pub advised: bool,
+    /// The outside service that holds its data, and whether they can come (ADR-0243).
+    #[serde(default)]
+    pub data: Option<Data>,
     #[serde(default)]
     pub state: State,
     /// What became of it, in a sentence.
@@ -211,6 +216,9 @@ pub struct Written {
     pub note: Option<Note>,
     #[serde(default)]
     pub advised: bool,
+    /// The id of the ready-made service that holds its data.
+    #[serde(default)]
+    pub service: Option<String>,
 }
 
 fn cut(text: &str, most: usize) -> String {
@@ -218,7 +226,7 @@ fn cut(text: &str, most: usize) -> String {
 }
 
 /// What the person is shown of what was written: cut to its size, without the empty ones and those said twice.
-fn shown(written: Vec<Written>, kept: &[Proposal]) -> Vec<Proposal> {
+fn shown(written: Vec<Written>, kept: &[Proposal], reached: &[Data]) -> Vec<Proposal> {
     let same = |a: &str, b: &str| a.to_lowercase() == b.to_lowercase();
     let mut out: Vec<Proposal> = kept.to_vec();
     for w in written {
@@ -252,6 +260,9 @@ fn shown(written: Vec<Written>, kept: &[Proposal]) -> Vec<Proposal> {
                 })
                 .filter(|n| !n.text.is_empty()),
             advised: w.advised,
+            data: w
+                .service
+                .and_then(|s| reached.iter().find(|d| d.service == s).cloned()),
             state: State::Proposed,
             outcome: None,
         });
@@ -282,13 +293,18 @@ async fn write(tx: &mut Tx, import: Uuid, proposals: &[Proposal]) -> Result<(), 
 }
 
 /// Replaces what was proposed and that nobody ticked. What was ticked stays, with what became of it.
-pub async fn propose(tx: &mut Tx, import: Uuid, written: Vec<Written>) -> Result<Vec<Proposal>, Error> {
+pub async fn propose(
+    tx: &mut Tx,
+    import: Uuid,
+    written: Vec<Written>,
+    reached: &[Data],
+) -> Result<Vec<Proposal>, Error> {
     let kept: Vec<Proposal> = of(tx, import)
         .await?
         .into_iter()
         .filter(|p| p.state != State::Proposed)
         .collect();
-    let all = shown(written, &kept);
+    let all = shown(written, &kept, reached);
     write(tx, import, &all).await?;
     Ok(all)
 }
@@ -340,6 +356,31 @@ pub async fn finished(
     Ok(out)
 }
 
+/// The data of a card is copied (ADR-0243): the card is done, unless something else of it is still being copied.
+pub async fn copied(tx: &mut Tx, copy: Uuid) -> Result<(), Error> {
+    let of_card: Option<(Uuid, String)> = sqlx::query_as(
+        "SELECT c.import_id, c.card FROM data_copies c WHERE c.id = $1 AND c.import_id IS NOT NULL AND c.card IS NOT NULL
+           AND NOT EXISTS (SELECT 1 FROM data_copies o WHERE o.import_id = c.import_id AND o.card = c.card
+                           AND o.id <> c.id AND o.status IN ('running', 'stuck'))",
+    )
+    .bind(copy)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let Some((import, card)) = of_card else {
+        return Ok(());
+    };
+    let mut all = of(tx, import).await?;
+    let Some(p) = all
+        .iter_mut()
+        .find(|p| p.id == card && matches!(p.state, State::Chosen | State::NotDone))
+    else {
+        return Ok(());
+    };
+    (p.state, p.outcome) = (State::Done, None);
+    write(tx, import, &all).await
+}
+
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used)]
@@ -356,6 +397,7 @@ mod tests {
                 text: "  ".into(),
             }),
             advised: true,
+            service: None,
         }
     }
 
@@ -382,6 +424,7 @@ mod tests {
                 empty,
             ],
             &[],
+            &[],
         );
         let ids: Vec<_> = first.iter().map(|p| p.id.as_str()).collect();
         assert_eq!(ids, ["calendar_1", "calendar_2", "tables_1"]);
@@ -395,7 +438,7 @@ mod tests {
         let many = (0..MAX + 3)
             .map(|n| written(Place::Apis, &format!("Service {n}")))
             .collect();
-        let all = shown(many, &first[..1]);
+        let all = shown(many, &first[..1], &[]);
         assert_eq!((all.len(), all[0].id.as_str()), (MAX, "calendar_1"));
     }
 }

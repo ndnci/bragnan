@@ -39,6 +39,7 @@ pub mod chat_commands;
 pub mod chat_files;
 pub mod compare;
 pub mod computers;
+pub mod copying;
 pub mod embedding_models;
 pub mod erase;
 pub mod events;

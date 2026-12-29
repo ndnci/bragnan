@@ -163,6 +163,8 @@
   },
   "api_title": "{name}: a connection waits for your approval",
   "api_body": "Your assistant proposes to connect it. Read where your key would go, choose it, then approve or decline.",
+  "copy_title": "The copy from {name} is stuck",
+  "copy_body": "What is already copied is safe. Open it to see why, then let it go on from the last row, or ask your assistant to look.",
   "mcp_body": "Your assistant proposes to connect it. Read where it is and why, then connect it or decline.",
   "script_title": "{name}: a program waits for your approval",
   "script_body": "Read it in Automations, with the sites it may reach, then approve it or not.",

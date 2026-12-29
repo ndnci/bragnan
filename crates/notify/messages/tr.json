@@ -163,6 +163,8 @@
   },
   "api_title": "{name}: bir bağlantı onayınızı bekliyor",
   "api_body": "Asistanınız bağlanmayı teklif ediyor. Anahtarınızın nereye gideceğini okuyun, seçin, ardından onaylayın veya reddedin.",
+  "copy_title": "{name} kopyası takıldı",
+  "copy_body": "Zaten kopyalanmış olanlar güvende. Nedenini görmek için açın, ardından son satırdan devam etmesini sağlayın veya asistanınızdan bakmasını isteyin.",
   "mcp_body": "Asistanınız onu bağlamanızı öneriyor. Nerede ve neden olduğunu okuyun, ardından bağlayın veya reddedin.",
   "script_title": "{name}: bir program onayınızı bekliyor",
   "script_body": "Otomasyonlar bölümünde, ulaşabileceği sitelerle birlikte okuyun, ardından onaylayın veya reddedin.",

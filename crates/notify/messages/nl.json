@@ -163,6 +163,8 @@
   },
   "api_title": "{name}: een verbinding wacht op jouw goedkeuring",
   "api_body": "Je assistent stelt voor om het te verbinden. Lees waar je sleutel naartoe zou gaan, kies deze en keur goed of wijs af.",
+  "copy_title": "De kopie van {name} is vastgelopen",
+  "copy_body": "Wat al is gekopieerd, is veilig. Open het om te zien waarom, en laat het dan verdergaan vanaf de laatste rij, of vraag je assistent om ernaar te kijken.",
   "mcp_body": "Uw assistent stelt voor om het te verbinden. Lees waar het is en waarom, en verbind het of wijs het af.",
   "script_title": "{name}: een programma wacht op je goedkeuring",
   "script_body": "Lees het in Automatiseringen, met de sites die het kan bereiken, en keur het vervolgens goed of af.",

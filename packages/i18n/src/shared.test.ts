@@ -49,6 +49,7 @@ interface Web {
   healthData: Texts & { days: Texts };
   files: Texts & { linked: Texts; comments: Texts };
   menu: { items: { tables: { label: string } } };
+  copies: Texts & { waits: Texts; reasons: Texts; steps: Texts };
   tables: Texts & { phone: Texts; empty: string; none: { about: string } };
   corrections: { proposals: Texts };
   inbox: Texts & { kinds: Texts; subjects: Texts & { delivery: Texts }; reminders: Texts };
@@ -318,6 +319,10 @@ function shared() {
               ...only(web.tables, "rows search yes no gone without untitled addRow noRow missing deleteRow"),
               ...web.tables.phone,
             },
+            copies: only(
+              web.copies,
+              "running stuck stopped done progress progressOf starting background waits steps reasons said safe resume ask askRequest openApis stop stopConfirm skipped emptied forget open",
+            ),
             guide: {
               next,
               back,

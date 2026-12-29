@@ -6,6 +6,9 @@ uses it without ever seeing it.
 
 Everything here is under **My Bragnan → APIs**.
 
+To bring what a service holds into Bragnan once and for all, see
+[Copying from a connected service](tables.md#copying-from-a-connected-service).
+
 ## A service Bragnan knows
 
 1. **Connect an API**, then choose the service.

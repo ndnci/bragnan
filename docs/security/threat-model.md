@@ -241,6 +241,12 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   the code. The cards of what Bragnan would do itself (ADR-0239) are written by the model from that same content: they are shown as
   plain text, twelve at most, for a closed list of parts of Bragnan. Ticking one gives no right, the tools that connect an account or turn
   something on still ask, and none of them writes to the other service. One that was not ticked cannot be marked as done.
+  To say whether the data of a service can come, a key of the import is tried only on the service whose name it has, at the address written in
+  the code for it, with a call that reads.
+- A copy from a connected service into a table (ADR-0243) follows a recipe written by the model from what the service answered, which
+  strangers may have written. The recipe only says where things are: the server refuses any call that does more than read, never leaves the
+  address of the connection (a following page elsewhere stops it), writes in one table the person can write in, and starts no automation. What it
+  reads goes through no model.
 
 - Chat apps' API base URLs are set by the administrator only; they must be HTTPS in production,
   except a server the administrator runs (Mattermost, Matrix, Nextcloud, Gotify…), which may be on

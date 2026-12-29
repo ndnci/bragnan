@@ -278,11 +278,12 @@ function Upload({ onUploaded }: { onUploaded: (item: AgentImport) => void }) {
   };
 
   const way = (id: "archive" | "ssh") => (
-    <span className="inline-flex items-center gap-2">
+    <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
       {t(`methods.${id}`)}
       {advised === id && (
         <InfoBadge
           size="xs"
+          className="shrink-0"
           color="violet"
           variant="light"
           info={
@@ -302,6 +303,11 @@ function Upload({ onUploaded }: { onUploaded: (item: AgentImport) => void }) {
       <SegmentedControl
         data-views
         className="self-start"
+        // As wide as its own words, the mark under them where there is no room beside.
+        styles={{
+          control: { flex: "1 1 auto" },
+          label: { height: "100%", overflow: "visible", whiteSpace: "normal" },
+        }}
         value={method}
         onChange={(v) => setMethod(v === "ssh" ? "ssh" : "archive")}
         data={[
@@ -712,7 +718,7 @@ function PreviewCard({
           <Held item={item} place={open} />
         </div>
       )}
-      <BetterBefore proposals={proposals} ticked={picked} onTick={tick} />
+      <BetterBefore item={item} proposals={proposals} ticked={picked} onTick={tick} />
       {p.secrets.length > 0 && (
         <Section title={t("preview.secrets")} count={p.secrets.length}>
           <p className="m-0 text-xs text-muted">{t("preview.secretsIntro")}</p>

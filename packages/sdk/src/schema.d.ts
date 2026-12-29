@@ -4223,6 +4223,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/copies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The caller's copies, the newest first. */
+        get: operations["listDataCopies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/copies/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Does not show a copy any more that is done or stopped. What it copied stays. */
+        delete: operations["forgetDataCopy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/copies/{id}/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Asks the assistant to look at a copy that is stuck, in the conversation that started it. */
+        post: operations["askDataCopy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/copies/{id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Goes on with a copy from its last row, now: one that is stuck, that was stopped, or that waits. */
+        post: operations["resumeDataCopy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/copies/{id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stops a copy: what is copied stays, and it can go on later. */
+        post: operations["stopDataCopy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/domains/allowed": {
         parameters: {
             query?: never;
@@ -12070,6 +12155,7 @@ export interface components {
         AgentImportBetter: {
             /** @description Whether the assistant would do it: ticked at first. */
             advised: boolean;
+            data?: components["schemas"]["AgentImportData"] | null;
             /** @description Its name in this import. */
             id: string;
             /** @description What the old assistant used, as people know it: `Google Calendar`. */
@@ -12180,6 +12266,20 @@ export interface components {
             /** @description `conversations`, `messages`, `files`, `tasks` or `automations`. */
             what: string;
         };
+        /** @description The outside service that holds the data of a card. */
+        AgentImportData: {
+            /** @description The person has it connected here; otherwise the key is the one of the import, and is kept with it. */
+            connected: boolean;
+            key: components["schemas"]["AgentImportDataKey"];
+            name: string;
+            /** @description Its id among the ready-made APIs. */
+            service: string;
+        };
+        /**
+         * @description What is known of the key that would bring the data.
+         * @enum {string}
+         */
+        AgentImportDataKey: "works" | "refused" | "unanswered" | "missing";
         /** @description Where the reading stands, shown with the import. */
         AgentImportDigest: {
             choice?: components["schemas"]["AgentImportDigestChoice"] | null;
@@ -13405,6 +13505,10 @@ export interface components {
             /** @description Once the import is done, more of its `proposals` for the assistant to do, by their id (ADR-0239). */
             proposals?: string[];
             /** @description What the person asks, in their language: a message of the conversation that takes care of the import. */
+            text: string;
+        };
+        AskDataCopy: {
+            /** @description What the person asks, in their language. */
             text: string;
         };
         Assessment: {
@@ -15536,6 +15640,62 @@ export interface components {
             model: string;
             /** Format: uuid */
             provider_id: string;
+        };
+        DataCopy: {
+            /** @description The card of the import it is for. */
+            card?: string | null;
+            /** Format: uuid */
+            conversation_id?: string | null;
+            /** Format: int32 */
+            copied: number;
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: int32
+             * @description Cells left empty because the column cannot hold what the service says.
+             */
+            emptied: number;
+            /**
+             * @description Why it waits or is stuck: `rate_limited`, `unreachable`, `key_refused`, `not_connected`, `refused`,
+             *     `unexpected_answer`, `another_address`, `goes_round`, `table_full`, `table_gone` or `failed`.
+             */
+            error_code?: string | null;
+            /** @description What the service answered. */
+            error_said?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            import_id?: string | null;
+            notes: components["schemas"]["TableImportNote"][];
+            /**
+             * Format: int32
+             * @description Pages of the service read to their end.
+             */
+            pages: number;
+            /**
+             * Format: date-time
+             * @description It waits until then, because the service asked for it or did not answer.
+             */
+            resume_at?: string | null;
+            /** @description The other service, as the person named it. */
+            service: string;
+            /**
+             * Format: int32
+             * @description Left out: empty, or refused by the table.
+             */
+            skipped: number;
+            /** @description `running`, `stuck`, `done` or `stopped`. */
+            status: string;
+            /** Format: uuid */
+            table_id?: string | null;
+            table_name?: string | null;
+            /**
+             * Format: int32
+             * @description How many there are, when the service says so.
+             */
+            total?: number | null;
+            /** Format: date-time */
+            updated_at: string;
         };
         DataTable: {
             /** Format: date-time */
@@ -35897,6 +36057,159 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MessageDto"][];
+                };
+            };
+        };
+    };
+    listDataCopies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataCopy"][];
+                };
+            };
+        };
+    };
+    forgetDataCopy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    askDataCopy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskDataCopy"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    resumeDataCopy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataCopy"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopDataCopy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataCopy"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };

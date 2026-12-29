@@ -105,7 +105,7 @@ pub(crate) fn named_as(all: &[Connection]) -> String {
 }
 
 /// The connection the assistant names, or why there is none.
-async fn named(ctx: &ToolCtx, args: &Value) -> Result<Connection, ToolError> {
+pub(super) async fn named(ctx: &ToolCtx, args: &Value) -> Result<Connection, ToolError> {
     let name = text(args, "api").unwrap_or_default();
     let mut tx = ctx.db.scoped(ctx.scope).await?;
     let all = store::list(&mut tx).await?;
