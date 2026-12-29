@@ -81,7 +81,7 @@ export function SideMenu({
         {inside && (
           <>
             <UnstyledButton className="menu-back" onClick={whole}>
-              <IconArrowLeft size={16} className="shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+              <IconArrowLeft size={16} className="shrink-0" aria-hidden="true" />
               {space}
             </UnstyledButton>
             <span className="px-3 pb-1 pt-3 text-[13px] font-semibold">{t(faceOf(inside).label)}</span>
@@ -122,11 +122,7 @@ export function SideMenu({
                       leftSection={<Icon size={16} aria-hidden="true" />}
                       rightSection={
                         e.tabs.length > 1 && (
-                          <IconChevronRight
-                            size={14}
-                            className="opacity-60 rtl:-scale-x-100"
-                            aria-hidden="true"
-                          />
+                          <IconChevronRight size={14} className="opacity-60" aria-hidden="true" />
                         )
                       }
                     >
@@ -173,7 +169,7 @@ export function SideMenu({
 function Step({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex items-center gap-1">
-      <IconChevronRight size={13} className="shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+      <IconChevronRight size={13} className="shrink-0" aria-hidden="true" />
       {children}
     </li>
   );

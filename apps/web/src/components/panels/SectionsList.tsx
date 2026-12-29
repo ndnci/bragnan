@@ -66,7 +66,7 @@ export function SectionsList({
     >
       <Icon size={within ? 17 : 19} stroke={1.6} className="shrink-0 text-accent" aria-hidden="true" />
       <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{t(`tabs.${id}`)}</span>
-      <IconChevronRight size={16} className="shrink-0 text-muted rtl:-scale-x-100" aria-hidden="true" />
+      <IconChevronRight size={16} className="shrink-0 text-muted" aria-hidden="true" />
     </UnstyledButton>
   );
   return (

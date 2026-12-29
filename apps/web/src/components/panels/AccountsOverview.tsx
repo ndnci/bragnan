@@ -1,7 +1,7 @@
 "use client";
 
 import { UnstyledButton } from "@mantine/core";
-import { IconChevronRight } from "@tabler/icons-react";
+import { type Icon, IconChevronRight } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { menuFor } from "@/lib/access";
 import {
@@ -51,7 +51,7 @@ export function AccountsOverview() {
   );
 }
 
-function Kind({ id, icon: Icon }: { id: string; icon: (typeof import("@tabler/icons-react"))["IconMail"] }) {
+function Kind({ id, icon: Mark }: { id: string; icon: Icon }) {
   const t = useTranslations("accounts.overview");
   const ts = useTranslations("settings.tabs");
   const count = COUNTS[id]!();
@@ -63,7 +63,7 @@ function Kind({ id, icon: Icon }: { id: string; icon: (typeof import("@tabler/ic
         data-kind={id}
         onClick={() => openSettings(id)}
       >
-        <Icon size={20} stroke={1.6} className="shrink-0 text-accent" aria-hidden="true" />
+        <Mark size={20} stroke={1.6} className="shrink-0 text-accent" aria-hidden="true" />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="text-sm font-medium">{ts(id)}</span>
           <span className="text-xs text-muted">
@@ -71,7 +71,7 @@ function Kind({ id, icon: Icon }: { id: string; icon: (typeof import("@tabler/ic
             {count ? ` · ${t("count", { count })}` : ""}
           </span>
         </span>
-        <IconChevronRight size={16} className="shrink-0 text-muted rtl:-scale-x-100" aria-hidden="true" />
+        <IconChevronRight size={16} className="shrink-0 text-muted" aria-hidden="true" />
       </UnstyledButton>
     </li>
   );

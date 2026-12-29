@@ -14898,6 +14898,99 @@
         }
       }
     },
+    "/api/v1/features": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Everything Bragnan can do here, on or off, for anybody who is signed in.",
+        "operationId": "listFeatures",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferedFeature"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/features/{id}/ask": {
+      "post": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Asks those whose role covers it to turn a feature on, or off when it is on: they are notified, and the person is told\nof the answer. 409 for what is on and is only turned off on a screen of its own.",
+        "operationId": "askForFeature",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeatureWish"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferedFeature"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files": {
       "get": {
         "tags": [
@@ -28441,7 +28534,7 @@
         "tags": [
           "runs"
         ],
-        "summary": "Looks for past requests with the assistant: a request of its own, private, that can only search and whose\nanswer is a list, one line per request: `- [title](/requests/ID): why it fits`. Follow it, stop it and\npay for it as for any other; it is in no list, and deleted like private requests are.",
+        "summary": "Looks for past requests with the assistant: a request of its own, private, that can only search and whose\nanswer is a list, one line per request: `- [title](/requests/ID): why it fits`. With `everywhere`, each line gives\nthe address of a screen of the app, or of something the person has in it. Follow it, stop it and\npay for it as for any other; it is in no list, and deleted like private requests are.",
         "operationId": "findRequests",
         "requestBody": {
           "content": {
@@ -51133,7 +51226,8 @@
           "no_sandbox",
           "not_offered",
           "server",
-          "role"
+          "role",
+          "in_use"
         ]
       },
       "FeatureRequest": {
@@ -51169,6 +51263,15 @@
           },
           "user_name": {
             "type": "string"
+          }
+        }
+      },
+      "FeatureWish": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "What it is for, at most 500 characters."
           }
         }
       },
@@ -52087,9 +52190,13 @@
           "question"
         ],
         "properties": {
+          "everywhere": {
+            "type": "boolean",
+            "description": "Look in all of Bragnan, not only among the past requests: its screens and settings, tasks, files, tables,\nautomations, memory."
+          },
           "question": {
             "type": "string",
-            "description": "What the person remembers of the request, in their own words.",
+            "description": "What the person looks for, in their own words.",
             "maxLength": 2000
           }
         }
@@ -60885,6 +60992,56 @@
           }
         }
       },
+      "OfferedFeature": {
+        "type": "object",
+        "description": "A feature as everybody sees it (ADR-0238): what this instance offers, and what it could.",
+        "required": [
+          "id",
+          "group",
+          "on",
+          "sensitive",
+          "experimental",
+          "menus",
+          "askable"
+        ],
+        "properties": {
+          "askable": {
+            "type": "boolean",
+            "description": "Whether the person can ask the administrators to change it: to turn it on, or off when it is on."
+          },
+          "asked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the person asked the administrators to change it, while nobody answered."
+          },
+          "experimental": {
+            "type": "boolean",
+            "description": "It could not be tried for real by those who made it."
+          },
+          "group": {
+            "type": "string",
+            "description": "The part of the list it is in."
+          },
+          "id": {
+            "type": "string",
+            "description": "One of `contracts/features.json`."
+          },
+          "menus": {
+            "type": "boolean",
+            "description": "It has screens in the person's menus, which they may hide (`preferences.hidden_features`)."
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "sensitive": {
+            "type": "boolean",
+            "description": "It opens a way in, or lets something out."
+          }
+        }
+      },
       "OidcLinkRequest": {
         "type": "object",
         "required": [
@@ -63124,7 +63281,8 @@
           "health_online",
           "timezone_guessed",
           "timezone_kept",
-          "header"
+          "header",
+          "hidden_features"
         ],
         "properties": {
           "advice": {
@@ -63199,6 +63357,13 @@
           "helpers_talk": {
             "type": "boolean",
             "description": "The helpers of one request tell each other what they find."
+          },
+          "hidden_features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The features whose screens are out of this person's own menus: ids of `GET /features`."
           },
           "hidden_words": {
             "type": "array",
@@ -74621,6 +74786,16 @@
               "boolean",
               "null"
             ]
+          },
+          "hidden_features": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The features whose screens are out of this person's own menus."
           },
           "hidden_words": {
             "type": [

@@ -193,7 +193,7 @@ pub fn get(id: &str) -> Option<&'static Setting> {
 /// sections of My Bragnan. The same as `needs` in `settingsTabs.ts`, compared by a test.
 pub fn needs(section: &str) -> Option<Capability> {
     Some(match section {
-        "members" => Capability::People,
+        "members" | "directory" => Capability::People,
         "subscription" => Capability::Owners,
         "roles" => Capability::Roles,
         "audit" => Capability::Audit,

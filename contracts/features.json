@@ -112,6 +112,7 @@
       "switch": "own",
       "default": true,
       "section": "chatApps",
+      "menus": true,
       "paths": ["/chats"]
     },
     {
@@ -122,8 +123,7 @@
       "switch": "own",
       "default": false,
       "sensitive": true,
-      "section": "features",
-      "menus": true
+      "section": "features"
     },
     {
       "id": "group_spaces",
@@ -496,6 +496,7 @@
       "switch": "own",
       "default": false,
       "section": "sharedWaysOut",
+      "menus": true,
       "paths": ["/ways-out"]
     },
     {
@@ -507,7 +508,6 @@
       "default": false,
       "sensitive": true,
       "section": "features",
-      "menus": true,
       "tools": ["computer_code"]
     },
     {
@@ -561,6 +561,7 @@
       "switch": "own",
       "default": false,
       "section": "githubApp",
+      "menus": true,
       "tools": [
         "github_repos",
         "github_search",
@@ -579,8 +580,7 @@
       "switch": "own",
       "default": false,
       "sensitive": true,
-      "section": "features",
-      "menus": true
+      "section": "features"
     },
     {
       "id": "virtual_cards",
