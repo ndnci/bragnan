@@ -11,6 +11,7 @@ import { useSure } from "@/lib/useSure";
 import { DisabledReason } from "../../Explain";
 import { useNotify } from "../ui";
 import { useSizes } from "./Rating";
+import { saidHere } from "@/lib/errors";
 
 /** Codes the server leaves on a failed download when this server cannot run the model after all. */
 const SERVER_REASONS = ["disk_low", "memory_low", "gpu_needed"] as const;
@@ -21,8 +22,11 @@ export function useStopDownload() {
   const cancel = useCancelLocalModel();
   const stop = (name: string) =>
     cancel.mutate(name, {
-      onError: (e) =>
-        e instanceof ApiError && e.status === 409 ? notify.warn(t("tooLateToStop")) : notify.error(e),
+      onError: (e) => {
+        if (!(e instanceof ApiError && e.status === 409)) return notify.error(e);
+        saidHere(e);
+        notify.warn(t("tooLateToStop"));
+      },
     });
   return { stop, pending: cancel.isPending };
 }

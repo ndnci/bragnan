@@ -1050,6 +1050,41 @@ async fn provider_keys_are_tested_before_they_are_saved() {
     anyway["skip_test"] = json!(true);
     let (s, _, b) = call(&app, send("POST", "/api/v1/providers", anyway)).await;
     assert_eq!((s, &b["models"]), (StatusCode::CREATED, &json!([])), "{b}");
+
+    // One that wants a key says so, and answers with it, also when the address of a call was given.
+    let guarded = Router::new().route(
+        "/v1/models",
+        axum::routing::get(|headers: axum::http::HeaderMap| async move {
+            if headers
+                .get(header::AUTHORIZATION)
+                .is_some_and(|h| h == "Bearer own-0123456789")
+            {
+                Ok(axum::Json(json!({ "data": [{ "id": "own-model" }] })))
+            } else {
+                Err(StatusCode::UNAUTHORIZED)
+            }
+        }),
+    );
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = format!("http://{}/v1/chat/completions", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, guarded).await.unwrap() });
+    let mut own =
+        json!({ "kind": "openai_compatible", "base_url": address, "shared": true, "allow_private": true });
+    let (s, _, b) = call(&app, send("POST", "/api/v1/providers", own.clone())).await;
+    assert_eq!(
+        (s, refused(&b)),
+        (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            (json!("api_key"), json!("key_needed"))
+        )
+    );
+    own["api_key"] = json!("own-0123456789");
+    let (s, _, b) = call(&app, send("POST", "/api/v1/providers", own)).await;
+    assert_eq!(
+        (s, &b["models"][0]["id"], &b["has_key"]),
+        (StatusCode::CREATED, &json!("own-model"), &json!(true)),
+        "{b}"
+    );
 }
 
 #[tokio::test]

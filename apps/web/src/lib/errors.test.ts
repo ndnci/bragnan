@@ -2,7 +2,7 @@ import { ApiError } from "@bragnan/sdk";
 import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { errorMessage, fieldErrors, shouldRetry } from "./errors";
+import { errorMessage, fieldErrors, saidHere, shouldRetry, unsaid } from "./errors";
 
 const root = join(__dirname, "../../../..");
 const messages = JSON.parse(readFileSync(join(root, "packages/i18n/messages/en.json"), "utf8")) as {
@@ -60,6 +60,33 @@ describe("field errors", () => {
       ],
     } as never);
     expect(fieldErrors(error, t)).toEqual({ a: "errors.fields.required", b: "errors.fields.invalid" });
+  });
+
+  it("what no field on screen said is left to say, once", () => {
+    const t = Object.assign((key: string) => key, { has: () => true });
+    const refusal = () =>
+      new ApiError(422, {
+        code: "validation_failed",
+        fields: [
+          { field: "base_url", code: "invalid" },
+          { field: "api_key", code: "key_needed" },
+        ],
+      } as never);
+    const [silent, half, whole, own] = [refusal(), refusal(), refusal(), refusal()];
+    expect(unsaid(silent, t)).toBe("errors.fields.invalid errors.fields.key_needed");
+    // The form has a field for the address, and none for the key. Counting the messages shows none of them.
+    const errs = fieldErrors(half, t);
+    expect(Object.keys(errs)).toHaveLength(2);
+    expect(errs.base_url).toBe("errors.fields.invalid");
+    expect(unsaid(half, t)).toBe("errors.fields.key_needed");
+    errorMessage(whole, t);
+    expect(unsaid(whole, t)).toBeNull();
+    saidHere(own);
+    expect(unsaid(own, t)).toBeNull();
+    // An error that is about no field.
+    const lost = new ApiError(500, undefined);
+    expect(unsaid(lost, t)).toBe("errors.generic");
+    expect(unsaid(lost, t)).toBeNull();
   });
 
   it("a file refused by a proxy in front, with a page of its own, is still too large", () => {

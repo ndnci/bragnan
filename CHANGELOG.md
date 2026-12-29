@@ -26,6 +26,12 @@ its Conventional Commits.
   are cards, with how much of its budget or of its time is used while it works.
 - **Bragnan is on YouTube**: [@bragnan_official](https://www.youtube.com/@bragnan_official), in **My Bragnan → Support** beside the others.
 
+### When something is refused
+- **Fixed:** a server of your own that asks for a key could not be added: **Administration → Models** now has a field for it, and **Add a key** on one that is
+  there already. The address of a call (`…/v1/chat/completions`) is accepted too: Bragnan keeps where the calls start.
+- **Fixed:** an action that failed could say nothing at all, when what was wrong had no field on the screen, or when a button had no words for it. Every refusal is
+  now said, whatever the screen, in the app on your phone too.
+
 ### Bragnan on your own computer
 - **The documentation says how to install Bragnan on a PC**: one page each for Windows, macOS and Linux beside the one for a server, with what is included or not,
   and what happens when the computer sleeps. ([Installing](https://github.com/ndnci/bragnan/blob/main/docs/operations/install.md))

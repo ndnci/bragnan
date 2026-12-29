@@ -913,6 +913,8 @@ export function usePairing(id: string | null) {
 export function useCancelPairing() {
   return useMutation({
     mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/me/pairings/{id}", { params: { path: { id } } })),
+    // Sent by closing a window, also after the device used the code: nobody asked for anything.
+    meta: { quiet: true },
   });
 }
 

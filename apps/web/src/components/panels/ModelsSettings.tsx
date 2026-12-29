@@ -519,14 +519,14 @@ function ProviderCard({
                 {t("makeDefault")}
               </Button>
             )}
-            {entry?.requires_key && (
+            {entry && takesKey(entry) && !p.connection && (
               <Button
                 size="compact-sm"
                 variant="subtle"
                 leftSection={<IconKey size={14} aria-hidden="true" />}
                 onClick={() => setReplacing(true)}
               >
-                {t("replaceKey")}
+                {t(p.has_key ? "replaceKey" : "addKey")}
               </Button>
             )}
             <Button
@@ -667,6 +667,9 @@ function ReplaceKey({ id, onDone }: { id: string; onDone: () => void }) {
   );
 }
 
+/** Whether a key can be given: a service always wants one, a server of one's own sometimes does. */
+const takesKey = (entry: CatalogEntry) => entry.requires_key || entry.custom_base_url;
+
 /** Codes of the field errors in `err`, as the server sent them. */
 function fieldCodes(err: unknown): string[] {
   return err instanceof ApiError ? err.fields.map((f) => f.code) : [];
@@ -762,32 +765,35 @@ function AddProvider({
             onChange={(e) => setLabel(e.currentTarget.value)}
             error={errors.label}
           />
-          {entry.requires_key && (
-            <PasswordInput
-              label={t("apiKey")}
-              description={
-                entry.key_url && (
-                  <Anchor href={entry.key_url} target="_blank" rel="noreferrer" size="xs">
-                    {t("guide.keyLink", { provider: entry.label })}
-                    <IconExternalLink size={12} aria-hidden="true" className="ms-1 inline align-[-1px]" />
-                  </Anchor>
-                )
-              }
-              required
-              autoComplete="off"
-              value={apiKey}
-              onChange={(e) => setApiKey(e.currentTarget.value)}
-              error={errors.api_key}
-            />
-          )}
           {entry.custom_base_url && (
             <TextInput
               label={t("baseUrl")}
+              description={t("baseUrlHelp")}
               placeholder={entry.default_base_url ?? "https://"}
               required={!entry.default_base_url}
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.currentTarget.value)}
               error={errors.base_url}
+            />
+          )}
+          {takesKey(entry) && (
+            <PasswordInput
+              label={t("apiKey")}
+              description={
+                entry.key_url ? (
+                  <Anchor href={entry.key_url} target="_blank" rel="noreferrer" size="xs">
+                    {t("guide.keyLink", { provider: entry.label })}
+                    <IconExternalLink size={12} aria-hidden="true" className="ms-1 inline align-[-1px]" />
+                  </Anchor>
+                ) : (
+                  !entry.requires_key && t("apiKeyOwn")
+                )
+              }
+              required={entry.requires_key}
+              autoComplete="off"
+              value={apiKey}
+              onChange={(e) => setApiKey(e.currentTarget.value)}
+              error={errors.api_key}
             />
           )}
           {isAdmin ? (
