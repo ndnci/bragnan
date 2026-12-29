@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyEvent, approvalBatches, emptyRun, isTerminal, presenceOf, type RunView } from "./run";
+import { applyEvent, approvalBatches, emptyRun, isTerminal, presenceOf, withoutChoices, type RunView } from "./run";
 import { follow, SseParser, type StreamingFetch } from "./sse";
 
 describe("server-sent events", () => {
@@ -246,5 +246,34 @@ describe("what the sphere shows of a request", () => {
         ["message.delta", { text: "So far", whole: true }],
       ),
     ).toBe("waitingConfirmation");
+  });
+});
+
+describe("an answer that asks how to go on", () => {
+  const choices = ["In the shared space", "Forget it"];
+  const asked = "Where are your tasks?";
+
+  it("leaves out the list at its end, shown as buttons", () => {
+    expect(withoutChoices(`${asked}\n\n1. In the shared space\n2. Forget it`, choices)).toBe(asked);
+  });
+
+  it("keeps everything else", () => {
+    const own = `${asked}\n\n1. In the shared space\n2. Another one`;
+    expect(withoutChoices(own, choices)).toBe(own);
+    expect(withoutChoices(asked, [])).toBe(asked);
+  });
+
+  it("offers its choices until it goes on", () => {
+    const say = (view: RunView, kind: string, payload: unknown) =>
+      applyEvent(view, kind, JSON.stringify({ payload }));
+    const asks = say(emptyRun, "run.choices", { reason: "loop_detected", choices });
+    expect(say(asks, "run.status", { status: "succeeded" }).choices).toEqual(choices);
+    expect(say(asks, "run.status", { status: "queued" }).choices).toBeNull();
+    // Stopped without a choice of its own: only going on is offered.
+    expect(say(emptyRun, "run.choices", { reason: "max_steps", limit: true })).toMatchObject({
+      choices: [],
+      limit: "max_steps",
+    });
+    expect(emptyRun.choices).toBeNull();
   });
 });

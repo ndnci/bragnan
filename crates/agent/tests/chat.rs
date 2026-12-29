@@ -378,9 +378,8 @@ async fn nothing_is_allowed_from_a_chat_while_the_mouse_is_used() {
     let hello = text(1, "777", &format!("/start {c}"));
     chat::handle(&db, &cl, Channel::TELEGRAM, hello).await.unwrap();
 
-    // Two requests that wait for a yes, each with its buttons.
-    let mut asked = Vec::new();
-    for (update, title) in [(2, "Pay the rent"), (3, "Water the plants")] {
+    // A request that waits for a yes, with its buttons.
+    let ask = async |update: u32, title: &str| {
         let task = task(&db, ada, title).await;
         let order = format!(r#"Delete it [[tool:delete_task {{"id":"{task}"}}]]"#);
         chat::handle(&db, &cl, Channel::TELEGRAM, text(update, "777", &order))
@@ -392,8 +391,8 @@ async fn nothing_is_allowed_from_a_chat_while_the_mouse_is_used() {
         let ask = sent(&calls, "sendMessage").pop().unwrap();
         let row = &ask["reply_markup"]["inline_keyboard"][0];
         let button = |i: usize| row[i]["callback_data"].as_str().unwrap().to_owned();
-        asked.push((task, run, button(0), button(1)));
-    }
+        (task, run, button(0), button(1))
+    };
     let press = async |update: u32, data: &str| {
         let pressed = Inbound {
             at: At::default(),
@@ -413,12 +412,13 @@ async fn nothing_is_allowed_from_a_chat_while_the_mouse_is_used() {
 
     // Used a moment ago: no yes from here, and the request still waits. A no is always taken.
     hands_used(&db, ada, 2).await;
-    let (rent, run, allow, _) = &asked[0];
-    assert!(press(4, allow).await.contains("mouse and keyboard"));
-    assert_eq!(status(&db, ada, *run).await, "waiting_user");
-    let (plants, _, _, deny) = &asked[1];
-    assert_eq!(press(5, deny).await, "Denied.");
-    assert!(exists(&db, *plants).await);
+    let (plants, watering, _, deny) = ask(2, "Water the plants").await;
+    assert_eq!(press(3, &deny).await, "Denied.");
+    run_once(&db, ada, watering).await;
+    assert!(exists(&db, plants).await);
+    let (rent, run, allow, _) = ask(4, "Pay the rent").await;
+    assert!(press(5, &allow).await.contains("mouse and keyboard"));
+    assert_eq!(status(&db, ada, run).await, "waiting_user");
 
     // Long after, the chat answers again, whatever the computers of other people do.
     sqlx::query("UPDATE computer_orders SET taken_at = now() - interval '1 hour'")
@@ -426,9 +426,45 @@ async fn nothing_is_allowed_from_a_chat_while_the_mouse_is_used() {
         .await
         .unwrap();
     hands_used(&db, bob, 1).await;
-    assert_eq!(press(6, allow).await, "Allowed.");
-    run_once(&db, ada, *run).await;
-    assert!(!exists(&db, *rent).await);
+    assert_eq!(press(6, &allow).await, "Allowed.");
+    run_once(&db, ada, run).await;
+    assert!(!exists(&db, rent).await);
+}
+
+/// A message written where a request waits for the person answers it (ADR-0241): what waits is not done, its buttons go,
+/// and the same request goes on.
+#[tokio::test]
+async fn a_message_answers_the_request_that_waits() {
+    let db = fresh_db().await;
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let c = code(&db, ada, Channel::TELEGRAM).await;
+    let say = async |update: u32, words: &str| {
+        chat::handle(&db, &cl, Channel::TELEGRAM, text(update, "777", words))
+            .await
+            .unwrap();
+    };
+    say(1, &format!("/start {c}")).await;
+    let rent = task(&db, ada, "Pay the rent").await;
+    say(2, &format!(r#"Delete it [[tool:delete_task {{"id":"{rent}"}}]]"#)).await;
+    let run = chat_run(&db).await;
+    run_once(&db, ada, run).await;
+    chat::relay(&db, &cl).await.unwrap();
+    assert_eq!(status(&db, ada, run).await, "waiting_user");
+
+    say(3, "yes, but keep it until Friday").await;
+    let edit = sent(&calls, "editMessageText").pop().unwrap();
+    assert!(edit["text"].as_str().unwrap().contains("Denied"), "{edit}");
+    assert_eq!(chat_run(&db).await, run, "no request of its own");
+    assert_eq!(status(&db, ada, run).await, "queued");
+    run_once(&db, ada, run).await;
+    assert_eq!(status(&db, ada, run).await, "succeeded");
+    assert!(exists(&db, rent).await);
+
+    // Nothing waits any more: the next message is a request.
+    say(4, "thanks").await;
+    assert_ne!(chat_run(&db).await, run);
 }
 
 #[tokio::test]

@@ -522,6 +522,8 @@ export default function Chat() {
   };
   const pages = usePages(paged && turns.length > 0, goTo);
   const busy = !!last && !isTerminal(last.view.phase);
+  /** It waits for the person: what they write answers it, and what waits is not done (ADR-0241). */
+  const awaited = busy && last.view.approvals.some((a) => a.status === "pending");
 
   /** Adds an instruction to the request on screen, which goes on. */
   const steer = async (text: string) => {
@@ -531,7 +533,7 @@ export default function Chat() {
         api.POST("/api/v1/runs/{id}/steer", { params: { path: { id: last.runId } }, body: { text } }),
       );
       setMessage((m) => ({ ...m, text: "" }));
-      setTold(ts("steered"));
+      setTold(ts(awaited ? "saidInstead" : "steered"));
     } catch (e) {
       setError(said(e));
     }
@@ -1018,7 +1020,11 @@ export default function Chat() {
                     <Helpers runId={turn.runId} busy={!isTerminal(turn.view.phase)} />
                   )}
                   {approvalBatches(turn.view.approvals).map((asked) => (
-                    <ApprovalCard key={asked[0].id} asked={asked} />
+                    <ApprovalCard
+                      key={asked[0].id}
+                      asked={asked}
+                      onWords={turn === last ? () => input.current?.focus() : undefined}
+                    />
                   ))}
                   {turn.view.steps
                     .filter((s) => s.tool === "api_connect" && s.status === "succeeded" && s.subject)
@@ -1119,6 +1125,7 @@ export default function Chat() {
             onSend={() => void send(message)}
             onStop={() => last && stop(last.runId)}
             busy={busy}
+            awaited={awaited}
             stopping={busy && stopping === last?.runId}
             sending={sending}
             uploading={uploading}

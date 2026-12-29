@@ -762,6 +762,19 @@ test("everything of a service is not allowed for good from an action that destro
   await expect(always.last()).toContainText("the service says that this action destroys something");
 });
 
+test("what waits can be answered in the person's own words", async ({ page }) => {
+  await ask(page, [...started, question, ["run.status", { status: "waiting_user" }]]);
+  const card = page.getByTestId("approval-card");
+  await card.getByRole("button", { name: "Say something else" }).click();
+  const field = page.getByRole("textbox", { name: "Message Bragnan" });
+  await expect(field).toBeFocused();
+  await expect(field).toHaveAttribute("placeholder", "Or say what you want instead…");
+  await field.fill("Not Sam, Alex");
+  await expect(
+    page.getByRole("button", { name: "Send this instead: what waits is not done" }),
+  ).toBeEnabled();
+});
+
 test("after a doubt, an answer can count for longer too", async ({ page }) => {
   const doubt: Event = [
     "approval.requested",

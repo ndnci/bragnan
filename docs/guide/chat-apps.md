@@ -36,6 +36,9 @@ answer is for all of them. Only the last question
 of the chat can be answered that way, within a day. Turn **Answer approval requests here** off in
 My Bragnan → Chats to approve only in the web app.
 
+Or write what you want instead: what waits is not done, and the request goes on with your message. Words never allow anything,
+not even “yes”: only the button or its number does.
+
 WhatsApp, Messenger and WeCom let a business write to you only within 24 hours of your last message
 there. After that, your notifications stay in your inbox until you write again (WhatsApp may still
 send a short notice when your administrator set one up).

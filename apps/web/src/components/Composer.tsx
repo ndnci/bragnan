@@ -116,6 +116,8 @@ export interface ComposerProps {
   stopping?: boolean;
   /** While busy, sending adds an instruction to the request in progress. */
   onSteer?: (text: string) => void;
+  /** The request waits for the person: what they write answers it, and what waits is not done. */
+  awaited?: boolean;
   /** Reopens a past request (the history button is shown when given). */
   onOpenRecent?: (r: RecentRequest) => void;
   /**
@@ -145,6 +147,7 @@ export function Composer({
   onStop,
   stopping = false,
   onSteer,
+  awaited = false,
   onOpenRecent,
   onUnavailable,
   unavailable,
@@ -637,7 +640,7 @@ export function Composer({
           data-composer
           aria-label={t("label")}
           aria-describedby={editing ? "composer-editing" : undefined}
-          placeholder={working && onSteer ? t("steerPlaceholder") : t("placeholder")}
+          placeholder={working && onSteer ? t(awaited ? "insteadPlaceholder" : "steerPlaceholder") : t("placeholder")}
           value={text}
           readOnly={replacing}
           onChange={(e) => {
@@ -853,13 +856,13 @@ export function Composer({
               {onSteer && text.trim() && (
                 <SendParts variant="light" onNewTopic={sendApart} onPrivate={sendPrivately}>
                   <DisabledReason reason={problem}>
-                    <Tooltip label={t("steer")} disabled={problem !== null}>
+                    <Tooltip label={t(awaited ? "instead" : "steer")} disabled={problem !== null}>
                       <ActionIcon
                         type="submit"
                         variant="light"
                         size={38}
                         radius={13}
-                        aria-label={t("steer")}
+                        aria-label={t(awaited ? "instead" : "steer")}
                         disabled={problem !== null}
                       >
                         <IconArrowUp size={20} stroke={1.8} />

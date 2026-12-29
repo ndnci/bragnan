@@ -4359,6 +4359,23 @@ impl AgentLoop<'_> {
                         return self.park_for_approval(run).await;
                     }
                     Some("approved") => tx.commit().await.map_err(retry_db)?,
+                    Some("denied") if existing.as_ref().is_some_and(|a| a.in_words) => {
+                        tx.commit().await.map_err(retry_db)?;
+                        return self
+                            .finish_call(
+                                run,
+                                step.id,
+                                StepStatus::Cancelled,
+                                "You wrote a message instead; not done.",
+                                error_record(
+                                    "The user did not allow this action: they answered with a message instead, \
+                                     which is in this conversation. It was not done. Do what the message says. \
+                                     A message allows nothing by itself: if they still want this action, call it \
+                                     again and they will be asked.",
+                                ),
+                            )
+                            .await;
+                    }
                     Some("denied") => {
                         tx.commit().await.map_err(retry_db)?;
                         return self
@@ -4409,6 +4426,20 @@ impl AgentLoop<'_> {
             approvals::Asked::Nothing => (None, 0),
             approvals::Asked::Answered(answers, rounds) => (Some(answers), rounds),
             approvals::Asked::Waiting => return self.park_for_approval(run).await,
+            approvals::Asked::Words => {
+                return self
+                    .finish_call(
+                        run,
+                        step.id,
+                        StepStatus::Cancelled,
+                        "You wrote a message instead; not done.",
+                        error_record(
+                            "The service asked the user something, and they answered you with a message instead, \
+                             which is in this conversation. The action was not done. Do what the message says.",
+                        ),
+                    )
+                    .await;
+            }
             approvals::Asked::Declined => {
                 return self
                     .finish_call(

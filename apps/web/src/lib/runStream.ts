@@ -792,16 +792,6 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
   return view;
 }
 
-/**
- * The answer of a request that asks how to go on ends with the numbered list of its choices
- * (other screens have no buttons): without it, where the choices are buttons.
- */
-export function withoutChoices(text: string, choices: readonly string[]): string {
-  if (choices.length === 0) return text;
-  const list = choices.map((c, i) => `${i + 1}. ${c}`).join("\n");
-  return text.endsWith(list) ? text.slice(0, -list.length).trimEnd() : text;
-}
-
 export function isTerminal(phase: RunPhase) {
   return terminal.has(phase);
 }
