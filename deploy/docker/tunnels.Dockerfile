@@ -5,7 +5,7 @@
 # Multi-arch (amd64, arm64).
 #   docker build -f deploy/docker/tunnels.Dockerfile -t bragnan-tunnels .
 
-ARG RUST_IMAGE=rust:1.100.1-trixie
+ARG RUST_IMAGE=rust:1.101.0-trixie
 ARG RUNTIME_IMAGE=debian:trixie-slim
 ARG GO_IMAGE=golang:1.27.5-trixie
 # Built here rather than downloaded: the last releases (Tailscale v1.106.7, wireproxy v1.1.3) were built with a Go and a

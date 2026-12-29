@@ -10,7 +10,7 @@ version = "0.24.0"
 edition = "2024"
 license = "Apache-2.0"
 publish = false
-rust-version = "1.100"
+rust-version = "1.101"
 
 # The same plugin with a zbus that has no known flaw: its Cargo.toml says until when.
 [patch.crates-io]
