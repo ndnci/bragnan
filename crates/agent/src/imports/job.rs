@@ -75,6 +75,8 @@ pub struct Asked {
     /// What Bragnan is asked once it is done, in the person's words: it finishes the work (ADR-0233). Nothing: the
     /// person does the rest.
     pub then: Option<String>,
+    /// What it does itself instead of what the old assistant used, by their ids (ADR-0239): part of that work.
+    pub proposals: Vec<String>,
 }
 
 /// The longest request made at the end of an import.
@@ -370,6 +372,10 @@ pub async fn start(x: &Imports, scope: Scope, id: Uuid, asked: &Asked) -> Result
     {
         return Err(Error::field("then", "invalid"));
     }
+    // Ticked without the work that does it, it would never be done.
+    if asked.then.is_none() && !asked.proposals.is_empty() {
+        return Err(Error::field("then", "required"));
+    }
     let mut tx = x.db.scoped(scope).await?;
     if let Some(folder) = asked.folder
         && super::path_of_folder(&mut tx, folder).await?.is_none()
@@ -410,6 +416,8 @@ pub async fn start(x: &Imports, scope: Scope, id: Uuid, asked: &Asked) -> Result
             "This import is no longer waiting: upload the archive again.",
         ));
     }
+    // Before it is done, what is unticked is no longer chosen; what is left aside may be imported later without them.
+    super::better::choose(&mut tx, id, &asked.proposals, status != "done").await?;
     sqlx::query(
         "UPDATE agent_imports SET status = 'running', asked = $2, steps = $3, report = NULL, finished_at = NULL,
                 -- Undoing it looks at what was made since the first time it ran.
@@ -521,8 +529,12 @@ pub async fn carry_out(x: &Imports, scope: Scope, id: Uuid) -> Result<(), Error>
         automations = report.automations, "agent import finished");
     if let Some(words) = asked.then {
         // What was imported is there whatever becomes of this: its screen offers to ask again.
-        if let Err(e) = ask(&x.db, scope, id, words).await {
+        if let Err(e) = ask(&x.db, scope, id, words, &[]).await {
             tracing::warn!(import = %id, error = %e.message, "the work after an import did not start");
+            // Nobody will do what was ticked with it: it can be ticked again.
+            let mut tx = x.db.scoped(scope).await?;
+            super::better::choose(&mut tx, id, &[], true).await?;
+            tx.commit().await.map_err(db_err)?;
         }
     }
     Ok(())
@@ -535,16 +547,25 @@ pub async fn ask(
     scope: Scope,
     id: Uuid,
     words: String,
+    proposals: &[String],
 ) -> Result<(crate::runs::Run, crate::runs::Message), Error> {
     let then = words.clone();
-    let conversation: Option<Uuid> = {
+    let (conversation, was) = {
         let mut tx = db.scoped(scope).await?;
-        sqlx::query_scalar("SELECT conversation_id FROM agent_imports WHERE id = $1")
-            .bind(id)
-            .fetch_optional(&mut *tx)
-            .await
-            .map_err(db_err)?
-            .ok_or_else(Error::not_found)?
+        let (conversation, status): (Option<Uuid>, String) =
+            sqlx::query_as("SELECT conversation_id, status FROM agent_imports WHERE id = $1")
+                .bind(id)
+                .fetch_optional(&mut *tx)
+                .await
+                .map_err(db_err)?
+                .ok_or_else(Error::not_found)?;
+        // Before it starts, they are ticked with everything else.
+        if status != "done" && !proposals.is_empty() {
+            return Err(Error::field("proposals", "invalid"));
+        }
+        let was = super::better::choose(&mut tx, id, proposals, false).await?;
+        tx.commit().await.map_err(db_err)?;
+        (conversation, was)
     };
     let started = crate::runs::start(
         db,
@@ -557,7 +578,17 @@ pub async fn ask(
             ..crate::runs::StartRun::default()
         },
     )
-    .await?;
+    .await;
+    let started = match started {
+        Ok(s) => s,
+        Err(e) => {
+            // Nobody will do them: they can be ticked again.
+            let mut tx = db.scoped(scope).await?;
+            super::better::put_back(&mut tx, id, &was).await?;
+            tx.commit().await.map_err(db_err)?;
+            return Err(e);
+        }
+    };
     // Asked by hand after an import that did not ask for it: written with the rest of what was asked.
     let mut tx = db.scoped(scope).await?;
     sqlx::query(

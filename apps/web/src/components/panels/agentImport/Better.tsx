@@ -1,0 +1,243 @@
+"use client";
+
+import { Button, Checkbox } from "@mantine/core";
+import {
+  IconAddressBook,
+  IconApi,
+  IconApps,
+  IconBrain,
+  IconBrandGithub,
+  IconCalendar,
+  IconDeviceDesktop,
+  IconFiles,
+  IconKey,
+  IconListCheck,
+  IconMail,
+  IconMicrophone,
+  IconNotes,
+  IconPhotoSpark,
+  IconRepeat,
+  IconSearch,
+  IconSparkles,
+  IconTable,
+  IconTarget,
+  IconTool,
+  IconWorld,
+  type Icon,
+} from "@tabler/icons-react";
+import {
+  isPicked,
+  pick,
+  pickedIds,
+  waitingOf,
+  type Better as Proposal,
+  type Picks,
+} from "@bragnan/client/imports";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { Alert } from "@/components/Alert";
+import { useAskAgentImport, type AgentImport } from "@/lib/api";
+import { Explained, InfoBadge } from "../../Explain";
+import { useNotify } from "../ui";
+
+const LOOK: Record<Proposal["place"], { icon: Icon; color: string }> = {
+  calendar: { icon: IconCalendar, color: "red" },
+  contacts: { icon: IconAddressBook, color: "pink" },
+  mail: { icon: IconMail, color: "blue" },
+  tables: { icon: IconTable, color: "green" },
+  notes: { icon: IconNotes, color: "yellow" },
+  tasks: { icon: IconListCheck, color: "teal" },
+  goals: { icon: IconTarget, color: "orange" },
+  automations: { icon: IconRepeat, color: "orange" },
+  files: { icon: IconFiles, color: "violet" },
+  vault: { icon: IconKey, color: "indigo" },
+  web_search: { icon: IconSearch, color: "cyan" },
+  browser: { icon: IconWorld, color: "cyan" },
+  memory: { icon: IconBrain, color: "grape" },
+  voice: { icon: IconMicrophone, color: "pink" },
+  apis: { icon: IconApi, color: "green" },
+  workshop: { icon: IconTool, color: "orange" },
+  github: { icon: IconBrandGithub, color: "gray" },
+  computers: { icon: IconDeviceDesktop, color: "blue" },
+  apps: { icon: IconApps, color: "lime" },
+  creation: { icon: IconPhotoSpark, color: "pink" },
+};
+const STATE_COLOR = { chosen: "blue", done: "green", not_done: "yellow" } as const;
+
+/** One thing Bragnan would do itself: what it takes the place of, what changes, what to know first, and a box. */
+function Card({
+  proposal: p,
+  ticked,
+  onTick,
+}: {
+  proposal: Proposal;
+  /** Null when there is nothing to choose any more. */
+  ticked: boolean | null;
+  onTick: (on: boolean) => void;
+}) {
+  const t = useTranslations("agentImports.better");
+  const { icon: Mark, color } = LOOK[p.place];
+  const tint = ticked === false ? "var(--muted)" : `var(--mantine-color-${color}-filled)`;
+  const state = p.state === "proposed" ? null : p.state;
+  return (
+    <li
+      data-testid={`import-better-${p.id}`}
+      className={`flex min-w-0 flex-col gap-2 rounded-2xl border bg-surface p-3 transition-colors ${
+        ticked ? "border-accent" : ticked === false ? "border-dashed border-line" : "border-line"
+      }`}
+    >
+      <div className="flex items-start gap-2.5">
+        <span
+          className="flex size-9 shrink-0 items-center justify-center rounded-xl"
+          style={{ color: tint, background: `color-mix(in srgb, ${tint} 16%, transparent)` }}
+        >
+          <Mark size={20} aria-hidden="true" />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-[13px] font-medium">{t(`places.${p.place}`)}</span>
+          <small className="text-[11px] text-muted [overflow-wrap:anywhere]" dir="auto">
+            {t("insteadOf", { what: p.instead_of })}
+          </small>
+        </span>
+        {state ? (
+          <InfoBadge info={t(`stateInfo.${state}`)} color={STATE_COLOR[state]} variant="light">
+            {t(`state.${state}`)}
+          </InfoBadge>
+        ) : (
+          p.advised && (
+            <InfoBadge info={t("advisedInfo")} color="violet" variant="light">
+              {t("advised")}
+            </InfoBadge>
+          )
+        )}
+        {ticked !== null && (
+          <Checkbox
+            size="sm"
+            className="mt-0.5"
+            checked={ticked}
+            onChange={(e) => onTick(e.currentTarget.checked)}
+            aria-label={t("tick", { title: p.title })}
+          />
+        )}
+      </div>
+      <b className="text-sm font-semibold text-ink [overflow-wrap:anywhere]" dir="auto">
+        {p.title}
+      </b>
+      <p className="m-0 text-[13px] text-muted [overflow-wrap:anywhere]" dir="auto">
+        {p.what}
+      </p>
+      {p.note && state !== "done" && (
+        <Alert color={p.note.warning ? "yellow" : "blue"} variant="light" p="xs" className="mt-auto">
+          <span className="text-xs [overflow-wrap:anywhere]" dir="auto">
+            {p.note.text}
+          </span>
+        </Alert>
+      )}
+      {p.outcome && (
+        <Alert color={p.state === "done" ? "green" : "yellow"} variant="light" p="xs" className="mt-auto">
+          <span className="text-xs [overflow-wrap:anywhere]" dir="auto">
+            {p.outcome}
+          </span>
+        </Alert>
+      )}
+    </li>
+  );
+}
+
+function Cards({
+  proposals,
+  ticked,
+  onTick,
+}: {
+  proposals: Proposal[];
+  ticked: (p: Proposal) => boolean | null;
+  onTick: (p: Proposal, on: boolean) => void;
+}) {
+  return (
+    <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
+      {proposals.map((p) => (
+        <Card key={p.id} proposal={p} ticked={ticked(p)} onTick={(on) => onTick(p, on)} />
+      ))}
+    </ul>
+  );
+}
+
+function Head({ about }: { about: string }) {
+  const t = useTranslations("agentImports.better");
+  return (
+    <div className="flex flex-col gap-1">
+      <h4 className="m-0 flex items-center gap-2 text-[13px] font-semibold">
+        <IconSparkles size={16} className="text-accent" aria-hidden="true" />
+        {t("title")}
+      </h4>
+      <p className="m-0 text-xs text-muted">{about}</p>
+    </div>
+  );
+}
+
+/** Before the import: what is ticked is done with the rest of the work. */
+export function BetterBefore({
+  proposals,
+  ticked,
+  onTick,
+}: {
+  proposals: Proposal[];
+  ticked: (p: Proposal) => boolean;
+  onTick: (p: Proposal, on: boolean) => void;
+}) {
+  const t = useTranslations("agentImports.better");
+  if (proposals.length === 0) return null;
+  return (
+    <section aria-label={t("title")} data-testid="import-better" className="flex flex-col gap-3">
+      <Head about={t("intro")} />
+      <Cards proposals={proposals} ticked={ticked} onTick={onTick} />
+    </section>
+  );
+}
+
+/** Once it is done: what became of each, and those that can still be asked for. */
+export function BetterAfter({ item, offered }: { item: AgentImport; offered: boolean }) {
+  const t = useTranslations("agentImports.better");
+  const notify = useNotify();
+  const ask = useAskAgentImport();
+  const [picks, setPicks] = useState<Picks>({});
+  // Nothing is ticked by itself any more: they had the choice before.
+  const waiting = (offered && !item.busy ? waitingOf(item) : []).map((p) => ({ ...p, advised: false }));
+  const chosen = waiting.filter((p) => isPicked(picks, p));
+  if (item.proposals.length === 0) return null;
+  return (
+    <section aria-label={t("title")} data-testid="import-better" className="flex flex-col gap-3">
+      <Head about={t(waiting.length > 0 ? "introMore" : "introAfter")} />
+      <Cards
+        proposals={item.proposals}
+        ticked={(p) => {
+          const open = waiting.find((w) => w.id === p.id);
+          return open ? isPicked(picks, open) : null;
+        }}
+        onTick={(p, on) => setPicks((now) => pick(now, p, on))}
+      />
+      {chosen.length > 0 && (
+        <Explained info={t("doInfo")}>
+          <Button
+            size="xs"
+            className="self-start"
+            leftSection={<IconSparkles size={14} aria-hidden="true" />}
+            loading={ask.isPending}
+            onClick={() =>
+              ask.mutate(
+                {
+                  id: item.id,
+                  text: t("ask", { list: chosen.map((p) => p.title).join(", ") }),
+                  proposals: pickedIds(waiting, picks),
+                },
+                { onSuccess: () => setPicks({}), onError: notify.error },
+              )
+            }
+          >
+            {t("do", { count: chosen.length })}
+          </Button>
+        </Explained>
+      )}
+    </section>
+  );
+}
