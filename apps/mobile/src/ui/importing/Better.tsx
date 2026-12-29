@@ -41,6 +41,10 @@ const ICONS: Record<Proposal["place"], IconName> = {
   creation: "create",
 };
 
+/** Sentences said one after the other: each ends once, whether or not it came with its own full stop. */
+const read = (...said: (string | undefined)[]) =>
+  said.flatMap((one) => (one ? [/\p{P}$/u.test(one) ? one : `${one}.`] : [])).join(" ");
+
 function BetterCard({
   proposal: p,
   ticked,
@@ -87,7 +91,7 @@ function BetterCard({
     <Pressable
       accessibilityRole="checkbox"
       accessibilityState={{ checked: ticked }}
-      accessibilityLabel={[t("tick", { title: p.title }), p.what, p.note?.text].filter(Boolean).join(". ")}
+      accessibilityLabel={read(t("tick", { title: p.title }), p.what, p.note?.text)}
       onPress={() => onTick(!ticked)}
       style={look}
     >
@@ -185,7 +189,14 @@ export function BetterAfter({
 
 const styles = StyleSheet.create({
   all: { gap: 10 },
-  card: { borderWidth: 1, borderRadius: 16, padding: 12, gap: 8 },
+  card: {
+    borderWidth: 1,
+    // Said: Android keeps the dashes of a border that stops naming its style.
+    borderStyle: "solid",
+    borderRadius: 16,
+    padding: 12,
+    gap: 8,
+  },
   aside: { borderStyle: "dashed" },
   top: { flexDirection: "row", alignItems: "center", gap: 10 },
   fill: { flex: 1 },
