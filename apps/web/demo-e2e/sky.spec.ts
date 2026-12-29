@@ -213,3 +213,30 @@ for (const [where, size] of Object.entries({
       expect(await covered(page)).toEqual([]);
     });
   });
+
+test("the name of a planet is above the greeting", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page);
+  const name = page.getByTestId("planet-name");
+  // The planets drift: the pointer looks for one, as a person does.
+  const found = async () => {
+    for (let y = 90; y < 640; y += 45)
+      for (let x = 30; x < 1420; x += 45) {
+        await page.mouse.move(x, y);
+        if (await name.isVisible()) return true;
+      }
+    return false;
+  };
+  await expect.poll(found, { timeout: 60_000 }).toBe(true);
+  if (process.env.SKY_SHOTS) await page.screenshot({ path: `${process.env.SKY_SHOTS}/planet-name.png` });
+  // Where that planet would be behind the greeting.
+  const above = await name.evaluate((label) => {
+    const { left, top, width, height } = document.querySelector("main h1")!.getBoundingClientRect();
+    const [x, y] = [left + width / 2, top + height / 2];
+    Object.assign(label.style, { left: `${x}px`, top: `${y - 8}px`, pointerEvents: "auto" });
+    return document.elementFromPoint(x, y) === label;
+  });
+  if (process.env.SKY_SHOTS)
+    await page.screenshot({ path: `${process.env.SKY_SHOTS}/planet-name-greeting.png` });
+  expect(above).toBe(true);
+});

@@ -17,7 +17,8 @@ pages.
   are linked. A planet's place, colour and texture are computed from its id alone: it is at the
   same place on every visit and device, whatever is added around it. Sending sends a pulse to the
   sphere, what a run recalls lights up (`memory.used` names it), and a new topic is born from the
-  sphere. Planets have no names on this screen, so it can be shown to others.
+  sphere. Planets carry no names on this screen, so it can be shown to others:
+  the name of one appears only while the mouse is on it.
 - **One scene.** The sphere and the universe share one WebGL canvas. Reduced motion draws it once
   and keeps it still; without WebGL a drawn sphere replaces it and everything stays usable. The
   scene stops when the page is hidden or a panel covers it.
