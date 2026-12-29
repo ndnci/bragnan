@@ -100,12 +100,15 @@ export default function AnswerScreen() {
             <Checked key={`${id}-check`} check={view.check} done={false} />
           </>
         ) : view.text ? (
-          <View ref={sheet} collapsable={false} style={[styles.sheet, { backgroundColor: theme.surface }]}>
-            {/* Read here; what a form of it says is sent from the conversation. */}
-            <AnswerValues id={id} ask={() => router.back()} asking={false} written over>
-              <Markdown source={view.text} writing={false} />
-            </AnswerValues>
-          </View>
+          <>
+            <View ref={sheet} collapsable={false} style={[styles.sheet, { backgroundColor: theme.surface }]}>
+              {/* Read here; what a form of it says is sent from the conversation. */}
+              <AnswerValues id={id} ask={() => router.back()} asking={false} written over>
+                <Markdown source={view.text} writing={false} />
+              </AnswerValues>
+            </View>
+            <ReportAnswer key={id} text={view.text} />
+          </>
         ) : (
           <Note>{t("none")}</Note>
         )}
@@ -143,10 +146,7 @@ export default function AnswerScreen() {
         )}
         <View style={styles.copy}>
           {view?.text && isTerminal(view.phase) ? (
-            <>
-              <ReportAnswer key={id} text={view.text} />
-              <CopyAnswer id={id} text={view.text} sheet={() => sheet.current} />
-            </>
+            <CopyAnswer id={id} text={view.text} sheet={() => sheet.current} />
           ) : null}
         </View>
       </View>
@@ -201,12 +201,5 @@ const styles = StyleSheet.create({
   ways: { flexDirection: "row", alignItems: "center" },
   way: { width: 44, height: 48, alignItems: "center", justifyContent: "center" },
   at: { marginStart: 6, fontSize: 13, fontVariant: ["tabular-nums"] },
-  copy: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "flex-end",
-    minHeight: 48,
-    gap: 4,
-  },
+  copy: { flex: 1, alignItems: "flex-end", minHeight: 48, justifyContent: "center" },
 });
