@@ -7,7 +7,7 @@ import { CARDS } from "../board";
 import { registration } from "../push";
 import { inboxKeys, keys, providerKeys } from "../queryKeys";
 import { writing } from "../writing";
-import { copies, isCut, keeps, useOffline } from "./device";
+import { copies, isCut, keeps, setOffered, useOffline } from "./device";
 import { keepShell } from "./shell";
 
 /** What the home screen shows first: from the copies, until the server has answered. */
@@ -85,12 +85,24 @@ const everyday = () =>
  * Has this device open the app by itself the next time (ADR-0245): shows what it kept until the server answers, then
  * keeps today's page, its files and the latest of the person's data. Nothing at all on a device that does not keep them.
  */
-export function useOfflineCopy({ signedIn, locale }: { signedIn: boolean; locale: string }) {
+export function useOfflineCopy({
+  signedIn,
+  offered,
+  locale,
+}: {
+  signedIn: boolean;
+  /** Whether this instance lets devices keep anything. */
+  offered: boolean;
+  locale: string;
+}) {
   const qc = useQueryClient();
   const changes = useOffline((s) => s.changes);
   useEffect(() => {
     if (keeps()) void showFirst(qc);
   }, [qc]);
+  useEffect(() => {
+    if (signedIn) void setOffered(offered);
+  }, [signedIn, offered]);
   useEffect(() => {
     if (!signedIn || !keeps() || process.env.NODE_ENV !== "production") return;
     const left = new AbortController();

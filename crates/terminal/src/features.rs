@@ -3,7 +3,7 @@
 
 use anyhow::{Result, bail};
 use bragnan_core::features;
-use bragnan_paired::http::{Client, part};
+use bragnan_paired::http::{Client, Refused, part};
 use reqwest::Method;
 use serde_json::{Value, json};
 
@@ -32,6 +32,10 @@ fn fixed(feature: &Value) -> String {
         "not_offered" => "the code sandbox of this server does not offer it".into(),
         "server" => "decided by whoever runs this server".into(),
         "role" => "your role does not cover it".into(),
+        "in_use" => format!(
+            "in use: remove what uses it first, with bragnan open {}",
+            clean(text(feature, "section"))
+        ),
         other => clean(other),
     }
 }
@@ -69,7 +73,13 @@ fn table(all: &Value, search: &str) -> Vec<Vec<String>> {
 }
 
 pub async fn list(client: &mut Client, search: Option<&str>, out: Out) -> Result<()> {
-    let all = client.get("/api/v1/admin/features").await?;
+    let all = match client.get("/api/v1/admin/features").await {
+        // Those whose role does not cover the switches see what there is, and ask for it.
+        Err(e) if e.downcast_ref::<Refused>().is_some_and(|r| r.status == 403) => {
+            return offered(client, search, out).await;
+        }
+        all => all?,
+    };
     let shown = table(&all, search.unwrap_or_default());
     out.list(
         &all,
@@ -77,6 +87,90 @@ pub async fn list(client: &mut Client, search: Option<&str>, out: Out) -> Result
         shown,
         "No such feature.",
     );
+    Ok(())
+}
+
+fn mine(all: &Value, hidden: &Value, search: &str) -> Vec<Vec<String>> {
+    let gone = |id: &str| rows(hidden).iter().any(|h| h == id);
+    table(all, search)
+        .into_iter()
+        .map(|mut row| {
+            let f = rows(all).iter().find(|f| text(f, "id") == row[0]);
+            row[5] = match f {
+                Some(f) if f["asked_at"].is_string() => "asked for, not answered yet".into(),
+                Some(f) if f["on"] == true && gone(&row[0]) => "hidden from your menus".into(),
+                Some(f) if f["on"] != true => format!("bragnan features ask {}", row[0]),
+                _ => String::new(),
+            };
+            row
+        })
+        .collect()
+}
+
+async fn offered(client: &mut Client, search: Option<&str>, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/features").await?;
+    let me = client.get("/api/v1/me").await?;
+    let shown = mine(
+        &all,
+        &me["user"]["preferences"]["hidden_features"],
+        search.unwrap_or_default(),
+    );
+    out.list(
+        &all,
+        &["FEATURE", "NOW", "NAME", "WHAT IT DOES", "MARKS", "NOTE"],
+        shown,
+        "No such feature.",
+    );
+    Ok(())
+}
+
+/// Asks the administrators to turn one on, or off when it is on.
+pub async fn ask_for(client: &mut Client, id: &str, reason: &str, out: Out) -> Result<()> {
+    let now = client
+        .post(
+            &format!("/api/v1/features/{}/ask", part(id)),
+            &json!({ "note": reason }),
+        )
+        .await?;
+    out.done(&now, "Asked. You are told as soon as an administrator answers.");
+    Ok(())
+}
+
+/// Takes the screens of one out of the person's own menus, or puts them back.
+pub async fn hide(client: &mut Client, id: &str, hide: bool, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/features").await?;
+    match rows(&all).iter().find(|f| text(f, "id") == id) {
+        None => bail!("no feature “{}”: see bragnan features", clean(id)),
+        Some(f) if hide && f["menus"] != true => {
+            bail!(
+                "“{}” has no screen in your menus: there is nothing to hide",
+                clean(id)
+            )
+        }
+        Some(_) => {}
+    }
+    let me = client.get("/api/v1/me").await?;
+    let mut hidden: Vec<&str> = rows(&me["user"]["preferences"]["hidden_features"])
+        .iter()
+        .filter_map(Value::as_str)
+        .filter(|h| *h != id)
+        .collect();
+    if hide {
+        hidden.push(id);
+    }
+    let now = client
+        .call(
+            Method::PATCH,
+            "/api/v1/me",
+            Some(&json!({ "preferences": { "hidden_features": hidden } })),
+        )
+        .await?;
+    let said = if hide {
+        "Out of your menus. It goes on working."
+    } else {
+        "Back in your menus."
+    };
+    out.done(&now, said);
     Ok(())
 }
 
@@ -135,6 +229,27 @@ mod tests {
         assert_eq!(shown[2][4], "sensitive");
         assert_eq!(table(&all, "web PAGES").len(), 1);
         assert!(table(&all, "nothing of the kind").is_empty());
+    }
+
+    #[test]
+    fn somebody_who_is_no_administrator_sees_what_to_ask_for_and_what_they_hid() {
+        let all = json!([
+            { "id": "browser", "on": true, "asked_at": null },
+            { "id": "github", "on": false, "asked_at": null },
+            { "id": "training", "on": false, "asked_at": "2026-12-29T10:00:00Z" },
+        ]);
+        let notes: Vec<String> = mine(&all, &json!(["browser"]), "")
+            .into_iter()
+            .map(|row| row[5].clone())
+            .collect();
+        assert_eq!(
+            notes,
+            [
+                "hidden from your menus",
+                "bragnan features ask github",
+                "asked for, not answered yet"
+            ]
+        );
     }
 
     #[test]

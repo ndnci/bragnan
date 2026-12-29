@@ -22,6 +22,7 @@ its Conventional Commits.
   ([On your phone](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
 - **The app opens faster**, most of all on a phone and on a slow connection. All its texts came again inside the page each time it was
   opened, about 240 KB, and the page is 30 times lighter without them; your browser now keeps them until the next version.
+  What you type before the page is ready counts, and a form sent too early goes as soon as it is.
 - **Fixed:** dictating sometimes recorded nothing on a phone. When the finger stayed a little on the microphone and left before it was open,
   Bragnan took it for the end. Now letting go ends it only when you held the button while it was listening.
 - **When the microphone does not open, or nothing is understood, Bragnan says so** and offers to start again, with what you had already said.
@@ -41,6 +42,17 @@ its Conventional Commits.
 - **Give a page a file while you drive.** When a site asks for a photo, a video or a document, the live view says which site wants it, and you choose it on your
   device or in your Files, 1 GB at most. It goes to that site, and is kept nowhere else. ([The browser](https://github.com/ndnci/bragnan/blob/main/docs/operations/sandbox.md))
 - **Paste in the page**, a text of any length or files, or drop files on it. Pasting did nothing before.
+
+### Shorter menus, and features you choose
+- **The menus are much shorter.** What goes together is now one entry with pages of its own, for example storage and online drives. My Bragnan goes from 31 entries to 18, and
+  Administration from 27 to 12. Every link you kept still works.
+- **What is off is no longer in the menus.** Training, GitHub, local models, science kits, ways out, virtual cards, single sign-on and roles of your
+  own each have a switch in **Administration → Features**, and are off on a new instance. If you already use one, it stays on.
+- **My Bragnan has a Features page too.** Everybody sees what this Bragnan can do, hides what they do not use from their own menus, and asks
+  the administrators to turn something on or off, with a reason.
+  ([Features](https://github.com/ndnci/bragnan/blob/main/docs/guide/choosing-features.md))
+- **Search with Bragnan.** You do not know what a thing is called? In the search (Ctrl K), say it in your own words: Bragnan looks in the screens, the settings
+  and what you have, and gives you links.
 
 ## 0.25.0 — 2026-12-29
 

@@ -3,7 +3,8 @@
 import type { Locale } from "@bragnan/i18n";
 import { withLimits } from "@bragnan/i18n/limits";
 import { NextIntlClientProvider, type AbstractIntlMessages } from "next-intl";
-import { use, type ReactNode } from "react";
+import { use, useLayoutEffect, type ReactNode } from "react";
+import { takeEarly } from "@/lib/early";
 import { persevere } from "@/lib/persevere";
 
 const kept = new Map<Locale, Promise<AbstractIntlMessages>>();
@@ -33,8 +34,11 @@ export function Texts({
   timeZone: string;
   children: ReactNode;
 }) {
+  const messages = use(textsOf(locale));
+  // The page is shown before it answers, and what was typed meanwhile counts.
+  useLayoutEffect(takeEarly, []);
   return (
-    <NextIntlClientProvider locale={locale} timeZone={timeZone} messages={use(textsOf(locale))}>
+    <NextIntlClientProvider locale={locale} timeZone={timeZone} messages={messages}>
       {children}
     </NextIntlClientProvider>
   );

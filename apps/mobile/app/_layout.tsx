@@ -115,6 +115,7 @@ function Navigation() {
           <Stack.Screen name="import" options={{ title: t("shared.imports.tab") }} />
           <Stack.Screen name="health" options={{ title: t("shared.health.title") }} />
           <Stack.Screen name="outside" options={{ title: t("outside.title") }} />
+          <Stack.Screen name="features" options={{ title: t("shared.features.tab") }} />
           <Stack.Screen name="ways-out" options={{ title: t("shared.waysOut.title") }} />
           <Stack.Screen name="file/[id]" options={{ title: "" }} />
           <Stack.Screen name="file/notes/[id]" options={{ title: "" }} />

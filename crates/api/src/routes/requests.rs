@@ -9,7 +9,7 @@ use axum::{
 use bragnan_agent::arranging::Screen;
 use bragnan_agent::board::CardState;
 use bragnan_agent::private::Private;
-use bragnan_agent::requests::{self, Found, Search, Sort, Topic, TopicsQuery};
+use bragnan_agent::requests::{self, Finding, Found, Search, Sort, Topic, TopicsQuery};
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_core::error::Error;
 use serde::{Deserialize, Serialize};
@@ -207,13 +207,18 @@ pub async fn search(
 
 #[derive(Deserialize, ToSchema)]
 pub struct FindRequestsRequest {
-    /// What the person remembers of the request, in their own words.
+    /// What the person looks for, in their own words.
     #[schema(max_length = 2000)]
     pub question: String,
+    /// Look in all of Bragnan, not only among the past requests: its screens and settings, tasks, files, tables,
+    /// automations, memory.
+    #[serde(default)]
+    pub everywhere: bool,
 }
 
 /// Looks for past requests with the assistant: a request of its own, private, that can only search and whose
-/// answer is a list, one line per request: `- [title](/requests/ID): why it fits`. Follow it, stop it and
+/// answer is a list, one line per request: `- [title](/requests/ID): why it fits`. With `everywhere`, each line gives
+/// the address of a screen of the app, or of something the person has in it. Follow it, stop it and
 /// pay for it as for any other; it is in no list, and deleted like private requests are.
 #[utoipa::path(post, operation_id = "findRequests", path = "/api/v1/runs/find", tag = "runs", request_body = FindRequestsRequest,
     responses((status = 201, body = CreatedRun), (status = 403, body = Problem), (status = 422, body = Problem),
@@ -232,7 +237,11 @@ pub async fn find(
         StartRun {
             text: req.question,
             private: Some(Private::WithMemory),
-            finding: true,
+            finding: Some(if req.everywhere {
+                Finding::Everywhere
+            } else {
+                Finding::Requests
+            }),
             ..Default::default()
         },
     )

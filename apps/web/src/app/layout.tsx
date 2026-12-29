@@ -8,6 +8,7 @@ import { BrowserFormats } from "@/components/BrowserFormats";
 import { DemoGate } from "@/components/demo/DemoGate";
 import { Hosts } from "@/components/Hosts";
 import { Texts } from "@/components/Texts";
+import { earlyScript } from "@/lib/early";
 import { cursorPreloads, cursorImages, pointerScript } from "@/lib/pointer";
 import { Providers } from "./providers";
 import "./globals.css";
@@ -49,6 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <ColorSchemeScript defaultColorScheme="auto" nonce={nonce} />
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: pointerScript }} />
+        {!demo && <script nonce={nonce} dangerouslySetInnerHTML={{ __html: earlyScript }} />}
         {cursorPreloads(base).map((p) => (
           <link key={p.href} rel="preload" as="image" href={p.href} imageSrcSet={p.srcSet} />
         ))}

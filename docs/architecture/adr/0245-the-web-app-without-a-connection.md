@@ -27,6 +27,8 @@ of which 0.4 s before its first byte.
   contents of files. A private request is recognised in its answer, and what is beside a request is only kept once the
   request itself is known not to be private.
 - **On in the installed app, off in a tab.** A tab may be that of a computer others use. A switch, in Profile, changes it for this device.
+- **An administrator can turn it off for everyone** (`offline_copies`, on by default): each device then forgets what it had the next time it
+  opens Bragnan with a connection.
 - **Copies end**: 30 days without being read again, 800 of them at most, all at once when the person signs out, when the session is refused, when somebody
   else signs in, or when the switch is turned off.
 - **A little is read ahead**, once an hour at most and one address at a time: the lists, and the latest 20 answers.

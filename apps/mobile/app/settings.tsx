@@ -15,6 +15,7 @@ import { useLayout } from "@/layout";
 import { choose, useChoices } from "@/phone";
 import { useApi, useApp } from "@/state";
 import { goGuide } from "@/ui/guideSteps";
+import { useInMenus } from "@/ui/composer/message";
 import { Computers } from "@/ui/Computers";
 import { useLeaveDemo } from "@/ui/Demo";
 import { Button, Card, Label, Note, Notice, Row, Screen, Title, Toggle } from "@/ui/kit";
@@ -41,6 +42,8 @@ export default function Settings() {
   const th = useTranslations("shared.health");
   const to = useTranslations("outside");
   const offered = useGlanceOffered();
+  const computers = useInMenus("computers");
+  const healthShown = useInMenus("health_data");
   const { instance, instances, session, demo } = app;
   const leaveDemo = useLeaveDemo();
   const [push, setPush] = useState<PushState>();
@@ -174,7 +177,7 @@ export default function Settings() {
       <VoiceSettings />
       <WakeSettings />
 
-      {!demo && health.data?.on && (
+      {!demo && health.data?.on && healthShown && (
         <>
           <Title>{th("title")}</Title>
           <Note>{t("health")}</Note>
@@ -190,7 +193,7 @@ export default function Settings() {
         </>
       )}
 
-      {!demo && <Computers />}
+      {!demo && computers && <Computers />}
 
       <Title>{t("support.title")}</Title>
       <Note>{t("support.about")}</Note>

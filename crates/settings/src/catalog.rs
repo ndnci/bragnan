@@ -899,6 +899,11 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_ANSWER_LINKS", "on")],
     ),
     feature(
+        "feature_offline_copies",
+        &[switch("BRAGNAN_FEATURE_OFFLINE_COPIES", "on")],
+    ),
+    feature("feature_chats", &[switch("BRAGNAN_FEATURE_CHATS", "on")]),
+    feature(
         "feature_public_apps",
         &[switch("BRAGNAN_FEATURE_PUBLIC_APPS", "off")],
     ),
@@ -931,6 +936,7 @@ pub const UNITS: &[Unit] = &[
         "feature_health_data",
         &[switch("BRAGNAN_FEATURE_HEALTH_DATA", "off")],
     ),
+    feature("feature_drives", &[switch("BRAGNAN_FEATURE_DRIVES", "on")]),
     feature(
         "feature_edit_messages",
         &[switch("BRAGNAN_FEATURE_EDIT_MESSAGES", "on")],
@@ -1009,6 +1015,8 @@ pub const UNITS: &[Unit] = &[
         "feature_your_browser",
         &[switch("BRAGNAN_FEATURE_YOUR_BROWSER", "off")],
     ),
+    feature("feature_computers", &[switch("BRAGNAN_FEATURE_COMPUTERS", "on")]),
+    feature("feature_ways_out", &[switch("BRAGNAN_FEATURE_WAYS_OUT", "off")]),
     feature(
         "feature_coding_agents",
         &[switch("BRAGNAN_FEATURE_CODING_AGENTS", "off")],
@@ -1018,8 +1026,30 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_DEMONSTRATIONS", "off")],
     ),
     feature(
+        "feature_local_models",
+        &[switch("BRAGNAN_FEATURE_LOCAL_MODELS", "off")],
+    ),
+    feature(
+        "feature_science_kits",
+        &[switch("BRAGNAN_FEATURE_SCIENCE_KITS", "off")],
+    ),
+    feature("feature_training", &[switch("BRAGNAN_FEATURE_TRAINING", "off")]),
+    feature("feature_github", &[switch("BRAGNAN_FEATURE_GITHUB", "off")]),
+    feature(
         "feature_outside_agents",
         &[switch("BRAGNAN_FEATURE_OUTSIDE_AGENTS", "off")],
+    ),
+    feature(
+        "feature_virtual_cards",
+        &[switch("BRAGNAN_FEATURE_VIRTUAL_CARDS", "off")],
+    ),
+    feature(
+        "feature_single_sign_on",
+        &[switch("BRAGNAN_FEATURE_SINGLE_SIGN_ON", "off")],
+    ),
+    feature(
+        "feature_custom_roles",
+        &[switch("BRAGNAN_FEATURE_CUSTOM_ROLES", "off")],
     ),
     feature(
         "feature_your_phone",

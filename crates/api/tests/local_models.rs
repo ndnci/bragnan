@@ -310,6 +310,7 @@ async fn instance(url: Option<String>, fake: Fake) -> Lab {
     let db = fresh_db().await;
     let cfg = Config::from_lookup(|k| match k {
         "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_FEATURE_LOCAL_MODELS" => Some("on".into()),
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_LOCAL_MODELS_URL" => url.clone(),

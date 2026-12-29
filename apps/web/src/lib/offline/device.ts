@@ -10,6 +10,8 @@ import { dropShell } from "./shell";
 import { Device } from "./store";
 
 const CHOICE = "bragnan-offline";
+/** This instance lets no device keep anything, as it last said. */
+const REFUSED = "bragnan-offline-refused";
 
 /** Opened from the home screen or the applications: a device of one's own, most of the time. */
 function isInstalled(): boolean {
@@ -27,6 +29,14 @@ function chosen(): boolean | null {
   }
 }
 
+function refused(): boolean {
+  try {
+    return localStorage.getItem(REFUSED) !== null;
+  } catch {
+    return true;
+  }
+}
+
 /** Whether this browser can open the app by itself. */
 export const canKeep = () =>
   process.env.NEXT_PUBLIC_BRAGNAN_DEMO !== "1" &&
@@ -37,7 +47,7 @@ export const canKeep = () =>
   "caches" in window;
 
 /** On by itself in the installed app, off in a tab: a tab may be that of a computer others use. */
-export const keeps = () => canKeep() && (chosen() ?? isInstalled());
+export const keeps = () => canKeep() && !refused() && (chosen() ?? isInstalled());
 
 interface Offline {
   /** What is on screen was read from this device, at this moment (milliseconds); `null`: from the server. */
@@ -65,6 +75,19 @@ export async function forgetHere() {
   useOffline.setState({ since: null });
   if (!canKeep()) return;
   await Promise.all([copies.forget(), dropShell()]);
+}
+
+/** What the instance says (`offline_copies`): once off, this device forgets what it had, whatever was chosen on it. */
+export async function setOffered(offered: boolean) {
+  if (offered !== refused()) return;
+  try {
+    if (offered) localStorage.removeItem(REFUSED);
+    else localStorage.setItem(REFUSED, "1");
+  } catch {
+    return;
+  }
+  if (!offered) await forgetHere();
+  useOffline.setState((s) => ({ changes: s.changes + 1 }));
 }
 
 export async function setKeeps(on: boolean) {

@@ -72,6 +72,7 @@ async fn instance_told(sandbox: String, told: &'static [(&'static str, &'static 
     let storage = std::env::temp_dir().join(format!("bragnan-kits-{}", Uuid::now_v7()));
     let cfg = Config::from_lookup(move |k| match k {
         "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_FEATURE_SCIENCE_KITS" => Some("on".into()),
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),

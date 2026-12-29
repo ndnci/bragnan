@@ -57,6 +57,7 @@ async fn instance(sandbox: &str) -> Instance {
     let storage = std::env::temp_dir().join(format!("bragnan-training-{}", Uuid::now_v7()));
     let cfg = Config::from_lookup(move |k| match k {
         "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_FEATURE_TRAINING" => Some("on".into()),
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),

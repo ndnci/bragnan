@@ -367,7 +367,11 @@
       "waysOut": "Vias de saída",
       "sharedWaysOut": "Vias de saída",
       "support": "Apoio",
-      "brief": "Resumo matinal"
+      "brief": "Resumo matinal",
+      "home": "Ecrã inicial",
+      "offered": "Funcionalidades",
+      "overview": "Visão geral",
+      "directory": "Diretório da empresa"
     },
     "appearance": "Aparência",
     "theme": "Tema",
@@ -980,7 +984,8 @@
     "sections": {
       "all": "Todas as secções",
       "search": "Pesquisar uma definição",
-      "none": "Nenhuma definição corresponde."
+      "none": "Nenhuma definição corresponde.",
+      "trail": "Onde está"
     },
     "sandbox": {
       "title": "Sandbox de código",
@@ -1169,8 +1174,10 @@
       "accounts": "Pessoas e regras",
       "intelligence": "Inteligência",
       "integrations": "Integrações",
-      "addresses": "Domínios e e-mail",
-      "server": "Servidor"
+      "server": "Servidor",
+      "data": "Os seus dados",
+      "help": "Ajuda",
+      "rules": "Regras"
     },
     "scope": {
       "account": {
@@ -1189,6 +1196,7 @@
     "offline": {
       "label": "Abrir sem ligação",
       "help": "Este dispositivo guarda a aplicação e uma cópia do que lê: os seus últimos pedidos e as respetivas respostas, tarefas, notificações, calendário e os nomes dos seus ficheiros, durante {$offlineDays} dias. Também abre mais depressa. Nunca o seu cofre, o seu banco, os seus dados de saúde ou os seus pedidos privados. Tudo é eliminado quando termina sessão. Deixe-o desativado num computador que outras pessoas utilizem.",
+      "off": "Um administrador desativou isto para todos neste Bragnan.",
       "unable": "Este navegador não consegue abrir o Bragnan sozinho: precisa de um endereço em https e de um navegador recente."
     },
     "hologram": {
@@ -1501,6 +1509,30 @@
     "stepsOpen": {
       "label": "Etapas acima das respostas",
       "help": "O que Bragnan fez para um pedido permanece expandido no topo da sua resposta quando termina."
+    },
+    "pages": {
+      "profile": "Perfil e ecrã inicial",
+      "security": "Segurança e dispositivos",
+      "models": "Modelos e voz",
+      "workshop": "Oficina e formação",
+      "mine": "As minhas contas",
+      "notifications": "Conversas e notificações",
+      "apis": "APIs e outras aplicações",
+      "storage": "Armazenamento e armazenamento online",
+      "import": "Importação e cópias de segurança",
+      "members": "Membros e funções",
+      "limits": "Todos os limites",
+      "intelligence": "Modelos e memória",
+      "apps": "Aplicações e kits",
+      "services": "Serviços e aplicações de conversa",
+      "domains": "Domínios e e-mail",
+      "server": "Servidor e rede"
+    },
+    "off": {
+      "title": "{name} está desativado aqui",
+      "body": "Este Bragnan pode fazê-lo, mas ninguém o ativou. Pode fazer o pedido em Funcionalidades e explicar porque precisa.",
+      "admin": "Ninguém ativou isso ainda neste Bragnan. Pode fazê-lo em Funcionalidades.",
+      "open": "Abrir Funcionalidades"
     }
   },
   "subscription": {
@@ -5558,7 +5590,16 @@
       "account": "O meu Bragnan",
       "admin": "Administração"
     },
-    "topic": "Tópico: {title}"
+    "topic": "Tópico: {title}",
+    "ask": {
+      "label": "Pesquisar com Bragnan",
+      "words": "Pesquisar “{words}” com Bragnan",
+      "about": "Não sabe como se chama? Diga com as suas próprias palavras, como “sem mensagens à noite”. O Bragnan procura nos ecrãs, nas definições e no que tem aqui. Ele usa o seu modelo, como em qualquer outro pedido.",
+      "off": "Nenhum modelo está ligado ainda, por isso o Bragnan não pode procurar por si. Os resultados acima não precisam de nenhum.",
+      "found": "Encontrado pelo Bragnan",
+      "working": "O Bragnan está a procurar em todo o lado…",
+      "none": "O Bragnan não encontrou nada que se adeque."
+    }
   },
   "activity": {
     "search": "Pesquisar execuções",
@@ -11609,7 +11650,22 @@
     "roleGiven": "{name} tem agora o cargo {role}.",
     "sameRole": "Escolha outro cargo primeiro.",
     "notYourRole": "Não pode alterar o seu próprio cargo.",
-    "aboveYou": "Esta pessoa tem mais direitos do que a sua conta: alguém com o mesmo cargo ou um superior precisa de o fazer."
+    "aboveYou": "Esta pessoa tem mais direitos do que a sua conta: alguém com o mesmo cargo ou um superior precisa de o fazer.",
+    "overview": {
+      "title": "O que tem ligado",
+      "intro": "O Bragnan só usa o que liga aqui, e mais ninguém vê. Escolha um tipo de conta para adicionar, alterar ou remover.",
+      "count": "{count, plural, one {# ligada} other {# ligadas}}",
+      "about": {
+        "email": "Leia, organize e escreva as suas mensagens",
+        "addresses": "Os seus próprios endereços de e-mail aqui",
+        "calendars": "Veja e planeie os seus eventos",
+        "contacts": "Encontre o endereço de alguém",
+        "github": "Leia e altere código",
+        "bank": "Leia os seus saldos e pagamentos",
+        "healthData": "Passos, sono, frequência cardíaca e mais",
+        "connections": "Cada início de sessão noutro serviço que o Bragnan mantém"
+      }
+    }
   },
   "directory": {
     "title": "Diretório da empresa",
@@ -14295,6 +14351,78 @@
         "value_on": "Ativado: as pessoas podem adicionar agentes externos",
         "value_off": "Desativado: ninguém pode adicionar um, e os adicionados anteriormente não são usados"
       },
+      "feature_computers": {
+        "name": "Os meus computadores",
+        "about": "As pessoas ligam os seus próprios computadores, e o Bragnan lê ficheiros lá, altera-os e inicia programas, depois de lhes perguntar. Desligado, não se acede a nenhum computador.",
+        "value_on": "Ligado: as pessoas podem ligar os seus computadores",
+        "value_off": "Desligado: nenhum computador está ligado nem é acedido"
+      },
+      "feature_offline_copies": {
+        "name": "Abrir sem conexão",
+        "about": "Cada pessoa escolhe se o seu dispositivo guarda o aplicativo web e uma cópia do que leu recentemente, para abri-lo sem conexão. Fica ativado automaticamente apenas no aplicativo adicionado à tela inicial. O cofre, o banco, os dados de saúde e os pedidos privados nunca são guardados.",
+        "value_on": "Ativado: cada pessoa decide para o seu dispositivo",
+        "value_off": "Desativado: nenhum dispositivo guarda nada, e o que guardou é apagado na próxima vez que abrir o Bragnan"
+      },
+      "feature_chats": {
+        "name": "Aplicações de chat",
+        "about": "As pessoas conversam com o Bragnan pelo WhatsApp, Telegram, Discord e outras, depois de as configurar, e recebem informações por lá. Desligado, ninguém recebe resposta por lá.",
+        "value_on": "Ligado: as pessoas podem conversar com o Bragnan por uma aplicação de chat",
+        "value_off": "Desligado: nada é lido nem enviado numa aplicação de chat"
+      },
+      "feature_drives": {
+        "name": "Armazenamento online",
+        "about": "As pessoas ligam o seu Google Drive, OneDrive, Dropbox e outros, e o Bragnan encontra, lê e coloca ficheiros lá. Cada pessoa liga o seu próprio.",
+        "value_on": "Ligado: as pessoas podem ligar o seu armazenamento online",
+        "value_off": "Desligado: nenhum armazenamento online está ligado nem é lido"
+      },
+      "feature_ways_out": {
+        "name": "Saídas",
+        "about": "O Bragnan acede a alguns sites a partir de outro endereço que não o do servidor: uma VPN, um proxy ou uma casa. Útil quando os sites recusam servidores.",
+        "value_on": "Ligado: as pessoas podem adicionar as suas próprias saídas",
+        "value_off": "Desligado: tudo sai do endereço do servidor"
+      },
+      "feature_local_models": {
+        "name": "Modelos neste servidor",
+        "about": "Os modelos são executados no seu próprio hardware: o que as pessoas escrevem nunca sai dele. Isso exige memória e uma parte do servidor para instalar.",
+        "value_on": "Ligado: o ecrã deles fica em Administração",
+        "value_off": "Desligado: apenas os modelos de serviços online são usados"
+      },
+      "feature_science_kits": {
+        "name": "Kits de ciência",
+        "about": "Software para cálculo, estatística, química, mapas e mais, pronto na oficina de todos. Cada kit ocupa espaço no disco.",
+        "value_on": "Ligado: os kits podem ser instalados",
+        "value_off": "Desligado: nenhum kit é oferecido"
+      },
+      "feature_training": {
+        "name": "Treino",
+        "about": "As pessoas treinam os seus próprios modelos pequenos, numa tabela para prever um número, ou em exemplos para ensinar uma tarefa. Isso exige muito do servidor.",
+        "value_on": "Ligado: as pessoas podem treinar modelos",
+        "value_off": "Desligado: ninguém treina um modelo"
+      },
+      "feature_github": {
+        "name": "GitHub",
+        "about": "O Bragnan lê os repositórios de código que as pessoas permitem, comenta e propõe alterações para que elas aprovem.",
+        "value_on": "Ligado: as pessoas podem ligar o GitHub",
+        "value_off": "Desligado: o GitHub não está ligado"
+      },
+      "feature_virtual_cards": {
+        "name": "Cartões virtuais",
+        "about": "Para um pagamento, o Bragnan cria um cartão com um limite no banco ou no serviço que a pessoa ligou. A pessoa aprova cada um.",
+        "value_on": "Ativado: as pessoas podem ligar um serviço de cartões",
+        "value_off": "Desativado: não é criado nenhum cartão"
+      },
+      "feature_single_sign_on": {
+        "name": "Início de sessão único",
+        "about": "As pessoas iniciam sessão com a conta da empresa ou da escola, em vez de uma palavra-passe guardada aqui. Ligue o serviço que as conhece.",
+        "value_on": "Ativado: o ecrã respetivo fica em Administração",
+        "value_off": "Desativado: as pessoas iniciam sessão com a sua palavra-passe ou uma chave de acesso"
+      },
+      "feature_custom_roles": {
+        "name": "Funções próprias",
+        "about": "Seis funções vêm com o Bragnan, de proprietário a convidado. Com isto, pode criar outras e escolher o que cada uma pode fazer.",
+        "value_on": "Ativado: pode criar funções",
+        "value_off": "Desativado: apenas as funções que vêm com o Bragnan são atribuídas"
+      },
       "feature_self_check": {
         "name": "Verificação antes de responder",
         "about": "As pessoas podem pedir ao Bragnan que reveja a sua resposta ponto por ponto em relação ao que pediram e que a corrija antes de a ver. Ele propõe isso por conta própria quando um pedido tem muitas condições. Cada verificação usa o modelo novamente, no máximo {$answerCorrections} correções.",
@@ -14742,7 +14870,8 @@
       "no_sandbox": "Precisa do sandbox de código, que este servidor ainda não possui.",
       "not_offered": "O sandbox de código deste servidor ainda não a oferece.",
       "server": "Quem administra este servidor decide isso.",
-      "role": "O seu cargo não permite alterá-la."
+      "role": "O seu cargo não permite alterá-la.",
+      "in_use": "Algo está a usar isto agora e deixaria de funcionar. Remova-o primeiro no ecrã respetivo e depois desative isto."
     },
     "voice": {
       "name": "Voz neste servidor",
@@ -14751,6 +14880,19 @@
     "openai_api": {
       "how": "No programa, escolha um serviço “compatível com OpenAI”, depois forneça este endereço, o modelo {model} e um token de API.",
       "token": "Criar um token de API"
+    },
+    "wishes": {
+      "title": "As pessoas pediram isto",
+      "intro": "A sua resposta vai para todos os que pediram. O que aceitar muda para todos aqui.",
+      "someone": "Alguém",
+      "accept": "Ativar para todos",
+      "acceptInfo": "Aparece imediatamente nos menus de todos, e as pessoas que pediram são avisadas.",
+      "decline": "Recusar",
+      "declineInfo": "Nada muda, e as pessoas que pediram são avisadas. Elas podem pedir novamente mais tarde.",
+      "declined": "Recusado: {name}. As pessoas que pediram são avisadas.",
+      "setUpInfo": "Não tem interruptor: é configurado no ecrã respetivo, que abre aqui.",
+      "acceptOff": "Desativar para todos",
+      "acceptOffInfo": "Desativa agora para todos e avisa quem pediu. O que as pessoas criaram com isso é mantido."
     }
   },
   "kits": {
@@ -16051,6 +16193,40 @@
       "martial_arts": "Artes marciais",
       "other": "Outro treino"
     }
+  },
+  "offered": {
+    "title": "O que o Bragnan pode fazer por si",
+    "intro": "Tudo o que este Bragnan oferece e o que poderia oferecer. Oculte o que não usa e peça o que está desativado.",
+    "introAdmin": "Tudo o que este Bragnan oferece e o que poderia oferecer. Oculte o que não usa: isso só altera os seus próprios menus.",
+    "switches": "Ativar ou desativar para todos",
+    "switchesInfo": "Abre a Administração, onde cada funcionalidade tem o seu interruptor. O que muda lá muda para todos.",
+    "on": "Ativado",
+    "onInfo": "Pode usá-lo agora.",
+    "off": "Desativado",
+    "offInfo": "Ninguém pode usá-lo aqui até que um administrador o ative.",
+    "hidden": "Oculto para si",
+    "hiddenInfo": "Funciona, mas os ecrãs respetivos ficam fora dos seus menus. Ninguém mais é afetado.",
+    "asked": "Pedido",
+    "askedInfo": "Pediu-o {when}. Será avisado assim que um administrador responder.",
+    "hide": "Ocultar",
+    "hideInfo": "Remove os ecrãs respetivos dos seus menus, apenas para si. Continua a funcionar e nada é eliminado: pode mostrá-lo novamente aqui.",
+    "show": "Mostrar",
+    "showInfo": "Coloca os ecrãs respetivos de volta nos seus menus.",
+    "ask": "Pedir",
+    "askInfo": "Envia um pedido aos administradores, com o seu motivo, se quiser. Nada muda até que eles respondam.",
+    "turnOn": "Ativar",
+    "turnOnInfo": "Abre a Administração, onde o ativa para todos.",
+    "why": "Porque precisa dele?",
+    "whyHelp": "Opcional. Os administradores leem antes de decidir.",
+    "send": "Enviar o pedido",
+    "sendInfo": "Os administradores são avisados agora, e é informado da resposta deles.",
+    "sent": "Pedido: {name}. Será informado da resposta.",
+    "askOff": "Pedir para o desativar",
+    "askOffInfo": "Envia um pedido aos administradores para o desativar para todos, com o seu motivo, se quiser. Para o remover apenas dos seus próprios menus, oculte-o.",
+    "askedOff": "Pedido para desativar",
+    "askedOffInfo": "Pediu para o desativar {when}. Será informado assim que um administrador responder.",
+    "whyOff": "Porque deveria ser desativado?",
+    "sentOff": "Pedido para desativar: {name}. Será informado da resposta."
   },
   "tips": {
     "habit": {

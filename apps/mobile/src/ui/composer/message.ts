@@ -143,8 +143,19 @@ export function useFeature(id: string): boolean {
   return me.data?.features?.includes(id) ?? false;
 }
 
+/** Whether the screens of a feature are in this person's menus: it is on, and they did not hide it (ADR-0238). An
+ *  instance from before says nothing of it, and has what is asked here. */
+export function useInMenus(id: string): boolean {
+  const api = useApi();
+  const { instance } = useApp();
+  const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
+  if (!me.data) return false;
+  const hidden: string[] | undefined = me.data.user.preferences.hidden_features;
+  return hidden === undefined || (me.data.features.includes(id) && !hidden.includes(id));
+}
+
 /** Whether the role of the person has this; the instance decides, this only shows it. */
-export function useMay(capability: "deep_research" | "automations"): boolean {
+export function useMay(capability: "deep_research" | "automations" | "features"): boolean {
   const api = useApi();
   const { instance } = useApp();
   const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });

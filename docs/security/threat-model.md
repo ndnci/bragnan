@@ -504,6 +504,7 @@ style attributes. A style injection could change how a page looks, but it cannot
   choice in a tab. A closed list of addresses says what may be kept; the vault, the bank, health, keys, the administration, the contents of files and
   private requests are not in it, and a test checks it. Copies are erased at sign-out, when the session is refused, and when another account signs
   in. They are not encrypted by Bragnan: somebody who can unlock the device and open its browser can read them, as they could read the session.
+  An administrator can refuse them for everyone, and each device then erases its own the next time it reaches the server.
   Signing a lost device out from another one erases its copies the next time it reaches the server, not before.
 - Phone tokens live in the system keychain (`WHEN_UNLOCKED_THIS_DEVICE_ONLY`: no backup, no other
   device). Access tokens are short; refresh tokens are single use, and replaying one signs the

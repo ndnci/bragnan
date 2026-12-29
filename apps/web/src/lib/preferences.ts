@@ -47,6 +47,9 @@ function usePreference<K extends keyof Preferences>(
 /** Whether the steps of a finished request show at the top of its answer. */
 export const useStepsOpen = () => usePreference("steps_open", false);
 
+/** The features whose screens are out of this person's own menus (ADR-0238). */
+export const useHiddenFeatures = () => usePreference("hidden_features", []);
+
 /** Whether the cards of the requests are unfolded beside the sphere. */
 export const useCardsOpen = () => usePreference("cards_open", true);
 

@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { notifications } from "@mantine/notifications";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentProps } from "react";
-import { can } from "@/lib/access";
+import { can, useOffered } from "@/lib/access";
 import {
   uploadFile,
   useAgentReady,
@@ -105,7 +105,7 @@ export function Presence({ opening }: { opening?: string }) {
   const locale = useLocale();
   const me = useMe();
   const setup = useSetupStatus();
-  useOfflineCopy({ signedIn: !!me.data, locale });
+  useOfflineCopy({ signedIn: !!me.data, offered: useOffered("offline_copies"), locale });
   useAddress();
   useSeen();
   const presence = useUi((s) => s.presence);
