@@ -99,6 +99,8 @@ its Conventional Commits.
 - **Give a page a file while you drive.** When a site asks for a photo, a video or a document, the live view says which site wants it, and you choose it on your
   device or in your Files, 1 GB at most. It goes to that site, and is kept nowhere else. ([The browser](https://github.com/ndnci/bragnan/blob/main/docs/operations/sandbox.md))
 - **Paste in the page**, a text of any length or files, or drop files on it. Pasting did nothing before.
+- **Fixed:** in the browser extension, two choices made quickly for one site (what your assistant may do there, then where it asks you) could reach Bragnan in the
+  wrong order, and My computers went on showing the older one. They are now sent one after the other, and again when one does not arrive.
 
 ### Understanding what a button does
 - **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More
