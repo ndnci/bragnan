@@ -37,14 +37,7 @@ pub const PATIENT: Waits = Waits(&[
 /// Something somebody waits for, cut short by a restart.
 pub const SOON: Waits = Waits(&[MINUTE, 10 * MINUTE, HOUR]);
 /// An outside service that is asked for much, and says to wait or does not answer, while somebody waits for the end.
-pub const SERVICE: Waits = Waits(&[
-    MINUTE / 2,
-    2 * MINUTE,
-    10 * MINUTE,
-    30 * MINUTE,
-    HOUR,
-    3 * HOUR,
-]);
+pub const SERVICE: Waits = Waits(&[MINUTE / 2, 2 * MINUTE, 10 * MINUTE, 30 * MINUTE, HOUR, 3 * HOUR]);
 /// Something that costs a download, much memory or the start of a container.
 pub const COSTLY: Waits = Waits(&[HOUR, 6 * HOUR]);
 

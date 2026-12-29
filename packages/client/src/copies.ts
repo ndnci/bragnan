@@ -21,7 +21,9 @@ export type CopyReason = (typeof REASONS)[number];
 export const reasonOf = (c: DataCopy): CopyReason => REASONS.find((r) => r === c.error_code) ?? "failed";
 
 /** Why one waits before it goes on by itself, and until when; null when it does not wait. */
-export function waitOf(c: DataCopy): { why: "rate_limited" | "unreachable" | "failed"; until: string } | null {
+export function waitOf(
+  c: DataCopy,
+): { why: "rate_limited" | "unreachable" | "failed"; until: string } | null {
   if (c.status !== "running" || !c.resume_at) return null;
   const why = reasonOf(c);
   return { why: why === "rate_limited" || why === "unreachable" ? why : "failed", until: c.resume_at };

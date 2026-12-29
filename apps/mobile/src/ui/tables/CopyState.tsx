@@ -52,7 +52,8 @@ export function CopyState({ of, opens = false }: { of: DataCopy; opens?: boolean
   const color = theme[tone];
   const table = of.table_id;
   const site = session?.instance.url.replace(/\/$/, "");
-  const does = (what: "stop" | "resume" | "forget") => act.mutate({ id: of.id, act: what }, { onError: refused });
+  const does = (what: "stop" | "resume" | "forget") =>
+    act.mutate({ id: of.id, act: what }, { onError: refused });
   const onStop = () =>
     Alert.alert(t("running", { service }), t("stopConfirm", { service, copied: of.copied }), [
       { text: tc("cancel"), style: "cancel" },
@@ -108,9 +109,7 @@ export function CopyState({ of, opens = false }: { of: DataCopy; opens?: boolean
       )}
       {status === "running" && !wait && <Note>{t("background")}</Note>}
       {status === "stuck" && <Note>{t(`reasons.${reasonOf(of)}`, { service })}</Note>}
-      {status === "stuck" && of.error_said && (
-        <Note>{t("said", { service, words: of.error_said })}</Note>
-      )}
+      {status === "stuck" && of.error_said && <Note>{t("said", { service, words: of.error_said })}</Note>}
       {(status === "stuck" || status === "stopped") && <Note>{t("safe", { copied: of.copied })}</Note>}
       {left.length > 0 && <Note>{left.join(" · ")}</Note>}
       <View style={styles.actions}>
@@ -171,7 +170,9 @@ function Steps({ of }: { of: DataCopy }) {
           ) : (
             <Icon name={mark[state].icon} color={mark[state].color} size={14} />
           )}
-          <Text style={[styles.word, { color: state === "waits" ? theme.muted : theme.text }]}>{t(step)}</Text>
+          <Text style={[styles.word, { color: state === "waits" ? theme.muted : theme.text }]}>
+            {t(step)}
+          </Text>
         </View>
       ))}
     </View>

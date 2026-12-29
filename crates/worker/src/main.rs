@@ -473,11 +473,13 @@ impl Process {
             stores: stores.clone(),
         })
         .register(bragnan_worker::table_jobs::Import)
-        .register(bragnan_worker::copy_jobs::Copies(bragnan_agent::copying::run::Copier {
-            envelope: envelope.clone(),
-            private: std::sync::Arc::new(cfg.api_private.clone()),
-            tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
-        }))
+        .register(bragnan_worker::copy_jobs::Copies(
+            bragnan_agent::copying::run::Copier {
+                envelope: envelope.clone(),
+                private: std::sync::Arc::new(cfg.api_private.clone()),
+                tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
+            },
+        ))
         .register(bragnan_worker::file_jobs::Purge {
             stores: stores.clone(),
             trash_days: cfg.files.trash_days,

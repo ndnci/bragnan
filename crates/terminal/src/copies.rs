@@ -96,7 +96,10 @@ mod tests {
     #[test]
     fn a_copy_says_how_far_it_is_and_why_it_waits() {
         let mut c = json!({ "status": "running", "copied": 40, "total": 200 });
-        assert_eq!((so_far(&c).as_str(), state(&c).as_str()), ("40 of 200", "under way"));
+        assert_eq!(
+            (so_far(&c).as_str(), state(&c).as_str()),
+            ("40 of 200", "under way")
+        );
         c["resume_at"] = "2026-12-29T11:00:00Z".into();
         c["error_code"] = "rate_limited".into();
         assert_eq!(
