@@ -98,6 +98,8 @@ import { RunDone, RunHeld, RunNow } from "@/ui/run/RunNow";
 import { Sent } from "@/ui/pictures";
 import { Asked } from "@/ui/run/Bubble";
 import { RunSteps } from "@/ui/run/RunSteps";
+import { Checked } from "@/ui/run/Checked";
+import { WorkLog } from "@/ui/run/WorkLog";
 import { Sheet } from "@/ui/Sheet";
 import { Bone, Waiting } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
@@ -544,6 +546,7 @@ export default function Chat() {
     research: options.research || undefined,
     thinking: options.thinking ?? undefined,
     urgent: options.urgent || undefined,
+    check: options.check || undefined,
     budget_micros: options.budgetMicros ?? undefined,
     time_limit_min: options.minutes ?? undefined,
   });
@@ -969,7 +972,17 @@ export default function Chat() {
                   </Asked>
                   <Sent runId={turn.runId} names={turn.files} />
                   {!(isTerminal(turn.view.phase) && turn.view.text) && !turn.loading && (
-                    <RunSteps stages={stagesOf(turn.view, subjectOf)} steps={turn.view.steps} />
+                    <RunSteps
+                      runId={turn.runId}
+                      stages={stagesOf(turn.view, subjectOf)}
+                      steps={turn.view.steps}
+                    />
+                  )}
+                  {!turn.loading && (
+                    <>
+                      <WorkLog view={turn.view} done={isTerminal(turn.view.phase)} />
+                      <Checked check={turn.view.check} done={isTerminal(turn.view.phase)} />
+                    </>
                   )}
                   {small && turn === last && busy && !turn.view.text && (
                     <LivePreview view={turn.view} wished={preview} />
@@ -993,6 +1006,7 @@ export default function Chat() {
                   ) : (
                     <AnswerCard
                       id={turn.runId}
+                      question={turn.text}
                       view={turn.view}
                       stages={stagesOf(turn.view, subjectOf)}
                       ask={(answer, given) => void send(asking(answer, given), true)}

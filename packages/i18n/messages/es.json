@@ -2189,9 +2189,6 @@
       "month": "mensual",
       "total": "total"
     },
-    "costUnknown": "coste desconocido",
-    "estimated": "estimado",
-    "costNote": "Coste: {note}",
     "topic": "Tema: {title}",
     "topicNew": "Nuevo tema: {title}",
     "memoryUsed": "{count, plural, one {# recuerdo usado} other {# recuerdos usados}}",
@@ -2345,18 +2342,20 @@
       "setting": "Cambiar este límite para cada solicitud",
       "hintAdmin": "Un administrador puede aumentarlo para cada solicitud, en {tab}.",
       "alone": "Dejar que las solicitudes continúen por sí mismas",
-      "wentOn": "Alcancé un límite de la instancia y continué por mí mismo: {count} de {most}."
+      "wentOn": "Alcancé un límite de la instancia y continué por mí mismo: {count} de {most}.",
+      "info": {
+        "more": "Otro tanto como lo que la instancia permite en una solicitud. Continúa desde donde está.",
+        "change": "Elige cuánto puede gastar esta solicitud y cuánto tiempo puede trabajar. Continúa dentro de lo que le des.",
+        "conclude": "Escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
+        "setting": "Abre los límites de la instancia: cuántos pasos, acciones y tokens puede usar una solicitud. Lo que cambies allí cuenta para todos.",
+        "alone": "Una solicitud que alcanza un límite continúa por sí sola en lugar de esperarte, hasta {most, plural, one {# vez} other {# veces}}. Cada vez puede usar otro tanto, así que puede costar más. Esto abre la configuración: nada cambia hasta que elijas."
+      }
     },
     "reports": {
       "title": "Lo que compartió en el camino"
     },
     "limits": {
       "title": "Límites de esta solicitud",
-      "spent": "Gastado {spent}",
-      "spentOf": "Gastado {spent} de {budget}",
-      "spentUnknown": "Lo que gastó aún no se sabe.",
-      "worked": "Trabajó {worked}",
-      "workedOf": "Trabajó {worked} de {limit}",
       "research": {
         "person": "Investigación profunda, que solicitaste",
         "agent": "Investigación profunda, activada por Bragnan: {reason}",
@@ -2373,10 +2372,17 @@
       "change": "Cambia el presupuesto o el tiempo",
       "researchOn": "Activa investigación profunda",
       "researchOff": "Desactiva investigación profunda",
-      "over": "Esta solicitud ha terminado.",
       "researchNotAllowed": "Tu rol no incluye investigación profunda."
     },
-    "readsPictures": "Cambio a {model}, que lee imágenes"
+    "readsPictures": "Cambio a {model}, que lee imágenes",
+    "work": {
+      "label": "Qué se hizo en el camino",
+      "worked": "Trabajó durante {time}",
+      "working": "Trabaja desde hace {time}",
+      "thought": "Piensa",
+      "more": "Leer todo",
+      "less": "Mostrar menos"
+    }
   },
   "blocks": {
     "kinds": {
@@ -2505,6 +2511,8 @@
       "nameHint": "Déjalo vacío para tomar el título de la respuesta.",
       "make": "Crear la app"
     },
+    "awaits": "{count, plural, one {Algo más abajo te espera} other {# cosas más abajo te esperan}}",
+    "goThere": "Ir allí",
     "none": "Esta solicitud no tiene respuesta.",
     "copy": {
       "label": "Copiar la respuesta",
@@ -2532,6 +2540,9 @@
       "mine": "Enlaces a mis respuestas",
       "mineIntro": "Cada uno de estos enlaces muestra una copia de una respuesta a cualquiera que lo tenga. Detén los que ya no necesites.",
       "summary": "{count, plural, one {# respuesta} other {# respuestas}} · creado {created} · caduca el {expires} · abierto {opened, plural, one {# vez} other {# veces}}"
+    },
+    "links": {
+      "nothing": "Esta página no dice nada más sobre sí misma."
     }
   },
   "thread": {
@@ -3280,6 +3291,11 @@
       "title": "Consejos",
       "about": "Bragnan puede hacer más de lo que quizá sabes. Cuando puede ayudar, propone pensar más tiempo, preguntar a otros modelos, iniciar una investigación profunda o dejar que una solicitud vaya primero. No pasa nada hasta que pulsas, y deja de hacerlo durante un mes si dejas cinco seguidos. También propone hacer por sí solo lo que se pide una y otra vez.",
       "label": "Aconséjame cuando pueda ayudar"
+    },
+    "check": {
+      "action": "Comprobarlo y corregirlo",
+      "about": "Bragnan lo repasa punto por punto. Más lento, y cuesta un poco más.",
+      "message": "Repasa tu respuesta frente a todo lo que pedí y corrige lo que no encaje."
     }
   },
   "together": {
@@ -5560,6 +5576,11 @@
     "helpers": "{count, plural, one {# ayudante} other {# ayudantes}}",
     "approvals": "{count, plural, one {# aprobación pendiente} other {# aprobaciones pendientes}}",
     "tokens": "{count} tokens",
+    "ofLimit": "{used} de {limit}",
+    "costUnknown": "Desconocido",
+    "costUnknownWhy": "El precio de este modelo no se conoce aquí.",
+    "costPartly": "Al menos: el precio de uno de sus modelos no se conoce aquí.",
+    "costEstimated": "Estimado: el servicio no indicó qué contabilizó.",
     "calls": "{count, plural, one {# llamada} other {# llamadas}} seguidas",
     "seconds": "{seconds} s",
     "view": "Vista",
@@ -5579,8 +5600,12 @@
       "tool": "Herramienta",
       "model": "Modelo",
       "duration": "Duración",
+      "worked": "Tiempo trabajado",
+      "cost": "Costo",
       "usage": "Consumo",
-      "summary": "Qué pasó"
+      "summary": "Qué pasó",
+      "asked": "Preguntado el",
+      "helpers": "Ayudantes"
     },
     "kind": {
       "interpret": "Comprensión",
@@ -5618,6 +5643,14 @@
       "writes_code": "Pasó a los modelos de alto rendimiento para escribir código.",
       "code_helper": "Un ayudante escribió código en los modelos de alto rendimiento.",
       "stuck": "Daba vueltas en círculos: empezó de nuevo con los modelos de alto rendimiento."
+    },
+    "sources": {
+      "title": "Fuentes",
+      "read": "{count, plural, one {# página abierta} other {# páginas abiertas}}",
+      "found": "{count, plural, one {# otro resultado} other {# otros resultados}}",
+      "opened": "Abierta",
+      "openedInfo": "Bragnan abrió esta página y la leyó. Los demás solo aparecieron en una búsqueda.",
+      "all": "Mostrarlas todas ({count})"
     }
   },
   "vault": {
@@ -13871,6 +13904,12 @@
         "value_on": "Activado: dicho enlace tiene un botón «Reproducir aquí»",
         "value_off": "Desactivado: dicho enlace sigue siendo un enlace"
       },
+      "feature_link_previews": {
+        "name": "Vistas previas de enlaces",
+        "about": "Un enlace en una respuesta muestra el título, la imagen y el icono de su página; los enlaces que se suceden se convierten en tarjetas. El servidor lee cada página una vez: el dispositivo de la persona nunca llama al sitio, y una dirección que nadie ni ninguna búsqueda proporcionó no se lee.",
+        "value_on": "Activado: los enlaces muestran a dónde llevan",
+        "value_off": "Desactivado: los enlaces son enlaces simples"
+      },
       "feature_public_apps": {
         "name": "Publicar una app en la web",
         "about": "Una app creada a partir de una respuesta obtiene una dirección que cualquiera puede abrir sin cuenta, protegida con contraseña si su dueño lo desea. Los visitantes ven una copia de su página: nada de lo que hagan envía información. Lo que la página lee de los servicios del dueño solo se muestra si él lo autoriza. Requiere un rol que pueda compartir mediante enlace.",
@@ -13924,6 +13963,12 @@
         "about": "Las personas cambian un mensaje que enviaron, y Bragnan lo responde nuevamente desde allí. La primera versión de la conversación permanece, y las flechas debajo del mensaje van de una a la otra. Desactivado, ya no se puede cambiar ningún mensaje; las versiones ya existentes aún se pueden leer.",
         "value_on": "Activado: las personas cambian los mensajes que enviaron",
         "value_off": "Desactivado: un mensaje permanece tal como fue enviado"
+      },
+      "feature_thoughts": {
+        "name": "Lo que piensa Bragnan",
+        "about": "Mientras una solicitud se procesa, las personas ven lo que el modelo piensa en cada paso, cuando su proveedor lo proporciona. Permanece junto a la respuesta, plegado. No cuesta nada más: el modelo piensa igual sin ello.",
+        "value_on": "Activado: las personas ven lo que piensa",
+        "value_off": "Desactivado: las personas solo ven lo que dice y hace"
       },
       "feature_advice": {
         "name": "Consejos bajo una respuesta",
@@ -14147,6 +14192,12 @@
         "about": "Las personas pueden añadir agentes que se ejecutan en otro lugar y hablan A2A, el protocolo abierto entre agentes. El asistente les pregunta cosas o les asigna trabajo, y pide permiso a la persona antes de enviar cualquier cosa. Lo que un agente responde nunca se toma como una orden.",
         "value_on": "Activado: las personas pueden añadir agentes externos",
         "value_off": "Desactivado: nadie puede añadir uno, y los añadidos anteriormente no se utilizan"
+      },
+      "feature_self_check": {
+        "name": "Comprobar antes de responder",
+        "about": "Las personas pueden pedirle a Bragnan que repase su respuesta punto por punto frente a lo que pidieron y que la corrija antes de que la vean. Lo propone por sí mismo cuando una solicitud tiene muchas condiciones. Cada comprobación vuelve a usar el modelo, con {$answerCorrections} correcciones como máximo.",
+        "value_on": "Activado: las personas lo eligen para una solicitud",
+        "value_off": "Desactivado: no se puede elegir"
       }
     },
     "amounts": {
@@ -16096,5 +16147,66 @@
       "other": "Abre la pantalla donde se repara esto."
     },
     "tryBrowser": "Abre una página en blanco en este navegador, para ver que se inicia y qué ven los sitios de él."
+  },
+  "selfCheck": {
+    "title": "Comprobar antes de responder",
+    "hint": "Bragnan repasa su respuesta punto por punto y la corrige antes de que la veas. Más lento, y cuesta más.",
+    "remove": "Responder sin comprobar",
+    "stage": {
+      "title": "Comprobar",
+      "listing": "Lo que pide tu solicitud",
+      "writing": "Una primera respuesta, aún no mostrada",
+      "checking": "Punto por punto",
+      "correcting": "Corrige lo que no encaja",
+      "done": "Comparada con tu solicitud",
+      "unavailable": "No se pudo hacer"
+    },
+    "doing": {
+      "writing": "Escribiendo una primera respuesta con estos puntos en mente",
+      "checking": "Comprobando la respuesta frente a cada punto",
+      "correcting": "Corrigiendo lo que no encaja"
+    },
+    "points": "Lo que la respuesta debe respetar",
+    "state": {
+      "todo": "aún sin comprobar",
+      "holds": "respetado",
+      "broken": "no respetado"
+    },
+    "held": "Comprobado: {count} de {total, plural, one {# punto} other {# puntos}} respetados",
+    "corrected": "corregida {count, plural, one {una vez} other {# veces}}",
+    "broken": "{count, plural, one {Un punto aún no está bien} other {# puntos aún no están bien}}",
+    "quote": "En la respuesta: «{quote}»",
+    "unavailable": "Esta respuesta no se pudo comprobar antes de darla."
+  },
+  "dislike": {
+    "label": "No me gusta esta respuesta",
+    "hint": "No me gusta: di por qué y obtén una mejor",
+    "title": "¿Qué tiene de malo esta respuesta?",
+    "intro": "Bragnan tiene en cuenta lo que dices y responde de nuevo.",
+    "reasons": "Motivos",
+    "reason": {
+      "asked": "No es lo que pedí",
+      "wrong": "Algo está mal",
+      "missing": "Falta algo",
+      "long": "Demasiado larga",
+      "short": "Demasiado corta",
+      "unclear": "Difícil de entender"
+    },
+    "words": "Con tus propias palabras",
+    "wordsHint": "Qué debería cambiar, si quieres decir más.",
+    "redo": "Responder de nuevo",
+    "redoAbout": "Bragnan escribe una nueva respuesta con lo que dijiste.",
+    "redoChecked": "Responder de nuevo y comprobar",
+    "redoCheckedAbout": "También repasa su respuesta punto por punto antes de que la veas. Más lento, y cuesta más.",
+    "said": {
+      "asked": "Esto no es lo que pedí.",
+      "wrong": "Algo en tu respuesta está mal.",
+      "missing": "Falta algo en tu respuesta.",
+      "long": "Tu respuesta es demasiado larga.",
+      "short": "Tu respuesta es demasiado corta.",
+      "unclear": "Tu respuesta es difícil de entender."
+    },
+    "aboutAnswer": "Sobre tu respuesta a «{question}»:",
+    "again": "Responder de nuevo teniendo esto en cuenta."
   }
 }

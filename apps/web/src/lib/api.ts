@@ -310,6 +310,8 @@ export function useStartRun() {
       thinking?: Thinking;
       /** The person's other requests let it go first (ADR-0172). */
       urgent?: boolean;
+      /** It checks its answer before it gives it (ADR-0237). */
+      check?: boolean;
       /** What this request may spend, in micro-units of the instance's currency. */
       budget_micros?: number;
       /** The minutes it may work. */
@@ -6586,6 +6588,45 @@ export function useRunBrowser(runId: string, enabled = true) {
     queryFn: () => unwrap(api.GET("/api/v1/runs/{id}/browser", { params: { path: { id: runId } } })),
     enabled,
     refetchInterval: enabled ? 5_000 : false,
+  });
+}
+
+export type LinkPreview = Schemas["LinkPreviewDto"];
+
+/** What a link in the answer of a request leads to: null when there is nothing to tell (ADR-0235). */
+const linkPreview = (runId: string, url: string) => ({
+  queryKey: ["runs", runId, "link", url] as const,
+  queryFn: async (): Promise<LinkPreview | null> => {
+    try {
+      return await unwrap(
+        api.GET("/api/v1/runs/{id}/link", { params: { path: { id: runId }, query: { url } } }),
+      );
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 404) return null;
+      throw err;
+    }
+  },
+  // The server read the page once, and keeps what it said.
+  staleTime: Infinity,
+  retry: false,
+});
+
+export function useLinkPreview(runId: string, url: string) {
+  return useQuery(linkPreview(runId, url));
+}
+
+export function useLinkPreviews(runId: string, urls: string[], enabled: boolean) {
+  return useQueries({ queries: urls.map((url) => ({ ...linkPreview(runId, url), enabled })) });
+}
+
+export type RunSource = Schemas["SourceDto"];
+
+/** The pages a request opened, then the other results of its searches (ADR-0235). */
+export function useRunSources(runId: string) {
+  return useQuery({
+    queryKey: ["runs", runId, "sources"] as const,
+    queryFn: () => unwrap(api.GET("/api/v1/runs/{id}/sources", { params: { path: { id: runId } } })),
+    staleTime: 30_000,
   });
 }
 

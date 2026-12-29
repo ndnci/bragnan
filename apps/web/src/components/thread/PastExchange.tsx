@@ -12,8 +12,11 @@ import { stagesOf } from "@/lib/runSteps";
 import { isTerminal, useRunStream } from "@/lib/runStream";
 import { AnswerBody, isAnswered } from "../answer/AnswerBody";
 import { AnswerCard } from "../answer/AnswerCard";
+import { Dislike } from "../answer/Dislike";
 import { Attached } from "../run/Attached";
 import { RunSteps } from "../run/RunSteps";
+import { Checked } from "../run/Checked";
+import { WorkLog } from "../run/WorkLog";
 import { Asked } from "./Asked";
 
 type Request = Schemas["TopicRequest"];
@@ -45,10 +48,10 @@ export function PastExchange({
   const runId = request.run_id;
   const view = useRunStream(runId, PAST);
   const question = useWholeQuestion(runId, request.question, true);
-  const { phase, steps, plan, approvals, text } = view;
+  const { phase, steps, plan, approvals, text, check } = view;
   const stages = useMemo(
-    () => stagesOf({ phase, steps, plan, approvals, text }),
-    [phase, steps, plan, approvals, text],
+    () => stagesOf({ phase, steps, plan, approvals, text, check }),
+    [phase, steps, plan, approvals, text, check],
   );
   const done = isTerminal(phase);
   const answered = isAnswered(view);
@@ -63,6 +66,12 @@ export function PastExchange({
         <div className="w-full shrink-0">
           <RunSteps stages={stages} onOpen={details} />
         </div>
+      )}
+      {ready && !brief && (
+        <>
+          <WorkLog view={view} />
+          <Checked check={check} done={done} />
+        </>
       )}
       {done && phase !== "succeeded" && (
         <Alert color={phase === "failed" ? "red" : "gray"} className="w-full">
@@ -94,6 +103,10 @@ export function PastExchange({
           text={text}
           onTopicRequest={() => undefined}
           sent={null}
+          foot={
+            phase === "succeeded" &&
+            answered && <Dislike question={question} over onAsk={onAsk} asking={asking} />
+          }
         >
           <AnswerBody runId={runId} view={view} done={done} onAsk={onAsk} asking={asking} over />
         </AnswerCard>

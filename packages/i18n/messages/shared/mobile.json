@@ -497,6 +497,11 @@
       "none": "This request has no answer.",
       "full": "Full screen"
     },
+    "sources": {
+      "title": "Sources",
+      "opened": "Opened",
+      "all": "Show all of them ({count})"
+    },
     "thread": {
       "reading": "Reading the earlier questions…",
       "notRead": "The earlier questions could not be read.",
@@ -660,6 +665,15 @@
       "trap": {
         "hidden": "This text held words in characters that nobody sees, a known way of giving orders to an assistant. Bragnan took them out. What leaves this request now waits for you.",
         "orders": "This text seems to give orders to an assistant. Bragnan does not follow them. What leaves this request now waits for you."
+      },
+      "work": {
+        "label": "What was done on the way",
+        "worked": "Worked for {time}",
+        "working": "Working for {time}",
+        "thought": "Thinks",
+        "more": "Read all of it",
+        "less": "Show less",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Steps of your request",
@@ -826,6 +840,11 @@
         "about": "Much longer work, with more sources.",
         "message": "Do a deep research on this."
       },
+      "check": {
+        "action": "Check and correct it",
+        "about": "Bragnan goes over it point by point. Slower, and it costs a little more.",
+        "message": "Go over your answer against everything I asked for, and correct what does not fit."
+      },
       "automate": {
         "action": "Do it by itself",
         "about": "You choose the day and the hour, and approve before it starts.",
@@ -836,6 +855,64 @@
         "action": "Let it go first",
         "about": "The others go on by themselves after it."
       }
+    },
+    "selfCheck": {
+      "title": "Check before answering",
+      "hint": "Bragnan goes over its answer point by point, and corrects it before you see it. Slower, and it costs more.",
+      "remove": "Answer without checking",
+      "stage": {
+        "title": "Check",
+        "listing": "What your request asks for",
+        "writing": "A first answer, not shown yet",
+        "checking": "Point by point",
+        "correcting": "Corrects what does not fit",
+        "done": "Compared with your request",
+        "unavailable": "Could not be done"
+      },
+      "doing": {
+        "writing": "Writing a first answer, with these points in mind",
+        "checking": "Checking the answer against each point",
+        "correcting": "Correcting what does not fit"
+      },
+      "points": "What the answer has to respect",
+      "state": {
+        "todo": "not checked yet",
+        "holds": "respected",
+        "broken": "not respected"
+      },
+      "held": "Checked: {count} of {total, plural, one {# point} other {# points}} respected",
+      "corrected": "corrected {count, plural, one {# time} other {# times}}",
+      "broken": "{count, plural, one {One point is still not right} other {# points are still not right}}",
+      "quote": "In the answer: “{quote}”",
+      "unavailable": "This answer could not be checked before it was given."
+    },
+    "dislike": {
+      "label": "I do not like this answer",
+      "title": "What is wrong with this answer?",
+      "intro": "Bragnan takes what you say into account and answers again.",
+      "reason": {
+        "asked": "Not what I asked",
+        "wrong": "Something is wrong",
+        "missing": "Something is missing",
+        "long": "Too long",
+        "short": "Too short",
+        "unclear": "Hard to understand"
+      },
+      "words": "In your own words",
+      "wordsHint": "What should change, if you want to say more.",
+      "redo": "Answer again",
+      "redoChecked": "Answer again and check",
+      "redoCheckedAbout": "It also goes over its answer point by point before you see it. Slower, and it costs more.",
+      "said": {
+        "asked": "This is not what I asked.",
+        "wrong": "Something in your answer is wrong.",
+        "missing": "Something is missing in your answer.",
+        "long": "Your answer is too long.",
+        "short": "Your answer is too short.",
+        "unclear": "Your answer is hard to understand."
+      },
+      "aboutAnswer": "About your answer to “{question}”:",
+      "again": "Answer again, taking this into account."
     },
     "together": {
       "handedBy": "Handed over by <link>“{request}”</link>",
@@ -2154,6 +2231,11 @@
       "none": "Cette demande n’a pas de réponse.",
       "full": "Plein écran"
     },
+    "sources": {
+      "title": "Sources",
+      "opened": "Ouverte",
+      "all": "Tout afficher ({count})"
+    },
     "thread": {
       "reading": "Lecture des questions précédentes…",
       "notRead": "Les questions précédentes n’ont pas pu être lues.",
@@ -2317,6 +2399,15 @@
       "trap": {
         "hidden": "Ce texte contenait des mots en caractères que personne ne voit, une façon connue de donner des ordres à un assistant. Bragnan les a retirés. Ce qui sort de cette demande vous attend maintenant.",
         "orders": "Ce texte semble donner des ordres à un assistant. Bragnan ne les suit pas. Ce qui sort de cette demande vous attend maintenant."
+      },
+      "work": {
+        "label": "Ce qui a été fait en chemin",
+        "worked": "A travaillé {time}",
+        "working": "Travaille depuis {time}",
+        "thought": "Réfléchit",
+        "more": "Tout lire",
+        "less": "Réduire",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Étapes de votre demande",
@@ -2483,6 +2574,11 @@
         "about": "Un travail bien plus long, avec plus de sources.",
         "message": "Fais une recherche approfondie là-dessus."
       },
+      "check": {
+        "action": "Vérifier et corriger",
+        "about": "Bragnan la relit point par point. Plus lent, et un peu plus cher.",
+        "message": "Relis ta réponse par rapport à tout ce que j’ai demandé, et corrige ce qui ne va pas."
+      },
       "automate": {
         "action": "Le faire tout seul",
         "about": "Vous choisissez le jour et l’heure, et donnez votre accord avant que cela commence.",
@@ -2493,6 +2589,64 @@
         "action": "La faire passer d’abord",
         "about": "Les autres reprendront toutes seules après elle."
       }
+    },
+    "selfCheck": {
+      "title": "Vérifier avant de répondre",
+      "hint": "Bragnan relit sa réponse point par point et la corrige avant que vous la voyiez. Plus lent, et plus cher.",
+      "remove": "Répondre sans vérifier",
+      "stage": {
+        "title": "Vérification",
+        "listing": "Ce que votre demande attend",
+        "writing": "Une première réponse, pas encore montrée",
+        "checking": "Point par point",
+        "correcting": "Corrige ce qui ne va pas",
+        "done": "Comparée à votre demande",
+        "unavailable": "N’a pas pu être faite"
+      },
+      "doing": {
+        "writing": "Écrit une première réponse en tenant compte de ces points",
+        "checking": "Vérifie la réponse sur chaque point",
+        "correcting": "Corrige ce qui ne va pas"
+      },
+      "points": "Ce que la réponse doit respecter",
+      "state": {
+        "todo": "pas encore vérifié",
+        "holds": "respecté",
+        "broken": "non respecté"
+      },
+      "held": "Vérifié : {count} sur {total, plural, one {# point respecté} other {# points respectés}}",
+      "corrected": "corrigé {count, plural, one {une fois} other {# fois}}",
+      "broken": "{count, plural, one {Un point ne va toujours pas} other {# points ne vont toujours pas}}",
+      "quote": "Dans la réponse : « {quote} »",
+      "unavailable": "Cette réponse n’a pas pu être vérifiée avant d’être donnée."
+    },
+    "dislike": {
+      "label": "Je n’aime pas cette réponse",
+      "title": "Qu’est-ce qui ne va pas dans cette réponse ?",
+      "intro": "Bragnan tient compte de ce que vous dites et répond de nouveau.",
+      "reason": {
+        "asked": "Pas ce que j’ai demandé",
+        "wrong": "Il y a une erreur",
+        "missing": "Il manque quelque chose",
+        "long": "Trop long",
+        "short": "Trop court",
+        "unclear": "Difficile à comprendre"
+      },
+      "words": "Avec vos mots",
+      "wordsHint": "Ce qui doit changer, si vous voulez en dire plus.",
+      "redo": "Refaire",
+      "redoChecked": "Refaire en vérifiant",
+      "redoCheckedAbout": "En plus, il relit sa réponse point par point avant que vous la voyiez. Plus lent, et plus cher.",
+      "said": {
+        "asked": "Ce n’est pas ce que j’ai demandé.",
+        "wrong": "Il y a une erreur dans ta réponse.",
+        "missing": "Il manque quelque chose dans ta réponse.",
+        "long": "Ta réponse est trop longue.",
+        "short": "Ta réponse est trop courte.",
+        "unclear": "Ta réponse est difficile à comprendre."
+      },
+      "aboutAnswer": "À propos de ta réponse à « {question} » :",
+      "again": "Réponds de nouveau en en tenant compte."
     },
     "together": {
       "handedBy": "Confiée par <link>« {request} »</link>",
@@ -3811,6 +3965,11 @@
       "none": "Esta solicitud no tiene respuesta.",
       "full": "Pantalla completa"
     },
+    "sources": {
+      "title": "Fuentes",
+      "opened": "Abierta",
+      "all": "Mostrarlas todas ({count})"
+    },
     "thread": {
       "reading": "Leyendo las preguntas anteriores…",
       "notRead": "No se pudieron leer las preguntas anteriores.",
@@ -3974,6 +4133,15 @@
       "trap": {
         "hidden": "Este texto contenía palabras en caracteres que nadie ve, una forma conocida de dar órdenes a un asistente. Bragnan los eliminó. Lo que sale de esta solicitud ahora te espera.",
         "orders": "Este texto parece dar órdenes a un asistente. Bragnan no las sigue. Lo que sale de esta solicitud ahora te espera."
+      },
+      "work": {
+        "label": "Qué se hizo en el camino",
+        "worked": "Trabajó durante {time}",
+        "working": "Trabaja desde hace {time}",
+        "thought": "Piensa",
+        "more": "Leer todo",
+        "less": "Mostrar menos",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Pasos de tu solicitud",
@@ -4140,6 +4308,11 @@
         "about": "Un trabajo mucho más largo, con más fuentes.",
         "message": "Haz una investigación profunda sobre esto."
       },
+      "check": {
+        "action": "Comprobarlo y corregirlo",
+        "about": "Bragnan lo repasa punto por punto. Más lento, y cuesta un poco más.",
+        "message": "Repasa tu respuesta frente a todo lo que pedí y corrige lo que no encaje."
+      },
       "automate": {
         "action": "Hacerlo solo",
         "about": "Eliges el día y la hora, y das tu aprobación antes de que empiece.",
@@ -4150,6 +4323,64 @@
         "action": "Que vaya primero",
         "about": "Las demás seguirán solas después de ella."
       }
+    },
+    "selfCheck": {
+      "title": "Comprobar antes de responder",
+      "hint": "Bragnan repasa su respuesta punto por punto y la corrige antes de que la veas. Más lento, y cuesta más.",
+      "remove": "Responder sin comprobar",
+      "stage": {
+        "title": "Comprobar",
+        "listing": "Lo que pide tu solicitud",
+        "writing": "Una primera respuesta, aún no mostrada",
+        "checking": "Punto por punto",
+        "correcting": "Corrige lo que no encaja",
+        "done": "Comparada con tu solicitud",
+        "unavailable": "No se pudo hacer"
+      },
+      "doing": {
+        "writing": "Escribiendo una primera respuesta con estos puntos en mente",
+        "checking": "Comprobando la respuesta frente a cada punto",
+        "correcting": "Corrigiendo lo que no encaja"
+      },
+      "points": "Lo que la respuesta debe respetar",
+      "state": {
+        "todo": "aún sin comprobar",
+        "holds": "respetado",
+        "broken": "no respetado"
+      },
+      "held": "Comprobado: {count} de {total, plural, one {# punto} other {# puntos}} respetados",
+      "corrected": "corregida {count, plural, one {una vez} other {# veces}}",
+      "broken": "{count, plural, one {Un punto aún no está bien} other {# puntos aún no están bien}}",
+      "quote": "En la respuesta: «{quote}»",
+      "unavailable": "Esta respuesta no se pudo comprobar antes de darla."
+    },
+    "dislike": {
+      "label": "No me gusta esta respuesta",
+      "title": "¿Qué tiene de malo esta respuesta?",
+      "intro": "Bragnan tiene en cuenta lo que dices y responde de nuevo.",
+      "reason": {
+        "asked": "No es lo que pedí",
+        "wrong": "Algo está mal",
+        "missing": "Falta algo",
+        "long": "Demasiado larga",
+        "short": "Demasiado corta",
+        "unclear": "Difícil de entender"
+      },
+      "words": "Con tus propias palabras",
+      "wordsHint": "Qué debería cambiar, si quieres decir más.",
+      "redo": "Responder de nuevo",
+      "redoChecked": "Responder de nuevo y comprobar",
+      "redoCheckedAbout": "También repasa su respuesta punto por punto antes de que la veas. Más lento, y cuesta más.",
+      "said": {
+        "asked": "Esto no es lo que pedí.",
+        "wrong": "Algo en tu respuesta está mal.",
+        "missing": "Falta algo en tu respuesta.",
+        "long": "Tu respuesta es demasiado larga.",
+        "short": "Tu respuesta es demasiado corta.",
+        "unclear": "Tu respuesta es difícil de entender."
+      },
+      "aboutAnswer": "Sobre tu respuesta a «{question}»:",
+      "again": "Responder de nuevo teniendo esto en cuenta."
     },
     "together": {
       "handedBy": "Encargada por <link>«{request}»</link>",
@@ -5468,6 +5699,11 @@
       "none": "Questa richiesta non ha risposta.",
       "full": "Schermo intero"
     },
+    "sources": {
+      "title": "Fonti",
+      "opened": "Aperta",
+      "all": "Mostrale tutte ({count})"
+    },
     "thread": {
       "reading": "Lettura delle domande precedenti…",
       "notRead": "Impossibile leggere le domande precedenti.",
@@ -5631,6 +5867,15 @@
       "trap": {
         "hidden": "Questo testo conteneva parole in caratteri che nessuno vede, un modo noto per dare ordini a un assistente. Bragnan li ha rimossi. Ciò che esce da questa richiesta ora ti aspetta.",
         "orders": "Questo testo sembra dare ordini a un assistente. Bragnan non li segue. Ciò che esce da questa richiesta ora ti aspetta."
+      },
+      "work": {
+        "label": "Cosa è stato fatto lungo il percorso",
+        "worked": "Ha lavorato per {time}",
+        "working": "Lavora da {time}",
+        "thought": "Pensa",
+        "more": "Leggi tutto",
+        "less": "Mostra meno",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Passaggi della tua richiesta",
@@ -5797,6 +6042,11 @@
         "about": "Un lavoro molto più lungo, con più fonti.",
         "message": "Fai una ricerca approfondita su questo."
       },
+      "check": {
+        "action": "Controlla e correggi",
+        "about": "Bragnan la esamina punto per punto. Più lento, e costa un po' di più.",
+        "message": "Rivedi la tua risposta rispetto a tutto ciò che ho chiesto e correggi ciò che non corrisponde."
+      },
       "automate": {
         "action": "Farlo da solo",
         "about": "Scegli il giorno e l’ora, e approvi prima che cominci.",
@@ -5807,6 +6057,64 @@
         "action": "Falla passare prima",
         "about": "Le altre riprendono da sole dopo di essa."
       }
+    },
+    "selfCheck": {
+      "title": "Controlla prima di rispondere",
+      "hint": "Bragnan esamina la sua risposta punto per punto e la corregge prima che tu la veda. Più lento, e costa di più.",
+      "remove": "Rispondi senza controllo",
+      "stage": {
+        "title": "Controllo",
+        "listing": "Cosa chiede la tua richiesta",
+        "writing": "Una prima risposta, non ancora mostrata",
+        "checking": "Punto per punto",
+        "correcting": "Corregge ciò che non corrisponde",
+        "done": "Confrontata con la tua richiesta",
+        "unavailable": "Non è stato possibile farlo"
+      },
+      "doing": {
+        "writing": "Scrive una prima risposta, tenendo presenti questi punti",
+        "checking": "Controlla la risposta rispetto a ogni punto",
+        "correcting": "Corregge ciò che non corrisponde"
+      },
+      "points": "Cosa deve rispettare la risposta",
+      "state": {
+        "todo": "non ancora controllato",
+        "holds": "rispettato",
+        "broken": "non rispettato"
+      },
+      "held": "Controllato: {count} di {total, plural, one {# punto} other {# punti}} rispettati",
+      "corrected": "corretta {count, plural, one {una volta} other {# volte}}",
+      "broken": "{count, plural, one {Un punto non è ancora corretto} other {# punti non sono ancora corretti}}",
+      "quote": "Nella risposta: «{quote}»",
+      "unavailable": "Non è stato possibile controllare questa risposta prima di darla."
+    },
+    "dislike": {
+      "label": "Non mi piace questa risposta",
+      "title": "Cosa c'è che non va in questa risposta?",
+      "intro": "Bragnan tiene conto di ciò che dici e risponde di nuovo.",
+      "reason": {
+        "asked": "Non è quello che ho chiesto",
+        "wrong": "C'è qualcosa che non va",
+        "missing": "Manca qualcosa",
+        "long": "Troppo lunga",
+        "short": "Troppo corta",
+        "unclear": "Difficile da capire"
+      },
+      "words": "Con parole tue",
+      "wordsHint": "Cosa dovrebbe cambiare, se vuoi dire di più.",
+      "redo": "Rispondi di nuovo",
+      "redoChecked": "Rispondi di nuovo e controlla",
+      "redoCheckedAbout": "Esamina anche la sua risposta punto per punto prima che tu la veda. Più lento, e costa di più.",
+      "said": {
+        "asked": "Non è quello che ho chiesto.",
+        "wrong": "C'è qualcosa di sbagliato nella tua risposta.",
+        "missing": "Manca qualcosa nella tua risposta.",
+        "long": "La tua risposta è troppo lunga.",
+        "short": "La tua risposta è troppo breve.",
+        "unclear": "La tua risposta è difficile da capire."
+      },
+      "aboutAnswer": "Riguardo alla tua risposta a «{question}»:",
+      "again": "Rispondi di nuovo, tenendo conto di questo."
     },
     "together": {
       "handedBy": "Affidata da <link>«{request}»</link>",
@@ -7125,6 +7433,11 @@
       "none": "Diese Anfrage hat keine Antwort.",
       "full": "Vollbild"
     },
+    "sources": {
+      "title": "Quellen",
+      "opened": "Geöffnet",
+      "all": "Alle anzeigen ({count})"
+    },
     "thread": {
       "reading": "Die früheren Fragen werden gelesen…",
       "notRead": "Die früheren Fragen konnten nicht gelesen werden.",
@@ -7288,6 +7601,15 @@
       "trap": {
         "hidden": "Dieser Text enthielt Wörter in Zeichen, die niemand sieht, eine bekannte Methode, um einem Assistenten Anweisungen zu geben. Bragnan hat sie entfernt. Was diese Anfrage nun verlässt, wartet auf dich.",
         "orders": "Dieser Text scheint einem Assistenten Anweisungen zu geben. Bragnan befolgt sie nicht. Was diese Anfrage nun verlässt, wartet auf dich."
+      },
+      "work": {
+        "label": "Was unterwegs erledigt wurde",
+        "worked": "Hat {time} lang gearbeitet",
+        "working": "Arbeitet seit {time}",
+        "thought": "Denkt",
+        "more": "Alles lesen",
+        "less": "Weniger anzeigen",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Schritte deiner Anfrage",
@@ -7454,6 +7776,11 @@
         "about": "Eine viel längere Arbeit mit mehr Quellen.",
         "message": "Mach dazu eine Deep Research."
       },
+      "check": {
+        "action": "Prüfen und korrigieren",
+        "about": "Bragnan geht es Punkt für Punkt durch. Langsamer, und es kostet etwas mehr.",
+        "message": "Gleiche deine Antwort mit allem ab, worum ich gebeten habe, und korrigiere, was nicht passt."
+      },
       "automate": {
         "action": "Von selbst erledigen",
         "about": "Du wählst Tag und Uhrzeit und stimmst zu, bevor es losgeht.",
@@ -7464,6 +7791,64 @@
         "action": "Zuerst drannehmen",
         "about": "Die anderen gehen danach von selbst weiter."
       }
+    },
+    "selfCheck": {
+      "title": "Vor dem Antworten prüfen",
+      "hint": "Bragnan geht seine Antwort Punkt für Punkt durch und korrigiert sie, bevor du sie siehst. Langsamer, und es kostet mehr.",
+      "remove": "Ohne Prüfung antworten",
+      "stage": {
+        "title": "Prüfen",
+        "listing": "Was deine Anfrage verlangt",
+        "writing": "Eine erste Antwort, noch nicht angezeigt",
+        "checking": "Punkt für Punkt",
+        "correcting": "Korrigiert, was nicht passt",
+        "done": "Mit deiner Anfrage abgeglichen",
+        "unavailable": "Konnte nicht durchgeführt werden"
+      },
+      "doing": {
+        "writing": "Schreibt eine erste Antwort mit diesen Punkten im Blick",
+        "checking": "Prüft die Antwort anhand jedes Punktes",
+        "correcting": "Korrigiert, was nicht passt"
+      },
+      "points": "Was die Antwort beachten muss",
+      "state": {
+        "todo": "noch nicht geprüft",
+        "holds": "eingehalten",
+        "broken": "nicht eingehalten"
+      },
+      "held": "Geprüft: {count} von {total, plural, one {# Punkt} other {# Punkten}} eingehalten",
+      "corrected": "{count, plural, one {einmal} other {# Mal}} korrigiert",
+      "broken": "{count, plural, one {Ein Punkt stimmt noch nicht} other {# Punkte stimmen noch nicht}}",
+      "quote": "In der Antwort: „{quote}“",
+      "unavailable": "Diese Antwort konnte nicht geprüft werden, bevor sie gegeben wurde."
+    },
+    "dislike": {
+      "label": "Diese Antwort gefällt mir nicht",
+      "title": "Was stimmt an dieser Antwort nicht?",
+      "intro": "Bragnan berücksichtigt, was du sagst, und antwortet erneut.",
+      "reason": {
+        "asked": "Nicht das, wonach ich gefragt habe",
+        "wrong": "Etwas ist falsch",
+        "missing": "Etwas fehlt",
+        "long": "Zu lang",
+        "short": "Zu kurz",
+        "unclear": "Schwer zu verstehen"
+      },
+      "words": "In deinen eigenen Worten",
+      "wordsHint": "Was sich ändern soll, wenn du mehr sagen möchtest.",
+      "redo": "Erneut antworten",
+      "redoChecked": "Erneut antworten und prüfen",
+      "redoCheckedAbout": "Es geht seine Antwort außerdem Punkt für Punkt durch, bevor du sie siehst. Langsamer, und es kostet mehr.",
+      "said": {
+        "asked": "Das ist nicht das, wonach ich gefragt habe.",
+        "wrong": "Etwas in deiner Antwort ist falsch.",
+        "missing": "In deiner Antwort fehlt etwas.",
+        "long": "Deine Antwort ist zu lang.",
+        "short": "Deine Antwort ist zu kurz.",
+        "unclear": "Deine Antwort ist schwer zu verstehen."
+      },
+      "aboutAnswer": "Zu deiner Antwort auf „{question}“:",
+      "again": "Antworte erneut und berücksichtige dies."
     },
     "together": {
       "handedBy": "Übergeben von <link>„{request}“</link>",
@@ -8782,6 +9167,11 @@
       "none": "Dit verzoek heeft geen antwoord.",
       "full": "Volledig scherm"
     },
+    "sources": {
+      "title": "Bronnen",
+      "opened": "Geopend",
+      "all": "Ze allemaal tonen ({count})"
+    },
     "thread": {
       "reading": "Eerdere vragen worden gelezen…",
       "notRead": "De eerdere vragen konden niet worden gelezen.",
@@ -8945,6 +9335,15 @@
       "trap": {
         "hidden": "Deze tekst bevatte woorden in tekens die niemand ziet, een bekende manier om een assistent opdrachten te geven. Bragnan heeft ze verwijderd. Wat dit verzoek nu verlaat, wacht op jou.",
         "orders": "Deze tekst lijkt opdrachten te geven aan een assistent. Bragnan volgt ze niet op. Wat dit verzoek nu verlaat, wacht op jou."
+      },
+      "work": {
+        "label": "Wat er onderweg is gedaan",
+        "worked": "{time} gewerkt",
+        "working": "{time} bezig",
+        "thought": "Denkt",
+        "more": "Alles lezen",
+        "less": "Minder tonen",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Stappen van jouw verzoek",
@@ -9111,6 +9510,11 @@
         "about": "Veel langer werk, met meer bronnen.",
         "message": "Doe hier een diepgaand onderzoek naar."
       },
+      "check": {
+        "action": "Controleren en corrigeren",
+        "about": "Bragnan loopt het punt voor punt na. Langzamer, en het kost iets meer.",
+        "message": "Loop je antwoord na aan de hand van alles wat ik heb gevraagd, en corrigeer wat niet past."
+      },
       "automate": {
         "action": "Vanzelf laten doen",
         "about": "Jij kiest de dag en het uur, en geeft toestemming voordat het begint.",
@@ -9121,6 +9525,64 @@
         "action": "Deze eerst laten gaan",
         "about": "De andere gaan daarna vanzelf verder."
       }
+    },
+    "selfCheck": {
+      "title": "Controleren voordat het antwoordt",
+      "hint": "Bragnan loopt zijn antwoord punt voor punt na, en corrigeert het voordat je het ziet. Langzamer, en het kost meer.",
+      "remove": "Antwoorden zonder te controleren",
+      "stage": {
+        "title": "Controleren",
+        "listing": "Waar je verzoek om vraagt",
+        "writing": "Een eerste antwoord, nog niet getoond",
+        "checking": "Punt voor punt",
+        "correcting": "Corrigeert wat niet past",
+        "done": "Vergeleken met je verzoek",
+        "unavailable": "Kon niet worden gedaan"
+      },
+      "doing": {
+        "writing": "Een eerste antwoord schrijven, met deze punten in gedachten",
+        "checking": "Het antwoord aan elk punt toetsen",
+        "correcting": "Corrigeren wat niet past"
+      },
+      "points": "Waar het antwoord aan moet voldoen",
+      "state": {
+        "todo": "nog niet gecontroleerd",
+        "holds": "voldaan",
+        "broken": "niet voldaan"
+      },
+      "held": "Gecontroleerd: aan {count} van {total, plural, one {# punt} other {# punten}} voldaan",
+      "corrected": "{count, plural, one {één keer} other {# keer}} gecorrigeerd",
+      "broken": "{count, plural, one {Eén punt klopt nog niet} other {# punten kloppen nog niet}}",
+      "quote": "In het antwoord: “{quote}”",
+      "unavailable": "Dit antwoord kon niet worden gecontroleerd voordat het werd gegeven."
+    },
+    "dislike": {
+      "label": "Ik vind dit antwoord niet leuk",
+      "title": "Wat is er mis met dit antwoord?",
+      "intro": "Bragnan houdt rekening met wat je zegt en antwoordt opnieuw.",
+      "reason": {
+        "asked": "Niet wat ik vroeg",
+        "wrong": "Er is iets fout",
+        "missing": "Er ontbreekt iets",
+        "long": "Te lang",
+        "short": "Te kort",
+        "unclear": "Moeilijk te begrijpen"
+      },
+      "words": "In je eigen woorden",
+      "wordsHint": "Wat er moet veranderen als je meer wilt zeggen.",
+      "redo": "Opnieuw antwoorden",
+      "redoChecked": "Opnieuw antwoorden en controleren",
+      "redoCheckedAbout": "Het loopt zijn antwoord ook punt voor punt na voordat je het ziet. Langzamer, en het kost meer.",
+      "said": {
+        "asked": "Dit is niet wat ik vroeg.",
+        "wrong": "Er is iets fout in je antwoord.",
+        "missing": "Er ontbreekt iets in je antwoord.",
+        "long": "Je antwoord is te lang.",
+        "short": "Je antwoord is te kort.",
+        "unclear": "Je antwoord is moeilijk te begrijpen."
+      },
+      "aboutAnswer": "Over je antwoord op “{question}”:",
+      "again": "Antwoord opnieuw en houd hier rekening mee."
     },
     "together": {
       "handedBy": "Overgedragen door <link>“{request}”</link>",
@@ -10439,6 +10901,11 @@
       "none": "Este pedido não tem resposta.",
       "full": "Ecrã inteiro"
     },
+    "sources": {
+      "title": "Fontes",
+      "opened": "Aberta",
+      "all": "Mostrar todas ({count})"
+    },
     "thread": {
       "reading": "A ler as perguntas anteriores…",
       "notRead": "Não foi possível ler as perguntas anteriores.",
@@ -10602,6 +11069,15 @@
       "trap": {
         "hidden": "Este texto continha palavras em caracteres que ninguém vê, uma forma conhecida de dar ordens a um assistente. Bragnan removeu-os. O que sai deste pedido agora aguarda pela pessoa.",
         "orders": "Este texto parece dar ordens a um assistente. Bragnan não as segue. O que sai deste pedido agora aguarda pela pessoa."
+      },
+      "work": {
+        "label": "O que foi feito no caminho",
+        "worked": "Trabalhou durante {time}",
+        "working": "A trabalhar há {time}",
+        "thought": "Pensa",
+        "more": "Ler tudo",
+        "less": "Mostrar menos",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Etapas do seu pedido",
@@ -10768,6 +11244,11 @@
         "about": "Um trabalho muito mais longo, com mais fontes.",
         "message": "Faz uma pesquisa aprofundada sobre isto."
       },
+      "check": {
+        "action": "Verificar e corrigir",
+        "about": "O Bragnan analisa ponto por ponto. Mais lento, e custa um pouco mais.",
+        "message": "Reveja a sua resposta em relação a tudo o que pedi e corrija o que não se adequa."
+      },
       "automate": {
         "action": "Fazê-lo sozinho",
         "about": "Escolhe o dia e a hora, e aprova antes de começar.",
@@ -10778,6 +11259,64 @@
         "action": "Deixá-lo ir primeiro",
         "about": "Os outros continuam sozinhos depois dele."
       }
+    },
+    "selfCheck": {
+      "title": "Verificar antes de responder",
+      "hint": "O Bragnan analisa a sua resposta ponto por ponto e a corrige antes de a ver. Mais lento, e custa mais.",
+      "remove": "Responder sem verificar",
+      "stage": {
+        "title": "Verificação",
+        "listing": "O que o seu pedido exige",
+        "writing": "Uma primeira resposta, ainda não mostrada",
+        "checking": "Ponto por ponto",
+        "correcting": "Corrige o que não se adequa",
+        "done": "Comparada com o seu pedido",
+        "unavailable": "Não foi possível fazer"
+      },
+      "doing": {
+        "writing": "A escrever uma primeira resposta, com estes pontos em mente",
+        "checking": "A verificar a resposta em relação a cada ponto",
+        "correcting": "A corrigir o que não se adequa"
+      },
+      "points": "O que a resposta tem de respeitar",
+      "state": {
+        "todo": "ainda não verificado",
+        "holds": "respeitado",
+        "broken": "não respeitado"
+      },
+      "held": "Verificado: {count} de {total, plural, one {# ponto} other {# pontos}} respeitados",
+      "corrected": "corrigido {count, plural, one {uma vez} other {# vezes}}",
+      "broken": "{count, plural, one {Um ponto ainda não está certo} other {# pontos ainda não estão certos}}",
+      "quote": "Na resposta: “{quote}”",
+      "unavailable": "Esta resposta não pôde ser verificada antes de ser dada."
+    },
+    "dislike": {
+      "label": "Não gostei desta resposta",
+      "title": "O que há de errado com esta resposta?",
+      "intro": "O Bragnan leva em conta o que diz e responde novamente.",
+      "reason": {
+        "asked": "Não é o que pedi",
+        "wrong": "Algo está errado",
+        "missing": "Falta algo",
+        "long": "Muito longa",
+        "short": "Muito curta",
+        "unclear": "Difícil de entender"
+      },
+      "words": "Com as suas próprias palavras",
+      "wordsHint": "O que deve mudar, se quiser dizer mais.",
+      "redo": "Responder novamente",
+      "redoChecked": "Responder novamente e verificar",
+      "redoCheckedAbout": "Ele também revê a sua resposta ponto por ponto antes de a ver. É mais lento e custa mais.",
+      "said": {
+        "asked": "Não é isso que eu pedi.",
+        "wrong": "Algo na sua resposta está errado.",
+        "missing": "Falta algo na sua resposta.",
+        "long": "A sua resposta é muito longa.",
+        "short": "A sua resposta é muito curta.",
+        "unclear": "A sua resposta é difícil de entender."
+      },
+      "aboutAnswer": "Sobre a sua resposta a “{question}”:",
+      "again": "Responder novamente, tendo isso em conta."
     },
     "together": {
       "handedBy": "Repassado por <link>“{request}”</link>",
@@ -12096,6 +12635,11 @@
       "none": "Denna förfrågan har inget svar.",
       "full": "Fullskärm"
     },
+    "sources": {
+      "title": "Källor",
+      "opened": "Öppnad",
+      "all": "Visa alla ({count})"
+    },
     "thread": {
       "reading": "Läser de tidigare frågorna…",
       "notRead": "De tidigare frågorna kunde inte läsas.",
@@ -12259,6 +12803,15 @@
       "trap": {
         "hidden": "Denna text innehöll ord i tecken som ingen ser, ett känt sätt att ge order till en assistent. Bragnan tog bort dem. Det som lämnar denna förfrågan väntar nu på dig.",
         "orders": "Denna text verkar ge order till en assistent. Bragnan följer dem inte. Det som lämnar denna förfrågan väntar nu på dig."
+      },
+      "work": {
+        "label": "Vad som gjordes på vägen",
+        "worked": "Arbetade i {time}",
+        "working": "Arbetar i {time}",
+        "thought": "Tänker",
+        "more": "Läs allt",
+        "less": "Visa mindre",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Steg i din förfrågan",
@@ -12425,6 +12978,11 @@
         "about": "Ett mycket längre arbete, med fler källor.",
         "message": "Gör en djup forskning om det här."
       },
+      "check": {
+        "action": "Kontrollera och rätta det",
+        "about": "Bragnan går igenom det punkt för punkt. Långsammare, och det kostar lite mer.",
+        "message": "Gå igenom ditt svar mot allt jag bad om, och rätta det som inte stämmer."
+      },
       "automate": {
         "action": "Gör det av sig självt",
         "about": "Du väljer dag och tid och godkänner innan det börjar.",
@@ -12435,6 +12993,64 @@
         "action": "Låt den gå först",
         "about": "De andra fortsätter av sig själva efteråt."
       }
+    },
+    "selfCheck": {
+      "title": "Kontrollera innan du svarar",
+      "hint": "Bragnan går igenom sitt svar punkt för punkt, och rättar det innan du ser det. Långsammare, och det kostar mer.",
+      "remove": "Svara utan kontroll",
+      "stage": {
+        "title": "Kontroll",
+        "listing": "Vad din förfrågan ber om",
+        "writing": "Ett första svar, inte visat än",
+        "checking": "Punkt för punkt",
+        "correcting": "Rättar det som inte stämmer",
+        "done": "Jämfört med din förfrågan",
+        "unavailable": "Kunde inte göras"
+      },
+      "doing": {
+        "writing": "Skriver ett första svar, med dessa punkter i åtanke",
+        "checking": "Kontrollerar svaret mot varje punkt",
+        "correcting": "Rättar det som inte stämmer"
+      },
+      "points": "Vad svaret måste respektera",
+      "state": {
+        "todo": "inte kontrollerad än",
+        "holds": "respekterad",
+        "broken": "inte respekterad"
+      },
+      "held": "Kontrollerat: {count} av {total, plural, one {# punkt} other {# punkter}} respekterade",
+      "corrected": "rättat {count, plural, one {en gång} other {# gånger}}",
+      "broken": "{count, plural, one {En punkt är fortfarande inte rätt} other {# punkter är fortfarande inte rätt}}",
+      "quote": "I svaret: ”{quote}”",
+      "unavailable": "Detta svar kunde inte kontrolleras innan det gavs."
+    },
+    "dislike": {
+      "label": "Jag gillar inte detta svar",
+      "title": "Vad är fel med detta svar?",
+      "intro": "Bragnan tar hänsyn till vad du säger och svarar igen.",
+      "reason": {
+        "asked": "Inte vad jag bad om",
+        "wrong": "Något är fel",
+        "missing": "Något saknas",
+        "long": "För långt",
+        "short": "För kort",
+        "unclear": "Svårt att förstå"
+      },
+      "words": "Med egna ord",
+      "wordsHint": "Vad som bör ändras, om du vill säga mer.",
+      "redo": "Svara igen",
+      "redoChecked": "Svara igen och kontrollera",
+      "redoCheckedAbout": "Det går också igenom sitt svar punkt för punkt innan du ser det. Långsammare, och det kostar mer.",
+      "said": {
+        "asked": "Detta är inte vad jag bad om.",
+        "wrong": "Något i ditt svar är fel.",
+        "missing": "Något saknas i ditt svar.",
+        "long": "Ditt svar är för långt.",
+        "short": "Ditt svar är för kort.",
+        "unclear": "Ditt svar är svårt att förstå."
+      },
+      "aboutAnswer": "Om ditt svar på ”{question}”:",
+      "again": "Svara igen och ta hänsyn till detta."
     },
     "together": {
       "handedBy": "Överlämnad av <link>”{request}”</link>",
@@ -13753,6 +14369,11 @@
       "none": "Denne anmodning har intet svar.",
       "full": "Fuld skærm"
     },
+    "sources": {
+      "title": "Kilder",
+      "opened": "Åbnet",
+      "all": "Vis dem alle ({count})"
+    },
     "thread": {
       "reading": "Læser de tidligere spørgsmål…",
       "notRead": "De tidligere spørgsmål kunne ikke læses.",
@@ -13916,6 +14537,15 @@
       "trap": {
         "hidden": "Denne tekst indeholdt ord i tegn, som ingen ser, en kendt måde at give ordrer til en assistent. Bragnan fjernede dem. Det, der forlader denne anmodning nu, venter på dig.",
         "orders": "Denne tekst ser ud til at give ordrer til en assistent. Bragnan følger dem ikke. Det, der forlader denne anmodning nu, venter på dig."
+      },
+      "work": {
+        "label": "Hvad der blev gjort undervejs",
+        "worked": "Arbejdede i {time}",
+        "working": "Arbejder i {time}",
+        "thought": "Tænker",
+        "more": "Læs det hele",
+        "less": "Vis mindre",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Trin i din anmodning",
@@ -14082,6 +14712,11 @@
         "about": "Et meget længere arbejde med flere kilder.",
         "message": "Lav en dybdegående research om det her."
       },
+      "check": {
+        "action": "Tjek og ret det",
+        "about": "Bragnan gennemgår det punkt for punkt. Langsommere, og det koster lidt mere.",
+        "message": "Gennemgå dit svar i forhold til alt, hvad jeg bad om, og ret det, der ikke passer."
+      },
       "automate": {
         "action": "Gør det af sig selv",
         "about": "Du vælger dag og klokkeslæt og godkender, før det går i gang.",
@@ -14092,6 +14727,64 @@
         "action": "Lad den komme først",
         "about": "De andre fortsætter selv bagefter."
       }
+    },
+    "selfCheck": {
+      "title": "Tjek før svar",
+      "hint": "Bragnan gennemgår sit svar punkt for punkt og retter det, før du ser det. Langsommere, og det koster mere.",
+      "remove": "Svar uden at tjekke",
+      "stage": {
+        "title": "Tjek",
+        "listing": "Hvad din anmodning beder om",
+        "writing": "Et første svar, ikke vist endnu",
+        "checking": "Punkt for punkt",
+        "correcting": "Retter det, der ikke passer",
+        "done": "Sammenlignet med din anmodning",
+        "unavailable": "Kunne ikke udføres"
+      },
+      "doing": {
+        "writing": "Skriver et første svar med disse punkter i tankerne",
+        "checking": "Tjekker svaret mod hvert punkt",
+        "correcting": "Retter det, der ikke passer"
+      },
+      "points": "Hvad svaret skal overholde",
+      "state": {
+        "todo": "ikke tjekket endnu",
+        "holds": "overholdt",
+        "broken": "ikke overholdt"
+      },
+      "held": "Tjekket: {count} af {total, plural, one {# punkt} other {# punkter}} overholdt",
+      "corrected": "rettet {count, plural, one {én gang} other {# gange}}",
+      "broken": "{count, plural, one {Ét punkt er stadig ikke rigtigt} other {# punkter er stadig ikke rigtige}}",
+      "quote": "I svaret: “{quote}”",
+      "unavailable": "Dette svar kunne ikke tjekkes, før det blev givet."
+    },
+    "dislike": {
+      "label": "Jeg kan ikke lide dette svar",
+      "title": "Hvad er galt med dette svar?",
+      "intro": "Bragnan tager højde for det, du siger, og svarer igen.",
+      "reason": {
+        "asked": "Ikke det, jeg spurgte om",
+        "wrong": "Noget er forkert",
+        "missing": "Noget mangler",
+        "long": "For langt",
+        "short": "For kort",
+        "unclear": "Svært at forstå"
+      },
+      "words": "Med dine egne ord",
+      "wordsHint": "Hvad skal ændres, hvis du vil sige mere.",
+      "redo": "Svar igen",
+      "redoChecked": "Svar igen og tjek",
+      "redoCheckedAbout": "Det gennemgår også sit svar punkt for punkt, før du ser det. Langsommere, og det koster mere.",
+      "said": {
+        "asked": "Det er ikke det, jeg spurgte om.",
+        "wrong": "Noget i dit svar er forkert.",
+        "missing": "Noget mangler i dit svar.",
+        "long": "Dit svar er for langt.",
+        "short": "Dit svar er for kort.",
+        "unclear": "Dit svar er svært at forstå."
+      },
+      "aboutAnswer": "Om dit svar på “{question}”:",
+      "again": "Svar igen, og tag højde for dette."
     },
     "together": {
       "handedBy": "Overdraget af <link>“{request}”</link>",
@@ -15410,6 +16103,11 @@
       "none": "Denne forespørselen har ikke noe svar.",
       "full": "Fullskjerm"
     },
+    "sources": {
+      "title": "Kilder",
+      "opened": "Åpnet",
+      "all": "Vis alle ({count})"
+    },
     "thread": {
       "reading": "Leser de tidligere spørsmålene…",
       "notRead": "De tidligere spørsmålene kunne ikke leses.",
@@ -15573,6 +16271,15 @@
       "trap": {
         "hidden": "Denne teksten inneholdt ord i tegn som ingen ser, en kjent måte å gi ordre til en assistent. Bragnan fjernet dem. Det som forlater denne forespørselen venter nå på deg.",
         "orders": "Denne teksten ser ut til å gi ordre til en assistent. Bragnan følger dem ikke. Det som forlater denne forespørselen venter nå på deg."
+      },
+      "work": {
+        "label": "Hva som ble gjort underveis",
+        "worked": "Jobbet i {time}",
+        "working": "Jobber i {time}",
+        "thought": "Tenker",
+        "more": "Les alt",
+        "less": "Vis mindre",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Trinn i forespørselen din",
@@ -15739,6 +16446,11 @@
         "about": "Et mye lengre arbeid, med flere kilder.",
         "message": "Gjør en dyp forskning på dette."
       },
+      "check": {
+        "action": "Kontroller og rett det",
+        "about": "Bragnan går gjennom det punkt for punkt. Tregere, og det koster litt mer.",
+        "message": "Gå gjennom svaret ditt mot alt jeg ba om, og rett det som ikke passer."
+      },
       "automate": {
         "action": "Gjør det av seg selv",
         "about": "Du velger dag og klokkeslett, og godkjenner før det begynner.",
@@ -15749,6 +16461,64 @@
         "action": "La den gå først",
         "about": "De andre fortsetter av seg selv etterpå."
       }
+    },
+    "selfCheck": {
+      "title": "Kontroller før det svarer",
+      "hint": "Bragnan går gjennom svaret sitt punkt for punkt, og retter det før du ser det. Tregere, og det koster mer.",
+      "remove": "Svar uten kontroll",
+      "stage": {
+        "title": "Kontroll",
+        "listing": "Hva forespørselen din ber om",
+        "writing": "Et første svar, ikke vist ennå",
+        "checking": "Punkt for punkt",
+        "correcting": "Retter det som ikke passer",
+        "done": "Sammenlignet med forespørselen din",
+        "unavailable": "Kunne ikke gjøres"
+      },
+      "doing": {
+        "writing": "Skriver et første svar med disse punktene i tankene",
+        "checking": "Kontrollerer svaret mot hvert punkt",
+        "correcting": "Retter det som ikke passer"
+      },
+      "points": "Hva svaret må respektere",
+      "state": {
+        "todo": "ikke kontrollert ennå",
+        "holds": "respektert",
+        "broken": "ikke respektert"
+      },
+      "held": "Kontrollert: {count} av {total, plural, one {# punkt} other {# punkter}} respektert",
+      "corrected": "rettet {count, plural, one {én gang} other {# ganger}}",
+      "broken": "{count, plural, one {Ett punkt er fortsatt ikke riktig} other {# punkter er fortsatt ikke riktige}}",
+      "quote": "I svaret: «{quote}»",
+      "unavailable": "Dette svaret kunne ikke kontrolleres før det ble gitt."
+    },
+    "dislike": {
+      "label": "Jeg liker ikke dette svaret",
+      "title": "Hva er galt med dette svaret?",
+      "intro": "Bragnan tar hensyn til det du sier og svarer igjen.",
+      "reason": {
+        "asked": "Ikke det jeg ba om",
+        "wrong": "Noe er galt",
+        "missing": "Noe mangler",
+        "long": "For langt",
+        "short": "For kort",
+        "unclear": "Vanskelig å forstå"
+      },
+      "words": "Med egne ord",
+      "wordsHint": "Hva bør endres, hvis du vil si mer.",
+      "redo": "Svar igjen",
+      "redoChecked": "Svar igjen og kontroller",
+      "redoCheckedAbout": "Det går også gjennom svaret sitt punkt for punkt før du ser det. Tregere, og det koster mer.",
+      "said": {
+        "asked": "Dette er ikke det jeg ba om.",
+        "wrong": "Noe i svaret ditt er galt.",
+        "missing": "Noe mangler i svaret ditt.",
+        "long": "Svaret ditt er for langt.",
+        "short": "Svaret ditt er for kort.",
+        "unclear": "Svaret ditt er vanskelig å forstå."
+      },
+      "aboutAnswer": "Om svaret ditt på «{question}»:",
+      "again": "Svar på nytt, og ta dette i betraktning."
     },
     "together": {
       "handedBy": "Overlatt av <link>«{request}»</link>",
@@ -17067,6 +17837,11 @@
       "none": "Tähän pyyntöön ei ole vastausta.",
       "full": "Koko näyttö"
     },
+    "sources": {
+      "title": "Lähteet",
+      "opened": "Avattu",
+      "all": "Näytä kaikki ({count})"
+    },
     "thread": {
       "reading": "Luetaan aiempia kysymyksiä…",
       "notRead": "Aiempia kysymyksiä ei voitu lukea.",
@@ -17230,6 +18005,15 @@
       "trap": {
         "hidden": "Tämä teksti sisälsi sanoja merkeissä, joita kukaan ei näe, tunnettu tapa antaa käskyjä avustajalle. Bragnan poisti ne. Tästä pyynnöstä lähtevä odottaa nyt sinua.",
         "orders": "Tämä teksti näyttää antavan käskyjä avustajalle. Bragnan ei noudata niitä. Tästä pyynnöstä lähtevä odottaa nyt sinua."
+      },
+      "work": {
+        "label": "Mitä matkan varrella tehtiin",
+        "worked": "Työskenteli {time}",
+        "working": "Työskentelee {time}",
+        "thought": "Ajattelee",
+        "more": "Lue kaikki",
+        "less": "Näytä vähemmän",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Pyyntösi vaiheet",
@@ -17396,6 +18180,11 @@
         "about": "Paljon pidempi työ, jossa on enemmän lähteitä.",
         "message": "Tee tästä syvätutkimus."
       },
+      "check": {
+        "action": "Tarkista ja korjaa se",
+        "about": "Bragnan käy sen läpi kohta kohdalta. Hitaampaa, ja se maksaa hieman enemmän.",
+        "message": "Käy vastauksesi läpi kaiken pyytämäni osalta ja korjaa se, mikä ei sovi."
+      },
       "automate": {
         "action": "Tee se itsestään",
         "about": "Valitset päivän ja kellonajan ja hyväksyt ennen kuin se alkaa.",
@@ -17406,6 +18195,64 @@
         "action": "Päästä se ensin",
         "about": "Muut jatkuvat itsestään sen jälkeen."
       }
+    },
+    "selfCheck": {
+      "title": "Tarkista ennen vastaamista",
+      "hint": "Bragnan käy vastauksensa läpi kohta kohdalta ja korjaa sen ennen kuin näet sen. Hitaampaa, ja se maksaa enemmän.",
+      "remove": "Vastaa tarkistamatta",
+      "stage": {
+        "title": "Tarkistus",
+        "listing": "Mitä pyyntösi vaatii",
+        "writing": "Ensimmäinen vastaus, jota ei ole vielä näytetty",
+        "checking": "Kohta kohdalta",
+        "correcting": "Korjaa sen, mikä ei sovi",
+        "done": "Verrattu pyyntöösi",
+        "unavailable": "Ei voitu tehdä"
+      },
+      "doing": {
+        "writing": "Kirjoitetaan ensimmäistä vastausta nämä kohdat mielessä",
+        "checking": "Tarkistetaan vastausta kutakin kohtaa vasten",
+        "correcting": "Korjataan se, mikä ei sovi"
+      },
+      "points": "Mitä vastauksen on noudatettava",
+      "state": {
+        "todo": "ei vielä tarkistettu",
+        "holds": "noudatettu",
+        "broken": "ei noudatettu"
+      },
+      "held": "Tarkistettu: {count} / {total, plural, one {# kohta} other {# kohtaa}} noudatettu",
+      "corrected": "korjattu {count, plural, one {kerran} other {# kertaa}}",
+      "broken": "{count, plural, one {Yksi kohta ei ole vieläkään oikein} other {# kohtaa ei ole vieläkään oikein}}",
+      "quote": "Vastauksessa: ”{quote}”",
+      "unavailable": "Tätä vastausta ei voitu tarkistaa ennen sen antamista."
+    },
+    "dislike": {
+      "label": "En pidä tästä vastauksesta",
+      "title": "Mikä tässä vastauksessa on vialla?",
+      "intro": "Bragnan ottaa huomioon sen, mitä sanot, ja vastaa uudelleen.",
+      "reason": {
+        "asked": "Ei sitä, mitä pyysin",
+        "wrong": "Jokin on väärin",
+        "missing": "Jotain puuttuu",
+        "long": "Liian pitkä",
+        "short": "Liian lyhyt",
+        "unclear": "Vaikea ymmärtää"
+      },
+      "words": "Omin sanoin",
+      "wordsHint": "Mitä pitäisi muuttaa, jos haluat sanoa enemmän.",
+      "redo": "Vastaa uudelleen",
+      "redoChecked": "Vastaa uudelleen ja tarkista",
+      "redoCheckedAbout": "Se käy myös vastauksensa läpi kohta kohdalta ennen kuin näet sen. Hitaampaa, ja se maksaa enemmän.",
+      "said": {
+        "asked": "Tämä ei ole sitä, mitä pyysin.",
+        "wrong": "Jokin vastauksessasi on väärin.",
+        "missing": "Jotain puuttuu vastauksestasi.",
+        "long": "Vastauksesi on liian pitkä.",
+        "short": "Vastauksesi on liian lyhyt.",
+        "unclear": "Vastauksesi on vaikea ymmärtää."
+      },
+      "aboutAnswer": "Vastauksestasi kysymykseen ”{question}”:",
+      "again": "Vastaa uudelleen ottaen tämän huomioon."
     },
     "together": {
       "handedBy": "Luovuttanut <link>”{request}”</link>",
@@ -18724,6 +19571,11 @@
       "none": "此请求没有答案。",
       "full": "全屏"
     },
+    "sources": {
+      "title": "来源",
+      "opened": "已打开",
+      "all": "显示全部（{count}）"
+    },
     "thread": {
       "reading": "正在阅读较早的问题...",
       "notRead": "无法阅读较早的问题。",
@@ -18887,6 +19739,15 @@
       "trap": {
         "hidden": "这段文本包含了一些无人可见的字符，这是一种向助手下达指令的已知方式。Bragnan已将其移除。此请求现在发出的内容正在等待您。",
         "orders": "这段文本似乎是在向助手下达指令。Bragnan不会遵循这些指令。此请求现在发出的内容正在等待您。"
+      },
+      "work": {
+        "label": "过程中做了什么",
+        "worked": "工作了 {time}",
+        "working": "已工作 {time}",
+        "thought": "思考",
+        "more": "阅读全部",
+        "less": "收起",
+        "seconds": "{seconds} 秒"
       },
       "stage": {
         "label": "您的请求步骤",
@@ -19053,6 +19914,11 @@
         "about": "耗时长得多，查阅的来源也更多。",
         "message": "请对此进行深度研究。"
       },
+      "check": {
+        "action": "检查并修正",
+        "about": "Bragnan 会逐点检查。速度较慢，费用略高。",
+        "message": "对照我提出的所有要求检查您的回答，并修正不符合的部分。"
+      },
       "automate": {
         "action": "自动完成",
         "about": "由您选择日期和时间，并在开始前批准。",
@@ -19063,6 +19929,64 @@
         "action": "让它先进行",
         "about": "其他请求会在它之后自动继续。"
       }
+    },
+    "selfCheck": {
+      "title": "回答前检查",
+      "hint": "Bragnan 会逐点检查其回答，并在您看到之前进行修正。速度较慢，费用更高。",
+      "remove": "不检查直接回答",
+      "stage": {
+        "title": "检查",
+        "listing": "您的请求所要求的内容",
+        "writing": "初步回答，尚未展示",
+        "checking": "逐点检查",
+        "correcting": "修正不符合的部分",
+        "done": "已与您的请求对照",
+        "unavailable": "无法完成"
+      },
+      "doing": {
+        "writing": "正在撰写初步回答，并考虑这些要点",
+        "checking": "正在对照每个要点检查回答",
+        "correcting": "正在修正不符合的部分"
+      },
+      "points": "回答必须遵守的要点",
+      "state": {
+        "todo": "尚未检查",
+        "holds": "已遵守",
+        "broken": "未遵守"
+      },
+      "held": "已检查：{total, plural, one {# 个要点中} other {# 个要点中}}有 {count} 个已遵守",
+      "corrected": "已修正 {count, plural, one {一次} other {# 次}}",
+      "broken": "{count, plural, one {仍有一个要点不正确} other {仍有 # 个要点不正确}}",
+      "quote": "回答中：“{quote}”",
+      "unavailable": "此回答在给出前无法检查。"
+    },
+    "dislike": {
+      "label": "我不喜欢这个回答",
+      "title": "这个回答有什么问题？",
+      "intro": "Bragnan 会考虑您所说的内容并重新回答。",
+      "reason": {
+        "asked": "不是我所问的",
+        "wrong": "有错误",
+        "missing": "缺少内容",
+        "long": "太长",
+        "short": "太短",
+        "unclear": "难以理解"
+      },
+      "words": "用您自己的话说明",
+      "wordsHint": "如果您想补充，请说明需要改变什么。",
+      "redo": "重新回答",
+      "redoChecked": "重新回答并检查",
+      "redoCheckedAbout": "它还会在您看到之前逐点检查其回答。速度较慢，费用更高。",
+      "said": {
+        "asked": "这不是我问的。",
+        "wrong": "您的回答中有错误。",
+        "missing": "您的回答中缺少内容。",
+        "long": "您的回答太长了。",
+        "short": "您的回答太短了。",
+        "unclear": "您的回答难以理解。"
+      },
+      "aboutAnswer": "关于您对“{question}”的回答：",
+      "again": "请考虑到这一点，重新回答。"
     },
     "together": {
       "handedBy": "由<link>“{request}”</link>移交",
@@ -20381,6 +21305,11 @@
       "none": "このリクエストには回答がありません。",
       "full": "全画面"
     },
+    "sources": {
+      "title": "ソース",
+      "opened": "開いた",
+      "all": "すべて表示 ({count})"
+    },
     "thread": {
       "reading": "以前の質問を読み込んでいます…",
       "notRead": "以前の質問を読み込めませんでした。",
@@ -20544,6 +21473,15 @@
       "trap": {
         "hidden": "このテキストには、誰にも見えない文字で書かれた言葉が含まれていました。これはアシスタントに指示を与える既知の方法です。Bragnanはそれらを取り除きました。このリクエストから送信されるものは、あなたの承認を待ちます。",
         "orders": "このテキストはアシスタントに指示を与えているようです。Bragnanはそれに従いません。このリクエストから送信されるものは、あなたの承認を待ちます。"
+      },
+      "work": {
+        "label": "途中で行われたこと",
+        "worked": "{time}作業しました",
+        "working": "{time}作業中",
+        "thought": "思考",
+        "more": "すべて読む",
+        "less": "折りたたむ",
+        "seconds": "{seconds} 秒"
       },
       "stage": {
         "label": "リクエストのステップ",
@@ -20710,6 +21648,11 @@
         "about": "より多くの情報源を使う、ずっと長い作業です。",
         "message": "これについてディープリサーチをしてください。"
       },
+      "check": {
+        "action": "確認して修正します",
+        "about": "Bragnanが項目ごとに見直します。時間がかかり、少し費用もかかります。",
+        "message": "リクエストしたすべての内容に照らして回答を見直し、合わない部分を修正してください。"
+      },
       "automate": {
         "action": "自動で行う",
         "about": "曜日と時刻はあなたが選び、始まる前に承認します。",
@@ -20720,6 +21663,64 @@
         "action": "先に進める",
         "about": "ほかのリクエストは、その後に自動で再開します。"
       }
+    },
+    "selfCheck": {
+      "title": "回答前に確認",
+      "hint": "Bragnanが回答を項目ごとに見直し、表示前に修正します。時間がかかり、費用も多くかかります。",
+      "remove": "確認せずに回答",
+      "stage": {
+        "title": "確認",
+        "listing": "リクエスト内容の整理",
+        "writing": "最初の回答（まだ非表示）",
+        "checking": "項目ごとの確認",
+        "correcting": "合わない部分を修正",
+        "done": "リクエスト内容と照合済み",
+        "unavailable": "実行できませんでした"
+      },
+      "doing": {
+        "writing": "これらの点を踏まえて最初の回答を作成中",
+        "checking": "各項目に対して回答を確認中",
+        "correcting": "合わない部分を修正中"
+      },
+      "points": "回答が守るべき内容",
+      "state": {
+        "todo": "未確認",
+        "holds": "遵守",
+        "broken": "未遵守"
+      },
+      "held": "確認済み：{total, plural, one {#項目中} other {#項目中}}{count}項目を遵守",
+      "corrected": "{count, plural, one {#回} other {#回}}修正",
+      "broken": "{count, plural, one {まだ1項目が正しくありません} other {まだ#項目が正しくありません}}",
+      "quote": "回答内：「{quote}」",
+      "unavailable": "この回答は提示前に確認できませんでした。"
+    },
+    "dislike": {
+      "label": "この回答は気に入りません",
+      "title": "この回答のどこが問題ですか？",
+      "intro": "Bragnanはあなたの意見を考慮して、もう一度回答します。",
+      "reason": {
+        "asked": "リクエストした内容と違います",
+        "wrong": "何かが間違っています",
+        "missing": "何かが欠けています",
+        "long": "長すぎます",
+        "short": "短すぎます",
+        "unclear": "わかりにくいです"
+      },
+      "words": "自由記述",
+      "wordsHint": "さらに伝えたいことがあれば、何を変えるべきか記入してください。",
+      "redo": "もう一度回答",
+      "redoChecked": "もう一度回答して確認",
+      "redoCheckedAbout": "表示前に回答を項目ごとにも見直します。時間がかかり、費用も多くかかります。",
+      "said": {
+        "asked": "これはリクエストした内容ではありません。",
+        "wrong": "回答に間違っている部分があります。",
+        "missing": "回答に欠けている部分があります。",
+        "long": "回答が長すぎます。",
+        "short": "あなたの回答は短すぎます。",
+        "unclear": "あなたの回答は分かりにくいです。"
+      },
+      "aboutAnswer": "「{question}」へのあなたの回答について：",
+      "again": "これを踏まえて、もう一度回答してください。"
     },
     "together": {
       "handedBy": "<link>「{request}」</link>から引き継がれました",
@@ -22038,6 +23039,11 @@
       "none": "이 요청에 대한 답변이 없습니다.",
       "full": "전체 화면"
     },
+    "sources": {
+      "title": "출처",
+      "opened": "열림",
+      "all": "모두 보기 ({count})"
+    },
     "thread": {
       "reading": "이전 질문 읽는 중…",
       "notRead": "이전 질문을 읽을 수 없습니다.",
@@ -22201,6 +23207,15 @@
       "trap": {
         "hidden": "이 텍스트는 아무도 볼 수 없는 문자로 된 단어를 포함했습니다. 이는 어시스턴트에게 명령을 내리는 알려진 방법입니다. Bragnan이 이를 제거했습니다. 이 요청에서 나가는 것은 이제 당신을 기다립니다.",
         "orders": "이 텍스트는 어시스턴트에게 명령을 내리는 것처럼 보입니다. Bragnan은 이를 따르지 않습니다. 이 요청에서 나가는 것은 이제 당신을 기다립니다."
+      },
+      "work": {
+        "label": "진행 중 수행한 작업",
+        "worked": "{time} 동안 작업했습니다",
+        "working": "{time} 동안 작업 중입니다",
+        "thought": "생각합니다",
+        "more": "전체 읽기",
+        "less": "간단히 보기",
+        "seconds": "{seconds}초"
       },
       "stage": {
         "label": "요청 단계",
@@ -22367,6 +23382,11 @@
         "about": "더 많은 출처를 살펴보는 훨씬 긴 작업입니다.",
         "message": "이 내용을 심층 연구해 주세요."
       },
+      "check": {
+        "action": "확인하고 수정하기",
+        "about": "Bragnan이 항목별로 검토합니다. 더 느리고 비용이 조금 더 듭니다.",
+        "message": "내가 요청한 모든 내용과 비교하여 답변을 검토하고 맞지 않는 부분을 수정하세요."
+      },
       "automate": {
         "action": "알아서 하기",
         "about": "요일과 시간을 직접 고르고, 시작하기 전에 승인합니다.",
@@ -22377,6 +23397,64 @@
         "action": "먼저 처리하기",
         "about": "다른 요청은 그 후에 자동으로 이어집니다."
       }
+    },
+    "selfCheck": {
+      "title": "답변 전 확인",
+      "hint": "Bragnan이 답변을 항목별로 검토하고 보기 전에 수정합니다. 더 느리고 비용이 더 듭니다.",
+      "remove": "확인 없이 답변",
+      "stage": {
+        "title": "확인",
+        "listing": "요청하신 내용",
+        "writing": "첫 답변 작성 중, 아직 표시되지 않음",
+        "checking": "항목별 확인",
+        "correcting": "맞지 않는 부분 수정",
+        "done": "요청과 비교 완료",
+        "unavailable": "완료할 수 없음"
+      },
+      "doing": {
+        "writing": "이 항목들을 염두에 두고 첫 답변 작성 중",
+        "checking": "각 항목에 대해 답변 확인 중",
+        "correcting": "맞지 않는 부분 수정 중"
+      },
+      "points": "답변이 지켜야 할 사항",
+      "state": {
+        "todo": "아직 확인되지 않음",
+        "holds": "지켜짐",
+        "broken": "지켜지지 않음"
+      },
+      "held": "확인됨: {total, plural, one {#개 항목} other {#개 항목}} 중 {count}개 지켜짐",
+      "corrected": "{count, plural, one {한 번} other {#번}} 수정됨",
+      "broken": "{count, plural, one {한 항목이 아직 올바르지 않습니다} other {#개 항목이 아직 올바르지 않습니다}}",
+      "quote": "답변에서: “{quote}”",
+      "unavailable": "이 답변은 제공되기 전에 확인할 수 없었습니다."
+    },
+    "dislike": {
+      "label": "이 답변이 마음에 들지 않습니다",
+      "title": "이 답변에서 무엇이 잘못되었나요?",
+      "intro": "Bragnan이 말씀하신 내용을 반영하여 다시 답변합니다.",
+      "reason": {
+        "asked": "요청한 내용이 아님",
+        "wrong": "잘못된 내용이 있음",
+        "missing": "빠진 내용이 있음",
+        "long": "너무 김",
+        "short": "너무 짧음",
+        "unclear": "이해하기 어려움"
+      },
+      "words": "직접 입력",
+      "wordsHint": "더 말하고 싶은 내용이 있다면 무엇을 바꿔야 하는지 적어 주세요.",
+      "redo": "다시 답변",
+      "redoChecked": "다시 답변하고 확인",
+      "redoCheckedAbout": "보기 전에 답변을 항목별로 검토하기도 합니다. 더 느리고 비용이 더 듭니다.",
+      "said": {
+        "asked": "이것은 제가 요청한 내용이 아닙니다.",
+        "wrong": "답변에 잘못된 내용이 있습니다.",
+        "missing": "답변에 빠진 내용이 있습니다.",
+        "long": "답변이 너무 깁니다.",
+        "short": "답변이 너무 짧습니다.",
+        "unclear": "답변을 이해하기 어렵습니다."
+      },
+      "aboutAnswer": "“{question}”에 대한 답변에 관하여:",
+      "again": "이 점을 고려하여 다시 답변해 주세요."
     },
     "together": {
       "handedBy": "<link>“{request}”</link>에서 전달됨",
@@ -23695,6 +24773,11 @@
       "none": "هذا الطلب ليس له إجابة.",
       "full": "ملء الشاشة"
     },
+    "sources": {
+      "title": "المصادر",
+      "opened": "مفتوحة",
+      "all": "عرض الكل ({count})"
+    },
     "thread": {
       "reading": "جارٍ قراءة الأسئلة السابقة…",
       "notRead": "تعذرت قراءة الأسئلة السابقة.",
@@ -23858,6 +24941,15 @@
       "trap": {
         "hidden": "احتوى هذا النص على كلمات بأحرف لا يراها أحد، وهي طريقة معروفة لإعطاء أوامر لمساعد. قام Bragnan بإزالتها. ما يخرج من هذا الطلب ينتظرك الآن.",
         "orders": "يبدو أن هذا النص يعطي أوامر لمساعد. لا يتبعها Bragnan. ما يخرج من هذا الطلب ينتظرك الآن."
+      },
+      "work": {
+        "label": "ما تم إنجازه على طول الطريق",
+        "worked": "عمل لمدة {time}",
+        "working": "يعمل منذ {time}",
+        "thought": "يفكر",
+        "more": "قراءة الكل",
+        "less": "عرض أقل",
+        "seconds": "{seconds} ث"
       },
       "stage": {
         "label": "خطوات طلبك",
@@ -24024,6 +25116,11 @@
         "about": "عمل أطول بكثير، بمصادر أكثر.",
         "message": "أجرِ بحثًا عميقًا حول هذا."
       },
+      "check": {
+        "action": "التحقق منه وتصحيحه",
+        "about": "يراجعه Bragnan نقطة بنقطة. أبطأ، ويكلف أكثر قليلًا.",
+        "message": "راجع إجابتك مقابل كل ما طلبته، وصحح ما لا يتوافق."
+      },
       "automate": {
         "action": "افعل ذلك تلقائيًا",
         "about": "تختار اليوم والساعة، وتوافق قبل أن يبدأ.",
@@ -24034,6 +25131,64 @@
         "action": "تقديمه على غيره",
         "about": "تتابع الطلبات الأخرى من تلقاء نفسها بعده."
       }
+    },
+    "selfCheck": {
+      "title": "تحقق قبل الإجابة",
+      "hint": "يراجع Bragnan إجابته نقطة بنقطة، ويصححها قبل أن تراها. أبطأ، ويكلف أكثر.",
+      "remove": "الإجابة دون تحقق",
+      "stage": {
+        "title": "التحقق",
+        "listing": "ما يطلبه طلبك",
+        "writing": "إجابة أولى، لم تُعرض بعد",
+        "checking": "نقطة بنقطة",
+        "correcting": "يصحح ما لا يتوافق",
+        "done": "تمت المقارنة مع طلبك",
+        "unavailable": "تعذر إنجازه"
+      },
+      "doing": {
+        "writing": "كتابة إجابة أولى مع مراعاة هذه النقاط",
+        "checking": "التحقق من الإجابة مقابل كل نقطة",
+        "correcting": "تصحيح ما لا يتوافق"
+      },
+      "points": "ما يجب أن تحترمه الإجابة",
+      "state": {
+        "todo": "لم يُتحقق منه بعد",
+        "holds": "محترمة",
+        "broken": "غير محترمة"
+      },
+      "held": "تم التحقق: {count} من {total, plural, zero {# نقطة} one {# نقطة} two {نقطتين} few {# نقاط} many {# نقطة} other {# نقطة}} محترمة",
+      "corrected": "صُحّح {count, plural, zero {# مرة} one {مرة واحدة} two {مرتين} few {# مرات} many {# مرة} other {# مرة}}",
+      "broken": "{count, plural, zero {# نقطة لا تزال غير صحيحة} one {نقطة واحدة لا تزال غير صحيحة} two {نقطتان لا تزالان غير صحيحتين} few {# نقاط لا تزال غير صحيحة} many {# نقطة لا تزال غير صحيحة} other {# نقطة لا تزال غير صحيحة}}",
+      "quote": "في الإجابة: “{quote}”",
+      "unavailable": "تعذر التحقق من هذه الإجابة قبل تقديمها."
+    },
+    "dislike": {
+      "label": "لا تعجبني هذه الإجابة",
+      "title": "ما الخطأ في هذه الإجابة؟",
+      "intro": "يأخذ Bragnan ما تقوله في الاعتبار ويجيب مرة أخرى.",
+      "reason": {
+        "asked": "ليس ما طلبته",
+        "wrong": "هناك شيء خاطئ",
+        "missing": "هناك شيء ناقص",
+        "long": "طويلة جدًا",
+        "short": "قصيرة جدًا",
+        "unclear": "صعبة الفهم"
+      },
+      "words": "بكلماتك الخاصة",
+      "wordsHint": "ما الذي يجب أن يتغير، إذا أردت أن تقول المزيد.",
+      "redo": "إعادة الإجابة",
+      "redoChecked": "إعادة الإجابة والتحقق",
+      "redoCheckedAbout": "يراجع أيضًا إجابته نقطة بنقطة قبل أن تراها. أبطأ، ويكلف أكثر.",
+      "said": {
+        "asked": "هذا ليس ما طلبته.",
+        "wrong": "هناك شيء خاطئ في إجابتك.",
+        "missing": "هناك شيء ناقص في إجابتك.",
+        "long": "إجابتك طويلة جدًا.",
+        "short": "إجابتك قصيرة جدًا.",
+        "unclear": "إجابتك صعبة الفهم."
+      },
+      "aboutAnswer": "بخصوص إجابتك على “{question}”:",
+      "again": "إعادة الإجابة مع مراعاة ذلك."
     },
     "together": {
       "handedBy": "تم التسليم بواسطة <link>“{request}”</link>",
@@ -25352,6 +26507,11 @@
       "none": "इस अनुरोध का कोई उत्तर नहीं है।",
       "full": "पूर्ण स्क्रीन"
     },
+    "sources": {
+      "title": "स्रोत",
+      "opened": "खोला गया",
+      "all": "सभी दिखाएँ ({count})"
+    },
     "thread": {
       "reading": "पिछले प्रश्न पढ़े जा रहे हैं…",
       "notRead": "पिछले प्रश्न नहीं पढ़े जा सके।",
@@ -25515,6 +26675,15 @@
       "trap": {
         "hidden": "इस पाठ में ऐसे अक्षरों में शब्द थे जो कोई नहीं देखता, जो किसी सहायक को आदेश देने का एक ज्ञात तरीका है। Bragnan ने उन्हें निकाल दिया। यह अनुरोध अब जो कुछ भी छोड़ता है वह आपकी प्रतीक्षा करता है।",
         "orders": "यह पाठ किसी सहायक को आदेश देता प्रतीत होता है। Bragnan उनका पालन नहीं करता। यह अनुरोध अब जो कुछ भी छोड़ता है वह आपकी प्रतीक्षा करता है।"
+      },
+      "work": {
+        "label": "रास्ते में क्या किया गया",
+        "worked": "{time} तक काम किया",
+        "working": "{time} से काम कर रहा है",
+        "thought": "सोचता है",
+        "more": "पूरा पढ़ें",
+        "less": "कम दिखाएं",
+        "seconds": "{seconds} सेकंड"
       },
       "stage": {
         "label": "आपके अनुरोध के चरण",
@@ -25681,6 +26850,11 @@
         "about": "कहीं लंबा काम, ज़्यादा स्रोतों के साथ।",
         "message": "इस पर गहन शोध करो।"
       },
+      "check": {
+        "action": "जाँचें और सुधारें",
+        "about": "Bragnan इसे बिंदु-दर-बिंदु देखता है। यह धीमा है और इसमें थोड़ा अधिक खर्च आता है।",
+        "message": "अपने उत्तर को मेरी सभी माँगों के अनुसार जाँचें, और जो मेल नहीं खाता उसे सुधारें।"
+      },
       "automate": {
         "action": "इसे अपने-आप करना",
         "about": "दिन और समय आप चुनते हैं, और शुरू होने से पहले मंज़ूरी देते हैं।",
@@ -25691,6 +26865,64 @@
         "action": "इसे पहले जाने दें",
         "about": "बाकी अनुरोध इसके बाद अपने आप आगे बढ़ते हैं।"
       }
+    },
+    "selfCheck": {
+      "title": "उत्तर देने से पहले जाँचें",
+      "hint": "Bragnan अपने उत्तर को बिंदु-दर-बिंदु देखता है, और आपके देखने से पहले उसे सुधारता है। यह धीमा है और इसमें अधिक खर्च आता है।",
+      "remove": "बिना जाँच के उत्तर दें",
+      "stage": {
+        "title": "जाँच",
+        "listing": "आपका अनुरोध क्या माँगता है",
+        "writing": "पहला उत्तर, अभी दिखाया नहीं गया",
+        "checking": "बिंदु-दर-बिंदु",
+        "correcting": "जो मेल नहीं खाता उसे सुधारता है",
+        "done": "आपके अनुरोध से तुलना की गई",
+        "unavailable": "नहीं किया जा सका"
+      },
+      "doing": {
+        "writing": "इन बिंदुओं को ध्यान में रखते हुए पहला उत्तर लिखा जा रहा है",
+        "checking": "उत्तर को प्रत्येक बिंदु के अनुसार जाँचा जा रहा है",
+        "correcting": "जो मेल नहीं खाता उसे सुधारा जा रहा है"
+      },
+      "points": "उत्तर को किन बातों का पालन करना है",
+      "state": {
+        "todo": "अभी जाँचा नहीं गया",
+        "holds": "पालन किया गया",
+        "broken": "पालन नहीं किया गया"
+      },
+      "held": "जाँचा गया: {total, plural, one {# बिंदु} other {# बिंदुओं}} में से {count} का पालन किया गया",
+      "corrected": "{count, plural, one {एक बार} other {# बार}} सुधारा गया",
+      "broken": "{count, plural, one {एक बिंदु अभी भी सही नहीं है} other {# बिंदु अभी भी सही नहीं हैं}}",
+      "quote": "उत्तर में: “{quote}”",
+      "unavailable": "यह उत्तर दिए जाने से पहले जाँचा नहीं जा सका।"
+    },
+    "dislike": {
+      "label": "मुझे यह उत्तर पसंद नहीं है",
+      "title": "इस उत्तर में क्या गलत है?",
+      "intro": "Bragnan आपकी बात को ध्यान में रखता है और फिर से उत्तर देता है।",
+      "reason": {
+        "asked": "मैंने जो पूछा वह नहीं",
+        "wrong": "कुछ गलत है",
+        "missing": "कुछ छूट गया है",
+        "long": "बहुत लंबा",
+        "short": "बहुत छोटा",
+        "unclear": "समझना कठिन"
+      },
+      "words": "अपने शब्दों में",
+      "wordsHint": "क्या बदलना चाहिए, यदि आप और कहना चाहें।",
+      "redo": "फिर से उत्तर दें",
+      "redoChecked": "फिर से उत्तर दें और जाँचें",
+      "redoCheckedAbout": "यह आपके देखने से पहले अपने उत्तर को बिंदु-दर-बिंदु भी देखता है। धीमा है, और इसका अधिक खर्च होता है।",
+      "said": {
+        "asked": "यह वह नहीं है जो मैंने पूछा था।",
+        "wrong": "आपके उत्तर में कुछ गलत है।",
+        "missing": "आपके उत्तर में कुछ छूट गया है।",
+        "long": "आपका उत्तर बहुत लंबा है।",
+        "short": "आपका उत्तर बहुत छोटा है।",
+        "unclear": "आपका उत्तर समझना कठिन है।"
+      },
+      "aboutAnswer": "“{question}” के आपके उत्तर के बारे में:",
+      "again": "इसे ध्यान में रखते हुए फिर से उत्तर दें।"
     },
     "together": {
       "handedBy": "<link>“{request}”</link> द्वारा सौंपा गया",
@@ -27009,6 +28241,11 @@
       "none": "Bu sorğunun cavabı yoxdur.",
       "full": "Tam ekran"
     },
+    "sources": {
+      "title": "Mənbələr",
+      "opened": "Açıldı",
+      "all": "Hamısını göstər ({count})"
+    },
     "thread": {
       "reading": "Əvvəlki suallar oxunur…",
       "notRead": "Əvvəlki suallar oxuna bilmədi.",
@@ -27172,6 +28409,15 @@
       "trap": {
         "hidden": "Bu mətndə heç kimin görmədiyi simvollarda sözlər var idi, köməkçiyə əmr verməyin məlum bir yolu. Bragnan onları çıxardı. Bu sorğudan çıxan hər şey indi sizi gözləyir.",
         "orders": "Bu mətn köməkçiyə əmr verir kimi görünür. Bragnan onlara əməl etmir. Bu sorğudan çıxan hər şey indi sizi gözləyir."
+      },
+      "work": {
+        "label": "Yolda nə edildi",
+        "worked": "{time} işlədi",
+        "working": "{time} işləyir",
+        "thought": "Düşünür",
+        "more": "Hamısını oxu",
+        "less": "Daha az göstər",
+        "seconds": "{seconds} s"
       },
       "stage": {
         "label": "Sorğunuzun addımları",
@@ -27338,6 +28584,11 @@
         "about": "Daha çox mənbə ilə xeyli uzun iş.",
         "message": "Bu barədə dərin araşdırma apar."
       },
+      "check": {
+        "action": "Yoxla və düzəlt",
+        "about": "Bragnan bunu bənd-bənd nəzərdən keçirir. Daha yavaşdır və bir az da baha başa gəlir.",
+        "message": "Cavabınızı soruşduğum hər şeylə müqayisə edin və uyğun gəlməyəni düzəldin."
+      },
       "automate": {
         "action": "Özü etsin",
         "about": "Günü və saatı siz seçirsiniz və başlamazdan əvvəl təsdiqləyirsiniz.",
@@ -27348,6 +28599,64 @@
         "action": "Qabağa keçsin",
         "about": "Digərləri ondan sonra özləri davam edir."
       }
+    },
+    "selfCheck": {
+      "title": "Cavab verməzdən əvvəl yoxlayın",
+      "hint": "Bragnan cavabını bənd-bənd nəzərdən keçirir və siz onu görməzdən əvvəl düzəldir. Daha yavaşdır və daha baha başa gəlir.",
+      "remove": "Yoxlamadan cavab ver",
+      "stage": {
+        "title": "Yoxlama",
+        "listing": "Sorğunuzun tələb etdikləri",
+        "writing": "İlk cavab, hələ göstərilməyib",
+        "checking": "Bənd-bənd",
+        "correcting": "Uyğun gəlməyəni düzəldir",
+        "done": "Sorğunuzla müqayisə edildi",
+        "unavailable": "Həyata keçirilə bilmədi"
+      },
+      "doing": {
+        "writing": "Bu bəndləri nəzərə alaraq ilk cavab yazılır",
+        "checking": "Cavab hər bəndlə müqayisə edilir",
+        "correcting": "Uyğun gəlməyən düzəldilir"
+      },
+      "points": "Cavabın riayət etməli olduğu şeylər",
+      "state": {
+        "todo": "hələ yoxlanılmayıb",
+        "holds": "riayət olunub",
+        "broken": "riayət olunmayıb"
+      },
+      "held": "Yoxlanıldı: {total, plural, one {# bənddən} other {# bənddən}} {count} {total, plural, one {bəndinə} other {bəndinə}} riayət olunub",
+      "corrected": "{count, plural, one {bir dəfə} other {# dəfə}} düzəldildi",
+      "broken": "{count, plural, one {Bir bənd hələ də düzgün deyil} other {# bənd hələ də düzgün deyil}}",
+      "quote": "Cavabda: “{quote}”",
+      "unavailable": "Bu cavab verilməzdən əvvəl yoxlana bilmədi."
+    },
+    "dislike": {
+      "label": "Bu cavabı bəyənmirəm",
+      "title": "Bu cavabda nə səhvdir?",
+      "intro": "Bragnan dediklərinizi nəzərə alır və yenidən cavab verir.",
+      "reason": {
+        "asked": "Soruşduğum bu deyil",
+        "wrong": "Nəsə səhvdir",
+        "missing": "Nəsə çatışmır",
+        "long": "Çox uzundur",
+        "short": "Çox qısadır",
+        "unclear": "Anlamaq çətindir"
+      },
+      "words": "Öz sözlərinizlə",
+      "wordsHint": "Daha çox demək istəsəniz, nə dəyişməlidir.",
+      "redo": "Yenidən cavab ver",
+      "redoChecked": "Yenidən cavab ver və yoxla",
+      "redoCheckedAbout": "O, həmçinin siz onu görməzdən əvvəl cavabını bənd-bənd nəzərdən keçirir. Daha yavaşdır və daha baha başa gəlir.",
+      "said": {
+        "asked": "Soruşduğum bu deyil.",
+        "wrong": "Cavabınızda nəsə səhvdir.",
+        "missing": "Cavabınızda nəsə çatışmır.",
+        "long": "Cavabınız çox uzundur.",
+        "short": "Cavabınız çox qısadır.",
+        "unclear": "Cavabınızı başa düşmək çətindir."
+      },
+      "aboutAnswer": "“{question}” sualına cavabınız haqqında:",
+      "again": "Bunu nəzərə alaraq yenidən cavab verin."
     },
     "together": {
       "handedBy": "<link>“{request}”</link> tərəfindən təhvil verildi",
@@ -28666,6 +29975,11 @@
       "none": "Այս հարցումը պատասխան չունի։",
       "full": "Լիաէկրան"
     },
+    "sources": {
+      "title": "Աղբյուրներ",
+      "opened": "Բացված",
+      "all": "Ցուցադրել բոլորը ({count})"
+    },
     "thread": {
       "reading": "Ընթերցվում են ավելի վաղ տրված հարցերը…",
       "notRead": "Ավելի վաղ տրված հարցերը հնարավոր չեղավ կարդալ։",
@@ -28829,6 +30143,15 @@
       "trap": {
         "hidden": "Այս տեքստը պարունակում էր բառեր, որոնք ոչ ոք չի տեսնում, օգնականին հրամաններ տալու հայտնի միջոց։ Bragnan-ը հանեց դրանք։ Այն, ինչ դուրս է գալիս այս հարցումից, այժմ սպասում է ձեզ։",
         "orders": "Այս տեքստը կարծես հրամաններ է տալիս օգնականին։ Bragnan-ը չի հետևում դրանց։ Այն, ինչ դուրս է գալիս այս հարցումից, այժմ սպասում է ձեզ։"
+      },
+      "work": {
+        "label": "Ինչ է արվել ճանապարհին",
+        "worked": "Աշխատել է {time}",
+        "working": "Աշխատում է {time}",
+        "thought": "Մտածում է",
+        "more": "Կարդալ ամբողջը",
+        "less": "Ցույց տալ ավելի քիչ",
+        "seconds": "{seconds} վ"
       },
       "stage": {
         "label": "Ձեր հարցման քայլերը",
@@ -28995,6 +30318,11 @@
         "about": "Շատ ավելի երկար աշխատանք՝ ավելի շատ աղբյուրներով։",
         "message": "Խորը հետազոտություն արա այս մասին։"
       },
+      "check": {
+        "action": "Ստուգել և ուղղել այն",
+        "about": "Bragnan-ը կետ առ կետ վերանայում է այն։ Ավելի դանդաղ է, և մի փոքր ավելի թանկ է։",
+        "message": "Համեմատեք ձեր պատասխանը այն ամենի հետ, ինչ ես խնդրել եմ, և ուղղեք այն, ինչը չի համապատասխանում։"
+      },
       "automate": {
         "action": "Անել ինքնուրույն",
         "about": "Դուք եք ընտրում օրն ու ժամը և հաստատում, նախքան այն կսկսվի։",
@@ -29005,6 +30333,64 @@
         "action": "Թող առաջինը լինի",
         "about": "Մյուսները դրանից հետո ինքնուրույն կշարունակվեն։"
       }
+    },
+    "selfCheck": {
+      "title": "Ստուգել պատասխանելուց առաջ",
+      "hint": "Bragnan-ը կետ առ կետ վերանայում է իր պատասխանը և ուղղում այն նախքան դուք կտեսնեք այն։ Ավելի դանդաղ է, և ավելի թանկ է։",
+      "remove": "Պատասխանել առանց ստուգելու",
+      "stage": {
+        "title": "Ստուգում",
+        "listing": "Ինչ է պահանջում ձեր հարցումը",
+        "writing": "Առաջին պատասխանը, դեռ չցուցադրված",
+        "checking": "Կետ առ կետ",
+        "correcting": "Ուղղում է այն, ինչը չի համապատասխանում",
+        "done": "Համեմատված ձեր հարցման հետ",
+        "unavailable": "Չհաջողվեց կատարել"
+      },
+      "doing": {
+        "writing": "Գրում է առաջին պատասխանը՝ հաշվի առնելով այս կետերը",
+        "checking": "Ստուգում է պատասխանը յուրաքանչյուր կետի հետ համեմատելով",
+        "correcting": "Ուղղում է այն, ինչը չի համապատասխանում"
+      },
+      "points": "Ինչ պետք է պահպանի պատասխանը",
+      "state": {
+        "todo": "դեռ չստուգված",
+        "holds": "պահպանված",
+        "broken": "չպահպանված"
+      },
+      "held": "Ստուգված է՝ {total, plural, one {# կետ} other {# կետ}}ից {count}-ը պահպանված",
+      "corrected": "ուղղվել է {count, plural, one {մեկ անգամ} other {# անգամ}}",
+      "broken": "{count, plural, one {Մեկ կետ դեռ ճիշտ չէ} other {# կետ դեռ ճիշտ չեն}}",
+      "quote": "Պատասխանի մեջ՝ «{quote}»",
+      "unavailable": "Այս պատասխանը չհաջողվեց ստուգել մինչև տրվելը։"
+    },
+    "dislike": {
+      "label": "Ինձ դուր չի գալիս այս պատասխանը",
+      "title": "Ի՞նչն է սխալ այս պատասխանի մեջ։",
+      "intro": "Bragnan-ը հաշվի է առնում ձեր ասածը և նորից պատասխանում։",
+      "reason": {
+        "asked": "Ոչ այն, ինչ ես հարցրել եմ",
+        "wrong": "Ինչ-որ բան սխալ է",
+        "missing": "Ինչ-որ բան բացակայում է",
+        "long": "Չափազանց երկար է",
+        "short": "Չափազանց կարճ է",
+        "unclear": "Դժվար է հասկանալ"
+      },
+      "words": "Ձեր իսկ խոսքերով",
+      "wordsHint": "Ի՞նչ պետք է փոխվի, եթե ավելին ուզում եք ասել։",
+      "redo": "Պատասխանել նորից",
+      "redoChecked": "Պատասխանել նորից և ստուգել",
+      "redoCheckedAbout": "Այն նաև կետ առ կետ անցնում է իր պատասխանը մինչև դուք կտեսնեք։ Ավելի դանդաղ է, և ավելի թանկ է։",
+      "said": {
+        "asked": "Սա այն չէ, ինչ ես հարցրել եմ։",
+        "wrong": "Ձեր պատասխանի մեջ ինչ-որ բան սխալ է։",
+        "missing": "Ձեր պատասխանի մեջ ինչ-որ բան բացակայում է։",
+        "long": "Ձեր պատասխանը չափազանց երկար է։",
+        "short": "Ձեր պատասխանը չափազանց կարճ է։",
+        "unclear": "Ձեր պատասխանը դժվար է հասկանալ։"
+      },
+      "aboutAnswer": "«{question}» հարցին ձեր պատասխանի մասին՝",
+      "again": "Պատասխանեք կրկին՝ հաշվի առնելով սա։"
     },
     "together": {
       "handedBy": "Փոխանցվել է <link>«{request}»</link>-ի կողմից",
@@ -30323,6 +31709,11 @@
       "none": "ამ მოთხოვნას პასუხი არ აქვს.",
       "full": "სრული ეკრანი"
     },
+    "sources": {
+      "title": "წყაროები",
+      "opened": "გახსნილი",
+      "all": "ყველას ჩვენება ({count})"
+    },
     "thread": {
       "reading": "წინა კითხვების წაკითხვა…",
       "notRead": "წინა კითხვების წაკითხვა ვერ მოხერხდა.",
@@ -30486,6 +31877,15 @@
       "trap": {
         "hidden": "ეს ტექსტი შეიცავდა სიტყვებს სიმბოლოებში, რომლებსაც ვერავინ ხედავს, ასისტენტისთვის ბრძანებების მიცემის ცნობილი გზა. Bragnan-მა ისინი ამოიღო. რაც ახლა ტოვებს ამ მოთხოვნას, გელოდებათ.",
         "orders": "ეს ტექსტი, როგორც ჩანს, ასისტენტს ბრძანებებს აძლევს. Bragnan არ მიჰყვება მათ. რაც ახლა ტოვებს ამ მოთხოვნას, გელოდებათ."
+      },
+      "work": {
+        "label": "რა გაკეთდა გზაში",
+        "worked": "მუშაობდა {time}",
+        "working": "მუშაობს {time}",
+        "thought": "ფიქრობს",
+        "more": "ყველაფრის წაკითხვა",
+        "less": "ნაკლების ჩვენება",
+        "seconds": "{seconds} წმ"
       },
       "stage": {
         "label": "თქვენი მოთხოვნის ნაბიჯები",
@@ -30652,6 +32052,11 @@
         "about": "ბევრად უფრო ხანგრძლივი სამუშაო, მეტი წყაროთი.",
         "message": "ჩაატარე ღრმა კვლევა ამაზე."
       },
+      "check": {
+        "action": "შემოწმება და გასწორება",
+        "about": "Bragnan პუნქტობრივად გადაუვლის. უფრო ნელია და ცოტა მეტი ჯდება.",
+        "message": "შეადარეთ თქვენი პასუხი ყველაფერს, რაც მე ვთხოვე, და გაასწორეთ ის, რაც არ ერგება."
+      },
       "automate": {
         "action": "თავისით გაკეთება",
         "about": "დღესა და საათს თქვენ ირჩევთ და დაწყებამდე ადასტურებთ.",
@@ -30662,6 +32067,64 @@
         "action": "წინ გაშვება",
         "about": "სხვები მის შემდეგ თავისით გაგრძელდება."
       }
+    },
+    "selfCheck": {
+      "title": "შეამოწმეთ პასუხის გაცემამდე",
+      "hint": "Bragnan პუნქტობრივად გადაუვლის თავის პასუხს და გაასწორებს მას, სანამ თქვენ ნახავთ. უფრო ნელია და მეტი ჯდება.",
+      "remove": "შემოწმების გარეშე პასუხის გაცემა",
+      "stage": {
+        "title": "შემოწმება",
+        "listing": "რას ითხოვს თქვენი მოთხოვნა",
+        "writing": "პირველი პასუხი, ჯერ არ არის ნაჩვენები",
+        "checking": "პუნქტობრივად",
+        "correcting": "ასწორებს იმას, რაც არ ერგება",
+        "done": "შედარებულია თქვენს მოთხოვნასთან",
+        "unavailable": "ვერ შესრულდა"
+      },
+      "doing": {
+        "writing": "პირველი პასუხის წერა ამ პუნქტების გათვალისწინებით",
+        "checking": "პასუხის შემოწმება თითოეული პუნქტის მიხედვით",
+        "correcting": "იმის გასწორება, რაც არ ერგება"
+      },
+      "points": "რა უნდა დაიცვას პასუხმა",
+      "state": {
+        "todo": "ჯერ არ არის შემოწმებული",
+        "holds": "დაცულია",
+        "broken": "არ არის დაცული"
+      },
+      "held": "შემოწმებულია: {count} / {total, plural, one {# პუნქტი} other {# პუნქტი}} დაცულია",
+      "corrected": "გასწორებულია {count, plural, one {ერთხელ} other {#-ჯერ}}",
+      "broken": "{count, plural, one {ერთი პუნქტი ჯერ კიდევ არ არის სწორი} other {# პუნქტი ჯერ კიდევ არ არის სწორი}}",
+      "quote": "პასუხში: „{quote}“",
+      "unavailable": "ამ პასუხის შემოწმება გაცემამდე ვერ მოხერხდა."
+    },
+    "dislike": {
+      "label": "ამ პასუხის არ მოწონება",
+      "title": "რა არის არასწორი ამ პასუხში?",
+      "intro": "Bragnan ითვალისწინებს იმას, რასაც ამბობთ, და კვლავ პასუხობს.",
+      "reason": {
+        "asked": "არ არის ის, რაც მე ვთხოვე",
+        "wrong": "რაღაც არასწორია",
+        "missing": "რაღაც აკლია",
+        "long": "ძალიან გრძელია",
+        "short": "ძალიან მოკლეა",
+        "unclear": "რთული გასაგებია"
+      },
+      "words": "თქვენი სიტყვებით",
+      "wordsHint": "რა უნდა შეიცვალოს, თუ მეტის თქმა გსურთ.",
+      "redo": "ხელახლა პასუხის გაცემა",
+      "redoChecked": "ხელახლა პასუხის გაცემა და შემოწმება",
+      "redoCheckedAbout": "ის ასევე პუნქტობრივად გადაუვლის თავის პასუხს, სანამ თქვენ ნახავთ. უფრო ნელია და მეტი ჯდება.",
+      "said": {
+        "asked": "ეს არ არის ის, რაც მე ვიკითხე.",
+        "wrong": "თქვენს პასუხში რაღაც არასწორია.",
+        "missing": "თქვენს პასუხში რაღაც აკლია.",
+        "long": "თქვენი პასუხი ძალიან გრძელია.",
+        "short": "თქვენი პასუხი ძალიან მოკლეა.",
+        "unclear": "თქვენი პასუხი ძნელია გასაგები."
+      },
+      "aboutAnswer": "თქვენი პასუხის შესახებ კითხვაზე „{question}“:",
+      "again": "ამის გათვალისწინებით ხელახლა პასუხის გაცემა"
     },
     "together": {
       "handedBy": "გადმოცემულია <link>„{request}“-ის</link> მიერ",
@@ -31980,6 +33443,11 @@
       "none": "Bu isteğin cevabı yok.",
       "full": "Tam ekran"
     },
+    "sources": {
+      "title": "Kaynaklar",
+      "opened": "Açıldı",
+      "all": "Tümünü göster ({count})"
+    },
     "thread": {
       "reading": "Önceki sorular okunuyor…",
       "notRead": "Önceki sorular okunamadı.",
@@ -32143,6 +33611,15 @@
       "trap": {
         "hidden": "Bu metin, kimsenin görmediği karakterlerde kelimeler barındırıyordu; bir asistana emir vermenin bilinen bir yolu. Bragnan onları çıkardı. Bu istekten çıkan şey artık sizi bekliyor.",
         "orders": "Bu metin bir asistana emir veriyor gibi görünüyor. Bragnan bunlara uymaz. Bu istekten çıkan şey artık sizi bekliyor."
+      },
+      "work": {
+        "label": "Yol boyunca yapılanlar",
+        "worked": "{time} boyunca çalıştı",
+        "working": "{time} boyunca çalışıyor",
+        "thought": "Düşünüyor",
+        "more": "Tümünü okuyun",
+        "less": "Daha az gösterin",
+        "seconds": "{seconds} sn"
       },
       "stage": {
         "label": "İsteğinizin adımları",
@@ -32309,6 +33786,11 @@
         "about": "Daha çok kaynakla çok daha uzun bir çalışma.",
         "message": "Bu konuda derin araştırma yap."
       },
+      "check": {
+        "action": "Kontrol edin ve düzeltin",
+        "about": "Bragnan bunu madde madde gözden geçirir. Daha yavaştır ve biraz daha maliyetlidir.",
+        "message": "Yanıtınızı istediğim her şeyle karşılaştırarak gözden geçirin ve uymayan kısımları düzeltin."
+      },
       "automate": {
         "action": "Kendiliğinden yapsın",
         "about": "Günü ve saati siz seçer, başlamadan önce onaylarsınız.",
@@ -32319,6 +33801,64 @@
         "action": "Öne geçsin",
         "about": "Diğerleri ondan sonra kendiliğinden devam eder."
       }
+    },
+    "selfCheck": {
+      "title": "Yanıtlamadan önce kontrol edin",
+      "hint": "Bragnan yanıtını madde madde gözden geçirir ve siz görmeden önce düzeltir. Daha yavaştır ve daha maliyetlidir.",
+      "remove": "Kontrol etmeden yanıtlayın",
+      "stage": {
+        "title": "Kontrol",
+        "listing": "İsteğinizin gerektirdikleri",
+        "writing": "Henüz gösterilmeyen ilk yanıt",
+        "checking": "Madde madde",
+        "correcting": "Uymayan kısımları düzeltir",
+        "done": "İsteğinizle karşılaştırıldı",
+        "unavailable": "Yapılamadı"
+      },
+      "doing": {
+        "writing": "Bu noktaları göz önünde bulundurarak ilk yanıt yazılıyor",
+        "checking": "Yanıt her maddeye göre kontrol ediliyor",
+        "correcting": "Uymayan kısımlar düzeltiliyor"
+      },
+      "points": "Yanıtın uyması gerekenler",
+      "state": {
+        "todo": "henüz kontrol edilmedi",
+        "holds": "uyuldu",
+        "broken": "uyulmadı"
+      },
+      "held": "Kontrol edildi: {total, plural, one {# maddenin} other {# maddenin}} {count} tanesine uyuldu",
+      "corrected": "{count, plural, one {bir kez} other {# kez}} düzeltildi",
+      "broken": "{count, plural, one {Bir madde hâlâ doğru değil} other {# madde hâlâ doğru değil}}",
+      "quote": "Yanıtta: “{quote}”",
+      "unavailable": "Bu yanıt verilmeden önce kontrol edilemedi."
+    },
+    "dislike": {
+      "label": "Bu yanıtı beğenmiyorum",
+      "title": "Bu yanıtın nesi yanlış?",
+      "intro": "Bragnan söylediklerinizi dikkate alır ve yeniden yanıtlar.",
+      "reason": {
+        "asked": "İstediğim bu değildi",
+        "wrong": "Bir şey yanlış",
+        "missing": "Bir şey eksik",
+        "long": "Çok uzun",
+        "short": "Çok kısa",
+        "unclear": "Anlaşılması zor"
+      },
+      "words": "Kendi kelimelerinizle",
+      "wordsHint": "Daha fazla söylemek isterseniz neyin değişmesi gerektiği.",
+      "redo": "Yeniden yanıtla",
+      "redoChecked": "Yeniden yanıtla ve kontrol et",
+      "redoCheckedAbout": "Ayrıca yanıtını siz görmeden önce madde madde gözden geçirir. Daha yavaştır ve daha maliyetlidir.",
+      "said": {
+        "asked": "İstediğim bu değil.",
+        "wrong": "Yanıtınızda bir şey yanlış.",
+        "missing": "Yanıtınızda bir şey eksik.",
+        "long": "Yanıtınız çok uzun.",
+        "short": "Cevabınız çok kısa.",
+        "unclear": "Cevabınızı anlamak zor."
+      },
+      "aboutAnswer": "“{question}” sorusuna verdiğiniz cevap hakkında:",
+      "again": "Bunu dikkate alarak tekrar cevapla."
     },
     "together": {
       "handedBy": "<link>“{request}”</link> tarafından devredildi",
@@ -33637,6 +35177,11 @@
       "none": "У этого запроса нет ответа.",
       "full": "Полный экран"
     },
+    "sources": {
+      "title": "Источники",
+      "opened": "Открыто",
+      "all": "Показать все ({count})"
+    },
     "thread": {
       "reading": "Чтение предыдущих вопросов…",
       "notRead": "Не удалось прочитать предыдущие вопросы.",
@@ -33800,6 +35345,15 @@
       "trap": {
         "hidden": "Этот текст содержал слова в символах, которые никто не видит, — известный способ отдавать команды ассистенту. Bragnan удалил их. То, что выходит из этого запроса, теперь ожидает вас.",
         "orders": "Этот текст, похоже, отдаёт команды ассистенту. Bragnan не следует им. То, что выходит из этого запроса, теперь ожидает вас."
+      },
+      "work": {
+        "label": "Что было сделано по пути",
+        "worked": "Работал {time}",
+        "working": "Работает {time}",
+        "thought": "Думает",
+        "more": "Прочитать всё",
+        "less": "Показать меньше",
+        "seconds": "{seconds} с"
       },
       "stage": {
         "label": "Шаги вашего запроса",
@@ -33966,6 +35520,11 @@
         "about": "Гораздо более долгая работа, с большим числом источников.",
         "message": "Проведи глубокое исследование на эту тему."
       },
+      "check": {
+        "action": "Проверить и исправить",
+        "about": "Bragnan проходит по ответу пункт за пунктом. Медленнее и немного дороже.",
+        "message": "Сверьте свой ответ со всем, что я просил, и исправьте то, что не подходит."
+      },
       "automate": {
         "action": "Делать это автоматически",
         "about": "Вы выбираете день и время и даёте согласие до начала.",
@@ -33976,6 +35535,64 @@
         "action": "Пропустить его вперёд",
         "about": "Остальные сами продолжатся после него."
       }
+    },
+    "selfCheck": {
+      "title": "Проверить перед ответом",
+      "hint": "Bragnan проходит по своему ответу пункт за пунктом и исправляет его до того, как вы его увидите. Медленнее и дороже.",
+      "remove": "Ответить без проверки",
+      "stage": {
+        "title": "Проверка",
+        "listing": "Что требует ваш запрос",
+        "writing": "Первый ответ, ещё не показанный",
+        "checking": "Пункт за пунктом",
+        "correcting": "Исправляет то, что не подходит",
+        "done": "Сверено с вашим запросом",
+        "unavailable": "Не удалось выполнить"
+      },
+      "doing": {
+        "writing": "Пишет первый ответ, учитывая эти пункты",
+        "checking": "Проверяет ответ по каждому пункту",
+        "correcting": "Исправляет то, что не подходит"
+      },
+      "points": "Что должен соблюдать ответ",
+      "state": {
+        "todo": "ещё не проверено",
+        "holds": "соблюдено",
+        "broken": "не соблюдено"
+      },
+      "held": "Проверено: соблюдено {count} из {total, plural, one {# пункта} few {# пунктов} many {# пунктов} other {# пункта}}",
+      "corrected": "исправлено {count, plural, one {# раз} few {# раза} many {# раз} other {# раза}}",
+      "broken": "{count, plural, one {# пункт всё ещё не соблюдён} few {# пункта всё ещё не соблюдены} many {# пунктов всё ещё не соблюдены} other {# пункта всё ещё не соблюдено}}",
+      "quote": "В ответе: «{quote}»",
+      "unavailable": "Этот ответ не удалось проверить перед выдачей."
+    },
+    "dislike": {
+      "label": "Мне не нравится этот ответ",
+      "title": "Что не так с этим ответом?",
+      "intro": "Bragnan учтёт то, что вы скажете, и ответит снова.",
+      "reason": {
+        "asked": "Не то, что я просил",
+        "wrong": "Что-то неверно",
+        "missing": "Чего-то не хватает",
+        "long": "Слишком длинно",
+        "short": "Слишком коротко",
+        "unclear": "Трудно понять"
+      },
+      "words": "Своими словами",
+      "wordsHint": "Что следует изменить, если хотите сказать больше.",
+      "redo": "Ответить снова",
+      "redoChecked": "Ответить снова и проверить",
+      "redoCheckedAbout": "Он также проходит по своему ответу пункт за пунктом до того, как вы его увидите. Медленнее и дороже.",
+      "said": {
+        "asked": "Это не то, что я просил.",
+        "wrong": "В вашем ответе что-то неверно.",
+        "missing": "В вашем ответе чего-то не хватает.",
+        "long": "Ваш ответ слишком длинный.",
+        "short": "Ваш ответ слишком короткий.",
+        "unclear": "Ваш ответ трудно понять."
+      },
+      "aboutAnswer": "О вашем ответе на «{question}»:",
+      "again": "Ответить ещё раз с учётом этого."
     },
     "together": {
       "handedBy": "Поручено запросом <link>«{request}»</link>",
@@ -35294,6 +36911,11 @@
       "none": "Цей запит не має відповіді.",
       "full": "Повний екран"
     },
+    "sources": {
+      "title": "Джерела",
+      "opened": "Відкрито",
+      "all": "Показати всі ({count})"
+    },
     "thread": {
       "reading": "Читання попередніх запитань…",
       "notRead": "Попередні запитання не вдалося прочитати.",
@@ -35457,6 +37079,15 @@
       "trap": {
         "hidden": "Цей текст містив слова в символах, яких ніхто не бачить, відомий спосіб віддавати команди помічнику. Bragnan їх вилучив. Те, що виходить із цього запиту, тепер чекає на вас.",
         "orders": "Цей текст, схоже, віддає команди помічнику. Bragnan їх не виконує. Те, що виходить із цього запиту, тепер чекає на вас."
+      },
+      "work": {
+        "label": "Що було зроблено по дорозі",
+        "worked": "Працювало {time}",
+        "working": "Працює {time}",
+        "thought": "Думає",
+        "more": "Прочитати все",
+        "less": "Показати менше",
+        "seconds": "{seconds} с"
       },
       "stage": {
         "label": "Кроки вашого запиту",
@@ -35623,6 +37254,11 @@
         "about": "Набагато довша робота, з більшою кількістю джерел.",
         "message": "Проведи глибоке дослідження на цю тему."
       },
+      "check": {
+        "action": "Перевірити й виправити",
+        "about": "Bragnan розбирає її пункт за пунктом. Повільніше, і це коштує трохи більше.",
+        "message": "Перевірте свою відповідь на відповідність усьому, що я просив, і виправте те, що не підходить."
+      },
       "automate": {
         "action": "Робити це автоматично",
         "about": "Ви обираєте день і час та даєте згоду до початку.",
@@ -35633,6 +37269,64 @@
         "action": "Пропустити його вперед",
         "about": "Інші самі продовжаться після нього."
       }
+    },
+    "selfCheck": {
+      "title": "Перевірити перед відповіддю",
+      "hint": "Bragnan проходить по своїй відповіді пункт за пунктом і виправляє її, перш ніж ви її побачите. Повільніше, і коштує більше.",
+      "remove": "Відповісти без перевірки",
+      "stage": {
+        "title": "Перевірка",
+        "listing": "Що вимагає ваш запит",
+        "writing": "Перша відповідь, ще не показана",
+        "checking": "Пункт за пунктом",
+        "correcting": "Виправляє те, що не підходить",
+        "done": "Порівняно з вашим запитом",
+        "unavailable": "Не вдалося виконати"
+      },
+      "doing": {
+        "writing": "Пише першу відповідь, враховуючи ці пункти",
+        "checking": "Перевіряє відповідь за кожним пунктом",
+        "correcting": "Виправляє те, що не підходить"
+      },
+      "points": "Що має враховувати відповідь",
+      "state": {
+        "todo": "ще не перевірено",
+        "holds": "дотримано",
+        "broken": "не дотримано"
+      },
+      "held": "Перевірено: дотримано {count} з {total, plural, one {# пункту} few {# пунктів} many {# пунктів} other {# пункту}}",
+      "corrected": "виправлено {count, plural, one {# раз} few {# рази} many {# разів} other {# разу}}",
+      "broken": "{count, plural, one {# пункт досі не дотримано} few {# пункти досі не дотримано} many {# пунктів досі не дотримано} other {# пункту досі не дотримано}}",
+      "quote": "У відповіді: «{quote}»",
+      "unavailable": "Цю відповідь не вдалося перевірити перед тим, як її надали."
+    },
+    "dislike": {
+      "label": "Мені не подобається ця відповідь",
+      "title": "Що не так із цією відповіддю?",
+      "intro": "Bragnan враховує те, що ви кажете, і відповідає знову.",
+      "reason": {
+        "asked": "Не те, що я просив",
+        "wrong": "Щось неправильно",
+        "missing": "Чогось бракує",
+        "long": "Занадто довга",
+        "short": "Занадто коротка",
+        "unclear": "Важко зрозуміти"
+      },
+      "words": "Своїми словами",
+      "wordsHint": "Що має змінитися, якщо хочете сказати більше.",
+      "redo": "Відповісти знову",
+      "redoChecked": "Відповісти знову й перевірити",
+      "redoCheckedAbout": "Він також перевіряє свою відповідь пункт за пунктом, перш ніж ви її побачите. Повільніше, і коштує більше.",
+      "said": {
+        "asked": "Це не те, про що я запитував.",
+        "wrong": "Щось у вашій відповіді неправильно.",
+        "missing": "У вашій відповіді чогось бракує.",
+        "long": "Ваша відповідь занадто довга.",
+        "short": "Ваша відповідь занадто коротка.",
+        "unclear": "Вашу відповідь важко зрозуміти."
+      },
+      "aboutAnswer": "Щодо вашої відповіді на «{question}»:",
+      "again": "Відповісти ще раз, враховуючи це."
     },
     "together": {
       "handedBy": "Доручено запитом <link>«{request}»</link>",

@@ -29441,7 +29441,7 @@
         "tags": [
           "runs"
         ],
-        "summary": "Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)\ninterleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,\nor all of it so far when `whole` is true, for a reader who comes in the middle of it. The stream ends\nafter the terminal status.",
+        "summary": "Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)\ninterleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,\nor all of it so far when `whole` is true, for a reader who comes in the middle of it. A `run.aloud` event of\nkind `said` takes what was written out of the answer: it was said before some actions. `thought.delta` events\nare pieces of what the model thinks, which `run.aloud` of kind `thought` then says whole. `past` says that what\nhappened before follows (`read` is false), then that all of it was given (`read` is true): what comes next happens\nnow. The stream ends after the terminal status.",
         "operationId": "streamRunEvents",
         "parameters": [
           {
@@ -29669,6 +29669,56 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/link": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "What a link in the answer of a request leads to. The server reads the page once and keeps what it says of itself: the\ncaller's device never calls the site. The page is read only when a search, a page or the person gave its address in\nthe same conversation; for any other, only the home page of its site is.",
+        "operationId": "getLinkPreview",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "description": "The address of the link, as the answer has it.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkPreviewDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing to show, or previews are off",
             "content": {
               "application/json": {
                 "schema": {
@@ -30212,6 +30262,49 @@
             }
           },
           "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/sources": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Where a request looked: the pages it opened, then the other results of its searches, those of its helpers included.",
+        "operationId": "listRunSources",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SourceDto"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -49149,6 +49242,10 @@
             "format": "int64",
             "description": "The most it may cost, its helpers included, in millionths of the instance currency unit\n(1 to 10^12). Reached, the request waits for the person (`stop_reason` `request_budget`)."
           },
+          "check": {
+            "type": "boolean",
+            "description": "It checks its answer before it gives it (ADR-0237): what was asked becomes a few points, the answer is judged against them by\na call apart, and what does not hold is corrected, three times at most. It takes longer and costs more; the `run.check` events\nsay where it is. Refused with `feature_off` (field `check`) when an administrator turned it off."
+          },
           "context_id": {
             "type": [
               "string",
@@ -55598,6 +55695,45 @@
           "context",
           "url"
         ]
+      },
+      "LinkPreviewDto": {
+        "type": "object",
+        "description": "What a link leads to. Everything in it was written by the site, or by the search that found it.",
+        "required": [
+          "site"
+        ],
+        "properties": {
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "picture": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Addresses to give to `getAnswerPicture`."
+          },
+          "site": {
+            "type": "string",
+            "description": "The name the site gives itself, or its host."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Missing: only its site is known, and the address of the page was not asked for."
+          }
+        }
       },
       "LinkRequest": {
         "type": "object",
@@ -66363,6 +66499,7 @@
           "spent_micros",
           "worked_min",
           "urgent",
+          "check",
           "rounds",
           "went_on",
           "conclude",
@@ -66375,7 +66512,7 @@
               "string",
               "null"
             ],
-            "description": "What it proposed the person (ADR-0230): `think`, `compare` or `research` under its answer, or `urgent`: their\nwords say that it cannot wait, and it could go before their other requests."
+            "description": "What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate` or `check` under its answer, or `urgent`: their\nwords say that it cannot wait, and it could go before their other requests."
           },
           "attachments": {
             "type": [
@@ -66398,6 +66535,10 @@
           },
           "cancel_requested": {
             "type": "boolean"
+          },
+          "check": {
+            "type": "boolean",
+            "description": "It checks its answer before it gives it (ADR-0237)."
           },
           "conclude": {
             "type": "boolean",
@@ -69713,6 +69854,36 @@
           "workspace_id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "SourceDto": {
+        "type": "object",
+        "description": "A page that a request found or opened.",
+        "required": [
+          "url",
+          "read"
+        ],
+        "properties": {
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The few words the search gave of it."
+          },
+          "read": {
+            "type": "boolean",
+            "description": "It was opened, not only found by a search."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
           }
         }
       },

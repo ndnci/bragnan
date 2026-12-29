@@ -1,20 +1,23 @@
 "use client";
 
-import { ActionIcon, Modal, Tooltip } from "@mantine/core";
+import { ActionIcon, Modal, Tooltip, UnstyledButton } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import {
   IconApps,
+  IconArrowDown,
   IconArrowsMaximize,
   IconArrowsMinimize,
   IconChevronsDown,
   IconChevronsUp,
   IconFileSearch,
+  IconHandClick,
   IconListDetails,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useEffectEvent, useId, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useEffectEvent, useId, useRef, useState, type ReactNode } from "react";
 import type { OtherRequest } from "@bragnan/client/urgent";
 import type { Schemas } from "@bragnan/sdk";
+import { useAwaited } from "@/lib/awaited";
 import { useFollowEnd } from "@/lib/followEnd";
 import { useStepsOpen } from "@/lib/preferences";
 import type { Stage } from "@/lib/runSteps";
@@ -42,6 +45,7 @@ let used: Way | null = null;
 export function AnswerCard({
   runId,
   stages,
+  work,
   done,
   reading = false,
   writing,
@@ -56,10 +60,13 @@ export function AnswerCard({
   topic,
   onTopicRequest,
   sent,
+  foot,
   children,
 }: {
   runId: string;
   stages: readonly Stage[];
+  /** What it did on the way, in the whole window; in the page it is above the card. */
+  work?: ReactNode;
   done: boolean;
   /** What happened before is being read. */
   reading?: boolean;
@@ -83,6 +90,8 @@ export function AnswerCard({
   onTopicRequest: (request: Topic["requests"][number], full: boolean) => void;
   /** The files sent with it, under what was asked in the whole window. */
   sent: ReactNode;
+  /** Under what is written, once it is over. */
+  foot?: ReactNode;
   children: ReactNode;
 }) {
   const t = useTranslations("answer");
@@ -93,6 +102,14 @@ export function AnswerCard({
   const hasSteps = done && stages.length > 0;
   const { ref, ends, goTo } = useFollowEnd(writing);
   const sheet = useRef<HTMLDivElement>(null);
+  const { ref: awaitedIn, hidden: awaited, goThere } = useAwaited();
+  const held = useCallback(
+    (el: HTMLDivElement | null) => {
+      ref(el);
+      awaitedIn(el);
+    },
+    [ref, awaitedIn],
+  );
   const [arrivedBy] = useState(() => (full ? used : null));
   useEffect(() => {
     used = null;
@@ -181,6 +198,17 @@ export function AnswerCard({
       </Tooltip>
     </div>
   );
+  // It is under many lines, and the card of the request already says that something waits.
+  const below = awaited > 0 && !reading && (
+    <UnstyledButton className="answer-awaits" onClick={goThere} data-testid="answer-awaits">
+      <IconHandClick size={16} stroke={1.8} className="shrink-0" aria-hidden="true" />
+      <span className="min-w-0 flex-1">{t("awaits", { count: awaited })}</span>
+      <span className="answer-awaits-go">
+        {t("goThere")}
+        <IconArrowDown size={14} stroke={2} aria-hidden="true" />
+      </span>
+    </UnstyledButton>
+  );
   const steps = hasSteps && (
     <div id={stepsId} hidden={!stepsOpen} className="answer-steps">
       {/* Measured when it shows: a hidden row has no width. */}
@@ -191,7 +219,7 @@ export function AnswerCard({
   const body = (
     <>
       <div
-        ref={ref}
+        ref={held}
         role="group"
         aria-label={t("text")}
         aria-live="polite"
@@ -275,10 +303,13 @@ export function AnswerCard({
               )}
             </div>
             {actions}
+            {below}
           </div>
           {steps}
           {!done && !answered && !reading && <RunSteps stages={stages} onOpen={onDetails} />}
+          {!reading && work}
           {body}
+          {foot && <div className="answer-foot">{foot}</div>}
           <GoalLine runId={runId} done={done} />
         </div>
         {topic &&
@@ -302,9 +333,11 @@ export function AnswerCard({
       <div className="answer-head">
         <span className="answer-name min-w-0 flex-1 text-xs font-medium text-muted">{t("title")}</span>
         {actions}
+        {below}
       </div>
       {steps}
       {body}
+      {foot && <div className="answer-foot">{foot}</div>}
       <GoalLine runId={runId} done={done} />
     </section>
   );

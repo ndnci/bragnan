@@ -75,18 +75,21 @@ export function RunDetails({
     <LargeWindow
       opened={opened}
       onClose={onClose}
-      size={900}
+      size={1240}
       closeOnEscape={!formOpen}
       title={<span className="text-[19px] font-semibold tracking-[-0.4px]">{t("details.title")}</span>}
     >
-      <div className="flex flex-col gap-5" data-testid="run-details">
+      <div data-testid="run-details">
         <RunDetail
           id={runId}
           heading={<Question runId={runId} question={question} files={files} />}
           list={(steps, onSelect) => <StepList steps={steps} view={view} onSelect={onSelect} />}
+          cost={{ unknown: view.costUnknown, estimated: view.estimated }}
         >
-          {(view.context || view.memory.length > 0) && <MemoryLine view={view} runId={runId} />}
-          <Notices view={view} />
+          <div className="run-notes">
+            {(view.context || view.memory.length > 0) && <MemoryLine view={view} runId={runId} />}
+            <Notices view={view} />
+          </div>
           <LimitsSection runId={runId} view={view} />
           {picture && (
             <Button
@@ -157,9 +160,7 @@ function Notices({ view }: { view: RunView }) {
     routing && (routing.tier !== "main" || ["escalated", "chosen", "pictures"].includes(routing.reason))
       ? routing
       : null;
-  // The cost is with the model and the tokens above: here, what makes it less than exact.
-  const cost = [view.costUnknown && t("costUnknown"), view.estimated && t("estimated")].filter(Boolean);
-  if (!routed && view.fallbacks.length === 0 && view.budgets.length === 0 && cost.length === 0) return null;
+  if (!routed && view.fallbacks.length === 0 && view.budgets.length === 0) return null;
   const line = (key: string, icon: ReactNode, text: string, alert = false, testId?: string) => (
     <li
       key={key}
@@ -199,8 +200,6 @@ function Notices({ view }: { view: RunView }) {
           b.level === "exceeded",
         ),
       )}
-      {cost.length > 0 &&
-        line("cost", <IconCoins size={14} />, t("costNote", { note: cost.join(" · ") }), false, "run-cost")}
     </ul>
   );
 }
@@ -361,7 +360,7 @@ function MemoryLine({ view, runId }: { view: RunView; runId: string }) {
   return (
     <div className="flex shrink-0 items-start gap-2">
       <details className="min-w-0 flex-1 text-xs text-muted" data-testid="run-memory">
-        <summary className="flex cursor-pointer list-none items-center gap-2">
+        <summary className="flex min-h-[22px] cursor-pointer list-none items-center gap-2">
           <IconBrain size={14} className="shrink-0 text-accent" aria-hidden="true" />
           <span>{summary}</span>
         </summary>

@@ -48,6 +48,7 @@ export function SiteRefused({ site, onRetry }: { site: string; onRetry?: () => v
       role="group"
       aria-label={t("title", { site })}
       data-testid="site-refused"
+      data-choose={now ? undefined : ""}
       className="flex w-full flex-col gap-2.5 rounded-2xl border border-line bg-surface px-4 py-3"
     >
       <p className="m-0 flex items-start gap-2 text-sm font-medium">

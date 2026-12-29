@@ -2189,9 +2189,6 @@
       "month": "månadsvis",
       "total": "total"
     },
-    "costUnknown": "kostnad okänd",
-    "estimated": "uppskattad",
-    "costNote": "Kostnad: {note}",
     "topic": "Ämne: {title}",
     "topicNew": "Nytt ämne: {title}",
     "memoryUsed": "{count, plural, one {använde # minne} other {använde # minnen}}",
@@ -2345,18 +2342,20 @@
       "setting": "Ändra denna gräns för varje förfrågan",
       "hintAdmin": "En administratör kan höja den för varje förfrågan, i {tab}.",
       "alone": "Låt förfrågningar fortsätta på egen hand",
-      "wentOn": "Jag nådde en gräns för instansen och fortsatte på egen hand: {count} av {most}."
+      "wentOn": "Jag nådde en gräns för instansen och fortsatte på egen hand: {count} av {most}.",
+      "info": {
+        "more": "Lika mycket igen som instansen tillåter för en förfrågan. Den fortsätter där den är.",
+        "change": "Välj hur mycket denna förfrågan får förbruka och hur länge den får arbeta. Den fortsätter inom det du ger den.",
+        "conclude": "Den skriver sin slutsats utifrån det den hittade, utan att starta något nytt.",
+        "setting": "Öppnar instansens gränser: hur många steg, åtgärder och tokens en förfrågan får använda. Det du ändrar där gäller för alla.",
+        "alone": "En förfrågan som når en gräns fortsätter av sig själv i stället för att vänta på dig, upp till {most, plural, one {# gång} other {# gånger}}. Varje gång får den använda lika mycket igen, så den kan kosta mer. Detta öppnar inställningen: inget ändras förrän du väljer."
+      }
     },
     "reports": {
       "title": "Vad den delade på vägen"
     },
     "limits": {
       "title": "Gränser för denna förfrågan",
-      "spent": "Använde {spent}",
-      "spentOf": "Använde {spent} av {budget}",
-      "spentUnknown": "Vad den använde är inte känt än.",
-      "worked": "Arbetade {worked}",
-      "workedOf": "Arbetade {worked} av {limit}",
       "research": {
         "person": "Djup forskning, som du bad om",
         "agent": "Djup forskning, påslagen av Bragnan: {reason}",
@@ -2373,10 +2372,17 @@
       "change": "Ändra budgeten eller tiden",
       "researchOn": "Slå på djup forskning",
       "researchOff": "Stäng av djup forskning",
-      "over": "Denna förfrågan är över.",
       "researchNotAllowed": "Din roll inkluderar inte djup forskning."
     },
-    "readsPictures": "Bytte till {model}, som läser bilder"
+    "readsPictures": "Bytte till {model}, som läser bilder",
+    "work": {
+      "label": "Vad som gjordes på vägen",
+      "worked": "Arbetade i {time}",
+      "working": "Arbetar i {time}",
+      "thought": "Tänker",
+      "more": "Läs allt",
+      "less": "Visa mindre"
+    }
   },
   "blocks": {
     "kinds": {
@@ -2505,6 +2511,8 @@
       "nameHint": "Lämna tomt för att ta svarets titel.",
       "make": "Skapa appen"
     },
+    "awaits": "{count, plural, one {Något längre ner väntar på dig} other {# saker längre ner väntar på dig}}",
+    "goThere": "Gå dit",
     "none": "Denna förfrågan har inget svar.",
     "copy": {
       "label": "Kopiera svaret",
@@ -2532,6 +2540,9 @@
       "mine": "Länkar till mina svar",
       "mineIntro": "Var och en av dessa länkar visar en kopia av ett svar för alla som har den. Stoppa dem du inte längre behöver.",
       "summary": "{count, plural, one {# svar} other {# svar}} · skapat {created} · stoppas {expires} · öppnat {opened, plural, one {# gång} other {# gånger}}"
+    },
+    "links": {
+      "nothing": "Den här sidan säger inget mer om sig själv."
     }
   },
   "thread": {
@@ -3280,6 +3291,11 @@
       "title": "Råd",
       "about": "Bragnan kan mer än du kanske vet. När det kan hjälpa föreslår den att tänka längre, att fråga andra modeller, att starta en djup forskning eller att låta en förfrågan gå först. Inget händer förrän du trycker, och den slutar i en månad när du låter fem i rad vara. Den föreslår också att på egen hand göra det som efterfrågas om och om igen.",
       "label": "Ge mig råd när det kan hjälpa"
+    },
+    "check": {
+      "action": "Kontrollera och rätta det",
+      "about": "Bragnan går igenom det punkt för punkt. Långsammare, och det kostar lite mer.",
+      "message": "Gå igenom ditt svar mot allt jag bad om, och rätta det som inte stämmer."
     }
   },
   "together": {
@@ -5560,6 +5576,11 @@
     "helpers": "{count, plural, one {# hjälpare} other {# hjälpare}}",
     "approvals": "{count, plural, one {# godkännande väntar} other {# godkännanden väntar}}",
     "tokens": "{count} tokens",
+    "ofLimit": "{used} av {limit}",
+    "costUnknown": "Okänd",
+    "costUnknownWhy": "Priset för den här modellen är inte känt här.",
+    "costPartly": "Minst: priset för en av dess modeller är inte känt här.",
+    "costEstimated": "Uppskattad: tjänsten angav inte vad den räknade.",
     "calls": "{count, plural, one {# anrop} other {# anrop}} i rad",
     "seconds": "{seconds} s",
     "view": "Visa",
@@ -5579,8 +5600,12 @@
       "tool": "Verktyg",
       "model": "Modell",
       "duration": "Varaktighet",
+      "worked": "Arbetad tid",
+      "cost": "Kostnad",
       "usage": "Användning",
-      "summary": "Vad som hände"
+      "summary": "Vad som hände",
+      "asked": "Frågad den",
+      "helpers": "Hjälpare"
     },
     "kind": {
       "interpret": "Förståelse",
@@ -5618,6 +5643,14 @@
       "writes_code": "Den flyttade till prestandamodellerna för att skriva kod.",
       "code_helper": "En hjälpare skrev kod på prestandamodellerna.",
       "stuck": "Den gick runt i cirklar och började om med prestandamodellerna."
+    },
+    "sources": {
+      "title": "Källor",
+      "read": "{count, plural, one {# sida öppnad} other {# sidor öppnade}}",
+      "found": "{count, plural, one {# annat resultat} other {# andra resultat}}",
+      "opened": "Öppnad",
+      "openedInfo": "Bragnan öppnade den här sidan och läste den. De andra dök bara upp i en sökning.",
+      "all": "Visa alla ({count})"
     }
   },
   "vault": {
@@ -13871,6 +13904,12 @@
         "value_on": "På: en sådan länk har en ”Spela här”-knapp",
         "value_off": "Av: en sådan länk förblir en länk"
       },
+      "feature_link_previews": {
+        "name": "Förhandsvisningar av länkar",
+        "about": "En länk i ett svar visar titeln, bilden och ikonen för sin sida; länkar som följer på varandra blir kort. Servern läser varje sida en gång: personens enhet anropar aldrig webbplatsen, och en adress som varken någon person eller någon sökning har angett läses inte.",
+        "value_on": "På: länkar visar vart de leder",
+        "value_off": "Av: länkar är vanliga länkar"
+      },
       "feature_public_apps": {
         "name": "Lägga upp en app på webben",
         "about": "En app som skapats från ett svar får en adress som vem som helst kan öppna utan konto, bakom ett lösenord om ägaren vill. Besökare ser en kopia av dess sida: inget de gör skickar något. Det som sidan läser från ägarens egna tjänster visas bara om de säger till. Det kräver en roll som kan dela via länk.",
@@ -13924,6 +13963,12 @@
         "about": "Personer ändrar ett meddelande de har skickat, och Bragnan svarar igen från det. Den första versionen av konversationen finns kvar, och pilar under meddelandet går från en till den andra. Stängs av, inget meddelande kan ändras längre; de versioner som redan finns kan fortfarande läsas.",
         "value_on": "På: personer ändrar meddelanden de har skickat",
         "value_off": "Av: ett meddelande förblir som det skickades"
+      },
+      "feature_thoughts": {
+        "name": "Vad Bragnan tänker",
+        "about": "Medan en förfrågan bearbetas ser folk vad modellen tänker vid varje steg, när dess leverantör tillhandahåller det. Det stannar med svaret, ihopfällt. Det kostar inget extra: modellen tänker lika mycket utan det.",
+        "value_on": "På: folk ser vad den tänker",
+        "value_off": "Av: folk ser bara vad den säger och gör"
       },
       "feature_advice": {
         "name": "Råd under ett svar",
@@ -14147,6 +14192,12 @@
         "about": "Personer kan lägga till agenter som körs på andra ställen och talar A2A, det öppna protokollet mellan agenter. Assistenten frågar dem saker eller ger dem arbete och frågar personen innan något skickas. Vad en agent svarar tas aldrig som en order.",
         "value_on": "På: personer kan lägga till agenter utanför",
         "value_off": "Av: ingen kan lägga till en, och de som lagts till tidigare används inte"
+      },
+      "feature_self_check": {
+        "name": "Kontroll innan det svarar",
+        "about": "Folk kan be Bragnan att gå igenom sitt svar punkt för punkt mot vad de bad om, och att rätta det innan de ser det. Det föreslår detta själv när en förfrågan har många villkor. Varje kontroll använder modellen igen, högst {$answerCorrections} rättelser.",
+        "value_on": "På: folk väljer det för en förfrågan",
+        "value_off": "Av: det kan inte väljas"
       }
     },
     "amounts": {
@@ -16096,5 +16147,66 @@
       "other": "Öppnar skärmen där detta repareras."
     },
     "tryBrowser": "Öppnar en tom sida i den här webbläsaren, för att se att den startar och vad webbplatserna ser av den."
+  },
+  "selfCheck": {
+    "title": "Kontrollera innan du svarar",
+    "hint": "Bragnan går igenom sitt svar punkt för punkt, och rättar det innan du ser det. Långsammare, och det kostar mer.",
+    "remove": "Svara utan kontroll",
+    "stage": {
+      "title": "Kontroll",
+      "listing": "Vad din förfrågan ber om",
+      "writing": "Ett första svar, inte visat än",
+      "checking": "Punkt för punkt",
+      "correcting": "Rättar det som inte stämmer",
+      "done": "Jämfört med din förfrågan",
+      "unavailable": "Kunde inte göras"
+    },
+    "doing": {
+      "writing": "Skriver ett första svar, med dessa punkter i åtanke",
+      "checking": "Kontrollerar svaret mot varje punkt",
+      "correcting": "Rättar det som inte stämmer"
+    },
+    "points": "Vad svaret måste respektera",
+    "state": {
+      "todo": "inte kontrollerad än",
+      "holds": "respekterad",
+      "broken": "inte respekterad"
+    },
+    "held": "Kontrollerat: {count} av {total, plural, one {# punkt} other {# punkter}} respekterade",
+    "corrected": "rättat {count, plural, one {en gång} other {# gånger}}",
+    "broken": "{count, plural, one {En punkt är fortfarande inte rätt} other {# punkter är fortfarande inte rätt}}",
+    "quote": "I svaret: ”{quote}”",
+    "unavailable": "Detta svar kunde inte kontrolleras innan det gavs."
+  },
+  "dislike": {
+    "label": "Jag gillar inte detta svar",
+    "hint": "Jag gillar det inte: säg varför, och få ett bättre",
+    "title": "Vad är fel med detta svar?",
+    "intro": "Bragnan tar hänsyn till vad du säger och svarar igen.",
+    "reasons": "Anledningar",
+    "reason": {
+      "asked": "Inte vad jag bad om",
+      "wrong": "Något är fel",
+      "missing": "Något saknas",
+      "long": "För långt",
+      "short": "För kort",
+      "unclear": "Svårt att förstå"
+    },
+    "words": "Med egna ord",
+    "wordsHint": "Vad som bör ändras, om du vill säga mer.",
+    "redo": "Svara igen",
+    "redoAbout": "Bragnan skriver ett nytt svar med det du sa.",
+    "redoChecked": "Svara igen och kontrollera",
+    "redoCheckedAbout": "Det går också igenom sitt svar punkt för punkt innan du ser det. Långsammare, och det kostar mer.",
+    "said": {
+      "asked": "Detta är inte vad jag bad om.",
+      "wrong": "Något i ditt svar är fel.",
+      "missing": "Något saknas i ditt svar.",
+      "long": "Ditt svar är för långt.",
+      "short": "Ditt svar är för kort.",
+      "unclear": "Ditt svar är svårt att förstå."
+    },
+    "aboutAnswer": "Om ditt svar på ”{question}”:",
+    "again": "Svara igen och ta hänsyn till detta."
   }
 }

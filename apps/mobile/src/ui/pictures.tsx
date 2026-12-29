@@ -23,7 +23,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useFormatter, useTranslations } from "use-intl";
 import { keepPicture } from "@/native";
 import { useApp } from "@/state";
-import { Act } from "./answer/parts";
+import { Act } from "./answer/Act";
 import { FileNumber } from "./FileNumber";
 import { Icon } from "./icons";
 import { Badge } from "./kit";

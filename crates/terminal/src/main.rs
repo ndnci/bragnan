@@ -79,6 +79,9 @@ struct WithArgs {
     /// It cannot wait: your other requests stop where they are, and go on by themselves after it
     #[arg(long)]
     urgent: bool,
+    /// It checks its answer against what you asked, and corrects it, before it gives it (longer, and it costs more)
+    #[arg(long)]
+    check: bool,
     /// The model that answers
     #[arg(long, short = 'm')]
     model: Option<String>,
@@ -365,6 +368,8 @@ enum RequestCmd {
         #[arg(long, value_name = "NUMBER")]
         stop: Option<u32>,
     },
+    /// The pages a request opened, and what else its searches found; the last request without an id
+    Sources { request: Option<String> },
     /// The answers of several models to the same message, one after the other; the last request without an id
     Compare {
         request: Option<String>,
@@ -1041,6 +1046,7 @@ fn with(args: WithArgs) -> talk::With {
         deep: args.deep,
         think: args.think,
         urgent: args.urgent,
+        check: args.check,
         model: args.model,
         private: args.private,
         introduction: false,
@@ -1163,6 +1169,7 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Helpers { request, stop }) => {
                 things::helpers(c, request.as_deref(), stop, out).await?;
             }
+            Some(RequestCmd::Sources { request }) => things::sources(c, request.as_deref(), out).await?,
             Some(RequestCmd::Compare {
                 request,
                 models,

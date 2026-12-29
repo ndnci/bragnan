@@ -1,6 +1,6 @@
 // Plays a recorded event stream at a reading pace. An answer arrives a few words at a time, as the
-// real stream's `message.delta` events do. Those of the recording are left out: the whole message
-// says the same, and may have been translated.
+// real stream's `message.delta` events do, and so does what is thought or said on the way. The pieces of the
+// recording are left out: the whole text says the same, and may have been translated.
 
 import type { DemoApi } from "./api";
 
@@ -43,8 +43,45 @@ export function pieces(text: string, size = 24): string[] {
   return out;
 }
 
+/** The text of an event that comes word after word before it, and as what; nothing for the others. */
+function typedAs(event: Played): { type: string; text: string } | null {
+  if (event.type !== "message.created" && event.type !== "run.aloud") return null;
+  const { payload } = JSON.parse(event.data) as {
+    payload?: { role?: string; content?: string; kind?: string; text?: string };
+  };
+  if (event.type === "run.aloud")
+    return payload?.text
+      ? { type: payload.kind === "thought" ? "thought.delta" : "message.delta", text: payload.text }
+      : null;
+  return payload?.role !== "user" && payload?.content
+    ? { type: "message.delta", text: payload.content }
+    : null;
+}
+
 const PAUSE = 250;
 const TYPING = 35;
+
+/** Each event with the pieces typed before it, and when these begin and it comes, from the beginning. */
+function timed(events: Played[]) {
+  let at = 0;
+  return events.map((event) => {
+    const from = at;
+    const whole = typedAs(event);
+    const typed = whole ? pieces(whole.text).map((text) => ({ type: whole.type, text })) : [];
+    at += typed.length * TYPING + PAUSE;
+    return { event, typed, from, at };
+  });
+}
+
+const recordedAt = (event: Played): number =>
+  Date.parse(String((JSON.parse(event.data) as { created_at?: unknown }).created_at)) || 0;
+
+/** The event at the time it is played: a clock counts from it. */
+function datedAt(event: Played, time: number): Played {
+  const data = JSON.parse(event.data) as { created_at?: unknown };
+  if (typeof data.created_at !== "string") return event;
+  return { ...event, data: JSON.stringify({ ...data, created_at: new Date(time).toISOString() }) };
+}
 /** How often the cards of the requests are looked at again. */
 const LOOK = 400;
 const BOARD = "/api/v1/runs/board/stream";
@@ -81,26 +118,24 @@ export function play(api: DemoApi, url: URL, tell: (event: Played) => void): (()
 
   const text = api.stream(url);
   if (text === null) return null;
-  let at = 0;
-  let past = api.happened(url);
-  for (const event of blocks(text)) {
-    // Typed below from the whole message, in its language.
-    if (event.type === "message.delta") continue;
-    if (past-- > 0) {
-      later(0, () => tell(event));
-      continue;
-    }
-    if (event.type === "message.created") {
-      const said = (JSON.parse(event.data) as { payload?: { role?: string; content?: string } }).payload;
-      if (said?.role !== "user" && said?.content) {
-        for (const piece of pieces(said.content)) {
-          at += TYPING;
-          later(at, () => tell({ id: "", type: "message.delta", data: JSON.stringify({ text: piece }) }));
-        }
-      }
-    }
-    at += PAUSE;
-    later(at, () => tell(event));
-  }
+  // What is typed comes from the whole message, in its language.
+  const events = timed(
+    blocks(text).filter((event) => event.type !== "message.delta" && event.type !== "thought.delta"),
+  );
+  const past = Math.min(api.happened(url), events.length);
+  /** How long what already happened took. */
+  const before = events[past - 1]?.at ?? 0;
+  const over = past > 0 && past === events.length;
+  const start = (over && recordedAt(events[0]!.event)) || Date.now() - before;
+  events.forEach(({ event, typed, from, at }, i) => {
+    const dated = datedAt(event, start + at);
+    if (i < past) return later(0, () => tell(dated));
+    typed.forEach(({ type, text }, piece) =>
+      later(from + (piece + 1) * TYPING - before, () =>
+        tell({ id: "", type, data: JSON.stringify({ text }) }),
+      ),
+    );
+    later(at - before, () => tell(dated));
+  });
   return stop;
 }

@@ -2,12 +2,14 @@
  * What a request looks like while the assistant works on it, built from the run's events (the same
  * events the web app follows): the streamed answer, the actions taken and the approvals asked.
  */
+import { readCheck, type Check } from "./check";
 import { type Shown, readService, type AskedService } from "./asked";
 import { blockedOf, type Blocked } from "./blocks";
 import { modelFailure, picturesUnseen, type ModelFailure, type PicturesUnseen } from "./modelTrouble";
 import { readAsks, type ServerAsks } from "./question";
 import type { PlanStep } from "./stages";
 import { givesWay, handedBy, type GivesWay, type OtherRequest } from "./urgent";
+import { NO_WORK, withAloud, withPhase, withStep, withThought, type Work } from "./work";
 
 export type RunPhase =
   "queued" | "running" | "waiting_user" | "paused" | "succeeded" | "failed" | "cancelled";
@@ -155,6 +157,10 @@ export interface RunView {
   /** Asked to answer with what it found. */
   concluding: boolean;
   filed: Filed | null;
+  /** What it thought, said and did on the way, and how long it worked. */
+  work: Work;
+  /** The check of its answer before it is given (ADR-0237). */
+  check: Check | null;
 }
 
 export const emptyRun: RunView = {
@@ -173,6 +179,8 @@ export const emptyRun: RunView = {
   stopping: false,
   concluding: false,
   filed: null,
+  work: NO_WORK,
+  check: null,
 };
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
@@ -221,14 +229,20 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       text: parsed.whole === true ? text : v.text + text,
     };
   }
+  if (event === "thought.delta") return { ...v, work: withThought(v.work, str(parsed.text) ?? "") };
   const p = (parsed.payload ?? {}) as Payload;
   switch (event) {
+    // What was said before some actions is no part of the answer.
+    case "run.aloud":
+      return { ...v, text: p.kind === "said" ? "" : v.text, work: withAloud(v.work, p) };
     case "message.created": {
       // Instructions the person added while it worked do not replace the answer.
       if (p.role === "user") return v;
       const content = str(p.content);
       return content?.trim() ? { ...v, text: content } : v;
     }
+    case "run.check":
+      return { ...v, check: readCheck(p) ?? v.check };
     case "context.routed":
       return { ...v, filed: filed(p) };
     case "step.created": {
@@ -237,6 +251,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       const title = str(p.title) ?? str(p.tool) ?? "";
       return {
         ...v,
+        work: withStep(v.work, id),
         steps: [
           ...v.steps,
           {
@@ -321,6 +336,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       return {
         ...v,
         phase,
+        work: withPhase(v.work, phase, parsed.created_at),
         // Taken up again: why it had failed is over too.
         error: error?.message ?? (works ? null : v.error),
         failure: error ? modelFailure(error.code) : works ? null : v.failure,

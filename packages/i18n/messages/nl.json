@@ -2189,9 +2189,6 @@
       "month": "maandelijks",
       "total": "totaal"
     },
-    "costUnknown": "kosten onbekend",
-    "estimated": "geschat",
-    "costNote": "Kosten: {note}",
     "topic": "Onderwerp: {title}",
     "topicNew": "Nieuw onderwerp: {title}",
     "memoryUsed": "{count, plural, one {gebruikt # herinnering} other {gebruikt # herinneringen}}",
@@ -2345,18 +2342,20 @@
       "setting": "Deze limiet voor elk verzoek wijzigen",
       "hintAdmin": "Een beheerder kan deze voor elk verzoek verhogen, in {tab}.",
       "alone": "Laat verzoeken zelf doorgaan",
-      "wentOn": "Ik heb een limiet van de instantie bereikt en ben zelf doorgegaan: {count} van {most}."
+      "wentOn": "Ik heb een limiet van de instantie bereikt en ben zelf doorgegaan: {count} van {most}.",
+      "info": {
+        "more": "Nogmaals evenveel als de instantie voor één verzoek toestaat. Het gaat verder waar het gebleven is.",
+        "change": "Kies hoeveel dit verzoek mag besteden en hoe lang het mag werken. Het gaat verder binnen wat je het geeft.",
+        "conclude": "Het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te beginnen.",
+        "setting": "Opent de limieten van de instantie: hoeveel stappen, acties en tokens één verzoek mag gebruiken. Wat je daar wijzigt, geldt voor iedereen.",
+        "alone": "Een verzoek dat een limiet bereikt, gaat vanzelf verder in plaats van op jou te wachten, tot {most, plural, one {# keer} other {# keer}}. Elke keer mag het nogmaals evenveel gebruiken, dus het kan meer kosten. Dit opent de instelling: er verandert niets tot je kiest."
+      }
     },
     "reports": {
       "title": "Wat het onderweg deelde"
     },
     "limits": {
       "title": "Limieten van dit verzoek",
-      "spent": "Besteed {spent}",
-      "spentOf": "Besteed {spent} van {budget}",
-      "spentUnknown": "Wat het heeft besteed is nog niet bekend.",
-      "worked": "Gewerkt {worked}",
-      "workedOf": "Gewerkt {worked} van {limit}",
       "research": {
         "person": "Diepgaand onderzoek, waar je om vroeg",
         "agent": "Diepgaand onderzoek, ingeschakeld door Bragnan: {reason}",
@@ -2373,10 +2372,17 @@
       "change": "Wijzig het budget of de tijd",
       "researchOn": "Zet diepgaand onderzoek aan",
       "researchOff": "Zet diepgaand onderzoek uit",
-      "over": "Dit verzoek is afgelopen.",
       "researchNotAllowed": "Jouw rol omvat geen diepgaand onderzoek."
     },
-    "readsPictures": "Overgestapt op {model}, dat afbeeldingen leest"
+    "readsPictures": "Overgestapt op {model}, dat afbeeldingen leest",
+    "work": {
+      "label": "Wat er onderweg is gedaan",
+      "worked": "{time} gewerkt",
+      "working": "{time} bezig",
+      "thought": "Denkt",
+      "more": "Alles lezen",
+      "less": "Minder tonen"
+    }
   },
   "blocks": {
     "kinds": {
@@ -2505,6 +2511,8 @@
       "nameHint": "Laat leeg om de titel van het antwoord over te nemen.",
       "make": "App maken"
     },
+    "awaits": "{count, plural, one {Verder naar beneden wacht iets op je} other {Verder naar beneden wachten # dingen op je}}",
+    "goThere": "Ga daarheen",
     "none": "Dit verzoek heeft geen antwoord.",
     "copy": {
       "label": "Antwoord kopiëren",
@@ -2532,6 +2540,9 @@
       "mine": "Links naar mijn antwoorden",
       "mineIntro": "Elk van deze links toont een kopie van een antwoord aan iedereen die de link heeft. Stop de links die je niet meer nodig hebt.",
       "summary": "{count, plural, one {# antwoord} other {# antwoorden}} · gemaakt {created} · stopt op {expires} · geopend {opened, plural, one {# keer} other {# keer}}"
+    },
+    "links": {
+      "nothing": "Deze pagina zegt niets meer over zichzelf."
     }
   },
   "thread": {
@@ -3280,6 +3291,11 @@
       "title": "Advies",
       "about": "Bragnan kan meer dan je misschien weet. Als het helpt, stelt het voor om langer na te denken, andere modellen te vragen, een diepgaand onderzoek te starten of een aanvraag eerst te laten gaan. Er gebeurt niets tot je drukt, en het stopt een maand als je er vijf op rij laat liggen. Het stelt ook voor om vanzelf te doen wat steeds opnieuw wordt gevraagd.",
       "label": "Geef me advies als het helpt"
+    },
+    "check": {
+      "action": "Controleren en corrigeren",
+      "about": "Bragnan loopt het punt voor punt na. Langzamer, en het kost iets meer.",
+      "message": "Loop je antwoord na aan de hand van alles wat ik heb gevraagd, en corrigeer wat niet past."
     }
   },
   "together": {
@@ -5560,6 +5576,11 @@
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
     "approvals": "{count, plural, one {# goedkeuring wachtend} other {# goedkeuringen wachtend}}",
     "tokens": "{count} tokens",
+    "ofLimit": "{used} van {limit}",
+    "costUnknown": "Onbekend",
+    "costUnknownWhy": "De prijs van dit model is hier niet bekend.",
+    "costPartly": "Ten minste: de prijs van een van de modellen is hier niet bekend.",
+    "costEstimated": "Geschat: de service heeft niet aangegeven wat er is geteld.",
     "calls": "{count, plural, one {# aanroep} other {# aanroepen}} op rij",
     "seconds": "{seconds} s",
     "view": "Weergave",
@@ -5579,8 +5600,12 @@
       "tool": "Tool",
       "model": "Model",
       "duration": "Duur",
+      "worked": "Gewerkte tijd",
+      "cost": "Kosten",
       "usage": "Gebruik",
-      "summary": "Wat er gebeurde"
+      "summary": "Wat er gebeurde",
+      "asked": "Gevraagd op",
+      "helpers": "Helpers"
     },
     "kind": {
       "interpret": "Begrip",
@@ -5618,6 +5643,14 @@
       "writes_code": "Het is overgestapt naar de prestatiemodellen om code te schrijven.",
       "code_helper": "Een helper heeft code geschreven op de prestatiemodellen.",
       "stuck": "Het draaide in een kringetje rond en is opnieuw begonnen met de prestatiemodellen."
+    },
+    "sources": {
+      "title": "Bronnen",
+      "read": "{count, plural, one {# pagina geopend} other {# pagina's geopend}}",
+      "found": "{count, plural, one {# ander resultaat} other {# andere resultaten}}",
+      "opened": "Geopend",
+      "openedInfo": "Bragnan heeft deze pagina geopend en gelezen. De anderen kwamen alleen naar voren bij een zoekopdracht.",
+      "all": "Ze allemaal tonen ({count})"
     }
   },
   "vault": {
@@ -13871,6 +13904,12 @@
         "value_on": "Aan: zo'n link heeft een knop “Hier afspelen”",
         "value_off": "Uit: zo'n link blijft een link"
       },
+      "feature_link_previews": {
+        "name": "Voorvertoningen van links",
+        "about": "Een link in een antwoord toont de titel, de afbeelding en het pictogram van de pagina; links die op elkaar volgen, worden kaarten. De server leest elke pagina één keer: het apparaat van de persoon roept de site nooit aan, en een adres dat niemand heeft opgegeven en dat geen enkele zoekopdracht heeft aangedragen, wordt niet gelezen.",
+        "value_on": "Aan: links tonen waar ze naartoe leiden",
+        "value_off": "Uit: links zijn gewone links"
+      },
       "feature_public_apps": {
         "name": "Een app op het web zetten",
         "about": "Een app gemaakt van een antwoord krijgt een adres dat iedereen zonder account kan openen, achter een wachtwoord als de eigenaar dat wil. Bezoekers zien een kopie van de pagina: niets wat ze doen verzendt iets. Wat de pagina leest uit de eigen services van de eigenaar wordt alleen getoond als hij dat zegt. Het heeft een rol nodig die via link mag delen.",
@@ -13924,6 +13963,12 @@
         "about": "Mensen wijzigen een bericht dat ze hebben verzonden, en Bragnan antwoordt opnieuw vanaf dat punt. De eerste versie van het gesprek blijft behouden en pijlen onder het bericht gaan van de ene naar de andere. Uitgeschakeld kan er geen bericht meer worden gewijzigd; de reeds aanwezige versies kunnen nog worden gelezen.",
         "value_on": "Aan: mensen wijzigen de berichten die ze hebben verzonden",
         "value_off": "Uit: een bericht blijft zoals het is verzonden"
+      },
+      "feature_thoughts": {
+        "name": "Wat Bragnan denkt",
+        "about": "Terwijl een verzoek wordt verwerkt, zien mensen wat het model bij elke stap denkt, wanneer de provider dat doorgeeft. Het blijft bij het antwoord, ingeklapt. Het kost niets extra: het model denkt evenveel zonder dit.",
+        "value_on": "Aan: mensen zien wat het denkt",
+        "value_off": "Uit: mensen zien alleen wat het zegt en doet"
       },
       "feature_advice": {
         "name": "Advies onder een antwoord",
@@ -14147,6 +14192,12 @@
         "about": "Mensen kunnen agenten toevoegen die elders draaien en A2A spreken, het open protocol tussen agenten. De assistent stelt ze vragen of geeft ze werk, en vraagt de persoon voordat er iets wordt verzonden. Wat een agent antwoordt, wordt nooit als een opdracht beschouwd.",
         "value_on": "Aan: mensen kunnen agenten buiten toevoegen",
         "value_off": "Uit: niemand kan er een toevoegen, en eerder toegevoegde worden niet gebruikt"
+      },
+      "feature_self_check": {
+        "name": "Controleren voordat het antwoordt",
+        "about": "Mensen kunnen Bragnan vragen om zijn antwoord punt voor punt te toetsen aan wat ze hebben gevraagd, en het te corrigeren voordat ze het zien. Het stelt dit zelf voor wanneer een verzoek veel voorwaarden heeft. Elke controle gebruikt het model opnieuw, maximaal {$answerCorrections} correcties.",
+        "value_on": "Aan: mensen kiezen het voor een verzoek",
+        "value_off": "Uit: het kan niet worden gekozen"
       }
     },
     "amounts": {
@@ -16096,5 +16147,66 @@
       "other": "Opent het scherm waar dit wordt gerepareerd."
     },
     "tryBrowser": "Opent een lege pagina in deze browser, om te zien of die start en wat de sites ervan zien."
+  },
+  "selfCheck": {
+    "title": "Controleren voordat het antwoordt",
+    "hint": "Bragnan loopt zijn antwoord punt voor punt na, en corrigeert het voordat je het ziet. Langzamer, en het kost meer.",
+    "remove": "Antwoorden zonder te controleren",
+    "stage": {
+      "title": "Controleren",
+      "listing": "Waar je verzoek om vraagt",
+      "writing": "Een eerste antwoord, nog niet getoond",
+      "checking": "Punt voor punt",
+      "correcting": "Corrigeert wat niet past",
+      "done": "Vergeleken met je verzoek",
+      "unavailable": "Kon niet worden gedaan"
+    },
+    "doing": {
+      "writing": "Een eerste antwoord schrijven, met deze punten in gedachten",
+      "checking": "Het antwoord aan elk punt toetsen",
+      "correcting": "Corrigeren wat niet past"
+    },
+    "points": "Waar het antwoord aan moet voldoen",
+    "state": {
+      "todo": "nog niet gecontroleerd",
+      "holds": "voldaan",
+      "broken": "niet voldaan"
+    },
+    "held": "Gecontroleerd: aan {count} van {total, plural, one {# punt} other {# punten}} voldaan",
+    "corrected": "{count, plural, one {één keer} other {# keer}} gecorrigeerd",
+    "broken": "{count, plural, one {Eén punt klopt nog niet} other {# punten kloppen nog niet}}",
+    "quote": "In het antwoord: “{quote}”",
+    "unavailable": "Dit antwoord kon niet worden gecontroleerd voordat het werd gegeven."
+  },
+  "dislike": {
+    "label": "Ik vind dit antwoord niet leuk",
+    "hint": "Ik vind het niet leuk: zeg waarom, en krijg een beter antwoord",
+    "title": "Wat is er mis met dit antwoord?",
+    "intro": "Bragnan houdt rekening met wat je zegt en antwoordt opnieuw.",
+    "reasons": "Redenen",
+    "reason": {
+      "asked": "Niet wat ik vroeg",
+      "wrong": "Er is iets fout",
+      "missing": "Er ontbreekt iets",
+      "long": "Te lang",
+      "short": "Te kort",
+      "unclear": "Moeilijk te begrijpen"
+    },
+    "words": "In je eigen woorden",
+    "wordsHint": "Wat er moet veranderen als je meer wilt zeggen.",
+    "redo": "Opnieuw antwoorden",
+    "redoAbout": "Bragnan schrijft een nieuw antwoord met wat je zei.",
+    "redoChecked": "Opnieuw antwoorden en controleren",
+    "redoCheckedAbout": "Het loopt zijn antwoord ook punt voor punt na voordat je het ziet. Langzamer, en het kost meer.",
+    "said": {
+      "asked": "Dit is niet wat ik vroeg.",
+      "wrong": "Er is iets fout in je antwoord.",
+      "missing": "Er ontbreekt iets in je antwoord.",
+      "long": "Je antwoord is te lang.",
+      "short": "Je antwoord is te kort.",
+      "unclear": "Je antwoord is moeilijk te begrijpen."
+    },
+    "aboutAnswer": "Over je antwoord op “{question}”:",
+    "again": "Antwoord opnieuw en houd hier rekening mee."
   }
 }

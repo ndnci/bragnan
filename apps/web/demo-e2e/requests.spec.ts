@@ -323,6 +323,43 @@ test("stopped before its end: the answers it offers, or going on from there", as
   await expect(ways.getByRole("button")).toHaveText(["Continue"]);
 });
 
+for (const [where, width, height] of [
+  ["wide", 1280, 800],
+  ["phone", 390, 844],
+] as const)
+  test(`what waits under a long answer is said at its top, and one press leads there (${where})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    const long = Array.from({ length: 40 }, (_, i) => `Paragraph ${i + 1} of what I found.`).join("\n\n");
+    await ask(page, [
+      ...started,
+      ["run.choices", { reason: "loop_detected", choices: ["In the shared space", "Forget it"] }],
+      answer(long),
+      succeeded,
+    ]);
+    const ways = page.getByRole("group", { name: "Ways to go on" });
+    await expect(ways).toBeAttached();
+    // The end of an answer that was just written may be in view: from its start, it is not.
+    await page.getByRole("button", { name: "Go to the start" }).press("Enter");
+    const line = page.getByTestId("answer-awaits");
+    await expect(line).toBeInViewport({ ratio: 1 });
+    await expect(line).toContainText("Something further down waits for you");
+    await expect(ways).not.toBeInViewport();
+    await line.click();
+    await expect(ways).toBeInViewport({ ratio: 1 });
+    await expect(ways).toBeFocused();
+    await expect(line).toBeHidden();
+    // Back up, it is said again.
+    await page.getByRole("button", { name: "Go to the start" }).press("Enter");
+    await expect(line).toBeInViewport({ ratio: 1 });
+    // In the whole window too.
+    await page.getByRole("button", { name: "Full screen" }).first().click();
+    const full = page.getByTestId("answer-full");
+    await full.getByTestId("answer-awaits").click();
+    await expect(full.getByRole("group", { name: "Ways to go on" })).toBeInViewport({ ratio: 1 });
+  });
+
 test("at a limit it says so beside the small sphere, and leads to the ways on", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   const long = Array.from({ length: 40 }, (_, i) => `Paragraph ${i + 1} of what I found.`).join("\n\n");
@@ -339,6 +376,31 @@ test("at a limit it says so beside the small sphere, and leads to the ways on", 
   await expect(ways).toBeFocused();
   await expect(ways.getByRole("button", { name: "Give it more" })).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+test("at a limit, each way on says what it does", async ({ page }) => {
+  await ask(
+    page,
+    [
+      ...started,
+      ["run.choices", { reason: "max_steps", choices: [], limit: true }],
+      ["run.status", { status: "paused", limit: "max_steps" }],
+    ],
+    undefined,
+    undefined,
+    { go_on_alone_most: 3 },
+  );
+  const ways = page.getByRole("group", { name: "A limit was reached" });
+  for (const [name, does] of [
+    ["Give it more", "As much again"],
+    ["Change the budget or the time", "how much this request may spend"],
+    ["Give me what you have", "without starting anything new"],
+    ["Let requests go on by themselves", "up to 3 times"],
+  ] as const) {
+    await ways.getByRole("button", { name }).hover();
+    // The one of the button before fades away meanwhile.
+    await expect(page.getByRole("tooltip").filter({ hasText: does })).toBeVisible();
+  }
 });
 
 test("on a phone the sphere speaks in the page while it works, and three steps fit", async ({ page }) => {

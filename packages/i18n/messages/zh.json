@@ -2189,9 +2189,6 @@
       "month": "每月",
       "total": "总计"
     },
-    "costUnknown": "成本未知",
-    "estimated": "估算",
-    "costNote": "成本：{note}",
     "topic": "主题：{title}",
     "topicNew": "新主题：{title}",
     "memoryUsed": "{count, plural, one {使用了 # 条记忆} other {使用了 # 条记忆}}",
@@ -2345,18 +2342,20 @@
       "setting": "为每个请求更改此限制",
       "hintAdmin": "管理员可以在{tab}中为每个请求提高此限制。",
       "alone": "让请求自行继续",
-      "wentOn": "我达到了实例的一个限制并自行继续：{count} / {most}。"
+      "wentOn": "我达到了实例的一个限制并自行继续：{count} / {most}。",
+      "info": {
+        "more": "再增加与实例允许单次请求相同的量。它会从当前位置继续。",
+        "change": "选择此请求可以消耗多少以及可以运行多久。它会在您给定的范围内继续。",
+        "conclude": "它会根据已发现的内容写出结论，不会启动任何新内容。",
+        "setting": "打开实例的限制设置：单次请求可以使用多少步骤、操作和令牌。您在那里所做的更改对所有人都生效。",
+        "alone": "达到限制的请求会自行继续，而不是等待您，最多 {most, plural, one {# 次} other {# 次}}。每次它都可以再使用同样多的量，因此可能花费更多。这会打开设置：在您选择之前不会发生任何更改。"
+      }
     },
     "reports": {
       "title": "途中分享的内容"
     },
     "limits": {
       "title": "此请求的限制",
-      "spent": "已花费 {spent}",
-      "spentOf": "已花费 {spent}，预算 {budget}",
-      "spentUnknown": "尚不清楚已花费多少。",
-      "worked": "已工作 {worked}",
-      "workedOf": "已工作 {worked}，限制 {limit}",
       "research": {
         "person": "深度研究，您要求的",
         "agent": "深度研究，由 Bragnan 开启：{reason}",
@@ -2373,10 +2372,17 @@
       "change": "更改预算或时间",
       "researchOn": "开启深度研究",
       "researchOff": "关闭深度研究",
-      "over": "此请求已结束。",
       "researchNotAllowed": "您的角色不包括深度研究。"
     },
-    "readsPictures": "已切换到能读取图片的 {model}"
+    "readsPictures": "已切换到能读取图片的 {model}",
+    "work": {
+      "label": "过程中做了什么",
+      "worked": "工作了 {time}",
+      "working": "已工作 {time}",
+      "thought": "思考",
+      "more": "阅读全部",
+      "less": "收起"
+    }
   },
   "blocks": {
     "kinds": {
@@ -2505,6 +2511,8 @@
       "nameHint": "留空则使用回答的标题。",
       "make": "制作应用"
     },
+    "awaits": "{count, plural, one {下方有东西在等你} other {下方有 # 样东西在等你}}",
+    "goThere": "前往那里",
     "none": "此请求没有答案。",
     "copy": {
       "label": "复制答案",
@@ -2532,6 +2540,9 @@
       "mine": "我的回答的链接",
       "mineIntro": "这些链接中的每一个都会向拥有它的人显示一个回答的副本。停止那些您不再需要的链接。",
       "summary": "{count, plural, one {# 回答} other {# 回答}} · 创建于 {created} · 停止于 {expires} · 已打开 {opened, plural, one {# 次} other {# 次}}"
+    },
+    "links": {
+      "nothing": "此页面没有更多关于自身的信息。"
     }
   },
   "thread": {
@@ -3280,6 +3291,11 @@
       "title": "建议",
       "about": "Bragnan 能做的可能比您知道的更多。在有帮助时，它会建议思考更久、询问其他模型、开始深度研究，或让某个请求先进行。在您点按之前什么都不会发生；如果您连续五次未采用，它会停止建议一个月。对于反复提出的请求，它还会建议自动完成。",
       "label": "在有帮助时给我建议"
+    },
+    "check": {
+      "action": "检查并修正",
+      "about": "Bragnan 会逐点检查。速度较慢，费用略高。",
+      "message": "对照我提出的所有要求检查您的回答，并修正不符合的部分。"
     }
   },
   "together": {
@@ -5560,6 +5576,11 @@
     "helpers": "{count, plural, one {# 个助手} other {# 个助手}}",
     "approvals": "{count, plural, one {# 个审批等待} other {# 个审批等待}}",
     "tokens": "{count} 令牌",
+    "ofLimit": "{used} / {limit}",
+    "costUnknown": "未知",
+    "costUnknownWhy": "此处无法获知该模型的价格。",
+    "costPartly": "至少：此处无法获知其中一个模型的价格。",
+    "costEstimated": "估算：该服务未说明其计算依据。",
     "calls": "{count, plural, one {# 次调用} other {# 次调用}} 连续",
     "seconds": "{seconds} 秒",
     "view": "查看",
@@ -5579,8 +5600,12 @@
       "tool": "工具",
       "model": "模型",
       "duration": "持续时间",
+      "worked": "工作时间",
+      "cost": "费用",
       "usage": "使用情况",
-      "summary": "发生了什么"
+      "summary": "发生了什么",
+      "asked": "提问于",
+      "helpers": "助手"
     },
     "kind": {
       "interpret": "理解",
@@ -5618,6 +5643,14 @@
       "writes_code": "已切换到性能模型来编写代码。",
       "code_helper": "一个助手在性能模型上编写了代码。",
       "stuck": "它一直在原地打转：已在性能模型上重新开始。"
+    },
+    "sources": {
+      "title": "来源",
+      "read": "{count, plural, other {已打开 # 个页面}}",
+      "found": "{count, plural, other {# 个其他结果}}",
+      "opened": "已打开",
+      "openedInfo": "Bragnan 打开了此页面并阅读了它。其他来源只是在搜索中出现。",
+      "all": "显示全部（{count}）"
     }
   },
   "vault": {
@@ -13871,6 +13904,12 @@
         "value_on": "开启：此类链接会显示“在此播放”按钮",
         "value_off": "关闭：此类链接保持为普通链接"
       },
+      "feature_link_previews": {
+        "name": "链接预览",
+        "about": "答案中的链接会显示其页面的标题、图片和图标；连续的链接会变成卡片。服务器会读取每个页面一次：您的设备从不访问该网站，且不会读取没有任何人或任何搜索提供的地址。",
+        "value_on": "开启：链接显示其指向何处",
+        "value_off": "关闭：链接为普通链接"
+      },
       "feature_public_apps": {
         "name": "将应用发布到网上",
         "about": "基于回答制作的应用会获得一个地址，任何人都可以无需账户打开，如果所有者愿意，还可以设置密码。访客看到的是页面的副本：他们的任何操作都不会发送数据。页面从所有者自己的服务中读取的内容仅在所有者允许时显示。此功能需要一个允许通过链接分享的角色。",
@@ -13924,6 +13963,12 @@
         "about": "用户可以修改已发送的消息，Bragnan 会从修改后的消息重新回答。对话的第一个版本会保留，消息下方的箭头会指向不同版本。关闭后，消息将无法再修改，但已有的版本仍可查看。",
         "value_on": "开启：用户可以修改已发送的消息",
         "value_off": "关闭：消息保持发送时的状态"
+      },
+      "feature_thoughts": {
+        "name": "Bragnan 的思考内容",
+        "about": "在请求处理期间，如果模型提供商提供这些内容，人们可以看到模型在每一步的思考内容。它会随答案一起保留，并折叠收起。这不会增加任何成本：无论是否显示，模型的思考量都相同。",
+        "value_on": "开启：人们可以看到它的思考内容",
+        "value_off": "关闭：人们只能看到它说了什么和做了什么"
       },
       "feature_advice": {
         "name": "回答下方的建议",
@@ -14147,6 +14192,12 @@
         "about": "用户可以添加在其他地方运行并使用A2A（代理之间的开放协议）的代理。助手会向它们提问或分配任务，并在发送任何内容前先询问用户。代理的回答绝不会被视为指令。",
         "value_on": "开启：用户可以添加外部代理",
         "value_off": "关闭：无人可以添加外部代理，且之前添加的代理将不再使用"
+      },
+      "feature_self_check": {
+        "name": "回答前先检查",
+        "about": "用户可以要求 Bragnan 对照用户提出的要求逐点检查回答，并在用户看到之前进行修正。当请求包含许多条件时，它会主动提出此选项。每次检查都会再次调用模型，最多修正 {$answerCorrections} 次。",
+        "value_on": "开启：用户可为请求选择此项",
+        "value_off": "关闭：无法选择"
       }
     },
     "amounts": {
@@ -16096,5 +16147,66 @@
       "other": "打开修复此问题的屏幕。"
     },
     "tryBrowser": "在此浏览器中打开一个空白页面，以确认它能启动以及网站能从中看到什么。"
+  },
+  "selfCheck": {
+    "title": "回答前检查",
+    "hint": "Bragnan 会逐点检查其回答，并在您看到之前进行修正。速度较慢，费用更高。",
+    "remove": "不检查直接回答",
+    "stage": {
+      "title": "检查",
+      "listing": "您的请求所要求的内容",
+      "writing": "初步回答，尚未展示",
+      "checking": "逐点检查",
+      "correcting": "修正不符合的部分",
+      "done": "已与您的请求对照",
+      "unavailable": "无法完成"
+    },
+    "doing": {
+      "writing": "正在撰写初步回答，并考虑这些要点",
+      "checking": "正在对照每个要点检查回答",
+      "correcting": "正在修正不符合的部分"
+    },
+    "points": "回答必须遵守的要点",
+    "state": {
+      "todo": "尚未检查",
+      "holds": "已遵守",
+      "broken": "未遵守"
+    },
+    "held": "已检查：{total, plural, one {# 个要点中} other {# 个要点中}}有 {count} 个已遵守",
+    "corrected": "已修正 {count, plural, one {一次} other {# 次}}",
+    "broken": "{count, plural, one {仍有一个要点不正确} other {仍有 # 个要点不正确}}",
+    "quote": "回答中：“{quote}”",
+    "unavailable": "此回答在给出前无法检查。"
+  },
+  "dislike": {
+    "label": "我不喜欢这个回答",
+    "hint": "我不喜欢：说明原因，获得更好的回答",
+    "title": "这个回答有什么问题？",
+    "intro": "Bragnan 会考虑您所说的内容并重新回答。",
+    "reasons": "原因",
+    "reason": {
+      "asked": "不是我所问的",
+      "wrong": "有错误",
+      "missing": "缺少内容",
+      "long": "太长",
+      "short": "太短",
+      "unclear": "难以理解"
+    },
+    "words": "用您自己的话说明",
+    "wordsHint": "如果您想补充，请说明需要改变什么。",
+    "redo": "重新回答",
+    "redoAbout": "Bragnan 会根据您所说的内容撰写新回答。",
+    "redoChecked": "重新回答并检查",
+    "redoCheckedAbout": "它还会在您看到之前逐点检查其回答。速度较慢，费用更高。",
+    "said": {
+      "asked": "这不是我问的。",
+      "wrong": "您的回答中有错误。",
+      "missing": "您的回答中缺少内容。",
+      "long": "您的回答太长了。",
+      "short": "您的回答太短了。",
+      "unclear": "您的回答难以理解。"
+    },
+    "aboutAnswer": "关于您对“{question}”的回答：",
+    "again": "请考虑到这一点，重新回答。"
   }
 }
