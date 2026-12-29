@@ -390,8 +390,11 @@ export function withLearned(account: DemoAccount, recordedAt: string): DemoAccou
   };
 }
 
-/** What the offline model is told to do is not part of a request. */
-export const withoutOrder = (text: string) => text.replace(/\s*\[\[tool:[\s\S]*$/, "");
+/**
+ * What the offline model is told to do is not part of a request, nor of the title its first words give when the model
+ * was too slow to name it: there it has no brackets left.
+ */
+export const withoutOrder = (text: string) => text.replace(/\s*(?:\[\[|(?<=\s))tool:[\s\S]*$/, "");
 
 /** The same, taken out of every text. */
 function withoutOrders(value: unknown): unknown {

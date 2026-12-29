@@ -560,7 +560,7 @@ test("home: the sphere projects what it is doing, which opens the real place, an
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
-  await page.goto("/account/general");
+  await page.goto("/account/home");
   const wanted = page.getByRole("switch", { name: "Hologram above the sphere" });
   // The switch moves at once; the page that comes next asks the server.
   const kept = () =>
@@ -572,7 +572,7 @@ test("home: the sphere projects what it is doing, which opens the real place, an
   await page.goto(`/requests/${id}`);
   await expect(page.getByTestId("run-now")).toBeVisible();
   await expect(hologram).toHaveCount(0);
-  await page.goto("/account/general");
+  await page.goto("/account/home");
   const on = kept();
   await wanted.click();
   await expect(wanted).toBeChecked();
@@ -624,18 +624,18 @@ async function longTopic(id: string, count: number) {
 
 test("home as a thread: the whole topic, read as one scrolls, and nothing moves", async () => {
   const arrange = async (name: string) => {
-    await page.goto("/account/general");
+    await page.goto("/account/home");
     const kept = page.waitForResponse(
       (r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH" && r.ok(),
     );
     await page.getByTestId("home-layout").getByRole("button", { name: "Change" }).click();
-    await expect(page).toHaveURL(/\/account\/general\/layouts$/);
+    await expect(page).toHaveURL(/\/account\/home\/layouts$/);
     await page.getByRole("button", { name: `Choose: ${name}`, exact: true }).click();
     await kept;
     await expect(page.locator(".layout-card[data-current]")).toContainText(name);
   };
   // Found by its words or by what it does; the one on screen is marked.
-  await page.goto("/account/general/layouts");
+  await page.goto("/account/home/layouts");
   const choice = page.getByTestId("layouts-window");
   const cards = choice.locator(".layout-card");
   await expect(cards).toHaveCount(LAYOUTS);
@@ -668,7 +668,7 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   // Escape closes this window, not the panel under it.
   await page.keyboard.press("Escape");
   await expect(choice).toHaveCount(0);
-  await expect(page).toHaveURL(/\/account\/general$/);
+  await expect(page).toHaveURL(/\/account\/home$/);
   await expect(page.getByTestId("home-layout")).toBeVisible();
 
   await arrange("Presence, as a thread");
@@ -837,9 +837,9 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await expect(answer.getByTestId("agent-reply")).toContainText("morning");
 
   // A phone has its own: one answer per screen, and a finger goes from one to the other.
-  await page.goto("/account/general/layouts");
+  await page.goto("/account/home/layouts");
   await page.getByTestId("layouts-window").getByText("Phone", { exact: true }).click();
-  await expect(page).toHaveURL(/\/account\/general\/layouts-phone$/);
+  await expect(page).toHaveURL(/\/account\/home\/layouts-phone$/);
   await expect(page.locator(".layout-card[data-current]")).toContainText("Messages");
   await page.getByRole("button", { name: "Choose: One answer per screen", exact: true }).click();
   await expect(page.getByRole("button", { name: "Same as on a wide screen" })).toBeVisible();
@@ -864,12 +864,12 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   await slide(300, 80);
   await expect(page.getByTestId("agent-reply")).toContainText("at night");
   await page.setViewportSize(wide);
-  await page.goto("/account/general/layouts-phone");
+  await page.goto("/account/home/layouts-phone");
   await page.getByRole("button", { name: "Same as on a wide screen" }).click();
   await expect(page.locator(".layout-card[data-current]")).toContainText("Messages");
 
   // Back to what the instance starts with.
-  await page.goto("/account/general/layouts");
+  await page.goto("/account/home/layouts");
   await page.getByRole("button", { name: "Do as the instance does" }).click();
   await expect(page.getByTestId("layout-presence")).toHaveAttribute("data-current", "");
   await expect(page.getByRole("button", { name: "Do as the instance does" })).toHaveCount(0);
@@ -5013,7 +5013,7 @@ test("company directory: it makes an account here, its group gives the role, and
   await expect(feature.getByRole("switch")).toBeChecked();
 
   // The key that the administrator copies to the directory.
-  await openSection(panel, "Members");
+  await openSection(panel, "directory");
   const card = page.getByRole("region", { name: "Company directory" });
   await card.getByRole("button", { name: "Make a key" }).click();
   const making = page.getByRole("dialog", { name: "Make a key" });

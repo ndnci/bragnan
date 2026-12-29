@@ -752,6 +752,8 @@ test("a robot that learned to walk", async () => {
     }),
   );
   await page.route(`**/api/v1/files/${played}/content*`, (route) => route.fulfill({ json: scene }));
+  // Off on a new instance, and its screen with it.
+  await api("PUT", "/admin/features/training", { on: true });
   await shoot("training", async () => {
     await page.goto(`/account/training/robots/${id}`);
     await moveTo(0.4, page.getByRole("dialog"));
