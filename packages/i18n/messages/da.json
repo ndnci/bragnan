@@ -15987,6 +15987,208 @@
       "other": "Anden træning"
     }
   },
+  "tips": {
+    "habit": {
+      "allow": "Fra nu af gør Bragnan dette uden at spørge dig. Du kan fortryde det under Tilladelser.",
+      "ask": "Intet ændres: Bragnan spørger dig hver gang, som i dag.",
+      "stop": "Disse notifikationer når dig ikke længere. Du kan slå dem til igen under Notifikationer.",
+      "send": "Intet ændres: disse notifikationer fortsætter med at nå dig."
+    },
+    "limit": {
+      "raise": "Værdierne ovenfor er nu gemt og gælder også for dine næste anmodninger.",
+      "raiseGoOn": "Værdierne ovenfor er gemt for denne anmodning og de næste, og arbejdet fortsætter fra der, hvor det stoppede.",
+      "askAdmin": "Disse værdier gælder for flere end dig: intet ændres, før en administrator accepterer.",
+      "other": "Skriv selv værdierne i stedet for de foreslåede.",
+      "keep": "Intet ændres: grænsen forbliver på sin nuværende værdi."
+    },
+    "topic": {
+      "move": "Denne anmodning med sit svar flyttes til det emne, og din næste besked følger med derhen. Bragnan lærer af det, hvor de næste skal arkiveres.",
+      "stay": "Denne anmodning flyttes ikke. Bragnan lærer af det ikke at foreslå dette igen for lignende anmodninger."
+    },
+    "slow": {
+      "look": "Åbner listen over, hvad serveren arbejder på, med hukommelsen og processorerne i brug.",
+      "tell": "Administratorerne får besked om, at en af dine anmodninger tager lang tid, med dit navn. De ser ikke, hvad du spurgte om."
+    },
+    "siteWay": "Det, Bragnan læser på nettet, kan derefter gå ud via denne anden forbindelse, når et websted afviser det. Du kan ændre det i Min Bragnan, Udgange.",
+    "goOn": "Fortæller Bragnan, at det er gjort, så den tager din anmodning op igen.",
+    "reminder": {
+      "stop": "Det, der venter på dig, bliver i indbakken, men kommer ikke længere tilbage for at minde dig om det.",
+      "start": "Det, der venter på dig, kommer tilbage fra tid til anden for at minde dig om det."
+    },
+    "compareKeep": "Samtalen fortsætter fra dette svar. De andre forbliver ét tryk væk, med pilene under din besked.",
+    "goal": {
+      "last": "Åbner den seneste anmodning, Bragnan lavede for dette mål.",
+      "pause": "Bragnan begynder ikke en ny runde, før du siger, at den skal fortsætte. Intet allerede udført går tabt.",
+      "resume": "Bragnan begynder den næste runde mod dette mål.",
+      "more": "Alle dens runder er brugt. Dette giver den {$goalTurns} mere, og hver enkelt koster som en anmodning.",
+      "stop": "Bragnan stopper med at arbejde mod dette mål for altid. Det, der er udført, bliver i dens samtale."
+    },
+    "task": {
+      "begin": "Bragnan arbejder på denne opgave af sig selv, som på en anmodning, og viser dig resultatet til læsning.",
+      "again": "Bragnan starter denne opgave forfra. Det koster som en ny anmodning.",
+      "notNow": "Bragnan begynder ikke denne opgave. Du kan overlade den til Bragnan senere.",
+      "stop": "Bragnan stopper med at arbejde på denne opgave. Opgaven bliver på din liste."
+    },
+    "tidy": {
+      "look": "Leder efter erindringer, der siger det samme, eller som er forbi, og foreslår, hvad der skal gøres. Intet ændres, før du svarer.",
+      "apart": "Begge erindringer forbliver, som de er, og du bliver ikke spurgt igen lige foreløbig.",
+      "keep": "Erindringen forbliver, som den er, og du bliver ikke spurgt igen lige foreløbig.",
+      "merge": "Én erindring med ordene ovenfor erstatter disse. Du kan skille den ad igen i {$tidyUndoDays} dage.",
+      "forget": "Bragnan glemmer denne erindring og bruger den ikke længere.",
+      "undo": "Erindringerne fra før kommer tilbage, hver som den var, i stedet for denne."
+    },
+    "health": {
+      "retry": "Bragnan var stoppet med at prøve af sig selv. Dette prøver én gang mere, nu.",
+      "leave": "Du kender til det og accepterer det: det tælles ikke længere som noget, der skal rettes. Det kommer tilbage, hvis det ændrer sig.",
+      "take": "Det tælles igen blandt det, der har brug for pleje.",
+      "diagnostics": "En fil at vedhæfte en anmodning om hjælp: version, indstillinger der er sat eller ej, og resultaterne af disse kontroller. Ingen adgangskode, ingen nøgle og ingen samtale i den.",
+      "vaultKeys": "Hver hemmelighed i boksen krypteres igen med den nyeste nøgle i baggrunden. Intet holder op med at virke imens."
+    },
+    "file": {
+      "takeTheirs": "Åbner den version, som den anden person eller enhed har gemt. Det, du har skrevet siden, gemmes ikke.",
+      "saveMine": "Det, du har skrevet, bliver den nyeste version. Deres forbliver i filens versioner.",
+      "makeNotes": "Forbereder en anmodning om noterne til denne optagelse. Du læser den, før du sender den."
+    },
+    "sortNow": "Anvender denne regel nu på de filer, der endnu ikke er i nogen mappe. Af sig selv sorterer den kun de filer, der kommer fra nu af.",
+    "draft": {
+      "install": "Installerer appen til dig alene, efter at du har set, hvad den må gøre.",
+      "publish": "Sender appen til katalogets bedømmere. Ingen andre kan installere den, før de accepterer den.",
+      "download": "En app-fil signeret af denne Bragnan, så den kan tilføjes til en anden.",
+      "push": "Sender den seneste revision til GitHub nu uden at vente på næste automatiske push.",
+      "anyway": "Tilføjer denne revision oven på det, der ændrede sig på GitHub. Filerne bliver dem fra kladden, og historikken beholder begge."
+    },
+    "pack": {
+      "fromFile": "Åbner en pakke, nogen har givet dig. Du læser, hvad den indeholder, og vælger, før noget tilføjes.",
+      "ask": "Forbereder en besked, så Bragnan spørger dig om de få ting, den har brug for, for at denne pakke er nyttig for dig.",
+      "remove": "Fjerner det, denne pakke tilføjede til din Bragnan."
+    },
+    "app": {
+      "block": "Stopper denne app med det samme for alle, selv mens den kører, og ingen kan installere den længere. Du kan ophæve det senere.",
+      "blockPublisher": "Stopper med det samme hver app, der er signeret af denne udgiver, for alle. Du kan ophæve det senere.",
+      "unblock": "Det, der var blokeret, kan installeres og bruges igen."
+    },
+    "example": {
+      "more": "Bragnan skriver flere eksempler som disse, som du kan læse. Det koster som en anmodning.",
+      "leaveOut": "Modellen lærer ikke af dette eksempel. Det bliver på listen, og du kan tage det tilbage.",
+      "takeBack": "Modellen lærer af dette eksempel igen."
+    },
+    "call": {
+      "ask": "Forbereder anmodningen med dette link. Bragnan spørger dig én gang mere, før den går ind i opkaldet.",
+      "keep": "Gemmer det, der blev sagt, i dine filer, nu hvor der er plads.",
+      "words": "Åbner filen med alt, hvad der blev sagt, ord for ord.",
+      "notes": "Åbner svaret, hvor Bragnan lavede noterne til dette opkald.",
+      "request": "Åbner anmodningen, hvor du bad Bragnan om at deltage."
+    },
+    "model": {
+      "makeDefault": "Svar bruger denne, medmindre en anden vælges til en besked eller i dine indstillinger.",
+      "test": "Spørger tjenesten om dens liste over modeller for at se, at adressen og nøglen virker.",
+      "replaceKey": "Giver en ny nøgle uden at miste indstillingerne. Den gamle glemmes.",
+      "addKey": "Til en server, der beder om en nøgle. Den gemmes i boksen og sendes kun til denne server."
+    },
+    "domain": {
+      "records": "Viser de linjer, der skal tilføjes der, hvor du købte domænet, så det fører hertil.",
+      "check": "Tjekker nu, om domænet fører hertil, uden at vente på det næste automatiske tjek.",
+      "platform": "Beder platformen, der kører Bragnan, om også at svare på denne adresse med sit certifikat.",
+      "mail": "E-mailadresser kan derefter slutte med dette domæne. Den næste skærm viser, hvad der skal tilføjes for det.",
+      "main": "Dette domæne bliver adressen på denne Bragnan, den i dens links og e-mails. Hvad det ændrer, vises først."
+    },
+    "storage": {
+      "test": "Skriver, læser og sletter en lille fil der for at se, at alt virker.",
+      "activate": "Nye filer gemmes der fra nu af. De, der allerede er her, flyttes ikke.",
+      "preview": "Tæller filerne, der skal kopieres, og deres størrelse. Intet er kopieret endnu.",
+      "switch": "Hver fil læses fra det nye lager fra nu af. De gamle kopier bliver, så du kan gå tilbage.",
+      "rollback": "Filer læses fra det gamle lager igen.",
+      "deleteSource": "Sletter det, der er tilbage i det gamle lager. Derefter kan du ikke længere gå tilbage."
+    },
+    "issuer": {
+      "allow": "Åbner udstederens websted, hvor du tillader Bragnan at lave kort.",
+      "check": "Spørger udstederen, om adgangen stadig virker. Der laves intet kort.",
+      "makeDefault": "Assistenten laver de næste kort hos denne udsteder."
+    },
+    "makeApp": "Forbereder en anmodning om at gøre dette program til en app, som du kan åbne igen. Du læser den, før du sender den.",
+    "github": {
+      "test": "Spørger GitHub, om appen til denne Bragnan stadig virker. Intet ændres der.",
+      "refresh": "Læser igen, hvilke repositories du gav adgang til på GitHub."
+    },
+    "wayOut": "Det, der går ud ad denne vej, forlader nu den valgte enhed med dens adresse på internettet. Den skal være tændt.",
+    "newCodes": "Giver dig nye koder til den dag, du mister din telefon. De gamle holder op med at virke.",
+    "newLink": "Laver endnu et link til denne invitation. Det, der blev sendt før, holder op med at virke.",
+    "briefNow": "Forbereder din briefing nu og sender den uden at vente på dens tid. Det koster det samme som den sædvanlige.",
+    "workshop": {
+      "reinstall": "Downloader og installerer igen alt på listen ovenfor. Dine filer bevares.",
+      "save": "Gemmer en kopi af værkstedet, som det er nu, så du kan vende tilbage til det senere."
+    },
+    "secret": {
+      "create": "Laver hemmeligheden, som den anden tjeneste føjer til sine kald for at bevise, at de kommer fra den. Den vises én gang.",
+      "rotate": "Laver en ny hemmelighed. Tjenesten, der kalder denne automatisering, skal have den: den gamle holder op med at virke."
+    },
+    "repair": "Bragnan finder ud af, hvorfor denne kørsel fejlede, og foreslår en reparation. Du godkender hver ændring.",
+    "antivirus": "Filer bliver undersøgt af et antivirusprogram, som du allerede har, på denne server eller en anden.",
+    "view": {
+      "reset": "Går tilbage til visningen, som den blev gemt. Rækkerne ændres ikke.",
+      "save": "Denne visning beholder filtrene, sorteringen og kolonnerne, som de er nu, for alle, der åbner tabellen.",
+      "saveAs": "Gemmer filtrene, sorteringen og kolonnerne, som de er nu, under et nyt navn ved siden af de andre visninger."
+    },
+    "address": {
+      "alias": "Endnu en adresse, der bringer sin mail til dig, for eksempel til shopping eller tilmeldinger.",
+      "temporary": "En adresse, der slutter af sig selv efter et stykke tid, som du kan give til et websted, du ikke stoler på."
+    },
+    "allAuto": "Tømmer felterne: hver grænse følger derefter serverens hukommelse og processorer. Gem for at anvende det.",
+    "bank": {
+      "allow": "Åbner din banks websted, hvor du tillader Bragnan at læse denne konto. Bragnan ser aldrig din adgangskode.",
+      "sync": "Læser de sidste posteringer nu uden at vente på den næste automatiske læsning."
+    },
+    "measure": "Lægger nu sammen, hvor meget plads hver del tager. Det kan tage et øjeblik.",
+    "vaultKeep": "Assistenten havde lagt den her til en tilmelding. Den bliver i din boks for altid.",
+    "api": {
+      "check": "Kalder tjenesten nu med den gemte nøgle for at se, at den stadig svarer. Intet ændres der.",
+      "read": "Åbner alt, hvad den ville have lov til at gøre, så du kan kontrollere eller rette det, før du accepterer."
+    },
+    "mailTest": "Logger ind på postkassen nu for at modtage og sende. Der sendes ingen besked.",
+    "browser": {
+      "take": "Du klikker og skriver selv på denne side, for eksempel for at logge ind. Bragnan venter imens.",
+      "giveBack": "Bragnan fortsætter fra siden, som du efterlader den."
+    },
+    "askModel": "Sender din besked igen til en model, der kan se på billeder.",
+    "checks": {
+      "try": "Kører programmet én gang på eksemplet ovenfor. Bragnan udfører ingen handling for det.",
+      "ask": "Forbereder en anmodning, som du færdiggør med dine egne ord. Bragnan skriver programmet ud fra den."
+    },
+    "feature": {
+      "there": "Fortæller dem, der spurgte, at den kan bruges nu.",
+      "accept": "Slår den til for alle her og fortæller dem, der spurgte."
+    },
+    "fingerprint": "Læser mærket, der identificerer denne server, så du kan sammenligne det med det, den viser på sin egen side.",
+    "skill": {
+      "refuse": "Færdigheden beholder sin nuværende tekst, og dette forslag forsvinder.",
+      "useNew": "Erstatter din version af denne færdighed med den nyere. Dine ændringer til den går tabt.",
+      "original": "Går tilbage til færdigheden, som den kom med Bragnan. Dine ændringer til den går tabt."
+    },
+    "server": {
+      "variables": "De værdier, dette program læser, når det starter, såsom en adresse eller en nøgle.",
+      "check": "Opretter forbindelse til denne server nu og læser listen over dens værktøjer igen."
+    },
+    "appBack": "Sætter versionen fra før tilbage. Det, den beder om at gøre, vises først.",
+    "directory": {
+      "replace": "Laver en ny nøgle til din virksomheds mappe. Den gamle holder op med at virke: giv den den nye.",
+      "revoke": "Mappen kan ikke længere oprette eller lukke konti her. Dem, den har oprettet, forbliver som de er.",
+      "make": "Laver den nøgle, som din virksomheds mappe bruger til at komme her. Den vises én gang."
+    },
+    "signIn": "Lader denne automatisering logge ind på ét websted af sig selv med et login fra din boks. Bragnan læser aldrig adgangskoden.",
+    "takeBack": "Bragnan spørger dig igen, før den gør dette.",
+    "automatic": "Tømmer felterne: Bragnan vælger derefter det, der passer til denne server.",
+    "askTurnOn": "Administratorerne modtager din anmodning med dit navn, og du får besked om deres svar.",
+    "run": {
+      "resume": "Anmodningen fortsætter fra det sted, hvor den stoppede.",
+      "resumeNow": "Denne anmodning lader en mere presserende komme først. Dette får den til at fortsætte nu, ved siden af den.",
+      "pause": "Bragnan stopper ved slutningen af det aktuelle trin og venter på, at du siger, hvornår den skal fortsætte."
+    },
+    "repairView": {
+      "assistant": "Sender Bragnan, hvad der gik galt, så den retter denne visning.",
+      "other": "Åbner skærmen, hvor dette repareres."
+    },
+    "tryBrowser": "Åbner en tom side i denne browser for at se, at den starter, og hvad webstederne ser af den."
+  },
   "selfCheck": {
     "title": "Tjek før svar",
     "hint": "Bragnan gennemgår sit svar punkt for punkt og retter det, før du ser det. Langsommere, og det koster mere.",

@@ -33,7 +33,7 @@ import { fieldErrors } from "@/lib/errors";
 import { MICROS, toMicros } from "@bragnan/client/money";
 import { DEFAULT_SIMPLE, fromRrule, toRrule, WEEKDAYS, type Simple, type Weekday } from "@/lib/schedule";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
-import { SubmitButton } from "../../Explain";
+import { SubmitButton, Explained } from "../../Explain";
 import { Card, useNotify } from "../ui";
 import { DateTimeField, TimeField } from "../../DateField";
 import { Select } from "../../Select";
@@ -755,6 +755,7 @@ export function SimpleBuilder({
 }
 
 function WebhookSecret({ automation: a }: { automation: Automation }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("automations.webhook");
   const notify = useNotify();
   const rotate = useRotateWebhookSecret();
@@ -768,22 +769,24 @@ function WebhookSecret({ automation: a }: { automation: Automation }) {
             {a.has_webhook_secret ? t("hasSecret") : t("noSecret")}
           </p>
         </div>
-        <Button
-          size="compact-sm"
-          variant="default"
-          leftSection={<IconKey size={14} aria-hidden="true" />}
-          loading={rotate.isPending}
-          onClick={async () => {
-            if (
-              a.has_webhook_secret &&
-              !(await confirmAction({ message: t("rotateConfirm"), confirmLabel: t("rotate") }))
-            )
-              return;
-            rotate.mutate(a.id, { onSuccess: setSecret, onError: notify.error });
-          }}
-        >
-          {a.has_webhook_secret ? t("rotate") : t("create")}
-        </Button>
+        <Explained info={tips(a.has_webhook_secret ? "secret.rotate" : "secret.create")}>
+          <Button
+            size="compact-sm"
+            variant="default"
+            leftSection={<IconKey size={14} aria-hidden="true" />}
+            loading={rotate.isPending}
+            onClick={async () => {
+              if (
+                a.has_webhook_secret &&
+                !(await confirmAction({ message: t("rotateConfirm"), confirmLabel: t("rotate") }))
+              )
+                return;
+              rotate.mutate(a.id, { onSuccess: setSecret, onError: notify.error });
+            }}
+          >
+            {a.has_webhook_secret ? t("rotate") : t("create")}
+          </Button>
+        </Explained>
       </div>
       {secret && (
         <Alert color="yellow" variant="light" title={t("shownOnce")}>

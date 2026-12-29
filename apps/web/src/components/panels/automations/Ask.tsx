@@ -107,6 +107,7 @@ function useAsk(a: Automation) {
 
 /** On an automation's page, above its settings: ask for a change, or for what just failed to be repaired. */
 export function AskBar({ automation: a }: { automation: Automation }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("automations.ask");
   const tt = useTranslations("automations.trouble");
   const go = useUi((s) => s.go);
@@ -149,7 +150,7 @@ export function AskBar({ automation: a }: { automation: Automation }) {
           {t("failedAbout")}
         </p>
         <div className="flex flex-wrap gap-2">
-          <DisabledReason reason={reason}>
+          <DisabledReason info={tips("repair")} reason={reason}>
             <Button
               size="compact-sm"
               leftSection={<IconTool size={14} aria-hidden="true" />}

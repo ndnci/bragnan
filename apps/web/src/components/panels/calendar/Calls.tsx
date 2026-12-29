@@ -15,7 +15,7 @@ import {
 import { errorMessage } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
-import { DisabledReason, InfoBadge } from "../../Explain";
+import { DisabledReason, InfoBadge, Explained } from "../../Explain";
 import { Notice } from "../../Notice";
 import { OpenOption } from "../OptionsSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
@@ -63,6 +63,7 @@ function stateOf(c: Call): keyof typeof COLORS {
 
 /** Calendar → Calls (ADR-0222): the video calls Bragnan joins to make the notes. */
 export function Calls() {
+  const tips = useTranslations("tips");
   const t = useTranslations("calls");
   const tc = useTranslations();
   const { data, error } = useAttendedCalls();
@@ -98,7 +99,7 @@ export function Calls() {
               value={link}
               onChange={(e) => setLink(e.currentTarget.value)}
             />
-            <DisabledReason reason={why}>
+            <DisabledReason info={tips("call.ask")} reason={why}>
               <Button
                 type="submit"
                 disabled={!!why}
@@ -129,6 +130,7 @@ export function Calls() {
 }
 
 function CallRow({ call: c }: { call: Call }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("calls");
   const format = useFormatter();
   const go = useUi((s) => s.go);
@@ -192,23 +194,29 @@ function CallRow({ call: c }: { call: Call }) {
           </Button>
         )}
         {c.unkept && (
-          <Button size="xs" loading={keep.isPending} onClick={() => keep.mutate(c.id, failed)}>
-            {t("keep")}
-          </Button>
+          <Explained info={tips("call.keep")}>
+            <Button size="xs" loading={keep.isPending} onClick={() => keep.mutate(c.id, failed)}>
+              {t("keep")}
+            </Button>
+          </Explained>
         )}
         {c.file_id && (
-          <Button size="xs" variant="default" onClick={() => openFile(c.file_id!)}>
-            {t("words")}
-          </Button>
+          <Explained info={tips("call.words")}>
+            <Button size="xs" variant="default" onClick={() => openFile(c.file_id!)}>
+              {t("words")}
+            </Button>
+          </Explained>
         )}
         {(c.notes_run_id ?? c.run_id) && (
-          <Button
-            size="xs"
-            variant={c.notes_run_id ? "filled" : "default"}
-            onClick={() => go({ panel: null, request: (c.notes_run_id ?? c.run_id)! })}
-          >
-            {t(c.notes_run_id ? "notes" : "request")}
-          </Button>
+          <Explained info={tips(c.notes_run_id ? "call.notes" : "call.request")}>
+            <Button
+              size="xs"
+              variant={c.notes_run_id ? "filled" : "default"}
+              onClick={() => go({ panel: null, request: (c.notes_run_id ?? c.run_id)! })}
+            >
+              {t(c.notes_run_id ? "notes" : "request")}
+            </Button>
+          </Explained>
         )}
         {c.state === "over" && (
           <Button

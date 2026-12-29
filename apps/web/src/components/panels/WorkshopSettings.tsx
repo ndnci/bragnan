@@ -29,7 +29,7 @@ import {
 } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { useUi } from "@/lib/store";
-import { GuideLink } from "../Explain";
+import { GuideLink, Explained } from "../Explain";
 import { useSizes } from "./localModels/Rating";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
@@ -40,6 +40,7 @@ const EMPTY_HOME = 1024 * 1024;
 
 /** My Bragnan → Workshop (ADR-0090): the software the assistant installed, and what to do with it. */
 export function WorkshopSettings() {
+  const tips = useTranslations("tips");
   const t = useTranslations("workshop");
   const tAll = useTranslations();
   const workshop = useWorkshop();
@@ -85,9 +86,11 @@ export function WorkshopSettings() {
             <Alert color="yellow" title={t("lost")}>
               <div className="flex flex-col items-start gap-2 text-xs">
                 {t("lostHow")}
-                <Button size="compact-sm" disabled={busy} onClick={() => work({ action: "reinstall" })}>
-                  {t("reinstall")}
-                </Button>
+                <Explained info={tips("workshop.reinstall")}>
+                  <Button size="compact-sm" disabled={busy} onClick={() => work({ action: "reinstall" })}>
+                    {t("reinstall")}
+                  </Button>
+                </Explained>
               </div>
             </Alert>
           )}
@@ -122,15 +125,17 @@ export function WorkshopSettings() {
           title={t("snapshots")}
           intro={t("snapshotsIntro")}
           actions={
-            <Button
-              size="compact-sm"
-              variant="default"
-              disabled={busy}
-              leftSection={<IconDeviceFloppy size={14} aria-hidden="true" />}
-              onClick={() => work({ action: "snapshot" })}
-            >
-              {t("save")}
-            </Button>
+            <Explained info={tips("workshop.save")}>
+              <Button
+                size="compact-sm"
+                variant="default"
+                disabled={busy}
+                leftSection={<IconDeviceFloppy size={14} aria-hidden="true" />}
+                onClick={() => work({ action: "snapshot" })}
+              >
+                {t("save")}
+              </Button>
+            </Explained>
           }
         >
           {space.data && space.data.snapshots.length === 0 && <Empty>{t("noSnapshot")}</Empty>}

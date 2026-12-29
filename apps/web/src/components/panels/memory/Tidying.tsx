@@ -7,13 +7,14 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useAnswerTidying, useLookOverMemory, useTidying, useUndoTidying } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { InfoBadge } from "../../Explain";
+import { InfoBadge, Explained } from "../../Explain";
 import { Card, Empty, useNotify } from "../ui";
 
 type Proposal = Schemas["MemoryTidy"];
 
 /** What Bragnan proposes to put together or to forget (ADR-0191), above the memories. */
 export function Tidying() {
+  const tips = useTranslations("tips");
   const t = useTranslations("memory.tidy");
   const tidying = useTidying();
   const look = useLookOverMemory();
@@ -31,15 +32,17 @@ export function Tidying() {
       intro={waiting.length > 0 ? t("intro") : done.length > 0 ? t("introDone") : undefined}
       actions={
         data.on && (
-          <Button
-            size="compact-sm"
-            variant="default"
-            leftSection={<IconSparkles size={14} aria-hidden="true" />}
-            loading={look.isPending || data.looking}
-            onClick={() => look.mutate(undefined, { onError: notify.error })}
-          >
-            {t("look")}
-          </Button>
+          <Explained info={tips("tidy.look")}>
+            <Button
+              size="compact-sm"
+              variant="default"
+              leftSection={<IconSparkles size={14} aria-hidden="true" />}
+              loading={look.isPending || data.looking}
+              onClick={() => look.mutate(undefined, { onError: notify.error })}
+            >
+              {t("look")}
+            </Button>
+          </Explained>
         )
       }
     >
@@ -84,6 +87,7 @@ function Said({ proposal: p }: { proposal: Proposal }) {
 }
 
 function Waiting({ proposal: p }: { proposal: Proposal }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("memory.tidy");
   const tc = useTranslations();
   const answer = useAnswerTidying();
@@ -118,23 +122,28 @@ function Waiting({ proposal: p }: { proposal: Proposal }) {
         />
       )}
       <div className="flex flex-wrap justify-end gap-2">
-        <Button size="compact-sm" variant="default" disabled={answer.isPending} onClick={() => say(false)}>
-          {t(merge ? "apart" : "keep")}
-        </Button>
-        <Button
-          size="compact-sm"
-          color={merge ? undefined : "red"}
-          loading={answer.isPending}
-          onClick={() => say(true)}
-        >
-          {t(merge ? "merge" : "forget")}
-        </Button>
+        <Explained info={tips(merge ? "tidy.apart" : "tidy.keep")}>
+          <Button size="compact-sm" variant="default" disabled={answer.isPending} onClick={() => say(false)}>
+            {t(merge ? "apart" : "keep")}
+          </Button>
+        </Explained>
+        <Explained info={tips(merge ? "tidy.merge" : "tidy.forget")}>
+          <Button
+            size="compact-sm"
+            color={merge ? undefined : "red"}
+            loading={answer.isPending}
+            onClick={() => say(true)}
+          >
+            {t(merge ? "merge" : "forget")}
+          </Button>
+        </Explained>
       </div>
     </li>
   );
 }
 
 function Done({ proposal: p }: { proposal: Proposal }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("memory.tidy");
   const undo = useUndoTidying();
   const notify = useNotify();
@@ -149,16 +158,18 @@ function Done({ proposal: p }: { proposal: Proposal }) {
       </div>
       <Said proposal={p} />
       <div className="flex justify-end">
-        <Button
-          size="compact-xs"
-          variant="default"
-          loading={undo.isPending}
-          onClick={() =>
-            undo.mutate(p.id, { onError: notify.error, onSuccess: () => notify.saved(t("undone")) })
-          }
-        >
-          {t("undo")}
-        </Button>
+        <Explained info={tips("tidy.undo")}>
+          <Button
+            size="compact-xs"
+            variant="default"
+            loading={undo.isPending}
+            onClick={() =>
+              undo.mutate(p.id, { onError: notify.error, onSuccess: () => notify.saved(t("undone")) })
+            }
+          >
+            {t("undo")}
+          </Button>
+        </Explained>
       </div>
     </li>
   );

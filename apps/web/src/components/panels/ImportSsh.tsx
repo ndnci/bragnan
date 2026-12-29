@@ -36,7 +36,7 @@ import { errorMessage, fieldErrors, saidHere } from "@/lib/errors";
 import { useSure } from "@/lib/useSure";
 import { useUi } from "@/lib/store";
 import { ServiceMark } from "../BrandLogo";
-import { DisabledReason } from "../Explain";
+import { DisabledReason, Explained } from "../Explain";
 import { ASSISTANT } from "./agentImport/LookedAt";
 import { OpenOption } from "./OptionsSettings";
 import { ListSkeleton } from "./ui";
@@ -309,6 +309,7 @@ function Steps({
   onFetched: (item: AgentImport) => void;
   onAsk: () => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("agentImports.ssh");
   const offered = useOffered(ASSISTANT);
   const openRequest = useUi((s) => s.openRequest);
@@ -402,15 +403,17 @@ function Steps({
       </Step>
       <Step n={2} title={t("verify.title")}>
         <p className="m-0 text-xs text-muted">{t("verify.intro")}</p>
-        <Button
-          size="xs"
-          variant="default"
-          className="self-start"
-          loading={hostKey.isPending}
-          onClick={check}
-        >
-          {t("verify.check")}
-        </Button>
+        <Explained info={tips("fingerprint")}>
+          <Button
+            size="xs"
+            variant="default"
+            className="self-start"
+            loading={hostKey.isPending}
+            onClick={check}
+          >
+            {t("verify.check")}
+          </Button>
+        </Explained>
         {key && (
           <>
             <div className="flex flex-col gap-1 rounded-lg border border-line bg-surface px-3 py-2">

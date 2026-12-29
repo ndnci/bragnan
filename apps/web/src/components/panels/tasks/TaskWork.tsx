@@ -10,6 +10,7 @@ import { useTasksAlone } from "@/lib/preferences";
 import { useUi } from "@/lib/store";
 import { useNotify } from "../ui";
 import { WorkBadge } from "./meta";
+import { Explained } from "../../Explain";
 
 type Detail = Schemas["TaskDetail"];
 
@@ -26,6 +27,7 @@ export function useBegunAlone(): boolean {
 
 /** Where Bragnan stands with a task it does by itself (ADR-0163), and what the person can do about it. */
 export function TaskWork({ detail: d }: { detail: Detail }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("tasks.alone");
   const me = useMe();
   const people = useAssignables();
@@ -92,19 +94,23 @@ export function TaskWork({ detail: d }: { detail: Detail }) {
             </Button>
           )}
           {(state === "waiting" || work?.state === "working") && (
-            <Button
-              size="xs"
-              variant="default"
-              loading={stop.isPending}
-              onClick={() => stop.mutate(d.id, { onError: notify.error })}
-            >
-              {state === "waiting" ? t("notNow") : t("stop")}
-            </Button>
+            <Explained info={tips(state === "waiting" ? "task.notNow" : "task.stop")}>
+              <Button
+                size="xs"
+                variant="default"
+                loading={stop.isPending}
+                onClick={() => stop.mutate(d.id, { onError: notify.error })}
+              >
+                {state === "waiting" ? t("notNow") : t("stop")}
+              </Button>
+            </Explained>
           )}
           {possible && (!work || ["review", "failed", "stopped"].includes(work.state)) && (
-            <Button size="xs" variant="default" loading={start.isPending} onClick={() => begin(!!request)}>
-              {t(state === "review" ? "again" : state === "failed" ? "retry" : "begin")}
-            </Button>
+            <Explained info={tips(state === "review" || state === "failed" ? "task.again" : "task.begin")}>
+              <Button size="xs" variant="default" loading={start.isPending} onClick={() => begin(!!request)}>
+                {t(state === "review" ? "again" : state === "failed" ? "retry" : "begin")}
+              </Button>
+            </Explained>
           )}
           {state === "review" && !d.blocked && (
             <Button

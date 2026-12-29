@@ -56,7 +56,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import type { Option, OptionGroup } from "@/lib/options";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
-import { InfoBadge } from "../Explain";
+import { InfoBadge, Explained } from "../Explain";
 import { HeaderRows } from "./apis/HeaderRows";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
@@ -179,6 +179,7 @@ function Mark({ setup, name }: { setup: ApiSetup; name: string }) {
 }
 
 function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("apis");
   const ago = useRelativeTime();
   const notify = useNotify();
@@ -282,16 +283,18 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
           >
             {t("edit")}
           </Button>
-          <Button
-            size="compact-sm"
-            variant="default"
-            leftSection={<IconRefresh size={14} aria-hidden="true" />}
-            loading={check.isPending}
-            aria-label={t("checkOf", { name: c.name })}
-            onClick={verify}
-          >
-            {t("check")}
-          </Button>
+          <Explained info={tips("api.check")}>
+            <Button
+              size="compact-sm"
+              variant="default"
+              leftSection={<IconRefresh size={14} aria-hidden="true" />}
+              loading={check.isPending}
+              aria-label={t("checkOf", { name: c.name })}
+              onClick={verify}
+            >
+              {t("check")}
+            </Button>
+          </Explained>
           <Tooltip label={t("remove", { name: c.name })}>
             <Button
               size="compact-sm"
@@ -1142,6 +1145,7 @@ const wrongAddress = (errs: Record<string, string>) => errs.base_url ?? errs.add
  * here, only when one is missing; everything else it proposes is one button away.
  */
 function ProposalRow({ connection: c }: { connection: ApiConnection }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("apis");
   const locale = useLocale();
   const notify = useNotify();
@@ -1223,9 +1227,11 @@ function ProposalRow({ connection: c }: { connection: ApiConnection }) {
           <Button type="submit" size="compact-sm" loading={approve.isPending} disabled={decline.isPending}>
             {t("proposed.accept")}
           </Button>
-          <Button size="compact-sm" variant="light" onClick={() => setReading(true)}>
-            {t("proposed.read")}
-          </Button>
+          <Explained info={tips("api.read")}>
+            <Button size="compact-sm" variant="light" onClick={() => setReading(true)}>
+              {t("proposed.read")}
+            </Button>
+          </Explained>
           <Button
             size="compact-sm"
             variant="default"

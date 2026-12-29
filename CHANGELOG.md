@@ -15,6 +15,10 @@ its Conventional Commits.
   your answer" leads back to it.
 - **Fixed:** when a request stopped before its end, the phone app did not show the answers it offers to go on. They are buttons there too now.
 
+### Understanding what a button does
+- **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More
+  than a hundred of them, from memory to domains, storage, models and goals.
+
 ### Your assistant's browser
 - **Give a page a file while you drive.** When a site asks for a photo, a video or a document, the live view says which site wants it, and you choose it on your
   device or in your Files, 1 GB at most. It goes to that site, and is kept nowhere else. ([The browser](https://github.com/ndnci/bragnan/blob/main/docs/operations/sandbox.md))

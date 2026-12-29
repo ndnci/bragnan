@@ -171,6 +171,10 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
 17. **Migrations** (ADR-0229): one that a version published is never changed, renamed or removed: instances that ran it would not start any
     more. A new one has a number after all the published ones, whatever number was reserved for it, or an instance that is updated runs
     it in another order than a new one. `scripts/check-migrations.sh` checks both, and `scripts/test-update.sh` updates a real older version.
+18. **Buttons**: a button whose name leaves a question says on hover, focus or touch what it does, what changes and what it costs,
+    in one or two sentences: `Explained`, or `info` on its `DisabledReason` (`apps/web/src/components/Explain.tsx`), from `tips` in the
+    catalogs. `apps/web/src/lib/explained.test.ts` refuses a new one without it; `plainButtons.ts` holds the words that are enough by
+    themselves ("Cancel", "Add a table"), never one added there to go faster.
 
 ## Disk space
 

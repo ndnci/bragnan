@@ -19,6 +19,7 @@ import { errorMessage } from "@/lib/errors";
 import { keyFor, piecesOf } from "@/lib/liveBrowser";
 import { useUi } from "@/lib/store";
 import { useHoldsEscape } from "./FormModal";
+import { Explained } from "./Explain";
 import { type AskedFiles, LiveFiles, useGiveFiles } from "./LiveFiles";
 import { Notice } from "./Notice";
 
@@ -48,6 +49,7 @@ export function LiveBrowser({
   /** What the assistant asked the person to do, when it handed the browser over. */
   reason?: string;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("live");
   const tc = useTranslations();
   const format = useFormatter();
@@ -236,15 +238,17 @@ export function LiveBrowser({
               {frame?.url && <span className="ms-2 break-all">{frame.url}</span>}
             </p>
             {open && !blank && (
-              <Button
-                size="compact-sm"
-                variant={mine ? "default" : "filled"}
-                leftSection={mine ? <IconHandOff size={16} /> : <IconHandFinger size={16} />}
-                loading={control.isPending}
-                onClick={() => take(!mine)}
-              >
-                {mine ? t("giveBack") : t("take")}
-              </Button>
+              <Explained info={tips(mine ? "browser.giveBack" : "browser.take")}>
+                <Button
+                  size="compact-sm"
+                  variant={mine ? "default" : "filled"}
+                  leftSection={mine ? <IconHandOff size={16} /> : <IconHandFinger size={16} />}
+                  loading={control.isPending}
+                  onClick={() => take(!mine)}
+                >
+                  {mine ? t("giveBack") : t("take")}
+                </Button>
+              </Explained>
             )}
           </div>
           <p className="m-0 text-xs text-muted" aria-live="polite" data-testid="live-status">
