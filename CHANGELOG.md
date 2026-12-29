@@ -6,6 +6,17 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Shorter menus, and features you choose
+- **The menus are much shorter.** What goes together is now one entry with pages of its own, for example storage and online drives. My Bragnan goes from 31 entries to 18, and
+  Administration from 27 to 12. Every link you kept still works.
+- **What is off is no longer in the menus.** Training, GitHub, local models, science kits, ways out, virtual cards, single sign-on and roles of your
+  own each have a switch in **Administration → Features**, and are off on a new instance. If you already use one, it stays on.
+- **My Bragnan has a Features page too.** Everybody sees what this Bragnan can do, hides what they do not use from their own menus, and asks
+  the administrators to turn something on or off, with a reason.
+  ([Features](https://github.com/ndnci/bragnan/blob/main/docs/guide/choosing-features.md))
+- **Search with Bragnan.** You do not know what a thing is called? In the search (Ctrl K), say it in your own words: Bragnan looks in the screens, the settings
+  and what you have, and gives you links.
+
 ### Bragnan on your own computer
 - **The documentation says how to install Bragnan on a PC**: one page each for Windows, macOS and Linux beside the one for a server, with what is included or not,
   and what happens when the computer sleeps. ([Installing](https://github.com/ndnci/bragnan/blob/main/docs/operations/install.md))

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { lettersOf, packed, radiusOf } from "./bubbles";
-import { fittingRequests, sameWords, topicsOf, type RequestTopic } from "./requests";
+import { fittingRequests, foundPlaces, sameWords, topicsOf, type RequestTopic } from "./requests";
 
 const id = (n: number) => `01a29e7e-e901-7432-8cfb-b9963${String(n).padStart(7, "0")}`;
 
@@ -23,6 +23,27 @@ describe("what the assistant found", () => {
   it("keeps words that are no result, and never a link to somewhere else", () => {
     expect(fittingRequests("Nothing fits.")).toEqual({ found: [], rest: "Nothing fits." });
     expect(fittingRequests("- [x](https://example.org/requests/1): no").found).toEqual([]);
+  });
+});
+
+describe("what the assistant found anywhere", () => {
+  it("reads the addresses of the app, once each, and none that it does not have", () => {
+    const text = [
+      "- [Notifications](/account/notifications): the hours when nothing is sent.",
+      `- [Winter tyres](/requests/${id(1)}): you asked which ones to buy.`,
+      "- [Notifications](/account/notifications): again",
+      "- [Elsewhere](https://example.org/files): no",
+      "- [Elsewhere too](//example.org): no",
+      "- [Nowhere](/no-such-screen): no",
+      "- [Half a ti",
+    ].join("\n");
+    const { found, rest } = foundPlaces(text);
+    expect(found.map((f) => [f.to, f.title, f.why])).toEqual([
+      ["/account/notifications", "Notifications", "the hours when nothing is sent."],
+      [`/requests/${id(1)}`, "Winter tyres", "you asked which ones to buy."],
+    ]);
+    expect(rest).toBe("");
+    expect(foundPlaces("Nothing fits.")).toEqual({ found: [], rest: "Nothing fits." });
   });
 });
 

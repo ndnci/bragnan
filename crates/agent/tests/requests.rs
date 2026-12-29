@@ -299,7 +299,7 @@ async fn the_assistant_looks_for_a_request_and_leaves_nothing() {
     .join(" ");
     let finding = StartRun {
         private: Some(Private::WithMemory),
-        finding: true,
+        finding: Some(bragnan_agent::requests::Finding::Requests),
         ..Default::default()
     };
     let run = ask(&db, ada, &text, finding).await;
@@ -347,6 +347,25 @@ async fn the_assistant_looks_for_a_request_and_leaves_nothing() {
     );
     let mut tx = db.scoped(ada).await.unwrap();
     assert!(private::kept(&mut tx).await.unwrap().is_empty());
+}
+
+#[test]
+fn a_search_of_everything_has_tools_that_exist_and_only_read() {
+    use bragnan_agent::requests::Finding;
+    use bragnan_agent::tools::{Effect, Risk};
+    let all = Registry::builtin();
+    for finding in [Finding::Requests, Finding::Everywhere] {
+        assert_eq!(Finding::of(Some(finding.purpose())), Some(finding));
+        for name in finding.tools() {
+            let tool = all.get(name).unwrap_or_else(|| panic!("no tool {name}"));
+            assert_eq!(
+                (tool.def().effect, tool.def().risk),
+                (Effect::Read, Risk::Low),
+                "{name}"
+            );
+        }
+    }
+    assert_eq!(Finding::of(None), None);
 }
 
 #[tokio::test]

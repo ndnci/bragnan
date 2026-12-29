@@ -41,6 +41,12 @@ describe("the addresses of the app", () => {
       expect(routeOf(pathOf({ panel, section: id })), id).toEqual({ panel, section: id });
   });
 
+  it("go on opening a view that moved to another section", () => {
+    const route = routeOf("/account/general/layouts-phone");
+    expect(route).toEqual({ panel: "account", section: "home", view: "layouts-phone" });
+    expect(pathOf(route!)).toBe("/account/home/layouts-phone");
+  });
+
   it("keep the list of tasks beside the view", () => {
     expect(routeOf(`/tasks/board?list=${ID}`)).toEqual({ panel: "tasks", view: "board", list: ID });
     expect(pathOf({ panel: "tasks", view: "board", list: "inbox" })).toBe("/tasks/board?list=inbox");

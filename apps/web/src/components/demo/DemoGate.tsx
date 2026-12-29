@@ -30,6 +30,8 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { missingFormats } from "@/i18n/browser-formats";
 import { ADMINISTRATION, CAPABILITIES } from "@/lib/capabilities";
+import { messageStrings } from "@/lib/search";
+import { settingsTabs } from "@/lib/settingsTabs";
 import { Hosts } from "../Hosts";
 import { DemoBanner } from "./DemoBanner";
 
@@ -41,7 +43,11 @@ type Said = {
   demo: DemoTexts & { unknownReply: string };
   errors: { demo: string };
   common: { close: string };
-  settings: { layout: { hints: Record<string, string>; phone: { hints: Record<string, string> } } };
+  settings: {
+    layout: { hints: Record<string, string>; phone: { hints: Record<string, string> } };
+    tabs: Record<string, string>;
+  };
+  search: { in: Record<"account" | "admin", string> };
 };
 
 /** What the fictional account holds, in one language (packages/i18n/messages/demo). */
@@ -134,6 +140,15 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
             return Object.entries(screen === "phone" ? phone.hints : hints).map(([id, text]) => ({
               id,
               text,
+            }));
+          },
+          places: () => {
+            const { settings, search } = said.current;
+            return settingsTabs.map(({ id, panel, search: about }) => ({
+              to: `/${panel}/${id}`,
+              title: settings.tabs[id] ?? id,
+              about: search.in[panel],
+              text: `${settings.tabs[id]} ${messageStrings(said.current, about)}`,
             }));
           },
           recordedRequest: (text) => inLanguage(text, said.current.demo, source.demo),

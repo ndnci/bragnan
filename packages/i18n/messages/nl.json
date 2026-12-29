@@ -360,7 +360,11 @@
       "waysOut": "Internetuitgangen",
       "sharedWaysOut": "Internetuitgangen",
       "support": "Ondersteuning",
-      "brief": "Ochtendbriefing"
+      "brief": "Ochtendbriefing",
+      "home": "Startscherm",
+      "offered": "Functies",
+      "overview": "Overzicht",
+      "directory": "Bedrijvengids"
     },
     "appearance": "Weergave",
     "theme": "Thema",
@@ -970,7 +974,8 @@
     "sections": {
       "all": "Alle secties",
       "search": "Een instelling zoeken",
-      "none": "Geen overeenkomende instelling."
+      "none": "Geen overeenkomende instelling.",
+      "trail": "Waar je bent"
     },
     "sandbox": {
       "title": "Code sandbox",
@@ -1159,8 +1164,10 @@
       "accounts": "Personen en regels",
       "intelligence": "Intelligentie",
       "integrations": "Integraties",
-      "addresses": "Domeinen en e-mail",
-      "server": "Server"
+      "server": "Server",
+      "data": "Je gegevens",
+      "help": "Hulp",
+      "rules": "Regels"
     },
     "scope": {
       "account": {
@@ -1486,6 +1493,30 @@
     "stepsOpen": {
       "label": "Stappen boven de antwoorden",
       "help": "Wat Bragnan voor een verzoek deed, blijft uitgevouden bovenaan het antwoord staan zodra het klaar is."
+    },
+    "pages": {
+      "profile": "Profiel en startscherm",
+      "security": "Beveiliging en apparaten",
+      "models": "Modellen en stem",
+      "workshop": "Werkplaats en training",
+      "mine": "Mijn accounts",
+      "notifications": "Chats en meldingen",
+      "apis": "API's en andere apps",
+      "storage": "Opslag en online opslag",
+      "import": "Importeren en back-ups",
+      "members": "Leden en rollen",
+      "limits": "Alle limieten",
+      "intelligence": "Modellen en geheugen",
+      "apps": "Apps en kits",
+      "services": "Diensten en chat-apps",
+      "domains": "Domeinen en e-mail",
+      "server": "Server en netwerk"
+    },
+    "off": {
+      "title": "{name} is hier uitgeschakeld",
+      "body": "Deze Bragnan kan het, maar niemand heeft het ingeschakeld. Je kunt erom vragen bij Functies en uitleggen waarom je het nodig hebt.",
+      "admin": "Niemand heeft het nog ingeschakeld op deze Bragnan. Je kunt het doen bij Functies.",
+      "open": "Functies openen"
     }
   },
   "subscription": {
@@ -5512,7 +5543,16 @@
       "account": "Mijn Bragnan",
       "admin": "Beheer"
     },
-    "topic": "Onderwerp: {title}"
+    "topic": "Onderwerp: {title}",
+    "ask": {
+      "label": "Zoeken met Bragnan",
+      "words": "“{words}” zoeken met Bragnan",
+      "about": "Weet je niet hoe het heet? Zeg het in je eigen woorden, zoals “geen berichten 's nachts”. Bragnan kijkt in de schermen, de instellingen en wat je hier hebt. Het gebruikt je model, zoals bij elk ander verzoek.",
+      "off": "Er is nog geen model verbonden, dus Bragnan kan niet voor je zoeken. De resultaten hierboven hebben er geen nodig.",
+      "found": "Gevonden door Bragnan",
+      "working": "Bragnan kijkt overal…",
+      "none": "Bragnan heeft niets gevonden dat past."
+    }
   },
   "activity": {
     "search": "Zoek uitvoeringen",
@@ -11477,7 +11517,22 @@
     "roleGiven": "{name} heeft nu de rol {role}.",
     "sameRole": "Kies eerst een andere rol.",
     "notYourRole": "Je kunt je eigen rol niet wijzigen.",
-    "aboveYou": "Deze persoon mag meer dan jij: iemand met dezelfde of een hogere rol moet het doen."
+    "aboveYou": "Deze persoon mag meer dan jij: iemand met dezelfde of een hogere rol moet het doen.",
+    "overview": {
+      "title": "Wat je hebt verbonden",
+      "intro": "Bragnan gebruikt alleen wat je hier verbindt, en niemand anders ziet het. Kies een soort account om er een toe te voegen, te wijzigen of te verwijderen.",
+      "count": "{count, plural, one {# verbonden} other {# verbonden}}",
+      "about": {
+        "email": "Je berichten lezen, sorteren en schrijven",
+        "addresses": "Je eigen e-mailadressen hier",
+        "calendars": "Bekijk en plan je afspraken",
+        "contacts": "Vind het adres van iemand",
+        "github": "Lees en wijzig code",
+        "bank": "Lees je saldo's en betalingen",
+        "healthData": "Stappen, slaap, hartslag en meer",
+        "connections": "Elke aanmelding bij een andere dienst die Bragnan bewaart"
+      }
+    }
   },
   "directory": {
     "title": "Bedrijfsdirectory",
@@ -14147,6 +14202,72 @@
         "about": "Mensen kunnen agenten toevoegen die elders draaien en A2A spreken, het open protocol tussen agenten. De assistent stelt ze vragen of geeft ze werk, en vraagt de persoon voordat er iets wordt verzonden. Wat een agent antwoordt, wordt nooit als een opdracht beschouwd.",
         "value_on": "Aan: mensen kunnen agenten buiten toevoegen",
         "value_off": "Uit: niemand kan er een toevoegen, en eerder toegevoegde worden niet gebruikt"
+      },
+      "feature_computers": {
+        "name": "Mijn computers",
+        "about": "Mensen verbinden hun eigen computers, en Bragnan leest daar bestanden, wijzigt ze en start programma's, nadat het aan hen is gevraagd. Uit: geen computer wordt bereikt.",
+        "value_on": "Aan: mensen mogen hun computers verbinden",
+        "value_off": "Uit: geen computer is verbonden of wordt bereikt"
+      },
+      "feature_chats": {
+        "name": "Chat-apps",
+        "about": "Mensen praten met Bragnan via WhatsApp, Telegram, Discord en andere apps, zodra je deze apps instelt, en krijgen daar dingen te horen. Uit: daar krijgt niemand antwoord.",
+        "value_on": "Aan: mensen mogen met Bragnan praten via een chat-app",
+        "value_off": "Uit: er wordt niets gelezen of verzonden in een chat-app"
+      },
+      "feature_drives": {
+        "name": "Online opslag",
+        "about": "Mensen koppelen hun Google Drive, OneDrive, Dropbox en andere diensten, en Bragnan zoekt, leest en plaatst bestanden daar. Iedereen koppelt de eigen opslag.",
+        "value_on": "Aan: mensen mogen hun online opslag koppelen",
+        "value_off": "Uit: er wordt geen online opslag gekoppeld of gelezen"
+      },
+      "feature_ways_out": {
+        "name": "Uitwegen",
+        "about": "Bragnan bereikt sommige sites vanaf een ander adres dan dat van de server: een VPN, een proxy of een thuisnetwerk. Handig wanneer sites servers weigeren.",
+        "value_on": "Aan: mensen mogen hun eigen uitwegen toevoegen",
+        "value_off": "Uit: alles vertrekt vanaf het adres van de server"
+      },
+      "feature_local_models": {
+        "name": "Modellen op deze server",
+        "about": "Modellen draaien op je eigen hardware: wat mensen schrijven verlaat die nooit. Het vraagt geheugen en een deel van de server om te installeren.",
+        "value_on": "Aan: het scherm ervan staat in Beheer",
+        "value_off": "Uit: alleen de modellen van online diensten worden gebruikt"
+      },
+      "feature_science_kits": {
+        "name": "Wetenschapskits",
+        "about": "Software voor berekening, statistiek, chemie, kaarten en meer, klaar in ieders werkplaats. Elke kit neemt ruimte in op de schijf.",
+        "value_on": "Aan: kits kunnen worden geïnstalleerd",
+        "value_off": "Uit: er wordt geen kit aangeboden"
+      },
+      "feature_training": {
+        "name": "Training",
+        "about": "Mensen trainen hun eigen kleine modellen, op een tabel om een getal te voorspellen, of op voorbeelden om een taak aan te leren. Het vraagt veel van de server.",
+        "value_on": "Aan: mensen mogen modellen trainen",
+        "value_off": "Uit: niemand traint een model"
+      },
+      "feature_github": {
+        "name": "GitHub",
+        "about": "Bragnan leest de code-repositories die mensen toestaan, geeft commentaar en stelt wijzigingen voor die zij moeten goedkeuren.",
+        "value_on": "Aan: mensen mogen GitHub koppelen",
+        "value_off": "Uit: GitHub is niet gekoppeld"
+      },
+      "feature_virtual_cards": {
+        "name": "Virtuele kaarten",
+        "about": "Voor een betaling maakt Bragnan een kaart met een limiet aan bij de bank of dienst die iemand heeft gekoppeld. Die persoon keurt elke kaart goed.",
+        "value_on": "Aan: mensen mogen een kaartdienst koppelen",
+        "value_off": "Uit: er wordt geen kaart gemaakt"
+      },
+      "feature_single_sign_on": {
+        "name": "Single sign-on",
+        "about": "Mensen melden zich aan met het account van hun bedrijf of school, in plaats van een wachtwoord dat hier wordt bewaard. Je koppelt de dienst die hen kent.",
+        "value_on": "Aan: het scherm ervan staat in Beheer",
+        "value_off": "Uit: mensen melden zich aan met hun wachtwoord of een passkey"
+      },
+      "feature_custom_roles": {
+        "name": "Eigen rollen",
+        "about": "Zes rollen komen mee met Bragnan, van eigenaar tot gast. Hiermee maak je andere rollen en kies je wat elke rol mag doen.",
+        "value_on": "Aan: je mag rollen maken",
+        "value_off": "Uit: alleen de rollen die met Bragnan meekomen worden toegekend"
       }
     },
     "amounts": {
@@ -14589,7 +14710,8 @@
       "no_sandbox": "Het heeft de code sandbox nodig, die deze server nog niet heeft.",
       "not_offered": "De code sandbox van deze server biedt het nog niet aan.",
       "server": "Wie deze server beheert, beslist erover.",
-      "role": "Je rol staat niet toe dat je het wijzigt."
+      "role": "Je rol staat niet toe dat je het wijzigt.",
+      "in_use": "Iets gebruikt het nu en zou stoppen met werken. Verwijder het eerst op het eigen scherm en zet dit daarna uit."
     },
     "voice": {
       "name": "Spraak op deze server",
@@ -14598,6 +14720,19 @@
     "openai_api": {
       "how": "Kies in het programma een “OpenAI-compatibele” dienst, geef dan dit adres, het model {model} en een API-token.",
       "token": "Maak een API-token"
+    },
+    "wishes": {
+      "title": "Mensen hebben hierom gevraagd",
+      "intro": "Je antwoord gaat naar iedereen die erom vroeg. Wat je accepteert, verandert voor iedereen hier.",
+      "someone": "Iemand",
+      "accept": "Aanzetten voor iedereen",
+      "acceptInfo": "Het verschijnt meteen in ieders menu's en de mensen die erom vroegen krijgen bericht.",
+      "decline": "Afwijzen",
+      "declineInfo": "Er verandert niets en de mensen die erom vroegen krijgen bericht. Ze kunnen later opnieuw vragen.",
+      "declined": "Afgewezen: {name}. De mensen die erom vroegen krijgen bericht.",
+      "setUpInfo": "Het heeft geen schakelaar: het wordt ingesteld op het eigen scherm, dat hier opent.",
+      "acceptOff": "Uitzetten voor iedereen",
+      "acceptOffInfo": "Zet het nu uit voor iedereen en laat het weten aan degenen die erom hebben gevraagd. Wat mensen ermee hebben gemaakt, blijft bewaard."
     }
   },
   "kits": {
@@ -15895,5 +16030,39 @@
       "martial_arts": "Vechtsport",
       "other": "Andere training"
     }
+  },
+  "offered": {
+    "title": "Wat Bragnan voor je kan doen",
+    "intro": "Alles wat deze Bragnan biedt, en wat het zou kunnen. Verberg wat je niet gebruikt en vraag om wat uit staat.",
+    "introAdmin": "Alles wat deze Bragnan biedt, en wat het zou kunnen. Verberg wat je niet gebruikt: het verandert alleen je eigen menu's.",
+    "switches": "Aan- of uitzetten voor iedereen",
+    "switchesInfo": "Opent Beheer, waar elke functie zijn schakelaar heeft. Wat daar verandert, verandert voor iedereen.",
+    "on": "Aan",
+    "onInfo": "Je kunt het nu gebruiken.",
+    "off": "Uit",
+    "offInfo": "Niemand kan het hier gebruiken totdat een beheerder het aanzet.",
+    "hidden": "Voor jou verborgen",
+    "hiddenInfo": "Het werkt, maar de schermen staan niet in je menu's. Niemand anders wordt geraakt.",
+    "asked": "Aangevraagd",
+    "askedInfo": "Je hebt erom gevraagd {when}. Je krijgt bericht zodra een beheerder antwoordt.",
+    "hide": "Verbergen",
+    "hideInfo": "Haalt de schermen uit je menu's, alleen voor jou. Het blijft werken en er wordt niets verwijderd: je toont het hier weer.",
+    "show": "Tonen",
+    "showInfo": "Zet de schermen terug in je menu's.",
+    "ask": "Erom vragen",
+    "askInfo": "Stuurt een verzoek naar de beheerders, met je reden als je wilt. Er verandert niets totdat zij antwoorden.",
+    "turnOn": "Aanzetten",
+    "turnOnInfo": "Opent Beheer, waar je het voor iedereen aanzet.",
+    "why": "Waarom heb je het nodig?",
+    "whyHelp": "Optioneel. De beheerders lezen het voordat ze beslissen.",
+    "send": "Het verzoek versturen",
+    "sendInfo": "De beheerders krijgen nu bericht en jij krijgt bericht van hun antwoord.",
+    "sent": "Aangevraagd: {name}. Je krijgt bericht van het antwoord.",
+    "askOff": "Vragen om het uit te zetten",
+    "askOffInfo": "Stuurt een verzoek naar de beheerders om het voor iedereen uit te zetten, met je reden als je wilt. Om het alleen uit je eigen menu's te halen, verberg het.",
+    "askedOff": "Gevraagd om uit te zetten",
+    "askedOffInfo": "Je hebt gevraagd om het uit te zetten {when}. Je krijgt bericht zodra een beheerder antwoordt.",
+    "whyOff": "Waarom moet het worden uitgezet?",
+    "sentOff": "Gevraagd om uit te zetten: {name}. Je krijgt bericht van het antwoord."
   }
 }

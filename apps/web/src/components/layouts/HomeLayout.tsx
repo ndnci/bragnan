@@ -14,7 +14,7 @@ const LayoutsWindow = dynamic(() => import("./LayoutsWindow"));
 
 const VIEWS: Record<Screen, string> = { wide: "layouts", phone: "layouts-phone" };
 
-/** My Bragnan → Profile: how the home screen is arranged on this account's browsers, and choosing another. */
+/** My Bragnan → Profile → Home screen: how the home screen is arranged on this account's browsers, and choosing another. */
 export function HomeLayout() {
   const t = useTranslations("settings.layout");
   const wide = useWideLayout().layout;
@@ -24,17 +24,15 @@ export function HomeLayout() {
   const go = useUi((s) => s.go);
   // In the setup assistant the panel is not the one of the address: the window opens over it.
   const [here, setHere] = useState<Screen | null>(null);
-  const inPanel = route.panel === "account" && route.section === "general";
+  const inPanel = route.panel === "account" && route.section === "home";
   const screen =
     here ??
     (inPanel ? ((Object.keys(VIEWS) as Screen[]).find((s) => VIEWS[s] === route.view) ?? null) : null);
   const open = (screen: Screen, replace = false) =>
-    inPanel
-      ? go({ panel: "account", section: "general", view: VIEWS[screen] }, { replace })
-      : setHere(screen);
+    inPanel ? go({ panel: "account", section: "home", view: VIEWS[screen] }, { replace }) : setHere(screen);
   const close = () => {
     setHere(null);
-    if (inPanel) go({ panel: "account", section: "general" }, { replace: true });
+    if (inPanel) go({ panel: "account", section: "home" }, { replace: true });
   };
   const shown = [
     { screen: "wide", layout: wide, name: t(`names.${wide.id}`) },

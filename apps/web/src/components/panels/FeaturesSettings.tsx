@@ -2,125 +2,18 @@
 
 import { Button, SegmentedControl, Switch, TextInput } from "@mantine/core";
 import { Alert } from "@/components/Alert";
-import {
-  type Icon,
-  IconAddressBook,
-  IconBuildingBank,
-  IconApi,
-  IconArrowsExchange,
-  IconAppWindow,
-  IconBrackets,
-  IconChecklist,
-  IconCodeCircle,
-  IconColumns3,
-  IconDeviceMobileQuestion,
-  IconDeviceWatch,
-  IconBulb,
-  IconEar,
-  IconEyeCheck,
-  IconFileTypePpt,
-  IconFolderHeart,
-  IconHammer,
-  IconHeartbeat,
-  IconLink,
-  IconPlayerPlay,
-  IconMicrophone,
-  IconLanguage,
-  IconPhone,
-  IconPhoneOutgoing,
-  IconScreenShare,
-  IconNotes,
-  IconPackage,
-  IconPencil,
-  IconPointer,
-  IconTerminal2,
-  IconPresentation,
-  IconRobot,
-  IconScan,
-  IconSearch,
-  IconServerBolt,
-  IconSettingsAutomation,
-  IconShieldCheck,
-  IconShieldHalf,
-  IconSunrise,
-  IconTable,
-  IconWorldUpload,
-  IconTargetArrow,
-  IconTimeline,
-  IconToggleRight,
-  IconTool,
-  IconWand,
-  IconWorld,
-  IconWorldSearch,
-  IconUsersGroup,
-  IconVideo,
-  IconWorldWww,
-  IconZoomExclamation,
-} from "@tabler/icons-react";
+import { IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { type InstanceFeature, useInstanceFeatures, useSetInstanceFeature } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { iconOf } from "@/lib/featureIcons";
 import { FEATURE_GROUPS, type FeatureFilter, shownFeatures, useFeatureWords } from "@/lib/features";
 import { useUi } from "@/lib/store";
 import { Command } from "../Copy";
 import { GuideLink, InfoBadge } from "../Explain";
+import { FeatureWishes } from "./FeatureWishes";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
-
-const ICONS: Record<string, Icon> = {
-  web_search: IconWorldSearch,
-  traces: IconTimeline,
-  internet: IconWorldWww,
-  browser: IconWorld,
-  workshop: IconTool,
-  app_builds: IconHammer,
-  voice: IconMicrophone,
-  thinking: IconBulb,
-  requests_together: IconArrowsExchange,
-  wake_phrase: IconEar,
-  openai_api: IconApi,
-  scim: IconUsersGroup,
-  answer_links: IconLink,
-  public_apps: IconWorldUpload,
-  group_spaces: IconUsersGroup,
-  morning_brief: IconSunrise,
-  read_scans: IconScan,
-  kept_folders: IconFolderHeart,
-  memory_tidy: IconWand,
-  contacts: IconAddressBook,
-  bank_accounts: IconBuildingBank,
-  health_data: IconHeartbeat,
-  edit_messages: IconPencil,
-  compare_models: IconColumns3,
-  office_files: IconFileTypePpt,
-  outside_media: IconPlayerPlay,
-  import_assistant: IconServerBolt,
-  tables: IconTable,
-  tasks_alone: IconChecklist,
-  automation_care: IconSettingsAutomation,
-  goals: IconTargetArrow,
-  linked_notes: IconBrackets,
-  write_together: IconUsersGroup,
-  packs: IconPackage,
-  demonstrations: IconPresentation,
-  mcp_screens: IconAppWindow,
-  interpreter: IconLanguage,
-  live_talk: IconPhone,
-  talk_sight: IconScreenShare,
-  phone_calls: IconPhoneOutgoing,
-  join_calls: IconVideo,
-  recordings: IconNotes,
-  your_browser: IconPointer,
-  coding_agents: IconTerminal2,
-  outside_agents: IconRobot,
-  your_phone: IconDeviceMobileQuestion,
-  phone_widgets: IconDeviceWatch,
-  security_check: IconShieldCheck,
-  second_opinion: IconEyeCheck,
-  own_checks: IconCodeCircle,
-  traps: IconShieldHalf,
-  trap_reader: IconZoomExclamation,
-};
 
 /** The model other programs name: Bragnan chooses the real one, as for any request. */
 const MODEL = "bragnan";
@@ -158,6 +51,7 @@ export function FeaturesSettings() {
           />
         </div>
       </Card>
+      <FeatureWishes />
       {shown.length === 0 && <Empty>{t("none")}</Empty>}
       {FEATURE_GROUPS.map((group) => {
         const here = shown.filter((f) => f.group === group);
@@ -190,7 +84,7 @@ function Feature({ feature: f, name, about }: { feature: InstanceFeature; name: 
   const onboarding = useUi((s) => s.onboardingOpen);
   const notify = useNotify();
   const id = useId();
-  const FeatureIcon = ICONS[f.id] ?? IconToggleRight;
+  const FeatureIcon = iconOf(f.id);
   const why = f.fixed ? t(`fixed.${f.fixed}`) : null;
   const elsewhere = f.section !== "features" && !onboarding;
   const address = f.id === "openai_api" && f.on;

@@ -45,6 +45,7 @@ const drawings = {
     "M9 8h10",
   ],
   check: ["M5 12l5 5l10 -10"],
+  features: ["M4 4h6v6h-6z", "M14 4h6v6h-6z", "M4 14h6v6h-6z", "M14 17h6", "M17 14v6"],
   first: ["M11 7l-5 5l5 5", "M17 7l-5 5l5 5"],
   previous: ["M15 6l-6 6l6 6"],
   next: ["M9 6l6 6l-6 6"],

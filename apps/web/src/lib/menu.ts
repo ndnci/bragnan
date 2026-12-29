@@ -16,7 +16,7 @@ import {
   IconUserCircle,
   type Icon,
 } from "@tabler/icons-react";
-import { administers, type Capability } from "./access";
+import { administers, hidesFeature, type Capability } from "./access";
 import type { PanelId } from "./store";
 
 export interface MenuItem {
@@ -26,7 +26,7 @@ export interface MenuItem {
   admin?: true;
   /** What adding something there asks of the role; what is there is shown. */
   uses?: Capability;
-  /** Shown while the instance offers this (`contracts/features.json`). */
+  /** Shown while the instance offers this (`contracts/features.json`), to those who did not hide it. */
   offered?: string;
 }
 
@@ -60,12 +60,17 @@ export const placeOf = (panel: PanelId | null | undefined): MenuItem | undefined
 
 /** The places this person can open, on this instance. */
 export function menuFor(
-  me: { role: Parameters<typeof administers>[0]; features?: readonly string[] } | null | undefined,
+  me:
+    | ({ role: Parameters<typeof administers>[0]; features?: readonly string[] } & NonNullable<
+        Parameters<typeof hidesFeature>[0]
+      >)
+    | null
+    | undefined,
 ): MenuItem[] {
   return menuItems.filter(
     (m) =>
       (!m.admin || administers(me?.role ?? null)) &&
-      (!m.offered || (me?.features?.includes(m.offered) ?? false)),
+      (!m.offered || ((me?.features?.includes(m.offered) ?? false) && !hidesFeature(me, m.offered))),
   );
 }
 

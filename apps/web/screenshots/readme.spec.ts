@@ -18,6 +18,7 @@ import {
 } from "./record";
 import { BROWSER_NOW, fixedDates, showFixed } from "./time";
 import { tellTrip, TRIP } from "./trip";
+import { openSection } from "../e2e/sections";
 
 // Screenshots of the real product, in light and dark, on a fresh demo instance with fictional
 // data. Run through scripts/screenshots.sh (the Screenshots workflow); the pictures go to docs/public/screenshots/.
@@ -181,7 +182,7 @@ test("a fresh instance with fictional data", async () => {
 
   // The offline model of the demo mode answers without any provider or key.
   await openMenuItem("My Bragnan");
-  await page.getByRole("tab", { name: "Models" }).click();
+  await openSection(page, "Models");
   await page.getByRole("button", { name: "Add a provider" }).click();
   const adding = page.getByRole("dialog", { name: "Add a provider" });
   await adding.getByRole("combobox", { name: "Provider" }).click();

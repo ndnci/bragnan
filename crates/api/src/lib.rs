@@ -647,6 +647,8 @@ pub fn router(state: AppState) -> Router {
             "/admin/sandbox",
             get(routes::sandbox::get_settings).put(routes::sandbox::set_features),
         )
+        .route("/features", get(routes::features::offered_to_all))
+        .route("/features/{id}/ask", post(routes::features::ask_for))
         .route("/admin/features", get(routes::features::get_all))
         .route("/admin/features/{id}", put(routes::features::put_one))
         .route(

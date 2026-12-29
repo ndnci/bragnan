@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./features": "./src/features.ts",
     "./limits": "./src/limits.ts",
     "./messages/*": "./messages/*"
   },

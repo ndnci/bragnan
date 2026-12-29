@@ -105,13 +105,13 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/account", Command("settings")),
     ("/admin", Command("admin settings")),
     ("/account/general", Command("settings")),
-    ("/account/general/layouts", Command("settings layouts")),
+    ("/account/home", Command("settings")),
+    ("/account/offered", Command("features")),
+    ("/account/overview", Api("GET /oauth/connections")),
+    ("/account/home/layouts", Command("settings layouts")),
+    ("/account/home/layouts-phone", Command("settings layouts --phone")),
     (
-        "/account/general/layouts-phone",
-        Command("settings layouts --phone"),
-    ),
-    (
-        "/account/general/layouts-phone",
+        "/account/home/layouts-phone",
         Command("settings set layout-phone <arrangement>"),
     ),
     (
@@ -164,7 +164,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ),
     ("/account/backups", Api("GET /backups")),
     ("/admin/members", Api("GET /admin/users")),
-    ("/admin/members", Api("GET /admin/directory")),
+    ("/admin/directory", Api("GET /admin/directory")),
     ("/admin/roles", Api("GET /admin/roles")),
     ("/admin/subscription", Api("GET /admin/subscription")),
     ("/admin/autonomy", Api("GET /admin/autonomy")),

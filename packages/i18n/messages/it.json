@@ -360,7 +360,11 @@
       "waysOut": "Vie d'uscita",
       "sharedWaysOut": "Vie d'uscita",
       "support": "Supporto",
-      "brief": "Riepilogo mattutino"
+      "brief": "Riepilogo mattutino",
+      "home": "Schermata iniziale",
+      "offered": "Funzionalità",
+      "overview": "Panoramica",
+      "directory": "Rubrica aziendale"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -970,7 +974,8 @@
     "sections": {
       "all": "Tutte le sezioni",
       "search": "Cerca un'impostazione",
-      "none": "Nessuna impostazione corrisponde."
+      "none": "Nessuna impostazione corrisponde.",
+      "trail": "Dove ti trovi"
     },
     "sandbox": {
       "title": "Sandbox del codice",
@@ -1159,8 +1164,10 @@
       "accounts": "Persone e regole",
       "intelligence": "Intelligenza",
       "integrations": "Integrazioni",
-      "addresses": "Domini ed email",
-      "server": "Server"
+      "server": "Server",
+      "data": "I tuoi dati",
+      "help": "Aiuto",
+      "rules": "Regole"
     },
     "scope": {
       "account": {
@@ -1486,6 +1493,30 @@
     "stepsOpen": {
       "label": "Passaggi sopra le risposte",
       "help": "Ciò che Bragnan ha fatto per una richiesta rimane aperto all'inizio della sua risposta una volta terminata."
+    },
+    "pages": {
+      "profile": "Profilo e schermata iniziale",
+      "security": "Sicurezza e dispositivi",
+      "models": "Modelli e voce",
+      "workshop": "Officina e formazione",
+      "mine": "I miei account",
+      "notifications": "Chat e notifiche",
+      "apis": "API e altre app",
+      "storage": "Archiviazione e archivi online",
+      "import": "Importazione e backup",
+      "members": "Membri e ruoli",
+      "limits": "Tutti i limiti",
+      "intelligence": "Modelli e memoria",
+      "apps": "App e kit",
+      "services": "Servizi e app di chat",
+      "domains": "Domini ed email",
+      "server": "Server e rete"
+    },
+    "off": {
+      "title": "{name} è disattivato qui",
+      "body": "Questo Bragnan può farlo, ma nessuno lo ha attivato. Puoi richiederlo in Funzionalità e spiegare perché ti serve.",
+      "admin": "Nessuno lo ha ancora attivato su questo Bragnan. Puoi farlo in Funzionalità.",
+      "open": "Apri Funzionalità"
     }
   },
   "subscription": {
@@ -5512,7 +5543,16 @@
       "account": "Il mio Bragnan",
       "admin": "Amministrazione"
     },
-    "topic": "Argomento: {title}"
+    "topic": "Argomento: {title}",
+    "ask": {
+      "label": "Cerca con Bragnan",
+      "words": "Cerca «{words}» con Bragnan",
+      "about": "Non sai come si chiama? Dillo con parole tue, ad esempio «nessun messaggio di notte». Bragnan cerca nelle schermate, nelle impostazioni e in ciò che hai qui. Usa il tuo modello, come qualsiasi altra richiesta.",
+      "off": "Nessun modello è ancora collegato, quindi Bragnan non può cercare per te. I risultati qui sopra non ne hanno bisogno.",
+      "found": "Trovato da Bragnan",
+      "working": "Bragnan sta cercando ovunque…",
+      "none": "Bragnan non ha trovato nulla di adatto."
+    }
   },
   "activity": {
     "search": "Cerca esecuzioni",
@@ -11477,7 +11517,22 @@
     "roleGiven": "{name} ora ha il ruolo {role}.",
     "sameRole": "Scegli prima un altro ruolo.",
     "notYourRole": "Non puoi cambiare il tuo ruolo.",
-    "aboveYou": "Questa persona può fare più di te: qualcuno con lo stesso ruolo o superiore deve farlo."
+    "aboveYou": "Questa persona può fare più di te: qualcuno con lo stesso ruolo o superiore deve farlo.",
+    "overview": {
+      "title": "Cosa hai collegato",
+      "intro": "Bragnan usa solo ciò che colleghi qui e nessun altro lo vede. Scegli un tipo di account per aggiungerne uno, modificarlo o rimuoverlo.",
+      "count": "{count, plural, one {# collegato} other {# collegati}}",
+      "about": {
+        "email": "Leggi, ordina e scrivi i tuoi messaggi",
+        "addresses": "I tuoi indirizzi email qui",
+        "calendars": "Visualizza e pianifica i tuoi eventi",
+        "contacts": "Trova l'indirizzo di qualcuno",
+        "github": "Leggi e modifica il codice",
+        "bank": "Leggi i tuoi saldi e pagamenti",
+        "healthData": "Passi, sonno, frequenza cardiaca e altro",
+        "connections": "Ogni accesso a un altro servizio che Bragnan conserva"
+      }
+    }
   },
   "directory": {
     "title": "Rubrica aziendale",
@@ -14147,6 +14202,72 @@
         "about": "Le persone possono aggiungere agenti che girano altrove e parlano A2A, il protocollo aperto tra agenti. L'assistente chiede loro cose o assegna loro compiti, e chiede alla persona prima che venga inviato qualcosa. Ciò che un agente risponde non viene mai preso come un ordine.",
         "value_on": "Attivo: le persone possono aggiungere agenti esterni",
         "value_off": "Disattivo: nessuno può aggiungerne, e quelli aggiunti in precedenza non vengono utilizzati"
+      },
+      "feature_computers": {
+        "name": "I miei computer",
+        "about": "Le persone collegano i propri computer e Bragnan legge i file, li modifica e avvia programmi, dopo aver chiesto loro. Se disattivato, nessun computer viene raggiunto.",
+        "value_on": "Attivo: le persone possono collegare i propri computer",
+        "value_off": "Disattivo: nessun computer è collegato né raggiunto"
+      },
+      "feature_chats": {
+        "name": "App di chat",
+        "about": "Le persone parlano con Bragnan da WhatsApp, Telegram, Discord e altre app, una volta configurate, e lì vengono informate. Spento, nessuno riceve risposta lì.",
+        "value_on": "Acceso: le persone possono parlare con Bragnan da un'app di chat",
+        "value_off": "Spento: nulla viene letto né inviato in un'app di chat"
+      },
+      "feature_drives": {
+        "name": "Archivi online",
+        "about": "Le persone collegano i propri archivi online (Google Drive, OneDrive, Dropbox e altri), e Bragnan trova, legge e mette file lì. Ogni persona collega i propri.",
+        "value_on": "Acceso: le persone possono collegare i propri archivi online",
+        "value_off": "Spento: nessun archivio online viene collegato né letto"
+      },
+      "feature_ways_out": {
+        "name": "Vie d'uscita",
+        "about": "Bragnan raggiunge alcuni siti da un indirizzo diverso da quello del server: una VPN, un proxy o una casa. Utile quando i siti rifiutano i server.",
+        "value_on": "Acceso: le persone possono aggiungere le proprie vie d'uscita",
+        "value_off": "Spento: tutto esce dall'indirizzo del server"
+      },
+      "feature_local_models": {
+        "name": "Modelli su questo server",
+        "about": "I modelli girano sul tuo hardware: ciò che le persone scrivono non lo lascia mai. Richiede memoria e una parte del server per l'installazione.",
+        "value_on": "Acceso: la loro schermata è in Amministrazione",
+        "value_off": "Spento: si usano solo i modelli dei servizi online"
+      },
+      "feature_science_kits": {
+        "name": "Kit scientifici",
+        "about": "Software per calcolo, statistica, chimica, mappe e altro, pronto nell'officina di tutti. Ogni kit occupa spazio sul disco.",
+        "value_on": "Acceso: i kit possono essere installati",
+        "value_off": "Spento: nessun kit viene offerto"
+      },
+      "feature_training": {
+        "name": "Addestramento",
+        "about": "Le persone addestrano piccoli modelli propri, su una tabella per prevedere un valore, o su esempi per insegnare un'attività. Richiede molto al server.",
+        "value_on": "Acceso: le persone possono addestrare modelli",
+        "value_off": "Spento: nessuno addestra un modello"
+      },
+      "feature_github": {
+        "name": "GitHub",
+        "about": "Bragnan legge i repository di codice che le persone consentono, commenta e propone modifiche da approvare.",
+        "value_on": "Acceso: le persone possono collegare GitHub",
+        "value_off": "Spento: GitHub non è collegato"
+      },
+      "feature_virtual_cards": {
+        "name": "Carte virtuali",
+        "about": "Per un pagamento, Bragnan crea una carta con un limite presso la banca o il servizio collegato da una persona. La persona approva ciascuna carta.",
+        "value_on": "Acceso: le persone possono collegare un servizio di carte",
+        "value_off": "Spento: nessuna carta viene creata"
+      },
+      "feature_single_sign_on": {
+        "name": "Accesso singolo",
+        "about": "Le persone accedono con l'account della loro azienda o scuola, invece di una password conservata qui. Collega il servizio che le conosce.",
+        "value_on": "Acceso: la sua schermata è in Amministrazione",
+        "value_off": "Spento: le persone accedono con la loro password o una passkey"
+      },
+      "feature_custom_roles": {
+        "name": "Ruoli personalizzati",
+        "about": "Sei ruoli vengono forniti con Bragnan, dal proprietario all'ospite. Con questa opzione, ne crei altri e scegli cosa può fare ciascuno.",
+        "value_on": "Acceso: puoi creare ruoli",
+        "value_off": "Spento: vengono assegnati solo i ruoli forniti con Bragnan"
       }
     },
     "amounts": {
@@ -14589,7 +14710,8 @@
       "no_sandbox": "Ha bisogno della sandbox del codice, che questo server non ha ancora.",
       "not_offered": "La sandbox del codice di questo server non la offre ancora.",
       "server": "Chi gestisce questo server lo decide.",
-      "role": "Il tuo ruolo non ti consente di modificarla."
+      "role": "Il tuo ruolo non ti consente di modificarla.",
+      "in_use": "Qualcosa lo sta usando ora e smetterebbe di funzionare. Rimuovilo prima dalla sua schermata, poi disattivalo."
     },
     "voice": {
       "name": "Voce su questo server",
@@ -14598,6 +14720,19 @@
     "openai_api": {
       "how": "Nel programma, scegli un servizio «compatibile con OpenAI», quindi fornisci questo indirizzo, il modello {model} e un token API.",
       "token": "Crea un token API"
+    },
+    "wishes": {
+      "title": "Le persone l'hanno chiesto",
+      "intro": "La tua risposta va a tutti coloro che l'hanno chiesto. Ciò che accetti cambia per tutti qui.",
+      "someone": "Qualcuno",
+      "accept": "Attiva per tutti",
+      "acceptInfo": "Appare subito nei menu di tutti e le persone che l'hanno chiesto vengono avvisate.",
+      "decline": "Rifiuta",
+      "declineInfo": "Nulla cambia e le persone che l'hanno chiesto vengono avvisate. Possono chiederlo di nuovo più tardi.",
+      "declined": "Rifiutato: {name}. Le persone che l'hanno chiesto vengono avvisate.",
+      "setUpInfo": "Non ha un interruttore: si configura nella sua schermata, che si apre qui.",
+      "acceptOff": "Disattiva per tutti",
+      "acceptOffInfo": "Lo disattiva subito per tutti e avvisa chi l'aveva chiesto. Ciò che le persone hanno creato con esso viene conservato."
     }
   },
   "kits": {
@@ -15895,5 +16030,39 @@
       "martial_arts": "Arti marziali",
       "other": "Altro allenamento"
     }
+  },
+  "offered": {
+    "title": "Cosa può fare Bragnan per te",
+    "intro": "Tutto ciò che questo Bragnan offre, e ciò che potrebbe offrire. Nascondi ciò che non usi e chiedi ciò che è disattivato.",
+    "introAdmin": "Tutto ciò che questo Bragnan offre, e ciò che potrebbe offrire. Nascondi ciò che non usi: cambia solo i tuoi menu.",
+    "switches": "Attiva o disattiva per tutti",
+    "switchesInfo": "Apre l'Amministrazione, dove ogni funzione ha il proprio interruttore. Le modifiche lì valgono per tutti.",
+    "on": "Attivo",
+    "onInfo": "Puoi usarlo ora.",
+    "off": "Disattivo",
+    "offInfo": "Nessuno può usarlo qui finché un amministratore non lo attiva.",
+    "hidden": "Nascosto per te",
+    "hiddenInfo": "Funziona, ma le sue schermate sono fuori dai tuoi menu. Nessun altro ne è coinvolto.",
+    "asked": "Richiesto",
+    "askedInfo": "L'hai richiesto {when}. Riceverai una notifica non appena un amministratore risponderà.",
+    "hide": "Nascondi",
+    "hideInfo": "Rimuove le sue schermate dai tuoi menu, solo per te. Continua a funzionare e nulla viene eliminato: puoi mostrarlo di nuovo qui.",
+    "show": "Mostra",
+    "showInfo": "Rimette le sue schermate nei tuoi menu.",
+    "ask": "Richiedilo",
+    "askInfo": "Invia una richiesta agli amministratori, con il tuo motivo se vuoi. Nulla cambia finché non rispondono.",
+    "turnOn": "Attiva",
+    "turnOnInfo": "Apre l'Amministrazione, dove puoi attivarlo per tutti.",
+    "why": "Perché ti serve?",
+    "whyHelp": "Facoltativo. Gli amministratori lo leggono prima di decidere.",
+    "send": "Invia la richiesta",
+    "sendInfo": "Gli amministratori vengono avvisati subito e tu riceverai la loro risposta.",
+    "sent": "Richiesto: {name}. Riceverai la risposta.",
+    "askOff": "Chiedi di disattivarlo",
+    "askOffInfo": "Invia una richiesta agli amministratori per disattivarlo per tutti, con il tuo motivo se vuoi. Per rimuoverlo solo dai tuoi menu, nascondilo.",
+    "askedOff": "Richiesta di disattivazione",
+    "askedOffInfo": "Hai chiesto di disattivarlo {when}. Ti verrà comunicato non appena un amministratore risponderà.",
+    "whyOff": "Perché dovrebbe essere disattivato?",
+    "sentOff": "Richiesta di disattivazione: {name}. Riceverai la risposta."
   }
 }

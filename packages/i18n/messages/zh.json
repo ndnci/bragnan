@@ -360,7 +360,11 @@
       "waysOut": "上网出口",
       "sharedWaysOut": "上网出口",
       "support": "支持",
-      "brief": "晨间简报"
+      "brief": "晨间简报",
+      "home": "主屏幕",
+      "offered": "功能",
+      "overview": "概览",
+      "directory": "公司目录"
     },
     "appearance": "外观",
     "theme": "主题",
@@ -970,7 +974,8 @@
     "sections": {
       "all": "所有部分",
       "search": "搜索设置",
-      "none": "没有匹配的设置。"
+      "none": "没有匹配的设置。",
+      "trail": "当前位置"
     },
     "sandbox": {
       "title": "代码沙箱",
@@ -1159,8 +1164,10 @@
       "accounts": "人员与规则",
       "intelligence": "智能",
       "integrations": "集成",
-      "addresses": "域名与邮箱",
-      "server": "服务器"
+      "server": "服务器",
+      "data": "您的数据",
+      "help": "帮助",
+      "rules": "规则"
     },
     "scope": {
       "account": {
@@ -1486,6 +1493,30 @@
     "stepsOpen": {
       "label": "答案上方显示步骤",
       "help": "Bragnan为某个请求所做的步骤在回答完成后会保持展开状态，位于回答顶部。"
+    },
+    "pages": {
+      "profile": "个人资料和主屏幕",
+      "security": "安全和设备",
+      "models": "模型和语音",
+      "workshop": "工坊和培训",
+      "mine": "我的账户",
+      "notifications": "聊天和通知",
+      "apis": "API 和其他应用",
+      "storage": "存储和云盘",
+      "import": "导入和备份",
+      "members": "成员和角色",
+      "limits": "所有限制",
+      "intelligence": "模型和记忆",
+      "apps": "应用和套件",
+      "services": "服务和聊天应用",
+      "domains": "域名和电子邮件",
+      "server": "服务器和网络"
+    },
+    "off": {
+      "title": "{name} 在此处已关闭",
+      "body": "此 Bragnan 可以做到，但没有人开启它。您可以在“功能”中申请开启，并说明您为什么需要它。",
+      "admin": "此 Bragnan 上还没有人开启它。您可以在“功能”中开启。",
+      "open": "打开“功能”"
     }
   },
   "subscription": {
@@ -5512,7 +5543,16 @@
       "account": "我的 Bragnan",
       "admin": "管理"
     },
-    "topic": "主题：{title}"
+    "topic": "主题：{title}",
+    "ask": {
+      "label": "使用 Bragnan 搜索",
+      "words": "使用 Bragnan 搜索“{words}”",
+      "about": "您不知道它叫什么？用您自己的话描述，例如“晚上不要有消息”。Bragnan 会查看各个屏幕、设置以及您这里的内容。它会像处理其他请求一样使用您的模型。",
+      "off": "还没有已连接的模型，因此 Bragnan 无法为您查找。上面的结果不需要模型。",
+      "found": "由 Bragnan 找到",
+      "working": "Bragnan 正在到处查找…",
+      "none": "Bragnan 没有找到符合的内容。"
+    }
   },
   "activity": {
     "search": "搜索运行",
@@ -11477,7 +11517,22 @@
     "roleGiven": "{name}现在拥有{role}角色。",
     "sameRole": "请先选择另一个角色。",
     "notYourRole": "您不能更改自己的角色。",
-    "aboveYou": "此人权限比您高：必须由与您同级或更高角色的人操作。"
+    "aboveYou": "此人权限比您高：必须由与您同级或更高角色的人操作。",
+    "overview": {
+      "title": "您已连接的内容",
+      "intro": "Bragnan 只使用您在此处连接的内容，其他人看不到。选择一种账户类型来添加、更改或移除账户。",
+      "count": "{count, plural, other {已连接 # 个}}",
+      "about": {
+        "email": "读取、整理和撰写您的消息",
+        "addresses": "在此处使用您自己的电子邮件地址",
+        "calendars": "查看和规划您的日程",
+        "contacts": "查找某人的地址",
+        "github": "读取和更改代码",
+        "bank": "读取您的余额和付款",
+        "healthData": "步数、睡眠、心率等",
+        "connections": "Bragnan 保存的每个其他服务的登录信息"
+      }
+    }
   },
   "directory": {
     "title": "公司目录",
@@ -14147,6 +14202,72 @@
         "about": "用户可以添加在其他地方运行并使用A2A（代理之间的开放协议）的代理。助手会向它们提问或分配任务，并在发送任何内容前先询问用户。代理的回答绝不会被视为指令。",
         "value_on": "开启：用户可以添加外部代理",
         "value_off": "关闭：无人可以添加外部代理，且之前添加的代理将不再使用"
+      },
+      "feature_computers": {
+        "name": "我的电脑",
+        "about": "人们可以连接自己的电脑，Bragnan 会在征得同意后读取和更改其中的文件并启动程序。关闭后，不会访问任何电脑。",
+        "value_on": "开启：人们可以连接自己的电脑",
+        "value_off": "关闭：不连接也不访问任何电脑"
+      },
+      "feature_chats": {
+        "name": "聊天应用",
+        "about": "您设置好这些应用后，人们可以通过 WhatsApp、Telegram、Discord 等与 Bragnan 交谈，并在那里收到消息。关闭后，不会在那里回复任何人。",
+        "value_on": "开启：人们可以通过聊天应用与 Bragnan 交谈",
+        "value_off": "关闭：不会在聊天应用中读取或发送任何内容"
+      },
+      "feature_drives": {
+        "name": "云盘",
+        "about": "人们连接自己的 Google Drive、OneDrive、Dropbox 等，Bragnan 会在那里查找、读取和存放文件。每个人连接自己的云盘。",
+        "value_on": "开启：人们可以连接自己的云盘",
+        "value_off": "关闭：不会连接或读取任何云盘"
+      },
+      "feature_ways_out": {
+        "name": "出口方式",
+        "about": "Bragnan 会从服务器地址以外的地址访问某些网站：VPN、代理或家庭网络。当网站拒绝服务器访问时很有用。",
+        "value_on": "开启：人们可以添加自己的出口方式",
+        "value_off": "关闭：所有流量都从服务器地址发出"
+      },
+      "feature_local_models": {
+        "name": "此服务器上的模型",
+        "about": "模型在您自己的硬件上运行：人们写的内容永远不会离开它。它需要内存，以及服务器的一部分空间来安装。",
+        "value_on": "开启：其界面位于“管理”中",
+        "value_off": "关闭：仅使用在线服务的模型"
+      },
+      "feature_science_kits": {
+        "name": "科学工具包",
+        "about": "用于计算、统计、化学、地图等的软件，已在每个人的工坊中准备就绪。每个工具包都会占用磁盘空间。",
+        "value_on": "开启：可以安装工具包",
+        "value_off": "关闭：不提供任何工具包"
+      },
+      "feature_training": {
+        "name": "训练",
+        "about": "人们训练自己的小型模型，可以基于表格预测数值，或基于示例教授任务。这对服务器要求很高。",
+        "value_on": "开启：人们可以训练模型",
+        "value_off": "关闭：没有人训练模型"
+      },
+      "feature_github": {
+        "name": "GitHub",
+        "about": "Bragnan 会读取人们允许的代码仓库，发表评论，并提出更改供他们批准。",
+        "value_on": "开启：人们可以连接 GitHub",
+        "value_off": "关闭：未连接 GitHub"
+      },
+      "feature_virtual_cards": {
+        "name": "虚拟卡",
+        "about": "付款时，Bragnan 会在某人已连接的银行或服务处创建一张有额度限制的卡。每张卡都由该人批准。",
+        "value_on": "开启：人们可以连接卡片服务",
+        "value_off": "关闭：不会创建任何卡"
+      },
+      "feature_single_sign_on": {
+        "name": "单点登录",
+        "about": "人们使用其公司或学校的账户登录，而不是使用保存在这里的密码。您需要连接识别他们的服务。",
+        "value_on": "开启：其界面位于“管理”中",
+        "value_off": "关闭：人们使用密码或通行密钥登录"
+      },
+      "feature_custom_roles": {
+        "name": "自定义角色",
+        "about": "Bragnan 自带六种角色，从所有者到访客。启用此功能后，您可以创建其他角色，并选择每个角色可以执行的操作。",
+        "value_on": "开启：您可以创建角色",
+        "value_off": "关闭：仅授予 Bragnan 自带的角色"
       }
     },
     "amounts": {
@@ -14589,7 +14710,8 @@
       "no_sandbox": "它需要代码沙箱，而此服务器尚未具备。",
       "not_offered": "此服务器的代码沙箱尚未提供此功能。",
       "server": "由服务器管理员决定。",
-      "role": "您的角色不允许更改此设置。"
+      "role": "您的角色不允许更改此设置。",
+      "in_use": "当前有内容正在使用它，关闭后将停止工作。请先在其专属界面中移除，然后再关闭此功能。"
     },
     "voice": {
       "name": "服务器语音",
@@ -14598,6 +14720,19 @@
     "openai_api": {
       "how": "在程序中，选择“OpenAI兼容”服务，然后提供此地址、模型{model}和API令牌。",
       "token": "创建API令牌"
+    },
+    "wishes": {
+      "title": "人们请求了此功能",
+      "intro": "您的答复会发送给所有提出请求的人。您接受的内容会对这里的所有人生效。",
+      "someone": "某人",
+      "accept": "为所有人开启",
+      "acceptInfo": "它会立即出现在所有人的菜单中，并通知提出请求的人。",
+      "decline": "拒绝",
+      "declineInfo": "不会有任何变化，并会通知提出请求的人。他们之后可以再次请求。",
+      "declined": "已拒绝：{name}。已通知提出请求的人。",
+      "setUpInfo": "它没有开关：需要在专属界面中设置，该界面会在此处打开。",
+      "acceptOff": "为所有人关闭",
+      "acceptOffInfo": "立即为所有人关闭，并告知提出请求的人。人们用它制作的内容会保留。"
     }
   },
   "kits": {
@@ -15895,5 +16030,39 @@
       "martial_arts": "武术",
       "other": "其他锻炼"
     }
+  },
+  "offered": {
+    "title": "Bragnan 能为您做什么",
+    "intro": "这个 Bragnan 提供的所有功能，以及它可能提供的功能。隐藏您不使用的功能，并请求开启已关闭的功能。",
+    "introAdmin": "这个 Bragnan 提供的所有功能，以及它可能提供的功能。隐藏您不使用的功能：这只会更改您自己的菜单。",
+    "switches": "为所有人开启或关闭",
+    "switchesInfo": "打开管理页面，每个功能在那里都有开关。那里的更改会对所有人生效。",
+    "on": "已开启",
+    "onInfo": "您现在可以使用它。",
+    "off": "已关闭",
+    "offInfo": "在管理员开启之前，这里没有人可以使用它。",
+    "hidden": "已对您隐藏",
+    "hiddenInfo": "它仍在运行，但其界面已从您的菜单中移除。不会影响其他人。",
+    "asked": "已请求",
+    "askedInfo": "您在 {when} 请求了它。管理员一回复，就会通知您。",
+    "hide": "隐藏",
+    "hideInfo": "仅为您将其界面从菜单中移除。它仍会继续运行，不会删除任何内容：您可以在这里再次显示它。",
+    "show": "显示",
+    "showInfo": "将其界面放回您的菜单。",
+    "ask": "请求开启",
+    "askInfo": "向管理员发送请求，如有需要可附上您的理由。在他们回复之前不会有任何变化。",
+    "turnOn": "开启",
+    "turnOnInfo": "打开管理页面，您可以在那里为所有人开启它。",
+    "why": "您为什么需要它？",
+    "whyHelp": "可选。管理员会在决定前阅读。",
+    "send": "发送请求",
+    "sendInfo": "管理员现在会收到通知，您也会收到他们的答复。",
+    "sent": "已申请：{name}。您会收到答复通知。",
+    "askOff": "申请关闭",
+    "askOffInfo": "向管理员发送请求，为所有人关闭它，如有需要可附上您的理由。如果只想从您自己的菜单中移除，请使用隐藏。",
+    "askedOff": "已申请关闭",
+    "askedOffInfo": "您在 {when} 申请关闭它。管理员一回复，就会通知您。",
+    "whyOff": "为什么应该关闭它？",
+    "sentOff": "已申请关闭：{name}。您会收到答复通知。"
   }
 }

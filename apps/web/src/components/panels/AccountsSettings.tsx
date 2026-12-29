@@ -13,7 +13,6 @@ import { useRelativeTime } from "@/lib/time";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { RoleSelect } from "../RoleSelect";
-import { CompanyDirectory } from "./CompanyDirectory";
 import { Card, ListSkeleton, useNotify } from "./ui";
 
 type Account = Schemas["Account"];
@@ -24,14 +23,7 @@ type Role = Schemas["Role"];
  * Someone who manages people gives a role, deactivates the account of someone who left (sign-in
  * refused, signed out everywhere, data kept) and reactivates it; they never see what a person keeps.
  */
-export const AccountsSettings = () => (
-  <div className="flex flex-col gap-4">
-    <Accounts />
-    <CompanyDirectory />
-  </div>
-);
-
-function Accounts() {
+export function AccountsSettings() {
   const t = useTranslations("accounts");
   const accounts = useAccounts();
   const { data: me } = useMe();

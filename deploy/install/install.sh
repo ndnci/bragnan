@@ -316,6 +316,7 @@ wake_phrase|on|||Waking Bragnan by voice|Devices may listen for a phrase, if the
 openai_api|off||sensitive|Other programs talk to Bragnan like to a model|An address that speaks like OpenAI, for editors, chat apps and scripts
 scim|off||sensitive|Accounts kept by a company directory|Microsoft Entra, Okta or another directory makes the accounts here, closes them and says who is in which group
 answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or of a conversation, to anyone who has it
+chats|on|||Chat apps|People talk to Bragnan from WhatsApp, Telegram, Discord and others, and are told things there
 public_apps|off||sensitive|Putting an app on the web|The page of an app gets an address anyone can open without an account, with a password if wanted
 group_spaces|off||sensitive|Shared spaces in groups|A group of a chat app answers the members of a shared space, with its files and tasks; everybody in the group reads it
 morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on
@@ -325,6 +326,7 @@ memory_tidy|on|||Tidying the memory|Once a week, Bragnan proposes to put togethe
 contacts|on|||Contacts|Bragnan finds an address or a number in the address books people connect: Google, Outlook, iCloud, a file
 bank_accounts|off||sensitive, experimental|Bank accounts|Bragnan reads the balances and payments of the bank accounts people connect, or of a statement file, and answers questions about them. It can never move money
 health_data|off||sensitive, experimental|Health data|The phone app sends what the phone says of each day: steps, sleep, heart rate, weight, workouts. The assistant answers questions about them, with models of their own network unless they allow others
+drives|on|||Online storage|People connect their Google Drive, OneDrive, Dropbox and others, and Bragnan finds files there
 edit_messages|on|||Changing a message|People ask an earlier message again in other words, and go from one version of the conversation to the other
 advice|on|||Advice under an answer|When it would help, Bragnan proposes to think longer, to ask other models, to start a deep research, or to let an urgent request go first; the person decides
 compare_models|on|||Comparing models|Several models answer the same message side by side, with what each one cost, and the person keeps one answer
@@ -346,9 +348,18 @@ phone_calls|off||sensitive, experimental|Phone calls|Bragnan calls a number for 
 join_calls|off||sensitive, experimental|Notes of video calls|Bragnan joins a Meet, Zoom, Teams or Jitsi call for someone, says it is an AI, listens and makes the notes
 recordings|on|||Notes of recordings|What is said in a meeting, a memo or a video is written down, then summed up
 your_browser|off||sensitive|Acting in people's own browsers|With the browser extension, Bragnan reads and uses the sites each person allows, where they are signed in
+computers|on|||My computers|Bragnan reads files, changes them and starts programs on the computers people connect, asking them first
+ways_out|off|||Ways out|Bragnan reaches the internet from another address: a VPN, a home, a proxy
 coding_agents|off||sensitive|Coding agents on people's computers|Bragnan gives work to Claude Code, Codex and others that people installed on their own computer
 demonstrations|off||sensitive, experimental|Learning from a demonstration|People show on their screen how they do something, and Bragnan writes a skill from the pictures they keep and from what they said
+local_models|off|||Models on this server|Models run on the server itself, without any service on the internet
+science_kits|off|||Science kits|Software for calculation, statistics, chemistry, maps and more, ready in the workshop
+training|off|||Training|People train small models of their own on a table, or teach one a task
+github|off|||GitHub|Bragnan reads code repositories, and proposes changes there
 outside_agents|off||sensitive|Agents outside Bragnan|People add agents that run elsewhere and speak A2A, and Bragnan asks them things or gives them work
+virtual_cards|off||sensitive|Virtual cards|Bragnan makes a card with a limit for one payment, that the person approves
+single_sign_on|off|||Single sign-on|People sign in with the account of their company or school
+custom_roles|off|||Roles of your own|Roles besides the six that come with Bragnan, with the rights you choose
 your_phone|on|||Asking people's phones|Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not
 phone_widgets|on|||Phone widgets and watch|Ask Bragnan from the home screen of a phone, and see what waits and the tasks of the day; on an Apple Watch, ask by voice
 security_check|on|||Weekly security check|Once a week, administrators are told of what is new in how the instance is set up and could let somebody in; Health has the checks at any time
