@@ -269,6 +269,20 @@ Real screens of a fresh demo instance with fictional data, taken again by each r
   </tr>
 </table>
 
+### On your phone
+
+The same Bragnan in the browser of a phone, where you can add it to the home screen. There is also
+[an app for iPhone and Android](docs/operations/mobile.md).
+
+<table>
+  <tr>
+    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png" alt="The sphere on a phone, with the menu around it"></picture></a><p align="center"><sub><b>Everything around the sphere</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png">dark</a></sub></p></td>
+    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png" alt="An answer on a phone, with values to change"></picture></a><p align="center"><sub><b>Answers you can change</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png">dark</a></sub></p></td>
+    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png" alt="An order on a phone, to save as a PDF"></picture></a><p align="center"><sub><b>Documents</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png">dark</a></sub></p></td>
+    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png" alt="The list of tasks on a phone"></picture></a><p align="center"><sub><b>Tasks</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png">dark</a></sub></p></td>
+  </tr>
+</table>
+
 ## How it fits together
 
 ```mermaid

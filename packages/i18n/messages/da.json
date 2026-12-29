@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Denne browser kan ikke optage mikrofonen.",
       "denied": "Mikrofonadgang er blokeret. Tillad det i din browsers webstedsindstillinger for at tale.",
-      "unavailable": "Ingen mikrofon kunne bruges."
+      "unavailable": "Ingen mikrofon kunne bruges.",
+      "recognition": "Talegenkendelsen i denne browser er slået fra. På en iPhone eller iPad skal du slå Diktering til i Indstillinger, Generelt, Tastatur og derefter prøve igen."
     },
     "empty": "Skriv noget eller vedhæft en fil først.",
     "tooLong": "En besked kan højst være på {max, number} tegn: forkort den med {over, number}.",
@@ -234,6 +235,10 @@
       "cancel": "Annuller taleinput",
       "elapsed": "Tid brugt på at lytte",
       "nothing": "Intet blev hørt. Kontrollér mikrofonen, og prøv igen.",
+      "opening": "Mikrofonen er ikke åbnet endnu. Hvis din enhed beder om tilladelse, skal du give den. Ellers skal du starte igen.",
+      "quiet": "Der blev ikke forstået noget endnu. Tal lidt tættere på mikrofonen, eller start igen.",
+      "again": "Start igen",
+      "againInfo": "Lukker mikrofonen og åbner den igen. Det, der allerede blev forstået, bevares.",
       "failed": "Browserens talegenkendelse svarede ikke. Prøv igen, eller vælg en anden stemme i Indstillinger."
     },
     "more": "Model, dybdegående research, budget…",

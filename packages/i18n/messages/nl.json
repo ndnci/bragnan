@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Deze browser kan de microfoon niet opnemen.",
       "denied": "Microfoontoegang is geblokkeerd. Sta het toe in de site-instellingen van je browser om te spreken.",
-      "unavailable": "Er kan geen microfoon worden gebruikt."
+      "unavailable": "Er kan geen microfoon worden gebruikt.",
+      "recognition": "De spraakherkenning van deze browser is uitgeschakeld. Schakel op een iPhone of iPad Dicteren in via Instellingen, Algemeen, Toetsenbord en probeer het opnieuw."
     },
     "empty": "Schrijf eerst iets of voeg een bestand toe.",
     "tooLong": "Een bericht mag maximaal {max, number} tekens bevatten: verkort het met {over, number}.",
@@ -234,6 +235,10 @@
       "cancel": "Spraakinvoer annuleren",
       "elapsed": "Luistertijd",
       "nothing": "Er is niets gehoord. Controleer de microfoon en probeer het opnieuw.",
+      "opening": "De microfoon is nog niet geopend. Als je apparaat erom vraagt, geef dan toestemming. Start anders opnieuw.",
+      "quiet": "Er is nog niets verstaan. Spreek wat dichter bij de microfoon of start opnieuw.",
+      "again": "Opnieuw starten",
+      "againInfo": "Deze knop sluit de microfoon en opent deze nog een keer. Wat al verstaan is, blijft behouden.",
       "failed": "De spraakherkenning van de browser reageerde niet. Probeer het opnieuw of kies een andere stem in Instellingen."
     },
     "more": "Model, diepgaand onderzoek, budget…",

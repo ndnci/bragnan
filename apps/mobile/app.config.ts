@@ -5,6 +5,12 @@ import * as recording from "./recording";
 // nothing here points at a hosted service by default.
 const projectId = process.env.BRAGNAN_EAS_PROJECT_ID;
 const bundle = process.env.BRAGNAN_APP_ID ?? "com.bragnan.app";
+/** The path of the google-services.json of a Firebase project: Android hands out no push token without one. */
+const firebase = process.env.BRAGNAN_GOOGLE_SERVICES_FILE;
+/** The privacy policy that the app opens. The one of the official app speaks of that app only: another build gives its own. */
+const policy =
+  process.env.BRAGNAN_PRIVACY_POLICY_URL ??
+  (bundle === "com.bragnan.app" ? "https://www.bragnan.com/legal/app" : undefined);
 /** Who signs the app of an iPhone, its widgets and that of the watch. Not needed for a simulator. */
 const team = process.env.BRAGNAN_APPLE_TEAM_ID;
 
@@ -65,6 +71,7 @@ const config: ExpoConfig = {
   },
   android: {
     package: bundle,
+    ...(firebase && { googleServicesFile: firebase }),
     adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#05021a" },
     // Written here rather than by the plugins of the packages, which ask for more: to write contacts and calendars,
     // reminders, a position in the background.
@@ -146,6 +153,8 @@ const config: ExpoConfig = {
         },
       },
     ],
+    // Before the one of Health Connect, to run after it.
+    "./plugins/health-reasons.js",
     // Read only, and only while the app is open.
     "react-native-health-connect",
     [
@@ -161,6 +170,10 @@ const config: ExpoConfig = {
   // Whether there is a demo to try (src/demo).
   extra: {
     demo: recording.there,
+    // Whether an Android phone can be handed a push token (src/native.ts).
+    androidPush: Boolean(firebase),
+    // What the app opens as its privacy policy (src/ui/PolicyLink.tsx).
+    ...(policy && { policy }),
     ...(projectId && { eas: { projectId } }),
   },
 };

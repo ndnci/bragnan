@@ -12,5 +12,21 @@
       </intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/glance_today" />
     </receiver>
+    <!-- Up to Android 13, Health Connect asks why; from Android 14, the system does, by the second name. -->
+    <activity android:name="com.bragnan.glance.WhyActivity" android:exported="true" android:theme="@android:style/Theme.NoDisplay">
+      <intent-filter>
+        <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+      </intent-filter>
+    </activity>
+    <activity-alias
+      android:name="com.bragnan.glance.WhyUsage"
+      android:exported="true"
+      android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+      android:targetActivity="com.bragnan.glance.WhyActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+        <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+      </intent-filter>
+    </activity-alias>
   </application>
 </manifest>
