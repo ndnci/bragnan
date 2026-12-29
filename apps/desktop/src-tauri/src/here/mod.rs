@@ -507,12 +507,12 @@ impl Job {
         if ended.success() {
             return Ok(());
         }
+        if declined(SYSTEM, ended.code()) {
+            // What the system says of it ("This incident has been reported.") would only worry who said no.
+            return Err("here_declined".into());
+        }
         Err(Stop {
-            why: if declined(SYSTEM, ended.code()) {
-                "here_declined"
-            } else {
-                "here"
-            },
+            why: "here",
             // The problem says more than the "1 problem above" that ends it.
             said: problem
                 .or(stopped)
@@ -779,29 +779,38 @@ pub async fn here_account(app: AppHandle) -> Result<(), Trouble> {
     browse(&app, link)
 }
 
-/// The account is asked for in the browser. Once it is made, this computer is connected.
+/// The account is asked for in the browser. Once it is made, this computer is connected. One that was installed again on what
+/// it held has its accounts: nothing is asked then.
 fn account_asked(app: &AppHandle) {
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
         window::home(&app).ok();
-        here_account(app.clone()).await.ok();
-        let begun = Instant::now();
+        let (begun, mut asked) = (Instant::now(), false);
         while begun.elapsed() < LOOKS_UNTIL {
-            tokio::time::sleep(LOOKS).await;
             if *held(&app.state::<Here>().now) != Now::Account {
                 return;
             }
-            if has_account(&app).await == Some(true) {
-                app.state::<Here>()
-                    .keep(|k| k.stage = Stage::Installed { account: true })
-                    .ok();
-                set(&app, Now::Running);
-                let port = held(&app.state::<Here>().kept).port;
-                if let Err(code) = home::connect(app.clone(), address(port)).await {
-                    window::trouble(&app, code);
+            match has_account(&app).await {
+                Some(true) => {
+                    app.state::<Here>()
+                        .keep(|k| k.stage = Stage::Installed { account: true })
+                        .ok();
+                    set(&app, Now::Running);
+                    let port = held(&app.state::<Here>().kept).port;
+                    if let Err(code) = home::connect(app.clone(), address(port)).await {
+                        window::trouble(&app, code);
+                    }
+                    return;
                 }
-                return;
+                Some(false) if !asked => {
+                    asked = true;
+                    if let Err(code) = here_account(app.clone()).await {
+                        window::trouble(&app, code);
+                    }
+                }
+                _ => {}
             }
+            tokio::time::sleep(LOOKS).await;
         }
     });
 }
