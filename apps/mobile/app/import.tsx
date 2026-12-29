@@ -176,7 +176,12 @@ export default function Import() {
       {now && now.status !== "cancelled" && (
         <View style={{ gap: 12 }} onLayout={(e) => (top.current = e.nativeEvent.layout.y)}>
           {(now.status === "previewed" || now.status === "done") && (
-            <LookedAt item={now} offered={offered} asking={ask.isPending} onAsk={() => ask.mutate({ item: now })} />
+            <LookedAt
+              item={now}
+              offered={offered}
+              asking={ask.isPending}
+              onAsk={() => ask.mutate({ item: now })}
+            />
           )}
           {now.status === "done" && (
             <BetterAfter

@@ -59,12 +59,14 @@ export const waitingOf = (x: { proposals?: Better[] }) =>
 export type Picks = Readonly<Record<string, boolean>>;
 /** Another one that takes the same name is not the one they answered. */
 const nameOf = (p: Better) => `${p.id} ${p.title}`;
-export const isPicked = (picks: Picks, p: Better) => picks[nameOf(p)] ?? (p.advised && p.state !== "not_done");
+export const isPicked = (picks: Picks, p: Better) =>
+  picks[nameOf(p)] ?? (p.advised && p.state !== "not_done");
 export const pick = (picks: Picks, p: Better, on: boolean): Picks => ({ ...picks, [nameOf(p)]: on });
 /** Only this one, when nothing was going to be done. */
 export const pickOnly = (all: Better[], one: Better): Picks =>
   all.reduce<Picks>((picks, p) => pick(picks, p, p.id === one.id), {});
-export const pickedIds = (all: Better[], picks: Picks) => all.filter((p) => isPicked(picks, p)).map((p) => p.id);
+export const pickedIds = (all: Better[], picks: Picks) =>
+  all.filter((p) => isPicked(picks, p)).map((p) => p.id);
 
 /** They give their data as a file, or keep it on a computer without SSH: there is no server to look at. */
 const FILE_ONLY = new Set([
