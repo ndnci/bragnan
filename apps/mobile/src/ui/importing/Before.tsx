@@ -121,7 +121,7 @@ export function Before({
 
       {comes("automations") && <Programs programs={programsOf(p)} about={t("preview.programsIntro")} />}
 
-      <BetterBefore proposals={proposals} ticked={picked} onTick={tick} />
+      <BetterBefore item={item.id} proposals={proposals} ticked={picked} onTick={tick} />
 
       {p.secrets.length > 0 && (
         <Card>

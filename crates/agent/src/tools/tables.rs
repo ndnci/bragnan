@@ -110,7 +110,7 @@ fn keys(fields: &[Field]) -> String {
 }
 
 /// A table by its name or its id; the error names those there are.
-async fn table(tx: &mut Tx, args: &Value) -> Result<Table, ToolError> {
+pub(super) async fn table(tx: &mut Tx, args: &Value) -> Result<Table, ToolError> {
     let wanted = said(args, "table")
         .ok_or_else(|| ToolError::Invalid("table is missing: its name or its id".into()))?;
     let all = tables::list(tx, true).await?;
@@ -509,7 +509,7 @@ impl Tool for SaveRows {
 }
 
 /// The name of the table a call is about, for the person who is asked.
-async fn named(ctx: &ToolCtx, args: &Value) -> Option<String> {
+pub(super) async fn named(ctx: &ToolCtx, args: &Value) -> Option<String> {
     let mut tx = ctx.db.scoped(ctx.scope).await.ok()?;
     let t = table(&mut tx, args).await.ok()?;
     tx.commit().await.ok()?;

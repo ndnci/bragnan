@@ -308,6 +308,8 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("notifications", PASSING),
     ("notification_deliveries", PASSING),
     ("app_events", PASSING),
+    ("data_copies", PASSING),
+    ("data_copy_rows", PASSING),
     ("data_imports", PASSING),
     ("media_jobs", PASSING),
     ("agent_import_remotes", PASSING),

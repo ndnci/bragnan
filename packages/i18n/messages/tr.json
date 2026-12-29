@@ -10658,12 +10658,16 @@
       "state": {
         "chosen": "Yapılacak",
         "done": "Yapıldı",
-        "not_done": "Yapılmadı"
+        "not_done": "Yapılmadı",
+        "copying": "Devam ediyor",
+        "held": "Tamamlanmadı"
       },
       "stateInfo": {
         "chosen": "İşaretlediniz. Bragnan bunu bu içe aktarmanın konuşmasında işin geri kalanıyla birlikte yapar.",
         "done": "Bragnan bunu yaptı. Kart şu anda orada ne olduğunu söyler.",
-        "not_done": "Söylendiği gibi yapılamadı. Kart nedenini ve geriye ne kaldığını söyler. Tekrar denemek için işaretleyin."
+        "not_done": "Söylendiği gibi yapılamadı. Kart nedenini ve geriye ne kaldığını söyler. Tekrar denemek için işaretleyin.",
+        "copying": "Konum hazır ve verileri buraya kopyalanıyor. Kart, ne kadar ilerlediğini gösterir.",
+        "held": "Konum hazır, ancak verilerinin kopyası sona ermeden durdu. Kart, nedenini ve ne yapılabileceğini gösterir."
       },
       "places": {
         "calendar": "Takvim",
@@ -10686,6 +10690,16 @@
         "computers": "Bilgisayarlar",
         "apps": "Uygulamalar",
         "creation": "Görseller, videolar ve sesler"
+      },
+      "data": {
+        "works": "İyi haber: verileriniz de geliyor.",
+        "worksInfo": "Bragnan {service} anahtarını denedi ve çalışıyor. Her şey buraya bir kez, arka planda kopyalanır. {service} içinde hiçbir şey değiştirilmez.",
+        "missing": "Verilerinizi de getirmek için önce bir {service} anahtarı ekleyin.",
+        "missingInfo": "Anahtar olmadan Bragnan burada yeri hazırlar ve boş kalır.",
+        "refused": "{service}, içe aktarımınızda bulunan anahtarı reddediyor. Verilerinizi de getirmek için başka bir anahtar verin.",
+        "unanswered": "{service} yanıt vermedi, bu yüzden Bragnan verilerinizin gelip gelemeyeceğini henüz bilmiyor.",
+        "add": "Anahtar ekle",
+        "addInfo": "{service} bağlantısını açar. Anahtarı kabul edildiğinde bu kart verilerinizin de geldiğini söyler."
       }
     },
     "advised": {
@@ -12746,7 +12760,9 @@
       "list_packs": "Paketleri listele",
       "add_pack": "Paket ekle",
       "computer_code": "Bilgisayarımdaki bir kodlama aracısına iş verin",
-      "import_propose": "Bragnan'da yapmayı önerin"
+      "import_propose": "Bragnan'da yapmayı önerin",
+      "copy_data": "Verileri bir tabloya kopyala",
+      "list_data_copies": "Veri kopyalarını gör"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -12920,7 +12936,9 @@
       "list_packs": "Bragnan ile gelen paketleri ve her birinin içerdiklerini listeler.",
       "add_pack": "Bir arada olan becerileri, otomasyonları ve talimatları tek seferde ekler.",
       "computer_code": "Bilgisayarınıza kurduğunuz bir kodlama aracısının bir proje üzerinde çalışmasını sağlar.",
-      "import_propose": "Diğer asistanın kullandığı hizmetler yerine Bragnan'ın kendisinin yapabileceklerinin kartlarını gösterir."
+      "import_propose": "Diğer asistanın kullandığı hizmetler yerine Bragnan'ın kendisinin yapabileceklerinin kartlarını gösterir.",
+      "copy_data": "Bağlı bir hizmetin tuttuğu verileri arka planda tablolarınızdan birine kopyalar.",
+      "list_data_copies": "Bağlı hizmetlerinizden gelen kopyaların nerede olduğunu ve birinin neden takıldığını okur."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -13094,7 +13112,9 @@
       "list_packs": "Bragnan, kendisiyle gelen paketleri, her birinin içerdiklerini ve bunlardan zaten sahip olduklarını görür. Bir dosyadan eklediğiniz paketleri okumaz. Hiçbir şeyi değiştirmez.",
       "add_pack": "Bragnan, kendisiyle gelen bir paketi veya bir kısmını ekler: becerileri etkinleştirilir, talimatları belleğinize gider, otomasyonları hemen başlamasını söylemediğiniz sürece duraklatılmış olarak gelir ve bağlantıları bir anahtar verene kadar bekler. İçerdiği her şeyle birlikte önce size sorulur, aksine karar vermediyseniz. Bir dosyadan paket ekleyemez: bunu Beceriler, Paketler bölümünde yaparsınız, orada hepsini görürsünüz. İstediğiniz zaman orada bir paketi kaldırabilirsiniz.",
       "computer_code": "Bilgisayarınıza kurduğunuz ve oturum açtığınız, Bragnan'ın değiştirmesine izin verdiğiniz bir klasördeki Claude Code veya Codex gibi bir kodlama aracısına bir iş parçası verir. En fazla {$codingAgentMinutes} dakika boyunca orada kendi başına çalışır, ardından Bragnan yanıtını okur. Bilgisayarda veya Bragnan'da, o aracı için aksini seçmediyseniz, her seferinde size sorar; dışarıdan bir şey okuduktan sonra her zaman size sorar. Bilgisayar, bir komuttan önce veya aracı klasöründen ayrılmadan önce size tekrar sorar. Bir kodlama aracısı, o bilgisayarda sizinle aynı haklara sahiptir: sormayan bir aracı geri tutulmaz. Kullandığı şey, kendi hesabınızdan üreticisiyle sayılır.",
-      "import_propose": "İçe aktarma ekranında, harici bir hizmet ya da diğer asistanın bir programı yerine Bragnan'ın kendisinin yapabileceklerinin kartlarını, her birinde bir kutuyla gösterir. Ardından işaretlediğiniz her kartın üzerine ne olduğunu yazar. İşaretlemeden önce hiçbir şey yapılmaz ve diğer hizmette hiçbir şey değiştirilmez veya silinmez. Yalnızca o içe aktarmayla ilgilenen konuşmada bulunur."
+      "import_propose": "İçe aktarma ekranında, harici bir hizmet ya da diğer asistanın bir programı yerine Bragnan'ın kendisinin yapabileceklerinin kartlarını, her birinde bir kutuyla gösterir. Ardından işaretlediğiniz her kartın üzerine ne olduğunu yazar. İşaretlemeden önce hiçbir şey yapılmaz ve diğer hizmette hiçbir şey değiştirilmez veya silinmez. Yalnızca o içe aktarmayla ilgilenen konuşmada bulunur.",
+      "copy_data": "APIs bölümünde bağladığınız bir hizmetin tüm listesini, örneğin bir Notion veritabanını veya bir Airtable tablosunu, tablolarınızdan birine kopyalar. Başlamadan önce ilk sayfayı okur, ardından bu sunucu arka planda, hizmet için yeterince yavaş bir şekilde devam eder. Bir hatadan sonra son satırdan devam eder ve hiçbir satır iki kez eklenmez. Bu tek bir kopyadır: hizmetteki sonraki değişiklikler gelmez. Hizmette hiçbir şey yazılmaz veya silinmez ve anahtarınız başka hiçbir yere gitmez. Paylaşılan bir alanda diğerleri satırları görür.",
+      "list_data_copies": "Kendi kopyalarınızın listesini okur: hangi hizmetten, hangi tabloya, kaç satır, neyi bekliyor ve ne saklanamadı. Hiçbir şeyi değiştirmez."
     }
   },
   "notFound": {
@@ -15338,6 +15358,7 @@
       "security_check": "Güvenlik kontrolü",
       "server_backup_nightly": "Gece yedeklemesini başlatma",
       "server_disk": "Diski dolduran şeyleri ölçme",
+      "data_copy": "Bağlı bir hizmetin verilerini kopyalama",
       "tables_import": "Bir dosyayı tabloya aktarma",
       "tasks_alone": "Bragnan'a bırakılan görevlere başlanıyor",
       "tasks_reminders": "Görev hatırlatıcıları",
@@ -16505,5 +16526,61 @@
     },
     "aboutAnswer": "“{question}” sorusuna verdiğiniz cevap hakkında:",
     "again": "Bunu dikkate alarak tekrar cevapla."
+  },
+  "copies": {
+    "running": "{service} hizmetinden kopyalanıyor",
+    "stuck": "{service} hizmetinden kopyalama takıldı",
+    "stopped": "{service} hizmetinden kopyalama durduruldu",
+    "done": "{service} hizmetinden kopyalandı",
+    "progress": "{copied, plural, one {# satır kopyalandı} other {# satır kopyalandı}}",
+    "progressOf": "{total, number} satırdan {copied, number} tanesi",
+    "starting": "İlk satırlar yolda.",
+    "background": "Bu sayfadan ayrılabilirsiniz: kendiliğinden devam eder.",
+    "waits": {
+      "rate_limited": "{service} yavaşlamanızı istedi. Kopyalama kendiliğinden devam eder. Sonraki deneme: {time}.",
+      "unreachable": "{service} yanıt vermiyor. Bragnan kendiliğinden tekrar dener. Sonraki deneme: {time}.",
+      "failed": "Bu sunucuda bir sorun oluştu. Bragnan kendiliğinden tekrar dener. Sonraki deneme: {time}."
+    },
+    "steps": {
+      "title": "Kopyalama adımları",
+      "key": "Anahtar",
+      "table": "Tablo",
+      "rows": "Satırlar",
+      "end": "Listenin sonu",
+      "states": {
+        "done": "tamamlandı",
+        "now": "devam ediyor",
+        "wrong": "takıldı",
+        "waits": "henüz değil"
+      }
+    },
+    "reasons": {
+      "rate_limited": "{service} sürekli yavaşlamanızı istiyor. Sınırı bugün için tükenmiş olabilir.",
+      "unreachable": "{service} birkaç saattir yanıt vermiyor.",
+      "failed": "Bu sunucuda birkaç kez bir şeyler ters gitti.",
+      "key_refused": "{service} anahtarı reddediyor veya anahtar bu listeyi görmüyor. Anahtarı değiştirin veya {service} içinde ona erişim verin.",
+      "not_connected": "{service} artık bağlı değil veya APIs bölümünde kapatıldı.",
+      "refused": "{service}, Bragnan'ın istediğini reddediyor. Bragnan'dan bakmasını isteyin: düzeltebilir.",
+      "unexpected_answer": "{service} öncekinden farklı yanıt veriyor. Bragnan'dan bakmasını isteyin: düzeltebilir.",
+      "another_address": "{service} anahtarınızın asla gitmediği başka bir adrese gönderiyor. Bragnan'dan başka bir yol aramasını isteyin.",
+      "goes_round": "{service} aynı sayfayı tekrar tekrar veriyor. Bragnan'dan bakmasını isteyin: düzeltebilir.",
+      "table_full": "Tablo tutabileceği kadar satıra sahip ({$tableRows}).",
+      "table_gone": "Tablo silindi veya artık içine yazamıyorsunuz."
+    },
+    "said": "{service} şöyle yanıtlıyor: {words}",
+    "safe": "{copied, plural, =0 {Henüz hiçbir şey kopyalanmadı.} one {Zaten kopyalanan satır güvende.} other {Zaten kopyalanan # satır güvende.}}",
+    "resume": "Devam et",
+    "resumeInfo": "Kopyalanan son satırdan devam eder. Hiçbir şey baştan başlamaz ve hiçbir satır iki kez eklenmez.",
+    "ask": "Bragnan'dan bakmasını iste",
+    "askInfo": "Bragnan, kopyayı başlatan konuşmada neden takıldığını okur ve mümkün olduğunda düzeltir. Sizin modelinizi kullanır.",
+    "askRequest": "{service} hizmetinden “{table}” tablosuna yapılan kopya takıldı. Nedenini inceleyin, düzeltebileceklerinizi düzeltin ve devam etmesini sağlayın.",
+    "openApis": "API'leri aç",
+    "openApisInfo": "Bağlantılarınızın ve anahtarlarının bulunduğu ekran.",
+    "stop": "Durdur",
+    "stopConfirm": "{service} hizmetinden yapılan kopya durdurulsun mu? {copied, plural, =0 {Henüz hiçbir şey kopyalanmadı.} one {Zaten kopyalanan satır kalır.} other {Zaten kopyalanan # satır kalır.}} Daha sonra devam etmesine izin verebilirsiniz.",
+    "skipped": "{count, plural, one {# satır dışarıda bırakıldı} other {# satır dışarıda bırakıldı}}",
+    "emptied": "{count, plural, one {# hücre boş bırakıldı} other {# hücre boş bırakıldı}}",
+    "forget": "Bunu bir daha gösterme",
+    "open": "Tabloyu aç"
   }
 }

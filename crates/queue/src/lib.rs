@@ -36,6 +36,7 @@ pub const OPTIONAL_KINDS: &[&str] = &[
     "automations.care_one",
     "bank.sync",
     "contacts.sync",
+    "data.copy",
     "files.links",
     "files.migrate",
     "goals.check",

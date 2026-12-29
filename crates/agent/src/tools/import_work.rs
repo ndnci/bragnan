@@ -17,6 +17,7 @@ use uuid::Uuid;
 
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 use crate::imports::better::{self, Place};
+use crate::imports::reach::{self, KeyState};
 use crate::imports::remote::Access;
 use crate::imports::{self, AgentImport, Noted, commands, job};
 
@@ -138,6 +139,13 @@ static PROPOSE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
                                 },
                                 "required": ["warning", "text"],
                                 "additionalProperties": false
+                            },
+                            "service": {
+                                "type": "string",
+                                "enum": bragnan_apis::services::all().iter().map(|s| s.id.as_str()).collect::<Vec<_>>(),
+                                "description": "When its data should come too, the service that holds them. The server then \
+                                                tries the key it finds and says on the card whether the data comes, or that \
+                                                a key is needed: do not write it yourself in `what` nor in `note`."
                             },
                             "advised": {
                                 "type": "boolean",
@@ -410,6 +418,25 @@ impl ImportWork {
                 "The import is going on: propose again once it is done.".into(),
             ));
         }
+        // Before anything is locked: a service may take its time.
+        let asked: Vec<String> = given
+            .proposals
+            .iter()
+            .flatten()
+            .filter_map(|p| p.service.clone())
+            .collect();
+        let reached = if asked.is_empty() {
+            Vec::new()
+        } else {
+            let dir = if import.status == "previewed" {
+                job::unpacked(&self.access.imports(&ctx.db), ctx.scope, import.id)
+                    .await
+                    .ok()
+            } else {
+                None
+            };
+            reach::look(&ctx.db, &ctx.envelope, ctx.scope, dir, &asked).await?
+        };
         let mut tx = ctx.db.scoped(ctx.scope).await?;
         let mut said = Vec::new();
         let mut summary = String::new();
@@ -421,7 +448,7 @@ impl ImportWork {
             summary = format!("{}: {}", p.title, if f.done { "done" } else { "not done" });
         }
         if let Some(written) = given.proposals {
-            let shown = better::propose(&mut tx, import.id, written).await?;
+            let shown = better::propose(&mut tx, import.id, written, &reached).await?;
             let list = shown
                 .iter()
                 .map(|p| format!("{} ({})", p.title, p.id))
@@ -430,6 +457,19 @@ impl ImportWork {
             said.push(format!(
                 "On the screen of the import, for the user to tick: {list}. [See what was found](/account/import)"
             ));
+            for d in &reached {
+                said.push(format!(
+                    "{}: {}",
+                    d.name,
+                    match d.key {
+                        KeyState::Works => "the key works, and its card says that the data comes too.",
+                        KeyState::Refused =>
+                            "the key is refused. Its card asks for another one, with a button.",
+                        KeyState::Unanswered => "it did not answer, so its card promises nothing.",
+                        KeyState::Missing => "no key was found. Its card asks for one, with a button.",
+                    }
+                ));
+            }
             summary = format!("Proposed {} to do in Bragnan.", shown.len());
         }
         tx.commit().await.map_err(db_err)?;

@@ -67,6 +67,7 @@ import { ColumnsView } from "./ColumnsView";
 import { FieldWindow } from "./FieldWindow";
 import { Filters, startOf } from "./Filters";
 import { Grid, type Lot } from "./Grid";
+import { TableCopy } from "./CopyState";
 import { ImportState } from "./ImportState";
 import { ImportWindow } from "./ImportWindow";
 import { canGroup, isNumber, KIND_ICONS } from "./kinds";
@@ -195,6 +196,7 @@ function Opened({ table, view: viewId, row }: { table: TableDetail; view?: strin
       <Head table={table} view={view} viewing={viewing} />
       {table.archived_at && <Alert color="gray">{t("archivedInfo")}</Alert>}
       <ImportState table={table.id} />
+      <TableCopy table={table.id} />
       <ViewTabs table={table} view={view} viewing={viewing} />
       <LookPicker fields={table.fields} viewing={viewing} />
       <div className="flex flex-wrap items-end gap-2">

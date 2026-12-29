@@ -3,6 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { cardsOfReport, progressOf, programsOf } from "@bragnan/client/imports";
 import type { Schemas } from "@bragnan/sdk";
+import { Bar } from "../Bar";
 import { Icon } from "../icons";
 import { Button, Card, Label, Note, Notice, Title } from "../kit";
 import { mix, useTheme } from "../theme";
@@ -104,22 +105,6 @@ export function After({
   );
 }
 
-function Bar({ part, label, tone }: { part: number; label: string; tone?: string }) {
-  const theme = useTheme();
-  const now = Math.round(part * 100);
-  return (
-    <View
-      accessible
-      accessibilityRole="progressbar"
-      accessibilityLabel={label}
-      accessibilityValue={{ min: 0, max: 100, now }}
-      style={[styles.bar, { backgroundColor: theme.line }]}
-    >
-      <View style={[styles.full, { width: `${now}%`, backgroundColor: tone ?? theme.accent }]} />
-    </View>
-  );
-}
-
 /** One under the other, each with what it has done. */
 function Steps({ item }: { item: Item }) {
   const t = useTranslations("shared.imports.steps");
@@ -213,8 +198,6 @@ function Counted({ check, some }: { check: Schemas["AgentImportCheck"]; some: bo
 const styles = StyleSheet.create({
   fill: { flex: 1, gap: 2 },
   left: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 40 },
-  bar: { height: 8, borderRadius: 4, overflow: "hidden" },
-  full: { height: 8, borderRadius: 4 },
   step: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 40 },
   mark: {
     width: 30,
