@@ -3666,7 +3666,7 @@
       "broken": "{count, plural, one {Un point ne va toujours pas} other {# points ne vont toujours pas}}",
       "quote": "Dans la réponse : « {quote} »",
       "unavailable": "Cette réponse n’a pas pu être vérifiée avant d’être donnée.",
-      "about": "Voici ce que Bragnan a compris de votre demande. Il écrit un brouillon, le compare à chaque point et corrige ce qui ne va pas. Vous voyez ensuite une seule réponse, déjà vérifiée. Vous l’avez choisi avec « Vérifier avant de répondre »."
+      "about": "Voici ce que Bragnan a compris de votre demande. Il écrit un brouillon, le compare à chaque point et corrige ce qui ne va pas. Vous voyez ensuite une seule réponse, déjà vérifiée. Vous l’avez choisi avec « Vérifier avant de répondre »."
     },
     "dislike": {
       "label": "Je n’aime pas cette réponse",

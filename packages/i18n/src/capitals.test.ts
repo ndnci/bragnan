@@ -40,7 +40,8 @@ const read = (folder: string, locale: string) => {
 const first = (text: string) => /^\p{L}[\p{L}\p{M}]*/u.exec(text)?.[0] ?? "";
 
 describe("a text that begins with a capital in English begins with one in every language", () => {
-  // A name written small whatever the place ("gVisor", "https", "iPhone") is in the English text too.
+  // A name written small whatever the place ("gVisor", "https", "iPhone") is in the English text too, here with
+  // what some languages add to it.
   it.each(locales.filter((l) => l !== "en"))("%s", (locale) => {
     const small = folders.flatMap((folder) => {
       const [english, translated] = [read(folder, "en"), read(folder, locale)];
@@ -53,7 +54,9 @@ describe("a text that begins with a capital in English begins with one in every 
           /^\p{Ll}/u.test(word) &&
           // Georgian has no capitals at the start of a sentence.
           !/^\p{Script=Georgian}/u.test(word) &&
-          !source.includes(word) &&
+          !(source.match(/\p{L}{2,}/gu) ?? []).some((name) =>
+            name.length > 2 ? word.startsWith(name) : word === name,
+          ) &&
           !SMALL.some((s) => s.test(key));
         return wrong ? [`${folder}/${key}: ${text.slice(0, 60)}`] : [];
       });
