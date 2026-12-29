@@ -2446,6 +2446,8 @@
       "worked": "工作了 {time}",
       "working": "已工作 {time}",
       "thought": "思考",
+      "thinking": "思考中…",
+      "thoughtApart": "已用另一种语言思考过",
       "yours": "您写了",
       "more": "阅读全部",
       "less": "收起"

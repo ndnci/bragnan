@@ -2446,6 +2446,8 @@
       "worked": "{time} işlədi",
       "working": "{time} işləyir",
       "thought": "Düşünür",
+      "thinking": "Düşünür…",
+      "thoughtApart": "Bu barədə başqa dildə düşündü",
       "yours": "Siz yazdınız",
       "more": "Hamısını oxu",
       "less": "Daha az göstər"

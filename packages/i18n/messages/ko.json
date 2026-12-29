@@ -2446,6 +2446,8 @@
       "worked": "{time} 동안 작업했습니다",
       "working": "{time} 동안 작업 중입니다",
       "thought": "생각합니다",
+      "thinking": "생각 중이에요…",
+      "thoughtApart": "다른 언어로 생각했어요",
       "yours": "작성하셨습니다",
       "more": "전체 읽기",
       "less": "간단히 보기"
