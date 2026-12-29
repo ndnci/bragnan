@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "此版本中尚不可用",
     "unavailableBody": "此模块是 Bragnan 的一部分，正在实现中。此处没有任何模拟内容。",
-    "backTo": "返回 {screen}"
+    "backTo": "返回 {screen}",
+    "notLoaded": {
+      "offlineTitle": "此屏幕需要网络连接",
+      "offlineBody": "此设备保存着请求、任务、日历、自动化和文件名。连接恢复后，此屏幕会自动打开。",
+      "title": "此屏幕未加载",
+      "body": "其文件未从服务器获取。连接可能短暂中断，或者 Bragnan 刚刚更新。",
+      "retry": "重试"
+    }
   },
   "setup": {
     "title": "欢迎使用 Bragnan",
@@ -15101,6 +15108,7 @@
     "silentKept": "Bragnan 没有响应。此页面会继续尝试，并显示此设备在 {when} 保留的内容。",
     "offline": "无连接。您写的内容会留在这里，直到连接恢复。",
     "offlineKept": "无连接。您看到的是此设备在 {when} 保留的内容。",
+    "notKept": "未连接。此设备未保留此屏幕的全部内容：连接恢复后，其余内容会自动显示。",
     "renewed": "Bragnan 现已更新至版本 {version}。请完成您正在编写的内容，然后重新加载页面。",
     "reload": "重新加载"
   },

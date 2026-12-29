@@ -28,8 +28,8 @@ export class Copies {
     private readonly ask: (request: Request) => Promise<Response>,
     /** Whether this device keeps copies at all. */
     private readonly on: () => boolean,
-    /** Told when an answer comes from here (its time), or from the server again (`null`). */
-    private readonly tell: (at: number | null) => void,
+    /** Told when an answer comes from here (its time), when this device has none, or when the server answers again (`null`). */
+    private readonly tell: (at: number | "missing" | null) => void,
     private readonly now: () => number = Date.now,
   ) {}
 
@@ -77,7 +77,10 @@ export class Copies {
 
   private async kept(key: string): Promise<Response | null> {
     const copy = await this.read(key);
-    if (!copy) return null;
+    if (!copy) {
+      this.tell("missing");
+      return null;
+    }
     this.tell(copy.at);
     return Response.json(copy.body, { headers: { [KEPT_AT]: String(copy.at) } });
   }

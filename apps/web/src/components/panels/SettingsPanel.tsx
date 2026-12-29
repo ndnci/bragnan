@@ -325,6 +325,7 @@ function General() {
           description={t("settings.pointer.help")}
           checked={pointerLight}
           onChange={(e) => setPointerLight(e.currentTarget.checked)}
+          mb="sm"
         />
         <OfflineSwitch />
       </section>
@@ -388,7 +389,6 @@ function OfflineSwitch() {
         checked={offered && keeps()}
         disabled={!able}
         onChange={(e) => void setKeeps(e.currentTarget.checked)}
-        mb="sm"
         data-testid="offline-switch"
       />
     </DisabledReason>

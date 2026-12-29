@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Not available in this build yet",
     "unavailableBody": "This module is part of Bragnan and is being implemented. Nothing here is simulated.",
-    "backTo": "Back to {screen}"
+    "backTo": "Back to {screen}",
+    "notLoaded": {
+      "offlineTitle": "This screen needs the connection",
+      "offlineBody": "This device keeps the requests, the tasks, the calendar, the automations and the names of the files. This screen opens by itself once the connection is back.",
+      "title": "This screen did not load",
+      "body": "Its files did not come from the server. The connection may have been cut for a moment, or Bragnan was just updated.",
+      "retry": "Try again"
+    }
   },
   "setup": {
     "title": "Welcome to Bragnan",
@@ -15101,6 +15108,7 @@
     "silentKept": "Bragnan does not answer. This page keeps trying, and shows what this device kept on {when}.",
     "offline": "No connection. What you write stays here until it is back.",
     "offlineKept": "No connection. You see what this device kept on {when}.",
+    "notKept": "No connection. This device did not keep all of this screen: the rest comes by itself once the connection is back.",
     "renewed": "Bragnan is now on version {version}. Finish what you were writing, then reload the page.",
     "reload": "Reload"
   },

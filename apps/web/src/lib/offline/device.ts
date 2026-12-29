@@ -10,6 +10,8 @@ import { dropShell } from "./shell";
 import { Device } from "./store";
 
 const CHOICE = "bragnan-offline";
+/** When the lists and the latest answers were last read ahead. */
+export const FETCHED = "bragnan-offline-at";
 /** This instance lets no device keep anything, as it last said. */
 const REFUSED = "bragnan-offline-refused";
 
@@ -52,15 +54,21 @@ export const keeps = () => canKeep() && !refused() && (chosen() ?? isInstalled()
 interface Offline {
   /** What is on screen was read from this device, at this moment (milliseconds); `null`: from the server. */
   since: number | null;
+  /** Something on screen is not on this device. */
+  missing: boolean;
   /** Counts the changes of the choice: whoever shows it reads it again. */
   changes: number;
 }
 
-export const useOffline = create<Offline>(() => ({ since: null, changes: 0 }));
+export const useOffline = create<Offline>(() => ({ since: null, missing: false, changes: 0 }));
 
 /** Several answers come together: the oldest of them says since when it dates, until the server answers again. */
-function tell(at: number | null) {
-  const { since } = useOffline.getState();
+function tell(at: number | "missing" | null) {
+  const { since, missing } = useOffline.getState();
+  if (at === "missing" || at === null) {
+    if (missing !== (at !== null)) useOffline.setState({ missing: at !== null });
+    if (at !== null) return;
+  }
   if (at === null ? since !== null : since === null || at < since) useOffline.setState({ since: at });
 }
 
@@ -72,8 +80,9 @@ export const isCut = () =>
 
 /** Nothing of the person stays on this device; what they chose for it does. */
 export async function forgetHere() {
-  useOffline.setState({ since: null });
+  useOffline.setState({ since: null, missing: false });
   if (!canKeep()) return;
+  localStorage.removeItem(FETCHED);
   await Promise.all([copies.forget(), dropShell()]);
 }
 

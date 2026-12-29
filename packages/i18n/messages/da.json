@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Ikke tilgængelig i denne version endnu",
     "unavailableBody": "Dette modul er en del af Bragnan og er under implementering. Intet her er simuleret.",
-    "backTo": "Tilbage til {screen}"
+    "backTo": "Tilbage til {screen}",
+    "notLoaded": {
+      "offlineTitle": "Denne skærm kræver forbindelse",
+      "offlineBody": "Denne enhed gemmer anmodningerne, opgaverne, kalenderen, automatiseringerne og filnavnene. Denne skærm åbner af sig selv, når forbindelsen er tilbage.",
+      "title": "Denne skærm blev ikke indlæst",
+      "body": "Dens filer kom ikke fra serveren. Forbindelsen kan være blevet afbrudt et øjeblik, eller Bragnan er lige blevet opdateret.",
+      "retry": "Prøv igen"
+    }
   },
   "setup": {
     "title": "Velkommen til Bragnan",
@@ -15101,6 +15108,7 @@
     "silentKept": "Bragnan svarer ikke. Denne side bliver ved med at prøve og viser det, denne enhed gemte den {when}.",
     "offline": "Ingen forbindelse. Det, du skriver, bliver her, indtil forbindelsen er tilbage.",
     "offlineKept": "Ingen forbindelse. Du ser det, denne enhed gemte den {when}.",
+    "notKept": "Ingen forbindelse. Denne enhed gemte ikke hele denne skærm: resten kommer af sig selv, når forbindelsen er tilbage.",
     "renewed": "Bragnan er nu på version {version}. Afslut det, du var ved at skrive, og genindlæs derefter siden.",
     "reload": "Genindlæs"
   },

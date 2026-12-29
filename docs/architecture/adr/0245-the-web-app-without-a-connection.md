@@ -32,7 +32,11 @@ of which 0.4 s before its first byte.
 - **Copies end**: 30 days without being read again, 800 of them at most, all at once when the person signs out, when the session is refused, when somebody
   else signs in, or when the switch is turned off.
 - **A little is read ahead**, once an hour at most and one address at a time: the lists, and the latest 20 answers.
-- **It is said.** Without an answer of the server, a line gives the date of what is on screen.
+- **It is said.** Without an answer of the server, a line gives the date of what is on screen. In a window, the same line says when something
+  was not kept, and a screen this device has no files of says that it needs the connection: it opens by itself once it is back. Lists are asked for
+  even when the device says it is not connected (`networkMode: "offlineFirst"`), or their copies would never be read.
+- **The screens kept are loaded from one place** (`components/panels/everyday.ts`). Another `import()` of the same screen comes in other files, which
+  were not on the device: the screens did not open without a connection, found on 2026-12-29 by opening them.
 
 ## Not chosen
 

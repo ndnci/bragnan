@@ -2,12 +2,13 @@
 
 import { useQueryClient, type QueryClient, type QueryKey } from "@tanstack/react-query";
 import { useEffect } from "react";
+import { EVERYDAY } from "@/components/panels/everyday";
 import type { RecentRequest } from "../api";
 import { CARDS } from "../board";
 import { registration } from "../push";
 import { inboxKeys, keys, providerKeys } from "../queryKeys";
 import { writing } from "../writing";
-import { copies, isCut, keeps, setOffered, useOffline } from "./device";
+import { copies, FETCHED, isCut, keeps, setOffered, useOffline } from "./device";
 import { keepShell } from "./shell";
 
 /** What the home screen shows first: from the copies, until the server has answered. */
@@ -32,6 +33,12 @@ async function showFirst(qc: QueryClient) {
 
 /** What the person did not open on this device, and would look for on a train. The screens ask for the same addresses. */
 const LISTS = [
+  "/api/v1/tasks?place=all&review=false&status=todo%2Cin_progress&sort=priority",
+  "/api/v1/tasks?place=all&review=true&status=todo%2Cin_progress",
+  "/api/v1/task-lists?archived=false",
+  "/api/v1/task-labels",
+  "/api/v1/runs/topics?limit=1",
+  "/api/v1/runs/topics?sort=last_asked&ascending=false&offset=0&limit=50",
   "/api/v1/subjects",
   "/api/v1/notifications?limit=50",
   "/api/v1/goals",
@@ -42,7 +49,6 @@ const LATEST = 20;
 /** Once the app is at rest, and not more often than this. */
 const REST_MS = 6_000;
 const AGAIN_MS = 3_600_000;
-const FETCHED = "bragnan-offline-at";
 /** Between two reads: nobody waits for them, the server has others to serve. */
 const PACE_MS = 150;
 
@@ -53,6 +59,11 @@ const read = async (address: string) => {
 
 /** Reads ahead the lists and the latest answers. Ends at the first failure: the next opening tries again. */
 async function readAhead(signal: AbortSignal) {
+  // A page the server made has these inside it: the app never asked for them, and could not open without them.
+  for (const [, address] of FIRST) {
+    if (signal.aborted || isCut()) return;
+    if (!(await copies.read(address))) await read(address);
+  }
   if (Date.now() - Number(localStorage.getItem(FETCHED) ?? 0) < AGAIN_MS) return;
   localStorage.setItem(FETCHED, String(Date.now()));
   let latest: RecentRequest[] = [];
@@ -72,14 +83,7 @@ async function readAhead(signal: AbortSignal) {
 }
 
 /** The screens people look at without a connection: loaded once, their files are kept by the service worker. */
-const everyday = () =>
-  Promise.all([
-    import("@/components/panels/TasksPanel"),
-    import("@/components/panels/RequestsPanel"),
-    import("@/components/panels/CalendarPanel"),
-    import("@/components/panels/FilesPanel"),
-    import("@/components/panels/AutomationsPanel"),
-  ]);
+const everyday = () => Promise.all(Object.values(EVERYDAY).map((load) => load()));
 
 /**
  * Has this device open the app by itself the next time (ADR-0245): shows what it kept until the server answers, then

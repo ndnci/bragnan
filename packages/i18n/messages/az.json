@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Hələ bu quruluşda mövcud deyil",
     "unavailableBody": "Bu modul Bragnan-ın bir hissəsidir və hazırda tətbiq edilir. Burada heç nə simulyasiya edilmir.",
-    "backTo": "{screen} səhifəsinə qayıt"
+    "backTo": "{screen} səhifəsinə qayıt",
+    "notLoaded": {
+      "offlineTitle": "Bu ekran üçün bağlantı lazımdır",
+      "offlineBody": "Bu cihaz sorğuları, tapşırıqları, təqvimi, avtomatlaşdırmaları və faylların adlarını saxlayır. Bağlantı bərpa olunan kimi bu ekran özü açılır.",
+      "title": "Bu ekran yüklənmədi",
+      "body": "Onun faylları serverdən gəlmədi. Bağlantı bir anlıq kəsilmiş ola bilər və ya Bragnan yenicə yenilənmişdir.",
+      "retry": "Yenidən cəhd edin"
+    }
   },
   "setup": {
     "title": "Bragnan-a xoş gəlmisiniz",
@@ -15101,6 +15108,7 @@
     "silentKept": "Bragnan cavab vermir. Bu səhifə cəhd etməyə davam edir və bu cihazın {when} tarixində saxladığını göstərir.",
     "offline": "Bağlantı yoxdur. Yazdıqlarınız bağlantı bərpa olunana qədər burada qalır.",
     "offlineKept": "Bağlantı yoxdur. Bu cihazın {when} tarixində saxladığını görürsünüz.",
+    "notKept": "Bağlantı yoxdur. Bu cihaz bu ekranın hamısını saxlamadı: qalan hissə bağlantı bərpa olunan kimi özü gəlir.",
     "renewed": "Bragnan indi {version} versiyasındadır. Yazdığınızı tamamlayın, sonra səhifəni yenidən yükləyin.",
     "reload": "Yenidən yükləyin"
   },

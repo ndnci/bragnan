@@ -20,7 +20,7 @@ let store: Memory;
 let on: boolean;
 let now: number;
 const ask = vi.fn<(request: Request) => Promise<Response>>();
-const tell = vi.fn<(at: number | null) => void>();
+const tell = vi.fn<(at: number | "missing" | null) => void>();
 let copies: Copies;
 
 beforeEach(() => {
@@ -39,6 +39,16 @@ beforeEach(() => {
 });
 
 describe("the copies of a device", () => {
+  it("says that something is not here, when nobody answers and nothing was kept", async () => {
+    ask.mockRejectedValue(new TypeError("Failed to fetch"));
+    await expect(copies.fetch(read("tasks"))).rejects.toThrow("Failed to fetch");
+    expect(tell).toHaveBeenLastCalledWith("missing");
+    // What is never kept says nothing: its screen does.
+    tell.mockReset();
+    await expect(copies.fetch(read("vault/secrets"))).rejects.toThrow("Failed to fetch");
+    expect(tell).not.toHaveBeenCalled();
+  });
+
   it("gives what was read last when nobody answers, and says since when", async () => {
     ask.mockResolvedValueOnce(json([{ title: "Buy bread" }]));
     await copies.fetch(read("tasks?done=false"));

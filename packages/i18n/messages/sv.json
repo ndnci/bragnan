@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Inte tillgänglig i denna version än",
     "unavailableBody": "Denna modul är en del av Bragnan och håller på att implementeras. Ingenting här är simulerat.",
-    "backTo": "Tillbaka till {screen}"
+    "backTo": "Tillbaka till {screen}",
+    "notLoaded": {
+      "offlineTitle": "Den här skärmen kräver anslutning",
+      "offlineBody": "Den här enheten behåller förfrågningarna, uppgifterna, kalendern, automatiseringarna och filnamnen. Den här skärmen öppnas av sig själv så snart anslutningen är tillbaka.",
+      "title": "Den här skärmen laddades inte",
+      "body": "Dess filer kom inte från servern. Anslutningen kan ha brutits ett ögonblick, eller så har Bragnan precis uppdaterats.",
+      "retry": "Försök igen"
+    }
   },
   "setup": {
     "title": "Välkommen till Bragnan",
@@ -15101,6 +15108,7 @@
     "silentKept": "Bragnan svarar inte. Den här sidan fortsätter att försöka och visar det som den här enheten behöll {when}.",
     "offline": "Ingen anslutning. Det du skriver stannar här tills anslutningen är tillbaka.",
     "offlineKept": "Ingen anslutning. Du ser det som den här enheten behöll {when}.",
+    "notKept": "Ingen anslutning. Den här enheten behöll inte allt på den här skärmen: resten kommer av sig självt så snart anslutningen är tillbaka.",
     "renewed": "Bragnan är nu på version {version}. Avsluta det du skrev och ladda sedan om sidan.",
     "reload": "Ladda om"
   },

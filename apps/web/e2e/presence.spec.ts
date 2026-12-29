@@ -9186,7 +9186,7 @@ test("offline: a device that keeps a copy opens and reads without a connection, 
   // In a tab, nothing is kept until the person says so.
   const keptPages = () =>
     device.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith("bragnan-")));
-  await device.goto("/account/profile");
+  await device.goto("/account/general");
   const choice = device.getByRole("switch", { name: "Open without a connection" });
   await expect(choice).not.toBeChecked();
   expect(await keptPages()).toEqual([]);
@@ -9198,7 +9198,7 @@ test("offline: a device that keeps a copy opens and reads without a connection, 
   const ahead = device.waitForResponse((r) => r.url().endsWith(`/api/v1/runs/${id}/topic`), {
     timeout: 90_000,
   });
-  await choice.check({ force: true });
+  await choice.press("Space");
   await ahead;
   expect(await keptPages()).toHaveLength(2);
 
@@ -9222,6 +9222,11 @@ test("offline: a device that keeps a copy opens and reads without a connection, 
   await device.goto(`/requests/${id}`);
   const word = /[\p{L}\d]{5,}/u.exec(markdown)?.[0] ?? markdown.trim();
   await expect(device.getByRole("main").getByText(word).first()).toBeVisible();
+  // The lists were read ahead, though this device never opened them; the vault says why it is empty.
+  await device.goto("/tasks");
+  await expect(device.getByTestId("panel-offline")).toContainText("You see what this device kept on");
+  await device.goto("/vault");
+  await expect(device.getByText("This screen needs the connection")).toBeVisible();
   // What must not leave the server is not there.
   const addresses = await device.evaluate(
     () =>

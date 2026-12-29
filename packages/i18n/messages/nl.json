@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Nog niet beschikbaar in deze versie",
     "unavailableBody": "Deze module maakt deel uit van Bragnan en wordt geïmplementeerd. Er wordt niets gesimuleerd.",
-    "backTo": "Terug naar {screen}"
+    "backTo": "Terug naar {screen}",
+    "notLoaded": {
+      "offlineTitle": "Dit scherm heeft de verbinding nodig",
+      "offlineBody": "Dit apparaat bewaart de verzoeken, de taken, de agenda, de automatiseringen en de namen van de bestanden. Dit scherm opent vanzelf zodra de verbinding terug is.",
+      "title": "Dit scherm is niet geladen",
+      "body": "De bestanden zijn niet van de server gekomen. De verbinding kan even verbroken zijn geweest, of Bragnan is zojuist bijgewerkt.",
+      "retry": "Opnieuw proberen"
+    }
   },
   "setup": {
     "title": "Welkom bij Bragnan",
@@ -15101,6 +15108,7 @@
     "silentKept": "Bragnan antwoordt niet. Deze pagina blijft het proberen en toont wat dit apparaat op {when} heeft bewaard.",
     "offline": "Geen verbinding. Wat je schrijft blijft hier tot de verbinding terug is.",
     "offlineKept": "Geen verbinding. Je ziet wat dit apparaat op {when} heeft bewaard.",
+    "notKept": "Geen verbinding. Dit apparaat heeft niet alles van dit scherm bewaard: de rest komt vanzelf terug zodra de verbinding er weer is.",
     "renewed": "Bragnan is nu op versie {version}. Maak af waar je mee bezig was en laad de pagina opnieuw.",
     "reload": "Opnieuw laden"
   },

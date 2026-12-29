@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Pas encore disponible dans cette version",
     "unavailableBody": "Ce module fait partie de Bragnan et est en cours d’implémentation. Rien ici n’est simulé.",
-    "backTo": "Retour : {screen}"
+    "backTo": "Retour : {screen}",
+    "notLoaded": {
+      "offlineTitle": "Cet écran nécessite la connexion",
+      "offlineBody": "Cet appareil conserve les demandes, les tâches, le calendrier, les automatisations et les noms des fichiers. Cet écran s’ouvre tout seul dès que la connexion est rétablie.",
+      "title": "Cet écran ne s’est pas chargé",
+      "body": "Ses fichiers ne proviennent pas du serveur. La connexion a peut-être été coupée un instant, ou Bragnan vient d’être mis à jour.",
+      "retry": "Réessayer"
+    }
   },
   "setup": {
     "title": "Bienvenue dans Bragnan",
@@ -15101,6 +15108,7 @@
     "silentKept": "Bragnan ne répond pas. Cette page continue d’essayer et affiche ce que cet appareil a conservé le {when}.",
     "offline": "Aucune connexion. Ce que vous écrivez reste ici jusqu’au retour de la connexion.",
     "offlineKept": "Aucune connexion. Vous voyez ce que cet appareil a conservé le {when}.",
+    "notKept": "Aucune connexion. Cet appareil n’a pas conservé tout cet écran : le reste arrive tout seul dès que la connexion est rétablie.",
     "renewed": "Bragnan est maintenant en version {version}. Terminez ce que vous écriviez, puis rechargez la page.",
     "reload": "Recharger"
   },
