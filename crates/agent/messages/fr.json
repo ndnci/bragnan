@@ -293,9 +293,9 @@
   "could_not_get_a_virtual_card_for": "Impossible d’obtenir une carte virtuelle pour {amount} sur {site}.",
   "waiting_for_the_user_to_approve_a": "En attente de votre autorisation pour une carte virtuelle sur {site}.",
   "got_a_virtual_card_ending_for_on": "Carte virtuelle se terminant par {ending} obtenue pour {amount} sur {site}.",
-  "searched_the_web_result_s": "Recherche sur le Web effectuée : {n} résultat(s).",
-  "read_part_of_of_a_web_page": "Partie {part} sur {parts} d’une page Web lue.",
-  "read_a_web_page": "Page Web lue.",
+  "searched_the_web_result_s": "Recherche sur le web effectuée : {n} résultat(s).",
+  "read_part_of_of_a_web_page": "Partie {part} sur {parts} d’une page web lue.",
+  "read_a_web_page": "Page web lue.",
   "the_page_could_not_be_reached": "La page n’a pas pu être atteinte.",
   "runs_in_the_workshop": "{ok} exécution(s) dans l’atelier.",
   "runs_in_the_workshop_all_failed": "{failed} exécution(s) dans l’atelier, toutes échouées.",
@@ -363,5 +363,11 @@
   "looked_at_the_workshop": "Atelier consulté.",
   "kept_the_new_login_in_the_vault": "Nouvel identifiant gardé dans le coffre.",
   "removed_the_login_the_sign_up_did": "Identifiant retiré : l’inscription n’a pas eu lieu.",
-  "you_took_over_the_browser_on": "Vous avez pris la main sur le navigateur, sur {host}."
+  "you_took_over_the_browser_on": "Vous avez pris la main sur le navigateur, sur {host}.",
+  "nobody_gave_this_address_of_searching_for": "Personne n’a donné cette adresse de {site} : la page est cherchée à la place.",
+  "read_earlier_work_of_this_conversation": "Travail précédent de cette discussion relu.",
+  "no_bank_account": "Aucun compte bancaire.",
+  "nothing_matches": "Rien ne correspond.",
+  "created_a_contact_card": "Fiche de contact créée.",
+  "changed_a_contact_card": "Fiche de contact modifiée."
 }

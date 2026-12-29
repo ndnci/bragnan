@@ -296,6 +296,23 @@ pub async fn set_status(
     tx.commit().await.map_err(db_err)
 }
 
+/// Whether a call of an earlier turn of this run gave the model exactly this, `told`. The calls of one turn are written
+/// together: none of them knew yet.
+pub async fn failed_before(tx: &mut Tx, run: Uuid, told: &str) -> Result<bool, Error> {
+    sqlx::query_scalar(
+        "SELECT EXISTS (
+            SELECT 1 FROM run_steps s
+             WHERE s.run_id = $1 AND s.kind = 'tool' AND s.status = 'failed' AND s.tool_result ->> 'content' = $2
+               AND s.finished_at < (SELECT max(t.created_at) FROM run_turns t
+                                     WHERE t.run_id = $1 AND t.message ->> 'role' = 'assistant'))",
+    )
+    .bind(run)
+    .bind(told)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
 /// Terminal status of a tool step, with the result kept for replay (one transaction: a crash never
 /// leaves a recorded result on a step that still looks unfinished).
 pub async fn finish_tool(

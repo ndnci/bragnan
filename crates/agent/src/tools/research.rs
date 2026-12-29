@@ -81,12 +81,15 @@ impl Tool for ResearchMode {
                     ));
                 }
                 (true, Some(_)) => {
-                    return Ok(said("Deep research is already on.", "Deep research already on."));
+                    return Ok(said(
+                        "Deep research is already on.",
+                        said!("Deep research already on."),
+                    ));
                 }
                 (false, None) => {
                     return Ok(said(
                         "Deep research is already off.",
-                        "Deep research already off.",
+                        said!("Deep research already off."),
                     ));
                 }
                 (false, Some("person")) => {
@@ -130,10 +133,10 @@ impl Tool for ResearchMode {
     }
 }
 
-fn said(content: &str, summary: impl Into<crate::said::Said>) -> ToolOutput {
+fn said(content: &str, summary: crate::said::Said) -> ToolOutput {
     ToolOutput {
         content: content.into(),
-        summary: summary.into(),
+        summary,
         subject: None,
     }
 }

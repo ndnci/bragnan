@@ -201,7 +201,7 @@ impl Tool for Train {
                         .collect();
                     lines.join("\n")
                 },
-                summary: "Looked at the robots.".into(),
+                summary: said!("Looked at the robots."),
                 subject: None,
             })
         })

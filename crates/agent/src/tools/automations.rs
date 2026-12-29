@@ -139,7 +139,7 @@ impl Tool for ListAutomations {
             if all.is_empty() {
                 return Ok(ToolOutput {
                     content: "The user has no automations.".into(),
-                    summary: "Looked at automations: none.".into(),
+                    summary: said!("Looked at automations: none."),
                     subject: None,
                 });
             }
@@ -414,7 +414,7 @@ impl Tool for SetBrief {
             if off && there.is_none() {
                 return Ok(ToolOutput {
                     content: "The user has no morning brief: nothing to turn off.".into(),
-                    summary: "No morning brief to turn off.".into(),
+                    summary: said!("No morning brief to turn off."),
                     subject: None,
                 });
             }
@@ -430,7 +430,7 @@ impl Tool for SetBrief {
             let (content, summary) = if off {
                 (
                     "The morning brief is paused.".to_owned(),
-                    "Paused the morning brief.",
+                    said!("Paused the morning brief."),
                 )
             } else {
                 (
@@ -440,12 +440,12 @@ impl Tool for SetBrief {
                         json!({ "time": b.time, "days": b.days, "reads": b.reads, "words": b.words, "past_limits": b.past_limits, "timezone": b.timezone }),
                         b.next_at.map(|t| t.to_string()).unwrap_or_default()
                     ),
-                    "Set the morning brief.",
+                    said!("Set the morning brief."),
                 )
             };
             Ok(ToolOutput {
                 content,
-                summary: summary.into(),
+                summary,
                 subject: Subject::new("automation", b.automation_id),
             })
         })

@@ -30,8 +30,10 @@ use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+use crate::feature_requests::Feature;
 use crate::media_jobs::{Call, Job, Status};
 use crate::media_routes::{self, Makers};
+use crate::missing::What;
 use crate::protocol::StepStatus;
 use crate::reliability::{self, Reliability};
 use crate::runs::{self, Run};
@@ -330,11 +332,11 @@ fn plural(wanted: ModelUse) -> &'static str {
 fn said(wanted: ModelUse, n: usize) -> Said {
     match wanted {
         ModelUse::Image if n > 1 => said!("{n} images", n = n),
-        ModelUse::Image => "an image".into(),
-        ModelUse::Video => "a video".into(),
-        ModelUse::Music => "a piece of music".into(),
-        ModelUse::Sound => "a sound effect".into(),
-        _ => "a spoken text".into(),
+        ModelUse::Image => said!("an image"),
+        ModelUse::Video => said!("a video"),
+        ModelUse::Music => said!("a piece of music"),
+        ModelUse::Sound => said!("a sound effect"),
+        _ => said!("a spoken text"),
     }
 }
 
@@ -396,12 +398,10 @@ impl Create {
         if self.access.mode.allows_fake_providers() {
             return None;
         }
+        let way = Feature::creating(wanted).map_or_else(String::new, |f| What::Feature(f).way());
         Some(Refusal {
             summary: "No connected service can make it.",
-            told: format!(
-                "No connected service makes {what}. Tell the person they can add one in My Bragnan → Models \
-                 (OpenAI, Google Gemini, fal, Replicate, ElevenLabs and others), then ask again."
-            ),
+            told: format!("No connected service makes {what}. {way}"),
         })
     }
 

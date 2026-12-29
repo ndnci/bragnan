@@ -40,7 +40,7 @@ impl Tool for Says {
         Box::pin(async {
             Ok(ToolOutput {
                 content: self.text.into(),
-                summary: "Done.".into(),
+                summary: "Done.".to_owned().into(),
                 subject: None,
             })
         })

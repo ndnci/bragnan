@@ -82,7 +82,7 @@ impl Tool for List {
             if all.is_empty() {
                 return Ok(ToolOutput {
                     content: "The person has no address here yet. They create their main address in My Bragnan, Addresses.".into(),
-                    summary: "Listed addresses: none yet.".into(),
+                    summary: said!("Listed addresses: none yet."),
                     subject: None,
                 });
             }

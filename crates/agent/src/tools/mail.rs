@@ -345,7 +345,7 @@ impl Tool for MailDraft {
             if let Some(content) = ways {
                 return Ok(ToolOutput {
                     content,
-                    summary: "Looked at how you rewrite email drafts.".into(),
+                    summary: said!("Looked at how you rewrite email drafts."),
                     subject: None,
                 });
             }
@@ -422,7 +422,7 @@ impl Tool for MailDraft {
             s.logout().await;
             Ok(found?.first().map(|_| ToolOutput {
                 content: format!("Draft saved in {folder} of {}.", account.address),
-                summary: "Saved an email draft.".into(),
+                summary: said!("Saved an email draft."),
                 subject: None,
             }))
         })

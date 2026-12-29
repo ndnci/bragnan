@@ -425,12 +425,9 @@ impl Tool for UpdateScript {
             }
             tx.commit().await.map_err(db_err)?;
             let (content, then) = if alone {
-                (
-                    only_to_test(&a.name, &v),
-                    Said::from("It runs once its test passes."),
-                )
+                (only_to_test(&a.name, &v), said!("It runs once its test passes."))
             } else {
-                (waiting(&a.name, &v), Said::from("It waits for your approval."))
+                (waiting(&a.name, &v), said!("It waits for your approval."))
             };
             Ok(ToolOutput {
                 content,
@@ -705,7 +702,7 @@ mod tests {
             language: "node".into(),
             code: "x".into(),
             sites: vec!["a.example".into()],
-            summary: "s".into(),
+            summary: said!("s"),
             wake_prompt: None,
             max_wakes_per_day: 0,
             permissions: json!([]),

@@ -28,6 +28,9 @@
     "fingerprintTitle": "Vergelijk de instantiesleutel",
     "fingerprintBody": "Deze moet overeenkomen met de sleutel die je instantie naast de code toont. Als dat niet het geval is, reageert iemand anders: ga niet verder.",
     "confirm": "Het komt overeen, koppel",
+    "linkTitle": "Deze telefoon met dit adres verbinden?",
+    "linkBody": "Een link vraagt hierom. Accepteer alleen als je deze code zojuist in je eigen Bragnan hebt gemaakt: wat je in de app schrijft, gaat naar dit adres.",
+    "linkConfirm": "Deze telefoon verbinden",
     "pairing": "Koppelen…",
     "cameraDenied": "Sta de camera toe om de code te scannen, of plak in plaats daarvan de link.",
     "errors": {

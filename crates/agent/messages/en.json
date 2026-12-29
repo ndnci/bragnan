@@ -363,5 +363,11 @@
   "looked_at_the_workshop": "Looked at the workshop.",
   "kept_the_new_login_in_the_vault": "Kept the new login in the vault.",
   "removed_the_login_the_sign_up_did": "Removed the login: the sign-up did not happen.",
-  "you_took_over_the_browser_on": "You took over the browser on {host}."
+  "you_took_over_the_browser_on": "You took over the browser on {host}.",
+  "nobody_gave_this_address_of_searching_for": "Nobody gave this address of {site}: searching for the page instead.",
+  "read_earlier_work_of_this_conversation": "Read earlier work of this conversation.",
+  "no_bank_account": "No bank account.",
+  "nothing_matches": "Nothing matches.",
+  "created_a_contact_card": "Created a contact card.",
+  "changed_a_contact_card": "Changed a contact card."
 }

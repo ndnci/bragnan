@@ -464,7 +464,7 @@ impl Tool for AskModel {
             };
             Ok(ToolOutput {
                 content,
-                summary: "Asked a trained model.".into(),
+                summary: said!("Asked a trained model."),
                 subject: match p.result_file_id {
                     Some(f) => Subject::new("file", f),
                     None => Subject::new("training", id),
@@ -538,7 +538,7 @@ impl Tool for Manage {
                     } else {
                         lines.join("\n")
                     },
-                    summary: "Looked at the trained models.".into(),
+                    summary: said!("Looked at the trained models."),
                     subject: None,
                 });
             }

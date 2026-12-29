@@ -224,7 +224,7 @@ pub(super) async fn keep(
              what it would bring, never that it is done, and do what you can without it.",
             thing.name("en")
         ),
-        summary: "Proposed a setting.".into(),
+        summary: said!("Proposed a setting."),
         subject: Subject::new("proposal", kept),
     })
 }

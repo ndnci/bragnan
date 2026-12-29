@@ -85,7 +85,7 @@ impl Tool for ListServiceEvents {
                         }
                     }
                     .into(),
-                    summary: "Looked at the events of services: none.".into(),
+                    summary: said!("Looked at the events of services: none."),
                     subject: None,
                 });
             }

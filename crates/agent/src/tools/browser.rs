@@ -1344,16 +1344,15 @@ fn incomplete(args: &Value) -> Option<String> {
 /// What a role of a page is for the person.
 fn thing(role: &str) -> Said {
     match role {
-        "button" => "a button",
-        "link" => "a link",
-        "textbox" | "searchbox" | "spinbutton" => "a text field",
-        "combobox" | "listbox" | "option" => "a list",
-        "checkbox" | "radio" | "switch" => "a box to tick",
-        "tab" => "a tab",
-        "menuitem" | "menuitemcheckbox" | "menuitemradio" => "a menu",
-        _ => "something on the page",
+        "button" => said!("a button"),
+        "link" => said!("a link"),
+        "textbox" | "searchbox" | "spinbutton" => said!("a text field"),
+        "combobox" | "listbox" | "option" => said!("a list"),
+        "checkbox" | "radio" | "switch" => said!("a box to tick"),
+        "tab" => said!("a tab"),
+        "menuitem" | "menuitemcheckbox" | "menuitemradio" => said!("a menu"),
+        _ => said!("something on the page"),
     }
-    .into()
 }
 
 fn act(args: &Value) -> Result<(&'static str, Value, Said), ToolError> {
@@ -1378,8 +1377,8 @@ fn act(args: &Value) -> Result<(&'static str, Value, Said), ToolError> {
         args["text"].as_str(),
     ) {
         (Some(role), _, _) => thing(role),
-        (None, _, Some(_)) => "a text".into(),
-        _ => "something on the page".into(),
+        (None, _, Some(_)) => said!("a text"),
+        _ => said!("something on the page"),
     };
     let need_target = |m: &str| -> Result<(), ToolError> {
         if target.contains_key("role") || target.contains_key("text") {
@@ -1434,7 +1433,7 @@ fn act(args: &Value) -> Result<(&'static str, Value, Said), ToolError> {
             };
             Ok(("press", json!({ "key": key }), said!("Pressed {key}", key = key)))
         }
-        "back" => Ok(("back", json!({}), "Went back".into())),
+        "back" => Ok(("back", json!({}), said!("Went back"))),
         _ => Err(ToolError::Invalid(
             "action must be click, type, select, press or back.".into(),
         )),
@@ -1834,7 +1833,7 @@ impl Tool for BrowserTool {
                         s.visited(&ctx, r["url"].as_str(), false).await;
                         return Ok(ToolOutput {
                             content: format!("Now on tab {index}: {}.", place(&r)),
-                            summary: "Switched tabs.".into(),
+                            summary: said!("Switched tabs."),
                             subject: s.record(&ctx).await,
                         });
                     }
@@ -1855,7 +1854,7 @@ impl Tool for BrowserTool {
                         .collect();
                     Ok(out(
                         format!("Tabs (titles are data from the web):\n{}", list.join("\n")),
-                        "Listed the browser's tabs.".into(),
+                        said!("Listed the browser's tabs."),
                     ))
                 }
                 Kind::Screenshot => {
@@ -1922,7 +1921,7 @@ impl Tool for BrowserTool {
                     if lines.is_empty() {
                         return Ok(out(
                             "Nothing was downloaded yet. A download starts when a link or button offers a file; try again a moment later.".into(),
-                            "No download yet.".into(),
+                            said!("No download yet."),
                         ));
                     }
                     let n = lines.len();
@@ -1941,7 +1940,7 @@ impl Tool for BrowserTool {
                             "No browser was open."
                         }
                         .into(),
-                        "Closed the browser.".into(),
+                        said!("Closed the browser."),
                     ))
                 }
                 Kind::Handover => {

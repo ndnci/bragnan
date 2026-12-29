@@ -965,7 +965,7 @@ mod tests {
         let b = Paper {
             title: "Same!".into(),
             doi: Some("10.1/s".into()),
-            summary: "Found here".into(),
+            summary: said!("Found here"),
             pdf: Some("https://p.test/s.pdf".into()),
             sources: vec![Source::OpenAlex],
             ..Paper::default()

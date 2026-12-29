@@ -69,6 +69,7 @@ pub mod passkeys;
 pub mod platform;
 pub mod players;
 pub mod proposals;
+pub mod provider_left;
 pub mod providers;
 pub mod public_apps;
 pub mod purchases;

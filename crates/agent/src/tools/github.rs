@@ -111,7 +111,7 @@ impl Tool for Repos {
                     content: "No repository is reachable. The person adds repositories to Bragnan's GitHub \
                               App on GitHub (My Bragnan, GitHub, Add an account or organization)."
                         .into(),
-                    summary: "No GitHub repository".into(),
+                    summary: said!("No GitHub repository"),
                     subject: None,
                 });
             }

@@ -164,7 +164,7 @@ impl Tool for Teach {
                         .collect();
                     lines.join("\n")
                 },
-                summary: "Looked at the small models.".into(),
+                summary: said!("Looked at the small models."),
                 subject: None,
             })
         })

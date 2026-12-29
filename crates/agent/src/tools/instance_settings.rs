@@ -366,7 +366,7 @@ impl Tool for ChangeInstanceSetting {
             Ok(match self.prepare(&ctx, &args).await {
                 Err(r) if r.summary == "It is already so." => Some(ToolOutput {
                     content: "The setting has this value.".into(),
-                    summary: "Changed a setting of the instance.".into(),
+                    summary: said!("Changed a setting of the instance."),
                     subject: None,
                 }),
                 _ => None,

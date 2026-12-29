@@ -618,7 +618,7 @@ impl MoveEvent {
         let line = describe(&e, cal.as_ref(), &zone);
         Ok(ToolOutput {
             content: format!("Moved: {line}."),
-            summary: "Moved a calendar event.".into(),
+            summary: said!("Moved a calendar event."),
             subject: None,
         })
     }
@@ -688,7 +688,7 @@ impl Tool for DeleteEvent {
                 .map_err(refused)?;
             Ok(ToolOutput {
                 content: format!("Deleted {line}."),
-                summary: "Deleted a calendar event.".into(),
+                summary: said!("Deleted a calendar event."),
                 subject: None,
             })
         })
@@ -700,7 +700,7 @@ impl Tool for DeleteEvent {
             match event_of(&ctx, &args).await {
                 Err(ToolError::Invalid(_)) => Ok(Some(ToolOutput {
                     content: "Deleted.".into(),
-                    summary: "Deleted a calendar event.".into(),
+                    summary: said!("Deleted a calendar event."),
                     subject: None,
                 })),
                 Err(e) => Err(e),

@@ -212,6 +212,36 @@ describe("writes stay in memory", () => {
     });
   });
 
+  it("providers take the order asked for, and the first that answers is the default", async () => {
+    const provider = (id: string, more: Item) => ({
+      ...blank("ProviderDto"),
+      id,
+      enabled: true,
+      default_model: "m",
+      is_default: false,
+      ...more,
+    });
+    const api = make({
+      responses: {
+        "GET /api/v1/providers": recorded([
+          provider("lent", { shared: true, is_default: true }),
+          provider("a", { is_default: true }),
+          provider("b", {}),
+          provider("off", { enabled: false }),
+        ]),
+      },
+    });
+    const ids = JSON.stringify({ ids: ["off", "b", "a"] });
+    expect(api.handle("PUT", at("/api/v1/providers/order"), ids).status).toBe(204);
+    const now = (await body(api.handle("GET", at("/api/v1/providers"), null))) as Item[];
+    expect(now.map((p) => [p.id, p.is_default])).toEqual([
+      ["lent", true],
+      ["off", false],
+      ["b", true],
+      ["a", false],
+    ]);
+  });
+
   it("a change shows in the item and in its lists; a removal too", async () => {
     const api = make();
     const list = () => body(api.handle("GET", at("/api/v1/tasks?place=all&status=todo"), null));

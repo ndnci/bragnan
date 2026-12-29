@@ -113,7 +113,15 @@ A provider can be overloaded, or out of reach for a moment. Bragnan then:
    asks, up to 30 seconds). The sphere says which attempt it is. A refused key or an unknown model is
    not tried again: it would fail the same way;
 2. goes on with the **next models of your list**;
-3. then with your **other providers**, the shared ones included.
+3. then with your **other providers**, the shared ones included, in the order of their list. A provider
+   that has no credit left is passed over at once.
+
+The two arrows on the card of a provider move it up or down, in **My Bragnan, Models** for yours and in
+**Administration** for those lent to everyone. The first that is on and answers is the default.
+
+The card also shows **what is left** at the services that say it to an ordinary key: Vercel AI Gateway,
+OpenRouter, DeepSeek, Moonshot, Novita, ElevenLabs, MiniMax and Ollama Cloud. You see the credit, and a bar
+for each limit with the time it is renewed. The others say it only on their own site.
 
 In the local and private profile, only models of your own infrastructure take over, always. If
 nothing answers, the sphere says why and offers **Try again**, which takes up the same request with what
@@ -200,6 +208,10 @@ speech, and nothing leaves it.
 - A video takes a few minutes. You can leave the page: it goes on, even if the server restarts.
 
 A service that only creates does not answer messages: you also need a model that does.
+
+**When nothing you connected can create what you asked for**, Bragnan does not stop at "I cannot". An administrator gets a card under the
+answer, with the services that do it and a button to the screen where one is added. Anyone else can send the request to the
+administrators in one press, or add a service of their own. As soon as one is there, whoever asked is told and can go on.
 
 ## Choosing a model for a message
 

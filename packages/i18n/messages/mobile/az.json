@@ -28,6 +28,9 @@
     "fingerprintTitle": "Nüsxə açarını müqayisə edin",
     "fingerprintBody": "Bu, nüsxənizin kodun yanında göstərdiyi açarla uyğun olmalıdır. Əgər uyğun deyilsə, başqa biri cavab verir: davam etməyin.",
     "confirm": "Uyğundur, cütləşdir",
+    "linkTitle": "Bu telefon bu ünvana qoşulsun?",
+    "linkBody": "Bir keçid bunu tələb edir. Yalnız bu kodu indicə öz Bragnanınızda yaratmısınızsa, qəbul edin: tətbiqdə yazdıqlarınız bu ünvana gedəcək.",
+    "linkConfirm": "Bu telefonu qoş",
     "pairing": "Cütləşdirilir…",
     "cameraDenied": "Kodu skan etmək üçün kameraya icazə verin və ya linki yapışdırın.",
     "errors": {

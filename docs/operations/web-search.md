@@ -4,7 +4,7 @@ The assistant finds sources with two tools, and reads them with a third. Design:
 
 | Tool | What it does | What it needs |
 |---|---|---|
-| **Search the web** (`web_search`) | Asks a search service and gives titles, addresses, snippets and dates | A search service, chosen below |
+| **Search the web** (`web_search`) | Asks a search service, up to four searches at the same time, and gives titles, addresses, snippets and dates | A search service, chosen below |
 | **Search scientific papers** (`paper_search`) | Asks arXiv, Europe PMC, Crossref, OpenAlex and Semantic Scholar together | Nothing: on by default |
 | **Read a web page** (`web_read`) | Gives the text of a page, a PDF or an office document at an address, in parts | The capability "browser" of the person's role |
 

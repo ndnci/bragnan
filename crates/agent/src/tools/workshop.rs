@@ -401,13 +401,13 @@ impl Tool for Run {
             let b = bench(&self.client, &ctx);
             let r = or_cancelled(&ctx, b.call(&open, "run", &params)).await?;
             let summary = match r["exit_code"].as_i64() {
-                Some(0) => "A command ran in the workshop.",
-                Some(_) => "A command in the workshop ended with an error.",
-                None => "A command in the workshop stopped at the time limit.",
+                Some(0) => said!("A command ran in the workshop."),
+                Some(_) => said!("A command in the workshop ended with an error."),
+                None => said!("A command in the workshop stopped at the time limit."),
             };
             Ok(ToolOutput {
                 content: described(&r),
-                summary: summary.into(),
+                summary,
                 subject: None,
             })
         })
@@ -491,7 +491,7 @@ impl Tool for Install {
                     content: "The installation is not finished: it was stopped at the time limit. What was \
                               downloaded is kept: call workshop_install again with the same packages to go on."
                         .into(),
-                    summary: "The installation needs more time.".into(),
+                    summary: said!("The installation needs more time."),
                     subject: None,
                 });
             }
@@ -579,7 +579,7 @@ impl Copy {
         };
         Ok(ToolOutput {
             content,
-            summary: "Looked at the workshop's files.".into(),
+            summary: said!("Looked at the workshop's files."),
             subject: None,
         })
     }
@@ -816,7 +816,7 @@ impl Tool for Manage {
                     let name = b.snapshot(&[]).await.map_err(explain)?;
                     (
                         format!("The home is saved as the snapshot {name}."),
-                        "Saved the workshop.".into(),
+                        said!("Saved the workshop."),
                     )
                 }
                 Some("restore") => {
@@ -826,17 +826,17 @@ impl Tool for Manage {
                     b.restore(name).await.map_err(explain)?;
                     (
                         format!("The home is back as it was in the snapshot {name}."),
-                        "Put the workshop back as it was.".into(),
+                        said!("Put the workshop back as it was."),
                     )
                 }
                 Some("reset") => {
                     b.reset().await.map_err(explain)?;
                     (
                         "The workshop is empty: everything in it was deleted.".into(),
-                        "Emptied the workshop.".into(),
+                        said!("Emptied the workshop."),
                     )
                 }
-                _ => (self.status(&ctx, &b).await?, "Looked at the workshop.".into()),
+                _ => (self.status(&ctx, &b).await?, said!("Looked at the workshop.")),
             };
             Ok(ToolOutput {
                 content,

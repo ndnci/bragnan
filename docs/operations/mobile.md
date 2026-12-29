@@ -68,14 +68,16 @@ It answers from the recording of the demo on the web (ADR-0047), which is not in
 
 1. In the web app, open **My Bragnan → Devices → Pair a device**, keep **Phone** and create the code.
 2. In the app, scan the QR code, or paste the link, or type the address and the code.
-3. The app shows the instance key's fingerprint. Compare it with the one under the code, then
-   confirm.
+3. The code and the link carry the fingerprint of the instance's key, and the app checks it by itself. When you type
+   the address, the app shows the fingerprint: compare it with the one under the code, then confirm.
 
 How pairing is protected:
 
 - **Single use.** The code works once and expires after 10 minutes.
 - **Instance check.** The app checks the instance's signed discovery document
   (`/.well-known/bragnan`) before it sends the code. From then on it pins the key.
+- **A link is asked first.** A pairing link that opens the app, from a page, a message or the phone's own camera,
+  connects nothing by itself: the app shows the address it leads to, and waits for the person to accept.
 - **HTTPS only.** Release builds only talk to `https://` addresses. Development builds also accept
   `http://`, for test instances on a local network.
 - **Several instances.** A phone can be paired with several instances. Switch between them in

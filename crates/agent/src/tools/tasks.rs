@@ -223,7 +223,7 @@ impl Tool for ListTasks {
             if found.is_empty() {
                 return Ok(ToolOutput {
                     content: "No matching tasks.".into(),
-                    summary: "Looked at tasks: none matched.".into(),
+                    summary: said!("Looked at tasks: none matched."),
                     subject: None,
                 });
             }

@@ -320,7 +320,7 @@ async fn images_are_stored_shown_and_counted() {
     assert_eq!(note, "mine makes it with my-image-model. About 0.08 USD.");
 
     let out = w.call(&ctx, CREATE_IMAGE, args).await.unwrap();
-    assert_eq!(out.summary, "Created 2 images with my-image-model (mine).");
+    assert_eq!(out.summary, "Created with my-image-model (mine): 2 images.");
     let shown = w.created(ctx.run_id).await;
     assert_eq!(shown.len(), 1);
     assert_eq!(shown[0]["use"], "image");
@@ -449,7 +449,7 @@ async fn a_video_is_followed_to_its_end_and_an_interrupted_one_is_not_made_twice
     let args = json!({ "prompt": "waves", "seconds": 5, "name": "Waves" });
     let ctx = w.ctx(CREATE_VIDEO).await;
     let out = w.call(&ctx, CREATE_VIDEO, args.clone()).await.unwrap();
-    assert_eq!(out.summary, "Created a video with cogvideox-3 (Films).");
+    assert_eq!(out.summary, "Created with cogvideox-3 (Films): a video.");
     assert_eq!(w.created(ctx.run_id).await[0]["files"][0]["name"], "Waves.mp4");
     assert_eq!(w.counted().await[0].1, Some(50_000));
 
@@ -580,7 +580,7 @@ async fn nothing_is_asked_when_nothing_can_make_it() {
     let tool = registry.get(CREATE_AUDIO).unwrap();
     let no = tool.refusal(&ctx, &args).await.unwrap();
     assert!(
-        no.told.contains("No connected service makes music"),
+        no.told.contains("No connected service makes music") && no.told.contains("request_feature `music`"),
         "{}",
         no.told
     );

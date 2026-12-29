@@ -28,6 +28,9 @@
     "fingerprintTitle": "Comparez la clé de l’instance",
     "fingerprintBody": "Elle doit être identique à celle que votre instance affiche à côté du code. Sinon, quelqu’un d’autre répond : n’allez pas plus loin.",
     "confirm": "Elle est identique, appairer",
+    "linkTitle": "Connecter ce téléphone à cette adresse ?",
+    "linkBody": "Un lien le demande. N’acceptez que si vous venez de créer ce code dans votre propre Bragnan : ce que vous écrivez dans l’app sera envoyé à cette adresse.",
+    "linkConfirm": "Connecter ce téléphone",
     "pairing": "Appairage…",
     "cameraDenied": "Autorisez l’appareil photo pour scanner le code, ou collez plutôt le lien.",
     "errors": {

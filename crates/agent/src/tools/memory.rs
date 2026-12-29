@@ -251,18 +251,18 @@ fn describe(r: &Remembered) -> (String, crate::said::Said) {
     match r {
         Remembered::Created { item } => (
             format!("Saved to memory ({}): {}", item.status, item.content),
-            "Saved something to memory.".into(),
+            said!("Saved something to memory."),
         ),
         Remembered::Duplicate { item } => (
             format!("Already known: {}", item.content),
-            "Already in memory.".into(),
+            said!("Already in memory."),
         ),
         Remembered::Superseded { item, .. } => (
             format!(
                 "Updated in memory (the previous value is kept as history): {}",
                 item.content
             ),
-            "Updated a memory.".into(),
+            said!("Updated a memory."),
         ),
         Remembered::Conflict { item, .. } => (
             format!(
@@ -270,16 +270,16 @@ fn describe(r: &Remembered) -> (String, crate::said::Said) {
                  they can choose which is right in Memory.",
                 item.content
             ),
-            "Saved a memory that contradicts another; the user will decide.".into(),
+            said!("Saved a memory that contradicts another; the user will decide."),
         ),
         Remembered::Forgotten => (
             "Not saved: the user asked you to forget this. Do not try again; they can add it themselves."
                 .into(),
-            "Not saved: the user asked to forget it.".into(),
+            said!("Not saved: the user asked to forget it."),
         ),
         Remembered::Private => (
             "Not saved: nothing from this conversation is remembered (it is private, or “Remember nothing for now” is on in Memory).".into(),
-            "Not saved: nothing is remembered for now.".into(),
+            said!("Not saved: nothing is remembered for now."),
         ),
     }
 }
@@ -456,7 +456,7 @@ impl Tool for Recall {
             if hits.is_empty() {
                 return Ok(ToolOutput {
                     content: format!("Nothing in memory or documents matches “{query}”."),
-                    summary: "Searched memory: nothing found.".into(),
+                    summary: said!("Searched memory: nothing found."),
                     subject: None,
                 });
             }
@@ -559,7 +559,7 @@ impl Tool for ForgetMemory {
             if forgotten.is_empty() {
                 return Ok(ToolOutput {
                     content: format!("No memory matches “{what}”; nothing was forgotten."),
-                    summary: "Nothing to forget.".into(),
+                    summary: said!("Nothing to forget."),
                     subject: None,
                 });
             }
@@ -724,7 +724,7 @@ impl Tool for SavePerson {
             if store::forgets(&mut tx, Some(ctx.run_id)).await? {
                 return Ok(ToolOutput {
                     content: "Not saved: nothing is remembered now (a private conversation, or “Remember nothing for now” in Memory).".into(),
-                    summary: "Not saved: nothing is remembered for now.".into(),
+                    summary: said!("Not saved: nothing is remembered for now."),
                     subject: None,
                 });
             }
@@ -775,11 +775,10 @@ impl Tool for SavePerson {
             Ok(ToolOutput {
                 content: format!("{verb} the card of {} ({}).", person.row.name, details.join(", ")),
                 summary: if verb == "Created" {
-                    "Created a contact card."
+                    said!("Created a contact card.")
                 } else {
-                    "Changed a contact card."
-                }
-                .into(),
+                    said!("Changed a contact card.")
+                },
                 subject: Subject::new("person", person.row.entity_id),
             })
         })

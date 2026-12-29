@@ -123,7 +123,7 @@ impl Tool for FindFiles {
                         "No file in Files has “{query}” in its name. Ask the person which file to use, \
                          or to attach it."
                     ),
-                    summary: "Found no file.".into(),
+                    summary: said!("Found no file."),
                     subject: None,
                 });
             }
@@ -271,7 +271,7 @@ impl ReadFile {
                 documents::part(&text.text, part)
             ),
             summary: if parts == 1 {
-                "Read a document.".into()
+                said!("Read a document.")
             } else {
                 said!(
                     "Read part {part} of {parts} of a document.",
@@ -386,7 +386,7 @@ impl ReadFile {
                 documents::part(&text, part)
             ),
             summary: if parts == 1 {
-                "Read a recording.".into()
+                said!("Read a recording.")
             } else {
                 said!(
                     "Read part {part} of {parts} of a recording.",
@@ -486,7 +486,7 @@ impl Tool for ReadFile {
                     d.name
                 ),
                 summary: if parts == 1 {
-                    "Read a file.".into()
+                    said!("Read a file.")
                 } else {
                     said!(
                         "Read part {part} of {parts} of a file.",

@@ -437,15 +437,15 @@ impl Tool for ConfirmCredential {
             let id = broker::secret_of(&mut tx, handle, ctx.run_id).await?;
             let said = if signed_up {
                 created::confirm(&mut tx, ctx.scope, id, ctx.run_id).await?;
-                "Kept the new login in the vault."
+                said!("Kept the new login in the vault.")
             } else {
                 created::discard(&mut tx, ctx.scope, id, ctx.run_id).await?;
-                "Removed the login: the sign-up did not happen."
+                said!("Removed the login: the sign-up did not happen.")
             };
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
-                content: said.to_owned(),
-                summary: said.into(),
+                content: said.to_string(),
+                summary: said,
                 subject: None,
             })
         })

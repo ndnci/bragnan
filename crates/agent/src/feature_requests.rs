@@ -7,13 +7,17 @@
 //! A few features are not switched on but set up, on a screen of Administration (ADR-0111): the sandbox
 //! itself, a web search service, the voice service, a chat app, a science kit. Administrators are sent
 //! there, and the others ask them the same way.
+//!
+//! What no connected service creates (images, videos, music…) is asked for the same way too (ADR-0253): a service that
+//! does is added on the screen of the providers.
 
 use bragnan_core::access::Capability;
 use bragnan_core::app_links;
-use bragnan_core::config::Config;
+use bragnan_core::config::{Config, Mode};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_notify::{New, Priority, notify_system, text};
+use bragnan_providers::{ModelUse, ProviderKind};
 use bragnan_sandbox::client::{Health, Image, SandboxClient};
 use bragnan_sandbox::images::ImageState;
 use serde::{Deserialize, Serialize};
@@ -22,6 +26,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::sandbox_features::{self as features, Features};
+use crate::{media_routes, providers};
 
 /// The longest note kept with a request.
 pub const MAX_NOTE: usize = 500;
@@ -45,10 +50,16 @@ pub enum Feature {
     ChatApp,
     /// A science kit in everyone's workshop.
     Kit,
+    /// A service of models that creates it.
+    Images,
+    Videos,
+    Music,
+    Sounds,
+    Speech,
 }
 
 impl Feature {
-    pub const ALL: [Self; 9] = [
+    pub const ALL: [Self; 14] = [
         Self::Code,
         Self::Internet,
         Self::Browser,
@@ -58,6 +69,11 @@ impl Feature {
         Self::Voice,
         Self::ChatApp,
         Self::Kit,
+        Self::Images,
+        Self::Videos,
+        Self::Music,
+        Self::Sounds,
+        Self::Speech,
     ];
 
     pub fn as_str(self) -> &'static str {
@@ -71,6 +87,11 @@ impl Feature {
             Self::Voice => "voice",
             Self::ChatApp => "chat_app",
             Self::Kit => "kit",
+            Self::Images => "images",
+            Self::Videos => "videos",
+            Self::Music => "music",
+            Self::Sounds => "sounds",
+            Self::Speech => "speech",
         }
     }
 
@@ -92,7 +113,42 @@ impl Feature {
             }
             Self::ChatApp => "talking to you from a chat app",
             Self::Kit => "a science kit in the workshop",
+            Self::Images => "a service that creates images",
+            Self::Videos => "a service that creates videos",
+            Self::Music => "a service that creates music",
+            Self::Sounds => "a service that creates sound effects",
+            Self::Speech => "a service that reads a text aloud in a file",
         }
+    }
+
+    /// What a service has to create for it to be there.
+    pub const fn creates(self) -> Option<ModelUse> {
+        Some(match self {
+            Self::Images => ModelUse::Image,
+            Self::Videos => ModelUse::Video,
+            Self::Music => ModelUse::Music,
+            Self::Sounds => ModelUse::Sound,
+            Self::Speech => ModelUse::Speech,
+            _ => return None,
+        })
+    }
+
+    /// What to ask for when nothing connected creates `wanted`.
+    pub fn creating(wanted: ModelUse) -> Option<Self> {
+        Self::ALL.into_iter().find(|f| f.creates() == Some(wanted))
+    }
+
+    /// The services that create it, by name; empty for what is not created by one.
+    pub fn services(self) -> Vec<&'static str> {
+        let Some(wanted) = self.creates() else {
+            return Vec::new();
+        };
+        bragnan_providers::catalog(Mode::Production)
+            .into_iter()
+            .filter(|c| !matches!(c.kind, ProviderKind::OpenaiCompatible | ProviderKind::LocalModels))
+            .filter(|c| bragnan_providers::media::makes(c.kind).contains(&wanted))
+            .map(|c| c.label)
+            .collect()
     }
 
     /// Its name for people, in their language.
@@ -116,6 +172,7 @@ impl Feature {
             Self::Search => "services",
             Self::ChatApp => "chatApps",
             Self::Kit => "kits",
+            _ if self.creates().is_some() => "providers",
             _ => return None,
         };
         app_links::section(section).map(|path| (section, path))
@@ -148,7 +205,7 @@ impl Feature {
     }
 
     /// Whether it is on. A chat app and a kit are one among many: an administrator says when the one
-    /// asked for is there.
+    /// asked for is there. What a service creates is in the database: [`created`] knows.
     pub fn is_on(self, here: &Here) -> bool {
         let on = here.features;
         match self {
@@ -159,14 +216,29 @@ impl Feature {
             Self::Workshop => here.sandbox && on.workshop,
             Self::Search => here.setup.search,
             Self::Voice => here.setup.voice,
-            Self::ChatApp | Self::Kit => false,
+            Self::ChatApp
+            | Self::Kit
+            | Self::Images
+            | Self::Videos
+            | Self::Music
+            | Self::Sounds
+            | Self::Speech => false,
         }
     }
 
     /// `on` with this one too, and what it needs.
     pub fn added_to(self, on: Features) -> Features {
         match self {
-            Self::Code | Self::Search | Self::Voice | Self::ChatApp | Self::Kit => on,
+            Self::Code
+            | Self::Search
+            | Self::Voice
+            | Self::ChatApp
+            | Self::Kit
+            | Self::Images
+            | Self::Videos
+            | Self::Music
+            | Self::Sounds
+            | Self::Speech => on,
             Self::Internet => Features { internet: true, ..on },
             // The browser reaches pages through the sandbox's internet access.
             Self::Browser => Features {
@@ -184,7 +256,17 @@ impl Feature {
 
     fn image(self) -> Option<Image> {
         match self {
-            Self::Code | Self::Internet | Self::Search | Self::Voice | Self::ChatApp | Self::Kit => None,
+            Self::Code
+            | Self::Internet
+            | Self::Search
+            | Self::Voice
+            | Self::ChatApp
+            | Self::Kit
+            | Self::Images
+            | Self::Videos
+            | Self::Music
+            | Self::Sounds
+            | Self::Speech => None,
             Self::Browser => Some(Image::Browser),
             Self::AppBuilds => Some(Image::Build),
             Self::Workshop => Some(Image::Workshop),
@@ -465,6 +547,57 @@ pub async fn settle(db: &Db, by: Option<Scope>, here: &Here) -> Result<(), Error
     answered(db, asked.iter().map(|(id, ..)| *id)).await?;
     for (id, user, feature) in asked {
         if let Some(feature) = Feature::parse(&feature) {
+            tell(db, id, user, feature, true).await?;
+        }
+    }
+    Ok(())
+}
+
+/// Whether a connected service creates what `feature` stands for. `everyone`: only those that everybody here can use.
+pub async fn created(tx: &mut Tx, feature: Feature, everyone: bool) -> Result<bool, Error> {
+    let Some(wanted) = feature.creates() else {
+        return Ok(false);
+    };
+    Ok(providers::list(tx).await?.iter().any(|row| {
+        row.enabled
+            && (!everyone || row.owner_user_id.is_none())
+            && media_routes::suggested(row, wanted).is_some()
+    }))
+}
+
+/// The person just connected or changed a service: the cards that asked them for one are answered, and when everybody
+/// can use it, whoever had asked the administrators is told.
+pub async fn connected(db: &Db, by: Scope) -> Result<(), Error> {
+    let mut tx = db.scoped(by).await?;
+    let shares = bragnan_db::can(&mut tx, Capability::Models).await?;
+    let (mut theirs, mut shared) = (Vec::new(), Vec::new());
+    for f in Feature::ALL {
+        if created(&mut tx, f, false).await? {
+            theirs.push(f.as_str());
+        }
+        if shares && created(&mut tx, f, true).await? {
+            shared.push(f.as_str());
+        }
+    }
+    tx.commit().await.map_err(db_err)?;
+    let done: Vec<(Uuid, Uuid, String, String)> = sqlx::query_as(
+        "WITH waited AS (SELECT id, status FROM proposals
+                          WHERE tenant_id = $1 AND kind = 'feature'
+                            AND ((status = 'open' AND user_id = $2 AND target = ANY($3))
+                              OR (status = 'asked' AND target = ANY($4))) FOR UPDATE)
+         UPDATE proposals p SET status = 'accepted', decided_by = $2, decided_at = now()
+           FROM waited w WHERE p.id = w.id RETURNING p.id, p.user_id, p.target, w.status",
+    )
+    .bind(by.tenant_id)
+    .bind(by.user_id)
+    .bind(&theirs)
+    .bind(&shared)
+    .fetch_all(db.system())
+    .await
+    .map_err(db_err)?;
+    answered(db, done.iter().map(|(id, ..)| *id)).await?;
+    for (id, user, target, was) in done {
+        if let Some(feature) = Feature::parse(&target).filter(|_| was == "asked" && user != by.user_id) {
             tell(db, id, user, feature, true).await?;
         }
     }

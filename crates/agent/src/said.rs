@@ -135,17 +135,6 @@ impl PartialEq<&str> for Said {
     }
 }
 
-impl From<&'static str> for Said {
-    fn from(sentence: &'static str) -> Self {
-        // Found by the tests of the tools: `tests/said.rs` does not see a sentence that reaches here through a variable.
-        debug_assert!(
-            KEYS.contains_key(sentence) || sentence.chars().filter(|c| c.is_alphabetic()).count() < 2,
-            "add it to crates/agent/messages/en.json: {sentence}"
-        );
-        Self::new(sentence, Vec::new())
-    }
-}
-
 /// Words that are nobody's to translate: they are said as they are.
 impl From<String> for Said {
     fn from(english: String) -> Self {
@@ -225,7 +214,7 @@ mod tests {
     fn what_fills_a_hole_is_never_read_as_one_and_a_sentence_in_a_sentence_is_translated_too() {
         let said = said!("Looked at “{name}”.", name = "{n}");
         assert_eq!(said, "Looked at “{n}”.");
-        let inner = Said::from("Listed the drives.");
+        let inner = said!("Listed the drives.");
         let outer = said!("Looked at “{name}”.", name = inner.clone());
         assert!(outer.in_language("fr").contains(&inner.in_language("fr")));
         assert_ne!(inner.in_language("fr"), *inner);

@@ -138,7 +138,7 @@ impl Tool for SearchConversations {
             if rows.is_empty() {
                 return Ok(ToolOutput {
                     content: format!("No past message is about “{query}”."),
-                    summary: "Searched past conversations: nothing found.".into(),
+                    summary: said!("Searched past conversations: nothing found."),
                     subject: None,
                 });
             }

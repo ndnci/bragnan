@@ -116,11 +116,16 @@ impl Thing {
     }
 
     /// What it is for, and in which unit it counts, in the person's language.
-    pub fn about(self, locale: &str) -> Option<&'static str> {
+    pub fn about(self, locale: &str) -> Option<String> {
         match self {
-            Self::Instance(u) => texts::purpose(locale, u.id),
-            Self::Part(p) => texts::purpose(locale, &format!("{PART}{p}")),
-            Self::Feature(_) | Self::Personal(_) => None,
+            Self::Instance(u) => texts::purpose(locale, u.id).map(str::to_owned),
+            Self::Part(p) => texts::purpose(locale, &format!("{PART}{p}")).map(str::to_owned),
+            Self::Feature(f) => {
+                let services = f.services().join(", ");
+                (!services.is_empty())
+                    .then(|| text::fill(text::texts(locale).feature_services, &[("services", &services)]))
+            }
+            Self::Personal(_) => None,
         }
     }
 

@@ -170,7 +170,7 @@ impl Tool for ListReminders {
             if all.is_empty() {
                 return Ok(ToolOutput {
                     content: "The user has no coming reminders.".into(),
-                    summary: "Looked at reminders: none.".into(),
+                    summary: said!("Looked at reminders: none."),
                     subject: None,
                 });
             }

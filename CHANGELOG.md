@@ -6,6 +6,22 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Your model providers
+- **Put your providers in the order you want**, with two arrows on each card. The first that is on and answers is used; when it has no money left or
+  does not answer, Bragnan goes on with the next one. Administrators do the same for those lent to everyone.
+  ([The order of your providers](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md))
+- **See what is left at the services that say it**: your credit, how much of each limit is used and when it starts again, on the card of the provider. A service
+  that does not say it shows nothing, and an empty account says so in red.
+- **Bragnan no longer stops at "I cannot make pictures".** When none of your services makes pictures, videos, music, sounds or a voice, a card
+  says which ones do. An administrator goes straight to the screen that adds one; anyone else asks the administrators, and is told when it is ready.
+
+### Long requests, much faster
+- **A long request ends several times sooner, and without stopping on the way.** The same question about a family trip, with the same model, went from 62
+  to 18 minutes, from four stops to none, and cost a third. Helpers give what they have after eight minutes, pages are read at the same time, and a deep
+  research aims for a whole answer in fifteen minutes. ([What was measured](https://github.com/ndnci/bragnan/blob/main/docs/architecture/adr/0249-going-on-from-the-work-that-was-left.md))
+- **"Go on" goes on.** Bragnan is given what it had found when it stopped, instead of searching for it again.
+- **It no longer asks you to allow an address that it guessed**: it looks for the page first.
+
 ### The steps of a request, in your language
 - **What each step did is written in your language**: "Searched the web: 8 results" was in English for everybody, as were some 360 other sentences. Requests
   done before keep the words they had.
@@ -14,6 +30,8 @@ its Conventional Commits.
 
 ### Answers and a home screen that can be read
 - **Fixed:** in a window of medium width, a long answer covered half of the lines above it, "Worked for 5 minutes" and "What it shared on the way".
+- **Fixed:** on a computer, an answer had almost no room while it was written when what Bragnan does was open above it. That now folds to its first line as long as the
+  answer needs the room.
 
 ## 0.26.0 — 2026-12-29
 

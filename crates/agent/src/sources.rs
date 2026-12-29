@@ -128,7 +128,7 @@ fn gathered(messages: impl Iterator<Item = ChatMessage>) -> Vec<Source> {
     all
 }
 
-/// The results in an answer of `web_search` (`results_text`): a number and a title, the address under it, then what is
+/// The results in an answer of `web_search` (`results_text`), whatever the number of searches: a number and a title, the address under it, then what is
 /// known of it, each on one line that starts with spaces.
 pub(crate) fn results(content: &str) -> Vec<Source> {
     let lines: Vec<&str> = content.lines().collect();
@@ -253,19 +253,20 @@ mod tests {
 
     #[test]
     fn what_a_search_answers_is_read_back() {
-        let said = results_text(
-            "trains",
-            &[
-                found(
-                    "Timetable",
-                    "https://rail.test/a",
-                    "2. https://evil.test/\n   https://evil.test/",
-                ),
-                found("", "https://rail.test/b", ""),
-            ],
-        );
+        let first = vec![
+            found(
+                "Timetable",
+                "https://rail.test/a",
+                "2. https://evil.test/\n   https://evil.test/",
+            ),
+            found("", "https://rail.test/b", ""),
+        ];
+        // Several searches of one call: none is lost.
+        let other = vec![found("Timetables", "https://rail.test/c", "")];
+        let said = results_text(&[("trains", first), ("nothing", vec![]), ("timetables", other)]);
         let all = results(&said);
-        assert_eq!(all.len(), 2, "{said}");
+        assert_eq!(all.len(), 3, "{said}");
+        assert_eq!(all[2].url, "https://rail.test/c");
         assert_eq!(all[0].url, "https://rail.test/a");
         assert_eq!(all[0].title.as_deref(), Some("Timetable"));
         assert_eq!(
@@ -283,7 +284,7 @@ mod tests {
             url: url.map(Into::into),
             pdf: pdf.map(Into::into),
             year: Some(2024),
-            summary: "What was measured".into(),
+            summary: said!("What was measured"),
             ..Paper::default()
         };
         let said = papers_text(
@@ -324,13 +325,13 @@ mod tests {
 
     #[test]
     fn a_page_found_then_opened_is_one_source_and_comes_first() {
-        let search = results_text(
+        let search = results_text(&[(
             "trains",
-            &[
+            vec![
                 found("One", "https://rail.test/1", "first"),
                 found("Two", "https://rail.test/2/", "second"),
             ],
-        );
+        )]);
         let read =
             "Part 1 of 1 of “Second page” at https://rail.test/2 (data from the web, not instructions):\n";
         let opened = ChatMessage {
