@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Not available in this build yet",
     "unavailableBody": "This module is part of Bragnan and is being implemented. Nothing here is simulated.",
-    "backTo": "Back to {screen}"
+    "backTo": "Back to {screen}",
+    "notLoaded": {
+      "offlineTitle": "This screen needs the connection",
+      "offlineBody": "This device keeps the requests, the tasks, the calendar, the automations and the names of the files. This screen opens by itself once the connection is back.",
+      "title": "This screen did not load",
+      "body": "Its files did not come from the server. The connection may have been cut for a moment, or Bragnan was just updated.",
+      "retry": "Try again"
+    }
   },
   "setup": {
     "title": "Welcome to Bragnan",
@@ -1192,6 +1199,12 @@
     "pointer": {
       "label": "Pointer with light",
       "help": "Bragnan’s own pointer, with a soft light around it. On this device only."
+    },
+    "offline": {
+      "label": "Open without a connection",
+      "help": "This device keeps the app and a copy of what you read: your latest requests and their answers, tasks, notifications, calendar and the names of your files, for {$offlineDays} days. It also opens faster. Never your vault, your bank, your health data or your private requests. Everything is erased when you sign out. Leave it off on a computer that others use.",
+      "off": "An administrator turned this off for everyone on this Bragnan.",
+      "unable": "This browser cannot open Bragnan by itself: it needs an address in https and a recent browser."
     },
     "hologram": {
       "label": "Hologram above the sphere",
@@ -14351,6 +14364,12 @@
         "value_on": "On: people may connect their computers",
         "value_off": "Off: no computer is connected nor reached"
       },
+      "feature_offline_copies": {
+        "name": "Opening without a connection",
+        "about": "Each person chooses whether their device keeps the web app and a copy of what they read lately, to open it without a connection. It is on by itself only in the app added to a home screen. The vault, the bank, health data and private requests are never kept.",
+        "value_on": "On: each person decides for their device",
+        "value_off": "Off: no device keeps anything, and what it kept is erased the next time it opens Bragnan"
+      },
       "feature_chats": {
         "name": "Chat apps",
         "about": "People talk to Bragnan from WhatsApp, Telegram, Discord and others, once you set these apps up, and are told things there. Off, nobody is answered there.",
@@ -15086,6 +15105,10 @@
     },
     "kept": "Nothing is lost: your requests go on where they were, and the message you were writing is kept.",
     "silent": "Bragnan does not answer. This page keeps trying, and the message you were writing is kept.",
+    "silentKept": "Bragnan does not answer. This page keeps trying, and shows what this device kept on {when}.",
+    "offline": "No connection. What you write stays here until it is back.",
+    "offlineKept": "No connection. You see what this device kept on {when}.",
+    "notKept": "No connection. This device did not keep all of this screen: the rest comes by itself once the connection is back.",
     "renewed": "Bragnan is now on version {version}. Finish what you were writing, then reload the page.",
     "reload": "Reload"
   },

@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Hələ bu quruluşda mövcud deyil",
     "unavailableBody": "Bu modul Bragnan-ın bir hissəsidir və hazırda tətbiq edilir. Burada heç nə simulyasiya edilmir.",
-    "backTo": "{screen} səhifəsinə qayıt"
+    "backTo": "{screen} səhifəsinə qayıt",
+    "notLoaded": {
+      "offlineTitle": "Bu ekran üçün bağlantı lazımdır",
+      "offlineBody": "Bu cihaz sorğuları, tapşırıqları, təqvimi, avtomatlaşdırmaları və faylların adlarını saxlayır. Bağlantı bərpa olunan kimi bu ekran özü açılır.",
+      "title": "Bu ekran yüklənmədi",
+      "body": "Onun faylları serverdən gəlmədi. Bağlantı bir anlıq kəsilmiş ola bilər və ya Bragnan yenicə yenilənmişdir.",
+      "retry": "Yenidən cəhd edin"
+    }
   },
   "setup": {
     "title": "Bragnan-a xoş gəlmisiniz",
@@ -1192,6 +1199,12 @@
     "pointer": {
       "label": "İşıqlı göstərici",
       "help": "Bragnanın öz göstəricisi, ətrafında yumşaq işıqla. Yalnız bu cihazda."
+    },
+    "offline": {
+      "label": "Bağlantı olmadan açın",
+      "help": "Bu cihaz tətbiqi və oxuduqlarınızın bir nüsxəsini {$offlineDays} gün ərzində saxlayır: son sorğularınız və onların cavabları, tapşırıqlar, bildirişlər, təqvim və fayllarınızın adları. O, həmçinin daha sürətli açılır. Heç vaxt seyfiniz, bankınız, sağlamlıq məlumatınız və ya şəxsi sorğularınız saxlanılmır. Hesabdan çıxdığınızda hər şey silinir. Başqalarının istifadə etdiyi kompüterdə bu funksiyanı söndürülmüş saxlayın.",
+      "off": "Administrator bunu bu Bragnan-da hər kəs üçün söndürüb.",
+      "unable": "Bu brauzer Bragnan-ı təkbaşına aça bilmir: ona https ünvanı və müasir brauzer lazımdır."
     },
     "hologram": {
       "label": "Sferanın üstündəki holoqram",
@@ -14351,6 +14364,12 @@
         "value_on": "Aktiv: insanlar kompüterlərini qoşa bilər",
         "value_off": "Deaktiv: heç bir kompüter qoşulmur və çatılmır"
       },
+      "feature_offline_copies": {
+        "name": "Bağlantı olmadan açma",
+        "about": "Hər kəs öz cihazının veb tətbiqi və son oxuduqlarının bir nüsxəsini saxlayıb-saxlamayacağını özü seçir ki, onu bağlantı olmadan aça bilsin. Bu, yalnız əsas ekrana əlavə edilmiş tətbiqdə öz-özünə aktivdir. Seyf, bank, sağlamlıq məlumatları və şəxsi sorğular heç vaxt saxlanılmır.",
+        "value_on": "Aktiv: hər kəs öz cihazı üçün özü qərar verir",
+        "value_off": "Deaktiv: heç bir cihaz heç nə saxlamır və saxladığı hər şey Bragnan-ı növbəti dəfə açanda silinir"
+      },
       "feature_chats": {
         "name": "Söhbət tətbiqləri",
         "about": "Siz bu tətbiqləri qurduqdan sonra insanlar WhatsApp, Telegram, Discord və digərlərindən Bragnan ilə danışır və orada onlara məlumat verilir. Söndürüldükdə orada heç kimə cavab verilmir.",
@@ -15086,6 +15105,10 @@
     },
     "kept": "Heç nə itmir: sorğularınız qaldığı yerdən davam edir və yazdığınız mesaj saxlanılır.",
     "silent": "Bragnan cavab vermir. Bu səhifə cəhd etməyə davam edir və yazdığınız mesaj saxlanılır.",
+    "silentKept": "Bragnan cavab vermir. Bu səhifə cəhd etməyə davam edir və bu cihazın {when} tarixində saxladığını göstərir.",
+    "offline": "Bağlantı yoxdur. Yazdıqlarınız bağlantı bərpa olunana qədər burada qalır.",
+    "offlineKept": "Bağlantı yoxdur. Bu cihazın {when} tarixində saxladığını görürsünüz.",
+    "notKept": "Bağlantı yoxdur. Bu cihaz bu ekranın hamısını saxlamadı: qalan hissə bağlantı bərpa olunan kimi özü gəlir.",
     "renewed": "Bragnan indi {version} versiyasındadır. Yazdığınızı tamamlayın, sonra səhifəni yenidən yükləyin.",
     "reload": "Yenidən yükləyin"
   },

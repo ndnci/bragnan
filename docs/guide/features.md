@@ -518,6 +518,13 @@ comes in, listens and makes the notes. You approve each call, and no sound is ke
 
 ## Phone and browser extension
 
+**No app to install?** Open your Bragnan in the browser of your phone and add it to the home screen (on an iPhone: Safari, **Share**, **Add to Home
+Screen**). It then opens at once, and without a connection it shows what this device kept: your latest requests and their answers, tasks,
+notifications, calendar and the names of your files, never your vault, your bank, your health data or your private requests. You cannot send
+anything until the connection is back. **My Bragnan → Profile → Open without a connection** turns it on or off on each device: it is on in the app
+added to a home screen, and off in a browser tab. Signing out erases it all. An
+administrator can turn it off for everyone in **Administration → Features**.
+
 The phone app has the assistant, inbox, tasks, files, memory and settings. The extension shares
 the page you are on, a selection or a screenshot with Bragnan. Both pair directly with your
 instance with a one-time code and check its signed key; no third-party account is involved.

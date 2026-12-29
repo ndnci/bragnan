@@ -327,6 +327,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_openai_api",
       "options.units.feature_scim",
       "options.units.feature_answer_links",
+      "options.units.feature_offline_copies",
       "options.units.feature_chats",
       "options.units.feature_public_apps",
       "options.units.feature_group_spaces",

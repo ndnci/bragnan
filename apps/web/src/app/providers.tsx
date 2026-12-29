@@ -10,7 +10,15 @@ export function Providers({ dir, children }: { dir: "ltr" | "rtl"; children: Rea
   const [client] = useState(
     () =>
       new QueryClient({
-        defaultOptions: { queries: { refetchOnWindowFocus: false, staleTime: 10_000, retry: shouldRetry } },
+        defaultOptions: {
+          queries: {
+            refetchOnWindowFocus: false,
+            staleTime: 10_000,
+            retry: shouldRetry,
+            // Asked even without a connection: this device may have a copy (lib/offline). Tried again once it is back.
+            networkMode: "offlineFirst",
+          },
+        },
       }),
   );
   return (

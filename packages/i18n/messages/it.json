@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Non ancora disponibile in questa versione",
     "unavailableBody": "Questo modulo fa parte di Bragnan ed è in fase di implementazione. Niente qui è simulato.",
-    "backTo": "Torna a {screen}"
+    "backTo": "Torna a {screen}",
+    "notLoaded": {
+      "offlineTitle": "Questa schermata richiede la connessione",
+      "offlineBody": "Questo dispositivo conserva le richieste, le attività, il calendario, le automazioni e i nomi dei file. Questa schermata si apre da sola non appena la connessione è di nuovo attiva.",
+      "title": "Questa schermata non è stata caricata",
+      "body": "I suoi file non sono arrivati dal server. La connessione potrebbe essersi interrotta per un momento, oppure Bragnan è stato appena aggiornato.",
+      "retry": "Riprova"
+    }
   },
   "setup": {
     "title": "Benvenuto in Bragnan",
@@ -1192,6 +1199,12 @@
     "pointer": {
       "label": "Puntatore luminoso",
       "help": "Il puntatore di Bragnan, con una luce soffusa intorno. Solo su questo dispositivo."
+    },
+    "offline": {
+      "label": "Apri senza connessione",
+      "help": "Questo dispositivo conserva l'app e una copia di ciò che leggi: le tue ultime richieste e le relative risposte, attività, notifiche, calendario e i nomi dei tuoi file, per {$offlineDays} giorni. Si apre anche più velocemente. Mai la tua cassaforte, la tua banca, i tuoi dati sanitari o le tue richieste private. Tutto viene cancellato quando esci. Lascialo disattivato su un computer usato da altri.",
+      "off": "Un amministratore l'ha disattivato per tutti su questo Bragnan.",
+      "unable": "Questo browser non può aprire Bragnan da solo: serve un indirizzo in https e un browser recente."
     },
     "hologram": {
       "label": "Ologramma sopra la sfera",
@@ -14351,6 +14364,12 @@
         "value_on": "Attivo: le persone possono collegare i propri computer",
         "value_off": "Disattivo: nessun computer è collegato né raggiunto"
       },
+      "feature_offline_copies": {
+        "name": "Apertura senza connessione",
+        "about": "Ogni persona sceglie se il proprio dispositivo conserva l'app web e una copia di ciò che ha letto di recente, per aprirla senza connessione. È attivo automaticamente solo nell'app aggiunta alla schermata iniziale. La cassaforte, la banca, i dati sanitari e le richieste private non vengono mai conservati.",
+        "value_on": "Attivo: ogni persona decide per il proprio dispositivo",
+        "value_off": "Disattivo: nessun dispositivo conserva nulla e ciò che ha conservato viene cancellato la volta successiva che apre Bragnan"
+      },
       "feature_chats": {
         "name": "App di chat",
         "about": "Le persone parlano con Bragnan da WhatsApp, Telegram, Discord e altre app, una volta configurate, e lì vengono informate. Spento, nessuno riceve risposta lì.",
@@ -15086,6 +15105,10 @@
     },
     "kept": "Niente è perso: le tue richieste continuano da dove erano, e il messaggio che stavi scrivendo è conservato.",
     "silent": "Bragnan non risponde. Questa pagina continua a provare, e il messaggio che stavi scrivendo è conservato.",
+    "silentKept": "Bragnan non risponde. Questa pagina continua a provare e mostra ciò che questo dispositivo ha conservato il {when}.",
+    "offline": "Nessuna connessione. Ciò che scrivi resta qui finché non torna.",
+    "offlineKept": "Nessuna connessione. Vedi ciò che questo dispositivo ha conservato il {when}.",
+    "notKept": "Nessuna connessione. Questo dispositivo non ha conservato tutta questa schermata: il resto arriva da solo non appena la connessione è di nuovo attiva.",
     "renewed": "Bragnan è ora alla versione {version}. Finisci quello che stavi scrivendo, poi ricarica la pagina.",
     "reload": "Ricarica"
   },

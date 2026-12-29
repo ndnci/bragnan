@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Ei vielä saatavilla tässä versiossa",
     "unavailableBody": "Tämä moduuli on osa Bragnania ja sitä toteutetaan. Täällä ei ole simuloitua toimintoa.",
-    "backTo": "Takaisin kohtaan {screen}"
+    "backTo": "Takaisin kohtaan {screen}",
+    "notLoaded": {
+      "offlineTitle": "Tämä näyttö tarvitsee verkkoyhteyden",
+      "offlineBody": "Tämä laite säilyttää pyynnöt, tehtävät, kalenterin, automaatiot ja tiedostojen nimet. Tämä näyttö avautuu itsestään, kun yhteys palaa.",
+      "title": "Tämä näyttö ei latautunut",
+      "body": "Sen tiedostot eivät tulleet palvelimelta. Yhteys on saattanut katketa hetkeksi tai Bragnan päivitettiin juuri.",
+      "retry": "Yritä uudelleen"
+    }
   },
   "setup": {
     "title": "Tervetuloa Bragnaniin",
@@ -1192,6 +1199,12 @@
     "pointer": {
       "label": "Osoitin valolla",
       "help": "Bragnanin oma osoitin, jossa on pehmeä valo sen ympärillä. Vain tällä laitteella."
+    },
+    "offline": {
+      "label": "Avaa ilman yhteyttä",
+      "help": "Tämä laite säilyttää sovelluksen ja kopion lukemastasi: viimeisimmät pyyntösi ja niiden vastaukset, tehtävät, ilmoitukset, kalenterin ja tiedostojesi nimet {$offlineDays} päivän ajan. Se avautuu myös nopeammin. Ei koskaan holviasi, pankkisi, terveystietojasi tai yksityisiä pyyntöjäsi. Kaikki poistetaan, kun kirjaudut ulos. Jätä se pois päältä tietokoneella, jota muut käyttävät.",
+      "off": "Ylläpitäjä on poistanut tämän käytöstä kaikilta tässä Bragnanissa.",
+      "unable": "Tämä selain ei voi avata Bragnania itsestään: se tarvitsee https-osoitteen ja tuoreen selaimen."
     },
     "hologram": {
       "label": "Hologrammi pallon yläpuolella",
@@ -14351,6 +14364,12 @@
         "value_on": "Päällä: ihmiset voivat yhdistää tietokoneensa",
         "value_off": "Pois: tietokonetta ei ole yhdistetty eikä siihen oteta yhteyttä"
       },
+      "feature_offline_copies": {
+        "name": "Avaaminen ilman verkkoyhteyttä",
+        "about": "Jokainen valitsee itse, säilyttääkö hänen laitteensa verkkosovelluksen ja kopion viimeksi lukemastaan, jotta sen voi avata ilman verkkoyhteyttä. Se on automaattisesti päällä vain kotinäytölle lisätyssä sovelluksessa. Holvia, pankkia, terveystietoja ja yksityisiä pyyntöjä ei koskaan säilytetä.",
+        "value_on": "Päällä: jokainen päättää omasta laitteestaan",
+        "value_off": "Pois: mikään laite ei säilytä mitään, ja säilytetty sisältö poistetaan, kun laite seuraavan kerran avaa Bragnanin"
+      },
       "feature_chats": {
         "name": "Chat-sovellukset",
         "about": "Ihmiset puhuvat Bragnanille WhatsAppista, Telegramista, Discordista ja muista, kun olet määrittänyt nämä sovellukset, ja heille kerrotaan asioita siellä. Pois päältä: kukaan ei saa vastausta siellä.",
@@ -15086,6 +15105,10 @@
     },
     "kept": "Mikään ei katoa: pyyntösi jatkuvat siitä, mihin jäivät, ja kirjoittamasi viesti säilyy.",
     "silent": "Bragnan ei vastaa. Tämä sivu yrittää edelleen, ja kirjoittamasi viesti säilyy.",
+    "silentKept": "Bragnan ei vastaa. Tämä sivu yrittää edelleen ja näyttää, mitä tämä laite säilytti {when}.",
+    "offline": "Ei yhteyttä. Kirjoittamasi pysyy täällä, kunnes yhteys palaa.",
+    "offlineKept": "Ei yhteyttä. Näet, mitä tämä laite säilytti {when}.",
+    "notKept": "Ei yhteyttä. Tämä laite ei säilyttänyt kaikkea tämän näytön sisältöä: loput tulevat itsestään, kun yhteys palaa.",
     "renewed": "Bragnan on nyt versiossa {version}. Viimeistele kirjoittamasi ja lataa sivu uudelleen.",
     "reload": "Lataa uudelleen"
   },

@@ -14,15 +14,18 @@ import { InfoBadge } from "../Explain";
 import { useFormOpen } from "../FormModal";
 import { LargeWindow } from "../LargeWindow";
 import { RoleNotice } from "../RoleNotice";
+import { EVERYDAY } from "./everyday";
+import { Loaded } from "./NotLoaded";
 import { SectionTitle } from "./SectionsList";
+import { WithoutConnection } from "./WithoutConnection";
 
 // Heavy modules are loaded only when their panel opens.
 const MemoryPanel = dynamic(() => import("./MemoryPanel"));
-const TasksPanel = dynamic(() => import("./TasksPanel"));
+const TasksPanel = dynamic(EVERYDAY.tasks);
 const TablesPanel = dynamic(() => import("./TablesPanel"));
-const CalendarPanel = dynamic(() => import("./CalendarPanel"));
-const AutomationsPanel = dynamic(() => import("./AutomationsPanel"));
-const FilesPanel = dynamic(() => import("./FilesPanel"));
+const CalendarPanel = dynamic(EVERYDAY.calendar);
+const AutomationsPanel = dynamic(EVERYDAY.automations);
+const FilesPanel = dynamic(EVERYDAY.files);
 const ActivityPanel = dynamic(() => import("./ActivityPanel"));
 const VaultPanel = dynamic(() => import("./VaultPanel"));
 const AccountPanel = dynamic(() => import("./AccountPanel"));
@@ -30,7 +33,7 @@ const AdminPanel = dynamic(() => import("./AdminPanel"));
 const HealthPanel = dynamic(() => import("./HealthPanel"));
 const StatsPanel = dynamic(() => import("./StatsPanel"));
 const AppsPanel = dynamic(() => import("./AppsPanel"));
-const RequestsPanel = dynamic(() => import("./RequestsPanel"));
+const RequestsPanel = dynamic(EVERYDAY.requests);
 const SkillsPanel = dynamic(() => import("./SkillsPanel"));
 
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
@@ -105,7 +108,14 @@ export function PanelHost() {
       {/* These two keep the place of their content themselves: their sections scroll apart. */}
       {panel && panel !== "account" && panel !== "admin" && <PanelScroll panel={panel} resume={!guided} />}
       <RoleNotice capability={item?.uses} />
-      {Body ? <Body /> : <Unavailable />}
+      {Body ? (
+        <Loaded key={panel}>
+          {panel && <WithoutConnection panel={panel} />}
+          <Body />
+        </Loaded>
+      ) : (
+        <Unavailable />
+      )}
     </LargeWindow>
   );
 }

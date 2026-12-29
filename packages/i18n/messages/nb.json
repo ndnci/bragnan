@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Ikke tilgjengelig i dette bygget ennå",
     "unavailableBody": "Denne modulen er en del av Bragnan og er under implementering. Ingenting her er simulert.",
-    "backTo": "Tilbake til {screen}"
+    "backTo": "Tilbake til {screen}",
+    "notLoaded": {
+      "offlineTitle": "Denne skjermen trenger tilkobling",
+      "offlineBody": "Denne enheten beholder forespørslene, oppgavene, kalenderen, automatiseringene og navnene på filene. Denne skjermen åpnes av seg selv når tilkoblingen er tilbake.",
+      "title": "Denne skjermen ble ikke lastet",
+      "body": "Filene kom ikke fra serveren. Tilkoblingen kan ha blitt brutt i et øyeblikk, eller Bragnan ble nettopp oppdatert.",
+      "retry": "Prøv igjen"
+    }
   },
   "setup": {
     "title": "Velkommen til Bragnan",
@@ -1192,6 +1199,12 @@
     "pointer": {
       "label": "Peker med lys",
       "help": "Bragnans egen peker, med et mykt lys rundt. Bare på denne enheten."
+    },
+    "offline": {
+      "label": "Åpne uten tilkobling",
+      "help": "Denne enheten beholder appen og en kopi av det du leser: dine siste forespørsler og svarene på dem, oppgaver, varsler, kalender og navnene på filene dine, i {$offlineDays} dager. Den åpnes også raskere. Aldri hvelvet ditt, banken din, helsedataene dine eller dine private forespørsler. Alt slettes når du logger ut. La den være av på en datamaskin som andre bruker.",
+      "off": "En administrator har slått dette av for alle på denne Bragnan.",
+      "unable": "Denne nettleseren kan ikke åpne Bragnan av seg selv: den trenger en https-adresse og en nyere nettleser."
     },
     "hologram": {
       "label": "Hologram over sfæren",
@@ -14351,6 +14364,12 @@
         "value_on": "På: personer kan tilkoble datamaskinene sine",
         "value_off": "Av: ingen datamaskin er tilkoblet eller nås"
       },
+      "feature_offline_copies": {
+        "name": "Åpne uten tilkobling",
+        "about": "Hver person velger om enheten skal beholde nettappen og en kopi av det vedkommende nylig har lest, slik at den kan åpnes uten tilkobling. Den er slått på av seg selv bare i appen som er lagt til på en startskjerm. Hvelvet, banken, helsedata og private forespørsler blir aldri beholdt.",
+        "value_on": "På: hver person bestemmer for sin enhet",
+        "value_off": "Av: ingen enhet beholder noe, og det den har beholdt, slettes neste gang den åpner Bragnan"
+      },
       "feature_chats": {
         "name": "Chatteapper",
         "about": "Personer snakker med Bragnan fra WhatsApp, Telegram, Discord og andre når du har satt opp disse appene, og får beskjed om ting der. Av: ingen får svar der.",
@@ -15086,6 +15105,10 @@
     },
     "kept": "Ingenting går tapt: forespørslene dine fortsetter der de var, og meldingen du skrev, blir bevart.",
     "silent": "Bragnan svarer ikke. Denne siden fortsetter å prøve, og meldingen du skrev, blir bevart.",
+    "silentKept": "Bragnan svarer ikke. Denne siden prøver fortsatt, og viser det denne enheten beholdt {when}.",
+    "offline": "Ingen tilkobling. Det du skriver, blir her til tilkoblingen er tilbake.",
+    "offlineKept": "Ingen tilkobling. Du ser det denne enheten beholdt {when}.",
+    "notKept": "Ingen tilkobling. Denne enheten beholdt ikke hele dette skjermbildet: resten kommer av seg selv når tilkoblingen er tilbake.",
     "renewed": "Bragnan er nå på versjon {version}. Fullfør det du skrev, og last deretter siden på nytt.",
     "reload": "Last på nytt"
   },
