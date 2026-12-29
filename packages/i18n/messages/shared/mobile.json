@@ -172,7 +172,9 @@
       "list_packs": "List packs",
       "add_pack": "Add a pack",
       "computer_code": "Give work to a coding agent on my computer",
-      "import_propose": "Propose to do it in Bragnan"
+      "import_propose": "Propose to do it in Bragnan",
+      "copy_data": "Copy data into a table",
+      "list_data_copies": "See the copies of data"
     },
     "subjects": {
       "memory": "Memory",
@@ -1630,6 +1632,16 @@
           "computers": "Computers",
           "apps": "Apps",
           "creation": "Images, videos and sounds"
+        },
+        "data": {
+          "works": "Good news: your data comes too.",
+          "worksInfo": "Bragnan tried the key of {service}, and it works. Everything is copied here once, in the background. Nothing is changed in {service}.",
+          "missing": "To bring your data too, add a key of {service} first.",
+          "missingInfo": "Without a key, Bragnan prepares the place here, and it stays empty.",
+          "refused": "{service} refuses the key found in your import. To bring your data too, give another one.",
+          "unanswered": "{service} did not answer, so Bragnan does not know yet whether your data can come.",
+          "add": "Add a key",
+          "addInfo": "Opens the connection of {service}. Once its key is accepted, this card says that your data comes too."
         }
       },
       "preview": {
@@ -1994,6 +2006,59 @@
       "notHour": "This is not a time, such as 09:30.",
       "twice": "Another row already has this value, in a column that takes each value once only."
     },
+    "copies": {
+      "running": "Copying from {service}",
+      "stuck": "The copy from {service} is stuck",
+      "stopped": "The copy from {service} is stopped",
+      "done": "Copied from {service}",
+      "progress": "{copied, plural, one {# row copied} other {# rows copied}}",
+      "progressOf": "{copied, number} of {total, number} rows",
+      "starting": "The first rows are on their way.",
+      "background": "You can leave this page: it goes on by itself.",
+      "waits": {
+        "rate_limited": "{service} asked to slow down. It goes on by itself at {time}.",
+        "unreachable": "{service} does not answer. Bragnan tries again by itself at {time}.",
+        "failed": "Something went wrong on this server. Bragnan tries again by itself at {time}."
+      },
+      "steps": {
+        "title": "Steps of the copy",
+        "key": "Key accepted",
+        "table": "Table ready",
+        "rows": "Rows",
+        "end": "End of the list",
+        "states": {
+          "done": "done",
+          "now": "under way",
+          "wrong": "stuck",
+          "waits": "not yet"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} keeps asking to slow down. Its limit may be used up for today.",
+        "unreachable": "{service} has not answered for several hours.",
+        "failed": "Something went wrong on this server several times.",
+        "key_refused": "{service} refuses the key, or the key does not see this list. Replace the key, or give it access in {service}.",
+        "not_connected": "{service} is not connected any more, or is turned off in APIs.",
+        "refused": "{service} refuses what Bragnan asks. Ask Bragnan to look: it can correct it.",
+        "unexpected_answer": "{service} answers in another way than before. Ask Bragnan to look: it can correct it.",
+        "another_address": "{service} sends to another address, where your key never goes. Ask Bragnan to look for another way.",
+        "goes_round": "{service} gives the same page again and again. Ask Bragnan to look: it can correct it.",
+        "table_full": "The table has as many rows as it can hold (50,000).",
+        "table_gone": "The table was deleted, or you can no longer write in it."
+      },
+      "said": "What {service} answers: {words}",
+      "safe": "{copied, plural, =0 {Nothing is copied yet.} one {The row already copied is safe.} other {The # rows already copied are safe.}}",
+      "resume": "Go on",
+      "ask": "Ask Bragnan to look",
+      "askRequest": "The copy from {service} into “{table}” is stuck. Look why, correct what you can and make it go on.",
+      "openApis": "Open APIs",
+      "stop": "Stop",
+      "stopConfirm": "Stop the copy from {service}? {copied, plural, =0 {Nothing is copied yet.} one {The row already copied stays.} other {The # rows already copied stay.}} You can let it go on later.",
+      "skipped": "{count, plural, one {# row left out} other {# rows left out}}",
+      "emptied": "{count, plural, one {# cell left empty} other {# cells left empty}}",
+      "forget": "Do not show this any more",
+      "open": "Open the table"
+    },
     "guide": {
       "next": "Next",
       "back": "Back",
@@ -2264,7 +2329,9 @@
       "list_packs": "Lister les packs",
       "add_pack": "Ajouter un pack",
       "computer_code": "Confier un travail à un agent de code sur mon ordinateur",
-      "import_propose": "Proposer de le faire dans Bragnan"
+      "import_propose": "Proposer de le faire dans Bragnan",
+      "copy_data": "Copier des données dans une table",
+      "list_data_copies": "Voir les copies de données"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -3722,6 +3789,16 @@
           "computers": "Ordinateurs",
           "apps": "Apps",
           "creation": "Images, vidéos et sons"
+        },
+        "data": {
+          "works": "Bonne nouvelle : vos données viennent aussi.",
+          "worksInfo": "Bragnan a essayé la clé de {service}, et elle fonctionne. Tout est copié ici une fois, en arrière-plan. Rien n’est modifié dans {service}.",
+          "missing": "Pour que vos données viennent aussi, ajoutez d’abord une clé de {service}.",
+          "missingInfo": "Sans clé, Bragnan prépare la place ici, et elle reste vide.",
+          "refused": "{service} refuse la clé trouvée dans votre import. Pour que vos données viennent aussi, donnez-en une autre.",
+          "unanswered": "{service} n’a pas répondu, donc Bragnan ne sait pas encore si vos données peuvent venir.",
+          "add": "Ajouter une clé",
+          "addInfo": "Ouvre la connexion de {service}. Une fois sa clé acceptée, cette carte indique que vos données viennent aussi."
         }
       },
       "preview": {
@@ -4086,6 +4163,59 @@
       "notHour": "Ce n’est pas une heure, comme 09:30.",
       "twice": "Une autre ligne a déjà cette valeur, dans une colonne qui ne prend chaque valeur qu’une fois."
     },
+    "copies": {
+      "running": "Copie depuis {service}",
+      "stuck": "La copie depuis {service} est bloquée",
+      "stopped": "La copie depuis {service} est arrêtée",
+      "done": "Copié depuis {service}",
+      "progress": "{copied, plural, one {# ligne copiée} other {# lignes copiées}}",
+      "progressOf": "{copied, number} sur {total, number} lignes",
+      "starting": "Les premières lignes sont en route.",
+      "background": "Vous pouvez quitter cette page : elle continue toute seule.",
+      "waits": {
+        "rate_limited": "{service} a demandé de ralentir. La copie continue toute seule à {time}.",
+        "unreachable": "{service} ne répond pas. Bragnan réessaie tout seul à {time}.",
+        "failed": "Quelque chose s’est mal passé sur ce serveur. Bragnan réessaie tout seul à {time}."
+      },
+      "steps": {
+        "title": "Étapes de la copie",
+        "key": "Clé acceptée",
+        "table": "Table prête",
+        "rows": "Lignes",
+        "end": "Fin de la liste",
+        "states": {
+          "done": "terminée",
+          "now": "en cours",
+          "wrong": "bloquée",
+          "waits": "pas encore"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} demande sans cesse de ralentir. Sa limite est peut-être atteinte pour aujourd’hui.",
+        "unreachable": "{service} n’a pas répondu depuis plusieurs heures.",
+        "failed": "Quelque chose s’est mal passé sur ce serveur plusieurs fois.",
+        "key_refused": "{service} refuse la clé, ou la clé ne voit pas cette liste. Remplacez la clé, ou donnez-lui accès dans {service}.",
+        "not_connected": "{service} n’est plus connecté, ou est désactivé dans APIs.",
+        "refused": "{service} refuse ce que Bragnan demande. Demandez à Bragnan de regarder : il peut corriger.",
+        "unexpected_answer": "{service} répond d’une autre façon qu’avant. Demandez à Bragnan de regarder : il peut corriger.",
+        "another_address": "{service} envoie vers une autre adresse, où votre clé ne va jamais. Demandez à Bragnan de chercher un autre moyen.",
+        "goes_round": "{service} redonne la même page encore et encore. Demandez à Bragnan de regarder : il peut corriger.",
+        "table_full": "La table a autant de lignes qu’elle peut en contenir (50 000).",
+        "table_gone": "La table a été supprimée, ou vous ne pouvez plus y écrire."
+      },
+      "said": "Ce que {service} répond : {words}",
+      "safe": "{copied, plural, =0 {Rien n’est encore copié.} one {La ligne déjà copiée est en sécurité.} other {Les # lignes déjà copiées sont en sécurité.}}",
+      "resume": "Continuer",
+      "ask": "Demander à Bragnan de regarder",
+      "askRequest": "La copie de {service} vers « {table} » est bloquée. Cherchez pourquoi, corrigez ce que vous pouvez et faites-la repartir.",
+      "openApis": "Ouvrir les API",
+      "stop": "Arrêter",
+      "stopConfirm": "Arrêter la copie de {service} ? {copied, plural, =0 {Rien n’est encore copié.} one {La ligne déjà copiée reste.} other {Les # lignes déjà copiées restent.}} Vous pourrez la laisser repartir plus tard.",
+      "skipped": "{count, plural, one {# ligne ignorée} other {# lignes ignorées}}",
+      "emptied": "{count, plural, one {# cellule laissée vide} other {# cellules laissées vides}}",
+      "forget": "Ne plus afficher ceci",
+      "open": "Ouvrir la table"
+    },
     "guide": {
       "next": "Suivant",
       "back": "Retour",
@@ -4356,7 +4486,9 @@
       "list_packs": "Listar paquetes",
       "add_pack": "Añadir un paquete",
       "computer_code": "Dar trabajo a un agente de codificación en mi ordenador",
-      "import_propose": "Proponer hacerlo en Bragnan"
+      "import_propose": "Proponer hacerlo en Bragnan",
+      "copy_data": "Copiar datos en una tabla",
+      "list_data_copies": "Ver las copias de datos"
     },
     "subjects": {
       "memory": "Memoria",
@@ -5814,6 +5946,16 @@
           "computers": "Ordenadores",
           "apps": "Apps",
           "creation": "Imágenes, vídeos y sonidos"
+        },
+        "data": {
+          "works": "Buenas noticias: tus datos también vienen.",
+          "worksInfo": "Bragnan probó la clave de {service} y funciona. Todo se copia aquí una vez, en segundo plano. Nada se cambia en {service}.",
+          "missing": "Para traer tus datos también, añade primero una clave de {service}.",
+          "missingInfo": "Sin una clave, Bragnan prepara el lugar aquí y queda vacío.",
+          "refused": "{service} rechaza la clave encontrada en tu importación. Para traer tus datos también, da otra.",
+          "unanswered": "{service} no respondió, así que Bragnan aún no sabe si tus datos pueden venir.",
+          "add": "Añadir una clave",
+          "addInfo": "Abre la conexión de {service}. Una vez aceptada su clave, esta tarjeta dice que tus datos también vienen."
         }
       },
       "preview": {
@@ -6178,6 +6320,59 @@
       "notHour": "Esto no es una hora, como 09:30.",
       "twice": "Otra fila ya tiene este valor, en una columna que solo toma cada valor una vez."
     },
+    "copies": {
+      "running": "Copiando desde {service}",
+      "stuck": "La copia desde {service} está atascada",
+      "stopped": "La copia desde {service} está detenida",
+      "done": "Copiado desde {service}",
+      "progress": "{copied, plural, one {# fila copiada} other {# filas copiadas}}",
+      "progressOf": "{copied, number} de {total, number} filas",
+      "starting": "Las primeras filas están en camino.",
+      "background": "Puedes salir de esta página: continúa por sí sola.",
+      "waits": {
+        "rate_limited": "{service} pidió ir más despacio. Continúa por sí sola a las {time}.",
+        "unreachable": "{service} no responde. Bragnan lo intenta de nuevo por sí solo a las {time}.",
+        "failed": "Algo salió mal en este servidor. Bragnan lo intenta de nuevo por sí solo a las {time}."
+      },
+      "steps": {
+        "title": "Pasos de la copia",
+        "key": "Clave aceptada",
+        "table": "Tabla lista",
+        "rows": "Filas",
+        "end": "Fin de la lista",
+        "states": {
+          "done": "hecho",
+          "now": "en curso",
+          "wrong": "atascado",
+          "waits": "aún no"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} sigue pidiendo ir más despacio. Su límite puede estar agotado por hoy.",
+        "unreachable": "{service} no ha respondido durante varias horas.",
+        "failed": "Algo salió mal en este servidor varias veces.",
+        "key_refused": "{service} rechaza la clave, o la clave no ve esta lista. Reemplaza la clave o dale acceso en {service}.",
+        "not_connected": "{service} ya no está conectado, o está desactivado en APIs.",
+        "refused": "{service} rechaza lo que Bragnan pide. Pide a Bragnan que lo mire: puede corregirlo.",
+        "unexpected_answer": "{service} responde de otra manera que antes. Pide a Bragnan que lo mire: puede corregirlo.",
+        "another_address": "{service} envía a otra dirección, adonde tu clave nunca va. Pide a Bragnan que busque otra forma.",
+        "goes_round": "{service} da la misma página una y otra vez. Pide a Bragnan que lo mire: puede corregirlo.",
+        "table_full": "La tabla tiene tantas filas como puede contener (50.000).",
+        "table_gone": "La tabla se eliminó, o ya no puedes escribir en ella."
+      },
+      "said": "Lo que {service} responde: {words}",
+      "safe": "{copied, plural, =0 {Aún no se ha copiado nada.} one {La fila ya copiada está a salvo.} other {Las # filas ya copiadas están a salvo.}}",
+      "resume": "Continuar",
+      "ask": "Pedir a Bragnan que lo mire",
+      "askRequest": "La copia de {service} a «{table}» está atascada. Mira por qué, corrige lo que puedas y haz que continúe.",
+      "openApis": "Abrir APIs",
+      "stop": "Detener",
+      "stopConfirm": "¿Detener la copia de {service}? {copied, plural, =0 {Todavía no se ha copiado nada.} one {La fila ya copiada se conserva.} other {Las # filas ya copiadas se conservan.}} Puedes dejarla continuar más tarde.",
+      "skipped": "{count, plural, one {# fila omitida} other {# filas omitidas}}",
+      "emptied": "{count, plural, one {# celda vacía} other {# celdas vacías}}",
+      "forget": "No mostrar esto más",
+      "open": "Abrir la tabla"
+    },
     "guide": {
       "next": "Siguiente",
       "back": "Atrás",
@@ -6448,7 +6643,9 @@
       "list_packs": "Elenca pacchetti",
       "add_pack": "Aggiungi un pacchetto",
       "computer_code": "Dare lavoro a un agente di codifica sul mio computer",
-      "import_propose": "Proponi di farlo in Bragnan"
+      "import_propose": "Proponi di farlo in Bragnan",
+      "copy_data": "Copia dati in una tabella",
+      "list_data_copies": "Vedi le copie dei dati"
     },
     "subjects": {
       "memory": "Memoria",
@@ -7906,6 +8103,16 @@
           "computers": "Computer",
           "apps": "App",
           "creation": "Immagini, video e suoni"
+        },
+        "data": {
+          "works": "Buone notizie: arrivano anche i tuoi dati.",
+          "worksInfo": "Bragnan ha provato la chiave di {service} e funziona. Tutto viene copiato qui una volta, in background. Nulla viene modificato in {service}.",
+          "missing": "Per portare anche i tuoi dati, aggiungi prima una chiave di {service}.",
+          "missingInfo": "Senza una chiave, Bragnan prepara il posto qui, e resta vuoto.",
+          "refused": "{service} rifiuta la chiave trovata nella tua importazione. Per portare anche i tuoi dati, forniscine un'altra.",
+          "unanswered": "{service} non ha risposto, quindi Bragnan non sa ancora se i tuoi dati possono arrivare.",
+          "add": "Aggiungi una chiave",
+          "addInfo": "Apre la connessione di {service}. Una volta accettata la sua chiave, questa scheda indica che arrivano anche i tuoi dati."
         }
       },
       "preview": {
@@ -8270,6 +8477,59 @@
       "notHour": "Questo non è un orario, ad esempio 09:30.",
       "twice": "Un'altra riga ha già questo valore, in una colonna che accetta ogni valore una sola volta."
     },
+    "copies": {
+      "running": "Copia da {service}",
+      "stuck": "La copia da {service} è bloccata",
+      "stopped": "La copia da {service} è ferma",
+      "done": "Copiato da {service}",
+      "progress": "{copied, plural, one {# riga copiata} other {# righe copiate}}",
+      "progressOf": "{copied, number} di {total, number} righe",
+      "starting": "Le prime righe sono in arrivo.",
+      "background": "Puoi lasciare questa pagina: prosegue da sola.",
+      "waits": {
+        "rate_limited": "{service} ha chiesto di rallentare. Prosegue da sola alle {time}.",
+        "unreachable": "{service} non risponde. Bragnan riprova da solo alle {time}.",
+        "failed": "Qualcosa è andato storto su questo server. Bragnan riprova da solo alle {time}."
+      },
+      "steps": {
+        "title": "Fasi della copia",
+        "key": "Chiave accettata",
+        "table": "Tabella pronta",
+        "rows": "Righe",
+        "end": "Fine dell'elenco",
+        "states": {
+          "done": "completato",
+          "now": "in corso",
+          "wrong": "bloccato",
+          "waits": "non ancora"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} continua a chiedere di rallentare. Il suo limite potrebbe essere esaurito per oggi.",
+        "unreachable": "{service} non risponde da diverse ore.",
+        "failed": "Qualcosa è andato storto su questo server diverse volte.",
+        "key_refused": "{service} rifiuta la chiave, oppure la chiave non vede questo elenco. Sostituisci la chiave o concedile l'accesso in {service}.",
+        "not_connected": "{service} non è più connesso o è disattivato in API.",
+        "refused": "{service} rifiuta ciò che Bragnan chiede. Chiedi a Bragnan di controllare: può correggerlo.",
+        "unexpected_answer": "{service} risponde in modo diverso rispetto a prima. Chiedi a Bragnan di controllare: può correggerlo.",
+        "another_address": "{service} invia a un altro indirizzo, dove la tua chiave non va mai. Chiedi a Bragnan di cercare un'altra via.",
+        "goes_round": "{service} restituisce la stessa pagina ancora e ancora. Chiedi a Bragnan di controllare: può correggerlo.",
+        "table_full": "La tabella ha tutte le righe che può contenere (50.000).",
+        "table_gone": "La tabella è stata eliminata o non puoi più scriverci."
+      },
+      "said": "Cosa risponde {service}: {words}",
+      "safe": "{copied, plural, =0 {Non è ancora stato copiato nulla.} one {La riga già copiata è al sicuro.} other {Le # righe già copiate sono al sicuro.}}",
+      "resume": "Continua",
+      "ask": "Chiedi a Bragnan di controllare",
+      "askRequest": "La copia da {service} in «{table}» è bloccata. Guarda perché, correggi quello che puoi e falla proseguire.",
+      "openApis": "Apri le API",
+      "stop": "Ferma",
+      "stopConfirm": "Fermare la copia da {service}? {copied, plural, =0 {Non è ancora stato copiato nulla.} one {La riga già copiata resta.} other {Le # righe già copiate restano.}} Puoi farla proseguire più tardi.",
+      "skipped": "{count, plural, one {# riga esclusa} other {# righe escluse}}",
+      "emptied": "{count, plural, one {# cella lasciata vuota} other {# celle lasciate vuote}}",
+      "forget": "Non mostrare più questo messaggio",
+      "open": "Apri la tabella"
+    },
     "guide": {
       "next": "Avanti",
       "back": "Indietro",
@@ -8540,7 +8800,9 @@
       "list_packs": "Pakete auflisten",
       "add_pack": "Ein Paket hinzufügen",
       "computer_code": "Arbeit an einen Coding-Agenten auf meinem Computer vergeben",
-      "import_propose": "Vorschlagen, es in Bragnan zu erledigen"
+      "import_propose": "Vorschlagen, es in Bragnan zu erledigen",
+      "copy_data": "Daten in eine Tabelle kopieren",
+      "list_data_copies": "Die Datenkopien ansehen"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -9998,6 +10260,16 @@
           "computers": "Computer",
           "apps": "Apps",
           "creation": "Bilder, Videos und Töne"
+        },
+        "data": {
+          "works": "Gute Nachricht: Deine Daten kommen auch mit.",
+          "worksInfo": "Bragnan hat den Schlüssel von {service} ausprobiert, und er funktioniert. Alles wird hier einmal im Hintergrund kopiert. In {service} wird nichts geändert.",
+          "missing": "Um deine Daten auch mitzubringen, füge zuerst einen Schlüssel von {service} hinzu.",
+          "missingInfo": "Ohne Schlüssel bereitet Bragnan den Platz hier vor, und er bleibt leer.",
+          "refused": "{service} lehnt den Schlüssel ab, der in deinem Import gefunden wurde. Um deine Daten auch mitzubringen, gib einen anderen an.",
+          "unanswered": "{service} hat nicht geantwortet, daher weiß Bragnan noch nicht, ob deine Daten kommen können.",
+          "add": "Schlüssel hinzufügen",
+          "addInfo": "Öffnet die Verbindung zu {service}. Sobald der Schlüssel akzeptiert ist, sagt diese Karte, dass deine Daten auch mitkommen."
         }
       },
       "preview": {
@@ -10362,6 +10634,59 @@
       "notHour": "Dies ist keine Uhrzeit, wie z.B. 09:30.",
       "twice": "Eine andere Zeile hat diesen Wert bereits, in einer Spalte, die jeden Wert nur einmal annimmt."
     },
+    "copies": {
+      "running": "Kopiere von {service}",
+      "stuck": "Die Kopie von {service} hängt",
+      "stopped": "Die Kopie von {service} ist gestoppt",
+      "done": "Von {service} kopiert",
+      "progress": "{copied, plural, one {# Zeile kopiert} other {# Zeilen kopiert}}",
+      "progressOf": "{copied, number} von {total, number} Zeilen",
+      "starting": "Die ersten Zeilen sind unterwegs.",
+      "background": "Du kannst diese Seite verlassen: Es geht von selbst weiter.",
+      "waits": {
+        "rate_limited": "{service} hat darum gebeten, langsamer zu werden. Es geht um {time} von selbst weiter.",
+        "unreachable": "{service} antwortet nicht. Bragnan versucht es um {time} von selbst erneut.",
+        "failed": "Auf diesem Server ist etwas schiefgegangen. Bragnan versucht es um {time} von selbst erneut."
+      },
+      "steps": {
+        "title": "Schritte der Kopie",
+        "key": "Schlüssel akzeptiert",
+        "table": "Tabelle bereit",
+        "rows": "Zeilen",
+        "end": "Ende der Liste",
+        "states": {
+          "done": "erledigt",
+          "now": "läuft",
+          "wrong": "hängt",
+          "waits": "noch nicht"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} bittet immer wieder darum, langsamer zu werden. Sein Limit ist möglicherweise für heute aufgebraucht.",
+        "unreachable": "{service} hat seit mehreren Stunden nicht geantwortet.",
+        "failed": "Auf diesem Server ist mehrmals etwas schiefgegangen.",
+        "key_refused": "{service} lehnt den Schlüssel ab, oder der Schlüssel sieht diese Liste nicht. Ersetze den Schlüssel oder gib ihm Zugriff in {service}.",
+        "not_connected": "{service} ist nicht mehr verbunden oder in APIs ausgeschaltet.",
+        "refused": "{service} lehnt ab, worum Bragnan bittet. Bitte Bragnan, nachzusehen: Es kann das korrigieren.",
+        "unexpected_answer": "{service} antwortet anders als zuvor. Bitte Bragnan, nachzusehen: Es kann das korrigieren.",
+        "another_address": "{service} sendet an eine andere Adresse, wohin dein Schlüssel nie geht. Bitte Bragnan, nach einem anderen Weg zu suchen.",
+        "goes_round": "{service} liefert immer wieder dieselbe Seite. Bitte Bragnan, nachzusehen: Es kann das korrigieren.",
+        "table_full": "Die Tabelle hat so viele Zeilen, wie sie aufnehmen kann (50.000).",
+        "table_gone": "Die Tabelle wurde gelöscht, oder du kannst nicht mehr hineinschreiben."
+      },
+      "said": "Was {service} antwortet: {words}",
+      "safe": "{copied, plural, =0 {Noch nichts kopiert.} one {Die bereits kopierte Zeile ist sicher.} other {Die # bereits kopierten Zeilen sind sicher.}}",
+      "resume": "Weiter",
+      "ask": "Bragnan bitten, nachzusehen",
+      "askRequest": "Die Kopie von {service} in „{table}“ hängt. Schau nach, warum, korrigiere, was du kannst, und lass sie weiterlaufen.",
+      "openApis": "APIs öffnen",
+      "stop": "Stoppen",
+      "stopConfirm": "Die Kopie von {service} stoppen? {copied, plural, =0 {Es wurde noch nichts kopiert.} one {Die bereits kopierte Zeile bleibt.} other {Die # bereits kopierten Zeilen bleiben.}} Du kannst sie später weiterlaufen lassen.",
+      "skipped": "{count, plural, one {# Zeile ausgelassen} other {# Zeilen ausgelassen}}",
+      "emptied": "{count, plural, one {# Zelle leer gelassen} other {# Zellen leer gelassen}}",
+      "forget": "Dies nicht mehr anzeigen",
+      "open": "Die Tabelle öffnen"
+    },
     "guide": {
       "next": "Weiter",
       "back": "Zurück",
@@ -10632,7 +10957,9 @@
       "list_packs": "Pakketten weergeven",
       "add_pack": "Een pakket toevoegen",
       "computer_code": "Werk geven aan een codeeragent op mijn computer",
-      "import_propose": "Voorstellen om het in Bragnan te doen"
+      "import_propose": "Voorstellen om het in Bragnan te doen",
+      "copy_data": "Gegevens naar een tabel kopiëren",
+      "list_data_copies": "De kopieën van gegevens bekijken"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -12090,6 +12417,16 @@
           "computers": "Computers",
           "apps": "Apps",
           "creation": "Afbeeldingen, video's en geluiden"
+        },
+        "data": {
+          "works": "Goed nieuws: je gegevens komen ook mee.",
+          "worksInfo": "Bragnan heeft de sleutel van {service} geprobeerd, en hij werkt. Alles wordt hier één keer op de achtergrond gekopieerd. Er wordt niets in {service} gewijzigd.",
+          "missing": "Om je gegevens ook mee te brengen, voeg eerst een sleutel van {service} toe.",
+          "missingInfo": "Zonder sleutel bereidt Bragnan de plek hier voor, en die blijft leeg.",
+          "refused": "{service} weigert de sleutel die in je import is gevonden. Om je gegevens ook mee te brengen, geef een andere.",
+          "unanswered": "{service} heeft niet geantwoord, dus Bragnan weet nog niet of je gegevens kunnen meekomen.",
+          "add": "Sleutel toevoegen",
+          "addInfo": "Opent de verbinding van {service}. Zodra de sleutel wordt geaccepteerd, meldt deze kaart dat je gegevens ook meekomen."
         }
       },
       "preview": {
@@ -12454,6 +12791,59 @@
       "notHour": "Dit is geen tijd, zoals 09:30.",
       "twice": "Een andere rij heeft deze waarde al, in een kolom die elke waarde slechts één keer aanneemt."
     },
+    "copies": {
+      "running": "Kopiëren van {service}",
+      "stuck": "De kopie van {service} zit vast",
+      "stopped": "De kopie van {service} is gestopt",
+      "done": "Gekopieerd van {service}",
+      "progress": "{copied, plural, one {# rij gekopieerd} other {# rijen gekopieerd}}",
+      "progressOf": "{copied, number} van {total, number} rijen",
+      "starting": "De eerste rijen zijn onderweg.",
+      "background": "Je kunt deze pagina verlaten: het gaat vanzelf verder.",
+      "waits": {
+        "rate_limited": "{service} vroeg om langzamer te gaan. Het gaat vanzelf verder om {time}.",
+        "unreachable": "{service} antwoordt niet. Bragnan probeert het vanzelf opnieuw om {time}.",
+        "failed": "Er is iets misgegaan op deze server. Bragnan probeert het vanzelf opnieuw om {time}."
+      },
+      "steps": {
+        "title": "Stappen van de kopie",
+        "key": "Sleutel geaccepteerd",
+        "table": "Tabel gereed",
+        "rows": "Rijen",
+        "end": "Einde van de lijst",
+        "states": {
+          "done": "klaar",
+          "now": "bezig",
+          "wrong": "vastgelopen",
+          "waits": "nog niet"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} blijft vragen om langzamer te gaan. De limiet is mogelijk voor vandaag opgebruikt.",
+        "unreachable": "{service} heeft al uren niet geantwoord.",
+        "failed": "Er is meerdere keren iets misgegaan op deze server.",
+        "key_refused": "{service} weigert de sleutel, of de sleutel ziet deze lijst niet. Vervang de sleutel, of geef hem toegang in {service}.",
+        "not_connected": "{service} is niet meer verbonden, of is uitgeschakeld in API's.",
+        "refused": "{service} weigert wat Bragnan vraagt. Vraag Bragnan ernaar te kijken: het kan het corrigeren.",
+        "unexpected_answer": "{service} antwoordt anders dan voorheen. Vraag Bragnan ernaar te kijken: het kan het corrigeren.",
+        "another_address": "{service} stuurt naar een ander adres, waar je sleutel nooit heen gaat. Vraag Bragnan om een andere manier te zoeken.",
+        "goes_round": "{service} geeft keer op keer dezelfde pagina. Vraag Bragnan ernaar te kijken: het kan het corrigeren.",
+        "table_full": "De tabel heeft zoveel rijen als hij kan bevatten (50.000).",
+        "table_gone": "De tabel is verwijderd, of je kunt er niet meer in schrijven."
+      },
+      "said": "Wat {service} antwoordt: {words}",
+      "safe": "{copied, plural, =0 {Er is nog niets gekopieerd.} one {De al gekopieerde rij is veilig.} other {De # al gekopieerde rijen zijn veilig.}}",
+      "resume": "Doorgaan",
+      "ask": "Bragnan vragen ernaar te kijken",
+      "askRequest": "De kopie van {service} naar “{table}” zit vast. Kijk waarom, corrigeer wat je kunt en laat het doorgaan.",
+      "openApis": "API's openen",
+      "stop": "Stoppen",
+      "stopConfirm": "De kopie van {service} stoppen? {copied, plural, =0 {Er is nog niets gekopieerd.} one {De al gekopieerde rij blijft.} other {De # al gekopieerde rijen blijven.}} Je kunt het later laten doorgaan.",
+      "skipped": "{count, plural, one {# rij overgeslagen} other {# rijen overgeslagen}}",
+      "emptied": "{count, plural, one {# cel leeg gelaten} other {# cellen leeg gelaten}}",
+      "forget": "Dit niet meer tonen",
+      "open": "De tabel openen"
+    },
     "guide": {
       "next": "Volgende",
       "back": "Terug",
@@ -12724,7 +13114,9 @@
       "list_packs": "Listar pacotes",
       "add_pack": "Adicionar um pacote",
       "computer_code": "Dar trabalho a um agente de codificação no meu computador",
-      "import_propose": "Propor fazer no Bragnan"
+      "import_propose": "Propor fazer no Bragnan",
+      "copy_data": "Copiar dados para uma tabela",
+      "list_data_copies": "Ver as cópias de dados"
     },
     "subjects": {
       "memory": "Memória",
@@ -14182,6 +14574,16 @@
           "computers": "Computadores",
           "apps": "Aplicações",
           "creation": "Imagens, vídeos e sons"
+        },
+        "data": {
+          "works": "Boas notícias: os seus dados também vêm.",
+          "worksInfo": "Bragnan experimentou a chave de {service} e funciona. Tudo é copiado aqui uma vez, em segundo plano. Nada é alterado em {service}.",
+          "missing": "Para trazer também os seus dados, adicione primeiro uma chave de {service}.",
+          "missingInfo": "Sem uma chave, Bragnan prepara o lugar aqui, e ele fica vazio.",
+          "refused": "{service} recusa a chave encontrada na sua importação. Para trazer também os seus dados, forneça outra.",
+          "unanswered": "{service} não respondeu, então Bragnan ainda não sabe se os seus dados podem vir.",
+          "add": "Adicionar uma chave",
+          "addInfo": "Abre a ligação de {service}. Assim que a chave for aceita, este cartão diz que os seus dados também vêm."
         }
       },
       "preview": {
@@ -14546,6 +14948,59 @@
       "notHour": "Isto não é uma hora, como 09:30.",
       "twice": "Outra linha já tem este valor, numa coluna que aceita cada valor apenas uma vez."
     },
+    "copies": {
+      "running": "A copiar de {service}",
+      "stuck": "A cópia de {service} está bloqueada",
+      "stopped": "A cópia de {service} está parada",
+      "done": "Copiado de {service}",
+      "progress": "{copied, plural, one {# linha copiada} other {# linhas copiadas}}",
+      "progressOf": "{copied, number} de {total, number} linhas",
+      "starting": "As primeiras linhas estão a caminho.",
+      "background": "Pode sair desta página: a cópia continua sozinha.",
+      "waits": {
+        "rate_limited": "{service} pediu para abrandar. A cópia continua sozinha às {time}.",
+        "unreachable": "{service} não responde. Bragnan tenta novamente sozinho às {time}.",
+        "failed": "Algo correu mal neste servidor. Bragnan tenta novamente sozinho às {time}."
+      },
+      "steps": {
+        "title": "Passos da cópia",
+        "key": "Chave aceita",
+        "table": "Tabela pronta",
+        "rows": "Linhas",
+        "end": "Fim da lista",
+        "states": {
+          "done": "concluído",
+          "now": "em curso",
+          "wrong": "bloqueado",
+          "waits": "ainda não"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} continua a pedir para abrandar. O limite dele pode estar esgotado por hoje.",
+        "unreachable": "{service} não responde há várias horas.",
+        "failed": "Algo correu mal neste servidor várias vezes.",
+        "key_refused": "{service} recusa a chave, ou a chave não vê esta lista. Substitua a chave ou dê acesso a ela em {service}.",
+        "not_connected": "{service} já não está ligado, ou está desativado em APIs.",
+        "refused": "{service} recusa o que Bragnan pede. Peça a Bragnan para verificar: ele pode corrigir.",
+        "unexpected_answer": "{service} responde de outra forma do que antes. Peça a Bragnan para verificar: ele pode corrigir.",
+        "another_address": "{service} envia para outro endereço, para onde a sua chave nunca vai. Peça a Bragnan para procurar outra forma.",
+        "goes_round": "{service} entrega a mesma página repetidamente. Peça a Bragnan para verificar: ele pode corrigir.",
+        "table_full": "A tabela tem tantas linhas quanto pode conter (50.000).",
+        "table_gone": "A tabela foi eliminada, ou já não pode escrever nela."
+      },
+      "said": "O que {service} responde: {words}",
+      "safe": "{copied, plural, =0 {Nada foi copiado ainda.} one {A linha já copiada está segura.} other {As # linhas já copiadas estão seguras.}}",
+      "resume": "Continuar",
+      "ask": "Pedir a Bragnan para verificar",
+      "askRequest": "A cópia de {service} para “{table}” está travada. Veja porquê, corrija o que puder e faça-a continuar.",
+      "openApis": "Abrir APIs",
+      "stop": "Parar",
+      "stopConfirm": "Parar a cópia de {service}? {copied, plural, =0 {Nada foi copiado ainda.} one {A linha já copiada permanece.} other {As # linhas já copiadas permanecem.}} Pode deixá-la continuar depois.",
+      "skipped": "{count, plural, one {# linha deixada de fora} other {# linhas deixadas de fora}}",
+      "emptied": "{count, plural, one {# célula deixada vazia} other {# células deixadas vazias}}",
+      "forget": "Não mostrar isso novamente",
+      "open": "Abrir a tabela"
+    },
     "guide": {
       "next": "Próximo",
       "back": "Voltar",
@@ -14816,7 +15271,9 @@
       "list_packs": "Lista paket",
       "add_pack": "Lägg till ett paket",
       "computer_code": "Ge arbete till en kodningsagent på min dator",
-      "import_propose": "Föreslå att göra det i Bragnan"
+      "import_propose": "Föreslå att göra det i Bragnan",
+      "copy_data": "Kopiera data till en tabell",
+      "list_data_copies": "Se kopiorna av data"
     },
     "subjects": {
       "memory": "Minne",
@@ -16274,6 +16731,16 @@
           "computers": "Datorer",
           "apps": "Appar",
           "creation": "Bilder, videor och ljud"
+        },
+        "data": {
+          "works": "Goda nyheter: dina data följer också med.",
+          "worksInfo": "Bragnan provade nyckeln till {service}, och den fungerar. Allt kopieras hit en gång, i bakgrunden. Inget ändras i {service}.",
+          "missing": "För att dina data också ska följa med, lägg till en nyckel till {service} först.",
+          "missingInfo": "Utan nyckel förbereder Bragnan platsen här, och den förblir tom.",
+          "refused": "{service} avvisar nyckeln som hittades i din import. För att dina data också ska följa med, ange en annan.",
+          "unanswered": "{service} svarade inte, så Bragnan vet ännu inte om dina data kan komma.",
+          "add": "Lägg till en nyckel",
+          "addInfo": "Öppnar anslutningen till {service}. När dess nyckel har accepterats säger detta kort att dina data också följer med."
         }
       },
       "preview": {
@@ -16638,6 +17105,59 @@
       "notHour": "Detta är inte en tid, till exempel 09:30.",
       "twice": "En annan rad har redan detta värde, i en kolumn som bara tar varje värde en gång."
     },
+    "copies": {
+      "running": "Kopierar från {service}",
+      "stuck": "Kopian från {service} har fastnat",
+      "stopped": "Kopian från {service} är stoppad",
+      "done": "Kopierat från {service}",
+      "progress": "{copied, plural, one {# rad kopierad} other {# rader kopierade}}",
+      "progressOf": "{copied, number} av {total, number} rader",
+      "starting": "De första raderna är på väg.",
+      "background": "Du kan lämna den här sidan: den fortsätter av sig själv.",
+      "waits": {
+        "rate_limited": "{service} bad om att sakta ner. Den fortsätter av sig själv kl. {time}.",
+        "unreachable": "{service} svarar inte. Bragnan försöker igen av sig själv kl. {time}.",
+        "failed": "Något gick fel på den här servern. Bragnan försöker igen av sig själv kl. {time}."
+      },
+      "steps": {
+        "title": "Steg i kopian",
+        "key": "Nyckel accepterad",
+        "table": "Tabell klar",
+        "rows": "Rader",
+        "end": "Slut på listan",
+        "states": {
+          "done": "klar",
+          "now": "pågår",
+          "wrong": "fastnad",
+          "waits": "inte än"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} ber hela tiden om att sakta ner. Dess gräns kan vara förbrukad för idag.",
+        "unreachable": "{service} har inte svarat på flera timmar.",
+        "failed": "Något gick fel på den här servern flera gånger.",
+        "key_refused": "{service} avvisar nyckeln, eller nyckeln ser inte den här listan. Byt ut nyckeln, eller ge den åtkomst i {service}.",
+        "not_connected": "{service} är inte längre ansluten, eller är avstängd i API:er.",
+        "refused": "{service} avvisar det Bragnan ber om. Be Bragnan titta: den kan rätta det.",
+        "unexpected_answer": "{service} svarar på ett annat sätt än tidigare. Be Bragnan titta: den kan rätta det.",
+        "another_address": "{service} skickar till en annan adress, dit din nyckel aldrig går. Be Bragnan leta efter ett annat sätt.",
+        "goes_round": "{service} ger samma sida om och om igen. Be Bragnan titta: den kan rätta det.",
+        "table_full": "Tabellen har så många rader som den kan hålla (50 000).",
+        "table_gone": "Tabellen raderades, eller du kan inte längre skriva i den."
+      },
+      "said": "Vad {service} svarar: {words}",
+      "safe": "{copied, plural, =0 {Inget är kopierat än.} one {Raden som redan kopierats är säker.} other {De # raderna som redan kopierats är säkra.}}",
+      "resume": "Fortsätt",
+      "ask": "Be Bragnan titta",
+      "askRequest": "Kopian från {service} till ”{table}” har fastnat. Ta reda på varför, rätta det du kan och låt den fortsätta.",
+      "openApis": "Öppna API:er",
+      "stop": "Stoppa",
+      "stopConfirm": "Stoppa kopian från {service}? {copied, plural, =0 {Inget är kopierat ännu.} one {Raden som redan kopierats finns kvar.} other {De # raderna som redan kopierats finns kvar.}} Du kan låta den fortsätta senare.",
+      "skipped": "{count, plural, one {# rad utelämnad} other {# rader utelämnade}}",
+      "emptied": "{count, plural, one {# cell lämnad tom} other {# celler lämnade tomma}}",
+      "forget": "Visa inte detta igen",
+      "open": "Öppna tabellen"
+    },
     "guide": {
       "next": "Nästa",
       "back": "Tillbaka",
@@ -16908,7 +17428,9 @@
       "list_packs": "List pakker",
       "add_pack": "Tilføj en pakke",
       "computer_code": "Giv arbejde til en kodningsagent på min computer",
-      "import_propose": "Foreslå at gøre det i Bragnan"
+      "import_propose": "Foreslå at gøre det i Bragnan",
+      "copy_data": "Kopiér data til en tabel",
+      "list_data_copies": "Se kopierne af data"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -18366,6 +18888,16 @@
           "computers": "Computere",
           "apps": "Apps",
           "creation": "Billeder, videoer og lyde"
+        },
+        "data": {
+          "works": "Gode nyheder: dine data kommer også med.",
+          "worksInfo": "Bragnan prøvede nøglen til {service}, og den virker. Alt er kopieret hertil én gang i baggrunden. Intet er ændret i {service}.",
+          "missing": "For at få dine data med skal du først tilføje en nøgle til {service}.",
+          "missingInfo": "Uden en nøgle forbereder Bragnan pladsen her, og den forbliver tom.",
+          "refused": "{service} afviser nøglen, der blev fundet i din import. For at få dine data med skal du give en anden.",
+          "unanswered": "{service} svarede ikke, så Bragnan ved endnu ikke, om dine data kan komme med.",
+          "add": "Tilføj en nøgle",
+          "addInfo": "Åbner forbindelsen til {service}. Når dens nøgle er accepteret, siger dette kort, at dine data også kommer med."
         }
       },
       "preview": {
@@ -18730,6 +19262,59 @@
       "notHour": "Dette er ikke et tidspunkt, f.eks. 09:30.",
       "twice": "En anden række har allerede denne værdi, i en kolonne der kun tager hver værdi én gang."
     },
+    "copies": {
+      "running": "Kopierer fra {service}",
+      "stuck": "Kopien fra {service} sidder fast",
+      "stopped": "Kopien fra {service} er stoppet",
+      "done": "Kopieret fra {service}",
+      "progress": "{copied, plural, one {# række kopieret} other {# rækker kopieret}}",
+      "progressOf": "{copied, number} af {total, number} rækker",
+      "starting": "De første rækker er på vej.",
+      "background": "Du kan forlade denne side: den fortsætter af sig selv.",
+      "waits": {
+        "rate_limited": "{service} bad om at sætte farten ned. Den fortsætter af sig selv kl. {time}.",
+        "unreachable": "{service} svarer ikke. Bragnan prøver igen af sig selv kl. {time}.",
+        "failed": "Noget gik galt på denne server. Bragnan prøver igen af sig selv kl. {time}."
+      },
+      "steps": {
+        "title": "Trin i kopien",
+        "key": "Nøgle accepteret",
+        "table": "Tabel klar",
+        "rows": "Rækker",
+        "end": "Slutningen af listen",
+        "states": {
+          "done": "færdig",
+          "now": "i gang",
+          "wrong": "fastlåst",
+          "waits": "endnu ikke"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} bliver ved med at bede om at sætte farten ned. Dens grænse kan være brugt op for i dag.",
+        "unreachable": "{service} har ikke svaret i flere timer.",
+        "failed": "Noget gik galt på denne server flere gange.",
+        "key_refused": "{service} afviser nøglen, eller nøglen kan ikke se denne liste. Erstat nøglen, eller giv den adgang i {service}.",
+        "not_connected": "{service} er ikke længere tilknyttet, eller er slået fra i API'er.",
+        "refused": "{service} afviser det, Bragnan beder om. Bed Bragnan om at se på det: den kan rette det.",
+        "unexpected_answer": "{service} svarer på en anden måde end før. Bed Bragnan om at se på det: den kan rette det.",
+        "another_address": "{service} sender til en anden adresse, hvor din nøgle aldrig går hen. Bed Bragnan om at finde en anden vej.",
+        "goes_round": "{service} giver den samme side igen og igen. Bed Bragnan om at se på det: den kan rette det.",
+        "table_full": "Tabellen har så mange rækker, som den kan rumme (50.000).",
+        "table_gone": "Tabellen blev slettet, eller du kan ikke længere skrive i den."
+      },
+      "said": "Hvad {service} svarer: {words}",
+      "safe": "{copied, plural, =0 {Intet er kopieret endnu.} one {Den række, der allerede er kopieret, er sikker.} other {De # rækker, der allerede er kopieret, er sikre.}}",
+      "resume": "Fortsæt",
+      "ask": "Bed Bragnan om at se på det",
+      "askRequest": "Kopien fra {service} til “{table}” sidder fast. Se hvorfor, ret hvad du kan, og få den til at fortsætte.",
+      "openApis": "Åbn API'er",
+      "stop": "Stop",
+      "stopConfirm": "Stop kopien fra {service}? {copied, plural, =0 {Intet er kopieret endnu.} one {Rækken, der allerede er kopieret, bliver.} other {De # rækker, der allerede er kopieret, bliver.}} Du kan lade den fortsætte senere.",
+      "skipped": "{count, plural, one {# række udeladt} other {# rækker udeladt}}",
+      "emptied": "{count, plural, one {# celle efterladt tom} other {# celler efterladt tomme}}",
+      "forget": "Vis ikke dette mere",
+      "open": "Åbn tabellen"
+    },
     "guide": {
       "next": "Næste",
       "back": "Tilbage",
@@ -19000,7 +19585,9 @@
       "list_packs": "List opp pakker",
       "add_pack": "Legg til en pakke",
       "computer_code": "Gi arbeid til en kodeagent på min datamaskin",
-      "import_propose": "Foreslå å gjøre det i Bragnan"
+      "import_propose": "Foreslå å gjøre det i Bragnan",
+      "copy_data": "Kopier data til en tabell",
+      "list_data_copies": "Se kopiene av data"
     },
     "subjects": {
       "memory": "Minne",
@@ -20458,6 +21045,16 @@
           "computers": "Datamaskiner",
           "apps": "Apper",
           "creation": "Bilder, videoer og lyder"
+        },
+        "data": {
+          "works": "Gode nyheter: dataene dine blir med også.",
+          "worksInfo": "Bragnan prøvde nøkkelen til {service}, og den virker. Alt kopieres hit én gang, i bakgrunnen. Ingenting endres i {service}.",
+          "missing": "For at dataene dine også skal bli med, legg til en nøkkel til {service} først.",
+          "missingInfo": "Uten en nøkkel forbereder Bragnan plassen her, og den forblir tom.",
+          "refused": "{service} avviser nøkkelen som ble funnet i importen din. For at dataene dine også skal bli med, oppgi en annen.",
+          "unanswered": "{service} svarte ikke, så Bragnan vet ennå ikke om dataene dine kan komme.",
+          "add": "Legg til en nøkkel",
+          "addInfo": "Åpner tilkoblingen til {service}. Når nøkkelen er godtatt, sier dette kortet at dataene dine blir med også."
         }
       },
       "preview": {
@@ -20822,6 +21419,59 @@
       "notHour": "Dette er ikke et klokkeslett, som 09:30.",
       "twice": "En annen rad har allerede denne verdien, i en kolonne som kun tar hver verdi én gang."
     },
+    "copies": {
+      "running": "Kopierer fra {service}",
+      "stuck": "Kopien fra {service} sitter fast",
+      "stopped": "Kopien fra {service} er stoppet",
+      "done": "Kopiert fra {service}",
+      "progress": "{copied, plural, one {# rad kopiert} other {# rader kopiert}}",
+      "progressOf": "{copied, number} av {total, number} rader",
+      "starting": "De første radene er på vei.",
+      "background": "Du kan forlate denne siden: den fortsetter av seg selv.",
+      "waits": {
+        "rate_limited": "{service} ba om å bremse ned. Den fortsetter av seg selv kl. {time}.",
+        "unreachable": "{service} svarer ikke. Bragnan prøver igjen av seg selv kl. {time}.",
+        "failed": "Noe gikk galt på denne serveren. Bragnan prøver igjen av seg selv kl. {time}."
+      },
+      "steps": {
+        "title": "Steg i kopien",
+        "key": "Nøkkel godtatt",
+        "table": "Tabell klar",
+        "rows": "Rader",
+        "end": "Slutten av listen",
+        "states": {
+          "done": "ferdig",
+          "now": "pågår",
+          "wrong": "sitter fast",
+          "waits": "ikke ennå"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} ber stadig om å bremse ned. Grensen kan være brukt opp for i dag.",
+        "unreachable": "{service} har ikke svart på flere timer.",
+        "failed": "Noe gikk galt på denne serveren flere ganger.",
+        "key_refused": "{service} avviser nøkkelen, eller nøkkelen ser ikke denne listen. Bytt ut nøkkelen, eller gi den tilgang i {service}.",
+        "not_connected": "{service} er ikke lenger tilkoblet, eller er slått av i API-er.",
+        "refused": "{service} avviser det Bragnan ber om. Be Bragnan se på det: den kan rette det.",
+        "unexpected_answer": "{service} svarer på en annen måte enn før. Be Bragnan se på det: den kan rette det.",
+        "another_address": "{service} sender til en annen adresse, dit nøkkelen din aldri går. Be Bragnan lete etter en annen måte.",
+        "goes_round": "{service} gir den samme siden om og om igjen. Be Bragnan se på det: den kan rette det.",
+        "table_full": "Tabellen har så mange rader som den kan romme (50 000).",
+        "table_gone": "Tabellen ble slettet, eller du kan ikke lenger skrive i den."
+      },
+      "said": "Hva {service} svarer: {words}",
+      "safe": "{copied, plural, =0 {Ingenting er kopiert ennå.} one {Raden som allerede er kopiert, er trygg.} other {De # radene som allerede er kopiert, er trygge.}}",
+      "resume": "Fortsett",
+      "ask": "Be Bragnan se på det",
+      "askRequest": "Kopien fra {service} til «{table}» har stoppet. Se hvorfor, rett det du kan, og få den til å fortsette.",
+      "openApis": "Åpne API-er",
+      "stop": "Stopp",
+      "stopConfirm": "Stoppe kopien fra {service}? {copied, plural, =0 {Ingenting er kopiert ennå.} one {Raden som allerede er kopiert, blir stående.} other {De # radene som allerede er kopiert, blir stående.}} Du kan la den fortsette senere.",
+      "skipped": "{count, plural, one {# rad utelatt} other {# rader utelatt}}",
+      "emptied": "{count, plural, one {# celle står tom} other {# celler står tomme}}",
+      "forget": "Ikke vis dette mer",
+      "open": "Åpne tabellen"
+    },
     "guide": {
       "next": "Neste",
       "back": "Tilbake",
@@ -21092,7 +21742,9 @@
       "list_packs": "Listaa paketit",
       "add_pack": "Lisää paketti",
       "computer_code": "Anna työtä koodausagentille tietokoneellani",
-      "import_propose": "Ehdota sen tekemistä Bragnanissa"
+      "import_propose": "Ehdota sen tekemistä Bragnanissa",
+      "copy_data": "Kopioi tiedot taulukkoon",
+      "list_data_copies": "Näytä tietokopiot"
     },
     "subjects": {
       "memory": "Muisti",
@@ -22550,6 +23202,16 @@
           "computers": "Tietokoneet",
           "apps": "Sovellukset",
           "creation": "Kuvat, videot ja äänet"
+        },
+        "data": {
+          "works": "Hyviä uutisia: myös tietosi tulevat.",
+          "worksInfo": "Bragnan kokeili palvelun {service} avainta, ja se toimii. Kaikki kopioidaan tänne kerran taustalla. Palvelussa {service} ei muuteta mitään.",
+          "missing": "Jotta myös tietosi tulisivat, lisää ensin palvelun {service} avain.",
+          "missingInfo": "Ilman avainta Bragnan valmistelee paikan tänne, ja se jää tyhjäksi.",
+          "refused": "{service} hylkää tuonnistasi löytyneen avaimen. Jotta myös tietosi tulisivat, anna toinen avain.",
+          "unanswered": "{service} ei vastannut, joten Bragnan ei vielä tiedä, voivatko tietosi tulla.",
+          "add": "Lisää avain",
+          "addInfo": "Avaa palvelun {service} yhteyden. Kun sen avain hyväksytään, tämä kortti kertoo, että myös tietosi tulevat."
         }
       },
       "preview": {
@@ -22914,6 +23576,59 @@
       "notHour": "Tämä ei ole aika, kuten 09:30.",
       "twice": "Toisella rivillä on jo tämä arvo, sarakkeessa, joka ottaa jokaisen arvon vain kerran."
     },
+    "copies": {
+      "running": "Kopioidaan palvelusta {service}",
+      "stuck": "Kopio palvelusta {service} on juuttunut",
+      "stopped": "Kopio palvelusta {service} on pysäytetty",
+      "done": "Kopioitu palvelusta {service}",
+      "progress": "{copied, plural, one {# rivi kopioitu} other {# riviä kopioitu}}",
+      "progressOf": "{copied, number} / {total, number} riviä",
+      "starting": "Ensimmäiset rivit ovat tulossa.",
+      "background": "Voit poistua tältä sivulta: se jatkuu itsestään.",
+      "waits": {
+        "rate_limited": "{service} pyysi hidastamaan. Se jatkuu itsestään klo {time}.",
+        "unreachable": "{service} ei vastaa. Bragnan yrittää uudelleen automaattisesti klo {time}.",
+        "failed": "Tällä palvelimella meni jotain pieleen. Bragnan yrittää uudelleen automaattisesti klo {time}."
+      },
+      "steps": {
+        "title": "Kopion vaiheet",
+        "key": "Avain hyväksytty",
+        "table": "Taulukko valmis",
+        "rows": "Rivit",
+        "end": "Listan loppu",
+        "states": {
+          "done": "valmis",
+          "now": "käynnissä",
+          "wrong": "juuttunut",
+          "waits": "ei vielä"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} pyytää jatkuvasti hidastamaan. Sen raja voi olla käytetty loppuun tältä päivältä.",
+        "unreachable": "{service} ei ole vastannut useisiin tunteihin.",
+        "failed": "Tällä palvelimella meni jotain pieleen useita kertoja.",
+        "key_refused": "{service} hylkää avaimen, tai avain ei näe tätä listaa. Vaihda avain tai anna sille käyttöoikeus palvelussa {service}.",
+        "not_connected": "{service} ei ole enää yhdistetty tai se on poistettu käytöstä API-asetuksissa.",
+        "refused": "{service} hylkää sen, mitä Bragnan pyytää. Pyydä Bragnania tutkimaan: se voi korjata sen.",
+        "unexpected_answer": "{service} vastaa eri tavalla kuin ennen. Pyydä Bragnania tutkimaan: se voi korjata sen.",
+        "another_address": "{service} lähettää toiseen osoitteeseen, jonne avaintasi ei koskaan viedä. Pyydä Bragnania etsimään toista tapaa.",
+        "goes_round": "{service} antaa saman sivun uudelleen ja uudelleen. Pyydä Bragnania tutkimaan: se voi korjata sen.",
+        "table_full": "Taulukossa on niin monta riviä kuin siihen mahtuu (50 000).",
+        "table_gone": "Taulukko poistettiin, tai et voi enää kirjoittaa siihen."
+      },
+      "said": "Mitä {service} vastaa: {words}",
+      "safe": "{copied, plural, =0 {Mitään ei ole vielä kopioitu.} one {Jo kopioitu rivi on turvassa.} other {Jo kopioidut # riviä ovat turvassa.}}",
+      "resume": "Jatka",
+      "ask": "Pyydä Bragnania tutkimaan",
+      "askRequest": "Kopiointi palvelusta {service} tauluun ”{table}” on juuttunut. Selvitä miksi, korjaa mitä voit ja anna sen jatkua.",
+      "openApis": "Avaa API:t",
+      "stop": "Pysäytä",
+      "stopConfirm": "Pysäytetäänkö kopiointi palvelusta {service}? {copied, plural, =0 {Mitään ei ole vielä kopioitu.} one {Jo kopioitu rivi säilyy.} other {Jo kopioidut # riviä säilyvät.}} Voit antaa sen jatkua myöhemmin.",
+      "skipped": "{count, plural, one {# rivi jätetty pois} other {# riviä jätetty pois}}",
+      "emptied": "{count, plural, one {# solu jätetty tyhjäksi} other {# solua jätetty tyhjäksi}}",
+      "forget": "Älä näytä tätä enää",
+      "open": "Avaa taulu"
+    },
     "guide": {
       "next": "Seuraava",
       "back": "Takaisin",
@@ -23184,7 +23899,9 @@
       "list_packs": "列出包",
       "add_pack": "添加包",
       "computer_code": "在我电脑上给编码代理分配任务",
-      "import_propose": "提议在 Bragnan 中执行"
+      "import_propose": "提议在 Bragnan 中执行",
+      "copy_data": "将数据复制到表格",
+      "list_data_copies": "查看数据副本"
     },
     "subjects": {
       "memory": "记忆",
@@ -24642,6 +25359,16 @@
           "computers": "计算机",
           "apps": "应用",
           "creation": "图像、视频和声音"
+        },
+        "data": {
+          "works": "好消息：您的数据也会一并迁移过来。",
+          "worksInfo": "Bragnan 试用了 {service} 的密钥，可以正常使用。所有内容都会在后台一次性复制到这里。{service} 中的任何内容都不会被更改。",
+          "missing": "要同时迁移您的数据，请先添加 {service} 的密钥。",
+          "missingInfo": "没有密钥时，Bragnan 会在这里准备好位置，但位置会保持为空。",
+          "refused": "{service} 拒绝了导入中找到的密钥。要同时迁移您的数据，请提供另一个密钥。",
+          "unanswered": "{service} 没有响应，因此 Bragnan 尚不清楚您的数据能否迁移过来。",
+          "add": "添加密钥",
+          "addInfo": "打开 {service} 的连接。密钥被接受后，此卡片会显示您的数据也会一并迁移过来。"
         }
       },
       "preview": {
@@ -25006,6 +25733,59 @@
       "notHour": "这不是一个时间，例如09:30。",
       "twice": "另一行已包含此值，该列中每个值只能出现一次。"
     },
+    "copies": {
+      "running": "正在从 {service} 复制",
+      "stuck": "来自 {service} 的复制已卡住",
+      "stopped": "来自 {service} 的复制已停止",
+      "done": "已从 {service} 复制",
+      "progress": "{copied, plural, one {已复制 # 行} other {已复制 # 行}}",
+      "progressOf": "{copied, number} / {total, number} 行",
+      "starting": "首批行正在传输中。",
+      "background": "您可以离开此页面：它会自行继续运行。",
+      "waits": {
+        "rate_limited": "{service} 要求放慢速度。它将在 {time} 自行继续。",
+        "unreachable": "{service} 没有响应。Bragnan 将在 {time} 自行重试。",
+        "failed": "此服务器上出现了问题。Bragnan 将在 {time} 自行重试。"
+      },
+      "steps": {
+        "title": "复制步骤",
+        "key": "密钥已接受",
+        "table": "表格已就绪",
+        "rows": "行",
+        "end": "列表末尾",
+        "states": {
+          "done": "已完成",
+          "now": "进行中",
+          "wrong": "卡住",
+          "waits": "尚未"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} 不断要求放慢速度。其限额可能今天已用完。",
+        "unreachable": "{service} 已数小时没有响应。",
+        "failed": "此服务器上多次出现问题。",
+        "key_refused": "{service} 拒绝了密钥，或者该密钥无法查看此列表。请更换密钥，或在 {service} 中授予其访问权限。",
+        "not_connected": "{service} 已不再连接，或在 API 中已关闭。",
+        "refused": "{service} 拒绝了 Bragnan 的请求。请让 Bragnan 查看：它可以进行修正。",
+        "unexpected_answer": "{service} 的响应方式与之前不同。请让 Bragnan 查看：它可以进行修正。",
+        "another_address": "{service} 将请求发送到另一个地址，您的密钥绝不会发送到那里。请让 Bragnan 寻找其他方式。",
+        "goes_round": "{service} 反复返回同一页。请让 Bragnan 查看：它可以进行修正。",
+        "table_full": "表格已达到可容纳的最大行数（50,000）。",
+        "table_gone": "表格已被删除，或者您已无法在其中写入。"
+      },
+      "said": "{service} 的回复：{words}",
+      "safe": "{copied, plural, =0 {尚未复制任何内容。} one {已复制的行是安全的。} other {已复制的 # 行是安全的。}}",
+      "resume": "继续",
+      "ask": "请 Bragnan 查看",
+      "askRequest": "从 {service} 复制到“{table}”的过程卡住了。请查看原因，修正您能修正的部分，并让它继续。",
+      "openApis": "打开 API",
+      "stop": "停止",
+      "stopConfirm": "停止从 {service} 的复制？{copied, plural, =0 {尚未复制任何内容。} one {已复制的行会保留。} other {已复制的 # 行会保留。}} 您可以稍后让它继续。",
+      "skipped": "{count, plural, one {遗漏了 # 行} other {遗漏了 # 行}}",
+      "emptied": "{count, plural, one {留空了 # 个单元格} other {留空了 # 个单元格}}",
+      "forget": "不再显示此内容",
+      "open": "打开表格"
+    },
     "guide": {
       "next": "下一步",
       "back": "返回",
@@ -25276,7 +26056,9 @@
       "list_packs": "パック一覧",
       "add_pack": "パックを追加",
       "computer_code": "自分のコンピュータ上のコーディングエージェントに作業をリクエストする",
-      "import_propose": "Bragnanで実行することを提案"
+      "import_propose": "Bragnanで実行することを提案",
+      "copy_data": "データをテーブルにコピー",
+      "list_data_copies": "データのコピーを確認"
     },
     "subjects": {
       "memory": "記憶",
@@ -26734,6 +27516,16 @@
           "computers": "コンピューター",
           "apps": "アプリ",
           "creation": "画像、動画、音声"
+        },
+        "data": {
+          "works": "朗報です。データも一緒に取り込まれます。",
+          "worksInfo": "Bragnanが{service}のキーを試したところ、うまくいきました。すべてがここに一度だけ、バックグラウンドでコピーされます。{service}側では何も変更されません。",
+          "missing": "データも一緒に取り込むには、まず{service}のキーを追加してください。",
+          "missingInfo": "キーがないと、Bragnanはここに場所を用意しますが、空のままになります。",
+          "refused": "{service}がインポートで見つかったキーを拒否しました。データも一緒に取り込むには、別のキーを入力してください。",
+          "unanswered": "{service}から応答がないため、Bragnanはまだデータを取り込めるかどうかわかりません。",
+          "add": "キーを追加",
+          "addInfo": "{service}の接続を開きます。キーが受け入れられると、このカードにデータも一緒に取り込まれることが表示されます。"
         }
       },
       "preview": {
@@ -27098,6 +27890,59 @@
       "notHour": "これは時刻（例：09:30）ではありません。",
       "twice": "別の行がすでにこの値を持っています。この列は各値を一度だけ受け入れます。"
     },
+    "copies": {
+      "running": "{service}からコピー中",
+      "stuck": "{service}からのコピーが停止しています",
+      "stopped": "{service}からのコピーが止まりました",
+      "done": "{service}からコピー完了",
+      "progress": "{copied, plural, other {#行コピー済み}}",
+      "progressOf": "{total, number}行中{copied, number}行",
+      "starting": "最初の行を送信中です。",
+      "background": "このページを離れても大丈夫です。自動的に続行されます。",
+      "waits": {
+        "rate_limited": "{service}から速度を落とすよう求められました。{time}に自動的に再開します。",
+        "unreachable": "{service}から応答がありません。Bragnanが{time}に自動的に再試行します。",
+        "failed": "このサーバーで問題が発生しました。Bragnanが{time}に自動的に再試行します。"
+      },
+      "steps": {
+        "title": "コピーの手順",
+        "key": "キーが承認されました",
+        "table": "テーブルの準備完了",
+        "rows": "行",
+        "end": "リストの終わり",
+        "states": {
+          "done": "完了",
+          "now": "進行中",
+          "wrong": "停止",
+          "waits": "未着手"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service}が繰り返し速度を落とすよう求めています。本日の上限に達した可能性があります。",
+        "unreachable": "{service}から数時間応答がありません。",
+        "failed": "このサーバーで何度も問題が発生しました。",
+        "key_refused": "{service}がキーを拒否したか、キーがこのリストにアクセスできません。キーを置き換えるか、{service}でアクセス権を付与してください。",
+        "not_connected": "{service}は接続済みではなくなったか、APIでオフになっています。",
+        "refused": "{service}がBragnanのリクエストを拒否しました。Bragnanに確認をリクエストしてください。修正できる場合があります。",
+        "unexpected_answer": "{service}が以前とは異なる応答を返しています。Bragnanに確認するようリクエストしてください。修正できる場合があります。",
+        "another_address": "{service}が別のアドレスに送信していますが、そこにキーは送られません。Bragnanに別の方法を探すようリクエストしてください。",
+        "goes_round": "{service}が同じページを繰り返し返しています。Bragnanに確認するようリクエストしてください。修正できる場合があります。",
+        "table_full": "テーブルは保持できる最大行数（50,000）に達しています。",
+        "table_gone": "テーブルが削除されたか、書き込めなくなりました。"
+      },
+      "said": "{service}からの応答：{words}",
+      "safe": "{copied, plural, =0 {まだ何もコピーされていません。} other {コピー済みの#行は安全です。}}",
+      "resume": "再開",
+      "ask": "Bragnanに確認をリクエスト",
+      "askRequest": "{service}から「{table}」へのコピーが止まっています。原因を調べ、修正できるところを修正して、続行させてください。",
+      "openApis": "APIを開く",
+      "stop": "停止",
+      "stopConfirm": "{service}からのコピーを停止しますか？{copied, plural, =0 {まだ何もコピーされていません。} one {コピー済みの行は残ります。} other {コピー済みの#行は残ります。}} 後で再開できます。",
+      "skipped": "{count, plural, one {#行を除外} other {#行を除外}}",
+      "emptied": "{count, plural, one {#セルが空のまま} other {#セルが空のまま}}",
+      "forget": "今後表示しない",
+      "open": "テーブルを開く"
+    },
     "guide": {
       "next": "次へ",
       "back": "戻る",
@@ -27368,7 +28213,9 @@
       "list_packs": "팩 목록",
       "add_pack": "팩 추가",
       "computer_code": "내 컴퓨터의 코딩 에이전트에 작업 할당",
-      "import_propose": "Bragnan에서 실행 제안"
+      "import_propose": "Bragnan에서 실행 제안",
+      "copy_data": "데이터를 테이블로 복사",
+      "list_data_copies": "데이터 복사본 보기"
     },
     "subjects": {
       "memory": "메모리",
@@ -28826,6 +29673,16 @@
           "computers": "컴퓨터",
           "apps": "앱",
           "creation": "이미지, 동영상 및 사운드"
+        },
+        "data": {
+          "works": "좋은 소식입니다: 데이터도 함께 가져옵니다.",
+          "worksInfo": "Bragnan이 {service}의 키를 시도해 보았고 작동합니다. 모든 것이 백그라운드에서 여기로 한 번 복사됩니다. {service}에서는 아무것도 변경되지 않습니다.",
+          "missing": "데이터도 함께 가져오려면 먼저 {service}의 키를 추가하세요.",
+          "missingInfo": "키가 없으면 Bragnan은 여기에 자리만 준비하고 비어 있게 둡니다.",
+          "refused": "{service}가 가져오기에서 찾은 키를 거부합니다. 데이터도 함께 가져오려면 다른 키를 제공하세요.",
+          "unanswered": "{service}가 응답하지 않아 Bragnan은 아직 데이터를 가져올 수 있는지 알지 못합니다.",
+          "add": "키 추가",
+          "addInfo": "{service}의 연결을 엽니다. 키가 수락되면 이 카드에 데이터도 함께 온다고 표시됩니다."
         }
       },
       "preview": {
@@ -29190,6 +30047,59 @@
       "notHour": "09:30과 같은 시간 형식이 아닙니다.",
       "twice": "각 값을 한 번만 허용하는 열에 이미 이 값이 있는 다른 행이 있습니다."
     },
+    "copies": {
+      "running": "{service}에서 복사 중",
+      "stuck": "{service}의 복사가 막혔습니다",
+      "stopped": "{service}의 복사가 중지되었습니다",
+      "done": "{service}에서 복사됨",
+      "progress": "{copied, plural, one {#개 행 복사됨} other {#개 행 복사됨}}",
+      "progressOf": "{total, number}개 행 중 {copied, number}개",
+      "starting": "첫 행들이 오고 있습니다.",
+      "background": "이 페이지를 떠나도 됩니다: 저절로 계속됩니다.",
+      "waits": {
+        "rate_limited": "{service}가 속도를 늦추라고 요청했습니다. {time}에 저절로 계속됩니다.",
+        "unreachable": "{service}가 응답하지 않습니다. Bragnan이 {time}에 저절로 다시 시도합니다.",
+        "failed": "이 서버에서 문제가 발생했습니다. Bragnan이 {time}에 저절로 다시 시도합니다."
+      },
+      "steps": {
+        "title": "복사 단계",
+        "key": "키 수락됨",
+        "table": "테이블 준비됨",
+        "rows": "행",
+        "end": "목록 끝",
+        "states": {
+          "done": "완료",
+          "now": "진행 중",
+          "wrong": "막힘",
+          "waits": "아직"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service}가 계속 속도를 늦추라고 요청합니다. 오늘의 한도가 다 소진되었을 수 있습니다.",
+        "unreachable": "{service}가 몇 시간 동안 응답하지 않았습니다.",
+        "failed": "이 서버에서 여러 번 문제가 발생했습니다.",
+        "key_refused": "{service}가 키를 거부하거나 키가 이 목록을 볼 수 없습니다. 키를 교체하거나 {service}에서 접근 권한을 부여하세요.",
+        "not_connected": "{service}가 더 이상 연결되어 있지 않거나 APIs에서 꺼져 있습니다.",
+        "refused": "{service}가 Bragnan이 요청한 것을 거부합니다. Bragnan에게 확인을 요청하세요: 수정할 수 있습니다.",
+        "unexpected_answer": "{service}가 이전과 다른 방식으로 응답합니다. Bragnan에게 확인을 요청하세요: 수정할 수 있습니다.",
+        "another_address": "{service}가 키가 절대 가지 않는 다른 주소로 보냅니다. Bragnan에게 다른 방법을 찾아달라고 요청하세요.",
+        "goes_round": "{service}가 같은 페이지를 계속 반복해서 제공합니다. Bragnan에게 확인을 요청하세요: 수정할 수 있습니다.",
+        "table_full": "테이블이 보관할 수 있는 만큼의 행(50,000)에 도달했습니다.",
+        "table_gone": "테이블이 삭제되었거나 더 이상 쓸 수 없습니다."
+      },
+      "said": "{service}의 응답: {words}",
+      "safe": "{copied, plural, =0 {아직 복사된 것이 없습니다.} one {이미 복사된 행은 안전합니다.} other {이미 복사된 #개 행은 안전합니다.}}",
+      "resume": "계속하세요",
+      "ask": "Bragnan에게 확인을 요청하세요",
+      "askRequest": "{service}에서 “{table}”로의 복사가 멈췄습니다. 원인을 확인하고, 가능한 것을 수정하여 계속 진행하세요.",
+      "openApis": "API를 여세요",
+      "stop": "중지하세요",
+      "stopConfirm": "{service}에서의 복사를 중지하시겠습니까? {copied, plural, =0 {아직 복사된 항목이 없습니다.} one {이미 복사된 행은 유지됩니다.} other {이미 복사된 #개 행은 유지됩니다.}} 나중에 다시 계속할 수 있습니다.",
+      "skipped": "{count, plural, one {#개 행이 제외되었습니다} other {#개 행이 제외되었습니다}}",
+      "emptied": "{count, plural, one {#개 셀이 비어 있습니다} other {#개 셀이 비어 있습니다}}",
+      "forget": "다시 표시하지 마세요",
+      "open": "테이블을 여세요"
+    },
     "guide": {
       "next": "다음",
       "back": "뒤로",
@@ -29460,7 +30370,9 @@
       "list_packs": "عرض الحزم",
       "add_pack": "إضافة حزمة",
       "computer_code": "أعطِ مهمة لوكيل برمجة على جهاز الكمبيوتر الخاص بي",
-      "import_propose": "اقترح تنفيذها في Bragnan"
+      "import_propose": "اقترح تنفيذها في Bragnan",
+      "copy_data": "نسخ البيانات إلى جدول",
+      "list_data_copies": "عرض نسخ البيانات"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -30918,6 +31830,16 @@
           "computers": "أجهزة الكمبيوتر",
           "apps": "التطبيقات",
           "creation": "الصور ومقاطع الفيديو والأصوات"
+        },
+        "data": {
+          "works": "خبر جيد: بياناتك تأتي أيضًا.",
+          "worksInfo": "جرّب Bragnan مفتاح {service}، وهو يعمل. يتم نسخ كل شيء هنا مرة واحدة، في الخلفية. لا يتغير شيء في {service}.",
+          "missing": "لجلب بياناتك أيضًا، أضف مفتاح {service} أولًا.",
+          "missingInfo": "بدون مفتاح، يجهّز Bragnan المكان هنا، ويبقى فارغًا.",
+          "refused": "يرفض {service} المفتاح الموجود في الاستيراد الخاص بك. لجلب بياناتك أيضًا، قدّم مفتاحًا آخر.",
+          "unanswered": "لم يجب {service}، لذا لا يعرف Bragnan بعد ما إذا كانت بياناتك يمكن أن تأتي.",
+          "add": "إضافة مفتاح",
+          "addInfo": "يفتح اتصال {service}. بمجرد قبول مفتاحه، تقول هذه البطاقة إن بياناتك تأتي أيضًا."
         }
       },
       "preview": {
@@ -31282,6 +32204,59 @@
       "notHour": "هذا ليس وقتًا، مثل 09:30.",
       "twice": "يحتوي صف آخر بالفعل على هذه القيمة، في عمود يأخذ كل قيمة مرة واحدة فقط."
     },
+    "copies": {
+      "running": "جارٍ النسخ من {service}",
+      "stuck": "النسخ من {service} متعطل",
+      "stopped": "النسخ من {service} متوقف",
+      "done": "تم النسخ من {service}",
+      "progress": "{copied, plural, zero {لم يُنسخ أي صف} one {تم نسخ صف واحد} two {تم نسخ صفين} few {تم نسخ # صفوف} many {تم نسخ # صفًا} other {تم نسخ # صف}}",
+      "progressOf": "الصفوف: {copied, number} من {total, number}",
+      "starting": "الصفوف الأولى في الطريق.",
+      "background": "يمكنك مغادرة هذه الصفحة: إنه يستمر من تلقاء نفسه.",
+      "waits": {
+        "rate_limited": "طلب {service} التباطؤ. إنه يستمر من تلقاء نفسه في {time}.",
+        "unreachable": "{service} لا يجيب. يحاول Bragnan مرة أخرى من تلقاء نفسه في {time}.",
+        "failed": "حدث خطأ ما على هذا الخادم. يحاول Bragnan مرة أخرى من تلقاء نفسه في {time}."
+      },
+      "steps": {
+        "title": "خطوات النسخ",
+        "key": "تم قبول المفتاح",
+        "table": "الجدول جاهز",
+        "rows": "الصفوف",
+        "end": "نهاية القائمة",
+        "states": {
+          "done": "تم",
+          "now": "جارٍ",
+          "wrong": "متعطل",
+          "waits": "ليس بعد"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} يستمر في طلب التباطؤ. قد يكون حده مستنفدًا لهذا اليوم.",
+        "unreachable": "{service} لم يجب منذ عدة ساعات.",
+        "failed": "حدث خطأ ما على هذا الخادم عدة مرات.",
+        "key_refused": "{service} يرفض المفتاح، أو المفتاح لا يرى هذه القائمة. استبدل المفتاح، أو امنحه وصولًا في {service}.",
+        "not_connected": "{service} لم يعد متصلًا، أو تم إيقافه في واجهات APIs.",
+        "refused": "{service} يرفض ما يطلبه Bragnan. اطلب من Bragnan أن ينظر: يمكنه تصحيحه.",
+        "unexpected_answer": "{service} يجيب بطريقة مختلفة عن قبل. اطلب من Bragnan أن ينظر: يمكنه تصحيحه.",
+        "another_address": "{service} يرسل إلى عنوان آخر، حيث لا يذهب مفتاحك أبدًا. اطلب من Bragnan أن يبحث عن طريقة أخرى.",
+        "goes_round": "{service} يعطي نفس الصفحة مرارًا وتكرارًا. اطلب من Bragnan أن ينظر: يمكنه تصحيحه.",
+        "table_full": "الجدول يحتوي على أكبر عدد ممكن من الصفوف (50,000).",
+        "table_gone": "تم حذف الجدول، أو لم يعد بإمكانك الكتابة فيه."
+      },
+      "said": "ما يجيب به {service}: {words}",
+      "safe": "{copied, plural, =0 {لم يُنسخ شيء بعد.} zero {لم يُنسخ شيء بعد.} one {الصف المنسوخ بالفعل آمن.} two {الصفان المنسوخان بالفعل آمنان.} few {# صفوف منسوخة بالفعل، وهي آمنة.} many {# صفًا منسوخًا بالفعل، وهي آمنة.} other {# صف منسوخ بالفعل، وهي آمنة.}}",
+      "resume": "متابعة",
+      "ask": "طلب من Bragnan أن ينظر",
+      "askRequest": "النسخ من {service} إلى “{table}” متوقف. ابحث عن السبب، وصحح ما تستطيع، واجعله يستمر.",
+      "openApis": "فتح واجهات API",
+      "stop": "إيقاف",
+      "stopConfirm": "هل تريد إيقاف النسخ من {service}؟ {copied, plural, =0 {لم يُنسخ شيء بعد.} zero {لم يُنسخ شيء بعد.} one {يبقى الصف المنسوخ بالفعل.} two {يبقى الصفان المنسوخان بالفعل.} few {تبقى # صفوف منسوخة بالفعل.} many {يبقى # صفًا منسوخًا بالفعل.} other {يبقى # صف منسوخ بالفعل.}} يمكنك تركه يستمر لاحقًا.",
+      "skipped": "{count, plural, zero {لا صفوف مستبعدة} one {صف واحد مستبعد} two {صفان مستبعدان} few {# صفوف مستبعدة} many {# صفًا مستبعدًا} other {# صف مستبعد}}",
+      "emptied": "{count, plural, zero {لا خلايا متروكة فارغة} one {خلية واحدة متروكة فارغة} two {خليتان متروكتان فارغتين} few {# خلايا متروكة فارغة} many {# خلية متروكة فارغة} other {# خلية متروكة فارغة}}",
+      "forget": "عدم إظهار هذا مرة أخرى",
+      "open": "فتح الجدول"
+    },
     "guide": {
       "next": "التالي",
       "back": "رجوع",
@@ -31552,7 +32527,9 @@
       "list_packs": "पैक सूचीबद्ध करें",
       "add_pack": "एक पैक जोड़ें",
       "computer_code": "मेरे कंप्यूटर पर कोडिंग एजेंट को काम दें",
-      "import_propose": "Bragnan में इसे करने का प्रस्ताव दें"
+      "import_propose": "Bragnan में इसे करने का प्रस्ताव दें",
+      "copy_data": "डेटा को एक तालिका में कॉपी करें",
+      "list_data_copies": "डेटा की प्रतियाँ देखें"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -33010,6 +33987,16 @@
           "computers": "कंप्यूटर",
           "apps": "ऐप्स",
           "creation": "चित्र, वीडियो और ध्वनियाँ"
+        },
+        "data": {
+          "works": "अच्छी खबर: आपका डेटा भी आ रहा है।",
+          "worksInfo": "Bragnan ने {service} की कुंजी आज़माई, और वह काम करती है। सब कुछ यहाँ एक बार, पृष्ठभूमि में कॉपी किया जाता है। {service} में कुछ भी नहीं बदला जाता।",
+          "missing": "अपना डेटा भी लाने के लिए, पहले {service} की एक कुंजी जोड़ें।",
+          "missingInfo": "कुंजी के बिना, Bragnan यहाँ जगह तैयार करता है, और वह खाली रहती है।",
+          "refused": "{service} आपके आयात में मिली कुंजी को अस्वीकार करता है। अपना डेटा भी लाने के लिए, दूसरी कुंजी दें।",
+          "unanswered": "{service} ने जवाब नहीं दिया, इसलिए Bragnan को अभी नहीं पता कि आपका डेटा आ सकता है या नहीं।",
+          "add": "कुंजी जोड़ें",
+          "addInfo": "{service} का कनेक्शन खोलता है। एक बार उसकी कुंजी स्वीकार हो जाने पर, यह कार्ड बताता है कि आपका डेटा भी आ रहा है।"
         }
       },
       "preview": {
@@ -33374,6 +34361,59 @@
       "notHour": "यह कोई समय नहीं है, जैसे 09:30।",
       "twice": "एक अन्य पंक्ति में पहले से ही यह मान है, एक ऐसे कॉलम में जो प्रत्येक मान केवल एक बार लेता है।"
     },
+    "copies": {
+      "running": "{service} से कॉपी हो रही है",
+      "stuck": "{service} से प्रति अटकी हुई है",
+      "stopped": "{service} से प्रति रुकी हुई है",
+      "done": "{service} से कॉपी हो गई",
+      "progress": "{copied, plural, one {# पंक्ति कॉपी हुई} other {# पंक्तियाँ कॉपी हुईं}}",
+      "progressOf": "{total, number} पंक्तियों में से {copied, number}",
+      "starting": "पहली पंक्तियाँ रास्ते में हैं।",
+      "background": "आप यह पृष्ठ छोड़ सकते हैं: यह अपने आप आगे बढ़ता रहेगा।",
+      "waits": {
+        "rate_limited": "{service} ने धीमा होने को कहा। यह {time} पर अपने आप आगे बढ़ेगा।",
+        "unreachable": "{service} जवाब नहीं दे रहा। Bragnan {time} पर अपने आप फिर कोशिश करेगा।",
+        "failed": "इस सर्वर पर कुछ गलत हुआ। Bragnan {time} पर अपने आप फिर कोशिश करेगा।"
+      },
+      "steps": {
+        "title": "प्रति के चरण",
+        "key": "कुंजी स्वीकार हुई",
+        "table": "तालिका तैयार",
+        "rows": "पंक्तियाँ",
+        "end": "सूची का अंत",
+        "states": {
+          "done": "पूर्ण",
+          "now": "जारी",
+          "wrong": "अटका हुआ",
+          "waits": "अभी नहीं"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} बार-बार धीमा होने को कह रहा है। इसकी सीमा आज के लिए खत्म हो सकती है।",
+        "unreachable": "{service} ने कई घंटों से जवाब नहीं दिया है।",
+        "failed": "इस सर्वर पर कई बार कुछ गलत हुआ।",
+        "key_refused": "{service} कुंजी को अस्वीकार करता है, या कुंजी को यह सूची दिखाई नहीं देती। कुंजी बदलें, या {service} में उसे पहुँच दें।",
+        "not_connected": "{service} अब कनेक्टेड नहीं है, या APIs में बंद है।",
+        "refused": "{service} उस बात को अस्वीकार करता है जो Bragnan माँगता है। Bragnan को कहें कि वह देखे: वह इसे ठीक कर सकता है।",
+        "unexpected_answer": "{service} पहले से अलग तरीके से जवाब देता है। Bragnan से देखने को कहें: वह इसे ठीक कर सकता है।",
+        "another_address": "{service} किसी दूसरे पते पर भेजता है, जहाँ आपकी कुंजी कभी नहीं जाती। Bragnan से दूसरा रास्ता खोजने को कहें।",
+        "goes_round": "{service} वही पृष्ठ बार-बार देता है। Bragnan से देखने को कहें: वह इसे ठीक कर सकता है।",
+        "table_full": "तालिका में उतनी पंक्तियाँ हैं जितनी वह रख सकती है (50,000)।",
+        "table_gone": "तालिका हटा दी गई है, या आप अब उसमें नहीं लिख सकते हैं।"
+      },
+      "said": "{service} का जवाब: {words}",
+      "safe": "{copied, plural, =0 {अभी कुछ भी कॉपी नहीं हुआ है।} one {पहले से कॉपी की गई पंक्ति सुरक्षित है।} other {पहले से कॉपी की गई # पंक्तियाँ सुरक्षित हैं।}}",
+      "resume": "आगे बढ़ें",
+      "ask": "Bragnan से देखने को कहें",
+      "askRequest": "{service} से “{table}” में कॉपी अटक गई है। देखें क्यों, जो ठीक कर सकें वह करें और इसे आगे बढ़ाएँ।",
+      "openApis": "API खोलें",
+      "stop": "रोकें",
+      "stopConfirm": "{service} से कॉपी रोकें? {copied, plural, =0 {अभी तक कुछ भी कॉपी नहीं हुआ है।} one {पहले से कॉपी की गई पंक्ति बनी रहती है।} other {पहले से कॉपी की गई # पंक्तियाँ बनी रहती हैं।}} आप इसे बाद में आगे बढ़ा सकते हैं।",
+      "skipped": "{count, plural, one {# पंक्ति छोड़ी गई} other {# पंक्तियाँ छोड़ी गईं}}",
+      "emptied": "{count, plural, one {# सेल खाली छोड़ा गया} other {# सेल खाली छोड़े गए}}",
+      "forget": "इसे और न दिखाएँ",
+      "open": "तालिका खोलें"
+    },
     "guide": {
       "next": "अगला",
       "back": "पीछे",
@@ -33644,7 +34684,9 @@
       "list_packs": "Paketləri siyahıla",
       "add_pack": "Paket əlavə et",
       "computer_code": "Kompüterimdə kodlaşdırma agentinə iş ver",
-      "import_propose": "Bragnanda etməyi təklif edin"
+      "import_propose": "Bragnanda etməyi təklif edin",
+      "copy_data": "Məlumatları cədvələ köçür",
+      "list_data_copies": "Məlumat köçürmələrinə bax"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -35102,6 +36144,16 @@
           "computers": "Kompüterlər",
           "apps": "Tətbiqlər",
           "creation": "Şəkillər, videolar və səslər"
+        },
+        "data": {
+          "works": "Yaxşı xəbər: məlumatlarınız da gəlir.",
+          "worksInfo": "Bragnan {service} açarını sınadı və bu açar işləyir. Hər şey buraya bir dəfə, arxa planda köçürülür. {service} daxilində heç nə dəyişdirilmir.",
+          "missing": "Məlumatlarınızı da gətirmək üçün əvvəlcə {service} açarı əlavə edin.",
+          "missingInfo": "Açar olmadan Bragnan burada yeri hazırlayır və o, boş qalır.",
+          "refused": "{service} idxalınızda tapılan açarı rədd edir. Məlumatlarınızı da gətirmək üçün başqa bir açar verin.",
+          "unanswered": "{service} cavab vermədi, ona görə də Bragnan məlumatlarınızın gələ biləcəyini hələ bilmir.",
+          "add": "Açar əlavə et",
+          "addInfo": "{service} bağlantısını açır. Açarı qəbul edildikdən sonra bu kart məlumatlarınızın da gəldiyini bildirir."
         }
       },
       "preview": {
@@ -35466,6 +36518,59 @@
       "notHour": "Bu, 09:30 kimi bir vaxt deyil.",
       "twice": "Başqa bir sətirdə artıq bu dəyər var, hər dəyəri yalnız bir dəfə qəbul edən sütunda."
     },
+    "copies": {
+      "running": "{service} xidmətindən köçürülür",
+      "stuck": "{service} xidmətindən köçürmə ilişib",
+      "stopped": "{service} xidmətindən köçürmə dayandırılıb",
+      "done": "{service} xidmətindən köçürüldü",
+      "progress": "{copied, plural, one {# sətir köçürüldü} other {# sətir köçürüldü}}",
+      "progressOf": "{total, number} sətirdən {copied, number}",
+      "starting": "İlk sətirlər yoldadır.",
+      "background": "Bu səhifəni tərk edə bilərsiniz: özü davam edir.",
+      "waits": {
+        "rate_limited": "{service} yavaşlamağı xahiş etdi. {time} vaxtı özü davam edir.",
+        "unreachable": "{service} cavab vermir. Bragnan {time} vaxtı özü yenidən cəhd edir.",
+        "failed": "Bu serverdə nəsə səhv getdi. Bragnan {time} vaxtı özü yenidən cəhd edir."
+      },
+      "steps": {
+        "title": "Köçürmənin addımları",
+        "key": "Açar qəbul edildi",
+        "table": "Cədvəl hazırdır",
+        "rows": "Sətirlər",
+        "end": "Siyahının sonu",
+        "states": {
+          "done": "tamamlandı",
+          "now": "davam edir",
+          "wrong": "ilişib",
+          "waits": "hələ yox"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} davamlı yavaşlamağı xahiş edir. Limiti bu gün üçün tükənmiş ola bilər.",
+        "unreachable": "{service} bir neçə saatdır cavab vermir.",
+        "failed": "Bu serverdə bir neçə dəfə nəsə səhv getdi.",
+        "key_refused": "{service} açarı rədd edir və ya açar bu siyahını görmür. Açarı dəyişdirin və ya {service} daxilində ona giriş verin.",
+        "not_connected": "{service} artıq qoşulmayıb və ya APIs-də söndürülüb.",
+        "refused": "{service} Bragnanın istədiyini rədd edir. Bragnandan baxmasını xahiş edin: o, bunu düzəldə bilər.",
+        "unexpected_answer": "{service} əvvəlkindən fərqli cavab verir. Bragnandan baxmasını xahiş edin: o, bunu düzəldə bilər.",
+        "another_address": "{service} açarınızın heç vaxt getmədiyi başqa ünvana göndərir. Bragnandan başqa yol axtarmasını xahiş edin.",
+        "goes_round": "{service} eyni səhifəni təkrar-təkrar verir. Bragnandan baxmasını xahiş edin: o, bunu düzəldə bilər.",
+        "table_full": "Cədvəldə tuta biləcəyi qədər sətir var (50.000).",
+        "table_gone": "Cədvəl silinib və ya artıq ona yaza bilmirsiniz."
+      },
+      "said": "{service} nə cavab verir: {words}",
+      "safe": "{copied, plural, =0 {Hələ heç nə köçürülməyib.} one {Artıq köçürülmüş sətir təhlükəsizdir.} other {Artıq köçürülmüş # sətir təhlükəsizdir.}}",
+      "resume": "Davam et",
+      "ask": "Bragnandan baxmasını xahiş et",
+      "askRequest": "{service} xidmətindən “{table}” cədvəlinə kopyalama ilişib. Səbəbə bax, bacardığını düzəlt və davam etdir.",
+      "openApis": "API-ləri aç",
+      "stop": "Dayandır",
+      "stopConfirm": "{service} xidmətindən kopyalamanı dayandırasınız? {copied, plural, =0 {Hələ heç nə kopyalanmayıb.} one {Artıq kopyalanmış sətir qalır.} other {Artıq kopyalanmış # sətir qalır.}} Sonra davam etdirməyə icazə verə bilərsiniz.",
+      "skipped": "{count, plural, one {# sətir buraxıldı} other {# sətir buraxıldı}}",
+      "emptied": "{count, plural, one {# xana boş qaldı} other {# xana boş qaldı}}",
+      "forget": "Bunu artıq göstərmə",
+      "open": "Cədvəli aç"
+    },
     "guide": {
       "next": "Növbəti",
       "back": "Geri",
@@ -35736,7 +36841,9 @@
       "list_packs": "Ցուցակել փաթեթները",
       "add_pack": "Ավելացնել փաթեթ",
       "computer_code": "Աշխատանք տալ կոդավորման գործակալին իմ համակարգչում։",
-      "import_propose": "Առաջարկել անել Bragnan-ում"
+      "import_propose": "Առաջարկել անել Bragnan-ում",
+      "copy_data": "Պատճենել տվյալները աղյուսակում",
+      "list_data_copies": "Տեսնել տվյալների պատճենները"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -37194,6 +38301,16 @@
           "computers": "Համակարգիչներ",
           "apps": "Հավելվածներ",
           "creation": "Պատկերներ, տեսանյութեր և ձայներ"
+        },
+        "data": {
+          "works": "Լավ լուր։ Ձեր տվյալները նույնպես գալիս են։",
+          "worksInfo": "Bragnan-ը փորձեց {service}-ի բանալին, և այն աշխատում է։ Ամեն ինչ այստեղ մեկ անգամ պատճենվում է ֆոնային ռեժիմում։ {service}-ում ոչինչ չի փոխվում։",
+          "missing": "Ձեր տվյալները նույնպես բերելու համար նախ ավելացրեք {service}-ի բանալին։",
+          "missingInfo": "Առանց բանալու Bragnan-ը այստեղ տեղ է պատրաստում, և այն դատարկ է մնում։",
+          "refused": "{service}-ը մերժում է ձեր ներմուծման մեջ գտնված բանալին։ Ձեր տվյալները նույնպես բերելու համար տվեք մեկ այլ բանալի։",
+          "unanswered": "{service}-ը չպատասխանեց, ուստի Bragnan-ը դեռ չգիտի՝ արդյոք ձեր տվյալները կարող են գալ։",
+          "add": "Ավելացնել բանալի",
+          "addInfo": "Բացում է {service}-ի կապը։ Երբ նրա բանալին ընդունվի, այս քարտը կհայտնի, որ ձեր տվյալները նույնպես գալիս են։"
         }
       },
       "preview": {
@@ -37558,6 +38675,59 @@
       "notHour": "Սա ժամանակ չէ, օրինակ՝ 09:30:",
       "twice": "Մեկ այլ տող արդեն ունի այս արժեքը, մի սյունակում, որը յուրաքանչյուր արժեքը վերցնում է միայն մեկ անգամ։"
     },
+    "copies": {
+      "running": "Պատճենվում է {service}-ից",
+      "stuck": "{service}-ից պատճենը կանգնած է",
+      "stopped": "{service}-ից պատճենը դադարեցված է",
+      "done": "Պատճենվել է {service}-ից",
+      "progress": "{copied, plural, one {# տող պատճենված է} other {# տող պատճենված է}}",
+      "progressOf": "{copied, number} / {total, number} տող",
+      "starting": "Առաջին տողերը ճանապարհին են։",
+      "background": "Կարող եք լքել այս էջը։ Այն ինքնուրույն շարունակվում է։",
+      "waits": {
+        "rate_limited": "{service}-ը խնդրեց դանդաղել։ Այն ինքնուրույն կշարունակվի {time}-ին։",
+        "unreachable": "{service}-ը չի պատասխանում։ Bragnan-ը ինքնուրույն կփորձի կրկին {time}-ին։",
+        "failed": "Այս սերվերում ինչ-որ բան սխալ գնաց։ Bragnan-ը ինքնուրույն կփորձի կրկին {time}-ին։"
+      },
+      "steps": {
+        "title": "Պատճենման քայլերը",
+        "key": "Բանալին ընդունված է",
+        "table": "Աղյուսակը պատրաստ է",
+        "rows": "Տողեր",
+        "end": "Ցանկի վերջը",
+        "states": {
+          "done": "կատարված",
+          "now": "ընթացքի մեջ",
+          "wrong": "կանգնած",
+          "waits": "դեռ ոչ"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service}-ը շարունակ խնդրում է դանդաղել։ Նրա սահմանափակումը կարող է սպառված լինել այսօրվա համար։",
+        "unreachable": "{service}-ը մի քանի ժամ չի պատասխանել։",
+        "failed": "Այս սերվերում մի քանի անգամ ինչ-որ բան սխալ գնաց։",
+        "key_refused": "{service}-ը մերժում է բանալին, կամ բանալին չի տեսնում այս ցանկը։ Փոխարինեք բանալին կամ տվեք նրան հասանելիություն {service}-ում։",
+        "not_connected": "{service}-ն այլևս միացված չէ կամ անջատված է APIs-ում։",
+        "refused": "{service}-ը մերժում է այն, ինչ Bragnan-ը խնդրում է։ Խնդրեք Bragnan-ին նայել։ Այն կարող է ուղղել։",
+        "unexpected_answer": "{service}-ը պատասխանում է այլ կերպ, քան նախկինում։ Խնդրեք Bragnan-ին նայել՝ այն կարող է ուղղել։",
+        "another_address": "{service}-ը ուղարկում է այլ հասցեով, ուր ձեր բանալին երբեք չի գնում։ Խնդրեք Bragnan-ին այլ ուղի փնտրել։",
+        "goes_round": "{service}-ը նույն էջը տալիս է կրկին ու կրկին։ Խնդրեք Bragnan-ին նայել՝ այն կարող է ուղղել։",
+        "table_full": "Աղյուսակն ունի այնքան տող, որքան կարող է պահել (50 000)։",
+        "table_gone": "Աղյուսակը ջնջվել է, կամ դուք այլևս չեք կարող գրել դրա մեջ։"
+      },
+      "said": "Ինչ է պատասխանում {service}-ը՝ {words}",
+      "safe": "{copied, plural, =0 {Դեռ ոչինչ պատճենված չէ։} one {Արդեն պատճենված տողը անվտանգ է։} other {Արդեն պատճենված # տողերը անվտանգ են։}}",
+      "resume": "Շարունակել",
+      "ask": "Խնդրել Bragnan-ին նայել",
+      "askRequest": "{service}-ից «{table}» պատճենումը կանգնել է։ Նայեք, թե ինչու, ուղղեք այն, ինչ կարող եք, և թողեք, որ այն շարունակվի։",
+      "openApis": "Բացել API-ները",
+      "stop": "Կանգնեցնել",
+      "stopConfirm": "Կանգնեցնե՞լ {service}-ից պատճենումը։ {copied, plural, =0 {Դեռ ոչինչ չի պատճենվել։} one {Արդեն պատճենված տողը մնում է։} other {Արդեն պատճենված # տողերը մնում են։}} Դուք կարող եք թույլ տալ, որ այն շարունակվի ավելի ուշ։",
+      "skipped": "{count, plural, one {# տող բաց է թողնվել} other {# տողեր բաց են թողնվել}}",
+      "emptied": "{count, plural, one {# բջիջ դատարկ է մնացել} other {# բջիջներ դատարկ են մնացել}}",
+      "forget": "Այլևս չցուցադրել սա",
+      "open": "Բացել աղյուսակը"
+    },
     "guide": {
       "next": "Հաջորդ",
       "back": "Հետ",
@@ -37828,7 +38998,9 @@
       "list_packs": "პაკეტების ჩამოთვლა",
       "add_pack": "პაკეტის დამატება",
       "computer_code": "სამუშაოს მიცემა კოდირების აგენტისთვის ჩემს კომპიუტერზე",
-      "import_propose": "Bragnan-ში გაკეთების შემოთავაზება"
+      "import_propose": "Bragnan-ში გაკეთების შემოთავაზება",
+      "copy_data": "მონაცემების ცხრილში კოპირება",
+      "list_data_copies": "მონაცემთა ასლების ნახვა"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -39286,6 +40458,16 @@
           "computers": "კომპიუტერები",
           "apps": "აპები",
           "creation": "სურათები, ვიდეოები და ხმები"
+        },
+        "data": {
+          "works": "კარგი ამბავი: თქვენი მონაცემებიც მოდის.",
+          "worksInfo": "Bragnan-მა სცადა {service}-ის გასაღები და ის მუშაობს. ყველაფერი აქ ერთხელ კოპირდება, ფონურ რეჟიმში. {service}-ში არაფერი იცვლება.",
+          "missing": "თქვენი მონაცემების მოსატანად ჯერ დაამატეთ {service}-ის გასაღები.",
+          "missingInfo": "გასაღების გარეშე Bragnan აქ ადგილს ამზადებს და ის ცარიელი რჩება.",
+          "refused": "{service} უარყოფს თქვენს იმპორტში ნაპოვნ გასაღებს. თქვენი მონაცემების მოსატანად მიაწოდეთ სხვა.",
+          "unanswered": "{service}-მა არ უპასუხა, ამიტომ Bragnan-მა ჯერ არ იცის, შეიძლება თუ არა თქვენი მონაცემების მოსვლა.",
+          "add": "გასაღების დამატება",
+          "addInfo": "ხსნის {service}-ის კავშირს. მისი გასაღების მიღების შემდეგ ეს ბარათი ამბობს, რომ თქვენი მონაცემებიც მოდის."
         }
       },
       "preview": {
@@ -39650,6 +40832,59 @@
       "notHour": "ეს არ არის დრო, მაგალითად 09:30.",
       "twice": "სხვა მწკრივს უკვე აქვს ეს მნიშვნელობა, სვეტში, რომელიც იღებს თითოეულ მნიშვნელობას მხოლოდ ერთხელ."
     },
+    "copies": {
+      "running": "კოპირება {service}-დან",
+      "stuck": "{service}-დან ასლი შეჩერებულია",
+      "stopped": "{service}-დან ასლი გაჩერებულია",
+      "done": "დაკოპირდა {service}-დან",
+      "progress": "{copied, plural, one {# მწკრივი დაკოპირდა} other {# მწკრივი დაკოპირდა}}",
+      "progressOf": "{copied, number} / {total, number} მწკრივი",
+      "starting": "პირველი მწკრივები გზაშია.",
+      "background": "შეგიძლიათ დატოვოთ ეს გვერდი: ის თავისით გრძელდება.",
+      "waits": {
+        "rate_limited": "{service}-მა სიჩქარის შენელება სთხოვა. ის თავისით განაგრძობს {time}-ზე.",
+        "unreachable": "{service} არ პასუხობს. Bragnan თავისით კიდევ სცდის {time}-ზე.",
+        "failed": "ამ სერვერზე რაღაც შეცდა. Bragnan თავისით კიდევ სცდის {time}-ზე."
+      },
+      "steps": {
+        "title": "ასლის ნაბიჯები",
+        "key": "გასაღები მიღებულია",
+        "table": "ცხრილი მზადაა",
+        "rows": "მწკრივები",
+        "end": "სიის დასასრული",
+        "states": {
+          "done": "დასრულდა",
+          "now": "მიმდინარეობს",
+          "wrong": "შეჩერებულია",
+          "waits": "ჯერ არა"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} განუწყვეტლივ სიჩქარის შენელებას ითხოვს. მისი ლიმიტი დღევანდელი დღისთვის ამოწურული შეიძლება იყოს.",
+        "unreachable": "{service} რამდენიმე საათია არ პასუხობს.",
+        "failed": "ამ სერვერზე რამდენჯერმე რაღაც შეცდა.",
+        "key_refused": "{service} უარყოფს გასაღებს, ან გასაღები ამ სიას ვერ ხედავს. შეცვალეთ გასაღები ან მიეცით მას წვდომა {service}-ში.",
+        "not_connected": "{service} აღარ არის დაკავშირებული, ან გამორთულია APIs-ში.",
+        "refused": "{service} უარყოფს იმას, რასაც Bragnan ითხოვს. სთხოვეთ Bragnan-ს შეხედოს: მას შეუძლია გაასწოროს.",
+        "unexpected_answer": "{service} პასუხობს სხვანაირად, ვიდრე ადრე. სთხოვეთ Bragnan-ს შეხედოს: მას შეუძლია გაასწოროს.",
+        "another_address": "{service} სხვა მისამართზე აგზავნის, სადაც თქვენი გასაღები არასდროს მიდის. სთხოვეთ Bragnan-ს სხვა გზა მოძებნოს.",
+        "goes_round": "{service} ერთსა და იმავე გვერდს ისევ და ისევ აბრუნებს. სთხოვეთ Bragnan-ს შეხედოს: მას შეუძლია გაასწოროს.",
+        "table_full": "ცხრილში იმდენივე მწკრივია, რამდენიც ეტევა (50 000).",
+        "table_gone": "ცხრილი წაიშალა, ან მასში ვეღარ წერთ."
+      },
+      "said": "რას პასუხობს {service}: {words}",
+      "safe": "{copied, plural, =0 {ჯერ არაფერი დაკოპირდა.} one {უკვე დაკოპირებული მწკრივი უსაფრთხოა.} other {უკვე დაკოპირებული # მწკრივი უსაფრთხოა.}}",
+      "resume": "გაგრძელება",
+      "ask": "Bragnan-ს შეხედვის თხოვნა",
+      "askRequest": "კოპირება {service}-დან „{table}“-ში შეჩერებულია. ნახეთ რატომ, შეასწორეთ რაც შეგიძლიათ და გააგრძელეთ.",
+      "openApis": "API-ების გახსნა",
+      "stop": "შეჩერება",
+      "stopConfirm": "შევაჩერო კოპირება {service}-დან? {copied, plural, =0 {ჯერ არაფერია დაკოპირებული.} one {უკვე დაკოპირებული სტრიქონი რჩება.} other {უკვე დაკოპირებული # სტრიქონი რჩება.}} შეგიძლიათ მოგვიანებით გააგრძელოთ.",
+      "skipped": "{count, plural, one {# სტრიქონი გამოტოვებულია} other {# სტრიქონი გამოტოვებულია}}",
+      "emptied": "{count, plural, one {# უჯრა ცარიელია} other {# უჯრა ცარიელია}}",
+      "forget": "აღარ ჩვენება",
+      "open": "ცხრილის გახსნა"
+    },
     "guide": {
       "next": "შემდეგი",
       "back": "უკან",
@@ -39920,7 +41155,9 @@
       "list_packs": "Paketleri listele",
       "add_pack": "Paket ekle",
       "computer_code": "Bilgisayarımdaki bir kodlama aracısına iş verin",
-      "import_propose": "Bragnan'da yapmayı önerin"
+      "import_propose": "Bragnan'da yapmayı önerin",
+      "copy_data": "Verileri bir tabloya kopyala",
+      "list_data_copies": "Veri kopyalarını gör"
     },
     "subjects": {
       "memory": "Bellek",
@@ -41378,6 +42615,16 @@
           "computers": "Bilgisayarlar",
           "apps": "Uygulamalar",
           "creation": "Görseller, videolar ve sesler"
+        },
+        "data": {
+          "works": "İyi haber: verileriniz de geliyor.",
+          "worksInfo": "Bragnan {service} anahtarını denedi ve çalışıyor. Her şey buraya bir kez, arka planda kopyalanır. {service} içinde hiçbir şey değiştirilmez.",
+          "missing": "Verilerinizi de getirmek için önce bir {service} anahtarı ekleyin.",
+          "missingInfo": "Anahtar olmadan Bragnan burada yeri hazırlar ve boş kalır.",
+          "refused": "{service}, içe aktarımınızda bulunan anahtarı reddediyor. Verilerinizi de getirmek için başka bir anahtar verin.",
+          "unanswered": "{service} yanıt vermedi, bu yüzden Bragnan verilerinizin gelip gelemeyeceğini henüz bilmiyor.",
+          "add": "Anahtar ekle",
+          "addInfo": "{service} bağlantısını açar. Anahtarı kabul edildiğinde bu kart verilerinizin de geldiğini söyler."
         }
       },
       "preview": {
@@ -41742,6 +42989,59 @@
       "notHour": "Bu bir saat değil, örneğin 09:30 gibi.",
       "twice": "Başka bir satırda bu değer zaten var, her değeri yalnızca bir kez alan bir sütunda."
     },
+    "copies": {
+      "running": "{service} hizmetinden kopyalanıyor",
+      "stuck": "{service} hizmetinden kopyalama takıldı",
+      "stopped": "{service} hizmetinden kopyalama durduruldu",
+      "done": "{service} hizmetinden kopyalandı",
+      "progress": "{copied, plural, one {# satır kopyalandı} other {# satır kopyalandı}}",
+      "progressOf": "{total, number} satırdan {copied, number} tanesi",
+      "starting": "İlk satırlar yolda.",
+      "background": "Bu sayfadan ayrılabilirsiniz: kendiliğinden devam eder.",
+      "waits": {
+        "rate_limited": "{service} yavaşlamanızı istedi. {time} saatinde kendiliğinden devam eder.",
+        "unreachable": "{service} yanıt vermiyor. Bragnan {time} saatinde kendiliğinden tekrar dener.",
+        "failed": "Bu sunucuda bir şeyler ters gitti. Bragnan {time} saatinde kendiliğinden tekrar dener."
+      },
+      "steps": {
+        "title": "Kopyalama adımları",
+        "key": "Anahtar kabul edildi",
+        "table": "Tablo hazır",
+        "rows": "Satırlar",
+        "end": "Listenin sonu",
+        "states": {
+          "done": "tamamlandı",
+          "now": "devam ediyor",
+          "wrong": "takıldı",
+          "waits": "henüz değil"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} sürekli yavaşlamanızı istiyor. Sınırı bugün için tükenmiş olabilir.",
+        "unreachable": "{service} birkaç saattir yanıt vermiyor.",
+        "failed": "Bu sunucuda birkaç kez bir şeyler ters gitti.",
+        "key_refused": "{service} anahtarı reddediyor veya anahtar bu listeyi görmüyor. Anahtarı değiştirin veya {service} içinde ona erişim verin.",
+        "not_connected": "{service} artık bağlı değil veya APIs bölümünde kapatıldı.",
+        "refused": "{service}, Bragnan'ın istediğini reddediyor. Bragnan'dan bakmasını isteyin: düzeltebilir.",
+        "unexpected_answer": "{service} öncekinden farklı yanıt veriyor. Bragnan'dan bakmasını isteyin: düzeltebilir.",
+        "another_address": "{service} anahtarınızın asla gitmediği başka bir adrese gönderiyor. Bragnan'dan başka bir yol aramasını isteyin.",
+        "goes_round": "{service} aynı sayfayı tekrar tekrar veriyor. Bragnan'dan bakmasını isteyin: düzeltebilir.",
+        "table_full": "Tablo tutabileceği kadar satıra sahip (50.000).",
+        "table_gone": "Tablo silindi veya artık içine yazamıyorsunuz."
+      },
+      "said": "{service} şöyle yanıtlıyor: {words}",
+      "safe": "{copied, plural, =0 {Henüz hiçbir şey kopyalanmadı.} one {Zaten kopyalanan satır güvende.} other {Zaten kopyalanan # satır güvende.}}",
+      "resume": "Devam et",
+      "ask": "Bragnan'dan bakmasını iste",
+      "askRequest": "{service} hizmetinden “{table}” tablosuna yapılan kopya takıldı. Nedenini inceleyin, düzeltebileceklerinizi düzeltin ve devam etmesini sağlayın.",
+      "openApis": "API'leri aç",
+      "stop": "Durdur",
+      "stopConfirm": "{service} hizmetinden yapılan kopya durdurulsun mu? {copied, plural, =0 {Henüz hiçbir şey kopyalanmadı.} one {Zaten kopyalanan satır kalır.} other {Zaten kopyalanan # satır kalır.}} Daha sonra devam etmesine izin verebilirsiniz.",
+      "skipped": "{count, plural, one {# satır dışarıda bırakıldı} other {# satır dışarıda bırakıldı}}",
+      "emptied": "{count, plural, one {# hücre boş bırakıldı} other {# hücre boş bırakıldı}}",
+      "forget": "Bunu bir daha gösterme",
+      "open": "Tabloyu aç"
+    },
     "guide": {
       "next": "İleri",
       "back": "Geri",
@@ -42012,7 +43312,9 @@
       "list_packs": "Список наборов",
       "add_pack": "Добавить набор",
       "computer_code": "Дать задачу агенту кодирования на моем компьютере",
-      "import_propose": "Предложить сделать это в Bragnan"
+      "import_propose": "Предложить сделать это в Bragnan",
+      "copy_data": "Копировать данные в таблицу",
+      "list_data_copies": "Посмотреть копии данных"
     },
     "subjects": {
       "memory": "Память",
@@ -43470,6 +44772,16 @@
           "computers": "Компьютеры",
           "apps": "Приложения",
           "creation": "Изображения, видео и звуки"
+        },
+        "data": {
+          "works": "Хорошие новости: ваши данные тоже переносятся.",
+          "worksInfo": "Bragnan попробовал ключ {service}, и он работает. Всё копируется сюда один раз, в фоновом режиме. В {service} ничего не меняется.",
+          "missing": "Чтобы перенести и ваши данные, сначала добавьте ключ {service}.",
+          "missingInfo": "Без ключа Bragnan подготовит место здесь, и оно останется пустым.",
+          "refused": "{service} отклоняет ключ, найденный в вашем импорте. Чтобы перенести и ваши данные, укажите другой.",
+          "unanswered": "{service} не ответил, поэтому Bragnan пока не знает, можно ли перенести ваши данные.",
+          "add": "Добавить ключ",
+          "addInfo": "Открывает подключение к {service}. Как только его ключ будет принят, эта карточка сообщит, что ваши данные тоже переносятся."
         }
       },
       "preview": {
@@ -43834,6 +45146,59 @@
       "notHour": "Это не время, например 09:30.",
       "twice": "Другая строка уже имеет это значение в столбце, который принимает каждое значение только один раз."
     },
+    "copies": {
+      "running": "Копирование из {service}",
+      "stuck": "Копирование из {service} застряло",
+      "stopped": "Копирование из {service} остановлено",
+      "done": "Скопировано из {service}",
+      "progress": "{copied, plural, one {# строка скопирована} few {# строки скопированы} many {# строк скопировано} other {# строки скопировано}}",
+      "progressOf": "{copied, number} из {total, number} строк",
+      "starting": "Первые строки уже в пути.",
+      "background": "Вы можете покинуть эту страницу: процесс продолжится сам.",
+      "waits": {
+        "rate_limited": "{service} попросил замедлиться. Процесс продолжится сам в {time}.",
+        "unreachable": "{service} не отвечает. Bragnan повторит попытку сам в {time}.",
+        "failed": "На этом сервере что-то пошло не так. Bragnan повторит попытку сам в {time}."
+      },
+      "steps": {
+        "title": "Этапы копирования",
+        "key": "Ключ принят",
+        "table": "Таблица готова",
+        "rows": "Строки",
+        "end": "Конец списка",
+        "states": {
+          "done": "готово",
+          "now": "выполняется",
+          "wrong": "застряло",
+          "waits": "ещё нет"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} продолжает просить замедлиться. Возможно, его лимит на сегодня исчерпан.",
+        "unreachable": "{service} не отвечает уже несколько часов.",
+        "failed": "На этом сервере несколько раз что-то пошло не так.",
+        "key_refused": "{service} отклоняет ключ, или ключ не видит этот список. Замените ключ или предоставьте ему доступ в {service}.",
+        "not_connected": "{service} больше не подключён или отключён в APIs.",
+        "refused": "{service} отклоняет запрос Bragnan. Попросите Bragnan проверить: он может это исправить.",
+        "unexpected_answer": "{service} отвечает иначе, чем раньше. Попросите Bragnan проверить: он может это исправить.",
+        "another_address": "{service} отправляет на другой адрес, куда ваш ключ никогда не попадает. Попросите Bragnan найти другой способ.",
+        "goes_round": "{service} снова и снова возвращает одну и ту же страницу. Попросите Bragnan проверить: он может это исправить.",
+        "table_full": "В таблице столько строк, сколько она может вместить (50 000).",
+        "table_gone": "Таблица удалена, или вы больше не можете в неё записывать."
+      },
+      "said": "Ответ {service}: {words}",
+      "safe": "{copied, plural, =0 {Пока ничего не скопировано.} one {Уже скопированная строка в безопасности.} few {Уже скопированные # строки в безопасности.} many {Уже скопированные # строк в безопасности.} other {Уже скопированные # строки в безопасности.}}",
+      "resume": "Продолжить",
+      "ask": "Попросить Bragnan проверить",
+      "askRequest": "Копирование из {service} в «{table}» застряло. Выясните причину, исправьте, что сможете, и продолжите его.",
+      "openApis": "Открыть API",
+      "stop": "Остановить",
+      "stopConfirm": "Остановить копирование из {service}? {copied, plural, =0 {Пока ничего не скопировано.} one {Уже скопированная строка останется.} few {Уже скопированные # строки останутся.} many {Уже скопированные # строк останутся.} other {Уже скопированные # строки останутся.}} Вы сможете продолжить его позже.",
+      "skipped": "{count, plural, one {# строка пропущена} few {# строки пропущены} many {# строк пропущено} other {# строки пропущено}}",
+      "emptied": "{count, plural, one {# ячейка оставлена пустой} few {# ячейки оставлены пустыми} many {# ячеек оставлено пустыми} other {# ячейки оставлено пустыми}}",
+      "forget": "Больше не показывать",
+      "open": "Открыть таблицу"
+    },
     "guide": {
       "next": "Далее",
       "back": "Назад",
@@ -44104,7 +45469,9 @@
       "list_packs": "Список наборів",
       "add_pack": "Додати набір",
       "computer_code": "Доручити роботу агенту кодування на моєму комп’ютері",
-      "import_propose": "Запропонувати зробити це в Bragnan"
+      "import_propose": "Запропонувати зробити це в Bragnan",
+      "copy_data": "Копіювати дані в таблицю",
+      "list_data_copies": "Переглянути копії даних"
     },
     "subjects": {
       "memory": "Пам’ять",
@@ -45562,6 +46929,16 @@
           "computers": "Комп’ютери",
           "apps": "Застосунки",
           "creation": "Зображення, відео та звуки"
+        },
+        "data": {
+          "works": "Добра новина: ваші дані теж надходять.",
+          "worksInfo": "Bragnan спробував ключ {service}, і він працює. Усе копіюється сюди один раз, у фоновому режимі. У {service} нічого не змінюється.",
+          "missing": "Щоб ваші дані теж надійшли, спершу додайте ключ {service}.",
+          "missingInfo": "Без ключа Bragnan готує місце тут, і воно залишається порожнім.",
+          "refused": "{service} відхиляє ключ, знайдений у вашому імпорті. Щоб ваші дані теж надійшли, надайте інший.",
+          "unanswered": "{service} не відповів, тож Bragnan ще не знає, чи можуть надійти ваші дані.",
+          "add": "Додати ключ",
+          "addInfo": "Відкриває підключення {service}. Щойно його ключ буде прийнято, ця картка повідомить, що ваші дані теж надходять."
         }
       },
       "preview": {
@@ -45925,6 +47302,59 @@
       "notNumber": "Це не число.",
       "notHour": "Це не час, наприклад 09:30.",
       "twice": "Інший рядок вже має це значення, у стовпці, який приймає кожне значення лише один раз."
+    },
+    "copies": {
+      "running": "Копіювання з {service}",
+      "stuck": "Копіювання з {service} застрягло",
+      "stopped": "Копіювання з {service} зупинено",
+      "done": "Скопійовано з {service}",
+      "progress": "{copied, plural, one {# рядок скопійовано} few {# рядки скопійовано} many {# рядків скопійовано} other {# рядка скопійовано}}",
+      "progressOf": "{copied, number} з {total, number} рядків",
+      "starting": "Перші рядки вже в дорозі.",
+      "background": "Ви можете залишити цю сторінку: процес продовжиться сам.",
+      "waits": {
+        "rate_limited": "{service} попросив сповільнитися. Процес продовжиться сам о {time}.",
+        "unreachable": "{service} не відповідає. Bragnan спробує знову сам о {time}.",
+        "failed": "Щось пішло не так на цьому сервері. Bragnan спробує знову сам о {time}."
+      },
+      "steps": {
+        "title": "Етапи копіювання",
+        "key": "Ключ прийнято",
+        "table": "Таблиця готова",
+        "rows": "Рядки",
+        "end": "Кінець списку",
+        "states": {
+          "done": "виконано",
+          "now": "виконується",
+          "wrong": "застрягло",
+          "waits": "ще ні"
+        }
+      },
+      "reasons": {
+        "rate_limited": "{service} постійно просить сповільнитися. Його ліміт може бути вичерпано на сьогодні.",
+        "unreachable": "{service} не відповідає вже кілька годин.",
+        "failed": "Щось кілька разів пішло не так на цьому сервері.",
+        "key_refused": "{service} відхиляє ключ, або ключ не бачить цей список. Замініть ключ або надайте йому доступ у {service}.",
+        "not_connected": "{service} більше не підключено або вимкнено в APIs.",
+        "refused": "{service} відхиляє те, що просить Bragnan. Попросіть Bragnan перевірити: він може це виправити.",
+        "unexpected_answer": "{service} відповідає інакше, ніж раніше. Попросіть Bragnan перевірити: він може це виправити.",
+        "another_address": "{service} надсилає на іншу адресу, куди ваш ключ ніколи не потрапляє. Попросіть Bragnan знайти інший спосіб.",
+        "goes_round": "{service} знову й знову повертає ту саму сторінку. Попросіть Bragnan перевірити: він може це виправити.",
+        "table_full": "У таблиці стільки рядків, скільки вона може вмістити (50 000).",
+        "table_gone": "Таблицю видалено, або ви більше не можете в неї записувати."
+      },
+      "said": "Що відповідає {service}: {words}",
+      "safe": "{copied, plural, =0 {Ще нічого не скопійовано.} one {# рядок уже скопійовано, він у безпеці.} few {# рядки вже скопійовано, вони в безпеці.} many {# рядків уже скопійовано, вони в безпеці.} other {# рядка вже скопійовано, вони в безпеці.}}",
+      "resume": "Продовжити",
+      "ask": "Попросити Bragnan перевірити",
+      "askRequest": "Копіювання з {service} у «{table}» застрягло. Подивіться чому, виправте, що можете, і дайте йому продовжитися.",
+      "openApis": "Відкрити API",
+      "stop": "Зупинити",
+      "stopConfirm": "Зупинити копіювання з {service}? {copied, plural, =0 {Ще нічого не скопійовано.} one {# уже скопійований рядок залишиться.} few {# уже скопійовані рядки залишаться.} many {# уже скопійованих рядків залишаться.} other {# уже скопійованого рядка залишаться.}} Ви можете дозволити йому продовжитися пізніше.",
+      "skipped": "{count, plural, one {# рядок пропущено} few {# рядки пропущено} many {# рядків пропущено} other {# рядка пропущено}}",
+      "emptied": "{count, plural, one {# клітинку залишено порожньою} few {# клітинки залишено порожніми} many {# клітинок залишено порожніми} other {# клітинки залишено порожніми}}",
+      "forget": "Більше не показувати",
+      "open": "Відкрити таблицю"
     },
     "guide": {
       "next": "Далі",
