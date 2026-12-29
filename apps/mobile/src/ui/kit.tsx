@@ -135,7 +135,8 @@ export function Badge({
 }: {
   children: ReactNode;
   icon?: ComponentProps<typeof Icon>["name"];
-  tone: "danger" | "warn" | "ok";
+  /** `muted` for a state that asks for nothing. */
+  tone: "danger" | "warn" | "ok" | "muted";
 }) {
   const t = useTheme();
   return (

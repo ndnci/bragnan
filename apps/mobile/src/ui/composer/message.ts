@@ -155,7 +155,7 @@ export function useInMenus(id: string): boolean {
 }
 
 /** Whether the role of the person has this; the instance decides, this only shows it. */
-export function useMay(capability: "deep_research" | "automations"): boolean {
+export function useMay(capability: "deep_research" | "automations" | "features"): boolean {
   const api = useApi();
   const { instance } = useApp();
   const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });

@@ -188,7 +188,7 @@ function shared() {
             features: {
               ...only(
                 web.offered,
-                "title intro on off hidden asked askedOff hide show ask askInfo askOff askOffInfo why whyOff whyHelp send sent sentOff",
+                "title intro on off hidden asked askedOff hide show ask askInfo askOff askOffInfo why whyOff whyHelp send sent sentOff turnOn turnOnInfo",
               ),
               tab: web.settings.tabs.offered,
               ...only(web.features, "search none groups"),

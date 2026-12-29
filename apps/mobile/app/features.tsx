@@ -1,6 +1,6 @@
 /** Everything this Bragnan can do (ADR-0238): hidden from one's own menus, or asked for, as in My Bragnan on the web. */
 import { useState } from "react";
-import { View } from "react-native";
+import { Linking, View } from "react-native";
 import { Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
@@ -8,6 +8,7 @@ import { fold } from "@bragnan/client/table";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { usePreferences } from "@/layout";
 import { useApi, useApp } from "@/state";
+import { useMay } from "@/ui/composer/message";
 import { useFailure } from "@/ui/failure";
 import { Badge, Button, Card, Field, Label, Note, Notice, Screen, Title } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
@@ -65,6 +66,8 @@ function One({ feature: f }: { feature: Feature }) {
   const failure = useFailure();
   const { instance } = useApp();
   const { said, save } = usePreferences();
+  // They turn it on themselves, in Administration, which is on the web.
+  const decides = useMay("features");
   const hidden = said?.hidden_features ?? [];
   const [asking, setAsking] = useState(false);
   const [note, setNote] = useState("");
@@ -84,6 +87,9 @@ function One({ feature: f }: { feature: Feature }) {
       qc.setQueryData(["features", instance?.id], now);
     },
   });
+  const hides = f.on && f.menus;
+  const turnsOn = decides && !f.on;
+  const asks = !decides && f.askable && !f.asked_at;
   const state = f.asked_at ? (f.on ? "askedOff" : "asked") : f.on ? (gone ? "hidden" : "on") : "off";
   return (
     <Card>
@@ -91,7 +97,7 @@ function One({ feature: f }: { feature: Feature }) {
         <View style={{ flex: 1 }}>
           <Label>{name}</Label>
         </View>
-        <Badge tone={state === "on" ? "ok" : "warn"}>{t(state)}</Badge>
+        <Badge tone={state === "on" ? "ok" : state.startsWith("asked") ? "warn" : "muted"}>{t(state)}</Badge>
       </View>
       <Note>{t(`names.${f.id}.about`)}</Note>
       {save.isError && <Notice tone="danger">{failure(save.error)}</Notice>}
@@ -110,9 +116,9 @@ function One({ feature: f }: { feature: Feature }) {
           <Button small label={t("send")} busy={ask.isPending} onPress={() => ask.mutate()} />
           <Button small kind="plain" label={tc("cancel")} onPress={() => setAsking(false)} />
         </>
-      ) : (
+      ) : hides || turnsOn || asks ? (
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-          {f.on && f.menus && (
+          {hides && (
             <Button
               small
               kind="plain"
@@ -125,7 +131,21 @@ function One({ feature: f }: { feature: Feature }) {
               }
             />
           )}
-          {f.askable && !f.asked_at && (
+          {turnsOn && (
+            <Button
+              small
+              kind="plain"
+              label={t("turnOn")}
+              accessibilityLabel={`${t("turnOn")}: ${name}`}
+              accessibilityHint={t("turnOnInfo")}
+              onPress={() =>
+                void Linking.openURL(`${instance?.url.replace(/\/$/, "")}/admin/features`).catch(
+                  () => undefined,
+                )
+              }
+            />
+          )}
+          {asks && (
             <Button
               small
               kind="plain"
@@ -135,7 +155,7 @@ function One({ feature: f }: { feature: Feature }) {
             />
           )}
         </View>
-      )}
+      ) : null}
     </Card>
   );
 }
