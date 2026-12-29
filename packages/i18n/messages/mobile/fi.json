@@ -323,52 +323,21 @@
     "notReached": "Sitä ei voitu yhdistää. Sivusto kertoo miksi."
   },
   "approval": {
-    "title": "Sallitaanko: {title}?",
-    "allow": "Salli",
-    "deny": "Estä",
-    "critical": "Kriittiset toiminnot kysyvät aina.",
     "status": {
       "approved": "Sallittu",
       "denied": "Estetty",
       "expired": "Vanhentunut",
       "pending": "Odottaa"
-    },
-    "titleSeveral": "Salli: {title}? (×{count})",
-    "allowAll": "Salli nämä",
-    "request": "Kunnes tämä pyyntö päättyy",
-    "hour": "Tunniksi",
-    "always": "Aina",
-    "anyAddress": "Muut vaihtoehdot koskevat mitä tahansa osoitetta, riippumatta sivustosta.",
-    "sameAction": "Muut vaihtoehdot koskevat aina, kun se haluaa tehdä tämän.",
-    "whatever": "Kaikki, toiminnosta riippumatta",
-    "whateverAbout": "Se kysyy silti ennen kuin se maksaa, käyttää holvisi salaisuutta, poistaa jotain pysyvästi tai toimii tietokoneellasi, ja se kysyy myös niiden harvojen toimintojen kohdalla, jotka kysyvät aina.",
-    "noDoubt": "Muilla valinnoilla ei ole toista katsetta ennen kuin se tekee tämän uudelleen. Se kysyy silti ennen kuin salainen tieto lähtee tai sen jälkeen, kun teksti on tehty ohjaamaan sitä.",
-    "oneByOne": "Yksi kerrallaan",
-    "denyAll": "Kieltäydy näistä",
-    "everything": "Kaikki {service}:n kanssa",
-    "everythingAbout": "Jokainen {service}:n toiminto, jopa sellainen, jota ei voi peruuttaa. ”Aina” jättää pois ne toiminnot, joiden se sanoo tuhoavan jotain.",
-    "everythingDestroys": "Jokainen {service}:n toiminto. Ei ”aina”: palvelu sanoo, että tämä tuhoaa jotain. Salli se erikseen, yllä."
+    }
   },
   "inbox": {
     "approvals": "Odottaa vastaustasi",
     "proposals": "Ihmisten kysytyt",
-    "notifications": "Ilmoitukset",
     "empty": "Ei mitään uutta.",
     "markAll": "Merkitse kaikki luetuiksi",
     "openUnread": "{name}, {count, plural, =0 {ei mitään uutta} one {# lukematon} other {# lukematonta}}",
     "unreadItem": "Lukematon: {title}",
     "markOneHint": "Merkitsee tämän viestin luetuksi",
-    "markRead": "Merkitse tämä aihe luetuksi",
-    "themes": {
-      "approvals": "Odottaa sinua",
-      "reminders": "Muistutukset",
-      "tasks": "Tehtävät",
-      "people": "Ihmiset",
-      "files": "Tiedostot",
-      "apps": "Sovellukset",
-      "system": "Hallinta",
-      "general": "Muut"
-    },
     "delivery": {
       "label": "Miten nämä viestit tavoittavat sinut",
       "immediate": "Välittömästi",
@@ -377,9 +346,7 @@
       "digestAt": "Päivittäinen kooste klo {hour}",
       "immediateInfo": "Jokainen viesti saapuu heti, tähän puhelimeen ja myös keskusteluihisi. Hiljaiset tunnit ovat silti voimassa.",
       "digestInfo": "Yksi viesti päivässä klo {hour} kaikesta uudesta, yhden tapahtumakohtaisen viestin sijaan.",
-      "silentInfo": "Säilytetään vain tässä saapuneet-kansiossa: ei ilmoitusta tähän puhelimeen, keskusteluihisi tai sähköpostiin.",
-      "earlier": "Tunti aikaisemmin",
-      "later": "Tunti myöhemmin"
+      "silentInfo": "Säilytetään vain tässä saapuneet-kansiossa: ei ilmoitusta tähän puhelimeen, keskusteluihisi tai sähköpostiin."
     },
     "again": {
       "next": "Muistutus {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Lisää tehtävä",
     "placeholder": "Osta leipää",
-    "empty": "Ei tehtäviä.",
     "due": "Eräpäivä {date}",
     "complete": "Merkitse {title} tehdyksi",
     "reopen": "Merkitse {title} tekemättömäksi",
-    "showDone": "Näytä tehdyt tehtävät",
-    "hideDone": "Piilota tehdyt tehtävät",
     "repeats": {
       "daily": "Joka päivä",
       "weekdays": "Maanantaista perjantaihin",
@@ -413,7 +377,6 @@
     "root": "Tiedostot",
     "open": "Avaa {name}",
     "size": "{size} · {date}",
-    "edit": "Muokkaa",
     "editNamed": "Muokkaa {name}",
     "notesNamed": "Kohteen {name} kommentit ja linkit",
     "textOf": "Teksti: {name}",

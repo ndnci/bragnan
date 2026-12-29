@@ -1,36 +1,57 @@
-/** Tasks to do: add one, tick it off, see the done ones on demand. */
+/** Tasks to do, as on the web: the list they are in, the most important first, ticked off with their box. */
 import { useState } from "react";
 import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useFormatter, useTranslations } from "use-intl";
+import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
-import { Button, Field, Note, Notice } from "@/ui/kit";
+import { Button, Field, Note, Notice, Toggle } from "@/ui/kit";
+import { Pick } from "@/ui/Pick";
 import { SkeletonRows } from "@/ui/Skeleton";
+import { TaskRow } from "@/ui/TaskRow";
 import { useTheme } from "@/ui/theme";
-import { Text } from "@/ui/Text";
+import { TextInput } from "@/ui/Text";
 
 export default function Tasks() {
   const t = useTranslations("tasks");
+  const ts = useTranslations("shared.tasks");
   const failure = useFailure();
-  const format = useFormatter();
   const theme = useTheme();
   const api = useApi();
   const { instance } = useApp();
   const qc = useQueryClient();
   const [title, setTitle] = useState("");
   const [showDone, setShowDone] = useState(false);
-  const status = showDone ? "todo,in_progress,done" : "todo,in_progress";
+  const [place, setPlace] = useState("all");
+  const [words, setWords] = useState("");
+  const list = place === "all" || place === "inbox" ? null : place;
+  const query = {
+    place: list ? "list" : place,
+    list_id: list ?? undefined,
+    q: words.trim() || undefined,
+    review: false,
+    status: showDone ? undefined : "todo,in_progress",
+    sort: "priority",
+  };
   const tasks = useQuery({
-    queryKey: ["tasks", instance?.id, status],
-    queryFn: () =>
-      unwrap(api.GET("/api/v1/tasks", { params: { query: { status, sort: "due", limit: 200 } } })),
+    queryKey: ["tasks", instance?.id, query],
+    queryFn: () => unwrap(api.GET("/api/v1/tasks", { params: { query } })),
+    placeholderData: (before) => before,
+  });
+  const lists = useQuery({
+    queryKey: ["tasks", instance?.id, "lists"],
+    queryFn: () => unwrap(api.GET("/api/v1/task-lists")),
+  });
+  const labels = useQuery({
+    queryKey: ["tasks", instance?.id, "labels"],
+    queryFn: () => unwrap(api.GET("/api/v1/task-labels")),
   });
   const refresh = () => void qc.invalidateQueries({ queryKey: ["tasks"] });
   const add = useMutation({
-    mutationFn: (text: string) => unwrap(api.POST("/api/v1/tasks", { body: { title: text } })),
+    mutationFn: (text: string) =>
+      unwrap(api.POST("/api/v1/tasks", { body: { title: text, list_id: list ?? undefined } })),
     onSuccess: () => {
       setTitle("");
       refresh();
@@ -46,16 +67,52 @@ export default function Tasks() {
       ),
     onSuccess: refresh,
   });
-  const failed = add.error ?? toggle.error;
-  const list = (tasks.data ?? []).filter((x) => !x.parent_id);
+  const failed = add.error ?? toggle.error ?? tasks.error;
+  const [pulled, setPulled] = useState(false);
 
   return (
     <ScrollView
       style={{ backgroundColor: theme.bg }}
       contentContainerStyle={styles.body}
       keyboardShouldPersistTaps="handled"
-      refreshControl={<RefreshControl refreshing={tasks.isFetching} onRefresh={refresh} />}
+      refreshControl={
+        <RefreshControl
+          refreshing={pulled}
+          onRefresh={() => {
+            setPulled(true);
+            void qc.invalidateQueries({ queryKey: ["tasks"] }).finally(() => setPulled(false));
+          }}
+        />
+      }
     >
+      <View style={styles.line}>
+        {(lists.data?.length ?? 0) > 0 && (
+          <View style={styles.grow}>
+            <Pick
+              label={ts("place")}
+              options={[
+                { value: "all", label: ts("places.all") },
+                { value: "inbox", label: ts("places.inbox") },
+                ...(lists.data ?? []).map((l) => ({ value: l.id, label: l.name })),
+              ]}
+              chosen={[place]}
+              onChange={([one]) => one && setPlace(one)}
+            />
+          </View>
+        )}
+        <View style={[styles.search, { borderColor: theme.line, backgroundColor: theme.surface }]}>
+          <Icon name="search" color={theme.muted} size={18} />
+          <TextInput
+            value={words}
+            onChangeText={setWords}
+            placeholder={ts("search")}
+            accessibilityLabel={ts("search")}
+            placeholderTextColor={theme.muted}
+            returnKeyType="search"
+            style={[styles.words, { color: theme.text }]}
+          />
+        </View>
+      </View>
       <View style={styles.add}>
         <View style={styles.grow}>
           <Field
@@ -77,79 +134,42 @@ export default function Tasks() {
         />
       </View>
       {failed && <Notice tone="danger">{failure(failed)}</Notice>}
-      {list.length === 0 && !tasks.isLoading && <Note>{t("empty")}</Note>}
+      {tasks.data?.length === 0 && <Note>{words.trim() ? ts("noResults") : ts("empty")}</Note>}
       {tasks.isLoading && <SkeletonRows />}
-      {list.map((task) => {
-        const done = task.status === "done";
-        return (
-          <Pressable
-            key={task.id}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: done }}
-            accessibilityLabel={
-              done ? t("reopen", { title: task.title }) : t("complete", { title: task.title })
-            }
-            onPress={() => toggle.mutate({ id: task.id, done: !done })}
-            disabled={!task.can_edit}
-            style={[styles.task, { borderColor: theme.line }]}
-          >
-            <View
-              style={[
-                styles.box,
-                { borderColor: theme.accent, backgroundColor: done ? theme.accent : "transparent" },
-              ]}
-            >
-              {done && <Icon name="check" color={theme.accentText} size={18} />}
-            </View>
-            <View style={styles.grow}>
-              <Text
-                style={[
-                  styles.title,
-                  {
-                    color: done ? theme.muted : theme.text,
-                    textDecorationLine: done ? "line-through" : "none",
-                  },
-                ]}
-              >
-                {task.title}
-              </Text>
-              {task.due_at && (
-                <Note>
-                  {t("due", {
-                    date: format.dateTime(
-                      new Date(task.due_at),
-                      task.due_has_time
-                        ? { dateStyle: "medium", timeStyle: "short" }
-                        : { dateStyle: "medium" },
-                    ),
-                  })}
-                  {task.repeat ? ` · ${t(`repeats.${task.repeat}`)}` : ""}
-                </Note>
-              )}
-            </View>
-          </Pressable>
-        );
-      })}
-      <Button
-        kind="plain"
-        label={showDone ? t("hideDone") : t("showDone")}
-        onPress={() => setShowDone((s) => !s)}
-      />
+      {tasks.data?.map((task) => (
+        <TaskRow
+          key={task.id}
+          task={task}
+          labels={labels.data ?? []}
+          busy={toggle.isPending && toggle.variables.id === task.id}
+          onTick={() => toggle.mutate({ id: task.id, done: task.status !== "done" })}
+        />
+      ))}
+      <View style={styles.done}>
+        <Toggle label={ts("showDone")} value={showDone} onChange={setShowDone} />
+        <View style={styles.grow}>
+          <Note>{ts("showDone")}</Note>
+        </View>
+      </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   body: { padding: 16, gap: 8 },
+  line: { flexDirection: "row", alignItems: "center", gap: 8 },
   add: { flexDirection: "row", alignItems: "flex-end", gap: 8, marginBottom: 8 },
+  done: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 8 },
   grow: { flex: 1 },
-  task: {
+  search: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
-    minHeight: 52,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    gap: 6,
+    minHeight: 44,
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 10,
   },
-  box: { width: 22, height: 22, borderRadius: 6, borderWidth: 2 },
-  title: { fontSize: 16 },
+  words: { flex: 1, fontSize: 16, paddingVertical: 8 },
 });

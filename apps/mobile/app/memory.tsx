@@ -7,17 +7,22 @@ import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
-import { Button, Card, Field, Label, Note, Notice, Screen, Title } from "@/ui/kit";
+import { Badge, Card, Field, IconButton, Label, Note, Notice, Screen, Title } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 
 interface Item {
   id: string;
   content: string;
-  kind: string;
+  /** `confirmed`, `inferred` or `hypothesis`; unknown for what a search found. */
+  status?: string;
+  owned: boolean;
 }
+
+const STATUS = { confirmed: "ok", inferred: "accent", hypothesis: "warn" } as const;
 
 export default function Memory() {
   const t = useTranslations("memory");
+  const ts = useTranslations("shared.memory");
   const tc = useTranslations("common");
   const failure = useFailure();
   const api = useApi();
@@ -48,8 +53,8 @@ export default function Memory() {
   const items: Item[] = asked
     ? (found.data?.hits ?? [])
         .filter((h) => h.kind === "memory")
-        .map((h) => ({ id: h.id, content: h.content, kind: h.kind }))
-    : (recent.data ?? []).map((m) => ({ id: m.id, content: m.content, kind: "memory" }));
+        .map((h) => ({ id: h.id, content: h.content, owned: true }))
+    : (recent.data ?? []).map((m) => ({ id: m.id, content: m.content, status: m.status, owned: m.owned }));
   const busy = asked ? found.isLoading : recent.isLoading;
 
   const confirm = (id: string) =>
@@ -79,8 +84,21 @@ export default function Memory() {
         <Card key={i.id} style={styles.item}>
           <View style={styles.words}>
             <Label>{i.content}</Label>
+            {i.status && i.status in STATUS && (
+              <Badge tone={STATUS[i.status as keyof typeof STATUS]}>
+                {ts(i.status as keyof typeof STATUS)}
+              </Badge>
+            )}
           </View>
-          <Button small kind="danger" label={t("forget")} onPress={() => confirm(i.id)} />
+          {i.owned && (
+            <IconButton
+              icon="trash"
+              tone="danger"
+              label={`${t("forget")}: ${i.content}`}
+              busy={forget.isPending && forget.variables === i.id}
+              onPress={() => confirm(i.id)}
+            />
+          )}
         </Card>
       ))}
     </Screen>
@@ -89,5 +107,5 @@ export default function Memory() {
 
 const styles = StyleSheet.create({
   item: { flexDirection: "row", alignItems: "center" },
-  words: { flex: 1 },
+  words: { flex: 1, gap: 6 },
 });

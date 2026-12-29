@@ -16,15 +16,7 @@ interface Web {
   common: { copy: string };
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
-    approval: {
-      outsideContent: string;
-      unknownAddress: string;
-      why: Texts;
-      named: string;
-      fields: Texts;
-      inWords: string;
-      inWordsAbout: string;
-    };
+    approval: Texts;
     question: Texts & { problem: Texts };
     screen: Texts;
     phone: { want: Texts };
@@ -36,6 +28,7 @@ interface Web {
   };
   composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
   requestLimits: Texts;
+  private: { send: Texts };
   proposals: Texts;
   options: Texts;
   modelChoice: Texts;
@@ -59,7 +52,10 @@ interface Web {
   copies: Texts & { waits: Texts; reasons: Texts; steps: Texts };
   tables: Texts & { phone: Texts; empty: string; none: { about: string } };
   corrections: { proposals: Texts };
-  inbox: { kinds: Texts };
+  inbox: Texts & { kinds: Texts; subjects: Texts & { delivery: Texts }; reminders: Texts };
+  drives: { more: string };
+  tasks: Texts & { alone: { states: Texts } };
+  memory: { statuses: Texts };
   settings: {
     timezone: string;
     deviceZone: Texts;
@@ -108,7 +104,6 @@ function shared() {
   return Object.fromEntries(
     locales.map((locale) => {
       const web = JSON.parse(readFileSync(join(messages, `${locale}.json`), "utf8")) as Web;
-      const { outsideContent, unknownAddress, why, named, fields, inWords, inWordsAbout } = web.run.approval;
       const { next, back, done, leave, progress, tour } = web.guide;
       return [
         locale,
@@ -116,7 +111,10 @@ function shared() {
           {
             tools: web.tools.names,
             subjects: web.tools.groups,
-            approval: { outsideContent, unknownAddress, why, named, fields, inWords, inWordsAbout },
+            approval: only(
+              web.run.approval,
+              "title titleSeveral approve deny oneByOne together risk everyTime longer outsideContent unknownAddress why named fields inWords inWordsAbout",
+            ),
             question: web.run.question,
             screen: only(web.run.screen, "elsewhere openElsewhere"),
             presence: {
@@ -125,6 +123,27 @@ function shared() {
               approvals: web.presence.speech.approvals,
             },
             hologram: web.hologram.label,
+            tasks: {
+              ...only(
+                web.tasks,
+                "place places search showDone noResults empty overdue priorities blocked blockedInfo subtasksDone byAgent hasReminder assignedToAgent",
+              ),
+              states: web.tasks.alone.states,
+            },
+            inbox: {
+              ...only(web.inbox, "delete"),
+              ...only(web.inbox.subjects, "markRead alert themes"),
+              hour: web.inbox.subjects.delivery.hour,
+              reminders: only(web.inbox.reminders, "coming none delete deleteNamed deleteConfirm repeats"),
+            },
+            files: {
+              waysOf: web.drives.more,
+              ...only(
+                web.files,
+                "search noMatch emptyFavorites emptyTrash byAgent deletedOn newFolder folderName create favoriteNamed unfavoriteNamed trashNamed trashed restoreNamed views scan scanInfo path",
+              ),
+            },
+            memory: web.memory.statuses,
             habits: {
               ...web.corrections.proposals,
               kinds: web.inbox.kinds,
@@ -132,7 +151,7 @@ function shared() {
             },
             reading: {
               ...only(web.cards, "first previous next last noPrevious noNext position"),
-              ...only(web.answer.copy, "text asked picture copied failed"),
+              ...only(web.answer.copy, "text asked picture save more copied failed"),
               copy: web.common.copy,
               none: web.answer.none,
               full: web.answer.fullScreen,
@@ -173,7 +192,7 @@ function shared() {
             composer: {
               ...only(
                 web.composer,
-                "attach more remove stopping steer steerPlaceholder instead insteadPlaceholder uploading stopReading tooLong model modelOffInstance modelOffHere modelLoading research researchHint researchOff budget",
+                "attach more remove stopping steer steerPlaceholder instead insteadPlaceholder uploading stopReading tooLong model modelOffInstance modelOffHere modelLoading research researchHint researchOff budget sendMore sendApart",
               ),
               attachments: only(
                 web.composer.attachments,
@@ -182,6 +201,7 @@ function shared() {
               recent: only(web.composer.recent, "open title search empty noMatch error topic"),
               voice: only(web.composer.voice, "label starting transcribing finish cancel elapsed nothing"),
             },
+            privately: web.private.send,
             limits: only(
               web.requestLimits,
               "title help amount amountIn amountHelp noBudget invalidAmount time timeHelp noTime save chip",

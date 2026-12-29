@@ -20,6 +20,34 @@ your instance: no account elsewhere, no relay for content. It has these screens:
 
 Design: ADR-0033.
 
+## Installing the app
+
+**Android.** Each release has the app as a file:
+[bragnan-android.apk](https://github.com/ndnci/bragnan/releases/latest/download/bragnan-android.apk). It comes a few minutes after the rest of the
+release.
+
+1. Open that link on the phone and download the file.
+2. Open the file. Android asks whether your browser may install apps: allow it, once.
+3. Open Bragnan, then [pair the phone](#pairing-a-phone) or try the demo.
+
+To update, do the same with the next file: your instances and settings stay. The app does not look for a new version by itself. On the
+[page of the releases](https://github.com/ndnci/bragnan/releases), **Watch → Custom → Releases** has GitHub tell you.
+
+Turn notifications on in the app, in **Settings**. They come through Google: on a phone without its services, the app says that it
+cannot receive them, your inbox still has everything, and your [chat apps](chat-apps.md) can notify you instead.
+
+To check it before you install it, on a computer with the Android tools and the GitHub command:
+
+```sh
+gh attestation verify bragnan-android.apk --repo ndnci/bragnan
+apksigner verify --print-certs bragnan-android.apk
+```
+
+The second one has to print `79a5777e044e03fdc6adea62e2f63a50f44075ba390b930ef477467d2c0ea79b`, the certificate of every version. Android itself refuses an
+update signed by anybody else.
+
+**iPhone.** Not on the App Store yet. Until then, open your instance in Safari and choose **Share → Add to Home Screen**.
+
 ## The demo
 
 **Try the demo**, on the screen that pairs the phone, opens the app with fictional data, without a server or an

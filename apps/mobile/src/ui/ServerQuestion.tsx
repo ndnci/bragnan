@@ -2,7 +2,7 @@
  * A connected service asks the person something in the middle of an action (ADR-0164): who asks, in its own
  * words, the fields it wants, or the page it wants opened. Not answering stops the action.
  */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Linking, StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
@@ -18,7 +18,7 @@ import {
 } from "@bragnan/client/question";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
-import { Button, Card, Field, Label, Note, Notice, Toggle } from "./kit";
+import { Actions, Button, Card, Field, Heading, Label, Note, Notice, Toggle } from "./kit";
 import { Pick, PickDate } from "./Pick";
 
 const KEYBOARD = {
@@ -110,7 +110,18 @@ function Answer({
   );
 }
 
-export function ServerQuestion({ id, asks, status }: { id: string; asks: ServerAsks; status: string }) {
+export function ServerQuestion({
+  id,
+  asks,
+  status,
+  children,
+}: {
+  id: string;
+  asks: ServerAsks;
+  status: string;
+  /** Another way to answer, beside its buttons. */
+  children?: ReactNode;
+}) {
   const t = useTranslations("shared.question");
   const ta = useTranslations("approval");
   const tc = useTranslations("common");
@@ -146,7 +157,7 @@ export function ServerQuestion({ id, asks, status }: { id: string; asks: ServerA
   const now = status === "pending" ? (answered ?? status) : status;
   return (
     <Card>
-      <Label>{t("title", { server: asks.server })}</Label>
+      <Heading icon="ask">{t("title", { server: asks.server })}</Heading>
       {asks.questions.map((q) => (
         <View key={q.key} style={styles.question}>
           <Label>{q.message}</Label>
@@ -154,7 +165,8 @@ export function ServerQuestion({ id, asks, status }: { id: string; asks: ServerA
             <>
               <Note>{q.url}</Note>
               <Button
-                kind="plain"
+                small
+                kind="light"
                 label={t("open", { site: siteOfPage(q.url) })}
                 onPress={() => void Linking.openURL(q.url!).catch(() => setError(true))}
               />
@@ -177,21 +189,23 @@ export function ServerQuestion({ id, asks, status }: { id: string; asks: ServerA
       {now === "pending" ? (
         <>
           <Note>{t("who", { server: asks.server })}</Note>
-          <View style={styles.buttons}>
+          <Actions end start={children}>
             <Button
-              label={t(asks.questions.every((q) => q.url) ? "continue" : "send")}
-              busy={busy === "send"}
-              disabled={!!busy}
-              onPress={() => void decide(true)}
-            />
-            <Button
-              kind="danger"
+              small
+              kind="neutral"
               label={t("decline")}
               busy={busy === "decline"}
               disabled={!!busy}
               onPress={() => void decide(false)}
             />
-          </View>
+            <Button
+              small
+              label={t(asks.questions.every((q) => q.url) ? "continue" : "send")}
+              busy={busy === "send"}
+              disabled={!!busy}
+              onPress={() => void decide(true)}
+            />
+          </Actions>
         </>
       ) : (
         <Note tone={now === "approved" ? "ok" : undefined}>
@@ -207,5 +221,4 @@ const styles = StyleSheet.create({
   field: { gap: 4 },
   row: { flexDirection: "row", alignItems: "center", gap: 12 },
   grow: { flex: 1 },
-  buttons: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
 });

@@ -136,7 +136,7 @@ export function Badge({
   children: ReactNode;
   icon?: ComponentProps<typeof Icon>["name"];
   /** `muted` for a state that asks for nothing. */
-  tone: "danger" | "warn" | "ok" | "muted";
+  tone: "danger" | "warn" | "ok" | "accent" | "muted";
 }) {
   const t = useTheme();
   return (
@@ -154,10 +154,77 @@ export function Card({ children, style }: { children: ReactNode; style?: ViewSty
   );
 }
 
+/** The buttons of a card, on a line that wraps; `end`: the answers of a question, where a thumb is. */
+export function Actions({
+  children,
+  end,
+  start,
+}: {
+  children: ReactNode;
+  end?: boolean;
+  /** Another way than the buttons, at the other side of the line. */
+  start?: ReactNode;
+}) {
+  return (
+    <View style={[styles.actions, end && { justifyContent: "flex-end" }]}>
+      {start && <View style={styles.start}>{start}</View>}
+      {/* Together on one line, even when that has to be the next one. */}
+      {start ? <View style={[styles.actions, styles.together]}>{children}</View> : children}
+    </View>
+  );
+}
+
+/** A few words to press, beside buttons. */
+export function LinkText({
+  label,
+  onPress,
+  disabled,
+}: {
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
+}) {
+  const t = useTheme();
+  return (
+    <Pressable accessibilityRole="button" disabled={disabled} hitSlop={12} onPress={onPress}>
+      <Text style={[styles.link, { color: t.accent }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/** What a card is about, after its mark; `end`: its state. */
+export function Heading({
+  icon,
+  tone = "accent",
+  children,
+  end,
+}: {
+  icon: ComponentProps<typeof Icon>["name"];
+  tone?: "accent" | "warn" | "ok" | "muted";
+  children: ReactNode;
+  end?: ReactNode;
+}) {
+  const t = useTheme();
+  return (
+    <View style={styles.heading}>
+      <Icon name={icon} color={t[tone]} size={20} />
+      <View style={styles.fill}>
+        <Label>{children}</Label>
+      </View>
+      {end}
+    </View>
+  );
+}
+
+/**
+ * As on the web: `primary` once in a card, `light` for something else worth doing, `neutral` for a no or what can wait,
+ * `danger` for what is lost, `quiet` without a box.
+ */
 export function Button({
   label,
   onPress,
   kind = "primary",
+  icon,
   small,
   busy,
   disabled,
@@ -167,7 +234,8 @@ export function Button({
 }: {
   label: string;
   onPress: () => void;
-  kind?: "primary" | "plain" | "danger";
+  kind?: "primary" | "light" | "plain" | "neutral" | "danger" | "quiet";
+  icon?: ComponentProps<typeof Icon>["name"];
   /** Beside others that go with what is written. */
   small?: boolean;
   busy?: boolean;
@@ -181,8 +249,22 @@ export function Button({
   const t = useTheme();
   const off = disabled || busy;
   // Never see-through: on the home screen, planets go by behind it.
-  const bg = kind === "primary" ? t.accent : t.surface;
-  const fg = kind === "primary" ? t.accentText : kind === "danger" ? t.danger : t.accent;
+  const bg =
+    kind === "primary"
+      ? t.accent
+      : kind === "light"
+        ? mix(t.accent, t.surface, 0.14)
+        : kind === "quiet"
+          ? "transparent"
+          : t.surface;
+  const fg = {
+    primary: t.accentText,
+    light: t.accent,
+    plain: t.accent,
+    neutral: t.text,
+    danger: t.danger,
+    quiet: t.muted,
+  }[kind];
   return (
     <Pressable
       accessibilityRole="button"
@@ -197,7 +279,7 @@ export function Button({
         small && styles.small,
         {
           backgroundColor: bg,
-          borderColor: kind === "primary" ? bg : t.line,
+          borderColor: kind === "primary" || kind === "light" || kind === "quiet" ? bg : t.line,
           opacity: off ? 0.5 : pressed ? 0.8 : 1,
         },
       ]}
@@ -205,7 +287,50 @@ export function Button({
       {busy ? (
         <ActivityIndicator color={fg} />
       ) : (
-        <Text style={[styles.buttonText, small && styles.smallText, { color: fg }]}>{label}</Text>
+        <View style={styles.named}>
+          {icon && <Icon name={icon} color={fg} size={small ? 15 : 18} />}
+          <Text style={[styles.buttonText, small && styles.smallText, { color: fg }]}>{label}</Text>
+        </View>
+      )}
+    </Pressable>
+  );
+}
+
+/** A mark to press, where its name would take the room of what it is about; a screen reader says it. */
+export function IconButton({
+  icon,
+  label,
+  onPress,
+  tone = "muted",
+  busy,
+  disabled,
+  chosen,
+}: {
+  icon: ComponentProps<typeof Icon>["name"];
+  label: string;
+  onPress: () => void;
+  tone?: "muted" | "accent" | "danger" | "warn";
+  busy?: boolean;
+  disabled?: boolean;
+  /** For one that stays pressed. */
+  chosen?: boolean;
+}) {
+  const t = useTheme();
+  const off = disabled || busy;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!off, busy: !!busy, selected: chosen }}
+      disabled={off}
+      hitSlop={4}
+      onPress={onPress}
+      style={({ pressed }) => [styles.icon, { opacity: off ? 0.5 : pressed ? 0.6 : 1 }]}
+    >
+      {busy ? (
+        <ActivityIndicator size="small" color={t[tone]} />
+      ) : (
+        <Icon name={icon} color={t[tone]} size={20} />
       )}
     </Pressable>
   );
@@ -317,7 +442,21 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  buttonText: { fontSize: 16, fontWeight: "600", textAlign: "center" },
+  buttonText: { flexShrink: 1, fontSize: 16, fontWeight: "600", textAlign: "center" },
+  named: { flexDirection: "row", alignItems: "center", gap: 6 },
+  start: {
+    flexGrow: 1,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    columnGap: 14,
+    rowGap: 8,
+    paddingVertical: 6,
+  },
+  link: { fontSize: 13, lineHeight: 18, fontWeight: "500" },
+  heading: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
+  together: { flexGrow: 1, justifyContent: "flex-end" },
+  actions: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
+  icon: { width: 38, height: 38, alignItems: "center", justifyContent: "center" },
   small: { minHeight: 34, borderRadius: 17, paddingHorizontal: 13 },
   smallText: { fontSize: 13 },
   field: { gap: 4 },

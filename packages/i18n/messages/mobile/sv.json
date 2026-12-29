@@ -323,52 +323,21 @@
     "notReached": "Den kunde inte anslutas. Webbplatsen anger varför."
   },
   "approval": {
-    "title": "Tillåt: {title}?",
-    "allow": "Tillåt",
-    "deny": "Neka",
-    "critical": "Kritiska åtgärder frågar varje gång.",
     "status": {
       "approved": "Tillåten",
       "denied": "Nekad",
       "expired": "Utgången",
       "pending": "Väntar"
-    },
-    "titleSeveral": "Tillåt: {title}? (×{count})",
-    "allowAll": "Tillåt dessa",
-    "request": "Tills denna förfrågan avslutas",
-    "hour": "I en timme",
-    "always": "Alltid",
-    "anyAddress": "De andra alternativen gäller alla adresser, oavsett webbplats.",
-    "sameAction": "De andra alternativen gäller varje gång den vill göra detta.",
-    "whatever": "Allt, oavsett åtgärd",
-    "whateverAbout": "Den frågar fortfarande innan den betalar, använder en hemlighet från ditt valv, raderar något för gott eller utför åtgärder på din dator, och det gäller även de få åtgärder som alltid kräver att den frågar.",
-    "noDoubt": "Med de andra valen finns det ingen andra titt innan den gör detta igen. Den frågar fortfarande innan en hemlighet lämnar, eller efter en text som skapats för att styra den.",
-    "oneByOne": "En i taget",
-    "denyAll": "Neka dessa",
-    "everything": "Allt med {service}",
-    "everythingAbout": "Varje handling av {service}, även en som inte kan ångras. ”Alltid” utelämnar dem som enligt tjänsten förstör något.",
-    "everythingDestroys": "Varje handling av {service}. Inte ”alltid”: tjänsten säger att denna förstör något. Tillåt den för sig själv, ovan."
+    }
   },
   "inbox": {
     "approvals": "Väntar på ditt svar",
     "proposals": "Frågad av personer",
-    "notifications": "Notiser",
     "empty": "Inget nytt.",
     "markAll": "Markera alla som lästa",
     "openUnread": "{name}, {count, plural, =0 {inget nytt} one {# oläst} other {# olästa}}",
     "unreadItem": "Oläst: {title}",
     "markOneHint": "Markerar detta meddelande som läst",
-    "markRead": "Markera detta ämne som läst",
-    "themes": {
-      "approvals": "Väntar på dig",
-      "reminders": "Påminnelser",
-      "tasks": "Uppgifter",
-      "people": "Personer",
-      "files": "Filer",
-      "apps": "Appar",
-      "system": "Administration",
-      "general": "Övrigt"
-    },
     "delivery": {
       "label": "Hur dessa meddelanden når dig",
       "immediate": "Omedelbart",
@@ -377,9 +346,7 @@
       "digestAt": "Daglig sammanfattning kl. {hour}",
       "immediateInfo": "Varje meddelande kommer när det kommer, på den här telefonen och även i dina chattar. Tysta timmar gäller fortfarande.",
       "digestInfo": "Ett meddelande om dagen kl. {hour} med allt nytt, istället för ett per händelse.",
-      "silentInfo": "Endast i den här inkorgen: ingen notis på den här telefonen, dina chattar eller e-post.",
-      "earlier": "En timme tidigare",
-      "later": "En timme senare"
+      "silentInfo": "Endast i den här inkorgen: ingen notis på den här telefonen, dina chattar eller e-post."
     },
     "again": {
       "next": "Påminnelse {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Lägg till en uppgift",
     "placeholder": "Köp bröd",
-    "empty": "Ingen uppgift att göra.",
     "due": "Senast {date}",
     "complete": "Markera {title} som klar",
     "reopen": "Markera {title} som inte klar",
-    "showDone": "Visa klara uppgifter",
-    "hideDone": "Dölj klara uppgifter",
     "repeats": {
       "daily": "Varje dag",
       "weekdays": "Måndag till fredag",
@@ -413,7 +377,6 @@
     "root": "Filer",
     "open": "Öppna {name}",
     "size": "{size} · {date}",
-    "edit": "Redigera",
     "editNamed": "Redigera {name}",
     "notesNamed": "Kommentarer och länkar för {name}",
     "textOf": "Text i {name}",
