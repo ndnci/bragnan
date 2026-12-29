@@ -259,6 +259,7 @@ fn req(model: &str) -> ChatRequest {
         reuse_history: false,
         brief: false,
         thinking: None,
+        show_thoughts: false,
         session: None,
         messages: vec![ChatMessage::text(Role::User, "Hi")],
         max_tokens: 256,
@@ -293,7 +294,7 @@ async fn collect_all(
                 assert!(!done, "tool calls must come before Done");
                 calls.push((id, name, arguments));
             }
-            ChatEvent::Cost { .. } => {}
+            ChatEvent::Cost { .. } | ChatEvent::Thought(_) => {}
             ChatEvent::Done { .. } => {
                 assert!(!done, "exactly one Done");
                 done = true;
@@ -794,6 +795,7 @@ async fn how_much_to_think_is_said_and_a_refusal_is_left_to_the_caller() {
     let p = build(cfg(ProviderKind::Openrouter, base.clone(), Some(KEY)), Mode::Test).unwrap();
     let with = |model: &str, level: Level| ChatRequest {
         thinking: Some(level),
+        show_thoughts: false,
         ..req(model)
     };
     let (text, _, _) = collect(p.as_ref(), with("lab/some", Level::Max)).await;

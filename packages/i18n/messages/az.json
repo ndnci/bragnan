@@ -2346,7 +2346,14 @@
       "setting": "Hər sorğu üçün bu limiti dəyişdir",
       "hintAdmin": "Administrator hər sorğu üçün onu {tab} bölməsində artıra bilər.",
       "alone": "Sorğuların özbaşına davam etməsinə icazə verin",
-      "wentOn": "Nümunənin limitinə çatdım və özbaşına davam etdim: {count} / {most}."
+      "wentOn": "Nümunənin limitinə çatdım və özbaşına davam etdim: {count} / {most}.",
+      "info": {
+        "more": "Nümunənin bir sorğuya icazə verdiyi qədər yenə. O, dayandığı yerdən davam edir.",
+        "change": "Bu sorğunun nə qədər xərcləyə biləcəyini və nə qədər işləyə biləcəyini seçin. O, verdiyiniz hüdudlar daxilində davam edir.",
+        "conclude": "O, tapdıqları əsasında nəticəsini yazır, yeni heç nəyə başlamadan.",
+        "setting": "Nümunənin limitlərini açır: bir sorğunun neçə addım, əməliyyat və token istifadə edə biləcəyi. Orada dəyişdirdikləriniz hamı üçün keçərlidir.",
+        "alone": "Limitə çatan sorğu sizi gözləmək əvəzinə özü davam edir, {most, plural, one {# dəfə} other {# dəfə}} qədər. Hər dəfə yenidən eyni qədər istifadə edə bilər, buna görə daha çox xərcləyə bilər. Bu, tənzimləməni açır: siz seçənə qədər heç nə dəyişmir."
+      }
     },
     "reports": {
       "title": "Yolda paylaşdıqları"
@@ -2371,7 +2378,15 @@
       "researchOff": "Dərin araşdırmanı bağla",
       "researchNotAllowed": "Rolunuz dərin araşdırmanı əhatə etmir."
     },
-    "readsPictures": "Şəkilləri oxuyan {model} modelinə keçildi"
+    "readsPictures": "Şəkilləri oxuyan {model} modelinə keçildi",
+    "work": {
+      "label": "Yolda nə edildi",
+      "worked": "{time} işlədi",
+      "working": "{time} işləyir",
+      "thought": "Düşünür",
+      "more": "Hamısını oxu",
+      "less": "Daha az göstər"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13945,6 +13960,12 @@
         "about": "İnsanlar göndərdikləri mesajı dəyişir və Bragnan yenidən oradan cavab verir. Söhbətin ilk versiyası qalır və mesajın altındakı oxlar birindən digərinə keçir. Söndürüldükdə, heç bir mesaj dəyişdirilə bilməz; artıq mövcud olan versiyalar hələ də oxuna bilər.",
         "value_on": "Açıq: insanlar göndərdikləri mesajları dəyişir",
         "value_off": "Bağlı: mesaj göndərildiyi kimi qalır"
+      },
+      "feature_thoughts": {
+        "name": "Bragnan nə düşünür",
+        "about": "Sorğu işləyərkən insanlar modelin hər addımda nə düşündüyünü görür, provayderi bunu təqdim etdikdə. Bu, cavabla birlikdə qalır, qatlanmış vəziyyətdə saxlanılır. Əlavə xərc tələb etmir: model onsuz da eyni dərəcədə düşünür.",
+        "value_on": "Aktiv: insanlar nə düşündüyünü görür",
+        "value_off": "Deaktiv: insanlar yalnız nə dediyini və etdiyini görür"
       },
       "feature_advice": {
         "name": "Cavabın altında məsləhətlər",

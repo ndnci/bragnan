@@ -2346,7 +2346,14 @@
       "setting": "Deze limiet voor elk verzoek wijzigen",
       "hintAdmin": "Een beheerder kan deze voor elk verzoek verhogen, in {tab}.",
       "alone": "Laat verzoeken zelf doorgaan",
-      "wentOn": "Ik heb een limiet van de instantie bereikt en ben zelf doorgegaan: {count} van {most}."
+      "wentOn": "Ik heb een limiet van de instantie bereikt en ben zelf doorgegaan: {count} van {most}.",
+      "info": {
+        "more": "Nogmaals evenveel als de instantie voor één verzoek toestaat. Het gaat verder waar het gebleven is.",
+        "change": "Kies hoeveel dit verzoek mag besteden en hoe lang het mag werken. Het gaat verder binnen wat je het geeft.",
+        "conclude": "Het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te beginnen.",
+        "setting": "Opent de limieten van de instantie: hoeveel stappen, acties en tokens één verzoek mag gebruiken. Wat je daar wijzigt, geldt voor iedereen.",
+        "alone": "Een verzoek dat een limiet bereikt, gaat vanzelf verder in plaats van op jou te wachten, tot {most, plural, one {# keer} other {# keer}}. Elke keer mag het nogmaals evenveel gebruiken, dus het kan meer kosten. Dit opent de instelling: er verandert niets tot je kiest."
+      }
     },
     "reports": {
       "title": "Wat het onderweg deelde"
@@ -2371,7 +2378,15 @@
       "researchOff": "Zet diepgaand onderzoek uit",
       "researchNotAllowed": "Jouw rol omvat geen diepgaand onderzoek."
     },
-    "readsPictures": "Overgestapt op {model}, dat afbeeldingen leest"
+    "readsPictures": "Overgestapt op {model}, dat afbeeldingen leest",
+    "work": {
+      "label": "Wat er onderweg is gedaan",
+      "worked": "{time} gewerkt",
+      "working": "{time} bezig",
+      "thought": "Denkt",
+      "more": "Alles lezen",
+      "less": "Minder tonen"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13945,6 +13960,12 @@
         "about": "Mensen wijzigen een bericht dat ze hebben verzonden, en Bragnan antwoordt opnieuw vanaf dat punt. De eerste versie van het gesprek blijft behouden en pijlen onder het bericht gaan van de ene naar de andere. Uitgeschakeld kan er geen bericht meer worden gewijzigd; de reeds aanwezige versies kunnen nog worden gelezen.",
         "value_on": "Aan: mensen wijzigen de berichten die ze hebben verzonden",
         "value_off": "Uit: een bericht blijft zoals het is verzonden"
+      },
+      "feature_thoughts": {
+        "name": "Wat Bragnan denkt",
+        "about": "Terwijl een verzoek wordt verwerkt, zien mensen wat het model bij elke stap denkt, wanneer de provider dat doorgeeft. Het blijft bij het antwoord, ingeklapt. Het kost niets extra: het model denkt evenveel zonder dit.",
+        "value_on": "Aan: mensen zien wat het denkt",
+        "value_off": "Uit: mensen zien alleen wat het zegt en doet"
       },
       "feature_advice": {
         "name": "Advies onder een antwoord",

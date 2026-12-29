@@ -2346,7 +2346,14 @@
       "setting": "Ændr denne grænse for hver anmodning",
       "hintAdmin": "En administrator kan hæve den for hver anmodning i {tab}.",
       "alone": "Lad anmodninger fortsætte af sig selv",
-      "wentOn": "Jeg nåede en grænse for instansen og fortsatte selv: {count} ud af {most}."
+      "wentOn": "Jeg nåede en grænse for instansen og fortsatte selv: {count} ud af {most}.",
+      "info": {
+        "more": "Lige så meget igen, som instansen tillader én anmodning. Den fortsætter fra, hvor den er.",
+        "change": "Vælg, hvor meget denne anmodning må bruge, og hvor længe den må arbejde. Den fortsætter inden for det, du giver den.",
+        "conclude": "Den skriver sin konklusion ud fra det, den har fundet, uden at starte noget nyt.",
+        "setting": "Åbner instansens grænser: hvor mange trin, handlinger og tokens én anmodning må bruge. Det, du ændrer der, gælder for alle.",
+        "alone": "En anmodning, der når en grænse, fortsætter af sig selv i stedet for at vente på dig, op til {most, plural, one {# gang} other {# gange}}. Hver gang må den bruge lige så meget igen, så den kan koste mere. Dette åbner indstillingen: intet ændres, før du vælger."
+      }
     },
     "reports": {
       "title": "Hvad den delte undervejs"
@@ -2371,7 +2378,15 @@
       "researchOff": "Slå dybdegående research fra",
       "researchNotAllowed": "Din rolle inkluderer ikke dybdegående research."
     },
-    "readsPictures": "Skiftede til {model}, som læser billeder"
+    "readsPictures": "Skiftede til {model}, som læser billeder",
+    "work": {
+      "label": "Hvad der blev gjort undervejs",
+      "worked": "Arbejdede i {time}",
+      "working": "Arbejder i {time}",
+      "thought": "Tænker",
+      "more": "Læs det hele",
+      "less": "Vis mindre"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13945,6 +13960,12 @@
         "about": "Folk ændrer en besked, de har sendt, og Bragnan svarer igen derfra. Den første version af samtalen forbliver, og pile under beskeden går fra den ene til den anden. Slået fra kan ingen besked længere ændres; de allerede eksisterende versioner kan stadig læses.",
         "value_on": "Til: folk ændrer de beskeder, de har sendt",
         "value_off": "Fra: en besked forbliver, som den blev sendt"
+      },
+      "feature_thoughts": {
+        "name": "Hvad Bragnan tænker",
+        "about": "Mens en anmodning behandles, ser folk, hvad modellen tænker ved hvert trin, når dens udbyder giver det. Det bliver hos svaret, foldet sammen. Det koster ikke mere: modellen tænker lige så meget uden det.",
+        "value_on": "Til: folk ser, hvad den tænker",
+        "value_off": "Fra: folk ser kun, hvad den siger og gør"
       },
       "feature_advice": {
         "name": "Råd under et svar",

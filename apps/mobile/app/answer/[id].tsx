@@ -25,6 +25,7 @@ import { Sent } from "@/ui/pictures";
 import { Asked } from "@/ui/run/Bubble";
 import { RunHeld, RunNow } from "@/ui/run/RunNow";
 import { RunSteps } from "@/ui/run/RunSteps";
+import { WorkLog } from "@/ui/run/WorkLog";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
@@ -72,6 +73,7 @@ export default function AnswerScreen() {
         )}
         <Sent runId={id} />
         {failed && <Notice tone="danger">{failed}</Notice>}
+        {view && isTerminal(view.phase) && <WorkLog key={id} view={view} done />}
         {!view ? (
           <SkeletonRows />
         ) : !isTerminal(view.phase) ? (
@@ -87,6 +89,7 @@ export default function AnswerScreen() {
             />
             <RunHeld runId={id} view={view} />
             <RunSteps runId={id} stages={stages} steps={view.steps} />
+            <WorkLog key={`${id}-work`} view={view} done={false} />
           </>
         ) : view.text ? (
           <View ref={sheet} collapsable={false} style={[styles.sheet, { backgroundColor: theme.surface }]}>

@@ -6,6 +6,15 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Following what it does
+- **You see what Bragnan does as it does it.** While a request works, its screen shows what the model thinks, a sentence that says what it looks for and
+  why, and each action with what came out of it. Once the answer is there, all of it folds under "Worked for 2 minutes"; press it to read it again.
+  On the web, on the phone and in the terminal. ([Answers](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#while-it-works))
+- **The answer no longer starts, then stops.** A sentence written before an action used to sit in the card of the answer until the end. It now goes with the
+  rest of the work, and the card holds the answer alone.
+- An administrator can turn off what the model thinks, in Administration, Features.
+- When a request reaches one of its limits, each button now says what it does before you press it.
+
 ### Links and sources
 - **Stay on a link of an answer to see where it leads**: the picture, the title, a few words and the true site. Several links one after another are now cards,
   two on a line on a computer, one on a phone. Your server reads the pages: the sites do not know that you read the answer. An administrator can turn it

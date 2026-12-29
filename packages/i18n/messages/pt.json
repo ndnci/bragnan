@@ -2346,7 +2346,14 @@
       "setting": "Alterar este limite para cada pedido",
       "hintAdmin": "Um administrador pode aumentá-lo para cada pedido, em {tab}.",
       "alone": "Deixar os pedidos prosseguirem sozinhos",
-      "wentOn": "Atingi um limite da instância e prossegui sozinho: {count} de {most}."
+      "wentOn": "Atingi um limite da instância e prossegui sozinho: {count} de {most}.",
+      "info": {
+        "more": "Outro tanto quanto a instância permite num pedido. Continua de onde está.",
+        "change": "Escolha quanto este pedido pode gastar e por quanto tempo pode trabalhar. Continua dentro do que lhe der.",
+        "conclude": "Escreve a sua conclusão com base no que encontrou, sem iniciar nada novo.",
+        "setting": "Abre os limites da instância: quantos passos, ações e tokens um pedido pode usar. O que alterar ali vale para todos.",
+        "alone": "Um pedido que atinge um limite continua por conta própria em vez de esperar por si, até {most, plural, one {# vez} other {# vezes}}. De cada vez, pode usar outro tanto, por isso pode custar mais. Isto abre a definição: nada muda até que escolha."
+      }
     },
     "reports": {
       "title": "O que partilhou pelo caminho"
@@ -2371,7 +2378,15 @@
       "researchOff": "Desativar pesquisa aprofundada",
       "researchNotAllowed": "O seu perfil não inclui pesquisa aprofundada."
     },
-    "readsPictures": "Mudança para {model}, que lê imagens"
+    "readsPictures": "Mudança para {model}, que lê imagens",
+    "work": {
+      "label": "O que foi feito no caminho",
+      "worked": "Trabalhou durante {time}",
+      "working": "A trabalhar há {time}",
+      "thought": "Pensa",
+      "more": "Ler tudo",
+      "less": "Mostrar menos"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13945,6 +13960,12 @@
         "about": "As pessoas alteram uma mensagem que enviaram, e o Bragnan responde novamente a partir daí. A primeira versão da conversa permanece, e setas abaixo da mensagem vão de uma para a outra. Desativado, nenhuma mensagem pode mais ser alterada; as versões já existentes ainda podem ser lidas.",
         "value_on": "Ativado: as pessoas alteram as mensagens que enviaram",
         "value_off": "Desativado: uma mensagem permanece como foi enviada"
+      },
+      "feature_thoughts": {
+        "name": "O que Bragnan pensa",
+        "about": "Enquanto um pedido está a ser processado, as pessoas veem o que o modelo pensa a cada passo, quando o fornecedor o permite. Isso fica junto com a resposta, recolhido. Não tem custo adicional: o modelo pensa o mesmo sem isso.",
+        "value_on": "Ativado: as pessoas veem o que ele pensa",
+        "value_off": "Desativado: as pessoas só veem o que ele diz e faz"
       },
       "feature_advice": {
         "name": "Conselhos por baixo de uma resposta",

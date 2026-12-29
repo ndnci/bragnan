@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { picturesUnseen, type PicturesUnseen } from "@bragnan/client/modelTrouble";
 import { readAsks, type ServerAsks } from "@bragnan/client/question";
 import type { PlanStep } from "@bragnan/client/stages";
+import { NO_WORK, withAloud, withPhase, withStep, withThought, type Work } from "@bragnan/client/work";
 import { findPlace, type GuideStep } from "./guide";
 import { LiveSource } from "./liveSource";
 import { CatchUp } from "./catchUp";
@@ -258,6 +259,8 @@ export interface RunView {
   unseen: PicturesUnseen | null;
   /** Places the agent wants to show (the last guide it prepared). */
   guide: { id: string; steps: GuideStep[] } | null;
+  /** What it thought, said and did on the way, and how long it worked (ADR-0236). */
+  work: Work;
 }
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
@@ -294,6 +297,7 @@ export const NOTHING_YET: RunView = {
   routing: null,
   unseen: null,
   guide: null,
+  work: NO_WORK,
 };
 
 /** It waits, for an answer or to be taken up: it writes nothing. */
@@ -381,6 +385,23 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         setPresence("speaking");
       }
     });
+    source.addEventListener("thought.delta", (e) => {
+      const { text = "" } = parse(e as MessageEvent<string>) as { text?: string };
+      if (!text || isWaiting(now)) return;
+      setView((v) => ({ ...v, phase: "running", trouble: null, work: withThought(v.work, text) }));
+      past.end();
+    });
+    source.addEventListener("run.aloud", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as Record<string, unknown>;
+      const said = p.kind === "said";
+      // What was said before some actions is no part of the answer.
+      setView((v) => ({
+        ...v,
+        ...(said ? { text: "", writing: false } : {}),
+        work: withAloud(v.work, p),
+      }));
+      if (said) streamed = false;
+    });
     source.addEventListener("message.created", (e) => {
       const payload = (parse(e as MessageEvent<string>).payload ?? {}) as { content?: string; role?: string };
       // User messages (instructions added while working) do not replace the answer.
@@ -410,7 +431,9 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         subject: null,
       };
       setView((v) =>
-        v.steps.some((s) => s.id === step.id) ? v : { ...v, trouble: null, steps: [...v.steps, step] },
+        v.steps.some((s) => s.id === step.id)
+          ? v
+          : { ...v, trouble: null, steps: [...v.steps, step], work: withStep(v.work, step.id) },
       );
     });
     source.addEventListener("step.updated", (e) => {
@@ -706,7 +729,8 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
       if (steps.length > 0) setView((v) => ({ ...v, guide: { id: p.step_id ?? "", steps } }));
     });
     source.addEventListener("run.status", (e) => {
-      const p = (parse(e as MessageEvent<string>).payload ?? {}) as {
+      const event = parse(e as MessageEvent<string>);
+      const p = (event.payload ?? {}) as {
         status?: RunPhase;
         error?: { code: string; message: string };
         pause_requested?: boolean;
@@ -722,6 +746,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
       setView((v) => ({
         ...v,
         phase,
+        work: withPhase(v.work, phase, event.created_at),
         writing: phase === "running" && v.writing,
         // Going on again: what stopped it is over.
         stopped: phase === "queued" || phase === "running" ? null : v.stopped,

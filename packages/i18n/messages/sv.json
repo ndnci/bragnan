@@ -2346,7 +2346,14 @@
       "setting": "Ändra denna gräns för varje förfrågan",
       "hintAdmin": "En administratör kan höja den för varje förfrågan, i {tab}.",
       "alone": "Låt förfrågningar fortsätta på egen hand",
-      "wentOn": "Jag nådde en gräns för instansen och fortsatte på egen hand: {count} av {most}."
+      "wentOn": "Jag nådde en gräns för instansen och fortsatte på egen hand: {count} av {most}.",
+      "info": {
+        "more": "Lika mycket igen som instansen tillåter för en förfrågan. Den fortsätter där den är.",
+        "change": "Välj hur mycket denna förfrågan får förbruka och hur länge den får arbeta. Den fortsätter inom det du ger den.",
+        "conclude": "Den skriver sin slutsats utifrån det den hittade, utan att starta något nytt.",
+        "setting": "Öppnar instansens gränser: hur många steg, åtgärder och tokens en förfrågan får använda. Det du ändrar där gäller för alla.",
+        "alone": "En förfrågan som når en gräns fortsätter av sig själv i stället för att vänta på dig, upp till {most, plural, one {# gång} other {# gånger}}. Varje gång får den använda lika mycket igen, så den kan kosta mer. Detta öppnar inställningen: inget ändras förrän du väljer."
+      }
     },
     "reports": {
       "title": "Vad den delade på vägen"
@@ -2371,7 +2378,15 @@
       "researchOff": "Stäng av djup forskning",
       "researchNotAllowed": "Din roll inkluderar inte djup forskning."
     },
-    "readsPictures": "Bytte till {model}, som läser bilder"
+    "readsPictures": "Bytte till {model}, som läser bilder",
+    "work": {
+      "label": "Vad som gjordes på vägen",
+      "worked": "Arbetade i {time}",
+      "working": "Arbetar i {time}",
+      "thought": "Tänker",
+      "more": "Läs allt",
+      "less": "Visa mindre"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13945,6 +13960,12 @@
         "about": "Personer ändrar ett meddelande de har skickat, och Bragnan svarar igen från det. Den första versionen av konversationen finns kvar, och pilar under meddelandet går från en till den andra. Stängs av, inget meddelande kan ändras längre; de versioner som redan finns kan fortfarande läsas.",
         "value_on": "På: personer ändrar meddelanden de har skickat",
         "value_off": "Av: ett meddelande förblir som det skickades"
+      },
+      "feature_thoughts": {
+        "name": "Vad Bragnan tänker",
+        "about": "Medan en förfrågan bearbetas ser folk vad modellen tänker vid varje steg, när dess leverantör tillhandahåller det. Det stannar med svaret, ihopfällt. Det kostar inget extra: modellen tänker lika mycket utan det.",
+        "value_on": "På: folk ser vad den tänker",
+        "value_off": "Av: folk ser bara vad den säger och gör"
       },
       "feature_advice": {
         "name": "Råd under ett svar",
