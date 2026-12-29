@@ -754,6 +754,82 @@ async fn an_automation_goes_on_too_then_ends_with_what_it_has() {
 }
 
 #[tokio::test]
+async fn an_automation_goes_past_the_limits_unless_this_is_turned_off() {
+    use bragnan_automations as automations;
+    let w = world(vec![(
+        "m",
+        Box::new(|n, asked| match asked["tools"].as_array() {
+            Some(_) => Call(
+                "remember",
+                json!({ "content": format!("Fact number {n}"), "layer": "semantic", "user_stated": true }),
+            ),
+            None => Say(""),
+        }),
+    )])
+    .await;
+    w.provider("m").await;
+    // The person's own requests never go on by themselves.
+    w.goes_on(0).await;
+    bragnan_db::sqlx::query("UPDATE users SET locale = 'fr' WHERE id = $1")
+        .bind(w.me.user_id)
+        .execute(w.db.system())
+        .await
+        .unwrap();
+    let once = Reliability {
+        limits: bragnan_core::config::RequestLimits {
+            go_on_alone: 1,
+            ..bragnan_core::config::RequestLimits::DEFAULT
+        },
+        ..FIVE
+    };
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let d: automations::Definition = serde_json::from_value(json!({
+        "name": "Morning watch", "trigger": "webhook", "action": "agent_run",
+        "action_config": { "prompt": "What is said of us?" },
+    }))
+    .unwrap();
+    let a = automations::create(&mut tx, &d, false, time::OffsetDateTime::now_utc())
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    let started = async |text: &str| {
+        let job = run_job(&w.db, w.me, text).await;
+        bragnan_db::sqlx::query("UPDATE runs SET trigger = 'automation', automation_id = $2 WHERE id = $1")
+            .bind(job.run_id)
+            .bind(a.id)
+            .execute(w.db.system())
+            .await
+            .unwrap();
+        w.execute(&job, once, &CancellationToken::new()).await;
+        w.get(job.run_id).await
+    };
+
+    let r = started("remember all of this").await;
+    assert_eq!((r.status.as_str(), r.went_on), ("queued", 1));
+    // As often as the instance allows, and no more.
+    let r = w.again(&r, once).await;
+    assert_eq!(
+        (r.status.as_str(), r.stop_reason.as_deref()),
+        ("succeeded", Some("max_steps"))
+    );
+    // The model said nothing: it is said for it, in the language of the person.
+    assert_eq!(
+        w.answer(&r).await,
+        bragnan_notify::text::texts("fr")
+            .stopped
+            .why("max_steps")
+            .unwrap()
+    );
+
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    automations::set_past_limits(&mut tx, a.id, false).await.unwrap();
+    tx.commit().await.unwrap();
+    let r = started("remember all of that").await;
+    assert_eq!((r.status.as_str(), r.went_on), ("succeeded", 0));
+    assert_eq!(r.stop_reason.as_deref(), Some("max_steps"));
+}
+
+#[tokio::test]
 async fn going_on_never_passes_the_time_the_person_gave() {
     let w = world(vec![("m", Box::new(|_, _| Say("Done in time.")))]).await;
     w.provider("m").await;

@@ -53,6 +53,9 @@ pub struct New<'a> {
     pub dedup_key: Option<String>,
 }
 
+/// The longest text of a message, in characters.
+const MAX_BODY: usize = 2000;
+
 pub(crate) fn clip(s: &str, max: usize) -> String {
     if s.chars().count() <= max {
         return s.to_string();
@@ -60,6 +63,41 @@ pub(crate) fn clip(s: &str, max: usize) -> String {
     let mut out: String = s.chars().take(max.saturating_sub(1)).collect();
     out.push('…');
     out
+}
+
+/// The kinds whose text the assistant or one of its programs writes, in Markdown like its answers: it is shown
+/// as it is meant wherever marks can be shown, and without them elsewhere. The text of an app stays as it is.
+const WRITTEN: &[&str] = &[
+    "automation.notice",
+    "automation.proposal",
+    "automation.result",
+    "call.over",
+    "goal.paused",
+    "goal.reached",
+    "reminder.due",
+    "skill.learned",
+    "task.worked",
+];
+
+/// Whether the text of this kind of message is Markdown.
+pub fn is_markdown(kind: &str) -> bool {
+    WRITTEN.contains(&kind)
+}
+
+/// The text of a message without any mark, for what shows none: a push, an email, a line of a list.
+/// `addresses`: a link keeps its address, after its words.
+pub fn plain(kind: &str, body: &str, addresses: bool) -> String {
+    if !is_markdown(kind) {
+        return body.to_owned();
+    }
+    let rich = bragnan_channels::format::rich(body);
+    if addresses { rich.words() } else { rich.text }
+}
+
+/// A text with its last words always there, however long it is: what is cut is before them.
+pub fn ending_with(text: &str, last: &str) -> String {
+    let room = MAX_BODY.saturating_sub(last.chars().count() + 2);
+    format!("{}\n\n{last}", clip(text.trim(), room))
 }
 
 pub(crate) fn valid_kind(kind: &str) -> bool {
@@ -95,7 +133,7 @@ pub async fn notify(tx: &mut Tx, n: New<'_>) -> Result<Option<Uuid>, Error> {
         .bind(n.user_id)
         .bind(n.kind)
         .bind(clip(n.title.trim(), 300))
-        .bind(n.body.as_deref().map(|b| clip(b.trim(), 2000)))
+        .bind(n.body.as_deref().map(|b| clip(b.trim(), MAX_BODY)))
         .bind(&n.subject)
         .bind(n.priority)
         .bind(n.group_key.as_deref().map(|g| clip(g, 200)))
@@ -121,7 +159,7 @@ where
     .bind(n.user_id)
     .bind(n.kind)
     .bind(clip(n.title.trim(), 300))
-    .bind(n.body.as_deref().map(|b| clip(b.trim(), 2000)))
+    .bind(n.body.as_deref().map(|b| clip(b.trim(), MAX_BODY)))
     .bind(&n.subject)
     .bind(n.priority)
     .bind(n.group_key.as_deref().map(|g| clip(g, 200)))
@@ -137,6 +175,9 @@ pub struct Notification {
     pub kind: String,
     pub title: String,
     pub body: Option<String>,
+    /// The text is Markdown, as the assistant writes; otherwise it is shown as it is.
+    #[sqlx(default)]
+    pub markdown: bool,
     #[schema(value_type = Object)]
     pub subject: Value,
     pub priority: Priority,
@@ -167,7 +208,7 @@ pub struct InboxFilter {
 
 /// The caller's notifications, newest first.
 pub async fn list(tx: &mut Tx, f: &InboxFilter) -> Result<Vec<Notification>, Error> {
-    sqlx::query_as(
+    let mut all: Vec<Notification> = sqlx::query_as(
         "SELECT id, kind, title, body, subject, priority, group_key, subject_id, read_at,
                 next_reminder_at, reminders, settled, created_at
            FROM notifications
@@ -182,7 +223,11 @@ pub async fn list(tx: &mut Tx, f: &InboxFilter) -> Result<Vec<Notification>, Err
     .bind(f.subject_id)
     .fetch_all(&mut **tx)
     .await
-    .map_err(db_err)
+    .map_err(db_err)?;
+    for n in &mut all {
+        n.markdown = is_markdown(&n.kind);
+    }
+    Ok(all)
 }
 
 pub async fn unread_count(tx: &mut Tx) -> Result<i64, Error> {

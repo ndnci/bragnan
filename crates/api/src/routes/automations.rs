@@ -170,6 +170,28 @@ pub async fn set_paused(
     Ok(Json(a))
 }
 
+#[derive(Deserialize, ToSchema)]
+pub struct SetPastLimits {
+    pub past_limits: bool,
+}
+
+/// Whether its requests go on past the limits the instance sets for one request, as often as the administrators
+/// allow. The budgets still stop them.
+#[utoipa::path(put, operation_id = "setAutomationPastLimits", path = "/api/v1/automations/{id}/past-limits",
+    tag = "automations", params(("id" = Uuid, Path)), request_body = SetPastLimits,
+    responses((status = 200, body = Automation), (status = 404, body = Problem)))]
+pub async fn set_past_limits(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<SetPastLimits>,
+) -> ApiResult<Json<Automation>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = automations::set_past_limits(&mut tx, id, req.past_limits).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(a))
+}
+
 /// The longest message about an automation.
 const ASKED: usize = 4_000;
 

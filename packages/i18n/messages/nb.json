@@ -2154,7 +2154,9 @@
         "comment_about": "Om disse ordene",
         "comment": "Kommentar",
         "comment_answered": "Svarer på denne kommentaren",
-        "comment_settled": "Marker som avsluttet"
+        "comment_settled": "Marker som avsluttet",
+        "past_limits_on": "Går forbi grensene for én forespørsel",
+        "past_limits_off": "Stopper ved grensene for én forespørsel"
       },
       "oneByOne": "Svar én etter én",
       "together": "Svar alle på én gang ({count})",
@@ -2381,7 +2383,8 @@
       "no_progress": "Flere handlinger på rad mislyktes, så jeg stoppet.",
       "time_limit": "Jeg stoppet ved tiden for denne forespørselen.",
       "request_budget": "Jeg stoppet ved budsjettet for denne forespørselen.",
-      "cost_unknown": "Jeg stoppet: denne forespørselen har et budsjett, og hva modellen koster er ikke kjent."
+      "cost_unknown": "Jeg stoppet: denne forespørselen har et budsjett, og hva modellen koster er ikke kjent.",
+      "spending_limit": "Jeg stoppet før jeg gikk over en kostnadsgrense."
     },
     "goOn": "Fortsett",
     "goOnLabel": "Måter å fortsette på",
@@ -3386,7 +3389,7 @@
     "title": "Når en forespørsel når en grense",
     "about": "Instansen begrenser hva én forespørsel kan bruke: trinn, handlinger, tokens og tid. Ved en grense venter en forespørsel på deg med det den fant. Den kan også gå videre av seg selv, slik at langt arbeid avsluttes uten deg.",
     "label": "La en forespørsel gå videre av seg selv",
-    "help": "Hver gang kan den bruke like mye igjen, så det kan koste mer. Budsjettene stopper det fortsatt, og det samme gjør tiden du ga den. Etter siste gang venter den på deg; en automatisering avsluttes med det den har.",
+    "help": "Hver gang kan den bruke like mye igjen, så det kan koste mer. Budsjettene stopper den fortsatt, og det gjør også tiden du ga den. Etter siste gang venter den på deg; en automatisering avsluttes med det den har. En automatisering og morgenbriefen har hvert sitt valg, i innstillingene sine.",
     "off": "Nei, den venter på meg",
     "times": "{count, plural, one {Én gang per forespørsel} other {Opptil # ganger per forespørsel}}",
     "capped": "En administrator tillater {count, plural, one {det én gang} other {det # ganger}} på det meste.",
@@ -4537,7 +4540,8 @@
       "stop": "Slutt å minne meg på",
       "stopped": "Ingen flere påminnelser om dette.",
       "start": "Påminn meg igjen"
-    }
+    },
+    "openRequest": "Åpne forespørselen"
   },
   "notificationSettings": {
     "test": "Send en test",
@@ -4825,11 +4829,8 @@
       "title": "Kjøringshistorikk",
       "empty": "Ingen kjøring ennå.",
       "spent": "Denne måneden: {spent} av {budget}",
-      "when": "Når",
       "cause": "Startet av",
-      "status": "Resultat",
       "cost": "Kostnad",
-      "actions": "Handlinger",
       "retry": "Prøv på nytt",
       "cancel": "Avbryt",
       "causes": {
@@ -4889,7 +4890,9 @@
         "nothing": "ingenting nytt",
         "notify": "varslet deg",
         "wake": "vekket Bragnan"
-      }
+      },
+      "openRequest": "Åpne forespørselen",
+      "goPast": "La den gå forbi grensene"
     },
     "byAgentInfo": "Assistenten din opprettet denne automatiseringen. Du kan endre eller slette den som din egen.",
     "pausedInfo": "Den kjører ikke før du slår den på igjen.",
@@ -5108,6 +5111,11 @@
       "offInfo": "{service} er slått av i Min Bragnan, Andre apper: ingenting starter denne automasjonen før den er på igjen.",
       "noAnswer": "Ingen svar fra tjenesten",
       "againInfo": "Bragnan spør igjen, sjeldnere og sjeldnere, og setter deretter automasjonen på pause og varsler deg."
+    },
+    "pastLimits": {
+      "label": "Gå forbi grensene for én forespørsel",
+      "help": "Ved en grense for steg, handlinger, tokens eller tid går den videre av seg selv, {count, plural, one {én gang} other {opptil # ganger}}, i stedet for å stoppe med det den har: ingen er der for å gi den mer. Hver gang kan den bruke like mye igjen, så det kan koste mer. Budsjettene stopper den fortsatt.",
+      "forbidden": "En administrator har bestemt at ingen forespørsel går forbi en grense. Den stopper der, med det den har."
     }
   },
   "files": {
@@ -12974,8 +12982,8 @@
       "confirm_credential": "Sier hvordan en registrering gikk: den nye påloggingen blir i hvelvet ditt hvis det fungerte, og fjernes hvis nettstedet avviste den.",
       "create_automation": "Setter opp noe som skjer uten deg: på en tidsplan, én gang på en dato, når en oppgave opprettes, fullføres eller tildeles, når du skriver bestemte ord til Bragnan, eller når noe skjer i en tjeneste du har koblet til. Den kan deretter spørre Bragnan om noe, legge til en oppgave eller varsle deg. Du godkjenner hver automatisering før den starter.",
       "read_automation": "Leser én av automatiseringene dine: innstillingene, programmet, hvordan de siste kjøringene endte, hva de svarte eller skrev ut, og endringen som venter på svaret ditt. Den endrer ingenting.",
-      "change_automation": "Endrer navnet, forespørselen, tiden eller ordene til en automasjon, enten du bare hører om det som er nytt, eller setter den på pause og slår den på igjen. Du ser hva den var og hva den blir, og godkjenner hver endring før den blir gjort. Den godkjenner aldri et program og godtar aldri en endring som Bragnan foreslår for deg.",
-      "set_morning_brief": "Setter tid og dager for morgenbriefingen, hva den ser på (kalender, oppgaver, påminnelser, e-post, innboksen til Bragnan) og hva du ønsker mer, eller setter den på pause. Det er én per person. Du godkjenner hver endring før den trer i kraft, og hver brief er en forespørsel til modellen din. Den fjerner aldri briefen eller historikken: du gjør det på skjermen.",
+      "change_automation": "Endrer navnet, forespørselen, tiden eller ordene til en automatisering, om du bare hører om det som er nytt, om den går forbi grensene for én forespørsel, eller setter den på pause og slår den på igjen. Du ser hva den var og hva den blir, og godkjenner hver endring før den gjøres. Den godkjenner aldri et program og godtar aldri for deg en endring som Bragnan foreslår.",
+      "set_morning_brief": "Setter tiden og dagene for morgenbriefen din, hva den ser på (kalender, oppgaver, påminnelser, e-post, innboksen til Bragnan), hva du vil ha mer av, og om den går forbi grensene for én forespørsel, eller setter den på pause. Det er én for hver person. Du godkjenner hver endring før den gjelder, og hver brief er en forespørsel til modellen din. Den fjerner aldri briefen din eller historikken dens: det gjør du på skjermen dens.",
       "create_automation_script": "Skriver et lite program som overvåker noe for deg, for eksempel en pris, en lagerbeholdning eller nye jobbtilbud, og kjører av seg selv etter en tidsplan. Det kjører isolert og når bare nettstedene som er oppført. Når det trenger installert programvare, filer som blir liggende eller mer enn ett minutt, kjører det ved siden av verkstedet ditt, som det kan lese og aldri endre. Du leser programmet og godkjenner det før det noen gang kjører.",
       "create_credential": "Forbereder en ny konto på et nettsted: lager et sterkt passord på serveren og holder påloggingen i hvelvet ditt. Modellen ser aldri passordet; den kan bare få det fylt inn på det nettstedet.",
       "create_reminder": "Minner deg på noe på det tidspunktet du gir, én gang eller hver dag, ukedag, uke eller måned. Det kommer under Påminnelser, og på telefonen og chatter når de er tilkoblet.",
@@ -16458,7 +16466,9 @@
       "assistant": "Sender Bragnan det som gikk galt, slik at den retter denne visningen.",
       "other": "Åpner skjermen der dette repareres."
     },
-    "tryBrowser": "Åpner en tom side i denne nettleseren, for å se at den starter og hva nettstedene ser av den."
+    "tryBrowser": "Åpner en tom side i denne nettleseren, for å se at den starter og hva nettstedene ser av den.",
+    "openStopped": "Les alt den fant før den stoppet, og skriv der for å be om resten.",
+    "goPast": "Fra neste kjøring går den videre av seg selv ved en grense i stedet for å stoppe der. Det kan koste mer. Budsjettene stopper den fortsatt."
   },
   "selfCheck": {
     "title": "Kontroller før det svarer",

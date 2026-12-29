@@ -157,6 +157,7 @@ export function withInbox(
     kind,
     title,
     body: null,
+    markdown: false,
     subject: open(subject),
     subject_id,
     group_key: null,

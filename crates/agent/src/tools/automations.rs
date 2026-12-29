@@ -93,6 +93,9 @@ pub(super) fn describe(a: &automations::Automation) -> String {
     if automations::care::only_new(&a.action_config) {
         parts.push("only when something is new".into());
     }
+    if !automations::care::past_limits(&a.action_config) {
+        parts.push("stops at the limits of one request".into());
+    }
     if a.proposal.is_some() {
         parts.push("a change you proposed waits for the user".into());
     }
@@ -340,6 +343,10 @@ static BRIEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "words": {
                 "type": "string", "maxLength": brief::MAX_WORDS,
                 "description": "Something more to ask each time, in the user's words: the weather in a city, some news. Empty removes it."
+            },
+            "past_limits": {
+                "type": "boolean",
+                "description": "Whether it goes on past the limits the instance sets for one request (true at first); the budgets always stop it"
             }
         },
         "additionalProperties": false
@@ -358,6 +365,7 @@ struct Wanted {
     days: Option<Vec<Day>>,
     reads: Option<Vec<Source>>,
     words: Option<String>,
+    past_limits: Option<bool>,
 }
 
 impl Wanted {
@@ -377,6 +385,7 @@ impl Wanted {
                 .or_else(|| there.map(|b| b.reads.clone()))
                 .unwrap_or_else(|| vec![Source::Calendar, Source::Tasks, Source::Reminders, Source::Inbox]),
             words: self.words.or_else(|| there.and_then(|b| b.words.clone())),
+            past_limits: self.past_limits,
         }
     }
 }
@@ -428,7 +437,7 @@ impl Tool for SetBrief {
                     format!(
                         "The morning brief is on: {}. Next one: {}. The user changes it in \
                          [My Bragnan, Morning brief](/account/brief).",
-                        json!({ "time": b.time, "days": b.days, "reads": b.reads, "words": b.words, "timezone": b.timezone }),
+                        json!({ "time": b.time, "days": b.days, "reads": b.reads, "words": b.words, "past_limits": b.past_limits, "timezone": b.timezone }),
                         b.next_at.map(|t| t.to_string()).unwrap_or_default()
                     ),
                     "Set the morning brief.",

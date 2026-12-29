@@ -2927,6 +2927,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations/{id}/past-limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Whether its requests go on past the limits the instance sets for one request, as often as the administrators
+         *     allow. The budgets still stop them.
+         */
+        put: operations["setAutomationPastLimits"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations/{id}/paused": {
         parameters: {
             query?: never;
@@ -13695,7 +13715,8 @@ export interface components {
         AutomationDefinition: {
             action: components["schemas"]["AutomationAction"];
             /**
-             * @description `agent_run`: `{prompt, only_new?}` (`only_new`: nobody is told when nothing is new); `create_task`: `{title, notes?, list_id?, priority?,
+             * @description `agent_run`: `{prompt, only_new?, past_limits?}` (`only_new`: nobody is told when nothing is new; `past_limits`: false
+             *     ends a request at a limit of the instance, instead of going on as often as it allows); `create_task`: `{title, notes?, list_id?, priority?,
              *     due_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);
              *     `notify`: `{title, body?, priority?}`.
              */
@@ -19053,6 +19074,8 @@ export interface components {
             next_at?: string | null;
             /** @description Not paused. */
             on: boolean;
+            /** @description It goes on past the limits the instance sets for one request (the budgets still stop it). */
+            past_limits: boolean;
             reads: components["schemas"]["BriefSource"][];
             time: string;
             timezone: string;
@@ -19264,6 +19287,11 @@ export interface components {
         /** @description What a person chooses. */
         NewMorningBrief: {
             days: components["schemas"]["BriefDay"][];
+            /**
+             * @description It goes on past the limits the instance sets for one request, as often as the administrators allow.
+             *     The budgets still stop it. Left out: as it was, and yes for a new one.
+             */
+            past_limits?: boolean | null;
             reads: components["schemas"]["BriefSource"][];
             /** @description `HH:MM`, in the time zone of the profile. */
             time: string;
@@ -19538,6 +19566,8 @@ export interface components {
             /** Format: uuid */
             id: string;
             kind: string;
+            /** @description The text is Markdown, as the assistant writes; otherwise it is shown as it is. */
+            markdown: boolean;
             /**
              * Format: date-time
              * @description When it is said again, while it waits for a decision (ADR-0224).
@@ -22503,6 +22533,9 @@ export interface components {
             current_password?: string | null;
             new_password: string;
         };
+        SetPastLimits: {
+            past_limits: boolean;
+        };
         SetPaused: {
             paused: boolean;
         };
@@ -23078,7 +23111,7 @@ export interface components {
             key: string;
             /** Format: date-time */
             last_at?: string | null;
-            /** @description The start of the latest message's text, for a preview line. */
+            /** @description The start of the latest message's text, for a preview line: its words, without any mark. */
             last_body?: string | null;
             last_title?: string | null;
             /** @description The automation's name (automation subjects only; themes are named by the interface). */
@@ -32455,6 +32488,39 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAutomationPastLimits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPastLimits"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

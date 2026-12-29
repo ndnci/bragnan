@@ -167,7 +167,8 @@ pub struct Definition {
     #[schema(value_type = Object)]
     pub event_filter: Option<Value>,
     pub action: Action,
-    /// `agent_run`: `{prompt, only_new?}` (`only_new`: nobody is told when nothing is new); `create_task`: `{title, notes?, list_id?, priority?,
+    /// `agent_run`: `{prompt, only_new?, past_limits?}` (`only_new`: nobody is told when nothing is new; `past_limits`: false
+    /// ends a request at a limit of the instance, instead of going on as often as it allows); `create_task`: `{title, notes?, list_id?, priority?,
     /// due_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);
     /// `notify`: `{title, body?, priority?}`.
     #[schema(value_type = Object)]
@@ -360,6 +361,9 @@ fn check_action(errors: &mut Vec<FieldError>, action: Action, cfg: &Value) -> Va
             if care::only_new(cfg) {
                 kept["only_new"] = json!(true);
             }
+            if !care::past_limits(cfg) {
+                kept["past_limits"] = json!(false);
+            }
             kept
         }
         Action::CreateTask => {
@@ -419,7 +423,8 @@ fn check_action(errors: &mut Vec<FieldError>, action: Action, cfg: &Value) -> Va
             }
             json!({ "title": title, "body": body, "priority": priority })
         }
-        // The program and its settings are versions of their own (see [`script`]).
+        // The program and its settings are versions of their own (see [`script`]); it may wake the assistant.
+        Action::Script if !care::past_limits(cfg) => json!({ "past_limits": false }),
         Action::Script => json!({}),
     }
 }
@@ -1110,6 +1115,24 @@ async fn seen(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
 
 /// Pauses: nothing runs, queued runs are cancelled. Resuming computes the next run from now
 /// (missed occurrences while paused are not caught up).
+/// Whether its requests go on past the limits the instance sets for one request ([`care::past_limits`]).
+pub async fn set_past_limits(tx: &mut Tx, id: Uuid, on: bool) -> Result<Automation, Error> {
+    let changed = sqlx::query(
+        "UPDATE automations SET action_config = CASE WHEN $2 THEN action_config - 'past_limits'
+                ELSE action_config || '{\"past_limits\": false}' END, updated_at = now()
+         WHERE id = $1 AND user_id = app_user()",
+    )
+    .bind(id)
+    .bind(on)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if changed.rows_affected() == 0 {
+        return Err(Error::not_found());
+    }
+    get(tx, id).await
+}
+
 pub async fn set_paused(
     tx: &mut Tx,
     id: Uuid,

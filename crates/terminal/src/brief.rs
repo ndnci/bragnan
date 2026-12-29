@@ -16,6 +16,7 @@ pub struct Wanted {
     pub days: Option<Vec<String>>,
     pub reads: Option<Vec<String>>,
     pub words: Option<String>,
+    pub past_limits: Option<bool>,
 }
 
 impl Wanted {
@@ -23,7 +24,8 @@ impl Wanted {
     fn over(self, there: &Value) -> Value {
         let or = |given: Option<Value>, key: &str, first: Value| {
             given.unwrap_or_else(|| {
-                if there.is_null() {
+                // No brief yet, or a server that does not say this one.
+                if there[key].is_null() {
                     first
                 } else {
                     there[key].clone()
@@ -37,6 +39,7 @@ impl Wanted {
             "days": or(self.days.map(upper), "days", json!(["MO", "TU", "WE", "TH", "FR"])),
             "reads": or(self.reads.map(lower), "reads", json!(["calendar", "tasks", "reminders", "inbox"])),
             "words": or(self.words.map(|w| json!(w)), "words", Value::Null),
+            "past_limits": or(self.past_limits.map(|p| json!(p)), "past_limits", json!(true)),
         })
     }
 }
@@ -77,6 +80,9 @@ fn said(brief: &Value) -> String {
     ];
     if let Some(words) = brief["words"].as_str() {
         lines.push(format!("And: {}", clean(words)));
+    }
+    if brief["past_limits"] == false {
+        lines.push("It stops at the limits of one request, with what it has.".to_owned());
     }
     lines.push(if brief["on"] == true {
         format!("Next one: {}", when(brief, "next_at"))
@@ -143,15 +149,16 @@ mod tests {
             days: days.map(|d| d.into_iter().map(str::to_owned).collect()),
             reads: None,
             words: None,
+            past_limits: None,
         };
         let first = wanted(None, Some(vec!["sa", " su"])).over(&Value::Null);
         assert_eq!(first["time"], "07:30");
         assert_eq!(first["days"], json!(["SA", "SU"]));
-        let there = json!({ "time": "06:00", "days": ["MO"], "reads": ["tasks"], "words": "The weather" });
+        let there = json!({ "time": "06:00", "days": ["MO"], "reads": ["tasks"], "words": "The weather", "past_limits": false });
         let changed = wanted(Some("08:15"), None).over(&there);
         assert_eq!(
             changed,
-            json!({ "time": "08:15", "days": ["MO"], "reads": ["tasks"], "words": "The weather" })
+            json!({ "time": "08:15", "days": ["MO"], "reads": ["tasks"], "words": "The weather", "past_limits": false })
         );
     }
 }
