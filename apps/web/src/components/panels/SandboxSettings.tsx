@@ -22,6 +22,7 @@ import { useSizes } from "./localModels/Rating";
 import { OwnBrowserImage, SandboxBrowsers } from "./SandboxBrowsers";
 import { SandboxLimits } from "./SandboxLimits";
 import { Card, PanelSkeleton, useNotify } from "./ui";
+import { saidHere } from "@/lib/errors";
 
 type Feature = keyof SandboxFeatures;
 
@@ -321,6 +322,7 @@ function Sites({ sites, ceiling }: { sites: string[] | null; ceiling: string[] |
       onSuccess: () => notify.saved(),
       onError: (e) => {
         const field = e instanceof ApiError ? e.fields.find((f) => f.field === "sites") : undefined;
+        if (field) saidHere(e, field.field);
         if (field?.code === "too_many") setError(t("tooMany"));
         else if (field) setError(t("invalid"));
         else notify.error(e);

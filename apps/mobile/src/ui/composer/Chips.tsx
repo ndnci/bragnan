@@ -9,6 +9,7 @@ import { useTheme } from "../theme";
 import { asBefore, useCurrency, useModels, useUrgentRule, type Change, type Message } from "./message";
 import type { Pane } from "./More";
 import { Text } from "@/ui/Text";
+import { useRefused } from "../failure";
 
 export function MessageChips({
   message,
@@ -28,6 +29,7 @@ export function MessageChips({
   const format = useFormatter();
   const currency = useCurrency();
   const { choice, active, clear } = useModels(message.model);
+  const say = useRefused();
   const { budgetMicros, minutes, research, thinking, urgent } = message.options;
   // The model was changed since, and cannot think as chosen.
   const lost = thinking && thinkingOff(choice, message.model, thinking);
@@ -69,7 +71,9 @@ export function MessageChips({
           remove={tm("useSettings")}
           onOpen={() => onOpen("model")}
           onRemove={() =>
-            active.kind === "next" ? onChange((m) => ({ ...m, model: null })) : clear.mutate()
+            active.kind === "next"
+              ? onChange((m) => ({ ...m, model: null }))
+              : clear.mutate(undefined, { onError: say })
           }
         />
       )}

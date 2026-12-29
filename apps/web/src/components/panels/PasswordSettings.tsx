@@ -5,7 +5,7 @@ import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { useMe, useSetPassword } from "@/lib/api";
-import { errorMessage, fieldErrors } from "@/lib/errors";
+import { errorMessage, fieldErrors, saidHere } from "@/lib/errors";
 import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Card, useNotify } from "./ui";
@@ -58,6 +58,7 @@ function PasswordForm({ has: initial, onDone }: { has: boolean; onDone: () => vo
   const errs = fieldErrors(set.error, tc);
   // The first password is only accepted shortly after signing in.
   const stale = set.error instanceof ApiError && set.error.status === 403;
+  if (stale) saidHere(set.error);
   const other = set.error && !errs.current_password && !errs.password;
   const submit = (e: FormEvent) => {
     e.preventDefault();

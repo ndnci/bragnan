@@ -7,7 +7,7 @@ import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { confirmAction } from "@/lib/confirm";
-import { errorMessage, fieldErrors } from "@/lib/errors";
+import { errorMessage, fieldErrors, saidHere } from "@/lib/errors";
 import {
   useAddField,
   useTables,
@@ -95,6 +95,7 @@ export function FieldWindow({
     } catch (e) {
       // Some values cannot follow the new kind: they are lost only when the person says so.
       if (!(e instanceof ApiError && e.fields.some((f) => f.code === "would_empty"))) return;
+      saidHere(e);
       const yes = await confirmAction({
         message: t("fields.wouldEmpty", { name: field?.name ?? name }),
         confirmLabel: t("fields.emptyThem"),

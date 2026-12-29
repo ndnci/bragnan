@@ -212,16 +212,47 @@ fn parse_kind(kind: &str, mode: Mode) -> Result<ProviderKind, Error> {
     Ok(k)
 }
 
+/// What a service's documentation shows is often the whole address of one call: its root is before these.
+const CALLS: [&str; 5] = [
+    "/chat/completions",
+    "/completions",
+    "/responses",
+    "/embeddings",
+    "/models",
+];
+
+/// The path the calls start from, without the call itself when the address of one was pasted. `/chat` alone goes only
+/// after a version (`/v1/chat`): elsewhere it may be the root of a service.
+fn root_path(path: &str) -> &str {
+    let path = path.trim_end_matches('/');
+    if let Some(root) = CALLS.iter().find_map(|call| path.strip_suffix(call)) {
+        return root;
+    }
+    match path.strip_suffix("/chat") {
+        Some(root)
+            if root.rsplit('/').next().is_some_and(|v| {
+                v.strip_prefix('v')
+                    .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+            }) =>
+        {
+            root
+        }
+        _ => path,
+    }
+}
+
 fn validate_base_url(kind: ProviderKind, url: Option<&str>) -> Result<Option<String>, Error> {
     match url.map(str::trim).filter(|u| !u.is_empty()) {
         None if kind == ProviderKind::OpenaiCompatible => Err(Error::field("base_url", "required")),
         None => Ok(None),
         Some(_) if !kind.custom_base_url() => Err(Error::field("base_url", "not_allowed")),
         Some(u) => {
-            let parsed = bragnan_net::validate_url(u).map_err(|_| Error::field("base_url", "invalid"))?;
+            let mut parsed = bragnan_net::validate_url(u).map_err(|_| Error::field("base_url", "invalid"))?;
             if parsed.query().is_some() {
                 return Err(Error::field("base_url", "invalid"));
             }
+            let root = root_path(parsed.path()).to_owned();
+            parsed.set_path(&root);
             Ok(Some(parsed.to_string()))
         }
     }
@@ -1203,6 +1234,28 @@ mod tests {
         assert!(
             validate_base_url(ProviderKind::OpenaiCompatible, Some("https://llm.example.com/v1")).is_ok()
         );
+        // The address of a call, as documentations give it, says where the calls start.
+        for (given, kept) in [
+            (
+                "https://llm.example.com/v1/chat/completions",
+                "https://llm.example.com/v1",
+            ),
+            ("https://llm.example.com/v1/chat", "https://llm.example.com/v1"),
+            ("https://llm.example.com/v1/models/", "https://llm.example.com/v1"),
+            ("https://llm.example.com/v1/", "https://llm.example.com/v1"),
+            (
+                "https://llm.example.com/api/chat",
+                "https://llm.example.com/api/chat",
+            ),
+            ("https://llm.example.com", "https://llm.example.com/"),
+        ] {
+            assert_eq!(
+                validate_base_url(ProviderKind::OpenaiCompatible, Some(given))
+                    .unwrap()
+                    .as_deref(),
+                Some(kept)
+            );
+        }
         assert!(parse_kind("fake", Mode::Production).is_err());
         assert!(parse_kind("fake", Mode::Demo).is_ok());
     }
