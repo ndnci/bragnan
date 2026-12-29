@@ -309,7 +309,9 @@
         "comment": "Comment",
         "comment_answered": "Answers this comment",
         "comment_settled": "Marks as settled"
-      }
+      },
+      "inWords": "Say something else",
+      "inWordsAbout": "Write in the message field what you want instead. What waits will not be done, and Bragnan goes on with your message. A message never allows anything: only the button does."
     },
     "question": {
       "title": "{server} asks you something",
@@ -626,6 +628,7 @@
       }
     },
     "steered": "Instruction added. Bragnan will take it into account.",
+    "saidInstead": "Sent. What was waiting will not be done, and Bragnan goes on with your message.",
     "makeApp": {
       "title": "Make an app of this",
       "intro": "This answer becomes an app of yours, to open again whenever you need it.",
@@ -656,6 +659,8 @@
       "stopping": "I’m stopping…",
       "thinking": "Thinking…",
       "success": "Done.",
+      "goOn": "Continue",
+      "goOnLabel": "Ways to go on",
       "queued": "I’m reading your message.",
       "held": "I’m waiting for a place.",
       "doing": "{what}…",
@@ -717,6 +722,8 @@
       "stopping": "Stopping…",
       "steer": "Add to the current request",
       "steerPlaceholder": "Add an instruction while Bragnan works…",
+      "instead": "Send this instead: what waits will not be done",
+      "insteadPlaceholder": "Or say what you want instead…",
       "uploading": "Uploading attachments…",
       "stopReading": "Stop reading aloud",
       "tooLong": "A message takes {max, number} characters at most: shorten it by {over, number}.",
@@ -1980,7 +1987,9 @@
         "comment": "Commentaire",
         "comment_answered": "Répond à ce commentaire",
         "comment_settled": "Marque comme résolu"
-      }
+      },
+      "inWords": "Dites autre chose",
+      "inWordsAbout": "Écrivez dans le champ du message ce que vous voulez à la place. Ce qui est en attente ne sera pas fait, et Bragnan continue avec votre message. Un message n’autorise jamais rien : seul le bouton le fait."
     },
     "question": {
       "title": "{server} vous demande quelque chose",
@@ -2297,6 +2306,7 @@
       }
     },
     "steered": "Instruction ajoutée. Bragnan va en tenir compte.",
+    "saidInstead": "Envoyé. Ce qui était en attente ne sera pas fait, et Bragnan continue avec votre message.",
     "makeApp": {
       "title": "En faire une app",
       "intro": "Cette réponse devient une de vos apps, que vous pouvez rouvrir quand vous en avez besoin.",
@@ -2327,6 +2337,8 @@
       "stopping": "Je m’arrête…",
       "thinking": "Réflexion…",
       "success": "C’est fait.",
+      "goOn": "Continuer",
+      "goOnLabel": "Façons de continuer",
       "queued": "Je lis votre message.",
       "held": "J’attends une place.",
       "doing": "{what}…",
@@ -2388,6 +2400,8 @@
       "stopping": "Arrêt en cours…",
       "steer": "Ajouter à la demande en cours",
       "steerPlaceholder": "Ajoutez une instruction pendant que Bragnan travaille…",
+      "instead": "Envoyer plutôt ceci : ce qui est en attente ne sera pas fait",
+      "insteadPlaceholder": "Ou dites ce que vous voulez à la place…",
       "uploading": "Envoi des pièces jointes…",
       "stopReading": "Arrêter la lecture",
       "tooLong": "Un message contient au plus {max, number} caractères : raccourcissez-le de {over, number}.",
@@ -3651,7 +3665,9 @@
         "comment": "Comentario",
         "comment_answered": "Responde este comentario",
         "comment_settled": "Marcar como resuelto"
-      }
+      },
+      "inWords": "Decir otra cosa",
+      "inWordsAbout": "Escribe en el campo del mensaje lo que quieres en su lugar. Lo que está esperando no se hará, y Bragnan continúa con tu mensaje. Un mensaje nunca permite nada: solo el botón lo hace."
     },
     "question": {
       "title": "{server} te pregunta algo",
@@ -3968,6 +3984,7 @@
       }
     },
     "steered": "Instrucción añadida. Bragnan la tendrá en cuenta.",
+    "saidInstead": "Enviado. Lo que estaba esperando no se hará, y Bragnan continúa con tu mensaje.",
     "makeApp": {
       "title": "Crear una app con esto",
       "intro": "Esta respuesta se convierte en una app tuya, para abrirla de nuevo cuando la necesites.",
@@ -3998,6 +4015,8 @@
       "stopping": "Me estoy deteniendo…",
       "thinking": "Pensando…",
       "success": "Hecho.",
+      "goOn": "Continuar",
+      "goOnLabel": "Formas de continuar",
       "queued": "Estoy leyendo tu mensaje.",
       "held": "Estoy esperando un lugar.",
       "doing": "{what}…",
@@ -4059,6 +4078,8 @@
       "stopping": "Deteniendo…",
       "steer": "Añadir a la solicitud en curso",
       "steerPlaceholder": "Añade una instrucción mientras Bragnan trabaja…",
+      "instead": "Enviar esto en su lugar: lo que está esperando no se hará",
+      "insteadPlaceholder": "O di lo que quieres en su lugar…",
       "uploading": "Subiendo adjuntos…",
       "stopReading": "Dejar de leer en voz alta",
       "tooLong": "Un mensaje admite como máximo {max, number} caracteres: acórtalo en {over, number}.",
@@ -5322,7 +5343,9 @@
         "comment": "Commento",
         "comment_answered": "Risponde a questo commento",
         "comment_settled": "Segna come risolto"
-      }
+      },
+      "inWords": "Scrivi qualcos'altro",
+      "inWordsAbout": "Scrivi nel campo del messaggio cosa vuoi invece. Ciò che è in attesa non verrà fatto, e Bragnan prosegue con il tuo messaggio. Un messaggio non consente mai nulla: solo il pulsante lo fa."
     },
     "question": {
       "title": "{server} ti chiede qualcosa",
@@ -5639,6 +5662,7 @@
       }
     },
     "steered": "Istruzione aggiunta. Bragnan ne terrà conto.",
+    "saidInstead": "Inviato. Ciò che era in attesa non verrà fatto, e Bragnan prosegue con il tuo messaggio.",
     "makeApp": {
       "title": "Farne un'app",
       "intro": "Questa risposta diventa una tua app, da riaprire ogni volta che ti serve.",
@@ -5669,6 +5693,8 @@
       "stopping": "Mi sto fermando…",
       "thinking": "Sto pensando…",
       "success": "Fatto.",
+      "goOn": "Continua",
+      "goOnLabel": "Modi per continuare",
       "queued": "Sto leggendo il tuo messaggio.",
       "held": "Sto aspettando un posto.",
       "doing": "{what}…",
@@ -5730,6 +5756,8 @@
       "stopping": "Mi sto fermando…",
       "steer": "Aggiungi alla richiesta in corso",
       "steerPlaceholder": "Aggiungi un’istruzione mentre Bragnan lavora…",
+      "instead": "Invia invece questo: ciò che è in attesa non verrà fatto",
+      "insteadPlaceholder": "Oppure scrivi cosa vuoi invece…",
       "uploading": "Caricamento degli allegati…",
       "stopReading": "Interrompi la lettura",
       "tooLong": "Un messaggio può contenere al massimo {max, number} caratteri: accorcialo di {over, number}.",
@@ -6993,7 +7021,9 @@
         "comment": "Kommentar",
         "comment_answered": "Beantwortet diesen Kommentar",
         "comment_settled": "Markiert als erledigt"
-      }
+      },
+      "inWords": "Sag etwas anderes",
+      "inWordsAbout": "Schreibe in das Nachrichtenfeld, was du stattdessen möchtest. Was wartet, wird nicht ausgeführt, und Bragnan fährt mit deiner Nachricht fort. Eine Nachricht erlaubt niemals etwas: Nur die Schaltfläche tut das."
     },
     "question": {
       "title": "{server} fragt dich etwas",
@@ -7310,6 +7340,7 @@
       }
     },
     "steered": "Anweisung hinzugefügt. Bragnan berücksichtigt sie.",
+    "saidInstead": "Gesendet. Was gewartet hat, wird nicht ausgeführt, und Bragnan fährt mit deiner Nachricht fort.",
     "makeApp": {
       "title": "Daraus eine App machen",
       "intro": "Diese Antwort wird zu einer deiner Apps, die du jederzeit wieder öffnen kannst, wenn du sie brauchst.",
@@ -7340,6 +7371,8 @@
       "stopping": "Ich stoppe…",
       "thinking": "Denke nach…",
       "success": "Fertig.",
+      "goOn": "Weiter",
+      "goOnLabel": "Möglichkeiten, weiterzumachen",
       "queued": "Ich lese deine Nachricht.",
       "held": "Ich warte auf einen Platz.",
       "doing": "{what}…",
@@ -7401,6 +7434,8 @@
       "stopping": "Stoppen…",
       "steer": "Zur laufenden Anfrage hinzufügen",
       "steerPlaceholder": "Füge eine Anweisung hinzu, während Bragnan arbeitet…",
+      "instead": "Sende stattdessen Folgendes: Was wartet, wird nicht ausgeführt",
+      "insteadPlaceholder": "Oder sag, was du stattdessen möchtest…",
       "uploading": "Anhänge werden hochgeladen…",
       "stopReading": "Vorlesen beenden",
       "tooLong": "Eine Nachricht fasst höchstens {max, number} Zeichen: Kürze sie um {over, number}.",
@@ -8664,7 +8699,9 @@
         "comment": "Opmerking",
         "comment_answered": "Beantwoorden deze opmerking",
         "comment_settled": "Markeren als afgehandeld"
-      }
+      },
+      "inWords": "Zeg iets anders",
+      "inWordsAbout": "Schrijf in het berichtveld wat je in plaats daarvan wilt. Wat wacht, zal niet worden gedaan, en Bragnan gaat verder met je bericht. Een bericht staat nooit iets toe: alleen de knop doet dat."
     },
     "question": {
       "title": "{server} vraagt je iets",
@@ -8981,6 +9018,7 @@
       }
     },
     "steered": "Instructie toegevoegd. Bragnan zal er rekening mee houden.",
+    "saidInstead": "Verzonden. Wat wachtte, zal niet worden gedaan, en Bragnan gaat verder met je bericht.",
     "makeApp": {
       "title": "Hier een app van maken",
       "intro": "Dit antwoord wordt een app van jou, die je weer opent wanneer je hem nodig hebt.",
@@ -9011,6 +9049,8 @@
       "stopping": "Ik ben aan het stoppen…",
       "thinking": "Denkt…",
       "success": "Klaar.",
+      "goOn": "Doorgaan",
+      "goOnLabel": "Manieren om door te gaan",
       "queued": "Ik lees je bericht.",
       "held": "Ik wacht op een plek.",
       "doing": "{what}…",
@@ -9072,6 +9112,8 @@
       "stopping": "Bezig met stoppen…",
       "steer": "Toevoegen aan het huidige verzoek",
       "steerPlaceholder": "Voeg een instructie toe terwijl Bragnan werkt…",
+      "instead": "Stuur dit in plaats daarvan: wat wacht, zal niet worden gedaan",
+      "insteadPlaceholder": "Of zeg wat je in plaats daarvan wilt…",
       "uploading": "Bijlagen uploaden…",
       "stopReading": "Stoppen met voorlezen",
       "tooLong": "Een bericht mag maximaal {max, number} tekens bevatten: verkort het met {over, number}.",
@@ -10335,7 +10377,9 @@
         "comment": "Comentário",
         "comment_answered": "Responde a este comentário",
         "comment_settled": "Marca como resolvido"
-      }
+      },
+      "inWords": "Diga outra coisa",
+      "inWordsAbout": "Escreva no campo de mensagem o que quer em vez disso. O que está à espera não será feito, e Bragnan segue com a sua mensagem. Uma mensagem nunca permite nada: só o botão permite."
     },
     "question": {
       "title": "{server} pergunta algo a você",
@@ -10652,6 +10696,7 @@
       }
     },
     "steered": "Instrução adicionada. O Bragnan terá em conta.",
+    "saidInstead": "Enviado. O que estava à espera não será feito, e Bragnan segue com a sua mensagem.",
     "makeApp": {
       "title": "Criar uma aplicação a partir disto",
       "intro": "Esta resposta torna-se uma aplicação sua, para abrir novamente sempre que precisar.",
@@ -10682,6 +10727,8 @@
       "stopping": "Estou a parar…",
       "thinking": "A pensar…",
       "success": "Feito.",
+      "goOn": "Continuar",
+      "goOnLabel": "Formas de continuar",
       "queued": "Estou a ler a sua mensagem.",
       "held": "Estou à espera de um lugar.",
       "doing": "{what}…",
@@ -10743,6 +10790,8 @@
       "stopping": "A parar…",
       "steer": "Adicionar ao pedido atual",
       "steerPlaceholder": "Adicione uma instrução enquanto Bragnan trabalha…",
+      "instead": "Enviar isto em vez disso: o que está à espera não será feito",
+      "insteadPlaceholder": "Ou diga o que quer em vez disso…",
       "uploading": "A enviar anexos…",
       "stopReading": "Parar leitura em voz alta",
       "tooLong": "Uma mensagem tem no máximo {max, number} caracteres: encurte-a em {over, number}.",
@@ -12006,7 +12055,9 @@
         "comment": "Kommentar",
         "comment_answered": "Besvarar denna kommentar",
         "comment_settled": "Markera som avklarad"
-      }
+      },
+      "inWords": "Säg något annat",
+      "inWordsAbout": "Skriv i meddelandefältet vad du vill i stället. Det som väntar kommer inte att göras, och Bragnan går vidare med ditt meddelande. Ett meddelande tillåter aldrig något: bara knappen gör det."
     },
     "question": {
       "title": "{server} frågar dig något",
@@ -12323,6 +12374,7 @@
       }
     },
     "steered": "Instruktion tillagd. Bragnan kommer att ta hänsyn till den.",
+    "saidInstead": "Skickat. Det som väntade kommer inte att göras, och Bragnan går vidare med ditt meddelande.",
     "makeApp": {
       "title": "Gör en app av det här",
       "intro": "Det här svaret blir en egen app, som du öppnar igen när du behöver den.",
@@ -12353,6 +12405,8 @@
       "stopping": "Jag stoppar…",
       "thinking": "Tänker…",
       "success": "Klar.",
+      "goOn": "Fortsätt",
+      "goOnLabel": "Sätt att fortsätta",
       "queued": "Jag läser ditt meddelande.",
       "held": "Jag väntar på en plats.",
       "doing": "{what}…",
@@ -12414,6 +12468,8 @@
       "stopping": "Stoppar…",
       "steer": "Lägg till i den aktuella förfrågan",
       "steerPlaceholder": "Lägg till en instruktion medan Bragnan arbetar…",
+      "instead": "Skicka detta i stället: det som väntar kommer inte att göras",
+      "insteadPlaceholder": "Eller säg vad du vill i stället…",
       "uploading": "Laddar upp bilagor…",
       "stopReading": "Sluta läsa högt",
       "tooLong": "Ett meddelande kan ha högst {max, number} tecken: förkorta det med {over, number}.",
@@ -13677,7 +13733,9 @@
         "comment": "Kommentar",
         "comment_answered": "Besvarer denne kommentar",
         "comment_settled": "Marker som afsluttet"
-      }
+      },
+      "inWords": "Sig noget andet",
+      "inWordsAbout": "Skriv i beskedfeltet, hvad du vil i stedet. Det, der venter, vil ikke blive gjort, og Bragnan går videre med din besked. En besked tillader aldrig noget: kun knappen gør."
     },
     "question": {
       "title": "{server} spørger dig om noget",
@@ -13994,6 +14052,7 @@
       }
     },
     "steered": "Instruktion tilføjet. Bragnan tager det i betragtning.",
+    "saidInstead": "Sendt. Det, der ventede, vil ikke blive gjort, og Bragnan går videre med din besked.",
     "makeApp": {
       "title": "Lav en app af dette",
       "intro": "Dette svar bliver en af dine apps, som du kan åbne igen, når du har brug for den.",
@@ -14024,6 +14083,8 @@
       "stopping": "Jeg stopper…",
       "thinking": "Tænker…",
       "success": "Udført.",
+      "goOn": "Fortsæt",
+      "goOnLabel": "Måder at fortsætte på",
       "queued": "Jeg læser din besked.",
       "held": "Jeg venter på en plads.",
       "doing": "{what}…",
@@ -14085,6 +14146,8 @@
       "stopping": "Stopper…",
       "steer": "Tilføj til den aktuelle anmodning",
       "steerPlaceholder": "Tilføj en instruktion mens Bragnan arbejder…",
+      "instead": "Send dette i stedet: det, der venter, vil ikke blive gjort",
+      "insteadPlaceholder": "Eller sig, hvad du vil i stedet…",
       "uploading": "Uploader vedhæftede filer…",
       "stopReading": "Stop oplæsning",
       "tooLong": "En besked kan højst være på {max, number} tegn: forkort den med {over, number}.",
@@ -15348,7 +15411,9 @@
         "comment": "Kommentar",
         "comment_answered": "Svarer på denne kommentaren",
         "comment_settled": "Marker som avsluttet"
-      }
+      },
+      "inWords": "Si noe annet",
+      "inWordsAbout": "Skriv i meldingsfeltet hva du vil i stedet. Det som venter, vil ikke bli gjort, og Bragnan går videre med meldingen din. En melding tillater aldri noe: bare knappen gjør det."
     },
     "question": {
       "title": "{server} spør deg om noe",
@@ -15665,6 +15730,7 @@
       }
     },
     "steered": "Instruksjon lagt til. Bragnan vil ta hensyn til den.",
+    "saidInstead": "Sendt. Det som ventet, vil ikke bli gjort, og Bragnan går videre med meldingen din.",
     "makeApp": {
       "title": "Lag en app av dette",
       "intro": "Dette svaret blir en av appene dine, som du kan åpne igjen når du trenger den.",
@@ -15695,6 +15761,8 @@
       "stopping": "Jeg stopper…",
       "thinking": "Tenker…",
       "success": "Utført.",
+      "goOn": "Fortsett",
+      "goOnLabel": "Måter å fortsette på",
       "queued": "Jeg leser meldingen din.",
       "held": "Jeg venter på en plass.",
       "doing": "{what}…",
@@ -15756,6 +15824,8 @@
       "stopping": "Stopper…",
       "steer": "Legg til i gjeldende forespørsel",
       "steerPlaceholder": "Legg til en instruksjon mens Bragnan jobber…",
+      "instead": "Send dette i stedet: det som venter, vil ikke bli gjort",
+      "insteadPlaceholder": "Eller si hva du vil i stedet…",
       "uploading": "Laster opp vedlegg…",
       "stopReading": "Stopp høytlesing",
       "tooLong": "En melding kan ha maks {max, number} tegn: forkort den med {over, number}.",
@@ -17019,7 +17089,9 @@
         "comment": "Kommentti",
         "comment_answered": "Vastaa tähän kommenttiin",
         "comment_settled": "Merkitse käsitellyksi"
-      }
+      },
+      "inWords": "Sano jotain muuta",
+      "inWordsAbout": "Kirjoita viestikenttään, mitä haluat sen sijaan. Odottavaa ei tehdä, ja Bragnan jatkaa viestilläsi. Viesti ei koskaan salli mitään: vain painike sallii."
     },
     "question": {
       "title": "{server} kysyy sinulta jotain",
@@ -17336,6 +17408,7 @@
       }
     },
     "steered": "Ohje lisätty. Bragnan ottaa sen huomioon.",
+    "saidInstead": "Lähetetty. Odottavaa ei tehdä, ja Bragnan jatkaa viestilläsi.",
     "makeApp": {
       "title": "Tee tästä sovellus",
       "intro": "Tästä vastauksesta tulee sinun sovelluksesi, jonka voit avata uudelleen aina kun tarvitset sitä.",
@@ -17366,6 +17439,8 @@
       "stopping": "Pysähdyn…",
       "thinking": "Ajattelee…",
       "success": "Valmis.",
+      "goOn": "Jatka",
+      "goOnLabel": "Tapoja jatkaa",
       "queued": "Luen viestiäsi.",
       "held": "Odotan paikkaa.",
       "doing": "{what}…",
@@ -17427,6 +17502,8 @@
       "stopping": "Pysäytetään…",
       "steer": "Lisää nykyiseen pyyntöön",
       "steerPlaceholder": "Lisää ohje Bragnanin työskennellessä…",
+      "instead": "Lähetä tämä sen sijaan: odottavaa ei tehdä",
+      "insteadPlaceholder": "Tai sano, mitä haluat sen sijaan…",
       "uploading": "Ladataan liitteitä…",
       "stopReading": "Lopeta ääneen lukeminen",
       "tooLong": "Viesti voi olla enintään {max, number} merkkiä: lyhennä sitä {over, number} merkillä.",
@@ -18690,7 +18767,9 @@
         "comment": "评论",
         "comment_answered": "回答此评论",
         "comment_settled": "标记为已解决"
-      }
+      },
+      "inWords": "说点别的",
+      "inWordsAbout": "请在消息栏中写明您希望改为做什么。等待中的事项将不会执行，Bragnan 会继续处理您的消息。消息本身从不授权任何操作：只有按钮才能授权。"
     },
     "question": {
       "title": "{server} 向您询问某事",
@@ -19007,6 +19086,7 @@
       }
     },
     "steered": "已添加指令。Bragnan 将予以考虑。",
+    "saidInstead": "已发送。等待中的事项将不会执行，Bragnan 会继续处理您的消息。",
     "makeApp": {
       "title": "将其制作成应用",
       "intro": "此回答将成为您的应用，需要时可随时再次打开。",
@@ -19037,6 +19117,8 @@
       "stopping": "我正在停止…",
       "thinking": "思考中…",
       "success": "完成。",
+      "goOn": "继续",
+      "goOnLabel": "继续的方式",
       "queued": "我正在读取您的消息。",
       "held": "我在等空位。",
       "doing": "{what}…",
@@ -19098,6 +19180,8 @@
       "stopping": "正在停止…",
       "steer": "添加到当前请求",
       "steerPlaceholder": "在Bragnan工作时添加指令……",
+      "instead": "改为发送：等待中的事项将不会执行",
+      "insteadPlaceholder": "或者说明您想改为做什么…",
       "uploading": "正在上传附件……",
       "stopReading": "停止朗读",
       "tooLong": "消息最多只能有 {max, number} 个字符：请缩短 {over, number} 个字符。",
@@ -20361,7 +20445,9 @@
         "comment": "コメント",
         "comment_answered": "このコメントに回答",
         "comment_settled": "解決済みにする"
-      }
+      },
+      "inWords": "別のことを言ってください",
+      "inWordsAbout": "代わりにしたいことをメッセージ欄に書いてください。待機中のものは実行されず、Bragnanはあなたのメッセージで続行します。メッセージは決して何も許可しません。許可するのはボタンだけです。"
     },
     "question": {
       "title": "{server} から質問があります",
@@ -20678,6 +20764,7 @@
       }
     },
     "steered": "指示が追加されました。Bragnan が考慮します。",
+    "saidInstead": "送信しました。待機中のものは実行されず、Bragnanはあなたのメッセージで続行します。",
     "makeApp": {
       "title": "これをアプリにする",
       "intro": "この回答があなたのアプリになり、必要なときにいつでも開けます。",
@@ -20708,6 +20795,8 @@
       "stopping": "停止しています…",
       "thinking": "考え中…",
       "success": "完了しました。",
+      "goOn": "続行",
+      "goOnLabel": "続行方法",
       "queued": "メッセージを読み込んでいます。",
       "held": "空きを待っています。",
       "doing": "{what}…",
@@ -20769,6 +20858,8 @@
       "stopping": "停止中…",
       "steer": "現在のリクエストに追加",
       "steerPlaceholder": "Bragnanが作業中に指示を追加…",
+      "instead": "代わりにこれを送信してください：待機中のものは実行されません",
+      "insteadPlaceholder": "または、代わりにしたいことを入力…",
       "uploading": "添付ファイルをアップロード中…",
       "stopReading": "読み上げを停止",
       "tooLong": "メッセージは最大{max, number}文字までです。{over, number}文字短くしてください。",
@@ -22032,7 +22123,9 @@
         "comment": "댓글",
         "comment_answered": "이 댓글에 답변",
         "comment_settled": "해결로 표시"
-      }
+      },
+      "inWords": "다른 말을 하세요",
+      "inWordsAbout": "메시지 필드에 대신 원하는 내용을 적으세요. 기다리던 일은 실행되지 않으며, Bragnan이 당신의 메시지로 계속 진행합니다. 메시지로는 아무것도 허용되지 않습니다. 오직 버튼만이 허용합니다."
     },
     "question": {
       "title": "{server}이(가) 당신에게 묻습니다",
@@ -22349,6 +22442,7 @@
       }
     },
     "steered": "지시가 추가되었습니다. Bragnan이 이를 고려할 것입니다.",
+    "saidInstead": "보냈습니다. 기다리던 일은 실행되지 않으며, Bragnan이 당신의 메시지로 계속 진행합니다.",
     "makeApp": {
       "title": "이것으로 앱 만들기",
       "intro": "이 답변이 내 앱이 되어 필요할 때마다 다시 열 수 있습니다.",
@@ -22379,6 +22473,8 @@
       "stopping": "중지 중입니다…",
       "thinking": "생각 중…",
       "success": "완료했습니다.",
+      "goOn": "계속",
+      "goOnLabel": "계속하는 방법",
       "queued": "메시지를 읽는 중입니다.",
       "held": "빈자리를 기다리고 있습니다.",
       "doing": "{what}…",
@@ -22440,6 +22536,8 @@
       "stopping": "중지 중…",
       "steer": "현재 요청에 추가",
       "steerPlaceholder": "Bragnan이 작업하는 동안 지침 추가...",
+      "instead": "대신 이것을 보내세요: 기다리던 일은 실행되지 않습니다",
+      "insteadPlaceholder": "또는 대신 원하는 것을 말하세요…",
       "uploading": "첨부 파일 업로드 중...",
       "stopReading": "소리내어 읽기 중지",
       "tooLong": "메시지는 최대 {max, number}자까지 입력 가능합니다. {over, number}자를 줄이세요.",
@@ -23703,7 +23801,9 @@
         "comment": "تعليق",
         "comment_answered": "إجابة على هذا التعليق",
         "comment_settled": "وضع علامة كمُسوّى"
-      }
+      },
+      "inWords": "قول شيء آخر",
+      "inWordsAbout": "اكتب في حقل الرسالة ما تريده بدلاً من ذلك. ما ينتظر لن يُنفَّذ، ويمضي Bragnan برسالتك. الرسالة لا تسمح بأي شيء أبدًا: الزر وحده هو من يسمح."
     },
     "question": {
       "title": "{server} يسألك شيئًا",
@@ -24020,6 +24120,7 @@
       }
     },
     "steered": "تمت إضافة التعليمات. سيراعيها Bragnan.",
+    "saidInstead": "تم الإرسال. ما كان ينتظر لن يُنفَّذ، ويمضي Bragnan برسالتك.",
     "makeApp": {
       "title": "إنشاء تطبيق من هذا",
       "intro": "تصبح هذه الإجابة تطبيقًا خاصًا بك، لتفتحه مرة أخرى كلما احتجت إليه.",
@@ -24050,6 +24151,8 @@
       "stopping": "أنا أتوقف…",
       "thinking": "جارٍ التفكير…",
       "success": "تم.",
+      "goOn": "متابعة",
+      "goOnLabel": "طرق المتابعة",
       "queued": "أقرأ رسالتك.",
       "held": "أنتظر مكانًا شاغرًا.",
       "doing": "{what}…",
@@ -24111,6 +24214,8 @@
       "stopping": "جارٍ الإيقاف…",
       "steer": "أضف إلى الطلب الحالي",
       "steerPlaceholder": "أضف تعليمات أثناء عمل Bragnan…",
+      "instead": "إرسال هذا بدلاً من ذلك: ما ينتظر لن يُنفَّذ",
+      "insteadPlaceholder": "أو قل ما تريده بدلاً من ذلك…",
       "uploading": "جارٍ رفع المرفقات…",
       "stopReading": "إيقاف القراءة بصوت عالٍ",
       "tooLong": "الرسالة تأخذ {max, number} حرفًا كحد أقصى: قم بتقصيرها بمقدار {over, number}.",
@@ -25374,7 +25479,9 @@
         "comment": "टिप्पणी",
         "comment_answered": "इस टिप्पणी का उत्तर देता है",
         "comment_settled": "निपटाए गए के रूप में चिह्नित करें"
-      }
+      },
+      "inWords": "कुछ और कहें",
+      "inWordsAbout": "संदेश फ़ील्ड में लिखें कि आप इसके बजाय क्या चाहते हैं। जो प्रतीक्षा में है वह नहीं किया जाएगा, और Bragnan आपके संदेश के साथ आगे बढ़ता है। एक संदेश कभी किसी चीज़ की अनुमति नहीं देता: केवल बटन ही अनुमति देता है।"
     },
     "question": {
       "title": "{server} आपसे कुछ पूछता है",
@@ -25691,6 +25798,7 @@
       }
     },
     "steered": "निर्देश जोड़ा गया। Bragnan इसे ध्यान में रखेगा।",
+    "saidInstead": "भेज दिया गया। जो प्रतीक्षा में था वह नहीं किया जाएगा, और Bragnan आपके संदेश के साथ आगे बढ़ता है।",
     "makeApp": {
       "title": "इससे ऐप बनाएँ",
       "intro": "यह उत्तर आपका अपना ऐप बन जाता है, जिसे ज़रूरत पड़ने पर फिर से खोल सकते हैं।",
@@ -25721,6 +25829,8 @@
       "stopping": "मैं रुक रहा हूँ…",
       "thinking": "सोच रहा है…",
       "success": "हो गया।",
+      "goOn": "जारी रखें",
+      "goOnLabel": "जारी रखने के तरीके",
       "queued": "मैं आपका संदेश पढ़ रहा हूँ।",
       "held": "मुझे खाली जगह का इंतज़ार है।",
       "doing": "{what}…",
@@ -25782,6 +25892,8 @@
       "stopping": "रुक रहा है…",
       "steer": "वर्तमान अनुरोध में जोड़ें",
       "steerPlaceholder": "Bragnan के काम करते समय एक निर्देश जोड़ें…",
+      "instead": "इसके बजाय यह भेजें: जो प्रतीक्षा में है वह नहीं किया जाएगा",
+      "insteadPlaceholder": "या बताएं कि आप इसके बजाय क्या चाहते हैं…",
       "uploading": "अटैचमेंट अपलोड हो रहे हैं…",
       "stopReading": "ज़ोर से पढ़ना बंद करें",
       "tooLong": "एक संदेश अधिकतम {max, number} अक्षर ले सकता है: इसे {over, number} अक्षरों से छोटा करें।",
@@ -27045,7 +27157,9 @@
         "comment": "Şərh",
         "comment_answered": "Bu şərhə cavab verir",
         "comment_settled": "Həll olunmuş kimi qeyd edir"
-      }
+      },
+      "inWords": "Başqa bir şey söyləyin",
+      "inWordsAbout": "Mesaj sahəsinə əvəzinə nə istədiyinizi yazın. Gözləyən yerinə yetirilməyəcək və Bragnan sizin mesajınızla davam edir. Mesaj heç vaxt heç nəyə icazə vermir: yalnız düymə icazə verir."
     },
     "question": {
       "title": "{server} sizdən bir şey soruşur",
@@ -27362,6 +27476,7 @@
       }
     },
     "steered": "Təlimat əlavə edildi. Bragnan bunu nəzərə alacaq.",
+    "saidInstead": "Göndərildi. Gözləyən yerinə yetirilməyəcək və Bragnan sizin mesajınızla davam edir.",
     "makeApp": {
       "title": "Bundan tətbiq yarat",
       "intro": "Bu cavab sizin tətbiqiniz olur, nə vaxt lazım olsa, yenidən aça bilərsiniz.",
@@ -27392,6 +27507,8 @@
       "stopping": "Dayandırıram…",
       "thinking": "Düşünür…",
       "success": "Tamamlandı.",
+      "goOn": "Davam et",
+      "goOnLabel": "Davam etmə yolları",
       "queued": "Mesajınızı oxuyuram.",
       "held": "Mən bir yer gözləyirəm.",
       "doing": "{what}…",
@@ -27453,6 +27570,8 @@
       "stopping": "Dayandırılır…",
       "steer": "Cari sorğuya əlavə edin",
       "steerPlaceholder": "Bragnan işləyərkən təlimat əlavə edin…",
+      "instead": "Bunun əvəzinə bunu göndərin: gözləyən yerinə yetirilməyəcək",
+      "insteadPlaceholder": "Və ya əvəzinə nə istədiyinizi yazın…",
       "uploading": "Əlavələr yüklənir…",
       "stopReading": "Səslə oxumağı dayandır",
       "tooLong": "Mesaj ən çox {max, number} simvol ola bilər: onu {over, number} simvol qısaldın.",
@@ -28716,7 +28835,9 @@
         "comment": "Մեկնաբանություն",
         "comment_answered": "Պատասխանում է այս մեկնաբանությանը",
         "comment_settled": "Նշում է որպես լուծված"
-      }
+      },
+      "inWords": "Ասեք այլ բան",
+      "inWordsAbout": "Հաղորդագրության դաշտում գրեք, թե փոխարենը ինչ եք ուզում։ Այն, ինչ սպասում է, չի կատարվի, և Bragnan-ը շարունակում է ձեր հաղորդագրությամբ։ Հաղորդագրությունը երբեք ոչինչ չի թույլատրում՝ միայն կոճակն է դա անում։"
     },
     "question": {
       "title": "{server}-ը ձեզ մի բան է հարցնում։",
@@ -29033,6 +29154,7 @@
       }
     },
     "steered": "Հրահանգն ավելացված է։ Bragnan-ը հաշվի կառնի այն։",
+    "saidInstead": "Ուղարկվեց։ Այն, ինչ սպասում էր, չի կատարվի, և Bragnan-ը շարունակում է ձեր հաղորդագրությամբ։",
     "makeApp": {
       "title": "Սրանից հավելված ստեղծել",
       "intro": "Այս պատասխանը դառնում է ձեր հավելվածը, որը կարող եք նորից բացել, երբ անհրաժեշտ լինի։",
@@ -29063,6 +29185,8 @@
       "stopping": "Ես կանգնում եմ…",
       "thinking": "Մտածում…",
       "success": "Ավարտված։",
+      "goOn": "Շարունակել",
+      "goOnLabel": "Շարունակելու եղանակներ",
       "queued": "Ես կարդում եմ ձեր հաղորդագրությունը։",
       "held": "Ես սպասում եմ տեղի։",
       "doing": "{what}…",
@@ -29124,6 +29248,8 @@
       "stopping": "Կանգնում է…",
       "steer": "Ավելացնել ընթացիկ հարցմանը",
       "steerPlaceholder": "Ավելացրեք հրահանգ, մինչ Bragnan-ը աշխատում է…",
+      "instead": "Փոխարենը ուղարկեք սա՝ այն, ինչ սպասում է, չի կատարվի",
+      "insteadPlaceholder": "Կամ ասեք, թե փոխարենը ինչ եք ուզում…",
       "uploading": "Կցվող ֆայլերի վերբեռնում…",
       "stopReading": "Դադարեցնել բարձրաձայն ընթերցումը",
       "tooLong": "Հաղորդագրությունը կարող է լինել առավելագույնը {max, number} նիշ: կրճատեք այն {over, number}-ով։",
@@ -30387,7 +30513,9 @@
         "comment": "კომენტარი",
         "comment_answered": "პასუხობს ამ კომენტარს",
         "comment_settled": "მონიშნავს როგორც მოგვარებულს"
-      }
+      },
+      "inWords": "სხვა რამის თქმა",
+      "inWordsAbout": "შეტყობინების ველში დაწერეთ, რისი გაკეთება გსურთ ამის ნაცვლად. რაც ელოდება, არ შესრულდება და Bragnan თქვენი შეტყობინებით განაგრძობს. შეტყობინება არასოდეს არაფრის ნებას არ რთავს: მხოლოდ ღილაკი აკეთებს ამას."
     },
     "question": {
       "title": "{server} გეკითხებათ რაღაცას",
@@ -30704,6 +30832,7 @@
       }
     },
     "steered": "ინსტრუქცია დამატებულია. Bragnan გაითვალისწინებს.",
+    "saidInstead": "გაიგზავნა. რაც ელოდა, არ შესრულდება და Bragnan თქვენი შეტყობინებით განაგრძობს.",
     "makeApp": {
       "title": "ამისგან აპის შექმნა",
       "intro": "ეს პასუხი გახდება თქვენი აპი, რომელიც შეგიძლიათ ხელახლა გახსნათ, როცა დაგჭირდებათ.",
@@ -30734,6 +30863,8 @@
       "stopping": "ვჩერდები…",
       "thinking": "ფიქრობს…",
       "success": "შესრულდა.",
+      "goOn": "გაგრძელება",
+      "goOnLabel": "გაგრძელების გზები",
       "queued": "ვკითხულობ თქვენს შეტყობინებას.",
       "held": "ველოდები ადგილს.",
       "doing": "{what}…",
@@ -30795,6 +30926,8 @@
       "stopping": "ჩერდება…",
       "steer": "დაამატეთ მიმდინარე მოთხოვნას",
       "steerPlaceholder": "დაამატეთ ინსტრუქცია, სანამ Bragnan მუშაობს…",
+      "instead": "ამის ნაცვლად გაგზავნა: რაც ელოდება, არ შესრულდება",
+      "insteadPlaceholder": "ან დაწერეთ, რაც ამის ნაცვლად გსურთ…",
       "uploading": "მიმაგრებული ფაილების ატვირთვა…",
       "stopReading": "შეწყვიტე ხმამაღლა კითხვა",
       "tooLong": "შეტყობინება იღებს მაქსიმუმ {max, number} სიმბოლოს: შეამოკლეთ {over, number}-ით.",
@@ -32058,7 +32191,9 @@
         "comment": "Yorum",
         "comment_answered": "Bu yorumu yanıtlar",
         "comment_settled": "Çözüldü olarak işaretler"
-      }
+      },
+      "inWords": "Başka bir şey söyleyin",
+      "inWordsAbout": "Mesaj alanına bunun yerine ne istediğinizi yazın. Bekleyen şey yapılmayacak ve Bragnan mesajınızla devam edecek. Bir mesaj hiçbir şeye izin vermez: yalnızca düğme izin verir."
     },
     "question": {
       "title": "{server} size bir şey soruyor",
@@ -32375,6 +32510,7 @@
       }
     },
     "steered": "Talimat eklendi. Bragnan bunu dikkate alacak.",
+    "saidInstead": "Gönderildi. Bekleyen şey yapılmayacak ve Bragnan mesajınızla devam edecek.",
     "makeApp": {
       "title": "Bundan bir uygulama yap",
       "intro": "Bu yanıt, ihtiyaç duyduğunuzda yeniden açabileceğiniz bir uygulamanız olur.",
@@ -32405,6 +32541,8 @@
       "stopping": "Durduruyorum…",
       "thinking": "Düşünüyor…",
       "success": "Tamamlandı.",
+      "goOn": "Devam",
+      "goOnLabel": "Devam etme yolları",
       "queued": "Mesajınızı okuyorum.",
       "held": "Bir yer bekliyorum.",
       "doing": "{what}…",
@@ -32466,6 +32604,8 @@
       "stopping": "Durduruluyor…",
       "steer": "Mevcut isteğe ekle",
       "steerPlaceholder": "Bragnan çalışırken bir talimat ekleyin…",
+      "instead": "Bunun yerine şunu gönderin: bekleyen şey yapılmayacak",
+      "insteadPlaceholder": "Ya da bunun yerine ne istediğinizi söyleyin…",
       "uploading": "Ekler yükleniyor…",
       "stopReading": "Sesli okumayı durdur",
       "tooLong": "Bir mesaj en fazla {max, number} karakter alabilir: {over, number} karakter kısaltın.",
@@ -33729,7 +33869,9 @@
         "comment": "Комментарий",
         "comment_answered": "Ответить на этот комментарий",
         "comment_settled": "Отметить как решённый"
-      }
+      },
+      "inWords": "Сказать что-то другое",
+      "inWordsAbout": "Напишите в поле сообщения, что вы хотите вместо этого. То, что ждёт, выполнено не будет, и Bragnan продолжит с вашим сообщением. Сообщение никогда ничего не разрешает: только кнопка."
     },
     "question": {
       "title": "{server} спрашивает вас",
@@ -34046,6 +34188,7 @@
       }
     },
     "steered": "Инструкция добавлена. Bragnan учтет её.",
+    "saidInstead": "Отправлено. То, что ждало, выполнено не будет, и Bragnan продолжит с вашим сообщением.",
     "makeApp": {
       "title": "Сделать из этого приложение",
       "intro": "Этот ответ станет вашим приложением, которое можно открывать снова, когда понадобится.",
@@ -34076,6 +34219,8 @@
       "stopping": "Я останавливаюсь…",
       "thinking": "Думает…",
       "success": "Готово.",
+      "goOn": "Продолжить",
+      "goOnLabel": "Способы продолжить",
       "queued": "Я читаю ваше сообщение.",
       "held": "Я жду свободного места.",
       "doing": "{what}…",
@@ -34137,6 +34282,8 @@
       "stopping": "Остановка…",
       "steer": "Добавить к текущему запросу",
       "steerPlaceholder": "Добавьте инструкцию, пока Bragnan работает…",
+      "instead": "Вместо этого отправьте: то, что ждёт, выполнено не будет",
+      "insteadPlaceholder": "Или напишите, что вы хотите вместо этого…",
       "uploading": "Загрузка вложений…",
       "stopReading": "Остановить чтение вслух",
       "tooLong": "Сообщение может содержать не более {max, number} символов: сократите его на {over, number}.",
@@ -35400,7 +35547,9 @@
         "comment": "Коментар",
         "comment_answered": "Відповідає на цей коментар",
         "comment_settled": "Позначити як вирішене"
-      }
+      },
+      "inWords": "Сказати щось інше",
+      "inWordsAbout": "Напишіть у полі повідомлення, що ви хочете натомість. Те, що очікує, не буде виконано, і Bragnan продовжить із вашим повідомленням. Повідомлення ніколи нічого не дозволяє: лише кнопка."
     },
     "question": {
       "title": "{server} запитує вас",
@@ -35717,6 +35866,7 @@
       }
     },
     "steered": "Інструкцію додано. Bragnan врахує її.",
+    "saidInstead": "Надіслано. Те, що очікувало, не буде виконано, і Bragnan продовжить із вашим повідомленням.",
     "makeApp": {
       "title": "Створити застосунок із цього",
       "intro": "Ця відповідь стане вашим застосунком, який можна відкривати знову, коли потрібно.",
@@ -35747,6 +35897,8 @@
       "stopping": "Я зупиняюся…",
       "thinking": "Думаю…",
       "success": "Готово.",
+      "goOn": "Продовжити",
+      "goOnLabel": "Способи продовжити",
       "queued": "Я читаю ваше повідомлення.",
       "held": "Чекаю на вільне місце.",
       "doing": "{what}…",
@@ -35808,6 +35960,8 @@
       "stopping": "Зупиняюся…",
       "steer": "Додати до поточного запиту",
       "steerPlaceholder": "Додайте інструкцію, поки Bragnan працює…",
+      "instead": "Надішліть натомість: те, що очікує, не буде виконано",
+      "insteadPlaceholder": "Або напишіть, що ви хочете натомість…",
       "uploading": "Завантаження вкладень…",
       "stopReading": "Зупинити читання вголос",
       "tooLong": "Повідомлення може містити не більше {max, number} символів: скоротите його на {over, number}.",

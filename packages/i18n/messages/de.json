@@ -182,6 +182,8 @@
     "unavailable": "Bragnan kann noch nicht handeln: Verbinde einen Modellanbieter unter Mein Bragnan.",
     "steer": "Zur laufenden Anfrage hinzufügen",
     "steerPlaceholder": "Füge eine Anweisung hinzu, während Bragnan arbeitet…",
+    "instead": "Sende stattdessen Folgendes: Was wartet, wird nicht ausgeführt",
+    "insteadPlaceholder": "Oder sag, was du stattdessen möchtest…",
     "uploading": "Anhänge werden hochgeladen…",
     "recent": {
       "open": "Letzte Anfragen",
@@ -1951,7 +1953,10 @@
       "uncertain": "Ergebnis unbekannt"
     },
     "steered": "Anweisung hinzugefügt. Bragnan berücksichtigt sie.",
+    "saidInstead": "Gesendet. Was gewartet hat, wird nicht ausgeführt, und Bragnan fährt mit deiner Nachricht fort.",
     "approval": {
+      "inWords": "Sag etwas anderes",
+      "inWordsAbout": "Schreibe in das Nachrichtenfeld, was du stattdessen möchtest. Was wartet, wird nicht ausgeführt, und Bragnan fährt mit deiner Nachricht fort. Eine Nachricht erlaubt niemals etwas: Nur die Schaltfläche tut das.",
       "title": "Erlauben: {action}?",
       "risk": {
         "low": "Geringes Risiko",

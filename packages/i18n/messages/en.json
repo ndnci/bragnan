@@ -182,7 +182,7 @@
     "unavailable": "Bragnan can’t act yet: connect a model provider in My Bragnan.",
     "steer": "Add to the current request",
     "steerPlaceholder": "Add an instruction while Bragnan works…",
-    "instead": "Send this instead: what waits is not done",
+    "instead": "Send this instead: what waits will not be done",
     "insteadPlaceholder": "Or say what you want instead…",
     "uploading": "Uploading attachments…",
     "recent": {
@@ -1953,10 +1953,10 @@
       "uncertain": "outcome unknown"
     },
     "steered": "Instruction added. Bragnan will take it into account.",
-    "saidInstead": "Sent. What was waiting is not done, and Bragnan goes on with your message.",
+    "saidInstead": "Sent. What was waiting will not be done, and Bragnan goes on with your message.",
     "approval": {
       "inWords": "Say something else",
-      "inWordsAbout": "Write in the message field what you want instead. What waits is not done, and Bragnan goes on with your message. A message never allows anything: only the button does.",
+      "inWordsAbout": "Write in the message field what you want instead. What waits will not be done, and Bragnan goes on with your message. A message never allows anything: only the button does.",
       "title": "Allow: {action}?",
       "risk": {
         "low": "Low risk",

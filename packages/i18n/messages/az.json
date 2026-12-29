@@ -182,6 +182,8 @@
     "unavailable": "Bragnan hələ hərəkət edə bilmir: Mənim Bragnan-da model təminatçısına qoşulun.",
     "steer": "Cari sorğuya əlavə edin",
     "steerPlaceholder": "Bragnan işləyərkən təlimat əlavə edin…",
+    "instead": "Bunun əvəzinə bunu göndərin: gözləyən yerinə yetirilməyəcək",
+    "insteadPlaceholder": "Və ya əvəzinə nə istədiyinizi yazın…",
     "uploading": "Əlavələr yüklənir…",
     "recent": {
       "open": "Son sorğular",
@@ -1951,7 +1953,10 @@
       "uncertain": "nəticə məlum deyil"
     },
     "steered": "Təlimat əlavə edildi. Bragnan bunu nəzərə alacaq.",
+    "saidInstead": "Göndərildi. Gözləyən yerinə yetirilməyəcək və Bragnan sizin mesajınızla davam edir.",
     "approval": {
+      "inWords": "Başqa bir şey söyləyin",
+      "inWordsAbout": "Mesaj sahəsinə əvəzinə nə istədiyinizi yazın. Gözləyən yerinə yetirilməyəcək və Bragnan sizin mesajınızla davam edir. Mesaj heç vaxt heç nəyə icazə vermir: yalnız düymə icazə verir.",
       "title": "İcazə: {action}?",
       "risk": {
         "low": "Aşağı risk",

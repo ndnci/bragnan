@@ -182,6 +182,8 @@
     "unavailable": "Bragnan ne peut pas encore agir : connectez un fournisseur de modèles dans Mon Bragnan.",
     "steer": "Ajouter à la demande en cours",
     "steerPlaceholder": "Ajoutez une instruction pendant que Bragnan travaille…",
+    "instead": "Envoyer plutôt ceci : ce qui est en attente ne sera pas fait",
+    "insteadPlaceholder": "Ou dites ce que vous voulez à la place…",
     "uploading": "Envoi des pièces jointes…",
     "recent": {
       "open": "Demandes récentes",
@@ -1951,7 +1953,10 @@
       "uncertain": "résultat inconnu"
     },
     "steered": "Instruction ajoutée. Bragnan va en tenir compte.",
+    "saidInstead": "Envoyé. Ce qui était en attente ne sera pas fait, et Bragnan continue avec votre message.",
     "approval": {
+      "inWords": "Dites autre chose",
+      "inWordsAbout": "Écrivez dans le champ du message ce que vous voulez à la place. Ce qui est en attente ne sera pas fait, et Bragnan continue avec votre message. Un message n’autorise jamais rien : seul le bouton le fait.",
       "title": "Autoriser : {action} ?",
       "risk": {
         "low": "Risque faible",
