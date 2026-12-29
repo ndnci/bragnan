@@ -556,11 +556,17 @@
     "now": "İndi göndər",
     "choose": "Bragnan-ın nə oxuya biləcəyini seçin",
     "privacyTitle": "Bu telefondan nə çıxır",
-    "privacy": "Hər gün üçün bir sətir, cəmlər və ortalamalarla: heç vaxt hər bir ölçü, harada qaçdığınız və ya başqa bir şey. Bu, yalnız öz Bragnan-ınıza gedir və başqa heç yerə. İlk dəfə, son 30 gün.",
+    "privacy": "Hər gün üçün bir sətir, cəmlər və ortalamalarla: heç vaxt hər bir ölçü, harada qaçdığınız və ya başqa bir şey. Bu telefon onu yalnız öz Bragnan-ınıza göndərir. İlk dəfə, son 30 gün.",
     "readers": "Orada, yalnız öz şəbəkənizdəki bir model onu oxuyur. Vebdə, Mənim Bragnan-da onlayn modellərə icazə verə bilərsiniz. iPhone-dan gələn heç vaxt onlara getmir.",
     "there": "Bragnan-ınızda nə var",
     "none": "Hələ heç nə yox.",
     "deleteBody": "Bu, Bragnan-ınızdan tamamilə silinir və bu telefon göndərməyi dayandırır. Telefonunuz öz məlumatlarını saxlayır."
+  },
+  "privacy": {
+    "title": "Məxfilik",
+    "intro": "Bu tətbiqdə yazdıqlarınız və əlavə etdikləriniz onu cütləşdirdiyiniz Bragnan-a gedir. Tətbiqdə nə reklam, nə də analitika var.",
+    "others": "Bildirişlər nə haqqında olduğu göstərilmədən Expo, sonra Apple və ya Google vasitəsilə keçir. Telefonunuzun nitq tanıması səsinizi Apple və ya Google-a göndərə bilər.",
+    "policy": "Məxfilik siyasətini oxu"
   },
   "glance": {
     "ask": "Bragnan'a sorun",

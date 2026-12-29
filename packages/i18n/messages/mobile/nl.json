@@ -556,11 +556,17 @@
     "now": "Nu verzenden",
     "choose": "Kiezen wat Bragnan mag lezen",
     "privacyTitle": "Wat deze telefoon verlaat",
-    "privacy": "Eén regel per dag, met totalen en gemiddelden: nooit elke meting, waar je liep, of iets anders. Het gaat naar jouw eigen Bragnan en nergens anders. De eerste keer, de laatste 30 dagen.",
+    "privacy": "Eén regel per dag, met totalen en gemiddelden: nooit elke meting, waar je liep, of iets anders. Deze telefoon stuurt het alleen naar je eigen Bragnan. De eerste keer, de laatste 30 dagen.",
     "readers": "Daar leest alleen een model op jouw eigen netwerk het. Je kunt online modellen op het web toestaan, in Mijn Bragnan. Wat van een iPhone komt, gaat nooit naar hen.",
     "there": "Wat jouw Bragnan heeft",
     "none": "Nog niets.",
     "deleteBody": "Het verdwijnt definitief uit jouw Bragnan en deze telefoon stopt met verzenden. Jouw telefoon houdt zijn eigen gegevens."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "Wat je in deze app schrijft en bijvoegt, gaat naar de Bragnan waaraan je de app hebt gekoppeld. De app heeft geen reclame en geen analyses.",
+    "others": "Meldingen gaan via Expo en daarna Apple of Google, zonder te zeggen waarover ze gaan. De spraakherkenning van je telefoon kan je stem naar Apple of Google sturen.",
+    "policy": "Het privacybeleid lezen"
   },
   "glance": {
     "ask": "Vraag Bragnan",

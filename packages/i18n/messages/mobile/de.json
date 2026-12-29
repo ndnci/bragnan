@@ -556,11 +556,17 @@
     "now": "Jetzt senden",
     "choose": "Wähle aus, was Bragnan lesen darf",
     "privacyTitle": "Was dieses Telefon verlässt",
-    "privacy": "Eine Zeile pro Tag mit Summen und Durchschnitten: niemals jede einzelne Messung, wo du gelaufen bist oder irgendetwas anderes. Es geht an dein eigenes Bragnan und nirgendwo anders hin. Beim ersten Mal die letzten 30 Tage.",
+    "privacy": "Eine Zeile pro Tag mit Summen und Durchschnitten: niemals jede einzelne Messung, wo du gelaufen bist oder irgendetwas anderes. Dieses Telefon sendet sie nur an dein eigenes Bragnan. Beim ersten Mal die letzten 30 Tage.",
     "readers": "Dort liest es nur ein Modell in deinem eigenen Netzwerk. Du kannst Online-Modelle im Web in „Mein Bragnan“ zulassen. Was von einem iPhone kommt, gelangt nie zu ihnen.",
     "there": "Was dein Bragnan hat",
     "none": "Noch nichts.",
     "deleteBody": "Es verlässt dein Bragnan für immer, und dieses Telefon sendet nicht mehr. Dein Telefon behält seine eigenen Daten."
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "intro": "Was du in dieser App schreibst und anhängst, geht an das Bragnan, mit dem du sie gekoppelt hast. Die App enthält weder Werbung noch Analysedienste.",
+    "others": "Benachrichtigungen laufen über Expo und dann Apple oder Google, ohne ihren Inhalt. Die Spracherkennung deines Telefons kann deine Stimme an Apple oder Google senden.",
+    "policy": "Datenschutzerklärung lesen"
   },
   "glance": {
     "ask": "Bragnan fragen",

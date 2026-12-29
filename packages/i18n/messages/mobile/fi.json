@@ -556,11 +556,17 @@
     "now": "Lähetä nyt",
     "choose": "Valitse, mitä Bragnan saa lukea",
     "privacyTitle": "Mitä tästä puhelimesta lähtee",
-    "privacy": "Yksi rivi jokaiselle päivälle, summina ja keskiarvoina: ei koskaan yksittäisiä mittauksia, missä juoksit tai mitään muuta. Se menee omaan Bragnaniisi eikä minnekään muualle. Ensimmäisellä kerralla viimeiset 30 päivää.",
+    "privacy": "Yksi rivi jokaiselle päivälle, summina ja keskiarvoina: ei koskaan yksittäisiä mittauksia, missä juoksit tai mitään muuta. Tämä puhelin lähettää sen vain omaan Bragnaniisi. Ensimmäisellä kerralla viimeiset 30 päivää.",
     "readers": "Siellä sen lukee vain oman verkkosi malli. Voit sallia verkkopohjaiset mallit Oma Bragnan -näkymässä. iPhonesta tulevaa tietoa ei koskaan lähetetä niille.",
     "there": "Mitä Bragnanillasi on",
     "none": "Ei vielä mitään.",
     "deleteBody": "Se poistuu Bragnanistasi pysyvästi, ja tämä puhelin lopettaa lähettämisen. Puhelimesi säilyttää omat tietonsa."
+  },
+  "privacy": {
+    "title": "Tietosuoja",
+    "intro": "Se, mitä kirjoitat ja liität tässä sovelluksessa, menee siihen Bragnaniin, johon yhdistit sen. Sovelluksessa ei ole mainoksia eikä analytiikkaa.",
+    "others": "Ilmoitukset kulkevat Expon ja sitten Applen tai Googlen kautta ilman tietoa siitä, mitä ne koskevat. Puhelimesi puheentunnistus voi lähettää äänesi Applelle tai Googlelle.",
+    "policy": "Lue tietosuojakäytäntö"
   },
   "glance": {
     "ask": "Kysy Bragnanilta",

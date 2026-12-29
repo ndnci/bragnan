@@ -102,6 +102,7 @@ function Navigation() {
       >
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="connect" options={{ title: t("connect.title") }} />
+        <Stack.Screen name="privacy" options={{ title: t("privacy.title") }} />
         {/* These read an instance: without one, also right after the last is forgotten, pair first. */}
         <Stack.Protected guard={!!instance} redirectTo="connect">
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
