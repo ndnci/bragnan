@@ -171,7 +171,8 @@
       "change_goal": "Change a goal",
       "list_packs": "List packs",
       "add_pack": "Add a pack",
-      "computer_code": "Give work to a coding agent on my computer"
+      "computer_code": "Give work to a coding agent on my computer",
+      "import_propose": "Propose to do it in Bragnan"
     },
     "subjects": {
       "memory": "Memory",
@@ -1586,6 +1587,51 @@
           "over": "Bragnan worked on what was imported. Its conversation says what it did, and what is left for you."
         }
       },
+      "better": {
+        "title": "What Bragnan can do itself",
+        "intro": "The other assistant did these with an outside service, or with a program of its own. Bragnan can do them here: tick what you want, and it takes care of it once the import is done. Nothing is changed or deleted in the other service.",
+        "introAfter": "What you ticked before the import, and what became of it.",
+        "introMore": "What Bragnan can do here instead of an outside service or a program of the other assistant. Tick more of them whenever you want: nothing is changed or deleted in the other service.",
+        "insteadOf": "Instead of {what}",
+        "tick": "Do it in Bragnan: {title}",
+        "advised": "Recommended",
+        "advisedInfo": "From what it saw in your import, Bragnan would do it. The choice is yours.",
+        "do": "{count, plural, one {Do what is ticked} other {Do the # ticked}}",
+        "doInfo": "Bragnan starts on it now, in the conversation of this import, and writes on each card what became of it. It asks you before it connects an account or turns anything on.",
+        "ask": "Do what I ticked among what you proposed: {list}. Then say on each card what became of it.",
+        "state": {
+          "chosen": "To do",
+          "done": "Done",
+          "not_done": "Not done"
+        },
+        "stateInfo": {
+          "chosen": "You ticked it. Bragnan does it with the rest of the work, in the conversation of this import.",
+          "done": "Bragnan did it. The card says what is there now.",
+          "not_done": "It could not be done as it was said. The card says why, and what is left. Tick it to try again."
+        },
+        "places": {
+          "calendar": "Calendar",
+          "contacts": "Contacts",
+          "mail": "Email",
+          "tables": "Tables",
+          "notes": "Notes",
+          "tasks": "Tasks",
+          "goals": "Goals",
+          "automations": "Automations",
+          "files": "Files",
+          "vault": "Vault",
+          "web_search": "Web search",
+          "browser": "Browser",
+          "memory": "Memory",
+          "voice": "Voice",
+          "apis": "Connected services",
+          "workshop": "Workshop",
+          "github": "GitHub",
+          "computers": "Computers",
+          "apps": "Apps",
+          "creation": "Images, videos and sounds"
+        }
+      },
       "preview": {
         "title": "Before importing from {platform}",
         "intro": "Nothing is imported yet. Check what goes where, then import.",
@@ -2217,7 +2263,8 @@
       "change_goal": "Modifier un objectif",
       "list_packs": "Lister les packs",
       "add_pack": "Ajouter un pack",
-      "computer_code": "Confier un travail à un agent de code sur mon ordinateur"
+      "computer_code": "Confier un travail à un agent de code sur mon ordinateur",
+      "import_propose": "Proposer de le faire dans Bragnan"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -3632,6 +3679,51 @@
           "over": "Bragnan a travaillé sur ce qui a été importé. Sa conversation dit ce qu’il a fait, et ce qu’il vous reste à faire."
         }
       },
+      "better": {
+        "title": "Ce que Bragnan peut faire lui-même",
+        "intro": "L’autre assistant le faisait avec un service extérieur, ou avec un programme à lui. Bragnan peut le faire ici : cochez ce que vous voulez, il s’en occupe une fois l’import terminé. Rien n’est modifié ni supprimé dans l’autre service.",
+        "introAfter": "Ce que vous avez coché avant l’import, et ce que c’est devenu.",
+        "introMore": "Ce que Bragnan peut faire ici à la place d’un service extérieur ou d’un programme de l’autre assistant. Cochez-en d’autres quand vous voulez : rien n’est modifié ni supprimé dans l’autre service.",
+        "insteadOf": "À la place de {what}",
+        "tick": "Le faire dans Bragnan : {title}",
+        "advised": "Recommandé",
+        "advisedInfo": "D’après ce qu’il a vu dans votre import, Bragnan le ferait. Le choix vous appartient.",
+        "do": "{count, plural, one {Faire ce qui est coché} other {Faire les # cochés}}",
+        "doInfo": "Bragnan commence tout de suite, dans la conversation de cet import, et écrit sur chaque carte ce que c’est devenu. Il vous demande avant de connecter un compte ou d’activer quoi que ce soit.",
+        "ask": "Faites ce que j’ai coché parmi vos propositions : {list}. Dites ensuite sur chaque carte ce que c’est devenu.",
+        "state": {
+          "chosen": "À faire",
+          "done": "Fait",
+          "not_done": "Pas fait"
+        },
+        "stateInfo": {
+          "chosen": "Vous l’avez coché. Bragnan le fait avec le reste du travail, dans la conversation de cet import.",
+          "done": "Bragnan l’a fait. La carte dit ce qui est là maintenant.",
+          "not_done": "Cela n’a pas pu être fait comme prévu. La carte dit pourquoi, et ce qui reste. Cochez-la pour réessayer."
+        },
+        "places": {
+          "calendar": "Agenda",
+          "contacts": "Contacts",
+          "mail": "E-mail",
+          "tables": "Tableaux",
+          "notes": "Notes",
+          "tasks": "Tâches",
+          "goals": "Objectifs",
+          "automations": "Automatisations",
+          "files": "Fichiers",
+          "vault": "Coffre",
+          "web_search": "Recherche web",
+          "browser": "Navigateur",
+          "memory": "Mémoire",
+          "voice": "Voix",
+          "apis": "Services connectés",
+          "workshop": "Atelier",
+          "github": "GitHub",
+          "computers": "Ordinateurs",
+          "apps": "Apps",
+          "creation": "Images, vidéos et sons"
+        }
+      },
       "preview": {
         "title": "Avant d’importer depuis {platform}",
         "intro": "Rien n’est encore importé. Vérifiez ce qui va où, puis importez.",
@@ -4263,7 +4355,8 @@
       "change_goal": "Cambiar un objetivo",
       "list_packs": "Listar paquetes",
       "add_pack": "Añadir un paquete",
-      "computer_code": "Dar trabajo a un agente de codificación en mi ordenador"
+      "computer_code": "Dar trabajo a un agente de codificación en mi ordenador",
+      "import_propose": "Proponer hacerlo en Bragnan"
     },
     "subjects": {
       "memory": "Memoria",
@@ -5678,6 +5771,51 @@
           "over": "Bragnan trabajó en lo que se importó. Su conversación dice qué hizo y qué te queda."
         }
       },
+      "better": {
+        "title": "Lo que Bragnan puede hacer por sí mismo",
+        "intro": "El otro asistente hizo esto con un servicio externo o con un programa propio. Bragnan puede hacerlo aquí: marca lo que quieras y se encargará de ello una vez terminada la importación. No se cambia ni se elimina nada en el otro servicio.",
+        "introAfter": "Lo que marcaste antes de la importación y lo que resultó de ello.",
+        "introMore": "Lo que Bragnan puede hacer aquí en lugar de un servicio externo o de un programa del otro asistente. Marca más cuando quieras: no se cambia ni se elimina nada en el otro servicio.",
+        "insteadOf": "En lugar de {what}",
+        "tick": "Hacerlo en Bragnan: {title}",
+        "advised": "Recomendado",
+        "advisedInfo": "Según lo que vio en tu importación, Bragnan lo haría. La elección es tuya.",
+        "do": "{count, plural, one {Hacer lo marcado} other {Hacer las # marcadas}}",
+        "doInfo": "Bragnan empieza ahora, en la conversación de esta importación, y escribe en cada tarjeta lo que resultó de ello. Te pregunta antes de conectar una cuenta o activar algo.",
+        "ask": "Haz lo que marqué entre lo que propusiste: {list}. Luego di en cada tarjeta lo que resultó de ello.",
+        "state": {
+          "chosen": "Por hacer",
+          "done": "Hecho",
+          "not_done": "No hecho"
+        },
+        "stateInfo": {
+          "chosen": "Lo marcaste. Bragnan lo hará con el resto del trabajo, en la conversación de esta importación.",
+          "done": "Bragnan lo hizo. La tarjeta dice lo que hay ahora.",
+          "not_done": "No se pudo hacer tal como se dijo. La tarjeta dice por qué y qué queda. Márcalo para intentarlo de nuevo."
+        },
+        "places": {
+          "calendar": "Calendario",
+          "contacts": "Contactos",
+          "mail": "Correo electrónico",
+          "tables": "Tablas",
+          "notes": "Notas",
+          "tasks": "Tareas",
+          "goals": "Objetivos",
+          "automations": "Automatizaciones",
+          "files": "Archivos",
+          "vault": "Bóveda",
+          "web_search": "Búsqueda web",
+          "browser": "Navegador",
+          "memory": "Memoria",
+          "voice": "Voz",
+          "apis": "Servicios conectados",
+          "workshop": "Taller",
+          "github": "GitHub",
+          "computers": "Ordenadores",
+          "apps": "Apps",
+          "creation": "Imágenes, vídeos y sonidos"
+        }
+      },
       "preview": {
         "title": "Antes de importar desde {platform}",
         "intro": "Aún no se ha importado nada. Revisa qué va dónde y luego importa.",
@@ -6309,7 +6447,8 @@
       "change_goal": "Modificare un obiettivo",
       "list_packs": "Elenca pacchetti",
       "add_pack": "Aggiungi un pacchetto",
-      "computer_code": "Dare lavoro a un agente di codifica sul mio computer"
+      "computer_code": "Dare lavoro a un agente di codifica sul mio computer",
+      "import_propose": "Proponi di farlo in Bragnan"
     },
     "subjects": {
       "memory": "Memoria",
@@ -7724,6 +7863,51 @@
           "over": "Bragnan ha lavorato su ciò che è stato importato. La sua conversazione dice cosa ha fatto e cosa resta per te."
         }
       },
+      "better": {
+        "title": "Cosa può fare Bragnan da solo",
+        "intro": "L'altro assistente faceva queste cose con un servizio esterno o con un programma proprio. Bragnan può farle qui: spunta quello che vuoi e se ne occupa una volta completata l'importazione. Nulla viene modificato o eliminato nell'altro servizio.",
+        "introAfter": "Cosa hai spuntato prima dell'importazione e com'è andata.",
+        "introMore": "Cosa può fare Bragnan qui invece di un servizio esterno o di un programma dell'altro assistente. Spuntane altre quando vuoi: nulla viene modificato o eliminato nell'altro servizio.",
+        "insteadOf": "Invece di {what}",
+        "tick": "Fallo in Bragnan: {title}",
+        "advised": "Consigliato",
+        "advisedInfo": "In base a ciò che ha visto nella tua importazione, Bragnan lo farebbe. La scelta è tua.",
+        "do": "{count, plural, one {Fai quello spuntato} other {Fai i # spuntati}}",
+        "doInfo": "Bragnan inizia subito, nella conversazione di questa importazione, e scrive su ogni scheda com'è andata. Ti chiede prima di collegare un account o attivare qualcosa.",
+        "ask": "Fai quello che ho spuntato tra ciò che hai proposto: {list}. Poi scrivi su ogni scheda com'è andata.",
+        "state": {
+          "chosen": "Da fare",
+          "done": "Fatto",
+          "not_done": "Non fatto"
+        },
+        "stateInfo": {
+          "chosen": "L'hai spuntato. Bragnan lo fa con il resto del lavoro, nella conversazione di questa importazione.",
+          "done": "Bragnan l'ha fatto. La scheda dice cosa c'è ora.",
+          "not_done": "Non è stato possibile farlo come indicato. La scheda dice perché e cosa resta. Spuntalo per riprovare."
+        },
+        "places": {
+          "calendar": "Calendario",
+          "contacts": "Contatti",
+          "mail": "Email",
+          "tables": "Tabelle",
+          "notes": "Note",
+          "tasks": "Attività",
+          "goals": "Obiettivi",
+          "automations": "Automazioni",
+          "files": "File",
+          "vault": "Cassaforte",
+          "web_search": "Ricerca web",
+          "browser": "Browser",
+          "memory": "Memoria",
+          "voice": "Voce",
+          "apis": "Servizi collegati",
+          "workshop": "Officina",
+          "github": "GitHub",
+          "computers": "Computer",
+          "apps": "App",
+          "creation": "Immagini, video e suoni"
+        }
+      },
       "preview": {
         "title": "Prima di importare da {platform}",
         "intro": "Niente è ancora stato importato. Controlla cosa va dove, poi importa.",
@@ -8355,7 +8539,8 @@
       "change_goal": "Ein Ziel ändern",
       "list_packs": "Pakete auflisten",
       "add_pack": "Ein Paket hinzufügen",
-      "computer_code": "Arbeit an einen Coding-Agenten auf meinem Computer vergeben"
+      "computer_code": "Arbeit an einen Coding-Agenten auf meinem Computer vergeben",
+      "import_propose": "Vorschlagen, es in Bragnan zu erledigen"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -9770,6 +9955,51 @@
           "over": "Bragnan hat am Importierten gearbeitet. Seine Unterhaltung sagt, was es getan hat und was für dich übrig bleibt."
         }
       },
+      "better": {
+        "title": "Was Bragnan selbst tun kann",
+        "intro": "Der andere Assistent hat dies mit einem externen Dienst oder mit einem eigenen Programm erledigt. Bragnan kann es hier tun: Hake an, was du möchtest, und es kümmert sich darum, sobald der Import abgeschlossen ist. Im anderen Dienst wird nichts geändert oder gelöscht.",
+        "introAfter": "Was du vor dem Import angehakt hast und was daraus geworden ist.",
+        "introMore": "Was Bragnan hier anstelle eines externen Dienstes oder eines Programms des anderen Assistenten tun kann. Hake jederzeit mehr an: Im anderen Dienst wird nichts geändert oder gelöscht.",
+        "insteadOf": "Statt {what}",
+        "tick": "In Bragnan erledigen: {title}",
+        "advised": "Empfohlen",
+        "advisedInfo": "Aufgrund dessen, was Bragnan in deinem Import gesehen hat, würde es das tun. Die Wahl liegt bei dir.",
+        "do": "{count, plural, one {Angehaktes erledigen} other {Die # angehakten erledigen}}",
+        "doInfo": "Bragnan beginnt jetzt damit, in der Unterhaltung dieses Imports, und schreibt auf jede Karte, was daraus geworden ist. Es fragt dich, bevor es ein Konto verbindet oder etwas einschaltet.",
+        "ask": "Erledige, was ich unter deinen Vorschlägen angehakt habe: {list}. Sag dann auf jeder Karte, was daraus geworden ist.",
+        "state": {
+          "chosen": "Zu erledigen",
+          "done": "Erledigt",
+          "not_done": "Nicht erledigt"
+        },
+        "stateInfo": {
+          "chosen": "Du hast es angehakt. Bragnan erledigt es mit dem Rest der Arbeit, in der Unterhaltung dieses Imports.",
+          "done": "Bragnan hat es erledigt. Die Karte sagt, was jetzt da ist.",
+          "not_done": "Es konnte nicht so erledigt werden, wie es gesagt wurde. Die Karte sagt, warum, und was übrig bleibt. Hake es an, um es erneut zu versuchen."
+        },
+        "places": {
+          "calendar": "Kalender",
+          "contacts": "Kontakte",
+          "mail": "E-Mail",
+          "tables": "Tabellen",
+          "notes": "Notizen",
+          "tasks": "Aufgaben",
+          "goals": "Ziele",
+          "automations": "Automatisierungen",
+          "files": "Dateien",
+          "vault": "Tresor",
+          "web_search": "Websuche",
+          "browser": "Browser",
+          "memory": "Gedächtnis",
+          "voice": "Stimme",
+          "apis": "Verbundene Dienste",
+          "workshop": "Werkstatt",
+          "github": "GitHub",
+          "computers": "Computer",
+          "apps": "Apps",
+          "creation": "Bilder, Videos und Töne"
+        }
+      },
       "preview": {
         "title": "Vor dem Import aus {platform}",
         "intro": "Es wurde noch nichts importiert. Überprüfe, was wohin gehört, und importiere dann.",
@@ -10401,7 +10631,8 @@
       "change_goal": "Een doel wijzigen",
       "list_packs": "Pakketten weergeven",
       "add_pack": "Een pakket toevoegen",
-      "computer_code": "Werk geven aan een codeeragent op mijn computer"
+      "computer_code": "Werk geven aan een codeeragent op mijn computer",
+      "import_propose": "Voorstellen om het in Bragnan te doen"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -11816,6 +12047,51 @@
           "over": "Bragnan heeft aan het geïmporteerde gewerkt. In zijn gesprek staat wat het heeft gedaan en wat er voor jou overblijft."
         }
       },
+      "better": {
+        "title": "Wat Bragnan zelf kan doen",
+        "intro": "De andere assistent deed dit met een externe dienst of met een eigen programma. Bragnan kan het hier doen: vink aan wat je wilt, en het regelt het zodra de import klaar is. Er wordt niets gewijzigd of verwijderd in de andere dienst.",
+        "introAfter": "Wat je vóór de import hebt aangevinkt, en wat ervan geworden is.",
+        "introMore": "Wat Bragnan hier kan doen in plaats van een externe dienst of een programma van de andere assistent. Vink er meer aan wanneer je wilt: er wordt niets gewijzigd of verwijderd in de andere dienst.",
+        "insteadOf": "In plaats van {what}",
+        "tick": "Doe het in Bragnan: {title}",
+        "advised": "Aanbevolen",
+        "advisedInfo": "Op basis van wat het in je import zag, zou Bragnan dit doen. De keuze is aan jou.",
+        "do": "{count, plural, one {Doe wat is aangevinkt} other {Doe de # aangevinkte}}",
+        "doInfo": "Bragnan begint er nu aan, in het gesprek van deze import, en schrijft op elke kaart wat ervan geworden is. Het vraagt je voordat het een account verbindt of iets inschakelt.",
+        "ask": "Doe wat ik heb aangevinkt uit wat je voorstelde: {list}. Zeg dan op elke kaart wat ervan geworden is.",
+        "state": {
+          "chosen": "Te doen",
+          "done": "Gedaan",
+          "not_done": "Niet gedaan"
+        },
+        "stateInfo": {
+          "chosen": "Je hebt het aangevinkt. Bragnan doet het met de rest van het werk, in het gesprek van deze import.",
+          "done": "Bragnan heeft het gedaan. De kaart zegt wat er nu is.",
+          "not_done": "Het kon niet worden gedaan zoals het gezegd was. De kaart zegt waarom, en wat er nog over is. Vink het aan om het opnieuw te proberen."
+        },
+        "places": {
+          "calendar": "Agenda",
+          "contacts": "Contacten",
+          "mail": "E-mail",
+          "tables": "Tabellen",
+          "notes": "Notities",
+          "tasks": "Taken",
+          "goals": "Doelen",
+          "automations": "Automatiseringen",
+          "files": "Bestanden",
+          "vault": "Kluis",
+          "web_search": "Webzoeken",
+          "browser": "Browser",
+          "memory": "Geheugen",
+          "voice": "Stem",
+          "apis": "Verbonden diensten",
+          "workshop": "Werkplaats",
+          "github": "GitHub",
+          "computers": "Computers",
+          "apps": "Apps",
+          "creation": "Afbeeldingen, video's en geluiden"
+        }
+      },
       "preview": {
         "title": "Voor het importeren van {platform}",
         "intro": "Er is nog niets geïmporteerd. Controleer wat waar naartoe gaat en importeer dan.",
@@ -12447,7 +12723,8 @@
       "change_goal": "Alterar uma meta",
       "list_packs": "Listar pacotes",
       "add_pack": "Adicionar um pacote",
-      "computer_code": "Dar trabalho a um agente de codificação no meu computador"
+      "computer_code": "Dar trabalho a um agente de codificação no meu computador",
+      "import_propose": "Propor fazer no Bragnan"
     },
     "subjects": {
       "memory": "Memória",
@@ -13862,6 +14139,51 @@
           "over": "O Bragnan trabalhou no que foi importado. A conversa dele diz o que fez e o que resta para si."
         }
       },
+      "better": {
+        "title": "O que o Bragnan pode fazer sozinho",
+        "intro": "O outro assistente fez isso com um serviço externo ou com um programa próprio. O Bragnan pode fazer aqui: marque o que quiser, e ele cuida disso assim que a importação terminar. Nada é alterado ou eliminado no outro serviço.",
+        "introAfter": "O que marcou antes da importação e o que aconteceu com isso.",
+        "introMore": "O que o Bragnan pode fazer aqui em vez de um serviço externo ou de um programa do outro assistente. Marque mais quando quiser: nada é alterado ou eliminado no outro serviço.",
+        "insteadOf": "Em vez de {what}",
+        "tick": "Fazer no Bragnan: {title}",
+        "advised": "Recomendado",
+        "advisedInfo": "Pelo que viu na sua importação, o Bragnan faria isso. A escolha é a sua.",
+        "do": "{count, plural, one {Fazer o que está marcado} other {Fazer os # marcados}}",
+        "doInfo": "O Bragnan começa agora, na conversa desta importação, e escreve em cada cartão o que aconteceu com isso. Pergunta-lhe antes de ligar uma conta ou ativar qualquer coisa.",
+        "ask": "Faça o que marquei entre o que propôs: {list}. Depois diga em cada cartão o que aconteceu com isso.",
+        "state": {
+          "chosen": "A fazer",
+          "done": "Feito",
+          "not_done": "Não feito"
+        },
+        "stateInfo": {
+          "chosen": "Marcou. O Bragnan faz isso com o restante do trabalho, na conversa desta importação.",
+          "done": "O Bragnan fez. O cartão diz o que há agora.",
+          "not_done": "Não foi possível fazer como foi dito. O cartão diz porquê e o que resta. Marque para tentar de novo."
+        },
+        "places": {
+          "calendar": "Calendário",
+          "contacts": "Contactos",
+          "mail": "E-mail",
+          "tables": "Tabelas",
+          "notes": "Notas",
+          "tasks": "Tarefas",
+          "goals": "Metas",
+          "automations": "Automações",
+          "files": "Ficheiros",
+          "vault": "Cofre",
+          "web_search": "Pesquisa na web",
+          "browser": "Navegador",
+          "memory": "Memória",
+          "voice": "Voz",
+          "apis": "Serviços ligados",
+          "workshop": "Oficina",
+          "github": "GitHub",
+          "computers": "Computadores",
+          "apps": "Aplicações",
+          "creation": "Imagens, vídeos e sons"
+        }
+      },
       "preview": {
         "title": "Antes de importar de {platform}",
         "intro": "Nada foi importado ainda. Verifique o que vai para onde e depois importe.",
@@ -14493,7 +14815,8 @@
       "change_goal": "Ändra ett mål",
       "list_packs": "Lista paket",
       "add_pack": "Lägg till ett paket",
-      "computer_code": "Ge arbete till en kodningsagent på min dator"
+      "computer_code": "Ge arbete till en kodningsagent på min dator",
+      "import_propose": "Föreslå att göra det i Bragnan"
     },
     "subjects": {
       "memory": "Minne",
@@ -15908,6 +16231,51 @@
           "over": "Bragnan arbetade med det som importerades. Dess konversation säger vad den gjorde och vad som återstår för dig."
         }
       },
+      "better": {
+        "title": "Vad Bragnan kan göra själv",
+        "intro": "Den andra assistenten gjorde detta med en extern tjänst eller med ett eget program. Bragnan kan göra det här: bocka av det du vill, så tar den hand om det när importen är klar. Inget ändras eller raderas i den andra tjänsten.",
+        "introAfter": "Det du bockade av före importen, och vad det blev av.",
+        "introMore": "Vad Bragnan kan göra här i stället för en extern tjänst eller ett program från den andra assistenten. Bocka av fler när du vill: inget ändras eller raderas i den andra tjänsten.",
+        "insteadOf": "I stället för {what}",
+        "tick": "Gör det i Bragnan: {title}",
+        "advised": "Rekommenderas",
+        "advisedInfo": "Utifrån vad den såg i din import skulle Bragnan göra det. Valet är ditt.",
+        "do": "{count, plural, one {Gör det som är avbockat} other {Gör de # avbockade}}",
+        "doInfo": "Bragnan börjar på det nu, i konversationen för den här importen, och skriver på varje kort vad det blev av. Den frågar dig innan den ansluter ett konto eller slår på något.",
+        "ask": "Gör det jag bockade av bland det du föreslog: {list}. Säg sedan på varje kort vad det blev av.",
+        "state": {
+          "chosen": "Att göra",
+          "done": "Klart",
+          "not_done": "Inte klart"
+        },
+        "stateInfo": {
+          "chosen": "Du bockade av det. Bragnan gör det med resten av arbetet, i konversationen för den här importen.",
+          "done": "Bragnan gjorde det. Kortet säger vad som finns där nu.",
+          "not_done": "Det gick inte att göra som det sades. Kortet säger varför, och vad som återstår. Bocka av det för att försöka igen."
+        },
+        "places": {
+          "calendar": "Kalender",
+          "contacts": "Kontakter",
+          "mail": "E-post",
+          "tables": "Tabeller",
+          "notes": "Anteckningar",
+          "tasks": "Uppgifter",
+          "goals": "Mål",
+          "automations": "Automatiseringar",
+          "files": "Filer",
+          "vault": "Valvet",
+          "web_search": "Webbsökning",
+          "browser": "Webbläsare",
+          "memory": "Minne",
+          "voice": "Röst",
+          "apis": "Anslutna tjänster",
+          "workshop": "Verkstad",
+          "github": "GitHub",
+          "computers": "Datorer",
+          "apps": "Appar",
+          "creation": "Bilder, videor och ljud"
+        }
+      },
       "preview": {
         "title": "Innan import från {platform}",
         "intro": "Inget har importerats än. Kontrollera vad som hamnar var och importera sedan.",
@@ -16539,7 +16907,8 @@
       "change_goal": "Ændr et mål",
       "list_packs": "List pakker",
       "add_pack": "Tilføj en pakke",
-      "computer_code": "Giv arbejde til en kodningsagent på min computer"
+      "computer_code": "Giv arbejde til en kodningsagent på min computer",
+      "import_propose": "Foreslå at gøre det i Bragnan"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -17954,6 +18323,51 @@
           "over": "Bragnan arbejdede på det, der blev importeret. Samtalen siger, hvad den gjorde, og hvad der er tilbage for dig."
         }
       },
+      "better": {
+        "title": "Hvad Bragnan selv kan gøre",
+        "intro": "Den anden assistent gjorde disse ting med en ekstern tjeneste eller med et program af sin egen. Bragnan kan gøre dem her: sæt flueben ved det, du vil have, og den tager sig af det, når importen er færdig. Intet ændres eller slettes i den anden tjeneste.",
+        "introAfter": "Det, du satte flueben ved før importen, og hvad der blev af det.",
+        "introMore": "Det, Bragnan kan gøre her i stedet for en ekstern tjeneste eller et program fra den anden assistent. Sæt flueben ved flere, når du vil: intet ændres eller slettes i den anden tjeneste.",
+        "insteadOf": "I stedet for {what}",
+        "tick": "Gør det i Bragnan: {title}",
+        "advised": "Anbefalet",
+        "advisedInfo": "Ud fra det, den så i din import, ville Bragnan gøre det. Valget er dit.",
+        "do": "{count, plural, one {Gør det, der er markeret} other {Gør de # markerede}}",
+        "doInfo": "Bragnan går i gang nu, i samtalen for denne import, og skriver på hvert kort, hvad der blev af det. Den spørger dig, før den tilknytter en konto eller slår noget til.",
+        "ask": "Gør det, jeg markerede blandt det, du foreslog: {list}. Sig derefter på hvert kort, hvad der blev af det.",
+        "state": {
+          "chosen": "Skal gøres",
+          "done": "Udført",
+          "not_done": "Ikke udført"
+        },
+        "stateInfo": {
+          "chosen": "Du markerede det. Bragnan gør det sammen med resten af arbejdet, i samtalen for denne import.",
+          "done": "Bragnan gjorde det. Kortet siger, hvad der er der nu.",
+          "not_done": "Det kunne ikke gøres, som det blev sagt. Kortet siger hvorfor, og hvad der er tilbage. Markér det for at prøve igen."
+        },
+        "places": {
+          "calendar": "Kalender",
+          "contacts": "Kontakter",
+          "mail": "E-mail",
+          "tables": "Tabeller",
+          "notes": "Noter",
+          "tasks": "Opgaver",
+          "goals": "Mål",
+          "automations": "Automatiseringer",
+          "files": "Filer",
+          "vault": "Boks",
+          "web_search": "Websøgning",
+          "browser": "Browser",
+          "memory": "Hukommelse",
+          "voice": "Stemme",
+          "apis": "Tilknyttede tjenester",
+          "workshop": "Værksted",
+          "github": "GitHub",
+          "computers": "Computere",
+          "apps": "Apps",
+          "creation": "Billeder, videoer og lyde"
+        }
+      },
       "preview": {
         "title": "Før import fra {platform}",
         "intro": "Intet er importeret endnu. Tjek hvad der går hvor, og importer derefter.",
@@ -18585,7 +18999,8 @@
       "change_goal": "Endre et mål",
       "list_packs": "List opp pakker",
       "add_pack": "Legg til en pakke",
-      "computer_code": "Gi arbeid til en kodeagent på min datamaskin"
+      "computer_code": "Gi arbeid til en kodeagent på min datamaskin",
+      "import_propose": "Foreslå å gjøre det i Bragnan"
     },
     "subjects": {
       "memory": "Minne",
@@ -20000,6 +20415,51 @@
           "over": "Bragnan arbeidet med det som ble importert. Samtalen dens sier hva den gjorde, og hva som gjenstår for deg."
         }
       },
+      "better": {
+        "title": "Hva Bragnan kan gjøre selv",
+        "intro": "Den andre assistenten gjorde disse med en ekstern tjeneste eller med et eget program. Bragnan kan gjøre dem her: kryss av det du vil, og den tar seg av det når importen er ferdig. Ingenting endres eller slettes i den andre tjenesten.",
+        "introAfter": "Det du krysset av før importen, og hva det ble av.",
+        "introMore": "Hva Bragnan kan gjøre her i stedet for en ekstern tjeneste eller et program fra den andre assistenten. Kryss av flere når du vil: ingenting endres eller slettes i den andre tjenesten.",
+        "insteadOf": "I stedet for {what}",
+        "tick": "Gjør det i Bragnan: {title}",
+        "advised": "Anbefalt",
+        "advisedInfo": "Ut fra det den så i importen din, ville Bragnan gjort det. Valget er ditt.",
+        "do": "{count, plural, one {Gjør det som er krysset av} other {Gjør de # som er krysset av}}",
+        "doInfo": "Bragnan begynner på det nå, i samtalen for denne importen, og skriver på hvert kort hva det ble av. Den spør deg før den kobler til en konto eller slår noe på.",
+        "ask": "Gjør det jeg krysset av blant det du foreslo: {list}. Si deretter på hvert kort hva det ble av.",
+        "state": {
+          "chosen": "Skal gjøres",
+          "done": "Ferdig",
+          "not_done": "Ikke gjort"
+        },
+        "stateInfo": {
+          "chosen": "Du krysset det av. Bragnan gjør det sammen med resten av arbeidet, i samtalen for denne importen.",
+          "done": "Bragnan gjorde det. Kortet sier hva som er der nå.",
+          "not_done": "Det kunne ikke gjøres slik det ble sagt. Kortet sier hvorfor, og hva som gjenstår. Kryss det av for å prøve igjen."
+        },
+        "places": {
+          "calendar": "Kalender",
+          "contacts": "Kontakter",
+          "mail": "E-post",
+          "tables": "Tabeller",
+          "notes": "Notater",
+          "tasks": "Oppgaver",
+          "goals": "Mål",
+          "automations": "Automatiseringer",
+          "files": "Filer",
+          "vault": "Hvelv",
+          "web_search": "Nettsøk",
+          "browser": "Nettleser",
+          "memory": "Minne",
+          "voice": "Stemme",
+          "apis": "Tilkoblede tjenester",
+          "workshop": "Verksted",
+          "github": "GitHub",
+          "computers": "Datamaskiner",
+          "apps": "Apper",
+          "creation": "Bilder, videoer og lyder"
+        }
+      },
       "preview": {
         "title": "Før import fra {platform}",
         "intro": "Ingenting er importert ennå. Sjekk hva som går hvor, og importer deretter.",
@@ -20631,7 +21091,8 @@
       "change_goal": "Muuta tavoitetta",
       "list_packs": "Listaa paketit",
       "add_pack": "Lisää paketti",
-      "computer_code": "Anna työtä koodausagentille tietokoneellani"
+      "computer_code": "Anna työtä koodausagentille tietokoneellani",
+      "import_propose": "Ehdota sen tekemistä Bragnanissa"
     },
     "subjects": {
       "memory": "Muisti",
@@ -22046,6 +22507,51 @@
           "over": "Bragnan työskenteli tuodun parissa. Sen keskustelu kertoo, mitä se teki ja mitä sinulle on jäljellä."
         }
       },
+      "better": {
+        "title": "Mitä Bragnan voi tehdä itse",
+        "intro": "Toinen avustaja teki nämä ulkoisella palvelulla tai omalla ohjelmallaan. Bragnan voi tehdä ne täällä: rastita haluamasi, ja se hoitaa ne, kun tuonti on valmis. Toisessa palvelussa ei muuteta eikä poisteta mitään.",
+        "introAfter": "Mitä rastit ennen tuontia, ja mitä siitä tuli.",
+        "introMore": "Mitä Bragnan voi tehdä täällä ulkoisen palvelun tai toisen avustajan ohjelman sijaan. Rastita lisää milloin haluat: toisessa palvelussa ei muuteta eikä poisteta mitään.",
+        "insteadOf": "{what} sijaan",
+        "tick": "Tee Bragnanissa: {title}",
+        "advised": "Suositeltu",
+        "advisedInfo": "Tuonnistasi näkemänsä perusteella Bragnan tekisi sen. Valinta on sinun.",
+        "do": "{count, plural, one {Tee rastitettu} other {Tee # rastitettua}}",
+        "doInfo": "Bragnan aloittaa sen nyt tämän tuonnin keskustelussa ja kirjoittaa jokaiselle kortille, mitä siitä tuli. Se kysyy sinulta ennen kuin yhdistää tilin tai ottaa mitään käyttöön.",
+        "ask": "Tee ehdottamistasi se, minkä rastitin: {list}. Kerro sitten jokaisella kortilla, mitä siitä tuli.",
+        "state": {
+          "chosen": "Tehtävä",
+          "done": "Valmis",
+          "not_done": "Ei tehty"
+        },
+        "stateInfo": {
+          "chosen": "Rastitit sen. Bragnan tekee sen muun työn ohessa tämän tuonnin keskustelussa.",
+          "done": "Bragnan teki sen. Kortti kertoo, mitä siellä nyt on.",
+          "not_done": "Sitä ei voitu tehdä niin kuin sanottiin. Kortti kertoo miksi ja mitä on jäljellä. Rastita se yrittääksesi uudelleen."
+        },
+        "places": {
+          "calendar": "Kalenteri",
+          "contacts": "Yhteystiedot",
+          "mail": "Sähköposti",
+          "tables": "Taulukot",
+          "notes": "Muistiinpanot",
+          "tasks": "Tehtävät",
+          "goals": "Tavoitteet",
+          "automations": "Automaatiot",
+          "files": "Tiedostot",
+          "vault": "Holvi",
+          "web_search": "Verkkohaku",
+          "browser": "Selain",
+          "memory": "Muisti",
+          "voice": "Ääni",
+          "apis": "Yhdistetyt palvelut",
+          "workshop": "Verstas",
+          "github": "GitHub",
+          "computers": "Tietokoneet",
+          "apps": "Sovellukset",
+          "creation": "Kuvat, videot ja äänet"
+        }
+      },
       "preview": {
         "title": "Ennen tuontia kohteesta {platform}",
         "intro": "Mitään ei ole vielä tuotu. Tarkista, mitä menee minne, ja tuo sitten.",
@@ -22677,7 +23183,8 @@
       "change_goal": "更改目标",
       "list_packs": "列出包",
       "add_pack": "添加包",
-      "computer_code": "在我电脑上给编码代理分配任务"
+      "computer_code": "在我电脑上给编码代理分配任务",
+      "import_propose": "提议在 Bragnan 中执行"
     },
     "subjects": {
       "memory": "记忆",
@@ -24092,6 +24599,51 @@
           "over": "Bragnan 已处理导入的内容。它的对话说明了它做了什么，以及还有哪些需要您来做。"
         }
       },
+      "better": {
+        "title": "Bragnan 自己能做什么",
+        "intro": "另一个助手通过外部服务或它自己的程序完成了这些事。Bragnan 可以在这里完成它们：勾选您想要的，导入完成后它就会处理。另一个服务中的任何内容都不会被更改或删除。",
+        "introAfter": "您在导入前勾选的内容，以及它们的结果。",
+        "introMore": "Bragnan 可以在这里代替外部服务或另一个助手的程序完成的事情。您可以随时勾选更多：另一个服务中的任何内容都不会被更改或删除。",
+        "insteadOf": "代替 {what}",
+        "tick": "在 Bragnan 中执行：{title}",
+        "advised": "推荐",
+        "advisedInfo": "根据它在您的导入中看到的内容，Bragnan 会执行此操作。由您决定。",
+        "do": "{count, plural, one {执行已勾选的内容} other {执行已勾选的 # 项}}",
+        "doInfo": "Bragnan 现在就在本次导入的对话中开始处理，并在每张卡片上写明结果。在连接账户或开启任何功能之前，它会先询问您。",
+        "ask": "执行我在您提议的内容中勾选的项目：{list}。然后在每张卡片上说明结果。",
+        "state": {
+          "chosen": "待执行",
+          "done": "已完成",
+          "not_done": "未完成"
+        },
+        "stateInfo": {
+          "chosen": "您已勾选。Bragnan 会在本次导入的对话中与其他工作一起执行。",
+          "done": "Bragnan 已完成。卡片上说明了现在有什么。",
+          "not_done": "无法按所述方式完成。卡片上说明了原因以及剩余内容。勾选它以重试。"
+        },
+        "places": {
+          "calendar": "日历",
+          "contacts": "联系人",
+          "mail": "电子邮件",
+          "tables": "表格",
+          "notes": "笔记",
+          "tasks": "任务",
+          "goals": "目标",
+          "automations": "自动化",
+          "files": "文件",
+          "vault": "保险库",
+          "web_search": "网页搜索",
+          "browser": "浏览器",
+          "memory": "记忆",
+          "voice": "语音",
+          "apis": "已连接的服务",
+          "workshop": "工坊",
+          "github": "GitHub",
+          "computers": "计算机",
+          "apps": "应用",
+          "creation": "图像、视频和声音"
+        }
+      },
       "preview": {
         "title": "从{platform}导入前",
         "intro": "尚未导入任何内容。请检查各项的对应位置，然后进行导入。",
@@ -24723,7 +25275,8 @@
       "change_goal": "目標を変更する",
       "list_packs": "パック一覧",
       "add_pack": "パックを追加",
-      "computer_code": "自分のコンピュータ上のコーディングエージェントに作業をリクエストする"
+      "computer_code": "自分のコンピュータ上のコーディングエージェントに作業をリクエストする",
+      "import_propose": "Bragnanで実行することを提案"
     },
     "subjects": {
       "memory": "記憶",
@@ -26138,6 +26691,51 @@
           "over": "Bragnan はインポートされたものに取り組みました。何をしたか、あなたに残っていることは会話にあります。"
         }
       },
+      "better": {
+        "title": "Bragnanが自分でできること",
+        "intro": "他のアシスタントは、外部サービスや独自のプログラムを使ってこれらを行いました。Bragnanはここでそれらを行えます。やりたいものにチェックを入れると、インポートが完了した時点で処理します。他のサービス内のものは何も変更・削除されません。",
+        "introAfter": "インポート前にチェックしたものと、その結果です。",
+        "introMore": "Bragnanが外部サービスや他のアシスタントのプログラムの代わりにここでできることです。いつでも追加でチェックできます。他のサービス内のものは何も変更・削除されません。",
+        "insteadOf": "{what}の代わりに",
+        "tick": "Bragnanで実行: {title}",
+        "advised": "おすすめ",
+        "advisedInfo": "インポートで確認した内容から、Bragnanはこれを実行することをおすすめします。選ぶのはあなたです。",
+        "do": "{count, plural, other {チェックしたものを実行（#件）}}",
+        "doInfo": "Bragnanは今すぐこのインポートの会話内で作業を開始し、各カードに結果を書き込みます。アカウントを接続したり何かをオンにしたりする前には、あなたに確認します。",
+        "ask": "提案されたもののうち、私がチェックしたものを実行してください: {list}。その後、各カードに結果を書いてください。",
+        "state": {
+          "chosen": "実行予定",
+          "done": "完了",
+          "not_done": "未完了"
+        },
+        "stateInfo": {
+          "chosen": "チェック済みです。Bragnanはこのインポートの会話内で、残りの作業と一緒に実行します。",
+          "done": "Bragnanが実行しました。カードに現在の内容が表示されています。",
+          "not_done": "説明どおりには実行できませんでした。カードに理由と残っている内容が表示されています。再試行するにはチェックしてください。"
+        },
+        "places": {
+          "calendar": "カレンダー",
+          "contacts": "連絡先",
+          "mail": "メール",
+          "tables": "テーブル",
+          "notes": "ノート",
+          "tasks": "タスク",
+          "goals": "目標",
+          "automations": "自動化",
+          "files": "ファイル",
+          "vault": "保管庫",
+          "web_search": "ウェブ検索",
+          "browser": "ブラウザ",
+          "memory": "記憶",
+          "voice": "音声",
+          "apis": "接続済みサービス",
+          "workshop": "工房",
+          "github": "GitHub",
+          "computers": "コンピューター",
+          "apps": "アプリ",
+          "creation": "画像、動画、音声"
+        }
+      },
       "preview": {
         "title": "{platform}からインポートする前に",
         "intro": "まだ何もインポートされていません。何がどこに行くのか確認してから、インポートしてください。",
@@ -26769,7 +27367,8 @@
       "change_goal": "목표 변경",
       "list_packs": "팩 목록",
       "add_pack": "팩 추가",
-      "computer_code": "내 컴퓨터의 코딩 에이전트에 작업 할당"
+      "computer_code": "내 컴퓨터의 코딩 에이전트에 작업 할당",
+      "import_propose": "Bragnan에서 실행 제안"
     },
     "subjects": {
       "memory": "메모리",
@@ -28184,6 +28783,51 @@
           "over": "Bragnan이 가져온 내용을 작업했습니다. 무엇을 했고 무엇이 남았는지는 대화에 나와 있습니다."
         }
       },
+      "better": {
+        "title": "Bragnan이 직접 할 수 있는 것",
+        "intro": "다른 어시스턴트는 이런 것들을 외부 서비스나 자체 프로그램으로 처리했습니다. Bragnan은 여기서 직접 할 수 있습니다. 원하는 항목에 체크하면 가져오기가 끝난 후 처리해 드립니다. 다른 서비스의 내용은 변경되거나 삭제되지 않습니다.",
+        "introAfter": "가져오기 전에 체크한 항목과 그 결과입니다.",
+        "introMore": "Bragnan이 외부 서비스나 다른 어시스턴트의 프로그램 대신 여기서 할 수 있는 것들입니다. 원할 때 언제든 더 체크하세요. 다른 서비스의 내용은 변경되거나 삭제되지 않습니다.",
+        "insteadOf": "{what} 대신",
+        "tick": "Bragnan에서 실행: {title}",
+        "advised": "추천",
+        "advisedInfo": "가져온 내용을 보고 Bragnan이 추천하는 작업입니다. 선택은 자유입니다.",
+        "do": "{count, plural, one {체크한 항목 실행} other {체크한 #개 항목 실행}}",
+        "doInfo": "Bragnan이 지금 이 가져오기의 대화에서 작업을 시작하고, 각 카드에 결과를 기록합니다. 계정을 연결하거나 무언가를 켜기 전에 먼저 물어봅니다.",
+        "ask": "제안한 것 중 제가 체크한 항목을 실행해 주세요: {list}. 그런 다음 각 카드에 결과를 적어 주세요.",
+        "state": {
+          "chosen": "할 일",
+          "done": "완료",
+          "not_done": "미완료"
+        },
+        "stateInfo": {
+          "chosen": "체크하셨습니다. Bragnan이 이 가져오기의 대화에서 나머지 작업과 함께 처리합니다.",
+          "done": "Bragnan이 처리했습니다. 카드에 현재 상태가 표시됩니다.",
+          "not_done": "말씀하신 대로 처리할 수 없었습니다. 카드에 이유와 남은 내용이 표시됩니다. 다시 시도하려면 체크하세요."
+        },
+        "places": {
+          "calendar": "캘린더",
+          "contacts": "연락처",
+          "mail": "이메일",
+          "tables": "테이블",
+          "notes": "메모",
+          "tasks": "할 일",
+          "goals": "목표",
+          "automations": "자동화",
+          "files": "파일",
+          "vault": "보관함",
+          "web_search": "웹 검색",
+          "browser": "브라우저",
+          "memory": "기억",
+          "voice": "음성",
+          "apis": "연결된 서비스",
+          "workshop": "작업실",
+          "github": "GitHub",
+          "computers": "컴퓨터",
+          "apps": "앱",
+          "creation": "이미지, 동영상 및 사운드"
+        }
+      },
       "preview": {
         "title": "{platform}에서 가져오기 전",
         "intro": "아직 가져온 항목이 없습니다. 어디에 무엇이 들어가는지 확인한 후 가져오세요.",
@@ -28815,7 +29459,8 @@
       "change_goal": "تغيير هدف",
       "list_packs": "عرض الحزم",
       "add_pack": "إضافة حزمة",
-      "computer_code": "أعطِ مهمة لوكيل برمجة على جهاز الكمبيوتر الخاص بي"
+      "computer_code": "أعطِ مهمة لوكيل برمجة على جهاز الكمبيوتر الخاص بي",
+      "import_propose": "اقترح تنفيذها في Bragnan"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -30230,6 +30875,51 @@
           "over": "عمل Bragnan على ما استُورد. تقول محادثته ما فعله، وما تبقى لك."
         }
       },
+      "better": {
+        "title": "ما يمكن لـ Bragnan فعله بنفسه",
+        "intro": "المساعد الآخر أنجز هذه الأمور عبر خدمة خارجية أو ببرنامج خاص به. يمكن لـ Bragnan إنجازها هنا: علّم على ما تريده، وسيتولى أمره بمجرد اكتمال الاستيراد. لا يتم تغيير أو حذف أي شيء في الخدمة الأخرى.",
+        "introAfter": "ما علّمت عليه قبل الاستيراد، وما آلت إليه النتيجة.",
+        "introMore": "ما يمكن لـ Bragnan فعله هنا بدلاً من خدمة خارجية أو برنامج المساعد الآخر. علّم على المزيد متى شئت: لا يتم تغيير أو حذف أي شيء في الخدمة الأخرى.",
+        "insteadOf": "بدلاً من {what}",
+        "tick": "افعلها في Bragnan: {title}",
+        "advised": "موصى به",
+        "advisedInfo": "بناءً على ما رآه في الاستيراد، سيفعلها Bragnan. القرار لك.",
+        "do": "{count, plural, zero {تنفيذ ما تم تعليمه} one {تنفيذ ما تم تعليمه} two {تنفيذ العنصرين المعلَّمين} few {تنفيذ # عناصر معلَّمة} many {تنفيذ # عنصرًا معلَّمًا} other {تنفيذ # عنصر معلَّم}}",
+        "doInfo": "يبدأ Bragnan العمل عليها الآن، في محادثة هذا الاستيراد، ويكتب على كل بطاقة ما آلت إليه النتيجة. يسألك قبل أن يربط حسابًا أو يشغّل أي شيء.",
+        "ask": "نفّذ ما علّمت عليه مما اقترحته: {list}. ثم اذكر على كل بطاقة ما آلت إليه النتيجة.",
+        "state": {
+          "chosen": "للتنفيذ",
+          "done": "تم",
+          "not_done": "لم يتم"
+        },
+        "stateInfo": {
+          "chosen": "لقد علّمت عليه. سينفذه Bragnan مع بقية العمل، في محادثة هذا الاستيراد.",
+          "done": "أنجزه Bragnan. توضح البطاقة ما هو موجود الآن.",
+          "not_done": "تعذّر تنفيذه كما ذُكر. توضح البطاقة السبب وما تبقّى. علّم عليه للمحاولة مرة أخرى."
+        },
+        "places": {
+          "calendar": "التقويم",
+          "contacts": "جهات الاتصال",
+          "mail": "البريد الإلكتروني",
+          "tables": "الجداول",
+          "notes": "الملاحظات",
+          "tasks": "المهام",
+          "goals": "الأهداف",
+          "automations": "الأتمتة",
+          "files": "الملفات",
+          "vault": "الخزنة",
+          "web_search": "البحث على الويب",
+          "browser": "المتصفح",
+          "memory": "الذاكرة",
+          "voice": "الصوت",
+          "apis": "الخدمات المتصلة",
+          "workshop": "الورشة",
+          "github": "GitHub",
+          "computers": "أجهزة الكمبيوتر",
+          "apps": "التطبيقات",
+          "creation": "الصور ومقاطع الفيديو والأصوات"
+        }
+      },
       "preview": {
         "title": "قبل الاستيراد من {platform}",
         "intro": "لم يتم استيراد أي شيء بعد. تحقق من أين يذهب كل شيء، ثم قم بالاستيراد.",
@@ -30861,7 +31551,8 @@
       "change_goal": "एक लक्ष्य बदलें",
       "list_packs": "पैक सूचीबद्ध करें",
       "add_pack": "एक पैक जोड़ें",
-      "computer_code": "मेरे कंप्यूटर पर कोडिंग एजेंट को काम दें"
+      "computer_code": "मेरे कंप्यूटर पर कोडिंग एजेंट को काम दें",
+      "import_propose": "Bragnan में इसे करने का प्रस्ताव दें"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -32276,6 +32967,51 @@
           "over": "Bragnan ने जो आयात किया गया था, उस पर काम किया। उसकी बातचीत बताती है कि उसने क्या किया, और आपके लिए क्या बचा है।"
         }
       },
+      "better": {
+        "title": "Bragnan स्वयं क्या कर सकता है",
+        "intro": "दूसरे सहायक ने ये काम किसी बाहरी सेवा से या अपने किसी प्रोग्राम से किए थे। Bragnan इन्हें यहीं कर सकता है: जो आप चाहते हैं उसे टिक करें, और आयात पूरा होने पर यह उसका ध्यान रखेगा। दूसरी सेवा में कुछ भी बदला या हटाया नहीं जाता।",
+        "introAfter": "आयात से पहले आपने जो टिक किया था, और उसका क्या हुआ।",
+        "introMore": "Bragnan किसी बाहरी सेवा या दूसरे सहायक के प्रोग्राम के बजाय यहाँ क्या कर सकता है। जब चाहें और टिक करें: दूसरी सेवा में कुछ भी बदला या हटाया नहीं जाता।",
+        "insteadOf": "{what} के बजाय",
+        "tick": "Bragnan में करें: {title}",
+        "advised": "अनुशंसित",
+        "advisedInfo": "आपके आयात में जो देखा, उसके आधार पर Bragnan इसे करेगा। चुनाव आपका है।",
+        "do": "{count, plural, one {जो टिक किया है उसे करें} other {टिक किए गए # काम करें}}",
+        "doInfo": "Bragnan अभी इस पर काम शुरू करता है, इस आयात की बातचीत में, और हर कार्ड पर लिखता है कि उसका क्या हुआ। किसी खाते को जोड़ने या कुछ भी चालू करने से पहले यह आपसे पूछता है।",
+        "ask": "आपने जो प्रस्ताव दिए उनमें से जो मैंने टिक किया है उसे करें: {list}। फिर हर कार्ड पर बताएं कि उसका क्या हुआ।",
+        "state": {
+          "chosen": "करना है",
+          "done": "हो गया",
+          "not_done": "नहीं हुआ"
+        },
+        "stateInfo": {
+          "chosen": "आपने इसे टिक किया। Bragnan इसे बाकी काम के साथ, इस आयात की बातचीत में करेगा।",
+          "done": "Bragnan ने इसे किया। कार्ड बताता है कि अब वहाँ क्या है।",
+          "not_done": "जैसा कहा गया था वैसा नहीं हो सका। कार्ड बताता है क्यों, और क्या बाकी है। फिर से कोशिश करने के लिए इसे टिक करें।"
+        },
+        "places": {
+          "calendar": "कैलेंडर",
+          "contacts": "संपर्क",
+          "mail": "ईमेल",
+          "tables": "तालिकाएँ",
+          "notes": "नोट्स",
+          "tasks": "कार्य",
+          "goals": "लक्ष्य",
+          "automations": "ऑटोमेशन",
+          "files": "फ़ाइलें",
+          "vault": "वॉल्ट",
+          "web_search": "वेब खोज",
+          "browser": "ब्राउज़र",
+          "memory": "मेमोरी",
+          "voice": "आवाज़",
+          "apis": "कनेक्टेड सेवाएँ",
+          "workshop": "कार्यशाला",
+          "github": "GitHub",
+          "computers": "कंप्यूटर",
+          "apps": "ऐप्स",
+          "creation": "चित्र, वीडियो और ध्वनियाँ"
+        }
+      },
       "preview": {
         "title": "{platform} से आयात करने से पहले",
         "intro": "अभी तक कुछ भी आयात नहीं किया गया है। देखें कि क्या कहाँ जाता है, फिर आयात करें।",
@@ -32907,7 +33643,8 @@
       "change_goal": "Məqsədi dəyiş",
       "list_packs": "Paketləri siyahıla",
       "add_pack": "Paket əlavə et",
-      "computer_code": "Kompüterimdə kodlaşdırma agentinə iş ver"
+      "computer_code": "Kompüterimdə kodlaşdırma agentinə iş ver",
+      "import_propose": "Bragnanda etməyi təklif edin"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -34322,6 +35059,51 @@
           "over": "Bragnan idxal olunanlar üzərində işlədi. Söhbəti nə etdiyini və sizin üçün nəyin qaldığını deyir."
         }
       },
+      "better": {
+        "title": "Bragnanın özü nə edə bilər",
+        "intro": "Digər köməkçi bunları xarici xidmətlə və ya öz proqramı ilə edirdi. Bragnan bunları burada edə bilər: istədiklərinizi işarələyin, o, idxal bitdikdən sonra bunlarla məşğul olacaq. Digər xidmətdə heç nə dəyişdirilmir və silinmir.",
+        "introAfter": "İdxaldan əvvəl işarələdikləriniz və onların nəticəsi.",
+        "introMore": "Bragnanın xarici xidmət və ya digər köməkçinin proqramı əvəzinə burada nə edə biləcəyi. İstədiyiniz vaxt daha çoxunu işarələyə bilərsiniz: digər xidmətdə heç nə dəyişdirilmir və silinmir.",
+        "insteadOf": "{what} əvəzinə",
+        "tick": "Bragnanda edin: {title}",
+        "advised": "Tövsiyə olunur",
+        "advisedInfo": "İdxalınızda gördüklərinə əsasən, Bragnan bunu edərdi. Seçim sizindir.",
+        "do": "{count, plural, one {İşarələnəni et} other {İşarələnən #-ni et}}",
+        "doInfo": "Bragnan indi bu idxalın söhbətində işə başlayır və hər kartda nəticəni yazır. Hesab qoşmadan və ya hər hansı bir şeyi aktivləşdirməzdən əvvəl sizdən soruşur.",
+        "ask": "Təklif etdikləriniz arasından işarələdiklərimi edin: {list}. Sonra hər kartda nəticəni yazın.",
+        "state": {
+          "chosen": "Ediləcək",
+          "done": "Edildi",
+          "not_done": "Edilmədi"
+        },
+        "stateInfo": {
+          "chosen": "Siz işarələdiniz. Bragnan bunu bu idxalın söhbətində qalan işlərlə birlikdə edir.",
+          "done": "Bragnan bunu etdi. Kart indi nə olduğunu göstərir.",
+          "not_done": "Deyildiyi kimi edilə bilmədi. Kart səbəbini və nəyin qaldığını göstərir. Yenidən cəhd etmək üçün işarələyin."
+        },
+        "places": {
+          "calendar": "Təqvim",
+          "contacts": "Kontaktlar",
+          "mail": "E-poçt",
+          "tables": "Cədvəllər",
+          "notes": "Qeydlər",
+          "tasks": "Tapşırıqlar",
+          "goals": "Məqsədlər",
+          "automations": "Avtomatlaşdırmalar",
+          "files": "Fayllar",
+          "vault": "Seyf",
+          "web_search": "Veb axtarış",
+          "browser": "Brauzer",
+          "memory": "Yaddaş",
+          "voice": "Səs",
+          "apis": "Qoşulmuş xidmətlər",
+          "workshop": "Emalatxana",
+          "github": "GitHub",
+          "computers": "Kompüterlər",
+          "apps": "Tətbiqlər",
+          "creation": "Şəkillər, videolar və səslər"
+        }
+      },
       "preview": {
         "title": "{platform} platformundan idxal etməzdən əvvəl",
         "intro": "Hələ heç nə idxal edilməyib. Nəyin hara getdiyini yoxlayın, sonra idxal edin.",
@@ -34953,7 +35735,8 @@
       "change_goal": "Փոխել նպատակը",
       "list_packs": "Ցուցակել փաթեթները",
       "add_pack": "Ավելացնել փաթեթ",
-      "computer_code": "Աշխատանք տալ կոդավորման գործակալին իմ համակարգչում։"
+      "computer_code": "Աշխատանք տալ կոդավորման գործակալին իմ համակարգչում։",
+      "import_propose": "Առաջարկել անել Bragnan-ում"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -36368,6 +37151,51 @@
           "over": "Bragnan-ը աշխատել է ներմուծվածի վրա։ Նրա զրույցը ասում է, թե ինչ է արել և ինչ է մնացել քեզ։"
         }
       },
+      "better": {
+        "title": "Ինչ կարող է Bragnan-ը ինքը անել",
+        "intro": "Մյուս օգնականը դրանք արել է արտաքին ծառայության կամ իր սեփական ծրագրի միջոցով։ Bragnan-ը կարող է դրանք անել այստեղ՝ նշեք, թե ինչ եք ուզում, և նա կզբաղվի դրանով, հենց ներմուծումն ավարտվի։ Մյուս ծառայությունում ոչինչ չի փոխվում կամ ջնջվում։",
+        "introAfter": "Ինչ եք նշել ներմուծումից առաջ, և ինչ եղավ դրա հետ։",
+        "introMore": "Ինչ կարող է Bragnan-ը անել այստեղ արտաքին ծառայության կամ մյուս օգնականի ծրագրի փոխարեն։ Նշեք ավելին, երբ ուզենաք՝ մյուս ծառայությունում ոչինչ չի փոխվում կամ ջնջվում։",
+        "insteadOf": "{what}-ի փոխարեն",
+        "tick": "Անել Bragnan-ում՝ {title}",
+        "advised": "Խորհուրդ է տրվում",
+        "advisedInfo": "Ելնելով ձեր ներմուծումից տեսածից՝ Bragnan-ը կանի դա։ Ընտրությունը ձերն է։",
+        "do": "{count, plural, one {Անել նշվածը} other {Անել նշված #-ը}}",
+        "doInfo": "Bragnan-ը սկսում է դա հիմա՝ այս ներմուծման զրույցում, և յուրաքանչյուր քարտի վրա գրում է, թե ինչ եղավ դրա հետ։ Նա ձեզ հարցնում է, նախքան հաշիվ միացնելը կամ ինչ-որ բան միացնելը։",
+        "ask": "Արեք այն, ինչ ես նշել եմ ձեր առաջարկածներից՝ {list}։ Հետո յուրաքանչյուր քարտի վրա ասեք, թե ինչ եղավ դրա հետ։",
+        "state": {
+          "chosen": "Անելիք",
+          "done": "Արված է",
+          "not_done": "Չի արվել"
+        },
+        "stateInfo": {
+          "chosen": "Դուք նշել եք այն։ Bragnan-ը կանի դա մնացած աշխատանքի հետ միասին՝ այս ներմուծման զրույցում։",
+          "done": "Bragnan-ը կատարել է այն։ Քարտը ասում է, թե ինչ կա հիմա։",
+          "not_done": "Այն չհաջողվեց անել այնպես, ինչպես ասված էր։ Քարտը ասում է, թե ինչու, և ինչ է մնացել։ Նշեք այն՝ նորից փորձելու համար։"
+        },
+        "places": {
+          "calendar": "Օրացույց",
+          "contacts": "Կոնտակտներ",
+          "mail": "Էլ. փոստ",
+          "tables": "Աղյուսակներ",
+          "notes": "Նշումներ",
+          "tasks": "Առաջադրանքներ",
+          "goals": "Նպատակներ",
+          "automations": "Ավտոմատացումներ",
+          "files": "Ֆայլեր",
+          "vault": "Պահոց",
+          "web_search": "Վեբ որոնում",
+          "browser": "Բրաուզեր",
+          "memory": "Հիշողություն",
+          "voice": "Ձայն",
+          "apis": "Միացված ծառայություններ",
+          "workshop": "Արհեստանոց",
+          "github": "GitHub",
+          "computers": "Համակարգիչներ",
+          "apps": "Հավելվածներ",
+          "creation": "Պատկերներ, տեսանյութեր և ձայներ"
+        }
+      },
       "preview": {
         "title": "Նախքան {platform}-ից ներմուծելը",
         "intro": "Դեռ ոչինչ ներմուծված չէ։ Ստուգեք, թե ինչն ուր է գնում, այնուհետև ներմուծեք։",
@@ -36999,7 +37827,8 @@
       "change_goal": "მიზნის შეცვლა",
       "list_packs": "პაკეტების ჩამოთვლა",
       "add_pack": "პაკეტის დამატება",
-      "computer_code": "სამუშაოს მიცემა კოდირების აგენტისთვის ჩემს კომპიუტერზე"
+      "computer_code": "სამუშაოს მიცემა კოდირების აგენტისთვის ჩემს კომპიუტერზე",
+      "import_propose": "Bragnan-ში გაკეთების შემოთავაზება"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -38414,6 +39243,51 @@
           "over": "Bragnan მუშაობდა იმპორტირებულზე. მისი საუბარი ამბობს რა გააკეთა და რა დარჩა თქვენთვის."
         }
       },
+      "better": {
+        "title": "რისი გაკეთება შეუძლია თავად Bragnan-ს",
+        "intro": "სხვა ასისტენტი ამას აკეთებდა გარე სერვისით ან საკუთარი პროგრამით. Bragnan-ს ეს აქ შეუძლია: მონიშნეთ, რაც გსურთ, და ის ამას იმპორტის დასრულებისთანავე მოაგვარებს. სხვა სერვისში არაფერი იცვლება და არ იშლება.",
+        "introAfter": "რაც იმპორტამდე მონიშნეთ და რა გამოვიდა მისგან.",
+        "introMore": "რისი გაკეთება შეუძლია Bragnan-ს აქ გარე სერვისის ან სხვა ასისტენტის პროგრამის ნაცვლად. მონიშნეთ მეტი, როცა გსურთ: სხვა სერვისში არაფერი იცვლება და არ იშლება.",
+        "insteadOf": "{what}-ის ნაცვლად",
+        "tick": "Bragnan-ში გაკეთება: {title}",
+        "advised": "რეკომენდებულია",
+        "advisedInfo": "თქვენს იმპორტში ნანახის მიხედვით, Bragnan ამას გააკეთებდა. არჩევანი თქვენია.",
+        "do": "{count, plural, one {მონიშნულის გაკეთება} other {# მონიშნულის გაკეთება}}",
+        "doInfo": "Bragnan ახლავე იწყებს ამას, ამ იმპორტის საუბარში, და თითოეულ ბარათზე წერს, რა გამოვიდა მისგან. ანგარიშის დაკავშირებამდე ან რაიმეს ჩართვამდე თქვენ გკითხავთ.",
+        "ask": "გააკეთეთ, რაც მე მოვნიშნე იმათგან, რაც თქვენ შემომთავაზეთ: {list}. შემდეგ თითოეულ ბარათზე თქვით, რა გამოვიდა მისგან.",
+        "state": {
+          "chosen": "გასაკეთებელი",
+          "done": "შესრულებულია",
+          "not_done": "არ არის შესრულებული"
+        },
+        "stateInfo": {
+          "chosen": "თქვენ მონიშნეთ. Bragnan ამას დანარჩენ სამუშაოსთან ერთად გააკეთებს, ამ იმპორტის საუბარში.",
+          "done": "Bragnan-მა გააკეთა. ბარათი ამბობს, რა არის ახლა იქ.",
+          "not_done": "ვერ შესრულდა ისე, როგორც ითქვა. ბარათი ამბობს, რატომ და რა დარჩა. ხელახლა ცდისთვის მონიშნეთ."
+        },
+        "places": {
+          "calendar": "კალენდარი",
+          "contacts": "კონტაქტები",
+          "mail": "ელფოსტა",
+          "tables": "ცხრილები",
+          "notes": "შენიშვნები",
+          "tasks": "დავალებები",
+          "goals": "მიზნები",
+          "automations": "ავტომატიზაციები",
+          "files": "ფაილები",
+          "vault": "სეიფი",
+          "web_search": "ვებ-ძიება",
+          "browser": "ბრაუზერი",
+          "memory": "მეხსიერება",
+          "voice": "ხმა",
+          "apis": "დაკავშირებული სერვისები",
+          "workshop": "სახელოსნო",
+          "github": "GitHub",
+          "computers": "კომპიუტერები",
+          "apps": "აპები",
+          "creation": "სურათები, ვიდეოები და ხმები"
+        }
+      },
       "preview": {
         "title": "იმპორტამდე {platform}-დან",
         "intro": "ჯერ არაფერია იმპორტირებული. შეამოწმეთ რა სად მიდის, შემდეგ იმპორტი გააკეთეთ.",
@@ -39045,7 +39919,8 @@
       "change_goal": "Bir hedefi değiştir",
       "list_packs": "Paketleri listele",
       "add_pack": "Paket ekle",
-      "computer_code": "Bilgisayarımdaki bir kodlama aracısına iş verin"
+      "computer_code": "Bilgisayarımdaki bir kodlama aracısına iş verin",
+      "import_propose": "Bragnan'da yapmayı önerin"
     },
     "subjects": {
       "memory": "Bellek",
@@ -40460,6 +41335,51 @@
           "over": "Bragnan içe aktarılanlar üzerinde çalıştı. Konuşması ne yaptığını ve sizin için neyin kaldığını söylüyor."
         }
       },
+      "better": {
+        "title": "Bragnan'ın kendisinin yapabilecekleri",
+        "intro": "Diğer asistan bunları harici bir hizmetle ya da kendi programıyla yaptı. Bragnan bunları burada yapabilir: istediklerinizi işaretleyin, içe aktarma tamamlandığında o ilgilenir. Diğer hizmette hiçbir şey değiştirilmez veya silinmez.",
+        "introAfter": "İçe aktarmadan önce işaretledikleriniz ve bunlara ne olduğu.",
+        "introMore": "Bragnan'ın harici bir hizmet ya da diğer asistanın bir programı yerine burada yapabilecekleri. İstediğiniz zaman daha fazlasını işaretleyin: diğer hizmette hiçbir şey değiştirilmez veya silinmez.",
+        "insteadOf": "{what} yerine",
+        "tick": "Bragnan'da yapın: {title}",
+        "advised": "Önerilen",
+        "advisedInfo": "İçe aktarmanızda gördüklerine göre Bragnan bunu yapardı. Seçim sizin.",
+        "do": "{count, plural, one {İşaretli olanı yapın} other {İşaretli # öğeyi yapın}}",
+        "doInfo": "Bragnan şimdi bu içe aktarmanın konuşmasında buna başlar ve her kartın üzerine ne olduğunu yazar. Bir hesabı bağlamadan veya bir şeyi açmadan önce size sorar.",
+        "ask": "Önerdikleriniz arasında işaretlediklerimi yapın: {list}. Sonra her kartın üzerine ne olduğunu söyleyin.",
+        "state": {
+          "chosen": "Yapılacak",
+          "done": "Yapıldı",
+          "not_done": "Yapılmadı"
+        },
+        "stateInfo": {
+          "chosen": "İşaretlediniz. Bragnan bunu bu içe aktarmanın konuşmasında işin geri kalanıyla birlikte yapar.",
+          "done": "Bragnan bunu yaptı. Kart şu anda orada ne olduğunu söyler.",
+          "not_done": "Söylendiği gibi yapılamadı. Kart nedenini ve geriye ne kaldığını söyler. Tekrar denemek için işaretleyin."
+        },
+        "places": {
+          "calendar": "Takvim",
+          "contacts": "Kişiler",
+          "mail": "E-posta",
+          "tables": "Tablolar",
+          "notes": "Notlar",
+          "tasks": "Görevler",
+          "goals": "Hedefler",
+          "automations": "Otomasyonlar",
+          "files": "Dosyalar",
+          "vault": "Kasa",
+          "web_search": "Web araması",
+          "browser": "Tarayıcı",
+          "memory": "Bellek",
+          "voice": "Ses",
+          "apis": "Bağlı hizmetler",
+          "workshop": "Atölye",
+          "github": "GitHub",
+          "computers": "Bilgisayarlar",
+          "apps": "Uygulamalar",
+          "creation": "Görseller, videolar ve sesler"
+        }
+      },
       "preview": {
         "title": "{platform}'dan içe aktarmadan önce",
         "intro": "Henüz hiçbir şey içe aktarılmadı. Neyin nereye gittiğini kontrol edin, ardından içe aktarın.",
@@ -41091,7 +42011,8 @@
       "change_goal": "Изменить цель",
       "list_packs": "Список наборов",
       "add_pack": "Добавить набор",
-      "computer_code": "Дать задачу агенту кодирования на моем компьютере"
+      "computer_code": "Дать задачу агенту кодирования на моем компьютере",
+      "import_propose": "Предложить сделать это в Bragnan"
     },
     "subjects": {
       "memory": "Память",
@@ -42506,6 +43427,51 @@
           "over": "Bragnan поработал над импортированным. В его беседе сказано, что он сделал и что осталось для вас."
         }
       },
+      "better": {
+        "title": "Что Bragnan может сделать сам",
+        "intro": "Другой ассистент делал это через внешний сервис или собственную программу. Bragnan может сделать это здесь: отметьте, что вам нужно, и он позаботится об этом после завершения импорта. В другом сервисе ничего не меняется и не удаляется.",
+        "introAfter": "Что вы отметили перед импортом и что из этого получилось.",
+        "introMore": "Что Bragnan может сделать здесь вместо внешнего сервиса или программы другого ассистента. Отмечайте больше пунктов, когда захотите: в другом сервисе ничего не меняется и не удаляется.",
+        "insteadOf": "Вместо {what}",
+        "tick": "Сделать в Bragnan: {title}",
+        "advised": "Рекомендуется",
+        "advisedInfo": "Судя по тому, что Bragnan увидел в вашем импорте, он бы это сделал. Выбор за вами.",
+        "do": "{count, plural, one {Сделать отмеченное} few {Сделать # отмеченных} many {Сделать # отмеченных} other {Сделать # отмеченных}}",
+        "doInfo": "Bragnan приступает к этому сейчас, в беседе этого импорта, и пишет на каждой карточке, что из этого получилось. Он спросит вас, прежде чем подключить аккаунт или что-либо включить.",
+        "ask": "Сделайте то, что я отметил среди предложенного вами: {list}. Затем напишите на каждой карточке, что из этого получилось.",
+        "state": {
+          "chosen": "К выполнению",
+          "done": "Готово",
+          "not_done": "Не выполнено"
+        },
+        "stateInfo": {
+          "chosen": "Вы отметили это. Bragnan сделает это вместе с остальной работой, в беседе этого импорта.",
+          "done": "Bragnan сделал это. На карточке указано, что там теперь.",
+          "not_done": "Это не удалось сделать так, как было сказано. На карточке указано почему и что осталось. Отметьте это, чтобы попробовать снова."
+        },
+        "places": {
+          "calendar": "Календарь",
+          "contacts": "Контакты",
+          "mail": "Электронная почта",
+          "tables": "Таблицы",
+          "notes": "Заметки",
+          "tasks": "Задачи",
+          "goals": "Цели",
+          "automations": "Автоматизации",
+          "files": "Файлы",
+          "vault": "Хранилище",
+          "web_search": "Веб-поиск",
+          "browser": "Браузер",
+          "memory": "Память",
+          "voice": "Голос",
+          "apis": "Подключённые сервисы",
+          "workshop": "Мастерская",
+          "github": "GitHub",
+          "computers": "Компьютеры",
+          "apps": "Приложения",
+          "creation": "Изображения, видео и звуки"
+        }
+      },
       "preview": {
         "title": "Перед импортом из {platform}",
         "intro": "Пока ничего не импортировано. Проверьте, что куда попадает, затем импортируйте.",
@@ -43137,7 +44103,8 @@
       "change_goal": "Змінити мету",
       "list_packs": "Список наборів",
       "add_pack": "Додати набір",
-      "computer_code": "Доручити роботу агенту кодування на моєму комп’ютері"
+      "computer_code": "Доручити роботу агенту кодування на моєму комп’ютері",
+      "import_propose": "Запропонувати зробити це в Bragnan"
     },
     "subjects": {
       "memory": "Пам’ять",
@@ -44550,6 +45517,51 @@
           "offerHint": "Bragnan може знову записати скрипти, які запускав інший асистент, виправити те, що тут не працює, і повідомити вам, що залишилося. Він запитує вас, перш ніж щось увімкнути.",
           "busy": "Bragnan завершує роботу. Ви можете залишити цю сторінку або стежити за нею в розмові.",
           "over": "Bragnan працював над імпортованим. У його розмові сказано, що він зробив і що залишилося вам."
+        }
+      },
+      "better": {
+        "title": "Що Bragnan може зробити сам",
+        "intro": "Інший помічник робив це через зовнішній сервіс або власну програму. Bragnan може зробити це тут: позначте, що вам потрібно, і він подбає про це після завершення імпорту. В іншому сервісі нічого не змінюється й не видаляється.",
+        "introAfter": "Що ви позначили перед імпортом і що з цього вийшло.",
+        "introMore": "Що Bragnan може зробити тут замість зовнішнього сервісу або програми іншого помічника. Позначайте більше, коли забажаєте: в іншому сервісі нічого не змінюється й не видаляється.",
+        "insteadOf": "Замість {what}",
+        "tick": "Зробити в Bragnan: {title}",
+        "advised": "Рекомендовано",
+        "advisedInfo": "Судячи з того, що Bragnan побачив у вашому імпорті, він би це зробив. Вибір за вами.",
+        "do": "{count, plural, one {Зробити позначене} few {Зробити # позначені} many {Зробити # позначених} other {Зробити # позначеного}}",
+        "doInfo": "Bragnan починає зараз, у розмові цього імпорту, і пише на кожній картці, що з цього вийшло. Він запитає вас, перш ніж підключити обліковий запис або щось увімкнути.",
+        "ask": "Зроби те, що я позначив серед запропонованого тобою: {list}. Потім напиши на кожній картці, що з цього вийшло.",
+        "state": {
+          "chosen": "До виконання",
+          "done": "Виконано",
+          "not_done": "Не виконано"
+        },
+        "stateInfo": {
+          "chosen": "Ви це позначили. Bragnan зробить це разом з рештою роботи, у розмові цього імпорту.",
+          "done": "Bragnan це зробив. Картка показує, що тепер є.",
+          "not_done": "Це не вдалося зробити так, як було сказано. Картка показує чому й що залишилося. Позначте, щоб спробувати ще раз."
+        },
+        "places": {
+          "calendar": "Календар",
+          "contacts": "Контакти",
+          "mail": "Електронна пошта",
+          "tables": "Таблиці",
+          "notes": "Нотатки",
+          "tasks": "Завдання",
+          "goals": "Цілі",
+          "automations": "Автоматизації",
+          "files": "Файли",
+          "vault": "Сховище",
+          "web_search": "Пошук в інтернеті",
+          "browser": "Браузер",
+          "memory": "Пам’ять",
+          "voice": "Голос",
+          "apis": "Підключені сервіси",
+          "workshop": "Майстерня",
+          "github": "GitHub",
+          "computers": "Комп’ютери",
+          "apps": "Застосунки",
+          "creation": "Зображення, відео та звуки"
         }
       },
       "preview": {

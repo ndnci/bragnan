@@ -233,12 +233,14 @@ async fn every_tool_that_acts_needs_a_capability() {
 
 /// Their own settings (those of the instance are checked one by one), asking for a feature, proposing a
 /// setting (nothing changes before a click, which is checked), the steps and progress of the request, leaving a call,
-/// Bragnan's words above the list of the person's own import (ADR-0233), and speaking to the person's
+/// Bragnan's words above the list of the person's own import (ADR-0233), its cards there, which do nothing before the
+/// person ticks them (ADR-0239), and speaking to the person's
 /// other requests, which may do nothing that this one may not (ADR-0173).
 const NEEDS_NOTHING: &[&str] = &[
     "change_instance_setting",
     "change_setting",
     "hand_over",
+    "import_propose",
     "import_say",
     "leave_call",
     "propose_setting",

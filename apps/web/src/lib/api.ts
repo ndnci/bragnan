@@ -5029,13 +5029,11 @@ export function useRunAgentImport() {
       skip: AgentImportPart[];
       folder?: string | null;
       then?: string | null;
-    }) =>
-      unwrap(
-        api.POST("/api/v1/imports/{id}/run", {
-          params: { path: { id: b.id } },
-          body: { secrets: b.secrets, digest: b.digest, skip: b.skip, folder: b.folder, then: b.then },
-        }),
-      ),
+      proposals?: string[];
+    }) => {
+      const { id, ...body } = b;
+      return unwrap(api.POST("/api/v1/imports/{id}/run", { params: { path: { id } }, body }));
+    },
     onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
   });
 }
@@ -5044,11 +5042,11 @@ export function useRunAgentImport() {
 export function useAskAgentImport() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (b: { id: string; text: string }) =>
+    mutationFn: (b: { id: string; text: string; proposals?: string[] }) =>
       unwrap(
         api.POST("/api/v1/imports/{id}/ask", {
           params: { path: { id: b.id } },
-          body: { text: b.text },
+          body: { text: b.text, proposals: b.proposals ?? [] },
         }),
       ),
     onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),

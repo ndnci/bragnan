@@ -10593,6 +10593,55 @@
       "label": "Wohin seine Dateien gehen",
       "hint": "Dort wird ein Ordner nur für diesen Import angelegt, mit dem Namen des Assistenten, dem Datum und der Uhrzeit. Die Dateien zweier Importe vermischen sich nie.",
       "usual": "Der übliche Ort"
+    },
+    "better": {
+      "title": "Was Bragnan selbst tun kann",
+      "intro": "Der andere Assistent hat dies mit einem externen Dienst oder mit einem eigenen Programm erledigt. Bragnan kann es hier tun: Hake an, was du möchtest, und es kümmert sich darum, sobald der Import abgeschlossen ist. Im anderen Dienst wird nichts geändert oder gelöscht.",
+      "introAfter": "Was du vor dem Import angehakt hast und was daraus geworden ist.",
+      "introMore": "Was Bragnan hier anstelle eines externen Dienstes oder eines Programms des anderen Assistenten tun kann. Hake jederzeit mehr an: Im anderen Dienst wird nichts geändert oder gelöscht.",
+      "insteadOf": "Statt {what}",
+      "tick": "In Bragnan erledigen: {title}",
+      "advised": "Empfohlen",
+      "advisedInfo": "Aufgrund dessen, was Bragnan in deinem Import gesehen hat, würde es das tun. Die Wahl liegt bei dir.",
+      "do": "{count, plural, one {Angehaktes erledigen} other {Die # angehakten erledigen}}",
+      "doInfo": "Bragnan beginnt jetzt damit, in der Unterhaltung dieses Imports, und schreibt auf jede Karte, was daraus geworden ist. Es fragt dich, bevor es ein Konto verbindet oder etwas einschaltet.",
+      "ask": "Erledige, was ich unter deinen Vorschlägen angehakt habe: {list}. Sag dann auf jeder Karte, was daraus geworden ist.",
+      "state": {
+        "chosen": "Zu erledigen",
+        "done": "Erledigt",
+        "not_done": "Nicht erledigt"
+      },
+      "stateInfo": {
+        "chosen": "Du hast es angehakt. Bragnan erledigt es mit dem Rest der Arbeit, in der Unterhaltung dieses Imports.",
+        "done": "Bragnan hat es erledigt. Die Karte sagt, was jetzt da ist.",
+        "not_done": "Es konnte nicht so erledigt werden, wie es gesagt wurde. Die Karte sagt, warum, und was übrig bleibt. Hake es an, um es erneut zu versuchen."
+      },
+      "places": {
+        "calendar": "Kalender",
+        "contacts": "Kontakte",
+        "mail": "E-Mail",
+        "tables": "Tabellen",
+        "notes": "Notizen",
+        "tasks": "Aufgaben",
+        "goals": "Ziele",
+        "automations": "Automatisierungen",
+        "files": "Dateien",
+        "vault": "Tresor",
+        "web_search": "Websuche",
+        "browser": "Browser",
+        "memory": "Gedächtnis",
+        "voice": "Stimme",
+        "apis": "Verbundene Dienste",
+        "workshop": "Werkstatt",
+        "github": "GitHub",
+        "computers": "Computer",
+        "apps": "Apps",
+        "creation": "Bilder, Videos und Töne"
+      }
+    },
+    "advised": {
+      "ssh": "Der beste Weg, wenn der andere Assistent auf einem Server läuft, den du per SSH erreichst: Es gibt nichts vorzubereiten, der Ordner kommt vollständig, und wenn du es zulässt, schaut Bragnan sich an, wie der andere läuft, fragt ihn, was er tut, und pausiert ihn am Ende. Bei einer Datei sieht Bragnan nur, was du sendest, gibt aber dieselbe Einschätzung, macht dieselben Vorschläge und leistet dieselbe Arbeit. ChatGPT, Claude und andere Online-Assistenten geben nur eine Datei.",
+      "archive": "{platform} gibt deine Daten als Datei: Es gibt keinen Server, mit dem man sich verbinden kann. Bragnan gibt dieselbe Einschätzung und macht dieselben Vorschläge wie über SSH."
     }
   },
   "outgoing": {
@@ -12647,7 +12696,8 @@
       "change_goal": "Ein Ziel ändern",
       "list_packs": "Pakete auflisten",
       "add_pack": "Ein Paket hinzufügen",
-      "computer_code": "Arbeit an einen Coding-Agenten auf meinem Computer vergeben"
+      "computer_code": "Arbeit an einen Coding-Agenten auf meinem Computer vergeben",
+      "import_propose": "Vorschlagen, es in Bragnan zu erledigen"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -12820,7 +12870,8 @@
       "change_goal": "Pausiert ein Ziel, setzt es fort, gibt es auf oder ändert, wie viele Züge es dauern darf.",
       "list_packs": "Listet die Pakete auf, die mit Bragnan kommen, und was jedes enthält.",
       "add_pack": "Fügt Skills, Automatisierungen und Anweisungen, die zusammengehören, auf einmal hinzu.",
-      "computer_code": "Lässt einen Coding-Agenten, den du auf deinem Computer installiert hast, an einem Projekt arbeiten."
+      "computer_code": "Lässt einen Coding-Agenten, den du auf deinem Computer installiert hast, an einem Projekt arbeiten.",
+      "import_propose": "Zeigt Karten darüber, was Bragnan selbst tun könnte, anstelle der Dienste, die der andere Assistent genutzt hat."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -12993,7 +13044,8 @@
       "change_goal": "Nur wenn du darum bittest. Beim Pausieren wird der laufende Zug beendet. Fortfahren gibt {$goalTurns} weitere Züge, wenn sie aufgebraucht sind. Ein Ziel aufgeben stoppt das, was es tut, und das Erledigte bleibt in seiner Unterhaltung. Kein Ziel einer anderen Person kann eingesehen oder geändert werden.",
       "list_packs": "Bragnan sieht die Pakete, die mit ihm kommen, was jedes enthält und was du bereits davon hast. Es liest keine Pakete, die du aus einer Datei hinzugefügt hast. Es ändert nichts.",
       "add_pack": "Bragnan fügt ein Paket hinzu, das mit ihm kommt, oder einen Teil davon: seine Skills werden eingeschaltet, seine Anweisungen gehen in dein Gedächtnis, seine Automatisierungen kommen pausiert an, es sei denn, du sagst, dass sie sofort beginnen, und seine Verbindungen warten, bis du einen Schlüssel gibst. Du wirst zuerst gefragt, mit allem, was es enthält, es sei denn, du hast anders entschieden. Es kann kein Paket aus einer Datei hinzufügen: das machst du unter Skills, Pakete, wo du alles siehst. Du kannst ein Paket dort jederzeit entfernen.",
-      "computer_code": "Übergibt eine Aufgabe an einen Coding-Agenten, den du auf deinem Computer installiert und angemeldet hast, wie z. B. Claude Code oder Codex, in einem Ordner, den du von Bragnan ändern lässt. Er arbeitet dort bis zu {$codingAgentMinutes} Minuten lang selbstständig, dann liest Bragnan, was er antwortet. Er fragt dich jedes Mal, auf dem Computer oder in Bragnan, es sei denn, du hast für diesen Agenten etwas anderes gewählt; nachdem er etwas von außen gelesen hat, fragt er dich immer. Der Computer fragt dich erneut vor einem Befehl, oder bevor der Agent seinen Ordner verlässt. Ein Coding-Agent hat auf diesem Computer die gleichen Rechte wie du: Einer, der nicht fragt, wird nicht zurückgehalten. Was er nutzt, wird auf deinem eigenen Konto bei seinem Hersteller gezählt."
+      "computer_code": "Übergibt eine Aufgabe an einen Coding-Agenten, den du auf deinem Computer installiert und angemeldet hast, wie z. B. Claude Code oder Codex, in einem Ordner, den du von Bragnan ändern lässt. Er arbeitet dort bis zu {$codingAgentMinutes} Minuten lang selbstständig, dann liest Bragnan, was er antwortet. Er fragt dich jedes Mal, auf dem Computer oder in Bragnan, es sei denn, du hast für diesen Agenten etwas anderes gewählt; nachdem er etwas von außen gelesen hat, fragt er dich immer. Der Computer fragt dich erneut vor einem Befehl, oder bevor der Agent seinen Ordner verlässt. Ein Coding-Agent hat auf diesem Computer die gleichen Rechte wie du: Einer, der nicht fragt, wird nicht zurückgehalten. Was er nutzt, wird auf deinem eigenen Konto bei seinem Hersteller gezählt.",
+      "import_propose": "Zeigt auf dem Bildschirm des Imports Karten darüber, was Bragnan selbst tun könnte, anstelle eines externen Dienstes oder eines Programms des anderen Assistenten, jeweils mit einem Kästchen. Danach schreibt es auf jede angehakte Karte, was daraus geworden ist. Vor dem Anhaken wird nichts getan, und im anderen Dienst wird nichts geändert oder gelöscht. Es ist nur in der Unterhaltung vorhanden, die sich um diesen Import kümmert."
     }
   },
   "notFound": {

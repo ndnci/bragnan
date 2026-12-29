@@ -10593,6 +10593,55 @@
       "label": "Minne sen tiedostot menevät",
       "hint": "Sinne tehdään kansio vain tätä tuontia varten, avustajan nimellä, päivämäärällä ja kellonajalla. Kahden tuonnin tiedostot eivät koskaan sekoitu.",
       "usual": "Tavallinen paikka"
+    },
+    "better": {
+      "title": "Mitä Bragnan voi tehdä itse",
+      "intro": "Toinen avustaja teki nämä ulkoisella palvelulla tai omalla ohjelmallaan. Bragnan voi tehdä ne täällä: rastita haluamasi, ja se hoitaa ne, kun tuonti on valmis. Toisessa palvelussa ei muuteta eikä poisteta mitään.",
+      "introAfter": "Mitä rastit ennen tuontia, ja mitä siitä tuli.",
+      "introMore": "Mitä Bragnan voi tehdä täällä ulkoisen palvelun tai toisen avustajan ohjelman sijaan. Rastita lisää milloin haluat: toisessa palvelussa ei muuteta eikä poisteta mitään.",
+      "insteadOf": "{what} sijaan",
+      "tick": "Tee Bragnanissa: {title}",
+      "advised": "Suositeltu",
+      "advisedInfo": "Tuonnistasi näkemänsä perusteella Bragnan tekisi sen. Valinta on sinun.",
+      "do": "{count, plural, one {Tee rastitettu} other {Tee # rastitettua}}",
+      "doInfo": "Bragnan aloittaa sen nyt tämän tuonnin keskustelussa ja kirjoittaa jokaiselle kortille, mitä siitä tuli. Se kysyy sinulta ennen kuin yhdistää tilin tai ottaa mitään käyttöön.",
+      "ask": "Tee ehdottamistasi se, minkä rastitin: {list}. Kerro sitten jokaisella kortilla, mitä siitä tuli.",
+      "state": {
+        "chosen": "Tehtävä",
+        "done": "Valmis",
+        "not_done": "Ei tehty"
+      },
+      "stateInfo": {
+        "chosen": "Rastitit sen. Bragnan tekee sen muun työn ohessa tämän tuonnin keskustelussa.",
+        "done": "Bragnan teki sen. Kortti kertoo, mitä siellä nyt on.",
+        "not_done": "Sitä ei voitu tehdä niin kuin sanottiin. Kortti kertoo miksi ja mitä on jäljellä. Rastita se yrittääksesi uudelleen."
+      },
+      "places": {
+        "calendar": "Kalenteri",
+        "contacts": "Yhteystiedot",
+        "mail": "Sähköposti",
+        "tables": "Taulukot",
+        "notes": "Muistiinpanot",
+        "tasks": "Tehtävät",
+        "goals": "Tavoitteet",
+        "automations": "Automaatiot",
+        "files": "Tiedostot",
+        "vault": "Holvi",
+        "web_search": "Verkkohaku",
+        "browser": "Selain",
+        "memory": "Muisti",
+        "voice": "Ääni",
+        "apis": "Yhdistetyt palvelut",
+        "workshop": "Verstas",
+        "github": "GitHub",
+        "computers": "Tietokoneet",
+        "apps": "Sovellukset",
+        "creation": "Kuvat, videot ja äänet"
+      }
+    },
+    "advised": {
+      "ssh": "Paras tapa, kun toinen avustaja toimii palvelimella, johon pääset SSH:lla: mitään ei tarvitse valmistella, kansio tulee kokonaisena, ja jos annat luvan, Bragnan katsoo, miten toinen toimii, kysyy siltä, mitä se tekee, ja pysäyttää sen lopussa. Tiedoston kanssa Bragnan näkee vain sen, mitä lähetät, mutta se antaa saman mielipiteen, tekee samat ehdotukset ja tekee saman työn. ChatGPT, Claude ja muut verkkopohjaiset avustajat antavat vain tiedoston.",
+      "archive": "{platform} antaa tietosi tiedostona: palvelinta ei ole, johon yhdistää. Bragnan antaa saman mielipiteen ja tekee samat ehdotukset kuin SSH:n kautta."
     }
   },
   "outgoing": {
@@ -12647,7 +12696,8 @@
       "change_goal": "Muuta tavoitetta",
       "list_packs": "Listaa paketit",
       "add_pack": "Lisää paketti",
-      "computer_code": "Anna työtä koodausagentille tietokoneellani"
+      "computer_code": "Anna työtä koodausagentille tietokoneellani",
+      "import_propose": "Ehdota sen tekemistä Bragnanissa"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -12820,7 +12870,8 @@
       "change_goal": "Keskeyttää tavoitteen, jatkaa sitä, luopuu siitä tai muuttaa, kuinka monta kierrosta se voi kestää.",
       "list_packs": "Listaa Bragnanin mukana tulevat paketit ja kunkin sisällön.",
       "add_pack": "Lisää taidot, automaatiot ja ohjeet, jotka kuuluvat yhteen, kerralla.",
-      "computer_code": "Antaa tietokoneellesi asentamasi koodausagentin työskennellä projektin parissa."
+      "computer_code": "Antaa tietokoneellesi asentamasi koodausagentin työskennellä projektin parissa.",
+      "import_propose": "Näyttää kortteja siitä, mitä Bragnan voisi tehdä itse toisen avustajan käyttämien palvelujen sijaan."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -12993,7 +13044,8 @@
       "change_goal": "Vain kun pyydät sitä. Keskeyttäminen antaa meneillään olevan kierroksen päättyä. Jatkaminen antaa {$goalTurns} lisäkierrosta, kun ne on käytetty. Tavoitteesta luopuminen pysäyttää sen tekemisen, ja tehty jää sen keskusteluun. Kenenkään muun tavoitetta ei voida nähdä tai muuttaa.",
       "list_packs": "Bragnan näkee sen mukana tulevat paketit, kunkin sisällön ja mitä sinulla on jo niistä. Se ei lue tiedostosta lisäämiäsi paketteja. Se ei muuta mitään.",
       "add_pack": "Bragnan lisää sen mukana tulevan paketin tai osan siitä: sen taidot kytketään päälle, sen ohjeet menevät muistiisi, sen automaatiot saapuvat keskeytettyinä, ellet sano, että ne alkavat heti, ja sen yhteydet odottavat, kunnes annat avaimen. Sinulta kysytään ensin, kaiken sen sisällön kanssa, ellet ole toisin päättänyt. Se ei voi lisätä pakettia tiedostosta: teet sen Taidoissa, Paketeissa, missä näet sen kokonaan. Voit poistaa paketin sieltä milloin tahansa.",
-      "computer_code": "Antaa työn koodausagentille, jonka olet asentanut tietokoneellesi ja johon olet kirjautunut sisään, kuten Claude Code tai Codex, yhdessä kansiossa, jonka annat Bragnanin muuttaa. Se toimii siellä itsenäisesti enintään {$codingAgentMinutes} minuuttia, minkä jälkeen Bragnan lukee sen vastauksen. Se kysyy sinulta joka kerta tietokoneella tai Bragnanissa, ellet ole valinnut toisin kyseiselle agentille; kun se on lukenut jotain ulkopuolelta, se kysyy aina sinulta. Tietokone kysyy sinulta uudelleen ennen komentoa tai ennen kuin agentti poistuu kansiostaan. Koodausagentilla on samat oikeudet kuin sinulla tällä tietokoneella: agentti, joka ei kysy, ei ole rajoitettu. Sen käyttämä laskutetaan omalta tililtäsi sen tekijän kanssa."
+      "computer_code": "Antaa työn koodausagentille, jonka olet asentanut tietokoneellesi ja johon olet kirjautunut sisään, kuten Claude Code tai Codex, yhdessä kansiossa, jonka annat Bragnanin muuttaa. Se toimii siellä itsenäisesti enintään {$codingAgentMinutes} minuuttia, minkä jälkeen Bragnan lukee sen vastauksen. Se kysyy sinulta joka kerta tietokoneella tai Bragnanissa, ellet ole valinnut toisin kyseiselle agentille; kun se on lukenut jotain ulkopuolelta, se kysyy aina sinulta. Tietokone kysyy sinulta uudelleen ennen komentoa tai ennen kuin agentti poistuu kansiostaan. Koodausagentilla on samat oikeudet kuin sinulla tällä tietokoneella: agentti, joka ei kysy, ei ole rajoitettu. Sen käyttämä laskutetaan omalta tililtäsi sen tekijän kanssa.",
+      "import_propose": "Näyttää tuonnin näytöllä kortteja siitä, mitä Bragnan voisi tehdä itse ulkoisen palvelun tai toisen avustajan ohjelman sijaan, jokaisessa on valintaruutu. Jälkeenpäin se kirjoittaa jokaiselle rastittamallesi kortille, mitä siitä tuli. Mitään ei tehdä ennen kuin rastitat, eikä toisessa palvelussa muuteta eikä poisteta mitään. Se on vain keskustelussa, joka hoitaa kyseistä tuontia."
     }
   },
   "notFound": {

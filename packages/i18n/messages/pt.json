@@ -10593,6 +10593,55 @@
       "label": "Para onde vão os ficheiros dele",
       "hint": "Uma pasta é criada ali só para esta importação, com o nome do assistente, a data e a hora. Os ficheiros de duas importações nunca se misturam.",
       "usual": "O lugar habitual"
+    },
+    "better": {
+      "title": "O que o Bragnan pode fazer sozinho",
+      "intro": "O outro assistente fez isso com um serviço externo ou com um programa próprio. O Bragnan pode fazer aqui: marque o que quiser, e ele cuida disso assim que a importação terminar. Nada é alterado ou eliminado no outro serviço.",
+      "introAfter": "O que marcou antes da importação e o que aconteceu com isso.",
+      "introMore": "O que o Bragnan pode fazer aqui em vez de um serviço externo ou de um programa do outro assistente. Marque mais quando quiser: nada é alterado ou eliminado no outro serviço.",
+      "insteadOf": "Em vez de {what}",
+      "tick": "Fazer no Bragnan: {title}",
+      "advised": "Recomendado",
+      "advisedInfo": "Pelo que viu na sua importação, o Bragnan faria isso. A escolha é a sua.",
+      "do": "{count, plural, one {Fazer o que está marcado} other {Fazer os # marcados}}",
+      "doInfo": "O Bragnan começa agora, na conversa desta importação, e escreve em cada cartão o que aconteceu com isso. Pergunta-lhe antes de ligar uma conta ou ativar qualquer coisa.",
+      "ask": "Faça o que marquei entre o que propôs: {list}. Depois diga em cada cartão o que aconteceu com isso.",
+      "state": {
+        "chosen": "A fazer",
+        "done": "Feito",
+        "not_done": "Não feito"
+      },
+      "stateInfo": {
+        "chosen": "Marcou. O Bragnan faz isso com o restante do trabalho, na conversa desta importação.",
+        "done": "O Bragnan fez. O cartão diz o que há agora.",
+        "not_done": "Não foi possível fazer como foi dito. O cartão diz porquê e o que resta. Marque para tentar de novo."
+      },
+      "places": {
+        "calendar": "Calendário",
+        "contacts": "Contactos",
+        "mail": "E-mail",
+        "tables": "Tabelas",
+        "notes": "Notas",
+        "tasks": "Tarefas",
+        "goals": "Metas",
+        "automations": "Automações",
+        "files": "Ficheiros",
+        "vault": "Cofre",
+        "web_search": "Pesquisa na web",
+        "browser": "Navegador",
+        "memory": "Memória",
+        "voice": "Voz",
+        "apis": "Serviços ligados",
+        "workshop": "Oficina",
+        "github": "GitHub",
+        "computers": "Computadores",
+        "apps": "Aplicações",
+        "creation": "Imagens, vídeos e sons"
+      }
+    },
+    "advised": {
+      "ssh": "A melhor forma quando o outro assistente corre num servidor a que acede por SSH: não há nada para preparar, a pasta vem inteira e, se permitir, o Bragnan vê como o outro funciona, pergunta-lhe o que faz e pausa-o no final. Com um ficheiro, o Bragnan só vê o que envia, mas dá a mesma opinião, faz as mesmas propostas e realiza o mesmo trabalho. ChatGPT, Claude e outros assistentes online só fornecem um ficheiro.",
+      "archive": "{platform} fornece os seus dados como um ficheiro: não há servidor a que ligar. O Bragnan dá a mesma opinião e faz as mesmas propostas que por SSH."
     }
   },
   "outgoing": {
@@ -12647,7 +12696,8 @@
       "change_goal": "Alterar uma meta",
       "list_packs": "Listar pacotes",
       "add_pack": "Adicionar um pacote",
-      "computer_code": "Dar trabalho a um agente de codificação no meu computador"
+      "computer_code": "Dar trabalho a um agente de codificação no meu computador",
+      "import_propose": "Propor fazer no Bragnan"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -12820,7 +12870,8 @@
       "change_goal": "Pausa uma meta, continua com ela, desiste dela ou altera quantos turnos ela pode levar.",
       "list_packs": "Lista os pacotes que vêm com o Bragnan e o que cada um contém.",
       "add_pack": "Adiciona competências, automações e instruções que andam juntas, de uma só vez.",
-      "computer_code": "Faz com que um agente de codificação que instalou no seu computador trabalhe num projeto."
+      "computer_code": "Faz com que um agente de codificação que instalou no seu computador trabalhe num projeto.",
+      "import_propose": "Mostra cartões do que o Bragnan poderia fazer sozinho em vez dos serviços que o outro assistente usou."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a {$addressDays} dias. Aprova cada endereço antes de existir.",
@@ -12993,7 +13044,8 @@
       "change_goal": "Somente quando o utilizador pedir. Pausar permite que o turno em andamento termine. Continuar dá {$goalTurns} turnos adicionais quando eles se esgotarem. Desistir de uma meta interrompe o que ela está a fazer, e o que foi feito permanece na conversa. Nenhuma meta de outra pessoa pode ser vista ou alterada.",
       "list_packs": "O Bragnan vê os pacotes que vêm com ele, o que cada um contém e o que já tem dele. Não lê os pacotes que adicionou a partir de um ficheiro. Não altera nada.",
       "add_pack": "O Bragnan adiciona um pacote que vem com ele, ou parte dele: as suas competências são ativadas, as suas instruções vão para a sua memória, as suas automações chegam pausadas a menos que diga que comecem de imediato, e as suas ligações esperam até que dê uma chave. É perguntado primeiro, com tudo o que contém, a menos que tenha decidido o contrário. Não pode adicionar um pacote a partir de um ficheiro: faz isso em Competências, Pacotes, onde vê tudo. Pode remover um pacote de lá a qualquer momento.",
-      "computer_code": "Atribui uma tarefa a um agente de codificação que instalou no seu computador e no qual iniciou sessão, como Claude Code ou Codex, numa pasta que permitiu que o Bragnan alterasse. Ele trabalha lá sozinho por no máximo {$codingAgentMinutes} minutos, depois o Bragnan lê o que ele responde. Ele pergunta-lhe de cada vez, no computador ou no Bragnan, a menos que tenha escolhido o contrário para esse agente; depois de ler algo vindo de fora, ele pergunta sempre. O computador pergunta-lhe novamente antes de um comando, ou antes de o agente sair da sua pasta. Um agente de codificação tem os mesmos direitos que você naquele computador: um que não pergunta não é impedido. O que ele usa é contado na sua própria conta com o seu criador."
+      "computer_code": "Atribui uma tarefa a um agente de codificação que instalou no seu computador e no qual iniciou sessão, como Claude Code ou Codex, numa pasta que permitiu que o Bragnan alterasse. Ele trabalha lá sozinho por no máximo {$codingAgentMinutes} minutos, depois o Bragnan lê o que ele responde. Ele pergunta-lhe de cada vez, no computador ou no Bragnan, a menos que tenha escolhido o contrário para esse agente; depois de ler algo vindo de fora, ele pergunta sempre. O computador pergunta-lhe novamente antes de um comando, ou antes de o agente sair da sua pasta. Um agente de codificação tem os mesmos direitos que você naquele computador: um que não pergunta não é impedido. O que ele usa é contado na sua própria conta com o seu criador.",
+      "import_propose": "Mostra, no ecrã da importação, cartões do que o Bragnan poderia fazer sozinho em vez de um serviço externo ou de um programa do outro assistente, cada um com uma caixa. Depois, escreve em cada cartão assinalado o que aconteceu com isso. Nada é feito antes de assinalar, e nada é alterado ou eliminado no outro serviço. Só está disponível na conversa que trata dessa importação."
     }
   },
   "notFound": {

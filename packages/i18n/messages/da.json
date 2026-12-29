@@ -10593,6 +10593,55 @@
       "label": "Hvor dens filer skal hen",
       "hint": "Der laves en mappe kun til denne import, med assistentens navn, datoen og klokkeslættet. Filerne fra to importer blandes aldrig.",
       "usual": "Det sædvanlige sted"
+    },
+    "better": {
+      "title": "Hvad Bragnan selv kan gøre",
+      "intro": "Den anden assistent gjorde disse ting med en ekstern tjeneste eller med et program af sin egen. Bragnan kan gøre dem her: sæt flueben ved det, du vil have, og den tager sig af det, når importen er færdig. Intet ændres eller slettes i den anden tjeneste.",
+      "introAfter": "Det, du satte flueben ved før importen, og hvad der blev af det.",
+      "introMore": "Det, Bragnan kan gøre her i stedet for en ekstern tjeneste eller et program fra den anden assistent. Sæt flueben ved flere, når du vil: intet ændres eller slettes i den anden tjeneste.",
+      "insteadOf": "I stedet for {what}",
+      "tick": "Gør det i Bragnan: {title}",
+      "advised": "Anbefalet",
+      "advisedInfo": "Ud fra det, den så i din import, ville Bragnan gøre det. Valget er dit.",
+      "do": "{count, plural, one {Gør det, der er markeret} other {Gør de # markerede}}",
+      "doInfo": "Bragnan går i gang nu, i samtalen for denne import, og skriver på hvert kort, hvad der blev af det. Den spørger dig, før den tilknytter en konto eller slår noget til.",
+      "ask": "Gør det, jeg markerede blandt det, du foreslog: {list}. Sig derefter på hvert kort, hvad der blev af det.",
+      "state": {
+        "chosen": "Skal gøres",
+        "done": "Udført",
+        "not_done": "Ikke udført"
+      },
+      "stateInfo": {
+        "chosen": "Du markerede det. Bragnan gør det sammen med resten af arbejdet, i samtalen for denne import.",
+        "done": "Bragnan gjorde det. Kortet siger, hvad der er der nu.",
+        "not_done": "Det kunne ikke gøres, som det blev sagt. Kortet siger hvorfor, og hvad der er tilbage. Markér det for at prøve igen."
+      },
+      "places": {
+        "calendar": "Kalender",
+        "contacts": "Kontakter",
+        "mail": "E-mail",
+        "tables": "Tabeller",
+        "notes": "Noter",
+        "tasks": "Opgaver",
+        "goals": "Mål",
+        "automations": "Automatiseringer",
+        "files": "Filer",
+        "vault": "Boks",
+        "web_search": "Websøgning",
+        "browser": "Browser",
+        "memory": "Hukommelse",
+        "voice": "Stemme",
+        "apis": "Tilknyttede tjenester",
+        "workshop": "Værksted",
+        "github": "GitHub",
+        "computers": "Computere",
+        "apps": "Apps",
+        "creation": "Billeder, videoer og lyde"
+      }
+    },
+    "advised": {
+      "ssh": "Den bedste måde, når den anden assistent kører på en server, du når med SSH: der er intet at forberede, mappen kommer hel, og hvis du tillader det, ser Bragnan på, hvordan den anden kører, spørger den, hvad den gør, og sætter den på pause til sidst. Med en fil ser Bragnan kun det, du sender, men den giver samme vurdering, stiller samme forslag og gør samme arbejde. ChatGPT, Claude og andre onlineassistenter giver kun en fil.",
+      "archive": "{platform} giver dine data som en fil: der er ingen server at forbinde til. Bragnan giver samme vurdering og stiller samme forslag som over SSH."
     }
   },
   "outgoing": {
@@ -12647,7 +12696,8 @@
       "change_goal": "Ændr et mål",
       "list_packs": "List pakker",
       "add_pack": "Tilføj en pakke",
-      "computer_code": "Giv arbejde til en kodningsagent på min computer"
+      "computer_code": "Giv arbejde til en kodningsagent på min computer",
+      "import_propose": "Foreslå at gøre det i Bragnan"
     },
     "about": {
       "addresses_create": "Opretter et alias eller en midlertidig adresse, der leverer til dig.",
@@ -12820,7 +12870,8 @@
       "change_goal": "Sætter et mål på pause, fortsætter med det, opgiver det eller ændrer, hvor mange omgange det må tage.",
       "list_packs": "Lister de pakker der følger med Bragnan, og hvad hver enkelt indeholder.",
       "add_pack": "Tilføjer færdigheder, automatiseringer og instruktioner der hører sammen, på én gang.",
-      "computer_code": "Får en kodningsagent, som du har installeret på din computer, til at arbejde på et projekt."
+      "computer_code": "Får en kodningsagent, som du har installeret på din computer, til at arbejde på et projekt.",
+      "import_propose": "Viser kort over, hvad Bragnan selv kunne gøre i stedet for de tjenester, den anden assistent brugte."
     },
     "details": {
       "addresses_create": "Opretter en adresse på denne servers domæne, der leverer til din hovedadresse: et alias med det navn, du ønsker, eller en midlertidig adresse med et tilfældigt navn, f.eks. til en tilmelding. En midlertidig adresse stopper med at modtage efter den angivne tid, fra en time til {$addressDays} dage. Du godkender hver adresse, før den oprettes.",
@@ -12993,7 +13044,8 @@
       "change_goal": "Kun når du beder om det. Pause lader den igangværende omgang slutte. Fortsættelse giver {$goalTurns} flere omgange, når de var brugt op. At opgive et mål stopper, hvad det gør, og hvad der blev gjort, bliver i dets samtale. Ingen andres mål kan ses eller ændres.",
       "list_packs": "Bragnan ser de pakker der følger med, hvad hver enkelt indeholder og hvad du allerede har af den. Den læser ikke de pakker du tilføjede fra en fil. Den ændrer intet.",
       "add_pack": "Bragnan tilføjer en pakke der følger med, eller en del af en: dens færdigheder aktiveres, dens instruktioner går til din hukommelse, dens automatiseringer ankommer sat på pause medmindre du siger at de starter med det samme, og dens forbindelser venter indtil du giver en nøgle. Du bliver spurgt først, med alt hvad den indeholder, medmindre du har besluttet andet. Den kan ikke tilføje en pakke fra en fil: det gør du i Færdigheder, Pakker, hvor du ser det hele. Du kan fjerne en pakke der når som helst.",
-      "computer_code": "Giver et stykke arbejde til en kodningsagent, som du har installeret på din computer og logget ind på, såsom Claude Code eller Codex, i én mappe, som du lader Bragnan ændre. Den arbejder der alene i højst {$codingAgentMinutes} minutter, hvorefter Bragnan læser, hvad den svarer. Den spørger dig hver gang, på computeren eller i Bragnan, medmindre du har valgt andet for den pågældende agent; efter at den har læst noget udefra, spørger den dig altid. Computeren spørger dig igen før en kommando, eller før agenten forlader sin mappe. En kodningsagent har samme rettigheder som dig på den computer: en, der ikke spørger, bliver ikke holdt tilbage. Hvad den bruger, tælles på din egen konto hos dens producent."
+      "computer_code": "Giver et stykke arbejde til en kodningsagent, som du har installeret på din computer og logget ind på, såsom Claude Code eller Codex, i én mappe, som du lader Bragnan ændre. Den arbejder der alene i højst {$codingAgentMinutes} minutter, hvorefter Bragnan læser, hvad den svarer. Den spørger dig hver gang, på computeren eller i Bragnan, medmindre du har valgt andet for den pågældende agent; efter at den har læst noget udefra, spørger den dig altid. Computeren spørger dig igen før en kommando, eller før agenten forlader sin mappe. En kodningsagent har samme rettigheder som dig på den computer: en, der ikke spørger, bliver ikke holdt tilbage. Hvad den bruger, tælles på din egen konto hos dens producent.",
+      "import_propose": "Viser på importskærmen kort over, hvad Bragnan selv kunne gøre i stedet for en ekstern tjeneste eller et program fra den anden assistent, hvert med en boks. Bagefter skriver den på hvert kort, du markerede, hvad der blev af det. Intet gøres, før du markerer, og intet ændres eller slettes i den anden tjeneste. Det findes kun i samtalen, der tager sig af den import."
     }
   },
   "notFound": {

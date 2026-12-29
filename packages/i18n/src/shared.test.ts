@@ -238,7 +238,7 @@ function shared() {
               tab: web.settings.tabs.import,
               ...only(
                 web.agentImports,
-                "title intro sources choose uploading reading history platforms providers status cards check undo look",
+                "title intro sources choose uploading reading history platforms providers status cards check undo look better",
               ),
               preview: only(
                 web.agentImports.preview,

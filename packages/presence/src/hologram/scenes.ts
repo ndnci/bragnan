@@ -209,6 +209,7 @@ export const SCENE_OF_TOOL = {
   old_server_ask: "find",
   import_look: "find",
   import_say: "write",
+  import_propose: "write",
 
   github_repos: "github",
   github_read: "github",

@@ -311,7 +311,8 @@
         "old_server_fetch",
         "old_server_leave",
         "import_look",
-        "import_say"
+        "import_say",
+        "import_propose"
       ]
     },
     {

@@ -19,6 +19,12 @@ its Conventional Commits.
 - **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More
   than a hundred of them, from memory to domains, storage, models and goals.
 
+### Moving in from another assistant
+- **Bragnan proposes what it can do itself.** Your other assistant used a calendar elsewhere, Notion, a to-do service or keys written in a file: under
+  the list of what was found, cards say what Bragnan would do here instead, what changes for you, and what to know first. Tick what you want: it
+  does it after the import, and writes on each card what became of it. Nothing is changed or deleted in the other service.
+- **From a server (SSH)** has the mark *Recommended*, with the reason; for ChatGPT, Claude and others that only give a file, the mark is on the file.
+
 ### Shorter menus, and features you choose
 - **The menus are much shorter.** What goes together is now one entry with pages of its own, for example storage and online drives. My Bragnan goes from 31 entries to 18, and
   Administration from 27 to 12. Every link you kept still works.

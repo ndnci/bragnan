@@ -10593,6 +10593,55 @@
       "label": "Où vont ses fichiers",
       "hint": "Un dossier y est créé pour cet import uniquement, avec le nom de l’assistant, la date et l’heure. Les fichiers de deux imports ne se mélangent jamais.",
       "usual": "L’endroit habituel"
+    },
+    "better": {
+      "title": "Ce que Bragnan peut faire lui-même",
+      "intro": "L’autre assistant le faisait avec un service extérieur, ou avec un programme à lui. Bragnan peut le faire ici : cochez ce que vous voulez, il s’en occupe une fois l’import terminé. Rien n’est modifié ni supprimé dans l’autre service.",
+      "introAfter": "Ce que vous avez coché avant l’import, et ce que c’est devenu.",
+      "introMore": "Ce que Bragnan peut faire ici à la place d’un service extérieur ou d’un programme de l’autre assistant. Cochez-en d’autres quand vous voulez : rien n’est modifié ni supprimé dans l’autre service.",
+      "insteadOf": "À la place de {what}",
+      "tick": "Le faire dans Bragnan : {title}",
+      "advised": "Recommandé",
+      "advisedInfo": "D’après ce qu’il a vu dans votre import, Bragnan le ferait. Le choix vous appartient.",
+      "do": "{count, plural, one {Faire ce qui est coché} other {Faire les # cochés}}",
+      "doInfo": "Bragnan commence tout de suite, dans la conversation de cet import, et écrit sur chaque carte ce que c’est devenu. Il vous demande avant de connecter un compte ou d’activer quoi que ce soit.",
+      "ask": "Faites ce que j’ai coché parmi vos propositions : {list}. Dites ensuite sur chaque carte ce que c’est devenu.",
+      "state": {
+        "chosen": "À faire",
+        "done": "Fait",
+        "not_done": "Pas fait"
+      },
+      "stateInfo": {
+        "chosen": "Vous l’avez coché. Bragnan le fait avec le reste du travail, dans la conversation de cet import.",
+        "done": "Bragnan l’a fait. La carte dit ce qui est là maintenant.",
+        "not_done": "Cela n’a pas pu être fait comme prévu. La carte dit pourquoi, et ce qui reste. Cochez-la pour réessayer."
+      },
+      "places": {
+        "calendar": "Agenda",
+        "contacts": "Contacts",
+        "mail": "E-mail",
+        "tables": "Tableaux",
+        "notes": "Notes",
+        "tasks": "Tâches",
+        "goals": "Objectifs",
+        "automations": "Automatisations",
+        "files": "Fichiers",
+        "vault": "Coffre",
+        "web_search": "Recherche web",
+        "browser": "Navigateur",
+        "memory": "Mémoire",
+        "voice": "Voix",
+        "apis": "Services connectés",
+        "workshop": "Atelier",
+        "github": "GitHub",
+        "computers": "Ordinateurs",
+        "apps": "Apps",
+        "creation": "Images, vidéos et sons"
+      }
+    },
+    "advised": {
+      "ssh": "La meilleure façon quand l’autre assistant tourne sur un serveur que vous joignez en SSH : rien à préparer, le dossier arrive entier et, si vous le laissez faire, Bragnan regarde comment l’autre fonctionne, lui demande ce qu’il fait et le met en pause à la fin. Avec un fichier, Bragnan ne voit que ce que vous envoyez, mais il donne le même avis, fait les mêmes propositions et le même travail. ChatGPT, Claude et les autres assistants en ligne ne donnent qu’un fichier.",
+      "archive": "{platform} donne vos données sous forme de fichier : il n’y a pas de serveur auquel se connecter. Bragnan donne le même avis et fait les mêmes propositions qu’en SSH."
     }
   },
   "outgoing": {
@@ -12647,7 +12696,8 @@
       "change_goal": "Modifier un objectif",
       "list_packs": "Lister les packs",
       "add_pack": "Ajouter un pack",
-      "computer_code": "Confier un travail à un agent de code sur mon ordinateur"
+      "computer_code": "Confier un travail à un agent de code sur mon ordinateur",
+      "import_propose": "Proposer de le faire dans Bragnan"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -12820,7 +12870,8 @@
       "change_goal": "Met un objectif en pause, le reprend, l’abandonne ou modifie le nombre de tours qu’il peut prendre.",
       "list_packs": "Liste les packs fournis avec Bragnan, et ce que chacun contient.",
       "add_pack": "Ajoute des skills, des automatisations et des instructions qui vont ensemble, en une fois.",
-      "computer_code": "Fait travailler sur un projet un agent de code que vous avez installé sur votre ordinateur."
+      "computer_code": "Fait travailler sur un projet un agent de code que vous avez installé sur votre ordinateur.",
+      "import_propose": "Affiche des cartes de ce que Bragnan pourrait faire lui-même à la place des services que l’autre assistant utilisait."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -12993,7 +13044,8 @@
       "change_goal": "Uniquement lorsque vous le demandez. La mise en pause laisse le tour en cours se terminer. La reprise donne {$goalTurns} tours supplémentaires lorsqu’ils ont été épuisés. Abandonner un objectif arrête ce qu’il fait, et ce qui a été fait reste dans sa conversation. Aucun objectif d’une autre personne ne peut être vu ou modifié.",
       "list_packs": "Bragnan voit les packs fournis avec lui, ce que chacun contient et ce que vous en avez déjà. Il ne lit pas les packs que vous avez ajoutés depuis un fichier. Il ne change rien.",
       "add_pack": "Bragnan ajoute un pack fourni avec lui, ou une partie : ses skills sont activés, ses instructions vont dans votre mémoire, ses automatisations arrivent en pause sauf si vous dites qu’elles commencent tout de suite, et ses connexions attendent que vous donniez une clé. On vous demande d’abord, avec tout ce qu’il contient, sauf si vous en avez décidé autrement. Il ne peut pas ajouter un pack depuis un fichier : vous le faites dans Skills, Packs, où vous voyez tout. Vous pouvez y retirer un pack à tout moment.",
-      "computer_code": "Confie un travail à un agent de code que vous avez installé sur votre ordinateur et auquel vous êtes connecté, comme Claude Code ou Codex, dans un dossier que vous laissez Bragnan modifier. Il y travaille seul, {$codingAgentMinutes} minutes au maximum, puis Bragnan lit ce qu’il répond. On vous demande à chaque fois, sur l’ordinateur ou dans Bragnan, sauf si vous avez choisi autrement pour cet agent ; après avoir lu quelque chose qui vient de l’extérieur, on vous demande toujours. L’ordinateur vous redemande avant une commande, ou avant que l’agent sorte de son dossier. Un agent de code a les mêmes droits que vous sur cet ordinateur : rien ne retient celui qui ne demande pas. Ce qu’il utilise est compté sur votre propre compte chez son éditeur."
+      "computer_code": "Confie un travail à un agent de code que vous avez installé sur votre ordinateur et auquel vous êtes connecté, comme Claude Code ou Codex, dans un dossier que vous laissez Bragnan modifier. Il y travaille seul, {$codingAgentMinutes} minutes au maximum, puis Bragnan lit ce qu’il répond. On vous demande à chaque fois, sur l’ordinateur ou dans Bragnan, sauf si vous avez choisi autrement pour cet agent ; après avoir lu quelque chose qui vient de l’extérieur, on vous demande toujours. L’ordinateur vous redemande avant une commande, ou avant que l’agent sorte de son dossier. Un agent de code a les mêmes droits que vous sur cet ordinateur : rien ne retient celui qui ne demande pas. Ce qu’il utilise est compté sur votre propre compte chez son éditeur.",
+      "import_propose": "Affiche, sur l’écran de l’import, des cartes de ce que Bragnan pourrait faire lui-même à la place d’un service extérieur ou d’un programme de l’autre assistant, chacune avec une case. Il écrit ensuite sur chaque carte cochée ce que c’est devenu. Rien n’est fait avant que vous cochiez, et rien n’est modifié ni supprimé dans l’autre service. Il n’est là que dans la conversation qui s’occupe de cet import."
     }
   },
   "notFound": {
