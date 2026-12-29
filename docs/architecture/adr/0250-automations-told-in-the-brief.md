@@ -1,6 +1,6 @@
 # ADR-0250: Automations told in the morning brief
 
-Status: Accepted · Date: 2026-12-29 · Amends [ADR-0159](0159-morning-brief.md)
+Status: Accepted · Date: 2026-12-29 · Amends [ADR-0159](0159-a-morning-brief.md)
 
 ## Context
 Somebody with a morning brief at 07:30 and three automations around that time gets four messages and pays for four requests, each of which reads
