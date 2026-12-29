@@ -55,6 +55,7 @@ jobs:
     secrets:
       BRAGNAN_ANDROID_KEYSTORE: ${{ secrets.BRAGNAN_ANDROID_KEYSTORE }}
       BRAGNAN_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.BRAGNAN_ANDROID_KEYSTORE_PASSWORD }}
+      BRAGNAN_GOOGLE_SERVICES: ${{ secrets.BRAGNAN_GOOGLE_SERVICES }}
 
   phone-file:
     name: The Android app, in the release

@@ -19,6 +19,8 @@ on:
         required: false
       BRAGNAN_ANDROID_KEYSTORE_PASSWORD:
         required: false
+      BRAGNAN_GOOGLE_SERVICES:
+        required: false
   pull_request:
     paths:
       - "apps/mobile/**"
@@ -65,6 +67,22 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: The demo's recording
         run: pnpm --filter @bragnan/mobile recording
+      - name: Notifications, for the app people download
+        # Without the Firebase project and the Expo project the app works, and says that it cannot be notified.
+        if: inputs.signed
+        env:
+          SERVICES: ${{ secrets.BRAGNAN_GOOGLE_SERVICES }}
+          PROJECT: ${{ vars.BRAGNAN_EAS_PROJECT_ID }}
+        run: |
+          if [ -z "$SERVICES" ] || [ -z "$PROJECT" ]; then
+            echo "::warning::BRAGNAN_GOOGLE_SERVICES or BRAGNAN_EAS_PROJECT_ID is missing: this app cannot receive notifications."
+            exit 0
+          fi
+          printf '%s' "$SERVICES" > "$RUNNER_TEMP/google-services.json"
+          {
+            echo "BRAGNAN_GOOGLE_SERVICES_FILE=$RUNNER_TEMP/google-services.json"
+            echo "BRAGNAN_EAS_PROJECT_ID=$PROJECT"
+          } >> "$GITHUB_ENV"
       - name: The Android project, from the app's configuration
         working-directory: apps/mobile
         run: pnpm exec expo prebuild --platform android --no-install
@@ -81,10 +99,12 @@ jobs:
           done
           exit 1
       - name: Build
-        # The processors of today's phones and of the emulator; a release has the older phones too.
+        # The processors of today's phones and of the emulator; a release has the older phones too, and its native
+        # parts are compressed: the file people download is less than half as big.
         working-directory: apps/mobile/android
-        run: ./gradlew :app:assembleRelease --no-daemon "-PreactNativeArchitectures=$PROCESSORS"
+        run: ./gradlew :app:assembleRelease --no-daemon "-PreactNativeArchitectures=$PROCESSORS" "-Pexpo.useLegacyPackaging=$COMPRESSED"
         env:
+          COMPRESSED: ${{ inputs.signed && 'true' || 'false' }}
           PROCESSORS: ${{ inputs.signed && 'arm64-v8a,armeabi-v7a,x86_64' || 'arm64-v8a,x86_64' }}
       - name: Signed with the key of the app
         # Android updates an app only with one signed by the same key: another one is never published.

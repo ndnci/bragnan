@@ -109,6 +109,15 @@ It needs two secrets of the repository:
 | `BRAGNAN_ANDROID_KEYSTORE` | The key, a PKCS #12 file in Base64, under the name `bragnan` |
 | `BRAGNAN_ANDROID_KEYSTORE_PASSWORD` | Its password |
 
+For notifications it also needs these two. Without them the app works, and says that it cannot receive notifications:
+
+| Name | What it holds |
+| --- | --- |
+| `BRAGNAN_GOOGLE_SERVICES`, a secret | The content of the `google-services.json` of the Firebase project |
+| `BRAGNAN_EAS_PROJECT_ID`, a variable | The identifier of the Expo project |
+
+The key that sends the notifications (FCM V1) stays with Expo: never give it to GitHub.
+
 `apps/mobile/android-certificate.sha256` has the fingerprint of its certificate, and nothing is signed with another key. A project of your
 own makes its key, and writes its fingerprint there.
 
