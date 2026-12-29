@@ -1,6 +1,6 @@
 /** Ways out to the internet (ADR-0137): the address sites see instead of the server's, as on the web. */
 import { useState } from "react";
-import { Alert, View } from "react-native";
+import { Alert } from "react-native";
 import { Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
@@ -8,7 +8,20 @@ import { ownChoices } from "@bragnan/client/waysOut";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
-import { Button, Card, Label, Note, Notice, Row, Screen, Title, Toggle } from "@/ui/kit";
+import {
+  Actions,
+  Badge,
+  Button,
+  Card,
+  Heading,
+  IconButton,
+  Label,
+  Note,
+  Notice,
+  Screen,
+  Title,
+  Toggle,
+} from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { CheckResult, useSeen, useWhy } from "@/ui/waysOut/CheckResult";
 import { WayOutForm } from "@/ui/waysOut/WayOutForm";
@@ -87,6 +100,11 @@ export default function WaysOut() {
     <Screen>
       <Stack.Screen options={{ title: t("title") }} />
       <Note>{t("intro")}</Note>
+      {all.data && (
+        <Actions end>
+          <Button small icon="plus" label={t("add")} onPress={() => setOpen({ at: "form" })} />
+        </Actions>
+      )}
       {all.isLoading && <SkeletonRows />}
       {all.error && (
         <>
@@ -104,23 +122,18 @@ export default function WaysOut() {
       {mine.map((w) => (
         <Card key={w.id}>
           <Shown way={w} />
-          <Row>
-            <View style={{ flex: 1 }}>
-              <Label muted>{t("enabled", { name: w.label })}</Label>
-            </View>
+          <Actions>
             <Toggle
               label={t("enabled", { name: w.label })}
               value={w.enabled}
               disabled={turn.isPending}
               onChange={(enabled) => turn.mutate({ id: w.id, enabled })}
             />
-          </Row>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-            <Button small kind="plain" label={t("edit")} onPress={() => setOpen({ at: "form", way: w })} />
-            <Button small kind="plain" label={t("check")} onPress={() => verify(w)} />
-            <Button
-              small
-              kind="danger"
+            <Button small kind="neutral" label={t("edit")} onPress={() => setOpen({ at: "form", way: w })} />
+            <Button small kind="neutral" label={t("check")} onPress={() => verify(w)} />
+            <IconButton
+              icon="trash"
+              tone="danger"
               label={t("remove", { name: w.label })}
               busy={remove.isPending && remove.variables === w.id}
               onPress={() =>
@@ -134,11 +147,10 @@ export default function WaysOut() {
                 ])
               }
             />
-          </View>
+          </Actions>
         </Card>
       ))}
       {mine.length > 1 && <Note>{t("order")}</Note>}
-      {all.data && <Button label={t("add")} onPress={() => setOpen({ at: "form" })} />}
       {given.length > 0 && (
         <>
           <Title>{t("fromInstance")}</Title>
@@ -154,22 +166,35 @@ export default function WaysOut() {
   );
 }
 
+const TONES = {
+  off: "muted",
+  unchecked: "muted",
+  ok: "ok",
+  same_address: "danger",
+  device: "warn",
+  failed: "danger",
+} as const;
+
+const stateOf = (w: WayOut): keyof typeof TONES =>
+  !w.enabled ? "off" : w.status !== "off" && w.status in TONES ? (w.status as keyof typeof TONES) : "failed";
+
 /** Its name, how it is, and what goes through it. */
 function Shown({ way: w }: { way: WayOut }) {
   const t = useTranslations("shared.waysOut");
   const why = useWhy();
   const seen = useSeen();
   const works = w.status === "ok";
+  const state = stateOf(w);
   return (
     <>
-      <Label>{w.label}</Label>
-      {!w.enabled || works || w.status === "unchecked" ? (
-        <Note tone={w.enabled && works ? "ok" : undefined}>
-          {!w.enabled ? t("status.off") : works ? seen(w) : why(w.status)}
-        </Note>
-      ) : (
-        <Notice>{why(w.status)}</Notice>
-      )}
+      <Heading icon="wayOut" end={<Badge tone={TONES[state]}>{t(`status.${state}`)}</Badge>}>
+        {w.label}
+      </Heading>
+      {works ? (
+        <Note>{seen(w)}</Note>
+      ) : w.enabled && w.status !== "unchecked" ? (
+        <Notice tone={state === "device" ? "warn" : "danger"}>{why(w.status)}</Notice>
+      ) : null}
       <Note>
         {[
           ...w.uses.map((u) => t(`use.${u}`)),

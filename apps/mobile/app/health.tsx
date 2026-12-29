@@ -11,7 +11,7 @@ import { sendHealth } from "@/health/send";
 import { choose, useChoices } from "@/phone";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
-import { Button, Card, Label, Note, Notice, Row, Screen, Title, Toggle } from "@/ui/kit";
+import { Actions, Button, Card, Label, Note, Notice, Row, Screen, Title, Toggle } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 
 type Day = Schemas["HealthDay"];
@@ -141,8 +141,10 @@ export default function Health() {
           {send.isSuccess && send.data === 0 && (
             <Notice>{t(Platform.OS === "ios" ? "nothingIos" : "nothing")}</Notice>
           )}
-          <Button kind="plain" label={t("now")} busy={send.isPending} onPress={() => send.mutate()} />
-          <Button kind="plain" label={t("choose")} onPress={() => phoneHealth?.settings()} />
+          <Actions>
+            <Button small kind="light" label={t("now")} busy={send.isPending} onPress={() => send.mutate()} />
+            <Button small kind="neutral" label={t("choose")} onPress={() => phoneHealth?.settings()} />
+          </Actions>
         </Card>
       )}
 
@@ -171,7 +173,16 @@ export default function Health() {
         </Card>
       ))}
       {!!last.data?.length && (
-        <Button kind="danger" label={ts("delete")} busy={remove.isPending} onPress={askRemove} />
+        <Actions end>
+          <Button
+            small
+            kind="danger"
+            icon="trash"
+            label={ts("delete")}
+            busy={remove.isPending}
+            onPress={askRemove}
+          />
+        </Actions>
       )}
     </Screen>
   );

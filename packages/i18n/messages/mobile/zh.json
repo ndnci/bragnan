@@ -323,52 +323,21 @@
     "notReached": "无法连接。网站说明了原因。"
   },
   "approval": {
-    "title": "允许：{title}？",
-    "allow": "允许",
-    "deny": "拒绝",
-    "critical": "关键操作每次询问。",
     "status": {
       "approved": "已允许",
       "denied": "已拒绝",
       "expired": "已过期",
       "pending": "等待中"
-    },
-    "titleSeveral": "允许: {title}? (×{count})",
-    "allowAll": "允许这些",
-    "request": "直到此请求结束",
-    "hour": "一小时",
-    "always": "始终",
-    "anyAddress": "其他选项适用于任何地址，无论站点如何。",
-    "sameAction": "其他选项适用于每次它想要执行此操作时。",
-    "whatever": "一切，无论何种操作",
-    "whateverAbout": "它在付款前仍会询问，在使用您保险库中的机密、永久删除某些内容或在您的计算机上执行操作时也会询问，对于少数始终会询问的操作同样如此。",
-    "noDoubt": "选择其他选项后，它再次执行此操作前不会再次确认。在机密外泄之前，或在收到用于引导它的文本之后，它仍会先询问。",
-    "oneByOne": "逐一",
-    "denyAll": "拒绝这些",
-    "everything": "与 {service} 相关的一切",
-    "everythingAbout": "{service} 的每个操作，即使是那些不可撤销的。“始终”排除了那些声称会销毁某些内容的操作。",
-    "everythingDestroys": "{service} 的每个操作。不是“始终”：该服务声称此操作会销毁某些内容。请单独允许它，如上所述。"
+    }
   },
   "inbox": {
     "approvals": "等待您的答复",
     "proposals": "由他人提出",
-    "notifications": "通知",
     "empty": "没有新消息。",
     "markAll": "全部标记为已读",
     "openUnread": "{name}, {count, plural, =0 {没有新内容} one {# 条未读} other {# 条未读}}",
     "unreadItem": "未读：{title}",
     "markOneHint": "将此消息标记为已读",
-    "markRead": "将此主题标记为已读",
-    "themes": {
-      "approvals": "等待您",
-      "reminders": "提醒",
-      "tasks": "任务",
-      "people": "人员",
-      "files": "文件",
-      "apps": "应用",
-      "system": "管理",
-      "general": "其他"
-    },
     "delivery": {
       "label": "这些消息如何送达您",
       "immediate": "立即",
@@ -377,9 +346,7 @@
       "digestAt": "每日摘要于 {hour}",
       "immediateInfo": "每条消息实时到达，在此手机和您的聊天中。静默时段仍然适用。",
       "digestInfo": "每天在 {hour} 发送一条包含所有新内容的消息，而不是每个事件一条。",
-      "silentInfo": "仅保留在此收件箱：此手机、聊天或电子邮件均无通知。",
-      "earlier": "提前一小时",
-      "later": "推迟一小时"
+      "silentInfo": "仅保留在此收件箱：此手机、聊天或电子邮件均无通知。"
     },
     "again": {
       "next": "提醒 {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "添加任务",
     "placeholder": "买面包",
-    "empty": "没有待办任务。",
     "due": "截止日期 {date}",
     "complete": "将 {title} 标记为已完成",
     "reopen": "将 {title} 标记为未完成",
-    "showDone": "显示已完成任务",
-    "hideDone": "隐藏已完成任务",
     "repeats": {
       "daily": "每天",
       "weekdays": "周一至周五",
@@ -413,7 +377,6 @@
     "root": "文件",
     "open": "打开 {name}",
     "size": "{size} · {date}",
-    "edit": "编辑",
     "editNamed": "编辑 {name}",
     "notesNamed": "{name}的评论和链接",
     "textOf": "{name} 的文本",

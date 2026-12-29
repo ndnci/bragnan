@@ -6,7 +6,17 @@ import { useTranslations } from "use-intl";
 import { ApiError, unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi } from "@/state";
 import { useFailure } from "../failure";
-import { Button, Field as TextField, Label, Note, Notice, Row as Line, Screen, Toggle } from "../kit";
+import {
+  Actions,
+  Button,
+  Field as TextField,
+  Label,
+  Note,
+  Notice,
+  Row as Line,
+  Screen,
+  Toggle,
+} from "../kit";
 import { Pick, PickDate } from "../Pick";
 import {
   canWrite,
@@ -111,28 +121,34 @@ export function RowForm({
         <Note>{t("elsewhere")}</Note>
       )}
       {failed && <Notice tone="danger">{twice ? t("twice") : failure(failed)}</Notice>}
-      {table.can_edit && (
-        <>
-          {missing.length > 0 && !nothing && (
-            <Notice>{t("missing", { fields: missing.map((f) => f.name).join(", ") })}</Notice>
-          )}
+      {table.can_edit && missing.length > 0 && !nothing && (
+        <Notice>{t("missing", { fields: missing.map((f) => f.name).join(", ") })}</Notice>
+      )}
+      <Actions
+        end
+        start={
+          row &&
+          table.can_edit && (
+            <Button
+              kind="danger"
+              icon="trash"
+              label={t("deleteRow.action")}
+              busy={remove.isPending}
+              onPress={() => askDelete(row.id)}
+            />
+          )
+        }
+      >
+        <Button kind="neutral" label={tc("cancel")} onPress={onClose} />
+        {table.can_edit && (
           <Button
             label={tc("save")}
             busy={save.isPending}
             disabled={Object.keys(cells).length === 0 || nothing || missing.length > 0 || wrong.size > 0}
             onPress={() => save.mutate()}
           />
-        </>
-      )}
-      <Button kind="plain" label={tc("cancel")} onPress={onClose} />
-      {row && table.can_edit && (
-        <Button
-          kind="danger"
-          label={t("deleteRow.action")}
-          busy={remove.isPending}
-          onPress={() => askDelete(row.id)}
-        />
-      )}
+        )}
+      </Actions>
     </Screen>
   );
 }

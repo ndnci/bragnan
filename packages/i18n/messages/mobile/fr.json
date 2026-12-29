@@ -323,52 +323,21 @@
     "notReached": "Impossible de le connecter. Le site en donne la raison."
   },
   "approval": {
-    "title": "Autoriser : {title} ?",
-    "allow": "Autoriser",
-    "deny": "Refuser",
-    "critical": "Les actions critiques demandent à chaque fois.",
     "status": {
       "approved": "Autorisé",
       "denied": "Refusé",
       "expired": "Expiré",
       "pending": "En attente"
-    },
-    "titleSeveral": "Autoriser : {title} ? (×{count})",
-    "allowAll": "Autoriser tout",
-    "request": "Jusqu’à la fin de cette demande",
-    "hour": "Pendant une heure",
-    "always": "Toujours",
-    "anyAddress": "Les autres choix concernent n’importe quelle adresse, quel que soit le site.",
-    "sameAction": "Les autres choix concernent chaque fois qu’il veut faire cela.",
-    "whatever": "Tout, quelle que soit l’action",
-    "whateverAbout": "Il demande toujours avant de payer, d’utiliser un secret de votre coffre, de supprimer définitivement quelque chose ou d’agir sur votre ordinateur, ainsi que pour les quelques actions qui demandent toujours confirmation.",
-    "noDoubt": "Avec les autres choix, il n’y a pas de second regard avant qu’il ne recommence. Il demande toujours avant qu’un secret ne sorte, ou après un texte conçu pour l’orienter.",
-    "oneByOne": "Un par un",
-    "denyAll": "Refuser tout",
-    "everything": "Tout avec {service}",
-    "everythingAbout": "Toutes les actions de {service}, même celles qu’on ne peut pas annuler. « Toujours » laisse de côté celles qu’il déclare destructrices.",
-    "everythingDestroys": "Toutes les actions de {service}. Pas « toujours » : le service déclare que celle-ci détruit quelque chose. Autorisez-la seule, ci-dessus."
+    }
   },
   "inbox": {
     "approvals": "En attente de votre réponse",
     "proposals": "Demandé par des personnes",
-    "notifications": "Notifications",
     "empty": "Rien de nouveau.",
     "markAll": "Tout marquer comme lu",
     "openUnread": "{name}, {count, plural, =0 {rien de nouveau} one {# non lu} other {# non lus}}",
     "unreadItem": "Non lu : {title}",
     "markOneHint": "Marque ce message comme lu",
-    "markRead": "Marquer ce sujet comme lu",
-    "themes": {
-      "approvals": "En attente de vous",
-      "reminders": "Rappels",
-      "tasks": "Tâches",
-      "people": "Personnes",
-      "files": "Fichiers",
-      "apps": "Apps",
-      "system": "Administration",
-      "general": "Autres"
-    },
     "delivery": {
       "label": "Comment ces messages vous parviennent",
       "immediate": "Tout de suite",
@@ -377,9 +346,7 @@
       "digestAt": "Résumé du jour à {hour}",
       "immediateInfo": "Chaque message arrive dès qu’il est là, aussi sur ce téléphone et vos messageries. Les heures calmes restent respectées.",
       "digestInfo": "Un seul message par jour à {hour} avec toutes les nouveautés, au lieu d’un par événement.",
-      "silentInfo": "Gardés dans cette boîte seulement : aucune notification sur ce téléphone, vos messageries ou par e-mail.",
-      "earlier": "Une heure plus tôt",
-      "later": "Une heure plus tard"
+      "silentInfo": "Gardés dans cette boîte seulement : aucune notification sur ce téléphone, vos messageries ou par e-mail."
     },
     "again": {
       "next": "Rappel {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Ajouter une tâche",
     "placeholder": "Acheter du pain",
-    "empty": "Aucune tâche à faire.",
     "due": "Échéance {date}",
     "complete": "Marquer {title} comme faite",
     "reopen": "Marquer {title} comme à faire",
-    "showDone": "Afficher les tâches faites",
-    "hideDone": "Masquer les tâches faites",
     "repeats": {
       "daily": "Tous les jours",
       "weekdays": "Du lundi au vendredi",
@@ -413,7 +377,6 @@
     "root": "Fichiers",
     "open": "Ouvrir {name}",
     "size": "{size} · {date}",
-    "edit": "Modifier",
     "editNamed": "Modifier {name}",
     "notesNamed": "Commentaires et liens de {name}",
     "textOf": "Texte de {name}",

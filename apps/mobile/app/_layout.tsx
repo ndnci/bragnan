@@ -119,7 +119,7 @@ function Navigation() {
           <Stack.Screen name="file/[id]" options={{ title: "" }} />
           <Stack.Screen name="file/notes/[id]" options={{ title: "" }} />
           <Stack.Screen name="answer/[id]" options={{ title: "" }} />
-          <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
+          <Stack.Screen name="subject/[id]" options={{ title: "" }} />
         </Stack.Protected>
       </Stack>
       {instance && <Live />}

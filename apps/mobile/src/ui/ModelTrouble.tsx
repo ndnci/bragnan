@@ -21,7 +21,7 @@ function OriginalError({ text }: { text: string }) {
       <View style={styles.row}>
         <Button
           small
-          kind="plain"
+          kind="quiet"
           expanded={open}
           label={t(open ? "hideOriginal" : "original")}
           onPress={() => setOpen(!open)}
@@ -66,8 +66,10 @@ export function RunFailed({
       </Notice>
       {onAgain && (
         <View style={styles.row}>
-          <Button small label={tc("retry")} busy={busy} onPress={onAgain} />
-          {view.failure && mayChoose && <Button small kind="plain" label={t("choose")} onPress={onChoose} />}
+          <Button small icon="refresh" kind="light" label={tc("retry")} busy={busy} onPress={onAgain} />
+          {view.failure && mayChoose && (
+            <Button small icon="model" kind="light" label={t("choose")} onPress={onChoose} />
+          )}
         </View>
       )}
       {providerSaid(view.failure) && view.error && <OriginalError text={view.error} />}
@@ -79,14 +81,18 @@ export function RunFailed({
 export function PicturesNote({
   unseen,
   onAgain,
+  onChoose,
   busy,
 }: {
   unseen: PicturesUnseen;
   /** Once the answer is there: asks the same again with this model. */
   onAgain?: (model: NextModel) => void;
+  /** Opens the list of models. */
+  onChoose: () => void;
   busy: boolean;
 }) {
   const t = useTranslations("shared.modelTrouble.pictures");
+  const tt = useTranslations("shared.modelTrouble");
   const mayChoose = useModels(null).choice?.allowed === true;
   const offers = mayChoose ? unseen.offers : [];
   const title = unseen.blind ? t("blind", { model: shortModel(unseen.model) }) : t("refused");
@@ -97,18 +103,20 @@ export function PicturesNote({
         <Text style={styles.title}>{title}</Text>
         {`\n${t("about")} ${next}`}
       </Notice>
-      {onAgain && offers.length > 0 && (
+      {onAgain && mayChoose && (
         <View style={styles.row}>
           {offers.map((offer, i) => (
             <Button
               key={`${offer.provider_id} ${offer.model}`}
               small
-              kind={i === 0 ? "primary" : "plain"}
+              icon="model"
+              kind={i === 0 ? "primary" : "light"}
               label={t("with", { model: shortModel(offer.model) })}
               busy={busy}
               onPress={() => onAgain(offer)}
             />
           ))}
+          <Button small kind="light" label={tt("choose")} onPress={onChoose} />
         </View>
       )}
       {unseen.error && <OriginalError text={unseen.error} />}

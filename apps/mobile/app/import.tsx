@@ -13,7 +13,7 @@ import { BetterAfter } from "@/ui/importing/Better";
 import { Before, type Asked } from "@/ui/importing/Before";
 import { LookedAt } from "@/ui/importing/LookedAt";
 import { UndoButton, Undone } from "@/ui/importing/Undo";
-import { Button, Label, Note, Notice, Row, Screen, Title } from "@/ui/kit";
+import { Actions, Button, Label, Note, Notice, Row, Screen, Title } from "@/ui/kit";
 import { Tag } from "@/ui/answer/parts";
 import { SkeletonRows } from "@/ui/Skeleton";
 
@@ -157,7 +157,14 @@ export default function Import() {
       <Stack.Screen options={{ title: t("tab") }} />
       <Note>{t("intro")}</Note>
       <Note>{t("sources")}</Note>
-      <Button label={t("choose")} busy={upload.isPending} onPress={() => upload.mutate()} />
+      <Actions>
+        <Button icon="attach" label={t("choose")} busy={upload.isPending} onPress={() => upload.mutate()} />
+        <Button
+          kind="neutral"
+          label={tm("server")}
+          onPress={() => void Linking.openURL(`${instance?.url}/account/import/ssh`).catch(() => undefined)}
+        />
+      </Actions>
       {sent !== undefined && (
         <Note>
           {sent < 1
@@ -165,11 +172,6 @@ export default function Import() {
             : t("reading")}
         </Note>
       )}
-      <Button
-        kind="plain"
-        label={tm("server")}
-        onPress={() => void Linking.openURL(`${instance?.url}/account/import/ssh`).catch(() => undefined)}
-      />
       {said && <Notice tone="danger">{said}</Notice>}
       {all.isLoading && <SkeletonRows />}
 

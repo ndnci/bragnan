@@ -15,6 +15,14 @@ its Conventional Commits.
   your answer" leads back to it.
 - **Fixed:** when a request stopped before its end, the phone app did not show the answers it offers to go on. They are buttons there too now.
 
+### The phone app works like the web app
+- **One button with its choices instead of a wall of buttons.** Allowing an action, sending a message another way, copying an answer or proposing a
+  change use the same drop-downs, icons and quiet refusals as Bragnan in a browser on a phone.
+- **An answer keeps its title and its menu** (text, picture, save, share link), with its steps, its app and everything about the request one press away.
+- **Tasks**: a row opens the task, the box ticks it, late ones are in red, with their priority and labels. **Files**: the path, an icon for each type, a
+  search, favorites, the trash and new folders. **Inbox**: icons, unread in bold, and what each message is about opens with a press.
+- **Backups, ways out, tables, comments, memory and imports** follow the same layout as on the web.
+
 ### Understanding what a button does
 - **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More
   than a hundred of them, from memory to domains, storage, models and goals.

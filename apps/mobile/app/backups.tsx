@@ -9,7 +9,19 @@ import { ApiError, unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
-import { Button, Card, Field, Label, Note, Notice, Screen, Title } from "@/ui/kit";
+import {
+  Actions,
+  Badge,
+  Button,
+  Card,
+  Field,
+  IconButton,
+  Label,
+  Note,
+  Notice,
+  Screen,
+  Title,
+} from "@/ui/kit";
 import { Sheet } from "@/ui/Sheet";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
@@ -86,12 +98,16 @@ export default function Backups() {
       <Stack.Screen options={{ title: t("title") }} />
       {last && <Going last={last} />}
       <Note>{t("intro")}</Note>
-      <Button
-        label={t("now")}
-        busy={make.isPending || backups.some(underWay)}
-        disabled={!data.data || full || going}
-        onPress={() => make.mutate()}
-      />
+      <Actions end>
+        <Button
+          small
+          icon="plus"
+          label={t("now")}
+          busy={make.isPending || backups.some(underWay)}
+          disabled={!data.data || full || going}
+          onPress={() => make.mutate()}
+        />
+      </Actions>
       {(full || going) && <Notice>{going ? t("why.going_back") : t("full")}</Notice>}
       {failed && <Notice tone="danger">{why(failed)}</Notice>}
       {data.isLoading && <SkeletonRows />}
@@ -138,7 +154,6 @@ function One({
   const t = useTranslations("shared.backups");
   const format = useFormatter();
   const moment = useMoment();
-  const theme = useTheme();
   const size = (bytes: number) =>
     format.number(bytes / 1e6, {
       style: "unit",
@@ -150,7 +165,7 @@ function One({
     <Card>
       <View style={styles.words}>
         <Label>{moment(b.created_at)}</Label>
-        <Text style={[styles.reason, { color: theme.accent }]}>{t(`reasons.${b.reason}`)}</Text>
+        <Badge tone={b.reason === "asked" ? "accent" : "muted"}>{t(`reasons.${b.reason}`)}</Badge>
       </View>
       {underWay(b) ? (
         <Note>{t("making")}</Note>
@@ -174,12 +189,19 @@ function One({
         </>
       )}
       {!underWay(b) && (
-        <View style={styles.actions}>
+        <Actions end>
           {b.status === "ready" && (
-            <Button small kind="plain" label={t("restore")} disabled={off} onPress={onRestore} />
+            <Button
+              small
+              kind="neutral"
+              icon="restore"
+              label={t("restore")}
+              disabled={off}
+              onPress={onRestore}
+            />
           )}
-          <Button small kind="danger" label={t("delete")} disabled={off} onPress={onRemove} />
-        </View>
+          <IconButton icon="trash" tone="danger" label={t("delete")} disabled={off} onPress={onRemove} />
+        </Actions>
       )}
     </Card>
   );
@@ -327,9 +349,7 @@ function Going({ last }: { last: Restore }) {
 }
 
 const styles = StyleSheet.create({
-  words: { gap: 2 },
-  reason: { fontSize: 13, fontWeight: "600" },
-  actions: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  words: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
   line: { flexDirection: "row", alignItems: "center", gap: 10 },
   lineText: { flex: 1, fontSize: 15, lineHeight: 21 },
   strong: { fontWeight: "600" },

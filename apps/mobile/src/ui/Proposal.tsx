@@ -8,7 +8,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { ApiError, unwrap, type components } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
-import { Button, Card, Field, Label, Note, Notice } from "./kit";
+import { Actions, Button, Card, Field, Heading, Note, Notice } from "./kit";
 import { Text } from "./Text";
 import { useTheme } from "./theme";
 
@@ -37,9 +37,9 @@ export function Proposal({
   return (
     <Card>
       <Note tone="ok">{t(p.kind === "part" ? "installing" : "accepted", { name: p.name })}</Note>
-      <View style={styles.row}>
+      <Actions>
         <Button small label={t("goOn")} busy={asking} onPress={() => ask(t("goOnMessage"))} />
-      </View>
+      </Actions>
     </Card>
   );
 }
@@ -110,26 +110,30 @@ export function ProposalCard({ proposal: p }: { proposal: Proposed }) {
   return (
     <Card>
       {!p.mine && <Note>{t("askedBy", { name: p.user_name })}</Note>}
-      <Label>{p.name}</Label>
+      <Heading icon="settings">{p.name}</Heading>
       <Note>{t(p.kind === "personal" ? "onlyYou" : p.kind === "part" ? "install" : "everyone")}</Note>
       {p.about ? <Note>{p.about}</Note> : null}
       {p.note ? <Text style={[styles.reason, { color: theme.text }]}>{p.note}</Text> : null}
-      {p.changes.map((c) => {
-        const [before, after] = [value(c.before, c.toggle), value(c.after, c.toggle)];
-        return (
-          <Text
-            key={c.name ?? ""}
-            accessibilityLabel={
-              known ? `${c.name ? `${c.name}: ` : ""}${t("change", { before, after })}` : undefined
-            }
-            style={[styles.reason, { color: theme.text }]}
-          >
-            {c.name ? `${c.name}: ` : ""}
-            {known ? `${before} → ` : ""}
-            <Text style={styles.strong}>{after}</Text>
-          </Text>
-        );
-      })}
+      {p.changes.length > 0 && (
+        <View style={[styles.changes, { borderColor: theme.line, backgroundColor: theme.bg }]}>
+          {p.changes.map((c) => {
+            const [before, after] = [value(c.before, c.toggle), value(c.after, c.toggle)];
+            return (
+              <Text
+                key={c.name ?? ""}
+                accessibilityLabel={
+                  known ? `${c.name ? `${c.name}: ` : ""}${t("change", { before, after })}` : undefined
+                }
+                style={[styles.reason, { color: theme.text }]}
+              >
+                {c.name ? `${c.name}: ` : ""}
+                {known ? `${before} → ` : ""}
+                <Text style={styles.strong}>{after}</Text>
+              </Text>
+            );
+          })}
+        </View>
+      )}
       {p.outside && step !== "wait" ? <Note>{t("outside")}</Note> : null}
       {info ? <Note>{info}</Note> : null}
       {step === "command" && p.command ? (
@@ -149,7 +153,7 @@ export function ProposalCard({ proposal: p }: { proposal: Proposed }) {
         />
       )}
       {error && <Notice tone="danger">{error}</Notice>}
-      <View style={styles.row}>
+      <Actions>
         {((does && !signInAgain) || (step === "done" && !p.mine)) && (
           <Button
             small
@@ -162,6 +166,7 @@ export function ProposalCard({ proposal: p }: { proposal: Proposed }) {
         {(step === "screen" || step === "open" || step === "command") && site && (
           <Button
             small
+            kind="light"
             label={t(step === "screen" ? "fillIn" : "open")}
             onPress={() => void Linking.openURL(`${site}${address}`).catch(() => undefined)}
           />
@@ -178,21 +183,21 @@ export function ProposalCard({ proposal: p }: { proposal: Proposed }) {
         {step !== "wait" && (
           <Button
             small
-            kind="plain"
+            kind="neutral"
             label={t(p.mine ? "decline" : "refuse")}
             busy={busy === "decline"}
             disabled={!!busy}
             onPress={() => void send("decline")}
           />
         )}
-      </View>
+      </Actions>
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   reason: { fontSize: 15, lineHeight: 21 },
+  changes: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 10, padding: 10, gap: 4 },
   strong: { fontWeight: "600" },
   command: { fontFamily: "monospace", fontSize: 13 },
 });
