@@ -87,6 +87,8 @@
           "SimpChinese"
         ],
         "customLanguageFiles": {
+          "English": "installer/English.nsh",
+          "German": "installer/German.nsh",
           "Danish": "installer/Danish.nsh",
           "Finnish": "installer/Finnish.nsh",
           "Hindi": "installer/Hindi.nsh",
