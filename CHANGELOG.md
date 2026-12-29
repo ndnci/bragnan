@@ -6,7 +6,8 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Answers and a home screen that can be read
+- **Fixed:** in a window of medium width, a long answer covered half of the lines above it, "Worked for 5 minutes" and "What it shared on the way".
 
 ## 0.26.0 — 2026-12-29
 
@@ -38,7 +39,6 @@ Nothing yet.
 - **Fixed:** on the home screen, the name of the topic, the steps of a request, what it shared on the way and a few buttons had nothing behind them: a sphere
   going by made them unreadable. Everything written there now has a background, in light and dark, on a phone, on a
   computer and in the phone app.
-- **Fixed:** in a window of medium width, a long answer covered half of the lines above it, "Worked for 5 minutes" and "What it shared on the way".
 - **Fixed:** about twenty names and sentences began without their capital letter in nine languages, such as "e-mail" in the French morning brief.
 - **Check before answering says what it is doing**: one line, "Checking its answer before you see it", instead of a list of points that nobody could place.
   Press it to read what it is for and what Bragnan understood of your request.
