@@ -96,6 +96,15 @@ function Aloud({ line }: { line: Exclude<WorkLine, { kind: "step" }> }) {
   const t = useTranslations("shared.run.work");
   const theme = useTheme();
   const [whole, setWhole] = useState(false);
+  if (line.kind === "yours")
+    return (
+      <Text
+        accessibilityLabel={`${t("yours")}: ${line.text}`}
+        style={[styles.said, styles.yours, { backgroundColor: theme.accent, color: theme.accentText }]}
+      >
+        {line.text}
+      </Text>
+    );
   const text = plain(line.text);
   if (line.kind === "said") return <Text style={[styles.said, { color: theme.text }]}>{text}</Text>;
   // While it thinks, its last words are those to see.
@@ -143,6 +152,15 @@ const styles = StyleSheet.create({
   box: { maxHeight: 260, flexGrow: 0 },
   lines: { gap: 9, marginStart: 8, paddingStart: 12, paddingVertical: 2, borderStartWidth: 2 },
   said: { fontSize: 14, lineHeight: 20 },
+  yours: {
+    alignSelf: "flex-end",
+    maxWidth: "92%",
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    borderRadius: 14,
+    borderBottomEndRadius: 4,
+    overflow: "hidden",
+  },
   small: { fontSize: 13, lineHeight: 18 },
   did: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
 });

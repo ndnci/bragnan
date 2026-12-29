@@ -6,6 +6,15 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Answering in your own words
+- **When Bragnan waits for you, write what you want instead of pressing a button.** What waits is not done, its card goes, and the request goes on with your
+  message, on the web, on your phone, in the terminal (`m`) and in the chat apps. A message never allows anything, not even "yes": only the button does.
+  ([Answering in your own words](https://github.com/ndnci/bragnan/blob/main/docs/guide/autonomy.md#answering-in-your-own-words))
+- **What you write while Bragnan works stays in sight**, at its place among what it did. It was kept, and shown nowhere.
+- **Fixed:** on the phone, what waited for your answer could stay hidden under the steps of the request. It now comes into sight by itself, and "Waiting for
+  your answer" leads back to it.
+- **Fixed:** when a request stopped before its end, the phone app did not show the answers it offers to go on. They are buttons there too now.
+
 ### Moving in from another assistant
 - **Bragnan proposes what it can do itself.** Your other assistant used a calendar elsewhere, Notion, a to-do service or keys written in a file: under
   the list of what was found, cards say what Bragnan would do here instead, what changes for you, and what to know first. Tick what you want: it

@@ -68,7 +68,7 @@ quiz".
 ## While it works
 
 You see what your assistant does as it does it, above the answer: what it thinks, a sentence that says what it looks for and why, and each action
-with what came out of it. The time it has worked is written at the top.
+with what came out of it. The time it has worked is written at the top. What you write meanwhile stays there too, at its place.
 
 Once the answer is there, all of it folds under **Worked for 2 minutes**. Press it to read it again. The time you took to answer a question or to
 allow something does not count.

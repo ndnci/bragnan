@@ -182,6 +182,8 @@
     "unavailable": "Bragnan henüz işlem yapamıyor: Bragnan'ımda bir model sağlayıcısı bağlayın.",
     "steer": "Mevcut isteğe ekle",
     "steerPlaceholder": "Bragnan çalışırken bir talimat ekleyin…",
+    "instead": "Bunun yerine şunu gönderin: bekleyen şey yapılmayacak",
+    "insteadPlaceholder": "Ya da bunun yerine ne istediğinizi söyleyin…",
     "uploading": "Ekler yükleniyor…",
     "recent": {
       "open": "Son istekler",
@@ -1955,7 +1957,10 @@
       "uncertain": "sonuç bilinmiyor"
     },
     "steered": "Talimat eklendi. Bragnan bunu dikkate alacak.",
+    "saidInstead": "Gönderildi. Bekleyen şey yapılmayacak ve Bragnan mesajınızla devam edecek.",
     "approval": {
+      "inWords": "Başka bir şey söyleyin",
+      "inWordsAbout": "Mesaj alanına bunun yerine ne istediğinizi yazın. Bekleyen şey yapılmayacak ve Bragnan mesajınızla devam edecek. Bir mesaj hiçbir şeye izin vermez: yalnızca düğme izin verir.",
       "title": "İzin ver: {action}?",
       "risk": {
         "low": "Düşük risk",
@@ -2384,6 +2389,7 @@
       "worked": "{time} boyunca çalıştı",
       "working": "{time} boyunca çalışıyor",
       "thought": "Düşünüyor",
+      "yours": "Siz yazdınız",
       "more": "Tümünü okuyun",
       "less": "Daha az gösterin"
     }

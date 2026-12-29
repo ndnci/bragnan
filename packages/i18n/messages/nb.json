@@ -182,6 +182,8 @@
     "unavailable": "Bragnan kan ikke handle ennå: koble til en modellleverandør i Min Bragnan.",
     "steer": "Legg til i gjeldende forespørsel",
     "steerPlaceholder": "Legg til en instruksjon mens Bragnan jobber…",
+    "instead": "Send dette i stedet: det som venter, vil ikke bli gjort",
+    "insteadPlaceholder": "Eller si hva du vil i stedet…",
     "uploading": "Laster opp vedlegg…",
     "recent": {
       "open": "Nylige forespørsler",
@@ -1955,7 +1957,10 @@
       "uncertain": "utfall ukjent"
     },
     "steered": "Instruksjon lagt til. Bragnan vil ta hensyn til den.",
+    "saidInstead": "Sendt. Det som ventet, vil ikke bli gjort, og Bragnan går videre med meldingen din.",
     "approval": {
+      "inWords": "Si noe annet",
+      "inWordsAbout": "Skriv i meldingsfeltet hva du vil i stedet. Det som venter, vil ikke bli gjort, og Bragnan går videre med meldingen din. En melding tillater aldri noe: bare knappen gjør det.",
       "title": "Tillat: {action}?",
       "risk": {
         "low": "Lav risiko",
@@ -2384,6 +2389,7 @@
       "worked": "Jobbet i {time}",
       "working": "Jobber i {time}",
       "thought": "Tenker",
+      "yours": "Du skrev",
       "more": "Les alt",
       "less": "Vis mindre"
     }

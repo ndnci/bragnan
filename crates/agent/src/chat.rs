@@ -483,6 +483,9 @@ async fn begin(
     let (conversation_id, context_id) = match follows {
         Some((conversation, topic, about)) if about == space => (Some(conversation), topic),
         _ => {
+            if attachments.is_empty() && said_instead(db, clients, link, &text).await? {
+                return Ok(());
+            }
             let mut tx = db.scoped(scope).await?;
             let last: Option<Uuid> = sqlx::query_scalar(
                 "SELECT r.conversation_id FROM chat_runs c JOIN runs r ON r.id = c.run_id
@@ -545,6 +548,53 @@ async fn begin(
     tx.commit().await.map_err(db_err)?;
     clients.typing(link).await;
     Ok(())
+}
+
+/// A message written where a request waits for the person answers it (ADR-0241): what waits is not done, and the request
+/// goes on with the message. False when nothing waits there.
+async fn said_instead(db: &Db, clients: &Clients, link: &Link, text: &str) -> Result<bool, Error> {
+    let scope = link.scope();
+    let mut tx = db.scoped(scope).await?;
+    let waits: Option<(Uuid, String)> = sqlx::query_as(
+        "SELECT r.id, u.locale FROM chat_runs c JOIN runs r ON r.id = c.run_id JOIN users u ON u.id = r.user_id
+          WHERE c.link_id = $1 AND c.place_id IS NOT DISTINCT FROM $2 AND r.status = 'waiting_user'
+            AND EXISTS (SELECT 1 FROM approvals a WHERE a.run_id = r.id AND a.status = 'pending')
+          ORDER BY r.created_at DESC LIMIT 1",
+    )
+    .bind(link.id)
+    .bind(link.place_id())
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let Some((run, locale)) = waits else {
+        return Ok(false);
+    };
+    let asked: Vec<(String, String)> = sqlx::query_as(
+        "SELECT p.message_ref,
+                (SELECT string_agg(b.summary, E'\n' ORDER BY b.created_at, b.id) FROM approvals b
+                  WHERE coalesce(b.batch_id, b.id) = coalesce(a.batch_id, a.id) AND b.status = 'pending')
+           FROM chat_prompts p JOIN approvals a ON a.id = p.approval_id
+          WHERE a.run_id = $1 AND a.status = 'pending' AND p.link_id = $2 AND p.message_ref IS NOT NULL",
+    )
+    .bind(run)
+    .bind(link.id)
+    .fetch_all(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    match runs::steer(db, scope, run, text).await {
+        Ok(_) => {}
+        // It ended meanwhile, or the message is too long for that: a request of its own.
+        Err(e) if e.kind != ErrorKind::Internal => return Ok(false),
+        Err(e) => return Err(e),
+    }
+    let w = words(&locale);
+    for (message, summary) in asked {
+        let line = fill(w.denied_line, &[("summary", &summary)]);
+        clients.settle(link, &message, &line).await;
+    }
+    clients.typing(link).await;
+    Ok(true)
 }
 
 /// Where a run is: its conversation, its subject when it has one, and the shared space it is about.

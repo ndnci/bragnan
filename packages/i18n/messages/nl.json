@@ -182,6 +182,8 @@
     "unavailable": "Bragnan kan nog niet handelen: verbind een modelprovider in Mijn Bragnan.",
     "steer": "Toevoegen aan het huidige verzoek",
     "steerPlaceholder": "Voeg een instructie toe terwijl Bragnan werkt…",
+    "instead": "Stuur dit in plaats daarvan: wat wacht, zal niet worden gedaan",
+    "insteadPlaceholder": "Of zeg wat je in plaats daarvan wilt…",
     "uploading": "Bijlagen uploaden…",
     "recent": {
       "open": "Recente verzoeken",
@@ -1955,7 +1957,10 @@
       "uncertain": "uitkomst onbekend"
     },
     "steered": "Instructie toegevoegd. Bragnan zal er rekening mee houden.",
+    "saidInstead": "Verzonden. Wat wachtte, zal niet worden gedaan, en Bragnan gaat verder met je bericht.",
     "approval": {
+      "inWords": "Zeg iets anders",
+      "inWordsAbout": "Schrijf in het berichtveld wat je in plaats daarvan wilt. Wat wacht, zal niet worden gedaan, en Bragnan gaat verder met je bericht. Een bericht staat nooit iets toe: alleen de knop doet dat.",
       "title": "Toestaan: {action}?",
       "risk": {
         "low": "Laag risico",
@@ -2384,6 +2389,7 @@
       "worked": "{time} gewerkt",
       "working": "{time} bezig",
       "thought": "Denkt",
+      "yours": "Je schreef",
       "more": "Alles lezen",
       "less": "Minder tonen"
     }
