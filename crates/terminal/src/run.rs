@@ -169,6 +169,11 @@ pub enum News {
     },
     /// A step waits for a place: for what, and what can be done (ADR-0142).
     Waits(String),
+    /// What it thought, or said before its actions (ADR-0236): what was written is no answer any more.
+    Aloud {
+        thought: bool,
+        text: String,
+    },
     /// The answer grew, or was replaced.
     Text,
     /// It waits for the person, or is over.
@@ -205,6 +210,18 @@ impl Run {
                 }
                 _ => News::Nothing,
             },
+            "run.aloud" => {
+                let thought = p["kind"] == "thought";
+                if !thought {
+                    self.text.clear();
+                }
+                text(&p["text"]).map_or(News::Nothing, |mut text| {
+                    if p["cut"] == true {
+                        text.push('…');
+                    }
+                    News::Aloud { thought, text }
+                })
+            }
             "step.created" if p["kind"] != "model" => {
                 let Some(id) = text(&p["step_id"]) else {
                     return News::Nothing;
@@ -338,6 +355,11 @@ pub fn whole_blocks(text: &str) -> usize {
 pub struct Printed(String);
 
 impl Printed {
+    /// What of a text that is no answer any more was not printed as one.
+    pub fn left<'a>(&self, text: &'a str) -> &'a str {
+        text.strip_prefix(self.0.as_str()).unwrap_or(text)
+    }
+
     /// What of `text` is not printed yet; all of it when what was printed changed since.
     pub fn rest<'a>(&mut self, text: &'a str, done: bool) -> (&'a str, bool) {
         let upto = if done { text.len() } else { whole_blocks(text) };
@@ -447,6 +469,24 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
             News::Waits(why) => {
                 if look.steps {
                     eprintln!("  {}", look.ink.warning(&why));
+                }
+                false
+            }
+            News::Aloud { thought, text } => {
+                let printed = if thought {
+                    Printed::default()
+                } else {
+                    std::mem::take(&mut printed)
+                };
+                if look.steps {
+                    let line = if thought {
+                        format!("  {}", short(&text, 300))
+                    } else {
+                        clean(printed.left(&text)).trim().to_owned()
+                    };
+                    if !line.trim().is_empty() {
+                        eprintln!("{}", look.ink.quiet(&line));
+                    }
                 }
                 false
             }

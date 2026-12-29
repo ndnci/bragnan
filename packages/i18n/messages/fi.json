@@ -2189,9 +2189,6 @@
       "month": "kuukausittainen",
       "total": "kokonais"
     },
-    "costUnknown": "kustannus tuntematon",
-    "estimated": "arvioitu",
-    "costNote": "Kustannus: {note}",
     "topic": "Aihe: {title}",
     "topicNew": "Uusi aihe: {title}",
     "memoryUsed": "{count, plural, one {käytetty # muisti} other {käytetty # muistia}}",
@@ -2345,18 +2342,20 @@
       "setting": "Muuta tätä rajaa jokaiselle pyynnölle",
       "hintAdmin": "Ylläpitäjä voi nostaa sitä jokaiselle pyynnölle {tab}-välilehdellä.",
       "alone": "Anna pyyntöjen jatkaa itsekseen",
-      "wentOn": "Saavutin instanssin rajan ja jatkoin itsekseni: {count} / {most}."
+      "wentOn": "Saavutin instanssin rajan ja jatkoin itsekseni: {count} / {most}.",
+      "info": {
+        "more": "Yhtä paljon lisää kuin instanssi sallii yhdelle pyynnölle. Se jatkuu siitä, mihin se jäi.",
+        "change": "Valitse, kuinka paljon tämä pyyntö saa käyttää ja kuinka kauan se saa toimia. Se jatkuu antamiesi rajojen puitteissa.",
+        "conclude": "Se kirjoittaa johtopäätöksensä löytämiensä perusteella aloittamatta mitään uutta.",
+        "setting": "Avaa instanssin rajat: kuinka monta vaihetta, toimintoa ja tokenia yksi pyyntö saa käyttää. Siellä tekemäsi muutokset koskevat kaikkia.",
+        "alone": "Rajan saavuttanut pyyntö jatkuu itsestään odottamatta sinua, enintään {most, plural, one {# kerran} other {# kertaa}}. Joka kerralla se saa käyttää yhtä paljon lisää, joten se voi maksaa enemmän. Tämä avaa asetuksen: mikään ei muutu ennen kuin valitset."
+      }
     },
     "reports": {
       "title": "Mitä se jakoi matkan varrella"
     },
     "limits": {
       "title": "Tämän pyynnön rajat",
-      "spent": "Käytetty {spent}",
-      "spentOf": "Käytetty {spent} / {budget}",
-      "spentUnknown": "Mitä se käytti, ei ole vielä tiedossa.",
-      "worked": "Työskenteli {worked}",
-      "workedOf": "Työskenteli {worked} / {limit}",
       "research": {
         "person": "Syvätutkimus, jota pyysit",
         "agent": "Syvätutkimus, Bragnanin käynnistämä: {reason}",
@@ -2373,10 +2372,17 @@
       "change": "Muuta budjettia tai aikaa",
       "researchOn": "Ota syvätutkimus käyttöön",
       "researchOff": "Poista syvätutkimus käytöstä",
-      "over": "Tämä pyyntö on päättynyt.",
       "researchNotAllowed": "Roolisi ei sisällä syvätutkimusta."
     },
-    "readsPictures": "Vaihdettiin malliin {model}, joka lukee kuvia"
+    "readsPictures": "Vaihdettiin malliin {model}, joka lukee kuvia",
+    "work": {
+      "label": "Mitä matkan varrella tehtiin",
+      "worked": "Työskenteli {time}",
+      "working": "Työskentelee {time}",
+      "thought": "Ajattelee",
+      "more": "Lue kaikki",
+      "less": "Näytä vähemmän"
+    }
   },
   "blocks": {
     "kinds": {
@@ -2505,6 +2511,8 @@
       "nameHint": "Jätä tyhjäksi, niin se ottaa vastauksen otsikon.",
       "make": "Tee sovellus"
     },
+    "awaits": "{count, plural, one {Jotain odottaa sinua alempana} other {# asiaa odottaa sinua alempana}}",
+    "goThere": "Mene sinne",
     "none": "Tähän pyyntöön ei ole vastausta.",
     "copy": {
       "label": "Kopioi vastaus",
@@ -2532,6 +2540,9 @@
       "mine": "Linkit vastauksiini",
       "mineIntro": "Jokainen näistä linkeistä näyttää kopion vastauksesta kenelle tahansa, jolla se on. Lopeta ne, joita et enää tarvitse.",
       "summary": "{count, plural, one {# vastaus} other {# vastausta}} · luotu {created} · päättyy {expires} · avattu {opened, plural, one {# kerta} other {# kertaa}}"
+    },
+    "links": {
+      "nothing": "Tämä sivu ei kerro itsestään enempää."
     }
   },
   "thread": {
@@ -5560,6 +5571,11 @@
     "helpers": "{count, plural, one {# apuri} other {# apuria}}",
     "approvals": "{count, plural, one {# hyväksyntä odottaa} other {# hyväksyntää odottaa}}",
     "tokens": "{count} tokenia",
+    "ofLimit": "{used} / {limit}",
+    "costUnknown": "Tuntematon",
+    "costUnknownWhy": "Tämän mallin hintaa ei tiedetä täällä.",
+    "costPartly": "Vähintään: yhden sen malleista hinta ei ole tiedossa täällä.",
+    "costEstimated": "Arvio: palvelu ei kertonut, mitä se laski.",
     "calls": "{count, plural, one {# kutsu} other {# kutsua}} peräkkäin",
     "seconds": "{seconds} s",
     "view": "Näytä",
@@ -5579,8 +5595,12 @@
       "tool": "Työkalu",
       "model": "Malli",
       "duration": "Kesto",
+      "worked": "Työaika",
+      "cost": "Kustannus",
       "usage": "Käyttö",
-      "summary": "Mitä tapahtui"
+      "summary": "Mitä tapahtui",
+      "asked": "Kysytty",
+      "helpers": "Auttajat"
     },
     "kind": {
       "interpret": "Ymmärtäminen",
@@ -5618,6 +5638,14 @@
       "writes_code": "Se siirtyi suorituskykymalleihin kirjoittaakseen koodia.",
       "code_helper": "Avustaja kirjoitti koodia suorituskykymalleilla.",
       "stuck": "Se kiersi kehää ja aloitti alusta suorituskykymalleilla."
+    },
+    "sources": {
+      "title": "Lähteet",
+      "read": "{count, plural, one {# sivu avattu} other {# sivua avattu}}",
+      "found": "{count, plural, one {# muu tulos} other {# muuta tulosta}}",
+      "opened": "Avattu",
+      "openedInfo": "Bragnan avasi tämän sivun ja luki sen. Muut löytyivät vain haussa.",
+      "all": "Näytä kaikki ({count})"
     }
   },
   "vault": {
@@ -13871,6 +13899,12 @@
         "value_on": "Päällä: tällaisessa linkissä on ”Toista tästä” -painike",
         "value_off": "Pois: tällainen linkki pysyy linkkinä"
       },
+      "feature_link_previews": {
+        "name": "Linkkien esikatselut",
+        "about": "Vastauksessa oleva linkki näyttää sivunsa otsikon, kuvan ja kuvakkeen; peräkkäiset linkit muuttuvat korteiksi. Palvelin lukee kunkin sivun kerran: henkilön laite ei koskaan kutsu sivustoa, eikä osoitetta, jota kukaan tai mikään haku ei antanut, lueta.",
+        "value_on": "Päällä: linkit näyttävät, minne ne johtavat",
+        "value_off": "Pois: linkit ovat tavallisia linkkejä"
+      },
       "feature_public_apps": {
         "name": "Sovelluksen laittaminen verkkoon",
         "about": "Vastauksesta tehty sovellus saa osoitteen, jonka kuka tahansa voi avata ilman tiliä, salasanan takana, jos sen omistaja haluaa sellaisen. Vierailijat näkevät kopion sen sivusta: mikään heidän tekemänsä ei lähetä mitään. Se, mitä sivu lukee omistajan omista palveluista, näytetään vain, jos hän niin sanoo. Se vaatii roolin, joka voi jakaa linkillä.",
@@ -13924,6 +13958,12 @@
         "about": "Ihmiset muuttavat lähettämäänsä viestiä, ja Bragnan vastaa siihen uudelleen. Keskustelun ensimmäinen versio säilyy, ja viestin alla olevat nuolet osoittavat versiosta toiseen. Pois päältä kytkettynä viestiä ei voi enää muuttaa; jo olemassa olevia versioita voi edelleen lukea.",
         "value_on": "Päällä: ihmiset muuttavat lähettämiään viestejä",
         "value_off": "Pois: viesti pysyy sellaisena kuin se lähetettiin"
+      },
+      "feature_thoughts": {
+        "name": "Mitä Bragnan ajattelee",
+        "about": "Pyynnön käsittelyn aikana ihmiset näkevät, mitä malli ajattelee kussakin vaiheessa, kun sen tarjoaja antaa sen. Se pysyy vastauksen mukana taitettuna. Se ei maksa mitään ylimääräistä: malli ajattelee yhtä paljon ilman sitäkin.",
+        "value_on": "Päällä: ihmiset näkevät, mitä se ajattelee",
+        "value_off": "Pois: ihmiset näkevät vain, mitä se sanoo ja tekee"
       },
       "feature_advice": {
         "name": "Neuvot vastauksen alla",

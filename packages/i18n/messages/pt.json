@@ -2189,9 +2189,6 @@
       "month": "mensal",
       "total": "total"
     },
-    "costUnknown": "custo desconhecido",
-    "estimated": "estimado",
-    "costNote": "Custo: {note}",
     "topic": "Tópico: {title}",
     "topicNew": "Novo tópico: {title}",
     "memoryUsed": "{count, plural, one {usou # memória} other {usou # memórias}}",
@@ -2345,18 +2342,20 @@
       "setting": "Alterar este limite para cada pedido",
       "hintAdmin": "Um administrador pode aumentá-lo para cada pedido, em {tab}.",
       "alone": "Deixar os pedidos prosseguirem sozinhos",
-      "wentOn": "Atingi um limite da instância e prossegui sozinho: {count} de {most}."
+      "wentOn": "Atingi um limite da instância e prossegui sozinho: {count} de {most}.",
+      "info": {
+        "more": "Outro tanto quanto a instância permite num pedido. Continua de onde está.",
+        "change": "Escolha quanto este pedido pode gastar e por quanto tempo pode trabalhar. Continua dentro do que lhe der.",
+        "conclude": "Escreve a sua conclusão com base no que encontrou, sem iniciar nada novo.",
+        "setting": "Abre os limites da instância: quantos passos, ações e tokens um pedido pode usar. O que alterar ali vale para todos.",
+        "alone": "Um pedido que atinge um limite continua por conta própria em vez de esperar por si, até {most, plural, one {# vez} other {# vezes}}. De cada vez, pode usar outro tanto, por isso pode custar mais. Isto abre a definição: nada muda até que escolha."
+      }
     },
     "reports": {
       "title": "O que partilhou pelo caminho"
     },
     "limits": {
       "title": "Limites deste pedido",
-      "spent": "Gastou {spent}",
-      "spentOf": "Gastou {spent} de {budget}",
-      "spentUnknown": "O que gastou ainda não é conhecido.",
-      "worked": "Trabalhou {worked}",
-      "workedOf": "Trabalhou {worked} de {limit}",
       "research": {
         "person": "Pesquisa aprofundada, que solicitou",
         "agent": "Pesquisa aprofundada, ativada por Bragnan: {reason}",
@@ -2373,10 +2372,17 @@
       "change": "Alterar o orçamento ou o tempo",
       "researchOn": "Ativar pesquisa aprofundada",
       "researchOff": "Desativar pesquisa aprofundada",
-      "over": "Este pedido terminou.",
       "researchNotAllowed": "O seu perfil não inclui pesquisa aprofundada."
     },
-    "readsPictures": "Mudança para {model}, que lê imagens"
+    "readsPictures": "Mudança para {model}, que lê imagens",
+    "work": {
+      "label": "O que foi feito no caminho",
+      "worked": "Trabalhou durante {time}",
+      "working": "A trabalhar há {time}",
+      "thought": "Pensa",
+      "more": "Ler tudo",
+      "less": "Mostrar menos"
+    }
   },
   "blocks": {
     "kinds": {
@@ -2505,6 +2511,8 @@
       "nameHint": "Deixe em branco para usar o título da resposta.",
       "make": "Criar a aplicação"
     },
+    "awaits": "{count, plural, one {Algo mais abaixo à sua espera} other {# coisas mais abaixo à sua espera}}",
+    "goThere": "Ir para lá",
     "none": "Este pedido não tem resposta.",
     "copy": {
       "label": "Copiar a resposta",
@@ -2532,6 +2540,9 @@
       "mine": "Links para as minhas respostas",
       "mineIntro": "Cada um desses links mostra uma cópia de uma resposta para qualquer pessoa que o tenha. Pare aqueles de que já não precisa.",
       "summary": "{count, plural, one {# resposta} other {# respostas}} · criado {created} · expira em {expires} · aberto {opened, plural, one {# vez} other {# vezes}}"
+    },
+    "links": {
+      "nothing": "Esta página não diz mais nada sobre si própria."
     }
   },
   "thread": {
@@ -5560,6 +5571,11 @@
     "helpers": "{count, plural, one {# ajudante} other {# ajudantes}}",
     "approvals": "{count, plural, one {# aprovação a aguardar} other {# aprovações a aguardar}}",
     "tokens": "{count} tokens",
+    "ofLimit": "{used} de {limit}",
+    "costUnknown": "Desconhecido",
+    "costUnknownWhy": "O preço deste modelo não é conhecido aqui.",
+    "costPartly": "Pelo menos: o preço de um dos seus modelos não é conhecido aqui.",
+    "costEstimated": "Estimado: o serviço não informou o que foi contabilizado.",
     "calls": "{count, plural, one {# chamada} other {# chamadas}} consecutivas",
     "seconds": "{seconds} s",
     "view": "Visualizar",
@@ -5579,8 +5595,12 @@
       "tool": "Ferramenta",
       "model": "Modelo",
       "duration": "Duração",
+      "worked": "Tempo trabalhado",
+      "cost": "Custo",
       "usage": "Utilização",
-      "summary": "O que aconteceu"
+      "summary": "O que aconteceu",
+      "asked": "Perguntado em",
+      "helpers": "Ajudantes"
     },
     "kind": {
       "interpret": "Compreensão",
@@ -5618,6 +5638,14 @@
       "writes_code": "Mudou para os modelos de desempenho para escrever código.",
       "code_helper": "Um ajudante escreveu código nos modelos de desempenho.",
       "stuck": "Andava em círculos: recomeçou com os modelos de desempenho."
+    },
+    "sources": {
+      "title": "Fontes",
+      "read": "{count, plural, one {# página aberta} other {# páginas abertas}}",
+      "found": "{count, plural, one {# outro resultado} other {# outros resultados}}",
+      "opened": "Aberta",
+      "openedInfo": "Bragnan abriu esta página e leu-a. Os restantes só apareceram numa pesquisa.",
+      "all": "Mostrar todas ({count})"
     }
   },
   "vault": {
@@ -13871,6 +13899,12 @@
         "value_on": "Ativado: esse link tem um botão “Reproduzir aqui”",
         "value_off": "Desativado: esse link permanece como link"
       },
+      "feature_link_previews": {
+        "name": "Pré-visualizações de links",
+        "about": "Um link numa resposta mostra o título, a imagem e o ícone da sua página; links que se seguem uns aos outros tornam-se cartões. O servidor lê cada página uma vez: o dispositivo da pessoa nunca contacta o site, e um endereço que ninguém nem nenhuma pesquisa forneceu não é lido.",
+        "value_on": "Ligado: os links mostram para onde levam",
+        "value_off": "Desligado: os links são links simples"
+      },
       "feature_public_apps": {
         "name": "Colocar uma aplicação na web",
         "about": "Uma aplicação feita a partir de uma resposta recebe um endereço que qualquer um pode abrir sem conta, protegido por palavra-passe se o proprietário desejar. Os visitantes veem uma cópia da página: nada que façam envia algo. O que a página lê dos serviços do proprietário só é mostrado se ele autorizar. Requer uma função que possa partilhar por link.",
@@ -13924,6 +13958,12 @@
         "about": "As pessoas alteram uma mensagem que enviaram, e o Bragnan responde novamente a partir daí. A primeira versão da conversa permanece, e setas abaixo da mensagem vão de uma para a outra. Desativado, nenhuma mensagem pode mais ser alterada; as versões já existentes ainda podem ser lidas.",
         "value_on": "Ativado: as pessoas alteram as mensagens que enviaram",
         "value_off": "Desativado: uma mensagem permanece como foi enviada"
+      },
+      "feature_thoughts": {
+        "name": "O que Bragnan pensa",
+        "about": "Enquanto um pedido está a ser processado, as pessoas veem o que o modelo pensa a cada passo, quando o fornecedor o permite. Isso fica junto com a resposta, recolhido. Não tem custo adicional: o modelo pensa o mesmo sem isso.",
+        "value_on": "Ativado: as pessoas veem o que ele pensa",
+        "value_off": "Desativado: as pessoas só veem o que ele diz e faz"
       },
       "feature_advice": {
         "name": "Conselhos por baixo de uma resposta",

@@ -110,7 +110,7 @@ impl Seen {
 }
 
 /// An address as it is compared: parsed, without its fragment.
-fn normalized(url: &str) -> Option<String> {
+pub(crate) fn normalized(url: &str) -> Option<String> {
     let mut u = Url::parse(url.trim()).ok()?;
     if !matches!(u.scheme(), "http" | "https") {
         return None;
@@ -628,7 +628,7 @@ fn picture_in(service: SearchService, result: &Value) -> Option<String> {
 }
 
 /// An address a picture can be fetched from later: https, and no longer than an answer may hold.
-fn shown_picture(url: &str) -> Option<String> {
+pub(crate) fn shown_picture(url: &str) -> Option<String> {
     normalized(url).filter(|u| u.starts_with("https://") && u.len() <= 2000)
 }
 
@@ -954,7 +954,7 @@ pub fn links_of(base: &str, html: &[u8]) -> Vec<String> {
 }
 
 /// The value of an attribute in the text of one tag, quoted either way.
-fn attribute<'a>(tag: &'a str, lower: &str, name: &str) -> Option<&'a str> {
+pub(crate) fn attribute<'a>(tag: &'a str, lower: &str, name: &str) -> Option<&'a str> {
     let mut from = 0;
     loop {
         let at = from + lower[from..].find(name)?;

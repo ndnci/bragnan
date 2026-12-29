@@ -7,6 +7,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { shownLines } from "@bragnan/client/work";
 import type { Schemas } from "@bragnan/sdk";
 import { createPortal } from "react-dom";
 import { isCut, useVoiceSettings, useWholeQuestion } from "@/lib/api";
@@ -23,6 +24,7 @@ import { AtLimit, Reports, WentOn } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
 import { TopicNote } from "./run/TopicNote";
+import { WorkLog } from "./run/WorkLog";
 import { AnswerBody, isAnswered } from "./answer/AnswerBody";
 import { Asked } from "./thread/Asked";
 import { FirstNote } from "./thread/FirstNote";
@@ -197,7 +199,9 @@ export function RunResult({
   }, [done, qc]);
 
   // The live view of the run's browser, when it used one (BR-002).
-  const [live, setLive] = useState<{ reason?: string } | null>(null);
+  const [live, setLive] = useState(false);
+  // What it asked the person to do there, wherever they open it from, until they say it is done.
+  const handedOver = view.approvals.find((a) => a.tool === "browser_handover" && a.status === "pending");
   // What it saw of the person's own screen (ADR-0147).
   const [seen, setSeen] = useState(false);
   const details = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.details);
@@ -222,7 +226,7 @@ export function RunResult({
       inline={narrow}
       aside={aside}
       bare={bare}
-      onLive={(reason) => setLive({ reason })}
+      onLive={() => setLive(true)}
       onScreen={() => setSeen(true)}
       onRetry={again}
       asking={asking}
@@ -231,10 +235,12 @@ export function RunResult({
   const canMakeApp = useMemo(() => done && canBeApp(text), [done, text]);
   const [making, setMaking] = useState(false);
   const answered = isAnswered(view);
+  // What it does on the way is read as its answer is: on a phone, the sphere makes room for it.
+  const toRead = answered || (!done && shownLines(view.work, steps).length > 0);
   useLayoutEffect(() => {
-    onReading(answered);
+    onReading(toRead);
     return () => onReading(false);
-  }, [answered, onReading]);
+  }, [toRead, onReading]);
   const projected = !quiet && !reading && (
     <Hologram
       view={view}
@@ -242,7 +248,7 @@ export function RunResult({
       projection={projection}
       discreet={discreet}
       flat={flat}
-      onLive={() => setLive({})}
+      onLive={() => setLive(true)}
     />
   );
   const ongoing = (
@@ -333,6 +339,7 @@ export function RunResult({
         {flat && projected}
         {reading && !full && <Waiting />}
         {!reading && !(done && answered) && (stepsAt ? createPortal(ongoing, stepsAt) : ongoing)}
+        {!reading && !full && <WorkLog view={view} />}
         {!thread && <AtLimit runId={runId} view={view} />}
         <WentOn view={view} />
         <Reports view={view} />
@@ -340,6 +347,7 @@ export function RunResult({
           <AnswerCard
             runId={runId}
             stages={stages}
+            work={<WorkLog view={view} />}
             done={done}
             reading={reading}
             writing={view.writing}
@@ -362,7 +370,9 @@ export function RunResult({
         {thread && <AtLimit runId={runId} view={view} />}
       </section>
       {making && <MakeApp runId={runId} onClose={() => setMaking(false)} />}
-      {live && <LiveBrowser runId={runId} opened onClose={() => setLive(null)} reason={live.reason} />}
+      {live && (
+        <LiveBrowser runId={runId} opened onClose={() => setLive(false)} reason={handedOver?.summary} />
+      )}
       {seen && <SeenScreen runId={runId} opened onClose={() => setSeen(false)} />}
       {helpers && <HelpersWindow runId={runId} helper={helpers === true ? null : helpers} busy={!done} />}
       {comparing && <CompareWindow runId={runId} question={question} />}
@@ -374,7 +384,7 @@ export function RunResult({
           question={whole}
           files={files}
           view={view}
-          onLive={() => setLive({})}
+          onLive={() => setLive(true)}
           onScreen={() => setSeen(true)}
         />
       )}

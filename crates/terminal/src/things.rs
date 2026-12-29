@@ -325,6 +325,32 @@ pub async fn shared(client: &mut Client, stop: Option<&str>, out: Out) -> Result
     Ok(())
 }
 
+/// Where a request looked, the pages it opened first (ADR-0235).
+pub async fn sources(client: &mut Client, said: Option<&str>, out: Out) -> Result<()> {
+    let run = request(client, said).await?;
+    let all = client
+        .get(&format!("/api/v1/runs/{}/sources", part(&run)))
+        .await?;
+    let table: Vec<_> = rows(&all)
+        .iter()
+        .map(|s| {
+            let read = if s["read"] == true { "opened" } else { "found" };
+            vec![
+                read.to_owned(),
+                short(text(s, "title"), 60),
+                clean(text(s, "url")),
+            ]
+        })
+        .collect();
+    out.list(
+        &all,
+        &["HOW", "TITLE", "ADDRESS"],
+        table,
+        "This request looked at no page.",
+    );
+    Ok(())
+}
+
 /// Every helper of a request, those at work first, or a stop for one of them.
 pub async fn helpers(client: &mut Client, said: Option<&str>, stop: Option<u32>, out: Out) -> Result<()> {
     let run = request(client, said).await?;

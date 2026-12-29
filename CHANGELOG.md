@@ -6,12 +6,37 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Following what it does
+- **You see what Bragnan does as it does it.** While a request works, its screen shows what the model thinks, a sentence that says what it looks for and
+  why, and each action with what came out of it. Once the answer is there, all of it folds under "Worked for 2 minutes"; press it to read it again.
+  On the web, on the phone and in the terminal. ([Answers](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#while-it-works))
+- **The answer no longer starts, then stops.** A sentence written before an action used to sit in the card of the answer until the end. It now goes with the
+  rest of the work, and the card holds the answer alone.
+- An administrator can turn off what the model thinks, in Administration, Features.
+- When a request reaches one of its limits, each button now says what it does before you press it.
+- **An answer that waits for you says so at its top.** When a choice or a decision is further down a long answer, a line under its title says it, and leads there.
+- **Fixed:** a long request that was over seemed to start again when you opened it: beyond 500 steps, its end came 15 seconds after the rest.
+
+### Links and sources
+- **Stay on a link of an answer to see where it leads**: the picture, the title, a few words and the true site. Several links one after another are now cards,
+  two on a line on a computer, one on a phone. Your server reads the pages: the sites do not know that you read the answer. An administrator can turn it
+  off in **Administration → Features**. ([Previews of links](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#previews-of-links))
+- **The details of a request list its sources**: every page it opened, and what else its searches found.
+- **The details of a request are easier to read**: what matters on the left, the map of its steps on the right, the rest below. What it cost and how long it worked
+  are cards, with how much of its budget or of its time is used while it works.
+- **Bragnan is on YouTube**: [@bragnan_official](https://www.youtube.com/@bragnan_official), in **My Bragnan → Support** beside the others.
+
 ### Bragnan on your own computer
 - **The documentation says how to install Bragnan on a PC**: one page each for Windows, macOS and Linux beside the one for a server, with what is included or not,
   and what happens when the computer sleeps. ([Installing](https://github.com/ndnci/bragnan/blob/main/docs/operations/install.md))
 - The installer recognises WSL, macOS and Git Bash, and says what to do there instead of stopping halfway.
 - **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
 - The menu of the documentation is sorted by subject, and the changelog is at the top of every page, at `/changelog`.
+
+### Your assistant's browser
+- **Fixed:** when Bragnan asks you to do something in its browser, what to do stays in sight while you drive, with the button that gives control back. The window
+  scrolled past both as soon as you took control, and again at each click.
+- **Fixed:** what it asks you there was cut after 300 characters. It can now be a list of steps.
 
 ## 0.24.0 — 2026-12-28
 

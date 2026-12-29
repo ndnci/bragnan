@@ -545,7 +545,8 @@ textarea {
   }
 }
 /* The words that already came are read first: the light gives them its room. */
-main:has(.answer-card) .hologram {
+main:has(.answer-card) .hologram,
+main:has(.work-log-box):not(:has(.speech-asks)) .hologram {
   --high: clamp(80px, 13dvh, 130px);
 }
 /* On a low window the steps stay in sight: the light and the sphere (Presence.tsx) take less. */
@@ -1070,6 +1071,43 @@ body:has(.speech-line) .bar-shortcuts {
 }
 [dir="rtl"] .answer-head {
   padding: 8px 18px 4px 8px;
+}
+/* Something in the answer waits for the person, out of sight: said on a line of its own, that leads there. */
+.answer-head:has(.answer-awaits) {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.answer-awaits {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: -8px;
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  padding: 6px 10px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.answer-awaits > svg {
+  color: var(--warn);
+}
+.answer-awaits:hover {
+  background: color-mix(in srgb, var(--warn) 20%, transparent);
+}
+.answer-awaits-go {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+/* Where it led. */
+.run-answer [data-found] {
+  border-radius: 12px;
+  outline: 2px solid var(--warn);
+  outline-offset: 4px;
 }
 .copy-answer {
   --button-fz: 13px;
