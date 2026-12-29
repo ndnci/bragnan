@@ -1948,7 +1948,12 @@
       "not_statement": "Este archivo no es un extracto bancario que Bragnan pueda leer.",
       "no_lines": "No se entendió ninguna línea en este archivo.",
       "no_key": "La clave ya no se puede leer desde la bóveda.",
-      "empty_key": "Este elemento no contiene ninguna clave."
+      "empty_key": "Este elemento no contiene ninguna clave.",
+      "browser_not_driven": "Ya no tienes el control de la página. Tómalo de nuevo y vuelve a intentarlo.",
+      "browser_file": "Este archivo está vacío o no llegó completo. Vuelve a elegirlo.",
+      "browser_too_large": "Los archivos dados a un navegador ocupan como máximo {$browserFilesGb} GB en total.",
+      "browser_no_room": "Este servidor no tiene espacio libre para este archivo. Libera algo de espacio y vuelve a intentarlo.",
+      "browser_over": "La página ya no pide un archivo. Pulsa su botón de nuevo."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -9631,9 +9636,29 @@
     "surface": "Página web: haz clic en la imagen, escribe con el teclado",
     "picture": "Imagen de la página «{title}»",
     "type": "Escribir en la página",
-    "typeHint": "Va al campo seleccionado en la página. Oculto mientras escribes.",
+    "typeHint": "Va al campo seleccionado en la página. Se oculta mientras escribes. También puedes pegar directamente en la página.",
     "send": "Enviar",
-    "privacy": "Lo que escribes solo va a la página y no se guarda. Las contraseñas quedan ocultas para tu asistente."
+    "privacy": "Lo que escribes solo va a la página y no se guarda. Las contraseñas quedan ocultas para tu asistente.",
+    "files": {
+      "asks": "{site} pide {multiple, select, true {archivos} other {un archivo}}",
+      "where": "Lo que elijas va a {site} y a ningún otro lugar.",
+      "device": "Elegir en este dispositivo",
+      "deviceHint": "También puedes soltar o pegar {multiple, select, true {archivos} other {un archivo}} en la página.",
+      "stored": "O desde tus Archivos",
+      "storedPlaceholder": "Buscar en tus Archivos",
+      "none": "Ningún archivo tiene este nombre.",
+      "give": "Dar a la página",
+      "cancel": "No dar nada",
+      "sending": "Enviando {name}…",
+      "progress": "{percent} enviado",
+      "given": "Dado a {site}. Comprueba en la página que está ahí.",
+      "limits": "Como máximo {$browserFilesGb} GB y {$browserFilesAtOnce} archivos a la vez.",
+      "one": "La página acepta un archivo a la vez.",
+      "tooMany": "Como máximo {$browserFilesAtOnce} archivos a la vez.",
+      "empty": "Uno de estos está vacío o es una carpeta. Elige archivos.",
+      "folder": "Esta página quiere una carpeta completa, que no se puede dar aquí. Busca en la página una forma de elegir archivos en su lugar.",
+      "notAsked": "La página aún no pide un archivo. Pulsa su botón para añadir un archivo primero."
+    }
   },
   "sight": {
     "title": "Lo que tu asistente vio de tu pantalla",
@@ -16343,7 +16368,8 @@
     "mailTest": "Inicia sesión en el buzón ahora, para recibir y enviar. No se envía ningún mensaje.",
     "browser": {
       "take": "Tú haces clic y escribes en esta página, por ejemplo para iniciar sesión. Bragnan espera mientras tanto.",
-      "giveBack": "Bragnan continúa desde la página tal como la dejas."
+      "giveBack": "Bragnan continúa desde la página tal como la dejas.",
+      "giveNothing": "La página detecta que no se eligió ningún archivo. Para elegir uno de todos modos, vuelve a pulsar su botón en la página."
     },
     "askModel": "Envía tu mensaje de nuevo, a un modelo que puede ver imágenes.",
     "checks": {

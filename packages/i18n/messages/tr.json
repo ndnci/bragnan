@@ -1948,7 +1948,12 @@
       "not_statement": "Bu dosya, Bragnan'ın okuyabileceği bir banka hesap özeti değil.",
       "no_lines": "Bu dosyada hiçbir satır anlaşılamadı.",
       "no_key": "Anahtar artık kasadan okunamıyor.",
-      "empty_key": "Bu öğe anahtar içermiyor."
+      "empty_key": "Bu öğe anahtar içermiyor.",
+      "browser_not_driven": "Artık sayfa üzerinde kontrolünüz yok. Kontrolü yeniden alın, ardından tekrar deneyin.",
+      "browser_file": "Bu dosya boş veya eksiksiz ulaşmadı. Yeniden seçin.",
+      "browser_too_large": "Bir tarayıcıya verilen dosyalar toplamda en fazla {$browserFilesGb} GB olabilir.",
+      "browser_no_room": "Bu sunucuda bu dosya için yer kalmadı. Biraz alan boşaltın, ardından tekrar deneyin.",
+      "browser_over": "Sayfa artık dosya istemiyor. Düğmesine yeniden basın."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -9631,9 +9636,29 @@
     "surface": "Web sayfası: resme tıklayın, klavyeyle yazın",
     "picture": "“{title}” sayfasının resmi",
     "type": "Sayfaya yazın",
-    "typeHint": "Sayfada seçili alana gider. Yazarken gizlenir.",
+    "typeHint": "Sayfada seçili alana gider. Yazarken gizlenir. Doğrudan sayfanın içine de yapıştırabilirsiniz.",
     "send": "Gönder",
-    "privacy": "Yazdıklarınız yalnızca sayfaya gider ve kaydedilmez. Parolalar asistanınızdan gizli kalır."
+    "privacy": "Yazdıklarınız yalnızca sayfaya gider ve kaydedilmez. Parolalar asistanınızdan gizli kalır.",
+    "files": {
+      "asks": "{site} {multiple, select, true {dosya} other {bir dosya}} istiyor",
+      "where": "Seçtiğiniz şey {site} adresine gider, başka hiçbir yere gitmez.",
+      "device": "Bu cihazdan seçin",
+      "deviceHint": "Ayrıca {multiple, select, true {dosyaları} other {bir dosyayı}} sayfaya sürükleyip bırakabilir veya yapıştırabilirsiniz.",
+      "stored": "Veya Dosyalarınızdan",
+      "storedPlaceholder": "Dosyalarınızda arayın",
+      "none": "Bu ada sahip dosya yok.",
+      "give": "Sayfaya verin",
+      "cancel": "Hiçbir şey vermeyin",
+      "sending": "{name} gönderiliyor…",
+      "progress": "%{percent} gönderildi",
+      "given": "{site} adresine verildi. Sayfada orada olduğunu kontrol edin.",
+      "limits": "En fazla {$browserFilesGb} GB ve aynı anda {$browserFilesAtOnce} dosya.",
+      "one": "Sayfa aynı anda bir dosya alır.",
+      "tooMany": "Aynı anda en fazla {$browserFilesAtOnce} dosya.",
+      "empty": "Bunlardan biri boş veya bir klasör. Dosya seçin.",
+      "folder": "Bu sayfa bir klasörün tamamını istiyor, bu burada verilemez. Bunun yerine dosya seçmenin bir yolunu sayfada arayın.",
+      "notAsked": "Sayfa henüz bir dosya istemiyor. Önce bir dosya eklemek için düğmesine basın."
+    }
   },
   "sight": {
     "title": "Asistanınızın ekranınızda gördükleri",
@@ -16343,7 +16368,8 @@
     "mailTest": "Şimdi posta kutusuna giriş yapar, almak ve göndermek için. Hiçbir mesaj gönderilmez.",
     "browser": {
       "take": "Bu sayfada kendiniz tıklayıp yazarsınız, örneğin giriş yapmak için. Bragnan bu sırada bekler.",
-      "giveBack": "Bragnan sayfadan sizin bıraktığınız yerden devam eder."
+      "giveBack": "Bragnan sayfadan sizin bıraktığınız yerden devam eder.",
+      "giveNothing": "Sayfa hiçbir dosyanın seçilmediğini öğrenir. Yine de bir dosya vermek için sayfadaki düğmeye tekrar basın."
     },
     "askModel": "Mesajınızı tekrar gönderir, resimlere bakabilen bir modele.",
     "checks": {

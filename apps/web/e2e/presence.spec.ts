@@ -5052,10 +5052,11 @@ test("company directory: it makes an account here, its group gives the role, and
   expect(group.status).toBe(201);
 
   // The group that the directory told is in the list, and its role is given at once.
-  await page.reload();
+  await page.goto("/admin/members");
   const accounts = page.getByRole("list", { name: "Accounts" });
   const account = accounts.getByRole("listitem").filter({ hasText: "katherine@example.test" });
   await expect(account).toContainText("Member");
+  await page.goto("/admin/directory");
   await card.getByRole("button", { name: "Add a group" }).click();
   const form = page.getByRole("form", { name: "Add a group" });
   await pick(form.getByRole("combobox", { name: "Group" }), "Researchers");
@@ -5069,7 +5070,7 @@ test("company directory: it makes an account here, its group gives the role, and
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
-  await page.reload();
+  await page.goto("/admin/members");
   await expect(account).toContainText("Guest");
 
   // They leave the company: their account is closed here.
@@ -5082,6 +5083,7 @@ test("company directory: it makes an account here, its group gives the role, and
   await expect(account.getByText("Deactivated", { exact: true })).toBeVisible();
 
   // Nothing of this is left on for the next stories.
+  await page.goto("/admin/directory");
   await card.getByRole("button", { name: "Remove Researchers" }).click();
   await expect(card).toContainText("No group gives a role yet");
   await card.getByRole("button", { name: "Take the key away" }).click();

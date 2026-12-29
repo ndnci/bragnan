@@ -1948,7 +1948,12 @@
       "not_statement": "此文件不是Bragnan可读取的银行对账单。",
       "no_lines": "此文件中未识别出任何行。",
       "no_key": "无法再从保险库中读取密钥。",
-      "empty_key": "此项目不包含密钥。"
+      "empty_key": "此项目不包含密钥。",
+      "browser_not_driven": "您已不再控制该页面。请重新获取控制权，然后再试一次。",
+      "browser_file": "此文件为空，或未完整传输。请重新选择。",
+      "browser_too_large": "提供给一个浏览器的文件总计最多为 {$browserFilesGb} GB。",
+      "browser_no_room": "此服务器没有剩余空间容纳此文件。请释放一些空间，然后再试一次。",
+      "browser_over": "该页面不再要求提供文件。请再次按下其按钮。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -9631,9 +9636,29 @@
     "surface": "网页：点击图片，使用键盘输入",
     "picture": "页面“{title}”的图片",
     "type": "输入到页面",
-    "typeHint": "跳转到页面上选中的字段。输入时隐藏。",
+    "typeHint": "内容会填入页面上选中的字段。输入时该提示会隐藏。您也可以直接粘贴到页面中。",
     "send": "发送",
-    "privacy": "您输入的内容仅发送到页面，不会被保存。密码对您的助手保持隐藏。"
+    "privacy": "您输入的内容仅发送到页面，不会被保存。密码对您的助手保持隐藏。",
+    "files": {
+      "asks": "{site} 要求提供{multiple, select, true {文件} other {一个文件}}",
+      "where": "您选择的内容只会发送给 {site}，不会发送到其他地方。",
+      "device": "在此设备上选择",
+      "deviceHint": "您也可以将{multiple, select, true {文件} other {一个文件}}拖放或粘贴到页面上。",
+      "stored": "或从您的文件中选择",
+      "storedPlaceholder": "搜索您的文件",
+      "none": "没有文件使用此名称。",
+      "give": "提供给页面",
+      "cancel": "不提供",
+      "sending": "正在发送 {name}…",
+      "progress": "已发送 {percent}",
+      "given": "已提供给 {site}。请在页面上确认文件已到达。",
+      "limits": "最多 {$browserFilesGb} GB，且一次最多 {$browserFilesAtOnce} 个文件。",
+      "one": "该页面一次只能接收一个文件。",
+      "tooMany": "一次最多 {$browserFilesAtOnce} 个文件。",
+      "empty": "其中一项为空，或是文件夹。请选择文件。",
+      "folder": "此页面需要整个文件夹，无法在此提供。请在页面上寻找改为选择文件的方法。",
+      "notAsked": "该页面尚未要求提供文件。请先按下其按钮以添加文件。"
+    }
   },
   "sight": {
     "title": "您的助手看到的屏幕内容",
@@ -16343,7 +16368,8 @@
     "mailTest": "立即登录邮箱，以接收和发送邮件。不会发送任何邮件。",
     "browser": {
       "take": "您自己在此页面中点击和输入，例如进行登录。Bragnan 会在此期间等待。",
-      "giveBack": "Bragnan 会从您离开时的页面继续。"
+      "giveBack": "Bragnan 会从您离开时的页面继续。",
+      "giveNothing": "页面会得知未选择任何文件。若仍要选择文件，请在页面中再次按下其按钮。"
     },
     "askModel": "再次将您的消息发送给一个能查看图片的模型。",
     "checks": {

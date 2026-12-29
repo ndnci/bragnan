@@ -29085,12 +29085,319 @@
         }
       }
     },
+    "/api/v1/runs/{id}/browser/files": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Sends a file from the person's device to the browser they drive, as the raw body. The page gets it with\n`giveRunBrowserFiles`.",
+        "operationId": "sendRunBrowserFile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "The name the page sees.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Its size in bytes.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserFile"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/browser/files/drop": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Leaves the page without an answer, and takes back what was sent for it.",
+        "operationId": "dropRunBrowserFiles",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DropBrowserFiles"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/browser/files/give": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Answers the page that asks for files with those that were sent.",
+        "operationId": "giveRunBrowserFiles",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GiveBrowserFiles"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserInputResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/browser/files/stored": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Sends a file of the person's Files to the browser they drive.",
+        "operationId": "sendRunBrowserStoredFile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoredBrowserFile"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserFile"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/browser/frames": {
       "get": {
         "tags": [
           "runs"
         ],
-        "summary": "Pictures of the page as Server-Sent Events: `frame` (a JPEG in Base64 with the page's address\nand title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`) and\n`end` when the browser is gone.",
+        "summary": "Pictures of the page as Server-Sent Events: `frame` (a JPEG in Base64 with the page's address\nand title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`), `files` (what the page\nasks files for while the person drives it, or `null` once it no longer does) and `end` when the browser is gone.",
         "operationId": "streamRunBrowser",
         "parameters": [
           {
@@ -45868,6 +46175,18 @@
           "inbox"
         ]
       },
+      "BrowserFile": {
+        "type": "object",
+        "required": [
+          "ref"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "What it is called until it is given to the page."
+          }
+        }
+      },
       "BrowserInput": {
         "type": "object",
         "description": "What the person does on the page: a click, a wheel turn, a key or text, at the coordinates of\nthe picture (CSS pixels of the page's viewport).",
@@ -45909,8 +46228,8 @@
               "string",
               "null"
             ],
-            "description": "Text typed as is (at most 1000 characters).",
-            "maxLength": 1000
+            "description": "Text typed or pasted as is (at most 20,000 characters).",
+            "maxLength": 20000
           },
           "x": {
             "type": [
@@ -50611,6 +50930,27 @@
           }
         }
       },
+      "DropBrowserFiles": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The question of the page that gets no answer.",
+            "minimum": 0
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20
+          }
+        }
+      },
       "DuplicatePair": {
         "type": "object",
         "required": [
@@ -52913,6 +53253,28 @@
           },
           "ok": {
             "type": "boolean"
+          }
+        }
+      },
+      "GiveBrowserFiles": {
+        "type": "object",
+        "required": [
+          "id",
+          "refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The question of the page they answer, from the `files` event of the pictures.",
+            "minimum": 0
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20
           }
         }
       },
@@ -70865,6 +71227,19 @@
             "type": "integer",
             "format": "int64",
             "description": "Bytes of every version the caller uploaded (trash included)."
+          }
+        }
+      },
+      "StoredBrowserFile": {
+        "type": "object",
+        "required": [
+          "file_id"
+        ],
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A file of the person's Files."
           }
         }
       },

@@ -57,5 +57,5 @@ person's that the page never saw. The assistant also needs a way to know which f
   site check refuses any change of site, but not a change of page on the same site.
 - An opt-in recording (ADR-0030) shows the page after the upload, as for any step; the file's
   content is never stored again by the browser tools.
-- Files larger than 10 MB need the person (live view and takeover cannot upload from their
-  computer either: they download the file from Files and use the site directly).
+- Files larger than 10 MB need the person, who gives them in the live view, from Files or from their
+  device ([ADR-0242](0242-files-given-in-the-live-view.md)).

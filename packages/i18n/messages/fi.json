@@ -1948,7 +1948,12 @@
       "not_statement": "Tämä tiedosto ei ole pankkitiliote, jota Bragnan osaa lukea.",
       "no_lines": "Tästä tiedostosta ei ymmärretty yhtään riviä.",
       "no_key": "Avainta ei voida enää lukea holvista.",
-      "empty_key": "Tässä kohteessa ei ole avainta."
+      "empty_key": "Tässä kohteessa ei ole avainta.",
+      "browser_not_driven": "Sinulla ei ole enää sivun hallintaa. Ota se uudelleen haltuusi ja yritä sitten uudelleen.",
+      "browser_file": "Tämä tiedosto on tyhjä tai se ei saapunut kokonaisena. Valitse se uudelleen.",
+      "browser_too_large": "Yhdelle selaimelle annetut tiedostot vievät yhteensä enintään {$browserFilesGb} GB.",
+      "browser_no_room": "Tällä palvelimella ei ole tilaa tälle tiedostolle. Vapauta tilaa ja yritä sitten uudelleen.",
+      "browser_over": "Sivu ei enää pyydä tiedostoa. Paina sen painiketta uudelleen."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -9631,9 +9636,29 @@
     "surface": "Verkkosivu: napsauta kuvaa, kirjoita näppäimistöllä",
     "picture": "Kuva sivusta ”{title}”",
     "type": "Kirjoita sivulle",
-    "typeHint": "Siirtyy sivulla valittuun kenttään. Piilotetaan kirjoittaessasi.",
+    "typeHint": "Siirtyy sivulla valittuun kenttään. Piilotetaan kirjoittaessasi. Voit myös liittää sisällön suoraan sivulle.",
     "send": "Lähetä",
-    "privacy": "Kirjoittamasi menee vain sivulle eikä sitä tallenneta. Salasanat pysyvät piilossa avustajaltasi."
+    "privacy": "Kirjoittamasi menee vain sivulle eikä sitä tallenneta. Salasanat pysyvät piilossa avustajaltasi.",
+    "files": {
+      "asks": "{site} pyytää {multiple, select, true {tiedostoja} other {tiedostoa}}",
+      "where": "Valitsemasi menee kohteeseen {site}, eikä minnekään muualle.",
+      "device": "Valitse tältä laitteelta",
+      "deviceHint": "Voit myös pudottaa tai liittää {multiple, select, true {tiedostoja} other {tiedoston}} sivulle.",
+      "stored": "Tai Tiedostoistasi",
+      "storedPlaceholder": "Hae Tiedostoistasi",
+      "none": "Yhdelläkään tiedostolla ei ole tätä nimeä.",
+      "give": "Anna sivulle",
+      "cancel": "Älä anna mitään",
+      "sending": "Lähetetään {name}…",
+      "progress": "{percent} lähetetty",
+      "given": "Annettu kohteeseen {site}. Tarkista sivulta, että se on siellä.",
+      "limits": "Enintään {$browserFilesGb} GB ja {$browserFilesAtOnce} tiedostoa kerrallaan.",
+      "one": "Sivu ottaa yhden tiedoston kerrallaan.",
+      "tooMany": "Enintään {$browserFilesAtOnce} tiedostoa kerrallaan.",
+      "empty": "Yksi näistä on tyhjä tai kansio. Valitse tiedostoja.",
+      "folder": "Tämä sivu haluaa kokonaisen kansion, jota ei voi antaa täällä. Etsi sivulta tapa valita tiedostoja sen sijaan.",
+      "notAsked": "Sivu ei vielä pyydä tiedostoa. Lisää tiedosto ensin painamalla sen painiketta."
+    }
   },
   "sight": {
     "title": "Mitä avustajasi näki ruudustasi",
@@ -16343,7 +16368,8 @@
     "mailTest": "Kirjautuu postilaatikkoon nyt vastaanottaakseen ja lähettääkseen. Viestiä ei lähetetä.",
     "browser": {
       "take": "Klikkaat ja kirjoitat tällä sivulla itse esimerkiksi kirjautuaksesi sisään. Bragnan odottaa sillä välin.",
-      "giveBack": "Bragnan jatkaa siitä, mihin jätät sivun."
+      "giveBack": "Bragnan jatkaa siitä, mihin jätät sivun.",
+      "giveNothing": "Sivu saa tiedon, ettei tiedostoa valittu. Voit antaa sellaisen kuitenkin painamalla sivun painiketta uudelleen."
     },
     "askModel": "Lähettää viestisi uudelleen mallille, joka osaa katsoa kuvia.",
     "checks": {

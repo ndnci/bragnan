@@ -1948,7 +1948,12 @@
       "not_statement": "Denne fil er ikke et bankkontoudtog, som Bragnan kan læse.",
       "no_lines": "Ingen linje blev forstået i denne fil.",
       "no_key": "Nøglen kan ikke længere læses fra boksen.",
-      "empty_key": "Dette element indeholder ingen nøgle."
+      "empty_key": "Dette element indeholder ingen nøgle.",
+      "browser_not_driven": "Du har ikke længere kontrol over siden. Tag kontrollen igen, og prøv så igen.",
+      "browser_file": "Denne fil er tom, eller kom ikke helt frem. Vælg den igen.",
+      "browser_too_large": "De filer, der gives til én browser, fylder højst {$browserFilesGb} GB tilsammen.",
+      "browser_no_room": "Denne server har ikke mere plads til denne fil. Frigør noget plads, og prøv så igen.",
+      "browser_over": "Siden beder ikke længere om en fil. Tryk på dens knap igen."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -9631,9 +9636,29 @@
     "surface": "Webside: klik på billedet, skriv med tastaturet",
     "picture": "Billede af siden “{title}”",
     "type": "Skriv på siden",
-    "typeHint": "Går til det valgte felt på siden. Skjules mens du skriver.",
+    "typeHint": "Går til det felt, der er valgt på siden. Skjules, mens du skriver. Du kan også indsætte direkte på selve siden.",
     "send": "Send",
-    "privacy": "Det, du skriver, sendes kun til siden og gemmes ikke. Adgangskoder forbliver skjult for din assistent."
+    "privacy": "Det, du skriver, sendes kun til siden og gemmes ikke. Adgangskoder forbliver skjult for din assistent.",
+    "files": {
+      "asks": "{site} beder om {multiple, select, true {filer} other {en fil}}",
+      "where": "Det, du vælger, går til {site} og ingen andre steder.",
+      "device": "Vælg på denne enhed",
+      "deviceHint": "Du kan også trække eller indsætte {multiple, select, true {filer} other {en fil}} på siden.",
+      "stored": "Eller fra dine Filer",
+      "storedPlaceholder": "Søg i dine Filer",
+      "none": "Ingen fil har dette navn.",
+      "give": "Giv til siden",
+      "cancel": "Giv intet",
+      "sending": "Sender {name}…",
+      "progress": "{percent} sendt",
+      "given": "Givet til {site}. Tjek på siden, at den er der.",
+      "limits": "Højst {$browserFilesGb} GB og {$browserFilesAtOnce} filer ad gangen.",
+      "one": "Siden tager én fil ad gangen.",
+      "tooMany": "Højst {$browserFilesAtOnce} filer ad gangen.",
+      "empty": "En af disse er tom, eller er en mappe. Vælg filer.",
+      "folder": "Denne side vil have en hel mappe, som ikke kan gives her. Se på siden efter en måde at vælge filer i stedet.",
+      "notAsked": "Siden beder ikke om en fil endnu. Tryk på dens knap for at tilføje en fil først."
+    }
   },
   "sight": {
     "title": "Hvad din assistent så af din skærm",
@@ -16343,7 +16368,8 @@
     "mailTest": "Logger ind på postkassen nu for at modtage og sende. Der sendes ingen besked.",
     "browser": {
       "take": "Du klikker og skriver selv på denne side, for eksempel for at logge ind. Bragnan venter imens.",
-      "giveBack": "Bragnan fortsætter fra siden, som du efterlader den."
+      "giveBack": "Bragnan fortsætter fra siden, som du efterlader den.",
+      "giveNothing": "Siden registrerer, at der ikke blev valgt nogen fil. For at give én alligevel skal du trykke på sidens knap igen."
     },
     "askModel": "Sender din besked igen til en model, der kan se på billeder.",
     "checks": {
