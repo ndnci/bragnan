@@ -486,6 +486,23 @@ bash -eu -o pipefail "$tmp/stop-all.sh" >"$log" 2>&1 || die "FAILED: everything 
 states >"$log"
 check "nothing but the database runs, or will" test "$(cat "$log")" = "added=exited api=exited later=created postgres=running "
 
+echo "What a program that runs the installer is told"
+{
+  sed -n '/^tell() {/,/^}/p; /^warn() {/,/^}/p; /^fail() {/,/^}/p; /^die() {/,/^}/p; /^say() {/p; /^ok() {/p; /^setup_link() {/,/^}/p' "$tmp/install.sh"
+  echo 'B="" G="" Y="" R="" N="" WARNINGS=() PROBLEMS=0 DIR=/opt/bragnan'
+  echo 'dc() { printf "One-time link:\n  http://localhost:8080/setup#token=abc\n(expires in 24 hours)\n"; }'
+  echo 'PROGRESS="$1"; tell part docker; warn "two"$'"'\\n'"'"lines"; fail "no room"; setup_link; (die "nothing was changed") || true'
+} >"$tmp/tell.sh"
+bash -eu "$tmp/tell.sh" 1 >"$log" 2>/dev/null
+grep '^@bragnan ' "$log" >"$log.told"
+check "the part, a warning on one line, what is wrong, the link and why it stopped" test "$(cat "$log.told")" = "@bragnan part docker
+@bragnan warning two lines
+@bragnan problem no room
+@bragnan link http://localhost:8080/setup#token=abc
+@bragnan stopped nothing was changed"
+bash -eu "$tmp/tell.sh" 0 >"$log" 2>&1
+check "people who run it themselves read none of these lines" quiet_about "@bragnan"
+
 echo "A copy piped from curl"
 cp "$tmp/install.sh" "$tmp/www/install.sh"
 (cd "$tmp/www" && sha256sum install.sh >SHA256SUMS)
