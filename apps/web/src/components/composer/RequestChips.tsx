@@ -1,7 +1,7 @@
 "use client";
 
 import { ActionIcon, Tooltip } from "@mantine/core";
-import { IconBolt, IconBulb, IconCoins, IconTelescope, IconX } from "@tabler/icons-react";
+import { IconBolt, IconBulb, IconCoins, IconShieldCheck, IconTelescope, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { formatMoney } from "@bragnan/client/money";
@@ -75,7 +75,7 @@ function Chip({
   );
 }
 
-/** Whether it is urgent, deep research, how much it thinks and the budget the next request goes with, near the
+/** Whether it is urgent, checked before it answers, deep research, how much it thinks and the budget the next request goes with, near the
  *  composer (ADR-0098). */
 export function RequestChips({
   options,
@@ -96,6 +96,7 @@ export function RequestChips({
   const t = useTranslations("requestLimits.chip");
   const tk = useTranslations("thinking");
   const tu = useTranslations("urgent");
+  const tv = useTranslations("selfCheck");
   const [rule] = useUrgentRule();
   const format = useFormatter();
   const currency = useCurrency();
@@ -130,6 +131,16 @@ export function RequestChips({
           about={t("researchAbout")}
           remove={t("researchRemove")}
           onRemove={() => onChange({ ...options, research: false })}
+        />
+      )}
+      {options.check && (
+        <Chip
+          testId="check-chip"
+          icon={<IconShieldCheck size={14} aria-hidden="true" />}
+          label={tv("title")}
+          about={tv("hint")}
+          remove={tv("remove")}
+          onRemove={() => onChange({ ...options, check: false })}
         />
       )}
       {options.thinking && (

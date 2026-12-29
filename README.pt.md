@@ -311,18 +311,19 @@ O Bragnan detém as chaves do seu correio, dos seus ficheiros e do seu dinheiro,
 funcionalidade, modelos e custos, cópias de segurança e restauros, emparelhamento de dispositivos, criação de aplicações, a API, segurança
 e arquitetura. Os ficheiros fonte estão em [`docs/`](docs); `make docs-dev` serve-os localmente.
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## Comunidade
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: fazer uma pergunta, obter ajuda com uma instalação, mostrar o que fez.
-- **[Reddit](https://www.reddit.com/r/bragnan/)**: falar sobre o Bragnan com quem o utiliza.
+- **[Discord](https://discord.gg/mxJagshw8j)**: faça uma pergunta, obtenha ajuda com uma instalação, mostre o que fez.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: fale sobre o Bragnan com quem o utiliza.
 - **[X](https://x.com/bragnan_)** e **[Facebook](https://www.facebook.com/bragnan.agent)**: as novidades do projeto.
-- **[Problemas no GitHub](https://github.com/ndnci/bragnan/issues)**: comunicar um erro ou propor uma ideia. Um problema de segurança passa pelo
-  [SECURITY.md](SECURITY.md), nunca através de um problema público.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: contribuir uma vez ou todos os meses para a NDNCI, a organização que desenvolve
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: os seus vídeos.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: comunique um erro ou proponha uma ideia. Um problema de segurança passa por
+  [SECURITY.md](SECURITY.md), nunca por um issue público.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: contribua uma vez ou todos os meses para a NDNCI, a organização que desenvolve
   o Bragnan, se lhe for útil.
 
-Na aplicação, estão todos em **O meu Bragnan → Apoio**.
+Na aplicação, estão todos em **My Bragnan → Support**.
 
 <!-- from 0d743703ccfd -->
 ## Contribuir

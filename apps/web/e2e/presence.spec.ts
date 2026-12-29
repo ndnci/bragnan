@@ -1467,7 +1467,9 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
   // A priced run shows its cost.
   await send("How much does this cost?");
   await inDetails(async (details) => {
-    await expect(details.getByText(/\d+ tokens · \$0\.\d{4}/)).toBeVisible({ timeout: 30_000 });
+    const facts = details.getByTestId("run-facts");
+    await expect(facts).toContainText(/Cost\$0\.\d{4}/, { timeout: 30_000 });
+    await expect(facts).toContainText(/\d+ tokens/);
     await expect(details.getByText("bragnan-offline-echo").first()).toBeVisible();
     // A simple question: the light model answered, and the details say so.
     await expect(details.getByTestId("run-routing")).toContainText("answered by the light model");
@@ -1732,9 +1734,10 @@ test("deep research: asked in the composer with a budget, then turned on by the 
   await expect(research).toHaveCount(0);
   await inDetails(async (details) => {
     const limits = details.getByTestId("run-limits");
-    await expect(limits).toContainText(/Spent .* of .*2\.50/, { timeout: 30_000 });
-    await expect(limits).toContainText("of 1 hour");
-    await expect(limits).toContainText("Deep research, which you asked for");
+    await expect(limits).toContainText("Deep research, which you asked for", { timeout: 30_000 });
+    const facts = details.getByTestId("run-facts");
+    await expect(facts).toContainText(/Cost.* of .*2\.50/);
+    await expect(facts).toContainText("of 1 hour");
     await page.screenshot({ path: "e2e/.results/request-limits.png" });
   });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
@@ -1749,8 +1752,8 @@ test("deep research: asked in the composer with a budget, then turned on by the 
       "Deep research, turned on by Bragnan: It needs several sources and a comparison",
       { timeout: 30_000 },
     );
-    // Over, it can no longer be changed, and says so.
-    await expect(limits.getByRole("button", { name: "Change the budget or the time" })).toBeDisabled();
+    // Over, there is nothing left to change.
+    await expect(limits.getByRole("button", { name: "Change the budget or the time" })).toHaveCount(0);
   });
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 });
@@ -8629,6 +8632,7 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   await expect(live.getByTestId("live-status")).toContainText("Your assistant is driving");
   await live.getByRole("button", { name: "Take control" }).click();
   await expect(live.getByTestId("live-status")).toContainText("You are in control");
+  await expect(live.getByTestId("live-reason")).toBeInViewport({ ratio: 1 });
   await expect(live.getByLabel("Type into the page")).toHaveAttribute("type", "password");
   const results = await (await still()).include('[role="dialog"]').analyze();
   expect(results.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);

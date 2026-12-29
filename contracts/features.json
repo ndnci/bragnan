@@ -205,6 +205,25 @@
       "section": "features"
     },
     {
+      "id": "thoughts",
+      "name": "What Bragnan thinks",
+      "about": "While a request works, people see what the model thinks at each step, when its provider gives it; it stays in the details of the answer",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "self_check",
+      "name": "Checking before it answers",
+      "about": "Bragnan goes over its answer point by point against what was asked, and corrects it before giving it",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": []
+    },
+    {
       "id": "advice",
       "name": "Advice under an answer",
       "about": "When it would help, Bragnan proposes to think longer, to ask other models, to start a deep research, or to let an urgent request go first; the person decides",
@@ -236,6 +255,15 @@
       "id": "outside_media",
       "name": "Videos and sounds of other sites",
       "about": "A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click",
+      "group": "share",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "link_previews",
+      "name": "Previews of links",
+      "about": "A link in an answer shows the title, the picture and the icon of its page, read by the server",
       "group": "share",
       "switch": "own",
       "default": true,

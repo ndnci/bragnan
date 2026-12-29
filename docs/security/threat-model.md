@@ -367,6 +367,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 - A player of another site (ADR-0180) opens only from a closed list of platforms, on an address made here from an identifier,
   after a click, in a sandboxed frame of another origin; `frame-src` names those addresses only. A page the assistant read can
   have a link written, not a frame opened, and cannot add a server to the list: that asks an administrator for the password.
+- A preview of a link (ADR-0235) is asked for without a click, so an address made by a steered model could carry a secret out. A page is read
+  only when a search, a page or the person gave its address in the same conversation; for any other, only the home page of its
+  registrable domain is, and nothing but the name and the icon of the site is shown. It is read by the server, through the guard of the network, by
+  the way out of the person, without cookies; its words are plain text, its pictures are drawn again, and the true host is always shown.
 - A link to an answer (ADR-0158) opens a copy made when it was, never the account: no id, no file, nothing an API of
   the person says. Its token is after the `#` of the address, stored as a hash, and works for 90 days at most. The assistant cannot
   make one, and a private conversation has none.
@@ -550,6 +554,10 @@ style attributes. A style injection could change how a page looks, but it cannot
   before anything is added; hidden characters, secrets, programs and automations started from outside are refused when it is read. Its
   skills wait for a review, its automations arrive paused, its instructions are not ticked, and the assistant neither reads nor adds one
   from a file. What stays: a person who adds an instruction without reading it.
+- **An answer checked before it is given** ([ADR-0237](../architecture/adr/0237-an-answer-checked-before-it-is-given.md)): the check has no tool, gets the
+  request, the draft and what was done as data, without the secrets in them, and can only say that a point does not hold with words that are in the draft. What it says is shown as words
+  alone. It is not one of the protections: the rules on what may be done are the same with and without it, and an action is never made again
+  because of it without the usual questions. What stays: a page that misleads the writer and the check alike.
 - **Your own checks** ([ADR-0212](../architecture/adr/0212-own-checks.md)) are programs that people write. They run in the WebAssembly runtime
   of apps without any permission, 32 MB and two seconds, and are forgotten after each run. They can only tighten what the rules decided; one that fails
   has the person decide. No tool writes one, and those of the instance are written by its administrators, who learn that one failed but not in whose

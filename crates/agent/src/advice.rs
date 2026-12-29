@@ -73,6 +73,8 @@ pub struct Ways {
     pub think: bool,
     pub compare: bool,
     pub research: bool,
+    /// The answer goes over what they asked before it is given (ADR-0237).
+    pub check: bool,
     /// They asked for nearly the same thing on several days: it could come by itself.
     pub automate: bool,
 }
@@ -83,6 +85,7 @@ impl Ways {
             "think" => self.think,
             "compare" => self.compare,
             "research" => self.research,
+            "check" => self.check,
             "automate" => self.automate,
             _ => false,
         }
@@ -108,6 +111,11 @@ impl Ways {
     /// What the instructions of the request say of it; nothing when no way is open.
     pub fn guide(self) -> Option<String> {
         let open: Vec<&str> = [
+            (
+                self.check,
+                "check (your next answer is gone over point by point before they see it, and corrected): they gave several conditions to \
+                 respect at once, such as a diet, a budget or a number of things, in something long, or they say that you missed one",
+            ),
             (
                 self.think,
                 "think (you take longer over it): the question is hard and part of your answer is unsure, or they doubt your answer, even when \
@@ -187,6 +195,7 @@ pub async fn ways(tx: &mut Tx, features: &On, run: &Run, can: Ways) -> Result<Wa
         think: can.think && run.thinking() != Some(Thinking::Deep),
         compare: can.compare,
         research: can.research && run.research.is_none(),
+        check: can.check && !run.self_check,
     })
 }
 
@@ -345,6 +354,7 @@ pub async fn taken(tx: &mut Tx, run: Uuid, way: &str) -> Result<(), Error> {
 /// The next message of a conversation asks for what the answer before it had proposed.
 pub async fn taken_by(tx: &mut Tx, next: &Run) -> Result<(), Error> {
     let way = match (next.thinking(), next.research.as_deref()) {
+        _ if next.self_check => "check",
         (Some(Thinking::Deep), _) => "think",
         (_, Some("person")) => "research",
         _ => return Ok(()),

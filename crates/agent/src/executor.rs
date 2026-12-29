@@ -42,7 +42,7 @@ use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, db_err, sqlx};
 use bragnan_providers::{
     ChatEvent, ChatMessage, ChatProvider, ChatRequest, ErrorKind, Level, Part, ProviderConfig, ProviderError,
-    ProviderKind, Role, Thinking, Thinks, ToolSpec, build,
+    ProviderKind, Role, Thinking, Thinks, ToolSpec, build, thinking::shown_when_asked,
 };
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
 use bragnan_vault::Envelope;
@@ -55,7 +55,7 @@ use crate::about::{About, Accounts, Parts, Person};
 use crate::advice;
 use crate::approvals;
 use crate::arranging::Screen;
-use crate::aside;
+use crate::aside::{self, Aside};
 use crate::attachments;
 use crate::autonomy;
 use crate::feature_requests::Here;
@@ -78,6 +78,7 @@ use crate::runs::{self, Outcome, Run, RunJob, Unanswered};
 use crate::sandbox_features as features;
 use crate::script_grants;
 use crate::second_opinion;
+use crate::self_check::{self, Check, Doing};
 use crate::sight;
 use crate::sign_ins;
 use crate::steps::{self, NewStep, StepUsage, ToolResultRecord};
@@ -111,6 +112,8 @@ where it stopped, in the middle of a word if need be: repeat nothing, announce n
 const ANSWER_NOW: &str = "[System notice] Your last reply was empty: nobody saw a word of it. Do not think at \
 length again: call the next tool now, or write your answer with what you already have.";
 const MAX_REPLY_CHARS: usize = 100_000;
+/// The switch of what a model thinks, in `contracts/features.json`.
+const SHOW_THOUGHTS: &str = "thoughts";
 const DELTA_FLUSH: Duration = Duration::from_millis(80);
 const CONTROL_CHECK: Duration = Duration::from_secs(1);
 
@@ -539,6 +542,7 @@ async fn open_ways(
         compare: on.has(crate::compare::FEATURE),
         research: !limits.research_by_agent && role.has(Capability::DeepResearch),
         automate: role.has(Capability::Automations),
+        check: on.has(self_check::FEATURE),
     };
     let ways = advice::ways(&mut tx, on, run, can).await?;
     tx.commit().await.map_err(db_err)?;
@@ -658,7 +662,10 @@ fn system_prompt(c: &PromptContext, tools: bool, can: Can, bragnan: &str) -> Pro
          do not repeat the action; tell the user to check. When you tell the user to go to a screen of \
          Bragnan (to approve, choose or read something there), give the link to it that a tool result or \
          about_bragnan gave you, as [its name](/its/address): never only the way through the menus, and \
-         never an address you made up. For multi-step work, keep a short plan with \
+         never an address you made up. The user watches you work: before you use tools, say in one short sentence \
+         what you do and why, and say it again when what you found changes what you do next. In their language, \
+         in plain words, without the name of a tool nor a command. What you write beside a tool call is shown \
+         while you work and is not part of the answer: your last message stands on its own. For multi-step work, keep a short plan with \
          update_plan; answer simple questions directly. When the user asks for something that repeats or \
          for watching something (a stock, a price, new job offers, a weekly email), offer an automation: \
          when create_automation_script is available, write a small program that checks it by itself, \
@@ -807,32 +814,6 @@ fn repeats(history: &[ChatMessage], whole: bool, offered: &BTreeSet<String>) -> 
     whole && history.iter().any(|m| m.role == Role::Assistant) && !offered.contains(FIND_TOOLS)
 }
 
-/// Whether the reply to the last message already said something, before the actions whose results come
-/// last: what is written next is a paragraph of its own, not the end of that sentence.
-fn spoke_already(messages: &[ChatMessage]) -> bool {
-    messages
-        .iter()
-        .rev()
-        .take_while(|m| {
-            m.role == Role::Assistant
-                || m.parts.iter().any(|p| match p {
-                    Part::ToolResult { .. } => true,
-                    Part::Text { text } => {
-                        [runs::STEER_PREFIX, together::WORDS_PREFIX, helpers::WORDS_PREFIX]
-                            .iter()
-                            .any(|p| text.starts_with(p))
-                    }
-                    _ => false,
-                })
-        })
-        .any(|m| {
-            m.role == Role::Assistant
-                && m.parts
-                    .iter()
-                    .any(|p| matches!(p, Part::Text { text } if !text.trim().is_empty()))
-        })
-}
-
 /// Whether a reply says something yet. Some models send a line break before they call a tool or think: shown as
 /// it comes, it would be an answer with nothing in it.
 fn speaks(text: &str) -> bool {
@@ -860,6 +841,37 @@ async fn flush(db: &Db, run_id: uuid::Uuid, pending: &mut String) {
         let _ = events::publish_delta(db.system(), run_id, piece).await;
     }
     pending.clear();
+}
+
+/// What the model thinks before it says or does something, as it comes.
+#[derive(Default)]
+struct Thoughts {
+    whole: String,
+    /// What those who watch were not sent yet.
+    pending: String,
+}
+
+impl Thoughts {
+    fn add(&mut self, piece: &str) {
+        // What is beyond what is kept is not shown either.
+        if self.whole.len() < events::MAX_ALOUD * 4 {
+            self.whole.push_str(piece);
+            self.pending.push_str(piece);
+        }
+    }
+
+    /// Whether there was something to send.
+    async fn flush(&mut self, db: &Db, run_id: uuid::Uuid) -> bool {
+        if !speaks(&self.whole) || self.pending.is_empty() {
+            return false;
+        }
+        for piece in chunks(&self.pending, 1000) {
+            // Best effort: it is kept whole once it is thought.
+            let _ = events::publish_thought(db.system(), run_id, piece).await;
+        }
+        self.pending.clear();
+        true
+    }
 }
 
 async fn fail(db: &Db, scope: Scope, run_id: uuid::Uuid, code: &str, message: &str) -> Result<(), JobError> {
@@ -1662,6 +1674,7 @@ async fn work(
         research: run.researching(),
         clock,
         publish_deltas: true,
+        check: None,
         max_turns: None,
         reliability,
         sight: Sight::new(mode),
@@ -1839,6 +1852,7 @@ pub async fn read(
         research: false,
         clock: Clock::from(run),
         publish_deltas: false,
+        check: None,
         max_turns: Some(reading.max_turns),
         reliability,
         sight: Sight::new(mode),
@@ -2124,6 +2138,8 @@ struct AgentLoop<'a> {
     research: bool,
     clock: Clock,
     publish_deltas: bool,
+    /// The check of the answer before it is given, while there is one (ADR-0237).
+    check: Option<Check>,
     /// Model turns before the step limit stops the loop; `None`: the request's limits.
     max_turns: Option<usize>,
     reliability: Reliability,
@@ -2139,6 +2155,8 @@ struct Thought {
     known: tokio::sync::OnceCell<HashMap<uuid::Uuid, HashMap<String, Thinks>>>,
     /// The models that refused it, whatever their list says.
     refused: Mutex<BTreeSet<String>>,
+    /// Those that refused to show what they think.
+    hidden: Mutex<BTreeSet<String>>,
     /// The person will read in the details which model could not follow.
     told: AtomicBool,
 }
@@ -2150,6 +2168,7 @@ impl Thought {
             mode,
             known: tokio::sync::OnceCell::new(),
             refused: Mutex::default(),
+            hidden: Mutex::default(),
             told: AtomicBool::new(false),
         }
     }
@@ -2160,6 +2179,20 @@ impl Thought {
             Some(Thinking::Deep) => (MORE_OUTPUT_TOKENS, DEEP_OUTPUT_TOKENS),
             _ => (MAX_OUTPUT_TOKENS, MORE_OUTPUT_TOKENS),
         }
+    }
+
+    fn hide(&self, model: &str) {
+        self.hidden
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .insert(model.to_owned());
+    }
+
+    fn is_hidden(&self, model: &str) -> bool {
+        self.hidden
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .contains(model)
     }
 
     fn refuse(&self, model: &str) {
@@ -2579,7 +2612,194 @@ impl AgentLoop<'_> {
         Ok(())
     }
 
+    /// The work of a request, to its end. One that checks its answer and has to stop in the middle of a correction gives the best draft
+    /// it has.
     async fn run(&mut self, run: &Run) -> Result<LoopEnd, JobError> {
+        self.begin_check(run).await?;
+        let end = self.work(run).await?;
+        let kept = self.check.take().and_then(|c| c.best.clone().map(|b| (c, b)));
+        match (end, kept) {
+            (LoopEnd::Answered(_) | LoopEnd::Failed { .. }, Some((check, best))) => {
+                self.say_check(run, &check, Doing::Done, Some(&best.faults))
+                    .await?;
+                Ok(LoopEnd::Answered(best.text))
+            }
+            (end, _) => Ok(end),
+        }
+    }
+
+    /// Whether a draft is kept: a limit then ends the request with it, instead of making the person wait.
+    fn has_draft(&self) -> bool {
+        self.check.as_ref().is_some_and(Check::has_draft)
+    }
+
+    /// What is written now is a draft until it is checked: only its end is shown.
+    fn shows_text(&self) -> bool {
+        self.publish_deltas && self.check.is_none()
+    }
+
+    async fn say_check(
+        &self,
+        run: &Run,
+        check: &Check,
+        doing: Doing,
+        faults: Option<&[self_check::Fault]>,
+    ) -> Result<(), JobError> {
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        events::append(
+            &mut tx,
+            self.scope.tenant_id,
+            run.id,
+            None,
+            EventType::RunCheck,
+            check.shown(doing, faults),
+        )
+        .await
+        .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)
+    }
+
+    /// A question about the answer, asked aside of the best model there is. `None`: it did not answer, or the person stopped the request.
+    async fn ask_aside(&self, run: &Run, title: &str, aside: &Aside) -> Result<Option<String>, JobError> {
+        let best = self.perf_from.filter(|&p| !self.is_resting(p));
+        let model = &self.candidates[best.unwrap_or_else(|| self.active.load(Ordering::Relaxed))];
+        let step = steps::start(
+            self.db,
+            self.scope,
+            NewStep {
+                run_id: run.id,
+                parent: None,
+                kind: StepKind::Model,
+                title,
+                model: Some(&model.model),
+                tool: None,
+            },
+        )
+        .await
+        .map_err(retry)?;
+        let who = aside::Asked::new(self.db, self.scope, run, Some(step), model);
+        let answer = who.answer(aside).await;
+        let (status, said) = match &answer {
+            Ok(_) => (StepStatus::Succeeded, None),
+            Err(e) => {
+                tracing::info!(run_id = %run.id, why = ?e, "the check of an answer had no reply");
+                (StepStatus::Failed, Some("The model did not answer."))
+            }
+        };
+        steps::finish(
+            self.db,
+            self.scope,
+            run.id,
+            step,
+            status,
+            said,
+            StepUsage::default(),
+        )
+        .await
+        .map_err(retry)?;
+        Ok(answer.ok())
+    }
+
+    /// Works out what the answer has to respect, once, and tells the writer before its first draft: it helps more than any
+    /// correction.
+    async fn begin_check(&mut self, run: &Run) -> Result<(), JobError> {
+        if !run.self_check
+            || run.id != self.control_run
+            || !self.publish_deltas
+            || !self.registry.switches().has(self_check::FEATURE)
+        {
+            return Ok(());
+        }
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        let known = self_check::load(&mut tx, run.id).await.map_err(retry)?;
+        let request = second_opinion::asked(&mut tx, run.id).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        let check = match known {
+            Some(check) => check,
+            None => {
+                self.say_check(run, &Check::default(), Doing::Listing, None)
+                    .await?;
+                let answer = self
+                    .ask_aside(run, "Working out what to check", &self_check::list(&request))
+                    .await?;
+                let check = Check {
+                    points: answer.as_deref().map(self_check::listed).unwrap_or_default(),
+                    ..Check::default()
+                };
+                self.keep_check(run, &check).await?;
+                let doing = if check.points.is_empty() {
+                    Doing::Unavailable
+                } else {
+                    Doing::Writing
+                };
+                self.say_check(run, &check, doing, None).await?;
+                check
+            }
+        };
+        if check.points.is_empty() {
+            return Ok(());
+        }
+        let brief = check.brief();
+        self.base_context.push_str(&brief);
+        self.context.push_str(&brief);
+        self.check = Some(check);
+        Ok(())
+    }
+
+    async fn keep_check(&self, run: &Run, check: &Check) -> Result<(), JobError> {
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        self_check::save(&mut tx, self.scope.tenant_id, run.id, check)
+            .await
+            .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)
+    }
+
+    /// Goes over a draft before anyone sees it. `None`: it is written again, with what does not hold.
+    async fn checked(
+        &mut self,
+        run: &Run,
+        text: String,
+        transcript: &[ChatMessage],
+    ) -> Result<Option<String>, JobError> {
+        let Some(mut check) = self.check.take() else {
+            return Ok(Some(text));
+        };
+        self.say_check(run, &check, Doing::Checking, None).await?;
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        let request = second_opinion::asked(&mut tx, run.id).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        let done = self_check::done(transcript);
+        let aside = self_check::judge(&request, &check.points, &text, &done);
+        let answer = self.ask_aside(run, "Checking the answer", &aside).await?;
+        let Some(faults) = answer.and_then(|a| self_check::faults(&a, &check.points, &text)) else {
+            self.say_check(run, &check, Doing::Unavailable, None).await?;
+            return Ok(Some(text));
+        };
+        match check.judged(text.clone(), faults.clone(), !self.stop.asked()) {
+            self_check::Next::Give(best) => {
+                self.say_check(run, &check, Doing::Done, Some(&best.faults))
+                    .await?;
+                Ok(Some(best.text))
+            }
+            self_check::Next::Correct(wrong) => {
+                self.keep_check(run, &check).await?;
+                for message in [
+                    ChatMessage::text(Role::Assistant, text),
+                    ChatMessage::text(Role::User, check.corrections(&wrong)),
+                ] {
+                    turns::push(self.db, self.scope, run.id, &message)
+                        .await
+                        .map_err(retry)?;
+                }
+                self.say_check(run, &check, Doing::Correcting, Some(&wrong))
+                    .await?;
+                self.check = Some(check);
+                Ok(None)
+            }
+        }
+    }
+
+    async fn work(&mut self, run: &Run) -> Result<LoopEnd, JobError> {
         // Resumed after it moved to the performance models to get out of a circle.
         if let Some(perf) = self.perf_from
             && run.performance_reason.as_deref() == Some("stuck")
@@ -2649,6 +2869,9 @@ impl AgentLoop<'_> {
                     .map_err(retry)?;
             }
             if controls.conclude {
+                if self.has_draft() {
+                    return Ok(LoopEnd::Answered(String::new()));
+                }
                 return self.stop(run, StopRule::Asked).await;
             }
 
@@ -2690,6 +2913,11 @@ impl AgentLoop<'_> {
             } else {
                 "Continuing with the results"
             };
+            let so_far = if self.check.is_some() {
+                transcript.clone()
+            } else {
+                Vec::new()
+            };
             let (specs, messages) = if self.bare {
                 (Vec::new(), flatten(self.full_messages(transcript)))
             } else {
@@ -2710,6 +2938,7 @@ impl AgentLoop<'_> {
                 && let Some(tool) =
                     tiering::code_escalation(&turn.calls, self.active.load(Ordering::Relaxed), Some(perf))
             {
+                self.out_of_answer(run, "").await?;
                 self.to_performance(run, perf, "writes_code", Some(tool)).await?;
                 continue;
             }
@@ -2718,6 +2947,7 @@ impl AgentLoop<'_> {
                 && self.on_light_model()
                 && let Some(tool) = tiering::escalation(&self.registry, &turn.calls)
             {
+                self.out_of_answer(run, "").await?;
                 self.escalate(run, tool).await?;
                 continue;
             }
@@ -2730,10 +2960,14 @@ impl AgentLoop<'_> {
                     });
                 }
                 let text = self.with_views_mended(run, turn.text.trim()).await?;
-                return Ok(LoopEnd::Answered(text));
+                match self.checked(run, text, &so_far).await? {
+                    Some(text) => return Ok(LoopEnd::Answered(text)),
+                    None => continue,
+                }
             }
             let mut parts = Vec::new();
-            if !turn.text.trim().is_empty() {
+            if speaks(&turn.text) {
+                self.out_of_answer(run, &turn.text).await?;
                 parts.push(Part::Text { text: turn.text });
             }
             parts.extend(unique_call_ids(&transcript_ids, turns_done, turn.calls));
@@ -2749,6 +2983,32 @@ impl AgentLoop<'_> {
             .await
             .map_err(retry)?;
         }
+    }
+
+    /// What was written before some actions leaves the answer: it is something said on the way (ADR-0236). Without a
+    /// text, what was written is asked again of another model, and is nothing.
+    async fn out_of_answer(&self, run: &Run, text: &str) -> Result<(), JobError> {
+        if self.publish_deltas {
+            self.aloud(run, events::Aloud::Said, text).await?;
+        }
+        Ok(())
+    }
+
+    /// It stopped thinking: what it thought is kept.
+    async fn thought_over(&self, run: &Run, thinking: &mut Thoughts) -> Result<(), JobError> {
+        let thought = std::mem::take(thinking).whole;
+        if speaks(&thought) {
+            self.aloud(run, events::Aloud::Thought, &thought).await?;
+        }
+        Ok(())
+    }
+
+    async fn aloud(&self, run: &Run, kind: events::Aloud, text: &str) -> Result<(), JobError> {
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        events::aloud(&mut tx, self.scope.tenant_id, run.id, kind, text)
+            .await
+            .map_err(retry)?;
+        tx.commit().await.map_err(db_err).map_err(retry)
     }
 
     /// The answer, its views that could not be drawn written again: asked once, of the same model,
@@ -3197,6 +3457,9 @@ impl AgentLoop<'_> {
     /// A limit is reached. A request that goes on by itself does; one someone can raise it for waits for them,
     /// and so does one whose helper reached a limit they share; anything else ends with what it has.
     async fn limit(&self, run: &Run, rule: StopRule) -> Result<LoopEnd, JobError> {
+        if self.has_draft() {
+            return Ok(LoopEnd::Answered(String::new()));
+        }
         let a_limit = matches!(rule, StopRule::MaxTurns | StopRule::MaxToolCalls) || rule.shared();
         if self.held_at_limits() && a_limit && (run.id == self.control_run || rule.shared()) {
             return self.hold_at_limit(run, rule).await;
@@ -3207,6 +3470,9 @@ impl AgentLoop<'_> {
     /// The request goes on by itself past `rule`, or waits for the person there with all it did, or ends with
     /// that when nobody can raise it; a helper stops where it is, and so does its request.
     async fn hold_at_limit(&self, run: &Run, rule: StopRule) -> Result<LoopEnd, JobError> {
+        if self.has_draft() {
+            return Ok(LoopEnd::Answered(String::new()));
+        }
         if run.id == self.control_run && self.goes_on > 0 && rule.of_the_instance() {
             runs::set_worked(self.db, self.scope, run.id, self.clock.worked_ms())
                 .await
@@ -3228,6 +3494,9 @@ impl AgentLoop<'_> {
     /// The request waits for the person at `rule`, with all it did; a helper stops where it is
     /// and its request waits.
     async fn wait_at_limit(&self, run: &Run, rule: StopRule) -> Result<LoopEnd, JobError> {
+        if self.has_draft() {
+            return Ok(LoopEnd::Answered(String::new()));
+        }
         if run.id != self.control_run {
             return Ok(LoopEnd::Held(Some(rule)));
         }
@@ -3254,6 +3523,9 @@ impl AgentLoop<'_> {
 
     /// A budget refused the next call: stop before going over, and say so.
     async fn budget_stop(&self, run: &Run, hit: &usage::BudgetHit) -> Result<LoopEnd, JobError> {
+        if self.has_draft() {
+            return Ok(LoopEnd::Answered(String::new()));
+        }
         runs::set_stop_reason(self.db, self.scope, run.id, "spending_limit")
             .await
             .map_err(retry)?;
@@ -3405,7 +3677,6 @@ impl AgentLoop<'_> {
         let mut room = first_room;
         // What was written before the reply was cut, and what there is if going on fails.
         let mut before = String::new();
-        let mut apart = spoke_already(&messages);
         let mut continued = 0;
         let mut kept: Option<ModelTurn> = None;
         // It said nothing at all: it is asked to answer at once.
@@ -3480,6 +3751,11 @@ impl AgentLoop<'_> {
                 .await
                 .map_err(retry)?,
             };
+            let shows = self.publish_deltas && self.registry.switches().has(SHOW_THOUGHTS);
+            // Asked only of those that would not say it by themselves, and that did not refuse.
+            let asks = shows
+                && shown_when_asked(cand.provider.kind(), &cand.model)
+                && !self.thought.is_hidden(&cand.model);
             let called = Instant::now();
             let request = ChatRequest {
                 model: cand.model.clone(),
@@ -3489,6 +3765,7 @@ impl AgentLoop<'_> {
                 // Two people wait for it, face to face.
                 brief: answer_now || run.interprets.is_some(),
                 thinking: level,
+                show_thoughts: asks,
                 session: Some(run.context_id.unwrap_or(run.conversation_id).to_string()),
                 messages: sent,
                 max_tokens: room,
@@ -3512,6 +3789,11 @@ impl AgentLoop<'_> {
                     usage::release(self.db, self.scope, run.id, reservation)
                         .await
                         .map_err(retry)?;
+                    if asks && e.kind == ErrorKind::BadRequest {
+                        self.thought.hide(&cand.model);
+                        again.step = Some(step);
+                        continue;
+                    }
                     // It takes no such setting after all: asked again, once, as usual.
                     if level.is_some() && e.kind == ErrorKind::BadRequest {
                         self.thought.refuse(&cand.model);
@@ -3564,6 +3846,7 @@ impl AgentLoop<'_> {
                 self.say_unseen(run).await?;
             }
             let (mut text, mut pending) = (String::new(), String::new());
+            let mut thinking = Thoughts::default();
             let mut calls = Vec::new();
             let mut reported = CallUsage::default();
             let mut any_usage = false;
@@ -3575,7 +3858,7 @@ impl AgentLoop<'_> {
                 tokio::select! {
                     () = self.stop.heard.cancelled() => {
                         if let Err(e) = self.stop.by_person() {
-                            if self.publish_deltas && speaks(&text) { flush(self.db, run.id, &mut pending).await; }
+                            if self.shows_text() && speaks(&text) { flush(self.db, run.id, &mut pending).await; }
                             return Err(e);
                         }
                         cancelled = true;
@@ -3586,13 +3869,14 @@ impl AgentLoop<'_> {
                         Some(Ok(ChatEvent::Delta(t))) => {
                             text.push_str(&t);
                             pending.push_str(&t);
-                            if apart && speaks(&text) {
-                                apart = false;
-                                pending.insert_str(0, "\n\n");
-                            }
+                            self.thought_over(run, &mut thinking).await?;
                             if before.len() + text.len() > MAX_REPLY_CHARS { break; }
                         }
+                        Some(Ok(ChatEvent::Thought(t))) => {
+                            if shows { thinking.add(&t); }
+                        }
                         Some(Ok(ChatEvent::ToolCall { id, name, arguments, signature })) => {
+                            self.thought_over(run, &mut thinking).await?;
                             calls.push(Part::ToolCall { id, name, arguments, signature });
                         }
                         Some(Ok(ChatEvent::Usage(u))) => {
@@ -3610,7 +3894,7 @@ impl AgentLoop<'_> {
                         Some(Err(e)) => { provider_error = Some(e); break; }
                     }
                 }
-                if self.publish_deltas
+                if self.shows_text()
                     && !pending.is_empty()
                     && speaks(&text)
                     && (pending.len() > 400 || last_flush.elapsed() >= DELTA_FLUSH)
@@ -3618,8 +3902,12 @@ impl AgentLoop<'_> {
                     flush(self.db, run.id, &mut pending).await;
                     last_flush = Instant::now();
                 }
+                if last_flush.elapsed() >= DELTA_FLUSH && thinking.flush(self.db, run.id).await {
+                    last_flush = Instant::now();
+                }
             }
-            if self.publish_deltas && speaks(&text) {
+            self.thought_over(run, &mut thinking).await?;
+            if self.shows_text() && speaks(&text) {
                 flush(self.db, run.id, &mut pending).await;
             }
             let produced = !text.is_empty() || !calls.is_empty();
@@ -5162,6 +5450,7 @@ impl AgentLoop<'_> {
             research: self.research,
             clock: self.clock,
             publish_deltas: false,
+            check: None,
             max_turns: None,
             reliability: self.reliability,
             sight: Sight::new(self.sight.mode),
@@ -5578,50 +5867,6 @@ mod tests {
         // Tables: when one is made rather than drawn, and those that are there.
         assert!(usual.contains("make it with change_table") && usual.contains("“Applications”"));
         assert!(!blank.contains("change_table") && !blank.contains("Applications"));
-    }
-
-    #[test]
-    fn what_is_said_after_an_action_is_a_paragraph_of_its_own() {
-        let user = ChatMessage::text(Role::User, "find it");
-        let earlier = ChatMessage::text(Role::Assistant, "an earlier answer");
-        let acts = |said: Option<&str>| ChatMessage {
-            role: Role::Assistant,
-            parts: said
-                .map(|text| Part::Text { text: text.into() })
-                .into_iter()
-                .chain([Part::ToolCall {
-                    id: "1".into(),
-                    name: "web_search".into(),
-                    arguments: serde_json::json!({}),
-                    signature: None,
-                }])
-                .collect(),
-        };
-        let result = ChatMessage {
-            role: Role::User,
-            parts: vec![Part::ToolResult {
-                call_id: "1".into(),
-                name: "web_search".into(),
-                content: "found".into(),
-                is_error: false,
-            }],
-        };
-        let steered = ChatMessage::text(Role::User, format!("{} also do X", runs::STEER_PREFIX));
-        let after = |more: &[ChatMessage]| {
-            let mut all = vec![user.clone(), earlier.clone(), user.clone()];
-            all.extend_from_slice(more);
-            spoke_already(&all)
-        };
-        assert!(!after(&[]), "the answer of an earlier request is not this one's");
-        assert!(!after(&[acts(None), result.clone()]));
-        assert!(after(&[acts(Some("Let me look.")), result.clone()]));
-        assert!(after(&[
-            acts(Some("Let me look.")),
-            result.clone(),
-            acts(None),
-            result.clone()
-        ]));
-        assert!(after(&[acts(Some("Let me look.")), result, steered]));
     }
 
     #[test]

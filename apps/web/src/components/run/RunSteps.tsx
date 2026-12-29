@@ -13,6 +13,7 @@ import {
   IconMessage,
   IconPlayerPause,
   IconPlayerStop,
+  IconShieldCheck,
   IconSparkles,
   type Icon,
 } from "@tabler/icons-react";
@@ -32,6 +33,7 @@ const MARK: Partial<Record<StageState, Icon>> = {
 /** The words and the icon of a step: the agent's own for its plan, ours for the rest. */
 export function useStageWords(): (stage: Stage) => { title: string; about: string | null; icon: Icon } {
   const t = useTranslations("run.stage");
+  const checks = useTranslations("selfCheck.stage");
   const groups = useTranslations("tools.groups");
   const toolTitle = useToolTitle();
   return ({ from }) => {
@@ -40,6 +42,8 @@ export function useStageWords(): (stage: Stage) => { title: string; about: strin
         return { title: t("understand"), about: t("understandAbout"), icon: IconBrain };
       case "answer":
         return { title: t("answer"), about: t("answerAbout"), icon: IconMessage };
+      case "check":
+        return { title: checks("title"), about: checks(from.check.state), icon: IconShieldCheck };
       case "plan":
         return {
           title: from.title,

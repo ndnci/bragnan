@@ -2,14 +2,16 @@
  * An answer drawn with native views. It is read by the same reader as on the web
  * (`@bragnan/client`), so both say the same thing; only how it looks is decided here.
  */
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Linking, Pressable, ScrollView, StyleSheet, View, type TextStyle } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { useTranslations } from "use-intl";
 import { inlineText, parseMarkdown, readableMath, type Block, type Inline } from "@bragnan/client";
 import { highlight } from "@bragnan/client/highlight";
+import { linkCards } from "@bragnan/client/links";
 import { linkAlone, mayPlay } from "@bragnan/client/media";
 import { Filled } from "./answer/context";
+import { LinkCards } from "./answer/links";
 import { MediaLink } from "./answer/Media";
 import { ViewBlock } from "./answer/ViewBlock";
 import { Enlargeable } from "./pictures";
@@ -89,34 +91,51 @@ function OneBlock({ block }: { block: Block }) {
     case "rule":
       return <View style={[styles.rule, { backgroundColor: theme.line }]} />;
     case "list":
-      return (
-        <View style={styles.list}>
-          {block.items.map((item, i) => (
-            <View key={i} style={styles.item}>
-              <Text
-                style={[styles.text, styles.mark, { color: theme.muted }]}
-                accessibilityLabel={
-                  item.checked === undefined ? undefined : t(item.checked ? "ticked" : "notTicked")
-                }
-              >
-                {item.checked === undefined
-                  ? block.ordered
-                    ? `${block.start + i}.`
-                    : "•"
-                  : item.checked
-                    ? "☑"
-                    : "☐"}
-              </Text>
-              <View style={styles.itemBody}>
-                <Blocks blocks={item.blocks} />
-              </View>
-            </View>
-          ))}
-        </View>
-      );
+      return <CardsOrWritten block={block} written={<List list={block} />} />;
     case "table":
       return <Table table={block} />;
   }
+}
+
+/** Links that come one after another are cards that say where each leads (ADR-0235). */
+function CardsOrWritten({ block, written }: { block: Block; written: ReactNode }) {
+  const depth = useContext(Inside);
+  const cards = useMemo(() => (depth === 0 ? linkCards(block) : null), [depth, block]);
+  return cards ? (
+    <LinkCards cards={cards} instead={written} say={(content) => <Words content={content} />} />
+  ) : (
+    written
+  );
+}
+
+function List({ list: block }: { list: Extract<Block, { kind: "list" }> }) {
+  const theme = useTheme();
+  const t = useTranslations("answer");
+  return (
+    <View style={styles.list}>
+      {block.items.map((item, i) => (
+        <View key={i} style={styles.item}>
+          <Text
+            style={[styles.text, styles.mark, { color: theme.muted }]}
+            accessibilityLabel={
+              item.checked === undefined ? undefined : t(item.checked ? "ticked" : "notTicked")
+            }
+          >
+            {item.checked === undefined
+              ? block.ordered
+                ? `${block.start + i}.`
+                : "•"
+              : item.checked
+                ? "☑"
+                : "☐"}
+          </Text>
+          <View style={styles.itemBody}>
+            <Blocks blocks={item.blocks} />
+          </View>
+        </View>
+      ))}
+    </View>
+  );
 }
 
 function CodeOrView({ block }: { block: Extract<Block, { kind: "code" }> }) {
@@ -131,7 +150,8 @@ function PlayedOrWritten({ block }: { block: Extract<Block, { kind: "paragraph" 
   const plays = useContext(Inside) < MAX_VIEWS;
   const alone = useMemo(() => (plays ? linkAlone(block) : null), [plays, block]);
   const written = <Paragraph content={block.content} />;
-  return alone && mayPlay(alone.url) ? <MediaLink {...alone} instead={written} /> : written;
+  if (alone && mayPlay(alone.url)) return <MediaLink {...alone} instead={written} />;
+  return <CardsOrWritten block={block} written={written} />;
 }
 
 /** Words, and the pictures among them: a picture cannot be inside a text, it goes under it. */

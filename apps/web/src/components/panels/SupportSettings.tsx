@@ -8,6 +8,7 @@ import {
   IconBrandGithub,
   IconBrandReddit,
   IconBrandX,
+  IconBrandYoutube,
   IconExternalLink,
   IconHeart,
   type Icon,
@@ -24,6 +25,7 @@ const NEWS: Record<(typeof FOLLOW)[number]["id"], { icon: Icon; color: string }>
   reddit: { icon: IconBrandReddit, color: "#ff4500" },
   x: { icon: IconBrandX, color: "var(--ink)" },
   facebook: { icon: IconBrandFacebook, color: "#0866ff" },
+  youtube: { icon: IconBrandYoutube, color: "#ff0000" },
 };
 
 /** My Bragnan → Support: where to ask, where to say that something is wrong, and where to give. */

@@ -161,6 +161,7 @@ impl<'a> Asked<'a> {
             reuse_history: false,
             brief: true,
             thinking: None,
+            show_thoughts: false,
             session: Some(self.run.conversation_id.to_string()),
             messages: vec![ChatMessage {
                 role: Role::User,
@@ -178,7 +179,7 @@ impl<'a> Asked<'a> {
                 ChatEvent::Usage(u) => reported = Some(u),
                 ChatEvent::Cost { usd_micros } => cost = Some(usd_micros),
                 // The usage may follow: the stream ends by itself.
-                ChatEvent::Done { .. } => {}
+                ChatEvent::Done { .. } | ChatEvent::Thought(_) => {}
                 ChatEvent::ToolCall { .. } => return Err(Unanswered::Strange),
             }
         }

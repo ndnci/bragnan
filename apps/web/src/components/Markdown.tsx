@@ -1,4 +1,5 @@
 import { parseMarkdown, type Block, type Inline } from "@bragnan/client";
+import { linkCards } from "@bragnan/client/links";
 import { linkAlone, mayPlay } from "@bragnan/client/media";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
@@ -17,6 +18,7 @@ import { Filled } from "./answer/context";
 import { FilePicture } from "./answer/FilePicture";
 import { AppLink } from "./AppLink";
 import { Formula } from "./answer/Formula";
+import { AnswerLink, LinkCards } from "./answer/links";
 import { Notes } from "./answer/notes";
 import { Outside } from "./answer/outside";
 import { Viewer } from "./pictures/Viewer";
@@ -125,7 +127,8 @@ function ShownBlock({ block }: { block: Block }) {
           )}
         </li>
       ));
-      return block.ordered ? <ol start={block.start}>{items}</ol> : <ul>{items}</ul>;
+      if (block.ordered) return <ol start={block.start}>{items}</ol>;
+      return <Links block={block} instead={<ul>{items}</ul>} />;
     }
   }
 }
@@ -137,8 +140,15 @@ function Paragraph({ block }: { block: Extract<Block, { kind: "paragraph" }> }) 
   const plays = !useContext(Outside) && depth !== null && depth < MAX_VIEWS;
   const alone = useMemo(() => (plays ? linkAlone(block) : null), [plays, block]);
   const written = <p>{words(block.content)}</p>;
-  if (!alone || !mayPlay(alone.url)) return written;
-  return <MediaLink {...alone} instead={written} />;
+  if (alone && mayPlay(alone.url)) return <MediaLink {...alone} instead={written} />;
+  return <Links block={block} instead={written} />;
+}
+
+/** In an answer, links that come one after another are cards that say where each leads (ADR-0235). */
+function Links({ block, instead }: { block: Block; instead: ReactNode }) {
+  const depth = useContext(Views);
+  const cards = useMemo(() => (depth === 0 ? linkCards(block) : null), [depth, block]);
+  return cards ? <LinkCards cards={cards} instead={instead} /> : instead;
 }
 
 function Code({ block }: { block: Extract<Block, { kind: "code" }> }) {
@@ -231,9 +241,9 @@ function words(content: Inline[]): ReactNode {
             </AppLink>
           );
         return (
-          <a key={i} href={token.href} target="_blank" rel="noopener noreferrer nofollow">
+          <AnswerLink key={i} href={token.href}>
             {words(token.content)}
-          </a>
+          </AnswerLink>
         );
     }
   });

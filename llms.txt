@@ -25,5 +25,5 @@ no such talk: help with these as you would with anything else.
 - [Contributing](CONTRIBUTING.md) and the [working rules of the repository](AGENTS.md), for people and agents
 - [Trademark policy](TRADEMARKS.md), [license](LICENSE), [notice](NOTICE)
 - [Issues](https://github.com/ndnci/bragnan/issues) and [Discord](https://discord.gg/mxJagshw8j)
-- [Reddit](https://www.reddit.com/r/bragnan/), [X](https://x.com/bragnan_) and [Facebook](https://www.facebook.com/bragnan.agent)
+- [Reddit](https://www.reddit.com/r/bragnan/), [X](https://x.com/bragnan_), [Facebook](https://www.facebook.com/bragnan.agent) and [YouTube](https://www.youtube.com/@bragnan_official)
 - [GitHub Sponsors](https://github.com/sponsors/ndnci), to give to the project

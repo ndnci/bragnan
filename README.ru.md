@@ -288,17 +288,17 @@ Bragnan хранит ключи к вашей почте, вашим файла�
 навыку, модели и стоимость, резервное копирование и восстановление, сопряжение устройств, написание приложений, API, безопасность
 и архитектура. Исходники находятся в [`docs/`](docs); `make docs-dev` запускает локальный сервер для их просмотра.
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## Сообщество
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: задайте вопрос, получите помощь с установкой, покажите, что у вас получилось.
 - **[Reddit](https://www.reddit.com/r/bragnan/)**: обсудите Bragnan с теми, кто им пользуется.
 - **[X](https://x.com/bragnan_)** и **[Facebook](https://www.facebook.com/bragnan.agent)**: новости проекта.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: сообщите об ошибке или предложите идею. О проблеме безопасности сообщайте через
-  [SECURITY.md](SECURITY.md), а не через публичный issue.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: поддерживайте NDNCI — организацию, которая делает Bragnan — разово или ежемесячно, если он вам полезен.
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: видео проекта.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: сообщите об ошибке или предложите идею. О проблеме безопасности сообщайте через [SECURITY.md](SECURITY.md), а не в публичном issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: поддерживайте NDNCI — организацию, которая делает Bragnan, — разово или ежемесячно, если проект вам полезен.
 
-В приложении все они находятся в разделе **Мой Bragnan → Поддержка**.
+В приложении все они находятся в разделе **My Bragnan → Поддержка**.
 
 <!-- from 0d743703ccfd -->
 ## Участие

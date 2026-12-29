@@ -2189,9 +2189,6 @@
       "month": "aylık",
       "total": "toplam"
     },
-    "costUnknown": "maliyet bilinmiyor",
-    "estimated": "tahmini",
-    "costNote": "Maliyet: {note}",
     "topic": "Konu: {title}",
     "topicNew": "Yeni konu: {title}",
     "memoryUsed": "{count, plural, one {# bellek kullanıldı} other {# bellek kullanıldı}}",
@@ -2345,18 +2342,20 @@
       "setting": "Bu sınırı her istek için değiştir",
       "hintAdmin": "Bir yönetici, {tab} içinde, her istek için bunu yükseltebilir.",
       "alone": "İsteklerin kendi kendine devam etmesine izin ver",
-      "wentOn": "Sistemin bir sınırına ulaştım ve kendi kendime devam ettim: {count} / {most}."
+      "wentOn": "Sistemin bir sınırına ulaştım ve kendi kendime devam ettim: {count} / {most}.",
+      "info": {
+        "more": "Bir isteğe örneğin izin verdiği kadar daha fazlası. Kaldığı yerden devam eder.",
+        "change": "Bu isteğin ne kadar harcayabileceğini ve ne kadar süre çalışabileceğini seçin. Verdiğiniz sınırlar içinde devam eder.",
+        "conclude": "Bulduklarından sonucunu yazar, yeni bir şey başlatmaz.",
+        "setting": "Örnek için sınırları açar: bir isteğin kaç adım, eylem ve token kullanabileceğini. Orada değiştirdikleriniz herkes için geçerlidir.",
+        "alone": "Bir sınıra ulaşan istek, sizi beklemek yerine kendi kendine devam eder, en fazla {most, plural, one {# kez} other {# kez}}. Her seferinde aynı miktarda daha kullanabilir, bu yüzden daha fazla maliyete yol açabilir. Bu ayarı açar: siz seçene kadar hiçbir şey değişmez."
+      }
     },
     "reports": {
       "title": "Yolda paylaştıkları"
     },
     "limits": {
       "title": "Bu isteğin sınırları",
-      "spent": "Harcanan {spent}",
-      "spentOf": "Harcanan {spent} / {budget}",
-      "spentUnknown": "Ne harcadığı henüz bilinmiyor.",
-      "worked": "Çalışılan {worked}",
-      "workedOf": "Çalışılan {worked} / {limit}",
       "research": {
         "person": "İstediğiniz derin araştırma",
         "agent": "Bragnan tarafından açılan derin araştırma: {reason}",
@@ -2373,10 +2372,17 @@
       "change": "Bütçeyi veya süreyi değiştir",
       "researchOn": "Derin araştırmayı aç",
       "researchOff": "Derin araştırmayı kapat",
-      "over": "Bu istek bitti.",
       "researchNotAllowed": "Rolünüz derin araştırma içermiyor."
     },
-    "readsPictures": "Resimleri okuyan {model} modeline geçildi"
+    "readsPictures": "Resimleri okuyan {model} modeline geçildi",
+    "work": {
+      "label": "Yol boyunca yapılanlar",
+      "worked": "{time} boyunca çalıştı",
+      "working": "{time} boyunca çalışıyor",
+      "thought": "Düşünüyor",
+      "more": "Tümünü okuyun",
+      "less": "Daha az gösterin"
+    }
   },
   "blocks": {
     "kinds": {
@@ -2505,6 +2511,8 @@
       "nameHint": "Yanıtın başlığını almak için boş bırakın.",
       "make": "Uygulamayı oluştur"
     },
+    "awaits": "{count, plural, one {Aşağıda sizi bir şey bekliyor} other {Aşağıda sizi # şey bekliyor}}",
+    "goThere": "Oraya gidin",
     "none": "Bu isteğin cevabı yok.",
     "copy": {
       "label": "Cevabı kopyala",
@@ -2532,6 +2540,9 @@
       "mine": "Cevaplarıma bağlantılar",
       "mineIntro": "Bu bağlantıların her biri, bir cevabın kopyasını sahip olan herkese gösterir. İhtiyacınız olmayanları durdurun.",
       "summary": "{count, plural, one {# cevap} other {# cevap}} · {created} tarihinde oluşturuldu · {expires} tarihinde sona eriyor · {opened, plural, one {# kez} other {# kez}} açıldı"
+    },
+    "links": {
+      "nothing": "Bu sayfa kendisi hakkında başka bir şey söylemiyor."
     }
   },
   "thread": {
@@ -3280,6 +3291,11 @@
       "title": "Öneriler",
       "about": "Bragnan bildiğinizden fazlasını yapabilir. Yararı olacağında daha uzun düşünmeyi, başka modellere sormayı, derin araştırma başlatmayı veya bir isteği öne geçirmeyi önerir. Siz basana kadar hiçbir şey olmaz ve art arda beşini kullanmazsanız bir ay boyunca durur. Tekrar tekrar istenen şeyi kendiliğinden yapmayı da önerir.",
       "label": "Yararı olacağında bana öneride bulun"
+    },
+    "check": {
+      "action": "Kontrol edin ve düzeltin",
+      "about": "Bragnan bunu madde madde gözden geçirir. Daha yavaştır ve biraz daha maliyetlidir.",
+      "message": "Yanıtınızı istediğim her şeyle karşılaştırarak gözden geçirin ve uymayan kısımları düzeltin."
     }
   },
   "together": {
@@ -5560,6 +5576,11 @@
     "helpers": "{count, plural, one {# yardımcı} other {# yardımcı}}",
     "approvals": "{count, plural, one {# onay bekliyor} other {# onay bekliyor}}",
     "tokens": "{count} token",
+    "ofLimit": "{used} / {limit}",
+    "costUnknown": "Bilinmiyor",
+    "costUnknownWhy": "Bu modelin fiyatı burada bilinmiyor.",
+    "costPartly": "En az: modellerinden birinin fiyatı burada bilinmiyor.",
+    "costEstimated": "Tahmini: hizmet neyi saydığını belirtmedi.",
     "calls": "{count, plural, one {# çağrı} other {# çağrı}} art arda",
     "seconds": "{seconds} sn",
     "view": "Görünüm",
@@ -5579,8 +5600,12 @@
       "tool": "Araç",
       "model": "Model",
       "duration": "Süre",
+      "worked": "Çalışılan süre",
+      "cost": "Maliyet",
       "usage": "Kullanım",
-      "summary": "Ne oldu"
+      "summary": "Ne oldu",
+      "asked": "Sorulma tarihi",
+      "helpers": "Yardımcılar"
     },
     "kind": {
       "interpret": "Anlama",
@@ -5618,6 +5643,14 @@
       "writes_code": "Kod yazmak için performans modellerine geçti.",
       "code_helper": "Bir yardımcı, performans modellerinde kod yazdı.",
       "stuck": "Aynı yerde dönüp duruyordu: performans modelleriyle yeniden başladı."
+    },
+    "sources": {
+      "title": "Kaynaklar",
+      "read": "{count, plural, one {# sayfa açıldı} other {# sayfa açıldı}}",
+      "found": "{count, plural, one {# diğer sonuç} other {# diğer sonuç}}",
+      "opened": "Açıldı",
+      "openedInfo": "Bragnan bu sayfayı açıp okudu. Diğerleri yalnızca bir aramada çıktı.",
+      "all": "Tümünü göster ({count})"
     }
   },
   "vault": {
@@ -13923,6 +13956,12 @@
         "value_on": "Açık: böyle bir bağlantının “Burada oynat” düğmesi vardır.",
         "value_off": "Kapalı: böyle bir bağlantı bağlantı olarak kalır."
       },
+      "feature_link_previews": {
+        "name": "Bağlantı önizlemeleri",
+        "about": "Bir yanıttaki bağlantı, sayfasının başlığını, resmini ve simgesini gösterir; birbirini izleyen bağlantılar kartlara dönüşür. Sunucu her sayfayı bir kez okur: kişinin cihazı siteye hiçbir zaman bağlanmaz ve kimsenin ve hiçbir aramanın vermediği bir adres okunmaz.",
+        "value_on": "Açık: bağlantılar nereye götürdüğünü gösterir",
+        "value_off": "Kapalı: bağlantılar düz bağlantılardır"
+      },
       "feature_public_apps": {
         "name": "Bir uygulamayı web'e koyma",
         "about": "Bir yanıttan yapılan bir uygulama, herkesin hesap olmadan açabileceği bir adres alır, sahibi isterse bir parola arkasında. Ziyaretçiler sayfasının bir kopyasını görür: yaptıkları hiçbir şey bir şey göndermez. Sayfanın sahibinin kendi hizmetlerinden okudukları, yalnızca sahibi izin verirse gösterilir. Bağlantıyla paylaşmaya izin veren bir rol gerektirir.",
@@ -13976,6 +14015,12 @@
         "about": "İnsanlar gönderdikleri bir mesajı değiştirir ve Bragnan oradan tekrar cevap verir. Konuşmanın ilk versiyonu kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken, hiçbir mesaj artık değiştirilemez; zaten var olan versiyonlar hâlâ okunabilir.",
         "value_on": "Açık: insanlar gönderdikleri mesajları değiştirir",
         "value_off": "Kapalı: bir mesaj gönderildiği gibi kalır"
+      },
+      "feature_thoughts": {
+        "name": "Bragnan'ın düşündükleri",
+        "about": "Bir istek işlenirken, sağlayıcısı bunu sağladığında insanlar modelin her adımda ne düşündüğünü görür. Yanıtla birlikte, katlanmış olarak kalır. Ek bir maliyeti yoktur: model bu olmadan da aynı ölçüde düşünür.",
+        "value_on": "Açık: insanlar ne düşündüğünü görür",
+        "value_off": "Kapalı: insanlar yalnızca ne söylediğini ve yaptığını görür"
       },
       "feature_advice": {
         "name": "Yanıtın altındaki öneriler",
@@ -14199,6 +14244,12 @@
         "about": "Kişiler, başka yerlerde çalışan ve ajanlar arasındaki açık protokol olan A2A'yı konuşan ajanlar ekleyebilir. Asistan onlara bir şeyler sorar veya iş verir ve bir şey göndermeden önce kişiye sorar. Bir ajanın yanıtı asla bir emir olarak alınmaz.",
         "value_on": "Açık: kişiler dışarıdan ajan ekleyebilir",
         "value_off": "Kapalı: kimse bir tane ekleyemez ve daha önce eklenenler kullanılmaz"
+      },
+      "feature_self_check": {
+        "name": "Yanıtlamadan önce kontrol etme",
+        "about": "İnsanlar Bragnan'dan yanıtını istedikleriyle madde madde karşılaştırmasını ve görmeden önce düzeltmesini isteyebilir. Bir istekte çok sayıda koşul olduğunda bunu kendisi önerir. Her kontrol modeli yeniden kullanır, en fazla {$answerCorrections} düzeltme yapılır.",
+        "value_on": "Açık: insanlar bir istek için bunu seçebilir",
+        "value_off": "Kapalı: seçilemez"
       }
     },
     "amounts": {
@@ -15947,5 +15998,66 @@
       "martial_arts": "Dövüş sanatları",
       "other": "Diğer egzersiz"
     }
+  },
+  "selfCheck": {
+    "title": "Yanıtlamadan önce kontrol edin",
+    "hint": "Bragnan yanıtını madde madde gözden geçirir ve siz görmeden önce düzeltir. Daha yavaştır ve daha maliyetlidir.",
+    "remove": "Kontrol etmeden yanıtlayın",
+    "stage": {
+      "title": "Kontrol",
+      "listing": "İsteğinizin gerektirdikleri",
+      "writing": "Henüz gösterilmeyen ilk yanıt",
+      "checking": "Madde madde",
+      "correcting": "Uymayan kısımları düzeltir",
+      "done": "İsteğinizle karşılaştırıldı",
+      "unavailable": "Yapılamadı"
+    },
+    "doing": {
+      "writing": "Bu noktaları göz önünde bulundurarak ilk yanıt yazılıyor",
+      "checking": "Yanıt her maddeye göre kontrol ediliyor",
+      "correcting": "Uymayan kısımlar düzeltiliyor"
+    },
+    "points": "Yanıtın uyması gerekenler",
+    "state": {
+      "todo": "henüz kontrol edilmedi",
+      "holds": "uyuldu",
+      "broken": "uyulmadı"
+    },
+    "held": "Kontrol edildi: {total, plural, one {# maddenin} other {# maddenin}} {count} tanesine uyuldu",
+    "corrected": "{count, plural, one {bir kez} other {# kez}} düzeltildi",
+    "broken": "{count, plural, one {Bir madde hâlâ doğru değil} other {# madde hâlâ doğru değil}}",
+    "quote": "Yanıtta: “{quote}”",
+    "unavailable": "Bu yanıt verilmeden önce kontrol edilemedi."
+  },
+  "dislike": {
+    "label": "Bu yanıtı beğenmiyorum",
+    "hint": "Beğenmiyorum: nedenini söyleyin, daha iyisini alın",
+    "title": "Bu yanıtın nesi yanlış?",
+    "intro": "Bragnan söylediklerinizi dikkate alır ve yeniden yanıtlar.",
+    "reasons": "Nedenler",
+    "reason": {
+      "asked": "İstediğim bu değildi",
+      "wrong": "Bir şey yanlış",
+      "missing": "Bir şey eksik",
+      "long": "Çok uzun",
+      "short": "Çok kısa",
+      "unclear": "Anlaşılması zor"
+    },
+    "words": "Kendi kelimelerinizle",
+    "wordsHint": "Daha fazla söylemek isterseniz neyin değişmesi gerektiği.",
+    "redo": "Yeniden yanıtla",
+    "redoAbout": "Bragnan söylediklerinizle yeni bir yanıt yazar.",
+    "redoChecked": "Yeniden yanıtla ve kontrol et",
+    "redoCheckedAbout": "Ayrıca yanıtını siz görmeden önce madde madde gözden geçirir. Daha yavaştır ve daha maliyetlidir.",
+    "said": {
+      "asked": "İstediğim bu değil.",
+      "wrong": "Yanıtınızda bir şey yanlış.",
+      "missing": "Yanıtınızda bir şey eksik.",
+      "long": "Yanıtınız çok uzun.",
+      "short": "Cevabınız çok kısa.",
+      "unclear": "Cevabınızı anlamak zor."
+    },
+    "aboutAnswer": "“{question}” sorusuna verdiğiniz cevap hakkında:",
+    "again": "Bunu dikkate alarak tekrar cevapla."
   }
 }

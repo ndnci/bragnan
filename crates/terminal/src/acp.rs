@@ -74,6 +74,14 @@ impl Editor {
         );
     }
 
+    fn thinks(&self, session: &str, text: &str) {
+        let content = json!({ "type": "text", "text": format!("{}\n\n", text.trim()) });
+        self.update(
+            session,
+            json!({ "sessionUpdate": "agent_thought_chunk", "content": content }),
+        );
+    }
+
     fn ask(&self, method: &str, params: Value) -> (u64, oneshot::Receiver<Value>) {
         let id = self.next.fetch_add(1, Ordering::Relaxed);
         let (answered, answer) = oneshot::channel();
@@ -444,6 +452,15 @@ impl Turn {
                     "sessionUpdate": "tool_call_update", "toolCallId": step, "content": told(&clean(&why)),
                 });
                 self.editor.update(&self.session, update);
+            }
+            News::Aloud { thought: true, text } => self.editor.thinks(&self.session, &clean(&text)),
+            // What was not told of it as the answer; the answer itself starts after it.
+            News::Aloud { thought: false, text } => {
+                let written = std::mem::take(&mut self.written);
+                let left = clean(written.left(&text));
+                if !left.trim().is_empty() {
+                    self.says(&left);
+                }
             }
             News::Text => self.write(false, &[]),
             News::Stop => return true,
