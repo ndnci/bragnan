@@ -31,6 +31,8 @@ use installer::Line;
 /// Where the installer puts Bragnan, in its own Linux or in this one.
 const FOLDER: &str = "/opt/bragnan";
 const GB: u64 = 1 << 30;
+/// What Bragnan needs free, in GB.
+const LEAST_FREE: u64 = 15;
 /// The one-time link holds an hour (`bragnan admin bootstrap-token`): a new one is asked for a little before.
 const LINK_HOLDS: Duration = Duration::from_secs(50 * 60);
 /// Where Tailscale asks people to sign in: the only site a program of the installation may open.
@@ -138,6 +140,8 @@ struct Kept {
     stage: Stage,
     choices: Choices,
     port: u16,
+    /// The most the disk of its Linux may take here, in GB.
+    room: u64,
     /// The address for the person's other devices, once there is one.
     outside: Option<String>,
 }
@@ -271,8 +275,9 @@ impl Here {
     }
 }
 
+/// By its name: a browser keeps no passkey for a number.
 fn address(port: u16) -> String {
-    format!("http://127.0.0.1:{port}")
+    format!("http://localhost:{port}")
 }
 
 fn set(app: &AppHandle, now: Now) {
@@ -430,10 +435,10 @@ impl Job {
     }
 
     /// Makes the Linux ready, which this system may have already.
-    fn prepare(&self, port: u16) -> Result<Next, Stop> {
+    fn prepare(&self, port: u16, room: u64) -> Result<Next, Stop> {
         match SYSTEM {
-            System::Windows => windows::prepare(self),
-            System::Mac => mac::prepare(self, port),
+            System::Windows => windows::prepare(self, room),
+            System::Mac => mac::prepare(self, port, room),
             System::Linux => linux::prepare().map(|()| Next::Go),
         }
     }
@@ -504,8 +509,18 @@ fn free(place: &Path) -> Option<u64> {
     Some(disk.available_space() / GB)
 }
 
+fn home_folder() -> std::path::PathBuf {
+    std::env::home_dir().unwrap_or_default()
+}
+
+/// The most the disk of its Linux may take, in GB. It grows with what it holds, and says that all of this is free: told
+/// more than there is, Bragnan would not see the disk of the computer fill up. The computer keeps a tenth.
+fn room(free_gb: Option<u64>) -> u64 {
+    free_gb.map_or(60, |gb| gb.saturating_sub((gb / 10).max(5)).max(LEAST_FREE))
+}
+
 fn needs() -> Needs {
-    let home = std::env::home_dir().unwrap_or_default();
+    let home = home_folder();
     let place = if SYSTEM == System::Linux {
         Path::new("/var/lib")
     } else {
@@ -520,21 +535,20 @@ fn there_already() -> bool {
 }
 
 fn enough(system: System, memory_gb: Option<u64>, free_gb: Option<u64>, already: bool) -> Needs {
-    const FREE: u64 = 15;
     const MEMORY: u64 = 8;
     // Half of it goes to the Linux of Windows and of a Mac.
     let least = if system == System::Linux { 2 } else { 4 };
     Needs {
         memory_gb,
         free_gb,
-        least_free_gb: FREE,
+        least_free_gb: LEAST_FREE,
         good_memory_gb: MEMORY,
         little_memory: memory_gb.is_some_and(|gb| gb < MEMORY),
         why_not: if already {
             Some("here_already")
         } else if memory_gb.is_some_and(|gb| gb < least) {
             Some("here_memory")
-        } else if free_gb.is_some_and(|gb| gb < FREE) {
+        } else if free_gb.is_some_and(|gb| gb < LEAST_FREE) {
             Some("here_disk")
         } else {
             None
@@ -580,6 +594,9 @@ pub fn here_install(app: AppHandle, choices: Option<Choices>) -> Result<(), Trou
         if k.port == 0 {
             k.port = free_port();
         }
+        if k.room == 0 {
+            k.room = room(free(&home_folder()));
+        }
         k.stage = Stage::Begun;
     })
     .map_err(|_| "unknown")?;
@@ -596,7 +613,7 @@ fn install(app: &AppHandle) {
     job.part(first);
     does(app, move |app| {
         let here = app.state::<Here>();
-        if job.prepare(kept.port)? == Next::Restart {
+        if job.prepare(kept.port, kept.room)? == Next::Restart {
             here.keep(|k| k.stage = Stage::Restart { started: started() })?;
             return Ok(Now::Restart);
         }
@@ -768,6 +785,12 @@ fn hold(app: &AppHandle) {
     leaving.store(false, Ordering::SeqCst);
     let app = app.clone();
     std::thread::spawn(move || {
+        let here = app.state::<Here>();
+        let (had, now) = (held(&here.kept).room, room(free(&home_folder())));
+        // Before anything runs there, the only time it can grow.
+        if had > 0 && now > had + had / 4 && windows::resize(now) {
+            here.keep(|k| k.room = now).ok();
+        }
         let mut tries = 0;
         while !leaving.load(Ordering::SeqCst) {
             let since = Instant::now();
@@ -993,7 +1016,7 @@ mod tests {
         .unwrap();
         let again = Here::new(folder.clone());
         assert_eq!(*held(&again.now), Now::Restart);
-        assert_eq!(again.look().address, "http://127.0.0.1:3001");
+        assert_eq!(again.look().address, "http://localhost:3001");
         assert!(again.look().choices.voice);
         // Stopped in the middle: said, never started again by itself.
         again.keep(|k| k.stage = Stage::Begun).unwrap();
@@ -1017,6 +1040,14 @@ mod tests {
         );
         let unknown = enough(System::Windows, None, None, false);
         assert!(unknown.why_not.is_none() && !unknown.little_memory);
+    }
+
+    #[test]
+    fn its_disk_never_says_more_than_the_computer_has() {
+        assert_eq!(room(Some(500)), 450);
+        assert_eq!(room(Some(40)), 35);
+        assert_eq!(room(Some(16)), LEAST_FREE);
+        assert_eq!(room(None), 60);
     }
 
     #[test]

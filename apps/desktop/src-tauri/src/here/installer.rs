@@ -29,6 +29,8 @@ pub fn args(choices: Choices, port: u16) -> Vec<String> {
         super::FOLDER.to_owned(),
         "--http-port".to_owned(),
         port.to_string(),
+        "--url".to_owned(),
+        super::address(port),
         yes_no("search", choices.search),
         yes_no("memory-search", choices.meaning),
         yes_no("count", choices.count),

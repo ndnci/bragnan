@@ -34,6 +34,10 @@ the simple way lacked programs, the browser and voice. Other assistants are an a
 - **Only its own page can ask for any of it** (`capabilities/home.json`): the window of a Bragnan has no command, and cannot install or remove anything.
 - **Its port is chosen on the computer**, the first free from 3000, and is open on this computer alone. For a phone, the app starts the way in through Tailscale
   ([ADR-0210](0210-a-way-in-without-an-open-port.md)), and opens the page where Tailscale asks to sign in: no other address said by a program is opened.
+- **Its address is `http://localhost`**, not `127.0.0.1`: browsers keep a passkey for a name, never for a number.
+- **Its disk is told the truth.** WSL says that a disk of 1 TB is free, whatever the computer has: Bragnan would never see it fill up. The disk of its Linux
+  is made for what is free at the installation, a tenth of it left to the computer (15 GB at least, and 60 GB at most on a Mac). It grows when the app starts,
+  once there is a quarter more room.
 - **Removing it** deletes the Linux of Windows or of a Mac with all it holds, after a question that offers a copy first. On Linux the installer removes the
   programs and leaves the data, as it always did: no program of ours deletes data that lies among the system's.
 

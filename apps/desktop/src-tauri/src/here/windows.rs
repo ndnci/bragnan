@@ -88,7 +88,7 @@ fn turn_on(job: &Job) -> Result<Next, Stop> {
     Ok(Next::Restart)
 }
 
-pub fn prepare(job: &Job) -> Result<Next, Stop> {
+pub fn prepare(job: &Job, room_gb: u64) -> Result<Next, Stop> {
     job.part("system");
     if quiet("wsl.exe").arg("--help").output().is_err() {
         return Err("here_windows".into());
@@ -106,7 +106,17 @@ pub fn prepare(job: &Job) -> Result<Next, Stop> {
     }
     job.part("linux");
     if !is_there(job) {
-        let args = ["--install", "-d", LINUX, "--name", NAME, "--no-launch"];
+        let size = format!("{room_gb}GB");
+        let args = [
+            "--install",
+            "-d",
+            LINUX,
+            "--name",
+            NAME,
+            "--vhd-size",
+            &size,
+            "--no-launch",
+        ];
         if let Err(stop) = job.run(wsl(&args), None) {
             let said = job.tail();
             if needs_processor(&said) {
@@ -125,6 +135,13 @@ pub fn prepare(job: &Job) -> Result<Next, Stop> {
         job.run(wsl(&["--terminate", NAME]), None)?;
     }
     Ok(Next::Go)
+}
+
+/// Lets the disk of its Linux grow further; refused while it runs.
+pub fn resize(room_gb: u64) -> bool {
+    wsl(&["--manage", NAME, "--resize", &format!("{room_gb}GB")])
+        .output()
+        .is_ok_and(|out| out.status.success())
 }
 
 fn is_there(job: &Job) -> bool {

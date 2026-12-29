@@ -55,15 +55,16 @@ pub fn start() -> std::io::Result<bool> {
         .map(|s| s.success())
 }
 
-/// The machine, sized from the Mac: half of its memory, 8 GB at most, and half of its processors.
-fn machine(memory_gb: u64, processors: usize, port: u16) -> String {
+/// The machine, sized from the Mac: half of its memory, 8 GB at most, half of its processors, and a disk of 60 GB at most
+/// that grows with what it holds.
+fn machine(memory_gb: u64, room_gb: u64, processors: usize, port: u16) -> String {
     format!(
         "minimumLimaVersion: 2.0.0
 base:
   - template:_images/ubuntu-24.04
 cpus: {}
 memory: {}GiB
-disk: 60GiB
+disk: {}GiB
 mounts: []
 ssh:
   forwardAgent: false
@@ -82,10 +83,11 @@ portForwards:
 ",
         (processors / 2).clamp(2, 8),
         (memory_gb / 2).clamp(2, 8),
+        room_gb.min(60),
     )
 }
 
-pub fn prepare(job: &Job, port: u16) -> Result<Next, Stop> {
+pub fn prepare(job: &Job, port: u16, room_gb: u64) -> Result<Next, Stop> {
     job.part("linux");
     if !program().exists() {
         download(job).map_err(|e| Stop {
@@ -100,8 +102,11 @@ pub fn prepare(job: &Job, port: u16) -> Result<Next, Stop> {
     } else {
         let processors = std::thread::available_parallelism().map_or(2, usize::from);
         let file = folder().join("machine.yaml");
-        std::fs::write(&file, machine(super::memory().unwrap_or(4), processors, port))
-            .map_err(anyhow::Error::from)?;
+        std::fs::write(
+            &file,
+            machine(super::memory().unwrap_or(4), room_gb, processors, port),
+        )
+        .map_err(anyhow::Error::from)?;
         let name = format!("--name={NAME}");
         let file = file.to_string_lossy().into_owned();
         job.run(
@@ -185,9 +190,10 @@ mod tests {
 
     #[test]
     fn the_machine_leaves_half_to_the_mac_and_shares_nothing() {
-        let small = machine(8, 4, 3000);
-        assert!(small.contains("memory: 4GiB") && small.contains("cpus: 2"));
+        let small = machine(8, 40, 4, 3000);
+        assert!(small.contains("memory: 4GiB") && small.contains("cpus: 2") && small.contains("disk: 40GiB"));
         assert!(small.contains("mounts: []") && small.contains("hostPort: 3000"));
-        assert!(machine(64, 24, 3000).contains("memory: 8GiB"));
+        let large = machine(64, 900, 24, 3000);
+        assert!(large.contains("memory: 8GiB") && large.contains("disk: 60GiB"));
     }
 }

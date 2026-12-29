@@ -27,6 +27,8 @@ export default function SetupPage() {
   const [typed, setTyped] = useState<{ over: string; token: string } | null>(null);
   const token = typed?.over === initialToken ? typed.token : initialToken;
   const [missing, setMissing] = useState(false);
+  // The link that was opened holds it: the field is for who has none, or whose link is refused.
+  const [refused, setRefused] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState({ first: "", last: "" });
@@ -98,6 +100,7 @@ export default function SetupPage() {
       router.refresh();
     } catch (err) {
       setError(err);
+      if (err instanceof ApiError && err.status === 401) setRefused(initialToken);
     } finally {
       setPending(false);
     }
@@ -123,18 +126,20 @@ export default function SetupPage() {
             {t("setup.noLink")}
           </Alert>
         )}
-        <PasswordInput
-          label={t("setup.token")}
-          description={t("setup.tokenHelp")}
-          value={token}
-          onChange={(e) => {
-            setTyped({ over: initialToken, token: e.currentTarget.value });
-            setMissing(false);
-          }}
-          error={missing ? t("setup.tokenMissing") : undefined}
-          required
-          autoComplete="off"
-        />
+        {(!initialToken || refused === initialToken) && (
+          <PasswordInput
+            label={t("setup.token")}
+            description={t("setup.tokenHelp")}
+            value={token}
+            onChange={(e) => {
+              setTyped({ over: initialToken, token: e.currentTarget.value });
+              setMissing(false);
+            }}
+            error={missing ? t("setup.tokenMissing") : undefined}
+            required
+            autoComplete="off"
+          />
+        )}
         <NameFields name={name} onChange={setName} errors={errs} />
         <TextInput
           label={t("setup.email")}
