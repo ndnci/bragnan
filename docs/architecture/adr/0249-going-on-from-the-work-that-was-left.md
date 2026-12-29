@@ -1,7 +1,7 @@
 # ADR-0249: Going on from the work that was left, and helpers that give what they have
 
 - Status: Accepted (2026-12-29)
-- Amends: ADR-0098 (deep research), ADR-0123 (helpers)
+- Amends: ADR-0098 (deep research), ADR-0109 (addresses nobody gave), ADR-0123 (helpers)
 - Uses: ADR-0223 (limits), ADR-0232 (notes of a long work)
 
 ## Context
@@ -32,6 +32,25 @@ ask together for what does not depend on the rest.
 **A deep research aims for a whole answer in fifteen minutes**, and is told when they are over. It gives all its helpers their parts in the same turn, groups
 similar cases in one part, and searches only for what changes or decides, not for what a model knows and does not change. It may go beyond, within its limits, for what
 would change the answer.
+
+**An address the assistant made up is searched for before anyone is asked.** After outside content, opening an address nobody gave asks the person (ADR-0109), and the
+work stops until they answer: a measured request waited there, for a page its model had guessed. Where it can search, the assistant is now told so the first time, for
+each site, and looks for the page. If it still wants this address in a later turn, the person is asked as before. Nothing opens that did not open before.
+
+**The answer begins with the answer.** The measured one opened with two sentences in English about what its last helpers had brought back. The instructions
+now ask for a last message whole in the language of the person, where what is missing is said beside what it concerns.
+
+## What was measured
+
+The same request (ten destinations compared for a family, with dates, prices and a budget), the same model (DeepSeek V4.1 Flash), on the same
+machine, each from an account without earlier requests. One run each: it says the size of the change, not its exact value.
+
+| | 0.25.0 | With this |
+|---|---|---|
+| From the question to the answer | 62 min | 18 min 30 |
+| Stops where a person had to press a button | 4 | 0 |
+| Turns, helpers included | 689 | 291 |
+| Cost | 0.20 USD | 0.06 USD |
 
 ## Consequences
 

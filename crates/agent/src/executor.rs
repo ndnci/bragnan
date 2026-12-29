@@ -722,8 +722,9 @@ fn system_prompt(c: &PromptContext, tools: bool, can: Can, bragnan: &str) -> Pro
          what you do and why, and say it again when what you found changes what you do next. In their language, \
          in plain words, without the name of a tool nor a command. The user also waits: take the shortest way to a good answer, and make the calls that do \
          not need each other's result in the same turn. What you write beside a tool call is shown \
-         while you work and is not part of the answer: your last message stands on its own. For multi-step work, keep a short plan with \
-         update_plan; answer simple questions directly. When the user asks for something that repeats or \
+         while you work and is not part of the answer: your last message stands on its own. It is whole in their language and begins with the answer, never with how \
+         the work went, what a helper brought back or that you are about to write it: what is missing is said beside what \
+         it concerns. For multi-step work, keep a short plan with update_plan; answer simple questions directly. When the user asks for something that repeats or \
          for watching something (a stock, a price, new job offers, a weekly email), offer an automation: \
          when create_automation_script is available, write a small program that checks it by itself, \
          test it with test_automation_script, and tell the user to approve it. The program runs without \
@@ -2421,6 +2422,11 @@ pub(crate) fn bounded(text: &str) -> String {
     t.push_str("\n[truncated]");
     t
 }
+
+/// What the model is told the first time it opens an address of a site that nobody gave (ADR-0249).
+const GUESSED_ADDRESS: &str = "Not opened: this exact address comes from you. Neither the user nor a page or a search of \
+     this request gave it. Search for the page with web_search and open an address you find. If you really need this very \
+     address, call this again: the user will be asked, and the work stops until they answer.";
 
 fn error_record(content: impl Into<String>) -> ToolResultRecord {
     ToolResultRecord {
@@ -4628,6 +4634,20 @@ impl AgentLoop<'_> {
             Decision::Allow if self.was_refused(run, call_id).await? => Decision::Ask,
             decision => decision,
         };
+        // An address the assistant made up: it looks for the page before the person is stopped for it (ADR-0249).
+        if decision == Decision::Ask
+            && let Some(summary) = self.guessed_first(run, offered, call_id, reason.as_ref()).await?
+        {
+            return self
+                .finish_call(
+                    run,
+                    step.id,
+                    StepStatus::Failed,
+                    &summary,
+                    error_record(GUESSED_ADDRESS),
+                )
+                .await;
+        }
         match decision {
             Decision::Deny(reason) => {
                 return self
@@ -5399,6 +5419,10 @@ impl AgentLoop<'_> {
         {
             return Ok(None);
         }
+        let reason = judged.reason.as_ref();
+        if self.guessed_first(run, offered, call_id, reason).await?.is_some() {
+            return Ok(None);
+        }
         // A check that asks or refuses says so in the call's own turn: its answer is for that call alone.
         let runtime = self.registry.own_checks();
         if let Some(runtime) = runtime {
@@ -5445,6 +5469,34 @@ impl AgentLoop<'_> {
             .map_err(retry)?;
         tx.commit().await.map_err(retry_db)?;
         Ok(read)
+    }
+
+    /// What to say of a call that opens an address nobody gave, the first time the run wants something of that site
+    /// and can search instead. `None`: it insists in a later turn, it cannot search, or the person was already asked about this call.
+    async fn guessed_first(
+        &self,
+        run: &Run,
+        offered: &BTreeSet<String>,
+        call_id: &str,
+        reason: Option<&approvals::Reason>,
+    ) -> Result<Option<String>, JobError> {
+        let Some(approvals::Reason::UnknownAddress(site)) = reason else {
+            return Ok(None);
+        };
+        if !offered.contains(WEB_SEARCH) {
+            return Ok(None);
+        }
+        let summary = format!("Nobody gave this address of {site}: searching for the page instead.");
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        let known = approvals::for_call(&mut tx, run.id, call_id)
+            .await
+            .map_err(retry)?
+            .is_some()
+            || steps::failed_before(&mut tx, run.id, &summary)
+                .await
+                .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        Ok((!known).then_some(summary))
     }
 
     /// Whether the person gave the request this address, or accepted its site or any address for it.
