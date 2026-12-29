@@ -262,8 +262,8 @@ mod tests {
             found("", "https://rail.test/b", ""),
         ];
         // Several searches of one call: none is lost.
-        let other = vec![found("Horaires", "https://rail.test/c", "")];
-        let said = results_text(&[("trains", first), ("nothing", vec![]), ("horaires", other)]);
+        let other = vec![found("Timetables", "https://rail.test/c", "")];
+        let said = results_text(&[("trains", first), ("nothing", vec![]), ("timetables", other)]);
         let all = results(&said);
         assert_eq!(all.len(), 3, "{said}");
         assert_eq!(all[2].url, "https://rail.test/c");
