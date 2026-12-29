@@ -6,6 +6,13 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Long requests, much faster
+- **A long request ends several times sooner, and without stopping on the way.** The same question about a family trip, with the same model, went from 62
+  to 18 minutes, from four stops to none, and cost a third. Helpers give what they have after eight minutes, pages are read at the same time, and a deep
+  research aims for a whole answer in fifteen minutes. ([What was measured](https://github.com/ndnci/bragnan/blob/main/docs/architecture/adr/0249-going-on-from-the-work-that-was-left.md))
+- **"Go on" goes on.** Bragnan is given what it had found when it stopped, instead of searching for it again.
+- **It no longer asks you to allow an address that it guessed**: it looks for the page first.
+
 ### Answers and a home screen that can be read
 - **Fixed:** in a window of medium width, a long answer covered half of the lines above it, "Worked for 5 minutes" and "What it shared on the way".
 
