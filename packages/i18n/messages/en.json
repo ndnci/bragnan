@@ -1186,6 +1186,11 @@
       "label": "Pointer with light",
       "help": "Bragnan’s own pointer, with a soft light around it. On this device only."
     },
+    "offline": {
+      "label": "Open without a connection",
+      "help": "This device keeps the app and a copy of what you read: your latest requests and their answers, tasks, notifications, calendar and the names of your files, for {$offlineDays} days. It also opens faster. Never your vault, your bank, your health data or your private requests. Everything is erased when you sign out. Leave it off on a computer that others use.",
+      "unable": "This browser cannot open Bragnan by itself: it needs an address in https and a recent browser."
+    },
     "hologram": {
       "label": "Hologram above the sphere",
       "help": "While Bragnan works, the sphere projects what it is doing: searching, writing, sending… Your device draws it, not the server."
@@ -14951,6 +14956,9 @@
     },
     "kept": "Nothing is lost: your requests go on where they were, and the message you were writing is kept.",
     "silent": "Bragnan does not answer. This page keeps trying, and the message you were writing is kept.",
+    "silentKept": "Bragnan does not answer. This page keeps trying, and shows what this device kept on {when}.",
+    "offline": "No connection. What you write stays here until it is back.",
+    "offlineKept": "No connection. You see what this device kept on {when}.",
     "renewed": "Bragnan is now on version {version}. Finish what you were writing, then reload the page.",
     "reload": "Reload"
   },

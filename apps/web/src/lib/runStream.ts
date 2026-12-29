@@ -22,6 +22,8 @@ import {
 import { findPlace, type GuideStep } from "./guide";
 import { LiveSource } from "./liveSource";
 import { CatchUp } from "./catchUp";
+import { isCut } from "./offline/device";
+import { keepRequest, keptRequest } from "./offline/requests";
 import { keepOver, overAs } from "./runsOver";
 import { inboxKeys } from "./queryKeys";
 import { useUi, type PresenceState } from "./store";
@@ -344,14 +346,28 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
   const qc = useQueryClient();
 
   useEffect(() => {
-    if (terminal.has(view.phase)) keepOver(runId, view);
+    if (!terminal.has(view.phase)) return;
+    keepOver(runId, view);
+    keepRequest(runId, view);
   }, [runId, view]);
 
   useEffect(() => {
     if (overAs(runId)) return;
     let now = first;
     let wanted: PresenceState = "thinking";
+    let left = false;
+    /** Nobody answers: what this device kept of it, if it did. */
+    const fromHere = () =>
+      void keptRequest(runId).then((kept) => {
+        if (!kept || left || now.phase !== "queued") return;
+        source.close();
+        past.stop();
+        keepOver(runId, kept);
+        setShown(kept);
+        if (!quiet) tellPresence("idle");
+      });
     const past = new CatchUp(() => {
+      if (isCut()) fromHere();
       setView((v) => ({ ...v, reading: false }));
       if (!terminal.has(now.phase)) setPresence(wanted);
     }, !first.reading);
@@ -371,6 +387,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
     let streamed = false;
     let settle: ReturnType<typeof setTimeout> | undefined;
     setPresence("thinking");
+    if (isCut()) fromHere();
 
     const parse = (e: MessageEvent<string>): Record<string, unknown> => {
       try {
@@ -804,6 +821,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
     });
 
     return () => {
+      left = true;
       past.stop();
       source.close();
       if (settle) clearTimeout(settle);

@@ -29,6 +29,7 @@ import { useCards, useLiveCards, useTopic } from "@/lib/board";
 import { errorMessage, saidHere } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useAddress } from "@/lib/address";
+import { useOfflineCopy } from "@/lib/offline/ready";
 import { useSeen } from "@/lib/seen";
 import { useGrowSmoothly } from "@/lib/growSmoothly";
 import { takeFragment } from "@/lib/fragment";
@@ -104,6 +105,7 @@ export function Presence({ opening }: { opening?: string }) {
   const locale = useLocale();
   const me = useMe();
   const setup = useSetupStatus();
+  useOfflineCopy({ signedIn: !!me.data, locale });
   useAddress();
   useSeen();
   const presence = useUi((s) => s.presence);

@@ -1,23 +1,24 @@
 "use client";
 
 import { Button, Loader, Modal } from "@mantine/core";
-import { IconRefresh } from "@tabler/icons-react";
+import { IconRefresh, IconWifiOff } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { shownOf, useInstanceState, type Maintenance } from "@/lib/instanceState";
+import { useOffline } from "@/lib/offline/device";
+import { dropShell } from "@/lib/offline/shell";
+import { useOnline } from "@/lib/online";
+import { writing } from "@/lib/writing";
 
 const KINDS = ["update", "restart", "reboot"] as const;
 
 const kindOf = (m: Maintenance | null | undefined) => KINDS.find((k) => k === m?.kind) ?? "restart";
 
-/** Something typed that a new page would lose. The message box keeps its own text. */
-function writing(): boolean {
-  if (document.querySelector("[data-holds-files]")) return true;
-  const fields = document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-    "[role=dialog] input:not([type=checkbox], [type=radio]), [role=dialog] textarea, [role=dialog] [contenteditable=true]",
-  );
-  return [...fields].some((f) => !f.readOnly && (f.value ?? f.textContent ?? "").trim() !== "");
+/** The page of the new version: the one this device kept to open by itself is of the version before. */
+async function reload() {
+  await dropShell();
+  window.location.reload();
 }
 
 /**
@@ -26,6 +27,9 @@ function writing(): boolean {
  */
 export function ServerState() {
   const t = useTranslations("maintenance");
+  const format = useFormatter();
+  const online = useOnline();
+  const since = useOffline((s) => s.since);
   const qc = useQueryClient();
   const state = useInstanceState().data;
   const shown = state ? shownOf(state) : "nothing";
@@ -48,7 +52,7 @@ export function ServerState() {
       );
       if (left || !page?.ok) return;
       if (writing()) setKept(true);
-      else window.location.reload();
+      else void reload();
     };
     void renew();
     const again = setInterval(() => void renew(), 3_000);
@@ -63,6 +67,12 @@ export function ServerState() {
   const line =
     shown === "finishing"
       ? t(`${kind}.soon`, { version })
+      : since !== null
+        ? t(online ? "silentKept" : "offlineKept", {
+            when: format.dateTime(since, { dateStyle: "medium", timeStyle: "short" }),
+          })
+        : !online
+          ? t("offline")
       : shown === "silent"
         ? t("silent")
         : shown === "renewed" && kept
@@ -80,12 +90,14 @@ export function ServerState() {
         >
           {shown === "renewed" ? (
             <IconRefresh size={18} className="shrink-0 text-accent" aria-hidden="true" />
+          ) : !online ? (
+            <IconWifiOff size={18} className="shrink-0 text-muted" aria-hidden="true" />
           ) : (
             <Loader size={18} className="shrink-0" aria-hidden="true" />
           )}
           <span className="min-w-0 flex-1">{line}</span>
           {shown === "renewed" && (
-            <Button size="xs" onClick={() => window.location.reload()}>
+            <Button size="xs" onClick={() => void reload()}>
               {t("reload")}
             </Button>
           )}
