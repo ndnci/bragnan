@@ -33,8 +33,13 @@ function Progress({ check }: { check: Check }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   if (check.state === "listing" || check.state === "done") return null;
+  const doing = t(`doing.${check.state}`);
   return (
     <section className="checked" data-testid="checked" data-state={check.state}>
+      {/* Read aloud when it changes: what is inside of a button is not. */}
+      <span className="sr-only" role="status">
+        {doing}
+      </span>
       <UnstyledButton
         className="work-log-head checked-head"
         aria-expanded={open}
@@ -42,9 +47,7 @@ function Progress({ check }: { check: Check }) {
         onClick={() => setOpen(!open)}
       >
         <IconShieldCheck size={15} stroke={1.8} aria-hidden="true" />
-        <span role="status">
-          <span data-live>{t(`doing.${check.state}`)}</span>
-        </span>
+        <span data-live>{doing}</span>
         <IconChevronDown size={15} stroke={1.8} aria-hidden="true" />
       </UnstyledButton>
       <div id={id} hidden={!open} className="w-full">

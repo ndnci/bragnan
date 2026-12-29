@@ -59,6 +59,10 @@ const shared: Event[] = [
 
 const STATES: Record<string, Event[]> = {
   "a request at work": [...working, ...shared],
+  "an answer being checked": [
+    ...working,
+    ["run.check", { state: "checking", points: [{ text: "Four days.", holds: null }], corrections: 0 }],
+  ],
   "an answer": [...working, ...shared, answer("Pack light shoes and a rain jacket."), succeeded],
   "a request at a limit": [
     ...working,
