@@ -14,8 +14,8 @@ use tauri::{
 };
 
 use crate::desk::{Desk, held, host};
-use crate::texts::text;
-use crate::{notes, phrase};
+use crate::texts::{TEXTS, text};
+use crate::{here, notes, phrase};
 
 pub const HOME: &str = "home";
 /// The app's own page, shown until the window has its session.
@@ -182,6 +182,17 @@ impl From<anyhow::Error> for Failed {
     }
 }
 
+/// Why the waiting page stays: it can ask nothing of this side, so that it is told.
+fn waiting_words() -> String {
+    let words = serde_json::Value::from(text("here.starting"));
+    let locale = serde_json::Value::from(TEXTS.locale);
+    let dir = if TEXTS.locale == "ar" { "rtl" } else { "ltr" };
+    format!(
+        "document.documentElement.lang = {locale}; document.documentElement.dir = '{dir}'; \
+         document.querySelector('[role=status]').textContent = {words};"
+    )
+}
+
 /// Gives the window its session, then sends it to `path`.
 async fn enter(
     app: &AppHandle,
@@ -191,6 +202,12 @@ async fn enter(
     path: Option<&str>,
 ) -> Result<()> {
     let desk = app.state::<Desk>();
+    let there = || of_instance(app, id).is_some();
+    here::awaited(app, base, there).await;
+    if !there() {
+        // Closed while it was starting: nothing went wrong.
+        return Ok(());
+    }
     held(&desk.entered).insert(id.to_owned(), Instant::now());
     match session(&desk, id, base).await {
         Ok(cookies) => {
@@ -214,6 +231,7 @@ pub async fn open(app: &AppHandle, id: &str, path: Option<&str>) -> Result<()> {
     let base = Url::parse(&desk.store(id)?.load()?.url).context("not an address")?;
     *held(&desk.fresh) = None;
     desk.change(|o| o.last = Some(id.to_owned())).ok();
+    here::wanted(app, &base);
     if let Some(window) = of_instance(app, id) {
         if let Some(path) = path {
             tell(&window, &serde_json::json!({ "open": path }));
@@ -223,7 +241,8 @@ pub async fn open(app: &AppHandle, id: &str, path: Option<&str>) -> Result<()> {
     let window = build(app, id, &base, true)?;
     if let Err(e) = enter(app, id, &window, &base, path).await {
         window.destroy().ok();
-        return Err(e);
+        // The app's own window says that it is off, and puts it on: no address nor connection to check.
+        return if here::off(app, &base) { home(app) } else { Err(e) };
     }
     if let Some(home) = app.get_webview_window(HOME) {
         home.close().ok();
@@ -341,6 +360,11 @@ fn build(app: &AppHandle, id: &str, base: &Url, shown: bool) -> Result<WebviewWi
                     again(&window, &id, &base, page.url());
                 } else if page.event() == PageLoadEvent::Finished && page.url().origin() == base.origin() {
                     tell_about(&window, &id);
+                } else if page.event() == PageLoadEvent::Finished
+                    && page.url().path().trim_start_matches('/') == WAITING
+                    && here::starting(window.app_handle(), &base)
+                {
+                    window.eval(waiting_words()).ok();
                 }
             }
         });
@@ -490,6 +514,13 @@ mod tests {
         ] {
             assert!(!stays(&base, &url(other)), "{other}");
         }
+    }
+
+    #[test]
+    fn the_waiting_page_has_a_place_for_its_words() {
+        let page = include_str!("../../waiting.html");
+        assert!(page.contains("role=\"status\""));
+        assert!(waiting_words().contains(&text("here.starting")));
     }
 
     #[test]

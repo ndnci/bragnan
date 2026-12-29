@@ -20,7 +20,7 @@ use std::time::{Duration, Instant};
 use anyhow::Context as _;
 use bragnan_paired::store::private;
 use serde::{Deserialize, Serialize};
-use tauri::{AppHandle, Manager as _};
+use tauri::{AppHandle, Manager as _, Url};
 use tauri_plugin_autostart::ManagerExt as _;
 
 use crate::desk::{Desk, held};
@@ -272,6 +272,16 @@ impl Here {
 
     fn installed(&self) -> bool {
         matches!(held(&self.kept).stage, Stage::Installed { .. })
+    }
+
+    /// Whether this is the address of the Bragnan that is on this computer.
+    fn at(&self, base: &Url) -> bool {
+        let own = Url::parse(&address(held(&self.kept).port));
+        self.installed() && own.is_ok_and(|own| own.origin() == base.origin())
+    }
+
+    fn is(&self, base: &Url, now: &Now) -> bool {
+        self.at(base) && *held(&self.now) == *now
     }
 }
 
@@ -772,6 +782,29 @@ pub fn here_start(app: AppHandle) {
     }
 }
 
+/// Somebody opens it: one that is off is put on.
+pub fn wanted(app: &AppHandle, base: &Url) {
+    if off(app, base) {
+        start(app);
+    }
+}
+
+pub fn starting(app: &AppHandle, base: &Url) -> bool {
+    app.state::<Here>().is(base, &Now::Starting)
+}
+
+pub fn off(app: &AppHandle, base: &Url) -> bool {
+    app.state::<Here>().is(base, &Now::Stopped)
+}
+
+/// The Bragnan of this computer starts with the app, and answers a moment later: what opens it waits until it
+/// does, or until `start` gives up, as long as somebody still wants it. Any other one is not waited for.
+pub async fn awaited(app: &AppHandle, base: &Url, still: impl Fn() -> bool) {
+    while starting(app, base) && still() {
+        tokio::time::sleep(Duration::from_millis(500)).await;
+    }
+}
+
 /// Windows stops a Linux that no program uses: one that does nothing is kept there, as long as the app runs.
 fn hold(app: &AppHandle) {
     if SYSTEM != System::Windows {
@@ -1023,6 +1056,34 @@ mod tests {
         assert!(matches!(*held(&Here::new(folder.clone()).now), Now::Failed(_)));
         fs::write(folder.join("here.json"), "{").unwrap();
         assert_eq!(*held(&Here::new(folder.clone()).kept), Kept::default());
+        fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[test]
+    fn only_the_bragnan_of_this_computer_is_waited_for() {
+        let folder = std::env::temp_dir().join(format!("bragnan-desktop-own-{}", std::process::id()));
+        fs::remove_dir_all(&folder).ok();
+        let url = |text: &str| Url::parse(text).unwrap();
+        let here = Here::new(folder.clone());
+        here.keep(|k| k.port = 3001).unwrap();
+        assert!(
+            !here.at(&url("http://localhost:3001")),
+            "nothing is installed yet"
+        );
+        here.keep(|k| k.stage = Stage::Installed { account: true })
+            .unwrap();
+        // As the app finds it when it starts.
+        let again = Here::new(folder.clone());
+        assert!(again.is(&url("http://localhost:3001/"), &Now::Starting));
+        for other in [
+            "http://localhost:3000",
+            "https://localhost:3001",
+            "https://bragnan.example",
+        ] {
+            assert!(!again.is(&url(other), &Now::Starting), "{other}");
+        }
+        *held(&again.now) = Now::Running;
+        assert!(!again.is(&url("http://localhost:3001"), &Now::Starting));
         fs::remove_dir_all(&folder).unwrap();
     }
 

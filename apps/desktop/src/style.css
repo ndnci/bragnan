@@ -283,7 +283,18 @@ footer {
 .waiting {
   min-height: 100vh;
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+}
+.waiting p {
+  margin: 0;
+  max-width: 26rem;
+  padding: 0 24px;
+  color: var(--muted);
+  text-align: center;
+}
+.waiting p:not(:empty) {
+  margin-top: 20px;
 }
 .waiting img {
   animation: breathe 1.8s ease-in-out infinite;
