@@ -593,11 +593,17 @@
     "now": "Skicka nu",
     "choose": "Välj vad Bragnan får läsa",
     "privacyTitle": "Vad som lämnar den här telefonen",
-    "privacy": "En rad för varje dag, med summor och medelvärden: aldrig varje mätning, var du sprang, eller något annat. Det går till din egen Bragnan och ingen annanstans. Första gången, de senaste 30 dagarna.",
+    "privacy": "En rad för varje dag, med summor och medelvärden: aldrig varje mätning, var du sprang, eller något annat. Telefonen skickar det bara till din egen Bragnan. Första gången, de senaste 30 dagarna.",
     "readers": "Där läser bara en modell på ditt eget nätverk det. Du kan tillåta onlinemodeller på webben, i Min Bragnan. Det som kommer från en iPhone går aldrig till dem.",
     "there": "Vad din Bragnan har",
     "none": "Inget än.",
     "deleteBody": "Det lämnar din Bragnan för gott, och den här telefonen slutar skicka. Din telefon behåller sin egen."
+  },
+  "privacy": {
+    "title": "Integritet",
+    "intro": "Det du skriver och bifogar i den här appen skickas till den Bragnan du har parat ihop den med. Appen har varken reklam eller analysverktyg.",
+    "others": "Aviseringar går via Expo och sedan Apple eller Google, utan vad de handlar om. Telefonens taligenkänning kan skicka din röst till Apple eller Google.",
+    "policy": "Läs integritetspolicyn"
   },
   "glance": {
     "ask": "Fråga Bragnan",

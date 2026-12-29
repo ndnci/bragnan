@@ -593,11 +593,17 @@
     "now": "Send nu",
     "choose": "Vælg, hvad Bragnan må læse",
     "privacyTitle": "Hvad forlader denne telefon",
-    "privacy": "Én linje for hver dag med summer og gennemsnit: aldrig hver enkelt måling, hvor du løb, eller noget andet. Det går til din egen Bragnan og ingen andre steder. Første gang, de sidste 30 dage.",
+    "privacy": "Én linje for hver dag med summer og gennemsnit: aldrig hver enkelt måling, hvor du løb, eller noget andet. Telefonen sender det kun til din egen Bragnan. Første gang, de sidste 30 dage.",
     "readers": "Der læser kun en model på dit eget netværk det. Du kan tillade online-modeller på nettet i Min Bragnan. Hvad der kommer fra en iPhone, går aldrig til dem.",
     "there": "Hvad din Bragnan har",
     "none": "Intet endnu.",
     "deleteBody": "Det forlader din Bragnan for altid, og denne telefon stopper med at sende. Din telefon beholder sine egne data."
+  },
+  "privacy": {
+    "title": "Privatliv",
+    "intro": "Det, du skriver og vedhæfter i denne app, sendes til den Bragnan, du har parret den med. Appen har ingen reklamer og ingen analyseværktøjer.",
+    "others": "Notifikationer går gennem Expo og derefter Apple eller Google, uden hvad de handler om. Telefonens talegenkendelse kan sende din stemme til Apple eller Google.",
+    "policy": "Læs privatlivspolitikken"
   },
   "glance": {
     "ask": "Spørg Bragnan",
