@@ -49,7 +49,7 @@ starts with your session, and **Quit Bragnan** turns both off, after telling you
 
 The window **Connections and options** then has **Bragnan on this computer**:
 
-- **Open it in my browser**, if you prefer it to the window of the app. Its address, `http://localhost:27246`, opens on this computer only: nothing of it goes
+- **Open it in my browser**, if you prefer it to the window of the app. Its address, `http://localhost:4242`, opens on this computer only: nothing of it goes
   through the internet. If another program uses that number, the app takes the next free one.
 - **Open it on my phone** gives it an address that your own devices reach, with [Tailscale](../operations/way-in.md). You need a Tailscale account, and its app
   on your phone and on this computer.

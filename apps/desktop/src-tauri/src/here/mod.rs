@@ -31,8 +31,8 @@ use installer::Line;
 
 /// Where the installer puts Bragnan, in its own Linux or in this one.
 const FOLDER: &str = "/opt/bragnan";
-/// The first letters of Bragnan on the keys of a phone. 3000 is what many programs take.
-const PORT: u16 = 27246;
+/// Short, and easy to remember. 3000 is what many programs take.
+const PORT: u16 = 4242;
 const GB: u64 = 1 << 30;
 /// What Bragnan needs free, in GB.
 const LEAST_FREE: u64 = 15;
@@ -1197,7 +1197,7 @@ mod tests {
     fn one_that_was_removed_can_come_back() {
         let kept = Kept {
             stage: Stage::Installed { account: true },
-            port: 27250,
+            port: 4246,
             outside: Some("https://a.example".to_owned()),
             ..Kept::default()
         };
@@ -1206,7 +1206,7 @@ mod tests {
         assert!(removed.own(), "its data is still in /opt/bragnan");
         assert_eq!(
             (removed.port, removed.outside, removed.stage),
-            (27250, None, Stage::None)
+            (4246, None, Stage::None)
         );
         assert_eq!(kept.removed(System::Windows), Kept::default());
     }
