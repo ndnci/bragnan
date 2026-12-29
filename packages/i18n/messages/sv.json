@@ -1915,7 +1915,12 @@
       "not_statement": "Denna fil är inte ett bankutdrag som Bragnan kan läsa.",
       "no_lines": "Ingen rad förstods i denna fil.",
       "no_key": "Nyckeln kan inte längre läsas från valvet.",
-      "empty_key": "Detta objekt innehåller ingen nyckel."
+      "empty_key": "Detta objekt innehåller ingen nyckel.",
+      "browser_not_driven": "Du har inte längre kontroll över sidan. Ta över den igen och försök sedan en gång till.",
+      "browser_file": "Den här filen är tom eller kom inte fram hel. Välj den igen.",
+      "browser_too_large": "Filerna som ges till en webbläsare får tillsammans ta högst {$browserFilesGb} GB.",
+      "browser_no_room": "Den här servern har inte plats kvar för den här filen. Frigör lite utrymme och försök sedan igen.",
+      "browser_over": "Sidan ber inte längre om en fil. Tryck på dess knapp igen."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -9580,9 +9585,29 @@
     "surface": "Webbsida: klicka på bilden, skriv med tangentbordet",
     "picture": "Bild av sidan ”{title}”",
     "type": "Skriv på sidan",
-    "typeHint": "Går till det valda fältet på sidan. Döljs när du skriver.",
+    "typeHint": "Går till fältet som är valt på sidan. Döljs medan du skriver. Du kan även klistra in på själva sidan.",
     "send": "Skicka",
-    "privacy": "Det du skriver går endast till sidan och sparas inte. Lösenord förblir dolda för din assistent."
+    "privacy": "Det du skriver går endast till sidan och sparas inte. Lösenord förblir dolda för din assistent.",
+    "files": {
+      "asks": "{site} ber om {multiple, select, true {filer} other {en fil}}",
+      "where": "Det du väljer går till {site} och ingen annanstans.",
+      "device": "Välj på den här enheten",
+      "deviceHint": "Du kan också släppa eller klistra in {multiple, select, true {filer} other {en fil}} på sidan.",
+      "stored": "Eller från dina Filer",
+      "storedPlaceholder": "Sök i dina Filer",
+      "none": "Ingen fil har det här namnet.",
+      "give": "Ge till sidan",
+      "cancel": "Ge ingenting",
+      "sending": "Skickar {name}…",
+      "progress": "{percent} skickat",
+      "given": "Givet till {site}. Kontrollera på sidan att det finns där.",
+      "limits": "Högst {$browserFilesGb} GB och {$browserFilesAtOnce} filer åt gången.",
+      "one": "Sidan tar en fil åt gången.",
+      "tooMany": "Högst {$browserFilesAtOnce} filer åt gången.",
+      "empty": "En av dessa är tom eller är en mapp. Välj filer.",
+      "folder": "Den här sidan vill ha en hel mapp, vilken inte kan ges här. Leta på sidan efter ett sätt att välja filer i stället.",
+      "notAsked": "Sidan ber inte om en fil ännu. Tryck på dess knapp för att lägga till en fil först."
+    }
   },
   "sight": {
     "title": "Vad din assistent såg av din skärm",

@@ -94,18 +94,18 @@ fn state_of(row: Option<&BrowserSession>, (pictures, first_picture): (i64, Optio
     }
 }
 
-async fn row(state: &AppState, scope: Scope, id: Uuid) -> Result<Option<BrowserSession>, Error> {
+pub(super) async fn row(state: &AppState, scope: Scope, id: Uuid) -> Result<Option<BrowserSession>, Error> {
     let mut tx = state.db.scoped(scope).await?;
     // Authorize first (RLS): unknown and foreign runs are both 404.
     bragnan_agent::runs::get(&mut tx, id).await?;
     sessions::get(&mut tx, id).await
 }
 
-fn no_browser() -> Error {
+pub(super) fn no_browser() -> Error {
     Error::new(ErrorKind::NotFound, "This request has no browser open.")
 }
 
-fn session_of(state: &AppState, row: &BrowserSession) -> Result<SandboxSession, Error> {
+pub(super) fn session_of(state: &AppState, row: &BrowserSession) -> Result<SandboxSession, Error> {
     state
         .sandbox
         .as_ref()
@@ -157,8 +157,8 @@ pub struct FramesQuery {
 }
 
 /// Pictures of the page as Server-Sent Events: `frame` (a JPEG in Base64 with the page's address
-/// and title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`) and
-/// `end` when the browser is gone.
+/// and title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`), `files` (what the page
+/// asks files for while the person drives it, or `null` once it no longer does) and `end` when the browser is gone.
 #[utoipa::path(get, operation_id = "streamRunBrowser", path = "/api/v1/runs/{id}/browser/frames", tag = "runs",
     params(("id" = Uuid, Path), ("glance" = Option<bool>, Query, description = "A picture every two seconds at most, and the browser is not kept open for it.")),
     responses((status = 200, description = "text/event-stream of pictures of the page", content_type = "text/event-stream"),
@@ -175,6 +175,7 @@ pub async fn frames(
     let mut session = session_of(&state, &first)?;
     let stream = async_stream::stream! {
         let mut seq: i64 = -1;
+        let mut asks = serde_json::Value::Null;
         let mut current = first;
         let mut last_state = tokio::time::Instant::now();
         let mut last_touch = tokio::time::Instant::now();
@@ -215,6 +216,12 @@ pub async fn frames(
             }
             match sessions::command(&session, "frame", json!({ "after": seq }), Duration::from_secs(5)).await {
                 Ok(v) => {
+                    if v["files"] != asks {
+                        asks = v["files"].clone();
+                        if let Ok(ev) = Event::default().event("files").json_data(&asks) {
+                            yield Ok(ev);
+                        }
+                    }
                     if v["changed"].as_bool() == Some(true) {
                         seq = v["seq"].as_i64().unwrap_or(seq);
                         let f = FrameDto {
@@ -257,7 +264,13 @@ pub struct ControlRequest {
     pub take: bool,
 }
 
-async fn record(state: &AppState, ctx: &AuthContext, id: Uuid, action: &str) -> Result<(), Error> {
+pub(super) async fn record(
+    state: &AppState,
+    ctx: &AuthContext,
+    id: Uuid,
+    action: &str,
+    metadata: serde_json::Value,
+) -> Result<(), Error> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     audit(
         &mut tx,
@@ -267,7 +280,7 @@ async fn record(state: &AppState, ctx: &AuthContext, id: Uuid, action: &str) -> 
             actor_id: Some(ctx.user_id),
             target_type: Some("run"),
             target_id: Some(id.to_string()),
-            metadata: json!({}),
+            metadata,
             ..AuditEntry::new(action, "success")
         },
     )
@@ -309,6 +322,7 @@ pub async fn control(
         } else {
             "browser.control.returned"
         },
+        json!({}),
     )
     .await?;
     Ok(Json(state_of(Some(&updated), (0, None))))
@@ -329,8 +343,8 @@ pub struct BrowserInput {
     /// A key name such as `Enter`, `Tab` or `Control+A`.
     #[schema(max_length = 40)]
     pub key: Option<String>,
-    /// Text typed as is (at most 1000 characters).
-    #[schema(max_length = 1000)]
+    /// Text typed or pasted as is (at most 20,000 characters).
+    #[schema(max_length = 20_000)]
     pub text: Option<String>,
 }
 
@@ -338,6 +352,40 @@ pub struct BrowserInput {
 pub struct BrowserInputResult {
     pub url: String,
     pub title: String,
+}
+
+impl BrowserInputResult {
+    pub(super) fn of(v: &serde_json::Value) -> Self {
+        Self {
+            url: v["url"].as_str().unwrap_or_default().into(),
+            title: v["title"].as_str().unwrap_or_default().into(),
+        }
+    }
+}
+
+/// The page is not theirs now: never taken, or given back by itself after ten minutes without them.
+pub(super) fn not_driven() -> Error {
+    Error::conflict("control", "browser_not_driven", "Take control of the page first.")
+}
+
+/// What the person is told when the driver did not do what they asked.
+pub(super) async fn refused(state: &AppState, scope: Scope, id: Uuid, e: DriverError) -> Error {
+    match e {
+        DriverError::Gone => {
+            forget(state, scope, id).await;
+            no_browser()
+        }
+        DriverError::Refused { message, reason } => match reason.as_str() {
+            "invalid_file" => Error::conflict("file", "browser_file", message),
+            "invalid_too_large" => Error::conflict("file", "browser_too_large", message),
+            "invalid_no_room" => Error::conflict("file", "browser_no_room", message),
+            "invalid_over" => Error::conflict("file", "browser_over", message),
+            r if r.starts_with("invalid") => Error::new(ErrorKind::Validation, message),
+            _ => Error::new(ErrorKind::Unavailable, message),
+        },
+        DriverError::Timeout => Error::new(ErrorKind::Unavailable, "The page did not answer in time."),
+        DriverError::Unavailable(e) => e,
+    }
 }
 
 /// Sends the person's input to the page; only while they hold control (which it extends).
@@ -353,7 +401,7 @@ pub async fn input(
     let scope = ctx.scope();
     let current = row(&state, scope, id).await?.ok_or_else(no_browser)?;
     if current.control(OffsetDateTime::now_utc()) != Control::Person {
-        return Err(Error::new(ErrorKind::Conflict, "Take control of the page first.").into());
+        return Err(not_driven().into());
     }
     let session = session_of(&state, &current)?;
     {
@@ -366,22 +414,8 @@ pub async fn input(
         "key": req.key, "text": req.text,
     });
     match sessions::command(&session, "input", params, Duration::from_secs(20)).await {
-        Ok(v) => Ok(Json(BrowserInputResult {
-            url: v["url"].as_str().unwrap_or_default().into(),
-            title: v["title"].as_str().unwrap_or_default().into(),
-        })),
-        Err(DriverError::Gone) => {
-            forget(&state, scope, id).await;
-            Err(no_browser().into())
-        }
-        Err(DriverError::Refused { message, reason }) if reason.starts_with("invalid") => {
-            Err(Error::new(ErrorKind::Validation, message).into())
-        }
-        Err(DriverError::Refused { message, .. }) => Err(Error::new(ErrorKind::Unavailable, message).into()),
-        Err(DriverError::Timeout) => {
-            Err(Error::new(ErrorKind::Unavailable, "The page did not answer in time.").into())
-        }
-        Err(DriverError::Unavailable(e)) => Err(e.into()),
+        Ok(v) => Ok(Json(BrowserInputResult::of(&v))),
+        Err(e) => Err(refused(&state, scope, id, e).await.into()),
     }
 }
 

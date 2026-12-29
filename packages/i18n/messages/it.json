@@ -1915,7 +1915,12 @@
       "not_statement": "Questo file non è un estratto conto che Bragnan possa leggere.",
       "no_lines": "Nessuna riga è stata compresa in questo file.",
       "no_key": "La chiave non può più essere letta dalla cassaforte.",
-      "empty_key": "Questo elemento non contiene alcuna chiave."
+      "empty_key": "Questo elemento non contiene alcuna chiave.",
+      "browser_not_driven": "Non hai più il controllo della pagina. Riprendilo, poi riprova.",
+      "browser_file": "Questo file è vuoto o non è arrivato integro. Sceglilo di nuovo.",
+      "browser_too_large": "I file forniti a un browser occupano al massimo {$browserFilesGb} GB in totale.",
+      "browser_no_room": "Questo server non ha più spazio per questo file. Libera un po' di spazio, poi riprova.",
+      "browser_over": "La pagina non chiede più un file. Premi di nuovo il suo pulsante."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -9580,9 +9585,29 @@
     "surface": "Pagina web: clicca sull’immagine, scrivi con la tastiera",
     "picture": "Immagine della pagina «{title}»",
     "type": "Scrivi nella pagina",
-    "typeHint": "Va nel campo selezionato sulla pagina. Nascosto mentre scrivi.",
+    "typeHint": "Va al campo selezionato nella pagina. Si nasconde mentre digiti. Puoi anche incollare direttamente nella pagina.",
     "send": "Invia",
-    "privacy": "Ciò che scrivi va solo alla pagina e non viene salvato. Le password restano nascoste al tuo assistente."
+    "privacy": "Ciò che scrivi va solo alla pagina e non viene salvato. Le password restano nascoste al tuo assistente.",
+    "files": {
+      "asks": "{site} chiede {multiple, select, true {dei file} other {un file}}",
+      "where": "Ciò che scegli va a {site}, e da nessun'altra parte.",
+      "device": "Scegli su questo dispositivo",
+      "deviceHint": "Puoi anche trascinare o incollare {multiple, select, true {dei file} other {un file}} sulla pagina.",
+      "stored": "Oppure dai tuoi File",
+      "storedPlaceholder": "Cerca nei tuoi File",
+      "none": "Nessun file ha questo nome.",
+      "give": "Dai alla pagina",
+      "cancel": "Non dare nulla",
+      "sending": "Invio di {name}…",
+      "progress": "{percent} inviato",
+      "given": "Dato a {site}. Controlla sulla pagina che sia presente.",
+      "limits": "Al massimo {$browserFilesGb} GB e {$browserFilesAtOnce} file alla volta.",
+      "one": "La pagina accetta un file alla volta.",
+      "tooMany": "Al massimo {$browserFilesAtOnce} file alla volta.",
+      "empty": "Uno di questi è vuoto o è una cartella. Scegli dei file.",
+      "folder": "Questa pagina vuole un'intera cartella, che non può essere fornita qui. Cerca sulla pagina un modo per scegliere dei file.",
+      "notAsked": "La pagina non chiede ancora un file. Premi il suo pulsante per aggiungere prima un file."
+    }
   },
   "sight": {
     "title": "Cosa ha visto il tuo assistente del tuo schermo",

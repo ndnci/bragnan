@@ -323,6 +323,11 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   they hold the control lock (audited, ten minutes from their last input); it is checked again by
   the driver, never logged or stored, and the tools refuse to act meanwhile. Handing the browser
   over is a critical tool, asked every time.
+- A file the person gives to a page (ADR-0242) is chosen by them, for the site the live view names: that of the frame that
+  asks, checked again when the file is given. The driver takes it only while the person drives, and only for the choice their
+  own press opened: a page cannot ask while the assistant drives. A stored file is read as the person (row-level security,
+  quarantine). It is on the disk of the browser's container, one gigabyte at most, never when less than two gigabytes would stay free, and
+  goes with it. The audit log has how many files were given, not their names.
 - A call that is joined (ADR-0222) has a browser session of its own, that lives as long as the call: no microphone, no camera, every permission
   refused, and only the buttons the rules name are clicked. The person approves each call and sees the name and the greeting, which say that it is an AI and for whom it
   comes; neither they nor the model change them. No sound is written anywhere: it is in the memory of the container until its words are known. The words

@@ -1915,7 +1915,12 @@
       "not_statement": "Diese Datei ist kein Kontoauszug, den Bragnan lesen kann.",
       "no_lines": "In dieser Datei wurde keine Zeile erkannt.",
       "no_key": "Der Schlüssel kann nicht mehr aus dem Tresor gelesen werden.",
-      "empty_key": "Dieses Element enthält keinen Schlüssel."
+      "empty_key": "Dieses Element enthält keinen Schlüssel.",
+      "browser_not_driven": "Du hast keine Kontrolle mehr über die Seite. Übernimm sie erneut und versuche es dann noch einmal.",
+      "browser_file": "Diese Datei ist leer oder nicht vollständig angekommen. Wähle sie erneut aus.",
+      "browser_too_large": "Die Dateien, die einem Browser übergeben werden, umfassen zusammen höchstens {$browserFilesGb} GB.",
+      "browser_no_room": "Auf diesem Server ist kein Platz mehr für diese Datei. Gib etwas Speicherplatz frei und versuche es dann erneut.",
+      "browser_over": "Die Seite fragt nicht mehr nach einer Datei. Drücke erneut auf ihre Schaltfläche."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -9580,9 +9585,29 @@
     "surface": "Webseite: auf das Bild klicken, mit der Tastatur tippen",
     "picture": "Bild der Seite „{title}“",
     "type": "In die Seite tippen",
-    "typeHint": "Geht in das auf der Seite ausgewählte Feld. Beim Tippen verborgen.",
+    "typeHint": "Wird in das auf der Seite ausgewählte Feld eingegeben. Beim Tippen ausgeblendet. Du kannst auch direkt in die Seite selbst einfügen.",
     "send": "Senden",
-    "privacy": "Was du tippst, geht nur an die Seite und wird nicht gespeichert. Passwörter bleiben vor deinem Assistenten verborgen."
+    "privacy": "Was du tippst, geht nur an die Seite und wird nicht gespeichert. Passwörter bleiben vor deinem Assistenten verborgen.",
+    "files": {
+      "asks": "{site} fragt nach {multiple, select, true {Dateien} other {einer Datei}}",
+      "where": "Was du auswählst, geht an {site} und an niemanden sonst.",
+      "device": "Auf diesem Gerät auswählen",
+      "deviceHint": "Du kannst {multiple, select, true {Dateien} other {eine Datei}} auch auf die Seite ziehen oder einfügen.",
+      "stored": "Oder aus deinen Dateien",
+      "storedPlaceholder": "Deine Dateien durchsuchen",
+      "none": "Keine Datei hat diesen Namen.",
+      "give": "An die Seite übergeben",
+      "cancel": "Nichts übergeben",
+      "sending": "{name} wird gesendet…",
+      "progress": "{percent} gesendet",
+      "given": "An {site} übergeben. Prüfe auf der Seite, ob sie dort ist.",
+      "limits": "Höchstens {$browserFilesGb} GB und {$browserFilesAtOnce} Dateien auf einmal.",
+      "one": "Die Seite nimmt jeweils nur eine Datei an.",
+      "tooMany": "Höchstens {$browserFilesAtOnce} Dateien auf einmal.",
+      "empty": "Eine davon ist leer oder ein Ordner. Wähle Dateien aus.",
+      "folder": "Diese Seite möchte einen ganzen Ordner, der hier nicht übergeben werden kann. Suche auf der Seite nach einer Möglichkeit, stattdessen Dateien auszuwählen.",
+      "notAsked": "Die Seite fragt noch nicht nach einer Datei. Drücke auf ihre Schaltfläche, um zuerst eine Datei hinzuzufügen."
+    }
   },
   "sight": {
     "title": "Was dein Assistent von deinem Bildschirm gesehen hat",

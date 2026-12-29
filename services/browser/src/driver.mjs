@@ -51,6 +51,7 @@ import {
 } from "./rules.mjs";
 import { decodeQr, isKeyCode } from "./qr.mjs";
 import { attend } from "./calls.mjs";
+import { Handed, MAX_AT_ONCE } from "./handed.mjs";
 import { listen, startSound, wav } from "./sound.mjs";
 
 const ACTION_TIMEOUT = 10_000;
@@ -113,6 +114,55 @@ let current = null;
 const downloads = [];
 /** The file being sent for an upload (ADR-0052), part by part, in memory only. */
 const uploadParts = new UploadParts();
+/** The files a person gives to a page while they drive it (ADR-0242), on the disk of this container. */
+const handed = new Handed(process.env.BROWSER_FILES || "/files");
+/**
+ * What a page asks files for, since a person pressed something in it: they choose them in the live view.
+ * @type {{ id: number, chooser: import("playwright-core").FileChooser, page: Page, host: string, multiple: boolean, folder: boolean, accept: string } | null}
+ */
+let choosing = null;
+let choices = 0;
+/** Whether the last thing done here was done by a person. */
+let byPerson = false;
+/** What the live view asks for: it says nothing of who drives. */
+const LOOKING = new Set(["frame", "ping", "call_state", "call_sound"]);
+/** What a person does while they drive. */
+const DRIVING = new Set(["input", "file_part", "files_give", "files_drop"]);
+
+/** The page opened the choice of a file. @param {Page} page @param {import("playwright-core").FileChooser} chooser */
+async function asksForFiles(page, chooser) {
+  // For the assistant, `upload` answers it itself.
+  if (!byPerson) return;
+  const field = chooser.element();
+  // The part of the page it is in: a file goes there, whatever the address above says.
+  const frame = await field.ownerFrame().catch(() => null);
+  const how = await field
+    .evaluate((e) => ({
+      accept: /** @type {HTMLInputElement} */ (e).accept ?? "",
+      folder: /** @type {HTMLInputElement} */ (e).webkitdirectory === true,
+    }))
+    .catch(() => ({ accept: "", folder: false }));
+  if (!byPerson || page.isClosed()) return;
+  choices += 1;
+  choosing = {
+    id: choices,
+    chooser,
+    page,
+    host: hostOf((frame ?? page.mainFrame()).url()) || hostOf(page.url()),
+    multiple: chooser.isMultiple(),
+    folder: how.folder,
+    accept: how.accept.slice(0, 500),
+  };
+}
+
+/** What the live view shows of it. */
+function asksNow() {
+  if (choosing?.page.isClosed()) choosing = null;
+  if (!choosing) return null;
+  const { id, host, multiple, folder, accept } = choosing;
+  return { id, host, multiple, folder, accept };
+}
+
 /** Card values filled in pages (ADR-0054): hidden from every read while the browser lives. */
 const cardValues = new Set();
 /** Of those, the ones that mean a payment is ready (number, code, expiry): while one is in a
@@ -199,6 +249,8 @@ function track(page) {
     const host = f === page.mainFrame() ? hostOf(f.url()) : "";
     if (host && visited.size < MAX_VISITED) visited.add(host);
   });
+  // Listened to in every page: no window of the system ever opens.
+  page.on("filechooser", (chooser) => void asksForFiles(page, chooser));
   page.on("close", () => {
     const i = tabs.indexOf(page);
     if (i >= 0) tabs.splice(i, 1);
@@ -1020,7 +1072,7 @@ const methods = {
   async frame(params) {
     const p = await page();
     const after = Number.isInteger(params.after) ? /** @type {number} */ (params.after) : -1;
-    const shown = await where(p);
+    const shown = { ...(await where(p)), files: asksNow() };
     if (!engine.draws) {
       // No picture: where it is, each time that changes.
       const at = `${shown.url} ${shown.title}`;
@@ -1044,6 +1096,8 @@ const methods = {
     needsPicture();
     const p = await page();
     const input = checkInput(params);
+    // They went on with the page instead: it asks again when they press it again.
+    if (input.kind !== "move") choosing = null;
     // The person is there: what the site asked for is being answered.
     asked.delete(hostOf(p.url()));
     switch (input.kind) {
@@ -1065,6 +1119,32 @@ const methods = {
         break;
     }
     return where(/** @type {Page} */ (current ?? p));
+  },
+  // A file for the page the person drives, part by part (ADR-0242).
+  async file_part(params) {
+    return handed.add(params);
+  },
+  async files_drop(params) {
+    if (Array.isArray(params.refs)) for (const ref of params.refs) await handed.drop(String(ref));
+    if (params.id === choosing?.id) choosing = null;
+    return {};
+  },
+  // They go where the person was told, and nowhere else.
+  async files_give(params) {
+    const asks = asksNow();
+    if (!asks || !choosing || params.id !== asks.id)
+      throw refusal("The page no longer asks for a file: press its button again.", "invalid_over");
+    const { chooser, page: at } = choosing;
+    const paths = handed.paths(params.refs);
+    if (paths.length > (asks.multiple ? MAX_AT_ONCE : 1))
+      throw refusal("The page takes one file at a time.", "invalid_file");
+    const frame = await chooser.element().ownerFrame();
+    if ((hostOf((frame ?? at.mainFrame()).url()) || hostOf(at.url())) !== asks.host)
+      throw refusal("The page is on another site now: no file was given.", "invalid_over");
+    choosing = null;
+    await chooser.setFiles(paths);
+    await settle(at);
+    return where(at);
   },
 };
 
@@ -1150,6 +1230,12 @@ async function handle(line) {
   if (!fn) {
     if (id !== undefined) send({ jsonrpc: "2.0", id, error: { code: -32601, message: "Unknown method." } });
     return;
+  }
+  const method = /** @type {string} */ (m.method);
+  if (DRIVING.has(method)) byPerson = true;
+  else if (!LOOKING.has(method)) {
+    byPerson = false;
+    choosing = null;
   }
   const params =
     m.params && typeof m.params === "object" ? /** @type {Record<string, unknown>} */ (m.params) : {};

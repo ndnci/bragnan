@@ -8924,6 +8924,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/browser/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sends a file from the person's device to the browser they drive, as the raw body. The page gets it with
+         *     `giveRunBrowserFiles`.
+         */
+        post: operations["sendRunBrowserFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/browser/files/drop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Leaves the page without an answer, and takes back what was sent for it. */
+        post: operations["dropRunBrowserFiles"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/browser/files/give": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Answers the page that asks for files with those that were sent. */
+        post: operations["giveRunBrowserFiles"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/browser/files/stored": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sends a file of the person's Files to the browser they drive. */
+        post: operations["sendRunBrowserStoredFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/browser/frames": {
         parameters: {
             query?: never;
@@ -8933,8 +9004,8 @@ export interface paths {
         };
         /**
          * Pictures of the page as Server-Sent Events: `frame` (a JPEG in Base64 with the page's address
-         *     and title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`) and
-         *     `end` when the browser is gone.
+         *     and title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`), `files` (what the page
+         *     asks files for while the person drives it, or `null` once it no longer does) and `end` when the browser is gone.
          */
         get: operations["streamRunBrowser"];
         put?: never;
@@ -13919,6 +13990,10 @@ export interface components {
          * @enum {string}
          */
         BriefSource: "calendar" | "tasks" | "reminders" | "mail" | "inbox";
+        BrowserFile: {
+            /** @description What it is called until it is given to the page. */
+            ref: string;
+        };
         /**
          * @description What the person does on the page: a click, a wheel turn, a key or text, at the coordinates of
          *     the picture (CSS pixels of the page's viewport).
@@ -13938,7 +14013,7 @@ export interface components {
             key?: string | null;
             /** @description `click`, `move`, `wheel`, `key` or `text`. */
             kind: string;
-            /** @description Text typed as is (at most 1000 characters). */
+            /** @description Text typed or pasted as is (at most 20,000 characters). */
             text?: string | null;
             /** Format: double */
             x?: number | null;
@@ -15667,6 +15742,14 @@ export interface components {
             kind: components["schemas"]["DriveKind"];
             label?: string;
         };
+        DropBrowserFiles: {
+            /**
+             * Format: int64
+             * @description The question of the page that gets no answer.
+             */
+            id?: number | null;
+            refs?: string[];
+        };
         DuplicatePair: {
             /** Format: uuid */
             a: string;
@@ -16412,6 +16495,14 @@ export interface components {
             /** @description Why not: a stable code. */
             error?: string | null;
             ok: boolean;
+        };
+        GiveBrowserFiles: {
+            /**
+             * Format: int64
+             * @description The question of the page they answer, from the `files` event of the pictures.
+             */
+            id: number;
+            refs: string[];
         };
         Goal: {
             /** Format: uuid */
@@ -22680,6 +22771,13 @@ export interface components {
              * @description Bytes of every version the caller uploaded (trash included).
              */
             used: number;
+        };
+        StoredBrowserFile: {
+            /**
+             * Format: uuid
+             * @description A file of the person's Files.
+             */
+            file_id: string;
         };
         Subject: {
             /**
@@ -47037,6 +47135,221 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sendRunBrowserFile: {
+        parameters: {
+            query: {
+                /** @description The name the page sees. */
+                name: string;
+                /** @description Its size in bytes. */
+                size: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserFile"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    dropRunBrowserFiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DropBrowserFiles"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    giveRunBrowserFiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GiveBrowserFiles"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserInputResult"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sendRunBrowserStoredFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoredBrowserFile"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowserFile"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

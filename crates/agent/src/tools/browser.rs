@@ -565,7 +565,8 @@ impl Shared {
         if d.size > MAX_UPLOAD {
             return Err(ToolError::Invalid(format!(
                 "“{}” is {}: the browser puts files of at most 10 MB into a page. Ask the person to do \
-                 this step (browser_handover).",
+                 this step (browser_handover): in the live view they can give the page a file of their Files or \
+                 of their device, 1 GB at most.",
                 d.name,
                 size_text(d.size)
             )));
@@ -1239,7 +1240,8 @@ static HANDOVER_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
          should do: signing in, a CAPTCHA, a bank's confirmation of a payment (3-D Secure, their \
          banking app), a choice that is theirs. Say in `reason` what \
          they should do: they read it beside the page while they do it. Several steps are a numbered \
-         list, one on each line. The request waits until they say they are done, then you get \
+         list, one on each line. They can also give the page a file themselves, from their device or their \
+         Files, 1 GB at most (a video, for example): say which button of the page asks for it. The request waits until they say they are done, then you get \
          the page as they left it. Open the page first with browser_open.",
         json!({
             "type": "object",
