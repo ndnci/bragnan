@@ -222,7 +222,7 @@ impl Tool for ShareProgress {
             .await?;
             tx.commit().await.map_err(db_err)?;
             let summary: String = text.chars().take(200).collect();
-            Ok(said("Shared with the user. Go on.", summary))
+            Ok(said("Shared with the user. Go on.", summary.into()))
         })
     }
 }

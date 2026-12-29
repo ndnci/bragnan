@@ -13,7 +13,6 @@
 //! further than what they approved runs once its test passed.
 //! What runs without the person cannot write programs: neither an automation nor a task left to the assistant.
 
-use crate::said::Said;
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
@@ -702,7 +701,7 @@ mod tests {
             language: "node".into(),
             code: "x".into(),
             sites: vec!["a.example".into()],
-            summary: said!("s"),
+            summary: "s".into(),
             wake_prompt: None,
             max_wakes_per_day: 0,
             permissions: json!([]),

@@ -284,7 +284,7 @@ mod tests {
             url: url.map(Into::into),
             pdf: pdf.map(Into::into),
             year: Some(2024),
-            summary: said!("What was measured"),
+            summary: "What was measured".into(),
             ..Paper::default()
         };
         let said = papers_text(

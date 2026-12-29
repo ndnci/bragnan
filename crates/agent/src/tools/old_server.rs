@@ -10,7 +10,6 @@
 //! What comes back is outside content: it never gives orders. Files that hold keys are not read, and what looks like
 //! one in an answer is taken out before the model sees it.
 
-use crate::said::Said;
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
