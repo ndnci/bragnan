@@ -566,6 +566,46 @@ test("the memory map", async () => {
   });
 });
 
+/** `phone-<name>`: the same account in the browser of a phone, as sharp as its screen. */
+test("on a phone", async ({ browser }) => {
+  test.setTimeout(5 * 60_000);
+  const computer = page;
+  const context = await browser.newContext({
+    storageState: await page.context().storageState(),
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+  });
+  page = await context.newPage();
+  try {
+    await shoot("phone-home", async () => {
+      await page.goto("/");
+      await page.getByRole("button", { name: "Open menu" }).click();
+      await expect(page.getByRole("menuitem").first()).toBeVisible();
+    });
+    const budget = await answered("budget", "/answer");
+    await shoot("phone-answer", async () => {
+      await page.goto(budget);
+      await expect(page.getByTestId("answer-full").getByRole("slider").first()).toBeVisible();
+    });
+    const plants = await answered("plants", "/answer");
+    await shoot("phone-document", async () => {
+      await page.goto(plants);
+      const order = page.getByTestId("answer-full").getByRole("table");
+      await expect(order).toBeVisible();
+      await order.evaluate((e) => e.scrollIntoView({ block: "center" }));
+    });
+    await shoot("phone-tasks", async () => {
+      await page.goto("/tasks");
+      await expect(page.getByRole("dialog").getByText("Renew the passport")).toBeVisible();
+    });
+  } finally {
+    page = computer;
+    await context.close();
+  }
+});
+
 test("skills it learned", async () => {
   test.skip(!recorded, "DEMO_DATA is not set");
   const path = "GET /api/v1/skills";
