@@ -361,7 +361,8 @@ test("at a limit, each way on says what it does", async ({ page }) => {
     ["Let requests go on by themselves", "up to 3 times"],
   ] as const) {
     await ways.getByRole("button", { name }).hover();
-    await expect(page.getByRole("tooltip")).toContainText(does);
+    // The one of the button before fades away meanwhile.
+    await expect(page.getByRole("tooltip").filter({ hasText: does })).toBeVisible();
   }
 });
 
