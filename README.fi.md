@@ -69,14 +69,14 @@ versio](docs/operations/install-count.md), ei muuta.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Katso video Bragnanista: pallo ja sen hologrammi toiminnassa, 30 sekuntia, äänellä" width="800"></a>
 </p>
 
-<!-- from a2811940f50b -->
+<!-- from 6485946b76ad -->
 ## Pika-aloitus
 
 **[Kokeile demoa](https://docs.bragnan.com/demo/)** ensin selaimessasi: oikea käyttöliittymä kuvitteellisilla tiedoilla, mitään ei tarvitse asentaa.
 
-**Etkö halua pyörittää palvelinta?** [Bragnan Cloud](https://www.bragnan.com) on tämän saman avoimen lähdekoodin ohjelmiston hallinnoitu isännöintipalvelu: asennettu, päivitetty ja varmuuskopioitu puolestasi. Itse ylläpitäminen pysyy ilmaisena ja täysin kattavana; mikään tässä tietovarastossa ei riipu isännöidystä palvelusta.
+**Etkö halua pyörittää palvelinta?** [Bragnan Cloud](https://www.bragnan.com) on tämän saman avoimen lähdekoodin ohjelmiston hallinnoitu hostingpalvelu: asennettuna, päivitettynä ja varmuuskopioituna puolestasi. Itse ylläpitäminen pysyy ilmaisena ja täydellisenä; mikään tässä repositoriossa ei riipu hostingpalvelusta.
 
-**Kokeile yhdellä komennolla** Dockerilla millä tahansa koneella: PostgreSQL, API, worker ja web-sovellus yhdessä kontissa, kaikki yhdessä taltiossa.
+**Kokeile yhdellä komennolla**, Dockerilla millä tahansa koneella: PostgreSQL, API, worker ja verkkosovellus yhdessä kontissa, kaikki yhdessä taltiossa.
 
 ```sh
 docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
@@ -85,7 +85,7 @@ docker exec -it bragnan bragnan admin create --email you@example.org --name "You
 
 Avaa sitten `http://localhost:3000`. Katso [Kaikki yhdessä kontissa](docs/operations/all-in-one.md).
 
-**Omalla tietokoneellasi** ilman vuokrattavaa palvelinta: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) tai [Linux](docs/operations/install-linux.md).
+**Omalla tietokoneellasi**, ilman vuokrattavaa palvelinta ja ilman että sinun tarvitsee kirjoittaa komentoa: [tietokonesovellus](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) asentaa sen. Tai käsin: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) tai [Linux](docs/operations/install-linux.md).
 
 **Palvelimella, omalla verkkotunnuksellasi ja HTTPS:llä:**
 
@@ -101,21 +101,21 @@ Sama asennusohjelma suoraan GitHubin uusimmasta julkaisusta:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com ohjaa vain kyseiseen tiedostoon, ja asennusohjelma tarkistaa itsensä julkaisun `SHA256SUMS`-tiedostoa vasten kummassakin tapauksessa.
+get.bragnan.com vain ohjaa siihen tiedostoon, ja asennusohjelma tarkistaa itsensä julkaisun `SHA256SUMS`-tiedostoa vasten kummassakin tapauksessa.
 </details>
 
-Asennusohjelma kysyy verkkotunnuksen, tarkistaa koneen, tarjoaa asentaa Dockerin, jos se puuttuu, asentaa sen koneella jo pyörivien palveluiden rinnalle, hankkii sertifikaatin, luo ensimmäisen ylläpitäjän ja lopuksi näyttää osoitteen, jonka avaat. Haluatko tarkistaa ennen suorittamista? [Asennusopas](https://docs.bragnan.com/operations/install) näyttää, miten skripti ja sen allekirjoitus tarkistetaan ensin, sekä kaikki valinnat (`check` vain katsoo; `--dry-run` näyttää, mitä se tekisi).
+Asennusohjelma kysyy verkkotunnuksen, tarkistaa koneen, tarjoaa Dockerin asentamista, jos se puuttuu, asentaa ohjelmiston siellä jo pyörivän rinnalle, hankkii sertifikaatin, luo ensimmäisen ylläpitäjän ja kertoo lopuksi avattavan osoitteen. Haluatko tarkistaa ennen ajoa? [Asennusopas](https://docs.bragnan.com/operations/install) näyttää, miten skripti ja sen allekirjoitus tarkistetaan ensin, ja kaikki valinnat (`check` vain katsoo; `--dry-run` näyttää, mitä se tekisi).
 
 | | Yksi kontti | Asennusohjelma |
 |---|---|---|
 | Vaatii | minkä tahansa konttimoottorin | Linux, Docker ja Compose (tarjotaan) |
 | HTTPS | oma välityspalvelin tai alusta | Caddy tai oma välityspalvelin |
-| Koodin hiekkalaatikko, selain, ääni | ei | kyllä |
-| Palvelut kovennettu yksitellen | ei | kyllä |
+| Koodihiekkalaatikko, selain, ääni | ei | kyllä |
+| Palvelut kovennettu yksi kerrallaan | ei | kyllä |
 
-Mallit **Coolifylle**, **Dokploylle** ja **OpenShipille** löytyvät polusta [`deploy/platforms`](deploy/platforms): katso [alustojen opas](docs/operations/platforms.md).
+Mallit alustoille **Coolify**, **Dokploy** ja **OpenShip** ovat kansiossa [`deploy/platforms`](deploy/platforms): katso [alustaoppaasta](docs/operations/platforms.md).
 
-Lepotilassa neljä palvelua käyttää yhdessä noin 150 MiB muistia; katso mittaukset lepotilassa ja kuormituksessa [Resurssien käyttö](docs/operations/resources.md)-sivulta.
+Lepotilassa neljä palvelua käyttää yhdessä noin 150 MiB muistia; katso mittaukset [Resurssien käyttö](docs/operations/resources.md) -sivulta lepotilassa ja kuormituksessa.
 
 <!-- from a79f434873e9 -->
 ## Siirtyminen toisesta avustajasta

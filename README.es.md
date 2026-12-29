@@ -69,15 +69,15 @@ versión](docs/operations/install-count.md), nada más.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Mira el vídeo de Bragnan: la esfera y su holograma en funcionamiento, 30 segundos, con sonido" width="800"></a>
 </p>
 
-<!-- from a2811940f50b -->
+<!-- from 6485946b76ad -->
 ## Inicio rápido
 
 **[Prueba la demo](https://docs.bragnan.com/demo/)** primero, en tu navegador: la interfaz real con
-datos ficticios, sin instalar nada.
+datos ficticios, sin nada que instalar.
 
-**¿Prefieres no tener que ejecutar un servidor?** [Bragnan Cloud](https://www.bragnan.com) es el alojamiento gestionado de este
-mismo software de código abierto: se instala, se actualiza y se le hacen copias de seguridad para ti. El autoalojamiento sigue siendo gratuito y
-completo; nada de este repositorio depende del servicio alojado.
+**¿Prefieres no ejecutar un servidor?** [Bragnan Cloud](https://www.bragnan.com) es el alojamiento gestionado de este
+mismo software de código abierto: instalado, actualizado y con copias de seguridad incluidas. El autoalojamiento sigue siendo gratuito y
+completo; nada en este repositorio depende del servicio alojado.
 
 **Pruébalo con un solo comando**, con Docker en cualquier máquina: PostgreSQL, la API, el worker y la
 app web en un contenedor, todo en un volumen.
@@ -87,9 +87,9 @@ docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v 
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-Después abre `http://localhost:3000`. Consulta [Todo en un contenedor](docs/operations/all-in-one.md).
+Luego abre `http://localhost:3000`. Consulta [Todo en un contenedor](docs/operations/all-in-one.md).
 
-**En tu propio ordenador**, sin alquilar ningún servidor: [Windows](docs/operations/install-windows.md),
+**En tu propio ordenador**, sin servidor que alquilar y sin comandos que escribir: [la app para ordenadores](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) lo instala. O a mano: [Windows](docs/operations/install-windows.md),
 [Mac](docs/operations/install-mac.md) o [Linux](docs/operations/install-linux.md).
 
 **En un servidor, con tu dominio y HTTPS:**
@@ -106,14 +106,14 @@ El mismo instalador, directamente desde la última versión publicada en GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com solo redirige a ese archivo, y el instalador se comprueba en cualquier caso con el
-`SHA256SUMS` de la versión.
+get.bragnan.com solo redirige a ese archivo, y el instalador se verifica con el
+`SHA256SUMS` de la versión en cualquiera de los dos casos.
 </details>
 
 El instalador pide el dominio, comprueba la máquina, ofrece instalar Docker si falta,
 se instala junto a lo que ya se esté ejecutando allí, obtiene un certificado, crea el primer administrador
-y termina mostrando la dirección que hay que abrir. ¿Prefieres comprobarlo antes de ejecutarlo? La
-[guía de instalación](https://docs.bragnan.com/operations/install) explica cómo verificar primero el script
+y termina con la dirección que hay que abrir. ¿Prefieres comprobarlo antes de ejecutarlo? La
+[guía de instalación](https://docs.bragnan.com/operations/install) muestra cómo verificar primero el script
 y su firma, y todas las opciones (`check` solo mira; `--dry-run` muestra lo que
 haría).
 

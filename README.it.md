@@ -69,14 +69,14 @@ versione](docs/operations/install-count.md), nient'altro.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Guarda il video di Bragnan: la sfera e il suo ologramma in azione, 30 secondi, con audio" width="800"></a>
 </p>
 
-<!-- from a2811940f50b -->
+<!-- from 6485946b76ad -->
 ## Avvio rapido
 
 **[Prova la demo](https://docs.bragnan.com/demo/)** prima, nel tuo browser: l'interfaccia reale con
 dati fittizi, niente da installare.
 
 **Preferisci non avviare un server?** [Bragnan Cloud](https://www.bragnan.com) è l'hosting gestito di questo
-stesso software open source: installato, aggiornato e con backup per te. L'hosting autonomo resta gratuito e
+stesso software open source: installato, aggiornato e con backup gestiti per te. L'hosting autonomo resta gratuito e
 completo; nulla in questo repository dipende dal servizio ospitato.
 
 **Provalo con un solo comando**, con Docker su qualsiasi macchina: PostgreSQL, l'API, il worker e
@@ -89,7 +89,7 @@ docker exec -it bragnan bragnan admin create --email you@example.org --name "You
 
 Poi apri `http://localhost:3000`. Vedi [Tutto in un unico container](docs/operations/all-in-one.md).
 
-**Sul tuo PC**, senza affittare un server: [Windows](docs/operations/install-windows.md),
+**Sul tuo PC**, senza affittare un server e senza digitare comandi: [l'app per computer](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) lo installa. Oppure a mano: [Windows](docs/operations/install-windows.md),
 [Mac](docs/operations/install-mac.md) o [Linux](docs/operations/install-linux.md).
 
 **Su un server, con il tuo dominio e HTTPS:**
@@ -106,7 +106,8 @@ Lo stesso installer, direttamente dall'ultima release su GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com reindirizza solo a quel file e in ogni caso l'installer verifica la propria integrità rispetto a `SHA256SUMS` della release.
+get.bragnan.com reindirizza solo a quel file e l'installer verifica in ogni caso la propria integrità rispetto a
+`SHA256SUMS` della release.
 </details>
 
 L'installer chiede il dominio, controlla la macchina, propone di installare Docker se manca,
@@ -118,10 +119,10 @@ farebbe).
 
 | | Un container | Installer |
 |---|---|---|
-| Richiede | qualsiasi motore per container | Linux, Docker con Compose (proposto) |
+| Requisiti | qualsiasi motore per container | Linux, Docker con Compose (proposto) |
 | HTTPS | il tuo proxy o la tua piattaforma | Caddy o il tuo proxy |
 | Sandbox del codice, browser, voce | no | sì |
-| Servizi messi in sicurezza uno per uno | no | sì |
+| Servizi rafforzati uno per uno | no | sì |
 
 I template per **Coolify**, **Dokploy** e **OpenShip** sono in
 [`deploy/platforms`](deploy/platforms): vedi [la guida alle piattaforme](docs/operations/platforms.md).
