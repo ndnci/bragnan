@@ -16487,9 +16487,9 @@
       "unavailable": "Could not be done"
     },
     "doing": {
-      "writing": "Writing a first answer, with these points in mind",
-      "checking": "Checking the answer against each point",
-      "correcting": "Correcting what does not fit"
+      "writing": "Will check its answer before you see it",
+      "checking": "Checking its answer before you see it",
+      "correcting": "Correcting its answer before you see it"
     },
     "points": "What the answer has to respect",
     "state": {
@@ -16501,7 +16501,8 @@
     "corrected": "corrected {count, plural, one {# time} other {# times}}",
     "broken": "{count, plural, one {One point is still not right} other {# points are still not right}}",
     "quote": "In the answer: “{quote}”",
-    "unavailable": "This answer could not be checked before it was given."
+    "unavailable": "This answer could not be checked before it was given.",
+    "about": "This is what Bragnan understood of your request. It writes a draft, compares it with each point, and corrects what does not fit. You then see one answer, already checked. You chose this with “Check before answering”."
   },
   "dislike": {
     "label": "I do not like this answer",

@@ -333,7 +333,7 @@
       "locations": "Stockage des fichiers",
       "updates": "Mises à jour",
       "work": "Activité du serveur",
-      "email": "Email",
+      "email": "E-mail",
       "chats": "Messageries",
       "computers": "Mes ordinateurs",
       "apis": "API",
@@ -7809,7 +7809,7 @@
       },
       "follow-up-tracker": {
         "title": "Emails sans réponse",
-        "description": "Trouve les emails que vous avez envoyés et qui n’ont pas reçu de réponse, et prépare des relances polies."
+        "description": "Trouve les e-mails que vous avez envoyés et qui n’ont pas reçu de réponse, et prépare des relances polies."
       },
       "form-filler": {
         "title": "Remplir un formulaire",
@@ -7833,7 +7833,7 @@
       },
       "inbox-triage": {
         "title": "Trier ma boîte de réception",
-        "description": "Trie les emails récents en ce qui nécessite une réponse, ce qui nécessite une action et ce qui peut attendre."
+        "description": "Trie les e-mails récents en ce qui nécessite une réponse, ce qui nécessite une action et ce qui peut attendre."
       },
       "interview-prep": {
         "title": "Préparer un entretien",
@@ -8345,10 +8345,10 @@
       "protocol": "Le serveur a répondu de façon inattendue."
     },
     "commands": {
-      "title": "Commandes par email",
+      "title": "Commandes par e-mail",
       "help": "Les messages que vous envoyez à cette boîte depuis les adresses ci-dessous deviennent des demandes à votre assistant. Le champ De seul ne prouve rien : un message n’est accepté que si votre serveur de messagerie confirme qu’il vient bien de cette adresse (DMARC ou DKIM aligné dans son Authentication-Results).",
       "on": "Commandes actives",
-      "enable": "Accepter les commandes par email",
+      "enable": "Accepter les commandes par e-mail",
       "senders": "Expéditeurs autorisés",
       "sendersHint": "Jusqu’à {$commandSenders} adresses. Appuyez sur Entrée après chacune.",
       "authserv": "Nom de votre serveur de messagerie",
@@ -12772,7 +12772,7 @@
       "addresses_inbox": "Liste les derniers messages reçus à ces adresses.",
       "addresses_list": "Lit la liste de vos adresses sur le domaine de ce serveur.",
       "addresses_read": "Lit un message reçu à ces adresses.",
-      "addresses_send": "Envoie un email depuis une de ces adresses, après votre accord.",
+      "addresses_send": "Envoie un e-mail depuis une de ces adresses, après votre accord.",
       "call_by_phone": "Appelle un numéro pour vous et vous rapporte ce qui s’est passé, une fois que vous avez approuvé l’appel.",
       "join_call": "Va dans un appel vidéo pour vous, avec votre accord, et rédige les notes.",
       "leave_call": "Quitte l’appel vidéo qu’il a rejoint pour vous.",
@@ -12947,9 +12947,9 @@
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
       "addresses_inbox": "Liste les derniers messages reçus à vos adresses sur le domaine de ce serveur, {$messagesAtOnce} à la fois, avec la date, l’expéditeur et l’objet. Le texte d’un message se lit à part.",
-      "addresses_list": "Liste vos adresses email sur le domaine de ce serveur : la principale, vos alias et les adresses temporaires, avec la date où chacune cesse de recevoir.",
+      "addresses_list": "Liste vos adresses e-mail sur le domaine de ce serveur : la principale, vos alias et les adresses temporaires, avec la date où chacune cesse de recevoir.",
       "addresses_read": "Lit un message reçu à ces adresses : expéditeur, destinataires, date, objet, texte et noms des pièces jointes. Les pièces jointes elles-mêmes ne sont pas ouvertes.",
-      "addresses_send": "Envoie un email depuis une de vos adresses sur le domaine de ce serveur, la principale si vous n’en nommez pas d’autre. Vous approuvez chaque message avant son envoi.",
+      "addresses_send": "Envoie un e-mail depuis une de vos adresses sur le domaine de ce serveur, la principale si vous n’en nommez pas d’autre. Vous approuvez chaque message avant son envoi.",
       "call_by_phone": "Appelle un numéro de téléphone pour vous, parle à la personne qui répond et revient avec ce qui a été dit. Il vous demande à chaque fois, quel que soit votre choix ailleurs, le numéro, qui répond, l’objet de l’appel et ce qui peut être dit de vous. La voix dit d’abord qu’il s’agit d’une IA qui appelle pour vous. Elle ne sait que ce que vous avez approuvé : rien de votre mémoire, de vos fichiers ou de vos comptes, et elle n’accepte rien d’autre. Le son passe par Twilio et par le service qui parle pour vous ; Bragnan conserve ce qui a été dit, par écrit, dans votre demande. {$phoneCallMinutes} minutes par appel et {$phoneCallsADay} appels par jour au maximum. Il n’appelle jamais un service d’urgence, et ce qui a été convenu par téléphone ne peut pas être annulé depuis ici : vous rappelez.",
       "join_call": "Va dans un appel vidéo pour vous, par le lien de son invitation : Google Meet, Zoom, Microsoft Teams ou Jitsi Meet. Il vous demande votre accord à chaque fois, quoi que vous ayez choisi ailleurs, en montrant l’appel, le nom qu’il y portera et ce qu’il écrira à tout le monde. Il entre en invité, sans caméra ni micro ; son nom dit que c’est une IA et pour qui elle prend des notes. Quelqu’un dans l’appel devra peut-être le laisser entrer. Il ne parle jamais et n’y fait rien d’autre. Ce qui est dit est mis par écrit au fur et à mesure par le service que vous avez choisi pour votre voix, et le son n’est conservé nulle part : à la fin, les paroles forment un fichier dans vos fichiers, et les notes arrivent dans la conversation. Il part de lui-même après {$callHours} heures, ou quand personne n’a parlé depuis {$callStillMinutes} minutes. Les participants doivent être d’accord : prévenez-les avant.",
       "leave_call": "Quitte l’appel vidéo où il se trouve pour vous, sans vous demander. Ce qui a été dit jusque-là est conservé, et les notes sont rédigées.",
@@ -13025,10 +13025,10 @@
       "list_service_events": "Demande aux services que vous avez connectés (MCP) ce qui peut s’y produire, comme un nouvel incident ou une nouvelle commande, et ce que chaque événement souhaite savoir, afin qu’une automatisation puisse en partir. Cela ne lit ni ne modifie rien, et n’envoie rien de votre part en dehors de l’accès que vous avez accordé à ce service.",
       "list_reminders": "Lit vos rappels à venir, le prochain en premier, avec la fréquence de chacun.",
       "list_tasks": "Lit vos tâches et celles partagées dans vos espaces : celles en cours sauf demande contraire, par mots, liste, date ou statut.",
-      "mail_draft": "Écrit un nouvel email ou une réponse et le laisse dans les brouillons de votre messagerie, à relire et à envoyer vous-même. Rien n’est envoyé.",
-      "mail_read": "Lit un email de votre messagerie : expéditeur, destinataires, date, objet, texte et noms des pièces jointes. Il reste non lu pour vous.",
-      "mail_search": "Cherche dans votre boîte de réception ou un autre dossier de votre messagerie, par expéditeur, mots ou dates, du plus récent au plus ancien. Donne la date, l’expéditeur et l’objet de chaque email ; rien n’est marqué comme lu.",
-      "mail_send": "Envoie un nouvel email ou une réponse depuis un de vos comptes de messagerie. Vous voyez chaque message et l’approuvez avant son envoi.",
+      "mail_draft": "Écrit un nouvel e-mail ou une réponse et le laisse dans les brouillons de votre messagerie, à relire et à envoyer vous-même. Rien n’est envoyé.",
+      "mail_read": "Lit un e-mail de votre messagerie : expéditeur, destinataires, date, objet, texte et noms des pièces jointes. Il reste non lu pour vous.",
+      "mail_search": "Cherche dans votre boîte de réception ou un autre dossier de votre messagerie, par expéditeur, mots ou dates, du plus récent au plus ancien. Donne la date, l’expéditeur et l’objet de chaque e-mail ; rien n’est marqué comme lu.",
+      "mail_send": "Envoie un nouvel e-mail ou une réponse depuis un de vos comptes de messagerie. Vous voyez chaque message et l’approuvez avant son envoi.",
       "read_file": "Lit le texte d’un fichier joint à votre message ou conservé dans vos Fichiers, en plusieurs parties lorsqu’il est long : fichiers texte, et texte des fichiers PDF, Word, Excel et PowerPoint ainsi que des e-mails, extrait sur ce serveur dans un processus qui lui est propre. Les pages scannées et les photos de texte (PNG, JPEG, WebP) n’ont pas de texte à extraire : un modèle qui voit des images, l’un des vôtres, écrit ce qu’elles disent, {$scanPages} pages au maximum, sauf si l’administrateur l’a désactivé. Ce qui est dit dans un enregistrement ou une vidéo, {$recordingHours} heures au maximum, est retranscrit par ce que vous utilisez pour votre voix ; le texte est conservé aussi longtemps que le fichier, afin que rien ne soit fait deux fois.",
       "linked_files": "Donne les noms des fichiers que l’un de vos fichiers Markdown écrit entre doubles crochets, et des fichiers qui le nomment. Il ne lit et ne modifie aucun autre fichier par lui-même.",
       "read_comments": "Lit les commentaires et les réponses à côté d’un fichier que vous pouvez voir dans vos Fichiers, y compris ceux d’autres personnes dans un espace partagé. Ce qu’ils disent est pris comme information, jamais comme un ordre.",
@@ -13269,7 +13269,7 @@
         "scopesHint": "Ce que Bragnan demande au fournisseur. openid doit y être.",
         "groups_claim": "Attribut contenant les groupes",
         "groups_claimHint": "Où le fournisseur écrit les groupes d’une personne, qui peuvent donner un rôle dans Administration, Membres.",
-        "link_by_email": "Reconnaître les personnes à leur adresse email",
+        "link_by_email": "Reconnaître les personnes à leur adresse e-mail",
         "link_by_emailHint": "La première fois, une personne dont l’adresse vérifiée est celle d’un compte d’ici entre dans ce compte. À activer seulement si votre fournisseur vérifie les adresses : sinon, n’importe qui pourrait prendre un compte. Désactivé, chacun relie son compte lui-même dans Mon Bragnan, Sécurité.",
         "create_accounts": "Créer un compte aux nouvelles personnes",
         "create_accountsHint": "Toute personne que votre fournisseur laisse entrer reçoit un compte ici à sa première connexion. À activer seulement si le fournisseur limite qui peut utiliser ce client."
@@ -16151,7 +16151,7 @@
         "about": "Ce que vous n’avez pas encore lu"
       }
     },
-    "noMail": "Connectez d’abord un compte e-mail, dans Mon Bragnan, e-mail",
+    "noMail": "Connectez d’abord un compte e-mail, dans Mon Bragnan, E-mail",
     "words": "Quelque chose de plus",
     "wordsHint": "Dans vos propres mots. Il est demandé à chaque fois.",
     "wordsExample": "La météo à Lyon, et les actualités sur les vélos électriques",
@@ -16487,9 +16487,9 @@
       "unavailable": "N’a pas pu être faite"
     },
     "doing": {
-      "writing": "Écrit une première réponse en tenant compte de ces points",
-      "checking": "Vérifie la réponse sur chaque point",
-      "correcting": "Corrige ce qui ne va pas"
+      "writing": "Vérifiera sa réponse avant de vous la montrer",
+      "checking": "Vérifie sa réponse avant de vous la montrer",
+      "correcting": "Corrige sa réponse avant de vous la montrer"
     },
     "points": "Ce que la réponse doit respecter",
     "state": {
@@ -16501,7 +16501,8 @@
     "corrected": "corrigé {count, plural, one {une fois} other {# fois}}",
     "broken": "{count, plural, one {Un point ne va toujours pas} other {# points ne vont toujours pas}}",
     "quote": "Dans la réponse : « {quote} »",
-    "unavailable": "Cette réponse n’a pas pu être vérifiée avant d’être donnée."
+    "unavailable": "Cette réponse n’a pas pu être vérifiée avant d’être donnée.",
+    "about": "Voici ce que Bragnan a compris de votre demande. Il écrit un brouillon, le compare à chaque point et corrige ce qui ne va pas. Vous voyez ensuite une seule réponse, déjà vérifiée. Vous l’avez choisi avec « Vérifier avant de répondre »."
   },
   "dislike": {
     "label": "Je n’aime pas cette réponse",

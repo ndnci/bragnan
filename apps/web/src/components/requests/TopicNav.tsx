@@ -90,7 +90,7 @@ export function TopicNav({
       role="group"
       aria-label={topic.title}
       data-testid="topic-nav"
-      className="flex max-w-full min-w-0 items-center gap-1 text-xs text-muted"
+      className="topic-nav flex max-w-full min-w-0 items-center gap-1 text-xs text-muted"
     >
       {step("first")}
       {!sides && step("previous")}

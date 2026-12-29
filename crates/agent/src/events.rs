@@ -57,7 +57,7 @@ pub async fn append(
 /// Events with `seq > after`, oldest first. The end of a request that was tried again is left out: whoever
 /// reads it from the start would stop there.
 pub async fn list_after(tx: &mut Tx, run_id: Uuid, after: i64, limit: i64) -> Result<Vec<RunEvent>, Error> {
-    sqlx::query_as::<_, RunEvent>(
+    let mut events = sqlx::query_as::<_, RunEvent>(
         "SELECT run_id, seq, step_id, type, payload, created_at FROM run_events
          WHERE run_id = $1 AND seq > $2
            AND NOT (type = 'run.status' AND payload->>'status' = 'failed' AND EXISTS (
@@ -70,7 +70,17 @@ pub async fn list_after(tx: &mut Tx, run_id: Uuid, after: i64, limit: i64) -> Re
     .bind(limit.clamp(1, 1000))
     .fetch_all(&mut **tx)
     .await
-    .map_err(db_err)
+    .map_err(db_err)?;
+    // An answer kept before its views were put right when it is written.
+    for e in events
+        .iter_mut()
+        .filter(|e| e.kind == EventType::MessageCreated.as_str())
+    {
+        if let Some(Value::String(content)) = e.payload.get_mut("content") {
+            *content = bragnan_views::repaired(content);
+        }
+    }
+    Ok(events)
 }
 
 /// Wakes what follows the run without an event of its own: something kept about it changed (read, put

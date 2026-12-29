@@ -16487,9 +16487,9 @@
       "unavailable": "Não foi possível fazer"
     },
     "doing": {
-      "writing": "A escrever uma primeira resposta, com estes pontos em mente",
-      "checking": "A verificar a resposta em relação a cada ponto",
-      "correcting": "A corrigir o que não se adequa"
+      "writing": "Vai verificar a resposta antes de a ver",
+      "checking": "A verificar a resposta antes de a ver",
+      "correcting": "A corrigir a resposta antes de a ver"
     },
     "points": "O que a resposta tem de respeitar",
     "state": {
@@ -16501,7 +16501,8 @@
     "corrected": "corrigido {count, plural, one {uma vez} other {# vezes}}",
     "broken": "{count, plural, one {Um ponto ainda não está certo} other {# pontos ainda não estão certos}}",
     "quote": "Na resposta: “{quote}”",
-    "unavailable": "Esta resposta não pôde ser verificada antes de ser dada."
+    "unavailable": "Esta resposta não pôde ser verificada antes de ser dada.",
+    "about": "Isto é o que o Bragnan entendeu do seu pedido. Escreve um rascunho, compara-o com cada ponto e corrige o que não se adequa. Depois, vê uma resposta, já verificada. Escolheu isto com “Verificar antes de responder”."
   },
   "dislike": {
     "label": "Não gostei desta resposta",

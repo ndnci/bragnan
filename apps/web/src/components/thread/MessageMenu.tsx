@@ -179,7 +179,7 @@ export function MessageTools({
   ];
   const Mark = copying.state === "done" ? IconCheck : IconDots;
   return (
-    <span className="asked-tools" data-no-picture>
+    <span className="asked-tools over-sky" data-no-picture>
       <Menu opened={menu.opened} onChange={menu.change} position="bottom-start" withinPortal>
         <Tooltip label={t("options")}>
           <Menu.Target>

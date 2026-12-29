@@ -7,15 +7,14 @@
   width: 100%;
   flex-shrink: 0;
 }
-.checked-doing {
+.checked-about {
   margin: 0;
-  padding: 4px 10px;
-  border-radius: 999px;
-  /* The sky goes by behind it. */
-  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   color: var(--muted);
   font-size: 13px;
-  font-weight: 500;
+  line-height: 1.5;
 }
 .checked-points {
   display: flex;
@@ -62,7 +61,7 @@
   transform: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .checked-doing [data-live] {
+  .checked-head [data-live] {
     animation: work-log-live 1.8s ease-in-out infinite;
   }
 }

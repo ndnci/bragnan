@@ -11,7 +11,7 @@ import { useLayout } from "@/layout";
 import { useApi } from "@/state";
 import { Icon } from "../icons";
 import { Sheet } from "../Sheet";
-import { mix, useTheme } from "../theme";
+import { mix, overSky, useTheme } from "../theme";
 import { CompareModels } from "./CompareModels";
 import { FirstNote } from "./FirstNote";
 import { MessageVersions, type Versions } from "./MessageVersions";
@@ -45,13 +45,16 @@ function HandedBy({ by }: { by: OtherRequest }) {
   const t = useTranslations("shared.together");
   const theme = useTheme();
   const router = useRouter();
-  if (!by.request) return <Text style={[styles.handed, { color: theme.muted }]}>{t("handedByUnnamed")}</Text>;
+  if (!by.request)
+    return (
+      <Text style={[styles.handed, overSky(theme), { color: theme.muted }]}>{t("handedByUnnamed")}</Text>
+    );
   return (
     <Text
       accessibilityRole="link"
       onPress={() => router.push({ pathname: "/answer/[id]", params: { id: by.id } })}
       suppressHighlighting
-      style={[styles.handed, { color: theme.muted }]}
+      style={[styles.handed, overSky(theme), { color: theme.muted }]}
     >
       {t.rich("handedBy", {
         request: by.request,
@@ -267,6 +270,9 @@ const styles = StyleSheet.create({
     marginStart: 14,
     marginEnd: OUT,
     marginTop: 4,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    overflow: "hidden",
     fontSize: 13,
     lineHeight: 18,
   },

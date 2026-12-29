@@ -3,7 +3,7 @@ import { I18nManager, Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { Text } from "@/ui/Text";
 import { Icon } from "../icons";
-import { useTheme } from "../theme";
+import { overSky, useTheme } from "../theme";
 
 export interface Versions {
   /** The request of each version, the first one first. */
@@ -36,7 +36,7 @@ export function MessageVersions({ id, all, going, onGo }: Versions & { id: strin
     );
   };
   return (
-    <View style={styles.versions} accessibilityLabel={t("versions")}>
+    <View style={[styles.versions, overSky(theme)]} accessibilityLabel={t("versions")}>
       {step("previous")}
       <Text accessibilityLiveRegion="polite" style={[styles.at, { color: theme.muted }]}>
         {t("version", { at: at + 1, count: all.length })}

@@ -11959,11 +11959,11 @@
       "drive_item_imported": "Bir dosyayı çevrimiçi depolamadan kopyaladı",
       "drive_item_renamed": "Bir çevrimiçi depolama dosyasını yeniden adlandırdı",
       "drive_item_uploaded": "Bir dosyayı çevrimiçi depolamaya gönderdi",
-      "github_app_removed": "instance'ın GitHub uygulamasını kaldırdı",
+      "github_app_removed": "Bragnan'ın GitHub uygulamasını kaldırdı",
       "github_disconnected": "GitHub bağlantısını kesti",
       "health_recheck": "Instance'ın sağlığını tekrar kontrol etti",
-      "instance_mail_removed": "instance'ın posta sunucusunu kaldırdı",
-      "instance_mail_set": "instance'ın posta sunucusunu değiştirdi",
+      "instance_mail_removed": "Bragnan'ın posta sunucusunu kaldırdı",
+      "instance_mail_set": "Bragnan'ın posta sunucusunu değiştirdi",
       "issued_card_close": "Tek bir satın alma için yapılmış bir kartı kapattı",
       "issued_card_request": "Tek bir satın alma için yapılmış bir kart istedi",
       "mcp_server_approved": "Yardımcının önerdiği bir MCP sunucusunu onayladı",
@@ -11981,7 +11981,7 @@
       "calendar_account_removed": "Bir takvimin bağlantısını kesti",
       "github_draft_linked": "Bir taslağı GitHub'a bağladı",
       "github_connected": "GitHub'a bağlandı",
-      "github_app_created": "instance'ın GitHub uygulamasını kurdu",
+      "github_app_created": "Bragnan'ın GitHub uygulamasını kurdu",
       "profile_avatar": "Profil resmini değiştirdi",
       "admin_updates_checks": "Bragnan'ın güncellemeleri arayıp aramayacağını değiştirdi",
       "storage_migration_delete_source": "Depolamanın taşınması sonucu kalan dosyaları sildi",
@@ -16487,9 +16487,9 @@
       "unavailable": "Yapılamadı"
     },
     "doing": {
-      "writing": "Bu noktaları göz önünde bulundurarak ilk yanıt yazılıyor",
-      "checking": "Yanıt her maddeye göre kontrol ediliyor",
-      "correcting": "Uymayan kısımlar düzeltiliyor"
+      "writing": "Yanıtını siz görmeden önce kontrol edecek",
+      "checking": "Yanıtını siz görmeden önce kontrol ediyor",
+      "correcting": "Yanıtını siz görmeden önce düzeltiyor"
     },
     "points": "Yanıtın uyması gerekenler",
     "state": {
@@ -16501,7 +16501,8 @@
     "corrected": "{count, plural, one {bir kez} other {# kez}} düzeltildi",
     "broken": "{count, plural, one {Bir madde hâlâ doğru değil} other {# madde hâlâ doğru değil}}",
     "quote": "Yanıtta: “{quote}”",
-    "unavailable": "Bu yanıt verilmeden önce kontrol edilemedi."
+    "unavailable": "Bu yanıt verilmeden önce kontrol edilemedi.",
+    "about": "Bragnan isteğinizi şöyle anladı. Bir taslak yazar, her maddeyle karşılaştırır ve uymayan kısımları düzeltir. Ardından zaten kontrol edilmiş tek bir yanıt görürsünüz. Bunu “Yanıtlamadan önce kontrol et” seçeneğiyle siz seçtiniz."
   },
   "dislike": {
     "label": "Bu yanıtı beğenmiyorum",

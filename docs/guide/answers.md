@@ -88,7 +88,7 @@ request, choose **Check before answering** in the **+** beside your message:
    times at most.
 4. You get the answer, with **Checked: 4 of 4 points respected** above it. Press it to read them.
 
-You follow the points while it works. When something is still not right in the end, it is said above the answer, with the reason: you never have
+While it works, a line above the steps says that the answer is checked before you see it: press it to read the points and follow them. When something is still not right in the end, it is said above the answer, with the reason: you never have
 to guess.
 
 It is slower, since nothing shows before the check is over, and it costs more: a request usually uses the model three times instead of once. It is made for what can be

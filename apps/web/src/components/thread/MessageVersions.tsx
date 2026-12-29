@@ -38,7 +38,7 @@ export function MessageVersions({ runId }: { runId: string }) {
     <span
       role="group"
       aria-label={t("versions")}
-      className="asked-versions"
+      className="asked-versions over-sky"
       data-testid="message-versions"
       data-no-picture
     >

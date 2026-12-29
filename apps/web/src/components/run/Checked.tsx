@@ -2,7 +2,13 @@
 
 import { UnstyledButton } from "@mantine/core";
 import { broken, hasPoints, type Check, type CheckPoint } from "@bragnan/client/check";
-import { IconChevronDown, IconCircle, IconCircleCheck, IconCircleX } from "@tabler/icons-react";
+import {
+  IconChevronDown,
+  IconCircle,
+  IconCircleCheck,
+  IconCircleX,
+  IconShieldCheck,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { Alert } from "@/components/Alert";
@@ -10,7 +16,8 @@ import { Notice } from "@/components/Notice";
 import "./checked.css";
 
 /**
- * The check of an answer before it is given (ADR-0237). While it works: the points, and which ones hold so far. Once
+ * The check of an answer before it is given (ADR-0237). While it works: a line that says so, which
+ * unfolds what it is for and the points, with the ones that hold so far. Once
  * it is over: how many hold, unfolded with a click, and what is still not right, which is never folded.
  */
 export function Checked({ check, done }: { check: Check | null; done: boolean }) {
@@ -20,15 +27,32 @@ export function Checked({ check, done }: { check: Check | null; done: boolean })
   return done ? <Result check={check} /> : <Progress check={check} />;
 }
 
+/** Folded: what it is about is one line, and its points are there for who wants them. */
 function Progress({ check }: { check: Check }) {
   const t = useTranslations("selfCheck");
+  const [open, setOpen] = useState(false);
+  const id = useId();
   if (check.state === "listing" || check.state === "done") return null;
+  const doing = t(`doing.${check.state}`);
   return (
     <section className="checked" data-testid="checked" data-state={check.state}>
-      <p className="checked-doing" role="status">
-        <span data-live>{t(`doing.${check.state}`)}</span>
-      </p>
-      <Points points={check.points} />
+      {/* Read aloud when it changes: what is inside of a button is not. */}
+      <span className="sr-only" role="status">
+        {doing}
+      </span>
+      <UnstyledButton
+        className="work-log-head checked-head"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(!open)}
+      >
+        <IconShieldCheck size={15} stroke={1.8} aria-hidden="true" />
+        <span data-live>{doing}</span>
+        <IconChevronDown size={15} stroke={1.8} aria-hidden="true" />
+      </UnstyledButton>
+      <div id={id} hidden={!open} className="w-full">
+        {open && <Points points={check.points} about={t("about")} />}
+      </div>
     </section>
   );
 }
@@ -45,8 +69,8 @@ function Result({ check }: { check: Check }) {
       {wrong.length > 0 && (
         <Alert color="orange" title={t("broken", { count: wrong.length })} className="w-full">
           <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
-            {wrong.map((p) => (
-              <li key={p.text}>
+            {wrong.map((p, i) => (
+              <li key={i}>
                 <Point point={p} />
               </li>
             ))}
@@ -73,15 +97,15 @@ function Result({ check }: { check: Check }) {
   );
 }
 
-function Points({ points }: { points: CheckPoint[] }) {
+function Points({ points, about }: { points: CheckPoint[]; about?: string }) {
   const t = useTranslations("selfCheck");
-  return (
+  const list = (
     <ul className="checked-points" aria-label={t("points")}>
-      {points.map((p) => {
+      {points.map((p, i) => {
         const state = p.holds === null ? "todo" : p.holds ? "holds" : "broken";
         const Icon = { todo: IconCircle, holds: IconCircleCheck, broken: IconCircleX }[state];
         return (
-          <li key={p.text} data-point={state}>
+          <li key={i} data-point={state}>
             <Icon size={17} stroke={1.8} aria-hidden="true" />
             <div className="min-w-0">
               <Point point={p} />
@@ -91,6 +115,13 @@ function Points({ points }: { points: CheckPoint[] }) {
         );
       })}
     </ul>
+  );
+  if (!about) return list;
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="checked-about">{about}</p>
+      {list}
+    </div>
   );
 }
 

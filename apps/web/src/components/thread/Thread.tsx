@@ -233,7 +233,7 @@ export function Thread({
             </Alert>
           )}
           {!list.more && list.title && count > 1 && (
-            <p className="m-0 text-center text-xs text-muted" dir="auto">
+            <p className="over-sky m-0 text-center text-xs text-muted" dir="auto">
               {list.title}
             </p>
           )}
