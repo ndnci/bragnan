@@ -278,7 +278,7 @@ function Upload({ onUploaded }: { onUploaded: (item: AgentImport) => void }) {
   };
 
   const way = (id: "archive" | "ssh") => (
-    <span className="inline-flex items-center gap-2">
+    <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
       {t(`methods.${id}`)}
       {advised === id && (
         <InfoBadge
@@ -303,6 +303,11 @@ function Upload({ onUploaded }: { onUploaded: (item: AgentImport) => void }) {
       <SegmentedControl
         data-views
         className="self-start"
+        // As wide as its own words, the mark under them where there is no room beside.
+        styles={{
+          control: { flex: "1 1 auto" },
+          label: { height: "100%", overflow: "visible", whiteSpace: "normal" },
+        }}
         value={method}
         onChange={(v) => setMethod(v === "ssh" ? "ssh" : "archive")}
         data={[
