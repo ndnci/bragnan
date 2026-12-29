@@ -1886,6 +1886,7 @@
       "key_needed": "此服务器要求提供密钥：请在此处粘贴。",
       "key_rejected": "提供商拒绝了此密钥。请检查密钥是否完整复制且仍处于激活状态。",
       "key_no_credit": "此密钥有效，但其账户余额不足。请在提供商处充值后重试。",
+      "not_for_brief": "晨间简报无法说明此自动化发现了什么。它采用那些向 Bragnan 提问、每天最多运行一次且始终给出答案的自动化。",
       "providers_mixed": "您自己的提供商和借给所有人的提供商各有各的顺序。",
       "provider_unreachable": "提供商无响应。请检查地址，或稍后重试。",
       "not_connected": "GitHub 未连接。请在“我的 Bragnan”的“GitHub”中进行连接。",

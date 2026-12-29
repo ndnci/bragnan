@@ -1886,6 +1886,7 @@
       "key_needed": "Denne server beder om en nøgle: indsæt den her.",
       "key_rejected": "Udbyderen afviste denne nøgle. Kontroller, at den er kopieret hel og stadig aktiv.",
       "key_no_credit": "Denne nøgle virker, men dens konto har ingen kredit tilbage. Tilføj noget hos udbyderen, og prøv igen.",
+      "not_for_brief": "Morgenbriefingen kan ikke sige, hvad denne automatisering finder. Den medtager de automatiseringer, der spørger Bragnan om noget, kører højst én gang om dagen og altid giver deres svar.",
       "providers_mixed": "Dine egne udbydere og dem, der er lånt ud til alle, har hver deres rækkefølge.",
       "provider_unreachable": "Udbyderen svarede ikke. Kontroller adressen, eller prøv igen om et øjeblik.",
       "not_connected": "GitHub er ikke forbundet. Forbind det under Min Bragnan, GitHub.",

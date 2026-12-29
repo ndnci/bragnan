@@ -269,7 +269,7 @@ pub(crate) async fn stand(tx: &mut Tx, all: &mut [Automation], now: OffsetDateTi
 pub async fn choose(tx: &mut Tx, id: Uuid, in_brief: Option<bool>) -> Result<Automation, Error> {
     let there = crate::get(tx, id).await?;
     if in_brief == Some(true) && there.in_brief.is_none() {
-        return Err(Error::field("in_brief", "not_possible"));
+        return Err(Error::field("in_brief", "not_for_brief"));
     }
     sqlx::query(
         "UPDATE automations SET in_brief = $2, updated_at = now() WHERE id = $1 AND user_id = app_user()",

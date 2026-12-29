@@ -1886,6 +1886,7 @@
       "key_needed": "Bu sunucu bir anahtar istiyor: buraya yapıştırın.",
       "key_rejected": "Sağlayıcı bu anahtarı reddetti. Tam olarak kopyalandığından ve hala aktif olduğundan emin olun.",
       "key_no_credit": "Bu anahtar çalışıyor ancak hesabında kredi kalmamış. Sağlayıcıya kredi ekleyin, ardından tekrar deneyin.",
+      "not_for_brief": "Sabah özeti bu otomasyonun ne bulduğunu söyleyemez. Yalnızca Bragnan'a bir şey soran, günde en fazla bir kez çalışan ve her zaman yanıtını veren otomasyonları kapsar.",
       "providers_mixed": "Kendi sağlayıcılarınızın ve herkese ödünç verilen sağlayıcıların her birinin kendi sırası vardır.",
       "provider_unreachable": "Sağlayıcı yanıt vermedi. Adresi kontrol edin veya bir süre sonra tekrar deneyin.",
       "not_connected": "GitHub bağlı değil. Bragnan'ım, GitHub bölümünden bağlayın.",

@@ -1886,6 +1886,7 @@
       "key_needed": "Este servidor pede uma chave: cole-a aqui.",
       "key_rejected": "O fornecedor recusou esta chave. Verifique se foi copiada na íntegra e ainda está ativa.",
       "key_no_credit": "Esta chave funciona, mas a sua conta não tem crédito restante. Adicione crédito no fornecedor e tente novamente.",
+      "not_for_brief": "O resumo matinal não pode dizer o que esta automação encontra. Considera as automações que perguntam algo ao Bragnan, que são executadas no máximo uma vez por dia e que dão sempre a sua resposta.",
       "providers_mixed": "Os seus próprios provedores e os emprestados a todos têm, cada um, a sua própria ordem.",
       "provider_unreachable": "O fornecedor não respondeu. Verifique o endereço ou tente novamente dentro de instantes.",
       "not_connected": "O GitHub não está ligado. Ligue-o em O meu Bragnan, GitHub.",

@@ -1886,6 +1886,7 @@
       "key_needed": "Bu server açar tələb edir: onu buraya yapışdırın.",
       "key_rejected": "Təminatçı bu açarı rədd etdi. Onun tam kopyalandığını və hələ də aktiv olduğunu yoxlayın.",
       "key_no_credit": "Bu açar işləyir, lakin onun hesabında kredit qalmayıb. Təminatçıda bir az əlavə edin, sonra yenidən cəhd edin.",
+      "not_for_brief": "Səhər xülasəsi bu avtomatlaşdırmanın nə tapdığını deyə bilməz. O, Bragnandan nəsə soruşan, gündə ən çox bir dəfə işləyən və həmişə cavabını verən avtomatlaşdırmaları götürür.",
       "providers_mixed": "Öz provayderlərinizin və hamıya verilənlərin hər birinin öz sırası var.",
       "provider_unreachable": "Təminatçı cavab vermədi. Ünvanı yoxlayın və ya bir az sonra yenidən cəhd edin.",
       "not_connected": "GitHub qoşulmayıb. Onu Mənim Bragnan, GitHub-da qoşun.",

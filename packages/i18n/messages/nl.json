@@ -1886,6 +1886,7 @@
       "key_needed": "Deze server vraagt om een sleutel: plak deze hier.",
       "key_rejected": "De provider heeft deze sleutel geweigerd. Controleer of deze volledig is gekopieerd en nog actief is.",
       "key_no_credit": "Deze sleutel werkt, maar het account heeft geen tegoed meer. Voeg wat toe bij de provider en probeer het opnieuw.",
+      "not_for_brief": "De ochtendbrief kan niet zeggen wat deze automatisering vindt. Hij gebruikt de automatiseringen die Bragnan iets vragen, maximaal één keer per dag draaien en altijd hun antwoord geven.",
       "providers_mixed": "Je eigen providers en de providers die aan iedereen zijn uitgeleend, hebben elk hun eigen volgorde.",
       "provider_unreachable": "De provider reageerde niet. Controleer het adres of probeer het later opnieuw.",
       "not_connected": "GitHub is niet verbonden. Verbind het in Mijn Bragnan, GitHub.",

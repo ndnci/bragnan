@@ -1886,6 +1886,7 @@
       "key_needed": "Tämä palvelin pyytää avainta: liitä se tähän.",
       "key_rejected": "Tarjoaja hylkäsi tämän avaimen. Tarkista, että se on kopioitu kokonaan ja edelleen aktiivinen.",
       "key_no_credit": "Tämä avain toimii, mutta sen tilillä ei ole enää saldoa. Lisää saldoa tarjoajalla ja yritä uudelleen.",
+      "not_for_brief": "Aamukatsaus ei voi kertoa, mitä tämä automaatio löytää. Se ottaa mukaan automaatiot, jotka kysyvät Bragnanilta jotain, ajetaan enintään kerran päivässä ja antavat aina vastauksensa.",
       "providers_mixed": "Omilla palveluntarjoajillasi ja kaikille lainatuilla palveluntarjoajilla on kummallakin oma järjestyksensä.",
       "provider_unreachable": "Tarjoaja ei vastannut. Tarkista osoite tai yritä hetken kuluttua uudelleen.",
       "not_connected": "GitHubia ei ole yhdistetty. Yhdistä se kohdassa Oma Bragnan, GitHub.",

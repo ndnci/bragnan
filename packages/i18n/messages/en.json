@@ -1886,6 +1886,7 @@
       "key_needed": "This server asks for a key: paste it here.",
       "key_rejected": "The provider refused this key. Check that it is copied whole and still active.",
       "key_no_credit": "This key works, but its account has no credit left. Add some at the provider, then try again.",
+      "not_for_brief": "The morning brief cannot say what this automation finds. It takes the automations that ask Bragnan something, run once a day at most, and always give their answer.",
       "providers_mixed": "Your own providers and those lent to everyone each have their own order.",
       "provider_unreachable": "The provider did not answer. Check the address, or try again in a moment.",
       "not_connected": "GitHub is not connected. Connect it in My Bragnan, GitHub.",
