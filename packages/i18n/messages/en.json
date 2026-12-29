@@ -2511,6 +2511,8 @@
       "nameHint": "Leave it empty to take the title of the answer.",
       "make": "Make the app"
     },
+    "awaits": "{count, plural, one {Something further down waits for you} other {# things further down wait for you}}",
+    "goThere": "Go there",
     "none": "This request has no answer.",
     "copy": {
       "label": "Copy the answer",

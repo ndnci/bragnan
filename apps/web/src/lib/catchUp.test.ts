@@ -29,6 +29,26 @@ it("shows it at once when its end is read", () => {
   expect(show).toHaveBeenCalledOnce();
 });
 
+it("waits for the end when it will be said, however slow the network is", () => {
+  const show = vi.fn();
+  const past = new CatchUp(show);
+  past.expect();
+  for (let i = 0; i < 5; i++) {
+    past.heard();
+    vi.advanceTimersByTime(4_000);
+  }
+  expect(show).not.toHaveBeenCalled();
+  past.end();
+  expect(show).toHaveBeenCalledOnce();
+});
+
+it("does not wait without end for a server that is not heard any more", () => {
+  const show = vi.fn();
+  new CatchUp(show).expect();
+  vi.advanceTimersByTime(10_000);
+  expect(show).toHaveBeenCalledOnce();
+});
+
 it("does not wait without end for a server that says nothing", () => {
   const show = vi.fn();
   new CatchUp(show);

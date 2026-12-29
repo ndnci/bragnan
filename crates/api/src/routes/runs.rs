@@ -791,14 +791,25 @@ fn is_terminal(e: &RunEvent) -> bool {
         )
 }
 
+/// How many events are read at once.
+const BATCH: usize = 500;
+
 async fn read_after(state: &AppState, scope: Scope, id: Uuid, after: i64) -> Result<Vec<RunEvent>, Error> {
     let mut tx = state.db.scoped(scope).await?;
-    events::list_after(&mut tx, id, after, 500).await
+    events::list_after(&mut tx, id, after, BATCH as i64).await
 }
 
 async fn read_written(state: &AppState, scope: Scope, id: Uuid) -> Result<String, Error> {
     let mut tx = state.db.scoped(scope).await?;
     events::written(&mut tx, id).await
+}
+
+/// Where what happened before a reader came begins, and where it ends.
+fn past_event(read: bool) -> Option<Event> {
+    Event::default()
+        .event("past")
+        .json_data(serde_json::json!({ "read": read }))
+        .ok()
 }
 
 /// As PostgreSQL counts them.
@@ -810,8 +821,9 @@ fn characters(text: &str) -> i64 {
 /// interleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,
 /// or all of it so far when `whole` is true, for a reader who comes in the middle of it. A `run.aloud` event of
 /// kind `said` takes what was written out of the answer: it was said before some actions. `thought.delta` events
-/// are pieces of what the model thinks, which `run.aloud` of kind `thought` then says whole. The stream ends
-/// after the terminal status.
+/// are pieces of what the model thinks, which `run.aloud` of kind `thought` then says whole. `past` says that what
+/// happened before follows (`read` is false), then that all of it was given (`read` is true): what comes next happens
+/// now. The stream ends after the terminal status.
 #[utoipa::path(get, operation_id = "streamRunEvents", path = "/api/v1/runs/{id}/events/stream", tag = "runs", params(("id" = Uuid, Path), EventsQuery),
     responses((status = 200, description = "text/event-stream of run events", content_type = "text/event-stream"),
               (status = 404, body = Problem)))]
@@ -844,9 +856,14 @@ pub async fn stream(
         let mut has: Option<i64> = None;
         // The last event that took what was written out of the answer: a piece from before it is no part of it.
         let mut emptied = 0;
+        let mut past = true;
+        if let Some(ev) = past_event(false) {
+            yield Ok::<Event, Infallible>(ev);
+        }
         'outer: loop {
             match read_after(&state, scope, id, cursor).await {
                 Ok(batch) => {
+                    let more = batch.len() == BATCH;
                     for e in batch {
                         cursor = e.seq;
                         let done = is_terminal(&e);
@@ -864,6 +881,10 @@ pub async fn stream(
                         if done {
                             break 'outer;
                         }
+                    }
+                    // The rest is there already: nobody will say that it comes.
+                    if more {
+                        continue;
                     }
                 }
                 Err(e) => {
@@ -885,6 +906,11 @@ pub async fn stream(
                     }
                     Err(e) => tracing::warn!(error = %e.message, run_id = %id, "answer being written not read"),
                 }
+            }
+            if std::mem::take(&mut past)
+                && let Some(ev) = past_event(true)
+            {
+                yield Ok::<Event, Infallible>(ev);
             }
             // Wait for something relevant to this run (or the poll interval).
             let deadline = tokio::time::Instant::now() + POLL;
