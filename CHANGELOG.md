@@ -31,6 +31,11 @@ its Conventional Commits.
 - **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
 - The menu of the documentation is sorted by subject, and the changelog is at the top of every page, at `/changelog`.
 
+### Your assistant's browser
+- **Fixed:** when Bragnan asks you to do something in its browser, what to do stays in sight while you drive, with the button that gives control back. The window
+  scrolled past both as soon as you took control, and again at each click.
+- **Fixed:** what it asks you there was cut after 300 characters. It can now be a list of steps.
+
 ### Better answers
 - **Bragnan can check its answer before it gives it.** For a request with many conditions, such as a menu for a month without pork, choose **Check before
   answering** in the **+** beside your message. It writes down what you asked for in a few points, goes over its answer point by point, and corrects what does not
