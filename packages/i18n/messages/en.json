@@ -2342,7 +2342,14 @@
       "setting": "Change this limit for every request",
       "hintAdmin": "An administrator can raise it for every request, in {tab}.",
       "alone": "Let requests go on by themselves",
-      "wentOn": "I reached a limit of the instance and went on by myself: {count} of {most}."
+      "wentOn": "I reached a limit of the instance and went on by myself: {count} of {most}.",
+      "info": {
+        "more": "As much again as the instance allows one request. It goes on from where it is.",
+        "change": "Choose how much this request may spend and how long it may work. It goes on within what you give it.",
+        "conclude": "It writes its conclusion from what it found, without starting anything new.",
+        "setting": "Opens the limits of the instance: how many steps, actions and tokens one request may use. What you change there counts for everyone.",
+        "alone": "A request that reaches a limit goes on by itself instead of waiting for you, up to {most, plural, one {# time} other {# times}}. Each time it may use as much again, so it can cost more. This opens the setting: nothing changes until you choose."
+      }
     },
     "reports": {
       "title": "What it shared on the way"
@@ -2367,7 +2374,15 @@
       "researchOff": "Turn deep research off",
       "researchNotAllowed": "Your role does not include deep research."
     },
-    "readsPictures": "Moved to {model}, which reads pictures"
+    "readsPictures": "Moved to {model}, which reads pictures",
+    "work": {
+      "label": "What was done on the way",
+      "worked": "Worked for {time}",
+      "working": "Working for {time}",
+      "thought": "Thinks",
+      "more": "Read all of it",
+      "less": "Show less"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13941,6 +13956,12 @@
         "about": "People change a message they sent, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more; the versions already there can still be read.",
         "value_on": "On: people change the messages they sent",
         "value_off": "Off: a message stays as it was sent"
+      },
+      "feature_thoughts": {
+        "name": "What Bragnan thinks",
+        "about": "While a request works, people see what the model thinks at each step, when its provider gives it. It stays with the answer, folded away. It costs nothing more: the model thinks as much without it.",
+        "value_on": "On: people see what it thinks",
+        "value_off": "Off: people only see what it says and does"
       },
       "feature_advice": {
         "name": "Advice under an answer",

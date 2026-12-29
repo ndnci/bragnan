@@ -59,6 +59,7 @@
     "./links": "./src/links.ts",
     "./live": "./src/live.ts",
     "./layouts": "./src/layouts.ts",
+    "./work": "./src/work.ts",
     "./swipe": "./src/swipe.ts",
     "./answerApp": "./src/answerApp.ts",
     "./world.json": "./src/world.json",

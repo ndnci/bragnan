@@ -65,6 +65,18 @@ quiz".
 | **Quiz** | Questions to learn with, checked at once |
 | **Advice** | One better way to go on, such as thinking longer, when it would help ([Advice](features.md#advice)) |
 
+## While it works
+
+You see what your assistant does as it does it, above the answer: what it thinks, a sentence that says what it looks for and why, and each action
+with what came out of it. The time it has worked is written at the top.
+
+Once the answer is there, all of it folds under **Worked for 2 minutes**. Press it to read it again. The time you took to answer a question or to
+allow something does not count.
+
+What it thinks comes from the model, when its provider gives it: some models show all of it, some a summary, some nothing. It is often in English,
+whatever your language, and it is not always right: the answer is what counts. It costs nothing more. An administrator can turn it off in
+**Administration → Features → What Bragnan thinks**; what it says and does stays.
+
 ## Videos and sounds of other sites
 
 A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify, alone on its line in an answer, has a **Play here** button. PeerTube has it

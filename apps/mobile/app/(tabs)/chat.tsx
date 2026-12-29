@@ -98,6 +98,7 @@ import { RunDone, RunHeld, RunNow } from "@/ui/run/RunNow";
 import { Sent } from "@/ui/pictures";
 import { Asked } from "@/ui/run/Bubble";
 import { RunSteps } from "@/ui/run/RunSteps";
+import { WorkLog } from "@/ui/run/WorkLog";
 import { Sheet } from "@/ui/Sheet";
 import { Bone, Waiting } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
@@ -975,6 +976,7 @@ export default function Chat() {
                       steps={turn.view.steps}
                     />
                   )}
+                  {!turn.loading && <WorkLog view={turn.view} done={isTerminal(turn.view.phase)} />}
                   {small && turn === last && busy && !turn.view.text && (
                     <LivePreview view={turn.view} wished={preview} />
                   )}

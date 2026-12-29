@@ -2342,7 +2342,14 @@
       "setting": "Muuta tätä rajaa jokaiselle pyynnölle",
       "hintAdmin": "Ylläpitäjä voi nostaa sitä jokaiselle pyynnölle {tab}-välilehdellä.",
       "alone": "Anna pyyntöjen jatkaa itsekseen",
-      "wentOn": "Saavutin instanssin rajan ja jatkoin itsekseni: {count} / {most}."
+      "wentOn": "Saavutin instanssin rajan ja jatkoin itsekseni: {count} / {most}.",
+      "info": {
+        "more": "Yhtä paljon lisää kuin instanssi sallii yhdelle pyynnölle. Se jatkuu siitä, mihin se jäi.",
+        "change": "Valitse, kuinka paljon tämä pyyntö saa käyttää ja kuinka kauan se saa toimia. Se jatkuu antamiesi rajojen puitteissa.",
+        "conclude": "Se kirjoittaa johtopäätöksensä löytämiensä perusteella aloittamatta mitään uutta.",
+        "setting": "Avaa instanssin rajat: kuinka monta vaihetta, toimintoa ja tokenia yksi pyyntö saa käyttää. Siellä tekemäsi muutokset koskevat kaikkia.",
+        "alone": "Rajan saavuttanut pyyntö jatkuu itsestään odottamatta sinua, enintään {most, plural, one {# kerran} other {# kertaa}}. Joka kerralla se saa käyttää yhtä paljon lisää, joten se voi maksaa enemmän. Tämä avaa asetuksen: mikään ei muutu ennen kuin valitset."
+      }
     },
     "reports": {
       "title": "Mitä se jakoi matkan varrella"
@@ -2367,7 +2374,15 @@
       "researchOff": "Poista syvätutkimus käytöstä",
       "researchNotAllowed": "Roolisi ei sisällä syvätutkimusta."
     },
-    "readsPictures": "Vaihdettiin malliin {model}, joka lukee kuvia"
+    "readsPictures": "Vaihdettiin malliin {model}, joka lukee kuvia",
+    "work": {
+      "label": "Mitä matkan varrella tehtiin",
+      "worked": "Työskenteli {time}",
+      "working": "Työskentelee {time}",
+      "thought": "Ajattelee",
+      "more": "Lue kaikki",
+      "less": "Näytä vähemmän"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13941,6 +13956,12 @@
         "about": "Ihmiset muuttavat lähettämäänsä viestiä, ja Bragnan vastaa siihen uudelleen. Keskustelun ensimmäinen versio säilyy, ja viestin alla olevat nuolet osoittavat versiosta toiseen. Pois päältä kytkettynä viestiä ei voi enää muuttaa; jo olemassa olevia versioita voi edelleen lukea.",
         "value_on": "Päällä: ihmiset muuttavat lähettämiään viestejä",
         "value_off": "Pois: viesti pysyy sellaisena kuin se lähetettiin"
+      },
+      "feature_thoughts": {
+        "name": "Mitä Bragnan ajattelee",
+        "about": "Pyynnön käsittelyn aikana ihmiset näkevät, mitä malli ajattelee kussakin vaiheessa, kun sen tarjoaja antaa sen. Se pysyy vastauksen mukana taitettuna. Se ei maksa mitään ylimääräistä: malli ajattelee yhtä paljon ilman sitäkin.",
+        "value_on": "Päällä: ihmiset näkevät, mitä se ajattelee",
+        "value_off": "Pois: ihmiset näkevät vain, mitä se sanoo ja tekee"
       },
       "feature_advice": {
         "name": "Neuvot vastauksen alla",

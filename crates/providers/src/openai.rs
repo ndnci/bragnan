@@ -241,6 +241,14 @@ pub(crate) fn body(kind: ProviderKind, req: &ChatRequest) -> Value {
                     })
                     .collect();
                 let mut msg = json!({ "role": "assistant", "content": if text.is_empty() { Value::Null } else { json!(text) } });
+                if kind == ProviderKind::Deepseek
+                    && let Some(thought) = m.parts.iter().find_map(|p| match p {
+                        Part::ToolCall { signature, .. } => signature.as_deref()?.strip_prefix(MARK),
+                        _ => None,
+                    })
+                {
+                    msg["reasoning_content"] = json!(thought);
+                }
                 if !calls.is_empty() {
                     msg["tool_calls"] = Value::Array(calls);
                 }
@@ -316,10 +324,64 @@ struct PendingCall {
 #[derive(Default)]
 pub(crate) struct ChunkDecoder {
     calls: BTreeMap<u64, PendingCall>,
+    /// What it thought before its calls, for the service that wants it back with them.
+    thought: Option<String>,
+}
+
+/// What starts the mark of a call made by DeepSeek: its own API refuses the results of a call without what the model
+/// thought before it (api-docs.deepseek.com/guides/thinking_mode). It goes back there and to nobody else.
+pub(crate) const MARK: &str = "deepseek:";
+/// A longer thought does not go back.
+const MAX_THOUGHT_BYTES: usize = 512 * 1024;
+
+/// What a piece of an answer says of the model's thoughts: a field of its own, under one name or another, or the same
+/// text in a list of details, or parts of the content (Mistral).
+fn thought(delta: &Value) -> String {
+    for name in ["reasoning_content", "reasoning"] {
+        if let Some(text) = delta.get(name).and_then(Value::as_str).filter(|t| !t.is_empty()) {
+            return text.to_owned();
+        }
+    }
+    let list = |v: Option<&Value>| v.and_then(Value::as_array).cloned().unwrap_or_default();
+    let mut said = String::new();
+    for d in list(delta.get("reasoning_details")) {
+        said.push_str(d["text"].as_str().or(d["summary"].as_str()).unwrap_or_default());
+    }
+    for part in list(delta.get("content")) {
+        for t in list(part.get("thinking")) {
+            said.push_str(t["text"].as_str().unwrap_or_default());
+        }
+    }
+    said
+}
+
+/// What it says of the answer: words, or a list of parts among which some are thoughts.
+fn words(delta: &Value) -> String {
+    match delta.get("content") {
+        Some(Value::String(text)) => text.clone(),
+        Some(Value::Array(parts)) => parts
+            .iter()
+            .filter(|p| p["type"] == "text")
+            .filter_map(|p| p["text"].as_str())
+            .collect(),
+        _ => String::new(),
+    }
 }
 
 impl ChunkDecoder {
+    fn of(kind: ProviderKind) -> Self {
+        Self {
+            thought: (kind == ProviderKind::Deepseek).then(String::new),
+            ..Self::default()
+        }
+    }
+
     fn flush(&mut self) -> Vec<ChatEvent> {
+        let mut before = self
+            .thought
+            .as_ref()
+            .filter(|t| !t.is_empty() && t.len() <= MAX_THOUGHT_BYTES)
+            .map(|t| format!("{MARK}{t}"));
         std::mem::take(&mut self.calls)
             .into_values()
             .filter(|c| !c.name.is_empty())
@@ -332,7 +394,7 @@ impl ChunkDecoder {
                 },
                 name: c.name,
                 arguments: parse_arguments(&c.arguments),
-                signature: None,
+                signature: before.take(),
             })
             .collect()
     }
@@ -357,10 +419,17 @@ impl Decoder for ChunkDecoder {
         }
         let mut out = Vec::new();
         if let Some(choice) = v.get("choices").and_then(|c| c.get(0)) {
-            if let Some(text) = choice.pointer("/delta/content").and_then(Value::as_str)
-                && !text.is_empty()
-            {
-                out.push(ChatEvent::Delta(text.to_string()));
+            let delta = choice.get("delta").unwrap_or(&Value::Null);
+            let thought = thought(delta);
+            if !thought.is_empty() {
+                if let Some(kept) = &mut self.thought {
+                    kept.push_str(&thought);
+                }
+                out.push(ChatEvent::Thought(thought));
+            }
+            let text = words(delta);
+            if !text.is_empty() {
+                out.push(ChatEvent::Delta(text));
             }
             if let Some(calls) = choice.pointer("/delta/tool_calls").and_then(Value::as_array) {
                 for c in calls {
@@ -463,7 +532,7 @@ impl ChatProvider for OpenAiCompatible {
                     headers.clone(),
                     body,
                     self.key.clone(),
-                    Box::new(ChunkDecoder::default()),
+                    Box::new(ChunkDecoder::of(self.kind)),
                 )
             };
             let mut body = body(self.kind, &req);
@@ -905,6 +974,7 @@ mod tests {
             reuse_history: false,
             brief: false,
             thinking: None,
+            show_thoughts: false,
             session: None,
             messages: vec![
                 ChatMessage {
@@ -964,6 +1034,91 @@ mod tests {
         );
         assert_eq!(b["tools"][0]["function"]["name"], "lookup");
         assert_eq!(body(ProviderKind::Mistral, &req)["max_tokens"], 100);
+    }
+
+    #[test]
+    fn what_it_thinks_is_told_apart_from_what_it_says() {
+        let mut d = ChunkDecoder::default();
+        let mut feed = |delta: Value| {
+            d.feed(None, &json!({ "choices": [{ "delta": delta }] }).to_string())
+                .unwrap()
+        };
+        let thought = |t: &str| vec![ChatEvent::Thought(t.into())];
+        // DeepSeek, xAI and llama.cpp; Groq and Ollama; Vercel and OpenRouter, that say it twice.
+        assert_eq!(
+            feed(json!({ "content": null, "reasoning_content": "So" })),
+            thought("So")
+        );
+        assert_eq!(feed(json!({ "content": "", "reasoning": "So" })), thought("So"));
+        let twice =
+            json!({ "reasoning": "So", "reasoning_details": [{ "type": "reasoning.text", "text": "So" }] });
+        assert_eq!(feed(twice), thought("So"));
+        let sealed = json!({ "reasoning_details": [{ "type": "reasoning.encrypted", "data": "x" }] });
+        assert!(feed(sealed).is_empty());
+        // Mistral.
+        let parts = json!({ "content": [
+            { "type": "thinking", "thinking": [{ "type": "text", "text": "So" }] },
+            { "type": "text", "text": "Yes" },
+        ] });
+        assert_eq!(
+            feed(parts),
+            vec![ChatEvent::Thought("So".into()), ChatEvent::Delta("Yes".into())]
+        );
+    }
+
+    #[test]
+    fn deepseek_gets_back_what_it_thought_before_a_call_and_nobody_else_does() {
+        let mut d = ChunkDecoder::of(ProviderKind::Deepseek);
+        d.feed(
+            None,
+            r#"{"choices":[{"delta":{"reasoning_content":"The sky "}}]}"#,
+        )
+        .unwrap();
+        d.feed(None, r#"{"choices":[{"delta":{"reasoning_content":"first."}}]}"#)
+            .unwrap();
+        let calls = d
+            .feed(None, r#"{"choices":[{"delta":{"tool_calls":[{"index":0,"id":"a","function":{"name":"sky","arguments":"{}"}},{"index":1,"id":"b","function":{"name":"sea","arguments":"{}"}}]},"finish_reason":"tool_calls"}]}"#)
+            .unwrap();
+        let parts: Vec<Part> = calls
+            .into_iter()
+            .filter_map(|e| match e {
+                ChatEvent::ToolCall {
+                    id,
+                    name,
+                    arguments,
+                    signature,
+                } => Some(Part::ToolCall {
+                    id,
+                    name,
+                    arguments,
+                    signature,
+                }),
+                _ => None,
+            })
+            .collect();
+        let req = ChatRequest {
+            model: "deepseek-v4-flash".into(),
+            system: None,
+            context: None,
+            reuse_history: false,
+            brief: false,
+            thinking: None,
+            show_thoughts: true,
+            session: None,
+            messages: vec![ChatMessage {
+                role: Role::Assistant,
+                parts,
+            }],
+            max_tokens: 10,
+            temperature: None,
+            tools: vec![],
+        };
+        assert_eq!(
+            body(ProviderKind::Deepseek, &req)["messages"][0]["reasoning_content"],
+            "The sky first."
+        );
+        assert!(!body(ProviderKind::Vercel, &req).to_string().contains("sky first"));
+        assert!(!crate::gemini::body(&req).to_string().contains("sky first"));
     }
 
     #[test]
