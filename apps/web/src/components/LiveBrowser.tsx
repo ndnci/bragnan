@@ -4,13 +4,24 @@ import { Button, Modal, PasswordInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconHandFinger, IconHandOff, IconSend } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { type KeyboardEvent, type MouseEvent, type WheelEvent, useEffect, useRef, useState } from "react";
+import {
+  type ClipboardEvent,
+  type DragEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  type WheelEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { sendBrowserInput, useBrowserControl, useRunBrowser } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
-import { keyFor } from "@/lib/liveBrowser";
+import { keyFor, piecesOf } from "@/lib/liveBrowser";
 import { useUi } from "@/lib/store";
 import { useHoldsEscape } from "./FormModal";
 import { Explained } from "./Explain";
+import { type AskedFiles, LiveFiles, useGiveFiles } from "./LiveFiles";
+import { Notice } from "./Notice";
 
 interface Frame {
   /** `null` from a browser that draws no page (ADR-0153). */
@@ -46,6 +57,8 @@ export function LiveBrowser({
   const control = useBrowserControl(runId);
   const [frame, setFrame] = useState<Frame | null>(null);
   const [ended, setEnded] = useState(false);
+  // What the page asks files for, since the person pressed something in it.
+  const [asks, setAsks] = useState<AskedFiles | null>(null);
   // One stream of pictures per try: the browser may still be starting, or be opened again.
   const [attempt, setAttempt] = useState(0);
   const open = state.data?.open;
@@ -86,10 +99,14 @@ export function LiveBrowser({
         title: f.title,
       });
     });
+    source.addEventListener("files", (e) =>
+      setAsks(JSON.parse((e as MessageEvent<string>).data) as AskedFiles | null),
+    );
     source.addEventListener("control", () => void state.refetch());
     const over = () => {
       source.close();
       setEnded(true);
+      setAsks(null);
       void state.refetch();
     };
     source.addEventListener("end", over);
@@ -115,10 +132,38 @@ export function LiveBrowser({
       color: "red",
       closeButtonProps: { "aria-label": tc("common.close") },
     });
-  const send = (input: Parameters<typeof sendBrowserInput>[1]) =>
-    sendBrowserInput(runId, input)
-      .then((r) => setFrame((f) => (f ? { ...f, url: r.url, title: r.title } : f)))
-      .catch(onError);
+  const onPage = (r: { url: string; title: string }) =>
+    setFrame((f) => (f ? { ...f, url: r.url, title: r.title } : f));
+  const files = useGiveFiles(runId, mine ? asks : null, { onError, onPage });
+  const send = (input: Parameters<typeof sendBrowserInput>[1]) => {
+    files.forget();
+    return sendBrowserInput(runId, input).then(onPage).catch(onError);
+  };
+  /** A text of any length, in the order it was written. */
+  const write = async (text: string) => {
+    for (const piece of piecesOf(text)) await send({ kind: "text", text: piece });
+  };
+  /** Files dropped or pasted on the page: for its button that asks for them, and nothing without it. */
+  const hand = (list: FileList) => {
+    if (asks) files.fromDevice(Array.from(list));
+    else
+      notifications.show({
+        message: t("files.notAsked"),
+        color: "yellow",
+        closeButtonProps: { "aria-label": tc("common.close") },
+      });
+  };
+  const onPaste = (e: ClipboardEvent) => {
+    if (!mine) return;
+    e.preventDefault();
+    if (e.clipboardData.files.length) hand(e.clipboardData.files);
+    else void write(e.clipboardData.getData("text/plain"));
+  };
+  const onDrop = (e: DragEvent) => {
+    // Never the page of the app itself, which the browser would leave for the file.
+    e.preventDefault();
+    if (mine && e.dataTransfer.files.length) hand(e.dataTransfer.files);
+  };
 
   /** The keys go to the page. The window stays where it is: what to do there, and giving it back, would leave the screen. */
   const toPage = () => surface.current?.focus({ preventScroll: true });
@@ -213,11 +258,20 @@ export function LiveBrowser({
                 ? t("yours", { time: until ? format.dateTime(until, { timeStyle: "short" }) : "" })
                 : t(blank ? "agentAlone" : "agent")}
           </p>
+          {mine && asks && <LiveFiles key={asks.id} asks={asks} files={files} />}
+          {mine && !asks && files.given && (
+            <Notice tone="ok" role="status">
+              {t("files.given", { site: files.given })}
+            </Notice>
+          )}
         </div>
         <div
           ref={surface}
           tabIndex={mine ? 0 : -1}
           onKeyDown={onKeyDown}
+          onPaste={onPaste}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={onDrop}
           aria-label={mine ? t("surface") : undefined}
           className={`overflow-hidden rounded-xl border bg-surface-2 outline-none ${
             mine ? "border-accent focus-visible:ring-2 focus-visible:ring-accent" : "border-line"
@@ -247,7 +301,7 @@ export function LiveBrowser({
             onSubmit={(e) => {
               e.preventDefault();
               if (!typed) return;
-              void send({ kind: "text", text: typed.slice(0, 1000) });
+              void write(typed);
               setTyped("");
             }}
           >
@@ -259,7 +313,6 @@ export function LiveBrowser({
               value={typed}
               onChange={(e) => setTyped(e.currentTarget.value)}
               autoComplete="off"
-              maxLength={1000}
             />
             <Button type="submit" variant="light" leftSection={<IconSend size={16} />}>
               {t("send")}

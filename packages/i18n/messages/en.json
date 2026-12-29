@@ -1917,7 +1917,12 @@
       "not_statement": "This file is not a bank statement Bragnan can read.",
       "no_lines": "No line was understood in this file.",
       "no_key": "The key can no longer be read from the vault.",
-      "empty_key": "This item holds no key."
+      "empty_key": "This item holds no key.",
+      "browser_not_driven": "You no longer have control of the page. Take it again, then try once more.",
+      "browser_file": "This file is empty, or did not arrive whole. Choose it again.",
+      "browser_too_large": "The files given to one browser take {$browserFilesGb} GB at most, all together.",
+      "browser_no_room": "This server has no room left for this file. Free some space, then try again.",
+      "browser_over": "The page no longer asks for a file. Press its button again."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -9591,9 +9596,29 @@
     "surface": "Web page: click on the picture, type with the keyboard",
     "picture": "Picture of the page “{title}”",
     "type": "Type into the page",
-    "typeHint": "Goes to the field selected on the page. Hidden as you type.",
+    "typeHint": "Goes to the field selected on the page. Hidden as you type. You can also paste into the page itself.",
     "send": "Send",
-    "privacy": "What you type goes to the page only and is not saved. Passwords stay hidden from your assistant."
+    "privacy": "What you type goes to the page only and is not saved. Passwords stay hidden from your assistant.",
+    "files": {
+      "asks": "{site} asks for {multiple, select, true {some files} other {a file}}",
+      "where": "What you choose goes to {site}, and nowhere else.",
+      "device": "Choose on this device",
+      "deviceHint": "You can also drop or paste {multiple, select, true {some files} other {a file}} on the page.",
+      "stored": "Or from your Files",
+      "storedPlaceholder": "Search your Files",
+      "none": "No file has this name.",
+      "give": "Give to the page",
+      "cancel": "Give nothing",
+      "sending": "Sending {name}…",
+      "progress": "{percent} sent",
+      "given": "Given to {site}. Check on the page that it is there.",
+      "limits": "At most {$browserFilesGb} GB, and {$browserFilesAtOnce} files at a time.",
+      "one": "The page takes one file at a time.",
+      "tooMany": "At most {$browserFilesAtOnce} files at a time.",
+      "empty": "One of these is empty, or is a folder. Choose files.",
+      "folder": "This page wants a whole folder, which cannot be given here. Look on the page for a way to choose files instead.",
+      "notAsked": "The page does not ask for a file yet. Press its button to add a file first."
+    }
   },
   "sight": {
     "title": "What your assistant saw of your screen",
@@ -16174,7 +16199,8 @@
     "mailTest": "Signs in to the mailbox now, to receive and to send. No message is sent.",
     "browser": {
       "take": "You click and type in this page yourself, to sign in for example. Bragnan waits meanwhile.",
-      "giveBack": "Bragnan goes on from the page as you leave it."
+      "giveBack": "Bragnan goes on from the page as you leave it.",
+      "giveNothing": "The page learns that no file was chosen. To give one after all, press its button again in the page."
     },
     "askModel": "Sends your message again, to a model that can look at pictures.",
     "checks": {

@@ -28,6 +28,8 @@ const PASSWORD: &str = "correct horse battery staple";
 const PAGE: &str = r#"<!doctype html><html><head><title>Bank</title></head><body>
 <h1>Sign in to continue</h1>
 <button style="position:fixed;left:0;top:400px;width:400px;height:120px" onclick="document.title = 'Signed in'">Sign in</button>
+<input type="file" accept="video/*" style="position:fixed;left:0;top:560px;width:400px;height:60px"
+ onchange="document.title = this.files[0].name + ' ' + this.files[0].size">
 </body></html>"#;
 
 async fn origin() -> u16 {
@@ -91,6 +93,21 @@ impl Instance {
             })
             .unwrap()
     }
+}
+
+/// The person presses the page's file field; what it asks, as the live view hears it.
+async fn press_file_field(i: &Instance, base: &str) -> Value {
+    let press = json!({ "kind": "click", "x": 60, "y": 590 });
+    let (s, v) = call(&i.app, i.web("POST", &format!("{base}/input"), press)).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    let frames = i.web("GET", &format!("{base}/frames"), Value::Null);
+    let (_, seen) = read_stream(&i.app, frames, r#""accept""#).await;
+    let data = seen
+        .split("event: files\n")
+        .nth(1)
+        .and_then(|e| e.split("data: ").nth(1)?.lines().next())
+        .unwrap_or_else(|| panic!("the page asks for a file: {seen:.300}"));
+    serde_json::from_str(data).unwrap()
 }
 
 async fn instance(sandbox: String) -> Instance {
@@ -300,18 +317,102 @@ async fn the_owner_watches_and_takes_over_the_runs_browser() {
     )
     .await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+
+    // The page asks for a file (ADR-0242): the person gives one of this device, larger than a message to the driver.
+    let asks = press_file_field(&i, &base).await;
+    assert_eq!(
+        (
+            asks["host"].as_str(),
+            asks["multiple"].as_bool(),
+            asks["accept"].as_str()
+        ),
+        (Some("localhost"), Some(false), Some("video/*")),
+        "{asks}"
+    );
+    let film = vec![7u8; 5 * 1024 * 1024 + 3];
+    let raw = |size: usize, bytes: Vec<u8>| {
+        let mut req = i.web(
+            "POST",
+            &format!("{base}/files?name=Holiday.mp4&size={size}"),
+            Value::Null,
+        );
+        *req.body_mut() = Body::from(bytes);
+        req
+    };
+    // One that does not arrive whole is not given.
+    let (s, v) = call(&i.app, raw(film.len() + 1, film.clone())).await;
+    assert_eq!(
+        (s, v["fields"][0]["code"].as_str()),
+        (StatusCode::CONFLICT, Some("browser_file")),
+        "{v}"
+    );
+    let (s, v) = call(&i.app, raw(film.len(), film.clone())).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    let give = json!({ "id": asks["id"], "refs": [v["ref"]] });
+    let (s, v) = call(&i.app, i.web("POST", &format!("{base}/files/give"), give.clone())).await;
+    assert_eq!(
+        (s, v["title"].as_str()),
+        (
+            StatusCode::OK,
+            Some(format!("Holiday.mp4 {}", film.len()).as_str())
+        ),
+        "{v}"
+    );
+    // The page was answered: it asks again when its field is pressed again.
+    let (s, v) = call(&i.app, i.web("POST", &format!("{base}/files/give"), give)).await;
+    assert_eq!(
+        (s, v["fields"][0]["code"].as_str()),
+        (StatusCode::CONFLICT, Some("browser_over")),
+        "{v}"
+    );
+
+    // And one of their Files.
+    let mut upload = i.web("POST", "/api/v1/files/upload?name=plan.pdf", Value::Null);
+    *upload.body_mut() = Body::from("a plan");
+    let (s, v) = call(&i.app, upload).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    let asks = press_file_field(&i, &base).await;
+    let stored = json!({ "file_id": v["id"] });
+    let (s, v) = call(&i.app, i.web("POST", &format!("{base}/files/stored"), stored)).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    let give = json!({ "id": asks["id"], "refs": [v["ref"]] });
+    let (s, v) = call(&i.app, i.web("POST", &format!("{base}/files/give"), give)).await;
+    assert_eq!(
+        (s, v["title"].as_str()),
+        (StatusCode::OK, Some("plan.pdf 6")),
+        "{v}"
+    );
+    let unknown = json!({ "file_id": Uuid::now_v7() });
+    let (s, _) = call(&i.app, i.web("POST", &format!("{base}/files/stored"), unknown)).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+
     let (s, v) = call(
         &i.app,
         i.web("POST", &format!("{base}/control"), json!({ "take": false })),
     )
     .await;
     assert_eq!((s, v["control"].as_str()), (StatusCode::OK, Some("agent")));
+    // Nothing is given to a page that the assistant drives.
+    let (s, v) = call(&i.app, raw(film.len(), film)).await;
+    assert_eq!(
+        (s, v["fields"][0]["code"].as_str()),
+        (StatusCode::CONFLICT, Some("browser_not_driven")),
+        "{v}"
+    );
     let actions: Vec<String> =
         sqlx::query_scalar("SELECT action FROM audit_log WHERE action LIKE 'browser.%' ORDER BY id")
             .fetch_all(i.db.system())
             .await
             .unwrap();
-    assert_eq!(actions, ["browser.control.taken", "browser.control.returned"]);
+    assert_eq!(
+        actions,
+        [
+            "browser.control.taken",
+            "browser.files.given",
+            "browser.files.given",
+            "browser.control.returned"
+        ]
+    );
 
     // API tokens cannot watch or drive it.
     let (s, v) = call(

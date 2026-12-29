@@ -105,6 +105,8 @@ const BROWSER_PIDS: i64 = 512;
 const BROWSER_FILES: i64 = 4096;
 const BROWSER_SHM: i64 = 256 << 20;
 const BROWSER_TMP: i64 = 256 << 20;
+/// Where the browser keeps what a person gives to its pages (ADR-0242); its driver bounds it.
+const BROWSER_HANDED: &str = "/files";
 
 /// How runs with network reach it (ADR-0026).
 #[derive(Debug, Clone)]
@@ -247,6 +249,9 @@ impl Settings {
         spec["Entrypoint"] = Value::Null;
         spec["Cmd"] = Value::Null;
         spec["WorkingDir"] = json!("/tmp");
+        // Files a person gives to a page: on the disk, since a film does not hold in memory. The volume has no name,
+        // and goes with the container.
+        spec["Volumes"] = json!({ BROWSER_HANDED: {} });
         spec["Labels"] = json!({ "bragnan.sandbox": "run", "bragnan.sandbox.kind": "browser" });
         if let Some(list) = spec["Env"].as_array_mut() {
             list.extend(env.iter().map(|(k, v)| json!(format!("{k}={v}"))));
@@ -818,6 +823,9 @@ mod tests {
         assert_eq!(h["NetworkMode"], "none");
         assert_eq!(h["PidsLimit"], json!(BROWSER_PIDS));
         assert_eq!(h["ShmSize"], json!(BROWSER_SHM));
+        // One volume of its own without a name, and nothing of the host.
+        assert_eq!(spec["Volumes"], json!({ "/files": {} }));
+        assert!(h.get("Binds").is_none() && h.get("Mounts").is_none());
         assert!(h["Tmpfs"]["/tmp"].as_str().unwrap_or_default().contains("noexec"));
         assert_eq!(spec["Labels"]["bragnan.sandbox"], "run");
 
