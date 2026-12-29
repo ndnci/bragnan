@@ -22,6 +22,7 @@ import {
   type What,
 } from "./orders";
 import { extensionStore } from "./storage";
+import { inTurn } from "./inTurn";
 
 /** The texts of the mark, in the person's language: the window of the extension writes them here. */
 export interface Words {
@@ -75,6 +76,8 @@ const ITEMS = 250;
 /** How long a page may take to load, and how long the person has to answer. */
 const LOADS = 15_000;
 const ANSWERS = 5 * 60_000;
+/** How long the instance may take to hear what is allowed here. */
+const TELLS = 20_000;
 /** The mark goes away this long after the last thing done. */
 const MARKED = 60_000;
 
@@ -90,17 +93,15 @@ export async function hands(): Promise<Hands | null> {
 }
 
 /** Changes are made one after the other: two at once would lose one. */
-let writing: Promise<unknown> = Promise.resolve();
+const writing = inTurn();
 export function change(how: (h: Hands) => Hands): Promise<Hands | null> {
-  const written = writing.then(async () => {
+  return writing(async () => {
     const now = await hands();
     if (!now) return null;
     const then = how(now);
     await browser.storage.local.set({ [STATE]: then });
     return then;
   });
-  writing = written.catch(() => undefined);
-  return written;
 }
 
 export async function begin(h: Hands, tokens: Tokens): Promise<void> {
@@ -186,21 +187,39 @@ function sessionOf(h: Hands): Session {
   return session;
 }
 
-function send(h: Hands, method: string, path: string, body?: unknown): Promise<Response> {
+function send(
+  h: Hands,
+  method: string,
+  path: string,
+  body?: unknown,
+  signal?: AbortSignal,
+): Promise<Response> {
   return sessionOf(h).fetch(`${h.instance.url}/api/v1/computer${path}`, {
     method,
+    signal,
     headers: { "content-type": "application/json" },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
 }
 
-function tell(h: Hands, starts: boolean): Promise<Response> {
-  return send(h, "PUT", "", {
-    system: "browser",
-    version: browserName(),
-    rights: { folders: [], programs: [], sites: h.sites },
-    paused: h.paused,
-    starts,
+/**
+ * Tells the instance what is allowed here now. One at a time, each with what is chosen when it leaves: two at once could
+ * arrive in the other order, and the instance would keep the older choice.
+ */
+const telling = inTurn();
+function tell(starts: boolean): Promise<Response | null> {
+  return telling(async () => {
+    const h = await hands();
+    if (!h) return null;
+    const now = {
+      system: "browser",
+      version: browserName(),
+      rights: { folders: [], programs: [], sites: h.sites },
+      paused: h.paused,
+      starts,
+    };
+    // One that never ends would hold back every choice after it.
+    return send(h, "PUT", "", now, AbortSignal.timeout(TELLS));
   });
 }
 
@@ -226,7 +245,7 @@ async function listen(signal: AbortSignal): Promise<void> {
   let starts = true;
   while (!signal.aborted) {
     const h = await hands();
-    if (!h || !(await tell(h, starts && !work)).ok) return;
+    if (!h || !(await tell(starts && !work))?.ok) return;
     starts = false;
     const r = await sessionOf(h).fetch(`${h.instance.url}/api/v1/computer/orders`, {
       headers: { accept: "text/event-stream" },
@@ -256,8 +275,16 @@ export async function changed(): Promise<void> {
   const h = await hands();
   if (!h) return;
   if (h.paused) stop();
-  if (connection) await tell(h, false).catch(() => undefined);
-  else void connect();
+  if (!connection) {
+    void connect();
+    return;
+  }
+  // Untold, the instance would go on showing the older choice until the connection opens again: three tries.
+  for (const wait of [0, 1000, 4000]) {
+    await sleep(wait);
+    const r = await tell(false).catch(() => undefined);
+    if (r === null || (r && r.status < 500)) return;
+  }
 }
 
 /** What is at work stops, and what was accepted is not any more. */

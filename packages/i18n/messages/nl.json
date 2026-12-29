@@ -6497,7 +6497,13 @@
     "allowsAgents": "{count, plural, one {# codeeragent} other {# codeeragenten}}",
     "codingAgent": "Werk geven aan {name}",
     "commandsAsked": "er wordt voor elke opdracht om toestemming gevraagd",
-    "commandsAlone": "het start zelfstandig opdrachten"
+    "commandsAlone": "het start zelfstandig opdrachten",
+    "here": {
+      "badge": "Deze computer",
+      "info": "Je gebruikt deze computer: de Bragnan-app is hier geïnstalleerd en verbonden.",
+      "already": "De Bragnan-app staat al op deze computer, verbonden als “{name}”. Het volgende is voor een andere computer.",
+      "alreadyUnnamed": "De Bragnan-app staat al op deze computer en is verbonden. Het volgende is voor een andere computer."
+    }
   },
   "people": {
     "forMe": "Uitnodigingen voor jou",

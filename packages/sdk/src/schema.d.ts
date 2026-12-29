@@ -15816,6 +15816,11 @@ export interface components {
             /** @description `mobile`, `extension`, `cli`, `desktop` or `computer`. */
             kind: string;
             label?: string | null;
+            /**
+             * Format: uuid
+             * @description The session of the device, once it used the code.
+             */
+            session_id?: string | null;
         };
         DirectoryKey: {
             /** Format: date-time */

@@ -5,6 +5,7 @@
 mod band;
 mod desk;
 mod dictate;
+mod here;
 mod home;
 mod leave;
 mod notes;
@@ -72,7 +73,9 @@ fn links(app: &AppHandle, urls: &[Url]) {
 }
 
 fn start(app: &AppHandle) -> anyhow::Result<()> {
-    let desk = Desk::new(app.path().app_data_dir()?)?;
+    let folder = app.path().app_data_dir()?;
+    app.manage(here::Here::new(folder.join("here")));
+    let desk = Desk::new(folder)?;
     let ids: Vec<String> = desk.sessions().into_iter().map(|s| s.instance_id).collect();
     let listens = desk.options().listens;
     app.manage(desk);
@@ -86,6 +89,7 @@ fn start(app: &AppHandle) -> anyhow::Result<()> {
         notes::watch(app, id);
         work::start(app, id);
     }
+    here::wake(app);
     // The link of a program that was not installed by a package has to be declared by itself.
     #[cfg(any(target_os = "linux", all(debug_assertions, windows)))]
     app.deep_link().register_all().ok();
@@ -157,6 +161,17 @@ fn main() {
             home::forget,
             home::set_option,
             home::update,
+            here::here_needs,
+            here::here_install,
+            here::here_restart,
+            here::here_later,
+            here::here_account,
+            here::here_open,
+            here::here_start,
+            here::here_copy,
+            here::here_remove,
+            here::here_phone,
+            here::here_log,
             update::update_now,
             leave::uninstall,
             work::work,
@@ -190,7 +205,9 @@ fn main() {
         Ok(app) => {
             let code = app.run_return(|app, event| match event {
                 // The last window closed: the icon by the clock stays, unless the person chose otherwise.
-                RunEvent::ExitRequested { api, code: None, .. } if app.state::<Desk>().keeps() => {
+                RunEvent::ExitRequested { api, code: None, .. }
+                    if app.state::<Desk>().keeps() || here::needs_app(app) =>
+                {
                     api.prevent_exit();
                 }
                 #[cfg(target_os = "macos")]

@@ -10,6 +10,7 @@ import { Waiting } from "@/components/panels/DevicePairing";
 import { useCancelPairing, useCreatePairing, useMe, type NewDevicePairing } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { connectingOf, signInPath } from "@/lib/routes";
+import { rememberThisComputer } from "@/lib/thisComputer";
 
 const noopSubscribe = () => () => {};
 const here = () => window.location.pathname + window.location.search;
@@ -78,7 +79,14 @@ export default function ConnectPage() {
   return (
     <AuthShell title={t("title")} subtitle={asked.name ? t("asks", { name: asked.name }) : t("asksUnnamed")}>
       {created ? (
-        <Waiting created={created} onEnded={ended} onClose={leave} paired={t("connected")} />
+        <Waiting
+          created={created}
+          onEnded={ended}
+          onClose={leave}
+          // The app that opened this page is on this computer.
+          onPaired={rememberThisComputer}
+          paired={t("connected")}
+        />
       ) : (
         <div className="flex flex-col gap-3">
           <p className="m-0 text-sm font-medium text-ink">{t("account", { email: me.data.user.email })}</p>

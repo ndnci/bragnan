@@ -37,13 +37,19 @@
     ],
     "linux": {
       "deb": {
+        "depends": ["desktop-file-utils", "xdg-utils"],
         "desktopTemplate": "linux.desktop",
         "section": "utils",
-        "files": { "/usr/share/metainfo/com.bragnan.desktop.metainfo.xml": "linux.metainfo.xml" }
+        "files": {
+          "/usr/share/metainfo/com.bragnan.desktop.metainfo.xml": "linux.metainfo.xml"
+        }
       },
       "rpm": {
+        "depends": ["desktop-file-utils", "xdg-utils"],
         "desktopTemplate": "linux.desktop",
-        "files": { "/usr/share/metainfo/com.bragnan.desktop.metainfo.xml": "linux.metainfo.xml" }
+        "files": {
+          "/usr/share/metainfo/com.bragnan.desktop.metainfo.xml": "linux.metainfo.xml"
+        }
       }
     },
     "macOS": {
@@ -51,10 +57,55 @@
       "minimumSystemVersion": "14.0",
       "infoPlist": "Info.plist",
       "entitlements": "Entitlements.plist"
+    },
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "headerImage": "installer/head.bmp",
+        "uninstallerHeaderImage": "installer/head.bmp",
+        "sidebarImage": "installer/side.bmp",
+        "languages": [
+          "English",
+          "Arabic",
+          "Danish",
+          "Dutch",
+          "Finnish",
+          "French",
+          "German",
+          "Hindi",
+          "Armenian",
+          "Italian",
+          "Japanese",
+          "Georgian",
+          "Korean",
+          "Norwegian",
+          "Portuguese",
+          "Russian",
+          "Spanish",
+          "Swedish",
+          "Turkish",
+          "Ukrainian",
+          "SimpChinese"
+        ],
+        "customLanguageFiles": {
+          "English": "installer/English.nsh",
+          "German": "installer/German.nsh",
+          "Danish": "installer/Danish.nsh",
+          "Finnish": "installer/Finnish.nsh",
+          "Hindi": "installer/Hindi.nsh",
+          "Armenian": "installer/Armenian.nsh",
+          "Georgian": "installer/Georgian.nsh"
+        }
+      }
     }
   },
   "plugins": {
-    "deep-link": { "desktop": { "schemes": ["bragnan"] } },
+    "deep-link": {
+      "desktop": {
+        "schemes": ["bragnan"]
+      }
+    },
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQwNzYzNzMxQzExRTdCN0IKUldSN2V4N0JNVGQyMEZEOUhaVzEwN29XOUx0ZTRCQWIzRktvQkFmTGxpOGhianJoeFBYZE5oTHoK",
       "endpoints": ["https://github.com/ndnci/bragnan/releases/latest/download/bragnan-desktop-updates.json"],

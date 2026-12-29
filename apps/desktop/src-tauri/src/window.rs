@@ -13,9 +13,9 @@ use tauri::{
     AppHandle, Emitter as _, Manager as _, Url, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent,
 };
 
-use crate::desk::{Desk, held, host};
-use crate::texts::text;
-use crate::{notes, phrase};
+use crate::desk::{Desk, held};
+use crate::texts::{TEXTS, text};
+use crate::{here, notes, phrase};
 
 pub const HOME: &str = "home";
 /// The app's own page, shown until the window has its session.
@@ -142,6 +142,12 @@ fn address(base: &Url, path: Option<&str>) -> Url {
 fn cookie(header: &str, base: &Url) -> Option<Cookie<'static>> {
     let mut read = Cookie::parse(header.to_owned()).ok()?;
     read.set_domain(base.host_str()?.to_owned());
+    // The Bragnan of this computer is opened without encryption (`pair::address` allows that for this computer
+    // alone), also once it has an address of its own on the internet: it then keeps its cookies for encrypted
+    // pages, and WebKit would not give them back to it here.
+    if base.scheme() == "http" {
+        read.set_secure(false);
+    }
     Some(read)
 }
 
@@ -176,6 +182,17 @@ impl From<anyhow::Error> for Failed {
     }
 }
 
+/// Why the waiting page stays: it can ask nothing of this side, so that it is told.
+fn waiting_words() -> String {
+    let words = serde_json::Value::from(text("here.starting"));
+    let locale = serde_json::Value::from(TEXTS.locale);
+    let dir = if TEXTS.locale == "ar" { "rtl" } else { "ltr" };
+    format!(
+        "document.documentElement.lang = {locale}; document.documentElement.dir = '{dir}'; \
+         document.querySelector('[role=status]').textContent = {words};"
+    )
+}
+
 /// Gives the window its session, then sends it to `path`.
 async fn enter(
     app: &AppHandle,
@@ -185,6 +202,12 @@ async fn enter(
     path: Option<&str>,
 ) -> Result<()> {
     let desk = app.state::<Desk>();
+    let there = || of_instance(app, id).is_some();
+    here::awaited(app, base, there).await;
+    if !there() {
+        // Closed while it was starting: nothing went wrong.
+        return Ok(());
+    }
     held(&desk.entered).insert(id.to_owned(), Instant::now());
     match session(&desk, id, base).await {
         Ok(cookies) => {
@@ -208,6 +231,7 @@ pub async fn open(app: &AppHandle, id: &str, path: Option<&str>) -> Result<()> {
     let base = Url::parse(&desk.store(id)?.load()?.url).context("not an address")?;
     *held(&desk.fresh) = None;
     desk.change(|o| o.last = Some(id.to_owned())).ok();
+    here::wanted(app, &base);
     if let Some(window) = of_instance(app, id) {
         if let Some(path) = path {
             tell(&window, &serde_json::json!({ "open": path }));
@@ -217,7 +241,8 @@ pub async fn open(app: &AppHandle, id: &str, path: Option<&str>) -> Result<()> {
     let window = build(app, id, &base, true)?;
     if let Err(e) = enter(app, id, &window, &base, path).await {
         window.destroy().ok();
-        return Err(e);
+        // The app's own window says that it is off, and puts it on: no address nor connection to check.
+        return if here::off(app, &base) { home(app) } else { Err(e) };
     }
     if let Some(home) = app.get_webview_window(HOME) {
         home.close().ok();
@@ -272,7 +297,7 @@ fn build(app: &AppHandle, id: &str, base: &Url, shown: bool) -> Result<WebviewWi
     let (word, whose) = (secret.clone(), id.to_owned());
     let (here, links) = (base.clone(), app.clone());
     let builder = WebviewWindowBuilder::new(app, label(id), WebviewUrl::App(WAITING.into()))
-        .title(format!("Bragnan, {}", host(base.as_str())))
+        .title(here::title(app, base))
         .inner_size(1200.0, 820.0)
         .min_inner_size(360.0, 480.0)
         .visible(shown)
@@ -335,6 +360,11 @@ fn build(app: &AppHandle, id: &str, base: &Url, shown: bool) -> Result<WebviewWi
                     again(&window, &id, &base, page.url());
                 } else if page.event() == PageLoadEvent::Finished && page.url().origin() == base.origin() {
                     tell_about(&window, &id);
+                } else if page.event() == PageLoadEvent::Finished
+                    && page.url().path().trim_start_matches('/') == WAITING
+                    && here::starting(window.app_handle(), &base)
+                {
+                    window.eval(waiting_words()).ok();
                 }
             }
         });
@@ -406,7 +436,7 @@ fn free(folder: &Path, wanted: &Path) -> PathBuf {
 pub fn signed_out(app: &AppHandle, id: &str) {
     let desk = app.state::<Desk>();
     let url = desk.store(id).and_then(|s| s.load()).map(|s| s.url).ok();
-    let name = url.as_deref().map(host).unwrap_or_default();
+    let name = url.as_deref().map(|url| here::name(app, url)).unwrap_or_default();
     *held(&desk.closed) = url;
     leave(app, id);
     notes::signed_out(app, &name);
@@ -487,6 +517,13 @@ mod tests {
     }
 
     #[test]
+    fn the_waiting_page_has_a_place_for_its_words() {
+        let page = include_str!("../../waiting.html");
+        assert!(page.contains("role=\"status\""));
+        assert!(waiting_words().contains(&text("here.starting")));
+    }
+
+    #[test]
     fn a_path_never_leads_elsewhere() {
         let base = url("https://bragnan.example");
         assert_eq!(
@@ -502,6 +539,17 @@ mod tests {
             assert_eq!(address(&base, Some(bad)), base, "{bad}");
         }
         assert_eq!(address(&base, None), base);
+    }
+
+    #[test]
+    fn a_cookie_is_kept_for_encrypted_pages_unless_the_window_is_on_this_computer() {
+        let secure = |base| {
+            cookie("bragnan_session=x; Secure; Path=/", &url(base))
+                .unwrap()
+                .secure()
+        };
+        assert_eq!(secure("https://bragnan.example"), Some(true));
+        assert_eq!(secure("http://localhost:3000"), Some(false));
     }
 
     #[test]
