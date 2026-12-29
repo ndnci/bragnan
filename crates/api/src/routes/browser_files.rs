@@ -13,7 +13,7 @@ use axum::{
 };
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use bragnan_agent::browser_sessions::{self as sessions, BrowserSession, Control};
-use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::error::Error;
 use bragnan_db::{Scope, db_err};
 use bragnan_sandbox::client::SandboxSession;
 use bytes::{Bytes, BytesMut};
