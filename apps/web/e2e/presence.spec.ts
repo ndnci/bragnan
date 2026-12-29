@@ -6910,7 +6910,7 @@ test("an app on the web: a visitor without an account uses its page, behind a pa
   const turn = async (on: boolean) => {
     await page.goto("/admin/features");
     const panel = page.getByRole("dialog", { name: "Administration" });
-    await panel.getByRole("searchbox", { name: "Search a feature" }).fill("an app on the web");
+    await panel.getByRole("searchbox", { name: "Search a feature" }).fill("Putting an app on the web");
     const feature = panel.getByRole("listitem").first();
     await feature.getByRole("switch").click();
     await expect(feature.getByRole("switch")).toBeChecked({ checked: on });

@@ -10,14 +10,16 @@ self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim(
 const SHELL = "bragnan-shell";
 const FILES = "bragnan-files";
 /* Pages that are not the app: signing in, what others are given, what the server answers itself. */
-const ELSEWHERE = /^\/(api|login|setup|invite|shared|p|connect|import|auth|wake|healthz|readyz|\.well-known)(\/|$)/;
+const ELSEWHERE =
+  /^\/(api|login|setup|invite|shared|p|connect|import|auth|wake|healthz|readyz|\.well-known)(\/|$)/;
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/_next/static/")) event.respondWith(file(request, url));
-  else if (request.mode === "navigate" && !ELSEWHERE.test(url.pathname)) event.respondWith(page(request, url));
+  else if (request.mode === "navigate" && !ELSEWHERE.test(url.pathname))
+    event.respondWith(page(request, url));
 });
 
 /* A file has another name when it changes: the one that is kept is the right one. */

@@ -9,12 +9,21 @@ const reads = Object.entries(document.paths as Record<string, object>)
 
 describe("what a device may keep", () => {
   it("keeps requests, answers, tasks and what was told", () => {
-    for (const path of ["me", "runs/board", `runs/${ID}`, `runs/${ID}/answer`, "tasks", "notifications", "files"])
+    for (const path of [
+      "me",
+      "runs/board",
+      `runs/${ID}`,
+      `runs/${ID}/answer`,
+      "tasks",
+      "notifications",
+      "files",
+    ])
       expect(mayKeep(`/api/v1/${path}`), path).toBe(true);
   });
 
   it("never keeps what is secret, private or of the administration", () => {
-    const never = /vault|bank|health|admin|token|passkey|totp|session|private|secret|card-issuers|issued|backups|share|key/;
+    const never =
+      /vault|bank|health|admin|token|passkey|totp|session|private|secret|card-issuers|issued|backups|share|key/;
     const kept = reads.filter((path) => mayKeep(path.replace(/\{[^}]+\}/g, ID)));
     expect(kept.length).toBeGreaterThan(15);
     expect(kept.filter((path) => never.test(path))).toEqual([]);
