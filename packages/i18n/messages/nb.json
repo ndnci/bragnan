@@ -4829,11 +4829,8 @@
       "title": "Kjøringshistorikk",
       "empty": "Ingen kjøring ennå.",
       "spent": "Denne måneden: {spent} av {budget}",
-      "when": "Når",
       "cause": "Startet av",
-      "status": "Resultat",
       "cost": "Kostnad",
-      "actions": "Handlinger",
       "retry": "Prøv på nytt",
       "cancel": "Avbryt",
       "causes": {

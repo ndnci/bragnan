@@ -4829,11 +4829,8 @@
       "title": "运行历史",
       "empty": "尚无运行记录。",
       "spent": "本月：已用{spent}，预算{budget}",
-      "when": "时间",
       "cause": "启动方式",
-      "status": "结果",
       "cost": "消耗",
-      "actions": "操作",
       "retry": "重试",
       "cancel": "取消",
       "causes": {

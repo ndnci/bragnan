@@ -4829,11 +4829,8 @@
       "title": "İşləmə tarixçəsi",
       "empty": "Hələ işləmə yoxdur.",
       "spent": "Bu ay: {budget} büdcədən {spent} xərcləndi",
-      "when": "Nə vaxt",
       "cause": "Başladan",
-      "status": "Nəticə",
       "cost": "Xərc",
-      "actions": "Əməliyyatlar",
       "retry": "Təkrar cəhd",
       "cancel": "Ləğv et",
       "causes": {

@@ -4829,11 +4829,8 @@
       "title": "Çalıştırma geçmişi",
       "empty": "Henüz çalıştırma yok.",
       "spent": "Bu ay: {budget} bütçesinden {spent} harcandı",
-      "when": "Ne zaman",
       "cause": "Başlatan",
-      "status": "Sonuç",
       "cost": "Maliyet",
-      "actions": "İşlemler",
       "retry": "Yeniden dene",
       "cancel": "İptal",
       "causes": {

@@ -4829,11 +4829,8 @@
       "title": "Suoritushistoria",
       "empty": "Ei vielä suorituksia.",
       "spent": "Tässä kuussa: {spent} / {budget}",
-      "when": "Milloin",
       "cause": "Käynnistäjä",
-      "status": "Tulos",
       "cost": "Kustannus",
-      "actions": "Toiminnot",
       "retry": "Yritä uudelleen",
       "cancel": "Peruuta",
       "causes": {

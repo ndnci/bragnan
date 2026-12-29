@@ -4829,11 +4829,8 @@
       "title": "実行履歴",
       "empty": "まだ実行されていません。",
       "spent": "今月: {budget}中{spent}",
-      "when": "日時",
       "cause": "開始元",
-      "status": "結果",
       "cost": "コスト",
-      "actions": "アクション",
       "retry": "再試行",
       "cancel": "キャンセル",
       "causes": {

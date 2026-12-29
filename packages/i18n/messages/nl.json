@@ -4829,11 +4829,8 @@
       "title": "Uitvoeringsgeschiedenis",
       "empty": "Nog geen uitvoering.",
       "spent": "Deze maand: {spent} van {budget}",
-      "when": "Wanneer",
       "cause": "Gestart door",
-      "status": "Resultaat",
       "cost": "Kosten",
-      "actions": "Acties",
       "retry": "Opnieuw proberen",
       "cancel": "Annuleren",
       "causes": {

@@ -4829,11 +4829,8 @@
       "title": "Historial de ejecuciones",
       "empty": "Aún no hay ejecuciones.",
       "spent": "Este mes: {spent} de {budget}",
-      "when": "Cuándo",
       "cause": "Iniciada por",
-      "status": "Resultado",
       "cost": "Coste",
-      "actions": "Acciones",
       "retry": "Reintentar",
       "cancel": "Cancelar",
       "causes": {

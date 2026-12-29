@@ -17,6 +17,7 @@ its Conventional Commits.
   ([Past the limits](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#past-the-limits-of-one-request))
 - **When one is stopped all the same, you get what it found**, why it stopped, and a button to its request to ask for the rest. It was a single
   sentence in English. The history says which limit it was.
+- **The history of an automation is a list, no longer a wide table.** On a phone, its buttons were outside of the screen.
 - **Fixed:** the messages of Bragnan showed `##` and `**` in Telegram, in the other chat apps and in the inbox. They have their titles, lists and links now;
   an email, a digest and a push have the words alone.
 - **Fixed:** a message of an automation no longer says its name twice, and one that failed, that spent its budget or that is on hold says so in a sentence

@@ -4829,11 +4829,8 @@
       "title": "Körhistorik",
       "empty": "Ingen körning än.",
       "spent": "Denna månad: {spent} av {budget}",
-      "when": "När",
       "cause": "Startad av",
-      "status": "Resultat",
       "cost": "Kostnad",
-      "actions": "Åtgärder",
       "retry": "Försök igen",
       "cancel": "Avbryt",
       "causes": {

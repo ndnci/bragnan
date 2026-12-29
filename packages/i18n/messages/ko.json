@@ -4829,11 +4829,8 @@
       "title": "실행 기록",
       "empty": "아직 실행되지 않았습니다.",
       "spent": "이번 달: {budget} 중 {spent}",
-      "when": "시각",
       "cause": "시작한 주체",
-      "status": "결과",
       "cost": "비용",
-      "actions": "작업",
       "retry": "재시도",
       "cancel": "취소",
       "causes": {

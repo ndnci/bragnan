@@ -4829,11 +4829,8 @@
       "title": "Ausführungsverlauf",
       "empty": "Noch keine Ausführung.",
       "spent": "Diesen Monat: {spent} von {budget}",
-      "when": "Wann",
       "cause": "Gestartet durch",
-      "status": "Ergebnis",
       "cost": "Kosten",
-      "actions": "Aktionen",
       "retry": "Erneut",
       "cancel": "Abbrechen",
       "causes": {

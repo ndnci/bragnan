@@ -4829,11 +4829,8 @@
       "title": "Historique des exécutions",
       "empty": "Aucune exécution pour l’instant.",
       "spent": "Ce mois-ci : {spent} sur {budget}",
-      "when": "Quand",
       "cause": "Déclenchée par",
-      "status": "Résultat",
       "cost": "Coût",
-      "actions": "Actions",
       "retry": "Relancer",
       "cancel": "Annuler",
       "causes": {
@@ -16122,7 +16119,7 @@
         "about": "Ceux d’aujourd’hui"
       },
       "mail": {
-        "name": "e-mail",
+        "name": "E-mail",
         "about": "Ce qui est arrivé depuis hier et attend quelque chose de vous"
       },
       "inbox": {

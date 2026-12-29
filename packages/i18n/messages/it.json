@@ -4829,11 +4829,8 @@
       "title": "Cronologia delle esecuzioni",
       "empty": "Ancora nessuna esecuzione.",
       "spent": "Questo mese: {spent} su {budget}",
-      "when": "Quando",
       "cause": "Avviata da",
-      "status": "Esito",
       "cost": "Costo",
-      "actions": "Azioni",
       "retry": "Riprova",
       "cancel": "Annulla",
       "causes": {
