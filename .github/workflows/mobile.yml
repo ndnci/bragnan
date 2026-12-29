@@ -124,11 +124,18 @@ jobs:
       - name: Build
         # For the simulator: a build for a phone needs an Apple account to be signed. No -sdk: the watch has its own.
         working-directory: apps/mobile/ios
+        # Expo gives 5 seconds to the search for its modules, while everything else compiles: a busy Mac needs more. Once
+        # the rest is compiled, that search has the Mac to itself: a second build, for this reason only.
         run: |
           set -o pipefail
-          xcodebuild -workspace Bragnan.xcworkspace -scheme Bragnan -configuration Release \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO -quiet build
+          build() {
+            xcodebuild -workspace Bragnan.xcworkspace -scheme Bragnan -configuration Release \
+              -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+              ARCHS=arm64 CODE_SIGNING_ALLOWED=NO -quiet build 2>&1 | tee "$RUNNER_TEMP/build.log"
+          }
+          build && exit 0
+          grep -q 'scan-modules. timed out' "$RUNNER_TEMP/build.log" || exit 1
+          build
       - name: Its widgets and its watch are in it, with their texts
         working-directory: apps/mobile/ios/build/Build/Products/Release-iphonesimulator/Bragnan.app
         run: |
