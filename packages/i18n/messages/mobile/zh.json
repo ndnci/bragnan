@@ -28,6 +28,9 @@
     "fingerprintTitle": "比较实例密钥",
     "fingerprintBody": "它必须与您的实例在配对码旁边显示的密钥一致。如果不一致，则说明有其他人在回应：请勿继续。",
     "confirm": "一致，配对",
+    "linkTitle": "要将这台手机连接到此地址吗？",
+    "linkBody": "有链接请求建立连接。仅当您刚刚在自己的 Bragnan 中生成此代码时才接受：您在应用中写入的内容将发送到此地址。",
+    "linkConfirm": "连接这台手机",
     "pairing": "正在配对…",
     "cameraDenied": "允许使用摄像头扫描二维码，或者改为粘贴链接。",
     "errors": {

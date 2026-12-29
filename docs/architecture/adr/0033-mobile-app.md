@@ -42,8 +42,9 @@ lives in `packages/client`, which the browser extension shares (ADR-0034):
 - **The link.** `bragnan://pair?url=…&code=…&fp=…` comes from the web's pairing dialog, as a QR code
   or pasted. A person can also type the address and the code.
 - **Before any code is sent.** The app fetches `/.well-known/bragnan` and checks its Ed25519
-  signature. When the link carries a fingerprint, the key must match it. The app then shows the
-  fingerprint and waits for the person to confirm, so a tampered address cannot receive the code.
+  signature. When the link carries a fingerprint, the key must match it. When the address was typed,
+  or when a link from outside opened the app, the app shows the address or the fingerprint and waits for
+  the person to confirm: anybody can make a link, and it would tie the phone to a server of theirs.
 - **The pairing answer.** It must carry the same fingerprint and instance id, or the app drops it.
 - **Crypto.** Hermes has no WebCrypto Ed25519 or SHA-256, so `@noble/curves` and `@noble/hashes`
   are passed to the SDK's `verifyDiscovery` and `fingerprintOf`. Browsers keep WebCrypto.

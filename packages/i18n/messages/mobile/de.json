@@ -28,6 +28,9 @@
     "fingerprintTitle": "Vergleiche den Schlüssel der Instanz",
     "fingerprintBody": "Er muss mit dem Schlüssel übereinstimmen, den deine Instanz neben dem Code anzeigt. Wenn nicht, antwortet jemand anderes: Mach nicht weiter.",
     "confirm": "Stimmt überein, koppeln",
+    "linkTitle": "Dieses Telefon mit dieser Adresse verbinden?",
+    "linkBody": "Ein Link fragt danach. Akzeptiere nur, wenn du diesen Code gerade in deinem eigenen Bragnan erstellt hast: Was du in der App schreibst, geht an diese Adresse.",
+    "linkConfirm": "Dieses Telefon verbinden",
     "pairing": "Kopplung läuft…",
     "cameraDenied": "Erlaube die Kamera, um den Code zu scannen, oder füge stattdessen den Link ein.",
     "errors": {

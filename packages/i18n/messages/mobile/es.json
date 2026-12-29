@@ -28,6 +28,9 @@
     "fingerprintTitle": "Compara la clave de la instancia",
     "fingerprintBody": "Debe coincidir con la clave que tu instancia muestra junto al código. Si no coincide, responde otra persona: no sigas.",
     "confirm": "Coincide, vincular",
+    "linkTitle": "¿Conectar este teléfono a esta dirección?",
+    "linkBody": "Un enlace lo solicita. Acéptalo solo si acabas de crear este código en tu propio Bragnan: lo que escribas en la app irá a esta dirección.",
+    "linkConfirm": "Conectar este teléfono",
     "pairing": "Vinculando…",
     "cameraDenied": "Permite la cámara para escanear el código, o pega el enlace.",
     "errors": {
