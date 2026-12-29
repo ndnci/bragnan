@@ -76,7 +76,7 @@ pub(crate) async fn since(pool: &PgPool, automation: Uuid) -> Result<String, Err
         "SELECT ar.scheduled_for, m.content FROM automation_runs ar
          JOIN LATERAL (SELECT content FROM messages WHERE run_id = ar.run_id AND role = 'agent'
                        ORDER BY created_at DESC LIMIT 1) m ON true
-         WHERE ar.automation_id = $1 AND ar.status = 'succeeded' AND ar.ending IS DISTINCT FROM ALL ('{nothing,with_brief}'::text[])
+         WHERE ar.automation_id = $1 AND ar.status = 'succeeded' AND coalesce(ar.ending, '') NOT IN ('nothing', 'with_brief')
          ORDER BY ar.scheduled_for DESC LIMIT 1",
     )
     .bind(automation)
