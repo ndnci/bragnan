@@ -576,7 +576,7 @@ mod tests {
     fn the_points_are_short_and_few() {
         let many = format!(
             r#"Here: {{"points":[{}]}}"#,
-            vec![r#"{"text":" No\n pork. ","never":["Ham",""]}"#; 12].join(",")
+            [r#"{"text":" No\n pork. ","never":["Ham",""]}"#; 12].join(",")
         );
         let points = listed(&many);
         assert_eq!(points.len(), MOST_POINTS);
