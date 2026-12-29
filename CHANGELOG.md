@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### The Android app, to download
+- **Each version now has the Android app as a file on GitHub**, `bragnan-android.apk`, for who does not use Google Play. It is always signed with the same
+  key, so the next one installs over it and your phone stays paired.
+  ([Installing the app](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md#installing-the-app))
+
 ### Answering in your own words
 - **When Bragnan waits for you, write what you want instead of pressing a button.** What waits is not done, its card goes, and the request goes on with your
   message, on the web, on your phone, in the terminal (`m`) and in the chat apps. A message never allows anything, not even "yes": only the button does.
