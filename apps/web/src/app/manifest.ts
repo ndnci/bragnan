@@ -6,6 +6,8 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /** Web app manifest (W-017): installable app with the Bragnan mark. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    // Who this app is, whatever its first address becomes.
+    id: `${base}/`,
     name: "Bragnan",
     short_name: "Bragnan",
     description:

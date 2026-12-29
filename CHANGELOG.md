@@ -15,6 +15,15 @@ its Conventional Commits.
   your answer" leads back to it.
 - **Fixed:** when a request stopped before its end, the phone app did not show the answers it offers to go on. They are buttons there too now.
 
+### Bragnan on your phone, from the browser
+- **The app opens faster**, most of all on a phone and on a slow connection. All its texts came again inside the page each time it was
+  opened, about 240 KB, and the page is 30 times lighter without them; your browser now keeps them until the next version.
+  What you type before the page is ready counts, and a form sent too early goes as soon as it is.
+- **Fixed:** dictating sometimes recorded nothing on a phone. When the finger stayed a little on the microphone and left before it was open,
+  Bragnan took it for the end. Now letting go ends it only when you held the button while it was listening.
+- **When the microphone does not open, or nothing is understood, Bragnan says so** and offers to start again, with what you had already said.
+  It used to wait without a word. What you said is also kept when you leave the app, when a call comes, or when the browser never says that it ended.
+
 ### The phone app works like the web app
 - **One button with its choices instead of a wall of buttons.** Allowing an action, sending a message another way, copying an answer or proposing a
   change use the same drop-downs, icons and quiet refusals as Bragnan in a browser on a phone.

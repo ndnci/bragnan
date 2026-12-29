@@ -27,8 +27,13 @@ export async function openMicrophone(): Promise<MediaStream> {
 
 /** Reads how loud the microphone is right now. Everything is 0 once closed. */
 export interface Meter {
-  /** The level (0 to 1) over the last hundredths of a second. */
+  /** The level (0 to 1) over the last hundredths of a second; 0 when it cannot be read. */
   level(): number;
+  /**
+   * Whether the level is really measured. A phone may hold the sound of a page back (another app took it, the
+   * voice of an answer has just ended): it is asked for again, and what it says meanwhile means nothing.
+   */
+  measures(): boolean;
   /** The energy of each band of the voice, low to high. */
   bands(out: Float32Array): void;
   close(): void;
@@ -54,6 +59,12 @@ export function openMeter(stream: MediaStream): Meter {
       if (!open || context.state !== "running") return 0;
       analyser.getByteTimeDomainData(samples);
       return level(samples);
+    },
+    measures() {
+      if (!open) return false;
+      if (context.state === "running") return true;
+      void context.resume().catch(() => undefined);
+      return false;
     },
     bands(out) {
       if (!open) return void out.fill(0);
