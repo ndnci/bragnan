@@ -87,3 +87,35 @@ test("an answer without any work has no list", async ({ page }) => {
   await expect(page.getByTestId("answer-card")).toContainText(ANSWER);
   await expect(page.getByTestId("work-log")).toHaveCount(0);
 });
+
+test("what it asks on the way has its room under the header", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  const long: Event = [
+    "approval.requested",
+    {
+      approval_id: "a1",
+      tool: "mail_send",
+      title: "Send an email",
+      risk: "sensitive",
+      summary: "To Sam Rivera",
+      shown: [
+        { name: "to", text: "Sam Rivera <sam@example.org>" },
+        {
+          name: "body",
+          text: Array.from({ length: 30 }, (_, i) => `Line ${i + 1} of the message.`).join("\n"),
+        },
+      ],
+      can_remember: true,
+      expires_at: 4_000_000_000,
+    },
+  ];
+  await ask(page, [...WORK, long, ["run.status", { status: "waiting_user" }]]);
+  await expect(page.getByTestId("work-log")).toBeVisible();
+  const card = page.getByTestId("approval-card");
+  await expect(card.getByRole("button", { name: "Allow" })).toBeInViewport({ ratio: 1 });
+  const bar = (await page.getByRole("banner").boundingBox())!;
+  await expect
+    .poll(async () => (await page.getByTestId("run-speech").boundingBox())!.y)
+    .toBeGreaterThanOrEqual(bar.y + bar.height);
+  await page.screenshot({ path: "demo-e2e/.results/asks-while-it-works.png" });
+});

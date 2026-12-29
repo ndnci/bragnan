@@ -133,7 +133,7 @@ export function RunSpeech({
         role="status"
         aria-live="polite"
         aria-label={label}
-        className="speech"
+        className={approval ? "speech speech-asks" : "speech"}
         data-apart={aside || bare || undefined}
         data-plain={(bare && tone === "accent") || undefined}
         data-tone={tone}

@@ -331,7 +331,7 @@ pub fn shown_when_asked(kind: ProviderKind, id: &str) -> bool {
     match kind {
         ProviderKind::Anthropic => usually_thinks(id),
         ProviderKind::Gemini | ProviderKind::Openai => by_name(kind, id).is_some(),
-        ProviderKind::Chatgpt => true,
+        ProviderKind::Chatgpt | ProviderKind::Fake => true,
         _ => false,
     }
 }
