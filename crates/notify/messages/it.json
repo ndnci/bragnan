@@ -70,8 +70,14 @@
     "Cerca sul web",
     "La voce su questo server",
     "Un’app di chat",
-    "Un kit scientifico"
+    "Un kit scientifico",
+    "Creazione di immagini",
+    "Creazione di video",
+    "Creazione di musica",
+    "Creazione di effetti sonori",
+    "Creazione di file audio parlati"
   ],
+  "feature_services": "Richiede un servizio che lo faccia, con una tua chiave: {services}.",
   "feature_request_title": "{name} richiede una funzionalità: {feature}",
   "setting_request_title": "{name} chiede un'impostazione: {setting}",
   "setting_request_body": "Apri questo messaggio per accettare o rifiutare.",

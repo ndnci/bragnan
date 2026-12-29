@@ -433,6 +433,32 @@
       "over": "{model}, o modelo padrão, terminou em {date}. Escolha outro.",
       "overTitle": "Este modelo terminou",
       "makeDefault": "Usar por predefinição",
+      "order": {
+        "help": "O primeiro responde. Quando ele falha ou fica sem crédito, o Bragnan continua sozinho com o de baixo. Um administrador pode desativar isso.",
+        "up": "Mover para cima",
+        "down": "Mover para baixo",
+        "upInfo": "Ele responde antes do que está acima dele. O primeiro da lista torna-se o predefinido.",
+        "downInfo": "O de baixo responde primeiro. Este assume quando os outros não conseguem responder.",
+        "first": "Ele já é o primeiro.",
+        "last": "Ele já é o último."
+      },
+      "left": {
+        "credit": "Crédito restante",
+        "span": {
+          "five_hours": "Janela de cinco horas",
+          "day": "Hoje",
+          "week": "Esta semana",
+          "month": "Este mês",
+          "plan": "Incluído no seu plano",
+          "key": "Limite definido nesta chave"
+        },
+        "leftUsed": "{left} restantes · {part} usados",
+        "used": "{part} usados",
+        "renewsAt": "Renovado às {when}",
+        "renewsOn": "Renovado em {when}",
+        "exhaustedTitle": "Não resta nada neste serviço",
+        "exhausted": "Ele volta a responder assim que adicionar crédito lá, ou quando o limite for renovado. Entretanto, o Bragnan continua com os seus outros fornecedores, se os houver."
+      },
       "enabled": "Ativado",
       "sharedBadge": "Partilhado",
       "local": "Local",
@@ -1125,7 +1151,12 @@
           "search": "Pesquisa na web",
           "voice": "Voz neste servidor",
           "chat_app": "Uma aplicação de chat",
-          "kit": "Um kit de ciências"
+          "kit": "Um kit de ciências",
+          "images": "Criar imagens",
+          "videos": "Criar vídeos",
+          "music": "Criar música",
+          "sounds": "Criar efeitos sonoros",
+          "speech": "Criar ficheiros de áudio com fala"
         },
         "setUpFirst": "Configura-se no seu ecrã, em Administração. Depois diga que está lá: as pessoas que pediram são informadas.",
         "open": "Abrir o seu ecrã",
@@ -1855,6 +1886,7 @@
       "key_needed": "Este servidor pede uma chave: cole-a aqui.",
       "key_rejected": "O fornecedor recusou esta chave. Verifique se foi copiada na íntegra e ainda está ativa.",
       "key_no_credit": "Esta chave funciona, mas a sua conta não tem crédito restante. Adicione crédito no fornecedor e tente novamente.",
+      "providers_mixed": "Os seus próprios provedores e os emprestados a todos têm, cada um, a sua própria ordem.",
       "provider_unreachable": "O fornecedor não respondeu. Verifique o endereço ou tente novamente dentro de instantes.",
       "not_connected": "O GitHub não está ligado. Ligue-o em O meu Bragnan, GitHub.",
       "diverged": "O branch mudou no GitHub desde o último push.",
@@ -11863,6 +11895,7 @@
       "oauth_connection_added": "Ligou uma conta de outro serviço",
       "oauth_connection_removed": "Desligou uma conta de outro serviço",
       "oauth_connection_renewed": "Renovou a ligação a outro serviço",
+      "provider_arrange": "Alterou a ordem dos provedores de modelos",
       "provider_create": "Adicionou um fornecedor de modelo",
       "provider_delete": "Removeu um fornecedor de modelo",
       "provider_update": "Alterou um fornecedor de modelo",

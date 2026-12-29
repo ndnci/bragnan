@@ -433,6 +433,32 @@
       "over": "{model}, il modello predefinito, è terminato il {date}. Scegline un altro.",
       "overTitle": "Questo modello è terminato",
       "makeDefault": "Usa come predefinito",
+      "order": {
+        "help": "Risponde il primo. Quando fallisce o non ha più credito, Bragnan passa da solo a quello sotto. Un amministratore può disattivare questa funzione.",
+        "up": "Sposta su",
+        "down": "Sposta giù",
+        "upInfo": "Risponde prima di quello che sta sopra. Il primo della lista diventa quello predefinito.",
+        "downInfo": "Risponde prima quello che sta sotto. Questo subentra quando gli altri non possono rispondere.",
+        "first": "È già il primo.",
+        "last": "È già l'ultimo."
+      },
+      "left": {
+        "credit": "Credito rimanente",
+        "span": {
+          "five_hours": "Finestra di cinque ore",
+          "day": "Oggi",
+          "week": "Questa settimana",
+          "month": "Questo mese",
+          "plan": "Incluso nel tuo piano",
+          "key": "Limite impostato su questa chiave"
+        },
+        "leftUsed": "{left} rimanenti · {part} utilizzati",
+        "used": "{part} utilizzati",
+        "renewsAt": "Rinnovato alle {when}",
+        "renewsOn": "Rinnovato il {when}",
+        "exhaustedTitle": "Nessun credito rimanente su questo servizio",
+        "exhausted": "Risponderà di nuovo quando aggiungi credito lì, o quando il suo limite verrà rinnovato. Nel frattempo, Bragnan passa agli altri tuoi provider, se ce ne sono."
+      },
       "enabled": "Attivo",
       "sharedBadge": "Condiviso",
       "local": "Locale",
@@ -1125,7 +1151,12 @@
           "search": "Ricerca web",
           "voice": "Voce su questo server",
           "chat_app": "Un'app di chat",
-          "kit": "Un kit scientifico"
+          "kit": "Un kit scientifico",
+          "images": "Creazione di immagini",
+          "videos": "Creazione di video",
+          "music": "Creazione di musica",
+          "sounds": "Creazione di effetti sonori",
+          "speech": "Creazione di file audio parlati"
         },
         "setUpFirst": "La sua schermata in Amministrazione lo configura. Poi dì che è lì: le persone che hanno chiesto vengono informate.",
         "open": "Apri la sua schermata",
@@ -1855,6 +1886,7 @@
       "key_needed": "Questo server richiede una chiave: incollala qui.",
       "key_rejected": "Il fornitore ha rifiutato questa chiave. Verifica che sia copiata per intero e ancora attiva.",
       "key_no_credit": "Questa chiave funziona, ma il suo account non ha più credito. Ricaricalo presso il fornitore e riprova.",
+      "providers_mixed": "I tuoi provider e quelli prestati a tutti hanno ciascuno il proprio ordine.",
       "provider_unreachable": "Il fornitore non ha risposto. Verifica l’indirizzo o riprova tra un momento.",
       "not_connected": "GitHub non è collegato. Collegalo in Il mio Bragnan, GitHub.",
       "diverged": "Il branch è cambiato su GitHub dall’ultimo invio.",
@@ -11863,6 +11895,7 @@
       "oauth_connection_added": "Ha collegato un account di un altro servizio",
       "oauth_connection_removed": "Ha scollegato un account di un altro servizio",
       "oauth_connection_renewed": "Ha rinnovato il collegamento a un altro servizio",
+      "provider_arrange": "Hai modificato l'ordine dei provider di modelli",
       "provider_create": "Ha aggiunto un fornitore di modelli",
       "provider_delete": "Ha rimosso un fornitore di modelli",
       "provider_update": "Ha cambiato un fornitore di modelli",

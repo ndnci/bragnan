@@ -27424,6 +27424,45 @@
         }
       }
     },
+    "/api/v1/providers/order": {
+      "put": {
+        "tags": [
+          "providers"
+        ],
+        "operationId": "orderProviders",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProviderOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/providers/subscriptions": {
       "get": {
         "tags": [
@@ -27606,6 +27645,55 @@
             }
           },
           "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/providers/{id}/left": {
+      "get": {
+        "tags": [
+          "providers"
+        ],
+        "summary": "What the service says is left. Everything is absent when it says nothing, refuses to say it to this key, or cannot be\nreached: that breaks nothing. Your own providers, and those lent to everyone for administrators.",
+        "operationId": "getProviderLeft",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderLeft"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -47791,7 +47879,8 @@
           "local",
           "built_in",
           "group",
-          "capabilities"
+          "capabilities",
+          "says_left"
         ],
         "properties": {
           "built_in": {
@@ -47842,6 +47931,10 @@
           },
           "requires_key": {
             "type": "boolean"
+          },
+          "says_left": {
+            "type": "boolean",
+            "description": "The service says what is left to who has a key: `GET /providers/{id}/left` (ADR-0252)."
           },
           "sign_in": {
             "type": [
@@ -64981,6 +65074,23 @@
           }
         }
       },
+      "ProviderCredit": {
+        "type": "object",
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217."
+          }
+        }
+      },
       "ProviderDto": {
         "type": "object",
         "required": [
@@ -65100,6 +65210,89 @@
           "shared": {
             "type": "boolean",
             "description": "Shared with every user of the instance (managed by administrators)."
+          }
+        }
+      },
+      "ProviderLeft": {
+        "type": "object",
+        "required": [
+          "limits",
+          "exhausted"
+        ],
+        "properties": {
+          "credit": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ProviderCredit",
+                "description": "What was paid or given, outside of what a plan includes. Absent when the service does not say it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exhausted": {
+            "type": "boolean",
+            "description": "The service answers nothing more until credit is added or a limit is renewed."
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProviderLimit"
+            }
+          }
+        }
+      },
+      "ProviderLimit": {
+        "type": "object",
+        "required": [
+          "span",
+          "used"
+        ],
+        "properties": {
+          "left": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ProviderCredit",
+                "description": "What is left of it, when it is money."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resets_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "span": {
+            "type": "string",
+            "description": "`five_hours`, `day`, `week`, `month`, `plan` (what the plan includes until it is renewed) or `key` (a cap put on\nthis key)."
+          },
+          "used": {
+            "type": "number",
+            "format": "double",
+            "description": "The used part, from 0 to 1."
+          }
+        }
+      },
+      "ProviderOrderRequest": {
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Your own providers, or those lent to everyone, never both. The first that answers becomes the default; the others\ntake over in this order when it fails or has no credit left.",
+            "maxItems": 200,
+            "minItems": 1
           }
         }
       },
@@ -68333,7 +68526,12 @@
           "search",
           "voice",
           "chat_app",
-          "kit"
+          "kit",
+          "images",
+          "videos",
+          "music",
+          "sounds",
+          "speech"
         ]
       },
       "SandboxFeatures": {

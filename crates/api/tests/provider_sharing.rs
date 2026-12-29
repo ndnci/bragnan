@@ -440,3 +440,126 @@ async fn openrouter_is_told_of_the_project_until_it_is_turned_off() {
     let (s, v) = ada.send("PATCH", &uri, json!({ "label": "Ours" })).await;
     assert_eq!((s, v["names_app"].as_bool()), (StatusCode::OK, Some(false)));
 }
+
+/// The order of the providers (ADR-0251): the first that answers is the default, the others take over in this order.
+#[tokio::test]
+async fn the_order_of_providers_says_who_answers_and_who_takes_over() {
+    let (db, ada, bob) = instance().await;
+    let new = |label: &str, shared: bool| {
+        json!({ "kind": "deepseek", "label": label, "api_key": "sk-test-0123456789",
+                "default_model": format!("{label}-model"), "shared": shared })
+    };
+    let (one, two, three) = (
+        ada.add(new("one", false)).await,
+        ada.add(new("two", false)).await,
+        ada.add(new("three", false)).await,
+    );
+    let (lent, other) = (
+        ada.add(new("lent", true)).await,
+        ada.add(new("other", true)).await,
+    );
+    let labels = async |p: &Person| -> Vec<String> {
+        let (_, list) = p.send("GET", "/providers", Value::Null).await;
+        let of = |v: &Value| v["label"].as_str().unwrap().to_owned();
+        list.as_array().unwrap().iter().map(of).collect()
+    };
+    let takes_over = async || -> Vec<String> {
+        let mut tx = db.scoped(ada.scope).await.unwrap();
+        let ws: Uuid = sqlx::query_scalar("SELECT workspace_id FROM memberships WHERE user_id = $1 LIMIT 1")
+            .bind(ada.scope.user_id)
+            .fetch_one(&mut *tx)
+            .await
+            .unwrap();
+        let main = routing::choices(&mut tx, ada.scope, ws)
+            .await
+            .unwrap()
+            .main
+            .unwrap()
+            .unwrap();
+        let others = routing::others(&mut tx, ada.scope, ws, &main, false)
+            .await
+            .unwrap();
+        main.into_iter().chain(others).map(|c| c.model).collect()
+    };
+    assert_eq!(labels(&ada).await, ["one", "two", "three", "lent", "other"]);
+
+    let (s, v) = ada
+        .send("PUT", "/providers/order", json!({ "ids": [three, one, two] }))
+        .await;
+    assert_eq!(s, StatusCode::NO_CONTENT, "{v}");
+    assert_eq!(labels(&ada).await, ["three", "one", "two", "lent", "other"]);
+    assert_eq!(ada.provider(&three).await.unwrap()["is_default"], true);
+    assert_eq!(ada.provider(&one).await.unwrap()["is_default"], false);
+    assert_eq!(
+        takes_over().await,
+        [
+            "three-model",
+            "one-model",
+            "two-model",
+            "lent-model",
+            "other-model"
+        ]
+    );
+
+    // One that is off cannot answer: the one below it is the default.
+    let (s, _) = ada
+        .send("PATCH", &format!("/providers/{two}"), json!({ "enabled": false }))
+        .await;
+    assert_eq!(s, StatusCode::OK);
+    ada.send("PUT", "/providers/order", json!({ "ids": [two, one, three] }))
+        .await;
+    assert_eq!(ada.provider(&one).await.unwrap()["is_default"], true);
+
+    // Those lent to everyone have an order of their own, that administrators choose.
+    let turned = json!({ "ids": [other, lent] });
+    let (s, _) = bob.send("PUT", "/providers/order", turned.clone()).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    assert_eq!(labels(&bob).await, ["lent", "other"]);
+    let (s, _) = ada.send("PUT", "/providers/order", turned).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    assert_eq!(labels(&bob).await, ["other", "lent"]);
+    assert_eq!(ada.provider(&one).await.unwrap()["is_default"], true);
+
+    // Never both kinds, twice the same, nothing, nor somebody else's.
+    for ids in [
+        json!([one, lent]),
+        json!([one, one]),
+        json!([]),
+        json!([Uuid::now_v7()]),
+    ] {
+        let (s, _) = ada.send("PUT", "/providers/order", json!({ "ids": ids })).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{ids}");
+    }
+    let (s, _) = bob.send("PUT", "/providers/order", json!({ "ids": [one] })).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+}
+
+/// What is left at a service (ADR-0252): said to who has the key, never to who only uses it, and nothing when it refuses.
+#[tokio::test]
+async fn what_is_left_at_a_service_is_said_to_who_has_its_key() {
+    let (_db, ada, bob) = instance().await;
+    let left =
+        async |p: &Person, id: &str| p.send("GET", &format!("/providers/{id}/left"), Value::Null).await;
+    let deepseek =
+        |shared: bool| json!({ "kind": "deepseek", "api_key": "sk-test-0123456789", "shared": shared });
+    let nothing = json!({ "credit": null, "limits": [], "exhausted": false });
+
+    let lent = ada.add(deepseek(true)).await;
+    let (s, v) = left(&ada, &lent).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(v["credit"], json!({ "amount": 12.5, "currency": "USD" }));
+    assert_eq!(v["exhausted"], false);
+    assert_eq!(left(&bob, &lent).await.0, StatusCode::FORBIDDEN);
+
+    let own = bob.add(deepseek(false)).await;
+    assert_eq!(left(&bob, &own).await.1["credit"]["amount"], 12.5);
+    assert_eq!(left(&ada, &own).await.0, StatusCode::NOT_FOUND);
+
+    // One that documents nothing, and one that answers something else.
+    for kind in ["mistral", "novita"] {
+        let id = ada
+            .add(json!({ "kind": kind, "api_key": "sk-test-0123456789" }))
+            .await;
+        assert_eq!(left(&ada, &id).await, (StatusCode::OK, nothing.clone()), "{kind}");
+    }
+}

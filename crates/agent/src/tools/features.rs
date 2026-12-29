@@ -2,7 +2,8 @@
 //! It is asked every time, and approving is the decision: an administrator's turns a feature of the code
 //! sandbox on and the request goes on with its tools, anyone else's sends their request to the
 //! administrators. What is set up on a screen (ADR-0111) is not approved here by an administrator: a part of
-//! the server to install is put on a card under the answer (ADR-0140), for the rest they are given the way.
+//! the server to install, or a service that creates what was asked (ADR-0253), is put on a card under the answer
+//! (ADR-0140), for the rest they are given the way.
 //! The tool never turns anything on by itself: the database accepts that from an
 //! administrator only. While nothing a request may need is off, it is found by search like any other.
 
@@ -62,7 +63,8 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   keep it), `search` (a web search service), `voice` (speech kept on this server: voice \
                   already works with the browser's own), `chat_app` \
                   (talking to you from Telegram, WhatsApp…: name it), `kit` (a science kit for the \
-                  workshop: name it). The person sees the request and approves it; an administrator turns \
+                  workshop: name it), `images`, `videos`, `music`, `sounds` (sound effects), `speech` (a text \
+                  read aloud in a file): a service that creates them. The person sees the request and approves it; an administrator turns \
                   it on at once, anyone else asks their administrators. Say in `reason`, in the person's \
                   language, what it is for: administrators read it, so leave out private details.",
     parameters: json!({
@@ -85,6 +87,8 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
 struct Asked {
     feature: Feature,
     here: Here,
+    /// It is there already.
+    on: bool,
     admin: bool,
     waiting: bool,
     locale: String,
@@ -104,38 +108,45 @@ impl RequestFeature {
         let on = features::current(&mut tx, self.initial).await?;
         let admin = bragnan_db::can(&mut tx, feature.capability()).await?;
         let waiting = requests::asked_at(&mut tx, feature).await?.is_some();
+        let created = requests::created(&mut tx, feature, false).await?;
         let locale: Option<String> = sqlx::query_scalar("SELECT locale FROM users WHERE id = app_user()")
             .fetch_optional(&mut *tx)
             .await
             .map_err(db_err)?;
         tx.commit().await.map_err(db_err)?;
+        let here = Here {
+            features: on,
+            sandbox: self.sandbox.is_some(),
+            setup: self.setup.clone(),
+        };
         Ok(Asked {
             feature,
-            here: Here {
-                features: on,
-                sandbox: self.sandbox.is_some(),
-                setup: self.setup.clone(),
-            },
+            on: created || feature.is_on(&here),
+            here,
             admin,
             waiting,
             locale: locale.unwrap_or_else(|| "en".into()),
         })
     }
 
-    /// The part of the server that a card proposes to this administrator, instead of asking. Never once the
-    /// request has read outside content: a page may be behind it, and installing asks for a password.
+    /// What a card proposes to this administrator, instead of asking: a service to add, on its screen, or a part of the
+    /// server. Never a part once the request has read outside content: a page may be behind it, and installing asks for
+    /// a password.
     fn card(asked: &Asked, outside: bool) -> Option<Thing> {
-        let part = asked.feature.part().filter(|_| asked.admin && !outside)?;
-        (!asked.feature.is_on(&asked.here))
-            .then(|| Thing::named(part))
-            .flatten()
+        if asked.on || !asked.admin {
+            return None;
+        }
+        if asked.feature.creates().is_some() {
+            return Some(Thing::Feature(asked.feature));
+        }
+        asked.feature.part().filter(|_| !outside).and_then(Thing::named)
     }
 
     /// Why there is nothing to ask, if so.
     async fn pointless(&self, asked: &Asked, outside: bool) -> Option<Refusal> {
         let refused = |summary: &'static str, told: String| Some(Refusal { summary, told });
         let feature = asked.feature;
-        if feature.is_on(&asked.here) {
+        if asked.on {
             return refused(
                 "This is already on.",
                 "This feature is already on: use its tools (find_tools finds them).".into(),
@@ -256,7 +267,7 @@ impl Tool for RequestFeature {
                     subject: None,
                 }))
             };
-            if asked.feature.is_on(&asked.here) {
+            if asked.on {
                 done("It is on. Go on with the request.", "Turned on.")
             } else if asked.waiting {
                 done(
