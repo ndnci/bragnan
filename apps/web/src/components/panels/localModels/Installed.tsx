@@ -13,7 +13,7 @@ import {
   type LocalModelsView,
 } from "@/lib/api";
 import { usedPlaces } from "@/lib/localModels";
-import { InfoBadge } from "../../Explain";
+import { InfoBadge, Explained } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify } from "../ui";
 import { Download } from "./Download";
@@ -68,6 +68,7 @@ function InstalledRow({
   providerId: string | null;
   isDefault: boolean;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("settings.localModels");
   const format = useFormatter();
   const { bytes } = useSizes();
@@ -102,20 +103,22 @@ function InstalledRow({
       </div>
       <div className="flex flex-wrap justify-end gap-2">
         {answers && !isDefault && providerId && (
-          <Button
-            size="compact-sm"
-            variant="subtle"
-            leftSection={<IconMessage2 size={14} aria-hidden="true" />}
-            loading={update.isPending}
-            onClick={() =>
-              update.mutate(
-                { id: providerId, body: { default_model: m.name } },
-                { onSuccess: () => notify.saved(), onError: notify.error },
-              )
-            }
-          >
-            {t("mine.makeDefault")}
-          </Button>
+          <Explained info={tips("model.makeDefault")}>
+            <Button
+              size="compact-sm"
+              variant="subtle"
+              leftSection={<IconMessage2 size={14} aria-hidden="true" />}
+              loading={update.isPending}
+              onClick={() =>
+                update.mutate(
+                  { id: providerId, body: { default_model: m.name } },
+                  { onSuccess: () => notify.saved(), onError: notify.error },
+                )
+              }
+            >
+              {t("mine.makeDefault")}
+            </Button>
+          </Explained>
         )}
         <Button
           size="compact-sm"

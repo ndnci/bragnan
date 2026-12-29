@@ -5,12 +5,12 @@
  * the top of the screen while the rest is read.
  */
 import { useRouter } from "expo-router";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Pressable, StyleSheet, View, type HostInstance } from "react-native";
 import { useTranslations } from "use-intl";
 import { unwrap, type Schemas } from "@bragnan/sdk";
-import { isTerminal, type RunView } from "@bragnan/client";
+import { isTerminal, withoutChoices, type RunView } from "@bragnan/client";
 import { canBeApp } from "@bragnan/client/answerApp";
 import { useApi, useApp } from "@/state";
 import { AnswerValues, type Ask, type Compared } from "./answer/context";
@@ -102,6 +102,7 @@ export function AnswerCard({
   const [open] = useStepsOpen();
   const { text, steps } = view;
   const done = isTerminal(view.phase);
+  const choices = view.phase === "succeeded" ? view.choices : null;
   const canMakeApp = useMemo(() => done && canBeApp(text), [done, text]);
   return (
     <>
@@ -125,7 +126,7 @@ export function AnswerCard({
               over={followed}
               compared={compared}
             >
-              <Markdown source={text} writing={!done} />
+              <Markdown source={followed ? text : withoutChoices(text, choices ?? [])} writing={!done} />
             </AnswerValues>
           </View>
           {canMakeApp && <MakeApp runId={id} />}
@@ -134,7 +135,32 @@ export function AnswerCard({
           )}
         </Card>
       )}
+      {choices && !followed && <GoOn choices={choices} ask={ask} asking={asking} />}
     </>
+  );
+}
+
+/** It stopped before its end: the answers it offers, or asking it to go on from there. */
+function GoOn({ choices, ask, asking }: { choices: readonly string[]; ask: Ask; asking: boolean }) {
+  const t = useTranslations("shared.run");
+  const [picked, setPicked] = useState<string | null>(null);
+  return (
+    <View accessibilityLabel={t("goOnLabel")} style={styles.goOn}>
+      {(choices.length > 0 ? choices : [t("goOn")]).map((answer) => (
+        <Button
+          key={answer}
+          kind="plain"
+          small
+          label={answer}
+          busy={asking && picked === answer}
+          disabled={asking}
+          onPress={() => {
+            setPicked(answer);
+            ask(answer);
+          }}
+        />
+      ))}
+    </View>
   );
 }
 
@@ -183,6 +209,7 @@ const styles = StyleSheet.create({
   // Over the line of the head: between two views, a phone may leave a gap thinner than a point.
   body: { marginTop: -1, borderTopWidth: 0, borderTopStartRadius: 0, borderTopEndRadius: 0 },
   title: { fontSize: 13, flexShrink: 1 },
+  goOn: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
   actions: { flexDirection: "row", alignItems: "center", flexShrink: 1 },
   round: { width: 38, height: 38, alignItems: "center", justifyContent: "center" },
 });

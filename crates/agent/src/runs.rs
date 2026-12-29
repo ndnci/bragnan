@@ -1500,7 +1500,8 @@ pub async fn conclude(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
 pub const STEER_PREFIX: &str = "[New instruction from the user while you were working]";
 
 /// Adds an instruction from the user to a run in progress ("replan"). The agent reads it before
-/// its next model call; the message is also kept in the conversation.
+/// its next model call; the message is also kept in the conversation. What waited for the user's answer is
+/// settled by it, and never allowed (ADR-0241).
 pub async fn steer(db: &Db, scope: Scope, id: Uuid, text: &str) -> Result<Message, Error> {
     let text = text.trim();
     if text.is_empty() {
@@ -1510,6 +1511,7 @@ pub async fn steer(db: &Db, scope: Scope, id: Uuid, text: &str) -> Result<Messag
         return Err(Error::field("text", "too_long"));
     }
     let mut tx = db.scoped(scope).await?;
+    crate::approvals::hold(&mut tx, id).await?;
     let status = status_for_update(&mut tx, id).await?;
     if status.is_terminal() {
         return Err(Error::new(
@@ -1550,6 +1552,7 @@ pub async fn steer(db: &Db, scope: Scope, id: Uuid, text: &str) -> Result<Messag
         json!({ "message_id": message.id, "role": "user", "content": text }),
     )
     .await?;
+    crate::approvals::settle_by_words(&mut tx, scope, id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(message)
 }

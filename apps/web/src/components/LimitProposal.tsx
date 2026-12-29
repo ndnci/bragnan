@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useAnswerProposal, type HabitProposal } from "@/lib/api";
 import { useNotify } from "./panels/ui";
+import { Explained } from "./Explain";
 
 type Field = "turns" | "actions" | "ktokens" | "minutes";
 
@@ -15,6 +16,7 @@ type Field = "turns" | "actions" | "ktokens" | "minutes";
  * administrators. `onRaised`: the request that waits at this limit can go on.
  */
 export function LimitProposal({ proposal: p, onRaised }: { proposal: HabitProposal; onRaised?: () => void }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("corrections.proposals");
   const tabs = useTranslations("settings.tabs");
   const answer = useAnswerProposal();
@@ -77,30 +79,38 @@ export function LimitProposal({ proposal: p, onRaised }: { proposal: HabitPropos
         )}
         <p className="m-0 mt-1.5 text-xs text-muted">{t("limitAbout")}</p>
         <div className="mt-2 flex flex-wrap gap-2">
-          <Button
-            size="compact-sm"
-            loading={answer.isPending && chosen === true}
-            disabled={wrong || answer.isPending}
-            data-reason-shown
-            onClick={() => say(true)}
+          <Explained
+            info={tips(limit.asks ? "limit.askAdmin" : onRaised ? "limit.raiseGoOn" : "limit.raise")}
           >
-            {t(limit.asks ? "askAdmin" : onRaised ? "raiseGoOn" : "raise")}
-          </Button>
-          {!typed && (
-            <Button size="compact-sm" variant="default" onClick={() => setTyped({})}>
-              {t("other")}
+            <Button
+              size="compact-sm"
+              loading={answer.isPending && chosen === true}
+              disabled={wrong || answer.isPending}
+              data-reason-shown
+              onClick={() => say(true)}
+            >
+              {t(limit.asks ? "askAdmin" : onRaised ? "raiseGoOn" : "raise")}
             </Button>
+          </Explained>
+          {!typed && (
+            <Explained info={tips("limit.other")}>
+              <Button size="compact-sm" variant="default" onClick={() => setTyped({})}>
+                {t("other")}
+              </Button>
+            </Explained>
           )}
-          <Button
-            size="compact-sm"
-            variant="default"
-            loading={answer.isPending && chosen === false}
-            disabled={answer.isPending}
-            data-reason-shown
-            onClick={() => say(false)}
-          >
-            {t("keep")}
-          </Button>
+          <Explained info={tips("limit.keep")}>
+            <Button
+              size="compact-sm"
+              variant="default"
+              loading={answer.isPending && chosen === false}
+              disabled={answer.isPending}
+              data-reason-shown
+              onClick={() => say(false)}
+            >
+              {t("keep")}
+            </Button>
+          </Explained>
         </div>
       </div>
     </div>

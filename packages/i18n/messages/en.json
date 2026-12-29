@@ -182,6 +182,8 @@
     "unavailable": "Bragnan can’t act yet: connect a model provider in My Bragnan.",
     "steer": "Add to the current request",
     "steerPlaceholder": "Add an instruction while Bragnan works…",
+    "instead": "Send this instead: what waits will not be done",
+    "insteadPlaceholder": "Or say what you want instead…",
     "uploading": "Uploading attachments…",
     "recent": {
       "open": "Recent requests",
@@ -1986,7 +1988,10 @@
       "uncertain": "outcome unknown"
     },
     "steered": "Instruction added. Bragnan will take it into account.",
+    "saidInstead": "Sent. What was waiting will not be done, and Bragnan goes on with your message.",
     "approval": {
+      "inWords": "Say something else",
+      "inWordsAbout": "Write in the message field what you want instead. What waits will not be done, and Bragnan goes on with your message. A message never allows anything: only the button does.",
       "title": "Allow: {action}?",
       "risk": {
         "low": "Low risk",
@@ -2415,6 +2420,7 @@
       "worked": "Worked for {time}",
       "working": "Working for {time}",
       "thought": "Thinks",
+      "yours": "You wrote",
       "more": "Read all of it",
       "less": "Show less"
     }
@@ -16124,6 +16130,208 @@
     "askedOffInfo": "You asked for it to be turned off {when}. You are told as soon as an administrator answers.",
     "whyOff": "Why should it be turned off?",
     "sentOff": "Asked to turn off: {name}. You are told of the answer."
+  },
+  "tips": {
+    "habit": {
+      "allow": "From now on, Bragnan does this without asking you. You can go back on it in Permissions.",
+      "ask": "Nothing changes: Bragnan asks you each time, as today.",
+      "stop": "These notifications no longer reach you. You can turn them on again in Notifications.",
+      "send": "Nothing changes: these notifications go on reaching you."
+    },
+    "limit": {
+      "raise": "The values above are saved now, and serve for your next requests too.",
+      "raiseGoOn": "The values above are saved for this request and the next ones, and the work goes on from where it stopped.",
+      "askAdmin": "These values apply to more than you: nothing changes until an administrator accepts.",
+      "other": "Type the values yourself, in place of those proposed.",
+      "keep": "Nothing changes: the limit stays at its value of today."
+    },
+    "topic": {
+      "move": "This request, with its answer, goes to that topic, and your next message follows it there. Bragnan learns from it where to file the next ones.",
+      "stay": "This request does not move. Bragnan learns from it not to propose this again for requests like this one."
+    },
+    "slow": {
+      "look": "Opens the list of what the server is working on, with the memory and processors in use.",
+      "tell": "The administrators are told that one of your requests is taking long, with your name. They do not see what you asked."
+    },
+    "siteWay": "What Bragnan reads on the web may then go out by this other connection when a site refuses it. You can change it in My Bragnan, Ways out.",
+    "goOn": "Tells Bragnan that it is done, so that it takes your request up again.",
+    "reminder": {
+      "stop": "What waits for you stays in the inbox, but no longer comes back to remind you.",
+      "start": "What waits for you comes back from time to time to remind you."
+    },
+    "compareKeep": "The conversation goes on from this answer. The others stay one press away, with the arrows under your message.",
+    "goal": {
+      "last": "Opens the most recent request Bragnan made for this goal.",
+      "pause": "Bragnan begins no new turn until you say to go on. Nothing already done is lost.",
+      "resume": "Bragnan begins the next turn towards this goal.",
+      "more": "All its turns are used. This gives it {$goalTurns} more, and each one costs like a request.",
+      "stop": "Bragnan stops working towards this goal, for good. What is done stays in its conversation."
+    },
+    "task": {
+      "begin": "Bragnan works on this task by itself, like on a request, and shows you the result to read.",
+      "again": "Bragnan starts this task over. It costs like a new request.",
+      "notNow": "Bragnan does not begin this task. You can leave it to Bragnan later.",
+      "stop": "Bragnan stops working on this task. The task stays in your list."
+    },
+    "tidy": {
+      "look": "Looks for memories that say the same, or that are over, and proposes what to do. Nothing changes until you answer.",
+      "apart": "Both memories stay as they are, and you are not asked again soon.",
+      "keep": "The memory stays as it is, and you are not asked again soon.",
+      "merge": "One memory, with the words above, replaces these. You can take it apart for {$tidyUndoDays} days.",
+      "forget": "Bragnan forgets this memory and no longer uses it.",
+      "undo": "The memories from before come back, each as it was, in place of this one."
+    },
+    "health": {
+      "retry": "Bragnan had stopped trying by itself. This tries once more, now.",
+      "leave": "You know about it and accept it: it is no longer counted as something to fix. It comes back if it changes.",
+      "take": "It counts again among what needs care.",
+      "diagnostics": "A file to join to a request for help: version, settings that are set or not, and the results of these checks. No password, no key and no conversation in it.",
+      "vaultKeys": "Every secret of the vault is encrypted again with the newest key, in the background. Nothing stops working meanwhile."
+    },
+    "file": {
+      "takeTheirs": "Opens the version saved by the other person or device. What you typed since is not kept.",
+      "saveMine": "What you typed becomes the newest version. Theirs stays in the versions of the file.",
+      "makeNotes": "Prepares a request for the notes of this recording. You read it before sending it."
+    },
+    "sortNow": "Applies this rule now to the files that are in no folder yet. By itself, it only sorts the files that arrive from now on.",
+    "draft": {
+      "install": "Installs the app for you alone, after you have seen what it may do.",
+      "publish": "Sends the app to the reviewers of the catalog. Nobody else can install it before they accept it.",
+      "download": "A file of the app signed by this Bragnan, to add it to another one.",
+      "push": "Sends the last revision to GitHub now, without waiting for the next automatic push.",
+      "anyway": "Adds this revision on top of what changed on GitHub. The files become those of the draft, and the history keeps both."
+    },
+    "pack": {
+      "fromFile": "Opens a pack somebody gave you. You read what it holds and choose before anything is added.",
+      "ask": "Prepares a message, so that Bragnan asks you the few things it needs for this pack to be useful to you.",
+      "remove": "Takes away what this pack added to your Bragnan."
+    },
+    "app": {
+      "block": "Stops this app at once for everyone, even while it is running, and nobody can install it any more. You can lift it later.",
+      "blockPublisher": "Stops at once every app signed by this publisher, for everyone. You can lift it later.",
+      "unblock": "What was blocked can be installed and used again."
+    },
+    "example": {
+      "more": "Bragnan writes more examples like these, for you to read. It costs like a request.",
+      "leaveOut": "The model does not learn from this example. It stays in the list, and you can take it back.",
+      "takeBack": "The model learns from this example again."
+    },
+    "call": {
+      "ask": "Prepares the request with this link. Bragnan asks you once more before it goes into the call.",
+      "keep": "Puts what was said in your files, now that there is room.",
+      "words": "Opens the file with everything that was said, word for word.",
+      "notes": "Opens the answer where Bragnan made the notes of this call.",
+      "request": "Opens the request where you asked Bragnan to join."
+    },
+    "model": {
+      "makeDefault": "Answers use this one, unless another is chosen for a message or in your settings.",
+      "test": "Asks the service for its list of models, to see that the address and the key work.",
+      "replaceKey": "Gives a new key without losing the settings. The old one is forgotten.",
+      "addKey": "For a server that asks for a key. It is kept in the vault, and sent to this server only."
+    },
+    "domain": {
+      "records": "Shows the lines to add where you bought the domain, so that it leads here.",
+      "check": "Looks now whether the domain leads here, without waiting for the next automatic check.",
+      "platform": "Asks the platform that runs Bragnan to answer at this address too, with its certificate.",
+      "mail": "Email addresses can then end with this domain. The next screen shows what to add for it.",
+      "main": "This domain becomes the address of this Bragnan, the one in its links and emails. What it changes is shown first."
+    },
+    "storage": {
+      "test": "Writes, reads and deletes a small file there, to see that everything works.",
+      "activate": "New files are kept there from now on. Those already here do not move.",
+      "preview": "Counts the files to copy and their size. Nothing is copied yet.",
+      "switch": "Every file is read from the new storage from now on. The old copies stay, so that you can go back.",
+      "rollback": "Files are read from the old storage again.",
+      "deleteSource": "Deletes what is left in the old storage. After that, you can no longer go back."
+    },
+    "issuer": {
+      "allow": "Opens the site of the issuer, where you allow Bragnan to make cards.",
+      "check": "Asks the issuer whether the access still works. No card is made.",
+      "makeDefault": "The assistant makes the next cards at this issuer."
+    },
+    "makeApp": "Prepares a request to turn this program into an app that you can open again. You read it before sending it.",
+    "github": {
+      "test": "Asks GitHub whether the app of this Bragnan still works. Nothing changes there.",
+      "refresh": "Reads again which repositories you gave access to on GitHub."
+    },
+    "wayOut": "What goes out by this way now leaves from the chosen device, with its address on the internet. It has to stay on.",
+    "newCodes": "Gives you new codes for the day you lose your phone. The old ones stop working.",
+    "newLink": "Makes another link for this invitation. The one sent before stops working.",
+    "briefNow": "Prepares your brief now and sends it, without waiting for its time. It costs like the usual one.",
+    "workshop": {
+      "reinstall": "Downloads and installs again everything in the list above. Your files stay.",
+      "save": "Keeps a copy of the workshop as it is now, to come back to it later."
+    },
+    "secret": {
+      "create": "Makes the secret that the other service joins to its calls, to prove that they come from it. It is shown once.",
+      "rotate": "Makes a new secret. The service that calls this automation has to be given it: the old one stops working."
+    },
+    "repair": "Bragnan finds out why this run failed, and proposes a repair. You approve each change.",
+    "antivirus": "Files are looked at by an antivirus that you already have, on this server or another one.",
+    "view": {
+      "reset": "Goes back to the view as it was saved. The rows do not change.",
+      "save": "This view keeps the filters, the sorting and the columns of now, for everyone who opens the table.",
+      "saveAs": "Keeps the filters, the sorting and the columns of now under a new name, beside the other views."
+    },
+    "address": {
+      "alias": "One more address that brings its mail to you, for shopping or sign-ups for example.",
+      "temporary": "An address that ends by itself after a while, to give to a site you do not trust."
+    },
+    "allAuto": "Empties the fields: each limit then follows the memory and the processors of the server. Save to apply it.",
+    "bank": {
+      "allow": "Opens the site of your bank, where you allow Bragnan to read this account. Bragnan never sees your password.",
+      "sync": "Reads the last movements now, without waiting for the next automatic reading."
+    },
+    "measure": "Adds up now the place taken by each part. It can take a moment.",
+    "vaultKeep": "The assistant had put it here for a sign-up. It stays in your vault for good.",
+    "api": {
+      "check": "Calls the service now with the saved key, to see that it still answers. Nothing changes there.",
+      "read": "Opens everything it would be allowed to do, for you to check or correct before you accept."
+    },
+    "mailTest": "Signs in to the mailbox now, to receive and to send. No message is sent.",
+    "browser": {
+      "take": "You click and type in this page yourself, to sign in for example. Bragnan waits meanwhile.",
+      "giveBack": "Bragnan goes on from the page as you leave it."
+    },
+    "askModel": "Sends your message again, to a model that can look at pictures.",
+    "checks": {
+      "try": "Runs the program once on the example above. No action of Bragnan is done for it.",
+      "ask": "Prepares a request that you finish in your own words. Bragnan writes the program from it."
+    },
+    "feature": {
+      "there": "Tells those who asked that it can be used now.",
+      "accept": "Turns it on for every person here, and tells those who asked."
+    },
+    "fingerprint": "Reads the mark that identifies this server, so that you can compare it with the one it shows on its own side.",
+    "skill": {
+      "refuse": "The skill keeps its text of today, and this proposal goes away.",
+      "useNew": "Replaces your version of this skill with the newer one. Your changes to it are lost.",
+      "original": "Goes back to the skill as it came with Bragnan. Your changes to it are lost."
+    },
+    "server": {
+      "variables": "The values this program reads when it starts, such as an address or a key.",
+      "check": "Connects to this server now and reads again the list of its tools."
+    },
+    "appBack": "Puts the version from before back. What it asks to do is shown first.",
+    "directory": {
+      "replace": "Makes a new key for the directory of your company. The old one stops working: give it the new one.",
+      "revoke": "The directory can no longer make or close accounts here. Those it made stay as they are.",
+      "make": "Makes the key that the directory of your company uses to come here. It is shown once."
+    },
+    "signIn": "Lets this automation sign in to one site by itself, with a login of your vault. Bragnan never reads the password.",
+    "takeBack": "Bragnan asks you again before it does this.",
+    "automatic": "Empties the fields: Bragnan then chooses what suits this server.",
+    "askTurnOn": "The administrators receive your request with your name, and you are told of their answer.",
+    "run": {
+      "resume": "The request goes on from where it stopped.",
+      "resumeNow": "This request lets a more urgent one go first. This makes it go on now, beside it.",
+      "pause": "Bragnan stops at the end of the current step, and waits for you to say when to go on."
+    },
+    "repairView": {
+      "assistant": "Sends Bragnan what went wrong, so that it corrects this view.",
+      "other": "Opens the screen where this is repaired."
+    },
+    "tryBrowser": "Opens a blank page in this browser, to see that it starts and what the sites see of it."
   },
   "selfCheck": {
     "title": "Check before answering",

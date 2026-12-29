@@ -195,6 +195,7 @@ function NewAddress({
 }
 
 function Addresses({ mine, domain }: { mine: OwnAddresses; domain: string }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("addresses.mine");
   const format = useFormatter();
   const [adding, setAdding] = useState<"alias" | "temporary" | null>(null);
@@ -211,7 +212,10 @@ function Addresses({ mine, domain }: { mine: OwnAddresses; domain: string }) {
       intro={t("intro", { domain })}
       actions={
         <>
-          <DisabledReason reason={fullAliases ? t("tooManyAliases", { max: mine.max_aliases }) : null}>
+          <DisabledReason
+            info={tips("address.alias")}
+            reason={fullAliases ? t("tooManyAliases", { max: mine.max_aliases }) : null}
+          >
             <Button
               size="xs"
               variant="default"
@@ -222,7 +226,10 @@ function Addresses({ mine, domain }: { mine: OwnAddresses; domain: string }) {
               {t("addAlias")}
             </Button>
           </DisabledReason>
-          <DisabledReason reason={fullTemporary ? t("tooManyTemporary", { max: mine.max_temporary }) : null}>
+          <DisabledReason
+            info={tips("address.temporary")}
+            reason={fullTemporary ? t("tooManyTemporary", { max: mine.max_temporary }) : null}
+          >
             <Button
               size="xs"
               variant="default"

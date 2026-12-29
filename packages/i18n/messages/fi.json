@@ -182,6 +182,8 @@
     "unavailable": "Bragnan ei voi vielä toimia: yhdistä mallintarjoaja Oma Bragnan -osiossa.",
     "steer": "Lisää nykyiseen pyyntöön",
     "steerPlaceholder": "Lisää ohje Bragnanin työskennellessä…",
+    "instead": "Lähetä tämä sen sijaan: odottavaa ei tehdä",
+    "insteadPlaceholder": "Tai sano, mitä haluat sen sijaan…",
     "uploading": "Ladataan liitteitä…",
     "recent": {
       "open": "Viimeaikaiset pyynnöt",
@@ -1986,7 +1988,10 @@
       "uncertain": "tulos epävarma"
     },
     "steered": "Ohje lisätty. Bragnan ottaa sen huomioon.",
+    "saidInstead": "Lähetetty. Odottavaa ei tehdä, ja Bragnan jatkaa viestilläsi.",
     "approval": {
+      "inWords": "Sano jotain muuta",
+      "inWordsAbout": "Kirjoita viestikenttään, mitä haluat sen sijaan. Odottavaa ei tehdä, ja Bragnan jatkaa viestilläsi. Viesti ei koskaan salli mitään: vain painike sallii.",
       "title": "Sallitaanko: {action}?",
       "risk": {
         "low": "Pieni riski",
@@ -2415,6 +2420,7 @@
       "worked": "Työskenteli {time}",
       "working": "Työskentelee {time}",
       "thought": "Ajattelee",
+      "yours": "Sinä kirjoitit",
       "more": "Lue kaikki",
       "less": "Näytä vähemmän"
     }
@@ -16124,6 +16130,208 @@
     "askedOffInfo": "Pyysit sen poistamista käytöstä {when}. Sinulle kerrotaan heti, kun ylläpitäjä vastaa.",
     "whyOff": "Miksi se pitäisi poistaa käytöstä?",
     "sentOff": "Pyydetty poistettavaksi käytöstä: {name}. Sinulle kerrotaan vastauksesta."
+  },
+  "tips": {
+    "habit": {
+      "allow": "Tästä lähtien Bragnan tekee tämän kysymättä sinulta. Voit perua sen kohdassa Käyttöoikeudet.",
+      "ask": "Mikään ei muutu: Bragnan kysyy sinulta joka kerta, kuten tänään.",
+      "stop": "Nämä ilmoitukset eivät enää tavoita sinua. Voit ottaa ne uudelleen käyttöön kohdassa Ilmoitukset.",
+      "send": "Mikään ei muutu: nämä ilmoitukset tavoittavat sinut edelleen."
+    },
+    "limit": {
+      "raise": "Yllä olevat arvot on nyt tallennettu, ja ne ovat voimassa myös seuraavissa pyynnöissäsi.",
+      "raiseGoOn": "Yllä olevat arvot on tallennettu tätä pyyntöä ja seuraavia varten, ja työ jatkuu siitä, mihin se pysähtyi.",
+      "askAdmin": "Nämä arvot koskevat muidenkin kuin sinun pyyntöjäsi: mikään ei muutu ennen kuin ylläpitäjä hyväksyy.",
+      "other": "Kirjoita arvot itse ehdotettujen tilalle.",
+      "keep": "Mikään ei muutu: raja pysyy nykyisessä arvossaan."
+    },
+    "topic": {
+      "move": "Tämä pyyntö vastauksineen siirtyy kyseiseen aiheeseen, ja seuraava viestisi seuraa sitä sinne. Bragnan oppii siitä, mihin seuraavat tallennetaan.",
+      "stay": "Tämä pyyntö ei siirry. Bragnan oppii siitä, ettei ehdota tätä uudelleen tällaisille pyynnöille."
+    },
+    "slow": {
+      "look": "Avaa listan siitä, mitä palvelin työstää, sekä käytössä olevasta muistista ja prosessoreista.",
+      "tell": "Ylläpitäjille kerrotaan nimelläsi, että yksi pyynnöistäsi kestää kauan. He eivät näe, mitä kysyit."
+    },
+    "siteWay": "Se, mitä Bragnan lukee verkosta, voi sitten kulkea tämän toisen yhteyden kautta, kun sivusto hylkää sen. Voit muuttaa sitä kohdassa Oma Bragnan, Ulostulot.",
+    "goOn": "Kertoo Bragnanille, että se on valmis, jotta se ottaa pyyntösi uudelleen käsittelyyn.",
+    "reminder": {
+      "stop": "Sinua odottava asia jää saapuneisiin, mutta ei enää palaa muistuttamaan sinua.",
+      "start": "Sinua odottava asia palaa aika ajoin muistuttamaan sinua."
+    },
+    "compareKeep": "Keskustelu jatkuu tästä vastauksesta. Muut pysyvät yhden painalluksen päässä viestisi alla olevilla nuolilla.",
+    "goal": {
+      "last": "Avaa viimeisimmän pyynnön, jonka Bragnan teki tätä tavoitetta varten.",
+      "pause": "Bragnan ei aloita uutta kierrosta ennen kuin sanot, että jatkaa. Mikään jo tehty ei katoa.",
+      "resume": "Bragnan aloittaa seuraavan kierroksen kohti tätä tavoitetta.",
+      "more": "Kaikki sen kierrokset on käytetty. Tämä antaa sille {$goalTurns} lisää, ja jokainen maksaa kuin pyyntö.",
+      "stop": "Bragnan lopettaa työskentelyn tätä tavoitetta kohti lopullisesti. Tehty työ jää sen keskusteluun."
+    },
+    "task": {
+      "begin": "Bragnan työstää tätä tehtävää itsenäisesti, kuten pyyntöä, ja näyttää sinulle tuloksen luettavaksi.",
+      "again": "Bragnan aloittaa tämän tehtävän alusta. Se maksaa kuin uusi pyyntö.",
+      "notNow": "Bragnan ei aloita tätä tehtävää. Voit jättää sen Bragnanille myöhemmin.",
+      "stop": "Bragnan lopettaa tämän tehtävän työstämisen. Tehtävä jää listaasi."
+    },
+    "tidy": {
+      "look": "Etsii muistoja, jotka sanovat saman tai ovat vanhentuneita, ja ehdottaa, mitä tehdä. Mikään ei muutu ennen kuin vastaat.",
+      "apart": "Molemmat muistot pysyvät ennallaan, eikä sinulta kysytä pian uudelleen.",
+      "keep": "Muisto pysyy ennallaan, eikä sinulta kysytä pian uudelleen.",
+      "merge": "Yksi muisto, yllä olevin sanoin, korvaa nämä. Voit purkaa sen {$tidyUndoDays} päivän ajan.",
+      "forget": "Bragnan unohtaa tämän muiston eikä käytä sitä enää.",
+      "undo": "Aiemmat muistot palaavat, kukin sellaisenaan, tämän tilalle."
+    },
+    "health": {
+      "retry": "Bragnan oli jo lakannut yrittämästä itse. Tämä yrittää vielä kerran, nyt.",
+      "leave": "Tiedät siitä ja hyväksyt sen: sitä ei enää lasketa korjattavaksi. Se palaa, jos se muuttuu.",
+      "take": "Se lasketaan jälleen huolenpitoa tarvitsevien joukkoon.",
+      "diagnostics": "Tiedosto liitettäväksi apupyyntöön: versio, asetukset, jotka on asetettu tai jätetty asettamatta, ja näiden tarkistusten tulokset. Ei salasanaa, ei avainta eikä keskustelua siinä.",
+      "vaultKeys": "Jokainen holvin salaisuus salataan uudelleen uusimmalla avaimella taustalla. Mikään ei lakkaa toimimasta sillä välin."
+    },
+    "file": {
+      "takeTheirs": "Avaa toisen henkilön tai laitteen tallentaman version. Sitä, mitä olet kirjoittanut sen jälkeen, ei säilytetä.",
+      "saveMine": "Kirjoittamastasi tulee uusin versio. Toisen versio jää tiedoston versioihin.",
+      "makeNotes": "Valmistelee pyynnön tämän tallenteen muistiinpanoista. Luet sen ennen lähettämistä."
+    },
+    "sortNow": "Soveltaa tätä sääntöä nyt tiedostoihin, jotka eivät ole vielä missään kansiossa. Itsessään se lajittelee vain tästä eteenpäin saapuvat tiedostot.",
+    "draft": {
+      "install": "Asentaa sovelluksen vain sinulle, kun olet nähnyt, mitä se voi tehdä.",
+      "publish": "Lähettää sovelluksen luettelon arvioijille. Kukaan muu ei voi asentaa sitä ennen kuin he hyväksyvät sen.",
+      "download": "Tämän Bragnanin allekirjoittama sovellustiedosto lisättäväksi toiseen.",
+      "push": "Lähettää viimeisimmän version GitHubiin nyt odottamatta seuraavaa automaattista työntöä.",
+      "anyway": "Lisää tämän version GitHubissa muuttuneiden päälle. Tiedostoista tulee luonnoksen mukaiset, ja historia säilyttää molemmat."
+    },
+    "pack": {
+      "fromFile": "Avaa paketin, jonka joku antoi sinulle. Luet, mitä se sisältää, ja valitset ennen kuin mitään lisätään.",
+      "ask": "Valmistelee viestin, jotta Bragnan kysyy sinulta ne harvat asiat, joita se tarvitsee, jotta tästä paketista on sinulle hyötyä.",
+      "remove": "Poistaa sen, mitä tämä paketti lisäsi Bragnanisi."
+    },
+    "app": {
+      "block": "Pysäyttää tämän sovelluksen heti kaikilta, myös sen ollessa käynnissä, eikä kukaan voi enää asentaa sitä. Voit poistaa eston myöhemmin.",
+      "blockPublisher": "Pysäyttää heti kaikki tämän julkaisijan allekirjoittamat sovellukset kaikilta. Voit poistaa eston myöhemmin.",
+      "unblock": "Se, mikä oli estetty, voidaan asentaa ja ottaa uudelleen käyttöön."
+    },
+    "example": {
+      "more": "Bragnan kirjoittaa lisää tällaisia esimerkkejä luettavaksesi. Se maksaa kuin yksi pyyntö.",
+      "leaveOut": "Malli ei opi tästä esimerkistä. Se jää listalle, ja voit ottaa sen takaisin.",
+      "takeBack": "Malli oppii tästä esimerkistä jälleen."
+    },
+    "call": {
+      "ask": "Valmistelee pyynnön tällä linkillä. Bragnan kysyy sinulta vielä kerran ennen kuin se lähtee puheluun.",
+      "keep": "Tallentaa sen, mitä sanottiin, tiedostoihisi, nyt kun tilaa on.",
+      "words": "Avaa tiedoston, jossa on kaikki sanottu sana sanalta.",
+      "notes": "Avaa vastauksen, johon Bragnan teki tämän puhelun muistiinpanot.",
+      "request": "Avaa pyynnön, jolla pyysit Bragnania liittymään."
+    },
+    "model": {
+      "makeDefault": "Vastaukset käyttävät tätä, ellei viestille tai asetuksissasi valita toista.",
+      "test": "Kysyy palvelulta sen mallilistan, jotta nähdään, että osoite ja avain toimivat.",
+      "replaceKey": "Antaa uuden avaimen menettämättä asetuksia. Vanha unohtuu.",
+      "addKey": "Tarkoitettu palvelimelle, joka pyytää avainta. Avain säilytetään holvissa ja lähetetään vain tälle palvelimelle."
+    },
+    "domain": {
+      "records": "Näyttää rivit, jotka lisätään sinne, mistä ostit verkkotunnuksen, jotta se ohjaa tänne.",
+      "check": "Tarkistaa nyt, ohjaako verkkotunnus tänne, odottamatta seuraavaa automaattista tarkistusta.",
+      "platform": "Pyytää Bragnania ylläpitävää alustaa vastaamaan myös tässä osoitteessa sertifikaatteineen.",
+      "mail": "Sähköpostiosoitteet voivat sitten päättyä tähän verkkotunnukseen. Seuraava näyttö näyttää, mitä siihen lisätään.",
+      "main": "Tästä verkkotunnuksesta tulee tämän Bragnanin osoite, se, joka on sen linkeissä ja sähköposteissa. Muutokset näytetään ensin."
+    },
+    "storage": {
+      "test": "Kirjoittaa, lukee ja poistaa pienen tiedoston siellä, jotta nähdään, että kaikki toimii.",
+      "activate": "Uudet tiedostot säilytetään siellä tästä lähtien. Täällä jo olevat eivät siirry.",
+      "preview": "Laskee kopioitavat tiedostot ja niiden koon. Mitään ei vielä kopioida.",
+      "switch": "Jokainen tiedosto luetaan uudesta tallennustilasta tästä lähtien. Vanhat kopiot jäävät, jotta voit palata takaisin.",
+      "rollback": "Tiedostot luetaan jälleen vanhasta tallennustilasta.",
+      "deleteSource": "Poistaa sen, mitä vanhaan tallennustilaan on jäänyt. Sen jälkeen et voi enää palata takaisin."
+    },
+    "issuer": {
+      "allow": "Avaa myöntäjän sivuston, jossa sallit Bragnanin tehdä kortteja.",
+      "check": "Kysyy myöntäjältä, toimiiko käyttöoikeus edelleen. Korttia ei tehdä.",
+      "makeDefault": "Avustaja tekee seuraavat kortit tällä myöntäjällä."
+    },
+    "makeApp": "Valmistelee pyynnön muuttaa tämä ohjelma sovellukseksi, jonka voit avata uudelleen. Luet sen ennen lähettämistä.",
+    "github": {
+      "test": "Kysyy GitHubilta, toimiiko tämän Bragnanin sovellus edelleen. Mikään ei muutu siellä.",
+      "refresh": "Lukee uudelleen, mihin varastoihin annoit GitHubissa käyttöoikeuden."
+    },
+    "wayOut": "Se, mikä lähtee tätä kautta, lähtee nyt valitusta laitteesta internet-osoitteellaan. Sen on pysyttävä päällä.",
+    "newCodes": "Antaa sinulle uudet koodit päiväksi, jolloin menetät puhelimesi. Vanhat lakkaavat toimimasta.",
+    "newLink": "Tekee toisen linkin tälle kutsulle. Aiemmin lähetetty lakkaa toimimasta.",
+    "briefNow": "Valmistelee yhteenvetosi nyt ja lähettää sen odottamatta sen ajankohtaa. Se maksaa saman kuin tavallinen.",
+    "workshop": {
+      "reinstall": "Lataa ja asentaa uudelleen kaiken yllä olevasta listasta. Tiedostosi säilyvät.",
+      "save": "Tallentaa kopion verstaasta sellaisena kuin se nyt on, jotta voit palata siihen myöhemmin."
+    },
+    "secret": {
+      "create": "Luo salaisuuden, jonka toinen palvelu liittää kutsuihinsa todistaakseen, että ne tulevat siltä. Se näytetään kerran.",
+      "rotate": "Luo uuden salaisuuden. Palvelulle, joka kutsuu tätä automaatiota, on annettava se: vanha lakkaa toimimasta."
+    },
+    "repair": "Bragnan selvittää, miksi tämä ajo epäonnistui, ja ehdottaa korjausta. Hyväksyt jokaisen muutoksen.",
+    "antivirus": "Tiedostot tarkastetaan virustorjunnalla, joka sinulla jo on, tällä palvelimella tai toisella.",
+    "view": {
+      "reset": "Palauttaa näkymän tallennettuun tilaan. Rivit eivät muutu.",
+      "save": "Tämä näkymä säilyttää nykyiset suodattimet, lajittelun ja sarakkeet kaikille, jotka avaavat taulukon.",
+      "saveAs": "Tallentaa nykyiset suodattimet, lajittelun ja sarakkeet uudella nimellä muiden näkymien viereen."
+    },
+    "address": {
+      "alias": "Vielä yksi osoite, joka tuo postinsa sinulle, esimerkiksi ostoksia tai rekisteröitymisiä varten.",
+      "temporary": "Osoite, joka päättyy itsestään jonkin ajan kuluttua, annettavaksi sivustolle, johon et luota."
+    },
+    "allAuto": "Tyhjentää kentät: kukin raja seuraa silloin palvelimen muistia ja suorittimia. Tallenna ottaaksesi käyttöön.",
+    "bank": {
+      "allow": "Avaa pankkisi sivuston, jossa sallit Bragnanin lukea tämän tilin. Bragnan ei koskaan näe salasanaasi.",
+      "sync": "Lukee viimeisimmät tapahtumat nyt odottamatta seuraavaa automaattista lukemista."
+    },
+    "measure": "Laskee nyt yhteen kunkin osan viemän tilan. Se voi kestää hetken.",
+    "vaultKeep": "Avustaja oli laittanut sen tänne rekisteröitymistä varten. Se jää holviisi pysyvästi.",
+    "api": {
+      "check": "Kutsuu palvelua nyt tallennetulla avaimella nähdäkseen, että se vastaa edelleen. Mikään ei muutu siellä.",
+      "read": "Avaa kaiken, mitä sen sallittaisiin tehdä, jotta voit tarkistaa tai korjata sen ennen hyväksymistä."
+    },
+    "mailTest": "Kirjautuu postilaatikkoon nyt vastaanottaakseen ja lähettääkseen. Viestiä ei lähetetä.",
+    "browser": {
+      "take": "Klikkaat ja kirjoitat tällä sivulla itse esimerkiksi kirjautuaksesi sisään. Bragnan odottaa sillä välin.",
+      "giveBack": "Bragnan jatkaa siitä, mihin jätät sivun."
+    },
+    "askModel": "Lähettää viestisi uudelleen mallille, joka osaa katsoa kuvia.",
+    "checks": {
+      "try": "Ajaa ohjelman kerran yllä olevalla esimerkillä. Bragnan ei tee mitään toimenpidettä sen vuoksi.",
+      "ask": "Valmistelee pyynnön, jonka viimeistelet omin sanoin. Bragnan kirjoittaa ohjelman siitä."
+    },
+    "feature": {
+      "there": "Kertoo kysyjille, että sitä voi käyttää nyt.",
+      "accept": "Ottaa sen käyttöön kaikille täällä oleville ihmisille ja kertoo kysyjille."
+    },
+    "fingerprint": "Lukee merkin, joka tunnistaa tämän palvelimen, jotta voit verrata sitä siihen, jonka se näyttää omalla puolellaan.",
+    "skill": {
+      "refuse": "Taito säilyttää tämänpäiväisen tekstinsä, ja tämä ehdotus poistuu.",
+      "useNew": "Korvaa tämän taidon versionsi uudemmalla. Muutoksesi siihen menetetään.",
+      "original": "Palauttaa taidon sellaiseksi kuin se tuli Bragnanin mukana. Muutoksesi siihen menetetään."
+    },
+    "server": {
+      "variables": "Arvot, jotka tämä ohjelma lukee käynnistyessään, kuten osoite tai avain.",
+      "check": "Yhdistää tähän palvelimeen nyt ja lukee uudelleen sen työkalujen listan."
+    },
+    "appBack": "Palauttaa aiemman version. Se, mitä se pyytää tehdä, näytetään ensin.",
+    "directory": {
+      "replace": "Luo uuden avaimen yrityksesi hakemistolle. Vanha lakkaa toimimasta: anna sille uusi.",
+      "revoke": "Hakemisto ei voi enää luoda tai sulkea tilejä täällä. Sen luomat säilyvät ennallaan.",
+      "make": "Luo avaimen, jota yrityksesi hakemisto käyttää tänne tullessaan. Se näytetään kerran."
+    },
+    "signIn": "Antaa tämän automaation kirjautua itsestään yhdelle sivustolle holvisi kirjautumistiedoilla. Bragnan ei koskaan lue salasanaa.",
+    "takeBack": "Bragnan kysyy sinulta uudelleen ennen kuin tekee tämän.",
+    "automatic": "Tyhjentää kentät: Bragnan valitsee sitten tälle palvelimelle sopivan.",
+    "askTurnOn": "Ylläpitäjät saavat pyyntösi nimesi kanssa, ja sinulle kerrotaan heidän vastauksestaan.",
+    "run": {
+      "resume": "Pyyntö jatkuu siitä, mihin se pysähtyi.",
+      "resumeNow": "Tämä pyyntö antaa kiireellisemmän mennä ensin. Tämä saa sen jatkumaan nyt sen rinnalla.",
+      "pause": "Bragnan pysähtyy nykyisen vaiheen lopussa ja odottaa, että sanot, milloin jatkaa."
+    },
+    "repairView": {
+      "assistant": "Lähettää Bragnanille, mikä meni pieleen, jotta se korjaa tämän näkymän.",
+      "other": "Avaa näytön, jossa tämä korjataan."
+    },
+    "tryBrowser": "Avaa tyhjän sivun tässä selaimessa nähdäkseen, että se käynnistyy ja mitä sivustot näkevät siitä."
   },
   "selfCheck": {
     "title": "Tarkista ennen vastaamista",

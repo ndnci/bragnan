@@ -40,7 +40,7 @@ import { useOffered } from "@/lib/access";
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
-import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
+import { DisabledReason, InfoBadge, SubmitButton, Explained } from "../../Explain";
 import { GoneFile } from "../../answer/GoneFile";
 import { CopyLine } from "../../CopyLine";
 import { FormActions, FormModal } from "../../FormModal";
@@ -438,6 +438,7 @@ function Details({
 
 /** Begins a request about a recording, for the person to complete and send (ADR-0167). */
 function MakeNotes({ file: f }: { file: FileEntry }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("files.notes");
   const offered = useOffered("recordings");
   const draftRequest = useUi((s) => s.draftRequest);
@@ -445,14 +446,16 @@ function MakeNotes({ file: f }: { file: FileEntry }) {
   const heard = kind === "audio" || kind === "video";
   if (!offered || !heard || f.deleted_at || f.scan_status === "infected") return null;
   return (
-    <Button
-      size="compact-sm"
-      variant="default"
-      leftSection={<IconNotes size={14} aria-hidden="true" />}
-      onClick={() => draftRequest(t("request", { name: f.name }))}
-    >
-      {t("make")}
-    </Button>
+    <Explained info={tips("file.makeNotes")}>
+      <Button
+        size="compact-sm"
+        variant="default"
+        leftSection={<IconNotes size={14} aria-hidden="true" />}
+        onClick={() => draftRequest(t("request", { name: f.name }))}
+      >
+        {t("make")}
+      </Button>
+    </Explained>
   );
 }
 

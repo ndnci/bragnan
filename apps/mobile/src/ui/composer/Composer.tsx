@@ -42,6 +42,7 @@ export function Composer({
   onSend,
   onStop,
   busy: answering,
+  awaited,
   stopping,
   sending,
   uploading,
@@ -61,6 +62,8 @@ export function Composer({
   onStop: () => void;
   /** A request is on screen and works: what is written adds to it. */
   busy: boolean;
+  /** It waits for the person: what is written answers it, and what waits is not done. */
+  awaited: boolean;
   stopping: boolean;
   sending: boolean;
   /** How much of the files is uploaded, 0 to 1; null when none is on its way. */
@@ -176,7 +179,7 @@ export function Composer({
         <TextInput
           ref={input}
           accessibilityLabel={t("placeholder")}
-          placeholder={busy ? ts("steerPlaceholder") : t("placeholder")}
+          placeholder={busy ? ts(awaited ? "insteadPlaceholder" : "steerPlaceholder") : t("placeholder")}
           placeholderTextColor={theme.muted}
           value={text}
           onChangeText={write}
@@ -239,7 +242,14 @@ export function Composer({
           {busy ? (
             <>
               {!empty && (
-                <Main icon="send" label={ts("steer")} soft busy={sending} off={!!problem} onPress={onSend} />
+                <Main
+                  icon="send"
+                  label={ts(awaited ? "instead" : "steer")}
+                  soft
+                  busy={sending}
+                  off={!!problem}
+                  onPress={onSend}
+                />
               )}
               <Main
                 icon="stop"

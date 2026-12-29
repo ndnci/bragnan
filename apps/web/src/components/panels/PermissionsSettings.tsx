@@ -9,7 +9,7 @@ import { Notice } from "@/components/Notice";
 import { useRevokeToolGrant, useSetHalted, useSetToolPolicy, useTools, type ToolGrant } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { fold } from "@bragnan/client/table";
-import { InfoBadge } from "../Explain";
+import { InfoBadge, Explained } from "../Explain";
 import { Select } from "../Select";
 import { PanelSkeleton } from "./ui";
 import { bySubject, useToolText, useToolTitle } from "@/lib/tools";
@@ -286,6 +286,7 @@ function ToolRule({ tool, free, onError }: { tool: Tool; free: boolean; onError:
 
 /** What the person allowed by answering for longer than one request: each can be taken back. */
 function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e: unknown) => void }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("settings.permissions.grants");
   const format = useFormatter();
   const title = useToolTitle();
@@ -322,17 +323,19 @@ function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e
                     : t("always")}
                 </p>
               </div>
-              <Button
-                size="compact-sm"
-                variant="default"
-                aria-label={t("takeBackOf", { action: name })}
-                loading={revoke.isPending && revoke.variables === g.id}
-                onClick={() =>
-                  void sure("permission", { action: name }, () => revoke.mutate(g.id, { onError }))
-                }
-              >
-                {t("takeBack")}
-              </Button>
+              <Explained info={tips("takeBack")}>
+                <Button
+                  size="compact-sm"
+                  variant="default"
+                  aria-label={t("takeBackOf", { action: name })}
+                  loading={revoke.isPending && revoke.variables === g.id}
+                  onClick={() =>
+                    void sure("permission", { action: name }, () => revoke.mutate(g.id, { onError }))
+                  }
+                >
+                  {t("takeBack")}
+                </Button>
+              </Explained>
             </li>
           );
         })}

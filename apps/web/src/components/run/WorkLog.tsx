@@ -89,6 +89,13 @@ function Lines({ lines, live, label }: { lines: ShownLine<RunStep>[]; live: bool
 function Aloud({ line }: { line: Exclude<WorkLine, { kind: "step" }> }) {
   const t = useTranslations("run.work");
   const [whole, setWhole] = useState(false);
+  if (line.kind === "yours")
+    return (
+      <>
+        <span className="sr-only">{t("yours")}: </span>
+        <p dir="auto">{line.text}</p>
+      </>
+    );
   const text = plain(line.text);
   if (line.kind === "said") return <p dir="auto">{text}</p>;
   const long = text.length > 220 || text.includes("\n");

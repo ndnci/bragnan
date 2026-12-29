@@ -19,7 +19,7 @@ import { confirmAction } from "@/lib/confirm";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { Command } from "../Copy";
-import { GuideLink, InfoBadge, SubmitButton, DisabledReason } from "../Explain";
+import { GuideLink, InfoBadge, SubmitButton, DisabledReason, Explained } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { RoleSelect } from "../RoleSelect";
 import { Select } from "../Select";
@@ -278,6 +278,7 @@ function GroupForm({
 
 /** The accounts themselves, by SCIM: the address and the key to give the directory. */
 function Key({ directory: d }: { directory: Directory }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("directory");
   const tc = useTranslations();
   const format = useFormatter();
@@ -340,29 +341,33 @@ function Key({ directory: d }: { directory: Directory }) {
             </span>
             <span className="flex flex-wrap gap-2">
               {d.on && (
-                <Button
-                  size="xs"
-                  variant={k ? "default" : "filled"}
-                  leftSection={<IconKey size={14} aria-hidden="true" />}
-                  onClick={() => {
-                    setMade(null);
-                    setReplacing(Boolean(k));
-                    setMaking(true);
-                  }}
-                >
-                  {t(k ? "replace" : "make")}
-                </Button>
+                <Explained info={tips(k ? "directory.replace" : "directory.make")}>
+                  <Button
+                    size="xs"
+                    variant={k ? "default" : "filled"}
+                    leftSection={<IconKey size={14} aria-hidden="true" />}
+                    onClick={() => {
+                      setMade(null);
+                      setReplacing(Boolean(k));
+                      setMaking(true);
+                    }}
+                  >
+                    {t(k ? "replace" : "make")}
+                  </Button>
+                </Explained>
               )}
               {k && (
-                <Button
-                  size="xs"
-                  variant="subtle"
-                  color="red"
-                  loading={revoke.isPending}
-                  onClick={() => void takeAway()}
-                >
-                  {t("revoke")}
-                </Button>
+                <Explained info={tips("directory.revoke")}>
+                  <Button
+                    size="xs"
+                    variant="subtle"
+                    color="red"
+                    loading={revoke.isPending}
+                    onClick={() => void takeAway()}
+                  >
+                    {t("revoke")}
+                  </Button>
+                </Explained>
               )}
             </span>
           </div>

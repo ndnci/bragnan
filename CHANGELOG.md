@@ -6,6 +6,19 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Answering in your own words
+- **When Bragnan waits for you, write what you want instead of pressing a button.** What waits is not done, its card goes, and the request goes on with your
+  message, on the web, on your phone, in the terminal (`m`) and in the chat apps. A message never allows anything, not even "yes": only the button does.
+  ([Answering in your own words](https://github.com/ndnci/bragnan/blob/main/docs/guide/autonomy.md#answering-in-your-own-words))
+- **What you write while Bragnan works stays in sight**, at its place among what it did. It was kept, and shown nowhere.
+- **Fixed:** on the phone, what waited for your answer could stay hidden under the steps of the request. It now comes into sight by itself, and "Waiting for
+  your answer" leads back to it.
+- **Fixed:** when a request stopped before its end, the phone app did not show the answers it offers to go on. They are buttons there too now.
+
+### Understanding what a button does
+- **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More
+  than a hundred of them, from memory to domains, storage, models and goals.
+
 ### Shorter menus, and features you choose
 - **The menus are much shorter.** What goes together is now one entry with pages of its own, for example storage and online drives. My Bragnan goes from 31 entries to 18, and
   Administration from 27 to 12. Every link you kept still works.

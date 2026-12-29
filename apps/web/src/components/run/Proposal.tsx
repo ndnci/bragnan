@@ -16,7 +16,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { Command } from "../Copy";
-import { SubmitButton } from "../Explain";
+import { SubmitButton, Explained } from "../Explain";
 import { OptionForm } from "../panels/options/OptionForm";
 import { useNotify } from "../panels/ui";
 
@@ -31,6 +31,7 @@ export function ProposalReview({
   onAsk: (text: string) => void;
   asking: boolean;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("proposals");
   const { data: p } = useProposal(id);
   // Others were proposed since: their card says it.
@@ -46,9 +47,11 @@ export function ProposalReview({
     >
       <span className="min-w-0 flex-1">{t(said, { name: p.name })}</span>
       {accepted && (
-        <Button size="compact-sm" variant="light" loading={asking} onClick={() => onAsk(t("goOnMessage"))}>
-          {t("goOn")}
-        </Button>
+        <Explained info={tips("goOn")}>
+          <Button size="compact-sm" variant="light" loading={asking} onClick={() => onAsk(t("goOnMessage"))}>
+            {t("goOn")}
+          </Button>
+        </Explained>
       )}
     </div>
   );

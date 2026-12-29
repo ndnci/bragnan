@@ -73,7 +73,8 @@ Its answer goes to the standard output, everything else to the error output. It 
 answered, 1 when it failed, and 3 when it waits for you.
 
 When your assistant needs your approval, it asks where you write, with the same choices as in the app:
-similar requests together or one by one, for this time, this request, an hour or always. In a
+similar requests together or one by one, for this time, this request, an hour or always. Press `m` to say something else instead:
+what waits is not done, and the request goes on with your words. In a
 script nobody can answer: the approval waits, and `bragnan inbox --answer` asks you later.
 
 ## This computer
