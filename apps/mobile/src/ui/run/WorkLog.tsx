@@ -18,7 +18,7 @@ import {
 } from "@bragnan/client/work";
 import { Text } from "@/ui/Text";
 import { Icon } from "../icons";
-import { useTheme } from "../theme";
+import { overSky, useTheme } from "../theme";
 import { useToolName } from "../toolName";
 import { SUBJECTS } from "./stageWords";
 
@@ -41,7 +41,7 @@ export function WorkLog({ view, done }: { view: Pick<RunView, "work" | "steps">;
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         onPress={() => setChosen({ open: !open, done })}
-        style={styles.head}
+        style={[styles.head, overSky(theme)]}
       >
         <Worked work={work} done={done} />
         <View style={{ transform: [{ rotate: open ? "0deg" : I18nManager.isRTL ? "90deg" : "-90deg" }] }}>
@@ -52,7 +52,7 @@ export function WorkLog({ view, done }: { view: Pick<RunView, "work" | "steps">;
         <ScrollView
           ref={box}
           nestedScrollEnabled
-          style={styles.box}
+          style={[styles.box, overSky(theme)]}
           contentContainerStyle={[styles.lines, { borderColor: theme.line }]}
           onScroll={({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }) => {
             follows.current = contentSize.height - contentOffset.y - layoutMeasurement.height < NEAR;
@@ -146,11 +146,18 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     gap: 5,
     minHeight: 44,
-    paddingHorizontal: 6,
+    paddingHorizontal: 12,
   },
   worked: { fontSize: 13.5, lineHeight: 18, fontWeight: "500", fontVariant: ["tabular-nums"] },
-  box: { maxHeight: 260, flexGrow: 0 },
-  lines: { gap: 9, marginStart: 8, paddingStart: 12, paddingVertical: 2, borderStartWidth: 2 },
+  box: { maxHeight: 260, flexGrow: 0, marginTop: 4 },
+  lines: {
+    gap: 9,
+    marginStart: 12,
+    marginEnd: 12,
+    marginVertical: 10,
+    paddingStart: 12,
+    borderStartWidth: 2,
+  },
   said: { fontSize: 14, lineHeight: 20 },
   yours: {
     alignSelf: "flex-end",

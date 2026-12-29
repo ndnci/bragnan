@@ -16,7 +16,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon } from "./icons";
-import { mix, useTheme } from "./theme";
+import { mix, overSky, useTheme } from "./theme";
 import { Text, TextInput } from "@/ui/Text";
 
 export function Screen({
@@ -87,13 +87,24 @@ export function Label({ children, muted }: { children: ReactNode; muted?: boolea
 }
 
 /** A few words beside something, or that it went well (`ok`); what went wrong or needs care is a `Notice`. */
-export function Note({ children, tone, strong }: { children: ReactNode; tone?: "ok"; strong?: boolean }) {
+export function Note({
+  children,
+  tone,
+  strong,
+  over,
+}: {
+  children: ReactNode;
+  tone?: "ok";
+  strong?: boolean;
+  /** It stands on the sky of the conversation. */
+  over?: boolean;
+}) {
   const t = useTheme();
   const color = tone ? t[tone] : strong ? t.text : t.muted;
   return (
     <Text
       accessibilityLiveRegion={tone ? "polite" : "none"}
-      style={[styles.note, { color }, strong && { fontWeight: "600" }]}
+      style={[styles.note, { color }, strong && { fontWeight: "600" }, over && [styles.over, overSky(t)]]}
     >
       {children}
     </Text>
@@ -432,6 +443,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 12,
   },
+  over: { alignSelf: "flex-start", paddingHorizontal: 12, paddingVertical: 6, overflow: "hidden" },
   note: { fontSize: 13, lineHeight: 18 },
   card: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 14, padding: 14, gap: 10 },
   button: {

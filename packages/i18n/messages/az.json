@@ -1282,7 +1282,7 @@
       "choose": "Seç",
       "none": "Uyğun tənzimləmə yoxdur.",
       "instanceHas": "Burada heç nə seçməyənlərin “{name}” var.",
-      "follow": "instansiyanın etdiyi kimi et",
+      "follow": "İnstansiyanın etdiyi kimi et",
       "sphere": {
         "label": "Kürə",
         "help": "Düzülüşə görə ya var, ya yox. Onu apara bilərsiniz və ya olmayan yerdə kiçik birinə sahib ola bilərsiniz. Onun menyusunun açdıqları sizin şəklinizin menyusunda da var."
@@ -16490,9 +16490,9 @@
       "unavailable": "Həyata keçirilə bilmədi"
     },
     "doing": {
-      "writing": "Bu bəndləri nəzərə alaraq ilk cavab yazılır",
-      "checking": "Cavab hər bəndlə müqayisə edilir",
-      "correcting": "Uyğun gəlməyən düzəldilir"
+      "writing": "Cavabını siz görməzdən əvvəl yoxlayacaq",
+      "checking": "Cavabını siz görməzdən əvvəl yoxlayır",
+      "correcting": "Cavabını siz görməzdən əvvəl düzəldir"
     },
     "points": "Cavabın riayət etməli olduğu şeylər",
     "state": {
@@ -16504,7 +16504,8 @@
     "corrected": "{count, plural, one {bir dəfə} other {# dəfə}} düzəldildi",
     "broken": "{count, plural, one {Bir bənd hələ də düzgün deyil} other {# bənd hələ də düzgün deyil}}",
     "quote": "Cavabda: “{quote}”",
-    "unavailable": "Bu cavab verilməzdən əvvəl yoxlana bilmədi."
+    "unavailable": "Bu cavab verilməzdən əvvəl yoxlana bilmədi.",
+    "about": "Bragnan sorğunuzu belə başa düşdü. O, qaralama yazır, onu hər bəndlə müqayisə edir və uyğun gəlməyən hissələri düzəldir. Sonra siz artıq yoxlanmış bir cavab görürsünüz. Siz bunu “Cavab verməzdən əvvəl yoxla” seçimini seçməklə etmisiniz."
   },
   "dislike": {
     "label": "Bu cavabı bəyənmirəm",

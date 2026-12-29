@@ -16490,9 +16490,9 @@
       "unavailable": "Ei voitu tehdä"
     },
     "doing": {
-      "writing": "Kirjoitetaan ensimmäistä vastausta nämä kohdat mielessä",
-      "checking": "Tarkistetaan vastausta kutakin kohtaa vasten",
-      "correcting": "Korjataan se, mikä ei sovi"
+      "writing": "Tarkistaa vastauksensa ennen kuin näet sen",
+      "checking": "Tarkistaa vastaustaan ennen kuin näet sen",
+      "correcting": "Korjaa vastaustaan ennen kuin näet sen"
     },
     "points": "Mitä vastauksen on noudatettava",
     "state": {
@@ -16504,7 +16504,8 @@
     "corrected": "korjattu {count, plural, one {kerran} other {# kertaa}}",
     "broken": "{count, plural, one {Yksi kohta ei ole vieläkään oikein} other {# kohtaa ei ole vieläkään oikein}}",
     "quote": "Vastauksessa: ”{quote}”",
-    "unavailable": "Tätä vastausta ei voitu tarkistaa ennen sen antamista."
+    "unavailable": "Tätä vastausta ei voitu tarkistaa ennen sen antamista.",
+    "about": "Tämän Bragnan ymmärsi pyynnöstäsi. Se kirjoittaa luonnoksen, vertaa sitä jokaiseen kohtaan ja korjaa sen, mikä ei sovi. Näet sitten yhden vastauksen, joka on jo tarkistettu. Valitsit tämän valinnalla ”Tarkista ennen vastaamista”."
   },
   "dislike": {
     "label": "En pidä tästä vastauksesta",
