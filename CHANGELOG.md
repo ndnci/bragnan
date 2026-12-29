@@ -38,6 +38,12 @@ its Conventional Commits.
   scrolled past both as soon as you took control, and again at each click.
 - **Fixed:** what it asks you there was cut after 300 characters. It can now be a list of steps.
 
+### Security
+- **Every known flaw with a fix is repaired** in the libraries of Bragnan and in the programs of its images: the tunnels of the ways out (Tailscale
+  and WireGuard) are now built with a repaired Go, and the browsers of the sandbox no longer carry npm.
+- One stays for now: the archive reader inside npm, in the workshop only. npm cannot use the repaired one yet; it runs there in the sandbox.
+- **Every published image is looked at for known flaws**, after each change and every week, not only the three main ones.
+
 ### Better answers
 - **Bragnan can check its answer before it gives it.** For a request with many conditions, such as a menu for a month without pork, choose **Check before
   answering** in the **+** beside your message. It writes down what you asked for in a few points, goes over its answer point by point, and corrects what does not

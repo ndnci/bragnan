@@ -356,6 +356,15 @@ jobs:
       - name: Sign the image (by digest, which every tag points to)
         run: cosign sign --yes "$IMAGE@$DIGEST"
 
+  # What was just published for main is looked at for known flaws: a version is made from it later.
+  scan:
+    name: scan of what was published
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.publish.result == 'success' }}
+    needs: [publish]
+    uses: ./.github/workflows/scan-published.yml
+    with:
+      tag: edge
+
   # The signed release list instances read to offer this version (ADR-0063,
   # docs/operations/updates.md): written once the images exist, because it names their digests,
   # and the deployment files of release.yml, which it waits for. Published with the release.
