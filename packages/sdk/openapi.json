@@ -39760,6 +39760,7 @@
           "steps",
           "digest",
           "created_at",
+          "proposals",
           "busy"
         ],
         "properties": {
@@ -39836,6 +39837,13 @@
               }
             ]
           },
+          "proposals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportBetter"
+            },
+            "description": "What it would do itself instead of what the old assistant used, and what became of it (ADR-0239)."
+          },
           "report": {
             "oneOf": [
               {
@@ -39910,6 +39918,14 @@
             "description": "The folder of Files its own folder is made in; `Imports` when nobody chose one.",
             "default": null
           },
+          "proposals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What it does itself instead of what the old assistant used, by their ids (ADR-0239): part of that work.",
+            "default": []
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -39961,6 +39977,115 @@
             "description": "It was running there."
           }
         }
+      },
+      "AgentImportBetter": {
+        "type": "object",
+        "description": "One card: something Bragnan would do itself.",
+        "required": [
+          "id",
+          "place",
+          "title",
+          "instead_of",
+          "what",
+          "advised"
+        ],
+        "properties": {
+          "advised": {
+            "type": "boolean",
+            "description": "Whether the assistant would do it: ticked at first."
+          },
+          "id": {
+            "type": "string",
+            "description": "Its name in this import."
+          },
+          "instead_of": {
+            "type": "string",
+            "description": "What the old assistant used, as people know it: `Google Calendar`."
+          },
+          "note": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentImportBetterNote"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What became of it, in a sentence."
+          },
+          "place": {
+            "$ref": "#/components/schemas/AgentImportBetterPlace"
+          },
+          "state": {
+            "$ref": "#/components/schemas/AgentImportBetterState"
+          },
+          "title": {
+            "type": "string"
+          },
+          "what": {
+            "type": "string",
+            "description": "What it changes for them, and what the assistant will do."
+          }
+        }
+      },
+      "AgentImportBetterNote": {
+        "type": "object",
+        "description": "What to know before ticking one.",
+        "required": [
+          "warning",
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "warning": {
+            "type": "boolean",
+            "description": "Something may be lost, cost money, or need the person: shown as a warning. Otherwise it is good to know."
+          }
+        }
+      },
+      "AgentImportBetterPlace": {
+        "type": "string",
+        "description": "A part of Bragnan that can take the place of something else. The screens have its name and its picture.",
+        "enum": [
+          "calendar",
+          "contacts",
+          "mail",
+          "tables",
+          "notes",
+          "tasks",
+          "goals",
+          "automations",
+          "files",
+          "vault",
+          "web_search",
+          "browser",
+          "memory",
+          "voice",
+          "apis",
+          "workshop",
+          "github",
+          "computers",
+          "apps",
+          "creation"
+        ]
+      },
+      "AgentImportBetterState": {
+        "type": "string",
+        "description": "Where one is.",
+        "enum": [
+          "proposed",
+          "chosen",
+          "done",
+          "not_done"
+        ]
       },
       "AgentImportCheck": {
         "type": "object",
@@ -43963,6 +44088,13 @@
           "text"
         ],
         "properties": {
+          "proposals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Once the import is done, more of its `proposals` for the assistant to do, by their id (ADR-0239)."
+          },
           "text": {
             "type": "string",
             "description": "What the person asks, in their language: a message of the conversation that takes care of the import."
@@ -66835,6 +66967,13 @@
             ],
             "format": "uuid",
             "description": "The folder of the person's Files its own folder is made in. `Imports` by default."
+          },
+          "proposals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What it does itself instead of what the old assistant used, by their id among the `proposals` of the import (ADR-0239).\nIt is part of what `then` asks."
           },
           "secrets": {
             "type": "array",

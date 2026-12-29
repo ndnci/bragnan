@@ -10578,6 +10578,55 @@
       "label": "Where its files go",
       "hint": "A folder is made there for this import alone, with the name of the assistant, the date and the time. The files of two imports never mix.",
       "usual": "The usual place"
+    },
+    "better": {
+      "title": "What Bragnan can do itself",
+      "intro": "The other assistant did these with an outside service, or with a program of its own. Bragnan can do them here: tick what you want, and it takes care of it once the import is done. Nothing is changed or deleted in the other service.",
+      "introAfter": "What you ticked before the import, and what became of it.",
+      "introMore": "What Bragnan can do here instead of an outside service or a program of the other assistant. Tick more of them whenever you want: nothing is changed or deleted in the other service.",
+      "insteadOf": "Instead of {what}",
+      "tick": "Do it in Bragnan: {title}",
+      "advised": "Recommended",
+      "advisedInfo": "From what it saw in your import, Bragnan would do it. The choice is yours.",
+      "do": "{count, plural, one {Do what is ticked} other {Do the # ticked}}",
+      "doInfo": "Bragnan starts on it now, in the conversation of this import, and writes on each card what became of it. It asks you before it connects an account or turns anything on.",
+      "ask": "Do what I ticked among what you proposed: {list}. Then say on each card what became of it.",
+      "state": {
+        "chosen": "To do",
+        "done": "Done",
+        "not_done": "Not done"
+      },
+      "stateInfo": {
+        "chosen": "You ticked it. Bragnan does it with the rest of the work, in the conversation of this import.",
+        "done": "Bragnan did it. The card says what is there now.",
+        "not_done": "It could not be done as it was said. The card says why, and what is left. Tick it to try again."
+      },
+      "places": {
+        "calendar": "Calendar",
+        "contacts": "Contacts",
+        "mail": "Email",
+        "tables": "Tables",
+        "notes": "Notes",
+        "tasks": "Tasks",
+        "goals": "Goals",
+        "automations": "Automations",
+        "files": "Files",
+        "vault": "Vault",
+        "web_search": "Web search",
+        "browser": "Browser",
+        "memory": "Memory",
+        "voice": "Voice",
+        "apis": "Connected services",
+        "workshop": "Workshop",
+        "github": "GitHub",
+        "computers": "Computers",
+        "apps": "Apps",
+        "creation": "Images, videos and sounds"
+      }
+    },
+    "advised": {
+      "ssh": "The best way when the other assistant runs on a server you reach with SSH: there is nothing to prepare, the folder comes whole, and if you let it, Bragnan looks at how the other one runs, asks it what it does, and pauses it at the end. With a file, Bragnan only sees what you send, but it gives the same opinion, makes the same proposals and does the same work. ChatGPT, Claude and other online assistants only give a file.",
+      "archive": "{platform} gives your data as a file: there is no server to connect to. Bragnan gives the same opinion and makes the same proposals as over SSH."
     }
   },
   "outgoing": {
@@ -12617,7 +12666,8 @@
       "change_goal": "Change a goal",
       "list_packs": "List packs",
       "add_pack": "Add a pack",
-      "computer_code": "Give work to a coding agent on my computer"
+      "computer_code": "Give work to a coding agent on my computer",
+      "import_propose": "Propose to do it in Bragnan"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -12790,7 +12840,8 @@
       "change_goal": "Pauses a goal, goes on with it, gives it up, or changes how many turns it may take.",
       "list_packs": "Lists the packs that come with Bragnan, and what each one holds.",
       "add_pack": "Adds skills, automations and instructions that go together, at once.",
-      "computer_code": "Has a coding agent that you installed on your computer work on a project."
+      "computer_code": "Has a coding agent that you installed on your computer work on a project.",
+      "import_propose": "Shows cards of what Bragnan could do itself instead of the services the other assistant used."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -12963,7 +13014,8 @@
       "change_goal": "Only when you ask for it. Pausing lets the turn under way end. Going on gives {$goalTurns} more turns when they were used up. Giving a goal up stops what it is doing, and what was done stays in its conversation. No goal of someone else can be seen or changed.",
       "list_packs": "Bragnan sees the packs that come with it, what each one holds and what you already have of it. It does not read the packs you added from a file. It changes nothing.",
       "add_pack": "Bragnan adds a pack that comes with it, or part of one: its skills are turned on, its instructions go to your memory, its automations arrive paused unless you say that they begin at once, and its connections wait until you give a key. You are asked first, with everything it holds, unless you decided otherwise. It cannot add a pack from a file: you do that in Skills, Packs, where you see all of it. You can take a pack away there at any time.",
-      "computer_code": "Gives a piece of work to a coding agent that you installed on your computer and signed in to, such as Claude Code or Codex, in one folder that you let Bragnan change. It works there by itself for {$codingAgentMinutes} minutes at most, then Bragnan reads what it answers. It asks you each time, on the computer or in Bragnan, unless you chose otherwise for that agent; after it has read something from outside, it always asks you. The computer asks you again before a command, or before the agent leaves its folder. A coding agent has the same rights as you on that computer: one that does not ask is not held back. What it uses is counted on your own account with its maker."
+      "computer_code": "Gives a piece of work to a coding agent that you installed on your computer and signed in to, such as Claude Code or Codex, in one folder that you let Bragnan change. It works there by itself for {$codingAgentMinutes} minutes at most, then Bragnan reads what it answers. It asks you each time, on the computer or in Bragnan, unless you chose otherwise for that agent; after it has read something from outside, it always asks you. The computer asks you again before a command, or before the agent leaves its folder. A coding agent has the same rights as you on that computer: one that does not ask is not held back. What it uses is counted on your own account with its maker.",
+      "import_propose": "Shows, on the screen of the import, cards of what Bragnan could do itself instead of an outside service or a program of the other assistant, each with a box. Afterwards, it writes on each card you ticked what became of it. Nothing is done before you tick, and nothing is changed or deleted in the other service. It is there only in the conversation that takes care of that import."
     }
   },
   "notFound": {

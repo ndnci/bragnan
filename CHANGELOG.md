@@ -19,6 +19,12 @@ its Conventional Commits.
 - **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More
   than a hundred of them, from memory to domains, storage, models and goals.
 
+### Moving in from another assistant
+- **Bragnan proposes what it can do itself.** Your other assistant used a calendar elsewhere, Notion, a to-do service or keys written in a file: under
+  the list of what was found, cards say what Bragnan would do here instead, what changes for you, and what to know first. Tick what you want: it
+  does it after the import, and writes on each card what became of it. Nothing is changed or deleted in the other service.
+- **From a server (SSH)** has the mark *Recommended*, with the reason; for ChatGPT, Claude and others that only give a file, the mark is on the file.
+
 ### Your assistant's browser
 - **Give a page a file while you drive.** When a site asks for a photo, a video or a document, the live view says which site wants it, and you choose it on your
   device or in your Files, 1 GB at most. It goes to that site, and is kept nowhere else. ([The browser](https://github.com/ndnci/bragnan/blob/main/docs/operations/sandbox.md))

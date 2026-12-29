@@ -238,7 +238,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 - The conversation that takes care of an import (ADR-0233) reads what another assistant kept, which strangers may have
   written. It reads no file of keys, has no tool that starts the import, and copies no script to run it: what it writes is a
   program of its own, with the limits of ADR-0066, approved by the person. The question asked to the old assistant is written in
-  the code.
+  the code. The cards of what Bragnan would do itself (ADR-0239) are written by the model from that same content: they are shown as
+  plain text, twelve at most, for a closed list of parts of Bragnan. Ticking one gives no right, the tools that connect an account or turn
+  something on still ask, and none of them writes to the other service. One that was not ticked cannot be marked as done.
 
 - Chat apps' API base URLs are set by the administrator only; they must be HTTPS in production,
   except a server the administrator runs (Mattermost, Matrix, Nextcloud, Gotify…), which may be on

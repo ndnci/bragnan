@@ -20,6 +20,15 @@ import {
   IconListDetails,
   IconTrash,
 } from "@tabler/icons-react";
+import {
+  advisedWay,
+  isPicked,
+  pick,
+  pickedIds,
+  pickOnly,
+  type Better as Proposal,
+  type Picks,
+} from "@bragnan/client/imports";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { assistantBrands } from "@/lib/brands";
@@ -53,6 +62,7 @@ import { useSure } from "@/lib/useSure";
 import { ServiceMark } from "../BrandLogo";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge } from "../Explain";
+import { BetterAfter, BetterBefore } from "./agentImport/Better";
 import { FolderChoice } from "./agentImport/FolderChoice";
 import { ImportCards, useFileSize } from "./agentImport/ImportCards";
 import { ImportedConversations } from "./agentImport/ImportedConversations";
@@ -85,6 +95,8 @@ interface Wanted {
   folder?: string | null;
   /** What Bragnan is asked once it is done. */
   then?: string | null;
+  /** What it does itself instead of what the other assistant used, by id. */
+  proposals?: string[];
 }
 
 /** My Bragnan → Import (ADR-0055, ADR-0135): bring what another assistant knows, after seeing all of it. */
@@ -246,6 +258,8 @@ function Upload({ onUploaded }: { onUploaded: (item: AgentImport) => void }) {
   const method = view === "ssh" ? "ssh" : "archive";
   const setMethod = (to: "archive" | "ssh") =>
     go({ panel: "account", section, view: to === "ssh" ? "ssh" : undefined });
+  const [from, setFrom] = useState<string | null>(null);
+  const advised = advisedWay(from);
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -263,6 +277,26 @@ function Upload({ onUploaded }: { onUploaded: (item: AgentImport) => void }) {
     );
   };
 
+  const way = (id: "archive" | "ssh") => (
+    <span className="inline-flex items-center gap-2">
+      {t(`methods.${id}`)}
+      {advised === id && (
+        <InfoBadge
+          size="xs"
+          color="violet"
+          variant="light"
+          info={
+            id === "ssh"
+              ? t("advised.ssh")
+              : t("advised.archive", { platform: t(`platforms.${from ?? "other"}`) })
+          }
+        >
+          {t("better.advised")}
+        </InfoBadge>
+      )}
+    </span>
+  );
+
   return (
     <Card id="agent-import" title={t("title")} intro={t("intro")}>
       <SegmentedControl
@@ -271,8 +305,8 @@ function Upload({ onUploaded }: { onUploaded: (item: AgentImport) => void }) {
         value={method}
         onChange={(v) => setMethod(v === "ssh" ? "ssh" : "archive")}
         data={[
-          { value: "archive", label: t("methods.archive") },
-          { value: "ssh", label: t("methods.ssh") },
+          { value: "archive", label: way("archive") },
+          { value: "ssh", label: way("ssh") },
         ]}
       />
       {method === "ssh" ? (
@@ -280,7 +314,7 @@ function Upload({ onUploaded }: { onUploaded: (item: AgentImport) => void }) {
       ) : (
         <>
           <p className="m-0 text-xs text-muted">{t("sources")}</p>
-          <WhereItIs />
+          <WhereItIs from={from} onFrom={setFrom} />
           <div className="flex flex-wrap items-center gap-3">
             <FileButton
               onChange={choose}
@@ -309,9 +343,8 @@ function Upload({ onUploaded }: { onUploaded: (item: AgentImport) => void }) {
 }
 
 /** Where the assistant one comes from keeps its data, or gives it. Only to help: an archive says itself what it is. */
-function WhereItIs() {
+function WhereItIs({ from, onFrom }: { from: string | null; onFrom: (from: string | null) => void }) {
   const t = useTranslations("agentImports");
-  const [from, setFrom] = useState<string | null>(null);
   const platforms = Object.entries(assistantBrands);
   return (
     <div className="flex max-w-xl flex-col gap-2">
@@ -319,7 +352,7 @@ function WhereItIs() {
         label={t("from")}
         description={t("fromHint")}
         value={from}
-        onChange={setFrom}
+        onChange={onFrom}
         clearable
         data={platforms.map(([id, brand]) => ({
           value: id,
@@ -600,6 +633,14 @@ function PreviewCard({
   const [folder, setFolder] = useState<string | null>(null);
   const looks = useLooks();
   const [finish, setFinish] = useState(true);
+  const [picks, setPicks] = useState<Picks>({});
+  const proposals = looks.offered ? item.proposals : [];
+  // What is ticked is part of the work Bragnan finishes: without that work, nothing is.
+  const picked = (x: Proposal) => finish && isPicked(picks, x);
+  const tick = (x: Proposal, on: boolean) => {
+    setPicks((now) => (finish ? pick(now, x, on) : pickOnly(proposals, x)));
+    if (on) setFinish(true);
+  };
   const comes = (part: AgentImportPart) => !skip.includes(part);
   const conversationsTotal = p.digest.conversations.length;
   const [documents, setDocuments] = useState(true);
@@ -671,6 +712,7 @@ function PreviewCard({
           <Held item={item} place={open} />
         </div>
       )}
+      <BetterBefore proposals={proposals} ticked={picked} onTick={tick} />
       {p.secrets.length > 0 && (
         <Section title={t("preview.secrets")} count={p.secrets.length}>
           <p className="m-0 text-xs text-muted">{t("preview.secretsIntro")}</p>
@@ -753,6 +795,7 @@ function PreviewCard({
                 skip: skip.filter((part) => parts.includes(part)),
                 folder,
                 then: looks.offered && finish ? looks.words(item, "after") : null,
+                proposals: finish ? pickedIds(proposals, picks) : [],
               })
             }
           >
@@ -792,6 +835,7 @@ function ReportCard({
   const t = useTranslations("agentImports");
   const format = useFormatter();
   const tc = useTranslations("common");
+  const looks = useLooks();
   const [behind, setBehind] = useState(false);
   const r = item.report;
   const platform = t(`platforms.${item.platform}`);
@@ -829,6 +873,7 @@ function ReportCard({
     >
       <NotUndone item={item} />
       <LookedAt item={item} />
+      <BetterAfter item={item} offered={looks.offered} />
       {r.check && <Counted check={r.check} some={r.left_out.length > 0} />}
       <ImportCards
         done

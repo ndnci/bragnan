@@ -2,11 +2,26 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
-import { cardsOfPreview, costOf, IMPORT_PARTS, isPart, priceOf, programsOf } from "@bragnan/client/imports";
+import {
+  betterOf,
+  cardsOfPreview,
+  costOf,
+  IMPORT_PARTS,
+  isPart,
+  isPicked,
+  pick,
+  pickedIds,
+  pickOnly,
+  priceOf,
+  programsOf,
+  type Better as Proposal,
+  type Picks,
+} from "@bragnan/client/imports";
 import type { Schemas } from "@bragnan/sdk";
 import { Button, Card, Label, Note, Notice, Row, Title, Toggle } from "../kit";
 import { Pick } from "../Pick";
 import { useTheme } from "../theme";
+import { BetterBefore } from "./Better";
 import { ImportCards, Tick } from "./Cards";
 import { FolderChoice } from "./FolderChoice";
 import { Programs } from "./LookedAt";
@@ -50,6 +65,14 @@ export function Before({
   const comes = (part: Part) => !skip.includes(part);
   const [folder, setFolder] = useState<string | null>(null);
   const [finish, setFinish] = useState(true);
+  const [picks, setPicks] = useState<Picks>({});
+  const proposals = finishes ? betterOf(item) : [];
+  // What is ticked is part of the work Bragnan finishes, as on the web.
+  const picked = (x: Proposal) => finish && isPicked(picks, x);
+  const tick = (x: Proposal, on: boolean) => {
+    setPicks((now) => (finish ? pick(now, x, on) : pickOnly(proposals, x)));
+    if (on) setFinish(true);
+  };
   const total = p.digest.conversations.length;
   const [documents, setDocuments] = useState(true);
   const [files, setFiles] = useState(false);
@@ -97,6 +120,8 @@ export function Before({
       />
 
       {comes("automations") && <Programs programs={programsOf(p)} about={t("preview.programsIntro")} />}
+
+      <BetterBefore proposals={proposals} ticked={picked} onTick={tick} />
 
       {p.secrets.length > 0 && (
         <Card>
@@ -206,6 +231,7 @@ export function Before({
             skip: skip.filter((s) => parts.some((x) => x === s)),
             folder,
             then: finish ? finishes : null,
+            proposals: finish ? pickedIds(proposals, picks) : [],
           })
         }
       />
