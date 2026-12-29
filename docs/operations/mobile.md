@@ -113,7 +113,7 @@ The app can send the person's own instance one line for each day of their health
 Health Connect on Android, only while it is open, and only after the person turned it on and chose what may be read. Expo Go has neither: a built app is needed.
 
 - **Android**: version 8 at least (`minSdkVersion` 26, set in `apps/mobile/app.config.ts`). The six permissions `android.permission.health.READ_*` are in the
-  manifest. Google Play asks for its health apps declaration before it takes a build that has them, also for a closed test.
+  manifest. When Android asks why the app reads health data, the app opens on its screen about privacy (`WhyActivity`). Google Play asks for its health apps declaration before it takes a build that has them, also for a closed test.
 - **iPhone**: the build has the HealthKit capability, which the identifier of the app needs in your Apple developer account. Apple reviews what
   the data is for.
 
@@ -234,6 +234,8 @@ Push tokens come from an Expo project, so the build needs one:
 | Build variable | Meaning |
 | --- | --- |
 | `BRAGNAN_EAS_PROJECT_ID` | The Expo (EAS) project id. Without it the app still works, but it cannot receive notifications and says so in Settings. |
+| `BRAGNAN_GOOGLE_SERVICES_FILE` | The path of the `google-services.json` of a [Firebase](https://console.firebase.google.com/) project that has an Android app with the same identifier. Without it an Android app cannot receive notifications. Not needed for an iPhone. |
+| `BRAGNAN_PRIVACY_POLICY_URL` | The privacy policy that the app opens, in **Settings** and on **Health data**. The official app has its own; a build with another `BRAGNAN_APP_ID` shows none until you give one, and both stores ask for it. |
 | `BRAGNAN_APP_ID` | iOS bundle id and Android package. Defaults to `com.bragnan.app`, the one of the official app; use your own for a build of your own. |
 
 Commands:
@@ -281,6 +283,6 @@ Recordings are deleted from the phone after sending. The instance does not store
 | "The server cannot prove it is the instance that made this code" | The address reaches another server (a proxy, a captive portal, a wrong host). Nothing was sent to it. |
 | "The address must start with https://" | Put the instance behind TLS, or use a development build on a test network. |
 | Settings says the instance does not send notifications to phones | `BRAGNAN_MOBILE_PUSH=expo` is not set on the API. |
-| "This build of the app cannot receive notifications" | The app was built without `BRAGNAN_EAS_PROJECT_ID`. |
+| "This build of the app cannot receive notifications" | The app was built without `BRAGNAN_EAS_PROJECT_ID`, or for Android without `BRAGNAN_GOOGLE_SERVICES_FILE`. |
 | Your phrase: "What shows web pages on this phone is too old" | The app listens with the phone's own web engine: Android System WebView 91 or later (updated in the Play Store, apart from Android), or iOS 16.4 or later. |
 | Notifications stop after a while | The phone's session expired (`BRAGNAN_DEVICE_TTL_DAYS`) or was signed out. Pair it again. |

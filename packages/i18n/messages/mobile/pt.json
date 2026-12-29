@@ -593,11 +593,17 @@
     "now": "Enviar agora",
     "choose": "Escolher o que o Bragnan pode ler",
     "privacyTitle": "O que sai deste telefone",
-    "privacy": "Uma linha para cada dia, com somas e médias: nunca cada medida, onde correu, ou qualquer outra coisa. Vai para o seu próprio Bragnan e para nenhum outro lugar. Na primeira vez, os últimos 30 dias.",
+    "privacy": "Uma linha para cada dia, com somas e médias: nunca cada medida, onde correu, ou qualquer outra coisa. Este telemóvel envia-a apenas para o seu próprio Bragnan. Na primeira vez, os últimos 30 dias.",
     "readers": "Lá, apenas um modelo na sua própria rede o lê. Pode permitir modelos online na web, no Meu Bragnan. O que vem de um iPhone nunca vai para eles.",
     "there": "O que o seu Bragnan tem",
     "none": "Nada ainda.",
     "deleteBody": "Isso sai do seu Bragnan para sempre, e este telefone para de enviar. O seu telefone mantém os seus próprios."
+  },
+  "privacy": {
+    "title": "Privacidade",
+    "intro": "O que escreve e anexa nesta aplicação vai para o Bragnan com o qual a emparelhou. A aplicação não tem publicidade nem ferramentas de análise.",
+    "others": "As notificações passam pela Expo e depois pela Apple ou pela Google, sem dizer de que tratam. O reconhecimento de voz do seu telemóvel pode enviar a sua voz à Apple ou à Google.",
+    "policy": "Ler a política de privacidade"
   },
   "glance": {
     "ask": "Perguntar ao Bragnan",
