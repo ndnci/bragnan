@@ -584,7 +584,7 @@ pub async fn call(
         bragnan_agent::tools::apps::DirectCall::Done(o) => CallResultDto {
             status: "done".into(),
             content: Some(o.content),
-            summary: Some(o.summary),
+            summary: Some(o.summary.to_string()),
             title: None,
         },
         bragnan_agent::tools::apps::DirectCall::NeedsConfirmation { title } => CallResultDto {
