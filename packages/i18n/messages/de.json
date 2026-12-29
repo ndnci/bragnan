@@ -2100,7 +2100,9 @@
         "comment_about": "Über diese Wörter",
         "comment": "Kommentar",
         "comment_answered": "Beantwortet diesen Kommentar",
-        "comment_settled": "Markiert als erledigt"
+        "comment_settled": "Markiert als erledigt",
+        "past_limits_on": "Geht über die Grenzen einer Anfrage hinaus",
+        "past_limits_off": "Stoppt an den Grenzen einer Anfrage"
       },
       "oneByOne": "Eins nach dem anderen beantworten",
       "together": "Alle auf einmal beantworten ({count})",
@@ -2327,7 +2329,8 @@
       "no_progress": "Mehrere Aktionen hintereinander sind fehlgeschlagen, deshalb habe ich aufgehört.",
       "time_limit": "Ich habe zu dem Zeitpunkt gestoppt, zu dem diese Anfrage erteilt wurde.",
       "request_budget": "Ich habe beim Budget dieser Anfrage gestoppt.",
-      "cost_unknown": "Ich habe gestoppt: Diese Anfrage hat ein Budget, und die Kosten des Modells sind nicht bekannt."
+      "cost_unknown": "Ich habe gestoppt: Diese Anfrage hat ein Budget, und die Kosten des Modells sind nicht bekannt.",
+      "spending_limit": "Ich habe angehalten, bevor ich ein Ausgabenlimit überschritten habe."
     },
     "goOn": "Weiter",
     "goOnLabel": "Möglichkeiten, weiterzumachen",
@@ -3332,7 +3335,7 @@
     "title": "Wenn eine Anfrage ein Limit erreicht",
     "about": "Die Instanz begrenzt, was eine Anfrage verbrauchen darf: Schritte, Aktionen, Token und Zeit. Bei einem Limit wartet eine Anfrage mit dem, was sie gefunden hat, auf dich. Sie kann auch von selbst weiterlaufen, sodass lange Arbeiten ohne dich enden.",
     "label": "Eine Anfrage von selbst weiterlaufen lassen",
-    "help": "Jedes Mal kann sie noch einmal so viel verbrauchen, sodass sie mehr kosten kann. Die Budgets stoppen sie weiterhin, ebenso wie die von dir festgelegte Zeit. Nach dem letzten Mal wartet sie auf dich; eine Automatisierung endet mit dem, was sie hat.",
+    "help": "Jedes Mal kann es noch einmal so viel verwenden, sodass es mehr kosten kann. Die Budgets stoppen es weiterhin, und ebenso die Zeit, die du ihm gegeben hast. Nach dem letzten Mal wartet es auf dich; eine Automatisierung endet mit dem, was sie hat. Eine Automatisierung und die Morgenübersicht haben jeweils eine eigene Wahl in ihren Einstellungen.",
     "off": "Nein, sie wartet auf mich",
     "times": "{count, plural, one {Einmal pro Anfrage} other {Bis zu # Mal pro Anfrage}}",
     "capped": "Ein Administrator erlaubt {count, plural, one {es einmal} other {# Mal}} höchstens.",
@@ -4483,7 +4486,8 @@
       "stop": "Nicht mehr erinnern",
       "stopped": "Keine weiteren Erinnerungen hierzu.",
       "start": "Erinnere mich erneut"
-    }
+    },
+    "openRequest": "Die Anfrage öffnen"
   },
   "notificationSettings": {
     "test": "Test senden",
@@ -4835,7 +4839,9 @@
         "nothing": "nichts Neues",
         "notify": "hat dich benachrichtigt",
         "wake": "hat Bragnan geweckt"
-      }
+      },
+      "openRequest": "Die Anfrage öffnen",
+      "goPast": "Über die Grenzen hinausgehen lassen"
     },
     "byAgentInfo": "Dein Assistent hat diese Automatisierung angelegt. Du kannst sie wie deine eigenen ändern oder löschen.",
     "pausedInfo": "Sie läuft erst wieder, wenn du sie einschaltest.",
@@ -5054,6 +5060,11 @@
       "offInfo": "{service} ist in „Mein Bragnan, Andere Apps“ deaktiviert: Nichts startet diese Automatisierung, bis er wieder aktiviert ist.",
       "noAnswer": "Keine Antwort vom Dienst",
       "againInfo": "Bragnan fragt erneut, immer seltener, und pausiert dann die Automatisierung und benachrichtigt dich."
+    },
+    "pastLimits": {
+      "label": "Über die Grenzen einer Anfrage hinausgehen",
+      "help": "An einer Grenze für Schritte, Aktionen, Tokens oder Zeit geht es von selbst weiter, {count, plural, one {einmal} other {bis zu # Mal}}, statt mit dem zu stoppen, was es hat: Niemand ist da, um ihm mehr zu geben. Jedes Mal kann es noch einmal so viel verwenden, sodass es mehr kosten kann. Die Budgets stoppen es weiterhin.",
+      "forbidden": "Ein Administrator hat entschieden, dass keine Anfrage über eine Grenze hinausgeht. Sie stoppt dort, mit dem, was sie hat."
     }
   },
   "files": {
@@ -12858,8 +12869,8 @@
       "confirm_credential": "Hält fest, wie eine Registrierung ausging: Die neuen Zugangsdaten bleiben in deinem Tresor, wenn sie geklappt hat, und werden entfernt, wenn die Website sie abgelehnt hat.",
       "create_automation": "Richtet etwas ein, das ohne dich geschieht: nach einem Zeitplan, einmalig zu einem Datum, wenn eine Aufgabe erstellt, abgeschlossen oder zugewiesen wird, wenn du bestimmte Wörter an Bragnan schreibst oder wenn etwas in einem von dir verbundenen Dienst passiert. Es kann dann Bragnan etwas fragen, eine Aufgabe hinzufügen oder dich benachrichtigen. Du genehmigst jede Automatisierung, bevor sie startet.",
       "read_automation": "Liest eine deiner Automatisierungen: ihre Einstellungen, ihr Programm, wie ihre letzten Durchläufe endeten, was sie geantwortet oder ausgegeben haben, und die Änderung, die auf deine Antwort wartet. Es ändert nichts.",
-      "change_automation": "Ändert den Namen, die Anfrage, die Zeit oder die Wörter einer Automatisierung, unabhängig davon, ob du nur von dem Neuen hörst, oder ob sie pausiert und wieder eingeschaltet wird. Du siehst, was sie war und was sie wird, und gibst jede Änderung frei, bevor sie vorgenommen wird. Sie gibt niemals ein Programm frei und akzeptiert niemals für dich eine Änderung, die Bragnan vorschlägt.",
-      "set_morning_brief": "Legt die Uhrzeit und die Tage deines Morgenbriefings fest, was es durchsucht (Kalender, Aufgaben, Erinnerungen, E-Mail, den Posteingang von Bragnan) und was du zusätzlich wünschst, oder pausiert es. Es gibt eines pro Person. Du gibst jede Änderung frei, bevor sie wirksam wird, und jedes Briefing ist eine Anfrage an dein Modell. Es entfernt niemals dein Briefing oder dessen Verlauf: Du tust dies auf dem entsprechenden Bildschirm.",
+      "change_automation": "Ändert den Namen, die Anfrage, die Zeit oder die Worte einer Automatisierung, ob du nur von dem hörst, was neu ist, ob sie über die Grenzen einer Anfrage hinausgeht, pausiert wird oder wieder eingeschaltet wird. Du siehst, was sie war und was sie wird, und gibst jede Änderung frei, bevor sie vorgenommen wird. Sie gibt nie ein Programm frei und akzeptiert nie für dich eine Änderung, die Bragnan vorschlägt.",
+      "set_morning_brief": "Legt die Zeit und die Tage deiner Morgenübersicht fest, worauf sie schaut (Kalender, Aufgaben, Erinnerungen, E-Mail, den Posteingang von Bragnan), was du mehr möchtest und ob sie über die Grenzen einer Anfrage hinausgeht oder pausiert wird. Es gibt eine für jede Person. Du gibst jede Änderung frei, bevor sie gilt, und jede Übersicht ist eine Anfrage an dein Modell. Sie entfernt nie deine Übersicht oder ihren Verlauf: Das machst du auf ihrem Bildschirm.",
       "create_automation_script": "Schreibt ein kleines Programm, das etwas für dich beobachtet, etwa einen Preis, einen Lagerbestand oder neue Stellenangebote, und nach einem Zeitplan von selbst läuft. Es läuft isoliert und erreicht nur die aufgeführten Websites. Wenn es installierte Software, dauerhaft gespeicherte Dateien oder mehr als eine Minute benötigt, läuft es neben deiner Werkstatt, die es lesen, aber niemals ändern kann. Du liest das Programm und gibst es frei, bevor es jemals läuft.",
       "create_credential": "Bereitet ein neues Konto auf einer Website vor: erzeugt auf dem Server ein starkes Passwort und legt die Zugangsdaten in deinem Tresor ab. Das Modell sieht das Passwort nie; es kann es nur auf dieser Website eintragen lassen.",
       "create_reminder": "Erinnert dich zur genannten Zeit an etwas, einmal oder jeden Tag, Werktag, jede Woche oder jeden Monat. Die Erinnerung kommt unter Erinnerungen an, und auf deinem Telefon und in deinen Chats, wenn sie verbunden sind.",
@@ -16214,7 +16225,9 @@
       "assistant": "Sendet Bragnan, was schiefgelaufen ist, damit es diese Ansicht korrigiert.",
       "other": "Öffnet den Bildschirm, auf dem dies repariert wird."
     },
-    "tryBrowser": "Öffnet eine leere Seite in diesem Browser, um zu sehen, ob er startet und was die Websites von ihm sehen."
+    "tryBrowser": "Öffnet eine leere Seite in diesem Browser, um zu sehen, ob er startet und was die Websites von ihm sehen.",
+    "openStopped": "Lies alles, was es gefunden hat, bevor es stoppte, und schreibe dort, um den Rest anzufordern.",
+    "goPast": "Ab seinem nächsten Lauf geht es an einer Grenze von selbst weiter, statt dort zu stoppen. Es kann mehr kosten. Die Budgets stoppen es weiterhin."
   },
   "selfCheck": {
     "title": "Vor dem Antworten prüfen",

@@ -18,6 +18,7 @@ import {
   useDecideAutomationScript,
   useDeleteAutomation,
   useRunAutomation,
+  useSetAutomationPastLimits,
   useSetAutomationPaused,
   useSetAutomationSchedule,
   useSetAutomationScriptAlways,
@@ -33,6 +34,7 @@ import { FormActions, FormModal } from "../../FormModal";
 import { Notice } from "../../Notice";
 import { Card, ListSkeleton, useNotify } from "../ui";
 import { SimpleBuilder } from "./Editor";
+import { PastLimits } from "./PastLimits";
 import { describeTrigger } from "./describe";
 
 type Permission = { tool: string; per_day: number; label: string };
@@ -324,6 +326,7 @@ export function ScriptAutomation({
   const versions = useAutomationScripts(a.id);
   const paused = useSetAutomationPaused();
   const always = useSetAutomationScriptAlways();
+  const past = useSetAutomationPastLimits();
   const run = useRunAutomation();
   const remove = useDeleteAutomation();
   const [editing, setEditing] = useState(false);
@@ -435,6 +438,18 @@ export function ScriptAutomation({
                 )
               }
             />
+            {approved.max_wakes_per_day > 0 && (
+              <PastLimits
+                on={(a.action_config as { past_limits?: boolean }).past_limits !== false}
+                busy={past.isPending}
+                onChange={(on) =>
+                  past.mutate(
+                    { id: a.id, on },
+                    { onSuccess: () => notify.saved(), onError: notify.error },
+                  )
+                }
+              />
+            )}
           </div>
         ) : (
           !a.script_pending && <p className="m-0 text-xs text-muted">{t("script.nothingApproved")}</p>

@@ -132,6 +132,35 @@
   "phone_title": "Asistanınız telefonunuzu istiyor",
   "limit_title": "Bir istek sınırına ulaştı",
   "limit_body": "“{request}” bulduğu her şeyle duraklatıldı. Daha fazlasını verin veya şu ana kadar sahip olduklarını isteyin.",
+  "stopped": {
+    "at": {
+      "max_steps": "Bir istek için adım sınırında durdum.",
+      "max_tool_calls": "Bir istek için işlem sınırında durdum.",
+      "budget_exceeded": "Bir istek için token sınırında durdum.",
+      "loop_detected": "Aynı yerde dönüp duruyordum, bu yüzden durdum.",
+      "no_progress": "Art arda birkaç işlem başarısız oldu, bu yüzden durdum.",
+      "time_limit": "Bu isteğin verildiği sürede durdum.",
+      "request_budget": "Bu isteğin verildiği bütçede durdum.",
+      "cost_unknown": "Durdurdum: bu isteğin bir bütçesi var ve modelinin maliyeti bilinmiyor."
+    },
+    "go_on": "Daha fazlasına ihtiyacınız varsa devam etmemi isteyin.",
+    "spending": "Bir harcama limitini aşmadan önce durdum: {budget}. {raise}",
+    "budgets": {
+      "instance": "bu örneğin bütçesi",
+      "workspace": "bu alanın bütçesi",
+      "agent": "asistanınızın bütçesi",
+      "role": "rolünüzün bütçesi",
+      "request": "rolünüzün tek bir isteğin maliyeti için izin verdiği en yüksek tutar",
+      "own": "bütçeniz"
+    },
+    "periods": {
+      "day": "günlük",
+      "week": "haftalık",
+      "month": "aylık"
+    },
+    "raise_role": "Bir yönetici bunu Yönetim, Roller bölümünde artırabilir.",
+    "raise_own": "Bu, Bragnan'ım > Bütçeler bölümünde artırılabilir."
+  },
   "api_title": "{name}: bir bağlantı onayınızı bekliyor",
   "api_body": "Asistanınız bağlanmayı teklif ediyor. Anahtarınızın nereye gideceğini okuyun, seçin, ardından onaylayın veya reddedin.",
   "mcp_body": "Asistanınız onu bağlamanızı öneriyor. Nerede ve neden olduğunu okuyun, ardından bağlayın veya reddedin.",
@@ -139,6 +168,35 @@
   "script_body": "Otomasyonlar bölümünde, ulaşabileceği sitelerle birlikte okuyun, ardından onaylayın veya reddedin.",
   "automation_proposal_title": "{name}: bir değişiklik önerildi",
   "automation_list_gone": "Görevlerini koyduğu liste silindi, bu yüzden her seferinde başarısız oluyor. Görevleri bunun yerine gelen kutunuza gidebilir.",
+  "automation": {
+    "failed": "Bu çalıştırma başarısız oldu: {reason}.",
+    "failed_somehow": "Bu çalıştırma başarısız oldu. Geçmişi daha fazlasını söylüyor ve Bragnan bunu oradan onarabilir.",
+    "budget": "Aylık bütçesi tükendi: gelecek ay ya da ona daha fazla verdiğinizde yeniden başlar.",
+    "paused": "Üst üste çok fazla kez başarısız oldu, bu yüzden beklemede. Otomasyonlar bölümünde onarın veya devam ettirin.",
+    "stopped": "Bir limitte durdu. Kalanını istemek için isteği açın veya bu otomasyonun ayarlarındaki limitleri aşmasına izin verin.",
+    "reasons": {
+      "budget": "aylık bütçeye ulaşıldı",
+      "feature_off": "bu örnekte sabah özeti kapalı",
+      "rate_limited": "bu saatte çok fazla çalışma",
+      "role": "rolünüz artık buna izin vermiyor",
+      "failed": "Bragnan'ın çalışması başarısız oldu",
+      "not_approved": "program onaylanmadı",
+      "script_error": "program bir hatayla durdu",
+      "script_timeout": "program çok uzun sürdü",
+      "script_killed": "program çok fazla bellek kullandı",
+      "result_invalid": "sonucu okunamadı",
+      "wake_limit": "günlük uyandırma sınırına ulaşıldı",
+      "wake_not_allowed": "bu program Bragnan'ı uyandıramaz",
+      "internet_off": "korumalı alanın internet erişimi yok",
+      "no_sandbox": "bu örnekte kod korumalı alanı yok",
+      "no_workshop": "bu örnekte atölye kapalı",
+      "interrupted": "sunucu bitmeden önce durdu",
+      "sandbox_unavailable": "korumalı alana ulaşılamadı",
+      "script_invalid": "korumalı alan programı reddetti",
+      "forbidden": "bu örnekte izin verilmiyor",
+      "state_too_large": "çok fazla veri tuttu"
+    }
+  },
   "nothing_new": "Yeni bir şey yok.",
   "views": {
     "yes": "Evet",

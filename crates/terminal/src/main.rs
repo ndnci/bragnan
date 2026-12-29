@@ -514,6 +514,9 @@ enum BriefCmd {
         /// Something more to ask each time, in your own words
         #[arg(long)]
         words: Option<String>,
+        /// At the limits the instance sets for one request: go on `past` them, or `stop` with what it has
+        #[arg(long, value_parser = ["past", "stop"])]
+        limits: Option<String>,
     },
     /// Pause it
     Off,
@@ -701,6 +704,12 @@ enum AutomationCmd {
     Always {
         automation: String,
         #[arg(value_parser = ["on", "off"])]
+        state: String,
+    },
+    /// Whether its requests go on past the limits the instance sets for one request: `past` or `stop`
+    Limits {
+        automation: String,
+        #[arg(value_parser = ["past", "stop"])]
         state: String,
     },
     /// Asks Bragnan to repair or change one: it knows its settings and its last runs, and shows you each change first
@@ -1204,12 +1213,14 @@ async fn run(cli: Cli) -> Result<u8> {
                 days,
                 reads,
                 words,
+                limits,
             }) => {
                 let wanted = brief::Wanted {
                     time,
                     days,
                     reads,
                     words,
+                    past_limits: limits.map(|l| l == "past"),
                 };
                 brief::set(c, wanted, out).await?
             }
@@ -1357,6 +1368,9 @@ async fn run(cli: Cli) -> Result<u8> {
             }
             Some(AutomationCmd::Always { automation, state }) => {
                 automations::always(c, &automation, state == "on", out).await?;
+            }
+            Some(AutomationCmd::Limits { automation, state }) => {
+                automations::limits(c, &automation, state == "past", out).await?;
             }
             Some(AutomationCmd::Ask { automation, words }) => {
                 return automations::ask(c, &automation, &words.join(" "), out).await;

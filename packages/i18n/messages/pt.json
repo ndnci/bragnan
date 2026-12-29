@@ -2100,7 +2100,9 @@
         "comment_about": "Sobre estas palavras",
         "comment": "Comentário",
         "comment_answered": "Responde a este comentário",
-        "comment_settled": "Marca como resolvido"
+        "comment_settled": "Marca como resolvido",
+        "past_limits_on": "Continua além dos limites de um pedido",
+        "past_limits_off": "Para nos limites de um pedido"
       },
       "oneByOne": "Responder um por um",
       "together": "Responder todos de uma vez ({count})",
@@ -2327,7 +2329,8 @@
       "no_progress": "Várias ações seguidas falharam, por isso parei.",
       "time_limit": "Parei no tempo estipulado para este pedido.",
       "request_budget": "Parei no orçamento estipulado para este pedido.",
-      "cost_unknown": "Parei: este pedido tem um orçamento, mas o custo do seu modelo não é conhecido."
+      "cost_unknown": "Parei: este pedido tem um orçamento, mas o custo do seu modelo não é conhecido.",
+      "spending_limit": "Parei antes de ultrapassar um limite de gastos."
     },
     "goOn": "Continuar",
     "goOnLabel": "Formas de continuar",
@@ -3332,7 +3335,7 @@
     "title": "Quando um pedido atinge um limite",
     "about": "A instância limita o que um pedido pode usar: etapas, ações, tokens e tempo. Ao atingir um limite, o pedido espera por si com o que encontrou. Também pode prosseguir sozinho, para que trabalhos longos terminem sem si.",
     "label": "Deixar um pedido prosseguir sozinho",
-    "help": "Cada vez, pode usar a mesma quantidade novamente, pelo que pode custar mais. Os orçamentos ainda o param, assim como o tempo que lhe deu. Após a última vez, espera por si; uma automação termina com o que tem.",
+    "help": "A cada vez, pode usar outra vez a mesma quantidade, por isso pode custar mais. Os orçamentos continuam a pará-lo, e também o tempo que lhe deu. Depois da última vez, espera por si; uma automação termina com o que tem. Uma automação e o resumo matinal têm a sua própria escolha, nas suas definições.",
     "off": "Não, espera por mim",
     "times": "{count, plural, one {Uma vez por pedido} other {Até # vezes por pedido}}",
     "capped": "Um administrador permite {count, plural, one {apenas uma vez} other {# vezes}} no máximo.",
@@ -4483,7 +4486,8 @@
       "stop": "Deixar de me lembrar",
       "stopped": "Sem mais lembretes sobre isso.",
       "start": "Lembrar-me novamente"
-    }
+    },
+    "openRequest": "Abrir o pedido"
   },
   "notificationSettings": {
     "test": "Enviar um teste",
@@ -4835,7 +4839,9 @@
         "nothing": "nada novo",
         "notify": "notificou-o",
         "wake": "acordou Bragnan"
-      }
+      },
+      "openRequest": "Abrir o pedido",
+      "goPast": "Deixar ultrapassar os limites"
     },
     "byAgentInfo": "O seu assistente criou esta automação. Pode alterá-la ou eliminá-la como se fosse sua.",
     "pausedInfo": "Não é executada até que a ative novamente.",
@@ -5054,6 +5060,11 @@
       "offInfo": "{service} está desligado no meu Bragnan, outras aplicações: nada inicia esta automação até que seja ligado novamente.",
       "noAnswer": "Nenhuma resposta do serviço",
       "againInfo": "Bragnan pergunta novamente, cada vez menos, então pausa a automação e avisa-o."
+    },
+    "pastLimits": {
+      "label": "Ultrapassar os limites de um pedido",
+      "help": "Num limite de etapas, ações, tokens ou tempo, ele continua por conta própria, {count, plural, one {uma vez} other {até # vezes}}, em vez de parar com o que tem: ninguém está ali para lhe dar mais. A cada vez, pode usar outra vez a mesma quantidade, por isso pode custar mais. Os orçamentos continuam a pará-lo.",
+      "forbidden": "Um administrador decidiu que nenhum pedido ultrapassa um limite. Ele para ali, com o que tem."
     }
   },
   "files": {
@@ -12858,8 +12869,8 @@
       "confirm_credential": "Informa como foi um registo: o novo início de sessão permanece no seu cofre se funcionou e é removido se o site o recusou.",
       "create_automation": "Configura algo que acontece sem si: num agendamento, uma vez numa data, quando uma tarefa é criada, concluída ou atribuída, quando escreve certas palavras para Bragnan, ou quando algo acontece num serviço que conectou. Pode então perguntar algo a Bragnan, adicionar uma tarefa ou notificá-lo. Aprova cada automação antes de ela começar.",
       "read_automation": "Lê uma das suas automações: as suas definições, o seu programa, como terminaram as suas últimas execuções, o que responderam ou imprimiram, e a mudança que aguarda a sua resposta. Não altera nada.",
-      "change_automation": "Altera o nome, a solicitação, o tempo ou as palavras de uma automação, quer você ouça apenas o que é novo, ou a pause e a ligue novamente. Você vê o que era e o que se torna, e aprova cada alteração antes que seja feita. Ela nunca aprova um programa e nunca aceita por você uma alteração que Bragnan propõe.",
-      "set_morning_brief": "Define o horário e os dias do seu resumo matinal, o que ele verifica (calendário, tarefas, lembretes, e-mail, a caixa de entrada do Bragnan) e o que desejar mais, ou o pausa. Há um para cada pessoa. Aprova cada alteração antes de ser aplicada, e cada resumo é um pedido ao seu modelo. Ele nunca remove o seu resumo ou o seu histórico: faz isso no ecrã dele.",
+      "change_automation": "Altera o nome, o pedido, o horário ou as palavras de uma automação, se apenas ouve o que é novo, se ultrapassa os limites de um pedido, ou a pausa e a liga novamente. Vê o que era e o que se torna, e aprova cada alteração antes que seja feita. Nunca aprova um programa e nunca aceita por si uma alteração que Bragnan propõe.",
+      "set_morning_brief": "Define o horário e os dias do seu resumo matinal, o que ele examina (calendário, tarefas, lembretes, e-mail, a caixa de entrada de Bragnan), o que quer mais, e se ele ultrapassa os limites de um pedido, ou o pausa. Há um para cada pessoa. Aprova cada alteração antes que se aplique, e cada resumo é um pedido ao seu modelo. Nunca remove o seu resumo ou o seu histórico: faz isso no ecrã dele.",
       "create_automation_script": "Escreve um pequeno programa que monitoriza algo para si, como um preço, um stock ou novas ofertas de emprego, e é executado automaticamente num horário definido. É executado em isolamento e acede apenas aos sites listados. Quando precisa de software instalado, de ficheiros persistentes ou de mais de um minuto, é executado ao lado da sua oficina, que pode ler e nunca alterar. Lê o programa e aprova-o antes de ele ser executado.",
       "create_credential": "Prepara uma nova conta num site: gera uma palavra-passe forte no servidor e guarda o início de sessão no seu cofre. O modelo nunca vê a palavra-passe; só pode tê-la preenchida nesse site.",
       "create_reminder": "Lembra-o de algo na hora que fornecer, uma vez ou todos os dias, dias úteis, semanas ou meses. Chega em Lembretes, e no seu telemóvel e chats quando estiverem ligados.",
@@ -16214,7 +16225,9 @@
       "assistant": "Envia a Bragnan o que correu mal, para que ele corrija esta visualização.",
       "other": "Abre o ecrã onde isto é corrigido."
     },
-    "tryBrowser": "Abre uma página em branco neste navegador, para ver se ele inicia e o que os sites veem dele."
+    "tryBrowser": "Abre uma página em branco neste navegador, para ver se ele inicia e o que os sites veem dele.",
+    "openStopped": "Leia tudo o que ele encontrou antes de parar, e escreva ali para pedir o restante.",
+    "goPast": "A partir da próxima execução, ele continua por conta própria num limite em vez de parar ali. Pode custar mais. Os orçamentos continuam a pará-lo."
   },
   "selfCheck": {
     "title": "Verificar antes de responder",

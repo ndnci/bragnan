@@ -7,11 +7,14 @@ import {
   useAutomationRunAction,
   useAutomationRuns,
   useBudgets,
+  useMe,
+  useSetAutomationPastLimits,
   type Automation,
   type AutomationRun,
 } from "@/lib/api";
+import { useUi } from "@/lib/store";
 import { formatMoney } from "@bragnan/client/money";
-import { InfoBadge } from "../../Explain";
+import { Explained, InfoBadge } from "../../Explain";
 import { FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { RepairRun } from "./Ask";
@@ -28,11 +31,17 @@ const COLORS: Record<AutomationRun["status"], string> = {
 /** The last runs of an automation: when, why, outcome and cost, with retry and cancel. */
 export function RunHistory({ automation: a }: { automation: Automation }) {
   const t = useTranslations("automations.history");
+  const tips = useTranslations("tips");
+  const stopped = useTranslations("run.stoppedAt");
   const format = useFormatter();
   const notify = useNotify();
   const runs = useAutomationRuns(a.id);
   const budgets = useBudgets();
   const act = useAutomationRunAction();
+  const past = useSetAutomationPastLimits();
+  const go = useUi((s) => s.go);
+  const most = useMe().data?.go_on_alone_most ?? 0;
+  const stops = (a.action_config as { past_limits?: boolean }).past_limits === false;
   const currency = budgets.data?.currency ?? "EUR";
   // A script run's output, read in a window of its own.
   const [log, setLog] = useState<AutomationRun | null>(null);
@@ -94,7 +103,11 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
                       )}
                       {r.error_code && (r.status !== "cancelled" || r.error_code === "not_approved") && (
                         <span className="text-muted">
-                          {t.has(`errors.${r.error_code}`) ? t(`errors.${r.error_code}`) : r.error_code}
+                          {t.has(`errors.${r.error_code}`)
+                            ? t(`errors.${r.error_code}`)
+                            : stopped.has(r.error_code)
+                              ? stopped(r.error_code)
+                              : t("errors.failed")}
                         </span>
                       )}
                       {r.log && (
@@ -110,6 +123,35 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
                   <Table.Td>
                     <span className="flex flex-wrap items-center justify-end gap-1">
                       {r.status === "failed" && <RepairRun automation={a} run={r} />}
+                      {/* A limit stopped it before its end: what it found is in its request. */}
+                      {r.status === "succeeded" && r.error_code && r.run_id && (
+                        <Explained info={tips("openStopped")}>
+                          <Button
+                            size="compact-xs"
+                            variant="light"
+                            onClick={() => go({ panel: null, request: r.run_id! })}
+                          >
+                            {t("openRequest")}
+                          </Button>
+                        </Explained>
+                      )}
+                      {r.status === "succeeded" && r.error_code && stops && most > 0 && (
+                        <Explained info={tips("goPast")}>
+                          <Button
+                            size="compact-xs"
+                            variant="default"
+                            loading={past.isPending}
+                            onClick={() =>
+                              past.mutate(
+                                { id: a.id, on: true },
+                                { onSuccess: () => notify.saved(), onError: notify.error },
+                              )
+                            }
+                          >
+                            {t("goPast")}
+                          </Button>
+                        </Explained>
+                      )}
                       {(r.status === "queued" || r.status === "running") && (
                         <Button
                           size="compact-xs"

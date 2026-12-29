@@ -394,6 +394,11 @@ impl Rich {
         self.marked(&XMPP)
     }
 
+    /// The words alone, without a mark; a link is followed by its address.
+    pub fn words(&self) -> String {
+        self.signal().0
+    }
+
     /// Signal's text and styles (`start:length:STYLE`, counted in UTF-16 code units, as signal-cli
     /// reads them); a link is followed by its address.
     pub fn signal(&self) -> (String, Vec<String>) {

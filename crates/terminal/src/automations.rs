@@ -155,6 +155,9 @@ pub async fn show(client: &mut Client, said: &str, out: Out) -> Result<()> {
     if a["action_config"]["only_new"] == true {
         lines.push("You hear of it only when something is new.".to_owned());
     }
+    if a["action_config"]["past_limits"] == false {
+        lines.push("It stops at the limits of one request, with what it has.".to_owned());
+    }
     let runs = client.get(&path_of(&a, "/runs?limit=5")).await?;
     lines.extend(rows(&runs).iter().map(|r| format!("  {}", ran(r))));
     if rows(&runs).first().is_some_and(|r| text(r, "status") == "failed") {
@@ -181,6 +184,23 @@ pub async fn pause(client: &mut Client, said: &str, paused: bool, out: Out) -> R
         .put(&path_of(&a, "/paused"), &json!({ "paused": paused }))
         .await?;
     out.done(&now, &format!("{}: {}.", clean(text(&now, "name")), state(&now)));
+    Ok(())
+}
+
+/// Whether its requests go on past the limits the instance sets for one request.
+pub async fn limits(client: &mut Client, said: &str, past: bool, out: Out) -> Result<()> {
+    let a = one(client, said).await?;
+    let now = client
+        .put(&path_of(&a, "/past-limits"), &json!({ "past_limits": past }))
+        .await?;
+    out.done(
+        &now,
+        if past {
+            "It goes on past the limits of one request, as often as the instance allows. Your budgets still stop it."
+        } else {
+            "It stops at the limits of one request, with what it has."
+        },
+    );
     Ok(())
 }
 

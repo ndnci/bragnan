@@ -6,6 +6,17 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Automations that end their work
+- **An automation and your morning brief no longer stop at the limits of one request**: they go on by themselves, as often as the instance allows. Your
+  budgets still stop them. **Go past the limits of one request**, in their settings, turns it off.
+  ([Past the limits](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#past-the-limits-of-one-request))
+- **When one is stopped all the same, you get what it found**, why it stopped, and a button to its request to ask for the rest. It was a single
+  sentence in English. The history says which limit it was.
+- **Fixed:** the messages of Bragnan showed `##` and `**` in Telegram, in the other chat apps and in the inbox. They have their titles, lists and links now;
+  an email, a digest and a push have the words alone.
+- **Fixed:** a message of an automation no longer says its name twice, and one that failed, that spent its budget or that is on hold says so in a sentence
+  instead of a code.
+
 ### Answering in your own words
 - **When Bragnan waits for you, write what you want instead of pressing a button.** What waits is not done, its card goes, and the request goes on with your
   message, on the web, on your phone, in the terminal (`m`) and in the chat apps. A message never allows anything, not even "yes": only the button does.

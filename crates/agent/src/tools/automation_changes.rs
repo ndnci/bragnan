@@ -167,7 +167,9 @@ static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: CHANGE_AUTOMATION,
     title: "Change an automation",
     description: "Changes an automation of the user, after their approval; what is left out stays as it is. They see what it was and what \
-                  it becomes, so do not ask in words first. `only_new`: they are told only when something is new since last time. `words`: the \
+                  it becomes, so do not ask in words first. `only_new`: they are told only when something is new since last time. `past_limits`: whether \
+                  its requests go on past the limits the instance sets for one request, as often as it allows (they do, unless turned off; the \
+                  budgets always stop them). `words`: the \
                   words that start it, for one that starts on the user's words. `on`: false pauses it, true resumes it. For a program, only \
                   its name, its time and its pause: its code is changed with update_automation_script. The morning brief is changed with \
                   set_morning_brief, a reminder with the reminder tools.",
@@ -179,6 +181,7 @@ static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "goal": { "type": "string", "maxLength": 1000 },
             "prompt": { "type": "string", "minLength": 1, "maxLength": automations::MAX_PROMPT, "description": "The whole request (action agent_run)" },
             "only_new": { "type": "boolean", "description": "Action agent_run" },
+            "past_limits": { "type": "boolean", "description": "Action agent_run, or a program that wakes you" },
             "title": { "type": "string", "minLength": 1, "maxLength": 300, "description": "Of the task or the notification" },
             "text": { "type": "string", "maxLength": 2000, "description": "The notes of the task, or the text of the notification" },
             "schedule_kind": { "type": "string", "enum": ["cron", "rrule"] },
@@ -219,10 +222,20 @@ fn changed(a: &Automation, args: &Value) -> Result<Option<Definition>, ToolError
             if args.get("title").is_some() || args.get("text").is_some() {
                 return wrong("this one asks you something: change its prompt, it has no title nor text");
             }
-            config(&[("prompt", "prompt"), ("only_new", "only_new")], &mut d);
+            config(
+                &[
+                    ("prompt", "prompt"),
+                    ("only_new", "only_new"),
+                    ("past_limits", "past_limits"),
+                ],
+                &mut d,
+            );
         }
         _ if args.get("prompt").is_some() || args.get("only_new").is_some() => {
             return wrong("only an automation that asks you something has a prompt and only_new");
+        }
+        Action::CreateTask | Action::Notify if args.get("past_limits").is_some() => {
+            return wrong("this automation makes no request: no limit stops it");
         }
         Action::CreateTask => config(&[("title", "title"), ("text", "notes")], &mut d),
         Action::Notify => config(&[("title", "title"), ("text", "body")], &mut d),
@@ -232,6 +245,7 @@ fn changed(a: &Automation, args: &Value) -> Result<Option<Definition>, ToolError
                     "a program writes its own messages: change its code with update_automation_script",
                 );
             }
+            config(&[("past_limits", "past_limits")], &mut d);
         }
     }
     if let Some(name) = text("name") {
@@ -304,9 +318,11 @@ async fn asked_change(
 /// What is turned on or off among its settings, by its name in the request for approval.
 fn turned(before: &Definition, after: &Definition) -> Vec<&'static str> {
     let only_new = |d: &Definition| care::only_new(&d.action_config);
+    let past = |d: &Definition| care::past_limits(&d.action_config);
     let once = |d: &Definition| d.event_filter.as_ref().is_some_and(|f| f["once_a_day"] == true);
     [
         (only_new(before), only_new(after), "only_new_on", "only_new_off"),
+        (past(before), past(after), "past_limits_on", "past_limits_off"),
         (once(before), once(after), "once_a_day_on", "once_a_day_off"),
     ]
     .into_iter()

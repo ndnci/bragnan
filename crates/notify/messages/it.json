@@ -132,6 +132,35 @@
   "phone_title": "Il tuo assistente chiede al telefono",
   "limit_title": "Una richiesta ha raggiunto il limite",
   "limit_body": "«{request}» è in pausa con tutto ciò che ha trovato. Dalle di più, o chiedi ciò che ha finora.",
+  "stopped": {
+    "at": {
+      "max_steps": "Mi sono fermato al limite di passaggi di una richiesta.",
+      "max_tool_calls": "Mi sono fermato al limite di azioni di una richiesta.",
+      "budget_exceeded": "Mi sono fermato al limite di token di una richiesta.",
+      "loop_detected": "Giravo a vuoto, quindi mi sono fermato.",
+      "no_progress": "Diverse azioni di seguito non sono riuscite, quindi mi sono fermato.",
+      "time_limit": "Mi sono fermato al momento in cui è stata data questa richiesta.",
+      "request_budget": "Mi sono fermato al budget con cui è stata data questa richiesta.",
+      "cost_unknown": "Mi sono fermato: questa richiesta ha un budget, e il costo del suo modello non è noto."
+    },
+    "go_on": "Chiedimi di continuare se ti serve altro.",
+    "spending": "Mi sono fermato prima di superare un limite di spesa: {budget}. {raise}",
+    "budgets": {
+      "instance": "il budget di questa istanza",
+      "workspace": "il budget di questo spazio",
+      "agent": "il budget del tuo assistente",
+      "role": "il budget del tuo ruolo",
+      "request": "il massimo che il tuo ruolo consente di spendere per una richiesta",
+      "own": "il tuo budget"
+    },
+    "periods": {
+      "day": "al giorno",
+      "week": "a settimana",
+      "month": "al mese"
+    },
+    "raise_role": "Un amministratore può aumentarlo in Amministrazione, Ruoli.",
+    "raise_own": "Può essere aumentato in Il mio Bragnan, Budget."
+  },
   "api_title": "{name}: una connessione attende la tua approvazione",
   "api_body": "Il tuo assistente propone di connetterla. Leggi dove andrebbe la tua chiave, sceglila, quindi approva o rifiuta.",
   "mcp_body": "Il tuo assistente propone di connetterlo. Leggi dove si trova e perché, poi connettilo o rifiuta.",
@@ -139,6 +168,35 @@
   "script_body": "Leggilo in Automazioni, con i siti che può raggiungere, poi approvalo o no.",
   "automation_proposal_title": "{name}: è stata proposta una modifica",
   "automation_list_gone": "La lista in cui l'automazione inserisce le sue attività è stata eliminata, quindi fallisce ogni volta. Le sue attività possono invece finire nella tua casella di posta.",
+  "automation": {
+    "failed": "Questa esecuzione non è riuscita: {reason}.",
+    "failed_somehow": "Questa esecuzione non è riuscita. La sua cronologia dice di più e Bragnan può ripararla da lì.",
+    "budget": "Il suo budget mensile è esaurito: riparte il mese prossimo, oppure non appena gliene dai di più.",
+    "paused": "Non è riuscita troppe volte di seguito, quindi è in pausa. Riparala o riprendila in Automazioni.",
+    "stopped": "Si è fermata a un limite. Apri la richiesta per chiedere il resto, oppure consenti a questa automazione di superare i limiti nelle sue impostazioni.",
+    "reasons": {
+      "budget": "budget mensile raggiunto",
+      "feature_off": "il riepilogo mattutino è disattivato su questa istanza",
+      "rate_limited": "troppe esecuzioni in quest'ora",
+      "role": "il tuo ruolo non lo consente più",
+      "failed": "l'esecuzione di Bragnan non è riuscita",
+      "not_approved": "programma non approvato",
+      "script_error": "il programma si è fermato per un errore",
+      "script_timeout": "il programma ha impiegato troppo",
+      "script_killed": "il programma ha usato troppa memoria",
+      "result_invalid": "il suo risultato non è leggibile",
+      "wake_limit": "limite giornaliero di risvegli raggiunto",
+      "wake_not_allowed": "questo programma non può svegliare Bragnan",
+      "internet_off": "la sandbox non ha accesso a internet",
+      "no_sandbox": "nessuna sandbox di codice su questa istanza",
+      "no_workshop": "l’officina è disattivata su questa istanza",
+      "interrupted": "il server si è fermato prima della fine",
+      "sandbox_unavailable": "la sandbox non è raggiungibile",
+      "script_invalid": "la sandbox ha rifiutato il programma",
+      "forbidden": "non consentito su questa istanza",
+      "state_too_large": "ha conservato troppi dati"
+    }
+  },
   "nothing_new": "Niente di nuovo.",
   "views": {
     "yes": "Sì",

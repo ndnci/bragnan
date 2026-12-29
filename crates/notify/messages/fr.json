@@ -132,6 +132,35 @@
   "phone_title": "Votre assistant interroge votre téléphone",
   "limit_title": "Une demande a atteint sa limite",
   "limit_body": "« {request} » est en pause avec tout ce qu’elle a trouvé. Donnez-lui plus, ou demandez ce qu’elle a trouvé jusqu’ici.",
+  "stopped": {
+    "at": {
+      "max_steps": "Je me suis arrêté à la limite d’étapes d’une demande.",
+      "max_tool_calls": "Je me suis arrêté à la limite d’actions d’une demande.",
+      "budget_exceeded": "Je me suis arrêté à la limite de jetons d’une demande.",
+      "loop_detected": "Je tournais en rond, je me suis donc arrêté.",
+      "no_progress": "Plusieurs actions de suite ont échoué, je me suis donc arrêté.",
+      "time_limit": "Je me suis arrêté au temps donné à cette demande.",
+      "request_budget": "Je me suis arrêté au budget donné à cette demande.",
+      "cost_unknown": "Je me suis arrêté : cette demande a un budget, mais le coût de son modèle n’est pas connu."
+    },
+    "go_on": "Demandez-moi de continuer si vous avez besoin de plus.",
+    "spending": "Je me suis arrêté avant de dépasser une limite de dépenses : {budget}. {raise}",
+    "budgets": {
+      "instance": "le budget de cette instance",
+      "workspace": "le budget de cet espace",
+      "agent": "le budget de votre assistant",
+      "role": "le budget de votre rôle",
+      "request": "le coût maximal qu’une demande peut atteindre selon votre rôle",
+      "own": "votre budget"
+    },
+    "periods": {
+      "day": "par jour",
+      "week": "par semaine",
+      "month": "par mois"
+    },
+    "raise_role": "Un administrateur peut l’augmenter dans Administration, Rôles.",
+    "raise_own": "Il peut être augmenté dans Mon Bragnan, Budgets."
+  },
   "api_title": "{name} : une connexion attend votre approbation",
   "api_body": "Votre assistant propose de la connecter. Lisez où votre clé irait, choisissez-la, puis approuvez ou refusez.",
   "mcp_body": "Votre assistant propose de le connecter. Lisez où il est et pourquoi, puis connectez-le ou refusez.",
@@ -139,6 +168,35 @@
   "script_body": "Lisez-le dans Automatisations, avec les sites qu’il peut joindre, puis approuvez-le ou non.",
   "automation_proposal_title": "{name} : une modification est proposée",
   "automation_list_gone": "La liste dans laquelle elle met ses tâches a été supprimée, donc elle échoue à chaque fois. Ses tâches peuvent aller dans votre boîte de réception à la place.",
+  "automation": {
+    "failed": "Cette exécution a échoué : {reason}.",
+    "failed_somehow": "Cette exécution a échoué. Son historique en dit plus, et Bragnan peut la réparer à partir de là.",
+    "budget": "Son budget du mois est épuisé : il repart le mois prochain, ou dès que vous lui en donnez davantage.",
+    "paused": "Elle a échoué trop de fois de suite, elle est donc en pause. Réparez-la ou reprenez-la dans Automatisations.",
+    "stopped": "Elle s’est arrêtée à une limite. Ouvrez la demande pour demander le reste, ou autorisez cette automatisation à dépasser les limites dans ses réglages.",
+    "reasons": {
+      "budget": "budget mensuel atteint",
+      "feature_off": "le résumé matinal est désactivé sur cette instance",
+      "rate_limited": "trop d’exécutions cette heure-ci",
+      "role": "votre rôle ne le permet plus",
+      "failed": "l’exécution de Bragnan a échoué",
+      "not_approved": "programme non approuvé",
+      "script_error": "le programme s’est arrêté sur une erreur",
+      "script_timeout": "le programme a pris trop de temps",
+      "script_killed": "le programme a utilisé trop de mémoire vive",
+      "result_invalid": "son résultat n’a pas pu être lu",
+      "wake_limit": "limite quotidienne de réveils atteinte",
+      "wake_not_allowed": "ce programme ne peut pas réveiller Bragnan",
+      "internet_off": "le bac à sable n’a pas accès à internet",
+      "no_sandbox": "pas de bac à sable de code sur cette instance",
+      "no_workshop": "l’atelier est désactivé sur cette instance",
+      "interrupted": "le serveur s’est arrêté avant la fin",
+      "sandbox_unavailable": "le bac à sable n’a pas pu être joint",
+      "script_invalid": "le bac à sable a refusé le programme",
+      "forbidden": "non autorisé sur cette instance",
+      "state_too_large": "elle a conservé trop de données"
+    }
+  },
   "nothing_new": "Rien de nouveau.",
   "views": {
     "yes": "Oui",

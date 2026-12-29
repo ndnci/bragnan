@@ -2100,7 +2100,9 @@
         "comment_about": "À propos de ces mots",
         "comment": "Commentaire",
         "comment_answered": "Répond à ce commentaire",
-        "comment_settled": "Marque comme résolu"
+        "comment_settled": "Marque comme résolu",
+        "past_limits_on": "Continue au-delà des limites d’une demande",
+        "past_limits_off": "S’arrête aux limites d’une demande"
       },
       "oneByOne": "Répondre un par un",
       "together": "Répondre à tous en une fois ({count})",
@@ -2327,7 +2329,8 @@
       "no_progress": "Plusieurs actions de suite ont échoué, je me suis donc arrêté.",
       "time_limit": "Je me suis arrêté au temps donné à cette demande.",
       "request_budget": "Je me suis arrêté au budget donné à cette demande.",
-      "cost_unknown": "Je me suis arrêté : cette demande a un budget, mais le coût de son modèle n’est pas connu."
+      "cost_unknown": "Je me suis arrêté : cette demande a un budget, mais le coût de son modèle n’est pas connu.",
+      "spending_limit": "Je me suis arrêté avant de dépasser une limite de dépenses."
     },
     "goOn": "Continuer",
     "goOnLabel": "Façons de continuer",
@@ -3332,7 +3335,7 @@
     "title": "Quand une demande atteint une limite",
     "about": "L’instance limite ce qu’une demande peut utiliser : étapes, actions, jetons et temps. À une limite, une demande vous attend avec ce qu’elle a trouvé. Elle peut aussi continuer toute seule, afin que les longs travaux se terminent sans vous.",
     "label": "Laisser une demande continuer toute seule",
-    "help": "Chaque fois, elle peut utiliser à nouveau autant, donc elle peut coûter plus cher. Les budgets l’arrêtent toujours, de même que le temps que vous lui avez donné. Après la dernière fois, elle vous attend ; une automatisation se termine avec ce qu’elle a.",
+    "help": "À chaque fois, il peut en utiliser autant à nouveau, donc cela peut coûter plus cher. Les budgets l’arrêtent toujours, tout comme le temps que vous lui avez donné. Après la dernière fois, il vous attend ; une automatisation se termine avec ce qu’elle a. Une automatisation et le résumé du matin ont leur propre choix, dans leurs réglages.",
     "off": "Non, elle m’attend",
     "times": "{count, plural, one {Une fois par demande} other {Jusqu’à # fois par demande}}",
     "capped": "Un administrateur autorise {count, plural, one {une fois} other {# fois}} au maximum.",
@@ -4483,7 +4486,8 @@
       "stop": "Ne plus me le rappeler",
       "stopped": "Plus de rappels à ce sujet.",
       "start": "Me le rappeler à nouveau"
-    }
+    },
+    "openRequest": "Ouvrir la demande"
   },
   "notificationSettings": {
     "test": "Envoyer un test",
@@ -4835,7 +4839,9 @@
         "nothing": "rien de nouveau",
         "notify": "vous a prévenu",
         "wake": "a réveillé Bragnan"
-      }
+      },
+      "openRequest": "Ouvrir la demande",
+      "goPast": "Le laisser dépasser les limites"
     },
     "byAgentInfo": "Votre assistant a créé cette automatisation. Vous pouvez la modifier ou la supprimer comme les vôtres.",
     "pausedInfo": "Elle ne s’exécute plus tant que vous ne la réactivez pas.",
@@ -5054,6 +5060,11 @@
       "offInfo": "{service} est désactivé dans Mon Bragnan, Autres apps : rien ne démarre cette automatisation tant qu’il n’est pas réactivé.",
       "noAnswer": "Pas de réponse du service",
       "againInfo": "Bragnan réinterroge, de moins en moins souvent, puis met l’automatisation en pause et vous en informe."
+    },
+    "pastLimits": {
+      "label": "Dépasser les limites d’une demande",
+      "help": "À une limite d’étapes, d’actions, de jetons ou de temps, il continue tout seul, {count, plural, one {une fois} other {jusqu’à # fois}}, au lieu de s’arrêter avec ce qu’il a : personne n’est là pour lui en donner plus. À chaque fois, il peut en utiliser autant à nouveau, donc cela peut coûter plus cher. Les budgets l’arrêtent toujours.",
+      "forbidden": "Un administrateur a décidé qu’aucune demande ne dépasse une limite. Elle s’arrête là, avec ce qu’elle a."
     }
   },
   "files": {
@@ -12858,8 +12869,8 @@
       "confirm_credential": "Dit comment une inscription s’est passée : le nouvel identifiant reste dans votre coffre si elle a réussi, et en est retiré si le site l’a refusée.",
       "create_automation": "Configure quelque chose qui se produit sans vous : selon un calendrier, une fois à une date, lorsqu’une tâche est créée, terminée ou attribuée, lorsque vous écrivez certains mots à Bragnan, ou lorsque quelque chose se produit dans un service que vous avez connecté. Il peut ensuite demander quelque chose à Bragnan, ajouter une tâche ou vous notifier. Vous approuvez chaque automatisation avant qu’elle ne démarre.",
       "read_automation": "Lit une de vos automatisations : ses réglages, son programme, comment ses dernières exécutions se sont terminées, ce qu’elles ont répondu ou imprimé, et la modification qui attend votre réponse. Il ne change rien.",
-      "change_automation": "Modifie le nom, la demande, l’heure ou les mots d’une automatisation, choisit si elle ne vous prévient que du nouveau, ou la met en pause et la réactive. Vous voyez ce qu’elle était et ce qu’elle devient, et approuvez chaque modification avant qu’elle ne soit effectuée. Elle n’approuve jamais un programme et n’accepte jamais pour vous un changement que Bragnan propose.",
-      "set_morning_brief": "Définit l’heure et les jours de votre résumé matinal, ce qu’il consulte (calendrier, tâches, rappels, e-mail, la boîte de réception de Bragnan) et ce que vous souhaitez de plus, ou le met en pause. Il y en a un par personne. Vous approuvez chaque modification avant qu’elle ne s’applique, et chaque résumé est une demande à votre modèle. Il ne supprime jamais votre résumé ni son historique : vous le faites sur son écran.",
+      "change_automation": "Modifie le nom, la demande, l’heure ou les mots d’une automatisation, que vous ne soyez informé que de ce qui est nouveau, qu’elle dépasse les limites d’une demande, ou la met en pause et la réactive. Vous voyez ce qu’elle était et ce qu’elle devient, et approuvez chaque changement avant qu’il soit effectué. Il n’approuve jamais un programme et n’accepte jamais pour vous un changement que Bragnan propose.",
+      "set_morning_brief": "Définit l’heure et les jours de votre résumé du matin, ce qu’il examine (calendrier, tâches, rappels, e-mails, la boîte de réception de Bragnan), ce que vous voulez de plus, et s’il dépasse les limites d’une demande, ou le met en pause. Il y en a un pour chaque personne. Vous approuvez chaque changement avant qu’il s’applique, et chaque résumé est une demande à votre modèle. Il ne supprime jamais votre résumé ni son historique : vous le faites sur son écran.",
       "create_automation_script": "Écrit un petit programme qui surveille quelque chose pour vous, comme un prix, un stock ou de nouvelles offres d’emploi, et s’exécute tout seul selon un planning. Il s’exécute de manière isolée et n’accède qu’aux sites listés. Lorsqu’il a besoin de logiciels installés, de fichiers persistants ou de plus d’une minute, il s’exécute à côté de votre atelier, qu’il peut lire sans jamais le modifier. Vous lisez le programme et l’approuvez avant sa première exécution.",
       "create_credential": "Prépare un nouveau compte sur un site : crée un mot de passe solide sur le serveur et garde l’identifiant dans votre coffre. Le modèle ne voit jamais le mot de passe ; il peut seulement le faire remplir sur ce site.",
       "create_reminder": "Vous rappelle quelque chose à l’heure donnée, une fois ou chaque jour, jour ouvré, semaine ou mois. Le rappel arrive dans Rappels, et sur votre téléphone et vos messageries s’ils sont connectés.",
@@ -16214,7 +16225,9 @@
       "assistant": "Envoie à Bragnan ce qui n’a pas marché, pour qu’il corrige cette vue.",
       "other": "Ouvre l’écran où cela se répare."
     },
-    "tryBrowser": "Ouvre une page vide dans ce navigateur, pour voir s’il démarre et ce que les sites voient de lui."
+    "tryBrowser": "Ouvre une page vide dans ce navigateur, pour voir s’il démarre et ce que les sites voient de lui.",
+    "openStopped": "Lisez tout ce qu’il a trouvé avant de s’arrêter, et écrivez-y pour demander le reste.",
+    "goPast": "Dès sa prochaine exécution, il continue tout seul à une limite au lieu de s’y arrêter. Cela peut coûter plus cher. Les budgets l’arrêtent toujours."
   },
   "selfCheck": {
     "title": "Vérifier avant de répondre",

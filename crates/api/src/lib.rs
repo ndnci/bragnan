@@ -1060,6 +1060,10 @@ pub fn router(state: AppState) -> Router {
             "/automations/{id}/paused",
             axum::routing::put(routes::automations::set_paused),
         )
+        .route(
+            "/automations/{id}/past-limits",
+            put(routes::automations::set_past_limits),
+        )
         .route("/automations/{id}/run", post(routes::automations::run_now))
         .route("/automations/{id}/ask", post(routes::automations::ask))
         .route(

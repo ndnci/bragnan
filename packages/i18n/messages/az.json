@@ -2100,7 +2100,9 @@
         "comment_about": "Bu sözlər haqqında",
         "comment": "Şərh",
         "comment_answered": "Bu şərhə cavab verir",
-        "comment_settled": "Həll olunmuş kimi qeyd edir"
+        "comment_settled": "Həll olunmuş kimi qeyd edir",
+        "past_limits_on": "Bir sorğunun hüdudlarını aşaraq davam edir",
+        "past_limits_off": "Bir sorğunun hüdudlarında dayanır"
       },
       "oneByOne": "Bir-bir cavablandır",
       "together": "Hamısını bir dəfəyə cavablandır ({count})",
@@ -2327,7 +2329,8 @@
       "no_progress": "Ardıcıl bir neçə hərəkət uğursuz oldu, ona görə dayandım.",
       "time_limit": "Bu sorğunun verildiyi vaxtda dayandım.",
       "request_budget": "Bu sorğuya ayrılan büdcədə dayandım.",
-      "cost_unknown": "Dayandırdım: bu sorğunun büdcəsi var, lakin modelinin dəyəri məlum deyil."
+      "cost_unknown": "Dayandırdım: bu sorğunun büdcəsi var, lakin modelinin dəyəri məlum deyil.",
+      "spending_limit": "Xərcləmə hüdudunu aşmazdan əvvəl dayandım."
     },
     "goOn": "Davam et",
     "goOnLabel": "Davam etmə yolları",
@@ -3332,7 +3335,7 @@
     "title": "Sorğu limitə çatdıqda",
     "about": "Nümunə bir sorğunun istifadə edə biləcəyini məhdudlaşdırır: addımlar, hərəkətlər, tokenlər və vaxt. Limitdə, sorğu tapdıqları ilə sizi gözləyir. O, həmçinin özbaşına davam edə bilər ki, uzun iş siz olmadan bitsin.",
     "label": "Sorğunun özbaşına davam etməsinə icazə verin",
-    "help": "Hər dəfə eyni miqdarda istifadə edə bilər, buna görə daha baha başa gələ bilər. Büdcələr hələ də onu dayandırır, verdiyiniz vaxt da. Son dəfədən sonra sizi gözləyir; avtomatlaşdırma nəyi varsa onunla bitir.",
+    "help": "Hər dəfə yenidən eyni qədər istifadə edə bilər, buna görə də daha baha başa gələ bilər. Büdcələr yenə də onu dayandırır, ona verdiyiniz vaxt da. Son dəfədən sonra sizi gözləyir; avtomatlaşdırma isə əlində olanla bitir. Avtomatlaşdırmanın və səhər brifinqinin öz tənzimləmələrində öz seçimləri var.",
     "off": "Xeyr, məni gözləyir",
     "times": "{count, plural, one {Sorğu başına 1 dəfə} other {Sorğu başına # dəfəyə qədər}}",
     "capped": "Administrator ən çox {count, plural, one {1 dəfə} other {# dəfə}} icazə verir.",
@@ -4483,7 +4486,8 @@
       "stop": "Mənə xatırlatmağı dayandır",
       "stopped": "Bu barədə daha xatırlatma yoxdur.",
       "start": "Mənə yenidən xatırlat"
-    }
+    },
+    "openRequest": "Sorğunu aç"
   },
   "notificationSettings": {
     "test": "Test göndər",
@@ -4835,7 +4839,9 @@
         "nothing": "yeni heç nə",
         "notify": "sizə bildiriş göndərildi",
         "wake": "Bragnanı oyatdı"
-      }
+      },
+      "openRequest": "Sorğunu aç",
+      "goPast": "Hüdudları aşmasına icazə ver"
     },
     "byAgentInfo": "Köməkçiniz bu avtomatlaşdırmanı yaratdı. Siz onu özünüzünkü kimi dəyişə və ya silə bilərsiniz.",
     "pausedInfo": "Siz onu yenidən aktivləşdirənə qədər işləməyəcək.",
@@ -5054,6 +5060,11 @@
       "offInfo": "{service} Mənim Bragnan, Digər tətbiqlər bölməsində söndürülüb: yenidən açılana qədər bu avtomatlaşdırma başlamaz.",
       "noAnswer": "Xidmətdən cavab yoxdur",
       "againInfo": "Bragnan təkrar soruşur, getdikcə daha az, sonra avtomatlaşdırmanı dayandırır və sizə xəbər verir."
+    },
+    "pastLimits": {
+      "label": "Bir sorğunun hüdudlarını aşın",
+      "help": "Addımlar, əməliyyatlar, tokenlər və ya vaxt hüdudunda o, əlində olanla dayanmaq əvəzinə özü davam edir, {count, plural, one {bir dəfə} other {# dəfəyə qədər}}: ona daha çox vermək üçün orada heç kim yoxdur. Hər dəfə yenidən eyni qədər istifadə edə bilər, buna görə də daha baha başa gələ bilər. Büdcələr yenə də onu dayandırır.",
+      "forbidden": "Administrator heç bir sorğunun hüdudu aşmamasına qərar verib. O, orada, əlində olanla dayanır."
     }
   },
   "files": {
@@ -12858,8 +12869,8 @@
       "confirm_credential": "Qeydiyyatın necə keçdiyini bildirir: işlədisə yeni giriş anbarınızda qalır, sayt rədd etdisə silinir.",
       "create_automation": "Siz olmadan baş verən bir şeyi qurur: cədvəl üzrə, bir dəfə müəyyən tarixdə, tapşırıq yaradıldıqda, tamamlandıqda və ya təyin edildikdə, Bragnana müəyyən sözlər yazdıqda və ya qoşduğunuz xidmətdə bir şey baş verdikdə. Daha sonra Bragnana bir şey soruşa, tapşırıq əlavə edə və ya sizə xəbər verə bilər. Hər bir avtomatlaşdırmanı başlamazdan əvvəl təsdiq edirsiniz.",
       "read_automation": "Avtomatlaşdırmalarınızdan birini oxuyur: onun parametrləri, proqramı, son işləmələrinin necə bitdiyi, nə cavab verdikləri və ya çap etdikləri və cavabınızı gözləyən dəyişiklik. Heç nəyi dəyişmir.",
-      "change_automation": "Avtomatlaşdırmanın adını, sorğusunu, vaxtını və ya sözlərini dəyişir, istər yalnız yenilikləri eşidəsiniz, istərsə də onu dayandırıb yenidən işə salasınız. Onun nə olduğunu və nəyə çevrildiyini görürsünüz, hər dəyişikliyi edilməzdən əvvəl təsdiq edirsiniz. O, heç vaxt proqramı təsdiq etmir və Bragnanın təklif etdiyi dəyişikliyi sizin üçün qəbul etmir.",
-      "set_morning_brief": "Səhər brifinqinin vaxtını və günlərini, nəyə baxdığını (təqvim, tapşırıqlar, xatırlatmalar, e-poçt, Bragnanın gələn qutusu) və daha nə istəsəniz, ya da onu dayandırır. Hər şəxs üçün bir var. Hər dəyişikliyi tətbiq etməzdən əvvəl təsdiq edirsiniz və hər brifinq modelinizə edilən sorğudur. O, heç vaxt brifinqinizi və ya onun tarixçəsini silmir: bunu onun ekranında edirsiniz.",
+      "change_automation": "Avtomatlaşdırmanın adını, sorğusunu, vaxtını və ya sözlərini, yalnız yeni olanı eşitmək istədiyinizi, bir sorğunun hüdudlarını aşıb-aşmadığını və ya onu fasiləyə salıb yenidən işə saldığını dəyişir. Onun nə olduğunu və nəyə çevrildiyini görürsünüz və hər dəyişikliyi edilməzdən əvvəl təsdiq edirsiniz. O, heç vaxt proqramı təsdiq etmir və Bragnanın təklif etdiyi dəyişikliyi sizin adınızdan qəbul etmir.",
+      "set_morning_brief": "Səhər brifinqinizin vaxtını və günlərini, nəyə baxdığını (təqvim, tapşırıqlar, xatırlatmalar, e-poçt, Bragnanın gələnlər qutusu), nədən daha çox istədiyinizi və bir sorğunun hüdudlarını aşıb-aşmadığını və ya onu fasiləyə saldığını təyin edir. Hər şəxs üçün biri var. Hər dəyişikliyi tətbiq olunmazdan əvvəl təsdiq edirsiniz və hər brifinq modelinizə bir sorğudur. O, heç vaxt brifinqinizi və ya onun tarixçəsini silmir: bunu onun ekranında siz edirsiniz.",
       "create_automation_script": "Sizin üçün nəyisə, məsələn, qiyməti, ehtiyatı və ya yeni iş təkliflərini izləyən və cədvəl üzrə özü işləyən kiçik proqram yazır. O, təcrid olunmuş şəkildə işləyir və yalnız sadalanan saytlara çatır. Quraşdırılmış proqram təminatına, qalan fayllara və ya bir dəqiqədən çox vaxta ehtiyac olduqda, emalatxananızın yanında işləyir; onu oxuya bilir, lakin heç vaxt dəyişdirə bilməz. Proqramı işləməzdən əvvəl oxuyursunuz və təsdiq edirsiniz.",
       "create_credential": "Saytda yeni hesab hazırlayır: serverdə güclü şifrə yaradır və girişi anbarınızda saxlayır. Model şifrəni heç vaxt görmür; onu yalnız həmin saytda doldurula bilər.",
       "create_reminder": "Verdiyiniz vaxtda sizə bir şeyi xatırladır, bir dəfə və ya hər gün, iş günü, həftə və ya ay. Xatırlatmalar altında gəlir və telefonunuza və söhbətlərinizə bağlı olduqda gəlir.",
@@ -16214,7 +16225,9 @@
       "assistant": "Bragnana nəyin səhv getdiyini göndərir ki, bu görünüşü düzəltsin.",
       "other": "Bunun təmir olunduğu ekranı açır."
     },
-    "tryBrowser": "Bu brauzerdə boş səhifə açır ki, onun başladığını və saytların ondan nə gördüyünü görəsiniz."
+    "tryBrowser": "Bu brauzerdə boş səhifə açır ki, onun başladığını və saytların ondan nə gördüyünü görəsiniz.",
+    "openStopped": "Dayanmazdan əvvəl tapdığı hər şeyi oxuyun və qalanını istəmək üçün orada yazın.",
+    "goPast": "Növbəti işə salınmasından etibarən o, hüdudda dayanmaq əvəzinə özü davam edir. Daha baha başa gələ bilər. Büdcələr yenə də onu dayandırır."
   },
   "selfCheck": {
     "title": "Cavab verməzdən əvvəl yoxlayın",

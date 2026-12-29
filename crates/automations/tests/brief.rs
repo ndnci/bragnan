@@ -82,6 +82,7 @@ fn wanted(time: &str, reads: &[Source], words: Option<&str>) -> NewBrief {
         days: Day::ALL.to_vec(),
         reads: reads.to_vec(),
         words: words.map(str::to_owned),
+        past_limits: None,
     }
 }
 
@@ -124,6 +125,14 @@ async fn it_asks_at_its_time_for_what_was_ticked_and_there_is_one_each() {
     .await;
     assert_eq!((b.automation_id, b.time.as_str()), (first.automation_id, "06:15"));
     assert_eq!(b.reads, [Source::Calendar, Source::Inbox]);
+    // Nobody is there to give it more: it goes on past the limits of a request, unless told otherwise. What is
+    // not said stays as it was.
+    assert!(b.past_limits);
+    let mut stops = wanted("06:15", &b.reads, b.words.as_deref());
+    stops.past_limits = Some(false);
+    assert!(!set(&db, ada, &stops).await.past_limits);
+    stops.past_limits = None;
+    assert!(!set(&db, ada, &stops).await.past_limits);
     let mut tx = db.scoped(bea).await.unwrap();
     assert!(brief::get(&mut tx).await.unwrap().is_none());
     drop(tx);

@@ -370,6 +370,11 @@ async fn agent_runs_budget_concurrency_events_and_webhooks() {
         .await
         .unwrap();
     assert_eq!(told, 1);
+    let why: String = sqlx::query_scalar("SELECT body FROM notifications WHERE kind = 'automation.budget'")
+        .fetch_one(pool)
+        .await
+        .unwrap();
+    assert!(why.starts_with("Its budget for the month is spent"), "{why}");
 
     // Webhook automation with "skip" concurrency.
     let mut w = def(
@@ -1059,4 +1064,72 @@ async fn what_was_planned_follows_the_account_to_another_time_zone() {
         "UTC"
     );
     assert!(zones::others(&mut tx, now).await.unwrap().is_empty());
+}
+
+#[tokio::test]
+async fn a_run_that_a_limit_stopped_says_so_and_leads_to_its_request() {
+    let db = fresh_db().await;
+    let pool = db.system();
+    let (ada, _) = seed(&db, "ada@example.test").await;
+    let now = datetime!(2027-01-10 07:00 UTC);
+    let d = def(
+        "Morning watch",
+        Trigger::Webhook,
+        Action::AgentRun,
+        json!({"prompt": "What is said of us?", "past_limits": false}),
+    );
+    let a = create(&db, ada, &d, now).await;
+    assert_eq!(a.action_config["past_limits"], false);
+    let mut tx = db.scoped(ada).await.unwrap();
+    // On again: nothing is kept, as for one that never changed it.
+    let on = automations::set_past_limits(&mut tx, a.id, true).await.unwrap();
+    assert!(on.action_config.get("past_limits").is_none() && on.action_config["prompt"].is_string());
+    let off = automations::set_past_limits(&mut tx, a.id, false).await.unwrap();
+    assert_eq!(off.action_config["past_limits"], false);
+    automations::run_now(&mut tx, a.id, "manual", now).await.unwrap();
+    tx.commit().await.unwrap();
+    let (bea, _) = seed(&db, "bea@example.test").await;
+    let mut tx = db.scoped(bea).await.unwrap();
+    assert!(automations::set_past_limits(&mut tx, a.id, true).await.is_err());
+    drop(tx);
+
+    engine::execute(&db, &Starter(db.clone()), now).await.unwrap();
+    let run = history(&db, ada, a.id).await[0].run_id.unwrap();
+    let found = format!("## Found\n\n{}", "Somebody wrote about you. ".repeat(100));
+    sqlx::query(
+        "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, run_id)
+         SELECT gen_random_uuid(), tenant_id, conversation_id, user_id, 'agent', $2, id FROM runs WHERE id = $1",
+    )
+    .bind(run)
+    .bind(&found)
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query("UPDATE runs SET status = 'succeeded', stop_reason = 'budget_exceeded' WHERE id = $1")
+        .bind(run)
+        .execute(pool)
+        .await
+        .unwrap();
+    engine::reconcile(pool, now).await.unwrap();
+    let past = &history(&db, ada, a.id).await[0];
+    assert_eq!(
+        (past.status, past.error_code.as_deref()),
+        (RunStatus::Succeeded, Some("budget_exceeded"))
+    );
+    let (body, subject): (String, Value) =
+        sqlx::query_as("SELECT body, subject FROM notifications WHERE kind = 'automation.result'")
+            .fetch_one(pool)
+            .await
+            .unwrap();
+    // However long the answer is, how to go on is there.
+    assert!(body.starts_with("## Found") && body.chars().count() <= 2000);
+    assert!(
+        body.ends_with(bragnan_notify::text::texts("en").automation.stopped),
+        "{body}"
+    );
+    assert_eq!(subject["run"], json!(run));
+    assert_eq!(
+        bragnan_notify::deliver::link("https://b.example", &subject),
+        format!("https://b.example/requests/{run}")
+    );
 }

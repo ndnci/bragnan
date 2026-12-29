@@ -132,6 +132,35 @@
   "phone_title": "Assistenten din ber telefonen din",
   "limit_title": "En forespørsel nådde sin grense",
   "limit_body": "«{request}» er satt på pause med alt den fant. Gi den mer, eller spør om hva den har så langt.",
+  "stopped": {
+    "at": {
+      "max_steps": "Jeg stoppet ved grensen for steg i én forespørsel.",
+      "max_tool_calls": "Jeg stoppet ved grensen for handlinger i én forespørsel.",
+      "budget_exceeded": "Jeg stoppet ved grensen for tokens i én forespørsel.",
+      "loop_detected": "Jeg gikk i ring, så jeg stoppet.",
+      "no_progress": "Flere handlinger på rad mislyktes, så jeg stoppet.",
+      "time_limit": "Jeg stoppet ved tiden for denne forespørselen.",
+      "request_budget": "Jeg stoppet ved budsjettet for denne forespørselen.",
+      "cost_unknown": "Jeg stoppet: denne forespørselen har et budsjett, og hva modellen koster er ikke kjent."
+    },
+    "go_on": "Be meg om å fortsette hvis du trenger mer.",
+    "spending": "Jeg stoppet før jeg gikk over en forbruksgrense: {budget}. {raise}",
+    "budgets": {
+      "instance": "budsjettet for denne instansen",
+      "workspace": "budsjettet for dette området",
+      "agent": "budsjettet for assistenten din",
+      "role": "budsjettet for rollen din",
+      "request": "det meste rollen din lar én forespørsel koste",
+      "own": "budsjettet ditt"
+    },
+    "periods": {
+      "day": "per dag",
+      "week": "per uke",
+      "month": "per måned"
+    },
+    "raise_role": "En administrator kan øke det under Administrasjon, Roller.",
+    "raise_own": "Det kan økes under Min Bragnan, Budsjetter."
+  },
   "api_title": "{name}: en tilkobling venter på godkjenning",
   "api_body": "Assistenten din foreslår å koble den til. Les hvor nøkkelen din vil gå, velg den, og godkjenn eller avvis.",
   "mcp_body": "Assistenten din foreslår å koble den til. Les hvor den er og hvorfor, og koble den til eller avslå.",
@@ -139,6 +168,35 @@
   "script_body": "Les det i Automatiseringer, med nettstedene det kan nå, og godkjenn det eller ikke.",
   "automation_proposal_title": "{name}: en endring er foreslått",
   "automation_list_gone": "Listen der den legger oppgavene sine ble slettet, så den mislykkes hver gang. Oppgavene dens kan i stedet gå til innboksen din.",
+  "automation": {
+    "failed": "Denne kjøringen mislyktes: {reason}.",
+    "failed_somehow": "Denne kjøringen mislyktes. Historikken sier mer, og Bragnan kan reparere den derfra.",
+    "budget": "Budsjettet for måneden er brukt opp: det starter på nytt neste måned, eller når du gir den mer.",
+    "paused": "Den mislyktes for mange ganger på rad, så den er satt på pause. Reparer den eller gjenoppta den under Automatiseringer.",
+    "stopped": "Den stoppet ved en grense. Åpne forespørselen for å be om resten, eller la denne automatiseringen gå forbi grensene i innstillingene.",
+    "reasons": {
+      "budget": "månedlig budsjett nådd",
+      "feature_off": "morgenbriefingen er slått av på denne instansen",
+      "rate_limited": "for mange kjøringer denne timen",
+      "role": "rollen din tillater det ikke lenger",
+      "failed": "Bragnans kjøring mislyktes",
+      "not_approved": "program ikke godkjent",
+      "script_error": "programmet stoppet på grunn av en feil",
+      "script_timeout": "programmet tok for lang tid",
+      "script_killed": "programmet brukte for mye minne",
+      "result_invalid": "resultatet kunne ikke leses",
+      "wake_limit": "daglig grense for vekkinger nådd",
+      "wake_not_allowed": "dette programmet kan ikke vekke Bragnan",
+      "internet_off": "sandkassen har ingen internettilgang",
+      "no_sandbox": "ingen kodesandkasse på denne instansen",
+      "no_workshop": "verkstedet er slått av på denne instansen",
+      "interrupted": "serveren stoppet før den var ferdig",
+      "sandbox_unavailable": "sandkassen kunne ikke nås",
+      "script_invalid": "sandkassen avviste programmet",
+      "forbidden": "ikke tillatt på denne instansen",
+      "state_too_large": "den beholdt for mye data"
+    }
+  },
   "nothing_new": "Ingenting nytt.",
   "views": {
     "yes": "Ja",
