@@ -8,7 +8,8 @@ use serde_json::Value;
 use tauri::{AppHandle, Manager as _, Url};
 use tauri_plugin_autostart::ManagerExt as _;
 
-use crate::desk::{Asked, DESKTOP, Desk, Options, ShortcutState, held, host};
+use crate::desk::{Asked, DESKTOP, Desk, Options, ShortcutState, held};
+use crate::here::{self, Here};
 use crate::leave::{self, Way};
 use crate::shortcut::What;
 use crate::texts::TEXTS;
@@ -36,6 +37,10 @@ pub struct Look {
     locale: &'static str,
     texts: &'static Value,
     version: &'static str,
+    /// Bragnan itself, when it is on this computer or can be put there.
+    here: here::Look,
+    /// The Bragnan of this computer is there, and not among the instances.
+    apart: bool,
     newer: Option<String>,
     instances: Vec<Instance>,
     waiting: Option<Waiting>,
@@ -70,12 +75,15 @@ struct Keys {
 struct Instance {
     id: String,
     host: String,
+    /// The one of this computer.
+    own: bool,
 }
 
 /// The browser is open on this one.
 #[derive(Serialize)]
 struct Waiting {
     host: String,
+    address: String,
     page: String,
 }
 
@@ -94,20 +102,24 @@ pub fn look(app: AppHandle) -> Look {
         locale: TEXTS.locale,
         texts: &TEXTS.all,
         version: env!("CARGO_PKG_VERSION"),
+        here: app.state::<Here>().look(),
+        apart: here::apart(&app),
         newer: held(&desk.newer).clone(),
         instances: sessions
             .into_iter()
             .map(|s| Instance {
-                host: host(&s.url),
+                host: here::name(&app, &s.url),
+                own: here::own(&app, &s.url),
                 id: s.instance_id,
             })
             .collect(),
         waiting: held(&desk.asked).as_ref().map(|a| Waiting {
-            host: host(&a.url),
+            host: here::name(&app, &a.url),
+            address: a.url.clone(),
             page: a.page.clone(),
         }),
         offered: held(&desk.offered).as_ref().map(|l| Offered {
-            host: host(&l.url),
+            host: here::name(&app, &l.url),
             fingerprint: l.fingerprint.clone(),
         }),
         fresh: held(&desk.fresh).clone(),

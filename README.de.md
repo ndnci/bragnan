@@ -62,18 +62,14 @@ Bragnan ist ein Assistent, den du selbst hostest. Er merkt sich, was dir wichtig
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Sieh dir das Video von Bragnan an: die Kugel und ihr Hologramm in Aktion, 30 Sekunden, mit Ton" width="800"></a>
 </p>
 
-<!-- from a2811940f50b -->
+<!-- from 6485946b76ad -->
 ## Schnellstart
 
-**[Probier die Demo aus](https://docs.bragnan.com/demo/)** – zuerst im Browser: die echte Oberfläche mit
-fiktiven Daten, nichts zu installieren.
+**[Probier die Demo](https://docs.bragnan.com/demo/)** zuerst in deinem Browser: die echte Oberfläche mit fiktiven Daten, nichts zu installieren.
 
-**Lieber keinen Server betreiben?** [Bragnan Cloud](https://www.bragnan.com) ist das Managed Hosting
-derselben Open-Source-Software: für dich installiert, aktualisiert und gesichert. Selbsthosting bleibt kostenlos und
-vollständig; nichts in diesem Repository hängt vom gehosteten Dienst ab.
+**Willst du lieber keinen Server betreiben?** [Bragnan Cloud](https://www.bragnan.com) ist das verwaltete Hosting derselben Open-Source-Software: für dich installiert, aktualisiert und gesichert. Selbsthosting bleibt kostenlos und vollständig; nichts in diesem Repository hängt vom gehosteten Dienst ab.
 
-**Probier es mit einem einzigen Befehl aus**, mit Docker auf jeder Maschine: PostgreSQL, die API, der Worker und die
-Web-App in einem Container, alles in einem Volume.
+**Probier es mit einem Befehl aus**, mit Docker auf jedem Rechner: PostgreSQL, die API, der Worker und die Web-App in einem Container, alles in einem Volume.
 
 ```sh
 docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
@@ -82,8 +78,7 @@ docker exec -it bragnan bragnan admin create --email you@example.org --name "You
 
 Öffne dann `http://localhost:3000`. Siehe [Alles in einem Container](docs/operations/all-in-one.md).
 
-**Auf deinem eigenen PC**, ohne einen Server mieten zu müssen: [Windows](docs/operations/install-windows.md),
-[Mac](docs/operations/install-mac.md) oder [Linux](docs/operations/install-linux.md).
+**Auf deinem eigenen PC**, ohne Server mieten zu müssen und ohne einen Befehl einzutippen: [die App für Computer](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) installiert es. Oder von Hand: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) oder [Linux](docs/operations/install-linux.md).
 
 **Auf einem Server, mit deiner Domain und HTTPS:**
 
@@ -99,27 +94,21 @@ Derselbe Installer, direkt aus dem neuesten Release auf GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com leitet nur auf diese Datei weiter, und der Installer gleicht sich in jedem Fall mit der
-`SHA256SUMS` des Releases ab.
+get.bragnan.com leitet nur auf diese Datei weiter, und der Installer prüft sich in jedem Fall selbst gegen die `SHA256SUMS` des Releases.
 </details>
 
-Der Installer fragt nach der Domain, prüft die Maschine, bietet an, Docker zu installieren, falls es fehlt,
-installiert neben allem, was dort bereits läuft, holt ein Zertifikat, legt den ersten Administrator an und nennt am Ende die Adresse, die du öffnen musst. Willst du vorher prüfen? Die
-[Installationsanleitung](https://docs.bragnan.com/operations/install) zeigt, wie du das Skript
-und seine Signatur vorher prüfst, und listet alle Optionen auf (`check` schaut nur; `--dry-run` zeigt, was es tun würde).
+Der Installer fragt nach der Domain, prüft den Rechner, bietet an, Docker zu installieren, falls es fehlt, installiert neben allem, was dort bereits läuft, holt ein Zertifikat, legt den ersten Administrator an und endet mit der Adresse, die du öffnen sollst. Willst du vor dem Ausführen erst prüfen? Der [Installationsleitfaden](https://docs.bragnan.com/operations/install) zeigt, wie du das Skript und seine Signatur zuerst überprüfst, und sämtliche Optionen (`check` schaut nur; `--dry-run` zeigt, was es tun würde).
 
 | | Ein Container | Installer |
 |---|---|---|
-| Voraussetzungen | eine beliebige Container-Engine | Linux, Docker mit Compose (wird angeboten) |
+| Benötigt | eine beliebige Container-Engine | Linux, Docker mit Compose (wird angeboten) |
 | HTTPS | dein Proxy oder deine Plattform | Caddy oder dein Proxy |
 | Code-Sandbox, Browser, Sprachfunktion | nein | ja |
 | Dienste einzeln gehärtet | nein | ja |
 
-Vorlagen für **Coolify**, **Dokploy** und **OpenShip** findest du in
-[`deploy/platforms`](deploy/platforms): siehe [die Anleitung zu den Plattformen](docs/operations/platforms.md).
+Vorlagen für **Coolify**, **Dokploy** und **OpenShip** findest du in [`deploy/platforms`](deploy/platforms): siehe [die Anleitung zu den Plattformen](docs/operations/platforms.md).
 
-Im Ruhezustand nutzen die vier Dienste zusammen etwa 150 MiB Arbeitsspeicher; siehe
-[Ressourcenverbrauch](docs/operations/resources.md) für Messwerte im Ruhezustand und unter Last.
+Im Ruhezustand nutzen die vier Dienste zusammen etwa 150 MiB Arbeitsspeicher; siehe [Ressourcennutzung](docs/operations/resources.md) für Messwerte im Ruhezustand und unter Last.
 
 <!-- from a79f434873e9 -->
 ## Wechsel von einem anderen Assistenten

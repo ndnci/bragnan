@@ -4,7 +4,8 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { make } from "./dom";
 import "./style.css";
-import { about, keysOf, say, shortcutNote, type Look } from "./view";
+import * as here from "./here";
+import { about, beingMade, keysOf, say, shortcutNote, type Look } from "./view";
 import { work } from "./work";
 
 // Nothing changes what every object has. Here and not with `freezePrototype` of Tauri: that one also reaches the
@@ -66,6 +67,7 @@ async function draw() {
       onclick,
     });
   const trouble = mine.trouble || look.trouble;
+  const unopened = look.waiting?.page ?? look.here.page;
   const shown =
     trouble !== null &&
     trouble !== "" &&
@@ -73,11 +75,14 @@ async function draw() {
       "div",
       { class: "alert", role: "alert" },
       make("p", {}, t(`errors.${trouble}`)),
-      trouble === "browser" && look.waiting && make("code", {}, look.waiting.page),
+      trouble === "browser" && unopened !== null && make("code", {}, unopened),
     );
   // An update that failed says so where it was asked for, not among the instances.
   const ofUpdate = look.newer !== null && (trouble ?? "").startsWith("update");
-  const alert = !ofUpdate && shown;
+  // Until the Bragnan of this computer is ready, nothing else is asked: another address would only confuse.
+  const first = beingMade(look.here.now) && look.instances.length === 0 && !look.offered && !look.waiting;
+  const ofHere = first || (trouble ?? "").startsWith("here");
+  const alert = !ofUpdate && !ofHere && shown;
 
   const form = (label: string, help: string, value: "address" | "code", submit: string, command: string) => {
     const input = make("input", {
@@ -129,7 +134,7 @@ async function draw() {
         make("p", { role: "status" }, t("home.waiting", { host: look.waiting.host })),
         alert,
         form(t("home.code"), "", "code", t("home.useCode"), "use_code"),
-        button(t("home.again"), () => void run("connect", { address: mine.address }), "", "connect"),
+        button(t("home.again"), () => void run("connect", { address: look.waiting?.address }), "", "connect"),
         button(t("home.cancel"), () => void run("cancel")),
       );
     return make(
@@ -174,12 +179,12 @@ async function draw() {
       make(
         "ul",
         { ariaLabel: t("home.yours") },
-        ...look.instances.map(({ id, host }) =>
+        ...look.instances.map(({ id, host, own }) =>
           mine.leaving === id
             ? make(
                 "li",
                 { class: "sure" },
-                make("p", {}, t("home.disconnectSure", { host })),
+                make("p", {}, t(own ? "home.disconnectOwn" : "home.disconnectSure", { host })),
                 button(t("home.cancel"), () => ((mine.leaving = ""), void draw())),
                 button(t("home.disconnect"), () => void run("forget", { id }), "danger", "forget"),
               )
@@ -248,6 +253,12 @@ async function draw() {
           ),
     );
 
+  const its = { look, t, button, run, again: () => void draw(), alert: ofHere && shown };
+  if (here.installing() && look.here.now.is === "none") {
+    page.replaceChildren(here.before(its));
+    return;
+  }
+
   if (mine.removing) {
     const doing = mine.busy === "uninstall";
     page.replaceChildren(
@@ -257,6 +268,7 @@ async function draw() {
         make("h1", {}, t("uninstall.title")),
         make("p", {}, t("uninstall.what")),
         make("p", {}, t("uninstall.stays")),
+        look.here.now.is !== "none" && make("p", { class: "careful" }, t("here.uninstall")),
         make("small", {}, t(`uninstall.how.${look.leaves.way}`, { path: look.leaves.path ?? "" })),
         // What was said before the question is not about it.
         mine.trouble.startsWith("uninstall") && shown,
@@ -305,8 +317,10 @@ async function draw() {
           button(t("options.update"), () => void run("update")),
         )
       : "",
-    ask ? connecting() : justNow ? fresh(justNow.id, justNow.host) : yours(),
-    justNow ? "" : options(),
+    here.state(its) ?? "",
+    first ? "" : ask ? connecting() : justNow ? fresh(justNow.id, justNow.host) : yours(),
+    ask && !look.offered && !look.waiting && look.here.now.is === "none" ? here.offer(its) : "",
+    first || justNow ? "" : options(),
     make(
       "footer",
       { class: "ways" },
@@ -320,7 +334,7 @@ async function draw() {
     back.focus();
     if (back instanceof HTMLInputElement && back.type === "text" && caret !== null)
       back.setSelectionRange(caret, caret);
-  } else if (ask && !look.waiting) document.getElementById("address")?.focus();
+  } else if (ask && !first && !look.waiting) document.getElementById("address")?.focus();
 }
 
 // Connected: the form is empty for the next one.

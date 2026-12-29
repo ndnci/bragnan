@@ -6497,7 +6497,13 @@
     "allowsAgents": "{count, plural, one {# コーディングエージェント} other {# コーディングエージェント}}",
     "codingAgent": "{name}に作業をリクエストする",
     "commandsAsked": "各コマンドの前に確認が求められます",
-    "commandsAlone": "コマンドを自動で実行します"
+    "commandsAlone": "コマンドを自動で実行します",
+    "here": {
+      "badge": "このコンピューター",
+      "info": "現在このコンピューターを使用中です。Bragnanアプリはここにインストールされています。接続済みです。",
+      "already": "Bragnanアプリはすでにこのコンピューターにあります。「{name}」として接続済みです。以下は別のコンピューター向けの内容です。",
+      "alreadyUnnamed": "Bragnanアプリはすでにこのコンピューターにあります。接続済みです。以下は別のコンピューター向けの内容です。"
+    }
   },
   "people": {
     "forMe": "あなたへの招待",

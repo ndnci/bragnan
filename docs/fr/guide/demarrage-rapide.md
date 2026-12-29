@@ -21,7 +21,8 @@ Ouvrez `http://localhost:3000` et connectez-vous.
 
 ## Sur votre ordinateur
 
-Votre Bragnan peut vivre sur votre PC, sans louer de serveur : voir [Windows](../../operations/install-windows.md),
+Votre Bragnan peut vivre sur votre PC, sans louer de serveur : [l'app pour ordinateur](../../guide/desktop.md#install-bragnan-itself-on-this-computer) l'installe
+sans aucune commande. À la main, voir [Windows](../../operations/install-windows.md),
 [Mac](../../operations/install-mac.md) ou [Linux](../../operations/install-linux.md) (en anglais). Il répond quand le PC est allumé.
 
 ## Sur un serveur, avec votre domaine

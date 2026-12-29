@@ -201,13 +201,17 @@ function Connected({ h, tabAddress }: { h: Hands; tabAddress?: string }) {
   );
 }
 
-async function put(site: Site): Promise<void> {
-  await change((x) => ({
-    ...x,
-    sites: [...x.sites.filter((s) => s.name !== site.name), site].sort((a, b) =>
-      a.name.localeCompare(b.name),
-    ),
-  }));
+/** Changes a site from what is kept, not from what is on screen: a second choice made at once keeps the first. */
+async function put(name: string, chosen: Partial<Omit<Site, "name">>): Promise<void> {
+  await change((x) => {
+    // The least first: the person widens it.
+    const before: Site = x.sites.find((s) => s.name === name) ?? { name, write: false, ask: "here" };
+    const others = x.sites.filter((s) => s.name !== name);
+    return {
+      ...x,
+      sites: [...others, { ...before, ...chosen }].sort((a, b) => a.name.localeCompare(b.name)),
+    };
+  });
   await tell({ bragnan: "changed" });
 }
 
@@ -231,8 +235,7 @@ function Add({ h, tabAddress }: { h: Hands; tabAddress?: string }) {
         setError("denied");
         return;
       }
-      // The least first: the person widens it below.
-      await put({ name, write: false, ask: "here" });
+      await put(name, {});
       setTyped("");
     });
   };
@@ -295,7 +298,7 @@ function SiteRow({ site, instance }: { site: Site; instance: string }) {
       </div>
       <label>
         {t("may")}
-        <select value={level} onChange={(e) => void put({ ...site, write: e.target.value === "use" })}>
+        <select value={level} onChange={(e) => void put(site.name, { write: e.target.value === "use" })}>
           {LEVELS.map((l) => (
             <option key={l} value={l}>
               {t(`level.${l}`)}
@@ -305,7 +308,7 @@ function SiteRow({ site, instance }: { site: Site; instance: string }) {
       </label>
       <label>
         {t("asks")}
-        <select value={site.ask} onChange={(e) => void put({ ...site, ask: e.target.value as Ask })}>
+        <select value={site.ask} onChange={(e) => void put(site.name, { ask: e.target.value as Ask })}>
           {ASKS.map((a) => (
             <option key={a} value={a}>
               {t(`ask.${a}`)}

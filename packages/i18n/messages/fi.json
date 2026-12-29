@@ -6497,7 +6497,13 @@
     "allowsAgents": "{count, plural, one {# koodausagentti} other {# koodausagenttia}}",
     "codingAgent": "Anna työtä {name}:lle",
     "commandsAsked": "sinulta kysytään ennen jokaista sen komentoa",
-    "commandsAlone": "se aloittaa komentoja itsekseen"
+    "commandsAlone": "se aloittaa komentoja itsekseen",
+    "here": {
+      "badge": "Tämä tietokone",
+      "info": "Olet tällä tietokoneella: Bragnan-sovellus on asennettu tähän ja yhdistetty.",
+      "already": "Bragnan-sovellus on jo tällä tietokoneella, yhdistettynä nimellä ”{name}”. Seuraava koskee toista tietokonetta.",
+      "alreadyUnnamed": "Bragnan-sovellus on jo tällä tietokoneella ja yhdistetty. Seuraava koskee toista tietokonetta."
+    }
   },
   "people": {
     "forMe": "Kutsut sinulle",

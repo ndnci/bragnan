@@ -6497,7 +6497,13 @@
     "allowsAgents": "{count, plural, one {# 个编码代理} other {# 个编码代理}}",
     "codingAgent": "给 {name} 分配任务",
     "commandsAsked": "您会在其每条命令前被询问",
-    "commandsAlone": "它会自行启动命令"
+    "commandsAlone": "它会自行启动命令",
+    "here": {
+      "badge": "这台计算机",
+      "info": "您正在使用它：Bragnan 应用已安装在此处并已连接。",
+      "already": "Bragnan 应用已在这台计算机上，并以“{name}”身份连接。以下内容适用于另一台计算机。",
+      "alreadyUnnamed": "Bragnan 应用已在这台计算机上并已连接。以下内容适用于另一台计算机。"
+    }
   },
   "people": {
     "forMe": "给您的邀请",

@@ -2,9 +2,12 @@
 import { expect, test, type Page } from "@playwright/test";
 import { open } from "./play";
 
+/** What the test tells the microphone of the page. */
+type Told = { openMicrophone?: () => void };
+
 type Recognizes = {
-  /** How long the microphone takes to open, in milliseconds; `null`: it never does, the first time. */
-  opens: number | null;
+  /** When the microphone opens: at once, once the test says so (`opens`), or never the first time. */
+  opens: "at once" | "when told" | "never at first";
   /** Whether the end is told once it is asked to stop. */
   ends: boolean;
 };
@@ -20,14 +23,16 @@ async function dictates(page: Page, how: Recognizes) {
       private timer = 0;
       start() {
         times++;
-        if (opens === null && times === 1) return;
-        this.timer = window.setTimeout(() => {
+        if (opens === "never at first" && times === 1) return;
+        const open = () => {
           this.begun = true;
           this.onstart?.();
           this.onresult?.({
             results: [Object.assign([{ transcript: "buy bread tonight" }], { isFinal: false })],
           });
-        }, opens ?? 0);
+        };
+        if (opens === "when told") (window as Told).openMicrophone = open;
+        else this.timer = window.setTimeout(open, 0);
       }
       stop() {
         window.clearTimeout(this.timer);
@@ -52,13 +57,24 @@ async function dictates(page: Page, how: Recognizes) {
   await mic(page).click();
 }
 
+/** The microphone opens, however long the page took to ask for it. */
+const opens = (page: Page) =>
+  page.waitForFunction(() => {
+    const told = window as Told;
+    const open = told.openMicrophone;
+    delete told.openMicrophone;
+    open?.();
+    return open !== undefined;
+  });
+
 const mic = (page: Page) => page.getByRole("button", { name: /^Voice input/ });
 const finish = (page: Page) => page.getByRole("button", { name: "Finish", exact: true });
 const words = (page: Page) => page.getByTestId("voice-words");
 const message = (page: Page) => page.getByRole("textbox", { name: "Message Bragnan" });
 
 test("a finger lifted before the microphone is open does not end the dictation", async ({ page }) => {
-  await dictates(page, { opens: 1_000, ends: true });
+  await dictates(page, { opens: "when told", ends: true });
+  await opens(page);
   await expect(words(page)).toContainText("buy bread tonight");
   await finish(page).click();
   await expect(message(page)).toHaveValue("buy bread tonight");
@@ -70,6 +86,7 @@ test("a finger lifted before the microphone is open does not end the dictation",
   await page.mouse.down();
   await page.waitForTimeout(700);
   await page.mouse.up();
+  await opens(page);
   await expect(words(page)).toContainText("buy bread tonight");
   await expect(page.getByTestId("voice-pill")).toHaveAttribute("data-phase", "listening");
 
@@ -78,6 +95,7 @@ test("a finger lifted before the microphone is open does not end the dictation",
   await message(page).fill("");
   await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2);
   await page.mouse.down();
+  await opens(page);
   await expect(page.getByTestId("voice-pill")).toHaveAttribute("data-phase", "listening");
   await page.waitForTimeout(700);
   await page.mouse.up();
@@ -85,7 +103,7 @@ test("a finger lifted before the microphone is open does not end the dictation",
 });
 
 test("a microphone that does not open says so, and starts again", async ({ page }) => {
-  await dictates(page, { opens: null, ends: true });
+  await dictates(page, { opens: "never at first", ends: true });
   const trouble = page.getByTestId("voice-trouble");
   await expect(trouble).toContainText("The microphone has not opened yet");
   await trouble.getByRole("button", { name: "Start again" }).click();
@@ -96,7 +114,7 @@ test("a microphone that does not open says so, and starts again", async ({ page 
 });
 
 test("the words are kept when the recognition never says it ended", async ({ page }) => {
-  await dictates(page, { opens: 0, ends: false });
+  await dictates(page, { opens: "at once", ends: false });
   await expect(words(page)).toContainText("buy bread tonight");
   await finish(page).click();
   await expect(message(page)).toHaveValue("buy bread tonight");

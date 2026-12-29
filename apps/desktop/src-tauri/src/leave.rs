@@ -17,7 +17,7 @@ use tauri_plugin_deep_link::DeepLinkExt as _;
 
 use crate::desk::{Desk, held};
 use crate::home::Trouble;
-use crate::{window, work};
+use crate::{here, window, work};
 
 /// What opens the question from a terminal, with or without the dashes.
 const WORDS: [&str; 2] = ["uninstall", "--uninstall"];
@@ -99,6 +99,13 @@ pub async fn uninstall(app: AppHandle) -> Result<(), Trouble> {
                 .ok();
         }
         window::leave(&app, &id);
+    }
+    // A Bragnan of this computer stays with all it holds, turned off: it is removed on its own, before.
+    if here::stops_with_app(&app) {
+        let app = app.clone();
+        tauri::async_runtime::spawn_blocking(move || here::stop(&app))
+            .await
+            .ok();
     }
     app.autolaunch().disable().ok();
     app.deep_link().unregister("bragnan").ok();

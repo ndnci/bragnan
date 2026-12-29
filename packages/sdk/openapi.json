@@ -50851,6 +50851,14 @@
               "string",
               "null"
             ]
+          },
+          "session_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The session of the device, once it used the code."
           }
         }
       },
