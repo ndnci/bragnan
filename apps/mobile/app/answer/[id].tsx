@@ -17,6 +17,7 @@ import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { AnswerValues } from "@/ui/answer/context";
 import { CopyAnswer } from "@/ui/answer/CopyAnswer";
+import { ReportAnswer } from "@/ui/answer/ReportAnswer";
 import { Icon } from "@/ui/icons";
 import { useFailure } from "@/ui/failure";
 import { Note, Notice } from "@/ui/kit";
@@ -99,12 +100,15 @@ export default function AnswerScreen() {
             <Checked key={`${id}-check`} check={view.check} done={false} />
           </>
         ) : view.text ? (
-          <View ref={sheet} collapsable={false} style={[styles.sheet, { backgroundColor: theme.surface }]}>
-            {/* Read here; what a form of it says is sent from the conversation. */}
-            <AnswerValues id={id} ask={() => router.back()} asking={false} written over>
-              <Markdown source={view.text} writing={false} />
-            </AnswerValues>
-          </View>
+          <>
+            <View ref={sheet} collapsable={false} style={[styles.sheet, { backgroundColor: theme.surface }]}>
+              {/* Read here; what a form of it says is sent from the conversation. */}
+              <AnswerValues id={id} ask={() => router.back()} asking={false} written over>
+                <Markdown source={view.text} writing={false} />
+              </AnswerValues>
+            </View>
+            <ReportAnswer key={id} text={view.text} />
+          </>
         ) : (
           <Note>{t("none")}</Note>
         )}

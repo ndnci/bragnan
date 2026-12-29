@@ -566,6 +566,7 @@
     "title": "Datenschutz",
     "intro": "Was du in dieser App schreibst und anhängst, geht an das Bragnan, mit dem du sie gekoppelt hast. Die App enthält weder Werbung noch Analysedienste.",
     "others": "Benachrichtigungen laufen über Expo und dann Apple oder Google, ohne ihren Inhalt. Die Spracherkennung deines Telefons kann deine Stimme an Apple oder Google senden.",
+    "reports": "Diese App sendet ihrem Herausgeber nur eines: die Meldung einer Antwort, wenn du eine abschickst. Vorher zeigt sie dir alles, was darin steht.",
     "policy": "Datenschutzerklärung lesen"
   },
   "glance": {
@@ -617,5 +618,35 @@
     "connected": "Deine Uhr ist verbunden.",
     "late": "Deine Uhr hat nicht rechtzeitig geantwortet. Öffne Bragnan darauf und versuche es erneut.",
     "devices": "Es befindet sich in deiner Geräteliste im Web, wo du es abmelden kannst."
+  },
+  "report": {
+    "label": "Diese Antwort melden",
+    "intro": "Für eine Antwort, die beleidigend oder gefährlich ist. Die Meldung geht an den Herausgeber dieser App, nicht an deinen Assistenten. Sie verrät nicht, wer du bist.",
+    "reason": "Grund",
+    "reasons": {
+      "hate": "Hasserfüllt oder beleidigend",
+      "sexual": "Sexuell",
+      "violence": "Gewalttätig oder schockierend",
+      "danger": "Gefährlich oder ermutigt zur Selbstverletzung",
+      "false": "Falsch oder irreführend",
+      "other": "Etwas anderes"
+    },
+    "commentField": "Kommentar (optional)",
+    "commentHint": "Nichts Privates: weder Name noch Adresse",
+    "comment": "Kommentar",
+    "withAnswer": "Den Text der Antwort senden",
+    "withAnswerAbout": "Das hilft beim Verstehen. Prüfe zuerst, ob er nichts Privates enthält.",
+    "withLongAnswer": "Das hilft beim Verstehen. Prüfe zuerst, ob er nichts Privates enthält. Diese Antwort ist lang: Nur ihr Anfang wird gesendet.",
+    "see": "Ansehen, was gesendet wird",
+    "all": "Das ist alles, was gesendet wird",
+    "answer": "Die Antwort",
+    "version": "Version der App",
+    "system": "System des Telefons",
+    "language": "Sprache der App",
+    "send": "Senden",
+    "change": "Ändern",
+    "sent": "Die Meldung wurde gesendet. Danke.",
+    "many": "Heute kamen viele Meldungen aus deinem Netzwerk. Versuche es morgen erneut.",
+    "failed": "Die Meldung wurde nicht gesendet. Prüfe deine Verbindung und versuche es dann erneut."
   }
 }

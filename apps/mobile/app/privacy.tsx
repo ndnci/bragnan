@@ -4,6 +4,7 @@
  */
 import { Stack } from "expo-router";
 import { useTranslations } from "use-intl";
+import { REPORTS } from "@/report/where";
 import { Note, Screen, Title } from "@/ui/kit";
 import { PolicyLink } from "@/ui/PolicyLink";
 
@@ -16,6 +17,7 @@ export default function Privacy() {
       <Stack.Screen options={{ title: t("title") }} />
       <Note>{t("intro")}</Note>
       <Note>{t("others")}</Note>
+      {REPORTS && <Note>{t("reports")}</Note>}
       <Title>{ts("title")}</Title>
       <Note>{th("intro")}</Note>
       <Note>{th("privacy")}</Note>

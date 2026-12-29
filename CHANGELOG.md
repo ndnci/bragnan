@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Reporting an offensive answer
+- **On the phone, a flag under each answer reports it to who publishes the app**: a reason, a comment and the text of the answer if you want. All
+  that is sent is shown first, and nothing says who you are or which instance you use. A build of your own gives its own address.
+  ([Build variables](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md))
+
 ### The Android app, to download
 - **Each version now has the Android app as a file on GitHub**, `bragnan-android.apk`, for who does not use Google Play. It is always signed with the same
   key, so the next one installs over it and your phone stays paired.
