@@ -6420,7 +6420,13 @@
     "allowsAgents": "{count, plural, one {# kodlama aracısı} other {# kodlama aracısı}}",
     "codingAgent": "{name}'e iş verin",
     "commandsAsked": "her komutundan önce size sorulur",
-    "commandsAlone": "komutları kendisi başlatır"
+    "commandsAlone": "komutları kendisi başlatır",
+    "here": {
+      "badge": "Bu bilgisayar",
+      "info": "Şu an bu bilgisayardasınız: Bragnan uygulaması burada yüklü ve bağlı.",
+      "already": "Bragnan uygulaması bu bilgisayarda zaten var ve “{name}” olarak bağlı. Aşağıdakiler başka bir bilgisayar içindir.",
+      "alreadyUnnamed": "Bragnan uygulaması bu bilgisayarda zaten var ve bağlı. Aşağıdakiler başka bir bilgisayar içindir."
+    }
   },
   "people": {
     "forMe": "Sizin için davetler",

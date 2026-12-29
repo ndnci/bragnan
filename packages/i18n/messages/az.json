@@ -6420,7 +6420,13 @@
     "allowsAgents": "{count, plural, one {# kodlaşdırma agenti} other {# kodlaşdırma agentləri}}",
     "codingAgent": "{name}-ə iş ver",
     "commandsAsked": "Hər əmrindən əvvəl sizdən soruşulur",
-    "commandsAlone": "Əmrləri özü başladır"
+    "commandsAlone": "Əmrləri özü başladır",
+    "here": {
+      "badge": "Bu kompüter",
+      "info": "Siz bu kompüterdəsiniz: Bragnan tətbiqi burada quraşdırılıb və qoşulub.",
+      "already": "Bragnan tətbiqi artıq bu kompüterdədir və “{name}” adı ilə qoşulub. Aşağıdakılar başqa biri üçündür.",
+      "alreadyUnnamed": "Bragnan tətbiqi artıq bu kompüterdədir və qoşulub. Aşağıdakılar başqa biri üçündür."
+    }
   },
   "people": {
     "forMe": "Sizin üçün dəvətlər",

@@ -142,6 +142,12 @@ fn address(base: &Url, path: Option<&str>) -> Url {
 fn cookie(header: &str, base: &Url) -> Option<Cookie<'static>> {
     let mut read = Cookie::parse(header.to_owned()).ok()?;
     read.set_domain(base.host_str()?.to_owned());
+    // The Bragnan of this computer is opened without encryption (`pair::address` allows that for this computer
+    // alone), also once it has an address of its own on the internet: it then keeps its cookies for encrypted
+    // pages, and WebKit would not give them back to it here.
+    if base.scheme() == "http" {
+        read.set_secure(false);
+    }
     Some(read)
 }
 
@@ -502,6 +508,17 @@ mod tests {
             assert_eq!(address(&base, Some(bad)), base, "{bad}");
         }
         assert_eq!(address(&base, None), base);
+    }
+
+    #[test]
+    fn a_cookie_is_kept_for_encrypted_pages_unless_the_window_is_on_this_computer() {
+        let secure = |base| {
+            cookie("bragnan_session=x; Secure; Path=/", &url(base))
+                .unwrap()
+                .secure()
+        };
+        assert_eq!(secure("https://bragnan.example"), Some(true));
+        assert_eq!(secure("http://localhost:3000"), Some(false));
     }
 
     #[test]

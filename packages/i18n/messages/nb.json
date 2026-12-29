@@ -6420,7 +6420,13 @@
     "allowsAgents": "{count, plural, one {# kodeagent} other {# kodeagenter}}",
     "codingAgent": "Gi arbeid til {name}",
     "commandsAsked": "du blir spurt før hver av dens kommandoer",
-    "commandsAlone": "den starter kommandoer av seg selv"
+    "commandsAlone": "den starter kommandoer av seg selv",
+    "here": {
+      "badge": "Denne datamaskinen",
+      "info": "Du er på den: Bragnan-appen er installert her og tilkoblet.",
+      "already": "Bragnan-appen er allerede på denne datamaskinen, tilkoblet som «{name}». Det som følger, er for en annen.",
+      "alreadyUnnamed": "Bragnan-appen er allerede på denne datamaskinen og tilkoblet. Det som følger, er for en annen."
+    }
   },
   "people": {
     "forMe": "Invitasjoner til deg",

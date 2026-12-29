@@ -6420,7 +6420,13 @@
     "allowsAgents": "{count, plural, one {# agente di codifica} other {# agenti di codifica}}",
     "codingAgent": "Dare lavoro a {name}",
     "commandsAsked": "Ti viene chiesto prima di ogni suo comando",
-    "commandsAlone": "avvia i comandi da solo"
+    "commandsAlone": "avvia i comandi da solo",
+    "here": {
+      "badge": "Questo computer",
+      "info": "Sei su questo computer: l'app Bragnan è installata qui e connessa.",
+      "already": "L'app Bragnan è già su questo computer, connessa come «{name}». Quanto segue è per un altro computer.",
+      "alreadyUnnamed": "L'app Bragnan è già su questo computer ed è connessa. Quanto segue è per un altro computer."
+    }
   },
   "people": {
     "forMe": "Inviti per te",

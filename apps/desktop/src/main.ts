@@ -5,7 +5,7 @@ import { listen } from "@tauri-apps/api/event";
 import { make } from "./dom";
 import "./style.css";
 import * as here from "./here";
-import { about, keysOf, say, shortcutNote, type Look } from "./view";
+import { about, beingMade, keysOf, say, shortcutNote, type Look } from "./view";
 import { work } from "./work";
 
 // Nothing changes what every object has. Here and not with `freezePrototype` of Tauri: that one also reaches the
@@ -78,7 +78,9 @@ async function draw() {
     );
   // An update that failed says so where it was asked for, not among the instances.
   const ofUpdate = look.newer !== null && (trouble ?? "").startsWith("update");
-  const ofHere = (trouble ?? "").startsWith("here");
+  // Until the Bragnan of this computer is ready, nothing else is asked: another address would only confuse.
+  const first = beingMade(look.here.now) && look.instances.length === 0 && !look.offered && !look.waiting;
+  const ofHere = first || (trouble ?? "").startsWith("here");
   const alert = !ofUpdate && !ofHere && shown;
 
   const form = (label: string, help: string, value: "address" | "code", submit: string, command: string) => {
@@ -315,9 +317,9 @@ async function draw() {
         )
       : "",
     here.state(its) ?? "",
-    ask ? connecting() : justNow ? fresh(justNow.id, justNow.host) : yours(),
+    first ? "" : ask ? connecting() : justNow ? fresh(justNow.id, justNow.host) : yours(),
     ask && !look.offered && !look.waiting && look.here.now.is === "none" ? here.offer(its) : "",
-    justNow ? "" : options(),
+    first || justNow ? "" : options(),
     make(
       "footer",
       { class: "ways" },
@@ -331,7 +333,7 @@ async function draw() {
     back.focus();
     if (back instanceof HTMLInputElement && back.type === "text" && caret !== null)
       back.setSelectionRange(caret, caret);
-  } else if (ask && !look.waiting) document.getElementById("address")?.focus();
+  } else if (ask && !first && !look.waiting) document.getElementById("address")?.focus();
 }
 
 // Connected: the form is empty for the next one.

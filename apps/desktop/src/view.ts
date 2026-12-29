@@ -75,6 +75,10 @@ export type Keys = { all: string[]; state: "works" | "system" | "taken" | "missi
 export const about = ({ offered, waiting }: Pick<Look, "offered" | "waiting">): string =>
   offered ? `offered ${offered.host} ${offered.fingerprint}` : waiting ? `waiting ${waiting.host}` : "";
 
+/** It is being installed, or waits for its first account. */
+export const beingMade = (now: Here["now"]): boolean =>
+  ["installing", "restart", "failed", "account"].includes(now.is);
+
 /** The text at `path`, its values in their places. */
 export function say(texts: Texts, path: string, values: Record<string, string> = {}): string {
   let at: string | Texts | undefined = texts;

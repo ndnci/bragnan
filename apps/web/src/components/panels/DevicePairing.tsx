@@ -124,12 +124,15 @@ export function Waiting({
   created,
   onEnded,
   onClose,
+  onPaired,
   paired,
 }: {
   created: NewDevicePairing;
   /** The code was used or ran out: there is nothing left to cancel. */
   onEnded: () => void;
   onClose: () => void;
+  /** The device used it, and this is its session. */
+  onPaired?: (session: string) => void;
   /** Said once the device is paired, when the list of devices is not on the screen. */
   paired?: string;
 }) {
@@ -146,6 +149,10 @@ export function Waiting({
   useEffect(() => {
     if (done || expired) onEnded();
   }, [done, expired, onEnded]);
+  const session = status.data?.session_id;
+  useEffect(() => {
+    if (session) onPaired?.(session);
+  }, [session, onPaired]);
 
   if (done)
     return (

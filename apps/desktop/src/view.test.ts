@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { about, keysOf, say, shortcutNote } from "./view";
+import { about, beingMade, keysOf, say, shortcutNote } from "./view";
 
 it("says a text with its values, and never something else than text", () => {
   const texts = { home: { waiting: "Open on {host}. {host}!", other: "{unknown}" } };
@@ -30,4 +30,10 @@ it("tells one question from the next", () => {
     { offered: { ...offered, fingerprint: "SHA256:y" }, waiting: null },
   ];
   expect(new Set(all.map(about)).size).toBe(all.length);
+});
+
+it("asks for no other address while the Bragnan of this computer is being made", () => {
+  expect((["restart", "account"] as const).every((is) => beingMade({ is }))).toBe(true);
+  expect(beingMade({ is: "failed", why: "here", said: null })).toBe(true);
+  expect((["none", "running", "stopped"] as const).some((is) => beingMade({ is }))).toBe(false);
 });

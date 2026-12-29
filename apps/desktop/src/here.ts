@@ -159,6 +159,7 @@ export function state({ look, t, button, run, again, alert }: With): HTMLElement
         make("h2", {}, t("here.failed")),
         make("div", { class: "alert", role: "alert" }, make("p", {}, t(`errors.${now.why}`)), said(now.said)),
         make("small", {}, t("here.failedWhat")),
+        alert,
         button(t("here.again"), () => void run("here_install", { choices: null }), "main", "here_install"),
         now.said !== null && button(t("here.log"), () => void run("here_log")),
         button(t("here.hide"), () => void run("here_later")),
@@ -181,7 +182,8 @@ export function state({ look, t, button, run, again, alert }: With): HTMLElement
       return make(
         "section",
         {},
-        make("h2", {}, t("here.removeSure")),
+        // On Linux, what it holds stays.
+        make("h2", {}, t(here.system === "linux" ? "here.remove" : "here.removeSure")),
         make("p", {}, t(`here.removeWhat.${here.system}`)),
         button(t("home.cancel"), () => ((mine.removing = false), again()), "main"),
         button(

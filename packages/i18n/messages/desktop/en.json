@@ -73,7 +73,6 @@
     "restart": "Windows has to restart",
     "restartWhat": "A part of Windows was turned on. After the restart, sign in: the app opens and goes on by itself. Save your work first.",
     "restartNow": "Restart now",
-    "restartLater": "I will restart later",
     "failed": "The installation stopped",
     "failedWhat": "What is already done is kept: trying again goes on from there.",
     "again": "Try again",
