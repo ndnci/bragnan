@@ -7,6 +7,8 @@
 //!   writes; a `[[tool:NAME {json}]]` directive in that message makes
 //!   it call tool NAME (when offered) with the given arguments, several directives one after the
 //!   other, those that follow `[[together]]` in one turn; after the last tool results it reports them;
+//!   the first `[[think:…]]` is what it thinks before its first turn, the second before the next one, and so on; the
+//!   same for `[[aloud:…]]`, what it says before the calls of a turn (ADR-0236);
 //!   `[[nothing:SECONDS]]` makes it answer nothing until that moment (seconds since 1970);
 //!   asked for a second opinion on an action (ADR-0195), it agrees unless the request says `[[doubt]]`; asked
 //!   whether a text is a trap (ADR-0196), it says so of one that holds `[[orders]]`;
@@ -95,6 +97,30 @@ fn tool_directives(text: &str) -> Vec<(String, Value)> {
         rest = &rest[end..];
     }
     out
+}
+
+/// What the text gives for the `turn`-th turn: the words of the directive of that rank, `[[think:…]]` say.
+fn given(text: &str, directive: &str, turn: usize) -> Option<String> {
+    let (words, _) = text.split(directive).nth(turn + 1)?.split_once("]]")?;
+    Some(words.to_owned())
+}
+
+/// What it thinks before this turn, and what it says before the calls of it.
+fn on_the_way(req: &ChatRequest) -> (Option<String>, Option<String>) {
+    let Some(at) = req
+        .messages
+        .iter()
+        .rposition(|m| m.role == Role::User && !m.text_content().trim().is_empty())
+    else {
+        return (None, None);
+    };
+    let text = req.messages[at].text_content();
+    let turn = req.messages[at + 1..]
+        .iter()
+        .filter(|m| m.role == Role::Assistant)
+        .count();
+    let thought = given(&text, "[[think:", turn).filter(|_| req.show_thoughts);
+    (thought, given(&text, "[[aloud:", turn))
 }
 
 /// How many directives come before `[[together]]`: those after it are called in one turn.
@@ -387,11 +413,16 @@ impl ChatProvider for Fake {
                 .map(|m| m.text_content().split_whitespace().count() as u64)
                 .sum::<u64>();
             let plan = plan(&req);
+            let (thought, aloud) = on_the_way(&req);
             let reasoning_tokens = match req.thinking {
                 None | Some(Level::None) => 0,
                 Some(_) => 64,
             };
             Ok(Box::pin(async_stream::stream! {
+                for w in thought.iter().flat_map(|t| t.split_inclusive(' ')) {
+                    tokio::time::sleep(std::time::Duration::from_millis(15)).await;
+                    yield Ok(ChatEvent::Thought(w.to_owned()));
+                }
                 match plan {
                     Plan::Text(text) => {
                         let words: Vec<String> = text.split_inclusive(' ').map(str::to_string).collect();
@@ -404,6 +435,10 @@ impl ChatProvider for Fake {
                         yield Ok(ChatEvent::Done { finish_reason: Some("stop".into()) });
                     }
                     Plan::Calls { calls, index } => {
+                        for w in aloud.iter().flat_map(|t| t.split_inclusive(' ')) {
+                            tokio::time::sleep(std::time::Duration::from_millis(15)).await;
+                            yield Ok(ChatEvent::Delta(w.to_owned()));
+                        }
                         for (i, (name, arguments)) in calls.into_iter().enumerate() {
                             yield Ok(ChatEvent::ToolCall { id: format!("fake_call_{}", index + i), name, arguments, signature: None });
                         }
@@ -558,6 +593,7 @@ mod tests {
             reuse_history: false,
             brief: false,
             thinking: None,
+            show_thoughts: false,
             session: None,
             messages: vec![ChatMessage::text(
                 Role::User,
@@ -613,6 +649,7 @@ mod tests {
             reuse_history: false,
             brief: false,
             thinking: None,
+            show_thoughts: false,
             session: None,
             messages: vec![ChatMessage::text(
                 Role::User,

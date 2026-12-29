@@ -18,7 +18,7 @@ use bragnan_agent::{
     hub::HubMessage,
     link_previews,
     private::{self, Private},
-    protocol::DELTA_EVENT,
+    protocol::{DELTA_EVENT, THOUGHT_EVENT},
     runs::{self, Conversation, Message, Run, StartRun},
     sources, versions,
 };
@@ -808,7 +808,9 @@ fn characters(text: &str) -> i64 {
 
 /// Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)
 /// interleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,
-/// or all of it so far when `whole` is true, for a reader who comes in the middle of it. The stream ends
+/// or all of it so far when `whole` is true, for a reader who comes in the middle of it. A `run.aloud` event of
+/// kind `said` takes what was written out of the answer: it was said before some actions. `thought.delta` events
+/// are pieces of what the model thinks, which `run.aloud` of kind `thought` then says whole. The stream ends
 /// after the terminal status.
 #[utoipa::path(get, operation_id = "streamRunEvents", path = "/api/v1/runs/{id}/events/stream", tag = "runs", params(("id" = Uuid, Path), EventsQuery),
     responses((status = 200, description = "text/event-stream of run events", content_type = "text/event-stream"),
@@ -840,6 +842,8 @@ pub async fn stream(
         // How many characters of the answer being written this reader has; none until it was given what
         // was written before it came.
         let mut has: Option<i64> = None;
+        // The last event that took what was written out of the answer: a piece from before it is no part of it.
+        let mut emptied = 0;
         'outer: loop {
             match read_after(&state, scope, id, cursor).await {
                 Ok(batch) => {
@@ -848,6 +852,9 @@ pub async fn stream(
                         let done = is_terminal(&e);
                         if e.kind == "message.created" && e.payload["role"] == "agent" {
                             has = Some(0);
+                        }
+                        if e.kind == "run.aloud" && e.payload["kind"] == "said" {
+                            (has, emptied) = (None, e.seq);
                         }
                         let kind = e.kind.clone();
                         let dto = RunEventDto::from(e);
@@ -884,6 +891,18 @@ pub async fn stream(
             loop {
                 match tokio::time::timeout_at(deadline, rx.recv()).await {
                     Ok(Ok(HubMessage::Delta { run_id, data })) if run_id == id => {
+                        if let Some(thought) = data["thought"].as_str() {
+                            if let Ok(ev) = Event::default()
+                                .event(THOUGHT_EVENT)
+                                .json_data(serde_json::json!({ "text": thought }))
+                            {
+                                yield Ok::<Event, Infallible>(ev);
+                            }
+                            continue;
+                        }
+                        if data["after"].as_i64().is_some_and(|after| after < emptied) {
+                            continue;
+                        }
                         let at = data["at"].as_i64().unwrap_or_default();
                         let upto = at + characters(data["text"].as_str().unwrap_or_default());
                         match has {

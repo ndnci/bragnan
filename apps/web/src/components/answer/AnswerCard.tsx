@@ -42,6 +42,7 @@ let used: Way | null = null;
 export function AnswerCard({
   runId,
   stages,
+  work,
   done,
   reading = false,
   writing,
@@ -60,6 +61,8 @@ export function AnswerCard({
 }: {
   runId: string;
   stages: readonly Stage[];
+  /** What it did on the way, in the whole window; in the page it is above the card. */
+  work?: ReactNode;
   done: boolean;
   /** What happened before is being read. */
   reading?: boolean;
@@ -278,6 +281,7 @@ export function AnswerCard({
           </div>
           {steps}
           {!done && !answered && !reading && <RunSteps stages={stages} onOpen={onDetails} />}
+          {!reading && work}
           {body}
           <GoalLine runId={runId} done={done} />
         </div>

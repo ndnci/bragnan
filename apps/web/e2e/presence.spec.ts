@@ -8632,6 +8632,7 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   await expect(live.getByTestId("live-status")).toContainText("Your assistant is driving");
   await live.getByRole("button", { name: "Take control" }).click();
   await expect(live.getByTestId("live-status")).toContainText("You are in control");
+  await expect(live.getByTestId("live-reason")).toBeInViewport({ ratio: 1 });
   await expect(live.getByLabel("Type into the page")).toHaveAttribute("type", "password");
   const results = await (await still()).include('[role="dialog"]').analyze();
   expect(results.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);

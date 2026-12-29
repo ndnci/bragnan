@@ -14,7 +14,7 @@ import { withBase } from "vitepress";
 
 Each person has their own **agent**, which they name. You ask it something in the web app, on
 your phone or from the browser extension. It works as a **run**: it reads what it needs, uses
-tools, and answers. You see each step, never its private reasoning. While it works, the sphere shows
+tools, and answers. You see each step as it comes, with what it [thinks and says on the way](answers.md#while-it-works). While it works, the sphere shows
 above it, as a hologram, what it is doing: the calendar it reads, the page it opens, the file it writes.
 
 <img :src="withBase('/screenshots/hologram-dark.png')" alt="The sphere at work, projecting a calendar and a web search as holograms">

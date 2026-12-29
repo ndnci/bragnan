@@ -79,6 +79,8 @@ pub(crate) fn error(mut e: ProviderError, aside: &Aside) -> ProviderError {
 pub(crate) fn show(mut answer: ChatStream, aside: Aside) -> ChatStream {
     Box::pin(async_stream::stream! {
         let mut back = Back::new(&aside);
+        // What it thinks comes in pieces too, and each of the two ends where the other begins.
+        let mut thought = Back::new(&aside);
         while let Some(event) = answer.next().await {
             // What was held belongs before whatever comes that is not text.
             if !matches!(event, Ok(ChatEvent::Delta(_))) {
@@ -87,7 +89,20 @@ pub(crate) fn show(mut answer: ChatStream, aside: Aside) -> ChatStream {
                     yield Ok(ChatEvent::Delta(held));
                 }
             }
+            if !matches!(event, Ok(ChatEvent::Thought(_))) {
+                let held = thought.end();
+                if !held.is_empty() {
+                    yield Ok(ChatEvent::Thought(held));
+                }
+            }
             yield match event {
+                Ok(ChatEvent::Thought(text)) => {
+                    let text = thought.push(&text);
+                    if text.is_empty() {
+                        continue;
+                    }
+                    Ok(ChatEvent::Thought(text))
+                }
                 Ok(ChatEvent::Delta(text)) => {
                     let text = back.push(&text);
                     if text.is_empty() {
@@ -106,6 +121,10 @@ pub(crate) fn show(mut answer: ChatStream, aside: Aside) -> ChatStream {
         let held = back.end();
         if !held.is_empty() {
             yield Ok(ChatEvent::Delta(held));
+        }
+        let held = thought.end();
+        if !held.is_empty() {
+            yield Ok(ChatEvent::Thought(held));
         }
     })
 }
@@ -132,6 +151,7 @@ mod tests {
             reuse_history: true,
             brief: false,
             thinking: None,
+            show_thoughts: false,
             session: None,
             messages: vec![
                 ChatMessage::text(
@@ -205,6 +225,8 @@ mod tests {
     async fn the_answer_has_the_real_values_before_anybody_reads_it() {
         let (_, aside) = hide(asked(), &mask());
         let said = vec![
+            Ok(ChatEvent::Thought("It is for person0".into())),
+            Ok(ChatEvent::Thought("02@masked.invalid.".into())),
             Ok(ChatEvent::Delta("Written to person0".into())),
             Ok(ChatEvent::Delta("02@masked.invalid, M".into())),
             Ok(ChatEvent::ToolCall {
@@ -222,6 +244,8 @@ mod tests {
         assert_eq!(
             out,
             [
+                ChatEvent::Thought("It is for ".into()),
+                ChatEvent::Thought("eve@example.test.".into()),
                 ChatEvent::Delta("Written to ".into()),
                 ChatEvent::Delta("eve@example.test, ".into()),
                 ChatEvent::Delta("M".into()),

@@ -14,6 +14,7 @@ import { AnswerBody, isAnswered } from "../answer/AnswerBody";
 import { AnswerCard } from "../answer/AnswerCard";
 import { Attached } from "../run/Attached";
 import { RunSteps } from "../run/RunSteps";
+import { WorkLog } from "../run/WorkLog";
 import { Asked } from "./Asked";
 
 type Request = Schemas["TopicRequest"];
@@ -64,6 +65,7 @@ export function PastExchange({
           <RunSteps stages={stages} onOpen={details} />
         </div>
       )}
+      {ready && !brief && <WorkLog view={view} />}
       {done && phase !== "succeeded" && (
         <Alert color={phase === "failed" ? "red" : "gray"} className="w-full">
           {t(phase === "failed" ? "failed" : "stopped")}

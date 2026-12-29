@@ -2342,7 +2342,14 @@
       "setting": "Changer cette limite pour toutes les demandes",
       "hintAdmin": "Un administrateur peut l’augmenter pour toutes les demandes, dans {tab}.",
       "alone": "Laisser les demandes continuer toutes seules",
-      "wentOn": "J’ai atteint une limite de l’instance et j’ai continué tout seul : {count} sur {most}."
+      "wentOn": "J’ai atteint une limite de l’instance et j’ai continué tout seul : {count} sur {most}.",
+      "info": {
+        "more": "Encore autant que ce que l’instance permet à une demande. Elle reprend là où elle en est.",
+        "change": "Choisissez combien cette demande peut dépenser et combien de temps elle peut travailler. Elle continue dans ce que vous lui donnez.",
+        "conclude": "Elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
+        "setting": "Ouvre les limites de l’instance : combien d’étapes, d’actions et de tokens une demande peut utiliser. Ce que vous y changez vaut pour tout le monde.",
+        "alone": "Une demande qui atteint une limite continue d’elle-même au lieu de vous attendre, jusqu’à {most, plural, one {# fois} other {# fois}}. Chaque fois, elle peut utiliser encore autant, donc coûter plus cher. Ce bouton ouvre le réglage : rien ne change tant que vous n’avez pas choisi."
+      }
     },
     "reports": {
       "title": "Ce qu’elle a partagé en chemin"
@@ -2367,7 +2374,15 @@
       "researchOff": "Désactiver la recherche approfondie",
       "researchNotAllowed": "Votre rôle n’inclut pas la recherche approfondie."
     },
-    "readsPictures": "Passage à {model}, qui lit les images"
+    "readsPictures": "Passage à {model}, qui lit les images",
+    "work": {
+      "label": "Ce qui a été fait en chemin",
+      "worked": "A travaillé {time}",
+      "working": "Travaille depuis {time}",
+      "thought": "Réfléchit",
+      "more": "Tout lire",
+      "less": "Réduire"
+    }
   },
   "blocks": {
     "kinds": {
@@ -13941,6 +13956,12 @@
         "about": "Chacun peut modifier un message déjà envoyé, et Bragnan y répond à nouveau à partir de là. La première version de la conversation reste, et des flèches sous le message permettent de passer de l’une à l’autre. Désactivé, aucun message ne peut plus être modifié ; les versions déjà existantes peuvent encore être lues.",
         "value_on": "Activé : chacun peut modifier les messages envoyés",
         "value_off": "Désactivé : un message reste tel qu’il a été envoyé"
+      },
+      "feature_thoughts": {
+        "name": "Ce que Bragnan pense",
+        "about": "Pendant qu’une demande avance, on voit ce que le modèle pense à chaque étape, quand son fournisseur le donne. Cela reste avec la réponse, replié. Cela ne coûte rien de plus : le modèle réfléchit autant sans.",
+        "value_on": "Activé : on voit ce qu’il pense",
+        "value_off": "Désactivé : on voit seulement ce qu’il dit et fait"
       },
       "feature_advice": {
         "name": "Conseils sous une réponse",

@@ -37,7 +37,7 @@ The computer then has a session of its own. You see it in **Devices**, where you
 
 ## Talk
 
-`bragnan` alone opens a conversation. The actions show as they happen, and the answer as it is written.
+`bragnan` alone opens a conversation. The actions show as they happen, in grey with what the model thinks and says on the way, and the answer as it is written.
 
 | Write | To |
 |---|---|

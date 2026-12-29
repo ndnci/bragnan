@@ -43,6 +43,7 @@ const TIMERS: Record<string, string> = {
   "mobile/src/ui/Guide.tsx": "looks for a place on the screen",
   "mobile/src/ui/answer/Scene.tsx": "a drawing that moves",
   "mobile/src/ui/composer/VoicePill.tsx": "a clock, and the sound of the voice",
+  "mobile/src/ui/run/WorkLog.tsx": "a clock",
   "mobile/src/ui/wake/WakeSetup.tsx": "a countdown",
   "mobile/src/voice.ts": "listens to the microphone",
   "desktop/src/dictate.ts": "a clock",
