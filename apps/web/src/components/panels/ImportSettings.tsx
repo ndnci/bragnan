@@ -712,7 +712,7 @@ function PreviewCard({
           <Held item={item} place={open} />
         </div>
       )}
-      <BetterBefore proposals={proposals} ticked={picked} onTick={tick} />
+      <BetterBefore item={item} proposals={proposals} ticked={picked} onTick={tick} />
       {p.secrets.length > 0 && (
         <Section title={t("preview.secrets")} count={p.secrets.length}>
           <p className="m-0 text-xs text-muted">{t("preview.secretsIntro")}</p>

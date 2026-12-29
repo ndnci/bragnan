@@ -36,6 +36,15 @@ pub const PATIENT: Waits = Waits(&[
 ]);
 /// Something somebody waits for, cut short by a restart.
 pub const SOON: Waits = Waits(&[MINUTE, 10 * MINUTE, HOUR]);
+/// An outside service that is asked for much, and says to wait or does not answer, while somebody waits for the end.
+pub const SERVICE: Waits = Waits(&[
+    MINUTE / 2,
+    2 * MINUTE,
+    10 * MINUTE,
+    30 * MINUTE,
+    HOUR,
+    3 * HOUR,
+]);
 /// Something that costs a download, much memory or the start of a container.
 pub const COSTLY: Waits = Waits(&[HOUR, 6 * HOUR]);
 
@@ -79,6 +88,17 @@ pub async fn may(pool: &PgPool, key: &str) -> Result<bool, Error> {
     .await
     .map_err(db_err)?;
     Ok(!held)
+}
+
+/// When to try again; nothing when it is now, or not by itself any more.
+pub async fn next_at(pool: &PgPool, key: &str) -> Result<Option<OffsetDateTime>, Error> {
+    sqlx::query_scalar("SELECT next_at FROM tries WHERE key = $1 AND version = $2")
+        .bind(key)
+        .bind(VERSION)
+        .fetch_optional(pool)
+        .await
+        .map(Option::flatten)
+        .map_err(db_err)
 }
 
 /// Among these keys, those not to try now.

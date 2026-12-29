@@ -29,6 +29,20 @@ At the end, the table says how many rows were added, and shows what could not be
 To add rows to a table you already have, use **Import rows from a file** in its menu. Each column of the file goes into the one with the same
 name, or into the one you choose. **Compare by** a column, and the rows that are already there are updated instead of being added again.
 
+## Copying from a connected service
+
+Leaving Notion, Airtable or another service that has an API? [Connect it](apis.md), then ask: “Copy my Projects base from Notion into a table.”
+Bragnan looks at one page, makes the table, and tries on the first rows. Then the server copies everything in the background, without your
+model: a long list costs nothing more.
+
+- **You see where it is** above the rows, on the web, on your phone, and with `bragnan tables copies` in a terminal: its steps, the rows so
+  far, and why it waits when it does.
+- **It is gentle with the service.** It asks for one page at a time, slows down when it is told to, and waits until the hour the service gives.
+- **An error starts nothing again.** It tries again by itself for a few hours. If it still cannot go on, you are told why, once, and it stays at
+  the last row that was copied: **Go on** starts from there, and **Ask Bragnan to look** has it repaired. No row is added twice.
+- **It copies once.** What changes in the other service afterwards does not come, and nothing is ever changed there. Files, comments and links
+  between bases do not come: a cell gets their text or their address.
+
 ## Columns
 
 | It holds | Good to know |

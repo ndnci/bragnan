@@ -11,6 +11,7 @@ mod calls;
 mod checks;
 mod computer;
 mod contacts;
+mod copies;
 mod features;
 mod goals;
 mod health_data;
@@ -770,6 +771,15 @@ enum TableCmd {
         #[arg(long)]
         force: bool,
     },
+    /// What your assistant copies from connected services into your tables: where each copy is
+    Copies {
+        /// Let one go on from its last row, by its id or the name of the service
+        #[arg(long, value_name = "COPY", conflicts_with = "stop")]
+        go_on: Option<String>,
+        /// Stop one: what is copied stays
+        #[arg(long, value_name = "COPY")]
+        stop: Option<String>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -1403,6 +1413,11 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(TableCmd::Export { table, to, force }) => {
                 tables::export(c, &table, to.as_deref(), force, out).await?;
             }
+            Some(TableCmd::Copies { go_on, stop }) => match (go_on, stop) {
+                (Some(one), _) => copies::act(c, &one, "resume", out).await?,
+                (_, Some(one)) => copies::act(c, &one, "stop", out).await?,
+                _ => copies::list(c, out).await?,
+            },
         },
         Cmd::Apps { action } => match action {
             None => apps::list(c, out).await?,

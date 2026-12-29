@@ -134,6 +134,8 @@
   "limit_body": "“{request}” está pausada com tudo o que encontrou. Dê-lhe mais, ou peça o que tem até agora.",
   "api_title": "{name}: uma ligação aguarda a sua aprovação",
   "api_body": "O seu assistente propõe conectá-la. Leia onde a sua chave seria usada, escolha-a e depois aprove ou recuse.",
+  "copy_title": "A cópia de {name} está bloqueada",
+  "copy_body": "O que já foi copiado está seguro. Abra-a para ver porquê e depois deixe-a continuar a partir da última linha, ou peça ao seu assistente para verificar.",
   "mcp_body": "O seu assistente propõe ligá-lo. Leia onde está e porquê, depois ligue-o ou recuse.",
   "script_title": "{name}: um programa aguarda a sua aprovação",
   "script_body": "Leia-o em Automações, com os sites que pode aceder, e então aprove ou não.",

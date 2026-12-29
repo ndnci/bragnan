@@ -10597,6 +10597,16 @@
         "computers": "Computers",
         "apps": "Apps",
         "creation": "Afbeeldingen, video's en geluiden"
+      },
+      "data": {
+        "works": "Goed nieuws: je gegevens komen ook mee.",
+        "worksInfo": "Bragnan heeft de sleutel van {service} geprobeerd, en hij werkt. Alles wordt hier één keer op de achtergrond gekopieerd. Er wordt niets in {service} gewijzigd.",
+        "missing": "Om je gegevens ook mee te brengen, voeg eerst een sleutel van {service} toe.",
+        "missingInfo": "Zonder sleutel bereidt Bragnan de plek hier voor, en die blijft leeg.",
+        "refused": "{service} weigert de sleutel die in je import is gevonden. Om je gegevens ook mee te brengen, geef een andere.",
+        "unanswered": "{service} heeft niet geantwoord, dus Bragnan weet nog niet of je gegevens kunnen meekomen.",
+        "add": "Sleutel toevoegen",
+        "addInfo": "Opent de verbinding van {service}. Zodra de sleutel wordt geaccepteerd, meldt deze kaart dat je gegevens ook meekomen."
       }
     },
     "advised": {
@@ -12642,7 +12652,9 @@
       "list_packs": "Pakketten weergeven",
       "add_pack": "Een pakket toevoegen",
       "computer_code": "Werk geven aan een codeeragent op mijn computer",
-      "import_propose": "Voorstellen om het in Bragnan te doen"
+      "import_propose": "Voorstellen om het in Bragnan te doen",
+      "copy_data": "Gegevens naar een tabel kopiëren",
+      "list_data_copies": "De kopieën van gegevens bekijken"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -12816,7 +12828,9 @@
       "list_packs": "Geeft de pakketten weer die bij Bragnan horen, en wat elk bevat.",
       "add_pack": "Voegt vaardigheden, automatiseringen en instructies die bij elkaar horen, in één keer toe.",
       "computer_code": "Laat een codeeragent die je op je computer hebt geïnstalleerd aan een project werken.",
-      "import_propose": "Toont kaarten van wat Bragnan zelf zou kunnen doen in plaats van de diensten die de andere assistent gebruikte."
+      "import_propose": "Toont kaarten van wat Bragnan zelf zou kunnen doen in plaats van de diensten die de andere assistent gebruikte.",
+      "copy_data": "Kopieert wat een verbonden service bevat naar een van je tabellen, op de achtergrond.",
+      "list_data_copies": "Leest waar de kopieën van je verbonden services zijn, en waarom een kopie vastzit."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -12990,7 +13004,9 @@
       "list_packs": "Bragnan ziet de pakketten die erbij horen, wat elk bevat en wat je er al van hebt. Het leest geen pakketten die je uit een bestand hebt toegevoegd. Het verandert niets.",
       "add_pack": "Bragnan voegt een pakket toe dat erbij hoort, of een deel ervan: de vaardigheden worden ingeschakeld, de instructies gaan naar je geheugen, de automatiseringen komen gepauzeerd aan tenzij je zegt dat ze meteen beginnen, en de verbindingen wachten tot je een sleutel geeft. Je wordt eerst gevraagd, met alles wat het bevat, tenzij je anders hebt besloten. Het kan geen pakket uit een bestand toevoegen: dat doe je in Vaardigheden, Pakketten, waar je alles ziet. Je kunt daar op elk moment een pakket verwijderen.",
       "computer_code": "Geeft een stuk werk aan een codeeragent die je op jouw computer hebt geïnstalleerd en waarmee je bent aangemeld, zoals Claude Code of Codex, in één map die je door Bragnan laat wijzigen. Het werkt daar maximaal {$codingAgentMinutes} minuten zelfstandig, waarna Bragnan leest wat het antwoordt. Het vraagt je elke keer, op de computer of in Bragnan, tenzij je anders hebt gekozen voor die agent; nadat het iets van buitenaf heeft gelezen, vraagt het altijd aan je. De computer vraagt je opnieuw voordat een opdracht wordt uitgevoerd, of voordat de agent de map verlaat. Een codeeragent heeft dezelfde rechten als jij op die computer: een agent die niet vraagt, wordt niet tegengehouden. Wat het gebruikt, wordt op jouw eigen account bij de maker ervan geteld.",
-      "import_propose": "Toont, op het scherm van de import, kaarten van wat Bragnan zelf zou kunnen doen in plaats van een externe dienst of een programma van de andere assistent, elk met een vakje. Daarna schrijft het op elke aangevinkte kaart wat ervan geworden is. Er wordt niets gedaan voordat je aanvinkt, en er wordt niets gewijzigd of verwijderd in de andere dienst. Het is er alleen in het gesprek dat die import afhandelt."
+      "import_propose": "Toont, op het scherm van de import, kaarten van wat Bragnan zelf zou kunnen doen in plaats van een externe dienst of een programma van de andere assistent, elk met een vakje. Daarna schrijft het op elke aangevinkte kaart wat ervan geworden is. Er wordt niets gedaan voordat je aanvinkt, en er wordt niets gewijzigd of verwijderd in de andere dienst. Het is er alleen in het gesprek dat die import afhandelt.",
+      "copy_data": "Kopieert een hele lijst van een service die je in API's hebt verbonden, zoals een Notion-database of een Airtable-tabel, naar een van je tabellen. Het leest de eerste pagina voordat het begint, daarna gaat deze server op de achtergrond verder, langzaam genoeg voor de service. Na een fout gaat het verder vanaf de laatste rij, en geen rij wordt twee keer toegevoegd. Het is één kopie: latere wijzigingen in de service komen niet mee. Er wordt niets in de service geschreven of verwijderd, en je sleutel gaat nergens anders heen. In een gedeelde ruimte zien de anderen de rijen.",
+      "list_data_copies": "Leest de lijst van je eigen kopieën: van welke service, naar welke tabel, hoeveel rijen, waarop het wacht, en wat niet bewaard kon worden. Het wijzigt niets."
     }
   },
   "notFound": {
@@ -16276,5 +16292,61 @@
     },
     "aboutAnswer": "Over je antwoord op “{question}”:",
     "again": "Antwoord opnieuw en houd hier rekening mee."
+  },
+  "copies": {
+    "running": "Kopiëren van {service}",
+    "stuck": "De kopie van {service} zit vast",
+    "stopped": "De kopie van {service} is gestopt",
+    "done": "Gekopieerd van {service}",
+    "progress": "{copied, plural, one {# rij gekopieerd} other {# rijen gekopieerd}}",
+    "progressOf": "{copied, number} van {total, number} rijen",
+    "starting": "De eerste rijen zijn onderweg.",
+    "background": "Je kunt deze pagina verlaten: het gaat vanzelf verder.",
+    "waits": {
+      "rate_limited": "{service} vroeg om langzamer te gaan. Het gaat vanzelf verder om {time}.",
+      "unreachable": "{service} antwoordt niet. Bragnan probeert het vanzelf opnieuw om {time}.",
+      "failed": "Er is iets misgegaan op deze server. Bragnan probeert het vanzelf opnieuw om {time}."
+    },
+    "steps": {
+      "title": "Stappen van de kopie",
+      "key": "Sleutel geaccepteerd",
+      "table": "Tabel gereed",
+      "rows": "Rijen",
+      "end": "Einde van de lijst",
+      "states": {
+        "done": "klaar",
+        "now": "bezig",
+        "wrong": "vastgelopen",
+        "waits": "nog niet"
+      }
+    },
+    "reasons": {
+      "rate_limited": "{service} blijft vragen om langzamer te gaan. De limiet is mogelijk voor vandaag opgebruikt.",
+      "unreachable": "{service} heeft al uren niet geantwoord.",
+      "failed": "Er is meerdere keren iets misgegaan op deze server.",
+      "key_refused": "{service} weigert de sleutel, of de sleutel ziet deze lijst niet. Vervang de sleutel, of geef hem toegang in {service}.",
+      "not_connected": "{service} is niet meer verbonden, of is uitgeschakeld in API's.",
+      "refused": "{service} weigert wat Bragnan vraagt. Vraag Bragnan ernaar te kijken: het kan het corrigeren.",
+      "unexpected_answer": "{service} antwoordt anders dan voorheen. Vraag Bragnan ernaar te kijken: het kan het corrigeren.",
+      "another_address": "{service} stuurt naar een ander adres, waar je sleutel nooit heen gaat. Vraag Bragnan om een andere manier te zoeken.",
+      "goes_round": "{service} geeft keer op keer dezelfde pagina. Vraag Bragnan ernaar te kijken: het kan het corrigeren.",
+      "table_full": "De tabel heeft zoveel rijen als hij kan bevatten ({$tableRows}).",
+      "table_gone": "De tabel is verwijderd, of je kunt er niet meer in schrijven."
+    },
+    "said": "Wat {service} antwoordt: {words}",
+    "safe": "{copied, plural, =0 {Er is nog niets gekopieerd.} one {De al gekopieerde rij is veilig.} other {De # al gekopieerde rijen zijn veilig.}}",
+    "resume": "Doorgaan",
+    "resumeInfo": "Gaat verder vanaf de laatst gekopieerde rij. Niets begint opnieuw, en geen rij wordt twee keer toegevoegd.",
+    "ask": "Bragnan vragen ernaar te kijken",
+    "askInfo": "Bragnan leest waarom het vastzit, in het gesprek dat de kopie startte, en corrigeert het wanneer het kan. Het gebruikt je model.",
+    "askRequest": "De kopie van {service} naar “{table}” zit vast. Kijk waarom, corrigeer wat je kunt en laat het doorgaan.",
+    "openApis": "API's openen",
+    "openApisInfo": "Het scherm waar je verbindingen en hun sleutels staan.",
+    "stop": "Stoppen",
+    "stopConfirm": "De kopie van {service} stoppen? {copied, plural, =0 {Er is nog niets gekopieerd.} one {De al gekopieerde rij blijft.} other {De # al gekopieerde rijen blijven.}} Je kunt het later laten doorgaan.",
+    "skipped": "{count, plural, one {# rij overgeslagen} other {# rijen overgeslagen}}",
+    "emptied": "{count, plural, one {# cel leeg gelaten} other {# cellen leeg gelaten}}",
+    "forget": "Dit niet meer tonen",
+    "open": "De tabel openen"
   }
 }

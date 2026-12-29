@@ -140,6 +140,9 @@ impl Handler for Purge {
             bragnan_tables::import::sweep(ctx.db(), OffsetDateTime::now_utc())
                 .await
                 .map_err(|e| JobError::Retryable(e.to_string()))?;
+            bragnan_agent::copying::sweep(ctx.db())
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?;
             let p = bragnan_files::purge(ctx.db().system(), &stores, OffsetDateTime::now_utc(), days)
                 .await
                 .map_err(|e| JobError::Retryable(e.to_string()))?;

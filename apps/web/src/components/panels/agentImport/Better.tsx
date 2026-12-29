@@ -16,6 +16,7 @@ import {
   IconMicrophone,
   IconNotes,
   IconPhotoSpark,
+  IconPlus,
   IconRepeat,
   IconSearch,
   IconSparkles,
@@ -33,11 +34,16 @@ import {
   type Better as Proposal,
   type Picks,
 } from "@bragnan/client/imports";
+import { ofCard, type DataCopy } from "@bragnan/client/copies";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Alert } from "@/components/Alert";
 import { useAskAgentImport, type AgentImport } from "@/lib/api";
+import { useCopies } from "@/lib/copies";
+import { useUi } from "@/lib/store";
 import { Explained, InfoBadge } from "../../Explain";
+import { AddApi } from "../ApisSettings";
+import { CopyState } from "../tables/CopyState";
 import { useNotify } from "../ui";
 
 const LOOK: Record<Proposal["place"], { icon: Icon; color: string }> = {
@@ -64,13 +70,57 @@ const LOOK: Record<Proposal["place"], { icon: Icon; color: string }> = {
 };
 const STATE_COLOR = { chosen: "blue", done: "green", not_done: "yellow" } as const;
 
+const DATA_COLOR = { works: "green", missing: "yellow", refused: "orange", unanswered: "gray" } as const;
+
+/** Whether what the service holds can come too, and the key it lacks (ADR-0243). */
+function Data({ data }: { data: NonNullable<Proposal["data"]> }) {
+  const t = useTranslations("agentImports.better.data");
+  const openSettings = useUi((s) => s.openSettings);
+  const [adding, setAdding] = useState(false);
+  const service = data.name;
+  const lacks = data.key === "missing" || data.key === "refused";
+  return (
+    <Alert color={DATA_COLOR[data.key]} variant="light" p="xs" data-testid="import-data">
+      <div className="flex flex-col items-start gap-2 text-xs">
+        <span>
+          <b className="font-semibold">{t(data.key, { service })}</b>
+          {data.key === "works" && <> {t("worksInfo", { service })}</>}
+          {data.key === "missing" && <> {t("missingInfo")}</>}
+        </span>
+        {lacks && (
+          <Explained info={t("addInfo", { service })}>
+            <Button
+              size="compact-sm"
+              variant="default"
+              leftSection={<IconPlus size={14} aria-hidden="true" />}
+              onClick={() => (data.connected ? openSettings("apis") : setAdding(true))}
+            >
+              {t("add")}
+            </Button>
+          </Explained>
+        )}
+      </div>
+      {adding && (
+        <AddApi
+          opened
+          start={{ service: data.service, name: service, changes: false }}
+          onClose={() => setAdding(false)}
+        />
+      )}
+    </Alert>
+  );
+}
+
 /** One thing Bragnan would do itself: what it takes the place of, what changes, what to know first, and a box. */
 function Card({
   proposal: p,
+  copies,
   ticked,
   onTick,
 }: {
   proposal: Proposal;
+  /** Of its data, once they are started. */
+  copies: DataCopy[];
   /** Null when there is nothing to choose any more. */
   ticked: boolean | null;
   onTick: (on: boolean) => void;
@@ -133,6 +183,10 @@ function Card({
           </span>
         </Alert>
       )}
+      {p.data && copies.length === 0 && p.state !== "done" && <Data data={p.data} />}
+      {copies.map((c) => (
+        <CopyState key={c.id} of={c} opens />
+      ))}
       {p.outcome && (
         <Alert color={p.state === "done" ? "green" : "yellow"} variant="light" p="xs" className="mt-auto">
           <span className="text-xs [overflow-wrap:anywhere]" dir="auto">
@@ -145,18 +199,27 @@ function Card({
 }
 
 function Cards({
+  item,
   proposals,
   ticked,
   onTick,
 }: {
+  item: string;
   proposals: Proposal[];
   ticked: (p: Proposal) => boolean | null;
   onTick: (p: Proposal, on: boolean) => void;
 }) {
+  const copies = useCopies().data;
   return (
     <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
       {proposals.map((p) => (
-        <Card key={p.id} proposal={p} ticked={ticked(p)} onTick={(on) => onTick(p, on)} />
+        <Card
+          key={p.id}
+          proposal={p}
+          copies={ofCard(copies, item, p.id)}
+          ticked={ticked(p)}
+          onTick={(on) => onTick(p, on)}
+        />
       ))}
     </ul>
   );
@@ -177,10 +240,12 @@ function Head({ about }: { about: string }) {
 
 /** Before the import: what is ticked is done with the rest of the work. */
 export function BetterBefore({
+  item,
   proposals,
   ticked,
   onTick,
 }: {
+  item: AgentImport;
   proposals: Proposal[];
   ticked: (p: Proposal) => boolean;
   onTick: (p: Proposal, on: boolean) => void;
@@ -190,7 +255,7 @@ export function BetterBefore({
   return (
     <section aria-label={t("title")} data-testid="import-better" className="flex flex-col gap-3">
       <Head about={t("intro")} />
-      <Cards proposals={proposals} ticked={ticked} onTick={onTick} />
+      <Cards item={item.id} proposals={proposals} ticked={ticked} onTick={onTick} />
     </section>
   );
 }
@@ -209,6 +274,7 @@ export function BetterAfter({ item, offered }: { item: AgentImport; offered: boo
     <section aria-label={t("title")} data-testid="import-better" className="flex flex-col gap-3">
       <Head about={t(waiting.length > 0 ? "introMore" : "introAfter")} />
       <Cards
+        item={item.id}
         proposals={item.proposals}
         ticked={(p) => {
           const open = waiting.find((w) => w.id === p.id);

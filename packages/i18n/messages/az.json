@@ -10597,6 +10597,16 @@
         "computers": "Kompüterlər",
         "apps": "Tətbiqlər",
         "creation": "Şəkillər, videolar və səslər"
+      },
+      "data": {
+        "works": "Yaxşı xəbər: məlumatlarınız da gəlir.",
+        "worksInfo": "Bragnan {service} açarını sınadı və bu açar işləyir. Hər şey buraya bir dəfə, arxa planda köçürülür. {service} daxilində heç nə dəyişdirilmir.",
+        "missing": "Məlumatlarınızı da gətirmək üçün əvvəlcə {service} açarı əlavə edin.",
+        "missingInfo": "Açar olmadan Bragnan burada yeri hazırlayır və o, boş qalır.",
+        "refused": "{service} idxalınızda tapılan açarı rədd edir. Məlumatlarınızı da gətirmək üçün başqa bir açar verin.",
+        "unanswered": "{service} cavab vermədi, ona görə də Bragnan məlumatlarınızın gələ biləcəyini hələ bilmir.",
+        "add": "Açar əlavə et",
+        "addInfo": "{service} bağlantısını açır. Açarı qəbul edildikdən sonra bu kart məlumatlarınızın da gəldiyini bildirir."
       }
     },
     "advised": {
@@ -12642,7 +12652,9 @@
       "list_packs": "Paketləri siyahıla",
       "add_pack": "Paket əlavə et",
       "computer_code": "Kompüterimdə kodlaşdırma agentinə iş ver",
-      "import_propose": "Bragnanda etməyi təklif edin"
+      "import_propose": "Bragnanda etməyi təklif edin",
+      "copy_data": "Məlumatları cədvələ köçür",
+      "list_data_copies": "Məlumat köçürmələrinə bax"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -12816,7 +12828,9 @@
       "list_packs": "Bragnan ilə gələn paketləri və hər birinin nələri ehtiva etdiyini siyahılayır.",
       "add_pack": "Bir anda birlikdə işləyən bacarıqları, avtomatlaşdırmaları və təlimatları əlavə edir.",
       "computer_code": "Kompüterinizdə quraşdırdığınız kodlaşdırma agentinin bir layihə üzərində işləməsini təmin edir.",
-      "import_propose": "Digər köməkçinin istifadə etdiyi xidmətlər əvəzinə Bragnanın özünün nə edə biləcəyini göstərən kartları göstərir."
+      "import_propose": "Digər köməkçinin istifadə etdiyi xidmətlər əvəzinə Bragnanın özünün nə edə biləcəyini göstərən kartları göstərir.",
+      "copy_data": "Qoşulmuş xidmətin saxladığını cədvəllərinizdən birinə arxa planda köçürür.",
+      "list_data_copies": "Qoşulmuş xidmətlərinizdən köçürmələrin harada olduğunu və birinin niyə ilişdiyini oxuyur."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -12990,7 +13004,9 @@
       "list_packs": "Bragnan özü ilə gələn paketləri, hər birinin nələri ehtiva etdiyini və sizin artıq nələrə sahib olduğunuzu görür. Fayldan əlavə etdiyiniz paketləri oxumur. Heç nəyi dəyişmir.",
       "add_pack": "Bragnan özü ilə gələn bir paketi və ya onun bir hissəsini əlavə edir: bacarıqları aktivləşdirilir, təlimatları yaddaşınıza gedir, avtomatlaşdırmaları dayandırılmış vəziyyətdə gəlir (əksini deməsəniz), və əlaqələri açar verənə qədər gözləyir. Əvvəlcə sizdən soruşulur, ehtiva etdiyi hər şeylə birlikdə, əksinə qərar verməmisinizsə. Fayldan paket əlavə edə bilməz: bunu Bacarıqlar, Paketlər bölməsində edirsiniz, orada hər şeyi görürsünüz. İstənilən vaxt orada bir paketi götürə bilərsiniz.",
       "computer_code": "Bir iş parçasını, kompüterinizdə quraşdırdığınız və daxil olduğunuz, məsələn Claude Code və ya Codex kimi bir kodlaşdırma agentinə verir, Bragnanın dəyişməsinə icazə verdiyiniz bir qovluqda. O, orada öz başına ən çox {$codingAgentMinutes} dəqiqə işləyir, sonra Bragnan onun cavabını oxuyur. Hər dəfə sizdən kompüterdə və ya Bragnanda soruşur, əgər həmin agent üçün başqa cür seçməmisinizsə; kənardan bir şey oxuduqdan sonra həmişə sizdən soruşur. Kompüter bir əmrdən əvvəl və ya agent qovluğundan çıxmazdan əvvəl sizdən yenidən soruşur. Kodlaşdırma agenti həmin kompüterdə sizinlə eyni hüquqlara malikdir: soruşmayan bir agent məhdudlaşdırılmır. Onun istifadə etdiyi şeylər sizin öz hesabınızda onun yaradıcısı ilə sayılır.",
-      "import_propose": "İdxal ekranında xarici xidmət və ya digər köməkçinin proqramı əvəzinə Bragnanın özünün nə edə biləcəyini göstərən, hər birində qutucuq olan kartları göstərir. Sonra işarələdiyiniz hər kartda nəticəni yazır. İşarələməzdən əvvəl heç nə edilmir və digər xidmətdə heç nə dəyişdirilmir və silinmir. Yalnız həmin idxalla məşğul olan söhbətdə mövcuddur."
+      "import_propose": "İdxal ekranında xarici xidmət və ya digər köməkçinin proqramı əvəzinə Bragnanın özünün nə edə biləcəyini göstərən, hər birində qutucuq olan kartları göstərir. Sonra işarələdiyiniz hər kartda nəticəni yazır. İşarələməzdən əvvəl heç nə edilmir və digər xidmətdə heç nə dəyişdirilmir və silinmir. Yalnız həmin idxalla məşğul olan söhbətdə mövcuddur.",
+      "copy_data": "APIs-də qoşduğunuz xidmətin bütün siyahısını, məsələn Notion verilənlər bazası və ya Airtable cədvəlini, cədvəllərinizdən birinə köçürür. Başlamazdan əvvəl ilk səhifəni oxuyur, sonra bu server xidmət üçün kifayət qədər yavaş, arxa planda davam edir. Xətadan sonra son sətirdən davam edir və heç bir sətir iki dəfə əlavə edilmir. Bu bir köçürmədir: xidmətdə sonrakı dəyişikliklər gəlmir. Xidmətdə heç nə yazılmır və silinmir, açarınız başqa yerə getmir. Paylaşılan məkanda digərləri sətirləri görür.",
+      "list_data_copies": "Öz köçürmələrinizin siyahısını oxuyur: hansı xidmətdən, hansı cədvələ, neçə sətir, nəyi gözləyir və nə saxlanıla bilmədi. Heç nəyi dəyişmir."
     }
   },
   "notFound": {
@@ -16276,5 +16292,61 @@
     },
     "aboutAnswer": "“{question}” sualına cavabınız haqqında:",
     "again": "Bunu nəzərə alaraq yenidən cavab verin."
+  },
+  "copies": {
+    "running": "{service} xidmətindən köçürülür",
+    "stuck": "{service} xidmətindən köçürmə ilişib",
+    "stopped": "{service} xidmətindən köçürmə dayandırılıb",
+    "done": "{service} xidmətindən köçürüldü",
+    "progress": "{copied, plural, one {# sətir köçürüldü} other {# sətir köçürüldü}}",
+    "progressOf": "{total, number} sətirdən {copied, number}",
+    "starting": "İlk sətirlər yoldadır.",
+    "background": "Bu səhifəni tərk edə bilərsiniz: özü davam edir.",
+    "waits": {
+      "rate_limited": "{service} yavaşlamağı xahiş etdi. {time} vaxtı özü davam edir.",
+      "unreachable": "{service} cavab vermir. Bragnan {time} vaxtı özü yenidən cəhd edir.",
+      "failed": "Bu serverdə nəsə səhv getdi. Bragnan {time} vaxtı özü yenidən cəhd edir."
+    },
+    "steps": {
+      "title": "Köçürmənin addımları",
+      "key": "Açar qəbul edildi",
+      "table": "Cədvəl hazırdır",
+      "rows": "Sətirlər",
+      "end": "Siyahının sonu",
+      "states": {
+        "done": "tamamlandı",
+        "now": "davam edir",
+        "wrong": "ilişib",
+        "waits": "hələ yox"
+      }
+    },
+    "reasons": {
+      "rate_limited": "{service} davamlı yavaşlamağı xahiş edir. Limiti bu gün üçün tükənmiş ola bilər.",
+      "unreachable": "{service} bir neçə saatdır cavab vermir.",
+      "failed": "Bu serverdə bir neçə dəfə nəsə səhv getdi.",
+      "key_refused": "{service} açarı rədd edir və ya açar bu siyahını görmür. Açarı dəyişdirin və ya {service} daxilində ona giriş verin.",
+      "not_connected": "{service} artıq qoşulmayıb və ya APIs-də söndürülüb.",
+      "refused": "{service} Bragnanın istədiyini rədd edir. Bragnandan baxmasını xahiş edin: o, bunu düzəldə bilər.",
+      "unexpected_answer": "{service} əvvəlkindən fərqli cavab verir. Bragnandan baxmasını xahiş edin: o, bunu düzəldə bilər.",
+      "another_address": "{service} açarınızın heç vaxt getmədiyi başqa ünvana göndərir. Bragnandan başqa yol axtarmasını xahiş edin.",
+      "goes_round": "{service} eyni səhifəni təkrar-təkrar verir. Bragnandan baxmasını xahiş edin: o, bunu düzəldə bilər.",
+      "table_full": "Cədvəldə tuta biləcəyi qədər sətir var ({$tableRows}).",
+      "table_gone": "Cədvəl silinib və ya artıq ona yaza bilmirsiniz."
+    },
+    "said": "{service} nə cavab verir: {words}",
+    "safe": "{copied, plural, =0 {Hələ heç nə köçürülməyib.} one {Artıq köçürülmüş sətir təhlükəsizdir.} other {Artıq köçürülmüş # sətir təhlükəsizdir.}}",
+    "resume": "Davam et",
+    "resumeInfo": "Köçürülmüş son sətirdən davam edir. Heç nə yenidən başlamır və heç bir sətir iki dəfə əlavə edilmir.",
+    "ask": "Bragnandan baxmasını xahiş et",
+    "askInfo": "Bragnan kopyanı başladan söhbətdə onun niyə ilişdiyini oxuyur və bacardıqda düzəldir. Sizin modelinizdən istifadə edir.",
+    "askRequest": "{service} xidmətindən “{table}” cədvəlinə kopyalama ilişib. Səbəbə bax, bacardığını düzəlt və davam etdir.",
+    "openApis": "API-ləri aç",
+    "openApisInfo": "Bağlantılarınızın və onların açarlarının olduğu ekran.",
+    "stop": "Dayandır",
+    "stopConfirm": "{service} xidmətindən kopyalamanı dayandırasınız? {copied, plural, =0 {Hələ heç nə kopyalanmayıb.} one {Artıq kopyalanmış sətir qalır.} other {Artıq kopyalanmış # sətir qalır.}} Sonra davam etdirməyə icazə verə bilərsiniz.",
+    "skipped": "{count, plural, one {# sətir buraxıldı} other {# sətir buraxıldı}}",
+    "emptied": "{count, plural, one {# xana boş qaldı} other {# xana boş qaldı}}",
+    "forget": "Bunu artıq göstərmə",
+    "open": "Cədvəli aç"
   }
 }

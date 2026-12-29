@@ -5420,6 +5420,8 @@ function useApisMutation<T, R>(fn: (v: T) => Promise<R>) {
     mutationFn: fn,
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: vaultKeys.all });
+      // The cards of an import say whether the data of a service can come (ADR-0243).
+      void qc.invalidateQueries({ queryKey: importsKey });
       return qc.invalidateQueries({ queryKey: apisKey });
     },
   });

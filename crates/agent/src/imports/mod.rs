@@ -14,6 +14,7 @@ pub mod digest;
 pub mod job;
 mod kept;
 mod others;
+pub mod reach;
 pub mod reading;
 pub mod remote;
 pub mod scan;
@@ -329,6 +330,7 @@ fn from_row(r: Row) -> Result<AgentImport, Error> {
 async fn with_progress(tx: &mut Tx, row: Row) -> Result<AgentImport, Error> {
     let mut out = from_row(row)?;
     out.digest = digest::progress(tx, out.id).await?;
+    reach::now(tx, &mut out.proposals).await?;
     let last: Option<(Uuid, bool)> = sqlx::query_as(
         "SELECT r.id, r.status IN ('queued', 'running', 'waiting_user') FROM runs r
          JOIN agent_imports i ON i.conversation_id = r.conversation_id

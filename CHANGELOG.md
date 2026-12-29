@@ -23,6 +23,11 @@ its Conventional Commits.
 - **Bragnan proposes what it can do itself.** Your other assistant used a calendar elsewhere, Notion, a to-do service or keys written in a file: under
   the list of what was found, cards say what Bragnan would do here instead, what changes for you, and what to know first. Tick what you want: it
   does it after the import, and writes on each card what became of it. Nothing is changed or deleted in the other service.
+- **Your data comes too, not only the empty tables.** When a card is about a service such as Notion, it says whether your data can come: Bragnan looks
+  for its key in what you import and tries it. If a key is missing or refused, a button lets you give one. Everything is then copied into your tables in the
+  background, without using your model. You see the steps and the rows so far, it slows down when the service asks for it, and after an error it goes on from the
+  last row, by itself or with a button. It works for any service with an API, at any time: ask "Copy my Projects base from Notion into a table".
+  ([Copying from a connected service](https://github.com/ndnci/bragnan/blob/main/docs/guide/tables.md#copying-from-a-connected-service))
 - **From a server (SSH)** has the mark *Recommended*, with the reason; for ChatGPT, Claude and others that only give a file, the mark is on the file.
 
 ## 0.25.0 — 2026-12-29

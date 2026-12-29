@@ -80,6 +80,7 @@ const READ: Record<ChangeKind, QueryKey[]> = {
   computers: [["settings"]],
   people: [["me"]],
   tables: [["tables"]],
+  copies: [["copies"]],
   // The screen of the file that is open, with its comments.
   comments: [["file"]],
 };

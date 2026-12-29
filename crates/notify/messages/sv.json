@@ -134,6 +134,8 @@
   "limit_body": "”{request}” är pausad med allt den hittade. Ge den mer, eller fråga efter vad den har hittills.",
   "api_title": "{name}: en anslutning väntar på ditt godkännande",
   "api_body": "Din assistent föreslår att ansluta den. Läs var din nyckel skulle gå, välj den, godkänn eller avböj.",
+  "copy_title": "Kopian från {name} har fastnat",
+  "copy_body": "Det som redan har kopierats är säkert. Öppna den för att se varför och låt den sedan fortsätta från den sista raden, eller be din assistent att titta på den.",
   "mcp_body": "Din assistent föreslår att ansluta den. Läs var den är och varför, anslut den sedan eller avböj.",
   "script_title": "{name}: ett program väntar på ditt godkännande",
   "script_body": "Läs det i Automatiseringar, tillsammans med webbplatserna det kan nå, och godkänn det eller inte.",

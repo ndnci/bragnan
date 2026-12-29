@@ -134,6 +134,8 @@
   "limit_body": "”{request}” on keskeytetty kaikkien löytyneiden tulosten kanssa. Anna sille lisää, tai kysy, mitä se on tähän mennessä löytänyt.",
   "api_title": "{name}: yhteys odottaa hyväksyntääsi",
   "api_body": "Avustajasi ehdottaa yhteyden muodostamista. Lue, minne avaimesi menisi, valitse se ja hyväksy tai hylkää.",
+  "copy_title": "Kopio kohteesta {name} on jumissa",
+  "copy_body": "Jo kopioitu on turvassa. Avaa se nähdäksesi syyn, anna sen sitten jatkua viimeisestä rivistä tai pyydä avustajaasi katsomaan.",
   "mcp_body": "Avustajasi ehdottaa sen yhdistämistä. Lue, missä se on ja miksi, ja yhdistä se tai hylkää.",
   "script_title": "{name}: ohjelma odottaa hyväksyntääsi",
   "script_body": "Lue se kohdasta Automaatiot, yhdessä sivustojen kanssa, joihin se voi päästä, ja hyväksy tai hylkää se.",

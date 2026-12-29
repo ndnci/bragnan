@@ -1,15 +1,14 @@
 "use client";
 
 import { Button, Progress } from "@mantine/core";
-import { Unfold } from "@/components/Unfold";
 import { Alert } from "@/components/Alert";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { confirmAction } from "@/lib/confirm";
-import { codeMessage } from "@/lib/errors";
 import { tableKeys, useStopImport, useTableImports, type TableImport } from "@/lib/tables";
 import { useNotify } from "../ui";
+import { NotKept } from "./NotKept";
 
 const REASONS = ["table_full", "table_gone", "stopped"] as const;
 
@@ -58,11 +57,9 @@ function Running({ of }: { of: TableImport }) {
 
 function Over({ of }: { of: TableImport }) {
   const t = useTranslations("tables.import");
-  const tc = useTranslations();
   const locale = useLocale();
   const forget = useStopImport();
   const notify = useNotify();
-  const [open, setOpen] = useState(false);
   const failed = of.status === "failed";
   const lost = of.skipped > 0 || of.emptied > 0;
   const reason = REASONS.find((r) => r === of.error_code) ?? "stopped";
@@ -85,28 +82,7 @@ function Over({ of }: { of: TableImport }) {
         {kept.length > 0 && (
           <p className="m-0">{new Intl.ListFormat(locale, { type: "unit" }).format(kept)}</p>
         )}
-        {of.notes.length > 0 && (
-          <Unfold size="compact-sm" closed="default" open={open} onToggle={() => setOpen(!open)}>
-            {open ? t("hideNotes") : t("showNotes")}
-          </Unfold>
-        )}
-        {open && (
-          <ul className="m-0 flex max-h-60 w-full list-none flex-col gap-1 overflow-y-auto p-0 text-xs">
-            {of.notes.map((n, i) => (
-              <li key={i} className="[overflow-wrap:anywhere]">
-                {n.column
-                  ? t("noteCell", { row: n.row, column: n.column, value: n.value ?? "•••" })
-                  : t("noteRow", { row: n.row })}{" "}
-                <span className="text-muted">{codeMessage(n.code, tc)}</span>
-              </li>
-            ))}
-            {of.skipped + of.emptied > of.notes.length && (
-              <li className="text-muted">
-                {t("moreNotes", { count: of.skipped + of.emptied - of.notes.length })}
-              </li>
-            )}
-          </ul>
-        )}
+        <NotKept of={of} />
       </div>
     </Alert>
   );
