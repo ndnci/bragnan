@@ -274,10 +274,12 @@ impl Here {
         matches!(held(&self.kept).stage, Stage::Installed { .. })
     }
 
-    /// Whether this is the address of the Bragnan that is on this computer.
+    /// Whether this is the address of the Bragnan that is on this computer, by its name or by its number.
     fn at(&self, base: &Url) -> bool {
-        let own = Url::parse(&address(held(&self.kept).port));
-        self.installed() && own.is_ok_and(|own| own.origin() == base.origin())
+        self.installed()
+            && base.scheme() == "http"
+            && matches!(base.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"))
+            && base.port_or_known_default() == Some(held(&self.kept).port)
     }
 
     fn is(&self, base: &Url, now: &Now) -> bool {
@@ -1075,6 +1077,7 @@ mod tests {
         // As the app finds it when it starts.
         let again = Here::new(folder.clone());
         assert!(again.is(&url("http://localhost:3001/"), &Now::Starting));
+        assert!(again.is(&url("http://127.0.0.1:3001"), &Now::Starting));
         for other in [
             "http://localhost:3000",
             "https://localhost:3001",
