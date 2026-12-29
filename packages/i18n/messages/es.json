@@ -2515,6 +2515,8 @@
       "nameHint": "Déjalo vacío para tomar el título de la respuesta.",
       "make": "Crear la app"
     },
+    "awaits": "{count, plural, one {Algo más abajo te espera} other {# cosas más abajo te esperan}}",
+    "goThere": "Ir allí",
     "none": "Esta solicitud no tiene respuesta.",
     "copy": {
       "label": "Copiar la respuesta",

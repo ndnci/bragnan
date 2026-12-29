@@ -2515,6 +2515,8 @@
       "nameHint": "留空则使用回答的标题。",
       "make": "制作应用"
     },
+    "awaits": "{count, plural, one {下方有东西在等你} other {下方有 # 样东西在等你}}",
+    "goThere": "前往那里",
     "none": "此请求没有答案。",
     "copy": {
       "label": "复制答案",

@@ -513,6 +513,54 @@ async fn the_answer_being_written_is_there_for_who_comes_back() {
     assert_eq!(kept, 0);
 }
 
+/// A request with more events than one reading holds is given whole at once: what remains was waited for as if it
+/// had not happened yet, and a request that was over seemed to be at work again.
+#[tokio::test]
+async fn a_long_request_is_given_whole_at_once() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let body = json!({ "text": "Summarize my week" });
+    let (_, _, created) = call(
+        &app,
+        json_req("POST", "/api/v1/runs", body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap(),
+    )
+    .await;
+    let run_id = created["run"]["id"].as_str().unwrap().to_string();
+    let id: uuid::Uuid = run_id.parse().unwrap();
+    bragnan_db::sqlx::query(
+        "WITH added AS (
+           INSERT INTO run_events (run_id, seq, tenant_id, type, payload)
+           SELECT r.id, r.last_seq + n, r.tenant_id, 'usage', '{}' FROM runs r, generate_series(1, 1200) n
+            WHERE r.id = $1)
+         UPDATE runs SET last_seq = last_seq + 1200 WHERE id = $1",
+    )
+    .bind(id)
+    .execute(db.system())
+    .await
+    .unwrap();
+    let req = Request::get(format!("/api/v1/runs/{run_id}/events/stream"))
+        .header(header::COOKIE, &cookie)
+        .body(Body::empty())
+        .unwrap();
+    let mut open = app.clone().oneshot(req).await.unwrap().into_body();
+    let read = tokio::time::timeout(
+        std::time::Duration::from_secs(8),
+        read_until(&mut open, r#"{"read":true}"#),
+    )
+    .await
+    .expect("nothing is waited for before the end of what happened");
+    assert!(
+        read.starts_with("event: past\ndata: {\"read\":false}"),
+        "{}",
+        &read[..80]
+    );
+    assert_eq!(read.matches("event: usage").count(), 1200);
+}
+
 #[tokio::test]
 async fn runs_conversations_and_event_stream() {
     let (app, db) = app().await;

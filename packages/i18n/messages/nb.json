@@ -2515,6 +2515,8 @@
       "nameHint": "La det stå tomt for å bruke tittelen på svaret.",
       "make": "Lag appen"
     },
+    "awaits": "{count, plural, one {Noe lenger ned venter på deg} other {# ting lenger ned venter på deg}}",
+    "goThere": "Gå dit",
     "none": "Denne forespørselen har ikke noe svar.",
     "copy": {
       "label": "Kopier svaret",

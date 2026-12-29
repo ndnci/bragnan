@@ -2515,6 +2515,8 @@
       "nameHint": "Yanıtın başlığını almak için boş bırakın.",
       "make": "Uygulamayı oluştur"
     },
+    "awaits": "{count, plural, one {Aşağıda sizi bir şey bekliyor} other {Aşağıda sizi # şey bekliyor}}",
+    "goThere": "Oraya gidin",
     "none": "Bu isteğin cevabı yok.",
     "copy": {
       "label": "Cevabı kopyala",
