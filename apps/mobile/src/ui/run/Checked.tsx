@@ -1,6 +1,6 @@
 /**
- * The check of an answer before it is given, as on the web (ADR-0237). While it works: the points, and which ones
- * hold so far. Once it is over: how many hold, unfolded with a touch, and what is still not right, never folded.
+ * The check of an answer before it is given, as on the web (ADR-0237). While it works: a line that says so, and
+ * unfolds what it is for and the points. Once it is over: how many hold, unfolded with a touch, and what is still not right, never folded.
  */
 import { useState } from "react";
 import { I18nManager, Pressable, StyleSheet, View } from "react-native";
@@ -9,7 +9,7 @@ import { broken, hasPoints, type Check, type CheckPoint } from "@bragnan/client/
 import { Text } from "@/ui/Text";
 import { Icon, type IconName } from "../icons";
 import { Notice } from "../kit";
-import { useTheme } from "../theme";
+import { overSky, useTheme } from "../theme";
 
 export function Checked({ check, done }: { check: Check | null; done: boolean }) {
   const t = useTranslations("shared.selfCheck");
@@ -18,12 +18,34 @@ export function Checked({ check, done }: { check: Check | null; done: boolean })
   if (!hasPoints(check)) return null;
   if (done) return <Result check={check} />;
   if (check.state === "listing" || check.state === "done") return null;
+  return <Progress state={check.state} points={check.points} />;
+}
+
+function Progress({ state, points }: { state: "writing" | "checking" | "correcting"; points: CheckPoint[] }) {
+  const t = useTranslations("shared.selfCheck");
+  const theme = useTheme();
+  const [open, setOpen] = useState(false);
   return (
     <View style={styles.whole}>
-      <Text accessibilityLiveRegion="polite" style={[styles.said, { color: theme.muted }]}>
-        {t(`doing.${check.state}`)}
-      </Text>
-      <Points points={check.points} />
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLiveRegion="polite"
+        onPress={() => setOpen(!open)}
+        style={[styles.head, overSky(theme)]}
+      >
+        <Icon name="shield" color={theme.muted} size={17} />
+        <Text style={[styles.said, styles.shrink, { color: theme.muted }]}>{t(`doing.${state}`)}</Text>
+        <View style={{ transform: [{ rotate: open ? "0deg" : I18nManager.isRTL ? "90deg" : "-90deg" }] }}>
+          <Icon name="down" color={theme.muted} size={16} />
+        </View>
+      </Pressable>
+      {open && (
+        <>
+          <Text style={[styles.about, overSky(theme), { color: theme.muted }]}>{t("about")}</Text>
+          <Points points={points} />
+        </>
+      )}
     </View>
   );
 }
@@ -49,7 +71,7 @@ function Result({ check }: { check: Check }) {
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         onPress={() => setOpen(!open)}
-        style={styles.head}
+        style={[styles.head, overSky(theme)]}
       >
         <Icon
           name={wrong.length > 0 ? "pointBroken" : "pointHolds"}
@@ -105,8 +127,16 @@ function Points({ points }: { points: CheckPoint[] }) {
 
 const styles = StyleSheet.create({
   whole: { gap: 6 },
-  head: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 6 },
+  head: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    minHeight: 44,
+    alignSelf: "flex-start",
+    paddingHorizontal: 12,
+  },
   said: { fontSize: 13.5, lineHeight: 18, fontWeight: "500" },
+  about: { fontSize: 13, lineHeight: 18, paddingHorizontal: 14, paddingVertical: 10, overflow: "hidden" },
   shrink: { flexShrink: 1 },
   points: {
     gap: 9,

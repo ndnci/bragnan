@@ -953,7 +953,15 @@ pub async fn messages(tx: &mut Tx, conversation_id: Uuid, limit: i64) -> Result<
     .await
     .map_err(db_err)?;
     rows.reverse();
-    Ok(rows)
+    Ok(rows.into_iter().map(readable).collect())
+}
+
+/// An answer kept before its views were put right when it is written.
+fn readable(mut message: Message) -> Message {
+    if message.role == "agent" {
+        message.content = bragnan_views::repaired(&message.content);
+    }
+    message
 }
 
 /// Which messages a request goes on from: those of its versions, and of what is filed beside them (ADR-0199).
@@ -2383,7 +2391,7 @@ pub async fn add_answer(
     content: &str,
     open: crate::advice::Ways,
 ) -> Result<Message, Error> {
-    let content = open.only(content);
+    let content = bragnan_views::repaired(&open.only(content));
     let mut tx = db.scoped(scope).await?;
     let content = match run.trigger == "automation" {
         true => crate::automation_care::answered(&mut tx, run.id, &content).await?,

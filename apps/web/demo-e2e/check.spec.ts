@@ -30,10 +30,16 @@ const BEFORE: Event[] = [
   check("correcting", WRONG, 1),
 ];
 
-test("the points show while the answer is checked, and no draft does", async ({ page }) => {
+test("a line says that the answer is checked, a press shows the points, and no draft shows", async ({
+  page,
+}) => {
   await ask(page, BEFORE, undefined, undefined, ON);
   const checked = page.getByTestId("checked");
-  await expect(checked).toContainText("Correcting what does not fit");
+  const head = checked.getByRole("button", { name: "Correcting its answer before you see it" });
+  await expect(head).toHaveAttribute("aria-expanded", "false");
+  await expect(checked.getByRole("listitem")).toHaveCount(0);
+  await head.click();
+  await expect(checked).toContainText("This is what Bragnan understood of your request.");
   const points = checked.getByRole("listitem");
   await expect(points).toHaveCount(2);
   await expect(points.nth(0)).toContainText("Ham is pork.");

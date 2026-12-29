@@ -1,8 +1,9 @@
 "use client";
 
-import { Button, TextInput } from "@mantine/core";
+import { Button, TextInput, UnstyledButton } from "@mantine/core";
 import {
   IconBulb,
+  IconChevronDown,
   IconCoins,
   IconFlag,
   IconMessageCircle,
@@ -12,7 +13,7 @@ import {
   IconTelescope,
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import {
   useBudgets,
   useConcludeRun,
@@ -25,6 +26,7 @@ import {
 import { useCan } from "@/lib/access";
 import { formatMoney, MICROS, toMicros } from "@bragnan/client/money";
 import { DURATIONS, formatMinutes } from "@bragnan/client/requestLimits";
+import { useFollowEnd } from "@/lib/followEnd";
 import { longLabel } from "@/lib/longLabel";
 import { ownLimit } from "@/lib/requestLimits";
 import { isTerminal, LIMIT_REASONS, type RunView } from "@/lib/runStream";
@@ -262,33 +264,63 @@ export function WentOn({ view }: { view: RunView }) {
   const { limits, phase } = view;
   if (!limits?.wentOn || !limits.wentOnMost || isTerminal(phase) || phase === "paused") return null;
   return (
-    <p className="m-0 flex w-full items-start gap-2 text-xs text-muted" data-testid="run-went-on">
+    <p
+      className="over-sky m-0 flex max-w-full items-start gap-2 self-start text-xs text-muted"
+      data-testid="run-went-on"
+    >
       <IconRepeat size={14} className="mt-px shrink-0" aria-hidden="true" />
       <span>{t("wentOn", { count: limits.wentOn, most: limits.wentOnMost })}</span>
     </p>
   );
 }
 
-/** What a request in deep research said of its progress, the latest last. */
+/**
+ * What a request in deep research said of its progress, the latest last. Folded once it is over: the answer needs
+ * the room.
+ */
 export function Reports({ view }: { view: RunView }) {
   const t = useTranslations("run.reports");
   const format = useFormatter();
+  const done = isTerminal(view.phase);
+  /** What the person last chose; without it, open while it works. */
+  const [chosen, setChosen] = useState<{ open: boolean; done: boolean } | null>(null);
+  const open = chosen?.done === done ? chosen.open : !done;
+  const id = useId();
+  const { ref, ends } = useFollowEnd(!done);
   if (view.reports.length === 0) return null;
   return (
-    <section aria-label={t("title")} className="w-full" data-testid="run-reports">
-      <h3 className="m-0 mb-1.5 text-xs font-semibold text-muted">{t("title")}</h3>
-      <ol className="m-0 flex list-none flex-col gap-1.5 p-0">
-        {view.reports.map((r) => (
-          <li key={`${r.at}-${r.text}`} className="flex gap-2 text-[13px] leading-snug">
-            <time dateTime={r.at} className="shrink-0 text-[11px] text-muted tabular-nums">
-              {format.dateTime(new Date(r.at), { timeStyle: "short" })}
-            </time>
-            <span className="whitespace-pre-wrap [overflow-wrap:anywhere]" dir="auto">
-              {r.text}
-            </span>
-          </li>
-        ))}
-      </ol>
+    <section
+      aria-label={t("title")}
+      className="work-log"
+      data-open={open || undefined}
+      data-shared=""
+      data-testid="run-reports"
+    >
+      <UnstyledButton
+        className="work-log-head"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setChosen({ open: !open, done })}
+      >
+        {t("title")}
+        <IconChevronDown size={15} stroke={1.8} aria-hidden="true" />
+      </UnstyledButton>
+      <div id={id} hidden={!open} className="work-log-body">
+        <div ref={ref} className="work-log-box" tabIndex={ends.above || ends.below ? 0 : undefined}>
+          <ol className="m-0 flex list-none flex-col gap-2 p-0">
+            {view.reports.map((r) => (
+              <li key={`${r.at}-${r.text}`} className="flex gap-2 text-[13px] leading-snug">
+                <time dateTime={r.at} className="shrink-0 text-[11px] text-muted tabular-nums">
+                  {format.dateTime(new Date(r.at), { timeStyle: "short" })}
+                </time>
+                <span className="whitespace-pre-wrap [overflow-wrap:anywhere]" dir="auto">
+                  {r.text}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </section>
   );
 }

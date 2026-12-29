@@ -102,7 +102,7 @@ import { Checked } from "@/ui/run/Checked";
 import { WorkLog } from "@/ui/run/WorkLog";
 import { Sheet } from "@/ui/Sheet";
 import { Bone, Waiting } from "@/ui/Skeleton";
-import { useTheme } from "@/ui/theme";
+import { overSky, useTheme } from "@/ui/theme";
 import { useVoiceChoices, VoiceFirst } from "@/ui/VoiceFirst";
 import { useToolName } from "@/ui/toolName";
 import { useVoice } from "@/voice";
@@ -932,13 +932,16 @@ export default function Chat() {
                       accessibilityRole="header"
                       textBreakStrategy="balanced"
                       lineBreakStrategyIOS="push-out"
-                      style={[styles.hello, { color: theme.text }]}
+                      style={[styles.hello, styles.over, overSky(theme), { color: theme.text }]}
                     >
                       {name ? t("hello", { name }) : ts("presence.greeting")}
                     </Text>
                   ) : me.isError ? (
                     <>
-                      <Text accessibilityRole="alert" style={[styles.away, { color: theme.text }]}>
+                      <Text
+                        accessibilityRole="alert"
+                        style={[styles.away, styles.over, overSky(theme), { color: theme.text }]}
+                      >
                         {me.error instanceof ApiError && me.error.status > 0
                           ? tc("error")
                           : tc("offline", { host: instance?.name ?? "" })}
@@ -1158,7 +1161,7 @@ export default function Chat() {
                   {turn.view.filed && (
                     <TopicNote runId={turn.runId} filed={turn.view.filed} onMoved={setHeld} />
                   )}
-                  {turn.view.phase === "cancelled" && <Note>{t("cancelled")}</Note>}
+                  {turn.view.phase === "cancelled" && <Note over>{t("cancelled")}</Note>}
                 </View>,
                 <View key={`${turn.runId}-end`} />,
               ])}
@@ -1240,7 +1243,7 @@ function Earlier({ failed, onAgain }: { failed: boolean; onAgain: () => void }) 
           <Button small kind="plain" label={t("again")} onPress={onAgain} />
         </>
       ) : (
-        <Note>{t("reading")}</Note>
+        <Note over>{t("reading")}</Note>
       )}
     </View>
   );
@@ -1285,6 +1288,7 @@ const styles = StyleSheet.create({
   rest: { alignItems: "center", gap: 14 },
   leave: { position: "absolute", end: 12, height: ASIDE.line, justifyContent: "center" },
   away: { fontSize: 17, lineHeight: 25, textAlign: "center" },
+  over: { paddingHorizontal: 16, paddingVertical: 6, overflow: "hidden" },
   hello: { fontSize: 27, lineHeight: 34, fontWeight: "600", letterSpacing: -0.6, textAlign: "center" },
   earlier: { alignItems: "center", gap: 8, paddingBottom: 14 },
   asked: { gap: 8, paddingBottom: 8 },
@@ -1340,7 +1344,7 @@ function AtLimit({ runId, limit }: { runId: string; limit: string }) {
     act(() => unwrap(api.PATCH("/api/v1/runs/{id}/limits", { params: { path: { id: runId } }, body })));
   return (
     <View style={{ gap: 8 }}>
-      <Note>{t.has(`why.${limit}`) ? t(`why.${limit}`) : t("why.max_steps")}</Note>
+      <Note over>{t.has(`why.${limit}`) ? t(`why.${limit}`) : t("why.max_steps")}</Note>
       <View style={styles.answers}>
         {!own && <Button small label={t("more")} disabled={busy} onPress={() => change({ more: true })} />}
         <Button
@@ -1360,7 +1364,7 @@ function AtLimit({ runId, limit }: { runId: string; limit: string }) {
           }
         />
       </View>
-      <Note>{t(limit === "cost_unknown" ? "hintCost" : own ? "hintOwn" : "hint")}</Note>
+      <Note over>{t(limit === "cost_unknown" ? "hintCost" : own ? "hintOwn" : "hint")}</Note>
       {!own && better && <HabitProposalCard proposal={better} onRaised={() => change({ more: true })} />}
       {failed && <Notice tone="danger">{tc("error")}</Notice>}
       <Sheet open={editing} title={t("change")} close={tp("close")} onClose={() => setEditing(false)}>

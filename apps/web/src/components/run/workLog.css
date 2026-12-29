@@ -11,6 +11,10 @@
 .work-log[data-open] {
   min-height: 130px;
 }
+/* What it shared on the way (RequestLimits.tsx): often one line. */
+.work-log[data-shared][data-open] {
+  min-height: 88px;
+}
 .work-log-body {
   display: flex;
   flex-direction: column;

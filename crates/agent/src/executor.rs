@@ -108,6 +108,10 @@ const MAX_CONTINUATIONS: usize = 6;
 const DEEP_OUTPUT_TOKENS: u32 = 32_768;
 const CONTINUE: &str = "[System notice] Your answer was cut by the length limit of one reply. Go on exactly \
 where it stopped, in the middle of a word if need be: repeat nothing, announce nothing.";
+/// Added to it when the cut is in the middle of a view: models go on in Markdown there, and the view is lost.
+const CONTINUE_VIEW: &str = "It was cut inside its block ```view:{name}, whose body is JSON: what you write now goes \
+on in that JSON, new lines in its texts written \\n. End its text, its lists and its objects, then the block with \
+a line ```, before anything that is not in it.";
 /// Said once to a model whose reply had not one word for the person: all of it went into thinking, or it
 /// stopped at once. Not every provider can turn thinking off, so it is asked in words as well.
 const ANSWER_NOW: &str = "[System notice] Your last reply was empty: nobody saw a word of it. Do not think at \
@@ -2034,6 +2038,14 @@ fn told_to_answer(mut messages: Vec<ChatMessage>) -> Vec<ChatMessage> {
     messages
 }
 
+/// What asks to go on with an answer that was cut there.
+fn go_on_from(before: &str) -> String {
+    match bragnan_views::left_open(before) {
+        Some(name) => format!("{CONTINUE} {}", CONTINUE_VIEW.replace("{name}", &name)),
+        None => CONTINUE.to_owned(),
+    }
+}
+
 /// The provider stopped because the reply reached its longest, in the words of each one.
 fn is_cut(finish_reason: Option<&str>) -> bool {
     matches!(
@@ -2875,7 +2887,10 @@ impl AgentLoop<'_> {
                 if self.has_draft() {
                     return Ok(LoopEnd::Answered(String::new()));
                 }
-                return self.stop(run, StopRule::Asked).await;
+                return Ok(match self.stop(run, StopRule::Asked).await? {
+                    LoopEnd::Answered(text) => LoopEnd::Answered(self.with_views_mended(run, &text).await?),
+                    end => end,
+                });
             }
 
             let limits = self.limits(&controls);
@@ -3017,7 +3032,7 @@ impl AgentLoop<'_> {
     /// The answer, its views that could not be drawn written again: asked once, of the same model,
     /// with those blocks alone. Whatever comes of it, there is an answer.
     async fn with_views_mended(&mut self, run: &Run, text: &str) -> Result<String, JobError> {
-        let (text, misnamed) = &self.with_known_apis(text).await;
+        let (text, misnamed) = &self.with_known_apis(&bragnan_views::repaired(text)).await;
         let mut wrong = bragnan_views::problems(text);
         wrong.extend(misnamed.iter().cloned());
         // What it shows of an API is read now: whoever opens the answer finds it there (ADR-0138).
@@ -3061,7 +3076,7 @@ impl AgentLoop<'_> {
         self.publish_deltas = true;
         Ok(match again? {
             Ok(turn) if !turn.cancelled => {
-                let mended = bragnan_views::mend(text, &wrong, &turn.text);
+                let mended = bragnan_views::mend(text, &wrong, &bragnan_views::repaired(&turn.text));
                 let (mended, _) = self.with_known_apis(&mended).await;
                 self.first_reading(run, &mended).await;
                 mended
@@ -4044,8 +4059,8 @@ impl AgentLoop<'_> {
                 if said && continued < MAX_CONTINUATIONS {
                     continued += 1;
                     messages.push(ChatMessage::text(Role::Assistant, text.clone()));
-                    messages.push(ChatMessage::text(Role::User, CONTINUE));
                     before.push_str(&text);
+                    messages.push(ChatMessage::text(Role::User, go_on_from(&before)));
                     kept = Some(ModelTurn {
                         text: before.clone(),
                         ..ModelTurn::default()

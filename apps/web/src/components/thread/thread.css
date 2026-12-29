@@ -134,6 +134,7 @@
   padding: 7px 14px;
   border: 1px solid var(--accent);
   border-radius: 18px;
+  background: var(--surface);
   color: var(--accent);
   font-size: 12.5px;
 }

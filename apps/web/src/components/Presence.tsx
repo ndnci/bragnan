@@ -735,7 +735,7 @@ export function Presence({ opening }: { opening?: string }) {
           <>
             <h1
               data-sky
-              className="m-0 mt-5 text-center text-[clamp(25px,4vw,36px)] font-medium tracking-[-1.35px] low:mt-0 low:text-[20px] low:tracking-[-0.5px]"
+              className="over-sky m-0 mt-5 text-center text-[clamp(25px,4vw,36px)] font-medium tracking-[-1.35px] low:mt-0 low:text-[20px] low:tracking-[-0.5px]"
             >
               {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
             </h1>

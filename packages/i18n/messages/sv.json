@@ -16474,9 +16474,9 @@
       "unavailable": "Kunde inte göras"
     },
     "doing": {
-      "writing": "Skriver ett första svar, med dessa punkter i åtanke",
-      "checking": "Kontrollerar svaret mot varje punkt",
-      "correcting": "Rättar det som inte stämmer"
+      "writing": "Kommer att kontrollera sitt svar innan du ser det",
+      "checking": "Kontrollerar sitt svar innan du ser det",
+      "correcting": "Rättar sitt svar innan du ser det"
     },
     "points": "Vad svaret måste respektera",
     "state": {
@@ -16488,7 +16488,8 @@
     "corrected": "rättat {count, plural, one {en gång} other {# gånger}}",
     "broken": "{count, plural, one {En punkt är fortfarande inte rätt} other {# punkter är fortfarande inte rätt}}",
     "quote": "I svaret: ”{quote}”",
-    "unavailable": "Detta svar kunde inte kontrolleras innan det gavs."
+    "unavailable": "Detta svar kunde inte kontrolleras innan det gavs.",
+    "about": "Det här är vad Bragnan förstod av din förfrågan. Den skriver ett utkast, jämför det med varje punkt och rättar det som inte stämmer. Sedan ser du ett svar som redan är kontrollerat. Du valde detta med ”Kontrollera innan du svarar”."
   },
   "dislike": {
     "label": "Jag gillar inte detta svar",

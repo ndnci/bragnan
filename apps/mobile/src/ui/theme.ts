@@ -52,6 +52,11 @@ export function mix(color: string, into: string, much: number): string {
   return `#${[1, 3, 5].map((at) => one(at).toString(16).padStart(2, "0")).join("")}`;
 }
 
+/** Under words that stand on the sky of the conversation: a sphere passing behind never hides them. */
+export function overSky(theme: Theme) {
+  return { backgroundColor: `${theme.surface}d6`, borderRadius: 16 };
+}
+
 export function useTheme(): Theme {
   return useColorScheme() === "dark" ? dark : light;
 }

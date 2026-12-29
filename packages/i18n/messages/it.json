@@ -16474,9 +16474,9 @@
       "unavailable": "Non è stato possibile farlo"
     },
     "doing": {
-      "writing": "Scrive una prima risposta, tenendo presenti questi punti",
-      "checking": "Controlla la risposta rispetto a ogni punto",
-      "correcting": "Corregge ciò che non corrisponde"
+      "writing": "Controllerà la sua risposta prima che tu la veda",
+      "checking": "Sta controllando la sua risposta prima che tu la veda",
+      "correcting": "Sta correggendo la sua risposta prima che tu la veda"
     },
     "points": "Cosa deve rispettare la risposta",
     "state": {
@@ -16488,7 +16488,8 @@
     "corrected": "corretta {count, plural, one {una volta} other {# volte}}",
     "broken": "{count, plural, one {Un punto non è ancora corretto} other {# punti non sono ancora corretti}}",
     "quote": "Nella risposta: «{quote}»",
-    "unavailable": "Non è stato possibile controllare questa risposta prima di darla."
+    "unavailable": "Non è stato possibile controllare questa risposta prima di darla.",
+    "about": "Questo è ciò che Bragnan ha capito della tua richiesta. Scrive una bozza, la confronta con ogni punto e corregge ciò che non corrisponde. Poi vedi una sola risposta, già controllata. Hai scelto questa opzione con «Controlla prima di rispondere»."
   },
   "dislike": {
     "label": "Non mi piace questa risposta",

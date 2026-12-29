@@ -33,6 +33,18 @@ its Conventional Commits.
 - **When the microphone does not open, or nothing is understood, Bragnan says so** and offers to start again, with what you had already said.
   It used to wait without a word. What you said is also kept when you leave the app, when a call comes, or when the browser never says that it ended.
 
+### Answers and a home screen that can be read
+- **Fixed:** the tabs, cards or pictures of a long answer could show as code (`view:tabs`, brackets and quotes), most of all when you asked Bragnan to give
+  what it had. Bragnan now puts right by itself what was written wrong, without your model, and what no longer fits in tabs is shown as text and tables.
+  Answers you already have are repaired too when you open them.
+- **Fixed:** on the home screen, the name of the topic, the steps of a request, what it shared on the way and a few buttons had nothing behind them: a sphere
+  going by made them unreadable. Everything written there now has a background, in light and dark, on a phone, on a
+  computer and in the phone app.
+- **Fixed:** about twenty names and sentences began without their capital letter in nine languages, such as "e-mail" in the French morning brief.
+- **Check before answering says what it is doing**: one line, "Checking its answer before you see it", instead of a list of points that nobody could place.
+  Press it to read what it is for and what Bragnan understood of your request.
+- **What a request shared on the way folds away once it is over**, under its name, as its work does: the answer has the room.
+
 ### The phone app works like the web app
 - **One button with its choices instead of a wall of buttons.** Allowing an action, sending a message another way, copying an answer or proposing a
   change use the same drop-downs, icons and quiet refusals as Bragnan in a browser on a phone.
