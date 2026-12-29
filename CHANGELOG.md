@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.25.0 — 2026-12-29
+
 ### Better answers
 - **Bragnan can check its answer before it gives it.** For a request with many conditions, such as a menu for a month without pork, choose **Check before
   answering** in the **+** beside your message. It writes down what you asked for in a few points, goes over its answer point by point, and corrects what does not
