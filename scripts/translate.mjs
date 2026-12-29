@@ -31,6 +31,7 @@ const CATALOGS = {
 };
 const WORDING = JSON.parse(readFileSync(join(ROOT, "packages/i18n/wording.json"), "utf8"));
 /** What the texts of a catalog are, when their keys and their English do not say it. */
+// cspell:ignore lue tâches consultées
 const ABOUT = {
   steps:
     "Each text is one line in the log of a request: what the assistant just did, or how it went. Nobody is named: never " +
