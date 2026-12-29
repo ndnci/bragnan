@@ -2,7 +2,7 @@
 
 - Status: Accepted (2026-12-29)
 - Extends: [ADR-0233](0233-an-import-that-takes-care.md) (Bragnan looks at an import, says what will not work, finishes the work)
-- Uses: [ADR-0091](0091-the-assistant-asks-for-a-feature.md), [ADR-0097](0097-modes.md)
+- Uses: [ADR-0091](0091-features-on-request.md), [ADR-0097](0097-modes.md)
 
 ## Context
 
