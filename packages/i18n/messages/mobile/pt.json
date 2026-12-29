@@ -28,6 +28,9 @@
     "fingerprintTitle": "Compare a chave da instância",
     "fingerprintBody": "Deve corresponder à chave que a sua instância mostra ao lado do código. Se não corresponder, outra pessoa está a responder: não continue.",
     "confirm": "Corresponde, emparelhar",
+    "linkTitle": "Ligar este telefone a este endereço?",
+    "linkBody": "Uma hiperligação pede-o. Aceite apenas se acabou de criar este código no seu próprio Bragnan: o que escrever na aplicação irá para este endereço.",
+    "linkConfirm": "Ligar este telefone",
     "pairing": "A emparelhar…",
     "cameraDenied": "Permita o acesso à câmara para ler o código ou cole a ligação.",
     "errors": {

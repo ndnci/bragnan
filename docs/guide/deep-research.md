@@ -14,6 +14,8 @@ While it is on, the request:
 - may work much longer: more turns, more actions, more tokens and more helpers (the limits below);
 - sends its helpers side by side, a few at once, instead of one after the other;
 - tells you how it is going now and then, in the app and in the [chat app](chat-apps.md) the request came from;
+- aims for a whole answer in about fifteen minutes, and goes beyond only for what would change it;
+- gives each helper eight minutes at most: it then gives what it has, so that one slow part does not hold up the others;
 - takes notes of its older work when it grows long, so that the model keeps what it found and your
   instructions stay word for word.
 
@@ -79,6 +81,11 @@ you which limit it reached. A notification and the inbox say so too. You then ch
 A request started by an automation or from a chat app ends at a limit with a summary of what it did, as
 nobody is there to answer. The limits of your role and the budgets of the instance always end a request:
 nobody can raise them from the request. When you let requests go on by themselves, these ones do too before they end.
+
+### Going on afterwards
+
+When a long request was stopped or reached a limit, write **Continue** in the same conversation, or ask for what is already done. The
+new request knows the plan, the notes and what each helper found: nothing is searched or paid twice.
 
 ## The limits of the instance
 

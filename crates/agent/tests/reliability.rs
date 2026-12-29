@@ -1151,6 +1151,69 @@ fn one_tells_the_other(times: usize, told: Option<Arc<AtomicBool>>) -> Script {
     })
 }
 
+/// Two helpers read their part, then the request goes on without an end. The one after says what it was told.
+fn long_then_continued() -> Script {
+    Box::new(|_, request: &Value| {
+        let (said, done) = (request.to_string(), results(request));
+        if helper(request) {
+            return Say(match said.contains("Read alpha") {
+                true => "Alpha opens in May.",
+                false => "Beta is closed.",
+            });
+        }
+        if said.contains("Go on with it") {
+            let id = said
+                .split("The dates (done, id ")
+                .nth(1)
+                .map(|s| s[..36].to_owned());
+            return match (done, id) {
+                (0, Some(id)) => Call("earlier_work", json!({ "id": id })),
+                (0, None) => Say("Nothing was handed over."),
+                _ => Say("Alpha opens in May, and Beta is closed."),
+            };
+        }
+        match done {
+            0 => Calls(vec![
+                ("delegate", json!({ "title": "The dates", "task": "Read alpha" })),
+                ("delegate", json!({ "title": "The hotels", "task": "Read beta" })),
+            ]),
+            _ => Call("get_current_time", json!({ "n": done })),
+        }
+    })
+}
+
+#[tokio::test]
+async fn a_request_goes_on_from_the_work_that_was_left() {
+    let w = world(vec![("m", long_then_continued())]).await;
+    w.provider("m").await;
+    let first = w.run("Compare Alpha and Beta", FIVE).await;
+    assert!(first.stop_reason.is_some(), "{first:?}");
+
+    let job = w.follow(first.conversation_id, "Go on with it").await;
+    w.execute(&job, FIVE, &CancellationToken::new()).await;
+    let after = w.get(job.run_id).await;
+    assert_eq!(w.answer(&after).await, "Alpha opens in May, and Beta is closed.");
+    let last = w.models.request("m", w.models.hits("m") - 1);
+    for part in [
+        "Compare Alpha and Beta",
+        "Beta is closed.",
+        "Page 1 of 1 of this earlier work",
+    ] {
+        assert!(last.contains(part), "{part}: {last}");
+    }
+
+    // Another topic is told nothing.
+    let start = runs::StartRun {
+        text: "Go on with it".into(),
+        new_topic: true,
+        ..Default::default()
+    };
+    let other = runs::start(&w.db, w.me, start).await.unwrap().0;
+    assert_ne!(other.conversation_id, first.conversation_id);
+    let other = w.again(&other, FIVE).await;
+    assert_eq!(w.answer(&other).await, "Nothing was handed over.");
+}
+
 impl World {
     /// The last request of the helper whose task holds these words.
     fn helper_read(&self, task: &str) -> Value {

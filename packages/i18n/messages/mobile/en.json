@@ -28,6 +28,9 @@
     "fingerprintTitle": "Compare the instance key",
     "fingerprintBody": "It must match the key your instance shows next to the code. If it does not, someone else is answering: do not continue.",
     "confirm": "It matches, pair",
+    "linkTitle": "Connect this phone to this address?",
+    "linkBody": "A link asks for it. Accept only if you have just made this code in your own Bragnan: what you write in the app will go to this address.",
+    "linkConfirm": "Connect this phone",
     "pairing": "Pairing…",
     "cameraDenied": "Allow the camera to scan the code, or paste the link instead.",
     "errors": {

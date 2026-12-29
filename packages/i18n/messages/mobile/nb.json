@@ -28,6 +28,9 @@
     "fingerprintTitle": "Sammenlign instansnøkkelen",
     "fingerprintBody": "Den må samsvare med nøkkelen instansen din viser ved siden av koden. Hvis den ikke gjør det, svarer noen andre: ikke fortsett.",
     "confirm": "Den stemmer, koble til",
+    "linkTitle": "Vil du koble denne telefonen til denne adressen?",
+    "linkBody": "En lenke ber om det. Godta bare hvis du nettopp har laget denne koden i din egen Bragnan: det du skriver i appen, vil gå til denne adressen.",
+    "linkConfirm": "Koble til denne telefonen",
     "pairing": "Kobler til…",
     "cameraDenied": "Tillat kameraet for å skanne koden, eller lim inn lenken i stedet.",
     "errors": {
