@@ -20,7 +20,7 @@ import {
 import { REPORTS } from "@/report/where";
 import { Text } from "@/ui/Text";
 import { Icon } from "../icons";
-import { Button, Field, Label, Note, Notice, Toggle } from "../kit";
+import { Actions, Button, Field, Label, Note, Notice, Toggle } from "../kit";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
 
@@ -81,16 +81,18 @@ function Form({ to, text }: { to: string; text: string }) {
           <Said label={t("language")}>{shown.language}</Said>
         </ScrollView>
         {(outcome === "many" || outcome === "failed") && <Notice tone="danger">{t(outcome)}</Notice>}
-        <Button label={t("send")} busy={outcome === "sending"} onPress={() => void send(shown)} />
-        <Button
-          kind="plain"
-          label={t("change")}
-          disabled={outcome === "sending"}
-          onPress={() => {
-            setOutcome(null);
-            setShown(null);
-          }}
-        />
+        <Actions end>
+          <Button
+            kind="neutral"
+            label={t("change")}
+            disabled={outcome === "sending"}
+            onPress={() => {
+              setOutcome(null);
+              setShown(null);
+            }}
+          />
+          <Button label={t("send")} busy={outcome === "sending"} onPress={() => void send(shown)} />
+        </Actions>
       </>
     );
   return (
@@ -132,23 +134,25 @@ function Form({ to, text }: { to: string; text: string }) {
           <Toggle label={t("withAnswer")} value={whole} onChange={setWhole} />
         </View>
       </ScrollView>
-      <Button
-        label={t("see")}
-        disabled={!reason}
-        onPress={() =>
-          reason &&
-          setShown(
-            reportOf({
-              reason,
-              comment,
-              answer: whole ? text : null,
-              appVersion: Constants.expoConfig?.version ?? "0.0.0",
-              system: systemOf(Platform.OS, VERSION),
-              language: locale.slice(0, 2),
-            }),
-          )
-        }
-      />
+      <Actions end>
+        <Button
+          label={t("see")}
+          disabled={!reason}
+          onPress={() =>
+            reason &&
+            setShown(
+              reportOf({
+                reason,
+                comment,
+                answer: whole ? text : null,
+                appVersion: Constants.expoConfig?.version ?? "0.0.0",
+                system: systemOf(Platform.OS, VERSION),
+                language: locale.slice(0, 2),
+              }),
+            )
+          }
+        />
+      </Actions>
     </>
   );
 }

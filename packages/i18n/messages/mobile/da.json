@@ -323,52 +323,21 @@
     "notReached": "Det kunne ikke forbindes. Siden forklarer hvorfor."
   },
   "approval": {
-    "title": "Tillad: {title}?",
-    "allow": "Tillad",
-    "deny": "Afvis",
-    "critical": "Kritiske handlinger spørger hver gang.",
     "status": {
       "approved": "Tilladt",
       "denied": "Afvist",
       "expired": "Udløbet",
       "pending": "Venter"
-    },
-    "titleSeveral": "Tillad: {title}? (×{count})",
-    "allowAll": "Tillad disse",
-    "request": "Indtil denne anmodning slutter",
-    "hour": "I en time",
-    "always": "Altid",
-    "anyAddress": "De andre valg handler om enhver adresse, uanset webstedet.",
-    "sameAction": "De andre valg handler om hver gang den vil gøre dette.",
-    "whatever": "Alt, uanset handlingen",
-    "whateverAbout": "Den spørger stadig, før den betaler, bruger en hemmelighed fra din boks, sletter noget for altid eller handler på din computer, og for de få handlinger, hvor den altid spørger.",
-    "noDoubt": "Med de andre valg er der ingen ekstra kontrol, før det gør dette igen. Det spørger stadig, før en hemmelighed forlader systemet, eller efter en tekst lavet for at styre det.",
-    "oneByOne": "Én ad gangen",
-    "denyAll": "Afvis disse",
-    "everything": "Alt med {service}",
-    "everythingAbout": "Enhver handling af {service}, selv en der ikke kan fortrydes. “Altid” udelader dem, som tjenesten siger ødelægger noget.",
-    "everythingDestroys": "Enhver handling af {service}. Ikke “altid”: tjenesten siger, at denne ødelægger noget. Tillad den for sig selv, ovenfor."
+    }
   },
   "inbox": {
     "approvals": "Venter på dit svar",
     "proposals": "Spurgt af folk",
-    "notifications": "Notifikationer",
     "empty": "Intet nyt.",
     "markAll": "Markér alle som læst",
     "openUnread": "{name}, {count, plural, =0 {intet nyt} one {# ulæst} other {# ulæste}}",
     "unreadItem": "Ulæst: {title}",
     "markOneHint": "Markér denne besked som læst",
-    "markRead": "Markér dette emne som læst",
-    "themes": {
-      "approvals": "Venter på dig",
-      "reminders": "Påmindelser",
-      "tasks": "Opgaver",
-      "people": "Personer",
-      "files": "Filer",
-      "apps": "Apps",
-      "system": "Administration",
-      "general": "Andet"
-    },
     "delivery": {
       "label": "Hvordan disse beskeder når dig",
       "immediate": "Med det samme",
@@ -377,9 +346,7 @@
       "digestAt": "Daglig opsummering kl. {hour}",
       "immediateInfo": "Hver besked ankommer, som den kommer, på denne telefon og også i dine chats. Stille timer gælder stadig.",
       "digestInfo": "Én besked om dagen kl. {hour} med alt nyt, i stedet for én pr. hændelse.",
-      "silentInfo": "Kun i denne indbakke: ingen notifikation på denne telefon, dine chats eller e-mail.",
-      "earlier": "En time tidligere",
-      "later": "En time senere"
+      "silentInfo": "Kun i denne indbakke: ingen notifikation på denne telefon, dine chats eller e-mail."
     },
     "again": {
       "next": "Påmindelse {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Tilføj en opgave",
     "placeholder": "Køb brød",
-    "empty": "Ingen opgave at gøre.",
     "due": "Forfalder {date}",
     "complete": "Markér {title} som udført",
     "reopen": "Markér {title} som ikke udført",
-    "showDone": "Vis udførte opgaver",
-    "hideDone": "Skjul udførte opgaver",
     "repeats": {
       "daily": "Hver dag",
       "weekdays": "Mandag til fredag",
@@ -413,7 +377,6 @@
     "root": "Filer",
     "open": "Åbn {name}",
     "size": "{size} · {date}",
-    "edit": "Rediger",
     "editNamed": "Rediger {name}",
     "notesNamed": "Kommentarer og links til {name}",
     "textOf": "Tekst af {name}",

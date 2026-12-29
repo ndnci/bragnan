@@ -195,6 +195,38 @@
       "installed": "Installed apps"
     },
     "approval": {
+      "title": "Allow: {action}?",
+      "titleSeveral": "Allow: {action}? (×{count})",
+      "approve": "Allow",
+      "deny": "Refuse",
+      "oneByOne": "Answer one by one",
+      "together": "Answer all at once ({count})",
+      "risk": {
+        "low": "Low risk",
+        "sensitive": "Sensitive",
+        "critical": "Critical"
+      },
+      "everyTime": "Critical actions ask every time.",
+      "longer": {
+        "label": "For longer",
+        "once": "This time",
+        "these": "These ones",
+        "onceAbout": "It asks again next time.",
+        "request": "Until this request ends",
+        "hour": "For an hour",
+        "always": "Always",
+        "anyAddress": "Any address, whatever the site.",
+        "sameAction": "Every time it wants to do this: {action}.",
+        "noDoubt": "No second look before this: {action}.",
+        "noDoubtAbout": "Bragnan still asks before a secret leaves, or after a text made to steer it.",
+        "alwaysAbout": "You can take it back in My Bragnan, under Permissions.",
+        "whatever": "Everything, whatever the action",
+        "whateverAbout": "It still asks before it pays, uses a secret of your vault, deletes something for good or acts on your computer, and for the few actions that always ask. An administrator can allow everything permanently in Administration, Autonomy.",
+        "everything": "Everything with {service}",
+        "everythingAbout": "Every action of {service}, even one that cannot be undone.",
+        "everythingAlways": "Every action of {service}, except those it says destroy something. You can take it back in My Bragnan, under Permissions.",
+        "everythingDestroys": "Not from here: the service says that this action destroys something. Allow it by itself, above."
+      },
       "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
       "unknownAddress": "Asked because this request read content from outside, and nobody gave it this address: neither you, nor what it read. An address can carry data out.",
       "why": {
@@ -360,6 +392,111 @@
       "approvals": "{count, plural, one {An action is waiting for your answer.} other {# actions are waiting for your answer.}}"
     },
     "hologram": "What Bragnan is doing: {action}",
+    "tasks": {
+      "place": "Show",
+      "places": {
+        "all": "All tasks",
+        "inbox": "Inbox"
+      },
+      "search": "Search",
+      "showDone": "Show finished and cancelled tasks",
+      "noResults": "No task matches your search.",
+      "empty": "No tasks here. Add one above or ask Bragnan.",
+      "overdue": "Overdue since {date}",
+      "priorities": {
+        "0": "No priority",
+        "1": "Low",
+        "2": "Medium",
+        "3": "High",
+        "4": "Urgent"
+      },
+      "blocked": "Waiting",
+      "blockedInfo": "Another task has to be done first. Open this one to see which.",
+      "subtasksDone": "{done}/{total} subtasks",
+      "byAgent": "Added by Bragnan",
+      "hasReminder": "You have a reminder",
+      "assignedToAgent": "For Bragnan",
+      "states": {
+        "marked": "For Bragnan",
+        "waiting": "Bragnan will do it",
+        "working": "Bragnan is on it",
+        "asking": "Needs your answer",
+        "review": "To read",
+        "failed": "Not finished",
+        "stopped": "Stopped"
+      }
+    },
+    "inbox": {
+      "delete": "Remove this notification",
+      "markRead": "Mark read",
+      "alert": "Alert",
+      "themes": {
+        "approvals": "Waiting for you",
+        "reminders": "Reminders",
+        "tasks": "Tasks",
+        "people": "People",
+        "files": "Files",
+        "apps": "Apps",
+        "github": "GitHub",
+        "system": "Administration",
+        "general": "Other"
+      },
+      "hour": "Time of the digest",
+      "reminders": {
+        "coming": "Coming reminders",
+        "none": "No coming reminder.",
+        "delete": "Cancel this reminder",
+        "deleteNamed": "Cancel the reminder {text}",
+        "deleteConfirm": "Cancel the reminder “{text}”?",
+        "repeats": {
+          "never": "Once",
+          "daily": "Every day",
+          "weekdays": "Every weekday",
+          "weekly": "Every week",
+          "monthly": "Every month"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "More for {name}",
+      "search": "Search by name",
+      "noMatch": "No file matches this search.",
+      "emptyFavorites": "No favorites yet. Star a file to find it here.",
+      "emptyTrash": "The trash is empty.",
+      "byAgent": "By Bragnan",
+      "deletedOn": "Deleted {date}",
+      "newFolder": "New folder",
+      "folderName": "Folder name",
+      "create": "Create",
+      "favoriteNamed": "Add {name} to favorites",
+      "unfavoriteNamed": "Remove {name} from favorites",
+      "trashNamed": "Move {name} to the trash",
+      "trashed": "Moved to the trash",
+      "restoreNamed": "Restore {name}",
+      "views": {
+        "label": "Show",
+        "all": "All files",
+        "favorites": "Favorites",
+        "trash": "Trash",
+        "sorting": "Sorting",
+        "sortingCount": "Sorting ({count})"
+      },
+      "scan": {
+        "infected": "Quarantined",
+        "pending": "Scanning",
+        "quarantined": "A malware scan flagged this file ({detail}). It cannot be opened, downloaded or shared."
+      },
+      "scanInfo": {
+        "infected": "A malware scan flagged this file: it cannot be opened, downloaded or shared.",
+        "pending": "The file is being checked for malware."
+      },
+      "path": "Folder path"
+    },
+    "memory": {
+      "confirmed": "Confirmed",
+      "inferred": "Inferred",
+      "hypothesis": "Guess"
+    },
     "habits": {
       "title": "Bragnan can spare you this",
       "approval": "{count, plural, one {You approved “{name}” in {count} request lately, and never refused it. Allow it without being asked?} other {You approved “{name}” in {count} requests lately, and never refused it. Allow it without being asked?}}",
@@ -494,6 +631,8 @@
       "text": "Copy the answer",
       "asked": "Copy your request",
       "picture": "Copy as a picture",
+      "save": "Save as a picture",
+      "more": "Other ways to copy",
       "copied": "Copied.",
       "failed": "Could not copy. Select the text and copy it by hand.",
       "copy": "Copy",
@@ -737,6 +876,8 @@
       "researchHint": "Much more room: more steps, more sources, helpers side by side.",
       "researchOff": "Your role does not include deep research.",
       "budget": "Budget of this request…",
+      "sendMore": "Other ways to send",
+      "sendApart": "Send as a new topic",
       "attachments": {
         "list": "Attachments",
         "numberHint": "File {n}. Write “file {n}” in your message to talk about this one.",
@@ -771,6 +912,10 @@
         "elapsed": "Time spent listening",
         "nothing": "Nothing was heard. Check the microphone and try again."
       }
+    },
+    "privately": {
+      "with_memory": "Send privately, with what Bragnan knows of you",
+      "blank": "Send privately, without anything about you"
     },
     "limits": {
       "title": "Budget of this request",
@@ -2287,6 +2432,38 @@
       "installed": "Apps installées"
     },
     "approval": {
+      "title": "Autoriser : {action} ?",
+      "titleSeveral": "Autoriser : {action} ? (×{count})",
+      "approve": "Autoriser",
+      "deny": "Refuser",
+      "oneByOne": "Répondre un par un",
+      "together": "Répondre à tous en une fois ({count})",
+      "risk": {
+        "low": "Risque faible",
+        "sensitive": "Sensible",
+        "critical": "Critique"
+      },
+      "everyTime": "Les actions critiques demandent à chaque fois.",
+      "longer": {
+        "label": "Autoriser pour plus longtemps",
+        "once": "Cette fois",
+        "these": "Celles-ci",
+        "onceAbout": "Il redemande la prochaine fois.",
+        "request": "Jusqu’à la fin de cette demande",
+        "hour": "Pour une heure",
+        "always": "Toujours",
+        "anyAddress": "N’importe quelle adresse, quel que soit le site.",
+        "sameAction": "Chaque fois qu’il veut faire ceci : {action}.",
+        "noDoubt": "Aucune vérification supplémentaire avant ceci : {action}.",
+        "noDoubtAbout": "Bragnan demande tout de même avant qu’un secret ne soit divulgué, ou après un texte conçu pour l’orienter.",
+        "alwaysAbout": "Vous pouvez le reprendre dans Mon Bragnan, sous Permissions.",
+        "whatever": "Tout, quelle que soit l’action",
+        "whateverAbout": "Il demande toujours avant de payer, d’utiliser un secret de votre coffre, de supprimer définitivement quelque chose ou d’agir sur votre ordinateur, ainsi que pour les quelques actions qui demandent toujours confirmation. Un administrateur peut tout autoriser de façon permanente dans Administration, Autonomie.",
+        "everything": "Tout avec {service}",
+        "everythingAbout": "Toutes les actions de {service}, même celles qu’on ne peut pas annuler.",
+        "everythingAlways": "Toutes les actions de {service}, sauf celles qu’il déclare destructrices. Vous pouvez revenir dessus dans Mon Bragnan, sous Permissions.",
+        "everythingDestroys": "Pas depuis ici : le service déclare que cette action détruit quelque chose. Autorisez-la seule, ci-dessus."
+      },
       "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
       "unknownAddress": "Demandé parce que cette demande a lu du contenu provenant de l’extérieur, et personne ne lui a donné cette adresse : ni vous, ni ce qu’elle a lu. Une adresse peut transporter des données vers l’extérieur.",
       "why": {
@@ -2452,6 +2629,111 @@
       "approvals": "{count, plural, one {Une action attend votre réponse.} other {# actions attendent votre réponse.}}"
     },
     "hologram": "Ce que fait Bragnan : {action}",
+    "tasks": {
+      "place": "Afficher",
+      "places": {
+        "all": "Toutes les tâches",
+        "inbox": "Boîte de réception"
+      },
+      "search": "Rechercher",
+      "showDone": "Afficher les tâches terminées et annulées",
+      "noResults": "Aucune tâche ne correspond à votre recherche.",
+      "empty": "Aucune tâche ici. Ajoutez-en une ci-dessus ou demandez à Bragnan.",
+      "overdue": "En retard depuis {date}",
+      "priorities": {
+        "0": "Sans priorité",
+        "1": "Basse",
+        "2": "Moyenne",
+        "3": "Haute",
+        "4": "Urgente"
+      },
+      "blocked": "En attente",
+      "blockedInfo": "Une autre tâche doit être terminée avant. Ouvrez celle-ci pour voir laquelle.",
+      "subtasksDone": "{done}/{total} sous-tâches",
+      "byAgent": "Ajoutée par Bragnan",
+      "hasReminder": "Vous avez un rappel",
+      "assignedToAgent": "Pour Bragnan",
+      "states": {
+        "marked": "Pour Bragnan",
+        "waiting": "Bragnan va le faire",
+        "working": "Bragnan s’en occupe",
+        "asking": "Nécessite votre réponse",
+        "review": "À lire",
+        "failed": "Non terminé",
+        "stopped": "Arrêté"
+      }
+    },
+    "inbox": {
+      "delete": "Retirer cette notification",
+      "markRead": "Marquer comme lu",
+      "alert": "Alerte",
+      "themes": {
+        "approvals": "En attente de vous",
+        "reminders": "Rappels",
+        "tasks": "Tâches",
+        "people": "Personnes",
+        "files": "Fichiers",
+        "apps": "Apps",
+        "github": "GitHub",
+        "system": "Administration",
+        "general": "Autre"
+      },
+      "hour": "Heure du résumé",
+      "reminders": {
+        "coming": "Rappels à venir",
+        "none": "Aucun rappel à venir.",
+        "delete": "Annuler ce rappel",
+        "deleteNamed": "Annuler le rappel {text}",
+        "deleteConfirm": "Annuler le rappel « {text} » ?",
+        "repeats": {
+          "never": "Une seule fois",
+          "daily": "Tous les jours",
+          "weekdays": "Du lundi au vendredi",
+          "weekly": "Toutes les semaines",
+          "monthly": "Tous les mois"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Plus pour {name}",
+      "search": "Rechercher par nom",
+      "noMatch": "Aucun fichier ne correspond à cette recherche.",
+      "emptyFavorites": "Aucun favori pour l’instant. Ajoutez une étoile à un fichier pour le retrouver ici.",
+      "emptyTrash": "La corbeille est vide.",
+      "byAgent": "Par Bragnan",
+      "deletedOn": "Supprimé le {date}",
+      "newFolder": "Nouveau dossier",
+      "folderName": "Nom du dossier",
+      "create": "Créer",
+      "favoriteNamed": "Ajouter {name} aux favoris",
+      "unfavoriteNamed": "Retirer {name} des favoris",
+      "trashNamed": "Mettre {name} à la corbeille",
+      "trashed": "Placé dans la corbeille",
+      "restoreNamed": "Restaurer {name}",
+      "views": {
+        "label": "Afficher",
+        "all": "Tous les fichiers",
+        "favorites": "Favoris",
+        "trash": "Corbeille",
+        "sorting": "Rangement",
+        "sortingCount": "Rangement ({count})"
+      },
+      "scan": {
+        "infected": "En quarantaine",
+        "pending": "Analyse en cours",
+        "quarantined": "Une analyse antivirus a signalé ce fichier ({detail}). Il ne peut être ni ouvert, ni téléchargé, ni partagé."
+      },
+      "scanInfo": {
+        "infected": "Une analyse antivirus a signalé ce fichier : impossible de l’ouvrir, de le télécharger ou de le partager.",
+        "pending": "Le fichier passe une analyse antivirus."
+      },
+      "path": "Chemin du dossier"
+    },
+    "memory": {
+      "confirmed": "Confirmé",
+      "inferred": "Déduit",
+      "hypothesis": "Supposition"
+    },
     "habits": {
       "title": "Bragnan peut vous épargner cela",
       "approval": "{count, plural, one {Vous avez approuvé « {name} » dans {count} demande récemment, sans jamais refuser. L’autoriser sans vous demander ?} other {Vous avez approuvé « {name} » dans {count} demandes récemment, sans jamais refuser. L’autoriser sans vous demander ?}}",
@@ -2586,6 +2868,8 @@
       "text": "Copier la réponse",
       "asked": "Copier votre demande",
       "picture": "Copier en image",
+      "save": "Enregistrer en image",
+      "more": "Autres moyens de copier",
       "copied": "Copié.",
       "failed": "Impossible de copier. Sélectionnez le texte et copiez-le vous-même.",
       "copy": "Copier",
@@ -2829,6 +3113,8 @@
       "researchHint": "Beaucoup plus de place : plus d’étapes, plus de sources, des assistants côte à côte.",
       "researchOff": "Votre rôle n’inclut pas la recherche approfondie.",
       "budget": "Budget de cette demande…",
+      "sendMore": "Autres façons d’envoyer",
+      "sendApart": "Envoyer comme nouveau sujet",
       "attachments": {
         "list": "Pièces jointes",
         "numberHint": "Fichier {n}. Écrivez « fichier {n} » dans votre message pour parler de celui-ci.",
@@ -2863,6 +3149,10 @@
         "elapsed": "Durée d’écoute",
         "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez."
       }
+    },
+    "privately": {
+      "with_memory": "Envoyer en privé, avec ce que Bragnan sait de vous",
+      "blank": "Envoyer en privé, sans rien sur vous"
     },
     "limits": {
       "title": "Budget de cette demande",
@@ -4379,6 +4669,38 @@
       "installed": "Apps instaladas"
     },
     "approval": {
+      "title": "¿Permitir: {action}?",
+      "titleSeveral": "¿Permitir: {action}? (×{count})",
+      "approve": "Permitir",
+      "deny": "Rechazar",
+      "oneByOne": "Responde una por una",
+      "together": "Responde todas a la vez ({count})",
+      "risk": {
+        "low": "Riesgo bajo",
+        "sensitive": "Sensible",
+        "critical": "Crítico"
+      },
+      "everyTime": "Las acciones críticas preguntan cada vez.",
+      "longer": {
+        "label": "Permite por más tiempo",
+        "once": "Esta vez",
+        "these": "Estas",
+        "onceAbout": "Volverá a preguntar la próxima vez.",
+        "request": "Hasta que termine esta solicitud",
+        "hour": "Por una hora",
+        "always": "Siempre",
+        "anyAddress": "Cualquier dirección, sea cual sea el sitio.",
+        "sameAction": "Cada vez que quiera hacer esto: {action}.",
+        "noDoubt": "Sin una segunda revisión antes de esto: {action}.",
+        "noDoubtAbout": "Bragnan sigue preguntando antes de que salga un secreto, o después de un texto hecho para dirigirlo.",
+        "alwaysAbout": "Puedes revocarlo en Mi Bragnan, en Permisos.",
+        "whatever": "Todo, sea cual sea la acción",
+        "whateverAbout": "Sigue preguntando antes de pagar, usar un secreto de tu bóveda, eliminar algo definitivamente o actuar en tu ordenador, y también para las pocas acciones que siempre preguntan. Un administrador puede permitirlo todo de forma permanente en Administración, Autonomía.",
+        "everything": "Todo con {service}",
+        "everythingAbout": "Cada acción de {service}, incluso una que no se pueda deshacer.",
+        "everythingAlways": "Cada acción de {service}, excepto aquellas que dice que destruyen algo. Puedes revocarlo en Mi Bragnan, en Permisos.",
+        "everythingDestroys": "No desde aquí: el servicio dice que esta acción destruye algo. Permítelo por sí mismo, arriba."
+      },
       "outsideContent": "Se pregunta porque esta solicitud ha leído contenido externo (una página web, un correo, otro servicio) que podría intentar desviar a Bragnan.",
       "unknownAddress": "Se pregunta porque esta solicitud leyó contenido externo y nadie le dio esta dirección: ni tú ni lo que leyó. Una dirección puede sacar datos.",
       "why": {
@@ -4544,6 +4866,111 @@
       "approvals": "{count, plural, one {Una acción espera tu respuesta.} other {# acciones esperan tu respuesta.}}"
     },
     "hologram": "Lo que Bragnan está haciendo: {action}",
+    "tasks": {
+      "place": "Mostrar",
+      "places": {
+        "all": "Todas las tareas",
+        "inbox": "Bandeja de entrada"
+      },
+      "search": "Buscar",
+      "showDone": "Mostrar tareas terminadas y canceladas",
+      "noResults": "Ninguna tarea coincide con tu búsqueda.",
+      "empty": "No hay tareas aquí. Añade una arriba o pídeselo a Bragnan.",
+      "overdue": "Vencida desde {date}",
+      "priorities": {
+        "0": "Sin prioridad",
+        "1": "Baja",
+        "2": "Media",
+        "3": "Alta",
+        "4": "Urgente"
+      },
+      "blocked": "En espera",
+      "blockedInfo": "Antes hay que terminar otra tarea. Abre esta para ver cuál.",
+      "subtasksDone": "{done}/{total} subtareas",
+      "byAgent": "Añadida por Bragnan",
+      "hasReminder": "Tienes un recordatorio",
+      "assignedToAgent": "Para Bragnan",
+      "states": {
+        "marked": "Para Bragnan",
+        "waiting": "Bragnan lo hará",
+        "working": "Bragnan está en ello",
+        "asking": "Necesita tu respuesta",
+        "review": "Para leer",
+        "failed": "No terminada",
+        "stopped": "Detenida"
+      }
+    },
+    "inbox": {
+      "delete": "Quitar esta notificación",
+      "markRead": "Marcar como leído",
+      "alert": "Alerta",
+      "themes": {
+        "approvals": "Esperando tu respuesta",
+        "reminders": "Recordatorios",
+        "tasks": "Tareas",
+        "people": "Personas",
+        "files": "Archivos",
+        "apps": "Apps",
+        "github": "GitHub",
+        "system": "Administración",
+        "general": "Otros"
+      },
+      "hour": "Hora del resumen",
+      "reminders": {
+        "coming": "Próximos recordatorios",
+        "none": "Ningún recordatorio próximo.",
+        "delete": "Cancelar este recordatorio",
+        "deleteNamed": "Cancelar el recordatorio {text}",
+        "deleteConfirm": "¿Cancelar el recordatorio «{text}»?",
+        "repeats": {
+          "never": "Una vez",
+          "daily": "Cada día",
+          "weekdays": "De lunes a viernes",
+          "weekly": "Cada semana",
+          "monthly": "Cada mes"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Más para {name}",
+      "search": "Buscar por nombre",
+      "noMatch": "Ningún archivo coincide con la búsqueda.",
+      "emptyFavorites": "Todavía no hay favoritos. Marca un archivo con una estrella para encontrarlo aquí.",
+      "emptyTrash": "La papelera está vacía.",
+      "byAgent": "Por Bragnan",
+      "deletedOn": "Eliminado el {date}",
+      "newFolder": "Nueva carpeta",
+      "folderName": "Nombre de la carpeta",
+      "create": "Crear",
+      "favoriteNamed": "Añadir {name} a favoritos",
+      "unfavoriteNamed": "Quitar {name} de favoritos",
+      "trashNamed": "Mover {name} a la papelera",
+      "trashed": "Movido a la papelera",
+      "restoreNamed": "Restaurar {name}",
+      "views": {
+        "label": "Mostrar",
+        "all": "Todos los archivos",
+        "favorites": "Favoritos",
+        "trash": "Papelera",
+        "sorting": "Orden",
+        "sortingCount": "Orden ({count})"
+      },
+      "scan": {
+        "infected": "En cuarentena",
+        "pending": "Analizando",
+        "quarantined": "Un análisis antimalware ha marcado este archivo ({detail}). No se puede abrir, descargar ni compartir."
+      },
+      "scanInfo": {
+        "infected": "Un análisis de malware marcó este archivo: no se puede abrir, descargar ni compartir.",
+        "pending": "Se está analizando el archivo en busca de malware."
+      },
+      "path": "Ruta de la carpeta"
+    },
+    "memory": {
+      "confirmed": "Confirmado",
+      "inferred": "Deducido",
+      "hypothesis": "Suposición"
+    },
     "habits": {
       "title": "Bragnan puede ahorrarte esto",
       "approval": "{count, plural, one {Has aprobado «{name}» en {count} solicitud últimamente, y nunca la has rechazado. ¿Permitirla sin que te pregunten?} other {Has aprobado «{name}» en {count} solicitudes últimamente, y nunca la has rechazado. ¿Permitirla sin que te pregunten?}}",
@@ -4678,6 +5105,8 @@
       "text": "Copiar la respuesta",
       "asked": "Copiar tu solicitud",
       "picture": "Copiar como imagen",
+      "save": "Guardar como imagen",
+      "more": "Otras formas de copiar",
       "copied": "Copiado.",
       "failed": "No se ha podido copiar. Selecciona el texto y cópialo a mano.",
       "copy": "Copiar",
@@ -4921,6 +5350,8 @@
       "researchHint": "Mucho más espacio: más pasos, más fuentes, ayudantes lado a lado.",
       "researchOff": "Tu rol no incluye investigación profunda.",
       "budget": "Presupuesto de esta solicitud…",
+      "sendMore": "Otras formas de enviar",
+      "sendApart": "Enviar como un nuevo tema",
       "attachments": {
         "list": "Archivos adjuntos",
         "numberHint": "Archivo {n}. Escribe «archivo {n}» en tu mensaje para hablar de este.",
@@ -4955,6 +5386,10 @@
         "elapsed": "Tiempo de escucha",
         "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo."
       }
+    },
+    "privately": {
+      "with_memory": "Enviar de forma privada, con lo que Bragnan sabe de ti",
+      "blank": "Enviar de forma privada, sin nada sobre ti"
     },
     "limits": {
       "title": "Presupuesto de esta solicitud",
@@ -6471,6 +6906,38 @@
       "installed": "App installate"
     },
     "approval": {
+      "title": "Consentire: {action}?",
+      "titleSeveral": "Consentire: {action}? (×{count})",
+      "approve": "Consenti",
+      "deny": "Rifiuta",
+      "oneByOne": "Rispondi uno per uno",
+      "together": "Rispondi a tutti insieme ({count})",
+      "risk": {
+        "low": "Rischio basso",
+        "sensitive": "Sensibile",
+        "critical": "Critico"
+      },
+      "everyTime": "Le azioni critiche chiedono ogni volta.",
+      "longer": {
+        "label": "Consenti per più tempo",
+        "once": "Questa volta",
+        "these": "Questi",
+        "onceAbout": "Chiederà di nuovo la prossima volta.",
+        "request": "Fino alla fine di questa richiesta",
+        "hour": "Per un'ora",
+        "always": "Sempre",
+        "anyAddress": "Qualsiasi indirizzo, indipendentemente dal sito.",
+        "sameAction": "Ogni volta che vuole fare questo: {action}.",
+        "noDoubt": "Nessun secondo controllo prima di questo: {action}.",
+        "noDoubtAbout": "Bragnan chiede comunque prima che un segreto esca, o dopo un testo creato per influenzarlo.",
+        "alwaysAbout": "Puoi revocarlo in Il mio Bragnan, nella sezione Permessi.",
+        "whatever": "Tutto, qualunque sia l'azione",
+        "whateverAbout": "Chiede comunque prima di pagare, usare un segreto della tua cassaforte, eliminare qualcosa definitivamente o agire sul tuo computer, e per le poche azioni che lo richiedono sempre. Un amministratore può consentire tutto in modo permanente in Amministrazione, Autonomia.",
+        "everything": "Tutto con {service}",
+        "everythingAbout": "Ogni azione di {service}, anche quelle che non possono essere annullate.",
+        "everythingAlways": "Ogni azione di {service}, tranne quelle che, secondo il servizio, distruggono qualcosa. Puoi revocarlo in Il mio Bragnan, nella sezione Permessi.",
+        "everythingDestroys": "Non da qui: il servizio dice che questa azione distrugge qualcosa. Consentila singolarmente, sopra."
+      },
       "outsideContent": "Richiesto perché questa richiesta ha letto contenuti esterni (una pagina web, un'email, un altro servizio) che potrebbero cercare di sviare Bragnan.",
       "unknownAddress": "Richiesta perché questa richiesta ha letto contenuti dall'esterno e nessuno le ha fornito questo indirizzo: né tu, né ciò che ha letto. Un indirizzo può trasportare dati all'esterno.",
       "why": {
@@ -6636,6 +7103,111 @@
       "approvals": "{count, plural, one {Un’azione attende la tua risposta.} other {# azioni attendono la tua risposta.}}"
     },
     "hologram": "Cosa sta facendo Bragnan: {action}",
+    "tasks": {
+      "place": "Mostra",
+      "places": {
+        "all": "Tutte le attività",
+        "inbox": "Posta in arrivo"
+      },
+      "search": "Cerca",
+      "showDone": "Mostra attività completate e annullate",
+      "noResults": "Nessuna attività corrisponde alla ricerca.",
+      "empty": "Nessuna attività qui. Aggiungine una qui sopra o chiedi a Bragnan.",
+      "overdue": "In ritardo dal {date}",
+      "priorities": {
+        "0": "Nessuna priorità",
+        "1": "Bassa",
+        "2": "Media",
+        "3": "Alta",
+        "4": "Urgente"
+      },
+      "blocked": "In attesa",
+      "blockedInfo": "Prima va completata un’altra attività. Apri questa per vedere quale.",
+      "subtasksDone": "{done}/{total} sottoattività",
+      "byAgent": "Aggiunta da Bragnan",
+      "hasReminder": "Hai un promemoria",
+      "assignedToAgent": "Per Bragnan",
+      "states": {
+        "marked": "Per Bragnan",
+        "waiting": "Bragnan la farà",
+        "working": "Bragnan ci sta lavorando",
+        "asking": "Richiede la tua risposta",
+        "review": "Da leggere",
+        "failed": "Non completata",
+        "stopped": "Fermata"
+      }
+    },
+    "inbox": {
+      "delete": "Rimuovi questa notifica",
+      "markRead": "Segna come letto",
+      "alert": "Avviso",
+      "themes": {
+        "approvals": "In attesa di te",
+        "reminders": "Promemoria",
+        "tasks": "Attività",
+        "people": "Persone",
+        "files": "File",
+        "apps": "App",
+        "github": "GitHub",
+        "system": "Amministrazione",
+        "general": "Altro"
+      },
+      "hour": "Ora del riepilogo",
+      "reminders": {
+        "coming": "Promemoria in arrivo",
+        "none": "Nessun promemoria in arrivo.",
+        "delete": "Annulla questo promemoria",
+        "deleteNamed": "Annulla il promemoria {text}",
+        "deleteConfirm": "Annullare il promemoria «{text}»?",
+        "repeats": {
+          "never": "Una volta",
+          "daily": "Ogni giorno",
+          "weekdays": "Dal lunedì al venerdì",
+          "weekly": "Ogni settimana",
+          "monthly": "Ogni mese"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Altro per {name}",
+      "search": "Cerca per nome",
+      "noMatch": "Nessun file corrisponde alla ricerca.",
+      "emptyFavorites": "Ancora nessun preferito. Aggiungi una stella a un file per ritrovarlo qui.",
+      "emptyTrash": "Il cestino è vuoto.",
+      "byAgent": "Da Bragnan",
+      "deletedOn": "Eliminato il {date}",
+      "newFolder": "Nuova cartella",
+      "folderName": "Nome della cartella",
+      "create": "Crea",
+      "favoriteNamed": "Aggiungi {name} ai preferiti",
+      "unfavoriteNamed": "Rimuovi {name} dai preferiti",
+      "trashNamed": "Sposta {name} nel cestino",
+      "trashed": "Spostato nel cestino",
+      "restoreNamed": "Ripristina {name}",
+      "views": {
+        "label": "Mostra",
+        "all": "Tutti i file",
+        "favorites": "Preferiti",
+        "trash": "Cestino",
+        "sorting": "Riordino",
+        "sortingCount": "Riordino ({count})"
+      },
+      "scan": {
+        "infected": "In quarantena",
+        "pending": "Analisi in corso",
+        "quarantined": "Un’analisi antimalware ha segnalato questo file ({detail}). Non può essere aperto, scaricato né condiviso."
+      },
+      "scanInfo": {
+        "infected": "Una scansione antimalware ha segnalato questo file: non si può aprire, scaricare o condividere.",
+        "pending": "Il file è in fase di scansione antimalware."
+      },
+      "path": "Percorso della cartella"
+    },
+    "memory": {
+      "confirmed": "Confermato",
+      "inferred": "Dedotto",
+      "hypothesis": "Supposizione"
+    },
     "habits": {
       "title": "Bragnan può risparmiarti questo",
       "approval": "{count, plural, one {Hai approvato «{name}» in {count} richiesta ultimamente e non l'hai mai rifiutata. Consentirla senza chiedertelo?} other {Hai approvato «{name}» in {count} richieste ultimamente e non l'hai mai rifiutata. Consentirla senza chiedertelo?}}",
@@ -6770,6 +7342,8 @@
       "text": "Copia la risposta",
       "asked": "Copia la tua richiesta",
       "picture": "Copia come immagine",
+      "save": "Salva come immagine",
+      "more": "Altri modi per copiare",
       "copied": "Copiato.",
       "failed": "Impossibile copiare. Seleziona il testo e copialo a mano.",
       "copy": "Copia",
@@ -7013,6 +7587,8 @@
       "researchHint": "Molto più spazio: più passaggi, più fonti, assistenti affiancati.",
       "researchOff": "Il tuo ruolo non include la ricerca approfondita.",
       "budget": "Budget di questa richiesta…",
+      "sendMore": "Altri modi per inviare",
+      "sendApart": "Invia come nuovo argomento",
       "attachments": {
         "list": "Allegati",
         "numberHint": "File {n}. Scrivi «file {n}» nel messaggio per parlare di questo.",
@@ -7047,6 +7623,10 @@
         "elapsed": "Tempo di ascolto",
         "nothing": "Non si è sentito nulla. Controlla il microfono e riprova."
       }
+    },
+    "privately": {
+      "with_memory": "Invia privatamente, con ciò che Bragnan sa di te",
+      "blank": "Invia privatamente, senza nulla su di te"
     },
     "limits": {
       "title": "Budget di questa richiesta",
@@ -8563,6 +9143,38 @@
       "installed": "Installierte Apps"
     },
     "approval": {
+      "title": "Erlauben: {action}?",
+      "titleSeveral": "Erlauben: {action}? (×{count})",
+      "approve": "Erlauben",
+      "deny": "Ablehnen",
+      "oneByOne": "Eins nach dem anderen beantworten",
+      "together": "Alle auf einmal beantworten ({count})",
+      "risk": {
+        "low": "Geringes Risiko",
+        "sensitive": "Sensibel",
+        "critical": "Kritisch"
+      },
+      "everyTime": "Kritische Aktionen fragen jedes Mal.",
+      "longer": {
+        "label": "Länger erlauben",
+        "once": "Dieses Mal",
+        "these": "Diese",
+        "onceAbout": "Es fragt beim nächsten Mal erneut.",
+        "request": "Bis diese Anfrage endet",
+        "hour": "Für eine Stunde",
+        "always": "Immer",
+        "anyAddress": "Jede Adresse, egal welche Seite.",
+        "sameAction": "Jedes Mal, wenn es dies tun möchte: {action}.",
+        "noDoubt": "Kein zweiter Blick, bevor dies passiert: {action}.",
+        "noDoubtAbout": "Bragnan fragt dennoch, bevor ein Geheimnis hinausgeht, oder nach einem Text, der es steuern soll.",
+        "alwaysAbout": "Du kannst es in Mein Bragnan unter Berechtigungen zurücknehmen.",
+        "whatever": "Alles, unabhängig von der Aktion",
+        "whateverAbout": "Es fragt weiterhin nach, bevor es zahlt, ein Geheimnis deines Tresors verwendet, etwas endgültig löscht oder auf deinem Computer handelt, und bei den wenigen Aktionen, die immer nachfragen. Ein Administrator kann in der Verwaltung unter Autonomie alles dauerhaft erlauben.",
+        "everything": "Alles mit {service}",
+        "everythingAbout": "Jede Aktion von {service}, auch solche, die nicht rückgängig gemacht werden können.",
+        "everythingAlways": "Jede Aktion von {service}, außer denen, die etwas zerstören. Du kannst es in Mein Bragnan unter Berechtigungen zurücknehmen.",
+        "everythingDestroys": "Nicht von hier: Der Dienst sagt, dass diese Aktion etwas zerstört. Erlaube sie einzeln oben."
+      },
       "outsideContent": "Nachgefragt, weil diese Anfrage Inhalte von außen gelesen hat (eine Webseite, eine E-Mail, einen anderen Dienst), die versuchen könnten, Bragnan zu lenken.",
       "unknownAddress": "Gefragt, weil diese Anfrage Inhalte von außen gelesen hat und niemand ihr diese Adresse gegeben hat: weder du noch das, was sie gelesen hat. Eine Adresse kann Daten nach außen tragen.",
       "why": {
@@ -8728,6 +9340,111 @@
       "approvals": "{count, plural, one {Eine Aktion wartet auf deine Antwort.} other {# Aktionen warten auf deine Antwort.}}"
     },
     "hologram": "Was Bragnan tut: {action}",
+    "tasks": {
+      "place": "Anzeigen",
+      "places": {
+        "all": "Alle Aufgaben",
+        "inbox": "Eingang"
+      },
+      "search": "Suchen",
+      "showDone": "Erledigte und abgebrochene Aufgaben anzeigen",
+      "noResults": "Keine Aufgabe passt zu deiner Suche.",
+      "empty": "Hier gibt es keine Aufgaben. Füge oben eine hinzu oder frag Bragnan.",
+      "overdue": "Überfällig seit {date}",
+      "priorities": {
+        "0": "Keine Priorität",
+        "1": "Niedrig",
+        "2": "Mittel",
+        "3": "Hoch",
+        "4": "Dringend"
+      },
+      "blocked": "Wartet",
+      "blockedInfo": "Zuerst muss eine andere Aufgabe erledigt sein. Öffne diese, um zu sehen, welche.",
+      "subtasksDone": "{done}/{total} Teilaufgaben",
+      "byAgent": "Von Bragnan hinzugefügt",
+      "hasReminder": "Du hast eine Erinnerung",
+      "assignedToAgent": "Für Bragnan",
+      "states": {
+        "marked": "Für Bragnan",
+        "waiting": "Bragnan wird es erledigen",
+        "working": "Bragnan arbeitet daran",
+        "asking": "Benötigt deine Antwort",
+        "review": "Zu lesen",
+        "failed": "Nicht abgeschlossen",
+        "stopped": "Gestoppt"
+      }
+    },
+    "inbox": {
+      "delete": "Diese Benachrichtigung entfernen",
+      "markRead": "Als gelesen markieren",
+      "alert": "Alarm",
+      "themes": {
+        "approvals": "Wartet auf dich",
+        "reminders": "Erinnerungen",
+        "tasks": "Aufgaben",
+        "people": "Personen",
+        "files": "Dateien",
+        "apps": "Apps",
+        "github": "GitHub",
+        "system": "Verwaltung",
+        "general": "Sonstiges"
+      },
+      "hour": "Uhrzeit der Übersicht",
+      "reminders": {
+        "coming": "Anstehende Erinnerungen",
+        "none": "Keine anstehende Erinnerung.",
+        "delete": "Diese Erinnerung absagen",
+        "deleteNamed": "Erinnerung {text} absagen",
+        "deleteConfirm": "Erinnerung „{text}“ absagen?",
+        "repeats": {
+          "never": "Einmal",
+          "daily": "Jeden Tag",
+          "weekdays": "Montag bis Freitag",
+          "weekly": "Jede Woche",
+          "monthly": "Jeden Monat"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Mehr für {name}",
+      "search": "Nach Name suchen",
+      "noMatch": "Keine Datei entspricht dieser Suche.",
+      "emptyFavorites": "Noch keine Favoriten. Markiere eine Datei mit einem Stern, um sie hier zu finden.",
+      "emptyTrash": "Der Papierkorb ist leer.",
+      "byAgent": "Von Bragnan",
+      "deletedOn": "Gelöscht am {date}",
+      "newFolder": "Neuer Ordner",
+      "folderName": "Ordnername",
+      "create": "Erstellen",
+      "favoriteNamed": "{name} zu Favoriten hinzufügen",
+      "unfavoriteNamed": "{name} aus Favoriten entfernen",
+      "trashNamed": "{name} in den Papierkorb verschieben",
+      "trashed": "In den Papierkorb verschoben",
+      "restoreNamed": "{name} wiederherstellen",
+      "views": {
+        "label": "Anzeigen",
+        "all": "Alle Dateien",
+        "favorites": "Favoriten",
+        "trash": "Papierkorb",
+        "sorting": "Sortieren",
+        "sortingCount": "Sortieren ({count})"
+      },
+      "scan": {
+        "infected": "In Quarantäne",
+        "pending": "Wird geprüft",
+        "quarantined": "Ein Malware-Scan hat diese Datei gemeldet ({detail}). Sie kann weder geöffnet, heruntergeladen noch geteilt werden."
+      },
+      "scanInfo": {
+        "infected": "Ein Malware-Scan hat diese Datei gemeldet: Sie lässt sich nicht öffnen, herunterladen oder teilen.",
+        "pending": "Die Datei wird auf Malware geprüft."
+      },
+      "path": "Ordnerpfad"
+    },
+    "memory": {
+      "confirmed": "Bestätigt",
+      "inferred": "Abgeleitet",
+      "hypothesis": "Vermutung"
+    },
     "habits": {
       "title": "Bragnan kann dir das ersparen",
       "approval": "{count, plural, one {Du hast „{name}“ in letzter Zeit in {count} Anfrage freigegeben und nie abgelehnt. Ohne Nachfrage erlauben?} other {Du hast „{name}“ in letzter Zeit in {count} Anfragen freigegeben und nie abgelehnt. Ohne Nachfrage erlauben?}}",
@@ -8862,6 +9579,8 @@
       "text": "Antwort kopieren",
       "asked": "Deine Anfrage kopieren",
       "picture": "Als Bild kopieren",
+      "save": "Als Bild speichern",
+      "more": "Weitere Kopieroptionen",
       "copied": "Kopiert.",
       "failed": "Kopieren nicht möglich. Markiere den Text und kopiere ihn von Hand.",
       "copy": "Kopieren",
@@ -9105,6 +9824,8 @@
       "researchHint": "Viel mehr Spielraum: mehr Schritte, mehr Quellen, Helfer nebeneinander.",
       "researchOff": "Deine Rolle beinhaltet kein Deep Research.",
       "budget": "Budget dieser Anfrage…",
+      "sendMore": "Weitere Möglichkeiten zum Senden",
+      "sendApart": "Als neues Thema senden",
       "attachments": {
         "list": "Anhänge",
         "numberHint": "Datei {n}. Schreib „Datei {n}“ in deine Nachricht, um diese zu meinen.",
@@ -9139,6 +9860,10 @@
         "elapsed": "Dauer des Zuhörens",
         "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal."
       }
+    },
+    "privately": {
+      "with_memory": "Privat senden, mit dem, was Bragnan von dir weiß",
+      "blank": "Privat senden, ohne etwas über dich"
     },
     "limits": {
       "title": "Budget dieser Anfrage",
@@ -10655,6 +11380,38 @@
       "installed": "Geïnstalleerde apps"
     },
     "approval": {
+      "title": "Toestaan: {action}?",
+      "titleSeveral": "Toestaan: {action}? (×{count})",
+      "approve": "Toestaan",
+      "deny": "Weigeren",
+      "oneByOne": "Beantwoord één voor één",
+      "together": "Beantwoord allemaal tegelijk ({count})",
+      "risk": {
+        "low": "Laag risico",
+        "sensitive": "Gevoelig",
+        "critical": "Kritiek"
+      },
+      "everyTime": "Kritieke acties vragen elke keer.",
+      "longer": {
+        "label": "Langer toestaan",
+        "once": "Deze keer",
+        "these": "Deze",
+        "onceAbout": "Het vraagt de volgende keer opnieuw.",
+        "request": "Tot dit verzoek eindigt",
+        "hour": "Voor een uur",
+        "always": "Altijd",
+        "anyAddress": "Elk adres, ongeacht de site.",
+        "sameAction": "Elke keer dat het dit wil doen: {action}.",
+        "noDoubt": "Geen tweede blik vooraf: {action}.",
+        "noDoubtAbout": "Bragnan vraagt het toch voordat een geheim naar buiten gaat, of na een tekst die bedoeld is om het bij te sturen.",
+        "alwaysAbout": "Je kunt het intrekken in Mijn Bragnan, onder Machtigingen.",
+        "whatever": "Alles, welke actie dan ook",
+        "whateverAbout": "Het vraagt nog steeds om toestemming voordat het betaalt, een geheim uit je kluis gebruikt, iets definitief verwijdert of op je computer acties uitvoert, en voor de weinige acties die altijd om toestemming vragen. Een beheerder kan alles permanent toestaan in Beheer, Autonomie.",
+        "everything": "Alles met {service}",
+        "everythingAbout": "Elke actie van {service}, zelfs een die niet ongedaan kan worden gemaakt.",
+        "everythingAlways": "Elke actie van {service}, behalve die waarvan het zegt dat het iets vernietigt. Je kunt het intrekken in Mijn Bragnan, onder Machtigingen.",
+        "everythingDestroys": "Niet vanaf hier: de service zegt dat deze actie iets vernietigt. Sta het apart toe, hierboven."
+      },
       "outsideContent": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen (een webpagina, een e-mail, een andere dienst), die Bragnan zou kunnen proberen te sturen.",
       "unknownAddress": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen, en niemand het dit adres heeft gegeven: noch jij, noch wat het las. Een adres kan gegevens naar buiten brengen.",
       "why": {
@@ -10820,6 +11577,111 @@
       "approvals": "{count, plural, one {Er wacht een actie op je antwoord.} other {# acties wachten op je antwoord.}}"
     },
     "hologram": "Wat Bragnan doet: {action}",
+    "tasks": {
+      "place": "Weergeven",
+      "places": {
+        "all": "Alle taken",
+        "inbox": "Postvak IN"
+      },
+      "search": "Zoeken",
+      "showDone": "Voltooide en geannuleerde taken weergeven",
+      "noResults": "Geen taak komt overeen met jouw zoekopdracht.",
+      "empty": "Geen taken hier. Voeg er hierboven een toe of vraag het aan Bragnan.",
+      "overdue": "Verlopen sinds {date}",
+      "priorities": {
+        "0": "Geen prioriteit",
+        "1": "Laag",
+        "2": "Gemiddeld",
+        "3": "Hoog",
+        "4": "Dringend"
+      },
+      "blocked": "Wachten",
+      "blockedInfo": "Een andere taak moet eerst worden gedaan. Open deze om te zien welke.",
+      "subtasksDone": "{done}/{total} subtaken",
+      "byAgent": "Toegevoegd door Bragnan",
+      "hasReminder": "Je hebt een herinnering",
+      "assignedToAgent": "Voor Bragnan",
+      "states": {
+        "marked": "Voor Bragnan",
+        "waiting": "Bragnan zal het doen",
+        "working": "Bragnan is ermee bezig",
+        "asking": "Wacht op jouw antwoord",
+        "review": "Te lezen",
+        "failed": "Niet voltooid",
+        "stopped": "Gestopt"
+      }
+    },
+    "inbox": {
+      "delete": "Deze melding verwijderen",
+      "markRead": "Als gelezen markeren",
+      "alert": "Melding",
+      "themes": {
+        "approvals": "Wacht op jou",
+        "reminders": "Herinneringen",
+        "tasks": "Taken",
+        "people": "Personen",
+        "files": "Bestanden",
+        "apps": "Apps",
+        "github": "GitHub",
+        "system": "Beheer",
+        "general": "Overig"
+      },
+      "hour": "Tijd van de samenvatting",
+      "reminders": {
+        "coming": "Aankomende herinneringen",
+        "none": "Geen aankomende herinneringen.",
+        "delete": "Deze herinnering annuleren",
+        "deleteNamed": "Herinnering {text} annuleren",
+        "deleteConfirm": "Herinnering “{text}” annuleren?",
+        "repeats": {
+          "never": "Eenmalig",
+          "daily": "Elke dag",
+          "weekdays": "Elke werkdag",
+          "weekly": "Elke week",
+          "monthly": "Elke maand"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Meer voor {name}",
+      "search": "Zoeken op naam",
+      "noMatch": "Geen bestand gevonden dat aan deze zoekopdracht voldoet.",
+      "emptyFavorites": "Nog geen favorieten. Markeer een bestand met een ster om het hier terug te vinden.",
+      "emptyTrash": "De prullenbak is leeg.",
+      "byAgent": "Door Bragnan",
+      "deletedOn": "Verwijderd op {date}",
+      "newFolder": "Nieuwe map",
+      "folderName": "Mapnaam",
+      "create": "Aanmaken",
+      "favoriteNamed": "Voeg {name} toe aan favorieten",
+      "unfavoriteNamed": "Verwijder {name} uit favorieten",
+      "trashNamed": "Verplaats {name} naar de prullenbak",
+      "trashed": "Verplaatst naar de prullenbak",
+      "restoreNamed": "Herstel {name}",
+      "views": {
+        "label": "Weergeven",
+        "all": "Alle bestanden",
+        "favorites": "Favorieten",
+        "trash": "Prullenbak",
+        "sorting": "Sorteren",
+        "sortingCount": "Sorteren ({count})"
+      },
+      "scan": {
+        "infected": "In quarantaine",
+        "pending": "Scannen",
+        "quarantined": "Een malwarescan heeft dit bestand gemarkeerd ({detail}). Het kan niet worden geopend, gedownload of gedeeld."
+      },
+      "scanInfo": {
+        "infected": "Een malwarescan heeft dit bestand gemarkeerd: het kan niet worden geopend, gedownload of gedeeld.",
+        "pending": "Het bestand wordt gecontroleerd op malware."
+      },
+      "path": "Mappad"
+    },
+    "memory": {
+      "confirmed": "Bevestigd",
+      "inferred": "Afgeleid",
+      "hypothesis": "Gissing"
+    },
     "habits": {
       "title": "Bragnan kan je dit besparen",
       "approval": "{count, plural, one {Je hebt “{name}” de laatste tijd in {count} verzoek goedgekeurd en nooit geweigerd. Toestaan zonder het je te vragen?} other {Je hebt “{name}” de laatste tijd in {count} verzoeken goedgekeurd en nooit geweigerd. Toestaan zonder het je te vragen?}}",
@@ -10954,6 +11816,8 @@
       "text": "Antwoord kopiëren",
       "asked": "Je verzoek kopiëren",
       "picture": "Kopiëren als afbeelding",
+      "save": "Opslaan als afbeelding",
+      "more": "Andere manieren om te kopiëren",
       "copied": "Gekopieerd.",
       "failed": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf.",
       "copy": "Kopiëren",
@@ -11197,6 +12061,8 @@
       "researchHint": "Veel meer ruimte: meer stappen, meer bronnen, helpers naast elkaar.",
       "researchOff": "Jouw rol omvat geen diepgaand onderzoek.",
       "budget": "Budget van dit verzoek…",
+      "sendMore": "Andere manieren om te verzenden",
+      "sendApart": "Verzenden als nieuw onderwerp",
       "attachments": {
         "list": "Bijlagen",
         "numberHint": "Bestand {n}. Schrijf “bestand {n}” in je bericht om het over dit bestand te hebben.",
@@ -11231,6 +12097,10 @@
         "elapsed": "Luistertijd",
         "nothing": "Er is niets gehoord. Controleer de microfoon en probeer het opnieuw."
       }
+    },
+    "privately": {
+      "with_memory": "Privé verzenden, met wat Bragnan van je weet",
+      "blank": "Privé verzenden, zonder iets over jou"
     },
     "limits": {
       "title": "Budget van dit verzoek",
@@ -12747,6 +13617,38 @@
       "installed": "Aplicações instaladas"
     },
     "approval": {
+      "title": "Permitir: {action}?",
+      "titleSeveral": "Permitir: {action}? (×{count})",
+      "approve": "Permitir",
+      "deny": "Recusar",
+      "oneByOne": "Responder um por um",
+      "together": "Responder todos de uma vez ({count})",
+      "risk": {
+        "low": "Risco baixo",
+        "sensitive": "Sensível",
+        "critical": "Crítico"
+      },
+      "everyTime": "Ações críticas perguntam sempre.",
+      "longer": {
+        "label": "Permitir por mais tempo",
+        "once": "Desta vez",
+        "these": "Estes",
+        "onceAbout": "Ele perguntará novamente na próxima vez.",
+        "request": "Até o final deste pedido",
+        "hour": "Por uma hora",
+        "always": "Sempre",
+        "anyAddress": "Qualquer endereço, independentemente do site.",
+        "sameAction": "Sempre que ele quiser fazer isto: {action}.",
+        "noDoubt": "Sem segunda verificação antes disto: {action}.",
+        "noDoubtAbout": "O Bragnan ainda pergunta antes de um segredo sair, ou depois de um texto feito para o direcionar.",
+        "alwaysAbout": "Pode retirar a permissão no Meu Bragnan, em Permissões.",
+        "whatever": "Tudo, qualquer que seja a ação",
+        "whateverAbout": "Ainda pede confirmação antes de pagar, de usar um segredo do seu cofre, de eliminar algo definitivamente ou de atuar no seu computador, e para as poucas ações que pedem sempre confirmação. Um administrador pode permitir tudo permanentemente em Administração, Autonomia.",
+        "everything": "Tudo com {service}",
+        "everythingAbout": "Toda ação de {service}, mesmo aquela que não pode ser desfeita.",
+        "everythingAlways": "Todas as ações de {service}, exceto aquelas que ele diz que destroem algo. Pode retirar a permissão no Meu Bragnan, em Permissões.",
+        "everythingDestroys": "Não daqui: o serviço diz que esta ação destrói algo. Permita-a individualmente, acima."
+      },
       "outsideContent": "Pergunta feita porque este pedido leu conteúdo externo (uma página web, um e-mail, outro serviço), o que poderia tentar orientar o Bragnan.",
       "unknownAddress": "Perguntou-se porque este pedido leu conteúdo de fora, e ninguém deu a ele este endereço: nem o utilizador, nem o que ele leu. Um endereço pode transportar dados para fora.",
       "why": {
@@ -12912,6 +13814,111 @@
       "approvals": "{count, plural, one {Uma ação está a aguardar a sua resposta.} other {# ações estão a aguardar a sua resposta.}}"
     },
     "hologram": "O que Bragnan está a fazer: {action}",
+    "tasks": {
+      "place": "Mostrar",
+      "places": {
+        "all": "Todas as tarefas",
+        "inbox": "Caixa de entrada"
+      },
+      "search": "Pesquisar",
+      "showDone": "Mostrar tarefas concluídas e canceladas",
+      "noResults": "Nenhuma tarefa corresponde à sua pesquisa.",
+      "empty": "Nenhuma tarefa aqui. Adicione uma acima ou pergunte ao Bragnan.",
+      "overdue": "Atrasada desde {date}",
+      "priorities": {
+        "0": "Sem prioridade",
+        "1": "Baixa",
+        "2": "Média",
+        "3": "Alta",
+        "4": "Urgente"
+      },
+      "blocked": "A aguardar",
+      "blockedInfo": "Outra tarefa tem de ser concluída primeiro. Abra esta para ver qual.",
+      "subtasksDone": "{done}/{total} subtarefas",
+      "byAgent": "Adicionada por Bragnan",
+      "hasReminder": "Tem um lembrete",
+      "assignedToAgent": "Para Bragnan",
+      "states": {
+        "marked": "Para Bragnan",
+        "waiting": "Bragnan fará isso",
+        "working": "Bragnan está a trabalhar nisso",
+        "asking": "Precisa da sua resposta",
+        "review": "Para ler",
+        "failed": "Não concluída",
+        "stopped": "Parada"
+      }
+    },
+    "inbox": {
+      "delete": "Remover esta notificação",
+      "markRead": "Marcar como lida",
+      "alert": "Alerta",
+      "themes": {
+        "approvals": "A aguardar por si",
+        "reminders": "Lembretes",
+        "tasks": "Tarefas",
+        "people": "Pessoas",
+        "files": "Ficheiros",
+        "apps": "Aplicações",
+        "github": "GitHub",
+        "system": "Administração",
+        "general": "Outros"
+      },
+      "hour": "Horário do resumo",
+      "reminders": {
+        "coming": "Próximos lembretes",
+        "none": "Nenhum lembrete próximo.",
+        "delete": "Cancelar este lembrete",
+        "deleteNamed": "Cancelar o lembrete {text}",
+        "deleteConfirm": "Cancelar o lembrete “{text}”?",
+        "repeats": {
+          "never": "Uma vez",
+          "daily": "Todos os dias",
+          "weekdays": "Todos os dias úteis",
+          "weekly": "Todas as semanas",
+          "monthly": "Todos os meses"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Mais para {name}",
+      "search": "Pesquisar por nome",
+      "noMatch": "Nenhum ficheiro corresponde a esta pesquisa.",
+      "emptyFavorites": "Ainda não há favoritos. Marque um ficheiro com estrela para o encontrar aqui.",
+      "emptyTrash": "O lixo está vazio.",
+      "byAgent": "Por Bragnan",
+      "deletedOn": "Eliminado em {date}",
+      "newFolder": "Nova pasta",
+      "folderName": "Nome da pasta",
+      "create": "Criar",
+      "favoriteNamed": "Adicionar {name} aos favoritos",
+      "unfavoriteNamed": "Remover {name} dos favoritos",
+      "trashNamed": "Mover {name} para o lixo",
+      "trashed": "Movido para o lixo",
+      "restoreNamed": "Restaurar {name}",
+      "views": {
+        "label": "Mostrar",
+        "all": "Todos os ficheiros",
+        "favorites": "Favoritos",
+        "trash": "Lixo",
+        "sorting": "Ordenação",
+        "sortingCount": "Ordenação ({count})"
+      },
+      "scan": {
+        "infected": "Em quarentena",
+        "pending": "A analisar",
+        "quarantined": "Uma verificação de malware sinalizou este ficheiro ({detail}). Ele não pode ser aberto, transferido ou partilhado."
+      },
+      "scanInfo": {
+        "infected": "Uma verificação de malware sinalizou este ficheiro: não pode ser aberto, transferido ou partilhado.",
+        "pending": "O ficheiro está a ser verificado quanto a malware."
+      },
+      "path": "Caminho da pasta"
+    },
+    "memory": {
+      "confirmed": "Confirmado",
+      "inferred": "Inferido",
+      "hypothesis": "Palpite"
+    },
     "habits": {
       "title": "O Bragnan pode poupar-lhe isto",
       "approval": "{count, plural, one {Aprovou “{name}” em {count} pedido recentemente e nunca o recusou. Permitir sem lhe perguntar?} other {Aprovou “{name}” em {count} pedidos recentemente e nunca o recusou. Permitir sem lhe perguntar?}}",
@@ -13046,6 +14053,8 @@
       "text": "Copiar a resposta",
       "asked": "Copiar o seu pedido",
       "picture": "Copiar como imagem",
+      "save": "Guardar como imagem",
+      "more": "Outras formas de copiar",
       "copied": "Copiado.",
       "failed": "Não foi possível copiar. Selecione o texto e copie-o manualmente.",
       "copy": "Copiar",
@@ -13289,6 +14298,8 @@
       "researchHint": "Muito mais espaço: mais etapas, mais fontes, ajudantes lado a lado.",
       "researchOff": "O seu perfil não inclui pesquisa aprofundada.",
       "budget": "Orçamento deste pedido…",
+      "sendMore": "Outras formas de enviar",
+      "sendApart": "Enviar como um novo tópico",
       "attachments": {
         "list": "Anexos",
         "numberHint": "Ficheiro {n}. Escreva “ficheiro {n}” na sua mensagem para falar deste.",
@@ -13323,6 +14334,10 @@
         "elapsed": "Tempo gasto a ouvir",
         "nothing": "Nada foi ouvido. Verifique o microfone e tente novamente."
       }
+    },
+    "privately": {
+      "with_memory": "Enviar em privado, com o que Bragnan sabe sobre si",
+      "blank": "Enviar em privado, sem nada sobre si"
     },
     "limits": {
       "title": "Orçamento deste pedido",
@@ -14839,6 +15854,38 @@
       "installed": "Installerade appar"
     },
     "approval": {
+      "title": "Tillåt: {action}?",
+      "titleSeveral": "Tillåt: {action}? (×{count})",
+      "approve": "Tillåt",
+      "deny": "Neka",
+      "oneByOne": "Svara en i taget",
+      "together": "Svara alla på en gång ({count})",
+      "risk": {
+        "low": "Låg risk",
+        "sensitive": "Känslig",
+        "critical": "Kritisk"
+      },
+      "everyTime": "Kritiska åtgärder frågar varje gång.",
+      "longer": {
+        "label": "Tillåt under längre tid",
+        "once": "Den här gången",
+        "these": "Dessa",
+        "onceAbout": "Den frågar igen nästa gång.",
+        "request": "Tills denna förfrågan avslutas",
+        "hour": "I en timme",
+        "always": "Alltid",
+        "anyAddress": "Valfri adress, oavsett webbplats.",
+        "sameAction": "Varje gång den vill göra detta: {action}.",
+        "noDoubt": "Ingen andra kontroll innan detta: {action}.",
+        "noDoubtAbout": "Bragnan frågar ändå innan en hemlighet går ut, eller efter en text som gjorts för att styra den.",
+        "alwaysAbout": "Du kan ta tillbaka det i Min Bragnan, under Behörigheter.",
+        "whatever": "Allt, oavsett åtgärd",
+        "whateverAbout": "Den frågar fortfarande innan den betalar, använder en hemlighet från ditt valv, raderar något permanent eller agerar på din dator, och detsamma gäller för de få åtgärder som alltid frågar. En administratör kan tillåta allt permanent i Administration, Autonomi.",
+        "everything": "Allt med {service}",
+        "everythingAbout": "Varje åtgärd av {service}, även en som inte kan ångras.",
+        "everythingAlways": "Varje åtgärd av {service}, förutom de som den säger förstör något. Du kan ta tillbaka det i Min Bragnan, under Behörigheter.",
+        "everythingDestroys": "Inte härifrån: tjänsten säger att denna åtgärd förstör något. Tillåt den för sig själv, ovan."
+      },
       "outsideContent": "Frågade eftersom denna förfrågan läste innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka styra Bragnan.",
       "unknownAddress": "Frågade eftersom denna förfrågan läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data.",
       "why": {
@@ -15004,6 +16051,111 @@
       "approvals": "{count, plural, one {En åtgärd väntar på ditt svar.} other {# åtgärder väntar på ditt svar.}}"
     },
     "hologram": "Vad Bragnan gör: {action}",
+    "tasks": {
+      "place": "Visa",
+      "places": {
+        "all": "Alla uppgifter",
+        "inbox": "Inkorg"
+      },
+      "search": "Sök",
+      "showDone": "Visa avslutade och avbrutna uppgifter",
+      "noResults": "Ingen uppgift matchar din sökning.",
+      "empty": "Inga uppgifter här. Lägg till en ovanför eller fråga Bragnan.",
+      "overdue": "Försenad sedan {date}",
+      "priorities": {
+        "0": "Ingen prioritet",
+        "1": "Låg",
+        "2": "Medel",
+        "3": "Hög",
+        "4": "Akut"
+      },
+      "blocked": "Väntar",
+      "blockedInfo": "En annan uppgift måste göras först. Öppna denna för att se vilken.",
+      "subtasksDone": "{done}/{total} deluppgifter",
+      "byAgent": "Tillagd av Bragnan",
+      "hasReminder": "Du har en påminnelse",
+      "assignedToAgent": "För Bragnan",
+      "states": {
+        "marked": "För Bragnan",
+        "waiting": "Bragnan kommer att göra det",
+        "working": "Bragnan arbetar med det",
+        "asking": "Behöver ditt svar",
+        "review": "Att läsa",
+        "failed": "Inte klar",
+        "stopped": "Stoppad"
+      }
+    },
+    "inbox": {
+      "delete": "Ta bort denna avisering",
+      "markRead": "Markera som läst",
+      "alert": "Varning",
+      "themes": {
+        "approvals": "Väntar på dig",
+        "reminders": "Påminnelser",
+        "tasks": "Uppgifter",
+        "people": "Personer",
+        "files": "Filer",
+        "apps": "Appar",
+        "github": "GitHub",
+        "system": "Administration",
+        "general": "Övrigt"
+      },
+      "hour": "Tid för sammanfattningen",
+      "reminders": {
+        "coming": "Kommande påminnelser",
+        "none": "Ingen kommande påminnelse.",
+        "delete": "Avbryt denna påminnelse",
+        "deleteNamed": "Avbryt påminnelsen {text}",
+        "deleteConfirm": "Avbryt påminnelsen ”{text}”?",
+        "repeats": {
+          "never": "En gång",
+          "daily": "Varje dag",
+          "weekdays": "Varje veckodag",
+          "weekly": "Varje vecka",
+          "monthly": "Varje månad"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Mer för {name}",
+      "search": "Sök efter namn",
+      "noMatch": "Ingen fil matchar denna sökning.",
+      "emptyFavorites": "Inga favoriter än. Stjärnmarkera en fil för att hitta den här.",
+      "emptyTrash": "Papperskorgen är tom.",
+      "byAgent": "Av Bragnan",
+      "deletedOn": "Raderad {date}",
+      "newFolder": "Ny mapp",
+      "folderName": "Mappnamn",
+      "create": "Skapa",
+      "favoriteNamed": "Lägg till {name} i favoriter",
+      "unfavoriteNamed": "Ta bort {name} från favoriter",
+      "trashNamed": "Flytta {name} till papperskorgen",
+      "trashed": "Flyttad till papperskorgen",
+      "restoreNamed": "Återställ {name}",
+      "views": {
+        "label": "Visa",
+        "all": "Alla filer",
+        "favorites": "Favoriter",
+        "trash": "Papperskorgen",
+        "sorting": "Sortering",
+        "sortingCount": "Sortering ({count})"
+      },
+      "scan": {
+        "infected": "Karantän",
+        "pending": "Skannar",
+        "quarantined": "En skadlig programvara-skanning flaggade denna fil ({detail}). Den kan inte öppnas, laddas ner eller delas."
+      },
+      "scanInfo": {
+        "infected": "En skadlig programvara-skanning flaggade denna fil: den kan inte öppnas, laddas ner eller delas.",
+        "pending": "Filen kontrolleras för skadlig programvara."
+      },
+      "path": "Mappsökväg"
+    },
+    "memory": {
+      "confirmed": "Bekräftad",
+      "inferred": "Härledd",
+      "hypothesis": "Gissning"
+    },
     "habits": {
       "title": "Bragnan kan bespara dig detta",
       "approval": "{count, plural, one {Du har godkänt ”{name}” i {count} förfrågan på sistone och aldrig avvisat den. Tillåta utan att fråga dig?} other {Du har godkänt ”{name}” i {count} förfrågningar på sistone och aldrig avvisat den. Tillåta utan att fråga dig?}}",
@@ -15138,6 +16290,8 @@
       "text": "Kopiera svaret",
       "asked": "Kopiera din förfrågan",
       "picture": "Kopiera som bild",
+      "save": "Spara som bild",
+      "more": "Andra sätt att kopiera",
       "copied": "Kopierat.",
       "failed": "Det gick inte att kopiera. Markera texten och kopiera den själv.",
       "copy": "Kopiera",
@@ -15381,6 +16535,8 @@
       "researchHint": "Mycket mer utrymme: fler steg, fler källor, hjälpare sida vid sida.",
       "researchOff": "Din roll inkluderar inte djup forskning.",
       "budget": "Budget för denna förfrågan…",
+      "sendMore": "Andra sätt att skicka",
+      "sendApart": "Skicka som ett nytt ämne",
       "attachments": {
         "list": "Bilagor",
         "numberHint": "Fil {n}. Skriv ”fil {n}” i ditt meddelande för att tala om den här.",
@@ -15415,6 +16571,10 @@
         "elapsed": "Tid som spenderats på att lyssna",
         "nothing": "Inget hördes. Kontrollera mikrofonen och försök igen."
       }
+    },
+    "privately": {
+      "with_memory": "Skicka privat, med vad Bragnan vet om dig",
+      "blank": "Skicka privat, utan något om dig"
     },
     "limits": {
       "title": "Budget för denna förfrågan",
@@ -16931,6 +18091,38 @@
       "installed": "Installerede apps"
     },
     "approval": {
+      "title": "Tillad: {action}?",
+      "titleSeveral": "Tillad: {action}? (×{count})",
+      "approve": "Tillad",
+      "deny": "Afvis",
+      "oneByOne": "Svar én ad gangen",
+      "together": "Svar alle på én gang ({count})",
+      "risk": {
+        "low": "Lav risiko",
+        "sensitive": "Følsom",
+        "critical": "Kritisk"
+      },
+      "everyTime": "Kritiske handlinger spørger hver gang.",
+      "longer": {
+        "label": "Tillad i længere tid",
+        "once": "Denne gang",
+        "these": "Disse",
+        "onceAbout": "Den spørger igen næste gang.",
+        "request": "Indtil denne anmodning slutter",
+        "hour": "I en time",
+        "always": "Altid",
+        "anyAddress": "Enhver adresse, uanset hvilket websted.",
+        "sameAction": "Hver gang den vil gøre dette: {action}.",
+        "noDoubt": "Intet ekstra blik før dette: {action}.",
+        "noDoubtAbout": "Bragnan spørger stadig, før en hemmelighed forlader systemet, eller efter en tekst, der er lavet for at styre det.",
+        "alwaysAbout": "Du kan trække det tilbage i Min Bragnan, under Tilladelser.",
+        "whatever": "Alt, uanset handlingen",
+        "whateverAbout": "Den spørger stadig, før den betaler, før den bruger en hemmelighed fra din boks, før den sletter noget for altid, eller før den handler på din computer – og det gælder også de få handlinger, der altid kræver det. En administrator kan tillade alt permanent under Administration, Autonomi.",
+        "everything": "Alt med {service}",
+        "everythingAbout": "Alle handlinger fra {service}, også dem der ikke kan fortrydes.",
+        "everythingAlways": "Alle handlinger fra {service}, undtagen dem der siger, at de ødelægger noget. Du kan trække det tilbage i Min Bragnan, under Tilladelser.",
+        "everythingDestroys": "Ikke herfra: tjenesten siger, at denne handling ødelægger noget. Tillad den for sig selv ovenfor."
+      },
       "outsideContent": "Spurgt fordi denne anmodning læste indhold fra ekstern kilde (en webside, en e-mail, en anden tjeneste), som kunne forsøge at styre Bragnan.",
       "unknownAddress": "Spurgt, fordi denne anmodning læste indhold udefra, og ingen gav den denne adresse: hverken dig eller det, den læste. En adresse kan bære data ud.",
       "why": {
@@ -17096,6 +18288,111 @@
       "approvals": "{count, plural, one {En handling venter på dit svar.} other {# handlinger venter på dit svar.}}"
     },
     "hologram": "Hvad Bragnan laver: {action}",
+    "tasks": {
+      "place": "Vis",
+      "places": {
+        "all": "Alle opgaver",
+        "inbox": "Indbakke"
+      },
+      "search": "Søg",
+      "showDone": "Vis afsluttede og annullerede opgaver",
+      "noResults": "Ingen opgave matcher din søgning.",
+      "empty": "Ingen opgaver her. Tilføj en ovenfor eller spørg Bragnan.",
+      "overdue": "Overskredet siden {date}",
+      "priorities": {
+        "0": "Ingen prioritet",
+        "1": "Lav",
+        "2": "Mellem",
+        "3": "Høj",
+        "4": "Akut"
+      },
+      "blocked": "Venter",
+      "blockedInfo": "En anden opgave skal udføres først. Åbn denne for at se hvilken.",
+      "subtasksDone": "{done}/{total} delopgaver",
+      "byAgent": "Tilføjet af Bragnan",
+      "hasReminder": "Du har en påmindelse",
+      "assignedToAgent": "Til Bragnan",
+      "states": {
+        "marked": "Til Bragnan",
+        "waiting": "Bragnan vil gøre det",
+        "working": "Bragnan er i gang",
+        "asking": "Har brug for dit svar",
+        "review": "Til læsning",
+        "failed": "Ikke færdig",
+        "stopped": "Stoppet"
+      }
+    },
+    "inbox": {
+      "delete": "Fjern denne notifikation",
+      "markRead": "Markér som læst",
+      "alert": "Advarsel",
+      "themes": {
+        "approvals": "Venter på dig",
+        "reminders": "Påmindelser",
+        "tasks": "Opgaver",
+        "people": "Personer",
+        "files": "Filer",
+        "apps": "Apps",
+        "github": "GitHub",
+        "system": "Administration",
+        "general": "Andet"
+      },
+      "hour": "Tidspunkt for opsummeringen",
+      "reminders": {
+        "coming": "Kommende påmindelser",
+        "none": "Ingen kommende påmindelse.",
+        "delete": "Annuller denne påmindelse",
+        "deleteNamed": "Annuller påmindelsen {text}",
+        "deleteConfirm": "Annuller påmindelsen “{text}”?",
+        "repeats": {
+          "never": "Én gang",
+          "daily": "Hver dag",
+          "weekdays": "Hver hverdag",
+          "weekly": "Hver uge",
+          "monthly": "Hver måned"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Mere for {name}",
+      "search": "Søg efter navn",
+      "noMatch": "Ingen filer matcher denne søgning.",
+      "emptyFavorites": "Ingen favoritter endnu. Stjernemarkér en fil for at finde den her.",
+      "emptyTrash": "Papirkurven er tom.",
+      "byAgent": "Af Bragnan",
+      "deletedOn": "Slettet {date}",
+      "newFolder": "Ny mappe",
+      "folderName": "Mappenavn",
+      "create": "Opret",
+      "favoriteNamed": "Tilføj {name} til favoritter",
+      "unfavoriteNamed": "Fjern {name} fra favoritter",
+      "trashNamed": "Flyt {name} til papirkurven",
+      "trashed": "Flyttet til papirkurven",
+      "restoreNamed": "Gendan {name}",
+      "views": {
+        "label": "Vis",
+        "all": "Alle filer",
+        "favorites": "Favoritter",
+        "trash": "Papirkurv",
+        "sorting": "Sortering",
+        "sortingCount": "Sortering ({count})"
+      },
+      "scan": {
+        "infected": "I karantæne",
+        "pending": "Scanner",
+        "quarantined": "En malware-scanning markerede denne fil ({detail}). Den kan ikke åbnes, downloades eller deles."
+      },
+      "scanInfo": {
+        "infected": "En malware-scanning markerede denne fil: den kan ikke åbnes, downloades eller deles.",
+        "pending": "Filen bliver tjekket for malware."
+      },
+      "path": "Mappesti"
+    },
+    "memory": {
+      "confirmed": "Bekræftet",
+      "inferred": "Udledt",
+      "hypothesis": "Gæt"
+    },
     "habits": {
       "title": "Bragnan kan spare dig for det her",
       "approval": "{count, plural, one {Du har for nylig godkendt “{name}” i {count} anmodning og aldrig afvist det. Tillade det uden at spørge dig?} other {Du har for nylig godkendt “{name}” i {count} anmodninger og aldrig afvist det. Tillade det uden at spørge dig?}}",
@@ -17230,6 +18527,8 @@
       "text": "Kopiér svaret",
       "asked": "Kopiér din anmodning",
       "picture": "Kopier som billede",
+      "save": "Gem som billede",
+      "more": "Andre måder at kopiere på",
       "copied": "Kopieret.",
       "failed": "Kunne ikke kopiere. Markér teksten, og kopiér den selv.",
       "copy": "Kopiér",
@@ -17473,6 +18772,8 @@
       "researchHint": "Meget mere plads: flere trin, flere kilder, hjælpere side om side.",
       "researchOff": "Din rolle inkluderer ikke dybdegående research.",
       "budget": "Budget for denne anmodning…",
+      "sendMore": "Andre måder at sende på",
+      "sendApart": "Send som et nyt emne",
       "attachments": {
         "list": "Vedhæftede filer",
         "numberHint": "Fil {n}. Skriv “fil {n}” i din besked for at tale om denne.",
@@ -17507,6 +18808,10 @@
         "elapsed": "Tid brugt på at lytte",
         "nothing": "Intet blev hørt. Kontrollér mikrofonen, og prøv igen."
       }
+    },
+    "privately": {
+      "with_memory": "Send privat, med hvad Bragnan ved om dig",
+      "blank": "Send privat, uden noget om dig"
     },
     "limits": {
       "title": "Budget for denne anmodning",
@@ -19023,6 +20328,38 @@
       "installed": "Installerte apper"
     },
     "approval": {
+      "title": "Tillat: {action}?",
+      "titleSeveral": "Tillat: {action}? (×{count})",
+      "approve": "Tillat",
+      "deny": "Avslå",
+      "oneByOne": "Svar én etter én",
+      "together": "Svar alle på én gang ({count})",
+      "risk": {
+        "low": "Lav risiko",
+        "sensitive": "Sensitiv",
+        "critical": "Kritisk"
+      },
+      "everyTime": "Kritiske handlinger spør hver gang.",
+      "longer": {
+        "label": "For lengre tid",
+        "once": "Denne gangen",
+        "these": "Disse",
+        "onceAbout": "Den spør igjen neste gang.",
+        "request": "Inntil denne forespørselen avsluttes",
+        "hour": "I én time",
+        "always": "Alltid",
+        "anyAddress": "Enhver adresse, uansett nettsted.",
+        "sameAction": "Hver gang den vil gjøre dette: {action}.",
+        "noDoubt": "Ingen ekstra sjekk før dette: {action}.",
+        "noDoubtAbout": "Bragnan spør likevel før en hemmelighet forlater systemet, eller etter en tekst laget for å styre det.",
+        "alwaysAbout": "Du kan trekke det tilbake i Min Bragnan, under Tillatelser.",
+        "whatever": "Alt, uansett handling",
+        "whateverAbout": "Den spør fortsatt før den betaler, bruker en hemmelighet fra hvelvet ditt, sletter noe for godt eller handler på datamaskinen din, og for de få handlingene som alltid spør. En administrator kan tillate alt permanent under Administrasjon, Autonomi.",
+        "everything": "Alt med {service}",
+        "everythingAbout": "Hver handling av {service}, også en som ikke kan angres.",
+        "everythingAlways": "Hver handling av {service}, bortsett fra de som den sier ødelegger noe. Du kan trekke det tilbake i Min Bragnan, under Tillatelser.",
+        "everythingDestroys": "Ikke herfra: tjenesten sier at denne handlingen ødelegger noe. Tillat den for seg selv, ovenfor."
+      },
       "outsideContent": "Spurt fordi denne forespørselen leste innhold utenfra (en nettside, en e-post, en annen tjeneste), som kan prøve å styre Bragnan.",
       "unknownAddress": "Spurt fordi denne forespørselen leste innhold utenfra, og ingen ga den denne adressen: verken du eller det den leste. En adresse kan bære data ut.",
       "why": {
@@ -19188,6 +20525,111 @@
       "approvals": "{count, plural, one {En handling venter på ditt svar.} other {# handlinger venter på ditt svar.}}"
     },
     "hologram": "Hva Bragnan gjør: {action}",
+    "tasks": {
+      "place": "Vis",
+      "places": {
+        "all": "Alle oppgaver",
+        "inbox": "Innboks"
+      },
+      "search": "Søk",
+      "showDone": "Vis fullførte og kansellerte oppgaver",
+      "noResults": "Ingen oppgave samsvarer med søket ditt.",
+      "empty": "Ingen oppgaver her. Legg til en over eller spør Bragnan.",
+      "overdue": "Forfalt siden {date}",
+      "priorities": {
+        "0": "Ingen prioritet",
+        "1": "Lav",
+        "2": "Middels",
+        "3": "Høy",
+        "4": "Haster"
+      },
+      "blocked": "Venter",
+      "blockedInfo": "En annen oppgave må gjøres først. Åpne denne for å se hvilken.",
+      "subtasksDone": "{done}/{total} deloppgaver",
+      "byAgent": "Lagt til av Bragnan",
+      "hasReminder": "Du har en påminnelse",
+      "assignedToAgent": "For Bragnan",
+      "states": {
+        "marked": "For Bragnan",
+        "waiting": "Bragnan vil gjøre den",
+        "working": "Bragnan jobber med den",
+        "asking": "Trenger svar fra deg",
+        "review": "Til lesing",
+        "failed": "Ikke fullført",
+        "stopped": "Stoppet"
+      }
+    },
+    "inbox": {
+      "delete": "Fjern dette varselet",
+      "markRead": "Marker som lest",
+      "alert": "Varsel",
+      "themes": {
+        "approvals": "Venter på deg",
+        "reminders": "Påminnelser",
+        "tasks": "Oppgaver",
+        "people": "Personer",
+        "files": "Filer",
+        "apps": "Apper",
+        "github": "GitHub",
+        "system": "Administrasjon",
+        "general": "Annet"
+      },
+      "hour": "Tidspunkt for sammendraget",
+      "reminders": {
+        "coming": "Kommende påminnelser",
+        "none": "Ingen kommende påminnelse.",
+        "delete": "Avbryt denne påminnelsen",
+        "deleteNamed": "Avbryt påminnelsen {text}",
+        "deleteConfirm": "Avbryt påminnelsen «{text}»?",
+        "repeats": {
+          "never": "En gang",
+          "daily": "Hver dag",
+          "weekdays": "Hver ukedag",
+          "weekly": "Hver uke",
+          "monthly": "Hver måned"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Mer for {name}",
+      "search": "Søk etter navn",
+      "noMatch": "Ingen filer samsvarer med dette søket.",
+      "emptyFavorites": "Ingen favoritter ennå. Merk en fil som favoritt for å finne den her.",
+      "emptyTrash": "Papirkurven er tom.",
+      "byAgent": "Av Bragnan",
+      "deletedOn": "Slettet {date}",
+      "newFolder": "Ny mappe",
+      "folderName": "Mappenavn",
+      "create": "Opprett",
+      "favoriteNamed": "Legg {name} til i favoritter",
+      "unfavoriteNamed": "Fjern {name} fra favoritter",
+      "trashNamed": "Flytt {name} til papirkurven",
+      "trashed": "Flyttet til papirkurven",
+      "restoreNamed": "Gjenopprett {name}",
+      "views": {
+        "label": "Vis",
+        "all": "Alle filer",
+        "favorites": "Favoritter",
+        "trash": "Papirkurv",
+        "sorting": "Sortering",
+        "sortingCount": "Sortering ({count})"
+      },
+      "scan": {
+        "infected": "Satt i karantene",
+        "pending": "Skanner",
+        "quarantined": "En skadelig programvare-skanning flagget denne filen ({detail}). Den kan ikke åpnes, lastes ned eller deles."
+      },
+      "scanInfo": {
+        "infected": "En skanning for skadelig programvare flagget denne filen: den kan ikke åpnes, lastes ned eller deles.",
+        "pending": "Filen blir sjekket for skadelig programvare."
+      },
+      "path": "Mappesti"
+    },
+    "memory": {
+      "confirmed": "Bekreftet",
+      "inferred": "Utledet",
+      "hypothesis": "Gjetning"
+    },
     "habits": {
       "title": "Bragnan kan spare deg for dette",
       "approval": "{count, plural, one {Du godkjente «{name}» i {count} forespørsel i det siste, og avslo den aldri. Tillate det uten å spørre deg?} other {Du godkjente «{name}» i {count} forespørsler i det siste, og avslo den aldri. Tillate det uten å spørre deg?}}",
@@ -19322,6 +20764,8 @@
       "text": "Kopier svaret",
       "asked": "Kopier forespørselen din",
       "picture": "Kopier som bilde",
+      "save": "Lagre som bilde",
+      "more": "Andre måter å kopiere på",
       "copied": "Kopiert.",
       "failed": "Kunne ikke kopiere. Merk teksten og kopier den selv.",
       "copy": "Kopier",
@@ -19565,6 +21009,8 @@
       "researchHint": "Mye mer rom: flere steg, flere kilder, hjelpere side om side.",
       "researchOff": "Rollen din inkluderer ikke dyp forskning.",
       "budget": "Budsjett for denne forespørselen…",
+      "sendMore": "Andre måter å sende på",
+      "sendApart": "Send som et nytt emne",
       "attachments": {
         "list": "Vedlegg",
         "numberHint": "Fil {n}. Skriv «fil {n}» i meldingen for å snakke om denne.",
@@ -19599,6 +21045,10 @@
         "elapsed": "Tid brukt på lytting",
         "nothing": "Ingenting ble hørt. Sjekk mikrofonen og prøv igjen."
       }
+    },
+    "privately": {
+      "with_memory": "Send privat, med det Bragnan vet om deg",
+      "blank": "Send privat, uten noe om deg"
     },
     "limits": {
       "title": "Budsjett for denne forespørselen",
@@ -21115,6 +22565,38 @@
       "installed": "Asennetut sovellukset"
     },
     "approval": {
+      "title": "Sallitaanko: {action}?",
+      "titleSeveral": "Salli: {action}? (×{count})",
+      "approve": "Salli",
+      "deny": "Kieltäydy",
+      "oneByOne": "Vastaa yksi kerrallaan",
+      "together": "Vastaa kaikki kerralla ({count})",
+      "risk": {
+        "low": "Pieni riski",
+        "sensitive": "Arkaluonteinen",
+        "critical": "Kriittinen"
+      },
+      "everyTime": "Kriittiset toimet kysyvät joka kerta.",
+      "longer": {
+        "label": "Salli pidemmäksi aikaa",
+        "once": "Tällä kertaa",
+        "these": "Nämä",
+        "onceAbout": "Se kysyy uudelleen ensi kerralla.",
+        "request": "Kunnes tämä pyyntö päättyy",
+        "hour": "Tunniksi",
+        "always": "Aina",
+        "anyAddress": "Mikä tahansa osoite, sivustosta riippumatta.",
+        "sameAction": "Aina kun se haluaa tehdä tämän: {action}.",
+        "noDoubt": "Ei toista katsausta ennen tätä: {action}.",
+        "noDoubtAbout": "Bragnan kysyy silti ennen kuin salaisuus lähtee, tai ohjailevan tekstin jälkeen.",
+        "alwaysAbout": "Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet.",
+        "whatever": "Kaikki, toiminnosta riippumatta",
+        "whateverAbout": "Se kysyy silti ennen kuin se maksaa, käyttää holvisi salaisuutta, poistaa jotain pysyvästi tai toimii tietokoneellasi, ja se kysyy myös niiden harvojen toimintojen kohdalla, jotka kysyvät aina. Ylläpitäjä voi sallia kaiken pysyvästi kohdassa Hallinta, Autonomia.",
+        "everything": "Kaikki {service}:n kanssa",
+        "everythingAbout": "Jokainen {service}:n toiminto, jopa sellainen, jota ei voi peruuttaa.",
+        "everythingAlways": "Jokainen {service}:n toiminto, paitsi ne, joiden se sanoo tuhoavan jotain. Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet.",
+        "everythingDestroys": "Ei täältä: palvelu sanoo, että tämä toiminto tuhoaa jotain. Salli se erikseen ylhäältä."
+      },
       "outsideContent": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta (verkkosivulta, sähköpostista, toisesta palvelusta), mikä saattaa yrittää ohjata Bragnania.",
       "unknownAddress": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta, eikä kukaan antanut sille tätä osoitetta: et sinä eikä se, mitä se luki. Osoite voi viedä tietoja ulos.",
       "why": {
@@ -21280,6 +22762,111 @@
       "approvals": "{count, plural, one {Toiminto odottaa vastaustasi.} other {# toimintoa odottavat vastaustasi.}}"
     },
     "hologram": "Mitä Bragnan tekee: {action}",
+    "tasks": {
+      "place": "Näytä",
+      "places": {
+        "all": "Kaikki tehtävät",
+        "inbox": "Saapuneet"
+      },
+      "search": "Hae",
+      "showDone": "Näytä valmiit ja peruutetut tehtävät",
+      "noResults": "Yksikään tehtävä ei vastaa hakua.",
+      "empty": "Täällä ei ole tehtäviä. Lisää yksi yllä tai kysy Bragnanilta.",
+      "overdue": "Myöhässä {date} alkaen",
+      "priorities": {
+        "0": "Ei prioriteettia",
+        "1": "Matala",
+        "2": "Keskitaso",
+        "3": "Korkea",
+        "4": "Kiireellinen"
+      },
+      "blocked": "Odottaa",
+      "blockedInfo": "Toinen tehtävä on tehtävä ensin. Avaa tämä nähdäksesi mikä.",
+      "subtasksDone": "{done}/{total} alitehtävää",
+      "byAgent": "Lisännyt Bragnan",
+      "hasReminder": "Sinulla on muistutus",
+      "assignedToAgent": "Bragnanille",
+      "states": {
+        "marked": "Bragnanille",
+        "waiting": "Bragnan tekee sen",
+        "working": "Bragnan työstää sitä",
+        "asking": "Tarvitsee vastauksesi",
+        "review": "Luettavana",
+        "failed": "Ei valmis",
+        "stopped": "Pysäytetty"
+      }
+    },
+    "inbox": {
+      "delete": "Poista tämä ilmoitus",
+      "markRead": "Merkitse luetuksi",
+      "alert": "Hälytys",
+      "themes": {
+        "approvals": "Odottaa sinua",
+        "reminders": "Muistutukset",
+        "tasks": "Tehtävät",
+        "people": "Ihmiset",
+        "files": "Tiedostot",
+        "apps": "Sovellukset",
+        "github": "GitHub",
+        "system": "Hallinto",
+        "general": "Muut"
+      },
+      "hour": "Koosteen aika",
+      "reminders": {
+        "coming": "Tulevat muistutukset",
+        "none": "Ei tulevia muistutuksia.",
+        "delete": "Peruuta tämä muistutus",
+        "deleteNamed": "Peruuta muistutus {text}",
+        "deleteConfirm": "Peruuta muistutus ”{text}”?",
+        "repeats": {
+          "never": "Kerran",
+          "daily": "Joka päivä",
+          "weekdays": "Joka arkipäivä",
+          "weekly": "Joka viikko",
+          "monthly": "Joka kuukausi"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Lisää kohteelle {name}",
+      "search": "Hae nimellä",
+      "noMatch": "Yksikään tiedosto ei vastaa tätä hakua.",
+      "emptyFavorites": "Ei vielä suosikkeja. Merkitse tiedosto tähdellä löytääksesi sen täältä.",
+      "emptyTrash": "Roskakori on tyhjä.",
+      "byAgent": "Tekijä: Bragnan",
+      "deletedOn": "Poistettu {date}",
+      "newFolder": "Uusi kansio",
+      "folderName": "Kansion nimi",
+      "create": "Luo",
+      "favoriteNamed": "Lisää {name} suosikkeihin",
+      "unfavoriteNamed": "Poista {name} suosikeista",
+      "trashNamed": "Siirrä {name} roskakoriin",
+      "trashed": "Siirretty roskakoriin",
+      "restoreNamed": "Palauta {name}",
+      "views": {
+        "label": "Näytä",
+        "all": "Kaikki tiedostot",
+        "favorites": "Suosikit",
+        "trash": "Roskakori",
+        "sorting": "Lajittelu",
+        "sortingCount": "Lajittelu ({count})"
+      },
+      "scan": {
+        "infected": "Karanteenissa",
+        "pending": "Skannataan",
+        "quarantined": "Haittaohjelmatarkistus merkitsi tämän tiedoston ({detail}). Sitä ei voi avata, ladata tai jakaa."
+      },
+      "scanInfo": {
+        "infected": "Haittaohjelmatarkistus merkitsi tämän tiedoston: sitä ei voi avata, ladata tai jakaa.",
+        "pending": "Tiedostoa tarkistetaan haittaohjelmien varalta."
+      },
+      "path": "Kansion polku"
+    },
+    "memory": {
+      "confirmed": "Vahvistettu",
+      "inferred": "Päätelty",
+      "hypothesis": "Arvaus"
+    },
     "habits": {
       "title": "Bragnan voi säästää sinulta tämän",
       "approval": "{count, plural, one {Hyväksyit ”{name}” {count} pyynnössä viime aikoina etkä koskaan kieltäytynyt. Sallitaanko se kysymättä?} other {Hyväksyit ”{name}” {count} pyynnöissä viime aikoina etkä koskaan kieltäytynyt. Sallitaanko se kysymättä?}}",
@@ -21414,6 +23001,8 @@
       "text": "Kopioi vastaus",
       "asked": "Kopioi pyyntösi",
       "picture": "Kopioi kuvana",
+      "save": "Tallenna kuvana",
+      "more": "Muut kopiointitavat",
       "copied": "Kopioitu.",
       "failed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se itse.",
       "copy": "Kopioi",
@@ -21657,6 +23246,8 @@
       "researchHint": "Paljon enemmän tilaa: enemmän vaiheita, enemmän lähteitä, avustajat rinnakkain.",
       "researchOff": "Roolisi ei sisällä syvätutkimusta.",
       "budget": "Tämän pyynnön budjetti…",
+      "sendMore": "Muita tapoja lähettää",
+      "sendApart": "Lähetä uutena aiheena",
       "attachments": {
         "list": "Liitteet",
         "numberHint": "Tiedosto {n}. Kirjoita viestiisi ”tiedosto {n}”, kun tarkoitat tätä.",
@@ -21691,6 +23282,10 @@
         "elapsed": "Kuunteluaika",
         "nothing": "Mitään ei kuultu. Tarkista mikrofoni ja yritä uudelleen."
       }
+    },
+    "privately": {
+      "with_memory": "Lähetä yksityisesti, sen kanssa mitä Bragnan tietää sinusta",
+      "blank": "Lähetä yksityisesti, ilman mitään sinusta"
     },
     "limits": {
       "title": "Tämän pyynnön budjetti",
@@ -23207,6 +24802,38 @@
       "installed": "已安装的应用"
     },
     "approval": {
+      "title": "允许：{action}？",
+      "titleSeveral": "允许：{action}？(×{count})",
+      "approve": "允许",
+      "deny": "拒绝",
+      "oneByOne": "逐一回答",
+      "together": "一次性全部回答 ({count})",
+      "risk": {
+        "low": "低风险",
+        "sensitive": "敏感",
+        "critical": "关键"
+      },
+      "everyTime": "关键操作每次都会询问。",
+      "longer": {
+        "label": "允许更久",
+        "once": "本次",
+        "these": "这些",
+        "onceAbout": "下次会再次询问。",
+        "request": "直到此请求结束",
+        "hour": "一小时",
+        "always": "始终",
+        "anyAddress": "任何地址，无论是什么网站。",
+        "sameAction": "每次它想要执行此操作时：{action}。",
+        "noDoubt": "执行此操作前无需再次确认：{action}。",
+        "noDoubtAbout": "但在机密外泄前，或在收到用于引导它的文本后，Bragnan 仍会询问。",
+        "alwaysAbout": "您可以在“我的 Bragnan”的“权限”下收回。",
+        "whatever": "一切，无论何种操作",
+        "whateverAbout": "它仍会在付款、使用您保险库中的密钥、永久删除某些内容或在您的计算机上执行操作之前询问，对于少数始终会询问的操作也是如此。管理员可以在“管理”的“自主性”中永久允许所有操作。",
+        "everything": "与{service}相关的一切",
+        "everythingAbout": "{service}的每一个操作，即使是无法撤销的。",
+        "everythingAlways": "{service}的每一个操作，除了那些它说会销毁某些内容的操作。您可以在“我的 Bragnan”的“权限”下收回。",
+        "everythingDestroys": "不在此处：该服务表示此操作会销毁某些内容。请单独允许它，见上方。"
+      },
       "outsideContent": "由于此请求读取了外部内容（网页、电子邮件或其他服务），可能试图引导 Bragnan，因此需要询问。",
       "unknownAddress": "询问原因：此请求读取了外部内容，且无人提供此地址：既不是您，也不是它所读取的内容。地址可以携带数据出去。",
       "why": {
@@ -23372,6 +24999,111 @@
       "approvals": "{count, plural, one {有一个操作等待您的回答。} other {有 # 个操作等待您的回答。}}"
     },
     "hologram": "Bragnan正在做什么：{action}",
+    "tasks": {
+      "place": "显示",
+      "places": {
+        "all": "所有任务",
+        "inbox": "收件箱"
+      },
+      "search": "搜索",
+      "showDone": "显示已完成和已取消的任务",
+      "noResults": "没有任务匹配您的搜索。",
+      "empty": "这里没有任务。在上方添加一个或询问 Bragnan。",
+      "overdue": "自 {date} 起逾期",
+      "priorities": {
+        "0": "无优先级",
+        "1": "低",
+        "2": "中",
+        "3": "高",
+        "4": "紧急"
+      },
+      "blocked": "等待中",
+      "blockedInfo": "必须先完成另一个任务。打开此任务可查看是哪个。",
+      "subtasksDone": "{done}/{total} 个子任务",
+      "byAgent": "由 Bragnan 添加",
+      "hasReminder": "您有一个提醒",
+      "assignedToAgent": "分配给 Bragnan",
+      "states": {
+        "marked": "给Bragnan",
+        "waiting": "Bragnan将执行",
+        "working": "Bragnan正在处理",
+        "asking": "需要您的回答",
+        "review": "待阅读",
+        "failed": "未完成",
+        "stopped": "已停止"
+      }
+    },
+    "inbox": {
+      "delete": "删除此通知",
+      "markRead": "标为已读",
+      "alert": "提醒",
+      "themes": {
+        "approvals": "等待您处理",
+        "reminders": "提醒",
+        "tasks": "任务",
+        "people": "人员",
+        "files": "文件",
+        "apps": "应用",
+        "github": "GitHub",
+        "system": "管理",
+        "general": "其他"
+      },
+      "hour": "摘要时间",
+      "reminders": {
+        "coming": "即将到来的提醒",
+        "none": "没有即将到来的提醒。",
+        "delete": "取消此提醒",
+        "deleteNamed": "取消提醒 {text}",
+        "deleteConfirm": "取消提醒“{text}”？",
+        "repeats": {
+          "never": "一次",
+          "daily": "每天",
+          "weekdays": "每个工作日",
+          "weekly": "每周",
+          "monthly": "每月"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "更多关于 {name}",
+      "search": "按名称搜索",
+      "noMatch": "没有文件匹配此搜索。",
+      "emptyFavorites": "还没有收藏的文件。给文件加星标即可在此处找到。",
+      "emptyTrash": "回收站为空。",
+      "byAgent": "由 Bragnan 提供",
+      "deletedOn": "删除于 {date}",
+      "newFolder": "新建文件夹",
+      "folderName": "文件夹名称",
+      "create": "创建",
+      "favoriteNamed": "将 {name} 添加到收藏",
+      "unfavoriteNamed": "将 {name} 从收藏中移除",
+      "trashNamed": "将 {name} 移至回收站",
+      "trashed": "已移至回收站",
+      "restoreNamed": "恢复 {name}",
+      "views": {
+        "label": "显示",
+        "all": "所有文件",
+        "favorites": "收藏夹",
+        "trash": "回收站",
+        "sorting": "排序",
+        "sortingCount": "排序 ({count})"
+      },
+      "scan": {
+        "infected": "已隔离",
+        "pending": "正在扫描",
+        "quarantined": "恶意软件扫描标记了此文件（{detail}）。无法打开、下载或共享。"
+      },
+      "scanInfo": {
+        "infected": "恶意软件扫描标记了此文件：无法打开、下载或共享。",
+        "pending": "文件正在接受恶意软件检查。"
+      },
+      "path": "文件夹路径"
+    },
+    "memory": {
+      "confirmed": "已确认",
+      "inferred": "推断",
+      "hypothesis": "猜测"
+    },
     "habits": {
       "title": "Bragnan 可以为您省去这些",
       "approval": "{count, plural, other {您最近在 {count} 个请求中批准了“{name}”，且从未拒绝。是否允许它不再询问？}}",
@@ -23506,6 +25238,8 @@
       "text": "复制答案",
       "asked": "复制您的请求",
       "picture": "以图片形式复制",
+      "save": "保存为图片",
+      "more": "其他复制方式",
       "copied": "已复制。",
       "failed": "无法复制。请选中文字并手动复制。",
       "copy": "复制",
@@ -23749,6 +25483,8 @@
       "researchHint": "更多空间：更多步骤、更多来源、助手并排工作。",
       "researchOff": "您的角色不包括深度研究。",
       "budget": "此请求的预算……",
+      "sendMore": "其他发送方式",
+      "sendApart": "作为新话题发送",
       "attachments": {
         "list": "附件",
         "numberHint": "文件 {n}。在消息中写“文件 {n}”即可指代这个文件。",
@@ -23783,6 +25519,10 @@
         "elapsed": "已聆听时间",
         "nothing": "未听到任何内容。请检查麦克风并重试。"
       }
+    },
+    "privately": {
+      "with_memory": "私密发送，附带Bragnan对您的了解",
+      "blank": "私密发送，不附带任何关于您的信息"
     },
     "limits": {
       "title": "此请求的预算",
@@ -25299,6 +27039,38 @@
       "installed": "インストール済みアプリ"
     },
     "approval": {
+      "title": "{action} を許可しますか？",
+      "titleSeveral": "許可: {action}? (×{count})",
+      "approve": "許可",
+      "deny": "拒否",
+      "oneByOne": "一つずつ回答する",
+      "together": "すべて一度に回答する ({count})",
+      "risk": {
+        "low": "低リスク",
+        "sensitive": "要注意",
+        "critical": "重大"
+      },
+      "everyTime": "重大な操作は毎回確認します。",
+      "longer": {
+        "label": "長く許可する",
+        "once": "今回のみ",
+        "these": "これら",
+        "onceAbout": "次回また尋ねます。",
+        "request": "このリクエストが終了するまで",
+        "hour": "1時間",
+        "always": "常に",
+        "anyAddress": "サイトを問わず、任意のアドレス",
+        "sameAction": "これを行いたいときは毎回: {action}。",
+        "noDoubt": "これについては再確認なし: {action}。",
+        "noDoubtAbout": "Bragnanは秘密が外部に出る前、またはそれを誘導するために作られたテキストの後には依然として尋ねます。",
+        "alwaysAbout": "マイBragnanの「権限」で取り消すことができます。",
+        "whatever": "すべて、どのような操作でも",
+        "whateverAbout": "支払い、保管庫のシークレットの使用、完全な削除、コンピューター上での操作の前には、引き続き確認を求めます。また、常に確認を求める少数の操作についても同様です。管理者は「管理」の「自律性」で、すべてを恒久的に許可できます。",
+        "everything": "{service} に関するすべて",
+        "everythingAbout": "{service} のすべてのアクション（元に戻せないものも含む）",
+        "everythingAlways": "{service} のすべてのアクション（何かを破壊すると明示されているものを除く）。マイBragnanの「権限」で取り消すことができます。",
+        "everythingDestroys": "ここからは許可できません：このアクションは何かを破壊するとサービスが示しています。上記で個別に許可してください。"
+      },
       "outsideContent": "このリクエストが外部（Webページ、メール、他のサービス）のコンテンツを読み取ったため確認しています。外部コンテンツは Bragnan を誘導しようとする可能性があります。",
       "unknownAddress": "このリクエストが外部からコンテンツを読み取ったため、誰もこのアドレスを与えなかったので尋ねられました。あなたも、読み取ったものも与えていません。アドレスはデータを運び出すことができます。",
       "why": {
@@ -25464,6 +27236,111 @@
       "approvals": "{count, plural, one {#件のアクションがあなたの回答を待っています。} other {#件のアクションがあなたの回答を待っています。}}"
     },
     "hologram": "Bragnanが行っていること: {action}",
+    "tasks": {
+      "place": "表示",
+      "places": {
+        "all": "すべてのタスク",
+        "inbox": "受信トレイ"
+      },
+      "search": "検索",
+      "showDone": "完了およびキャンセルされたタスクを表示",
+      "noResults": "検索に一致するタスクはありません。",
+      "empty": "ここにはタスクがありません。上で追加するか、Bragnanに依頼してください。",
+      "overdue": "{date} から期限超過",
+      "priorities": {
+        "0": "優先度なし",
+        "1": "低",
+        "2": "中",
+        "3": "高",
+        "4": "緊急"
+      },
+      "blocked": "待機中",
+      "blockedInfo": "先に別のタスクを完了する必要があります。このタスクを開いて確認してください。",
+      "subtasksDone": "{done}/{total} サブタスク",
+      "byAgent": "Bragnan によって追加されました",
+      "hasReminder": "リマインダーがあります",
+      "assignedToAgent": "Bragnan 向け",
+      "states": {
+        "marked": "Bragnan用",
+        "waiting": "Bragnanが実行します",
+        "working": "Bragnanが処理中",
+        "asking": "あなたの回答が必要",
+        "review": "読む",
+        "failed": "完了していません",
+        "stopped": "停止しました"
+      }
+    },
+    "inbox": {
+      "delete": "この通知を削除する",
+      "markRead": "既読にする",
+      "alert": "アラート",
+      "themes": {
+        "approvals": "承認待ち",
+        "reminders": "リマインダー",
+        "tasks": "タスク",
+        "people": "人",
+        "files": "ファイル",
+        "apps": "アプリ",
+        "github": "GitHub",
+        "system": "管理",
+        "general": "その他"
+      },
+      "hour": "ダイジェストの時間",
+      "reminders": {
+        "coming": "今後のリマインダー",
+        "none": "今後のリマインダーはありません。",
+        "delete": "このリマインダーをキャンセル",
+        "deleteNamed": "リマインダー {text} をキャンセル",
+        "deleteConfirm": "リマインダー「{text}」をキャンセルしますか？",
+        "repeats": {
+          "never": "1回",
+          "daily": "毎日",
+          "weekdays": "毎週平日",
+          "weekly": "毎週",
+          "monthly": "毎月"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "{name}の詳細",
+      "search": "名前で検索",
+      "noMatch": "この検索に一致するファイルはありません。",
+      "emptyFavorites": "まだお気に入りはありません。ファイルにスターを付けるとここに表示されます。",
+      "emptyTrash": "ゴミ箱は空です。",
+      "byAgent": "Bragnan による",
+      "deletedOn": "{date} に削除",
+      "newFolder": "新しいフォルダ",
+      "folderName": "フォルダ名",
+      "create": "作成",
+      "favoriteNamed": "{name} をお気に入りに追加",
+      "unfavoriteNamed": "{name} をお気に入りから削除",
+      "trashNamed": "{name} をゴミ箱に移動",
+      "trashed": "ゴミ箱に移動しました",
+      "restoreNamed": "{name} を復元",
+      "views": {
+        "label": "表示",
+        "all": "すべてのファイル",
+        "favorites": "お気に入り",
+        "trash": "ゴミ箱",
+        "sorting": "並び替え",
+        "sortingCount": "並び替え ({count})"
+      },
+      "scan": {
+        "infected": "隔離済み",
+        "pending": "スキャン中",
+        "quarantined": "マルウェアスキャンでこのファイルにフラグが立てられました ({detail})。開く、ダウンロード、共有はできません。"
+      },
+      "scanInfo": {
+        "infected": "マルウェアスキャンでこのファイルに問題が検出されました: 開く、ダウンロード、共有はできません。",
+        "pending": "ファイルのマルウェアチェックを実行中です。"
+      },
+      "path": "フォルダパス"
+    },
+    "memory": {
+      "confirmed": "確認済み",
+      "inferred": "推測",
+      "hypothesis": "推測"
+    },
     "habits": {
       "title": "Bragnanがこの手間を省けます",
       "approval": "{count, plural, other {最近{count}件のリクエストで「{name}」を承認し、一度も拒否していません。今後は確認なしで許可しますか？}}",
@@ -25598,6 +27475,8 @@
       "text": "回答をコピー",
       "asked": "リクエストをコピー",
       "picture": "画像としてコピー",
+      "save": "画像として保存",
+      "more": "他のコピー方法",
       "copied": "コピーしました。",
       "failed": "コピーできませんでした。テキストを選択して、手動でコピーしてください。",
       "copy": "コピー",
@@ -25841,6 +27720,8 @@
       "researchHint": "より多くの余地：より多くのステップ、より多くの情報源、ヘルパーを並べて表示。",
       "researchOff": "あなたのロールにはディープリサーチは含まれていません。",
       "budget": "このリクエストの予算…",
+      "sendMore": "他の送信方法",
+      "sendApart": "新しいトピックとして送信します",
       "attachments": {
         "list": "添付ファイル",
         "numberHint": "ファイル {n}。このファイルについて話すには、メッセージに「ファイル {n}」と書いてください。",
@@ -25875,6 +27756,10 @@
         "elapsed": "録音時間",
         "nothing": "何も聞き取れませんでした。マイクを確認してもう一度お試しください。"
       }
+    },
+    "privately": {
+      "with_memory": "Bragnanがあなたについて知っている情報とともにプライベート送信",
+      "blank": "あなたに関する情報なしでプライベート送信"
     },
     "limits": {
       "title": "このリクエストの予算",
@@ -27391,6 +29276,38 @@
       "installed": "설치된 앱"
     },
     "approval": {
+      "title": "{action}을(를) 허용하시겠습니까?",
+      "titleSeveral": "허용: {action}? (×{count})",
+      "approve": "허용",
+      "deny": "거부",
+      "oneByOne": "하나씩 응답",
+      "together": "한 번에 모두 응답 ({count})",
+      "risk": {
+        "low": "낮은 위험",
+        "sensitive": "민감",
+        "critical": "심각"
+      },
+      "everyTime": "심각한 작업은 매번 묻습니다.",
+      "longer": {
+        "label": "더 오래 허용",
+        "once": "이번만",
+        "these": "이것들",
+        "onceAbout": "다음에 다시 묻습니다.",
+        "request": "이 요청이 끝날 때까지",
+        "hour": "1시간 동안",
+        "always": "항상",
+        "anyAddress": "사이트에 관계없이 모든 주소",
+        "sameAction": "이 작업을 수행할 때마다: {action}",
+        "noDoubt": "이 작업 전에는 다시 확인하지 않습니다: {action}.",
+        "noDoubtAbout": "Bragnan은 비밀이 외부로 나가기 전이나, 자신을 조종하려고 만든 텍스트 이후에는 여전히 묻습니다.",
+        "alwaysAbout": "내 Bragnan의 권한에서 허용을 취소할 수 있습니다.",
+        "whatever": "모든 것, 어떤 작업이든",
+        "whateverAbout": "결제하기 전, 보관함의 비밀을 사용하기 전, 무언가를 영구적으로 삭제하기 전, 또는 컴퓨터에서 작업을 수행하기 전에는 여전히 확인을 요청하며, 항상 확인을 요청하는 몇 가지 작업에 대해서도 그렇습니다. 관리자는 관리 > 자율성에서 모든 것을 영구적으로 허용할 수 있습니다.",
+        "everything": "{service}의 모든 것",
+        "everythingAbout": "{service}의 모든 작업(되돌릴 수 없는 작업 포함)",
+        "everythingAlways": "{service}의 모든 작업(파괴한다고 명시된 작업 제외). 내 Bragnan의 권한에서 허용을 취소할 수 있습니다.",
+        "everythingDestroys": "여기서는 안 됨: 서비스에서 이 작업이 무언가를 파괴한다고 명시했습니다. 위에서 별도로 허용하세요."
+      },
       "outsideContent": "이 요청이 외부(웹 페이지, 이메일, 다른 서비스)의 콘텐츠를 읽었기 때문에 물었습니다. 이는 Bragnan을 조종하려 할 수 있습니다.",
       "unknownAddress": "이 요청이 외부에서 콘텐츠를 읽었고, 아무도 이 주소를 제공하지 않았기 때문에 승인을 요청했습니다: 사용자도, 읽은 내용도 제공하지 않았습니다. 주소는 데이터를 외부로 전달할 수 있습니다.",
       "why": {
@@ -27556,6 +29473,111 @@
       "approvals": "{count, plural, one {#개 작업이 답변을 기다리고 있습니다.} other {#개 작업이 답변을 기다리고 있습니다.}}"
     },
     "hologram": "Bragnan이 수행 중인 작업: {action}",
+    "tasks": {
+      "place": "보기",
+      "places": {
+        "all": "모든 작업",
+        "inbox": "받은 편지함"
+      },
+      "search": "검색",
+      "showDone": "완료 및 취소된 작업 표시",
+      "noResults": "검색어와 일치하는 작업이 없습니다.",
+      "empty": "작업이 없습니다. 위에 추가하거나 Bragnan에게 물어보세요.",
+      "overdue": "{date}부터 기한 초과",
+      "priorities": {
+        "0": "우선순위 없음",
+        "1": "낮음",
+        "2": "보통",
+        "3": "높음",
+        "4": "긴급"
+      },
+      "blocked": "대기 중",
+      "blockedInfo": "먼저 완료해야 할 다른 작업이 있습니다. 이 작업을 열어 확인하세요.",
+      "subtasksDone": "하위 작업 {done}/{total}",
+      "byAgent": "Bragnan이 추가함",
+      "hasReminder": "알림이 있습니다",
+      "assignedToAgent": "Bragnan용",
+      "states": {
+        "marked": "Bragnan에게",
+        "waiting": "Bragnan이 처리 예정",
+        "working": "Bragnan이 처리 중",
+        "asking": "답변 필요",
+        "review": "읽을 내용",
+        "failed": "완료되지 않음",
+        "stopped": "중단됨"
+      }
+    },
+    "inbox": {
+      "delete": "이 알림 삭제",
+      "markRead": "읽음 표시",
+      "alert": "알림",
+      "themes": {
+        "approvals": "대기 중",
+        "reminders": "미리 알림",
+        "tasks": "작업",
+        "people": "사람",
+        "files": "파일",
+        "apps": "앱",
+        "github": "GitHub",
+        "system": "관리",
+        "general": "기타"
+      },
+      "hour": "요약 시간",
+      "reminders": {
+        "coming": "예정된 알림",
+        "none": "예정된 알림이 없습니다.",
+        "delete": "이 알림 취소",
+        "deleteNamed": "{text} 알림 취소",
+        "deleteConfirm": "“{text}” 알림을 취소하시겠습니까?",
+        "repeats": {
+          "never": "한 번",
+          "daily": "매일",
+          "weekdays": "매주 평일",
+          "weekly": "매주",
+          "monthly": "매월"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "{name}에 대한 추가 옵션",
+      "search": "이름으로 검색",
+      "noMatch": "검색 결과와 일치하는 파일이 없습니다.",
+      "emptyFavorites": "아직 즐겨찾기가 없습니다. 파일에 별표를 표시하면 여기에서 찾을 수 있습니다.",
+      "emptyTrash": "휴지통이 비어 있습니다.",
+      "byAgent": "Bragnan 제공",
+      "deletedOn": "{date}에 삭제됨",
+      "newFolder": "새 폴더",
+      "folderName": "폴더 이름",
+      "create": "만들기",
+      "favoriteNamed": "{name}을(를) 즐겨찾기에 추가",
+      "unfavoriteNamed": "{name}을(를) 즐겨찾기에서 제거",
+      "trashNamed": "{name}을(를) 휴지통으로 이동",
+      "trashed": "휴지통으로 이동됨",
+      "restoreNamed": "{name} 복원",
+      "views": {
+        "label": "보기",
+        "all": "모든 파일",
+        "favorites": "즐겨찾기",
+        "trash": "휴지통",
+        "sorting": "정렬",
+        "sortingCount": "정렬 ({count})"
+      },
+      "scan": {
+        "infected": "격리됨",
+        "pending": "검사 중",
+        "quarantined": "악성코드 검사에서 이 파일({detail})이 감지되었습니다. 열기, 다운로드 또는 공유할 수 없습니다."
+      },
+      "scanInfo": {
+        "infected": "멀웨어 검사에서 이 파일이 문제 있는 것으로 표시되어 열기, 다운로드 또는 공유할 수 없습니다.",
+        "pending": "파일의 멀웨어 검사가 진행 중입니다."
+      },
+      "path": "폴더 경로"
+    },
+    "memory": {
+      "confirmed": "확인됨",
+      "inferred": "추론됨",
+      "hypothesis": "추측"
+    },
     "habits": {
       "title": "Bragnan이 이 수고를 덜어 드릴 수 있습니다",
       "approval": "{count, plural, other {최근 요청 {count}건에서 “{name}”을(를) 승인했으며 거절한 적이 없습니다. 앞으로 묻지 않고 허용할까요?}}",
@@ -27690,6 +29712,8 @@
       "text": "답변 복사",
       "asked": "내 요청 복사",
       "picture": "이미지로 복사",
+      "save": "이미지로 저장",
+      "more": "다른 복사 방법",
       "copied": "복사됨.",
       "failed": "복사하지 못했습니다. 텍스트를 선택해 직접 복사하세요.",
       "copy": "복사",
@@ -27933,6 +29957,8 @@
       "researchHint": "더 넓은 공간: 더 많은 단계, 더 많은 출처, 도우미가 함께 작업합니다.",
       "researchOff": "귀하의 역할에는 심층 연구가 포함되지 않습니다.",
       "budget": "이 요청의 예산…",
+      "sendMore": "다른 보내기 방법",
+      "sendApart": "새 주제로 보내기",
       "attachments": {
         "list": "첨부 파일",
         "numberHint": "파일 {n}. 이 파일에 대해 말하려면 메시지에 “파일 {n}”이라고 쓰세요.",
@@ -27967,6 +29993,10 @@
         "elapsed": "듣는 데 소요된 시간",
         "nothing": "아무 소리도 들리지 않았습니다. 마이크를 확인하고 다시 시도하세요."
       }
+    },
+    "privately": {
+      "with_memory": "Bragnan이 당신에 대해 아는 정보와 함께 비공개로 보내기",
+      "blank": "당신에 대한 정보 없이 비공개로 보내기"
     },
     "limits": {
       "title": "이 요청의 예산",
@@ -29483,6 +31513,38 @@
       "installed": "التطبيقات المثبتة"
     },
     "approval": {
+      "title": "السماح بـ: {action}؟",
+      "titleSeveral": "السماح: {action}؟ (×{count})",
+      "approve": "السماح",
+      "deny": "رفض",
+      "oneByOne": "الإجابة واحدًا تلو الآخر",
+      "together": "الإجابة على الكل مرة واحدة ({count})",
+      "risk": {
+        "low": "مخاطر منخفضة",
+        "sensitive": "حساس",
+        "critical": "حرج"
+      },
+      "everyTime": "الإجراءات الحرجة تطلب الإذن في كل مرة.",
+      "longer": {
+        "label": "لفترة أطول",
+        "once": "هذه المرة فقط",
+        "these": "هذه",
+        "onceAbout": "سيطلب مرة أخرى في المرة القادمة.",
+        "request": "حتى نهاية هذا الطلب",
+        "hour": "لمدة ساعة",
+        "always": "دائمًا",
+        "anyAddress": "أي عنوان، بغض النظر عن الموقع.",
+        "sameAction": "في كل مرة يريد فعل هذا: {action}.",
+        "noDoubt": "لا مراجعة ثانية قبل هذا: {action}.",
+        "noDoubtAbout": "لا يزال Bragnan يسأل قبل أن يخرج سر، أو بعد نص صُنع لتوجيهه.",
+        "alwaysAbout": "يمكنك استرجاعه في “Bragnan الخاص بي”، ضمن “الأذونات”.",
+        "whatever": "كل شيء، أيًا كان الإجراء",
+        "whateverAbout": "لا يزال يطلب الموافقة قبل الدفع، أو استخدام سر من خزنتك، أو حذف شيء نهائيًا، أو التصرف في حاسوبك، وكذلك في الإجراءات القليلة التي تطلب الموافقة دائمًا. يمكن للمسؤول السماح بكل شيء بشكل دائم في الإدارة، الاستقلالية.",
+        "everything": "كل شيء مع {service}",
+        "everythingAbout": "كل إجراء من {service}، حتى الذي لا يمكن التراجع عنه.",
+        "everythingAlways": "كل إجراء من {service}، باستثناء ما يقول إنه يدمر شيئًا. يمكنك استرجاعه في “Bragnan الخاص بي”، ضمن “الأذونات”.",
+        "everythingDestroys": "ليس من هنا: تقول الخدمة أن هذا الإجراء يدمر شيئًا. اسمح به بمفرده، أعلاه."
+      },
       "outsideContent": "تم الطلب لأن هذا الطلب قرأ محتوى من خارج (صفحة ويب، بريد إلكتروني، خدمة أخرى)، مما قد يحاول توجيه Bragnan.",
       "unknownAddress": "تم السؤال لأن هذا الطلب قرأ محتوى من الخارج، ولم يعطه أحد هذا العنوان: لا أنت ولا ما قرأه. يمكن للعنوان أن يحمل البيانات إلى الخارج.",
       "why": {
@@ -29648,6 +31710,111 @@
       "approvals": "{count, plural, zero {# إجراءات تنتظر إجابتك.} one {إجراء ينتظر إجابتك.} two {# إجراءان ينتظران إجابتك.} few {# إجراءات تنتظر إجابتك.} many {# إجراءات تنتظر إجابتك.} other {# إجراءات تنتظر إجابتك.}}"
     },
     "hologram": "ما يفعله Bragnan: {action}",
+    "tasks": {
+      "place": "عرض",
+      "places": {
+        "all": "جميع المهام",
+        "inbox": "صندوق الوارد"
+      },
+      "search": "بحث",
+      "showDone": "عرض المهام المنجزة والملغاة",
+      "noResults": "لا توجد مهمة تطابق بحثك.",
+      "empty": "لا توجد مهام هنا. أضف واحدة أعلاه أو اسأل Bragnan.",
+      "overdue": "متأخرة منذ {date}",
+      "priorities": {
+        "0": "بدون أولوية",
+        "1": "منخفضة",
+        "2": "متوسطة",
+        "3": "عالية",
+        "4": "عاجلة"
+      },
+      "blocked": "في انتظار",
+      "blockedInfo": "يجب إتمام مهمة أخرى أولاً. افتح هذه لترى أيها.",
+      "subtasksDone": "{done}/{total} مهمة فرعية",
+      "byAgent": "أضافها Bragnan",
+      "hasReminder": "لديك تذكير",
+      "assignedToAgent": "لـBragnan",
+      "states": {
+        "marked": "لـ Bragnan",
+        "waiting": "سيفعلها Bragnan",
+        "working": "Bragnan يعمل عليها",
+        "asking": "بحاجة لإجابتك",
+        "review": "للقراءة",
+        "failed": "لم تكتمل",
+        "stopped": "متوقفة"
+      }
+    },
+    "inbox": {
+      "delete": "إزالة هذا الإشعار",
+      "markRead": "تحديد كمقروء",
+      "alert": "تنبيه",
+      "themes": {
+        "approvals": "بانتظارك",
+        "reminders": "التذكيرات",
+        "tasks": "المهام",
+        "people": "الأشخاص",
+        "files": "الملفات",
+        "apps": "التطبيقات",
+        "github": "GitHub",
+        "system": "الإدارة",
+        "general": "أخرى"
+      },
+      "hour": "وقت الملخص اليومي",
+      "reminders": {
+        "coming": "التذكيرات القادمة",
+        "none": "لا توجد تذكيرات قادمة.",
+        "delete": "إلغاء هذا التذكير",
+        "deleteNamed": "إلغاء التذكير {text}",
+        "deleteConfirm": "إلغاء التذكير “{text}”؟",
+        "repeats": {
+          "never": "مرة واحدة",
+          "daily": "كل يوم",
+          "weekdays": "كل يوم عمل",
+          "weekly": "كل أسبوع",
+          "monthly": "كل شهر"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "المزيد لـ {name}",
+      "search": "البحث بالاسم",
+      "noMatch": "لا يوجد ملف يطابق هذا البحث.",
+      "emptyFavorites": "لا توجد مفضلة بعد. قم بتعليم ملف بنجمة لتجده هنا.",
+      "emptyTrash": "سلة المهملات فارغة.",
+      "byAgent": "بواسطة Bragnan",
+      "deletedOn": "حُذف {date}",
+      "newFolder": "مجلد جديد",
+      "folderName": "اسم المجلد",
+      "create": "إنشاء",
+      "favoriteNamed": "إضافة {name} إلى المفضلة",
+      "unfavoriteNamed": "إزالة {name} من المفضلة",
+      "trashNamed": "نقل {name} إلى سلة المهملات",
+      "trashed": "تم النقل إلى سلة المهملات",
+      "restoreNamed": "استعادة {name}",
+      "views": {
+        "label": "عرض",
+        "all": "جميع الملفات",
+        "favorites": "المفضلة",
+        "trash": "سلة المهملات",
+        "sorting": "الترتيب",
+        "sortingCount": "الترتيب ({count})"
+      },
+      "scan": {
+        "infected": "محجوز",
+        "pending": "جاري الفحص",
+        "quarantined": "اكتشف فحص البرامج الضارة هذا الملف ({detail}). لا يمكن فتحه أو تنزيله أو مشاركته."
+      },
+      "scanInfo": {
+        "infected": "تم وضع علامة على هذا الملف بواسطة فحص البرامج الضارة: لا يمكن فتحه أو تنزيله أو مشاركته.",
+        "pending": "يتم فحص الملف بحثًا عن البرامج الضارة."
+      },
+      "path": "مسار المجلد"
+    },
+    "memory": {
+      "confirmed": "مؤكد",
+      "inferred": "مستنتج",
+      "hypothesis": "تخمين"
+    },
     "habits": {
       "title": "يمكن لـ Bragnan أن يوفر عليك هذا",
       "approval": "{count, plural, zero {لم توافق على “{name}” في أي طلب مؤخرًا. هل تسمح به دون سؤالك؟} one {وافقت على “{name}” في طلب واحد مؤخرًا، ولم ترفضه أبدًا. هل تسمح به دون سؤالك؟} two {وافقت على “{name}” في طلبين مؤخرًا، ولم ترفضه أبدًا. هل تسمح به دون سؤالك؟} few {وافقت على “{name}” في {count} طلبات مؤخرًا، ولم ترفضه أبدًا. هل تسمح به دون سؤالك؟} many {وافقت على “{name}” في {count} طلبًا مؤخرًا، ولم ترفضه أبدًا. هل تسمح به دون سؤالك؟} other {وافقت على “{name}” في {count} طلب مؤخرًا، ولم ترفضه أبدًا. هل تسمح به دون سؤالك؟}}",
@@ -29782,6 +31949,8 @@
       "text": "نسخ الإجابة",
       "asked": "نسخ طلبك",
       "picture": "النسخ كصورة",
+      "save": "الحفظ كصورة",
+      "more": "طرق أخرى للنسخ",
       "copied": "تم النسخ.",
       "failed": "تعذّر النسخ. حدّد النص وانسخه بنفسك.",
       "copy": "نسخ",
@@ -30025,6 +32194,8 @@
       "researchHint": "مساحة أكبر بكثير: خطوات أكثر، مصادر أكثر، مساعدين جنبًا إلى جنب.",
       "researchOff": "دورك لا يتضمن البحث العميق.",
       "budget": "ميزانية هذا الطلب…",
+      "sendMore": "طرق أخرى للإرسال",
+      "sendApart": "إرسال كموضوع جديد",
       "attachments": {
         "list": "المرفقات",
         "numberHint": "الملف {n}. اكتب “الملف {n}” في رسالتك للحديث عن هذا الملف.",
@@ -30059,6 +32230,10 @@
         "elapsed": "الوقت المستغرق في الاستماع",
         "nothing": "لم يتم سماع شيء. تحقق من الميكروفون وحاول مرة أخرى."
       }
+    },
+    "privately": {
+      "with_memory": "أرسل بشكل خاص، مع ما يعرفه Bragnan عنك",
+      "blank": "أرسل بشكل خاص، دون أي شيء عنك"
     },
     "limits": {
       "title": "ميزانية هذا الطلب",
@@ -31575,6 +33750,38 @@
       "installed": "इंस्टॉल किए गए ऐप्स"
     },
     "approval": {
+      "title": "अनुमति दें: {action}?",
+      "titleSeveral": "अनुमति दें: {action}? (×{count})",
+      "approve": "अनुमति दें",
+      "deny": "अस्वीकार करें",
+      "oneByOne": "एक-एक करके उत्तर दें",
+      "together": "सभी को एक साथ उत्तर दें ({count})",
+      "risk": {
+        "low": "कम जोखिम",
+        "sensitive": "संवेदनशील",
+        "critical": "गंभीर"
+      },
+      "everyTime": "गंभीर कार्रवाइयाँ हर बार पूछती हैं।",
+      "longer": {
+        "label": "अधिक समय के लिए अनुमति दें",
+        "once": "इस बार",
+        "these": "ये वाले",
+        "onceAbout": "यह अगली बार फिर से पूछेगा।",
+        "request": "इस अनुरोध के समाप्त होने तक",
+        "hour": "एक घंटे के लिए",
+        "always": "हमेशा",
+        "anyAddress": "कोई भी पता, साइट जो भी हो।",
+        "sameAction": "हर बार जब यह ऐसा करना चाहता है: {action}।",
+        "noDoubt": "इससे पहले कोई दूसरी नज़र नहीं: {action}।",
+        "noDoubtAbout": "Bragnan फिर भी किसी रहस्य के बाहर जाने से पहले, या उसे दिशा देने के लिए बनाए गए पाठ के बाद पूछता है।",
+        "alwaysAbout": "आप इसे मेरे Bragnan में, अनुमतियों के अंतर्गत वापस ले सकते हैं।",
+        "whatever": "सब कुछ, चाहे कोई भी कार्रवाई हो",
+        "whateverAbout": "यह अभी भी पूछता है — भुगतान करने से पहले, आपके वॉल्ट का कोई रहस्य इस्तेमाल करने से पहले, किसी चीज़ को हमेशा के लिए हटाने से पहले या आपके कंप्यूटर पर कार्रवाई करने से पहले — और उन कुछ कार्रवाइयों के लिए भी जिनमें हमेशा पूछा जाता है। एक प्रशासक प्रशासन, स्वायत्तता में सब कुछ के लिए स्थायी अनुमति दे सकता है।",
+        "everything": "{service} के साथ सब कुछ",
+        "everythingAbout": "{service} की हर क्रिया, यहां तक कि वह भी जिसे पूर्ववत नहीं किया जा सकता।",
+        "everythingAlways": "{service} की हर क्रिया, उन क्रियाओं को छोड़कर जिनके बारे में यह कहती है कि वे कुछ नष्ट करती हैं। आप इसे मेरे Bragnan में, अनुमतियों के अंतर्गत वापस ले सकते हैं।",
+        "everythingDestroys": "यहाँ से नहीं: सेवा कहती है कि यह क्रिया कुछ नष्ट करती है। इसे ऊपर अलग से अनुमति दें।"
+      },
       "outsideContent": "पूछा गया क्योंकि इस अनुरोध ने बाहर से सामग्री पढ़ी (एक वेब पेज, एक ईमेल, कोई अन्य सेवा), जो Bragnan को प्रभावित करने का प्रयास कर सकती है।",
       "unknownAddress": "पूछा गया क्योंकि इस अनुरोध ने बाहर से सामग्री पढ़ी, और किसी ने इसे यह पता नहीं दिया: न आपने, न ही उसने जो पढ़ा। एक पता डेटा बाहर ले जा सकता है।",
       "why": {
@@ -31740,6 +33947,111 @@
       "approvals": "{count, plural, one {एक कार्रवाई आपके उत्तर की प्रतीक्षा कर रही है।} other {# कार्रवाइयां आपके उत्तर की प्रतीक्षा कर रही हैं।}}"
     },
     "hologram": "Bragnan क्या कर रहा है: {action}",
+    "tasks": {
+      "place": "दिखाएँ",
+      "places": {
+        "all": "सभी कार्य",
+        "inbox": "इनबॉक्स"
+      },
+      "search": "खोजें",
+      "showDone": "समाप्त और रद्द किए गए कार्य दिखाएँ",
+      "noResults": "आपकी खोज से कोई कार्य मेल नहीं खाता।",
+      "empty": "यहाँ कोई कार्य नहीं है। ऊपर एक जोड़ें या Bragnan से पूछें।",
+      "overdue": "{date} से विलंबित",
+      "priorities": {
+        "0": "कोई प्राथमिकता नहीं",
+        "1": "निम्न",
+        "2": "मध्यम",
+        "3": "उच्च",
+        "4": "तत्काल"
+      },
+      "blocked": "प्रतीक्षा",
+      "blockedInfo": "पहले कोई अन्य कार्य पूरा करना होगा। यह खोलें कि कौन सा।",
+      "subtasksDone": "{done}/{total} उप-कार्य",
+      "byAgent": "Bragnan द्वारा जोड़ा गया",
+      "hasReminder": "आपके पास एक अनुस्मारक है",
+      "assignedToAgent": "Bragnan के लिए",
+      "states": {
+        "marked": "Bragnan के लिए",
+        "waiting": "Bragnan इसे करेगा",
+        "working": "Bragnan इस पर काम कर रहा है",
+        "asking": "आपके उत्तर की आवश्यकता है",
+        "review": "पढ़ने के लिए",
+        "failed": "समाप्त नहीं हुआ",
+        "stopped": "रोक दिया गया"
+      }
+    },
+    "inbox": {
+      "delete": "यह सूचना हटाएं",
+      "markRead": "पढ़ा हुआ चिह्नित करें",
+      "alert": "चेतावनी",
+      "themes": {
+        "approvals": "आपकी प्रतीक्षा में",
+        "reminders": "अनुस्मारक",
+        "tasks": "कार्य",
+        "people": "लोग",
+        "files": "फ़ाइलें",
+        "apps": "ऐप्स",
+        "github": "GitHub",
+        "system": "प्रशासन",
+        "general": "अन्य"
+      },
+      "hour": "सारांश का समय",
+      "reminders": {
+        "coming": "आने वाले अनुस्मारक",
+        "none": "कोई आने वाला अनुस्मारक नहीं।",
+        "delete": "यह अनुस्मारक रद्द करें",
+        "deleteNamed": "अनुस्मारक {text} रद्द करें",
+        "deleteConfirm": "अनुस्मारक “{text}” रद्द करें?",
+        "repeats": {
+          "never": "एक बार",
+          "daily": "हर दिन",
+          "weekdays": "हर कार्यदिवस",
+          "weekly": "हर सप्ताह",
+          "monthly": "हर महीने"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "{name} के लिए और अधिक",
+      "search": "नाम से खोजें",
+      "noMatch": "इस खोज से कोई फ़ाइल मेल नहीं खाती।",
+      "emptyFavorites": "अभी तक कोई पसंदीदा नहीं है। किसी फ़ाइल को स्टार करें ताकि वह यहाँ मिले।",
+      "emptyTrash": "ट्रैश खाली है।",
+      "byAgent": "Bragnan द्वारा",
+      "deletedOn": "{date} को हटाया गया",
+      "newFolder": "नया फ़ोल्डर",
+      "folderName": "फ़ोल्डर का नाम",
+      "create": "बनाएँ",
+      "favoriteNamed": "{name} को पसंदीदा में जोड़ें",
+      "unfavoriteNamed": "{name} को पसंदीदा से हटाएं",
+      "trashNamed": "{name} को कचरे में डालें",
+      "trashed": "कचरे में डाल दिया गया",
+      "restoreNamed": "{name} को पुनर्स्थापित करें",
+      "views": {
+        "label": "दिखाएँ",
+        "all": "सभी फ़ाइलें",
+        "favorites": "पसंदीदा",
+        "trash": "ट्रैश",
+        "sorting": "क्रमबद्ध करना",
+        "sortingCount": "क्रमबद्ध करना ({count})"
+      },
+      "scan": {
+        "infected": "संगरोधित",
+        "pending": "स्कैन हो रहा है",
+        "quarantined": "एक मैलवेयर स्कैन ने इस फ़ाइल को चिह्नित किया ({detail})। इसे खोला, डाउनलोड या साझा नहीं किया जा सकता।"
+      },
+      "scanInfo": {
+        "infected": "मैलवेयर स्कैन ने इस फ़ाइल को चिह्नित किया: इसे खोला, डाउनलोड या साझा नहीं किया जा सकता।",
+        "pending": "फ़ाइल की मैलवेयर के लिए जाँच की जा रही है।"
+      },
+      "path": "फ़ोल्डर पथ"
+    },
+    "memory": {
+      "confirmed": "पुष्टि की गई",
+      "inferred": "अनुमानित",
+      "hypothesis": "अनुमान"
+    },
     "habits": {
       "title": "Bragnan आपको इससे बचा सकता है",
       "approval": "{count, plural, one {आपने हाल ही में {count} अनुरोध में “{name}” का अनुमोदन किया, और कभी अस्वीकार नहीं किया। बिना पूछे इसकी अनुमति दें?} other {आपने हाल ही में {count} अनुरोधों में “{name}” का अनुमोदन किया, और कभी अस्वीकार नहीं किया। बिना पूछे इसकी अनुमति दें?}}",
@@ -31874,6 +34186,8 @@
       "text": "उत्तर कॉपी करें",
       "asked": "अपना अनुरोध कॉपी करें",
       "picture": "चित्र के रूप में कॉपी करें",
+      "save": "चित्र के रूप में सहेजें",
+      "more": "कॉपी करने के अन्य तरीके",
       "copied": "कॉपी हो गया।",
       "failed": "कॉपी नहीं हो सका। टेक्स्ट चुनें और खुद कॉपी करें।",
       "copy": "कॉपी करें",
@@ -32117,6 +34431,8 @@
       "researchHint": "बहुत अधिक जगह: अधिक चरण, अधिक स्रोत, सहायक एक साथ।",
       "researchOff": "आपकी भूमिका में गहन शोध शामिल नहीं है।",
       "budget": "इस अनुरोध का बजट…",
+      "sendMore": "भेजने के अन्य तरीके",
+      "sendApart": "नए विषय के रूप में भेजें",
       "attachments": {
         "list": "संलग्नक",
         "numberHint": "फ़ाइल {n}। इसके बारे में बात करने के लिए अपने संदेश में “फ़ाइल {n}” लिखें।",
@@ -32151,6 +34467,10 @@
         "elapsed": "सुनने में बिताया गया समय",
         "nothing": "कुछ नहीं सुना गया। माइक्रोफोन जाँचें और पुनः प्रयास करें।"
       }
+    },
+    "privately": {
+      "with_memory": "Bragnan आपके बारे में जो जानता है, उसके साथ निजी रूप से भेजें",
+      "blank": "आपके बारे में कुछ भी बताए बिना निजी रूप से भेजें"
     },
     "limits": {
       "title": "इस अनुरोध का बजट",
@@ -33667,6 +35987,38 @@
       "installed": "Quraşdırılmış tətbiqlər"
     },
     "approval": {
+      "title": "İcazə: {action}?",
+      "titleSeveral": "İcazə ver: {action}? (×{count})",
+      "approve": "İcazə ver",
+      "deny": "Rədd et",
+      "oneByOne": "Bir-bir cavablandır",
+      "together": "Hamısını bir dəfəyə cavablandır ({count})",
+      "risk": {
+        "low": "Aşağı risk",
+        "sensitive": "Həssas",
+        "critical": "Kritik"
+      },
+      "everyTime": "Kritik əməliyyatlar hər dəfə soruşur.",
+      "longer": {
+        "label": "Daha uzun müddətə icazə ver",
+        "once": "Bu dəfə",
+        "these": "Bunlar",
+        "onceAbout": "Növbəti dəfə yenə soruşacaq.",
+        "request": "Bu sorğu bitənə qədər",
+        "hour": "Bir saatlıq",
+        "always": "Həmişə",
+        "anyAddress": "Sayt nə olursa olsun, istənilən ünvan.",
+        "sameAction": "Bunu etmək istədiyi hər dəfə: {action}.",
+        "noDoubt": "Bundan əvvəl ikinci baxış yoxdur: {action}.",
+        "noDoubtAbout": "Bragnan yenə də bir sirr çıxmazdan əvvəl və ya onu yönləndirmək üçün yaradılmış mətndən sonra soruşur.",
+        "alwaysAbout": "Bunu Mənim Bragnan-da, İcazələr altında geri götürə bilərsiniz.",
+        "whatever": "Hər şey, hansı fəaliyyət olursa olsun",
+        "whateverAbout": "O, ödəniş etməzdən əvvəl, seyfinizin sirrini istifadə etməzdən əvvəl, nəyisə həmişəlik silməzdən əvvəl və ya kompüterinizdə hərəkət etməzdən əvvəl, həmçinin həmişə soruşulması tələb olunan bir neçə əməliyyat üçün də yenə də soruşur. Administrator İdarəetmə, Muxtariyyət bölməsində hər şeyə daimi icazə verə bilər.",
+        "everything": "{service} ilə hər şey",
+        "everythingAbout": "{service}-in hər bir hərəkəti, hətta geri qaytarıla bilməyənlər belə.",
+        "everythingAlways": "{service}-in bütün hərəkətləri, bir şeyi məhv etdiyini söylədiyi hərəkətlər istisna olmaqla. Bunu Mənim Bragnan-da, İcazələr altında geri götürə bilərsiniz.",
+        "everythingDestroys": "Buradan deyil: xidmət bu hərəkətin bir şeyi məhv etdiyini bildirir. Yuxarıda ayrıca icazə verin."
+      },
       "outsideContent": "Bu sorğu xaricdən (veb səhifə, e-poçt, başqa xidmət) məzmun oxuduğu üçün soruşuldu; bu, Bragnanı istiqamətləndirməyə cəhd edə bilər.",
       "unknownAddress": "Sorğu kənardan məzmun oxuduğu üçün soruşuldu və heç kim ona bu ünvanı vermədi: nə siz, nə də oxuduğu şey. Ünvan məlumatı xaricə daşıya bilər.",
       "why": {
@@ -33832,6 +36184,111 @@
       "approvals": "{count, plural, one {Bir hərəkət cavabınızı gözləyir.} other {# hərəkət cavabınızı gözləyir.}}"
     },
     "hologram": "Bragnan nə edir: {action}",
+    "tasks": {
+      "place": "Göstər",
+      "places": {
+        "all": "Bütün tapşırıqlar",
+        "inbox": "Gələn qutusu"
+      },
+      "search": "Axtar",
+      "showDone": "Bitmiş və ləğv edilmiş tapşırıqları göstər",
+      "noResults": "Axtarışınıza uyğun tapşırıq tapılmadı.",
+      "empty": "Burada heç bir tapşırıq yoxdur. Yuxarıda birini əlavə edin və ya Bragnan-a müraciət edin.",
+      "overdue": "{date} tarixindən gecikmiş",
+      "priorities": {
+        "0": "Prioritet yoxdur",
+        "1": "Aşağı",
+        "2": "Orta",
+        "3": "Yüksək",
+        "4": "Təcili"
+      },
+      "blocked": "Gözləyir",
+      "blockedInfo": "Başqa bir tapşırıq əvvəlcə yerinə yetirilməlidir. Hansı olduğunu görmək üçün bunu açın.",
+      "subtasksDone": "{done}/{total} alt tapşırıq",
+      "byAgent": "Bragnan tərəfindən əlavə edildi",
+      "hasReminder": "Xatırlatmanız var",
+      "assignedToAgent": "Bragnan üçün",
+      "states": {
+        "marked": "Bragnan üçün",
+        "waiting": "Bragnan edəcək",
+        "working": "Bragnan üzərində işləyir",
+        "asking": "Cavabınızı gözləyir",
+        "review": "Oxumaq üçün",
+        "failed": "Bitmədi",
+        "stopped": "Dayandırıldı"
+      }
+    },
+    "inbox": {
+      "delete": "Bu bildirişi sil",
+      "markRead": "Oxunmuş kimi qeyd et",
+      "alert": "Xəbərdarlıq",
+      "themes": {
+        "approvals": "Sizi gözləyir",
+        "reminders": "Xatırlatmalar",
+        "tasks": "Tapşırıqlar",
+        "people": "İnsanlar",
+        "files": "Fayllar",
+        "apps": "Tətbiqlər",
+        "github": "GitHub",
+        "system": "İdarəetmə",
+        "general": "Digər"
+      },
+      "hour": "Xülasənin vaxtı",
+      "reminders": {
+        "coming": "Gələcək xatırlatmalar",
+        "none": "Gələcək xatırlatma yoxdur.",
+        "delete": "Bu xatırlatmanı ləğv et",
+        "deleteNamed": "{text} xatırlatmasını ləğv et",
+        "deleteConfirm": "“{text}” xatırlatması ləğv edilsin?",
+        "repeats": {
+          "never": "Bir dəfə",
+          "daily": "Hər gün",
+          "weekdays": "Hər iş günü",
+          "weekly": "Hər həftə",
+          "monthly": "Hər ay"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "{name} üçün daha çox",
+      "search": "Ada görə axtar",
+      "noMatch": "Bu axtarışa uyğun fayl tapılmadı.",
+      "emptyFavorites": "Hələ sevimli yoxdur. Bir faylı ulduzlayaraq burada tapa bilərsiniz.",
+      "emptyTrash": "Zibil qutusu boşdur.",
+      "byAgent": "Bragnan tərəfindən",
+      "deletedOn": "{date} silindi",
+      "newFolder": "Yeni qovluq",
+      "folderName": "Qovluq adı",
+      "create": "Yarat",
+      "favoriteNamed": "{name} sevimlilərə əlavə et",
+      "unfavoriteNamed": "{name} sevimlilərdən çıxar",
+      "trashNamed": "{name} zibil qutusuna at",
+      "trashed": "Zibil qutusuna atıldı",
+      "restoreNamed": "{name} bərpa et",
+      "views": {
+        "label": "Göstər",
+        "all": "Bütün fayllar",
+        "favorites": "Sevimlilər",
+        "trash": "Zibil qutusu",
+        "sorting": "Sıralama",
+        "sortingCount": "Sıralama ({count})"
+      },
+      "scan": {
+        "infected": "Karantində",
+        "pending": "Yoxlanılır",
+        "quarantined": "Zərərli proqram skanı bu faylı qeyd etdi ({detail}). Açıla, endirilə və ya paylaşıla bilməz."
+      },
+      "scanInfo": {
+        "infected": "Zərərli proqram skanı bu faylı işarələdi: onu açmaq, yükləmək və ya paylaşmaq mümkün deyil.",
+        "pending": "Fayl zərərli proqram üçün yoxlanılır."
+      },
+      "path": "Qovluq yolu"
+    },
+    "memory": {
+      "confirmed": "Təsdiqləndi",
+      "inferred": "Nəticə çıxarıldı",
+      "hypothesis": "Təxmin"
+    },
     "habits": {
       "title": "Bragnan sizi bu zəhmətdən qurtara bilər",
       "approval": "{count, plural, one {Son vaxtlar “{name}” əməliyyatını {count} sorğuda təsdiqlədiniz və heç vaxt rədd etmədiniz. Sizdən soruşulmadan icazə verilsin?} other {Son vaxtlar “{name}” əməliyyatını {count} sorğuda təsdiqlədiniz və heç vaxt rədd etmədiniz. Sizdən soruşulmadan icazə verilsin?}}",
@@ -33966,6 +36423,8 @@
       "text": "Cavabı kopyala",
       "asked": "Sorğunu kopyala",
       "picture": "Şəkil kimi kopyala",
+      "save": "Şəkil kimi yadda saxla",
+      "more": "Kopyalamağın digər yolları",
       "copied": "Kopyalandı.",
       "failed": "Kopyalamaq alınmadı. Mətni seçib özünüz kopyalayın.",
       "copy": "Kopyala",
@@ -34209,6 +36668,8 @@
       "researchHint": "Daha çox yer: daha çox addım, daha çox mənbə, köməkçilər yan-yana.",
       "researchOff": "Rolunuz dərin araşdırmanı əhatə etmir.",
       "budget": "Bu sorğunun büdcəsi…",
+      "sendMore": "Digər göndərmə üsulları",
+      "sendApart": "Yeni mövzu kimi göndər",
       "attachments": {
         "list": "Əlavələr",
         "numberHint": "Fayl {n}. Bundan danışmaq üçün mesajınızda “fayl {n}” yazın.",
@@ -34243,6 +36704,10 @@
         "elapsed": "Dinləməyə sərf olunan vaxt",
         "nothing": "Heç nə eşidilmədi. Mikrofonu yoxlayın və yenidən cəhd edin."
       }
+    },
+    "privately": {
+      "with_memory": "Bragnanın sizin haqqınızda bildikləri ilə şəxsi göndər",
+      "blank": "Sizin haqqınızda heç nə olmadan şəxsi göndər"
     },
     "limits": {
       "title": "Bu sorğunun büdcəsi",
@@ -35759,6 +38224,38 @@
       "installed": "Տեղադրված հավելվածներ"
     },
     "approval": {
+      "title": "Թույլատրել: {action}?",
+      "titleSeveral": "Թույլատրել՝ {action}? (×{count})",
+      "approve": "Թույլատրել",
+      "deny": "Մերժել",
+      "oneByOne": "Պատասխանել մեկ առ մեկ",
+      "together": "Պատասխանել բոլորին միանգամից ({count})",
+      "risk": {
+        "low": "Ցածր ռիսկ",
+        "sensitive": "Զգայուն",
+        "critical": "Կրիտիկական"
+      },
+      "everyTime": "Կրիտիկական գործողությունները հարցնում են ամեն անգամ։",
+      "longer": {
+        "label": "Թույլատրել ավելի երկար",
+        "once": "Այս անգամ",
+        "these": "Այս մեկը",
+        "onceAbout": "Հաջորդ անգամ կրկին կհարցնի։",
+        "request": "Մինչև այս հարցման ավարտը",
+        "hour": "Մեկ ժամով",
+        "always": "Միշտ",
+        "anyAddress": "Ցանկացած հասցե, անկախ կայքից։",
+        "sameAction": "Ամեն անգամ, երբ ուզում է անել սա՝ {action}։",
+        "noDoubt": "Առանց երկրորդ հայացքի՝ {action}։",
+        "noDoubtAbout": "Bragnan-ը դեռ հարցնում է նախքան գաղտնիքը դուրս գալը կամ այն բանից հետո, երբ տեքստ է ստեղծվել այն ուղղորդելու համար։",
+        "alwaysAbout": "Կարող եք հետ վերցնել Իմ Bragnan-ում, Թույլտվություններ բաժնում։",
+        "whatever": "Ամեն ինչ՝ անկախ գործողությունից",
+        "whateverAbout": "Այն դեռ հարցնում է նախքան վճարելը, ձեր պահոցի գաղտնիքն օգտագործելը, ինչ-որ բան ընդմիշտ ջնջելը կամ ձեր համակարգչում գործողություններ կատարելը, ինչպես նաև այն քիչ գործողությունների դեպքում, որոնց համար միշտ հարցնում է։ Ադմինիստրատորը կարող է ամեն ինչ մշտապես թույլատրել «Կառավարում» բաժնի «Ինքնավարություն» էջում։",
+        "everything": "Ամեն ինչ {service}-ով",
+        "everythingAbout": "{service}-ի յուրաքանչյուր գործողություն, նույնիսկ այն, որը չի կարող հետարկվել։",
+        "everythingAlways": "{service}-ի յուրաքանչյուր գործողություն, բացի նրանցից, որոնք, ըստ դրա, ոչնչացնում են ինչ-որ բան։ Կարող եք հետ վերցնել Իմ Bragnan-ում, Թույլտվություններ բաժնում։",
+        "everythingDestroys": "Ոչ այստեղից. ծառայությունն ասում է, որ այս գործողությունը ոչնչացնում է ինչ-որ բան։ Թույլատրեք այն առանձին, վերևում։"
+      },
       "outsideContent": "Հարցումն արվել է, քանի որ այս հարցումը կարդացել է արտաքին բովանդակություն (վեբ էջ, էլ. նամակ, այլ ծառայություն), որը կարող էր փորձել ուղղորդել Bragnan-ին։",
       "unknownAddress": "Հարցվել է, քանի որ այս հարցումը կարդացել է բովանդակություն դրսից, և ոչ ոք նրան չի տվել այս հասցեն՝ ո՛չ դուք, ո՛չ էլ այն, ինչ կարդացել է։ Հասցեն կարող է տվյալներ դուրս տանել։",
       "why": {
@@ -35924,6 +38421,111 @@
       "approvals": "{count, plural, one {Գործողություն սպասում է ձեր պատասխանին:} other {# գործողություն սպասում են ձեր պատասխանին:}}"
     },
     "hologram": "Ինչ է անում Bragnan-ը՝ {action}",
+    "tasks": {
+      "place": "Ցուցադրել",
+      "places": {
+        "all": "Բոլոր առաջադրանքները",
+        "inbox": "Մուտքի արկղ"
+      },
+      "search": "Որոնել",
+      "showDone": "Ցուցադրել ավարտված և չեղարկված առաջադրանքները",
+      "noResults": "Ձեր որոնմանը համապատասխանող առաջադրանք չկա։",
+      "empty": "Այստեղ առաջադրանքներ չկան։ Ավելացրեք մեկը վերևում կամ հարցրեք Bragnan-ին։",
+      "overdue": "Ուշացած է {date}-ից",
+      "priorities": {
+        "0": "Առանց առաջնահերթության",
+        "1": "Ցածր",
+        "2": "Միջին",
+        "3": "Բարձր",
+        "4": "Հրատապ"
+      },
+      "blocked": "Սպասում է",
+      "blockedInfo": "Նախ պետք է կատարվի մեկ այլ առաջադրանք։ Բացեք սա՝ տեսնելու, թե որն է։",
+      "subtasksDone": "{done}/{total} ենթաառաջադրանք",
+      "byAgent": "Ավելացվել է Bragnan-ի կողմից",
+      "hasReminder": "Դուք ունեք հիշեցում",
+      "assignedToAgent": "Bragnan-ի համար",
+      "states": {
+        "marked": "Bragnan-ի համար",
+        "waiting": "Bragnan-ը կկատարի այն",
+        "working": "Bragnan-ը աշխատում է դրա վրա",
+        "asking": "Պահանջում է ձեր պատասխանը",
+        "review": "Կարդալու",
+        "failed": "Չի ավարտվել",
+        "stopped": "Դադարեցված"
+      }
+    },
+    "inbox": {
+      "delete": "Հեռացնել այս ծանուցումը",
+      "markRead": "Նշել կարդացած",
+      "alert": "Զգուշացում",
+      "themes": {
+        "approvals": "Սպասում է ձեզ",
+        "reminders": "Հիշեցումներ",
+        "tasks": "Առաջադրանքներ",
+        "people": "Մարդիկ",
+        "files": "Ֆայլեր",
+        "apps": "Հավելվածներ",
+        "github": "GitHub",
+        "system": "Ադմինիստրացիա",
+        "general": "Այլ"
+      },
+      "hour": "Ամփոփման ժամը",
+      "reminders": {
+        "coming": "Առաջիկա հիշեցումներ",
+        "none": "Առաջիկա հիշեցում չկա։",
+        "delete": "Չեղարկել այս հիշեցումը",
+        "deleteNamed": "Չեղարկել հիշեցումը {text}",
+        "deleteConfirm": "Չեղարկել «{text}» հիշեցումը?",
+        "repeats": {
+          "never": "Մեկ անգամ",
+          "daily": "Ամեն օր",
+          "weekdays": "Ամեն աշխատանքային օր",
+          "weekly": "Ամեն շաբաթ",
+          "monthly": "Ամեն ամիս"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Ավելին {name}-ի համար",
+      "search": "Որոնել անունով",
+      "noMatch": "Ոչ մի ֆայլ չի համապատասխանում այս որոնմանը։",
+      "emptyFavorites": "Դեռևս ընտրյալներ չկան։ Նշեք աստղանիշով ֆայլը՝ այն այստեղ գտնելու համար։",
+      "emptyTrash": "Աղբարկղը դատարկ է։",
+      "byAgent": "Bragnan-ի կողմից",
+      "deletedOn": "Ջնջված {date}",
+      "newFolder": "Նոր թղթապանակ",
+      "folderName": "Թղթապանակի անուն",
+      "create": "Ստեղծել",
+      "favoriteNamed": "Ավելացնել {name} ընտրյալներին",
+      "unfavoriteNamed": "Հեռացնել {name} ընտրյալներից",
+      "trashNamed": "Տեղափոխել {name} աղբարկղ",
+      "trashed": "Տեղափոխվել է աղբարկղ",
+      "restoreNamed": "Վերականգնել {name}",
+      "views": {
+        "label": "Ցուցադրել",
+        "all": "Բոլոր ֆայլերը",
+        "favorites": "Ընտրյալներ",
+        "trash": "Աղբարկղ",
+        "sorting": "Դասավորում",
+        "sortingCount": "Դասավորում ({count})"
+      },
+      "scan": {
+        "infected": "Կարանտինացված",
+        "pending": "Սկանավորվում է",
+        "quarantined": "Չարամիտ ծրագրի սկանավորումը նշել է այս ֆայլը ({detail})։ Այն հնարավոր չէ բացել, ներբեռնել կամ կիսվել։"
+      },
+      "scanInfo": {
+        "infected": "Չարամիտ ծրագրերի սկանավորումը նշել է այս ֆայլը. այն չի կարող բացվել, ներբեռնվել կամ տարածվել։",
+        "pending": "Ֆայլը ստուգվում է չարամիտ ծրագրերի համար։"
+      },
+      "path": "Թղթապանակի ուղին"
+    },
+    "memory": {
+      "confirmed": "Հաստատված",
+      "inferred": "Եզրակացված",
+      "hypothesis": "Ենթադրություն"
+    },
     "habits": {
       "title": "Bragnan-ը կարող է ձեզ ազատել սրանից",
       "approval": "{count, plural, one {Դուք վերջերս հաստատել եք «{name}»-ը {count} հարցումում և երբեք չեք մերժել այն։ Թույլատրե՞լ այն առանց հարցնելու:} other {Դուք վերջերս հաստատել եք «{name}»-ը {count} հարցումներում և երբեք չեք մերժել այն։ Թույլատրե՞լ այն առանց հարցնելու:}}",
@@ -36058,6 +38660,8 @@
       "text": "Պատճենել պատասխանը",
       "asked": "Պատճենել ձեր հարցումը",
       "picture": "Պատճենել որպես նկար",
+      "save": "Պահպանել որպես նկար",
+      "more": "Պատճենելու այլ եղանակներ",
       "copied": "Պատճենված է։",
       "failed": "Չհաջողվեց պատճենել։ Ընտրեք տեքստը և պատճենեք ինքներդ։",
       "copy": "Պատճենել",
@@ -36301,6 +38905,8 @@
       "researchHint": "Շատ ավելի տարածք՝ ավելի շատ քայլեր, ավելի շատ աղբյուրներ, օգնականներ կողք կողքի։",
       "researchOff": "Ձեր դերը չի ներառում խորը հետազոտություն։",
       "budget": "Այս հարցման բյուջեն…",
+      "sendMore": "Ուղարկելու այլ եղանակներ",
+      "sendApart": "Ուղարկել որպես նոր թեմա",
       "attachments": {
         "list": "Կցումներ",
         "numberHint": "Ֆայլ {n}։ Այս ֆայլի մասին խոսելու համար հաղորդագրության մեջ գրեք «ֆայլ {n}»։",
@@ -36335,6 +38941,10 @@
         "elapsed": "Լսելու վրա ծախսված ժամանակ",
         "nothing": "Ոչինչ չի լսվել։ Ստուգեք խոսափողը և փորձեք կրկին։"
       }
+    },
+    "privately": {
+      "with_memory": "Ուղարկել անձնական, Bragnan-ի ձեր մասին իմացածով",
+      "blank": "Ուղարկել անձնական, առանց ձեր մասին որևէ տեղեկության"
     },
     "limits": {
       "title": "Այս հարցման բյուջեն",
@@ -37851,6 +40461,38 @@
       "installed": "დაყენებული აპები"
     },
     "approval": {
+      "title": "დაშვება: {action}?",
+      "titleSeveral": "დაუშვათ: {action}? (×{count})",
+      "approve": "დაშვება",
+      "deny": "უარყოფა",
+      "oneByOne": "უპასუხეთ სათითაოდ",
+      "together": "უპასუხეთ ყველას ერთდროულად ({count})",
+      "risk": {
+        "low": "დაბალი რისკი",
+        "sensitive": "მგრძნობიარე",
+        "critical": "კრიტიკული"
+      },
+      "everyTime": "კრიტიკული მოქმედებები ყოველ ჯერზე იკითხება.",
+      "longer": {
+        "label": "დაუშვათ უფრო ხანგრძლივად",
+        "once": "ამჯერად",
+        "these": "ესენი",
+        "onceAbout": "შემდეგ ჯერზე ისევ იკითხავს.",
+        "request": "ამ მოთხოვნის დასრულებამდე",
+        "hour": "ერთი საათით",
+        "always": "ყოველთვის",
+        "anyAddress": "ნებისმიერი მისამართი, ნებისმიერი საიტი.",
+        "sameAction": "ყოველ ჯერზე, როცა მას სურს ამის გაკეთება: {action}.",
+        "noDoubt": "ამის წინ მეორე შეხედვის გარეშე: {action}.",
+        "noDoubtAbout": "Bragnan მაინც ეკითხება, სანამ საიდუმლო გავა, ან მის სამართავად შექმნილი ტექსტის შემდეგ.",
+        "alwaysAbout": "შეგიძლიათ გააუქმოთ ის ჩემს Bragnan-ში, ნებართვების ქვეშ.",
+        "whatever": "ყველაფერი, როგორი მოქმედებაც არ უნდა იყოს",
+        "whateverAbout": "ის მაინც იკითხავს, სანამ გადაიხდის, გამოიყენებს თქვენი სეიფის საიდუმლოს, სამუდამოდ წაშლის რამეს ან იმოქმედებს თქვენს კომპიუტერზე, ასევე იმ მცირე რაოდენობის მოქმედებებისთვის, რომლებიც ყოველთვის იკითხავს. ადმინისტრატორს შეუძლია ყველაფრის მუდმივად დაშვება ადმინისტრირებაში, ავტონომიის განყოფილებაში.",
+        "everything": "ყველაფერი {service}-თან",
+        "everythingAbout": "ყველა მოქმედება {service}-ის, მათ შორის ის, რომლის გაუქმებაც შეუძლებელია.",
+        "everythingAlways": "ყველა მოქმედება {service}-ის, გარდა იმ მოქმედებებისა, რომლებიც, მისი თქმით, ანადგურებს რამეს. შეგიძლიათ გააუქმოთ ის ჩემს Bragnan-ში, ნებართვების ქვეშ.",
+        "everythingDestroys": "არა აქედან: სერვისი ამბობს, რომ ეს მოქმედება ანადგურებს რამეს. დაუშვით ის ცალკე, ზემოთ."
+      },
       "outsideContent": "იკითხა, რადგან ამ მოთხოვნამ წაიკითხა კონტენტი გარედან (ვებ-გვერდი, ელ.ფოსტა, სხვა სერვისი), რომელიც შეიძლება ცდილობდეს Bragnan-ის მართვას.",
       "unknownAddress": "იკითხა, რადგან ამ მოთხოვნამ წაიკითხა შინაარსი გარედან და არავინ მისცა მას ეს მისამართი: არც თქვენ, არც ის, რაც მან წაიკითხა. მისამართს შეუძლია მონაცემების გატანა.",
       "why": {
@@ -38016,6 +40658,111 @@
       "approvals": "{count, plural, one {ერთი მოქმედება ელოდება თქვენს პასუხს.} other {# მოქმედება ელოდება თქვენს პასუხს.}}"
     },
     "hologram": "რას აკეთებს Bragnan: {action}",
+    "tasks": {
+      "place": "ჩვენება",
+      "places": {
+        "all": "ყველა დავალება",
+        "inbox": "შემომავალი"
+      },
+      "search": "ძიება",
+      "showDone": "დასრულებული და გაუქმებული დავალებების ჩვენება",
+      "noResults": "თქვენი ძიების შესაბამისი დავალება არ არის.",
+      "empty": "აქ დავალებები არ არის. დაამატეთ ზემოთ ან ჰკითხეთ Bragnan-ს.",
+      "overdue": "ვადაგადაცილებული {date}-დან",
+      "priorities": {
+        "0": "პრიორიტეტის გარეშე",
+        "1": "დაბალი",
+        "2": "საშუალო",
+        "3": "მაღალი",
+        "4": "გადაუდებელი"
+      },
+      "blocked": "ლოდინი",
+      "blockedInfo": "ჯერ სხვა დავალება უნდა შესრულდეს. გახსენით ეს, რომ ნახოთ რომელი.",
+      "subtasksDone": "{done}/{total} ქვედავალება",
+      "byAgent": "დამატებულია Bragnan-ის მიერ",
+      "hasReminder": "თქვენ გაქვთ შეხსენება",
+      "assignedToAgent": "Bragnan-ისთვის",
+      "states": {
+        "marked": "Bragnan-ისთვის",
+        "waiting": "Bragnan შეასრულებს",
+        "working": "Bragnan მუშაობს",
+        "asking": "საჭიროებს თქვენს პასუხს",
+        "review": "წასაკითხი",
+        "failed": "არ დასრულებულა",
+        "stopped": "შეჩერებულია"
+      }
+    },
+    "inbox": {
+      "delete": "ამ შეტყობინების წაშლა",
+      "markRead": "წაკითხულად მონიშვნა",
+      "alert": "გაფრთხილება",
+      "themes": {
+        "approvals": "ელოდება თქვენ",
+        "reminders": "შეხსენებები",
+        "tasks": "დავალებები",
+        "people": "ადამიანები",
+        "files": "ფაილები",
+        "apps": "აპები",
+        "github": "GitHub",
+        "system": "ადმინისტრირება",
+        "general": "სხვა"
+      },
+      "hour": "შეჯამების დრო",
+      "reminders": {
+        "coming": "მომავალი შეხსენებები",
+        "none": "მომავალი შეხსენება არ არის.",
+        "delete": "გააუქმეთ ეს შეხსენება",
+        "deleteNamed": "გააუქმეთ შეხსენება {text}",
+        "deleteConfirm": "გააუქმოთ შეხსენება „{text}“?",
+        "repeats": {
+          "never": "ერთხელ",
+          "daily": "ყოველ დღე",
+          "weekdays": "ყოველ სამუშაო დღეს",
+          "weekly": "ყოველ კვირას",
+          "monthly": "ყოველ თვეს"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "მეტი {name}-სთვის",
+      "search": "ძებნა სახელით",
+      "noMatch": "ამ ძიებას არც ერთი ფაილი არ ემთხვევა.",
+      "emptyFavorites": "რჩეულები ჯერ არ არის. მონიშნეთ ფაილი ვარსკვლავით, რომ იპოვოთ იგი აქ.",
+      "emptyTrash": "ნაგავი ცარიელია.",
+      "byAgent": "Bragnan-ის მიერ",
+      "deletedOn": "წაშლილია {date}",
+      "newFolder": "ახალი საქაღალდე",
+      "folderName": "საქაღალდის სახელი",
+      "create": "შექმნა",
+      "favoriteNamed": "{name}-ის რჩეულებში დამატება",
+      "unfavoriteNamed": "{name}-ის რჩეულებიდან ამოღება",
+      "trashNamed": "{name}-ის ნაგავში გადატანა",
+      "trashed": "ნაგავში გადატანილია",
+      "restoreNamed": "{name}-ის აღდგენა",
+      "views": {
+        "label": "ჩვენება",
+        "all": "ყველა ფაილი",
+        "favorites": "რჩეულები",
+        "trash": "ნაგავი",
+        "sorting": "დალაგება",
+        "sortingCount": "დალაგება ({count})"
+      },
+      "scan": {
+        "infected": "კარანტინშია",
+        "pending": "სკანირება",
+        "quarantined": "მავნე პროგრამების სკანირებამ მონიშნა ეს ფაილი ({detail}). მისი გახსნა, ჩამოტვირთვა ან გაზიარება შეუძლებელია."
+      },
+      "scanInfo": {
+        "infected": "მავნე პროგრამების სკანირებამ მონიშნა ეს ფაილი: მისი გახსნა, ჩამოტვირთვა ან გაზიარება შეუძლებელია.",
+        "pending": "ფაილი მოწმდება მავნე პროგრამებზე."
+      },
+      "path": "საქაღალდის გზა"
+    },
+    "memory": {
+      "confirmed": "დადასტურებული",
+      "inferred": "დასკვნითი",
+      "hypothesis": "ვარაუდი"
+    },
     "habits": {
       "title": "Bragnan-ს შეუძლია ეს საქმე აგარიდოთ",
       "approval": "{count, plural, one {ბოლო დროს „{name}“ დაამტკიცეთ {count} მოთხოვნაში და არასოდეს უარგიყვიათ. დავუშვათ კითხვის გარეშე?} other {ბოლო დროს „{name}“ დაამტკიცეთ {count} მოთხოვნაში და არასოდეს უარგიყვიათ. დავუშვათ კითხვის გარეშე?}}",
@@ -38150,6 +40897,8 @@
       "text": "პასუხის კოპირება",
       "asked": "თქვენი მოთხოვნის კოპირება",
       "picture": "სურათად კოპირება",
+      "save": "სურათად შენახვა",
+      "more": "კოპირების სხვა გზები",
       "copied": "დაკოპირებულია.",
       "failed": "კოპირება ვერ მოხერხდა. მონიშნეთ ტექსტი და დააკოპირეთ თავად.",
       "copy": "კოპირება",
@@ -38393,6 +41142,8 @@
       "researchHint": "გაცილებით მეტი სივრცე: მეტი ნაბიჯი, მეტი წყარო, დამხმარეები გვერდიგვერდ.",
       "researchOff": "თქვენი როლი არ მოიცავს ღრმა კვლევას.",
       "budget": "ამ მოთხოვნის ბიუჯეტი…",
+      "sendMore": "გაგზავნის სხვა გზები",
+      "sendApart": "გაგზავნა როგორც ახალი თემა",
       "attachments": {
         "list": "დანართები",
         "numberHint": "ფაილი {n}. ამ ფაილზე სასაუბროდ შეტყობინებაში დაწერეთ „ფაილი {n}“.",
@@ -38427,6 +41178,10 @@
         "elapsed": "მოსმენაზე დახარჯული დრო",
         "nothing": "არაფერი ისმოდა. შეამოწმეთ მიკროფონი და სცადეთ ხელახლა."
       }
+    },
+    "privately": {
+      "with_memory": "გაგზავნა პირადად, იმით, რაც Bragnan-მა იცის თქვენ შესახებ",
+      "blank": "გაგზავნა პირადად, თქვენ შესახებ ინფორმაციის გარეშე"
     },
     "limits": {
       "title": "ამ მოთხოვნის ბიუჯეტი",
@@ -39943,6 +42698,38 @@
       "installed": "Yüklü uygulamalar"
     },
     "approval": {
+      "title": "İzin ver: {action}?",
+      "titleSeveral": "İzin ver: {action}? (×{count})",
+      "approve": "İzin ver",
+      "deny": "Reddet",
+      "oneByOne": "Tek tek yanıtla",
+      "together": "Hepsini bir kerede yanıtla ({count})",
+      "risk": {
+        "low": "Düşük risk",
+        "sensitive": "Hassas",
+        "critical": "Kritik"
+      },
+      "everyTime": "Kritik işlemler her seferinde sorar.",
+      "longer": {
+        "label": "Daha uzun süre izin ver",
+        "once": "Bu sefer",
+        "these": "Bunlar",
+        "onceAbout": "Bir dahaki sefere tekrar sorar.",
+        "request": "Bu istek bitene kadar",
+        "hour": "Bir saatliğine",
+        "always": "Her zaman",
+        "anyAddress": "Site ne olursa olsun, herhangi bir adres.",
+        "sameAction": "Bunu yapmak istediği her seferinde: {action}.",
+        "noDoubt": "Bundan önce ikinci kez bakılmaz: {action}.",
+        "noDoubtAbout": "Bragnan yine de bir sır dışarı çıkmadan önce veya onu yönlendirmek için yazılmış bir metinden sonra sorar.",
+        "alwaysAbout": "Bunu, Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz.",
+        "whatever": "Her şey, eylem ne olursa olsun",
+        "whateverAbout": "Ödeme yapmadan, kasanızdaki bir sırrı kullanmadan, bir şeyi kalıcı olarak silmeden veya bilgisayarınızda işlem yapmadan önce yine de onay ister; ayrıca her zaman onay isteyen birkaç işlem için de onay ister. Bir yönetici, Yönetim, Özerklik bölümünde her şeye kalıcı olarak izin verebilir.",
+        "everything": "{service} ile ilgili her şey",
+        "everythingAbout": "{service}'in geri alınamayacak olanlar da dahil her eylemi.",
+        "everythingAlways": "{service}'in bir şeyi yok ettiğini söylediği eylemler dışındaki her eylemi. Bunu, Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz.",
+        "everythingDestroys": "Buradan değil: hizmet, bu eylemin bir şeyi yok ettiğini söylüyor. Yukarıdan tek başına izin verin."
+      },
       "outsideContent": "Bu istek dışarıdan içerik okuduğu için soruldu (bir web sayfası, e-posta, başka bir servis), Bragnan'ı yönlendirmeye çalışabilir.",
       "unknownAddress": "Bu istek dışarıdan içerik okuduğu için soruldu ve kimse bu adresi vermedi: ne siz, ne de okuduğu şey. Bir adres veri taşıyabilir.",
       "why": {
@@ -40108,6 +42895,111 @@
       "approvals": "{count, plural, one {Bir eylem cevabınızı bekliyor.} other {# eylem cevabınızı bekliyor.}}"
     },
     "hologram": "Bragnan'ın yaptığı: {action}",
+    "tasks": {
+      "place": "Göster",
+      "places": {
+        "all": "Tüm görevler",
+        "inbox": "Gelen Kutusu"
+      },
+      "search": "Ara",
+      "showDone": "Tamamlanan ve iptal edilen görevleri göster",
+      "noResults": "Aramanızla eşleşen görev yok.",
+      "empty": "Burada görev yok. Yukarıdan bir tane ekleyin veya Bragnan'a sorun.",
+      "overdue": "{date} tarihinden beri gecikmiş",
+      "priorities": {
+        "0": "Öncelik yok",
+        "1": "Düşük",
+        "2": "Orta",
+        "3": "Yüksek",
+        "4": "Acil"
+      },
+      "blocked": "Bekliyor",
+      "blockedInfo": "Önce başka bir görevin tamamlanması gerekiyor. Hangisi olduğunu görmek için bunu açın.",
+      "subtasksDone": "{done}/{total} alt görev",
+      "byAgent": "Bragnan tarafından eklendi",
+      "hasReminder": "Bir hatırlatıcınız var",
+      "assignedToAgent": "Bragnan için",
+      "states": {
+        "marked": "Bragnan İçin",
+        "waiting": "Bragnan yapacak",
+        "working": "Bragnan üzerinde çalışıyor",
+        "asking": "Cevabınızı bekliyor",
+        "review": "Okunacak",
+        "failed": "Tamamlanmadı",
+        "stopped": "Durduruldu"
+      }
+    },
+    "inbox": {
+      "delete": "Bu bildirimi kaldır",
+      "markRead": "Okundu işaretle",
+      "alert": "Uyarı",
+      "themes": {
+        "approvals": "Sizi bekleyenler",
+        "reminders": "Hatırlatıcılar",
+        "tasks": "Görevler",
+        "people": "Kişiler",
+        "files": "Dosyalar",
+        "apps": "Uygulamalar",
+        "github": "GitHub",
+        "system": "Yönetim",
+        "general": "Diğer"
+      },
+      "hour": "Özetin saati",
+      "reminders": {
+        "coming": "Gelecek hatırlatıcılar",
+        "none": "Gelecek hatırlatıcı yok.",
+        "delete": "Bu hatırlatıcıyı iptal et",
+        "deleteNamed": "{text} hatırlatıcısını iptal et",
+        "deleteConfirm": "“{text}” hatırlatıcısı iptal edilsin mi?",
+        "repeats": {
+          "never": "Bir kez",
+          "daily": "Her gün",
+          "weekdays": "Her hafta içi",
+          "weekly": "Her hafta",
+          "monthly": "Her ay"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "{name} için daha fazla",
+      "search": "Ada göre ara",
+      "noMatch": "Bu aramayla eşleşen dosya yok.",
+      "emptyFavorites": "Henüz favori yok. Bir dosyayı yıldızlayarak burada bulabilirsiniz.",
+      "emptyTrash": "Çöp kutusu boş.",
+      "byAgent": "Bragnan tarafından",
+      "deletedOn": "{date} tarihinde silindi",
+      "newFolder": "Yeni klasör",
+      "folderName": "Klasör adı",
+      "create": "Oluştur",
+      "favoriteNamed": "{name} dosyasını favorilere ekle",
+      "unfavoriteNamed": "{name} dosyasını favorilerden çıkar",
+      "trashNamed": "{name} dosyasını çöp kutusuna taşı",
+      "trashed": "Çöp kutusuna taşındı",
+      "restoreNamed": "{name} dosyasını geri yükle",
+      "views": {
+        "label": "Göster",
+        "all": "Tüm dosyalar",
+        "favorites": "Favoriler",
+        "trash": "Çöp kutusu",
+        "sorting": "Sıralama",
+        "sortingCount": "Sıralama ({count})"
+      },
+      "scan": {
+        "infected": "Karantinaya alındı",
+        "pending": "Taranıyor",
+        "quarantined": "Bir kötü amaçlı yazılım taraması bu dosyayı işaretledi ({detail}). Açılamaz, indirilemez veya paylaşılamaz."
+      },
+      "scanInfo": {
+        "infected": "Kötü amaçlı yazılım taraması bu dosyayı işaretledi: açılamaz, indirilemez veya paylaşılamaz.",
+        "pending": "Dosya kötü amaçlı yazılım açısından kontrol ediliyor."
+      },
+      "path": "Klasör yolu"
+    },
+    "memory": {
+      "confirmed": "Onaylanmış",
+      "inferred": "Çıkarılmış",
+      "hypothesis": "Tahmin"
+    },
     "habits": {
       "title": "Bragnan sizi bundan kurtarabilir",
       "approval": "{count, plural, one {Son zamanlarda “{name}” eylemini {count} istekte onayladınız ve hiç reddetmediniz. Size sorulmadan izin verilsin mi?} other {Son zamanlarda “{name}” eylemini {count} istekte onayladınız ve hiç reddetmediniz. Size sorulmadan izin verilsin mi?}}",
@@ -40242,6 +43134,8 @@
       "text": "Cevabı kopyala",
       "asked": "İsteğini kopyala",
       "picture": "Resim olarak kopyala",
+      "save": "Resim olarak kaydet",
+      "more": "Diğer kopyalama yolları",
       "copied": "Kopyalandı.",
       "failed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
       "copy": "Kopyala",
@@ -40485,6 +43379,8 @@
       "researchHint": "Çok daha fazla alan: daha fazla adım, daha fazla kaynak, yardımcılar yan yana.",
       "researchOff": "Rolünüz derin araştırma içermiyor.",
       "budget": "Bu isteğin bütçesi…",
+      "sendMore": "Diğer gönderme yolları",
+      "sendApart": "Yeni bir konu olarak gönder",
       "attachments": {
         "list": "Ekler",
         "numberHint": "Dosya {n}. Bundan söz etmek için mesajınıza “dosya {n}” yazın.",
@@ -40519,6 +43415,10 @@
         "elapsed": "Dinleme süresi",
         "nothing": "Hiçbir şey duyulmadı. Mikrofonu kontrol edin ve tekrar deneyin."
       }
+    },
+    "privately": {
+      "with_memory": "Bragnan'ın sizin hakkınızda bildikleriyle özel olarak gönderin",
+      "blank": "Sizinle ilgili hiçbir şey olmadan özel olarak gönderin"
     },
     "limits": {
       "title": "Bu isteğin bütçesi",
@@ -42035,6 +44935,38 @@
       "installed": "Установленные приложения"
     },
     "approval": {
+      "title": "Разрешить: {action}?",
+      "titleSeveral": "Разрешить: {action}? (×{count})",
+      "approve": "Разрешить",
+      "deny": "Отказать",
+      "oneByOne": "Отвечать по одному",
+      "together": "Ответить на все сразу ({count})",
+      "risk": {
+        "low": "Низкий риск",
+        "sensitive": "Чувствительный",
+        "critical": "Критический"
+      },
+      "everyTime": "Критические действия запрашивают каждый раз.",
+      "longer": {
+        "label": "Разрешить на более длительный срок",
+        "once": "На этот раз",
+        "these": "Эти",
+        "onceAbout": "В следующий раз он спросит снова.",
+        "request": "До окончания этого запроса",
+        "hour": "На час",
+        "always": "Всегда",
+        "anyAddress": "Любой адрес, независимо от сайта.",
+        "sameAction": "Каждый раз, когда он хочет сделать это: {action}.",
+        "noDoubt": "Без повторной проверки перед этим: {action}.",
+        "noDoubtAbout": "Bragnan всё равно спрашивает, прежде чем секрет покинет систему, или после текста, созданного, чтобы им управлять.",
+        "alwaysAbout": "Вы можете отозвать его в Моём Bragnan, в разделе Разрешения.",
+        "whatever": "Всё, независимо от действия",
+        "whateverAbout": "Он всё равно спрашивает перед оплатой, использованием секрета из вашего хранилища, безвозвратным удалением чего-либо или действиями на вашем компьютере, а также перед несколькими действиями, которые всегда требуют подтверждения. Администратор может разрешить всё на постоянной основе в разделе «Администрирование», «Автономия».",
+        "everything": "Все с {service}",
+        "everythingAbout": "Каждое действие {service}, даже то, которое нельзя отменить.",
+        "everythingAlways": "Каждое действие {service}, кроме тех, которые, по его словам, уничтожают что-то. Вы можете отозвать его в Моём Bragnan, в разделе Разрешения.",
+        "everythingDestroys": "Не отсюда: сервис сообщает, что это действие уничтожает что-то. Разрешите его отдельно, выше."
+      },
       "outsideContent": "Запрос вызван тем, что этот запрос читает содержимое извне (веб-страница, электронное письмо, другой сервис), что может попытаться повлиять на Bragnan.",
       "unknownAddress": "Запрошено, потому что этот запрос прочитал содержимое извне, и никто не дал ему этот адрес: ни вы, ни то, что он прочитал. Адрес может выносить данные.",
       "why": {
@@ -42200,6 +45132,111 @@
       "approvals": "{count, plural, one {Одно действие ожидает вашего ответа.} few {# действия ожидают вашего ответа.} many {# действий ожидают вашего ответа.} other {# действий ожидают вашего ответа.}}"
     },
     "hologram": "Что делает Bragnan: {action}",
+    "tasks": {
+      "place": "Показать",
+      "places": {
+        "all": "Все задачи",
+        "inbox": "Входящие"
+      },
+      "search": "Поиск",
+      "showDone": "Показать завершённые и отменённые задачи",
+      "noResults": "Нет задач, соответствующих вашему запросу.",
+      "empty": "Здесь нет задач. Добавьте новую выше или спросите Bragnan.",
+      "overdue": "Просрочено с {date}",
+      "priorities": {
+        "0": "Без приоритета",
+        "1": "Низкий",
+        "2": "Средний",
+        "3": "Высокий",
+        "4": "Срочно"
+      },
+      "blocked": "Ожидание",
+      "blockedInfo": "Сначала нужно выполнить другую задачу. Откройте эту, чтобы увидеть какую.",
+      "subtasksDone": "{done}/{total} подзадач",
+      "byAgent": "Добавлено Bragnan",
+      "hasReminder": "У вас есть напоминание",
+      "assignedToAgent": "Для Bragnan",
+      "states": {
+        "marked": "Для Bragnan",
+        "waiting": "Bragnan сделает это",
+        "working": "Bragnan работает над этим",
+        "asking": "Требуется ваш ответ",
+        "review": "Прочитать",
+        "failed": "Не завершено",
+        "stopped": "Остановлено"
+      }
+    },
+    "inbox": {
+      "delete": "Удалить это уведомление",
+      "markRead": "Отметить прочитанным",
+      "alert": "Оповещение",
+      "themes": {
+        "approvals": "Ожидает вас",
+        "reminders": "Напоминания",
+        "tasks": "Задачи",
+        "people": "Люди",
+        "files": "Файлы",
+        "apps": "Приложения",
+        "github": "GitHub",
+        "system": "Администрирование",
+        "general": "Прочее"
+      },
+      "hour": "Время дайджеста",
+      "reminders": {
+        "coming": "Предстоящие напоминания",
+        "none": "Нет предстоящих напоминаний.",
+        "delete": "Отменить это напоминание",
+        "deleteNamed": "Отменить напоминание {text}",
+        "deleteConfirm": "Отменить напоминание «{text}»?",
+        "repeats": {
+          "never": "Один раз",
+          "daily": "Каждый день",
+          "weekdays": "По будням",
+          "weekly": "Каждую неделю",
+          "monthly": "Каждый месяц"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Ещё для {name}",
+      "search": "Поиск по имени",
+      "noMatch": "Нет файлов, соответствующих поиску.",
+      "emptyFavorites": "Избранных пока нет. Отметьте файл звездочкой, чтобы он появился здесь.",
+      "emptyTrash": "Корзина пуста.",
+      "byAgent": "От Bragnan",
+      "deletedOn": "Удалено {date}",
+      "newFolder": "Новая папка",
+      "folderName": "Имя папки",
+      "create": "Создать",
+      "favoriteNamed": "Добавить {name} в избранное",
+      "unfavoriteNamed": "Удалить {name} из избранного",
+      "trashNamed": "Переместить {name} в корзину",
+      "trashed": "Перемещено в корзину",
+      "restoreNamed": "Восстановить {name}",
+      "views": {
+        "label": "Показать",
+        "all": "Все файлы",
+        "favorites": "Избранное",
+        "trash": "Корзина",
+        "sorting": "Сортировка",
+        "sortingCount": "Сортировка ({count})"
+      },
+      "scan": {
+        "infected": "На карантине",
+        "pending": "Сканирование",
+        "quarantined": "Проверка на вредоносное ПО пометила этот файл ({detail}). Его нельзя открыть, скачать или поделиться им."
+      },
+      "scanInfo": {
+        "infected": "Сканирование на вредоносное ПО пометило этот файл: его нельзя открыть, скачать или поделиться.",
+        "pending": "Файл проверяется на вредоносное ПО."
+      },
+      "path": "Путь к папке"
+    },
+    "memory": {
+      "confirmed": "Подтверждено",
+      "inferred": "Выведено",
+      "hypothesis": "Догадка"
+    },
     "habits": {
       "title": "Bragnan может избавить вас от этого",
       "approval": "{count, plural, one {За последнее время вы одобрили «{name}» в {count} запросе и ни разу не отказали. Разрешить, не спрашивая вас?} few {За последнее время вы одобрили «{name}» в {count} запросах и ни разу не отказали. Разрешить, не спрашивая вас?} many {За последнее время вы одобрили «{name}» в {count} запросах и ни разу не отказали. Разрешить, не спрашивая вас?} other {За последнее время вы одобрили «{name}» в {count} запросах и ни разу не отказали. Разрешить, не спрашивая вас?}}",
@@ -42334,6 +45371,8 @@
       "text": "Скопировать ответ",
       "asked": "Скопировать ваш запрос",
       "picture": "Скопировать как изображение",
+      "save": "Сохранить как изображение",
+      "more": "Другие способы копирования",
       "copied": "Скопировано.",
       "failed": "Не удалось скопировать. Выделите текст и скопируйте его вручную.",
       "copy": "Копировать",
@@ -42577,6 +45616,8 @@
       "researchHint": "Гораздо больше возможностей: больше шагов, больше источников, помощники рядом.",
       "researchOff": "Ваша роль не включает глубокое исследование.",
       "budget": "Бюджет этого запроса…",
+      "sendMore": "Другие способы отправки",
+      "sendApart": "Отправить как новую тему",
       "attachments": {
         "list": "Вложения",
         "numberHint": "Файл {n}. Напишите «файл {n}» в сообщении, чтобы сослаться на него.",
@@ -42611,6 +45652,10 @@
         "elapsed": "Время прослушивания",
         "nothing": "Ничего не услышано. Проверьте микрофон и попробуйте снова."
       }
+    },
+    "privately": {
+      "with_memory": "Отправить приватно, с тем, что Bragnan знает о вас",
+      "blank": "Отправить приватно, без какой-либо информации о вас"
     },
     "limits": {
       "title": "Бюджет этого запроса",
@@ -44127,6 +47172,38 @@
       "installed": "Встановлені застосунки"
     },
     "approval": {
+      "title": "Дозволити: {action}?",
+      "titleSeveral": "Дозволити: {action}? (×{count})",
+      "approve": "Дозволити",
+      "deny": "Відмовити",
+      "oneByOne": "Відповідати по одному",
+      "together": "Відповісти всі одразу ({count})",
+      "risk": {
+        "low": "Низький ризик",
+        "sensitive": "Чутливий",
+        "critical": "Критичний"
+      },
+      "everyTime": "Критичні дії запитують щоразу.",
+      "longer": {
+        "label": "Дозволити на довше",
+        "once": "Цього разу",
+        "these": "Ці",
+        "onceAbout": "Він запитає знову наступного разу.",
+        "request": "До завершення цього запиту",
+        "hour": "На годину",
+        "always": "Завжди",
+        "anyAddress": "Будь-яка адреса, незалежно від сайту.",
+        "sameAction": "Кожного разу, коли він хоче зробити це: {action}.",
+        "noDoubt": "Без повторної перевірки перед цим: {action}.",
+        "noDoubtAbout": "Bragnan все одно питає, перш ніж секрет вийде назовні, або після тексту, створеного, щоб ним керувати.",
+        "alwaysAbout": "Ви можете відкликати це в Моєму Bragnan, у розділі Дозволи.",
+        "whatever": "Усе, незалежно від дії",
+        "whateverAbout": "Він усе одно запитує перед тим, як оплатити, використати секрет вашого сховища, остаточно щось видалити або виконати дію на вашому комп’ютері, а також для кількох дій, які завжди потребують підтвердження. Адміністратор може назавжди дозволити все в розділі «Адміністрування», «Автономія».",
+        "everything": "Все з {service}",
+        "everythingAbout": "Кожна дія {service}, навіть та, яку не можна скасувати.",
+        "everythingAlways": "Кожна дія {service}, окрім тих, що, за його словами, знищують щось. Ви можете відкликати це в Моєму Bragnan, у розділі Дозволи.",
+        "everythingDestroys": "Не звідси: сервіс повідомляє, що ця дія знищує щось. Дозвольте їй окремо, вище."
+      },
       "outsideContent": "Запитано, тому що цей запит прочитав вміст ззовні (веб-сторінку, електронний лист, інший сервіс), який може спробувати вплинути на Bragnan.",
       "unknownAddress": "Запитано, оскільки цей запит читав вміст ззовні, і ніхто не надав йому цю адресу: ні ви, ні те, що він прочитав. Адреса може виносити дані назовні.",
       "why": {
@@ -44292,6 +47369,111 @@
       "approvals": "{count, plural, one {Одна дія очікує вашої відповіді.} few {{count} дії очікують вашої відповіді.} many {{count} дій очікують вашої відповіді.} other {{count} дій очікують вашої відповіді.}}"
     },
     "hologram": "Що робить Bragnan: {action}",
+    "tasks": {
+      "place": "Показати",
+      "places": {
+        "all": "Усі завдання",
+        "inbox": "Вхідні"
+      },
+      "search": "Пошук",
+      "showDone": "Показати завершені та скасовані завдання",
+      "noResults": "Жодне завдання не відповідає вашому пошуку.",
+      "empty": "Тут немає завдань. Додайте одне вище або запитайте у Bragnan.",
+      "overdue": "Прострочено з {date}",
+      "priorities": {
+        "0": "Без пріоритету",
+        "1": "Низький",
+        "2": "Середній",
+        "3": "Високий",
+        "4": "Терміновий"
+      },
+      "blocked": "Очікує",
+      "blockedInfo": "Спершу має бути виконано інше завдання. Відкрийте це, щоб побачити яке.",
+      "subtasksDone": "{done}/{total} підзавдань",
+      "byAgent": "Додано Bragnan",
+      "hasReminder": "У вас є нагадування",
+      "assignedToAgent": "Для Bragnan",
+      "states": {
+        "marked": "Для Bragnan",
+        "waiting": "Bragnan зробить це",
+        "working": "Bragnan працює над цим",
+        "asking": "Потребує вашої відповіді",
+        "review": "До прочитання",
+        "failed": "Не завершено",
+        "stopped": "Зупинено"
+      }
+    },
+    "inbox": {
+      "delete": "Видалити це сповіщення",
+      "markRead": "Позначити прочитаним",
+      "alert": "Попередження",
+      "themes": {
+        "approvals": "Очікують на вас",
+        "reminders": "Нагадування",
+        "tasks": "Завдання",
+        "people": "Люди",
+        "files": "Файли",
+        "apps": "Застосунки",
+        "github": "GitHub",
+        "system": "Адміністрування",
+        "general": "Інше"
+      },
+      "hour": "Час дайджесту",
+      "reminders": {
+        "coming": "Майбутні нагадування",
+        "none": "Немає майбутніх нагадувань.",
+        "delete": "Скасувати це нагадування",
+        "deleteNamed": "Скасувати нагадування {text}",
+        "deleteConfirm": "Скасувати нагадування «{text}»?",
+        "repeats": {
+          "never": "Один раз",
+          "daily": "Щодня",
+          "weekdays": "Щобудня",
+          "weekly": "Щотижня",
+          "monthly": "Щомісяця"
+        }
+      }
+    },
+    "files": {
+      "waysOf": "Більше для {name}",
+      "search": "Пошук за назвою",
+      "noMatch": "Немає файлів, що відповідають цьому пошуку.",
+      "emptyFavorites": "Улюблених ще немає. Позначте файл зіркою, щоб він з’явився тут.",
+      "emptyTrash": "Кошик порожній.",
+      "byAgent": "Від Bragnan",
+      "deletedOn": "Видалено {date}",
+      "newFolder": "Нова папка",
+      "folderName": "Назва папки",
+      "create": "Створити",
+      "favoriteNamed": "Додати {name} до вибраного",
+      "unfavoriteNamed": "Видалити {name} з вибраного",
+      "trashNamed": "Перемістити {name} до кошика",
+      "trashed": "Переміщено до кошика",
+      "restoreNamed": "Відновити {name}",
+      "views": {
+        "label": "Показати",
+        "all": "Усі файли",
+        "favorites": "Улюблені",
+        "trash": "Кошик",
+        "sorting": "Сортування",
+        "sortingCount": "Сортування ({count})"
+      },
+      "scan": {
+        "infected": "На карантині",
+        "pending": "Сканування",
+        "quarantined": "Перевірка на шкідливе ПЗ виявила цей файл ({detail}). Його не можна відкрити, завантажити або надати доступ."
+      },
+      "scanInfo": {
+        "infected": "Сканування на шкідливе ПЗ виявило цей файл: його не можна відкрити, завантажити або поділитися.",
+        "pending": "Файл перевіряється на наявність шкідливого ПЗ."
+      },
+      "path": "Шлях до папки"
+    },
+    "memory": {
+      "confirmed": "Підтверджено",
+      "inferred": "Виведено",
+      "hypothesis": "Припущення"
+    },
     "habits": {
       "title": "Bragnan може позбавити вас цього клопоту",
       "approval": "{count, plural, one {Ви схвалили «{name}» в {count} запиті останнім часом і ніколи не відмовляли. Дозволити без запитання?} few {Ви схвалили «{name}» в {count} запитах останнім часом і ніколи не відмовляли. Дозволити без запитання?} many {Ви схвалили «{name}» в {count} запитах останнім часом і ніколи не відмовляли. Дозволити без запитання?} other {Ви схвалили «{name}» в {count} запитах останнім часом і ніколи не відмовляли. Дозволити без запитання?}}",
@@ -44426,6 +47608,8 @@
       "text": "Скопіювати відповідь",
       "asked": "Скопіювати ваш запит",
       "picture": "Скопіювати як зображення",
+      "save": "Зберегти як зображення",
+      "more": "Інші способи копіювання",
       "copied": "Скопійовано.",
       "failed": "Не вдалося скопіювати. Виділіть текст і скопіюйте його вручну.",
       "copy": "Копіювати",
@@ -44669,6 +47853,8 @@
       "researchHint": "Набагато більше місця: більше кроків, більше джерел, помічники поруч.",
       "researchOff": "Ваша роль не включає глибоке дослідження.",
       "budget": "Бюджет цього запиту…",
+      "sendMore": "Інші способи надіслати",
+      "sendApart": "Надіслати як нову тему",
       "attachments": {
         "list": "Вкладення",
         "numberHint": "Файл {n}. Напишіть «файл {n}» у повідомленні, щоб послатися на нього.",
@@ -44703,6 +47889,10 @@
         "elapsed": "Час прослуховування",
         "nothing": "Нічого не почуто. Перевірте мікрофон і спробуйте ще раз."
       }
+    },
+    "privately": {
+      "with_memory": "Надіслати приватно, з тим, що Bragnan знає про вас",
+      "blank": "Надіслати приватно, без жодної інформації про вас"
     },
     "limits": {
       "title": "Бюджет цього запиту",

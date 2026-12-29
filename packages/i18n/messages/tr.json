@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Bu tarayıcı mikrofonu kaydedemiyor.",
       "denied": "Mikrofon erişimi engellendi. Konuşmak için tarayıcınızın site ayarlarında izin verin.",
-      "unavailable": "Mikrofon kullanılamadı."
+      "unavailable": "Mikrofon kullanılamadı.",
+      "recognition": "Bu tarayıcının konuşma tanıma özelliği kapalı. Bir iPhone veya iPad'de Ayarlar, Genel, Klavye bölümünden Dikte'yi açın, ardından tekrar deneyin."
     },
     "empty": "Önce bir şey yazın veya bir dosya ekleyin.",
     "tooLong": "Bir mesaj en fazla {max, number} karakter alabilir: {over, number} karakter kısaltın.",
@@ -234,6 +235,10 @@
       "cancel": "Sesli girişi iptal et",
       "elapsed": "Dinleme süresi",
       "nothing": "Hiçbir şey duyulmadı. Mikrofonu kontrol edin ve tekrar deneyin.",
+      "opening": "Mikrofon henüz açılmadı. Cihazınız izin isterse izin verin. Aksi takdirde yeniden başlatın.",
+      "quiet": "Henüz hiçbir şey anlaşılmadı. Mikrofona biraz daha yakın konuşun veya yeniden başlatın.",
+      "again": "Yeniden başlat",
+      "againInfo": "Mikrofonu kapatır ve bir kez daha açar. Daha önce anlaşılanlar korunur.",
       "failed": "Tarayıcının konuşma tanıma özelliği yanıt vermedi. Tekrar deneyin veya Ayarlar'dan başka bir ses seçin."
     },
     "more": "Model, derin araştırma, bütçe…",

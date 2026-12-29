@@ -23,7 +23,7 @@ import { MakeApp } from "./MakeApp";
 import { Markdown } from "./Markdown";
 import { RunSteps } from "./run/RunSteps";
 import type { PhoneStage } from "./run/stageWords";
-import { useTheme } from "./theme";
+import { mix, useTheme } from "./theme";
 import { Text } from "@/ui/Text";
 
 const over = (view: RunView) => isTerminal(view.phase) && view.text !== "";
@@ -47,20 +47,24 @@ export function AnswerHead({ id, view }: { id: string; view: RunView }) {
         { backgroundColor: theme.surface, borderColor: theme.line, borderBottomColor: theme.line },
       ]}
     >
-      {over(view) && stepped(view) ? (
-        <Button
-          kind="plain"
-          small
-          label={t(open ? "hideSteps" : "showSteps")}
-          expanded={open}
-          onPress={() => setOpen(!open)}
-        />
-      ) : (
-        <Text style={[styles.title, { color: theme.muted }]}>{t("title")}</Text>
-      )}
+      <Text numberOfLines={1} style={[styles.title, { color: theme.text }]}>
+        {t("title")}
+      </Text>
       {over(view) && (
         <View style={styles.actions}>
           <CopyAnswer id={id} text={view.text} sheet={() => sheets.get(id)} />
+          {stepped(view) && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t(open ? "hideSteps" : "showSteps")}
+              accessibilityState={{ expanded: open }}
+              hitSlop={4}
+              onPress={() => setOpen(!open)}
+              style={[styles.round, open && { backgroundColor: mix(theme.accent, theme.surface, 0.14) }]}
+            >
+              <Icon name="details" color={open ? theme.accent : theme.muted} size={20} />
+            </Pressable>
+          )}
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={tr("full")}
@@ -214,9 +218,9 @@ const styles = StyleSheet.create({
   },
   // Over the line of the head: between two views, a phone may leave a gap thinner than a point.
   body: { marginTop: -1, borderTopWidth: 0, borderTopStartRadius: 0, borderTopEndRadius: 0 },
-  title: { fontSize: 13, flexShrink: 1 },
+  title: { fontSize: 14, fontWeight: "600", flexShrink: 1 },
   goOn: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
   says: { flexDirection: "row", alignItems: "center", gap: 4 },
   actions: { flexDirection: "row", alignItems: "center", flexShrink: 1 },
-  round: { width: 38, height: 38, alignItems: "center", justifyContent: "center" },
+  round: { width: 38, height: 38, borderRadius: 10, alignItems: "center", justifyContent: "center" },
 });

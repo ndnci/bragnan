@@ -37,6 +37,7 @@ import { NoVoice, speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { BrowserVoice } from "../composer/BrowserVoice";
 import { useVoice, type Voice } from "../composer/useVoice";
+import { VoiceTrouble } from "../composer/VoiceTrouble";
 import { VoicePill } from "../composer/VoicePill";
 import { DisabledReason } from "../Explain";
 import { useHoldsEscape } from "../FormModal";
@@ -213,11 +214,7 @@ function Talk() {
         ))}
       </div>
       <BrowserVoice toRead={voice.toRead} />
-      {(note ?? voice.note) && (
-        <Alert color="yellow" role="status">
-          {note ?? voice.note}
-        </Alert>
-      )}
+      <VoiceTrouble voice={note ? { note, stuck: null } : voice} />
       {failed && (
         <Alert color="red" title={t("failed")}>
           <div className="flex flex-wrap items-center justify-between gap-3">

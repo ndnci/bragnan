@@ -323,52 +323,21 @@
     "notReached": "연결할 수 없습니다. 사이트에서 이유를 알려줍니다."
   },
   "approval": {
-    "title": "{title}을(를) 허용하시겠습니까?",
-    "allow": "허용",
-    "deny": "거부",
-    "critical": "중요 작업은 매번 확인합니다.",
     "status": {
       "approved": "허용됨",
       "denied": "거부됨",
       "expired": "만료됨",
       "pending": "대기 중"
-    },
-    "titleSeveral": "허용: {title}? (×{count})",
-    "allowAll": "이것들을 허용하세요",
-    "request": "이 요청이 끝날 때까지",
-    "hour": "1시간 동안",
-    "always": "항상",
-    "anyAddress": "다른 선택은 사이트에 상관없이 모든 주소에 관한 것입니다.",
-    "sameAction": "다른 선택은 이 작업을 수행하려는 모든 경우에 관한 것입니다.",
-    "whatever": "무엇이든, 어떤 작업이든",
-    "whateverAbout": "결제하기 전, 보관함의 비밀을 사용할 때, 무언가를 영구적으로 삭제할 때, 컴퓨터에서 작업을 수행할 때, 그리고 항상 확인하는 몇 가지 작업에 대해 여전히 먼저 묻습니다.",
-    "noDoubt": "다른 선택지에서는 이를 다시 수행하기 전에 재확인하지 않습니다. 비밀이 외부로 나가기 전이나, 이를 조종하도록 만들어진 텍스트 이후에는 여전히 묻습니다.",
-    "oneByOne": "하나씩",
-    "denyAll": "이것들을 거부하세요",
-    "everything": "{service}의 모든 것",
-    "everythingAbout": "{service}의 모든 작업, 되돌릴 수 없는 작업까지 포함합니다. “항상”은 무언가를 파괴한다고 말하는 작업들을 제외합니다.",
-    "everythingDestroys": "{service}의 모든 작업. “항상”이 아닙니다: 서비스가 이 작업이 무언가를 파괴한다고 말합니다. 위에서 별도로 허용하십시오."
+    }
   },
   "inbox": {
     "approvals": "답변 대기 중",
     "proposals": "사람들이 요청했습니다",
-    "notifications": "알림",
     "empty": "새로운 것이 없습니다.",
     "markAll": "모두 읽음으로 표시",
     "openUnread": "{name}, {count, plural, =0 {새로운 항목 없음} one {#개 읽지 않음} other {#개 읽지 않음}}",
     "unreadItem": "읽지 않음: {title}",
     "markOneHint": "이 메시지를 읽음으로 표시합니다",
-    "markRead": "이 주제를 읽음으로 표시",
-    "themes": {
-      "approvals": "대기 중",
-      "reminders": "알림",
-      "tasks": "작업",
-      "people": "사람",
-      "files": "파일",
-      "apps": "앱",
-      "system": "관리",
-      "general": "기타"
-    },
     "delivery": {
       "label": "메시지 수신 방식",
       "immediate": "즉시",
@@ -377,9 +346,7 @@
       "digestAt": "{hour}에 일일 요약",
       "immediateInfo": "각 메시지가 도착하는 즉시 이 휴대폰과 채팅으로 전송됩니다. 방해 금지 시간은 여전히 적용됩니다.",
       "digestInfo": "이벤트당 하나씩이 아닌, {hour}에 모든 새 항목을 포함한 하루 한 개의 메시지로 전송됩니다.",
-      "silentInfo": "이 받은 편지함에만 보관: 이 휴대폰, 채팅 또는 이메일에 알림이 전송되지 않습니다.",
-      "earlier": "1시간 일찍",
-      "later": "1시간 늦게"
+      "silentInfo": "이 받은 편지함에만 보관: 이 휴대폰, 채팅 또는 이메일에 알림이 전송되지 않습니다."
     },
     "again": {
       "next": "알림 {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "작업 추가",
     "placeholder": "빵 사기",
-    "empty": "할 작업이 없습니다.",
     "due": "{date}까지",
     "complete": "{title}을(를) 완료로 표시",
     "reopen": "{title}을(를) 미완료로 표시",
-    "showDone": "완료된 작업 보기",
-    "hideDone": "완료된 작업 숨기기",
     "repeats": {
       "daily": "매일",
       "weekdays": "월요일~금요일",
@@ -413,7 +377,6 @@
     "root": "파일",
     "open": "{name} 열기",
     "size": "{size} · {date}",
-    "edit": "편집",
     "editNamed": "{name} 편집",
     "notesNamed": "{name}의 댓글 및 링크",
     "textOf": "{name}의 텍스트",

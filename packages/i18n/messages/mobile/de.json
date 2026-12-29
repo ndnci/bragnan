@@ -323,52 +323,21 @@
     "notReached": "Es konnte nicht verbunden werden. Die Website sagt warum."
   },
   "approval": {
-    "title": "Erlauben: {title}?",
-    "allow": "Erlauben",
-    "deny": "Ablehnen",
-    "critical": "Kritische Aktionen fragen jedes Mal.",
     "status": {
       "approved": "Erlaubt",
       "denied": "Abgelehnt",
       "expired": "Abgelaufen",
       "pending": "Wartet"
-    },
-    "titleSeveral": "Erlauben: {title}? (×{count})",
-    "allowAll": "Diese erlauben",
-    "request": "Bis diese Anfrage endet",
-    "hour": "Für eine Stunde",
-    "always": "Immer",
-    "anyAddress": "Die anderen Optionen beziehen sich auf jede Adresse, unabhängig von der Website.",
-    "sameAction": "Die anderen Optionen beziehen sich auf jedes Mal, wenn dies ausgeführt werden soll.",
-    "whatever": "Alles, unabhängig von der Aktion",
-    "whateverAbout": "Es fragt weiterhin nach, bevor es zahlt, ein Geheimnis deines Tresors verwendet, etwas endgültig löscht oder auf deinem Computer handelt, und bei den wenigen Aktionen, die immer nachfragen.",
-    "noDoubt": "Bei den anderen Optionen gibt es keinen zweiten Blick, bevor es dies erneut tut. Es fragt weiterhin nach, bevor ein Geheimnis hinausgeht, oder nachdem ein Text verfasst wurde, der es lenken soll.",
-    "oneByOne": "Eins nach dem anderen",
-    "denyAll": "Diese ablehnen",
-    "everything": "Alles mit {service}",
-    "everythingAbout": "Jede Aktion von {service}, selbst eine, die nicht rückgängig gemacht werden kann. „Immer“ lässt diejenigen aus, von denen der Dienst sagt, dass sie etwas zerstören.",
-    "everythingDestroys": "Jede Aktion von {service}. Nicht „immer“: der Dienst sagt, dass diese eine etwas zerstört. Erlaube es einzeln, wie oben."
+    }
   },
   "inbox": {
     "approvals": "Wartet auf deine Antwort",
     "proposals": "Von Personen angefragt",
-    "notifications": "Benachrichtigungen",
     "empty": "Nichts Neues.",
     "markAll": "Alle als gelesen markieren",
     "openUnread": "{name}, {count, plural, =0 {nichts Neues} one {# ungelesen} other {# ungelesen}}",
     "unreadItem": "Ungelesen: {title}",
     "markOneHint": "Markiert diese Nachricht als gelesen",
-    "markRead": "Dieses Thema als gelesen markieren",
-    "themes": {
-      "approvals": "Wartet auf dich",
-      "reminders": "Erinnerungen",
-      "tasks": "Aufgaben",
-      "people": "Personen",
-      "files": "Dateien",
-      "apps": "Apps",
-      "system": "Verwaltung",
-      "general": "Sonstiges"
-    },
     "delivery": {
       "label": "Wie dich diese Nachrichten erreichen",
       "immediate": "Sofort",
@@ -377,9 +346,7 @@
       "digestAt": "Tägliche Übersicht um {hour}",
       "immediateInfo": "Jede Nachricht kommt sofort an, auch auf dieses Telefon und in deine Chats. Ruhezeiten gelten weiter.",
       "digestInfo": "Eine Nachricht pro Tag um {hour} mit allem Neuen statt einer pro Ereignis.",
-      "silentInfo": "Nur in diesem Posteingang: keine Benachrichtigung auf diesem Telefon, in Chats oder per E-Mail.",
-      "earlier": "Eine Stunde früher",
-      "later": "Eine Stunde später"
+      "silentInfo": "Nur in diesem Posteingang: keine Benachrichtigung auf diesem Telefon, in Chats oder per E-Mail."
     },
     "again": {
       "next": "Erinnerung {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Aufgabe hinzufügen",
     "placeholder": "Brot kaufen",
-    "empty": "Keine offenen Aufgaben.",
     "due": "Fällig {date}",
     "complete": "{title} als erledigt markieren",
     "reopen": "{title} als offen markieren",
-    "showDone": "Erledigte Aufgaben anzeigen",
-    "hideDone": "Erledigte Aufgaben ausblenden",
     "repeats": {
       "daily": "Täglich",
       "weekdays": "Montag bis Freitag",
@@ -413,7 +377,6 @@
     "root": "Dateien",
     "open": "{name} öffnen",
     "size": "{size} · {date}",
-    "edit": "Bearbeiten",
     "editNamed": "{name} bearbeiten",
     "notesNamed": "Kommentare und Links von {name}",
     "textOf": "Text von {name}",

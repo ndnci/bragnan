@@ -323,52 +323,21 @@
     "notReached": "Het kon niet worden verbonden. De site vertelt waarom."
   },
   "approval": {
-    "title": "Toestaan: {title}?",
-    "allow": "Toestaan",
-    "deny": "Weigeren",
-    "critical": "Kritieke acties vragen elke keer.",
     "status": {
       "approved": "Toegestaan",
       "denied": "Geweigerd",
       "expired": "Verlopen",
       "pending": "Wachten"
-    },
-    "titleSeveral": "Toestaan: {title}? (×{count})",
-    "allowAll": "Deze toestaan",
-    "request": "Totdat dit verzoek eindigt",
-    "hour": "Voor een uur",
-    "always": "Altijd",
-    "anyAddress": "De andere keuzes gaan over elk adres, ongeacht de site.",
-    "sameAction": "De andere keuzes gaan over elke keer dat het dit wil doen.",
-    "whatever": "Alles, ongeacht de actie",
-    "whateverAbout": "Het vraagt nog steeds om toestemming voordat het betaalt, een geheim uit je kluis gebruikt, iets definitief verwijdert of iets op je computer doet, en voor de weinige acties die altijd om toestemming vragen.",
-    "noDoubt": "Bij de andere keuzes is er geen tweede blik voordat het dit opnieuw doet. Het vraagt nog steeds om toestemming voordat een geheim vertrekt, of na een tekst die is gemaakt om het te sturen.",
-    "oneByOne": "Een voor een",
-    "denyAll": "Weiger deze",
-    "everything": "Alles met {service}",
-    "everythingAbout": "Elke actie van {service}, zelfs een die niet ongedaan kan worden gemaakt. 'Altijd' laat de acties weg waarvan het zegt dat ze iets vernietigen.",
-    "everythingDestroys": "Elke actie van {service}. Niet 'altijd': de service zegt dat deze iets vernietigt. Sta het apart toe, hierboven."
+    }
   },
   "inbox": {
     "approvals": "Wachten op jouw antwoord",
     "proposals": "Gevraagd door mensen",
-    "notifications": "Meldingen",
     "empty": "Niets nieuws.",
     "markAll": "Alles als gelezen markeren",
     "openUnread": "{name}, {count, plural, =0 {niets nieuws} one {# ongelezen} other {# ongelezen}}",
     "unreadItem": "Ongelezen: {title}",
     "markOneHint": "Markeert dit bericht als gelezen",
-    "markRead": "Markeer dit onderwerp als gelezen",
-    "themes": {
-      "approvals": "Wacht op jou",
-      "reminders": "Herinneringen",
-      "tasks": "Taken",
-      "people": "Mensen",
-      "files": "Bestanden",
-      "apps": "Apps",
-      "system": "Beheer",
-      "general": "Overig"
-    },
     "delivery": {
       "label": "Hoe deze berichten jou bereiken",
       "immediate": "Direct",
@@ -377,9 +346,7 @@
       "digestAt": "Dagelijkse samenvatting om {hour}",
       "immediateInfo": "Elk bericht arriveert zodra het komt, op deze telefoon en ook in je chats. Stille uren blijven van toepassing.",
       "digestInfo": "Eén bericht per dag om {hour} met al het nieuwe, in plaats van één per gebeurtenis.",
-      "silentInfo": "Alleen in deze inbox bewaard: geen melding op deze telefoon, je chats of e-mail.",
-      "earlier": "Eén uur eerder",
-      "later": "Eén uur later"
+      "silentInfo": "Alleen in deze inbox bewaard: geen melding op deze telefoon, je chats of e-mail."
     },
     "again": {
       "next": "Herinnering {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Taak toevoegen",
     "placeholder": "Brood kopen",
-    "empty": "Geen taken te doen.",
     "due": "Vervalt {date}",
     "complete": "Markeer {title} als voltooid",
     "reopen": "Markeer {title} als niet voltooid",
-    "showDone": "Toon voltooide taken",
-    "hideDone": "Verberg voltooide taken",
     "repeats": {
       "daily": "Elke dag",
       "weekdays": "Maandag tot en met vrijdag",
@@ -413,7 +377,6 @@
     "root": "Bestanden",
     "open": "Open {name}",
     "size": "{size} · {date}",
-    "edit": "Bewerken",
     "editNamed": "Bewerk {name}",
     "notesNamed": "Opmerkingen en links van {name}",
     "textOf": "Tekst van {name}",

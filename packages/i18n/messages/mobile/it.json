@@ -323,52 +323,21 @@
     "notReached": "Impossibile connetterlo. Il sito spiega il motivo."
   },
   "approval": {
-    "title": "Consentire: {title}?",
-    "allow": "Consenti",
-    "deny": "Rifiuta",
-    "critical": "Le azioni critiche chiedono ogni volta.",
     "status": {
       "approved": "Consentito",
       "denied": "Rifiutato",
       "expired": "Scaduto",
       "pending": "In attesa"
-    },
-    "titleSeveral": "Consenti: {title}? (×{count})",
-    "allowAll": "Consenti questi",
-    "request": "Fino al termine di questa richiesta",
-    "hour": "Per un'ora",
-    "always": "Sempre",
-    "anyAddress": "Le altre scelte riguardano qualsiasi indirizzo, indipendentemente dal sito.",
-    "sameAction": "Le altre scelte riguardano ogni volta che vuole farlo.",
-    "whatever": "Tutto, qualunque sia l'azione",
-    "whateverAbout": "Chiede comunque prima di pagare, di usare un segreto della tua cassaforte, di eliminare qualcosa definitivamente o di agire sul tuo computer, e per le poche azioni che lo chiedono sempre.",
-    "noDoubt": "Con le altre scelte, non c'è un secondo controllo prima che lo faccia di nuovo. Chiede comunque prima che un segreto venga divulgato, o dopo un testo creato per orientarlo.",
-    "oneByOne": "Uno per uno",
-    "denyAll": "Rifiuta questi",
-    "everything": "Tutto con {service}",
-    "everythingAbout": "Ogni azione di {service}, anche una che non può essere annullata. «Sempre» lascia fuori quelle che dice distruggono qualcosa.",
-    "everythingDestroys": "Ogni azione di {service}. Non «sempre»: il servizio dice che questa distrugge qualcosa. Consentilo da solo, sopra."
+    }
   },
   "inbox": {
     "approvals": "In attesa della tua risposta",
     "proposals": "Chiesto da persone",
-    "notifications": "Notifiche",
     "empty": "Niente di nuovo.",
     "markAll": "Segna tutto come letto",
     "openUnread": "{name}, {count, plural, =0 {niente di nuovo} one {# da leggere} other {# da leggere}}",
     "unreadItem": "Da leggere: {title}",
     "markOneHint": "Segna questo messaggio come letto",
-    "markRead": "Segna questo argomento come letto",
-    "themes": {
-      "approvals": "In attesa di te",
-      "reminders": "Promemoria",
-      "tasks": "Attività",
-      "people": "Persone",
-      "files": "File",
-      "apps": "App",
-      "system": "Amministrazione",
-      "general": "Altro"
-    },
     "delivery": {
       "label": "Come ti arrivano questi messaggi",
       "immediate": "Subito",
@@ -377,9 +346,7 @@
       "digestAt": "Riepilogo giornaliero alle {hour}",
       "immediateInfo": "Ogni messaggio arriva appena c'è, anche su questo telefono e nelle chat. Le ore di silenzio restano valide.",
       "digestInfo": "Un solo messaggio al giorno alle {hour} con tutte le novità, invece di uno per evento.",
-      "silentInfo": "Restano solo in questa casella: nessuna notifica su questo telefono, nelle chat o per e-mail.",
-      "earlier": "Un'ora prima",
-      "later": "Un'ora dopo"
+      "silentInfo": "Restano solo in questa casella: nessuna notifica su questo telefono, nelle chat o per e-mail."
     },
     "again": {
       "next": "Promemoria {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Aggiungi un’attività",
     "placeholder": "Compra il pane",
-    "empty": "Nessuna attività da fare.",
     "due": "Scadenza {date}",
     "complete": "Segna {title} come fatta",
     "reopen": "Segna {title} come da fare",
-    "showDone": "Mostra le attività fatte",
-    "hideDone": "Nascondi le attività fatte",
     "repeats": {
       "daily": "Ogni giorno",
       "weekdays": "Dal lunedì al venerdì",
@@ -413,7 +377,6 @@
     "root": "File",
     "open": "Apri {name}",
     "size": "{size} · {date}",
-    "edit": "Modifica",
     "editNamed": "Modifica {name}",
     "notesNamed": "Commenti e link di {name}",
     "textOf": "Testo di {name}",

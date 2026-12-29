@@ -323,52 +323,21 @@
     "notReached": "Det kunne ikke kobles til. Nettstedet forklarer hvorfor."
   },
   "approval": {
-    "title": "Tillat: {title}?",
-    "allow": "Tillat",
-    "deny": "Avslå",
-    "critical": "Kritiske handlinger spør hver gang.",
     "status": {
       "approved": "Tillatt",
       "denied": "Avslått",
       "expired": "Utløpt",
       "pending": "Venter"
-    },
-    "titleSeveral": "Tillat: {title}? (×{count})",
-    "allowAll": "Tillat disse",
-    "request": "Inntil denne forespørselen avsluttes",
-    "hour": "I en time",
-    "always": "Alltid",
-    "anyAddress": "De andre valgene gjelder enhver adresse, uansett nettsted.",
-    "sameAction": "De andre valgene gjelder hver gang den ønsker å gjøre dette.",
-    "whatever": "Alt, uansett hva handlingen er",
-    "whateverAbout": "Den spør fortsatt før den betaler, bruker en hemmelighet fra hvelvet ditt, sletter noe for godt eller handler på datamaskinen din, og for de få handlingene som alltid spør.",
-    "noDoubt": "Med de andre valgene er det ingen ekstra sjekk før den gjør dette igjen. Den spør fortsatt før en hemmelighet forlater systemet, eller etter en tekst laget for å styre den.",
-    "oneByOne": "Én etter én",
-    "denyAll": "Avvis disse",
-    "everything": "Alt med {service}",
-    "everythingAbout": "Alle handlinger av {service}, selv en som ikke kan gjøres ugjort. «Alltid» utelater dem som den sier ødelegger noe.",
-    "everythingDestroys": "Alle handlinger av {service}. Ikke «alltid»: tjenesten sier at denne ødelegger noe. Tillat den alene, over."
+    }
   },
   "inbox": {
     "approvals": "Venter på svar",
     "proposals": "Spurt av folk",
-    "notifications": "Varsler",
     "empty": "Ingenting nytt.",
     "markAll": "Merk alle som lest",
     "openUnread": "{name}, {count, plural, =0 {ingenting nytt} one {# ulest} other {# uleste}}",
     "unreadItem": "Ulest: {title}",
     "markOneHint": "Merk denne meldingen som lest",
-    "markRead": "Merk dette emnet som lest",
-    "themes": {
-      "approvals": "Venter på deg",
-      "reminders": "Påminnelser",
-      "tasks": "Oppgaver",
-      "people": "Personer",
-      "files": "Filer",
-      "apps": "Apper",
-      "system": "Administrasjon",
-      "general": "Annet"
-    },
     "delivery": {
       "label": "Hvordan disse meldingene når deg",
       "immediate": "Umiddelbart",
@@ -377,9 +346,7 @@
       "digestAt": "Daglig sammendrag kl. {hour}",
       "immediateInfo": "Hver melding kommer når den kommer, på denne telefonen og i chattene dine. Stille tid gjelder fortsatt.",
       "digestInfo": "Én melding om dagen kl. {hour} med alt nytt, i stedet for én per hendelse.",
-      "silentInfo": "Bare i denne innboksen: ingen varsling på denne telefonen, chattene dine eller e-post.",
-      "earlier": "Én time tidligere",
-      "later": "Én time senere"
+      "silentInfo": "Bare i denne innboksen: ingen varsling på denne telefonen, chattene dine eller e-post."
     },
     "again": {
       "next": "Påminnelse {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Legg til en oppgave",
     "placeholder": "Kjøp brød",
-    "empty": "Ingen oppgave å gjøre.",
     "due": "Forfaller {date}",
     "complete": "Merk {title} som fullført",
     "reopen": "Merk {title} som ikke fullført",
-    "showDone": "Vis fullførte oppgaver",
-    "hideDone": "Skjul fullførte oppgaver",
     "repeats": {
       "daily": "Hver dag",
       "weekdays": "Mandag til fredag",
@@ -413,7 +377,6 @@
     "root": "Filer",
     "open": "Åpne {name}",
     "size": "{size} · {date}",
-    "edit": "Rediger",
     "editNamed": "Rediger {name}",
     "notesNamed": "Kommentarer og lenker til {name}",
     "textOf": "Tekst for {name}",

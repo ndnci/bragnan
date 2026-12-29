@@ -4,7 +4,7 @@ How a build of [`apps/mobile`](mobile.md) gets to the App Store, to Google Play 
 maintainers of the official app, and for anyone who publishes a build of their own under another name
 ([trademark policy](../../TRADEMARKS.md)). Design: ADR-0129.
 
-Nothing here runs by itself: a person starts every build and every submission.
+A person starts every build for a store and every submission. Only the [file to download](#a-file-to-download) is made by itself, with each release.
 
 The rules of the stores were read on 2026-12-23. Each has its link: read it again before you rely on it.
 
@@ -45,7 +45,7 @@ Keys and service accounts stay with Expo or on your computer, never in the repos
 | Profile | What it makes |
 | --- | --- |
 | `preview` | An APK to install on any Android phone, and an iOS build for the iPhones registered with your Apple account. |
-| `production` | What the stores take. The build number goes up by itself; the version is the one of the repository. |
+| `production` | What the stores take. The version is the one of the repository, and the build number comes from it. A second build of the same version sets `BRAGNAN_APP_BUILD`, from 1 to 9: a store refuses the same number twice. |
 
 ```sh
 export BRAGNAN_EAS_PROJECT_ID=…
@@ -98,10 +98,37 @@ Information → Notes**. Google asks how to get in under
 
 ## A file to download
 
-The APK of the `preview` profile is signed with the key that EAS keeps for the app. It can be attached to a release, by
-hand, for people who do not use Google Play. Android refuses to update an app with one signed by another key: always build it
-from the same Expo project. An app installed from Google Play is signed by Google, so people who change from one to the
-other install it again, and pair their phone again.
+Each release makes `bragnan-android.apk` by itself (`release.yml`, ADR-0246): built, signed, tried in an emulator, then added to the release with its
+SHA-256 and its attestation. To try that before a release, run the workflow **Phone app** by hand with **Sign the Android app**: the signed file is
+in the run, and nothing is published.
+
+It needs two secrets of the repository:
+
+| Secret | What it holds |
+| --- | --- |
+| `BRAGNAN_ANDROID_KEYSTORE` | The key, a PKCS #12 file in Base64, under the name `bragnan` |
+| `BRAGNAN_ANDROID_KEYSTORE_PASSWORD` | Its password |
+
+For notifications it also needs these two. Without them the app works, and says that it cannot receive notifications:
+
+| Name | What it holds |
+| --- | --- |
+| `BRAGNAN_GOOGLE_SERVICES`, a secret | The content of the `google-services.json` of the Firebase project |
+| `BRAGNAN_EAS_PROJECT_ID`, a variable | The identifier of the Expo project |
+
+The key that sends the notifications (FCM V1) stays with Expo: never give it to GitHub.
+
+`apps/mobile/android-certificate.sha256` has the fingerprint of its certificate, and nothing is signed with another key. A project of your
+own makes its key, and writes its fingerprint there.
+
+**Keep a copy of the key apart, for ever.** GitHub never shows a secret again, and without the key nobody can update the app.
+
+### The same key on Google Play
+
+Android refuses to update an app with one signed by another key. Give Google this key when you create the app, and people can go from the
+file to Google Play and back without pairing their phone again. In the Play Console, **App signing** offers it for a new app, and
+[only before its first release](https://support.google.com/googleplay/android-developer/answer/9842756) to open testing or production. Do it before
+the first upload. EAS then signs what you upload with a key of its own, the "upload key".
 
 ## An update
 

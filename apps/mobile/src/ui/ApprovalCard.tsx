@@ -2,7 +2,7 @@
  * Actions waiting for the person, those asked at the same time together: allow them, allow everything
  * of the same kind for longer (not for critical ones), or refuse (ADR-0117).
  */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
@@ -12,7 +12,8 @@ import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
 import { useTheme } from "./theme";
 import { MONO } from "./fonts";
-import { Button, Card, Label, Note, Notice } from "./kit";
+import { AnswerMenu } from "./AnswerMenu";
+import { Actions, Badge, Button, Card, Heading, LinkText, Note, Notice } from "./kit";
 import { PhoneQuestion } from "./PhoneQuestion";
 import { ServerQuestion } from "./ServerQuestion";
 import { useToolName } from "./toolName";
@@ -79,7 +80,16 @@ function What({ asked: a }: { asked: ApprovalLike }) {
   );
 }
 
-const LONGER = ["request", "hour", "always"] as const;
+const LONGER = [
+  { value: "request", icon: "untilDone" },
+  { value: "hour", icon: "clock" },
+  { value: "always", icon: "always" },
+] as const;
+
+type Longer = (typeof LONGER)[number]["value"];
+/** What a longer answer covers: this action, everything of its connected service (ADR-0225), or everything. */
+type Covers = "action" | "service" | "everything";
+type Way = "once" | Longer | `${Exclude<Covers, "action">}.${Longer}`;
 
 type Asked = {
   asked: readonly [ApprovalLike, ...ApprovalLike[]];
@@ -89,35 +99,37 @@ type Asked = {
 
 /** What waits for the person: an action to allow, a question of a connected service, or one for this phone. */
 export function ApprovalCard({ asked, onWords }: Asked) {
-  const ts = useTranslations("shared.approval");
+  const t = useTranslations("shared.approval");
   const [a] = asked;
-  const card = a.question?.phone ? (
-    <PhoneQuestion id={a.id} asks={a.question.phone} status={a.status} />
-  ) : a.question ? (
-    <ServerQuestion id={a.id} asks={a.question} status={a.status} />
-  ) : (
-    <ActionCard asked={asked} />
-  );
-  if (!onWords || a.status !== "pending") return card;
+  const words = onWords && a.status === "pending" && <LinkText label={t("inWords")} onPress={onWords} />;
   return (
     <>
-      {card}
-      <View style={styles.words}>
-        <Button kind="plain" label={ts("inWords")} onPress={onWords} />
-        <Note>{ts("inWordsAbout")}</Note>
-      </View>
+      {a.question?.phone ? (
+        <PhoneQuestion id={a.id} asks={a.question.phone} status={a.status}>
+          {words}
+        </PhoneQuestion>
+      ) : a.question ? (
+        <ServerQuestion id={a.id} asks={a.question} status={a.status}>
+          {words}
+        </ServerQuestion>
+      ) : (
+        <ActionCard asked={asked}>{words}</ActionCard>
+      )}
+      {words && <Note>{t("inWordsAbout")}</Note>}
     </>
   );
 }
 
-function ActionCard({ asked }: Asked) {
-  const t = useTranslations("approval");
+function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: ReactNode }) {
+  const t = useTranslations("shared.approval");
+  const tl = useTranslations("shared.approval.longer");
+  const ta = useTranslations("approval");
+  const theme = useTheme();
   const tc = useTranslations("common");
-  const ts = useTranslations("shared.approval");
   const toolName = useToolName();
   const api = useApi();
   const qc = useQueryClient();
-  const [busy, setBusy] = useState<string | null>(null);
+  const [busy, setBusy] = useState<"yes" | "no" | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState(false);
   const [oneByOne, setOneByOne] = useState(false);
@@ -128,18 +140,14 @@ function ActionCard({ asked }: Asked) {
         {asked.map((one) => (
           <ActionCard key={one.id} asked={[one]} />
         ))}
+        <LinkText label={t("together", { count: asked.length })} onPress={() => setOneByOne(false)} />
       </>
     );
   const several = asked.length > 1;
   const why = whyAsked(a.reason, a.reasonDetail);
   const about = longerAbout(a.reason);
-  const decide = async (
-    approve: boolean,
-    remember: "once" | (typeof LONGER)[number],
-    /** This action, everything of its connected service (ADR-0225), or everything. */
-    covers: "action" | "service" | "everything" = "action",
-  ) => {
-    setBusy(approve ? (covers === "action" ? remember : `${covers}.${remember}`) : "deny");
+  const decide = async (approve: boolean, remember: "once" | Longer = "once", covers: Covers = "action") => {
+    setBusy(approve ? "yes" : "no");
     setError(false);
     try {
       const r = await unwrap(
@@ -163,110 +171,135 @@ function ActionCard({ asked }: Asked) {
     }
   };
   const now = a.status === "pending" ? (status ?? a.status) : a.status;
+  const action = toolName(a.tool, a.title);
+  /** A critical action of a connected service can be allowed for longer (ADR-0225); one of Bragnan cannot. */
+  const everyTime = a.risk === "critical" && !a.canRemember;
+  const service = about === "sameAction" ? a.service : null;
   return (
     <Card>
-      <Label>
-        {several
-          ? t("titleSeveral", { title: toolName(a.tool, a.title), count: asked.length })
-          : t("title", { title: toolName(a.tool, a.title) })}
-      </Label>
+      <Heading
+        icon="shield"
+        tone="warn"
+        end={
+          (a.risk === "low" || a.risk === "sensitive" || a.risk === "critical") && (
+            <Badge tone={a.risk === "critical" ? "danger" : "warn"}>{t(`risk.${a.risk}`)}</Badge>
+          )
+        }
+      >
+        {several ? t("titleSeveral", { action, count: asked.length }) : t("title", { action })}
+      </Heading>
       {asked.map((one) => (
         <What key={one.id} asked={one} />
       ))}
       {why &&
         (why.care ? (
-          <Notice>{ts(why.text, { why: a.reasonDetail ?? "" })}</Notice>
+          <Notice>{t(why.text, { why: a.reasonDetail ?? "" })}</Notice>
         ) : (
-          <Note>{ts(why.text)}</Note>
+          <Note>{t(why.text)}</Note>
         ))}
-      {a.risk === "critical" && !a.canRemember && !a.shown.some((s) => s.name === "for_minutes") && (
-        <Notice tone="warn">{t("critical")}</Notice>
-      )}
+      {/* Not beside a yes that holds for the whole request, which says how long. */}
+      {everyTime && !a.shown.some((s) => s.name === "for_minutes") && <Note>{t("everyTime")}</Note>}
       {error && <Notice tone="danger">{tc("error")}</Notice>}
       {now === "pending" ? (
-        <>
-          <View style={styles.row}>
-            <Button
-              label={t(several ? "allowAll" : "allow")}
-              busy={busy === "once"}
-              disabled={!!busy}
-              onPress={() => void decide(true, "once")}
+        <Actions
+          end
+          start={
+            (several || children) && (
+              <>
+                {several && (
+                  <LinkText label={t("oneByOne")} disabled={!!busy} onPress={() => setOneByOne(true)} />
+                )}
+                {children}
+              </>
+            )
+          }
+        >
+          <Button
+            kind="neutral"
+            small
+            label={t("deny")}
+            busy={busy === "no"}
+            disabled={!!busy}
+            onPress={() => void decide(false)}
+          />
+          {a.canRemember ? (
+            <AnswerMenu<Way>
+              label={t("approve")}
+              title={action}
+              arrow={tl("label")}
+              busy={busy === "yes"}
+              onPress={() => void decide(true)}
+              onPick={(way) => {
+                const [covers, remember] = way.split(".") as [Covers, Longer | undefined];
+                if (remember) void decide(true, remember, covers);
+                else void decide(true, way as "once" | Longer);
+              }}
+              groups={[
+                {
+                  answers: [
+                    {
+                      value: "once",
+                      icon: "check",
+                      name: tl(several ? "these" : "once"),
+                      about: tl("onceAbout"),
+                    },
+                  ],
+                },
+                {
+                  title: tl(about, { action }),
+                  about: about === "noDoubt" ? tl("noDoubtAbout") : undefined,
+                  answers: LONGER.map(({ value, icon }) => ({
+                    value,
+                    icon,
+                    name: tl(value),
+                    about: value === "always" ? tl("alwaysAbout") : undefined,
+                  })),
+                },
+                ...(service
+                  ? [
+                      {
+                        title: tl("everything", { service: service.name }),
+                        about: tl("everythingAbout", { service: service.name }),
+                        answers: LONGER.map(({ value, icon }) => ({
+                          value: `service.${value}` as const,
+                          icon,
+                          name: tl(value),
+                          about:
+                            value !== "always"
+                              ? undefined
+                              : tl(service.always ? "everythingAlways" : "everythingDestroys", {
+                                  service: service.name,
+                                }),
+                          disabled: value === "always" && !service.always,
+                        })),
+                      },
+                    ]
+                  : []),
+                // Never for good from here: that is the autonomy of the instance.
+                {
+                  title: tl("whatever"),
+                  about: tl("whateverAbout"),
+                  answers: LONGER.filter(({ value }) => value !== "always").map(({ value, icon }) => ({
+                    value: `everything.${value}` as const,
+                    icon,
+                    name: tl(value),
+                  })),
+                },
+              ]}
             />
+          ) : (
             <Button
-              kind="danger"
-              label={t(several ? "denyAll" : "deny")}
-              busy={busy === "deny"}
+              small
+              label={t("approve")}
+              busy={busy === "yes"}
               disabled={!!busy}
-              onPress={() => void decide(false, "once")}
+              onPress={() => void decide(true)}
             />
-            {several && (
-              <Button
-                kind="plain"
-                label={t("oneByOne")}
-                disabled={!!busy}
-                onPress={() => setOneByOne(true)}
-              />
-            )}
-          </View>
-          {a.canRemember && (
-            <>
-              <View style={styles.row}>
-                {LONGER.map((remember) => (
-                  <Button
-                    key={remember}
-                    kind="plain"
-                    label={t(remember)}
-                    busy={busy === remember}
-                    disabled={!!busy}
-                    onPress={() => void decide(true, remember)}
-                  />
-                ))}
-              </View>
-              <Note>{t(about)}</Note>
-              {a.service && about === "sameAction" && (
-                <>
-                  <Label>{t("everything", { service: a.service.name })}</Label>
-                  <View style={styles.row}>
-                    {LONGER.filter((remember) => remember !== "always" || a.service?.always).map(
-                      (remember) => (
-                        <Button
-                          key={remember}
-                          kind="plain"
-                          label={t(remember)}
-                          busy={busy === `service.${remember}`}
-                          disabled={!!busy}
-                          onPress={() => void decide(true, remember, "service")}
-                        />
-                      ),
-                    )}
-                  </View>
-                  <Note>
-                    {t(a.service.always ? "everythingAbout" : "everythingDestroys", {
-                      service: a.service.name,
-                    })}
-                  </Note>
-                </>
-              )}
-              <Label>{t("whatever")}</Label>
-              <View style={styles.row}>
-                {LONGER.filter((remember) => remember !== "always").map((remember) => (
-                  <Button
-                    key={remember}
-                    kind="plain"
-                    label={t(remember)}
-                    busy={busy === `everything.${remember}`}
-                    disabled={!!busy}
-                    onPress={() => void decide(true, remember, "everything")}
-                  />
-                ))}
-              </View>
-              <Note>{t("whateverAbout")}</Note>
-            </>
           )}
-        </>
+        </Actions>
       ) : (
         <Note tone={now === "approved" ? "ok" : undefined}>
-          {t(`status.${["approved", "denied", "expired"].includes(now) ? now : "pending"}`)}
+          {ta(`status.${["approved", "denied", "expired"].includes(now) ? now : "pending"}`)}
         </Note>
       )}
     </Card>
@@ -274,9 +307,7 @@ function ActionCard({ asked }: Asked) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   what: { gap: 4 },
-  words: { gap: 4, alignItems: "flex-start" },
   code: { maxHeight: 220, borderWidth: StyleSheet.hairlineWidth, borderRadius: 10, padding: 10 },
   mono: { fontFamily: MONO, fontSize: 12, lineHeight: 17 },
 });

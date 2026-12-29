@@ -323,52 +323,21 @@
     "notReached": "It could not be connected. The site says why."
   },
   "approval": {
-    "title": "Allow: {title}?",
-    "allow": "Allow",
-    "deny": "Deny",
-    "critical": "Critical actions ask every time.",
     "status": {
       "approved": "Allowed",
       "denied": "Denied",
       "expired": "Expired",
       "pending": "Waiting"
-    },
-    "titleSeveral": "Allow: {title}? (×{count})",
-    "allowAll": "Allow these",
-    "request": "Until this request ends",
-    "hour": "For an hour",
-    "always": "Always",
-    "anyAddress": "The other choices are about any address, whatever the site.",
-    "sameAction": "The other choices are about every time it wants to do this.",
-    "whatever": "Everything, whatever the action",
-    "whateverAbout": "It still asks before it pays, uses a secret of your vault, deletes something for good or acts on your computer, and for the few actions that always ask.",
-    "noDoubt": "With the other choices, there is no second look before it does this again. It still asks before a secret leaves, or after a text made to steer it.",
-    "oneByOne": "One by one",
-    "denyAll": "Refuse these",
-    "everything": "Everything with {service}",
-    "everythingAbout": "Every action of {service}, even one that cannot be undone. “Always” leaves out those it says destroy something.",
-    "everythingDestroys": "Every action of {service}. Not “always”: the service says that this one destroys something. Allow it by itself, above."
+    }
   },
   "inbox": {
     "approvals": "Waiting for your answer",
     "proposals": "Asked by people",
-    "notifications": "Notifications",
     "empty": "Nothing new.",
     "markAll": "Mark all as read",
     "openUnread": "{name}, {count, plural, =0 {nothing new} one {# unread} other {# unread}}",
     "unreadItem": "Unread: {title}",
     "markOneHint": "Marks this message as read",
-    "markRead": "Mark this subject as read",
-    "themes": {
-      "approvals": "Waiting for you",
-      "reminders": "Reminders",
-      "tasks": "Tasks",
-      "people": "People",
-      "files": "Files",
-      "apps": "Apps",
-      "system": "Administration",
-      "general": "Other"
-    },
     "delivery": {
       "label": "How these messages reach you",
       "immediate": "At once",
@@ -377,9 +346,7 @@
       "digestAt": "Daily digest at {hour}",
       "immediateInfo": "Each message arrives as it comes, on this phone and your chats too. Quiet hours still apply.",
       "digestInfo": "One message a day at {hour} with everything new, instead of one per event.",
-      "silentInfo": "Kept in this inbox only: no notification on this phone, your chats or email.",
-      "earlier": "One hour earlier",
-      "later": "One hour later"
+      "silentInfo": "Kept in this inbox only: no notification on this phone, your chats or email."
     },
     "again": {
       "next": "Reminder {when}",
@@ -391,12 +358,9 @@
   "tasks": {
     "add": "Add a task",
     "placeholder": "Buy bread",
-    "empty": "No task to do.",
     "due": "Due {date}",
     "complete": "Mark {title} as done",
     "reopen": "Mark {title} as not done",
-    "showDone": "Show done tasks",
-    "hideDone": "Hide done tasks",
     "repeats": {
       "daily": "Every day",
       "weekdays": "Monday to Friday",
@@ -413,7 +377,6 @@
     "root": "Files",
     "open": "Open {name}",
     "size": "{size} · {date}",
-    "edit": "Edit",
     "editNamed": "Edit {name}",
     "notesNamed": "Comments and links of {name}",
     "textOf": "Text of {name}",
