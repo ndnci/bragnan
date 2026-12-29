@@ -2511,6 +2511,8 @@
       "nameHint": "Laat leeg om de titel van het antwoord over te nemen.",
       "make": "App maken"
     },
+    "awaits": "{count, plural, one {Verder naar beneden wacht iets op je} other {Verder naar beneden wachten # dingen op je}}",
+    "goThere": "Ga daarheen",
     "none": "Dit verzoek heeft geen antwoord.",
     "copy": {
       "label": "Antwoord kopiëren",

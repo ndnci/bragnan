@@ -153,7 +153,13 @@ function GoOn({ stopped, onAsk, asking }: { stopped: RunStopped; onAsk: Ask; ask
   const [picked, setPicked] = useState<string | null>(null);
   const answers = stopped.choices.length > 0 ? stopped.choices : [t("goOn")];
   return (
-    <div role="group" aria-label={t("goOnLabel")} className="flex flex-wrap gap-2" data-testid="run-go-on">
+    <div
+      role="group"
+      aria-label={t("goOnLabel")}
+      className="flex flex-wrap gap-2"
+      data-testid="run-go-on"
+      data-choose=""
+    >
       {answers.map((a) => (
         <Button
           key={a}
