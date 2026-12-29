@@ -72,7 +72,7 @@ export function RunSpeech({
   inline: boolean;
   /** No sphere is near to say it: a line of the page, or a card without an arrow when it needs the person. */
   bare?: boolean;
-  onLive: (reason?: string) => void;
+  onLive: () => void;
   /** Shows what it saw of the person's own screen. */
   onScreen: () => void;
   /** Asks the same thing again. */
@@ -146,7 +146,7 @@ export function RunSpeech({
           <ApprovalCard
             key={approval.batchId}
             asked={[approval, ...others]}
-            onLive={approval.tool === "browser_handover" ? () => onLive(approval.summary) : undefined}
+            onLive={approval.tool === "browser_handover" ? onLive : undefined}
           >
             {later > 0 && <span className="text-[11px] text-muted">{t("say.more", { count: later })}</span>}
           </ApprovalCard>
@@ -204,7 +204,7 @@ function Now({
   view: RunView;
   stages: readonly Stage[];
   runId: string;
-  onLive: (reason?: string) => void;
+  onLive: () => void;
   /** Shows what it saw of the person's own screen. */
   onScreen: () => void;
   onRetry: () => void;
@@ -289,7 +289,7 @@ function Now({
           variant="light"
           {...WRAPS}
           leftSection={<IconBrowser size={14} aria-hidden="true" />}
-          onClick={() => onLive()}
+          onClick={onLive}
         >
           {t("live.open")}
         </Button>
