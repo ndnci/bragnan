@@ -123,6 +123,8 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     flexBasis: "45%",
     borderWidth: 1,
+    // Said: Android keeps the dashes of a border that stops naming its style.
+    borderStyle: "solid",
     borderRadius: 16,
     padding: 12,
     gap: 2,

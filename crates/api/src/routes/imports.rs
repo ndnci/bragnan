@@ -124,6 +124,10 @@ pub struct RunRequest {
     /// by itself, and says what is left (ADR-0233). Nothing by default.
     #[serde(default)]
     pub then: Option<String>,
+    /// What it does itself instead of what the old assistant used, by their id among the `proposals` of the import (ADR-0239).
+    /// It is part of what `then` asks.
+    #[serde(default)]
+    pub proposals: Vec<String>,
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -131,6 +135,9 @@ pub struct RunRequest {
 pub struct AskRequest {
     /// What the person asks, in their language: a message of the conversation that takes care of the import.
     pub text: String,
+    /// Once the import is done, more of its `proposals` for the assistant to do, by their id (ADR-0239).
+    #[serde(default)]
+    pub proposals: Vec<String>,
 }
 
 /// Asks the assistant to look at an import that waits, and to say what will not work as it is, or to finish the work of
@@ -149,7 +156,7 @@ pub async fn ask(
     if req.text.trim().is_empty() || req.text.chars().count() > ASKED {
         return Err(Error::field("text", "invalid").into());
     }
-    let (run, message) = imports::job::ask(&state.db, ctx.scope(), id, req.text).await?;
+    let (run, message) = imports::job::ask(&state.db, ctx.scope(), id, req.text, &req.proposals).await?;
     Ok((
         StatusCode::CREATED,
         Json(CreatedRun {
@@ -179,6 +186,7 @@ pub async fn run(
         skip: req.skip,
         folder: req.folder,
         then: req.then,
+        proposals: req.proposals,
     };
     Ok(Json(
         imports::start(&imports_of(&state), ctx.scope(), id, &asked).await?,

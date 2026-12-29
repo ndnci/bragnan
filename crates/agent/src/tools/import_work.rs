@@ -1,7 +1,8 @@
 //! What Bragnan does with an import besides writing it down (ADR-0233): `import_look` reads what the archive holds, before
-//! anything is imported, and `import_say` writes the few words the person reads above the list of what was found.
+//! anything is imported, `import_say` writes the few words the person reads above the list of what was found, and
+//! `import_propose` the cards of what Bragnan would do itself instead of what the old assistant used (ADR-0239).
 //!
-//! Neither imports anything, and nothing they read gives orders: an archive is outside content, as a web page is. Files
+//! None imports anything, and nothing they read gives orders: an archive is outside content, as a web page is. Files
 //! that hold keys are not read, and what looks like one is taken out.
 
 use std::path::{Component, Path, PathBuf};
@@ -15,13 +16,15 @@ use serde_json::{Value, json};
 use uuid::Uuid;
 
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::imports::better::{self, Place};
 use crate::imports::remote::Access;
 use crate::imports::{self, AgentImport, Noted, commands, job};
 
 pub const LOOK: &str = "import_look";
 pub const SAY: &str = "import_say";
+pub const PROPOSE: &str = "import_propose";
 /// Offered in the conversation that takes care of an import, and in no other.
-pub const ALL: [&str; 2] = [LOOK, SAY];
+pub const ALL: [&str; 3] = [LOOK, SAY, PROPOSE];
 
 /// Characters of a file given back in one call.
 const PART: usize = 12_000;
@@ -83,8 +86,110 @@ static SAY_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     core: false,
 });
 
+static PROPOSE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
+    let places = Place::ALL
+        .iter()
+        .map(|p| format!("{}: {}", p.as_str(), p.does()))
+        .collect::<Vec<_>>()
+        .join("; ");
+    ToolDef {
+        name: PROPOSE,
+        title: "Propose to do it in Bragnan",
+        description: "Shows cards on the screen of the import, each with a box to tick: something the old assistant did with an \
+                      outside service or a program of its own, that Bragnan does itself. Give `proposals` to replace the cards \
+                      that nobody ticked. After the import, give `finished` for each one the user ticked, as soon as it is done \
+                      or cannot be. Write in the language of the user. Only from what you really found: never a service that is \
+                      not there, never a promise that the place does not keep.",
+        parameters: json!({
+            "type": "object",
+            "properties": {
+                "proposals": {
+                    "type": "array", "maxItems": better::MAX,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "place": {
+                                "type": "string",
+                                "enum": Place::ALL.map(Place::as_str),
+                                "description": format!("The part of Bragnan. {places}.")
+                            },
+                            "title": {
+                                "type": "string", "minLength": 1, "maxLength": better::MAX_TITLE,
+                                "description": "What they get, in a few words."
+                            },
+                            "instead_of": {
+                                "type": "string", "minLength": 1, "maxLength": better::MAX_TITLE,
+                                "description": "What the old assistant used, by its name: Google Calendar, Notion, cron."
+                            },
+                            "what": {
+                                "type": "string", "minLength": 1, "maxLength": better::MAX_WHAT,
+                                "description": "Two or three plain sentences: what is better for them, then what you will do."
+                            },
+                            "note": {
+                                "type": "object",
+                                "description": "What to know before saying yes, when there is something.",
+                                "properties": {
+                                    "warning": {
+                                        "type": "boolean",
+                                        "description": "True when something is lost, costs money, or needs them: a sign-in, a \
+                                                        key, people who share it there."
+                                    },
+                                    "text": { "type": "string", "minLength": 1, "maxLength": better::MAX_NOTE }
+                                },
+                                "required": ["warning", "text"],
+                                "additionalProperties": false
+                            },
+                            "advised": {
+                                "type": "boolean",
+                                "description": "Whether you would do it: ticked at first. False when they may well prefer to \
+                                                keep the service, or when others use it with them."
+                            }
+                        },
+                        "required": ["place", "title", "instead_of", "what", "advised"],
+                        "additionalProperties": false
+                    }
+                },
+                "finished": {
+                    "type": "object",
+                    "description": "What became of one that the user ticked.",
+                    "properties": {
+                        "id": { "type": "string", "maxLength": 60 },
+                        "done": { "type": "boolean" },
+                        "words": {
+                            "type": "string", "minLength": 1, "maxLength": better::MAX_NOTE,
+                            "description": "One sentence: what is there now, with numbers, or why it is not and what is left."
+                        }
+                    },
+                    "required": ["id", "done", "words"],
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false
+        }),
+        effect: Effect::Write,
+        risk: Risk::Low,
+        timeout: Duration::from_secs(15),
+        internal: false,
+        core: false,
+    }
+});
+
+/// What the model gives to [`PROPOSE`].
+#[derive(serde::Deserialize)]
+struct Proposed {
+    proposals: Option<Vec<better::Written>>,
+    finished: Option<Finished>,
+}
+
+#[derive(serde::Deserialize)]
+struct Finished {
+    id: String,
+    done: bool,
+    words: String,
+}
+
 pub fn all(access: &Access) -> Vec<Arc<dyn Tool>> {
-    [&*LOOK_DEF, &*SAY_DEF]
+    [&*LOOK_DEF, &*SAY_DEF, &*PROPOSE_DEF]
         .into_iter()
         .map(|def| {
             Arc::new(ImportWork {
@@ -133,6 +238,15 @@ pub(super) fn inventory(import: &AgentImport) -> String {
             "not_imported": why(&p.not_imported),
         }
     });
+    if !import.proposals.is_empty() {
+        out["proposed_to_the_user"] = import
+            .proposals
+            .iter()
+            .map(|p| {
+                json!({ "id": p.id, "title": p.title, "instead_of": p.instead_of, "what": p.what, "state": p.state })
+            })
+            .collect();
+    }
     if let Some(r) = &import.report {
         out["here_now"] = json!({
             "memory_documents": r.memory_documents + r.instructions + r.documents,
@@ -280,6 +394,53 @@ impl ImportWork {
     }
 }
 
+impl ImportWork {
+    async fn propose(
+        &self,
+        ctx: &ToolCtx,
+        import: &AgentImport,
+        args: Value,
+    ) -> Result<ToolOutput, ToolError> {
+        let given: Proposed = serde_json::from_value(args).map_err(|e| ToolError::Invalid(e.to_string()))?;
+        if given.proposals.is_none() && given.finished.is_none() {
+            return Err(ToolError::Invalid("Give `proposals` or `finished`.".into()));
+        }
+        if import.status == "running" && given.proposals.is_some() {
+            return Err(ToolError::Invalid(
+                "The import is going on: propose again once it is done.".into(),
+            ));
+        }
+        let mut tx = ctx.db.scoped(ctx.scope).await?;
+        let mut said = Vec::new();
+        let mut summary = String::new();
+        if let Some(f) = given.finished {
+            let p = better::finished(&mut tx, import.id, &f.id, f.done, &f.words)
+                .await
+                .map_err(|e| ToolError::Invalid(e.message))?;
+            said.push(format!("Written on the card “{}”.", p.title));
+            summary = format!("{}: {}", p.title, if f.done { "done" } else { "not done" });
+        }
+        if let Some(written) = given.proposals {
+            let shown = better::propose(&mut tx, import.id, written).await?;
+            let list = shown
+                .iter()
+                .map(|p| format!("{} ({})", p.title, p.id))
+                .collect::<Vec<_>>()
+                .join(", ");
+            said.push(format!(
+                "On the screen of the import, for the user to tick: {list}. [See what was found](/account/import)"
+            ));
+            summary = format!("Proposed {} to do in Bragnan.", shown.len());
+        }
+        tx.commit().await.map_err(db_err)?;
+        Ok(ToolOutput {
+            content: said.join("\n"),
+            summary,
+            subject: Subject::new("settings", "import"),
+        })
+    }
+}
+
 impl Tool for ImportWork {
     fn def(&self) -> &ToolDef {
         self.def
@@ -304,6 +465,9 @@ impl Tool for ImportWork {
             };
             if self.def.name == LOOK {
                 return self.look(&ctx, &import, &args).await;
+            }
+            if self.def.name == PROPOSE {
+                return self.propose(&ctx, &import, args).await;
             }
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             imports::say(&mut tx, import.id, args["words"].as_str().unwrap_or_default()).await?;

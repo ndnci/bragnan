@@ -11870,6 +11870,8 @@ export interface components {
             platform: components["schemas"]["Platform"];
             preview: components["schemas"]["AgentImportPreview"];
             price?: components["schemas"]["AgentImportPrice"] | null;
+            /** @description What it would do itself instead of what the old assistant used, and what became of it (ADR-0239). */
+            proposals: components["schemas"]["AgentImportBetter"][];
             report?: components["schemas"]["AgentImportReport"] | null;
             /**
              * Format: uuid
@@ -11906,6 +11908,11 @@ export interface components {
              * @default null
              */
             folder: string | null;
+            /**
+             * @description What it does itself instead of what the old assistant used, by their ids (ADR-0239): part of that work.
+             * @default []
+             */
+            proposals: string[];
             /** @default [] */
             secrets: components["schemas"]["AgentImportChoice"][];
             /**
@@ -11930,6 +11937,39 @@ export interface components {
             /** @description It was running there. */
             was_on: boolean;
         };
+        /** @description One card: something Bragnan would do itself. */
+        AgentImportBetter: {
+            /** @description Whether the assistant would do it: ticked at first. */
+            advised: boolean;
+            /** @description Its name in this import. */
+            id: string;
+            /** @description What the old assistant used, as people know it: `Google Calendar`. */
+            instead_of: string;
+            note?: components["schemas"]["AgentImportBetterNote"] | null;
+            /** @description What became of it, in a sentence. */
+            outcome?: string | null;
+            place: components["schemas"]["AgentImportBetterPlace"];
+            state?: components["schemas"]["AgentImportBetterState"];
+            title: string;
+            /** @description What it changes for them, and what the assistant will do. */
+            what: string;
+        };
+        /** @description What to know before ticking one. */
+        AgentImportBetterNote: {
+            text: string;
+            /** @description Something may be lost, cost money, or need the person: shown as a warning. Otherwise it is good to know. */
+            warning: boolean;
+        };
+        /**
+         * @description A part of Bragnan that can take the place of something else. The screens have its name and its picture.
+         * @enum {string}
+         */
+        AgentImportBetterPlace: "calendar" | "contacts" | "mail" | "tables" | "notes" | "tasks" | "goals" | "automations" | "files" | "vault" | "web_search" | "browser" | "memory" | "voice" | "apis" | "workshop" | "github" | "computers" | "apps" | "creation";
+        /**
+         * @description Where one is.
+         * @enum {string}
+         */
+        AgentImportBetterState: "proposed" | "chosen" | "done" | "not_done";
         AgentImportCheck: {
             lines: components["schemas"]["AgentImportCounted"][];
             /** @description Nothing is missing. */
@@ -13233,6 +13273,8 @@ export interface components {
             text: string;
         };
         AskAgentImport: {
+            /** @description Once the import is done, more of its `proposals` for the assistant to do, by their id (ADR-0239). */
+            proposals?: string[];
             /** @description What the person asks, in their language: a message of the conversation that takes care of the import. */
             text: string;
         };
@@ -21271,6 +21313,11 @@ export interface components {
              * @description The folder of the person's Files its own folder is made in. `Imports` by default.
              */
             folder?: string | null;
+            /**
+             * @description What it does itself instead of what the old assistant used, by their id among the `proposals` of the import (ADR-0239).
+             *     It is part of what `then` asks.
+             */
+            proposals?: string[];
             /** @description The secrets to import, by their id in the preview; the others are left out. */
             secrets?: components["schemas"]["AgentImportChoice"][];
             /** @description What stays in the archive, to import later or never. Everything comes by default. */
