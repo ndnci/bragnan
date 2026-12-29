@@ -153,9 +153,13 @@ for (const [where, size] of Object.entries({
   });
 }
 
-/** The folded lines above the answer that something else covers, in part or whole. */
-const covered = (page: Page) =>
-  page.evaluate(() =>
+/** The folded lines above the answer that something else of the app covers, in part or whole. */
+const covered = async (page: Page) => {
+  // The note of the demo floats over the page in a low window: no instance has it.
+  await page
+    .locator(".demo-note")
+    .evaluateAll((notes) => notes.forEach((n) => (n.style.visibility = "hidden")));
+  return page.evaluate(() =>
     [...document.querySelectorAll(".run-page > .work-log > .work-log-head")].flatMap((head) => {
       const { left, top, bottom } = head.getBoundingClientRect();
       const whole = [top + 2, bottom - 2].every((y) =>
@@ -164,6 +168,7 @@ const covered = (page: Page) =>
       return whole ? [] : [head.textContent!.trim()];
     }),
   );
+};
 
 for (const [where, size] of Object.entries({
   "a window of half a screen": { width: 900, height: 1000 },
