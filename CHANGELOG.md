@@ -6,7 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Bragnan on your own computer
+- **The app for computers installs Bragnan on your PC**, with no server and no command: open it, choose **Install Bragnan on this computer**, tick what you want.
+  On Windows it prepares the Linux it needs, goes on by itself after the restart, and keeps Bragnan on while the PC is. On Linux it asks for your password
+  once. On a Mac it is on trial. ([Bragnan on your computer](https://github.com/ndnci/bragnan/blob/main/docs/guide/desktop.md#install-bragnan-itself-on-this-computer))
+- From the same window: an address for your phone through Tailscale, a copy of everything in one file, and a clean removal.
 
 ## 0.25.0 — 2026-12-29
 

@@ -4,10 +4,11 @@ use anyhow::{Context as _, Result};
 use tauri::menu::{Menu, MenuBuilder, MenuItemBuilder};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Manager as _, Wry};
+use tauri_plugin_dialog::{DialogExt as _, MessageDialogButtons};
 
 use crate::desk::{Desk, held, host};
 use crate::texts::{filled, text};
-use crate::{phrase, shortcut, window, work};
+use crate::{here, phrase, shortcut, window, work};
 
 const ID: &str = "bragnan";
 const OPEN: &str = "open:";
@@ -26,7 +27,7 @@ pub fn build(app: &AppHandle) -> Result<()> {
             "start" => work::start_again(app),
             "work" => work::choose(app),
             "settings" | "update" => drop(window::home(app)),
-            "quit" => app.exit(0),
+            "quit" => quit(app),
             id => {
                 if let Some(id) = id.strip_prefix(OPEN) {
                     open(app, Some(id.to_owned()));
@@ -45,6 +46,27 @@ pub fn build(app: &AppHandle) -> Result<()> {
         })
         .build(app)?;
     Ok(())
+}
+
+/// Quits, once the person knows that a Bragnan of this computer stops with the app.
+fn quit(app: &AppHandle) {
+    if !here::stops_with_app(app) {
+        return app.exit(0);
+    }
+    let here = app.clone();
+    app.dialog()
+        .message(text("here.quitWhat"))
+        .title(text("here.quit"))
+        .buttons(MessageDialogButtons::OkCancelCustom(
+            text("tray.quit"),
+            text("home.cancel"),
+        ))
+        .show(move |yes| {
+            if yes {
+                here::stop(&here);
+                here.exit(0);
+            }
+        });
 }
 
 /// Opens an instance, the favorite one when none is said, or the app's own window when there is none.
@@ -101,6 +123,10 @@ fn menu(app: &AppHandle) -> Result<Menu<Wry>> {
     }
     if !sessions.is_empty() {
         menu = menu.text("work", text("tray.work")).separator();
+    }
+    if let Some(says) = here::says(app) {
+        let says = MenuItemBuilder::new(text(says)).enabled(false).build(app)?;
+        menu = menu.item(&says).separator();
     }
     if let Some(version) = held(&desk.newer).as_deref() {
         menu = menu.text("update", filled("tray.update", "version", version));

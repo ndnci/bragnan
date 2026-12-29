@@ -2353,6 +2353,17 @@ way_in_key() { # question
   fi
 }
 
+# What Tailscale says goes on to the screen; a link to open is also told to the program that follows.
+# shellcheck disable=SC2329 # called by way_in_tailscale
+way_in_links() {
+  local line
+  while IFS= read -r line; do
+    printf '%s\n' "$line" >&2
+    [[ "$line" =~ https://login\.tailscale\.com/[^[:space:]]+ ]] && tell link "${BASH_REMATCH[0]}" >&3
+  done
+  return 0
+}
+
 # shellcheck disable=SC2329 # called by the name of the way in
 way_in_tailscale() { # signs in, sets WAY_NAME and WAY_EXPIRES; 1 when it could not
   local image said how=serve
@@ -2369,7 +2380,7 @@ way_in_tailscale() { # signs in, sets WAY_NAME and WAY_EXPIRES; 1 when it could 
   say "  it is not kept). Without one, a link comes here to open in a browser."
   way_in_key "  Key (hidden while you type), or Enter for a link: "
   WAY_KEY="${WAY_KEY//[[:space:]]/}"
-  [ -n "$WAY_KEY" ] || can_ask || die "no terminal to show the sign-in link: give --key-file"
+  [ -n "$WAY_KEY" ] || can_ask || [ "$PROGRESS" = 1 ] || die "no terminal to show the sign-in link: give --key-file"
   [ -z "$WAY_KEY" ] || [[ "$WAY_KEY" =~ ^tskey-[A-Za-z0-9_-]+$ ]] || { warn "that is not a key of Tailscale: they begin with tskey-"; return 1; }
   image="$(way_in_image way-in-tailscale)"
   docker image inspect "$image" >/dev/null 2>&1 || docker pull -q "$image" >/dev/null || { warn "Tailscale's image could not be downloaded"; return 1; }
@@ -2377,10 +2388,10 @@ way_in_tailscale() { # signs in, sets WAY_NAME and WAY_EXPIRES; 1 when it could 
   dc --profile way-in-tailscale stop way-in-tailscale >/dev/null 2>&1 || true
   mkdir -p "$DIR/way-in/tailscale"
   helper -v "$DIR/way-in/tailscale:/s" --entrypoint sh "$PG_IMAGE" -c "chown $MASTER_KEY_UID:$MASTER_KEY_UID /s && chmod 700 /s"
-  if ! said="$(printf '%s\n' "$WAY_KEY" | docker run --rm -i --read-only --tmpfs /tmp --cap-drop ALL \
+  if ! { said="$(printf '%s\n' "$WAY_KEY" | docker run --rm -i --read-only --tmpfs /tmp --cap-drop ALL \
     --security-opt no-new-privileges --memory 256m --user "$MASTER_KEY_UID:$MASTER_KEY_UID" \
     -v "$DIR/way-in/tailscale:/state" -e "NAME=$MACHINE_NAME" -e "HOW=$how" -e "TARGET=$WAY_TARGET" \
-    -e TS_NO_LOGS_NO_SUPPORT=true --entrypoint sh "$image" -c "$TAILSCALE_SIGN_IN")"; then
+    -e TS_NO_LOGS_NO_SUPPORT=true --entrypoint sh "$image" -c "$TAILSCALE_SIGN_IN" 2> >(way_in_links))"; } 3>&1; then
     WAY_KEY=""
     warn "Tailscale did not sign this machine in, or did not let it serve an https address (what it said is above)"
     return 1
@@ -2567,6 +2578,7 @@ cmd_way_in() {
   else
     way_in_done
   fi
+  tell address "$(env_get BRAGNAN_PUBLIC_URL)"
 }
 
 # Before a first install writes anything: what nobody could be asked for later.

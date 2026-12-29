@@ -6,6 +6,7 @@ export type Look = {
   locale: string;
   texts: Texts;
   version: string;
+  here: Here;
   /** A later version is out. */
   newer: string | null;
   instances: { id: string; host: string }[];
@@ -36,6 +37,36 @@ export type Look = {
   keys: [Keys, Keys, Keys];
   /** This system lets the app type in another program, and read what is selected there. */
   types: boolean;
+};
+
+/** What to install with Bragnan on this computer. */
+export type Choices = Record<"search" | "programs" | "meaning" | "voice" | "count", boolean>;
+
+/** Bragnan itself on this computer (src-tauri/src/here). */
+export type Here = {
+  system: "windows" | "mac" | "linux";
+  now:
+    | { is: "none" | "restart" | "account" | "starting" | "running" | "stopped" }
+    | { is: "copying" | "opening" | "removing" }
+    | { is: "installing"; part: string; parts: string[] }
+    | { is: "failed"; why: string; said: string | null };
+  address: string;
+  /** The address for the person's other devices. */
+  outside: string | null;
+  choices: Choices;
+  /** Where the last copy is. */
+  copy: string | null;
+  said: string | null;
+};
+
+export type Needs = {
+  /** Null when this computer does not say it. */
+  memory_gb: number | null;
+  free_gb: number | null;
+  least_free_gb: number;
+  good_memory_gb: number;
+  little_memory: boolean;
+  why_not: string | null;
 };
 
 export type Keys = { all: string[]; state: "works" | "system" | "taken" | "missing" | "off" };

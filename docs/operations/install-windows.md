@@ -21,15 +21,25 @@ nothing of Windows is replaced.
   **Performance → CPU**.
 - **Nobody else reaches it**: its address, `http://localhost:3000`, opens on this PC only.
 
-| | [Quick](#quick-with-docker-desktop) | [Complete](#complete-in-wsl) |
-|---|---|---|
-| What you install | Docker Desktop, then one command | Ubuntu in Windows, then the installer |
-| Conversations, memory, tasks, email, calendars | yes | yes |
-| Programs, the browser of the assistant, voice on this PC | no | yes |
-| Updates and backups with a button | no | yes |
-| Open it from your phone, away from this PC | no | [yes](#from-your-phone) |
+| | [With the app](#with-the-app) | [Docker Desktop](#quick-with-docker-desktop) | [By hand, in WSL](#complete-in-wsl) |
+|---|---|---|---|
+| What you do | press **Install** | install Docker Desktop, then type one command | type the commands yourself |
+| Conversations, memory, tasks, email, calendars | yes | yes | yes |
+| Programs, the browser of the assistant, voice on this PC | yes | no | yes |
+| Updates and backups with a button | yes | no | yes |
+| Open it from your phone, away from this PC | yes | no | [yes](#from-your-phone) |
 
-You can start with the first and [move to the second](#moving) later, with everything you have.
+The first is the simplest, and has everything. You can [move](#moving) from one to another later, with everything you have.
+
+## With the app
+
+1. Install [the app for Windows](../guide/desktop.md#install-it) and open it.
+2. Choose **Install Bragnan on this computer**, tick what you want, and press **Install**.
+3. If Windows asks for your agreement, accept: it turns on the Linux it already has. It then has to restart once, and the app goes on by itself.
+4. Your browser opens to make your account.
+
+The app then keeps Bragnan on and starts with your session. [The guide of the app](../guide/desktop.md#install-bragnan-itself-on-this-computer) says the rest:
+your phone, copies, and how to remove it.
 
 ## Quick, with Docker Desktop
 
@@ -115,9 +125,10 @@ version, and [restore the file](install.md#restoring).
 
 - Quick: `docker rm -f bragnan` stops and removes it. Your data stays in the volume `bragnan-data` until you delete it in Docker Desktop.
 - Complete: `sudo /opt/bragnan/install.sh uninstall` in Ubuntu, and delete the shortcut above. Your data stays there too.
+- With the app: **Remove Bragnan from this computer**, in its window.
 - `wsl --unregister Ubuntu-24.04` deletes this Linux **and everything in it, your data included**.
 
 ## The app for Windows
 
-[The app for computers](../guide/desktop.md) is another thing: a window for a Bragnan that already runs, here or elsewhere. Give it the address
-`http://localhost:3000`. It also lets your assistant [work on this PC](../guide/computers.md), if you want it to.
+[The app for computers](../guide/desktop.md) installs Bragnan here, and also opens one that already runs, here or elsewhere. If you installed yours another
+way, give it the address `http://localhost:3000`. It also lets your assistant [work on this PC](../guide/computers.md), if you want it to.

@@ -9,6 +9,7 @@ use tauri::{AppHandle, Manager as _, Url};
 use tauri_plugin_autostart::ManagerExt as _;
 
 use crate::desk::{Asked, DESKTOP, Desk, Options, ShortcutState, held, host};
+use crate::here::{self, Here};
 use crate::leave::{self, Way};
 use crate::shortcut::What;
 use crate::texts::TEXTS;
@@ -36,6 +37,8 @@ pub struct Look {
     locale: &'static str,
     texts: &'static Value,
     version: &'static str,
+    /// Bragnan itself, when it is on this computer or can be put there.
+    here: here::Look,
     newer: Option<String>,
     instances: Vec<Instance>,
     waiting: Option<Waiting>,
@@ -94,6 +97,7 @@ pub fn look(app: AppHandle) -> Look {
         locale: TEXTS.locale,
         texts: &TEXTS.all,
         version: env!("CARGO_PKG_VERSION"),
+        here: app.state::<Here>().look(),
         newer: held(&desk.newer).clone(),
         instances: sessions
             .into_iter()

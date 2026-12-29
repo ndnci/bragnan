@@ -4,6 +4,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { make } from "./dom";
 import "./style.css";
+import * as here from "./here";
 import { about, keysOf, say, shortcutNote, type Look } from "./view";
 import { work } from "./work";
 
@@ -77,7 +78,8 @@ async function draw() {
     );
   // An update that failed says so where it was asked for, not among the instances.
   const ofUpdate = look.newer !== null && (trouble ?? "").startsWith("update");
-  const alert = !ofUpdate && shown;
+  const ofHere = (trouble ?? "").startsWith("here");
+  const alert = !ofUpdate && !ofHere && shown;
 
   const form = (label: string, help: string, value: "address" | "code", submit: string, command: string) => {
     const input = make("input", {
@@ -248,6 +250,12 @@ async function draw() {
           ),
     );
 
+  const its = { look, t, button, run, again: () => void draw(), alert: ofHere && shown };
+  if (here.installing() && look.here.now.is === "none") {
+    page.replaceChildren(here.before(its));
+    return;
+  }
+
   if (mine.removing) {
     const doing = mine.busy === "uninstall";
     page.replaceChildren(
@@ -257,6 +265,7 @@ async function draw() {
         make("h1", {}, t("uninstall.title")),
         make("p", {}, t("uninstall.what")),
         make("p", {}, t("uninstall.stays")),
+        look.here.now.is !== "none" && make("p", { class: "careful" }, t("here.uninstall")),
         make("small", {}, t(`uninstall.how.${look.leaves.way}`, { path: look.leaves.path ?? "" })),
         // What was said before the question is not about it.
         mine.trouble.startsWith("uninstall") && shown,
@@ -305,7 +314,9 @@ async function draw() {
           button(t("options.update"), () => void run("update")),
         )
       : "",
+    here.state(its) ?? "",
     ask ? connecting() : justNow ? fresh(justNow.id, justNow.host) : yours(),
+    ask && !look.offered && !look.waiting && look.here.now.is === "none" ? here.offer(its) : "",
     justNow ? "" : options(),
     make(
       "footer",

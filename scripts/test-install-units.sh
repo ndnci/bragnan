@@ -503,6 +503,16 @@ check "the part, a warning on one line, what is wrong, the link and why it stopp
 bash -eu "$tmp/tell.sh" 0 >"$log" 2>&1
 check "people who run it themselves read none of these lines" quiet_about "@bragnan"
 
+{
+  sed -n '/^tell() {/,/^}/p; /^way_in_links() {/,/^}/p' "$tmp/install.sh"
+  echo 'PROGRESS=1'
+  echo '{ said="$(sh -c "printf \"To authenticate, visit:\n\n\thttps://login.tailscale.com/a/1b2c\n\" >&2; echo name bragnan.example.ts.net" 2> >(way_in_links))"; } 3>&1'
+  echo 'echo "said $said"'
+} >"$tmp/links.sh"
+bash -eu "$tmp/links.sh" >"$log" 2>/dev/null
+check "the page where Tailscale asks to sign in, apart from the name it gives" test "$(sort "$log")" = "@bragnan link https://login.tailscale.com/a/1b2c
+said name bragnan.example.ts.net"
+
 echo "A copy piped from curl"
 cp "$tmp/install.sh" "$tmp/www/install.sh"
 (cd "$tmp/www" && sha256sum install.sh >SHA256SUMS)
