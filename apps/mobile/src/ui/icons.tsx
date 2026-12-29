@@ -46,6 +46,17 @@ const drawings = {
   ],
   check: ["M5 12l5 5l10 -10"],
   features: ["M4 4h6v6h-6z", "M14 4h6v6h-6z", "M4 14h6v6h-6z", "M14 17h6", "M17 14v6"],
+  /** A point of a check: not looked at yet, respected, not respected. */
+  point: ["M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"],
+  pointHolds: ["M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0", "M9 12l2 2l4 -4"],
+  pointBroken: ["M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0", "M10 10l4 4m0 -4l-4 4"],
+  checked: [
+    "M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06",
+    "M15 19l2 2l4 -4",
+  ],
+  dislike: [
+    "M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3",
+  ],
   first: ["M11 7l-5 5l5 5", "M17 7l-5 5l5 5"],
   previous: ["M15 6l-6 6l6 6"],
   next: ["M9 6l6 6l-6 6"],

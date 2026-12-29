@@ -105,6 +105,8 @@ pub struct Run {
     pub purpose: Option<String>,
     /// The person's other requests give way to it (ADR-0172).
     pub urgent: bool,
+    /// It checks its answer before it gives it (ADR-0237).
+    pub self_check: bool,
     /// What it proposed the person (ADR-0230): `think`, `compare`, `research`, or `urgent` for the request itself.
     pub advice: Option<String>,
     /// The urgent request it lets go first; it goes on by itself after it.
@@ -174,7 +176,7 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
      time_limit_min, research, research_reason, thinking, thinking_unheard, rounds, went_on, worked_ms, conclude, parent_step_id,
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
      (SELECT v.space_id FROM conversations v WHERE v.id = runs.conversation_id) AS space_id,
-     purpose, branch_id, compared, interprets, urgent, advice, gives_way_to,
+     purpose, branch_id, compared, interprets, urgent, self_check, advice, gives_way_to,
      (SELECT left(m.content, 120) FROM runs u JOIN messages m ON m.id = u.input_message_id
       WHERE u.id = runs.gives_way_to AND NOT m.ephemeral) AS gives_way_to_request,
      handed_by,
@@ -261,6 +263,8 @@ pub struct StartRun {
     pub thinking: Option<Thinking>,
     /// It cannot wait: the person's other requests give way to it (ADR-0172).
     pub urgent: bool,
+    /// It checks its answer against what was asked, and corrects it, before it gives it (ADR-0237).
+    pub self_check: bool,
     /// The most it may cost, in millionths of the instance currency unit.
     pub budget_micros: Option<i64>,
     /// How long it may work, in minutes.
@@ -568,9 +572,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
                            trigger, automation_id, automation_run_id, shows_guides,
                            chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id,
                            research, budget_micros, time_limit_min, near_context_id, new_topic, purpose, compared,
-                           interprets, thinking, urgent, handed_by)
+                           interprets, thinking, urgent, handed_by, self_check)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23,
-                 $24, $25, $26, $27)
+                 $24, $25, $26, $27, $28)
          RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
@@ -606,6 +610,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(input.thinking.map(Thinking::as_str))
     .bind(input.urgent)
     .bind(input.handed.as_ref().map(|h| h.by))
+    .bind(input.self_check)
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;

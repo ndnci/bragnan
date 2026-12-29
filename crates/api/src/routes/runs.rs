@@ -13,13 +13,14 @@ use axum::{
     },
 };
 use bragnan_agent::{
-    advice, compare,
+    advice, answer_pictures, compare,
     events::{self, RunEvent},
     hub::HubMessage,
+    link_previews,
     private::{self, Private},
-    protocol::DELTA_EVENT,
+    protocol::{DELTA_EVENT, THOUGHT_EVENT},
     runs::{self, Conversation, Message, Run, StartRun},
-    versions,
+    sources, versions,
 };
 use bragnan_core::Error;
 use bragnan_db::{Scope, db_err, sqlx};
@@ -99,6 +100,11 @@ pub struct CreateRunRequest {
     /// `urgent_off` (field `urgent`) when they turned it off.
     #[serde(default)]
     pub urgent: bool,
+    /// It checks its answer before it gives it (ADR-0237): what was asked becomes a few points, the answer is judged against them by
+    /// a call apart, and what does not hold is corrected, three times at most. It takes longer and costs more; the `run.check` events
+    /// say where it is. Refused with `feature_off` (field `check`) when an administrator turned it off.
+    #[serde(default)]
+    pub check: bool,
     /// The most it may cost, its helpers included, in millionths of the instance currency unit
     /// (1 to 10^12). Reached, the request waits for the person (`stop_reason` `request_budget`).
     pub budget_micros: Option<i64>,
@@ -182,7 +188,9 @@ pub struct RunDto {
     pub thinking_unheard: Option<String>,
     /// The person's other requests give way to it.
     pub urgent: bool,
-    /// What it proposed the person (ADR-0230): `think`, `compare` or `research` under its answer, or `urgent`: their
+    /// It checks its answer before it gives it (ADR-0237).
+    pub check: bool,
+    /// What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate` or `check` under its answer, or `urgent`: their
     /// words say that it cannot wait, and it could go before their other requests.
     pub advice: Option<String>,
     /// It is paused, or about to be, to let an urgent request go first, and goes on by itself after it.
@@ -293,6 +301,7 @@ impl From<Run> for RunDto {
             thinking: r.thinking,
             thinking_unheard: r.thinking_unheard,
             urgent: r.urgent,
+            check: r.self_check,
             advice: r.advice,
             gives_way_to: r.gives_way_to.map(|id| OtherRequestDto {
                 id,
@@ -424,6 +433,9 @@ pub async fn create(
     if req.edits.is_some() && !state.cfg.features.has(versions::FEATURE) {
         return Err(Error::field("edits", "feature_off").into());
     }
+    if req.check && !state.cfg.features.has(bragnan_agent::self_check::FEATURE) {
+        return Err(Error::field("check", "feature_off").into());
+    }
     if req.thinking.is_some() && !state.cfg.thinking_choice {
         return Err(Error::field("thinking", "thinking_off").into());
     }
@@ -446,6 +458,7 @@ pub async fn create(
             research: req.research,
             thinking: req.thinking.map(Into::into),
             urgent: req.urgent,
+            self_check: req.check,
             handed: None,
             budget_micros: req.budget_micros,
             time_limit_min: req.time_limit_min,
@@ -790,14 +803,25 @@ fn is_terminal(e: &RunEvent) -> bool {
         )
 }
 
+/// How many events are read at once.
+const BATCH: usize = 500;
+
 async fn read_after(state: &AppState, scope: Scope, id: Uuid, after: i64) -> Result<Vec<RunEvent>, Error> {
     let mut tx = state.db.scoped(scope).await?;
-    events::list_after(&mut tx, id, after, 500).await
+    events::list_after(&mut tx, id, after, BATCH as i64).await
 }
 
 async fn read_written(state: &AppState, scope: Scope, id: Uuid) -> Result<String, Error> {
     let mut tx = state.db.scoped(scope).await?;
     events::written(&mut tx, id).await
+}
+
+/// Where what happened before a reader came begins, and where it ends.
+fn past_event(read: bool) -> Option<Event> {
+    Event::default()
+        .event("past")
+        .json_data(serde_json::json!({ "read": read }))
+        .ok()
 }
 
 /// As PostgreSQL counts them.
@@ -807,8 +831,11 @@ fn characters(text: &str) -> i64 {
 
 /// Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)
 /// interleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,
-/// or all of it so far when `whole` is true, for a reader who comes in the middle of it. The stream ends
-/// after the terminal status.
+/// or all of it so far when `whole` is true, for a reader who comes in the middle of it. A `run.aloud` event of
+/// kind `said` takes what was written out of the answer: it was said before some actions. `thought.delta` events
+/// are pieces of what the model thinks, which `run.aloud` of kind `thought` then says whole. `past` says that what
+/// happened before follows (`read` is false), then that all of it was given (`read` is true): what comes next happens
+/// now. The stream ends after the terminal status.
 #[utoipa::path(get, operation_id = "streamRunEvents", path = "/api/v1/runs/{id}/events/stream", tag = "runs", params(("id" = Uuid, Path), EventsQuery),
     responses((status = 200, description = "text/event-stream of run events", content_type = "text/event-stream"),
               (status = 404, body = Problem)))]
@@ -839,14 +866,24 @@ pub async fn stream(
         // How many characters of the answer being written this reader has; none until it was given what
         // was written before it came.
         let mut has: Option<i64> = None;
+        // The last event that took what was written out of the answer: a piece from before it is no part of it.
+        let mut emptied = 0;
+        let mut past = true;
+        if let Some(ev) = past_event(false) {
+            yield Ok::<Event, Infallible>(ev);
+        }
         'outer: loop {
             match read_after(&state, scope, id, cursor).await {
                 Ok(batch) => {
+                    let more = batch.len() == BATCH;
                     for e in batch {
                         cursor = e.seq;
                         let done = is_terminal(&e);
                         if e.kind == "message.created" && e.payload["role"] == "agent" {
                             has = Some(0);
+                        }
+                        if e.kind == "run.aloud" && e.payload["kind"] == "said" {
+                            (has, emptied) = (None, e.seq);
                         }
                         let kind = e.kind.clone();
                         let dto = RunEventDto::from(e);
@@ -856,6 +893,10 @@ pub async fn stream(
                         if done {
                             break 'outer;
                         }
+                    }
+                    // The rest is there already: nobody will say that it comes.
+                    if more {
+                        continue;
                     }
                 }
                 Err(e) => {
@@ -878,11 +919,28 @@ pub async fn stream(
                     Err(e) => tracing::warn!(error = %e.message, run_id = %id, "answer being written not read"),
                 }
             }
+            if std::mem::take(&mut past)
+                && let Some(ev) = past_event(true)
+            {
+                yield Ok::<Event, Infallible>(ev);
+            }
             // Wait for something relevant to this run (or the poll interval).
             let deadline = tokio::time::Instant::now() + POLL;
             loop {
                 match tokio::time::timeout_at(deadline, rx.recv()).await {
                     Ok(Ok(HubMessage::Delta { run_id, data })) if run_id == id => {
+                        if let Some(thought) = data["thought"].as_str() {
+                            if let Ok(ev) = Event::default()
+                                .event(THOUGHT_EVENT)
+                                .json_data(serde_json::json!({ "text": thought }))
+                            {
+                                yield Ok::<Event, Infallible>(ev);
+                            }
+                            continue;
+                        }
+                        if data["after"].as_i64().is_some_and(|after| after < emptied) {
+                            continue;
+                        }
                         let at = data["at"].as_i64().unwrap_or_default();
                         let upto = at + characters(data["text"].as_str().unwrap_or_default());
                         match has {
@@ -1224,6 +1282,99 @@ pub struct AnswerPictureQuery {
     pub url: String,
 }
 
+/// By what the server goes out to read what an answer shows of a page.
+fn way(state: &AppState) -> answer_pictures::Way<'_> {
+    answer_pictures::Way {
+        envelope: &state.envelope,
+        tunnels: state.tunnels.as_ref(),
+    }
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct LinkPreviewQuery {
+    /// The address of the link, as the answer has it.
+    pub url: String,
+}
+
+/// What a link leads to. Everything in it was written by the site, or by the search that found it.
+#[derive(Serialize, ToSchema)]
+pub struct LinkPreviewDto {
+    /// Missing: only its site is known, and the address of the page was not asked for.
+    pub title: Option<String>,
+    pub about: Option<String>,
+    /// The name the site gives itself, or its host.
+    pub site: String,
+    /// Addresses to give to `getAnswerPicture`.
+    pub picture: Option<String>,
+    pub icon: Option<String>,
+}
+
+impl From<link_previews::Preview> for LinkPreviewDto {
+    fn from(p: link_previews::Preview) -> Self {
+        Self {
+            title: p.title,
+            about: p.about,
+            site: p.site,
+            picture: p.picture,
+            icon: p.icon,
+        }
+    }
+}
+
+/// What a link in the answer of a request leads to. The server reads the page once and keeps what it says of itself: the
+/// caller's device never calls the site. The page is read only when a search, a page or the person gave its address in
+/// the same conversation; for any other, only the home page of its site is.
+#[utoipa::path(get, operation_id = "getLinkPreview", path = "/api/v1/runs/{id}/link", tag = "runs",
+    params(("id" = Uuid, Path), LinkPreviewQuery),
+    responses((status = 200, body = LinkPreviewDto), (status = 404, description = "Nothing to show, or previews are off", body = Problem)))]
+pub async fn link_preview(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<LinkPreviewQuery>,
+) -> ApiResult<Json<LinkPreviewDto>> {
+    if !state.cfg.features.has(link_previews::FEATURE) {
+        return Err(Error::not_found().into());
+    }
+    let preview = link_previews::get(&state.db, ctx.scope(), &way(&state), id, &q.url).await?;
+    Ok(Json(preview.into()))
+}
+
+/// A page that a request found or opened.
+#[derive(Serialize, ToSchema)]
+pub struct SourceDto {
+    pub url: String,
+    pub title: Option<String>,
+    /// The few words the search gave of it.
+    pub about: Option<String>,
+    /// It was opened, not only found by a search.
+    pub read: bool,
+}
+
+/// Where a request looked: the pages it opened, then the other results of its searches, those of its helpers included.
+#[utoipa::path(get, operation_id = "listRunSources", path = "/api/v1/runs/{id}/sources", tag = "runs", params(("id" = Uuid, Path)),
+    responses((status = 200, body = Vec<SourceDto>), (status = 404, body = Problem)))]
+pub async fn run_sources(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Vec<SourceDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let found = sources::of_run(&mut tx, id).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(Json(
+        found
+            .into_iter()
+            .map(|s| SourceDto {
+                url: s.url,
+                title: s.title,
+                about: s.about,
+                read: s.read,
+            })
+            .collect(),
+    ))
+}
+
 /// A picture of a web page shown in the answer of a request: the server fetches it once and keeps it,
 /// the caller's device never calls the site. Only an address a page or a search gave in the same
 /// conversation is fetched; any other is not found.
@@ -1236,7 +1387,7 @@ pub async fn answer_picture(
     Path(id): Path<Uuid>,
     Query(q): Query<AnswerPictureQuery>,
 ) -> ApiResult<Response> {
-    let p = bragnan_agent::answer_pictures::get(&state.db, ctx.scope(), id, &q.url).await?;
+    let p = answer_pictures::get(&state.db, ctx.scope(), &way(&state), id, &q.url).await?;
     // Like the whole API, never kept by the browser: nothing of a private request outlives it there.
     Ok(super::avatars::serve(StoredPicture {
         content_type: p.content_type.to_owned(),

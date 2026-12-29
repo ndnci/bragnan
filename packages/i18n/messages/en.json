@@ -2220,9 +2220,6 @@
       "month": "monthly",
       "total": "total"
     },
-    "costUnknown": "cost unknown",
-    "estimated": "estimated",
-    "costNote": "Cost: {note}",
     "topic": "Topic: {title}",
     "topicNew": "New topic: {title}",
     "memoryUsed": "{count, plural, one {used # memory} other {used # memories}}",
@@ -2376,18 +2373,20 @@
       "setting": "Change this limit for every request",
       "hintAdmin": "An administrator can raise it for every request, in {tab}.",
       "alone": "Let requests go on by themselves",
-      "wentOn": "I reached a limit of the instance and went on by myself: {count} of {most}."
+      "wentOn": "I reached a limit of the instance and went on by myself: {count} of {most}.",
+      "info": {
+        "more": "As much again as the instance allows one request. It goes on from where it is.",
+        "change": "Choose how much this request may spend and how long it may work. It goes on within what you give it.",
+        "conclude": "It writes its conclusion from what it found, without starting anything new.",
+        "setting": "Opens the limits of the instance: how many steps, actions and tokens one request may use. What you change there counts for everyone.",
+        "alone": "A request that reaches a limit goes on by itself instead of waiting for you, up to {most, plural, one {# time} other {# times}}. Each time it may use as much again, so it can cost more. This opens the setting: nothing changes until you choose."
+      }
     },
     "reports": {
       "title": "What it shared on the way"
     },
     "limits": {
       "title": "Limits of this request",
-      "spent": "Spent {spent}",
-      "spentOf": "Spent {spent} of {budget}",
-      "spentUnknown": "What it spent is not known yet.",
-      "worked": "Worked {worked}",
-      "workedOf": "Worked {worked} of {limit}",
       "research": {
         "person": "Deep research, which you asked for",
         "agent": "Deep research, turned on by Bragnan: {reason}",
@@ -2404,10 +2403,17 @@
       "change": "Change the budget or the time",
       "researchOn": "Turn deep research on",
       "researchOff": "Turn deep research off",
-      "over": "This request is over.",
       "researchNotAllowed": "Your role does not include deep research."
     },
-    "readsPictures": "Moved to {model}, which reads pictures"
+    "readsPictures": "Moved to {model}, which reads pictures",
+    "work": {
+      "label": "What was done on the way",
+      "worked": "Worked for {time}",
+      "working": "Working for {time}",
+      "thought": "Thinks",
+      "more": "Read all of it",
+      "less": "Show less"
+    }
   },
   "blocks": {
     "kinds": {
@@ -2536,6 +2542,8 @@
       "nameHint": "Leave it empty to take the title of the answer.",
       "make": "Make the app"
     },
+    "awaits": "{count, plural, one {Something further down waits for you} other {# things further down wait for you}}",
+    "goThere": "Go there",
     "none": "This request has no answer.",
     "copy": {
       "label": "Copy the answer",
@@ -2563,6 +2571,9 @@
       "mine": "Links to my answers",
       "mineIntro": "Each of these links shows a copy of an answer to anyone who has it. Stop the ones you no longer need.",
       "summary": "{count, plural, one {# answer} other {# answers}} · created {created} · stops on {expires} · opened {opened, plural, one {# time} other {# times}}"
+    },
+    "links": {
+      "nothing": "This page says nothing more about itself."
     }
   },
   "thread": {
@@ -3311,6 +3322,11 @@
       "title": "Advice",
       "about": "Bragnan can do more than you may know. When it would help, it proposes to think longer, to ask other models, to start a deep research, or to let a request go first. Nothing happens until you press, and it stops for a month when you leave five in a row. It also proposes to do by itself what is asked for again and again.",
       "label": "Advise me when it would help"
+    },
+    "check": {
+      "action": "Check and correct it",
+      "about": "Bragnan goes over it point by point. Slower, and it costs a little more.",
+      "message": "Go over your answer against everything I asked for, and correct what does not fit."
     }
   },
   "together": {
@@ -5600,6 +5616,11 @@
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
     "approvals": "{count, plural, one {# approval waiting} other {# approvals waiting}}",
     "tokens": "{count} tokens",
+    "ofLimit": "{used} of {limit}",
+    "costUnknown": "Unknown",
+    "costUnknownWhy": "The price of this model is not known here.",
+    "costPartly": "At least: the price of one of its models is not known here.",
+    "costEstimated": "Estimated: the service did not say what it counted.",
     "calls": "{count, plural, one {# call} other {# calls}} in a row",
     "seconds": "{seconds} s",
     "view": "View",
@@ -5619,8 +5640,12 @@
       "tool": "Tool",
       "model": "Model",
       "duration": "Duration",
+      "worked": "Time worked",
+      "cost": "Cost",
       "usage": "Usage",
-      "summary": "What happened"
+      "summary": "What happened",
+      "asked": "Asked on",
+      "helpers": "Helpers"
     },
     "kind": {
       "interpret": "Understanding",
@@ -5658,6 +5683,14 @@
       "writes_code": "It moved to the performance models to write code.",
       "code_helper": "A helper wrote code on the performance models.",
       "stuck": "It was going round in circles: it started afresh on the performance models."
+    },
+    "sources": {
+      "title": "Sources",
+      "read": "{count, plural, one {# page opened} other {# pages opened}}",
+      "found": "{count, plural, one {# other result} other {# other results}}",
+      "opened": "Opened",
+      "openedInfo": "Bragnan opened this page and read it. The others only came up in a search.",
+      "all": "Show all of them ({count})"
     }
   },
   "vault": {
@@ -13926,6 +13959,12 @@
         "value_on": "On: such a link has a “Play here” button",
         "value_off": "Off: such a link stays a link"
       },
+      "feature_link_previews": {
+        "name": "Previews of links",
+        "about": "A link in an answer shows the title, the picture and the icon of its page; links that follow one another become cards. The server reads each page once: the person’s device never calls the site, and an address that nobody and no search gave is not read.",
+        "value_on": "On: links show where they lead",
+        "value_off": "Off: links are plain links"
+      },
       "feature_public_apps": {
         "name": "Putting an app on the web",
         "about": "An app made from an answer gets an address that anyone can open without an account, behind a password if its owner wants one. Visitors see a copy of its page: nothing they do sends anything. What the page reads from its owner’s own services is shown only if they say so. It needs a role that may share by link.",
@@ -13979,6 +14018,12 @@
         "about": "People change a message they sent, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more; the versions already there can still be read.",
         "value_on": "On: people change the messages they sent",
         "value_off": "Off: a message stays as it was sent"
+      },
+      "feature_thoughts": {
+        "name": "What Bragnan thinks",
+        "about": "While a request works, people see what the model thinks at each step, when its provider gives it. It stays with the answer, folded away. It costs nothing more: the model thinks as much without it.",
+        "value_on": "On: people see what it thinks",
+        "value_off": "Off: people only see what it says and does"
       },
       "feature_advice": {
         "name": "Advice under an answer",
@@ -14268,6 +14313,12 @@
         "about": "Six roles come with Bragnan, from owner to guest. With this, you make others and choose what each one may do.",
         "value_on": "On: you may make roles",
         "value_off": "Off: only the roles that come with Bragnan are given"
+      },
+      "feature_self_check": {
+        "name": "Checking before it answers",
+        "about": "People can ask Bragnan to go over its answer point by point against what they asked, and to correct it before they see it. It proposes this itself when a request has many conditions. Each check uses the model again, {$answerCorrections} corrections at most.",
+        "value_on": "On: people choose it for a request",
+        "value_off": "Off: it cannot be chosen"
       }
     },
     "amounts": {
@@ -16064,5 +16115,66 @@
     "askedOffInfo": "You asked for it to be turned off {when}. You are told as soon as an administrator answers.",
     "whyOff": "Why should it be turned off?",
     "sentOff": "Asked to turn off: {name}. You are told of the answer."
+  },
+  "selfCheck": {
+    "title": "Check before answering",
+    "hint": "Bragnan goes over its answer point by point, and corrects it before you see it. Slower, and it costs more.",
+    "remove": "Answer without checking",
+    "stage": {
+      "title": "Check",
+      "listing": "What your request asks for",
+      "writing": "A first answer, not shown yet",
+      "checking": "Point by point",
+      "correcting": "Corrects what does not fit",
+      "done": "Compared with your request",
+      "unavailable": "Could not be done"
+    },
+    "doing": {
+      "writing": "Writing a first answer, with these points in mind",
+      "checking": "Checking the answer against each point",
+      "correcting": "Correcting what does not fit"
+    },
+    "points": "What the answer has to respect",
+    "state": {
+      "todo": "not checked yet",
+      "holds": "respected",
+      "broken": "not respected"
+    },
+    "held": "Checked: {count} of {total, plural, one {# point} other {# points}} respected",
+    "corrected": "corrected {count, plural, one {# time} other {# times}}",
+    "broken": "{count, plural, one {One point is still not right} other {# points are still not right}}",
+    "quote": "In the answer: “{quote}”",
+    "unavailable": "This answer could not be checked before it was given."
+  },
+  "dislike": {
+    "label": "I do not like this answer",
+    "hint": "I do not like it: say why, and get a better one",
+    "title": "What is wrong with this answer?",
+    "intro": "Bragnan takes what you say into account and answers again.",
+    "reasons": "Reasons",
+    "reason": {
+      "asked": "Not what I asked",
+      "wrong": "Something is wrong",
+      "missing": "Something is missing",
+      "long": "Too long",
+      "short": "Too short",
+      "unclear": "Hard to understand"
+    },
+    "words": "In your own words",
+    "wordsHint": "What should change, if you want to say more.",
+    "redo": "Answer again",
+    "redoAbout": "Bragnan writes a new answer with what you said.",
+    "redoChecked": "Answer again and check",
+    "redoCheckedAbout": "It also goes over its answer point by point before you see it. Slower, and it costs more.",
+    "said": {
+      "asked": "This is not what I asked.",
+      "wrong": "Something in your answer is wrong.",
+      "missing": "Something is missing in your answer.",
+      "long": "Your answer is too long.",
+      "short": "Your answer is too short.",
+      "unclear": "Your answer is hard to understand."
+    },
+    "aboutAnswer": "About your answer to “{question}”:",
+    "again": "Answer again, taking this into account."
   }
 }

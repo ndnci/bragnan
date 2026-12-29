@@ -2220,9 +2220,6 @@
       "month": "monatlich",
       "total": "gesamt"
     },
-    "costUnknown": "Kosten unbekannt",
-    "estimated": "geschätzt",
-    "costNote": "Kosten: {note}",
     "topic": "Thema: {title}",
     "topicNew": "Neues Thema: {title}",
     "memoryUsed": "{count, plural, one {# Erinnerung verwendet} other {# Erinnerungen verwendet}}",
@@ -2376,18 +2373,20 @@
       "setting": "Diese Grenze für jede Anfrage ändern",
       "hintAdmin": "Ein Administrator kann sie für jede Anfrage erhöhen, in {tab}.",
       "alone": "Anfragen von selbst weiterlaufen lassen",
-      "wentOn": "Ich habe ein Limit der Instanz erreicht und bin von selbst weitergelaufen: {count} von {most}."
+      "wentOn": "Ich habe ein Limit der Instanz erreicht und bin von selbst weitergelaufen: {count} von {most}.",
+      "info": {
+        "more": "Noch einmal so viel, wie die Instanz für eine Anfrage zulässt. Sie macht dort weiter, wo sie gerade ist.",
+        "change": "Wähle, wie viel diese Anfrage verbrauchen darf und wie lange sie arbeiten darf. Sie macht innerhalb dessen, was du ihr gibst, weiter.",
+        "conclude": "Sie schreibt ihre Schlussfolgerung aus dem, was sie gefunden hat, ohne etwas Neues zu beginnen.",
+        "setting": "Öffnet die Grenzen der Instanz: wie viele Schritte, Aktionen und Tokens eine Anfrage verwenden darf. Was du dort änderst, gilt für alle.",
+        "alone": "Eine Anfrage, die ein Limit erreicht, macht von selbst weiter, statt auf dich zu warten, bis zu {most, plural, one {# Mal} other {# Mal}}. Jedes Mal darf sie noch einmal so viel verwenden, sodass sie mehr kosten kann. Dies öffnet die Einstellung: Nichts ändert sich, bis du wählst."
+      }
     },
     "reports": {
       "title": "Was es unterwegs geteilt hat"
     },
     "limits": {
       "title": "Grenzen dieser Anfrage",
-      "spent": "Verbraucht {spent}",
-      "spentOf": "Verbraucht {spent} von {budget}",
-      "spentUnknown": "Was es verbraucht hat, ist noch nicht bekannt.",
-      "worked": "Gearbeitet {worked}",
-      "workedOf": "Gearbeitet {worked} von {limit}",
       "research": {
         "person": "Deep Research, das du angefordert hast",
         "agent": "Deep Research, von Bragnan eingeschaltet: {reason}",
@@ -2404,10 +2403,17 @@
       "change": "Ändere das Budget oder die Zeit",
       "researchOn": "Deep Research einschalten",
       "researchOff": "Deep Research ausschalten",
-      "over": "Diese Anfrage ist beendet.",
       "researchNotAllowed": "Deine Rolle beinhaltet kein Deep Research."
     },
-    "readsPictures": "Gewechselt zu {model}, das Bilder liest"
+    "readsPictures": "Gewechselt zu {model}, das Bilder liest",
+    "work": {
+      "label": "Was unterwegs erledigt wurde",
+      "worked": "Hat {time} lang gearbeitet",
+      "working": "Arbeitet seit {time}",
+      "thought": "Denkt",
+      "more": "Alles lesen",
+      "less": "Weniger anzeigen"
+    }
   },
   "blocks": {
     "kinds": {
@@ -2536,6 +2542,8 @@
       "nameHint": "Leer lassen, um den Titel der Antwort zu übernehmen.",
       "make": "App erstellen"
     },
+    "awaits": "{count, plural, one {Etwas weiter unten wartet auf dich} other {# Dinge weiter unten warten auf dich}}",
+    "goThere": "Dorthin gehen",
     "none": "Diese Anfrage hat keine Antwort.",
     "copy": {
       "label": "Antwort kopieren",
@@ -2563,6 +2571,9 @@
       "mine": "Links zu meinen Antworten",
       "mineIntro": "Jeder dieser Links zeigt eine Kopie einer Antwort für jeden, der ihn hat. Deaktiviere diejenigen, die du nicht mehr benötigst.",
       "summary": "{count, plural, one {# Antwort} other {# Antworten}} · erstellt {created} · endet am {expires} · geöffnet {opened, plural, one {# Mal} other {# Mal}}"
+    },
+    "links": {
+      "nothing": "Diese Seite sagt nichts weiter über sich selbst."
     }
   },
   "thread": {
@@ -3311,6 +3322,11 @@
       "title": "Tipps",
       "about": "Bragnan kann mehr, als du vielleicht weißt. Wenn es hilft, schlägt es vor, länger nachzudenken, andere Modelle zu fragen, eine Deep Research zu starten oder eine Anfrage zuerst dranzunehmen. Es passiert nichts, bis du drückst, und es hört für einen Monat auf, wenn du fünf hintereinander liegen lässt. Es schlägt auch vor, von selbst zu erledigen, worum immer wieder gebeten wird.",
       "label": "Gib mir Tipps, wenn es hilft"
+    },
+    "check": {
+      "action": "Prüfen und korrigieren",
+      "about": "Bragnan geht es Punkt für Punkt durch. Langsamer, und es kostet etwas mehr.",
+      "message": "Gleiche deine Antwort mit allem ab, worum ich gebeten habe, und korrigiere, was nicht passt."
     }
   },
   "together": {
@@ -5600,6 +5616,11 @@
     "helpers": "{count, plural, one {# Helfer} other {# Helfer}}",
     "approvals": "{count, plural, one {# Freigabe offen} other {# Freigaben offen}}",
     "tokens": "{count} Tokens",
+    "ofLimit": "{used} von {limit}",
+    "costUnknown": "Unbekannt",
+    "costUnknownWhy": "Der Preis dieses Modells ist hier nicht bekannt.",
+    "costPartly": "Mindestens: Der Preis eines seiner Modelle ist hier nicht bekannt.",
+    "costEstimated": "Geschätzt: Der Dienst hat nicht angegeben, was er gezählt hat.",
     "calls": "{count, plural, one {# Aufruf} other {# Aufrufe}} hintereinander",
     "seconds": "{seconds} s",
     "view": "Ansicht",
@@ -5619,8 +5640,12 @@
       "tool": "Werkzeug",
       "model": "Modell",
       "duration": "Dauer",
+      "worked": "Arbeitszeit",
+      "cost": "Kosten",
       "usage": "Verbrauch",
-      "summary": "Was passiert ist"
+      "summary": "Was passiert ist",
+      "asked": "Gefragt am",
+      "helpers": "Helfer"
     },
     "kind": {
       "interpret": "Verstehen",
@@ -5658,6 +5683,14 @@
       "writes_code": "Es ist zu den Leistungsmodellen gewechselt, um Code zu schreiben.",
       "code_helper": "Ein Helfer hat Code auf den Leistungsmodellen geschrieben.",
       "stuck": "Es drehte sich im Kreis und hat mit den Leistungsmodellen neu begonnen."
+    },
+    "sources": {
+      "title": "Quellen",
+      "read": "{count, plural, one {# Seite geöffnet} other {# Seiten geöffnet}}",
+      "found": "{count, plural, one {# weiteres Ergebnis} other {# weitere Ergebnisse}}",
+      "opened": "Geöffnet",
+      "openedInfo": "Bragnan hat diese Seite geöffnet und gelesen. Die anderen sind nur in einer Suche aufgetaucht.",
+      "all": "Alle anzeigen ({count})"
     }
   },
   "vault": {
@@ -13926,6 +13959,12 @@
         "value_on": "Ein: Ein solcher Link hat einen „Hier abspielen“-Button",
         "value_off": "Aus: Ein solcher Link bleibt ein Link"
       },
+      "feature_link_previews": {
+        "name": "Linkvorschauen",
+        "about": "Ein Link in einer Antwort zeigt den Titel, das Bild und das Symbol seiner Seite; aufeinanderfolgende Links werden zu Karten. Der Server liest jede Seite einmal: Das Gerät der Person ruft die Website nie auf, und eine Adresse, die weder jemand noch eine Suche angegeben hat, wird nicht gelesen.",
+        "value_on": "An: Links zeigen, wohin sie führen",
+        "value_off": "Aus: Links sind einfache Links"
+      },
       "feature_public_apps": {
         "name": "Eine App ins Netz stellen",
         "about": "Eine aus einer Antwort erstellte App erhält eine Adresse, die jeder ohne Konto öffnen kann, hinter einem Passwort, wenn der Besitzer dies wünscht. Besucher sehen eine Kopie der Seite: Nichts, was sie tun, sendet etwas. Was die Seite von den eigenen Diensten des Besitzers liest, wird nur angezeigt, wenn dieser es erlaubt. Es wird eine Rolle benötigt, die das Teilen per Link erlaubt.",
@@ -13979,6 +14018,12 @@
         "about": "Personen ändern eine von ihnen gesendete Nachricht, und Bragnan antwortet erneut von dort aus. Die erste Version der Unterhaltung bleibt erhalten, und Pfeile unter der Nachricht zeigen von einer zur anderen. Wenn deaktiviert, kann keine Nachricht mehr geändert werden; die bereits vorhandenen Versionen können weiterhin gelesen werden.",
         "value_on": "Ein: Personen ändern die von ihnen gesendeten Nachrichten",
         "value_off": "Aus: Eine Nachricht bleibt so, wie sie gesendet wurde"
+      },
+      "feature_thoughts": {
+        "name": "Was Bragnan denkt",
+        "about": "Während eine Anfrage bearbeitet wird, sehen die Nutzer, was das Modell bei jedem Schritt denkt, sofern der Anbieter dies bereitstellt. Es bleibt bei der Antwort erhalten und ist eingeklappt. Es kostet nichts zusätzlich: Das Modell denkt genauso viel ohne diese Anzeige.",
+        "value_on": "An: Nutzer sehen, was es denkt",
+        "value_off": "Aus: Nutzer sehen nur, was es sagt und tut"
       },
       "feature_advice": {
         "name": "Tipps unter einer Antwort",
@@ -14268,6 +14313,12 @@
         "about": "Sechs Rollen bringt Bragnan mit, vom Eigentümer bis zum Gast. Damit erstellst du weitere und legst fest, was jede darf.",
         "value_on": "Ein: Du darfst Rollen erstellen",
         "value_off": "Aus: Nur die Rollen, die Bragnan mitbringt, werden vergeben"
+      },
+      "feature_self_check": {
+        "name": "Prüfen, bevor es antwortet",
+        "about": "Personen können Bragnan bitten, seine Antwort Punkt für Punkt anhand ihrer Anfrage durchzugehen und sie zu korrigieren, bevor sie sie sehen. Es schlägt dies von sich aus vor, wenn eine Anfrage viele Bedingungen enthält. Jede Prüfung nutzt das Modell erneut, höchstens {$answerCorrections} Korrekturen.",
+        "value_on": "An: Personen wählen es für eine Anfrage",
+        "value_off": "Aus: es kann nicht gewählt werden"
       }
     },
     "amounts": {
@@ -16064,5 +16115,66 @@
     "askedOffInfo": "Du hast {when} um das Ausschalten gebeten. Du wirst informiert, sobald ein Administrator antwortet.",
     "whyOff": "Warum sollte es ausgeschaltet werden?",
     "sentOff": "Um das Ausschalten gebeten: {name}. Du wirst über die Antwort informiert."
+  },
+  "selfCheck": {
+    "title": "Vor dem Antworten prüfen",
+    "hint": "Bragnan geht seine Antwort Punkt für Punkt durch und korrigiert sie, bevor du sie siehst. Langsamer, und es kostet mehr.",
+    "remove": "Ohne Prüfung antworten",
+    "stage": {
+      "title": "Prüfen",
+      "listing": "Was deine Anfrage verlangt",
+      "writing": "Eine erste Antwort, noch nicht angezeigt",
+      "checking": "Punkt für Punkt",
+      "correcting": "Korrigiert, was nicht passt",
+      "done": "Mit deiner Anfrage abgeglichen",
+      "unavailable": "Konnte nicht durchgeführt werden"
+    },
+    "doing": {
+      "writing": "Schreibt eine erste Antwort mit diesen Punkten im Blick",
+      "checking": "Prüft die Antwort anhand jedes Punktes",
+      "correcting": "Korrigiert, was nicht passt"
+    },
+    "points": "Was die Antwort beachten muss",
+    "state": {
+      "todo": "noch nicht geprüft",
+      "holds": "eingehalten",
+      "broken": "nicht eingehalten"
+    },
+    "held": "Geprüft: {count} von {total, plural, one {# Punkt} other {# Punkten}} eingehalten",
+    "corrected": "{count, plural, one {einmal} other {# Mal}} korrigiert",
+    "broken": "{count, plural, one {Ein Punkt stimmt noch nicht} other {# Punkte stimmen noch nicht}}",
+    "quote": "In der Antwort: „{quote}“",
+    "unavailable": "Diese Antwort konnte nicht geprüft werden, bevor sie gegeben wurde."
+  },
+  "dislike": {
+    "label": "Diese Antwort gefällt mir nicht",
+    "hint": "Gefällt mir nicht: Sag warum und erhalte eine bessere",
+    "title": "Was stimmt an dieser Antwort nicht?",
+    "intro": "Bragnan berücksichtigt, was du sagst, und antwortet erneut.",
+    "reasons": "Gründe",
+    "reason": {
+      "asked": "Nicht das, wonach ich gefragt habe",
+      "wrong": "Etwas ist falsch",
+      "missing": "Etwas fehlt",
+      "long": "Zu lang",
+      "short": "Zu kurz",
+      "unclear": "Schwer zu verstehen"
+    },
+    "words": "In deinen eigenen Worten",
+    "wordsHint": "Was sich ändern soll, wenn du mehr sagen möchtest.",
+    "redo": "Erneut antworten",
+    "redoAbout": "Bragnan schreibt eine neue Antwort mit dem, was du gesagt hast.",
+    "redoChecked": "Erneut antworten und prüfen",
+    "redoCheckedAbout": "Es geht seine Antwort außerdem Punkt für Punkt durch, bevor du sie siehst. Langsamer, und es kostet mehr.",
+    "said": {
+      "asked": "Das ist nicht das, wonach ich gefragt habe.",
+      "wrong": "Etwas in deiner Antwort ist falsch.",
+      "missing": "In deiner Antwort fehlt etwas.",
+      "long": "Deine Antwort ist zu lang.",
+      "short": "Deine Antwort ist zu kurz.",
+      "unclear": "Deine Antwort ist schwer zu verstehen."
+    },
+    "aboutAnswer": "Zu deiner Antwort auf „{question}“:",
+    "again": "Antworte erneut und berücksichtige dies."
   }
 }

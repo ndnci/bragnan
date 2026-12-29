@@ -118,6 +118,9 @@ export function LiveBrowser({
       .then((r) => setFrame((f) => (f ? { ...f, url: r.url, title: r.title } : f)))
       .catch(onError);
 
+  /** The keys go to the page. The window stays where it is: what to do there, and giving it back, would leave the screen. */
+  const toPage = () => surface.current?.focus({ preventScroll: true });
+
   /** Viewport coordinates of a point of the picture. */
   const at = (e: { clientX: number; clientY: number; currentTarget: EventTarget }) => {
     const box = e.currentTarget instanceof Element ? e.currentTarget.getBoundingClientRect() : null;
@@ -131,7 +134,7 @@ export function LiveBrowser({
     if (!mine) return;
     const p = at(e);
     if (p) void send({ kind: "click", ...p, count: e.detail === 2 ? 2 : 1 });
-    surface.current?.focus();
+    toPage();
   };
   const onWheel = (e: WheelEvent<HTMLImageElement>) => {
     if (!mine) return;
@@ -153,7 +156,7 @@ export function LiveBrowser({
   const take = (v: boolean) =>
     control.mutate(v, {
       onSuccess: () => {
-        if (v) surface.current?.focus();
+        if (v) toPage();
       },
       onError,
     });
@@ -170,35 +173,43 @@ export function LiveBrowser({
       title={<span className="text-lg font-semibold">{t("title")}</span>}
     >
       <div className="flex flex-col gap-3" data-testid="live-browser">
-        {reason && (
-          <p className="m-0 rounded-xl border border-accent/40 bg-bg p-3 text-sm" data-testid="live-reason">
-            {t("asked", { reason })}
-          </p>
-        )}
-        <div className="flex flex-wrap items-center gap-3">
-          <p className="m-0 words text-xs text-muted" aria-live="polite">
-            <span className="font-medium text-ink">{frame?.title || t("untitled")}</span>
-            {frame?.url && <span className="ms-2 break-all">{frame.url}</span>}
-          </p>
-          {open && !blank && (
-            <Button
-              size="compact-sm"
-              variant={mine ? "default" : "filled"}
-              leftSection={mine ? <IconHandOff size={16} /> : <IconHandFinger size={16} />}
-              loading={control.isPending}
-              onClick={() => take(!mine)}
+        {/* What to do and who drives stay in sight while the page goes by. */}
+        <div className="sticky top-[60px] z-10 -mx-4 flex flex-col gap-2 bg-surface px-4 pb-1">
+          {reason && (
+            <p
+              // Scrolls when it is long: with the keyboard too.
+              tabIndex={0}
+              className="m-0 max-h-[24dvh] overflow-y-auto whitespace-pre-wrap rounded-xl border border-accent/40 bg-bg p-3 text-sm [overflow-wrap:anywhere]"
+              data-testid="live-reason"
             >
-              {mine ? t("giveBack") : t("take")}
-            </Button>
+              {t("asked", { reason })}
+            </p>
           )}
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="m-0 words text-xs text-muted" aria-live="polite">
+              <span className="font-medium text-ink">{frame?.title || t("untitled")}</span>
+              {frame?.url && <span className="ms-2 break-all">{frame.url}</span>}
+            </p>
+            {open && !blank && (
+              <Button
+                size="compact-sm"
+                variant={mine ? "default" : "filled"}
+                leftSection={mine ? <IconHandOff size={16} /> : <IconHandFinger size={16} />}
+                loading={control.isPending}
+                onClick={() => take(!mine)}
+              >
+                {mine ? t("giveBack") : t("take")}
+              </Button>
+            )}
+          </div>
+          <p className="m-0 text-xs text-muted" aria-live="polite" data-testid="live-status">
+            {open === false
+              ? t("ended")
+              : mine
+                ? t("yours", { time: until ? format.dateTime(until, { timeStyle: "short" }) : "" })
+                : t(blank ? "agentAlone" : "agent")}
+          </p>
         </div>
-        <p className="m-0 text-xs text-muted" aria-live="polite" data-testid="live-status">
-          {open === false
-            ? t("ended")
-            : mine
-              ? t("yours", { time: until ? format.dateTime(until, { timeStyle: "short" }) : "" })
-              : t(blank ? "agentAlone" : "agent")}
-        </p>
         <div
           ref={surface}
           tabIndex={mine ? 0 : -1}

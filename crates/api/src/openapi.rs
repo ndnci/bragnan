@@ -356,6 +356,8 @@ use crate::{error, routes};
         routes::runs::list,
         routes::runs::recent,
         routes::runs::answer_picture,
+        routes::runs::link_preview,
+        routes::runs::run_sources,
         routes::answer_links::create,
         routes::answer_links::list,
         routes::answer_links::stop,

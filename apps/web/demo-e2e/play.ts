@@ -52,6 +52,46 @@ export async function ask(
   await page.getByRole("button", { name: "Send", exact: true }).click();
 }
 
+/**
+ * What the server would say of the links and the sources of a request, by the end of the address asked for: the demo has
+ * none. The pictures go on the network, as those of any page. `run` is what it says of the request itself, over what the demo
+ * says.
+ */
+export async function said(page: Page, answers: Record<string, unknown>, asked: string[] = []) {
+  await page.exposeFunction("wasAsked", (url: string) => void asked.push(url));
+  await page.addInitScript((known) => {
+    let fetch = window.fetch;
+    Object.defineProperty(window, "fetch", {
+      configurable: true,
+      get: () => fetch,
+      set: (answer: typeof window.fetch) => {
+        fetch = async (input, init) => {
+          const { url } = input instanceof Request ? input : new Request(input, init);
+          const at = /\/runs\/[^/]+\/(link\?url=.+|sources)$/.exec(url)?.[1];
+          if (!at) {
+            const got = await answer(input, init);
+            if (!known.run || !got.ok || !/\/runs\/[0-9a-f-]+$/.test(url)) return got;
+            const run = await got.json();
+            // Its limits are told alone, its details with all that it did.
+            return Response.json(
+              run.run ? { ...run, run: { ...run.run, ...known.run } } : { ...run, ...known.run },
+            );
+          }
+          const what = at === "sources" ? at : decodeURIComponent(at.slice("link?url=".length));
+          (window as unknown as { wasAsked: (url: string) => void }).wasAsked(what);
+          const body = known[what];
+          return body
+            ? Response.json(body)
+            : Response.json(
+                { title: "Not found", status: 404, code: "not_found" },
+                { status: 404, headers: { "content-type": "application/problem+json" } },
+              );
+        };
+      },
+    });
+  }, answers);
+}
+
 /** What the page sends from now on: the demo answers in the page, nothing goes on the network. */
 export async function sentFrom(page: Page) {
   await page.addInitScript(() => {

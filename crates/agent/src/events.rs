@@ -102,7 +102,8 @@ pub async fn touch_topic(tx: &mut Tx, topic: Uuid) -> Result<(), Error> {
 /// Publishes a piece of the answer being written, for those who follow the run now, and keeps it for
 /// those who come later, until the answer is a message ([`written`]). It says how many characters come
 /// before it (`at`). The payload must stay under PostgreSQL's 8000-byte NOTIFY limit, so long pieces are
-/// split by the caller.
+/// split by the caller. `after` is the last event there was: what was said before some actions leaves the answer with
+/// an event of its own ([`aloud`]), and a piece from before it is no longer part of the answer.
 pub async fn publish_delta(pool: &sqlx::PgPool, run_id: Uuid, text: &str) -> Result<(), Error> {
     if text.len() > 1000 {
         return Err(Error::new(
@@ -118,8 +119,9 @@ pub async fn publish_delta(pool: &sqlx::PgPool, run_id: Uuid, text: &str) -> Res
                FROM runs r WHERE r.id = $1
              RETURNING at)
          SELECT pg_notify($3, json_build_object('run_id', $1::uuid, 'data',
-                                                json_build_object('text', $2::text, 'at', at))::text)
-           FROM piece",
+                                                json_build_object('text', $2::text, 'at', piece.at,
+                                                                  'after', r.last_seq))::text)
+           FROM piece, runs r WHERE r.id = $1",
     )
     .bind(run_id)
     .bind(text)
@@ -127,6 +129,57 @@ pub async fn publish_delta(pool: &sqlx::PgPool, run_id: Uuid, text: &str) -> Res
     .execute(pool)
     .await
     .map_err(db_err)?;
+    Ok(())
+}
+
+/// Publishes a piece of what the model thinks, for those who follow the run now. It is kept whole, once, by [`aloud`].
+pub async fn publish_thought(pool: &sqlx::PgPool, run_id: Uuid, text: &str) -> Result<(), Error> {
+    sqlx::query(
+        "SELECT pg_notify($1, json_build_object('run_id', $2::uuid, 'data', json_build_object('thought', $3::text))::text)",
+    )
+    .bind(crate::protocol::DELTAS_CHANNEL)
+    .bind(run_id)
+    .bind(text)
+    .execute(pool)
+    .await
+    .map_err(db_err)?;
+    Ok(())
+}
+
+/// The longest text of one event of what it said or thought, in characters.
+pub const MAX_ALOUD: usize = 6_000;
+
+/// What a model writes on the way to its answer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Aloud {
+    /// Before its actions: it was shown as the answer, and is not.
+    Said,
+    Thought,
+}
+
+/// Keeps what the run said or thought. What was said leaves the answer; an empty text only takes it out.
+pub async fn aloud(tx: &mut Tx, tenant_id: Uuid, run_id: Uuid, kind: Aloud, text: &str) -> Result<(), Error> {
+    let text = text.trim();
+    let kept: String = text.chars().take(MAX_ALOUD).collect();
+    let (name, cut) = (
+        match kind {
+            Aloud::Said => "said",
+            Aloud::Thought => "thought",
+        },
+        kept.len() < text.len(),
+    );
+    if kind == Aloud::Said {
+        forget_written(tx, run_id).await?;
+    }
+    append(
+        tx,
+        tenant_id,
+        run_id,
+        None,
+        EventType::RunAloud,
+        serde_json::json!({ "kind": name, "text": kept, "cut": cut }),
+    )
+    .await?;
     Ok(())
 }
 

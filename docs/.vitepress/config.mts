@@ -94,6 +94,7 @@ export default defineConfig({
           { icon: "reddit", link: "https://www.reddit.com/r/bragnan/" },
           { icon: "x", link: "https://x.com/bragnan_" },
           { icon: "facebook", link: "https://www.facebook.com/bragnan.agent" },
+          { icon: "youtube", link: "https://www.youtube.com/@bragnan_official" },
         ]
       : [],
     editLink: repo ? { pattern: `${repo}/edit/main/docs/:path` } : undefined,

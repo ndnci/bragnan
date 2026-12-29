@@ -937,6 +937,11 @@ pub const UNITS: &[Unit] = &[
         "feature_edit_messages",
         &[switch("BRAGNAN_FEATURE_EDIT_MESSAGES", "on")],
     ),
+    feature("feature_thoughts", &[switch("BRAGNAN_FEATURE_THOUGHTS", "on")]),
+    feature(
+        "feature_self_check",
+        &[switch("BRAGNAN_FEATURE_SELF_CHECK", "on")],
+    ),
     feature("feature_advice", &[switch("BRAGNAN_FEATURE_ADVICE", "on")]),
     feature(
         "feature_compare_models",
@@ -949,6 +954,10 @@ pub const UNITS: &[Unit] = &[
     feature(
         "feature_outside_media",
         &[switch("BRAGNAN_FEATURE_OUTSIDE_MEDIA", "on")],
+    ),
+    feature(
+        "feature_link_previews",
+        &[switch("BRAGNAN_FEATURE_LINK_PREVIEWS", "on")],
     ),
     feature(
         "feature_import_assistant",

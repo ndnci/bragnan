@@ -20,6 +20,7 @@ const RUNS = "/api/v1/runs";
 const ACTIVITY = "/api/v1/activity/runs";
 /** Where files are used: nothing of the demo names one of its files. */
 const FILE_USES = /^\/api\/v1\/files\/[^/]+\/uses$/;
+const SOURCES = /^\/api\/v1\/runs\/[^/]+\/sources$/;
 const HELPERS = /^\/api\/v1\/runs\/([^/]+)\/helpers$/;
 const BOARD = `${RUNS}/board`;
 const FILES = "/api/v1/files";
@@ -531,6 +532,8 @@ export class DemoApi {
 
   /** The helpers of a request nobody opened while recording: Activity knows them. */
   private helped(path: string): Entry | undefined {
+    // The recording may be older than the sources: a request that names none shows none.
+    if (SOURCES.test(path)) return { status: 200, type: JSON_TYPE, body: [] };
     const id = HELPERS.exec(path)?.[1];
     if (id === undefined) return undefined;
     const activity = this.entries.get(`GET ${ACTIVITY}/${id}`)?.body;

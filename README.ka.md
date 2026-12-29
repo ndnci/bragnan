@@ -301,15 +301,16 @@ SSRF-ისგან დამცავი გამავალი ტრაფ
 **<https://docs.bragnan.com>**: ინსტალაცია, დაყენების ასისტენტი, თითოეული ფუნქციის სახელმძღვანელოები, მოდელები და ხარჯები, სარეზერვო ასლები და აღდგენა, მოწყობილობების დაწყვილება, აპების შექმნა, API, უსაფრთხოება
 და არქიტექტურა. წყაროები მოცემულია [`docs/`](docs)-ში; `make docs-dev` მათ ლოკალურად ემსახურება.
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## საზოგადოება
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: დასვით კითხვა, მიიღეთ დახმარება ინსტალაციისას, აჩვენეთ, რა შექმენით.
+- **[Discord](https://discord.gg/mxJagshw8j)**: დასვით კითხვა, მიიღეთ დახმარება ინსტალაციასთან დაკავშირებით, აჩვენეთ, რაც შექმენით.
 - **[Reddit](https://www.reddit.com/r/bragnan/)**: ისაუბრეთ Bragnan-ზე მათთან, ვინც მას იყენებს.
 - **[X](https://x.com/bragnan_)** და **[Facebook](https://www.facebook.com/bragnan.agent)**: პროექტის სიახლეები.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: შეატყობინეთ ხარვეზის შესახებ ან შემოგვთავაზეთ იდეა. უსაფრთხოების პრობლემის შემთხვევაში მიმართეთ
-  [SECURITY.md](SECURITY.md)-ს და არასოდეს საჯარო issue-ს.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: გაიღეთ შემოწირულობა ერთხელ ან ყოველთვიურად NDNCI-ს, ორგანიზაციას, რომელიც Bragnan-ს ქმნის, თუ ის თქვენთვის სასარგებლოა.
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: მისი ვიდეოები.
+- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: შეატყობინეთ ხარვეზის შესახებ ან შემოგვთავაზეთ იდეა. უსაფრთხოების პრობლემის შესახებ მიმართეთ
+  [SECURITY.md](SECURITY.md)-ს, არასოდეს საჯარო issue-ს.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: გაიღეთ ერთხელ ან ყოველთვიურად NDNCI-ს, ორგანიზაციას, რომელიც Bragnan-ს ქმნის, თუ ის თქვენთვის სასარგებლოა.
 
 აპში ყველა მათგანი **My Bragnan → Support**-შია.
 

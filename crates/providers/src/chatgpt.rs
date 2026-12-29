@@ -179,6 +179,7 @@ mod tests {
             reuse_history: true,
             brief: false,
             thinking: None,
+            show_thoughts: false,
             session: None,
             messages: vec![
                 ChatMessage {

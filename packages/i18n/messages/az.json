@@ -2220,9 +2220,6 @@
       "month": "aylıq",
       "total": "ümumi"
     },
-    "costUnknown": "xərc məlum deyil",
-    "estimated": "təxmini",
-    "costNote": "Xərc: {note}",
     "topic": "Mövzu: {title}",
     "topicNew": "Yeni mövzu: {title}",
     "memoryUsed": "{count, plural, one {# yaddaş istifadə edildi} other {# yaddaş istifadə edildi}}",
@@ -2376,18 +2373,20 @@
       "setting": "Hər sorğu üçün bu limiti dəyişdir",
       "hintAdmin": "Administrator hər sorğu üçün onu {tab} bölməsində artıra bilər.",
       "alone": "Sorğuların özbaşına davam etməsinə icazə verin",
-      "wentOn": "Nümunənin limitinə çatdım və özbaşına davam etdim: {count} / {most}."
+      "wentOn": "Nümunənin limitinə çatdım və özbaşına davam etdim: {count} / {most}.",
+      "info": {
+        "more": "Nümunənin bir sorğuya icazə verdiyi qədər yenə. O, dayandığı yerdən davam edir.",
+        "change": "Bu sorğunun nə qədər xərcləyə biləcəyini və nə qədər işləyə biləcəyini seçin. O, verdiyiniz hüdudlar daxilində davam edir.",
+        "conclude": "O, tapdıqları əsasında nəticəsini yazır, yeni heç nəyə başlamadan.",
+        "setting": "Nümunənin limitlərini açır: bir sorğunun neçə addım, əməliyyat və token istifadə edə biləcəyi. Orada dəyişdirdikləriniz hamı üçün keçərlidir.",
+        "alone": "Limitə çatan sorğu sizi gözləmək əvəzinə özü davam edir, {most, plural, one {# dəfə} other {# dəfə}} qədər. Hər dəfə yenidən eyni qədər istifadə edə bilər, buna görə daha çox xərcləyə bilər. Bu, tənzimləməni açır: siz seçənə qədər heç nə dəyişmir."
+      }
     },
     "reports": {
       "title": "Yolda paylaşdıqları"
     },
     "limits": {
       "title": "Bu sorğunun limitləri",
-      "spent": "Xərclənib {spent}",
-      "spentOf": "Xərclənib {spent} / {budget}",
-      "spentUnknown": "Nə xərclədiyi hələ məlum deyil.",
-      "worked": "İşləyib {worked}",
-      "workedOf": "İşləyib {worked} / {limit}",
       "research": {
         "person": "Sizin istədiyiniz dərin araşdırma",
         "agent": "Bragnan tərəfindən açılan dərin araşdırma: {reason}",
@@ -2404,10 +2403,17 @@
       "change": "Büdcəni və ya vaxtı dəyiş",
       "researchOn": "Dərin araşdırmanı aç",
       "researchOff": "Dərin araşdırmanı bağla",
-      "over": "Bu sorğu bitdi.",
       "researchNotAllowed": "Rolunuz dərin araşdırmanı əhatə etmir."
     },
-    "readsPictures": "Şəkilləri oxuyan {model} modelinə keçildi"
+    "readsPictures": "Şəkilləri oxuyan {model} modelinə keçildi",
+    "work": {
+      "label": "Yolda nə edildi",
+      "worked": "{time} işlədi",
+      "working": "{time} işləyir",
+      "thought": "Düşünür",
+      "more": "Hamısını oxu",
+      "less": "Daha az göstər"
+    }
   },
   "blocks": {
     "kinds": {
@@ -2536,6 +2542,8 @@
       "nameHint": "Cavabın başlığını götürmək üçün boş buraxın.",
       "make": "Tətbiqi yarat"
     },
+    "awaits": "{count, plural, one {Aşağıda sizi bir şey gözləyir} other {Aşağıda sizi # şey gözləyir}}",
+    "goThere": "Oraya gedin",
     "none": "Bu sorğunun cavabı yoxdur.",
     "copy": {
       "label": "Cavabı kopyala",
@@ -2563,6 +2571,9 @@
       "mine": "Cavablarıma bağlantılar",
       "mineIntro": "Bu bağlantıların hər biri ona sahib olan hər kəsə bir cavabın nüsxəsini göstərir. Artıq ehtiyacınız olmayanları dayandırın.",
       "summary": "{count, plural, one {# cavab} other {# cavab}} · yaradıldı {created} · sonlanır {expires} · açıldı {opened, plural, one {# dəfə} other {# dəfə}}"
+    },
+    "links": {
+      "nothing": "Bu səhifə özü haqqında başqa heç nə demir."
     }
   },
   "thread": {
@@ -3311,6 +3322,11 @@
       "title": "Məsləhətlər",
       "about": "Bragnan bildiyinizdən daha çox şey edə bilər. Faydası olanda daha uzun düşünməyi, başqa modellərdən soruşmağı, dərin araşdırmaya başlamağı və ya bir sorğunu qabağa keçirməyi təklif edir. Siz basmayınca heç nə baş vermir və ardıcıl beşini cavabsız qoysanız, bir ay dayanır. Təkrar-təkrar istənilən işi özü etməyi də təklif edir.",
       "label": "Faydası olanda mənə məsləhət ver"
+    },
+    "check": {
+      "action": "Yoxla və düzəlt",
+      "about": "Bragnan bunu bənd-bənd nəzərdən keçirir. Daha yavaşdır və bir az da baha başa gəlir.",
+      "message": "Cavabınızı soruşduğum hər şeylə müqayisə edin və uyğun gəlməyəni düzəldin."
     }
   },
   "together": {
@@ -5600,6 +5616,11 @@
     "helpers": "{count, plural, one {# köməkçi} other {# köməkçi}}",
     "approvals": "{count, plural, one {# təsdiq gözləyir} other {# təsdiq gözləyir}}",
     "tokens": "{count} token",
+    "ofLimit": "{used} / {limit}",
+    "costUnknown": "Naməlum",
+    "costUnknownWhy": "Bu modelin qiyməti burada məlum deyil.",
+    "costPartly": "Ən azı: modellərindən birinin qiyməti burada məlum deyil.",
+    "costEstimated": "Təxmini: xidmət nəyi hesabladığını bildirmədi.",
     "calls": "{count, plural, one {# çağırış} other {# çağırış}} ardıcıl",
     "seconds": "{seconds} s",
     "view": "Görünüş",
@@ -5619,8 +5640,12 @@
       "tool": "Alət",
       "model": "Model",
       "duration": "Müddət",
+      "worked": "İşlənmiş vaxt",
+      "cost": "Xərc",
       "usage": "İstifadə",
-      "summary": "Nə baş verdi"
+      "summary": "Nə baş verdi",
+      "asked": "Sorğu tarixi",
+      "helpers": "Köməkçilər"
     },
     "kind": {
       "interpret": "Anlama",
@@ -5658,6 +5683,14 @@
       "writes_code": "Kod yazmaq üçün performans modellərinə keçdi.",
       "code_helper": "Köməkçi performans modellərində kod yazdı.",
       "stuck": "Eyni yerdə fırlanırdı: performans modelləri ilə yenidən başladı."
+    },
+    "sources": {
+      "title": "Mənbələr",
+      "read": "{count, plural, one {# səhifə açıldı} other {# səhifə açıldı}}",
+      "found": "{count, plural, one {# başqa nəticə} other {# başqa nəticə}}",
+      "opened": "Açıldı",
+      "openedInfo": "Bragnan bu səhifəni açıb oxudu. Digərləri yalnız axtarış nəticələrində göründü.",
+      "all": "Hamısını göstər ({count})"
     }
   },
   "vault": {
@@ -13926,6 +13959,12 @@
         "value_on": "Aktiv: belə bir keçiddə “Burada çal” düyməsi var",
         "value_off": "Deaktiv: belə bir keçid link olaraq qalır"
       },
+      "feature_link_previews": {
+        "name": "Keçid önizləmələri",
+        "about": "Cavabdakı keçid öz səhifəsinin başlığını, şəklini və ikonunu göstərir; bir-birinin ardınca gələn keçidlər kartlara çevrilir. Server hər səhifəni bir dəfə oxuyur: istifadəçinin cihazı sayta heç vaxt müraciət etmir və heç kimin və heç bir axtarışın vermədiyi ünvan oxunmur.",
+        "value_on": "Aktiv: keçidlər hara apardığını göstərir",
+        "value_off": "Deaktiv: keçidlər sadə keçidlərdir"
+      },
       "feature_public_apps": {
         "name": "Tətbiqi internetə qoymaq",
         "about": "Cavabdan hazırlanmış tətbiq, hər kəsin hesab olmadan aça biləcəyi bir ünvan alır, sahibi istəsə şifrə arxasında ola bilər. Ziyarətçilər səhifənin surətini görür: etdikləri heç nə bir şey göndərmir. Səhifənin sahibin öz xidmətlərindən oxuduqları yalnız icazə verildikdə göstərilir. Bu, linklə paylaşıla bilən bir rol tələb edir.",
@@ -13979,6 +14018,12 @@
         "about": "İnsanlar göndərdikləri mesajı dəyişir və Bragnan yenidən oradan cavab verir. Söhbətin ilk versiyası qalır və mesajın altındakı oxlar birindən digərinə keçir. Söndürüldükdə, heç bir mesaj dəyişdirilə bilməz; artıq mövcud olan versiyalar hələ də oxuna bilər.",
         "value_on": "Açıq: insanlar göndərdikləri mesajları dəyişir",
         "value_off": "Bağlı: mesaj göndərildiyi kimi qalır"
+      },
+      "feature_thoughts": {
+        "name": "Bragnan nə düşünür",
+        "about": "Sorğu işləyərkən insanlar modelin hər addımda nə düşündüyünü görür, provayderi bunu təqdim etdikdə. Bu, cavabla birlikdə qalır, qatlanmış vəziyyətdə saxlanılır. Əlavə xərc tələb etmir: model onsuz da eyni dərəcədə düşünür.",
+        "value_on": "Aktiv: insanlar nə düşündüyünü görür",
+        "value_off": "Deaktiv: insanlar yalnız nə dediyini və etdiyini görür"
       },
       "feature_advice": {
         "name": "Cavabın altında məsləhətlər",
@@ -14268,6 +14313,12 @@
         "about": "Bragnan ilə altı rol gəlir, sahibdən qonağa qədər. Bununla siz başqa rollar yaradırsınız və hər birinin nə edə biləcəyini seçirsiniz.",
         "value_on": "Aktiv: siz rol yarada bilərsiniz",
         "value_off": "Deaktiv: yalnız Bragnan ilə gələn rollar verilir"
+      },
+      "feature_self_check": {
+        "name": "Cavab verməzdən əvvəl yoxlama",
+        "about": "İnsanlar Bragnandan cavabını soruşduqları şeylərlə bənd-bənd müqayisə etməsini və onu görməzdən əvvəl düzəltməsini xahiş edə bilərlər. Sorğuda çoxlu şərt olduqda o, bunu özü təklif edir. Hər yoxlama modeli yenidən istifadə edir, ən çoxu {$answerCorrections} düzəliş.",
+        "value_on": "Aktiv: insanlar sorğu üçün bunu seçir",
+        "value_off": "Deaktiv: seçilə bilməz"
       }
     },
     "amounts": {
@@ -16064,5 +16115,66 @@
     "askedOffInfo": "Siz {when} onun söndürülməsi üçün sorğu göndərdiniz. Administrator cavab verən kimi sizə bildiriləcək.",
     "whyOff": "Niyə söndürülməlidir?",
     "sentOff": "Söndürmək üçün sorğu göndərildi: {name}. Cavab sizə bildiriləcək."
+  },
+  "selfCheck": {
+    "title": "Cavab verməzdən əvvəl yoxlayın",
+    "hint": "Bragnan cavabını bənd-bənd nəzərdən keçirir və siz onu görməzdən əvvəl düzəldir. Daha yavaşdır və daha baha başa gəlir.",
+    "remove": "Yoxlamadan cavab ver",
+    "stage": {
+      "title": "Yoxlama",
+      "listing": "Sorğunuzun tələb etdikləri",
+      "writing": "İlk cavab, hələ göstərilməyib",
+      "checking": "Bənd-bənd",
+      "correcting": "Uyğun gəlməyəni düzəldir",
+      "done": "Sorğunuzla müqayisə edildi",
+      "unavailable": "Həyata keçirilə bilmədi"
+    },
+    "doing": {
+      "writing": "Bu bəndləri nəzərə alaraq ilk cavab yazılır",
+      "checking": "Cavab hər bəndlə müqayisə edilir",
+      "correcting": "Uyğun gəlməyən düzəldilir"
+    },
+    "points": "Cavabın riayət etməli olduğu şeylər",
+    "state": {
+      "todo": "hələ yoxlanılmayıb",
+      "holds": "riayət olunub",
+      "broken": "riayət olunmayıb"
+    },
+    "held": "Yoxlanıldı: {total, plural, one {# bənddən} other {# bənddən}} {count} {total, plural, one {bəndinə} other {bəndinə}} riayət olunub",
+    "corrected": "{count, plural, one {bir dəfə} other {# dəfə}} düzəldildi",
+    "broken": "{count, plural, one {Bir bənd hələ də düzgün deyil} other {# bənd hələ də düzgün deyil}}",
+    "quote": "Cavabda: “{quote}”",
+    "unavailable": "Bu cavab verilməzdən əvvəl yoxlana bilmədi."
+  },
+  "dislike": {
+    "label": "Bu cavabı bəyənmirəm",
+    "hint": "Bəyənmirəm: səbəbini deyin və daha yaxşısını alın",
+    "title": "Bu cavabda nə səhvdir?",
+    "intro": "Bragnan dediklərinizi nəzərə alır və yenidən cavab verir.",
+    "reasons": "Səbəblər",
+    "reason": {
+      "asked": "Soruşduğum bu deyil",
+      "wrong": "Nəsə səhvdir",
+      "missing": "Nəsə çatışmır",
+      "long": "Çox uzundur",
+      "short": "Çox qısadır",
+      "unclear": "Anlamaq çətindir"
+    },
+    "words": "Öz sözlərinizlə",
+    "wordsHint": "Daha çox demək istəsəniz, nə dəyişməlidir.",
+    "redo": "Yenidən cavab ver",
+    "redoAbout": "Bragnan dediklərinizlə yeni cavab yazır.",
+    "redoChecked": "Yenidən cavab ver və yoxla",
+    "redoCheckedAbout": "O, həmçinin siz onu görməzdən əvvəl cavabını bənd-bənd nəzərdən keçirir. Daha yavaşdır və daha baha başa gəlir.",
+    "said": {
+      "asked": "Soruşduğum bu deyil.",
+      "wrong": "Cavabınızda nəsə səhvdir.",
+      "missing": "Cavabınızda nəsə çatışmır.",
+      "long": "Cavabınız çox uzundur.",
+      "short": "Cavabınız çox qısadır.",
+      "unclear": "Cavabınızı başa düşmək çətindir."
+    },
+    "aboutAnswer": "“{question}” sualına cavabınız haqqında:",
+    "again": "Bunu nəzərə alaraq yenidən cavab verin."
   }
 }

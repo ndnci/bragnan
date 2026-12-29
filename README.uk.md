@@ -294,18 +294,19 @@ Bragnan тримає ключі до вашої пошти, файлів і гр
 навички, моделі та вартість, резервне копіювання та відновлення, сполучення пристроїв, написання застосунків, API, безпека
 та архітектура. Вихідні коди ви можете знайти в [`docs/`](docs); `make docs-dev` подає їх локально.
 
-<!-- from 291032325f74 -->
+<!-- from f012cd7e3801 -->
 ## Спільнота
 
-- **[Discord](https://discord.gg/mxJagshw8j)**: задати запитання, отримати допомогу зі встановленням, показати, що ви створили.
-- **[Reddit](https://www.reddit.com/r/bragnan/)**: поговорити про Bragnan з тими, хто ним користується.
+- **[Discord](https://discord.gg/mxJagshw8j)**: поставте запитання, отримайте допомогу зі встановленням, покажіть, що ви створили.
+- **[Reddit](https://www.reddit.com/r/bragnan/)**: обговорюйте Bragnan з тими, хто ним користується.
 - **[X](https://x.com/bragnan_)** і **[Facebook](https://www.facebook.com/bragnan.agent)**: новини проєкту.
-- **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: повідомити про помилку або запропонувати ідею. Про проблему з безпекою повідомляйте через
-  [SECURITY.md](SECURITY.md), а не через публічне issue.
-- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: зробити внесок на користь NDNCI — організації, яка створює
-  Bragnan, — одноразово або щомісяця, якщо він вам корисний.
+- **[YouTube](https://www.youtube.com/@bragnan_official)**: його відео.
+- **[Проблеми на GitHub](https://github.com/ndnci/bragnan/issues)**: повідомте про помилку або запропонуйте ідею. Про проблему безпеки повідомляйте через
+  [SECURITY.md](SECURITY.md), а не через публічну проблему.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: зробіть внесок одноразово або щомісяця на користь NDNCI, організації, яка створює
+  Bragnan, якщо він вам корисний.
 
-У застосунку всі вони — у розділі **My Bragnan → Support**.
+У застосунку всі вони — у розділі **Мій Bragnan → Підтримка**.
 
 <!-- from 0d743703ccfd -->
 ## Долучення до розробки

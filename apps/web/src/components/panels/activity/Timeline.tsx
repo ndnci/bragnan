@@ -23,7 +23,7 @@ export function Timeline({
 
   return (
     <ol
-      className="m-0 flex max-h-[420px] list-none flex-col gap-2 overflow-y-auto p-0"
+      className="m-0 run-timeline flex list-none flex-col gap-2 overflow-y-auto p-0"
       aria-label={t("timelineLabel")}
     >
       {graph.steps.map((s) => {

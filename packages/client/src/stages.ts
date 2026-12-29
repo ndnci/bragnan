@@ -3,6 +3,8 @@
  * and on the phone, above an answer and on the card of a request.
  */
 
+import { isChecking, type Check } from "./check";
+
 /** A step of the agent's plan (`update_plan`). */
 export interface PlanStep {
   title: string;
@@ -64,6 +66,8 @@ export interface Stage<A extends Action = Action, G extends string = string> {
   /** Where its words and its icon come from. */
   from:
     | { kind: "understand" }
+    /** It checks its answer before it gives it (ADR-0237). */
+    | { kind: "check"; check: Check }
     | { kind: "answer" }
     | { kind: "plan"; title: string; about: string | null; icon: PlanIcon | null }
     /** Actions done one after the other on the same subject, without a plan. */
@@ -79,6 +83,8 @@ export interface Progress<A extends Action = Action> {
   approvals: readonly { status: string }[];
   /** The answer, as far as it is written. */
   text: string;
+  /** The check of its answer, when it makes one. */
+  check?: Check | null;
 }
 
 /** Keeping a plan and looking for tools are how it works, not something it does for the person. */
@@ -116,7 +122,7 @@ function planned(plan: readonly PlanStep[]): Stage<never, never>[] {
 
 /**
  * What a request goes through: understanding it, the steps of the agent's plan (its actions when
- * it made none), then the answer. Steps the agent adds or changes on the way are there at once.
+ * it made none), the check of its answer when it makes one, then the answer. Steps the agent adds or changes on the way are there at once.
  * Until the request ends, one step alone is neither done nor to do: the one it is at.
  */
 export function stagesOf<A extends Action, G extends string>(
@@ -126,12 +132,17 @@ export function stagesOf<A extends Action, G extends string>(
 ): Stage<A, G>[] {
   const { phase, plan, steps, text, approvals } = view;
   const middle = plan.length > 0 ? planned(plan) : grouped(steps, subject);
+  const check = view.check && view.check.state !== "unavailable" ? view.check : null;
   const all: Stage<A, G>[] = [
     { id: "understand", state: "done", from: { kind: "understand" } },
     ...middle,
+    ...(check ? [{ id: "check", state: "todo" as const, from: { kind: "check" as const, check } }] : []),
     { id: "answer", state: "todo", from: { kind: "answer" } },
   ];
   const last = all.length - 1;
+  /** Where it is once its work is done: at the check of a draft, else at its answer. */
+  const end = isChecking(check) ? last - 1 : last;
+  if (check?.state === "done") all[last - 1]!.state = "done";
   if (phase === "succeeded") {
     // A plan whose last steps were never ticked: the one it was at is done, the others were not.
     const at = plan.findIndex((s) => s.status === "in_progress");
@@ -145,11 +156,11 @@ export function stagesOf<A extends Action, G extends string>(
   if (plan.length > 0) {
     const current = plan.findIndex((s) => s.status === "in_progress");
     const next = current >= 0 ? current : plan.findIndex((s) => s.status !== "done");
-    at = next >= 0 ? next + 1 : last;
+    at = next >= 0 ? next + 1 : end;
   } else if (acting) {
-    at = last - 1;
+    at = middle.length;
   } else {
-    at = text || middle.length > 0 ? last : 0;
+    at = text || middle.length > 0 || isChecking(check) ? end : 0;
   }
   const waits = phase === "waiting_user" || approvals.some((a) => a.status === "pending");
   all[at]!.state =

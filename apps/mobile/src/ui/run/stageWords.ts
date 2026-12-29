@@ -62,6 +62,7 @@ export interface StageWords {
 
 export function useStageWords(): (stage: PhoneStage<Titled>) => StageWords {
   const t = useTranslations("shared.run.stage");
+  const checks = useTranslations("shared.selfCheck.stage");
   const subjects = useTranslations("shared.subjects");
   const toolName = useToolName();
   return ({ from }) => {
@@ -70,6 +71,8 @@ export function useStageWords(): (stage: PhoneStage<Titled>) => StageWords {
         return { title: t("understand"), about: t("understandAbout"), icon: "memory" };
       case "answer":
         return { title: t("answer"), about: t("answerAbout"), icon: "message" };
+      case "check":
+        return { title: checks("title"), about: checks(from.check.state), icon: "checked" };
       case "plan":
         return { title: from.title, about: from.about, icon: from.icon ? PLAN[from.icon] : "spark" };
       case "actions": {
