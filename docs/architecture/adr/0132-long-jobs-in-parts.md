@@ -37,9 +37,11 @@ other on one instance. A full run and every pull request that changes the story 
 - **Every command of both parts asks for the whole workspace** (`--workspace`, then `--test NAME` for each program):
   the dependencies get the same features in both, nothing is compiled twice, and one cache serves both. Asking for a
   crate alone (`-p`) would bring the two builds of tokio back.
-- **The static demo runs in three parts**, with Playwright's `--shard`. Its tests do not depend on one another. It ran in two
+- **The static demo runs in four parts**, with Playwright's `--shard`. Its tests do not depend on one another. It ran in two
   until 2026-12-29: with the tests added since, the first took 13 to 20 minutes against 8 to 13 for the second, and two
-  pull requests were stopped at the limit of 20 minutes with every test passed until then.
+  pull requests were stopped at the limit of 20 minutes with every test passed until then. In three, the first still took
+  17 minutes, 14 of them for its tests against 7 for each of the others: the slow tests follow one another at the
+  beginning, and Playwright deals the tests by their number, not by their time.
 - **CI tells the end-to-end story in three parts, on three runners**, each on an instance of its own. `E2E_PART`
   chooses the part; without it `scripts/e2e.sh` tells the whole story, as on a workstation before. The story's file
   is not cut: a part is what lies between two stories named in `apps/web/e2e/parts.ts`, so a new story belongs to
