@@ -12,7 +12,7 @@ under_guard -- "$@"
 if [ "${BRAGNAN_CARGO_DOCKER:-0}" != 1 ] && host="$(host_cargo)" && [ -n "$host" ] && "$host" --version >/dev/null 2>&1; then
   die "this computer builds Rust itself ($host): run cargo there, or set BRAGNAN_CARGO_DOCKER=1 to build in the Rust image anyway"
 fi
-IMAGE="${BRAGNAN_RUST_IMAGE:-rust:1.100.1-trixie}"
+IMAGE="${BRAGNAN_RUST_IMAGE:-rust:1.101.0-trixie}"
 TTY_FLAGS=()
 [ -t 1 ] && TTY_FLAGS=(-t)
 NAME_FLAGS=()

@@ -400,7 +400,9 @@
       "provider": "Provider",
       "label": "Naam",
       "apiKey": "API-sleutel",
+      "apiKeyOwn": "Alleen als je server erom vraagt.",
       "baseUrl": "Server-URL",
+      "baseUrlHelp": "Het adres vóór de naam van een aanroep: het eindigt vaak op /v1.",
       "shared": "Delen met iedereen op deze instantie",
       "sharedHelp": "Alleen beheerders kunnen providers delen.",
       "allowPrivate": "Sta een privé-netwerkadres toe",
@@ -429,6 +431,7 @@
       "noModels": "Test de verbinding om de beschikbare modellen te laden.",
       "onlyCreates": "Deze dienst maakt dingen, hij beantwoordt geen berichten. Waarvoor hij wordt gebruikt, kies je bij ‘Modellen voor’.",
       "replaceKey": "Sleutel vervangen",
+      "addKey": "Een sleutel toevoegen",
       "saveKey": "Sleutel opslaan",
       "caps": {
         "title": "Mogelijkheden",
@@ -555,7 +558,7 @@
       "guide": {
         "choose": "Kies de dienst waarvan je de modellen wilt gebruiken.",
         "key": "Maak een API-sleutel aan op de site en plak deze hier.",
-        "keyOwn": "Start je modelserver en geef het adres op.",
+        "keyOwn": "Geef het adres van je modelserver en de sleutel ervan op als erom wordt gevraagd.",
         "keyOffline": "Niets in te stellen: dit model werkt offline.",
         "check": "Bragnan controleert de verbinding voordat het wordt opgeslagen.",
         "keyLink": "Vraag een sleutel aan op de site van {provider}",
@@ -1829,6 +1832,7 @@
       "model_unknown": "Deze provider biedt dit model niet aan.",
       "kept_model_cleared": "Het model dat je voor elk bericht hebt gekozen, kan niet meer worden gebruikt, dus die keuze is verwijderd. Stuur je bericht opnieuw: je instellingen kiezen het model.",
       "personal": "Een persoonlijke ruimte volgt de instelling van de instantie.",
+      "key_needed": "Deze server vraagt om een sleutel: plak deze hier.",
       "key_rejected": "De provider heeft deze sleutel geweigerd. Controleer of deze volledig is gekopieerd en nog actief is.",
       "key_no_credit": "Deze sleutel werkt, maar het account heeft geen tegoed meer. Voeg wat toe bij de provider en probeer het opnieuw.",
       "provider_unreachable": "De provider reageerde niet. Controleer het adres of probeer het later opnieuw.",
@@ -3471,6 +3475,11 @@
     "service": "Verberg persoonlijke gegevens",
     "serviceHint": "Adressen, nummers en namen worden vervangen voordat een gesprek naar deze service gaat, voor iedereen die het gebruikt, en teruggezet in het antwoord.",
     "badge": "Persoonlijke gegevens verborgen"
+  },
+  "namesApp": {
+    "label": "Vertel OpenRouter dat ik Bragnan gebruik",
+    "about": "Dit verzendt geen persoonlijke gegevens. OpenRouter leert bij elk verzoek drie dingen, voor iedereen hetzelfde: de naam van het project, de website en de categorie. Het telt ze op een openbare pagina over Bragnan als geheel. Je naam, je berichten en het adres van je server zitten er niet in. Je berichten gaan alleen naar OpenRouter om beantwoord te worden, zoals bij elke dienst.",
+    "connect": "OpenRouter krijgt te horen dat de verzoeken van Bragnan komen, zonder persoonlijke gegevens. Je schakelt dit uit op de kaart ervan zodra het is verbonden."
   },
   "tasks": {
     "place": "Weergeven",

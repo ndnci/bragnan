@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.24.0"
+    "version": "0.25.0"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -49299,6 +49299,13 @@
               "null"
             ]
           },
+          "names_app": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "For OpenRouter: tell it that the requests come from Bragnan. Yes when nothing is said."
+          },
           "shared": {
             "type": "boolean",
             "description": "Share with every user of the instance (administrators only)."
@@ -64029,6 +64036,7 @@
           "enabled",
           "is_default",
           "mask_personal",
+          "names_app",
           "managed",
           "built_in",
           "models",
@@ -64116,6 +64124,10 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "names_app": {
+            "type": "boolean",
+            "description": "OpenRouter is told that its requests come from Bragnan: the name, the website and the category of the project, never\nanything of the person or of the instance (ADR-0240). The other services are never told."
           },
           "profile_models": {
             "oneOf": [
@@ -74951,6 +74963,13 @@
               "null"
             ],
             "description": "Take personal data out of what is sent to it. The host's provider takes it too, not the models of this server."
+          },
+          "names_app": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "For OpenRouter: tell it that the requests come from Bragnan."
           },
           "shared": {
             "type": [

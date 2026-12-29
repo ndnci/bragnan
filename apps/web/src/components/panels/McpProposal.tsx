@@ -16,6 +16,7 @@ import {
 } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { useNotify } from "./ui";
+import { saidHere } from "@/lib/errors";
 
 /** Failures a server check can report (field `url` or `token`). */
 const FAILURES = new Set([
@@ -96,6 +97,7 @@ export function McpProposalCard({ server: s }: { server: McpServer }) {
       notify.error(error);
       return;
     }
+    saidHere(error);
     // Refused without a token: it wants one, which is not a mistake of the person.
     const wantsToken = code === "unauthorized" || code === "not_oauth" || code === "no_registration";
     if (wantsToken && !asking) {
@@ -110,9 +112,10 @@ export function McpProposalCard({ server: s }: { server: McpServer }) {
       {
         onSuccess: () => notify.saved(t("proposed.connected", { name: s.name })),
         onError: (error) => {
-          if (error instanceof ApiError && error.fields.some((f) => f.code === "sign_in_required"))
+          if (error instanceof ApiError && error.fields.some((f) => f.code === "sign_in_required")) {
+            saidHere(error);
             signIn.mutate(s.id, { onSuccess: (r) => goToSignIn(r.url), onError: failed });
-          else failed(error);
+          } else failed(error);
         },
       },
     );

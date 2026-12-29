@@ -6,6 +6,26 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Shorter menus, and features you choose
+- **The menus are much shorter.** What goes together is now one entry with pages of its own, for example storage and online drives. My Bragnan goes from 31 entries to 18, and
+  Administration from 27 to 12. Every link you kept still works.
+- **What is off is no longer in the menus.** Training, GitHub, local models, science kits, ways out, virtual cards, single sign-on and roles of your
+  own each have a switch in **Administration → Features**, and are off on a new instance. If you already use one, it stays on.
+- **My Bragnan has a Features page too.** Everybody sees what this Bragnan can do, hides what they do not use from their own menus, and asks
+  the administrators to turn something on or off, with a reason.
+  ([Features](https://github.com/ndnci/bragnan/blob/main/docs/guide/choosing-features.md))
+- **Search with Bragnan.** You do not know what a thing is called? In the search (Ctrl K), say it in your own words: Bragnan looks in the screens, the settings
+  and what you have, and gives you links.
+
+## 0.25.0 — 2026-12-29
+
+### Better answers
+- **Bragnan can check its answer before it gives it.** For a request with many conditions, such as a menu for a month without pork, choose **Check before
+  answering** in the **+** beside your message. It writes down what you asked for in a few points, goes over its answer point by point, and corrects what does not
+  fit before you see it. If something is still not right, it says so. It is slower and costs more, and Bragnan proposes it by itself when it would help.
+  ([Check before answering](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#check-before-answering))
+- **A thumb down under each answer** asks what is wrong, in a press or in your own words, and has the answer written again, checked if you like.
+
 ### Following what it does
 - **You see what Bragnan does as it does it.** While a request works, its screen shows what the model thinks, a sentence that says what it looks for and
   why, and each action with what came out of it. Once the answer is there, all of it folds under "Worked for 2 minutes"; press it to read it again.
@@ -26,16 +46,21 @@ its Conventional Commits.
   are cards, with how much of its budget or of its time is used while it works.
 - **Bragnan is on YouTube**: [@bragnan_official](https://www.youtube.com/@bragnan_official), in **My Bragnan → Support** beside the others.
 
-### Shorter menus, and features you choose
-- **The menus are much shorter.** What goes together is now one entry with pages of its own, for example storage and online drives. My Bragnan goes from 31 entries to 18, and
-  Administration from 27 to 12. Every link you kept still works.
-- **What is off is no longer in the menus.** Training, GitHub, local models, science kits, ways out, virtual cards, single sign-on and roles of your
-  own each have a switch in **Administration → Features**, and are off on a new instance. If you already use one, it stays on.
-- **My Bragnan has a Features page too.** Everybody sees what this Bragnan can do, hides what they do not use from their own menus, and asks
-  the administrators to turn something on or off, with a reason.
-  ([Features](https://github.com/ndnci/bragnan/blob/main/docs/guide/choosing-features.md))
-- **Search with Bragnan.** You do not know what a thing is called? In the search (Ctrl K), say it in your own words: Bragnan looks in the screens, the settings
-  and what you have, and gives you links.
+### Your assistant's browser
+- **Fixed:** when Bragnan asks you to do something in its browser, what to do stays in sight while you drive, with the button that gives control back. The window
+  scrolled past both as soon as you took control, and again at each click.
+- **Fixed:** what it asks you there was cut after 300 characters. It can now be a list of steps.
+
+### When something is refused
+- **Fixed:** a server of your own that asks for a key could not be added: **Administration → Models** now has a field for it, and **Add a key** on one that is
+  there already. The address of a call (`…/v1/chat/completions`) is accepted too: Bragnan keeps where the calls start.
+- **Fixed:** an action that failed could say nothing at all, when what was wrong had no field on the screen, or when a button had no words for it. Every refusal is
+  now said, whatever the screen, in the app on your phone too.
+
+### Models
+- **If you use OpenRouter, it is now told that the requests come from Bragnan**: the project's name, its website and its category, the same for everybody, for
+  a public page on the use of Bragnan as a whole. No personal data is in it. You can turn it off when you add OpenRouter, or on its card in **My Bragnan → Models**.
+  ([What OpenRouter is told](https://github.com/ndnci/bragnan/blob/main/docs/guide/subscriptions.md#what-openrouter-is-told-of-bragnan))
 
 ### Bragnan on your own computer
 - **The documentation says how to install Bragnan on a PC**: one page each for Windows, macOS and Linux beside the one for a server, with what is included or not,
@@ -44,23 +69,11 @@ its Conventional Commits.
 - **Fixed:** the commands for a single container did not work as written in PowerShell, and the container did not come back after a restart.
 - The menu of the documentation is sorted by subject, and the changelog is at the top of every page, at `/changelog`.
 
-### Your assistant's browser
-- **Fixed:** when Bragnan asks you to do something in its browser, what to do stays in sight while you drive, with the button that gives control back. The window
-  scrolled past both as soon as you took control, and again at each click.
-- **Fixed:** what it asks you there was cut after 300 characters. It can now be a list of steps.
-
 ### Security
 - **Every known flaw with a fix is repaired** in the libraries of Bragnan and in the programs of its images: the tunnels of the ways out (Tailscale
   and WireGuard) are now built with a repaired Go, and the browsers of the sandbox no longer carry npm.
 - One stays for now: the archive reader inside npm, in the workshop only. npm cannot use the repaired one yet; it runs there in the sandbox.
 - **Every published image is looked at for known flaws**, after each change and every week, not only the three main ones.
-
-### Better answers
-- **Bragnan can check its answer before it gives it.** For a request with many conditions, such as a menu for a month without pork, choose **Check before
-  answering** in the **+** beside your message. It writes down what you asked for in a few points, goes over its answer point by point, and corrects what does not
-  fit before you see it. If something is still not right, it says so. It is slower and costs more, and Bragnan proposes it by itself when it would help.
-  ([Check before answering](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#check-before-answering))
-- **A thumb down under each answer** asks what is wrong, in a press or in your own words, and has the answer written again, checked if you like.
 
 ## 0.24.0 — 2026-12-28
 

@@ -25,13 +25,13 @@ check() { # expected tool text [path]
 }
 
 echo "refused"
-check deny Bash "$d run --rm $v bragnan-agent-$t:/$t rust:1.100.1-trixie $c test"
+check deny Bash "$d run --rm $v bragnan-agent-$t:/$t rust:1.101.0-trixie $c test"
 check deny Bash "$d exec lab-api $c build"
 check deny Bash "$d compose -f dev.yml run --rm rust $c check"
 check deny Bash "$d volume create bragnan-mp-$t"
 check deny Bash "$d run $v builds:/work/$t -w /work rust:1 make"
 check deny Bash "git status && $d exec lab $c build"
-check deny Write $'#!/bin/sh\nexec '"$d"' run --rm -i rust:1.100.1 '"$c"' "$@"' /tmp/cargo-agent.sh
+check deny Write $'#!/bin/sh\nexec '"$d"' run --rm -i rust:1.101.0 '"$c"' "$@"' /tmp/cargo-agent.sh
 check deny Edit "exec $d run -e CARGO_TARGET_DIR=/$t image make" /tmp/build.sh
 
 echo "allowed"

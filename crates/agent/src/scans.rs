@@ -379,6 +379,7 @@ impl Eyes {
             allow_private: false,
             token: None,
             mask: None,
+            names_app: true,
             out: None,
         };
         let provider = build(cfg, self.mode).map_err(|e| Unread::Model(e.message))?;

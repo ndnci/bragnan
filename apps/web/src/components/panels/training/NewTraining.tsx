@@ -11,7 +11,7 @@ import { FormActions, FormModal } from "@/components/FormModal";
 import { SubmitButton } from "@/components/Explain";
 import { MultiSelect, Select } from "@/components/Select";
 import { useFiles, useStartTraining, useTrainingTable } from "@/lib/api";
-import { errorMessage } from "@/lib/errors";
+import { errorMessage, saidHere } from "@/lib/errors";
 import { goalOf, isTable } from "@/lib/training";
 
 /** Why the server refuses a table or a column, in the words of this screen when it has them. */
@@ -19,6 +19,7 @@ export function useReason() {
   const t = useTranslations("training");
   const tc = useTranslations();
   return (error: unknown): string => {
+    saidHere(error);
     const code = error instanceof ApiError ? error.fields[0]?.code : undefined;
     return code && t.has(`reasons.${code}`) ? t(`reasons.${code}`) : errorMessage(error, tc);
   };

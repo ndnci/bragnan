@@ -26,7 +26,7 @@ import {
   modelChoiceKeys,
 } from "@/lib/api";
 import { useCards, useLiveCards, useTopic } from "@/lib/board";
-import { errorMessage } from "@/lib/errors";
+import { errorMessage, saidHere } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useAddress } from "@/lib/address";
 import { useSeen } from "@/lib/seen";
@@ -326,9 +326,10 @@ export function Presence({ opening }: { opening?: string }) {
           sent(true);
         },
         onError: (e) => {
-          if (again.edits && e instanceof ApiError && e.code === "conflict")
+          if (again.edits && e instanceof ApiError && e.code === "conflict") {
+            saidHere(e);
             notify.warn(t("message.notYours"));
-          else fail(e);
+          } else fail(e);
           // A refused choice: what the server says now replaces what the composer showed.
           if (e instanceof ApiError && e.fields.some((f) => f.field === "model" || f.field === "kept_model"))
             void qc.invalidateQueries({ queryKey: modelChoiceKeys.all });

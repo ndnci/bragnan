@@ -9,6 +9,7 @@ import { useNotify } from "@/components/panels/ui";
 import { api, automationKeys, useMe, useUpdateMe } from "./api";
 import { DEMO } from "./history";
 import { useSure } from "./useSure";
+import { saidHere } from "./errors";
 
 /** Read again when the page comes back in front: a laptop that travelled. */
 function onReturn(read: () => void) {
@@ -73,7 +74,7 @@ export function useZoneQuestion() {
           void moveSchedules(account, device);
         },
         // Nobody asked for the zone of a guess to change: nothing to say when it does not.
-        onError: (error) => guessed || notify.error(error),
+        onError: (error) => (guessed ? saidHere(error) : notify.error(error)),
       },
     );
   };

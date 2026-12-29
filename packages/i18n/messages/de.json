@@ -400,7 +400,9 @@
       "provider": "Anbieter",
       "label": "Name",
       "apiKey": "API-Schlüssel",
+      "apiKeyOwn": "Nur, wenn dein Server einen verlangt.",
       "baseUrl": "Server-URL",
+      "baseUrlHelp": "Die Adresse vor dem Namen eines Aufrufs: Sie endet oft auf /v1.",
       "shared": "Mit allen auf dieser Instanz teilen",
       "sharedHelp": "Nur Administratoren können Anbieter teilen.",
       "allowPrivate": "Private Netzwerkadresse erlauben",
@@ -429,6 +431,7 @@
       "noModels": "Teste die Verbindung, um die verfügbaren Modelle zu laden.",
       "onlyCreates": "Dieser Dienst erstellt etwas, er beantwortet keine Nachrichten. Wofür er verwendet wird, wählst du unter „Modelle für“.",
       "replaceKey": "Schlüssel ersetzen",
+      "addKey": "Schlüssel hinzufügen",
       "saveKey": "Schlüssel speichern",
       "caps": {
         "title": "Fähigkeiten",
@@ -555,7 +558,7 @@
       "guide": {
         "choose": "Wähle den Dienst, dessen Modelle du nutzen möchtest.",
         "key": "Erstelle auf seiner Website einen API-Schlüssel und füge ihn hier ein.",
-        "keyOwn": "Starte deinen Modellserver und gib seine Adresse an.",
+        "keyOwn": "Gib die Adresse deines Modellservers an und seinen Schlüssel, falls er einen verlangt.",
         "keyOffline": "Nichts einzurichten: Dieses Modell läuft offline.",
         "check": "Bragnan prüft die Verbindung vor dem Speichern.",
         "keyLink": "Schlüssel auf der Website von {provider} holen",
@@ -1829,6 +1832,7 @@
       "model_unknown": "Dieser Anbieter bietet dieses Modell nicht an.",
       "kept_model_cleared": "Das für jede Nachricht gewählte Modell kann nicht mehr verwendet werden, deshalb wurde diese Wahl entfernt. Sende deine Nachricht erneut: deine Einstellungen wählen das Modell.",
       "personal": "Ein persönlicher Bereich folgt der Einstellung der Instanz.",
+      "key_needed": "Dieser Server verlangt einen Schlüssel: Füge ihn hier ein.",
       "key_rejected": "Der Anbieter hat diesen Schlüssel abgelehnt. Prüfe, ob er vollständig kopiert und noch aktiv ist.",
       "key_no_credit": "Dieser Schlüssel funktioniert, aber sein Konto hat kein Guthaben mehr. Lade beim Anbieter auf und versuche es erneut.",
       "provider_unreachable": "Der Anbieter hat nicht geantwortet. Prüfe die Adresse oder versuche es gleich noch einmal.",
@@ -3471,6 +3475,11 @@
     "service": "Persönliche Daten verbergen",
     "serviceHint": "Adressen, Nummern und Namen werden ersetzt, bevor eine Konversation an diesen Dienst gesendet wird, für alle, die ihn nutzen, und in der Antwort wiederhergestellt.",
     "badge": "Persönliche Daten verborgen"
+  },
+  "namesApp": {
+    "label": "OpenRouter mitteilen, dass ich Bragnan verwende",
+    "about": "Dabei werden keine personenbezogenen Daten gesendet. OpenRouter erfährt bei jeder Anfrage drei Dinge, die für alle gleich sind: den Namen des Projekts, seine Website und seine Kategorie. Sie werden auf einer öffentlichen Seite über Bragnan als Ganzes gezählt. Dein Name, deine Nachrichten und die Adresse deines Servers sind nicht darin enthalten. Deine Nachrichten gehen nur zur Beantwortung an OpenRouter, wie bei jedem Dienst.",
+    "connect": "OpenRouter wird mitgeteilt, dass die Anfragen von Bragnan stammen, ohne personenbezogene Daten. Du kannst dies auf der Karte ausschalten, sobald die Verbindung hergestellt ist."
   },
   "tasks": {
     "place": "Anzeigen",

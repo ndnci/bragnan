@@ -400,7 +400,9 @@
       "provider": "Udbyder",
       "label": "Navn",
       "apiKey": "API-nøgle",
+      "apiKeyOwn": "Kun hvis din server beder om en.",
       "baseUrl": "Server-URL",
+      "baseUrlHelp": "Adressen før navnet på et kald: den slutter ofte på /v1.",
       "shared": "Del med alle på denne instans",
       "sharedHelp": "Kun administratorer kan dele udbydere.",
       "allowPrivate": "Tillad en privat netværksadresse",
@@ -429,6 +431,7 @@
       "noModels": "Test forbindelsen for at indlæse de tilgængelige modeller.",
       "onlyCreates": "Denne tjeneste skaber noget, den svarer ikke på beskeder. Hvad den bruges til, vælges under “Modeller til”.",
       "replaceKey": "Erstat nøgle",
+      "addKey": "Tilføj en nøgle",
       "saveKey": "Gem nøgle",
       "caps": {
         "title": "Funktioner",
@@ -555,7 +558,7 @@
       "guide": {
         "choose": "Vælg den tjeneste, hvis modeller du vil bruge.",
         "key": "Opret en API-nøgle på dens hjemmeside, og indsæt den her.",
-        "keyOwn": "Start din modelserver og angiv dens adresse.",
+        "keyOwn": "Angiv adressen på din modelserver og dens nøgle, hvis den beder om en.",
         "keyOffline": "Intet at konfigurere: denne model kører offline.",
         "check": "Bragnan kontrollerer forbindelsen før gemning.",
         "keyLink": "Få en nøgle på {provider}s hjemmeside",
@@ -1829,6 +1832,7 @@
       "model_unknown": "Denne udbyder tilbyder ikke denne model.",
       "kept_model_cleared": "Modellen du valgte til alle beskeder kan ikke længere bruges, så det valg blev fjernet. Send din besked igen: dine indstillinger vælger modellen.",
       "personal": "Et personligt rum følger instansens indstilling.",
+      "key_needed": "Denne server beder om en nøgle: indsæt den her.",
       "key_rejected": "Udbyderen afviste denne nøgle. Kontroller, at den er kopieret hel og stadig aktiv.",
       "key_no_credit": "Denne nøgle virker, men dens konto har ingen kredit tilbage. Tilføj noget hos udbyderen, og prøv igen.",
       "provider_unreachable": "Udbyderen svarede ikke. Kontroller adressen, eller prøv igen om et øjeblik.",
@@ -3471,6 +3475,11 @@
     "service": "Skjul personlige data",
     "serviceHint": "Adresser, numre og navne erstattes, før en samtale forlader denne tjeneste, for alle, der bruger den, og sættes tilbage i svaret.",
     "badge": "Personlige data skjult"
+  },
+  "namesApp": {
+    "label": "Fortæl OpenRouter, at jeg bruger Bragnan",
+    "about": "Dette sender ingen personlige data. OpenRouter får tre oplysninger med hver anmodning, de samme for alle: projektets navn, dets websted og dets kategori. De tælles på en offentlig side om Bragnan som helhed. Dit navn, dine beskeder og adressen på din server er ikke med. Dine beskeder sendes kun til OpenRouter for at blive besvaret, som med enhver tjeneste.",
+    "connect": "OpenRouter får at vide, at anmodningerne kommer fra Bragnan, uden personlige data. Du slår dette fra på dets kort, når det er tilknyttet."
   },
   "tasks": {
     "place": "Vis",

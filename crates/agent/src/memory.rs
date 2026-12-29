@@ -669,18 +669,6 @@ async fn try_recall(
     })
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn words_that_announce_an_action() {
-        assert!(consequential("Envoie le devis à Paul"));
-        assert!(consequential("please delete that file"));
-        assert!(!consequential("what did we say about the trip?"));
-    }
-}
-
 // ── Background embedding ────────────────────────────────────────────────────
 
 /// Queue and job kinds of memory work (ingestion, embeddings,).
@@ -929,4 +917,16 @@ pub async fn refile(tx: &mut Tx, scope: Scope, run_id: Uuid, to: Refile) -> Resu
         title,
         created,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn words_that_announce_an_action() {
+        assert!(consequential("Envoie le devis à Paul"));
+        assert!(consequential("please delete that file"));
+        assert!(!consequential("what did we say about the trip?"));
+    }
 }

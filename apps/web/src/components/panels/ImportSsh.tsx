@@ -32,7 +32,7 @@ import {
 import { ApiError } from "@bragnan/sdk";
 import { useOffered } from "@/lib/access";
 import { confirmAction } from "@/lib/confirm";
-import { errorMessage, fieldErrors } from "@/lib/errors";
+import { errorMessage, fieldErrors, saidHere } from "@/lib/errors";
 import { useSure } from "@/lib/useSure";
 import { useUi } from "@/lib/store";
 import { ServiceMark } from "../BrandLogo";
@@ -103,7 +103,10 @@ function useSshError() {
   const tc = useTranslations();
   return (e: unknown) => {
     const code = e instanceof ApiError ? e.fields.find((f) => f.field === "ssh")?.code : undefined;
-    if (code && SSH_ERRORS.has(code)) return t(`errors.${code}`);
+    if (code && SSH_ERRORS.has(code)) {
+      saidHere(e);
+      return t(`errors.${code}`);
+    }
     const fields = fieldErrors(e, tc);
     return Object.values(fields)[0] ?? errorMessage(e, tc);
   };
