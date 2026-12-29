@@ -5975,6 +5975,8 @@ test("scrolling: a menu stays where it is, what it opens starts at its top, and 
   const size = page.viewportSize()!;
   // Short enough for every list to be longer than its room.
   await page.setViewportSize({ width: 1280, height: 560 });
+  // A page that an earlier story scrolled opens where it was left, on purpose (lib/scrollMemory.ts): here, none was opened.
+  await page.evaluate(() => sessionStorage.removeItem("bragnan.scroll"));
   const dialog = page.getByRole("dialog");
   // What a menu and the content under it look like now, from the tab that is chosen.
   const seen = () =>
