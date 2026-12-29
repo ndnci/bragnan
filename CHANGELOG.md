@@ -6,6 +6,13 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Your automations in the morning brief
+- **The morning brief can tell what your other automations find**: one message and one request to pay, instead of one each. A list on its screen takes those
+  that come at the same time, or within one, two or three hours, and a button on the card of each one puts it there or takes it out. At first it takes none.
+  ([Told in the morning brief](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#told-in-the-morning-brief))
+- **Bragnan proposes it** when an automation comes within an hour of the brief. It knows it from the times, without asking a model, and you answer once.
+- **Each automation says how it does**: how many runs of the last 30 days were done, stopped at a limit or failed.
+
 ### Answers and a home screen that can be read
 - **Fixed:** in a window of medium width, a long answer covered half of the lines above it, "Worked for 5 minutes" and "What it shared on the way".
 
