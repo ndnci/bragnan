@@ -1186,6 +1186,11 @@
       "label": "Ponteiro com luz",
       "help": "O próprio ponteiro do Bragnan, com uma luz suave ao redor. Apenas neste dispositivo."
     },
+    "offline": {
+      "label": "Abrir sem ligação",
+      "help": "Este dispositivo guarda a aplicação e uma cópia do que lê: os seus últimos pedidos e as respetivas respostas, tarefas, notificações, calendário e os nomes dos seus ficheiros, durante {$offlineDays} dias. Também abre mais depressa. Nunca o seu cofre, o seu banco, os seus dados de saúde ou os seus pedidos privados. Tudo é eliminado quando termina sessão. Deixe-o desativado num computador que outras pessoas utilizem.",
+      "unable": "Este navegador não consegue abrir o Bragnan sozinho: precisa de um endereço em https e de um navegador recente."
+    },
     "hologram": {
       "label": "Holograma acima da esfera",
       "help": "Enquanto Bragnan trabalha, a esfera projeta o que está a fazer: a pesquisar, a escrever, a enviar… O seu dispositivo desenha isso, não o servidor."
@@ -14951,6 +14956,9 @@
     },
     "kept": "Nada se perde: os seus pedidos continuam de onde pararam, e a mensagem que estava a escrever é mantida.",
     "silent": "Bragnan não responde. Esta página continua a tentar, e a mensagem que estava a escrever é mantida.",
+    "silentKept": "O Bragnan não responde. Esta página continua a tentar e mostra o que este dispositivo guardou em {when}.",
+    "offline": "Sem ligação. O que escreve fica aqui até a ligação voltar.",
+    "offlineKept": "Sem ligação. Pode ver o que este dispositivo guardou em {when}.",
     "renewed": "Bragnan agora está na versão {version}. Termine o que estava a escrever e recarregue a página.",
     "reload": "Recarregar"
   },

@@ -1186,6 +1186,11 @@
       "label": "Cursor luminoso",
       "help": "El cursor de Bragnan, con una luz suave alrededor. Solo en este dispositivo."
     },
+    "offline": {
+      "label": "Abrir sin conexión",
+      "help": "Este dispositivo guarda la app y una copia de lo que lees: tus últimas solicitudes y sus respuestas, tareas, notificaciones, calendario y los nombres de tus archivos, durante {$offlineDays} días. También se abre más rápido. Nunca tu bóveda, tu banco, tus datos de salud ni tus solicitudes privadas. Todo se borra cuando cierras sesión. Déjalo desactivado en un ordenador que usen otras personas.",
+      "unable": "Este navegador no puede abrir Bragnan por sí solo: necesita una dirección en https y un navegador reciente."
+    },
     "hologram": {
       "label": "Holograma sobre la esfera",
       "help": "Mientras Bragnan trabaja, la esfera proyecta lo que está haciendo: buscando, escribiendo, enviando… Tu dispositivo lo dibuja, no el servidor."
@@ -14951,6 +14956,9 @@
     },
     "kept": "No se pierde nada: tus solicitudes continúan donde estaban, y el mensaje que estabas escribiendo se conserva.",
     "silent": "Bragnan no responde. Esta página sigue intentándolo, y el mensaje que estabas escribiendo se conserva.",
+    "silentKept": "Bragnan no responde. Esta página sigue intentándolo y muestra lo que este dispositivo guardó el {when}.",
+    "offline": "Sin conexión. Lo que escribes se queda aquí hasta que vuelva.",
+    "offlineKept": "Sin conexión. Ves lo que este dispositivo guardó el {when}.",
     "renewed": "Bragnan ahora está en la versión {version}. Termina lo que estabas escribiendo y luego recarga la página.",
     "reload": "Recargar"
   },

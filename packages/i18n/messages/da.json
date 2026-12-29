@@ -1186,6 +1186,11 @@
       "label": "Markør med lys",
       "help": "Bragnans egen markør med et blødt lys omkring den. Kun på denne enhed."
     },
+    "offline": {
+      "label": "Åbn uden forbindelse",
+      "help": "Denne enhed gemmer appen og en kopi af det, du læser: dine seneste anmodninger og deres svar, opgaver, notifikationer, kalender og navnene på dine filer, i {$offlineDays} dage. Den åbner også hurtigere. Aldrig din boks, din bank, dine sundhedsdata eller dine private anmodninger. Alt slettes, når du logger ud. Lad den være slået fra på en computer, som andre bruger.",
+      "unable": "Denne browser kan ikke åbne Bragnan af sig selv: den kræver en https-adresse og en nyere browser."
+    },
     "hologram": {
       "label": "Hologram over kuglen",
       "help": "Mens Bragnan arbejder, projicerer kuglen, hvad den laver: søger, skriver, sender… Din enhed tegner det, ikke serveren."
@@ -14951,6 +14956,9 @@
     },
     "kept": "Intet går tabt: dine anmodninger fortsætter, hvor de var, og den besked, du var ved at skrive, bliver gemt.",
     "silent": "Bragnan svarer ikke. Denne side bliver ved med at prøve, og den besked, du var ved at skrive, bliver gemt.",
+    "silentKept": "Bragnan svarer ikke. Denne side bliver ved med at prøve og viser det, denne enhed gemte den {when}.",
+    "offline": "Ingen forbindelse. Det, du skriver, bliver her, indtil forbindelsen er tilbage.",
+    "offlineKept": "Ingen forbindelse. Du ser det, denne enhed gemte den {when}.",
     "renewed": "Bragnan er nu på version {version}. Afslut det, du var ved at skrive, og genindlæs derefter siden.",
     "reload": "Genindlæs"
   },

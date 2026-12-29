@@ -1186,6 +1186,11 @@
       "label": "Aanwijzer met licht",
       "help": "Bragnans eigen aanwijzer, met een zacht licht eromheen. Alleen op dit apparaat."
     },
+    "offline": {
+      "label": "Openen zonder verbinding",
+      "help": "Dit apparaat bewaart de app en een kopie van wat je leest: je nieuwste verzoeken en hun antwoorden, taken, meldingen, agenda en de namen van je bestanden, gedurende {$offlineDays} dagen. Het opent ook sneller. Nooit je kluis, je bankgegevens, je gezondheidsgegevens of je privéverzoeken. Alles wordt gewist wanneer je je afmeldt. Laat het uitgeschakeld staan op een computer die anderen gebruiken.",
+      "unable": "Deze browser kan Bragnan niet zelfstandig openen: er is een https-adres en een recente browser nodig."
+    },
     "hologram": {
       "label": "Hologram boven de bol",
       "help": "Terwijl Bragnan werkt, projecteert de bol wat het doet: zoeken, schrijven, verzenden… Jouw apparaat tekent het, niet de server."
@@ -14951,6 +14956,9 @@
     },
     "kept": "Er gaat niets verloren: je verzoeken gaan verder waar ze waren, en het bericht dat je aan het schrijven was, wordt bewaard.",
     "silent": "Bragnan reageert niet. Deze pagina blijft proberen, en het bericht dat je aan het schrijven was, wordt bewaard.",
+    "silentKept": "Bragnan antwoordt niet. Deze pagina blijft het proberen en toont wat dit apparaat op {when} heeft bewaard.",
+    "offline": "Geen verbinding. Wat je schrijft blijft hier tot de verbinding terug is.",
+    "offlineKept": "Geen verbinding. Je ziet wat dit apparaat op {when} heeft bewaard.",
     "renewed": "Bragnan is nu op versie {version}. Maak af waar je mee bezig was en laad de pagina opnieuw.",
     "reload": "Opnieuw laden"
   },

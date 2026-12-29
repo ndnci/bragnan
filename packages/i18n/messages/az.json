@@ -1186,6 +1186,11 @@
       "label": "İşıqlı göstərici",
       "help": "Bragnanın öz göstəricisi, ətrafında yumşaq işıqla. Yalnız bu cihazda."
     },
+    "offline": {
+      "label": "Bağlantı olmadan açın",
+      "help": "Bu cihaz tətbiqi və oxuduqlarınızın bir nüsxəsini {$offlineDays} gün ərzində saxlayır: son sorğularınız və onların cavabları, tapşırıqlar, bildirişlər, təqvim və fayllarınızın adları. O, həmçinin daha sürətli açılır. Heç vaxt seyfiniz, bankınız, sağlamlıq məlumatınız və ya şəxsi sorğularınız saxlanılmır. Hesabdan çıxdığınızda hər şey silinir. Başqalarının istifadə etdiyi kompüterdə bu funksiyanı söndürülmüş saxlayın.",
+      "unable": "Bu brauzer Bragnan-ı təkbaşına aça bilmir: ona https ünvanı və müasir brauzer lazımdır."
+    },
     "hologram": {
       "label": "Sferanın üstündəki holoqram",
       "help": "Bragnan işləyərkən, sfera nə etdiyini proyeksiya edir: axtarır, yazır, göndərir… Bunu cihazınız çəkir, server yox."
@@ -14951,6 +14956,9 @@
     },
     "kept": "Heç nə itmir: sorğularınız qaldığı yerdən davam edir və yazdığınız mesaj saxlanılır.",
     "silent": "Bragnan cavab vermir. Bu səhifə cəhd etməyə davam edir və yazdığınız mesaj saxlanılır.",
+    "silentKept": "Bragnan cavab vermir. Bu səhifə cəhd etməyə davam edir və bu cihazın {when} tarixində saxladığını göstərir.",
+    "offline": "Bağlantı yoxdur. Yazdıqlarınız bağlantı bərpa olunana qədər burada qalır.",
+    "offlineKept": "Bağlantı yoxdur. Bu cihazın {when} tarixində saxladığını görürsünüz.",
     "renewed": "Bragnan indi {version} versiyasındadır. Yazdığınızı tamamlayın, sonra səhifəni yenidən yükləyin.",
     "reload": "Yenidən yükləyin"
   },

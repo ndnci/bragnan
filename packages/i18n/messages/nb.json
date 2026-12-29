@@ -1186,6 +1186,11 @@
       "label": "Peker med lys",
       "help": "Bragnans egen peker, med et mykt lys rundt. Bare på denne enheten."
     },
+    "offline": {
+      "label": "Åpne uten tilkobling",
+      "help": "Denne enheten beholder appen og en kopi av det du leser: dine siste forespørsler og svarene på dem, oppgaver, varsler, kalender og navnene på filene dine, i {$offlineDays} dager. Den åpnes også raskere. Aldri hvelvet ditt, banken din, helsedataene dine eller dine private forespørsler. Alt slettes når du logger ut. La den være av på en datamaskin som andre bruker.",
+      "unable": "Denne nettleseren kan ikke åpne Bragnan av seg selv: den trenger en https-adresse og en nyere nettleser."
+    },
     "hologram": {
       "label": "Hologram over sfæren",
       "help": "Mens Bragnan jobber, projiserer sfæren hva den gjør: søker, skriver, sender… Enheten din tegner det, ikke serveren."
@@ -14951,6 +14956,9 @@
     },
     "kept": "Ingenting går tapt: forespørslene dine fortsetter der de var, og meldingen du skrev, blir bevart.",
     "silent": "Bragnan svarer ikke. Denne siden fortsetter å prøve, og meldingen du skrev, blir bevart.",
+    "silentKept": "Bragnan svarer ikke. Denne siden prøver fortsatt, og viser det denne enheten beholdt {when}.",
+    "offline": "Ingen tilkobling. Det du skriver, blir her til tilkoblingen er tilbake.",
+    "offlineKept": "Ingen tilkobling. Du ser det denne enheten beholdt {when}.",
     "renewed": "Bragnan er nå på versjon {version}. Fullfør det du skrev, og last deretter siden på nytt.",
     "reload": "Last på nytt"
   },

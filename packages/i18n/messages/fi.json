@@ -1186,6 +1186,11 @@
       "label": "Osoitin valolla",
       "help": "Bragnanin oma osoitin, jossa on pehmeä valo sen ympärillä. Vain tällä laitteella."
     },
+    "offline": {
+      "label": "Avaa ilman yhteyttä",
+      "help": "Tämä laite säilyttää sovelluksen ja kopion lukemastasi: viimeisimmät pyyntösi ja niiden vastaukset, tehtävät, ilmoitukset, kalenterin ja tiedostojesi nimet {$offlineDays} päivän ajan. Se avautuu myös nopeammin. Ei koskaan holviasi, pankkisi, terveystietojasi tai yksityisiä pyyntöjäsi. Kaikki poistetaan, kun kirjaudut ulos. Jätä se pois päältä tietokoneella, jota muut käyttävät.",
+      "unable": "Tämä selain ei voi avata Bragnania itsestään: se tarvitsee https-osoitteen ja tuoreen selaimen."
+    },
     "hologram": {
       "label": "Hologrammi pallon yläpuolella",
       "help": "Kun Bragnan työskentelee, pallo heijastaa, mitä se tekee: etsii, kirjoittaa, lähettää… Laitteesi piirtää sen, ei palvelin."
@@ -14951,6 +14956,9 @@
     },
     "kept": "Mikään ei katoa: pyyntösi jatkuvat siitä, mihin jäivät, ja kirjoittamasi viesti säilyy.",
     "silent": "Bragnan ei vastaa. Tämä sivu yrittää edelleen, ja kirjoittamasi viesti säilyy.",
+    "silentKept": "Bragnan ei vastaa. Tämä sivu yrittää edelleen ja näyttää, mitä tämä laite säilytti {when}.",
+    "offline": "Ei yhteyttä. Kirjoittamasi pysyy täällä, kunnes yhteys palaa.",
+    "offlineKept": "Ei yhteyttä. Näet, mitä tämä laite säilytti {when}.",
     "renewed": "Bragnan on nyt versiossa {version}. Viimeistele kirjoittamasi ja lataa sivu uudelleen.",
     "reload": "Lataa uudelleen"
   },

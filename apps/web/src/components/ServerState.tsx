@@ -73,11 +73,11 @@ export function ServerState() {
           })
         : !online
           ? t("offline")
-      : shown === "silent"
-        ? t("silent")
-        : shown === "renewed" && kept
-          ? t("renewed", { version: state?.version ?? "" })
-          : null;
+          : shown === "silent"
+            ? t("silent")
+            : shown === "renewed" && kept
+              ? t("renewed", { version: state?.version ?? "" })
+              : null;
 
   return (
     <>

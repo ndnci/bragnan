@@ -1186,6 +1186,11 @@
       "label": "Leuchtender Mauszeiger",
       "help": "Bragnans eigener Mauszeiger mit sanftem Licht. Nur auf diesem Gerät."
     },
+    "offline": {
+      "label": "Ohne Verbindung öffnen",
+      "help": "Dieses Gerät speichert die App und eine Kopie dessen, was du liest: deine letzten Anfragen und deren Antworten, Aufgaben, Benachrichtigungen, Kalender und die Namen deiner Dateien, für {$offlineDays} Tage. Die App öffnet sich auch schneller. Niemals deinen Tresor, deine Bank, deine Gesundheitsdaten oder deine privaten Anfragen. Alles wird gelöscht, wenn du dich abmeldest. Lass es auf einem Computer, den andere nutzen, ausgeschaltet.",
+      "unable": "Dieser Browser kann Bragnan nicht von selbst öffnen: Er benötigt eine https-Adresse und einen aktuellen Browser."
+    },
     "hologram": {
       "label": "Hologramm über der Kugel",
       "help": "Während Bragnan arbeitet, projiziert die Kugel, was es gerade tut: suchen, schreiben, senden… Dein Gerät zeichnet es, nicht der Server."
@@ -14951,6 +14956,9 @@
     },
     "kept": "Es geht nichts verloren: deine Anfragen werden dort fortgesetzt, wo sie waren, und die Nachricht, die du geschrieben hast, bleibt erhalten.",
     "silent": "Bragnan antwortet nicht. Diese Seite versucht es weiterhin, und die Nachricht, die du geschrieben hast, bleibt erhalten.",
+    "silentKept": "Bragnan antwortet nicht. Diese Seite versucht es weiter und zeigt, was dieses Gerät am {when} gespeichert hat.",
+    "offline": "Keine Verbindung. Was du schreibst, bleibt hier, bis die Verbindung wieder da ist.",
+    "offlineKept": "Keine Verbindung. Du siehst, was dieses Gerät am {when} gespeichert hat.",
     "renewed": "Bragnan ist jetzt in Version {version}. Beende, was du geschrieben hast, und lade dann die Seite neu.",
     "reload": "Neu laden"
   },

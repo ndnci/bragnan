@@ -1186,6 +1186,11 @@
       "label": "Pekare med ljus",
       "help": "Bragnans egen pekare, med ett mjukt ljus runt sig. Endast på denna enhet."
     },
+    "offline": {
+      "label": "Öppna utan anslutning",
+      "help": "Den här enheten behåller appen och en kopia av det du läser: dina senaste förfrågningar och deras svar, uppgifter, aviseringar, kalender och namnen på dina filer, i {$offlineDays} dagar. Den öppnas också snabbare. Aldrig ditt valv, din bank, dina hälsodata eller dina privata förfrågningar. Allt raderas när du loggar ut. Låt den vara avstängd på en dator som andra använder.",
+      "unable": "Den här webbläsaren kan inte öppna Bragnan på egen hand: den behöver en adress i https och en nyare webbläsare."
+    },
     "hologram": {
       "label": "Hologram ovanför sfären",
       "help": "Medan Bragnan arbetar, projicerar sfären vad den gör: söker, skriver, skickar… Din enhet ritar det, inte servern."
@@ -14951,6 +14956,9 @@
     },
     "kept": "Ingenting går förlorat: dina förfrågningar fortsätter där de var, och meddelandet du skrev sparas.",
     "silent": "Bragnan svarar inte. Den här sidan fortsätter att försöka, och meddelandet du skrev sparas.",
+    "silentKept": "Bragnan svarar inte. Den här sidan fortsätter att försöka och visar det som den här enheten behöll {when}.",
+    "offline": "Ingen anslutning. Det du skriver stannar här tills anslutningen är tillbaka.",
+    "offlineKept": "Ingen anslutning. Du ser det som den här enheten behöll {when}.",
     "renewed": "Bragnan är nu på version {version}. Avsluta det du skrev och ladda sedan om sidan.",
     "reload": "Ladda om"
   },
