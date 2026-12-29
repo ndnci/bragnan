@@ -190,6 +190,17 @@
     "find": "MAX_DOCUMENT: usize = "
   },
   "apiOperations": { "value": 5000, "file": "crates/apis/src/lib.rs", "find": "MAX_OPERATIONS: usize = " },
+  "browserFilesGb": {
+    "value": 1,
+    "per": 1073741824,
+    "file": "crates/api/src/routes/browser_files.rs",
+    "find": "MAX_BYTES: u64 = "
+  },
+  "browserFilesAtOnce": {
+    "value": 20,
+    "file": "crates/api/src/routes/browser_files.rs",
+    "find": "MAX_AT_ONCE: usize = "
+  },
   "browserSiteDays": {
     "value": 90,
     "file": "crates/agent/src/browser_sites.rs",

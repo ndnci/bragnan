@@ -1,6 +1,8 @@
 import { expect, it } from "vitest";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import contract from "../../../contracts/features.json";
+import { wordsOf } from "./features";
 import { locales } from "./index";
 import { withLimits } from "./limits";
 
@@ -61,9 +63,11 @@ interface Web {
   settings: {
     timezone: string;
     deviceZone: Texts;
-    tabs: { permissions: string; notifications: string; import: string };
+    tabs: { permissions: string; notifications: string; import: string; offered: string };
     layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string } };
   };
+  offered: Texts;
+  features: Texts & { groups: Texts };
   thinking: Texts;
   urgent: Texts;
   advice: Texts;
@@ -88,6 +92,10 @@ interface Web {
 
 /** These keys of a part of the catalog. */
 const only = (texts: Texts, keys: string) => Object.fromEntries(keys.split(" ").map((k) => [k, texts[k]]));
+
+/** The text at a path from the root of a catalog. */
+const at = (texts: unknown, path: string) =>
+  path.split(".").reduce<unknown>((o, key) => (o as Texts | undefined)?.[key], texts);
 
 /**
  * The texts of the web app that the phone app says too: the names of the tools and of their subjects,
@@ -178,6 +186,20 @@ function shared() {
               web.requestLimits,
               "title help amount amountIn amountHelp noBudget invalidAmount time timeHelp noTime save chip",
             ),
+            features: {
+              ...only(
+                web.offered,
+                "title intro on off hidden asked askedOff hide show ask askInfo askOff askOffInfo why whyOff whyHelp send sent sentOff turnOn turnOnInfo",
+              ),
+              tab: web.settings.tabs.offered,
+              ...only(web.features, "search none groups"),
+              names: Object.fromEntries(
+                contract.features.map(({ id }) => {
+                  const { name, about } = wordsOf(id);
+                  return [id, { name: at(web, name), about: at(web, about) }];
+                }),
+              ),
+            },
             thinking: web.thinking,
             urgent: only(web.urgent, "title hint remove mark unmark"),
             advice: only(web.advice, "title think compare research check automate urgent"),

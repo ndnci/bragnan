@@ -14898,6 +14898,99 @@
         }
       }
     },
+    "/api/v1/features": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Everything Bragnan can do here, on or off, for anybody who is signed in.",
+        "operationId": "listFeatures",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferedFeature"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/features/{id}/ask": {
+      "post": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Asks those whose role covers it to turn a feature on, or off when it is on: they are notified, and the person is told\nof the answer. 409 for what is on and is only turned off on a screen of its own.",
+        "operationId": "askForFeature",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeatureWish"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferedFeature"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files": {
       "get": {
         "tags": [
@@ -28441,7 +28534,7 @@
         "tags": [
           "runs"
         ],
-        "summary": "Looks for past requests with the assistant: a request of its own, private, that can only search and whose\nanswer is a list, one line per request: `- [title](/requests/ID): why it fits`. Follow it, stop it and\npay for it as for any other; it is in no list, and deleted like private requests are.",
+        "summary": "Looks for past requests with the assistant: a request of its own, private, that can only search and whose\nanswer is a list, one line per request: `- [title](/requests/ID): why it fits`. With `everywhere`, each line gives\nthe address of a screen of the app, or of something the person has in it. Follow it, stop it and\npay for it as for any other; it is in no list, and deleted like private requests are.",
         "operationId": "findRequests",
         "requestBody": {
           "content": {
@@ -28992,12 +29085,319 @@
         }
       }
     },
+    "/api/v1/runs/{id}/browser/files": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Sends a file from the person's device to the browser they drive, as the raw body. The page gets it with\n`giveRunBrowserFiles`.",
+        "operationId": "sendRunBrowserFile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "The name the page sees.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Its size in bytes.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserFile"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/browser/files/drop": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Leaves the page without an answer, and takes back what was sent for it.",
+        "operationId": "dropRunBrowserFiles",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DropBrowserFiles"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/browser/files/give": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Answers the page that asks for files with those that were sent.",
+        "operationId": "giveRunBrowserFiles",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GiveBrowserFiles"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserInputResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/browser/files/stored": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Sends a file of the person's Files to the browser they drive.",
+        "operationId": "sendRunBrowserStoredFile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoredBrowserFile"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowserFile"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/browser/frames": {
       "get": {
         "tags": [
           "runs"
         ],
-        "summary": "Pictures of the page as Server-Sent Events: `frame` (a JPEG in Base64 with the page's address\nand title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`) and\n`end` when the browser is gone.",
+        "summary": "Pictures of the page as Server-Sent Events: `frame` (a JPEG in Base64 with the page's address\nand title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`), `files` (what the page\nasks files for while the person drives it, or `null` once it no longer does) and `end` when the browser is gone.",
         "operationId": "streamRunBrowser",
         "parameters": [
           {
@@ -45775,6 +46175,18 @@
           "inbox"
         ]
       },
+      "BrowserFile": {
+        "type": "object",
+        "required": [
+          "ref"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "What it is called until it is given to the page."
+          }
+        }
+      },
       "BrowserInput": {
         "type": "object",
         "description": "What the person does on the page: a click, a wheel turn, a key or text, at the coordinates of\nthe picture (CSS pixels of the page's viewport).",
@@ -45816,8 +46228,8 @@
               "string",
               "null"
             ],
-            "description": "Text typed as is (at most 1000 characters).",
-            "maxLength": 1000
+            "description": "Text typed or pasted as is (at most 20,000 characters).",
+            "maxLength": 20000
           },
           "x": {
             "type": [
@@ -50518,6 +50930,27 @@
           }
         }
       },
+      "DropBrowserFiles": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The question of the page that gets no answer.",
+            "minimum": 0
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20
+          }
+        }
+      },
       "DuplicatePair": {
         "type": "object",
         "required": [
@@ -51272,7 +51705,8 @@
           "no_sandbox",
           "not_offered",
           "server",
-          "role"
+          "role",
+          "in_use"
         ]
       },
       "FeatureRequest": {
@@ -51308,6 +51742,15 @@
           },
           "user_name": {
             "type": "string"
+          }
+        }
+      },
+      "FeatureWish": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "What it is for, at most 500 characters."
           }
         }
       },
@@ -52226,9 +52669,13 @@
           "question"
         ],
         "properties": {
+          "everywhere": {
+            "type": "boolean",
+            "description": "Look in all of Bragnan, not only among the past requests: its screens and settings, tasks, files, tables,\nautomations, memory."
+          },
           "question": {
             "type": "string",
-            "description": "What the person remembers of the request, in their own words.",
+            "description": "What the person looks for, in their own words.",
             "maxLength": 2000
           }
         }
@@ -52806,6 +53253,28 @@
           },
           "ok": {
             "type": "boolean"
+          }
+        }
+      },
+      "GiveBrowserFiles": {
+        "type": "object",
+        "required": [
+          "id",
+          "refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The question of the page they answer, from the `files` event of the pictures.",
+            "minimum": 0
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20
           }
         }
       },
@@ -61024,6 +61493,56 @@
           }
         }
       },
+      "OfferedFeature": {
+        "type": "object",
+        "description": "A feature as everybody sees it (ADR-0238): what this instance offers, and what it could.",
+        "required": [
+          "id",
+          "group",
+          "on",
+          "sensitive",
+          "experimental",
+          "menus",
+          "askable"
+        ],
+        "properties": {
+          "askable": {
+            "type": "boolean",
+            "description": "Whether the person can ask the administrators to change it: to turn it on, or off when it is on."
+          },
+          "asked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the person asked the administrators to change it, while nobody answered."
+          },
+          "experimental": {
+            "type": "boolean",
+            "description": "It could not be tried for real by those who made it."
+          },
+          "group": {
+            "type": "string",
+            "description": "The part of the list it is in."
+          },
+          "id": {
+            "type": "string",
+            "description": "One of `contracts/features.json`."
+          },
+          "menus": {
+            "type": "boolean",
+            "description": "It has screens in the person's menus, which they may hide (`preferences.hidden_features`)."
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "sensitive": {
+            "type": "boolean",
+            "description": "It opens a way in, or lets something out."
+          }
+        }
+      },
       "OidcLinkRequest": {
         "type": "object",
         "required": [
@@ -63263,7 +63782,8 @@
           "health_online",
           "timezone_guessed",
           "timezone_kept",
-          "header"
+          "header",
+          "hidden_features"
         ],
         "properties": {
           "advice": {
@@ -63338,6 +63858,13 @@
           "helpers_talk": {
             "type": "boolean",
             "description": "The helpers of one request tell each other what they find."
+          },
+          "hidden_features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The features whose screens are out of this person's own menus: ids of `GET /features`."
           },
           "hidden_words": {
             "type": "array",
@@ -70703,6 +71230,19 @@
           }
         }
       },
+      "StoredBrowserFile": {
+        "type": "object",
+        "required": [
+          "file_id"
+        ],
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A file of the person's Files."
+          }
+        }
+      },
       "Subject": {
         "type": "object",
         "required": [
@@ -74772,6 +75312,16 @@
               "boolean",
               "null"
             ]
+          },
+          "hidden_features": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The features whose screens are out of this person's own menus."
           },
           "hidden_words": {
             "type": [

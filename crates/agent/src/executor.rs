@@ -74,6 +74,7 @@ use crate::protocol::{EventType, RunStatus, StepKind, StepStatus};
 use crate::providers::ProviderRow;
 use crate::release_notes::Wanted;
 use crate::reliability::{self, Reliability, Verdict};
+use crate::requests::Finding;
 use crate::runs::{self, Outcome, Run, RunJob, Unanswered};
 use crate::sandbox_features as features;
 use crate::script_grants;
@@ -274,7 +275,7 @@ struct PromptContext {
     skills: crate::skills::Index,
     /// How the request is private, if it is (ADR-0118).
     private: Option<Private>,
-    /// What it is for, when it is made for one thing alone: finding past requests (ADR-0119), or an arrangement of
+    /// What it is for, when it is made for one thing alone: finding something (ADR-0119, ADR-0238), or an arrangement of
     /// the home screen (ADR-0156).
     guide: Option<String>,
     /// It is about a shared space, before a group (ADR-0221).
@@ -475,7 +476,6 @@ async fn load_context(
     }
     let guide = match run.purpose.as_deref() {
         _ if in_space.is_some() => in_space,
-        Some(crate::requests::FIND) => Some(crate::requests::FINDING.to_owned()),
         Some(crate::moving::MOVING) => moving,
         _ if run.compared => Some(crate::compare::GUIDE.to_owned()),
         _ if run.interprets.is_some() => Languages::of(run.interprets.as_deref()).map(Languages::guide),
@@ -484,6 +484,7 @@ async fn load_context(
         _ if run.handed_by.is_some() => Some(together::HANDED.to_owned()),
         other => Screen::of(other)
             .map(Screen::guide)
+            .or_else(|| Some(Finding::of(other)?.guide().to_owned()))
             .or_else(|| Some(Wanted::of(other)?.guide(&locale)))
             .or_else(|| automation.map(crate::about_automation::guide)),
     };
@@ -1362,10 +1363,11 @@ async fn work(
     let private = run.private.as_deref().and_then(Private::parse);
     // The only tools of a request made for one thing.
     let alone: Option<&[&str]> = match run.purpose.as_deref() {
-        Some(crate::requests::FIND) => Some(&crate::requests::FINDING_TOOLS),
         _ if run.interprets.is_some() => Some(&[]),
         Some(crate::moving::MOVING) => Some(&crate::moving::TOOLS),
-        other => (Screen::of(other).is_some() || Wanted::of(other).is_some()).then_some([].as_slice()),
+        other => Finding::of(other).map(Finding::tools).or_else(|| {
+            (Screen::of(other).is_some() || Wanted::of(other).is_some()).then_some([].as_slice())
+        }),
     };
     let introducing = run.purpose.as_deref() == Some(crate::introduction::INTRODUCTION);
     let moving = run.purpose.as_deref() == Some(crate::moving::MOVING);

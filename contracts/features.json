@@ -1,5 +1,5 @@
 {
-  "about": "What can be turned on or off on an instance (ADR-0157), in the order people read it. `name` and `about` are what the terminal and the installer show, in English; the web app has them in every language, and a test compares the names. Read by crates/core/src/features.rs, the web app and, compared by a test, the installer. `switch` says what turns it on: `own` (the setting `feature_<id>`, with its `default`), `setting` (another setting that is on or off), `sandbox` (a switch of the code sandbox), or `elsewhere` (it is set up, on the screen of `section`). `sensitive`: it opens a way in or lets something out, and it is accepted on its screen only. `experimental`: it could not be tried for real by those who made it. `tools`: what the assistant has only while it is on.",
+  "about": "What can be turned on or off on an instance (ADR-0157), in the order people read it. `name` and `about` are what the terminal and the installer show, in English; the web app has them in every language, and a test compares the names. Read by crates/core/src/features.rs, the web app and, compared by a test, the installer. `switch` says what turns it on: `own` (the setting `feature_<id>`, with its `default`), `setting` (another setting that is on or off), `sandbox` (a switch of the code sandbox), or `elsewhere` (it is set up, on the screen of `section`). `sensitive`: it opens a way in or lets something out, and it is accepted on its screen only. `experimental`: it could not be tried for real by those who made it. `tools`: what the assistant has only while it is on. `paths`: the addresses of the API where nothing is added or changed while it is off; reading and removing always work (ADR-0238). `menus`: it has screens in the menus of each person, who may hide them.",
   "features": [
     {
       "id": "web_search",
@@ -105,6 +105,17 @@
       "section": "features"
     },
     {
+      "id": "chats",
+      "name": "Chat apps",
+      "about": "People talk to Bragnan from WhatsApp, Telegram, Discord and others, and are told things there",
+      "group": "share",
+      "switch": "own",
+      "default": true,
+      "section": "chatApps",
+      "menus": true,
+      "paths": ["/chats"]
+    },
+    {
       "id": "public_apps",
       "name": "Putting an app on the web",
       "about": "The page of an app gets an address anyone can open without an account, with a password if wanted",
@@ -132,6 +143,7 @@
       "switch": "own",
       "default": true,
       "section": "features",
+      "menus": true,
       "tools": ["set_morning_brief"]
     },
     {
@@ -169,6 +181,7 @@
       "switch": "own",
       "default": true,
       "section": "features",
+      "menus": true,
       "tools": ["find_contact"]
     },
     {
@@ -181,6 +194,7 @@
       "sensitive": true,
       "experimental": true,
       "section": "features",
+      "menus": true,
       "tools": ["read_bank"]
     },
     {
@@ -193,7 +207,20 @@
       "sensitive": true,
       "experimental": true,
       "section": "features",
+      "menus": true,
       "tools": ["read_health"]
+    },
+    {
+      "id": "drives",
+      "name": "Online storage",
+      "about": "People connect their Google Drive, OneDrive, Dropbox and others, and Bragnan finds files there",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "menus": true,
+      "tools": ["drive_list", "drive_read", "drive_search", "drive_write", "drive_delete"],
+      "paths": ["/drives"]
     },
     {
       "id": "edit_messages",
@@ -296,6 +323,7 @@
       "switch": "own",
       "default": true,
       "section": "features",
+      "menus": true,
       "tools": ["list_tables", "find_rows", "save_rows", "delete_rows", "change_table"]
     },
     {
@@ -373,7 +401,8 @@
       "group": "voice",
       "switch": "own",
       "default": true,
-      "section": "features"
+      "section": "features",
+      "menus": true
     },
     {
       "id": "live_talk",
@@ -442,6 +471,36 @@
       "tools": ["my_browser_read", "my_browser_act"]
     },
     {
+      "id": "computers",
+      "name": "My computers",
+      "about": "Bragnan reads files, changes them and starts programs on the computers people connect, asking them first",
+      "group": "web",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "menus": true,
+      "tools": [
+        "computer_list",
+        "computer_files",
+        "computer_change",
+        "computer_run",
+        "computer_look",
+        "computer_act"
+      ],
+      "paths": ["/computers"]
+    },
+    {
+      "id": "ways_out",
+      "name": "Ways out",
+      "about": "Bragnan reaches the internet from another address: a VPN, a home, a proxy",
+      "group": "web",
+      "switch": "own",
+      "default": false,
+      "section": "sharedWaysOut",
+      "menus": true,
+      "paths": ["/ways-out"]
+    },
+    {
       "id": "coding_agents",
       "name": "Coding agents on people's computers",
       "about": "Bragnan gives work to Claude Code, Codex and others that people installed on their own computer",
@@ -464,6 +523,57 @@
       "section": "features"
     },
     {
+      "id": "local_models",
+      "name": "Models on this server",
+      "about": "Models run on the server itself, without any service on the internet",
+      "group": "work",
+      "switch": "own",
+      "default": false,
+      "section": "localModels",
+      "paths": ["/admin/local-models"]
+    },
+    {
+      "id": "science_kits",
+      "name": "Science kits",
+      "about": "Software for calculation, statistics, chemistry, maps and more, ready in the workshop",
+      "group": "work",
+      "switch": "own",
+      "default": false,
+      "section": "kits",
+      "paths": ["/admin/kits"]
+    },
+    {
+      "id": "training",
+      "name": "Training",
+      "about": "People train small models of their own on a table, or teach one a task",
+      "group": "work",
+      "switch": "own",
+      "default": false,
+      "section": "features",
+      "menus": true,
+      "tools": ["train_model", "ask_trained_model", "trainings", "teach_model", "train_robot"],
+      "paths": ["/trainings"]
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "about": "Bragnan reads code repositories, and proposes changes there",
+      "group": "work",
+      "switch": "own",
+      "default": false,
+      "section": "githubApp",
+      "menus": true,
+      "tools": [
+        "github_repos",
+        "github_search",
+        "github_read",
+        "github_commit",
+        "github_pull_request",
+        "github_comment"
+      ],
+      "paths": ["/github"]
+    },
+    {
       "id": "outside_agents",
       "name": "Agents outside Bragnan",
       "about": "People add agents that run elsewhere and speak A2A, and Bragnan asks them things or gives them work",
@@ -472,6 +582,37 @@
       "default": false,
       "sensitive": true,
       "section": "features"
+    },
+    {
+      "id": "virtual_cards",
+      "name": "Virtual cards",
+      "about": "Bragnan makes a card with a limit for one payment, that the person approves",
+      "group": "access",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "features",
+      "tools": ["card_issue"],
+      "paths": ["/card-issuers"]
+    },
+    {
+      "id": "single_sign_on",
+      "name": "Single sign-on",
+      "about": "People sign in with the account of their company or school",
+      "group": "access",
+      "switch": "own",
+      "default": false,
+      "section": "signOn"
+    },
+    {
+      "id": "custom_roles",
+      "name": "Roles of your own",
+      "about": "Roles besides the six that come with Bragnan, with the rights you choose",
+      "group": "access",
+      "switch": "own",
+      "default": false,
+      "section": "roles",
+      "paths": ["/admin/roles"]
     },
     {
       "id": "your_phone",

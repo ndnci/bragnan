@@ -195,7 +195,16 @@ pub(super) async fn keep(
             covered
         }
     };
-    let kept = proposals::propose(&ctx.db, ctx.scope, ctx.run_id, thing, wanted, reason, ctx.outside).await?;
+    let kept = proposals::propose(
+        &ctx.db,
+        ctx.scope,
+        Some(ctx.run_id),
+        thing,
+        wanted,
+        reason,
+        ctx.outside,
+    )
+    .await?;
     let Some(kept) = kept else {
         return Err(ToolError::Failed(
             "The person already sent this to their administrators, who have not answered yet. Tell them so \

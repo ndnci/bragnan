@@ -30,7 +30,7 @@ type GroupRole = Schemas["GroupRole"];
 type Role = Schemas["Role"];
 
 /**
- * Administration → Members (ADR-0208): the roles that the groups of a company give, and the key with which its
+ * Administration → Members → Company directory (ADR-0208): the roles that the groups of a company give, and the key with which its
  * directory keeps the accounts here.
  */
 export function CompanyDirectory() {

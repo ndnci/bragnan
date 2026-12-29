@@ -362,7 +362,11 @@
       "waysOut": "Internetudgange",
       "sharedWaysOut": "Internetudgange",
       "support": "Support",
-      "brief": "Morgenbriefing"
+      "brief": "Morgenbriefing",
+      "home": "Startskærm",
+      "offered": "Funktioner",
+      "overview": "Oversigt",
+      "directory": "Virksomhedsfortegnelse"
     },
     "appearance": "Udseende",
     "theme": "Tema",
@@ -975,7 +979,8 @@
     "sections": {
       "all": "Alle sektioner",
       "search": "Søg efter en indstilling",
-      "none": "Ingen indstilling matcher."
+      "none": "Ingen indstilling matcher.",
+      "trail": "Hvor du er"
     },
     "sandbox": {
       "title": "Kodesandkasse",
@@ -1164,8 +1169,10 @@
       "accounts": "Personer og regler",
       "intelligence": "Intelligens",
       "integrations": "Integrationer",
-      "addresses": "Domæner og e-mail",
-      "server": "Server"
+      "server": "Server",
+      "data": "Dine data",
+      "help": "Hjælp",
+      "rules": "Regler"
     },
     "scope": {
       "account": {
@@ -1491,6 +1498,30 @@
     "stepsOpen": {
       "label": "Trin over svarene",
       "help": "Hvad Bragnan gjorde for en forespørgsel forbliver udfoldet øverst i svaret, når det er færdigt."
+    },
+    "pages": {
+      "profile": "Profil og startskærm",
+      "security": "Sikkerhed og enheder",
+      "models": "Modeller og stemme",
+      "workshop": "Værksted og træning",
+      "mine": "Mine konti",
+      "notifications": "Chats og notifikationer",
+      "apis": "API'er og andre apps",
+      "storage": "Lager og onlinelagring",
+      "import": "Import og sikkerhedskopier",
+      "members": "Medlemmer og roller",
+      "limits": "Alle grænser",
+      "intelligence": "Modeller og hukommelse",
+      "apps": "Apps og kits",
+      "services": "Tjenester og chatapps",
+      "domains": "Domæner og e-mail",
+      "server": "Server og netværk"
+    },
+    "off": {
+      "title": "{name} er slået fra her",
+      "body": "Denne Bragnan kan gøre det, men ingen har slået det til. Du kan anmode om det under Funktioner og fortælle, hvorfor du har brug for det.",
+      "admin": "Ingen har slået det til endnu på denne Bragnan. Du kan gøre det under Funktioner.",
+      "open": "Åbn Funktioner"
     }
   },
   "subscription": {
@@ -1917,7 +1948,12 @@
       "not_statement": "Denne fil er ikke et bankkontoudtog, som Bragnan kan læse.",
       "no_lines": "Ingen linje blev forstået i denne fil.",
       "no_key": "Nøglen kan ikke længere læses fra boksen.",
-      "empty_key": "Dette element indeholder ingen nøgle."
+      "empty_key": "Dette element indeholder ingen nøgle.",
+      "browser_not_driven": "Du har ikke længere kontrol over siden. Tag kontrollen igen, og prøv så igen.",
+      "browser_file": "Denne fil er tom, eller kom ikke helt frem. Vælg den igen.",
+      "browser_too_large": "De filer, der gives til én browser, fylder højst {$browserFilesGb} GB tilsammen.",
+      "browser_no_room": "Denne server har ikke mere plads til denne fil. Frigør noget plads, og prøv så igen.",
+      "browser_over": "Siden beder ikke længere om en fil. Tryk på dens knap igen."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -5543,7 +5579,16 @@
       "account": "Min Bragnan",
       "admin": "Administration"
     },
-    "topic": "Emne: {title}"
+    "topic": "Emne: {title}",
+    "ask": {
+      "label": "Søg med Bragnan",
+      "words": "Søg efter “{words}” med Bragnan",
+      "about": "Ved du ikke, hvad det hedder? Sig det med dine egne ord, for eksempel “ingen beskeder om natten”. Bragnan leder i skærmene, indstillingerne og det, du har her. Den bruger din model, som ved enhver anden anmodning.",
+      "off": "Der er endnu ikke tilknyttet nogen model, så Bragnan kan ikke søge for dig. Resultaterne ovenfor behøver ingen.",
+      "found": "Fundet af Bragnan",
+      "working": "Bragnan leder overalt…",
+      "none": "Bragnan fandt intet, der passer."
+    }
   },
   "activity": {
     "search": "Søg efter kørsler",
@@ -9591,9 +9636,29 @@
     "surface": "Webside: klik på billedet, skriv med tastaturet",
     "picture": "Billede af siden “{title}”",
     "type": "Skriv på siden",
-    "typeHint": "Går til det valgte felt på siden. Skjules mens du skriver.",
+    "typeHint": "Går til det felt, der er valgt på siden. Skjules, mens du skriver. Du kan også indsætte direkte på selve siden.",
     "send": "Send",
-    "privacy": "Det, du skriver, sendes kun til siden og gemmes ikke. Adgangskoder forbliver skjult for din assistent."
+    "privacy": "Det, du skriver, sendes kun til siden og gemmes ikke. Adgangskoder forbliver skjult for din assistent.",
+    "files": {
+      "asks": "{site} beder om {multiple, select, true {filer} other {en fil}}",
+      "where": "Det, du vælger, går til {site} og ingen andre steder.",
+      "device": "Vælg på denne enhed",
+      "deviceHint": "Du kan også trække eller indsætte {multiple, select, true {filer} other {en fil}} på siden.",
+      "stored": "Eller fra dine Filer",
+      "storedPlaceholder": "Søg i dine Filer",
+      "none": "Ingen fil har dette navn.",
+      "give": "Giv til siden",
+      "cancel": "Giv intet",
+      "sending": "Sender {name}…",
+      "progress": "{percent} sendt",
+      "given": "Givet til {site}. Tjek på siden, at den er der.",
+      "limits": "Højst {$browserFilesGb} GB og {$browserFilesAtOnce} filer ad gangen.",
+      "one": "Siden tager én fil ad gangen.",
+      "tooMany": "Højst {$browserFilesAtOnce} filer ad gangen.",
+      "empty": "En af disse er tom, eller er en mappe. Vælg filer.",
+      "folder": "Denne side vil have en hel mappe, som ikke kan gives her. Se på siden efter en måde at vælge filer i stedet.",
+      "notAsked": "Siden beder ikke om en fil endnu. Tryk på dens knap for at tilføje en fil først."
+    }
   },
   "sight": {
     "title": "Hvad din assistent så af din skærm",
@@ -11584,7 +11649,22 @@
     "roleGiven": "{name} har nu rollen {role}.",
     "sameRole": "Vælg en anden rolle først.",
     "notYourRole": "Du kan ikke ændre din egen rolle.",
-    "aboveYou": "Denne person kan gøre mere end dig: en med samme rolle eller en højere skal gøre det."
+    "aboveYou": "Denne person kan gøre mere end dig: en med samme rolle eller en højere skal gøre det.",
+    "overview": {
+      "title": "Det, du har tilknyttet",
+      "intro": "Bragnan bruger kun det, du tilknytter her, og ingen andre ser det. Vælg en kontotype for at tilføje en, ændre den eller fjerne den.",
+      "count": "{count, plural, one {# tilknyttet} other {# tilknyttet}}",
+      "about": {
+        "email": "Læs, sorter og skriv dine beskeder",
+        "addresses": "Egne e-mailadresser her",
+        "calendars": "Se og planlæg dine begivenheder",
+        "contacts": "Find adressen på en person",
+        "github": "Læs og ændr kode",
+        "bank": "Læs dine saldi og betalinger",
+        "healthData": "Skridt, søvn, puls og mere",
+        "connections": "Hvert login hos en anden tjeneste, som Bragnan gemmer"
+      }
+    }
   },
   "directory": {
     "title": "Virksomhedskatalog",
@@ -14276,6 +14356,72 @@
         "value_on": "Til: folk kan tilføje agenter udenfor",
         "value_off": "Fra: ingen kan tilføje en, og dem, der er tilføjet før, bruges ikke"
       },
+      "feature_computers": {
+        "name": "Mine computere",
+        "about": "Folk tilknytter deres egne computere, og Bragnan læser filer der, ændrer dem og starter programmer efter at have spurgt dem. Når det er slået fra, tilgås ingen computer.",
+        "value_on": "Til: folk må tilknytte deres computere",
+        "value_off": "Fra: ingen computer er tilknyttet eller tilgås"
+      },
+      "feature_chats": {
+        "name": "Chatapps",
+        "about": "Folk taler med Bragnan fra WhatsApp, Telegram, Discord og andre, når du har sat disse apps op, og får ting at vide der. Slået fra: ingen får svar der.",
+        "value_on": "Til: folk kan tale med Bragnan fra en chatapp",
+        "value_off": "Fra: intet læses eller sendes i en chatapp"
+      },
+      "feature_drives": {
+        "name": "Onlinelagring",
+        "about": "Folk tilknytter deres Google Drive, OneDrive, Dropbox og andre, og Bragnan finder, læser og lægger filer der. Hver person tilknytter sin egen.",
+        "value_on": "Til: folk kan tilknytte deres onlinelagring",
+        "value_off": "Fra: ingen onlinelagring tilknyttes eller læses"
+      },
+      "feature_ways_out": {
+        "name": "Udveje",
+        "about": "Bragnan når nogle websteder fra en anden adresse end serverens: en VPN, en proxy eller et hjem. Nyttigt, når websteder afviser servere.",
+        "value_on": "Til: folk kan tilføje deres egne udveje",
+        "value_off": "Fra: alt går ud fra serverens adresse"
+      },
+      "feature_local_models": {
+        "name": "Modeller på denne server",
+        "about": "Modeller kører på din egen hardware: det, folk skriver, forlader det aldrig. Det kræver hukommelse og en del af serveren til installation.",
+        "value_on": "Til: deres skærm er i Administration",
+        "value_off": "Fra: kun modeller fra onlinetjenester bruges"
+      },
+      "feature_science_kits": {
+        "name": "Videnskabspakker",
+        "about": "Software til beregning, statistik, kemi, kort og mere, klar i alles værksted. Hver pakke tager plads på disken.",
+        "value_on": "Til: pakker kan installeres",
+        "value_off": "Fra: ingen pakke tilbydes"
+      },
+      "feature_training": {
+        "name": "Træning",
+        "about": "Folk træner små modeller af deres egne, på en tabel for at forudsige et tal, eller på eksempler for at lære en opgave. Det kræver meget af serveren.",
+        "value_on": "Til: folk kan træne modeller",
+        "value_off": "Fra: ingen træner en model"
+      },
+      "feature_github": {
+        "name": "GitHub",
+        "about": "Bragnan læser de kodelagre, folk tillader, kommenterer dem og foreslår ændringer, som de skal godkende.",
+        "value_on": "Til: folk kan tilknytte GitHub",
+        "value_off": "Fra: GitHub er ikke tilknyttet"
+      },
+      "feature_virtual_cards": {
+        "name": "Virtuelle kort",
+        "about": "Til en betaling laver Bragnan et kort med en grænse hos den bank eller tjeneste, en person har tilknyttet. Personen godkender hvert enkelt.",
+        "value_on": "Til: folk kan tilknytte en korttjeneste",
+        "value_off": "Fra: der laves intet kort"
+      },
+      "feature_single_sign_on": {
+        "name": "Single sign-on",
+        "about": "Folk logger ind med deres virksomheds eller skoles konto i stedet for en adgangskode, der opbevares her. Du tilknytter den tjeneste, der kender dem.",
+        "value_on": "Til: dens skærm er i Administration",
+        "value_off": "Fra: folk logger ind med deres adgangskode eller en adgangsnøgle"
+      },
+      "feature_custom_roles": {
+        "name": "Egne roller",
+        "about": "Seks roller følger med Bragnan, fra ejer til gæst. Med dette laver du andre og vælger, hvad hver enkelt må.",
+        "value_on": "Til: du kan lave roller",
+        "value_off": "Fra: kun de roller, der følger med Bragnan, tildeles"
+      },
       "feature_self_check": {
         "name": "Tjek før det svarer",
         "about": "Folk kan bede Bragnan om at gennemgå sit svar punkt for punkt i forhold til det, de bad om, og rette det, før de ser det. Bragnan foreslår det selv, når en anmodning har mange betingelser. Hvert tjek bruger modellen igen, højst {$answerCorrections} rettelser.",
@@ -14723,7 +14869,8 @@
       "no_sandbox": "Det har brug for kodesandkassen, som denne server endnu ikke har.",
       "not_offered": "Kodesandkassen på denne server tilbyder det endnu ikke.",
       "server": "Den, der kører denne server, bestemmer det.",
-      "role": "Din rolle tillader dig ikke at ændre det."
+      "role": "Din rolle tillader dig ikke at ændre det.",
+      "in_use": "Noget bruger det nu og ville holde op med at virke. Fjern det først på dets egen skærm, og slå det derefter fra."
     },
     "voice": {
       "name": "Tale på denne server",
@@ -14732,6 +14879,19 @@
     "openai_api": {
       "how": "I programmet skal du vælge en “OpenAI-kompatibel” tjeneste, og derefter angive denne adresse, modellen {model} og et API-token.",
       "token": "Opret et API-token"
+    },
+    "wishes": {
+      "title": "Folk har bedt om dette",
+      "intro": "Dit svar går til alle, der har bedt om det. Det, du accepterer, ændrer sig for alle her.",
+      "someone": "Nogen",
+      "accept": "Slå til for alle",
+      "acceptInfo": "Det vises straks i alles menuer, og de, der har bedt om det, får besked.",
+      "decline": "Afvis",
+      "declineInfo": "Intet ændres, og de, der har bedt om det, får besked. De kan spørge igen senere.",
+      "declined": "Afvist: {name}. De, der har bedt om det, får besked.",
+      "setUpInfo": "Det har ingen kontakt: det sættes op på dets egen skærm, som åbnes her.",
+      "acceptOff": "Slå fra for alle",
+      "acceptOffInfo": "Slår det fra for alle nu og fortæller dem, der spurgte. Det, folk har lavet med det, bevares."
     }
   },
   "kits": {
@@ -16030,6 +16190,40 @@
       "other": "Anden træning"
     }
   },
+  "offered": {
+    "title": "Hvad Bragnan kan gøre for dig",
+    "intro": "Alt, hvad denne Bragnan tilbyder, og hvad den kunne. Skjul det, du ikke bruger, og bed om det, der er slået fra.",
+    "introAdmin": "Alt, hvad denne Bragnan tilbyder, og hvad den kunne. Skjul det, du ikke bruger: det ændrer kun dine egne menuer.",
+    "switches": "Slå til eller fra for alle",
+    "switchesInfo": "Åbner Administration, hvor hver funktion har sin kontakt. Det, der ændres der, gælder for alle.",
+    "on": "Til",
+    "onInfo": "Du kan bruge det nu.",
+    "off": "Fra",
+    "offInfo": "Ingen kan bruge det her, før en administrator slår det til.",
+    "hidden": "Skjult for dig",
+    "hiddenInfo": "Det virker, men dets skærme er ude af dine menuer. Ingen andre er berørt.",
+    "asked": "Anmodet om",
+    "askedInfo": "Du bad om det {when}. Du får besked, så snart en administrator svarer.",
+    "hide": "Skjul",
+    "hideInfo": "Fjerner dets skærme fra dine menuer, kun for dig. Det bliver ved med at virke, og intet slettes: du viser det igen her.",
+    "show": "Vis",
+    "showInfo": "Sætter dets skærme tilbage i dine menuer.",
+    "ask": "Bed om det",
+    "askInfo": "Sender en anmodning til administratorerne, med din begrundelse, hvis du vil. Intet ændres, før de svarer.",
+    "turnOn": "Slå til",
+    "turnOnInfo": "Åbner Administration, hvor du slår det til for alle.",
+    "why": "Hvorfor har du brug for det?",
+    "whyHelp": "Valgfrit. Administratorerne læser det, før de beslutter sig.",
+    "send": "Send anmodningen",
+    "sendInfo": "Administratorerne får besked nu, og du får besked om deres svar.",
+    "sent": "Anmodet om: {name}. Du får besked om svaret.",
+    "askOff": "Bed om at slå det fra",
+    "askOffInfo": "Sender en anmodning til administratorerne om at slå det fra for alle, med din begrundelse, hvis du vil. Hvis du kun vil fjerne det fra dine egne menuer, skal du skjule det.",
+    "askedOff": "Anmodet om at slå fra",
+    "askedOffInfo": "Du bad om, at det blev slået fra {when}. Du får besked, så snart en administrator svarer.",
+    "whyOff": "Hvorfor skal det slås fra?",
+    "sentOff": "Anmodet om at slå fra: {name}. Du får besked om svaret."
+  },
   "tips": {
     "habit": {
       "allow": "Fra nu af gør Bragnan dette uden at spørge dig. Du kan fortryde det under Tilladelser.",
@@ -16190,7 +16384,8 @@
     "mailTest": "Logger ind på postkassen nu for at modtage og sende. Der sendes ingen besked.",
     "browser": {
       "take": "Du klikker og skriver selv på denne side, for eksempel for at logge ind. Bragnan venter imens.",
-      "giveBack": "Bragnan fortsætter fra siden, som du efterlader den."
+      "giveBack": "Bragnan fortsætter fra siden, som du efterlader den.",
+      "giveNothing": "Siden registrerer, at der ikke blev valgt nogen fil. For at give én alligevel skal du trykke på sidens knap igen."
     },
     "askModel": "Sender din besked igen til en model, der kan se på billeder.",
     "checks": {

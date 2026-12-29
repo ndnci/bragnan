@@ -362,7 +362,11 @@
       "waysOut": "Internet-Ausgänge",
       "sharedWaysOut": "Internet-Ausgänge",
       "support": "Support",
-      "brief": "Morgenbriefing"
+      "brief": "Morgenbriefing",
+      "home": "Startbildschirm",
+      "offered": "Funktionen",
+      "overview": "Übersicht",
+      "directory": "Firmenverzeichnis"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -975,7 +979,8 @@
     "sections": {
       "all": "Alle Abschnitte",
       "search": "Einstellung suchen",
-      "none": "Keine passende Einstellung."
+      "none": "Keine passende Einstellung.",
+      "trail": "Wo du dich befindest"
     },
     "sandbox": {
       "title": "Code-Sandbox",
@@ -1164,8 +1169,10 @@
       "accounts": "Personen und Regeln",
       "intelligence": "Intelligenz",
       "integrations": "Integrationen",
-      "addresses": "Domains und E-Mail",
-      "server": "Server"
+      "server": "Server",
+      "data": "Deine Daten",
+      "help": "Hilfe",
+      "rules": "Regeln"
     },
     "scope": {
       "account": {
@@ -1491,6 +1498,30 @@
     "stepsOpen": {
       "label": "Schritte über den Antworten",
       "help": "Was Bragnan für eine Anfrage getan hat, bleibt oben in seiner Antwort aufgeklappt, sobald sie beendet ist."
+    },
+    "pages": {
+      "profile": "Profil und Startbildschirm",
+      "security": "Sicherheit und Geräte",
+      "models": "Modelle und Stimme",
+      "workshop": "Werkstatt und Schulung",
+      "mine": "Meine Konten",
+      "notifications": "Chats und Benachrichtigungen",
+      "apis": "APIs und andere Apps",
+      "storage": "Speicher und Online-Speicher",
+      "import": "Import und Sicherungen",
+      "members": "Mitglieder und Rollen",
+      "limits": "Alle Limits",
+      "intelligence": "Modelle und Gedächtnis",
+      "apps": "Apps und Kits",
+      "services": "Dienste und Chat-Apps",
+      "domains": "Domains und E-Mail",
+      "server": "Server und Netzwerk"
+    },
+    "off": {
+      "title": "{name} ist hier ausgeschaltet",
+      "body": "Dieser Bragnan kann es, aber niemand hat es eingeschaltet. Du kannst es unter Funktionen anfordern und sagen, warum du es brauchst.",
+      "admin": "Niemand hat es auf diesem Bragnan bisher eingeschaltet. Du kannst es unter Funktionen einschalten.",
+      "open": "Funktionen öffnen"
     }
   },
   "subscription": {
@@ -1917,7 +1948,12 @@
       "not_statement": "Diese Datei ist kein Kontoauszug, den Bragnan lesen kann.",
       "no_lines": "In dieser Datei wurde keine Zeile erkannt.",
       "no_key": "Der Schlüssel kann nicht mehr aus dem Tresor gelesen werden.",
-      "empty_key": "Dieses Element enthält keinen Schlüssel."
+      "empty_key": "Dieses Element enthält keinen Schlüssel.",
+      "browser_not_driven": "Du hast keine Kontrolle mehr über die Seite. Übernimm sie erneut und versuche es dann noch einmal.",
+      "browser_file": "Diese Datei ist leer oder nicht vollständig angekommen. Wähle sie erneut aus.",
+      "browser_too_large": "Die Dateien, die einem Browser übergeben werden, umfassen zusammen höchstens {$browserFilesGb} GB.",
+      "browser_no_room": "Auf diesem Server ist kein Platz mehr für diese Datei. Gib etwas Speicherplatz frei und versuche es dann erneut.",
+      "browser_over": "Die Seite fragt nicht mehr nach einer Datei. Drücke erneut auf ihre Schaltfläche."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -5543,7 +5579,16 @@
       "account": "Mein Bragnan",
       "admin": "Verwaltung"
     },
-    "topic": "Thema: {title}"
+    "topic": "Thema: {title}",
+    "ask": {
+      "label": "Mit Bragnan suchen",
+      "words": "„{words}“ mit Bragnan suchen",
+      "about": "Du weißt nicht, wie es heißt? Sag es in deinen eigenen Worten, zum Beispiel „nachts keine Nachrichten“. Bragnan sucht in den Bildschirmen, den Einstellungen und dem, was du hier hast. Es verwendet dein Modell wie bei jeder anderen Anfrage.",
+      "off": "Es ist noch kein Modell verbunden, daher kann Bragnan nicht für dich suchen. Die Ergebnisse oben brauchen keines.",
+      "found": "Von Bragnan gefunden",
+      "working": "Bragnan sucht überall …",
+      "none": "Bragnan hat nichts Passendes gefunden."
+    }
   },
   "activity": {
     "search": "Ausführungen suchen",
@@ -9591,9 +9636,29 @@
     "surface": "Webseite: auf das Bild klicken, mit der Tastatur tippen",
     "picture": "Bild der Seite „{title}“",
     "type": "In die Seite tippen",
-    "typeHint": "Geht in das auf der Seite ausgewählte Feld. Beim Tippen verborgen.",
+    "typeHint": "Wird in das auf der Seite ausgewählte Feld eingegeben. Beim Tippen ausgeblendet. Du kannst auch direkt in die Seite selbst einfügen.",
     "send": "Senden",
-    "privacy": "Was du tippst, geht nur an die Seite und wird nicht gespeichert. Passwörter bleiben vor deinem Assistenten verborgen."
+    "privacy": "Was du tippst, geht nur an die Seite und wird nicht gespeichert. Passwörter bleiben vor deinem Assistenten verborgen.",
+    "files": {
+      "asks": "{site} fragt nach {multiple, select, true {Dateien} other {einer Datei}}",
+      "where": "Was du auswählst, geht an {site} und an niemanden sonst.",
+      "device": "Auf diesem Gerät auswählen",
+      "deviceHint": "Du kannst {multiple, select, true {Dateien} other {eine Datei}} auch auf die Seite ziehen oder einfügen.",
+      "stored": "Oder aus deinen Dateien",
+      "storedPlaceholder": "Deine Dateien durchsuchen",
+      "none": "Keine Datei hat diesen Namen.",
+      "give": "An die Seite übergeben",
+      "cancel": "Nichts übergeben",
+      "sending": "{name} wird gesendet…",
+      "progress": "{percent} gesendet",
+      "given": "An {site} übergeben. Prüfe auf der Seite, ob sie dort ist.",
+      "limits": "Höchstens {$browserFilesGb} GB und {$browserFilesAtOnce} Dateien auf einmal.",
+      "one": "Die Seite nimmt jeweils nur eine Datei an.",
+      "tooMany": "Höchstens {$browserFilesAtOnce} Dateien auf einmal.",
+      "empty": "Eine davon ist leer oder ein Ordner. Wähle Dateien aus.",
+      "folder": "Diese Seite möchte einen ganzen Ordner, der hier nicht übergeben werden kann. Suche auf der Seite nach einer Möglichkeit, stattdessen Dateien auszuwählen.",
+      "notAsked": "Die Seite fragt noch nicht nach einer Datei. Drücke auf ihre Schaltfläche, um zuerst eine Datei hinzuzufügen."
+    }
   },
   "sight": {
     "title": "Was dein Assistent von deinem Bildschirm gesehen hat",
@@ -11584,7 +11649,22 @@
     "roleGiven": "{name} hat jetzt die Rolle {role}.",
     "sameRole": "Wähle zuerst eine andere Rolle.",
     "notYourRole": "Du kannst deine eigene Rolle nicht ändern.",
-    "aboveYou": "Diese Person darf mehr als du: Jemand mit der gleichen oder einer höheren Rolle muss es tun."
+    "aboveYou": "Diese Person darf mehr als du: Jemand mit der gleichen oder einer höheren Rolle muss es tun.",
+    "overview": {
+      "title": "Was du verbunden hast",
+      "intro": "Bragnan verwendet nur, was du hier verbindest, und niemand sonst sieht es. Wähle eine Kontoart, um ein Konto hinzuzufügen, zu ändern oder zu entfernen.",
+      "count": "{count, plural, one {# verbunden} other {# verbunden}}",
+      "about": {
+        "email": "Deine Nachrichten lesen, sortieren und schreiben",
+        "addresses": "Eigene E-Mail-Adressen hier",
+        "calendars": "Deine Termine sehen und planen",
+        "contacts": "Die Adresse von jemandem finden",
+        "github": "Code lesen und ändern",
+        "bank": "Deine Kontostände und Zahlungen lesen",
+        "healthData": "Schritte, Schlaf, Herzfrequenz und mehr",
+        "connections": "Jede Anmeldung bei einem anderen Dienst, die Bragnan speichert"
+      }
+    }
   },
   "directory": {
     "title": "Unternehmensverzeichnis",
@@ -14276,6 +14356,72 @@
         "value_on": "Ein: Personen können Agenten außerhalb hinzufügen",
         "value_off": "Aus: Niemand kann einen hinzufügen, und zuvor hinzugefügte werden nicht verwendet"
       },
+      "feature_computers": {
+        "name": "Meine Computer",
+        "about": "Personen verbinden ihre eigenen Computer, und Bragnan liest dort Dateien, ändert sie und startet Programme, nachdem es sie gefragt hat. Ausgeschaltet wird kein Computer erreicht.",
+        "value_on": "Ein: Personen dürfen ihre Computer verbinden",
+        "value_off": "Aus: Kein Computer ist verbunden oder wird erreicht"
+      },
+      "feature_chats": {
+        "name": "Chat-Apps",
+        "about": "Menschen sprechen mit Bragnan über WhatsApp, Telegram, Discord und andere, sobald du diese Apps eingerichtet hast, und bekommen dort Antworten. Aus: Dort wird niemandem geantwortet.",
+        "value_on": "Ein: Menschen dürfen über eine Chat-App mit Bragnan sprechen",
+        "value_off": "Aus: In einer Chat-App wird weder gelesen noch gesendet"
+      },
+      "feature_drives": {
+        "name": "Online-Speicher",
+        "about": "Menschen verbinden ihr Google Drive, OneDrive, Dropbox und andere, und Bragnan findet, liest und legt dort Dateien ab. Jede Person verbindet ihren eigenen.",
+        "value_on": "Ein: Menschen dürfen ihren Online-Speicher verbinden",
+        "value_off": "Aus: Kein Online-Speicher wird verbunden oder gelesen"
+      },
+      "feature_ways_out": {
+        "name": "Auswege",
+        "about": "Bragnan erreicht manche Websites über eine andere Adresse als die des Servers: ein VPN, einen Proxy oder ein Zuhause. Nützlich, wenn Websites Server ablehnen.",
+        "value_on": "Ein: Menschen dürfen eigene Auswege hinzufügen",
+        "value_off": "Aus: Alles verlässt den Server über dessen Adresse"
+      },
+      "feature_local_models": {
+        "name": "Modelle auf diesem Server",
+        "about": "Modelle laufen auf deiner eigenen Hardware: Was Menschen schreiben, verlässt sie nie. Es braucht Arbeitsspeicher und einen Teil des Servers zur Installation.",
+        "value_on": "Ein: Die Ansicht befindet sich in der Verwaltung",
+        "value_off": "Aus: Nur die Modelle von Online-Diensten werden verwendet"
+      },
+      "feature_science_kits": {
+        "name": "Wissenschafts-Kits",
+        "about": "Software für Berechnung, Statistik, Chemie, Karten und mehr, bereit in der Werkstatt aller. Jedes Kit belegt Platz auf der Festplatte.",
+        "value_on": "Ein: Kits können installiert werden",
+        "value_off": "Aus: Kein Kit wird angeboten"
+      },
+      "feature_training": {
+        "name": "Training",
+        "about": "Menschen trainieren kleine eigene Modelle, anhand einer Tabelle zur Vorhersage einer Zahl oder anhand von Beispielen zur Vermittlung einer Aufgabe. Es verlangt dem Server viel ab.",
+        "value_on": "Ein: Menschen dürfen Modelle trainieren",
+        "value_off": "Aus: Niemand trainiert ein Modell"
+      },
+      "feature_github": {
+        "name": "GitHub",
+        "about": "Bragnan liest die Code-Repositories, die Menschen freigeben, kommentiert und schlägt Änderungen vor, die sie freigeben.",
+        "value_on": "Ein: Menschen dürfen GitHub verbinden",
+        "value_off": "Aus: GitHub ist nicht verbunden"
+      },
+      "feature_virtual_cards": {
+        "name": "Virtuelle Karten",
+        "about": "Für eine Zahlung erstellt Bragnan eine Karte mit einem Limit bei der Bank oder dem Dienst, den eine Person verbunden hat. Die Person gibt jede einzelne frei.",
+        "value_on": "Ein: Menschen dürfen einen Kartendienst verbinden",
+        "value_off": "Aus: Keine Karte wird erstellt"
+      },
+      "feature_single_sign_on": {
+        "name": "Einmalanmeldung",
+        "about": "Menschen melden sich mit dem Konto ihrer Firma oder Schule an, statt mit einem hier gespeicherten Passwort. Du verbindest den Dienst, der sie kennt.",
+        "value_on": "Ein: Die Ansicht befindet sich in der Verwaltung",
+        "value_off": "Aus: Menschen melden sich mit ihrem Passwort oder einem Passkey an"
+      },
+      "feature_custom_roles": {
+        "name": "Eigene Rollen",
+        "about": "Sechs Rollen bringt Bragnan mit, vom Eigentümer bis zum Gast. Damit erstellst du weitere und legst fest, was jede darf.",
+        "value_on": "Ein: Du darfst Rollen erstellen",
+        "value_off": "Aus: Nur die Rollen, die Bragnan mitbringt, werden vergeben"
+      },
       "feature_self_check": {
         "name": "Prüfen, bevor es antwortet",
         "about": "Personen können Bragnan bitten, seine Antwort Punkt für Punkt anhand ihrer Anfrage durchzugehen und sie zu korrigieren, bevor sie sie sehen. Es schlägt dies von sich aus vor, wenn eine Anfrage viele Bedingungen enthält. Jede Prüfung nutzt das Modell erneut, höchstens {$answerCorrections} Korrekturen.",
@@ -14723,7 +14869,8 @@
       "no_sandbox": "Es benötigt die Code-Sandbox, die dieser Server noch nicht hat.",
       "not_offered": "Die Code-Sandbox dieses Servers bietet es noch nicht an.",
       "server": "Derjenige, der diesen Server betreibt, entscheidet darüber.",
-      "role": "Deine Rolle erlaubt es dir nicht, es zu ändern."
+      "role": "Deine Rolle erlaubt es dir nicht, es zu ändern.",
+      "in_use": "Etwas nutzt es gerade und würde aufhören zu funktionieren. Entferne es zuerst in seiner eigenen Ansicht und schalte dies dann aus."
     },
     "voice": {
       "name": "Sprache auf diesem Server",
@@ -14732,6 +14879,19 @@
     "openai_api": {
       "how": "Wähle im Programm einen „OpenAI-kompatiblen“ Dienst, gib dann diese Adresse, das Modell {model} und einen API-Token an.",
       "token": "API-Token erstellen"
+    },
+    "wishes": {
+      "title": "Menschen haben sich das gewünscht",
+      "intro": "Deine Antwort geht an alle, die es sich gewünscht haben. Was du annimmst, ändert sich für alle hier.",
+      "someone": "Jemand",
+      "accept": "Für alle einschalten",
+      "acceptInfo": "Es erscheint sofort in den Menüs aller, und die Personen, die es sich gewünscht haben, werden benachrichtigt.",
+      "decline": "Ablehnen",
+      "declineInfo": "Nichts ändert sich, und die Personen, die es sich gewünscht haben, werden benachrichtigt. Sie können später erneut danach fragen.",
+      "declined": "Abgelehnt: {name}. Die Personen, die es sich gewünscht haben, werden benachrichtigt.",
+      "setUpInfo": "Es hat keinen Schalter: Es wird in seiner eigenen Ansicht eingerichtet, die sich hier öffnet.",
+      "acceptOff": "Für alle ausschalten",
+      "acceptOffInfo": "Schaltet es jetzt für alle aus und informiert diejenigen, die danach gefragt haben. Was damit erstellt wurde, bleibt erhalten."
     }
   },
   "kits": {
@@ -16030,6 +16190,40 @@
       "other": "Sonstiges Training"
     }
   },
+  "offered": {
+    "title": "Was Bragnan für dich tun kann",
+    "intro": "Alles, was dieser Bragnan bietet, und was er bieten könnte. Blende aus, was du nicht nutzt, und frage nach, was ausgeschaltet ist.",
+    "introAdmin": "Alles, was dieser Bragnan bietet, und was er bieten könnte. Blende aus, was du nicht nutzt: Das ändert nur deine eigenen Menüs.",
+    "switches": "Für alle ein- oder ausschalten",
+    "switchesInfo": "Öffnet die Verwaltung, wo jede Funktion ihren Schalter hat. Was dort geändert wird, ändert sich für alle.",
+    "on": "Ein",
+    "onInfo": "Du kannst es jetzt nutzen.",
+    "off": "Aus",
+    "offInfo": "Niemand kann es hier nutzen, bis ein Administrator es einschaltet.",
+    "hidden": "Für dich ausgeblendet",
+    "hiddenInfo": "Es funktioniert, aber seine Bildschirme sind aus deinen Menüs entfernt. Niemand sonst ist betroffen.",
+    "asked": "Angefragt",
+    "askedInfo": "Du hast es {when} angefragt. Du wirst informiert, sobald ein Administrator antwortet.",
+    "hide": "Ausblenden",
+    "hideInfo": "Entfernt seine Bildschirme aus deinen Menüs, nur für dich. Es funktioniert weiter und nichts wird gelöscht: Du kannst es hier wieder einblenden.",
+    "show": "Einblenden",
+    "showInfo": "Fügt seine Bildschirme wieder in deine Menüs ein.",
+    "ask": "Danach fragen",
+    "askInfo": "Sendet eine Anfrage an die Administratoren, auf Wunsch mit deiner Begründung. Nichts ändert sich, bis sie antworten.",
+    "turnOn": "Einschalten",
+    "turnOnInfo": "Öffnet die Verwaltung, wo du es für alle einschaltest.",
+    "why": "Warum brauchst du es?",
+    "whyHelp": "Optional. Die Administratoren lesen es, bevor sie entscheiden.",
+    "send": "Anfrage senden",
+    "sendInfo": "Die Administratoren werden jetzt informiert, und du wirst über ihre Antwort informiert.",
+    "sent": "Angefragt: {name}. Du wirst über die Antwort informiert.",
+    "askOff": "Um das Ausschalten bitten",
+    "askOffInfo": "Sendet eine Anfrage an die Administratoren, es für alle auszuschalten, auf Wunsch mit deiner Begründung. Um es nur aus deinen eigenen Menüs zu entfernen, blende es aus.",
+    "askedOff": "Um das Ausschalten gebeten",
+    "askedOffInfo": "Du hast {when} um das Ausschalten gebeten. Du wirst informiert, sobald ein Administrator antwortet.",
+    "whyOff": "Warum sollte es ausgeschaltet werden?",
+    "sentOff": "Um das Ausschalten gebeten: {name}. Du wirst über die Antwort informiert."
+  },
   "tips": {
     "habit": {
       "allow": "Ab jetzt tut Bragnan dies, ohne dich zu fragen. Du kannst es in den Berechtigungen rückgängig machen.",
@@ -16190,7 +16384,8 @@
     "mailTest": "Meldet sich jetzt beim Postfach an, um zu empfangen und zu senden. Es wird keine Nachricht gesendet.",
     "browser": {
       "take": "Du klickst und tippst selbst auf dieser Seite, um dich zum Beispiel anzumelden. Bragnan wartet in der Zwischenzeit.",
-      "giveBack": "Bragnan macht von der Seite aus weiter, wie du sie verlässt."
+      "giveBack": "Bragnan macht von der Seite aus weiter, wie du sie verlässt.",
+      "giveNothing": "Die Seite erfährt, dass keine Datei ausgewählt wurde. Um doch noch eine auszuwählen, drücke auf der Seite erneut ihre Schaltfläche."
     },
     "askModel": "Sendet deine Nachricht erneut an ein Modell, das Bilder ansehen kann.",
     "checks": {

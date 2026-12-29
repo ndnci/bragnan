@@ -1743,7 +1743,7 @@ impl Config {
                 });
             }
         };
-        let features = crate::features::On::read(&get).map_err(|variable| ConfigError::Invalid {
+        let mut features = crate::features::On::read(&get).map_err(|variable| ConfigError::Invalid {
             key: "BRAGNAN_FEATURE_*",
             reason: format!("{variable} must be on or off"),
         })?;
@@ -1964,6 +1964,27 @@ impl Config {
             }
             value => value,
         })?;
+        // What an instance is set up with is there, whatever its switch says: nobody is kept out of an account they
+        // sign in to with their company, and what the installer brought is not hidden (ADR-0238).
+        if oidc.is_some() || saml.is_some() || ldap.is_some() {
+            features.add("single_sign_on");
+        }
+        let chosen = |id: &str| {
+            get(&format!(
+                "{}{}",
+                crate::features::VARIABLE,
+                id.to_ascii_uppercase()
+            ))
+            .is_some_and(|v| !v.trim().is_empty())
+        };
+        for (id, there) in [
+            ("local_models", local_models.is_some()),
+            ("science_kits", !install_kits.is_empty()),
+        ] {
+            if there && !chosen(id) {
+                features.add(id);
+            }
+        }
         if local_models.is_some() && !crate::isolation::real_models_allowed(mode, isolation) {
             return Err(ConfigError::Invalid {
                 key: "BRAGNAN_LOCAL_MODELS_URL",

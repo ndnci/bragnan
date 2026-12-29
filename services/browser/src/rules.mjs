@@ -287,6 +287,9 @@ export function fileName(name) {
   return clean.length > 0 && clean !== "." && clean !== ".." ? clean : "download";
 }
 
+/** The longest text typed or pasted at once. */
+export const MAX_TYPED = 20_000;
+
 /**
  * A live-view input (BR-002): a click, a move or a wheel turn at viewport coordinates, a key, or
  * text typed as is.
@@ -320,8 +323,8 @@ export function checkInput(p) {
       return { kind: "key", key: checkKey(p.key) };
     case "text": {
       const text = p.text;
-      if (typeof text !== "string" || text.length === 0 || text.length > 1000) {
-        throw refusal("text has 1 to 1000 characters.", "invalid_input");
+      if (typeof text !== "string" || text.length === 0 || text.length > MAX_TYPED) {
+        throw refusal(`text has 1 to ${MAX_TYPED} characters.`, "invalid_input");
       }
       return { kind: "text", text };
     }
