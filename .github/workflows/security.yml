@@ -41,8 +41,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-      - name: Production dependencies with high or critical advisories
-        run: pnpm audit --prod --audit-level high
+      # The tools that build and test as well: what they run, runs on the computers of who works on Bragnan.
+      - name: Dependencies with high or critical advisories
+        run: pnpm audit --audit-level high
 
   secrets:
     runs-on: ubuntu-24.04
