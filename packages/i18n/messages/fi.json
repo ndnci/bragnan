@@ -433,6 +433,32 @@
       "over": "{model}, oletusmalli, päättyi {date}. Valitse toinen.",
       "overTitle": "Tämä malli on päättynyt",
       "makeDefault": "Käytä oletuksena",
+      "order": {
+        "help": "Ensimmäinen vastaa. Kun se epäonnistuu tai sen saldo loppuu, Bragnan jatkaa itsestään alla olevalla. Ylläpitäjä voi poistaa tämän käytöstä.",
+        "up": "Siirrä ylös",
+        "down": "Siirrä alas",
+        "upInfo": "Se vastaa ennen yläpuolellaan olevaa. Listan ensimmäisestä tulee oletus.",
+        "downInfo": "Sen alla oleva vastaa ensin. Tämä astuu tilalle, kun muut eivät pysty vastaamaan.",
+        "first": "Se on jo ensimmäinen.",
+        "last": "Se on jo viimeinen."
+      },
+      "left": {
+        "credit": "Saldoa jäljellä",
+        "span": {
+          "five_hours": "Viiden tunnin ikkuna",
+          "day": "Tänään",
+          "week": "Tällä viikolla",
+          "month": "Tässä kuussa",
+          "plan": "Sisältyy tilaukseesi",
+          "key": "Tälle avaimelle asetettu raja"
+        },
+        "leftUsed": "{left} jäljellä · {part} käytetty",
+        "used": "{part} käytetty",
+        "renewsAt": "Uusiutuu klo {when}",
+        "renewsOn": "Uusiutuu {when}",
+        "exhaustedTitle": "Tässä palvelussa ei ole mitään jäljellä",
+        "exhausted": "Se vastaa jälleen, kun lisäät sinne saldoa tai kun sen raja uusiutuu. Sillä välin Bragnan jatkaa muilla palveluntarjoajillasi, jos niitä on."
+      },
       "enabled": "Käytössä",
       "sharedBadge": "Jaettu",
       "local": "Paikallinen",
@@ -1125,7 +1151,12 @@
           "search": "Verkkohaku",
           "voice": "Ääni tällä palvelimella",
           "chat_app": "Keskustelusovellus",
-          "kit": "Tiedesetti"
+          "kit": "Tiedesetti",
+          "images": "Kuvien luominen",
+          "videos": "Videoiden luominen",
+          "music": "Musiikin luominen",
+          "sounds": "Äänitehosteiden luominen",
+          "speech": "Puheäänitiedostojen luominen"
         },
         "setUpFirst": "Sen näyttö hallinnassa määrittää sen. Sano sitten, että se on siellä: kysyneille kerrotaan.",
         "open": "Avaa sen näyttö",
@@ -1855,6 +1886,7 @@
       "key_needed": "Tämä palvelin pyytää avainta: liitä se tähän.",
       "key_rejected": "Tarjoaja hylkäsi tämän avaimen. Tarkista, että se on kopioitu kokonaan ja edelleen aktiivinen.",
       "key_no_credit": "Tämä avain toimii, mutta sen tilillä ei ole enää saldoa. Lisää saldoa tarjoajalla ja yritä uudelleen.",
+      "providers_mixed": "Omilla palveluntarjoajillasi ja kaikille lainatuilla palveluntarjoajilla on kummallakin oma järjestyksensä.",
       "provider_unreachable": "Tarjoaja ei vastannut. Tarkista osoite tai yritä hetken kuluttua uudelleen.",
       "not_connected": "GitHubia ei ole yhdistetty. Yhdistä se kohdassa Oma Bragnan, GitHub.",
       "diverged": "Haara on muuttunut GitHubissa viimeisen työnnytyksen jälkeen.",
@@ -11863,6 +11895,7 @@
       "oauth_connection_added": "Yhdisti toisen palvelun tilin",
       "oauth_connection_removed": "Katkaisi toisen palvelun tilin yhteyden",
       "oauth_connection_renewed": "Uusi yhteyden toiseen palveluun",
+      "provider_arrange": "Muutti mallipalveluntarjoajien järjestystä",
       "provider_create": "Lisäsi mallitarjoajan",
       "provider_delete": "Poisti mallitarjoajan",
       "provider_update": "Muutti mallitarjoajaa",

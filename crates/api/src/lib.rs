@@ -856,11 +856,13 @@ pub fn router(state: AppState) -> Router {
             "/providers",
             get(routes::providers::list).post(routes::providers::create),
         )
+        .route("/providers/order", axum::routing::put(routes::providers::order))
         .route(
             "/providers/{id}",
             axum::routing::patch(routes::providers::update).delete(routes::providers::delete),
         )
         .route("/providers/{id}/sharing", get(routes::providers::sharing))
+        .route("/providers/{id}/left", get(routes::provider_left::left))
         .route("/providers/{id}/models", post(routes::providers::refresh_models))
         .route("/providers/{id}/voices", get(routes::providers::voices))
         .route("/conversations", get(routes::runs::conversations))

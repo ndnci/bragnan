@@ -433,6 +433,32 @@
       "over": "{model}, standardmodellen, sluttede den {date}. Vælg en anden.",
       "overTitle": "Denne model er slut",
       "makeDefault": "Brug som standard",
+      "order": {
+        "help": "Den første svarer. Når den fejler eller ikke har mere kredit tilbage, fortsætter Bragnan af sig selv med den nedenunder. En administrator kan slå det fra.",
+        "up": "Flyt op",
+        "down": "Flyt ned",
+        "upInfo": "Den svarer før den ovenover. Den første på listen bliver standarden.",
+        "downInfo": "Den nedenunder svarer først. Denne tager over, når de andre ikke kan svare.",
+        "first": "Den er allerede den første.",
+        "last": "Den er allerede den sidste."
+      },
+      "left": {
+        "credit": "Kredit tilbage",
+        "span": {
+          "five_hours": "Femtimersvindue",
+          "day": "I dag",
+          "week": "Denne uge",
+          "month": "Denne måned",
+          "plan": "Inkluderet i din plan",
+          "key": "Grænse sat på denne nøgle"
+        },
+        "leftUsed": "{left} tilbage · {part} brugt",
+        "used": "{part} brugt",
+        "renewsAt": "Fornyes kl. {when}",
+        "renewsOn": "Fornyes den {when}",
+        "exhaustedTitle": "Intet tilbage hos denne tjeneste",
+        "exhausted": "Den svarer igen, når du tilføjer kredit der, eller når dens grænse fornys. I mellemtiden fortsætter Bragnan med dine andre udbydere, hvis der er nogen."
+      },
       "enabled": "Aktiveret",
       "sharedBadge": "Delt",
       "local": "Lokal",
@@ -1125,7 +1151,12 @@
           "search": "Websøgning",
           "voice": "Stemme på denne server",
           "chat_app": "En chat-app",
-          "kit": "Et videnskabssæt"
+          "kit": "Et videnskabssæt",
+          "images": "Oprettelse af billeder",
+          "videos": "Oprettelse af videoer",
+          "music": "Oprettelse af musik",
+          "sounds": "Oprettelse af lydeffekter",
+          "speech": "Oprettelse af talte lydfiler"
         },
         "setUpFirst": "Dets skærm i Administration opsætter det. Sig så, at det er der: de, der spurgte, får besked.",
         "open": "Åbn dets skærm",
@@ -1855,6 +1886,7 @@
       "key_needed": "Denne server beder om en nøgle: indsæt den her.",
       "key_rejected": "Udbyderen afviste denne nøgle. Kontroller, at den er kopieret hel og stadig aktiv.",
       "key_no_credit": "Denne nøgle virker, men dens konto har ingen kredit tilbage. Tilføj noget hos udbyderen, og prøv igen.",
+      "providers_mixed": "Dine egne udbydere og dem, der er lånt ud til alle, har hver deres rækkefølge.",
       "provider_unreachable": "Udbyderen svarede ikke. Kontroller adressen, eller prøv igen om et øjeblik.",
       "not_connected": "GitHub er ikke forbundet. Forbind det under Min Bragnan, GitHub.",
       "diverged": "Grenen er ændret på GitHub siden sidste push.",
@@ -11863,6 +11895,7 @@
       "oauth_connection_added": "Forbandt en konto fra en anden tjeneste",
       "oauth_connection_removed": "Frakoblede en konto fra en anden tjeneste",
       "oauth_connection_renewed": "Fornyede forbindelsen til en anden tjeneste",
+      "provider_arrange": "Ændrede rækkefølgen af modeludbyderne",
       "provider_create": "Tilføjede en modeludbyder",
       "provider_delete": "Fjernede en modeludbyder",
       "provider_update": "Ændrede en modeludbyder",

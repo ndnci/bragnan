@@ -5,6 +5,7 @@ use axum::{
     extract::{Path, State},
     http::StatusCode,
 };
+use bragnan_agent::feature_requests;
 use bragnan_agent::providers::{self, NewProvider, ProviderRow, ProviderUpdate};
 use bragnan_core::Error;
 use bragnan_core::access::Capability;
@@ -47,6 +48,8 @@ pub struct CatalogEntryDto {
     /// Connected by signing in at the service (ADR-0070): `chatgpt` (the only way, no key) or
     /// `openrouter` (a key OpenRouter makes; pasting one still works).
     pub sign_in: Option<String>,
+    /// The service says what is left to who has a key: `GET /providers/{id}/left` (ADR-0252).
+    pub says_left: bool,
     /// Set when this kind cannot be used on this instance, with the reason: `dev_vm_only` means
     /// development on a workstation, where only the offline model runs (`make dev-vm`);
     /// `loopback_only` (ChatGPT) that Bragnan is not opened on the computer it runs on.
@@ -112,6 +115,7 @@ pub async fn catalog_list(State(state): State<AppState>, Authed(_ctx): Authed) -
                 group: c.group.as_str().into(),
                 notice: c.notice.map(Into::into),
                 capabilities: c.capabilities.into(),
+                says_left: bragnan_providers::left::known(c.kind),
             })
             .collect(),
     )
@@ -414,6 +418,7 @@ pub async fn create(
     }
     let is_admin = bragnan_db::can(&mut tx, Capability::Models).await?;
     tx.commit().await.map_err(bragnan_db::db_err)?;
+    feature_requests::connected(&state.db, ctx.scope()).await?;
     Ok((StatusCode::CREATED, Json(dto(row, is_admin, None))))
 }
 
@@ -495,7 +500,33 @@ pub async fn update(
         None => None,
     };
     tx.commit().await.map_err(bragnan_db::db_err)?;
+    feature_requests::connected(&state.db, ctx.scope()).await?;
     Ok(Json(dto(row, is_admin, connection.as_ref())))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct ProviderOrderRequest {
+    /// Your own providers, or those lent to everyone, never both. The first that answers becomes the default; the others
+    /// take over in this order when it fails or has no credit left.
+    #[schema(min_items = 1, max_items = 200)]
+    pub ids: Vec<Uuid>,
+}
+
+#[utoipa::path(put, operation_id = "orderProviders", path = "/api/v1/providers/order", tag = "providers",
+    request_body = ProviderOrderRequest,
+    responses((status = 204), (status = 403, body = Problem), (status = 422, body = Problem)))]
+pub async fn order(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<ProviderOrderRequest>,
+) -> ApiResult<StatusCode> {
+    if req.ids.len() > 200 {
+        return Err(Error::field("ids", "too_many").into());
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    providers::arrange(&mut tx, ctx.scope(), &req.ids).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(StatusCode::NO_CONTENT)
 }
 
 /// What depends on a provider besides you, as counts: read it before you stop sharing it.

@@ -716,6 +716,20 @@ export const EFFECTS: Record<string, Effect> = {
   "POST /api/v1/reminders": creation("PersonalReminder", "/reminders", ({ input }) => ({
     next_at: input.at,
   })),
+  // The ones named take the places they had among themselves; the first that answers is the default.
+  "PUT /api/v1/providers/order": (s, w) => {
+    const ids = Array.isArray(w.input.ids) ? w.input.ids.map(text) : [];
+    for (const k of s.keysOf(`${V1}/providers`)) {
+      const list = s.entries.get(k)?.body;
+      if (!Array.isArray(list)) continue;
+      const all = list as Item[];
+      const places = all.flatMap((p, i) => (ids.includes(text(p.id)) ? [i] : []));
+      const moved = ids.flatMap((id) => all.filter((p) => p.id === id));
+      const first = moved.find((p) => p.enabled === true && text(p.default_model) !== "");
+      places.forEach((place, i) => (all[place] = { ...moved[i]!, is_default: moved[i] === first }));
+    }
+    return undefined;
+  },
   "POST /api/v1/automations": creation("Automation", "/automations", (_, s) => ({
     status: "active",
     starts_at: s.now(),

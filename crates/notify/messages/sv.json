@@ -70,8 +70,14 @@
     "Sök på webben",
     "Röst på den här servern",
     "En chattapp",
-    "Ett vetenskapspaket"
+    "Ett vetenskapspaket",
+    "Skapa bilder",
+    "Skapa videor",
+    "Skapa musik",
+    "Skapa ljudeffekter",
+    "Skapa talade ljudfiler"
   ],
+  "feature_services": "Det krävs en tjänst som gör det, med en av dina nycklar: {services}.",
   "feature_request_title": "{name} efterfrågar en funktion: {feature}",
   "setting_request_title": "{name} ber om en inställning: {setting}",
   "setting_request_body": "Öppna det här meddelandet för att acceptera eller avböja.",

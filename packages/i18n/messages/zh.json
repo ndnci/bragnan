@@ -433,6 +433,32 @@
       "over": "{model}（默认模型）已于 {date} 结束。请选择其他模型。",
       "overTitle": "此模型已结束",
       "makeDefault": "默认使用",
+      "order": {
+        "help": "第一个模型负责回答。当它失败或没有剩余额度时，Bragnan 会自动使用下面的模型继续。管理员可以关闭此功能。",
+        "up": "上移",
+        "down": "下移",
+        "upInfo": "它会比上面的模型先回答。列表中的第一个将成为默认模型。",
+        "downInfo": "下面的模型会先回答。当其他模型无法回答时，此模型将接管。",
+        "first": "它已经是第一个了。",
+        "last": "它已经是最后一个了。"
+      },
+      "left": {
+        "credit": "剩余额度",
+        "span": {
+          "five_hours": "五小时窗口",
+          "day": "今天",
+          "week": "本周",
+          "month": "本月",
+          "plan": "包含在您的套餐中",
+          "key": "此密钥设定的上限"
+        },
+        "leftUsed": "剩余 {left} · 已用 {part}",
+        "used": "已用 {part}",
+        "renewsAt": "于 {when} 续期",
+        "renewsOn": "于 {when} 续期",
+        "exhaustedTitle": "此服务已无剩余额度",
+        "exhausted": "当您在该服务添加额度或额度续期后，它将再次回答。在此期间，如果有其他提供商，Bragnan 会继续使用它们。"
+      },
       "enabled": "已启用",
       "sharedBadge": "共享",
       "local": "本地",
@@ -1125,7 +1151,12 @@
           "search": "网络搜索",
           "voice": "此服务器上的语音",
           "chat_app": "聊天应用",
-          "kit": "科学套件"
+          "kit": "科学套件",
+          "images": "创建图像",
+          "videos": "创建视频",
+          "music": "创建音乐",
+          "sounds": "创建音效",
+          "speech": "创建语音音频文件"
         },
         "setUpFirst": "在管理界面中设置其屏幕。然后告知它已就绪：提出请求的人会得到通知。",
         "open": "打开其屏幕",
@@ -1855,6 +1886,7 @@
       "key_needed": "此服务器要求提供密钥：请在此处粘贴。",
       "key_rejected": "提供商拒绝了此密钥。请检查密钥是否完整复制且仍处于激活状态。",
       "key_no_credit": "此密钥有效，但其账户余额不足。请在提供商处充值后重试。",
+      "providers_mixed": "您自己的提供商和借给所有人的提供商各有各的顺序。",
       "provider_unreachable": "提供商无响应。请检查地址，或稍后重试。",
       "not_connected": "GitHub 未连接。请在“我的 Bragnan”的“GitHub”中进行连接。",
       "diverged": "自上次推送以来，GitHub 上的分支已更改。",
@@ -11863,6 +11895,7 @@
       "oauth_connection_added": "已关联其他服务账户",
       "oauth_connection_removed": "已断开其他服务账户",
       "oauth_connection_renewed": "已续期与其他服务的连接",
+      "provider_arrange": "更改了模型提供商的顺序",
       "provider_create": "已添加模型提供商",
       "provider_delete": "已移除模型提供商",
       "provider_update": "已更改模型提供商",
