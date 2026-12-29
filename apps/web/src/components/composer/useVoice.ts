@@ -54,12 +54,24 @@ export interface Listening {
 const TOO_SOON_MS = 400;
 const TOO_SOON_TIMES = 5;
 
+/** The microphone opens in a moment, except when the device asks for it first: after this, what to do is said. */
+const OPENS_MS = 5_000;
+/** Nothing was understood since it listens: said too, and it goes on listening. */
+const QUIET_MS = 10_000;
+/** The last words are on their way: a recognition that never says it ended does not keep the others. */
+const LAST_WORDS_MS = 4_000;
+
 export interface Voice {
   phase: VoicePhase;
   /** Words understood so far (the browser's recognition only). */
   interim: string;
   /** Something to tell the person: privacy, an error, nothing heard. */
   note: string | null;
+  /**
+   * It does not go as it should, and nothing says so by itself: the microphone does not open, or nothing is
+   * understood. The browser of a phone stays silent about it. `again` starts over, with what was said.
+   */
+  stuck: { why: "opening" | "quiet"; again: () => void } | null;
   /** The microphone's level, read by the waves at each frame; null when it cannot be read. */
   meter: RefObject<Meter | null>;
   start: (how: Listening) => void;
@@ -90,6 +102,7 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
   const [phase, setPhase] = useState<VoicePhase>("idle");
   const [interim, setInterim] = useState("");
   const [note, setNote] = useState<string | null>(null);
+  const [slow, setSlow] = useState<"opening" | "quiet" | null>(null);
   const setPresence = useUi((s) => s.setPresence);
   const settings = useVoiceSettings();
   const mode = settings.data?.mode ?? "system";
@@ -107,10 +120,21 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
   const beside = useRef<MediaStream | null>(null);
   /** The person asked to finish: the end of the recognition is then the end of the session. */
   const finishing = useRef(false);
+  /** Says that nothing happens, once it has been long enough. */
+  const patience = useRef<number | undefined>(undefined);
+  /** How the session under way listens, by what, and what was said in it so far. */
+  const under = useRef<{ how: Listening; by: typeof mode; words: string } | null>(null);
   const heard = useRef(onHeard);
   useEffect(() => {
     heard.current = onHeard;
   });
+
+  const waitFor = useCallback((why: "opening" | "quiet" | null) => {
+    window.clearTimeout(patience.current);
+    setSlow(null);
+    if (why)
+      patience.current = window.setTimeout(() => setSlow(why), why === "opening" ? OPENS_MS : QUIET_MS);
+  }, []);
 
   const release = useCallback(() => {
     meter.current?.close();
@@ -127,14 +151,16 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
       active.current = false;
       recognition.current = null;
       recording.current = null;
+      under.current = null;
       release();
+      waitFor(null);
       setPhase("idle");
       setInterim("");
       setPresence("idle");
       if (why) setNote(why);
       if (said) heard.current(said);
     },
-    [release, setPresence],
+    [release, setPresence, waitFor],
   );
 
   // The browser's own recognition (system mode).
@@ -147,7 +173,7 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
       rec.interimResults = true;
       rec.continuous = !pauses;
       // What was said before the browser stopped by itself, and since it listens again.
-      let before = "";
+      let before = under.current?.words ?? "";
       let said = "";
       let began = 0;
       let soon = 0;
@@ -156,6 +182,8 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
       rec.onstart = () => {
         if (!current()) return;
         began = performance.now();
+        // It starts over after each silence: the words already there say that it hears.
+        waitFor(before ? null : "quiet");
         setPhase("listening");
         setPresence("listening");
         if (beside.current) return;
@@ -178,10 +206,14 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
       rec.onresult = (e) => {
         if (!current()) return;
         said = asHeard(Array.from(e.results, (r) => r[0]?.transcript ?? ""));
-        setInterim(joined(before, said));
+        const words = joined(before, said);
+        if (words) waitFor(null);
+        if (under.current) under.current.words = words;
+        setInterim(words);
       };
       rec.onerror = (e) => {
-        if (e.error === "not-allowed" || e.error === "service-not-allowed") failure = t("micError.denied");
+        if (e.error === "not-allowed") failure = t("micError.denied");
+        else if (e.error === "service-not-allowed") failure = t("micError.recognition");
         else if (e.error === "audio-capture") failure = t("micError.unavailable");
         else if (e.error !== "no-speech") failure = t("voice.failed");
       };
@@ -201,13 +233,14 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
         end(id, words || null, failure ?? (words ? null : t("voice.nothing")));
       };
       recognition.current = rec;
+      if (before) setInterim(before);
       try {
         rec.start();
       } catch {
-        end(id, null, t("voice.failed"));
+        end(id, before || null, t("voice.failed"));
       }
     },
-    [end, locale, release, setPresence, t],
+    [end, locale, release, setPresence, t, waitFor],
   );
 
   // A recording turned into text on the server (the instance's voice or a provider).
@@ -230,29 +263,32 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
         if (id !== session.current) return r.cancel();
         recording.current = r;
         meter.current = r.meter;
+        waitFor(null);
         setPhase("listening");
         setPresence("listening");
       } catch (e) {
         end(id, null, e instanceof MicrophoneError ? t(`micError.${e.reason}`) : t("micUnsupported"));
       }
     },
-    [end, locale, setPresence, t, tc],
+    [end, locale, setPresence, t, tc, waitFor],
   );
 
   const begin = useCallback(
-    (how: Listening, by: typeof mode) => {
+    (how: Listening, by: typeof mode, words = "") => {
       if (active.current) return;
       finishing.current = false;
       // Speaking over the assistant stops it.
       speaker.stop();
       active.current = true;
       const id = ++session.current;
+      under.current = { how, by, words };
       setNote(null);
+      waitFor("opening");
       setPhase("starting");
       if (by === "system") listenWithBrowser(id, how);
       else void listenWithServer(id, how);
     },
-    [listenWithBrowser, listenWithServer],
+    [listenWithBrowser, listenWithServer, waitFor],
   );
 
   const start = useCallback(
@@ -288,17 +324,44 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
     r?.cancel();
   }, [end]);
 
+  const again = useCallback(() => {
+    const now = under.current;
+    if (!now) return;
+    cancel();
+    // In the click itself, and with what was already said.
+    begin(now.how, now.by, now.words);
+  }, [begin, cancel]);
+
   const finish = useCallback(() => {
     if (recording.current) recording.current.stop();
     else if (recognition.current) {
-      // The last words may still be on their way: `onend` follows.
+      // The last words may still be on their way: `onend` follows, or not, on some phones.
+      const [id, rec] = [session.current, recognition.current];
       finishing.current = true;
       release();
+      waitFor(null);
       setPhase("transcribing");
       setPresence("transcribing");
-      recognition.current.stop();
+      window.setTimeout(() => {
+        const words = id === session.current ? under.current?.words : undefined;
+        if (words === undefined) return;
+        end(id, words || null, words ? null : t("voice.nothing"));
+        rec.abort();
+      }, LAST_WORDS_MS);
+      rec.stop();
     } else cancel();
-  }, [cancel, release, setPresence]);
+  }, [cancel, end, release, setPresence, t, waitFor]);
+
+  // A phone takes the microphone from an app that is left, and does not always say so: what was said is kept.
+  useEffect(() => {
+    const onLeft = () => {
+      if (document.visibilityState !== "hidden" || !active.current || finishing.current) return;
+      if (canMeterRecognition(navigator as Parameters<typeof canMeterRecognition>[0])) return;
+      if (recognition.current || recording.current) finish();
+    };
+    document.addEventListener("visibilitychange", onLeft);
+    return () => document.removeEventListener("visibilitychange", onLeft);
+  }, [finish]);
 
   // Leaving the page releases the microphone.
   useEffect(
@@ -308,6 +371,7 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
       recognition.current?.abort();
       recording.current?.cancel();
       release();
+      window.clearTimeout(patience.current);
     },
     [release],
   );
@@ -317,5 +381,6 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
     goOn,
     leave: () => setAsked(null),
   };
-  return { phase, interim, note, meter, start, toRead, finish, cancel };
+  const stuck = slow && { why: slow, again };
+  return { phase, interim, note, stuck, meter, start, toRead, finish, cancel };
 }

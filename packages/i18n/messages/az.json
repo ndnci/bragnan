@@ -198,7 +198,8 @@
     "micError": {
       "unsupported": "Bu brauzer mikrofonu qeyd edə bilmir.",
       "denied": "Mikrofona giriş bloklanıb. Danışmaq üçün brauzerin sayt parametrlərində icazə verin.",
-      "unavailable": "Heç bir mikrofon istifadə edilə bilmədi."
+      "unavailable": "Heç bir mikrofon istifadə edilə bilmədi.",
+      "recognition": "Bu brauzerin nitq tanıma funksiyası söndürülüb. iPhone və ya iPad-də Parametrlər, Ümumi, Klaviatura bölməsində Diktəni aktivləşdirin, sonra yenidən cəhd edin."
     },
     "empty": "Əvvəlcə bir şey yazın və ya fayl əlavə edin.",
     "tooLong": "Mesaj ən çox {max, number} simvol ola bilər: onu {over, number} simvol qısaldın.",
@@ -234,6 +235,10 @@
       "cancel": "Səs girişini ləğv et",
       "elapsed": "Dinləməyə sərf olunan vaxt",
       "nothing": "Heç nə eşidilmədi. Mikrofonu yoxlayın və yenidən cəhd edin.",
+      "opening": "Mikrofon hələ açılmayıb. Cihazınız icazə istəsə, icazə verin. Əks halda, yenidən başlayın.",
+      "quiet": "Hələ heç nə anlaşılmadı. Mikrofona bir az yaxın danışın və ya yenidən başlayın.",
+      "again": "Yenidən başla",
+      "againInfo": "Mikrofonu bağlayır və bir daha açır. Artıq anlaşılanlar saxlanılır.",
       "failed": "Brauzerin nitq tanıma sistemi cavab vermədi. Yenidən cəhd edin və ya Parametrlərdə başqa səs seçin."
     },
     "more": "Model, dərin araşdırma, büdcə…",

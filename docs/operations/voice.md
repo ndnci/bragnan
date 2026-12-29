@@ -16,6 +16,15 @@ The microphone of the message field works in two ways. **Click it** and it liste
 long you pause (five minutes at most with this server or a provider). **Hold it** and it listens while you hold. In
 conversation mode, where nobody presses anything, a pause ends what you say.
 
+When the microphone does not open, or nothing is understood, a message above the message field says so, with **Start again**.
+
+**Nothing is recorded on an iPhone or iPad?** With **Your browser**, Safari and the app added to the home screen use the speech
+recognition of the device:
+
+- turn on **Dictation** in **Settings → General → Keyboard**;
+- allow the microphone and the speech recognition when the device asks. The app added to the home screen may ask again;
+- if it still fails, choose **This server** or a provider in **My Bragnan → Voice**: the device then only records.
+
 ## Talking in real time
 
 A model that hears and speaks by itself can hold the conversation, with no wait between sentences: see [Talk in real time](../guide/talk.md) for what
