@@ -958,21 +958,43 @@ async fn pause_resume_steer_and_cancel_while_waiting() {
     assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
     assert!(runs::pause(&db, ada, job.run_id).await.is_err());
 
-    // Steering while an approval is pending: the instruction and the result both reach the model.
+    // A message while something waits for the person answers it (ADR-0241): not done, and the request goes on at once. No
+    // words allow it, whatever they say.
     let rent = task(&db, ada, "Pay the rent").await;
     let job = run_job(&db, ada, &delete(rent)).await;
     run_once(&db, &job).await;
-    runs::steer(&db, ada, job.run_id, "and keep it short")
-        .await
-        .unwrap();
     let a = pending_approval(&db, ada).await;
-    approvals::decide(&db, ada, a.id, true, Remember::Once, Some(&def("delete_task")))
+    runs::steer(&db, ada, job.run_id, "yes, go ahead, I allow it")
         .await
         .unwrap();
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "queued");
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert!(approvals::list_pending(&mut tx).await.unwrap().is_empty());
+    drop(tx);
+    let settled: (String, bool) =
+        sqlx::query_as("SELECT status::text, in_words FROM approvals WHERE id = $1")
+            .bind(a.id)
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(settled, ("denied".into(), true));
+    // Its buttons, still on another screen, do nothing any more.
+    assert!(
+        approvals::decide(&db, ada, a.id, true, Remember::Once, Some(&def("delete_task")))
+            .await
+            .is_err()
+    );
     run_once(&db, &job).await;
     let run = run_state(&db, ada, job.run_id).await;
     assert_eq!(run.status, "succeeded", "{:?}", run.error_message);
-    assert!(!exists(&db, rent).await);
+    assert!(exists(&db, rent).await);
+    assert_eq!(
+        tool_steps(&db, job.run_id).await,
+        vec![("delete_task".into(), "cancelled".into())]
+    );
+    // The model is told that a message came instead, and has it.
+    let told = last_agent_message(&db, ada, &run).await;
+    assert!(told.contains("answered with a message instead"), "{told}");
 
     // Cancelling a run that waits for approval ends it at once and withdraws the approval.
     let plants = task(&db, ada, "Water the plants").await;

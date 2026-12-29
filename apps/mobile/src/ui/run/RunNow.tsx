@@ -38,12 +38,14 @@ export function RunHeld({ runId, view }: { runId: string; view: RunView }) {
   return null;
 }
 
+/** Whether it asks the person something, with a card of its own. */
+const asksOf = (view: RunView) => view.approvals.some((a) => a.status === "pending");
+
 function useNow(view: RunView, stages: readonly PhoneStage[], stopping: boolean): string {
   const t = useTranslations("shared.run");
   const tc = useTranslations("chat");
   const toolName = useToolName();
-  if (view.phase === "waiting_user" || view.approvals.some((a) => a.status === "pending"))
-    return tc("waiting");
+  if (view.phase === "waiting_user" || asksOf(view)) return tc("waiting");
   if (view.givesWay && !stopping && !view.stopping) {
     const { key, request } = waitsWords(view.givesWay);
     return t(key, { request });
@@ -67,6 +69,7 @@ export function RunNow({
   stages,
   stopping,
   line = false,
+  onAsks,
   onError,
 }: {
   runId: string;
@@ -76,6 +79,8 @@ export function RunNow({
   stopping: boolean;
   /** Beside the small sphere, as a message of its own. */
   line?: boolean;
+  /** Leads to what waits for the person, further down. */
+  onAsks?: () => void;
   onError: (error: unknown) => void;
 }) {
   const t = useTranslations("shared.run");
@@ -126,26 +131,51 @@ export function RunNow({
       )}
     </>
   );
+  const leads = onAsks && asksOf(view);
   if (line)
     return (
       <Said text={text} tone={tone} open={explains}>
         {ways}
+        {leads && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={text}
+            hitSlop={8}
+            onPress={onAsks}
+            style={({ pressed }) => [styles.pause, { opacity: pressed ? 0.6 : 1 }]}
+          >
+            <Icon name="down" size={18} color={theme.muted} />
+          </Pressable>
+        )}
       </Said>
     );
-  return (
-    <View
-      style={[
-        styles.bubble,
-        { backgroundColor: mix(tone, theme.surface, 0.08), borderColor: mix(tone, theme.line, 0.3) },
-      ]}
+  const look = [
+    styles.bubble,
+    { backgroundColor: mix(tone, theme.surface, 0.08), borderColor: mix(tone, theme.line, 0.3) },
+  ];
+  const words = (
+    <Text
+      accessibilityLiveRegion="polite"
+      numberOfLines={explains ? undefined : 3}
+      style={[styles.text, { color: theme.text }]}
     >
-      <Text
-        accessibilityLiveRegion="polite"
-        numberOfLines={explains ? undefined : 3}
-        style={[styles.text, { color: theme.text }]}
+      {text}
+    </Text>
+  );
+  if (leads)
+    return (
+      <Pressable
+        accessibilityRole="button"
+        onPress={onAsks}
+        style={({ pressed }) => [look, { opacity: pressed ? 0.6 : 1 }]}
       >
-        {text}
-      </Text>
+        {words}
+        <Icon name="down" size={18} color={theme.muted} />
+      </Pressable>
+    );
+  return (
+    <View style={look}>
+      {words}
       {ways}
     </View>
   );

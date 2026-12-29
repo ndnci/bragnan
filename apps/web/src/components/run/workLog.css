@@ -79,6 +79,17 @@
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
+/* What the person wrote meanwhile, as their messages are. */
+.work-log-lines li[data-kind="yours"] p {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline-start: auto;
+  padding: 5px 12px;
+  border-radius: 14px;
+  border-end-end-radius: 4px;
+  background: var(--accent);
+  color: var(--surface);
+}
 .work-log-lines li[data-kind="thought"] {
   color: var(--muted);
   font-size: 13px;

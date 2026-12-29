@@ -182,6 +182,8 @@
     "unavailable": "Bragnan non può ancora agire: collega un fornitore di modelli in Il mio Bragnan.",
     "steer": "Aggiungi alla richiesta in corso",
     "steerPlaceholder": "Aggiungi un’istruzione mentre Bragnan lavora…",
+    "instead": "Invia invece questo: ciò che è in attesa non verrà fatto",
+    "insteadPlaceholder": "Oppure scrivi cosa vuoi invece…",
     "uploading": "Caricamento degli allegati…",
     "recent": {
       "open": "Richieste recenti",
@@ -1955,7 +1957,10 @@
       "uncertain": "esito sconosciuto"
     },
     "steered": "Istruzione aggiunta. Bragnan ne terrà conto.",
+    "saidInstead": "Inviato. Ciò che era in attesa non verrà fatto, e Bragnan prosegue con il tuo messaggio.",
     "approval": {
+      "inWords": "Scrivi qualcos'altro",
+      "inWordsAbout": "Scrivi nel campo del messaggio cosa vuoi invece. Ciò che è in attesa non verrà fatto, e Bragnan prosegue con il tuo messaggio. Un messaggio non consente mai nulla: solo il pulsante lo fa.",
       "title": "Consentire: {action}?",
       "risk": {
         "low": "Rischio basso",
@@ -2384,6 +2389,7 @@
       "worked": "Ha lavorato per {time}",
       "working": "Lavora da {time}",
       "thought": "Pensa",
+      "yours": "Hai scritto",
       "more": "Leggi tutto",
       "less": "Mostra meno"
     }

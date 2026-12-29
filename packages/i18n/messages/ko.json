@@ -182,6 +182,8 @@
     "unavailable": "Bragnan이 아직 작동할 수 없습니다: 내 Bragnan에서 모델 제공자를 연결하세요.",
     "steer": "현재 요청에 추가",
     "steerPlaceholder": "Bragnan이 작업하는 동안 지침 추가...",
+    "instead": "대신 이것을 보내세요: 기다리던 일은 실행되지 않습니다",
+    "insteadPlaceholder": "또는 대신 원하는 것을 말하세요…",
     "uploading": "첨부 파일 업로드 중...",
     "recent": {
       "open": "최근 요청",
@@ -1955,7 +1957,10 @@
       "uncertain": "결과 불명"
     },
     "steered": "지시가 추가되었습니다. Bragnan이 이를 고려할 것입니다.",
+    "saidInstead": "보냈습니다. 기다리던 일은 실행되지 않으며, Bragnan이 당신의 메시지로 계속 진행합니다.",
     "approval": {
+      "inWords": "다른 말을 하세요",
+      "inWordsAbout": "메시지 필드에 대신 원하는 내용을 적으세요. 기다리던 일은 실행되지 않으며, Bragnan이 당신의 메시지로 계속 진행합니다. 메시지로는 아무것도 허용되지 않습니다. 오직 버튼만이 허용합니다.",
       "title": "{action}을(를) 허용하시겠습니까?",
       "risk": {
         "low": "낮은 위험",
@@ -2384,6 +2389,7 @@
       "worked": "{time} 동안 작업했습니다",
       "working": "{time} 동안 작업 중입니다",
       "thought": "생각합니다",
+      "yours": "작성하셨습니다",
       "more": "전체 읽기",
       "less": "간단히 보기"
     }

@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, Tooltip, UnstyledButton } from "@mantine/core";
+import { ActionIcon, Anchor, Button, Tooltip, UnstyledButton } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { notifications } from "@mantine/notifications";
 import { modelFailure, providerSaid } from "@bragnan/client/modelTrouble";
@@ -85,6 +85,13 @@ export function RunSpeech({
   const waiting = useTranslations("inbox")("approvalsTitle");
   const pending = view.approvals.filter((a) => a.status === "pending");
   const approval = pending[0];
+  const setAwaits = useUi((s) => s.setAwaits);
+  const awaits = !!approval;
+  useEffect(() => {
+    if (!awaits) return;
+    setAwaits(runId);
+    return () => setAwaits(null);
+  }, [awaits, runId, setAwaits]);
   // Those asked at the same time make one question.
   const others = pending.slice(1).filter((a) => a.batchId === approval?.batchId);
   const later = pending.length - 1 - others.length;
@@ -148,6 +155,7 @@ export function RunSpeech({
             asked={[approval, ...others]}
             onLive={approval.tool === "browser_handover" ? onLive : undefined}
           >
+            <InYourWords />
             {later > 0 && <span className="text-[11px] text-muted">{t("say.more", { count: later })}</span>}
           </ApprovalCard>
         ) : (
@@ -168,6 +176,30 @@ export function RunSpeech({
         )}
       </div>
     </>
+  );
+}
+
+/** Leads to the field, where what is written answers instead of the buttons. */
+function InYourWords() {
+  const t = useTranslations("run.approval");
+  return (
+    // Under it: what is asked, above, stays in sight.
+    <Tooltip
+      label={t("inWordsAbout")}
+      position="bottom"
+      multiline
+      maw={280}
+      events={{ hover: true, focus: true, touch: true }}
+    >
+      <Anchor
+        component="button"
+        type="button"
+        size="11px"
+        onClick={() => document.querySelector<HTMLElement>("[data-composer]")?.focus()}
+      >
+        {t("inWords")}
+      </Anchor>
+    </Tooltip>
   );
 }
 

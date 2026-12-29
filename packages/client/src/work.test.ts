@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { NO_WORK, plain, withAloud, withPhase, withStep, withThought, workedSeconds } from "./work";
+import {
+  NO_WORK,
+  plain,
+  withAloud,
+  withPhase,
+  withStep,
+  withThought,
+  withYours,
+  workedSeconds,
+} from "./work";
 
 const at = (seconds: number) => new Date(1_800_000_000_000 + seconds * 1000).toISOString();
 
@@ -24,6 +33,16 @@ describe("what a request did on the way to its answer", () => {
     expect(withAloud(NO_WORK, { kind: "thought", text: "Long", cut: true }).lines).toEqual([
       { kind: "thought", text: "Long…" },
     ]);
+  });
+
+  it("keeps what the person wrote meanwhile in its place, in their words", () => {
+    const work = withStep(withYours(withStep(NO_WORK, "s1"), " Not **Sam**, Alex\n"), "s2");
+    expect(work.lines).toEqual([
+      { kind: "step", id: "s1" },
+      { kind: "yours", text: "Not **Sam**, Alex" },
+      { kind: "step", id: "s2" },
+    ]);
+    expect(withYours(NO_WORK, " ")).toBe(NO_WORK);
   });
 
   it("counts the time it works, not the time it waits", () => {

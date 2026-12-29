@@ -182,6 +182,8 @@
     "unavailable": "Bragnan kan inte agera än: anslut en modellleverantör i Min Bragnan.",
     "steer": "Lägg till i den aktuella förfrågan",
     "steerPlaceholder": "Lägg till en instruktion medan Bragnan arbetar…",
+    "instead": "Skicka detta i stället: det som väntar kommer inte att göras",
+    "insteadPlaceholder": "Eller säg vad du vill i stället…",
     "uploading": "Laddar upp bilagor…",
     "recent": {
       "open": "Senaste förfrågningar",
@@ -1955,7 +1957,10 @@
       "uncertain": "utfall okänt"
     },
     "steered": "Instruktion tillagd. Bragnan kommer att ta hänsyn till den.",
+    "saidInstead": "Skickat. Det som väntade kommer inte att göras, och Bragnan går vidare med ditt meddelande.",
     "approval": {
+      "inWords": "Säg något annat",
+      "inWordsAbout": "Skriv i meddelandefältet vad du vill i stället. Det som väntar kommer inte att göras, och Bragnan går vidare med ditt meddelande. Ett meddelande tillåter aldrig något: bara knappen gör det.",
       "title": "Tillåt: {action}?",
       "risk": {
         "low": "Låg risk",
@@ -2384,6 +2389,7 @@
       "worked": "Arbetade i {time}",
       "working": "Arbetar i {time}",
       "thought": "Tänker",
+      "yours": "Du skrev",
       "more": "Läs allt",
       "less": "Visa mindre"
     }
