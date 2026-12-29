@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Presence } from "@/components/Presence";
 import { oldLink } from "@/lib/oldLinks";
 import { routeOf, signInPath } from "@/lib/routes";
+import { SHELL_HEADER } from "@/lib/offline/shell";
 import { loadHome } from "@/lib/server";
 
 const demo = process.env.NEXT_PUBLIC_BRAGNAN_DEMO === "1";
@@ -20,7 +21,9 @@ export default async function HomeLayout({ children }: { children: React.ReactNo
   // Before asking the API anything: the robots that try every address cost nothing.
   const route = routeOf(asked);
   if (!route) notFound();
-  const initial = await loadHome();
+  // The page a device keeps to open by itself (ADR-0245) is the same for everybody: it reads who is there.
+  const initial =
+    !demo && (await headers()).has(SHELL_HEADER) ? { kind: "unknown" as const } : await loadHome();
   if (initial.kind === "signedOut") redirect(initial.to === "/login" ? signInPath(asked) : initial.to);
   return (
     <HydrationBoundary state={initial.kind === "signedIn" ? initial.state : undefined}>

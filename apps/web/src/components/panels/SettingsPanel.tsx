@@ -14,8 +14,9 @@ import { setLocaleCookie } from "@/lib/locale";
 import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
 import { tour, useGuide } from "@/lib/guide";
 import { HomeLayout } from "@/components/layouts/HomeLayout";
+import { canKeep, keeps, setKeeps, useOffline } from "@/lib/offline/device";
 import { CARD_HOURS, useCardHours, useHologram } from "@/lib/preferences";
-import { menuFor, sectionsFor } from "@/lib/access";
+import { menuFor, sectionsFor, useOffered } from "@/lib/access";
 import { firstSection } from "@/lib/routes";
 import { lastSeen } from "@/lib/sections";
 import type { SectionsPanelId } from "@/lib/settingsTabs";
@@ -26,7 +27,7 @@ import { useRelativeTime } from "@/lib/time";
 import { useSure } from "@/lib/useSure";
 import { NameFields, type PersonName } from "../NameFields";
 import { DeviceIcon } from "../DeviceIcon";
-import { InfoBadge } from "../Explain";
+import { DisabledReason, InfoBadge } from "../Explain";
 import { RoleNotice } from "../RoleNotice";
 import { AutomationCareSettings } from "./AutomationCareSettings";
 import { BackupsSettings } from "./BackupsSettings";
@@ -324,7 +325,9 @@ function General() {
           description={t("settings.pointer.help")}
           checked={pointerLight}
           onChange={(e) => setPointerLight(e.currentTarget.checked)}
+          mb="sm"
         />
+        <OfflineSwitch />
       </section>
       <ProfileForm
         key={`${me.user.first_name}|${me.user.last_name}`}
@@ -368,6 +371,27 @@ function HologramSwitch() {
       mb="sm"
       data-testid="hologram-switch"
     />
+  );
+}
+
+/** Whether this device opens the app, and what was read on it, without a connection (ADR-0245). */
+function OfflineSwitch() {
+  const t = useTranslations("settings.offline");
+  // The choice is this device's: it is read again when it changes.
+  useOffline((s) => s.changes);
+  const offered = useOffered("offline_copies");
+  const able = canKeep() && offered;
+  return (
+    <DisabledReason reason={able ? null : t(offered ? "unable" : "off")} className="block">
+      <Switch
+        label={t("label")}
+        description={t("help")}
+        checked={offered && keeps()}
+        disabled={!able}
+        onChange={(e) => void setKeeps(e.currentTarget.checked)}
+        data-testid="offline-switch"
+      />
+    </DisabledReason>
   );
 }
 

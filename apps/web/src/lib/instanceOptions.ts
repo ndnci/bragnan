@@ -74,6 +74,7 @@ export const OPTION_CARDS = {
     "feature_openai_api",
     "feature_scim",
     "feature_answer_links",
+    "feature_offline_copies",
     "feature_chats",
     "feature_public_apps",
     "feature_group_spaces",

@@ -27,6 +27,7 @@ import { appPlace } from "@bragnan/client/answerApp";
 import { underWay } from "@bragnan/client/backups";
 import { providerName } from "@bragnan/client/providers";
 import type { Thinking } from "@bragnan/client/thinking";
+import { copies, forgetHere } from "./offline/device";
 import { readAgain } from "./readAgain";
 import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
@@ -36,8 +37,11 @@ import type { Private } from "./requestLimits";
 
 export { inboxKeys, keys, providerKeys };
 
-/** Same-origin client: the web app is served behind the same origin as the API. */
-export const api = createBragnanClient();
+/**
+ * Same-origin client: the web app is served behind the same origin as the API. Without a connection, what this
+ * device kept answers (ADR-0245).
+ */
+export const api = createBragnanClient({ fetch: (input, init) => copies.fetch(new Request(input, init)) });
 
 export function useSetupStatus() {
   return useQuery({
@@ -122,6 +126,7 @@ export function useLogout() {
       forgetOver();
       forgetPlaces();
       forgetDrafts();
+      void forgetHere();
       // The next person to sign in starts from a closed screen, not the previous one's panel: its
       // address goes too, or it would be where signing in leads.
       useUi.getState().go(HOME, { replace: true });

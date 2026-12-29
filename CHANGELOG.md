@@ -32,6 +32,10 @@ its Conventional Commits.
 - **Fixed:** when a request stopped before its end, the phone app did not show the answers it offers to go on. They are buttons there too now.
 
 ### Bragnan on your phone, from the browser
+- **Bragnan opens without a connection.** Added to the home screen of your phone, it now opens at once from the device, and shows what it kept: your
+  latest requests and their answers, tasks, notifications, calendar and the names of your files. Never your vault, your bank, your health data or your
+  private requests, and signing out erases it all. A switch in **My Bragnan → Profile** changes it on each device; it is off in a browser tab.
+  ([On your phone](https://github.com/ndnci/bragnan/blob/main/docs/guide/features.md))
 - **The app opens faster**, most of all on a phone and on a slow connection. All its texts came again inside the page each time it was
   opened, about 240 KB, and the page is 30 times lighter without them; your browser now keeps them until the next version.
   What you type before the page is ready counts, and a form sent too early goes as soon as it is.

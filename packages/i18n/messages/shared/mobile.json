@@ -1025,6 +1025,10 @@
           "name": "Sharing an answer by link",
           "about": "A button beside each answer makes a link that shows a copy of it, or of its whole conversation, to anyone who has the link, without an account. It needs a role that may share by link."
         },
+        "offline_copies": {
+          "name": "Opening without a connection",
+          "about": "Each person chooses whether their device keeps the web app and a copy of what they read lately, to open it without a connection. It is on by itself only in the app added to a home screen. The vault, the bank, health data and private requests are never kept."
+        },
         "chats": {
           "name": "Chat apps",
           "about": "People talk to Bragnan from WhatsApp, Telegram, Discord and others, once you set these apps up, and are told things there. Off, nobody is answered there."
@@ -3264,6 +3268,10 @@
         "answer_links": {
           "name": "Partager une réponse par lien",
           "about": "Un bouton à côté de chaque réponse crée un lien qui affiche une copie de celle-ci, ou de toute sa conversation, à toute personne possédant le lien, sans compte. Cela nécessite un rôle autorisant le partage par lien."
+        },
+        "offline_copies": {
+          "name": "Ouverture sans connexion",
+          "about": "Chaque personne choisit si son appareil conserve l’app web et une copie de ce qu’elle a lu récemment, afin de l’ouvrir sans connexion. Cette option est activée par défaut uniquement dans l’app ajoutée à un écran d’accueil. Le coffre, la banque, les données de santé et les demandes privées ne sont jamais conservés."
         },
         "chats": {
           "name": "Messageries",
@@ -5505,6 +5513,10 @@
           "name": "Compartir una respuesta por enlace",
           "about": "Un botón junto a cada respuesta crea un enlace que muestra una copia de la misma, o de toda su conversación, a cualquiera que tenga el enlace, sin necesidad de cuenta. Requiere un rol que permita compartir por enlace."
         },
+        "offline_copies": {
+          "name": "Abrir sin conexión",
+          "about": "Cada persona elige si su dispositivo guarda la app web y una copia de lo que leyó recientemente, para abrirla sin conexión. Solo está activada automáticamente en la app añadida a la pantalla de inicio. La bóveda, el banco, los datos de salud y las solicitudes privadas nunca se guardan."
+        },
         "chats": {
           "name": "Apps de chat",
           "about": "Las personas hablan con Bragnan desde WhatsApp, Telegram, Discord y otras, una vez que configuras estas apps, y allí se les informa de cosas. Desactivado, no se responde a nadie allí."
@@ -7744,6 +7756,10 @@
         "answer_links": {
           "name": "Condivisione di una risposta tramite link",
           "about": "Un pulsante accanto a ogni risposta crea un link che mostra una copia di essa, o dell'intera conversazione, a chiunque abbia il link, senza un account. Richiede un ruolo che possa condividere tramite link."
+        },
+        "offline_copies": {
+          "name": "Apertura senza connessione",
+          "about": "Ogni persona sceglie se il proprio dispositivo conserva l'app web e una copia di ciò che ha letto di recente, per aprirla senza connessione. È attivo automaticamente solo nell'app aggiunta alla schermata iniziale. La cassaforte, la banca, i dati sanitari e le richieste private non vengono mai conservati."
         },
         "chats": {
           "name": "App di chat",
@@ -9985,6 +10001,10 @@
           "name": "Teilen einer Antwort per Link",
           "about": "Ein Button neben jeder Antwort erstellt einen Link, der eine Kopie davon oder der gesamten Unterhaltung für jeden anzeigt, der den Link hat, ohne Konto. Er erfordert eine Rolle, die das Teilen per Link erlaubt."
         },
+        "offline_copies": {
+          "name": "Öffnen ohne Verbindung",
+          "about": "Jede Person entscheidet selbst, ob ihr Gerät die Web-App und eine Kopie dessen speichert, was sie kürzlich gelesen hat, um sie ohne Verbindung zu öffnen. Dies ist nur in der zum Startbildschirm hinzugefügten App von selbst eingeschaltet. Der Tresor, die Bank, Gesundheitsdaten und private Anfragen werden niemals gespeichert."
+        },
         "chats": {
           "name": "Chat-Apps",
           "about": "Menschen sprechen mit Bragnan über WhatsApp, Telegram, Discord und andere, sobald du diese Apps eingerichtet hast, und bekommen dort Antworten. Aus: Dort wird niemandem geantwortet."
@@ -12224,6 +12244,10 @@
         "answer_links": {
           "name": "Een antwoord delen via link",
           "about": "Een knop naast elk antwoord maakt een link die een kopie toont van het antwoord of van het hele gesprek, voor iedereen die de link heeft, zonder account. Hiervoor is een rol nodig die delen via link toestaat."
+        },
+        "offline_copies": {
+          "name": "Openen zonder verbinding",
+          "about": "Iedereen kiest zelf of het apparaat de webapp en een kopie van wat diegene onlangs heeft gelezen bewaart, om deze zonder verbinding te openen. Het staat alleen vanzelf aan in de app die aan een startscherm is toegevoegd. De kluis, de bank, gezondheidsgegevens en privéverzoeken worden nooit bewaard."
         },
         "chats": {
           "name": "Chat-apps",
@@ -14465,6 +14489,10 @@
           "name": "Partilhar uma resposta por link",
           "about": "Um botão ao lado de cada resposta cria um link que mostra uma cópia dela, ou da sua conversa inteira, para qualquer pessoa que tenha o link, sem precisar de uma conta. Requer uma função que permita partilhar por link."
         },
+        "offline_copies": {
+          "name": "Abrir sem conexão",
+          "about": "Cada pessoa escolhe se o seu dispositivo guarda o aplicativo web e uma cópia do que leu recentemente, para abri-lo sem conexão. Fica ativado automaticamente apenas no aplicativo adicionado à tela inicial. O cofre, o banco, os dados de saúde e os pedidos privados nunca são guardados."
+        },
         "chats": {
           "name": "Aplicações de chat",
           "about": "As pessoas conversam com o Bragnan pelo WhatsApp, Telegram, Discord e outras, depois de as configurar, e recebem informações por lá. Desligado, ninguém recebe resposta por lá."
@@ -16704,6 +16732,10 @@
         "answer_links": {
           "name": "Dela ett svar via länk",
           "about": "En knapp bredvid varje svar skapar en länk som visar en kopia av svaret, eller av hela konversationen, för alla som har länken, utan att de behöver ett konto. Det kräver en roll som får dela via länk."
+        },
+        "offline_copies": {
+          "name": "Öppna utan anslutning",
+          "about": "Varje person väljer om sin enhet ska behålla webbappen och en kopia av det de nyligen läst, för att kunna öppna den utan anslutning. Det är på av sig självt endast i appen som lagts till på en hemskärm. Valvet, banken, hälsodata och privata förfrågningar sparas aldrig."
         },
         "chats": {
           "name": "Chattappar",
@@ -18945,6 +18977,10 @@
           "name": "Del et svar via link",
           "about": "En knap ved siden af hvert svar laver et link, der viser en kopi af det, eller af hele samtalen, til alle, der har linket, uden en konto. Det kræver en rolle, der må dele via link."
         },
+        "offline_copies": {
+          "name": "Åbne uden forbindelse",
+          "about": "Hver person vælger, om deres enhed beholder webappen og en kopi af det, de har læst for nylig, så den kan åbnes uden forbindelse. Den er kun slået til af sig selv i appen, der er føjet til en startskærm. Boksen, banken, sundhedsdata og private anmodninger gemmes aldrig."
+        },
         "chats": {
           "name": "Chatapps",
           "about": "Folk taler med Bragnan fra WhatsApp, Telegram, Discord og andre, når du har sat disse apps op, og får ting at vide der. Slået fra: ingen får svar der."
@@ -21184,6 +21220,10 @@
         "answer_links": {
           "name": "Dele et svar via lenke",
           "about": "En knapp ved siden av hvert svar lager en lenke som viser en kopi av det, eller av hele samtalen, til alle som har lenken, uten konto. Det krever en rolle som kan dele via lenke."
+        },
+        "offline_copies": {
+          "name": "Åpne uten tilkobling",
+          "about": "Hver person velger om enheten skal beholde nettappen og en kopi av det vedkommende nylig har lest, slik at den kan åpnes uten tilkobling. Den er slått på av seg selv bare i appen som er lagt til på en startskjerm. Hvelvet, banken, helsedata og private forespørsler blir aldri beholdt."
         },
         "chats": {
           "name": "Chatteapper",
@@ -23425,6 +23465,10 @@
           "name": "Vastauksen jakaminen linkillä",
           "about": "Painike jokaisen vastauksen vieressä tekee linkin, joka näyttää kopion siitä tai koko keskustelusta kenelle tahansa, jolla on linkki, ilman tiliä. Se vaatii roolin, joka saa jakaa linkillä."
         },
+        "offline_copies": {
+          "name": "Avaaminen ilman verkkoyhteyttä",
+          "about": "Jokainen valitsee itse, säilyttääkö hänen laitteensa verkkosovelluksen ja kopion viimeksi lukemastaan, jotta sen voi avata ilman verkkoyhteyttä. Se on automaattisesti päällä vain kotinäytölle lisätyssä sovelluksessa. Holvia, pankkia, terveystietoja ja yksityisiä pyyntöjä ei koskaan säilytetä."
+        },
         "chats": {
           "name": "Chat-sovellukset",
           "about": "Ihmiset puhuvat Bragnanille WhatsAppista, Telegramista, Discordista ja muista, kun olet määrittänyt nämä sovellukset, ja heille kerrotaan asioita siellä. Pois päältä: kukaan ei saa vastausta siellä."
@@ -25664,6 +25708,10 @@
         "answer_links": {
           "name": "通过链接分享回答",
           "about": "每个回答旁边的按钮会生成一个链接，该链接向任何拥有它的人显示该回答或其整个对话的副本，无需账户。它需要一个允许通过链接分享的角色。"
+        },
+        "offline_copies": {
+          "name": "无网络连接时打开",
+          "about": "每个人都可以选择自己的设备是否保留 Web 应用以及最近阅读内容的副本，以便在没有网络连接时打开。只有在添加到主屏幕的应用中，此功能才会自动开启。保险库、银行、健康数据和私密请求绝不会被保留。"
         },
         "chats": {
           "name": "聊天应用",
@@ -27905,6 +27953,10 @@
           "name": "リンクで回答を共有する",
           "about": "各回答の横にあるボタンから、リンクを作成できます。そのリンクを持つ人は、アカウントなしでその回答または会話全体のコピーを表示できます。この機能には、リンクで共有を許可するロールが必要です。"
         },
+        "offline_copies": {
+          "name": "接続なしで開く",
+          "about": "各ユーザーは、自分のデバイスにウェブアプリと最近読んだ内容のコピーを保存し、接続なしで開けるようにするかどうかを選択します。ホーム画面に追加したアプリでのみ自動的にオンになります。保管庫、銀行、健康データ、プライベートなリクエストは決して保存されません。"
+        },
         "chats": {
           "name": "チャットアプリ",
           "about": "これらのアプリを設定すると、ユーザーはWhatsApp、Telegram、DiscordなどからBragnanに話しかけ、そこで知らせを受け取ることができます。オフの場合、そこでは誰にも応答しません。"
@@ -30144,6 +30196,10 @@
         "answer_links": {
           "name": "링크로 답변 공유",
           "about": "각 답변 옆에 있는 버튼은 링크를 생성하여 해당 답변 또는 전체 대화의 복사본을 링크를 가진 사람에게 계정 없이 보여줍니다. 링크로 공유할 수 있는 역할이 필요합니다."
+        },
+        "offline_copies": {
+          "name": "연결 없이 열기",
+          "about": "각 사용자는 자신의 기기에 웹 앱과 최근에 읽은 내용의 사본을 보관하여 연결 없이 열 수 있는지 선택합니다. 홈 화면에 추가된 앱에서만 자동으로 켜집니다. 보관함, 은행, 건강 데이터 및 비공개 요청은 절대 보관되지 않습니다."
         },
         "chats": {
           "name": "채팅 앱",
@@ -32385,6 +32441,10 @@
           "name": "مشاركة إجابة عبر الرابط",
           "about": "زر بجانب كل إجابة ينشئ رابطًا يُظهر نسخة منها، أو من محادثتها بأكملها، لأي شخص لديه الرابط، دون حساب. يتطلب دورًا يسمح بالمشاركة عبر الرابط."
         },
+        "offline_copies": {
+          "name": "الفتح دون اتصال",
+          "about": "يختار كل شخص ما إذا كان جهازه يحتفظ بتطبيق الويب ونسخة مما قرأه مؤخرًا، لفتحه دون اتصال. يكون مفعّلًا تلقائيًا فقط في التطبيق المضاف إلى الشاشة الرئيسية. لا يتم الاحتفاظ أبدًا بالخزنة والبنك والبيانات الصحية والطلبات الخاصة."
+        },
         "chats": {
           "name": "تطبيقات الدردشة",
           "about": "يتحدث الناس إلى Bragnan من WhatsApp وTelegram وDiscord وغيرها، بمجرد إعداد هذه التطبيقات، وتُقال لهم أشياء هناك. عند الإيقاف، لا يُرد على أحد هناك."
@@ -34624,6 +34684,10 @@
         "answer_links": {
           "name": "लिंक द्वारा उत्तर साझा करना",
           "about": "प्रत्येक उत्तर के बगल में एक बटन एक लिंक बनाता है जो उसकी प्रति, या उसकी पूरी बातचीत, किसी को भी दिखाता है जिसके पास लिंक है, बिना खाते के। इसके लिए एक भूमिका की आवश्यकता है जो लिंक द्वारा साझा कर सके।"
+        },
+        "offline_copies": {
+          "name": "कनेक्शन के बिना खोलना",
+          "about": "हर व्यक्ति चुनता है कि उसका डिवाइस वेब ऐप और हाल में पढ़ी गई सामग्री की एक प्रति रखे या नहीं, ताकि उसे कनेक्शन के बिना खोला जा सके। यह केवल होम स्क्रीन पर जोड़े गए ऐप में अपने आप चालू रहता है। वॉल्ट, बैंक, स्वास्थ्य डेटा और निजी अनुरोध कभी नहीं रखे जाते।"
         },
         "chats": {
           "name": "चैट ऐप्स",
@@ -36865,6 +36929,10 @@
           "name": "Cavabı bağlantı ilə paylaşma",
           "about": "Hər cavabın yanındakı düymə, hesabı olmayan hər kəsə onun və ya bütün söhbətinin nüsxəsini göstərən bir bağlantı yaradır. Bu, bağlantı ilə paylaşma rolunu tələb edir."
         },
+        "offline_copies": {
+          "name": "Bağlantı olmadan açma",
+          "about": "Hər kəs öz cihazının veb tətbiqi və son oxuduqlarının bir nüsxəsini saxlayıb-saxlamayacağını özü seçir ki, onu bağlantı olmadan aça bilsin. Bu, yalnız əsas ekrana əlavə edilmiş tətbiqdə öz-özünə aktivdir. Seyf, bank, sağlamlıq məlumatları və şəxsi sorğular heç vaxt saxlanılmır."
+        },
         "chats": {
           "name": "Söhbət tətbiqləri",
           "about": "Siz bu tətbiqləri qurduqdan sonra insanlar WhatsApp, Telegram, Discord və digərlərindən Bragnan ilə danışır və orada onlara məlumat verilir. Söndürüldükdə orada heç kimə cavab verilmir."
@@ -39104,6 +39172,10 @@
         "answer_links": {
           "name": "Պատասխանի տարածում հղումով",
           "about": "Յուրաքանչյուր պատասխանի կողքին գտնվող կոճակը ստեղծում է հղում, որը ցույց է տալիս դրա կամ ամբողջ զրույցի պատճենը յուրաքանչյուրին, ով ունի հղումը, առանց հաշիվ ունենալու։ Անհրաժեշտ է դեր, որը թույլ է տալիս տարածել հղումով։"
+        },
+        "offline_copies": {
+          "name": "Բացում առանց կապի",
+          "about": "Յուրաքանչյուր ոք ինքն է ընտրում՝ արդյոք իր սարքը պահպանում է վեբ հավելվածը և վերջերս կարդացածի պատճենը՝ առանց կապի բացելու համար։ Այն ինքնաբերաբար միացված է միայն գլխավոր էկրանին ավելացված հավելվածում։ Պահոցը, բանկը, առողջական տվյալները և գաղտնի հարցումները երբեք չեն պահպանվում։"
         },
         "chats": {
           "name": "Զրույցի հավելվածներ",
@@ -41345,6 +41417,10 @@
           "name": "პასუხის გაზიარება ბმულით",
           "about": "ღილაკი თითოეული პასუხის გვერდით ქმნის ბმულს, რომელიც აჩვენებს მის ასლს, ან მისი მთელი საუბრის ასლს, ნებისმიერს, ვისაც აქვს ბმული, ანგარიშის გარეშე. მას სჭირდება როლი, რომელსაც შეუძლია გაზიარება ბმულით."
         },
+        "offline_copies": {
+          "name": "გახსნა კავშირის გარეშე",
+          "about": "თითოეული ადამიანი თავად წყვეტს, შეინახოს თუ არა მისმა მოწყობილობამ ვებ აპი და ბოლო დროს წაკითხულის ასლი, რათა კავშირის გარეშე გახსნას. ის თავისით ჩართულია მხოლოდ მთავარ ეკრანზე დამატებულ აპში. სეიფი, ბანკი, ჯანმრთელობის მონაცემები და პირადი მოთხოვნები არასოდეს ინახება."
+        },
         "chats": {
           "name": "ჩატის აპები",
           "about": "ადამიანები Bragnan-ს ესაუბრებიან WhatsApp-იდან, Telegram-იდან, Discord-იდან და სხვა აპებიდან, როგორც კი ამ აპებს დააყენებთ, და იქ ეუბნებიან რამეს. გამორთულზე იქ არავის ეპასუხება."
@@ -43584,6 +43660,10 @@
         "answer_links": {
           "name": "Cevabı bağlantı ile paylaşma",
           "about": "Her cevabın yanındaki bir düğme, bağlantıya sahip olan herkese, hesap açmadan, cevabın veya tüm konuşmasının bir kopyasını gösteren bir bağlantı oluşturur. Bağlantı ile paylaşma izni olan bir role ihtiyaç duyar."
+        },
+        "offline_copies": {
+          "name": "Bağlantı olmadan açma",
+          "about": "Herkes, cihazının web uygulamasını ve son zamanlarda okuduğu şeylerin bir kopyasını bağlantı olmadan açabilmek için saklayıp saklamayacağını kendisi seçer. Yalnızca ana ekrana eklenen uygulamada kendiliğinden açıktır. Kasa, banka, sağlık verileri ve özel istekler asla saklanmaz."
         },
         "chats": {
           "name": "Sohbet uygulamaları",
@@ -45825,6 +45905,10 @@
           "name": "Публикация ответа по ссылке",
           "about": "Кнопка рядом с каждым ответом создает ссылку, которая показывает копию ответа или всего разговора любому, у кого есть ссылка, без регистрации. Требуется роль, разрешающая публикацию по ссылке."
         },
+        "offline_copies": {
+          "name": "Открытие без подключения",
+          "about": "Каждый человек сам решает, сохраняет ли его устройство веб-приложение и копию недавно прочитанного, чтобы открывать его без подключения. Эта функция включается сама по себе только в приложении, добавленном на главный экран. Хранилище, банк, медицинские данные и личные запросы никогда не сохраняются."
+        },
         "chats": {
           "name": "Приложения для чатов",
           "about": "Люди общаются с Bragnan через WhatsApp, Telegram, Discord и другие приложения, как только вы их настроите, и получают там ответы. Выкл.: там никому не отвечают."
@@ -48064,6 +48148,10 @@
         "answer_links": {
           "name": "Поширення відповіді посиланням",
           "about": "Кнопка поруч із кожною відповіддю створює посилання, яке показує копію цієї відповіді або всієї розмови будь-кому, хто має посилання, без облікового запису. Для цього потрібна роль, яка дозволяє поширення посиланням."
+        },
+        "offline_copies": {
+          "name": "Відкриття без з’єднання",
+          "about": "Кожна людина сама вирішує, чи зберігає її пристрій вебзастосунок і копію нещодавно прочитаного, щоб відкривати його без з’єднання. Це ввімкнено за замовчуванням лише в застосунку, доданому на головний екран. Сховище, банк, дані про здоров’я та приватні запити ніколи не зберігаються."
         },
         "chats": {
           "name": "Чат-застосунки",

@@ -257,7 +257,14 @@
   "panel": {
     "unavailableTitle": "Nog niet beschikbaar in deze versie",
     "unavailableBody": "Deze module maakt deel uit van Bragnan en wordt geïmplementeerd. Er wordt niets gesimuleerd.",
-    "backTo": "Terug naar {screen}"
+    "backTo": "Terug naar {screen}",
+    "notLoaded": {
+      "offlineTitle": "Dit scherm heeft de verbinding nodig",
+      "offlineBody": "Dit apparaat bewaart de verzoeken, de taken, de agenda, de automatiseringen en de namen van de bestanden. Dit scherm opent vanzelf zodra de verbinding terug is.",
+      "title": "Dit scherm is niet geladen",
+      "body": "De bestanden zijn niet van de server gekomen. De verbinding kan even verbroken zijn geweest, of Bragnan is zojuist bijgewerkt.",
+      "retry": "Opnieuw proberen"
+    }
   },
   "setup": {
     "title": "Welkom bij Bragnan",
@@ -1192,6 +1199,12 @@
     "pointer": {
       "label": "Aanwijzer met licht",
       "help": "Bragnans eigen aanwijzer, met een zacht licht eromheen. Alleen op dit apparaat."
+    },
+    "offline": {
+      "label": "Openen zonder verbinding",
+      "help": "Dit apparaat bewaart de app en een kopie van wat je leest: je nieuwste verzoeken en hun antwoorden, taken, meldingen, agenda en de namen van je bestanden, gedurende {$offlineDays} dagen. Het opent ook sneller. Nooit je kluis, je bankgegevens, je gezondheidsgegevens of je privéverzoeken. Alles wordt gewist wanneer je je afmeldt. Laat het uitgeschakeld staan op een computer die anderen gebruiken.",
+      "off": "Een beheerder heeft dit voor iedereen op deze Bragnan uitgeschakeld.",
+      "unable": "Deze browser kan Bragnan niet zelfstandig openen: er is een https-adres en een recente browser nodig."
     },
     "hologram": {
       "label": "Hologram boven de bol",
@@ -14362,6 +14375,12 @@
         "value_on": "Aan: mensen mogen hun computers verbinden",
         "value_off": "Uit: geen computer is verbonden of wordt bereikt"
       },
+      "feature_offline_copies": {
+        "name": "Openen zonder verbinding",
+        "about": "Iedereen kiest zelf of het apparaat de webapp en een kopie van wat diegene onlangs heeft gelezen bewaart, om deze zonder verbinding te openen. Het staat alleen vanzelf aan in de app die aan een startscherm is toegevoegd. De kluis, de bank, gezondheidsgegevens en privéverzoeken worden nooit bewaard.",
+        "value_on": "Aan: iedereen beslist voor het eigen apparaat",
+        "value_off": "Uit: geen enkel apparaat bewaart iets, en wat het bewaarde wordt gewist de volgende keer dat het Bragnan opent"
+      },
       "feature_chats": {
         "name": "Chat-apps",
         "about": "Mensen praten met Bragnan via WhatsApp, Telegram, Discord en andere apps, zodra je deze apps instelt, en krijgen daar dingen te horen. Uit: daar krijgt niemand antwoord.",
@@ -15097,6 +15116,10 @@
     },
     "kept": "Er gaat niets verloren: je verzoeken gaan verder waar ze waren, en het bericht dat je aan het schrijven was, wordt bewaard.",
     "silent": "Bragnan reageert niet. Deze pagina blijft proberen, en het bericht dat je aan het schrijven was, wordt bewaard.",
+    "silentKept": "Bragnan antwoordt niet. Deze pagina blijft het proberen en toont wat dit apparaat op {when} heeft bewaard.",
+    "offline": "Geen verbinding. Wat je schrijft blijft hier tot de verbinding terug is.",
+    "offlineKept": "Geen verbinding. Je ziet wat dit apparaat op {when} heeft bewaard.",
+    "notKept": "Geen verbinding. Dit apparaat heeft niet alles van dit scherm bewaard: de rest komt vanzelf terug zodra de verbinding er weer is.",
     "renewed": "Bragnan is nu op versie {version}. Maak af waar je mee bezig was en laad de pagina opnieuw.",
     "reload": "Opnieuw laden"
   },
