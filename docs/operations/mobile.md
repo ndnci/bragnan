@@ -33,8 +33,8 @@ release.
 To update, do the same with the next file: your instances and settings stay. The app does not look for a new version by itself. On the
 [page of the releases](https://github.com/ndnci/bragnan/releases), **Watch → Custom → Releases** has GitHub tell you.
 
-This file cannot receive notifications yet: the app says so in Settings, and your inbox still has everything. Your
-[chat apps](chat-apps.md) can notify you meanwhile.
+Turn notifications on in the app, in **Settings**. They come through Google: on a phone without its services, the app says that it
+cannot receive them, your inbox still has everything, and your [chat apps](chat-apps.md) can notify you instead.
 
 To check it before you install it, on a computer with the Android tools and the GitHub command:
 

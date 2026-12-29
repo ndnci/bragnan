@@ -8,7 +8,7 @@ its Conventional Commits.
 
 ### The Android app, to download
 - **Each version now has the Android app as a file on GitHub**, `bragnan-android.apk`, for who does not use Google Play. It is always signed with the same
-  key, so the next one installs over it and your phone stays paired. It has no notifications yet.
+  key, so the next one installs over it and your phone stays paired.
   ([Installing the app](https://github.com/ndnci/bragnan/blob/main/docs/operations/mobile.md#installing-the-app))
 
 ### Answering in your own words

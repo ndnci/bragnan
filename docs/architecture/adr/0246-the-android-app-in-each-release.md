@@ -32,4 +32,6 @@ This amends ADR-0129: no workflow held a key of the app.
 - Whoever can change a workflow of the repository and run it could sign an app with this key. Only the maintainers can.
 - A lost key ends the updates: people would install the app again and pair their phone again.
 - The file does not update itself. The guide says how to get the next one.
-- Notifications need a build that knows a project of Expo and of Firebase. Until then, the app says that it has none.
+- Notifications need a project of Expo and one of Firebase, which the workflow gives to the signed build alone. In a copy of the repository without them, the app
+  is built all the same, and says that it cannot be notified.
+- Its native parts are compressed, half the size to download. Android unpacks them when it installs the app, which then takes more room on the phone.
