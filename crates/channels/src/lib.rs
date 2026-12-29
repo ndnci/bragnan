@@ -389,6 +389,9 @@ pub struct Clients {
     spaces: bool,
 }
 
+/// Talking to the assistant from a chat app, in `contracts/features.json`.
+pub const FEATURE: &str = "chats";
+
 fn closed_window(channel: Channel) -> Error {
     Error::new(
         ErrorKind::Conflict,
@@ -404,7 +407,9 @@ impl Clients {
     /// The chat apps the configuration sets up.
     pub fn from_config(cfg: &Config) -> Result<Self, Error> {
         let mut live = Vec::new();
-        for c in ALL {
+        // Off, nobody is answered there and nothing is told there.
+        let offered = cfg.features.has(FEATURE);
+        for c in ALL.iter().filter(|_| offered) {
             if let Some(client) = (c.about().build)(cfg)? {
                 live.push(client);
             }

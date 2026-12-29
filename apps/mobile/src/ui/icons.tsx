@@ -57,6 +57,7 @@ const drawings = {
     "M9 8h10",
   ],
   check: ["M5 12l5 5l10 -10"],
+  features: ["M4 4h6v6h-6z", "M14 4h6v6h-6z", "M4 14h6v6h-6z", "M14 17h6", "M17 14v6"],
   /** A point of a check: not looked at yet, respected, not respected. */
   point: ["M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"],
   pointHolds: ["M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0", "M9 12l2 2l4 -4"],

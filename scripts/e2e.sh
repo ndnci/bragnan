@@ -80,6 +80,9 @@ done
 
 compose_dev exec -T postgres createdb -U postgres -O bragnan_owner "$DB"
 export DATABASE_URL="${DATABASE_URL%/*}/$DB"
+# Off on a new instance (ADR-0238), and part of the story.
+export BRAGNAN_FEATURE_CUSTOM_ROLES=on BRAGNAN_FEATURE_TRAINING=on BRAGNAN_FEATURE_GITHUB=on
+export BRAGNAN_FEATURE_WAYS_OUT=on BRAGNAN_FEATURE_LOCAL_MODELS=on BRAGNAN_FEATURE_SCIENCE_KITS=on BRAGNAN_FEATURE_SINGLE_SIGN_ON=on
 export BRAGNAN_MODE=test BRAGNAN_PUBLIC_URL="http://localhost:$WEB_PORT" BRAGNAN_BIND_ADDR="127.0.0.1:$API_PORT"
 # A test-only sign-in provider (apps/web/e2e/fake-oidc.mjs) for the single sign-on story.
 PORT=$IDP_PORT CLIENT_ID=bragnan-e2e CLIENT_SECRET=e2e-secret node apps/web/e2e/fake-oidc.mjs >"$LOG_DIR/idp.log" 2>&1 &

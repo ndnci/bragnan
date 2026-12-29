@@ -361,7 +361,8 @@ impl Proposal {
 pub async fn propose(
     db: &Db,
     scope: Scope,
-    run_id: Uuid,
+    // None: the person asks for it on a screen.
+    run_id: Option<Uuid>,
     thing: Thing,
     wanted: &Wanted,
     note: &str,
@@ -424,6 +425,17 @@ pub async fn asked(tx: &mut Tx) -> Result<Vec<Proposal>, Error> {
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)
+}
+
+/// What the person sent and nobody answered, by kind and target, with when.
+pub async fn sent(tx: &mut Tx) -> Result<HashMap<(String, String), OffsetDateTime>, Error> {
+    let rows: Vec<(String, String, OffsetDateTime)> = sqlx::query_as(
+        "SELECT kind, target, created_at FROM proposals WHERE user_id = app_user() AND status = 'asked'",
+    )
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(rows.into_iter().map(|(k, t, at)| ((k, t), at)).collect())
 }
 
 /// How many wait for the person.

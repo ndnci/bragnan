@@ -147,7 +147,7 @@ export function firstSection(panel: SectionsPanelId): string {
 
 /** Views inside a section that have an address of their own. */
 const SECTION_VIEWS: Record<string, readonly string[]> = {
-  general: ["layouts", "layouts-phone"],
+  home: ["layouts", "layouts-phone"],
   import: ["ssh", "conversations"],
   updates: ["versions"],
 };
@@ -299,6 +299,12 @@ export const PAGES = [
   "/p/{address}",
 ] as const;
 
+/** Addresses a view had before it moved to another section: they go on opening it. */
+const MOVED: Entry[] = SECTION_VIEWS.home!.map((view) => ({
+  path: `/account/general/${view}`,
+  read: () => ({ panel: "account", section: "home", view }),
+}));
+
 /** Every path of the app, as `contracts/app-routes.json` lists them. */
 export const PATHS: readonly string[] = ENTRIES.map((e) => e.path);
 
@@ -353,7 +359,7 @@ export function routeOf(address: string): Route | null {
     return null;
   }
   const parts = url.pathname.split("/").filter(Boolean);
-  for (const entry of ENTRIES) {
+  for (const entry of [...ENTRIES, ...MOVED]) {
     const params = match(entry.path, parts);
     if (params) return entry.read(params, url.searchParams);
   }
