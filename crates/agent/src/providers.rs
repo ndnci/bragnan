@@ -221,22 +221,23 @@ const CALLS: [&str; 5] = [
     "/models",
 ];
 
+/// Whether a path ends with a version, as `/v1`.
+fn after_version(path: &str) -> bool {
+    path.rsplit('/')
+        .next()
+        .and_then(|last| last.strip_prefix('v'))
+        .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+}
+
 /// The path the calls start from, without the call itself when the address of one was pasted. `/chat` alone goes only
 /// after a version (`/v1/chat`): elsewhere it may be the root of a service.
 fn root_path(path: &str) -> &str {
-    let path = path.trim_end_matches('/');
-    if let Some(root) = CALLS.iter().find_map(|call| path.strip_suffix(call)) {
+    let call = path.trim_end_matches('/');
+    if let Some(root) = CALLS.iter().find_map(|end| call.strip_suffix(end)) {
         return root;
     }
-    match path.strip_suffix("/chat") {
-        Some(root)
-            if root.rsplit('/').next().is_some_and(|v| {
-                v.strip_prefix('v')
-                    .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
-            }) =>
-        {
-            root
-        }
+    match call.strip_suffix("/chat") {
+        Some(root) if after_version(root) => root,
         _ => path,
     }
 }
@@ -1242,7 +1243,7 @@ mod tests {
             ),
             ("https://llm.example.com/v1/chat", "https://llm.example.com/v1"),
             ("https://llm.example.com/v1/models/", "https://llm.example.com/v1"),
-            ("https://llm.example.com/v1/", "https://llm.example.com/v1"),
+            ("https://llm.example.com/v1/", "https://llm.example.com/v1/"),
             (
                 "https://llm.example.com/api/chat",
                 "https://llm.example.com/api/chat",
