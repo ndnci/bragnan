@@ -61,6 +61,7 @@ function BriefForm({
   /** Among the automations: back to their list. */
   onClose?: () => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("brief");
   const tc = useTranslations();
   const format = useFormatter();
@@ -181,7 +182,7 @@ function BriefForm({
         </Button>
         {brief && (
           <>
-            <DisabledReason reason={brief.on ? null : t("pausedHint")}>
+            <DisabledReason info={tips("briefNow")} reason={brief.on ? null : t("pausedHint")}>
               <Button
                 variant="default"
                 leftSection={<IconSend size={14} aria-hidden="true" />}

@@ -118,6 +118,9 @@ interface UiState {
   setTalkOpen: (open: boolean) => void;
   /** Gives the whole window to the answer on screen, or puts it back in the page. */
   showAnswer: (full: boolean) => void;
+  /** The request on screen that waits for the person's answer: what they write instead settles it (ADR-0241). */
+  awaits: string | null;
+  setAwaits: (request: string | null) => void;
   /** Words to search in Memory when it opens (from the search). */
   memoryQuery: string | null;
   openMemorySearch: (q: string) => void;
@@ -198,6 +201,7 @@ export const CLOSED = {
 
 export const useUi = create<UiState>((set, get) => ({
   presence: "idle",
+  awaits: null,
   menuOpen: false,
   ...CLOSED,
   go: (route, how) => {
@@ -254,6 +258,7 @@ export const useUi = create<UiState>((set, get) => ({
   readNext: false,
   setReadNext: (readNext) => set({ readNext }),
   setPresence: (presence) => set({ presence }),
+  setAwaits: (awaits) => set({ awaits }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
   openPanel: (panel) => get().go(routeOfPanel(panel)),
   closePanel: () => {

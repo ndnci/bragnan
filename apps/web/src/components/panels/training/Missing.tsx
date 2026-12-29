@@ -7,6 +7,7 @@ import { useCan } from "@/lib/access";
 import { useFeatureRequests, useRequestFeature } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { useNotify } from "../ui";
+import { Explained } from "../../Explain";
 
 /** What an administrator sets up before anything can be trained: they open its settings, others ask them. */
 export function Missing({
@@ -21,6 +22,7 @@ export function Missing({
   /** Which kit, for the administrators. */
   note: string;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("training.missing");
   const admin = useCan("features");
   const openSettings = useUi((s) => s.openSettings);
@@ -41,18 +43,20 @@ export function Missing({
         ) : waiting ? (
           <span role="status">{waiting.note === sent ? t("asked") : t("waiting")}</span>
         ) : (
-          <Button
-            size="compact-sm"
-            loading={ask.isPending}
-            onClick={() =>
-              ask.mutate(
-                { feature, note: sent },
-                { onError: notify.error, onSuccess: () => notify.saved(t("asked")) },
-              )
-            }
-          >
-            {t("ask")}
-          </Button>
+          <Explained info={tips("askTurnOn")}>
+            <Button
+              size="compact-sm"
+              loading={ask.isPending}
+              onClick={() =>
+                ask.mutate(
+                  { feature, note: sent },
+                  { onError: notify.error, onSuccess: () => notify.saved(t("asked")) },
+                )
+              }
+            >
+              {t("ask")}
+            </Button>
+          </Explained>
         )}
       </div>
     </Alert>

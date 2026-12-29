@@ -42,7 +42,7 @@ import {
   waysOutServices,
   type WayOutService,
 } from "@bragnan/client/waysOut";
-import { GuideLink, InfoBadge, WordBadge } from "../Explain";
+import { GuideLink, InfoBadge, WordBadge, Explained } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 import { WayOutForm } from "./WayOutForm";
 
@@ -510,6 +510,7 @@ function CheckResult({
 
 /** The devices at home that let others go out by them, to choose one. */
 function Devices({ way, devices, onChosen }: { way: WayOut; devices: WayOutDevice[]; onChosen: () => void }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("waysOut");
   const tc = useTranslations();
   const notify = useNotify();
@@ -540,18 +541,20 @@ function Devices({ way, devices, onChosen }: { way: WayOut; devices: WayOutDevic
         }))}
       />
       {device && (
-        <Button
-          className="self-start"
-          loading={update.isPending}
-          onClick={() =>
-            update.mutate(
-              { id: way.id, body: { exit_node: device } },
-              { onSuccess: onChosen, onError: notify.error },
-            )
-          }
-        >
-          {t("deviceUse")}
-        </Button>
+        <Explained info={tips("wayOut")}>
+          <Button
+            className="self-start"
+            loading={update.isPending}
+            onClick={() =>
+              update.mutate(
+                { id: way.id, body: { exit_node: device } },
+                { onSuccess: onChosen, onError: notify.error },
+              )
+            }
+          >
+            {t("deviceUse")}
+          </Button>
+        </Explained>
       )}
     </div>
   );

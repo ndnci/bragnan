@@ -13,6 +13,7 @@ import { choicePlace } from "../composer/ModelPicker";
 import { CopyIcon } from "../Copy";
 import { FormModal } from "../FormModal";
 import { useCurrentWorkspace } from "../WorkspaceIcon";
+import { Explained } from "../Explain";
 
 function Words({ words, tall }: { words: string; tall?: boolean }) {
   return (
@@ -91,6 +92,7 @@ export function PicturesNote({
   onRetry?: () => void;
   asking: boolean;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("modelTrouble.pictures");
   const tr = useTranslations("run");
   const setNextModel = useUi((s) => s.setNextModel);
@@ -126,20 +128,21 @@ export function PicturesNote({
             {[first, ...others].map(
               (offer, i) =>
                 offer && (
-                  <Button
-                    key={`${offer.provider_id} ${offer.model}`}
-                    size="compact-sm"
-                    radius="xl"
-                    variant={i === 0 ? "filled" : "light"}
-                    title={offer.model}
-                    className="h-auto max-w-full py-1"
-                    styles={{ label: { whiteSpace: "normal", overflowWrap: "anywhere", lineHeight: 1.25 } }}
-                    leftSection={<IconCpu size={14} aria-hidden="true" />}
-                    loading={asking}
-                    onClick={() => again(offer)}
-                  >
-                    {t("with", { model: shortModel(offer.model) })}
-                  </Button>
+                  <Explained key={`${offer.provider_id} ${offer.model}`} info={tips("askModel")}>
+                    <Button
+                      size="compact-sm"
+                      radius="xl"
+                      variant={i === 0 ? "filled" : "light"}
+                      title={offer.model}
+                      className="h-auto max-w-full py-1"
+                      styles={{ label: { whiteSpace: "normal", overflowWrap: "anywhere", lineHeight: 1.25 } }}
+                      leftSection={<IconCpu size={14} aria-hidden="true" />}
+                      loading={asking}
+                      onClick={() => again(offer)}
+                    >
+                      {t("with", { model: shortModel(offer.model) })}
+                    </Button>
+                  </Explained>
                 ),
             )}
             <Button size="compact-sm" radius="xl" variant="light" onClick={() => setModelPicker(true)}>

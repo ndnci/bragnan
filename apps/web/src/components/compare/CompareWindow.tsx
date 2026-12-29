@@ -129,6 +129,7 @@ function Ask({ runId, answers }: { runId: string; answers: ComparedAnswer[] }) {
 }
 
 function OneAnswer({ answer: a, here, alone }: { answer: ComparedAnswer; here: boolean; alone: boolean }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("message.compare");
   const format = useFormatter();
   const currency = useBudgets().data?.currency;
@@ -201,7 +202,10 @@ function OneAnswer({ answer: a, here, alone }: { answer: ComparedAnswer; here: b
         </dl>
       )}
       {!alone && !here && (
-        <DisabledReason reason={!over ? t("notYet") : phase === "succeeded" ? null : t("nothingToKeep")}>
+        <DisabledReason
+          info={tips("compareKeep")}
+          reason={!over ? t("notYet") : phase === "succeeded" ? null : t("nothingToKeep")}
+        >
           <Button
             size="compact-sm"
             variant="default"

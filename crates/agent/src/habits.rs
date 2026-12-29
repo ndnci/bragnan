@@ -893,7 +893,7 @@ async fn always_yes(tx: &mut Tx) -> Result<Vec<Proposal>, Error> {
         "SELECT a.tool, count(DISTINCT a.run_id)
            FROM approvals a JOIN runs r ON r.id = a.run_id
            JOIN conversations v ON v.id = r.conversation_id AND v.private IS NULL
-          WHERE a.reason IS NULL AND a.risk <> $1 AND a.decided_at > now() - make_interval(days => $2)
+          WHERE a.reason IS NULL AND NOT a.in_words AND a.risk <> $1 AND a.decided_at > now() - make_interval(days => $2)
             AND NOT EXISTS (SELECT 1 FROM habit_answers h
                              WHERE h.user_id = app_user() AND h.kind = 'approval' AND h.key = a.tool)
           GROUP BY a.tool

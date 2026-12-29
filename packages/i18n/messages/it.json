@@ -182,6 +182,8 @@
     "unavailable": "Bragnan non può ancora agire: collega un fornitore di modelli in Il mio Bragnan.",
     "steer": "Aggiungi alla richiesta in corso",
     "steerPlaceholder": "Aggiungi un’istruzione mentre Bragnan lavora…",
+    "instead": "Invia invece questo: ciò che è in attesa non verrà fatto",
+    "insteadPlaceholder": "Oppure scrivi cosa vuoi invece…",
     "uploading": "Caricamento degli allegati…",
     "recent": {
       "open": "Richieste recenti",
@@ -1955,7 +1957,10 @@
       "uncertain": "esito sconosciuto"
     },
     "steered": "Istruzione aggiunta. Bragnan ne terrà conto.",
+    "saidInstead": "Inviato. Ciò che era in attesa non verrà fatto, e Bragnan prosegue con il tuo messaggio.",
     "approval": {
+      "inWords": "Scrivi qualcos'altro",
+      "inWordsAbout": "Scrivi nel campo del messaggio cosa vuoi invece. Ciò che è in attesa non verrà fatto, e Bragnan prosegue con il tuo messaggio. Un messaggio non consente mai nulla: solo il pulsante lo fa.",
       "title": "Consentire: {action}?",
       "risk": {
         "low": "Rischio basso",
@@ -2384,6 +2389,7 @@
       "worked": "Ha lavorato per {time}",
       "working": "Lavora da {time}",
       "thought": "Pensa",
+      "yours": "Hai scritto",
       "more": "Leggi tutto",
       "less": "Mostra meno"
     }
@@ -15961,6 +15967,208 @@
       "martial_arts": "Arti marziali",
       "other": "Altro allenamento"
     }
+  },
+  "tips": {
+    "habit": {
+      "allow": "Da ora in poi, Bragnan lo fa senza chiedertelo. Puoi cambiare idea in Autorizzazioni.",
+      "ask": "Nulla cambia: Bragnan te lo chiede ogni volta, come oggi.",
+      "stop": "Queste notifiche non ti arrivano più. Puoi riattivarle in Notifiche.",
+      "send": "Nulla cambia: queste notifiche continuano ad arrivarti."
+    },
+    "limit": {
+      "raise": "I valori qui sopra sono ora salvati e valgono anche per le tue prossime richieste.",
+      "raiseGoOn": "I valori qui sopra sono salvati per questa richiesta e per le successive, e il lavoro riprende da dove si era fermato.",
+      "askAdmin": "Questi valori valgono per più di te: nulla cambia finché un amministratore non li accetta.",
+      "other": "Digita tu stesso i valori, al posto di quelli proposti.",
+      "keep": "Nulla cambia: il limite resta al suo valore di oggi."
+    },
+    "topic": {
+      "move": "Questa richiesta, con la sua risposta, va in quell'argomento, e il tuo prossimo messaggio la segue lì. Bragnan impara dove archiviare le prossime.",
+      "stay": "Questa richiesta non si sposta. Bragnan impara a non proporlo più per richieste come questa."
+    },
+    "slow": {
+      "look": "Apre l'elenco di ciò su cui sta lavorando il server, con la memoria e i processori in uso.",
+      "tell": "Gli amministratori vengono avvisati che una delle tue richieste sta impiegando molto tempo, con il tuo nome. Non vedono cosa hai chiesto."
+    },
+    "siteWay": "Ciò che Bragnan legge sul web può poi uscire da quest'altra connessione quando un sito lo rifiuta. Puoi cambiarlo in Il mio Bragnan, Vie d'uscita.",
+    "goOn": "Dice a Bragnan che è fatto, così che riprenda la tua richiesta.",
+    "reminder": {
+      "stop": "Ciò che ti aspetta resta nella posta in arrivo, ma non torna più a ricordartelo.",
+      "start": "Ciò che ti aspetta torna di tanto in tanto a ricordartelo."
+    },
+    "compareKeep": "La conversazione prosegue da questa risposta. Le altre restano a un tocco di distanza, con le frecce sotto il tuo messaggio.",
+    "goal": {
+      "last": "Apre la richiesta più recente che Bragnan ha fatto per questo obiettivo.",
+      "pause": "Bragnan non inizia un nuovo turno finché non dici di andare avanti. Nulla di ciò che è già fatto va perso.",
+      "resume": "Bragnan inizia il turno successivo verso questo obiettivo.",
+      "more": "Tutti i suoi turni sono usati. Questo gliene dà altri {$goalTurns}, e ciascuno costa come una richiesta.",
+      "stop": "Bragnan smette di lavorare verso questo obiettivo, per sempre. Ciò che è fatto resta nella sua conversazione."
+    },
+    "task": {
+      "begin": "Bragnan lavora da solo su questa attività, come su una richiesta, e ti mostra il risultato da leggere.",
+      "again": "Bragnan ricomincia questa attività. Costa come una nuova richiesta.",
+      "notNow": "Bragnan non inizia questa attività. Puoi lasciarla a Bragnan più tardi.",
+      "stop": "Bragnan smette di lavorare su questa attività. L'attività resta nel tuo elenco."
+    },
+    "tidy": {
+      "look": "Cerca ricordi che dicono la stessa cosa, o che sono finiti, e propone cosa fare. Nulla cambia finché non rispondi.",
+      "apart": "Entrambi i ricordi restano come sono, e non ti viene chiesto di nuovo presto.",
+      "keep": "Il ricordo resta come è, e non ti viene chiesto di nuovo presto.",
+      "merge": "Un ricordo, con le parole qui sopra, sostituisce questi. Puoi scomporlo per {$tidyUndoDays} giorni.",
+      "forget": "Bragnan dimentica questo ricordo e non lo usa più.",
+      "undo": "I ricordi di prima tornano, ciascuno com'era, al posto di questo."
+    },
+    "health": {
+      "retry": "Bragnan aveva smesso di provare da solo. Questo riprova ancora una volta, ora.",
+      "leave": "Lo sai e lo accetti: non viene più considerato qualcosa da sistemare. Torna se cambia.",
+      "take": "Conta di nuovo tra ciò che richiede attenzione.",
+      "diagnostics": "Un file da allegare a una richiesta di aiuto: versione, impostazioni configurate o meno, e i risultati di questi controlli. Nessuna password, nessuna chiave e nessuna conversazione al suo interno.",
+      "vaultKeys": "Ogni segreto della cassaforte viene crittografato di nuovo con la chiave più recente, in background. Nel frattempo nulla smette di funzionare."
+    },
+    "file": {
+      "takeTheirs": "Apre la versione salvata dall'altra persona o dispositivo. Ciò che hai digitato da allora non viene conservato.",
+      "saveMine": "Ciò che hai digitato diventa la versione più recente. La loro resta nelle versioni del file.",
+      "makeNotes": "Prepara una richiesta per le note di questa registrazione. La leggi prima di inviarla."
+    },
+    "sortNow": "Applica ora questa regola ai file che non sono ancora in nessuna cartella. Da sola, ordina solo i file che arrivano da ora in poi.",
+    "draft": {
+      "install": "Installa l'app solo per te, dopo che hai visto cosa può fare.",
+      "publish": "Invia l'app ai revisori del catalogo. Nessun altro può installarla prima che la accettino.",
+      "download": "Un file dell'app firmato da questo Bragnan, per aggiungerla a un altro.",
+      "push": "Invia ora l'ultima revisione a GitHub, senza aspettare il prossimo push automatico.",
+      "anyway": "Aggiunge questa revisione sopra ciò che è cambiato su GitHub. I file diventano quelli della bozza, e la cronologia conserva entrambi."
+    },
+    "pack": {
+      "fromFile": "Apre un pacchetto che qualcuno ti ha dato. Leggi cosa contiene e scegli prima che venga aggiunto qualcosa.",
+      "ask": "Prepara un messaggio, così che Bragnan ti chieda le poche cose che gli servono perché questo pacchetto ti sia utile.",
+      "remove": "Rimuove ciò che questo pacchetto ha aggiunto al tuo Bragnan."
+    },
+    "app": {
+      "block": "Blocca subito questa app per tutti, anche mentre è in esecuzione, e nessuno può più installarla. Puoi revocare il blocco in seguito.",
+      "blockPublisher": "Blocca subito ogni app firmata da questo editore, per tutti. Puoi revocare il blocco in seguito.",
+      "unblock": "Ciò che era bloccato può essere installato e usato di nuovo."
+    },
+    "example": {
+      "more": "Bragnan scrive altri esempi come questi, da leggere. Costa come una richiesta.",
+      "leaveOut": "Il modello non impara da questo esempio. Resta nell'elenco e puoi ripristinarlo.",
+      "takeBack": "Il modello impara di nuovo da questo esempio."
+    },
+    "call": {
+      "ask": "Prepara la richiesta con questo link. Bragnan te la chiede ancora una volta prima che entri nella chiamata.",
+      "keep": "Salva nei tuoi file ciò che è stato detto, ora che c'è spazio.",
+      "words": "Apre il file con tutto ciò che è stato detto, parola per parola.",
+      "notes": "Apre la risposta in cui Bragnan ha preso gli appunti di questa chiamata.",
+      "request": "Apre la richiesta in cui hai chiesto a Bragnan di partecipare."
+    },
+    "model": {
+      "makeDefault": "Le risposte usano questo, a meno che non ne venga scelto un altro per un messaggio o nelle tue impostazioni.",
+      "test": "Chiede al servizio il suo elenco di modelli, per verificare che l'indirizzo e la chiave funzionino.",
+      "replaceKey": "Fornisce una nuova chiave senza perdere le impostazioni. La vecchia viene dimenticata.",
+      "addKey": "Per un server che richiede una chiave. Viene conservata nella cassaforte e inviata solo a questo server."
+    },
+    "domain": {
+      "records": "Mostra le righe da aggiungere dove hai acquistato il dominio, affinché punti qui.",
+      "check": "Verifica subito se il dominio punta qui, senza attendere il prossimo controllo automatico.",
+      "platform": "Chiede alla piattaforma che esegue Bragnan di rispondere anche a questo indirizzo, con il suo certificato.",
+      "mail": "Gli indirizzi email potranno poi terminare con questo dominio. La schermata successiva mostra cosa aggiungere per questo.",
+      "main": "Questo dominio diventa l'indirizzo di questo Bragnan, quello nei suoi link e nelle sue email. Prima viene mostrato cosa cambia."
+    },
+    "storage": {
+      "test": "Scrive, legge ed elimina un piccolo file lì, per verificare che tutto funzioni.",
+      "activate": "Da ora in poi i nuovi file vengono conservati lì. Quelli già presenti non si spostano.",
+      "preview": "Conta i file da copiare e la loro dimensione. Non viene ancora copiato nulla.",
+      "switch": "Da ora in poi ogni file viene letto dal nuovo archivio. Le vecchie copie restano, così puoi tornare indietro.",
+      "rollback": "I file vengono letti di nuovo dal vecchio archivio.",
+      "deleteSource": "Elimina ciò che resta nel vecchio archivio. Dopo, non potrai più tornare indietro."
+    },
+    "issuer": {
+      "allow": "Apre il sito dell'emittente, dove consenti a Bragnan di creare carte.",
+      "check": "Chiede all'emittente se l'accesso funziona ancora. Non viene creata alcuna carta.",
+      "makeDefault": "L'assistente crea le prossime carte presso questo emittente."
+    },
+    "makeApp": "Prepara una richiesta per trasformare questo programma in un'app che puoi aprire di nuovo. La leggi prima di inviarla.",
+    "github": {
+      "test": "Chiede a GitHub se l'app di questo Bragnan funziona ancora. Lì non cambia nulla.",
+      "refresh": "Rilegge a quali repository hai dato accesso su GitHub."
+    },
+    "wayOut": "Ciò che esce da questa via ora parte dal dispositivo scelto, con il suo indirizzo su internet. Deve restare acceso.",
+    "newCodes": "Ti fornisce nuovi codici per il giorno in cui perdi il telefono. I vecchi smettono di funzionare.",
+    "newLink": "Crea un altro link per questo invito. Quello inviato prima smette di funzionare.",
+    "briefNow": "Prepara subito il tuo brief e lo invia, senza attendere l'orario previsto. Costa come quello abituale.",
+    "workshop": {
+      "reinstall": "Scarica e installa di nuovo tutto ciò che è nell'elenco sopra. I tuoi file restano.",
+      "save": "Conserva una copia dell'officina così com'è ora, per tornarci in seguito."
+    },
+    "secret": {
+      "create": "Crea il segreto che l'altro servizio aggiunge alle sue chiamate, per dimostrare che provengono da esso. Viene mostrato una sola volta.",
+      "rotate": "Crea un nuovo segreto. Il servizio che chiama questa automazione deve riceverlo: il vecchio smette di funzionare."
+    },
+    "repair": "Bragnan scopre perché questa esecuzione è fallita e propone una riparazione. Approvi ogni modifica.",
+    "antivirus": "I file vengono controllati da un antivirus che hai già, su questo server o su un altro.",
+    "view": {
+      "reset": "Torna alla vista come era stata salvata. Le righe non cambiano.",
+      "save": "Questa vista conserva i filtri, l'ordinamento e le colonne attuali, per tutti coloro che aprono la tabella.",
+      "saveAs": "Conserva i filtri, l'ordinamento e le colonne attuali con un nuovo nome, accanto alle altre viste."
+    },
+    "address": {
+      "alias": "Un altro indirizzo che ti recapita la posta, ad esempio per acquisti o registrazioni.",
+      "temporary": "Un indirizzo che scade da solo dopo un po', da dare a un sito di cui non ti fidi."
+    },
+    "allAuto": "Svuota i campi: ogni limite segue poi la memoria e i processori del server. Salva per applicarlo.",
+    "bank": {
+      "allow": "Apre il sito della tua banca, dove consenti a Bragnan di leggere questo conto. Bragnan non vede mai la tua password.",
+      "sync": "Legge subito gli ultimi movimenti, senza attendere la prossima lettura automatica."
+    },
+    "measure": "Somma subito lo spazio occupato da ciascuna parte. Può richiedere un momento.",
+    "vaultKeep": "L'assistente l'aveva messo qui per una registrazione. Resta nella tua cassaforte per sempre.",
+    "api": {
+      "check": "Chiama il servizio ora con la chiave salvata, per vedere che risponde ancora. Nulla cambia lì.",
+      "read": "Apre tutto ciò che gli sarebbe consentito fare, perché tu possa controllare o correggere prima di accettare."
+    },
+    "mailTest": "Accede ora alla casella di posta, per ricevere e inviare. Nessun messaggio viene inviato.",
+    "browser": {
+      "take": "Clicchi e digiti tu stesso in questa pagina, per accedere ad esempio. Bragnan aspetta nel frattempo.",
+      "giveBack": "Bragnan prosegue dalla pagina come la lasci tu."
+    },
+    "askModel": "Invia di nuovo il tuo messaggio a un modello che può guardare le immagini.",
+    "checks": {
+      "try": "Esegue il programma una volta sull'esempio qui sopra. Nessuna azione di Bragnan viene eseguita per questo.",
+      "ask": "Prepara una richiesta che completi con parole tue. Bragnan scrive il programma a partire da essa."
+    },
+    "feature": {
+      "there": "Comunica a chi l'ha chiesto che ora può essere usata.",
+      "accept": "La attiva per ogni persona qui e lo comunica a chi l'ha chiesto."
+    },
+    "fingerprint": "Legge il segno che identifica questo server, così che tu possa confrontarlo con quello che mostra dal suo lato.",
+    "skill": {
+      "refuse": "La skill mantiene il suo testo di oggi e questa proposta viene scartata.",
+      "useNew": "Sostituisce la tua versione di questa skill con quella più recente. Le tue modifiche ad essa vanno perse.",
+      "original": "Torna alla skill come è arrivata con Bragnan. Le tue modifiche ad essa vanno perse."
+    },
+    "server": {
+      "variables": "I valori che questo programma legge all'avvio, come un indirizzo o una chiave.",
+      "check": "Si connette ora a questo server e rilegge l'elenco dei suoi strumenti."
+    },
+    "appBack": "Rimette la versione precedente. Prima viene mostrato ciò che chiede di fare.",
+    "directory": {
+      "replace": "Crea una nuova chiave per la directory della tua azienda. La vecchia smette di funzionare: dagli quella nuova.",
+      "revoke": "La directory non può più creare o chiudere account qui. Quelli che ha creato restano come sono.",
+      "make": "Crea la chiave che la directory della tua azienda usa per venire qui. Viene mostrata una sola volta."
+    },
+    "signIn": "Consente a questa automazione di accedere da sola a un sito, con un login della tua cassaforte. Bragnan non legge mai la password.",
+    "takeBack": "Bragnan te lo chiede di nuovo prima di farlo.",
+    "automatic": "Svuota i campi: Bragnan sceglie poi ciò che si adatta a questo server.",
+    "askTurnOn": "Gli amministratori ricevono la tua richiesta con il tuo nome e ti viene comunicata la loro risposta.",
+    "run": {
+      "resume": "La richiesta prosegue da dove si era fermata.",
+      "resumeNow": "Questa richiesta lascia passare prima una più urgente. Questo la fa proseguire ora, accanto ad essa.",
+      "pause": "Bragnan si ferma alla fine del passo attuale e aspetta che tu dica quando proseguire."
+    },
+    "repairView": {
+      "assistant": "Invia a Bragnan cosa è andato storto, così che corregga questa vista.",
+      "other": "Apre la schermata in cui questo viene riparato."
+    },
+    "tryBrowser": "Apre una pagina vuota in questo browser, per vedere che si avvia e cosa i siti vedono di esso."
   },
   "selfCheck": {
     "title": "Controlla prima di rispondere",

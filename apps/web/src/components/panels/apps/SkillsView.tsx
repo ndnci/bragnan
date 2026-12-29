@@ -17,7 +17,7 @@ import {
   useUpdateSkill,
   type Skill,
 } from "@/lib/api";
-import { DisabledReason, InfoBadge } from "../../Explain";
+import { DisabledReason, InfoBadge, Explained } from "../../Explain";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useTools } from "@/lib/api";
@@ -271,6 +271,7 @@ function RemovedSkills({ query }: { query: string }) {
 
 /** A skill that came with Bragnan: how updates treat it, and the way back to the original. */
 function ShippedNotice({ skill }: { skill: Skill }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("skills.shippedState");
   const notify = useNotify();
   const restore = useRestoreSkill();
@@ -288,9 +289,11 @@ function ShippedNotice({ skill }: { skill: Skill }) {
           {t(s.retired ? "retiredBody" : s.update ? "updateBody" : s.edited ? "editedBody" : "intactBody")}
         </span>
         {s.edited && !s.retired && (
-          <Button size="compact-sm" variant="default" loading={restore.isPending} onClick={back}>
-            {t(s.update ? "useNew" : "original")}
-          </Button>
+          <Explained info={tips(s.update ? "skill.useNew" : "skill.original")}>
+            <Button size="compact-sm" variant="default" loading={restore.isPending} onClick={back}>
+              {t(s.update ? "useNew" : "original")}
+            </Button>
+          </Explained>
         )}
       </div>
     </Alert>

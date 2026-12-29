@@ -18,6 +18,7 @@ import type { RoutedContext } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 import { useNotify } from "../panels/ui";
 import { ChangeTopic } from "./RunDetails";
+import { Explained } from "../Explain";
 
 /**
  * Where the request was filed by itself, or could be (ADR-0116): said beside the answer, with one button
@@ -25,6 +26,7 @@ import { ChangeTopic } from "./RunDetails";
  * person was. Each of them teaches where the next ones go, as saying no to a proposal does (ADR-0134).
  */
 export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: string }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("run.filed");
   const tc = useTranslations("common");
   const notify = useNotify();
@@ -84,41 +86,45 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
         </Tooltip>
       </div>
       <div className="flex flex-wrap items-center gap-1.5 ps-[22px]">
-        <Button
-          size="compact-xs"
-          variant="light"
-          className="max-w-full"
-          // A long title goes to the next line: cut, nobody knows where it goes back.
-          styles={longLabel}
-          leftSection={<act.icon size={13} aria-hidden="true" />}
-          loading={move.isPending && move.variables.context_id !== filed.id}
-          onClick={() =>
-            move.mutate(
-              { id: runId, ...act.to },
-              { onSuccess: (c) => moved(c.context_id), onError: notify.error },
-            )
-          }
-        >
-          {act.label}
-        </Button>
-        {proposed && (
+        <Explained info={tips("topic.move")}>
           <Button
             size="compact-xs"
             variant="light"
-            color="gray"
             className="max-w-full"
+            // A long title goes to the next line: cut, nobody knows where it goes back.
             styles={longLabel}
-            leftSection={<IconPin size={13} aria-hidden="true" />}
-            loading={move.isPending && move.variables.context_id === filed.id}
+            leftSection={<act.icon size={13} aria-hidden="true" />}
+            loading={move.isPending && move.variables.context_id !== filed.id}
             onClick={() =>
               move.mutate(
-                { id: runId, context_id: filed.id },
+                { id: runId, ...act.to },
                 { onSuccess: (c) => moved(c.context_id), onError: notify.error },
               )
             }
           >
-            {t("stay")}
+            {act.label}
           </Button>
+        </Explained>
+        {proposed && (
+          <Explained info={tips("topic.stay")}>
+            <Button
+              size="compact-xs"
+              variant="light"
+              color="gray"
+              className="max-w-full"
+              styles={longLabel}
+              leftSection={<IconPin size={13} aria-hidden="true" />}
+              loading={move.isPending && move.variables.context_id === filed.id}
+              onClick={() =>
+                move.mutate(
+                  { id: runId, context_id: filed.id },
+                  { onSuccess: (c) => moved(c.context_id), onError: notify.error },
+                )
+              }
+            >
+              {t("stay")}
+            </Button>
+          </Explained>
         )}
         <ChangeTopic runId={runId} current={filed.id} way="existing" onMoved={(c) => moved(c.context_id)} />
         {typeof act.to.title !== "string" && (

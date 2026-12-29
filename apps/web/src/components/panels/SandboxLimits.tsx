@@ -12,7 +12,7 @@ import {
   useSaveInstanceSetting,
 } from "@/lib/api";
 import { FIELD_NEEDS, kindOf, LIMIT_GROUPS, tooMuch } from "@/lib/sandboxLimits";
-import { SubmitButton } from "../Explain";
+import { SubmitButton, Explained } from "../Explain";
 import { useSizes } from "./localModels/Rating";
 import { useNotify } from "./ui";
 
@@ -41,6 +41,7 @@ function Form({
   features: SandboxFeatures;
   units: InstanceSetting[];
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("settings.sandbox.limits");
   const names = useTranslations("options.units");
   const common = useTranslations("common");
@@ -165,13 +166,15 @@ function Form({
           {t("save")}
         </SubmitButton>
         {chosen && (
-          <Button
-            size="xs"
-            variant="default"
-            onClick={() => setDraft((d) => Object.fromEntries(Object.keys(d).map((k) => [k, ""])))}
-          >
-            {t("allAuto")}
-          </Button>
+          <Explained info={tips("allAuto")}>
+            <Button
+              size="xs"
+              variant="default"
+              onClick={() => setDraft((d) => Object.fromEntries(Object.keys(d).map((k) => [k, ""])))}
+            >
+              {t("allAuto")}
+            </Button>
+          </Explained>
         )}
       </div>
     </form>

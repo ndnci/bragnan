@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useNotify } from "./panels/ui";
 import { useRemindNotification } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
+import { Explained } from "./Explain";
 
 /** When something that waits for the person is said again, and the button that stops it (ADR-0224). */
 export function WaitingReminder({
@@ -19,6 +20,7 @@ export function WaitingReminder({
   /** It was decided since: there is nothing to take back. */
   settled: boolean;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("inbox.again");
   const ago = useRelativeTime();
   const notify = useNotify();
@@ -31,17 +33,19 @@ export function WaitingReminder({
   return (
     <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[11px] text-muted">
       <span>{on ? t("next", { when: ago(next) }) : t("stopped")}</span>
-      <Button
-        size="compact-xs"
-        variant="subtle"
-        leftSection={<Icon size={12} aria-hidden="true" />}
-        loading={remind.isPending}
-        onClick={() =>
-          remind.mutate({ id, on: !on }, { onSuccess: () => setStopped(on), onError: notify.error })
-        }
-      >
-        {t(on ? "stop" : "start")}
-      </Button>
+      <Explained info={tips(on ? "reminder.stop" : "reminder.start")}>
+        <Button
+          size="compact-xs"
+          variant="subtle"
+          leftSection={<Icon size={12} aria-hidden="true" />}
+          loading={remind.isPending}
+          onClick={() =>
+            remind.mutate({ id, on: !on }, { onSuccess: () => setStopped(on), onError: notify.error })
+          }
+        >
+          {t(on ? "stop" : "start")}
+        </Button>
+      </Explained>
     </div>
   );
 }

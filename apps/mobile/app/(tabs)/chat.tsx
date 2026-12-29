@@ -212,6 +212,17 @@ export default function Chat() {
   const land = () => {
     if (question.current.held) scroll.current?.scrollTo({ y: question.current.y, animated: false });
   };
+  /** Where the answer of the last request starts, and in it what waits for the person; whether the screen went there. */
+  const asks = useRef({ answer: 0, card: 0, there: false });
+  /** Brings what waits for the person under their eyes: the steps of a request leave it below the screen. */
+  const goToAsks = () => {
+    question.current.held = false;
+    asks.current.there = true;
+    scroll.current?.scrollTo({
+      y: Math.max(0, asks.current.answer + asks.current.card - 12),
+      animated: true,
+    });
+  };
   const input = useRef<ComponentRef<typeof TextInput>>(null);
   // What another app shares joins what is being written: the person sends it, or not.
   useIncoming(
@@ -511,6 +522,20 @@ export default function Chat() {
   };
 
   const last = turns[turns.length - 1];
+  /** The first thing that waits for the person in it. */
+  const waitsFor = last?.view.approvals.find((a) => a.status === "pending")?.id;
+  // It comes into sight by itself, unless they went to read something else.
+  useEffect(() => {
+    if (!waitsFor && asks.current.there) {
+      // Answered: the question comes back to the top, and the answer is read from its first word.
+      asks.current.there = false;
+      question.current.held = true;
+      land();
+    }
+    if (!waitsFor || !question.current.held) return;
+    const soon = setTimeout(goToAsks, 350);
+    return () => clearTimeout(soon);
+  }, [waitsFor]);
   /** What is read: the last one, unless they went back to another. */
   const front = (paged && turns.find((x) => x.runId === page)) || last;
   const at = front ? turns.indexOf(front) : 0;
@@ -523,6 +548,8 @@ export default function Chat() {
   };
   const pages = usePages(paged && turns.length > 0, goTo);
   const busy = !!last && !isTerminal(last.view.phase);
+  /** It waits for the person: what they write answers it, and what waits is not done (ADR-0241). */
+  const awaited = busy && !!waitsFor;
 
   /** Adds an instruction to the request on screen, which goes on. */
   const steer = async (text: string) => {
@@ -532,7 +559,7 @@ export default function Chat() {
         api.POST("/api/v1/runs/{id}/steer", { params: { path: { id: last.runId } }, body: { text } }),
       );
       setMessage((m) => ({ ...m, text: "" }));
-      setTold(ts("steered"));
+      setTold(ts(awaited ? "saidInstead" : "steered"));
     } catch (e) {
       setError(said(e));
     }
@@ -802,6 +829,7 @@ export default function Chat() {
         stages={stagesOf(view, subjectOf)}
         stopping={stopping === runId}
         line={line}
+        onAsks={runId === last?.runId ? goToAsks : undefined}
         onError={(e) => setError(said(e))}
       />
     );
@@ -861,7 +889,10 @@ export default function Chat() {
                 land();
               }}
               onContentSizeChange={land}
-              onScrollBeginDrag={() => (question.current.held = false)}
+              onScrollBeginDrag={() => {
+                question.current.held = false;
+                asks.current.there = false;
+              }}
               // What is read stays where it is while the earlier ones come above it.
               maintainVisibleContentPosition={threaded ? { minIndexForVisible: 1 } : undefined}
               scrollEventThrottle={100}
@@ -995,6 +1026,7 @@ export default function Chat() {
                 <View
                   key={`${turn.runId}-answer`}
                   style={[styles.turn, turn === front && { minHeight: seenIn - BELOW - askedIn }]}
+                  onLayout={turn === last ? (e) => (asks.current.answer = e.nativeEvent.layout.y) : undefined}
                 >
                   {turn.loading ? (
                     <Waiting>
@@ -1026,7 +1058,20 @@ export default function Chat() {
                     <Helpers runId={turn.runId} busy={!isTerminal(turn.view.phase)} />
                   )}
                   {approvalBatches(turn.view.approvals).map((asked) => (
-                    <ApprovalCard key={asked[0].id} asked={asked} />
+                    <View
+                      key={asked[0].id}
+                      style={styles.asks}
+                      onLayout={
+                        turn === last && asked.some((a) => a.id === waitsFor)
+                          ? (e) => (asks.current.card = e.nativeEvent.layout.y)
+                          : undefined
+                      }
+                    >
+                      <ApprovalCard
+                        asked={asked}
+                        onWords={turn === last ? () => input.current?.focus() : undefined}
+                      />
+                    </View>
                   ))}
                   {turn.view.steps
                     .filter((s) => s.tool === "api_connect" && s.status === "succeeded" && s.subject)
@@ -1127,6 +1172,7 @@ export default function Chat() {
             onSend={() => void send(message)}
             onStop={() => last && stop(last.runId)}
             busy={busy}
+            awaited={awaited}
             stopping={busy && stopping === last?.runId}
             sending={sending}
             uploading={uploading}
@@ -1226,6 +1272,7 @@ const styles = StyleSheet.create({
   earlier: { alignItems: "center", gap: 8, paddingBottom: 14 },
   asked: { gap: 8, paddingBottom: 8 },
   turn: { gap: 8, paddingBottom: 16 },
+  asks: { gap: 8 },
   coming: { gap: 9, paddingVertical: 8 },
   answers: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   now: { paddingHorizontal: 16, paddingBottom: 12 },

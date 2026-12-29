@@ -6,7 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction, type ConfirmOptions } from "@/components/Confirm";
 import { Notice } from "@/components/Notice";
-import { DisabledReason } from "@/components/Explain";
+import { DisabledReason, Explained } from "@/components/Explain";
 import {
   useMigrationAction,
   usePreviewStorageMigration,
@@ -55,6 +55,7 @@ export function StorageMigration({ backends }: { backends: StorageBackend[] }) {
 }
 
 function Plan({ backends }: { backends: StorageBackend[] }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("storage.migration");
   const notify = useNotify();
   const preview = usePreviewStorageMigration();
@@ -101,7 +102,7 @@ function Plan({ backends }: { backends: StorageBackend[] }) {
         </p>
       )}
       <div className="flex flex-wrap justify-end gap-2">
-        <DisabledReason reason={req ? null : t("needsBoth")}>
+        <DisabledReason info={tips("storage.preview")} reason={req ? null : t("needsBoth")}>
           <Button
             variant="default"
             disabled={!req}
@@ -141,6 +142,7 @@ function Plan({ backends }: { backends: StorageBackend[] }) {
 }
 
 function Current({ migration: m, name }: { migration: StorageMigration; name: (id: string) => string }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("storage.migration");
   const notify = useNotify();
   const act = useMigrationAction();
@@ -200,39 +202,47 @@ function Current({ migration: m, name }: { migration: StorageMigration; name: (i
           </Button>
         )}
         {m.status === "ready" && (
-          <Button
-            size="compact-sm"
-            loading={act.isPending}
-            onClick={() =>
-              run("switch", { message: t("switchConfirm"), confirmLabel: t("switch"), danger: false })
-            }
-          >
-            {t("switch")}
-          </Button>
+          <Explained info={tips("storage.switch")}>
+            <Button
+              size="compact-sm"
+              loading={act.isPending}
+              onClick={() =>
+                run("switch", { message: t("switchConfirm"), confirmLabel: t("switch"), danger: false })
+              }
+            >
+              {t("switch")}
+            </Button>
+          </Explained>
         )}
         {m.status === "switched" && (
           <>
-            <Button
-              size="compact-sm"
-              variant="default"
-              loading={act.isPending}
-              onClick={() => run("rollback", { message: t("rollbackConfirm"), confirmLabel: t("rollback") })}
-            >
-              {t("rollback")}
-            </Button>
-            <Button
-              size="compact-sm"
-              color="red"
-              loading={act.isPending}
-              onClick={() =>
-                run("delete_source", {
-                  message: t("deleteSourceConfirm", { name: name(m.source_id) }),
-                  confirmLabel: t("deleteSource"),
-                })
-              }
-            >
-              {t("deleteSource")}
-            </Button>
+            <Explained info={tips("storage.rollback")}>
+              <Button
+                size="compact-sm"
+                variant="default"
+                loading={act.isPending}
+                onClick={() =>
+                  run("rollback", { message: t("rollbackConfirm"), confirmLabel: t("rollback") })
+                }
+              >
+                {t("rollback")}
+              </Button>
+            </Explained>
+            <Explained info={tips("storage.deleteSource")}>
+              <Button
+                size="compact-sm"
+                color="red"
+                loading={act.isPending}
+                onClick={() =>
+                  run("delete_source", {
+                    message: t("deleteSourceConfirm", { name: name(m.source_id) }),
+                    confirmLabel: t("deleteSource"),
+                  })
+                }
+              >
+                {t("deleteSource")}
+              </Button>
+            </Explained>
           </>
         )}
       </div>

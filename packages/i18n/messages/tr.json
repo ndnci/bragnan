@@ -182,6 +182,8 @@
     "unavailable": "Bragnan henüz işlem yapamıyor: Bragnan'ımda bir model sağlayıcısı bağlayın.",
     "steer": "Mevcut isteğe ekle",
     "steerPlaceholder": "Bragnan çalışırken bir talimat ekleyin…",
+    "instead": "Bunun yerine şunu gönderin: bekleyen şey yapılmayacak",
+    "insteadPlaceholder": "Ya da bunun yerine ne istediğinizi söyleyin…",
     "uploading": "Ekler yükleniyor…",
     "recent": {
       "open": "Son istekler",
@@ -1955,7 +1957,10 @@
       "uncertain": "sonuç bilinmiyor"
     },
     "steered": "Talimat eklendi. Bragnan bunu dikkate alacak.",
+    "saidInstead": "Gönderildi. Bekleyen şey yapılmayacak ve Bragnan mesajınızla devam edecek.",
     "approval": {
+      "inWords": "Başka bir şey söyleyin",
+      "inWordsAbout": "Mesaj alanına bunun yerine ne istediğinizi yazın. Bekleyen şey yapılmayacak ve Bragnan mesajınızla devam edecek. Bir mesaj hiçbir şeye izin vermez: yalnızca düğme izin verir.",
       "title": "İzin ver: {action}?",
       "risk": {
         "low": "Düşük risk",
@@ -2384,6 +2389,7 @@
       "worked": "{time} boyunca çalıştı",
       "working": "{time} boyunca çalışıyor",
       "thought": "Düşünüyor",
+      "yours": "Siz yazdınız",
       "more": "Tümünü okuyun",
       "less": "Daha az gösterin"
     }
@@ -15961,6 +15967,208 @@
       "martial_arts": "Dövüş sanatları",
       "other": "Diğer egzersiz"
     }
+  },
+  "tips": {
+    "habit": {
+      "allow": "Artık Bragnan bunu size sormadan yapar. Bunu İzinler bölümünden geri alabilirsiniz.",
+      "ask": "Hiçbir şey değişmez: Bragnan bugün olduğu gibi her seferinde size sorar.",
+      "stop": "Bu bildirimler artık size ulaşmaz. Bildirimler bölümünden yeniden açabilirsiniz.",
+      "send": "Hiçbir şey değişmez: bu bildirimler size ulaşmaya devam eder."
+    },
+    "limit": {
+      "raise": "Yukarıdaki değerler artık kaydedildi ve sonraki istekleriniz için de geçerlidir.",
+      "raiseGoOn": "Yukarıdaki değerler bu istek ve sonrakiler için kaydedildi ve iş kaldığı yerden devam ediyor.",
+      "askAdmin": "Bu değerler sizden fazlasını kapsar: bir yönetici kabul edene kadar hiçbir şey değişmez.",
+      "other": "Önerilenlerin yerine değerleri kendiniz yazın.",
+      "keep": "Hiçbir şey değişmez: sınır bugünkü değerinde kalır."
+    },
+    "topic": {
+      "move": "Bu istek, yanıtıyla birlikte o konuya gider ve sonraki mesajınız da orada devam eder. Bragnan sonrakileri nereye kaydedeceğini bundan öğrenir.",
+      "stay": "Bu istek taşınmaz. Bragnan bundan, bunun gibi istekler için bunu tekrar önermemeyi öğrenir."
+    },
+    "slow": {
+      "look": "Sunucunun üzerinde çalıştığı işlerin listesini, kullanımdaki bellek ve işlemcilerle birlikte açar.",
+      "tell": "Yöneticilere, isteklerinizden birinin uzun sürdüğü adınızla bildirilir. Ne sorduğunuzu görmezler."
+    },
+    "siteWay": "Bragnan'ın web'de okudukları, bir site reddettiğinde bu diğer bağlantı üzerinden çıkabilir. Bunu Benim Bragnan'ım, Çıkış yolları bölümünden değiştirebilirsiniz.",
+    "goOn": "Bragnan'a işin bittiğini söyler, böylece isteğinizi yeniden ele alır.",
+    "reminder": {
+      "stop": "Sizi bekleyen şey gelen kutusunda kalır, ancak artık size hatırlatmak için geri gelmez.",
+      "start": "Sizi bekleyen şey zaman zaman size hatırlatmak için geri gelir."
+    },
+    "compareKeep": "Sohbet bu yanıttan devam eder. Diğerleri, mesajınızın altındaki oklarla bir basış uzağınızda kalır.",
+    "goal": {
+      "last": "Bragnan'ın bu hedef için yaptığı en son isteği açar.",
+      "pause": "Siz devam et deyinceye kadar Bragnan yeni bir tur başlatmaz. Zaten yapılmış hiçbir şey kaybolmaz.",
+      "resume": "Bragnan bu hedefe doğru bir sonraki tura başlar.",
+      "more": "Tüm turları kullanıldı. Bu ona {$goalTurns} tur daha verir ve her biri bir istek gibi ücretlendirilir.",
+      "stop": "Bragnan bu hedefe doğru çalışmayı kalıcı olarak durdurur. Yapılanlar sohbetinde kalır."
+    },
+    "task": {
+      "begin": "Bragnan bu görev üzerinde bir istekte olduğu gibi kendi başına çalışır ve sonucu okumanız için size gösterir.",
+      "again": "Bragnan bu görevi baştan başlatır. Yeni bir istek gibi ücretlendirilir.",
+      "notNow": "Bragnan bu göreve başlamaz. Daha sonra Bragnan'a bırakabilirsiniz.",
+      "stop": "Bragnan bu görev üzerinde çalışmayı durdurur. Görev listenizde kalır."
+    },
+    "tidy": {
+      "look": "Aynı şeyi söyleyen veya süresi dolmuş anıları arar ve ne yapılacağını önerir. Siz yanıtlayana kadar hiçbir şey değişmez.",
+      "apart": "Her iki anı da olduğu gibi kalır ve yakında tekrar sorulmazsınız.",
+      "keep": "Anı olduğu gibi kalır ve yakında tekrar sorulmazsınız.",
+      "merge": "Yukarıdaki sözcüklerle tek bir anı bunların yerini alır. {$tidyUndoDays} gün boyunca parçalarına ayırabilirsiniz.",
+      "forget": "Bragnan bu anıyı unutur ve artık kullanmaz.",
+      "undo": "Önceki anılar, her biri olduğu gibi, bunun yerine geri gelir."
+    },
+    "health": {
+      "retry": "Bragnan kendi başına denemeyi bırakmıştı. Bu, şimdi bir kez daha dener.",
+      "leave": "Bunu biliyorsunuz ve kabul ediyorsunuz: artık düzeltilmesi gereken bir şey olarak sayılmaz. Değişirse geri gelir.",
+      "take": "Bakım gerektirenler arasında yeniden sayılır.",
+      "diagnostics": "Yardım isteğine eklenebilecek bir dosya: sürüm, ayarlanmış veya ayarlanmamış ayarlar ve bu kontrollerin sonuçları. İçinde parola, anahtar ve sohbet yoktur.",
+      "vaultKeys": "Kasadaki her sır, arka planda en yeni anahtarla yeniden şifrelenir. Bu sırada hiçbir şey çalışmayı bırakmaz."
+    },
+    "file": {
+      "takeTheirs": "Diğer kişi veya cihaz tarafından kaydedilen sürümü açar. O zamandan beri yazdıklarınız saklanmaz.",
+      "saveMine": "Yazdıklarınız en yeni sürüm olur. Onlarınki dosyanın sürümlerinde kalır.",
+      "makeNotes": "Bu kaydın notları için bir istek hazırlar. Göndermeden önce okursunuz."
+    },
+    "sortNow": "Bu kuralı şimdi henüz hiçbir klasörde olmayan dosyalara uygular. Kendi başına yalnızca bundan sonra gelen dosyaları sıralar.",
+    "draft": {
+      "install": "Uygulamayı, neler yapabileceğini gördükten sonra yalnızca sizin için kurar.",
+      "publish": "Uygulamayı katalogdaki inceleyicilere gönderir. Onlar kabul edene kadar başka kimse kuramaz.",
+      "download": "Bu Bragnan tarafından imzalanmış bir uygulama dosyası, başka bir Bragnan'a eklemek için.",
+      "push": "Son revizyonu, bir sonraki otomatik gönderimi beklemeden şimdi GitHub'a gönderir.",
+      "anyway": "Bu revizyonu GitHub'da değişenlerin üzerine ekler. Dosyalar taslağınkiler olur ve geçmiş ikisini de korur."
+    },
+    "pack": {
+      "fromFile": "Birinin size verdiği bir paketi açar. İçindekileri okur ve herhangi bir şey eklenmeden önce seçim yaparsınız.",
+      "ask": "Bir mesaj hazırlar, böylece Bragnan bu paketin size yararlı olması için ihtiyaç duyduğu birkaç şeyi size sorar.",
+      "remove": "Bu paketin Bragnan'ınıza eklediklerini kaldırır."
+    },
+    "app": {
+      "block": "Bu uygulamayı, çalışırken bile, herkes için anında durdurur ve artık kimse yükleyemez. Daha sonra engeli kaldırabilirsiniz.",
+      "blockPublisher": "Bu yayıncı tarafından imzalanan her uygulamayı herkes için anında durdurur. Daha sonra engeli kaldırabilirsiniz.",
+      "unblock": "Engellenen şey yeniden yüklenebilir ve kullanılabilir."
+    },
+    "example": {
+      "more": "Bragnan okumanız için bunun gibi daha fazla örnek yazar. Bir istek kadar ücretlendirilir.",
+      "leaveOut": "Model bu örnekten öğrenmez. Örnek listede kalır ve geri alabilirsiniz.",
+      "takeBack": "Model bu örnekten yeniden öğrenir."
+    },
+    "call": {
+      "ask": "İsteği bu bağlantıyla hazırlar. Bragnan aramaya girmeden önce size bir kez daha sorar.",
+      "keep": "Yer olduğuna göre söylenenleri dosyalarınıza koyar.",
+      "words": "Söylenen her şeyin kelimesi kelimesine bulunduğu dosyayı açar.",
+      "notes": "Bragnan'ın bu aramaya ait notları tuttuğu yanıtı açar.",
+      "request": "Bragnan'dan katılmasını istediğiniz isteği açar."
+    },
+    "model": {
+      "makeDefault": "Bir mesaj için veya ayarlarınızda başka biri seçilmedikçe yanıtlar bunu kullanır.",
+      "test": "Adresin ve anahtarın çalıştığını görmek için hizmetten model listesini ister.",
+      "replaceKey": "Ayarları kaybetmeden yeni bir anahtar verir. Eski anahtar unutulur.",
+      "addKey": "Anahtar isteyen bir sunucu için. Kasada saklanır ve yalnızca bu sunucuya gönderilir."
+    },
+    "domain": {
+      "records": "Alan adını satın aldığınız yere eklenecek satırları gösterir, böylece buraya yönlendirilir.",
+      "check": "Bir sonraki otomatik kontrolü beklemeden alan adının buraya yönlendirip yönlendirmediğine şimdi bakar.",
+      "platform": "Bragnan'ı çalıştıran platformdan bu adreste de sertifikasıyla yanıt vermesini ister.",
+      "mail": "E-posta adresleri artık bu alan adıyla bitebilir. Sonraki ekran bunun için eklenecekleri gösterir.",
+      "main": "Bu alan adı, bağlantılarında ve e-postalarında görünen bu Bragnan'ın adresi olur. Neyi değiştireceği önce gösterilir."
+    },
+    "storage": {
+      "test": "Her şeyin çalıştığını görmek için oraya küçük bir dosya yazar, okur ve siler.",
+      "activate": "Yeni dosyalar bundan sonra orada tutulur. Burada zaten bulunanlar taşınmaz.",
+      "preview": "Kopyalanacak dosyaların sayısını ve boyutlarını hesaplar. Henüz hiçbir şey kopyalanmaz.",
+      "switch": "Bundan sonra her dosya yeni depolamadan okunur. Eski kopyalar kalır, böylece geri dönebilirsiniz.",
+      "rollback": "Dosyalar yeniden eski depolamadan okunur.",
+      "deleteSource": "Eski depolamada kalanları siler. Bundan sonra artık geri dönemezsiniz."
+    },
+    "issuer": {
+      "allow": "Bragnan'ın kart oluşturmasına izin verdiğiniz kart sağlayıcının sitesini açar.",
+      "check": "Erişimin hâlâ çalışıp çalışmadığını kart sağlayıcıya sorar. Kart oluşturulmaz.",
+      "makeDefault": "Asistan sonraki kartları bu kart sağlayıcıda oluşturur."
+    },
+    "makeApp": "Bu programı yeniden açabileceğiniz bir uygulamaya dönüştürmek için bir istek hazırlar. Göndermeden önce okursunuz.",
+    "github": {
+      "test": "Bu Bragnan'ın uygulamasının hâlâ çalışıp çalışmadığını GitHub'a sorar. Orada hiçbir şey değişmez.",
+      "refresh": "GitHub'da erişim verdiğiniz depoları yeniden okur."
+    },
+    "wayOut": "Bu yoldan çıkan şey artık seçilen cihazdan, internet üzerindeki adresiyle çıkar. Cihazın açık kalması gerekir.",
+    "newCodes": "Telefonunuzu kaybettiğiniz gün için yeni kodlar verir. Eski kodlar çalışmayı bırakır.",
+    "newLink": "Bu davet için başka bir bağlantı oluşturur. Daha önce gönderilen bağlantı çalışmayı bırakır.",
+    "briefNow": "Özetinizi şimdi hazırlar ve zamanını beklemeden gönderir. Her zamanki gibi ücretlendirilir.",
+    "workshop": {
+      "reinstall": "Yukarıdaki listedeki her şeyi yeniden indirir ve yükler. Dosyalarınız kalır.",
+      "save": "Atölyenin şu anki halinin bir kopyasını saklar, daha sonra geri dönmek için."
+    },
+    "secret": {
+      "create": "Diğer hizmetin çağrılarına ekleyerek bunların ondan geldiğini kanıtlaması için sırrı oluşturur. Bir kez gösterilir.",
+      "rotate": "Yeni bir sır oluşturur. Bu otomasyonu çağıran hizmete verilmesi gerekir: eski sır çalışmayı bırakır."
+    },
+    "repair": "Bragnan bu çalışmanın neden başarısız olduğunu bulur ve bir onarım önerir. Her değişikliği siz onaylarsınız.",
+    "antivirus": "Dosyalara, bu sunucuda veya başka bir sunucuda zaten sahip olduğunuz bir antivirüs tarafından bakılır.",
+    "view": {
+      "reset": "Görünümü kaydedildiği hale döndürür. Satırlar değişmez.",
+      "save": "Bu görünüm, tabloyu açan herkes için şu anki filtreleri, sıralamayı ve sütunları korur.",
+      "saveAs": "Şu anki filtreleri, sıralamayı ve sütunları diğer görünümlerin yanında yeni bir adla saklar."
+    },
+    "address": {
+      "alias": "Örneğin alışveriş veya kayıtlar için postasını size getiren bir adres daha.",
+      "temporary": "Güvenmediğiniz bir siteye vermek için bir süre sonra kendiliğinden sona eren bir adres."
+    },
+    "allAuto": "Alanları boşaltır: her sınır ardından sunucunun belleğini ve işlemcilerini izler. Uygulamak için kaydedin.",
+    "bank": {
+      "allow": "Bragnan'ın bu hesabı okumasına izin verdiğiniz bankanızın sitesini açar. Bragnan parolanızı asla görmez.",
+      "sync": "Bir sonraki otomatik okumayı beklemeden son hareketleri şimdi okur."
+    },
+    "measure": "Her parçanın kapladığı yeri şimdi toplar. Bu biraz zaman alabilir.",
+    "vaultKeep": "Asistan bunu bir kayıt için buraya koymuştu. Kasanızda kalıcı olarak kalır.",
+    "api": {
+      "check": "Kaydedilen anahtarla şimdi hizmeti çağırır, hâlâ yanıt verip vermediğini görmek için. Orada hiçbir şey değişmez.",
+      "read": "İzin verilecek her şeyi açar, kabul etmeden önce kontrol etmeniz veya düzeltmeniz için."
+    },
+    "mailTest": "Şimdi posta kutusuna giriş yapar, almak ve göndermek için. Hiçbir mesaj gönderilmez.",
+    "browser": {
+      "take": "Bu sayfada kendiniz tıklayıp yazarsınız, örneğin giriş yapmak için. Bragnan bu sırada bekler.",
+      "giveBack": "Bragnan sayfadan sizin bıraktığınız yerden devam eder."
+    },
+    "askModel": "Mesajınızı tekrar gönderir, resimlere bakabilen bir modele.",
+    "checks": {
+      "try": "Programı yukarıdaki örnek üzerinde bir kez çalıştırır. Bunun için Bragnan'ın hiçbir eylemi yapılmaz.",
+      "ask": "Kendi sözcüklerinizle tamamlayacağınız bir istek hazırlar. Bragnan programı bundan yazar."
+    },
+    "feature": {
+      "there": "Soranlara artık kullanılabileceğini söyler.",
+      "accept": "Buradaki herkes için açar ve soranlara söyler."
+    },
+    "fingerprint": "Bu sunucuyu tanımlayan işareti okur, kendi tarafında gösterdiğiyle karşılaştırabilmeniz için.",
+    "skill": {
+      "refuse": "Beceri bugünkü metnini korur ve bu öneri ortadan kalkar.",
+      "useNew": "Bu becerinin sizin sürümünüzü daha yeni olanla değiştirir. Üzerindeki değişiklikleriniz kaybolur.",
+      "original": "Beceriyi Bragnan ile geldiği hâline döndürür. Üzerindeki değişiklikleriniz kaybolur."
+    },
+    "server": {
+      "variables": "Bu programın başlarken okuduğu değerler, örneğin bir adres veya anahtar.",
+      "check": "Şimdi bu sunucuya bağlanır ve araçlarının listesini tekrar okur."
+    },
+    "appBack": "Önceki sürümü geri koyar. Yapmasını istediği şey önce gösterilir.",
+    "directory": {
+      "replace": "Şirketinizin dizini için yeni bir anahtar oluşturur. Eski anahtar çalışmayı bırakır: yenisini ona verin.",
+      "revoke": "Dizin artık burada hesap oluşturamaz veya kapatamaz. Oluşturdukları olduğu gibi kalır.",
+      "make": "Şirketinizin dizininin buraya gelmek için kullandığı anahtarı oluşturur. Bir kez gösterilir."
+    },
+    "signIn": "Bu otomasyonun kasanızdaki bir girişle bir siteye kendi başına giriş yapmasına izin verir. Bragnan parolayı asla okumaz.",
+    "takeBack": "Bragnan bunu yapmadan önce size tekrar sorar.",
+    "automatic": "Alanları boşaltır: Bragnan ardından bu sunucuya uygun olanı seçer.",
+    "askTurnOn": "Yöneticiler isteğinizi adınızla alır ve yanıtları size bildirilir.",
+    "run": {
+      "resume": "İstek durduğu yerden devam eder.",
+      "resumeNow": "Bu istek daha acil bir isteğin önce gitmesine izin verir. Bu, şimdi onun yanında devam etmesini sağlar.",
+      "pause": "Bragnan mevcut adımın sonunda durur ve ne zaman devam edeceğini söylemenizi bekler."
+    },
+    "repairView": {
+      "assistant": "Neyin yanlış gittiğini Bragnan'a gönderir, bu görünümü düzeltmesi için.",
+      "other": "Bunun onarıldığı ekranı açar."
+    },
+    "tryBrowser": "Bu tarayıcıda boş bir sayfa açar, başladığını ve sitelerin ondan ne gördüğünü görmek için."
   },
   "selfCheck": {
     "title": "Yanıtlamadan önce kontrol edin",

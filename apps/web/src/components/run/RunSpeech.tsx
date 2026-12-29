@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, Tooltip, UnstyledButton } from "@mantine/core";
+import { ActionIcon, Anchor, Button, Tooltip, UnstyledButton } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { notifications } from "@mantine/notifications";
 import { modelFailure, providerSaid } from "@bragnan/client/modelTrouble";
@@ -39,6 +39,7 @@ import { useCurrentWorkspace } from "../WorkspaceIcon";
 import { ApprovalCard } from "./ApprovalCard";
 import { seeAtLimit } from "./RequestLimits";
 import { TopicNote } from "./TopicNote";
+import { Explained } from "../Explain";
 
 /** The bubble is narrow, and some languages are long: a button shows its whole text, on two lines if it must. */
 const WRAPS = {
@@ -85,6 +86,13 @@ export function RunSpeech({
   const waiting = useTranslations("inbox")("approvalsTitle");
   const pending = view.approvals.filter((a) => a.status === "pending");
   const approval = pending[0];
+  const setAwaits = useUi((s) => s.setAwaits);
+  const awaits = !!approval;
+  useEffect(() => {
+    if (!awaits) return;
+    setAwaits(runId);
+    return () => setAwaits(null);
+  }, [awaits, runId, setAwaits]);
   // Those asked at the same time make one question.
   const others = pending.slice(1).filter((a) => a.batchId === approval?.batchId);
   const later = pending.length - 1 - others.length;
@@ -148,6 +156,7 @@ export function RunSpeech({
             asked={[approval, ...others]}
             onLive={approval.tool === "browser_handover" ? onLive : undefined}
           >
+            <InYourWords />
             {later > 0 && <span className="text-[11px] text-muted">{t("say.more", { count: later })}</span>}
           </ApprovalCard>
         ) : (
@@ -168,6 +177,30 @@ export function RunSpeech({
         )}
       </div>
     </>
+  );
+}
+
+/** Leads to the field, where what is written answers instead of the buttons. */
+function InYourWords() {
+  const t = useTranslations("run.approval");
+  return (
+    // Under it: what is asked, above, stays in sight.
+    <Tooltip
+      label={t("inWordsAbout")}
+      position="bottom"
+      multiline
+      maw={280}
+      events={{ hover: true, focus: true, touch: true }}
+    >
+      <Anchor
+        component="button"
+        type="button"
+        size="11px"
+        onClick={() => document.querySelector<HTMLElement>("[data-composer]")?.focus()}
+      >
+        {t("inWords")}
+      </Anchor>
+    </Tooltip>
   );
 }
 
@@ -212,6 +245,7 @@ function Now({
   /** The class of the line with the sentence, when it has a place of its own. */
   line?: string;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("run");
   const see = useTranslations("presence.speech");
   const title = useToolTitle();
@@ -270,17 +304,19 @@ function Now({
     <>
       {/* At a limit, the panel under the steps says how to go on. */}
       {phase === "paused" && !atLimit && (
-        <Button
-          size="compact-sm"
-          radius="xl"
-          variant="light"
-          color="yellow"
-          leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
-          loading={resume.isPending}
-          onClick={() => resume.mutate(runId, { onError: notify.error })}
-        >
-          {t(view.givesWay ? "resumeNow" : "resume")}
-        </Button>
+        <Explained info={tips(view.givesWay ? "run.resumeNow" : "run.resume")}>
+          <Button
+            size="compact-sm"
+            radius="xl"
+            variant="light"
+            color="yellow"
+            leftSection={<IconPlayerPlay size={14} aria-hidden="true" />}
+            loading={resume.isPending}
+            onClick={() => resume.mutate(runId, { onError: notify.error })}
+          >
+            {t(view.givesWay ? "resumeNow" : "resume")}
+          </Button>
+        </Explained>
       )}
       {browsing && (
         <Button

@@ -7,7 +7,7 @@ import { Button } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { IconRefresh } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { InfoBadge } from "@/components/Explain";
+import { InfoBadge, Explained } from "@/components/Explain";
 import { useReadServerDisk, type ServerDisk } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
 import { useNotify } from "../ui";
@@ -29,6 +29,7 @@ const SOON = 30;
 
 /** What takes the room of the disk, the last thirty days, and when it would be full (ADR-0150). */
 export function DiskUse({ disk, size }: { disk: ServerDisk; size: (bytes: number) => string }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("work.disk");
   const format = useFormatter();
   const ago = useRelativeTime();
@@ -57,15 +58,17 @@ export function DiskUse({ disk, size }: { disk: ServerDisk; size: (bytes: number
                 ? t("readAt", { ago: ago(disk.read_at) })
                 : t("never")}
           </span>
-          <Button
-            size="compact-xs"
-            variant="default"
-            leftSection={<IconRefresh size={13} aria-hidden="true" />}
-            loading={again.isPending || disk.reading}
-            onClick={() => again.mutate(undefined, { onError: notify.error })}
-          >
-            {t("again")}
-          </Button>
+          <Explained info={tips("measure")}>
+            <Button
+              size="compact-xs"
+              variant="default"
+              leftSection={<IconRefresh size={13} aria-hidden="true" />}
+              loading={again.isPending || disk.reading}
+              onClick={() => again.mutate(undefined, { onError: notify.error })}
+            >
+              {t("again")}
+            </Button>
+          </Explained>
         </div>
       </div>
       {full != null && full <= SOON && (

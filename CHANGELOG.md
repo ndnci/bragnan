@@ -6,6 +6,19 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Answering in your own words
+- **When Bragnan waits for you, write what you want instead of pressing a button.** What waits is not done, its card goes, and the request goes on with your
+  message, on the web, on your phone, in the terminal (`m`) and in the chat apps. A message never allows anything, not even "yes": only the button does.
+  ([Answering in your own words](https://github.com/ndnci/bragnan/blob/main/docs/guide/autonomy.md#answering-in-your-own-words))
+- **What you write while Bragnan works stays in sight**, at its place among what it did. It was kept, and shown nowhere.
+- **Fixed:** on the phone, what waited for your answer could stay hidden under the steps of the request. It now comes into sight by itself, and "Waiting for
+  your answer" leads back to it.
+- **Fixed:** when a request stopped before its end, the phone app did not show the answers it offers to go on. They are buttons there too now.
+
+### Understanding what a button does
+- **The buttons whose name is not enough now say what they do**: rest on one, or touch it, to read what happens, what changes and what it costs. More
+  than a hundred of them, from memory to domains, storage, models and goals.
+
 ### Bragnan on your own computer
 - **The app for computers installs Bragnan on your PC**, with no server and no command: open it, choose **Install Bragnan on this computer**, tick what you want.
   On Windows it prepares the Linux it needs, goes on by itself after the restart, and keeps Bragnan on while the PC is. On Linux it asks for your password

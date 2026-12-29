@@ -6,7 +6,7 @@ import { IconDatabaseExport, IconDownload, IconPower, IconRefresh, IconTrash } f
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Notice } from "@/components/Notice";
-import { DisabledReason, InfoBadge, SubmitButton } from "@/components/Explain";
+import { DisabledReason, InfoBadge, SubmitButton, Explained } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
 import {
   usePlatform,
@@ -402,6 +402,7 @@ function Restart({
 }
 
 function Antivirus({ server }: { server: ServerInfo }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("server.antivirus");
   const notify = useNotify();
   const sure = useSure();
@@ -429,9 +430,11 @@ function Antivirus({ server }: { server: ServerInfo }) {
               {t("turnOff")}
             </Button>
           )}
-          <Button size="xs" variant="default" onClick={() => setOpen(true)}>
-            {t("choose")}
-          </Button>
+          <Explained info={tips("antivirus")}>
+            <Button size="xs" variant="default" onClick={() => setOpen(true)}>
+              {t("choose")}
+            </Button>
+          </Explained>
         </>
       }
     >
