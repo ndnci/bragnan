@@ -1088,7 +1088,7 @@ impl Registry {
             .into_iter()
             .chain(crate::requests::all())
             .chain(crate::together::all())
-            .chain([crate::helpers::tool()])
+            .chain([crate::helpers::tool(), crate::left_work::tool()])
             .chain(crate::erase::all())
             .chain(memory::all())
             .chain(tables::all())
@@ -1179,7 +1179,7 @@ mod tests {
             builtin::all().len()
                 + crate::requests::all().len()
                 + crate::together::all().len()
-                + 1 // tell_helpers
+                + 2 // tell_helpers, earlier_work
                 + crate::erase::all().len()
                 + memory::all().len()
                 + tables::all().len()

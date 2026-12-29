@@ -153,7 +153,7 @@ async fn search_the_web_and_papers_as_each_service_documents_it() {
     // The web: the JSON of SearXNG, and the results framed as data.
     let c = ctx(&db, me, WEB_SEARCH).await;
     let out = search
-        .call(c.clone(), json!({ "query": "rail prices", "recent": "year" }))
+        .call(c.clone(), json!({ "queries": ["rail prices"], "recent": "year" }))
         .await
         .unwrap();
     assert!(
@@ -182,6 +182,23 @@ async fn search_the_web_and_papers_as_each_service_documents_it() {
         ),
         other => panic!("{other:?}"),
     }
+    // Several at once: what one gave is kept when another failed, and what was really opened is told.
+    asked.lock().unwrap().clear();
+    let several = search
+        .call(
+            c.clone(),
+            json!({ "queries": ["rail prices", "prix du train", "refused"] }),
+        )
+        .await
+        .unwrap();
+    assert_eq!(asked.lock().unwrap().len(), 3);
+    let text = &several.content;
+    assert_eq!(text.matches("https://rail.test/prices").count(), 1, "{text}");
+    assert!(text.contains("The search “refused” failed: "), "{text}");
+    assert!(
+        text.contains("Pages opened in this request so far: none."),
+        "{text}"
+    );
     // What the results showed may be read without asking once outside content was read; nothing else.
     assert!(
         read.stays_on_site(&c, &json!({ "url": "https://rail.test/prices" }))

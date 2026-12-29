@@ -44,6 +44,7 @@ export const SCENE_OF_TOOL = {
   update_plan: null,
   delegate: "helpers",
   tell_helpers: "talks",
+  earlier_work: null,
   other_requests: "talks",
   tell_request: "talks",
   wait_for_request: null,

@@ -19,6 +19,7 @@ use std::sync::{Arc, Mutex};
 use bragnan_memory::embed::{EmbedKind, Embedder, cosine};
 use bragnan_providers::{ChatMessage, Part};
 
+use crate::left_work::EARLIER_WORK;
 use crate::tools::browser;
 use crate::tools::builtin::FIND_TOOLS;
 use crate::tools::computer::COMPUTER_LOOK;
@@ -148,7 +149,8 @@ pub async fn select(
     }
     let rest: Vec<&ToolDef> = all
         .into_iter()
-        .filter(|d| !d.core && !offered.contains(d.name))
+        // Offered by itself when there is some (ADR-0249): its words are those of any request.
+        .filter(|d| !d.core && !offered.contains(d.name) && d.name != EARLIER_WORK)
         .collect();
     let with_vectors = embedder.is_some();
     for (d, score) in rank(rest, query, locale, embedder, cache).await {
