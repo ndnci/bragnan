@@ -34,6 +34,10 @@ its Conventional Commits.
 - **Fewer reminders**: what waits is said again in one message, even when it was asked an hour apart.
 - **A choice in the arrow of "Allow" is no longer lost in the inbox.** Pressing it could close the inbox without answering, unless the click was very short.
 
+### Administration
+- Each optional part of the server (antivirus, voice, local models, sandbox, search engine…) has its icon, in the list of the parts and in the memory of
+  each service.
+
 ## 0.28.0 — 2026-12-30
 
 ### Commands in the message box

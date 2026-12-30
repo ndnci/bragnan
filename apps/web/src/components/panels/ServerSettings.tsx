@@ -23,6 +23,7 @@ import { useSure } from "@/lib/useSure";
 import { Command } from "../Copy";
 import { OptionRows } from "./OptionsSettings";
 import { InstanceBackups } from "./server/InstanceBackups";
+import { PartMark } from "./server/PartMark";
 import { RunningJob, useServerBusy } from "./server/RunningJob";
 import { memoryOf, ServerActionModal } from "./server/ServerActionModal";
 import { ServicesMemory } from "./server/ServicesMemory";
@@ -99,20 +100,23 @@ function Parts({
               (part === "tunnels" && !platform.offers_tunnels);
             const off = blocked ?? (missing ? "old_template" : null);
             return (
-              <DisabledReason key={part} reason={off && t(`parts.blocked.${off}`)} className="flex">
-                <Switch
-                  label={t(`parts.${part}.name`)}
-                  description={t(`parts.${part}.what`)}
-                  checked={platform.services[part] ?? false}
-                  disabled={Boolean(off) || setServices.isPending}
-                  onChange={(e) =>
-                    setServices.mutate(
-                      { ...platform.services, [part]: e.currentTarget.checked },
-                      { onError: notify.error },
-                    )
-                  }
-                />
-              </DisabledReason>
+              <div key={part} className="flex items-start gap-3">
+                <PartMark of={part} />
+                <DisabledReason reason={off && t(`parts.blocked.${off}`)} className="flex">
+                  <Switch
+                    label={t(`parts.${part}.name`)}
+                    description={t(`parts.${part}.what`)}
+                    checked={platform.services[part] ?? false}
+                    disabled={Boolean(off) || setServices.isPending}
+                    onChange={(e) =>
+                      setServices.mutate(
+                        { ...platform.services, [part]: e.currentTarget.checked },
+                        { onError: notify.error },
+                      )
+                    }
+                  />
+                </DisabledReason>
+              </div>
             );
           })}
         </div>
@@ -136,10 +140,13 @@ function Parts({
               key={part}
               className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-line bg-surface p-3"
             >
-              <div className="flex min-w-0 flex-col gap-1 sm:flex-[1_1_280px]">
-                <b className="text-sm">{t(`parts.${part}.name`)}</b>
-                <span className="text-xs text-muted">{t(`parts.${part}.what`)}</span>
-                <Command>{`./install.sh component add ${part}`}</Command>
+              <div className="flex min-w-0 items-start gap-3 sm:flex-[1_1_280px]">
+                <PartMark of={part} />
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <b className="text-sm">{t(`parts.${part}.name`)}</b>
+                  <span className="text-xs text-muted">{t(`parts.${part}.what`)}</span>
+                  <Command>{`./install.sh component add ${part}`}</Command>
+                </div>
               </div>
               <DisabledReason reason={t(server.manager ? "manager.notAnswering" : "manager.needed")}>
                 <Button size="xs" leftSection={<IconDownload size={14} aria-hidden="true" />} disabled>
@@ -172,36 +179,39 @@ function Parts({
               data-testid={`part-${c.component}`}
               className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-line bg-surface p-3"
             >
-              <div className="flex min-w-0 flex-col gap-1 sm:flex-[1_1_280px]">
-                <div className="flex flex-wrap items-center gap-2">
-                  <b className="text-sm">{t(`parts.${c.component}.name`)}</b>
-                  {c.installed && (
-                    <InfoBadge
-                      size="sm"
-                      variant="light"
-                      color={c.running ? "green" : "yellow"}
-                      info={t(c.running ? "parts.runningInfo" : "parts.stoppedInfo")}
-                    >
-                      {t(c.running ? "parts.running" : "parts.stopped")}
-                    </InfoBadge>
+              <div className="flex min-w-0 items-start gap-3 sm:flex-[1_1_280px]">
+                <PartMark of={c.component} />
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <b className="text-sm">{t(`parts.${c.component}.name`)}</b>
+                    {c.installed && (
+                      <InfoBadge
+                        size="sm"
+                        variant="light"
+                        color={c.running ? "green" : "yellow"}
+                        info={t(c.running ? "parts.runningInfo" : "parts.stoppedInfo")}
+                      >
+                        {t(c.running ? "parts.running" : "parts.stopped")}
+                      </InfoBadge>
+                    )}
+                  </div>
+                  <span className="text-xs text-muted">{t(`parts.${c.component}.what`)}</span>
+                  {!c.installed && (
+                    <span className="text-xs text-muted">
+                      {c.component === "models"
+                        ? t("parts.models.needs")
+                        : t("parts.needs", {
+                            need: format.number(memoryOf[c.component], { style: "unit", unit: "gigabyte" }),
+                          })}
+                    </span>
+                  )}
+                  {noGvisor && (
+                    <div className="mt-1 flex flex-col gap-1.5 text-xs">
+                      <span>{t("parts.sandbox.noGvisor")}</span>
+                      <Command>{`${installer(st)} component add sandbox --install-deps`}</Command>
+                    </div>
                   )}
                 </div>
-                <span className="text-xs text-muted">{t(`parts.${c.component}.what`)}</span>
-                {!c.installed && (
-                  <span className="text-xs text-muted">
-                    {c.component === "models"
-                      ? t("parts.models.needs")
-                      : t("parts.needs", {
-                          need: format.number(memoryOf[c.component], { style: "unit", unit: "gigabyte" }),
-                        })}
-                  </span>
-                )}
-                {noGvisor && (
-                  <div className="mt-1 flex flex-col gap-1.5 text-xs">
-                    <span>{t("parts.sandbox.noGvisor")}</span>
-                    <Command>{`${installer(st)} component add sandbox --install-deps`}</Command>
-                  </div>
-                )}
               </div>
               <DisabledReason reason={busy ?? (noGvisor ? t("parts.sandbox.byCommand") : null)}>
                 {c.installed ? (
