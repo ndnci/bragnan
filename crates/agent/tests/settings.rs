@@ -129,6 +129,63 @@ async fn settings_are_found_and_changed_from_the_chat_but_never_permissions() {
 }
 
 #[tokio::test]
+async fn a_page_opens_first_by_its_name_until_it_is_gone() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let eve = seed(&db, Uuid::now_v7(), "eve@example.test", false).await;
+    let made = |scope: Scope, name: &'static str| {
+        let db = &db;
+        async move {
+            let mut tx = db.scoped(scope).await.unwrap();
+            let asked = bragnan_pages::PageRequest {
+                name: Some(name.into()),
+                ..Default::default()
+            };
+            let page = bragnan_pages::create(&mut tx, &asked).await.unwrap();
+            tx.commit().await.unwrap();
+            page.id
+        }
+    };
+    let first = || async {
+        bragnan_identity::profile::me(&db, ada)
+            .await
+            .unwrap()
+            .user
+            .preferences
+            .first_page
+    };
+    let trip = made(ada, "Trip").await;
+    let hers = made(eve, "Hers").await;
+
+    let r = change(&db, ada, "first_page", json!("trip")).await;
+    assert_eq!(
+        steps(&db, r.id).await[0].1,
+        "succeeded",
+        "{}",
+        reply(&db, ada, &r).await
+    );
+    assert_eq!(first().await, trip.to_string());
+
+    // The page of somebody else is not there for this person, nor is one that was never made.
+    for wrong in [json!("Hers"), json!(hers), json!("Nowhere")] {
+        let r = change(&db, ada, "first_page", wrong).await;
+        assert_eq!(steps(&db, r.id).await[0].1, "failed");
+        assert_eq!(first().await, trip.to_string());
+    }
+
+    change(&db, ada, "first_page", json!("none")).await;
+    assert_eq!(first().await, "");
+
+    // Deleted, it gives way to the home screen by itself.
+    change(&db, ada, "first_page", json!(trip)).await;
+    assert_eq!(first().await, trip.to_string());
+    let mut tx = db.scoped(ada).await.unwrap();
+    bragnan_pages::delete(&mut tx, trip).await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(first().await, "");
+}
+
+#[tokio::test]
 async fn a_new_time_zone_says_what_still_goes_by_the_old_one() {
     let db = fresh_db().await;
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;

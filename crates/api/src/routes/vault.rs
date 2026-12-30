@@ -13,6 +13,7 @@ use axum::{
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{Tx, db_err, sqlx};
+use bragnan_vault::extra;
 use bragnan_vault::items::{self, Item, ItemQuery};
 use bragnan_vault::sources;
 use bragnan_vault::store::{self, MetaUpdate, NewSecret, SecretKind};
@@ -49,6 +50,8 @@ pub struct VaultItemDto {
     pub has_totp: bool,
     /// A card's brand and last four digits (ADR-0054); nothing else of it is in clear.
     pub card: Option<CardSummary>,
+    /// The fields the person added, by name; what they hold comes with a reveal.
+    pub extra: Vec<VaultFieldName>,
     /// Saved by the assistant for a sign-up it did not confirm (ADR-0042): saving the item keeps
     /// it, deleting it removes it.
     pub pending: bool,
@@ -78,6 +81,34 @@ pub struct VaultItemDto {
     pub updated_at: OffsetDateTime,
 }
 
+/// A field the person added to an item (ADR-0273), as it shows in clear.
+#[derive(Serialize, ToSchema)]
+pub struct VaultFieldName {
+    /// Stays the same when the field is renamed.
+    pub id: String,
+    pub label: String,
+}
+
+/// A field to add to an item, or to keep in it.
+#[derive(Deserialize, ToSchema)]
+pub struct VaultFieldInput {
+    /// The field as the item has it. Without one, the field is new.
+    pub id: Option<String>,
+    pub label: String,
+    /// What it holds. Absent or empty, a field the item already has keeps its value.
+    pub value: Option<String>,
+}
+
+fn changes(list: Vec<VaultFieldInput>) -> Vec<extra::Change> {
+    list.into_iter()
+        .map(|f| extra::Change {
+            id: f.id,
+            label: f.label,
+            value: f.value,
+        })
+        .collect()
+}
+
 /// What a card shows in clear.
 #[derive(Serialize, ToSchema)]
 #[schema(as = VaultCardSummary)]
@@ -103,6 +134,13 @@ impl From<Item> for VaultItemDto {
                 .and_then(Value::as_bool)
                 .unwrap_or(false),
             pending: bragnan_vault::created::is_pending(&m.metadata),
+            extra: extra::named(&m.metadata)
+                .into_iter()
+                .map(|f| VaultFieldName {
+                    id: f.id,
+                    label: f.label,
+                })
+                .collect(),
             card: m.metadata.get("card").map(|c| CardSummary {
                 brand: c["brand"].as_str().unwrap_or("card").to_owned(),
                 last4: c["last4"].as_str().unwrap_or_default().to_owned(),
@@ -175,8 +213,14 @@ pub struct CreateVaultItem {
     pub tags: Vec<String>,
     /// Per kind: login `username`, `password`, `totp`, `notes`; api_key `key`, `notes`; note
     /// `text`; totp `secret` (Base32 or `otpauth://` URI), `notes`.
+    #[serde(default)]
     #[schema(value_type = std::collections::HashMap<String, String>)]
-    pub fields: Value,
+    pub fields: Map<String, Value>,
+    /// Fields of the person's own, under the names they give them, in this order.
+    pub extra: Option<Vec<VaultFieldInput>>,
+    /// An item of the caller to start from, of the same kind: what `fields` and `extra` leave out is taken from
+    /// it, on the server. An empty string leaves a field out of the copy.
+    pub copy_of: Option<Uuid>,
     #[serde(default, with = "time::serde::rfc3339::option")]
     pub expires_at: Option<OffsetDateTime>,
     #[serde(default, with = "time::serde::rfc3339::option")]
@@ -206,6 +250,27 @@ pub(crate) async fn writable_workspace(tx: &mut Tx, id: Uuid) -> Result<(), Erro
         .ok_or_else(|| Error::field("workspace_id", "forbidden"))
 }
 
+pub(crate) fn opened(plain: &str) -> Result<Map<String, Value>, Error> {
+    serde_json::from_str(plain).map_err(|_| Error::new(ErrorKind::Internal, "Unreadable item."))
+}
+
+/// The fields of an item with what the person changes: an empty string removes one.
+fn merged(
+    mut fields: Map<String, Value>,
+    set: Map<String, Value>,
+    added: Option<Vec<VaultFieldInput>>,
+) -> Result<Value, Error> {
+    if set.contains_key(extra::KEY) {
+        return Err(Error::field("fields.extra", "unknown"));
+    }
+    if let Some(list) = added {
+        let list = extra::changed(&fields, &changes(list))?;
+        fields.insert(extra::KEY.into(), list);
+    }
+    fields.extend(set);
+    Ok(Value::Object(fields))
+}
+
 fn sealed_fields(map: &Map<String, Value>) -> Result<Zeroizing<String>, Error> {
     serde_json::to_string(map)
         .map(Zeroizing::new)
@@ -223,9 +288,21 @@ pub async fn create(
     if !items::user_managed(kind) {
         return Err(Error::field("kind", "managed").into());
     }
-    let fields = items::check_fields(kind, &req.fields)?;
-    let metadata = items::metadata_of(kind, req.url.as_deref(), &fields)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
+    let from = match req.copy_of {
+        None => Map::new(),
+        Some(id) => {
+            let (item, of) = owned(&mut tx, id).await?;
+            // A virtual card is made for one purchase: a copy of its number would be nothing.
+            if of != kind || item.meta.metadata.get("issued").is_some() {
+                return Err(Error::field("copy_of", "mismatch").into());
+            }
+            let plain = sources::reveal(&mut tx, &state.envelope, ctx.scope(), id, "user.duplicate").await?;
+            opened(&plain)?
+        }
+    };
+    let fields = items::check_fields(kind, &merged(from, req.fields, req.extra)?)?;
+    let metadata = items::metadata_of(kind, req.url.as_deref(), &fields)?;
     let workspace_id = match req.workspace_id {
         Some(w) => {
             writable_workspace(&mut tx, w).await?;
@@ -396,6 +473,9 @@ pub struct UpdateVaultItem {
     /// keys stay as they are.
     #[schema(value_type = Option<std::collections::HashMap<String, String>>)]
     pub fields: Option<Map<String, Value>>,
+    /// Every field of the person's own, in this order: one that is not in the list is removed. Absent, they
+    /// stay as they are.
+    pub extra: Option<Vec<VaultFieldInput>>,
 }
 
 fn parse_time(field: &str, s: Option<String>) -> Result<Option<OffsetDateTime>, Error> {
@@ -434,26 +514,22 @@ pub async fn update(
         .get("two_factor")
         .and_then(Value::as_bool)
         .unwrap_or(false);
-    // A card's brand and last digits, kept unless its number changes.
-    let mut card = item.meta.metadata.get("card").cloned();
-    if let Some(changes) = req.fields {
+    // A card's brand and last digits and the names of the added fields, kept unless the contents change.
+    let mut shown = item.meta.metadata.clone();
+    if req.fields.is_some() || req.extra.is_some() {
         // An expired item cannot be decrypted: its new fields replace the old ones entirely.
         let expired = item
             .meta
             .expires_at
             .is_some_and(|e| e <= OffsetDateTime::now_utc());
-        let mut merged: Map<String, Value> = if expired {
+        let current = if expired {
             Map::new()
         } else {
-            let current = store::reveal(&mut tx, &state.envelope, ctx.scope(), id, "user.edit").await?;
-            serde_json::from_str(&current).map_err(|_| Error::new(ErrorKind::Internal, "Unreadable item."))?
+            opened(&store::reveal(&mut tx, &state.envelope, ctx.scope(), id, "user.edit").await?)?
         };
-        for (k, v) in changes {
-            merged.insert(k, v);
-        }
-        let fields = items::check_fields(kind, &Value::Object(merged))?;
+        let fields = items::check_fields(kind, &merged(current, req.fields.unwrap_or_default(), req.extra)?)?;
         has_totp = items::totp_of(kind, &Value::Object(fields.clone())).is_some();
-        card = items::metadata_of(kind, None, &fields)?.get("card").cloned();
+        shown = items::metadata_of(kind, None, &fields)?;
         store::replace_fields(&mut tx, &state.envelope, ctx.scope(), id, sealed_fields(&fields)?).await?;
     }
     let url = match req.url {
@@ -466,8 +542,12 @@ pub async fn update(
             .map(str::to_owned),
     };
     let mut metadata = items::metadata(url.as_deref(), has_totp)?;
-    if let (Some(card), Value::Object(m)) = (card, &mut metadata) {
-        m.insert("card".into(), card);
+    if let Value::Object(m) = &mut metadata {
+        for key in ["card", extra::KEY] {
+            if let Some(v) = shown.get(key) {
+                m.insert(key.into(), v.clone());
+            }
+        }
     }
     store::update_meta(
         &mut tx,
@@ -516,6 +596,9 @@ pub struct RevealRequest {
 pub struct RevealDto {
     #[schema(value_type = std::collections::HashMap<String, String>)]
     pub fields: Map<String, Value>,
+    /// What the fields of the person's own hold, by their id.
+    #[schema(value_type = std::collections::HashMap<String, String>)]
+    pub extra: Map<String, Value>,
 }
 
 /// Decrypts an item's fields for its owner or someone it was shared with. Audited.
@@ -539,10 +622,17 @@ pub async fn reveal(
         return Err(Error::forbidden().into());
     }
     let plain = sources::reveal(&mut tx, &state.envelope, ctx.scope(), id, reason).await?;
-    let fields: Map<String, Value> =
-        serde_json::from_str(&plain).map_err(|_| Error::new(ErrorKind::Internal, "Unreadable item."))?;
+    let mut fields = opened(&plain)?;
     commit(tx).await?;
-    Ok(Json(RevealDto { fields }))
+    let added = fields.remove(extra::KEY);
+    let extra = added
+        .as_ref()
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|f| Some((f["id"].as_str()?.to_owned(), f["value"].clone())))
+        .collect();
+    Ok(Json(RevealDto { fields, extra }))
 }
 
 #[derive(Serialize, ToSchema)]

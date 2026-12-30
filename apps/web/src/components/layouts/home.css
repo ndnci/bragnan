@@ -229,6 +229,9 @@
     flex-shrink: 0;
     overflow: clip;
   }
+  .home[data-fit="whole"] .run-page > .work-log[data-chosen] {
+    flex-shrink: 0;
+  }
   .home[data-fit="whole"] .run-page > .answer-card > .answer-head {
     position: sticky;
     z-index: 2;

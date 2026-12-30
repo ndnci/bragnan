@@ -52,8 +52,11 @@ export function useCommands({
   const tp = useTranslations("private");
   const tu = useTranslations("shared.urgent");
   const tv = useTranslations("shared.selfCheck");
+  const tg = useTranslations("shared.asGoal");
   const mayResearch = useMay("deep_research");
   const checks = useFeature("self_check");
+  const goals = useFeature("goals");
+  const mayGoOn = useMay("automations");
   const interprets = useFeature("interpreter");
   const urgent = useUrgentRule();
   const { choice } = useModels(message.model);
@@ -100,6 +103,14 @@ export function useCommands({
       off: mayResearch ? null : tc("researchOff"),
       run: set({ research: true }),
     },
+    goal: goals &&
+      !message.edits && {
+        title: tg("title"),
+        about: tg("hint"),
+        icon: "goal",
+        off: mayGoOn ? null : tg("role"),
+        run: set({ goal: true }),
+      },
     "think deep": thinking("deep"),
     "think quick": thinking("quick"),
     check: checks && { title: tv("title"), about: tv("hint"), icon: "checked", run: set({ check: true }) },

@@ -185,7 +185,7 @@ export function Header() {
                 }
                 onClick={turn}
               >
-                {t("pages.open")}
+                {t("options.units.feature_pages.name")}
               </Menu.Item>
             )}
             {places.map(({ id, icon: Icon }, i) => (

@@ -13170,6 +13170,8 @@ export interface components {
         ApiSecretHeader: {
             /** @description What is written before its value, as it is. */
             before?: string;
+            /** @description A field the person added to it (ADR-0273), by its id. Without one, its key or its password is sent. */
+            field?: string | null;
             /**
              * Format: uuid
              * @description A login or an API key of the vault.
@@ -15901,6 +15903,12 @@ export interface components {
              */
             edits?: string | null;
             /**
+             * @description The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is
+             *     reached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,
+             *     `contains_secret`. Refused with `feature_off` when an administrator turned goals off.
+             */
+            goal?: boolean;
+            /**
              * @description The first conversation, for a person who does not know where to begin: the assistant asks a few short
              *     questions, says what it understood, and saves it once they agree. What follows in the conversation is
              *     part of it. Without effect on a private request or a deep research.
@@ -15957,13 +15965,21 @@ export interface components {
             workspace_id?: string | null;
         };
         CreateVaultItem: {
+            /**
+             * Format: uuid
+             * @description An item of the caller to start from, of the same kind: what `fields` and `extra` leave out is taken from
+             *     it, on the server. An empty string leaves a field out of the copy.
+             */
+            copy_of?: string | null;
             /** Format: date-time */
             expires_at?: string | null;
+            /** @description Fields of the person's own, under the names they give them, in this order. */
+            extra?: components["schemas"]["VaultFieldInput"][] | null;
             /**
              * @description Per kind: login `username`, `password`, `totp`, `notes`; api_key `key`, `notes`; note
              *     `text`; totp `secret` (Base32 or `otpauth://` URI), `notes`.
              */
-            fields: {
+            fields?: {
                 [key: string]: string;
             };
             /** @description `login`, `api_key`, `note` or `totp`. */
@@ -17769,6 +17785,11 @@ export interface components {
             file: string;
             /** Format: date-time */
             made_at: string;
+            /**
+             * @description The version of Bragnan that made it; unknown when it is encrypted, or when it was made by a build that no
+             *     release has.
+             */
+            version?: string | null;
         };
         InstanceDiscovery: {
             /**
@@ -21005,6 +21026,8 @@ export interface components {
             corrections_tasks: boolean;
             /** @description The requests they file under a topic themselves teach it. */
             corrections_topics: boolean;
+            /** @description The page that opens first (ADR-0260), by its id; empty for the home screen, also once that page is gone. */
+            first_page: string;
             /**
              * Format: int32
              * @description How many times one request goes on by itself at a limit of the instance: 1, 2, 3, 5 or 10; 0 never.
@@ -22304,7 +22327,7 @@ export interface components {
         };
         RunDto: {
             /**
-             * @description What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate` or `check` under its answer, or `urgent`: their
+             * @description What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate`, `check` or `goal` under its answer, or `urgent`: their
              *     words say that it cannot wait, and it could go before their other requests.
              */
             advice?: string | null;
@@ -22827,6 +22850,8 @@ export interface components {
             file: string;
             /** @enum {string} */
             kind: "restore";
+            /** @description With the version of Bragnan that made it, which a newer one replaced (ADR-0267). */
+            with_version?: boolean;
         } | {
             component: components["schemas"]["ServerComponent"];
             /** @enum {string} */
@@ -25037,6 +25062,8 @@ export interface components {
             corrections_notifications?: boolean | null;
             corrections_tasks?: boolean | null;
             corrections_topics?: boolean | null;
+            /** @description The id of a page the person can open; empty for the home screen. */
+            first_page?: string | null;
             /**
              * Format: int32
              * @description 0, 1, 2, 3, 5 or 10.
@@ -25119,6 +25146,11 @@ export interface components {
         UpdateVaultItem: {
             /** Format: date-time */
             expires_at?: string | null;
+            /**
+             * @description Every field of the person's own, in this order: one that is not in the list is removed. Absent, they
+             *     stay as they are.
+             */
+            extra?: components["schemas"]["VaultFieldInput"][] | null;
             /**
              * @description Fields to change: a value replaces the stored one, an empty string removes it, absent
              *     keys stay as they are.
@@ -25292,7 +25324,25 @@ export interface components {
             /** @description The account password, to confirm. */
             password: string;
         };
+        /** @description A field to add to an item, or to keep in it. */
+        VaultFieldInput: {
+            /** @description The field as the item has it. Without one, the field is new. */
+            id?: string | null;
+            label: string;
+            /** @description What it holds. Absent or empty, a field the item already has keeps its value. */
+            value?: string | null;
+        };
+        /** @description A field the person added to an item (ADR-0273), as it shows in clear. */
+        VaultFieldName: {
+            /** @description Stays the same when the field is renamed. */
+            id: string;
+            label: string;
+        };
         VaultFields: {
+            /** @description What the fields of the person's own hold, by their id. */
+            extra: {
+                [key: string]: string;
+            };
             fields: {
                 [key: string]: string;
             };
@@ -25356,6 +25406,8 @@ export interface components {
             expired: boolean;
             /** Format: date-time */
             expires_at?: string | null;
+            /** @description The fields the person added, by name; what they hold comes with a reveal. */
+            extra: components["schemas"]["VaultFieldName"][];
             /** @description Has a one-time code key. */
             has_totp: boolean;
             /** Format: uuid */

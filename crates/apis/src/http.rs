@@ -175,6 +175,16 @@ impl Key {
             _ => None,
         }
         .ok_or(Failure::Key("empty_key"))?;
+        Ok(Self::with(resolved, secret))
+    }
+
+    /// The same, sending a field the person added to the item (ADR-0273): `which` is its id, or its name.
+    pub fn of_field(resolved: &broker::Resolved, which: &str) -> Result<Self, Failure> {
+        let secret = resolved.extra(which).ok_or(Failure::Key("no_key"))?;
+        Ok(Self::with(resolved, secret))
+    }
+
+    fn with(resolved: &broker::Resolved, secret: &str) -> Self {
         let mut key = Self::new(resolved.field("username"), secret);
         if resolved.kind == SecretKind::Login && key.username.is_none() {
             // Some APIs take a login whose user name is empty.
@@ -186,7 +196,7 @@ impl Key {
                 .into_iter()
                 .map(|v| Zeroizing::new(v.to_owned())),
         );
-        Ok(key)
+        key
     }
 
     pub fn username(&self) -> Option<&str> {

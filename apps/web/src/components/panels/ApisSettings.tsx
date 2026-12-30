@@ -55,7 +55,7 @@ import {
   type ApiSetupInput,
 } from "@/lib/api";
 import { brandLogos, type Brand } from "@/lib/brandLogos";
-import { headerRows, headersToSend, type HeaderRow } from "@/lib/apiHeaders";
+import { fieldOf, headerRows, headersToSend, type HeaderRow } from "@/lib/apiHeaders";
 import { ApiError } from "@bragnan/sdk";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import type { Option, OptionGroup } from "@/lib/options";
@@ -494,6 +494,20 @@ function useKeyOptions(login = false): Option[] {
     }));
 }
 
+/** What a header can take from the vault: an item, or one of the fields a person added to it. */
+function useHeaderOptions(): Option[] {
+  const { data: items } = useVaultItems({});
+  const extra = new Map((items ?? []).map((i) => [i.id, i.extra]));
+  return useKeyOptions().flatMap((o) => [
+    o,
+    ...(extra.get(o.value) ?? []).map((f) => ({
+      ...o,
+      value: fieldOf(o.value, f.id),
+      label: `${o.label} · ${f.label}`,
+    })),
+  ]);
+}
+
 /** What the user name is, for the services that come with Bragnan. */
 const USERNAMES = ["email", "email_token", "user_name", "any"] as const;
 
@@ -817,7 +831,7 @@ function CustomFields({
   const shown = more || !!errors.headers || !!errors.docs_url;
   const set = (v: Partial<Custom>) => onChange({ ...c, ...v });
   const documented = c.docs === "url" ? c.openapi_url : c.document;
-  const vault = useKeyOptions();
+  const vault = useHeaderOptions();
   return (
     <>
       <SegmentedControl

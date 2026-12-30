@@ -1,5 +1,5 @@
 // What a request does on the way to its answer, as it does it, then folded away (ADR-0236).
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { answer, ask, started, succeeded, type Event } from "./play";
 
 const thought = (text: string): Event => ["run.aloud", { kind: "thought", text }];
@@ -61,6 +61,57 @@ test("it folds once it has answered, and opens again", async ({ page }) => {
   await expect(work.getByText("The list should stay short")).toBeVisible();
   await work.getByRole("button", { name: "Show less" }).click();
 });
+
+/** Its steps, opened above a long answer that is over: what there is to read in them, and where the answer is. */
+const opened = async (page: Page) => {
+  const work = page.getByTestId("work-log");
+  await work.getByRole("button", { name: /^Worked for/ }).click({ timeout: 30_000 });
+  const box = work.getByRole("group");
+  await expect(box).toBeVisible();
+  return { work, box, card: page.locator(".run-page > .answer-card") };
+};
+
+for (const [where, size] of Object.entries({
+  "a large screen": { width: 1900, height: 1000 },
+  "a laptop": { width: 1440, height: 900 },
+  "a low window": { width: 1200, height: 720 },
+}))
+  test.describe(where, () => {
+    test.use({ viewport: size });
+    // The last one is what an administrator made: the page scrolls around a whole answer.
+    for (const layout of ["presence", "presence-wide", "made:fit=whole"])
+      test(`the steps of a long answer that is over can be read, arranged as ${layout}`, async ({ page }) => {
+        const long = Array.from({ length: 30 }, (_, i) => `Point ${i + 1}: light shoes and a rain jacket.`);
+        await ask(page, [...WORK, answer(long.join("\n\n")), succeeded], "light", undefined, {
+          home_layout: layout,
+        });
+        const { work, box, card } = await opened(page);
+        const composer = page.locator('[data-guide="composer"]');
+        // What moves settles first: all of it is measured again until it holds together.
+        await expect(async () => {
+          await expect(work.getByRole("listitem").first()).toBeInViewport({ ratio: 0.9, timeout: 500 });
+          const [steps, inside, answered, written] = [
+            (await work.boundingBox())!,
+            (await box.boundingBox())!,
+            (await card.boundingBox())!,
+            (await composer.boundingBox())!,
+          ];
+          // Several lines of them, not a strip of the box, and more where the window is higher.
+          expect(inside.height).toBeGreaterThan(size.height < 800 ? 85 : 150);
+          expect(steps.y + steps.height - (inside.y + inside.height)).toBeLessThan(4);
+          // The answer comes right after, with some room.
+          expect(answered.y - (steps.y + steps.height)).toBeLessThan(30);
+          expect(answered.height).toBeGreaterThan(120);
+          // Where only the card scrolls, it ends above the message box, without a hole.
+          const alone = await card.evaluate((el) => getComputedStyle(el).flexShrink !== "0");
+          if (alone) expect(Math.abs(written.y - (answered.y + answered.height))).toBeLessThan(60);
+        }).toPass({ timeout: 10_000 });
+        if (process.env.WORK_SHOTS)
+          await page.screenshot({
+            path: `${process.env.WORK_SHOTS}/${size.width}-${layout.replace(/\W/g, "-")}.png`,
+          });
+      });
+  });
 
 test("what a page put in its words is never a link nor a picture", async ({ page }) => {
   const trap =

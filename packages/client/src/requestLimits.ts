@@ -27,6 +27,8 @@ export interface RequestOptions {
   urgent: boolean;
   /** It checks its answer against what was asked before it gives it (ADR-0237). */
   check: boolean;
+  /** The message is a goal: Bragnan goes on by itself until it is reached (ADR-0193). */
+  goal: boolean;
   budgetMicros: number | null;
   minutes: number | null;
   /** What it may use of the person: what Bragnan knows of them, or nothing (ADR-0118). */
@@ -38,6 +40,7 @@ export const NO_OPTIONS: RequestOptions = {
   thinking: null,
   urgent: false,
   check: false,
+  goal: false,
   budgetMicros: null,
   minutes: null,
   private: null,

@@ -23,6 +23,7 @@ import {
   IconRestore,
   IconRocket,
   IconShieldCheck,
+  IconTargetArrow,
   IconTelescope,
   IconVolumeOff,
 } from "@tabler/icons-react";
@@ -184,6 +185,7 @@ export function Composer({
   const tp = useTranslations("private");
   const tu = useTranslations("urgent");
   const tv = useTranslations("selfCheck");
+  const tg = useTranslations("asGoal");
   const tus = useTranslations("usual");
   const notify = useNotify();
   const urgent = urgentRule(useUrgentRule()[0]);
@@ -202,6 +204,8 @@ export function Composer({
   const [thinkingOpen, setThinkingOpen] = useState(false);
   const mayResearch = useCan("deep_research");
   const checks = useOffered("self_check");
+  const goals = useOffered("goals");
+  const mayGoOn = useCan("automations");
   const fileInput = useRef<HTMLInputElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const low = useMediaQuery(LOW, false, { getInitialValueInEffect: false });
@@ -553,11 +557,13 @@ export function Composer({
       ? undefined
       : (how: Private) => {
           if (empty || problem) {
-            setOptions((o) => ({ ...o, private: how }));
+            setOptions((o) => ({ ...o, private: how, goal: false }));
             input.current?.focus();
           } else submitText(text, false, how);
         };
   const setOption = (option: Partial<RequestOptions>) => setOptions((o) => ({ ...o, ...option }));
+  /** Why the message cannot be a goal now: nothing of a private conversation is kept, and turns are work done alone. */
+  const goalOff = options.private ? tg("private") : mayGoOn ? null : tg("role");
   const thinkingReason = (how: Thinking) => {
     const off = thinkingOff(choice.data, nextModel, how);
     return off && tk(`off.${off}`);
@@ -580,13 +586,13 @@ export function Composer({
       title: tp("chip.with_memory"),
       about: tp("about.with_memory"),
       icon: <PrivateIcon how="with_memory" size={18} />,
-      run: () => setOption({ private: "with_memory" }),
+      run: () => setOption({ private: "with_memory", goal: false }),
     },
     "private blank": !editing && {
       title: tp("chip.blank"),
       about: tp("about.blank"),
       icon: <PrivateIcon how="blank" size={18} />,
-      run: () => setOption({ private: "blank" }),
+      run: () => setOption({ private: "blank", goal: false }),
     },
     deep: {
       title: t("research"),
@@ -595,6 +601,14 @@ export function Composer({
       off: mayResearch ? null : t("researchOff"),
       run: () => setOption({ research: true }),
     },
+    goal: goals &&
+      !editing && {
+        title: tg("title"),
+        about: tg("hint"),
+        icon: <IconTargetArrow size={18} aria-hidden="true" />,
+        off: goalOff,
+        run: () => setOption({ goal: true }),
+      },
     "think deep": offersThinking(choice.data) && {
       title: tk("deep.chip"),
       about: tk("deep.about"),
@@ -967,6 +981,20 @@ export function Composer({
                   </span>
                 </span>
               </Menu.Item>
+              {goals && !editing && (
+                <Menu.Item
+                  leftSection={<IconTargetArrow size={16} aria-hidden="true" />}
+                  rightSection={options.goal ? <IconCheck size={14} aria-hidden="true" /> : null}
+                  disabled={goalOff !== null}
+                  data-reason-shown
+                  onClick={() => setOptions((o) => ({ ...o, goal: !o.goal }))}
+                >
+                  <span className="flex flex-col" data-explained>
+                    <span>{tg("title")}</span>
+                    <span className="max-w-[240px] text-[11px] text-muted">{goalOff ?? tg("hint")}</span>
+                  </span>
+                </Menu.Item>
+              )}
               {checks && (
                 <Menu.Item
                   leftSection={<IconShieldCheck size={16} aria-hidden="true" />}

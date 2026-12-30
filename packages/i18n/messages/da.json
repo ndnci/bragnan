@@ -2259,7 +2259,10 @@
       "not_of_the_space": "Vælg filer fra dette rum: alle dets medlemmer skal kunne åbne dem.",
       "not_here": "Et delt rum har ingen egen model.",
       "sign_in": "Denne tjeneste vil have, at du logger ind på dens egen side, før din assistent kan bruge den.",
-      "authorize_url": "Indtast adressen på loginsiden (https://)."
+      "authorize_url": "Indtast adressen på loginsiden (https://).",
+      "goal_under_way": "Denne samtale har allerede et mål i gang.",
+      "goal_private": "En privat samtale har intet mål: Intet af den gemmes.",
+      "goals_full": "{$goalsOpen} mål er allerede i gang. Vent på, at et slutter, eller opgiv et."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -3748,6 +3751,11 @@
       "action": "Tjek og ret det",
       "about": "Bragnan gennemgår det punkt for punkt. Langsommere, og det koster lidt mere.",
       "message": "Gennemgå dit svar i forhold til alt, hvad jeg bad om, og ret det, der ikke passer."
+    },
+    "goal": {
+      "action": "Fortsæt, til det er færdigt",
+      "about": "Bragnan fortsætter af sig selv, tur efter tur, og siger til, når det er færdigt. Du godkender målet, før det går i gang.",
+      "message": "Gør dette til et mål, og fortsæt af dig selv, til det er nået. Sig, hvordan man kan se, at det er nået."
     }
   },
   "together": {
@@ -6233,6 +6241,9 @@
     "editor": {
       "new": "Nyt element",
       "edit": "Rediger element",
+      "copy": "Nyt element ud fra “{name}”",
+      "copyName": "{name} (kopi)",
+      "copyHelp": "Det, du lader stå tomt, hentes fra originalen. Intet oprettes, før du gemmer.",
       "kind": "Type",
       "workspace": "Arbejdsområde",
       "workspaceHelp": "Elementer kan deles med medlemmer af deres arbejdsområde.",
@@ -6245,6 +6256,13 @@
       "cardHelp": "Assistenten ser aldrig dette kort: det udfylder en betaling med det og betaler kun, når du godkender, eller en købsregel tillader det. Et virtuelt kort med et forbrugsloft, som mange banker tilbyder, er det sikreste valg.",
       "codeDropping": "Fjern markeringen af “Fjern engangskoden” for at indtaste en ny."
     },
+    "extra": {
+      "title": "Andre felter",
+      "intro": "Alt andet, der hører til dette element, under det navn, du giver det: en klienthemmelighed, et kundenummer. Værdien er krypteret; navnet kan ses uden at åbne elementet.",
+      "value": "Værdi",
+      "add": "Tilføj et felt",
+      "remove": "Fjern dette felt"
+    },
     "show": "Vis",
     "hide": "Skjul",
     "hidesSoon": "Skjules igen om {$secretSeconds} sekunder.",
@@ -6254,6 +6272,7 @@
     "copyFailed": "Din browser tillod ikke kopiering. Vis værdien og kopiér den manuelt.",
     "empty": "Intet at kopiere.",
     "edit": "Rediger",
+    "duplicate": "Dupliker",
     "delete": "Slet",
     "confirmDelete": "Slet “{name}”? Den kan ikke gendannes.",
     "expired": "Dette element er udløbet: det kan ikke længere bruges. Rediger det for at angive nye værdier og en ny dato.",
@@ -6306,6 +6325,7 @@
         "copy": "kopieret",
         "totp": "engangskode",
         "edit": "redigeret",
+        "duplicate": "duplikeret",
         "broker": "brugt af {tool}"
       },
       "agent": "Bragnan (for {name})"
@@ -6329,6 +6349,8 @@
       "repeated": "Gentaget i filen",
       "hasCode": "Engangskode",
       "codeDropped": "Ulæselig kodenøgle udeladt",
+      "extraDropped": "Nogle brugerdefinerede felter udeladt",
+      "extraDroppedInfo": "Dette element har flere brugerdefinerede felter, end boksen gemmer, eller et, der er for langt. De er stadig i din fil.",
       "importButton": "{count, plural, one {Importer # element} other {Importer # elementer}}",
       "imported": "{count, plural, one {# element importeret.} other {# elementer importeret.}}",
       "exportTitle": "Eksporter dine elementer",
@@ -7529,7 +7551,9 @@
     "stepPull": "Træk billederne og genstart:",
     "stepCheck": "Åbn Sundhed og tjek, at alt er OK.",
     "rollbackSafe": "At gå tilbage er sikkert: sæt BRAGNAN_VERSION={version} igen og genstart.",
-    "rollbackRestore": "Denne version ændrer databasen permanent: for at gå tilbage til {version}, gendan den sikkerhedskopi, du lavede (lav gendannelse), og start derefter {version} igen.",
+    "rollbackRestore": "Denne version ændrer databasen permanent, og {version} kan ikke længere læse den. For at gå tilbage skal du gendanne sikkerhedskopien fra før opdateringen sammen med {version}.",
+    "goBack": "Gå tilbage til {version}",
+    "goBackInfo": "Gendanner sikkerhedskopien fra før opdateringen med den daværende version. Det, der er sket siden, går tabt. Du læser, hvad der sker, før noget går i gang.",
     "checkNowOff": "Slå tjek til først.",
     "checksLabel": "Søg efter nye versioner",
     "checksHelp": "Hver sjette time læser Bragnan den signerede liste over udgivelser.",
@@ -11343,7 +11367,9 @@
         "lost": "Det, der er gjort siden da, er der ikke længere.",
         "first": "Det, der er der nu, sikkerhedskopieres først. Den sikkerhedskopi vil være øverst på denne liste.",
         "stops": "Bragnan stopper, mens den gendannes: et par minutter, længere med mange filer. Du skal muligvis logge ind igen.",
-        "fails": "Hvis Bragnan ikke starter med den, kommer alt tilbage af sig selv, som det er nu."
+        "fails": "Hvis Bragnan ikke starter med den, kommer alt tilbage af sig selv, som det er nu.",
+        "withVersion": "Gå også tilbage til Bragnan {version}",
+        "withVersionHelp": "Det er den version, der lavede denne sikkerhedskopi. Ellers bliver Bragnan {current} og tilpasser det, der kommer tilbage."
       }
     },
     "antivirus": {
@@ -11393,6 +11419,7 @@
       "restore": "Gå tilbage til sikkerhedskopien fra {date}",
       "restoring": {
         "verifying": "Kontrollerer, at sikkerhedskopien er komplet",
+        "downloading": "Henter den version, der lavede sikkerhedskopien",
         "going_back": "Bragnan startede ikke med den: det, der var før, kommer tilbage"
       },
       "busy": "“{job}” kører. Vent, indtil det er færdigt.",
@@ -17028,6 +17055,8 @@
     },
     "measure": "Lægger nu sammen, hvor meget plads hver del tager. Det kan tage et øjeblik.",
     "vaultKeep": "Assistenten havde lagt den her til en tilmelding. Den bliver i din boks for altid.",
+    "vaultAddField": "Til det, som denne slags element ikke har plads til, f.eks. en klienthemmelighed eller et kundenummer. Du vælger navnet, og Bragnan kan bruge det uden at se det.",
+    "vaultDuplicate": "Åbner et nyt element udfyldt ud fra dette. Du ændrer det, der er anderledes, og gemmer. Originalen forbliver, som den er.",
     "api": {
       "check": "Kalder tjenesten nu med den gemte nøgle for at se, at den stadig svarer. Intet ændres der.",
       "read": "Åbner alt, hvad den ville have lov til at gøre, så du kan kontrollere eller rette det, før du accepterer.",
@@ -17093,6 +17122,13 @@
       "askOpen": "Viser denne samtale på startskærmen med alt, hvad Bragnan gjorde for den."
     },
     "letSignIn": "Afslutter denne ventetid: næste forsøg accepteres med det samme. Tællingen starter igen fra nul."
+  },
+  "asGoal": {
+    "title": "Mål",
+    "hint": "Bragnan fortsætter af sig selv, til det er nået, højst {$goalTurns} ture. Hver tur koster som en anmodning.",
+    "remove": "Svar kun én gang",
+    "private": "En privat samtale har intet mål: Intet af den gemmes.",
+    "role": "Din rolle tillader ikke Bragnan at arbejde af sig selv."
   },
   "selfCheck": {
     "title": "Tjek før svar",
@@ -17540,6 +17576,18 @@
       "notYet": "Ingen bankkonto er tilknyttet endnu.",
       "connect": "Tilknyt en bank",
       "unknown": "Ikke kendt"
+    },
+    "first": {
+      "label": "Hvad åbner først",
+      "about": "Hvad du ser, når du kommer til Bragnan, i en browser og i telefonappen.",
+      "home": "Hjemmeskærmen",
+      "homeHint": "Kuglen, dine anmodninger og beskedboksen.",
+      "badge": "Åbner først",
+      "badgeInfo": "Du ser denne side, når du kommer til Bragnan. Dens menu sætter hjemmeskærmen først igen.",
+      "do": "Åbn denne side først",
+      "doAbout": "Du ser den, når du kommer til Bragnan. Hjemmeskærmen er stadig ét tryk væk.",
+      "undo": "Åbn hjemmeskærmen først",
+      "undoAbout": "Denne side bliver her sammen med de andre."
     }
   },
   "signInProtection": {

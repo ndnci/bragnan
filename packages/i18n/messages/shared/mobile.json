@@ -1591,6 +1591,11 @@
         "about": "You choose the day and the hour, and approve before it starts.",
         "message": "Make this an automation, so that it comes by itself. Propose a day and an hour."
       },
+      "goal": {
+        "action": "Keep at it until it is done",
+        "about": "Bragnan goes on by itself, turn after turn, and tells you when it is done. You approve the goal before it starts.",
+        "message": "Make this a goal, and keep at it by yourself until it is reached. Say how it will be known that it is."
+      },
       "urgent": {
         "said": "In a hurry? This request can go before your others.",
         "action": "Let it go first",
@@ -1627,6 +1632,52 @@
       "quote": "In the answer: “{quote}”",
       "unavailable": "This answer could not be checked before it was given.",
       "about": "This is what Bragnan understood of your request. It writes a draft, compares it with each point, and corrects what does not fit. You then see one answer, already checked. You chose this with “Check before answering”."
+    },
+    "goals": {
+      "one": "Goal of this answer",
+      "turn": "Turn {turn} of {turns}",
+      "last": "Its latest turn",
+      "states": {
+        "waiting": "Goes on",
+        "working": "At work",
+        "checking": "Being checked",
+        "asking": "Needs your answer",
+        "paused": "On hold",
+        "reached": "Reached",
+        "stopped": "Given up"
+      },
+      "why": {
+        "day_limit": "It waits: 100 turns were already made for your goals in the last 24 hours.",
+        "budget": "It waits: your budget is spent. It goes on when there is some again.",
+        "you": "You put it on hold.",
+        "turns": "All its turns are used up, and something is left to do.",
+        "needs_person": "Only you can help now. Answer in its conversation, then let it go on.",
+        "failed": "A turn failed. Open the conversation to see why, then let it go on.",
+        "unchecked": "The last turn could not be checked, so Bragnan stopped there rather than go on blindly.",
+        "role": "Your role does not let Bragnan work by itself."
+      },
+      "pause": "Pause",
+      "resume": "Go on",
+      "more": "Give it 10 more turns",
+      "stop": "Give up",
+      "stopConfirm": "Give up this goal? What Bragnan is doing for it stops. What is already done stays in its conversation.",
+      "lastInfo": "Opens the most recent request Bragnan made for this goal.",
+      "resumeInfo": "Bragnan begins the next turn towards this goal.",
+      "moreInfo": "All its turns are used. This gives it 10 more, and each one costs like a request.",
+      "cancel": "Cancel"
+    },
+    "asGoal": {
+      "title": "Goal",
+      "hint": "Bragnan goes on by itself until it is reached, 10 turns at most. Each turn costs like a request.",
+      "remove": "Answer only once",
+      "private": "A private conversation has no goal: nothing of it is kept.",
+      "role": "Your role does not let Bragnan work by itself.",
+      "refused": {
+        "goal_under_way": "This conversation already has a goal under way.",
+        "goals_full": "5 goals are already under way. Wait for one to end, or give one up.",
+        "goal_private": "A private conversation has no goal: nothing of it is kept.",
+        "contains_secret": "Looks like a secret: store it in the vault instead."
+      }
     },
     "dislike": {
       "label": "I do not like this answer",
@@ -2455,6 +2506,18 @@
           "name": "At work",
           "about": "Your tasks, a note, what waits for you and your automations."
         }
+      },
+      "first": {
+        "label": "What opens first",
+        "about": "What you see when you come to Bragnan, in a browser and in the phone app.",
+        "home": "The home screen",
+        "homeHint": "The sphere, your requests and the message box.",
+        "badge": "Opens first",
+        "badgeInfo": "You see this page when you come to Bragnan. Its menu puts the home screen first again.",
+        "do": "Open this page first",
+        "doAbout": "You see it when you come to Bragnan. The home screen stays one press away.",
+        "undo": "Open the home screen first",
+        "undoAbout": "This page stays here with the others."
       },
       "kinds": {
         "answer": {
@@ -4557,6 +4620,11 @@
         "about": "Vous choisissez le jour et l’heure, et donnez votre accord avant que cela commence.",
         "message": "Fais-en une automatisation, pour que cela vienne tout seul. Propose-moi un jour et une heure."
       },
+      "goal": {
+        "action": "Continuer jusqu’au bout",
+        "about": "Bragnan continue tout seul, tour après tour, et vous prévient quand c’est fini. Vous approuvez l’objectif avant qu’il commence.",
+        "message": "Fais-en un objectif, et continue tout seul jusqu’à ce qu’il soit atteint. Dis à quoi on saura qu’il l’est."
+      },
       "urgent": {
         "said": "C’est pressé ? Cette demande peut passer avant les autres.",
         "action": "La faire passer d’abord",
@@ -4593,6 +4661,52 @@
       "quote": "Dans la réponse : « {quote} »",
       "unavailable": "Cette réponse n’a pas pu être vérifiée avant d’être donnée.",
       "about": "Voici ce que Bragnan a compris de votre demande. Il écrit un brouillon, le compare à chaque point et corrige ce qui ne va pas. Vous voyez ensuite une seule réponse, déjà vérifiée. Vous l’avez choisi avec « Vérifier avant de répondre »."
+    },
+    "goals": {
+      "one": "Objectif de cette réponse",
+      "turn": "Tour {turn} sur {turns}",
+      "last": "Son dernier tour",
+      "states": {
+        "waiting": "En attente",
+        "working": "En cours",
+        "checking": "En vérification",
+        "asking": "Nécessite votre réponse",
+        "paused": "En pause",
+        "reached": "Atteint",
+        "stopped": "Abandonné"
+      },
+      "why": {
+        "day_limit": "Il attend : 100 tours ont déjà été effectués pour vos objectifs au cours des dernières 24 heures.",
+        "budget": "Il attend : votre budget est épuisé. Il continue quand il y en a à nouveau.",
+        "you": "Vous l’avez mis en attente.",
+        "turns": "Tous ses tours sont épuisés, et il reste quelque chose à faire.",
+        "needs_person": "Vous seul pouvez aider maintenant. Répondez dans sa conversation, puis laissez-le continuer.",
+        "failed": "Un tour a échoué. Ouvrez la conversation pour voir pourquoi, puis laissez-le continuer.",
+        "unchecked": "Le dernier tour n’a pas pu être vérifié, donc Bragnan s’est arrêté là plutôt que de continuer aveuglément.",
+        "role": "Votre rôle ne permet pas à Bragnan de travailler tout seul."
+      },
+      "pause": "Pause",
+      "resume": "Continuer",
+      "more": "Lui donner 10 tours de plus",
+      "stop": "Abandonner",
+      "stopConfirm": "Abandonner cet objectif ? Ce que Bragnan fait pour lui s’arrête. Ce qui est déjà fait reste dans sa conversation.",
+      "lastInfo": "Ouvre la demande la plus récente que Bragnan a faite pour cet objectif.",
+      "resumeInfo": "Bragnan commence le tour suivant vers cet objectif.",
+      "moreInfo": "Tous ses tours sont utilisés. Il en reçoit 10 de plus, et chacun coûte autant qu’une demande.",
+      "cancel": "Annuler"
+    },
+    "asGoal": {
+      "title": "Objectif",
+      "hint": "Bragnan continue tout seul jusqu’à ce qu’il soit atteint, en 10 tours au plus. Chaque tour coûte comme une demande.",
+      "remove": "Répondre une seule fois",
+      "private": "Une conversation privée n’a pas d’objectif : rien n’en est gardé.",
+      "role": "Votre rôle ne permet pas à Bragnan de travailler tout seul.",
+      "refused": {
+        "goal_under_way": "Cette conversation a déjà un objectif en cours.",
+        "goals_full": "5 objectifs sont déjà en cours. Attendez la fin de l’un d’eux, ou abandonnez-en un.",
+        "goal_private": "Une conversation privée n’a pas d’objectif : rien n’en est gardé.",
+        "contains_secret": "Ressemble à un secret : rangez-le plutôt dans le coffre."
+      }
     },
     "dislike": {
       "label": "Je n’aime pas cette réponse",
@@ -5421,6 +5535,18 @@
           "name": "Au travail",
           "about": "Vos tâches, une note, ce qui vous attend et vos automatisations."
         }
+      },
+      "first": {
+        "label": "Ce qui s’ouvre en premier",
+        "about": "Ce que vous voyez en arrivant sur Bragnan, dans un navigateur et dans l’app mobile.",
+        "home": "L’écran d’accueil",
+        "homeHint": "La sphère, vos demandes et la boîte de messages.",
+        "badge": "S’ouvre en premier",
+        "badgeInfo": "Vous voyez cette page en arrivant sur Bragnan. Son menu remet l’écran d’accueil en premier.",
+        "do": "Ouvrir cette page en premier",
+        "doAbout": "Vous la voyez en arrivant sur Bragnan. L’écran d’accueil reste accessible d’une pression.",
+        "undo": "Ouvrir l’écran d’accueil en premier",
+        "undoAbout": "Cette page reste ici avec les autres."
       },
       "kinds": {
         "answer": {
@@ -7523,6 +7649,11 @@
         "about": "Eliges el día y la hora, y das tu aprobación antes de que empiece.",
         "message": "Conviértelo en una automatización, para que llegue solo. Propón un día y una hora."
       },
+      "goal": {
+        "action": "Seguir hasta terminar",
+        "about": "Bragnan sigue por sí mismo, turno tras turno, y te avisa cuando termina. Apruebas la meta antes de que empiece.",
+        "message": "Conviértelo en una meta y sigue por tu cuenta hasta alcanzarla. Di cómo se sabrá que se ha alcanzado."
+      },
       "urgent": {
         "said": "¿Tienes prisa? Esta solicitud puede ir antes que las demás.",
         "action": "Que vaya primero",
@@ -7559,6 +7690,52 @@
       "quote": "En la respuesta: «{quote}»",
       "unavailable": "Esta respuesta no se pudo comprobar antes de darla.",
       "about": "Esto es lo que Bragnan entendió de tu solicitud. Escribe un borrador, lo compara con cada punto y corrige lo que no encaja. Luego ves una respuesta, ya revisada. Elegiste esto con «Revisar antes de responder»."
+    },
+    "goals": {
+      "one": "Meta de esta respuesta",
+      "turn": "Turno {turn} de {turns}",
+      "last": "Su último turno",
+      "states": {
+        "waiting": "Continúa",
+        "working": "Trabajando",
+        "checking": "Comprobándose",
+        "asking": "Necesita tu respuesta",
+        "paused": "En pausa",
+        "reached": "Alcanzado",
+        "stopped": "Abandonado"
+      },
+      "why": {
+        "day_limit": "Espera: ya se realizaron 100 turnos para tus metas en las últimas 24 horas.",
+        "budget": "Espera: tu presupuesto está agotado. Continúa cuando haya algo de nuevo.",
+        "you": "Lo pusiste en espera.",
+        "turns": "Todos sus turnos están agotados, y queda algo por hacer.",
+        "needs_person": "Solo tú puedes ayudar ahora. Responde en su conversación, luego déjalo continuar.",
+        "failed": "Un turno falló. Abre la conversación para ver por qué, luego déjalo continuar.",
+        "unchecked": "El último turno no pudo ser comprobado, por lo que Bragnan se detuvo allí en lugar de continuar a ciegas.",
+        "role": "Tu rol no permite que Bragnan trabaje por sí mismo."
+      },
+      "pause": "Pausa",
+      "resume": "Continuar",
+      "more": "Dale 10 turnos más",
+      "stop": "Abandonar",
+      "stopConfirm": "¿Abandonar esta meta? Lo que Bragnan está haciendo por ella se detiene. Lo que ya está hecho permanece en su conversación.",
+      "lastInfo": "Abre la solicitud más reciente que Bragnan hizo para este objetivo.",
+      "resumeInfo": "Bragnan inicia el siguiente turno hacia este objetivo.",
+      "moreInfo": "Todos sus turnos están usados. Esto le da 10 más, y cada uno cuesta como una solicitud.",
+      "cancel": "Cancelar"
+    },
+    "asGoal": {
+      "title": "Meta",
+      "hint": "Bragnan sigue por sí mismo hasta alcanzarla, en 10 turnos como máximo. Cada turno cuesta como una solicitud.",
+      "remove": "Responder una sola vez",
+      "private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
+      "role": "Tu rol no permite que Bragnan trabaje por sí mismo.",
+      "refused": {
+        "goal_under_way": "Esta conversación ya tiene una meta en curso.",
+        "goals_full": "Ya hay 5 metas en curso. Espera a que una termine, o abandona una.",
+        "goal_private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
+        "contains_secret": "Parece un secreto: guárdalo en la bóveda."
+      }
     },
     "dislike": {
       "label": "No me gusta esta respuesta",
@@ -8387,6 +8564,18 @@
           "name": "En el trabajo",
           "about": "Tus tareas, una nota, lo que te espera y tus automatizaciones."
         }
+      },
+      "first": {
+        "label": "Qué se abre primero",
+        "about": "Lo que ves al entrar en Bragnan, en un navegador y en la app del teléfono.",
+        "home": "La pantalla de inicio",
+        "homeHint": "La esfera, tus solicitudes y el cuadro de mensajes.",
+        "badge": "Se abre primero",
+        "badgeInfo": "Ves esta página al entrar en Bragnan. Su menú vuelve a poner la pantalla de inicio en primer lugar.",
+        "do": "Abrir esta página primero",
+        "doAbout": "La ves al entrar en Bragnan. La pantalla de inicio sigue a una pulsación de distancia.",
+        "undo": "Abrir la pantalla de inicio primero",
+        "undoAbout": "Esta página se queda aquí con las demás."
       },
       "kinds": {
         "answer": {
@@ -10489,6 +10678,11 @@
         "about": "Scegli il giorno e l’ora, e approvi prima che cominci.",
         "message": "Fanne un’automazione, così arriva da sola. Proponi un giorno e un’ora."
       },
+      "goal": {
+        "action": "Continua fino in fondo",
+        "about": "Bragnan prosegue da solo, turno dopo turno, e ti avvisa quando ha finito. Approvi l’obiettivo prima che cominci.",
+        "message": "Fanne un obiettivo e continua da solo finché non è raggiunto. Di’ come si saprà che lo è."
+      },
       "urgent": {
         "said": "Hai fretta? Questa richiesta può passare prima delle altre.",
         "action": "Falla passare prima",
@@ -10525,6 +10719,52 @@
       "quote": "Nella risposta: «{quote}»",
       "unavailable": "Non è stato possibile controllare questa risposta prima di darla.",
       "about": "Questo è ciò che Bragnan ha capito della tua richiesta. Scrive una bozza, la confronta con ogni punto e corregge ciò che non corrisponde. Poi vedi una sola risposta, già controllata. Hai scelto questa opzione con «Controlla prima di rispondere»."
+    },
+    "goals": {
+      "one": "Obiettivo di questa risposta",
+      "turn": "Turno {turn} di {turns}",
+      "last": "Il suo ultimo turno",
+      "states": {
+        "waiting": "In attesa",
+        "working": "Al lavoro",
+        "checking": "In controllo",
+        "asking": "Richiede risposta",
+        "paused": "In pausa",
+        "reached": "Raggiunto",
+        "stopped": "Rinunciato"
+      },
+      "why": {
+        "day_limit": "Aspetta: 100 turni sono già stati fatti per i tuoi obiettivi nelle ultime 24 ore.",
+        "budget": "Aspetta: il tuo budget è esaurito. Continua quando ce ne sarà di nuovo.",
+        "you": "Lo hai messo in pausa.",
+        "turns": "Tutti i suoi turni sono esauriti e c'è ancora qualcosa da fare.",
+        "needs_person": "Solo tu puoi aiutare ora. Rispondi nella sua conversazione, poi lascialo continuare.",
+        "failed": "Un turno è fallito. Apri la conversazione per vedere il motivo, poi lascialo continuare.",
+        "unchecked": "L'ultimo turno non ha potuto essere controllato, quindi Bragnan si è fermato piuttosto che continuare alla cieca.",
+        "role": "Il tuo ruolo non permette a Bragnan di lavorare da solo."
+      },
+      "pause": "Metti in pausa",
+      "resume": "Continua",
+      "more": "Dagli altri 10 turni",
+      "stop": "Rinuncia",
+      "stopConfirm": "Rinunciare a questo obiettivo? Ciò che Bragnan sta facendo per esso si ferma. Quello che è già fatto rimane nella sua conversazione.",
+      "lastInfo": "Apre la richiesta più recente che Bragnan ha fatto per questo obiettivo.",
+      "resumeInfo": "Bragnan inizia il turno successivo verso questo obiettivo.",
+      "moreInfo": "Tutti i suoi turni sono usati. Questo gliene dà altri 10, e ciascuno costa come una richiesta.",
+      "cancel": "Annulla"
+    },
+    "asGoal": {
+      "title": "Obiettivo",
+      "hint": "Bragnan prosegue da solo finché non è raggiunto, in 10 turni al massimo. Ogni turno costa come una richiesta.",
+      "remove": "Rispondi una sola volta",
+      "private": "Una conversazione privata non ha obiettivi: non se ne conserva nulla.",
+      "role": "Il tuo ruolo non permette a Bragnan di lavorare da solo.",
+      "refused": {
+        "goal_under_way": "Questa conversazione ha già un obiettivo in corso.",
+        "goals_full": "5 obiettivi sono già in corso. Aspetta che uno finisca o rinuncia a uno.",
+        "goal_private": "Una conversazione privata non ha obiettivi: non se ne conserva nulla.",
+        "contains_secret": "Sembra un segreto: conservalo invece nella cassaforte."
+      }
     },
     "dislike": {
       "label": "Non mi piace questa risposta",
@@ -11353,6 +11593,18 @@
           "name": "Al lavoro",
           "about": "Le tue attività, una nota, ciò che ti attende e le tue automazioni."
         }
+      },
+      "first": {
+        "label": "Cosa si apre per prima",
+        "about": "Cosa vedi quando arrivi su Bragnan, nel browser e nell'app del telefono.",
+        "home": "La schermata iniziale",
+        "homeHint": "La sfera, le tue richieste e la casella dei messaggi.",
+        "badge": "Si apre per prima",
+        "badgeInfo": "Vedi questa pagina quando arrivi su Bragnan. Dal suo menu puoi far aprire di nuovo per prima la schermata iniziale.",
+        "do": "Apri questa pagina per prima",
+        "doAbout": "La vedi quando arrivi su Bragnan. La schermata iniziale resta a una pressione di distanza.",
+        "undo": "Apri per prima la schermata iniziale",
+        "undoAbout": "Questa pagina resta qui insieme alle altre."
       },
       "kinds": {
         "answer": {
@@ -13455,6 +13707,11 @@
         "about": "Du wählst Tag und Uhrzeit und stimmst zu, bevor es losgeht.",
         "message": "Mach daraus eine Automation, damit es von selbst kommt. Schlag einen Tag und eine Uhrzeit vor."
       },
+      "goal": {
+        "action": "Bis zum Ende weitermachen",
+        "about": "Bragnan macht selbstständig weiter, Runde für Runde, und sagt dir, wenn es fertig ist. Du stimmst dem Ziel zu, bevor es losgeht.",
+        "message": "Mach daraus ein Ziel und arbeite selbstständig weiter, bis es erreicht ist. Sag, woran man das erkennt."
+      },
       "urgent": {
         "said": "Eilig? Diese Anfrage kann vor deinen anderen drankommen.",
         "action": "Zuerst drannehmen",
@@ -13491,6 +13748,52 @@
       "quote": "In der Antwort: „{quote}“",
       "unavailable": "Diese Antwort konnte nicht geprüft werden, bevor sie gegeben wurde.",
       "about": "Das hat Bragnan von deiner Anfrage verstanden. Es schreibt einen Entwurf, vergleicht ihn mit jedem Punkt und korrigiert, was nicht passt. Du siehst dann eine Antwort, die bereits geprüft wurde. Du hast dies mit „Vor dem Antworten prüfen“ ausgewählt."
+    },
+    "goals": {
+      "one": "Ziel dieser Antwort",
+      "turn": "Runde {turn} von {turns}",
+      "last": "Seine letzte Runde",
+      "states": {
+        "waiting": "Wartet",
+        "working": "In Arbeit",
+        "checking": "Wird geprüft",
+        "asking": "Braucht deine Antwort",
+        "paused": "Pausiert",
+        "reached": "Erreicht",
+        "stopped": "Aufgegeben"
+      },
+      "why": {
+        "day_limit": "Es wartet: 100 Runden wurden in den letzten 24 Stunden bereits für deine Ziele gemacht.",
+        "budget": "Es wartet: dein Budget ist aufgebraucht. Es wird fortgesetzt, wenn wieder etwas vorhanden ist.",
+        "you": "Du hast es pausiert.",
+        "turns": "Alle seine Runden sind aufgebraucht, und es gibt noch etwas zu tun.",
+        "needs_person": "Nur du kannst jetzt helfen. Antworte in seiner Unterhaltung und lass es dann weiterlaufen.",
+        "failed": "Eine Runde ist fehlgeschlagen. Öffne die Unterhaltung, um den Grund zu sehen, und lass es dann weiterlaufen.",
+        "unchecked": "Die letzte Runde konnte nicht geprüft werden, daher hat Bragnan dort angehalten, anstatt blind weiterzumachen.",
+        "role": "Deine Rolle erlaubt es Bragnan nicht, selbstständig zu arbeiten."
+      },
+      "pause": "Pause",
+      "resume": "Weiter",
+      "more": "Gib ihm 10 weitere Runden",
+      "stop": "Aufgeben",
+      "stopConfirm": "Dieses Ziel aufgeben? Was Bragnan dafür tut, wird gestoppt. Was bereits erledigt ist, bleibt in der Unterhaltung.",
+      "lastInfo": "Öffnet die jüngste Anfrage, die Bragnan für dieses Ziel gestellt hat.",
+      "resumeInfo": "Bragnan beginnt den nächsten Zug in Richtung dieses Ziels.",
+      "moreInfo": "Alle seine Züge sind verbraucht. Dies gibt ihm 10 weitere, und jeder kostet wie eine Anfrage.",
+      "cancel": "Abbrechen"
+    },
+    "asGoal": {
+      "title": "Ziel",
+      "hint": "Bragnan arbeitet selbstständig weiter, bis es erreicht ist, höchstens 10 Runden. Jede Runde kostet so viel wie eine Anfrage.",
+      "remove": "Nur einmal antworten",
+      "private": "Eine private Unterhaltung hat kein Ziel: Nichts davon wird aufbewahrt.",
+      "role": "Deine Rolle erlaubt es Bragnan nicht, selbstständig zu arbeiten.",
+      "refused": {
+        "goal_under_way": "Für diese Unterhaltung ist bereits ein Ziel in Bearbeitung.",
+        "goals_full": "5 Ziele sind bereits in Bearbeitung. Warte, bis eines endet, oder gib eines auf.",
+        "goal_private": "Eine private Unterhaltung hat kein Ziel: Nichts davon wird aufbewahrt.",
+        "contains_secret": "Sieht nach einem Geheimnis aus: Speichere es lieber im Tresor."
+      }
     },
     "dislike": {
       "label": "Diese Antwort gefällt mir nicht",
@@ -14319,6 +14622,18 @@
           "name": "Bei der Arbeit",
           "about": "Deine Aufgaben, eine Notiz, was auf dich wartet und deine Automatisierungen."
         }
+      },
+      "first": {
+        "label": "Was zuerst geöffnet wird",
+        "about": "Was du siehst, wenn du zu Bragnan kommst, im Browser und in der Telefon-App.",
+        "home": "Der Startbildschirm",
+        "homeHint": "Die Kugel, deine Anfragen und das Nachrichtenfeld.",
+        "badge": "Wird zuerst geöffnet",
+        "badgeInfo": "Du siehst diese Seite, wenn du zu Bragnan kommst. Das Menü dieser Seite stellt den Startbildschirm wieder an die erste Stelle.",
+        "do": "Diese Seite zuerst öffnen",
+        "doAbout": "Du siehst sie, wenn du zu Bragnan kommst. Der Startbildschirm bleibt nur einen Tipp entfernt.",
+        "undo": "Den Startbildschirm zuerst öffnen",
+        "undoAbout": "Diese Seite bleibt hier bei den anderen."
       },
       "kinds": {
         "answer": {
@@ -16421,6 +16736,11 @@
         "about": "Jij kiest de dag en het uur, en geeft toestemming voordat het begint.",
         "message": "Maak hier een automatisering van, zodat het vanzelf komt. Stel een dag en een uur voor."
       },
+      "goal": {
+        "action": "Doorgaan tot het klaar is",
+        "about": "Bragnan gaat zelfstandig door, beurt na beurt, en laat je weten wanneer het klaar is. Je keurt het doel goed voordat het begint.",
+        "message": "Maak hier een doel van en ga zelfstandig door tot het is bereikt. Zeg waaraan we zien dat het zover is."
+      },
       "urgent": {
         "said": "Haast? Deze aanvraag kan voor je andere gaan.",
         "action": "Deze eerst laten gaan",
@@ -16457,6 +16777,52 @@
       "quote": "In het antwoord: “{quote}”",
       "unavailable": "Dit antwoord kon niet worden gecontroleerd voordat het werd gegeven.",
       "about": "Dit is wat Bragnan heeft begrepen van je verzoek. Het schrijft een concept, vergelijkt het met elk punt en corrigeert wat niet past. Je ziet dan één antwoord, al gecontroleerd. Je hebt dit gekozen met “Controleren voordat je antwoordt”."
+    },
+    "goals": {
+      "one": "Doel van dit antwoord",
+      "turn": "Beurt {turn} van {turns}",
+      "last": "Laatste beurt",
+      "states": {
+        "waiting": "Gaat door",
+        "working": "Bezig",
+        "checking": "Wordt gecontroleerd",
+        "asking": "Heeft jouw antwoord nodig",
+        "paused": "In de wacht",
+        "reached": "Bereikt",
+        "stopped": "Opgegeven"
+      },
+      "why": {
+        "day_limit": "Het wacht: er zijn de afgelopen 24 uur al 100 beurten gemaakt voor jouw doelen.",
+        "budget": "Het wacht: je budget is op. Het gaat verder zodra er weer budget is.",
+        "you": "Je hebt het in de wacht gezet.",
+        "turns": "Alle beurten zijn opgebruikt en er is nog iets te doen.",
+        "needs_person": "Alleen jij kunt nu helpen. Antwoord in het gesprek en laat het daarna doorgaan.",
+        "failed": "Een beurt is mislukt. Open het gesprek om te zien waarom, en laat het daarna doorgaan.",
+        "unchecked": "De laatste beurt kon niet worden gecontroleerd, dus Bragnan is gestopt in plaats van blindelings door te gaan.",
+        "role": "Jouw rol staat niet toe dat Bragnan zelfstandig werkt."
+      },
+      "pause": "Pauzeer",
+      "resume": "Ga door",
+      "more": "Geef het 10 extra beurten",
+      "stop": "Opgeven",
+      "stopConfirm": "Dit doel opgeven? Wat Bragnan ervoor doet, stopt. Wat al is gedaan, blijft in het gesprek staan.",
+      "lastInfo": "Opent het meest recente verzoek dat Bragnan voor dit doel heeft gedaan.",
+      "resumeInfo": "Bragnan begint de volgende beurt richting dit doel.",
+      "moreInfo": "Al zijn beurten zijn gebruikt. Dit geeft het 10 extra, en elke beurt kost als een verzoek.",
+      "cancel": "Annuleren"
+    },
+    "asGoal": {
+      "title": "Doel",
+      "hint": "Bragnan gaat zelfstandig door tot het is bereikt, in hoogstens 10 beurten. Elke beurt kost evenveel als een verzoek.",
+      "remove": "Maar één keer antwoorden",
+      "private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
+      "role": "Jouw rol staat niet toe dat Bragnan zelfstandig werkt.",
+      "refused": {
+        "goal_under_way": "Voor dit gesprek loopt al een doel.",
+        "goals_full": "Er lopen al 5 doelen. Wacht tot er een eindigt, of geef er een op.",
+        "goal_private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
+        "contains_secret": "Ziet eruit als een geheim: bewaar het in de kluis."
+      }
     },
     "dislike": {
       "label": "Ik vind dit antwoord niet leuk",
@@ -17285,6 +17651,18 @@
           "name": "Op het werk",
           "about": "Je taken, een notitie, wat op je wacht en je automatiseringen."
         }
+      },
+      "first": {
+        "label": "Wat als eerste opent",
+        "about": "Wat je ziet wanneer je naar Bragnan komt, in een browser en in de telefoonapp.",
+        "home": "Het startscherm",
+        "homeHint": "De bol, je verzoeken en het berichtvak.",
+        "badge": "Opent als eerste",
+        "badgeInfo": "Je ziet deze pagina wanneer je naar Bragnan komt. Het menu zet het startscherm weer vooraan.",
+        "do": "Deze pagina als eerste openen",
+        "doAbout": "Je ziet hem wanneer je naar Bragnan komt. Het startscherm blijft één tik verwijderd.",
+        "undo": "Het startscherm als eerste openen",
+        "undoAbout": "Deze pagina blijft hier bij de andere pagina's."
       },
       "kinds": {
         "answer": {
@@ -19387,6 +19765,11 @@
         "about": "Escolhe o dia e a hora, e aprova antes de começar.",
         "message": "Faz disto uma automação, para que chegue sozinha. Propõe um dia e uma hora."
       },
+      "goal": {
+        "action": "Continuar até ao fim",
+        "about": "O Bragnan continua sozinho, turno após turno, e avisa quando terminar. Aprova a meta antes de começar.",
+        "message": "Faz disto uma meta e continua sozinho até a alcançares. Diz como se saberá que foi alcançada."
+      },
       "urgent": {
         "said": "Tem pressa? Este pedido pode passar à frente dos outros.",
         "action": "Deixá-lo ir primeiro",
@@ -19423,6 +19806,52 @@
       "quote": "Na resposta: “{quote}”",
       "unavailable": "Esta resposta não pôde ser verificada antes de ser dada.",
       "about": "Isto é o que o Bragnan entendeu do seu pedido. Escreve um rascunho, compara-o com cada ponto e corrige o que não se adequa. Depois, vê uma resposta, já verificada. Escolheu isto com “Verificar antes de responder”."
+    },
+    "goals": {
+      "one": "Meta desta resposta",
+      "turn": "Turno {turn} de {turns}",
+      "last": "O seu último turno",
+      "states": {
+        "waiting": "Em andamento",
+        "working": "A trabalhar",
+        "checking": "A ser verificada",
+        "asking": "Precisa da sua resposta",
+        "paused": "Em espera",
+        "reached": "Alcançada",
+        "stopped": "Desistida"
+      },
+      "why": {
+        "day_limit": "Está a aguardar: 100 turnos já foram feitos para as suas metas nas últimas 24 horas.",
+        "budget": "Está a aguardar: o seu orçamento acabou. Continuará quando houver novamente.",
+        "you": "Colocou-a em espera.",
+        "turns": "Todos os seus turnos foram usados e ainda há algo a fazer.",
+        "needs_person": "Só pode ajudar agora. Responda na conversa e depois deixe continuar.",
+        "failed": "Um turno falhou. Abra a conversa para ver o motivo e depois deixe continuar.",
+        "unchecked": "O último turno não pôde ser verificado, então o Bragnan parou por ali em vez de continuar cegamente.",
+        "role": "O seu papel não permite que o Bragnan trabalhe sozinho."
+      },
+      "pause": "Pausar",
+      "resume": "Continuar",
+      "more": "Dar mais 10 turnos",
+      "stop": "Desistir",
+      "stopConfirm": "Desistir desta meta? O que o Bragnan está a fazer por ela será interrompido. O que já foi feito permanece na conversa.",
+      "lastInfo": "Abre o pedido mais recente que o Bragnan fez para esta meta.",
+      "resumeInfo": "O Bragnan inicia o próximo turno em direção a esta meta.",
+      "moreInfo": "Todos os turnos dele foram usados. Isto dá-lhe mais 10, e cada um custa como um pedido.",
+      "cancel": "Cancelar"
+    },
+    "asGoal": {
+      "title": "Meta",
+      "hint": "O Bragnan continua sozinho até a alcançar, em 10 turnos no máximo. Cada turno custa o mesmo que um pedido.",
+      "remove": "Responder só uma vez",
+      "private": "Uma conversa privada não tem meta: nada dela é guardado.",
+      "role": "O seu papel não permite que o Bragnan trabalhe sozinho.",
+      "refused": {
+        "goal_under_way": "Esta conversa já tem uma meta em curso.",
+        "goals_full": "5 metas já estão em andamento. Aguarde o término de uma ou desista de uma.",
+        "goal_private": "Uma conversa privada não tem meta: nada dela é guardado.",
+        "contains_secret": "Parece um segredo: armazene-o no cofre em vez disso."
+      }
     },
     "dislike": {
       "label": "Não gostei desta resposta",
@@ -20251,6 +20680,18 @@
           "name": "No trabalho",
           "about": "As suas tarefas, uma nota, o que o espera e as suas automações."
         }
+      },
+      "first": {
+        "label": "O que abre primeiro",
+        "about": "O que vê ao entrar no Bragnan, no navegador e na aplicação do telemóvel.",
+        "home": "O ecrã inicial",
+        "homeHint": "A esfera, os seus pedidos e a caixa de mensagens.",
+        "badge": "Abre primeiro",
+        "badgeInfo": "Vê esta página ao entrar no Bragnan. O menu dela volta a colocar o ecrã inicial em primeiro lugar.",
+        "do": "Abrir esta página primeiro",
+        "doAbout": "Vê-a ao entrar no Bragnan. O ecrã inicial fica a um toque de distância.",
+        "undo": "Abrir o ecrã inicial primeiro",
+        "undoAbout": "Esta página fica aqui com as outras."
       },
       "kinds": {
         "answer": {
@@ -22353,6 +22794,11 @@
         "about": "Du väljer dag och tid och godkänner innan det börjar.",
         "message": "Gör en automatisering av det här, så att det kommer av sig självt. Föreslå en dag och en tid."
       },
+      "goal": {
+        "action": "Fortsätt tills det är klart",
+        "about": "Bragnan fortsätter själv, omgång efter omgång, och säger till när det är klart. Du godkänner målet innan det börjar.",
+        "message": "Gör det här till ett mål och fortsätt själv tills det är uppnått. Säg hur man ser att det är uppnått."
+      },
       "urgent": {
         "said": "Har du bråttom? Den här förfrågan kan gå före dina andra.",
         "action": "Låt den gå först",
@@ -22389,6 +22835,52 @@
       "quote": "I svaret: ”{quote}”",
       "unavailable": "Detta svar kunde inte kontrolleras innan det gavs.",
       "about": "Det här är vad Bragnan förstod av din förfrågan. Den skriver ett utkast, jämför det med varje punkt och rättar det som inte stämmer. Sedan ser du ett svar som redan är kontrollerat. Du valde detta med ”Kontrollera innan du svarar”."
+    },
+    "goals": {
+      "one": "Mål för detta svar",
+      "turn": "Omgång {turn} av {turns}",
+      "last": "Dess senaste omgång",
+      "states": {
+        "waiting": "Pågår",
+        "working": "Arbetar",
+        "checking": "Kontrolleras",
+        "asking": "Behöver ditt svar",
+        "paused": "Pausad",
+        "reached": "Uppnått",
+        "stopped": "Uppgiven"
+      },
+      "why": {
+        "day_limit": "Det väntar: 100 omgångar har redan gjorts för dina mål under de senaste 24 timmarna.",
+        "budget": "Det väntar: din budget är förbrukad. Det fortsätter när det finns mer igen.",
+        "you": "Du pausade det.",
+        "turns": "Alla dess omgångar är använda, och något återstår att göra.",
+        "needs_person": "Bara du kan hjälpa nu. Svara i dess konversation, låt det sedan fortsätta.",
+        "failed": "En omgång misslyckades. Öppna konversationen för att se varför, låt det sedan fortsätta.",
+        "unchecked": "Den senaste omgången kunde inte kontrolleras, så Bragnan stannade där istället för att fortsätta blint.",
+        "role": "Din roll tillåter inte Bragnan att arbeta själv."
+      },
+      "pause": "Pausa",
+      "resume": "Fortsätt",
+      "more": "Ge det 10 fler omgångar",
+      "stop": "Ge upp",
+      "stopConfirm": "Ge upp detta mål? Det Bragnan gör för det stoppas. Det som redan är gjort finns kvar i dess konversation.",
+      "lastInfo": "Öppnar den senaste förfrågan Bragnan gjorde för detta mål.",
+      "resumeInfo": "Bragnan börjar nästa omgång mot detta mål.",
+      "moreInfo": "Alla dess omgångar är använda. Detta ger den 10 fler, och var och en kostar som en förfrågan.",
+      "cancel": "Avbryt"
+    },
+    "asGoal": {
+      "title": "Mål",
+      "hint": "Bragnan fortsätter själv tills det är uppnått, högst 10 omgångar. Varje omgång kostar som en förfrågan.",
+      "remove": "Svara bara en gång",
+      "private": "En privat konversation har inget mål: inget av den sparas.",
+      "role": "Din roll tillåter inte Bragnan att arbeta själv.",
+      "refused": {
+        "goal_under_way": "Den här konversationen har redan ett mål på gång.",
+        "goals_full": "5 mål pågår redan. Vänta på att ett avslutas, eller ge upp ett.",
+        "goal_private": "En privat konversation har inget mål: inget av den sparas.",
+        "contains_secret": "Ser ut som en hemlighet: förvara den i valvet istället."
+      }
     },
     "dislike": {
       "label": "Jag gillar inte detta svar",
@@ -23217,6 +23709,18 @@
           "name": "På jobbet",
           "about": "Dina uppgifter, en anteckning, det som väntar på dig och dina automatiseringar."
         }
+      },
+      "first": {
+        "label": "Vad som öppnas först",
+        "about": "Vad du ser när du kommer till Bragnan, i en webbläsare och i telefonappen.",
+        "home": "Startskärmen",
+        "homeHint": "Sfären, dina förfrågningar och meddelanderutan.",
+        "badge": "Öppnas först",
+        "badgeInfo": "Du ser den här sidan när du kommer till Bragnan. Dess meny sätter startskärmen först igen.",
+        "do": "Öppna den här sidan först",
+        "doAbout": "Du ser den när du kommer till Bragnan. Startskärmen är bara ett tryck bort.",
+        "undo": "Öppna startskärmen först",
+        "undoAbout": "Den här sidan stannar här tillsammans med de andra."
       },
       "kinds": {
         "answer": {
@@ -25319,6 +25823,11 @@
         "about": "Du vælger dag og klokkeslæt og godkender, før det går i gang.",
         "message": "Lav det til en automatisering, så det kommer af sig selv. Foreslå en dag og et klokkeslæt."
       },
+      "goal": {
+        "action": "Fortsæt, til det er færdigt",
+        "about": "Bragnan fortsætter af sig selv, tur efter tur, og siger til, når det er færdigt. Du godkender målet, før det går i gang.",
+        "message": "Gør dette til et mål, og fortsæt af dig selv, til det er nået. Sig, hvordan man kan se, at det er nået."
+      },
       "urgent": {
         "said": "Har du travlt? Denne anmodning kan komme før dine andre.",
         "action": "Lad den komme først",
@@ -25355,6 +25864,52 @@
       "quote": "I svaret: “{quote}”",
       "unavailable": "Dette svar kunne ikke tjekkes, før det blev givet.",
       "about": "Dette er, hvad Bragnan forstod af din anmodning. Den skriver et udkast, sammenligner det med hvert punkt og retter det, der ikke passer. Du ser derefter ét svar, som allerede er tjekket. Du valgte dette med “Tjek før du svarer”."
+    },
+    "goals": {
+      "one": "Målet med dette svar",
+      "turn": "Tur {turn} af {turns}",
+      "last": "Dens seneste tur",
+      "states": {
+        "waiting": "Fortsætter",
+        "working": "Arbejder",
+        "checking": "Bliver kontrolleret",
+        "asking": "Har brug for dit svar",
+        "paused": "På pause",
+        "reached": "Nået",
+        "stopped": "Opgivet"
+      },
+      "why": {
+        "day_limit": "Det venter: 100 ture blev allerede foretaget for dine mål inden for de sidste 24 timer.",
+        "budget": "Det venter: dit budget er brugt. Det fortsætter, når der er mere igen.",
+        "you": "Du satte det på pause.",
+        "turns": "Alle dets ture er brugt op, og der er noget tilbage at gøre.",
+        "needs_person": "Kun du kan hjælpe nu. Svar i dets samtale, og lad det så fortsætte.",
+        "failed": "En tur mislykkedes. Åbn samtalen for at se hvorfor, og lad det så fortsætte.",
+        "unchecked": "Den sidste tur kunne ikke kontrolleres, så Bragnan stoppede der i stedet for at fortsætte blindt.",
+        "role": "Din rolle tillader ikke Bragnan at arbejde af sig selv."
+      },
+      "pause": "Pause",
+      "resume": "Fortsæt",
+      "more": "Giv den 10 flere ture",
+      "stop": "Opgiv",
+      "stopConfirm": "Opgiv dette mål? Hvad Bragnan gør for det, stopper. Hvad der allerede er gjort, forbliver i dens samtale.",
+      "lastInfo": "Åbner den seneste anmodning, Bragnan lavede for dette mål.",
+      "resumeInfo": "Bragnan begynder den næste runde mod dette mål.",
+      "moreInfo": "Alle dens runder er brugt. Dette giver den 10 mere, og hver enkelt koster som en anmodning.",
+      "cancel": "Annuller"
+    },
+    "asGoal": {
+      "title": "Mål",
+      "hint": "Bragnan fortsætter af sig selv, til det er nået, højst 10 ture. Hver tur koster som en anmodning.",
+      "remove": "Svar kun én gang",
+      "private": "En privat samtale har intet mål: Intet af den gemmes.",
+      "role": "Din rolle tillader ikke Bragnan at arbejde af sig selv.",
+      "refused": {
+        "goal_under_way": "Denne samtale har allerede et mål i gang.",
+        "goals_full": "5 mål er allerede i gang. Vent på, at et slutter, eller opgiv et.",
+        "goal_private": "En privat samtale har intet mål: Intet af den gemmes.",
+        "contains_secret": "Ligner en hemmelighed: opbevar den i stedet i boksen."
+      }
     },
     "dislike": {
       "label": "Jeg kan ikke lide dette svar",
@@ -26183,6 +26738,18 @@
           "name": "På arbejde",
           "about": "Dine opgaver, en note, det, der venter på dig, og dine automatiseringer."
         }
+      },
+      "first": {
+        "label": "Hvad åbner først",
+        "about": "Hvad du ser, når du kommer til Bragnan, i en browser og i telefonappen.",
+        "home": "Hjemmeskærmen",
+        "homeHint": "Kuglen, dine anmodninger og beskedboksen.",
+        "badge": "Åbner først",
+        "badgeInfo": "Du ser denne side, når du kommer til Bragnan. Dens menu sætter hjemmeskærmen først igen.",
+        "do": "Åbn denne side først",
+        "doAbout": "Du ser den, når du kommer til Bragnan. Hjemmeskærmen er stadig ét tryk væk.",
+        "undo": "Åbn hjemmeskærmen først",
+        "undoAbout": "Denne side bliver her sammen med de andre."
       },
       "kinds": {
         "answer": {
@@ -28285,6 +28852,11 @@
         "about": "Du velger dag og klokkeslett, og godkjenner før det begynner.",
         "message": "Gjør dette til en automatisering, så det kommer av seg selv. Foreslå en dag og et klokkeslett."
       },
+      "goal": {
+        "action": "Fortsett til det er ferdig",
+        "about": "Bragnan fortsetter av seg selv, runde etter runde, og sier fra når det er ferdig. Du godkjenner målet før det begynner.",
+        "message": "Gjør dette til et mål, og fortsett av deg selv til det er nådd. Si hvordan man kan se at det er nådd."
+      },
       "urgent": {
         "said": "Har du det travelt? Denne forespørselen kan gå foran de andre.",
         "action": "La den gå først",
@@ -28321,6 +28893,52 @@
       "quote": "I svaret: «{quote}»",
       "unavailable": "Dette svaret kunne ikke kontrolleres før det ble gitt.",
       "about": "Dette er hva Bragnan forsto av forespørselen din. Den skriver et utkast, sammenligner det med hvert punkt og retter det som ikke passer. Deretter ser du ett svar som allerede er sjekket. Du valgte dette med «Sjekk før svar»."
+    },
+    "goals": {
+      "one": "Målet med dette svaret",
+      "turn": "Runde {turn} av {turns}",
+      "last": "Siste runde",
+      "states": {
+        "waiting": "Fortsetter",
+        "working": "Arbeider",
+        "checking": "Blir sjekket",
+        "asking": "Trenger ditt svar",
+        "paused": "På vent",
+        "reached": "Nådd",
+        "stopped": "Gitt opp"
+      },
+      "why": {
+        "day_limit": "Det venter: 100 runder ble allerede gjort for dine mål de siste 24 timene.",
+        "budget": "Det venter: budsjettet ditt er brukt opp. Det fortsetter når det er mer igjen.",
+        "you": "Du satte det på vent.",
+        "turns": "Alle rundene er brukt opp, og det er fortsatt noe igjen å gjøre.",
+        "needs_person": "Bare du kan hjelpe nå. Svar i samtalen, og la det så fortsette.",
+        "failed": "En runde mislyktes. Åpne samtalen for å se hvorfor, og la det så fortsette.",
+        "unchecked": "Siste runde kunne ikke sjekkes, så Bragnan stoppet der heller enn å fortsette blindt.",
+        "role": "Rollen din lar ikke Bragnan jobbe av seg selv."
+      },
+      "pause": "Sett på pause",
+      "resume": "Fortsett",
+      "more": "Gi den 10 flere runder",
+      "stop": "Gi opp",
+      "stopConfirm": "Gi opp dette målet? Det Bragnan gjør for det stopper. Det som allerede er gjort blir værende i samtalen.",
+      "lastInfo": "Åpner den nyeste forespørselen Bragnan gjorde for dette målet.",
+      "resumeInfo": "Bragnan starter neste runde mot dette målet.",
+      "moreInfo": "Alle rundene er brukt. Dette gir det 10 flere, og hver enkelt koster som en forespørsel.",
+      "cancel": "Avbryt"
+    },
+    "asGoal": {
+      "title": "Mål",
+      "hint": "Bragnan fortsetter av seg selv til det er nådd, høyst 10 runder. Hver runde koster som en forespørsel.",
+      "remove": "Svar bare én gang",
+      "private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
+      "role": "Rollen din lar ikke Bragnan jobbe av seg selv.",
+      "refused": {
+        "goal_under_way": "Denne samtalen har allerede et mål i gang.",
+        "goals_full": "5 mål er allerede i gang. Vent til ett er ferdig, eller gi opp ett.",
+        "goal_private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
+        "contains_secret": "Ser ut som en hemmelighet: lagre den i hvelvet i stedet."
+      }
     },
     "dislike": {
       "label": "Jeg liker ikke dette svaret",
@@ -29149,6 +29767,18 @@
           "name": "På jobb",
           "about": "Oppgavene dine, et notat, det som venter på deg og automatiseringene dine."
         }
+      },
+      "first": {
+        "label": "Hva som åpnes først",
+        "about": "Det du ser når du kommer til Bragnan, i en nettleser og i telefonappen.",
+        "home": "Hjemmeskjermen",
+        "homeHint": "Kulen, forespørslene dine og meldingsboksen.",
+        "badge": "Åpnes først",
+        "badgeInfo": "Du ser denne siden når du kommer til Bragnan. Menyen setter hjemmeskjermen først igjen.",
+        "do": "Åpne denne siden først",
+        "doAbout": "Du ser den når du kommer til Bragnan. Hjemmeskjermen er fortsatt ett trykk unna.",
+        "undo": "Åpne hjemmeskjermen først",
+        "undoAbout": "Denne siden blir her sammen med de andre."
       },
       "kinds": {
         "answer": {
@@ -31251,6 +31881,11 @@
         "about": "Valitset päivän ja kellonajan ja hyväksyt ennen kuin se alkaa.",
         "message": "Tee tästä automaatio, jotta se tulee itsestään. Ehdota päivää ja kellonaikaa."
       },
+      "goal": {
+        "action": "Jatka, kunnes se on valmis",
+        "about": "Bragnan jatkaa itsenäisesti kierros kierrokselta ja ilmoittaa, kun se on valmis. Hyväksyt tavoitteen ennen kuin se alkaa.",
+        "message": "Tee tästä tavoite ja jatka itsenäisesti, kunnes se on saavutettu. Kerro, mistä sen tietää saavutetuksi."
+      },
       "urgent": {
         "said": "Onko kiire? Tämä pyyntö voi mennä muiden edelle.",
         "action": "Päästä se ensin",
@@ -31287,6 +31922,52 @@
       "quote": "Vastauksessa: ”{quote}”",
       "unavailable": "Tätä vastausta ei voitu tarkistaa ennen sen antamista.",
       "about": "Tämän Bragnan ymmärsi pyynnöstäsi. Se kirjoittaa luonnoksen, vertaa sitä jokaiseen kohtaan ja korjaa sen, mikä ei sovi. Näet sitten yhden vastauksen, joka on jo tarkistettu. Valitsit tämän valinnalla ”Tarkista ennen vastaamista”."
+    },
+    "goals": {
+      "one": "Tämän vastauksen tavoite",
+      "turn": "Kierros {turn}/{turns}",
+      "last": "Sen viimeisin kierros",
+      "states": {
+        "waiting": "Jatkuu",
+        "working": "Työn alla",
+        "checking": "Tarkistetaan",
+        "asking": "Tarvitsee vastaustasi",
+        "paused": "Keskeytetty",
+        "reached": "Saavutettu",
+        "stopped": "Lopetettu"
+      },
+      "why": {
+        "day_limit": "Se odottaa: 100 kierrosta on jo tehty tavoitteillesi viimeisen 24 tunnin aikana.",
+        "budget": "Se odottaa: budjettisi on käytetty. Se jatkuu, kun budjettia on taas.",
+        "you": "Olet keskeyttänyt sen.",
+        "turns": "Kaikki sen kierrokset on käytetty, ja jotain on vielä tekemättä.",
+        "needs_person": "Vain sinä voit auttaa nyt. Vastaa sen keskustelussa ja anna sen sitten jatkaa.",
+        "failed": "Kierros epäonnistui. Avaa keskustelu nähdäksesi miksi, ja anna sen sitten jatkaa.",
+        "unchecked": "Viimeistä kierrosta ei voitu tarkistaa, joten Bragnan pysähtyi siihen sen sijaan, että olisi jatkanut sokeasti.",
+        "role": "Roolisi ei salli Bragnanin työskennellä itsenäisesti."
+      },
+      "pause": "Keskeytä",
+      "resume": "Jatka",
+      "more": "Anna sille 10 lisäkierrosta",
+      "stop": "Luovu",
+      "stopConfirm": "Haluatko luopua tästä tavoitteesta? Bragnanin työskentely sen eteen loppuu. Se, mikä on jo tehty, jää keskusteluun.",
+      "lastInfo": "Avaa viimeisimmän pyynnön, jonka Bragnan teki tätä tavoitetta varten.",
+      "resumeInfo": "Bragnan aloittaa seuraavan kierroksen kohti tätä tavoitetta.",
+      "moreInfo": "Kaikki sen kierrokset on käytetty. Tämä antaa sille 10 lisää, ja jokainen maksaa kuin pyyntö.",
+      "cancel": "Peruuta"
+    },
+    "asGoal": {
+      "title": "Tavoite",
+      "hint": "Bragnan jatkaa itsenäisesti, kunnes se on saavutettu, enintään 10 kierrosta. Jokainen kierros maksaa saman kuin pyyntö.",
+      "remove": "Vastaa vain kerran",
+      "private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
+      "role": "Roolisi ei salli Bragnanin työskennellä itsenäisesti.",
+      "refused": {
+        "goal_under_way": "Tällä keskustelulla on jo tavoite käynnissä.",
+        "goals_full": "5 tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä.",
+        "goal_private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
+        "contains_secret": "Näyttää salaisuudelta: tallenna se sen sijaan holviin."
+      }
     },
     "dislike": {
       "label": "En pidä tästä vastauksesta",
@@ -32115,6 +32796,18 @@
           "name": "Töissä",
           "about": "Tehtäväsi, muistiinpano, mitä sinua odottaa ja automaatiosi."
         }
+      },
+      "first": {
+        "label": "Mikä avautuu ensin",
+        "about": "Mitä näet, kun avaat Bragnanin selaimessa ja puhelinsovelluksessa.",
+        "home": "Aloitusnäyttö",
+        "homeHint": "Pallo, pyyntösi ja viestilaatikko.",
+        "badge": "Avautuu ensin",
+        "badgeInfo": "Näet tämän sivun, kun avaat Bragnanin. Sen valikko asettaa aloitusnäytön jälleen ensimmäiseksi.",
+        "do": "Avaa tämä sivu ensin",
+        "doAbout": "Näet sen, kun avaat Bragnanin. Aloitusnäyttö pysyy yhden painalluksen päässä.",
+        "undo": "Avaa aloitusnäyttö ensin",
+        "undoAbout": "Tämä sivu pysyy täällä muiden kanssa."
       },
       "kinds": {
         "answer": {
@@ -34217,6 +34910,11 @@
         "about": "由您选择日期和时间，并在开始前批准。",
         "message": "把这个做成自动化，让它自动送来。请建议一个日期和时间。"
       },
+      "goal": {
+        "action": "持续到完成为止",
+        "about": "Bragnan 会一轮接一轮地自动继续，完成后通知您。目标开始之前由您批准。",
+        "message": "把这个设为目标，并自动继续，直到达成为止。请说明如何判断它已达成。"
+      },
       "urgent": {
         "said": "赶时间吗？此请求可以排在您的其他请求之前。",
         "action": "让它先进行",
@@ -34253,6 +34951,52 @@
       "quote": "回答中：“{quote}”",
       "unavailable": "此回答在给出前无法检查。",
       "about": "这是 Bragnan 对您请求的理解。它会先写一份草稿，逐点进行比对，并修正不符合的内容。随后您会看到一份已经检查过的答案。您通过“回答前检查”选择了此功能。"
+    },
+    "goals": {
+      "one": "此回答的目标",
+      "turn": "第 {turn} 轮 / 共 {turns} 轮",
+      "last": "其最新一轮",
+      "states": {
+        "waiting": "继续中",
+        "working": "工作中",
+        "checking": "检查中",
+        "asking": "需要您的回答",
+        "paused": "暂停中",
+        "reached": "已达成",
+        "stopped": "已放弃"
+      },
+      "why": {
+        "day_limit": "等待中：过去24小时内您的目标已完成 100 轮。",
+        "budget": "等待中：您的预算已用完。当预算恢复时将继续。",
+        "you": "您将其暂停。",
+        "turns": "所有轮次已用完，但仍有一些事未完成。",
+        "needs_person": "现在只有您能帮忙。在其对话中回答，然后让它继续。",
+        "failed": "一轮失败。打开对话查看原因，然后让它继续。",
+        "unchecked": "上一轮无法检查，因此 Bragnan 在此停止，而非盲目继续。",
+        "role": "您的角色不允许 Bragnan 自动工作。"
+      },
+      "pause": "暂停",
+      "resume": "继续",
+      "more": "再给它 10 轮",
+      "stop": "放弃",
+      "stopConfirm": "放弃此目标？Bragnan 为此所做的工作将停止。已完成的内容会保留在对话中。",
+      "lastInfo": "打开 Bragnan 为此目标提出的最近一次请求。",
+      "resumeInfo": "Bragnan 开始朝此目标推进下一轮。",
+      "moreInfo": "它的所有轮次都已用完。这会再给它 10 个轮次，每个轮次的费用相当于一次请求。",
+      "cancel": "取消"
+    },
+    "asGoal": {
+      "title": "目标",
+      "hint": "Bragnan 会自动继续，直到目标达成，最多 10 轮。每一轮的费用相当于一次请求。",
+      "remove": "只回答一次",
+      "private": "私密对话没有目标：其中的内容不会保留。",
+      "role": "您的角色不允许 Bragnan 自动工作。",
+      "refused": {
+        "goal_under_way": "此对话已有一个正在进行的目标。",
+        "goals_full": "已有 5 个目标正在进行中。请等待其中一个结束，或放弃一个。",
+        "goal_private": "私密对话没有目标：其中的内容不会保留。",
+        "contains_secret": "看起来像机密：请将其存储在保险库中。"
+      }
     },
     "dislike": {
       "label": "我不喜欢这个回答",
@@ -35081,6 +35825,18 @@
           "name": "工作",
           "about": "您的任务、一条笔记、等待您处理的内容和您的自动化。"
         }
+      },
+      "first": {
+        "label": "首先打开的内容",
+        "about": "当您来到 Bragnan 时，在浏览器和手机应用中看到的内容。",
+        "home": "主屏幕",
+        "homeHint": "球体、您的请求和消息框。",
+        "badge": "首先打开",
+        "badgeInfo": "当您来到 Bragnan 时会看到此页面。其菜单会再次将主屏幕置于首位。",
+        "do": "首先打开此页面",
+        "doAbout": "当您来到 Bragnan 时会看到它。主屏幕始终只需按一下即可到达。",
+        "undo": "首先打开主屏幕",
+        "undoAbout": "此页面会与其他页面一起留在这里。"
       },
       "kinds": {
         "answer": {
@@ -37183,6 +37939,11 @@
         "about": "曜日と時刻はあなたが選び、始まる前に承認します。",
         "message": "これを自動化して、自動で届くようにしてください。曜日と時刻を提案してください。"
       },
+      "goal": {
+        "action": "終わるまで続ける",
+        "about": "Bragnan がターンごとに自動で続け、終わったらお知らせします。始まる前に目標を承認します。",
+        "message": "これを目標にして、達成するまで自分で続けてください。達成したことをどう判断するかも教えてください。"
+      },
       "urgent": {
         "said": "お急ぎですか？このリクエストをほかのリクエストより先に進められます。",
         "action": "先に進める",
@@ -37219,6 +37980,52 @@
       "quote": "回答内：「{quote}」",
       "unavailable": "この回答は提示前に確認できませんでした。",
       "about": "これはBragnanがあなたのリクエストを理解した内容です。下書きを作成し、各項目と照らし合わせ、合わない部分を修正します。その後、確認済みの回答が1つ表示されます。これは「回答前に確認」で選択した設定です。"
+    },
+    "goals": {
+      "one": "この回答の目標",
+      "turn": "ターン {turn} / {turns}",
+      "last": "最新のターン",
+      "states": {
+        "waiting": "進行中",
+        "working": "作業中",
+        "checking": "確認中",
+        "asking": "あなたの回答が必要",
+        "paused": "保留中",
+        "reached": "達成",
+        "stopped": "中止済み"
+      },
+      "why": {
+        "day_limit": "待機中: 過去24時間にあなたの目標に対して 100 ターンが既に実行されました。",
+        "budget": "待機中: 予算を使い切りました。予算が追加され次第、再開します。",
+        "you": "あなたが保留にしました。",
+        "turns": "割り当てられたターン数を全て使い切りましたが、まだやるべきことが残っています。",
+        "needs_person": "今はあなただけが助けられます。会話内で回答し、その後再開させてください。",
+        "failed": "ターンが失敗しました。会話を開いて理由を確認し、その後再開させてください。",
+        "unchecked": "最後のターンを確認できなかったため、Bragnan は盲目的に続行する代わりにそこで停止しました。",
+        "role": "あなたのロールでは、Bragnan が自動的に作業することが許可されていません。"
+      },
+      "pause": "一時停止",
+      "resume": "再開",
+      "more": "あと 10 ターン実行",
+      "stop": "中止",
+      "stopConfirm": "この目標を中止しますか？ Bragnan が目標のために行っている作業は停止します。既に完了した内容は会話に残ります。",
+      "lastInfo": "この目標のためにBragnanが行った最新のリクエストを開きます。",
+      "resumeInfo": "Bragnanはこの目標に向けた次のターンを始めます。",
+      "moreInfo": "ターンはすべて使い切りました。これで10ターン追加され、各ターンはリクエストと同じだけのコストがかかります。",
+      "cancel": "キャンセル"
+    },
+    "asGoal": {
+      "title": "目標",
+      "hint": "達成するまで Bragnan が自動で続けます（最大 10 ターン）。各ターンの費用はリクエスト 1 回分です。",
+      "remove": "一度だけ回答",
+      "private": "プライベートな会話には目標を設定できません。内容は何も保存されません。",
+      "role": "あなたのロールでは、Bragnan が自動的に作業することが許可されていません。",
+      "refused": {
+        "goal_under_way": "この会話では、すでに目標が進行中です。",
+        "goals_full": "5 個の目標が既に進行中です。いずれかの目標が終了するのを待つか、中止してください。",
+        "goal_private": "プライベートな会話には目標を設定できません。内容は何も保存されません。",
+        "contains_secret": "秘密のように見えます。代わりに保管庫に保存してください。"
+      }
     },
     "dislike": {
       "label": "この回答は気に入りません",
@@ -38047,6 +38854,18 @@
           "name": "仕事",
           "about": "タスク、メモ、あなたを待っているもの、自動化。"
         }
+      },
+      "first": {
+        "label": "最初に開くもの",
+        "about": "Bragnanに来たときに、ブラウザとスマホアプリで表示されるもの。",
+        "home": "ホーム画面",
+        "homeHint": "球体、リクエスト、メッセージボックス。",
+        "badge": "最初に開く",
+        "badgeInfo": "Bragnanに来るとこのページが表示されます。メニューからホーム画面を再び最初に設定できます。",
+        "do": "このページを最初に開く",
+        "doAbout": "Bragnanに来ると表示されます。ホーム画面はワンタップで開けます。",
+        "undo": "ホーム画面を最初に開く",
+        "undoAbout": "このページは他のページと一緒にここに残ります。"
       },
       "kinds": {
         "answer": {
@@ -40149,6 +40968,11 @@
         "about": "요일과 시간을 직접 고르고, 시작하기 전에 승인합니다.",
         "message": "이것을 자동화로 만들어 저절로 오게 해 주세요. 요일과 시간을 제안해 주세요."
       },
+      "goal": {
+        "action": "끝날 때까지 계속하기",
+        "about": "Bragnan이 차례차례 스스로 계속하고, 끝나면 알려 줍니다. 시작하기 전에 목표를 승인합니다.",
+        "message": "이것을 목표로 삼아 도달할 때까지 스스로 계속해 주세요. 도달했는지 어떻게 알 수 있는지도 말해 주세요."
+      },
       "urgent": {
         "said": "급하신가요? 이 요청을 다른 요청보다 먼저 처리할 수 있습니다.",
         "action": "먼저 처리하기",
@@ -40185,6 +41009,52 @@
       "quote": "답변에서: “{quote}”",
       "unavailable": "이 답변은 제공되기 전에 확인할 수 없었습니다.",
       "about": "Bragnan이 요청을 이렇게 이해했습니다. 초안을 작성하고 각 항목과 비교한 뒤 맞지 않는 부분을 수정합니다. 그러면 이미 검토된 답변 하나를 보시게 됩니다. “답변 전에 검토”로 이를 선택하셨습니다."
+    },
+    "goals": {
+      "one": "이 답변의 목표",
+      "turn": "{turn} / {turns}차례",
+      "last": "최근 차례",
+      "states": {
+        "waiting": "진행 중입니다",
+        "working": "작업 중입니다",
+        "checking": "확인 중입니다",
+        "asking": "답변이 필요합니다",
+        "paused": "보류 중입니다",
+        "reached": "도달했습니다",
+        "stopped": "포기되었습니다"
+      },
+      "why": {
+        "day_limit": "대기 중입니다: 지난 24시간 동안 목표를 위해 100차례가 이미 진행되었습니다.",
+        "budget": "대기 중입니다: 예산이 소진되었습니다. 예산이 다시 확보되면 계속 진행됩니다.",
+        "you": "보류하셨습니다.",
+        "turns": "모든 차례가 소진되었지만, 할 일이 남아 있습니다.",
+        "needs_person": "지금은 당신만 도울 수 있습니다. 대화에서 답변한 후 계속 진행하세요.",
+        "failed": "차례가 실패했습니다. 대화를 열어 이유를 확인한 후 계속 진행하세요.",
+        "unchecked": "마지막 차례를 확인할 수 없어서, Bragnan이 맹목적으로 진행하는 대신 거기서 멈췄습니다.",
+        "role": "당신의 역할로는 Bragnan이 스스로 작업할 수 없습니다."
+      },
+      "pause": "일시 중지",
+      "resume": "계속",
+      "more": "10차례 더 진행",
+      "stop": "포기",
+      "stopConfirm": "이 목표를 포기하시겠습니까? Bragnan이 이를 위해 수행 중인 작업이 중단됩니다. 이미 완료된 작업은 대화에 남습니다.",
+      "lastInfo": "Bragnan이 이 목표를 위해 만든 가장 최근 요청을 엽니다.",
+      "resumeInfo": "Bragnan이 이 목표를 향한 다음 턴을 시작합니다.",
+      "moreInfo": "모든 턴이 사용되었습니다. 10개의 턴을 더 주며, 각 턴은 요청 하나와 같은 비용이 듭니다.",
+      "cancel": "취소"
+    },
+    "asGoal": {
+      "title": "목표",
+      "hint": "목표에 도달할 때까지 Bragnan이 스스로 계속합니다(최대 10차례). 매 차례마다 요청 한 번만큼의 비용이 듭니다.",
+      "remove": "한 번만 답변",
+      "private": "비공개 대화에는 목표를 둘 수 없습니다. 아무것도 보관되지 않습니다.",
+      "role": "당신의 역할로는 Bragnan이 스스로 작업할 수 없습니다.",
+      "refused": {
+        "goal_under_way": "이 대화에는 이미 진행 중인 목표가 있습니다.",
+        "goals_full": "5개의 목표가 이미 진행 중입니다. 하나가 끝날 때까지 기다리거나, 하나를 포기하세요.",
+        "goal_private": "비공개 대화에는 목표를 둘 수 없습니다. 아무것도 보관되지 않습니다.",
+        "contains_secret": "비밀처럼 보입니다: 대신 보관함에 저장하세요."
+      }
     },
     "dislike": {
       "label": "이 답변이 마음에 들지 않습니다",
@@ -41013,6 +41883,18 @@
           "name": "업무 중",
           "about": "할 일, 메모, 대기 중인 항목, 자동화."
         }
+      },
+      "first": {
+        "label": "먼저 열리는 화면",
+        "about": "브라우저와 휴대폰 앱에서 Bragnan에 접속했을 때 보이는 화면입니다.",
+        "home": "홈 화면",
+        "homeHint": "구체, 요청, 메시지 상자.",
+        "badge": "먼저 열림",
+        "badgeInfo": "Bragnan에 접속하면 이 페이지가 보입니다. 메뉴에서 홈 화면을 다시 첫 번째로 설정합니다.",
+        "do": "이 페이지를 먼저 열기",
+        "doAbout": "Bragnan에 접속하면 이 페이지가 보입니다. 홈 화면은 한 번만 누르면 열립니다.",
+        "undo": "홈 화면을 먼저 열기",
+        "undoAbout": "이 페이지는 다른 페이지들과 함께 여기에 남아 있습니다."
       },
       "kinds": {
         "answer": {
@@ -43115,6 +43997,11 @@
         "about": "تختار اليوم والساعة، وتوافق قبل أن يبدأ.",
         "message": "اجعل هذا أتمتة ليصل من تلقاء نفسه. اقترح يومًا وساعة."
       },
+      "goal": {
+        "action": "المتابعة حتى الانتهاء",
+        "about": "يواصل Bragnan العمل بنفسه، دورًا بعد دور، ويخبرك عند الانتهاء. توافق على الهدف قبل أن يبدأ.",
+        "message": "اجعل هذا هدفًا، وواصل العمل بنفسك حتى يتحقق. قل كيف سنعرف أنه تحقق."
+      },
       "urgent": {
         "said": "هل أنت مستعجل؟ يمكن لهذا الطلب أن يسبق طلباتك الأخرى.",
         "action": "تقديمه على غيره",
@@ -43151,6 +44038,52 @@
       "quote": "في الإجابة: “{quote}”",
       "unavailable": "تعذر التحقق من هذه الإجابة قبل تقديمها.",
       "about": "هذا ما فهمه Bragnan من طلبك. يكتب مسودة، ويقارنها بكل نقطة، ويصحح ما لا يتوافق. ثم ترى إجابة واحدة، تم التحقق منها بالفعل. لقد اخترت هذا عبر “التحقق قبل الإجابة”."
+    },
+    "goals": {
+      "one": "هدف هذه الإجابة",
+      "turn": "الدورة {turn} من {turns}",
+      "last": "آخر دورة له",
+      "states": {
+        "waiting": "مستمر",
+        "working": "قيد العمل",
+        "checking": "قيد الفحص",
+        "asking": "بحاجة إلى إجابتك",
+        "paused": "معلق",
+        "reached": "تم تحقيقه",
+        "stopped": "تم التخلي عنه"
+      },
+      "why": {
+        "day_limit": "ينتظر: تم إجراء 100 دورة لأهدافك في آخر 24 ساعة.",
+        "budget": "ينتظر: تم استنفاد ميزانيتك. سيستمر عندما تتوفر ميزانية جديدة.",
+        "you": "لقد أوقفته مؤقتًا.",
+        "turns": "تم استخدام جميع دوراته، ولا يزال هناك شيء يجب فعله.",
+        "needs_person": "أنت الوحيد الذي يمكنه المساعدة الآن. أجب في محادثته، ثم دعه يستمر.",
+        "failed": "فشلت دورة. افتح المحادثة لترى السبب، ثم دعه يستمر.",
+        "unchecked": "تعذر فحص الدورة الأخيرة، لذا توقف Bragnan هناك بدلاً من الاستمرار بشكل أعمى.",
+        "role": "دورك لا يسمح لـ Bragnan بالعمل بمفرده."
+      },
+      "pause": "إيقاف مؤقت",
+      "resume": "استمر",
+      "more": "أعطه 10 دورات إضافية",
+      "stop": "تخلى عن",
+      "stopConfirm": "هل تريد التخلي عن هذا الهدف؟ سيتوقف ما يفعله Bragnan من أجله. ما تم إنجازه بالفعل سيبقى في محادثته.",
+      "lastInfo": "يفتح أحدث طلب قدمه Bragnan لهذا الهدف.",
+      "resumeInfo": "يبدأ Bragnan الجولة التالية نحو هذا الهدف.",
+      "moreInfo": "تم استخدام جميع جولاته. يمنحه هذا 10 جولة إضافية، وكل واحدة تكلف مثل طلب.",
+      "cancel": "إلغاء"
+    },
+    "asGoal": {
+      "title": "هدف",
+      "hint": "يواصل Bragnan العمل بنفسه حتى يتحقق الهدف، في 10 أدوار على الأكثر. يكلّف كل دور مثل طلب.",
+      "remove": "الإجابة مرة واحدة فقط",
+      "private": "ليس للمحادثة الخاصة هدف: لا يُحفظ منها شيء.",
+      "role": "دورك لا يسمح لـ Bragnan بالعمل بمفرده.",
+      "refused": {
+        "goal_under_way": "لهذه المحادثة هدف قيد التنفيذ بالفعل.",
+        "goals_full": "هناك 5 أهداف قيد التنفيذ بالفعل. انتظر حتى ينتهي أحدها، أو تخلى عن أحدها.",
+        "goal_private": "ليس للمحادثة الخاصة هدف: لا يُحفظ منها شيء.",
+        "contains_secret": "يبدو أنه سر: قم بتخزينه في الخزنة بدلاً من ذلك."
+      }
     },
     "dislike": {
       "label": "لا تعجبني هذه الإجابة",
@@ -43979,6 +44912,18 @@
           "name": "في العمل",
           "about": "مهامك وملاحظة وما ينتظرك وأتمتاتك."
         }
+      },
+      "first": {
+        "label": "ما الذي يُفتح أولاً",
+        "about": "ما تراه عند دخولك إلى Bragnan، في المتصفح وفي تطبيق الهاتف.",
+        "home": "الشاشة الرئيسية",
+        "homeHint": "الكرة، وطلباتك، ومربع الرسائل.",
+        "badge": "يُفتح أولاً",
+        "badgeInfo": "ترى هذه الصفحة عند دخولك إلى Bragnan. وتضع قائمتها الشاشة الرئيسية أولاً مرة أخرى.",
+        "do": "فتح هذه الصفحة أولاً",
+        "doAbout": "تراها عند دخولك إلى Bragnan. وتبقى الشاشة الرئيسية على بُعد ضغطة واحدة.",
+        "undo": "فتح الشاشة الرئيسية أولاً",
+        "undoAbout": "تبقى هذه الصفحة هنا مع الصفحات الأخرى."
       },
       "kinds": {
         "answer": {
@@ -46081,6 +47026,11 @@
         "about": "दिन और समय आप चुनते हैं, और शुरू होने से पहले मंज़ूरी देते हैं।",
         "message": "इसे ऑटोमेशन बना दो, ताकि यह अपने-आप आए। कोई दिन और समय सुझाओ।"
       },
+      "goal": {
+        "action": "पूरा होने तक जारी रखें",
+        "about": "Bragnan बारी-बारी से अपने आप काम जारी रखता है और पूरा होने पर आपको बताता है। शुरू होने से पहले आप लक्ष्य को मंज़ूरी देते हैं।",
+        "message": "इसे एक लक्ष्य बना दो, और हासिल होने तक अपने आप काम जारी रखो। बताओ कि यह कैसे पता चलेगा कि लक्ष्य हासिल हो गया।"
+      },
       "urgent": {
         "said": "जल्दी में हैं? यह अनुरोध आपके बाकी अनुरोधों से पहले जा सकता है।",
         "action": "इसे पहले जाने दें",
@@ -46117,6 +47067,52 @@
       "quote": "उत्तर में: “{quote}”",
       "unavailable": "यह उत्तर दिए जाने से पहले जाँचा नहीं जा सका।",
       "about": "Bragnan ने आपके अनुरोध को इस प्रकार समझा। यह एक मसौदा लिखता है, उसकी तुलना हर बिंदु से करता है, और जो मेल नहीं खाता उसे सुधारता है। फिर आपको एक उत्तर दिखता है, जो पहले से जाँचा हुआ है। आपने इसे “उत्तर देने से पहले जाँचें” विकल्प से चुना था।"
+    },
+    "goals": {
+      "one": "इस उत्तर का लक्ष्य",
+      "turn": "बारी {turn} / {turns}",
+      "last": "इसकी नवीनतम बारी",
+      "states": {
+        "waiting": "जारी है",
+        "working": "काम कर रहा है",
+        "checking": "जाँच हो रही है",
+        "asking": "आपके उत्तर की आवश्यकता है",
+        "paused": "रोका गया",
+        "reached": "हासिल हो गया",
+        "stopped": "छोड़ दिया गया"
+      },
+      "why": {
+        "day_limit": "यह प्रतीक्षा करता है: पिछले 24 घंटों में आपके लक्ष्यों के लिए 100 बारियाँ पहले ही हो चुकी हैं।",
+        "budget": "यह प्रतीक्षा करता है: आपका बजट समाप्त हो गया है। जब फिर से कुछ होगा, तब यह जारी रहेगा।",
+        "you": "आपने इसे रोक दिया।",
+        "turns": "इसकी सभी बारियाँ समाप्त हो गई हैं, और कुछ करना बाकी है।",
+        "needs_person": "अब केवल आप ही मदद कर सकते हैं। इसकी बातचीत में उत्तर दें, फिर इसे जारी रहने दें।",
+        "failed": "एक बारी विफल रही। कारण जानने के लिए बातचीत खोलें, फिर इसे जारी रहने दें।",
+        "unchecked": "अंतिम बारी की जाँच नहीं की जा सकी, इसलिए Bragnan आँख मूंदकर आगे बढ़ने के बजाय वहीं रुक गया।",
+        "role": "आपकी भूमिका Bragnan को स्वयं काम करने की अनुमति नहीं देती।"
+      },
+      "pause": "रोकें",
+      "resume": "जारी रखें",
+      "more": "इसे 10 और बारियाँ दें",
+      "stop": "छोड़ दें",
+      "stopConfirm": "यह लक्ष्य छोड़ दें? Bragnan इसके लिए जो कर रहा है, वह रुक जाएगा। जो पहले से हो चुका है, वह इसकी बातचीत में रहेगा।",
+      "lastInfo": "इस लक्ष्य के लिए Bragnan द्वारा किया गया सबसे हाल का अनुरोध खोलता है।",
+      "resumeInfo": "Bragnan इस लक्ष्य की ओर अगला चरण शुरू करता है।",
+      "moreInfo": "इसके सभी चरण प्रयोग हो चुके हैं। यह इसे 10 और देता है, और हर एक की लागत एक अनुरोध जितनी है।",
+      "cancel": "रद्द करें"
+    },
+    "asGoal": {
+      "title": "लक्ष्य",
+      "hint": "लक्ष्य हासिल होने तक Bragnan अपने आप काम जारी रखता है, अधिकतम 10 बारियों में। हर बारी की लागत एक अनुरोध जितनी होती है।",
+      "remove": "केवल एक बार उत्तर दें",
+      "private": "निजी बातचीत का कोई लक्ष्य नहीं होता: उसका कुछ भी नहीं रखा जाता।",
+      "role": "आपकी भूमिका Bragnan को स्वयं काम करने की अनुमति नहीं देती।",
+      "refused": {
+        "goal_under_way": "इस बातचीत में पहले से एक लक्ष्य चल रहा है।",
+        "goals_full": "5 लक्ष्य पहले से चल रहे हैं। किसी एक के समाप्त होने तक प्रतीक्षा करें, या कोई एक छोड़ दें।",
+        "goal_private": "निजी बातचीत का कोई लक्ष्य नहीं होता: उसका कुछ भी नहीं रखा जाता।",
+        "contains_secret": "यह एक गुप्त जानकारी जैसा दिखता है: इसे वॉल्ट में संग्रहीत करें।"
+      }
     },
     "dislike": {
       "label": "मुझे यह उत्तर पसंद नहीं है",
@@ -46945,6 +47941,18 @@
           "name": "काम पर",
           "about": "आपके कार्य, एक नोट, जो आपका इंतज़ार कर रहा है और आपके ऑटोमेशन।"
         }
+      },
+      "first": {
+        "label": "सबसे पहले क्या खुलता है",
+        "about": "जब आप Bragnan पर आते हैं तो ब्राउज़र और फ़ोन ऐप में आपको क्या दिखता है।",
+        "home": "होम स्क्रीन",
+        "homeHint": "गोला, आपके अनुरोध और संदेश बॉक्स।",
+        "badge": "सबसे पहले खुलता है",
+        "badgeInfo": "जब आप Bragnan पर आते हैं तो आपको यह पृष्ठ दिखता है। इसका मेनू होम स्क्रीन को फिर से सबसे पहले रखता है।",
+        "do": "इस पृष्ठ को सबसे पहले खोलें",
+        "doAbout": "जब आप Bragnan पर आते हैं तो आपको यह दिखता है। होम स्क्रीन बस एक टैप दूर रहती है।",
+        "undo": "होम स्क्रीन को सबसे पहले खोलें",
+        "undoAbout": "यह पृष्ठ बाकी पृष्ठों के साथ यहीं रहता है।"
       },
       "kinds": {
         "answer": {
@@ -49047,6 +50055,11 @@
         "about": "Günü və saatı siz seçirsiniz və başlamazdan əvvəl təsdiqləyirsiniz.",
         "message": "Bunu avtomatlaşdır ki, öz-özünə gəlsin. Bir gün və saat təklif et."
       },
+      "goal": {
+        "action": "Bitənə qədər davam et",
+        "about": "Bragnan növbə-növbə öz-özünə davam edir və bitəndə sizə xəbər verir. Məqsədi başlamazdan əvvəl təsdiqləyirsiniz.",
+        "message": "Bunu məqsəd et və ona çatana qədər öz-özünə davam et. Çatdığının necə bilinəcəyini de."
+      },
       "urgent": {
         "said": "Tələsirsiniz? Bu sorğu digərlərindən qabağa keçə bilər.",
         "action": "Qabağa keçsin",
@@ -49083,6 +50096,52 @@
       "quote": "Cavabda: “{quote}”",
       "unavailable": "Bu cavab verilməzdən əvvəl yoxlana bilmədi.",
       "about": "Bragnan sorğunuzu belə başa düşdü. O, qaralama yazır, onu hər bəndlə müqayisə edir və uyğun gəlməyən hissələri düzəldir. Sonra siz artıq yoxlanmış bir cavab görürsünüz. Siz bunu “Cavab verməzdən əvvəl yoxla” seçimini seçməklə etmisiniz."
+    },
+    "goals": {
+      "one": "Bu cavabın məqsədi",
+      "turn": "Növbə {turn} / {turns}",
+      "last": "Onun son növbəsi",
+      "states": {
+        "waiting": "Davam edir",
+        "working": "İş üzrə",
+        "checking": "Yoxlanılır",
+        "asking": "Cavabınıza ehtiyac var",
+        "paused": "Gözləmədə",
+        "reached": "Çatıldı",
+        "stopped": "İmtina edildi"
+      },
+      "why": {
+        "day_limit": "Gözləyir: son 24 saat ərzində məqsədləriniz üçün 100 növbə artıq edilib.",
+        "budget": "Gözləyir: büdcəniz xərclənib. Yenidən olduqda davam edir.",
+        "you": "Siz onu gözləməyə qoydunuz.",
+        "turns": "Bütün növbələri istifadə olunub və ediləcək bir şey qalıb.",
+        "needs_person": "İndi yalnız siz kömək edə bilərsiniz. Onun söhbətində cavab verin, sonra davam etməsinə icazə verin.",
+        "failed": "Bir növbə uğursuz oldu. Səbəbini görmək üçün söhbəti açın, sonra davam etməsinə icazə verin.",
+        "unchecked": "Son növbə yoxlanıla bilmədi, ona görə də Bragnan kor-koranə davam etmək əvəzinə orada dayandı.",
+        "role": "Rolunuz Bragnanın öz-özünə işləməsinə imkan vermir."
+      },
+      "pause": "Fasilə ver",
+      "resume": "Davam et",
+      "more": "Ona daha 10 növbə ver",
+      "stop": "İmtina et",
+      "stopConfirm": "Bu məqsəddən imtina edirsiniz? Bragnanın bunun üçün etdiyi dayanır. Artıq edilənlər onun söhbətində qalır.",
+      "lastInfo": "Bragnanın bu məqsəd üçün etdiyi ən son sorğunu açır.",
+      "resumeInfo": "Bragnan bu məqsədə doğru növbəti gedişə başlayır.",
+      "moreInfo": "Onun bütün gedişləri istifadə olunub. Bu ona 10 əlavə gediş verir və hər biri bir sorğu kimi ödənişlidir.",
+      "cancel": "Ləğv et"
+    },
+    "asGoal": {
+      "title": "Məqsəd",
+      "hint": "Bragnan məqsədə çatana qədər öz-özünə davam edir, ən çoxu 10 növbə. Hər növbə bir sorğu qədər başa gəlir.",
+      "remove": "Yalnız bir dəfə cavab ver",
+      "private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
+      "role": "Rolunuz Bragnanın öz-özünə işləməsinə imkan vermir.",
+      "refused": {
+        "goal_under_way": "Bu söhbətin artıq davam edən məqsədi var.",
+        "goals_full": "5 məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin.",
+        "goal_private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
+        "contains_secret": "Gizli məlumata bənzəyir: onu əvəzinə seyfdə saxlayın."
+      }
     },
     "dislike": {
       "label": "Bu cavabı bəyənmirəm",
@@ -49911,6 +50970,18 @@
           "name": "İşdə",
           "about": "Tapşırıqlarınız, qeyd, sizi gözləyənlər və avtomatlaşdırmalarınız."
         }
+      },
+      "first": {
+        "label": "İlk nə açılır",
+        "about": "Bragnan-a gəldiyinizdə brauzerdə və telefon tətbiqində gördükləriniz.",
+        "home": "Əsas ekran",
+        "homeHint": "Sfera, sorğularınız və mesaj qutusu.",
+        "badge": "İlk açılır",
+        "badgeInfo": "Bragnan-a gəldiyinizdə bu səhifəni görürsünüz. Onun menyusu əsas ekranı yenidən birinci yerə qoyur.",
+        "do": "Bu səhifəni ilk aç",
+        "doAbout": "Bragnan-a gəldiyinizdə onu görürsünüz. Əsas ekran bir toxunuş uzaqlıqda qalır.",
+        "undo": "Əsas ekranı ilk aç",
+        "undoAbout": "Bu səhifə digərləri ilə birlikdə burada qalır."
       },
       "kinds": {
         "answer": {
@@ -52013,6 +53084,11 @@
         "about": "Դուք եք ընտրում օրն ու ժամը և հաստատում, նախքան այն կսկսվի։",
         "message": "Դարձրու սա ավտոմատացում, որ ինքնուրույն գա։ Առաջարկիր օր և ժամ։"
       },
+      "goal": {
+        "action": "Շարունակել մինչև վերջ",
+        "about": "Bragnan-ն ինքնուրույն շարունակում է հերթ առ հերթ և տեղեկացնում է ձեզ, երբ ավարտվի։ Նպատակը հաստատում եք մինչև սկսելը։",
+        "message": "Սա նպատակ դարձրու և ինքնուրույն շարունակիր, մինչև հասնես դրան։ Ասա, թե ինչպես կիմանանք, որ այն հասել է։"
+      },
       "urgent": {
         "said": "Շտապո՞ւմ եք։ Այս հարցումը կարող է առաջ անցնել մյուսներից։",
         "action": "Թող առաջինը լինի",
@@ -52049,6 +53125,52 @@
       "quote": "Պատասխանի մեջ՝ «{quote}»",
       "unavailable": "Այս պատասխանը չհաջողվեց ստուգել մինչև տրվելը։",
       "about": "Սա այն է, ինչ Bragnan-ը հասկացել է ձեր հարցումից։ Այն գրում է սևագիր, համեմատում այն յուրաքանչյուր կետի հետ և ուղղում այն, ինչը չի համապատասխանում։ Այնուհետև դուք տեսնում եք մեկ պատասխան՝ արդեն ստուգված։ Դուք ընտրել եք սա «Ստուգել պատասխանելուց առաջ» տարբերակով։"
+    },
+    "goals": {
+      "one": "Այս պատասխանի նպատակը",
+      "turn": "Հերթ {turn}-ը {turns}-ից",
+      "last": "Վերջին հերթը",
+      "states": {
+        "waiting": "Շարունակվում է",
+        "working": "Աշխատում է",
+        "checking": "Ստուգվում է",
+        "asking": "Ձեր պատասխանի կարիքն ունի",
+        "paused": "Դադարեցված է",
+        "reached": "Հասել է",
+        "stopped": "Հրաժարվել է"
+      },
+      "why": {
+        "day_limit": "Այն սպասում է. 100 հերթ արդեն արվել է Ձեր նպատակների համար վերջին 24 ժամում։",
+        "budget": "Այն սպասում է. Ձեր բյուջեն սպառվել է։ Այն կշարունակվի, երբ նորից գումար լինի։",
+        "you": "Դուք այն դադարեցրել եք։",
+        "turns": "Բոլոր հերթերն օգտագործվել են, և ինչ-որ բան մնացել է անելու։",
+        "needs_person": "Միայն Դուք կարող եք օգնել հիմա։ Պատասխանեք նրա զրույցում, ապա թողեք շարունակի։",
+        "failed": "Հերթը ձախողվեց։ Բացեք զրույցը՝ տեսնելու պատճառը, ապա թողեք շարունակի։",
+        "unchecked": "Վերջին հերթը չստուգվեց, ուստի Bragnan-ը կանգ առավ այնտեղ, այլ ոչ թե կուրորեն շարունակեց։",
+        "role": "Ձեր դերը թույլ չի տալիս Bragnan-ին ինքնուրույն աշխատել։"
+      },
+      "pause": "Դադարեցնել",
+      "resume": "Շարունակել",
+      "more": "Տալ ևս 10 հերթ",
+      "stop": "Հրաժարվել",
+      "stopConfirm": "Հրաժարվել այս նպատակից։ Bragnan-ի արածը դրա համար կանգ է առնում։ Արդեն արվածը մնում է նրա զրույցում։",
+      "lastInfo": "Բացում է Bragnanի՝ այս նպատակի համար արած ամենավերջին հարցումը։",
+      "resumeInfo": "Bragnanը սկսում է հաջորդ փուլը դեպի այս նպատակը։",
+      "moreInfo": "Նրա բոլոր փուլերը սպառված են։ Սա տալիս է նրան ևս 10 փուլ, և յուրաքանչյուրը ծախսվում է ինչպես հարցում։",
+      "cancel": "Չեղարկել"
+    },
+    "asGoal": {
+      "title": "Նպատակ",
+      "hint": "Bragnan-ն ինքնուրույն շարունակում է մինչև նպատակին հասնելը՝ առավելագույնը 10 հերթ։ Յուրաքանչյուր հերթն արժե այնքան, որքան մեկ հարցումը։",
+      "remove": "Պատասխանել միայն մեկ անգամ",
+      "private": "Մասնավոր զրույցը նպատակ չունի. դրանից ոչինչ չի պահվում։",
+      "role": "Ձեր դերը թույլ չի տալիս Bragnan-ին ինքնուրույն աշխատել։",
+      "refused": {
+        "goal_under_way": "Այս զրույցն արդեն ունի ընթացքի մեջ գտնվող նպատակ։",
+        "goals_full": "5 նպատակներ արդեն ընթացքի մեջ են։ Սպասեք մեկի ավարտին, կամ հրաժարվեք մեկից։",
+        "goal_private": "Մասնավոր զրույցը նպատակ չունի. դրանից ոչինչ չի պահվում։",
+        "contains_secret": "Կարծես գաղտնիք է՝ պահեք այն պահոցում։"
+      }
     },
     "dislike": {
       "label": "Ինձ դուր չի գալիս այս պատասխանը",
@@ -52877,6 +53999,18 @@
           "name": "Աշխատանքում",
           "about": "Ձեր առաջադրանքները, գրառում, այն, ինչ սպասում է ձեզ և ձեր ավտոմատացումները։"
         }
+      },
+      "first": {
+        "label": "Ինչն է բացվում առաջինը",
+        "about": "Ինչ եք տեսնում, երբ գալիս եք Bragnan՝ զննարկիչում և հեռախոսի հավելվածում։",
+        "home": "Գլխավոր էկրանը",
+        "homeHint": "Ոլորտը, ձեր հարցումները և հաղորդագրության դաշտը։",
+        "badge": "Բացվում է առաջինը",
+        "badgeInfo": "Դուք տեսնում եք այս էջը, երբ գալիս եք Bragnan։ Դրա ընտրացանկը կրկին առաջին տեղում է դնում գլխավոր էկրանը։",
+        "do": "Առաջինը բացել այս էջը",
+        "doAbout": "Դուք տեսնում եք այն, երբ գալիս եք Bragnan։ Գլխավոր էկրանը մնում է մեկ սեղմումով հասանելի։",
+        "undo": "Առաջինը բացել գլխավոր էկրանը",
+        "undoAbout": "Այս էջը մնում է այստեղ մյուսների հետ։"
       },
       "kinds": {
         "answer": {
@@ -54979,6 +56113,11 @@
         "about": "დღესა და საათს თქვენ ირჩევთ და დაწყებამდე ადასტურებთ.",
         "message": "გააკეთე ამისგან ავტომატიზაცია, რომ თავისით მოვიდეს. შემომთავაზე დღე და საათი."
       },
+      "goal": {
+        "action": "ბოლომდე მიყვანა",
+        "about": "Bragnan ნაბიჯ-ნაბიჯ თავისით აგრძელებს და გატყობინებთ, როცა დაასრულებს. მიზანს დაწყებამდე ადასტურებთ.",
+        "message": "გახადე ეს მიზნად და თავად გააგრძელე მის მიღწევამდე. თქვი, როგორ გავიგებთ, რომ მიღწეულია."
+      },
       "urgent": {
         "said": "გეჩქარებათ? ეს მოთხოვნა შეიძლება სხვებზე წინ წავიდეს.",
         "action": "წინ გაშვება",
@@ -55015,6 +56154,52 @@
       "quote": "პასუხში: „{quote}“",
       "unavailable": "ამ პასუხის შემოწმება გაცემამდე ვერ მოხერხდა.",
       "about": "ეს არის ის, რაც Bragnan-მა გაიგო თქვენი მოთხოვნიდან. ის წერს მონახაზს, ადარებს მას თითოეულ პუნქტს და ასწორებს იმას, რაც არ ერგება. შემდეგ თქვენ ხედავთ ერთ პასუხს, უკვე შემოწმებულს. თქვენ ეს აირჩიეთ პარამეტრით „პასუხამდე შემოწმება“."
+    },
+    "goals": {
+      "one": "ამ პასუხის მიზანი",
+      "turn": "ნაბიჯი {turn} {turns}-დან",
+      "last": "მისი ბოლო ნაბიჯი",
+      "states": {
+        "waiting": "გრძელდება",
+        "working": "მუშაობს",
+        "checking": "მოწმდება",
+        "asking": "თქვენს პასუხს ელოდება",
+        "paused": "შეჩერებულია",
+        "reached": "მიღწეულია",
+        "stopped": "დათმობილია"
+      },
+      "why": {
+        "day_limit": "ელოდება: 100 ნაბიჯი უკვე გაკეთდა თქვენი მიზნებისთვის ბოლო 24 საათში.",
+        "budget": "ელოდება: თქვენი ბიუჯეტი ამოწურულია. გაგრძელდება, როცა ისევ იქნება.",
+        "you": "თქვენ შეაჩერეთ იგი.",
+        "turns": "ყველა მისი ნაბიჯი ამოწურულია, და კიდევ რაღაც რჩება გასაკეთებელი.",
+        "needs_person": "მხოლოდ თქვენ შეგიძლიათ ახლა დახმარება. უპასუხეთ მის საუბარში, შემდეგ კი გააგრძელეთ.",
+        "failed": "ნაბიჯი ჩაიშალა. გახსენით საუბარი, რომ ნახოთ რატომ, შემდეგ კი გააგრძელეთ.",
+        "unchecked": "ბოლო ნაბიჯის შემოწმება ვერ მოხერხდა, ამიტომ Bragnan შეჩერდა იქ, ვიდრე ბრმად გაგრძელება.",
+        "role": "თქვენი როლი არ აძლევს Bragnan-ს თავისით მუშაობის უფლებას."
+      },
+      "pause": "პაუზა",
+      "resume": "გაგრძელება",
+      "more": "მიეცით 10 დამატებითი ნაბიჯი",
+      "stop": "დანებება",
+      "stopConfirm": "დათმობთ ამ მიზანს? რასაც Bragnan აკეთებს მისთვის, ჩერდება. უკვე გაკეთებული რჩება მის საუბარში.",
+      "lastInfo": "ხსნის Bragnan-ის უახლეს მოთხოვნას ამ მიზნისთვის.",
+      "resumeInfo": "Bragnan ამ მიზნისკენ შემდეგ ნაბიჯს იწყებს.",
+      "moreInfo": "მისი ყველა ნაბიჯი გამოყენებულია. ეს მას კიდევ 10 ნაბიჯს აძლევს, და თითოეული მოთხოვნასავით ჯდება.",
+      "cancel": "გაუქმება"
+    },
+    "asGoal": {
+      "title": "მიზანი",
+      "hint": "Bragnan თავისით აგრძელებს მიზნის მიღწევამდე, მაქსიმუმ 10 ნაბიჯით. ყოველი ნაბიჯი ერთი მოთხოვნის ფასია.",
+      "remove": "მხოლოდ ერთხელ პასუხი",
+      "private": "პირად საუბარს მიზანი არ აქვს: მისგან არაფერი ინახება.",
+      "role": "თქვენი როლი არ აძლევს Bragnan-ს თავისით მუშაობის უფლებას.",
+      "refused": {
+        "goal_under_way": "ამ საუბარს უკვე აქვს მიმდინარე მიზანი.",
+        "goals_full": "5 მიზანი უკვე მიმდინარეობს. დაელოდეთ ერთის დასრულებას, ან დათმეთ ერთი.",
+        "goal_private": "პირად საუბარს მიზანი არ აქვს: მისგან არაფერი ინახება.",
+        "contains_secret": "საიდუმლოს ჰგავს: შეინახეთ იგი სეიფში."
+      }
     },
     "dislike": {
       "label": "ამ პასუხის არ მოწონება",
@@ -55843,6 +57028,18 @@
           "name": "სამსახურში",
           "about": "თქვენი დავალებები, ჩანაწერი, რაც გელოდებათ და თქვენი ავტომატიზაციები."
         }
+      },
+      "first": {
+        "label": "რა იხსნება პირველი",
+        "about": "რას ხედავთ, როცა Bragnan-ში შემოდიხართ, ბრაუზერსა და ტელეფონის აპში.",
+        "home": "მთავარი ეკრანი",
+        "homeHint": "სფერო, თქვენი მოთხოვნები და შეტყობინების ველი.",
+        "badge": "იხსნება პირველი",
+        "badgeInfo": "ამ გვერდს ხედავთ, როცა Bragnan-ში შემოდიხართ. მისი მენიუ მთავარ ეკრანს ისევ პირველ ადგილზე აყენებს.",
+        "do": "ჯერ ამ გვერდის გახსნა",
+        "doAbout": "თქვენ მას ხედავთ, როცა Bragnan-ში შემოდიხართ. მთავარი ეკრანი ერთი დაჭერით არის მისაწვდომი.",
+        "undo": "ჯერ მთავარი ეკრანის გახსნა",
+        "undoAbout": "ეს გვერდი აქ რჩება სხვებთან ერთად."
       },
       "kinds": {
         "answer": {
@@ -57945,6 +59142,11 @@
         "about": "Günü ve saati siz seçer, başlamadan önce onaylarsınız.",
         "message": "Bunu bir otomasyon yap, kendiliğinden gelsin. Bir gün ve saat öner."
       },
+      "goal": {
+        "action": "Bitene kadar devam et",
+        "about": "Bragnan adım adım kendi kendine devam eder ve bittiğinde size haber verir. Hedefi başlamadan önce onaylarsınız.",
+        "message": "Bunu bir hedef yap ve ulaşılana kadar kendi kendine devam et. Ulaşıldığının nasıl anlaşılacağını söyle."
+      },
       "urgent": {
         "said": "Aceleniz mi var? Bu istek diğerlerinin önüne geçebilir.",
         "action": "Öne geçsin",
@@ -57981,6 +59183,52 @@
       "quote": "Yanıtta: “{quote}”",
       "unavailable": "Bu yanıt verilmeden önce kontrol edilemedi.",
       "about": "Bragnan isteğinizi şöyle anladı. Bir taslak yazar, her maddeyle karşılaştırır ve uymayan kısımları düzeltir. Ardından zaten kontrol edilmiş tek bir yanıt görürsünüz. Bunu “Yanıtlamadan önce kontrol et” seçeneğiyle siz seçtiniz."
+    },
+    "goals": {
+      "one": "Bu yanıtın hedefi",
+      "turn": "{turns} adımdan {turn}. adım",
+      "last": "Son adımı",
+      "states": {
+        "waiting": "Devam ediyor",
+        "working": "Çalışıyor",
+        "checking": "Kontrol ediliyor",
+        "asking": "Yanıtınızı bekliyor",
+        "paused": "Beklemede",
+        "reached": "Ulaşıldı",
+        "stopped": "Vazgeçildi"
+      },
+      "why": {
+        "day_limit": "Bekliyor: Son 24 saatte hedefleriniz için 100 adım zaten yapıldı.",
+        "budget": "Bekliyor: Bütçeniz tükendi. Tekrar bütçe olduğunda devam eder.",
+        "you": "Siz beklemeye aldınız.",
+        "turns": "Tüm adımları kullanıldı ve yapılacak bir şey kaldı.",
+        "needs_person": "Şimdi yalnızca siz yardımcı olabilirsiniz. Konuşmasında yanıtlayın ve devam etmesine izin verin.",
+        "failed": "Bir adım başarısız oldu. Nedenini görmek için konuşmayı açın ve devam etmesine izin verin.",
+        "unchecked": "Son adım kontrol edilemedi, bu nedenle Bragnan körü körüne devam etmek yerine orada durdu.",
+        "role": "Rolünüz, Bragnan'ın kendi kendine çalışmasına izin vermiyor."
+      },
+      "pause": "Duraklat",
+      "resume": "Devam et",
+      "more": "10 adım daha ver",
+      "stop": "Vazgeç",
+      "stopConfirm": "Bu hedeften vazgeçilsin mi? Bragnan'ın bu hedef için yaptığı çalışma durur. Şu ana kadar yapılanlar konuşmada kalır.",
+      "lastInfo": "Bragnan'ın bu hedef için yaptığı en son isteği açar.",
+      "resumeInfo": "Bragnan bu hedefe doğru bir sonraki tura başlar.",
+      "moreInfo": "Tüm turları kullanıldı. Bu ona 10 tur daha verir ve her biri bir istek gibi ücretlendirilir.",
+      "cancel": "İptal"
+    },
+    "asGoal": {
+      "title": "Hedef",
+      "hint": "Bragnan, hedefe ulaşılana kadar kendi kendine devam eder, en fazla 10 adım. Her adım bir istek kadar tutar.",
+      "remove": "Yalnızca bir kez yanıtla",
+      "private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
+      "role": "Rolünüz, Bragnan'ın kendi kendine çalışmasına izin vermiyor.",
+      "refused": {
+        "goal_under_way": "Bu konuşmanın zaten devam eden bir hedefi var.",
+        "goals_full": "Zaten 5 hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin.",
+        "goal_private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
+        "contains_secret": "Bir sır gibi görünüyor: bunu kasada saklayın."
+      }
     },
     "dislike": {
       "label": "Bu yanıtı beğenmiyorum",
@@ -58809,6 +60057,18 @@
           "name": "İşte",
           "about": "Görevleriniz, bir not, sizi bekleyenler ve otomasyonlarınız."
         }
+      },
+      "first": {
+        "label": "İlk açılan",
+        "about": "Bragnan'a geldiğinizde tarayıcıda ve telefon uygulamasında gördüğünüz şey.",
+        "home": "Ana ekran",
+        "homeHint": "Küre, istekleriniz ve mesaj kutusu.",
+        "badge": "İlk açılır",
+        "badgeInfo": "Bragnan'a geldiğinizde bu sayfayı görürsünüz. Menüsü ana ekranı yeniden ilk sıraya koyar.",
+        "do": "Bu sayfayı ilk açın",
+        "doAbout": "Bragnan'a geldiğinizde bunu görürsünüz. Ana ekran bir tuş uzağınızda kalır.",
+        "undo": "Ana ekranı ilk açın",
+        "undoAbout": "Bu sayfa diğerleriyle birlikte burada kalır."
       },
       "kinds": {
         "answer": {
@@ -60911,6 +62171,11 @@
         "about": "Вы выбираете день и время и даёте согласие до начала.",
         "message": "Сделай из этого автоматизацию, чтобы это приходило само. Предложи день и время."
       },
+      "goal": {
+        "action": "Довести до конца",
+        "about": "Bragnan сам продолжает шаг за шагом и сообщит, когда всё будет готово. Вы утверждаете цель до начала.",
+        "message": "Сделай это целью и продолжай самостоятельно, пока она не достигнута. Скажи, как понять, что она достигнута."
+      },
       "urgent": {
         "said": "Спешите? Этот запрос может пройти раньше остальных.",
         "action": "Пропустить его вперёд",
@@ -60947,6 +62212,52 @@
       "quote": "В ответе: «{quote}»",
       "unavailable": "Этот ответ не удалось проверить перед выдачей.",
       "about": "Вот что Bragnan понял из вашего запроса. Он пишет черновик, сверяет его с каждым пунктом и исправляет то, что не подходит. Затем вы видите один ответ, уже проверенный. Вы выбрали это с помощью «Проверять перед ответом»."
+    },
+    "goals": {
+      "one": "Цель этого ответа",
+      "turn": "Шаг {turn} из {turns}",
+      "last": "Последний шаг",
+      "states": {
+        "waiting": "Выполняется",
+        "working": "В работе",
+        "checking": "Проверяется",
+        "asking": "Требуется ваш ответ",
+        "paused": "Приостановлена",
+        "reached": "Достигнута",
+        "stopped": "Отменена"
+      },
+      "why": {
+        "day_limit": "Ожидание: за последние 24 часа для ваших целей уже выполнено 100 шагов.",
+        "budget": "Ожидание: ваш бюджет исчерпан. Работа продолжится, когда появится новый.",
+        "you": "Вы поставили её на паузу.",
+        "turns": "Все шаги использованы, но осталось что-то сделать.",
+        "needs_person": "Теперь помочь можете только вы. Ответьте в разговоре, затем позвольте продолжить.",
+        "failed": "Шаг не удался. Откройте разговор, чтобы узнать причину, затем позвольте продолжить.",
+        "unchecked": "Последний шаг не удалось проверить, поэтому Bragnan остановился, чтобы не действовать вслепую.",
+        "role": "Ваша роль не позволяет Bragnan работать самостоятельно."
+      },
+      "pause": "Приостановить",
+      "resume": "Продолжить",
+      "more": "Дать ещё 10 шагов",
+      "stop": "Отказаться",
+      "stopConfirm": "Отказаться от этой цели? То, что Bragnan делает для неё, прекратится. Уже сделанное останется в разговоре.",
+      "lastInfo": "Открывает самый последний запрос, который Bragnan сделал для этой цели.",
+      "resumeInfo": "Bragnan начинает следующий ход к этой цели.",
+      "moreInfo": "Все его ходы использованы. Это даёт ему ещё 10, и каждый стоит как запрос.",
+      "cancel": "Отмена"
+    },
+    "asGoal": {
+      "title": "Цель",
+      "hint": "Bragnan сам продолжает работу, пока цель не достигнута, не более 10 шагов. Каждый шаг стоит как обычный запрос.",
+      "remove": "Ответить только один раз",
+      "private": "У приватной беседы нет цели: из неё ничего не сохраняется.",
+      "role": "Ваша роль не позволяет Bragnan работать самостоятельно.",
+      "refused": {
+        "goal_under_way": "В этой беседе уже есть цель в работе.",
+        "goals_full": "Уже выполняется 5 целей. Дождитесь завершения одной или откажитесь от одной.",
+        "goal_private": "У приватной беседы нет цели: из неё ничего не сохраняется.",
+        "contains_secret": "Похоже на секрет: сохраните его в хранилище."
+      }
     },
     "dislike": {
       "label": "Мне не нравится этот ответ",
@@ -61775,6 +63086,18 @@
           "name": "На работе",
           "about": "Ваши задачи, заметка, то, что вас ждёт, и ваши автоматизации."
         }
+      },
+      "first": {
+        "label": "Что открывается первым",
+        "about": "Что вы видите, когда заходите в Bragnan, в браузере и в мобильном приложении.",
+        "home": "Главный экран",
+        "homeHint": "Сфера, ваши запросы и поле для сообщений.",
+        "badge": "Открывается первым",
+        "badgeInfo": "Вы видите эту страницу, когда заходите в Bragnan. В её меню можно снова сделать первым главный экран.",
+        "do": "Открывать эту страницу первой",
+        "doAbout": "Вы видите её, когда заходите в Bragnan. Главный экран по-прежнему открывается одним нажатием.",
+        "undo": "Открывать главный экран первым",
+        "undoAbout": "Эта страница остаётся здесь вместе с остальными."
       },
       "kinds": {
         "answer": {
@@ -63877,6 +65200,11 @@
         "about": "Ви обираєте день і час та даєте згоду до початку.",
         "message": "Зроби з цього автоматизацію, щоб це надходило саме. Запропонуй день і час."
       },
+      "goal": {
+        "action": "Довести до кінця",
+        "about": "Bragnan сам продовжує крок за кроком і повідомить, коли все буде готово. Ви погоджуєте ціль до початку.",
+        "message": "Зроби це ціллю й продовжуй самостійно, доки її не досягнуто. Скажи, як зрозуміти, що її досягнуто."
+      },
       "urgent": {
         "said": "Поспішаєте? Цей запит може пройти раніше за інші.",
         "action": "Пропустити його вперед",
@@ -63913,6 +65241,52 @@
       "quote": "У відповіді: «{quote}»",
       "unavailable": "Цю відповідь не вдалося перевірити перед тим, як її надали.",
       "about": "Ось що Bragnan зрозумів із вашого запиту. Він пише чернетку, порівнює її з кожним пунктом і виправляє те, що не підходить. Потім ви бачите одну вже перевірену відповідь. Ви обрали це за допомогою «Перевіряти перед відповіддю»."
+    },
+    "goals": {
+      "one": "Мета цієї відповіді",
+      "turn": "Крок {turn} з {turns}",
+      "last": "Останній крок",
+      "states": {
+        "waiting": "Продовжується",
+        "working": "У роботі",
+        "checking": "Перевіряється",
+        "asking": "Потребує вашої відповіді",
+        "paused": "На паузі",
+        "reached": "Досягнуто",
+        "stopped": "Відмовлено"
+      },
+      "why": {
+        "day_limit": "Очікує: за останні 24 години для ваших цілей уже зроблено 100 кроків.",
+        "budget": "Очікує: ваш бюджет вичерпано. Продовжить, коли з’являться кошти.",
+        "you": "Ви поставили її на паузу.",
+        "turns": "Усі кроки використано, але щось залишилося зробити.",
+        "needs_person": "Тепер допомогти можете лише ви. Дайте відповідь у розмові, а потім дозвольте продовжити.",
+        "failed": "Крок не вдався. Відкрийте розмову, щоб побачити причину, а потім дозвольте продовжити.",
+        "unchecked": "Останній крок не вдалося перевірити, тому Bragnan зупинився, а не продовжував наосліп.",
+        "role": "Ваша роль не дозволяє Bragnan працювати самостійно."
+      },
+      "pause": "Призупинити",
+      "resume": "Продовжити",
+      "more": "Дати ще 10 кроків",
+      "stop": "Відмовитися",
+      "stopConfirm": "Відмовитися від цієї мети? Те, що Bragnan робить для неї, припиниться. Уже зроблене залишиться в розмові.",
+      "lastInfo": "Відкриває найновіший запит, який Bragnan зробив для цієї цілі.",
+      "resumeInfo": "Bragnan починає наступний крок до цієї цілі.",
+      "moreInfo": "Усі його кроки використано. Це дає йому ще 10 кроків, і кожен коштує як запит.",
+      "cancel": "Скасувати"
+    },
+    "asGoal": {
+      "title": "Ціль",
+      "hint": "Bragnan сам продовжує роботу, доки її не досягнуто, щонайбільше 10 кроків. Кожен крок коштує як звичайний запит.",
+      "remove": "Відповісти лише раз",
+      "private": "Приватна розмова не має цілі: з неї нічого не зберігається.",
+      "role": "Ваша роль не дозволяє Bragnan працювати самостійно.",
+      "refused": {
+        "goal_under_way": "У цій розмові вже є ціль у роботі.",
+        "goals_full": "5 цілей уже в роботі. Зачекайте, поки одна завершиться, або відмовтеся від однієї.",
+        "goal_private": "Приватна розмова не має цілі: з неї нічого не зберігається.",
+        "contains_secret": "Схоже на секрет: зберігайте його в сховищі."
+      }
     },
     "dislike": {
       "label": "Мені не подобається ця відповідь",
@@ -64741,6 +66115,18 @@
           "name": "На роботі",
           "about": "Ваші завдання, нотатка, те, що на вас чекає, і ваші автоматизації."
         }
+      },
+      "first": {
+        "label": "Що відкривається першим",
+        "about": "Що ви бачите, коли заходите до Bragnan, у браузері та в мобільному застосунку.",
+        "home": "Головний екран",
+        "homeHint": "Сфера, ваші запити та поле для повідомлень.",
+        "badge": "Відкривається першим",
+        "badgeInfo": "Ви бачите цю сторінку, коли заходите до Bragnan. Її меню знову ставить головний екран першим.",
+        "do": "Відкривати цю сторінку першою",
+        "doAbout": "Ви бачите її, коли заходите до Bragnan. Головний екран залишається за одне натискання.",
+        "undo": "Відкривати головний екран першим",
+        "undoAbout": "Ця сторінка залишається тут разом з іншими."
       },
       "kinds": {
         "answer": {

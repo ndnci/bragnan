@@ -74,7 +74,8 @@ Some services charge for their API or limit it: X does. Their own page says how 
 
 Some APIs want more than one key: one for you, one for your application. Under **More options**, **Fixed headers** are
 sent with every call. Type `@` where the value goes, or press the key, and choose an item of your vault. What you type
-before it is kept: `Token @` sends the word `Token`, a space, then the value.
+before it is kept: `Token @` sends the word `Token`, a space, then the value. An item with
+[fields you added](features.md#the-vault) offers each of them, so both keys can live in one item.
 
 Bragnan keeps which item it is, never what it holds. The value is read in your vault for each call, sent to this API only,
 removed from what the API answers, and never shown to your assistant. A change made in the vault is enough. Your assistant

@@ -2259,7 +2259,10 @@
       "not_of_the_space": "Kies bestanden van deze ruimte: alle leden moeten ze kunnen openen.",
       "not_here": "Een gedeelde ruimte heeft geen eigen model.",
       "sign_in": "Deze dienst wil dat je op zijn eigen pagina inlogt voordat je assistent hem kan gebruiken.",
-      "authorize_url": "Voer het adres van de inlogpagina in (https://)."
+      "authorize_url": "Voer het adres van de inlogpagina in (https://).",
+      "goal_under_way": "Voor dit gesprek loopt al een doel.",
+      "goal_private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
+      "goals_full": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -3748,6 +3751,11 @@
       "action": "Controleren en corrigeren",
       "about": "Bragnan loopt het punt voor punt na. Langzamer, en het kost iets meer.",
       "message": "Loop je antwoord na aan de hand van alles wat ik heb gevraagd, en corrigeer wat niet past."
+    },
+    "goal": {
+      "action": "Doorgaan tot het klaar is",
+      "about": "Bragnan gaat zelfstandig door, beurt na beurt, en laat je weten wanneer het klaar is. Je keurt het doel goed voordat het begint.",
+      "message": "Maak hier een doel van en ga zelfstandig door tot het is bereikt. Zeg waaraan we zien dat het zover is."
     }
   },
   "together": {
@@ -6233,6 +6241,9 @@
     "editor": {
       "new": "Nieuw item",
       "edit": "Item bewerken",
+      "copy": "Nieuw item op basis van “{name}”",
+      "copyName": "{name} (kopie)",
+      "copyHelp": "Wat je leeg laat, wordt van het origineel overgenomen. Er wordt niets gemaakt totdat je opslaat.",
       "kind": "Type",
       "workspace": "Werkruimte",
       "workspaceHelp": "Items kunnen worden gedeeld met leden van hun werkruimte.",
@@ -6245,6 +6256,13 @@
       "cardHelp": "De assistent ziet deze kaart nooit: hij vult er een afrekenpagina mee en betaalt alleen wanneer je goedkeurt of een aankoopregel dit toestaat. Een virtuele kaart met een bestedingslimiet, die veel banken aanbieden, is de veiligste keuze.",
       "codeDropping": "Schakel 'Verwijder de eenmalige code' uit om een nieuwe in te voeren."
     },
+    "extra": {
+      "title": "Andere velden",
+      "intro": "Alles wat verder bij dit item hoort, onder de naam die je eraan geeft: een clientgeheim, een klantnummer. De waarde is versleuteld; de naam is zichtbaar zonder het item te openen.",
+      "value": "Waarde",
+      "add": "Veld toevoegen",
+      "remove": "Dit veld verwijderen"
+    },
     "show": "Tonen",
     "hide": "Verbergen",
     "hidesSoon": "Wordt over {$secretSeconds} seconden opnieuw verborgen.",
@@ -6254,6 +6272,7 @@
     "copyFailed": "Je browser stond kopiëren niet toe. Toon de waarde en kopieer deze handmatig.",
     "empty": "Niets om te kopiëren.",
     "edit": "Bewerken",
+    "duplicate": "Dupliceren",
     "delete": "Verwijderen",
     "confirmDelete": "“{name}” verwijderen? Het kan niet worden hersteld.",
     "expired": "Dit item is verlopen: het kan niet meer worden gebruikt. Bewerk het om nieuwe waarden en een nieuwe datum in te stellen.",
@@ -6306,6 +6325,7 @@
         "copy": "gekopieerd",
         "totp": "eenmalige code",
         "edit": "bewerkt",
+        "duplicate": "gedupliceerd",
         "broker": "gebruikt door {tool}"
       },
       "agent": "Bragnan (voor {name})"
@@ -6329,6 +6349,8 @@
       "repeated": "Herhaald in het bestand",
       "hasCode": "Eenmalige code",
       "codeDropped": "Onleesbare codesleutel weggelaten",
+      "extraDropped": "Enkele eigen velden weggelaten",
+      "extraDroppedInfo": "Dit item heeft meer eigen velden dan de kluis bewaart, of een veld dat te lang is. Ze staan nog in je bestand.",
       "importButton": "{count, plural, one {Importeer # item} other {Importeer # items}}",
       "imported": "{count, plural, one {# item geïmporteerd} other {# items geïmporteerd}}",
       "exportTitle": "Exporteer je items",
@@ -7529,7 +7551,9 @@
     "stepPull": "Haal de afbeeldingen op en herstart:",
     "stepCheck": "Open Gezondheid en controleer of alles in orde is.",
     "rollbackSafe": "Teruggaan is veilig: stel BRAGNAN_VERSION={version} opnieuw in en herstart.",
-    "rollbackRestore": "Deze versie wijzigt de database permanent: om terug te gaan naar {version}, herstel de back-up die je hebt gemaakt (make restore) en start {version} opnieuw.",
+    "rollbackRestore": "Deze versie wijzigt de database permanent: {version} kan die daarna niet meer lezen. Om terug te gaan, herstel je de back-up van vóór de update samen met {version}.",
+    "goBack": "Teruggaan naar {version}",
+    "goBackInfo": "Zet de back-up van vóór de update terug, met de versie van toen. Wat sindsdien is gedaan, gaat verloren. Je leest wat er gebeurt voordat er iets begint.",
     "checkNowOff": "Zet eerst de controles aan.",
     "checksLabel": "Zoek naar nieuwe versies",
     "checksHelp": "Elke zes uur leest Bragnan de ondertekende lijst van releases.",
@@ -11343,7 +11367,9 @@
         "lost": "Wat sindsdien is gedaan, is er niet meer.",
         "first": "Wat er nu is, wordt eerst geback-upt. Die back-up komt bovenaan deze lijst.",
         "stops": "Bragnan stopt terwijl het wordt hersteld: een paar minuten, langer met veel bestanden. Je moet je misschien opnieuw aanmelden.",
-        "fails": "Als Bragnan er niet mee start, komt alles vanzelf terug zoals het nu is."
+        "fails": "Als Bragnan er niet mee start, komt alles vanzelf terug zoals het nu is.",
+        "withVersion": "Ook teruggaan naar Bragnan {version}",
+        "withVersionHelp": "Deze versie heeft de back-up gemaakt. Anders blijft Bragnan {current} staan en past die aan wat terugkomt."
       }
     },
     "antivirus": {
@@ -11393,6 +11419,7 @@
       "restore": "Teruggaan naar de back-up van {date}",
       "restoring": {
         "verifying": "Controleren of de back-up compleet is",
+        "downloading": "De versie downloaden die de back-up heeft gemaakt",
         "going_back": "Bragnan is er niet mee gestart: wat er eerder was, komt terug"
       },
       "busy": "“{job}” wordt uitgevoerd. Wacht tot het klaar is.",
@@ -17028,6 +17055,8 @@
     },
     "measure": "Telt nu de ruimte op die elk onderdeel inneemt. Dit kan even duren.",
     "vaultKeep": "De assistent had het hier geplaatst voor een aanmelding. Het blijft voorgoed in je kluis.",
+    "vaultAddField": "Voor wat in dit soort item geen plaats heeft, zoals een clientgeheim of een klantnummer. Jij kiest de naam, en Bragnan kan het gebruiken zonder het te zien.",
+    "vaultDuplicate": "Opent een nieuw item, ingevuld op basis van dit item. Je past aan wat anders is en slaat op. Het origineel blijft zoals het is.",
     "api": {
       "check": "Roept de service nu aan met de opgeslagen sleutel, om te zien of die nog antwoordt. Er verandert daar niets.",
       "read": "Opent alles wat de API zou mogen doen, zodat je het kunt controleren of corrigeren voordat je het accepteert.",
@@ -17093,6 +17122,13 @@
       "askOpen": "Toont dit gesprek op het startscherm, met alles wat Bragnan ervoor heeft gedaan."
     },
     "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul."
+  },
+  "asGoal": {
+    "title": "Doel",
+    "hint": "Bragnan gaat zelfstandig door tot het is bereikt, in hoogstens {$goalTurns} beurten. Elke beurt kost evenveel als een verzoek.",
+    "remove": "Maar één keer antwoorden",
+    "private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
+    "role": "Jouw rol staat niet toe dat Bragnan zelfstandig werkt."
   },
   "selfCheck": {
     "title": "Controleren voordat het antwoordt",
@@ -17540,6 +17576,18 @@
       "notYet": "Er is nog geen bankrekening verbonden.",
       "connect": "Een bank verbinden",
       "unknown": "Onbekend"
+    },
+    "first": {
+      "label": "Wat als eerste opent",
+      "about": "Wat je ziet wanneer je naar Bragnan komt, in een browser en in de telefoonapp.",
+      "home": "Het startscherm",
+      "homeHint": "De bol, je verzoeken en het berichtvak.",
+      "badge": "Opent als eerste",
+      "badgeInfo": "Je ziet deze pagina wanneer je naar Bragnan komt. Het menu zet het startscherm weer vooraan.",
+      "do": "Deze pagina als eerste openen",
+      "doAbout": "Je ziet hem wanneer je naar Bragnan komt. Het startscherm blijft één tik verwijderd.",
+      "undo": "Het startscherm als eerste openen",
+      "undoAbout": "Deze pagina blijft hier bij de andere pagina's."
     }
   },
   "signInProtection": {

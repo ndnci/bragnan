@@ -493,6 +493,11 @@ function PreviewTable({
                       {t("codeDropped")}
                     </InfoBadge>
                   )}
+                  {i.notes.includes("extra_dropped") && (
+                    <InfoBadge info={t("extraDroppedInfo")} size="xs" color="yellow" variant="light">
+                      {t("extraDropped")}
+                    </InfoBadge>
+                  )}
                 </span>
               </Table.Td>
             </Table.Tr>

@@ -118,11 +118,7 @@ pub async fn add_two_factor(
         .map(Zeroizing::new)
         .map_err(|_| Error::new(ErrorKind::Internal, "Could not save the key."))?;
     let mut checked = checked;
-    for v in checked.values_mut() {
-        if let Value::String(s) = v {
-            zeroize::Zeroize::zeroize(s);
-        }
-    }
+    checked.values_mut().for_each(crate::wipe);
     store::replace_fields(tx, env, scope, id, sealed).await?;
     sqlx::query(
         "UPDATE secrets SET metadata = metadata || '{\"two_factor\": true}'::jsonb WHERE id = $1

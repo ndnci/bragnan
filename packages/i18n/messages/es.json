@@ -2259,7 +2259,10 @@
       "not_of_the_space": "Elige archivos de este espacio: todos sus miembros deben poder abrirlos.",
       "not_here": "Un espacio compartido no tiene modelo propio.",
       "sign_in": "Este servicio te pide que inicies sesión en su página antes de que tu asistente pueda usarlo.",
-      "authorize_url": "Introduce la dirección de la página de inicio de sesión (https://)."
+      "authorize_url": "Introduce la dirección de la página de inicio de sesión (https://).",
+      "goal_under_way": "Esta conversación ya tiene una meta en curso.",
+      "goal_private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
+      "goals_full": "Ya hay {$goalsOpen} metas en curso. Espera a que una termine, o abandona una."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -3748,6 +3751,11 @@
       "action": "Comprobarlo y corregirlo",
       "about": "Bragnan lo repasa punto por punto. Más lento, y cuesta un poco más.",
       "message": "Repasa tu respuesta frente a todo lo que pedí y corrige lo que no encaje."
+    },
+    "goal": {
+      "action": "Seguir hasta terminar",
+      "about": "Bragnan sigue por sí mismo, turno tras turno, y te avisa cuando termina. Apruebas la meta antes de que empiece.",
+      "message": "Conviértelo en una meta y sigue por tu cuenta hasta alcanzarla. Di cómo se sabrá que se ha alcanzado."
     }
   },
   "together": {
@@ -6233,6 +6241,9 @@
     "editor": {
       "new": "Nuevo elemento",
       "edit": "Editar elemento",
+      "copy": "Nuevo elemento a partir de «{name}»",
+      "copyName": "{name} (copia)",
+      "copyHelp": "Lo que dejes vacío se toma del original. No se crea nada hasta que guardes.",
       "kind": "Tipo",
       "workspace": "Espacio",
       "workspaceHelp": "Los elementos se pueden compartir con los miembros de su espacio.",
@@ -6245,6 +6256,13 @@
       "cardHelp": "El asistente nunca ve esta tarjeta: rellena un pago con ella y solo paga cuando tú lo apruebas o una regla de compra lo permite. Una tarjeta virtual con límite de gasto, que ofrecen muchos bancos, es la opción más segura.",
       "codeDropping": "Desmarca la eliminación del código de un solo uso para introducir otro."
     },
+    "extra": {
+      "title": "Otros campos",
+      "intro": "Todo lo demás que va con este elemento, con el nombre que le des: un secreto de cliente, un número de cliente. El valor se cifra; el nombre se ve sin abrir el elemento.",
+      "value": "Valor",
+      "add": "Añadir un campo",
+      "remove": "Quitar este campo"
+    },
     "show": "Mostrar",
     "hide": "Ocultar",
     "hidesSoon": "Se oculta de nuevo en {$secretSeconds} segundos.",
@@ -6254,6 +6272,7 @@
     "copyFailed": "Tu navegador no permitió copiar. Muestra el valor y cópialo a mano.",
     "empty": "Nada que copiar.",
     "edit": "Editar",
+    "duplicate": "Duplicar",
     "delete": "Eliminar",
     "confirmDelete": "¿Eliminar «{name}»? No se podrá recuperar.",
     "expired": "Este elemento ha caducado y ya no se puede usar. Edítalo para poner valores y una fecha nuevos.",
@@ -6306,6 +6325,7 @@
         "copy": "copiado",
         "totp": "código de un solo uso",
         "edit": "editado",
+        "duplicate": "duplicado",
         "broker": "usado por {tool}"
       },
       "agent": "Bragnan (para {name})"
@@ -6329,6 +6349,8 @@
       "repeated": "Repetido en el archivo",
       "hasCode": "Código de un solo uso",
       "codeDropped": "Clave de código ilegible omitida",
+      "extraDropped": "Algunos campos personalizados omitidos",
+      "extraDroppedInfo": "Este elemento tiene más campos personalizados de los que guarda la bóveda, o uno demasiado largo. Siguen en tu archivo.",
       "importButton": "{count, plural, one {Importar # elemento} other {Importar # elementos}}",
       "imported": "{count, plural, one {# elemento importado.} other {# elementos importados.}}",
       "exportTitle": "Exportar tus elementos",
@@ -7529,7 +7551,9 @@
     "stepPull": "Descarga las imágenes y reinicia:",
     "stepCheck": "Abre Salud y comprueba que todo está OK.",
     "rollbackSafe": "Volver atrás es seguro: vuelve a poner BRAGNAN_VERSION={version} y reinicia.",
-    "rollbackRestore": "Esta versión cambia la base de datos de forma definitiva: para volver a {version}, restaura la copia hecha antes (make restore) y vuelve a iniciar {version}.",
+    "rollbackRestore": "Esta versión cambia la base de datos de forma definitiva: {version} ya no puede leerla. Para volver atrás, restaura la copia hecha antes de la actualización junto con {version}.",
+    "goBack": "Volver a {version}",
+    "goBackInfo": "Restaura la copia hecha antes de la actualización, con la versión de entonces. Lo hecho desde entonces se pierde. Lees lo que va a pasar antes de que empiece nada.",
     "checkNowOff": "Activa primero la comprobación.",
     "checksLabel": "Buscar nuevas versiones",
     "checksHelp": "Cada seis horas, Bragnan lee la lista firmada de versiones.",
@@ -11343,7 +11367,9 @@
         "lost": "Lo que se hizo desde entonces ya no está.",
         "first": "Lo que hay ahora se respalda primero. Esa copia de seguridad estará al principio de esta lista.",
         "stops": "Bragnan se detiene mientras se restaura: unos minutos, más tiempo con muchos archivos. Es posible que tengas que iniciar sesión de nuevo.",
-        "fails": "Si Bragnan no se inicia con ella, todo vuelve por sí solo a como está ahora."
+        "fails": "Si Bragnan no se inicia con ella, todo vuelve por sí solo a como está ahora.",
+        "withVersion": "Volver también a Bragnan {version}",
+        "withVersionHelp": "Es la versión que hizo esta copia. Si no, se queda Bragnan {current} y adapta lo que vuelve."
       }
     },
     "antivirus": {
@@ -11393,6 +11419,7 @@
       "restore": "Volver a la copia de seguridad de {date}",
       "restoring": {
         "verifying": "Verificando que la copia de seguridad esté completa",
+        "downloading": "Descargando la versión que hizo la copia",
         "going_back": "Bragnan no se inició con ella: lo que había antes está volviendo"
       },
       "busy": "«{job}» está en ejecución. Espera hasta que termine.",
@@ -17028,6 +17055,8 @@
     },
     "measure": "Suma ahora el espacio ocupado por cada parte. Puede tardar un momento.",
     "vaultKeep": "El asistente lo había puesto aquí para un registro. Se queda en tu bóveda para siempre.",
+    "vaultAddField": "Para lo que este tipo de elemento no prevé, como un secreto de cliente o un número de cliente. Tú eliges el nombre y Bragnan puede usarlo sin verlo.",
+    "vaultDuplicate": "Abre un elemento nuevo relleno a partir de este. Cambias lo que sea distinto y guardas. El original se queda como está.",
     "api": {
       "check": "Llama al servicio ahora con la clave guardada, para ver que sigue respondiendo. Nada cambia allí.",
       "read": "Abre todo lo que se le permitiría hacer, para que lo revises o corrijas antes de aceptar.",
@@ -17093,6 +17122,13 @@
       "askOpen": "Muestra esta conversación en la pantalla de inicio, con todo lo que Bragnan hizo para ella."
     },
     "letSignIn": "Termina esta espera: el siguiente intento se acepta de inmediato. El conteo vuelve a empezar desde cero."
+  },
+  "asGoal": {
+    "title": "Meta",
+    "hint": "Bragnan sigue por sí mismo hasta alcanzarla, en {$goalTurns} turnos como máximo. Cada turno cuesta como una solicitud.",
+    "remove": "Responder una sola vez",
+    "private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
+    "role": "Tu rol no permite que Bragnan trabaje por sí mismo."
   },
   "selfCheck": {
     "title": "Comprobar antes de responder",
@@ -17540,6 +17576,18 @@
       "notYet": "Todavía no hay ninguna cuenta bancaria conectada.",
       "connect": "Conectar un banco",
       "unknown": "Desconocido"
+    },
+    "first": {
+      "label": "Qué se abre primero",
+      "about": "Lo que ves al entrar en Bragnan, en un navegador y en la app del teléfono.",
+      "home": "La pantalla de inicio",
+      "homeHint": "La esfera, tus solicitudes y el cuadro de mensajes.",
+      "badge": "Se abre primero",
+      "badgeInfo": "Ves esta página al entrar en Bragnan. Su menú vuelve a poner la pantalla de inicio en primer lugar.",
+      "do": "Abrir esta página primero",
+      "doAbout": "La ves al entrar en Bragnan. La pantalla de inicio sigue a una pulsación de distancia.",
+      "undo": "Abrir la pantalla de inicio primero",
+      "undoAbout": "Esta página se queda aquí con las demás."
     }
   },
   "signInProtection": {

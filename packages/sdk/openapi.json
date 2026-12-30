@@ -43827,6 +43827,13 @@
             "type": "string",
             "description": "What is written before its value, as it is."
           },
+          "field": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A field the person added to it (ADR-0273), by its id. Without one, its key or its password is sent."
+          },
           "item": {
             "type": "string",
             "format": "uuid",
@@ -51653,6 +51660,10 @@
             "format": "uuid",
             "description": "An earlier message of the person, by its request, asked again with this text (ADR-0199). It opens another version\nof the conversation: what was said before that message is known, what followed it is not, and the first version\nstays. Its conversation, its topic and its limits are kept, and its files unless others are attached. `409`\nwhile that request is not over."
           },
+          "goal": {
+            "type": "boolean",
+            "description": "The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is\nreached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,\n`contains_secret`. Refused with `feature_off` when an administrator turned goals off."
+          },
           "introduction": {
             "type": "boolean",
             "description": "The first conversation, for a person who does not know where to begin: the assistant asks a few short\nquestions, says what it understood, and saves it once they agree. What follows in the conversation is\npart of it. Without effect on a private request or a deep research."
@@ -51744,16 +51755,33 @@
         "type": "object",
         "required": [
           "kind",
-          "name",
-          "fields"
+          "name"
         ],
         "properties": {
+          "copy_of": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "An item of the caller to start from, of the same kind: what `fields` and `extra` leave out is taken from\nit, on the server. An empty string leaves a field out of the copy."
+          },
           "expires_at": {
             "type": [
               "string",
               "null"
             ],
             "format": "date-time"
+          },
+          "extra": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/VaultFieldInput"
+            },
+            "description": "Fields of the person's own, under the names they give them, in this order."
           },
           "fields": {
             "type": "object",
@@ -57027,6 +57055,13 @@
           "made_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The version of Bragnan that made it; unknown when it is encrypted, or when it was made by a build that no\nrelease has."
           }
         }
       },
@@ -66233,6 +66268,7 @@
           "hologram",
           "layout",
           "layout_phone",
+          "first_page",
           "accent",
           "sphere",
           "learning",
@@ -66328,6 +66364,10 @@
           "corrections_topics": {
             "type": "boolean",
             "description": "The requests they file under a topic themselves teach it."
+          },
+          "first_page": {
+            "type": "string",
+            "description": "The page that opens first (ADR-0260), by its id; empty for the home screen, also once that page is gone."
           },
           "go_on_alone": {
             "type": "integer",
@@ -69815,7 +69855,7 @@
               "string",
               "null"
             ],
-            "description": "What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate` or `check` under its answer, or `urgent`: their\nwords say that it cannot wait, and it could go before their other requests."
+            "description": "What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate`, `check` or `goal` under its answer, or `urgent`: their\nwords say that it cannot wait, and it could go before their other requests."
           },
           "attachments": {
             "type": [
@@ -71196,6 +71236,10 @@
                 "enum": [
                   "restore"
                 ]
+              },
+              "with_version": {
+                "type": "boolean",
+                "description": "With the version of Bragnan that made it, which a newer one replaced (ADR-0267)."
               }
             }
           },
@@ -78065,6 +78109,13 @@
               "null"
             ]
           },
+          "first_page": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The id of a page the person can open; empty for the home screen."
+          },
           "go_on_alone": {
             "type": [
               "integer",
@@ -78345,6 +78396,16 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "extra": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/VaultFieldInput"
+            },
+            "description": "Every field of the person's own, in this order: one that is not in the list is removed. Absent, they\nstay as they are."
           },
           "fields": {
             "type": [
@@ -78779,12 +78840,66 @@
           }
         }
       },
+      "VaultFieldInput": {
+        "type": "object",
+        "description": "A field to add to an item, or to keep in it.",
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The field as the item has it. Without one, the field is new."
+          },
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What it holds. Absent or empty, a field the item already has keeps its value."
+          }
+        }
+      },
+      "VaultFieldName": {
+        "type": "object",
+        "description": "A field the person added to an item (ADR-0273), as it shows in clear.",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stays the same when the field is renamed."
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      },
       "VaultFields": {
         "type": "object",
         "required": [
-          "fields"
+          "fields",
+          "extra"
         ],
         "properties": {
+          "extra": {
+            "type": "object",
+            "description": "What the fields of the person's own hold, by their id.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
           "fields": {
             "type": "object",
             "additionalProperties": {
@@ -78976,6 +79091,7 @@
           "kind",
           "name",
           "has_totp",
+          "extra",
           "pending",
           "tags",
           "managed",
@@ -79011,6 +79127,13 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "extra": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VaultFieldName"
+            },
+            "description": "The fields the person added, by name; what they hold comes with a reveal."
           },
           "has_totp": {
             "type": "boolean",

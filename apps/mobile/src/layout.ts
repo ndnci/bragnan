@@ -1,4 +1,5 @@
 /** How the home screen is arranged on this phone (ADR-0156): the person's choice for a phone, wherever they made it. */
+import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   layoutOf,
@@ -9,6 +10,7 @@ import {
   type OwnLayout,
 } from "@bragnan/client/layouts";
 import { unwrap, type Schemas } from "@bragnan/sdk";
+import { keepFirstPage, useChoices } from "@/phone";
 import { useApi, useApp } from "@/state";
 
 type Me = Schemas["MeDto"];
@@ -40,6 +42,31 @@ export function usePreferences() {
     onSettled: () => qc.invalidateQueries({ queryKey: key }),
   });
   return { me: me.data, said, save };
+}
+
+/** The page that opens first (ADR-0260), by its id; empty for the home screen. An older instance has no such choice. */
+export function useFirstPage() {
+  const { said, save } = usePreferences();
+  return {
+    first: said?.first_page ?? "",
+    /** The instance said what the person chose. */
+    known: !!said,
+    can: said?.first_page !== undefined,
+    failed: save.error,
+    choose: (first_page: string) => save.mutate({ first_page }),
+  };
+}
+
+/** Remembers on this phone whether a page opens first, for the next time the app opens. */
+export function useFirstPageKept() {
+  const { instance } = useApp();
+  const { first, known } = useFirstPage();
+  const kept = useChoices()?.firstPages;
+  const id = instance?.id;
+  const wrong = !!id && known && !!kept && kept.includes(id) !== !!first;
+  useEffect(() => {
+    if (wrong) void keepFirstPage(id, !!first);
+  }, [wrong, id, first]);
 }
 
 const NONE: readonly OwnLayout[] = [];
