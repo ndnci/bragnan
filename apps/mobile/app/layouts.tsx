@@ -1,12 +1,12 @@
 /** The arrangements of the home screen (ADR-0156): a drawing and a sentence for each, and the one in use marked. */
-import { StyleSheet, View } from "react-native";
-import { Stack } from "expo-router";
+import { Alert, StyleSheet, View } from "react-native";
+import { Stack, useRouter } from "expo-router";
 import { useTranslations } from "use-intl";
-import { PHONES, SAME } from "@bragnan/client/layouts";
-import { useLayout } from "@/layout";
+import { layoutFrom, madeOf, onPhone, ownChoice, PHONES, SAME, type Layout } from "@bragnan/client/layouts";
+import { useLayout, useOwnLayouts } from "@/layout";
 import { choose, useChoices } from "@/phone";
 import { useFailure } from "@/ui/failure";
-import { Button, Card, Label, Note, Notice, Row, Screen, Toggle } from "@/ui/kit";
+import { Actions, Button, Card, Label, Note, Notice, Row, Screen, Toggle } from "@/ui/kit";
 import { LayoutPicture, useScreenshots } from "@/ui/LayoutPicture";
 import { Segments } from "@/ui/Segments";
 import { mix, useTheme } from "@/ui/theme";
@@ -22,11 +22,20 @@ export default function Layouts() {
   const home = useLayout();
   const look = useChoices()?.layoutLook ?? "pictures";
   const { url } = useScreenshots();
+  const router = useRouter();
+  const { forget } = useOwnLayouts();
+  const nameOf = (l: Layout) => l.name ?? t(l.made ? "make.ofAdministrators" : `names.${l.id}`);
+  const failed = home.failed ?? forget.error;
+  const askForget = (id: string, name: string) =>
+    Alert.alert(t("sure.title", { name }), t("sure.what"), [
+      { text: tc("cancel"), style: "cancel" },
+      { text: t("sure.do"), style: "destructive", onPress: () => forget.mutate(id) },
+    ]);
   return (
     <Screen>
       <Stack.Screen options={{ title: t("label") }} />
       <Note>{own("about")}</Note>
-      {home.failed && <Notice tone="danger">{failure(home.failed, tc("error"))}</Notice>}
+      {failed && <Notice tone="danger">{failure(failed, tc("error"))}</Notice>}
       {url && (
         <Segments
           label={t("looks.label")}
@@ -38,21 +47,57 @@ export default function Layouts() {
           ]}
         />
       )}
+      {home.canMake && (
+        <Card>
+          <Label>{t("make.title")}</Label>
+          <Note>{t("make.about")}</Note>
+          <Actions>
+            <Button small label={t("make.title")} onPress={() => router.push("/layout-make")} />
+          </Actions>
+        </Card>
+      )}
+      {home.mine.map((one) => {
+        const layout = onPhone(layoutFrom(ownChoice(one), madeOf(one.settings), one.name));
+        const current = layout.id === home.layout.id;
+        const act = (label: string, onPress: () => void) => (
+          <Button
+            small
+            kind="plain"
+            label={label}
+            accessibilityLabel={`${label}: ${one.name}`}
+            onPress={onPress}
+          />
+        );
+        return (
+          <Card key={layout.id} style={current ? { borderColor: theme.accent, borderWidth: 2 } : undefined}>
+            <Head name={one.name} current={current} />
+            <View style={styles.body}>
+              <LayoutPicture layout={layout} width={112} name={one.name} />
+              <View style={styles.words}>
+                <Note>{t("make.ownHint")}</Note>
+                {!current && (
+                  <Button
+                    small
+                    label={t("choose")}
+                    accessibilityLabel={`${t("choose")}: ${one.name}`}
+                    onPress={() => home.choose(layout.id)}
+                  />
+                )}
+              </View>
+            </View>
+            <Actions>
+              {act(t("make.change"), () => router.push({ pathname: "/layout-make", params: { id: one.id } }))}
+              {act(t("make.copy"), () => router.push({ pathname: "/layout-make", params: { from: one.id } }))}
+              {act(t("make.delete"), () => askForget(one.id, one.name))}
+            </Actions>
+          </Card>
+        );
+      })}
       {PHONES.map((layout) => {
         const current = layout.id === home.layout.id;
         return (
           <Card key={layout.id} style={current ? { borderColor: theme.accent, borderWidth: 2 } : undefined}>
-            <View style={styles.head}>
-              <View style={styles.name}>
-                <Label>{t(`names.${layout.id}`)}</Label>
-              </View>
-              {current && (
-                <View style={[styles.badge, { backgroundColor: mix(theme.accent, theme.surface, 0.16) }]}>
-                  <Icon name="check" size={14} width={2.4} color={theme.accent} />
-                  <Text style={[styles.current, { color: theme.accent }]}>{t("current")}</Text>
-                </View>
-              )}
-            </View>
+            <Head name={t(`names.${layout.id}`)} current={current} />
             <View style={styles.body}>
               <LayoutPicture layout={layout} width={112} name={t(`names.${layout.id}`)} />
               <View style={styles.words}>
@@ -72,13 +117,34 @@ export default function Layouts() {
       })}
       {home.own && (
         <>
-          <Note>{t("sameAs", { name: t(`names.${home.followed.id}`) })}</Note>
+          <Note>{t("sameAs", { name: nameOf(home.followed) })}</Note>
           <Button kind="plain" label={t("follow")} onPress={() => home.choose(SAME)} />
         </>
       )}
-      <Option label={t("sphere")} help={own("sphereHelp")} on={home.sphere} onChange={home.showSphere} />
+      {/* One somebody made says it itself. */}
+      {!home.layout.made && (
+        <Option label={t("sphere")} help={own("sphereHelp")} on={home.sphere} onChange={home.showSphere} />
+      )}
       <Option label={t("preview")} help={own("previewHelp")} on={home.preview} onChange={home.showPreview} />
     </Screen>
+  );
+}
+
+function Head({ name, current }: { name: string; current: boolean }) {
+  const t = useTranslations("shared.layout");
+  const theme = useTheme();
+  return (
+    <View style={styles.head}>
+      <View style={styles.name}>
+        <Label>{name}</Label>
+      </View>
+      {current && (
+        <View style={[styles.badge, { backgroundColor: mix(theme.accent, theme.surface, 0.16) }]}>
+          <Icon name="check" size={14} width={2.4} color={theme.accent} />
+          <Text style={[styles.current, { color: theme.accent }]}>{t("current")}</Text>
+        </View>
+      )}
+    </View>
   );
 }
 

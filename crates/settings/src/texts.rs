@@ -65,6 +65,12 @@ pub fn value(locale: &str, unit: &'static Unit, field: &Field, value: &str) -> S
     match field.kind {
         Kind::Choice(_) => text(locale, unit.id, &format!("{}_{value}", field.name))
             .map_or_else(|| value.to_owned(), str::to_owned),
+        // One the administrators made has no name of its own.
+        Kind::Layout => {
+            let id = value.split(':').next().unwrap_or(value);
+            text(locale, unit.id, &format!("{}_{id}", field.name))
+                .map_or_else(|| value.to_owned(), str::to_owned)
+        }
         Kind::List => value.replace(',', ", "),
         _ => value.to_owned(),
     }

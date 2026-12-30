@@ -12,7 +12,7 @@ use axum::{
 };
 use bragnan_core::config::Config;
 use bragnan_core::config::RequestLimits;
-use bragnan_core::{Error, error::ErrorKind};
+use bragnan_core::{Error, error::ErrorKind, layouts};
 use bragnan_db::db_err;
 use bragnan_identity::session::AuthContext;
 use bragnan_settings::{Field, Group, Kind, Source, Stored, UNITS, Unit, Values};
@@ -127,6 +127,10 @@ fn field(state: &AppState, stored: &Stored, unit: &Unit, source: Source, f: &Fie
         Kind::Long => "long",
         Kind::Choice(of) => {
             choices = of.iter().map(|c| (*c).to_owned()).collect();
+            "choice"
+        }
+        Kind::Layout => {
+            choices = layouts::LAYOUTS.iter().map(|c| (*c).to_owned()).collect();
             "choice"
         }
         Kind::Number {

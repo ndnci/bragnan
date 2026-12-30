@@ -3,11 +3,13 @@ import { ColorSchemeScript, mantineHtmlProps } from "@mantine/core";
 import { direction, type Locale } from "@bragnan/i18n";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTimeZone } from "next-intl/server";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { BrowserFormats } from "@/components/BrowserFormats";
 import { DemoGate } from "@/components/demo/DemoGate";
 import { Hosts } from "@/components/Hosts";
 import { Texts } from "@/components/Texts";
+import { accentOf } from "@bragnan/client/accents";
+import { ACCENT_COOKIE, accentVars } from "@/lib/accentVars";
 import { earlyScript } from "@/lib/early";
 import { cursorPreloads, cursorImages, pointerScript } from "@/lib/pointer";
 import { Providers } from "./providers";
@@ -40,12 +42,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = (await getLocale()) as Locale;
   // Set by the proxy with the page's Content-Security-Policy (no proxy in the static demo).
   const nonce = demo ? undefined : ((await headers()).get("x-nonce") ?? undefined);
+  const accent = demo ? undefined : (await cookies()).get(ACCENT_COOKIE)?.value;
   return (
     <html
       lang={locale}
       dir={direction(locale)}
       {...mantineHtmlProps}
-      style={cursorImages(base) as React.CSSProperties}
+      style={{ ...cursorImages(base), ...accentVars(accentOf(accent)) } as React.CSSProperties}
     >
       <head>
         <ColorSchemeScript defaultColorScheme="auto" nonce={nonce} />
@@ -65,7 +68,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </NextIntlClientProvider>
           ) : (
             <Texts locale={locale} timeZone={await getTimeZone()}>
-              <Providers dir={direction(locale)}>
+              <Providers dir={direction(locale)} accent={accent}>
                 <Hosts />
                 {children}
               </Providers>

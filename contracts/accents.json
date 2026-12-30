@@ -1,0 +1,175 @@
+{
+  "about": "The colour of the interface (ADR-0258): buttons, links, what is chosen, the sphere and the threads between what it knows. Read by crates/core/src/accents.rs, the web app and the phone app. The first one is what an instance starts with. `shades`, from the palest to the darkest, are as light as those of the violet, one by one, so that every colour is as easy to read: the fourth is written on the dark theme, the eighth on the light one. `hue` and `chroma` turn the violet of the sphere into it (packages/presence/src/tint.ts): a hue of OKLCH, and how vivid it is next to the violet. What says a state (done, careful, failed) never changes.",
+  "accents": [
+    {
+      "id": "violet",
+      "hue": 285,
+      "chroma": 1,
+      "shades": [
+        "#f1efff",
+        "#e0dcff",
+        "#c9c2ff",
+        "#b9b1ff",
+        "#a196f5",
+        "#8b7de8",
+        "#7666d6",
+        "#5b4bbd",
+        "#4b3da0",
+        "#3c3082"
+      ]
+    },
+    {
+      "id": "blue",
+      "hue": 258,
+      "chroma": 1.0,
+      "shades": [
+        "#e9f1fe",
+        "#cee1ff",
+        "#a7cbff",
+        "#8ebcff",
+        "#6ba3f6",
+        "#4c8be9",
+        "#3075d6",
+        "#0b59bd",
+        "#0449a0",
+        "#033a82"
+      ]
+    },
+    {
+      "id": "sky",
+      "hue": 228,
+      "chroma": 0.85,
+      "shades": [
+        "#e4f3fa",
+        "#c4e4f4",
+        "#96d1ed",
+        "#74c4e7",
+        "#40add8",
+        "#0496c3",
+        "#0280a6",
+        "#066483",
+        "#00536e",
+        "#024258"
+      ]
+    },
+    {
+      "id": "teal",
+      "hue": 188,
+      "chroma": 0.8,
+      "shades": [
+        "#e4f4f2",
+        "#c3e7e2",
+        "#92d5ce",
+        "#6ec9c1",
+        "#33b3aa",
+        "#029c94",
+        "#0b847d",
+        "#076862",
+        "#015651",
+        "#044541"
+      ]
+    },
+    {
+      "id": "green",
+      "hue": 152,
+      "chroma": 0.9,
+      "shades": [
+        "#e7f4ea",
+        "#cae6d0",
+        "#a1d4ae",
+        "#85c897",
+        "#5db377",
+        "#339e5b",
+        "#078845",
+        "#046b35",
+        "#02592b",
+        "#024721"
+      ]
+    },
+    {
+      "id": "amber",
+      "hue": 78,
+      "chroma": 0.95,
+      "shades": [
+        "#f9efe2",
+        "#f1ddc0",
+        "#e7c38e",
+        "#e0b26b",
+        "#cf9835",
+        "#b88109",
+        "#9d6d07",
+        "#7c5503",
+        "#684600",
+        "#533800"
+      ]
+    },
+    {
+      "id": "orange",
+      "hue": 48,
+      "chroma": 1.05,
+      "shades": [
+        "#ffede5",
+        "#fed8c5",
+        "#fcba99",
+        "#f9a67a",
+        "#ed8750",
+        "#dd6a21",
+        "#c25602",
+        "#9a4303",
+        "#803703",
+        "#682b00"
+      ]
+    },
+    {
+      "id": "red",
+      "hue": 22,
+      "chroma": 1.1,
+      "shades": [
+        "#feedeb",
+        "#fed6d4",
+        "#feb7b3",
+        "#ffa09d",
+        "#f77d7c",
+        "#e75e60",
+        "#d34149",
+        "#b7182e",
+        "#9a0f23",
+        "#7d0a1b"
+      ]
+    },
+    {
+      "id": "pink",
+      "hue": 350,
+      "chroma": 1.1,
+      "shades": [
+        "#feecf4",
+        "#fed4e7",
+        "#fcb4d6",
+        "#f99eca",
+        "#ec7db5",
+        "#dc5fa1",
+        "#c7448c",
+        "#ab1f73",
+        "#901560",
+        "#750f4d"
+      ]
+    },
+    {
+      "id": "grey",
+      "hue": 275,
+      "chroma": 0.12,
+      "shades": [
+        "#f0f0f2",
+        "#dedfe4",
+        "#c7c8d0",
+        "#b7b9c3",
+        "#9fa1ad",
+        "#888b98",
+        "#727682",
+        "#595c69",
+        "#4a4c57",
+        "#3a3d46"
+      ]
+    }
+  ]
+}

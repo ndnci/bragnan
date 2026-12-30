@@ -7,14 +7,20 @@ import {
   FRAME,
   layoutOf,
   LAYOUTS,
+  MADE,
+  madeOf,
+  madeText,
   PHONE_FRAME,
   phoneLayoutOf,
+  phoneMade,
   PHONES,
   pictureOf,
   SAME,
   traitsOf,
   withSphere,
+  zonesOf,
   type Layout,
+  type Made,
 } from "./layouts";
 
 const layout = (id: string, flow: string, sphere: boolean): Layout => ({
@@ -34,7 +40,8 @@ describe("the arrangements of the home screen", () => {
     expect(layoutOf("instance", "presence-thread").id).toBe("presence-thread");
     expect(layoutOf("presence", "presence-thread").id).toBe("presence");
     expect(layoutOf(undefined, undefined).id).toBe("presence");
-    expect(layoutOf("from-a-later-version", "presence-thread").id).toBe("presence");
+    // One this app does not know, or that was deleted: as if none were chosen.
+    expect(layoutOf("from-a-later-version", "presence-thread").id).toBe("presence-thread");
   });
 
   it("on a phone, follows the wide screen until another one is chosen for it", () => {
@@ -116,6 +123,74 @@ describe("the arrangements of the home screen", () => {
     expect(Object.keys(phone.names)).toEqual(PHONES.map((l) => l.id));
     expect(Object.keys(phone.hints)).toEqual(PHONES.map((l) => l.id));
     expect(Object.keys(names)).toHaveLength(LAYOUTS.length);
+  });
+});
+
+describe("arrangements people make", () => {
+  const own = [{ id: "1", name: "Evening", settings: madeText({ list: "right", flow: "thread" }) }];
+  it("always writes the same settings the same way", () => {
+    expect(madeText({})).toMatch(/^flow=one,list=beside,sphere=above,/);
+    expect(madeText({ flow: "thread", fit: "whole" })).toBe(madeText({ flow: "thread" }));
+    expect(madeText({ answer: "side" })).toBe(madeText({ answer: "side", flow: "thread" }));
+    expect(madeText(madeOf("list=nowhere,flow=thread,later=yes"))).toBe(madeText({ flow: "thread" }));
+  });
+  it("puts on screen the one that was chosen, or the one of the instance once it is gone", () => {
+    const shown = layoutOf("own:1", "classic", own);
+    expect(shown).toMatchObject({
+      name: "Evening",
+      flow: "thread",
+      list: "column",
+      split: "none",
+      sphere: true,
+    });
+    expect(layoutOf("own:2", "classic", own).id).toBe("classic");
+    expect(layoutOf("instance", `made:${own[0]!.settings}`).made).toEqual(shown.made);
+    // The sphere is as it says, whatever was said of the others.
+    expect([withSphere(shown, "off"), withSphere(layoutOf("instance", "made:sphere=none"), "on")]).toEqual([
+      true,
+      false,
+    ]);
+  });
+  it("keeps on a phone what means something there", () => {
+    const wide = layoutOf("instance", "made:sphere=side,width=full,text=large,list=left");
+    const small = phoneLayoutOf(SAME, wide);
+    expect(small).toMatchObject({ list: "button", split: "none" });
+    expect(small.made).toMatchObject({ sphere: "above", width: "usual", text: "large", list: "beside" });
+    expect(phoneLayoutOf("own:1", wide, own).name).toBe("Evening");
+    expect(phoneLayoutOf("focus", wide).id).toBe("focus");
+  });
+  it("draws every one inside its frame, with nothing over the message box", () => {
+    const some = MADE.filter(({ id }) => !["colour", "sky", "text", "density", "swipe"].includes(id));
+    let all: Made[] = [{}];
+    for (const { id, values } of some) all = all.flatMap((m) => values.map((v) => ({ ...m, [id]: v })));
+    for (const made of new Set(all.map(madeText)))
+      for (const phone of [false, true])
+        for (const rest of [false, true]) {
+          const { width, height } = phone ? PHONE_FRAME : FRAME;
+          const zones = zonesOf(phone ? phoneMade(madeOf(made)) : madeOf(made), { phone, rest });
+          const [, top] = zones.find((z) => z.kind === "box")!.at as [number, number];
+          for (const { kind, at } of zones) {
+            const [x, y, w, h] = at as [number, number, number, number];
+            const what = `${made} ${kind} ${phone ? "phone" : "wide"} ${rest ? "rest" : "talk"}`;
+            expect(Math.min(x, y, w, h), what).toBeGreaterThanOrEqual(0);
+            expect(x + w, what).toBeLessThanOrEqual(width + 0.1);
+            expect(y + h, what).toBeLessThanOrEqual(height + 0.1);
+            if (
+              ["question", "greeting"].includes(kind) ||
+              (kind === "answer" && !made.includes("answer=side"))
+            )
+              expect(y + h, what).toBeLessThanOrEqual(top);
+          }
+        }
+  });
+  it("has words for every setting and every value", () => {
+    const { settings, values, sample } = en.settings.layout.make;
+    for (const { id, values: all } of MADE) {
+      expect(settings).toHaveProperty([id, "label"]);
+      expect(settings).toHaveProperty([id, "help"]);
+      if (id !== "colour") expect(Object.keys((values as Record<string, object>)[id]!)).toEqual(all);
+    }
+    expect(Object.keys(sample).length).toBeGreaterThan(5);
   });
 });
 

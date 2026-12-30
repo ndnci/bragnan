@@ -7,6 +7,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::avatar::Avatar;
+use crate::home_layouts::{self, HomeLayout};
 use crate::name::PersonName;
 use crate::preferences::{Preferences, PreferencesUpdate};
 use crate::roles::MyRole;
@@ -19,6 +20,8 @@ pub struct Me {
     pub role: MyRole,
     pub agent: Option<AgentInfo>,
     pub workspaces: Vec<WorkspaceInfo>,
+    /// The arrangements of the home screen they made.
+    pub layouts: Vec<HomeLayout>,
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
@@ -113,8 +116,10 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
     .await
     .map_err(db_err)?;
     let role = crate::roles::mine(&mut tx).await?;
+    let layouts = home_layouts::list(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Me {
+        layouts,
         user,
         role,
         agent,
@@ -161,6 +166,10 @@ pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error
     u.preferences.as_ref().map(PreferencesUpdate::check).transpose()?;
 
     let mut tx = db.scoped(scope).await?;
+    if let Some(p) = &u.preferences {
+        home_layouts::chosen(&mut tx, "layout", p.layout.as_deref()).await?;
+        home_layouts::chosen(&mut tx, "layout_phone", p.layout_phone.as_deref()).await?;
+    }
     sqlx::query(
         r#"UPDATE users SET first_name = coalesce($1, first_name), last_name = coalesce($7, last_name),
                 locale = coalesce($2, locale),

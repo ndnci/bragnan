@@ -76,6 +76,7 @@ uniform vec4 uMajor;  // rgb + alpha
 uniform vec4 uHigh;   // rgb + alpha
 uniform vec4 uRim;    // rgb + alpha
 uniform vec3 uDotHsl; // saturation, base lightness, lightness range
+uniform float uDotHue; // degrees
 uniform vec3 uState;
 uniform float uFlash;  // a message has just arrived
 uniform float uVeil;   // a private request: smoked glass around its icon
@@ -152,7 +153,7 @@ void main() {
   float px = max(fwidth(dd), 1e-4);
   float radius = (0.0012 + 0.0032 * shade);
   float dotCov = 1.0 - smoothstep(radius - px * 0.5, radius + px * 0.75, dd);
-  float hue = (250.0 + 18.0 * sin(seed.y * 3.0 + t) + 18.0 * cos(seed.x * 3.0)) / 360.0;
+  float hue = (uDotHue + 18.0 * sin(seed.y * 3.0 + t) + 18.0 * cos(seed.x * 3.0)) / 360.0;
   vec3 dotCol = hsl2rgb(vec3(hue, uDotHsl.x, uDotHsl.y + uDotHsl.z * min(shade, 1.0)));
   dotCol = mix(dotCol, uState, uStateMix * 0.6);
   col = mix(col, dotCol, dotCov * clamp(0.15 + 0.62 * shade, 0.0, 1.0) * open);

@@ -9,14 +9,18 @@ import { usePhone } from "@/lib/screen";
 import { useUi } from "@/lib/store";
 import { LayoutPicture } from "./LayoutPicture";
 import type { Screen } from "./LayoutsWindow";
+import { useLayoutName } from "./names";
 
 const LayoutsWindow = dynamic(() => import("./LayoutsWindow"));
 
 const VIEWS: Record<Screen, string> = { wide: "layouts", phone: "layouts-phone" };
+/** Where one's own are made. */
+const MAKING = "layouts-make";
 
 /** My Bragnan → Profile → Home screen: how the home screen is arranged on this account's browsers, and choosing another. */
 export function HomeLayout() {
   const t = useTranslations("settings.layout");
+  const nameOf = useLayoutName();
   const wide = useWideLayout().layout;
   const small = usePhoneLayout().layout;
   const onPhone = usePhone();
@@ -25,9 +29,12 @@ export function HomeLayout() {
   // In the setup assistant the panel is not the one of the address: the window opens over it.
   const [here, setHere] = useState<Screen | null>(null);
   const inPanel = route.panel === "account" && route.section === "home";
+  const view = inPanel ? route.view : undefined;
+  const making = view === MAKING;
   const screen =
     here ??
-    (inPanel ? ((Object.keys(VIEWS) as Screen[]).find((s) => VIEWS[s] === route.view) ?? null) : null);
+    (Object.keys(VIEWS) as Screen[]).find((s) => VIEWS[s] === view) ??
+    (making ? (onPhone ? "phone" : "wide") : null);
   const open = (screen: Screen, replace = false) =>
     inPanel ? go({ panel: "account", section: "home", view: VIEWS[screen] }, { replace }) : setHere(screen);
   const close = () => {
@@ -35,8 +42,8 @@ export function HomeLayout() {
     if (inPanel) go({ panel: "account", section: "home" }, { replace: true });
   };
   const shown = [
-    { screen: "wide", layout: wide, name: t(`names.${wide.id}`) },
-    { screen: "phone", layout: small, name: t(`phone.names.${small.id}`) },
+    { screen: "wide", layout: wide, name: nameOf(wide) },
+    { screen: "phone", layout: small, name: nameOf(small, true) },
   ] as const;
   return (
     <div className="mb-4 flex flex-col gap-2.5" data-testid="home-layout">
@@ -71,6 +78,16 @@ export function HomeLayout() {
         opened={screen !== null}
         screen={screen ?? (onPhone ? "phone" : "wide")}
         onScreen={(s) => open(s, true)}
+        making={making}
+        onMaking={
+          inPanel
+            ? (on, screen) =>
+                go(
+                  { panel: "account", section: "home", view: on ? MAKING : VIEWS[screen] },
+                  { replace: true },
+                )
+            : undefined
+        }
         onClose={close}
       />
     </div>

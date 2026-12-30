@@ -4,7 +4,16 @@ import Svg, { Circle, Rect } from "react-native-svg";
 import { PHONE_FRAME, type Layout, type Zone } from "@bragnan/client/layouts";
 import { mix, useTheme } from "./theme";
 
-export function LayoutSketch({ layout, width }: { layout: Layout; width: number }) {
+export function LayoutSketch({
+  layout,
+  width,
+  accent,
+}: {
+  layout: Layout;
+  width: number;
+  /** The colour of its own, when it has one. */
+  accent?: string;
+}) {
   const theme = useTheme();
   const height = (width * PHONE_FRAME.height) / PHONE_FRAME.width;
   return (
@@ -18,23 +27,21 @@ export function LayoutSketch({ layout, width }: { layout: Layout; width: number 
     >
       <Svg width="100%" height="100%" viewBox={`0 0 ${PHONE_FRAME.width} ${PHONE_FRAME.height}`}>
         {layout.zones.map((zone, i) => (
-          <Drawn key={i} {...zone} />
+          <Drawn key={i} {...zone} accent={accent ?? theme.accent} />
         ))}
       </Svg>
     </View>
   );
 }
 
-function Drawn({ kind, at }: Zone) {
+function Drawn({ kind, at, accent }: Zone & { accent: string }) {
   const theme = useTheme();
   const [x = 0, y = 0, width = 0, height = 0] = at;
   if (kind === "sphere")
-    return (
-      <Circle cx={x + width / 2} cy={y + height / 2} r={Math.min(width, height) / 2} fill={theme.accent} />
-    );
+    return <Circle cx={x + width / 2} cy={y + height / 2} r={Math.min(width, height) / 2} fill={accent} />;
   const fill =
     kind === "question"
-      ? mix(theme.accent, theme.bg, 0.55)
+      ? mix(accent, theme.bg, 0.55)
       : kind === "answer" || kind === "box"
         ? mix(theme.muted, theme.bg, 0.16)
         : mix(theme.muted, theme.bg, 0.35);

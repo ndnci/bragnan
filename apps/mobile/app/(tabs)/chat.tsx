@@ -180,10 +180,10 @@ export default function Chat() {
   const locale = useLocale();
   const api = useApi();
   const { session, instance, streaming, demo } = useApp();
-  const { layout, sphere, preview } = useLayout();
+  const { layout, made, sphere, preview } = useLayout();
   const threaded = layout.flow === "thread";
   /** One answer per screen: the others are a swipe away. */
-  const paged = layout.id === "focus";
+  const paged = layout.flow === "one" && made.swipe === "yes";
   const [turns, setTurns] = useState<Turn[]>([]);
   /** The one on screen where there is one per screen; null: the last. */
   const [page, setPage] = useState<string | null>(null);
@@ -810,7 +810,7 @@ export default function Chat() {
   const screen = { width: window.width, height: room || window.height * 0.8, top: under, composer: 0 };
   // From its first words the answer needs the screen: the sphere is a small one, on the line of what it says.
   // Where the conversation is read as such, it is so from the first question.
-  const small = threaded || paged || !sphere;
+  const small = threaded || paged || !sphere || made.sphere === "small";
   const reading = !!last?.view.text || (small && turns.length > 0);
   const action = useProjected(last?.view, preview && sphere && !reading && !isTight(screen), projection);
   /** The way out of the demo: the sphere is beside it once they talk, under it at rest and with a hologram. */
@@ -881,6 +881,7 @@ export default function Chat() {
           places={places}
           composer={window.height - room}
           paused={!inFront}
+          calm={made.sky === "calm"}
         />
       ) : (
         light && <Morning />
@@ -946,14 +947,16 @@ export default function Chat() {
               {turns.length === 0 && (
                 <View style={styles.rest}>
                   {me.data ? (
-                    <Text
-                      accessibilityRole="header"
-                      textBreakStrategy="balanced"
-                      lineBreakStrategyIOS="push-out"
-                      style={[styles.hello, styles.over, overSky(theme), { color: theme.text }]}
-                    >
-                      {name ? t("hello", { name }) : ts("presence.greeting")}
-                    </Text>
+                    made.greeting === "hidden" ? null : (
+                      <Text
+                        accessibilityRole="header"
+                        textBreakStrategy="balanced"
+                        lineBreakStrategyIOS="push-out"
+                        style={[styles.hello, styles.over, overSky(theme), { color: theme.text }]}
+                      >
+                        {name ? t("hello", { name }) : ts("presence.greeting")}
+                      </Text>
+                    )
                   ) : me.isError ? (
                     <>
                       <Text

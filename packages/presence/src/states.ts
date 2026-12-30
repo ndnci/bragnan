@@ -1,3 +1,5 @@
+import { tinted, tintedHex, turnOf, type Tint } from "./tint";
+
 /** What Bragnan is doing, as the sphere shows it. */
 export type PresenceState =
   | "idle"
@@ -24,7 +26,7 @@ export interface SphereTarget {
   energy: number;
   pulse: number;
   dim: number;
-  /** How much of the state's colour the sphere takes (0: its own violet). */
+  /** How much of the state's colour the sphere takes (0: its own, violet until the person chooses another). */
   stateMix: number;
   state: StateColor;
   spin: number;
@@ -75,8 +77,8 @@ export const hex = (h: string): Rgb => [
   parseInt(h.slice(5, 7), 16) / 255,
 ];
 
-/** The colour of each state, also used without WebGL and by the status dot. */
-export const stateColors: Record<"dark" | "light", Record<StateColor, string>> = {
+/** The colour of each state, with the violet of a sphere that nobody gave a colour. */
+const stateColors: Record<"dark" | "light", Record<StateColor, string>> = {
   dark: {
     violet: "#9d8cff",
     cyan: "#5fd9ec",
@@ -106,7 +108,7 @@ export const stateColors: Record<"dark" | "light", Record<StateColor, string>> =
  * `vivid`: how plain their colours are; `gloss` and `glass`: the reflections on the planets and on the
  * sphere; `shadow`: its colour and strength; `halo`: the strength of the light around the sphere.
  */
-export const palettes = {
+const palettes = {
   dark: {
     base: [hex("#615a9b"), hex("#36315b"), hex("#17172b"), hex("#22213c")],
     line: [...hex("#b8acf5"), 0.19],
@@ -148,3 +150,55 @@ export const palettes = {
 } as const;
 
 export type SphereTheme = keyof typeof palettes;
+
+export interface Palette {
+  base: Rgb[];
+  line: number[];
+  major: number[];
+  high: number[];
+  rim: number[];
+  dotHsl: number[];
+  /** The hue of the points of the sphere, in degrees. */
+  dotHue: number;
+  background: Rgb;
+  thread: Rgb;
+  threadAlpha: number;
+  dust: number[];
+  planet: readonly number[];
+  vivid: number;
+  gloss: number;
+  glass: number;
+  shadow: readonly number[];
+  halo: number;
+}
+
+const POINTS = 250;
+
+/** The colours of the sphere and of what is around it, in the colour the person chose (`null`: the violet). */
+export function paletteOf(theme: SphereTheme, tint: Tint | null = null): Palette {
+  const own = palettes[theme];
+  const pale = tint ? Math.min(1, tint.chroma) : 1;
+  /** A colour and its strength. */
+  const turned = ([r, g, b, ...rest]: readonly number[]) => [...tinted([r!, g!, b!], tint), ...rest];
+  return {
+    ...own,
+    base: own.base.map((c) => tinted(c, tint)),
+    line: turned(own.line),
+    // The brightest lines of the violet sphere are of another colour, which would not go with the others.
+    major: tint ? turned([...tintedMajor[theme], own.major[3]!]) : [...own.major],
+    high: turned(own.high),
+    rim: turned(own.rim),
+    dotHsl: [own.dotHsl[0] * pale, own.dotHsl[1], own.dotHsl[2]],
+    dotHue: (POINTS + turnOf(tint)) % 360,
+    thread: tinted(own.thread, tint),
+    dust: turned(own.dust),
+    // Without a colour, the planets have little of theirs.
+    vivid: own.vivid * (0.3 + 0.7 * pale),
+  };
+}
+/** As bright as the cyan of the violet sphere, and of its own colour. */
+const tintedMajor = { dark: hex("#d9d3ff"), light: hex("#cfc6ff") } as const;
+
+/** The colour of a state, also used without WebGL and by the status dot: at rest, the one the person chose. */
+export const stateColor = (theme: SphereTheme, state: StateColor, tint: Tint | null = null) =>
+  state === "violet" ? tintedHex(stateColors[theme].violet, tint) : stateColors[theme][state];

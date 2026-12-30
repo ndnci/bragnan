@@ -1,5 +1,5 @@
 {
-  "about": "How the home screen can be arranged (ADR-0156). Read by crates/core/src/layouts.rs, the web app and the phone app. The first one is what an instance starts with, until its administrators choose another. `flow`: one answer at a time, or the whole topic as a thread. `sphere`: it is there unless the person says otherwise. `list`, the requests: `beside` the sphere, in a `column` of their own, or behind a `button`. `split`, on a wide screen: the `sphere` beside the answer, or the `answer` beside the thread, with a line under the live view. `zones` draws it in a frame 64 wide and 40 high, [left, top, width, height]. `phones`: those that differ on a phone, where nothing is side by side; drawn in a frame 24 wide and 40 high.",
+  "about": "How the home screen can be arranged (ADR-0156). Read by crates/core/src/layouts.rs, the web app and the phone app. The first one is what an instance starts with, until its administrators choose another. `flow`: one answer at a time, or the whole topic as a thread. `sphere`: it is there unless the person says otherwise. `list`, the requests: `beside` the sphere, in a `column` of their own, or behind a `button`. `split`, on a wide screen: the `sphere` beside the answer, or the `answer` beside the thread, with a line under the live view. `zones` draws it in a frame 64 wide and 40 high, [left, top, width, height]. `phones`: those that differ on a phone, where nothing is side by side; drawn in a frame 24 wide and 40 high. `made`: what a person sets to make one of their own (ADR-0259), the first value being the usual one; `phone`: it means something on a phone too.",
   "layouts": [
     {
       "id": "presence",
@@ -262,6 +262,26 @@
         { "kind": "pill", "at": [8, 31.8, 8, 1.4] },
         { "kind": "box", "at": [2, 34, 20, 4.5] }
       ]
+    }
+  ],
+  "made": [
+    { "id": "flow", "phone": true, "values": ["one", "thread"] },
+    { "id": "list", "phone": false, "values": ["beside", "left", "right", "button"] },
+    { "id": "sphere", "phone": true, "values": ["above", "side", "small", "none"] },
+    { "id": "answer", "phone": false, "values": ["here", "side"] },
+    { "id": "greeting", "phone": true, "values": ["shown", "hidden"] },
+    { "id": "box", "phone": false, "values": ["bottom", "middle"] },
+    { "id": "fit", "phone": true, "values": ["scrolls", "whole"] },
+    { "id": "steps", "phone": true, "values": ["folded", "open"] },
+    { "id": "width", "phone": false, "values": ["usual", "narrow", "wide", "full"] },
+    { "id": "text", "phone": true, "values": ["usual", "small", "large"] },
+    { "id": "density", "phone": true, "values": ["usual", "compact", "airy"] },
+    { "id": "sky", "phone": true, "values": ["live", "calm"] },
+    { "id": "swipe", "phone": true, "values": ["no", "yes"] },
+    {
+      "id": "colour",
+      "phone": true,
+      "values": ["mine", "violet", "blue", "sky", "teal", "green", "amber", "orange", "red", "pink", "grey"]
     }
   ]
 }

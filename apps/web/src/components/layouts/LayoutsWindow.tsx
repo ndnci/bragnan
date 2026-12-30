@@ -1,34 +1,73 @@
 "use client";
 
-import { Button, Chip, SegmentedControl, Switch, TextInput, useComputedColorScheme } from "@mantine/core";
-import { IconCheck, IconSearch, IconSparkles } from "@tabler/icons-react";
+import {
+  ActionIcon,
+  Button,
+  Chip,
+  Menu,
+  SegmentedControl,
+  Switch,
+  TextInput,
+  Tooltip,
+  useComputedColorScheme,
+} from "@mantine/core";
+import {
+  IconAdjustments,
+  IconCheck,
+  IconCopy,
+  IconDots,
+  IconPencil,
+  IconPlus,
+  IconSearch,
+  IconSparkles,
+  IconTrash,
+} from "@tabler/icons-react";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { unwrap } from "@bragnan/sdk";
 import { useState } from "react";
+import { fieldErrors } from "@/lib/errors";
 import { api, useAgentReady } from "@/lib/api";
 import { setLook, useLook } from "@/lib/layoutLook";
 import {
   findLayouts,
+  instanceChoice,
+  layoutFrom,
   LAYOUTS,
+  madeOf,
+  madeText,
   OF_THE_INSTANCE,
+  onPhone,
+  ownChoice,
   PHONES,
   pictureOf,
   SAME,
+  settingsOf,
   suggestedLayouts,
   traitsOf,
   type Layout,
+  type OwnLayout,
   type Trait,
 } from "@/lib/layouts";
-import { useHologram, usePhoneLayout, useSphere, useStepsOpen, useWideLayout } from "@/lib/preferences";
+import {
+  useHologram,
+  useOwnLayouts,
+  usePhoneLayout,
+  useSphere,
+  useStepsOpen,
+  useWideLayout,
+} from "@/lib/preferences";
 import { isTerminal, useRunStream } from "@/lib/runStream";
+import { useSure } from "@/lib/useSure";
 import { AskProgress } from "../AskProgress";
 import { InfoBadge, SubmitButton } from "../Explain";
 import { useHoldsEscape } from "../FormModal";
 import { LargeWindow } from "../LargeWindow";
 import { Empty, useNotify } from "../panels/ui";
 import { Viewer } from "../pictures/Viewer";
+import { LayoutEditor, type Draft } from "./LayoutEditor";
 import { LayoutPicture } from "./LayoutPicture";
+import { useLayoutName } from "./names";
 
 /** The two screens there are arrangements for: which ones, and which of them follows something else. */
 const SCREENS = {
@@ -38,7 +77,10 @@ const SCREENS = {
 export type Screen = keyof typeof SCREENS;
 
 /** What is chosen now, and choosing another: of a person (`useWideLayout`), or of everyone here. */
-export type Kept = Pick<ReturnType<typeof useWideLayout>, "layout" | "chosen" | "instance" | "choose">;
+export type Kept = Pick<
+  ReturnType<typeof useWideLayout>,
+  "layout" | "chosen" | "instance" | "choose" | "own"
+>;
 
 /**
  * Every arrangement of the home screen: what it looks like, what it is for, and choosing it. With
@@ -49,32 +91,53 @@ export default function LayoutsWindow({
   screen,
   onScreen,
   onClose,
+  making = false,
+  onMaking,
   everyone,
 }: {
   opened: boolean;
   screen: Screen;
   onScreen?: (screen: Screen) => void;
   onClose: () => void;
+  /** The address is the one where they are made, and what goes there and back. */
+  making?: boolean;
+  onMaking?: (on: boolean, screen: Screen) => void;
   everyone?: Kept;
 }) {
   const t = useTranslations("settings.layout");
   const to = useTranslations("options.units.home_layout");
   const { look, choice } = useLook();
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const start = (draft: Draft) => {
+    setDraft(draft);
+    onMaking?.(true, screen);
+  };
+  const back = () => {
+    setDraft(null);
+    onMaking?.(false, screen);
+  };
+  const made = { draft, start, back, open: making || draft !== null };
+  const kept = { screen, made };
   useHoldsEscape(opened, onClose);
   return (
     <LargeWindow
       opened={opened}
-      onClose={onClose}
+      onClose={() => {
+        setDraft(null);
+        onClose();
+      }}
       closeOnEscape={false}
       title={
         <span className="flex flex-col gap-1.5">
-          <span className="text-[19px] font-semibold leading-tight tracking-[-0.4px]">{t("label")}</span>
+          <span className="text-[19px] font-semibold leading-tight tracking-[-0.4px]">
+            {made.open ? t(draft?.id ? "make.titleChange" : "make.title") : t("label")}
+          </span>
           <span className="block text-xs leading-snug text-muted">{everyone ? to("about") : t("about")}</span>
         </span>
       }
     >
       <div className="flex flex-col gap-4" data-testid="layouts-window">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3" hidden={made.open}>
           {onScreen && (
             <SegmentedControl
               data-views
@@ -100,29 +163,96 @@ export default function LayoutsWindow({
             />
           )}
         </div>
-        {everyone ? (
-          <Choice screen={screen} kept={everyone} everyone />
-        ) : (
-          <Mine key={screen} screen={screen} />
-        )}
+        {everyone ? <Choice {...kept} kept={everyone} everyone /> : <Mine key={screen} {...kept} />}
       </div>
     </LargeWindow>
   );
 }
 
 /** The choice of the person who is signed in. */
-function Mine({ screen }: { screen: Screen }) {
+function Mine({ screen, made }: { screen: Screen; made: Making }) {
   const of = { wide: useWideLayout(), phone: usePhoneLayout() };
-  return <Choice screen={screen} kept={of[screen]} />;
+  return <Choice screen={screen} kept={of[screen]} made={made} />;
 }
 
-function Choice({ screen, kept, everyone = false }: { screen: Screen; kept: Kept; everyone?: boolean }) {
+/** The one being made, in the place of the list. */
+interface Making {
+  open: boolean;
+  draft: Draft | null;
+  start: (draft: Draft) => void;
+  back: () => void;
+}
+
+function Choice(props: { screen: Screen; kept: Kept; made: Making; everyone?: boolean }) {
+  return props.made.open ? <Make {...props} /> : <All {...props} />;
+}
+
+function Make({
+  screen,
+  kept,
+  made,
+  everyone = false,
+}: {
+  screen: Screen;
+  kept: Kept;
+  made: Making;
+  everyone?: boolean;
+}) {
+  const tr = useTranslations();
+  const notify = useNotify();
+  const { keep } = useOwnLayouts();
+  // Opened by its address: from what is on screen now.
+  const [first] = useState<Draft>(() => made.draft ?? { name: "", made: settingsOf(kept.layout) });
+  const take = (choice: string) => {
+    kept.choose(choice);
+    made.back();
+  };
+  return (
+    <LayoutEditor
+      draft={first}
+      phone={screen === "phone"}
+      named={!everyone}
+      own={kept.own}
+      saving={keep.isPending}
+      error={keep.error ? fieldErrors(keep.error, tr).name : undefined}
+      onSave={({ id, name, made }) =>
+        everyone
+          ? take(instanceChoice(made))
+          : keep.mutate(
+              { id, name, settings: madeText(made) },
+              {
+                onSuccess: (one) => {
+                  notify.saved();
+                  take(ownChoice(one));
+                },
+                onError: notify.error,
+              },
+            )
+      }
+      onUse={take}
+      onBack={made.back}
+    />
+  );
+}
+
+function All({
+  screen,
+  kept,
+  made,
+  everyone = false,
+}: {
+  screen: Screen;
+  kept: Kept;
+  made: Making;
+  everyone?: boolean;
+}) {
   const t = useTranslations("settings.layout");
   const ta = useTranslations("allRequests");
   const { layouts, filters, follows } = SCREENS[screen];
   const phone = screen === "phone";
   const at = phone ? "phone." : "";
   const { chosen, instance, choose } = kept;
+  const nameOf = useLayoutName();
   const [words, setWords] = useState("");
   const [traits, setTraits] = useState<string[]>([]);
   const ask = useAsk(screen);
@@ -172,6 +302,7 @@ function Choice({ screen, kept, everyone = false }: { screen: Screen; kept: Kept
       ) : (
         <>
           <p className="m-0 text-xs text-muted">{t("ask.about")}</p>
+          <Own screen={screen} kept={kept} made={made} everyone={everyone} />
           {filters.length > 0 && (
             <Chip.Group multiple value={traits} onChange={setTraits}>
               <div role="group" aria-label={t("filters")} className="flex flex-wrap gap-1.5">
@@ -196,11 +327,11 @@ function Choice({ screen, kept, everyone = false }: { screen: Screen; kept: Kept
           />
         </>
       )}
-      {!everyone && <Options />}
+      {!everyone && <Options made={!!kept.layout.made} />}
       {!everyone && chosen !== follows && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-3 py-2">
           <p className="m-0 min-w-0 flex-[1_1_260px] text-xs text-muted">
-            {t(phone ? "phone.sameAs" : "instanceHas", { name: t(`${at}names.${instance.id}`) })}
+            {t(phone ? "phone.sameAs" : "instanceHas", { name: nameOf(instance, phone) })}
           </p>
           <Button size="xs" variant="default" onClick={() => choose(follows)}>
             {t(phone ? "phone.follow" : "follow")}
@@ -208,6 +339,109 @@ function Choice({ screen, kept, everyone = false }: { screen: Screen; kept: Kept
         </div>
       )}
     </>
+  );
+}
+
+/** Making one, first, then those the person made, or the one the administrators did. */
+function Own({
+  screen,
+  kept,
+  made,
+  everyone,
+}: {
+  screen: Screen;
+  kept: Kept;
+  made: Making;
+  everyone: boolean;
+}) {
+  const t = useTranslations("settings.layout");
+  const tm = useTranslations("settings.layout.make");
+  const nameOf = useLayoutName();
+  const sure = useSure();
+  const notify = useNotify();
+  const { forget } = useOwnLayouts();
+  const { layout: shown, own, choose, instance } = kept;
+  const phone = screen === "phone";
+  const all: { one?: OwnLayout; layout: Layout }[] = own.map((one) => ({
+    one,
+    layout: layoutFrom(ownChoice(one), madeOf(one.settings), one.name),
+  }));
+  // What the instance has, made by its administrators: here to be looked at, and to start from.
+  if (instance.made) all.unshift({ layout: instance });
+  return (
+    <ul className="layout-cards" aria-label={tm("yours")} data-testid="layouts-own">
+      <li className="layout-card layout-new">
+        <h3 className="m-0 text-sm font-semibold">{tm("title")}</h3>
+        <div className="layout-new-mark" aria-hidden="true">
+          <IconAdjustments size={34} stroke={1.4} />
+        </div>
+        <p className="m-0 text-xs leading-relaxed text-muted">{tm(everyone ? "aboutForAll" : "about")}</p>
+        <Button
+          size="xs"
+          leftSection={<IconPlus size={14} aria-hidden="true" />}
+          onClick={() => made.start({ name: "", made: settingsOf(shown) })}
+        >
+          {tm("start")}
+        </Button>
+      </li>
+      {all.map(({ one, layout }) => {
+        const name = nameOf(layout);
+        const settings = layout.made!;
+        return (
+          <LayoutCard
+            key={layout.id}
+            layout={phone ? onPhone(layout) : layout}
+            phone={phone}
+            name={name}
+            hint={tm(one ? "ownHint" : "ofAdministratorsHint")}
+            current={layout.id === shown.id}
+            everyone={everyone}
+            ofInstance={!one}
+            onChoose={() => choose(one ? layout.id : phone ? SAME : OF_THE_INSTANCE)}
+            menu={
+              <Menu position="bottom-end" withinPortal>
+                <Tooltip label={tm("more", { name })}>
+                  <Menu.Target>
+                    <ActionIcon variant="subtle" color="gray" size="sm" aria-label={tm("more", { name })}>
+                      <IconDots size={16} aria-hidden="true" />
+                    </ActionIcon>
+                  </Menu.Target>
+                </Tooltip>
+                <Menu.Dropdown>
+                  {(one || everyone) && (
+                    <Menu.Item
+                      leftSection={<IconPencil size={15} aria-hidden="true" />}
+                      onClick={() => made.start({ id: one?.id, name: one?.name ?? "", made: settings })}
+                    >
+                      {tm("change")}
+                    </Menu.Item>
+                  )}
+                  <Menu.Item
+                    leftSection={<IconCopy size={15} aria-hidden="true" />}
+                    onClick={() => made.start({ name: "", made: settings })}
+                  >
+                    {tm("copy")}
+                  </Menu.Item>
+                  {one && (
+                    <Menu.Item
+                      color="red"
+                      leftSection={<IconTrash size={15} aria-hidden="true" />}
+                      onClick={() =>
+                        void sure("homeLayout", { name }, () =>
+                          forget.mutate(one.id, { onError: notify.error }),
+                        )
+                      }
+                    >
+                      {tm("delete")}
+                    </Menu.Item>
+                  )}
+                </Menu.Dropdown>
+              </Menu>
+            }
+          />
+        );
+      })}
+    </ul>
   );
 }
 
@@ -332,7 +566,7 @@ function Suggested({
 }
 
 /** What every arrangement has or not, as the person likes. */
-function Options() {
+function Options({ made }: { made: boolean }) {
   const t = useTranslations("settings.layout");
   const steps = useTranslations("settings.stepsOpen");
   const [sphere, setSphere] = useSphere();
@@ -341,24 +575,29 @@ function Options() {
   return (
     <fieldset className="m-0 flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
       <legend className="px-1.5 text-[13px] font-semibold">{t("options")}</legend>
-      <Switch
-        label={t("sphere.label")}
-        description={t("sphere.help")}
-        checked={sphere}
-        onChange={(e) => setSphere(e.currentTarget.checked)}
-      />
+      {/* One somebody made says itself whether it has them. */}
+      {!made && (
+        <Switch
+          label={t("sphere.label")}
+          description={t("sphere.help")}
+          checked={sphere}
+          onChange={(e) => setSphere(e.currentTarget.checked)}
+        />
+      )}
       <Switch
         label={t("preview.label")}
         description={t("preview.help")}
         checked={preview}
         onChange={(e) => setPreview(e.currentTarget.checked)}
       />
-      <Switch
-        label={steps("label")}
-        description={steps("help")}
-        checked={open}
-        onChange={(e) => setOpen(e.currentTarget.checked)}
-      />
+      {!made && (
+        <Switch
+          label={steps("label")}
+          description={steps("help")}
+          checked={open}
+          onChange={(e) => setOpen(e.currentTarget.checked)}
+        />
+      )}
     </fieldset>
   );
 }
@@ -372,6 +611,7 @@ function LayoutCard({
   current,
   everyone,
   ofInstance,
+  menu,
   onChoose,
   onLarge,
 }: {
@@ -384,8 +624,10 @@ function LayoutCard({
   current: boolean;
   everyone: boolean;
   ofInstance: boolean;
+  /** What else is done with it. */
+  menu?: React.ReactNode;
   onChoose: () => void;
-  onLarge: () => void;
+  onLarge?: () => void;
 }) {
   const t = useTranslations("settings.layout");
   return (
@@ -396,7 +638,9 @@ function LayoutCard({
       data-testid={`layout-${layout.id}`}
     >
       <div className="flex min-h-[22px] flex-wrap content-start items-center justify-between gap-2">
-        <h3 className="m-0 text-sm font-semibold">{name}</h3>
+        <h3 className="m-0 min-w-0 flex-1 text-sm font-semibold [overflow-wrap:anywhere]" dir="auto">
+          {name}
+        </h3>
         {current ? (
           <InfoBadge
             info={everyone ? t("instanceHas", { name }) : t("currentInfo")}
@@ -413,6 +657,7 @@ function LayoutCard({
             </InfoBadge>
           )
         )}
+        {menu}
       </div>
       <LayoutPicture layout={layout} phone={phone} name={name} onOpen={onLarge} />
       {/* One line of the grid for both, so that the buttons side by side stay on the same line. */}

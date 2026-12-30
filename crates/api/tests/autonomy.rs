@@ -174,7 +174,10 @@ async fn the_first_visit_starts_from_what_the_installer_was_told() {
     let v = i.owner("GET", "/admin/autonomy", Value::Null).await;
     assert_eq!((&v["mode"], &v["learning"]), (&json!("careful"), &json!("mode")));
     let (_, after) = ask(&i.app, None, "GET", "/setup/status", Value::Null).await;
-    assert_eq!(after, json!({ "initialized": true, "install_mode": null }));
+    assert_eq!(
+        after,
+        json!({ "accent": "violet", "initialized": true, "install_mode": null })
+    );
 
     // The installer's answer stands when the first visit says nothing, and yields otherwise.
     let i = instance(Some("free"), None).await;

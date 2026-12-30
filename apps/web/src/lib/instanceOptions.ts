@@ -66,7 +66,7 @@ export const OPTION_CARDS = {
   updates: ["update_channel", "auto_updates"],
   installCount: ["install_count"],
   backups: ["backups"],
-  home: ["home_layout"],
+  home: ["home_layout", "instance_accent"],
   wake: ["wake_phrase"],
   // Shown by FeaturesSettings, with every other feature that is on or off.
   features: [

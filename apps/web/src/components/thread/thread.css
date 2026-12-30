@@ -43,7 +43,7 @@
   display: flex;
   flex-shrink: 0;
   flex-direction: column;
-  gap: 26px;
+  gap: var(--thread-gap, 26px);
   margin: 0;
   padding: 0;
   list-style: none;

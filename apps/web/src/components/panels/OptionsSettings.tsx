@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@mantine/core";
+import { Button, ColorSwatch, useComputedColorScheme } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import {
   IconAddressBook,
@@ -51,6 +51,7 @@ import {
   IconLogin2,
   IconMail,
   IconMessages,
+  IconPalette,
   IconPlugConnected,
   IconRefresh,
   IconRepeat,
@@ -72,6 +73,7 @@ import { opens } from "@/lib/access";
 import { useInstanceSettings, useMe, type InstanceSetting } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { useHour } from "@/lib/hour";
+import { accentOf, accentOn } from "@bragnan/client/accents";
 import { layoutOf } from "@/lib/layouts";
 import {
   AMOUNTS,
@@ -85,6 +87,7 @@ import {
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { LayoutPicture } from "../layouts/LayoutPicture";
+import { useLayoutName } from "../layouts/names";
 import { InfoBadge } from "../Explain";
 import { OptionForm, OptionRemoval } from "./options/OptionForm";
 import { SignalLink } from "./options/SignalLink";
@@ -149,6 +152,7 @@ const ICONS: Record<string, Icon> = {
   learning: IconSchool,
   topics: IconFolders,
   home_layout: IconLayoutDashboard,
+  accent: IconPalette,
   request_limits: IconGauge,
   research: IconTelescope,
   compaction: IconFold,
@@ -409,6 +413,7 @@ function Now({ setting: s }: { setting: InstanceSetting }) {
   if (!field) return null;
   const value = field.value ?? "";
   if (s.id === "home_layout") return <NowLayout id={value} />;
+  if (s.id === "instance_accent") return <NowAccent id={value} />;
   if (field.kind === "list") {
     const lines = asLines(value).split("\n").filter(Boolean);
     return lines.length === 0 ? (
@@ -436,15 +441,27 @@ function Now({ setting: s }: { setting: InstanceSetting }) {
 }
 
 /** What it looks like, as in My Bragnan. */
+function NowAccent({ id }: { id: string }) {
+  const t = useTranslations("settings.accent.names");
+  const theme = useComputedColorScheme("dark");
+  const accent = accentOf(id);
+  return (
+    <div className="mt-2 flex items-center gap-2">
+      <ColorSwatch color={accentOn(accent, theme)} size={18} withShadow={false} />
+      <span className="text-[13px] font-medium">{t(accent.id)}</span>
+    </div>
+  );
+}
+
 function NowLayout({ id }: { id: string }) {
-  const t = useTranslations("settings.layout");
+  const nameOf = useLayoutName();
   const layout = layoutOf(id, undefined);
   return (
     <div className="mt-2 flex items-center gap-3">
       <div className="w-24 shrink-0">
         <LayoutPicture layout={layout} phone={false} />
       </div>
-      <span className="text-[13px] font-medium">{t(`names.${layout.id}`)}</span>
+      <span className="text-[13px] font-medium">{nameOf(layout)}</span>
     </div>
   );
 }

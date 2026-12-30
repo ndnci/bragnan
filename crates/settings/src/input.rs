@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use bragnan_core::error::Error;
+use bragnan_core::{error::Error, layouts};
 use zeroize::Zeroizing;
 
 use crate::Environment;
@@ -132,6 +132,7 @@ fn normal(f: &Field, typed: &str) -> Result<Option<String>, Error> {
         },
         Kind::Choice(of) if of.contains(&text) => text.to_owned(),
         Kind::Choice(_) => return Err(invalid()),
+        Kind::Layout => layouts::of_instance(text).ok_or_else(invalid)?,
         Kind::Number { min, max, zero } => {
             let n: u64 = text.parse().map_err(|_| invalid())?;
             if !((min..=max).contains(&n) || (zero && n == 0)) {

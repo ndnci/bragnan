@@ -11,6 +11,7 @@ use std::time::Duration;
 use bragnan_core::access::Capabilities;
 use bragnan_core::app_links;
 use bragnan_core::error::Error;
+use bragnan_core::layouts;
 use bragnan_db::{db_err, sqlx};
 use bragnan_notify::text;
 use bragnan_providers::BoxFuture;
@@ -61,6 +62,7 @@ pub(crate) fn accepts(field: &Field) -> String {
         Kind::Secret => "a key".into(),
         Kind::Toggle => "true or false".into(),
         Kind::Choice(of) => of.join(", "),
+        Kind::Layout => format!("{}, or one made on its screen", layouts::LAYOUTS.join(", ")),
         Kind::Number { min, max, zero } => {
             format!("{min} to {max}{}", if zero { ", or 0 for no limit" } else { "" })
         }

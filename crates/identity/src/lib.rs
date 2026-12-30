@@ -8,6 +8,7 @@ pub mod auth;
 pub mod avatar;
 pub mod bootstrap;
 pub mod directory;
+pub mod home_layouts;
 pub mod invitations;
 pub mod ldap;
 pub mod mfa;

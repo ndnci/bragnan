@@ -172,6 +172,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "the home screen in the browser of a phone: same (as on a wide screen), presence, presence-thread, classic or focus",
     ),
     (
+        "colour",
+        "preferences.accent",
+        "the colour of the interface: instance, violet, blue, sky, teal, green, amber, orange, red, pink or grey",
+    ),
+    (
         "sphere",
         "preferences.sphere",
         "the sphere on the home screen: layout (as it is arranged), on or off",
@@ -244,6 +249,12 @@ fn change(name: &str, value: &str) -> Result<Value> {
 }
 
 pub async fn set_mine(client: &mut Client, name: &str, value: &str, out: Out) -> Result<()> {
+    // One of their own arrangements goes by its name.
+    let own = match name {
+        "layout" | "layout-phone" => crate::layouts::own(&client.get("/api/v1/me").await?, value),
+        _ => None,
+    };
+    let value = own.as_deref().unwrap_or(value);
     let me = client
         .call(Method::PATCH, "/api/v1/me", Some(&change(name, value)?))
         .await?;
@@ -540,6 +551,10 @@ mod tests {
             change("hidden-words", "rue des Lilas, 42").unwrap(),
             json!({ "preferences": { "hidden_words": ["rue des Lilas", "42"] } })
         );
-        assert!(change("colour", "red").is_err());
+        assert_eq!(
+            change("colour", "red").unwrap(),
+            json!({ "preferences": { "accent": "red" } })
+        );
+        assert!(change("no-such-setting", "red").is_err());
     }
 }

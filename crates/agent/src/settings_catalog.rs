@@ -11,7 +11,7 @@
 
 use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_core::layouts;
+use bragnan_core::{accents, layouts};
 use bragnan_db::{Db, Scope, db_err};
 use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, URGENT, header_item};
 use bragnan_identity::profile::{self, ProfileUpdate};
@@ -87,6 +87,7 @@ pub const CATALOG: &[Setting] = &[
     setting("hologram", "home", "settings.hologram.label", "The sphere projects a small animation of what Bragnan is doing above it, while it works.", TOGGLE),
     setting("layout", "home", "settings.layout.label", "How the home screen is arranged in a browser. instance: as the administrators chose for who chooses nothing. presence: the sphere, and one answer at a time. presence-thread: the sphere, and under it every exchange of the topic, one after the other, as in a messaging app. presence-wide: on a wide screen, the sphere and what it is doing on the left, a large answer on the right. classic: the requests in a column on the left, the conversation as a thread, no sphere. workbench: the requests, the conversation, and on the right the live view with the answer under it. focus: one large answer and nothing else, the requests behind a button.", Kind::Choice { values: layouts::CHOICES }),
     setting("layout_phone", "home", "settings.layout.phoneLabel", "How the home screen is arranged on a phone: in the phone app, and in the browser of a phone. same: as on a wide screen, in the room there is. presence: the sphere, and one answer at a time. presence-thread: a conversation as in a messaging app, with a small sphere at the top. classic: the same without the sphere. focus: one answer at a time, over the whole screen; a swipe goes to the other questions of the topic.", Kind::Choice { values: layouts::PHONES }),
+    setting("accent", "general", "settings.accent.label", "The colour of the interface: buttons, links, what is chosen, the sphere and its threads, in browsers, on the phone and on the computer. instance: as the administrators chose for who chooses nothing. The colours of what is done, needs care or failed never change.", Kind::Choice { values: accents::CHOICES }),
     setting("sphere", "home", "settings.layout.sphere.label", "Whether the sphere is on the home screen. layout: as the arrangement has it. on: also in those without it, a small one. off: never; the menu it opens is in the menu of the avatar.", Kind::Choice { values: layouts::SPHERE }),
     setting("corrections", "agent", "corrections.all.label", "What the person corrects by hand (such as moving a request to another topic) teaches Bragnan to do it right the next time. Off: nothing is learned from it, and nothing learned from it is used.", TOGGLE),
     setting("corrections_topics", "agent", "corrections.topics.label", "The topics the person chooses for their requests teach Bragnan where the next ones go (needs corrections). The list of what was learned, where each line can be removed, is on the same screen.", TOGGLE),
@@ -279,6 +280,7 @@ impl Snapshot {
             "hologram" => json!(u.preferences.hologram),
             "layout" => json!(u.preferences.layout),
             "layout_phone" => json!(u.preferences.layout_phone),
+            "accent" => json!(u.preferences.accent),
             "sphere" => json!(u.preferences.sphere),
             "corrections" => json!(u.preferences.corrections),
             "corrections_topics" => json!(u.preferences.corrections_topics),
@@ -477,6 +479,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "hologram"
         | "layout"
         | "layout_phone"
+        | "accent"
         | "sphere"
         | "corrections"
         | "corrections_topics"
@@ -520,6 +523,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "layout_phone" => {
                     u.preferences = Some(PreferencesUpdate {
                         layout_phone: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "accent" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        accent: Some(text),
                         ..PreferencesUpdate::default()
                     });
                 }
