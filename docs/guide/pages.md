@@ -91,7 +91,7 @@ On a phone the widgets are one under the other, and arrows change their order. E
 ## Ask Bragnan to do it
 
 "Make me a page for the move, with the table of the boxes and a note with the address." Bragnan makes the page, adds to it and changes what
-is on it. It never deletes a page: you do that from its menu, in the list.
+is on it. Asked to delete a page, it shows you its name and waits for your answer.
 
 ## In a terminal
 

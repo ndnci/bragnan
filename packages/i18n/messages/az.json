@@ -13194,7 +13194,10 @@
       "copy_data": "Məlumatları cədvələ köçür",
       "list_data_copies": "Məlumat köçürmələrinə bax",
       "list_pages": "Səhifələrə baxın",
-      "change_page": "Səhifə yaradın və ya dəyişin"
+      "change_page": "Səhifə yaradın və ya dəyişin",
+      "find_things": "Nəyisə ünvanına və ya adına görə tapın",
+      "delete_things": "Şeyləri silin",
+      "addresses_remove": "Ünvanı çıxarın"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -13374,7 +13377,10 @@
       "copy_data": "Qoşulmuş xidmətin saxladığını cədvəllərinizdən birinə arxa planda köçürür.",
       "list_data_copies": "Qoşulmuş xidmətlərinizdən köçürmələrin harada olduğunu və birinin niyə ilişdiyini oxuyur.",
       "list_pages": "Səhifələrinizin siyahısını və onlardan birinin nə saxladığını oxuyur.",
-      "change_page": "Sizin üçün səhifə yaradır və ya səhifədə olanları əlavə edir, dəyişir və silir."
+      "change_page": "Sizin üçün səhifə yaradır və ya səhifədə olanları əlavə edir, dəyişir və silir.",
+      "find_things": "Yapışdırdığınız Bragnan ünvanının arxasında nə olduğunu deyir və ya adına görə nəyə sahib olduğunuzu tapır.",
+      "delete_things": "Silməyi xahiş etdiyiniz şeyləri silir: seyf elementləri, avtomatlaşdırmalar, cədvəllər, səhifələr, bacarıqlar, fayllar…",
+      "addresses_remove": "Ləqəblərinizdən birini və ya müvəqqəti ünvanlarınızı çıxarır."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -13536,8 +13542,8 @@
       "list_tables": "Cədvəllərinizin və məkanlarınızda paylaşılanların adlarını, neçə sətir olduqlarını və birinin sütunlarını oxuyur. Heç nəyi dəyişmir.",
       "find_rows": "Cədvəllərinizdən birinin sətirlərini şərtlər, sözlər və sıra ilə tapır, ya da onları sayır və nömrələrini cəmləyir. Cədvəllərinizi və məkanlarınızda paylaşılanları oxuyur və heç nəyi dəyişmir.",
       "save_rows": "Cədvəllərinizdən birinə sətirlər əlavə edir və ya orada olanları dəyişdirir: hamısını, ya da biri səhvdirsə heç birini. Artıq orada olan sətir yenidən əlavə edilmək əvəzinə dəyişdirilir. Hər dəyişiklik sətrin tarixçəsində, onu edən sorğu ilə birlikdə qalır. Paylaşılan məkanda başqaları onu görür. Şifrə və ya açar rədd edilir.",
-      "delete_rows": "Cədvəlin sətirlərini tarixçələri ilə birlikdə birdəfəlik silir: onlar geri qaytarıla bilməz. Əvvəlcə sətirlərin adlarını görürsünüz. Sütunlar və cədvəlin özü yalnız sizin tərəfinizdən, onların ekranında silinir.",
-      "change_table": "İzlədiyiniz şeyə uyğun sütunlarla yeni cədvəl yaradır və ya birini dəyişdirir: onun adını, sütunlarını, onların seçimlərini. Heç vaxt xananı boşaltmır və heç vaxt sütun və ya cədvəl silmir: bunu siz onların ekranında edirsiniz.",
+      "delete_rows": "Cədvəlin sətirlərini tarixçələri ilə birlikdə həmişəlik silir: onları geri qaytarmaq mümkün deyil. Əvvəlcə sətirlərin adlarını görürsünüz. Cədvəli və onun sütunlarını saxlayır.",
+      "change_table": "İzlədiklərinizə uyğun sütunlarla yeni cədvəl yaradır və ya mövcudunu dəyişir: adını, sütunlarını, onların seçimlərini. Heç vaxt xananı boşaltmır. Sütunun və ya cədvəlin silinməsi hər dəfə sizdən soruşan başqa bir əməliyyatdır.",
       "my_browser_read": "İcazə verdiyiniz saytı göstərən nişanları siyahıya alır, belə bir saytın səhifəsini yeni nişanda açır və mətnini oxuyur. Bu sizin öz brauzerinizdir: sayt sizi ziyarət etdiyiniz kimi tanıyır. Yalnız Bragnan genişləndirməsində seçdiyiniz saytlar; digər nişanlarınızı, tarixçənizi və ya kukilərinizi görmür. Hər sayt üçün seçdiyiniz kimi sizdən orada və ya Bragnanda soruşur və bəli cavabınız ən çox {$computerLookMinutes} dəqiqə ərzində həmin sorğu üçün keçərlidir. Şifrə, kod və ya bank kartı üçün sahədə olanı heç vaxt oxumur.",
       "my_browser_act": "Öz brauzerinizin səhifəsində bir düyməni basır, bir sahəni doldurur, siyahıdan seçir, sürüşdürür və ya geri qayıdır, hər dəfə bir şey edir və hər birindən sonra səhifəni oxuyur. Yalnız Bragnan genişləndirməsində icazə verdiyiniz saytlarda. Həmişə soruşur: brauzerdə və ya Bragnanda bəli cavabınız ən çox {$computerLookMinutes} dəqiqə ərzində həmin sorğu və həmin sayt üçün keçərlidir və orada etdiyi hər şeyi əhatə edir. Həmin saytda nə edə bilirsinizsə, o da edə bilər: göndərmək, almaq və ya silmək. Səhifənin ətrafında bir çərçivə işlədiyi zamanı göstərir, onu dayandırmaq üçün bir düymə ilə. Şifrə, kod və ya bank kartını heç vaxt doldurmur və belə bir şeyi saxlayan formanı heç vaxt göndərmir: o hissəni siz edirsiniz.",
       "my_phone": "Telefonunuzdakı Bragnan tətbiqindən bir şey soruşur: harada olduğu, seçdiyiniz bir əlaqə, təqvimlərində {$phoneDays} günə qədər olan hadisələr və ya əlavə ediləcək bir hadisə. Tətbiq səbəbi izah edir, nəyin göndəriləcəyini göstərir və yalnız düyməni basdığınız zaman göndərir: heç nə öz-özünə verilmir və yalnız tətbiqdən istifadə etdiyiniz müddətdə işləyir. Dəqiq yeriniz soruşulmazsa, təxminən bir kilometrə yuvarlaqlaşdırılır. Sual bir gün gözləyir, sonra sorğu onsuz davam edir.",
@@ -13554,7 +13560,10 @@
       "copy_data": "APIs-də qoşduğunuz xidmətin bütün siyahısını, məsələn Notion verilənlər bazası və ya Airtable cədvəlini, cədvəllərinizdən birinə köçürür. Başlamazdan əvvəl ilk səhifəni oxuyur, sonra bu server xidmət üçün kifayət qədər yavaş, arxa planda davam edir. Xətadan sonra son sətirdən davam edir və heç bir sətir iki dəfə əlavə edilmir. Bu bir köçürmədir: xidmətdə sonrakı dəyişikliklər gəlmir. Xidmətdə heç nə yazılmır və silinmir, açarınız başqa yerə getmir. Paylaşılan məkanda digərləri sətirləri görür.",
       "list_data_copies": "Öz köçürmələrinizin siyahısını oxuyur: hansı xidmətdən, hansı cədvələ, neçə sətir, nəyi gözləyir və nə saxlanıla bilmədi. Heç nəyi dəyişmir.",
       "list_pages": "Səhifələrinizin adlarını və bir səhifə üçün hər vidcetin nə göstərdiyini oxuyur: növünü, başlığını, qeydin və ya bərkidilmiş cavabın ilk sözlərini. Heç nəyi dəyişmir və heç vaxt başqasının səhifələrini görmür.",
-      "change_page": "Siz istədikdə səhifə yaradır, ona başqa ad, simvol və ya rəng verir, vidcetlərini əlavə edir, dəyişdirir və ya silir. Sildiyi qeyd və ya bərkidilmiş cavab birdəfəlik itir. Heç vaxt səhifəni silmir: bunu siz səhifələrinizin ekranında edirsiniz. Orada özünüz aça bilmədiyiniz heç nəyi göstərə bilməz."
+      "change_page": "Səhifə yaradır, ona başqa ad, simvol və ya rəng verir və xahiş etdiyiniz zaman onun vidjetlərini əlavə edir, dəyişir və ya çıxarır. Çıxardığı qeyd və ya bərkidilmiş cavab həmişəlik itir. Səhifənin silinməsi hər dəfə sizdən soruşan başqa bir əməliyyatdır. Özünüz aça bilmədiyiniz heç nəyi orada göstərə bilməz.",
+      "find_things": "Bragnan-da nəyinsə ünvanını yapışdırın və ya adını verin: seyf elementi, fayl, tapşırıq, cədvəl, səhifə, avtomatlaşdırma, bacarıq, tətbiq. Bragnan onun nə cür şey olduğunu, adını, statusu və ya ölçüsü kimi bir neçə faktı və ondan nəyin istifadə etdiyini oxuyur. Seyf elementinin şifrəsini və ya açarını heç vaxt oxumur və yalnız özünüz aça biləcəyiniz şeyləri görür. Heç nəyi dəyişmir.",
+      "delete_things": "Xahiş etdiyiniz şeyləri, birini və ya bir neçəsini eyni vaxtda həmişəlik silir: seyf elementləri, avtomatlaşdırmalar, cədvəllər və ya onların sütunları, səhifələr, insanlar, bacarıqlar, paketlər və tətbiqlər. Fayllar və qovluqlar zibil qutusuna gedir, oradan onları geri qaytara bilərsiniz. Əvvəlcə hər şeyin adını və ondan nəyin istifadə etdiyini görürsünüz və hər dəfə cavab verirsiniz; seyf elementi üçün heç bir parametr sizin əvəzinizə cavab vermir. Onlardan biri silinə bilmirsə, heç biri silinmir. Tətbiqin saxladığı şeylər qalır, yenidən quraşdırsanız da. Şifrə menecerindən gələn və ya kimsənin sizinlə paylaşdığı element heç vaxt silinmir.",
+      "addresses_remove": "Bu Bragnan domenindəki ləqəbi və ya müvəqqəti ünvanı həmişəlik çıxarır: bundan sonra heç nə qəbul etmir və qəbul etdiyi şeylər qalır. Hər dəfə cavab verirsiniz. Əsas ünvanınız poçt qutunuzu saxlayır, ona görə də onu yalnız siz Mənim Bragnan, Ünvanlar bölməsində çıxara bilərsiniz."
     }
   },
   "notFound": {
