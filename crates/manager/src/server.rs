@@ -70,7 +70,7 @@ async fn status(State(m): State<Arc<Manager>>) -> Json<Status> {
         memory_bytes,
         memory_available_bytes,
         disk_free_bytes,
-        gvisor: install::has_gvisor().await,
+        gvisor: install::has_gvisor(&m.install).await,
         backups_encrypted: m.install.setting("BACKUP_AGE_RECIPIENT").is_some(),
         tls: m
             .install

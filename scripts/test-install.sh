@@ -366,7 +366,7 @@ step "uninstall keeps the data"
 "$dir/install.sh" uninstall --yes >"$log" 2>&1
 check "no container is left" test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project")"
 check "the database volume is kept" test -n "$(docker volume ls -q --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.volume=pgdata)"
-check "it says how to delete the data, without doing it" grep -q "docker volume rm" "$log"
+check "it says how to delete the data, without doing it" grep -q "${ENGINE:-docker} volume rm" "$log"
 
 step "install again on the kept data"
 "$dir/install.sh" install --yes "${admin[@]}" --admin-password-file "$tmp/password" >"$log" 2>&1
