@@ -49,11 +49,18 @@ export class DemoLife {
     return (weekday - new Date(this.now).getUTCDay() + 7) % 7 || 7;
   }
 
+  /** What the demo has data for is on, in the menus and in the lists of features. */
+  private turnOn(...ids: string[]) {
+    const features = this.state.object(`${V1}/me`)?.features;
+    if (Array.isArray(features)) for (const id of ids) if (!features.includes(id)) features.push(id);
+    for (const list of ["features", "admin/features"])
+      for (const one of items(this.state.entries.get(`GET ${V1}/${list}`)?.body))
+        if (ids.includes(String(one.id))) one.on = true;
+  }
+
   fill() {
     this.filled = true;
-    const features = this.state.object(`${V1}/me`)?.features;
-    if (Array.isArray(features))
-      for (const one of ["health_data", "bank_accounts"]) if (!features.includes(one)) features.push(one);
+    this.turnOn("health_data", "bank_accounts");
     this.calendar();
     this.birthdays();
     this.reminders();
