@@ -29,8 +29,8 @@ for (const [scheme, shade] of [
     // The demo's person chose the dark theme.
     if (scheme === "light") {
       const theme = page.getByRole("combobox", { name: "Theme" });
-      await theme.press("l");
-      await page.keyboard.press("Enter");
+      await theme.click();
+      await page.getByRole("option", { name: "Light" }).click();
       await expect(theme).toHaveText("Light");
     }
     await expect(page.locator("html")).toHaveAttribute("data-mantine-color-scheme", scheme);
