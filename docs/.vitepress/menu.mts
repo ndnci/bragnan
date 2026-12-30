@@ -32,6 +32,7 @@ export const menu = (adrs: Item[]): Item[] => [
       page("All in one container", "/operations/all-in-one"),
       page("Docker Compose", "/operations/docker-compose"),
       page("Podman", "/operations/podman"),
+      page("Without containers", "/operations/without-containers"),
       page("Updates", "/operations/updates"),
       page("The manager", "/operations/manager"),
       page("Domains", "/operations/domains"),

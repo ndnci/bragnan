@@ -193,6 +193,8 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Where [your own browser](sandbox.md#your-own-browser) is, for the choice `own`; it may hold a key, and is encrypted | `BRAGNAN_SANDBOX_OWN_BROWSER` |
 | The [other machines](sandbox-machines.md) where programs and browsers run: the code of each one, encrypted, eight at most; in **Administration → Instance** | `BRAGNAN_SANDBOX_MACHINES`, `BRAGNAN_SANDBOX_MACHINES_FILE` |
 | How a container that fails is started again: `unless-stopped` with Docker, `on-failure:50` with [Podman](podman.md), written by the installer; read by `compose.yml` | `BRAGNAN_RESTART` |
+| What runs Bragnan: `docker`, `podman`, or `none` for an install [without containers](without-containers.md); written by the installer, and not changed afterwards | `BRAGNAN_ENGINE` |
+| Where the worker listens for [a search by your own way out](web-search.md), for the time of that search: every address of its container, or one address of the machine without containers, given by the installer | `BRAGNAN_SEARCH_RELAY_ADDR` |
 | The most memory each service may take, in **Administration → Server** where the [manager](manager.md) is installed, or with `./install.sh memory NAME MB`; read by `compose.yml` | `BRAGNAN_API_MEMORY`, `BRAGNAN_WORKER_MEMORY`, `BRAGNAN_WEB_MEMORY`, `BRAGNAN_VOICE_MEMORY`, `BRAGNAN_LOCAL_MODELS_MEMORY`, `BRAGNAN_ANTIVIRUS_MEMORY`, `BRAGNAN_SEARCH_MEMORY`, `BRAGNAN_SIGNAL_MEMORY` |
 
 A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose

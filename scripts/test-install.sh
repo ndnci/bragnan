@@ -9,13 +9,16 @@
 # At the end it removes what it created: its containers, its volumes and its directory.
 # ENGINE=podman does all of it on Podman (ADR-0261), as root: the images are then those of Podman
 # (docker save bragnan-server:dev | sudo podman load).
+# ENGINE=none does it without containers (ADR-0262), as root on a machine with systemd: FOLDER is then the file
+# made by scripts/native-archive.sh, and no image is needed.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 under_guard -- "$@"
 cd "$BRAGNAN_ROOT"
 
 ENGINE="${ENGINE:-docker}"
-tmp="$(mktemp -d)"
+# /tmp is in memory on many machines, and a version without containers is a folder of more than 1 GB.
+if [ "$ENGINE" = none ]; then tmp="$(mktemp -d -p /var/tmp)"; else tmp="$(mktemp -d)"; fi
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/bin"
 if [ "$ENGINE" = podman ]; then
@@ -26,12 +29,19 @@ if [ "$ENGINE" = podman ]; then
   export PATH="$tmp/bin:$PATH"
 fi
 
+without_containers() { [ "$ENGINE" = none ]; }
+if without_containers; then
+  [ "$(id -u)" = 0 ] || die "without containers, Bragnan is made of services of the machine: run this test as root"
+  [ -f "${FOLDER:-}" ] || die "FOLDER=FILE: make it with scripts/native-archive.sh"
+fi
+
 SERVER_IMAGE="${SERVER_IMAGE:-bragnan-server}"
 WEB_IMAGE="${WEB_IMAGE:-bragnan-web}"
 TAG="${TAG:-dev}"
 manager_image="bragnan-manager"
 case "$SERVER_IMAGE" in */*) manager_image="${SERVER_IMAGE%/*}/bragnan-manager" ;; esac
 for img in "$SERVER_IMAGE:$TAG" "$WEB_IMAGE:$TAG" "$manager_image:$TAG"; do
+  if without_containers; then break; fi
   docker image inspect "$img" >/dev/null 2>&1 || die "image $img is missing: build it first (deploy/docker/)"
 done
 
@@ -50,14 +60,42 @@ check() { # description, then the test
   if "$@"; then c_ok "$what"; else die "FAILED: $what"; fi
 }
 
+# What answers for Compose: `docker compose`, or the version's own program.
+compose() {
+  if [ "$ENGINE" = none ]; then
+    "$dir/versions/$(sed -n 's/^BRAGNAN_VERSION=//p' "$dir/.env")/usr/local/bin/bragnan-native" native --dir "$dir" "$@"
+  else
+    (cd "$dir" && docker compose "$@")
+  fi
+}
+# Everything of this install that runs, or is there to be started: containers, or units.
+there() { # [service]
+  if [ "$ENGINE" = none ]; then
+    systemctl list-unit-files --no-legend "$project-${1:-*}.service" | grep -v '^$' || true
+  else
+    docker ps -aq --filter "label=com.docker.compose.project=$project" ${1:+--filter "label=com.docker.compose.service=$1"}
+  fi
+}
+export -f compose
+
 cleanup() {
   local status=$?
   if [ "$status" -ne 0 ] && [ -f "$log" ]; then
     echo "--- last installer output ---" >&2
     tail -n 40 "$log" >&2 || true
-    if [ -f "$dir/compose.yml" ]; then (cd "$dir" && docker compose logs --tail 40 api worker 2>&1 | tail -n 60 >&2) || true; fi
+    if [ -f "$dir/compose.yml" ]; then compose logs --tail 40 postgres api worker 2>&1 | tail -n 60 >&2 || true; fi
   fi
-  if [ -f "$dir/compose.yml" ]; then (cd "$dir" && docker compose down -v --remove-orphans >/dev/null 2>&1) || true; fi
+  if [ -f "$dir/compose.yml" ]; then compose down -v --remove-orphans >/dev/null 2>&1 || true; fi
+  local unit="/etc/systemd/system/$project-containers.service"
+  if [ -f "$unit" ]; then
+    systemctl disable --now "$project-containers.service" >/dev/null 2>&1 || true
+    rm -f "$unit"
+    systemctl daemon-reload || true
+  fi
+  if without_containers; then
+    rm -rf "$tmp"
+    exit "$status"
+  fi
   local v
   for v in $(docker volume ls -q --filter "label=com.docker.compose.project=$project") \
     $(docker volume ls -q --filter "label=bragnan.restore-of" | grep "^${project}_" || true); do
@@ -83,25 +121,59 @@ common=(--dir "$dir" --project "$project" --http-port "$port" --server-image "$S
   --web-image "$WEB_IMAGE" --version "$TAG" --yes)
 # Without a word about the engine, it is Docker: what everyone's command does.
 [ "$ENGINE" = docker ] || common+=(--engine "$ENGINE" --install-deps)
-psql() { (cd "$dir" && docker compose exec -T postgres psql -U postgres -d bragnan -tAq -c "$1"); }
+if without_containers; then common+=(--folder "$FOLDER"); fi
+psql() { compose exec -T postgres psql -U postgres -d bragnan -tAq -c "$1"; }
 objects() { docker volume ls -q --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.volume=objects; }
-in_objects() { docker run --rm --network none -v "$(objects):/data" pgvector/pgvector:0.8.7-pg17 sh -c "$1"; }
-manager_up() { (cd "$dir" && docker compose exec -T manager bragnan-manager check); }
-manager_api() { (cd "$dir" && docker compose exec -T manager curl -fsS -H "Authorization: Bearer $(cat "$dir/manager/token")" "$@"); }
+in_objects() {
+  if without_containers; then
+    compose run -v "$dir/data/objects:/data" --entrypoint sh folder -c "$1"
+  else
+    docker run --rm --network none -v "$(objects):/data" pgvector/pgvector:0.8.7-pg17 sh -c "$1"
+  fi
+}
+manager_up() { compose exec -T manager bragnan-manager check; }
+manager_url() {
+  local at=127.0.0.1
+  if [ "$ENGINE" = none ]; then at="$(awk '$2 == "manager" { print $1; exit }' "$dir/native/hosts")"; fi
+  echo "http://$at:8097$1"
+}
+manager_api() { # curl's options, then the path
+  compose exec -T manager curl -fsS -H "Authorization: Bearer $(cat "$dir/manager/token")" "${@:1:$#-1}" "$(manager_url "${*: -1}")"
+}
 # How the manager's job ended. It does not answer while a restore replaces it.
 job_state() {
   local state=running
   for _ in $(seq 300); do
-    state="$(manager_api http://127.0.0.1:8097/v1/status 2>/dev/null |
+    state="$(manager_api /v1/status 2>/dev/null |
       python3 -c 'import json, sys; print((json.load(sys.stdin).get("job") or {}).get("state", ""))' 2>/dev/null)" || state=running
     [ "$state" = running ] || break
     sleep 2
   done
   echo "$state"
 }
-export -f manager_api
-export dir
-key_sum() { docker run --rm --network none -v "$dir/secrets:/s:ro" pgvector/pgvector:0.8.7-pg17 sha256sum /s/master.key | cut -d' ' -f1; }
+export -f manager_api manager_url
+export dir ENGINE
+key_sum() {
+  if without_containers; then sha256sum "$dir/secrets/master.key" | cut -d' ' -f1; return; fi
+  docker run --rm --network none -v "$dir/secrets:/s:ro" pgvector/pgvector:0.8.7-pg17 sha256sum /s/master.key | cut -d' ' -f1
+}
+
+kept_files() {
+  if without_containers; then
+    compgen -G "$dir/data/*-before-restore-*" >/dev/null
+  else
+    [ -n "$(docker volume ls -q --filter "label=bragnan.restore-of=$(objects)")" ]
+  fi
+}
+kept_database() {
+  if without_containers; then
+    [ -s "$dir/data/pgdata/PG_VERSION" ]
+  else
+    [ -n "$(docker volume ls -q --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.volume=pgdata)" ]
+  fi
+}
+delete="$ENGINE volume rm"
+if without_containers; then delete="rm -rf $dir"; fi
 
 step "piped into a shell"
 check "a copy that is not from a release is refused when piped" bash -c \
@@ -111,7 +183,7 @@ step "dry run changes nothing"
 "$installer" install "${common[@]}" --url "$url" --dry-run >"$log" 2>&1
 check "dry run says what it would do" grep -q "would set: BRAGNAN_PUBLIC_URL=$url" "$log"
 check "no directory was created" test ! -e "$dir"
-check "no container was created" test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project")"
+check "nothing was created to run" test -z "$(there)"
 "$installer" install "${common[@]}" --url "$url" --dry-run --sandbox >"$log" 2>&1
 check "with --sandbox it would run programs under gVisor" grep -q "would set: BRAGNAN_SANDBOX_RUNTIME=runsc" "$log"
 check "and pin the runtime image to the release" grep -q "would set: BRAGNAN_SANDBOX_IMAGE=.*bragnan-sandbox-runtime:$TAG" "$log"
@@ -214,6 +286,23 @@ if [ "$ENGINE" = podman ]; then
   check "and they do" curl -fsS -o /dev/null --retry 30 --retry-delay 2 --retry-all-errors "$url/login"
 fi
 
+if without_containers; then
+  check "the engine is kept with the installation" grep -qx "BRAGNAN_ENGINE=none" "$dir/.env"
+  check "another engine is refused for it" bash -c "! '$dir/install.sh' install --engine docker --yes >/dev/null 2>&1"
+  check "its services start with the machine" systemctl is-enabled --quiet "$project.target"
+  for service in postgres api worker web; do
+    check "$service does not run as root" grep -qxE 'bragnan(-db|-web)?' <<<"$(systemctl show -p User --value "$project-$service.service")"
+  done
+  check "the database is not reached from outside" bash -c "! (exec 3<>'/dev/tcp/$(hostname -I | cut -d' ' -f1)/5432') 2>/dev/null"
+  # What a crash is: the service comes back by itself.
+  systemctl kill -s KILL "$project-web.service"
+  check "a service that dies comes back" curl -fsS -o /dev/null --retry 30 --retry-delay 2 --retry-all-errors "$url/login"
+  # What the start of the machine does.
+  systemctl stop "$project-*.service"
+  systemctl restart "$project.target"
+  check "and all of it does with the machine" curl -fsS -o /dev/null --retry 60 --retry-delay 2 --retry-all-errors "$url/login"
+fi
+
 step "install again: nothing changes"
 env_before="$(sha256sum <"$dir/.env")"
 key_before="$(key_sum)"
@@ -242,9 +331,9 @@ check "the assistant is as free as the installer was told" \
   test "$(psql "SELECT autonomy_admins || ' ' || autonomy_others FROM instance_settings")" = "free careful"
 
 step "a backup asked through the manager"
-check "without its token, the manager refuses" bash -c "! (cd '$dir' && docker compose exec -T manager curl -fsS -o /dev/null -X POST -d '{\"kind\":\"backup\"}' http://127.0.0.1:8097/v1/jobs)"
-check "an action it does not know is refused" bash -c "! manager_api -X POST -d '{\"kind\":\"shell\",\"command\":\"id\"}' http://127.0.0.1:8097/v1/jobs >/dev/null"
-manager_api -X POST -d '{"kind":"backup"}' http://127.0.0.1:8097/v1/jobs >/dev/null
+check "without its token, the manager refuses" bash -c "! compose exec -T manager curl -fsS -o /dev/null -X POST -d '{\"kind\":\"backup\"}' $(manager_url /v1/jobs)"
+check "an action it does not know is refused" bash -c "! manager_api -X POST -d '{\"kind\":\"shell\",\"command\":\"id\"}' /v1/jobs >/dev/null"
+manager_api -X POST -d '{"kind":"backup"}' /v1/jobs >/dev/null
 check "the backup job finished" test "$(job_state)" = "done"
 check "it is recorded for Health" test "$(psql "SELECT count(*) FROM backup_runs WHERE ok")" -ge 1
 check "the manager's backup sits with the others" test -n "$(find "$dir/backups" -name "bragnan-*.tar*" ! -name "*.sha256")"
@@ -260,7 +349,7 @@ check "and takes work again" test "$(psql "SELECT count(*) FROM maintenance")" =
 
 step "the manager can be left out, and put back"
 "$dir/install.sh" install --yes --no-manager >"$log" 2>&1
-check "it is removed" test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.service=manager)"
+check "it is removed" test -z "$(there manager)"
 check "and stays off" grep -q '^BRAGNAN_MANAGER=off' "$dir/.env"
 check "the web app still answers" curl -fsS -o /dev/null "$url/login"
 "$dir/install.sh" install --yes --manager >"$log" 2>&1
@@ -291,7 +380,7 @@ check "a corrupted backup is refused" bash -c "cp '$enc' '$tmp/bad.tar.age'; pri
 check "the user is back" test "$(psql "SELECT display_name FROM users")" = Ada
 check "the files are back" test "$(in_objects 'cat /data/restore-marker')" = original
 check "the replaced database is kept" test -n "$(psql "SELECT datname FROM pg_database WHERE datname LIKE 'bragnan_before_restore_%'")"
-check "the replaced files are kept" test -n "$(docker volume ls -q --filter label=bragnan.restore-of="$(objects)")"
+check "the replaced files are kept" kept_files
 check "a safety backup was taken first" grep -q "before the restore" "$log"
 check "the web app answers after the restore" curl -fsS -o /dev/null "$url/login"
 check "the API still signs the user in" bash -c "curl -fsS -o /dev/null -H 'Content-Type: application/json' -H 'Origin: $url' -d '{\"email\":\"admin@example.org\",\"password\":\"correct horse battery staple 42\"}' '$url/api/v1/auth/login'"
@@ -305,13 +394,13 @@ step "a restore asked through the manager"
 psql "UPDATE users SET display_name = 'Changed again'"
 in_objects 'echo changed again > /data/restore-marker'
 sed -i 's/^BACKUP_AGE_RECIPIENT=.*/BACKUP_AGE_RECIPIENT=/' "$dir/.env"
-listed="$(manager_api http://127.0.0.1:8097/v1/status | python3 -c 'import json, sys
+listed="$(manager_api /v1/status | python3 -c 'import json, sys
 for b in json.load(sys.stdin)["backups"]: print(b["file"], b.get("blocked"))')"
 check "the plain backup is listed and can be restored" grep -qx "$(basename "$plain") None" <<<"$listed"
 check "an encrypted one is listed with its reason" grep -qx "$(basename "$enc") encrypted" <<<"$listed"
-check "a file that is not a backup of the list is refused" bash -c "! manager_api -X POST -d '{\"kind\":\"restore\",\"file\":\"../.env\"}' http://127.0.0.1:8097/v1/jobs >/dev/null"
+check "a file that is not a backup of the list is refused" bash -c "! manager_api -X POST -d '{\"kind\":\"restore\",\"file\":\"../.env\"}' /v1/jobs >/dev/null"
 aside_before="$(psql "SELECT count(*) FROM pg_database WHERE datname LIKE 'bragnan_before_restore_%'")"
-manager_api -X POST -d "{\"kind\":\"restore\",\"file\":\"$(basename "$plain")\"}" http://127.0.0.1:8097/v1/jobs >/dev/null
+manager_api -X POST -d "{\"kind\":\"restore\",\"file\":\"$(basename "$plain")\"}" /v1/jobs >/dev/null
 check "the restore finished" test "$(job_state)" = "done"
 check "the user is back as in the backup" test "$(psql "SELECT display_name FROM users")" = Ada
 check "nothing is left aside: the backup made first has it" \
@@ -364,9 +453,12 @@ check "status lists the services" grep -q "api" "$log"
 
 step "uninstall keeps the data"
 "$dir/install.sh" uninstall --yes >"$log" 2>&1
-check "no container is left" test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project")"
-check "the database volume is kept" test -n "$(docker volume ls -q --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.volume=pgdata)"
-check "it says how to delete the data, without doing it" grep -q "${ENGINE:-docker} volume rm" "$log"
+check "nothing is left to run" test -z "$(there)"
+if without_containers; then
+  check "and no container of the optional parts" test -z "$(podman ps -aq --filter "label=com.docker.compose.project=$project")"
+fi
+check "the database is kept" kept_database
+check "it says how to delete the data, without doing it" grep -q "$delete" "$log"
 
 step "install again on the kept data"
 "$dir/install.sh" install --yes "${admin[@]}" --admin-password-file "$tmp/password" >"$log" 2>&1

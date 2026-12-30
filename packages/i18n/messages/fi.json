@@ -11288,6 +11288,7 @@
       "title": "Valinnaiset osat",
       "onPlatform": "{platform} pyörittää näitä palveluita. Yhden päälle tai pois kytkeminen ottaa Bragnanin uudelleen käyttöön siellä.",
       "machine": "Tällä palvelimella on {memory} muistia, nyt vapaana {free} ja levytilaa {disk}.",
+      "engine": "Bragnan toimii {engine, select, none {ilman kontteja, tämän koneen palveluina} podman {konteissa, Podmanin avulla} other {konteissa, Dockerin avulla}}.",
       "needs": "Käyttää jopa {need} muistia.",
       "memory": "Se käyttää jopa {need} muistia; nyt on vapaana {free}.",
       "short": "Se on enemmän kuin on vapaana: palvelin voi hidastua tai pysäyttää muita palveluita.",

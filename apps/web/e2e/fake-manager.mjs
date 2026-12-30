@@ -94,6 +94,7 @@ createServer((req, res) => {
       backups_encrypted: true,
       // Caddy is in front: verified domains get their certificates by themselves.
       tls: true,
+      engine: "docker",
       folder: "/opt/bragnan",
       folder_of_root: true,
       backups_kept: 5,

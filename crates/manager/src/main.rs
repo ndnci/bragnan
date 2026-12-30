@@ -4,6 +4,7 @@
 //!   `BRAGNAN_MANAGER_BIND` its address (default 127.0.0.1:8097); the token is read from
 //!   `manager/token` in that folder.
 //! - `bragnan-manager job ID`: one job, in a container the service starts.
+//! - `bragnan-manager native --dir DIR COMMAND`: what the installer asks of an install without containers.
 //! - `bragnan-manager check`: whether the service on the bind address answers (container health).
 
 use std::sync::Arc;
@@ -33,9 +34,11 @@ async fn serve() -> Result<(), String> {
             "the manager's token must be at least {MIN_TOKEN} characters"
         ));
     }
-    bragnan_manager::install::docker(&["version", "--format", "{{.Server.Version}}"])
-        .await
-        .map_err(|e| format!("container engine: {e}"))?;
+    if !bragnan_manager::install::native() {
+        bragnan_manager::install::docker(&["version", "--format", "{{.Server.Version}}"])
+            .await
+            .map_err(|e| format!("container engine: {e}"))?;
+    }
     let bind = bind();
     let listener = tokio::net::TcpListener::bind(&bind)
         .await
@@ -79,13 +82,17 @@ async fn shutdown() {
 }
 
 /// Whether the service on the bind address answers 200 on `/healthz`.
+/// Where the service that listens on `bind` is reached from its own machine.
+fn reached_at(bind: &str) -> String {
+    match bind.rsplit_once(':') {
+        Some(("" | "0.0.0.0" | "[::]", port)) => format!("127.0.0.1:{port}"),
+        _ => bind.to_owned(),
+    }
+}
+
 async fn check() -> bool {
-    let Some(port) = bind().rsplit(':').next().map(str::to_owned) else {
-        return false;
-    };
-    let url = format!("http://127.0.0.1:{port}/healthz");
     bragnan_net::download(
-        &url,
+        &format!("http://{}/healthz", reached_at(&bind())),
         bragnan_net::Policy::AllowPrivate,
         std::time::Duration::from_secs(3),
         1024,
@@ -100,6 +107,14 @@ async fn main() {
     let command = args.next();
     if command.as_deref() == Some("check") {
         std::process::exit(i32::from(!check().await));
+    }
+    #[cfg(target_os = "linux")]
+    if command.as_deref() == Some("native") {
+        let args: Vec<String> = args.collect();
+        std::process::exit(bragnan_manager::services::run(&args).unwrap_or_else(|e| {
+            eprintln!("{e}");
+            1
+        }));
     }
     let filter = tracing_subscriber::EnvFilter::try_from_default_env()
         .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info"));
@@ -116,5 +131,15 @@ async fn main() {
     if let Err(e) = done {
         tracing::error!(error = %e, "the manager stopped");
         std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn a_service_is_asked_where_it_listens() {
+        assert_eq!(super::reached_at("0.0.0.0:8097"), "127.0.0.1:8097");
+        assert_eq!(super::reached_at("[::]:8097"), "127.0.0.1:8097");
+        assert_eq!(super::reached_at("127.83.4.6:8097"), "127.83.4.6:8097");
     }
 }

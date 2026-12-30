@@ -11288,6 +11288,7 @@
       "title": "Valfria delar",
       "onPlatform": "{platform} kör dessa tjänster. Att slå på eller av en distribuerar Bragnan igen där.",
       "machine": "Denna server har {memory} minne, {free} ledigt nu och {disk} ledigt på disken.",
+      "engine": "Bragnan körs {engine, select, none {utan containrar, som tjänster på den här datorn} podman {i containrar, med Podman} other {i containrar, med Docker}}.",
       "needs": "Använder upp till {need} minne.",
       "memory": "Den använder upp till {need} minne; {free} är ledigt nu.",
       "short": "Det är mer än vad som är ledigt: servern kan bli långsam eller stoppa andra tjänster.",

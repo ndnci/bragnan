@@ -164,11 +164,16 @@ function Parts({
     <Card
       id="server-parts"
       title={t("parts.title")}
-      intro={t("parts.machine", {
-        memory: gib(st.memory_bytes),
-        free: gib(st.memory_available_bytes),
-        disk: gib(st.disk_free_bytes),
-      })}
+      intro={[
+        t("parts.machine", {
+          memory: gib(st.memory_bytes),
+          free: gib(st.memory_available_bytes),
+          disk: gib(st.disk_free_bytes),
+        }),
+        st.engine && t("parts.engine", { engine: st.engine }),
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {st.components.map((c) => {

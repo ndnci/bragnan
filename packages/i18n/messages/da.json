@@ -11288,6 +11288,7 @@
       "title": "Valgfri dele",
       "onPlatform": "{platform} kører disse tjenester. At slå en til eller fra genudruller Bragnan der.",
       "machine": "Denne server har {memory} hukommelse, {free} fri nu, og {disk} fri på disken.",
+      "engine": "Bragnan kører {engine, select, none {uden containere, som tjenester på denne maskine} podman {i containere, med Podman} other {i containere, med Docker}}.",
       "needs": "Bruger op til {need} hukommelse.",
       "memory": "Den bruger op til {need} hukommelse; {free} er fri nu.",
       "short": "Det er mere end der er fri: serveren kan blive langsom eller stoppe andre tjenester.",

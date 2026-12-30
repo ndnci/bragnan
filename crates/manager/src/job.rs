@@ -14,7 +14,7 @@ use tokio::io::{AsyncBufReadExt, AsyncRead, AsyncWriteExt, BufReader};
 use tokio::process::Command;
 use uuid::Uuid;
 
-use crate::install::{Install, docker};
+use crate::install::{Install, docker, native, systemd, unit_runs};
 use crate::{Action, Component, Job, Keep, Order, State, Step};
 
 /// The deployment files of a release are a few hundred kilobytes.
@@ -43,20 +43,27 @@ fn container_name(install: &Install) -> String {
     format!("{}-manager-job", install.project())
 }
 
+/// Whether the last job is still there: its container (one that ended and is not gone yet counts when `ended`), or
+/// its unit without containers.
+async fn there(install: &Install, ended: bool) -> Result<bool, String> {
+    if native() {
+        return Ok(unit_runs(&install.unit("manager-job")).await);
+    }
+    let filter = format!("name=^{}$", container_name(install));
+    Ok(
+        !docker(&["ps", if ended { "-aq" } else { "-q" }, "--filter", &filter])
+            .await?
+            .is_empty(),
+    )
+}
+
 /// The running job or the last one. A job whose container is gone did not finish: the machine
 /// restarted, or someone stopped it.
 pub async fn current(install: &Install) -> Option<Job> {
     let mut job: Job = serde_json::from_slice(&tokio::fs::read(state_file(install)).await.ok()?).ok()?;
     if job.state == State::Running {
-        let running = docker(&[
-            "ps",
-            "-q",
-            "--filter",
-            &format!("name=^{}$", container_name(install)),
-        ])
-        .await;
         // It may have ended between the two reads: only its own last word counts then.
-        if running.is_ok_and(|ids| ids.is_empty()) {
+        if there(install, false).await.is_ok_and(|there| !there) {
             let last = tokio::fs::read(state_file(install)).await.ok()?;
             job = serde_json::from_slice(&last).ok()?;
             if job.state == State::Running {
@@ -148,8 +155,22 @@ fn run_args(me: &serde_json::Value, name: &str, id: Uuid, env: &[&str]) -> Resul
     Ok(args)
 }
 
+/// The same without containers: a unit of its own, which an update that replaces this service leaves alone.
+fn unit_args(unit: &str, id: Uuid, env: &[&str]) -> Result<Vec<String>, String> {
+    let program =
+        std::env::var("BRAGNAN_MANAGER_LAUNCHER").map_err(|_| "the manager does not know its own file")?;
+    let mut args: Vec<String> = ["--quiet", "--collect", "--unit", unit].map(str::to_owned).into();
+    for key in env {
+        args.push(format!("--setenv={key}"));
+    }
+    args.extend(["--".to_owned(), program, "job".into(), id.to_string()]);
+    Ok(args)
+}
+
 /// What a job's container gets from this service's environment.
-const JOB_ENV: [&str; 4] = [
+const JOB_ENV: [&str; 6] = [
+    "BRAGNAN_MANAGER_NATIVE",
+    "BRAGNAN_MANAGER_LAUNCHER",
     "BRAGNAN_MANAGER_DIR",
     "BRAGNAN_UPDATE_MANIFEST_URL",
     "BRAGNAN_UPDATE_PUBLIC_KEY",
@@ -163,10 +184,8 @@ const NAME_WAIT: Duration = Duration::from_millis(500);
 /// The last job writes how it ended just before its container goes: its name is free a moment later. Waited for
 /// before the next job is written down, which would look interrupted without a container of that name.
 async fn name_is_free(install: &Install) -> Result<(), StartError> {
-    let filter = format!("name=^{}$", container_name(install));
     for _ in 0..NAME_TRIES {
-        let there = docker(&["ps", "-aq", "--filter", &filter]).await;
-        if there.map_err(StartError::Failed)?.is_empty() {
+        if !there(install, true).await.map_err(StartError::Failed)? {
             return Ok(());
         }
         tokio::time::sleep(NAME_WAIT).await;
@@ -180,7 +199,11 @@ pub async fn start(install: &Install, order: Order) -> Result<Job, StartError> {
     if current(install).await.is_some_and(|j| j.state == State::Running) {
         return Err(StartError::Busy);
     }
-    let me = own_container().await.map_err(StartError::Failed)?;
+    let me = if native() {
+        serde_json::Value::Null
+    } else {
+        own_container().await.map_err(StartError::Failed)?
+    };
     name_is_free(install).await?;
     let previous = tokio::fs::read(state_file(install)).await.ok();
     let job = Job {
@@ -197,16 +220,27 @@ pub async fn start(install: &Install, order: Order) -> Result<Job, StartError> {
         .into_iter()
         .filter(|k| std::env::var_os(k).is_some())
         .collect();
-    let args = run_args(&me, &container_name(install), job.id, &env).map_err(StartError::Failed)?;
+    let args = if native() {
+        unit_args(&install.unit("manager-job"), job.id, &env)
+    } else {
+        run_args(&me, &container_name(install), job.id, &env)
+    }
+    .map_err(StartError::Failed)?;
     // Saved before the container starts, which reads it.
     save(install, &job).await.map_err(StartError::Failed)?;
-    if let Err(e) = docker(&args).await {
+    let started = if native() {
+        systemd("systemd-run", &args).await
+    } else {
+        docker(&args).await
+    };
+    if let Err(e) = started {
         if let Some(p) = previous {
             let _ = tokio::fs::write(state_file(install), p).await;
         } else {
             let _ = tokio::fs::remove_file(state_file(install)).await;
         }
-        return Err(if e.contains("already in use") {
+        // What Docker says of a name, and systemd of a unit.
+        return Err(if e.contains("already in use") || e.contains("already loaded") {
             StartError::Busy
         } else {
             StartError::Failed(e)
@@ -333,14 +367,23 @@ async fn reboot(install: &Install, job: &mut Job, log: &mut tokio::fs::File) -> 
     if crate::install::rootless().await {
         return Err("Docker runs without root here: restart the server from its own console".into());
     }
-    let me = own_container().await?;
-    let image = me["Image"].as_str().ok_or("the manager's image is unknown")?;
+    let restart = if native() {
+        None
+    } else {
+        let me = own_container().await?;
+        let image = me["Image"].as_str().ok_or("the manager's image is unknown")?;
+        Some(reboot_args(image))
+    };
     let dir = install.dir.to_string_lossy().into_owned();
     let work = |what: &str| ["work", what, "--dir", &dir, "--yes"].map(str::to_owned);
     installer(install, job, log, &install.script(), &work("pause")).await?;
     job.step = Step::Starting;
     save(install, job).await?;
-    if let Err(e) = docker(&reboot_args(image)).await {
+    let restarted = match &restart {
+        Some(args) => docker(args).await,
+        None => systemd("systemctl", &["reboot"]).await,
+    };
+    if let Err(e) = restarted {
         let _ = installer(install, job, log, &install.script(), &work("resume")).await;
         return Err(e);
     }
@@ -389,13 +432,15 @@ struct Files {
     sha256: String,
     /// Its own installer.
     script: PathBuf,
+    /// Without containers, what the folder of its programs has to be: the installer downloads it itself.
+    folder: Option<String>,
 }
 
 impl Files {
     /// What tells the installer to use them. The images are here under this version's tag: pulling again could
     /// fetch others.
-    fn args(&self) -> [String; 6] {
-        [
+    fn args(&self) -> Vec<String> {
+        let mut args: Vec<String> = [
             "--bundle",
             &self.bundle.to_string_lossy(),
             "--sha256",
@@ -404,6 +449,11 @@ impl Files {
             "missing",
         ]
         .map(str::to_owned)
+        .into();
+        if let Some(sum) = &self.folder {
+            args.extend(["--folder-sha256".to_owned(), sum.clone()]);
+        }
+        args
     }
 }
 
@@ -469,6 +519,17 @@ async fn fetch(
     job.step = Step::Downloading;
     save(install, job).await?;
     let images = pull_images(install, &release, version).await?;
+    // The installer downloads the version's folder itself, and checks it against the signed list.
+    let folder = if native() {
+        let of = std::env::consts::ARCH;
+        let sum = release.native.get(of);
+        Some(
+            sum.cloned()
+                .ok_or_else(|| format!("the release list has no version without containers for {of}"))?,
+        )
+    } else {
+        None
+    };
     log.write_all(format!("{images} images match the signed release list\n").as_bytes())
         .await
         .map_err(|e| e.to_string())?;
@@ -477,6 +538,7 @@ async fn fetch(
         bundle: file,
         sha256: bundle.sha256.clone(),
         script,
+        folder,
     })
 }
 
@@ -535,7 +597,7 @@ async fn pull_images(install: &Install, release: &Release, version: &str) -> Res
         .ok_or("the settings name no server image")?;
     let prefix = server.rsplit_once('/').map_or("", |(p, _)| p);
     let mut n = 0;
-    for name in used_images(&install.setting("COMPOSE_PROFILES").unwrap_or_default()) {
+    for name in used_images(&install.setting("COMPOSE_PROFILES").unwrap_or_default(), native()) {
         let digest = release
             .images
             .get(name)
@@ -562,16 +624,21 @@ async fn pull_images(install: &Install, release: &Release, version: &str) -> Res
     Ok(n)
 }
 
-fn used_images(profiles: &str) -> Vec<&'static str> {
+fn used_images(profiles: &str, native: bool) -> Vec<&'static str> {
     let on = |p: &str| profiles.split(',').any(|x| x.trim() == p);
-    let mut images = vec!["server", "web"];
+    // Without containers, only what stays in one: the sandbox's controller is a program of the server's image.
+    let mut images = match native {
+        false => vec!["server", "web"],
+        true if on("sandbox") => vec!["server"],
+        true => vec![],
+    };
     for (profile, image) in [
         ("manager", "manager"),
         ("voice", "voice"),
         ("tunnels", "tunnels"),
         ("sandbox", "sandbox-runtime"),
     ] {
-        if on(profile) {
+        if on(profile) && !(native && profile == "manager") {
             images.push(image);
         }
     }
@@ -696,10 +763,16 @@ mod tests {
 
     #[test]
     fn only_the_images_in_use_are_pulled() {
-        assert_eq!(used_images(""), ["server", "web"]);
+        assert_eq!(used_images("", false), ["server", "web"]);
         assert_eq!(
-            used_images("tls,manager,sandbox"),
+            used_images("tls,manager,sandbox", false),
             ["server", "web", "manager", "sandbox-runtime"]
+        );
+        // Without containers, only what stays in one.
+        assert!(used_images("tls,manager", true).is_empty());
+        assert_eq!(
+            used_images("manager,sandbox", true),
+            ["server", "sandbox-runtime"]
         );
     }
 

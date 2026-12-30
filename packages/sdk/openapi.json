@@ -73432,6 +73432,15 @@
           }
         }
       },
+      "ServerEngine": {
+        "type": "string",
+        "description": "What runs Bragnan on its machine (`BRAGNAN_ENGINE`), chosen when it was installed.",
+        "enum": [
+          "docker",
+          "podman",
+          "none"
+        ]
+      },
       "ServerGpuUse": {
         "type": "object",
         "required": [
@@ -73856,6 +73865,17 @@
             "type": "integer",
             "format": "int64",
             "minimum": 0
+          },
+          "engine": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ServerEngine",
+                "description": "What runs Bragnan. Unknown from managers older than this field."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "folder": {
             "type": "string",

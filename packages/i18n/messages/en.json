@@ -11288,6 +11288,7 @@
       "title": "Optional parts",
       "onPlatform": "{platform} runs these services. Turning one on or off deploys Bragnan again there.",
       "machine": "This server has {memory} of memory, {free} free now, and {disk} free on its disk.",
+      "engine": "Bragnan runs {engine, select, none {without containers, as services of this machine} podman {in containers, with Podman} other {in containers, with Docker}}.",
       "needs": "Uses up to {need} of memory.",
       "memory": "It uses up to {need} of memory; {free} are free now.",
       "short": "That is more than is free: the server may become slow, or stop other services.",

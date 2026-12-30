@@ -434,7 +434,7 @@ async fn ask(
     let parsed = bragnan_net::validate_url(&url).map_err(|_| unavailable(cfg))?;
     // The search engine of this server goes out by the way out itself; Bragnan reaches it on the server.
     let relay = match (out, &cfg.away) {
-        (Some(out), Some(secret)) => Some(away::open(out, secret).await.map_err(|error| {
+        (Some(out), Some(secret)) => Some(away::open(cfg.away_at, out, secret).await.map_err(|error| {
             tracing::warn!(%error, "a search by a way out");
             unavailable(cfg)
         })?),

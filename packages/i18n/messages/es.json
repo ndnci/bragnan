@@ -11288,6 +11288,7 @@
       "title": "Partes opcionales",
       "onPlatform": "{platform} ejecuta estos servicios. Activar o desactivar uno vuelve a desplegar Bragnan allí.",
       "machine": "Este servidor tiene {memory} de memoria, {free} libre ahora, y {disk} libres en su disco.",
+      "engine": "Bragnan funciona {engine, select, none {sin contenedores, como servicios de esta máquina} podman {en contenedores, con Podman} other {en contenedores, con Docker}}.",
       "needs": "Usa hasta {need} de memoria.",
       "memory": "Usa hasta {need} de memoria; ahora hay {free} libres.",
       "short": "Es más de lo que está libre: el servidor puede volverse lento o detener otros servicios.",

@@ -110,6 +110,7 @@ images built with `make docker-build` (`--version dev`).
   works: the installer finds its socket and the group owning it; for the code sandbox, see
   [Docker without root](sandbox.md#docker-without-root). When only root can use Docker, the installer goes on through `sudo`.
   [Podman](podman.md) does as well, from 4.9 on: the installer takes it when it is there and Docker is not, or with `--engine podman`.
+  With `--engine none`, Bragnan runs [without containers](without-containers.md), as services of the machine.
 - To reach Bragnan from elsewhere: a domain name pointing at the machine, either for Caddy
   (ports 80 and 443 free) or for a reverse proxy you already run.
 - `age` to encrypt backups: offered when a backup needs it.

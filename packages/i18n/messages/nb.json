@@ -11288,6 +11288,7 @@
       "title": "Valgfrie deler",
       "onPlatform": "{platform} kjører disse tjenestene. Å slå en av eller på distribuerer Bragnan på nytt der.",
       "machine": "Denne serveren har {memory} minne, {free} ledig nå, og {disk} ledig på disken.",
+      "engine": "Bragnan kjører {engine, select, none {uten containere, som tjenester på denne maskinen} podman {i containere, med Podman} other {i containere, med Docker}}.",
       "needs": "Bruker opptil {need} minne.",
       "memory": "Den bruker opptil {need} minne; {free} er ledig nå.",
       "short": "Det er mer enn det som er ledig: serveren kan bli treg, eller stoppe andre tjenester.",

@@ -84,6 +84,7 @@ async fn status(State(m): State<Arc<Manager>>) -> Json<Status> {
         backups: m.install.backups(),
         can_reboot: !install::rootless().await,
         memory: m.install.memory(memory_bytes),
+        engine: Some(m.install.engine()),
         job: job::current(&m.install).await,
     })
 }

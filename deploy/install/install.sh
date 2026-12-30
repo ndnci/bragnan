@@ -190,6 +190,8 @@ What it installs
   --image-prefix P      registry and owner of the images, e.g. ghcr.io/<owner>
   --server-image IMG    server image without tag (default P/bragnan-server)
   --web-image IMG       web image without tag (default P/bragnan-web)
+  --folder FILE         with --engine none: the version's folder from a file on disk (checked
+                        against --folder-sha256, or FILE.sha256 beside it)
   --bundle FILE         deployment files from a release tarball on disk (checked against
                         FILE.sha256 or --sha256)
   --sha256 HASH         expected checksum of --bundle
@@ -200,9 +202,12 @@ What is missing on this machine
   --install-deps        install Docker, Compose, age or gVisor when they are missing, without
                         asking (with a terminal the installer asks; without one it only says what
                         to run)
-  --engine docker|podman  what runs the containers. The default is Docker, or Podman when it is
-                        here and Docker is not. Chosen on the first install, kept afterwards
-                        (docs/operations/podman.md)
+  --engine docker|podman|none  what runs Bragnan. The default is Docker, or Podman when it is
+                        here and Docker is not (docs/operations/podman.md). With none, Bragnan runs
+                        without containers, as services of this machine: only the sandbox, the
+                        browser and the other optional parts use Podman, if you want them
+                        (docs/operations/without-containers.md). Chosen on the first install, kept
+                        afterwards
 
 The code sandbox (where Bragnan runs the programs it writes)
   --sandbox             turn it on: installs gVisor, which gives each program its own kernel
@@ -312,7 +317,7 @@ EOF
 ORIG_ARGS=("$@")
 PROGRESS=0
 CMD=""
-INSTALL_DEPS=0 ENGINE=docker ENGINE_ASKED="" ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
+INSTALL_DEPS=0 ENGINE=docker ENGINE_ASKED="" FOLDER_FILE="" FOLDER_SHA="" ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
 DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 TIDY=0 WITH_VERSION=0 YES=0 DRY=0 RESTORE_FILE=""
@@ -626,8 +631,10 @@ while [ $# -gt 0 ]; do
     --dir) need_value "$@"; DIR="$2"; shift ;;
     --engine)
       need_value "$@"
-      case "$2" in docker | podman) ENGINE_ASKED="$2" ;; *) die "--engine is docker or podman" ;; esac
+      case "$2" in docker | podman | none) ENGINE_ASKED="$2" ;; *) die "--engine is docker, podman or none" ;; esac
       shift ;;
+    --folder) need_value "$@"; FOLDER_FILE="$2"; shift ;;
+    --folder-sha256) need_value "$@"; FOLDER_SHA="$2"; shift ;;
     --url) need_value "$@"; URL="$2"; shift ;;
     --domain) need_value "$@"; DOMAIN="$2"; shift ;;
     --tls) need_value "$@"; TLS="$2"; shift ;;
@@ -864,20 +871,47 @@ dc() {
   local -a clear=()
   local v
   while IFS= read -r v; do clear+=(-u "$v"); done < <(compgen -e | grep -E '^(BRAGNAN_|COMPOSE_|POSTGRES_|BACKUP_)' || true)
+  if without_containers; then
+    # The version's own program answers for its services, and hands the others to Compose.
+    (cd "$DIR" && env "${clear[@]}" "$(version_folder)/usr/local/bin/bragnan-native" native --dir "$DIR" "$@")
+    return
+  fi
   (cd "$DIR" && env "${clear[@]}" docker compose "$@")
 }
 project() { env_get COMPOSE_PROJECT_NAME; }
 installed() { [ -f "$ENV_FILE" ] && [ -f "$DIR/compose.yml" ]; }
 need_installed() { installed || die "no Bragnan install in $DIR (use --dir)"; }
 running() { installed && [ -n "$(dc ps -q 2>/dev/null)" ]; }
-volume() { # compose volume name -> docker volume
+volume() { # compose volume name -> docker volume, or its folder without containers
+  if without_containers; then
+    [ ! -d "$DIR/data/$1" ] || printf '%s' "$DIR/data/$1"
+    return 0
+  fi
   docker volume ls -q --filter "label=com.docker.compose.project=$(project)" \
     --filter "label=com.docker.compose.volume=$1" | head -n 1
+}
+# A copy of a volume beside it, for a restore that has to be undone.
+volume_beside() { # volume, copy
+  if without_containers; then mkdir -m 700 "$2"; else docker volume create --label "bragnan.restore-of=$1" "$2" >/dev/null; fi
+}
+volume_gone() { # volume
+  if without_containers; then
+    case "$1" in "$DIR"/data/*-before-restore-*) rm -rf "$1" ;; *) return 1 ;; esac
+  else docker volume rm "$1" >/dev/null; fi
+}
+volume_rm_words() { if without_containers; then echo "rm -rf"; else echo "$(engine_command) volume rm"; fi; }
+# How to read what the services say, and how to run something in one.
+logs_words() { if without_containers; then echo "journalctl -u '$(project)-*'"; else echo "$(compose_words) logs"; fi; }
+compose_words() {
+  if without_containers; then echo "$(version_folder)/usr/local/bin/bragnan-native native --dir $DIR"
+  else echo "cd $DIR && $ENGINE compose"; fi
 }
 pg_image() { full_image "$(grep -m 1 -E 'pgvector|postgres' <<<"$(dc config --images 2>/dev/null)" || true)"; }
 # Small jobs on volumes and on files owned by the server's user run in a throwaway container of
 # the database image (already on this machine): no network, removed at once.
-helper() { docker run --rm --network none --user 0 "$@"; }
+helper() {
+  if without_containers; then dc run "$@"; else docker run --rm --network none --user 0 "$@"; fi
+}
 
 # ---------------------------------------------------------------------------------------------
 # What is missing on this machine: checked first, then offered, never installed behind one's back
@@ -940,10 +974,15 @@ PODMAN_SOCKET=/run/podman/podman.sock
 SANDBOX_ENGINE_UNIT=bragnan-sandbox-engine
 SANDBOX_ENGINE_SOCKET=/run/bragnan/sandbox-engine.sock
 
-on_podman() { [ "$ENGINE" = podman ]; }
+on_podman() { [ "$ENGINE" != docker ]; } # without containers, those of the optional parts
+engine_command() { if on_podman; then echo podman; else echo docker; fi; }
 engine_name() { if on_podman; then echo Podman; else echo Docker; fi; }
 # In the manager's container: Docker's command there speaks to Podman's socket, and nothing of the machine is in reach.
 from_the_manager() { ! have podman && have docker; }
+without_containers() { [ "$ENGINE" = none ]; }
+# Whether a part that needs a container can be had here.
+NO_PODMAN="" # why the one that is here cannot be used
+containers_here() { ! without_containers || { have podman && [ -z "$NO_PODMAN" ]; }; }
 docker_is_podman() { grep -qi podman <<<"$(docker --version 2>/dev/null || true)"; }
 
 choose_engine() {
@@ -951,20 +990,39 @@ choose_engine() {
   kept="$(env_get BRAGNAN_ENGINE)"
   if installed && [ -z "$kept" ]; then kept=docker; fi
   if [ -n "$ENGINE_ASKED" ] && [ -n "$kept" ] && [ "$ENGINE_ASKED" != "$kept" ]; then
-    die "this Bragnan runs on $kept, and its data is in the volumes of $kept: back it up, then restore it in another folder (--dir) with --engine $ENGINE_ASKED"
+    case "$kept" in
+      none) die "this Bragnan runs without containers, and its data is in $DIR/data: back it up, then restore it in another folder (--dir) with --engine $ENGINE_ASKED" ;;
+      *) die "this Bragnan runs on $kept, and its data is in the volumes of $kept: back it up, then restore it in another folder (--dir) with --engine $ENGINE_ASKED" ;;
+    esac
   fi
   ENGINE="${ENGINE_ASKED:-$kept}"
   if [ -z "$ENGINE" ]; then
     if { ! have docker || docker_is_podman; } && have podman; then ENGINE=podman; else ENGINE=docker; fi
   fi
+  # Another machine for the assistant's programs is a container and nothing else.
+  if without_containers && [ "$CMD" = machine ]; then ENGINE=podman; fi
   if on_podman; then podman_as_docker; fi
+  if without_containers; then server_account; fi
 }
 
 # From here on, `docker` is Podman's command, for this script and what it starts.
 podman_as_docker() {
-  from_the_manager && return 0
+  from_the_manager && ! without_containers && return 0
   tmpdir
   mkdir -p "$TMP/engine"
+  if without_containers && ! have podman; then
+    # Nothing has to be there: no container, no image, no volume.
+    cat >"$TMP/engine/docker" <<'EOF'
+#!/bin/sh
+case "$1" in ps | volume | image | images | network | info | inspect | stats) exit 0 ;; esac
+echo "this part runs in a container, which needs Podman" >&2
+exit 127
+EOF
+    chmod 755 "$TMP" "$TMP/engine" "$TMP/engine/docker"
+    PATH="$TMP/engine:$PATH"
+    export PATH
+    return 0
+  fi
   # Podman says that Compose is another program before each answer of it. 4.9 only listens to its configuration: the line
   # it writes then ends with a colour, stuck to the first word of Compose.
   printf '[engine]\ncompose_warning_logs = false\n' >"$TMP/engine/containers.conf"
@@ -987,6 +1045,130 @@ full_image() { # name
     */*) printf 'docker.io/%s' "$1" ;;
     *) printf 'docker.io/library/%s' "$1" ;;
   esac
+}
+
+# ── Without containers (docs/operations/without-containers.md, ADR-0262) ──
+#
+# A version is one folder with everything it needs, PostgreSQL and its libraries included. The program in it that
+# answers for Compose (bragnan-native) writes the services of compose.yml as units of systemd.
+
+MIN_SYSTEMD=247
+version_folder() { printf '%s' "$DIR/versions/${1:-$(env_get BRAGNAN_VERSION)}"; }
+# The number of the account the server runs as: 10001 as in the containers, unless it was taken here.
+server_account() {
+  local n
+  n="$(id -u bragnan 2>/dev/null || true)"
+  MASTER_KEY_UID="${n:-$MASTER_KEY_UID}"
+}
+
+ensure_native() {
+  if [ "$(id -u)" != 0 ] && [ "$DRY" = 0 ]; then
+    again_as_root "Without containers, Bragnan is made of services of this machine, which only root can add." ||
+      fail "with --engine none, run this installer as root"
+    return 0
+  fi
+  local v tool
+  [ -d /run/systemd/system ] || { fail "without containers, Bragnan needs systemd, which runs its services"; return 0; }
+  v="$(systemctl --version 2>/dev/null | awk 'NR == 1 { print $2 }')"
+  if [ "${v%%[!0-9]*}" -lt "$MIN_SYSTEMD" ] 2>/dev/null; then
+    fail "systemd $v is too old: $MIN_SYSTEMD or newer is needed (Debian 11, Ubuntu 22.04, or newer)"
+    return 0
+  fi
+  case "$(uname -m)" in
+    x86_64 | amd64 | aarch64 | arm64) ;;
+    *) fail "there is no version of Bragnan without containers for $(uname -m)" ;;
+  esac
+  for tool in curl tar gzip nsenter useradd getent; do have "$tool" || fail "$tool is missing on this machine"; done
+  # Only the optional parts need it, and Bragnan runs without them.
+  if ! have podman && [ "$DRY" = 0 ] && [ "$PROBLEMS" = 0 ]; then
+    if may_install "The code sandbox, the browser, the voice and the search run in containers, with Podman. Install it now, with this system's package manager?"; then
+      podman_packages || warn "Podman could not be installed: the parts that need it stay off"
+    else
+      info "without Podman, the code sandbox and the browser stay off; install.sh component add sandbox turns them on later"
+    fi
+  fi
+  if have podman; then
+    local problems="$PROBLEMS" wrong="$WRONG"
+    ensure_podman
+    podman_as_docker
+    if [ "$PROBLEMS" -gt "$problems" ]; then
+      NO_PODMAN="${WRONG#"$wrong"}"
+      PROBLEMS="$problems" WRONG="$wrong"
+      warn "Bragnan itself does not need Podman: only the parts that run in containers stay off"
+    fi
+  fi
+}
+
+# Downloads a version's folder, checks it and puts it beside the one that runs, which does not notice.
+get_folder() { # version
+  local v="$1" name base want file part
+  # The one that runs is not replaced under itself. Another one is, unless it is what was asked for.
+  if [ -e "$(version_folder "$v")/.complete" ]; then
+    if [ "$v" = "$(env_get BRAGNAN_VERSION)" ] || [ -z "$FOLDER_SHA" ] ||
+      [ "$(cat "$(version_folder "$v")/.complete")" = "$FOLDER_SHA" ]; then return 0; fi
+  fi
+  case "$(uname -m)" in x86_64 | amd64) name=x86_64 ;; *) name=aarch64 ;; esac
+  name="bragnan-native-$v-linux-$name.tar.gz"
+  if [ "$DRY" = 1 ]; then
+    info "would download $name (about 400 MB) into $DIR/versions"
+    return 0
+  fi
+  step "Downloading $v"
+  mkdir -p "$DIR/versions"
+  chmod 755 "$DIR/versions"
+  part="$(mktemp -d "$DIR/versions/.part-XXXXXX")"
+  file="$FOLDER_FILE"
+  want="$FOLDER_SHA"
+  if [ -n "$file" ]; then
+    [ -f "$file" ] || die "no such file: $file"
+    if [ -z "$want" ] && [ -f "$file.sha256" ]; then want="$(cut -d' ' -f1 <"$file.sha256")"; fi
+  else
+    base="${RELEASE_BASE:-$RELEASE_BASE_DEFAULT}"
+    if placeholder "$base" || [ "$v" = latest ]; then
+      rm -rf "$part"
+      die "which version? Without containers, give --version X.Y.Z, or --folder FILE"
+    fi
+    file="$part/$name"
+    # Not in /tmp, which is in memory on many machines.
+    fetch "$base/v$v/$name" "$file"
+    if [ -z "$want" ]; then
+      fetch "$base/v$v/$name.sha256" "$part/sum"
+      want="$(cut -d' ' -f1 <"$part/sum")"
+    fi
+  fi
+  [ -n "$want" ] || { rm -rf "$part"; die "no checksum for $(basename "$file"): give --folder-sha256, or put $(basename "$file").sha256 beside it"; }
+  if [ "$(sha_of "$file")" != "$want" ]; then
+    rm -rf "$part"
+    die "$(basename "$file") does not match its checksum: nothing was changed"
+  fi
+  mkdir "$part/root"
+  tar -xzf "$file" -C "$part/root" --numeric-owner || { rm -rf "$part"; die "$(basename "$file") could not be unpacked: is the disk full?"; }
+  [ -x "$part/root/usr/local/bin/bragnan-native" ] || { rm -rf "$part"; die "$(basename "$file") is not a version of Bragnan"; }
+  chmod 755 "$part/root"
+  printf '%s\n' "$want" >"$part/root/.complete"
+  rm -rf "$(version_folder "$v")"
+  mv "$part/root" "$(version_folder "$v")"
+  rm -rf "$part"
+  ok "$v is here ($(du -sh "$(version_folder "$v")" | cut -f1))"
+}
+# The folders of the other versions, once this one runs: earlier ones, or one that did not start.
+tidy_folders() {
+  local f gone=0
+  for f in "$DIR"/versions/* "$DIR"/versions/.part-*; do
+    [ -d "$f" ] && [ "$f" != "$(version_folder)" ] || continue
+    rm -rf "$f"
+    gone=$((gone + 1))
+  done
+  [ "$gone" = 0 ] || info "$gone other version(s) removed from the disk"
+}
+# What stands in the way of the services' own addresses: something that listens on all of the machine's.
+native_ports() {
+  local port what
+  for port in 5432 8080 8097; do
+    what="$(awk -v p="$(printf '%04X' "$port")" 'FNR > 1 && $4 == "0A" { n = split($2, a, ":"); if (a[n] == p && a[1] ~ /^0+$/) f = 1 } END { if (f) print "yes" }' \
+      /proc/net/tcp /proc/net/tcp6 2>/dev/null || true)"
+    [ -z "$what" ] || fail "a program of this machine listens on every address at port $port, which Bragnan needs on one of its own (127.83.…): give that program an address, 127.0.0.1 for instance"
+  done
 }
 
 compose_of_podman() {
@@ -1070,6 +1252,7 @@ ensure_podman() {
 
 # Podman does not start containers again with the machine by itself, except those marked "always".
 start_with_the_machine() { # unit, filter of its containers
+  have podman || return 0
   on_podman && [ "$(id -u)" = 0 ] && ! from_the_manager || return 0
   local filters="--filter restart-policy=on-failure --filter $2"
   if [ "$DRY" = 1 ]; then
@@ -1138,6 +1321,11 @@ EOF
 podman_sandbox() { podman --url "unix://$SANDBOX_ENGINE_SOCKET" "$@"; }
 
 ensure_docker() {
+  if without_containers; then
+    [ "$(uname -s)" = Linux ] || die "without containers, Bragnan needs Linux: use Docker here"
+    ensure_native
+    return 0
+  fi
   [ "$(uname -s)" = Linux ] || return 0
   # Neither is here: the person chooses.
   if ! on_podman && [ -z "$ENGINE_ASKED" ] && ! have docker && [ "$DRY" = 0 ] && [ "$INSTALL_DEPS" = 0 ] && can_ask; then
@@ -1230,6 +1418,7 @@ free_port() { # from
 project_taken() { # name: containers or volumes of that compose project that are not this install
   local p="$1"
   [ "$p" = "$(project)" ] && installed && return 1
+  [ ! -e "/etc/systemd/system/$p.target" ] || return 0
   [ -n "$(docker ps -aq --filter "label=com.docker.compose.project=$p" 2>/dev/null)" ] && return 0
   [ -n "$(docker volume ls -q --filter "label=com.docker.compose.project=$p" 2>/dev/null)" ] && return 0
   return 1
@@ -1237,6 +1426,43 @@ project_taken() { # name: containers or volumes of that compose project that are
 
 # The Linux of a Windows PC. sudo and curl | bash lose the variables of WSL: the kernel says it.
 in_wsl() { case $(uname -r) in *microsoft* | *Microsoft*) return 0 ;; *) return 1 ;; esac; }
+
+preflight_engine() { # Docker or Podman, and Compose: no when the rest cannot be checked without it
+  if on_podman && ! have podman && ! from_the_manager; then
+    [ "$DRY" = 1 ] || fail "Podman is not installed (--install-deps installs it)"
+    info "Podman would be installed first; its checks follow then"
+    return 1
+  fi
+  if ! have docker; then
+    if [ "$DRY" = 1 ] && { [ "$INSTALL_DEPS" = 1 ] || can_ask; }; then
+      info "Docker would be installed first; its checks follow then"
+    elif [ "$DRY" = 0 ]; then
+      fail "Docker is not installed: \`install\` offers to install it (or add --install-deps), or see https://docs.docker.com/engine/install/"
+    fi
+    return 1
+  fi
+  if ! docker info >/dev/null 2>&1; then
+    fail "$(engine_name) does not answer: start it, or run this as a user allowed to use it"
+    return 1
+  fi
+  if on_podman; then
+    from_the_manager || ok "Podman $(podman version --format '{{.Client.Version}}' 2>/dev/null)"
+  else
+    ok "Docker $(docker version --format '{{.Server.Version}}' 2>/dev/null)"
+  fi
+  local cv
+  cv="$(docker compose version --short 2>/dev/null | sed 's/^v//' || true)"
+  if [ "$COMPOSE_COMES" = 1 ]; then
+    info "Docker Compose would come first"
+  elif [ -z "$cv" ]; then
+    fail "Docker Compose v2 is missing (the docker-compose-plugin package)"
+  elif ! version_ge "$cv" "$MIN_COMPOSE"; then
+    fail "Docker Compose $cv is too old: $MIN_COMPOSE or newer is needed"
+  else ok "Docker Compose $cv"; fi
+  if rootless; then
+    info "Docker runs rootless"
+  fi
+}
 
 preflight() { # sets the port, the project and the TLS choice
   step "Looking at this machine"
@@ -1277,45 +1503,21 @@ preflight() { # sets the port, the project and the TLS choice
   where="$DIR"
   while [ ! -d "$where" ]; do where="$(dirname "$where")"; done
   avail_kb="$(df -Pk "$where" | awk 'NR == 2 { print $4 }')"
-  if [ "$avail_kb" -lt 2097152 ]; then
+  # Without containers, a new version is a folder beside the one that runs, and its download.
+  if without_containers && [ "$avail_kb" -lt 3145728 ]; then
+    fail "$((avail_kb / 1024)) MB free under $where: without containers, a version needs 3 GB there, plus your files"
+  elif [ "$avail_kb" -lt 2097152 ]; then
     fail "$((avail_kb / 1024)) MB free under $where: Bragnan needs at least 2 GB, plus your files"
   elif [ "$avail_kb" -lt 10485760 ]; then
     warn "$((avail_kb / 1024 / 1024)) GB free under $where: 10 GB or more is recommended"
   else ok "$((avail_kb / 1024 / 1024)) GB free under $where"; fi
 
-  if on_podman && ! have podman && ! from_the_manager; then
-    [ "$DRY" = 1 ] || fail "Podman is not installed (--install-deps installs it)"
-    info "Podman would be installed first; its checks follow then"
-    return
-  fi
-  if ! have docker; then
-    if [ "$DRY" = 1 ] && { [ "$INSTALL_DEPS" = 1 ] || can_ask; }; then
-      info "Docker would be installed first; its checks follow then"
-    elif [ "$DRY" = 0 ]; then
-      fail "Docker is not installed: \`install\` offers to install it (or add --install-deps), or see https://docs.docker.com/engine/install/"
-    fi
-    return
-  fi
-  if ! docker info >/dev/null 2>&1; then
-    fail "$(engine_name) does not answer: start it, or run this as a user allowed to use it"
-    return
-  fi
-  if on_podman; then
-    from_the_manager || ok "Podman $(podman version --format '{{.Client.Version}}' 2>/dev/null)"
+  if without_containers; then
+    ok "without containers: services of this machine (systemd $(systemctl --version 2>/dev/null | awk 'NR == 1 { print $2 }'))"
+    if have podman; then ok "Podman $(podman version --format '{{.Client.Version}}' 2>/dev/null), for the parts that stay in containers"; fi
+    running || native_ports
   else
-    ok "Docker $(docker version --format '{{.Server.Version}}' 2>/dev/null)"
-  fi
-  local cv
-  cv="$(docker compose version --short 2>/dev/null | sed 's/^v//' || true)"
-  if [ "$COMPOSE_COMES" = 1 ]; then
-    info "Docker Compose would come first"
-  elif [ -z "$cv" ]; then
-    fail "Docker Compose v2 is missing (the docker-compose-plugin package)"
-  elif ! version_ge "$cv" "$MIN_COMPOSE"; then
-    fail "Docker Compose $cv is too old: $MIN_COMPOSE or newer is needed"
-  else ok "Docker Compose $cv"; fi
-  if rootless; then
-    info "Docker runs rootless"
+    preflight_engine || return 0
   fi
 
   # Existing install in this directory.
@@ -1336,11 +1538,11 @@ preflight() { # sets the port, the project and the TLS choice
   done
   if [ -n "$others" ]; then
     warn "this machine is not empty ($others). Bragnan will run beside them without touching them:"
-    info "its own containers, network and volumes, under its own project name"
+    if without_containers; then info "its own services, accounts and folder"; else info "its own containers, network and volumes, under its own project name"; fi
     info "the web app on ${BIND:-127.0.0.1} and a free port; ports 80 and 443 only with --domain when they are free"
     COEXIST=1
   else
-    ok "nothing else runs in $(engine_name) here"
+    if without_containers; then ok "no web server runs here yet"; else ok "nothing else runs in $(engine_name) here"; fi
   fi
 
   # Project name.
@@ -1386,6 +1588,7 @@ preflight() { # sets the port, the project and the TLS choice
   fi
   local domain="${DOMAIN:-$(env_get BRAGNAN_DOMAIN)}"
   if [ "$tls" = caddy ]; then
+    containers_here || fail "--tls caddy runs in a container, which needs Podman (--install-deps installs it)"
     [ -n "$domain" ] || fail "--tls caddy needs --domain"
     local caddy_mine=0
     [ "$mine" = 1 ] && [ -n "$(dc ps -q caddy 2>/dev/null)" ] && caddy_mine=1
@@ -1575,7 +1778,7 @@ dns_reminder() { # at the very end, when the name still does not point here
   say "  ${B}Before https://$d opens${N}"
   dns_records "$d"
   say "    The certificate then comes by itself within a few minutes. To ask for it at once:"
-  say "      cd $DIR && $ENGINE compose restart caddy"
+  say "      $(compose_words) restart caddy"
 }
 
 preflight_result() {
@@ -1784,9 +1987,20 @@ EOF
   ok "settings written; passwords are random and stay in .env"
 }
 
+# The accounts of the services and their folders, before a file is given to one of them.
+native_accounts() {
+  without_containers && [ "$DRY" = 0 ] || return 0
+  dc prepare
+  server_account
+}
+
 pull_policy() { echo "${PULL:-$1}"; }
 
 ensure_db_image() {
+  if without_containers; then
+    PG_IMAGE=folder # Its programs are in the version's folder.
+    return 0
+  fi
   PG_IMAGE="$(pg_image)"
   [ -n "$PG_IMAGE" ] || die "cannot read the database image from compose.yml"
   docker image inspect "$PG_IMAGE" >/dev/null 2>&1 || run docker pull -q "$PG_IMAGE" >/dev/null
@@ -2093,6 +2307,11 @@ sandbox() { # fresh: 1 on a first install, which may ask
     fi
   fi
   [ "$on" = 1 ] || return 0
+  if ! containers_here; then
+    step "The code sandbox"
+    warn "the code sandbox stays off: its programs run in containers, which need Podman. Later: $DIR/install.sh component add sandbox --install-deps"
+    return 0
+  fi
   SANDBOX_ON=1
   step "The code sandbox"
   runtime="$(env_get BRAGNAN_SANDBOX_RUNTIME)"
@@ -2323,6 +2542,11 @@ search() { # fresh: 1 on a first install, which may ask
     ! confirm_yes "  Install it now?" || on=1
   fi
   [ "$on" = 1 ] || return 0
+  if ! containers_here; then
+    step "Search on the web"
+    warn "SearXNG stays off: it runs in a container, which needs Podman. A service with a key works without, in Administration, Connected services"
+    return 0
+  fi
   step "Search on the web"
   search_on
   if [ "$(env_get BRAGNAN_WEB_SEARCH)" = searxng ]; then
@@ -2457,6 +2681,11 @@ cmd_component() {
     fi
   else
     step "Adding $COMPONENT"
+    if without_containers && [ "$COMPONENT" != manager ]; then
+      ensure_native
+      containers_here || die "$COMPONENT runs in a container, which needs Podman: add --install-deps"
+      if [ "$PROBLEMS" -gt 0 ]; then die "nothing was changed: $WRONG"; fi
+    fi
     case "$COMPONENT" in
       antivirus) antivirus_on ;;
       voice) voice_on ;;
@@ -2773,7 +3002,7 @@ way_in_done() { # what is left to do, once it runs
       if way_in_answers 20; then
         ok "https://$WAY_NAME opens Bragnan, from anywhere"
       elif [ "$kind" = cloudflare ]; then
-        warn "https://$WAY_NAME does not answer yet: in the tunnel's routes at Cloudflare, $WAY_NAME has to go to $WAY_TARGET (cd $DIR && $ENGINE compose logs way-in-cloudflare says what the tunnel does)"
+        warn "https://$WAY_NAME does not answer yet: in the tunnel's routes at Cloudflare, $WAY_NAME has to go to $WAY_TARGET ($(compose_words) logs way-in-cloudflare says what the tunnel does)"
       else
         warn "https://$WAY_NAME does not answer yet: a new address can take ten minutes to be known everywhere"
       fi
@@ -2803,7 +3032,7 @@ way_in_says() { # how people reach Bragnan now
       ;;
     cloudflare)
       dc exec -T way-in-cloudflare cloudflared tunnel --metrics 127.0.0.1:20241 ready >/dev/null 2>&1 ||
-        warn "the tunnel is not connected to Cloudflare: cd $DIR && $ENGINE compose logs way-in-cloudflare"
+        warn "the tunnel is not connected to Cloudflare: $(compose_words) logs way-in-cloudflare"
       ;;
   esac
 }
@@ -2887,6 +3116,7 @@ cmd_way_in() {
 # Before a first install writes anything: what nobody could be asked for later.
 way_in_ready() {
   [ -n "$WAY_IN" ] || return 0
+  containers_here || die "--way-in $WAY_IN runs in a container, which needs Podman (--install-deps installs it)"
   can_ask || [ -n "$WAY_KEY_FILE" ] || die "--way-in $WAY_IN needs --key-file without a terminal"
   [ "$WAY_IN" != cloudflare ] || can_ask || [ -n "$WAY_DOMAIN" ] || die "--way-in cloudflare needs --domain without a terminal"
 }
@@ -2904,6 +3134,20 @@ way_in() {
   fi
 }
 
+# "/name state health" of containers, and of the services without one.
+# The way in waits for Tailscale or Cloudflare: when they do not answer, Bragnan runs all the same.
+# Only a container that has a check has a health: Podman says an empty one, not none, when the check is turned off,
+# and 4.9 when there is none.
+states_of() { # ids
+  local id
+  local -a containers=()
+  for id in "$@"; do case "$id" in *.service) ;; *) containers+=("$id") ;; esac; done
+  if without_containers; then dc health "$@"; fi
+  [ "${#containers[@]}" -gt 0 ] || return 0
+  docker inspect --format '{{.Name}} {{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}|{{json .Config.Healthcheck}}' "${containers[@]}" |
+    sed -E '/\|\{"Test":\["CMD/! s/ [a-z]*\|.*/ none/; s/\|.*//' | grep -v -- '-way-in-' || true
+}
+
 # Every container running, and healthy when it has a health check (the worker has none, which
 # `docker compose up --wait` treats as a failure).
 wait_healthy() { # seconds [service...]
@@ -2913,11 +3157,7 @@ wait_healthy() { # seconds [service...]
     ids="$(dc ps -aq "$@")"
     if [ -n "$ids" ]; then
       # shellcheck disable=SC2086
-      # The way in waits for Tailscale or Cloudflare: when they do not answer, Bragnan runs all the same.
-      # Only a container that has a check has a health: Podman says an empty one, not none, when the check is turned off,
-      # and 4.9 when there is none.
-      states="$(docker inspect --format '{{.Name}} {{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}|{{json .Config.Healthcheck}}' $ids |
-        sed -E '/\|\{"Test":\["CMD/! s/ [a-z]*\|.*/ none/; s/\|.*//' | grep -v -- '-way-in-' || true)"
+      states="$(states_of $ids)"
       bad="$(awk '$2 == "exited" || $2 == "dead" || $3 == "unhealthy" { print substr($1, 2) }' <<<"$states")"
       if [ -n "$bad" ] && [ "$SECONDS" -gt $((deadline - 240)) ]; then
         warn "not starting: $bad"
@@ -2935,7 +3175,7 @@ wait_healthy() { # seconds [service...]
 reload_caddy() {
   has_profile tls || return 0
   dc exec -T caddy cat /etc/caddy/Caddyfile 2>/dev/null | cmp -s - "$DIR/Caddyfile" && return 0
-  dc up -d --no-deps --force-recreate caddy >/dev/null 2>&1 || warn "Caddy did not take its new Caddyfile: cd $DIR && $ENGINE compose up -d --force-recreate caddy"
+  dc up -d --no-deps --force-recreate caddy >/dev/null 2>&1 || warn "Caddy did not take its new Caddyfile: $(compose_words) up -d --force-recreate caddy"
 }
 
 bring_up() { # pull policy, seconds: yes when every service runs, and still does a moment later
@@ -2959,7 +3199,7 @@ start() { # pull policy
   fi
   # Before the wait: one part that fails must not keep the others from starting with the machine.
   start_with_the_machine "$(project)-containers" "label=com.docker.compose.project=$(project)"
-  bring_up "$1" 300 || die "a service did not become healthy; see: cd $DIR && $ENGINE compose logs"
+  bring_up "$1" 300 || die "a service did not become healthy; see: $(logs_words)"
 }
 
 setup_link() { # prints the link, or says the instance is set up
@@ -3042,8 +3282,8 @@ cmd_restart() {
     return
   fi
   quiet_down restart
-  dc restart || die "a service did not restart; see: cd $DIR && $ENGINE compose logs"
-  wait_healthy 300 || die "a service did not become healthy; see: cd $DIR && $ENGINE compose logs"
+  dc restart || die "a service did not restart; see: $(logs_words)"
+  wait_healthy 300 || die "a service did not become healthy; see: $(logs_words)"
   ok "$(project) runs again"
 }
 
@@ -3171,6 +3411,10 @@ abort_restore() { # new-database reason: undo, restart, stop
 # "running", and it would change the database that was just put back. By container, as a version that adds a service
 # leaves one that the files of the version before do not name, and Compose refuses to stop it.
 stop_all_but_postgres() {
+  if without_containers; then
+    dc stop --except postgres >/dev/null
+    return
+  fi
   local -a ids=()
   mapfile -t ids < <(dc ps -aq | grep -vxF "$(dc ps -aq postgres)" || true)
   [ "${#ids[@]}" -eq 0 ] || docker stop "${ids[@]}" >/dev/null
@@ -3233,12 +3477,12 @@ SQL
   if [ -n "$copy" ]; then
     helper -v "$vol:/data" -v "$copy:/before:ro" --entrypoint sh "$PG_IMAGE" -c \
       'find /data -mindepth 1 -delete && cp -a /before/. /data/'
-    docker volume rm "$copy" >/dev/null || true
+    volume_gone "$copy" || true
   fi
   helper -v "$DIR/secrets:/s" --entrypoint sh "$PG_IMAGE" -c \
     "[ ! -f /s/master.key.before-restore-$ts ] || mv /s/master.key.before-restore-$ts /s/master.key"
   bring_up missing 300 ||
-    die "your data is back as it was before, but Bragnan does not start; see: cd $DIR && $ENGINE compose logs"
+    die "your data is back as it was before, but Bragnan does not start; see: $(logs_words)"
 }
 
 do_restore() {
@@ -3324,11 +3568,11 @@ do_restore() {
     vol="$(volume objects)"
     [ -n "$vol" ] || die "the files volume of $(project) is missing"
     copy="${vol}-before-restore-${ts,,}"
-    docker volume create --label "bragnan.restore-of=$vol" "$copy" >/dev/null
+    volume_beside "$vol" "$copy"
     helper -v "$vol:/from:ro" -v "$copy:/to" --entrypoint sh "$PG_IMAGE" -c 'cp -a /from/. /to/'
     helper -v "$vol:/data" -v "$work:/backup:ro" --entrypoint sh "$PG_IMAGE" -c \
-      'find /data -mindepth 1 -delete && tar -C /data -xf /backup/objects.tar && chown -R 10001:10001 /data'
-    ok "files restored; the previous ones are kept in the volume $copy"
+      'find /data -mindepth 1 -delete && tar -C /data -xf /backup/objects.tar && chown -R '"$MASTER_KEY_UID:$MASTER_KEY_UID"' /data'
+    ok "files restored; the previous ones are kept in $copy"
   fi
 
   if [ -f "$work/master.key" ]; then
@@ -3383,13 +3627,13 @@ do_restore() {
   # An encrypted one cannot be read on this machine: the copies are then the quick way back.
   if [ "$TIDY" = 1 ] && [ -n "$safety" ] && [ "${safety%.age}" = "$safety" ]; then
     if dc exec -T postgres dropdb -U postgres "$aside"; then aside=""; fi
-    if [ -n "$copy" ] && docker volume rm "$copy" >/dev/null; then copy=""; fi
+    if [ -n "$copy" ] && volume_gone "$copy"; then copy=""; fi
     say "  What was there before is in $(basename "$safety")."
   fi
   [ -n "$aside$copy" ] || return 0
   say "  Kept aside, to remove once you are satisfied:"
-  [ -z "$aside" ] || say "    database: $ENGINE compose exec postgres dropdb -U postgres $aside"
-  [ -z "$copy" ] || say "    files:    $ENGINE volume rm $copy"
+  [ -z "$aside" ] || say "    database: $(compose_words) exec postgres dropdb -U postgres $aside"
+  [ -z "$copy" ] || say "    files:    $(volume_rm_words) $copy"
 }
 
 # ---------------------------------------------------------------------------------------------
@@ -3895,7 +4139,9 @@ cmd_install() {
   choose_url
   resolve_source install
   place_files
+  if without_containers; then get_folder "$VERSION_CHOSEN"; fi
   write_env
+  native_accounts
   master_key
   if [ "$fresh" = 1 ]; then
     way_in
@@ -3965,7 +4211,8 @@ go_back() { # from-version schema-before
       die "the database was changed by the new version and there is no backup to go back with; see $DIR/update-failed-$STAMP.log"
     restore_database "$KEEP_DUMP"
   fi
-  bring_up missing 300 || die "$from does not start either; see: cd $DIR && $ENGINE compose logs"
+  bring_up missing 300 || die "$from does not start either; see: $(logs_words)"
+  if without_containers; then tidy_folders; fi
   [ -z "$aside" ] || info "the database as the new version left it is kept as $aside"
 }
 
@@ -4043,6 +4290,8 @@ cmd_update() {
     return
   fi
   confirm "Update now? A backup is taken first." || [ "$DRY" = 1 ] || die "nothing was changed"
+  # Beside the version that runs: when it cannot be had, nothing was changed.
+  if without_containers; then get_folder "$VERSION_CHOSEN"; fi
   before="$(schema_version)"
   KEEP_DUMP="$(backup_dir)/.before-update-$STAMP.dump"
   # With the images already here (the manager fetches them first), nothing changes after the backup.
@@ -4076,6 +4325,7 @@ cmd_update() {
   fi
   rm -f "$KEEP_DUMP" "$ENV_FILE.before-$STAMP"
   tidy_images
+  if without_containers; then tidy_folders; fi
   ok "$(project) now runs $VERSION_CHOSEN"
 }
 
@@ -4094,28 +4344,34 @@ cmd_status() {
 
 cmd_uninstall() {
   need_installed
-  step "Removing the containers of $(project)"
-  say "  The data stays: the database, the files and the keys are in volumes and in $DIR."
-  confirm "Stop and remove Bragnan's containers?" || [ "$DRY" = 1 ] || die "nothing was changed"
+  if without_containers; then
+    step "Removing the services of $(project)"
+    say "  The data stays: the database, the files and the keys are in $DIR."
+  else
+    step "Removing the containers of $(project)"
+    say "  The data stays: the database, the files and the keys are in volumes and in $DIR."
+  fi
+  confirm "Stop and remove what runs of Bragnan?" || [ "$DRY" = 1 ] || die "nothing was changed"
   run dc down --remove-orphans
   [ "$DRY" = 1 ] && return
   if on_podman; then forget_unit "$(project)-containers.service"; fi
-  ok "containers removed; data kept"
+  if without_containers; then ok "services removed; data kept"; else ok "containers removed; data kept"; fi
   say ""
   say "  To install again with the same data: $DIR/install.sh install"
   say "  To delete the data for good (there is no undo; back it up first):"
   local v
   for v in $(docker volume ls -q --filter "label=com.docker.compose.project=$(project)"); do
-    say "    $ENGINE volume rm $v"
+    say "    $(engine_command) volume rm $v"
   done
   local workshops
   workshops="$(docker volume ls -q --filter "label=bragnan.sandbox=workshop")"
   if [ -n "$workshops" ]; then
     say "    Workshops (the software people's assistants installed). If this server runs another"
     say "    Bragnan, some of these are its own:"
-    for v in $workshops; do say "    $ENGINE volume rm $v"; done
+    for v in $workshops; do say "    $(engine_command) volume rm $v"; done
   fi
   say "    rm -rf $DIR"
+  if without_containers; then say "    for account in bragnan bragnan-db bragnan-web; do userdel \$account; done   # unless another Bragnan runs here"; fi
 }
 
 # Bragnan runs from a platform's template (Coolify, Dokploy): what the template cannot do on the
@@ -4169,9 +4425,9 @@ machine_remove() {
   say "  Remove it in Bragnan too: Administration, Instance, Other machines."
   say "  What stays here, and how to delete it:"
   say "    its code             rm -rf $DIR"
-  say "    the images it used   $ENGINE image ls | grep bragnan-"
+  say "    the images it used   $(engine_command) image ls | grep bragnan-"
   local v
-  for v in $(docker volume ls -q --filter "label=bragnan.sandbox=workshop"); do say "    a workshop           $ENGINE volume rm $v"; done
+  for v in $(docker volume ls -q --filter "label=bragnan.sandbox=workshop"); do say "    a workshop           $(engine_command) volume rm $v"; done
 }
 
 machine_address() { # one the other server may reach, as a first answer
@@ -4305,7 +4561,7 @@ cmd_machine() {
   done
   if [ "$state" != "running healthy" ]; then
     docker logs --tail 5 "$MACHINE_CONTAINER" 2>&1 | sed 's/^/    /' >&2 || true
-    die "the sandbox does not start (${state:-no container}); its log: $ENGINE logs $MACHINE_CONTAINER"
+    die "the sandbox does not start (${state:-no container}); its log: $(engine_command) logs $MACHINE_CONTAINER"
   fi
   start_with_the_machine "$MACHINE_CONTAINER" "name=$MACHINE_CONTAINER"
   ok "it runs, and starts again with this machine"

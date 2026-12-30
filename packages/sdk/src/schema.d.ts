@@ -23503,6 +23503,11 @@ export interface components {
             /** @description `files`, `trash`, `database`, `backups`, `models`, `images`, and `rest`: all that is of no kind. */
             kind: string;
         };
+        /**
+         * @description What runs Bragnan on its machine (`BRAGNAN_ENGINE`), chosen when it was installed.
+         * @enum {string}
+         */
+        ServerEngine: "docker" | "podman" | "none";
         ServerGpuUse: {
             /** Format: int64 */
             memory_bytes: number;
@@ -23645,6 +23650,7 @@ export interface components {
             components: components["schemas"]["ServerComponentStatus"][];
             /** Format: int64 */
             disk_free_bytes: number;
+            engine?: components["schemas"]["ServerEngine"] | null;
             /**
              * @description Where the install is on the machine, for the commands to run there. Empty from managers
              *     older than this field.

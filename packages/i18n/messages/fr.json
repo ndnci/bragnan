@@ -11288,6 +11288,7 @@
       "title": "Éléments optionnels",
       "onPlatform": "{platform} fait tourner ces services. En activer ou en désactiver un redéploie Bragnan là-bas.",
       "machine": "Ce serveur a {memory} de mémoire, dont {free} libres en ce moment, et {disk} libres sur son disque.",
+      "engine": "Bragnan tourne {engine, select, none {sans conteneur, comme services de cette machine} podman {dans des conteneurs, avec Podman} other {dans des conteneurs, avec Docker}}.",
       "needs": "Utilise jusqu’à {need} de mémoire.",
       "memory": "Il utilise jusqu’à {need} de mémoire ; {free} sont libres en ce moment.",
       "short": "C’est plus que ce qui est libre : le serveur peut ralentir, ou arrêter d’autres services.",

@@ -11288,6 +11288,7 @@
       "title": "İstəyə bağlı hissələr",
       "onPlatform": "{platform} bu xidmətləri işlədir. Birini yandırmaq və ya söndürmək Bragnan-ı yenidən orada yerləşdirir.",
       "machine": "Bu serverdə {memory} yaddaş var, hazırda {free} boşdur və diskdə {disk} boş yer var.",
+      "engine": "Bragnan {engine, select, none {konteynersiz, bu maşının xidmətləri kimi} podman {konteynerlərdə, Podman ilə} other {konteynerlərdə, Docker ilə}} işləyir.",
       "needs": "{need} qədər yaddaş istifadə edir.",
       "memory": "{need} qədər yaddaş istifadə edir; hazırda {free} boşdur.",
       "short": "Bu, boş olandan çoxdur: server yavaşlaya və ya digər xidmətləri dayandıra bilər.",

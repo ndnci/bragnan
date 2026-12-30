@@ -11288,6 +11288,7 @@
       "title": "Optionale Teile",
       "onPlatform": "{platform} betreibt diese Dienste. Einen ein- oder auszuschalten stellt Bragnan dort neu bereit.",
       "machine": "Dieser Server hat {memory} Arbeitsspeicher, davon {free} gerade frei, und {disk} frei auf seiner Festplatte.",
+      "engine": "Bragnan läuft {engine, select, none {ohne Container, als Dienste dieses Rechners} podman {in Containern, mit Podman} other {in Containern, mit Docker}}.",
       "needs": "Braucht bis zu {need} Arbeitsspeicher.",
       "memory": "Es braucht bis zu {need} Arbeitsspeicher; gerade sind {free} frei.",
       "short": "Das ist mehr als frei ist: Der Server kann langsam werden oder andere Dienste beenden.",

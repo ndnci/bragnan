@@ -11288,6 +11288,7 @@
       "title": "Optionele onderdelen",
       "onPlatform": "{platform} voert deze services uit. Het in- of uitschakelen van een service implementeert Bragnan opnieuw daar.",
       "machine": "Deze server heeft {memory} aan geheugen, {free} nu vrij, en {disk} vrij op de schijf.",
+      "engine": "Bragnan draait {engine, select, none {zonder containers, als diensten van deze machine} podman {in containers, met Podman} other {in containers, met Docker}}.",
       "needs": "Gebruikt tot {need} aan geheugen.",
       "memory": "Het gebruikt tot {need} aan geheugen; {free} is nu vrij.",
       "short": "Dat is meer dan er vrij is: de server kan traag worden of andere services stoppen.",

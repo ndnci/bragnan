@@ -11288,6 +11288,7 @@
       "title": "İsteğe bağlı parçalar",
       "onPlatform": "{platform} bu hizmetleri çalıştırır. Birini açıp kapatmak, Bragnan'ı oraya yeniden dağıtır.",
       "machine": "Bu sunucuda {memory} bellek var, şu anda {free} boş ve diskinde {disk} boş alan var.",
+      "engine": "Bragnan {engine, select, none {kapsayıcı olmadan, bu makinenin hizmetleri olarak} podman {kapsayıcılarda, Podman ile} other {kapsayıcılarda, Docker ile}} çalışır.",
       "needs": "{need} belleğe kadar kullanır.",
       "memory": "{need} belleğe kadar kullanır; şu anda {free} boş.",
       "short": "Bu, boş olandan daha fazla: sunucu yavaşlayabilir veya diğer hizmetleri durdurabilir.",

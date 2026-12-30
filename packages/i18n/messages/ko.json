@@ -11288,6 +11288,7 @@
       "title": "선택적 구성 요소",
       "onPlatform": "{platform}이(가) 이러한 서비스를 실행합니다. 하나를 켜거나 끄면 해당 위치에 Bragnan이 다시 배포됩니다.",
       "machine": "이 서버에는 {memory}의 메모리가 있으며, 현재 {free}가 사용 가능하고, 디스크에 {disk}가 사용 가능합니다.",
+      "engine": "Bragnan은 {engine, select, none {컨테이너 없이 이 컴퓨터의 서비스로} podman {컨테이너에서 Podman으로} other {컨테이너에서 Docker로}} 실행됩니다.",
       "needs": "최대 {need}의 메모리를 사용합니다.",
       "memory": "최대 {need}의 메모리를 사용하며, 현재 {free}가 사용 가능합니다.",
       "short": "사용 가능한 메모리보다 많습니다: 서버가 느려지거나 다른 서비스가 중단될 수 있습니다.",

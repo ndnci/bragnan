@@ -11288,6 +11288,7 @@
       "title": "可选组件",
       "onPlatform": "{platform} 运行这些服务。开启或关闭某个服务将在此处重新部署 Bragnan。",
       "machine": "此服务器拥有 {memory} 内存，当前空闲 {free}，磁盘空闲 {disk}。",
+      "engine": "Bragnan {engine, select, none {不使用容器，作为这台机器的服务} podman {在容器中，使用 Podman} other {在容器中，使用 Docker}}运行。",
       "needs": "最多使用 {need} 内存。",
       "memory": "它最多使用 {need} 内存；当前空闲 {free}。",
       "short": "这超过了空闲量：服务器可能会变慢，或停止其他服务。",

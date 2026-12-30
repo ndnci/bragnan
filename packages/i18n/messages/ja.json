@@ -11288,6 +11288,7 @@
       "title": "オプションパーツ",
       "onPlatform": "{platform} がこれらのサービスを実行します。オンまたはオフにすると、Bragnan が再度デプロイされます。",
       "machine": "このサーバーはメモリ {memory}、現在空き {free}、ディスク空き {disk} です。",
+      "engine": "Bragnan は{engine, select, none {コンテナなしで、このマシンのサービスとして} podman {コンテナで、Podman を使って} other {コンテナで、Docker を使って}}動いています。",
       "needs": "最大 {need} のメモリを使用します。",
       "memory": "最大 {need} のメモリを使用します。現在 {free} が空いています。",
       "short": "空き容量を超えています。サーバーが遅くなったり、他のサービスが停止する可能性があります。",

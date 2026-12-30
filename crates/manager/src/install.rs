@@ -84,8 +84,22 @@ impl Install {
             .is_some_and(|p| p.split(',').any(|p| p.trim() == name))
     }
 
+    /// The unit of one of its services, when it runs without containers (ADR-0262).
+    pub fn unit(&self, service: &str) -> String {
+        format!("{}-{service}.service", self.project())
+    }
+
     fn installed(&self, c: Component) -> bool {
         self.has_profile(c.name())
+    }
+
+    /// An install made before there was a choice runs on Docker.
+    pub fn engine(&self) -> crate::Engine {
+        match self.setting("BRAGNAN_ENGINE").as_deref() {
+            Some("none") => crate::Engine::None,
+            Some("podman") => crate::Engine::Podman,
+            _ => crate::Engine::Docker,
+        }
     }
 
     /// The memory each service may use, on a machine with `machine_bytes`.
@@ -102,7 +116,13 @@ impl Install {
         let mut out = Vec::new();
         for component in Component::ALL {
             let installed = self.installed(component);
-            let running = installed && service_running(&project, component.service()).await;
+            let service = component.service();
+            let running = installed
+                && if native() && crate::native::CORE.contains(&service) {
+                    unit_runs(&self.unit(service)).await
+                } else {
+                    service_running(&project, service).await
+                };
             out.push(ComponentStatus {
                 component,
                 installed,
@@ -113,7 +133,7 @@ impl Install {
     }
 }
 
-fn setting_in(text: &str, key: &str) -> Option<String> {
+pub(crate) fn setting_in(text: &str, key: &str) -> Option<String> {
     text.lines()
         .filter_map(|l| l.strip_prefix(key)?.strip_prefix('='))
         .next_back()
@@ -145,6 +165,51 @@ pub async fn docker<S: AsRef<std::ffi::OsStr>>(args: &[S]) -> Result<String, Str
     Ok(String::from_utf8_lossy(&out.stdout).trim().to_owned())
 }
 
+/// Whether this manager runs on the machine itself, for an install without containers (ADR-0262).
+pub fn native() -> bool {
+    std::env::var_os("BRAGNAN_MANAGER_NATIVE").is_some()
+}
+
+/// Runs a command of systemd and returns what it printed.
+pub async fn systemd<S: AsRef<std::ffi::OsStr>>(command: &str, args: &[S]) -> Result<String, String> {
+    let out = Command::new(command)
+        .args(args)
+        .stdin(Stdio::null())
+        .kill_on_drop(true)
+        .output()
+        .await
+        .map_err(|e| format!("{command}: {e}"))?;
+    if !out.status.success() {
+        return Err(String::from_utf8_lossy(&out.stderr).trim().to_owned());
+    }
+    Ok(String::from_utf8_lossy(&out.stdout).trim().to_owned())
+}
+
+pub async fn unit_runs(unit: &str) -> bool {
+    // "activating" as well: a job is, until it ends.
+    systemd("systemctl", &["show", "-p", "ActiveState", "--value", unit])
+        .await
+        .is_ok_and(|s| matches!(s.as_str(), "active" | "activating" | "reloading"))
+}
+
+/// What each service without a container uses now: its memory, and the processor over one second.
+async fn units_in_use(project: &str, processors: u32) -> Vec<Part> {
+    let names: Vec<String> = crate::native::CORE
+        .iter()
+        .map(|s| format!("{project}-{s}.service"))
+        .collect();
+    let read = async || {
+        let mut args = vec!["show", "-p", "Id,MemoryCurrent,CPUUsageNSec"];
+        args.extend(names.iter().map(String::as_str));
+        usage::units(project, &systemd("systemctl", &args).await.unwrap_or_default())
+    };
+    let before = read().await;
+    let started = std::time::Instant::now();
+    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    let now = read().await;
+    usage::between(&before, &now, started.elapsed(), processors)
+}
+
 async fn service_running(project: &str, service: &str) -> bool {
     let found = docker(&[
         "ps",
@@ -162,6 +227,19 @@ async fn service_running(project: &str, service: &str) -> bool {
 
 /// What each container of the machine uses now, Bragnan's or not: what weighs on it may be a neighbour.
 pub async fn containers(project: &str, processors: u32) -> Vec<Part> {
+    if !native() {
+        return only_containers(project, processors).await;
+    }
+    // Podman is there only for the optional parts.
+    let (mut units, others) = tokio::join!(
+        units_in_use(project, processors),
+        only_containers(project, processors)
+    );
+    units.extend(others);
+    units
+}
+
+async fn only_containers(project: &str, processors: u32) -> Vec<Part> {
     let listed = docker(&[
         "ps",
         "--format",
@@ -214,6 +292,9 @@ pub async fn graphics_cards(project: &str) -> Vec<Gpu> {
 
 /// Docker runs without root (unknown counts as such): what it starts has no hold on the machine.
 pub async fn rootless() -> bool {
+    if native() {
+        return false; // It is a service of the machine, run by root.
+    }
     docker(&["info", "--format", "{{json .SecurityOptions}}"])
         .await
         .map_or(true, |o| o.contains("rootless"))

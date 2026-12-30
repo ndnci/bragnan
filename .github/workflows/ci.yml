@@ -562,6 +562,10 @@ jobs:
         env:
           BUILDX_BUILDER: default
         run: make docker-build-aio && scripts/test-aio.sh
+      - name: The installer without containers (ADR-0262), from the images above
+        run: |
+          scripts/native-archive.sh bragnan:dev bragnan-manager:dev "$RUNNER_TEMP/bragnan-native.tar.gz"
+          sudo ENGINE=none FOLDER="$RUNNER_TEMP/bragnan-native.tar.gz" scripts/test-install.sh
 
   # Code, comments and documentation are written in English (cspell.json).
   # The programs that train a model on a table and a robot in a simulation (ADR-0114), with the versions of
