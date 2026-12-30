@@ -7529,7 +7529,9 @@
     "stepPull": "Pull the images and restart:",
     "stepCheck": "Open Health and check that everything is OK.",
     "rollbackSafe": "Going back is safe: set BRAGNAN_VERSION={version} again and restart.",
-    "rollbackRestore": "This version changes the database for good: to go back to {version}, restore the backup you made (make restore), then start {version} again.",
+    "rollbackRestore": "This version changes the database for good, and {version} cannot read it any more. To go back, restore the backup made before the update together with {version}.",
+    "goBack": "Go back to {version}",
+    "goBackInfo": "Puts back the backup made before the update, with the version of that time. What was done since is lost. You read what happens before anything starts.",
     "checkNowOff": "Turn the checks on first.",
     "checksLabel": "Look for new versions",
     "checksHelp": "Every six hours, Bragnan reads the signed list of releases.",
@@ -11343,7 +11345,9 @@
         "lost": "What was done since then is no longer there.",
         "first": "What is there now is backed up first. That backup will be at the top of this list.",
         "stops": "Bragnan stops while it is restored: a few minutes, longer with many files. You may have to sign in again.",
-        "fails": "If Bragnan does not start with it, everything comes back by itself as it is now."
+        "fails": "If Bragnan does not start with it, everything comes back by itself as it is now.",
+        "withVersion": "Also go back to Bragnan {version}",
+        "withVersionHelp": "It is the version that made this backup. Without it, Bragnan {current} stays, and adapts what comes back to itself."
       }
     },
     "antivirus": {
@@ -11393,6 +11397,7 @@
       "restore": "Go back to the backup of {date}",
       "restoring": {
         "verifying": "Checking that the backup is whole",
+        "downloading": "Downloading the version that made the backup",
         "going_back": "Bragnan did not start with it: what was there before is coming back"
       },
       "busy": "“{job}” is running. Wait until it is finished.",

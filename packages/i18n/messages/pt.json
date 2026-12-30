@@ -7529,7 +7529,9 @@
     "stepPull": "Transfira as imagens e reinicie:",
     "stepCheck": "Abra Saúde e verifique se está tudo OK.",
     "rollbackSafe": "Voltar é seguro: defina BRAGNAN_VERSION={version} novamente e reinicie.",
-    "rollbackRestore": "Esta versão altera a base de dados permanentemente: para voltar para {version}, restaure a cópia de segurança que fez (make restore) e depois inicie {version} novamente.",
+    "rollbackRestore": "Esta versão altera a base de dados permanentemente: a {version} deixa de a conseguir ler. Para voltar atrás, restaure a cópia de segurança feita antes da atualização juntamente com a {version}.",
+    "goBack": "Voltar à {version}",
+    "goBackInfo": "Repõe a cópia de segurança feita antes da atualização, com a versão de então. O que foi feito desde então perde-se. Lê o que vai acontecer antes de algo começar.",
     "checkNowOff": "Ative as verificações primeiro.",
     "checksLabel": "Procurar novas versões",
     "checksHelp": "A cada seis horas, o Bragnan lê a lista assinada de versões.",
@@ -11343,7 +11345,9 @@
         "lost": "O que foi feito desde então já não está lá.",
         "first": "O que existe agora é guardado primeiro. Essa cópia de segurança estará no topo desta lista.",
         "stops": "O Bragnan para enquanto é restaurado: alguns minutos, mais tempo com muitos ficheiros. Poderá ter de iniciar sessão novamente.",
-        "fails": "Se o Bragnan não iniciar com ela, tudo volta por si só ao estado atual."
+        "fails": "Se o Bragnan não iniciar com ela, tudo volta por si só ao estado atual.",
+        "withVersion": "Voltar também ao Bragnan {version}",
+        "withVersionHelp": "É a versão que fez esta cópia. Caso contrário, o Bragnan {current} mantém-se e adapta o que volta."
       }
     },
     "antivirus": {
@@ -11393,6 +11397,7 @@
       "restore": "Voltar à cópia de segurança de {date}",
       "restoring": {
         "verifying": "A verificar se a cópia de segurança está completa",
+        "downloading": "A transferir a versão que fez a cópia de segurança",
         "going_back": "O Bragnan não arrancou com ela: o que existia antes está a voltar"
       },
       "busy": "“{job}” está em execução. Aguarde até que termine.",

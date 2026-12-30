@@ -7529,7 +7529,9 @@
     "stepPull": "Téléchargez les images et redémarrez :",
     "stepCheck": "Ouvrez Santé et vérifiez que tout est OK.",
     "rollbackSafe": "Revenir en arrière est sans risque : remettez BRAGNAN_VERSION={version} et redémarrez.",
-    "rollbackRestore": "Cette version modifie la base de données de façon définitive : pour revenir à la {version}, restaurez la sauvegarde faite avant (make restore), puis relancez la {version}.",
+    "rollbackRestore": "Cette version modifie la base de données de façon définitive : la {version} ne peut plus la lire. Pour revenir en arrière, restaurez la sauvegarde faite avant la mise à jour en même temps que la {version}.",
+    "goBack": "Revenir à la {version}",
+    "goBackInfo": "Remet la sauvegarde faite avant la mise à jour, avec la version d’alors. Ce qui a été fait depuis est perdu. Vous lisez ce qui va se passer avant que quoi que ce soit ne commence.",
     "checkNowOff": "Activez d’abord la vérification.",
     "checksLabel": "Rechercher les nouvelles versions",
     "checksHelp": "Toutes les six heures, Bragnan lit la liste signée des versions.",
@@ -11343,7 +11345,9 @@
         "lost": "Ce qui a été fait depuis n’est plus là.",
         "first": "Ce qui est là maintenant est d’abord sauvegardé. Cette sauvegarde sera en haut de cette liste.",
         "stops": "Bragnan s’arrête pendant qu’elle est restaurée : quelques minutes, plus longtemps avec beaucoup de fichiers. Vous devrez peut-être vous reconnecter.",
-        "fails": "Si Bragnan ne démarre pas avec elle, tout revient tout seul comme maintenant."
+        "fails": "Si Bragnan ne démarre pas avec elle, tout revient tout seul comme maintenant.",
+        "withVersion": "Revenir aussi à Bragnan {version}",
+        "withVersionHelp": "C’est la version qui a fait cette sauvegarde. Sinon, Bragnan {current} reste en place et adapte à elle ce qui revient."
       }
     },
     "antivirus": {
@@ -11393,6 +11397,7 @@
       "restore": "Revenir à la sauvegarde du {date}",
       "restoring": {
         "verifying": "Vérification de l’intégrité de la sauvegarde",
+        "downloading": "Téléchargement de la version qui a fait la sauvegarde",
         "going_back": "Bragnan n’a pas démarré avec cette sauvegarde : ce qui était avant revient"
       },
       "busy": "« {job} » est en cours. Attendez que ce soit terminé.",

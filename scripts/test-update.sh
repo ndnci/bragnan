@@ -4,7 +4,8 @@
 # bragnan-server:dev, bragnan-web:dev and bragnan-manager:dev (SERVER_IMAGE, WEB_IMAGE and TAG choose others).
 #
 #   1. to a version that changes the database and then does not start: the older one runs again with everything in it;
-#   2. to this version: everything is still there, and the database is the same as in a new installation.
+#   2. to this version: everything is still there, and the database is the same as in a new installation;
+#   3. back to the older one, with the backup made before the update: the only way once the database has changed.
 #
 # FROM is the version five before the newest of CHANGELOG.md, unless it is given: somebody who does not update every
 # week goes past several at once. It works in a temporary directory, under a project name of its own, and removes what
@@ -126,6 +127,7 @@ is_all_there
 migrations="$(psql "SELECT count(*) FROM _sqlx_migrations")"
 rows >"$tmp/rows"
 env_before="$(sha256sum <"$dir/.env")"
+images_of_from=(--server-image "$(sed -n 's/^BRAGNAN_SERVER_IMAGE=//p' "$dir/.env")" --web-image "$(sed -n 's/^BRAGNAN_WEB_IMAGE=//p' "$dir/.env")")
 # An update keeps the name of the manager's image that the installation has: the one to test takes that name.
 manager_here="$(sed -n 's/^BRAGNAN_MANAGER_IMAGE=//p' "$dir/.env")"
 check "the installation names its manager's image" test -n "$manager_here"
@@ -161,6 +163,7 @@ step "from $FROM to this version, in one go"
 backups="$(find "$dir/backups" -name '*.sha256' | wc -l)"
 update_to "$TAG" || die "FAILED: the update from $FROM"
 check "a backup was made first" test "$(find "$dir/backups" -name '*.sha256' | wc -l)" -gt "$backups"
+before_update="$(find "$dir/backups" -name 'bragnan-*.tar' | sort | tail -n 1)"
 is_all_there
 check "another version answers" test "$(version_running)" != "$FROM"
 rows >"$tmp/rows-after"
@@ -191,6 +194,33 @@ if ! diff "$tmp/new.sql" "$tmp/updated.sql" >"$tmp/differs"; then
   die "FAILED: the database differs (< new installation, > updated from $FROM): scripts/check-migrations.sh says how to number a migration"
 fi
 c_ok "nothing differs"
+
+step "back to $FROM, with the backup made before the update"
+api POST /tasks '{"title":"Written after the update"}' >/dev/null
+env_after="$(sha256sum <"$dir/.env")"
+back() { "$dir/install.sh" restore "$before_update" --with-version --bundle "$tmp/from/$name" --yes "$@" >"$log" 2>&1; }
+if back --server-image "bragnan-nowhere-$$/server"; then die "FAILED: going back without the images is said to have worked"; fi
+check "without its images nothing starts to change" grep -q "could not download $FROM; nothing was changed" "$log"
+# The image of the web app in place of the server's: nothing of the server starts with it.
+docker tag "$WEB_IMAGE:$TAG" "bragnan-stopped-$$:$FROM"
+if back --server-image "bragnan-stopped-$$" "${images_of_from[@]:2}" --pull missing; then
+  die "FAILED: going back to a version that does not start is said to have worked"
+fi
+check "a version that does not start gives back what was there" grep -q "your data is back as it was before, with $TAG" "$log"
+check "the settings too" test "$(sha256sum <"$dir/.env")" = "$env_after"
+sign_in
+check "with what was written since" says "Written after the update" "$(api GET /tasks)"
+back "${images_of_from[@]}" ||
+  die "FAILED: going back to $FROM"
+check "it says which version runs again" grep -q "runs $FROM again" "$log"
+check "the settings name it" grep -qx "BRAGNAN_VERSION=$FROM" "$dir/.env"
+check "its own files are back" cmp -s "$tmp/from/bragnan-deploy-$FROM/compose.yml" "$dir/compose.yml"
+check "and its installer" cmp -s "$tmp/from/bragnan-deploy-$FROM/install.sh" "$dir/install.sh"
+is_all_there
+check "$FROM answers" test "$(version_running)" = "$FROM"
+check "what came after the backup is not there" bash -c "! grep -q 'Written after the update' <<<'$(api GET /tasks | tr -d "'")'"
+check "it is in the backup made before going back" grep -q "before the restore" "$log"
+check "the database is the one of $FROM" test "$(psql "SELECT count(*) FROM _sqlx_migrations")" = "$migrations"
 
 echo
 c_ok "update test passed ($FROM to $TAG)"

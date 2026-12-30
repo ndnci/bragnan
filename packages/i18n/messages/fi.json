@@ -7529,7 +7529,9 @@
     "stepPull": "Hae kuvat ja käynnistä uudelleen:",
     "stepCheck": "Avaa Kunto ja tarkista, että kaikki on kunnossa.",
     "rollbackSafe": "Taaksepäin palaaminen on turvallista: aseta BRAGNAN_VERSION={version} uudelleen ja käynnistä uudelleen.",
-    "rollbackRestore": "Tämä versio muuttaa tietokantaa pysyvästi: palataksesi versioon {version}, palauta tekemäsi varmuuskopio (tee restore), ja käynnistä {version} uudelleen.",
+    "rollbackRestore": "Tämä versio muuttaa tietokantaa pysyvästi, eikä {version} voi enää lukea sitä. Jos haluat palata, palauta ennen päivitystä tehty varmuuskopio yhdessä version {version} kanssa.",
+    "goBack": "Palaa versioon {version}",
+    "goBackInfo": "Palauttaa ennen päivitystä tehdyn varmuuskopion silloisella versiolla. Sen jälkeen tehty menetetään. Näet, mitä tapahtuu, ennen kuin mitään alkaa.",
     "checkNowOff": "Kytke tarkistukset päälle ensin.",
     "checksLabel": "Etsi uusia versioita",
     "checksHelp": "Kuuden tunnin välein Bragnan lukee allekirjoitetun julkaisulistan.",
@@ -11343,7 +11345,9 @@
         "lost": "Sen jälkeen tehtyä ei ole enää olemassa.",
         "first": "Nykyisestä tilanteesta tehdään ensin varmuuskopio. Se varmuuskopio on tämän listan ylimpänä.",
         "stops": "Bragnan pysähtyy, kun sitä palautetaan: muutama minuutti, pidempään jos tiedostoja on paljon. Sinun on ehkä kirjauduttava uudelleen sisään.",
-        "fails": "Jos Bragnan ei käynnisty sen kanssa, kaikki palautuu itsestään nykyiseen tilaan."
+        "fails": "Jos Bragnan ei käynnisty sen kanssa, kaikki palautuu itsestään nykyiseen tilaan.",
+        "withVersion": "Palaa myös versioon Bragnan {version}",
+        "withVersionHelp": "Tämä varmuuskopio tehtiin sillä versiolla. Muuten Bragnan {current} jää käyttöön ja mukauttaa palautetut tiedot itselleen."
       }
     },
     "antivirus": {
@@ -11393,6 +11397,7 @@
       "restore": "Palaa varmuuskopioon {date}",
       "restoring": {
         "verifying": "Tarkistetaan, että varmuuskopio on ehjä",
+        "downloading": "Ladataan versiota, jolla varmuuskopio tehtiin",
         "going_back": "Bragnan ei käynnistynyt sillä: aiempi sisältö palautuu"
       },
       "busy": "”{job}” on käynnissä. Odota, kunnes se on valmis.",

@@ -17785,6 +17785,11 @@ export interface components {
             file: string;
             /** Format: date-time */
             made_at: string;
+            /**
+             * @description The version of Bragnan that made it; unknown when it is encrypted, or when it was made by a build that no
+             *     release has.
+             */
+            version?: string | null;
         };
         InstanceDiscovery: {
             /**
@@ -22845,6 +22850,8 @@ export interface components {
             file: string;
             /** @enum {string} */
             kind: "restore";
+            /** @description With the version of Bragnan that made it, which a newer one replaced (ADR-0267). */
+            with_version?: boolean;
         } | {
             component: components["schemas"]["ServerComponent"];
             /** @enum {string} */
