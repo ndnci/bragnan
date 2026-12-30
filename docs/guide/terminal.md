@@ -48,9 +48,11 @@ The computer then has a session of its own. You see it in **Devices**, where you
 | `/model <name>` | choose the model of the next messages |
 | `/start` | you do not know where to begin: your assistant gets to know you in a few questions |
 | `/deep` | make the next message a deep research |
+| `/goal` | the next message is a [goal](goals.md): Bragnan goes on by itself, turn after turn, until it is reached |
 | `/think quick`, `/think deep` | answer the next message at once, or think about it longer |
 | `/check` | the answer to the next message is [checked](answers.md#check-before-answering) against what you asked before you get it |
 | `/urgent` | the next message goes first; your other requests go on by themselves after it |
+| `/plain` | the next message goes without [what your requests usually start with](usual-options.md) |
 | `/budget 2 30` | the most the next request may spend and, if you want, how many minutes it may work |
 | `/stop` | stop the last request |
 | `/sources` | the pages the last answer comes from |
@@ -114,7 +116,7 @@ itself: see [Bragnan in your code editor](coding-agents.md#bragnan-in-your-code-
 | `bragnan topics` | your topics |
 | `bragnan automations` | your [automations](../operations/automations.md); `automations show "Weekly review"`, `pause`, `resume`, `run`; `limits "Weekly review" stop` (or `past`) for what it does at the [limits of one request](../operations/automations.md#past-the-limits-of-one-request); `brief "Weekly review" in` (or `out`, `auto`) for whether the [morning brief](../operations/automations.md#told-in-the-morning-brief) tells it; `approve` shows what waits for you, a change Bragnan proposes or a program, and approves it (`--always` for the next versions too, `automations always "Weekly review" off` to be asked again), `decline`; `automations ask "Weekly review" on Tuesdays rather` asks Bragnan to change it, and without words to repair it |
 | `bragnan tables` | your tables; `tables show applications --view "To follow up"`, `tables add applications company=Acme state=Waiting`, `tables set`, `tables import prospects.csv`, `tables export`; `tables copies` says where the copies from connected services are, `--go-on` and `--stop` one |
-| `bragnan pages` | your [pages](pages.md); `pages show <page>`, `add "Trip" --start day`, `put <page> weather --with city=Lyon`, `take <page> <widget>`, `delete` |
+| `bragnan pages` | your [pages](pages.md); `pages show <page>`, `add "Trip" --start day`, `put <page> weather --with city=Lyon`, `take <page> <widget>`, `first <page>`, `delete` |
 | `bragnan chats` | your chat apps, and the groups and topics where your assistant answers; `chats answer <group> all` or `mention`, `chats space <group> <space>`, `chats subject <topic> <subject>`, `chats leave <group>` |
 | `bragnan files` | your files; `files get`, `put`, `edit`, `trash`; `files linked <file>` for the [notes](notes.md) around one, `files comments <file>`, `files comment <file> <words>` (`--about "words of the file"`, `--answers <id>`), `files settle <id>` (`--open`) |
 | `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen`; `tasks leave <task>` leaves one to Bragnan (`--on-its-day`: on the day it is due), `tasks stop <task>` stops it |

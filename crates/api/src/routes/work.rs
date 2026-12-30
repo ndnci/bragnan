@@ -456,6 +456,7 @@ mod tests {
             Action::Backup,
             Action::Restore {
                 file: "bragnan-20270110T031500Z.tar".into(),
+                with_version: false,
             },
             Action::Restart,
             Action::Reboot,

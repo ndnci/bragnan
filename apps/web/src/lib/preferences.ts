@@ -19,20 +19,26 @@ function usePreference<K extends keyof Preferences>(
   name: K,
   otherwise: Preferences[K],
 ): [Preferences[K], (value: Preferences[K], options?: { onSuccess?: () => void }) => void] {
+  const value = useMe().data?.user.preferences?.[name] ?? otherwise;
+  const save = useSavePreferences();
+  return [value, (value, options) => save({ [name]: value } as Partial<Preferences>, options)];
+}
+
+/** Changes several of them at once. */
+export function useSavePreferences() {
   const qc = useQueryClient();
   const notify = useNotify();
-  const value = useMe().data?.user.preferences?.[name] ?? otherwise;
   const save = useMutation({
-    mutationFn: (value: Preferences[K]) =>
+    mutationFn: (preferences: Partial<Preferences>) =>
       // Kept even when the page is left at once.
-      unwrap(api.PATCH("/api/v1/me", { body: { preferences: { [name]: value } }, keepalive: true })),
-    onMutate: async (value) => {
+      unwrap(api.PATCH("/api/v1/me", { body: { preferences }, keepalive: true })),
+    onMutate: async (preferences) => {
       await qc.cancelQueries({ queryKey: keys.me });
       const before = qc.getQueryData<Me>(keys.me);
       if (before)
         qc.setQueryData<Me>(keys.me, {
           ...before,
-          user: { ...before.user, preferences: { ...before.user.preferences, [name]: value } },
+          user: { ...before.user, preferences: { ...before.user.preferences, ...preferences } },
         });
       return { before };
     },
@@ -42,7 +48,7 @@ function usePreference<K extends keyof Preferences>(
       notify.error(error);
     },
   });
-  return [value, save.mutate];
+  return save.mutate;
 }
 
 /** Whether the steps of a finished request show at the top of its answer: an arrangement somebody made says it. */
@@ -119,6 +125,9 @@ export function useShownLayout() {
   const small = usePhoneLayout().layout;
   return usePhone() ? small : wide;
 }
+
+/** The page that opens when the person comes to Bragnan (ADR-0260), by its id; empty for the home screen. */
+export const useFirstPage = () => usePreference("first_page", "");
 
 /** The colour of the interface (ADR-0258): on screen, as chosen, and for who chose nothing. */
 export function useAccentChoice() {

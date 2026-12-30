@@ -34,6 +34,10 @@ async fn secret(
     url: &str,
 ) -> Uuid {
     let ws = personal(db, scope).await;
+    let mut metadata = json!({ "url": url });
+    if let Some(names) = bragnan_vault::extra::names(&serde_json::from_str(fields).unwrap()) {
+        metadata["extra"] = names;
+    }
     let mut tx = db.scoped(scope).await.unwrap();
     let meta = store::create(
         &mut tx,
@@ -43,7 +47,7 @@ async fn secret(
             workspace_id: ws,
             kind,
             name: name.into(),
-            metadata: json!({ "url": url }),
+            metadata,
             tags: vec![],
             fields: Zeroizing::new(fields.into()),
             expires_at: None,
@@ -284,7 +288,8 @@ async fn browser_handles_fill_a_sign_in_form_on_its_own_site_only() {
         me,
         SecretKind::Login,
         "Bank",
-        r#"{"username":"ada","password":"another-long-one"}"#,
+        r#"{"username":"ada","password":"another-long-one",
+            "extra":[{"id":"a1","label":"Customer number","value":"4207-1138"}]}"#,
         "https://bank.test/",
     )
     .await;
@@ -356,6 +361,9 @@ async fn browser_handles_fill_a_sign_in_form_on_its_own_site_only() {
     // A login without a two-step key says so instead of filling anything.
     let args = json!({ "site": "bank.test", "for": "browser" });
     let bank = find.call(ctx(), args).await.unwrap();
+    // A field the person added is known by its name, and filled in like the others (ADR-0273).
+    assert!(bank.content.contains("“Customer number”"), "{}", bank.content);
+    assert!(!bank.content.contains("4207-1138"), "{}", bank.content);
     let bank = handle_in(&bank.content).expect("a handle");
     let mut tx = db.scoped(me).await.unwrap();
     let item = broker::resolve(&mut tx, &env, me, &bank, run.id, act, "bank.test")
@@ -363,6 +371,12 @@ async fn browser_handles_fill_a_sign_in_form_on_its_own_site_only() {
         .unwrap();
     tx.commit().await.unwrap();
     assert!(matches!(fill_value(&item, "totp"), Err(ToolError::Invalid(_))));
+    assert_eq!(item.extra("customer number"), Some("4207-1138"));
+    assert_eq!(item.extra("Branch"), None);
+    assert_eq!(
+        broker::redact("no 4207-1138 here", &item.values()),
+        "no [secret] here"
+    );
 }
 
 /// A new login gets a password made on the server: the model only gets a handle for the browser,

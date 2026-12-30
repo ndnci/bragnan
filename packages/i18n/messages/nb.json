@@ -267,6 +267,10 @@
       "name": "Fortsett med et emne",
       "about": "Åpner forespørslene dine, for å ta opp en av dem igjen."
     },
+    "plain": {
+      "name": "Uten mine vanlige valg",
+      "about": "Denne meldingen følger ikke med noe av det forespørslene dine vanligvis starter med."
+    },
     "budget": {
       "about": "Det meste denne forespørselen kan bruke, og hvor lenge den kan jobbe."
     },
@@ -2240,7 +2244,10 @@
       "not_of_the_space": "Velg filer fra dette området: alle medlemmene må kunne åpne dem.",
       "not_here": "Et delt område har ingen egen modell.",
       "sign_in": "Denne tjenesten vil at du logger inn på dens egen side før assistenten din kan bruke den.",
-      "authorize_url": "Skriv inn adressen til innloggingssiden (https://)."
+      "authorize_url": "Skriv inn adressen til innloggingssiden (https://).",
+      "goal_under_way": "Denne samtalen har allerede et mål i gang.",
+      "goal_private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
+      "goals_full": "{$goalsOpen} mål er allerede i gang. Vent til ett er ferdig, eller gi opp ett."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -3729,6 +3736,11 @@
       "action": "Kontroller og rett det",
       "about": "Bragnan går gjennom det punkt for punkt. Tregere, og det koster litt mer.",
       "message": "Gå gjennom svaret ditt mot alt jeg ba om, og rett det som ikke passer."
+    },
+    "goal": {
+      "action": "Fortsett til det er ferdig",
+      "about": "Bragnan fortsetter av seg selv, runde etter runde, og sier fra når det er ferdig. Du godkjenner målet før det begynner.",
+      "message": "Gjør dette til et mål, og fortsett av deg selv til det er nådd. Si hvordan man kan se at det er nådd."
     }
   },
   "together": {
@@ -3760,6 +3772,26 @@
     "times": "{count, plural, one {Én gang per forespørsel} other {Opptil # ganger per forespørsel}}",
     "capped": "En administrator tillater {count, plural, one {det én gang} other {det # ganger}} på det meste.",
     "forbidden": "En administrator bestemte at en forespørsel alltid venter ved en grense."
+  },
+  "usual": {
+    "title": "Det hver forespørsel starter med",
+    "about": "Velg én gang hva du vil krysse av hver gang. Meldingsboksen viser det før du sender, og du kan fjerne det for én melding. Chatteapper, kommandoer via e-post og terminalen følger det også.",
+    "thinking": "Tenking",
+    "research": "Dyp research",
+    "check": "Sjekk før du svarer",
+    "limits": "Budsjett og tid",
+    "noLimits": "Ingen egne: instansens gjelder.",
+    "change": "Endre",
+    "changeLimits": "Endre budsjettet og tiden for hver forespørsel",
+    "limitsTitle": "Budsjett og tid for hver forespørsel",
+    "limitsHelp": "Hva hver nye forespørsel kan bruke, og hvor lenge den kan jobbe. Den stopper ved en av grensene med det den har funnet, og du kan gi den mer. Den går aldri ut over grensene for rollen din og for instansen.",
+    "researchCost": "Selv et lite spørsmål blir et langt søk: hvert svar tar mye lengre tid og koster mye mer. Budsjettet og tiden nedenfor kan holde det tilbake.",
+    "keep": "Behold for de neste",
+    "keepHint": "Hver ny forespørsel starter med disse valgene, til du endrer dem.",
+    "keepResearchHint": "Hver ny forespørsel blir en dyp research, mye tregere og dyrere, til du endrer det.",
+    "keepNone": "Start uten noe valg",
+    "keepNoneHint": "De neste forespørslene får ikke lenger noe som standard.",
+    "kept": "Beholdt for de neste forespørslene"
   },
   "automationCare": {
     "title": "Automatiseringer som forbedrer",
@@ -6194,6 +6226,9 @@
     "editor": {
       "new": "Nytt element",
       "edit": "Rediger element",
+      "copy": "Nytt element ut fra «{name}»",
+      "copyName": "{name} (kopi)",
+      "copyHelp": "Det du lar stå tomt, hentes fra originalen. Ingenting opprettes før du lagrer.",
       "kind": "Type",
       "workspace": "Arbeidsområde",
       "workspaceHelp": "Elementer kan deles med medlemmer av arbeidsområdet.",
@@ -6206,6 +6241,13 @@
       "cardHelp": "Assistenten ser aldri dette kortet: det fyller ut en betalingsside fra det, og betaler bare når du godkjenner eller en kjøpsregel tillater det. Et virtuelt kort med en forbruksgrense, som mange banker tilbyr, er det sikreste valget.",
       "codeDropping": "Fjern merket for «Fjern engangskoden» for å angi en ny."
     },
+    "extra": {
+      "title": "Andre felter",
+      "intro": "Alt annet som hører til dette elementet, under navnet du gir det: en klienthemmelighet, et kundenummer. Verdien er kryptert; navnet vises uten å åpne elementet.",
+      "value": "Verdi",
+      "add": "Legg til et felt",
+      "remove": "Fjern dette feltet"
+    },
     "show": "Vis",
     "hide": "Skjul",
     "hidesSoon": "Skjules igjen om {$secretSeconds} sekunder.",
@@ -6215,6 +6257,7 @@
     "copyFailed": "Nettleseren din tillot ikke kopiering. Vis verdien og kopier den manuelt.",
     "empty": "Ingenting å kopiere.",
     "edit": "Rediger",
+    "duplicate": "Dupliser",
     "delete": "Slett",
     "confirmDelete": "Slett «{name}»? Den kan ikke gjenopprettes.",
     "expired": "Denne varen er utløpt: den kan ikke lenger brukes. Rediger den for å sette nye verdier og en ny dato.",
@@ -6267,6 +6310,7 @@
         "copy": "kopiert",
         "totp": "engangskode",
         "edit": "redigert",
+        "duplicate": "duplisert",
         "broker": "brukt av {tool}"
       },
       "agent": "Bragnan (for {name})"
@@ -6290,6 +6334,8 @@
       "repeated": "Gjentatt i filen",
       "hasCode": "Engangskode",
       "codeDropped": "Ulestelig kodenøkkel utelatt",
+      "extraDropped": "Noen egendefinerte felter utelatt",
+      "extraDroppedInfo": "Dette elementet har flere egendefinerte felter enn hvelvet tar vare på, eller et som er for langt. De er fortsatt i filen din.",
       "importButton": "{count, plural, one {Importer # element} other {Importer # elementer}}",
       "imported": "{count, plural, one {# element importert.} other {# elementer importert.}}",
       "exportTitle": "Eksporter dine elementer",
@@ -7483,7 +7529,9 @@
     "stepPull": "Hent bildene og start på nytt:",
     "stepCheck": "Åpne Helse og sjekk at alt er OK.",
     "rollbackSafe": "Å gå tilbake er trygt: sett BRAGNAN_VERSION={version} igjen og start på nytt.",
-    "rollbackRestore": "Denne versjonen endrer databasen permanent: for å gå tilbake til {version}, gjenopprett sikkerhetskopien du tok (make restore), og start deretter {version} igjen.",
+    "rollbackRestore": "Denne versjonen endrer databasen permanent, og {version} kan ikke lese den lenger. For å gå tilbake må du gjenopprette sikkerhetskopien fra før oppdateringen sammen med {version}.",
+    "goBack": "Gå tilbake til {version}",
+    "goBackInfo": "Gjenoppretter sikkerhetskopien fra før oppdateringen med den daværende versjonen. Det som er gjort siden, går tapt. Du leser hva som skjer før noe starter.",
     "checkNowOff": "Slå på sjekkene først.",
     "checksLabel": "Se etter nye versjoner",
     "checksHelp": "Hver sjette time leser Bragnan den signerte listen over utgivelser.",
@@ -11297,7 +11345,9 @@
         "lost": "Det som ble gjort siden da er ikke lenger der.",
         "first": "Det som er der nå blir sikkerhetskopiert først. Den sikkerhetskopien vil være øverst på denne listen.",
         "stops": "Bragnan stopper mens den gjenopprettes: noen minutter, lenger med mange filer. Du må kanskje logge på igjen.",
-        "fails": "Hvis Bragnan ikke starter med den, kommer alt tilbake av seg selv slik det er nå."
+        "fails": "Hvis Bragnan ikke starter med den, kommer alt tilbake av seg selv slik det er nå.",
+        "withVersion": "Gå også tilbake til Bragnan {version}",
+        "withVersionHelp": "Det er versjonen som laget denne sikkerhetskopien. Ellers blir Bragnan {current} stående og tilpasser det som kommer tilbake."
       }
     },
     "antivirus": {
@@ -11347,6 +11397,7 @@
       "restore": "Gå tilbake til sikkerhetskopien fra {date}",
       "restoring": {
         "verifying": "Sjekker at sikkerhetskopien er hel",
+        "downloading": "Laster ned versjonen som laget sikkerhetskopien",
         "going_back": "Bragnan startet ikke med den: det som var der før, kommer tilbake"
       },
       "busy": "«{job}» kjører. Vent til den er ferdig.",
@@ -16952,6 +17003,8 @@
     },
     "measure": "Summerer nå plassen som hver del tar. Det kan ta et øyeblikk.",
     "vaultKeep": "Assistenten hadde lagt den her for en påmelding. Den blir liggende i hvelvet ditt for godt.",
+    "vaultAddField": "For det denne typen element ikke har plass til, som en klienthemmelighet eller et kundenummer. Du velger navnet, og Bragnan kan bruke det uten å se det.",
+    "vaultDuplicate": "Åpner et nytt element fylt ut fra dette. Du endrer det som er annerledes, og lagrer. Originalen blir som den er.",
     "api": {
       "check": "Kaller tjenesten nå med den lagrede nøkkelen, for å se at den fortsatt svarer. Ingenting endres der.",
       "read": "Åpner alt den ville få lov til å gjøre, slik at du kan kontrollere eller rette det før du godtar.",
@@ -17016,6 +17069,13 @@
       "askNew": "Tømmer denne widgeten for et annet emne. Samtalen blir liggende i forespørslene dine.",
       "askOpen": "Viser denne samtalen på startskjermen, med alt Bragnan gjorde for den."
     }
+  },
+  "asGoal": {
+    "title": "Mål",
+    "hint": "Bragnan fortsetter av seg selv til det er nådd, høyst {$goalTurns} runder. Hver runde koster som en forespørsel.",
+    "remove": "Svar bare én gang",
+    "private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
+    "role": "Rollen din lar ikke Bragnan jobbe av seg selv."
   },
   "selfCheck": {
     "title": "Kontroller før det svarer",
@@ -17463,6 +17523,18 @@
       "notYet": "Ingen bankkonto er tilkoblet ennå.",
       "connect": "Koble til en bank",
       "unknown": "Ukjent"
+    },
+    "first": {
+      "label": "Hva som åpnes først",
+      "about": "Det du ser når du kommer til Bragnan, i en nettleser og i telefonappen.",
+      "home": "Hjemmeskjermen",
+      "homeHint": "Kulen, forespørslene dine og meldingsboksen.",
+      "badge": "Åpnes først",
+      "badgeInfo": "Du ser denne siden når du kommer til Bragnan. Menyen setter hjemmeskjermen først igjen.",
+      "do": "Åpne denne siden først",
+      "doAbout": "Du ser den når du kommer til Bragnan. Hjemmeskjermen er fortsatt ett trykk unna.",
+      "undo": "Åpne hjemmeskjermen først",
+      "undoAbout": "Denne siden blir her sammen med de andre."
     }
   }
 }

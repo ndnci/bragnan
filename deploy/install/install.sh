@@ -295,6 +295,8 @@ Backups
   --no-backup           update or restore without the safety backup first
   --tidy                with restore: once Bragnan runs again, remove the copies it kept aside, when
                         the safety backup holds the same and can be read on this server
+  --with-version        with restore: also put back the version of Bragnan that made the backup, whose
+                        database a newer version changes for good
 
 Behaviour
   -y, --yes             answer yes to questions; needed when there is no terminal
@@ -313,7 +315,7 @@ CMD=""
 INSTALL_DEPS=0 ENGINE=docker ENGINE_ASKED="" ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
 DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
-AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 TIDY=0 YES=0 DRY=0 RESTORE_FILE=""
+AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 TIDY=0 WITH_VERSION=0 YES=0 DRY=0 RESTORE_FILE=""
 SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MEMORY_OF="" MEMORY_MB="" MAIN_DOMAIN="" WORK_ACTION=""
 MACHINE_ACTION="" MACHINE_NAME="" MACHINE_ADDRESS="" NEW_CODE=0
 WAY_IN="" WAY_PUBLIC=0 WAY_KEY_FILE="" WAY_DOMAIN=""
@@ -677,6 +679,7 @@ while [ $# -gt 0 ]; do
     --admin-password-file) need_value "$@"; ADMIN_PASSWORD_FILE="$2"; shift ;;
     --no-backup) NO_BACKUP=1 ;;
     --tidy) TIDY=1 ;;
+    --with-version) WITH_VERSION=1 ;;
     -y | --yes) YES=1 ;;
     --dry-run) DRY=1 ;;
     --progress) PROGRESS=1 ;;
@@ -3208,6 +3211,9 @@ SQL
 # Whether a version is another one or newer: a pre-release comes before its release.
 version_reached() { version_ge "${1//-/\~}" "${2//-/\~}"; } # version wanted
 
+# The version that made the backup, when it comes back with it (--with-version).
+BACK_TO=""
+
 # What was restored does not run here: the database, the files and the key of before come back.
 undo_restore() { # files-volume copy-of-it
   local vol="$1" copy="$2" refused="bragnan_refused_${ts,,}"
@@ -3216,6 +3222,7 @@ undo_restore() { # files-volume copy-of-it
   chmod 600 "$DIR/restore-failed-$ts.log"
   info "what Bragnan said is kept in restore-failed-$ts.log"
   stop_all_but_postgres
+  [ -z "$BACK_TO" ] || put_files_back
   dc exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d postgres -q <<SQL
 SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname IN ('bragnan', '$aside') AND pid <> pg_backend_pid();
 ALTER DATABASE bragnan RENAME TO $refused;
@@ -3267,8 +3274,23 @@ do_restore() {
   if [[ "$made_by" =~ ^[0-9]+\. && "$running" =~ ^[0-9]+\. ]] && ! version_reached "$running" "$made_by"; then
     die "this backup was made by Bragnan $made_by, newer than the $running that runs here: update Bragnan first"
   fi
+  if [ "$WITH_VERSION" = 1 ] && [ "$made_by" != "$running" ]; then
+    # It becomes part of an address: nothing but a version.
+    [[ "$made_by" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] ||
+      die "this backup does not say which published version made it: restore it without --with-version"
+    BACK_TO="$made_by"
+    STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+    VERSION="$made_by"
+    choose_version
+    preflight
+    preflight_result
+    choose_images
+    choose_url
+    resolve_source update
+  fi
   say ""
   say "  This replaces the database and the files of $(project) with the backup's."
+  [ -z "$BACK_TO" ] || say "  Bragnan $BACK_TO, which made it, takes the place of $running."
   say "  Nothing is deleted: the current database is renamed, the current files are copied to"
   say "  their own volume, and a backup is taken first."
   if [ "$YES" = 0 ]; then
@@ -3277,10 +3299,14 @@ do_restore() {
     [ "$REPLY" = restore ] || die "nothing was changed"
   fi
   if [ "$DRY" = 1 ]; then
+    [ -z "$BACK_TO" ] || info "would download Bragnan $BACK_TO first, and start it instead of $running"
     info "would back up, stop the services, restore into a new database and swap it in, copy the current files aside and unpack the backup's"
     return
   fi
 
+  if [ -n "$BACK_TO" ] && [ "$(pull_policy always)" = always ]; then
+    fetch_version "$BACK_TO" || die "could not download $BACK_TO; nothing was changed and $running still runs"
+  fi
   quiet_down restart
   if [ "$NO_BACKUP" = 0 ]; then
     do_backup "before the restore"
@@ -3324,9 +3350,27 @@ do_restore() {
 
   # The pause was written in the database that was replaced; the worker ends the backup's own.
   QUIET=0
-  if ! bring_up missing 300; then
+  # Only now: the version that ran must not find the database of the other one, nor the other way round. Apart, and not
+  # in the condition below, where a command that fails would be passed over: whatever stops there brings back what was there.
+  local placed=0
+  if [ -n "$BACK_TO" ]; then
+    set +e
+    (
+      set -e
+      put_in_place
+    )
+    placed=$?
+    set -e
+  fi
+  if [ "$placed" != 0 ] || ! bring_up missing 300; then
     undo_restore "$vol" "$copy"
-    die "Bragnan did not start with this backup, so your data is back as it was before"
+    die "Bragnan${BACK_TO:+ $BACK_TO} did not start with this backup, so your data is back as it was before${BACK_TO:+, with $running}"
+  fi
+  if [ -n "$BACK_TO" ]; then
+    rm -f "$ENV_FILE.before-$STAMP"
+    # Its own installer comes back with it, as with an update.
+    [ ! -f "$SRC/install.sh" ] || place "$SRC/install.sh" "$DIR/install.sh" 700
+    ok "$(project) runs $BACK_TO again"
   fi
   # The restored database knows nothing of the backup made just now, which Health shows.
   if [ -n "$safety" ]; then
@@ -3953,6 +3997,29 @@ tidy_images() {
   [ "$gone" = 0 ] || info "$gone image(s) of earlier versions removed from the disk"
 }
 
+# The files and the settings of the version chosen; put_files_back undoes it.
+put_in_place() {
+  [ "$DRY" = 1 ] || cp -p "$ENV_FILE" "$ENV_FILE.before-$STAMP"
+  place_files
+  write_env
+  master_key
+  manager
+  sandbox 0
+  search 0
+  count_installs 0
+}
+
+# Everything another version needs, while the one that is there still runs: nothing changes without it. Its services
+# are read from its own files, with the settings as they will be.
+fetch_version() { # version
+  step "Downloading $1"
+  tmpdir
+  grep -vE '^BRAGNAN_(VERSION|SERVER_IMAGE|WEB_IMAGE)=' "$ENV_FILE" >"$TMP/version.env" || true
+  printf 'BRAGNAN_VERSION=%s\nBRAGNAN_SERVER_IMAGE=%s\nBRAGNAN_WEB_IMAGE=%s\n' "$1" "$SERVER_CHOSEN" "$WEB_CHOSEN" >>"$TMP/version.env"
+  chmod 600 "$TMP/version.env"
+  dc --project-directory "$DIR" -f "$SRC/compose.yml" --env-file "$TMP/version.env" pull --quiet
+}
+
 cmd_update() {
   need_installed
   STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
@@ -3986,14 +4053,7 @@ cmd_update() {
       warn "the database is not running, so no backup was taken"
     fi
   fi
-  [ "$DRY" = 1 ] || cp -p "$ENV_FILE" "$ENV_FILE.before-$STAMP"
-  place_files
-  write_env
-  master_key
-  manager
-  sandbox 0
-  search 0
-  count_installs 0
+  put_in_place
   if [ "$DRY" = 1 ]; then
     start "$(pull_policy always)"
     return

@@ -39,6 +39,7 @@
     "./cards": "./src/cards.ts",
     "./changes": "./src/changes.ts",
     "./commands": "./src/commands.ts",
+    "./goals": "./src/goals.ts",
     "./guidance": "./src/guidance.ts",
     "./copies": "./src/copies.ts",
     "./map": "./src/map.ts",

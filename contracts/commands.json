@@ -19,6 +19,10 @@
       "where": ["web", "phone", "terminal"]
     },
     {
+      "name": "goal",
+      "where": ["web", "phone", "terminal"]
+    },
+    {
       "name": "think",
       "alone": false,
       "with": ["deep", "quick"],
@@ -30,6 +34,10 @@
     },
     {
       "name": "urgent",
+      "where": ["web", "phone", "terminal"]
+    },
+    {
+      "name": "plain",
       "where": ["web", "phone", "terminal"]
     },
     {

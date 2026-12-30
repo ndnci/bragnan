@@ -86,9 +86,21 @@ impl WorkspaceInfo {
     }
 }
 
+/// Whether they can open this page: it is theirs, or shown to them.
+async fn page_there(tx: &mut Tx, id: &str) -> Result<bool, Error> {
+    let Ok(id) = Uuid::parse_str(id) else {
+        return Ok(false);
+    };
+    sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM pages WHERE id = $1)")
+        .bind(id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)
+}
+
 pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
     let mut tx = db.scoped(scope).await?;
-    let user = sqlx::query_as::<_, UserProfile>(
+    let mut user = sqlx::query_as::<_, UserProfile>(
         "SELECT id, email::text AS email, display_name, first_name, last_name, locale, theme, timezone,
                 EXISTS (SELECT 1 FROM user_totp t WHERE t.id = users.id AND t.confirmed_at IS NOT NULL) AS mfa_enabled,
                 password_hash IS NOT NULL AS has_password,
@@ -99,6 +111,11 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
+    // The page that opened first is gone: the home screen is back by itself.
+    let first = &mut user.preferences.first_page;
+    if !first.is_empty() && !page_there(&mut tx, first).await? {
+        first.clear();
+    }
     let agent = sqlx::query_as::<_, AgentInfo>("SELECT id FROM agents WHERE owner_user_id = app_user()")
         .fetch_optional(&mut *tx)
         .await
@@ -169,6 +186,11 @@ pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error
     if let Some(p) = &u.preferences {
         home_layouts::chosen(&mut tx, "layout", p.layout.as_deref()).await?;
         home_layouts::chosen(&mut tx, "layout_phone", p.layout_phone.as_deref()).await?;
+        if let Some(page) = p.first_page.as_deref().filter(|page| !page.is_empty())
+            && !page_there(&mut tx, page).await?
+        {
+            return Err(Error::field("first_page", "invalid"));
+        }
     }
     sqlx::query(
         r#"UPDATE users SET first_name = coalesce($1, first_name), last_name = coalesce($7, last_name),

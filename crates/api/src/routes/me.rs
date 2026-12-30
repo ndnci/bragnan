@@ -94,6 +94,8 @@ pub struct PreferencesDto {
     /// The same on a phone: `same` as on a wide screen, one of the `phones` of `contracts/layouts.json`, or `own:`
     /// and the id of one they made.
     pub layout_phone: String,
+    /// The page that opens first (ADR-0260), by its id; empty for the home screen, also once that page is gone.
+    pub first_page: String,
     /// The colour of the interface: `instance` (as `accent` says), or one of `contracts/accents.json`.
     pub accent: String,
     /// Whether the sphere is on it: `layout` (as the arrangement has it), `on` or `off`.
@@ -149,6 +151,17 @@ pub struct PreferencesDto {
     pub second_opinion: String,
     /// Bragnan proposes what they could have chosen: thinking longer, other models, letting a request go first.
     pub advice: bool,
+    /// What every new request is given unless they choose otherwise for it: how much it thinks, `auto` (as the model
+    /// does), `quick` or `deep`.
+    pub usual_thinking: String,
+    /// It is a deep research.
+    pub usual_research: bool,
+    /// It checks its answer before it gives it.
+    pub usual_check: bool,
+    /// The most it may cost, in millionths of the currency of the instance; 0: no limit of its own.
+    pub usual_budget_micros: i64,
+    /// How long it may work, in minutes; 0: no limit of its own.
+    pub usual_minutes: i32,
     /// Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197).
     pub hide_personal: bool,
     /// What is hidden besides addresses and numbers, which are recognized: 100 words or groups of words at most.
@@ -245,6 +258,7 @@ impl From<Me> for MeDto {
                     hologram: m.user.preferences.hologram,
                     layout: m.user.preferences.layout,
                     layout_phone: m.user.preferences.layout_phone,
+                    first_page: m.user.preferences.first_page,
                     accent: m.user.preferences.accent,
                     sphere: m.user.preferences.sphere,
                     learning: m.user.preferences.learning,
@@ -270,6 +284,11 @@ impl From<Me> for MeDto {
                     memory_daily: m.user.preferences.memory_daily,
                     second_opinion: m.user.preferences.second_opinion,
                     advice: m.user.preferences.advice,
+                    usual_thinking: m.user.preferences.usual_thinking.clone(),
+                    usual_research: m.user.preferences.usual_research,
+                    usual_check: m.user.preferences.usual_check,
+                    usual_budget_micros: m.user.preferences.usual_budget_micros,
+                    usual_minutes: m.user.preferences.usual_minutes,
                     hide_personal: m.user.preferences.hide_personal,
                     hidden_words: m.user.preferences.hidden_words,
                     health_online: m.user.preferences.health_online,
@@ -377,6 +396,8 @@ pub struct UpdatePreferencesRequest {
     pub layout: Option<String>,
     /// `same`, one of the `phones` of `contracts/layouts.json`, or `own:` and the id of one they made.
     pub layout_phone: Option<String>,
+    /// The id of a page the person can open; empty for the home screen.
+    pub first_page: Option<String>,
     /// `instance`, or one of `contracts/accents.json`.
     pub accent: Option<String>,
     /// `layout`, `on` or `off`.
@@ -407,6 +428,17 @@ pub struct UpdatePreferencesRequest {
     pub memory_daily: Option<i32>,
     pub second_opinion: Option<String>,
     pub advice: Option<bool>,
+    /// What every new request is given unless they choose otherwise for it: how much it thinks, `auto` (as the model
+    /// does), `quick` or `deep`.
+    pub usual_thinking: Option<String>,
+    /// It is a deep research.
+    pub usual_research: Option<bool>,
+    /// It checks its answer before it gives it.
+    pub usual_check: Option<bool>,
+    /// The most it may cost, in millionths of the currency of the instance; 0: no limit of its own.
+    pub usual_budget_micros: Option<i64>,
+    /// How long it may work, in minutes; 0: no limit of its own.
+    pub usual_minutes: Option<i32>,
     pub hide_personal: Option<bool>,
     /// The whole list, empty for none; 2 to 80 characters each.
     pub hidden_words: Option<Vec<String>>,
@@ -445,6 +477,7 @@ pub async fn update_me(
                 hologram: p.hologram,
                 layout: p.layout,
                 layout_phone: p.layout_phone,
+                first_page: p.first_page,
                 accent: p.accent,
                 sphere: p.sphere,
                 learning: p.learning,
@@ -470,6 +503,11 @@ pub async fn update_me(
                 memory_daily: p.memory_daily,
                 second_opinion: p.second_opinion,
                 advice: p.advice,
+                usual_thinking: p.usual_thinking,
+                usual_research: p.usual_research,
+                usual_check: p.usual_check,
+                usual_budget_micros: p.usual_budget_micros,
+                usual_minutes: p.usual_minutes,
                 hide_personal: p.hide_personal,
                 hidden_words: p.hidden_words,
                 health_online: p.health_online,

@@ -1,3 +1,4 @@
+#![recursion_limit = "256"]
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! HTTP-level tests of the API router against a real PostgreSQL database.
 
@@ -157,7 +158,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
     assert_eq!(
         b["user"]["preferences"],
-        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "accent": "instance", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "memory_tidy_every": "day", "memory_reread": "apply", "memory_daily": 0, "automation_care": true, "sort_files": true, "second_opinion": "free", "advice": true, "hide_personal": false, "hidden_features": [], "hidden_words": [], "health_online": false, "header": [], "timezone_guessed": false, "timezone_kept": "" })
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "first_page": "", "accent": "instance", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "memory_tidy_every": "day", "memory_reread": "apply", "memory_daily": 0, "automation_care": true, "sort_files": true, "second_opinion": "free", "advice": true, "usual_thinking": "auto", "usual_research": false, "usual_check": false, "usual_budget_micros": 0, "usual_minutes": 0, "hide_personal": false, "hidden_features": [], "hidden_words": [], "health_online": false, "header": [], "timezone_guessed": false, "timezone_kept": "" })
     );
 
     // The two names, and the whole one from a client that does not know them (ADR-0120).
@@ -275,7 +276,7 @@ async fn full_web_and_mobile_flow() {
         if status == StatusCode::OK {
             assert_eq!(
                 b["user"]["preferences"],
-                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "accent": "instance", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "memory_tidy_every": "day", "memory_reread": "apply", "memory_daily": 0, "automation_care": true, "sort_files": true, "second_opinion": "free", "advice": true, "hide_personal": false, "hidden_features": [], "hidden_words": [], "health_online": false, "header": [], "timezone_guessed": false, "timezone_kept": "" })
+                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "layout": "instance", "layout_phone": "same", "first_page": "", "accent": "instance", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "memory_tidy_every": "day", "memory_reread": "apply", "memory_daily": 0, "automation_care": true, "sort_files": true, "second_opinion": "free", "advice": true, "usual_thinking": "auto", "usual_research": false, "usual_check": false, "usual_budget_micros": 0, "usual_minutes": 0, "hide_personal": false, "hidden_features": [], "hidden_words": [], "health_online": false, "header": [], "timezone_guessed": false, "timezone_kept": "" })
             );
         } else {
             assert_eq!(b["fields"][0]["field"], "cards_hours", "{b}");
@@ -2539,6 +2540,115 @@ async fn vault_items_reveal_codes_and_history() {
     assert_eq!(s, StatusCode::NO_CONTENT);
     let (s, _, _) = send("GET", format!("/api/v1/vault/items/{id}"), Value::Null).await;
     assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn vault_items_have_fields_of_the_persons_own_and_can_be_duplicated() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &'static str, uri: String, body: Value| {
+        let app = app.clone();
+        let (cookie, csrf) = (cookie.clone(), csrf.clone());
+        async move {
+            let req = json_req(method, &uri, body.clone())
+                .header(header::COOKIE, &cookie)
+                .header("x-csrf-token", &csrf)
+                .body(Body::from(body.to_string()));
+            let (status, _, answer) = call(&app, req.unwrap()).await;
+            (status, answer)
+        }
+    };
+    let items = || "/api/v1/vault/items".to_owned();
+    let of = |item: &Value| format!("/api/v1/vault/items/{}", item["id"].as_str().unwrap());
+    let reveal = |item: &Value| send("POST", of(item) + "/reveal", json!({ "purpose": "reveal" }));
+
+    // Two values of an application in one item, with no main key.
+    let two = json!([
+        { "label": "Client ID", "value": "client-1" },
+        { "label": "Client secret", "value": "s3cret-value" },
+    ]);
+    let (s, item) = send(
+        "POST",
+        items(),
+        json!({ "kind": "api_key", "name": "X API", "tags": ["Social"], "extra": two }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{item}");
+    assert!(!item.to_string().contains("s3cret-value"));
+    let (id, secret) = (item["extra"][0]["id"].clone(), item["extra"][1]["id"].clone());
+    let (_, held) = reveal(&item).await;
+    assert_eq!(held["fields"], json!({}));
+    assert_eq!(held["extra"][secret.as_str().unwrap()], "s3cret-value");
+
+    // What is wrong is said beside its field.
+    for (list, field, code) in [
+        (json!([{ "label": "New" }]), "extra.0.value", "required"),
+        (
+            json!([{ "label": "A", "value": "1" }, { "label": "a", "value": "2" }]),
+            "extra.1.label",
+            "duplicate",
+        ),
+    ] {
+        let (s, v) = send("PATCH", of(&item), json!({ "extra": list })).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+        assert_eq!(
+            (&v["fields"][0]["field"], &v["fields"][0]["code"]),
+            (&json!(field), &json!(code)),
+            "{v}"
+        );
+    }
+
+    // Renamed without its value, one keeps it; one that is no longer in the list is gone.
+    let list = json!([{ "id": secret, "label": "Secret" }, { "label": "Tenant", "value": "t-1" }]);
+    let (s, item) = send("PATCH", of(&item), json!({ "extra": list })).await;
+    assert_eq!(s, StatusCode::OK, "{item}");
+    assert_eq!(item["extra"][0], json!({ "id": secret, "label": "Secret" }));
+    let (_, held) = reveal(&item).await;
+    assert_eq!(held["extra"][secret.as_str().unwrap()], "s3cret-value");
+    assert!(held["extra"].get(id.as_str().unwrap()).is_none(), "{held}");
+    // A change of anything else leaves them alone.
+    let (_, item) = send("PATCH", of(&item), json!({ "fields": { "key": "main-1" } })).await;
+    assert_eq!(item["extra"].as_array().unwrap().len(), 2, "{item}");
+    let (_, item) = send("PATCH", of(&item), json!({ "name": "X API, main" })).await;
+    assert_eq!(item["extra"].as_array().unwrap().len(), 2, "{item}");
+
+    // A copy takes from the original what it does not say, and the original stays as it is.
+    let (s, copy) = send(
+        "POST",
+        items(),
+        json!({ "kind": "api_key", "name": "X API (copy)", "copy_of": item["id"], "fields": { "key": "main-2" } }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{copy}");
+    assert_eq!(copy["extra"], item["extra"]);
+    let (_, held) = reveal(&copy).await;
+    assert_eq!(held["fields"]["key"], "main-2");
+    assert_eq!(held["extra"][secret.as_str().unwrap()], "s3cret-value");
+    let (_, held) = reveal(&item).await;
+    assert_eq!(held["fields"]["key"], "main-1");
+    let (_, detail) = send("GET", of(&item), Value::Null).await;
+    assert!(
+        detail["history"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|h| h["reason"] == "user.duplicate"),
+        "{detail}"
+    );
+    // Only of the same kind, and only of an item that is there.
+    for (kind, from, status) in [
+        ("login", item["id"].clone(), StatusCode::UNPROCESSABLE_ENTITY),
+        ("api_key", json!(uuid::Uuid::now_v7()), StatusCode::NOT_FOUND),
+    ] {
+        let body = json!({ "kind": kind, "name": "x", "copy_of": from, "fields": { "password": "p" } });
+        let body = if kind == "api_key" {
+            json!({ "kind": kind, "name": "x", "copy_of": from })
+        } else {
+            body
+        };
+        let (s, v) = send("POST", items(), body).await;
+        assert_eq!(s, status, "{v}");
+    }
 }
 
 #[tokio::test]

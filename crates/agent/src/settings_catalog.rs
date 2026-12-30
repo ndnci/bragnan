@@ -13,11 +13,14 @@ use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::{accents, layouts};
 use bragnan_db::{Db, Scope, db_err};
-use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, URGENT, header_item};
+use bragnan_identity::preferences::{
+    HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, URGENT, USUAL_THINKING, header_item,
+};
 use bragnan_identity::profile::{self, ProfileUpdate};
 use bragnan_identity::validate;
 use serde::Serialize;
 use serde_json::{Value, json};
+use uuid::Uuid;
 
 use crate::browser_recording::{self, Recording};
 use crate::browser_sites;
@@ -42,6 +45,8 @@ pub enum Kind {
     Hours,
     /// Rows of the avatar's menu, separated by commas, or `none`.
     Shortcuts,
+    /// One of the person's pages, by its name or id, or `none`.
+    Page,
     /// Changed on its screen by the person, never from the chat.
     ScreenOnly,
 }
@@ -87,6 +92,7 @@ pub const CATALOG: &[Setting] = &[
     setting("hologram", "home", "settings.hologram.label", "The sphere projects a small animation of what Bragnan is doing above it, while it works.", TOGGLE),
     setting("layout", "home", "settings.layout.label", "How the home screen is arranged in a browser. instance: as the administrators chose for who chooses nothing. presence: the sphere, and one answer at a time. presence-thread: the sphere, and under it every exchange of the topic, one after the other, as in a messaging app. presence-wide: on a wide screen, the sphere and what it is doing on the left, a large answer on the right. classic: the requests in a column on the left, the conversation as a thread, no sphere. workbench: the requests, the conversation, and on the right the live view with the answer under it. focus: one large answer and nothing else, the requests behind a button.", Kind::Choice { values: layouts::CHOICES }),
     setting("layout_phone", "home", "settings.layout.phoneLabel", "How the home screen is arranged on a phone: in the phone app, and in the browser of a phone. same: as on a wide screen, in the room there is. presence: the sphere, and one answer at a time. presence-thread: a conversation as in a messaging app, with a small sphere at the top. classic: the same without the sphere. focus: one answer at a time, over the whole screen; a swipe goes to the other questions of the topic.", Kind::Choice { values: layouts::PHONES }),
+    setting("first_page", "home", "pages.first.label", "What opens when the person comes to Bragnan, in a browser and in the phone app: one of their pages, by its name, or `none` for the ordinary home screen, which stays one press away. A page that is deleted, or no longer shown to them, gives way to the home screen.", Kind::Page),
     setting("accent", "general", "settings.accent.label", "The colour of the interface: buttons, links, what is chosen, the sphere and its threads, in browsers, on the phone and on the computer. instance: as the administrators chose for who chooses nothing. The colours of what is done, needs care or failed never change.", Kind::Choice { values: accents::CHOICES }),
     setting("sphere", "home", "settings.layout.sphere.label", "Whether the sphere is on the home screen. layout: as the arrangement has it. on: also in those without it, a small one. off: never; the menu it opens is in the menu of the avatar.", Kind::Choice { values: layouts::SPHERE }),
     setting("corrections", "agent", "corrections.all.label", "What the person corrects by hand (such as moving a request to another topic) teaches Bragnan to do it right the next time. Off: nothing is learned from it, and nothing learned from it is used.", TOGGLE),
@@ -100,6 +106,10 @@ pub const CATALOG: &[Setting] = &[
     setting("requests_go_on", "agent", "goOnAlone.label", "How many times one request goes on by itself when it reaches a limit of the instance (steps, actions, tokens, time), instead of waiting for the person. Each time it may use as much again, so it can cost more; the budgets and the time the person gave still stop it. off: it waits for them each time.", Kind::Choice { values: &["off", "1", "2", "3", "5", "10"] }),
     setting("tasks_alone", "agent", "tasksAlone.label", "Bragnan begins by itself the tasks the person leaves to it, one at a time. Off: they are only marked “For Bragnan”, and it does one when they ask.", TOGGLE),
     setting("advice", "agent", "advice.setting.label", "Bragnan proposes what the person could have chosen, with a button: thinking longer, asking other models or making what they ask again and again come by itself under an answer, and letting a request that their words call urgent go before the others. Nothing happens until they press; five in a row left alone, and it stops for a month.", TOGGLE),
+    setting("usual_thinking", "agent", "usual.thinking", "How much every new request of the person thinks before it answers, unless they choose otherwise for it. auto: as the model does by itself. quick: less, at once. deep: more, slower, and it costs more.", Kind::Choice { values: &USUAL_THINKING }),
+    setting("usual_research", "agent", "usual.research", "Every new request of the person is a deep research, unless they take it away for one of them: many more steps and sources, much slower and much dearer, even for a small question. Say so before you turn it on.", TOGGLE),
+    setting("usual_check", "agent", "usual.check", "Every new request of the person checks its answer against what was asked before it gives it, unless they take it away for one of them. It takes longer and costs a little more.", TOGGLE),
+    setting("usual_limits", "agent", "usual.limits", "The budget and the time every new request of the person has, unless they give one another.", SCREEN),
     setting("urgent", "agent", "urgent.setting.label", "Which of the person's other requests stop while one they marked as urgent works; they go on by themselves after it. all: every one of them. needed: as few as it takes for the urgent one to start at once. off: no request can be marked as urgent.", Kind::Choice { values: &URGENT }),
     setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each works alone.", TOGGLE),
     setting("helpers_talk", "agent", "together.setting.helpers", "The helpers of one request tell each other what they find while they work. Off, each helper only knows which parts the others have.", TOGGLE),
@@ -280,6 +290,10 @@ impl Snapshot {
             "hologram" => json!(u.preferences.hologram),
             "layout" => json!(u.preferences.layout),
             "layout_phone" => json!(u.preferences.layout_phone),
+            "first_page" => json!(match u.preferences.first_page.as_str() {
+                "" => "none",
+                page => page,
+            }),
             "accent" => json!(u.preferences.accent),
             "sphere" => json!(u.preferences.sphere),
             "corrections" => json!(u.preferences.corrections),
@@ -296,6 +310,9 @@ impl Snapshot {
             },
             "tasks_alone" => json!(u.preferences.tasks_alone),
             "advice" => json!(u.preferences.advice),
+            "usual_thinking" => json!(u.preferences.usual_thinking),
+            "usual_research" => json!(u.preferences.usual_research),
+            "usual_check" => json!(u.preferences.usual_check),
             "urgent" => json!(u.preferences.urgent),
             "requests_together" => json!(u.preferences.together),
             "helpers_talk" => json!(u.preferences.helpers_talk),
@@ -420,6 +437,12 @@ pub fn parse(s: &Setting, value: &Value) -> Result<Value, Error> {
                 None => Ok(json!(items.join(", "))),
             }
         }
+        // `change` finds which one it is.
+        Kind::Page => match text.ok_or_else(bad)? {
+            "" => Ok(json!("none")),
+            t if t.eq_ignore_ascii_case("none") => Ok(json!("none")),
+            t => Ok(json!(t)),
+        },
         Kind::Hours => {
             let t = text.ok_or_else(bad)?;
             if t.eq_ignore_ascii_case("off") {
@@ -439,6 +462,30 @@ pub struct Changed {
     pub setting: &'static Setting,
     pub before: Value,
     pub after: Value,
+}
+
+/// The id of the page a value [`parse`] accepted names; empty for none.
+async fn a_page(db: &Db, scope: Scope, named: &str) -> Result<String, Error> {
+    if named == "none" {
+        return Ok(String::new());
+    }
+    let mut tx = db.scoped(scope).await?;
+    let all = bragnan_pages::list(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    let id = Uuid::parse_str(named).ok();
+    let low = named.to_lowercase();
+    let mut found = all
+        .iter()
+        .filter(|p| id == Some(p.id) || p.name.to_lowercase() == low);
+    match (found.next(), found.next()) {
+        (Some(p), None) => Ok(p.id.to_string()),
+        (Some(_), Some(_)) => Err(invalid(format!(
+            "Several pages are called “{named}”: give the id of one, from list_pages."
+        ))),
+        _ => Err(invalid(format!(
+            "There is no page “{named}”: list_pages gives them."
+        ))),
+    }
 }
 
 /// The shortcuts of a value [`parse`] accepted, with the ids of the workspaces it names.
@@ -479,6 +526,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "hologram"
         | "layout"
         | "layout_phone"
+        | "first_page"
         | "accent"
         | "sphere"
         | "corrections"
@@ -491,6 +539,9 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "requests_go_on"
         | "tasks_alone"
         | "advice"
+        | "usual_thinking"
+        | "usual_research"
+        | "usual_check"
         | "urgent"
         | "requests_together"
         | "helpers_talk"
@@ -523,6 +574,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "layout_phone" => {
                     u.preferences = Some(PreferencesUpdate {
                         layout_phone: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "first_page" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        first_page: Some(a_page(db, scope, &text).await?),
                         ..PreferencesUpdate::default()
                     });
                 }
@@ -607,6 +664,24 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "advice" => {
                     u.preferences = Some(PreferencesUpdate {
                         advice: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "usual_thinking" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        usual_thinking: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "usual_research" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        usual_research: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "usual_check" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        usual_check: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

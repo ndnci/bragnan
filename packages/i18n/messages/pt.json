@@ -267,6 +267,10 @@
       "name": "Continuar um tópico",
       "about": "Abre os seus pedidos, para retomar um deles."
     },
+    "plain": {
+      "name": "Sem as minhas opções habituais",
+      "about": "Esta mensagem não leva nada daquilo com que os seus pedidos costumam começar."
+    },
     "budget": {
       "about": "O máximo que este pedido pode gastar e quanto tempo pode trabalhar."
     },
@@ -2240,7 +2244,10 @@
       "not_of_the_space": "Escolha ficheiros deste espaço: todos os seus membros têm de conseguir abri-los.",
       "not_here": "Um espaço partilhado não tem modelo próprio.",
       "sign_in": "Este serviço pede que inicie sessão na página dele antes de o seu assistente o poder usar.",
-      "authorize_url": "Introduza o endereço da página de início de sessão (https://)."
+      "authorize_url": "Introduza o endereço da página de início de sessão (https://).",
+      "goal_under_way": "Esta conversa já tem uma meta em curso.",
+      "goal_private": "Uma conversa privada não tem meta: nada dela é guardado.",
+      "goals_full": "{$goalsOpen} metas já estão em andamento. Aguarde o término de uma ou desista de uma."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -3729,6 +3736,11 @@
       "action": "Verificar e corrigir",
       "about": "O Bragnan analisa ponto por ponto. Mais lento, e custa um pouco mais.",
       "message": "Reveja a sua resposta em relação a tudo o que pedi e corrija o que não se adequa."
+    },
+    "goal": {
+      "action": "Continuar até ao fim",
+      "about": "O Bragnan continua sozinho, turno após turno, e avisa quando terminar. Aprova a meta antes de começar.",
+      "message": "Faz disto uma meta e continua sozinho até a alcançares. Diz como se saberá que foi alcançada."
     }
   },
   "together": {
@@ -3760,6 +3772,26 @@
     "times": "{count, plural, one {Uma vez por pedido} other {Até # vezes por pedido}}",
     "capped": "Um administrador permite {count, plural, one {apenas uma vez} other {# vezes}} no máximo.",
     "forbidden": "Um administrador decidiu que um pedido espera sempre ao atingir um limite."
+  },
+  "usual": {
+    "title": "Aquilo com que todos os pedidos começam",
+    "about": "Escolha uma vez o que quer marcar de cada vez. A caixa de mensagem mostra-o antes de enviar, e pode retirá-lo para uma mensagem. As aplicações de conversa, os comandos por email e o terminal também o seguem.",
+    "thinking": "Raciocínio",
+    "research": "Pesquisa aprofundada",
+    "check": "Verificar antes de responder",
+    "limits": "Orçamento e tempo",
+    "noLimits": "Nenhum próprio: aplicam-se os da instância.",
+    "change": "Alterar",
+    "changeLimits": "Alterar o orçamento e o tempo de todos os pedidos",
+    "limitsTitle": "Orçamento e tempo de cada pedido",
+    "limitsHelp": "O que cada novo pedido pode gastar e durante quanto tempo pode trabalhar. Faz uma pausa em qualquer um dos limites com o que encontrou, e pode dar-lhe mais. Nunca ultrapassa os limites do seu papel e da instância.",
+    "researchCost": "Mesmo uma pequena pergunta torna-se uma longa pesquisa: cada resposta demora muito mais e custa muito mais. O orçamento e o tempo abaixo podem contê-la.",
+    "keep": "Manter para os próximos",
+    "keepHint": "Todos os novos pedidos começam com estas opções, até que as altere.",
+    "keepResearchHint": "Cada novo pedido torna-se uma pesquisa aprofundada, muito mais lenta e dispendiosa, até que a altere.",
+    "keepNone": "Começar sem opção",
+    "keepNoneHint": "Os próximos pedidos já não recebem nada por defeito.",
+    "kept": "Mantido para os próximos pedidos"
   },
   "automationCare": {
     "title": "Automações que melhoram",
@@ -6194,6 +6226,9 @@
     "editor": {
       "new": "Novo item",
       "edit": "Editar item",
+      "copy": "Novo item a partir de “{name}”",
+      "copyName": "{name} (cópia)",
+      "copyHelp": "O que deixar em branco é retirado do original. Nada é criado até guardar.",
       "kind": "Tipo",
       "workspace": "Espaço de trabalho",
       "workspaceHelp": "Itens podem ser partilhados com membros do seu espaço de trabalho.",
@@ -6206,6 +6241,13 @@
       "cardHelp": "O assistente nunca vê este cartão: ele preenche um checkout a partir dele e paga apenas quando aprova ou uma regra de compra permite. Um cartão virtual com limite de gastos, que muitos bancos oferecem, é a opção mais segura.",
       "codeDropping": "Desmarque “Remover o código único” para inserir um novo."
     },
+    "extra": {
+      "title": "Outros campos",
+      "intro": "Tudo o que acompanha este item, com o nome que lhe der: um segredo do cliente, um número de cliente. O valor é cifrado; o nome vê-se sem abrir o item.",
+      "value": "Valor",
+      "add": "Adicionar um campo",
+      "remove": "Remover este campo"
+    },
     "show": "Mostrar",
     "hide": "Ocultar",
     "hidesSoon": "Ocultado novamente em {$secretSeconds} segundos.",
@@ -6215,6 +6257,7 @@
     "copyFailed": "O seu navegador não permitiu a cópia. Mostre o valor e copie manualmente.",
     "empty": "Nada para copiar.",
     "edit": "Editar",
+    "duplicate": "Duplicar",
     "delete": "Eliminar",
     "confirmDelete": "Eliminar “{name}”? Não será possível recuperá-lo.",
     "expired": "Este item expirou: já não pode ser utilizado. Edite-o para definir novos valores e uma nova data.",
@@ -6267,6 +6310,7 @@
         "copy": "copiado",
         "totp": "código de uso único",
         "edit": "editado",
+        "duplicate": "duplicado",
         "broker": "usado por {tool}"
       },
       "agent": "Bragnan (para {name})"
@@ -6290,6 +6334,8 @@
       "repeated": "Repetido no ficheiro",
       "hasCode": "Código de uso único",
       "codeDropped": "Chave de código ilegível omitida",
+      "extraDropped": "Alguns campos personalizados omitidos",
+      "extraDroppedInfo": "Este item tem mais campos personalizados do que o cofre guarda, ou um demasiado longo. Continuam no seu ficheiro.",
       "importButton": "{count, plural, one {Importar # item} other {Importar # itens}}",
       "imported": "{count, plural, one {# item importado.} other {# itens importados.}}",
       "exportTitle": "Exportar os seus itens",
@@ -7483,7 +7529,9 @@
     "stepPull": "Transfira as imagens e reinicie:",
     "stepCheck": "Abra Saúde e verifique se está tudo OK.",
     "rollbackSafe": "Voltar é seguro: defina BRAGNAN_VERSION={version} novamente e reinicie.",
-    "rollbackRestore": "Esta versão altera a base de dados permanentemente: para voltar para {version}, restaure a cópia de segurança que fez (make restore) e depois inicie {version} novamente.",
+    "rollbackRestore": "Esta versão altera a base de dados permanentemente: a {version} deixa de a conseguir ler. Para voltar atrás, restaure a cópia de segurança feita antes da atualização juntamente com a {version}.",
+    "goBack": "Voltar à {version}",
+    "goBackInfo": "Repõe a cópia de segurança feita antes da atualização, com a versão de então. O que foi feito desde então perde-se. Lê o que vai acontecer antes de algo começar.",
     "checkNowOff": "Ative as verificações primeiro.",
     "checksLabel": "Procurar novas versões",
     "checksHelp": "A cada seis horas, o Bragnan lê a lista assinada de versões.",
@@ -11297,7 +11345,9 @@
         "lost": "O que foi feito desde então já não está lá.",
         "first": "O que existe agora é guardado primeiro. Essa cópia de segurança estará no topo desta lista.",
         "stops": "O Bragnan para enquanto é restaurado: alguns minutos, mais tempo com muitos ficheiros. Poderá ter de iniciar sessão novamente.",
-        "fails": "Se o Bragnan não iniciar com ela, tudo volta por si só ao estado atual."
+        "fails": "Se o Bragnan não iniciar com ela, tudo volta por si só ao estado atual.",
+        "withVersion": "Voltar também ao Bragnan {version}",
+        "withVersionHelp": "É a versão que fez esta cópia. Caso contrário, o Bragnan {current} mantém-se e adapta o que volta."
       }
     },
     "antivirus": {
@@ -11347,6 +11397,7 @@
       "restore": "Voltar à cópia de segurança de {date}",
       "restoring": {
         "verifying": "A verificar se a cópia de segurança está completa",
+        "downloading": "A transferir a versão que fez a cópia de segurança",
         "going_back": "O Bragnan não arrancou com ela: o que existia antes está a voltar"
       },
       "busy": "“{job}” está em execução. Aguarde até que termine.",
@@ -16952,6 +17003,8 @@
     },
     "measure": "Soma agora o espaço ocupado por cada parte. Pode levar um momento.",
     "vaultKeep": "O assistente colocou-o aqui para um cadastro. Ele fica no seu cofre para sempre.",
+    "vaultAddField": "Para o que este tipo de item não prevê, como um segredo do cliente ou um número de cliente. Escolhe o nome, e o Bragnan pode usá-lo sem o ver.",
+    "vaultDuplicate": "Abre um novo item preenchido a partir deste. Muda o que for diferente e guarda. O original fica como está.",
     "api": {
       "check": "Chama o serviço agora com a chave salva, para ver se ele ainda responde. Nada muda lá.",
       "read": "Abre tudo o que ele teria permissão de fazer, para você verificar ou corrigir antes de aceitar.",
@@ -17016,6 +17069,13 @@
       "askNew": "Limpa este widget para outro assunto. A conversa permanece em suas solicitações.",
       "askOpen": "Mostra esta conversa na tela inicial, com tudo o que o Bragnan fez por ela."
     }
+  },
+  "asGoal": {
+    "title": "Meta",
+    "hint": "O Bragnan continua sozinho até a alcançar, em {$goalTurns} turnos no máximo. Cada turno custa o mesmo que um pedido.",
+    "remove": "Responder só uma vez",
+    "private": "Uma conversa privada não tem meta: nada dela é guardado.",
+    "role": "O seu papel não permite que o Bragnan trabalhe sozinho."
   },
   "selfCheck": {
     "title": "Verificar antes de responder",
@@ -17463,6 +17523,18 @@
       "notYet": "Ainda nenhuma conta bancária está ligada.",
       "connect": "Ligar um banco",
       "unknown": "Desconhecido"
+    },
+    "first": {
+      "label": "O que abre primeiro",
+      "about": "O que vê ao entrar no Bragnan, no navegador e na aplicação do telemóvel.",
+      "home": "O ecrã inicial",
+      "homeHint": "A esfera, os seus pedidos e a caixa de mensagens.",
+      "badge": "Abre primeiro",
+      "badgeInfo": "Vê esta página ao entrar no Bragnan. O menu dela volta a colocar o ecrã inicial em primeiro lugar.",
+      "do": "Abrir esta página primeiro",
+      "doAbout": "Vê-a ao entrar no Bragnan. O ecrã inicial fica a um toque de distância.",
+      "undo": "Abrir o ecrã inicial primeiro",
+      "undoAbout": "Esta página fica aqui com as outras."
     }
   }
 }

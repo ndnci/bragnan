@@ -16,6 +16,15 @@ import { useMoment } from "@/lib/time";
 
 const updateSteps = ["verifying", "downloading", "finishing", "backing_up", "starting"] as const;
 const restoreSteps = ["verifying", "finishing", "backing_up", "restoring", "starting"] as const;
+/** With the version that made the backup, which comes first. */
+const restoreVersionSteps = [
+  "verifying",
+  "downloading",
+  "finishing",
+  "backing_up",
+  "restoring",
+  "starting",
+] as const;
 /** What stops Bragnan: its page follows it to the end by itself (ServerState). */
 const restartSteps = ["finishing", "starting"] as const;
 
@@ -60,7 +69,8 @@ export function useJobStep() {
   /** Checking a backup and coming back from it are not what an update says of them. */
   return (job: ServerJob, step: string) =>
     t(
-      job.action.kind === "restore" && (step === "verifying" || step === "going_back")
+      job.action.kind === "restore" &&
+        (step === "verifying" || step === "downloading" || step === "going_back")
         ? `restoring.${step}`
         : `steps.${step}`,
     );
@@ -182,7 +192,7 @@ export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => v
     job.action.kind === "update"
       ? [...updateSteps]
       : restores
-        ? [...restoreSteps]
+        ? [...(job.action.kind === "restore" && job.action.with_version ? restoreVersionSteps : restoreSteps)]
         : restarts
           ? [...restartSteps]
           : [];

@@ -267,6 +267,10 @@
       "name": "Fortsätt med ett ämne",
       "about": "Öppnar dina förfrågningar så att du kan ta upp en av dem igen."
     },
+    "plain": {
+      "name": "Utan mina vanliga alternativ",
+      "about": "Det här meddelandet har inget av det som dina förfrågningar vanligtvis börjar med."
+    },
     "budget": {
       "about": "Det högsta belopp denna förfrågan får kosta, och hur länge den får arbeta."
     },
@@ -2240,7 +2244,10 @@
       "not_of_the_space": "Välj filer från detta utrymme: alla dess medlemmar måste kunna öppna dem.",
       "not_here": "Ett delat utrymme har ingen egen modell.",
       "sign_in": "Den här tjänsten vill att du loggar in på dess egen sida innan din assistent kan använda den.",
-      "authorize_url": "Ange adressen till inloggningssidan (https://)."
+      "authorize_url": "Ange adressen till inloggningssidan (https://).",
+      "goal_under_way": "Den här konversationen har redan ett mål på gång.",
+      "goal_private": "En privat konversation har inget mål: inget av den sparas.",
+      "goals_full": "{$goalsOpen} mål pågår redan. Vänta på att ett avslutas, eller ge upp ett."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -3729,6 +3736,11 @@
       "action": "Kontrollera och rätta det",
       "about": "Bragnan går igenom det punkt för punkt. Långsammare, och det kostar lite mer.",
       "message": "Gå igenom ditt svar mot allt jag bad om, och rätta det som inte stämmer."
+    },
+    "goal": {
+      "action": "Fortsätt tills det är klart",
+      "about": "Bragnan fortsätter själv, omgång efter omgång, och säger till när det är klart. Du godkänner målet innan det börjar.",
+      "message": "Gör det här till ett mål och fortsätt själv tills det är uppnått. Säg hur man ser att det är uppnått."
     }
   },
   "together": {
@@ -3760,6 +3772,26 @@
     "times": "{count, plural, one {En gång per förfrågan} other {Upp till # gånger per förfrågan}}",
     "capped": "En administratör tillåter {count, plural, one {det en gång} other {# gånger}} som mest.",
     "forbidden": "En administratör har bestämt att en förfrågan alltid väntar vid en gräns."
+  },
+  "usual": {
+    "title": "Det som varje förfrågan börjar med",
+    "about": "Välj en gång vad du vill ha ikryssat varje gång. Meddelanderutan visar det innan du skickar, och du kan ta bort det för ett meddelande. Chattappar, kommandon via e-post och terminalen följer det också.",
+    "thinking": "Tänkande",
+    "research": "Djupgående forskning",
+    "check": "Kontrollera innan du svarar",
+    "limits": "Budget och tid",
+    "noLimits": "Inga egna: instansens gäller.",
+    "change": "Ändra",
+    "changeLimits": "Ändra budgeten och tiden för varje förfrågan",
+    "limitsTitle": "Budget och tid för varje förfrågan",
+    "limitsHelp": "Vad varje ny förfrågan får spendera och hur länge den får arbeta. Den pausar vid endera gränsen med det den har hittat, och du kan ge den mer. Den går aldrig utöver gränserna för din roll och för instansen.",
+    "researchCost": "Även en liten fråga blir en lång sökning: varje svar tar mycket längre tid och kostar mycket mer. Budgeten och tiden nedan kan hålla den tillbaka.",
+    "keep": "Behåll för de nästa",
+    "keepHint": "Varje ny förfrågan börjar med dessa alternativ, tills du ändrar dem.",
+    "keepResearchHint": "Varje ny förfrågan blir en djupgående forskning, mycket långsammare och dyrare, tills du ändrar den.",
+    "keepNone": "Börja utan alternativ",
+    "keepNoneHint": "De nästa förfrågningarna får inget som standard längre.",
+    "kept": "Behålls för de nästa förfrågningarna"
   },
   "automationCare": {
     "title": "Automatiseringar som förbättrar",
@@ -6194,6 +6226,9 @@
     "editor": {
       "new": "Nytt objekt",
       "edit": "Redigera objekt",
+      "copy": "Nytt objekt från ”{name}”",
+      "copyName": "{name} (kopia)",
+      "copyHelp": "Det du lämnar tomt hämtas från originalet. Inget skapas förrän du sparar.",
       "kind": "Typ",
       "workspace": "Arbetsyta",
       "workspaceHelp": "Objekt kan delas med medlemmar i deras arbetsyta.",
@@ -6206,6 +6241,13 @@
       "cardHelp": "Assistenten ser aldrig detta kort: den fyller i en kassa från det och betalar endast när du godkänner eller en köpregel tillåter det. Ett virtuellt kort med en utgiftsgräns, som många banker erbjuder, är det säkraste valet.",
       "codeDropping": "Avmarkera ”Ta bort engångskoden” för att ange en ny."
     },
+    "extra": {
+      "title": "Andra fält",
+      "intro": "Allt annat som hör till objektet, under namnet du ger det: en klienthemlighet, ett kundnummer. Värdet är krypterat; namnet syns utan att objektet öppnas.",
+      "value": "Värde",
+      "add": "Lägg till ett fält",
+      "remove": "Ta bort det här fältet"
+    },
     "show": "Visa",
     "hide": "Dölj",
     "hidesSoon": "Döljs igen om {$secretSeconds} sekunder.",
@@ -6215,6 +6257,7 @@
     "copyFailed": "Din webbläsare tillät inte kopiering. Visa värdet och kopiera det för hand.",
     "empty": "Inget att kopiera.",
     "edit": "Redigera",
+    "duplicate": "Duplicera",
     "delete": "Ta bort",
     "confirmDelete": "Ta bort ”{name}”? Det kan inte återställas.",
     "expired": "Detta objekt har upphört att gälla: det kan inte längre användas. Redigera det för att ange nya värden och ett nytt datum.",
@@ -6267,6 +6310,7 @@
         "copy": "kopierad",
         "totp": "engångskod",
         "edit": "redigerad",
+        "duplicate": "duplicerad",
         "broker": "använd av {tool}"
       },
       "agent": "Bragnan (för {name})"
@@ -6290,6 +6334,8 @@
       "repeated": "Upprepas i filen",
       "hasCode": "Engångskod",
       "codeDropped": "Oläsbar kodnyckel utelämnad",
+      "extraDropped": "Några egna fält utelämnade",
+      "extraDroppedInfo": "Objektet har fler egna fält än valvet sparar, eller ett som är för långt. De finns kvar i din fil.",
       "importButton": "{count, plural, one {Importera # objekt} other {Importera # objekt}}",
       "imported": "{count, plural, one {# objekt importerat.} other {# objekt importerade.}}",
       "exportTitle": "Exportera dina objekt",
@@ -7483,7 +7529,9 @@
     "stepPull": "Hämta bilderna och starta om:",
     "stepCheck": "Öppna Hälsa och kontrollera att allt är OK.",
     "rollbackSafe": "Att gå tillbaka är säkert: ställ in BRAGNAN_VERSION={version} igen och starta om.",
-    "rollbackRestore": "Denna version ändrar databasen permanent: för att gå tillbaka till {version}, återställ säkerhetskopieringen du gjorde (gör restore), starta sedan {version} igen.",
+    "rollbackRestore": "Denna version ändrar databasen permanent, och {version} kan inte längre läsa den. För att gå tillbaka återställer du säkerhetskopian från före uppdateringen tillsammans med {version}.",
+    "goBack": "Gå tillbaka till {version}",
+    "goBackInfo": "Återställer säkerhetskopian från före uppdateringen med dåvarande version. Det som gjorts sedan dess går förlorat. Du läser vad som händer innan något börjar.",
     "checkNowOff": "Slå på kontrollerna först.",
     "checksLabel": "Leta efter nya versioner",
     "checksHelp": "Var sjätte timme läser Bragnan den signerade listan över utgåvor.",
@@ -11297,7 +11345,9 @@
         "lost": "Det som gjorts sedan dess finns inte längre kvar.",
         "first": "Det som finns nu säkerhetskopieras först. Den säkerhetskopian kommer att vara överst i denna lista.",
         "stops": "Bragnan stoppas medan den återställs: några minuter, längre med många filer. Du kan behöva logga in igen.",
-        "fails": "Om Bragnan inte startar med den, kommer allt tillbaka av sig självt som det är nu."
+        "fails": "Om Bragnan inte startar med den, kommer allt tillbaka av sig självt som det är nu.",
+        "withVersion": "Gå även tillbaka till Bragnan {version}",
+        "withVersionHelp": "Det är versionen som gjorde den här säkerhetskopian. Annars blir Bragnan {current} kvar och anpassar det som kommer tillbaka."
       }
     },
     "antivirus": {
@@ -11347,6 +11397,7 @@
       "restore": "Gå tillbaka till säkerhetskopian från {date}",
       "restoring": {
         "verifying": "Kontrollerar att säkerhetskopian är komplett",
+        "downloading": "Hämtar versionen som gjorde säkerhetskopian",
         "going_back": "Bragnan startade inte med den: det som fanns innan kommer tillbaka"
       },
       "busy": "”{job}” körs. Vänta tills det är klart.",
@@ -16952,6 +17003,8 @@
     },
     "measure": "Summerar nu platsen som varje del tar. Det kan ta en stund.",
     "vaultKeep": "Assistenten hade lagt den här för en registrering. Den stannar i valvet för gott.",
+    "vaultAddField": "För det som den här typen av objekt saknar plats för, som en klienthemlighet eller ett kundnummer. Du väljer namnet, och Bragnan kan använda det utan att se det.",
+    "vaultDuplicate": "Öppnar ett nytt objekt ifyllt från det här. Du ändrar det som skiljer sig och sparar. Originalet förblir som det är.",
     "api": {
       "check": "Anropar tjänsten nu med den sparade nyckeln, för att se att den fortfarande svarar. Inget ändras där.",
       "read": "Öppnar allt den skulle få göra, så att du kan kontrollera eller rätta det innan du godkänner.",
@@ -17016,6 +17069,13 @@
       "askNew": "Rensar den här widgeten för ett annat ämne. Konversationen finns kvar i dina förfrågningar.",
       "askOpen": "Visar den här konversationen på startsidan, med allt Bragnan gjorde för den."
     }
+  },
+  "asGoal": {
+    "title": "Mål",
+    "hint": "Bragnan fortsätter själv tills det är uppnått, högst {$goalTurns} omgångar. Varje omgång kostar som en förfrågan.",
+    "remove": "Svara bara en gång",
+    "private": "En privat konversation har inget mål: inget av den sparas.",
+    "role": "Din roll tillåter inte Bragnan att arbeta själv."
   },
   "selfCheck": {
     "title": "Kontrollera innan du svarar",
@@ -17463,6 +17523,18 @@
       "notYet": "Inget bankkonto är anslutet ännu.",
       "connect": "Anslut en bank",
       "unknown": "Okänt"
+    },
+    "first": {
+      "label": "Vad som öppnas först",
+      "about": "Vad du ser när du kommer till Bragnan, i en webbläsare och i telefonappen.",
+      "home": "Startskärmen",
+      "homeHint": "Sfären, dina förfrågningar och meddelanderutan.",
+      "badge": "Öppnas först",
+      "badgeInfo": "Du ser den här sidan när du kommer till Bragnan. Dess meny sätter startskärmen först igen.",
+      "do": "Öppna den här sidan först",
+      "doAbout": "Du ser den när du kommer till Bragnan. Startskärmen är bara ett tryck bort.",
+      "undo": "Öppna startskärmen först",
+      "undoAbout": "Den här sidan stannar här tillsammans med de andra."
     }
   }
 }

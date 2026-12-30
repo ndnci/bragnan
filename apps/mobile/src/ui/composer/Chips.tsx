@@ -26,12 +26,13 @@ export function MessageChips({
   const tk = useTranslations("shared.thinking");
   const tu = useTranslations("shared.urgent");
   const tv = useTranslations("shared.selfCheck");
+  const tg = useTranslations("shared.asGoal");
   const rule = useUrgentRule();
   const format = useFormatter();
   const currency = useCurrency();
   const { choice, active, clear } = useModels(message.model);
   const say = useRefused();
-  const { budgetMicros, minutes, research, thinking, urgent, check } = message.options;
+  const { budgetMicros, minutes, research, thinking, urgent, check, goal } = message.options;
   // The model was changed since, and cannot think as chosen.
   const lost = thinking && thinkingOff(choice, message.model, thinking);
   const amount = budgetMicros !== null && currency ? formatMoney(format, budgetMicros, currency) : null;
@@ -44,7 +45,8 @@ export function MessageChips({
         : time
           ? t("time", { time })
           : null;
-  if (!message.edits && !active && !urgent && !research && !check && !thinking && !budget) return null;
+  if (!message.edits && !active && !urgent && !research && !check && !goal && !thinking && !budget)
+    return null;
   const refused = active?.kind === "kept" ? active.refused : null;
   const about =
     active?.kind === "next"
@@ -96,6 +98,16 @@ export function MessageChips({
           remove={t("researchRemove")}
           onOpen={() => onOpen("more")}
           onRemove={() => onChange((m) => ({ ...m, options: { ...m.options, research: false } }))}
+        />
+      )}
+      {goal && (
+        <Chip
+          icon="goal"
+          label={tg("title")}
+          name={`${tg("title")}: ${tg("hint")}`}
+          remove={tg("remove")}
+          onOpen={() => onOpen("more")}
+          onRemove={() => onChange((m) => ({ ...m, options: { ...m.options, goal: false } }))}
         />
       )}
       {check && (

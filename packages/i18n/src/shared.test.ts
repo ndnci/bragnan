@@ -28,6 +28,7 @@ interface Web {
   };
   composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
   commands: Texts;
+  usual: Texts;
   guidance: Texts & { wordsAbout: { topic: string }; example: { topic: string } };
   requestLimits: Texts;
   private: { send: Texts };
@@ -52,7 +53,7 @@ interface Web {
   files: Texts & { linked: Texts; comments: Texts };
   menu: { items: { tables: { label: string } } };
   pages: Texts & { tile: Texts; ask: Texts; pin: Texts };
-  tips: { pages: Texts };
+  tips: { pages: Texts; goal: Record<string, string> };
   workspaces: { symbols: Texts };
   copies: Texts & { waits: Texts; reasons: Texts; steps: Texts };
   tables: Texts & { phone: Texts; empty: string; none: { about: string } };
@@ -75,6 +76,7 @@ interface Web {
   urgent: Texts;
   advice: Texts;
   selfCheck: Texts;
+  asGoal: Texts;
   dislike: Texts;
   together: Texts;
   thread: Texts;
@@ -225,7 +227,8 @@ function shared() {
               wordsAbout: web.guidance.wordsAbout.topic,
               example: web.guidance.example.topic,
             },
-            commands: only(web.commands, "label new topic budget model attach stop help"),
+            usual: only(web.usual, "keep keepHint keepResearchHint keepNone keepNoneHint kept"),
+            commands: only(web.commands, "label new topic plain budget model attach stop help"),
             privately: web.private.send,
             limits: only(
               web.requestLimits,
@@ -247,8 +250,20 @@ function shared() {
             },
             thinking: web.thinking,
             urgent: only(web.urgent, "title hint remove mark unmark"),
-            advice: only(web.advice, "title think compare research check automate urgent"),
+            advice: only(web.advice, "title think compare research check automate goal urgent"),
             selfCheck: web.selfCheck,
+            // Under an answer that was a turn of a goal: the list of them is on the web.
+            goals: {
+              ...only(web.goals, "one turn last states why pause resume more stop stopConfirm"),
+              lastInfo: web.tips.goal.last,
+              resumeInfo: web.tips.goal.resume,
+              moreInfo: web.tips.goal.more,
+              cancel: web.common.cancel,
+            },
+            asGoal: {
+              ...web.asGoal,
+              refused: only(web.errors.fields, "goal_under_way goals_full goal_private contains_secret"),
+            },
             dislike: only(
               web.dislike,
               "label title intro reason words wordsHint redo redoChecked redoCheckedAbout said aboutAnswer again",
@@ -340,7 +355,7 @@ function shared() {
             pages: {
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts kinds agenda inbox automations phone files mail birthdays goals month weather countdown timer image spending health bank",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files mail birthdays goals month weather countdown timer image spending health bank",
               ),
               tile: web.pages.tile,
               ask: only(web.pages.ask, "label"),

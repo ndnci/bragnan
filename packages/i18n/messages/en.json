@@ -267,6 +267,10 @@
       "name": "Go on with a topic",
       "about": "Opens your requests, to take one of them up again."
     },
+    "plain": {
+      "name": "Without my usual options",
+      "about": "This message goes with nothing of what your requests usually start with."
+    },
     "budget": {
       "about": "The most this request may spend, and how long it may work."
     },
@@ -2240,7 +2244,10 @@
       "not_of_the_space": "Choose files of this space: its members must all be able to open them.",
       "not_here": "A shared space has no model of its own.",
       "sign_in": "This service wants you to sign in on its own page before your assistant can use it.",
-      "authorize_url": "Enter the address of the sign-in page (https://)."
+      "authorize_url": "Enter the address of the sign-in page (https://).",
+      "goal_under_way": "This conversation already has a goal under way.",
+      "goal_private": "A private conversation has no goal: nothing of it is kept.",
+      "goals_full": "{$goalsOpen} goals are already under way. Wait for one to end, or give one up."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -3729,6 +3736,11 @@
       "action": "Check and correct it",
       "about": "Bragnan goes over it point by point. Slower, and it costs a little more.",
       "message": "Go over your answer against everything I asked for, and correct what does not fit."
+    },
+    "goal": {
+      "action": "Keep at it until it is done",
+      "about": "Bragnan goes on by itself, turn after turn, and tells you when it is done. You approve the goal before it starts.",
+      "message": "Make this a goal, and keep at it by yourself until it is reached. Say how it will be known that it is."
     }
   },
   "together": {
@@ -3760,6 +3772,26 @@
     "times": "{count, plural, one {Once per request} other {Up to # times per request}}",
     "capped": "An administrator allows {count, plural, one {it once} other {# times}} at most.",
     "forbidden": "An administrator decided that a request always waits at a limit."
+  },
+  "usual": {
+    "title": "What every request starts with",
+    "about": "Choose once what you would tick each time. The message box shows it before you send, and you can take it away for one message. Chat apps, commands by email and the terminal follow it too.",
+    "thinking": "Thinking",
+    "research": "Deep research",
+    "check": "Check before answering",
+    "limits": "Budget and time",
+    "noLimits": "None of their own: those of the instance apply.",
+    "change": "Change",
+    "changeLimits": "Change the budget and the time of every request",
+    "limitsTitle": "Budget and time of every request",
+    "limitsHelp": "What each new request may spend, and how long it may work. It pauses at either limit with what it found, and you can give it more. It never goes beyond the limits of your role and of the instance.",
+    "researchCost": "Even a small question becomes a long search: every answer takes much longer and costs much more. The budget and the time below can hold it back.",
+    "keep": "Keep for the next ones",
+    "keepHint": "Every new request starts with these options, until you change them.",
+    "keepResearchHint": "Every new request becomes a deep research, much slower and more expensive, until you change it.",
+    "keepNone": "Start with no option",
+    "keepNoneHint": "The next requests are given nothing by default any more.",
+    "kept": "Kept for the next requests"
   },
   "automationCare": {
     "title": "Automations that improve",
@@ -6194,6 +6226,9 @@
     "editor": {
       "new": "New item",
       "edit": "Edit item",
+      "copy": "New item from “{name}”",
+      "copyName": "{name} (copy)",
+      "copyHelp": "What you leave empty is taken from the original. Nothing is made until you save.",
       "kind": "Kind",
       "workspace": "Workspace",
       "workspaceHelp": "Items can be shared with members of their workspace.",
@@ -6206,6 +6241,13 @@
       "cardHelp": "The assistant never sees this card: it fills a checkout from it, and pays only when you approve or a purchase rule allows it. A virtual card with a spending limit, which many banks offer, is the safest choice.",
       "codeDropping": "Untick “Remove the one-time code” to enter a new one."
     },
+    "extra": {
+      "title": "Other fields",
+      "intro": "Whatever else goes with this item, under the name you give it: a client secret, a customer number. The value is encrypted; the name shows without opening the item.",
+      "value": "Value",
+      "add": "Add a field",
+      "remove": "Remove this field"
+    },
     "show": "Show",
     "hide": "Hide",
     "hidesSoon": "Hidden again in {$secretSeconds} seconds.",
@@ -6215,6 +6257,7 @@
     "copyFailed": "Your browser did not allow copying. Show the value and copy it by hand.",
     "empty": "Nothing to copy.",
     "edit": "Edit",
+    "duplicate": "Duplicate",
     "delete": "Delete",
     "confirmDelete": "Delete “{name}”? It cannot be recovered.",
     "expired": "This item has expired: it can no longer be used. Edit it to set new values and a new date.",
@@ -6267,6 +6310,7 @@
         "copy": "copied",
         "totp": "one-time code",
         "edit": "edited",
+        "duplicate": "duplicated",
         "broker": "used by {tool}"
       },
       "agent": "Bragnan (for {name})"
@@ -6290,6 +6334,8 @@
       "repeated": "Repeated in the file",
       "hasCode": "One-time code",
       "codeDropped": "Unreadable code key left out",
+      "extraDropped": "Some custom fields left out",
+      "extraDroppedInfo": "This item has more custom fields than the vault keeps, or one that is too long. They are still in your file.",
       "importButton": "{count, plural, one {Import # item} other {Import # items}}",
       "imported": "{count, plural, one {# item imported.} other {# items imported.}}",
       "exportTitle": "Export your items",
@@ -7483,7 +7529,9 @@
     "stepPull": "Pull the images and restart:",
     "stepCheck": "Open Health and check that everything is OK.",
     "rollbackSafe": "Going back is safe: set BRAGNAN_VERSION={version} again and restart.",
-    "rollbackRestore": "This version changes the database for good: to go back to {version}, restore the backup you made (make restore), then start {version} again.",
+    "rollbackRestore": "This version changes the database for good, and {version} cannot read it any more. To go back, restore the backup made before the update together with {version}.",
+    "goBack": "Go back to {version}",
+    "goBackInfo": "Puts back the backup made before the update, with the version of that time. What was done since is lost. You read what happens before anything starts.",
     "checkNowOff": "Turn the checks on first.",
     "checksLabel": "Look for new versions",
     "checksHelp": "Every six hours, Bragnan reads the signed list of releases.",
@@ -11297,7 +11345,9 @@
         "lost": "What was done since then is no longer there.",
         "first": "What is there now is backed up first. That backup will be at the top of this list.",
         "stops": "Bragnan stops while it is restored: a few minutes, longer with many files. You may have to sign in again.",
-        "fails": "If Bragnan does not start with it, everything comes back by itself as it is now."
+        "fails": "If Bragnan does not start with it, everything comes back by itself as it is now.",
+        "withVersion": "Also go back to Bragnan {version}",
+        "withVersionHelp": "It is the version that made this backup. Without it, Bragnan {current} stays, and adapts what comes back to itself."
       }
     },
     "antivirus": {
@@ -11347,6 +11397,7 @@
       "restore": "Go back to the backup of {date}",
       "restoring": {
         "verifying": "Checking that the backup is whole",
+        "downloading": "Downloading the version that made the backup",
         "going_back": "Bragnan did not start with it: what was there before is coming back"
       },
       "busy": "“{job}” is running. Wait until it is finished.",
@@ -16952,6 +17003,8 @@
     },
     "measure": "Adds up now the place taken by each part. It can take a moment.",
     "vaultKeep": "The assistant had put it here for a sign-up. It stays in your vault for good.",
+    "vaultAddField": "For what this kind of item has no place for, such as a client secret or a customer number. You choose its name, and Bragnan can use it without seeing it.",
+    "vaultDuplicate": "Opens a new item filled in from this one. You change what differs, then save. The original stays as it is.",
     "api": {
       "check": "Calls the service now with the saved key, to see that it still answers. Nothing changes there.",
       "read": "Opens everything it would be allowed to do, for you to check or correct before you accept.",
@@ -17016,6 +17069,13 @@
       "askNew": "Clears this widget for another subject. The conversation stays in your requests.",
       "askOpen": "Shows this conversation on the home screen, with everything Bragnan did for it."
     }
+  },
+  "asGoal": {
+    "title": "Goal",
+    "hint": "Bragnan goes on by itself until it is reached, {$goalTurns} turns at most. Each turn costs like a request.",
+    "remove": "Answer only once",
+    "private": "A private conversation has no goal: nothing of it is kept.",
+    "role": "Your role does not let Bragnan work by itself."
   },
   "selfCheck": {
     "title": "Check before answering",
@@ -17463,6 +17523,18 @@
       "notYet": "No bank account is connected yet.",
       "connect": "Connect a bank",
       "unknown": "Not known"
+    },
+    "first": {
+      "label": "What opens first",
+      "about": "What you see when you come to Bragnan, in a browser and in the phone app.",
+      "home": "The home screen",
+      "homeHint": "The sphere, your requests and the message box.",
+      "badge": "Opens first",
+      "badgeInfo": "You see this page when you come to Bragnan. Its menu puts the home screen first again.",
+      "do": "Open this page first",
+      "doAbout": "You see it when you come to Bragnan. The home screen stays one press away.",
+      "undo": "Open the home screen first",
+      "undoAbout": "This page stays here with the others."
     }
   }
 }

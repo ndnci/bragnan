@@ -6,13 +6,13 @@ import { router } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { commandsOf, type Named } from "@bragnan/client/commands";
-import type { RequestOptions } from "@bragnan/client/requestLimits";
+import { NO_OPTIONS, sameUsual, type RequestOptions } from "@bragnan/client/requestLimits";
 import { offersThinking, thinkingOff, type Thinking } from "@bragnan/client/thinking";
 import { Icon, type IconName } from "../icons";
 import { Note } from "../kit";
 import { mix, useTheme } from "../theme";
 import type { OtherWay } from "./Composer";
-import { useFeature, useMay, useModels, useUrgentRule, type Change, type Message } from "./message";
+import { useFeature, useMay, useModels, useUrgentRule, useUsual, type Change, type Message } from "./message";
 import type { Pane } from "./More";
 import { Text } from "@/ui/Text";
 
@@ -52,11 +52,15 @@ export function useCommands({
   const tp = useTranslations("private");
   const tu = useTranslations("shared.urgent");
   const tv = useTranslations("shared.selfCheck");
+  const tg = useTranslations("shared.asGoal");
   const mayResearch = useMay("deep_research");
   const checks = useFeature("self_check");
+  const goals = useFeature("goals");
+  const mayGoOn = useMay("automations");
   const interprets = useFeature("interpreter");
   const urgent = useUrgentRule();
   const { choice } = useModels(message.model);
+  const usual = useUsual();
   const set = (option: Partial<RequestOptions>) => () =>
     onChange((m) => ({ ...m, options: { ...m.options, ...option } }));
   const thinking = (how: Thinking): Omit<Command, "words"> | false => {
@@ -99,6 +103,14 @@ export function useCommands({
       off: mayResearch ? null : tc("researchOff"),
       run: set({ research: true }),
     },
+    goal: goals &&
+      !message.edits && {
+        title: tg("title"),
+        about: tg("hint"),
+        icon: "goal",
+        off: mayGoOn ? null : tg("role"),
+        run: set({ goal: true }),
+      },
     "think deep": thinking("deep"),
     "think quick": thinking("quick"),
     check: checks && { title: tv("title"), about: tv("hint"), icon: "checked", run: set({ check: true }) },
@@ -108,6 +120,16 @@ export function useCommands({
       icon: "urgent",
       off: urgent === "off" ? tu("hint.off") : null,
       run: set({ urgent: true }),
+    },
+    plain: !sameUsual(usual, NO_OPTIONS) && {
+      title: t("plain.name"),
+      about: t("plain.about"),
+      icon: "restore",
+      run: () =>
+        onChange((m) => ({
+          ...m,
+          options: { ...NO_OPTIONS, urgent: m.options.urgent, private: m.options.private },
+        })),
     },
     budget: { title: tc("budget"), about: t("budget.about"), icon: "budget", run: () => onPane("budget") },
     model: {

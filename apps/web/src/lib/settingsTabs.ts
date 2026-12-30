@@ -105,7 +105,7 @@ export const settingsTabs: SettingsTab[] = [
     id: "home",
     panel: "account",
     icon: IconLayoutDashboard,
-    search: ["settings.layout", "settings.hologram", "cards.keep"],
+    search: ["settings.layout", "pages.first", "settings.hologram", "cards.keep"],
   },
   { id: "security", panel: "account", icon: IconLock, search: ["security", "sso"] },
   {
@@ -131,6 +131,7 @@ export const settingsTabs: SettingsTab[] = [
       "urgent.setting",
       "together.setting",
       "corrections",
+      "usual",
       "tasksAlone",
       "goOnAlone",
       "memory.reread",
