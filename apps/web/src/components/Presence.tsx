@@ -8,7 +8,15 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { notifications } from "@mantine/notifications";
 import { useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ComponentProps,
+} from "react";
 import { can, useOffered } from "@/lib/access";
 import {
   useAgentReady,

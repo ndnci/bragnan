@@ -369,13 +369,18 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
 
 test("a page chosen to open first takes the place of the home screen, until it is deleted", async () => {
   const headers = { "x-csrf-token": await csrfToken() };
-  const made = await page.request.post("/api/v1/pages", { headers, data: { name: "Mornings", start: "day" } });
+  const made = await page.request.post("/api/v1/pages", {
+    headers,
+    data: { name: "Mornings", start: "day" },
+  });
   expect(made.ok()).toBe(true);
   const { id } = (await made.json()) as { id: string };
   await page.goto("/pages");
   const card = page.getByTestId("page-card").filter({ hasText: "Mornings" });
   await card.getByRole("button", { name: /Change or delete/ }).click();
-  const kept = page.waitForResponse((r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH");
+  const kept = page.waitForResponse(
+    (r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH",
+  );
   await page.getByRole("menuitem", { name: /^Open this page first/ }).click();
   expect((await kept).ok()).toBe(true);
   await expect(card.getByText("Opens first")).toBeVisible();
