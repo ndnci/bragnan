@@ -6,6 +6,16 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Your home screen
+- **The answer stays in sight while it is written**: in a thread and on a phone, what Bragnan did on the way folds by itself, and opens with a press. Older
+  messages that are read above it no longer push it off the screen.
+- **More room to read**: the steps are above the answer when the sphere is beside it, the sphere no longer grows back at the end, and the button that goes to
+  the end no longer covers the middle of the text.
+- On a phone, your question looks the same in every arrangement, with its menu beside it.
+- "Workbench, in one piece" is gone, because nobody could tell it from the workbench. If you had it, you now have the workbench.
+
+## 0.28.0 — 2026-12-30
+
 ### Commands in the message box
 - **Write / at the beginning of a message** and Bragnan shows what you can do: a private conversation, a deep research, an urgent request, a budget, another
   model… each with its icon and what it does. On the web and on the phone, with the keyboard or a finger.
@@ -27,13 +37,15 @@ its Conventional Commits.
   of the topic, above the message box, and in Memory.
 - **Shared spaces have theirs**, written by those who manage the space and read by every member.
 
-### Your home screen
-- **The answer stays in sight while it is written**: in a thread and on a phone, what Bragnan did on the way folds by itself, and opens with a press. Older
-  messages that are read above it no longer push it off the screen.
-- **More room to read**: the steps are above the answer when the sphere is beside it, the sphere no longer grows back at the end, and the button that goes to
-  the end no longer covers the middle of the text.
-- On a phone, your question looks the same in every arrangement, with its menu beside it.
-- "Workbench, in one piece" is gone, because nobody could tell it from the workbench. If you had it, you now have the workbench.
+### Updates and the server
+- **A Bragnan installed on Windows updates itself from the app again.** The check made before an update looked for a part of the system where it cannot be, and
+  refused. Nothing to repair by hand: update from the app as usual.
+- **When an update is refused, the reason is said**, in the window itself, instead of "1 problem(s) above".
+- **What the installer says looks like a terminal**, dark in both themes, with its colours, a button to copy it, and all of it instead of the last lines. The output of your
+  scripts and of the apps that Bragnan writes too.
+
+### Models
+- **A Vercel Token Pass is shown as a part used, not in dollars.** Its credit is not money: with some models it covers up to twenty times what the number said.
 
 ## 0.27.0 — 2026-12-30
 

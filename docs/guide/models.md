@@ -121,7 +121,9 @@ The two arrows on the card of a provider move it up or down, in **My Bragnan, Mo
 
 The card also shows **what is left** at the services that say it to an ordinary key: Vercel AI Gateway,
 OpenRouter, DeepSeek, Moonshot, Novita, ElevenLabs, MiniMax and Ollama Cloud. You see the credit, and a bar
-for each limit with the time it is renewed. The others say it only on their own site.
+for each limit with the time it is renewed. The others say it only on their own site. A Token Pass of
+Vercel is shown as a part used, never in dollars: it is counted in credits of its own, and
+[what they cover](https://vercel.com/docs/ai-gateway/token-pass) depends on the model.
 
 In the local and private profile, only models of your own infrastructure take over, always. If
 nothing answers, the sphere says why and offers **Try again**, which takes up the same request with what

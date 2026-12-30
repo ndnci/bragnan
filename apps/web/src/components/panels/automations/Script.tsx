@@ -11,6 +11,7 @@ import {
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Terminal } from "@/components/Terminal";
 import { confirmAction } from "@/components/Confirm";
 import {
   useAutomationScripts,
@@ -89,6 +90,7 @@ function Program({ v, open = false }: { v: AutomationScript; open?: boolean }) {
 
 function TestResult({ v }: { v: AutomationScript }) {
   const t = useTranslations("automations.script");
+  const th = useTranslations("automations.history");
   const test = v.test as { ok?: boolean; log?: string } | null | undefined;
   if (!test) {
     return (
@@ -107,11 +109,7 @@ function TestResult({ v }: { v: AutomationScript }) {
       >
         {test.ok ? t("tested") : t("testFailed")}
       </InfoBadge>
-      {test.log && (
-        <pre className="m-0 max-h-40 overflow-auto rounded-lg bg-surface p-2 text-[11px] text-muted">
-          {test.log}
-        </pre>
-      )}
+      {test.log && <Terminal title={th("log")} text={test.log} />}
     </div>
   );
 }

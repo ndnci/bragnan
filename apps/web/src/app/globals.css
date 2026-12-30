@@ -1981,3 +1981,62 @@ input:is([type="checkbox"], [type="radio"]):disabled {
 .search-ask:not([data-selected]):not(:hover) {
   background: var(--color-surface);
 }
+
+/* What a program printed (Terminal): the same dark in both themes, darker than any window it is in. */
+.terminal {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #ffffff24;
+  border-radius: 0.75rem;
+  background: #08090e;
+  color: #d9dbe6;
+  color-scheme: dark;
+}
+.terminal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0.375rem 0.25rem 0.75rem;
+  border-bottom: 1px solid #ffffff1a;
+  background: #191c28;
+  color: #b3b6c6;
+  font-size: 0.75rem;
+}
+.terminal-head button {
+  color: #b3b6c6;
+}
+.terminal-head button:hover {
+  background: #ffffff1f;
+  color: #ffffff;
+}
+.terminal pre {
+  margin: 0;
+  overflow: auto;
+  padding: 0.625rem 0.75rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+/* A line too long for the window goes on under its own words, not under its mark. */
+.terminal pre > span {
+  display: block;
+  padding-inline-start: 4ch;
+  text-indent: -4ch;
+}
+.terminal [data-kind="part"] {
+  color: #ffffff;
+  font-weight: 600;
+}
+.terminal [data-kind="ok"] {
+  color: #8fdcb4;
+}
+.terminal [data-kind="warn"] {
+  color: #f2cd7c;
+}
+.terminal [data-kind="bad"] {
+  color: #ff9d9d;
+}

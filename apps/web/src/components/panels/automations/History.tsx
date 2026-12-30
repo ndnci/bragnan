@@ -1,5 +1,6 @@
 "use client";
 
+import { Terminal } from "@/components/Terminal";
 import { Button } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -191,9 +192,7 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
             : ""
         }
       >
-        <pre className="m-0 max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-surface p-3 text-xs">
-          {log?.log}
-        </pre>
+        <Terminal title={t("log")} text={log?.log ?? ""} tall />
       </FormModal>
     </Card>
   );

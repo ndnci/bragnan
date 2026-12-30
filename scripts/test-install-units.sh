@@ -38,6 +38,7 @@ stand_in docker <<'EOF'
 case "$*" in
   *Runtimes*) if [ -e /run/runsc-registered ]; then echo '{"runc":{},"runsc":{}}'; else echo '{"runc":{}}'; fi ;;
   *SecurityOptions*) [ -z "${FAKE_ROOTLESS:-}" ] || echo '["name=seccomp","name=rootless"]' ;;
+  info) [ -z "${FAKE_DOCKER_OFF:-}" ] ;;
   "context inspect "*) echo "unix://${FAKE_ROOTLESS:-/var/run/docker.sock}" ;;
   "compose version --short") echo 2.40.0 ;;
   "version "*) echo 29.0.0 ;;
@@ -269,8 +270,13 @@ check "in Git Bash, it says where the way of Windows is" says "/operations/insta
 in_container "$wsl2" -- "mkdir -p /run/systemd/system; $pc"
 check "in WSL 2, it goes on" says "Windows, in WSL 2"
 check "and finds nothing wrong with it" quiet_about "systemd is off"
+in_container "$wsl2" FAKE_DOCKER_OFF=1 -- "$pc"
+check "without systemd nor Docker, it says how to turn it on" says "systemd=true in /etc/wsl.conf"
+check "and its last line, which the app shows, says it too" \
+  grep -qE '^error: to fix before installing: systemd is off' "$log"
 in_container "$wsl2" -- "$pc"
-check "without systemd, it says how to turn it on" says "systemd=true in /etc/wsl.conf"
+check "where Docker answers without it (the manager, Docker Desktop), it goes on" says "ready to install"
+check "and says nothing of systemd" quiet_about "systemd is off"
 in_container FAKE_KERNEL=4.4.0-26100-Microsoft WSL_DISTRO_NAME=Ubuntu -- "mkdir -p /run/systemd/system; $pc"
 check "WSL 1 is refused, with the command that moves it" says "wsl --set-version Ubuntu 2"
 in_container -- "$pc"
