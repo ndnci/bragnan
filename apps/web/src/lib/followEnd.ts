@@ -76,7 +76,7 @@ function selected(inside: HTMLElement): boolean {
  * For what shows a text that may still be `writing`: a ref for the element that holds it, whether there
  * is more on each side, and the way to each end. While it is written, the box that scrolls (this element,
  * or the page around it on a small screen) stays at the end of the text. It stops there when the person
- * scrolls away, points at it or selects some of it; coming back to the end goes on.
+ * scrolls away, points at it, selects some of it or presses a button around it; coming back to the end goes on.
  */
 export function useFollowEnd(writing: boolean) {
   const [body, setBody] = useState<HTMLElement | null>(null);
@@ -124,6 +124,11 @@ export function useFollowEnd(writing: boolean) {
       last = found.scrollTop;
       look();
     };
+    // A button pressed in the page around it, such as what opens the steps above: what it shows is what they look at.
+    const onPress = (e: Event) => {
+      const at = e.target instanceof Element ? e.target.closest("button, a, [role='button']") : null;
+      if (at && !body.contains(at)) following.current = false;
+    };
     // A mouse that rests where the text appeared points at nothing yet: it has to move there.
     let moved = false;
     const onMove = (e: PointerEvent) => {
@@ -168,6 +173,7 @@ export function useFollowEnd(writing: boolean) {
     found.addEventListener("scroll", onScroll, { passive: true });
     const gestures = ["wheel", "touchmove", "pointerdown", "keydown"] as const;
     for (const kind of gestures) found.addEventListener(kind, onGesture, { passive: true });
+    found.addEventListener("click", onPress);
     const onLeave = () => {
       moved = false;
       onGrowth();
@@ -179,6 +185,7 @@ export function useFollowEnd(writing: boolean) {
       parts.disconnect();
       found.removeEventListener("scroll", onScroll);
       for (const kind of gestures) found.removeEventListener(kind, onGesture);
+      found.removeEventListener("click", onPress);
       body.removeEventListener("pointermove", onMove);
       body.removeEventListener("pointerleave", onLeave);
       found.removeAttribute("data-filled");
