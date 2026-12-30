@@ -63,8 +63,10 @@ pub struct ToolGrantDto {
     /// The tool, and its title, for `tool` and `doubt`. For `service`, the title is the name of the service.
     pub tool: Option<String>,
     pub title: Option<String>,
-    /// The name of the only automation it counts for; absent: everywhere.
+    /// The name of the only automation it counts for; absent: everywhere, or see `automations`.
     pub automation: Option<String>,
+    /// It counts for every automation, and not for the person's own requests.
+    pub automations: bool,
     /// Absent: until it is taken back.
     #[schema(format = DateTime)]
     pub expires_at: Option<String>,
@@ -92,6 +94,7 @@ fn grant_dto(g: Lasting, tools: &[ToolDto]) -> ToolGrantDto {
         },
         tool,
         automation: g.automation,
+        automations: g.automations,
         expires_at: g.expires_at.map(rfc3339),
     }
 }
@@ -306,7 +309,7 @@ pub struct ApprovalDto {
     pub arguments: serde_json::Value,
     /// `pending`, `approved`, `denied`, `expired` or `cancelled`.
     pub status: String,
-    /// `once`, `site`, `request`, `hour`, `day`, `automation` or `always` once answered.
+    /// `once`, `site`, `request`, `hour`, `day`, `automation`, `automations` or `always` once answered.
     pub remember: Option<String>,
     /// False when the answer counts for this call only: critical tools, except those of a connected service.
     pub can_remember: bool,
@@ -417,12 +420,13 @@ pub struct DecideApprovalRequest {
     pub approve: bool,
     /// How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any
     /// address): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.
-    /// `automation`, for an approval with one: every run of that automation, and nothing else.
+    /// For an approval with an `automation`: `automation` is every run of that one, `automations` every run of every
+    /// automation, and nothing else.
     /// `site`, for an approval with a site: that site, until this request ends. Only `once` is accepted
     /// for critical tools, except those of a connected service.
     pub remember: Option<String>,
-    /// For an approval with a `service`: `remember` counts for everything of that service. `always` and `automation` leave out what
-    /// the service says destroys something.
+    /// For an approval with a `service`: `remember` counts for everything of that service. `always`, `automation` and
+    /// `automations` leave out what the service says destroys something.
     #[serde(default)]
     pub service: bool,
     /// `remember` (`request` or `hour`) counts for whatever could be allowed one by one. What spends, uses a secret,

@@ -290,6 +290,7 @@ pub fn router(state: AppState) -> Router {
         .route("/apis/{id}/decline", post(routes::apis::decline))
         .route("/apis/{id}/approve", post(routes::apis::approve))
         .route("/apis/{id}/check", post(routes::apis::check))
+        .route("/apis/{id}/sign-in", post(routes::apis::sign_in))
         .route("/apis/{id}/operations", get(routes::apis::operations))
         .route("/mcp/servers", get(routes::mcp::list).post(routes::mcp::create))
         .route(

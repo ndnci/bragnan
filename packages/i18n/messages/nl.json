@@ -690,6 +690,7 @@
         "addresses": "Open elk adres, zelfs na het lezen van inhoud van buitenaf",
         "always": "Totdat jij het intrekt.",
         "until": "Tot {date}.",
+        "inAutomations": "In al je automatiseringen, totdat jij het intrekt.",
         "inAutomation": "Alleen in de automatisering “{name}”, totdat jij het intrekt.",
         "takeBack": "Intrekken",
         "takeBackOf": "Intrekken: {action}",
@@ -2292,6 +2293,8 @@
       "everyTime": "Kritieke acties vragen elke keer.",
       "from": "Gevraagd door je automatisering “{name}”. Ze vraagt het bij elke uitvoering opnieuw, tenzij je het voor alle toestaat.",
       "everyRun": "Bij elke uitvoering toestaan",
+      "everyAutomation": "In al mijn automatiseringen toestaan",
+      "everyAutomationAbout": "Staat deze actie toe in al je automatiseringen, ook toekomstige, wat ze er ook mee doen: {action}. Bij je eigen verzoeken wordt het nog gevraagd. Je kunt het intrekken in Mijn Bragnan, onder Machtigingen.",
       "everyRunAbout": "Staat deze actie alleen in deze automatisering toe, wat ze er ook mee doet: {action}. Je kunt het intrekken in Mijn Bragnan, onder Machtigingen.",
       "outsideContent": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen (een webpagina, een e-mail, een andere dienst), die Bragnan zou kunnen proberen te sturen.",
       "unknownAddress": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen, en niemand het dit adres heeft gegeven: noch jij, noch wat het las. Een adres kan gegevens naar buiten brengen.",
@@ -2439,6 +2442,8 @@
         "request": "Tot dit verzoek eindigt",
         "hour": "Voor een uur",
         "automation": "Bij elke uitvoering van deze automatisering",
+        "automations": "In al mijn automatiseringen",
+        "automationsAbout": "Ook toekomstige. Bij je eigen verzoeken wordt het nog gevraagd.",
         "automationAbout": "Alleen in “{name}”. Overal elders wordt het nog gevraagd.",
         "always": "Altijd",
         "anyAddress": "Elk adres, ongeacht de site.",
@@ -8982,6 +8987,7 @@
       "query": "In het adres",
       "basic": "Gebruikersnaam en wachtwoord",
       "oauth2": "Client-ID en geheim (OAuth 2)",
+      "account": "Je account bij de dienst (OAuth 2)",
       "none": "Geen sleutel"
     },
     "authHints": {
@@ -8990,11 +8996,14 @@
       "query": "Als parameter, waarvan de documentatie de naam geeft.",
       "basic": "Ook wel basisauthenticatie genoemd.",
       "oauth2": "Ingeruild voor een token dat kort geldig is.",
+      "account": "Je logt in op de pagina van de dienst, zoals bij X. Bragnan handelt daarna met jouw account.",
       "none": "De API is voor iedereen open."
     },
     "headerName": "Naam van de header",
     "parameterName": "Naam van de parameter",
     "prefix": "Woord vóór de sleutel (optioneel)",
+    "authorizeUrl": "Adres van de inlogpagina",
+    "authorizeUrlHint": "De documentatie noemt dit het autorisatieadres.",
     "tokenUrl": "Adres dat tokens geeft",
     "scopes": "Scopes, gescheiden door spaties (optioneel)",
     "more": "Meer opties",
@@ -9029,6 +9038,20 @@
         "any": "Elk willekeurig woord (het wordt niet gecontroleerd)"
       }
     },
+    "account": {
+      "title": "Je app bij de dienst",
+      "intro": "Deze dienst wil een app van jou voordat je kunt inloggen. Registreer er daar een, geef die het terugkeeradres hieronder en kopieer dan de client-ID en het geheim hierheen.",
+      "callback": "Terugkeeradres voor de dienst",
+      "make": "Registreer een app bij {name}",
+      "new": "Nieuwe app",
+      "savedIn": "Bewaard in je kluis. De assistent en de inlogpagina zien het niet.",
+      "save": "Opslaan en inloggen",
+      "scopes": "Wat de app vraagt",
+      "needed": "Deze dienst wil dat je op zijn eigen pagina inlogt voordat je assistent hem kan gebruiken.",
+      "refused": "De dienst accepteert je login niet meer. Log opnieuw in.",
+      "signIn": "Aanmelden",
+      "signInOf": "Inloggen bij {name}"
+    },
     "changes": "Laat het dingen wijzigen",
     "changesHint": "Maak, wijzig en verwijder dingen daar. Het vraagt je eerst, en elke keer voordat het verwijdert. Uit, dan leest het alleen.",
     "enabled": "In gebruik",
@@ -9060,6 +9083,7 @@
       "checking": "Controleren",
       "unchecked": "Niet gecontroleerd",
       "noKey": "Geen sleutel",
+      "signIn": "Wachten op aanmelding",
       "error": "Probleem"
     },
     "statusInfo": {
@@ -9068,6 +9092,7 @@
       "checking": "Er is een verzoek onderweg naar de API.",
       "unchecked": "Niets vertelt van tevoren of de sleutel werkt: het eerste gebruik zal het uitwijzen.",
       "noKey": "De sleutel is verwijderd uit de kluis, of wordt niet langer met je gedeeld. Bewerk de verbinding om een andere te kiezen.",
+      "signIn": "Deze dienst wil dat je op zijn eigen pagina inlogt voordat je assistent hem kan gebruiken.",
       "error": "De laatste poging werkte niet. De reden staat onder de naam."
     },
     "operations": "{count, plural, one {# operatie} other {# operaties}}",
@@ -9117,7 +9142,8 @@
       "cut": "Alleen de eerste {$apiOperations} bewerkingen worden bewaard.",
       "contains_secret": "Dit lijkt op een sleutel. Haal deze in plaats daarvan uit je kluis: typ @ in plaats van de waarde.",
       "expired": "Dit item van de kluis is verlopen.",
-      "token_url": "Voer het adres in dat tokens geeft."
+      "token_url": "Voer het adres in dat tokens geeft.",
+      "authorize_url": "Voer het adres van de inlogpagina in (https://)."
     },
     "categories": {
       "notes": "Notities en documenten",
@@ -9188,6 +9214,7 @@
       "typeform": "Formulieren en hun antwoorden.",
       "vercel": "Projecten, deployments en domeinen.",
       "vikunja": "Taken, projecten en labels.",
+      "x": "Berichten, antwoorden, likes en bladwijzers, met jouw account.",
       "zendesk": "Tickets, gebruikers en artikelen."
     }
   },
@@ -9954,13 +9981,14 @@
   },
   "oauth": {
     "title": "Verbonden accounts",
-    "intro": "Diensten waarbij je bent ingelogd zodat Bragnan daar voor je kan werken: e-mail bij Google of Microsoft, en MCP-servers. Bragnan houdt hun toegang versleuteld en verlengt deze zelf; verbreek de verbinding met een om deze in te trekken.",
+    "intro": "Diensten waarbij je bent ingelogd zodat Bragnan daar voor je kan werken: e-mail bij Google of Microsoft, MCP-servers en API's. Bragnan houdt hun toegang versleuteld en verlengt deze zelf; verbreek de verbinding met een om deze in te trekken.",
     "empty": "Geen verbonden accounts. Log in met Google of Microsoft onder E-mail, of voeg een MCP-server toe die om een login vraagt.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
       "mcp": "MCP-server",
-      "dropbox": "Dropbox"
+      "dropbox": "Dropbox",
+      "api": "API"
     },
     "status": {
       "active": "Verbonden",
@@ -9974,7 +10002,8 @@
     "help": {
       "mail": "De service accepteert deze verbinding niet langer. Gebruik 'Opnieuw inloggen' op het e-mailaccount.",
       "mcp": "De server accepteert deze verbinding niet langer. Gebruik 'Opnieuw inloggen' op de server onder Andere apps (MCP).",
-      "drive": "De service accepteert deze verbinding niet langer. Gebruik 'Opnieuw inloggen' bij de opslag onder Online opslag."
+      "drive": "De service accepteert deze verbinding niet langer. Gebruik 'Opnieuw inloggen' bij de opslag onder Online opslag.",
+      "api": "De dienst accepteert deze verbinding niet langer. Gebruik 'Inloggen' bij deze API onder API's."
     },
     "check": "Controleren",
     "checkOk": "De service accepteert deze verbinding nog steeds.",
@@ -9995,7 +10024,8 @@
       "not_allowed": "Dit adres is niet toegestaan vanaf deze server.",
       "needs_reconnect": "De service accepteert deze verbinding niet langer. Log opnieuw in.",
       "auth_failed": "Ingelogd, maar de mailserver weigerde de toegang. Controleer of IMAP is ingeschakeld voor dit account.",
-      "tls": "Ingelogd, maar een beveiligde verbinding met de mailserver is mislukt."
+      "tls": "Ingelogd, maar een beveiligde verbinding met de mailserver is mislukt.",
+      "unauthorized": "Je bent ingelogd, maar de dienst weigerde de eerste aanroep. Controleer daar wat je app mag doen."
     },
     "statusInfo": {
       "active": "Dit account is verbonden en reageert.",
@@ -16891,7 +16921,8 @@
     "vaultKeep": "De assistent had het hier geplaatst voor een aanmelding. Het blijft voorgoed in je kluis.",
     "api": {
       "check": "Roept de service nu aan met de opgeslagen sleutel, om te zien of die nog antwoordt. Er verandert daar niets.",
-      "read": "Opent alles wat de API zou mogen doen, zodat je het kunt controleren of corrigeren voordat je het accepteert."
+      "read": "Opent alles wat de API zou mogen doen, zodat je het kunt controleren of corrigeren voordat je het accepteert.",
+      "signIn": "Opent de pagina van de dienst, waar je accepteert wat je app mag doen. Daarna kom je hier terug en verlengt Bragnan de toegang zelf."
     },
     "mailTest": "Meldt zich nu aan bij de mailbox, om te ontvangen en te verzenden. Er wordt geen bericht verstuurd.",
     "browser": {

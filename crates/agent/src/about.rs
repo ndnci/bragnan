@@ -229,7 +229,7 @@ pub const THINGS: &[Thing] = &[
     thing("Answers with charts, tables, maps and forms", "/", "Answers show interactive views, ask questions with choices and forms; they can be read in full screen."),
     thing("Answers that stay up to date with an API", "/account/apis", "A table, a chart, figures or cards of an answer can read an API the person connected, and be read again when they open the answer, or every so often while it is on screen: the gear of the view says how. A button or a form of an answer can send to one: the person presses it, never you, and is told where it goes the first time. The key never leaves the server. You write them with view_help `live`."),
     thing("Activity", "/activity", "Everything done, live and past: each step, the approvals, the cost of a request."),
-    thing("Inbox", "/inbox", "Notifications, answers of automations and approvals waiting. Instead of a button, the person can write what they want in the message field: what waits is then not done and you go on with their words, which never allow anything. When an automation asks, each of its runs asks again: “Allow at every run” on the card allows that action in this automation alone, and Permissions takes it back."),
+    thing("Inbox", "/inbox", "Notifications, answers of automations and approvals waiting. Instead of a button, the person can write what they want in the message field: what waits is then not done and you go on with their words, which never allow anything. When an automation asks, each of its runs asks again: “Allow at every run” on the card allows that action in this automation alone, “Allow in all my automations” in every one of them (it still asks in the person's own requests), and Permissions takes it back."),
     // The web and code.
     thing("Web search", "/admin/services", "Searches the web for current information through a search service: SearXNG on this server, Brave, Tavily, Exa or Kagi.").needs(Needs::Feature(Feature::Search)),
     thing("Reading web pages", "/account/permissions", "Reads the page at an address, and scientific papers. Works without a search service.").role(Capability::Browser),
@@ -488,7 +488,23 @@ pub enum About {
 }
 
 impl Person<'_> {
-    /// What they cannot have now, in a few words, for the instructions of a request whose model uses
+    /// Where this Bragnan is. Without it, a model that helps to set up another service answers with the site of the
+    /// project, and the sign-in goes there.
+    fn address(&self) -> String {
+        let at = &self.here.setup.address;
+        if at.is_empty() {
+            return String::new();
+        }
+        format!(
+            "\nThis Bragnan is at {at}. When another service asks for the address of the app, its website, an \
+             allowed origin or a domain, give this one, never the site of the Bragnan project. When it asks where to \
+             send people back after a sign-in (a callback, a redirect address): {at}{}. Links to a screen of \
+             Bragnan in your answer stay as written, [words](/address).",
+            bragnan_oauth::CALLBACK_PATH
+        )
+    }
+
+    /// Where it is, and what they cannot have now, in a few words, for the instructions of a request whose model uses
     /// tools: only what changes an answer. `about_bragnan` says the rest.
     pub fn without(&self) -> String {
         let refused = self.refused();
@@ -503,7 +519,7 @@ impl Person<'_> {
         );
         // What their role does not allow is not worth asking for.
         off.retain(|f| !refused.iter().any(|t| t.needs == Needs::Feature(*f)));
-        let mut said = String::new();
+        let mut said = self.address();
         if !off.is_empty() {
             let list: Vec<String> = off
                 .iter()
@@ -593,9 +609,10 @@ impl Person<'_> {
              does much more, and another model does it when asked: the person chooses one in the + menu of \
              the message box. When a request needs something below, never say that Bragnan cannot: say in a \
              sentence that this model cannot, and give the link as written, [words](/address). It opens in \
-             the app. Never invent an address.\nThere now: {}.\nNot there now. {}",
+             the app. Never invent an address.\nThere now: {}.\nNot there now. {}{}",
             ready.join(", "),
-            not.join(" ")
+            not.join(" "),
+            self.address()
         )
     }
 
@@ -817,6 +834,30 @@ mod tests {
             tools: &[],
         };
         assert_eq!(everything.without(), "");
+    }
+
+    #[test]
+    fn it_knows_its_own_address() {
+        let mut here = Here::default();
+        here.setup.address = "https://ai.example.org".into();
+        let person = Person {
+            here: &here,
+            parts: Parts::default(),
+            accounts: Accounts::default(),
+            has: Capabilities::default(),
+            tools: &[],
+        };
+        for said in [
+            person.without(),
+            person.whole(About::Person),
+            person.whole(About::Instance),
+        ] {
+            assert!(
+                said.contains("This Bragnan is at https://ai.example.org.")
+                    && said.contains("https://ai.example.org/api/v1/oauth/callback"),
+                "{said}"
+            );
+        }
     }
 
     /// What is under a reason.

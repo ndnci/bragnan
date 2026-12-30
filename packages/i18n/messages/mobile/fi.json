@@ -307,6 +307,7 @@
     "onSite": "Näe kaikki sivustolla",
     "added": "{name} on yhdistetty",
     "declined": "Tämä yhteys hylättiin tai se on poistettu myöhemmin.",
+    "signIn": "Tämä palvelu pyytää sinua kirjautumaan omalla sivullaan: yhdistä se sivustolla, joka on juuri avautunut.",
     "refusedKey": "API hylkäsi tämän avaimen.",
     "notReached": "Yhteyttä ei voitu muodostaa. Sivusto kertoo miksi ja antaa sinun korjata sen."
   },

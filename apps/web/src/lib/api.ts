@@ -1654,7 +1654,7 @@ export function useSetPythonApps() {
 }
 
 /** How long an answer counts, for everything of the same kind (ADR-0117). */
-export type Remember = "once" | "request" | "hour" | "automation" | "always";
+export type Remember = "once" | "request" | "hour" | "automation" | "automations" | "always";
 
 export function useDecideApproval() {
   const qc = useQueryClient();
@@ -5584,6 +5584,13 @@ export function useDeclineApiConnection() {
   return useApisMutation((id: string) =>
     unwrap(api.POST("/api/v1/apis/{id}/decline", { params: { path: { id } } })),
   );
+}
+
+/** Where to go to sign in to an API on the page of its service (ADR-0272). */
+export function useSignInApiConnection() {
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/apis/{id}/sign-in", { params: { path: { id } } })),
+  });
 }
 
 export function useCheckApiConnection() {

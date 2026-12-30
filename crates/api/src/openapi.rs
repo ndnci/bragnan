@@ -234,6 +234,7 @@ use crate::{error, routes};
         routes::apis::approve,
         routes::apis::decline,
         routes::apis::check,
+        routes::apis::sign_in,
         routes::apis::delete,
         routes::apis::operations,
         routes::mcp::list,

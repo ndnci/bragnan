@@ -45007,7 +45007,7 @@
               "string",
               "null"
             ],
-            "description": "`once`, `site`, `request`, `hour`, `day`, `automation` or `always` once answered."
+            "description": "`once`, `site`, `request`, `hour`, `day`, `automation`, `automations` or `always` once answered."
           },
           "risk": {
             "type": "string",
@@ -51445,7 +51445,7 @@
               "string",
               "null"
             ],
-            "description": "How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any\naddress): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.\n`automation`, for an approval with one: every run of that automation, and nothing else.\n`site`, for an approval with a site: that site, until this request ends. Only `once` is accepted\nfor critical tools, except those of a connected service."
+            "description": "How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any\naddress): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.\nFor an approval with an `automation`: `automation` is every run of that one, `automations` every run of every\nautomation, and nothing else.\n`site`, for an approval with a site: that site, until this request ends. Only `once` is accepted\nfor critical tools, except those of a connected service."
           },
           "reply": {
             "type": [
@@ -51456,7 +51456,7 @@
           },
           "service": {
             "type": "boolean",
-            "description": "For an approval with a `service`: `remember` counts for everything of that service. `always` and `automation` leave out what\nthe service says destroys something."
+            "description": "For an approval with a `service`: `remember` counts for everything of that service. `always`, `automation` and\n`automations` leave out what the service says destroys something."
           }
         }
       },
@@ -75771,7 +75771,8 @@
         "description": "Something allowed by an answer, for longer than its request (ADR-0117).",
         "required": [
           "id",
-          "kind"
+          "kind",
+          "automations"
         ],
         "properties": {
           "automation": {
@@ -75779,7 +75780,11 @@
               "string",
               "null"
             ],
-            "description": "The name of the only automation it counts for; absent: everywhere."
+            "description": "The name of the only automation it counts for; absent: everywhere, or see `automations`."
+          },
+          "automations": {
+            "type": "boolean",
+            "description": "It counts for every automation, and not for the person's own requests."
           },
           "expires_at": {
             "type": [

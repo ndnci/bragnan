@@ -23,12 +23,13 @@ To bring what a service holds into Bragnan once and for all, see
 | Notes and documents | Airtable, Confluence Cloud, linkding, Notion, Paperless-ngx, Raindrop.io, Readwise |
 | Tasks and projects | Asana, ClickUp, Jira Cloud, Linear, monday.com, Todoist, Trello, Vikunja |
 | Messages and support | Discord, Intercom, Slack, Zendesk |
+| Social networks | Mastodon, X |
 | Time and appointments | Cal.com, Calendly, Clockify |
 | Pictures, design and media | Figma, Immich, Jellyfin, Miniflux |
 | Customers, forms, newsletters | Brevo, HubSpot, Mailchimp, Pipedrive, Tally, Typeform |
 | Code, servers and hosting | Cloudflare, DigitalOcean, GitHub, GitLab, Hetzner Cloud, n8n, Netlify, Nextcloud, Supabase, Vercel |
 | Monitoring and statistics | Grafana, Plausible, PostHog, Sentry |
-| Others | DeepL, Home Assistant, Mastodon, OpenWeather, Stripe |
+| Others | DeepL, Home Assistant, OpenWeather, Stripe |
 
 For GitHub repositories, [the GitHub connection](github.md) does more: branches, pull requests and
 notifications.
@@ -45,8 +46,29 @@ service's documentation says both.
 - Without a document, the assistant can still use the API, and can write down the operations it reads in
   its documentation.
 
-An API that gives tokens for a client ID and a secret (OAuth 2, client credentials) works too. One that
-only lets you sign in on its own page does not: look for a personal key or token in its settings.
+An API that gives tokens for a client ID and a secret (OAuth 2, client credentials) works too, and so does one that
+only lets you sign in on its own page.
+
+### A service where you sign in on its own page
+
+X and many others act with your account only after you accept it on a page of theirs. They first want an app in your name,
+which you register once:
+
+1. In **Connect an API**, choose the service, or **Another API** and **Your account there (OAuth 2)**.
+2. Copy the **callback address** shown there. It is the address of your own Bragnan, followed by `/api/v1/oauth/callback`.
+3. Register an app at the service: **Register an app at…** opens the right page. Give it this callback address, and choose
+   an app that can keep a secret when it asks (a "web app", a "confidential client").
+4. Bring back its **client ID** and its **client secret**. They are kept in your vault.
+5. **Save and sign in** opens the service's page. Accept there, and you come back to Bragnan, connected.
+
+Bragnan renews the access by itself. When the service ends it, the connection says so and has a **Sign in** button. The
+sign-in is also in **My Bragnan → Connected accounts**, where you can end it.
+
+For another API, its documentation gives the address of the sign-in page (it says "authorization"), the one that gives the
+tokens, and the names of the permissions (scopes) to ask for. Many services want one named `offline_access` or
+`offline.access`, without which you have to sign in again every few hours. The older OAuth 1.0a does not work.
+
+Some services charge for their API or limit it: X does. Their own page says how much.
 
 ### A second key, in a header
 

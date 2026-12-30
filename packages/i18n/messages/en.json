@@ -690,6 +690,7 @@
         "addresses": "Open any address, even after reading content from outside",
         "always": "Until you take it back.",
         "until": "Until {date}.",
+        "inAutomations": "In all your automations, until you take it back.",
         "inAutomation": "Only in the automation “{name}”, until you take it back.",
         "takeBack": "Take back",
         "takeBackOf": "Take back: {action}",
@@ -2292,6 +2293,8 @@
       "everyTime": "Critical actions ask every time.",
       "from": "Asked by your automation “{name}”. It asks again at every run, unless you allow it for all of them.",
       "everyRun": "Allow at every run",
+      "everyAutomation": "Allow in all my automations",
+      "everyAutomationAbout": "Allows this action in every automation of yours, those to come included, whatever they do with it: {action}. In your own requests, it still asks. You can take it back in My Bragnan, under Permissions.",
       "everyRunAbout": "Allows this action in this automation only, whatever it does with it: {action}. You can take it back in My Bragnan, under Permissions.",
       "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
       "unknownAddress": "Asked because this request read content from outside, and nobody gave it this address: neither you, nor what it read. An address can carry data out.",
@@ -2439,6 +2442,8 @@
         "request": "Until this request ends",
         "hour": "For an hour",
         "automation": "At every run of this automation",
+        "automations": "In all my automations",
+        "automationsAbout": "Those to come included. It still asks in your own requests.",
         "automationAbout": "Only in “{name}”. It still asks everywhere else.",
         "always": "Always",
         "anyAddress": "Any address, whatever the site.",
@@ -8982,6 +8987,7 @@
       "query": "In the address",
       "basic": "User name and password",
       "oauth2": "Client ID and secret (OAuth 2)",
+      "account": "Your account there (OAuth 2)",
       "none": "No key"
     },
     "authHints": {
@@ -8990,11 +8996,14 @@
       "query": "As a parameter, whose name the documentation gives.",
       "basic": "Also called Basic authentication.",
       "oauth2": "Exchanged for a token that lasts a short while.",
+      "account": "You sign in on the service's own page, as for X. Bragnan then acts with your account.",
       "none": "The API is open to everyone."
     },
     "headerName": "Name of the header",
     "parameterName": "Name of the parameter",
     "prefix": "Word before the key (optional)",
+    "authorizeUrl": "Address of the sign-in page",
+    "authorizeUrlHint": "The documentation calls it the authorization address.",
     "tokenUrl": "Address that gives tokens",
     "scopes": "Scopes, separated by spaces (optional)",
     "more": "More options",
@@ -9029,6 +9038,20 @@
         "any": "Any word (it is not checked)"
       }
     },
+    "account": {
+      "title": "Your app there",
+      "intro": "This service wants an app of yours before you can sign in. Register one there, give it the callback address below, then copy its client ID and secret here.",
+      "callback": "Callback address to give the service",
+      "make": "Register an app at {name}",
+      "new": "New app",
+      "savedIn": "Kept in your vault. Neither the assistant nor the sign-in page sees it.",
+      "save": "Save and sign in",
+      "scopes": "What it asks for",
+      "needed": "This service wants you to sign in on its own page before your assistant can use it.",
+      "refused": "The service no longer accepts your sign-in. Sign in again.",
+      "signIn": "Sign in",
+      "signInOf": "Sign in to {name}"
+    },
     "changes": "Let it change things",
     "changesHint": "Create, change and delete things there. It asks you first, and every time before it deletes. Off, it only reads.",
     "enabled": "In use",
@@ -9060,6 +9083,7 @@
       "checking": "Checking",
       "unchecked": "Not checked",
       "noKey": "No key",
+      "signIn": "Waiting for sign-in",
       "error": "Problem"
     },
     "statusInfo": {
@@ -9068,6 +9092,7 @@
       "checking": "A request is on its way to the API.",
       "unchecked": "Nothing tells in advance whether the key works: the first use will.",
       "noKey": "The key was deleted from the vault, or is no longer shared with you. Edit the connection to choose another.",
+      "signIn": "This service wants you to sign in on its own page before your assistant can use it.",
       "error": "The last try did not work. The reason is under the name."
     },
     "operations": "{count, plural, one {# operation} other {# operations}}",
@@ -9117,7 +9142,8 @@
       "cut": "Only the first {$apiOperations} operations are kept.",
       "contains_secret": "This looks like a key. Take it from your vault instead: type @ in place of the value.",
       "expired": "This item of the vault has expired.",
-      "token_url": "Enter the address that gives tokens."
+      "token_url": "Enter the address that gives tokens.",
+      "authorize_url": "Enter the address of the sign-in page (https://)."
     },
     "categories": {
       "notes": "Notes and documents",
@@ -9188,6 +9214,7 @@
       "typeform": "Forms and their answers.",
       "vercel": "Projects, deployments and domains.",
       "vikunja": "Tasks, projects and labels.",
+      "x": "Posts, replies, likes and bookmarks, with your account.",
       "zendesk": "Tickets, users and articles."
     }
   },
@@ -9954,13 +9981,14 @@
   },
   "oauth": {
     "title": "Connected accounts",
-    "intro": "Services you signed in to so that Bragnan can work there for you: email at Google or Microsoft, and MCP servers. Bragnan keeps their access encrypted and renews it by itself; disconnect one to withdraw it.",
+    "intro": "Services you signed in to so that Bragnan can work there for you: email at Google or Microsoft, MCP servers and APIs. Bragnan keeps their access encrypted and renews it by itself; disconnect one to withdraw it.",
     "empty": "No connected accounts. Sign in with Google or Microsoft under Email, or add an MCP server that asks for a sign-in.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
       "mcp": "MCP server",
-      "dropbox": "Dropbox"
+      "dropbox": "Dropbox",
+      "api": "API"
     },
     "status": {
       "active": "Connected",
@@ -9974,7 +10002,8 @@
     "help": {
       "mail": "The service no longer accepts this connection. Use “Sign in again” on the email account.",
       "mcp": "The server no longer accepts this connection. Use “Sign in again” on the server under Other apps (MCP).",
-      "drive": "The service no longer accepts this connection. Use “Sign in again” on the drive under Drives."
+      "drive": "The service no longer accepts this connection. Use “Sign in again” on the drive under Drives.",
+      "api": "The service no longer accepts this connection. Use “Sign in” on this API under APIs."
     },
     "check": "Check",
     "checkOk": "The service still accepts this connection.",
@@ -9995,7 +10024,8 @@
       "not_allowed": "This address is not allowed from this server.",
       "needs_reconnect": "The service no longer accepts this connection. Sign in again.",
       "auth_failed": "Signed in, but the mail server refused the access. Check that IMAP is turned on for this account.",
-      "tls": "Signed in, but a secure connection to the mail server failed."
+      "tls": "Signed in, but a secure connection to the mail server failed.",
+      "unauthorized": "Signed in, but the service refused the first call. Check there what your app is allowed to do."
     },
     "statusInfo": {
       "active": "This account is connected and answers.",
@@ -16891,7 +16921,8 @@
     "vaultKeep": "The assistant had put it here for a sign-up. It stays in your vault for good.",
     "api": {
       "check": "Calls the service now with the saved key, to see that it still answers. Nothing changes there.",
-      "read": "Opens everything it would be allowed to do, for you to check or correct before you accept."
+      "read": "Opens everything it would be allowed to do, for you to check or correct before you accept.",
+      "signIn": "Opens the service's own page, where you accept what your app may do. You then come back here, and Bragnan renews the access by itself."
     },
     "mailTest": "Signs in to the mailbox now, to receive and to send. No message is sent.",
     "browser": {

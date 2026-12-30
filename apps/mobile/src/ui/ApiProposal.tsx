@@ -34,7 +34,14 @@ export function ApiProposal({ id }: { id: string }) {
   const login = auth.as === "basic" || auth.as === "oauth2" || (auth.as === "query" && !!auth.username);
   // A change that sends the key nowhere new goes on with today's.
   const needsKey = auth.as !== "none" && (p.new_host || !c.key);
+  const site = session?.instance.url.replace(/\/$/, "");
+  const onSite = () => void Linking.openURL(`${site}/account/apis`).catch(() => undefined);
   const decide = async (approve: boolean) => {
+    // The service sends the browser back to the site, where the person is signed in.
+    if (approve && auth.as === "account" && site) {
+      setError(t("signIn"));
+      return onSite();
+    }
     if (approve && needsKey && !asking) return setAsking(true);
     setBusy(approve ? "approve" : "decline");
     setError(null);
@@ -61,7 +68,6 @@ export function ApiProposal({ id }: { id: string }) {
       setBusy(null);
     }
   };
-  const site = session?.instance.url.replace(/\/$/, "");
   return (
     <Card>
       <Heading icon="api">{t("title", { name: c.name })}</Heading>
@@ -112,14 +118,7 @@ export function ApiProposal({ id }: { id: string }) {
           disabled={!!busy}
           onPress={() => void decide(false)}
         />
-        {site && (
-          <Button
-            small
-            kind="light"
-            label={t("onSite")}
-            onPress={() => void Linking.openURL(`${site}/account/apis`).catch(() => undefined)}
-          />
-        )}
+        {site && <Button small kind="light" label={t("onSite")} onPress={onSite} />}
       </Actions>
     </Card>
   );

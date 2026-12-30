@@ -8,8 +8,10 @@
 //! - [`openapi`] and [`graphql`]: what an API can do, read from its own document;
 //! - [`store`]: the connections of a person (row-level security), what the assistant proposes and
 //!   what the person approved;
-//! - [`connect`]: checks a key and reads a document before anything is saved.
+//! - [`connect`]: checks a key and reads a document before anything is saved;
+//! - [`account`]: APIs that act for somebody once they signed in on a page of their own (ADR-0272).
 
+pub mod account;
 pub mod connect;
 pub mod graphql;
 pub mod http;
@@ -76,6 +78,15 @@ pub enum Auth {
         #[serde(default)]
         scopes: Vec<String>,
     },
+    /// The person's account there: they sign in on the service's own page, at `authorize_url`, for an app they
+    /// registered (OAuth 2 authorization code). A login of the vault holds the ID and the secret of that app;
+    /// Bragnan keeps the token of the sign-in, sealed, and renews it (ADR-0272).
+    Account {
+        authorize_url: String,
+        token_url: String,
+        #[serde(default)]
+        scopes: Vec<String>,
+    },
 }
 
 impl Auth {
@@ -88,6 +99,10 @@ impl Auth {
             Auth::Header { name, prefix } => format!("as `{name}: {}<key>`", Auth::sent_prefix(prefix)),
             Auth::Query { name, .. } => format!("in the address, as `{name}=<key>`"),
             Auth::Oauth2 { .. } => "as a token exchanged for the client ID and secret (OAuth 2)".into(),
+            Auth::Account { .. } => {
+                "as the token of the person's own account there, signed in on the service's page (OAuth 2)"
+                    .into()
+            }
         }
     }
 
@@ -101,12 +116,21 @@ impl Auth {
         }
     }
 
+    /// Where the person signs in, for an API that wants their account there.
+    pub fn sign_in_page(&self) -> Option<&str> {
+        match self {
+            Auth::Account { authorize_url, .. } => Some(authorize_url),
+            _ => None,
+        }
+    }
+
     /// The key has two parts, a user name and a password: a login of the vault.
     pub fn needs_login(&self) -> bool {
         matches!(
             self,
             Auth::Basic { .. }
                 | Auth::Oauth2 { .. }
+                | Auth::Account { .. }
                 | Auth::Query {
                     username: Some(_),
                     ..
@@ -372,8 +396,18 @@ impl Target {
                     return Err(Error::field("auth", "invalid"));
                 }
             }
-            Auth::Oauth2 { token_url, scopes } => {
+            Auth::Oauth2 { token_url, scopes }
+            | Auth::Account {
+                token_url, scopes, ..
+            } => {
                 endpoint(token_url, private).map_err(|_| Error::field("auth", "token_url"))?;
+                if let Some(page) = self.auth.sign_in_page() {
+                    let (url, _) =
+                        endpoint(page, private).map_err(|_| Error::field("auth", "authorize_url"))?;
+                    if url.fragment().is_some() {
+                        return Err(Error::field("auth", "authorize_url"));
+                    }
+                }
                 if scopes.len() > 50
                     || scopes
                         .iter()
@@ -398,7 +432,7 @@ impl Target {
     pub fn key_origins(&self) -> Vec<String> {
         let token_url = match &self.auth {
             Auth::None if self.secret_headers.is_empty() => return Vec::new(),
-            Auth::Oauth2 { token_url, .. } => Some(token_url),
+            Auth::Oauth2 { token_url, .. } | Auth::Account { token_url, .. } => Some(token_url),
             _ => None,
         };
         let mut origins: Vec<String> = Vec::new();
@@ -413,10 +447,22 @@ impl Target {
         origins
     }
 
-    /// Whether today's key may go on with `next`: it goes nowhere it does not go already.
+    /// Whether today's key may go on with `next`: it goes nowhere it does not go already, and the person signs
+    /// in on no other site.
     pub fn key_stays_with(&self, next: &Target) -> bool {
         let known = self.key_origins();
+        let page = |t: &Target| {
+            let page = t.auth.sign_in_page().and_then(|u| Url::parse(u).ok());
+            page.map(|u| u.origin().ascii_serialization())
+        };
         next.key_origins().iter().all(|o| known.contains(o))
+            && page(next).is_none_or(|p| page(self).as_ref() == Some(&p) || known.contains(&p))
+    }
+
+    /// Whether an account signed in to for this API is the one `next` asks for: the same app, the same rights,
+    /// and nowhere else to send its token.
+    pub fn account_stays_with(&self, next: &Target) -> bool {
+        self.auth.sign_in_page().is_some() && self.auth == next.auth && self.key_stays_with(next)
     }
 
     /// This POST only reads data, the service says so.

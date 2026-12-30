@@ -307,6 +307,7 @@
     "onSite": "Alles auf der Website anzeigen",
     "added": "{name} ist verbunden",
     "declined": "Diese Verbindung wurde abgelehnt oder seitdem entfernt.",
+    "signIn": "Dieser Dienst verlangt, dass du dich auf seiner Seite anmeldest: Verbinde ihn auf der Website, die gerade geöffnet wurde.",
     "refusedKey": "Die API hat diesen Schlüssel abgelehnt.",
     "notReached": "Es konnte keine Verbindung hergestellt werden. Die Website erklärt warum und ermöglicht dir die Korrektur."
   },

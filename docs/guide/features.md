@@ -23,8 +23,8 @@ take back. Critical actions ask one by one, every time.
 ([ADR-0117](../architecture/adr/0117-approvals-in-one-go.md))
 
 Each run of an **automation** is another request, so "until this request ends" asks again at the next one. When an automation asks, the card says
-which one, and **Allow at every run** allows that action in this automation alone, whatever it does with it. Everywhere else, Bragnan still asks. It is also in
-**My Bragnan → Permissions**, to take back. ([ADR-0268](../architecture/adr/0268-what-an-automation-asks.md))
+which one, and **Allow at every run** allows that action in this automation alone, whatever it does with it. **Allow in all my automations** allows it in every
+one of them, those to come included. In your own requests, Bragnan still asks. Both are in **My Bragnan → Permissions**, to take back. ([ADR-0268](../architecture/adr/0268-what-an-automation-asks.md))
 
 When Bragnan asks because a [second look](autonomy.md) had a doubt, the longer answers say that this action needs no second look: until this request
 ends, for an hour, or always. It still asks before a secret leaves, or after a text made to steer it.
@@ -490,7 +490,7 @@ administrators a request and is told of their answer.
   again. Make one from what you have and give the file to others. ([Packs](packs.md))
 - **Your own checks** are short programs that run before or after an action, and can have your assistant ask, refuse, or hide part of what it
   read. Off by default. ([Your own checks](checks.md))
-- **APIs** of the services you use, REST or GraphQL: 51 are ready (Notion, Linear, Jira, Stripe, Home
+- **APIs** of the services you use, REST or GraphQL: 52 are ready (Notion, Linear, Jira, Stripe, Home
   Assistant…), any other is connected by its address and its document. The key stays in your vault, the
   assistant never sees it, and it changes nothing there until you allow it. It can also read an API's
   documentation and propose the connection to you. ([Connect an API](apis.md))
