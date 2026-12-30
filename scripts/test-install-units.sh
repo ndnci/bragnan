@@ -603,6 +603,8 @@ check "Podman's empty health of a worker started again" healthy '/api-1 running 
 /worker-1 running |{"Test":["NONE"],"Interval":30000000000}'
 check "Docker's words for the same" healthy '/api-1 running healthy|{"Test":["CMD-SHELL","a | b"]}
 /worker-1 running none|{"Test":["NONE"]}'
+check "a service without a check, as Podman 4.9 says it" healthy '/api-1 running healthy|{"Test":["CMD","x"]}
+/manager-1 running |null'
 check "one that is still starting is waited for" bash -c "! SAYS='/api-1 running starting|{\"Test\":[\"CMD\",\"x\"]}' bash -eu '$tmp/healthy.sh'"
 
 echo "A copy piped from curl"
