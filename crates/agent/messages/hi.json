@@ -369,5 +369,7 @@
   "no_bank_account": "कोई बैंक खाता नहीं।",
   "nothing_matches": "कुछ भी मेल नहीं खाता।",
   "created_a_contact_card": "एक संपर्क कार्ड बनाया गया।",
-  "changed_a_contact_card": "एक संपर्क कार्ड बदला गया।"
+  "changed_a_contact_card": "एक संपर्क कार्ड बदला गया।",
+  "removed_the_instructions_of": "“{title}” के निर्देश हटा दिए गए।",
+  "wrote_the_instructions_of": "“{title}” के निर्देश लिखे गए।"
 }

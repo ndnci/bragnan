@@ -369,5 +369,7 @@
   "no_bank_account": "Ei pankkitiliä.",
   "nothing_matches": "Ei osumia.",
   "created_a_contact_card": "Yhteystietokortti luotu.",
-  "changed_a_contact_card": "Yhteystietokorttia muutettu."
+  "changed_a_contact_card": "Yhteystietokorttia muutettu.",
+  "removed_the_instructions_of": "Ohjeet ”{title}” poistettu.",
+  "wrote_the_instructions_of": "Ohjeet ”{title}” kirjoitettu."
 }

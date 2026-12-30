@@ -22965,6 +22965,110 @@
         }
       }
     },
+    "/api/v1/memory/contexts/{id}/guidance": {
+      "get": {
+        "tags": [
+          "memory"
+        ],
+        "operationId": "getTopicGuidance",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuidanceView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "memory"
+        ],
+        "operationId": "setTopicGuidance",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetGuidance"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuidanceView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/memory/contexts/{id}/merge": {
       "post": {
         "tags": [
@@ -38997,6 +39101,119 @@
         }
       }
     },
+    "/api/v1/workspaces/{id}/guidance": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "operationId": "getSpaceGuidance",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuidanceView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "workspaces"
+        ],
+        "operationId": "setSpaceGuidance",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetGuidance"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuidanceView"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workspaces/{id}/icon": {
       "put": {
         "tags": [
@@ -50053,6 +50270,7 @@
           "pinned",
           "message_count",
           "memory_count",
+          "guided",
           "last_active_at",
           "created_at"
         ],
@@ -50067,6 +50285,10 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "guided": {
+            "type": "boolean",
+            "description": "The assistant follows instructions, or a model, of its own in it (ADR-0257)."
           },
           "id": {
             "type": "string",
@@ -54419,6 +54641,110 @@
             "description": "Some of its values, as the file has them."
           }
         }
+      },
+      "Guidance": {
+        "type": "object",
+        "required": [
+          "words",
+          "tools_off",
+          "files",
+          "by_agent"
+        ],
+        "properties": {
+          "by_agent": {
+            "type": "boolean",
+            "description": "Bragnan wrote the instructions, and the person agreed."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuidanceFile"
+            },
+            "description": "Files to refer to. Those deleted since are left out."
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provider_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The model that answers in this topic, unless one is chosen for a message; never for a space."
+          },
+          "tools_off": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The tools it does without."
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "updated_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who changed it last, in a space."
+          },
+          "words": {
+            "type": "string",
+            "description": "The instructions, in the words of who wrote them."
+          }
+        }
+      },
+      "GuidanceFile": {
+        "type": "object",
+        "description": "A file it refers to, that the person can still open.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "GuidanceView": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Guidance"
+          },
+          {
+            "type": "object",
+            "required": [
+              "can_change"
+            ],
+            "properties": {
+              "can_change": {
+                "type": "boolean",
+                "description": "The person may change it: always in their own topic, as an owner or administrator in a space."
+              },
+              "model_problem": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Why the model of the topic does not answer, when it does not: `model_choice_off`, `model_not_allowed`,\n`model_unavailable`, `model_unknown`…"
+              }
+            }
+          }
+        ]
       },
       "Habit": {
         "type": "object",
@@ -70558,6 +70884,47 @@
               "null"
             ],
             "description": "One of the drawn avatars (`f1`…`f5`, `m1`…`m5`), or nothing for the initials. A picture\nthe person had is deleted."
+          }
+        }
+      },
+      "SetGuidance": {
+        "type": "object",
+        "required": [
+          "words"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Files to refer to."
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provider_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The model that answers, with its provider; a topic only."
+          },
+          "tools_off": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tools the assistant does without there."
+          },
+          "words": {
+            "type": "string",
+            "description": "The instructions; empty for none."
           }
         }
       },

@@ -6,7 +6,16 @@
 /** Read again this often all the same, in case a word was lost: the only interval of what the server tells of. */
 export const LIVE_REREAD_MS = 120_000;
 
-const KINDS = ["inbox", "automations", "computers", "people", "tables", "copies", "comments"] as const;
+const KINDS = [
+  "inbox",
+  "automations",
+  "computers",
+  "people",
+  "tables",
+  "copies",
+  "comments",
+  "guidance",
+] as const;
 export type ChangeKind = (typeof KINDS)[number];
 
 /** Each kind that changed, with the ids of what did; none when it is all of its kind. */

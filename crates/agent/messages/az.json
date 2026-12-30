@@ -369,5 +369,7 @@
   "no_bank_account": "Bank hesabı yoxdur.",
   "nothing_matches": "Heç nə uyğun gəlmir.",
   "created_a_contact_card": "Kontakt kartı yaradıldı.",
-  "changed_a_contact_card": "Kontakt kartı dəyişdirildi."
+  "changed_a_contact_card": "Kontakt kartı dəyişdirildi.",
+  "removed_the_instructions_of": "“{title}” təlimatları silindi.",
+  "wrote_the_instructions_of": "“{title}” təlimatları yazıldı."
 }

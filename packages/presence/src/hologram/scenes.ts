@@ -55,6 +55,7 @@ export const SCENE_OF_TOOL = {
   about_bragnan: "read",
   find_settings: "settings",
   change_setting: "settings",
+  instruct_topic: "settings",
   change_instance_setting: "settings",
   propose_setting: "settings",
   show_in_app: "settings",

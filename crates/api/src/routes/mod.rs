@@ -37,6 +37,7 @@ pub mod features;
 pub mod files;
 pub mod github;
 pub mod goals;
+pub mod guidance;
 pub mod habits;
 pub mod health;
 pub mod health_center;

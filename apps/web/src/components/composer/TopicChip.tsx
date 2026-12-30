@@ -3,9 +3,10 @@
 import { ActionIcon, Tooltip } from "@mantine/core";
 import { IconMessagePlus, IconMessages, IconPencil, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import { GuidanceButton } from "../panels/Guidance";
 
 /** The topic the next message goes on with, after its card was opened, and the way out of it. */
-export function TopicChip({ title, onLeave }: { title: string; onLeave: () => void }) {
+export function TopicChip({ id, title, onLeave }: { id: string; title: string; onLeave: () => void }) {
   const t = useTranslations("cards.held");
   return (
     <span
@@ -20,6 +21,7 @@ export function TopicChip({ title, onLeave }: { title: string; onLeave: () => vo
           </span>
         </span>
       </Tooltip>
+      <GuidanceButton topic={id} title={title} />
       <Tooltip label={t("leave")} multiline maw={280}>
         <ActionIcon
           variant="subtle"

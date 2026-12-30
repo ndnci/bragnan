@@ -1288,6 +1288,14 @@ pub fn router(state: AppState) -> Router {
             "/memory/contexts/{id}",
             axum::routing::patch(routes::memory::update_context).delete(routes::memory::forget_context),
         )
+        .route(
+            "/memory/contexts/{id}/guidance",
+            get(routes::guidance::get_topic).put(routes::guidance::set_topic),
+        )
+        .route(
+            "/workspaces/{id}/guidance",
+            get(routes::guidance::get_space).put(routes::guidance::set_space),
+        )
         .route("/memory/filing", get(routes::memory::filing))
         .route(
             "/memory/corrections",

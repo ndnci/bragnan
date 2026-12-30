@@ -49,6 +49,8 @@ pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
         | crate::tools::my_browser::ACT
         // Their old server too: what they chose when they gave its key (ADR-0181).
         | crate::tools::old_server::CHANGE => Some(Stake::Person),
+        // What is followed from then on in a whole topic is never decided without them (ADR-0257).
+        crate::tools::memory::INSTRUCT => Some(Stake::Person),
         // Somebody is spoken to in their name (ADR-0205).
         crate::tools::phone::CALL | crate::tools::meetings::JOIN => Some(Stake::Person),
         "card_issue" => Some(Stake::Pay),

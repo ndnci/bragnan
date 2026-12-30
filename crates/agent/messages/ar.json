@@ -369,5 +369,7 @@
   "no_bank_account": "لا يوجد حساب بنكي.",
   "nothing_matches": "لا يوجد شيء مطابق.",
   "created_a_contact_card": "تم إنشاء بطاقة جهة اتصال.",
-  "changed_a_contact_card": "تم تغيير بطاقة جهة اتصال."
+  "changed_a_contact_card": "تم تغيير بطاقة جهة اتصال.",
+  "removed_the_instructions_of": "تمت إزالة تعليمات “{title}”.",
+  "wrote_the_instructions_of": "تمت كتابة تعليمات “{title}”."
 }

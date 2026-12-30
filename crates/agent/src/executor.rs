@@ -61,6 +61,7 @@ use crate::autonomy;
 use crate::feature_requests::Here;
 use crate::given;
 use crate::grants;
+use crate::guidance::Followed;
 use crate::health_data;
 use crate::helpers;
 use crate::interpreting::Languages;
@@ -284,6 +285,8 @@ struct PromptContext {
     /// What it is for, when it is made for one thing alone: finding something (ADR-0119, ADR-0238), or an arrangement of
     /// the home screen (ADR-0156).
     guide: Option<String>,
+    /// The instructions of its topic and of the space it is asked in (ADR-0257).
+    followed: Option<String>,
     /// It is about a shared space, before a group (ADR-0221).
     in_space: bool,
     /// The conversation is about one automation: what reads and changes it is at hand.
@@ -540,6 +543,7 @@ async fn load_context(
         skills,
         private,
         guide,
+        followed: None,
         in_space: run.space_id.is_some(),
         about_automation: automation.is_some(),
         goes_on,
@@ -827,6 +831,9 @@ fn system_prompt(c: &PromptContext, tools: bool, can: Can, bragnan: &str) -> Pro
     }
     if let Some(guide) = &c.guide {
         context.push_str(guide);
+    }
+    if let Some(followed) = &c.followed {
+        context.push_str(followed);
     }
     if tools && !c.apis.is_empty() {
         let named: Vec<String> = c
@@ -1471,7 +1478,7 @@ async fn work(
         }
     };
     let chosen_by = chosen.is_some().then(|| run.model_chosen_by.clone()).flatten();
-    let models = match resolve_provider(
+    let usual = match resolve_provider(
         db,
         env,
         mode,
@@ -1488,39 +1495,12 @@ async fn work(
             return Ok(Worked::Done);
         }
     };
-    // Health data stays with the models of the person's own network, unless they allowed others (ADR-0217).
-    let fitted = if every_tool.get(crate::tools::health_data::READ).is_some() {
-        let local = models.candidates.iter().all(|c| c.local);
-        let mut tx = db.scoped(scope).await.map_err(retry)?;
-        let allowed = !local && health_data::online_allowed(&mut tx).await.map_err(retry)?;
-        tx.commit().await.map_err(retry_db)?;
-        Some(every_tool.for_health(health_data::offer(local, allowed)))
-    } else {
-        None
-    };
-    let every_tool = fitted.as_ref().unwrap_or(every_tool);
-    let mut here = every_tool.for_features(on);
-    if !moving {
-        // A person's old server is reached from the conversation that has its key, and from no other.
-        here = here
-            .without(&crate::tools::old_server::ALL)
-            .without(&crate::tools::import_work::ALL);
-    }
-    // Requests that work together (ADR-0173): not private ones, nor when the person turned it off.
-    let (apart, beside) = {
-        let mut tx = db.scoped(scope).await.map_err(retry)?;
-        let apart = together::kept_from(&mut tx, &run).await.map_err(retry)?;
-        let beside = together::beside_others(&mut tx, &run).await.map_err(retry)?;
-        tx.commit().await.map_err(retry_db)?;
-        (apart, beside)
-    };
-    let tools = &here.without(apart);
     // The light model says which topic it is about; without one, the model that answers does. The offline
     // model of the demo has nothing to say of it.
     let aside = |c| crate::arbiter::LightArbiter::new(db, scope, &run, c);
-    let arbiter = (models.main_from == 1).then(|| aside(&models.candidates[0]));
-    let main = &models.candidates[models.main_from];
-    let filer = arbiter.or_else(|| main.provider_id.is_some().then(|| aside(main)));
+    let arbiter = (usual.main_from == 1).then(|| aside(&usual.candidates[0]));
+    let sorter = &usual.candidates[usual.main_from];
+    let filer = arbiter.or_else(|| sorter.provider_id.is_some().then(|| aside(sorter)));
     let recall = if private == Some(Private::Blank) {
         memory::Recall {
             private: true,
@@ -1537,6 +1517,73 @@ async fn work(
         )
         .await
     };
+    // What is followed in this topic and in this space (ADR-0257), known now that its topic is.
+    let (followed, topic_model) = {
+        let mut tx = db.scoped(scope).await.map_err(retry)?;
+        let followed = match alone {
+            // Made for one thing, it has instructions of its own.
+            Some(_) => Followed::default(),
+            None => Followed::read(&mut tx, &run, recall.context_id)
+                .await
+                .map_err(retry)?,
+        };
+        // One picked for this message wins; the one kept for every message leaves it its topic.
+        let model = match chosen_by.as_deref() {
+            Some("message") => None,
+            _ => followed.model(&mut tx, run.workspace_id).await.map_err(retry)?,
+        };
+        tx.commit().await.map_err(retry_db)?;
+        (followed, model)
+    };
+    let of_topic = match topic_model {
+        // One that cannot be reached leaves the person's settings, which answer.
+        Some(choice) => resolve_provider(
+            db,
+            env,
+            mode,
+            scope,
+            run.workspace_id,
+            Some(choice),
+            reliability.failover,
+        )
+        .await?
+        .ok(),
+        None => None,
+    };
+    let chosen_by = of_topic.is_some().then(|| "topic".to_owned()).or(chosen_by);
+    let models = of_topic.as_ref().unwrap_or(&usual);
+    // Health data stays with the models of the person's own network, unless they allowed others (ADR-0217).
+    let fitted = if every_tool.get(crate::tools::health_data::READ).is_some() {
+        let local = models.candidates.iter().all(|c| c.local);
+        let mut tx = db.scoped(scope).await.map_err(retry)?;
+        let allowed = !local && health_data::online_allowed(&mut tx).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        Some(every_tool.for_health(health_data::offer(local, allowed)))
+    } else {
+        None
+    };
+    let every_tool = fitted.as_ref().unwrap_or(every_tool);
+    // Taken from what a request can still ask for while it works, too.
+    let kept_out = followed.tools_off();
+    let lighter = (!kept_out.is_empty()).then(|| every_tool.without(&kept_out));
+    let every_tool = lighter.as_ref().unwrap_or(every_tool);
+    let mut here = every_tool.for_features(on);
+    if !moving {
+        // A person's old server is reached from the conversation that has its key, and from no other.
+        here = here
+            .without(&crate::tools::old_server::ALL)
+            .without(&crate::tools::import_work::ALL);
+    }
+    // Requests that work together (ADR-0173): not private ones, nor when the person turned it off.
+    let (apart, beside) = {
+        let mut tx = db.scoped(scope).await.map_err(retry)?;
+        let apart = together::kept_from(&mut tx, &run).await.map_err(retry)?;
+        let beside = together::beside_others(&mut tx, &run).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        (apart, beside)
+    };
+    let tools = &here.without(apart);
+    let main = &models.candidates[models.main_from];
     let ambiguous = !recall.ask_between.is_empty();
     // What was said of the choice of the model is not said twice.
     let taken_up = before.is_some();
@@ -1549,6 +1596,7 @@ async fn work(
     let mut ctx = load_context(db, scope, &run, recall, inline, can_read, room)
         .await
         .map_err(retry)?;
+    ctx.followed = followed.told(can_read);
     if ctx.introducing.is_none() {
         // What could be proposed costs the answer nothing: a failure to read it is only said in the log.
         ctx.advice = open_ways(
@@ -6079,6 +6127,7 @@ mod tests {
                     skills: crate::skills::Index::default(),
                     private,
                     guide: None,
+                    followed: None,
                     in_space: false,
                     about_automation: false,
                     goes_on: None,

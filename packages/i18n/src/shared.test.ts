@@ -28,6 +28,7 @@ interface Web {
   };
   composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
   commands: Texts;
+  guidance: Texts & { wordsAbout: { topic: string }; example: { topic: string } };
   requestLimits: Texts;
   private: { send: Texts };
   proposals: Texts;
@@ -201,6 +202,14 @@ function shared() {
               ),
               recent: only(web.composer.recent, "open title search empty noMatch error topic"),
               voice: only(web.composer.voice, "label starting transcribing finish cancel elapsed nothing"),
+            },
+            guidance: {
+              ...only(
+                web.guidance,
+                "title editWho words tooLong model modelUsual modelOff files tools toolsAbout save chipOn chipOff",
+              ),
+              wordsAbout: web.guidance.wordsAbout.topic,
+              example: web.guidance.example.topic,
             },
             commands: only(web.commands, "label new topic budget model attach stop help"),
             privately: web.private.send,

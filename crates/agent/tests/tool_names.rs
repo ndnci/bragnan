@@ -268,6 +268,7 @@ async fn what_every_critical_tool_puts_at_stake_was_decided() {
         ("computer_look", Stake::Person),
         ("computer_run", Stake::Person),
         ("drive_delete", Stake::Erase),
+        ("instruct_topic", Stake::Person),
         ("join_call", Stake::Person),
         ("my_browser_act", Stake::Person),
         ("my_browser_read", Stake::Person),

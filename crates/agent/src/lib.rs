@@ -54,6 +54,7 @@ pub mod given;
 pub mod goals;
 pub mod grants;
 pub mod group_space;
+pub mod guidance;
 pub mod habits;
 pub mod health_data;
 pub mod helpers;

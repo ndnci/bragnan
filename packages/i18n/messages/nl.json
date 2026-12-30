@@ -2035,7 +2035,9 @@
       "browser_file": "Dit bestand is leeg of niet volledig aangekomen. Kies het opnieuw.",
       "browser_too_large": "De bestanden die aan één browser worden gegeven, nemen samen maximaal {$browserFilesGb} GB in beslag.",
       "browser_no_room": "Deze server heeft geen ruimte meer voor dit bestand. Maak wat ruimte vrij en probeer het opnieuw.",
-      "browser_over": "De pagina vraagt niet langer om een bestand. Druk opnieuw op de knop."
+      "browser_over": "De pagina vraagt niet langer om een bestand. Druk opnieuw op de knop.",
+      "not_of_the_space": "Kies bestanden van deze ruimte: alle leden moeten ze kunnen openen.",
+      "not_here": "Een gedeelde ruimte heeft geen eigen model."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -2389,7 +2391,8 @@
     "chosen": "Model gekozen door jou: {model} · {when}",
     "chosenFor": {
       "message": "alleen dit bericht",
-      "kept": "elk bericht"
+      "kept": "elk bericht",
+      "topic": "elk verzoek van dit onderwerp"
     },
     "writesCode": "Overgeschakeld naar het prestatiesmodel {model} om code te schrijven",
     "codeHelper": "Een helper heeft code geschreven op het prestatiesmodel {model}",
@@ -3003,6 +3006,8 @@
       "mergeInto": "Samenvoegen in",
       "merge": "Samenvoegen",
       "pinnedInfo": "Het blijft bovenaan je onderwerpen staan.",
+      "guided": "Instructies",
+      "guidedInfo": "Bragnan volgt in dit onderwerp instructies, een model, bestanden of een eigen keuze van hulpmiddelen. Open het om ze te lezen.",
       "splitNeeds": "Vink ten minste één bericht aan en typ een titel.",
       "mergeNeeds": "Kies eerst het andere onderwerp."
     },
@@ -3321,6 +3326,47 @@
       "removeConfirm": "Verwijder “{title}” en de eerdere versies ervan? Niemand in de ruimte zal het nog vinden.",
       "removed": "Verwijderd uit de kennisbank."
     }
+  },
+  "guidance": {
+    "title": "Instructies",
+    "none": {
+      "topic": "Bragnan antwoordt hier zoals overal elders.",
+      "space": "De Bragnan van elk lid antwoordt hier zoals overal elders."
+    },
+    "facts": {
+      "model": "antwoordt met {model}",
+      "files": "{count, plural, one {# bestand} other {# bestanden}}",
+      "tools": "{count, plural, one {zonder # hulpmiddel} other {zonder # hulpmiddelen}}"
+    },
+    "write": "Schrijven",
+    "edit": "Wijzigen",
+    "editWho": "Instructies van “{name}”",
+    "words": "Wat Bragnan hier volgt",
+    "wordsAbout": {
+      "topic": "In je eigen woorden. Ze gelden voor elk verzoek van dit onderwerp, na die je voor alles hebt gegeven. Wat je in een bericht vraagt, gaat voor.",
+      "space": "Voor de Bragnan van elk lid, wanneer dat lid in deze ruimte werkt of in de groepen ervan schrijft. Ze zeggen hoe er geantwoord moet worden: ze zorgen er nooit voor dat het iets verstuurt, koopt of verwijdert, en de eigen wensen van elk lid gaan voor."
+    },
+    "example": {
+      "topic": "Antwoord in het Engels, in korte zinnen. Prijzen zijn altijd zonder btw.",
+      "space": "We zeggen beleefd “u” tegen klanten. Citeer de pagina van de handleiding die je hebt gebruikt."
+    },
+    "tooLong": "{count, number} tekens: maximaal {$guidanceWords}.",
+    "model": "Model dat antwoordt",
+    "modelAbout": "Alleen voor dit onderwerp. Een model dat je voor een bericht kiest, wint nog steeds.",
+    "modelUsual": "Zoals overal elders",
+    "modelNone": "Er kan geen model worden gekozen. Een beheerder beslist wie er een mag kiezen.",
+    "modelOff": "{model} kan hier niet meer worden gebruikt: je gebruikelijke model antwoordt. Kies een ander, of verwijder het.",
+    "files": "Bestanden om naar te verwijzen",
+    "filesAbout": "Bragnan leest ze wanneer een verzoek over ze gaat. Maximaal {$guidanceFiles}.",
+    "filesAboutSpace": "Bestanden van deze ruimte, die al haar leden kunnen openen. Maximaal {$guidanceFiles}.",
+    "filesPick": "Zoek in je bestanden",
+    "filesNone": "Geen bestand met deze naam.",
+    "tools": "Wat het doet zonder",
+    "toolsAbout": "Hulpmiddelen die het hier niet gebruikt, zelfs wanneer ze elders zijn toegestaan. Niets wat hier wordt gekozen geeft het meer dan het heeft.",
+    "toolsPick": "Zoek een hulpmiddel",
+    "save": "Opslaan",
+    "chipOn": "Bragnan volgt instructies in dit onderwerp. Lees of wijzig ze.",
+    "chipOff": "Zeg hoe Bragnan in dit onderwerp moet antwoorden, vanaf nu."
   },
   "corrections": {
     "title": "Leren van je correcties",
@@ -12034,6 +12080,7 @@
       "vault_update": "Een kluisitem gewijzigd",
       "vault_update_fields": "De velden van een kluisitem gewijzigd",
       "workspace_create": "Een ruimte aangemaakt",
+      "workspace_guidance": "De instructies van een ruimte gewijzigd",
       "workspace_member_left": "Een ruimte verlaten",
       "workspace_member_removed": "Een lid uit een ruimte verwijderd",
       "workspace_member_role": "De rol van een lid gewijzigd",
@@ -12833,6 +12880,7 @@
       "search_conversations": "Eerdere gesprekken doorzoeken",
       "find_requests": "Vind eerdere verzoeken",
       "rename_topic": "Hernoem dit onderwerp",
+      "instruct_topic": "De instructies van een onderwerp schrijven",
       "show_in_app": "In de app tonen",
       "view_help": "Zoek op hoe je iets kunt weergeven",
       "request_feature": "Vraag om een functie die is uitgeschakeld",
@@ -13010,6 +13058,7 @@
       "search_conversations": "Vindt wat er is gezegd in jouw eerdere gesprekken, op woorden of op betekenis.",
       "find_requests": "Vindt welke van je eerdere verzoeken passen bij wat je beschrijft.",
       "rename_topic": "Geeft het onderwerp waarover je praat een andere titel.",
+      "instruct_topic": "Schrijft op hoe het in dit onderwerp vanaf nu moet werken, zodra je akkoord gaat.",
       "show_in_app": "Opent het juiste scherm en wijst naar een knop of instelling, zonder te klikken.",
       "view_help": "Zoekt op hoe je een grafiek, een kaart, een formulier en meer in een antwoord tekent.",
       "request_feature": "Vraagt om een functie die uit staat of niet is ingesteld wanneer je verzoek het nodig heeft, altijd met jouw goedkeuring.",
@@ -13187,6 +13236,7 @@
       "search_conversations": "Doorzoekt jouw eerdere gesprekken, wat je schreef en wat het antwoordde, op woorden en op betekenis. Het leest korte fragmenten met hun datum, alleen uit jouw eigen gesprekken.",
       "find_requests": "Doorzoekt je eerdere verzoeken op basis van de woorden die je schreef, die van de antwoorden en hun betekenis, en geeft hun titel, datum en een kort fragment. Het leest alleen je eigen verzoeken, nooit privéverzoeken of die van anderen, en verandert niets.",
       "rename_topic": "Wijzigt de titel van het onderwerp van je gesprek, die op de kaart en in de geschiedenis staat, wanneer je erom vraagt. Het verandert verder niets, en je kunt het onderwerp zelf hernoemen in Geheugen.",
+      "instruct_topic": "Wanneer je zegt hoe het in een onderwerp vanaf nu moet werken (“hier, altijd in het Engels antwoorden”), schrijft het dat in de instructies van dat onderwerp, die het dan bij elk verzoek daar volgt. Het toont je altijd eerst de tekst en wacht op je antwoord. Het wijzigt nooit het model, de bestanden of de hulpmiddelen van het onderwerp, noch de instructies van een gedeelde ruimte. Je leest en wijzigt ze in Herinneringen, onder Onderwerpen.",
       "show_in_app": "Laat je zien waar iets in Bragnan is: opent het juiste scherm en markeert de knop of de instelling, met een paar woorden erbij. Het klikt nooit voor je.",
       "view_help": "Leest, in Bragnan zelf, hoe een grafiek, een tabel, een diagram, een kaart, een formulier of een andere tekening wordt geschreven voordat het in een antwoord wordt geplaatst. Het leest niets van jou, stuurt niets en verandert niets.",
       "request_feature": "Wanneer je verzoek iets nodig heeft dat hier uit staat of niet is ingesteld (code uitvoeren, internettoegang voor programma's, de browser, apps in Rust, de werkplaats, web zoeken, spraak, een chat-app, een wetenschapsset), vraagt het erom in plaats van op te geven. Je keurt elke keer goed. Als je beheerder bent, schakelt goedkeuren een functie van de code-sandbox in voor iedereen op deze Bragnan; voor anderen geeft het je de link naar hun scherm. Als je geen beheerder bent, ontvangen je beheerders het verzoek met de getoonde reden en beslissen ze. Het kan nooit zelf iets inschakelen.",
@@ -16492,6 +16542,10 @@
       "keep": "Het komt bij je herinneringen, met de woorden hierboven. Je kunt het {$foundUndoDays} dagen terugnemen.",
       "drop": "Het wordt niet onthouden en je wordt niet opnieuw gevraagd.",
       "undo": "Bragnan vergeet het en leert het niet opnieuw. Als het de plaats van een andere herinnering had ingenomen, komt die terug."
+    },
+    "guidance": {
+      "topic": "Wat Bragnan volgt bij elk verzoek in dit onderwerp: hoe te antwoorden, welk model, welke bestanden, en wat het zonder doet.",
+      "space": "Wat de Bragnan van elk lid volgt wanneer dat lid in deze ruimte werkt. Alleen de eigenaren en beheerders wijzigen het."
     },
     "tidy": {
       "look": "Zoekt naar herinneringen die hetzelfde zeggen of die voorbij zijn, en stelt voor wat te doen. Er verandert niets tot je antwoordt.",

@@ -2035,7 +2035,9 @@
       "browser_file": "This file is empty, or did not arrive whole. Choose it again.",
       "browser_too_large": "The files given to one browser take {$browserFilesGb} GB at most, all together.",
       "browser_no_room": "This server has no room left for this file. Free some space, then try again.",
-      "browser_over": "The page no longer asks for a file. Press its button again."
+      "browser_over": "The page no longer asks for a file. Press its button again.",
+      "not_of_the_space": "Choose files of this space: its members must all be able to open them.",
+      "not_here": "A shared space has no model of its own."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -2389,7 +2391,8 @@
     "chosen": "Model chosen by you: {model} · {when}",
     "chosenFor": {
       "message": "this message only",
-      "kept": "every message"
+      "kept": "every message",
+      "topic": "every request of this topic"
     },
     "writesCode": "Moved to the performance model {model} to write code",
     "codeHelper": "A helper wrote code on the performance model {model}",
@@ -3003,6 +3006,8 @@
       "mergeInto": "Merge into",
       "merge": "Merge",
       "pinnedInfo": "It stays at the top of your topics.",
+      "guided": "Instructions",
+      "guidedInfo": "Bragnan follows instructions, a model, files or a choice of tools of its own in this topic. Open it to read them.",
       "splitNeeds": "Tick at least one message and type a title.",
       "mergeNeeds": "Choose the other topic first."
     },
@@ -3321,6 +3326,47 @@
       "removeConfirm": "Remove “{title}” and its earlier versions? Nobody in the space will find it any more.",
       "removed": "Removed from the knowledge base."
     }
+  },
+  "guidance": {
+    "title": "Instructions",
+    "none": {
+      "topic": "Bragnan answers here as everywhere else.",
+      "space": "The Bragnan of each member answers here as everywhere else."
+    },
+    "facts": {
+      "model": "answers with {model}",
+      "files": "{count, plural, one {# file} other {# files}}",
+      "tools": "{count, plural, one {without # tool} other {without # tools}}"
+    },
+    "write": "Write them",
+    "edit": "Change",
+    "editWho": "Instructions of “{name}”",
+    "words": "What Bragnan follows here",
+    "wordsAbout": {
+      "topic": "In your own words. They apply to every request of this topic, after those you gave for everything. What you ask in a message comes first.",
+      "space": "For the Bragnan of every member, when they work in this space or write in its groups. They say how to answer: they never make it send, buy or delete anything, and each member’s own wishes come first."
+    },
+    "example": {
+      "topic": "Answer in English, in short sentences. Prices are always without tax.",
+      "space": "We say “you” politely to customers. Quote the page of the manual you used."
+    },
+    "tooLong": "{count, number} characters: {$guidanceWords} at most.",
+    "model": "Model that answers",
+    "modelAbout": "For this topic only. A model you choose for a message still wins.",
+    "modelUsual": "As everywhere else",
+    "modelNone": "No model can be chosen. An administrator decides who may choose one.",
+    "modelOff": "{model} can no longer be used here: your usual model answers. Choose another one, or remove it.",
+    "files": "Files to refer to",
+    "filesAbout": "Bragnan reads them when a request is about them. {$guidanceFiles} at most.",
+    "filesAboutSpace": "Files of this space, which its members can all open. {$guidanceFiles} at most.",
+    "filesPick": "Search your files",
+    "filesNone": "No file with this name.",
+    "tools": "What it does without",
+    "toolsAbout": "Tools it does not use here, even when they are allowed elsewhere. Nothing chosen here gives it more than it has.",
+    "toolsPick": "Search a tool",
+    "save": "Save",
+    "chipOn": "Bragnan follows instructions in this topic. Read or change them.",
+    "chipOff": "Say how Bragnan must answer in this topic, from now on."
   },
   "corrections": {
     "title": "Learning from your corrections",
@@ -12034,6 +12080,7 @@
       "vault_update": "Changed a vault item",
       "vault_update_fields": "Changed the fields of a vault item",
       "workspace_create": "Created a space",
+      "workspace_guidance": "Changed the instructions of a space",
       "workspace_member_left": "Left a space",
       "workspace_member_removed": "Removed a member from a space",
       "workspace_member_role": "Changed a member’s role",
@@ -12833,6 +12880,7 @@
       "search_conversations": "Search past conversations",
       "find_requests": "Find past requests",
       "rename_topic": "Rename this topic",
+      "instruct_topic": "Write the instructions of a topic",
       "show_in_app": "Show in the app",
       "view_help": "Look up how to show something",
       "request_feature": "Ask for a feature that is off",
@@ -13010,6 +13058,7 @@
       "search_conversations": "Finds what was said in your past conversations, by words or by meaning.",
       "find_requests": "Finds which of your past requests to it fit what you describe.",
       "rename_topic": "Gives the topic you are talking about another title.",
+      "instruct_topic": "Writes down how it must work in this topic from now on, once you agree.",
       "show_in_app": "Opens the right screen and points at a button or a setting, without clicking.",
       "view_help": "Looks up how to draw a chart, a map, a form and more in an answer.",
       "request_feature": "Asks for a feature that is off or not set up when your request needs it, always with your approval.",
@@ -13187,6 +13236,7 @@
       "search_conversations": "Searches your past conversations, what you wrote and what it answered, by words and by meaning. It reads short extracts with their date, only from your own conversations.",
       "find_requests": "Looks through your past requests, by the words you wrote, those of its answers and their meaning, and gives their title, date and a short extract. It reads only your own requests, never private ones nor those of other people, and changes nothing.",
       "rename_topic": "Changes the title of the topic of your conversation, the one on its card and in the history, when you ask for it. It changes nothing else, and you can rename the topic yourself in Memory.",
+      "instruct_topic": "When you say how it must work in a topic from now on (“here, always answer in English”), it writes it in the instructions of that topic, which it then follows in every request there. It always shows you the text first and waits for your answer. It never changes the model, the files nor the tools of the topic, nor the instructions of a shared space. You read and change them in Memory, under Topics.",
       "show_in_app": "Shows you where something is in Bragnan: opens the right screen and highlights the button or the setting, with a few words beside it. It never clicks for you.",
       "view_help": "Reads, in Bragnan itself, how a chart, a table, a diagram, a map, a form or another drawing is written before putting it in an answer. It reads nothing of yours, sends nothing and changes nothing.",
       "request_feature": "When your request needs something that is off or not set up here (running code, internet access for programs, the browser, apps in Rust, the workshop, web search, voice, a chat app, a science kit), it asks for it instead of giving up. You approve every time. If you are an administrator, approving turns a feature of the code sandbox on for everyone on this Bragnan; for the others, it gives you the link to their screen. If you are not, your administrators receive the request with the reason shown, and decide. It can never turn anything on by itself.",
@@ -16492,6 +16542,10 @@
       "keep": "It joins your memories, with the words above. You can take it back for {$foundUndoDays} days.",
       "drop": "It is not remembered, and you are not asked again.",
       "undo": "Bragnan forgets it and does not learn it again. If it had taken the place of another memory, that one comes back."
+    },
+    "guidance": {
+      "topic": "What Bragnan follows in every request of this topic: how to answer, which model, which files, and what it does without.",
+      "space": "What the Bragnan of each member follows when they work in this space. Only its owners and administrators change it."
     },
     "tidy": {
       "look": "Looks for memories that say the same, or that are over, and proposes what to do. Nothing changes until you answer.",

@@ -19,6 +19,14 @@ its Conventional Commits.
 - **You choose**: remember, ask you, or never read again. It has a limit of its own, 0.20 a day at the start, and uses your light model when you have one.
 - **Your memory is tidied every night** instead of every week, or as often as you choose.
 
+### Instructions of a topic
+- **A topic can have its own instructions**: "answer in English", "prices without tax", "never search the web here". It can also have its own model, files to
+  refer to, and tools that Bragnan does without there. It is still the same assistant, with the same memory.
+  ([Instructions of a topic](https://github.com/ndnci/bragnan/blob/main/docs/guide/topic-instructions.md))
+- **Say it, or write it**: "in this topic, always answer in short sentences" is enough, and Bragnan shows you the text first. You also find them on the label
+  of the topic, above the message box, and in Memory.
+- **Shared spaces have theirs**, written by those who manage the space and read by every member.
+
 ## 0.27.0 — 2026-12-30
 
 ### Long requests, much faster

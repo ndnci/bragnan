@@ -14,6 +14,7 @@ mod contacts;
 mod copies;
 mod features;
 mod goals;
+mod guidance;
 mod health_data;
 mod layouts;
 mod notes;
@@ -140,6 +141,8 @@ enum Cmd {
     },
     /// Your topics
     Topics,
+    /// What it follows in one of your topics, or in a shared space: how to answer, which model, which files
+    Instructions(guidance::Args),
     /// Your requests: see them, follow them, stop them
     #[command(args_conflicts_with_subcommands = true)]
     Requests {
@@ -1221,6 +1224,7 @@ async fn run(cli: Cli) -> Result<u8> {
             return talk::interpret(c, from.as_deref(), &to, &words.join(" "), out).await;
         }
         Cmd::Topics => talk::topics(c, out).await?,
+        Cmd::Instructions(args) => guidance::run(c, args, out).await?,
         Cmd::Requests {
             action,
             search,

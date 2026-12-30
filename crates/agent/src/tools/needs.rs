@@ -18,6 +18,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         | "forget_memory"
         | crate::erase::DELETE_REQUESTS
         | "rename_topic"
+        | super::memory::INSTRUCT
         | "save_person"
         | "create_task"
         | "update_task"

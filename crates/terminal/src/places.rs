@@ -56,7 +56,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/memory/knowledge", Command("memory")),
     ("/memory/graph", Api("GET /memory/graph")),
     ("/memory/people", Api("GET /people")),
-    ("/memory/topics/{id}", Command("chat --topic <topic>")),
+    ("/memory/topics/{id}", Command("instructions <topic>")),
     ("/memory/knowledge/{id}", Command("memory search <words>")),
     ("/memory/people/{id}", Api("GET /people")),
     ("/vault", Api("GET /vault/items")),

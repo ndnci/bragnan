@@ -369,5 +369,7 @@
   "no_bank_account": "Ingen bankkonto.",
   "nothing_matches": "Ingenting samsvarer.",
   "created_a_contact_card": "Opprettet et kontaktkort.",
-  "changed_a_contact_card": "Endret et kontaktkort."
+  "changed_a_contact_card": "Endret et kontaktkort.",
+  "removed_the_instructions_of": "Fjernet instruksjonene for «{title}».",
+  "wrote_the_instructions_of": "Skrevet instruksjonene for «{title}»."
 }

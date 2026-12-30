@@ -369,5 +369,7 @@
   "no_bank_account": "საბანკო ანგარიში არ არის.",
   "nothing_matches": "არაფერი ემთხვევა.",
   "created_a_contact_card": "საკონტაქტო ბარათი შექმნილია.",
-  "changed_a_contact_card": "საკონტაქტო ბარათი შეცვლილია."
+  "changed_a_contact_card": "საკონტაქტო ბარათი შეცვლილია.",
+  "removed_the_instructions_of": "წაიშალა „{title}“-ის ინსტრუქციები.",
+  "wrote_the_instructions_of": "დაიწერა „{title}“-ის ინსტრუქციები."
 }
