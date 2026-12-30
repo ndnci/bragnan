@@ -357,9 +357,13 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   await page.mouse.click(30, 300);
   await expect(orb).toHaveAttribute("aria-expanded", "false");
 
-  // The menu of the avatar has the same places, in the same order, then signing out.
+  // The menu of the avatar has the pages, the same places in the same order, then signing out.
   await page.getByRole("button", { name: /^Account menu for / }).click();
-  await expect(page.getByRole("menuitem")).toHaveText([...(places as string[]), "Sign out of this device"]);
+  await expect(page.getByRole("menuitem")).toHaveText([
+    "Your pages",
+    ...(places as string[]),
+    "Sign out of this device",
+  ]);
   await page.keyboard.press("Escape");
 });
 
