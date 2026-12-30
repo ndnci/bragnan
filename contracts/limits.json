@@ -36,7 +36,6 @@
   },
   "keptHours": { "value": 6, "file": "crates/agent/src/kept_folders.rs", "find": "EVERY_HOURS: i64 = " },
   "foundUndoDays": { "value": 30, "file": "crates/memory/src/finds.rs", "find": "UNDO_DAYS: i32 = " },
-  "foundBackDays": { "value": 7, "file": "crates/memory/src/finds.rs", "find": "BACK_DAYS: i32 = " },
   "tidyUndoDays": { "value": 30, "file": "crates/memory/src/tidy.rs", "find": "UNDO_DAYS: i32 = " },
   "hiddenWords": { "value": 100, "file": "crates/core/src/personal.rs", "find": "MOST_WORDS: usize = " },
   "recordingHours": { "value": 4, "file": "crates/agent/src/recordings.rs", "find": "MAX_HOURS: u16 = " },

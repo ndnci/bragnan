@@ -649,8 +649,8 @@ pub async fn near(tx: &mut Tx, text: &str, limit: usize) -> Result<Vec<MemoryIte
         })
         .filter(|(both, who, _)| *both > 0 || *who)
         .collect();
-    // `sort_by` keeps the order of those that are equal: the latest first.
-    all.sort_by(|a, b| (b.0, b.1).cmp(&(a.0, a.1)));
+    // The order of those that are equal is kept: the latest first.
+    all.sort_by_key(|&(both, who, _)| std::cmp::Reverse((both, who)));
     Ok(all.into_iter().take(limit).map(|(_, _, m)| m).collect())
 }
 

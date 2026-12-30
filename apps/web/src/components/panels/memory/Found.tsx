@@ -142,9 +142,7 @@ function Kept({ find: f }: { find: Find }) {
         </InfoBadge>
       </div>
       <Wrote find={f} />
-      {f.instead_of && (
-        <p className="m-0 text-xs text-muted">{t("insteadOf", { before: f.instead_of })}</p>
-      )}
+      {f.instead_of && <p className="m-0 text-xs text-muted">{t("insteadOf", { before: f.instead_of })}</p>}
       <div className="flex justify-end">
         <Explained info={tips("found.undo")}>
           <Button
