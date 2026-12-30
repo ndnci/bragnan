@@ -252,6 +252,7 @@ export function MapOf({ title, points = [], countries = [], ...measure }: MapVie
                   variant="subtle"
                   color="gray"
                   aria-label={`${t("openMap")}: ${p.label}`}
+                  data-does={t("openMap")}
                 >
                   <IconExternalLink size={14} aria-hidden="true" />
                 </ActionIcon>
@@ -317,6 +318,7 @@ export function Colors({ title, items }: ColorsView) {
                   <UnstyledButton
                     onClick={copy}
                     aria-label={`${t("copyColor")}: ${item.label ?? item.color}`}
+                    data-does={t(copied ? "copied" : "copyColor")}
                   >
                     <span aria-hidden="true" style={{ background: item.color }} />
                     {item.label && <span className="text-xs font-medium">{item.label}</span>}

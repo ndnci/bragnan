@@ -49,6 +49,20 @@
       "previousYears": "Earlier years"
     }
   },
+  "rightClick": {
+    "open": "Open",
+    "close": "Close",
+    "more": "More",
+    "newTab": "Open in a new tab",
+    "copyLink": "Copy the link",
+    "linkCopied": "Link copied.",
+    "linkNotCopied": "Your browser did not allow copying. Here is the link: {link}",
+    "back": "Back",
+    "reload": "Reload",
+    "copyScreen": "Copy the link to this screen",
+    "search": "Search",
+    "settings": "Appearance settings"
+  },
   "presence": {
     "greeting": "What’s on your mind?",
     "greetingNamed": "What’s on your mind, {name}?",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "Hologram above the sphere",
       "help": "While Bragnan works, the sphere projects what it is doing: searching, writing, sending… Your device draws it, not the server."
+    },
+    "rightClick": {
+      "label": "Right-click opens the menu of Bragnan",
+      "help": "On a file, a task, a request or an empty place, it shows what you can do there. On text you are writing or have selected, and with Shift held, the menu of your browser opens as usual."
     },
     "accent": {
       "label": "Colour",

@@ -49,6 +49,20 @@
       "previousYears": "Əvvəlki illər"
     }
   },
+  "rightClick": {
+    "open": "Aç",
+    "close": "Bağla",
+    "more": "Daha çox",
+    "newTab": "Yeni vərəqdə aç",
+    "copyLink": "Keçidi kopyala",
+    "linkCopied": "Keçid kopyalandı.",
+    "linkNotCopied": "Brauzeriniz kopyalamağa icazə vermədi. Keçid budur: {link}",
+    "back": "Geri",
+    "reload": "Yenilə",
+    "copyScreen": "Bu ekranın keçidini kopyala",
+    "search": "Axtar",
+    "settings": "Görünüş ayarları"
+  },
   "presence": {
     "greeting": "Nə düşünürsünüz?",
     "greetingNamed": "Nə düşünürsünüz, {name}?",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "Sferanın üstündəki holoqram",
       "help": "Bragnan işləyərkən, sfera nə etdiyini proyeksiya edir: axtarır, yazır, göndərir… Bunu cihazınız çəkir, server yox."
+    },
+    "rightClick": {
+      "label": "Sağ klik Bragnan menyusunu açır",
+      "help": "Faylın, tapşırığın, sorğunun və ya boş yerin üzərində orada nə edə biləcəyinizi göstərir. Yazdığınız və ya seçdiyiniz mətndə, həmçinin Shift basılı olduqda brauzerinizin menyusu həmişəki kimi açılır."
     },
     "accent": {
       "label": "Rəng",

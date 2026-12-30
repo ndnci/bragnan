@@ -3,8 +3,11 @@
 import { Badge, Button, Tooltip, type BadgeProps, type ButtonProps } from "@mantine/core";
 import { IconBook2, type Icon as TablerIcon } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import type { ReactElement, ReactNode } from "react";
+import { cloneElement, type ReactElement, type ReactNode } from "react";
 import { docsUrl } from "@/lib/docs";
+
+/** The words of a text, for an attribute; nothing for what is drawn. */
+const said = (text: ReactNode) => (typeof text === "string" ? text : "");
 
 /**
  * Wraps a control that may be disabled and says why on hover, focus or touch. A disabled control
@@ -38,7 +41,9 @@ export function DisabledReason({
       <span
         className={className ?? "inline-flex"}
         tabIndex={reason ? 0 : undefined}
-        data-disabled-reason={reason ? "" : undefined}
+        // Read by the menu of a right-click too (lib/rightClick.ts).
+        data-disabled-reason={reason ? said(reason) : undefined}
+        data-info={said(info) || undefined}
       >
         {children}
       </span>
@@ -56,7 +61,7 @@ export function Explained({ info, children }: { info: ReactNode; children: React
       maw={280}
       events={{ hover: true, focus: true, touch: true }}
     >
-      {children}
+      {cloneElement(children, said(info) ? { "data-info": said(info) } : {})}
     </Tooltip>
   );
 }

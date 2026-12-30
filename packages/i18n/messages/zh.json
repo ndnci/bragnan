@@ -49,6 +49,20 @@
       "previousYears": "更早年份"
     }
   },
+  "rightClick": {
+    "open": "打开",
+    "close": "关闭",
+    "more": "更多",
+    "newTab": "在新标签页中打开",
+    "copyLink": "复制链接",
+    "linkCopied": "链接已复制。",
+    "linkNotCopied": "您的浏览器不允许复制。链接如下：{link}",
+    "back": "返回",
+    "reload": "重新加载",
+    "copyScreen": "复制此屏幕的链接",
+    "search": "搜索",
+    "settings": "外观设置"
+  },
   "presence": {
     "greeting": "您在想什么？",
     "greetingNamed": "您在想什么，{name}？",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "球体上方的全息投影",
       "help": "当Bragnan工作时，球体会投射出它正在做的事情：搜索、写作、发送……由您的设备绘制，而非服务器。"
+    },
+    "rightClick": {
+      "label": "右键单击打开 Bragnan 的菜单",
+      "help": "在文件、任务、请求或空白处，它会显示您可以在那里做什么。在您正在输入或已选中的文字上，以及按住 Shift 键时，会照常打开浏览器的菜单。"
     },
     "accent": {
       "label": "颜色",

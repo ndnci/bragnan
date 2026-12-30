@@ -49,6 +49,20 @@
       "previousYears": "Aikaisemmat vuodet"
     }
   },
+  "rightClick": {
+    "open": "Avaa",
+    "close": "Sulje",
+    "more": "Lisää",
+    "newTab": "Avaa uudessa välilehdessä",
+    "copyLink": "Kopioi linkki",
+    "linkCopied": "Linkki kopioitu.",
+    "linkNotCopied": "Selaimesi ei sallinut kopiointia. Tässä on linkki: {link}",
+    "back": "Takaisin",
+    "reload": "Lataa uudelleen",
+    "copyScreen": "Kopioi tämän näytön linkki",
+    "search": "Hae",
+    "settings": "Ulkoasun asetukset"
+  },
   "presence": {
     "greeting": "Mitä mielessäsi on?",
     "greetingNamed": "Mitä mielessäsi on, {name}?",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "Hologrammi pallon yläpuolella",
       "help": "Kun Bragnan työskentelee, pallo heijastaa, mitä se tekee: etsii, kirjoittaa, lähettää… Laitteesi piirtää sen, ei palvelin."
+    },
+    "rightClick": {
+      "label": "Hiiren oikea painike avaa Bragnanin valikon",
+      "help": "Tiedoston, tehtävän, pyynnön tai tyhjän kohdan päällä se näyttää, mitä siinä voi tehdä. Kun kirjoitat tai olet valinnut tekstiä tai pidät Vaihto-näppäintä painettuna, selaimesi valikko avautuu tavalliseen tapaan."
     },
     "accent": {
       "label": "Väri",

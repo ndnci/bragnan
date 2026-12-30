@@ -22,6 +22,8 @@ pub struct Preferences {
     pub cards_private: bool,
     /// The sphere projects what the assistant is doing, above it (ADR-0126).
     pub hologram: bool,
+    /// A right-click opens the menu of Bragnan in a browser, not that of the browser (ADR-0275).
+    pub right_click: bool,
     /// How the home screen of the web app is arranged: one of [`layouts::CHOICES`] (ADR-0156).
     pub layout: String,
     /// The same on a phone: one of [`layouts::PHONES`].
@@ -171,6 +173,7 @@ impl Default for Preferences {
             cards_hours: 0,
             cards_private: true,
             hologram: true,
+            right_click: true,
             layout: layouts::INSTANCE.into(),
             layout_phone: layouts::SAME.into(),
             accent: accents::INSTANCE.into(),
@@ -241,6 +244,8 @@ pub struct PreferencesUpdate {
     pub cards_private: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hologram: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_click: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layout: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -453,6 +458,7 @@ mod tests {
         );
         let later: Preferences = serde_json::from_str(r#"{"steps_open":true,"later":1}"#).unwrap();
         assert!(later.steps_open && later.cards_open && later.cards_private && later.hologram);
+        assert!(later.right_click);
         assert!(later.corrections && later.corrections_topics && later.corrections_drafts);
         let nothing = serde_json::to_string(&PreferencesUpdate::default()).unwrap();
         assert_eq!(nothing, "{}", "a choice left out is not written");

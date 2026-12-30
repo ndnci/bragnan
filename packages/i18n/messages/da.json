@@ -49,6 +49,20 @@
       "previousYears": "Tidligere år"
     }
   },
+  "rightClick": {
+    "open": "Åbn",
+    "close": "Luk",
+    "more": "Mere",
+    "newTab": "Åbn i en ny fane",
+    "copyLink": "Kopiér linket",
+    "linkCopied": "Linket er kopieret.",
+    "linkNotCopied": "Din browser tillod ikke kopiering. Her er linket: {link}",
+    "back": "Tilbage",
+    "reload": "Genindlæs",
+    "copyScreen": "Kopiér linket til denne skærm",
+    "search": "Søg",
+    "settings": "Indstillinger for udseende"
+  },
   "presence": {
     "greeting": "Hvad har du på hjerte?",
     "greetingNamed": "Hvad har du på hjerte, {name}?",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "Hologram over kuglen",
       "help": "Mens Bragnan arbejder, projicerer kuglen, hvad den laver: søger, skriver, sender… Din enhed tegner det, ikke serveren."
+    },
+    "rightClick": {
+      "label": "Højreklik åbner Bragnans menu",
+      "help": "På en fil, en opgave, en anmodning eller et tomt sted viser den, hvad du kan gøre der. På tekst, du skriver eller har markeret, og med Skift holdt nede, åbner din browsers menu som sædvanligt."
     },
     "accent": {
       "label": "Farve",

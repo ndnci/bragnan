@@ -49,6 +49,20 @@
       "previousYears": "Önceki yıllar"
     }
   },
+  "rightClick": {
+    "open": "Aç",
+    "close": "Kapat",
+    "more": "Daha fazla",
+    "newTab": "Yeni sekmede aç",
+    "copyLink": "Bağlantıyı kopyala",
+    "linkCopied": "Bağlantı kopyalandı.",
+    "linkNotCopied": "Tarayıcınız kopyalamaya izin vermedi. Bağlantı burada: {link}",
+    "back": "Geri",
+    "reload": "Yenile",
+    "copyScreen": "Bu ekranın bağlantısını kopyala",
+    "search": "Ara",
+    "settings": "Görünüm ayarları"
+  },
   "presence": {
     "greeting": "Ne düşünüyorsunuz?",
     "greetingNamed": "Ne düşünüyorsunuz, {name}?",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "Kürenin üzerindeki hologram",
       "help": "Bragnan çalışırken, küre ne yaptığını yansıtır: arama, yazma, gönderme… Bunu cihazınız çizer, sunucu değil."
+    },
+    "rightClick": {
+      "label": "Sağ tıklama Bragnan menüsünü açar",
+      "help": "Bir dosyada, görevde, istekte veya boş bir yerde, orada neler yapabileceğinizi gösterir. Yazdığınız veya seçtiğiniz bir metinde ve Shift tuşu basılıyken tarayıcınızın menüsü her zamanki gibi açılır."
     },
     "accent": {
       "label": "Renk",

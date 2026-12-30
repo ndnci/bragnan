@@ -125,6 +125,7 @@ function RuleRow({ rule }: { rule: PurchaseRule }) {
             variant="subtle"
             size="sm"
             aria-label={t("deleteRule", { merchant: rule.merchant })}
+            data-does={t("delete")}
             loading={remove.isPending}
             onClick={() =>
               void sure("purchaseRule", { merchant: rule.merchant }, () =>

@@ -91,6 +91,7 @@ export const settingsTabs: SettingsTab[] = [
     icon: IconUser,
     search: [
       "settings.appearance",
+      "settings.rightClick",
       "settings.theme",
       "settings.themes",
       "settings.language",

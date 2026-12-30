@@ -49,6 +49,20 @@
       "previousYears": "Tidigare år"
     }
   },
+  "rightClick": {
+    "open": "Öppna",
+    "close": "Stäng",
+    "more": "Mer",
+    "newTab": "Öppna i en ny flik",
+    "copyLink": "Kopiera länken",
+    "linkCopied": "Länken är kopierad.",
+    "linkNotCopied": "Din webbläsare tillät inte kopiering. Här är länken: {link}",
+    "back": "Tillbaka",
+    "reload": "Läs in igen",
+    "copyScreen": "Kopiera länken till den här skärmen",
+    "search": "Sök",
+    "settings": "Inställningar för utseende"
+  },
   "presence": {
     "greeting": "Vad tänker du på?",
     "greetingNamed": "Vad tänker du på, {name}?",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "Hologram ovanför sfären",
       "help": "Medan Bragnan arbetar, projicerar sfären vad den gör: söker, skriver, skickar… Din enhet ritar det, inte servern."
+    },
+    "rightClick": {
+      "label": "Högerklick öppnar Bragnans meny",
+      "help": "På en fil, en uppgift, en förfrågan eller ett tomt ställe visar den vad du kan göra där. På text som du skriver eller har markerat, och med Skift nedtryckt, öppnas webbläsarens meny som vanligt."
     },
     "accent": {
       "label": "Färg",

@@ -97,6 +97,7 @@ export function HelpersTable({
                           variant="subtle"
                           color="red"
                           aria-label={t("stopOf", { name: name(h) })}
+                          data-does={t("stop")}
                           loading={stopping === h.id}
                           disabled={h.cancel_requested}
                           onClick={(e) => {

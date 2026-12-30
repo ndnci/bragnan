@@ -49,6 +49,20 @@
       "previousYears": "Tidligere år"
     }
   },
+  "rightClick": {
+    "open": "Åpne",
+    "close": "Lukk",
+    "more": "Mer",
+    "newTab": "Åpne i en ny fane",
+    "copyLink": "Kopier lenken",
+    "linkCopied": "Lenken er kopiert.",
+    "linkNotCopied": "Nettleseren din tillot ikke kopiering. Her er lenken: {link}",
+    "back": "Tilbake",
+    "reload": "Last inn på nytt",
+    "copyScreen": "Kopier lenken til denne skjermen",
+    "search": "Søk",
+    "settings": "Innstillinger for utseende"
+  },
   "presence": {
     "greeting": "Hva tenker du på?",
     "greetingNamed": "Hva tenker du på, {name}?",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "Hologram over sfæren",
       "help": "Mens Bragnan jobber, projiserer sfæren hva den gjør: søker, skriver, sender… Enheten din tegner det, ikke serveren."
+    },
+    "rightClick": {
+      "label": "Høyreklikk åpner menyen til Bragnan",
+      "help": "På en fil, en oppgave, en forespørsel eller et tomt sted viser den hva du kan gjøre der. På tekst du skriver eller har merket, og med Shift holdt nede, åpnes menyen til nettleseren din som vanlig."
     },
     "accent": {
       "label": "Farge",

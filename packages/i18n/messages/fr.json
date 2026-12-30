@@ -49,6 +49,20 @@
       "previousYears": "Années antérieures"
     }
   },
+  "rightClick": {
+    "open": "Ouvrir",
+    "close": "Fermer",
+    "more": "Plus",
+    "newTab": "Ouvrir dans un nouvel onglet",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié.",
+    "linkNotCopied": "Votre navigateur n’a pas permis la copie. Voici le lien : {link}",
+    "back": "Retour",
+    "reload": "Actualiser",
+    "copyScreen": "Copier le lien de cet écran",
+    "search": "Rechercher",
+    "settings": "Réglages d’apparence"
+  },
   "presence": {
     "greeting": "À quoi pensez-vous ?",
     "greetingNamed": "À quoi pensez-vous, {name} ?",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "Hologramme au-dessus de la sphère",
       "help": "Pendant que Bragnan travaille, la sphère projette ce qu’il fait : chercher, écrire, envoyer… C’est votre appareil qui le dessine, pas le serveur."
+    },
+    "rightClick": {
+      "label": "Le clic droit ouvre le menu de Bragnan",
+      "help": "Sur un fichier, une tâche, une demande ou un endroit vide, il montre ce que vous pouvez y faire. Sur un texte que vous écrivez ou avez sélectionné, et avec la touche Maj enfoncée, le menu de votre navigateur s’ouvre comme d’habitude."
     },
     "accent": {
       "label": "Couleur",

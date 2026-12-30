@@ -51,6 +51,7 @@ export function InBriefButton({ automation: a }: { automation: Automation }) {
         variant="subtle"
         color="gray"
         aria-label={told ? t("takeOutNamed", { name: a.name }) : t("putNamed", { name: a.name })}
+        data-does={told ? t("takeOut") : t("put")}
         loading={set.isPending}
         onClick={() =>
           set.mutate(

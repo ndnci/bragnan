@@ -128,6 +128,7 @@ export function FileRow({ file: f, trash, onOpen }: { file: FileEntry; trash: bo
                   variant="subtle"
                   color="gray"
                   aria-label={t("restoreNamed", { name: f.name })}
+                  data-does={t("restore")}
                   loading={restore.isPending}
                   onClick={() => restore.mutate(f.id, { onError: notify.error })}
                 >
@@ -139,6 +140,7 @@ export function FileRow({ file: f, trash, onOpen }: { file: FileEntry; trash: bo
                   variant="subtle"
                   color="red"
                   aria-label={t("deleteForeverNamed", { name: f.name })}
+                  data-does={t("deleteForever")}
                   loading={forever.isPending}
                   onClick={async () => {
                     const asked = {
@@ -162,6 +164,7 @@ export function FileRow({ file: f, trash, onOpen }: { file: FileEntry; trash: bo
                 variant="subtle"
                 color={f.favorite ? "yellow" : "gray"}
                 aria-label={t(f.favorite ? "unfavoriteNamed" : "favoriteNamed", { name: f.name })}
+                data-does={f.favorite ? t("unfavorite") : t("favorite")}
                 aria-pressed={f.favorite}
                 onClick={() =>
                   favorite.mutate({ id: f.id, favorite: !f.favorite }, { onError: notify.error })
@@ -183,6 +186,7 @@ export function FileRow({ file: f, trash, onOpen }: { file: FileEntry; trash: bo
                   variant="subtle"
                   color="gray"
                   aria-label={t("downloadNamed", { name: f.name })}
+                  data-does={t("download")}
                 >
                   <IconDownload size={16} aria-hidden="true" />
                 </ActionIcon>
@@ -194,6 +198,7 @@ export function FileRow({ file: f, trash, onOpen }: { file: FileEntry; trash: bo
                   variant="subtle"
                   color="gray"
                   aria-label={t("trashNamed", { name: f.name })}
+                  data-does={t("trash")}
                   loading={toTrash.isPending}
                   onClick={() =>
                     toTrash.mutate(f.id, {
@@ -279,6 +284,7 @@ export function FolderRow({
                 variant="subtle"
                 color="gray"
                 aria-label={t("restoreNamed", { name: d.name })}
+                data-does={t("restore")}
                 loading={restore.isPending}
                 onClick={() => restore.mutate(d.id, { onError: notify.error })}
               >
@@ -292,6 +298,7 @@ export function FolderRow({
                   variant="subtle"
                   color="gray"
                   aria-label={t("renameNamed", { name: d.name })}
+                  data-does={t("rename")}
                   onClick={() => {
                     setName(d.name);
                     setEditing(true);
@@ -305,6 +312,7 @@ export function FolderRow({
                   variant="subtle"
                   color="gray"
                   aria-label={t("trashNamed", { name: d.name })}
+                  data-does={t("trash")}
                   loading={toTrash.isPending}
                   onClick={() =>
                     toTrash.mutate(d.id, {

@@ -49,6 +49,20 @@
       "previousYears": "Frühere Jahre"
     }
   },
+  "rightClick": {
+    "open": "Öffnen",
+    "close": "Schließen",
+    "more": "Mehr",
+    "newTab": "In neuem Tab öffnen",
+    "copyLink": "Link kopieren",
+    "linkCopied": "Link kopiert.",
+    "linkNotCopied": "Dein Browser hat das Kopieren nicht erlaubt. Hier ist der Link: {link}",
+    "back": "Zurück",
+    "reload": "Neu laden",
+    "copyScreen": "Link zu dieser Ansicht kopieren",
+    "search": "Suchen",
+    "settings": "Darstellung einstellen"
+  },
   "presence": {
     "greeting": "Was beschäftigt dich?",
     "greetingNamed": "Was beschäftigt dich, {name}?",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "Hologramm über der Kugel",
       "help": "Während Bragnan arbeitet, projiziert die Kugel, was es gerade tut: suchen, schreiben, senden… Dein Gerät zeichnet es, nicht der Server."
+    },
+    "rightClick": {
+      "label": "Rechtsklick öffnet das Menü von Bragnan",
+      "help": "Auf einer Datei, einer Aufgabe, einer Anfrage oder einer leeren Stelle zeigt es, was du dort tun kannst. Bei Text, den du schreibst oder ausgewählt hast, und mit gedrückter Umschalttaste öffnet sich wie gewohnt das Menü deines Browsers."
     },
     "accent": {
       "label": "Farbe",

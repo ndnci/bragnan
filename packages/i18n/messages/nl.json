@@ -49,6 +49,20 @@
       "previousYears": "Eerdere jaren"
     }
   },
+  "rightClick": {
+    "open": "Openen",
+    "close": "Sluiten",
+    "more": "Meer",
+    "newTab": "Openen in een nieuw tabblad",
+    "copyLink": "Link kopiëren",
+    "linkCopied": "Link gekopieerd.",
+    "linkNotCopied": "Je browser stond kopiëren niet toe. Dit is de link: {link}",
+    "back": "Terug",
+    "reload": "Vernieuwen",
+    "copyScreen": "Link naar dit scherm kopiëren",
+    "search": "Zoeken",
+    "settings": "Weergave-instellingen"
+  },
   "presence": {
     "greeting": "Waar denk je aan?",
     "greetingNamed": "Waar denk je aan, {name}?",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "Hologram boven de bol",
       "help": "Terwijl Bragnan werkt, projecteert de bol wat het doet: zoeken, schrijven, verzenden… Jouw apparaat tekent het, niet de server."
+    },
+    "rightClick": {
+      "label": "Rechtsklikken opent het menu van Bragnan",
+      "help": "Op een bestand, een taak, een verzoek of een lege plek laat het zien wat je daar kunt doen. Bij tekst die je schrijft of hebt geselecteerd, en met Shift ingedrukt, opent het menu van je browser zoals altijd."
     },
     "accent": {
       "label": "Kleur",

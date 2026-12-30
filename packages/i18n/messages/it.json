@@ -49,6 +49,20 @@
       "previousYears": "Anni precedenti"
     }
   },
+  "rightClick": {
+    "open": "Apri",
+    "close": "Chiudi",
+    "more": "Altro",
+    "newTab": "Apri in una nuova scheda",
+    "copyLink": "Copia il link",
+    "linkCopied": "Link copiato.",
+    "linkNotCopied": "Il tuo browser non ha permesso la copia. Ecco il link: {link}",
+    "back": "Indietro",
+    "reload": "Ricarica",
+    "copyScreen": "Copia il link a questa schermata",
+    "search": "Cerca",
+    "settings": "Impostazioni dell’aspetto"
+  },
   "presence": {
     "greeting": "A cosa stai pensando?",
     "greetingNamed": "A cosa stai pensando, {name}?",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "Ologramma sopra la sfera",
       "help": "Mentre Bragnan lavora, la sfera proietta ciò che sta facendo: cercare, scrivere, inviare… Il tuo dispositivo lo disegna, non il server."
+    },
+    "rightClick": {
+      "label": "Il clic destro apre il menu di Bragnan",
+      "help": "Su un file, un’attività, una richiesta o un punto vuoto mostra che cosa puoi fare lì. Su un testo che stai scrivendo o hai selezionato, e con il tasto Maiusc premuto, si apre come sempre il menu del tuo browser."
     },
     "accent": {
       "label": "Colore",

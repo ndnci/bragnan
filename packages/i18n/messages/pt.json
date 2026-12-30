@@ -49,6 +49,20 @@
       "previousYears": "Anos anteriores"
     }
   },
+  "rightClick": {
+    "open": "Abrir",
+    "close": "Fechar",
+    "more": "Mais",
+    "newTab": "Abrir num novo separador",
+    "copyLink": "Copiar a ligação",
+    "linkCopied": "Ligação copiada.",
+    "linkNotCopied": "O seu navegador não permitiu copiar. Aqui está a ligação: {link}",
+    "back": "Voltar",
+    "reload": "Recarregar",
+    "copyScreen": "Copiar a ligação para este ecrã",
+    "search": "Procurar",
+    "settings": "Definições de aparência"
+  },
   "presence": {
     "greeting": "O que está na sua mente?",
     "greetingNamed": "O que está na sua mente, {name}?",
@@ -1275,6 +1289,10 @@
     "hologram": {
       "label": "Holograma acima da esfera",
       "help": "Enquanto Bragnan trabalha, a esfera projeta o que está a fazer: a pesquisar, a escrever, a enviar… O seu dispositivo desenha isso, não o servidor."
+    },
+    "rightClick": {
+      "label": "O clique direito abre o menu do Bragnan",
+      "help": "Num ficheiro, numa tarefa, num pedido ou num local vazio, mostra o que pode fazer aí. Num texto que está a escrever ou selecionou, e com a tecla Shift premida, abre-se o menu do seu navegador como habitualmente."
     },
     "accent": {
       "label": "Cor",

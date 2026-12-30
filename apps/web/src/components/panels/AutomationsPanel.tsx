@@ -269,6 +269,7 @@ function Row({
             variant="subtle"
             color="gray"
             aria-label={t("ask.named", { name: a.name })}
+            data-does={t("ask.button")}
             onClick={onAsk}
           >
             <IconSparkles size={16} aria-hidden="true" />
@@ -280,6 +281,7 @@ function Row({
               variant="subtle"
               color="gray"
               aria-label={t("runNowNamed", { name: a.name })}
+              data-does={t("runNow")}
               disabled={runReason !== null}
               loading={run.isPending}
               onClick={() =>
@@ -295,6 +297,7 @@ function Row({
             variant="subtle"
             color="gray"
             aria-label={t("deleteNamed", { name: a.name })}
+            data-does={t("delete")}
             loading={remove.isPending}
             onClick={async () => {
               if (

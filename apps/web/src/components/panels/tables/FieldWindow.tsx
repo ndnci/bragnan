@@ -241,6 +241,7 @@ function Choices({
               color="gray"
               size={36}
               aria-label={t("choices.removeOne", { name: c.name })}
+              data-does={t("choices.remove")}
               onClick={() => onChange(choices.filter((_, at) => at !== i))}
             >
               <IconX size={15} aria-hidden="true" />

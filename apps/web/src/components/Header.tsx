@@ -338,7 +338,7 @@ function BarButton({
   );
 }
 
-const THEMES = [
+export const THEMES = [
   { value: "light", icon: IconSun },
   { value: "dark", icon: IconMoon },
   { value: "system", icon: IconDeviceDesktop },
@@ -347,7 +347,7 @@ const THEMES = [
 type Theme = (typeof THEMES)[number]["value"];
 
 /** The theme of this person, and how to change it: applied at once. */
-function useTheme(): [Theme, (theme: Theme) => void] {
+export function useTheme(): [Theme, (theme: Theme) => void] {
   const { data: me } = useMe();
   const update = useUpdateMe();
   const { setColorScheme } = useMantineColorScheme();
