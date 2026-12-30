@@ -267,6 +267,10 @@
       "name": "Reprendre un sujet",
       "about": "Ouvre vos demandes, pour en reprendre une."
     },
+    "plain": {
+      "name": "Sans mes options habituelles",
+      "about": "Ce message n’est accompagné d’aucune des options qui précèdent habituellement vos demandes."
+    },
     "budget": {
       "about": "Le maximum que cette demande peut dépenser, et combien de temps elle peut fonctionner."
     },
@@ -3760,6 +3764,24 @@
     "times": "{count, plural, one {Une fois par demande} other {Jusqu’à # fois par demande}}",
     "capped": "Un administrateur autorise {count, plural, one {une fois} other {# fois}} au maximum.",
     "forbidden": "Un administrateur a décidé qu’une demande attend toujours à une limite."
+  },
+  "usual": {
+    "title": "Ce qui précède chaque demande",
+    "about": "Choisissez une fois ce que vous cocheriez à chaque fois. La zone de message l’affiche avant l’envoi, et vous pouvez le retirer pour un message. Les apps de chat, les commandes par e-mail et le terminal le suivent aussi.",
+    "thinking": "Réflexion",
+    "research": "Recherche approfondie",
+    "check": "Vérifier avant de répondre",
+    "limits": "Budget et temps",
+    "noLimits": "Aucune propre : celles de l’instance s’appliquent.",
+    "change": "Modifier",
+    "changeLimits": "Modifier le budget et le temps de chaque demande",
+    "researchCost": "Même une petite question devient une longue recherche : chaque réponse prend beaucoup plus de temps et coûte beaucoup plus cher. Le budget et le temps ci-dessous peuvent la limiter.",
+    "keep": "Conserver pour les prochaines",
+    "keepHint": "Chaque nouvelle demande commence avec ces options, jusqu’à ce que vous les modifiiez.",
+    "keepResearchHint": "Chaque nouvelle demande devient une recherche approfondie, beaucoup plus lente et plus coûteuse, jusqu’à ce que vous la modifiiez.",
+    "keepNone": "Commencer sans option",
+    "keepNoneHint": "Les prochaines demandes ne reçoivent plus rien par défaut.",
+    "kept": "Conservé pour les prochaines demandes"
   },
   "automationCare": {
     "title": "Automatisations qui s’améliorent",

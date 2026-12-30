@@ -62,3 +62,41 @@ export const optionsOf = (run: {
   budgetMicros: run.budget_micros ?? null,
   minutes: run.time_limit_min ?? null,
 });
+
+/** What the person gives every new request unless they choose otherwise for it (ADR-0269), as their account keeps it. */
+export interface Usual {
+  usual_thinking?: string;
+  usual_research?: boolean;
+  usual_check?: boolean;
+  usual_budget_micros?: number;
+  usual_minutes?: number;
+}
+
+/** The options a message box starts with. What the instance or their role does not allow now is left out. */
+export const usualOptions = (
+  usual: Usual | undefined,
+  may: { thinking: boolean; research: boolean; check: boolean },
+): RequestOptions => ({
+  ...NO_OPTIONS,
+  thinking:
+    may.thinking && (usual?.usual_thinking === "quick" || usual?.usual_thinking === "deep")
+      ? usual.usual_thinking
+      : null,
+  research: may.research && usual?.usual_research === true,
+  check: may.check && usual?.usual_check === true,
+  budgetMicros: usual?.usual_budget_micros || null,
+  minutes: usual?.usual_minutes || null,
+});
+
+/** These options, to be kept for every request: whether it is urgent or private is said each time. */
+export const asUsual = (options: RequestOptions): Required<Usual> => ({
+  usual_thinking: options.thinking ?? "auto",
+  usual_research: options.research,
+  usual_check: options.check,
+  usual_budget_micros: options.budgetMicros ?? 0,
+  usual_minutes: options.minutes ?? 0,
+});
+
+/** Whether every request would be given the same with both. */
+export const sameUsual = (a: RequestOptions, b: RequestOptions): boolean =>
+  JSON.stringify(asUsual(a)) === JSON.stringify(asUsual(b));

@@ -32,7 +32,7 @@ import { mix, useTheme } from "../theme";
 import { Attachments } from "./Attachments";
 import { Commands, useCommands, type Command } from "./Commands";
 import { MessageChips } from "./Chips";
-import { unchanged, type Change, type Message } from "./message";
+import { unchanged, useUsual, type Change, type Message } from "./message";
 import { More, type Pane } from "./More";
 import { Recent } from "./Recent";
 import { VoicePill } from "./VoicePill";
@@ -95,6 +95,7 @@ export function Composer({
   const ts = useTranslations("shared.composer");
   const tm = useTranslations("shared.message");
   const format = useFormatter();
+  const usual = useUsual();
   const theme = useTheme();
   const speaking = useSpeaking();
   const [recent, setRecent] = useState(false);
@@ -199,7 +200,10 @@ export function Composer({
       style={[styles.box, { backgroundColor: theme.surface, borderColor: theme.line }]}
     >
       {fitting.length > 0 && <Commands commands={fitting} onPick={pick} />}
-      <MessageChips message={message} onChange={onChange} onOpen={setPane} />
+      {/* What is said while it works is part of the request in progress: it is given nothing. */}
+      {!(busy && message.options === usual) && (
+        <MessageChips message={message} onChange={onChange} onOpen={setPane} />
+      )}
       {draft.items.length > 0 && (
         <Attachments
           items={draft.items}

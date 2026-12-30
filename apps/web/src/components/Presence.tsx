@@ -43,6 +43,7 @@ import { useSwipe } from "@/lib/swipe";
 import { arrangement, settingsOf } from "@/lib/layouts";
 import { forgetOne } from "@/lib/runsOver";
 import { useCardsOpen, useShownLayout, useSphere } from "@/lib/preferences";
+import { useUsual } from "@/lib/usual";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSaysFailure, useSend } from "@/lib/useSend";
 import { useSpeaking } from "@/lib/speaker";
@@ -253,6 +254,8 @@ export function Presence({ opening }: { opening?: string }) {
       setRunning(true);
     },
   });
+  // A question proposed under an answer goes with what they usually give, as one they write.
+  const [usual] = useUsual();
 
   /** Out of the private conversation on screen: what is written next is an ordinary request. */
   const leavePrivate = () => useUi.getState().go(HOME);
@@ -531,7 +534,7 @@ export function Presence({ opening }: { opening?: string }) {
       bare={!sphere || apart}
       projection={projection}
       discreet={!!run.private}
-      onAsk={(text, given) => void send(text, [], false, { ...NO_OPTIONS, ...given })}
+      onAsk={(text, given) => void send(text, [], false, { ...usual, ...given })}
       onRetry={(failed) => (failed ? retry() : void askAgain())}
       asking={sending || retryRun.isPending}
       topic={apart ? undefined : topic}
@@ -663,7 +666,7 @@ export function Presence({ opening }: { opening?: string }) {
               openInTopic(r, how === "answer");
               if (how === "details") useUi.getState().showDetails(true);
             }}
-            onAsk={(text, given) => void send(text, [], false, { ...NO_OPTIONS, ...given })}
+            onAsk={(text, given) => void send(text, [], false, { ...usual, ...given })}
             asking={sending}
           >
             {apart ? <Beside runId={run.id} question={run.question} busy={running} /> : result}

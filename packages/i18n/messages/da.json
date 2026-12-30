@@ -267,6 +267,10 @@
       "name": "Fortsæt med et emne",
       "about": "Åbner dine anmodninger, så du kan tage en af dem op igen."
     },
+    "plain": {
+      "name": "Uden mine sædvanlige valgmuligheder",
+      "about": "Denne besked kommer uden noget af det, dine anmodninger normalt starter med."
+    },
     "budget": {
       "about": "Det maksimale, denne anmodning må bruge, og hvor længe den må arbejde."
     },
@@ -3760,6 +3764,24 @@
     "times": "{count, plural, one {Én gang pr. anmodning} other {Op til # gange pr. anmodning}}",
     "capped": "En administrator tillader {count, plural, one {det én gang} other {# gange}} højst.",
     "forbidden": "En administrator besluttede, at en anmodning altid venter ved en grænse."
+  },
+  "usual": {
+    "title": "Det, hver anmodning starter med",
+    "about": "Vælg én gang, hvad du vil have markeret hver gang. Beskedfeltet viser det, før du sender, og du kan fjerne det for én besked. Chat-apps, kommandoer via e-mail og terminalen følger det også.",
+    "thinking": "Tænkning",
+    "research": "Dybdegående research",
+    "check": "Tjek før svar",
+    "limits": "Budget og tid",
+    "noLimits": "Ingen egne: instansens gælder.",
+    "change": "Skift",
+    "changeLimits": "Skift budgettet og tiden for hver anmodning",
+    "researchCost": "Selv et lille spørgsmål bliver en lang søgning: hvert svar tager meget længere tid og koster meget mere. Budgettet og tiden nedenfor kan holde den tilbage.",
+    "keep": "Behold til de næste",
+    "keepHint": "Hver ny anmodning starter med disse valgmuligheder, indtil du ændrer dem.",
+    "keepResearchHint": "Hver ny anmodning bliver en dybdegående research, meget langsommere og dyrere, indtil du ændrer det.",
+    "keepNone": "Start uden valgmuligheder",
+    "keepNoneHint": "De næste anmodninger får ikke længere noget som standard.",
+    "kept": "Beholdt til de næste anmodninger"
   },
   "automationCare": {
     "title": "Automationer, der forbedrer",

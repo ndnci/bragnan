@@ -267,6 +267,10 @@
       "name": "Continua un argomento",
       "about": "Apre le tue richieste, per riprenderne una."
     },
+    "plain": {
+      "name": "Senza le mie solite opzioni",
+      "about": "Questo messaggio non include nulla di ciò con cui iniziano di solito le tue richieste."
+    },
     "budget": {
       "about": "Il massimo che questa richiesta può spendere e quanto a lungo può lavorare."
     },
@@ -3760,6 +3764,24 @@
     "times": "{count, plural, one {Una volta per richiesta} other {Fino a # volte per richiesta}}",
     "capped": "Un amministratore consente al massimo {count, plural, one {una volta} other {# volte}}.",
     "forbidden": "Un amministratore ha deciso che una richiesta aspetta sempre a un limite."
+  },
+  "usual": {
+    "title": "Ciò con cui inizia ogni richiesta",
+    "about": "Scegli una volta cosa selezionare ogni volta. La casella del messaggio lo mostra prima dell'invio e puoi rimuoverlo per un singolo messaggio. Anche le app di chat, i comandi via email e il terminale lo seguono.",
+    "thinking": "Ragionamento",
+    "research": "Ricerca approfondita",
+    "check": "Verifica prima di rispondere",
+    "limits": "Budget e tempo",
+    "noLimits": "Nessuno proprio: si applicano quelli dell'istanza.",
+    "change": "Modifica",
+    "changeLimits": "Modifica il budget e il tempo di ogni richiesta",
+    "researchCost": "Anche una piccola domanda diventa una lunga ricerca: ogni risposta richiede molto più tempo e costa molto di più. Il budget e il tempo qui sotto possono contenerla.",
+    "keep": "Mantieni per le prossime",
+    "keepHint": "Ogni nuova richiesta inizia con queste opzioni, finché non le modifichi.",
+    "keepResearchHint": "Ogni nuova richiesta diventa una ricerca approfondita, molto più lenta e costosa, finché non la modifichi.",
+    "keepNone": "Inizia senza opzioni",
+    "keepNoneHint": "Le prossime richieste non ricevono più nulla per impostazione predefinita.",
+    "kept": "Mantenute per le prossime richieste"
   },
   "automationCare": {
     "title": "Automazioni che migliorano",

@@ -267,6 +267,10 @@
       "name": "Continuar con un tema",
       "about": "Abre tus solicitudes para retomar una de ellas."
     },
+    "plain": {
+      "name": "Sin mis opciones habituales",
+      "about": "Este mensaje va sin nada de lo que tus solicitudes suelen llevar al principio."
+    },
     "budget": {
       "about": "Lo máximo que puede gastar esta solicitud y cuánto tiempo puede trabajar."
     },
@@ -3760,6 +3764,24 @@
     "times": "{count, plural, one {Una vez por solicitud} other {Hasta # veces por solicitud}}",
     "capped": "Un administrador permite {count, plural, one {una vez} other {# veces}} como máximo.",
     "forbidden": "Un administrador decidió que una solicitud siempre espera en un límite."
+  },
+  "usual": {
+    "title": "Con qué empieza cada solicitud",
+    "about": "Elige una vez lo que marcarías cada vez. El cuadro de mensaje lo muestra antes de enviar, y puedes quitarlo para un solo mensaje. Las apps de chat, los comandos por correo electrónico y la terminal también lo siguen.",
+    "thinking": "Razonamiento",
+    "research": "Investigación profunda",
+    "check": "Comprobar antes de responder",
+    "limits": "Presupuesto y tiempo",
+    "noLimits": "Ninguno propio: se aplican los de la instancia.",
+    "change": "Cambiar",
+    "changeLimits": "Cambiar el presupuesto y el tiempo de cada solicitud",
+    "researchCost": "Hasta una pregunta pequeña se convierte en una búsqueda larga: cada respuesta tarda mucho más y cuesta mucho más. El presupuesto y el tiempo de abajo pueden frenarla.",
+    "keep": "Mantener para las siguientes",
+    "keepHint": "Cada nueva solicitud empieza con estas opciones, hasta que las cambies.",
+    "keepResearchHint": "Cada nueva solicitud se convierte en una investigación profunda, mucho más lenta y costosa, hasta que la cambies.",
+    "keepNone": "Empezar sin ninguna opción",
+    "keepNoneHint": "Las próximas solicitudes ya no reciben nada por defecto.",
+    "kept": "Mantenido para las próximas solicitudes"
   },
   "automationCare": {
     "title": "Automatizaciones que mejoran",

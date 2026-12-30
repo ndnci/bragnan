@@ -267,6 +267,10 @@
       "name": "Fortsätt med ett ämne",
       "about": "Öppnar dina förfrågningar så att du kan ta upp en av dem igen."
     },
+    "plain": {
+      "name": "Utan mina vanliga alternativ",
+      "about": "Det här meddelandet har inget av det som dina förfrågningar vanligtvis börjar med."
+    },
     "budget": {
       "about": "Det högsta belopp denna förfrågan får kosta, och hur länge den får arbeta."
     },
@@ -3760,6 +3764,24 @@
     "times": "{count, plural, one {En gång per förfrågan} other {Upp till # gånger per förfrågan}}",
     "capped": "En administratör tillåter {count, plural, one {det en gång} other {# gånger}} som mest.",
     "forbidden": "En administratör har bestämt att en förfrågan alltid väntar vid en gräns."
+  },
+  "usual": {
+    "title": "Det som varje förfrågan börjar med",
+    "about": "Välj en gång vad du vill ha ikryssat varje gång. Meddelanderutan visar det innan du skickar, och du kan ta bort det för ett meddelande. Chattappar, kommandon via e-post och terminalen följer det också.",
+    "thinking": "Tänkande",
+    "research": "Djupgående forskning",
+    "check": "Kontrollera innan du svarar",
+    "limits": "Budget och tid",
+    "noLimits": "Inga egna: instansens gäller.",
+    "change": "Ändra",
+    "changeLimits": "Ändra budgeten och tiden för varje förfrågan",
+    "researchCost": "Även en liten fråga blir en lång sökning: varje svar tar mycket längre tid och kostar mycket mer. Budgeten och tiden nedan kan hålla den tillbaka.",
+    "keep": "Behåll för de nästa",
+    "keepHint": "Varje ny förfrågan börjar med dessa alternativ, tills du ändrar dem.",
+    "keepResearchHint": "Varje ny förfrågan blir en djupgående forskning, mycket långsammare och dyrare, tills du ändrar den.",
+    "keepNone": "Börja utan alternativ",
+    "keepNoneHint": "De nästa förfrågningarna får inget som standard längre.",
+    "kept": "Behålls för de nästa förfrågningarna"
   },
   "automationCare": {
     "title": "Automatiseringar som förbättrar",

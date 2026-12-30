@@ -267,6 +267,10 @@
       "name": "Doorgaan met een onderwerp",
       "about": "Opent je verzoeken om er een opnieuw op te pakken."
     },
+    "plain": {
+      "name": "Zonder mijn gebruikelijke opties",
+      "about": "Dit bericht bevat geen van de opties waarmee je verzoeken gewoonlijk beginnen."
+    },
     "budget": {
       "about": "Het maximumbedrag dat dit verzoek mag uitgeven, en hoe lang het mag werken."
     },
@@ -3760,6 +3764,24 @@
     "times": "{count, plural, one {Een keer per verzoek} other {Tot # keer per verzoek}}",
     "capped": "Een beheerder staat {count, plural, one {het een keer} other {# keer}} maximaal toe.",
     "forbidden": "Een beheerder heeft besloten dat een verzoek altijd wacht bij een limiet."
+  },
+  "usual": {
+    "title": "Waarmee elk verzoek begint",
+    "about": "Kies eenmalig wat je elke keer zou aanvinken. Het berichtvak toont het voordat je verzendt, en je kunt het voor één bericht weghalen. Chat-apps, opdrachten per e-mail en de terminal volgen het ook.",
+    "thinking": "Denken",
+    "research": "Diepgaand onderzoek",
+    "check": "Controleren voordat je antwoordt",
+    "limits": "Budget en tijd",
+    "noLimits": "Geen eigen limieten: die van de instantie gelden.",
+    "change": "Wijzigen",
+    "changeLimits": "Het budget en de tijd van elk verzoek wijzigen",
+    "researchCost": "Zelfs een kleine vraag wordt een lange zoektocht: elk antwoord duurt veel langer en kost veel meer. Het budget en de tijd hieronder kunnen het beperken.",
+    "keep": "Bewaren voor de volgende",
+    "keepHint": "Elk nieuw verzoek begint met deze opties, totdat je ze wijzigt.",
+    "keepResearchHint": "Elk nieuw verzoek wordt een diepgaand onderzoek, veel langzamer en duurder, totdat je het wijzigt.",
+    "keepNone": "Beginnen zonder optie",
+    "keepNoneHint": "De volgende verzoeken krijgen standaard niets meer mee.",
+    "kept": "Bewaard voor de volgende verzoeken"
   },
   "automationCare": {
     "title": "Automatiseringen die verbeteren",

@@ -33,6 +33,10 @@
       "where": ["web", "phone", "terminal"]
     },
     {
+      "name": "plain",
+      "where": ["web", "phone", "terminal"]
+    },
+    {
       "name": "budget",
       "where": ["web", "phone", "terminal"]
     },
