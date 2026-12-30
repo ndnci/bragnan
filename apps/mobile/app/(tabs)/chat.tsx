@@ -653,12 +653,13 @@ export default function Chat() {
     }
   };
 
-  /** Out of the conversation on screen, as a topic of its own or privately: with what is written, or before it is. */
-  const sendAlone = (way: OtherWay) => {
+  /** Out of the conversation on screen, as a topic of its own or privately: with what is written, or before it is
+   *  (`begin`: a command was written, not a message). */
+  const sendAlone = (way: OtherWay, begin = false) => {
     const how = way === "apart" ? null : way;
     leave();
     setSecret(how);
-    if (message.text.trim() || message.draft.items.length > 0)
+    if (!begin && (message.text.trim() || message.draft.items.length > 0))
       void send(message, false, false, NOTHING_KEPT, { how });
   };
 

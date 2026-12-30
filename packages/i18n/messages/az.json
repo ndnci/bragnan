@@ -254,6 +254,37 @@
     "budget": "Bu sorğunun büdcəsi…",
     "budgetTitle": "Bu sorğunun büdcəsi"
   },
+  "commands": {
+    "label": "Əmrlər",
+    "tip": "Əmrlər üçün /",
+    "keys": "Seçmək üçün oxlar, istifadə etmək üçün Enter, olduğu kimi yazmaq üçün Escape",
+    "found": "{count, plural, =0 {Əmr yoxdur} one {# əmr} other {# əmr}}",
+    "new": {
+      "name": "Yeni mövzu",
+      "about": "Növbəti mesaj ekrandakından ayrı olaraq yeni mövzu başladır."
+    },
+    "topic": {
+      "name": "Mövzu ilə davam edin",
+      "about": "Sorğularınızı açır ki, onlardan birini yenidən davam etdirəsiniz."
+    },
+    "budget": {
+      "about": "Bu sorğunun xərcləyə biləcəyi maksimum məbləğ və nə qədər işləyə biləcəyi."
+    },
+    "model": {
+      "about": "Bu mesaja və ya hamısına hansı modelin cavab verəcəyi."
+    },
+    "attach": {
+      "about": "Mesajla birlikdə gedən fayllar."
+    },
+    "stop": {
+      "name": "Sorğunu dayandırın",
+      "about": "Ekrandakı sorğu dayanır. Artıq etdikləri qalır."
+    },
+    "help": {
+      "name": "Bütün əmrlər",
+      "about": "Kəsik işarəsindən sonra yazıla bilən hər şeyi göstərir."
+    }
+  },
   "panel": {
     "unavailableTitle": "Hələ bu quruluşda mövcud deyil",
     "unavailableBody": "Bu modul Bragnan-ın bir hissəsidir və hazırda tətbiq edilir. Burada heç nə simulyasiya edilmir.",

@@ -10,6 +10,8 @@ import {
   IconChevronDown,
   IconCoins,
   IconCpu,
+  IconFolderOpen,
+  IconHelp,
   IconLanguage,
   IconPhone,
   IconMessagePlus,
@@ -17,6 +19,7 @@ import {
   IconPaperclip,
   IconPlayerStopFilled,
   IconPlus,
+  IconRocket,
   IconShieldCheck,
   IconTelescope,
   IconVolumeOff,
@@ -55,8 +58,9 @@ import {
 } from "@bragnan/client/draft";
 import { useCssSize } from "@/lib/cssSize";
 import { keepMessage, keptMessage } from "@/lib/fileDrafts";
+import { commandsOf, matching, taken } from "@bragnan/client/commands";
 import { NO_OPTIONS, sameOptions, type RequestOptions } from "@bragnan/client/requestLimits";
-import { offersThinking, thinkingOff } from "@bragnan/client/thinking";
+import { offersThinking, thinkingOff, type Thinking } from "@bragnan/client/thinking";
 import { urgentRule } from "@bragnan/client/urgent";
 import type { Private } from "@/lib/requestLimits";
 import { useUrgentRule } from "@/lib/preferences";
@@ -65,6 +69,7 @@ import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { Attachments } from "./composer/Attachments";
 import { BrowserVoice } from "./composer/BrowserVoice";
+import { COMMANDS_ID, CommandMenu, commandId, type Command } from "./composer/CommandMenu";
 import { useHold } from "./composer/useHold";
 import { VoiceTrouble } from "./composer/VoiceTrouble";
 import { LiveWords } from "./composer/LiveWords";
@@ -162,6 +167,8 @@ export function Composer({
   const tc = useTranslations("common");
   const tk = useTranslations("thinking");
   const tm = useTranslations("message");
+  const tco = useTranslations("commands");
+  const tp = useTranslations("private");
   const tu = useTranslations("urgent");
   const tv = useTranslations("selfCheck");
   const urgent = urgentRule(useUrgentRule()[0]);
@@ -197,6 +204,10 @@ export function Composer({
   const talks = useOffered("live_talk");
   const openTalk = useUi((s) => s.setTalkOpen);
   const openInterpreter = useUi((s) => s.setInterpreterOpen);
+  const openPanel = useUi((s) => s.openPanel);
+  // The commands of a message that begins with a slash: the one the arrows are on, and the text left as it is.
+  const [pointed, setPointed] = useState<string | null>(null);
+  const [asWritten, setAsWritten] = useState<string | null>(null);
   const tr = useTranslations();
   const chosen = activeChoice(nextModel, choice.data?.kept);
   const choiceOff = choice.data
@@ -500,6 +511,7 @@ export function Composer({
 
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
+    if (command) return pick(command);
     if (!talking && !same) submitText(text);
   };
 
@@ -529,6 +541,135 @@ export function Composer({
             input.current?.focus();
           } else submitText(text, false, how);
         };
+  const setOption = (option: Partial<RequestOptions>) => setOptions((o) => ({ ...o, ...option }));
+  const thinkingReason = (how: Thinking) => {
+    const off = thinkingOff(choice.data, nextModel, how);
+    return off && tk(`off.${off}`);
+  };
+  const known: Record<string, Omit<Command, "words"> | false> = {
+    new: onTopic &&
+      !editing && {
+        title: tco("new.name"),
+        about: tco("new.about"),
+        icon: <IconMessagePlus size={18} aria-hidden="true" />,
+        run: () => setNewTopic(true),
+      },
+    topic: !editing && {
+      title: tco("topic.name"),
+      about: tco("topic.about"),
+      icon: <IconFolderOpen size={18} aria-hidden="true" />,
+      run: () => openPanel("requests"),
+    },
+    private: !editing && {
+      title: tp("chip.with_memory"),
+      about: tp("about.with_memory"),
+      icon: <PrivateIcon how="with_memory" size={18} />,
+      run: () => setOption({ private: "with_memory" }),
+    },
+    "private blank": !editing && {
+      title: tp("chip.blank"),
+      about: tp("about.blank"),
+      icon: <PrivateIcon how="blank" size={18} />,
+      run: () => setOption({ private: "blank" }),
+    },
+    deep: {
+      title: t("research"),
+      about: t("researchHint"),
+      icon: <IconTelescope size={18} aria-hidden="true" />,
+      off: mayResearch ? null : t("researchOff"),
+      run: () => setOption({ research: true }),
+    },
+    "think deep": offersThinking(choice.data) && {
+      title: tk("deep.chip"),
+      about: tk("deep.about"),
+      icon: <IconBulb size={18} aria-hidden="true" />,
+      off: thinkingReason("deep"),
+      run: () => setOption({ thinking: "deep" }),
+    },
+    "think quick": offersThinking(choice.data) && {
+      title: tk("quick.chip"),
+      about: tk("quick.about"),
+      icon: <IconRocket size={18} aria-hidden="true" />,
+      off: thinkingReason("quick"),
+      run: () => setOption({ thinking: "quick" }),
+    },
+    check: checks && {
+      title: tv("title"),
+      about: tv("hint"),
+      icon: <IconShieldCheck size={18} aria-hidden="true" />,
+      run: () => setOption({ check: true }),
+    },
+    urgent: {
+      title: tu("title"),
+      about: tu(`hint.${urgent}`),
+      icon: <IconBolt size={18} aria-hidden="true" />,
+      off: urgent === "off" ? tu("hint.off") : null,
+      run: () => setOption({ urgent: true }),
+    },
+    budget: {
+      title: t("budget"),
+      about: tco("budget.about"),
+      icon: <IconCoins size={18} aria-hidden="true" />,
+      run: () => setLimitsOpen(true),
+    },
+    model: {
+      title: t("model"),
+      about: tco("model.about"),
+      icon: <IconCpu size={18} aria-hidden="true" />,
+      off: choiceOff,
+      run: () => setModelPicker(true),
+    },
+    attach: Boolean(attachments) && {
+      title: t("attach"),
+      about: tco("attach.about"),
+      icon: <IconPaperclip size={18} aria-hidden="true" />,
+      run: () => fileInput.current?.click(),
+    },
+    talk: talks && {
+      title: tr("talk.title"),
+      about: tr("talk.hint"),
+      icon: <IconPhone size={18} aria-hidden="true" />,
+      run: () => openTalk(true),
+    },
+    interpreter: interprets && {
+      title: tr("interpreter.title"),
+      about: tr("interpreter.hint"),
+      icon: <IconLanguage size={18} aria-hidden="true" />,
+      run: () => openInterpreter(true),
+    },
+    stop: working &&
+      onStop !== undefined && {
+        title: tco("stop.name"),
+        about: tco("stop.about"),
+        icon: <IconPlayerStopFilled size={18} aria-hidden="true" />,
+        run: onStop,
+      },
+    help: {
+      title: tco("help.name"),
+      about: tco("help.about"),
+      icon: <IconHelp size={18} aria-hidden="true" />,
+      run: () => setText("/"),
+    },
+  };
+  const commands = commandsOf("web").flatMap((words) => {
+    const command = known[words];
+    return command ? [{ words, ...command }] : [];
+  });
+  const fitting = talking || replacing || asWritten === text ? [] : matching(text, commands);
+  const command =
+    fitting.find((c) => c.words === pointed) ?? fitting.find((c) => !c.off) ?? fitting[0];
+  const pick = (c: Command, rest = "") => {
+    if (c.off) return;
+    setText(rest);
+    setPointed(null);
+    input.current?.focus();
+    c.run();
+  };
+  /** The arrows go round the list. */
+  const point = (step: number) => {
+    const at = command ? fitting.indexOf(command) : 0;
+    setPointed(fitting[(at + step + fitting.length) % fitting.length]?.words ?? null);
+  };
   const problem =
     over.files > 0
       ? t("attachments.tooMany", { max: MAX_ATTACHMENTS, over: over.files })
@@ -580,8 +721,19 @@ export function Composer({
         onPaste={onPaste}
         // Kept while the pill takes its place: the text, the files and the cursor stay.
         hidden={talking}
-        className="pointer-events-auto w-full max-w-[var(--column,680px)] rounded-[22px] border border-line bg-surface px-3 pb-2.5 pt-3.5 shadow-[var(--shadow)]"
+        className="pointer-events-auto relative w-full max-w-[var(--column,680px)] rounded-[22px] border border-line bg-surface px-3 pb-2.5 pt-3.5 shadow-[var(--shadow)]"
       >
+        {command && (
+          <CommandMenu
+            commands={fitting}
+            current={command}
+            onPoint={(c) => setPointed(c.words)}
+            onPick={(c) => pick(c)}
+          />
+        )}
+        <span className="sr-only" role="status">
+          {text.startsWith("/") && asWritten !== text && tco("found", { count: fitting.length })}
+        </span>
         {templates && (
           <AutomationTemplates
             onPick={(value) => {
@@ -649,9 +801,29 @@ export function Composer({
           onChange={(e) => {
             // Typing over the assistant stops it.
             if (speaker.speaking) speaker.stop();
-            setText(e.currentTarget.value);
+            const value = e.currentTarget.value;
+            setPointed(null);
+            // A space after a command uses it, and what follows is the message.
+            const said = taken(value, commands);
+            if (said && !said.command.off) pick(said.command, said.rest);
+            else setText(value);
           }}
+          aria-autocomplete="list"
+          aria-controls={command ? COMMANDS_ID : undefined}
+          aria-activedescendant={command ? commandId(command) : undefined}
           onKeyDown={(e) => {
+            if (command && !e.nativeEvent.isComposing) {
+              const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+              const used = e.key === "Enter" || (e.key === "Tab" && !e.shiftKey);
+              if (step) point(step);
+              else if (used) pick(command);
+              else if (e.key === "Escape") setAsWritten(text);
+              if (step || used || e.key === "Escape") {
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+              }
+            }
             if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) submit();
             if (e.key === "Escape" && editing && !replacing) {
               // Only this: the answer under it stays as it is.
@@ -860,7 +1032,9 @@ export function Composer({
           </Menu>
           {onOpenRecent && <RecentRequests onOpen={onOpenRecent} />}
           <span className="ms-auto text-[11px] text-muted">
-            <span className="hidden sm:inline low:hidden">{t("sendHint")}</span>
+            <span className="hidden sm:inline low:hidden">
+              {tco("tip")} · {t("sendHint")}
+            </span>
           </span>
           {working ? (
             <>

@@ -27,6 +27,7 @@ interface Web {
     work: Texts;
   };
   composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
+  commands: Texts;
   requestLimits: Texts;
   private: { send: Texts };
   proposals: Texts;
@@ -201,6 +202,7 @@ function shared() {
               recent: only(web.composer.recent, "open title search empty noMatch error topic"),
               voice: only(web.composer.voice, "label starting transcribing finish cancel elapsed nothing"),
             },
+            commands: only(web.commands, "label new topic budget model attach stop help"),
             privately: web.private.send,
             limits: only(
               web.requestLimits,

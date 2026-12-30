@@ -254,6 +254,37 @@
     "budget": "Budget de cette demande…",
     "budgetTitle": "Budget de cette demande"
   },
+  "commands": {
+    "label": "Commandes",
+    "tip": "/ pour les commandes",
+    "keys": "Flèches pour choisir, Entrée pour l’utiliser, Échap pour l’écrire tel quel",
+    "found": "{count, plural, =0 {Aucune commande} one {# commande} other {# commandes}}",
+    "new": {
+      "name": "Nouveau sujet",
+      "about": "Le message suivant démarre un nouveau sujet, indépendamment de ce qui est à l’écran."
+    },
+    "topic": {
+      "name": "Reprendre un sujet",
+      "about": "Ouvre vos demandes, pour en reprendre une."
+    },
+    "budget": {
+      "about": "Le maximum que cette demande peut dépenser, et combien de temps elle peut fonctionner."
+    },
+    "model": {
+      "about": "Quel modèle répond à ce message, ou à tous."
+    },
+    "attach": {
+      "about": "Fichiers joints au message."
+    },
+    "stop": {
+      "name": "Arrêter la demande",
+      "about": "La demande à l’écran s’arrête. Ce qu’elle a déjà fait est conservé."
+    },
+    "help": {
+      "name": "Toutes les commandes",
+      "about": "Affiche tout ce qui peut être écrit après la barre oblique."
+    }
+  },
   "panel": {
     "unavailableTitle": "Pas encore disponible dans cette version",
     "unavailableBody": "Ce module fait partie de Bragnan et est en cours d’implémentation. Rien ici n’est simulé.",

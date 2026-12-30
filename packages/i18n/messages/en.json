@@ -254,6 +254,37 @@
     "budget": "Budget of this request…",
     "budgetTitle": "Budget of this request"
   },
+  "commands": {
+    "label": "Commands",
+    "tip": "/ for commands",
+    "keys": "Arrows to choose, Enter to use it, Escape to write it as it is",
+    "found": "{count, plural, =0 {No command} one {# command} other {# commands}}",
+    "new": {
+      "name": "New topic",
+      "about": "The next message starts a new topic, apart from what is on screen."
+    },
+    "topic": {
+      "name": "Go on with a topic",
+      "about": "Opens your requests, to take one of them up again."
+    },
+    "budget": {
+      "about": "The most this request may spend, and how long it may work."
+    },
+    "model": {
+      "about": "Which model answers this message, or all of them."
+    },
+    "attach": {
+      "about": "Files that go with the message."
+    },
+    "stop": {
+      "name": "Stop the request",
+      "about": "The request on screen stops. What it has already done stays."
+    },
+    "help": {
+      "name": "All commands",
+      "about": "Shows everything that can be written after the slash."
+    }
+  },
   "panel": {
     "unavailableTitle": "Not available in this build yet",
     "unavailableBody": "This module is part of Bragnan and is being implemented. Nothing here is simulated.",

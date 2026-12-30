@@ -254,6 +254,37 @@
     "budget": "Budsjett for denne forespørselen…",
     "budgetTitle": "Budsjett for denne forespørselen"
   },
+  "commands": {
+    "label": "Kommandoer",
+    "tip": "/ for kommandoer",
+    "keys": "Piltaster for å velge, Enter for å bruke den, Escape for å skrive den som den er",
+    "found": "{count, plural, =0 {Ingen kommando} one {# kommando} other {# kommandoer}}",
+    "new": {
+      "name": "Nytt emne",
+      "about": "Den neste meldingen starter et nytt emne, atskilt fra det som er på skjermen."
+    },
+    "topic": {
+      "name": "Fortsett med et emne",
+      "about": "Åpner forespørslene dine, for å ta opp en av dem igjen."
+    },
+    "budget": {
+      "about": "Det meste denne forespørselen kan bruke, og hvor lenge den kan jobbe."
+    },
+    "model": {
+      "about": "Hvilken modell svarer på denne meldingen, eller alle meldingene."
+    },
+    "attach": {
+      "about": "Filer som følger med meldingen."
+    },
+    "stop": {
+      "name": "Stopp forespørselen",
+      "about": "Forespørselen på skjermen stopper. Det den allerede har gjort, blir stående."
+    },
+    "help": {
+      "name": "Alle kommandoer",
+      "about": "Viser alt som kan skrives etter skråstreken."
+    }
+  },
   "panel": {
     "unavailableTitle": "Ikke tilgjengelig i dette bygget ennå",
     "unavailableBody": "Denne modulen er en del av Bragnan og er under implementering. Ingenting her er simulert.",
