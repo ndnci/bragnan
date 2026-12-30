@@ -110,6 +110,7 @@ fail() {
   printf '  %s✗%s %s\n' "$R" "$N" "$*" >&2
   tell problem "$*"
   PROBLEMS=$((PROBLEMS + 1))
+  WRONG="${WRONG:+$WRONG; }$*"
 }
 die() {
   printf '%serror:%s %s\n' "$R" "$N" "$*" >&2
@@ -121,6 +122,7 @@ placeholder() { case "$1" in @*@) return 0 ;; esac; return 1; }
 
 WARNINGS=() # said again by summary()
 PROBLEMS=0
+WRONG="" # each of them, for the last line: the app shows that one alone
 
 usage() {
   cat <<'EOF'
@@ -1038,7 +1040,9 @@ preflight() { # sets the port, the project and the TLS choice
       *WSL2* | *microsoft-standard*) ok "Windows, in WSL 2" ;;
       *) fail "this is WSL 1, where Docker does not run: in PowerShell, wsl --set-version ${WSL_DISTRO_NAME:-<name>} 2" ;;
     esac
-    [ -d /run/systemd/system ] ||
+    # Only Docker needs it. Where Docker answers there is nothing to say: in the manager's container, which updates
+    # Bragnan and has no systemd of its own, and with Docker Desktop, which runs in another Linux.
+    [ -d /run/systemd/system ] || docker info >/dev/null 2>&1 ||
       fail "systemd is off in this Linux, and Docker needs it: write [boot] then systemd=true in /etc/wsl.conf, run wsl --shutdown in PowerShell, and open this Linux again"
   fi
 
@@ -1348,7 +1352,7 @@ dns_reminder() { # at the very end, when the name still does not point here
 
 preflight_result() {
   if [ "$PROBLEMS" -gt 0 ]; then
-    die "$PROBLEMS problem(s) above: nothing was changed"
+    die "nothing was changed: $WRONG"
   fi
 }
 
@@ -3530,7 +3534,7 @@ cmd_check() {
   preflight
   say ""
   if [ "$PROBLEMS" -gt 0 ]; then
-    die "$PROBLEMS problem(s) to fix before installing"
+    die "to fix before installing: $WRONG"
   fi
   ok "ready to install in $DIR (project $PROJECT_NAME, web app on ${BIND:-127.0.0.1}:$PORT_CHOSEN${DOMAIN_CHOSEN:+, https://$DOMAIN_CHOSEN with Caddy})"
 }
@@ -3542,7 +3546,7 @@ cmd_install() {
   choose_version
   tell part docker
   ensure_docker
-  if [ "$PROBLEMS" -gt 0 ]; then die "$PROBLEMS problem(s) above: nothing was changed"; fi
+  if [ "$PROBLEMS" -gt 0 ]; then die "nothing was changed: $WRONG"; fi
   tell part settings
   if [ "$fresh" = 0 ] && [ -n "$DOMAIN$URL$TLS" ] && [ -n "$(env_get BRAGNAN_WAY_IN)" ]; then
     die "people reach this Bragnan through $(env_get BRAGNAN_WAY_IN): $DIR/install.sh way-in off first"
