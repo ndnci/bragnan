@@ -10,6 +10,10 @@ import { describe, expect, it } from "vitest";
  *  - one of these, with why nothing can tell of it.
  */
 const ASKED_AGAIN: Record<string, string> = {
+  "web/src/lib/api.ts › useUnreadMail":
+    "a mail server tells Bragnan nothing: every five minutes, while a page that shows it is open",
+  "web/src/lib/api.ts › useWeather":
+    "the weather tells nobody: every half hour, while a page that shows it is open",
   "web/src/lib/api.ts › useRunLimits": "the time a request has left goes by without anything changing",
   "web/src/lib/api.ts › useServerUse": "the processor and the memory now, while their screen is open",
   "web/src/lib/api.ts › useServerWork": "what the server does now, while its screen is open",
@@ -36,6 +40,8 @@ const TIMERS: Record<string, string> = {
   "web/src/components/panels/vault/ItemDetail.tsx": "a countdown",
   "web/src/components/universe/UniverseCanvas.tsx": "a drawing that settles",
   "web/src/components/composer/VoicePill.tsx": "a clock",
+  "mobile/src/ui/pages/Tile.tsx": "a clock",
+  "mobile/src/ui/pages/small.tsx": "a countdown",
   "web/src/lib/recorder.ts": "listens to the microphone",
   "web/src/lib/together.ts": "tells the others that one is still there, and asks nothing",
   "web/src/lib/sight.ts": "looks at the camera or the screen being shown",

@@ -1951,6 +1951,7 @@
       "mismatch": "This does not match.",
       "count": "Wrong number of items.",
       "taken": "This name is already used.",
+      "exists": "It is there already.",
       "folder_kept": "This folder is already kept up to date.",
       "folders_full": "You already keep {$keptFolders} folders up to date. Remove one first.",
       "not_member": "This person is not a member of the workspace.",
@@ -13034,7 +13035,8 @@
       "workshop": "Workshop",
       "apps": "Writing apps",
       "general": "General",
-      "installed": "Installed apps"
+      "installed": "Installed apps",
+      "pages": "Pages"
     },
     "names": {
       "addresses_create": "Create an address",
@@ -13212,7 +13214,9 @@
       "computer_code": "Give work to a coding agent on my computer",
       "import_propose": "Propose to do it in Bragnan",
       "copy_data": "Copy data into a table",
-      "list_data_copies": "See the copies of data"
+      "list_data_copies": "See the copies of data",
+      "list_pages": "Look at the pages",
+      "change_page": "Make or change a page"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -13390,7 +13394,9 @@
       "computer_code": "Has a coding agent that you installed on your computer work on a project.",
       "import_propose": "Shows cards of what Bragnan could do itself instead of the services the other assistant used.",
       "copy_data": "Copies what a connected service holds into one of your tables, in the background.",
-      "list_data_copies": "Reads where the copies from your connected services are, and why one is stuck."
+      "list_data_copies": "Reads where the copies from your connected services are, and why one is stuck.",
+      "list_pages": "Reads the list of your pages, and what one of them holds.",
+      "change_page": "Makes a page for you, or adds, changes and removes what is on one."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -13568,7 +13574,9 @@
       "computer_code": "Gives a piece of work to a coding agent that you installed on your computer and signed in to, such as Claude Code or Codex, in one folder that you let Bragnan change. It works there by itself for {$codingAgentMinutes} minutes at most, then Bragnan reads what it answers. It asks you each time, on the computer or in Bragnan, unless you chose otherwise for that agent; after it has read something from outside, it always asks you. The computer asks you again before a command, or before the agent leaves its folder. A coding agent has the same rights as you on that computer: one that does not ask is not held back. What it uses is counted on your own account with its maker.",
       "import_propose": "Shows, on the screen of the import, cards of what Bragnan could do itself instead of an outside service or a program of the other assistant, each with a box. Afterwards, it writes on each card you ticked what became of it. Nothing is done before you tick, and nothing is changed or deleted in the other service. It is there only in the conversation that takes care of that import.",
       "copy_data": "Copies a whole list of a service you connected in APIs, such as a Notion database or an Airtable table, into one of your tables. It reads the first page before it starts, then this server goes on in the background, slowly enough for the service. After an error it goes on from the last row, and no row is added twice. It is one copy: later changes in the service do not come. Nothing is written or deleted in the service, and your key goes nowhere else. In a shared space, the others see the rows.",
-      "list_data_copies": "Reads the list of your own copies: from which service, into which table, how many rows, what it waits for, and what could not be kept. It changes nothing."
+      "list_data_copies": "Reads the list of your own copies: from which service, into which table, how many rows, what it waits for, and what could not be kept. It changes nothing.",
+      "list_pages": "Reads the names of your pages and, for one, what each widget shows: its kind, its title, the first words of a note or of a pinned answer. It changes nothing, and never sees the pages of somebody else.",
+      "change_page": "Makes a page, gives it another name, symbol or colour, and adds, changes or removes its widgets, when you ask for it. A note or a pinned answer it removes is gone for good. It never deletes a page: you do it on the screen of your pages. It cannot show there anything you could not open yourself."
     }
   },
   "notFound": {
@@ -14721,6 +14729,18 @@
         "about": "People make tables of their own (applications, stock, contacts…), with the columns they choose. Their assistant and their automations fill them, and count what is in them. Turning it off deletes nothing.",
         "value_on": "On: everyone has Tables in the menu",
         "value_off": "Off: the tables are kept, and nobody opens them"
+      },
+      "feature_pages": {
+        "name": "Pages",
+        "about": "People arrange screens of their own with what they want to see together: answers, tables, apps, notes, their calendar and their tasks. A button at the top turns Bragnan over to show them. Turning it off deletes nothing.",
+        "value_on": "On: everyone can make pages",
+        "value_off": "Off: the pages are kept, and nobody opens them"
+      },
+      "feature_weather": {
+        "name": "Weather",
+        "about": "A page can show the weather of a city. This server reads it at Open-Meteo, a service that is free for what is not commercial: only the city is sent, never who asks. If your instance is for a business, read their terms first, or turn it off.",
+        "value_on": "On: the weather can be put on a page",
+        "value_off": "Off: nothing is asked of Open-Meteo"
       },
       "feature_tasks_alone": {
         "name": "Tasks done alone",
@@ -16590,6 +16610,16 @@
       "title": "Delete “{name}”?",
       "what": "This arrangement is lost. If it is the one on your screen, you go back to the one of the instance.",
       "do": "Delete it"
+    },
+    "page": {
+      "title": "Delete the page “{name}”?",
+      "what": "The page and the notes and answers pinned on it are deleted for good. Your tables, your apps and your requests stay.",
+      "do": "Delete"
+    },
+    "pageTile": {
+      "title": "Remove “{name}” from this page?",
+      "what": "A note or a pinned answer is deleted for good. What comes from elsewhere in Bragnan stays there.",
+      "do": "Remove"
     }
   },
   "brief": {
@@ -16990,7 +17020,17 @@
     "openStopped": "Read all it found before it stopped, and write there to ask for the rest.",
     "goPast": "From its next run, it goes on by itself at a limit instead of stopping there. It can cost more. The budgets still stop it.",
     "putInBrief": "From the next brief, it tells what they find. On the days the brief does not come, they come alone.",
-    "keepApart": "Nothing changes, and Bragnan does not propose it again for these."
+    "keepApart": "Nothing changes, and Bragnan does not propose it again for these.",
+    "pages": {
+      "turn": "Turns Bragnan over: on the other side, the pages you arrange yourself. Alt+P does the same.",
+      "back": "Shows Bragnan again, where you left it. Alt+P does the same.",
+      "arrange": "Moves, resizes, changes and removes what is on this page. Each change is saved at once.",
+      "new": "A page starts empty, or with widgets already on it. Only you see it.",
+      "add": "Puts your calendar, a table, a note, an app and more on this page. What it shows stays in its own place.",
+      "upload": "The picture goes to your files, then on this page.",
+      "askNew": "Clears this widget for another subject. The conversation stays in your requests.",
+      "askOpen": "Shows this conversation on the home screen, with everything Bragnan did for it."
+    }
   },
   "asGoal": {
     "title": "Goal",
@@ -17116,5 +17156,335 @@
     "emptied": "{count, plural, one {# cell left empty} other {# cells left empty}}",
     "forget": "Do not show this any more",
     "open": "Open the table"
+  },
+  "pages": {
+    "title": "Your pages",
+    "intro": "Screens of your own: put on each what you want to see together.",
+    "home": "Back to Bragnan",
+    "open": "Your pages",
+    "off": "Pages are off on this Bragnan. Those you made are kept.",
+    "all": "All your pages",
+    "new": "New page",
+    "search": "Search your pages",
+    "noneFound": "No page matches “{words}”.",
+    "full": "You have {max} pages, as many as there can be. Delete one to make another.",
+    "fullPage": "This page holds {max} widgets, as many as it can. Remove one to add another.",
+    "holds": "{count, plural, =0 {Empty} one {# widget} other {# widgets}}",
+    "more": "Change or delete “{name}”",
+    "delete": "Delete the page",
+    "arrange": "Arrange",
+    "done": "Done",
+    "empty": "Nothing here yet. Add your day, a table, a note or an app; an answer of Bragnan is pinned from the arrow beside “Copy”, under it.",
+    "list": {
+      "at": "Go to {n}",
+      "first": "First cards",
+      "previous": "Previous cards",
+      "next": "More cards",
+      "last": "Last cards"
+    },
+    "form": {
+      "edit": "Name and colour",
+      "name": "Name",
+      "icon": "Symbol",
+      "iconUsual": "The usual one",
+      "colour": "Colour",
+      "noColour": "That of the app",
+      "make": "Create the page"
+    },
+    "starts": {
+      "title": "What does it begin with?",
+      "blank": {
+        "name": "Empty",
+        "about": "You put everything on it yourself."
+      },
+      "day": {
+        "name": "My day",
+        "about": "Your calendar, your tasks, what waits for you, the time, and a field to ask."
+      },
+      "work": {
+        "name": "At work",
+        "about": "Your tasks, a note, what waits for you and your automations."
+      }
+    },
+    "kinds": {
+      "answer": {
+        "name": "Answer",
+        "about": "An answer of Bragnan, kept as it was, with its charts and its tables."
+      },
+      "note": {
+        "name": "Note",
+        "about": "A text you write: a list, a link, something to remember."
+      },
+      "table": {
+        "name": "Table",
+        "about": "One of your tables, or one of its views, always up to date."
+      },
+      "app": {
+        "name": "App",
+        "about": "The screen of an app you installed."
+      },
+      "agenda": {
+        "name": "Calendar",
+        "about": "Today and the days after, from your calendars."
+      },
+      "tasks": {
+        "name": "Tasks",
+        "about": "What you have to do, the closest day first."
+      },
+      "inbox": {
+        "name": "Waiting for you",
+        "about": "What Bragnan asks you, and what you have not read."
+      },
+      "automations": {
+        "name": "Automations",
+        "about": "Those that are on, and when each one runs next."
+      },
+      "clock": {
+        "name": "Clock",
+        "about": "The time and the date, here or in another city."
+      },
+      "ask": {
+        "name": "Ask Bragnan",
+        "about": "Ask something with your files, and read the answer without leaving the page."
+      },
+      "requests": {
+        "name": "Last requests",
+        "about": "What you asked last, to open it again."
+      },
+      "files": {
+        "name": "Recent files",
+        "about": "The files added or changed last."
+      },
+      "mail": {
+        "name": "Unread email",
+        "about": "Who wrote to you and about what, from each of your inboxes. Nothing is marked as read."
+      },
+      "reminders": {
+        "name": "Reminders",
+        "about": "The next ones, and when they come."
+      },
+      "birthdays": {
+        "name": "Birthdays",
+        "about": "Those of the people Bragnan knows, the closest first."
+      },
+      "goals": {
+        "name": "Goals",
+        "about": "What Bragnan keeps working on for you, and how far it is."
+      },
+      "month": {
+        "name": "Month",
+        "about": "A small calendar. A dot marks the days that hold something."
+      },
+      "weather": {
+        "name": "Weather",
+        "about": "Now and the days to come, in the city you choose."
+      },
+      "links": {
+        "name": "Shortcuts",
+        "about": "The sites you open often, one click away."
+      },
+      "countdown": {
+        "name": "Countdown",
+        "about": "The days left until a day that counts for you."
+      },
+      "timer": {
+        "name": "Timer",
+        "about": "Counts down the minutes you choose, and rings when the page is open."
+      },
+      "image": {
+        "name": "Picture",
+        "about": "A picture of your files, as large as you like."
+      },
+      "spending": {
+        "name": "Spending",
+        "about": "What the models cost this month, and how close your limits are."
+      },
+      "health": {
+        "name": "Health",
+        "about": "Steps, sleep, heart and weight, as your phone last sent them."
+      },
+      "bank": {
+        "name": "Accounts",
+        "about": "What is on each of your bank accounts."
+      },
+      "unknown": {
+        "name": "Something newer",
+        "about": "This Bragnan shows it once your app is up to date."
+      }
+    },
+    "tile": {
+      "add": "Add a widget",
+      "change": "Change this widget",
+      "search": "Search what to add",
+      "noneFound": "Nothing matches.",
+      "answers": "To keep an answer of Bragnan here, open the arrow beside “Copy” under it, then “Pin on a page”.",
+      "note": "Text",
+      "noteAbout": "Lists, links and **bold** are drawn as in an answer.",
+      "emptyNote": "This note is empty.",
+      "zone": "City",
+      "zoneAbout": "Yours follows you when you travel. Another one stays as it is.",
+      "title": "Title",
+      "titleAbout": "Empty, it is called by what it shows.",
+      "colour": "Colour",
+      "table": "Table",
+      "tableChoose": "Choose a table",
+      "noTable": "No table matches.",
+      "newTable": "Create a table",
+      "view": "View",
+      "viewAll": "All its rows",
+      "app": "App",
+      "appAbout": "Only the installed apps that have a screen are listed.",
+      "appChoose": "Choose an app",
+      "noApp": "No app matches.",
+      "moreApps": "See the other apps",
+      "open": "Open “{name}”",
+      "up": "Move “{name}” up",
+      "down": "Move “{name}” down",
+      "edit": "Change “{name}”",
+      "remove": "Remove “{name}” from the page",
+      "at": "{name}: column {column}, row {row}, {width} wide, {height} high",
+      "keys": "Hold a title to move a widget, its corner to resize it. With the keyboard: the arrows, and Shift with the arrows for the size.",
+      "firstRows": "{shown} of {total} rows. The others are in the table.",
+      "place": "City",
+      "placeAbout": "Type its name, then choose it in the list.",
+      "placeChoose": "Choose a city",
+      "placeType": "Type the first letters of a city.",
+      "placeNone": "No city matches.",
+      "unit": "Degrees",
+      "celsius": "Celsius",
+      "fahrenheit": "Fahrenheit",
+      "links": "Sites",
+      "linksAbout": "Without a name, the address of the site is shown.",
+      "linkUrl": "Address of site {n}",
+      "linkName": "Name of site {n}",
+      "linkNameHint": "Name",
+      "linkWrong": "This is not the address of a site.",
+      "linkRemove": "Remove site {n}",
+      "linkAdd": "Add a site",
+      "day": "Day",
+      "dayAbout": "Give it a title, such as “Holidays”. Once it is behind, the days since then are counted.",
+      "minutes": "Minutes",
+      "image": "Picture",
+      "imageAbout": "The most recent ones are listed. Search to find another one.",
+      "imageChoose": "Choose a picture",
+      "imageNone": "No picture matches.",
+      "imageUpload": "Upload a picture"
+    },
+    "agenda": {
+      "none": "No calendar is connected.",
+      "connect": "Connect a calendar",
+      "free": "Nothing in the next {days} days.",
+      "today": "Today",
+      "allDay": "All day"
+    },
+    "inbox": {
+      "nothing": "Nothing is waiting for you.",
+      "waiting": "{count, plural, one {# thing waits for your answer} other {# things wait for your answer}}"
+    },
+    "automations": {
+      "none": "No automation is on.",
+      "next": "Runs {when}"
+    },
+    "ask": {
+      "label": "Ask Bragnan",
+      "empty": "Ask something: the answer is written here.",
+      "new": "New question",
+      "open": "Open large"
+    },
+    "pin": {
+      "menu": "Pin on a page…",
+      "title": "Pin on a page",
+      "intro": "It stays there as it is now. What it reads by itself (the weather, your data) goes on being read.",
+      "what": "What to pin",
+      "whole": "The whole answer",
+      "where": "Page",
+      "done": "Pinned on “{page}”.",
+      "see": "See the page",
+      "make": "New page",
+      "madeName": "My page",
+      "do": "Pin",
+      "view": "View {n}",
+      "name": "Name of the page"
+    },
+    "phone": {
+      "app": "This app opens on a computer, for now.",
+      "ask": "One press to the message box of the home screen."
+    },
+    "files": {
+      "none": "No file yet."
+    },
+    "mail": {
+      "none": "Everything is read.",
+      "notYet": "No email account is connected yet.",
+      "connect": "Connect an account",
+      "failed": "{count, plural, one {One inbox could not be read.} other {# inboxes could not be read.}}",
+      "look": "See my accounts",
+      "noSubject": "No subject"
+    },
+    "birthdays": {
+      "none": "No birthday in the coming weeks.",
+      "in": "{days, plural, =0 {Today} =1 {Tomorrow} other {In # days}}"
+    },
+    "goals": {
+      "none": "No goal under way."
+    },
+    "month": {
+      "before": "Previous month",
+      "after": "Next month",
+      "now": "Back to this month",
+      "held": "something is planned"
+    },
+    "weather": {
+      "today": "Today",
+      "feels": "feels like {degrees}",
+      "wind": "Wind",
+      "rain": "Chance of rain",
+      "source": "Weather data by Open-Meteo.com",
+      "sky": {
+        "clear": "Clear sky",
+        "fewClouds": "A few clouds",
+        "clouds": "Cloudy",
+        "fog": "Fog",
+        "drizzle": "Drizzle",
+        "rain": "Rain",
+        "snow": "Snow",
+        "showers": "Showers",
+        "storm": "Thunderstorm"
+      }
+    },
+    "countdown": {
+      "today": "Today",
+      "left": "{days, plural, one {day left} other {days left}}",
+      "gone": "{days, plural, one {day ago} other {days ago}}"
+    },
+    "timer": {
+      "start": "Start",
+      "pause": "Pause",
+      "goOn": "Go on",
+      "again": "Start again from the beginning",
+      "over": "Time is up"
+    },
+    "image": {
+      "gone": "This picture is no longer in your files."
+    },
+    "spending": {
+      "month": "This month, {today} of it today",
+      "of": "{spent} of {limit}",
+      "periods": {
+        "day": "Limit of the day",
+        "week": "Limit of the week",
+        "month": "Limit of the month"
+      }
+    },
+    "health": {
+      "notYet": "No phone sends your health data yet.",
+      "connect": "See how",
+      "today": "Today"
+    },
+    "bank": {
+      "notYet": "No bank account is connected yet.",
+      "connect": "Connect a bank",
+      "unknown": "Not known"
+    }
   }
 }

@@ -1027,6 +1027,41 @@ const github: Draw = (p, t) => {
   });
 };
 
+/** The tiles of a page: each takes its place, then the last one comes among them. */
+const TILES = [
+  [0, 0, 2, 1],
+  [2, 0, 1, 2],
+  [0, 1, 1, 1],
+  [3, 0, 1, 1],
+  [1, 1, 1, 1],
+  [3, 1, 1, 1],
+] as const;
+const pages: Draw = (p, t) => {
+  const at = loop(t, 5.5);
+  const [w, h, gap] = [112, 140, 14];
+  TILES.forEach(([col, row, wide, tall], i) => {
+    const last = i === TILES.length - 1;
+    const from = last ? 1.9 : i * 0.14;
+    const k = during(at, from, from + 0.7);
+    if (k <= 0) return;
+    const [tw, th] = [wide * w + (wide - 1) * gap, tall * h + (tall - 1) * gap];
+    const x = W.x + 3 + col * (w + gap) + (1 - k) * (last ? 90 : 0);
+    const y = W.y + 17 + row * (h + gap) + (1 - k) * 40;
+    p.box(x, y, tw, th, 14, { color: last ? p.inks.accent : p.inks.pane, alpha: k * (last ? 0.35 : 1) });
+    p.box(x, y, tw, th, 14, { line: 2, alpha: 0.8 * k });
+    p.box(x + 14, y + 14, 44, 7, 3.5, { color: p.inks.accent, alpha: k });
+    if (i === 0)
+      for (let b = 0; b < 9; b++) {
+        const up =
+          (22 + 52 * chance(b * 7 + 3) + bob(t + b, 5, 2.2)) * during(at, 0.7 + b * 0.06, 1.4 + b * 0.06);
+        p.box(x + 16 + b * 23, y + th - 16 - up, 14, up, 4, { alpha: 0.7 * k });
+      }
+    else if (i === 3)
+      p.arc(x + tw / 2, y + 82, 32, -1.57, -1.57 + TAU * 0.72 * during(at, 0.9, 2), 6, { alpha: k });
+    else p.words(x + 14, y + 38, tw - 28, tall === 2 ? 9 : 4, { alpha: 0.7 * k, seed: i + 2 });
+  });
+};
+
 const apps: Draw = (p, t) => {
   const at = loop(t, 5);
   for (let i = 0; i < 12; i++) {
@@ -1325,6 +1360,7 @@ export const DRAW: Record<Scene, Draw> = {
   calendar,
   tasks,
   table,
+  pages,
   reminder,
   memory,
   talks,
@@ -1360,6 +1396,7 @@ export const STILL: Record<Scene, number> = {
   send: 1.7,
   calendar: 3,
   tasks: 3.4,
+  pages: 4.2,
   table: 4.4,
   reminder: 2.9,
   memory: 1.2,

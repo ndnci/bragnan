@@ -271,7 +271,8 @@ test("presence screen: sphere, status, composer, guide", async () => {
   // Only what is useful: no logo, slogan, idle status, theme, guide or settings buttons.
   await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
   await expect(page.getByText(/Here when you need me|Your intelligence|Not another chatbot/)).toHaveCount(0);
-  await expect(page.locator("header").getByRole("button")).toHaveCount(3);
+  // Search, the pages, notifications and the account.
+  await expect(page.locator("header").getByRole("button")).toHaveCount(4);
   await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
   // The tour starts once the setup assistant closes. Using the control it shows goes on.
   await expect(page.getByRole("dialog", { name: "This is Bragnan" })).toBeVisible();
@@ -356,9 +357,13 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   await page.mouse.click(30, 300);
   await expect(orb).toHaveAttribute("aria-expanded", "false");
 
-  // The menu of the avatar has the same places, in the same order, then signing out.
+  // The menu of the avatar has the pages, the same places in the same order, then signing out.
   await page.getByRole("button", { name: /^Account menu for / }).click();
-  await expect(page.getByRole("menuitem")).toHaveText([...(places as string[]), "Sign out of this device"]);
+  await expect(page.getByRole("menuitem")).toHaveText([
+    "Your pages",
+    ...(places as string[]),
+    "Sign out of this device",
+  ]);
   await page.keyboard.press("Escape");
 });
 

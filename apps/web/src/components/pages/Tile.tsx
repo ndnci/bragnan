@@ -1,0 +1,190 @@
+"use client";
+
+import { UnstyledButton } from "@mantine/core";
+import { IconArrowUpRight, IconGripVertical } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { createElement, type DOMAttributes, type ReactNode } from "react";
+import { configOf, isTileKind } from "@bragnan/client/pages";
+import type { PageTile } from "@/lib/pages";
+import type { Route } from "@/lib/routes";
+import { panelOfSection } from "@/lib/settingsTabs";
+import { useUi } from "@/lib/store";
+import { AnswerValues } from "../answer/context";
+import { Markdown } from "../Markdown";
+import { iconOf } from "./meta";
+import { AskTile } from "./AskTile";
+import { AgendaTile, AppTile, AutomationsTile, ClockTile, InboxTile, TasksTile } from "./tiles";
+import { TableTile } from "./TableTile";
+import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
+import {
+  BankTile,
+  BirthdaysTile,
+  FilesTile,
+  GoalsTile,
+  HealthTile,
+  MailTile,
+  MonthTile,
+  RemindersTile,
+  RequestsTile,
+  SpendingTile,
+} from "./things";
+
+const section = (id: string): Route => ({ panel: panelOfSection(id), section: id });
+
+/** The screen a widget is a part of. */
+function placeOf(tile: PageTile): Route | null {
+  const config = configOf(tile.config);
+  switch (tile.kind) {
+    case "answer":
+      return config.run_id ? { panel: null, request: config.run_id } : null;
+    case "table":
+      return config.table_id ? { panel: "tables", table: config.table_id, view: config.view_id } : null;
+    case "app":
+      return config.app ? { panel: "apps", app: config.app, open: true } : null;
+    case "agenda":
+      return { panel: "calendar" };
+    case "tasks":
+      return { panel: "tasks" };
+    case "inbox":
+      return { panel: null, inbox: true };
+    case "automations":
+      return { panel: "automations" };
+    case "requests":
+      return { panel: "requests" };
+    case "files":
+      return { panel: "files" };
+    case "image":
+      return config.file_id ? { panel: "files", file: config.file_id } : null;
+    case "goals":
+      return { panel: "tasks", view: "goals" };
+    case "month":
+      return { panel: "calendar" };
+    case "reminders":
+      return { panel: null, inbox: true };
+    case "birthdays":
+      return { panel: "memory", tab: "people" };
+    case "spending":
+      return section("budgets");
+    case "health":
+      return section("healthData");
+    case "bank":
+      return section("bank");
+    default:
+      return null;
+  }
+}
+
+/** Those that say what they are by themselves have no title, unless the person gave one. */
+const BARE = ["note", "clock", "ask", "timer", "image", "month"];
+
+export function TileHead({
+  tile,
+  name,
+  arranging,
+  handlers,
+  children,
+}: {
+  tile: PageTile;
+  name: string;
+  arranging: boolean;
+  /** What moves it, held by its title. */
+  handlers?: DOMAttributes<HTMLElement>;
+  children?: ReactNode;
+}) {
+  const t = useTranslations("pages.tile");
+  const go = useUi((s) => s.go);
+  const place = placeOf(tile);
+  if (!arranging && !tile.title && BARE.includes(tile.kind)) return <div className="h-2.5 flex-none" />;
+  return (
+    <div className="page-tile-head" data-move={handlers ? "" : undefined} {...handlers}>
+      {handlers && <IconGripVertical size={16} className="-ms-1.5 shrink-0 text-muted" aria-hidden="true" />}
+      {createElement(iconOf(tile.kind), {
+        size: 16,
+        stroke: 1.7,
+        className: "shrink-0 text-accent",
+        "aria-hidden": true,
+      })}
+      <h2 className="m-0 min-w-0 flex-1 truncate text-[13.5px] font-medium" dir="auto">
+        {name}
+      </h2>
+      {children}
+      {!arranging && place && (
+        <UnstyledButton
+          className="grid size-7 shrink-0 place-items-center rounded-lg text-muted hover:text-accent"
+          aria-label={t("open", { name })}
+          title={t("open", { name })}
+          onClick={() => go(place)}
+        >
+          <IconArrowUpRight size={16} aria-hidden="true" />
+        </UnstyledButton>
+      )}
+    </div>
+  );
+}
+
+export function TileBody({ tile }: { tile: PageTile }) {
+  const t = useTranslations("pages");
+  const config = configOf(tile.config);
+  if (!isTileKind(tile.kind)) return <p className="m-0 text-sm text-muted">{t("kinds.unknown.about")}</p>;
+  switch (tile.kind) {
+    case "answer":
+      return (
+        // Read as it is under its request: what lives in it is read through that request (ADR-0138).
+        <AnswerValues id={config.run_id ?? ""} asking={false} written over>
+          <Markdown views source={config.text ?? ""} className="answer-text" />
+        </AnswerValues>
+      );
+    case "note":
+      return config.text ? (
+        <Markdown source={config.text} className="answer-text" />
+      ) : (
+        <p className="m-0 text-sm text-muted">{t("tile.emptyNote")}</p>
+      );
+    case "table":
+      return config.table_id ? <TableTile id={config.table_id} view={config.view_id} /> : null;
+    case "app":
+      return config.app ? <AppTile appId={config.app} /> : null;
+    case "agenda":
+      return <AgendaTile />;
+    case "tasks":
+      return <TasksTile />;
+    case "inbox":
+      return <InboxTile />;
+    case "automations":
+      return <AutomationsTile />;
+    case "clock":
+      return <ClockTile zone={config.zone} />;
+    case "ask":
+      return <AskTile id={tile.id} />;
+    case "requests":
+      return <RequestsTile />;
+    case "files":
+      return <FilesTile />;
+    case "mail":
+      return <MailTile />;
+    case "reminders":
+      return <RemindersTile />;
+    case "birthdays":
+      return <BirthdaysTile />;
+    case "goals":
+      return <GoalsTile />;
+    case "month":
+      return <MonthTile />;
+    case "weather":
+      return <WeatherTile config={config} />;
+    case "links":
+      return <LinksTile links={config.links ?? []} />;
+    case "countdown":
+      return config.day ? <CountdownTile day={config.day} /> : null;
+    case "timer":
+      return <TimerTile id={tile.id} minutes={config.minutes ?? 25} />;
+    case "image":
+      return config.file_id ? <ImageTile id={config.file_id} title={tile.title ?? null} /> : null;
+    case "spending":
+      return <SpendingTile />;
+    case "health":
+      return <HealthTile />;
+    case "bank":
+      return <BankTile />;
+  }
+}

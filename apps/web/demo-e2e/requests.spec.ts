@@ -376,6 +376,11 @@ test("at a limit it says so beside the small sphere, and leads to the ways on", 
   await expect(ways).toBeFocused();
   await expect(ways.getByRole("button", { name: "Give it more" })).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  // What the sphere says took the place of the button of the pages: they are in the menu.
+  await expect(page.getByTestId("turn")).toBeHidden();
+  await page.locator('[data-guide="avatar"]').click();
+  await page.getByRole("menuitem", { name: "Your pages" }).click();
+  await expect(page.getByTestId("turn")).toBeVisible();
 });
 
 test("at a limit, each way on says what it does", async ({ page }) => {

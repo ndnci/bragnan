@@ -58,6 +58,7 @@ impl Finding {
                 "list_automations",
                 "find_files",
                 "list_tables",
+                "list_pages",
                 "find_rows",
             ],
         }

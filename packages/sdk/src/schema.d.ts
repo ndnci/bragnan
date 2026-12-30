@@ -6165,6 +6165,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mail/unread": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listUnreadMail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mcp": {
         parameters: {
             query?: never;
@@ -8260,6 +8276,86 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPages"];
+        put?: never;
+        post: operations["createPage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPage"];
+        put?: never;
+        post?: never;
+        delete: operations["deletePage"];
+        options?: never;
+        head?: never;
+        patch: operations["updatePage"];
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["arrangePage"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/tiles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addPageTile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/tiles/{tile_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deletePageTile"];
+        options?: never;
+        head?: never;
+        patch: operations["updatePageTile"];
         trace?: never;
     };
     "/api/v1/people": {
@@ -11709,6 +11805,38 @@ export interface paths {
         put?: never;
         /** Goes out by it once, to see the address sites see. Takes up to a minute the first time with a tunnel. */
         post: operations["checkWayOut"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/weather": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getWeather"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/weather/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["findWeatherPlaces"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -20522,6 +20650,54 @@ export interface components {
             /** @description Those that come with Bragnan, then those that came in a file. */
             packs: components["schemas"]["PackView"][];
         };
+        PagePlacesRequest: {
+            /** @description Every tile of the page, none covering another. */
+            places: components["schemas"]["PageTilePlace"][];
+        };
+        PageTile: {
+            colour?: string | null;
+            /** @description What to show: `text` and `run_id` of an answer, `text` of a note, `table_id` and `view_id`, `app`, `zone`. */
+            config: Record<string, never>;
+            /** Format: int32 */
+            h: number;
+            /** Format: uuid */
+            id: string;
+            /** @description One of `contracts/page-tiles.json`. */
+            kind: string;
+            /** @description What the person called it; without it, the name of what it shows. */
+            title?: string | null;
+            /** Format: int32 */
+            w: number;
+            /**
+             * Format: int32
+             * @description Its first column and row, from zero, then how many of each it takes.
+             */
+            x: number;
+            /** Format: int32 */
+            y: number;
+        };
+        /** @description Where a tile goes. */
+        PageTilePlace: {
+            /** Format: int32 */
+            h: number;
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            w: number;
+            /** Format: int32 */
+            x: number;
+            /** Format: int32 */
+            y: number;
+        };
+        PageTileRequest: {
+            /** @description An empty one takes it off. */
+            colour?: string | null;
+            config?: Record<string, never> | null;
+            /** @description Of a new one; it never changes. */
+            kind?: string | null;
+            /** @description An empty one takes it off. */
+            title?: string | null;
+        };
         PairedDevice: {
             /** Format: date-time */
             expires_at: string;
@@ -20589,6 +20765,33 @@ export interface components {
              * @description Next birthday (today included); `None` without day and month.
              */
             next_birthday?: string | null;
+        };
+        PersonPage: {
+            colour?: string | null;
+            icon?: string | null;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            tiles: components["schemas"]["PageTile"][];
+            /** Format: date-time */
+            updated_at: string;
+        };
+        /** @description What a page is called and looks like; what is left out stays as it is. */
+        PersonPageRequest: {
+            /**
+             * Format: uuid
+             * @description Comes just before this page; `null` and absent are the same: nothing moves.
+             */
+            before?: string | null;
+            /** @description One of the colours of the interface; an empty one takes it off. */
+            colour?: string | null;
+            /** @description The name of an icon; an empty one takes it off. */
+            icon?: string | null;
+            /** @description Goes after all the others. */
+            last?: boolean;
+            name?: string | null;
+            /** @description What a new page begins with: one of `starts` of `contracts/page-tiles.json`. Without it, nothing. */
+            start?: string | null;
         };
         PersonRequest: {
             birthday?: components["schemas"]["BirthdayDto"] | null;
@@ -24725,6 +24928,25 @@ export interface components {
             /** Format: int64 */
             recovery_codes_left: number;
         };
+        UnreadMail: {
+            /** @description How many accounts were looked at. */
+            accounts: number;
+            /** @description The accounts whose inbox could not be read. */
+            failed: string[];
+            /** @description The newest first, from every account. */
+            messages: components["schemas"]["UnreadMessage"][];
+        };
+        /** @description An email that was not read yet: who wrote and about what, never its text. */
+        UnreadMessage: {
+            /** Format: uuid */
+            account_id: string;
+            /** @description RFC 3339. */
+            date?: string | null;
+            from: string;
+            subject: string;
+            /** Format: int32 */
+            uid: number;
+        };
         /**
          * @description New credentials (a key that changed), the billing details, or both. An empty secret field
          *     keeps the saved value. Wiped after the request.
@@ -25430,6 +25652,60 @@ export interface components {
          * @enum {string}
          */
         WayOutUse: "pages" | "browser" | "searches" | "apis" | "code" | "mail" | "calendars" | "models";
+        Weather: {
+            /**
+             * Format: int32
+             * @description The code of the World Meteorological Organization.
+             */
+            code?: number | null;
+            /** @description Whether the sun is up there. */
+            daylight: boolean;
+            /** @description Today first. */
+            days: components["schemas"]["WeatherDay"][];
+            /** Format: double */
+            feels_like?: number | null;
+            /**
+             * Format: double
+             * @description Now, in degrees Celsius.
+             */
+            temperature: number;
+            /**
+             * Format: double
+             * @description In kilometres an hour.
+             */
+            wind?: number | null;
+        };
+        WeatherDay: {
+            /**
+             * Format: int32
+             * @description The code of the World Meteorological Organization.
+             */
+            code?: number | null;
+            /** @description `2027-07-14`, where the place is. */
+            day: string;
+            /** Format: double */
+            high?: number | null;
+            /**
+             * Format: double
+             * @description In degrees Celsius.
+             */
+            low?: number | null;
+            /**
+             * Format: int32
+             * @description The chance of rain or snow, in percent.
+             */
+            rain?: number | null;
+        };
+        WeatherPlace: {
+            country?: string | null;
+            /** Format: double */
+            lat: number;
+            /** Format: double */
+            lon: number;
+            name: string;
+            /** @description The region it is in, when it has one. */
+            region?: string | null;
+        };
         WebhookAccepted: {
             accepted: boolean;
         };
@@ -37671,6 +37947,8 @@ export interface operations {
                 favorites?: boolean;
                 /** @description The trash instead of live files. */
                 trash?: boolean;
+                /** @description The last ones added or changed, across the workspace, newest first. */
+                recent?: boolean;
             };
             header?: never;
             path?: never;
@@ -41444,6 +41722,34 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listUnreadMail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Of the inbox of each account; nothing is marked read */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnreadMail"];
+                };
+            };
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -46419,6 +46725,389 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Of an answer or a note, only the first words */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonPageRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deletePage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updatePage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonPageRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    arrangePage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PagePlacesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description A tile was added or removed meanwhile */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addPageTile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageTileRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deletePageTile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                tile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updatePageTile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                tile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageTileRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -55480,6 +56169,101 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getWeather: {
+        parameters: {
+            query: {
+                lat: number;
+                lon: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Read at most twice an hour for a place */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Weather"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    findWeatherPlaces: {
+        parameters: {
+            query: {
+                /** @description The beginning of its name. */
+                q: string;
+                /** @description The language the names are wanted in. */
+                language?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeatherPlace"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
