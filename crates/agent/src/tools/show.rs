@@ -118,6 +118,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.chatApps", "this server's Telegram bot, WhatsApp number and phone notifications"),
     ("section.retention", "file sizes, space per person, trash, how long a sign-in lasts, request limit"),
     ("section.sharedWaysOut", "the ways out of everyone: a VPN or a proxy, for sites that refuse this server"),
+    ("section.terminal", "a terminal of the server, which administrators open with a code"),
     ("section.network", "servers of the private network that may be reached, app catalogs, trusted publishers"),
 ];
 

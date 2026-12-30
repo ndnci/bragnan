@@ -169,6 +169,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | A card with a limit for a payment, that the person approves ([Virtual cards](../guide/virtual-cards.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_VIRTUAL_CARDS` |
 | Signing in with the account of a company or a school ([Single sign-on](single-sign-on.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_SINGLE_SIGN_ON` |
 | Roles made by the administrators ([Roles](../guide/roles.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_CUSTOM_ROLES` |
+| A terminal of the server in Administration ([Terminal of the server](server-terminal.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_SERVER_TERMINAL` |
 | Asking the phones of people for a place, a contact or calendar events ([The phone app](mobile.md#what-your-assistant-can-ask-your-phone)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_YOUR_PHONE` |
 | Bragnan on the home screen of phones and on an Apple Watch ([The phone app](mobile.md#on-the-home-screen-and-on-a-watch)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_PHONE_WIDGETS` |
 | A message to administrators, once a week, about what is new in the [security check](health.md#security) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_SECURITY_CHECK` |

@@ -4296,6 +4296,37 @@ export function useSetAntivirus() {
   });
 }
 
+// ---- A terminal of the server (ADR-0263)
+
+export type ServerTerminal = Schemas["ServerTerminal"];
+
+/** Whether a terminal can be opened here. What allows it is done on the server: the person asks again. */
+export function useServerTerminal() {
+  return useQuery({
+    queryKey: ["server", "terminal"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/terminal")),
+    refetchOnWindowFocus: true,
+  });
+}
+
+export function useOpenServerTerminal() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["OpenServerTerminal"]) => unwrap(api.POST("/api/v1/admin/terminal", { body })),
+    // Too many wrong codes, or forbidden meanwhile: the screen says so.
+    onError: () => qc.invalidateQueries({ queryKey: ["server", "terminal"] }),
+  });
+}
+
+export const typeInServerTerminal = (id: string, text: string) =>
+  unwrap(api.POST("/api/v1/admin/terminal/{id}/typed", { params: { path: { id } }, body: { text } }));
+
+export const resizeServerTerminal = (id: string, size: Schemas["ServerTerminalSize"]) =>
+  unwrap(api.POST("/api/v1/admin/terminal/{id}/size", { params: { path: { id } }, body: size }));
+
+export const closeServerTerminal = (id: string) =>
+  unwrap(api.DELETE("/api/v1/admin/terminal/{id}", { params: { path: { id } } }));
+
 // ---- Models that run on this server (ADR-0087)
 
 export type LocalModelsView = Schemas["LocalModelsView"];

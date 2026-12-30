@@ -129,8 +129,8 @@ usage() {
 Usage: install.sh [command] [options]
 
 Commands: check, install (the default), update, restart, backup, restore FILE,
-component add|remove NAME, memory NAME MB|default, main-domain NAME, way-in [NAME|off], work pause|resume, status,
-setup-link, uninstall,
+component add|remove NAME, memory NAME MB|default, main-domain NAME, way-in [NAME|off],
+terminal on|off, work pause|resume, status, setup-link, uninstall,
 host --sandbox, machine, machine remove, help.
 
 work pause, before you restart this server yourself: what is under way finishes and nothing else
@@ -173,6 +173,12 @@ Without a name it says how people reach Bragnan now; way-in off goes back.
   --key-file FILE       the key Tailscale gives, or the token of the Cloudflare tunnel, in a file.
                         With a terminal it is asked for; Tailscale also signs in with a link
 A first install asks too, or takes --way-in tailscale (or cloudflare) with the same options.
+
+terminal on lets administrators open a terminal of this server in Bragnan (Administration, Terminal),
+on a computer or a phone. It shows a QR code for an authenticator app, whose code each terminal
+asks for: Bragnan never has that key, and cannot run this command by itself. Run it again for
+another key: the one before opens nothing any more. terminal off closes those that are open and
+forgets the key (docs/operations/server-terminal.md).
 
 Where and how it runs
   --dir DIR             install directory (default /opt/bragnan as root, ~/bragnan otherwise;
@@ -321,7 +327,7 @@ INSTALL_DEPS=0 ENGINE=docker ENGINE_ASKED="" FOLDER_FILE="" FOLDER_SHA="" ADMIN_
 DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 TIDY=0 WITH_VERSION=0 YES=0 DRY=0 RESTORE_FILE=""
-SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MEMORY_OF="" MEMORY_MB="" MAIN_DOMAIN="" WORK_ACTION=""
+SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MEMORY_OF="" MEMORY_MB="" MAIN_DOMAIN="" WORK_ACTION="" TERMINAL_ACTION=""
 MACHINE_ACTION="" MACHINE_NAME="" MACHINE_ADDRESS="" NEW_CODE=0
 WAY_IN="" WAY_PUBLIC=0 WAY_KEY_FILE="" WAY_DOMAIN=""
 LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-" INSTALL_BROWSER="" INSTALL_HELPERS="" INSTALL_LAYOUT="" INSTALL_FEATURES="" INSTALL_NO_FEATURES=""
@@ -393,6 +399,7 @@ outside_agents|off||sensitive|Agents outside Bragnan|People add agents that run 
 virtual_cards|off||sensitive|Virtual cards|Bragnan makes a card with a limit for one payment, that the person approves
 single_sign_on|off|||Single sign-on|People sign in with the account of their company or school
 custom_roles|off|||Roles of your own|Roles besides the six that come with Bragnan, with the rights you choose
+server_terminal|off||sensitive|Terminal of the server|Administrators open a terminal of this server in the app, with a code from their authenticator app; install.sh terminal on allows it first
 your_phone|on|||Asking people's phones|Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not
 phone_widgets|on|||Phone widgets and watch|Ask Bragnan from the home screen of a phone, and see what waits and the tasks of the day; on an Apple Watch, ask by voice
 security_check|on|||Weekly security check|Once a week, administrators are told of what is new in how the instance is set up and could let somebody in; Health has the checks at any time
@@ -599,6 +606,13 @@ while [ $# -gt 0 ]; do
       CMD=work
       WORK_ACTION="${2:-}"
       case "$WORK_ACTION" in pause | resume) ;; *) die "work pause, or work resume" ;; esac
+      shift
+      ;;
+    terminal)
+      [ -z "$CMD" ] || die "one command at a time"
+      CMD=terminal
+      TERMINAL_ACTION="${2:-}"
+      case "$TERMINAL_ACTION" in on | off) ;; *) die "terminal on, or terminal off" ;; esac
       shift
       ;;
     machine)
@@ -3273,6 +3287,32 @@ cmd_work() {
   QUIET=0
 }
 
+# Terminals of this server in Bragnan (ADR-0263). The key is made and kept by the manager.
+cmd_terminal() {
+  need_installed
+  # What an administrator's account can start runs this script from there: it must not be able to do this.
+  [ -z "${BRAGNAN_MANAGER_DIR:-}" ] || die "run this command on the server itself"
+  has_profile manager || die "terminals are opened by the manager, which this install does not have: $DIR/install.sh install --manager"
+  if [ "$DRY" = 1 ]; then
+    run docker compose exec manager bragnan-manager terminal "$TERMINAL_ACTION"
+    return
+  fi
+  [ -n "$(dc ps -q manager 2>/dev/null)" ] || die "the manager is not running; see: $(logs_words)"
+  if [ "$TERMINAL_ACTION" = off ]; then
+    dc exec -T manager bragnan-manager terminal off || die "the manager could not forget the key"
+    ok "no terminal can be opened from Bragnan any more"
+    return
+  fi
+  if [ "$(dc exec -T manager bragnan-manager terminal state 2>/dev/null)" = on ]; then
+    confirm "Terminals are allowed already. Make another key? The one in your authenticator app opens nothing any more." ||
+      die "nothing was changed"
+  fi
+  step "Terminals of this server, from Bragnan"
+  info "Scan this with an authenticator app, on a phone that stays with you:"
+  dc exec -T manager bragnan-manager terminal on || die "the manager could not make a key (is it older than this script? $DIR/install.sh update)"
+  ok "open one in Administration, Terminal, once \"Terminal of the server\" is on in Features"
+}
+
 cmd_restart() {
   need_installed
   step "Restarting $(project)"
@@ -4590,6 +4630,7 @@ case "$CMD" in
   memory) cmd_memory ;;
   main-domain) cmd_main_domain ;;
   way-in) cmd_way_in ;;
+  terminal) cmd_terminal ;;
   status) cmd_status ;;
   setup-link) need_installed; setup_link ;;
   uninstall) cmd_uninstall ;;

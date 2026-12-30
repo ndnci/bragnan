@@ -271,6 +271,10 @@ done
 check "the memory of a service is one variable" grep -q "would set:.*BRAGNAN_WORKER_MEMORY=1536m" "$log"
 "$dir/install.sh" memory worker default --dry-run --yes >"$log" 2>&1
 check "a service that has its own default already changes nothing" grep -q "nothing to change" "$log"
+for bad in "" "maybe" "on off"; do
+  # shellcheck disable=SC2086
+  check "\"terminal $bad\" is refused" bash -c "! '$dir/install.sh' terminal $bad --dry-run --yes >/dev/null 2>&1"
+done
 "$dir/install.sh" main-domain bragnan.example.org --dry-run --yes >"$log" 2>&1
 check "a new main domain says what it would set" grep -q "BRAGNAN_PUBLIC_URL=https://bragnan.example.org" "$log"
 check "and a dry run changes nothing there either" test "$(sha256sum <"$dir/.env")" = "$env_before"
@@ -337,6 +341,36 @@ manager_api -X POST -d '{"kind":"backup"}' /v1/jobs >/dev/null
 check "the backup job finished" test "$(job_state)" = "done"
 check "it is recorded for Health" test "$(psql "SELECT count(*) FROM backup_runs WHERE ok")" -ge 1
 check "the manager's backup sits with the others" test -n "$(find "$dir/backups" -name "bragnan-*.tar*" ! -name "*.sha256")"
+
+step "a terminal of the server"
+code() { # the one of the authenticator app, now, for the key that was shown
+  python3 - "$1" <<'CODE'
+import base64, hashlib, hmac, struct, sys, time
+key = base64.b32decode(sys.argv[1])
+mac = hmac.new(key, struct.pack(">Q", int(time.time()) // 30), hashlib.sha1).digest()
+at = mac[-1] & 15
+print(f"{(struct.unpack('>I', mac[at:at + 4])[0] & 0x7FFFFFFF) % 10**6:06d}")
+CODE
+}
+field() { python3 -c 'import json, sys; print(json.load(sys.stdin).get(sys.argv[1], ""))' "$1"; }
+ask_terminal() { manager_api -X POST -H "Content-Type: application/json" -d "{\"owner\":\"test\",\"who\":\"test\",\"code\":\"$1\",\"cols\":80,\"rows\":24}" /v1/terminal; }
+check "none is allowed at first" test "$(manager_api /v1/terminal | field can)" = not_allowed
+check "nor opened" bash -c "! manager_api -X POST -H 'Content-Type: application/json' -d '{\"owner\":\"test\",\"who\":\"test\",\"code\":\"000000\",\"cols\":80,\"rows\":24}' /v1/terminal >/dev/null 2>&1"
+"$dir/install.sh" terminal on --yes >"$log" 2>&1
+key="$(sed -n 's/^Or type this key in the app: //p' "$log")"
+check "the installer shows the key once" test -n "$key"
+check "and it is for the manager alone" test "$(stat -c %a "$dir/manager/terminal.json")" = 600
+terminal="$(ask_terminal "$(code "$key")" | field id)"
+check "a code opens one" test -n "$terminal"
+check "that nobody else can use" bash -c "! manager_api -H 'x-bragnan-session: another' /v1/terminal/$terminal >/dev/null 2>&1"
+manager_api -X POST -H "x-bragnan-session: test" --data-binary "echo \"it is \$(hostname) \$(id -un) at \$PWD\"; exit
+" "/v1/terminal/$terminal/typed"
+shown="$(manager_api --max-time 60 -H "x-bragnan-session: test" "/v1/terminal/$terminal" | python3 -c 'import base64, sys
+print(b"".join(base64.b64decode(l[6:]) for l in sys.stdin if l.startswith("data: ") and l.strip() not in ("data: left",)).decode(errors="replace"))')" || true
+check "it is a shell of this machine, as the owner of the folder" grep -q "it is $(hostname) $(stat -c %U "$dir") at" <<<"$shown"
+check "its log is on the machine" grep -q " opened test" "$dir/manager/terminal.log"
+"$dir/install.sh" terminal off --yes >"$log" 2>&1
+check "and none is allowed any more" test "$(manager_api /v1/terminal | field can)" = not_allowed
 
 step "work under way, and restarting Bragnan"
 check "the worker that starts takes work" test "$(psql "SELECT count(*) FROM maintenance")" = 0

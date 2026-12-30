@@ -417,6 +417,14 @@ pub fn router(state: AppState) -> Router {
         .route("/admin/work", get(routes::work::list_work))
         .route("/admin/work/{source}/{id}/stop", post(routes::work::stop_work))
         .route("/admin/server/jobs", post(routes::server::start_job))
+        .route(
+            "/admin/terminal",
+            get(routes::terminal::about).post(routes::terminal::open),
+        )
+        .route("/admin/terminal/{id}", delete(routes::terminal::close))
+        .route("/admin/terminal/{id}/shown", get(routes::terminal::shown))
+        .route("/admin/terminal/{id}/typed", post(routes::terminal::typed))
+        .route("/admin/terminal/{id}/size", post(routes::terminal::resize))
         .route("/admin/server/jobs/log", get(routes::server::job_log))
         .route(
             "/admin/server/backups",

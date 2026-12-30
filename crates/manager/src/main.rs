@@ -4,12 +4,13 @@
 //!   `BRAGNAN_MANAGER_BIND` its address (default 127.0.0.1:8097); the token is read from
 //!   `manager/token` in that folder.
 //! - `bragnan-manager job ID`: one job, in a container the service starts.
+//! - `bragnan-manager terminal on|off|state`: allows terminals of the machine from Bragnan (ADR-0263), typed on the server.
 //! - `bragnan-manager native --dir DIR COMMAND`: what the installer asks of an install without containers.
 //! - `bragnan-manager check`: whether the service on the bind address answers (container health).
 
 use std::sync::Arc;
 
-use bragnan_manager::{MIN_TOKEN, install::Install, job, server};
+use bragnan_manager::{MIN_TOKEN, install::Install, job, proof::Proof, server, terminal::Terminals};
 use zeroize::Zeroizing;
 
 fn var(name: &str) -> Option<String> {
@@ -44,7 +45,10 @@ async fn serve() -> Result<(), String> {
         .await
         .map_err(|e| format!("binding {bind}: {e}"))?;
     tracing::info!(dir = %install.dir.display(), %bind, "manager ready");
+    let terminals = Terminals::new(install.clone());
+    terminals.tidy().await;
     let manager = Arc::new(server::Manager {
+        terminals: terminals.clone(),
         usage: Default::default(),
         reading_disk: Default::default(),
         install,
@@ -52,7 +56,11 @@ async fn serve() -> Result<(), String> {
         starting: tokio::sync::Mutex::new(()),
     });
     axum::serve(listener, server::router(manager))
-        .with_graceful_shutdown(shutdown())
+        .with_graceful_shutdown(async move {
+            shutdown().await;
+            // Who looks at one keeps a connection open until it ends.
+            terminals.stop().await;
+        })
         .await
         .map_err(|e| e.to_string())
 }
@@ -63,6 +71,40 @@ async fn run_job(id: Option<String>) -> Result<(), String> {
         .ok_or("usage: bragnan-manager job ID")?;
     let updates = bragnan_core::config::updates(|k| std::env::var(k).ok()).map_err(|e| e.to_string())?;
     job::run(&install()?, id, updates.as_ref()).await
+}
+
+/// Allows or forbids terminals: the one thing that Bragnan cannot ask, since it needs somebody on the server.
+fn terminal(what: Option<&str>) -> Result<(), String> {
+    let install = install()?;
+    let proof = Proof::of(&install);
+    match what {
+        Some("on") => {
+            let name = install
+                .setting("BRAGNAN_PUBLIC_URL")
+                .and_then(|u| bragnan_core::hostname::host_of(&u))
+                .unwrap_or_else(|| "server".into());
+            let link = proof.allow(&name)?;
+            let code = qrcode::QrCode::new(link.as_bytes()).map_err(|e| e.to_string())?;
+            // Light on dark, as most terminals are: an app reads both.
+            let drawn = code
+                .render::<qrcode::render::unicode::Dense1x2>()
+                .dark_color(qrcode::render::unicode::Dense1x2::Light)
+                .light_color(qrcode::render::unicode::Dense1x2::Dark)
+                .build();
+            let key = link
+                .split_once("secret=")
+                .and_then(|(_, k)| k.split('&').next())
+                .unwrap_or_default();
+            println!("{drawn}\n\nOr type this key in the app: {key}");
+            Ok(())
+        }
+        Some("off") => proof.forbid(),
+        Some("state") => {
+            println!("{}", if proof.allowed() { "on" } else { "off" });
+            Ok(())
+        }
+        _ => Err("usage: bragnan-manager terminal on|off|state".into()),
+    }
 }
 
 /// Ctrl-C or SIGTERM (what `docker stop` sends).
@@ -107,6 +149,13 @@ async fn main() {
     let command = args.next();
     if command.as_deref() == Some("check") {
         std::process::exit(i32::from(!check().await));
+    }
+    if command.as_deref() == Some("terminal") {
+        if let Err(e) = terminal(args.next().as_deref()) {
+            eprintln!("{e}");
+            std::process::exit(1);
+        }
+        return;
     }
     #[cfg(target_os = "linux")]
     if command.as_deref() == Some("native") {

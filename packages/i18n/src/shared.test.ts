@@ -50,6 +50,7 @@ interface Web {
   memberBackups: Texts;
   blocks: Texts;
   waysOut: Texts;
+  serverTerminal: Texts;
   healthData: Texts & { days: Texts };
   files: Texts & { linked: Texts; comments: Texts };
   menu: { items: { tables: { label: string } } };
@@ -91,6 +92,7 @@ interface Web {
     homeLayout: Texts;
     fileComment: Texts;
     schedules: Texts;
+    serverTerminal: Texts;
   };
   agentImports: Texts &
     Record<"preview" | "folder" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
@@ -337,6 +339,13 @@ function shared() {
               sureTitle: web.confirms.fileComment.title,
               sureWhat: web.confirms.fileComment.what,
               sureDo: web.confirms.fileComment.do,
+            },
+            serverTerminal: {
+              ...only(
+                web.serverTerminal,
+                "title intro off no_manager silent rootless allow code codeAbout wrong wait waitLater tooMany open again rules screen close notSent keys ended",
+              ),
+              sure: only(web.confirms.serverTerminal, "title what"),
             },
             waysOut: {
               // The empty screen, the notes for administrators and the marks explained by a pointer are the web's.

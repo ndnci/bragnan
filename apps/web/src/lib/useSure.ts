@@ -25,6 +25,7 @@ export const ASKED = {
   correction: true,
   planSignIn: true,
   modelService: true,
+  serverTerminal: true,
   pushDevice: true,
   passkey: true,
   invitationToMe: true,

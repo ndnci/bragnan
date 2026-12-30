@@ -159,6 +159,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("retention", "/admin/retention"),
     ("network", "/admin/network"),
     ("sharedWaysOut", "/admin/shared-ways-out"),
+    ("terminal", "/admin/terminal"),
     ("updates", "/admin/updates"),
 ];
 

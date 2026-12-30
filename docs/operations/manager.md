@@ -67,6 +67,9 @@ that opens a window following the job: checking the files, backing up, downloadi
 Every action asks for your password again, unless you signed in less than ten minutes ago;
 restarting the server and restoring a backup ask for it every time. Each one is recorded in the audit log.
 
+**Administration → Terminal** opens a shell of the server. The manager starts it, and only with a code that it checks
+itself, once somebody allowed it on the server: see [Terminal of the server](server-terminal.md).
+
 ## What an update does
 
 1. Reads the release list again and checks its signature. The version must be in it.
@@ -89,6 +92,7 @@ The manager holds the engine's socket, so whoever controls it controls the machi
 
 - it listens only on the internal network, where only the API reaches it;
 - the API calls it with a token of its own (`secrets/manager.token`), which the installer writes;
+- it opens a [terminal](server-terminal.md) only with a code whose key the API does not have;
 - the assistant has no tool that reaches it, and its actions are never offered to apps;
 - it checks every version against the signed list itself, so a compromised API cannot make it
   install something else.

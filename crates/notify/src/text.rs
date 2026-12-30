@@ -75,6 +75,9 @@ pub struct Texts {
     /// `{domain}`: something still calls a former main domain (ADR-0265).
     pub domain_former_title: &'static str,
     pub domain_former_body: &'static str,
+    /// `{person}` opened a terminal of the server (ADR-0263).
+    pub terminal_title: &'static str,
+    pub terminal_body: &'static str,
     /// `{model}`, `{date}`: a model someone chose is about to end (ADR-0168), then `{provider}`.
     pub model_ending_title: &'static str,
     pub model_ending_body: &'static str,

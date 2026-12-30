@@ -413,7 +413,8 @@
       "home": "Home screen",
       "offered": "Features",
       "overview": "Overview",
-      "directory": "Company directory"
+      "directory": "Company directory",
+      "terminal": "Terminal"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -15169,6 +15170,12 @@
         "about": "A page somebody arranged gets an address that anyone can open without an account, behind a password if its owner wants one, and until the day they choose. Visitors see the words, tables, pictures, clocks and links on it, never what the person has, such as emails or tasks. It needs a role that may share by link. Showing a page to people of this Bragnan does not need it.",
         "value_on": "On: people whose role allows it can put their pages on the web",
         "value_off": "Off: no page is put on the web, and the addresses given already open nothing"
+      },
+      "feature_server_terminal": {
+        "name": "Terminal of the server",
+        "about": "Administrators open a terminal of this server in Administration, on a computer or a phone, to repair something without leaving Bragnan. Somebody allows it once on the server itself, then every terminal asks for a code from their authenticator app. Bragnan’s assistant never has access to it.",
+        "value_on": "On: administrators of the server may open one",
+        "value_off": "Off: nobody can open one"
       }
     },
     "amounts": {
@@ -15612,7 +15619,8 @@
       "not_offered": "The code sandbox of this server does not offer it yet.",
       "server": "Whoever runs this server decides it.",
       "role": "Your role does not let you change it.",
-      "in_use": "Something uses it now, and would stop working. Remove it on its own screen first, then turn this off."
+      "in_use": "Something uses it now, and would stop working. Remove it on its own screen first, then turn this off.",
+      "no_manager": "It needs the manager, which this server does not have yet: Administration, Server says how to add it."
     },
     "voice": {
       "name": "Speech on this server",
@@ -16850,6 +16858,11 @@
       "title": "Take the page off {name}?",
       "what": "The page stays on the web at its other address, and this domain sends its visitors to the main domain again. Links people were given to this domain no longer open the page.",
       "do": "Take it off this domain"
+    },
+    "serverTerminal": {
+      "title": "Close the terminal?",
+      "what": "A command that still runs in it is stopped, and what is on screen is not kept.",
+      "do": "Close"
     }
   },
   "brief": {
@@ -17270,7 +17283,12 @@
       "update": "Visitors see the page as it is now, at the same address.",
       "keep": "Keeps these choices. The address stays the same."
     },
-    "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price."
+    "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
+    "serverTerminal": {
+      "again": "Asks the server again whether the command was run there.",
+      "open": "Starts a session on the server, with everything the owner of the Bragnan folder may do there. Every administrator of the server is told.",
+      "close": "Ends the session. A command that still runs in it is stopped."
+    }
   },
   "asGoal": {
     "title": "Goal",
@@ -17849,5 +17867,53 @@
       "gone": "The picture of this page is no longer shown, because its file was deleted. If the file is still in the trash, put it back, or choose another picture.",
       "another": "Choose another picture"
     }
+  },
+  "serverTerminal": {
+    "title": "Terminal of the server",
+    "intro": "Commands typed here run on the server itself, outside Bragnan. The assistant cannot open this terminal, type in it or read it.",
+    "off": "The terminal is turned off. An administrator turns it on in Features.",
+    "no_manager": "The terminal is opened by the manager, which this server does not have. To add it, run this command on the server:",
+    "silent": "The manager does not answer, or comes from an older version of Bragnan. This command, on the server, says what runs:",
+    "rootless": "The container engine of this server runs without administrator rights, so it has no access to the server itself. A terminal cannot be opened from here.",
+    "allow": {
+      "title": "Allow it once, on the server",
+      "why": "A terminal can do anything on the server. So Bragnan cannot allow it by itself, even if somebody took over an administrator’s account: it takes one command, typed on the server by somebody who already has access to it.",
+      "run": "Connect to the server the way you usually do, and run this command:",
+      "scan": "It shows a QR code. Scan it with an authenticator app (Google Authenticator, Aegis, 1Password…). The app then gives a new code every 30 seconds.",
+      "again": "I ran it",
+      "notYet": "The server has not allowed it yet."
+    },
+    "code": "Code from your authenticator app",
+    "codeAbout": "The line of this server in the app, not the one you sign in to Bragnan with.",
+    "wrong": "This code is not the right one, or was already used. Wait for the next one.",
+    "wait": "Too many wrong codes. You can try again in {minutes, plural, one {# minute} other {# minutes}}.",
+    "waitLater": "Too many wrong codes. Try again later.",
+    "tooMany": "{$terminalsAtOnce} terminals are already open on this server. Close one first.",
+    "open": "Open a terminal",
+    "rules": "It closes by itself after {$terminalIdleMinutes} minutes without typing, {$terminalUnseenSeconds} seconds after you leave this screen, and after {$terminalLongestHours} hours at most. Every administrator of the server is told that it was opened, and the audit log keeps when and by whom, never what was typed.",
+    "screen": "Terminal of the server",
+    "close": "Close",
+    "larger": "Larger",
+    "smaller": "Smaller",
+    "notSent": "What you just typed did not reach the server. Look at the screen before you type it again.",
+    "keys": {
+      "label": "Keys a phone does not have",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Up",
+      "down": "Down",
+      "left": "Left",
+      "right": "Right"
+    },
+    "ended": {
+      "left": "The session on the server is over.",
+      "closed": "The terminal was closed.",
+      "idle": "The terminal closed by itself: nothing was typed for {$terminalIdleMinutes} minutes.",
+      "unseen": "The terminal closed by itself: nobody was looking at it any more.",
+      "too_long": "The terminal closed by itself: it was open for {$terminalLongestHours} hours.",
+      "stopped": "The manager of this server stopped or was updated, and closed the terminal."
+    },
+    "again": "Open another terminal"
   }
 }

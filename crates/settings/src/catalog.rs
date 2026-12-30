@@ -1070,6 +1070,10 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_CUSTOM_ROLES", "off")],
     ),
     feature(
+        "feature_server_terminal",
+        &[switch("BRAGNAN_FEATURE_SERVER_TERMINAL", "off")],
+    ),
+    feature(
         "feature_your_phone",
         &[switch("BRAGNAN_FEATURE_YOUR_PHONE", "on")],
     ),

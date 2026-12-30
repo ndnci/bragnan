@@ -126,6 +126,7 @@ export const OPTION_CARDS = {
     "feature_virtual_cards",
     "feature_single_sign_on",
     "feature_custom_roles",
+    "feature_server_terminal",
     "feature_your_phone",
     "feature_phone_widgets",
     "feature_security_check",

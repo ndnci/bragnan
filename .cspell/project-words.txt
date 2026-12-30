@@ -1218,7 +1218,9 @@ Tunables
 userdel
 Ottosson
 generationtime
+cgroupns
 getextrema
 getpixel
 issuecomment
 tobytes
+userns

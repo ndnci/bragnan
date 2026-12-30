@@ -50,6 +50,16 @@ export async function proxy(request: NextRequest) {
     );
     return response;
   }
+  // The page on which the phone app draws a terminal of the server (ADR-0263): the app gives it everything, and it
+  // may reach nothing. xterm.js writes the styles of its lines.
+  if (request.nextUrl.pathname === "/terminal/phone.html") {
+    const response = NextResponse.next();
+    response.headers.set(
+      "content-security-policy",
+      "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    );
+    return response;
+  }
   const nonce = btoa(crypto.randomUUID());
   const dev = process.env.NODE_ENV === "development";
   const csp = [

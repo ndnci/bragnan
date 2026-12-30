@@ -35,6 +35,7 @@ export const menu = (adrs: Item[]): Item[] => [
       page("Without containers", "/operations/without-containers"),
       page("Updates", "/operations/updates"),
       page("The manager", "/operations/manager"),
+      page("Terminal of the server", "/operations/server-terminal"),
       page("Domains", "/operations/domains"),
       page("A way in without an open port", "/operations/way-in"),
     ],

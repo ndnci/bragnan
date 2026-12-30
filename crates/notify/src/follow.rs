@@ -56,6 +56,7 @@ pub const KINDS: &[(&str, Follow)] = &[
     ("instance.setting_settled", Follow::Opened),
     ("instance.slow_request", Follow::Opened),
     ("instance.strain", Follow::Opened),
+    ("instance.terminal", Follow::Opened),
     ("instance.update", Follow::Opened),
     ("memory.found", Follow::Opened),
     ("memory.tidy", Follow::Opened),

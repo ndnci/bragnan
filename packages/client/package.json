@@ -26,6 +26,7 @@
     "./plot": "./src/plot.ts",
     "./scene": "./src/scene.ts",
     "./screens": "./src/screens.ts",
+    "./serverTerminal": "./src/serverTerminal.ts",
     "./table": "./src/table.ts",
     "./stages": "./src/stages.ts",
     "./scan": "./src/scan.ts",

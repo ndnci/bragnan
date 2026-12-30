@@ -17,9 +17,11 @@ pub mod job;
 pub mod memory;
 pub mod native;
 pub use memory::{Service, ServiceMemory};
+pub mod proof;
 pub mod server;
 #[cfg(target_os = "linux")]
 pub mod services;
+pub mod terminal;
 pub mod usage;
 pub use usage::Use;
 

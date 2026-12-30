@@ -102,7 +102,7 @@ async fn save(install: &Install, job: &Job) -> Result<(), String> {
 }
 
 /// This service's own container, as the engine describes it.
-async fn own_container() -> Result<serde_json::Value, String> {
+pub(crate) async fn own_container() -> Result<serde_json::Value, String> {
     let id = bragnan_core::own_container::id().ok_or("the manager does not run in a container")?;
     let found: Vec<serde_json::Value> = serde_json::from_str(&docker(&["inspect", &id]).await?)
         .map_err(|_| "unexpected answer from the container engine")?;
