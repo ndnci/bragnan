@@ -1274,6 +1274,24 @@
       "label": "Hologram boven de bol",
       "help": "Terwijl Bragnan werkt, projecteert de bol wat het doet: zoeken, schrijven, verzenden… Jouw apparaat tekent het, niet de server."
     },
+    "accent": {
+      "label": "Kleur",
+      "about": "Knoppen, links en de bol, in browsers, op je telefoon en op je computer. Wat gedaan is, aandacht nodig heeft of mislukt is, houdt zijn eigen kleuren.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Blauw",
+        "sky": "Hemelsblauw",
+        "teal": "Blauwgroen",
+        "green": "Groen",
+        "amber": "Amber",
+        "orange": "Oranje",
+        "red": "Rood",
+        "pink": "Roze",
+        "grey": "Grijs"
+      },
+      "ofInstance": "Standaard hier",
+      "follow": "Terug naar de standaard hier ({name})"
+    },
     "layout": {
       "label": "Indeling van het startscherm",
       "about": "Alleen het startscherm verandert, overal waar je bent ingelogd: in browsers en in de telefoon-app.",
@@ -14430,6 +14448,20 @@
         "value_classic": "Klassiek: je verzoeken in een kolom die inklapt, het gesprek als een draad in het midden, het berichtvenster eronder. Geen bol.",
         "value_workbench": "Werkbank: je verzoeken, dan het gesprek in korte bubbels. Aan de rechterkant wat Bragnan nu doet, en onder een lijn het volledige antwoord.",
         "value_focus": "Lezen: één groot antwoord en niets anders. Je verzoeken zitten achter een knop boven het berichtvenster."
+      },
+      "instance_accent": {
+        "name": "Kleur van de interface",
+        "about": "De kleur van knoppen, links en de bol, voor wie geen kleur koos. Het is ook die van de pagina om in te loggen.",
+        "value_violet": "Violet",
+        "value_blue": "Blauw",
+        "value_sky": "Hemelsblauw",
+        "value_teal": "Blauwgroen",
+        "value_green": "Groen",
+        "value_amber": "Amber",
+        "value_orange": "Oranje",
+        "value_red": "Rood",
+        "value_pink": "Roze",
+        "value_grey": "Grijs"
       },
       "feature_morning_brief": {
         "name": "Ochtendbriefing",

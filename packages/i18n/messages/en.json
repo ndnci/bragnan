@@ -1274,6 +1274,24 @@
       "label": "Hologram above the sphere",
       "help": "While Bragnan works, the sphere projects what it is doing: searching, writing, sending… Your device draws it, not the server."
     },
+    "accent": {
+      "label": "Colour",
+      "about": "Buttons, links and the sphere, in browsers, on your phone and on your computer. What is done, needs care or failed keeps its own colours.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Blue",
+        "sky": "Sky blue",
+        "teal": "Teal",
+        "green": "Green",
+        "amber": "Amber",
+        "orange": "Orange",
+        "red": "Red",
+        "pink": "Pink",
+        "grey": "Grey"
+      },
+      "ofInstance": "Default here",
+      "follow": "Go back to the default here ({name})"
+    },
     "layout": {
       "label": "Arrangement of the home screen",
       "about": "Only the home screen changes, everywhere you are signed in: in browsers, and in the phone app.",
@@ -14430,6 +14448,20 @@
         "value_classic": "Classic: your requests in a column that folds, the conversation as a thread in the middle, the message box under it. No sphere.",
         "value_workbench": "Workbench: your requests, then the conversation in short bubbles. On the right, what Bragnan is doing now, and under a line the whole answer.",
         "value_focus": "Reading: one large answer and nothing else. Your requests are behind a button above the message box."
+      },
+      "instance_accent": {
+        "name": "Colour of the interface",
+        "about": "The colour of buttons, links and the sphere, for who chose none. It is also the one of the page to sign in.",
+        "value_violet": "Violet",
+        "value_blue": "Blue",
+        "value_sky": "Sky blue",
+        "value_teal": "Teal",
+        "value_green": "Green",
+        "value_amber": "Amber",
+        "value_orange": "Orange",
+        "value_red": "Red",
+        "value_pink": "Pink",
+        "value_grey": "Grey"
       },
       "feature_morning_brief": {
         "name": "Morning brief",

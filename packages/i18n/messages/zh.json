@@ -1274,6 +1274,24 @@
       "label": "球体上方的全息投影",
       "help": "当Bragnan工作时，球体会投射出它正在做的事情：搜索、写作、发送……由您的设备绘制，而非服务器。"
     },
+    "accent": {
+      "label": "颜色",
+      "about": "按钮、链接和球体，在浏览器、手机和电脑上。已完成、需注意或失败的内容保留各自的颜色。",
+      "names": {
+        "violet": "紫罗兰色",
+        "blue": "蓝色",
+        "sky": "天蓝色",
+        "teal": "青绿色",
+        "green": "绿色",
+        "amber": "琥珀色",
+        "orange": "橙色",
+        "red": "红色",
+        "pink": "粉色",
+        "grey": "灰色"
+      },
+      "ofInstance": "此处默认",
+      "follow": "恢复为此处的默认颜色（{name}）"
+    },
     "layout": {
       "label": "主屏幕的布局",
       "about": "只有主屏幕会改变，无论您在哪里登录：在浏览器中，以及在手机应用中。",
@@ -14430,6 +14448,20 @@
         "value_classic": "经典：您的请求位于可折叠的列中，对话在中间逐条向下显示，消息框在其下方。无球体。",
         "value_workbench": "工作台：您的请求，接着是简短气泡形式的对话。右侧显示Bragnan当前操作，其下方是一条横线和完整回答。",
         "value_focus": "阅读：只有一个大回答，别无他物。您的请求隐藏在消息框上方的一个按钮后。"
+      },
+      "instance_accent": {
+        "name": "界面颜色",
+        "about": "按钮、链接和球体的颜色，适用于未选择颜色的用户。也是登录页面的颜色。",
+        "value_violet": "紫色",
+        "value_blue": "蓝色",
+        "value_sky": "天蓝色",
+        "value_teal": "青色",
+        "value_green": "绿色",
+        "value_amber": "琥珀色",
+        "value_orange": "橙色",
+        "value_red": "红色",
+        "value_pink": "粉色",
+        "value_grey": "灰色"
       },
       "feature_morning_brief": {
         "name": "晨间简报",

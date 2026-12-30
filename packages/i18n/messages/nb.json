@@ -1274,6 +1274,24 @@
       "label": "Hologram over sfæren",
       "help": "Mens Bragnan jobber, projiserer sfæren hva den gjør: søker, skriver, sender… Enheten din tegner det, ikke serveren."
     },
+    "accent": {
+      "label": "Farge",
+      "about": "Knapper, lenker og sfæren, i nettlesere, på telefonen og på datamaskinen. Det som er gjort, trenger tilsyn eller mislyktes, beholder sine egne farger.",
+      "names": {
+        "violet": "Fiolett",
+        "blue": "Blå",
+        "sky": "Himmelblå",
+        "teal": "Blågrønn",
+        "green": "Grønn",
+        "amber": "Ravgul",
+        "orange": "Oransje",
+        "red": "Rød",
+        "pink": "Rosa",
+        "grey": "Grå"
+      },
+      "ofInstance": "Standard her",
+      "follow": "Gå tilbake til standarden her ({name})"
+    },
     "layout": {
       "label": "Oppsett av startskjermen",
       "about": "Bare startskjermen endres, overalt hvor du er logget inn: i nettlesere og i telefonappen.",
@@ -14430,6 +14448,20 @@
         "value_classic": "Klassisk: dine forespørsler i en kolonne som brettes, samtalen som en tråd i midten, meldingsboksen under. Ingen sfære.",
         "value_workbench": "Arbeidsbenk: dine forespørsler, deretter samtalen i korte bobler. Til høyre, hva Bragnan gjør nå, og under en linje hele svaret.",
         "value_focus": "Lesing: ett stort svar og ingenting annet. Dine forespørsler er bak en knapp over meldingsboksen."
+      },
+      "instance_accent": {
+        "name": "Fargen på grensesnittet",
+        "about": "Fargen på knapper, lenker og kulen, for dem som ikke har valgt noen. Den er også fargen på innloggingssiden.",
+        "value_violet": "Fiolett",
+        "value_blue": "Blå",
+        "value_sky": "Himmelblå",
+        "value_teal": "Blågrønn",
+        "value_green": "Grønn",
+        "value_amber": "Ravgul",
+        "value_orange": "Oransje",
+        "value_red": "Rød",
+        "value_pink": "Rosa",
+        "value_grey": "Grå"
       },
       "feature_morning_brief": {
         "name": "Morgenbriefing",

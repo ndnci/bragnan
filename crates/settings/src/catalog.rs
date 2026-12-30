@@ -8,7 +8,7 @@
 
 use bragnan_core::access::Capability;
 use bragnan_core::config::AutoMode;
-use bragnan_core::{features, layouts};
+use bragnan_core::{accents, features, layouts};
 use serde::Serialize;
 
 /// The screen a setting is on.
@@ -167,7 +167,7 @@ impl Unit {
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
             | "go_on_alone" | "compaction" | "memory_by_itself" | "thinking" | "papers" | "mobile_push"
             | "sandbox_programs" | "sandbox_workshops" | "sandbox_builds" | "browser_engine"
-            | "home_layout" | "helpers_browser" => Accept::Apply,
+            | "home_layout" | "instance_accent" | "helpers_browser" => Accept::Apply,
             _ => Accept::Screen,
         }
     }
@@ -883,6 +883,12 @@ pub const UNITS: &[Unit] = &[
         "home_layout",
         Group::Features,
         &[field("value", "BRAGNAN_HOME_LAYOUT", Kind::Choice(layouts::LAYOUTS)).or(layouts::FIRST)],
+    ),
+    // The colour of the interface for who chose nothing (ADR-0258).
+    alone(
+        "instance_accent",
+        Group::Features,
+        &[field("value", "BRAGNAN_ACCENT", Kind::Choice(accents::ACCENTS)).or(accents::FIRST)],
     ),
     // The features with a switch of their own, in the order of the contract.
     feature(

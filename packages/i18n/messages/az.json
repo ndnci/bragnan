@@ -1274,6 +1274,24 @@
       "label": "Sferanın üstündəki holoqram",
       "help": "Bragnan işləyərkən, sfera nə etdiyini proyeksiya edir: axtarır, yazır, göndərir… Bunu cihazınız çəkir, server yox."
     },
+    "accent": {
+      "label": "Rəng",
+      "about": "Düymələr, keçidlər və sfera, brauzerlərdə, telefonunuzda və kompüterinizdə. Görülən, diqqət tələb edən və ya uğursuz olan öz rənglərini saxlayır.",
+      "names": {
+        "violet": "Bənövşəyi",
+        "blue": "Mavi",
+        "sky": "Göy mavisi",
+        "teal": "Firuzəyi",
+        "green": "Yaşıl",
+        "amber": "Kəhrəba",
+        "orange": "Narıncı",
+        "red": "Qırmızı",
+        "pink": "Çəhrayı",
+        "grey": "Boz"
+      },
+      "ofInstance": "Burada standart",
+      "follow": "Buradakı standarta qayıdın ({name})"
+    },
     "layout": {
       "label": "Ana ekranın düzülüşü",
       "about": "Yalnız ana ekran dəyişir, daxil olduğunuz hər yerdə: brauzerlərdə və telefon tətbiqində.",
@@ -14430,6 +14448,20 @@
         "value_classic": "Klassik: sorğularınız qatlanan sütunda, söhbət ortada, mesajlar bir-birinin altında, mesaj qutusu onun altında. Kürə yoxdur.",
         "value_workbench": "İş masası: sorğularınız, sonra söhbət qısa baloncuklarda. Sağda Bragnanın hazırda nə etdiyi və bir xəttin altında bütün cavab.",
         "value_focus": "Oxu: bir böyük cavab və başqa heç nə. Sorğularınız mesaj qutusunun üstündəki düymənin arxasındadır."
+      },
+      "instance_accent": {
+        "name": "İnterfeysin rəngi",
+        "about": "Heç birini seçməyənlər üçün düymələrin, keçidlərin və sferanın rəngi. Giriş səhifəsinin rəngi də budur.",
+        "value_violet": "Bənövşəyi",
+        "value_blue": "Mavi",
+        "value_sky": "Göy mavi",
+        "value_teal": "Yaşıl-göy",
+        "value_green": "Yaşıl",
+        "value_amber": "Kəhrəba",
+        "value_orange": "Narıncı",
+        "value_red": "Qırmızı",
+        "value_pink": "Çəhrayı",
+        "value_grey": "Boz"
       },
       "feature_morning_brief": {
         "name": "Səhər brifinqi",

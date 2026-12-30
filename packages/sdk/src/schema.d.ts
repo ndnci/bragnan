@@ -18802,6 +18802,8 @@ export interface components {
             title?: string | null;
         };
         MeDto: {
+            /** @description The colour of the interface of who chose nothing: one of `contracts/accents.json`. */
+            accent: string;
             agent?: components["schemas"]["AgentDto"] | null;
             /** @description What this instance offers, among the features with a switch of their own (ADR-0157). */
             features: string[];
@@ -20672,6 +20674,8 @@ export interface components {
         PredictionStatus: "queued" | "ready" | "failed";
         /** @description How the person likes the app to show things, on every device. */
         Preferences: {
+            /** @description The colour of the interface: `instance` (as `accent` says), or one of `contracts/accents.json`. */
+            accent: string;
             /** @description Bragnan proposes what they could have chosen: thinking longer, other models, letting a request go first. */
             advice: boolean;
             /** @description The assistant proposes better automations and repairs programs that fail (ADR-0194). */
@@ -22907,6 +22911,11 @@ export interface components {
             keep: number;
         };
         SetupStatus: {
+            /**
+             * @description The colour of the interface for who chose none, on the screens before signing in too: one of
+             *     `contracts/accents.json`.
+             */
+            accent: string;
             /** @description `false` until the first administrator has been created. */
             initialized: boolean;
             install_mode?: components["schemas"]["AutonomyMode"] | null;
@@ -24668,6 +24677,8 @@ export interface components {
         };
         /** @description The choices to change; those left out stay as they are. */
         UpdatePreferencesRequest: {
+            /** @description `instance`, or one of `contracts/accents.json`. */
+            accent?: string | null;
             advice?: boolean | null;
             automation_care?: boolean | null;
             /**

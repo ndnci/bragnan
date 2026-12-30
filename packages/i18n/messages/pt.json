@@ -1274,6 +1274,24 @@
       "label": "Holograma acima da esfera",
       "help": "Enquanto Bragnan trabalha, a esfera projeta o que está a fazer: a pesquisar, a escrever, a enviar… O seu dispositivo desenha isso, não o servidor."
     },
+    "accent": {
+      "label": "Cor",
+      "about": "Botões, links e a esfera, nos navegadores, no seu telefone e no seu computador. O que está feito, precisa de atenção ou falhou mantém as suas próprias cores.",
+      "names": {
+        "violet": "Violeta",
+        "blue": "Azul",
+        "sky": "Azul-céu",
+        "teal": "Verde-azulado",
+        "green": "Verde",
+        "amber": "Âmbar",
+        "orange": "Laranja",
+        "red": "Vermelho",
+        "pink": "Rosa",
+        "grey": "Cinzento"
+      },
+      "ofInstance": "Predefinição aqui",
+      "follow": "Voltar à predefinição aqui ({name})"
+    },
     "layout": {
       "label": "Disposição do ecrã inicial",
       "about": "Apenas o ecrã inicial muda, em todos os locais onde está ligado: em navegadores e na aplicação do telefone.",
@@ -14430,6 +14448,20 @@
         "value_classic": "Clássico: os seus pedidos numa coluna que se recolhe, a conversa como um fio no meio, a caixa de mensagem abaixo. Sem esfera.",
         "value_workbench": "Bancada: os seus pedidos, depois a conversa em balões curtos. À direita, o que Bragnan está a fazer agora, e abaixo de uma linha a resposta completa.",
         "value_focus": "Leitura: uma grande resposta e nada mais. Os seus pedidos estão atrás de um botão acima da caixa de mensagem."
+      },
+      "instance_accent": {
+        "name": "Cor da interface",
+        "about": "A cor dos botões, das ligações e da esfera, para quem não escolheu nenhuma. É também a da página de início de sessão.",
+        "value_violet": "Violeta",
+        "value_blue": "Azul",
+        "value_sky": "Azul-céu",
+        "value_teal": "Verde-azulado",
+        "value_green": "Verde",
+        "value_amber": "Âmbar",
+        "value_orange": "Laranja",
+        "value_red": "Vermelho",
+        "value_pink": "Rosa",
+        "value_grey": "Cinzento"
       },
       "feature_morning_brief": {
         "name": "Resumo matinal",

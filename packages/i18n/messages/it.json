@@ -1274,6 +1274,24 @@
       "label": "Ologramma sopra la sfera",
       "help": "Mentre Bragnan lavora, la sfera proietta ciò che sta facendo: cercare, scrivere, inviare… Il tuo dispositivo lo disegna, non il server."
     },
+    "accent": {
+      "label": "Colore",
+      "about": "Pulsanti, link e la sfera, nei browser, sul telefono e sul computer. Ciò che è fatto, ciò che richiede attenzione o ciò che non è riuscito mantiene i propri colori.",
+      "names": {
+        "violet": "Viola",
+        "blue": "Blu",
+        "sky": "Azzurro",
+        "teal": "Verde acqua",
+        "green": "Verde",
+        "amber": "Ambra",
+        "orange": "Arancione",
+        "red": "Rosso",
+        "pink": "Rosa",
+        "grey": "Grigio"
+      },
+      "ofInstance": "Predefinito qui",
+      "follow": "Torna al predefinito qui ({name})"
+    },
     "layout": {
       "label": "Disposizione della schermata iniziale",
       "about": "Solo la schermata principale cambia, ovunque tu abbia effettuato l'accesso: nei browser e nell'app del telefono.",
@@ -14430,6 +14448,20 @@
         "value_classic": "Classico: le tue richieste in una colonna che si piega, la conversazione come un thread al centro, la casella di messaggio sotto. Nessuna sfera.",
         "value_workbench": "Banco di lavoro: le tue richieste, poi la conversazione in brevi bolle. A destra, cosa sta facendo Bragnan ora, e sotto una riga l'intera risposta.",
         "value_focus": "Lettura: una grande risposta e nient'altro. Le tue richieste sono dietro un pulsante sopra la casella di messaggio."
+      },
+      "instance_accent": {
+        "name": "Colore dell'interfaccia",
+        "about": "Il colore dei pulsanti, dei link e della sfera, per chi non ne ha scelto nessuno. È anche quello della pagina per accedere.",
+        "value_violet": "Viola",
+        "value_blue": "Blu",
+        "value_sky": "Azzurro cielo",
+        "value_teal": "Verde acqua",
+        "value_green": "Verde",
+        "value_amber": "Ambra",
+        "value_orange": "Arancione",
+        "value_red": "Rosso",
+        "value_pink": "Rosa",
+        "value_grey": "Grigio"
       },
       "feature_morning_brief": {
         "name": "Riepilogo mattutino",

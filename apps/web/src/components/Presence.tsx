@@ -76,7 +76,8 @@ import { Thread } from "./thread/Thread";
 import { makeProjection } from "./hologram/paper";
 import { Orb } from "./sphere/Orb";
 import { SphereSpeech, type Speech } from "./sphere/SphereSpeech";
-import { sphereTargets, stateColors } from "@bragnan/presence/states";
+import { useTint } from "@/lib/accent";
+import { sphereTargets, stateColor as colorOf } from "@bragnan/presence/states";
 import { Universe } from "./universe/Universe";
 import "./layouts/home.css";
 
@@ -133,6 +134,7 @@ export function Presence({ opening }: { opening?: string }) {
   const [projection] = useState(makeProjection);
   const [overhead, setOverhead] = useState<HTMLDivElement | null>(null);
   const theme = scheme === "light" ? "light" : "dark";
+  const tint = useTint();
   const agent = useAgentReady();
   // What the sphere says of the request on screen goes there (RunResult).
   const [beside, setBeside] = useState<HTMLDivElement | null>(null);
@@ -555,7 +557,7 @@ export function Presence({ opening }: { opening?: string }) {
   // Without a model it cannot answer: said at rest, in red, never over what it is doing.
   const unconfigured = !agent.ready && !agent.loading;
   const shown = shownPresence(presence, unconfigured, watching);
-  const stateColor = stateColors[theme][sphereTargets[shown].state];
+  const stateColor = colorOf(theme, sphereTargets[shown].state, tint);
   const role = me.data.role;
   const lends = can(role, "models");
   // Who may connect no model at all is told to ask for one.

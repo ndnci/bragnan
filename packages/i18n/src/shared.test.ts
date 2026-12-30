@@ -168,6 +168,7 @@ function shared() {
               sphere: web.settings.layout.sphere.label,
               preview: web.settings.layout.preview.label,
             },
+            accent: web.settings.accent,
             zone: {
               label: web.settings.timezone,
               ...only(web.settings.deviceZone, "ask use keep here same take"),

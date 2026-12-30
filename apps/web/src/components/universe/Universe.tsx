@@ -9,6 +9,7 @@ import type { OrbSpin } from "@bragnan/presence/orbSpin";
 import type { Private } from "@/lib/requestLimits";
 import { useUi, type PresenceState } from "@/lib/store";
 import { onUniverseSignal, universe, type Planet } from "@bragnan/presence/universe";
+import { useTint } from "@/lib/accent";
 import { useWebGL } from "@/lib/webgl";
 import type { Projection } from "@bragnan/presence/projection";
 import type { SphereTheme } from "@bragnan/presence/states";
@@ -39,6 +40,7 @@ export function Universe({
   projection: Projection;
 }) {
   const webgl = useWebGL();
+  const tint = useTint();
   const reducedMotion = useReducedMotion() ?? false;
   // Nothing moves behind a panel or the setup assistant: their blur would be redrawn every frame.
   const paused = useUi((s) => s.panel !== null || s.onboardingOpen);
@@ -65,6 +67,7 @@ export function Universe({
           <UniverseCanvas
             state={state}
             theme={theme}
+            tint={tint}
             mark={mark}
             reducedMotion={reducedMotion}
             paused={paused}
@@ -77,7 +80,7 @@ export function Universe({
             projectRef={projectRef}
           />
         )}
-        {webgl === false && <UniverseStill planets={planets} threads={threads} theme={theme} />}
+        {webgl === false && <UniverseStill planets={planets} threads={threads} theme={theme} tint={tint} />}
         {/* Towards the composer the universe dissolves into the page. */}
         <div className="universe-veil absolute inset-x-0 bottom-0" />
       </div>

@@ -1274,6 +1274,24 @@
       "label": "Holograma sobre la esfera",
       "help": "Mientras Bragnan trabaja, la esfera proyecta lo que está haciendo: buscando, escribiendo, enviando… Tu dispositivo lo dibuja, no el servidor."
     },
+    "accent": {
+      "label": "Color",
+      "about": "Botones, enlaces y la esfera, en los navegadores, en tu teléfono y en tu ordenador. Lo que está hecho, lo que necesita atención o lo que ha fallado conserva sus propios colores.",
+      "names": {
+        "violet": "Violeta",
+        "blue": "Azul",
+        "sky": "Azul cielo",
+        "teal": "Verde azulado",
+        "green": "Verde",
+        "amber": "Ámbar",
+        "orange": "Naranja",
+        "red": "Rojo",
+        "pink": "Rosa",
+        "grey": "Gris"
+      },
+      "ofInstance": "Predeterminado aquí",
+      "follow": "Volver al predeterminado aquí ({name})"
+    },
     "layout": {
       "label": "Disposición de la pantalla de inicio",
       "about": "Solo la pantalla de inicio cambia, en todos los lugares donde has iniciado sesión: en navegadores y en la app del teléfono.",
@@ -14430,6 +14448,20 @@
         "value_classic": "Clásico: tus solicitudes en una columna que se pliega, la conversación como un hilo en el medio, el cuadro de mensajes debajo. Sin esfera.",
         "value_workbench": "El taller: tus solicitudes, luego la conversación en burbujas cortas. A la derecha, lo que Bragnan está haciendo ahora, y debajo de una línea la respuesta completa.",
         "value_focus": "Lectura: una respuesta grande y nada más. Tus solicitudes están detrás de un botón encima del cuadro de mensajes."
+      },
+      "instance_accent": {
+        "name": "Color de la interfaz",
+        "about": "El color de los botones, los enlaces y la esfera, para quien no eligió ninguno. También es el de la página para iniciar sesión.",
+        "value_violet": "Violeta",
+        "value_blue": "Azul",
+        "value_sky": "Azul cielo",
+        "value_teal": "Verde azulado",
+        "value_green": "Verde",
+        "value_amber": "Ámbar",
+        "value_orange": "Naranja",
+        "value_red": "Rojo",
+        "value_pink": "Rosa",
+        "value_grey": "Gris"
       },
       "feature_morning_brief": {
         "name": "Resumen matutino",

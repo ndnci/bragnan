@@ -1,10 +1,12 @@
 "use client";
 
+import { accentOf } from "@bragnan/client/accents";
 import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { ApiError, createBragnanClient, createPasskey, unwrap, type Schemas } from "@bragnan/sdk";
 import {
   keepPreviousData,
   type QueryClient,
+  queryOptions,
   useInfiniteQuery,
   useMutation,
   useQueries,
@@ -43,20 +45,27 @@ export { inboxKeys, keys, providerKeys };
  */
 export const api = createBragnanClient({ fetch: (input, init) => copies.fetch(new Request(input, init)) });
 
-export function useSetupStatus() {
-  return useQuery({
-    queryKey: keys.setup,
-    queryFn: () => unwrap(api.GET("/api/v1/setup/status")),
-    staleTime: 30_000,
-  });
-}
+const setupQuery = queryOptions({
+  queryKey: keys.setup,
+  queryFn: () => unwrap(api.GET("/api/v1/setup/status")),
+  staleTime: 30_000,
+});
+const meQuery = queryOptions({
+  queryKey: keys.me,
+  queryFn: () => unwrap(api.GET("/api/v1/me")),
+  retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 2,
+});
 
-export function useMe() {
-  return useQuery({
-    queryKey: keys.me,
-    queryFn: () => unwrap(api.GET("/api/v1/me")),
-    retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 2,
-  });
+export const useSetupStatus = () => useQuery(setupQuery);
+export const useMe = () => useQuery(meQuery);
+
+/** The colour of the interface, once something on the page has read who is there: it asks nothing itself. */
+export function useKnownAccent(): string | undefined {
+  const me = useQuery({ ...meQuery, enabled: false }).data;
+  const setup = useQuery({ ...setupQuery, enabled: false }).data;
+  if (me) return accentOf(me.user.preferences.accent, me.accent).id;
+  // Before signing in: the one of the instance.
+  return setup?.accent;
 }
 
 export type MeUpdate = {

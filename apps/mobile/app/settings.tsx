@@ -20,6 +20,7 @@ import { Computers } from "@/ui/Computers";
 import { useLeaveDemo } from "@/ui/Demo";
 import { Button, Card, Label, Note, Notice, Row, Screen, Title, Toggle } from "@/ui/kit";
 import { PolicyLink } from "@/ui/PolicyLink";
+import { AccentPicker } from "@/ui/AccentPicker";
 import { LayoutPicture } from "@/ui/LayoutPicture";
 import { useTheme } from "@/ui/theme";
 import { VoiceSettings } from "@/ui/VoiceSettings";
@@ -123,6 +124,7 @@ export default function Settings() {
           <Button small kind="plain" label={tl("change")} onPress={() => router.push("/layouts")} />
         </Row>
       )}
+      <AccentPicker />
       <Row>
         <View style={{ flex: 1 }}>
           <Text style={{ color: theme.text, fontSize: 16 }}>{t("tabNames")}</Text>

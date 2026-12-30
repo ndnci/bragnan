@@ -1274,6 +1274,24 @@
       "label": "Kürenin üzerindeki hologram",
       "help": "Bragnan çalışırken, küre ne yaptığını yansıtır: arama, yazma, gönderme… Bunu cihazınız çizer, sunucu değil."
     },
+    "accent": {
+      "label": "Renk",
+      "about": "Düğmeler, bağlantılar ve küre; tarayıcılarda, telefonunuzda ve bilgisayarınızda. Yapılan, dikkat gerektiren veya başarısız olan şeyler kendi renklerini korur.",
+      "names": {
+        "violet": "Mor",
+        "blue": "Mavi",
+        "sky": "Gök mavisi",
+        "teal": "Deniz yeşili",
+        "green": "Yeşil",
+        "amber": "Kehribar",
+        "orange": "Turuncu",
+        "red": "Kırmızı",
+        "pink": "Pembe",
+        "grey": "Gri"
+      },
+      "ofInstance": "Buradaki varsayılan",
+      "follow": "Buradaki varsayılana dönün ({name})"
+    },
     "layout": {
       "label": "Ana ekranın düzeni",
       "about": "Yalnızca ana ekran değişir, oturum açtığınız her yerde: tarayıcılarda ve telefon uygulamasında.",
@@ -14430,6 +14448,20 @@
         "value_classic": "Klasik: istekleriniz katlanan bir sütunda, sohbet ortada alt alta, mesaj kutusu altında. Küre yok.",
         "value_workbench": "Çalışma Tezgahı: istekleriniz, ardından sohbet kısa baloncuklar halinde. Sağda Bragnan'ın şu an yaptığı, altında bir çizgiyle tüm yanıt.",
         "value_focus": "Okuma: tek büyük yanıt ve başka hiçbir şey. İstekleriniz mesaj kutusunun üstündeki bir düğmenin arkasında."
+      },
+      "instance_accent": {
+        "name": "Arayüz rengi",
+        "about": "Hiçbirini seçmeyenler için düğmelerin, bağlantıların ve kürenin rengi. Oturum açma sayfasının rengi de budur.",
+        "value_violet": "Mor",
+        "value_blue": "Mavi",
+        "value_sky": "Gök mavisi",
+        "value_teal": "Deniz mavisi",
+        "value_green": "Yeşil",
+        "value_amber": "Kehribar",
+        "value_orange": "Turuncu",
+        "value_red": "Kırmızı",
+        "value_pink": "Pembe",
+        "value_grey": "Gri"
       },
       "feature_morning_brief": {
         "name": "Sabah özeti",

@@ -27,6 +27,8 @@ pub struct MeDto {
     pub instance_halted: bool,
     /// The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`.
     pub home_layout: String,
+    /// The colour of the interface of who chose nothing: one of `contracts/accents.json`.
+    pub accent: String,
     /// What this instance offers, among the features with a switch of their own (ADR-0157).
     pub features: Vec<String>,
     /// The most times it lets one request go on by itself at a limit; 0: never (ADR-0223).
@@ -83,6 +85,8 @@ pub struct PreferencesDto {
     pub layout: String,
     /// The same on a phone: `same` as on a wide screen, or one of the `phones` of `contracts/layouts.json`.
     pub layout_phone: String,
+    /// The colour of the interface: `instance` (as `accent` says), or one of `contracts/accents.json`.
+    pub accent: String,
     /// Whether the sphere is on it: `layout` (as the arrangement has it), `on` or `off`.
     pub sphere: String,
     /// What the assistant does with what it learns from their requests: `instance` (as the instance
@@ -232,6 +236,7 @@ impl From<Me> for MeDto {
                     hologram: m.user.preferences.hologram,
                     layout: m.user.preferences.layout,
                     layout_phone: m.user.preferences.layout_phone,
+                    accent: m.user.preferences.accent,
                     sphere: m.user.preferences.sphere,
                     learning: m.user.preferences.learning,
                     topics: m.user.preferences.topics,
@@ -291,6 +296,7 @@ impl From<Me> for MeDto {
                 .collect(),
             instance_halted: false,
             home_layout: bragnan_core::layouts::FIRST.into(),
+            accent: bragnan_core::accents::FIRST.into(),
             features: Vec::new(),
             go_on_alone_most: 0,
             video_sites: Vec::new(),
@@ -310,6 +316,7 @@ pub(crate) async fn with_halt_state(
     let mut tx = state.db.scoped(scope).await?;
     dto.instance_halted = policy::instance_halted(&mut tx).await?;
     dto.home_layout = state.cfg.home_layout.into();
+    dto.accent = state.cfg.accent.into();
     dto.go_on_alone_most = state.cfg.requests.go_on_alone;
     dto.features = state.cfg.features.ids().map(str::to_owned).collect();
     if state.cfg.features.has(players::FEATURE) {
@@ -360,6 +367,8 @@ pub struct UpdatePreferencesRequest {
     pub layout: Option<String>,
     /// `same`, or one of the `phones` of `contracts/layouts.json`.
     pub layout_phone: Option<String>,
+    /// `instance`, or one of `contracts/accents.json`.
+    pub accent: Option<String>,
     /// `layout`, `on` or `off`.
     pub sphere: Option<String>,
     /// `instance`, `propose` or `off`.
@@ -426,6 +435,7 @@ pub async fn update_me(
                 hologram: p.hologram,
                 layout: p.layout,
                 layout_phone: p.layout_phone,
+                accent: p.accent,
                 sphere: p.sphere,
                 learning: p.learning,
                 topics: p.topics,

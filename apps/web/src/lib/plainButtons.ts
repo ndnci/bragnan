@@ -192,6 +192,7 @@ export const PLAIN_BUTTONS: ReadonlySet<string> = new Set([
   "Get an API key",
   "Give a new file",
   "Give to the page",
+  "Go back to the default here ({name})",
   "Go to sign in",
   "Got it",
   "Got it / Next",

@@ -59707,12 +59707,17 @@
           "workspaces",
           "instance_halted",
           "home_layout",
+          "accent",
           "features",
           "go_on_alone_most",
           "video_sites",
           "hosting_subscription"
         ],
         "properties": {
+          "accent": {
+            "type": "string",
+            "description": "The colour of the interface of who chose nothing: one of `contracts/accents.json`."
+          },
           "agent": {
             "oneOf": [
               {
@@ -65023,6 +65028,7 @@
           "hologram",
           "layout",
           "layout_phone",
+          "accent",
           "sphere",
           "learning",
           "topics",
@@ -65056,6 +65062,10 @@
           "hidden_features"
         ],
         "properties": {
+          "accent": {
+            "type": "string",
+            "description": "The colour of the interface: `instance` (as `accent` says), or one of `contracts/accents.json`."
+          },
           "advice": {
             "type": "boolean",
             "description": "Bragnan proposes what they could have chosen: thinking longer, other models, letting a request go first."
@@ -71107,9 +71117,14 @@
       "SetupStatus": {
         "type": "object",
         "required": [
-          "initialized"
+          "initialized",
+          "accent"
         ],
         "properties": {
+          "accent": {
+            "type": "string",
+            "description": "The colour of the interface for who chose none, on the screens before signing in too: one of\n`contracts/accents.json`."
+          },
           "initialized": {
             "type": "boolean",
             "description": "`false` until the first administrator has been created."
@@ -76655,6 +76670,13 @@
         "type": "object",
         "description": "The choices to change; those left out stay as they are.",
         "properties": {
+          "accent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`instance`, or one of `contracts/accents.json`."
+          },
           "advice": {
             "type": [
               "boolean",

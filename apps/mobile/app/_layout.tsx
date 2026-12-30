@@ -9,6 +9,7 @@ import * as Notifications from "expo-notifications";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
+import { Accented } from "@/accent";
 import { useLive } from "@/board";
 import { AppProvider, useApp } from "@/state";
 import { I18n } from "@/i18n";
@@ -38,9 +39,11 @@ export default function Root() {
   return (
     <QueryClientProvider client={qc}>
       <AppProvider>
-        <Localized>
-          <Navigation />
-        </Localized>
+        <Accented>
+          <Localized>
+            <Navigation />
+          </Localized>
+        </Accented>
       </AppProvider>
     </QueryClientProvider>
   );

@@ -760,6 +760,24 @@
       "sphere": "Sphere",
       "preview": "Live view of what it does"
     },
+    "accent": {
+      "label": "Colour",
+      "about": "Buttons, links and the sphere, in browsers, on your phone and on your computer. What is done, needs care or failed keeps its own colours.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Blue",
+        "sky": "Sky blue",
+        "teal": "Teal",
+        "green": "Green",
+        "amber": "Amber",
+        "orange": "Orange",
+        "red": "Red",
+        "pink": "Pink",
+        "grey": "Grey"
+      },
+      "ofInstance": "Default here",
+      "follow": "Go back to the default here ({name})"
+    },
     "zone": {
       "label": "Time zone",
       "ask": "This device is on the time of “{device}”, your account on the time of “{account}”. Which one should Bragnan go by?",
@@ -3126,6 +3144,24 @@
       "follow": "Comme sur un écran large",
       "sphere": "Sphère",
       "preview": "Aperçu en direct de ce que fait Bragnan"
+    },
+    "accent": {
+      "label": "Couleur",
+      "about": "Les boutons, les liens et la sphère, dans les navigateurs, sur votre téléphone et sur votre ordinateur. Ce qui est fait, ce qui demande de l’attention ou ce qui a échoué garde ses propres couleurs.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Bleu",
+        "sky": "Bleu ciel",
+        "teal": "Bleu-vert",
+        "green": "Vert",
+        "amber": "Ambre",
+        "orange": "Orange",
+        "red": "Rouge",
+        "pink": "Rose",
+        "grey": "Gris"
+      },
+      "ofInstance": "Par défaut ici",
+      "follow": "Revenir au défaut ici ({name})"
     },
     "zone": {
       "label": "Fuseau horaire",
@@ -5494,6 +5530,24 @@
       "sphere": "Esfera",
       "preview": "Vista en vivo de lo que hace"
     },
+    "accent": {
+      "label": "Color",
+      "about": "Botones, enlaces y la esfera, en los navegadores, en tu teléfono y en tu ordenador. Lo que está hecho, lo que necesita atención o lo que ha fallado conserva sus propios colores.",
+      "names": {
+        "violet": "Violeta",
+        "blue": "Azul",
+        "sky": "Azul cielo",
+        "teal": "Verde azulado",
+        "green": "Verde",
+        "amber": "Ámbar",
+        "orange": "Naranja",
+        "red": "Rojo",
+        "pink": "Rosa",
+        "grey": "Gris"
+      },
+      "ofInstance": "Predeterminado aquí",
+      "follow": "Volver al predeterminado aquí ({name})"
+    },
     "zone": {
       "label": "Zona horaria",
       "ask": "Este dispositivo sigue la hora de «{device}» y su cuenta la de «{account}». ¿Cuál debe seguir Bragnan?",
@@ -7860,6 +7914,24 @@
       "follow": "Come su uno schermo largo",
       "sphere": "Sfera",
       "preview": "Vista in diretta di ciò che fa"
+    },
+    "accent": {
+      "label": "Colore",
+      "about": "Pulsanti, link e la sfera, nei browser, sul telefono e sul computer. Ciò che è fatto, ciò che richiede attenzione o ciò che non è riuscito mantiene i propri colori.",
+      "names": {
+        "violet": "Viola",
+        "blue": "Blu",
+        "sky": "Azzurro",
+        "teal": "Verde acqua",
+        "green": "Verde",
+        "amber": "Ambra",
+        "orange": "Arancione",
+        "red": "Rosso",
+        "pink": "Rosa",
+        "grey": "Grigio"
+      },
+      "ofInstance": "Predefinito qui",
+      "follow": "Torna al predefinito qui ({name})"
     },
     "zone": {
       "label": "Fuso orario",
@@ -10228,6 +10300,24 @@
       "sphere": "Sphäre",
       "preview": "Live-Ansicht dessen, was es tut"
     },
+    "accent": {
+      "label": "Farbe",
+      "about": "Schaltflächen, Links und die Kugel, in Browsern, auf deinem Telefon und auf deinem Computer. Was erledigt ist, Aufmerksamkeit braucht oder fehlgeschlagen ist, behält seine eigenen Farben.",
+      "names": {
+        "violet": "Violett",
+        "blue": "Blau",
+        "sky": "Himmelblau",
+        "teal": "Blaugrün",
+        "green": "Grün",
+        "amber": "Bernstein",
+        "orange": "Orange",
+        "red": "Rot",
+        "pink": "Rosa",
+        "grey": "Grau"
+      },
+      "ofInstance": "Standard hier",
+      "follow": "Zurück zum Standard hier ({name})"
+    },
     "zone": {
       "label": "Zeitzone",
       "ask": "Dieses Gerät geht nach der Zeit von „{device}“, Ihr Konto nach der von „{account}“. Nach welcher soll sich Bragnan richten?",
@@ -12594,6 +12684,24 @@
       "follow": "Hetzelfde als op een breed scherm",
       "sphere": "Bol",
       "preview": "Live weergave van wat het doet"
+    },
+    "accent": {
+      "label": "Kleur",
+      "about": "Knoppen, links en de bol, in browsers, op je telefoon en op je computer. Wat gedaan is, aandacht nodig heeft of mislukt is, houdt zijn eigen kleuren.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Blauw",
+        "sky": "Hemelsblauw",
+        "teal": "Blauwgroen",
+        "green": "Groen",
+        "amber": "Amber",
+        "orange": "Oranje",
+        "red": "Rood",
+        "pink": "Roze",
+        "grey": "Grijs"
+      },
+      "ofInstance": "Standaard hier",
+      "follow": "Terug naar de standaard hier ({name})"
     },
     "zone": {
       "label": "Tijdzone",
@@ -14962,6 +15070,24 @@
       "sphere": "Esfera",
       "preview": "Visualização ao vivo do que ele faz"
     },
+    "accent": {
+      "label": "Cor",
+      "about": "Botões, links e a esfera, nos navegadores, no seu telefone e no seu computador. O que está feito, precisa de atenção ou falhou mantém as suas próprias cores.",
+      "names": {
+        "violet": "Violeta",
+        "blue": "Azul",
+        "sky": "Azul-céu",
+        "teal": "Verde-azulado",
+        "green": "Verde",
+        "amber": "Âmbar",
+        "orange": "Laranja",
+        "red": "Vermelho",
+        "pink": "Rosa",
+        "grey": "Cinzento"
+      },
+      "ofInstance": "Predefinição aqui",
+      "follow": "Voltar à predefinição aqui ({name})"
+    },
     "zone": {
       "label": "Fuso horário",
       "ask": "Este dispositivo segue a hora de “{device}” e a sua conta a de “{account}”. Qual deve o Bragnan seguir?",
@@ -17328,6 +17454,24 @@
       "follow": "Samma som på en bred skärm",
       "sphere": "Sfär",
       "preview": "Livevy av vad den gör"
+    },
+    "accent": {
+      "label": "Färg",
+      "about": "Knappar, länkar och sfären, i webbläsare, på din telefon och på din dator. Det som är klart, behöver omsorg eller har misslyckats behåller sina egna färger.",
+      "names": {
+        "violet": "Violett",
+        "blue": "Blå",
+        "sky": "Himmelsblå",
+        "teal": "Blågrön",
+        "green": "Grön",
+        "amber": "Bärnsten",
+        "orange": "Orange",
+        "red": "Röd",
+        "pink": "Rosa",
+        "grey": "Grå"
+      },
+      "ofInstance": "Standard här",
+      "follow": "Gå tillbaka till standarden här ({name})"
     },
     "zone": {
       "label": "Tidszon",
@@ -19696,6 +19840,24 @@
       "sphere": "Sfære",
       "preview": "Live-visning af hvad den gør"
     },
+    "accent": {
+      "label": "Farve",
+      "about": "Knapper, links og kuglen, i browsere, på din telefon og på din computer. Det, der er gjort, har brug for pleje eller er mislykket, beholder sine egne farver.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Blå",
+        "sky": "Himmelblå",
+        "teal": "Teal",
+        "green": "Grøn",
+        "amber": "Ravgul",
+        "orange": "Orange",
+        "red": "Rød",
+        "pink": "Lyserød",
+        "grey": "Grå"
+      },
+      "ofInstance": "Standard her",
+      "follow": "Gå tilbage til standarden her ({name})"
+    },
     "zone": {
       "label": "Tidszone",
       "ask": "Denne enhed følger tiden i “{device}”, din konto tiden i “{account}”. Hvilken skal Bragnan følge?",
@@ -22062,6 +22224,24 @@
       "follow": "Samme som på en bred skjerm",
       "sphere": "Sfære",
       "preview": "Live-visning av hva den gjør"
+    },
+    "accent": {
+      "label": "Farge",
+      "about": "Knapper, lenker og sfæren, i nettlesere, på telefonen og på datamaskinen. Det som er gjort, trenger tilsyn eller mislyktes, beholder sine egne farger.",
+      "names": {
+        "violet": "Fiolett",
+        "blue": "Blå",
+        "sky": "Himmelblå",
+        "teal": "Blågrønn",
+        "green": "Grønn",
+        "amber": "Ravgul",
+        "orange": "Oransje",
+        "red": "Rød",
+        "pink": "Rosa",
+        "grey": "Grå"
+      },
+      "ofInstance": "Standard her",
+      "follow": "Gå tilbake til standarden her ({name})"
     },
     "zone": {
       "label": "Tidssone",
@@ -24430,6 +24610,24 @@
       "sphere": "Pallo",
       "preview": "Live-näkymä siitä, mitä se tekee"
     },
+    "accent": {
+      "label": "Väri",
+      "about": "Painikkeet, linkit ja pallo selaimissa, puhelimessa ja tietokoneessa. Valmis, huomiota vaativa ja epäonnistunut säilyttävät omat värinsä.",
+      "names": {
+        "violet": "Violetti",
+        "blue": "Sininen",
+        "sky": "Taivaansininen",
+        "teal": "Sinivihreä",
+        "green": "Vihreä",
+        "amber": "Meripihka",
+        "orange": "Oranssi",
+        "red": "Punainen",
+        "pink": "Vaaleanpunainen",
+        "grey": "Harmaa"
+      },
+      "ofInstance": "Tämän paikan oletus",
+      "follow": "Palaa tämän paikan oletukseen ({name})"
+    },
     "zone": {
       "label": "Aikavyöhyke",
       "ask": "Tämän laitteen aikavyöhyke on ”{device}”, tilisi aikavyöhyke ”{account}”. Kumpaa Bragnanin tulee noudattaa?",
@@ -26796,6 +26994,24 @@
       "follow": "与宽屏相同",
       "sphere": "球体",
       "preview": "实时操作预览"
+    },
+    "accent": {
+      "label": "颜色",
+      "about": "按钮、链接和球体，在浏览器、手机和电脑上。已完成、需注意或失败的内容保留各自的颜色。",
+      "names": {
+        "violet": "紫罗兰色",
+        "blue": "蓝色",
+        "sky": "天蓝色",
+        "teal": "青绿色",
+        "green": "绿色",
+        "amber": "琥珀色",
+        "orange": "橙色",
+        "red": "红色",
+        "pink": "粉色",
+        "grey": "灰色"
+      },
+      "ofInstance": "此处默认",
+      "follow": "恢复为此处的默认颜色（{name}）"
     },
     "zone": {
       "label": "时区",
@@ -29164,6 +29380,24 @@
       "sphere": "スフィア",
       "preview": "動作のライブ表示"
     },
+    "accent": {
+      "label": "色",
+      "about": "ボタン、リンク、球体の色。ブラウザ、スマートフォン、パソコンで共通です。完了したこと、注意が必要なこと、失敗したことはそれぞれ独自の色を保ちます。",
+      "names": {
+        "violet": "バイオレット",
+        "blue": "ブルー",
+        "sky": "スカイブルー",
+        "teal": "ティール",
+        "green": "グリーン",
+        "amber": "アンバー",
+        "orange": "オレンジ",
+        "red": "レッド",
+        "pink": "ピンク",
+        "grey": "グレー"
+      },
+      "ofInstance": "ここのデフォルト",
+      "follow": "ここのデフォルトに戻す（{name}）"
+    },
     "zone": {
       "label": "タイムゾーン",
       "ask": "このデバイスは「{device}」の時刻、アカウントは「{account}」の時刻になっています。Bragnan はどちらに合わせますか？",
@@ -31530,6 +31764,24 @@
       "follow": "와이드 스크린과 동일",
       "sphere": "구체",
       "preview": "수행 중인 작업의 실시간 보기"
+    },
+    "accent": {
+      "label": "색상",
+      "about": "브라우저, 휴대폰, 컴퓨터에서의 버튼, 링크 및 구체. 완료된 것, 주의가 필요한 것, 실패한 것은 각자의 색상을 유지합니다.",
+      "names": {
+        "violet": "보라색",
+        "blue": "파란색",
+        "sky": "하늘색",
+        "teal": "청록색",
+        "green": "초록색",
+        "amber": "호박색",
+        "orange": "주황색",
+        "red": "빨간색",
+        "pink": "분홍색",
+        "grey": "회색"
+      },
+      "ofInstance": "여기의 기본값",
+      "follow": "여기의 기본값으로 돌아가기 ({name})"
     },
     "zone": {
       "label": "시간대",
@@ -33898,6 +34150,24 @@
       "sphere": "الكرة",
       "preview": "عرض مباشر لما يفعله"
     },
+    "accent": {
+      "label": "اللون",
+      "about": "الأزرار والروابط والكرة، في المتصفحات وعلى هاتفك وعلى حاسوبك. ما تم إنجازه أو يحتاج إلى عناية أو فشل يحتفظ بألوانه الخاصة.",
+      "names": {
+        "violet": "بنفسجي",
+        "blue": "أزرق",
+        "sky": "أزرق سماوي",
+        "teal": "أزرق مخضر",
+        "green": "أخضر",
+        "amber": "كهرماني",
+        "orange": "برتقالي",
+        "red": "أحمر",
+        "pink": "وردي",
+        "grey": "رمادي"
+      },
+      "ofInstance": "الافتراضي هنا",
+      "follow": "العودة إلى الافتراضي هنا ({name})"
+    },
     "zone": {
       "label": "المنطقة الزمنية",
       "ask": "يتبع هذا الجهاز توقيت “{device}”، ويتبع حسابك توقيت “{account}”. أيهما يجب أن يتبعه Bragnan؟",
@@ -36264,6 +36534,24 @@
       "follow": "चौड़ी स्क्रीन के समान",
       "sphere": "गोला",
       "preview": "यह क्या करता है इसका लाइव दृश्य"
+    },
+    "accent": {
+      "label": "रंग",
+      "about": "बटन, लिंक और गोला, ब्राउज़र में, आपके फ़ोन पर और आपके कंप्यूटर पर। जो हो गया है, जिसे ध्यान चाहिए या जो विफल हुआ है, उसके अपने रंग रहते हैं।",
+      "names": {
+        "violet": "बैंगनी",
+        "blue": "नीला",
+        "sky": "आसमानी",
+        "teal": "हरा-नीला",
+        "green": "हरा",
+        "amber": "अंबर",
+        "orange": "नारंगी",
+        "red": "लाल",
+        "pink": "गुलाबी",
+        "grey": "स्लेटी"
+      },
+      "ofInstance": "यहाँ डिफ़ॉल्ट",
+      "follow": "यहाँ के डिफ़ॉल्ट पर वापस जाएँ ({name})"
     },
     "zone": {
       "label": "समय क्षेत्र",
@@ -38632,6 +38920,24 @@
       "sphere": "Kürə",
       "preview": "Etdiklərinin canlı görünüşü"
     },
+    "accent": {
+      "label": "Rəng",
+      "about": "Düymələr, keçidlər və sfera, brauzerlərdə, telefonunuzda və kompüterinizdə. Görülən, diqqət tələb edən və ya uğursuz olan öz rənglərini saxlayır.",
+      "names": {
+        "violet": "Bənövşəyi",
+        "blue": "Mavi",
+        "sky": "Göy mavisi",
+        "teal": "Firuzəyi",
+        "green": "Yaşıl",
+        "amber": "Kəhrəba",
+        "orange": "Narıncı",
+        "red": "Qırmızı",
+        "pink": "Çəhrayı",
+        "grey": "Boz"
+      },
+      "ofInstance": "Burada standart",
+      "follow": "Buradakı standarta qayıdın ({name})"
+    },
     "zone": {
       "label": "Saat qurşağı",
       "ask": "Bu cihaz “{device}” saatı ilə, hesabınız isə “{account}” saatı ilə işləyir. Bragnan hansına uyğun işləsin?",
@@ -40998,6 +41304,24 @@
       "follow": "Նույնը, ինչ լայն էկրանին",
       "sphere": "Գունդ",
       "preview": "Կենդանի տեսք, թե ինչ է անում"
+    },
+    "accent": {
+      "label": "Գույն",
+      "about": "Կոճակները, հղումները և գունդը՝ զննարկիչներում, ձեր հեռախոսում և համակարգչում։ Կատարվածը, ուշադրություն պահանջողը կամ ձախողվածը պահում են իրենց գույները։",
+      "names": {
+        "violet": "Մանուշակագույն",
+        "blue": "Կապույտ",
+        "sky": "Երկնագույն",
+        "teal": "Ծովակապույտ",
+        "green": "Կանաչ",
+        "amber": "Սաթագույն",
+        "orange": "Նարնջագույն",
+        "red": "Կարմիր",
+        "pink": "Վարդագույն",
+        "grey": "Մոխրագույն"
+      },
+      "ofInstance": "Լռելյայն այստեղ",
+      "follow": "Վերադառնալ այստեղի լռելյային ({name})"
     },
     "zone": {
       "label": "Ժամային գոտի",
@@ -43366,6 +43690,24 @@
       "sphere": "სფერო",
       "preview": "ცოცხალი ხედი იმისა, რასაც აკეთებს"
     },
+    "accent": {
+      "label": "ფერი",
+      "about": "ღილაკები, ბმულები და სფერო, ბრაუზერებში, თქვენს ტელეფონსა და კომპიუტერზე. რაც გაკეთდა, ყურადღებას საჭიროებს ან ვერ მოხერხდა, თავის ფერებს ინარჩუნებს.",
+      "names": {
+        "violet": "იისფერი",
+        "blue": "ლურჯი",
+        "sky": "ცისფერი",
+        "teal": "მწვანე-ლურჯი",
+        "green": "მწვანე",
+        "amber": "ქარვისფერი",
+        "orange": "ნარინჯისფერი",
+        "red": "წითელი",
+        "pink": "ვარდისფერი",
+        "grey": "ნაცრისფერი"
+      },
+      "ofInstance": "ნაგულისხმევი აქ",
+      "follow": "აქ ნაგულისხმევზე დაბრუნება ({name})"
+    },
     "zone": {
       "label": "დროის სარტყელი",
       "ask": "ეს მოწყობილობა „{device}“-ის დროს მიჰყვება, თქვენი ანგარიში კი „{account}“-ის დროს. რომელს უნდა მიჰყვეს Bragnan?",
@@ -45732,6 +46074,24 @@
       "follow": "Geniş ekrandakiyle aynı",
       "sphere": "Küre",
       "preview": "Yaptıklarının canlı görünümü"
+    },
+    "accent": {
+      "label": "Renk",
+      "about": "Düğmeler, bağlantılar ve küre; tarayıcılarda, telefonunuzda ve bilgisayarınızda. Yapılan, dikkat gerektiren veya başarısız olan şeyler kendi renklerini korur.",
+      "names": {
+        "violet": "Mor",
+        "blue": "Mavi",
+        "sky": "Gök mavisi",
+        "teal": "Deniz yeşili",
+        "green": "Yeşil",
+        "amber": "Kehribar",
+        "orange": "Turuncu",
+        "red": "Kırmızı",
+        "pink": "Pembe",
+        "grey": "Gri"
+      },
+      "ofInstance": "Buradaki varsayılan",
+      "follow": "Buradaki varsayılana dönün ({name})"
     },
     "zone": {
       "label": "Saat dilimi",
@@ -48100,6 +48460,24 @@
       "sphere": "Сфера",
       "preview": "Просмотр в реальном времени того, что она делает"
     },
+    "accent": {
+      "label": "Цвет",
+      "about": "Кнопки, ссылки и сфера — в браузерах, на телефоне и на компьютере. Сделанное, требующее внимания или неудавшееся, сохраняет свои цвета.",
+      "names": {
+        "violet": "Фиолетовый",
+        "blue": "Синий",
+        "sky": "Небесно-голубой",
+        "teal": "Бирюзовый",
+        "green": "Зелёный",
+        "amber": "Янтарный",
+        "orange": "Оранжевый",
+        "red": "Красный",
+        "pink": "Розовый",
+        "grey": "Серый"
+      },
+      "ofInstance": "По умолчанию здесь",
+      "follow": "Вернуться к значению по умолчанию для этого места ({name})"
+    },
     "zone": {
       "label": "Часовой пояс",
       "ask": "Это устройство живёт по времени «{device}», а ваша учётная запись — по времени «{account}». Какому из них следовать Bragnan?",
@@ -50466,6 +50844,24 @@
       "follow": "Те саме, що на широкому екрані",
       "sphere": "Сфера",
       "preview": "Живий перегляд того, що вона робить"
+    },
+    "accent": {
+      "label": "Колір",
+      "about": "Кнопки, посилання та сфера — у браузерах, на телефоні й на комп’ютері. Те, що зроблено, потребує уваги або не вдалося, зберігає власні кольори.",
+      "names": {
+        "violet": "Фіолетовий",
+        "blue": "Синій",
+        "sky": "Блакитний",
+        "teal": "Бірюзовий",
+        "green": "Зелений",
+        "amber": "Бурштиновий",
+        "orange": "Помаранчевий",
+        "red": "Червоний",
+        "pink": "Рожевий",
+        "grey": "Сірий"
+      },
+      "ofInstance": "Типовий тут",
+      "follow": "Повернутися до типового тут ({name})"
     },
     "zone": {
       "label": "Часовий пояс",

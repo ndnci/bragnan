@@ -3,6 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useNotify } from "@/components/panels/ui";
+import { accentOf } from "@bragnan/client/accents";
 import { api, keys, useMe } from "./api";
 import { layoutOf, OF_THE_INSTANCE, phoneLayoutOf, SAME, withSphere } from "./layouts";
 import { usePhone } from "./screen";
@@ -83,6 +84,13 @@ export function useShownLayout() {
   const wide = useWideLayout().layout;
   const small = usePhoneLayout().layout;
   return usePhone() ? small : wide;
+}
+
+/** The colour of the interface (ADR-0258): on screen, as chosen, and for who chose nothing. */
+export function useAccentChoice() {
+  const of = useMe().data?.accent;
+  const [chosen, choose] = usePreference("accent", OF_THE_INSTANCE);
+  return { accent: accentOf(chosen, of), chosen, instance: accentOf(of), choose };
 }
 
 /** Whether the sphere is on it: as it is arranged, until the person says otherwise. */

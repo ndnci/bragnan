@@ -1274,6 +1274,24 @@
       "label": "Hologram ovanför sfären",
       "help": "Medan Bragnan arbetar, projicerar sfären vad den gör: söker, skriver, skickar… Din enhet ritar det, inte servern."
     },
+    "accent": {
+      "label": "Färg",
+      "about": "Knappar, länkar och sfären, i webbläsare, på din telefon och på din dator. Det som är klart, behöver omsorg eller har misslyckats behåller sina egna färger.",
+      "names": {
+        "violet": "Violett",
+        "blue": "Blå",
+        "sky": "Himmelsblå",
+        "teal": "Blågrön",
+        "green": "Grön",
+        "amber": "Bärnsten",
+        "orange": "Orange",
+        "red": "Röd",
+        "pink": "Rosa",
+        "grey": "Grå"
+      },
+      "ofInstance": "Standard här",
+      "follow": "Gå tillbaka till standarden här ({name})"
+    },
     "layout": {
       "label": "Arrangemang av hemskärmen",
       "about": "Endast hemskärmen ändras, överallt där du är inloggad: i webbläsare och i telefonappen.",
@@ -14430,6 +14448,20 @@
         "value_classic": "Klassisk: dina förfrågningar i en kolumn som fälls ihop, konversationen som en tråd i mitten, meddelanderutan under den. Ingen sfär.",
         "value_workbench": "Arbetsbänk: dina förfrågningar, sedan konversationen i korta bubblor. Till höger, vad Bragnan gör nu, och under en linje hela svaret.",
         "value_focus": "Läsning: ett stort svar och inget annat. Dina förfrågningar finns bakom en knapp ovanför meddelanderutan."
+      },
+      "instance_accent": {
+        "name": "Gränssnittets färg",
+        "about": "Färgen på knappar, länkar och sfären, för den som inte har valt någon. Den är också färgen på inloggningssidan.",
+        "value_violet": "Violett",
+        "value_blue": "Blå",
+        "value_sky": "Himmelsblå",
+        "value_teal": "Blågrön",
+        "value_green": "Grön",
+        "value_amber": "Bärnsten",
+        "value_orange": "Orange",
+        "value_red": "Röd",
+        "value_pink": "Rosa",
+        "value_grey": "Grå"
       },
       "feature_morning_brief": {
         "name": "Morgonbriefing",

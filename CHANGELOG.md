@@ -47,6 +47,11 @@ its Conventional Commits.
 ### Models
 - **A Vercel Token Pass is shown as a part used, not in dollars.** Its credit is not money: with some models it covers up to twenty times what the number said.
 
+### Your colour
+- **Choose the colour of Bragnan** among ten, in My Bragnan: the buttons, the links and the sphere take it, everywhere you are signed in. What says "done", "careful"
+  or "failed" keeps its own colour.
+- Those who run an instance choose the one everybody starts with, which is also the one of the page to sign in.
+
 ## 0.27.0 — 2026-12-30
 
 ### Long requests, much faster

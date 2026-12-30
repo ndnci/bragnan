@@ -1274,6 +1274,24 @@
       "label": "Hologram over kuglen",
       "help": "Mens Bragnan arbejder, projicerer kuglen, hvad den laver: søger, skriver, sender… Din enhed tegner det, ikke serveren."
     },
+    "accent": {
+      "label": "Farve",
+      "about": "Knapper, links og kuglen, i browsere, på din telefon og på din computer. Det, der er gjort, har brug for pleje eller er mislykket, beholder sine egne farver.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Blå",
+        "sky": "Himmelblå",
+        "teal": "Teal",
+        "green": "Grøn",
+        "amber": "Ravgul",
+        "orange": "Orange",
+        "red": "Rød",
+        "pink": "Lyserød",
+        "grey": "Grå"
+      },
+      "ofInstance": "Standard her",
+      "follow": "Gå tilbage til standarden her ({name})"
+    },
     "layout": {
       "label": "Arrangement af startskærmen",
       "about": "Kun startskærmen ændrer sig, overalt hvor du er logget ind: i browsere og i telefonappen.",
@@ -14430,6 +14448,20 @@
         "value_classic": "Klassisk: dine forespørgsler i en kolonne der foldes, samtalen som en tråd i midten, meddelelsesboksen under den. Ingen sfære.",
         "value_workbench": "Arbejdsbænk: dine forespørgsler, derefter samtalen i korte bobler. Til højre, hvad Bragnan laver nu, og under en linje hele svaret.",
         "value_focus": "Læsning: et stort svar og intet andet. Dine forespørgsler er bag en knap over meddelelsesboksen."
+      },
+      "instance_accent": {
+        "name": "Farve på brugerfladen",
+        "about": "Farven på knapper, links og kuglen for dem, der ikke har valgt nogen. Det er også farven på siden til at logge ind.",
+        "value_violet": "Violet",
+        "value_blue": "Blå",
+        "value_sky": "Himmelblå",
+        "value_teal": "Blågrøn",
+        "value_green": "Grøn",
+        "value_amber": "Ravgul",
+        "value_orange": "Orange",
+        "value_red": "Rød",
+        "value_pink": "Lyserød",
+        "value_grey": "Grå"
       },
       "feature_morning_brief": {
         "name": "Morgenbriefing",

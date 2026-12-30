@@ -1274,6 +1274,24 @@
       "label": "Hologramme au-dessus de la sphère",
       "help": "Pendant que Bragnan travaille, la sphère projette ce qu’il fait : chercher, écrire, envoyer… C’est votre appareil qui le dessine, pas le serveur."
     },
+    "accent": {
+      "label": "Couleur",
+      "about": "Les boutons, les liens et la sphère, dans les navigateurs, sur votre téléphone et sur votre ordinateur. Ce qui est fait, ce qui demande de l’attention ou ce qui a échoué garde ses propres couleurs.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Bleu",
+        "sky": "Bleu ciel",
+        "teal": "Bleu-vert",
+        "green": "Vert",
+        "amber": "Ambre",
+        "orange": "Orange",
+        "red": "Rouge",
+        "pink": "Rose",
+        "grey": "Gris"
+      },
+      "ofInstance": "Par défaut ici",
+      "follow": "Revenir au défaut ici ({name})"
+    },
     "layout": {
       "label": "Disposition de l’écran d’accueil",
       "about": "Seul l’écran d’accueil change, partout où vous êtes connecté : dans les navigateurs et dans l’app téléphone.",
@@ -14430,6 +14448,20 @@
         "value_classic": "Classique : vos demandes dans une colonne qui se replie, la conversation en fil au milieu, la zone de message en dessous. Pas de sphère.",
         "value_workbench": "Atelier : vos demandes, puis la conversation en bulles courtes. À droite, ce que Bragnan est en train de faire et, sous un trait, la réponse entière.",
         "value_focus": "Lecture : une grande réponse et rien d’autre. Vos demandes sont derrière un bouton, au-dessus de la zone de message."
+      },
+      "instance_accent": {
+        "name": "Couleur de l’interface",
+        "about": "La couleur des boutons, des liens et de la sphère, pour ceux qui n’en ont choisi aucune. C’est aussi celle de la page de connexion.",
+        "value_violet": "Violet",
+        "value_blue": "Bleu",
+        "value_sky": "Bleu ciel",
+        "value_teal": "Bleu-vert",
+        "value_green": "Vert",
+        "value_amber": "Ambre",
+        "value_orange": "Orange",
+        "value_red": "Rouge",
+        "value_pink": "Rose",
+        "value_grey": "Gris"
       },
       "feature_morning_brief": {
         "name": "Résumé matinal",

@@ -11,6 +11,7 @@
     "./notes": "./src/notes.ts",
     "./together": "./src/together.ts",
     "./highlight": "./src/highlight.ts",
+    "./accents": "./src/accents.ts",
     "./acts": "./src/acts.ts",
     "./blocks": "./src/blocks.ts",
     "./run": "./src/run.ts",

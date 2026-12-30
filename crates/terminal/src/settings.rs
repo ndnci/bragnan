@@ -172,6 +172,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "the home screen in the browser of a phone: same (as on a wide screen), presence, presence-thread, classic or focus",
     ),
     (
+        "colour",
+        "preferences.accent",
+        "the colour of the interface: instance, violet, blue, sky, teal, green, amber, orange, red, pink or grey",
+    ),
+    (
         "sphere",
         "preferences.sphere",
         "the sphere on the home screen: layout (as it is arranged), on or off",

@@ -7,6 +7,8 @@ const DEFAULTS = {
   tabNames: false,
   /** The arrangements of the home screen are shown as they are, or drawn. */
   layoutLook: "pictures" as "pictures" | "drawings",
+  /** The colour of the last person of this phone: what it opens in, before their instance answers. */
+  accent: "",
   /** The first visit was shown around. */
   shownAround: false,
   /** The requests whose note about their topic was closed, the last ones. */
