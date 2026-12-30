@@ -17401,6 +17401,14 @@
         "name": "Recente bestanden",
         "about": "De bestanden die het laatst zijn toegevoegd of gewijzigd."
       },
+      "folder": {
+        "name": "Bestanden en mappen",
+        "about": "De verkenner van je bestanden, geopend op de map die je kiest."
+      },
+      "file": {
+        "name": "Snelkoppeling naar een bestand",
+        "about": "Eén bestand of één map binnen handbereik: één klik opent het."
+      },
       "mail": {
         "name": "Ongelezen e-mail",
         "about": "Wie je een bericht stuurde en waarover, uit elk van je inboxen. Niets wordt als gelezen gemarkeerd."
@@ -17514,7 +17522,18 @@
       "imageAbout": "De meest recente worden weergegeven. Zoek om een andere te vinden.",
       "imageChoose": "Kies een afbeelding",
       "imageNone": "Geen afbeelding gevonden.",
-      "imageUpload": "Een afbeelding uploaden"
+      "imageUpload": "Een afbeelding uploaden",
+      "folder": "Map",
+      "folderAbout": "De map waarop het opent.",
+      "folderChoose": "Een map kiezen",
+      "folderNone": "Geen map komt overeen.",
+      "last": "Terug naar de laatste map",
+      "lastAbout": "Op elk apparaat opent het weer waar je gebleven was.",
+      "what": "Wat het opent",
+      "file": "Bestand",
+      "fileAbout": "De meest recente worden weergegeven. Zoek om een ander bestand te vinden.",
+      "fileChoose": "Een bestand kiezen",
+      "fileNone": "Geen bestand komt overeen."
     },
     "agenda": {
       "none": "Er is geen agenda verbonden.",
@@ -17643,6 +17662,9 @@
       "doAbout": "Je ziet hem wanneer je naar Bragnan komt. Het startscherm blijft één tik verwijderd.",
       "undo": "Het startscherm als eerste openen",
       "undoAbout": "Deze pagina blijft hier bij de andere pagina's."
+    },
+    "file": {
+      "gone": "Het is er niet meer."
     }
   }
 }

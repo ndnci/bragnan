@@ -17401,6 +17401,14 @@
         "name": "Son dosyalar",
         "about": "En son eklenen veya değiştirilen dosyalar."
       },
+      "folder": {
+        "name": "Dosyalar ve klasörler",
+        "about": "Dosyalarınızın gezgini, seçtiğiniz klasörde açılır."
+      },
+      "file": {
+        "name": "Bir dosyaya kısayol",
+        "about": "Elinizin altında bir dosya veya bir klasör: bir tıklamayla açılır."
+      },
       "mail": {
         "name": "Okunmamış e-posta",
         "about": "Gelen kutularınızın her birinden size kimin, ne hakkında yazdığı. Hiçbir şey okundu olarak işaretlenmez."
@@ -17514,7 +17522,18 @@
       "imageAbout": "En son eklenenler listelenir. Başka bir tane bulmak için arayın.",
       "imageChoose": "Bir resim seç",
       "imageNone": "Eşleşen resim yok.",
-      "imageUpload": "Resim yükle"
+      "imageUpload": "Resim yükle",
+      "folder": "Klasör",
+      "folderAbout": "Açıldığı klasör.",
+      "folderChoose": "Bir klasör seçin",
+      "folderNone": "Eşleşen klasör yok.",
+      "last": "Son klasöre geri dönün",
+      "lastAbout": "Her cihazda, bıraktığınız yerden yeniden açılır.",
+      "what": "Neyi açar",
+      "file": "Dosya",
+      "fileAbout": "En son kullanılanlar listelenir. Başka birini bulmak için arayın.",
+      "fileChoose": "Bir dosya seçin",
+      "fileNone": "Eşleşen dosya yok."
     },
     "agenda": {
       "none": "Bağlı takvim yok.",
@@ -17643,6 +17662,9 @@
       "doAbout": "Bragnan'a geldiğinizde bunu görürsünüz. Ana ekran bir tuş uzağınızda kalır.",
       "undo": "Ana ekranı ilk açın",
       "undoAbout": "Bu sayfa diğerleriyle birlikte burada kalır."
+    },
+    "file": {
+      "gone": "Artık orada değil."
     }
   }
 }

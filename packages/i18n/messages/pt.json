@@ -17401,6 +17401,14 @@
         "name": "Arquivos recentes",
         "about": "Os arquivos adicionados ou alterados por último."
       },
+      "folder": {
+        "name": "Ficheiros e pastas",
+        "about": "O explorador dos seus ficheiros, aberto na pasta que escolher."
+      },
+      "file": {
+        "name": "Atalho para um ficheiro",
+        "about": "Um ficheiro ou uma pasta ao alcance: basta um clique para abrir."
+      },
       "mail": {
         "name": "E-mails não lidos",
         "about": "Quem escreveu para você e sobre o quê, de cada uma de suas caixas de entrada. Nada é marcado como lido."
@@ -17514,7 +17522,18 @@
       "imageAbout": "As mais recentes estão listadas. Pesquise para encontrar outra.",
       "imageChoose": "Escolher uma imagem",
       "imageNone": "Nenhuma imagem corresponde.",
-      "imageUpload": "Carregar uma imagem"
+      "imageUpload": "Carregar uma imagem",
+      "folder": "Pasta",
+      "folderAbout": "A pasta em que abre.",
+      "folderChoose": "Escolha uma pasta",
+      "folderNone": "Nenhuma pasta corresponde.",
+      "last": "Voltar à última pasta",
+      "lastAbout": "Em cada dispositivo, volta a abrir onde parou.",
+      "what": "O que abre",
+      "file": "Ficheiro",
+      "fileAbout": "Os mais recentes estão listados. Pesquise para encontrar outro.",
+      "fileChoose": "Escolha um ficheiro",
+      "fileNone": "Nenhum ficheiro corresponde."
     },
     "agenda": {
       "none": "Nenhum calendário está ligado.",
@@ -17643,6 +17662,9 @@
       "doAbout": "Vê-a ao entrar no Bragnan. O ecrã inicial fica a um toque de distância.",
       "undo": "Abrir o ecrã inicial primeiro",
       "undoAbout": "Esta página fica aqui com as outras."
+    },
+    "file": {
+      "gone": "Já não está lá."
     }
   }
 }

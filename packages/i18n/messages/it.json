@@ -17401,6 +17401,14 @@
         "name": "File recenti",
         "about": "Gli ultimi file aggiunti o modificati."
       },
+      "folder": {
+        "name": "File e cartelle",
+        "about": "L'esploratore dei tuoi file, aperto sulla cartella che scegli."
+      },
+      "file": {
+        "name": "Collegamento a un file",
+        "about": "Un file o una cartella a portata di mano: un clic e si apre."
+      },
       "mail": {
         "name": "Email non lette",
         "about": "Chi ti ha scritto e di cosa, da ciascuna delle tue caselle di posta. Nulla viene segnato come letto."
@@ -17514,7 +17522,18 @@
       "imageAbout": "Sono elencate le più recenti. Cerca per trovarne un'altra.",
       "imageChoose": "Scegli un'immagine",
       "imageNone": "Nessuna immagine corrisponde.",
-      "imageUpload": "Carica un'immagine"
+      "imageUpload": "Carica un'immagine",
+      "folder": "Cartella",
+      "folderAbout": "Quella su cui si apre.",
+      "folderChoose": "Scegli una cartella",
+      "folderNone": "Nessuna cartella corrisponde.",
+      "last": "Torna all’ultima cartella",
+      "lastAbout": "Su ogni dispositivo, si riapre dove l'hai lasciata.",
+      "what": "Cosa apre",
+      "file": "File",
+      "fileAbout": "Sono elencati i più recenti. Cerca per trovarne un altro.",
+      "fileChoose": "Scegli un file",
+      "fileNone": "Nessun file corrisponde."
     },
     "agenda": {
       "none": "Nessun calendario è collegato.",
@@ -17643,6 +17662,9 @@
       "doAbout": "La vedi quando arrivi su Bragnan. La schermata iniziale resta a una pressione di distanza.",
       "undo": "Apri per prima la schermata iniziale",
       "undoAbout": "Questa pagina resta qui insieme alle altre."
+    },
+    "file": {
+      "gone": "Non è più lì."
     }
   }
 }
