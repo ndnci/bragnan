@@ -1951,6 +1951,7 @@
       "mismatch": "Das stimmt nicht überein.",
       "count": "Falsche Anzahl.",
       "taken": "Dieser Name wird schon verwendet.",
+      "exists": "Es ist schon da.",
       "folder_kept": "Dieser Ordner wird bereits aktuell gehalten.",
       "folders_full": "Du hältst bereits {$keptFolders} Ordner aktuell. Entferne zuerst einen.",
       "not_member": "Diese Person ist kein Mitglied des Arbeitsbereichs.",
@@ -13020,7 +13021,8 @@
       "workshop": "Werkstatt",
       "apps": "Apps schreiben",
       "general": "Allgemein",
-      "installed": "Installierte Apps"
+      "installed": "Installierte Apps",
+      "pages": "Seiten"
     },
     "names": {
       "addresses_create": "Eine Adresse anlegen",
@@ -13066,7 +13068,7 @@
       "set_morning_brief": "Morgenbriefing einrichten",
       "create_automation_script": "Ein Automationsprogramm schreiben",
       "create_credential": "Neue Zugangsdaten speichern",
-      "create_reminder": "Eine Erinnerung einstellen",
+      "create_reminder": "Eine Erinnerung erstellen",
       "create_task": "Eine Aufgabe anlegen",
       "delegate": "Eine Teilaufgabe delegieren",
       "tell_helpers": "Unter Helfern austauschen",
@@ -13198,7 +13200,9 @@
       "computer_code": "Arbeit an einen Coding-Agenten auf meinem Computer vergeben",
       "import_propose": "Vorschlagen, es in Bragnan zu erledigen",
       "copy_data": "Daten in eine Tabelle kopieren",
-      "list_data_copies": "Die Datenkopien ansehen"
+      "list_data_copies": "Die Datenkopien ansehen",
+      "list_pages": "Die Seiten ansehen",
+      "change_page": "Seiten erstellen und ändern"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -13284,7 +13288,7 @@
       "mail_draft": "Schreibt eine E-Mail und legt sie in deine Entwürfe; nichts wird gesendet.",
       "mail_read": "Liest eine E-Mail, ohne sie als gelesen zu markieren.",
       "mail_search": "Findet E-Mails in deinem Postfach, nach Absender, Wörtern oder Datum.",
-      "mail_send": "Sendet eine E-Mail von deinem Konto, nachdem du zugestimmt hast.",
+      "mail_send": "Schickt eine E-Mail von deinem Konto, nachdem du zugestimmt hast.",
       "read_file": "Liest den Text einer deiner Dateien.",
       "linked_files": "Findet die Notizen, die eine Notiz benennt, und diejenigen, die sie benennen.",
       "read_comments": "Liest, was Leute neben einer Datei geschrieben haben.",
@@ -13376,7 +13380,9 @@
       "computer_code": "Lässt einen Coding-Agenten, den du auf deinem Computer installiert hast, an einem Projekt arbeiten.",
       "import_propose": "Zeigt Karten darüber, was Bragnan selbst tun könnte, anstelle der Dienste, die der andere Assistent genutzt hat.",
       "copy_data": "Kopiert im Hintergrund, was ein verbundener Dienst enthält, in eine deiner Tabellen.",
-      "list_data_copies": "Liest, wo die Kopien deiner verbundenen Dienste sind und warum eine hängt."
+      "list_data_copies": "Liest, wo die Kopien deiner verbundenen Dienste sind und warum eine hängt.",
+      "list_pages": "Liest die Liste deiner Seiten und was darauf steht.",
+      "change_page": "Erstellt Seiten für dich und fügt hinzu, ändert oder entfernt, was darauf steht."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -13554,7 +13560,9 @@
       "computer_code": "Übergibt eine Aufgabe an einen Coding-Agenten, den du auf deinem Computer installiert und angemeldet hast, wie z. B. Claude Code oder Codex, in einem Ordner, den du von Bragnan ändern lässt. Er arbeitet dort bis zu {$codingAgentMinutes} Minuten lang selbstständig, dann liest Bragnan, was er antwortet. Er fragt dich jedes Mal, auf dem Computer oder in Bragnan, es sei denn, du hast für diesen Agenten etwas anderes gewählt; nachdem er etwas von außen gelesen hat, fragt er dich immer. Der Computer fragt dich erneut vor einem Befehl, oder bevor der Agent seinen Ordner verlässt. Ein Coding-Agent hat auf diesem Computer die gleichen Rechte wie du: Einer, der nicht fragt, wird nicht zurückgehalten. Was er nutzt, wird auf deinem eigenen Konto bei seinem Hersteller gezählt.",
       "import_propose": "Zeigt auf dem Bildschirm des Imports Karten darüber, was Bragnan selbst tun könnte, anstelle eines externen Dienstes oder eines Programms des anderen Assistenten, jeweils mit einem Kästchen. Danach schreibt es auf jede angehakte Karte, was daraus geworden ist. Vor dem Anhaken wird nichts getan, und im anderen Dienst wird nichts geändert oder gelöscht. Es ist nur in der Unterhaltung vorhanden, die sich um diesen Import kümmert.",
       "copy_data": "Kopiert eine ganze Liste eines Dienstes, den du in APIs verbunden hast, wie eine Notion-Datenbank oder eine Airtable-Tabelle, in eine deiner Tabellen. Es liest die erste Seite, bevor es beginnt, dann arbeitet dieser Server im Hintergrund weiter, langsam genug für den Dienst. Nach einem Fehler macht er bei der letzten Zeile weiter, und keine Zeile wird doppelt hinzugefügt. Es ist eine Kopie: Spätere Änderungen im Dienst kommen nicht mit. Im Dienst wird nichts geschrieben oder gelöscht, und dein Schlüssel geht nirgendwo anders hin. In einem gemeinsamen Bereich sehen die anderen die Zeilen.",
-      "list_data_copies": "Liest die Liste deiner eigenen Kopien: von welchem Dienst, in welche Tabelle, wie viele Zeilen, worauf sie wartet und was nicht behalten werden konnte. Es ändert nichts."
+      "list_data_copies": "Liest die Liste deiner eigenen Kopien: von welchem Dienst, in welche Tabelle, wie viele Zeilen, worauf sie wartet und was nicht behalten werden konnte. Es ändert nichts.",
+      "list_pages": "Liest die Namen deiner Seiten und für eine Seite, was jedes Widget zeigt: seine Art, seinen Titel, die ersten Wörter einer Notiz oder einer angehefteten Antwort. Es ändert nichts und sieht niemals die Seiten von jemand anderem.",
+      "change_page": "Erstellt eine Seite, gibt ihr einen anderen Namen, ein anderes Symbol oder eine andere Farbe und fügt Widgets hinzu, ändert oder entfernt sie, wenn du es verlangst. Eine Notiz oder eine angeheftete Antwort, die es entfernt, ist endgültig weg. Es löscht niemals eine Seite: Das tust du auf dem Bildschirm deiner Seiten. Es kann dort nichts anzeigen, was du nicht selbst öffnen könntest."
     }
   },
   "notFound": {
@@ -14707,6 +14715,18 @@
         "about": "Personen erstellen eigene Tabellen (Anwendungen, Bestand, Kontakte…), mit den von ihnen gewählten Spalten. Ihr Assistent und ihre Automatisierungen füllen sie und zählen, was darin ist. Das Ausschalten löscht nichts.",
         "value_on": "Ein: Jeder hat Tabellen im Menü",
         "value_off": "Aus: Die Tabellen bleiben erhalten, und niemand öffnet sie"
+      },
+      "feature_pages": {
+        "name": "Seiten",
+        "about": "Personen gestalten eigene Bildschirme mit dem, was sie zusammen sehen möchten: Antworten, Tabellen, Apps, Notizen, ihren Kalender und ihre Aufgaben. Eine Schaltfläche oben schaltet Bragnan um, um sie anzuzeigen. Wenn du sie ausschaltest, wird nichts gelöscht.",
+        "value_on": "Ein: Alle können Seiten erstellen",
+        "value_off": "Aus: Die Seiten bleiben erhalten, und niemand öffnet sie"
+      },
+      "feature_weather": {
+        "name": "Wetter",
+        "about": "Eine Seite kann das Wetter einer Stadt anzeigen. Dieser Server liest es bei Open-Meteo, einem Dienst, der für nicht-kommerzielle Nutzung kostenlos ist: Es wird nur die Stadt gesendet, nie, wer fragt. Wenn deine Instanz für ein Unternehmen ist, lies zuerst deren Bedingungen oder schalte es aus.",
+        "value_on": "An: Das Wetter kann auf eine Seite gesetzt werden",
+        "value_off": "Aus: Es wird nichts bei Open-Meteo angefragt"
       },
       "feature_tasks_alone": {
         "name": "Allein erledigte Aufgaben",
@@ -16576,6 +16596,16 @@
       "title": "„{name}“ löschen?",
       "what": "Diese Anordnung geht verloren. Wenn es die auf deinem Bildschirm ist, kehrst du zur Anordnung der Instanz zurück.",
       "do": "Löschen"
+    },
+    "page": {
+      "title": "Die Seite „{name}“ löschen?",
+      "what": "Die Seite und die darauf angehefteten Notizen und Antworten werden endgültig gelöscht. Deine Tabellen, deine Apps und deine Anfragen bleiben.",
+      "do": "Löschen"
+    },
+    "pageTile": {
+      "title": "„{name}“ von dieser Seite entfernen?",
+      "what": "Eine Notiz oder eine angeheftete Antwort wird endgültig gelöscht. Was von anderswo in Bragnan kommt, bleibt dort.",
+      "do": "Entfernen"
     }
   },
   "brief": {
@@ -16974,7 +17004,17 @@
     "openStopped": "Lies alles, was es gefunden hat, bevor es stoppte, und schreibe dort, um den Rest anzufordern.",
     "goPast": "Ab seinem nächsten Lauf geht es an einer Grenze von selbst weiter, statt dort zu stoppen. Es kann mehr kosten. Die Budgets stoppen es weiterhin.",
     "putInBrief": "Ab dem nächsten Briefing teilt es mit, was sie finden. An den Tagen, an denen das Briefing nicht kommt, kommen sie allein.",
-    "keepApart": "Nichts ändert sich, und Bragnan schlägt es für diese nicht erneut vor."
+    "keepApart": "Nichts ändert sich, und Bragnan schlägt es für diese nicht erneut vor.",
+    "pages": {
+      "turn": "Dreht Bragnan um: Auf der anderen Seite sind die Seiten, die du selbst anordnest. Alt+P bewirkt dasselbe.",
+      "back": "Zeigt Bragnan wieder, wo du ihn verlassen hast. Alt+P bewirkt dasselbe.",
+      "arrange": "Verschiebt, ändert die Größe, ändert und entfernt, was auf dieser Seite ist. Jede Änderung wird sofort gespeichert.",
+      "new": "Eine Seite beginnt leer oder mit bereits vorhandenen Widgets. Nur du siehst sie.",
+      "add": "Legt deinen Kalender, eine Tabelle, eine Notiz, eine App und mehr auf diese Seite. Was sie zeigt, bleibt an seinem eigenen Ort.",
+      "upload": "Das Bild geht in deine Dateien und dann auf diese Seite.",
+      "askNew": "Leert dieses Widget für ein anderes Thema. Die Unterhaltung bleibt in deinen Anfragen.",
+      "askOpen": "Zeigt diese Unterhaltung auf dem Startbildschirm, mit allem, was Bragnan dafür getan hat."
+    }
   },
   "asGoal": {
     "title": "Ziel",
@@ -17100,5 +17140,335 @@
     "emptied": "{count, plural, one {# Zelle leer gelassen} other {# Zellen leer gelassen}}",
     "forget": "Dies nicht mehr anzeigen",
     "open": "Die Tabelle öffnen"
+  },
+  "pages": {
+    "title": "Deine Seiten",
+    "intro": "Eigene Bildschirme: Lege auf jeden, was du zusammen sehen möchtest.",
+    "home": "Zurück zu Bragnan",
+    "open": "Deine Seiten",
+    "off": "Seiten sind auf diesem Bragnan ausgeschaltet. Die von dir erstellten bleiben erhalten.",
+    "all": "Alle deine Seiten",
+    "new": "Neue Seite",
+    "search": "Deine Seiten durchsuchen",
+    "noneFound": "Keine Seite passt zu „{words}“.",
+    "full": "Du hast {max} Seiten, so viele wie es höchstens geben kann. Lösche eine, um eine weitere zu erstellen.",
+    "fullPage": "Diese Seite enthält {max} Widgets, so viele wie möglich. Entferne eines, um ein weiteres hinzuzufügen.",
+    "holds": "{count, plural, =0 {Leer} one {# Widget} other {# Widgets}}",
+    "more": "„{name}“ ändern oder löschen",
+    "delete": "Die Seite löschen",
+    "arrange": "Anordnen",
+    "done": "Fertig",
+    "empty": "Hier ist noch nichts. Füge deinen Tag, eine Tabelle, eine Notiz oder eine App hinzu; eine Antwort von Bragnan wird über den Pfeil neben „Kopieren“ darunter angeheftet.",
+    "list": {
+      "at": "Zu {n} gehen",
+      "first": "Erste Karten",
+      "previous": "Vorherige Karten",
+      "next": "Weitere Karten",
+      "last": "Letzte Karten"
+    },
+    "form": {
+      "edit": "Name und Farbe",
+      "name": "Name",
+      "icon": "Symbol",
+      "iconUsual": "Das Übliche",
+      "colour": "Farbe",
+      "noColour": "Die der App",
+      "make": "Die Seite erstellen"
+    },
+    "starts": {
+      "title": "Womit beginnt sie?",
+      "blank": {
+        "name": "Leer",
+        "about": "Du legst alles selbst darauf."
+      },
+      "day": {
+        "name": "Mein Tag",
+        "about": "Dein Kalender, deine Aufgaben, was auf dich wartet, die Uhrzeit und ein Feld zum Fragen."
+      },
+      "work": {
+        "name": "Bei der Arbeit",
+        "about": "Deine Aufgaben, eine Notiz, was auf dich wartet und deine Automatisierungen."
+      }
+    },
+    "kinds": {
+      "answer": {
+        "name": "Antwort",
+        "about": "Eine Antwort von Bragnan, so aufbewahrt, wie sie war, mit ihren Diagrammen und Tabellen."
+      },
+      "note": {
+        "name": "Notiz",
+        "about": "Ein Text, den du schreibst: eine Liste, ein Link, etwas zum Merken."
+      },
+      "table": {
+        "name": "Tabelle",
+        "about": "Eine deiner Tabellen oder eine ihrer Ansichten, immer aktuell."
+      },
+      "app": {
+        "name": "App",
+        "about": "Der Bildschirm einer App, die du installiert hast."
+      },
+      "agenda": {
+        "name": "Kalender",
+        "about": "Heute und die folgenden Tage, aus deinen Kalendern."
+      },
+      "tasks": {
+        "name": "Aufgaben",
+        "about": "Was du zu tun hast, der nächste Tag zuerst."
+      },
+      "inbox": {
+        "name": "Wartet auf dich",
+        "about": "Was Bragnan dich fragt und was du noch nicht gelesen hast."
+      },
+      "automations": {
+        "name": "Automatisierungen",
+        "about": "Die, die eingeschaltet sind, und wann jede als Nächstes läuft."
+      },
+      "clock": {
+        "name": "Uhr",
+        "about": "Die Uhrzeit und das Datum, hier oder in einer anderen Stadt."
+      },
+      "ask": {
+        "name": "Bragnan fragen",
+        "about": "Frag etwas mit deinen Dateien und lies die Antwort, ohne die Seite zu verlassen."
+      },
+      "requests": {
+        "name": "Letzte Anfragen",
+        "about": "Was du zuletzt gefragt hast, um es wieder zu öffnen."
+      },
+      "files": {
+        "name": "Neueste Dateien",
+        "about": "Die zuletzt hinzugefügten oder geänderten Dateien."
+      },
+      "mail": {
+        "name": "Ungelesene E-Mails",
+        "about": "Wer dir geschrieben hat und worüber, aus jedem deiner Postfächer. Nichts wird als gelesen markiert."
+      },
+      "reminders": {
+        "name": "Erinnerungen",
+        "about": "Die nächsten und wann sie kommen."
+      },
+      "birthdays": {
+        "name": "Geburtstage",
+        "about": "Die der Personen, die Bragnan kennt, die nächsten zuerst."
+      },
+      "goals": {
+        "name": "Ziele",
+        "about": "Woran Bragnan für dich weiterarbeitet und wie weit es ist."
+      },
+      "month": {
+        "name": "Monat",
+        "about": "Ein kleiner Kalender. Ein Punkt markiert die Tage, an denen etwas ansteht."
+      },
+      "weather": {
+        "name": "Wetter",
+        "about": "Jetzt und die kommenden Tage, in der Stadt deiner Wahl."
+      },
+      "links": {
+        "name": "Verknüpfungen",
+        "about": "Die Websites, die du oft öffnest, mit einem Klick erreichbar."
+      },
+      "countdown": {
+        "name": "Countdown",
+        "about": "Die verbleibenden Tage bis zu einem Tag, der dir wichtig ist."
+      },
+      "timer": {
+        "name": "Timer",
+        "about": "Zählt die von dir gewählten Minuten herunter und klingelt, wenn die Seite geöffnet ist."
+      },
+      "image": {
+        "name": "Bild",
+        "about": "Ein Bild aus deinen Dateien, so groß, wie du möchtest."
+      },
+      "spending": {
+        "name": "Ausgaben",
+        "about": "Was die Modelle diesen Monat kosten und wie nah du deinen Limits bist."
+      },
+      "health": {
+        "name": "Gesundheit",
+        "about": "Schritte, Schlaf, Herz und Gewicht, wie dein Telefon sie zuletzt gesendet hat."
+      },
+      "bank": {
+        "name": "Konten",
+        "about": "Was auf jedem deiner Bankkonten ist."
+      },
+      "unknown": {
+        "name": "Etwas Neueres",
+        "about": "Bragnan zeigt es an, sobald deine App aktuell ist."
+      }
+    },
+    "tile": {
+      "add": "Widget hinzufügen",
+      "change": "Dieses Widget ändern",
+      "search": "Suchen, was hinzugefügt werden soll",
+      "noneFound": "Nichts passt.",
+      "answers": "Um eine Antwort von Bragnan hier zu behalten, öffne den Pfeil neben „Kopieren“ darunter und dann „Auf einer Seite anheften“.",
+      "note": "Text",
+      "noteAbout": "Listen, Links und **Fettdruck** werden wie in einer Antwort dargestellt.",
+      "emptyNote": "Diese Notiz ist leer.",
+      "zone": "Stadt",
+      "zoneAbout": "Deine folgt dir, wenn du reist. Eine andere bleibt, wie sie ist.",
+      "title": "Titel",
+      "titleAbout": "Leer wird sie nach dem benannt, was sie zeigt.",
+      "colour": "Farbe",
+      "table": "Tabelle",
+      "tableChoose": "Eine Tabelle wählen",
+      "noTable": "Keine Tabelle passt.",
+      "newTable": "Tabelle erstellen",
+      "view": "Ansicht",
+      "viewAll": "Alle ihre Zeilen",
+      "app": "App",
+      "appAbout": "Nur die installierten Apps mit einem Bildschirm werden aufgeführt.",
+      "appChoose": "Eine App wählen",
+      "noApp": "Keine App passt.",
+      "moreApps": "Die anderen Apps ansehen",
+      "open": "„{name}“ öffnen",
+      "up": "„{name}“ nach oben verschieben",
+      "down": "„{name}“ nach unten verschieben",
+      "edit": "„{name}“ ändern",
+      "remove": "„{name}“ von der Seite entfernen",
+      "at": "{name}: Spalte {column}, Zeile {row}, {width} breit, {height} hoch",
+      "keys": "Halte einen Titel gedrückt, um ein Widget zu verschieben, und seine Ecke, um seine Größe zu ändern. Mit der Tastatur: die Pfeiltasten und die Umschalttaste zusammen mit den Pfeiltasten für die Größe.",
+      "firstRows": "{shown} von {total} Zeilen. Die anderen sind in der Tabelle.",
+      "place": "Stadt",
+      "placeAbout": "Gib ihren Namen ein und wähle sie dann in der Liste aus.",
+      "placeChoose": "Stadt wählen",
+      "placeType": "Gib die ersten Buchstaben einer Stadt ein.",
+      "placeNone": "Keine Stadt passt.",
+      "unit": "Grad",
+      "celsius": "Celsius",
+      "fahrenheit": "Fahrenheit",
+      "links": "Websites",
+      "linksAbout": "Ohne Namen wird die Adresse der Website angezeigt.",
+      "linkUrl": "Adresse der Website {n}",
+      "linkName": "Name der Website {n}",
+      "linkNameHint": "Name",
+      "linkWrong": "Dies ist nicht die Adresse einer Website.",
+      "linkRemove": "Website {n} entfernen",
+      "linkAdd": "Website hinzufügen",
+      "day": "Tag",
+      "dayAbout": "Gib ihm einen Titel, zum Beispiel „Urlaub“. Sobald er in der Vergangenheit liegt, werden die Tage seitdem gezählt.",
+      "minutes": "Minuten",
+      "image": "Bild",
+      "imageAbout": "Die neuesten werden aufgelistet. Suche, um ein anderes zu finden.",
+      "imageChoose": "Bild auswählen",
+      "imageNone": "Kein Bild passt.",
+      "imageUpload": "Bild hochladen"
+    },
+    "agenda": {
+      "none": "Kein Kalender ist verbunden.",
+      "connect": "Kalender verbinden",
+      "free": "Nichts in den nächsten {days} Tagen.",
+      "today": "Heute",
+      "allDay": "Ganztägig"
+    },
+    "inbox": {
+      "nothing": "Nichts wartet auf dich.",
+      "waiting": "{count, plural, one {# Sache wartet auf deine Antwort} other {# Sachen warten auf deine Antwort}}"
+    },
+    "automations": {
+      "none": "Keine Automatisierung ist eingeschaltet.",
+      "next": "Läuft {when}"
+    },
+    "ask": {
+      "label": "Bragnan fragen",
+      "empty": "Stelle eine Frage: Die Antwort wird hier geschrieben.",
+      "new": "Neue Frage",
+      "open": "Groß öffnen"
+    },
+    "pin": {
+      "menu": "Auf einer Seite anheften…",
+      "title": "Auf einer Seite anheften",
+      "intro": "Es bleibt dort so, wie es jetzt ist. Was es von selbst liest (das Wetter, deine Daten), wird weiterhin gelesen.",
+      "what": "Was anheften",
+      "whole": "Die ganze Antwort",
+      "where": "Seite",
+      "done": "Auf „{page}“ angeheftet.",
+      "see": "Seite ansehen",
+      "make": "Neue Seite",
+      "madeName": "Meine Seite",
+      "do": "Anheften",
+      "view": "{n} ansehen",
+      "name": "Name der Seite"
+    },
+    "phone": {
+      "app": "Diese App öffnet sich vorerst auf einem Computer.",
+      "ask": "Ein Druck auf das Nachrichtenfeld des Startbildschirms."
+    },
+    "files": {
+      "none": "Noch keine Datei."
+    },
+    "mail": {
+      "none": "Alles ist gelesen.",
+      "notYet": "Noch kein E-Mail-Konto verbunden.",
+      "connect": "Konto verbinden",
+      "failed": "{count, plural, one {Ein Posteingang konnte nicht gelesen werden.} other {# Posteingänge konnten nicht gelesen werden.}}",
+      "look": "Meine Konten ansehen",
+      "noSubject": "Kein Betreff"
+    },
+    "birthdays": {
+      "none": "Kein Geburtstag in den kommenden Wochen.",
+      "in": "{days, plural, =0 {Heute} =1 {Morgen} other {In # Tagen}}"
+    },
+    "goals": {
+      "none": "Kein Ziel in Arbeit."
+    },
+    "month": {
+      "before": "Vorheriger Monat",
+      "after": "Nächster Monat",
+      "now": "Zurück zu diesem Monat",
+      "held": "etwas ist geplant"
+    },
+    "weather": {
+      "today": "Heute",
+      "feels": "fühlt sich an wie {degrees}",
+      "wind": "Wind",
+      "rain": "Regenwahrscheinlichkeit",
+      "source": "Wetterdaten von Open-Meteo.com",
+      "sky": {
+        "clear": "Klarer Himmel",
+        "fewClouds": "Ein paar Wolken",
+        "clouds": "Bewölkt",
+        "fog": "Nebel",
+        "drizzle": "Nieselregen",
+        "rain": "Regen",
+        "snow": "Schnee",
+        "showers": "Schauer",
+        "storm": "Gewitter"
+      }
+    },
+    "countdown": {
+      "today": "Heute",
+      "left": "{days, plural, one {Tag übrig} other {Tage übrig}}",
+      "gone": "{days, plural, one {Tag her} other {Tage her}}"
+    },
+    "timer": {
+      "start": "Start",
+      "pause": "Pause",
+      "goOn": "Weiter",
+      "again": "Von vorne beginnen",
+      "over": "Die Zeit ist abgelaufen"
+    },
+    "image": {
+      "gone": "Dieses Bild ist nicht mehr in deinen Dateien."
+    },
+    "spending": {
+      "month": "Diesen Monat, davon heute {today}",
+      "of": "{spent} von {limit}",
+      "periods": {
+        "day": "Tageslimit",
+        "week": "Wochenlimit",
+        "month": "Monatslimit"
+      }
+    },
+    "health": {
+      "notYet": "Noch kein Telefon sendet deine Gesundheitsdaten.",
+      "connect": "So geht's",
+      "today": "Heute"
+    },
+    "bank": {
+      "notYet": "Noch kein Bankkonto verbunden.",
+      "connect": "Bank verbinden",
+      "unknown": "Unbekannt"
+    }
   }
 }

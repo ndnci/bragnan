@@ -47,10 +47,20 @@ export function DisabledReason({
 }
 
 /** A button whose name alone does not say what it does, or what it changes: says it on hover, focus or touch. */
-export function Explained({ info, children }: { info: ReactNode; children: ReactElement }) {
+export function Explained({
+  info,
+  quiet,
+  children,
+}: {
+  info: ReactNode;
+  /** Pressed already: what it brought is not covered. */
+  quiet?: boolean;
+  children: ReactElement;
+}) {
   return (
     <Tooltip
       label={info}
+      disabled={quiet}
       multiline
       w="max-content"
       maw={280}

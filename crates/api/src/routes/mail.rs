@@ -3,6 +3,10 @@
 //! never returned. Commands by email are off until the person lists the senders allowed to send
 //! them and the server whose authentication results are trusted.
 
+use std::collections::HashMap;
+use std::sync::Mutex;
+use std::time::{Duration, Instant};
+
 use axum::{
     Json,
     extract::{Path, State},
@@ -151,6 +155,123 @@ pub async fn list(
     let all = accounts::list(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(all.into_iter().map(dto).collect()))
+}
+
+/// An email that was not read yet: who wrote and about what, never its text.
+#[derive(Clone, Serialize, ToSchema)]
+pub struct UnreadMessage {
+    pub account_id: Uuid,
+    pub uid: u32,
+    pub from: String,
+    pub subject: String,
+    /// RFC 3339.
+    pub date: Option<String>,
+}
+
+#[derive(Clone, Serialize, ToSchema)]
+pub struct UnreadMail {
+    /// The newest first, from every account.
+    pub messages: Vec<UnreadMessage>,
+    /// The accounts whose inbox could not be read.
+    pub failed: Vec<Uuid>,
+    /// How many accounts were looked at.
+    pub accounts: usize,
+}
+
+/// What each person was last told, for the pages they have open side by side.
+pub type LastUnread = Mutex<HashMap<Uuid, (Instant, UnreadMail)>>;
+const UNREAD_KEPT: Duration = Duration::from_secs(60);
+const UNREAD_TIMEOUT: Duration = Duration::from_secs(20);
+const MOST_UNREAD: usize = 20;
+/// Accounts read at once at most.
+const MOST_READ: usize = 5;
+
+#[utoipa::path(get, operation_id = "listUnreadMail", path = "/api/v1/mail/unread", tag = "mail",
+    responses((status = 200, body = UnreadMail, description = "Of the inbox of each account; nothing is marked read"),
+        (status = 401, body = Problem)))]
+pub async fn unread(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<UnreadMail>> {
+    if let Some((at, last)) = last_unread(&state).get(&ctx.user_id)
+        && at.elapsed() < UNREAD_KEPT
+    {
+        return Ok(Json(last.clone()));
+    }
+    let scope = ctx.scope();
+    let mut tx = state.db.scoped(scope).await?;
+    let all = accounts::list(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    let mut found = UnreadMail {
+        messages: Vec::new(),
+        failed: Vec::new(),
+        accounts: all.len().min(MOST_READ),
+    };
+    let from = &state;
+    let read = all.iter().take(MOST_READ).map(|a| async move {
+        // A password that was refused is not tried again until the person mends the account: some services
+        // close the door after a few.
+        if matches!(a.status.as_str(), "auth_failed" | "needs_sign_in") {
+            return (a, Err(Error::field("server", "auth_failed")));
+        }
+        let read = tokio::time::timeout(UNREAD_TIMEOUT, unread_of(from, scope, a)).await;
+        (
+            a,
+            read.unwrap_or_else(|_| Err(Error::field("server", "unreachable"))),
+        )
+    });
+    for (account, read) in futures_util::future::join_all(read).await {
+        match read {
+            Ok(messages) => found.messages.extend(messages.into_iter().map(|m| UnreadMessage {
+                account_id: account.id,
+                uid: m.uid,
+                from: m.from,
+                subject: m.subject,
+                date: m.date,
+            })),
+            Err(e) => {
+                if account.status != "auth_failed" && e.fields.iter().any(|f| f.code == "auth_failed") {
+                    let mut tx = state.db.scoped(scope).await?;
+                    accounts::set_status(&mut tx, account.id, "auth_failed", None).await?;
+                    tx.commit().await.map_err(db_err)?;
+                }
+                found.failed.push(account.id);
+            }
+        }
+    }
+    let when = |m: &UnreadMessage| {
+        m.date
+            .as_deref()
+            .and_then(|d| OffsetDateTime::parse(d, &time::format_description::well_known::Rfc3339).ok())
+    };
+    found.messages.sort_by_key(|m| std::cmp::Reverse(when(m)));
+    found.messages.truncate(MOST_UNREAD);
+    let mut last = last_unread(&state);
+    last.retain(|_, (at, _)| at.elapsed() < UNREAD_KEPT);
+    last.insert(ctx.user_id, (Instant::now(), found.clone()));
+    Ok(Json(found))
+}
+
+fn last_unread(state: &AppState) -> std::sync::MutexGuard<'_, HashMap<Uuid, (Instant, UnreadMail)>> {
+    state
+        .unread_mail
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
+async fn unread_of(
+    state: &AppState,
+    scope: Scope,
+    account: &Account,
+) -> Result<Vec<bragnan_mail::parse::Summary>, Error> {
+    let mine = settings(state);
+    let creds = accounts::credentials(&state.db, &state.envelope, &mine, scope, account).await?;
+    let by = ways::mail(&state.db, scope, &state.envelope, &mine).await?;
+    let mut session = imap::Session::open(&account.imap(), &creds, &by).await?;
+    let query = imap::Query {
+        unread_only: true,
+        ..imap::Query::default()
+    };
+    let found = session.search(&query, MOST_UNREAD).await;
+    session.logout().await;
+    found
 }
 
 #[derive(Deserialize, ToSchema)]

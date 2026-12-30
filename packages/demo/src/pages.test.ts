@@ -1,0 +1,174 @@
+import { describe, expect, it } from "vitest";
+import openapi from "@bragnan/sdk/openapi.json";
+import { moved } from "@bragnan/client/grid";
+import { DemoApi } from "./api";
+import { Contract, type ApiDocument } from "./contract";
+
+const document: ApiDocument = openapi;
+const contract = new Contract(document);
+const at = (path: string) => new URL(`http://demo.test/api/v1/pages${path}`);
+const make = () =>
+  new DemoApi({ responses: {} }, [], "2026-04-20T10:00:00Z", {
+    contract: document,
+    unknownReply: () => "This is a demo.",
+    now: Date.parse("2026-04-20T10:00:00Z"),
+    cards: true,
+  });
+
+interface Tile {
+  id: string;
+  kind: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+interface Page {
+  id: string;
+  name: string;
+  tiles: Tile[];
+}
+
+const send = (api: DemoApi, method: string, path: string, body?: unknown) =>
+  api.handle(method, at(path), body === undefined ? null : JSON.stringify(body));
+
+async function said<T>(api: DemoApi, method: string, path: string, body?: unknown): Promise<T> {
+  const response = send(api, method, path, body);
+  expect(response.ok, `${method} ${path}: ${response.status}`).toBe(true);
+  const answer = (await response.json()) as T;
+  const promised = contract.find(method, at(path).pathname)?.answer;
+  expect(promised && contract.problem(promised, answer), `${method} ${path}`).toBeNull();
+  return answer;
+}
+
+describe("the pages of the demo", () => {
+  it("answers as the API promises, and keeps what is arranged", async () => {
+    const api = make();
+    const [day, house] = await said<Page[]>(api, "GET", "");
+    expect(day!.tiles).toHaveLength(5);
+    expect(house!.tiles.map((t) => t.kind)).toContain("table");
+
+    const made = await said<Page>(api, "POST", "", { name: "Trip" });
+    expect(made.tiles).toEqual([]);
+    await said(api, "POST", `/${made.id}/tiles`, { kind: "note", config: { text: "Tickets" } });
+    const two = await said<Page>(api, "POST", `/${made.id}/tiles`, { kind: "agenda" });
+    // Side by side: the second goes to the first room there is.
+    expect(two.tiles.map((t) => [t.x, t.y])).toEqual([
+      [0, 0],
+      [4, 0],
+    ]);
+    const places = moved(two.tiles, two.tiles[1]!.id, 0, 0);
+    const put = await said<Page>(api, "PUT", `/${made.id}/places`, { places });
+    expect(put.tiles.map((t) => t.kind)).toEqual(["agenda", "note"]);
+
+    await said(api, "PATCH", `/${made.id}`, { name: "Trip to Lisbon", colour: "teal" });
+    const tile = `/${made.id}/tiles/${put.tiles[0]!.id}`;
+    await said(api, "PATCH", tile, { title: "This week" });
+    expect((await said<Page>(api, "DELETE", tile)).tiles).toHaveLength(1);
+    expect(send(api, "DELETE", `/${made.id}`).status).toBe(204);
+    expect(send(api, "GET", `/${made.id}`).status).toBe(404);
+  });
+
+  it("refuses what the server refuses", async () => {
+    const api = make();
+    const [day] = await said<Page[]>(api, "GET", "");
+    expect(send(api, "POST", "", { name: " " }).status).toBe(422);
+    expect(send(api, "POST", `/${day!.id}/tiles`, { kind: "agenda" }).status).toBe(422);
+    expect(send(api, "POST", `/${day!.id}/tiles`, { kind: "nothing" }).status).toBe(422);
+  });
+});
+
+describe("the days of the account that has a past", () => {
+  const get = async <T>(api: DemoApi, path: string): Promise<T> => {
+    const url = new URL(`http://demo.test/api/v1${path}`);
+    const response = api.handle("GET", url, null);
+    expect(response.status, path).toBe(200);
+    const answer = (await response.json()) as T;
+    const promised = contract.find("GET", url.pathname)?.answer;
+    expect(promised && contract.problem(promised, answer), path).toBeNull();
+    return answer;
+  };
+  const lived = () => {
+    const recorded = (body: unknown) => ({
+      status: 200,
+      type: "application/json",
+      body: JSON.stringify(body),
+    });
+    const blank = (schema: string) => contract.blank(contract.schema(schema)) as object;
+    const calendar = {
+      ...blank("CalendarInfo"),
+      id: "0198c0de-0129-7000-8000-000000000001",
+      is_primary: true,
+    };
+    const people = ["Nora Blake", "Sam Rivera"].map((name, i) => ({
+      ...blank("PersonRow"),
+      entity_id: `0198c0de-0129-7000-8000-00000000001${i}`,
+      name,
+    }));
+    return new DemoApi(
+      {
+        responses: {
+          "GET /api/v1/calendar/accounts": recorded({ accounts: [], calendars: [calendar], providers: {} }),
+          "GET /api/v1/people": recorded(people),
+          "GET /api/v1/budgets": recorded({ currency: "USD", budgets: [] }),
+          "GET /api/v1/usage?days=30": recorded([]),
+        },
+      },
+      [],
+      "2026-04-20T10:00:00Z",
+      {
+        contract: document,
+        unknownReply: () => "This is a demo.",
+        now: Date.parse("2026-04-20T10:00:00Z"),
+        cards: true,
+      },
+    );
+  };
+
+  it("fills every widget, in the shape of the API", async () => {
+    const api = lived();
+    expect(await get<unknown[]>(api, "/reminders?soon=true")).toHaveLength(3);
+    expect(await get<unknown[]>(api, "/automations")).toHaveLength(3);
+    expect(await get<unknown[]>(api, "/people/birthdays?days=60")).toHaveLength(2);
+    expect((await get<{ goals: unknown[] }>(api, "/goals")).goals).toHaveLength(2);
+    expect((await get<{ messages: unknown[] }>(api, "/mail/unread")).messages).toHaveLength(4);
+    expect((await get<{ accounts: unknown[] }>(api, "/bank")).accounts).toHaveLength(2);
+    expect((await get<{ lines: unknown[] }>(api, "/bank/lines?q=cafe")).lines).toHaveLength(1);
+    expect((await get<{ lines: unknown[] }>(api, "/bank/lines?way=in")).lines).toHaveLength(1);
+    expect(await get<unknown[]>(api, "/health-data/days?from=2026-04-18&to=2026-04-20")).toHaveLength(3);
+    // The phone app asks for all of them, without a first and a last day.
+    expect((await get<unknown[]>(api, "/health-data/days")).length).toBeGreaterThan(3);
+    const spent = (await get<{ day: string; cost_micros: number }[]>(api, "/usage?days=31"))
+      .filter((d) => d.day.startsWith("2026-04"))
+      .reduce((sum, d) => sum + d.cost_micros, 0);
+    const { budgets } = await get<{ budgets: { spent_micros: number }[] }>(api, "/budgets");
+    expect(budgets[0]!.spent_micros).toBe(spent);
+  });
+
+  it("reads any days of the calendar, and keeps what is added", async () => {
+    const api = lived();
+    const read = async (from: string, to: string) => {
+      const path = `/calendar/events?from=${from}T00:00:00.000Z&to=${to}T00:00:00.000Z`;
+      return (await get<{ occurrences: { title: string }[] }>(api, path)).occurrences.map((o) => o.title);
+    };
+    expect(await read("2026-04-20", "2026-04-21")).toEqual([
+      "Garden plan with Leo",
+      "Lunch with Sam",
+      "Order the seeds",
+    ]);
+    expect(await read("2026-05-01", "2026-05-03")).toEqual(["Train to Lisbon"]);
+    const event = {
+      title: "Dentist",
+      start: "2026-05-02T18:00:00Z",
+      end: "2026-05-02T19:00:00Z",
+      all_day: false,
+    };
+    const added = api.handle(
+      "POST",
+      new URL("http://demo.test/api/v1/calendar/events"),
+      JSON.stringify(event),
+    );
+    expect(added.ok).toBe(true);
+    expect(await read("2026-05-01", "2026-05-03")).toEqual(["Train to Lisbon", "Dentist"]);
+  });
+});

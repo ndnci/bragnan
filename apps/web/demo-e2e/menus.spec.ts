@@ -6,15 +6,7 @@ import { eachMenu, openSection } from "../e2e/sections";
 
 const ALL = contract.features.map((f) => f.id);
 /** Off on a new instance, and those that need something set up. */
-const OFF = [
-  "training",
-  "github",
-  "single_sign_on",
-  "custom_roles",
-  "local_models",
-  "science_kits",
-  "bank_accounts",
-];
+const OFF = ["training", "github", "single_sign_on", "custom_roles", "local_models", "science_kits"];
 
 /** Opens an address of the demo, for somebody who has these features off, and may be no administrator. */
 async function open(
@@ -77,7 +69,6 @@ test("the menu is short: sections that go together are the pages of one entry, w
   await expect(menu.getByText("Training")).toHaveCount(0);
   await openSection(dialog, "Calendars");
   await expect(menu.getByText("GitHub")).toHaveCount(0);
-  await expect(menu.getByText("Bank")).toHaveCount(0);
   expect(new URL(page.url()).pathname).toContain("/account/calendars");
   // Every entry can be opened, and left.
   const entries: (string | null)[] = [];

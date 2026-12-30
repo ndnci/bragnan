@@ -1951,6 +1951,7 @@
       "mismatch": "Dit komt niet overeen.",
       "count": "Verkeerd aantal items.",
       "taken": "Deze naam is al in gebruik.",
+      "exists": "Het staat er al.",
       "folder_kept": "Deze map wordt al up-to-date gehouden.",
       "folders_full": "Je houdt al {$keptFolders} mappen up-to-date. Verwijder er eerst een.",
       "not_member": "Deze persoon is geen lid van de werkruimte.",
@@ -13020,7 +13021,8 @@
       "workshop": "Werkplaats",
       "apps": "Apps schrijven",
       "general": "Algemeen",
-      "installed": "Geïnstalleerde apps"
+      "installed": "Geïnstalleerde apps",
+      "pages": "Pagina's"
     },
     "names": {
       "addresses_create": "Een adres aanmaken",
@@ -13198,7 +13200,9 @@
       "computer_code": "Werk geven aan een codeeragent op mijn computer",
       "import_propose": "Voorstellen om het in Bragnan te doen",
       "copy_data": "Gegevens naar een tabel kopiëren",
-      "list_data_copies": "De kopieën van gegevens bekijken"
+      "list_data_copies": "De kopieën van gegevens bekijken",
+      "list_pages": "De pagina's bekijken",
+      "change_page": "Een pagina maken of wijzigen"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -13376,7 +13380,9 @@
       "computer_code": "Laat een codeeragent die je op je computer hebt geïnstalleerd aan een project werken.",
       "import_propose": "Toont kaarten van wat Bragnan zelf zou kunnen doen in plaats van de diensten die de andere assistent gebruikte.",
       "copy_data": "Kopieert wat een verbonden service bevat naar een van je tabellen, op de achtergrond.",
-      "list_data_copies": "Leest waar de kopieën van je verbonden services zijn, en waarom een kopie vastzit."
+      "list_data_copies": "Leest waar de kopieën van je verbonden services zijn, en waarom een kopie vastzit.",
+      "list_pages": "Leest de lijst van je pagina's, en wat een ervan bevat.",
+      "change_page": "Maakt een pagina voor je, of voegt toe, wijzigt en verwijdert wat erop staat."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -13554,7 +13560,9 @@
       "computer_code": "Geeft een stuk werk aan een codeeragent die je op jouw computer hebt geïnstalleerd en waarmee je bent aangemeld, zoals Claude Code of Codex, in één map die je door Bragnan laat wijzigen. Het werkt daar maximaal {$codingAgentMinutes} minuten zelfstandig, waarna Bragnan leest wat het antwoordt. Het vraagt je elke keer, op de computer of in Bragnan, tenzij je anders hebt gekozen voor die agent; nadat het iets van buitenaf heeft gelezen, vraagt het altijd aan je. De computer vraagt je opnieuw voordat een opdracht wordt uitgevoerd, of voordat de agent de map verlaat. Een codeeragent heeft dezelfde rechten als jij op die computer: een agent die niet vraagt, wordt niet tegengehouden. Wat het gebruikt, wordt op jouw eigen account bij de maker ervan geteld.",
       "import_propose": "Toont, op het scherm van de import, kaarten van wat Bragnan zelf zou kunnen doen in plaats van een externe dienst of een programma van de andere assistent, elk met een vakje. Daarna schrijft het op elke aangevinkte kaart wat ervan geworden is. Er wordt niets gedaan voordat je aanvinkt, en er wordt niets gewijzigd of verwijderd in de andere dienst. Het is er alleen in het gesprek dat die import afhandelt.",
       "copy_data": "Kopieert een hele lijst van een service die je in API's hebt verbonden, zoals een Notion-database of een Airtable-tabel, naar een van je tabellen. Het leest de eerste pagina voordat het begint, daarna gaat deze server op de achtergrond verder, langzaam genoeg voor de service. Na een fout gaat het verder vanaf de laatste rij, en geen rij wordt twee keer toegevoegd. Het is één kopie: latere wijzigingen in de service komen niet mee. Er wordt niets in de service geschreven of verwijderd, en je sleutel gaat nergens anders heen. In een gedeelde ruimte zien de anderen de rijen.",
-      "list_data_copies": "Leest de lijst van je eigen kopieën: van welke service, naar welke tabel, hoeveel rijen, waarop het wacht, en wat niet bewaard kon worden. Het wijzigt niets."
+      "list_data_copies": "Leest de lijst van je eigen kopieën: van welke service, naar welke tabel, hoeveel rijen, waarop het wacht, en wat niet bewaard kon worden. Het wijzigt niets.",
+      "list_pages": "Leest de namen van je pagina's en, voor één pagina, wat elke widget toont: het soort, de titel, de eerste woorden van een notitie of van een vastgezet antwoord. Het verandert niets en ziet nooit de pagina's van iemand anders.",
+      "change_page": "Maakt een pagina, geeft deze een andere naam, symbool of kleur en voegt widgets toe, wijzigt of verwijdert ze wanneer je daarom vraagt. Een notitie of een vastgezet antwoord dat het verwijdert, is voorgoed weg. Het verwijdert nooit een pagina: dat doe je op het scherm van je pagina's. Het kan daar niets tonen wat je zelf niet kunt openen."
     }
   },
   "notFound": {
@@ -14707,6 +14715,18 @@
         "about": "Mensen maken hun eigen tabellen (applicaties, voorraad, contacten…), met de kolommen die ze kiezen. Hun assistent en hun automatiseringen vullen ze, en tellen wat erin staat. Uitschakelen verwijdert niets.",
         "value_on": "Aan: iedereen heeft Tabellen in het menu",
         "value_off": "Uit: de tabellen worden bewaard, en niemand opent ze"
+      },
+      "feature_pages": {
+        "name": "Pagina's",
+        "about": "Mensen stellen hun eigen schermen samen met wat ze samen willen zien: antwoorden, tabellen, apps, notities, hun agenda en hun taken. Een knop bovenaan schakelt Bragnan om om ze te tonen. Uitschakelen verwijdert niets.",
+        "value_on": "Aan: iedereen kan pagina's maken",
+        "value_off": "Uit: de pagina's worden bewaard, en niemand opent ze"
+      },
+      "feature_weather": {
+        "name": "Weer",
+        "about": "Een pagina kan het weer van een stad tonen. Deze server leest het bij Open-Meteo, een dienst die gratis is voor niet-commercieel gebruik: alleen de stad wordt verzonden, nooit wie er vraagt. Als je instantie voor een bedrijf is, lees dan eerst hun voorwaarden, of schakel het uit.",
+        "value_on": "Aan: het weer kan op een pagina worden gezet",
+        "value_off": "Uit: er wordt niets aan Open-Meteo gevraagd"
       },
       "feature_tasks_alone": {
         "name": "Taken alleen uitvoeren",
@@ -16576,6 +16596,16 @@
       "title": "“{name}” verwijderen?",
       "what": "Deze indeling gaat verloren. Als het de indeling op je scherm is, ga je terug naar die van de instantie.",
       "do": "Verwijderen"
+    },
+    "page": {
+      "title": "De pagina “{name}” verwijderen?",
+      "what": "De pagina en de notities en antwoorden die erop zijn vastgezet, worden voorgoed verwijderd. Je tabellen, je apps en je verzoeken blijven.",
+      "do": "Verwijderen"
+    },
+    "pageTile": {
+      "title": "“{name}” van deze pagina verwijderen?",
+      "what": "Een notitie of een vastgezet antwoord wordt voorgoed verwijderd. Wat ergens anders in Bragnan vandaan komt, blijft daar.",
+      "do": "Verwijderen"
     }
   },
   "brief": {
@@ -16974,7 +17004,17 @@
     "openStopped": "Lees alles wat het vond voordat het stopte, en schrijf daar om de rest te vragen.",
     "goPast": "Vanaf de volgende uitvoering gaat het vanzelf door bij een limiet in plaats van daar te stoppen. Het kan meer kosten. De budgetten stoppen het nog steeds.",
     "putInBrief": "Vanaf de volgende brief vertelt het wat ze vinden. Op de dagen dat de brief niet komt, komen ze alleen.",
-    "keepApart": "Er verandert niets, en Bragnan stelt het voor deze niet opnieuw voor."
+    "keepApart": "Er verandert niets, en Bragnan stelt het voor deze niet opnieuw voor.",
+    "pages": {
+      "turn": "Draait Bragnan om: aan de andere kant staan de pagina's die je zelf indeelt. Alt+P doet hetzelfde.",
+      "back": "Toont Bragnan weer, waar je het had gelaten. Alt+P doet hetzelfde.",
+      "arrange": "Verplaatst, wijzigt de grootte van, verandert en verwijdert wat op deze pagina staat. Elke wijziging wordt direct opgeslagen.",
+      "new": "Een pagina begint leeg, of met widgets die er al op staan. Alleen jij ziet hem.",
+      "add": "Zet je agenda, een tabel, een notitie, een app en meer op deze pagina. Wat het toont, blijft op zijn eigen plek.",
+      "upload": "De afbeelding gaat naar je bestanden en dan op deze pagina.",
+      "askNew": "Maakt deze widget leeg voor een ander onderwerp. Het gesprek blijft in je verzoeken.",
+      "askOpen": "Toont dit gesprek op het startscherm, met alles wat Bragnan ervoor heeft gedaan."
+    }
   },
   "asGoal": {
     "title": "Doel",
@@ -17100,5 +17140,335 @@
     "emptied": "{count, plural, one {# cel leeg gelaten} other {# cellen leeg gelaten}}",
     "forget": "Dit niet meer tonen",
     "open": "De tabel openen"
+  },
+  "pages": {
+    "title": "Je pagina's",
+    "intro": "Eigen schermen: zet op elk wat je samen wilt zien.",
+    "home": "Terug naar Bragnan",
+    "open": "Je pagina's",
+    "off": "Pagina's staan uit op deze Bragnan. Die je hebt gemaakt, blijven bewaard.",
+    "all": "Al je pagina's",
+    "new": "Nieuwe pagina",
+    "search": "Zoek in je pagina's",
+    "noneFound": "Geen pagina komt overeen met “{words}”.",
+    "full": "Je hebt {max} pagina's, zoveel als er kunnen zijn. Verwijder er een om een andere te maken.",
+    "fullPage": "Deze pagina bevat {max} widgets, zoveel als mogelijk. Verwijder er een om een andere toe te voegen.",
+    "holds": "{count, plural, =0 {Leeg} one {# widget} other {# widgets}}",
+    "more": "“{name}” wijzigen of verwijderen",
+    "delete": "De pagina verwijderen",
+    "arrange": "Indelen",
+    "done": "Klaar",
+    "empty": "Hier is nog niets. Voeg je dag, een tabel, een notitie of een app toe; een antwoord van Bragnan wordt vastgezet via de pijl naast “Kopiëren”, eronder.",
+    "list": {
+      "at": "Naar {n} gaan",
+      "first": "Eerste kaarten",
+      "previous": "Vorige kaarten",
+      "next": "Meer kaarten",
+      "last": "Laatste kaarten"
+    },
+    "form": {
+      "edit": "Naam en kleur",
+      "name": "Naam",
+      "icon": "Symbool",
+      "iconUsual": "Het gebruikelijke",
+      "colour": "Kleur",
+      "noColour": "Die van de app",
+      "make": "De pagina maken"
+    },
+    "starts": {
+      "title": "Waarmee begint het?",
+      "blank": {
+        "name": "Leeg",
+        "about": "Je zet alles er zelf op."
+      },
+      "day": {
+        "name": "Mijn dag",
+        "about": "Je agenda, je taken, wat op je wacht, de tijd en een veld om te vragen."
+      },
+      "work": {
+        "name": "Op het werk",
+        "about": "Je taken, een notitie, wat op je wacht en je automatiseringen."
+      }
+    },
+    "kinds": {
+      "answer": {
+        "name": "Antwoord",
+        "about": "Een antwoord van Bragnan, bewaard zoals het was, met zijn grafieken en zijn tabellen."
+      },
+      "note": {
+        "name": "Notitie",
+        "about": "Een tekst die je schrijft: een lijst, een link, iets om te onthouden."
+      },
+      "table": {
+        "name": "Tabel",
+        "about": "Een van je tabellen, of een van zijn weergaven, altijd up-to-date."
+      },
+      "app": {
+        "name": "App",
+        "about": "Het scherm van een app die je hebt geïnstalleerd."
+      },
+      "agenda": {
+        "name": "Agenda",
+        "about": "Vandaag en de dagen daarna, uit je agenda's."
+      },
+      "tasks": {
+        "name": "Taken",
+        "about": "Wat je moet doen, de dichtstbijzijnde dag eerst."
+      },
+      "inbox": {
+        "name": "Wacht op jou",
+        "about": "Wat Bragnan je vraagt, en wat je nog niet hebt gelezen."
+      },
+      "automations": {
+        "name": "Automatiseringen",
+        "about": "Die aan staan, en wanneer elke volgende keer draait."
+      },
+      "clock": {
+        "name": "Klok",
+        "about": "De tijd en de datum, hier of in een andere stad."
+      },
+      "ask": {
+        "name": "Vraag het Bragnan",
+        "about": "Stel iets met je bestanden en lees het antwoord zonder de pagina te verlaten."
+      },
+      "requests": {
+        "name": "Laatste verzoeken",
+        "about": "Wat je het laatst hebt gevraagd, om het opnieuw te openen."
+      },
+      "files": {
+        "name": "Recente bestanden",
+        "about": "De bestanden die het laatst zijn toegevoegd of gewijzigd."
+      },
+      "mail": {
+        "name": "Ongelezen e-mail",
+        "about": "Wie je een bericht stuurde en waarover, uit elk van je inboxen. Niets wordt als gelezen gemarkeerd."
+      },
+      "reminders": {
+        "name": "Herinneringen",
+        "about": "De volgende, en wanneer ze komen."
+      },
+      "birthdays": {
+        "name": "Verjaardagen",
+        "about": "Die van de mensen die Bragnan kent, de dichtstbijzijnde eerst."
+      },
+      "goals": {
+        "name": "Doelen",
+        "about": "Waar Bragnan voor je aan blijft werken, en hoe ver het is."
+      },
+      "month": {
+        "name": "Maand",
+        "about": "Een kleine kalender. Een stip markeert de dagen waarop iets staat."
+      },
+      "weather": {
+        "name": "Weer",
+        "about": "Nu en de komende dagen, in de stad die je kiest."
+      },
+      "links": {
+        "name": "Snelkoppelingen",
+        "about": "De sites die je vaak opent, met één klik bereikbaar."
+      },
+      "countdown": {
+        "name": "Aftelling",
+        "about": "De dagen tot een dag die voor jou telt."
+      },
+      "timer": {
+        "name": "Timer",
+        "about": "Telt de minuten af die je kiest, en gaat af wanneer de pagina open is."
+      },
+      "image": {
+        "name": "Afbeelding",
+        "about": "Een afbeelding uit je bestanden, zo groot als je wilt."
+      },
+      "spending": {
+        "name": "Uitgaven",
+        "about": "Wat de modellen deze maand kosten, en hoe dicht je bij je limieten zit."
+      },
+      "health": {
+        "name": "Gezondheid",
+        "about": "Stappen, slaap, hart en gewicht, zoals je telefoon ze het laatst heeft verzonden."
+      },
+      "bank": {
+        "name": "Rekeningen",
+        "about": "Wat er op elk van je bankrekeningen staat."
+      },
+      "unknown": {
+        "name": "Iets nieuwers",
+        "about": "Deze Bragnan toont het zodra je app up-to-date is."
+      }
+    },
+    "tile": {
+      "add": "Een widget toevoegen",
+      "change": "Deze widget wijzigen",
+      "search": "Zoek wat je wilt toevoegen",
+      "noneFound": "Niets gevonden.",
+      "answers": "Om een antwoord van Bragnan hier te bewaren, open je de pijl naast “Kopiëren” eronder en dan “Vastzetten op een pagina”.",
+      "note": "Tekst",
+      "noteAbout": "Lijsten, links en **vet** worden weergegeven zoals in een antwoord.",
+      "emptyNote": "Deze notitie is leeg.",
+      "zone": "Stad",
+      "zoneAbout": "Die van jou volgt je als je reist. Een andere blijft zoals hij is.",
+      "title": "Titel",
+      "titleAbout": "Leeg, dan wordt hij genoemd naar wat hij toont.",
+      "colour": "Kleur",
+      "table": "Tabel",
+      "tableChoose": "Kies een tabel",
+      "noTable": "Geen tabel gevonden.",
+      "newTable": "Een tabel maken",
+      "view": "Weergave",
+      "viewAll": "Al zijn rijen",
+      "app": "App",
+      "appAbout": "Alleen de geïnstalleerde apps met een scherm worden vermeld.",
+      "appChoose": "Een app kiezen",
+      "noApp": "Geen app komt overeen.",
+      "moreApps": "De andere apps bekijken",
+      "open": "“{name}” openen",
+      "up": "“{name}” omhoog verplaatsen",
+      "down": "“{name}” omlaag verplaatsen",
+      "edit": "“{name}” wijzigen",
+      "remove": "“{name}” van de pagina verwijderen",
+      "at": "{name}: kolom {column}, rij {row}, {width} breed, {height} hoog",
+      "keys": "Houd een titel vast om een widget te verplaatsen, en houd de hoek ervan vast om het formaat te wijzigen. Met het toetsenbord: de pijltjes, en Shift met de pijltjes voor het formaat.",
+      "firstRows": "{shown} van {total} rijen. De andere staan in de tabel.",
+      "place": "Stad",
+      "placeAbout": "Typ de naam en kies hem dan in de lijst.",
+      "placeChoose": "Kies een stad",
+      "placeType": "Typ de eerste letters van een stad.",
+      "placeNone": "Geen stad gevonden.",
+      "unit": "Graden",
+      "celsius": "Celsius",
+      "fahrenheit": "Fahrenheit",
+      "links": "Sites",
+      "linksAbout": "Zonder naam wordt het adres van de site getoond.",
+      "linkUrl": "Adres van site {n}",
+      "linkName": "Naam van site {n}",
+      "linkNameHint": "Naam",
+      "linkWrong": "Dit is niet het adres van een site.",
+      "linkRemove": "Site {n} verwijderen",
+      "linkAdd": "Een site toevoegen",
+      "day": "Dag",
+      "dayAbout": "Geef het een titel, zoals “Vakantie”. Zodra het voorbij is, worden de dagen sindsdien geteld.",
+      "minutes": "Minuten",
+      "image": "Afbeelding",
+      "imageAbout": "De meest recente worden weergegeven. Zoek om een andere te vinden.",
+      "imageChoose": "Kies een afbeelding",
+      "imageNone": "Geen afbeelding gevonden.",
+      "imageUpload": "Een afbeelding uploaden"
+    },
+    "agenda": {
+      "none": "Er is geen agenda verbonden.",
+      "connect": "Een agenda verbinden",
+      "free": "Niets in de komende {days} dagen.",
+      "today": "Vandaag",
+      "allDay": "Hele dag"
+    },
+    "inbox": {
+      "nothing": "Er wacht niets op je.",
+      "waiting": "{count, plural, one {# ding wacht op je antwoord} other {# dingen wachten op je antwoord}}"
+    },
+    "automations": {
+      "none": "Er is geen automatisering actief.",
+      "next": "Draait {when}"
+    },
+    "ask": {
+      "label": "Vraag Bragnan",
+      "empty": "Stel een vraag: het antwoord wordt hier geschreven.",
+      "new": "Nieuwe vraag",
+      "open": "Groot openen"
+    },
+    "pin": {
+      "menu": "Vastpinnen op een pagina…",
+      "title": "Vastpinnen op een pagina",
+      "intro": "Het blijft daar zoals het nu is. Wat het zelf leest (het weer, je gegevens), blijft het lezen.",
+      "what": "Wat vastpinnen",
+      "whole": "Het hele antwoord",
+      "where": "Pagina",
+      "done": "Vastgepind op “{page}”.",
+      "see": "De pagina bekijken",
+      "make": "Nieuwe pagina",
+      "madeName": "Mijn pagina",
+      "do": "Vastpinnen",
+      "view": "Bekijken {n}",
+      "name": "Naam van de pagina"
+    },
+    "phone": {
+      "app": "Deze app opent voorlopig op een computer.",
+      "ask": "Eén druk op het berichtvak van het startscherm."
+    },
+    "files": {
+      "none": "Nog geen bestand."
+    },
+    "mail": {
+      "none": "Alles is gelezen.",
+      "notYet": "Er is nog geen e-mailaccount verbonden.",
+      "connect": "Een account verbinden",
+      "failed": "{count, plural, one {Eén inbox kon niet worden gelezen.} other {# inboxen konden niet worden gelezen.}}",
+      "look": "Mijn accounts bekijken",
+      "noSubject": "Geen onderwerp"
+    },
+    "birthdays": {
+      "none": "Geen verjaardag in de komende weken.",
+      "in": "{days, plural, =0 {Vandaag} =1 {Morgen} other {Over # dagen}}"
+    },
+    "goals": {
+      "none": "Geen doel in uitvoering."
+    },
+    "month": {
+      "before": "Vorige maand",
+      "after": "Volgende maand",
+      "now": "Terug naar deze maand",
+      "held": "er is iets gepland"
+    },
+    "weather": {
+      "today": "Vandaag",
+      "feels": "voelt als {degrees}",
+      "wind": "Wind",
+      "rain": "Kans op regen",
+      "source": "Weergegevens van Open-Meteo.com",
+      "sky": {
+        "clear": "Heldere lucht",
+        "fewClouds": "Een paar wolken",
+        "clouds": "Bewolkt",
+        "fog": "Mist",
+        "drizzle": "Motregen",
+        "rain": "Regen",
+        "snow": "Sneeuw",
+        "showers": "Buien",
+        "storm": "Onweer"
+      }
+    },
+    "countdown": {
+      "today": "Vandaag",
+      "left": "{days, plural, one {dag over} other {dagen over}}",
+      "gone": "{days, plural, one {dag geleden} other {dagen geleden}}"
+    },
+    "timer": {
+      "start": "Starten",
+      "pause": "Pauzeren",
+      "goOn": "Doorgaan",
+      "again": "Opnieuw beginnen vanaf het begin",
+      "over": "De tijd is om"
+    },
+    "image": {
+      "gone": "Deze afbeelding staat niet meer in je bestanden."
+    },
+    "spending": {
+      "month": "Deze maand, vandaag {today} ervan",
+      "of": "{spent} van {limit}",
+      "periods": {
+        "day": "Limiet van de dag",
+        "week": "Limiet van de week",
+        "month": "Limiet van de maand"
+      }
+    },
+    "health": {
+      "notYet": "Nog geen telefoon stuurt je gezondheidsgegevens.",
+      "connect": "Bekijken hoe",
+      "today": "Vandaag"
+    },
+    "bank": {
+      "notYet": "Er is nog geen bankrekening verbonden.",
+      "connect": "Een bank verbinden",
+      "unknown": "Onbekend"
+    }
   }
 }

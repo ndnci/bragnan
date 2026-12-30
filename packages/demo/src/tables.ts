@@ -47,8 +47,8 @@ export class DemoTables {
     if (Array.isArray(features) && !features.includes("tables")) features.push("tables");
   }
 
-  /** The two tables of the account that has a past. */
-  fill() {
+  /** The two tables of the account that has a past. Gives the first one. */
+  fill(): string {
     const day = (from: number) =>
       new Date(Date.parse(this.state.now()) + from * DAY_MS).toISOString().slice(0, 10);
     const quotes = this.make(
@@ -134,6 +134,7 @@ export class DemoTables {
       ["The letters Nora suggested", 340, false, 24],
     ] as const)
       this.add(books, { title, pages, read, before: before === null ? null : day(before) });
+    return text(quotes.table.id);
   }
 
   private make(table: Item, columns: Column[]): Kept {

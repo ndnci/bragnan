@@ -3860,3 +3860,150 @@ async fn people_make_arrangements_of_their_own() {
     let (s, _, _) = ada("DELETE", &path, Value::Null).await;
     assert_eq!(s, StatusCode::NOT_FOUND);
 }
+
+#[tokio::test]
+async fn people_arrange_pages_of_their_own() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let ada = |method: &'static str, path: &str, body: Value| {
+        let sent = json_req(method, path, body.clone())
+            .header("cookie", &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(if body.is_null() {
+                Body::empty()
+            } else {
+                Body::from(body.to_string())
+            })
+            .unwrap();
+        let app = app.clone();
+        async move { call(&app, sent).await }
+    };
+    let all = "/api/v1/pages";
+    let looks = json!({ "name": " My  day ", "icon": "home", "colour": "teal", "start": "day" });
+    let (s, _, page) = ada("POST", all, looks).await;
+    assert_eq!(s, StatusCode::CREATED, "{page}");
+    assert_eq!(
+        (&page["name"], &page["colour"]),
+        (&json!("My day"), &json!("teal"))
+    );
+    assert_eq!(page["tiles"].as_array().unwrap().len(), 5, "{page}");
+    for wrong in [
+        json!({ "name": " " }),
+        json!({ "name": "Two", "colour": "mud" }),
+        json!({ "name": "Two", "start": "nowhere" }),
+    ] {
+        let (s, _, refused) = ada("POST", all, wrong).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{refused}");
+    }
+
+    let one = format!("{all}/{}", page["id"].as_str().unwrap());
+    let tiles = format!("{one}/tiles");
+    // Its calendar is there already, a table must exist, and words are needed where there is nothing else.
+    for wrong in [
+        json!({ "kind": "agenda" }),
+        json!({ "kind": "nothing" }),
+        json!({ "kind": "table", "config": { "table_id": uuid::Uuid::nil() } }),
+        json!({ "kind": "answer", "config": { "text": " " } }),
+        json!({ "kind": "clock", "config": { "zone": "Mars/Base" } }),
+    ] {
+        let (s, _, refused) = ada("POST", &tiles, wrong.clone()).await;
+        assert!(s.is_client_error(), "{wrong}: {refused}");
+    }
+    // What each of the others needs is looked at, and only that is kept.
+    for wrong in [
+        json!({ "kind": "weather", "config": { "place": "Lyon" } }),
+        json!({ "kind": "weather", "config": { "place": "Lyon", "lat": 95, "lon": 4 } }),
+        json!({ "kind": "links", "config": { "links": [] } }),
+        json!({ "kind": "links", "config": { "links": [{ "url": "javascript:alert(1)" }] } }),
+        json!({ "kind": "links", "config": { "links": [{ "url": "https://ada:secret@example.com" }] } }),
+        json!({ "kind": "countdown", "config": { "day": "2027-02-30" } }),
+        json!({ "kind": "timer", "config": { "minutes": 0 } }),
+        json!({ "kind": "image", "config": { "file_id": uuid::Uuid::nil() } }),
+    ] {
+        let (s, _, refused) = ada("POST", &tiles, wrong.clone()).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{wrong}: {refused}");
+    }
+    for (kind, said, kept) in [
+        (
+            "weather",
+            json!({ "place": "Lyon", "lat": 45.74, "lon": 4.84, "other": 1 }),
+            json!({ "place": "Lyon", "lat": 45.74, "lon": 4.84 }),
+        ),
+        (
+            "links",
+            json!({ "links": [{ "url": "https://example.com", "other": 1 }] }),
+            json!({ "links": [{ "name": "example.com", "url": "https://example.com/" }] }),
+        ),
+        (
+            "countdown",
+            json!({ "day": "2027-07-14" }),
+            json!({ "day": "2027-07-14" }),
+        ),
+        ("timer", json!({}), json!({ "minutes": 25 })),
+    ] {
+        let (s, _, page) = ada("POST", &tiles, json!({ "kind": kind, "config": said })).await;
+        assert_eq!(s, StatusCode::CREATED, "{page}");
+        let made = page["tiles"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|t| t["kind"] == kind)
+            .unwrap();
+        assert_eq!(made["config"], kept);
+        let made = format!("{tiles}/{}", made["id"].as_str().unwrap());
+        let (s, _, _) = ada("DELETE", &made, Value::Null).await;
+        assert_eq!(s, StatusCode::OK);
+    }
+
+    let long = "word ".repeat(200);
+    let note = json!({ "kind": "note", "config": { "text": long, "other": 1 } });
+    let (s, _, page) = ada("POST", &tiles, note).await;
+    assert_eq!(s, StatusCode::CREATED, "{page}");
+    let held = page["tiles"].as_array().unwrap().clone();
+    let note = held.iter().find(|t| t["kind"] == "note").unwrap();
+    assert_eq!(note["config"], json!({ "text": long.trim() }));
+    // The list only has its first words.
+    let (_, _, listed) = ada("GET", all, Value::Null).await;
+    let listed = listed[0]["tiles"].as_array().unwrap();
+    let short = listed.iter().find(|t| t["kind"] == "note").unwrap();
+    assert_eq!(short["config"]["text"].as_str().unwrap().len(), 280);
+
+    // Where they go is said for all of them, and none covers another.
+    let place = |t: &Value, y: i64| json!({ "id": t["id"], "x": 0, "y": y, "w": 12, "h": 6 });
+    let places: Vec<Value> = held.iter().zip(0..).map(|(t, i)| place(t, i * 6)).collect();
+    let put = format!("{one}/places");
+    let (s, _, page) = ada("PUT", &put, json!({ "places": places })).await;
+    assert_eq!(s, StatusCode::OK, "{page}");
+    assert_eq!(
+        (&page["tiles"][1]["y"], &page["tiles"][1]["w"]),
+        (&json!(6), &json!(12))
+    );
+    let (s, _, refused) = ada("PUT", &put, json!({ "places": places[1..] })).await;
+    assert_eq!(s, StatusCode::CONFLICT, "{refused}");
+    let over: Vec<Value> = held.iter().map(|t| place(t, 0)).collect();
+    let (s, _, refused) = ada("PUT", &put, json!({ "places": over })).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{refused}");
+
+    // A tile is changed, then taken away; so is the page.
+    let tile = format!("{tiles}/{}", note["id"].as_str().unwrap());
+    let (s, _, page) = ada("PATCH", &tile, json!({ "title": "Boxes", "colour": "red" })).await;
+    assert_eq!(s, StatusCode::OK, "{page}");
+    assert!(
+        page["tiles"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|t| t["title"] == "Boxes"),
+        "{page}"
+    );
+    let (s, _, page) = ada("DELETE", &tile, Value::Null).await;
+    assert_eq!(
+        (s, page["tiles"].as_array().unwrap().len()),
+        (StatusCode::OK, 5),
+        "{page}"
+    );
+    let (s, _, _) = ada("DELETE", &one, Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _, _) = ada("GET", &one, Value::Null).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}

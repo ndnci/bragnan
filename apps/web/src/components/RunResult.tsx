@@ -254,8 +254,8 @@ export function RunResult({
     />
   );
   const ongoing = (
-    <div className="w-full shrink-0">
-      <RunSteps stages={stages} onOpen={() => showDetails(true)} />
+    <div className="run-route w-full shrink-0">
+      <RunSteps stages={stages} onOpen={() => showDetails(true, runId)} />
     </div>
   );
   const whole = useWholeQuestion(runId, question, full || thread || details);
@@ -368,8 +368,8 @@ export function RunResult({
             reading={reading}
             writing={view.writing}
             full={full}
-            onFull={showAnswer}
-            onDetails={() => showDetails(true)}
+            onFull={(open) => showAnswer(open, runId)}
+            onDetails={() => showDetails(true, runId)}
             onApp={canMakeApp ? () => setMaking(true) : undefined}
             question={whole}
             handedBy={view.handedBy}
