@@ -1921,6 +1921,7 @@
     "invalidSetupToken": "Ce lien d’installation ne fonctionne plus : il a expiré, ou un lien plus récent l’a remplacé. Utilisez le dernier lien affiché par le serveur, ou obtenez-en un nouveau avec « bragnan admin bootstrap-token ».",
     "webgl": "Le rendu 3D est indisponible ; affichage d’une sphère simplifiée.",
     "fields": {
+      "no_automation": "Aucune automatisation n’a demandé ceci.",
       "required": "Ce champ est obligatoire.",
       "too_long": "C’est trop long.",
       "too_short": "C’est trop court.",

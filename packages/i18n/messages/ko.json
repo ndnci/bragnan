@@ -1921,6 +1921,7 @@
     "invalidSetupToken": "이 설정 링크는 더 이상 유효하지 않습니다. 만료되었거나 새 링크로 대체되었습니다. 서버가 출력한 최신 링크를 사용하거나 “bragnan admin bootstrap-token” 명령으로 새 링크를 받으세요.",
     "webgl": "3D 렌더링을 사용할 수 없습니다. 단순화된 구체를 표시합니다.",
     "fields": {
+      "no_automation": "이것을 요청한 자동화가 없습니다.",
       "required": "이 필드는 필수입니다.",
       "too_long": "너무 깁니다.",
       "too_short": "너무 짧습니다.",

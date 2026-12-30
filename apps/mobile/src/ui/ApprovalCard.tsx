@@ -271,7 +271,8 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
                     value,
                     icon,
                     name: tl(value),
-                    about: value === "always" ? tl("alwaysAbout") : value === "automation" ? where : undefined,
+                    about:
+                      value === "always" ? tl("alwaysAbout") : value === "automation" ? where : undefined,
                   })),
                 },
                 ...(service
@@ -302,11 +303,13 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
                 {
                   title: tl("whatever"),
                   about: tl("whateverAbout"),
-                  answers: LONGER.filter(({ value }) => value === "request" || value === "hour").map(({ value, icon }) => ({
-                    value: `everything.${value}` as const,
-                    icon,
-                    name: tl(value),
-                  })),
+                  answers: LONGER.filter(({ value }) => value === "request" || value === "hour").map(
+                    ({ value, icon }) => ({
+                      value: `everything.${value}` as const,
+                      icon,
+                      name: tl(value),
+                    }),
+                  ),
                 },
               ]}
             />

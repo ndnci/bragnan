@@ -1921,6 +1921,7 @@
     "invalidSetupToken": "Questo link di configurazione non funziona più: è scaduto o è stato sostituito da uno più recente. Usa l’ultimo link mostrato dal server, o ottienine uno nuovo con «bragnan admin bootstrap-token».",
     "webgl": "Il rendering 3D non è disponibile; viene mostrata una sfera semplificata.",
     "fields": {
+      "no_automation": "Nessuna automazione lo ha chiesto.",
       "required": "Questo campo è obbligatorio.",
       "too_long": "È troppo lungo.",
       "too_short": "È troppo corto.",

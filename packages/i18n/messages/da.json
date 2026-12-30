@@ -1921,6 +1921,7 @@
     "invalidSetupToken": "Dette opsætningslink virker ikke længere: det er udløbet, eller et nyere har erstattet det. Brug det seneste link, serveren udskrev, eller få et nyt med “bragnan admin bootstrap-token”.",
     "webgl": "3D-gengivelse er utilgængelig; viser en forenklet kugle.",
     "fields": {
+      "no_automation": "Ingen automatisering har bedt om dette.",
       "required": "Dette felt er påkrævet.",
       "too_long": "Dette er for langt.",
       "too_short": "Dette er for kort.",

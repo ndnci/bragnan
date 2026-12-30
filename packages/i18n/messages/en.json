@@ -1921,6 +1921,7 @@
     "invalidSetupToken": "This setup link no longer works: it expired, or a newer one replaced it. Use the latest link the server printed, or get a new one with “bragnan admin bootstrap-token”.",
     "webgl": "3D rendering is unavailable; showing a simplified sphere.",
     "fields": {
+      "no_automation": "No automation asked for this.",
       "required": "This field is required.",
       "too_long": "This is too long.",
       "too_short": "This is too short.",

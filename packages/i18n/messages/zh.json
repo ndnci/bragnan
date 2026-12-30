@@ -1921,6 +1921,7 @@
     "invalidSetupToken": "此设置链接已失效：可能已过期，或被新链接取代。请使用服务器打印的最新链接，或通过“bragnan admin bootstrap-token”获取新链接。",
     "webgl": "3D 渲染不可用；显示简化球体。",
     "fields": {
+      "no_automation": "没有自动化请求此操作。",
       "required": "此字段为必填项。",
       "too_long": "内容过长。",
       "too_short": "内容过短。",

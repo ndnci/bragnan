@@ -1921,6 +1921,7 @@
     "invalidSetupToken": "Dieser Einrichtungslink funktioniert nicht mehr: Er ist abgelaufen oder wurde durch einen neueren ersetzt. Nutze den zuletzt vom Server ausgegebenen Link oder erzeuge einen neuen mit „bragnan admin bootstrap-token“.",
     "webgl": "3D-Darstellung nicht verfügbar; es wird eine vereinfachte Kugel angezeigt.",
     "fields": {
+      "no_automation": "Keine Automation hat danach gefragt.",
       "required": "Dieses Feld ist erforderlich.",
       "too_long": "Das ist zu lang.",
       "too_short": "Das ist zu kurz.",

@@ -1921,6 +1921,7 @@
     "invalidSetupToken": "Denna installationslänk fungerar inte längre: den har upphört att gälla, eller en nyare har ersatt den. Använd den senaste länken som servern skrev ut, eller få en ny med ”bragnan admin bootstrap-token”.",
     "webgl": "3D-rendering är inte tillgänglig; visar en förenklad sfär.",
     "fields": {
+      "no_automation": "Ingen automatisering har bett om detta.",
       "required": "Detta fält är obligatoriskt.",
       "too_long": "Detta är för långt.",
       "too_short": "Detta är för kort.",

@@ -378,11 +378,13 @@ function Longer({
         {
           title: t("whatever"),
           about: t("whateverAbout"),
-          answers: LONGER.filter(({ value }) => value === "request" || value === "hour").map(({ value, icon }) => ({
-            value: `everything.${value}` as const,
-            icon,
-            name: t(value),
-          })),
+          answers: LONGER.filter(({ value }) => value === "request" || value === "hour").map(
+            ({ value, icon }) => ({
+              value: `everything.${value}` as const,
+              icon,
+              name: t(value),
+            }),
+          ),
         },
       ]}
     />

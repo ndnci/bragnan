@@ -1921,6 +1921,7 @@
     "invalidSetupToken": "Tämä asetuslinkki ei enää toimi: se on vanhentunut tai uudempi on korvannut sen. Käytä uusinta linkkiä, jonka palvelin tulosti, tai hanki uusi komennolla ”bragnan admin bootstrap-token”.",
     "webgl": "3D-renderöinti ei ole käytettävissä; näytetään yksinkertaistettu pallo.",
     "fields": {
+      "no_automation": "Mikään automaatio ei ole pyytänyt tätä.",
       "required": "Tämä kenttä on pakollinen.",
       "too_long": "Tämä on liian pitkä.",
       "too_short": "Tämä on liian lyhyt.",

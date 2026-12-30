@@ -1921,6 +1921,7 @@
     "invalidSetupToken": "Bu quraşdırma linki artıq işləmir: müddəti bitdi və ya daha yenisi ilə əvəz olundu. Serverin çap etdiyi ən son linki istifadə edin və ya “bragnan admin bootstrap-token” ilə yenisini əldə edin.",
     "webgl": "3D göstərmə mövcud deyil; sadələşdirilmiş kürə göstərilir.",
     "fields": {
+      "no_automation": "Bunu heç bir avtomatlaşdırma istəməyib.",
       "required": "Bu sahə məcburidir.",
       "too_long": "Bu çox uzundur.",
       "too_short": "Bu çox qısadır.",

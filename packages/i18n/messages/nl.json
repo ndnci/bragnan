@@ -1921,6 +1921,7 @@
     "invalidSetupToken": "Deze installatielink werkt niet meer: hij is verlopen of vervangen door een nieuwere. Gebruik de nieuwste link die de server heeft afgedrukt, of haal een nieuwe op met “bragnan admin bootstrap-token”.",
     "webgl": "3D-weergave is niet beschikbaar; er wordt een vereenvoudigde bol getoond.",
     "fields": {
+      "no_automation": "Geen automatisering heeft hierom gevraagd.",
       "required": "Dit veld is verplicht.",
       "too_long": "Dit is te lang.",
       "too_short": "Dit is te kort.",

@@ -1921,6 +1921,7 @@
     "invalidSetupToken": "Bu kurulum bağlantısı artık çalışmıyor: süresi doldu veya yenisiyle değiştirildi. Sunucunun yazdırdığı en son bağlantıyı kullanın veya “bragnan admin bootstrap-token” ile yeni bir tane alın.",
     "webgl": "3D oluşturma kullanılamıyor; basitleştirilmiş bir küre gösteriliyor.",
     "fields": {
+      "no_automation": "Bunu hiçbir otomasyon istemedi.",
       "required": "Bu alan zorunludur.",
       "too_long": "Bu çok uzun.",
       "too_short": "Bu çok kısa.",

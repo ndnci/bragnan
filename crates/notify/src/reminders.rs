@@ -125,10 +125,10 @@ pub(crate) async fn due(pool: &PgPool, now: OffsetDateTime) -> Result<Vec<Remind
         // Told a moment ago of something else that waits: one message about all of it, when that one is due. Put off
         // once: what is late by more than that is said, whatever came since.
         let (late, new): (Vec<_>, Vec<_>) = rows
-            .iter()
+            .into_iter()
             .partition(|(_, created_at, _)| *created_at + first <= now + SOON);
         let newest = new.iter().map(|(_, created_at, _)| *created_at + first).min();
-        let waited = |(_, created_at, said): &&(Uuid, OffsetDateTime, i16)| {
+        let waited = |(_, created_at, said): &(Uuid, OffsetDateTime, i16)| {
             after(settings.reminder_first_min, settings.reminder_count, *said)
                 .is_none_or(|wait| *created_at + wait + first <= now)
         };
@@ -143,7 +143,7 @@ pub(crate) async fn due(pool: &PgPool, now: OffsetDateTime) -> Result<Vec<Remind
             continue;
         }
         let mut items = Vec::with_capacity(late.len());
-        for (id, created_at, said) in late.into_iter().copied() {
+        for (id, created_at, said) in late {
             let again = after(settings.reminder_first_min, settings.reminder_count, said + 1)
                 // Put off by quiet hours or by a worker that was stopped, two never come close together.
                 .map(|wait| (created_at + wait).max(now + first));
