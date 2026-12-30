@@ -44,7 +44,10 @@ export function GuidanceLine({ place, name }: { place: GuidancePlace; name: stri
     g.tools_off.length > 0 && t("facts.tools", { count: g.tools_off.length }),
   ].filter((f): f is string => !!f);
   return (
-    <div className="flex flex-wrap items-start gap-2 border-t border-line pt-2 text-sm" data-testid="guidance">
+    <div
+      className="flex flex-wrap items-start gap-2 border-t border-line pt-2 text-sm"
+      data-testid="guidance"
+    >
       <div className="words">
         <span className="font-medium">{t("title")}</span>
         {facts.length > 0 && <span className="text-xs text-muted"> · {facts.join(" · ")}</span>}
@@ -111,7 +114,9 @@ function Fields({ place, saved, onDone }: { place: GuidancePlace; saved: Guidanc
   const [off, setOff] = useState(saved.tools_off);
   const [files, setFiles] = useState<Schemas["GuidanceFile"][]>(saved.files);
   const [model, setModel] = useState(
-    saved.provider_id && saved.model ? modelKey({ provider_id: saved.provider_id, model: saved.model }) : null,
+    saved.provider_id && saved.model
+      ? modelKey({ provider_id: saved.provider_id, model: saved.model })
+      : null,
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const choice = useModelChoice(null, place.kind === "topic");
@@ -159,7 +164,12 @@ function Fields({ place, saved, onDone }: { place: GuidancePlace; saved: Guidanc
         error={tooLong ? t("tooLong", { count: words.length }) : errors.words}
       />
       {place.kind === "topic" && (
-        <ModelField models={choice.data?.models ?? []} value={model} onChange={setModel} error={errors.model} />
+        <ModelField
+          models={choice.data?.models ?? []}
+          value={model}
+          onChange={setModel}
+          error={errors.model}
+        />
       )}
       {saved.model_problem && model !== null && !picked && (
         <Notice tone="warn">{t("modelOff", { model: saved.model ?? "" })}</Notice>
@@ -172,7 +182,11 @@ function Fields({ place, saved, onDone }: { place: GuidancePlace; saved: Guidanc
       />
       <ToolsField value={off} onChange={setOff} error={errors.tools_off} />
       <FormActions onCancel={onDone}>
-        <SubmitButton loading={save.isPending} disabled={tooLong} reason={t("tooLong", { count: words.length })}>
+        <SubmitButton
+          loading={save.isPending}
+          disabled={tooLong}
+          reason={t("tooLong", { count: words.length })}
+        >
           {t("save")}
         </SubmitButton>
       </FormActions>
@@ -303,7 +317,12 @@ export function GuidanceButton({ topic, title }: { topic: string; title: string 
           {t("title")}
         </Button>
       </Explained>
-      <GuidanceForm place={{ kind: "topic", id: topic }} name={title} opened={open} onClose={() => setOpen(false)} />
+      <GuidanceForm
+        place={{ kind: "topic", id: topic }}
+        name={title}
+        opened={open}
+        onClose={() => setOpen(false)}
+      />
     </>
   );
 }

@@ -1523,7 +1523,9 @@ async fn work(
         let followed = match alone {
             // Made for one thing, it has instructions of its own.
             Some(_) => Followed::default(),
-            None => Followed::read(&mut tx, &run, recall.context_id).await.map_err(retry)?,
+            None => Followed::read(&mut tx, &run, recall.context_id)
+                .await
+                .map_err(retry)?,
         };
         // One picked for this message wins; the one kept for every message leaves it its topic.
         let model = match chosen_by.as_deref() {
@@ -1535,9 +1537,17 @@ async fn work(
     };
     let of_topic = match topic_model {
         // One that cannot be reached leaves the person's settings, which answer.
-        Some(choice) => resolve_provider(db, env, mode, scope, run.workspace_id, Some(choice), reliability.failover)
-            .await?
-            .ok(),
+        Some(choice) => resolve_provider(
+            db,
+            env,
+            mode,
+            scope,
+            run.workspace_id,
+            Some(choice),
+            reliability.failover,
+        )
+        .await?
+        .ok(),
         None => None,
     };
     let chosen_by = of_topic.is_some().then(|| "topic".to_owned()).or(chosen_by);

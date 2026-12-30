@@ -49,7 +49,12 @@ export function TopicInstructions({
     <Sheet open={open} title={t("editWho", { name: title })} close={tc("cancel")} onClose={onClose}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.fields}>
         {guidance.data ? (
-          <Fields key={guidance.data.updated_at ?? "new"} topic={topic} saved={guidance.data} onDone={onClose} />
+          <Fields
+            key={guidance.data.updated_at ?? "new"}
+            topic={topic}
+            saved={guidance.data}
+            onDone={onClose}
+          />
         ) : guidance.isError ? (
           <Notice tone="danger">{failure(guidance.error)}</Notice>
         ) : (
@@ -69,7 +74,9 @@ function Fields({ topic, saved, onDone }: { topic: string; saved: Guidance; onDo
   const toolName = useToolName();
   const { choice } = useModels(null);
   const kept =
-    saved.provider_id && saved.model ? modelKey({ provider_id: saved.provider_id, model: saved.model }) : USUAL;
+    saved.provider_id && saved.model
+      ? modelKey({ provider_id: saved.provider_id, model: saved.model })
+      : USUAL;
   const [words, setWords] = useState(saved.words);
   const [model, setModel] = useState(kept);
   const [files, setFiles] = useState(saved.files.map((f) => f.id));

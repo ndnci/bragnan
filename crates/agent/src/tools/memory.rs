@@ -702,7 +702,8 @@ impl Tool for InstructTopic {
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             let Some(topic) = topic_of(&mut tx, ctx.run_id).await? else {
                 return Err(ToolError::Failed(
-                    "This conversation is not filed under a topic, so it has no instructions of its own.".into(),
+                    "This conversation is not filed under a topic, so it has no instructions of its own."
+                        .into(),
                 ));
             };
             guidance::set_words(&mut tx, ctx.scope, topic, words).await?;

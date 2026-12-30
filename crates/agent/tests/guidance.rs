@@ -231,7 +231,10 @@ async fn a_topic_is_answered_as_its_owner_said_and_the_others_are_not() {
     let (run, (_, asked)) = h.asks(h.ada, input.clone()).await;
     assert_eq!(run.status, "succeeded", "{:?}", run.error_message);
     assert!(asked.contains("Prices without tax."));
-    assert!(!asked.contains("\"create_task\""), "taken away, it is not offered");
+    assert!(
+        !asked.contains("\"name\":\"create_task\""),
+        "taken away, it is not offered"
+    );
 
     let (_, (_, asked)) = h
         .asks(
@@ -243,7 +246,7 @@ async fn a_topic_is_answered_as_its_owner_said_and_the_others_are_not() {
         )
         .await;
     assert!(!asked.contains("Prices without tax."));
-    assert!(asked.contains("\"create_task\""), "elsewhere, it is");
+    assert!(asked.contains("\"name\":\"create_task\""), "elsewhere, it is");
 }
 
 #[tokio::test]
@@ -269,7 +272,9 @@ async fn the_model_of_a_topic_answers_there_unless_one_is_picked_for_the_message
     // No longer allowed: the usual model answers, and nothing fails.
     let mut tx = h.db.scoped(h.ada).await.unwrap();
     let off = Policy::new("off", Vec::new()).unwrap();
-    model_choice::set_instance_policy(&mut tx, h.ada, &off).await.unwrap();
+    model_choice::set_instance_policy(&mut tx, h.ada, &off)
+        .await
+        .unwrap();
     tx.commit().await.unwrap();
     let (run, (server, _)) = h.asks(h.ada, say(Some(topic), None)).await;
     assert_eq!((run.status.as_str(), server.as_str()), ("succeeded", "main"));
@@ -290,11 +295,12 @@ async fn a_space_is_followed_by_its_members_and_written_by_those_who_manage_it()
     assert_eq!(refused.kind, ErrorKind::Forbidden);
     // Not even around the check of the application.
     let mut tx = h.db.scoped(h.bob).await.unwrap();
-    let forced = sqlx::query("INSERT INTO space_guidance (workspace_id, tenant_id, words) VALUES ($1, $2, 'x')")
-        .bind(h.space)
-        .bind(h.bob.tenant_id)
-        .execute(&mut *tx)
-        .await;
+    let forced =
+        sqlx::query("INSERT INTO space_guidance (workspace_id, tenant_id, words) VALUES ($1, $2, 'x')")
+            .bind(h.space)
+            .bind(h.bob.tenant_id)
+            .execute(&mut *tx)
+            .await;
     assert!(forced.is_err());
     drop(tx);
 
@@ -323,7 +329,10 @@ async fn a_topic_is_its_owners_alone() {
     let topic = h.topic(h.ada, "Lisbon").await;
     h.set(h.ada, Place::Topic(topic), words("Mine.")).await.unwrap();
     assert!(h.of(h.bob, Place::Topic(topic)).await.is_empty());
-    let refused = h.set(h.bob, Place::Topic(topic), words("Yours.")).await.unwrap_err();
+    let refused = h
+        .set(h.bob, Place::Topic(topic), words("Yours."))
+        .await
+        .unwrap_err();
     assert_eq!(refused.kind, ErrorKind::NotFound);
     assert_eq!(h.of(h.ada, Place::Topic(topic)).await.words, "Mine.");
 }
@@ -349,25 +358,41 @@ async fn what_does_not_exist_or_is_too_long_is_refused_and_nothing_is_left_of_an
     }
     h.set(h.ada, place, words(" Short. ")).await.unwrap();
     assert_eq!(h.of(h.ada, place).await.words, "Short.");
-    assert!(h.set(h.ada, place, words("  ")).await.unwrap().updated_at.is_none());
+    assert!(
+        h.set(h.ada, place, words("  "))
+            .await
+            .unwrap()
+            .updated_at
+            .is_none()
+    );
 }
 
 #[tokio::test]
 async fn merged_topics_keep_both_instructions() {
     let h = House::new().await;
     let (from, into) = (h.topic(h.ada, "Trip").await, h.topic(h.ada, "Lisbon").await);
-    h.set(h.ada, Place::Topic(from), words("In English.")).await.unwrap();
-    h.set(h.ada, Place::Topic(into), words("Without tax.")).await.unwrap();
+    h.set(h.ada, Place::Topic(from), words("In English."))
+        .await
+        .unwrap();
+    h.set(h.ada, Place::Topic(into), words("Without tax."))
+        .await
+        .unwrap();
     let mut tx = h.db.scoped(h.ada).await.unwrap();
     contexts::merge(&mut tx, h.ada, from, into).await.unwrap();
     tx.commit().await.unwrap();
-    assert_eq!(h.of(h.ada, Place::Topic(into)).await.words, "Without tax.\n\nIn English.");
+    assert_eq!(
+        h.of(h.ada, Place::Topic(into)).await.words,
+        "Without tax.\n\nIn English."
+    );
 
     let empty = h.topic(h.ada, "Holidays").await;
     let mut tx = h.db.scoped(h.ada).await.unwrap();
     contexts::merge(&mut tx, h.ada, into, empty).await.unwrap();
     tx.commit().await.unwrap();
-    assert_eq!(h.of(h.ada, Place::Topic(empty)).await.words, "Without tax.\n\nIn English.");
+    assert_eq!(
+        h.of(h.ada, Place::Topic(empty)).await.words,
+        "Without tax.\n\nIn English."
+    );
 }
 
 #[tokio::test]
@@ -391,7 +416,9 @@ async fn the_assistant_writes_them_only_once_the_person_agreed() {
     assert!(h.of(h.ada, Place::Topic(topic)).await.is_empty());
 
     let mut tx = h.db.scoped(h.ada).await.unwrap();
-    guidance::set_words(&mut tx, h.ada, topic, "Answer in English.").await.unwrap();
+    guidance::set_words(&mut tx, h.ada, topic, "Answer in English.")
+        .await
+        .unwrap();
     tx.commit().await.unwrap();
     assert!(h.of(h.ada, Place::Topic(topic)).await.by_agent);
 }

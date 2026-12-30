@@ -77,7 +77,10 @@ pub async fn run(client: &mut Client, args: Args, out: Out) -> Result<()> {
     out.done(
         &saved,
         &if args.clear {
-            format!("Nothing particular is followed in “{}” any more.", short(&name, 60))
+            format!(
+                "Nothing particular is followed in “{}” any more.",
+                short(&name, 60)
+            )
         } else {
             format!("Followed in “{}” from the next request on.", short(&name, 60))
         },
