@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, SegmentedControl } from "@mantine/core";
+import { Terminal } from "@/components/Terminal";
 import { Alert } from "@/components/Alert";
 import {
   IconAlertTriangle,
@@ -163,10 +164,7 @@ function Stopped({ check }: { check: HealthCheck }) {
     <>
       {off && (
         <>
-          <p className="m-0 mt-1 text-xs text-muted">{t("engineSays")}</p>
-          <pre className="m-0 max-h-40 overflow-auto rounded-lg border border-line bg-transparent p-2 font-mono text-xs break-words whitespace-pre-wrap select-text">
-            {off.why}
-          </pre>
+          <Terminal title={t("engineSays")} text={off.why} />
           {!!off.left_running && (
             <p className="m-0 text-sm text-muted">{t("leftRunning", { count: off.left_running })}</p>
           )}

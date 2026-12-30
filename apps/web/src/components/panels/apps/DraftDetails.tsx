@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, Checkbox, Modal, Textarea } from "@mantine/core";
+import { Terminal } from "@/components/Terminal";
 import { Alert } from "@/components/Alert";
 import { IconArrowLeft, IconDownload, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -243,22 +244,8 @@ function BuildCard({ draft }: { draft: AppDraftDetail }) {
           {t("build.failedHint")}
         </Alert>
       )}
-      {b.tests && (
-        <section className="flex flex-col gap-1" aria-label={t("build.tests")}>
-          <span className="text-xs text-muted">{t("build.tests")}</span>
-          <pre className="m-0 max-h-64 overflow-auto rounded-lg border border-line bg-surface p-3 text-xs">
-            {b.tests}
-          </pre>
-        </section>
-      )}
-      {b.log && (
-        <section className="flex flex-col gap-1" aria-label={t("build.log")}>
-          <span className="text-xs text-muted">{t("build.log")}</span>
-          <pre className="m-0 max-h-64 overflow-auto rounded-lg border border-line bg-surface p-3 text-xs">
-            {b.log}
-          </pre>
-        </section>
-      )}
+      {b.tests && <Terminal title={t("build.tests")} text={b.tests} />}
+      {b.log && <Terminal title={t("build.log")} text={b.log} />}
       {b.screenshots.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {b.screenshots.map((p) => (

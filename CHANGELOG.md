@@ -19,6 +19,16 @@ its Conventional Commits.
 - **You choose**: remember, ask you, or never read again. It has a limit of its own, 0.20 a day at the start, and uses your light model when you have one.
 - **Your memory is tidied every night** instead of every week, or as often as you choose.
 
+### Updates and the server
+- **A Bragnan installed on Windows updates itself from the app again.** The check made before an update looked for a part of the system where it cannot be, and
+  refused. Nothing to repair by hand: update from the app as usual.
+- **When an update is refused, the reason is said**, in the window itself, instead of "1 problem(s) above".
+- **What the installer says looks like a terminal**, dark in both themes, with its colours, a button to copy it, and all of it instead of the last lines. The output of your
+  scripts and of the apps that Bragnan writes too.
+
+### Models
+- **A Vercel Token Pass is shown as a part used, not in dollars.** Its credit is not money: with some models it covers up to twenty times what the number said.
+
 ## 0.27.0 — 2026-12-30
 
 ### Long requests, much faster

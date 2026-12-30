@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, Loader, PasswordInput } from "@mantine/core";
+import { Terminal } from "@/components/Terminal";
 import { Alert } from "@/components/Alert";
 import { Notice } from "@/components/Notice";
 import { SubmitButton } from "@/components/Explain";
@@ -166,7 +167,7 @@ function JobFlow({
   );
 }
 
-/** Where a job is, step by step, with the last lines the installer printed. */
+/** Where a job is, step by step, with what the installer prints. */
 export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => void }) {
   const t = useTranslations("server.job");
   const running = job.state === "running";
@@ -189,7 +190,7 @@ export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => v
   const say = (step: string) => stepOf(job, step);
   if (job.step === "going_back") steps.push("going_back");
   const at = steps.indexOf(job.step);
-  const tail = (log.data ?? "").trimEnd().split("\n").slice(-8).join("\n");
+  const said = (log.data ?? "").trim();
 
   return (
     <div className="flex flex-col gap-4" aria-live="polite">
@@ -220,14 +221,7 @@ export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => v
         </ol>
       )}
       {job.error && <Alert color="red">{job.error}</Alert>}
-      {tail && (
-        <pre
-          aria-label={t("log")}
-          className="m-0 max-h-48 overflow-auto rounded-lg bg-surface p-2 font-mono text-xs whitespace-pre-wrap"
-        >
-          {tail}
-        </pre>
-      )}
+      {said && <Terminal title={t("log")} text={log.data ?? ""} />}
       {running && (restarts || restores || job.action.kind === "update") && (
         <p className="m-0 text-xs text-muted">{t("restartNote")}</p>
       )}

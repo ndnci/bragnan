@@ -1,6 +1,7 @@
 "use client";
 
 import { ActionIcon, Button, Switch, Textarea, TextInput, Tooltip } from "@mantine/core";
+import { Terminal } from "@/components/Terminal";
 import { Alert } from "@/components/Alert";
 import {
   IconHandStop,
@@ -476,14 +477,7 @@ function Outcome({ tried }: { tried: NonNullable<ReturnType<typeof useTryOwnChec
           </pre>
         </div>
       )}
-      {tried.logs.length > 0 && (
-        <div>
-          <p className="m-0 text-xs text-muted">{t("logs")}</p>
-          <pre className="m-0 mt-1 whitespace-pre-wrap rounded-lg bg-surface p-2 text-xs [overflow-wrap:anywhere]">
-            {tried.logs.join("\n")}
-          </pre>
-        </div>
-      )}
+      {tried.logs.length > 0 && <Terminal title={t("logs")} text={tried.logs.join("\n")} />}
     </div>
   );
 }
