@@ -61,7 +61,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import type { Option, OptionGroup } from "@/lib/options";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
-import { InfoBadge, Explained } from "../Explain";
+import { DisabledReason, InfoBadge, Explained } from "../Explain";
 import { HeaderRows } from "./apis/HeaderRows";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
@@ -295,7 +295,8 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
             </small>
           )}
           {state === "signIn" && (
-            <Notice className="mt-1.5">
+            // A sign-in still to do is a step, not something that went wrong.
+            <Notice className="mt-1.5" tone={c.status === "sign_in" ? "warn" : "danger"}>
               {t(c.status === "sign_in" ? "account.needed" : "account.refused")}
             </Notice>
           )}
@@ -994,6 +995,7 @@ export function AddApi({
   onAdded?: (connection: ApiConnection) => void;
   onClose: () => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("apis");
   const tc = useTranslations();
   const notify = useNotify();
@@ -1088,9 +1090,11 @@ export function AddApi({
               <Button variant="default" onClick={close}>
                 {tc("common.cancel")}
               </Button>
-              <Button type="submit" loading={create.isPending || signIn.pending}>
-                {t(auth.as === "account" ? "account.save" : "checkAndAdd")}
-              </Button>
+              <DisabledReason reason={null} info={auth.as === "account" ? tips("api.signIn") : undefined}>
+                <Button type="submit" loading={create.isPending || signIn.pending}>
+                  {t(auth.as === "account" ? "account.save" : "checkAndAdd")}
+                </Button>
+              </DisabledReason>
             </div>
           </>
         )}
@@ -1326,14 +1330,19 @@ function ProposalRow({ connection: c }: { connection: ApiConnection }) {
         )}
         {address && <Notice role="alert">{address}</Notice>}
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            type="submit"
-            size="compact-sm"
-            loading={approve.isPending || signIn.pending}
-            disabled={decline.isPending}
+          <DisabledReason
+            reason={null}
+            info={auth.as === "account" && asking ? tips("api.signIn") : undefined}
           >
-            {t(auth.as === "account" && asking ? "account.save" : "proposed.accept")}
-          </Button>
+            <Button
+              type="submit"
+              size="compact-sm"
+              loading={approve.isPending || signIn.pending}
+              disabled={decline.isPending}
+            >
+              {t(auth.as === "account" && asking ? "account.save" : "proposed.accept")}
+            </Button>
+          </DisabledReason>
           <Explained info={tips("api.read")}>
             <Button size="compact-sm" variant="light" onClick={() => setReading(true)}>
               {t("proposed.read")}
@@ -1357,6 +1366,7 @@ function ProposalRow({ connection: c }: { connection: ApiConnection }) {
 
 /** Everything the assistant proposes, then the person's own decisions: the key, and changes. */
 function Approve({ connection: c, onClose }: { connection: ApiConnection; onClose: () => void }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("apis");
   const locale = useLocale();
   const tc = useTranslations();
@@ -1467,9 +1477,11 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
           <Button variant="default" onClick={onClose}>
             {tc("common.cancel")}
           </Button>
-          <Button type="submit" loading={approve.isPending || signIn.pending}>
-            {t(auth.as === "account" ? "account.save" : "proposed.approve")}
-          </Button>
+          <DisabledReason reason={null} info={auth.as === "account" ? tips("api.signIn") : undefined}>
+            <Button type="submit" loading={approve.isPending || signIn.pending}>
+              {t(auth.as === "account" ? "account.save" : "proposed.approve")}
+            </Button>
+          </DisabledReason>
         </div>
       </form>
     </Modal>

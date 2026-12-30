@@ -2238,6 +2238,8 @@
       "browser_over": "Sayfa artık dosya istemiyor. Düğmesine yeniden basın.",
       "not_of_the_space": "Bu alanın dosyalarını seçin: tüm üyeleri onları açabilmelidir.",
       "not_here": "Paylaşılan bir alanın kendi modeli yoktur.",
+      "sign_in": "Bu hizmet, asistanınız onu kullanmadan önce kendi sayfasında oturum açmanızı ister.",
+      "authorize_url": "Oturum açma sayfasının adresini girin (https://).",
       "goal_under_way": "Bu konuşmanın zaten devam eden bir hedefi var.",
       "goal_private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
       "goals_full": "Zaten {$goalsOpen} hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin."

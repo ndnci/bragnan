@@ -2238,6 +2238,8 @@
       "browser_over": "Sidan ber inte längre om en fil. Tryck på dess knapp igen.",
       "not_of_the_space": "Välj filer från detta utrymme: alla dess medlemmar måste kunna öppna dem.",
       "not_here": "Ett delat utrymme har ingen egen modell.",
+      "sign_in": "Den här tjänsten vill att du loggar in på dess egen sida innan din assistent kan använda den.",
+      "authorize_url": "Ange adressen till inloggningssidan (https://).",
       "goal_under_way": "Den här konversationen har redan ett mål på gång.",
       "goal_private": "En privat konversation har inget mål: inget av den sparas.",
       "goals_full": "{$goalsOpen} mål pågår redan. Vänta på att ett avslutas, eller ge upp ett."

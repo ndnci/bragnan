@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.28.0"
+    "version": "0.29.1"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -6008,6 +6008,74 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apis/{id}/sign-in": {
+      "post": {
+        "tags": [
+          "apis"
+        ],
+        "summary": "Starts a sign-in on the service's own page, for an API that acts for somebody once they signed in there\n(ADR-0272). The browser comes back to `/oauth/callback`.",
+        "operationId": "signInApiConnection",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Where to send the browser",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthStart"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
             "content": {
               "application/json": {
                 "schema": {
@@ -42704,6 +42772,35 @@
                 "type": "string"
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "The person's account there: they sign in on the service's own page, at `authorize_url`, for an app they\nregistered (OAuth 2 authorization code). A login of the vault holds the ID and the secret of that app;\nBragnan keeps the token of the sign-in, sealed, and renews it (ADR-0272).",
+            "required": [
+              "authorize_url",
+              "token_url",
+              "as"
+            ],
+            "properties": {
+              "as": {
+                "type": "string",
+                "enum": [
+                  "account"
+                ]
+              },
+              "authorize_url": {
+                "type": "string"
+              },
+              "scopes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "token_url": {
+                "type": "string"
+              }
+            }
           }
         ],
         "description": "How an API is signed in to. Nothing here is secret: the key is an item of the vault."
@@ -42812,7 +42909,7 @@
           },
           "status": {
             "type": "string",
-            "description": "`ok`, `answers` (the API answers, nothing tells whether the key is right), `unchecked`, `proposed`,\nor the code of the last failure."
+            "description": "`ok`, `answers` (the API answers, nothing tells whether the key is right), `unchecked`, `proposed`,\n`sign_in` (the person signs in on the service's page before anything else), or the code of the last failure."
           }
         }
       },
@@ -62833,7 +62930,7 @@
           },
           "account": {
             "type": "string",
-            "description": "Who the person is at the service (an email address, or the MCP server's name)."
+            "description": "Who the person is at the service (an email address, or the name of the MCP server or of the API)."
           },
           "created_at": {
             "type": "string",
@@ -62862,11 +62959,11 @@
           },
           "provider": {
             "type": "string",
-            "description": "`google`, `microsoft`, `dropbox`, `mcp`, `chatgpt` or `openrouter`."
+            "description": "`google`, `microsoft`, `dropbox`, `mcp`, `api`, `chatgpt` or `openrouter`."
           },
           "purpose": {
             "type": "string",
-            "description": "`mail`, `mcp`, `model`, `calendar`, `contacts` or `drive`."
+            "description": "`mail`, `mcp`, `api`, `model`, `calendar`, `contacts` or `drive`."
           },
           "refreshed_at": {
             "type": [
@@ -62896,7 +62993,7 @@
               "string",
               "null"
             ],
-            "description": "The email account, MCP server, model provider, calendar account, address book or drive that uses it."
+            "description": "The email account, MCP server, API, model provider, calendar account, address book or drive that uses it."
           }
         }
       },
@@ -62904,9 +63001,14 @@
         "type": "object",
         "required": [
           "google",
-          "microsoft"
+          "microsoft",
+          "callback_url"
         ],
         "properties": {
+          "callback_url": {
+            "type": "string",
+            "description": "Where a service sends the browser back after a sign-in: what to write where an app is registered there."
+          },
           "google": {
             "type": "boolean",
             "description": "Sign-in with Google is set up (email)."

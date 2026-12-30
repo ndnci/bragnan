@@ -2238,6 +2238,8 @@
       "browser_over": "De pagina vraagt niet langer om een bestand. Druk opnieuw op de knop.",
       "not_of_the_space": "Kies bestanden van deze ruimte: alle leden moeten ze kunnen openen.",
       "not_here": "Een gedeelde ruimte heeft geen eigen model.",
+      "sign_in": "Deze dienst wil dat je op zijn eigen pagina inlogt voordat je assistent hem kan gebruiken.",
+      "authorize_url": "Voer het adres van de inlogpagina in (https://).",
       "goal_under_way": "Voor dit gesprek loopt al een doel.",
       "goal_private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
       "goals_full": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op."
