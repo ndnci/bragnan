@@ -59,32 +59,37 @@ export function Universe({
   );
 
   return (
-    <div aria-hidden="true" className="universe pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {webgl === true && (
-        <UniverseCanvas
-          state={state}
-          theme={theme}
-          mark={mark}
-          reducedMotion={reducedMotion}
-          paused={paused}
-          orb={orb}
-          spin={spin}
-          projection={projection}
-          planets={planets}
-          threads={threads}
-          ready={!graph.isPending}
-          projectRef={projectRef}
-        />
-      )}
-      {webgl === false && <UniverseStill planets={planets} threads={threads} theme={theme} />}
-      {/* Towards the composer the universe dissolves into the page. */}
-      <div className="universe-veil absolute inset-x-0 bottom-0" />
+    <>
+      <div aria-hidden="true" className="universe pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        {webgl === true && (
+          <UniverseCanvas
+            state={state}
+            theme={theme}
+            mark={mark}
+            reducedMotion={reducedMotion}
+            paused={paused}
+            orb={orb}
+            spin={spin}
+            projection={projection}
+            planets={planets}
+            threads={threads}
+            ready={!graph.isPending}
+            projectRef={projectRef}
+          />
+        )}
+        {webgl === false && <UniverseStill planets={planets} threads={threads} theme={theme} />}
+        {/* Towards the composer the universe dissolves into the page. */}
+        <div className="universe-veil absolute inset-x-0 bottom-0" />
+      </div>
       {webgl === true && <PlanetName projectRef={projectRef} />}
-    </div>
+    </>
   );
 }
 
-/** The name of the planet under the pointer, on the empty parts of the screen. */
+/**
+ * The name of the planet under the pointer, on the empty parts of the screen. It is beside the universe, not in it: all
+ * that is in it goes by behind the page, and the greeting covered the names.
+ */
 function PlanetName({ projectRef }: { projectRef: RefObject<Projector | null> }) {
   const [hit, setHit] = useState<{ planet: Planet; x: number; y: number; radius: number } | null>(null);
   useEffect(() => {
@@ -106,8 +111,9 @@ function PlanetName({ projectRef }: { projectRef: RefObject<Projector | null> })
   if (!hit) return null;
   return (
     <span
+      aria-hidden="true"
       data-testid="planet-name"
-      className="absolute max-w-[220px] -translate-x-1/2 truncate rounded-lg border border-line bg-surface/85 px-2 py-1 text-[11px] text-ink shadow-sm"
+      className="pointer-events-none fixed z-[5] max-w-[220px] -translate-x-1/2 truncate rounded-lg border border-line bg-surface px-2 py-1 text-[11px] text-ink shadow-sm"
       style={{ left: hit.x, top: hit.y + hit.radius + 8 }}
     >
       {hit.planet.label}
