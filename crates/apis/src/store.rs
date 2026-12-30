@@ -191,11 +191,11 @@ pub async fn key(
     login: bool,
     reason: &str,
 ) -> Result<Key, Error> {
-    let resolved = opened(tx, env, scope, secret_id, login, reason).await?;
+    let resolved = open_item(tx, env, scope, secret_id, login, reason).await?;
     Key::of(&resolved).map_err(|f| Error::field("secret_id", f.code()))
 }
 
-async fn opened(
+async fn open_item(
     tx: &mut Tx,
     env: &Envelope,
     scope: Scope,
@@ -239,7 +239,7 @@ pub async fn add_headers(
     reason: &str,
 ) -> Result<(), Error> {
     for (name, header) in &target.secret_headers {
-        let item = opened(tx, env, scope, header.item, false, reason)
+        let item = open_item(tx, env, scope, header.item, false, reason)
             .await
             .and_then(|item| {
                 match &header.field {
