@@ -43,6 +43,7 @@ export function GuidanceLine({ place, name }: { place: GuidancePlace; name: stri
     g.files.length > 0 && t("facts.files", { count: g.files.length }),
     g.tools_off.length > 0 && t("facts.tools", { count: g.tools_off.length }),
   ].filter((f): f is string => !!f);
+  const change = t(g.words || facts.length > 0 ? "edit" : "write");
   return (
     <div
       className="flex flex-wrap items-start gap-2 border-t border-line pt-2 text-sm"
@@ -66,11 +67,12 @@ export function GuidanceLine({ place, name }: { place: GuidancePlace; name: stri
           variant="subtle"
           color="gray"
           leftSection={<IconPencil size={14} aria-hidden="true" />}
-          aria-label={t("editWho", { name })}
+          // Its words first, or who speaks to their computer could not press what they read.
+          aria-label={`${change}: ${t("editWho", { name })}`}
           disabled={!g.can_change}
           onClick={() => setEditing(true)}
         >
-          {g.words || facts.length > 0 ? t("edit") : t("write")}
+          {change}
         </Button>
       </DisabledReason>
       <GuidanceForm place={place} name={name} opened={editing} onClose={() => setEditing(false)} />
