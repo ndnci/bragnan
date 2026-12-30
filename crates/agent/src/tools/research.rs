@@ -81,12 +81,15 @@ impl Tool for ResearchMode {
                     ));
                 }
                 (true, Some(_)) => {
-                    return Ok(said("Deep research is already on.", "Deep research already on."));
+                    return Ok(said(
+                        "Deep research is already on.",
+                        said!("Deep research already on."),
+                    ));
                 }
                 (false, None) => {
                     return Ok(said(
                         "Deep research is already off.",
-                        "Deep research already off.",
+                        said!("Deep research already off."),
                     ));
                 }
                 (false, Some("person")) => {
@@ -118,22 +121,22 @@ impl Tool for ResearchMode {
             Ok(if on {
                 said(
                     "Deep research is on: you have more steps, actions and time from the next step on.",
-                    &format!("Deep research on: {reason}"),
+                    said!("Deep research on: {reason}", reason = reason),
                 )
             } else {
                 said(
                     "Deep research is off: the usual limits apply again.",
-                    &format!("Deep research off: {reason}"),
+                    said!("Deep research off: {reason}", reason = reason),
                 )
             })
         })
     }
 }
 
-fn said(content: &str, summary: &str) -> ToolOutput {
+fn said(content: &str, summary: crate::said::Said) -> ToolOutput {
     ToolOutput {
         content: content.into(),
-        summary: summary.into(),
+        summary,
         subject: None,
     }
 }
@@ -219,7 +222,7 @@ impl Tool for ShareProgress {
             .await?;
             tx.commit().await.map_err(db_err)?;
             let summary: String = text.chars().take(200).collect();
-            Ok(said("Shared with the user. Go on.", &summary))
+            Ok(said("Shared with the user. Go on.", summary.into()))
         })
     }
 }

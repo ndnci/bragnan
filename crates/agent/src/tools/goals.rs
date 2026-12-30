@@ -123,7 +123,11 @@ impl Tool for SetGoal {
                      they are needed; they pause it or give it up under your answer or in [Goals](/tasks/goals).",
                     goal.goal, goal.max_turns
                 ),
-                summary: format!("Keeps at “{}”, {} turns at most.", goal.goal, goal.max_turns),
+                summary: said!(
+                    "Keeps at “{goal}”, {max_turns} turns at most.",
+                    goal = goal.goal,
+                    max_turns = goal.max_turns
+                ),
                 subject: Subject::new("goal", id),
             })
         })
@@ -163,7 +167,7 @@ impl Tool for ListGoals {
                 } else {
                     lines.join("\n")
                 },
-                summary: format!("Listed {} goal(s).", all.len()),
+                summary: said!("Listed {n} goal(s).", n = all.len()),
                 subject: None,
             })
         })
@@ -225,7 +229,7 @@ impl Tool for ChangeGoal {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: line(&goal),
-                summary: format!("Changed the goal “{}”.", goal.goal),
+                summary: said!("Changed the goal “{goal}”.", goal = goal.goal),
                 subject: Subject::new("goal", id),
             })
         })

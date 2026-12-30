@@ -125,7 +125,7 @@ impl Tool for ListPacks {
                      came in a file, makes one to give to others, and takes one away.",
                     lines.join("\n")
                 ),
-                summary: format!("Listed {} pack(s).", all.len()),
+                summary: said!("Listed {n} pack(s).", n = all.len()),
                 subject: None,
             })
         })
@@ -244,7 +244,11 @@ impl Tool for AddPack {
                     after.name,
                     lines.join("\n")
                 ),
-                summary: format!("Added the pack “{}”: {} thing(s).", after.name, added.len()),
+                summary: said!(
+                    "Added the pack “{name}”: {n} thing(s).",
+                    name = after.name,
+                    n = added.len()
+                ),
                 subject: Subject::new("pack", &id),
             })
         })

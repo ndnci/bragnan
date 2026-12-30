@@ -192,7 +192,7 @@ impl Tool for ReadHealth {
                 };
                 return Ok(ToolOutput {
                     content,
-                    summary: "Found 0 day(s).".into(),
+                    summary: said!("Found 0 day(s)."),
                     subject: None,
                 });
             }
@@ -212,7 +212,7 @@ impl Tool for ReadHealth {
             }
             Ok(ToolOutput {
                 content,
-                summary: format!("Found {count} day(s)."),
+                summary: said!("Found {count} day(s).", count = count),
                 subject: None,
             })
         })

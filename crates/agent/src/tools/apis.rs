@@ -223,7 +223,7 @@ impl Tool for ListTool {
             }
             Ok(ToolOutput {
                 content,
-                summary: format!("Looked at the connected APIs: {}.", all.len()),
+                summary: said!("Looked at the connected APIs: {n}.", n = all.len()),
                 subject: None,
             })
         })
@@ -327,7 +327,7 @@ impl Tool for SearchTool {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content,
-                summary: format!("Looked up what {} can do.", c.name),
+                summary: said!("Looked up what {name} can do.", name = c.name),
                 subject: subject(c.id),
             })
         })
@@ -650,7 +650,11 @@ impl CallTool {
         };
         Ok(ToolOutput {
             content: written(&c, &target, &self.private, &answer, text(args, "pick"))?,
-            summary: format!("{} ({}).", shown(&c, args), answer.status),
+            summary: said!(
+                "{shown} ({status}).",
+                shown = shown(&c, args),
+                status = answer.status
+            ),
             subject: subject(c.id),
         })
     }
@@ -1114,7 +1118,7 @@ impl Tool for ConnectTool {
                     c.slug,
                     waits()
                 ),
-                summary: format!("Proposed to connect {}.", c.name),
+                summary: said!("Proposed to connect {name}.", name = c.name),
                 subject: subject(c.id),
             })
         })
@@ -1185,9 +1189,9 @@ impl Tool for UpdateTool {
             Ok(ToolOutput {
                 content: said.join(" "),
                 summary: if proposes {
-                    format!("Proposed a change to the connection with {}.", c.name)
+                    said!("Proposed a change to the connection with {name}.", name = c.name)
                 } else {
-                    format!("Changed the connection with {}.", c.name)
+                    said!("Changed the connection with {name}.", name = c.name)
                 },
                 subject: subject(c.id),
             })
@@ -1214,7 +1218,7 @@ impl Tool for RemoveTool {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("Removed {}. Its key is still in the vault.", c.name),
-                summary: format!("Removed the connection with {}.", c.name),
+                summary: said!("Removed the connection with {name}.", name = c.name),
                 subject: None,
             })
         })

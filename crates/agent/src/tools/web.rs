@@ -226,7 +226,7 @@ impl Tool for WebSearch {
             content.push_str(&opened(&ctx).await);
             Ok(ToolOutput {
                 content,
-                summary: format!("Searched the web: {total} result(s)."),
+                summary: said!("Searched the web: {n} result(s).", n = total),
                 subject: None,
             })
         })
@@ -870,9 +870,13 @@ impl Tool for WebRead {
             Ok(ToolOutput {
                 content,
                 summary: if parts == 1 {
-                    "Read a web page.".into()
+                    said!("Read a web page.")
                 } else {
-                    format!("Read part {part} of {parts} of a web page.")
+                    said!(
+                        "Read part {part} of {parts} of a web page.",
+                        part = part,
+                        parts = parts
+                    )
                 },
                 subject: None,
             })

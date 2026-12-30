@@ -218,7 +218,42 @@ function texts(demo: DemoTexts, fiction: Fiction): Map<string, string> {
   return all;
 }
 
-type Spoken = { demo: DemoTexts; fiction: Fiction };
+/** What one language of the demo says. `steps` is what the tools say they did (crates/agent/messages, ADR-0254). */
+type Spoken = { demo: DemoTexts; fiction: Fiction; steps?: Record<string, string> };
+
+const HOLE = /\{(\w+)\}/g;
+const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** What a step says (“Looked at 6 task(s).”) in the other language, what fills its holes said by `say`. */
+function stepsIn(
+  from: Record<string, string>,
+  to: Record<string, string>,
+  say: (text: string) => string,
+): (text: string) => string | undefined {
+  const sentences = Object.entries(from)
+    .map(([key, english]) => ({
+      words: english.replace(HOLE, "").replace(/[^\p{L}]/gu, "").length,
+      key,
+      english,
+    }))
+    // A sentence that is little more than its holes would be found in anything.
+    .filter(({ words, key }) => words >= 5 && to[key])
+    .sort((a, b) => b.words - a.words)
+    .map(({ key, english }) => {
+      const holes = [...english.matchAll(HOLE)].map((m) => m[1]!);
+      const parts = english.split(/\{\w+\}/).map(literal);
+      return { said: to[key]!, holes, shape: new RegExp(`^${parts.join("(.+?)")}$`, "su") };
+    });
+  return (text) => {
+    for (const { said, holes, shape } of sentences) {
+      const found = shape.exec(text);
+      if (!found) continue;
+      const filled = new Map(holes.map((name, i) => [name, say(found[i + 1]!)]));
+      return said.replace(HOLE, (hole, name: string) => filled.get(name) ?? hole);
+    }
+    return undefined;
+  };
+}
 
 /**
  * Everything the recording says, from one language to another: a whole text, or one quoted in a
@@ -235,8 +270,10 @@ export function translator(from: Spoken, to: Spoken): (text: string) => string {
     const about = at > 2 ? known.get(text.slice(at)) : undefined;
     return about === undefined ? undefined : text.slice(0, at) + about;
   };
+  const step = stepsIn(from.steps ?? {}, to.steps ?? {}, (text) => known.get(text) ?? text);
   return (text) =>
     known.get(text) ??
+    step(text) ??
     after(text) ??
     text.replace(/“([^”]+)”/g, (whole, quoted: string) => `“${known.get(quoted) ?? quoted}”`);
 }

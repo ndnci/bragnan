@@ -230,7 +230,7 @@ impl Tool for ListTables {
                 };
                 return Ok(ToolOutput {
                     content: cut(content),
-                    summary: format!("Looked at {} table(s).", all.len()),
+                    summary: said!("Looked at {n} table(s).", n = all.len()),
                     subject: None,
                 });
             }
@@ -249,7 +249,7 @@ impl Tool for ListTables {
             }
             Ok(ToolOutput {
                 content: cut(content),
-                summary: format!("Looked at the table “{}”.", t.name),
+                summary: said!("Looked at the table “{name}”.", name = t.name),
                 subject: Subject::new("table", t.id),
             })
         })
@@ -347,7 +347,11 @@ impl Tool for FindRows {
                 tx.commit().await.map_err(db_err)?;
                 return Ok(ToolOutput {
                     content: cut(numbers(&fields, &req, &s)),
-                    summary: format!("Counted {} row(s) of “{}”.", s.total.count, t.name),
+                    summary: said!(
+                        "Counted {n} row(s) of “{name}”.",
+                        n = s.total.count,
+                        name = t.name
+                    ),
                     subject,
                 });
             }
@@ -393,7 +397,7 @@ impl Tool for FindRows {
             }
             Ok(ToolOutput {
                 content: cut(content),
-                summary: format!("Found {} row(s) in “{}”.", page.total, t.name),
+                summary: said!("Found {n} row(s) in “{name}”.", n = page.total, name = t.name),
                 subject,
             })
         })
@@ -501,7 +505,12 @@ impl Tool for SaveRows {
             }
             Ok(ToolOutput {
                 content,
-                summary: format!("“{}”: {new} row(s) added, {changed} changed.", t.name),
+                summary: said!(
+                    "“{name}”: {new} row(s) added, {changed} changed.",
+                    name = t.name,
+                    new = new,
+                    changed = changed
+                ),
                 subject: Subject::new("table", t.id),
             })
         })
@@ -580,7 +589,7 @@ impl Tool for DeleteRows {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("Deleted {gone} row(s) of {}.", link(&t)),
-                summary: format!("Deleted {gone} row(s) of “{}”.", t.name),
+                summary: said!("Deleted {gone} row(s) of “{name}”.", gone = gone, name = t.name),
                 subject: Subject::new("table", t.id),
             })
         })
@@ -784,7 +793,11 @@ impl Tool for ChangeTable {
             let lines: Vec<String> = fields.iter().map(|f| column(f, &all)).collect();
             Ok(ToolOutput {
                 content: format!("{verb}: {}\nColumns:\n{}", link(&t), lines.join("\n")),
-                summary: format!("{verb} the table “{}”.", t.name),
+                summary: if verb == "Created" {
+                    said!("Created the table “{name}”.", name = t.name)
+                } else {
+                    said!("Changed the table “{name}”.", name = t.name)
+                },
                 subject: Subject::new("table", t.id),
             })
         })

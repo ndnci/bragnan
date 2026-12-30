@@ -2479,6 +2479,8 @@
       "worked": "Jobbet i {time}",
       "working": "Jobber i {time}",
       "thought": "Tenker",
+      "thinking": "Tenker…",
+      "thoughtApart": "Tenkte på det på et annet språk",
       "yours": "Du skrev",
       "more": "Les alt",
       "less": "Vis mindre"

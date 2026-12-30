@@ -82,7 +82,7 @@ impl Tool for List {
             if all.is_empty() {
                 return Ok(ToolOutput {
                     content: "The person has no address here yet. They create their main address in My Bragnan, Addresses.".into(),
-                    summary: "Listed addresses: none yet.".into(),
+                    summary: said!("Listed addresses: none yet."),
                     subject: None,
                 });
             }
@@ -104,7 +104,7 @@ impl Tool for List {
             }
             Ok(ToolOutput {
                 content,
-                summary: format!("Listed {} address(es).", all.len()),
+                summary: said!("Listed {n} address(es).", n = all.len()),
                 subject: None,
             })
         })
@@ -172,7 +172,7 @@ impl Tool for Create {
                     "Created {}{until}. Mail to it arrives with the person's other mail.",
                     a.address
                 ),
-                summary: format!("Created the address {}.", a.address),
+                summary: said!("Created the address {address}.", address = a.address),
                 subject: None,
             })
         })
@@ -233,7 +233,7 @@ impl Tool for Inbox {
             }
             Ok(ToolOutput {
                 content,
-                summary: format!("Listed {} received message(s).", list.messages.len()),
+                summary: said!("Listed {n} received message(s).", n = list.messages.len()),
                 subject: None,
             })
         })
@@ -297,9 +297,9 @@ impl Tool for Read {
             );
             Ok(ToolOutput {
                 content,
-                summary: format!(
-                    "Read the message “{}”.",
-                    m.message.subject.as_deref().unwrap_or("(no subject)")
+                summary: said!(
+                    "Read the message “{subject}”.",
+                    subject = m.message.subject.as_deref().unwrap_or("(no subject)")
                 ),
                 subject: None,
             })
@@ -361,7 +361,11 @@ impl Tool for Send {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("Sent from {from} to {}.", to.join(", ")),
-                summary: format!("Sent the email “{subject}” to {}.", to.join(", ")),
+                summary: said!(
+                    "Sent the email “{subject}” to {to}.",
+                    subject = subject,
+                    to = to.join(", ")
+                ),
                 subject: None,
             })
         })

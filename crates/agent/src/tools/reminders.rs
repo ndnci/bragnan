@@ -134,7 +134,7 @@ impl Tool for CreateReminder {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("Reminder set. {}", describe(&made).trim_start_matches("- ")),
-                summary: format!("Set the reminder “{}”.", made.text),
+                summary: said!("Set the reminder “{made}”.", made = made.text),
                 subject: None,
             })
         })
@@ -170,13 +170,13 @@ impl Tool for ListReminders {
             if all.is_empty() {
                 return Ok(ToolOutput {
                     content: "The user has no coming reminders.".into(),
-                    summary: "Looked at reminders: none.".into(),
+                    summary: said!("Looked at reminders: none."),
                     subject: None,
                 });
             }
             Ok(ToolOutput {
                 content: all.iter().map(describe).collect::<Vec<_>>().join("\n"),
-                summary: format!("Looked at {} reminder(s).", all.len()),
+                summary: said!("Looked at {n} reminder(s).", n = all.len()),
                 subject: None,
             })
         })
@@ -222,7 +222,7 @@ impl Tool for CancelReminder {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("Cancelled the reminder “{}”.", r.text),
-                summary: format!("Cancelled the reminder “{}”.", r.text),
+                summary: said!("Cancelled the reminder “{r}”.", r = r.text),
                 subject: None,
             })
         })

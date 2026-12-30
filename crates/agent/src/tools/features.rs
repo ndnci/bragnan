@@ -260,19 +260,19 @@ impl Tool for RequestFeature {
     fn reconcile(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<Option<ToolOutput>, ToolError>> {
         Box::pin(async move {
             let asked = self.look(&ctx, &args).await?;
-            let done = |content: &str, summary: &str| {
+            let done = |content: &str, summary: crate::said::Said| {
                 Ok(Some(ToolOutput {
                     content: content.into(),
-                    summary: summary.into(),
+                    summary,
                     subject: None,
                 }))
             };
             if asked.on {
-                done("It is on. Go on with the request.", "Turned on.")
+                done("It is on. Go on with the request.", said!("Turned on."))
             } else if asked.waiting {
                 done(
                     "Your administrators received the request; nobody has answered yet.",
-                    "Asked the administrators.",
+                    said!("Asked the administrators."),
                 )
             } else {
                 Ok(None)
@@ -302,7 +302,7 @@ impl Tool for RequestFeature {
                                   of them accepts; the person is notified of the answer and can then ask \
                                   you again. Do what you can without it, and say what waits."
                             .into(),
-                        summary: "Asked the administrators.".into(),
+                        summary: said!("Asked the administrators."),
                         subject: None,
                     });
                 }
@@ -324,33 +324,33 @@ impl Tool for RequestFeature {
             let summary = match state {
                 None | Some(ImageState::Ready) => {
                     content.push_str("It is on, for everyone on this instance. Go on with the request.");
-                    "Turned on."
+                    said!("Turned on.")
                 }
                 Some(ImageState::NoRoom) => {
                     content.push_str(
                         "It is on, but its software was not downloaded: the server's disk is nearly full. \
                          Tell the person to free some space; it is tried again every hour.",
                     );
-                    "Turned on, but the server's disk is nearly full."
+                    said!("Turned on, but the server's disk is nearly full.")
                 }
                 Some(ImageState::Failed | ImageState::Absent) => {
                     content.push_str(
                         "It is on, but its software could not be downloaded. Tell the person: \
                          Administration, Instance says why, and it is tried again every hour.",
                     );
-                    "Turned on, but its software could not be downloaded."
+                    said!("Turned on, but its software could not be downloaded.")
                 }
                 Some(ImageState::Downloading) => {
                     content.push_str(
                         "It is on, and its software is still being downloaded to the server: tell the \
                          person it will work in a few minutes.",
                     );
-                    "Turned on; its software is being downloaded."
+                    said!("Turned on; its software is being downloaded.")
                 }
             };
             Ok(ToolOutput {
                 content,
-                summary: summary.into(),
+                summary,
                 subject: (feature == Feature::Workshop)
                     .then(|| Subject::new("workshop", "home"))
                     .flatten(),

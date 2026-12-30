@@ -73,8 +73,9 @@ with what came out of it. The time it has worked is written at the top. What you
 Once the answer is there, all of it folds under **Worked for 2 minutes**. Press it to read it again. The time you took to answer a question or to
 allow something does not count.
 
-What it thinks comes from the model, when its provider gives it: some models show all of it, some a summary, some nothing. It is often in English,
-whatever your language, and it is not always right: the answer is what counts. It costs nothing more. An administrator can turn it off in
+The actions and what came out of them are in your language. What it thinks comes from the model, when its provider gives it: some models show all
+of it, some a summary, some nothing. Many think in English whatever your language: such a thought is one line, **Thought about it, in another language**,
+that opens with a press. It is not always right: the answer is what counts. It costs nothing more. An administrator can turn it off in
 **Administration → Features → What Bragnan thinks**; what it says and does stays.
 
 ## Check before answering

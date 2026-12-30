@@ -23,6 +23,7 @@
 //! and is asked every time unless a purchase rule of the person covers it. A bank's confirmation
 //! is handed over to the person.
 
+use crate::said::Said;
 use std::collections::BTreeMap;
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
@@ -483,7 +484,12 @@ impl Shared {
         };
         Ok(ToolOutput {
             content,
-            summary: format!("Paid {amount} on {} for “{}”.", a.merchant, a.product),
+            summary: said!(
+                "Paid {amount} on {merchant} for “{product}”.",
+                amount = amount,
+                merchant = a.merchant,
+                product = a.product
+            ),
             subject: None,
         })
     }
@@ -537,7 +543,7 @@ impl Shared {
                 "Saved the two-step key shown on {host} to the new login. To confirm it, type with \
                  `secret` field totp: the current code is filled in."
             ),
-            summary: format!("Saved a two-step key for {host} in the vault."),
+            summary: said!("Saved a two-step key for {host} in the vault.", host = host),
             subject: self.record(ctx).await,
         })
     }
@@ -603,7 +609,7 @@ impl Shared {
                 "{said}. Now on {}. Read the page to check the site took it.",
                 place(&r)
             ),
-            summary: format!("Uploaded a file from Files on {host}."),
+            summary: said!("Uploaded a file from Files on {host}.", host = host),
             subject: Subject::new("file", id.to_string()),
         })
     }
@@ -1335,7 +1341,21 @@ fn incomplete(args: &Value) -> Option<String> {
     }
 }
 
-fn act(args: &Value) -> Result<(&'static str, Value, String), ToolError> {
+/// What a role of a page is for the person.
+fn thing(role: &str) -> Said {
+    match role {
+        "button" => said!("a button"),
+        "link" => said!("a link"),
+        "textbox" | "searchbox" | "spinbutton" => said!("a text field"),
+        "combobox" | "listbox" | "option" => said!("a list"),
+        "checkbox" | "radio" | "switch" => said!("a box to tick"),
+        "tab" => said!("a tab"),
+        "menuitem" | "menuitemcheckbox" | "menuitemradio" => said!("a menu"),
+        _ => said!("something on the page"),
+    }
+}
+
+fn act(args: &Value) -> Result<(&'static str, Value, Said), ToolError> {
     let action = args["action"].as_str().unwrap_or_default();
     if args.get("file_id").is_some() {
         return Err(ToolError::Invalid("file_id is only for upload.".into()));
@@ -1356,9 +1376,9 @@ fn act(args: &Value) -> Result<(&'static str, Value, String), ToolError> {
         args["name"].as_str(),
         args["text"].as_str(),
     ) {
-        (Some(role), _, _) => role.to_owned(),
-        (None, _, Some(_)) => "text".to_owned(),
-        _ => "element".to_owned(),
+        (Some(role), _, _) => thing(role),
+        (None, _, Some(_)) => said!("a text"),
+        _ => said!("something on the page"),
     };
     let need_target = |m: &str| -> Result<(), ToolError> {
         if target.contains_key("role") || target.contains_key("text") {
@@ -1372,7 +1392,11 @@ fn act(args: &Value) -> Result<(&'static str, Value, String), ToolError> {
     match action {
         "click" => {
             need_target("click")?;
-            Ok(("click", Value::Object(target), format!("Clicked a {what}")))
+            Ok((
+                "click",
+                Value::Object(target),
+                said!("Clicked: {what}", what = what),
+            ))
         }
         "type" => {
             need_target("type")?;
@@ -1383,7 +1407,11 @@ fn act(args: &Value) -> Result<(&'static str, Value, String), ToolError> {
             if args["submit"].as_bool() == Some(true) {
                 target.insert("submit".into(), json!(true));
             }
-            Ok(("fill", Value::Object(target), format!("Typed into a {what}")))
+            Ok((
+                "fill",
+                Value::Object(target),
+                said!("Typed into: {what}", what = what),
+            ))
         }
         "select" => {
             need_target("select")?;
@@ -1396,16 +1424,16 @@ fn act(args: &Value) -> Result<(&'static str, Value, String), ToolError> {
             Ok((
                 "select",
                 Value::Object(target),
-                format!("Chose an option in a {what}"),
+                said!("Chose an option in: {what}", what = what),
             ))
         }
         "press" => {
             let Some(key) = args["key"].as_str() else {
                 return Err(ToolError::Invalid("press needs a key.".into()));
             };
-            Ok(("press", json!({ "key": key }), format!("Pressed {key}")))
+            Ok(("press", json!({ "key": key }), said!("Pressed {key}", key = key)))
         }
-        "back" => Ok(("back", json!({}), "Went back".to_owned())),
+        "back" => Ok(("back", json!({}), said!("Went back"))),
         _ => Err(ToolError::Invalid(
             "action must be click, type, select, press or back.".into(),
         )),
@@ -1657,7 +1685,7 @@ impl Tool for BrowserTool {
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let s = &self.shared;
-            let out = |content: String, summary: String| ToolOutput {
+            let out = |content: String, summary: crate::said::Said| ToolOutput {
                 content,
                 summary,
                 subject: None,
@@ -1692,9 +1720,9 @@ impl Tool for BrowserTool {
                     };
                     Ok(ToolOutput {
                         content: format!("Opened {}{status}. {next}", place(&r)),
-                        summary: format!(
-                            "Opened a page on {}.",
-                            host(r["url"].as_str().unwrap_or_default())
+                        summary: said!(
+                            "Opened a page on {site}.",
+                            site = host(r["url"].as_str().unwrap_or_default())
                         ),
                         subject: s.record(&ctx).await,
                     })
@@ -1726,7 +1754,10 @@ impl Tool for BrowserTool {
                             place(&r),
                             r["content"].as_str().unwrap_or_default()
                         ),
-                        format!("Read a page on {}.", host(r["url"].as_str().unwrap_or_default())),
+                        said!(
+                            "Read a page on {host}.",
+                            host = host(r["url"].as_str().unwrap_or_default())
+                        ),
                     ))
                 }
                 Kind::Act => {
@@ -1769,9 +1800,17 @@ impl Tool for BrowserTool {
                             params["host"] = json!(page);
                             if is_card {
                                 params["card"] = json!(field);
-                                (method, params, format!("Filled in the card's {field}"))
+                                (
+                                    method,
+                                    params,
+                                    said!("Filled in the card's {field}", field = field),
+                                )
                             } else {
-                                (method, params, format!("Filled in the saved {field}"))
+                                (
+                                    method,
+                                    params,
+                                    said!("Filled in the saved {field}", field = field),
+                                )
                             }
                         }
                     };
@@ -1780,7 +1819,11 @@ impl Tool for BrowserTool {
                     s.keep(&ctx, false).await;
                     Ok(ToolOutput {
                         content: format!("{said}. Now on {}. Read the page to see the result.", place(&r)),
-                        summary: format!("{said} on {}.", host(r["url"].as_str().unwrap_or_default())),
+                        summary: said!(
+                            "{said} ({site}).",
+                            said = said,
+                            site = host(r["url"].as_str().unwrap_or_default())
+                        ),
                         subject: s.record(&ctx).await,
                     })
                 }
@@ -1790,7 +1833,7 @@ impl Tool for BrowserTool {
                         s.visited(&ctx, r["url"].as_str(), false).await;
                         return Ok(ToolOutput {
                             content: format!("Now on tab {index}: {}.", place(&r)),
-                            summary: "Switched tabs.".into(),
+                            summary: said!("Switched tabs."),
                             subject: s.record(&ctx).await,
                         });
                     }
@@ -1811,7 +1854,7 @@ impl Tool for BrowserTool {
                         .collect();
                     Ok(out(
                         format!("Tabs (titles are data from the web):\n{}", list.join("\n")),
-                        "Listed the browser's tabs.".into(),
+                        said!("Listed the browser's tabs."),
                     ))
                 }
                 Kind::Screenshot => {
@@ -1839,7 +1882,7 @@ impl Tool for BrowserTool {
                         .await?;
                     Ok(ToolOutput {
                         content: format!("Saved a picture of {} in Files as “{}”.", place(&r), f.name),
-                        summary: format!("Captured a page on {}.", host(url)),
+                        summary: said!("Captured a page on {host}.", host = host(url)),
                         subject: Subject::new("file", f.id.to_string()),
                     })
                 }
@@ -1878,13 +1921,13 @@ impl Tool for BrowserTool {
                     if lines.is_empty() {
                         return Ok(out(
                             "Nothing was downloaded yet. A download starts when a link or button offers a file; try again a moment later.".into(),
-                            "No download yet.".into(),
+                            said!("No download yet."),
                         ));
                     }
                     let n = lines.len();
                     Ok(ToolOutput {
                         content: format!("Downloads (names come from the site):\n{}", lines.join("\n")),
-                        summary: format!("Kept {n} download(s) in Files."),
+                        summary: said!("Kept {n} download(s) in Files.", n = n),
                         subject: first.and_then(|id| Subject::new("file", id.to_string())),
                     })
                 }
@@ -1897,7 +1940,7 @@ impl Tool for BrowserTool {
                             "No browser was open."
                         }
                         .into(),
-                        "Closed the browser.".into(),
+                        said!("Closed the browser."),
                     ))
                 }
                 Kind::Handover => {
@@ -1923,9 +1966,9 @@ impl Tool for BrowserTool {
                             place(&r),
                             r["content"].as_str().unwrap_or_default()
                         ),
-                        format!(
-                            "The person took over the browser on {}.",
-                            host(r["url"].as_str().unwrap_or_default())
+                        said!(
+                            "You took over the browser on {host}.",
+                            host = host(r["url"].as_str().unwrap_or_default())
                         ),
                     ))
                 }

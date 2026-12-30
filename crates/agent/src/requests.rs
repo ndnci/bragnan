@@ -499,7 +499,7 @@ impl Tool for FindRequests {
                 } else {
                     lines.join("\n")
                 },
-                summary: format!("Looked for past requests: {} found.", lines.len()),
+                summary: said!("Looked for past requests: {n} found.", n = lines.len()),
                 subject: None,
             })
         })

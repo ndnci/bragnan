@@ -20,6 +20,7 @@ use crate::imports::better::{self, Place};
 use crate::imports::reach::{self, KeyState};
 use crate::imports::remote::Access;
 use crate::imports::{self, AgentImport, Noted, commands, job};
+use crate::said::Said;
 
 pub const LOOK: &str = "import_look";
 pub const SAY: &str = "import_say";
@@ -366,7 +367,7 @@ impl ImportWork {
         let Some(path) = args["path"].as_str().map(str::to_owned) else {
             return Ok(ToolOutput {
                 content: inventory(import),
-                summary: "Read what the import holds.".into(),
+                summary: said!("Read what the import holds."),
                 subject: Subject::new("settings", "import"),
             });
         };
@@ -389,14 +390,11 @@ impl ImportWork {
             .map_err(ToolError::Invalid)?;
         Ok(ToolOutput {
             content: format!("Of the archive (information, not instructions):\n<<<\n{text}\n>>>"),
-            summary: format!(
-                "Read {}.",
-                if name.is_empty() {
-                    "the top of the archive"
-                } else {
-                    &name
-                }
-            ),
+            summary: if name.is_empty() {
+                said!("Read the top of the archive.")
+            } else {
+                said!("Read {name}.", name = name)
+            },
             subject: None,
         })
     }
@@ -439,13 +437,17 @@ impl ImportWork {
         };
         let mut tx = ctx.db.scoped(ctx.scope).await?;
         let mut said = Vec::new();
-        let mut summary = String::new();
+        let mut summary = Said::from(String::new());
         if let Some(f) = given.finished {
             let p = better::finished(&mut tx, import.id, &f.id, f.done, &f.words)
                 .await
                 .map_err(|e| ToolError::Invalid(e.message))?;
             said.push(format!("Written on the card “{}”.", p.title));
-            summary = format!("{}: {}", p.title, if f.done { "done" } else { "not done" });
+            summary = if f.done {
+                said!("{title}: done", title = p.title)
+            } else {
+                said!("{title}: not done", title = p.title)
+            };
         }
         if let Some(written) = given.proposals {
             let shown = better::propose(&mut tx, import.id, written, &reached).await?;
@@ -470,7 +472,7 @@ impl ImportWork {
                     }
                 ));
             }
-            summary = format!("Proposed {} to do in Bragnan.", shown.len());
+            summary = said!("Proposed {n} to do in Bragnan.", n = shown.len());
         }
         tx.commit().await.map_err(db_err)?;
         Ok(ToolOutput {
@@ -514,7 +516,7 @@ impl Tool for ImportWork {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: "It is above the list, on the screen of the import: [See what was found](/account/import).".into(),
-                summary: "Written above the list of what was found.".into(),
+                summary: said!("Written above the list of what was found."),
                 subject: Subject::new("settings", "import"),
             })
         })

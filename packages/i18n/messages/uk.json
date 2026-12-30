@@ -2014,7 +2014,7 @@
     "stopped": "Зупинено за вашим запитом.",
     "failed": "Bragnan не зміг відповісти.",
     "openModels": "Відкрити налаштування моделі",
-    "thinking": "Думаю…",
+    "thinking": "Думає…",
     "usage": "{model} · {tokens} токенів",
     "agent": "Bragnan",
     "pause": "Пауза",
@@ -2479,6 +2479,8 @@
       "worked": "Працювало {time}",
       "working": "Працює {time}",
       "thought": "Думає",
+      "thinking": "Думає…",
+      "thoughtApart": "Подумало про це іншою мовою",
       "yours": "Ви написали",
       "more": "Прочитати все",
       "less": "Показати менше"

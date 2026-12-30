@@ -290,7 +290,7 @@ impl CopyData {
             content.push_str("\nNothing is written yet.");
             return Ok(ToolOutput {
                 content,
-                summary: format!("Tried a copy from {}.", connection.name),
+                summary: said!("Tried a copy from {name}.", name = connection.name),
                 subject: Subject::new("table", table.id),
             });
         }
@@ -333,7 +333,11 @@ impl CopyData {
         ));
         Ok(ToolOutput {
             content,
-            summary: format!("Started copying {} into “{}”.", connection.name, table.name),
+            summary: said!(
+                "Started copying {name} into “{name2}”.",
+                name = connection.name,
+                name2 = table.name
+            ),
             subject: Subject::new("table", table.id),
         })
     }
@@ -376,7 +380,7 @@ impl Tool for ListCopies {
                 } else {
                     lines.join("\n")
                 },
-                summary: format!("Read {} copies of data.", lines.len()),
+                summary: said!("Read {n} copies of data.", n = lines.len()),
                 subject: None,
             })
         })

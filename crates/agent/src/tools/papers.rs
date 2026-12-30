@@ -278,7 +278,7 @@ impl Tool for Papers {
             Ok(ToolOutput {
                 content: papers_text(&ask.query, &papers, &missing)
                     + &by.as_ref().and_then(ways::directly).unwrap_or_default(),
-                summary: format!("Searched scientific papers: {} found.", papers.len()),
+                summary: said!("Searched scientific papers: {n} found.", n = papers.len()),
                 subject: None,
             })
         })

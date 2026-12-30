@@ -2479,6 +2479,8 @@
       "worked": "Työskenteli {time}",
       "working": "Työskentelee {time}",
       "thought": "Ajattelee",
+      "thinking": "Ajattelee…",
+      "thoughtApart": "Ajatteli asiaa toisella kielellä",
       "yours": "Sinä kirjoitit",
       "more": "Lue kaikki",
       "less": "Näytä vähemmän"

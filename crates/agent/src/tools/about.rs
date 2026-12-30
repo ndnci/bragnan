@@ -112,7 +112,7 @@ impl Tool for About {
             };
             Ok(ToolOutput {
                 content: format!("{}\n{}{HOW}", lines.join("\n"), others(&found)),
-                summary: format!("Looked up {} features of Bragnan.", lines.len()),
+                summary: said!("Looked up {n} features of Bragnan.", n = lines.len()),
                 subject: None,
             })
         })

@@ -171,7 +171,7 @@ impl Tool for Train {
                     .map_err(|e| refused(&e))?;
                 return Ok(ToolOutput {
                     content: format!("{} Do not wait for it.", described(&r)),
-                    summary: format!("“{}” started learning.", r.name),
+                    summary: said!("“{name}” started learning.", name = r.name),
                     subject: Subject::new("robot", r.id),
                 });
             }
@@ -184,7 +184,7 @@ impl Tool for Train {
                 tx.commit().await.map_err(db_err)?;
                 return Ok(ToolOutput {
                     content: described(&r),
-                    summary: format!("Looked at “{}”.", r.name),
+                    summary: said!("Looked at “{name}”.", name = r.name),
                     subject: Subject::new("robot", r.id),
                 });
             }
@@ -201,7 +201,7 @@ impl Tool for Train {
                         .collect();
                     lines.join("\n")
                 },
-                summary: "Looked at the robots.".into(),
+                summary: said!("Looked at the robots."),
                 subject: None,
             })
         })

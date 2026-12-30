@@ -1,6 +1,7 @@
 //! `call_by_phone` (ADR-0205): Bragnan calls a number for the person, who approves the call each time, with the number
 //! and what is to be said.
 
+use crate::said::Said;
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
@@ -73,19 +74,19 @@ fn brief(args: &Value) -> Result<Brief, ToolError> {
 }
 
 /// How it ended, for the model.
-fn ended(why: &str) -> &'static str {
+fn ended(why: &str) -> Said {
     match why {
-        "done" => "The call was held to its end.",
-        "hung_up" => "They hung up.",
-        "busy" => "The line is busy.",
-        "no-answer" => "Nobody answered.",
-        "failed" | "canceled" => "The number could not be reached.",
-        "too_long" => "The call reached its longest time and was ended.",
-        "quiet" => "Nobody spoke any more: the call was ended.",
-        "budget" => "A spending limit was reached: the call was ended.",
-        "service" => "The service that speaks in the call failed: the call was ended.",
-        "stopped" => "The call was stopped.",
-        _ => "The call was lost: it is not known how it ended.",
+        "done" => said!("The call was held to its end."),
+        "hung_up" => said!("They hung up."),
+        "busy" => said!("The line is busy."),
+        "no-answer" => said!("Nobody answered."),
+        "failed" | "canceled" => said!("The number could not be reached."),
+        "too_long" => said!("The call reached its longest time and was ended."),
+        "quiet" => said!("Nobody spoke any more: the call was ended."),
+        "budget" => said!("A spending limit was reached: the call was ended."),
+        "service" => said!("The service that speaks in the call failed: the call was ended."),
+        "stopped" => said!("The call was stopped."),
+        _ => said!("The call was lost: it is not known how it ended."),
     }
 }
 
@@ -107,7 +108,7 @@ fn told(brief: &Brief, o: Outcome) -> ToolOutput {
     }
     ToolOutput {
         content,
-        summary: format!("Called {}. {how}", brief.number),
+        summary: said!("Called {number}. {how}", number = brief.number, how = how),
         subject: None,
     }
 }

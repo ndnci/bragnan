@@ -2424,9 +2424,14 @@ pub(crate) fn bounded(text: &str) -> String {
 }
 
 /// What the model is told the first time it opens an address of a site that nobody gave (ADR-0249).
-const GUESSED_ADDRESS: &str = "Not opened: this exact address comes from you. Neither the user nor a page or a search of \
-     this request gave it. Search for the page with web_search and open an address you find. If you really need this very \
-     address, call this again: the user will be asked, and the work stops until they answer.";
+/// What the model reads of an address that nobody gave: the same words each time for one site, which is how a second try is known.
+fn guessed_address(site: &str) -> String {
+    format!(
+        "Not opened: this exact address of {site} comes from you. Neither the user nor a page or a search of this request \
+         gave it. Search for the page with web_search and open an address you find. If you really need an address of this \
+         site that you did not find, call this again: the user will be asked, and the work stops until they answer."
+    )
+}
 
 fn error_record(content: impl Into<String>) -> ToolResultRecord {
     ToolResultRecord {
@@ -3295,7 +3300,7 @@ impl AgentLoop<'_> {
             self.sight.refused.store(true, Ordering::Relaxed);
         }
         *self.sight.error.lock().unwrap_or_else(PoisonError::into_inner) = Some(sight::words(error));
-        let said = format!("{} could not read the picture.", cand.model);
+        let said = said!("{model} could not read the picture.", model = cand.model).in_language(&self.locale);
         steps::finish(
             self.db,
             self.scope,
@@ -3666,10 +3671,15 @@ impl AgentLoop<'_> {
             run.id,
             step,
             StepStatus::Failed,
-            Some(&format!(
-                "{} failed ({reason}); switching to {}.",
-                from.model, to.model
-            )),
+            Some(
+                &said!(
+                    "{from} failed ({reason}); switching to {to}.",
+                    from = from.model,
+                    reason = reason,
+                    to = to.model
+                )
+                .in_language(&self.locale),
+            ),
             StepUsage::default(),
         )
         .await
@@ -3930,7 +3940,9 @@ impl AgentLoop<'_> {
                         AfterFailure::Over => {}
                     }
                     let said = match e.kind {
-                        ErrorKind::NoTools => format!("{} cannot use tools.", cand.model),
+                        ErrorKind::NoTools => {
+                            said!("{model} cannot use tools.", model = cand.model).in_language(&self.locale)
+                        }
                         _ => e.message.clone(),
                     };
                     steps::finish(
@@ -4116,25 +4128,38 @@ impl AgentLoop<'_> {
                 (
                     StepStatus::Failed,
                     if cut {
-                        format!(
-                            "{} spent its whole reply thinking and answered nothing.",
-                            cand.model
+                        said!(
+                            "{model} spent its whole reply thinking and answered nothing.",
+                            model = cand.model
                         )
                     } else {
-                        format!("{} answered nothing.", cand.model)
-                    },
+                        said!("{model} answered nothing.", model = cand.model)
+                    }
+                    .in_language(&self.locale),
                 )
             } else if cut {
                 (
                     StepStatus::Succeeded,
-                    format!("{} reached the longest length of one reply.", cand.model),
+                    said!(
+                        "{model} reached the longest length of one reply.",
+                        model = cand.model
+                    )
+                    .in_language(&self.locale),
                 )
             } else if calls.is_empty() {
-                (StepStatus::Succeeded, format!("Answered with {}.", cand.model))
+                (
+                    StepStatus::Succeeded,
+                    said!("Answered with {model}.", model = cand.model).in_language(&self.locale),
+                )
             } else {
                 (
                     StepStatus::Succeeded,
-                    format!("{} requested {} action(s).", cand.model, calls.len()),
+                    said!(
+                        "{model} requested {count} action(s).",
+                        model = cand.model,
+                        count = calls.len()
+                    )
+                    .in_language(&self.locale),
                 )
             };
             steps::finish(
@@ -4540,8 +4565,14 @@ impl AgentLoop<'_> {
                         blocked: None,
                         trap: None,
                     };
-                    self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
-                        .await
+                    self.finish_call(
+                        run,
+                        step.id,
+                        StepStatus::Succeeded,
+                        &out.summary.in_language(&self.locale),
+                        record,
+                    )
+                    .await
                 }
                 _ => {
                     self.finish_call(
@@ -4570,7 +4601,7 @@ impl AgentLoop<'_> {
                     run,
                     step.id,
                     StepStatus::Failed,
-                    &format!("Unknown action “{name}”."),
+                    &said!("Unknown action “{name}”.", name = name).in_language(&self.locale),
                     error_record(format!("Tool “{name}” is not available. {hint}")),
                 )
                 .await;
@@ -4636,16 +4667,10 @@ impl AgentLoop<'_> {
         };
         // An address the assistant made up: it looks for the page before the person is stopped for it (ADR-0249).
         if decision == Decision::Ask
-            && let Some(summary) = self.guessed_first(run, offered, call_id, reason.as_ref()).await?
+            && let Some((summary, told)) = self.guessed_first(run, offered, call_id, reason.as_ref()).await?
         {
             return self
-                .finish_call(
-                    run,
-                    step.id,
-                    StepStatus::Failed,
-                    &summary,
-                    error_record(GUESSED_ADDRESS),
-                )
+                .finish_call(run, step.id, StepStatus::Failed, &summary, error_record(told))
                 .await;
         }
         match decision {
@@ -4655,7 +4680,7 @@ impl AgentLoop<'_> {
                         run,
                         step.id,
                         StepStatus::Failed,
-                        &format!("Blocked: {reason}"),
+                        &said!("Blocked: {reason}", reason = reason).in_language(&self.locale),
                         error_record(format!("Not allowed: {reason}")),
                     )
                     .await;
@@ -4947,8 +4972,14 @@ impl AgentLoop<'_> {
                     blocked: None,
                     trap,
                 };
-                self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
-                    .await
+                self.finish_call(
+                    run,
+                    step.id,
+                    StepStatus::Succeeded,
+                    &out.summary.in_language(&self.locale),
+                    record,
+                )
+                .await
             }
             Ok(Err(e)) => {
                 let shown = e.shown().to_owned();
@@ -5479,24 +5510,28 @@ impl AgentLoop<'_> {
         offered: &BTreeSet<String>,
         call_id: &str,
         reason: Option<&approvals::Reason>,
-    ) -> Result<Option<String>, JobError> {
+    ) -> Result<Option<(String, String)>, JobError> {
         let Some(approvals::Reason::UnknownAddress(site)) = reason else {
             return Ok(None);
         };
         if !offered.contains(WEB_SEARCH) {
             return Ok(None);
         }
-        let summary = format!("Nobody gave this address of {site}: searching for the page instead.");
+        let told = guessed_address(site);
         let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
         let known = approvals::for_call(&mut tx, run.id, call_id)
             .await
             .map_err(retry)?
             .is_some()
-            || steps::failed_before(&mut tx, run.id, &summary)
+            || steps::failed_before(&mut tx, run.id, &told)
                 .await
                 .map_err(retry)?;
         tx.commit().await.map_err(retry_db)?;
-        Ok((!known).then_some(summary))
+        let summary = said!(
+            "Nobody gave this address of {site}: searching for the page instead.",
+            site = site
+        );
+        Ok((!known).then(|| (summary.in_language(&self.locale), told)))
     }
 
     /// Whether the person gave the request this address, or accepted its site or any address for it.

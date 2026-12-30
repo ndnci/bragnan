@@ -74,6 +74,7 @@ pub mod web;
 pub mod workshop;
 pub mod write_file;
 
+use crate::said::Said;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::time::Duration;
@@ -172,14 +173,13 @@ pub struct ToolCtx {
     pub outside: bool,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, serde::Deserialize)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct ToolOutput {
     /// Given back to the model (bounded by the executor).
     pub content: String,
-    /// Public, factual one-liner for Activity.
-    pub summary: String,
+    /// Public, factual one-liner for Activity, said in the language of the person.
+    pub summary: Said,
     /// What the call created or changed, so the person can open it from the result.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub subject: Option<Subject>,
 }
 

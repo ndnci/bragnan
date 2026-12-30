@@ -351,9 +351,13 @@ impl Tool for Batch {
             let r = or_cancelled(&ctx, b.call(&OFFLINE, "batch", &params)).await?;
             let (content, ok, failed) = series(&r);
             let summary = match (ok, failed) {
-                (_, 0) => format!("{ok} runs in the workshop."),
-                (0, _) => format!("{failed} runs in the workshop, all failed."),
-                _ => format!("{} runs in the workshop, {failed} failed.", ok + failed),
+                (_, 0) => said!("{ok} runs in the workshop.", ok = ok),
+                (0, _) => said!("{failed} runs in the workshop, all failed.", failed = failed),
+                _ => said!(
+                    "{all} runs in the workshop, {failed} failed.",
+                    all = ok + failed,
+                    failed = failed
+                ),
             };
             Ok(ToolOutput {
                 content,
@@ -397,13 +401,13 @@ impl Tool for Run {
             let b = bench(&self.client, &ctx);
             let r = or_cancelled(&ctx, b.call(&open, "run", &params)).await?;
             let summary = match r["exit_code"].as_i64() {
-                Some(0) => "A command ran in the workshop.",
-                Some(_) => "A command in the workshop ended with an error.",
-                None => "A command in the workshop stopped at the time limit.",
+                Some(0) => said!("A command ran in the workshop."),
+                Some(_) => said!("A command in the workshop ended with an error."),
+                None => said!("A command in the workshop stopped at the time limit."),
             };
             Ok(ToolOutput {
                 content: described(&r),
-                summary: summary.into(),
+                summary,
                 subject: None,
             })
         })
@@ -487,7 +491,7 @@ impl Tool for Install {
                     content: "The installation is not finished: it was stopped at the time limit. What was \
                               downloaded is kept: call workshop_install again with the same packages to go on."
                         .into(),
-                    summary: "The installation needs more time.".into(),
+                    summary: said!("The installation needs more time."),
                     subject: None,
                 });
             }
@@ -507,7 +511,7 @@ impl Tool for Install {
                     source.registry(),
                     names.join(", ")
                 ),
-                summary: format!("Installed {} in the workshop.", names.join(", ")),
+                summary: said!("Installed {names} in the workshop.", names = names.join(", ")),
                 subject: Subject::new("workshop", "home"),
             })
         })
@@ -575,7 +579,7 @@ impl Copy {
         };
         Ok(ToolOutput {
             content,
-            summary: "Looked at the workshop's files.".into(),
+            summary: said!("Looked at the workshop's files."),
             subject: None,
         })
     }
@@ -620,7 +624,7 @@ impl Copy {
                 d.name,
                 size_text(d.size)
             ),
-            summary: format!("Copied “{}” to the workshop.", d.name),
+            summary: said!("Copied “{name}” to the workshop.", name = d.name),
             subject: Subject::new("file", id),
         })
     }
@@ -674,7 +678,7 @@ impl Copy {
                 f.id,
                 crate::habits::filed(folder.as_ref())
             ),
-            summary: format!("Saved “{}” from the workshop.", f.name),
+            summary: said!("Saved “{name}” from the workshop.", name = f.name),
             subject: Subject::new("file", f.id),
         })
     }
@@ -805,14 +809,14 @@ impl Tool for Manage {
                     let names = names.join(", ");
                     (
                         format!("Uninstalled {names}."),
-                        format!("Uninstalled {names} from the workshop."),
+                        said!("Uninstalled {names} from the workshop.", names = names),
                     )
                 }
                 Some("snapshot") => {
                     let name = b.snapshot(&[]).await.map_err(explain)?;
                     (
                         format!("The home is saved as the snapshot {name}."),
-                        "Saved the workshop.".into(),
+                        said!("Saved the workshop."),
                     )
                 }
                 Some("restore") => {
@@ -822,17 +826,17 @@ impl Tool for Manage {
                     b.restore(name).await.map_err(explain)?;
                     (
                         format!("The home is back as it was in the snapshot {name}."),
-                        "Put the workshop back as it was.".into(),
+                        said!("Put the workshop back as it was."),
                     )
                 }
                 Some("reset") => {
                     b.reset().await.map_err(explain)?;
                     (
                         "The workshop is empty: everything in it was deleted.".into(),
-                        "Emptied the workshop.".into(),
+                        said!("Emptied the workshop."),
                     )
                 }
-                _ => (self.status(&ctx, &b).await?, "Looked at the workshop.".into()),
+                _ => (self.status(&ctx, &b).await?, said!("Looked at the workshop.")),
             };
             Ok(ToolOutput {
                 content,

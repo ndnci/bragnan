@@ -381,7 +381,10 @@ impl Tool for CreateScript {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!("Created automation [{}]. {}", a.id, waiting(&a.name, &v)),
-                summary: format!("Wrote the program of “{}”; it waits for your approval.", a.name),
+                summary: said!(
+                    "Wrote the program of “{name}”; it waits for your approval.",
+                    name = a.name
+                ),
                 subject: Subject::new("automation", a.id),
             })
         })
@@ -421,13 +424,21 @@ impl Tool for UpdateScript {
             }
             tx.commit().await.map_err(db_err)?;
             let (content, then) = if alone {
-                (only_to_test(&a.name, &v), "it runs once its test passes")
+                (only_to_test(&a.name, &v), said!("It runs once its test passes."))
             } else {
-                (waiting(&a.name, &v), "it waits for your approval")
+                (waiting(&a.name, &v), said!("It waits for your approval."))
             };
             Ok(ToolOutput {
                 content,
-                summary: format!("Wrote version {} of “{}”; {then}.", v.version, a.name),
+                summary: said!(
+                    "{done} {then}",
+                    done = said!(
+                        "Wrote version {version} of “{name}”.",
+                        version = v.version,
+                        name = a.name
+                    ),
+                    then = then
+                ),
                 subject: Subject::new("automation", a.id),
             })
         })
@@ -637,14 +648,20 @@ impl Tool for TestScript {
             Ok(ToolOutput {
                 content: format!("{}\n{verdict}{then}", super::code::describe(&r)),
                 summary: if runs {
-                    format!(
-                        "Tested version {} of the program: it works, and runs from now on.",
-                        v.version
+                    said!(
+                        "Tested version {version} of the program: it works, and runs from now on.",
+                        version = v.version
                     )
                 } else if ok {
-                    format!("Tested version {} of the program: it works.", v.version)
+                    said!(
+                        "Tested version {version} of the program: it works.",
+                        version = v.version
+                    )
                 } else {
-                    format!("Tested version {} of the program: it failed.", v.version)
+                    said!(
+                        "Tested version {version} of the program: it failed.",
+                        version = v.version
+                    )
                 },
                 subject: Subject::new("automation", id),
             })

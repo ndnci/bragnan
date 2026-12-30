@@ -166,7 +166,7 @@ impl Tool for Report {
             found.get_or_insert_default().extend(all);
             Ok(ToolOutput {
                 content: "Noted. Answer with one short line.".into(),
-                summary: format!("Reported {n} finding(s)"),
+                summary: said!("Reported {n} finding(s)", n = n),
                 subject: None,
             })
         })

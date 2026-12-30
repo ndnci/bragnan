@@ -624,7 +624,7 @@ impl Tool for OtherRequests {
                 } else {
                     lines.join("\n")
                 },
-                summary: format!("Looked at the other requests: {}.", lines.len()),
+                summary: said!("Looked at the other requests: {n}.", n = lines.len()),
                 subject: None,
             })
         })
@@ -711,7 +711,7 @@ impl Tool for TellRequest {
                     "Told “{name}”, which is {}. It reads it before its next step.",
                     target.state()
                 ),
-                summary: format!("→ “{name}”: {text}"),
+                summary: said!("→ “{name}”: {text}", name = name, text = text),
                 subject: Subject::new("run", id),
             })
         })
@@ -869,7 +869,7 @@ impl Tool for HandOver {
                     "Handed over to a new request, [{id}] “{title}” (/requests/{id}), which works by itself. \
                      {WAIT_FOR_REQUEST} gives its result, if this answer needs it."
                 ),
-                summary: format!("→ “{title}”"),
+                summary: said!("→ “{title}”", title = title),
                 subject: Subject::new("run", id),
             })
         })

@@ -9,6 +9,10 @@
 //!   whether a call may run (ADR-0009).
 //! - [`toolset`] and [`tiering`]: which tools and which model a request gets (ADR-0012).
 
+// First: every module says its steps with `said!`.
+#[macro_use]
+pub mod said;
+
 pub mod about;
 pub mod about_automation;
 pub mod activity;

@@ -32,6 +32,12 @@ its Conventional Commits.
 ### Pairing your phone
 - **Fixed:** a pairing link that opens the phone app shows the address it leads to and waits for you to accept. Before, it connected the phone at once.
 
+### The steps of a request, in your language
+- **What each step did is written in your language**: "Searched the web: 8 results" was in English for everybody, as were some 360 other sentences. Requests
+  done before keep the words they had.
+- **What the model thinks in another language is one line** that opens with a press, on the web and on the phone. Models often think in English, whatever you speak.
+  ([While it works](https://github.com/ndnci/bragnan/blob/main/docs/guide/answers.md#while-it-works))
+
 ### Answers and a home screen that can be read
 - **Fixed:** in a window of medium width, a long answer covered half of the lines above it, "Worked for 5 minutes" and "What it shared on the way".
 - **Fixed:** on a computer, an answer had almost no room while it was written when what Bragnan does was open above it. That now folds to its first line as long as the

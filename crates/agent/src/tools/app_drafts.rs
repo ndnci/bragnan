@@ -148,7 +148,7 @@ impl Tool for Guide {
             };
             Ok(ToolOutput {
                 content,
-                summary: format!("Read the app guide ({topic})"),
+                summary: said!("Read the app guide ({topic})", topic = topic),
                 subject: None,
             })
         })
@@ -244,14 +244,14 @@ impl Tool for Write {
                     files.join("\n")
                 ),
                 summary: if id.is_some() {
-                    format!(
-                        "Changed the app draft {}",
-                        d.app_id.as_deref().unwrap_or("(untitled)")
+                    said!(
+                        "Changed the app draft {app}",
+                        app = d.app_id.as_deref().unwrap_or("(untitled)")
                     )
                 } else {
-                    format!(
-                        "Started an app draft {}",
-                        d.app_id.as_deref().unwrap_or("(untitled)")
+                    said!(
+                        "Started an app draft {app}",
+                        app = d.app_id.as_deref().unwrap_or("(untitled)")
                     )
                 },
                 subject: subject(&d),
@@ -308,7 +308,7 @@ impl Tool for Read {
                     } else {
                         lines.join("\n")
                     },
-                    summary: format!("Listed {} app draft(s)", list.len()),
+                    summary: said!("Listed {n} app draft(s)", n = list.len()),
                     subject: None,
                 });
             }
@@ -333,9 +333,9 @@ impl Tool for Read {
             }
             Ok(ToolOutput {
                 content: out.join("\n"),
-                summary: format!(
-                    "Read the app draft {}",
-                    d.app_id.as_deref().unwrap_or("(untitled)")
+                summary: said!(
+                    "Read the app draft {app}",
+                    app = d.app_id.as_deref().unwrap_or("(untitled)")
                 ),
                 subject: subject(&d),
             })
@@ -421,9 +421,13 @@ impl Tool for Build {
                     }
                 ),
                 summary: if report.passed() {
-                    format!("Built and tested the app draft {name}")
+                    said!("Built and tested the app draft {name}", name = name)
                 } else {
-                    format!("The app draft {name} failed at the {} stage", report.stage)
+                    said!(
+                        "The app draft {name} failed at the {stage} stage",
+                        name = name,
+                        stage = report.stage
+                    )
                 },
                 subject: subject(&d),
             })
@@ -521,7 +525,7 @@ impl Tool for Install {
                      available from their next request; its page is under Apps.",
                     done.app_id, d.revision
                 ),
-                summary: format!("Installed the app draft {}", done.app_id),
+                summary: said!("Installed the app draft {app_id}", app_id = done.app_id),
                 subject: Some(Subject {
                     kind: "app".into(),
                     id: done.app_id,

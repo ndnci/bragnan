@@ -78,7 +78,7 @@ impl Tool for CurrentTime {
             let text = zoned.strftime("%A %Y-%m-%d %H:%M:%S (UTC%:z)").to_string();
             Ok(ToolOutput {
                 content: format!("{text} in {tz}"),
-                summary: format!("Checked the time in {tz}."),
+                summary: said!("Checked the time in {tz}.", tz = tz),
                 subject: None,
             })
         })
@@ -138,7 +138,7 @@ impl Tool for SearchConversations {
             if rows.is_empty() {
                 return Ok(ToolOutput {
                     content: format!("No past message is about “{query}”."),
-                    summary: "Searched past conversations: nothing found.".into(),
+                    summary: said!("Searched past conversations: nothing found."),
                     subject: None,
                 });
             }
@@ -152,7 +152,7 @@ impl Tool for SearchConversations {
                 .collect();
             Ok(ToolOutput {
                 content: lines.join("\n"),
-                summary: format!("Searched past conversations: {} match(es).", rows.len()),
+                summary: said!("Searched past conversations: {n} match(es).", n = rows.len()),
                 subject: None,
             })
         })
@@ -272,7 +272,7 @@ impl Tool for UpdatePlan {
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: "Plan saved.".into(),
-                summary: format!("Plan updated: {done}/{n} step(s) done."),
+                summary: said!("Plan updated: {done}/{n} step(s) done.", done = done, n = n),
                 subject: None,
             })
         })

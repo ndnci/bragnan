@@ -2014,7 +2014,7 @@
     "stopped": "Auf deinen Wunsch gestoppt.",
     "failed": "Bragnan konnte nicht antworten.",
     "openModels": "Modelleinstellungen öffnen",
-    "thinking": "Denke nach…",
+    "thinking": "Denkt nach…",
     "usage": "{model} · {tokens} Tokens",
     "agent": "Bragnan",
     "pause": "Pausieren",
@@ -2479,6 +2479,8 @@
       "worked": "Hat {time} lang gearbeitet",
       "working": "Arbeitet seit {time}",
       "thought": "Denkt",
+      "thinking": "Denkt nach…",
+      "thoughtApart": "Darüber nachgedacht, in einer anderen Sprache",
       "yours": "Du hast geschrieben",
       "more": "Alles lesen",
       "less": "Weniger anzeigen"

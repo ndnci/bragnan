@@ -12,6 +12,7 @@ use uuid::Uuid;
 
 use crate::events;
 use crate::protocol::{EventType, StepKind, StepStatus};
+use crate::said;
 
 pub struct NewStep<'a> {
     pub run_id: Uuid,
@@ -72,8 +73,9 @@ pub async fn finish(
     summary: Option<&str>,
     usage: StepUsage,
 ) -> Result<(), Error> {
-    let summary = summary.map(|s| s.chars().take(4000).collect::<String>());
     let mut tx = db.scoped(scope).await?;
+    let locale = language(&mut tx).await?;
+    let summary = summary.map(|s| said::line(s, &locale).chars().take(4000).collect::<String>());
     sqlx::query(
         "UPDATE run_steps SET status = $2::step_status, public_summary = $3, tokens_in = $4, tokens_out = $5,
              cost_micros = $6, finished_at = now() WHERE id = $1",
@@ -101,17 +103,29 @@ pub async fn finish(
     Ok(())
 }
 
+/// The language of the person: every sentence of the catalogs is kept in it (ADR-0254).
+async fn language(tx: &mut Tx) -> Result<String, Error> {
+    let known: Option<String> = sqlx::query_scalar("SELECT locale FROM users WHERE id = app_user()")
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(known.unwrap_or_else(|| "en".into()))
+}
+
 /// After a crash, steps left "running" are closed: steps that may have had an external side effect
 /// (tools) become `uncertain` (never retried blindly), the others `failed`. Tool steps tied to a
 /// model tool call are left to the agent loop, which replays or reconciles them. Returns how many.
 pub async fn close_interrupted(db: &Db, scope: Scope, run_id: Uuid) -> Result<u64, Error> {
     let mut tx = db.scoped(scope).await?;
+    let locale = language(&mut tx).await?;
+    let summary = said::line("Interrupted (the worker stopped).", &locale);
     let rows: Vec<(Uuid, String)> = sqlx::query_as(
         "UPDATE run_steps SET status = CASE WHEN kind = 'tool' THEN 'uncertain'::step_status ELSE 'failed'::step_status END,
-             public_summary = coalesce(public_summary, 'Interrupted (the worker stopped).'), finished_at = now()
+             public_summary = coalesce(public_summary, $2), finished_at = now()
          WHERE run_id = $1 AND status = 'running' AND tool_call_id IS NULL RETURNING id, status::text",
     )
     .bind(run_id)
+    .bind(summary)
     .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -122,7 +136,7 @@ pub async fn close_interrupted(db: &Db, scope: Scope, run_id: Uuid) -> Result<u6
             run_id,
             Some(*id),
             EventType::StepUpdated,
-            json!({ "step_id": id, "status": status, "summary": "Interrupted (the worker stopped)." }),
+            json!({ "step_id": id, "status": status, "summary": summary }),
         )
         .await?;
     }
@@ -133,7 +147,8 @@ pub async fn close_interrupted(db: &Db, scope: Scope, run_id: Uuid) -> Result<u6
 /// Closes what a stopped request and its helpers left open: a tool may have had its effect, so its
 /// outcome is said to be unknown unless it had not started.
 pub async fn close_stopped(tx: &mut Tx, scope: Scope, run_id: Uuid) -> Result<(), Error> {
-    const SUMMARY: &str = "Stopped at your request.";
+    let locale = language(tx).await?;
+    let summary = said::line("Stopped at your request.", &locale);
     let rows: Vec<(Uuid, Uuid, String)> = sqlx::query_as(
         "UPDATE run_steps s SET status = CASE WHEN s.kind = 'tool' AND s.status = 'running'
                  THEN 'uncertain'::step_status ELSE 'cancelled'::step_status END,
@@ -144,7 +159,7 @@ pub async fn close_stopped(tx: &mut Tx, scope: Scope, run_id: Uuid) -> Result<()
          RETURNING s.id, s.run_id, s.status::text",
     )
     .bind(run_id)
-    .bind(SUMMARY)
+    .bind(summary)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -155,7 +170,7 @@ pub async fn close_stopped(tx: &mut Tx, scope: Scope, run_id: Uuid) -> Result<()
             *run,
             Some(*id),
             EventType::StepUpdated,
-            json!({ "step_id": id, "status": status, "summary": SUMMARY }),
+            json!({ "step_id": id, "status": status, "summary": summary }),
         )
         .await?;
     }
@@ -260,6 +275,8 @@ pub async fn set_status(
     summary: Option<&str>,
 ) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
+    let locale = language(&mut tx).await?;
+    let summary = summary.map(|s| said::line(s, &locale));
     sqlx::query("UPDATE run_steps SET status = $2::step_status, public_summary = coalesce($3, public_summary) WHERE id = $1")
         .bind(step_id)
         .bind(status.as_str())
@@ -279,18 +296,18 @@ pub async fn set_status(
     tx.commit().await.map_err(db_err)
 }
 
-/// Whether a call of an earlier turn of this run failed with exactly this `summary`. The calls of one turn are written
+/// Whether a call of an earlier turn of this run gave the model exactly this, `told`. The calls of one turn are written
 /// together: none of them knew yet.
-pub async fn failed_before(tx: &mut Tx, run: Uuid, summary: &str) -> Result<bool, Error> {
+pub async fn failed_before(tx: &mut Tx, run: Uuid, told: &str) -> Result<bool, Error> {
     sqlx::query_scalar(
         "SELECT EXISTS (
             SELECT 1 FROM run_steps s
-             WHERE s.run_id = $1 AND s.kind = 'tool' AND s.status = 'failed' AND s.public_summary = $2
+             WHERE s.run_id = $1 AND s.kind = 'tool' AND s.status = 'failed' AND s.tool_result ->> 'content' = $2
                AND s.finished_at < (SELECT max(t.created_at) FROM run_turns t
                                      WHERE t.run_id = $1 AND t.message ->> 'role' = 'assistant'))",
     )
     .bind(run)
-    .bind(summary)
+    .bind(told)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)
@@ -307,8 +324,9 @@ pub async fn finish_tool(
     summary: &str,
     result: &ToolResultRecord,
 ) -> Result<(), Error> {
-    let summary: String = summary.chars().take(4000).collect();
     let mut tx = db.scoped(scope).await?;
+    let locale = language(&mut tx).await?;
+    let summary: String = said::line(summary, &locale).chars().take(4000).collect();
     sqlx::query(
         "UPDATE run_steps SET status = $2::step_status, public_summary = $3, tool_result = $4, finished_at = now()
          WHERE id = $1",

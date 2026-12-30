@@ -213,7 +213,7 @@ impl Tool for FindCredentials {
                     } else {
                         format!("No saved credential for {site}. Ask the user to add one in their vault.")
                     },
-                    summary: format!("Looked for saved credentials for {site}: none."),
+                    summary: said!("Looked for saved credentials for {site}: none.", site = site),
                     subject: None,
                 });
             }
@@ -261,7 +261,11 @@ impl Tool for FindCredentials {
                     "Saved credentials usable with {tool} on {site} for 15 minutes:\n{}",
                     lines.join("\n")
                 ),
-                summary: format!("Got access to {} saved credential(s) for {site}.", found.len()),
+                summary: said!(
+                    "Got access to {n} saved credential(s) for {site}.",
+                    n = found.len(),
+                    site = site
+                ),
                 subject: None,
             })
         })
@@ -385,7 +389,7 @@ impl Tool for CreateCredential {
                      this handle. When done, call confirm_credential: signed_up true keeps the login, \
                      false removes it."
                 ),
-                summary: format!("Saved a new login for {site} in the vault."),
+                summary: said!("Saved a new login for {site} in the vault.", site = site),
                 subject: None,
             })
         })
@@ -433,15 +437,15 @@ impl Tool for ConfirmCredential {
             let id = broker::secret_of(&mut tx, handle, ctx.run_id).await?;
             let said = if signed_up {
                 created::confirm(&mut tx, ctx.scope, id, ctx.run_id).await?;
-                "Kept the new login in the vault."
+                said!("Kept the new login in the vault.")
             } else {
                 created::discard(&mut tx, ctx.scope, id, ctx.run_id).await?;
-                "Removed the login: the sign-up did not happen."
+                said!("Removed the login: the sign-up did not happen.")
             };
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
-                content: said.to_owned(),
-                summary: said.to_owned(),
+                content: said.to_string(),
+                summary: said,
                 subject: None,
             })
         })
@@ -701,7 +705,11 @@ impl Tool for CallApi {
             }
             Ok(ToolOutput {
                 content,
-                summary: format!("Called {display}: {}.", answer.status),
+                summary: said!(
+                    "Called {display}: {status}.",
+                    display = display,
+                    status = answer.status
+                ),
                 subject: None,
             })
         })

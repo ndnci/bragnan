@@ -15,6 +15,7 @@ const FOLDERS = [
   "demo",
   "../../../crates/notify/messages",
   "../../../crates/agent/packs/messages",
+  "../../../crates/agent/messages",
 ];
 
 function load(folder: string, locale: string): Map<string, string> {

@@ -111,7 +111,7 @@ impl Tool for Repos {
                     content: "No repository is reachable. The person adds repositories to Bragnan's GitHub \
                               App on GitHub (My Bragnan, GitHub, Add an account or organization)."
                         .into(),
-                    summary: "No GitHub repository".into(),
+                    summary: said!("No GitHub repository"),
                     subject: None,
                 });
             }
@@ -129,7 +129,7 @@ impl Tool for Repos {
                 .collect();
             Ok(ToolOutput {
                 content: framed("Repositories", &lines.join("\n")),
-                summary: format!("{} GitHub repositories", list.len()),
+                summary: said!("{n} GitHub repositories", n = list.len()),
                 subject: None,
             })
         })
@@ -191,13 +191,13 @@ impl Tool for ReadFile {
                             "{}{cut}\n{html_url}",
                             framed(&format!("{repository}/{path}"), &shown)
                         ),
-                        summary: format!("Read {repository}/{path}"),
+                        summary: said!("Read {repository}/{path}", repository = repository, path = path),
                         subject: None,
                     }
                 }
                 Read::Binary { path, size, html_url } => ToolOutput {
                     content: format!("{repository}/{path} is not text ({size} bytes): {html_url}"),
-                    summary: format!("Read {repository}/{path}"),
+                    summary: said!("Read {repository}/{path}", repository = repository, path = path),
                     subject: None,
                 },
                 Read::Folder {
@@ -221,7 +221,11 @@ impl Tool for ReadFile {
                     let shown = if path.is_empty() { "/".to_owned() } else { path };
                     ToolOutput {
                         content: framed(&format!("Folder {shown} of {repository}"), &lines.join("\n")),
-                        summary: format!("Listed {repository}/{shown}"),
+                        summary: said!(
+                            "Listed {repository}/{shown}",
+                            repository = repository,
+                            shown = shown
+                        ),
                         subject: None,
                     }
                 }
@@ -281,7 +285,7 @@ impl Tool for Search {
                 } else {
                     framed(&format!("{total} files match in {repository}"), &lines.join("\n"))
                 },
-                summary: format!("Searched {repository}"),
+                summary: said!("Searched {repository}", repository = repository),
                 subject: None,
             })
         })
@@ -404,7 +408,12 @@ impl Tool for Commit {
                     repository,
                     done.html_url
                 ),
-                summary: format!("Committed {} files to {repository} ({})", c.len(), done.branch),
+                summary: said!(
+                    "Committed {n} files to {repository} ({branch})",
+                    n = c.len(),
+                    repository = repository,
+                    branch = done.branch
+                ),
                 subject: None,
             })
         })
@@ -464,7 +473,11 @@ impl Tool for PullRequest {
                     "Opened pull request #{} in {repository}: {}",
                     opened.number, opened.html_url
                 ),
-                summary: format!("Opened pull request #{} in {repository}", opened.number),
+                summary: said!(
+                    "Opened pull request #{number} in {repository}",
+                    number = opened.number,
+                    repository = repository
+                ),
                 subject: None,
             })
         })
@@ -517,7 +530,11 @@ impl Tool for Comment {
             .map_err(refused)?;
             Ok(ToolOutput {
                 content: format!("Commented on #{number} in {repository}: {url}"),
-                summary: format!("Commented on #{number} in {repository}"),
+                summary: said!(
+                    "Commented on #{number} in {repository}",
+                    number = number,
+                    repository = repository
+                ),
                 subject: None,
             })
         })

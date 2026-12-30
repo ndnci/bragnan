@@ -2479,6 +2479,8 @@
       "worked": "Worked for {time}",
       "working": "Working for {time}",
       "thought": "Thinks",
+      "thinking": "Thinking…",
+      "thoughtApart": "Thought about it, in another language",
       "yours": "You wrote",
       "more": "Read all of it",
       "less": "Show less"

@@ -106,6 +106,7 @@
     "crates/local-models/catalog.json",
     "crates/notify/messages/!(en).json",
     "crates/agent/packs/messages/!(en).json",
+    "crates/agent/messages/!(en).json",
     "crates/memory/src/lang.rs",
     "examples/apps/*/app/manifest.json",
     "examples/apps/*/manifest.json",
