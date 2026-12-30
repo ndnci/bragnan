@@ -10029,7 +10029,7 @@
       "connected": "Logget ind. Forbindelsen er klar.",
       "failed": "Log ind kunne ikke gennemføres. Prøv igen.",
       "denied": "Log ind blev afbrudt.",
-      "expired": "Dette log ind er udløbet eller blev allerede brugt. Start forfra.",
+      "expired": "Dette login er udløbet, allerede brugt eller blev ikke startet fra Bragnans egne skærme. Start forfra fra den skærm, hvor du forbinder tjenesten, ikke fra et link i en samtale.",
       "missing_scopes": "Nogle tilladelser blev ikke givet. Log ind igen og giv alle de tilladelser, der bliver spurgt om.",
       "not_configured": "Log ind med denne udbyder er ikke konfigureret på denne instans.",
       "unreachable": "Tjenesten kunne ikke nås. Prøv igen senere.",

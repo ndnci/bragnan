@@ -10029,7 +10029,7 @@
       "connected": "Logget inn. Tilkoblingen er klar.",
       "failed": "Påloggingen kunne ikke fullføres. Prøv igjen.",
       "denied": "Påloggingen ble avbrutt.",
-      "expired": "Denne påloggingen er utløpt eller allerede brukt. Start på nytt.",
+      "expired": "Denne påloggingen er utløpt, allerede brukt eller ble ikke startet fra en skjerm i Bragnan. Start på nytt fra skjermen der du kobler til tjenesten, ikke fra en lenke i en samtale.",
       "missing_scopes": "Noen tillatelser ble ikke gitt. Logg inn på nytt og godta alle forespurte tillatelser.",
       "not_configured": "Pålogging med denne leverandøren er ikke satt opp på denne instansen.",
       "unreachable": "Tjenesten kunne ikke nås. Prøv igjen senere.",

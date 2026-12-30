@@ -10029,7 +10029,7 @@
       "connected": "Signed in. The connection is ready.",
       "failed": "The sign-in could not be completed. Try again.",
       "denied": "The sign-in was cancelled.",
-      "expired": "This sign-in expired or was already used. Start again.",
+      "expired": "This sign-in expired, was already used, or did not start on a screen of Bragnan. Start again from the screen where you connect the service, not from a link in a conversation.",
       "missing_scopes": "Some permissions were not granted. Sign in again and allow every permission asked.",
       "not_configured": "Sign-in with this provider is not set up on this instance.",
       "unreachable": "The service could not be reached. Try again later.",

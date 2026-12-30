@@ -10029,7 +10029,7 @@
       "connected": "Accesso effettuato. Il collegamento è pronto.",
       "failed": "Non è stato possibile completare l'accesso. Riprova.",
       "denied": "L'accesso è stato annullato.",
-      "expired": "Questo accesso è scaduto o è già stato usato. Ricomincia.",
+      "expired": "Questo accesso è scaduto, è già stato usato o non è iniziato da una schermata di Bragnan. Ricomincia dalla schermata in cui colleghi il servizio, non da un link in una conversazione.",
       "missing_scopes": "Alcuni permessi non sono stati concessi. Accedi di nuovo e consenti tutti i permessi richiesti.",
       "not_configured": "L'accesso con questo fornitore non è configurato su questa istanza.",
       "unreachable": "Il servizio non è raggiungibile. Riprova più tardi.",

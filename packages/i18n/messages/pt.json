@@ -10029,7 +10029,7 @@
       "connected": "Sessão iniciada. A ligação está pronta.",
       "failed": "O início de sessão não pôde ser concluído. Tente novamente.",
       "denied": "O início de sessão foi cancelado.",
-      "expired": "Este início de sessão expirou ou já foi utilizado. Comece novamente.",
+      "expired": "Este início de sessão expirou, já foi utilizado ou não começou num ecrã do Bragnan. Comece novamente no ecrã onde liga o serviço, não a partir de uma ligação numa conversa.",
       "missing_scopes": "Algumas permissões não foram concedidas. Inicie sessão novamente e permita todas as permissões solicitadas.",
       "not_configured": "O início de sessão com este fornecedor não está configurado nesta instância.",
       "unreachable": "O serviço não pôde ser acedido. Tente novamente mais tarde.",

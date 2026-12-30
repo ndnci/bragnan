@@ -10029,7 +10029,7 @@
       "connected": "Sesión iniciada. La conexión está lista.",
       "failed": "No se pudo completar el inicio de sesión. Inténtalo de nuevo.",
       "denied": "Se canceló el inicio de sesión.",
-      "expired": "Este inicio de sesión caducó o ya se usó. Empieza de nuevo.",
+      "expired": "Este inicio de sesión caducó, ya se usó o no empezó en una pantalla de Bragnan. Empieza de nuevo desde la pantalla donde conectas el servicio, no desde un enlace de una conversación.",
       "missing_scopes": "No se concedieron algunos permisos. Vuelve a iniciar sesión y acepta todos los permisos pedidos.",
       "not_configured": "El inicio de sesión con este proveedor no está configurado en esta instancia.",
       "unreachable": "No se pudo contactar con el servicio. Inténtalo más tarde.",
