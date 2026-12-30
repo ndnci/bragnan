@@ -307,6 +307,50 @@ async fn several_that_wait_make_one_message_after_quiet_hours() {
     );
 }
 
+/// Two automations that ask at seven and at eight every morning made six messages by noon (ADR-0268).
+#[tokio::test]
+async fn what_waits_since_an_hour_apart_is_said_again_together() {
+    let db = fresh_db().await;
+    let ada = user(&db).await;
+    save(&db, ada, by_email()).await;
+    let mailer = Arc::new(Recorder::default());
+    let ch = channels(&mailer);
+    let hour = Duration::hours(1);
+    tell(&db, ada, "approval.requested", "One", "approval:1", NOON).await;
+    deliver::dispatch(db.system(), &ch, NOON).await.unwrap();
+    // Told of the second one when the first is due: nothing more is said then.
+    tell(&db, ada, "approval.requested", "Two", "approval:2", NOON + hour).await;
+    deliver::dispatch(db.system(), &ch, NOON + hour).await.unwrap();
+    let said = ten_days(&db, &ch, &mailer, NOON).await;
+    assert_eq!(hours(&said), [2, 4, 24, 72]);
+    assert!(said.iter().all(|(_, t)| t == "2 things wait for you"), "{said:?}");
+}
+
+/// Something new every half hour does not keep what waits from being said again.
+#[tokio::test]
+async fn what_waits_is_put_off_once_at_most() {
+    let db = fresh_db().await;
+    let ada = user(&db).await;
+    save(&db, ada, by_email()).await;
+    let mailer = Arc::new(Recorder::default());
+    let ch = channels(&mailer);
+    tell(&db, ada, "approval.requested", "One", "approval:0", NOON).await;
+    deliver::dispatch(db.system(), &ch, NOON).await.unwrap();
+    let mut first = None;
+    for step in 1..=8 {
+        let now = NOON + Duration::minutes(30 * step);
+        let before = mailer.sent.lock().unwrap().len();
+        deliver::remind(db.system(), &ch, now).await.unwrap();
+        if mailer.sent.lock().unwrap().len() > before {
+            first.get_or_insert(now - NOON);
+        }
+        let key = format!("approval:{step}");
+        tell(&db, ada, "approval.requested", "Another", &key, now).await;
+        deliver::dispatch(db.system(), &ch, now).await.unwrap();
+    }
+    assert!(first.expect("said again") <= Duration::hours(2), "{first:?}");
+}
+
 #[tokio::test]
 async fn the_person_stops_one_or_all_of_them() {
     let db = fresh_db().await;

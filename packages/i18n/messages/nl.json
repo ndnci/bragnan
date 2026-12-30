@@ -690,6 +690,7 @@
         "addresses": "Open elk adres, zelfs na het lezen van inhoud van buitenaf",
         "always": "Totdat jij het intrekt.",
         "until": "Tot {date}.",
+        "inAutomation": "Alleen in de automatisering “{name}”, totdat jij het intrekt.",
         "takeBack": "Intrekken",
         "takeBackOf": "Intrekken: {action}",
         "service": "Alles met {service}",
@@ -1920,6 +1921,7 @@
     "invalidSetupToken": "Deze installatielink werkt niet meer: hij is verlopen of vervangen door een nieuwere. Gebruik de nieuwste link die de server heeft afgedrukt, of haal een nieuwe op met “bragnan admin bootstrap-token”.",
     "webgl": "3D-weergave is niet beschikbaar; er wordt een vereenvoudigde bol getoond.",
     "fields": {
+      "no_automation": "Geen automatisering heeft hierom gevraagd.",
       "required": "Dit veld is verplicht.",
       "too_long": "Dit is te lang.",
       "too_short": "Dit is te kort.",
@@ -2285,6 +2287,9 @@
         "critical": "Kritiek"
       },
       "everyTime": "Kritieke acties vragen elke keer.",
+      "from": "Gevraagd door je automatisering “{name}”. Ze vraagt het bij elke uitvoering opnieuw, tenzij je het voor alle toestaat.",
+      "everyRun": "Bij elke uitvoering toestaan",
+      "everyRunAbout": "Staat deze actie alleen in deze automatisering toe, wat ze er ook mee doet: {action}. Je kunt het intrekken in Mijn Bragnan, onder Machtigingen.",
       "outsideContent": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen (een webpagina, een e-mail, een andere dienst), die Bragnan zou kunnen proberen te sturen.",
       "unknownAddress": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen, en niemand het dit adres heeft gegeven: noch jij, noch wat het las. Een adres kan gegevens naar buiten brengen.",
       "why": {
@@ -2430,6 +2435,8 @@
         "onceAbout": "Het vraagt de volgende keer opnieuw.",
         "request": "Tot dit verzoek eindigt",
         "hour": "Voor een uur",
+        "automation": "Bij elke uitvoering van deze automatisering",
+        "automationAbout": "Alleen in “{name}”. Overal elders wordt het nog gevraagd.",
         "always": "Altijd",
         "anyAddress": "Elk adres, ongeacht de site.",
         "sameAction": "Elke keer dat het dit wil doen: {action}.",

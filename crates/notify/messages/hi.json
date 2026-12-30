@@ -137,6 +137,8 @@
   "teaching_failed_body": "यह बिना मॉडल के समाप्त हुआ। इसे खोलकर देखें कि क्यों, और क्या बदलना है।",
   "approval_title": "आपकी स्वीकृति आवश्यक है",
   "approval_body": "{action}: Bragnan आपके उत्तर की प्रतीक्षा कर रहा है।",
+  "approval_automation_title": "“{automation}” आपकी स्वीकृति की प्रतीक्षा में है",
+  "approval_automation_body": "यह ऑटोमेशन इससे पहले रुक गया: {action}। आपके उत्तर देते ही यह आगे बढ़ेगा।",
   "question_title": "{name} आपसे कुछ पूछता है",
   "phone_title": "आपका सहायक आपके फोन से पूछता है",
   "limit_title": "एक अनुरोध अपनी सीमा तक पहुंच गया",

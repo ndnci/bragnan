@@ -1,6 +1,7 @@
 "use client";
 
-import { ActionIcon, Button, Indicator, Popover, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Indicator, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
+import { Popover } from "@/components/Popover";
 import {
   IconAlarm,
   IconAlarmPlus,
@@ -628,6 +629,7 @@ function Approvals({ enabled }: { enabled: boolean }) {
       shown: a.shown,
       canRemember: a.can_remember,
       service: a.service ?? null,
+      automation: a.automation ?? null,
       question: a.question ?? null,
       reason: a.reason ?? null,
       reasonDetail: a.reason_detail ?? null,

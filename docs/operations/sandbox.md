@@ -90,6 +90,11 @@ Programs then have their own kernel, but the memory and processor limits of a ru
 limit the whole Docker instead, in the systemd slice of the person who runs it (`MemoryMax=` and
 `CPUQuota=` of `user-1000.slice`).
 
+## Podman
+
+Podman ignores the runtime a container asks for. The installer therefore gives the sandbox a Podman service of its own, whose
+containers all run under gVisor: see [Podman instead of Docker](podman.md#why-the-sandbox-has-its-own-service).
+
 ## Turn it on on Coolify or Dokploy
 
 Their templates have the sandbox as an optional service. Install gVisor on the server with

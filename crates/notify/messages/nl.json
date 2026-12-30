@@ -137,6 +137,8 @@
   "teaching_failed_body": "Het eindigde zonder model. Open het om te zien waarom en wat je moet wijzigen.",
   "approval_title": "Je goedkeuring is vereist",
   "approval_body": "{action}: Bragnan wacht op je antwoord.",
+  "approval_automation_title": "“{automation}” wacht op je goedkeuring",
+  "approval_automation_body": "Deze automatisering is hiervoor gestopt: {action}. Ze gaat verder zodra je antwoordt.",
   "question_title": "{name} vraagt je iets",
   "phone_title": "Je assistent vraagt je telefoon",
   "limit_title": "Een verzoek heeft zijn limiet bereikt",

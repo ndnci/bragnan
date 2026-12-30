@@ -137,6 +137,8 @@
   "teaching_failed_body": "Cela s’est terminé sans modèle. Ouvrez-le pour voir pourquoi et quoi changer.",
   "approval_title": "Votre accord est nécessaire",
   "approval_body": "{action} : Bragnan attend votre réponse.",
+  "approval_automation_title": "« {automation} » attend votre accord",
+  "approval_automation_body": "Cette automatisation s’est arrêtée avant ceci : {action}. Elle reprend dès que vous répondez.",
   "question_title": "{name} vous demande quelque chose",
   "phone_title": "Votre assistant interroge votre téléphone",
   "limit_title": "Une demande a atteint sa limite",

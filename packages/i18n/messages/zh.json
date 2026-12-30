@@ -690,6 +690,7 @@
         "addresses": "打开任何地址，即使在读取外部内容后",
         "always": "直到您收回为止。",
         "until": "直到{date}。",
+        "inAutomation": "仅限自动化“{name}”，直到您收回为止。",
         "takeBack": "收回",
         "takeBackOf": "收回：{action}",
         "service": "与{service}相关的一切",
@@ -1920,6 +1921,7 @@
     "invalidSetupToken": "此设置链接已失效：可能已过期，或被新链接取代。请使用服务器打印的最新链接，或通过“bragnan admin bootstrap-token”获取新链接。",
     "webgl": "3D 渲染不可用；显示简化球体。",
     "fields": {
+      "no_automation": "没有自动化请求此操作。",
       "required": "此字段为必填项。",
       "too_long": "内容过长。",
       "too_short": "内容过短。",
@@ -2285,6 +2287,9 @@
         "critical": "关键"
       },
       "everyTime": "关键操作每次都会询问。",
+      "from": "由您的自动化“{name}”提出。除非您允许它的每次运行，否则它每次运行都会再问。",
+      "everyRun": "每次运行都允许",
+      "everyRunAbout": "仅在此自动化中允许此操作，无论它用来做什么：{action}。您可以在“我的 Bragnan”的“权限”下收回。",
       "outsideContent": "由于此请求读取了外部内容（网页、电子邮件或其他服务），可能试图引导 Bragnan，因此需要询问。",
       "unknownAddress": "询问原因：此请求读取了外部内容，且无人提供此地址：既不是您，也不是它所读取的内容。地址可以携带数据出去。",
       "why": {
@@ -2430,6 +2435,8 @@
         "onceAbout": "下次会再次询问。",
         "request": "直到此请求结束",
         "hour": "一小时",
+        "automation": "此自动化的每次运行",
+        "automationAbout": "仅限“{name}”。在其他地方仍会询问。",
         "always": "始终",
         "anyAddress": "任何地址，无论是什么网站。",
         "sameAction": "每次它想要执行此操作时：{action}。",

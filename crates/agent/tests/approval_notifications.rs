@@ -6,6 +6,7 @@ mod common;
 
 use bragnan_agent::approvals::{self, Remember};
 use bragnan_agent::executor::execute;
+use bragnan_agent::grants;
 use bragnan_agent::runs::RunJob;
 use bragnan_agent::tools::Registry;
 use bragnan_core::config::Mode;
@@ -93,4 +94,100 @@ async fn a_pending_approval_notifies_the_person_until_it_is_answered() {
             .await
             .unwrap();
     assert!(read.is_some());
+}
+
+/// A run of the automation, up to its end or to what it asks.
+async fn automation_run(db: &Db, me: Scope, automation: Option<Uuid>, text: &str) -> Uuid {
+    let job = common::run_job(db, me, text).await;
+    sqlx::query("UPDATE runs SET automation_id = $2 WHERE id = $1")
+        .bind(job.run_id)
+        .bind(automation)
+        .execute(db.system())
+        .await
+        .unwrap();
+    run(db, me, job.run_id).await;
+    job.run_id
+}
+
+/// Each run of an automation is another request: "until this request ends" asked again every morning (ADR-0268).
+#[tokio::test]
+async fn what_an_automation_asks_can_be_allowed_in_all_its_runs() {
+    let db = fresh_db().await;
+    let me = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let ask = r#"Look [[tool:create_automation {"name":"Water the plants","trigger":"schedule","schedule_kind":"cron","schedule":"0 9 * * *","action":"notify","action_config":{"title":"Water the plants"}}]]"#;
+    let def = Registry::builtin()
+        .get("create_automation")
+        .unwrap()
+        .def()
+        .clone();
+    let mut automations = Vec::new();
+    for name in ["Mentions", "Report"] {
+        let id = Uuid::now_v7();
+        sqlx::query(
+            "INSERT INTO automations (id, tenant_id, workspace_id, user_id, name, trigger, action)
+             SELECT $1, $2, w.id, $3, $4, 'manual', 'agent_run' FROM workspaces w WHERE w.tenant_id = $2 LIMIT 1",
+        )
+        .bind(id)
+        .bind(me.tenant_id)
+        .bind(me.user_id)
+        .bind(name)
+        .execute(db.system())
+        .await
+        .unwrap();
+        automations.push(id);
+    }
+    let (mentions, report) = (automations[0], automations[1]);
+
+    // The message says which automation waits, and before what.
+    let first = automation_run(&db, me, Some(mentions), ask).await;
+    let other = automation_run(&db, me, Some(report), ask).await;
+    let mut tx = db.scoped(me).await.unwrap();
+    let asked = approvals::list_pending(&mut tx).await.unwrap();
+    drop(tx);
+    let a = asked.iter().find(|a| a.run_id == first).unwrap();
+    assert_eq!(a.automation_name.as_deref(), Some("Mentions"));
+    let (title, body): (String, String) =
+        sqlx::query_as("SELECT title, body FROM notifications WHERE dedup_key = $1")
+            .bind(format!("approval:{}", a.id))
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(title, "“Mentions” waits for your approval");
+    assert_eq!(
+        body,
+        "This automation stopped before this: Create an automation. It goes on once you answer."
+    );
+
+    // The runs that follow do not ask; those of another automation and a request of the person do.
+    approvals::decide(&db, me, a.id, true, Remember::Automation, Some(&def))
+        .await
+        .unwrap();
+    run(&db, me, first).await;
+    assert_eq!(run_status(&db, first).await, "succeeded");
+    let again = automation_run(&db, me, Some(mentions), ask).await;
+    assert_eq!(run_status(&db, again).await, "succeeded");
+    assert_eq!(run_status(&db, other).await, "waiting_user");
+    let mine = automation_run(&db, me, None, ask).await;
+    assert_eq!(run_status(&db, mine).await, "waiting_user");
+    let mut tx = db.scoped(me).await.unwrap();
+    let asked = approvals::list_pending(&mut tx).await.unwrap();
+    drop(tx);
+    let a = asked.iter().find(|a| a.run_id == mine).unwrap();
+    assert_eq!(a.automation_name, None);
+    assert!(
+        approvals::decide(&db, me, a.id, true, Remember::Automation, Some(&def))
+            .await
+            .is_err(),
+        "there is no automation to allow it in"
+    );
+
+    // Permissions lists it with its automation, and it asks again once it is taken back.
+    let mut tx = db.scoped(me).await.unwrap();
+    let given = grants::lasting(&mut tx).await.unwrap();
+    assert_eq!(given.len(), 1);
+    assert_eq!(given[0].automation.as_deref(), Some("Mentions"));
+    grants::revoke(&mut tx, given[0].id).await.unwrap();
+    tx.commit().await.unwrap();
+    let last = automation_run(&db, me, Some(mentions), ask).await;
+    assert_eq!(run_status(&db, last).await, "waiting_user");
 }

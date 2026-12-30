@@ -219,7 +219,11 @@ pub async fn rootless() -> bool {
         .map_or(true, |o| o.contains("rootless"))
 }
 
-pub async fn has_gvisor() -> bool {
+pub async fn has_gvisor(install: &Install) -> bool {
+    // Podman names gVisor whether it is there or not: the installer writes this once a container started under it.
+    if install.setting("BRAGNAN_ENGINE").is_some_and(|e| e != "docker") {
+        return install.setting("BRAGNAN_SANDBOX_ENGINE_SOCKET").is_some();
+    }
     docker(&["info", "--format", "{{json .Runtimes}}"])
         .await
         .is_ok_and(|r| r.contains("\"runsc\""))

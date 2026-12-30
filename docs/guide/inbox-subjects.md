@@ -40,14 +40,18 @@ Some things stop until you decide: an approval, a request at its limit, a change
 answered, it tells you again, on your phone, by email and in your chats, as you chose for notifications: after 1 hour, 4 hours,
 1 day and 3 days, then no more.
 
-- Several things that wait make **one message**. Nothing goes during your quiet hours: it arrives when they end.
+- Several things that wait make **one message**, even when they were asked an hour apart. Nothing goes during your quiet hours: it arrives when
+  they end.
+- When an **automation** waits, the message gives its name and what it stopped before. The link opens the request, where you answer. To
+  be asked once and not at every run, choose **Allow at every run** on the card.
 - Answering ends it, wherever you do it. Opening the notification does not: it still waits.
 - In the inbox, **Stop reminding me** ends it for one thing. **Mark all read** ends it for all.
 - In **My Bragnan → Notifications**, choose when the first one goes (15 minutes to 4 hours), how many there are (1 to 4), or turn
   them off. You can also ask Bragnan: "remind me sooner of what waits for me".
 - A subject that is silent or in a daily digest has none.
 
-Why it works this way: [ADR-0224](../architecture/adr/0224-reminders-of-what-waits.md).
+Why it works this way: [ADR-0224](../architecture/adr/0224-reminders-of-what-waits.md) and
+[ADR-0268](../architecture/adr/0268-what-an-automation-asks.md).
 
 ## On your phone and in your chats
 

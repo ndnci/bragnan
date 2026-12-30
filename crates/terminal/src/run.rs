@@ -26,6 +26,8 @@ pub struct Approval {
     pub can_remember: bool,
     /// The connected service it goes to, and whether everything of it can be allowed for good (ADR-0225).
     pub service: Option<(String, bool)>,
+    /// The automation that asks, and will again at each run (ADR-0268).
+    pub automation: Option<String>,
     /// Asked because of an address that nobody gave: a longer answer is about any address.
     pub address: bool,
     /// Asked because of a doubt: a longer answer means no second look.
@@ -74,6 +76,7 @@ impl Approval {
             summary: text(&a["summary"]).unwrap_or_default(),
             can_remember: a["can_remember"] == true,
             service: text(&a["service"]["name"]).map(|name| (name, a["service"]["always"] == true)),
+            automation: text(&a["automation"]),
             address: a["reason"] == "unknown_address",
             doubt: a["reason"] == "second_opinion",
             site: text(&a["site"]),
@@ -650,6 +653,16 @@ pub fn ways(asked: &[Approval]) -> Vec<(char, String, Said)> {
             Said::Allow("request"),
         ));
         ways.push(('h', format!("allow {what} for an hour"), Said::Allow("hour")));
+        if let Some(name) = &first.automation {
+            ways.push((
+                'j',
+                format!(
+                    "allow {what} at every run of the automation “{}”",
+                    short(&clean(name), 60)
+                ),
+                Said::Allow("automation"),
+            ));
+        }
         ways.push(('a', format!("always allow {what}"), Said::Allow("always")));
         if let Some((name, always)) = first.service.as_ref().filter(|_| !first.doubt) {
             let all = format!("everything with “{}”", short(&clean(name), 60));
@@ -1146,6 +1159,14 @@ mod tests {
         asked["service"]["always"] = json!(false);
         heard(&mut run, "approval.requested", asked.clone());
         assert_eq!(keys(&run.approvals[2..]), "yrhaeftun");
+        // Asked by an automation: in all its runs, and nowhere else.
+        let one = Approval::listed(&json!({ "id": "f", "title": "Shop: Change", "can_remember": true,
+                                            "automation": "Mentions" }));
+        assert!(
+            ways(&[one.unwrap()])
+                .iter()
+                .any(|w| w.0 == 'j' && w.1.contains("every run of the automation “Mentions”"))
+        );
         // After a doubt, the service is not the question.
         asked["approval_id"] = json!("e");
         asked["reason"] = json!("second_opinion");

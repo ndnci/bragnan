@@ -137,6 +137,8 @@
   "teaching_failed_body": "Det avslutades utan en modell. Öppna den för att se varför och vad som ska ändras.",
   "approval_title": "Ditt godkännande behövs",
   "approval_body": "{action}: Bragnan väntar på ditt svar.",
+  "approval_automation_title": "”{automation}” väntar på ditt godkännande",
+  "approval_automation_body": "Automatiseringen stannade före detta: {action}. Den fortsätter så snart du svarar.",
   "question_title": "{name} frågar dig något",
   "phone_title": "Din assistent frågar din telefon",
   "limit_title": "En förfrågan har nått sin gräns",

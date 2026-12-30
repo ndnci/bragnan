@@ -690,6 +690,7 @@
         "addresses": "Öppna valfri adress, även efter att ha läst innehåll utifrån",
         "always": "Tills du tar tillbaka det.",
         "until": "Till {date}.",
+        "inAutomation": "Endast i automatiseringen ”{name}”, tills du tar tillbaka det.",
         "takeBack": "Ta tillbaka",
         "takeBackOf": "Ta tillbaka: {action}",
         "service": "Allt med {service}",
@@ -1920,6 +1921,7 @@
     "invalidSetupToken": "Denna installationslänk fungerar inte längre: den har upphört att gälla, eller en nyare har ersatt den. Använd den senaste länken som servern skrev ut, eller få en ny med ”bragnan admin bootstrap-token”.",
     "webgl": "3D-rendering är inte tillgänglig; visar en förenklad sfär.",
     "fields": {
+      "no_automation": "Ingen automatisering har bett om detta.",
       "required": "Detta fält är obligatoriskt.",
       "too_long": "Detta är för långt.",
       "too_short": "Detta är för kort.",
@@ -2285,6 +2287,9 @@
         "critical": "Kritisk"
       },
       "everyTime": "Kritiska åtgärder frågar varje gång.",
+      "from": "Din automatisering ”{name}” frågar. Den frågar igen vid varje körning, om du inte tillåter det för alla.",
+      "everyRun": "Tillåt vid varje körning",
+      "everyRunAbout": "Tillåter åtgärden endast i den här automatiseringen, vad den än gör med den: {action}. Du kan ta tillbaka det i Min Bragnan, under Behörigheter.",
       "outsideContent": "Frågade eftersom denna förfrågan läste innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka styra Bragnan.",
       "unknownAddress": "Frågade eftersom denna förfrågan läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data.",
       "why": {
@@ -2430,6 +2435,8 @@
         "onceAbout": "Den frågar igen nästa gång.",
         "request": "Tills denna förfrågan avslutas",
         "hour": "I en timme",
+        "automation": "Vid varje körning av den här automatiseringen",
+        "automationAbout": "Endast i ”{name}”. Överallt annars frågar den fortfarande.",
         "always": "Alltid",
         "anyAddress": "Valfri adress, oavsett webbplats.",
         "sameAction": "Varje gång den vill göra detta: {action}.",

@@ -13589,6 +13589,11 @@ export interface components {
             /** @description Arguments of the call (secrets redacted). */
             arguments: unknown;
             /**
+             * @description The name of the automation that asks, and will again at each run: `remember: "automation"` allows it in all of
+             *     them.
+             */
+            automation?: string | null;
+            /**
              * Format: uuid
              * @description Those asked at the same time share it: one answer with `all` settles them.
              */
@@ -13621,7 +13626,7 @@ export interface components {
              *     for `own_check_failed`, its name.
              */
             reason_detail?: string | null;
-            /** @description `once`, `site`, `request`, `hour`, `day` or `always` once answered. */
+            /** @description `once`, `site`, `request`, `hour`, `day`, `automation` or `always` once answered. */
             remember?: string | null;
             /** @description `low`, `sensitive` or `critical`. */
             risk: string;
@@ -15961,6 +15966,7 @@ export interface components {
             /**
              * @description How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any
              *     address): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.
+             *     `automation`, for an approval with one: every run of that automation, and nothing else.
              *     `site`, for an approval with a site: that site, until this request ends. Only `once` is accepted
              *     for critical tools, except those of a connected service.
              */
@@ -15971,7 +15977,7 @@ export interface components {
              */
             reply?: Record<string, never> | null;
             /**
-             * @description For an approval with a `service`: `remember` counts for everything of that service. `always` leaves out what
+             * @description For an approval with a `service`: `remember` counts for everything of that service. `always` and `automation` leave out what
              *     the service says destroys something.
              */
             service?: boolean;
@@ -24387,6 +24393,8 @@ export interface components {
         };
         /** @description Something allowed by an answer, for longer than its request (ADR-0117). */
         ToolGrantDto: {
+            /** @description The name of the only automation it counts for; absent: everywhere. */
+            automation?: string | null;
             /**
              * Format: date-time
              * @description Absent: until it is taken back.

@@ -1,6 +1,7 @@
 "use client";
 
-import { ActionIcon, Loader, Popover, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Loader, TextInput, Tooltip } from "@mantine/core";
+import { Popover } from "@/components/Popover";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconHistory, IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";

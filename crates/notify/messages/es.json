@@ -137,6 +137,8 @@
   "teaching_failed_body": "Terminó sin un modelo. Ábrelo para ver por qué y qué cambiar.",
   "approval_title": "Se necesita tu aprobación",
   "approval_body": "{action}: Bragnan espera tu respuesta.",
+  "approval_automation_title": "«{automation}» espera tu aprobación",
+  "approval_automation_body": "Esta automatización se ha detenido antes de esto: {action}. Continúa en cuanto respondas.",
   "question_title": "{name} te pregunta algo",
   "phone_title": "Tu asistente pregunta a tu teléfono",
   "limit_title": "Una solicitud alcanzó su límite",

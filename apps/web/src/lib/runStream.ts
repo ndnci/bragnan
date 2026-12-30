@@ -60,6 +60,8 @@ export interface PendingApproval {
   canRemember: boolean;
   /** The connected service it goes to: everything of it can be allowed for longer. */
   service: AskedService | null;
+  /** The name of the automation that asks, and will again at each run (ADR-0268). */
+  automation: string | null;
   /** What a connected service asks, instead of an approval (ADR-0164). */
   question: ServerAsks | null;
   /** `outside_content` or `unknown_address` when asked because of what the request read (ADR-0039). */
@@ -521,6 +523,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         summary?: string;
         can_remember?: boolean;
         service?: unknown;
+        automation?: string | null;
         question?: unknown;
         reason?: string | null;
         reason_detail?: string | null;
@@ -540,6 +543,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         shown: p.shown ?? [],
         canRemember: p.can_remember ?? false,
         service: readService(p.service),
+        automation: p.automation ?? null,
         question: readAsks(p.question),
         reason: p.reason ?? null,
         reasonDetail: p.reason_detail ?? null,

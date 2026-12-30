@@ -690,6 +690,7 @@
         "addresses": "Open any address, even after reading content from outside",
         "always": "Until you take it back.",
         "until": "Until {date}.",
+        "inAutomation": "Only in the automation “{name}”, until you take it back.",
         "takeBack": "Take back",
         "takeBackOf": "Take back: {action}",
         "service": "Everything with {service}",
@@ -1920,6 +1921,7 @@
     "invalidSetupToken": "This setup link no longer works: it expired, or a newer one replaced it. Use the latest link the server printed, or get a new one with “bragnan admin bootstrap-token”.",
     "webgl": "3D rendering is unavailable; showing a simplified sphere.",
     "fields": {
+      "no_automation": "No automation asked for this.",
       "required": "This field is required.",
       "too_long": "This is too long.",
       "too_short": "This is too short.",
@@ -2285,6 +2287,9 @@
         "critical": "Critical"
       },
       "everyTime": "Critical actions ask every time.",
+      "from": "Asked by your automation “{name}”. It asks again at every run, unless you allow it for all of them.",
+      "everyRun": "Allow at every run",
+      "everyRunAbout": "Allows this action in this automation only, whatever it does with it: {action}. You can take it back in My Bragnan, under Permissions.",
       "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
       "unknownAddress": "Asked because this request read content from outside, and nobody gave it this address: neither you, nor what it read. An address can carry data out.",
       "why": {
@@ -2430,6 +2435,8 @@
         "onceAbout": "It asks again next time.",
         "request": "Until this request ends",
         "hour": "For an hour",
+        "automation": "At every run of this automation",
+        "automationAbout": "Only in “{name}”. It still asks everywhere else.",
         "always": "Always",
         "anyAddress": "Any address, whatever the site.",
         "sameAction": "Every time it wants to do this: {action}.",

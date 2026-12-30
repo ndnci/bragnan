@@ -31,6 +31,29 @@ test("the inbox asks before it removes tasks, and reminds @recording", async ({ 
   await expect(tasks.getByText("Order seeds for spring")).toHaveCount(0);
 });
 
+test("a choice in a menu of the inbox counts, however long the press @recording", async ({ page }) => {
+  await open(page);
+  await page.locator('[data-guide="inbox"]').click();
+  const card = page.getByTestId("approval-card");
+  await card.getByRole("button", { name: "For longer" }).click();
+  const hour = page
+    .getByTestId("approval-longer")
+    .getByRole("menuitem", { name: /^For an hour/ })
+    .first();
+  await expect(hour).toBeVisible();
+  await hour.hover();
+  await page.mouse.down();
+  // Longer than the inbox takes to go away: the menu went with it, and the answer was lost.
+  await page.waitForTimeout(600);
+  await expect(card).toBeVisible();
+  await page.mouse.up();
+  await expect(card).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Inbox" })).toBeVisible();
+  // Pressing beside it still closes it.
+  await page.mouse.click(20, 300);
+  await expect(page.getByRole("heading", { name: "Inbox" })).toHaveCount(0);
+});
+
 test("the files open, are written in and are saved on the computer @recording", async ({ page }) => {
   const sent: string[] = [];
   page.on("request", (r) => r.url().includes("/api/") && sent.push(r.url()));

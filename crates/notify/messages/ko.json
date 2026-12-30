@@ -137,6 +137,8 @@
   "teaching_failed_body": "모델 없이 종료되었습니다. 열어서 이유와 변경할 사항을 확인하세요.",
   "approval_title": "승인이 필요합니다",
   "approval_body": "{action}: Bragnan이 답변을 기다리고 있습니다.",
+  "approval_automation_title": "“{automation}” 자동화가 승인을 기다리고 있습니다",
+  "approval_automation_body": "이 자동화가 다음 작업 전에 멈췄습니다: {action}. 답변하시면 바로 계속합니다.",
   "question_title": "{name}님이 당신에게 질문합니다",
   "phone_title": "어시스턴트가 휴대전화에 요청합니다",
   "limit_title": "요청이 한도에 도달했습니다",

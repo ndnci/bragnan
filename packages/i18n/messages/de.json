@@ -690,6 +690,7 @@
         "addresses": "Öffne jede Adresse, auch nachdem Inhalte von außen gelesen wurden.",
         "always": "Bis du es zurücknimmst.",
         "until": "Bis {date}.",
+        "inAutomation": "Nur in der Automation „{name}“, bis du es zurücknimmst.",
         "takeBack": "Zurücknehmen",
         "takeBackOf": "Zurücknehmen: {action}",
         "service": "Alles mit {service}",
@@ -1920,6 +1921,7 @@
     "invalidSetupToken": "Dieser Einrichtungslink funktioniert nicht mehr: Er ist abgelaufen oder wurde durch einen neueren ersetzt. Nutze den zuletzt vom Server ausgegebenen Link oder erzeuge einen neuen mit „bragnan admin bootstrap-token“.",
     "webgl": "3D-Darstellung nicht verfügbar; es wird eine vereinfachte Kugel angezeigt.",
     "fields": {
+      "no_automation": "Keine Automation hat danach gefragt.",
       "required": "Dieses Feld ist erforderlich.",
       "too_long": "Das ist zu lang.",
       "too_short": "Das ist zu kurz.",
@@ -2285,6 +2287,9 @@
         "critical": "Kritisch"
       },
       "everyTime": "Kritische Aktionen fragen jedes Mal.",
+      "from": "Gefragt von deiner Automation „{name}“. Sie fragt bei jeder Ausführung erneut, außer du erlaubst es für alle.",
+      "everyRun": "Bei jeder Ausführung erlauben",
+      "everyRunAbout": "Erlaubt diese Aktion nur in dieser Automation, egal was sie damit macht: {action}. Du kannst es in Mein Bragnan unter Berechtigungen zurücknehmen.",
       "outsideContent": "Nachgefragt, weil diese Anfrage Inhalte von außen gelesen hat (eine Webseite, eine E-Mail, einen anderen Dienst), die versuchen könnten, Bragnan zu lenken.",
       "unknownAddress": "Gefragt, weil diese Anfrage Inhalte von außen gelesen hat und niemand ihr diese Adresse gegeben hat: weder du noch das, was sie gelesen hat. Eine Adresse kann Daten nach außen tragen.",
       "why": {
@@ -2430,6 +2435,8 @@
         "onceAbout": "Es fragt beim nächsten Mal erneut.",
         "request": "Bis diese Anfrage endet",
         "hour": "Für eine Stunde",
+        "automation": "Bei jeder Ausführung dieser Automation",
+        "automationAbout": "Nur in „{name}“. Überall sonst wird weiterhin gefragt.",
         "always": "Immer",
         "anyAddress": "Jede Adresse, egal welche Seite.",
         "sameAction": "Jedes Mal, wenn es dies tun möchte: {action}.",

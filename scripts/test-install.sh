@@ -7,10 +7,24 @@
 #   first administrator from the installer, a backup asked through the manager, the manager left out
 #   and put back, encrypted and plain backups, restore (data back, previous data kept aside), update, status, uninstall (data kept).
 # At the end it removes what it created: its containers, its volumes and its directory.
+# ENGINE=podman does all of it on Podman (ADR-0261), as root: the images are then those of Podman
+# (docker save bragnan-server:dev | sudo podman load).
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 under_guard -- "$@"
 cd "$BRAGNAN_ROOT"
+
+ENGINE="${ENGINE:-docker}"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+mkdir -p "$tmp/bin"
+if [ "$ENGINE" = podman ]; then
+  [ "$(id -u)" = 0 ] || die "Bragnan runs on the Podman of root: run this test as root"
+  # Everything below says docker, and Podman understands it.
+  printf '#!/bin/sh\nexport PODMAN_COMPOSE_WARNING_LOGS=false\nexec podman "$@"\n' >"$tmp/bin/docker"
+  chmod 755 "$tmp/bin/docker"
+  export PATH="$tmp/bin:$PATH"
+fi
 
 SERVER_IMAGE="${SERVER_IMAGE:-bragnan-server}"
 WEB_IMAGE="${WEB_IMAGE:-bragnan-web}"
@@ -21,7 +35,6 @@ for img in "$SERVER_IMAGE:$TAG" "$WEB_IMAGE:$TAG" "$manager_image:$TAG"; do
   docker image inspect "$img" >/dev/null 2>&1 || die "image $img is missing: build it first (deploy/docker/)"
 done
 
-tmp="$(mktemp -d)"
 dir="$tmp/bragnan"
 project="bragnan-it-$$"
 installer="$BRAGNAN_ROOT/deploy/install/install.sh"
@@ -57,8 +70,7 @@ trap cleanup EXIT
 
 # age encrypts the backups; when it is not installed here, take Debian's into the temp directory.
 if ! have age; then
-  mkdir -p "$tmp/bin"
-  docker run --rm -v "$tmp/bin:/out" debian:trixie-slim sh -c \
+  docker run --rm -v "$tmp/bin:/out" docker.io/library/debian:trixie-slim sh -c \
     'apt-get update -qq >/dev/null && apt-get install -y -qq age >/dev/null && cp /usr/bin/age /usr/bin/age-keygen /out/ && chown '"$(id -u):$(id -g)"' /out/age /out/age-keygen'
   export PATH="$tmp/bin:$PATH"
 fi
@@ -69,6 +81,8 @@ port="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); p
 url="http://127.0.0.1:$port"
 common=(--dir "$dir" --project "$project" --http-port "$port" --server-image "$SERVER_IMAGE"
   --web-image "$WEB_IMAGE" --version "$TAG" --yes)
+# Without a word about the engine, it is Docker: what everyone's command does.
+[ "$ENGINE" = docker ] || common+=(--engine "$ENGINE" --install-deps)
 psql() { (cd "$dir" && docker compose exec -T postgres psql -U postgres -d bragnan -tAq -c "$1"); }
 objects() { docker volume ls -q --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.volume=objects; }
 in_objects() { docker run --rm --network none -v "$(objects):/data" pgvector/pgvector:0.8.7-pg17 sh -c "$1"; }
@@ -189,6 +203,17 @@ check "a service that has its own default already changes nothing" grep -q "noth
 check "a new main domain says what it would set" grep -q "BRAGNAN_PUBLIC_URL=https://bragnan.example.org" "$log"
 check "and a dry run changes nothing there either" test "$(sha256sum <"$dir/.env")" = "$env_before"
 
+if [ "$ENGINE" = podman ]; then
+  check "the engine is kept with the installation" grep -qx "BRAGNAN_ENGINE=podman" "$dir/.env"
+  check "another engine is refused for it" bash -c "! '$dir/install.sh' install --engine docker --yes >/dev/null 2>&1"
+  check "its containers start with the machine" systemctl is-enabled --quiet "$project-containers.service"
+  # What the start of the machine does: nothing of Bragnan runs, then the unit.
+  # shellcheck disable=SC2046 # one container a word
+  podman stop --time 20 $(podman ps -q --filter "label=com.docker.compose.project=$project") >/dev/null
+  systemctl restart "$project-containers.service"
+  check "and they do" curl -fsS -o /dev/null --retry 30 --retry-delay 2 --retry-all-errors "$url/login"
+fi
+
 step "install again: nothing changes"
 env_before="$(sha256sum <"$dir/.env")"
 key_before="$(key_sum)"
@@ -300,6 +325,9 @@ broken="$(find "$dir/backups" -name "bragnan-*.tar" | sort | tail -n 1)"
 psql "DELETE FROM _sqlx_migrations WHERE version = 99990101000001"
 psql "UPDATE users SET display_name = 'Before'"
 check "the restore fails" bash -c "! '$dir/install.sh' restore '$broken' --yes >'$log' 2>&1"
+if [ "${ENGINE:-docker}" = podman ]; then
+  check "nothing was started again without end" test "$(docker ps -aq --filter "name=$project" | xargs docker inspect --format '{{.RestartCount}}' | sort -n | tail -n 1)" -le 50
+fi
 check "and says that everything is as before" grep -q "your data is back as it was before" "$log"
 check "the data of before is back" test "$(psql "SELECT display_name FROM users")" = Before
 check "Bragnan answers again" curl -fsS -o /dev/null "$url/login"
@@ -338,7 +366,7 @@ step "uninstall keeps the data"
 "$dir/install.sh" uninstall --yes >"$log" 2>&1
 check "no container is left" test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project")"
 check "the database volume is kept" test -n "$(docker volume ls -q --filter "label=com.docker.compose.project=$project" --filter label=com.docker.compose.volume=pgdata)"
-check "it says how to delete the data, without doing it" grep -q "docker volume rm" "$log"
+check "it says how to delete the data, without doing it" grep -q "${ENGINE:-docker} volume rm" "$log"
 
 step "install again on the kept data"
 "$dir/install.sh" install --yes "${admin[@]}" --admin-password-file "$tmp/password" >"$log" 2>&1

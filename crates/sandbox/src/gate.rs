@@ -390,6 +390,10 @@ const LOOK_AT_PROCESSES: &str = r#"for f in /proc/[0-9]*/cmdline; do tr '\0' ' '
 /// come out of it. `None` when it could not be read.
 pub async fn left_running(docker: &Docker, s: &Settings) -> Option<u64> {
     let docker = docker.unguarded();
+    if docker.is_podman().await.ok()? {
+        // Its service starts everything under gVisor, which shows a program no process of the server.
+        return None;
+    }
     let mut spec = s.spec_for(None);
     spec["Entrypoint"] = json!(["/bin/bash", "-c", LOOK_AT_PROCESSES]);
     spec["Cmd"] = Value::Null;

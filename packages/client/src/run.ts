@@ -51,6 +51,8 @@ export interface Approval {
   canRemember: boolean;
   /** The connected service it goes to: everything of it can be allowed for longer. */
   service: AskedService | null;
+  /** The name of the automation that asks, and will again at each run (ADR-0268). */
+  automation: string | null;
   /** What a connected service asks, instead of an approval (ADR-0164). */
   question: ServerAsks | null;
   /** Why it asks although it may be allowed for good: what the request read could be steering it
@@ -319,6 +321,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
             shown: Array.isArray(p.shown) ? (p.shown as Shown[]) : [],
             canRemember: p.can_remember === true,
             service: readService(p.service),
+            automation: str(p.automation) ?? null,
             question: readAsks(p.question),
             reason: str(p.reason) ?? null,
             reasonDetail: str(p.reason_detail) ?? null,

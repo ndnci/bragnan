@@ -137,6 +137,8 @@
   "teaching_failed_body": "It ended without a model. Open it to see why, and what to change.",
   "approval_title": "Your approval is needed",
   "approval_body": "{action}: Bragnan waits for your answer.",
+  "approval_automation_title": "“{automation}” waits for your approval",
+  "approval_automation_body": "This automation stopped before this: {action}. It goes on once you answer.",
   "question_title": "{name} asks you something",
   "phone_title": "Your assistant asks your phone",
   "limit_title": "A request reached its limit",

@@ -198,6 +198,10 @@ pub struct Texts {
     pub approval_title: &'static str,
     /// `{action}`: the tool's title.
     pub approval_body: &'static str,
+    /// The same, asked by a run of `{automation}`: nobody is there to see what waits.
+    pub approval_automation_title: &'static str,
+    /// `{action}`: the tool's title.
+    pub approval_automation_body: &'static str,
     /// `{name}`: a connected service that asks the person something in the middle of an action.
     pub question_title: &'static str,
     /// The assistant asks the person's phone for something (ADR-0171).

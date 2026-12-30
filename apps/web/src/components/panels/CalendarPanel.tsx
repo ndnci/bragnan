@@ -1,6 +1,7 @@
 "use client";
 
-import { ActionIcon, Button, Checkbox, Popover, SegmentedControl, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Checkbox, SegmentedControl, Tooltip } from "@mantine/core";
+import { Popover } from "@/components/Popover";
 import { useMediaQuery } from "@mantine/hooks";
 import {
   IconCalendarEvent,
@@ -302,14 +303,16 @@ function Shown({ calendars }: { calendars: CalendarInfo[] }) {
   const t = useTranslations("calendar");
   const update = useUpdateCalendar();
   const notify = useNotify();
+  const [opened, setOpened] = useState(false);
   const hidden = calendars.filter((c) => !c.shown).length;
   return (
-    <Popover position="bottom-end" shadow="md" withinPortal trapFocus>
+    <Popover opened={opened} onChange={setOpened} position="bottom-end" shadow="md" withinPortal trapFocus>
       <Popover.Target>
         <Button
           size="compact-sm"
           variant="default"
           leftSection={<IconStack2 size={14} aria-hidden="true" />}
+          onClick={() => setOpened((o) => !o)}
           aria-label={hidden ? t("calendarsHidden", { count: hidden }) : t("calendars")}
         >
           {t("calendars")}
