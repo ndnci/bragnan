@@ -21987,6 +21987,54 @@
         }
       }
     },
+    "/api/v1/me/layouts": {
+      "post": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "Keeps an arrangement of the home screen. The same settings are not kept twice.",
+        "operationId": "createLayout",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeepLayoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnLayout"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/layouts/suggest": {
       "post": {
         "tags": [
@@ -22033,6 +22081,103 @@
             }
           },
           "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/layouts/{id}": {
+      "put": {
+        "tags": [
+          "profile"
+        ],
+        "operationId": "updateLayout",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeepLayoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnLayout"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "Deletes it. Where it was chosen, the arrangement of the instance comes back.",
+        "operationId": "deleteLayout",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -57021,6 +57166,22 @@
           }
         }
       },
+      "KeepLayoutRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "settings"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "settings": {
+            "type": "string",
+            "description": "`flow=thread,list=left`: what is left out has its usual value."
+          }
+        }
+      },
       "KeptChoiceDto": {
         "type": "object",
         "required": [
@@ -59707,6 +59868,7 @@
           "workspaces",
           "instance_halted",
           "home_layout",
+          "layouts",
           "accent",
           "features",
           "go_on_alone_most",
@@ -59743,7 +59905,7 @@
           },
           "home_layout": {
             "type": "string",
-            "description": "The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`."
+            "description": "The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`, or `made:` and the\nsettings of one that the administrators made."
           },
           "hosting_account_url": {
             "type": [
@@ -59759,6 +59921,13 @@
           "instance_halted": {
             "type": "boolean",
             "description": "An administrator paused every agent on this instance."
+          },
+          "layouts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnLayout"
+            },
+            "description": "The arrangements of the home screen they made."
           },
           "role": {
             "$ref": "#/components/schemas/MyRole",
@@ -63524,6 +63693,28 @@
           }
         }
       },
+      "OwnLayout": {
+        "type": "object",
+        "description": "An arrangement of the home screen that a person made (ADR-0259).",
+        "required": [
+          "id",
+          "name",
+          "settings"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "settings": {
+            "type": "string",
+            "description": "`flow=thread,list=left,…`: every setting of `made` in `contracts/layouts.json`, in its order."
+          }
+        }
+      },
       "OwnMessage": {
         "type": "object",
         "description": "A message, as a person sees it in their list.",
@@ -65163,11 +65354,11 @@
           },
           "layout": {
             "type": "string",
-            "description": "How the home screen of the web app is arranged: `instance` (as `home_layout` says), or one of\n`contracts/layouts.json`."
+            "description": "How the home screen of the web app is arranged: `instance` (as `home_layout` says), one of\n`contracts/layouts.json`, or `own:` and the id of one they made."
           },
           "layout_phone": {
             "type": "string",
-            "description": "The same on a phone: `same` as on a wide screen, or one of the `phones` of `contracts/layouts.json`."
+            "description": "The same on a phone: `same` as on a wide screen, one of the `phones` of `contracts/layouts.json`, or `own:`\nand the id of one they made."
           },
           "learning": {
             "type": "string",
@@ -76824,14 +77015,14 @@
               "string",
               "null"
             ],
-            "description": "`instance`, or one of `contracts/layouts.json`."
+            "description": "`instance`, one of `contracts/layouts.json`, or `own:` and the id of one they made."
           },
           "layout_phone": {
             "type": [
               "string",
               "null"
             ],
-            "description": "`same`, or one of the `phones` of `contracts/layouts.json`."
+            "description": "`same`, one of the `phones` of `contracts/layouts.json`, or `own:` and the id of one they made."
           },
           "learning": {
             "type": [

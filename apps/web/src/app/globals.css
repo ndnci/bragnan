@@ -1210,8 +1210,8 @@ body:has(.speech-line) .bar-shortcuts {
   border-color: var(--surface);
 }
 .answer-text {
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: var(--answer-text, 15px);
+  line-height: var(--answer-lines, 1.65);
 }
 /* A long answer scrolls in its card, and fades where it goes on. */
 .run-answer {

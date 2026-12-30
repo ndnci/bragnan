@@ -249,6 +249,12 @@ fn change(name: &str, value: &str) -> Result<Value> {
 }
 
 pub async fn set_mine(client: &mut Client, name: &str, value: &str, out: Out) -> Result<()> {
+    // One of their own arrangements goes by its name.
+    let own = match name {
+        "layout" | "layout-phone" => crate::layouts::own(&client.get("/api/v1/me").await?, value),
+        _ => None,
+    };
+    let value = own.as_deref().unwrap_or(value);
     let me = client
         .call(Method::PATCH, "/api/v1/me", Some(&change(name, value)?))
         .await?;

@@ -57,6 +57,8 @@ pub enum Kind {
     Secret,
     Toggle,
     Choice(&'static [&'static str]),
+    /// An arrangement of the home screen: one of the list, or one the administrators made (ADR-0259).
+    Layout,
     Number {
         min: u64,
         max: u64,
@@ -882,7 +884,7 @@ pub const UNITS: &[Unit] = &[
     alone(
         "home_layout",
         Group::Features,
-        &[field("value", "BRAGNAN_HOME_LAYOUT", Kind::Choice(layouts::LAYOUTS)).or(layouts::FIRST)],
+        &[field("value", "BRAGNAN_HOME_LAYOUT", Kind::Layout).or(layouts::FIRST)],
     ),
     // The colour of the interface for who chose nothing (ADR-0258).
     alone(

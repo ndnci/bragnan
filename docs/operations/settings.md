@@ -106,7 +106,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Long conversations and long requests: notes in place of their older part (`on` or `off`; `on` by default), from how many thousands of tokens (10 to 1000; `60` by default) | `BRAGNAN_COMPACTION`, `BRAGNAN_COMPACT_AT_KTOKENS` |
 | Whether people may choose how much a request thinks (`on` or `off`; `on` by default) | `BRAGNAN_THINKING_CHOICE` |
 | Whether requests are filed under topics by themselves (`auto`, `propose` or `off`), for who chose nothing | `BRAGNAN_TOPICS` |
-| The arrangement of the home screen in a browser (`presence`, `presence-thread`, `presence-wide`, `classic`, `workbench`, `focus`), for who chose nothing | `BRAGNAN_HOME_LAYOUT` |
+| The arrangement of the home screen in a browser (`presence`, `presence-thread`, `presence-wide`, `classic`, `workbench`, `focus`), or one the administrators made (`made:list=left,flow=thread`), for who chose nothing | `BRAGNAN_HOME_LAYOUT` |
 | The colour of the interface (`violet`, `blue`, `sky`, `teal`, `green`, `amber`, `orange`, `red`, `pink`, `grey`), for who chose nothing | `BRAGNAN_ACCENT` |
 | The most the memory of each person spends by itself in a day, in hundredths of the currency (`1` to `10000`, `0` for no limit; `20` by default) | `BRAGNAN_MEMORY_DAILY` |
 | Hours a private conversation stays after its last message (`1`, `24`, `168` or `720`; `24` by default) | `BRAGNAN_PRIVATE_HOURS` |

@@ -86,7 +86,7 @@
 .layout-sketch [data-zone="preview"] {
   fill: color-mix(in srgb, var(--ok) 34%, transparent);
 }
-.layout-sketch :is([data-zone="steps"], [data-zone="pill"]) {
+.layout-sketch :is([data-zone="steps"], [data-zone="pill"], [data-zone="brief"], [data-zone="greeting"]) {
   fill: color-mix(in srgb, var(--muted) 38%, transparent);
 }
 .layout-sketch rect[data-zone="line"][width="27"],
@@ -134,4 +134,21 @@
   flex: none;
   margin-top: 3px;
   color: var(--accent);
+}
+
+/* Making one: the same card as the others, with nothing to show yet. */
+.layout-new {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+.layout-new-mark {
+  display: grid;
+  place-items: center;
+  min-height: 130px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--accent);
+}
+.layout-card .mini[data-phone] {
+  max-width: 148px;
 }

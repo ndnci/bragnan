@@ -321,14 +321,15 @@ impl PreferencesUpdate {
         if self
             .layout
             .as_deref()
-            .is_some_and(|id| !layouts::CHOICES.contains(&id))
+            // One of their own is looked for where it is kept (`home_layouts::chosen`).
+            .is_some_and(|id| !layouts::CHOICES.contains(&id) && layouts::own(id).is_none())
         {
             return Err(Error::field("layout", "invalid"));
         }
         if self
             .layout_phone
             .as_deref()
-            .is_some_and(|id| !layouts::PHONES.contains(&id))
+            .is_some_and(|id| !layouts::PHONES.contains(&id) && layouts::own(id).is_none())
         {
             return Err(Error::field("layout_phone", "invalid"));
         }

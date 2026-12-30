@@ -29,6 +29,7 @@ export function Universe({
   orb,
   spin,
   projection,
+  calm = false,
 }: {
   state: PresenceState;
   theme: SphereTheme;
@@ -38,10 +39,12 @@ export function Universe({
   spin: RefObject<OrbSpin>;
   /** What the sphere projects above it. */
   projection: Projection;
+  /** Nothing moves but the sphere's own state: as for who asks their system for less motion. */
+  calm?: boolean;
 }) {
   const webgl = useWebGL();
   const tint = useTint();
-  const reducedMotion = useReducedMotion() ?? false;
+  const reducedMotion = (useReducedMotion() ?? false) || calm;
   // Nothing moves behind a panel or the setup assistant: their blur would be redrawn every frame.
   const paused = useUi((s) => s.panel !== null || s.onboardingOpen);
   const graph = useUniverse();

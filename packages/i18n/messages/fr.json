@@ -1371,6 +1371,185 @@
       "preview": {
         "label": "Aperçu en direct de ce que fait Bragnan",
         "help": "Pendant que Bragnan travaille, vous voyez ce qu’il fait : chercher, écrire, envoyer… La sphère le projette au-dessus d’elle. Sans la sphère, c’est une image dans la page. C’est votre appareil qui le dessine, pas le serveur."
+      },
+      "make": {
+        "title": "Créez le vôtre",
+        "titleChange": "Modifier votre disposition",
+        "about": "Choisissez où va chaque partie, la largeur de la conversation, la taille du texte, la couleur… Vous voyez le résultat au fur et à mesure.",
+        "aboutForAll": "Choisissez où va chaque partie, la largeur de la conversation, la taille du texte, la couleur… Les personnes qui ne choisissent rien ont celle que vous créez.",
+        "start": "Commencer",
+        "yours": "Dispositions créées ici",
+        "ownHint": "Vous avez créé celle-ci.",
+        "ofAdministrators": "Créée par vos administrateurs",
+        "ofAdministratorsHint": "Les personnes ici qui ne choisissent rien ont celle-ci. Partez de celle-ci pour créer la vôtre.",
+        "more": "Que faire d’autre avec « {name} »",
+        "change": "Modifier",
+        "copy": "Partir de celle-ci",
+        "delete": "Supprimer",
+        "name": "Nom",
+        "namePlaceholder": "Lecture du soir",
+        "groups": {
+          "places": "Où va chaque partie",
+          "talk": "La conversation",
+          "reading": "Lecture",
+          "look": "Couleur et ciel"
+        },
+        "onlyWide": "Sur grand écran uniquement.",
+        "settings": {
+          "list": {
+            "label": "Vos demandes",
+            "help": "La liste de ce que vous avez demandé."
+          },
+          "sphere": {
+            "label": "Sphère",
+            "help": "Elle montre ce que fait Bragnan et ouvre le menu."
+          },
+          "answer": {
+            "label": "Réponse",
+            "help": "À côté de la conversation, la réponse complète a son propre côté."
+          },
+          "box": {
+            "label": "Zone de message",
+            "help": "Où elle se trouve avant que vous ne demandiez quoi que ce soit. Elle descend dès qu’il y a une conversation."
+          },
+          "flow": {
+            "label": "Ce qui est à l’écran",
+            "help": "Une réponse à la fois, ou chaque question du sujet l’une après l’autre, comme dans une app de messagerie."
+          },
+          "fit": {
+            "label": "Réponses longues",
+            "help": "Une réponse longue défile à l’intérieur de sa carte, ou s’affiche en entier et la page défile."
+          },
+          "steps": {
+            "label": "Étapes",
+            "help": "Ce que Bragnan a fait pour répondre, affiché en haut de la réponse ou replié."
+          },
+          "greeting": {
+            "label": "Salutation",
+            "help": "La phrase sous la sphère, avant que vous ne demandiez quoi que ce soit."
+          },
+          "swipe": {
+            "label": "Balayer entre les réponses",
+            "help": "Sur un téléphone, balayez pour passer à une autre question du sujet."
+          },
+          "width": {
+            "label": "Largeur de la conversation",
+            "help": "La longueur des lignes que vous lisez."
+          },
+          "text": {
+            "label": "Taille du texte",
+            "help": "Le texte des réponses."
+          },
+          "density": {
+            "label": "Espacement",
+            "help": "L’espace entre les lignes et entre les parties d’une réponse."
+          },
+          "sky": {
+            "label": "Ciel",
+            "help": "Autour de la sphère, ce que Bragnan sait se déplace lentement, ou reste immobile."
+          },
+          "colour": {
+            "label": "Couleur",
+            "help": "La couleur que vous avez choisie pour toute l’app, ou une pour cette disposition."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "À côté de la sphère",
+            "left": "Colonne à gauche",
+            "right": "Colonne à droite",
+            "button": "Derrière un bouton"
+          },
+          "sphere": {
+            "above": "Au-dessus",
+            "side": "Sur le côté",
+            "small": "Petite",
+            "none": "Aucune"
+          },
+          "answer": {
+            "here": "Dans la conversation",
+            "side": "À droite"
+          },
+          "box": {
+            "bottom": "En bas",
+            "middle": "Au milieu"
+          },
+          "flow": {
+            "one": "Une réponse",
+            "thread": "Tout le sujet"
+          },
+          "fit": {
+            "scrolls": "Dans sa carte",
+            "whole": "Entière"
+          },
+          "steps": {
+            "folded": "Repliées",
+            "open": "Affichées"
+          },
+          "greeting": {
+            "shown": "Affichée",
+            "hidden": "Masquée"
+          },
+          "swipe": {
+            "no": "Non",
+            "yes": "Oui"
+          },
+          "width": {
+            "usual": "Habituelle",
+            "narrow": "Étroite",
+            "wide": "Large",
+            "full": "Toute la largeur"
+          },
+          "text": {
+            "usual": "Habituelle",
+            "small": "Petite",
+            "large": "Grande"
+          },
+          "density": {
+            "usual": "Habituel",
+            "compact": "Serré",
+            "airy": "Aéré"
+          },
+          "sky": {
+            "live": "En mouvement",
+            "calm": "Immobile"
+          },
+          "colour": {
+            "mine": "Celle de l’app",
+            "own": "La sienne"
+          }
+        },
+        "wholeInThread": "Avec tout le sujet à l’écran, les réponses s’affichent toujours entières.",
+        "moments": {
+          "label": "Ce que montre l’exemple",
+          "talk": "Avec une réponse",
+          "rest": "Au début"
+        },
+        "drag": "Faites glisser la liste, la sphère, la réponse ou la zone de message à sa place, ou choisissez à côté.",
+        "onPhone": "Sur un téléphone, rien n’est côte à côte : seul ce qui a du sens y est conservé.",
+        "away": "Pas à l’écran. Appuyer pour le remettre :",
+        "nothingAway": "Déposez ici ce que vous ne voulez pas à l’écran : la liste ou la sphère.",
+        "putBackInfo": "Remet cet élément sur l’écran d’accueil, à sa place habituelle.",
+        "same": "C’est la même chose que « {name} ».",
+        "useIt": "Choisir « {name} »",
+        "unchanged": "Rien n’a encore changé.",
+        "nameFirst": "Donnez-lui d’abord un nom.",
+        "save": "Enregistrer et l’utiliser",
+        "saveInfo": "Elle est conservée avec votre compte, et votre écran d’accueil l’adopte aussitôt. Vous pourrez la modifier ou la supprimer plus tard.",
+        "saveForAll": "Enregistrer pour tout le monde",
+        "saveForAllInfo": "Les personnes d’ici qui n’ont choisi aucune disposition l’ont aussitôt. Ceux qui en ont choisi une gardent la leur.",
+        "back": "Revenir",
+        "sample": {
+          "firstAsked": "Quel train pour Lisbonne vendredi ?",
+          "firstAnswer": "Le 08:12 est le plus rapide : 2 h 50, avec une place à table restante.",
+          "lastAsked": "Planifiez trois jours là-bas",
+          "lastAnswer": "Voici trois jours qui laissent le temps de marcher. Vendredi : la vieille ville et ses points de vue, puis dîner au bord du fleuve.",
+          "lastAnswerMore": "Samedi : les musées le matin, la plage l’après-midi. Dimanche : le marché, et le train à 17:40.",
+          "listed1": "Factures de novembre",
+          "listed2": "Cadeau pour Sam",
+          "listed3": "Notes de la réunion",
+          "steps": "3 étapes"
+        }
       }
     },
     "currentDeviceInfo": "L’appareil que vous utilisez en ce moment.",
@@ -14447,7 +14626,8 @@
         "value_presence-wide": "Présence grand écran : sur un écran large, la sphère, ses étapes et ce qu’elle fait restent à gauche. La réponse a tout l’espace à droite.",
         "value_classic": "Classique : vos demandes dans une colonne qui se replie, la conversation en fil au milieu, la zone de message en dessous. Pas de sphère.",
         "value_workbench": "Atelier : vos demandes, puis la conversation en bulles courtes. À droite, ce que Bragnan est en train de faire et, sous un trait, la réponse entière.",
-        "value_focus": "Lecture : une grande réponse et rien d’autre. Vos demandes sont derrière un bouton, au-dessus de la zone de message."
+        "value_focus": "Lecture : une grande réponse et rien d’autre. Vos demandes sont derrière un bouton, au-dessus de la zone de message.",
+        "value_made": "Une disposition créée par vos administrateurs"
       },
       "instance_accent": {
         "name": "Couleur de l’interface",
@@ -16344,6 +16524,11 @@
       "title": "Passer ce qui est prévu au nouveau fuseau horaire ?",
       "what": "Automatisations et rappels encore à l’heure de « {from} » : {count}. Si vous les déplacez, chacun garde son heure, mais à l’horloge de « {to} » : 08:00 reste 08:00.",
       "do": "Les déplacer"
+    },
+    "homeLayout": {
+      "title": "Supprimer « {name} » ?",
+      "what": "Cette disposition est perdue. Si c’est celle de votre écran, vous revenez à celle de l’instance.",
+      "do": "Le supprimer"
     }
   },
   "brief": {

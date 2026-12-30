@@ -14,6 +14,18 @@ its Conventional Commits.
 - On a phone, your question looks the same in every arrangement, with its menu beside it.
 - "Workbench, in one piece" is gone, because nobody could tell it from the workbench. If you had it, you now have the workbench.
 
+### Your colour
+- **Choose the colour of Bragnan** among ten, in My Bragnan: the buttons, the links and the sphere take it, everywhere you are signed in. What says "done", "careful"
+  or "failed" keeps its own colour.
+- Those who run an instance choose the one everybody starts with, which is also the one of the page to sign in.
+
+### A home screen you make yourself
+- **Customise your home screen**: the first card of the arrangements opens an editor where you choose one answer or the whole conversation, the sphere and its size,
+  where your requests and the message box are, how wide and how large the text is, and more. You drag the parts to their places, and the real screen shows the result beside.
+- **Whole answers in the page**, as in a messenger, if you prefer them to a card that scrolls.
+- **Keep several**, with a name each, and go from one to the other. Two that would be the same are never kept twice. A phone has choices of its own.
+- Those who run an instance make the one everybody starts with, in the same editor.
+
 ## 0.28.0 — 2026-12-30
 
 ### Commands in the message box
@@ -46,11 +58,6 @@ its Conventional Commits.
 
 ### Models
 - **A Vercel Token Pass is shown as a part used, not in dollars.** Its credit is not money: with some models it covers up to twenty times what the number said.
-
-### Your colour
-- **Choose the colour of Bragnan** among ten, in My Bragnan: the buttons, the links and the sphere take it, everywhere you are signed in. What says "done", "careful"
-  or "failed" keeps its own colour.
-- Those who run an instance choose the one everybody starts with, which is also the one of the page to sign in.
 
 ## 0.27.0 — 2026-12-30
 

@@ -87,6 +87,7 @@ import {
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { LayoutPicture } from "../layouts/LayoutPicture";
+import { useLayoutName } from "../layouts/names";
 import { InfoBadge } from "../Explain";
 import { OptionForm, OptionRemoval } from "./options/OptionForm";
 import { SignalLink } from "./options/SignalLink";
@@ -453,14 +454,14 @@ function NowAccent({ id }: { id: string }) {
 }
 
 function NowLayout({ id }: { id: string }) {
-  const t = useTranslations("settings.layout");
+  const nameOf = useLayoutName();
   const layout = layoutOf(id, undefined);
   return (
     <div className="mt-2 flex items-center gap-3">
       <div className="w-24 shrink-0">
         <LayoutPicture layout={layout} phone={false} />
       </div>
-      <span className="text-[13px] font-medium">{t(`names.${layout.id}`)}</span>
+      <span className="text-[13px] font-medium">{nameOf(layout)}</span>
     </div>
   );
 }

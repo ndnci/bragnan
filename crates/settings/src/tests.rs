@@ -41,6 +41,20 @@ fn a_saved_setting_is_read_like_a_variable() {
     assert_eq!(cfg.oauth_google.unwrap().client_secret.expose(), "s3cret");
 }
 
+#[test]
+fn administrators_can_make_an_arrangement_of_their_own() {
+    let stored = saved("home_layout", &[("value", "made:list=left,flow=thread")]);
+    let kept = env(&[]).config(&stored).unwrap().home_layout;
+    assert!(
+        kept.starts_with("made:flow=thread,list=left,sphere=above"),
+        "{kept}"
+    );
+    let unit = catalog::unit("home_layout").unwrap();
+    for wrong in ["made:list=nowhere", "own:1", "instance"] {
+        assert!(read(&env(&[]), unit, &typed(&[("value", wrong)]), &Stored::default()).is_err());
+    }
+}
+
 /// The compose files pass every variable, empty when nobody set it.
 #[test]
 fn an_empty_variable_is_one_that_is_not_set() {

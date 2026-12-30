@@ -119,7 +119,9 @@ export default function Settings() {
           <LayoutPicture layout={home.layout} width={42} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={{ color: theme.text, fontSize: 16 }}>{tl("label")}</Text>
-            <Note>{tl(`names.${home.layout.id}`)}</Note>
+            <Note>
+              {home.layout.name ?? tl(home.layout.made ? "make.ofAdministrators" : `names.${home.layout.id}`)}
+            </Note>
           </View>
           <Button small kind="plain" label={tl("change")} onPress={() => router.push("/layouts")} />
         </Row>

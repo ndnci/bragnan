@@ -2,7 +2,7 @@
 import { createContext, use, useEffect, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ACCENTS, accentOf, tintOf, type Accent } from "@bragnan/client/accents";
-import { OF_THE_INSTANCE } from "@bragnan/client/layouts";
+import { layoutOf, OF_THE_INSTANCE, phoneLayoutOf } from "@bragnan/client/layouts";
 import { unwrap } from "@bragnan/sdk";
 import { usePreferences } from "@/layout";
 import { choose, useChoices } from "@/phone";
@@ -22,7 +22,10 @@ export function Accented({ children }: { children: ReactNode }) {
     enabled: !!api,
   }).data;
   const last = useChoices()?.accent;
-  const known = me && accentOf(me.user.preferences.accent, me.accent).id;
+  // The arrangement on screen may have a colour of its own (ADR-0259).
+  const { accent, layout, layout_phone: small } = me?.user.preferences ?? {};
+  const own = phoneLayoutOf(small, layoutOf(layout, me?.home_layout, me?.layouts), me?.layouts).made?.colour;
+  const known = me && accentOf(own === undefined || own === "mine" ? accent : own, me.accent).id;
   const keep = known && !demo && last !== undefined && known !== last ? known : null;
   useEffect(() => {
     if (keep) void choose({ accent: keep });

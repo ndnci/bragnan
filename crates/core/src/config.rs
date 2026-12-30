@@ -427,7 +427,8 @@ pub struct Config {
     /// Whether requests are filed under topics by themselves, for who chose nothing.
     pub topics: Filing,
     /// The arrangement of the home screen (`BRAGNAN_HOME_LAYOUT`), for who chose nothing (ADR-0156).
-    pub home_layout: &'static str,
+    /// One of `layouts::LAYOUTS`, or one its administrators made (ADR-0259): `made:flow=thread,…`.
+    pub home_layout: String,
     /// The colour of the interface (`BRAGNAN_ACCENT`), for who chose nothing (ADR-0258).
     pub accent: &'static str,
     /// The most the memory of one person spends by itself in a day, in hundredths of the currency of the instance
@@ -1715,8 +1716,8 @@ impl Config {
             })?,
         };
         let home_layout = match get("BRAGNAN_HOME_LAYOUT").as_deref().map(str::trim) {
-            None | Some("") => crate::layouts::FIRST,
-            Some(value) => crate::layouts::find(value).ok_or_else(|| ConfigError::Invalid {
+            None | Some("") => crate::layouts::FIRST.to_owned(),
+            Some(value) => crate::layouts::of_instance(value).ok_or_else(|| ConfigError::Invalid {
                 key: "BRAGNAN_HOME_LAYOUT",
                 reason: format!("must be one of {}", crate::layouts::LAYOUTS.join(", ")),
             })?,

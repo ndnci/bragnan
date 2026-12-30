@@ -117,6 +117,7 @@ export const PLAIN_BUTTONS: ReadonlySet<string> = new Set([
   "Choose the key file (.pem)",
   "Choose the keys to keep",
   "Choose the voice",
+  "Choose “{name}”",
   "Close",
   "Close / Cancel",
   "Close / See the result",

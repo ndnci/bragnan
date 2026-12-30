@@ -1,8 +1,13 @@
 //! The caller's profile, agent and workspaces.
 
-use axum::{Json, extract::State, http::StatusCode};
+use axum::{
+    Json,
+    extract::{Path, State},
+    http::StatusCode,
+};
 use bragnan_agent::policy;
 use bragnan_core::{Error, ErrorKind, players};
+use bragnan_identity::home_layouts::{self, HomeLayout};
 use bragnan_identity::preferences::PreferencesUpdate;
 use bragnan_identity::profile::{self, Me, ProfileUpdate};
 use bragnan_identity::roles::MyRole;
@@ -25,8 +30,11 @@ pub struct MeDto {
     pub workspaces: Vec<WorkspaceDto>,
     /// An administrator paused every agent on this instance.
     pub instance_halted: bool,
-    /// The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`.
+    /// The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`, or `made:` and the
+    /// settings of one that the administrators made.
     pub home_layout: String,
+    /// The arrangements of the home screen they made.
+    pub layouts: Vec<OwnLayout>,
     /// The colour of the interface of who chose nothing: one of `contracts/accents.json`.
     pub accent: String,
     /// What this instance offers, among the features with a switch of their own (ADR-0157).
@@ -80,10 +88,11 @@ pub struct PreferencesDto {
     pub cards_private: bool,
     /// The sphere projects what the assistant is doing, above it.
     pub hologram: bool,
-    /// How the home screen of the web app is arranged: `instance` (as `home_layout` says), or one of
-    /// `contracts/layouts.json`.
+    /// How the home screen of the web app is arranged: `instance` (as `home_layout` says), one of
+    /// `contracts/layouts.json`, or `own:` and the id of one they made.
     pub layout: String,
-    /// The same on a phone: `same` as on a wide screen, or one of the `phones` of `contracts/layouts.json`.
+    /// The same on a phone: `same` as on a wide screen, one of the `phones` of `contracts/layouts.json`, or `own:`
+    /// and the id of one they made.
     pub layout_phone: String,
     /// The colour of the interface: `instance` (as `accent` says), or one of `contracts/accents.json`.
     pub accent: String,
@@ -296,6 +305,7 @@ impl From<Me> for MeDto {
                 .collect(),
             instance_halted: false,
             home_layout: bragnan_core::layouts::FIRST.into(),
+            layouts: m.layouts.into_iter().map(Into::into).collect(),
             accent: bragnan_core::accents::FIRST.into(),
             features: Vec::new(),
             go_on_alone_most: 0,
@@ -315,7 +325,7 @@ pub(crate) async fn with_halt_state(
 ) -> Result<MeDto, bragnan_core::Error> {
     let mut tx = state.db.scoped(scope).await?;
     dto.instance_halted = policy::instance_halted(&mut tx).await?;
-    dto.home_layout = state.cfg.home_layout.into();
+    dto.home_layout.clone_from(&state.cfg.home_layout);
     dto.accent = state.cfg.accent.into();
     dto.go_on_alone_most = state.cfg.requests.go_on_alone;
     dto.features = state.cfg.features.ids().map(str::to_owned).collect();
@@ -363,9 +373,9 @@ pub struct UpdatePreferencesRequest {
     pub cards_hours: Option<i32>,
     pub cards_private: Option<bool>,
     pub hologram: Option<bool>,
-    /// `instance`, or one of `contracts/layouts.json`.
+    /// `instance`, one of `contracts/layouts.json`, or `own:` and the id of one they made.
     pub layout: Option<String>,
-    /// `same`, or one of the `phones` of `contracts/layouts.json`.
+    /// `same`, one of the `phones` of `contracts/layouts.json`, or `own:` and the id of one they made.
     pub layout_phone: Option<String>,
     /// `instance`, or one of `contracts/accents.json`.
     pub accent: Option<String>,
@@ -471,6 +481,71 @@ pub async fn update_me(
     )
     .await?;
     Ok(Json(with_halt_state(&state, ctx.scope(), me.into()).await?))
+}
+
+/// An arrangement of the home screen that a person made (ADR-0259).
+#[derive(Serialize, ToSchema)]
+pub struct OwnLayout {
+    pub id: Uuid,
+    pub name: String,
+    /// `flow=thread,list=left,…`: every setting of `made` in `contracts/layouts.json`, in its order.
+    pub settings: String,
+}
+
+impl From<HomeLayout> for OwnLayout {
+    fn from(l: HomeLayout) -> Self {
+        Self {
+            id: l.id,
+            name: l.name,
+            settings: l.settings,
+        }
+    }
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct KeepLayoutRequest {
+    pub name: String,
+    /// `flow=thread,list=left`: what is left out has its usual value.
+    pub settings: String,
+}
+
+/// Keeps an arrangement of the home screen. The same settings are not kept twice.
+#[utoipa::path(post, operation_id = "createLayout", path = "/api/v1/me/layouts", tag = "profile",
+    request_body = KeepLayoutRequest,
+    responses((status = 201, body = OwnLayout), (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn create_layout(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<KeepLayoutRequest>,
+) -> ApiResult<(StatusCode, Json<OwnLayout>)> {
+    let made = home_layouts::create(&state.db, ctx.scope(), &req.name, &req.settings).await?;
+    Ok((StatusCode::CREATED, Json(made.into())))
+}
+
+#[utoipa::path(put, operation_id = "updateLayout", path = "/api/v1/me/layouts/{id}", tag = "profile",
+    params(("id" = Uuid, Path)), request_body = KeepLayoutRequest,
+    responses((status = 200, body = OwnLayout), (status = 404, body = Problem), (status = 409, body = Problem),
+              (status = 422, body = Problem)))]
+pub async fn update_layout(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<KeepLayoutRequest>,
+) -> ApiResult<Json<OwnLayout>> {
+    let made = home_layouts::update(&state.db, ctx.scope(), id, &req.name, &req.settings).await?;
+    Ok(Json(made.into()))
+}
+
+/// Deletes it. Where it was chosen, the arrangement of the instance comes back.
+#[utoipa::path(delete, operation_id = "deleteLayout", path = "/api/v1/me/layouts/{id}", tag = "profile",
+    params(("id" = Uuid, Path)), responses((status = 204), (status = 404, body = Problem)))]
+pub async fn delete_layout(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    home_layouts::delete(&state.db, ctx.scope(), id).await?;
+    Ok(StatusCode::NO_CONTENT)
 }
 
 #[derive(Deserialize, ToSchema)]

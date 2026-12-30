@@ -3775,3 +3775,88 @@ async fn private_requests_belong_to_their_person() {
     let (_, _, mine) = ada("GET", list, Value::Null).await;
     assert_eq!(mine["conversations"], json!([]));
 }
+
+#[tokio::test]
+async fn people_make_arrangements_of_their_own() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let ada = |method: &'static str, path: &str, body: Value| {
+        let sent = json_req(method, path, body.clone())
+            .header("cookie", &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(if body.is_null() {
+                Body::empty()
+            } else {
+                Body::from(body.to_string())
+            })
+            .unwrap();
+        let app = app.clone();
+        async move { call(&app, sent).await }
+    };
+    let mine = "/api/v1/me/layouts";
+    let (s, _, one) = ada(
+        "POST",
+        mine,
+        json!({ "name": " Evening  reading ", "settings": "list=left,flow=thread" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{one}");
+    assert_eq!(one["name"], "Evening reading");
+    let settings = one["settings"].as_str().unwrap();
+    assert!(
+        settings.starts_with("flow=thread,list=left,sphere=above,"),
+        "{settings}"
+    );
+
+    // The same settings in another order: refused, and it says which one has them.
+    let again = json!({ "name": "Another", "settings": "flow=thread,list=left,fit=whole" });
+    let (s, _, refused) = ada("POST", mine, again).await;
+    assert_eq!(s, StatusCode::CONFLICT, "{refused}");
+    assert!(refused.to_string().contains("Evening reading"), "{refused}");
+    for (name, settings) in [
+        ("evening READING", "list=right"),
+        ("Two", "list=nowhere"),
+        (" ", "list=right"),
+    ] {
+        let (s, _, refused) = ada("POST", mine, json!({ "name": name, "settings": settings })).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{refused}");
+    }
+
+    let choice = format!("own:{}", one["id"].as_str().unwrap());
+    let choose = |layout: &str| json!({ "preferences": { "layout": layout, "layout_phone": layout } });
+    let (s, _, me) = ada("PATCH", "/api/v1/me", choose(&choice)).await;
+    assert_eq!(s, StatusCode::OK, "{me}");
+    assert_eq!(me["user"]["preferences"]["layout"], choice);
+    assert_eq!(me["layouts"][0]["name"], "Evening reading");
+    let nobody = format!("own:{}", uuid::Uuid::nil());
+    for wrong in [nobody.as_str(), "own:1", "made:list=left"] {
+        let (s, _, refused) = ada("PATCH", "/api/v1/me", choose(wrong)).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{wrong}: {refused}");
+    }
+
+    let path = format!("{mine}/{}", one["id"].as_str().unwrap());
+    let (s, _, changed) = ada(
+        "PUT",
+        &path,
+        json!({ "name": "Morning", "settings": "list=right" }),
+    )
+    .await;
+    assert_eq!(
+        (s, &changed["name"]),
+        (StatusCode::OK, &json!("Morning")),
+        "{changed}"
+    );
+
+    // Deleted: where it was chosen, the one of the instance is back.
+    let (s, _, _) = ada("DELETE", &path, Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (_, _, me) = ada("GET", "/api/v1/me", Value::Null).await;
+    assert_eq!(me["layouts"], json!([]));
+    let chosen = &me["user"]["preferences"];
+    assert_eq!(
+        (&chosen["layout"], &chosen["layout_phone"]),
+        (&json!("instance"), &json!("same"))
+    );
+    let (s, _, _) = ada("DELETE", &path, Value::Null).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}

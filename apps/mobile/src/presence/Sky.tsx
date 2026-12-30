@@ -40,6 +40,8 @@ interface What {
   composer: number;
   /** Something else is in front, or the app is not. */
   paused: boolean;
+  /** Nothing moves by itself, as for who asks their phone for less motion. */
+  calm: boolean;
 }
 
 export function Sky({
@@ -51,7 +53,7 @@ export function Sky({
   const { state, mark, places } = what;
   const theme = useColorScheme() === "dark" ? "dark" : "light";
   const tint = useTint();
-  const still = useStill();
+  const still = useStill() || what.calm;
   const { width, height } = useWindowDimensions();
   // Kept at its largest: on Android the window shrinks with the keyboard.
   const [size, setSize] = useState({ width, height });

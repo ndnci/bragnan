@@ -5,7 +5,7 @@ import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useNotify } from "@/components/panels/ui";
 import { accentOf } from "@bragnan/client/accents";
 import { api, keys, useMe } from "./api";
-import { layoutOf, OF_THE_INSTANCE, phoneLayoutOf, SAME, withSphere } from "./layouts";
+import { layoutOf, OF_THE_INSTANCE, phoneLayoutOf, SAME, withSphere, type OwnLayout } from "./layouts";
 import { usePhone } from "./screen";
 
 type Me = Schemas["MeDto"];
@@ -45,8 +45,12 @@ function usePreference<K extends keyof Preferences>(
   return [value, save.mutate];
 }
 
-/** Whether the steps of a finished request show at the top of its answer. */
-export const useStepsOpen = () => usePreference("steps_open", false);
+/** Whether the steps of a finished request show at the top of its answer: an arrangement somebody made says it. */
+export function useStepsOpen(): [boolean, (open: boolean) => void] {
+  const { made } = useShownLayout();
+  const [open, setOpen] = usePreference("steps_open", false);
+  return [made ? made.steps === "open" : open, setOpen];
+}
 
 /** The features whose screens are out of this person's own menus (ADR-0238). */
 export const useHiddenFeatures = () => usePreference("hidden_features", []);
@@ -69,15 +73,45 @@ export const useHologram = () => usePreference("hologram", true);
 
 /** How the home screen is arranged on a wide screen (ADR-0156): on screen, as chosen, and for who chose nothing. */
 export function useWideLayout() {
-  const of = useMe().data?.home_layout;
+  const { home_layout: of, layouts: own = NO_LAYOUTS } = useMe().data ?? {};
   const [chosen, choose] = usePreference("layout", OF_THE_INSTANCE);
-  return { layout: layoutOf(chosen, of), chosen, instance: layoutOf(of, of), choose };
+  return { layout: layoutOf(chosen, of, own), chosen, instance: layoutOf(of, of), choose, own };
+}
+const NO_LAYOUTS: OwnLayout[] = [];
+
+/** Keeping, changing and deleting those a person makes (ADR-0259). */
+export function useOwnLayouts() {
+  const qc = useQueryClient();
+  const change = (to: (own: OwnLayout[]) => OwnLayout[]) =>
+    qc.setQueryData<Me>(keys.me, (me) => me && { ...me, layouts: to(me.layouts) });
+  const keep = useMutation({
+    mutationFn: ({ id, ...body }: Omit<OwnLayout, "id"> & { id?: string }) =>
+      id
+        ? unwrap(api.PUT("/api/v1/me/layouts/{id}", { params: { path: { id } }, body }))
+        : unwrap(api.POST("/api/v1/me/layouts", { body })),
+    onSuccess: (one) =>
+      change((own) =>
+        own.some((l) => l.id === one.id) ? own.map((l) => (l.id === one.id ? one : l)) : [...own, one],
+      ),
+  });
+  const forget = useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/me/layouts/{id}", { params: { path: { id } } })),
+    // Where it was chosen, the one of the instance is back: the server says it.
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.me }),
+  });
+  return { keep, forget };
 }
 /** The same on a phone, which follows the wide screen until the person says otherwise. */
 export function usePhoneLayout() {
-  const wide = useWideLayout().layout;
+  const { layout: wide, own } = useWideLayout();
   const [chosen, choose] = usePreference("layout_phone", SAME);
-  return { layout: phoneLayoutOf(chosen, wide), chosen, instance: phoneLayoutOf(SAME, wide), choose };
+  return {
+    layout: phoneLayoutOf(chosen, wide, own),
+    chosen,
+    instance: phoneLayoutOf(SAME, wide),
+    choose,
+    own,
+  };
 }
 /** How the home screen is arranged on this screen. */
 export function useShownLayout() {
