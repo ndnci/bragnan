@@ -76,6 +76,10 @@ pub struct AppState {
     pub usage: Arc<bragnan_manager::usage::Usage>,
     /// The subscription of a hosted instance, as last read (ADR-0148).
     pub hosting: Arc<crate::hosting::Reader>,
+    /// The weather of the places people put on their pages, as last read.
+    pub weather: Arc<crate::weather::Reader>,
+    /// The emails not read yet, as last read (`routes::mail::unread`).
+    pub unread_mail: Arc<crate::routes::mail::LastUnread>,
     /// Addresses on the instance's own domain, through Relaynest (ADR-0074).
     pub addresses: bragnan_addresses::Addresses,
     /// Where keys for the vendors' own APIs (OpenAI, Anthropic...) are tested instead: a stand-in
@@ -130,6 +134,8 @@ impl AppState {
             tunnels: bragnan_ways_out::Tunnels::from_config(&cfg),
             usage: Arc::default(),
             hosting: Arc::default(),
+            weather: Arc::default(),
+            unread_mail: Arc::default(),
             addresses: bragnan_addresses::Addresses::from_config(&cfg),
             model_stand_in: None,
             embedders: bragnan_agent::memory::Embedders::from_config(&cfg, envelope.clone()).in_the_worker(),

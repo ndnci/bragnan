@@ -140,6 +140,8 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | What a link in an answer leads to: its title, its picture and its icon, read by the server ([Answers](../guide/answers.md#previews-of-links)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_LINK_PREVIEWS` |
 | The assistant that takes care of the server a person moves in from ([Moving from another assistant](../guide/import-from-another-assistant.md#ask-bragnan-to-take-care-of-it)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_IMPORT_ASSISTANT` |
 | [Tables](../guide/tables.md) people make, and the tools of the assistant for them (`on` or `off`; `on` by default). Off, what is in them stays | `BRAGNAN_FEATURE_TABLES` |
+| [Pages](../guide/pages.md) people arrange with answers, tables, apps, notes and what their day holds, and the tools of the assistant for them (`on` or `off`; `on` by default). Off, they are kept | `BRAGNAN_FEATURE_PAGES` |
+| The weather of a city on a [page](../guide/pages.md#the-weather), read by the server at [Open-Meteo](https://open-meteo.com/), which is free without a key for what is not commercial (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_WEATHER` |
 | The assistant begins by itself the tasks people leave to it ([Tasks](../guide/tasks.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_TASKS_ALONE` |
 | The assistant proposes better automations and repairs their programs ([Automations](automations.md#automations-that-improve)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_AUTOMATION_CARE` |
 | The assistant keeps at a goal, turn after turn ([Goals](../guide/goals.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_GOALS` |

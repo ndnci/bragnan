@@ -52,6 +52,7 @@ pub mod notes;
 pub mod office;
 pub mod old_server;
 pub mod packs;
+pub mod pages;
 pub mod papers;
 pub mod phone;
 pub mod propose;
@@ -1092,6 +1093,7 @@ impl Registry {
             .chain(crate::erase::all())
             .chain(memory::all())
             .chain(tables::all())
+            .chain(pages::all())
             .chain(tasks::all())
             .chain(goals::all())
             .chain(packs::all())
@@ -1183,6 +1185,7 @@ mod tests {
                 + crate::erase::all().len()
                 + memory::all().len()
                 + tables::all().len()
+                + pages::all().len()
                 + tasks::all().len()
                 + goals::all().len()
                 + packs::all().len()

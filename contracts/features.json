@@ -345,6 +345,25 @@
       "tools": ["list_tables", "find_rows", "save_rows", "delete_rows", "change_table"]
     },
     {
+      "id": "pages",
+      "name": "Pages",
+      "about": "Pages people arrange as they like with answers, tables, apps, notes and what their day holds",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["list_pages", "change_page"]
+    },
+    {
+      "id": "weather",
+      "name": "Weather",
+      "about": "The weather of a city on a page, read at Open-Meteo, which is free for what is not commercial",
+      "group": "web",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
       "id": "tasks_alone",
       "name": "Tasks done alone",
       "about": "The assistant begins by itself the tasks people leave to it, and tells them when they can read the result",

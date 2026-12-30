@@ -50,7 +50,8 @@ function address(path: string, recording: Recording): string | null {
 
 /** The screen has what it shows: nothing in it moves any more. */
 async function settled(page: Page) {
-  await expect(page.locator('[data-guide="sphere"]')).toBeAttached();
+  // The sphere, or what is there instead of it on the pages.
+  await expect(page.locator('[data-guide="sphere"], .pages-screen')).toBeAttached();
   await page.waitForFunction(
     () => {
       const w = window as unknown as { seen?: string; same?: number };

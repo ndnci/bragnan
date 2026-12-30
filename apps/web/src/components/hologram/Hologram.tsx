@@ -141,13 +141,13 @@ function Stage({
   let open: () => void;
   if (BROWSER.has(scene) && browser.data?.open) [opens, open] = [t("open.browser"), onLive];
   else if (scene === "helpers") [opens, open] = [t("open.helpers"), () => openHelpers(runId)];
-  else if (subject) [opens, open] = [t("open.made"), () => openSubject(subject) || showDetails(true)];
+  else if (subject) [opens, open] = [t("open.made"), () => openSubject(subject) || showDetails(true, runId)];
   else if (place && place in PLACES)
     [opens, open] = [
       t("open.place", { place: menu(PLACES[place as keyof typeof PLACES]) }),
       () => openPanel(place),
     ];
-  else [opens, open] = [t("open.details"), () => showDetails(true)];
+  else [opens, open] = [t("open.details"), () => showDetails(true, runId)];
 
   return (
     <Tooltip

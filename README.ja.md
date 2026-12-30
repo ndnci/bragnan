@@ -125,54 +125,59 @@ OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、Lib
 インポートの直前に現在のデータがバックアップされ、インポートは元に戻すことができ、自動化は一時停止された状態でインポートされます。元のアーカイブは暗号化された状態で保持され、ユーザーが削除するまで残ります。
 [ガイド](docs/guide/import-from-another-assistant.md)には、各アシスタントからファイルを取得する方法と、一部のアシスタントでエクスポートされない項目について記載されています。
 
-<!-- from b994173df60e -->
+<!-- from 612d4285cdb2 -->
 ## できること
 
-- **見える記憶。** 学習した内容は、トピックやプロジェクトごとに整理され、出典も記録されます。修正、エクスポート、忘れさせることができます。プライベートモードにすると学習を停止します。
-- **常に最新の記憶。** 選択したオンラインストレージ内のフォルダで変更があったものを再読し、連絡先からあなたが名前を挙げた人物を見つけ出し、週に一度、どの記憶を統合または忘却するかを提案します。
-- **承認が必要な作業。** ボードとカレンダー付きのタスク、スケジュール、イベント、署名付きウェブフックによる自動化、メールアカウント、バージョン管理されたファイル、共有リンク、テキストとコードのエディタがあります。外部に影響を及ぼす操作（送信、削除、支出）は、あなたの判断を待ちます。
-- **目標を達成し続ける。** 達成すべき目標を伝えてください。アシスタントはターンごとに作業を進め、各ターン後に確認し、予算内で完了したか、またはあなたの助けが必要かを知らせます。
-- **自分だけのテーブル。** 求人への応募、見込み客、在庫、経費など、自由に選んだカラムをテーブル、カード、カレンダー、チャートで表示します。アシスタントと自動化がデータを入力し、集計し、同じものを二度追加することはありません。CSVやExcelファイル、NotionやAirtableのエクスポートを取り込めます。
-- **録音からノートへ。** 会議やボイスメモを添付すると、発言内容がタイムスタンプ付きで書き起こされ、その後、決定事項とタスクを含めて要約されます。
-- **ビデオ通話のノート。** Google Meet、Zoom、Teams、Jitsiの通話リンクを指定して承認すると、AIであることを名乗るゲストが参加し、聞き取ってノートを作成します。音声は保存されません。実験的機能で、初期状態ではオフです。
-- **声の区別。** 録音や通話のノートで、どの声が話しているかを示せます。これは自分のサーバーで処理されます。
-- **ノートとファイルの連携。** ノートは相互にリンクし、コメントを保持できます。また、複数の人が共有スペースの同じファイルに同時に書き込めます。
-- **自動整理されるファイル。** Bragnanが作成したものやあなたが送信したものは、ルールと習慣に従ってそれぞれ専用のフォルダに整理されます。ファイルが完全に削除される前に、その使用箇所を確認できます。
-- **銀行と健康情報（読み取り専用）。** 支出や睡眠の状態を尋ねることができます。Bragnanは支払いや送金はできません。健康データは、あなたが許可しない限り、オンラインモデルに送信されません。実験的機能で、初期状態ではオフです。
-- **再質問と比較。** 送信したメッセージを変更すると、Bragnanはその変更後の内容を元に回答し、最初のバージョンは横に保持されます。同じ質問を複数のモデルに与え、それぞれのコストとともに回答を並べて読めます。
-- **通訳者。** 共通言語を持たない二人がそれぞれの母語で話すと、Bragnanが相手の言語で書き、あるいは発話し、その内容は一切記憶しません。
-- **電話のように話す。** あなた自身のリアルタイムモデルを使用し、即座に応答し、あなたが話すと停止します。カメラや画面を見せることもできます。また、あなたが承認すれば、電話番号に発信することもできます。どちらも実験的機能で、初期状態ではオフになっています。
-- **あらゆるモデル、実際の予算。** OpenAI、Anthropic、Gemini、Mistral、DeepSeek、Grok、OpenRouterやVercel AI Gatewayなどのゲートウェイ、多数のオープンモデルホスト、OpenAI互換のサーバー、またはOllamaに対応しています。モデル間のフォールバック、設定した価格、各呼び出し前にデータベースでチェックされる支出制限があります。
-- **自分でトレーニングするモデル。** テーブルの1つに基づく小さなモデルで、まず推測より優れているかどうかを示します。あなたが修正した例から1つのタスクを学習する言語モデルがあります。シミュレーション内で歩行を学習するロボットもあります。これら3つすべてを画面から、または質問によって実行できます。
-- **または、自分のハードウェア上のモデル。** ボタン一つで、管理者がサーバー上で動作するモデル（テキスト、画像、動画、音楽、音声）をダウンロードします。各モデルは、あなたのマシンで実行可能かどうかを表示します。オプションであり、リクエストするまでは表示されません。
-- **すべてのステップが可視化。** 各リクエストは実行として記録され、そのステップはライブでストリーミングされ、アクティビティにマップまたはタイムラインとして残ります。各ステップのモデル、トークン、コストも表示されます。
-- **保管庫。** ログイン情報、APIキー、メモ、ワンタイムコードをインスタンスのキーで暗号化します。アシスタントはブローカーを介して使用し、ブローカーは秘密をアシスタントに決して見せません。
-- **サンドボックスとブラウザ。** コードはロックダウンされたコンテナ内で実行されます。ブラウザもそこで動作し、ライブビューから操作を引き継いでログインすることもできます。
-- **アプリとMCP。** レビュー済みの権限とレジストリを持つ署名済みWebAssemblyアプリ、Rust SDK、アシスタントが作成・テストするアプリ、HTTPまたはstdio上のMCPサーバーがあります。
-- **パック。** 特定の目的（自営業、学習、就職活動など）のためのスキル、自動化、接続を一度に追加。必要なものだけを取ることも、自分でパックを作成して他の人に提供することもできます。
-- **あなたのものと連携するエージェント。** あなたのアシスタントは、あなたのコンピュータ上のコーディングエージェント（Claude CodeやCodexなど）に作業を依頼し、A2Aプロトコルを話す他のエージェントに質問します。あなたのコードエディタでは、Bragnanがエージェントの一つとして動作します。初期状態ではオフです。
-- **見て使える回答。** カードに配置され、チャート、テーブル、マップ、図、スライダー、フォーム、選択肢が含まれ、ワンプレスで回答できます。部品、ロボット、シミュレーションされた動きを3Dで表示し、回転や再生が可能です。複数のことを同時に質問できます。各トピックは球体の横にカードを持ちます。
-- **自己認識。** Bragnanに何ができるか尋ねると、準備ができているもの、オフになっているもの、その入手方法を答え、その回答はアプリの画面にリンクします。管理者は質問によって設定を変更できます。
-- **作業から学習。** 難しいリクエストの後、うまくいった部分をスキルとして保持し、間違った原因となったスキルを修正します。変更は自動的に適用されるか、あなたの選択を待ちます。以前のテキストはいつでも復元できます。
-- **一度見せれば十分。** ウィンドウを共有し、作業を行い、その内容を説明すると、Bragnanがスキルを作成します。実験的機能で、初期状態ではオフです。
-- **予算内での深い調査。** ウェブや科学論文を検索し、PDFやオフィス文書を読み、ヘルパーを並行して送り、途中経過を報告します。各リクエストは独自の予算と時間を持ち、実行中に変更可能です。サイエンスキット（データ、R、CAD、化学、生物学…）は、工房にその分野のツールを提供します。
-- **ロールと自律性。** ロールは各人物が何を実行し、いくら使えるかを定義します。慎重から自由までの3つのモードで、アシスタントが許可なく実行できる範囲を設定し、すべて調整可能です。
-- **第二の目による監視。** アシスタントが許可なく行動する場合、重要な行動は事前にあなたのリクエストと照合されます。ページやメールに隠された指示は取り除かれ、キーやカード番号はあなたの許可なしに外部に出ることはなく、個人データはモデル提供サービスから隠すことができます。
-- **あなた自身のチェック。** アクションの前後に実行される、あなたの書いた短いプログラム。アシスタントに質問させたり、拒否させたり、読み取った内容の一部を隠したりできます。許可を拡大することはできません。
-- **どこにいても。** Webアプリ、電話アプリ、ブラウザ拡張機能、ターミナル用コマンドは、あなたのインスタンスに直接ペアリングされます。電話の任意のアプリから共有した内容。Telegram、WhatsApp、Signal、Slack、Teams、MatrixからIRC、XMPP、LINE、Zalo、Feishu、DingTalkまでの22のチャットアプリ。ntfy、Gotify、Pushover、またはあなたの署名付きWebhookへの通知。ブラウザまたはサーバー上の音声、およびコンピュータ上の任意のプログラムでのディクテーション。英語からアラビア語、中国語、ウクライナ語までの22言語に対応。
-- **グループとホーム画面で。** チャットアプリのグループを共有スペースに関連付けることができ、メンバーはそこでファイルやタスクについて質問できます。電話のウィジェットはBragnanに質問し、待機中の情報を表示します。
-- **運用のために設計。** ヘルスセンター、統計、Prometheusメトリクス、署名付き更新通知、暗号化バックアップ、安全な復元を備えています。
-- **自宅でも会社でも。** 自宅のサーバーにはポートを開けずにアクセス可能。チームはOpenID Connect、SAML、LDAPでサインインし、そのディレクトリがアカウントの作成と削除を行います。プログラムやブラウザはあなたの他のマシンで実行でき、各リクエストの時間とコストはLangfuseや任意のOpenTelemetryツールに送信できます。
+- **目で確かめられる記憶。** 学んだことはトピックとプロジェクトごとに、出どころとともに整理されます。修正、エクスポート、忘れさせることができ、プライベートモードでは学習を停止します。
+- **最新の状態を保つ記憶。** オンラインストレージで選んだフォルダの変更を読み直し、連絡先から指定した人物を見つけ、週に一度、統合または忘れる記憶を提案します。
+- **承認付きの作業。** ボードとカレンダー付きのタスク、スケジュール・イベント・署名付きWebhookで動く自動化、メールアカウント、バージョン付きファイル、共有リンク、テキストとコードのエディタ。外部に影響する操作（送信、削除、支出）は判断を待ちます。
+- **目標を追い続ける。** 達成すべきことを伝えると、ターンを重ねて作業し、各ターン後に確認し、完了したときや助けが必要なときに、予算内で知らせます。
+- **自分だけのテーブル。** 応募、見込み客、在庫、経費：選んだ列をテーブル、カード、カレンダー、グラフで表示。アシスタントと自動化が入力し、集計し、同じものを二重に追加しません。CSVとExcelファイル、NotionとAirtableのエクスポートを取り込めます。
+- **自分だけのページ。** 今日の予定、タスク、天気、テーブル、未読メール、カウントダウン：ホーム画面の反対側に好きなウィジェットを並べるか、ページを頼めます。回答のどの部分でもそこにピン留めできます。
+- **録音から議事録へ。** 会議やボイスメモを添付すると、発言が時刻付きで書き起こされ、要約され、決定事項とやるべきタスクが示されます。
+- **ビデオ通話の議事録。** Google Meet、Zoom、Teams、Jitsiの通話リンクを渡して承認すると、AIだと名乗るゲストが参加して聞き、議事録を作ります。音声は保存されません。実験的機能で、初期状態はオフです。
+- **声を聞き分ける。** 録音や通話の議事録で、どの声が話しているかを示せます。判定は自分のサーバーで行います。
+- **ノートとファイルを一緒に。** ノート同士がリンクし、コメントを付けられ、共有スペースの同じファイルに複数人が同時に書き込めます。
+- **自分で片付くファイル。** Bragnanが作ったものとあなたが送ったものは、ルールと習慣に従ってそれぞれ専用のフォルダに置かれます。ファイルが完全に削除される前に、どこで使われているかを確認できます。
+- **銀行と健康は読み取りのみ。** 使った金額や睡眠を尋ねられます。Bragnanは支払いや送金はできず、健康データは許可しない限りオンラインモデルに送られません。実験的機能で、初期状態はオフです。
+- **もう一度尋ねて、比べる。** 送ったメッセージを変更すると、Bragnanはそこから回答し、最初の版は横に残ります。同じ質問を複数のモデルに渡し、それぞれのコストとともに回答を並べて読めます。
+- **通訳。** 共通の言語を持たない二人がそれぞれの言語で話すと、Bragnanがもう一方の言語で書き、話し、その内容は何も記憶しません。
+- **電話のように話す。** 自分のリアルタイムモデルを使うと、すぐに答え、話し始めると止まり、カメラや画面を見せられます。通話を承認すれば、あなたに代わって番号に電話をかけることもできます。どちらも実験的機能で、初期状態はオフです。
+- **どんなモデルでも、現実的な予算。** OpenAI、Anthropic、Gemini、Mistral、DeepSeek、Grok、OpenRouterやVercel AI Gatewayなどのゲートウェイ、十数社のオープンモデルホスト、OpenAI互換の任意のサーバー、Ollamaに対応します。モデル間のフォールバック、自分で設定する価格、各呼び出し前にデータベースで確認する支出上限があります。
+- **自分で訓練するモデル。** 自分のテーブルの一つで小さなモデルを作り、推測より良いかを先に示します。修正した例から一つのタスクを学ぶ言語モデル。シミュレーションで歩き方を学ぶロボット。三つとも画面から、または頼んで作れます。
+- **自分のハードウェア上のモデルも。** 管理者はボタン一つで、サーバー上で動くモデル（テキスト、画像、動画、音楽、音声）をダウンロードできます。各モデルは自分のマシンで動かせるかを示します。任意で、頼むまで表示されません。
+- **すべてのステップが見える。** 各リクエストは一つの実行であり、そのステップはライブで流れ、アクティビティにマップまたはタイムラインとして残り、各ステップのモデル、トークン、コストを確認できます。
+- **保管庫。** ログイン情報、APIキー、ノート、ワンタイムコードをインスタンスの鍵で暗号化し、アシスタントは、アシスタントに秘密を決して見せないブローカーを通じてそれらを使います。
+- **サンドボックスとブラウザ。** コードはロックダウンされたコンテナで実行され、ブラウザもそこで動き、ライブビューから操作を引き継いでサインインできます。
+- **アプリとMCP。** レビュー済みの権限とレジストリを持つ署名付きWebAssemblyアプリ、Rust SDK、アシスタントがあなたのために書いてテストするアプリ、HTTPまたはstdio経由のMCPサーバー。
+- **パック。** 一つの目的向けのスキル、自動化、接続をまとめて追加：自営業、勉強、就職活動。必要なものだけを取るか、自分のパックを作って人に渡せます。
+- **自分のエージェントと協働するエージェント。** アシスタントはClaude CodeやCodexなど自分のコンピュータのコーディングエージェントに仕事を渡し、A2Aを話す他者のエージェントにも尋ねます。コードエディタでは、Bragnanもエージェントの一つです。初期状態はオフです。
+- **見て使える回答。** カードにレイアウトされ、グラフ、表、地図、図、そして押すだけで答えるスライダー、フォーム、選択肢を備えます。部品、ロボット、シミュレーションの動きは3Dで表示され、回して再生できます。複数のことを同時に尋ねると、各トピックのカードが球の横に並びます。
+- **自分自身を知っている。** Bragnanに何ができるか尋ねると、準備できているもの、オフのもの、有効にする方法を答え、回答はアプリの画面にリンクします。管理者は尋ねることで設定を変更できます。
+- **仕事から学ぶ。** 難しいリクエストの後、うまくいったことをスキルとして残し、誤らせたスキルを修正します。変更は自動で適用するか自分の確認を待つかを選べ、以前のテキストはどれでも戻せます。
+- **一度見せるだけ。** ウィンドウを共有し、作業をして、何をしているかを話すと、Bragnanがそれをスキルにします。実験的機能で、初期状態はオフです。
+- **予算内の深い調査。** ウェブと科学論文を検索し、PDFやOffice文書を読み、ヘルパーを並行して送り、途中経過を報告します。各リクエストには独自の予算と時間を設定でき、実行中に変更できます。サイエンスキット（データ、R、CAD、化学、生物学…）が工房に分野の道具を与えます。
+- **役割と自律性。** 役割は各人物が何をして、いくら使えるかを定め、慎重から自由までの3モードが、アシスタントが尋ねずにできる範囲を定め、すべて調整可能です。
+- **第二の目で見守る。** 尋ねずに行動する場面では、重要な操作のそれぞれが事前にリクエストと照合されます。ページやメールに隠された指示は取り除かれ、鍵やカード番号は自分の関与なしに出ていかず、個人データはモデルのサービスから隠せます。
+- **自分のチェック。** 自分の短いプログラムが操作の前後に実行されます。アシスタントに尋ねさせる、拒否させる、読んだ内容の一部を隠させることができますが、許可を増やすことは決してありません。
+- **どこにいても。** Webアプリ、スマホアプリ、ブラウザ拡張、ターミナル用コマンドをインスタンスに直接ペアリング。スマホのどのアプリからでも共有でき、Telegram、WhatsApp、Signal、Slack、Teams、MatrixからIRC、XMPP、LINE、Zalo、Feishu、DingTalkまで22のチャットアプリに対応。ntfy、Gotify、Pushover、自分の署名付きWebhookで通知。ブラウザまたはサーバーで音声、パソコンのどのプログラムでも音声入力。英語からアラビア語、中国語、ウクライナ語まで22言語。
+- **グループでもホーム画面でも。** チャットアプリのグループを共有スペースに関連付けられ、メンバーはそこでそのファイルやタスクについて尋ねられます。スマホのウィジェットからBragnanに尋ね、待っているものを表示できます。
+- **運用するために作られている。** ヘルスセンター、統計、Prometheusメトリクス、署名付き更新通知、暗号化バックアップ、安全な復元。
+- **家庭でも企業でも。** 家庭のサーバーはポートを開けずに到達できます。チームはOpenID Connect、SAML、LDAPでサインインし、ディレクトリがアカウントを作成・閉鎖します。プログラムとブラウザは自分の他のマシンで実行でき、各リクエストの時間とコストをLangfuseや任意のOpenTelemetryツールに送れます。
 
-<!-- from a643354c9529 -->
+<!-- from dd9f3c1b6203 -->
 ## スクリーンショット
 
-架空のデータを使った新しいデモ環境の実際の画面です。リリースごとに撮り直しています（ローカルでは `make screenshots`）。お使いのGitHubテーマに従って表示されます。クリックすると原寸大で開けます。
+架空のデータを使った新しいデモインスタンスの実際の画面です。各リリースごとに撮り直しています（ローカルで `make screenshots` を実行）。お使いのGitHubテーマに従って表示され、クリックするとフルサイズで開きます。
 
 <table>
   <tr>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png" alt="作業中の球体が、実行内容を投影している様子"></picture></a><p align="center"><sub><b>ホログラムで見る作業内容</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png">ダーク</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png" alt="変更できる数量と、それに連動する注文書。PDFとして保存できます"></picture></a><p align="center"><sub><b>選択に合わせて変わる書類</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png">ダーク</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png" alt="作業中の球体が、行っていることを投影している様子"></picture></a><p align="center"><sub><b>ホログラムで表す作業内容</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png">ダーク</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png" alt="変更する数量と、それに応じて変わる注文。PDFとして保存できます"></picture></a><p align="center"><sub><b>選択に応じて変わる書類</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png">ダーク</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-light.png" alt="時計、天気、日付、月、タスク、カウントダウンを表示するページ"></picture></a><p align="center"><sub><b>自分だけのページ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-dark.png">ダーク</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-light.png" alt="すべてのページを小さな画像付きのカードで表示"></picture></a><p align="center"><sub><b>すべてのページを一覧</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-dark.png">ダーク</a></sub></p></td>
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="ボード上のタスク"></picture></a><p align="center"><sub><b>タスク</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">ダーク</a></sub></p></td>
@@ -187,12 +192,12 @@ OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、Lib
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="3Dで表示する回答：太陽の周りを回る地球と月"></picture></a><p align="center"><sub><b>3Dの回答</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">ダーク</a></sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="リクエストの詳細：計画と実行内容"></picture></a><p align="center"><sub><b>リクエストの全ステップ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">ダーク</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="リクエストの詳細：計画と実行内容"></picture></a><p align="center"><sub><b>リクエストのすべてのステップ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">ダーク</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="記憶マップ"></picture></a><p align="center"><sub><b>記憶マップ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">ダーク</a></sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="アシスタントが習得したスキル"></picture></a><p align="center"><sub><b>学んだこと</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">ダーク</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="シミュレーションで歩行を学習したロボット"></picture></a><p align="center"><sub><b>学習させるモデル</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">ダーク</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="アシスタントが習得したスキル"></picture></a><p align="center"><sub><b>習得したこと</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">ダーク</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="シミュレーションで歩くことを学習したロボット"></picture></a><p align="center"><sub><b>あなたが学習させるモデル</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">ダーク</a></sub></p></td>
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="編集中のファイル"></picture></a><p align="center"><sub><b>編集するファイル</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">ダーク</a></sub></p></td>
@@ -200,20 +205,21 @@ OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、Lib
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="求人応募の表"></picture></a><p align="center"><sub><b>表</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">ダーク</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="メッセージを送るチャットアプリ"></picture></a><p align="center"><sub><b>チャットアプリから</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">ダーク</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="Bragnanにメッセージを送るチャットアプリ"></picture></a><p align="center"><sub><b>お使いのチャットアプリから</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">ダーク</a></sub></p></td>
   </tr>
 </table>
 
 ### スマートフォンで
 
-スマートフォンのブラウザでも同じBragnanを使えます。ホーム画面に追加することもできます。[iPhoneとAndroid向けのアプリ](docs/operations/mobile.md)もあります。
+スマートフォンのブラウザで使える同じBragnanです。ホーム画面に追加できます。[iPhoneとAndroid向けのアプリ](docs/operations/mobile.md)もあります。
 
 <table>
   <tr>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png" alt="スマートフォン上の球体と、その周囲のメニュー"></picture></a><p align="center"><sub><b>球体の周りのすべて</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png">ダーク</a></sub></p></td>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png" alt="スマートフォンで表示する回答と、変更できる値"></picture></a><p align="center"><sub><b>変更できる回答</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png">ダーク</a></sub></p></td>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png" alt="スマートフォンで表示する注文書。PDFとして保存できます"></picture></a><p align="center"><sub><b>書類</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png">ダーク</a></sub></p></td>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png" alt="スマートフォンでのタスク一覧"></picture></a><p align="center"><sub><b>タスク</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png">ダーク</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png" alt="スマートフォン上の球体と、その周りのメニュー"></picture></a><p align="center"><sub><b>球体の周りのすべて</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png">ダーク</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png" alt="スマートフォン上の回答と、変更できる値"></picture></a><p align="center"><sub><b>値を変更できる回答</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png">ダーク</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png" alt="スマートフォン上の注文。PDFとして保存できます"></picture></a><p align="center"><sub><b>書類</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png">ダーク</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png" alt="スマートフォン上のタスク一覧"></picture></a><p align="center"><sub><b>タスク</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png">ダーク</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-light.png" alt="スマートフォン上のウィジェットのページ"></picture></a><p align="center"><sub><b>ページ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-light.png">ライト</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-dark.png">ダーク</a></sub></p></td>
   </tr>
 </table>
 

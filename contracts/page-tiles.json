@@ -1,0 +1,236 @@
+{
+  "about": "What a page of the person can hold (ADR-0260), read by crates/pages, the web app and the phone app. `most`: how many pages a person has, and tiles a page. A page has 12 columns on a wide screen; a phone shows its tiles one under the other. `tiles`: each kind, how large it is when it is added (`w` columns, `h` rows) and at least; `once`: one per page is enough, a second one is refused. `starts`: what a new page can begin with, its symbol, and each tile where it goes, [left, top, width, height].",
+  "columns": 12,
+  "most": { "pages": 100, "tiles": 40 },
+  "tiles": [
+    {
+      "id": "answer",
+      "w": 6,
+      "h": 6,
+      "least": [3, 2],
+      "once": false
+    },
+    {
+      "id": "note",
+      "w": 4,
+      "h": 4,
+      "least": [2, 2],
+      "once": false
+    },
+    {
+      "id": "table",
+      "w": 6,
+      "h": 6,
+      "least": [4, 3],
+      "once": false
+    },
+    {
+      "id": "app",
+      "w": 6,
+      "h": 7,
+      "least": [4, 3],
+      "once": false
+    },
+    {
+      "id": "agenda",
+      "w": 4,
+      "h": 6,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "tasks",
+      "w": 4,
+      "h": 6,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "inbox",
+      "w": 4,
+      "h": 5,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "automations",
+      "w": 4,
+      "h": 5,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "clock",
+      "w": 3,
+      "h": 3,
+      "least": [2, 2],
+      "once": false
+    },
+    {
+      "id": "ask",
+      "w": 6,
+      "h": 9,
+      "least": [4, 6],
+      "once": true
+    },
+    {
+      "id": "requests",
+      "w": 4,
+      "h": 5,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "files",
+      "w": 4,
+      "h": 5,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "mail",
+      "w": 4,
+      "h": 6,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "reminders",
+      "w": 4,
+      "h": 4,
+      "least": [3, 2],
+      "once": true
+    },
+    {
+      "id": "birthdays",
+      "w": 3,
+      "h": 4,
+      "least": [3, 2],
+      "once": true
+    },
+    {
+      "id": "goals",
+      "w": 4,
+      "h": 4,
+      "least": [3, 2],
+      "once": true
+    },
+    {
+      "id": "month",
+      "w": 4,
+      "h": 6,
+      "least": [3, 5],
+      "once": true
+    },
+    {
+      "id": "weather",
+      "w": 4,
+      "h": 4,
+      "least": [3, 3],
+      "once": false
+    },
+    {
+      "id": "links",
+      "w": 4,
+      "h": 4,
+      "least": [2, 2],
+      "once": false
+    },
+    {
+      "id": "countdown",
+      "w": 3,
+      "h": 3,
+      "least": [2, 2],
+      "once": false
+    },
+    {
+      "id": "timer",
+      "w": 3,
+      "h": 3,
+      "least": [2, 3],
+      "once": false
+    },
+    {
+      "id": "image",
+      "w": 4,
+      "h": 5,
+      "least": [2, 2],
+      "once": false
+    },
+    {
+      "id": "spending",
+      "w": 4,
+      "h": 4,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "health",
+      "w": 4,
+      "h": 4,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "bank",
+      "w": 4,
+      "h": 4,
+      "least": [3, 3],
+      "once": true
+    }
+  ],
+  "starts": [
+    {
+      "id": "blank",
+      "tiles": []
+    },
+    {
+      "id": "day",
+      "icon": "coffee",
+      "tiles": [
+        {
+          "kind": "ask",
+          "at": [0, 0, 8, 7]
+        },
+        {
+          "kind": "clock",
+          "at": [8, 0, 4, 3]
+        },
+        {
+          "kind": "inbox",
+          "at": [8, 3, 4, 4]
+        },
+        {
+          "kind": "agenda",
+          "at": [0, 7, 6, 6]
+        },
+        {
+          "kind": "tasks",
+          "at": [6, 7, 6, 6]
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "icon": "briefcase",
+      "tiles": [
+        {
+          "kind": "tasks",
+          "at": [0, 0, 5, 8]
+        },
+        {
+          "kind": "note",
+          "at": [5, 0, 4, 4]
+        },
+        {
+          "kind": "inbox",
+          "at": [5, 4, 4, 4]
+        },
+        {
+          "kind": "automations",
+          "at": [9, 0, 3, 8]
+        }
+      ]
+    }
+  ]
+}
