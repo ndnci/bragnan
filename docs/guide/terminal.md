@@ -51,6 +51,7 @@ The computer then has a session of its own. You see it in **Devices**, where you
 | `/think quick`, `/think deep` | answer the next message at once, or think about it longer |
 | `/check` | the answer to the next message is [checked](answers.md#check-before-answering) against what you asked before you get it |
 | `/urgent` | the next message goes first; your other requests go on by themselves after it |
+| `/plain` | the next message goes without [what your requests usually start with](usual-options.md) |
 | `/budget 2 30` | the most the next request may spend and, if you want, how many minutes it may work |
 | `/stop` | stop the last request |
 | `/sources` | the pages the last answer comes from |

@@ -74,6 +74,7 @@ import { BriefSettings } from "./BriefSettings";
 import { LearningSettings } from "./LearningSettings";
 import { CorrectionsSettings } from "./CorrectionsSettings";
 import { GoOnAloneSettings } from "./GoOnAloneSettings";
+import { UsualSettings } from "./UsualSettings";
 import { SortFilesSettings } from "./SortFilesSettings";
 import { TasksAloneSettings } from "./TasksAloneSettings";
 import { TogetherSettings } from "./TogetherSettings";
@@ -495,6 +496,7 @@ function Agent() {
     <div className="flex flex-col gap-4">
       <GuideAndSetup />
       <TopicsFiling />
+      <UsualSettings />
       <TasksAloneSettings />
       <GoOnAloneSettings />
       <AdviceSettings />

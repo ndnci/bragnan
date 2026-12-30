@@ -267,6 +267,10 @@
       "name": "Mövzu ilə davam edin",
       "about": "Sorğularınızı açır ki, onlardan birini yenidən davam etdirəsiniz."
     },
+    "plain": {
+      "name": "Adi seçimlərim olmadan",
+      "about": "Bu mesaj sorğularınızın adətən başladığı heç nə ilə gəlmir."
+    },
     "budget": {
       "about": "Bu sorğunun xərcləyə biləcəyi maksimum məbləğ və nə qədər işləyə biləcəyi."
     },
@@ -3760,6 +3764,26 @@
     "times": "{count, plural, one {Sorğu başına 1 dəfə} other {Sorğu başına # dəfəyə qədər}}",
     "capped": "Administrator ən çox {count, plural, one {1 dəfə} other {# dəfə}} icazə verir.",
     "forbidden": "Administrator qərar verdi ki, sorğu həmişə limitdə gözləyir."
+  },
+  "usual": {
+    "title": "Hər sorğunun başladığı şey",
+    "about": "Hər dəfə işarələyəcəyinizi bir dəfə seçin. Mesaj qutusu göndərməzdən əvvəl onu göstərir və bir mesaj üçün onu çıxara bilərsiniz. Söhbət tətbiqləri, e-poçtla əmrlər və terminal da buna əməl edir.",
+    "thinking": "Düşünmə",
+    "research": "Dərin araşdırma",
+    "check": "Cavab verməzdən əvvəl yoxlayın",
+    "limits": "Büdcə və vaxt",
+    "noLimits": "Öz limitləri yoxdur: instansın limitləri tətbiq olunur.",
+    "change": "Dəyişdir",
+    "changeLimits": "Hər sorğunun büdcəsini və vaxtını dəyişdir",
+    "limitsTitle": "Hər sorğunun büdcəsi və vaxtı",
+    "limitsHelp": "Hər yeni sorğunun nə qədər xərcləyə və nə qədər işləyə biləcəyi. O, limitlərdən hər hansı birinə çatanda tapdıqları ilə dayanır və siz ona daha çox verə bilərsiniz. O, heç vaxt rolunuzun və instansiyanın limitlərini aşmır.",
+    "researchCost": "Hətta kiçik bir sual belə uzun bir axtarışa çevrilir: hər cavab daha çox vaxt aparır və daha baha başa gəlir. Aşağıdakı büdcə və vaxt onu məhdudlaşdıra bilər.",
+    "keep": "Növbəti sorğular üçün saxla",
+    "keepHint": "Hər yeni sorğu bu seçimlərlə başlayır, siz onları dəyişənə qədər.",
+    "keepResearchHint": "Hər yeni sorğu dərin araşdırmaya çevrilir, daha yavaş və daha bahalıdır, siz onu dəyişənə qədər.",
+    "keepNone": "Heç bir seçim olmadan başla",
+    "keepNoneHint": "Növbəti sorğulara artıq standart olaraq heç nə verilmir.",
+    "kept": "Növbəti sorğular üçün saxlanıldı"
   },
   "automationCare": {
     "title": "Yaxşılaşdıran avtomatlaşdırmalar",

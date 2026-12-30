@@ -267,6 +267,10 @@
       "name": "Jatka aihetta",
       "about": "Avaa pyyntösi, jotta voit ottaa yhden niistä uudelleen käsittelyyn."
     },
+    "plain": {
+      "name": "Ilman tavallisia valintojani",
+      "about": "Tämä viesti ei sisällä mitään siitä, millä pyyntösi yleensä alkavat."
+    },
     "budget": {
       "about": "Enimmäismäärä, jonka tämä pyyntö voi käyttää, ja kuinka kauan se voi toimia."
     },
@@ -3760,6 +3764,26 @@
     "times": "{count, plural, one {Kerran pyyntöä kohden} other {Enintään # kertaa pyyntöä kohden}}",
     "capped": "Ylläpitäjä sallii {count, plural, one {sen kerran} other {# kertaa}} enintään.",
     "forbidden": "Ylläpitäjä päätti, että pyyntö odottaa aina rajalla."
+  },
+  "usual": {
+    "title": "Millä jokainen pyyntö alkaa",
+    "about": "Valitse kerran, mitkä valitsisit joka kerta. Viestikenttä näyttää ne ennen lähettämistä, ja voit poistaa ne yhden viestin ajaksi. Myös chat-sovellukset, sähköpostitse annettavat komennot ja pääte noudattavat tätä.",
+    "thinking": "Ajattelu",
+    "research": "Syvä tutkimus",
+    "check": "Tarkista ennen vastaamista",
+    "limits": "Budjetti ja aika",
+    "noLimits": "Ei omia rajoja: instanssin rajat ovat voimassa.",
+    "change": "Muuta",
+    "changeLimits": "Muuta jokaisen pyynnön budjettia ja aikaa",
+    "limitsTitle": "Jokaisen pyynnön budjetti ja aika",
+    "limitsHelp": "Mitä kukin uusi pyyntö voi käyttää ja kuinka kauan se voi työskennellä. Se pysähtyy kummalla tahansa rajalla sen kanssa, mitä se on löytänyt, ja voit antaa sille lisää. Se ei koskaan ylitä roolisi ja instanssin rajoja.",
+    "researchCost": "Pienestäkin kysymyksestä tulee pitkä haku: jokainen vastaus kestää paljon kauemmin ja maksaa paljon enemmän. Alla oleva budjetti ja aika voivat hillitä sitä.",
+    "keep": "Säilytä seuraaville",
+    "keepHint": "Jokainen uusi pyyntö alkaa näillä valinnoilla, kunnes muutat niitä.",
+    "keepResearchHint": "Jokaisesta uudesta pyynnöstä tulee syvä tutkimus, paljon hitaampi ja kalliimpi, kunnes muutat sitä.",
+    "keepNone": "Aloita ilman valintaa",
+    "keepNoneHint": "Seuraaville pyynnöille ei enää anneta mitään oletuksena.",
+    "kept": "Säilytetty seuraaville pyynnöille"
   },
   "automationCare": {
     "title": "Automaatiot, jotka paranevat",

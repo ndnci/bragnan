@@ -80,6 +80,17 @@ pub struct Preferences {
     pub second_opinion: String,
     /// Bragnan proposes what they could have chosen: thinking longer, other models, letting a request go first (ADR-0230).
     pub advice: bool,
+    /// What every new request is given unless they choose otherwise for it (ADR-0269): how much it thinks, one of
+    /// [`USUAL_THINKING`].
+    pub usual_thinking: String,
+    /// It is a deep research.
+    pub usual_research: bool,
+    /// It checks its answer before it gives it.
+    pub usual_check: bool,
+    /// The most it may cost, in millionths of the currency of the instance; 0 for no limit of its own.
+    pub usual_budget_micros: i64,
+    /// How long it may work, in minutes; 0 for no limit of its own.
+    pub usual_minutes: i32,
     /// Personal data is taken out of what is sent to every model that is not on their own network (ADR-0197).
     pub hide_personal: bool,
     /// What is hidden besides what is recognized by itself, whatever its capitals.
@@ -159,6 +170,13 @@ pub const MEMORY_DAILY: [i32; 8] = [0, 2, 5, 10, 20, 50, 100, 500];
 /// Where the assistant acts without asking, everywhere, or nowhere (ADR-0195).
 pub const SECOND_OPINION: [&str; 3] = ["free", "always", "never"];
 
+/// As the model does by itself, less, or more (ADR-0170).
+pub const USUAL_THINKING: [&str; 3] = ["auto", "quick", "deep"];
+
+/// The most one request may be given: money in millionths of the currency, time in minutes (ADR-0098).
+pub const MOST_BUDGET_MICROS: i64 = 1_000_000_000_000;
+pub const MOST_MINUTES: i32 = 10_080;
+
 /// An hour, six, a day, three days, a week, a month, three months, for good.
 pub const CARD_HOURS: [i32; 8] = [1, 6, 24, 72, 168, 720, 2160, 0];
 
@@ -201,6 +219,11 @@ impl Default for Preferences {
             memory_daily: 0,
             second_opinion: SECOND_OPINION[0].into(),
             advice: true,
+            usual_thinking: USUAL_THINKING[0].into(),
+            usual_research: false,
+            usual_check: false,
+            usual_budget_micros: 0,
+            usual_minutes: 0,
             hide_personal: false,
             hidden_words: Vec::new(),
             health_online: false,
@@ -302,6 +325,16 @@ pub struct PreferencesUpdate {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub advice: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub usual_thinking: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub usual_research: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub usual_check: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub usual_budget_micros: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub usual_minutes: Option<i32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub hide_personal: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hidden_words: Option<Vec<String>>,
@@ -390,6 +423,25 @@ impl PreferencesUpdate {
             .is_some_and(|how| !SECOND_OPINION.contains(&how))
         {
             return Err(Error::field("second_opinion", "invalid"));
+        }
+        if self
+            .usual_thinking
+            .as_deref()
+            .is_some_and(|how| !USUAL_THINKING.contains(&how))
+        {
+            return Err(Error::field("usual_thinking", "invalid"));
+        }
+        if self
+            .usual_budget_micros
+            .is_some_and(|b| !(0..=MOST_BUDGET_MICROS).contains(&b))
+        {
+            return Err(Error::field("usual_budget_micros", "out_of_range"));
+        }
+        if self
+            .usual_minutes
+            .is_some_and(|m| !(0..=MOST_MINUTES).contains(&m))
+        {
+            return Err(Error::field("usual_minutes", "out_of_range"));
         }
         if let Some(words) = &self.hidden_words {
             check_words(words).map_err(|code| Error::field("hidden_words", code))?;

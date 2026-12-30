@@ -1140,6 +1140,14 @@
       "wordsAbout": "In your own words. They apply to every request of this topic, after those you gave for everything. What you ask in a message comes first.",
       "example": "Answer in English, in short sentences. Prices are always without tax."
     },
+    "usual": {
+      "keep": "Keep for the next ones",
+      "keepHint": "Every new request starts with these options, until you change them.",
+      "keepResearchHint": "Every new request becomes a deep research, much slower and more expensive, until you change it.",
+      "keepNone": "Start with no option",
+      "keepNoneHint": "The next requests are given nothing by default any more.",
+      "kept": "Kept for the next requests"
+    },
     "commands": {
       "label": "Commands",
       "new": {
@@ -1149,6 +1157,10 @@
       "topic": {
         "name": "Go on with a topic",
         "about": "Opens your requests, to take one of them up again."
+      },
+      "plain": {
+        "name": "Without my usual options",
+        "about": "This message goes with nothing of what your requests usually start with."
       },
       "budget": {
         "about": "The most this request may spend, and how long it may work."
@@ -4106,6 +4118,14 @@
       "wordsAbout": "Avec vos propres mots. Elles s’appliquent à chaque demande de ce sujet, après celles que vous avez données pour tout. Ce que vous demandez dans un message passe en premier.",
       "example": "Répondez en anglais, en phrases courtes. Les prix sont toujours hors taxes."
     },
+    "usual": {
+      "keep": "Conserver pour les prochaines",
+      "keepHint": "Chaque nouvelle demande commence avec ces options, jusqu’à ce que vous les modifiiez.",
+      "keepResearchHint": "Chaque nouvelle demande devient une recherche approfondie, beaucoup plus lente et plus coûteuse, jusqu’à ce que vous la modifiiez.",
+      "keepNone": "Commencer sans option",
+      "keepNoneHint": "Les prochaines demandes ne reçoivent plus rien par défaut.",
+      "kept": "Conservé pour les prochaines demandes"
+    },
     "commands": {
       "label": "Commandes",
       "new": {
@@ -4115,6 +4135,10 @@
       "topic": {
         "name": "Reprendre un sujet",
         "about": "Ouvre vos demandes, pour en reprendre une."
+      },
+      "plain": {
+        "name": "Sans mes options habituelles",
+        "about": "Ce message n’est accompagné d’aucune des options qui précèdent habituellement vos demandes."
       },
       "budget": {
         "about": "Le maximum que cette demande peut dépenser, et combien de temps elle peut fonctionner."
@@ -7072,6 +7096,14 @@
       "wordsAbout": "Con tus propias palabras. Se aplican a cada solicitud de este tema, después de las que diste para todo. Lo que pides en un mensaje va primero.",
       "example": "Responde en inglés, en frases cortas. Los precios siempre van sin impuestos."
     },
+    "usual": {
+      "keep": "Mantener para las siguientes",
+      "keepHint": "Cada nueva solicitud empieza con estas opciones, hasta que las cambies.",
+      "keepResearchHint": "Cada nueva solicitud se convierte en una investigación profunda, mucho más lenta y costosa, hasta que la cambies.",
+      "keepNone": "Empezar sin ninguna opción",
+      "keepNoneHint": "Las próximas solicitudes ya no reciben nada por defecto.",
+      "kept": "Mantenido para las próximas solicitudes"
+    },
     "commands": {
       "label": "Comandos",
       "new": {
@@ -7081,6 +7113,10 @@
       "topic": {
         "name": "Continuar con un tema",
         "about": "Abre tus solicitudes para retomar una de ellas."
+      },
+      "plain": {
+        "name": "Sin mis opciones habituales",
+        "about": "Este mensaje va sin nada de lo que tus solicitudes suelen llevar al principio."
       },
       "budget": {
         "about": "Lo máximo que puede gastar esta solicitud y cuánto tiempo puede trabajar."
@@ -10038,6 +10074,14 @@
       "wordsAbout": "Con parole tue. Si applicano a ogni richiesta di questo argomento, dopo quelle che hai dato per tutto. Ciò che chiedi in un messaggio viene prima.",
       "example": "Rispondi in inglese, con frasi brevi. I prezzi sono sempre senza tasse."
     },
+    "usual": {
+      "keep": "Mantieni per le prossime",
+      "keepHint": "Ogni nuova richiesta inizia con queste opzioni, finché non le modifichi.",
+      "keepResearchHint": "Ogni nuova richiesta diventa una ricerca approfondita, molto più lenta e costosa, finché non la modifichi.",
+      "keepNone": "Inizia senza opzioni",
+      "keepNoneHint": "Le prossime richieste non ricevono più nulla per impostazione predefinita.",
+      "kept": "Mantenute per le prossime richieste"
+    },
     "commands": {
       "label": "Comandi",
       "new": {
@@ -10047,6 +10091,10 @@
       "topic": {
         "name": "Continua un argomento",
         "about": "Apre le tue richieste, per riprenderne una."
+      },
+      "plain": {
+        "name": "Senza le mie solite opzioni",
+        "about": "Questo messaggio non include nulla di ciò con cui iniziano di solito le tue richieste."
       },
       "budget": {
         "about": "Il massimo che questa richiesta può spendere e quanto a lungo può lavorare."
@@ -13004,6 +13052,14 @@
       "wordsAbout": "In deinen eigenen Worten. Sie gelten für jede Anfrage dieses Themas, nach denen, die du für alles angegeben hast. Was du in einer Nachricht fragst, kommt zuerst.",
       "example": "Antworte auf Englisch, in kurzen Sätzen. Preise sind immer ohne Steuer."
     },
+    "usual": {
+      "keep": "Für die nächsten behalten",
+      "keepHint": "Jede neue Anfrage beginnt mit diesen Optionen, bis du sie änderst.",
+      "keepResearchHint": "Jede neue Anfrage wird zu einer Tiefenrecherche, viel langsamer und teurer, bis du das änderst.",
+      "keepNone": "Ohne Option beginnen",
+      "keepNoneHint": "Die nächsten Anfragen erhalten standardmäßig nichts mehr.",
+      "kept": "Für die nächsten Anfragen behalten"
+    },
     "commands": {
       "label": "Befehle",
       "new": {
@@ -13013,6 +13069,10 @@
       "topic": {
         "name": "Ein Thema fortsetzen",
         "about": "Öffnet deine Anfragen, um eine davon wieder aufzunehmen."
+      },
+      "plain": {
+        "name": "Ohne meine üblichen Optionen",
+        "about": "Diese Nachricht enthält nichts von dem, womit deine Anfragen normalerweise beginnen."
       },
       "budget": {
         "about": "Der Höchstbetrag, den diese Anfrage ausgeben darf, und wie lange sie arbeiten darf."
@@ -15970,6 +16030,14 @@
       "wordsAbout": "In je eigen woorden. Ze gelden voor elk verzoek van dit onderwerp, na die je voor alles hebt gegeven. Wat je in een bericht vraagt, gaat voor.",
       "example": "Antwoord in het Engels, in korte zinnen. Prijzen zijn altijd zonder btw."
     },
+    "usual": {
+      "keep": "Bewaren voor de volgende",
+      "keepHint": "Elk nieuw verzoek begint met deze opties, totdat je ze wijzigt.",
+      "keepResearchHint": "Elk nieuw verzoek wordt een diepgaand onderzoek, veel langzamer en duurder, totdat je het wijzigt.",
+      "keepNone": "Beginnen zonder optie",
+      "keepNoneHint": "De volgende verzoeken krijgen standaard niets meer mee.",
+      "kept": "Bewaard voor de volgende verzoeken"
+    },
     "commands": {
       "label": "Opdrachten",
       "new": {
@@ -15979,6 +16047,10 @@
       "topic": {
         "name": "Doorgaan met een onderwerp",
         "about": "Opent je verzoeken om er een opnieuw op te pakken."
+      },
+      "plain": {
+        "name": "Zonder mijn gebruikelijke opties",
+        "about": "Dit bericht bevat geen van de opties waarmee je verzoeken gewoonlijk beginnen."
       },
       "budget": {
         "about": "Het maximumbedrag dat dit verzoek mag uitgeven, en hoe lang het mag werken."
@@ -18936,6 +19008,14 @@
       "wordsAbout": "Pelas suas palavras. Aplicam-se a todos os pedidos deste tópico, depois das que deu para tudo. O que pede numa mensagem vem primeiro.",
       "example": "Responder em inglês, em frases curtas. Os preços são sempre sem imposto."
     },
+    "usual": {
+      "keep": "Manter para os próximos",
+      "keepHint": "Todos os novos pedidos começam com estas opções, até que as altere.",
+      "keepResearchHint": "Cada novo pedido torna-se uma pesquisa aprofundada, muito mais lenta e dispendiosa, até que a altere.",
+      "keepNone": "Começar sem opção",
+      "keepNoneHint": "Os próximos pedidos já não recebem nada por defeito.",
+      "kept": "Mantido para os próximos pedidos"
+    },
     "commands": {
       "label": "Comandos",
       "new": {
@@ -18945,6 +19025,10 @@
       "topic": {
         "name": "Continuar um tópico",
         "about": "Abre os seus pedidos, para retomar um deles."
+      },
+      "plain": {
+        "name": "Sem as minhas opções habituais",
+        "about": "Esta mensagem não leva nada daquilo com que os seus pedidos costumam começar."
       },
       "budget": {
         "about": "O máximo que este pedido pode gastar e quanto tempo pode trabalhar."
@@ -21902,6 +21986,14 @@
       "wordsAbout": "Med egna ord. De gäller för varje förfrågan i detta ämne, efter dem du gav för allt. Det du ber om i ett meddelande kommer först.",
       "example": "Svara på engelska, i korta meningar. Priser är alltid utan skatt."
     },
+    "usual": {
+      "keep": "Behåll för de nästa",
+      "keepHint": "Varje ny förfrågan börjar med dessa alternativ, tills du ändrar dem.",
+      "keepResearchHint": "Varje ny förfrågan blir en djupgående forskning, mycket långsammare och dyrare, tills du ändrar den.",
+      "keepNone": "Börja utan alternativ",
+      "keepNoneHint": "De nästa förfrågningarna får inget som standard längre.",
+      "kept": "Behålls för de nästa förfrågningarna"
+    },
     "commands": {
       "label": "Kommandon",
       "new": {
@@ -21911,6 +22003,10 @@
       "topic": {
         "name": "Fortsätt med ett ämne",
         "about": "Öppnar dina förfrågningar så att du kan ta upp en av dem igen."
+      },
+      "plain": {
+        "name": "Utan mina vanliga alternativ",
+        "about": "Det här meddelandet har inget av det som dina förfrågningar vanligtvis börjar med."
       },
       "budget": {
         "about": "Det högsta belopp denna förfrågan får kosta, och hur länge den får arbeta."
@@ -24868,6 +24964,14 @@
       "wordsAbout": "Med dine egne ord. De gælder for hver anmodning i dette emne, efter dem, du har givet for alt. Det, du beder om i en besked, kommer først.",
       "example": "Svar på engelsk i korte sætninger. Priser er altid uden moms."
     },
+    "usual": {
+      "keep": "Behold til de næste",
+      "keepHint": "Hver ny anmodning starter med disse valgmuligheder, indtil du ændrer dem.",
+      "keepResearchHint": "Hver ny anmodning bliver en dybdegående research, meget langsommere og dyrere, indtil du ændrer det.",
+      "keepNone": "Start uden valgmuligheder",
+      "keepNoneHint": "De næste anmodninger får ikke længere noget som standard.",
+      "kept": "Beholdt til de næste anmodninger"
+    },
     "commands": {
       "label": "Kommandoer",
       "new": {
@@ -24877,6 +24981,10 @@
       "topic": {
         "name": "Fortsæt med et emne",
         "about": "Åbner dine anmodninger, så du kan tage en af dem op igen."
+      },
+      "plain": {
+        "name": "Uden mine sædvanlige valgmuligheder",
+        "about": "Denne besked kommer uden noget af det, dine anmodninger normalt starter med."
       },
       "budget": {
         "about": "Det maksimale, denne anmodning må bruge, og hvor længe den må arbejde."
@@ -27834,6 +27942,14 @@
       "wordsAbout": "Med egne ord. De gjelder for hver forespørsel i dette emnet, etter dem du ga for alt. Det du ber om i en melding, kommer først.",
       "example": "Svar på engelsk, i korte setninger. Priser er alltid uten skatt."
     },
+    "usual": {
+      "keep": "Behold for de neste",
+      "keepHint": "Hver ny forespørsel starter med disse valgene, til du endrer dem.",
+      "keepResearchHint": "Hver ny forespørsel blir en dyp research, mye tregere og dyrere, til du endrer det.",
+      "keepNone": "Start uten noe valg",
+      "keepNoneHint": "De neste forespørslene får ikke lenger noe som standard.",
+      "kept": "Beholdt for de neste forespørslene"
+    },
     "commands": {
       "label": "Kommandoer",
       "new": {
@@ -27843,6 +27959,10 @@
       "topic": {
         "name": "Fortsett med et emne",
         "about": "Åpner forespørslene dine, for å ta opp en av dem igjen."
+      },
+      "plain": {
+        "name": "Uten mine vanlige valg",
+        "about": "Denne meldingen følger ikke med noe av det forespørslene dine vanligvis starter med."
       },
       "budget": {
         "about": "Det meste denne forespørselen kan bruke, og hvor lenge den kan jobbe."
@@ -30800,6 +30920,14 @@
       "wordsAbout": "Omin sanoin. Ne koskevat jokaista tämän aiheen pyyntöä kaikkea varten antamiesi ohjeiden jälkeen. Viestissä pyytämäsi tulee ensin.",
       "example": "Vastaa englanniksi lyhyin lausein. Hinnat ovat aina ilman veroa."
     },
+    "usual": {
+      "keep": "Säilytä seuraaville",
+      "keepHint": "Jokainen uusi pyyntö alkaa näillä valinnoilla, kunnes muutat niitä.",
+      "keepResearchHint": "Jokaisesta uudesta pyynnöstä tulee syvä tutkimus, paljon hitaampi ja kalliimpi, kunnes muutat sitä.",
+      "keepNone": "Aloita ilman valintaa",
+      "keepNoneHint": "Seuraaville pyynnöille ei enää anneta mitään oletuksena.",
+      "kept": "Säilytetty seuraaville pyynnöille"
+    },
     "commands": {
       "label": "Komennot",
       "new": {
@@ -30809,6 +30937,10 @@
       "topic": {
         "name": "Jatka aihetta",
         "about": "Avaa pyyntösi, jotta voit ottaa yhden niistä uudelleen käsittelyyn."
+      },
+      "plain": {
+        "name": "Ilman tavallisia valintojani",
+        "about": "Tämä viesti ei sisällä mitään siitä, millä pyyntösi yleensä alkavat."
       },
       "budget": {
         "about": "Enimmäismäärä, jonka tämä pyyntö voi käyttää, ja kuinka kauan se voi toimia."
@@ -33766,6 +33898,14 @@
       "wordsAbout": "用您自己的话。它们适用于此主题的每个请求，位于您为所有内容给出的指令之后。您在消息中提出的要求优先。",
       "example": "用英语回答，句子简短。价格始终不含税。"
     },
+    "usual": {
+      "keep": "保留给后续请求",
+      "keepHint": "每个新请求都会以这些选项开头，直到您更改它们。",
+      "keepResearchHint": "每个新请求都会变成深度研究，速度慢得多且费用更高，直到您更改此设置。",
+      "keepNone": "不启用任何选项",
+      "keepNoneHint": "后续请求不再默认附带任何内容。",
+      "kept": "已为后续请求保留"
+    },
     "commands": {
       "label": "命令",
       "new": {
@@ -33775,6 +33915,10 @@
       "topic": {
         "name": "继续话题",
         "about": "打开你的请求列表，以便重新选择其中一个继续。"
+      },
+      "plain": {
+        "name": "不使用我的常规选项",
+        "about": "此消息不附带您请求通常作为开头的任何内容。"
       },
       "budget": {
         "about": "此请求最多可花费的金额，以及最长可运行的时间。"
@@ -36732,6 +36876,14 @@
       "wordsAbout": "自分の言葉で。このトピックのすべてのリクエストに適用され、全体に与えた指示の後に続きます。メッセージで尋ねたことが優先されます。",
       "example": "英語で短い文で回答してください。価格は常に税抜きです。"
     },
+    "usual": {
+      "keep": "次のリクエスト用に保持する",
+      "keepHint": "変更するまで、新しいリクエストはすべてこれらのオプションで始まります。",
+      "keepResearchHint": "変更するまで、新しいリクエストはすべてディープリサーチになり、ずっと遅くなり、費用も大幅に高くなります。",
+      "keepNone": "オプションなしで開始",
+      "keepNoneHint": "次のリクエストには、デフォルトで何も付かなくなります。",
+      "kept": "次のリクエスト用に保持済み"
+    },
     "commands": {
       "label": "コマンド",
       "new": {
@@ -36741,6 +36893,10 @@
       "topic": {
         "name": "トピックを続けます",
         "about": "リクエストを開き、そのうちの1つを再開します。"
+      },
+      "plain": {
+        "name": "通常のオプションなし",
+        "about": "このメッセージには、リクエストに通常付く内容が何も含まれません。"
       },
       "budget": {
         "about": "このリクエストで使える最大量と、作業できる最長時間です。"
@@ -39698,6 +39854,14 @@
       "wordsAbout": "직접 작성하세요. 모든 것에 대해 지정한 지침 다음으로 이 주제의 모든 요청에 적용됩니다. 메시지에서 요청한 내용이 우선합니다.",
       "example": "영어로 짧은 문장으로 답변하세요. 가격은 항상 세금 별도입니다."
     },
+    "usual": {
+      "keep": "다음 요청에도 유지",
+      "keepHint": "변경할 때까지 모든 새 요청이 이 옵션으로 시작합니다.",
+      "keepResearchHint": "변경할 때까지 모든 새 요청이 훨씬 느리고 비용이 많이 드는 심층 리서치가 됩니다.",
+      "keepNone": "옵션 없이 시작",
+      "keepNoneHint": "이제 다음 요청에는 기본적으로 아무것도 주어지지 않습니다.",
+      "kept": "다음 요청에도 유지됨"
+    },
     "commands": {
       "label": "명령어",
       "new": {
@@ -39707,6 +39871,10 @@
       "topic": {
         "name": "주제 이어가기",
         "about": "요청 목록을 열어 그중 하나를 다시 이어갑니다."
+      },
+      "plain": {
+        "name": "평소 옵션 없이",
+        "about": "이 메시지에는 요청이 보통 시작하는 항목이 하나도 포함되지 않습니다."
       },
       "budget": {
         "about": "이 요청이 사용할 수 있는 최대 비용과 작업할 수 있는 최대 시간입니다."
@@ -42664,6 +42832,14 @@
       "wordsAbout": "بكلماتك الخاصة. تنطبق على كل طلب في هذا الموضوع، بعد تلك التي أعطيتها لكل شيء. ما تطلبه في رسالة يأتي أولًا.",
       "example": "أجب بالإنجليزية، بجمل قصيرة. الأسعار دائمًا بدون ضريبة."
     },
+    "usual": {
+      "keep": "الاحتفاظ بها للطلبات التالية",
+      "keepHint": "يبدأ كل طلب جديد بهذه الخيارات، حتى تغيّرها.",
+      "keepResearchHint": "يصبح كل طلب جديد بحثًا معمّقًا، أبطأ وأكثر تكلفة بكثير، حتى تغيّره.",
+      "keepNone": "البدء بدون أي خيار",
+      "keepNoneHint": "لم تعد الطلبات التالية تحصل على أي شيء افتراضيًا.",
+      "kept": "تم الاحتفاظ بها للطلبات التالية"
+    },
     "commands": {
       "label": "الأوامر",
       "new": {
@@ -42673,6 +42849,10 @@
       "topic": {
         "name": "المتابعة في موضوع",
         "about": "يفتح طلباتك لاستئناف أحدها."
+      },
+      "plain": {
+        "name": "بدون خياراتي المعتادة",
+        "about": "هذه الرسالة لا ترافق أي شيء تبدأ به طلباتك عادةً."
       },
       "budget": {
         "about": "أقصى ما قد ينفقه هذا الطلب، وكم من الوقت قد يعمل."
@@ -45630,6 +45810,14 @@
       "wordsAbout": "अपने शब्दों में। ये इस विषय के हर अनुरोध पर लागू होते हैं, उनके बाद जो आपने सब कुछ के लिए दिए हैं। संदेश में आप जो पूछते हैं वह पहले आता है।",
       "example": "अंग्रेज़ी में, छोटे वाक्यों में उत्तर दें। कीमतें हमेशा कर के बिना होती हैं।"
     },
+    "usual": {
+      "keep": "अगले अनुरोधों के लिए रखें",
+      "keepHint": "हर नया अनुरोध इन विकल्पों के साथ शुरू होता है, जब तक आप उन्हें बदल नहीं देते।",
+      "keepResearchHint": "हर नया अनुरोध गहन शोध बन जाता है, जो बहुत धीमा और अधिक महँगा है, जब तक आप इसे बदल नहीं देते।",
+      "keepNone": "बिना किसी विकल्प के शुरू करें",
+      "keepNoneHint": "अब अगले अनुरोधों को डिफ़ॉल्ट रूप से कुछ भी नहीं दिया जाता।",
+      "kept": "अगले अनुरोधों के लिए रखा गया"
+    },
     "commands": {
       "label": "कमांड",
       "new": {
@@ -45639,6 +45827,10 @@
       "topic": {
         "name": "किसी विषय को जारी रखें",
         "about": "आपके अनुरोध खोलता है, ताकि आप उनमें से किसी एक को फिर से शुरू कर सकें।"
+      },
+      "plain": {
+        "name": "मेरे सामान्य विकल्पों के बिना",
+        "about": "यह संदेश उन चीज़ों में से किसी के साथ नहीं आता जिनसे आपके अनुरोध आम तौर पर शुरू होते हैं।"
       },
       "budget": {
         "about": "यह अनुरोध अधिकतम कितना खर्च कर सकता है, और कितनी देर तक काम कर सकता है।"
@@ -48596,6 +48788,14 @@
       "wordsAbout": "Öz sözlərinizlə. Onlar bu mövzunun hər sorğusuna, hər şey üçün verdiyiniz təlimatlardan sonra tətbiq olunur. Mesajda soruşduğunuz şey birinci gəlir.",
       "example": "İngilis dilində, qısa cümlələrlə cavab ver. Qiymətlər həmişə vergisizdir."
     },
+    "usual": {
+      "keep": "Növbəti sorğular üçün saxla",
+      "keepHint": "Hər yeni sorğu bu seçimlərlə başlayır, siz onları dəyişənə qədər.",
+      "keepResearchHint": "Hər yeni sorğu dərin araşdırmaya çevrilir, daha yavaş və daha bahalıdır, siz onu dəyişənə qədər.",
+      "keepNone": "Heç bir seçim olmadan başla",
+      "keepNoneHint": "Növbəti sorğulara artıq standart olaraq heç nə verilmir.",
+      "kept": "Növbəti sorğular üçün saxlanıldı"
+    },
     "commands": {
       "label": "Əmrlər",
       "new": {
@@ -48605,6 +48805,10 @@
       "topic": {
         "name": "Mövzu ilə davam edin",
         "about": "Sorğularınızı açır ki, onlardan birini yenidən davam etdirəsiniz."
+      },
+      "plain": {
+        "name": "Adi seçimlərim olmadan",
+        "about": "Bu mesaj sorğularınızın adətən başladığı heç nə ilə gəlmir."
       },
       "budget": {
         "about": "Bu sorğunun xərcləyə biləcəyi maksimum məbləğ və nə qədər işləyə biləcəyi."
@@ -51562,6 +51766,14 @@
       "wordsAbout": "Ձեր իսկ բառերով։ Դրանք կիրառվում են այս թեմայի յուրաքանչյուր հարցման համար՝ ամեն ինչի համար տրվածներից հետո։ Հաղորդագրության մեջ ձեր հարցումն առաջինն է։",
       "example": "Պատասխանեք անգլերենով, կարճ նախադասություններով։ Գները միշտ առանց հարկի։"
     },
+    "usual": {
+      "keep": "Պահել հաջորդների համար",
+      "keepHint": "Յուրաքանչյուր նոր հարցում սկսվում է այս ընտրանքներով, մինչև դուք փոխեք դրանք։",
+      "keepResearchHint": "Յուրաքանչյուր նոր հարցում դառնում է խորը հետազոտություն՝ շատ ավելի դանդաղ և թանկ, մինչև դուք փոխեք այն։",
+      "keepNone": "Սկսել առանց ընտրանքի",
+      "keepNoneHint": "Հաջորդ հարցումներին այլևս ոչինչ չի տրվում լռելյայն։",
+      "kept": "Պահված է հաջորդ հարցումների համար"
+    },
     "commands": {
       "label": "Հրամաններ",
       "new": {
@@ -51571,6 +51783,10 @@
       "topic": {
         "name": "Շարունակել թեման",
         "about": "Բացում է ձեր հարցումները՝ դրանցից մեկը վերսկսելու համար։"
+      },
+      "plain": {
+        "name": "Առանց իմ սովորական ընտրանքների",
+        "about": "Այս հաղորդագրությունը չի ուղեկցվում ձեր հարցումների սովորական սկզբնամասի ոչ մի մասով։"
       },
       "budget": {
         "about": "Առավելագույնը, ինչ այս հարցումը կարող է ծախսել, և որքան ժամանակ կարող է աշխատել։"
@@ -54528,6 +54744,14 @@
       "wordsAbout": "თქვენივე სიტყვებით. ისინი ვრცელდება ამ თემის ყველა მოთხოვნაზე, ყველაფრისთვის მოცემული თქვენი ინსტრუქციების შემდეგ. შეტყობინებაში ნათქვამი უპირველესია.",
       "example": "უპასუხე ინგლისურად, მოკლე წინადადებებით. ფასები ყოველთვის გადასახადის გარეშეა."
     },
+    "usual": {
+      "keep": "შემდგომებისთვის შენახვა",
+      "keepHint": "ყველა ახალი მოთხოვნა ამ პარამეტრებით იწყება, სანამ მათ არ შეცვლით.",
+      "keepResearchHint": "ყველა ახალი მოთხოვნა ღრმა კვლევად იქცევა, რაც გაცილებით ნელი და ძვირია, სანამ ამას არ შეცვლით.",
+      "keepNone": "პარამეტრის გარეშე დაწყება",
+      "keepNoneHint": "შემდგომ მოთხოვნებს ნაგულისხმევად აღარაფერი ეძლევა.",
+      "kept": "შემდგომი მოთხოვნებისთვის შენახულია"
+    },
     "commands": {
       "label": "ბრძანებები",
       "new": {
@@ -54537,6 +54761,10 @@
       "topic": {
         "name": "თემის გაგრძელება",
         "about": "ხსნის თქვენს მოთხოვნებს, რომ ერთი მათგანი კვლავ გააგრძელოთ."
+      },
+      "plain": {
+        "name": "ჩემი ჩვეული პარამეტრების გარეშე",
+        "about": "ეს შეტყობინება არ მოყვება იმას, რითაც თქვენი მოთხოვნები ჩვეულებრივ იწყება."
       },
       "budget": {
         "about": "მაქსიმუმი, რისი დახარჯვაც ამ მოთხოვნას შეუძლია, და რამდენ ხანს შეიძლება იმუშაოს."
@@ -57494,6 +57722,14 @@
       "wordsAbout": "Kendi kelimelerinizle. Bu konunun her isteğine, her şey için verdiğiniz talimatlardan sonra uygulanır. Bir mesajda sorduğunuz şey önce gelir.",
       "example": "İngilizce, kısa cümlelerle yanıtlayın. Fiyatlar her zaman vergisizdir."
     },
+    "usual": {
+      "keep": "Sonrakiler için sakla",
+      "keepHint": "Siz değiştirene kadar her yeni istek bu seçeneklerle başlar.",
+      "keepResearchHint": "Siz değiştirene kadar her yeni istek, çok daha yavaş ve pahalı olan bir derin araştırmaya dönüşür.",
+      "keepNone": "Seçeneksiz başla",
+      "keepNoneHint": "Sonraki isteklere artık varsayılan olarak hiçbir şey verilmez.",
+      "kept": "Sonraki istekler için saklandı"
+    },
     "commands": {
       "label": "Komutlar",
       "new": {
@@ -57503,6 +57739,10 @@
       "topic": {
         "name": "Bir konuya devam edin",
         "about": "İsteklerinizi açar, birini yeniden ele almanız için."
+      },
+      "plain": {
+        "name": "Her zamanki seçeneklerim olmadan",
+        "about": "Bu mesaj, isteklerinizin genellikle başladığı şeylerin hiçbirini içermez."
       },
       "budget": {
         "about": "Bu isteğin harcayabileceği en fazla miktar ve ne kadar süre çalışabileceği."
@@ -60460,6 +60700,14 @@
       "wordsAbout": "Своими словами. Они применяются к каждому запросу этой темы после тех, что вы задали для всего. То, что вы просите в сообщении, важнее.",
       "example": "Отвечайте по-английски, короткими предложениями. Цены всегда без налога."
     },
+    "usual": {
+      "keep": "Сохранить для следующих",
+      "keepHint": "Каждый новый запрос начинается с этих опций, пока вы их не измените.",
+      "keepResearchHint": "Каждый новый запрос становится глубоким исследованием, гораздо более медленным и дорогим, пока вы это не измените.",
+      "keepNone": "Начинать без опций",
+      "keepNoneHint": "Следующим запросам больше ничего не задаётся по умолчанию.",
+      "kept": "Сохранено для следующих запросов"
+    },
     "commands": {
       "label": "Команды",
       "new": {
@@ -60469,6 +60717,10 @@
       "topic": {
         "name": "Продолжить тему",
         "about": "Открывает ваши запросы, чтобы выбрать один из них и продолжить."
+      },
+      "plain": {
+        "name": "Без моих обычных опций",
+        "about": "Это сообщение отправляется без того, с чего обычно начинаются ваши запросы."
       },
       "budget": {
         "about": "Максимум, который может потратить этот запрос, и как долго он может работать."
@@ -63426,6 +63678,14 @@
       "wordsAbout": "Своїми словами. Вони застосовуються до кожного запиту цієї теми після тих, що ви дали для всього. Те, що ви просите в повідомленні, має пріоритет.",
       "example": "Відповідайте англійською, короткими реченнями. Ціни завжди без податку."
     },
+    "usual": {
+      "keep": "Зберегти для наступних",
+      "keepHint": "Кожен новий запит починається з цих параметрів, доки ви їх не зміните.",
+      "keepResearchHint": "Кожен новий запит стає глибоким дослідженням, набагато повільнішим і дорожчим, доки ви це не зміните.",
+      "keepNone": "Починати без параметрів",
+      "keepNoneHint": "Наступні запити більше не отримують нічого за замовчуванням.",
+      "kept": "Збережено для наступних запитів"
+    },
     "commands": {
       "label": "Команди",
       "new": {
@@ -63435,6 +63695,10 @@
       "topic": {
         "name": "Продовжити тему",
         "about": "Відкриває ваші запити, щоб знову взятися за один із них."
+      },
+      "plain": {
+        "name": "Без моїх звичних параметрів",
+        "about": "Це повідомлення надсилається без того, з чого зазвичай починаються ваші запити."
       },
       "budget": {
         "about": "Максимум, який може витратити цей запит, і як довго він може працювати."

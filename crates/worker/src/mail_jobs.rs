@@ -52,17 +52,16 @@ impl Handler for Commands {
                         "(Request sent by email from {}.)\n\n{}",
                         accepted.sender, accepted.request
                     );
-                    match runs::start(
-                        &db,
-                        scope,
-                        StartRun {
-                            text,
-                            new_topic: true,
-                            ..Default::default()
-                        },
-                    )
-                    .await
-                    {
+                    let input = StartRun {
+                        text,
+                        new_topic: true,
+                        ..Default::default()
+                    };
+                    let started = match bragnan_agent::usual::given(&db, scope, input).await {
+                        Ok(input) => runs::start(&db, scope, input).await,
+                        Err(e) => Err(e),
+                    };
+                    match started {
                         Ok((run, _)) => {
                             if let Err(e) = inbound::attach_run(&db, scope, accepted.id, run.id).await {
                                 tracing::warn!(error = %e, "could not link the email command to its run");

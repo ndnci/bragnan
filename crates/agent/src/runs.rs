@@ -166,8 +166,8 @@ pub fn is_limit(reason: &str) -> bool {
 }
 
 /// The most a person can give one request: a million units of the instance currency, and a week.
-pub const MAX_BUDGET_MICROS: i64 = 1_000_000_000_000;
-pub const MAX_MINUTES: i32 = 10_080;
+pub const MAX_BUDGET_MICROS: i64 = bragnan_identity::preferences::MOST_BUDGET_MICROS;
+pub const MAX_MINUTES: i32 = bragnan_identity::preferences::MOST_MINUTES;
 
 const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_message_id, status::text AS status, cancel_requested, model,
      tokens_in, tokens_out, cost_micros, error_code, error_message, last_seq, parent_run_id, depth, pause_requested,
