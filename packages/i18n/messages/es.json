@@ -254,6 +254,37 @@
     "budget": "Presupuesto de esta solicitud…",
     "budgetTitle": "Presupuesto de esta solicitud"
   },
+  "commands": {
+    "label": "Comandos",
+    "tip": "/ para comandos",
+    "keys": "Flechas para elegir, Intro para usarlo, Escape para escribirlo tal cual",
+    "found": "{count, plural, =0 {Ningún comando} one {# comando} other {# comandos}}",
+    "new": {
+      "name": "Nuevo tema",
+      "about": "El siguiente mensaje inicia un nuevo tema, aparte de lo que hay en pantalla."
+    },
+    "topic": {
+      "name": "Continuar con un tema",
+      "about": "Abre tus solicitudes para retomar una de ellas."
+    },
+    "budget": {
+      "about": "Lo máximo que puede gastar esta solicitud y cuánto tiempo puede trabajar."
+    },
+    "model": {
+      "about": "Qué modelo responde a este mensaje, o a todos ellos."
+    },
+    "attach": {
+      "about": "Archivos que acompañan al mensaje."
+    },
+    "stop": {
+      "name": "Detener la solicitud",
+      "about": "La solicitud en pantalla se detiene. Lo que ya ha hecho se conserva."
+    },
+    "help": {
+      "name": "Todos los comandos",
+      "about": "Muestra todo lo que se puede escribir después de la barra."
+    }
+  },
   "panel": {
     "unavailableTitle": "Aún no disponible en esta versión",
     "unavailableBody": "Este módulo forma parte de Bragnan y se está implementando. Nada aquí es simulado.",

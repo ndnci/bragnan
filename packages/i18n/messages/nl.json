@@ -254,6 +254,37 @@
     "budget": "Budget van dit verzoek…",
     "budgetTitle": "Budget van dit verzoek"
   },
+  "commands": {
+    "label": "Opdrachten",
+    "tip": "/ voor opdrachten",
+    "keys": "Pijltjes om te kiezen, Enter om het te gebruiken, Escape om het letterlijk te schrijven",
+    "found": "{count, plural, =0 {Geen opdracht} one {# opdracht} other {# opdrachten}}",
+    "new": {
+      "name": "Nieuw onderwerp",
+      "about": "Het volgende bericht start een nieuw onderwerp, los van wat op het scherm staat."
+    },
+    "topic": {
+      "name": "Doorgaan met een onderwerp",
+      "about": "Opent je verzoeken om er een opnieuw op te pakken."
+    },
+    "budget": {
+      "about": "Het maximumbedrag dat dit verzoek mag uitgeven, en hoe lang het mag werken."
+    },
+    "model": {
+      "about": "Welk model dit bericht beantwoordt, of alle berichten."
+    },
+    "attach": {
+      "about": "Bestanden die met het bericht meegaan."
+    },
+    "stop": {
+      "name": "Het verzoek stoppen",
+      "about": "Het verzoek op het scherm stopt. Wat het al heeft gedaan blijft."
+    },
+    "help": {
+      "name": "Alle opdrachten",
+      "about": "Toont alles wat na de schuine streep geschreven kan worden."
+    }
+  },
   "panel": {
     "unavailableTitle": "Nog niet beschikbaar in deze versie",
     "unavailableBody": "Deze module maakt deel uit van Bragnan en wordt geïmplementeerd. Er wordt niets gesimuleerd.",

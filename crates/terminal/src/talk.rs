@@ -29,6 +29,10 @@ pub struct With {
     pub urgent: bool,
     /// The next answer is gone over before it is given.
     pub check: bool,
+    /// The most the next request may spend, in the currency of the instance.
+    pub budget: Option<f64>,
+    /// How long the next request may work, in minutes.
+    pub minutes: Option<i32>,
     pub model: Option<String>,
     /// The conversation started with it is private.
     pub private: Option<Private>,
@@ -190,6 +194,7 @@ pub async fn say(
         "thinking": with.think.map(Think::said), "urgent": with.urgent, "check": with.check,
         "conversation_id": conversation, "private": with.private.map(Private::said),
         "introduction": with.introduction, "edits": with.edits,
+        "budget_micros": with.budget.map(micros), "time_limit_min": with.minutes,
     });
     if let Some(said) = &with.topic {
         body["context_id"] = topic(client, said).await?.0.into();
@@ -210,6 +215,27 @@ pub async fn say(
         text(run, "id").to_owned(),
         text(run, "conversation_id").to_owned(),
     ))
+}
+
+/// An amount as the API counts it: in millionths.
+#[allow(clippy::cast_possible_truncation)] // An amount of money, far from the limits of the type.
+fn micros(amount: f64) -> i64 {
+    (amount * 1e6).round() as i64
+}
+
+/// An amount of money above zero, with a point or a comma.
+pub fn amount(said: &str) -> Result<f64, String> {
+    let read = said.replace(',', ".").parse::<f64>().ok();
+    read.filter(|a| a.is_finite() && *a > 0.0)
+        .ok_or_else(|| "an amount above zero, as 2 or 0.50".to_owned())
+}
+
+/// `2`, or `2 30`: an amount, and minutes.
+fn budget(said: &str) -> Option<(f64, Option<i32>)> {
+    let mut parts = said.split_whitespace();
+    let amount = amount(parts.next()?).ok()?;
+    let minutes = parts.next().map(str::parse::<i32>).transpose().ok()?;
+    (minutes.is_none_or(|m| m > 0) && parts.next().is_none()).then_some((amount, minutes))
 }
 
 /// The person's language, for what the server's words say in an answer.
@@ -491,6 +517,7 @@ const HELP: &str = "\
 /think <how>    quick: the next message is answered at once; deep: it is thought about longer, and costs more
 /urgent         the next message cannot wait: your other requests stop, and go on by themselves after it
 /check          the next answer is checked against what you asked, and corrected, before you get it
+/budget <amount> [minutes]  the most the next request may spend, and how long it may work
 /stop           stop the last request
 /sources        the pages the last answer comes from
 /open [screen]  open the app, or one of its screens
@@ -683,6 +710,17 @@ impl Chat {
                     Think::Deep => "The next message is thought about longer, when the model allows it.",
                 });
             }
+            "budget" => {
+                let (amount, minutes) = budget(rest)
+                    .context("say how much: /budget 2, or /budget 2 30 for 30 minutes at most")?;
+                (self.with.budget, self.with.minutes) = (Some(amount), minutes);
+                said(&match minutes {
+                    Some(m) => {
+                        format!("The next request spends {amount} at most, and works {m} minutes at most.")
+                    }
+                    None => format!("The next request spends {amount} at most."),
+                });
+            }
             "stop" => {
                 let id = self.last.as_deref().context("nothing was asked here yet")?;
                 client
@@ -713,6 +751,7 @@ impl Chat {
         self.with.files.clear();
         (self.with.new, self.with.deep, self.with.introduction) = (false, false, false);
         (self.with.think, self.with.urgent, self.with.check) = (None, false, false);
+        (self.with.budget, self.with.minutes) = (None, None);
         let look = Look {
             ink,
             locale: &self.locale,
@@ -836,6 +875,7 @@ pub async fn chat(client: &mut Client, store: &Store, with: With, ink: Ink) -> R
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
     use super::*;
 
     #[test]
@@ -848,6 +888,36 @@ mod tests {
         assert!(told("think").contains("/think deep") && told("research").contains("/deep"));
         assert!(told("compare").contains("requests compare"));
         assert!(told("automate").contains("a day and an hour"));
+    }
+
+    /// The same words do the same thing in every message box: contracts/commands.json has them all.
+    #[test]
+    fn the_orders_are_those_of_the_contract() {
+        let contract: Value = serde_json::from_str(include_str!("../../../contracts/commands.json")).unwrap();
+        let known: std::collections::BTreeSet<&str> = contract["commands"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|c| c["where"].as_array().unwrap().contains(&json!("terminal")))
+            .map(|c| c["name"].as_str().unwrap())
+            .collect();
+        // `/help` is what shows this list.
+        let told = HELP
+            .lines()
+            .filter_map(|l| l.strip_prefix('/')?.split_whitespace().next())
+            .chain(["help"])
+            .collect();
+        assert_eq!(known, told);
+    }
+
+    #[test]
+    fn a_budget_is_an_amount_and_minutes() {
+        assert_eq!(budget("2"), Some((2.0, None)));
+        assert_eq!(budget("0,5 30"), Some((0.5, Some(30))));
+        for wrong in ["", "a lot", "-1", "0", "2 0", "2 30 1", "inf"] {
+            assert_eq!(budget(wrong), None, "{wrong}");
+        }
+        assert_eq!(micros(0.5), 500_000);
     }
 
     #[test]

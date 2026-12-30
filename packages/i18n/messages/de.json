@@ -254,6 +254,37 @@
     "budget": "Budget dieser Anfrage…",
     "budgetTitle": "Budget dieser Anfrage"
   },
+  "commands": {
+    "label": "Befehle",
+    "tip": "/ für Befehle",
+    "keys": "Pfeiltasten zum Auswählen, Eingabetaste zum Verwenden, Escape zum unveränderten Schreiben",
+    "found": "{count, plural, =0 {Kein Befehl} one {# Befehl} other {# Befehle}}",
+    "new": {
+      "name": "Neues Thema",
+      "about": "Die nächste Nachricht beginnt ein neues Thema, unabhängig von dem, was auf dem Bildschirm steht."
+    },
+    "topic": {
+      "name": "Ein Thema fortsetzen",
+      "about": "Öffnet deine Anfragen, um eine davon wieder aufzunehmen."
+    },
+    "budget": {
+      "about": "Der Höchstbetrag, den diese Anfrage ausgeben darf, und wie lange sie arbeiten darf."
+    },
+    "model": {
+      "about": "Welches Modell diese Nachricht beantwortet oder alle Nachrichten."
+    },
+    "attach": {
+      "about": "Dateien, die mit der Nachricht gesendet werden."
+    },
+    "stop": {
+      "name": "Anfrage stoppen",
+      "about": "Die Anfrage auf dem Bildschirm wird gestoppt. Was sie bereits erledigt hat, bleibt erhalten."
+    },
+    "help": {
+      "name": "Alle Befehle",
+      "about": "Zeigt alles an, was nach dem Schrägstrich geschrieben werden kann."
+    }
+  },
   "panel": {
     "unavailableTitle": "In dieser Version noch nicht verfügbar",
     "unavailableBody": "Dieses Modul gehört zu Bragnan und wird gerade umgesetzt. Hier wird nichts simuliert.",

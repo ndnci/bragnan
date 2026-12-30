@@ -254,6 +254,37 @@
     "budget": "Budget for denne anmodning…",
     "budgetTitle": "Budget for denne anmodning"
   },
+  "commands": {
+    "label": "Kommandoer",
+    "tip": "/ for kommandoer",
+    "keys": "Piletaster for at vælge, Enter for at bruge den, Escape for at skrive den som den er",
+    "found": "{count, plural, =0 {Ingen kommando} one {# kommando} other {# kommandoer}}",
+    "new": {
+      "name": "Nyt emne",
+      "about": "Den næste besked starter et nyt emne, adskilt fra det, der er på skærmen."
+    },
+    "topic": {
+      "name": "Fortsæt med et emne",
+      "about": "Åbner dine anmodninger, så du kan tage en af dem op igen."
+    },
+    "budget": {
+      "about": "Det maksimale, denne anmodning må bruge, og hvor længe den må arbejde."
+    },
+    "model": {
+      "about": "Hvilken model der svarer på denne besked, eller på alle."
+    },
+    "attach": {
+      "about": "Filer, der følger med beskeden."
+    },
+    "stop": {
+      "name": "Stop anmodningen",
+      "about": "Anmodningen på skærmen stopper. Det, den allerede har gjort, bevares."
+    },
+    "help": {
+      "name": "Alle kommandoer",
+      "about": "Viser alt, der kan skrives efter skråstregen."
+    }
+  },
   "panel": {
     "unavailableTitle": "Ikke tilgængelig i denne version endnu",
     "unavailableBody": "Dette modul er en del af Bragnan og er under implementering. Intet her er simuleret.",

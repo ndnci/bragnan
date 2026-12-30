@@ -254,6 +254,37 @@
     "budget": "Bu isteğin bütçesi…",
     "budgetTitle": "Bu isteğin bütçesi"
   },
+  "commands": {
+    "label": "Komutlar",
+    "tip": "Komutlar için /",
+    "keys": "Seçmek için oklar, kullanmak için Enter, olduğu gibi yazmak için Escape",
+    "found": "{count, plural, =0 {Komut yok} one {# komut} other {# komut}}",
+    "new": {
+      "name": "Yeni konu",
+      "about": "Sonraki mesaj, ekrandakinden bağımsız olarak yeni bir konu başlatır."
+    },
+    "topic": {
+      "name": "Bir konuya devam edin",
+      "about": "İsteklerinizi açar, birini yeniden ele almanız için."
+    },
+    "budget": {
+      "about": "Bu isteğin harcayabileceği en fazla miktar ve ne kadar süre çalışabileceği."
+    },
+    "model": {
+      "about": "Bu mesajı ya da tüm mesajları hangi modelin yanıtlayacağı."
+    },
+    "attach": {
+      "about": "Mesajla birlikte giden dosyalar."
+    },
+    "stop": {
+      "name": "İsteği durdurun",
+      "about": "Ekrandaki istek durur. Şimdiye kadar yaptıkları kalır."
+    },
+    "help": {
+      "name": "Tüm komutlar",
+      "about": "Eğik çizgiden sonra yazılabilecek her şeyi gösterir."
+    }
+  },
   "panel": {
     "unavailableTitle": "Bu yapıda henüz mevcut değil",
     "unavailableBody": "Bu modül Bragnan'ın bir parçasıdır ve uygulanmaktadır. Burada hiçbir şey simüle edilmemiştir.",

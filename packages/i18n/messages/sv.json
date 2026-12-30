@@ -254,6 +254,37 @@
     "budget": "Budget för denna förfrågan…",
     "budgetTitle": "Budget för denna förfrågan"
   },
+  "commands": {
+    "label": "Kommandon",
+    "tip": "/ för kommandon",
+    "keys": "Piltangenter för att välja, Enter för att använda det, Escape för att skriva det som det är",
+    "found": "{count, plural, =0 {Inget kommando} one {# kommando} other {# kommandon}}",
+    "new": {
+      "name": "Nytt ämne",
+      "about": "Nästa meddelande startar ett nytt ämne, skilt från det som visas på skärmen."
+    },
+    "topic": {
+      "name": "Fortsätt med ett ämne",
+      "about": "Öppnar dina förfrågningar så att du kan ta upp en av dem igen."
+    },
+    "budget": {
+      "about": "Det högsta belopp denna förfrågan får kosta, och hur länge den får arbeta."
+    },
+    "model": {
+      "about": "Vilken modell som svarar på detta meddelande, eller på alla meddelanden."
+    },
+    "attach": {
+      "about": "Filer som följer med meddelandet."
+    },
+    "stop": {
+      "name": "Stoppa förfrågan",
+      "about": "Förfrågan på skärmen stoppas. Det den redan har gjort finns kvar."
+    },
+    "help": {
+      "name": "Alla kommandon",
+      "about": "Visar allt som kan skrivas efter snedstrecket."
+    }
+  },
   "panel": {
     "unavailableTitle": "Inte tillgänglig i denna version än",
     "unavailableBody": "Denna modul är en del av Bragnan och håller på att implementeras. Ingenting här är simulerat.",

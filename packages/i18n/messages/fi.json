@@ -254,6 +254,37 @@
     "budget": "Tämän pyynnön budjetti…",
     "budgetTitle": "Tämän pyynnön budjetti"
   },
+  "commands": {
+    "label": "Komennot",
+    "tip": "/ komentoja varten",
+    "keys": "Valitse nuolilla, vahvista Enterillä, kirjoita sellaisenaan Esc-näppäimellä",
+    "found": "{count, plural, =0 {Ei komentoa} one {# komento} other {# komentoa}}",
+    "new": {
+      "name": "Uusi aihe",
+      "about": "Seuraava viesti aloittaa uuden aiheen, erillään siitä, mitä näytöllä on."
+    },
+    "topic": {
+      "name": "Jatka aihetta",
+      "about": "Avaa pyyntösi, jotta voit ottaa yhden niistä uudelleen käsittelyyn."
+    },
+    "budget": {
+      "about": "Enimmäismäärä, jonka tämä pyyntö voi käyttää, ja kuinka kauan se voi toimia."
+    },
+    "model": {
+      "about": "Mikä malli vastaa tähän viestiin tai kaikkiin viesteihin."
+    },
+    "attach": {
+      "about": "Viestin mukana menevät tiedostot."
+    },
+    "stop": {
+      "name": "Pysäytä pyyntö",
+      "about": "Näytöllä oleva pyyntö pysähtyy. Se, mitä se on jo tehnyt, säilyy."
+    },
+    "help": {
+      "name": "Kaikki komennot",
+      "about": "Näyttää kaiken, mitä vinoviivan jälkeen voi kirjoittaa."
+    }
+  },
   "panel": {
     "unavailableTitle": "Ei vielä saatavilla tässä versiossa",
     "unavailableBody": "Tämä moduuli on osa Bragnania ja sitä toteutetaan. Täällä ei ole simuloitua toimintoa.",

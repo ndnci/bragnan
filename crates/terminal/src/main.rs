@@ -83,6 +83,12 @@ struct WithArgs {
     /// It checks its answer against what you asked, and corrects it, before it gives it (longer, and it costs more)
     #[arg(long)]
     check: bool,
+    /// The most it may spend, in the currency of your Bragnan
+    #[arg(long, value_name = "AMOUNT", value_parser = talk::amount)]
+    budget: Option<f64>,
+    /// How long it may work, in minutes
+    #[arg(long, value_name = "MINUTES", value_parser = clap::value_parser!(i32).range(1..))]
+    minutes: Option<i32>,
     /// The model that answers
     #[arg(long, short = 'm')]
     model: Option<String>,
@@ -1093,6 +1099,8 @@ fn with(args: WithArgs) -> talk::With {
         think: args.think,
         urgent: args.urgent,
         check: args.check,
+        budget: args.budget,
+        minutes: args.minutes,
         model: args.model,
         private: args.private,
         introduction: false,

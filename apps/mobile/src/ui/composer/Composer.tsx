@@ -19,6 +19,7 @@ import {
   withReferences,
   type DraftItem,
 } from "@bragnan/client/draft";
+import { matching, taken } from "@bragnan/client/commands";
 import type { Opened } from "@/board";
 import { forget, pickFiles, pickPhotos, scanPages, takePicture, textFile, type PhoneFile } from "@/attach";
 import { stopSpeaking, useSpeaking } from "@/speaker";
@@ -29,6 +30,7 @@ import { Note, Notice } from "../kit";
 import { usePrivateTime, WAYS, type Private } from "../PrivateTalk";
 import { mix, useTheme } from "../theme";
 import { Attachments } from "./Attachments";
+import { Commands, useCommands, type Command } from "./Commands";
 import { MessageChips } from "./Chips";
 import { unchanged, type Change, type Message } from "./message";
 import { More, type Pane } from "./More";
@@ -64,9 +66,10 @@ export function Composer({
   onChange: Change;
   onSend: () => void;
   onStop: () => void;
-  /** The other ways to send; nothing while a message is changed. `apart`: there is a conversation to leave. */
+  /** The other ways to send; nothing while a message is changed. `apart`: there is a conversation to leave; `begin`: it
+   *  starts there, and sends nothing of what is written. */
   apart: boolean;
-  onAlone?: (way: OtherWay) => void;
+  onAlone?: (way: OtherWay, begin?: boolean) => void;
   /** A request is on screen and works: what is written adds to it. */
   busy: boolean;
   /** It waits for the person: what is written answers it, and what waits is not done. */
@@ -123,8 +126,26 @@ export function Composer({
       setNote(e instanceof Error ? e.message : String(e));
     }
   };
+  const commands = useCommands({
+    message,
+    onChange,
+    apart,
+    working: busy,
+    onAlone: onAlone && ((way) => onAlone(way, true)),
+    onPane: setPane,
+    onRecent: () => setRecent(true),
+    onStop,
+  });
+  const pick = (command: Command, rest = "") => {
+    if (command.off) return;
+    onChange((m) => ({ ...m, text: rest }));
+    command.run();
+  };
   const write = (value: string) => {
     setNote(null);
+    // A space after a command uses it, and what follows is the message.
+    const said = taken(value, commands);
+    if (said && !said.command.off) return pick(said.command, said.rest);
     // Typing over the assistant stops it.
     if (speaking) stopSpeaking();
     const pasted = pastedBetween(text, value);
@@ -168,6 +189,7 @@ export function Composer({
   const same = unchanged(message);
   const talking = voice.phase !== "idle";
   const wrong = problem ?? error;
+  const fitting = talking || sending ? [] : matching(text, commands);
   const said = wrong ?? voice.note ?? note ?? told;
 
   return (
@@ -176,6 +198,7 @@ export function Composer({
       collapsable={false}
       style={[styles.box, { backgroundColor: theme.surface, borderColor: theme.line }]}
     >
+      {fitting.length > 0 && <Commands commands={fitting} onPick={pick} />}
       <MessageChips message={message} onChange={onChange} onOpen={setPane} />
       {draft.items.length > 0 && (
         <Attachments

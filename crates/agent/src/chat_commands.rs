@@ -904,7 +904,23 @@ pub async fn choose_model(db: &Db, link: &Link, rest: &str) -> Result<Outgoing, 
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
     use super::*;
+
+    /// The same words do the same thing in every message box: contracts/commands.json has them all.
+    #[test]
+    fn the_commands_are_those_of_the_contract() {
+        let contract: serde_json::Value =
+            serde_json::from_str(include_str!("../../../contracts/commands.json")).unwrap();
+        let known: std::collections::BTreeSet<&str> = contract["commands"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|c| c["where"].as_array().unwrap().iter().any(|w| w == "chat"))
+            .map(|c| c["name"].as_str().unwrap())
+            .collect();
+        assert_eq!(known, ALL.iter().map(|c| c.name()).collect());
+    }
 
     #[test]
     fn a_command_is_read_with_its_sign_or_alone() {

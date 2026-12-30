@@ -1,0 +1,132 @@
+{
+  "about": "What can be written after a slash at the beginning of a message, and where: in the message box of the web app and of the phone app, in `bragnan chat`, and in the chat apps. The same word does the same thing everywhere, and is the same in every language. `with`: the words that can follow it and change what it does. `alone`: false when it means nothing without one of them. The order is the one of the list on screen. Compared with the code by packages/client/src/commands.test.ts, crates/terminal/src/talk.rs and crates/agent/src/chat_commands.rs.",
+  "commands": [
+    {
+      "name": "new",
+      "where": ["web", "phone", "terminal", "chat"]
+    },
+    {
+      "name": "topic",
+      "where": ["web", "phone", "terminal"]
+    },
+    {
+      "name": "private",
+      "with": ["blank"],
+      "where": ["web", "phone", "terminal"]
+    },
+    {
+      "name": "deep",
+      "where": ["web", "phone", "terminal"]
+    },
+    {
+      "name": "think",
+      "alone": false,
+      "with": ["deep", "quick"],
+      "where": ["web", "phone", "terminal"]
+    },
+    {
+      "name": "check",
+      "where": ["web", "phone", "terminal"]
+    },
+    {
+      "name": "urgent",
+      "where": ["web", "phone", "terminal"]
+    },
+    {
+      "name": "budget",
+      "where": ["web", "phone", "terminal"]
+    },
+    {
+      "name": "model",
+      "where": ["web", "phone", "terminal", "chat"]
+    },
+    {
+      "name": "attach",
+      "where": ["web", "phone", "terminal"]
+    },
+    {
+      "name": "talk",
+      "where": ["web"]
+    },
+    {
+      "name": "interpreter",
+      "where": ["web", "phone"]
+    },
+    {
+      "name": "stop",
+      "where": ["web", "phone", "terminal", "chat"]
+    },
+    {
+      "name": "help",
+      "where": ["web", "phone", "terminal", "chat"]
+    },
+    {
+      "name": "start",
+      "where": ["terminal"]
+    },
+    {
+      "name": "edit",
+      "where": ["terminal"]
+    },
+    {
+      "name": "back",
+      "where": ["terminal"]
+    },
+    {
+      "name": "move",
+      "where": ["terminal"]
+    },
+    {
+      "name": "sources",
+      "where": ["terminal"]
+    },
+    {
+      "name": "open",
+      "where": ["terminal"]
+    },
+    {
+      "name": "quit",
+      "where": ["terminal"]
+    },
+    {
+      "name": "status",
+      "where": ["chat"]
+    },
+    {
+      "name": "retry",
+      "where": ["chat"]
+    },
+    {
+      "name": "tasks",
+      "where": ["chat"]
+    },
+    {
+      "name": "agenda",
+      "where": ["chat"]
+    },
+    {
+      "name": "inbox",
+      "where": ["chat"]
+    },
+    {
+      "name": "automations",
+      "where": ["chat"]
+    },
+    {
+      "name": "usage",
+      "where": ["chat"]
+    },
+    {
+      "name": "app",
+      "where": ["chat"]
+    },
+    {
+      "name": "here",
+      "where": ["chat"]
+    },
+    {
+      "name": "unlink",
+      "where": ["chat"]
+    }
+  ]
+}

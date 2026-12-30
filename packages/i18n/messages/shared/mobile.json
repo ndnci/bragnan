@@ -921,6 +921,34 @@
         "nothing": "Nothing was heard. Check the microphone and try again."
       }
     },
+    "commands": {
+      "label": "Commands",
+      "new": {
+        "name": "New topic",
+        "about": "The next message starts a new topic, apart from what is on screen."
+      },
+      "topic": {
+        "name": "Go on with a topic",
+        "about": "Opens your requests, to take one of them up again."
+      },
+      "budget": {
+        "about": "The most this request may spend, and how long it may work."
+      },
+      "model": {
+        "about": "Which model answers this message, or all of them."
+      },
+      "attach": {
+        "about": "Files that go with the message."
+      },
+      "stop": {
+        "name": "Stop the request",
+        "about": "The request on screen stops. What it has already done stays."
+      },
+      "help": {
+        "name": "All commands",
+        "about": "Shows everything that can be written after the slash."
+      }
+    },
     "privately": {
       "with_memory": "Send privately, with what Bragnan knows of you",
       "blank": "Send privately, without anything about you"
@@ -3236,6 +3264,34 @@
         "cancel": "Annuler la saisie vocale",
         "elapsed": "Durée d’écoute",
         "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez."
+      }
+    },
+    "commands": {
+      "label": "Commandes",
+      "new": {
+        "name": "Nouveau sujet",
+        "about": "Le message suivant démarre un nouveau sujet, indépendamment de ce qui est à l’écran."
+      },
+      "topic": {
+        "name": "Reprendre un sujet",
+        "about": "Ouvre vos demandes, pour en reprendre une."
+      },
+      "budget": {
+        "about": "Le maximum que cette demande peut dépenser, et combien de temps elle peut fonctionner."
+      },
+      "model": {
+        "about": "Quel modèle répond à ce message, ou à tous."
+      },
+      "attach": {
+        "about": "Fichiers joints au message."
+      },
+      "stop": {
+        "name": "Arrêter la demande",
+        "about": "La demande à l’écran s’arrête. Ce qu’elle a déjà fait est conservé."
+      },
+      "help": {
+        "name": "Toutes les commandes",
+        "about": "Affiche tout ce qui peut être écrit après la barre oblique."
       }
     },
     "privately": {
@@ -5555,6 +5611,34 @@
         "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo."
       }
     },
+    "commands": {
+      "label": "Comandos",
+      "new": {
+        "name": "Nuevo tema",
+        "about": "El siguiente mensaje inicia un nuevo tema, aparte de lo que hay en pantalla."
+      },
+      "topic": {
+        "name": "Continuar con un tema",
+        "about": "Abre tus solicitudes para retomar una de ellas."
+      },
+      "budget": {
+        "about": "Lo máximo que puede gastar esta solicitud y cuánto tiempo puede trabajar."
+      },
+      "model": {
+        "about": "Qué modelo responde a este mensaje, o a todos ellos."
+      },
+      "attach": {
+        "about": "Archivos que acompañan al mensaje."
+      },
+      "stop": {
+        "name": "Detener la solicitud",
+        "about": "La solicitud en pantalla se detiene. Lo que ya ha hecho se conserva."
+      },
+      "help": {
+        "name": "Todos los comandos",
+        "about": "Muestra todo lo que se puede escribir después de la barra."
+      }
+    },
     "privately": {
       "with_memory": "Enviar de forma privada, con lo que Bragnan sabe de ti",
       "blank": "Enviar de forma privada, sin nada sobre ti"
@@ -7870,6 +7954,34 @@
         "cancel": "Annulla l’input vocale",
         "elapsed": "Tempo di ascolto",
         "nothing": "Non si è sentito nulla. Controlla il microfono e riprova."
+      }
+    },
+    "commands": {
+      "label": "Comandi",
+      "new": {
+        "name": "Nuovo argomento",
+        "about": "Il messaggio successivo avvia un nuovo argomento, separato da ciò che è sullo schermo."
+      },
+      "topic": {
+        "name": "Continua un argomento",
+        "about": "Apre le tue richieste, per riprenderne una."
+      },
+      "budget": {
+        "about": "Il massimo che questa richiesta può spendere e quanto a lungo può lavorare."
+      },
+      "model": {
+        "about": "Quale modello risponde a questo messaggio, o a tutti."
+      },
+      "attach": {
+        "about": "File che accompagnano il messaggio."
+      },
+      "stop": {
+        "name": "Ferma la richiesta",
+        "about": "La richiesta sullo schermo si ferma. Ciò che ha già fatto resta."
+      },
+      "help": {
+        "name": "Tutti i comandi",
+        "about": "Mostra tutto ciò che può essere scritto dopo la barra."
       }
     },
     "privately": {
@@ -10189,6 +10301,34 @@
         "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal."
       }
     },
+    "commands": {
+      "label": "Befehle",
+      "new": {
+        "name": "Neues Thema",
+        "about": "Die nächste Nachricht beginnt ein neues Thema, unabhängig von dem, was auf dem Bildschirm steht."
+      },
+      "topic": {
+        "name": "Ein Thema fortsetzen",
+        "about": "Öffnet deine Anfragen, um eine davon wieder aufzunehmen."
+      },
+      "budget": {
+        "about": "Der Höchstbetrag, den diese Anfrage ausgeben darf, und wie lange sie arbeiten darf."
+      },
+      "model": {
+        "about": "Welches Modell diese Nachricht beantwortet oder alle Nachrichten."
+      },
+      "attach": {
+        "about": "Dateien, die mit der Nachricht gesendet werden."
+      },
+      "stop": {
+        "name": "Anfrage stoppen",
+        "about": "Die Anfrage auf dem Bildschirm wird gestoppt. Was sie bereits erledigt hat, bleibt erhalten."
+      },
+      "help": {
+        "name": "Alle Befehle",
+        "about": "Zeigt alles an, was nach dem Schrägstrich geschrieben werden kann."
+      }
+    },
     "privately": {
       "with_memory": "Privat senden, mit dem, was Bragnan von dir weiß",
       "blank": "Privat senden, ohne etwas über dich"
@@ -12504,6 +12644,34 @@
         "cancel": "Spraakinvoer annuleren",
         "elapsed": "Luistertijd",
         "nothing": "Er is niets gehoord. Controleer de microfoon en probeer het opnieuw."
+      }
+    },
+    "commands": {
+      "label": "Opdrachten",
+      "new": {
+        "name": "Nieuw onderwerp",
+        "about": "Het volgende bericht start een nieuw onderwerp, los van wat op het scherm staat."
+      },
+      "topic": {
+        "name": "Doorgaan met een onderwerp",
+        "about": "Opent je verzoeken om er een opnieuw op te pakken."
+      },
+      "budget": {
+        "about": "Het maximumbedrag dat dit verzoek mag uitgeven, en hoe lang het mag werken."
+      },
+      "model": {
+        "about": "Welk model dit bericht beantwoordt, of alle berichten."
+      },
+      "attach": {
+        "about": "Bestanden die met het bericht meegaan."
+      },
+      "stop": {
+        "name": "Het verzoek stoppen",
+        "about": "Het verzoek op het scherm stopt. Wat het al heeft gedaan blijft."
+      },
+      "help": {
+        "name": "Alle opdrachten",
+        "about": "Toont alles wat na de schuine streep geschreven kan worden."
       }
     },
     "privately": {
@@ -14823,6 +14991,34 @@
         "nothing": "Nada foi ouvido. Verifique o microfone e tente novamente."
       }
     },
+    "commands": {
+      "label": "Comandos",
+      "new": {
+        "name": "Novo tópico",
+        "about": "A próxima mensagem inicia um novo tópico, separado do que está no ecrã."
+      },
+      "topic": {
+        "name": "Continuar um tópico",
+        "about": "Abre os seus pedidos, para retomar um deles."
+      },
+      "budget": {
+        "about": "O máximo que este pedido pode gastar e quanto tempo pode trabalhar."
+      },
+      "model": {
+        "about": "Qual modelo responde a esta mensagem, ou a todas elas."
+      },
+      "attach": {
+        "about": "Ficheiros que acompanham a mensagem."
+      },
+      "stop": {
+        "name": "Parar o pedido",
+        "about": "O pedido no ecrã para. O que já foi feito permanece."
+      },
+      "help": {
+        "name": "Todos os comandos",
+        "about": "Mostra tudo o que pode ser escrito após a barra."
+      }
+    },
     "privately": {
       "with_memory": "Enviar em privado, com o que Bragnan sabe sobre si",
       "blank": "Enviar em privado, sem nada sobre si"
@@ -17138,6 +17334,34 @@
         "cancel": "Avbryt röstinmatning",
         "elapsed": "Tid som spenderats på att lyssna",
         "nothing": "Inget hördes. Kontrollera mikrofonen och försök igen."
+      }
+    },
+    "commands": {
+      "label": "Kommandon",
+      "new": {
+        "name": "Nytt ämne",
+        "about": "Nästa meddelande startar ett nytt ämne, skilt från det som visas på skärmen."
+      },
+      "topic": {
+        "name": "Fortsätt med ett ämne",
+        "about": "Öppnar dina förfrågningar så att du kan ta upp en av dem igen."
+      },
+      "budget": {
+        "about": "Det högsta belopp denna förfrågan får kosta, och hur länge den får arbeta."
+      },
+      "model": {
+        "about": "Vilken modell som svarar på detta meddelande, eller på alla meddelanden."
+      },
+      "attach": {
+        "about": "Filer som följer med meddelandet."
+      },
+      "stop": {
+        "name": "Stoppa förfrågan",
+        "about": "Förfrågan på skärmen stoppas. Det den redan har gjort finns kvar."
+      },
+      "help": {
+        "name": "Alla kommandon",
+        "about": "Visar allt som kan skrivas efter snedstrecket."
       }
     },
     "privately": {
@@ -19457,6 +19681,34 @@
         "nothing": "Intet blev hørt. Kontrollér mikrofonen, og prøv igen."
       }
     },
+    "commands": {
+      "label": "Kommandoer",
+      "new": {
+        "name": "Nyt emne",
+        "about": "Den næste besked starter et nyt emne, adskilt fra det, der er på skærmen."
+      },
+      "topic": {
+        "name": "Fortsæt med et emne",
+        "about": "Åbner dine anmodninger, så du kan tage en af dem op igen."
+      },
+      "budget": {
+        "about": "Det maksimale, denne anmodning må bruge, og hvor længe den må arbejde."
+      },
+      "model": {
+        "about": "Hvilken model der svarer på denne besked, eller på alle."
+      },
+      "attach": {
+        "about": "Filer, der følger med beskeden."
+      },
+      "stop": {
+        "name": "Stop anmodningen",
+        "about": "Anmodningen på skærmen stopper. Det, den allerede har gjort, bevares."
+      },
+      "help": {
+        "name": "Alle kommandoer",
+        "about": "Viser alt, der kan skrives efter skråstregen."
+      }
+    },
     "privately": {
       "with_memory": "Send privat, med hvad Bragnan ved om dig",
       "blank": "Send privat, uden noget om dig"
@@ -21772,6 +22024,34 @@
         "cancel": "Avbryt taleinntasting",
         "elapsed": "Tid brukt på lytting",
         "nothing": "Ingenting ble hørt. Sjekk mikrofonen og prøv igjen."
+      }
+    },
+    "commands": {
+      "label": "Kommandoer",
+      "new": {
+        "name": "Nytt emne",
+        "about": "Den neste meldingen starter et nytt emne, atskilt fra det som er på skjermen."
+      },
+      "topic": {
+        "name": "Fortsett med et emne",
+        "about": "Åpner forespørslene dine, for å ta opp en av dem igjen."
+      },
+      "budget": {
+        "about": "Det meste denne forespørselen kan bruke, og hvor lenge den kan jobbe."
+      },
+      "model": {
+        "about": "Hvilken modell svarer på denne meldingen, eller alle meldingene."
+      },
+      "attach": {
+        "about": "Filer som følger med meldingen."
+      },
+      "stop": {
+        "name": "Stopp forespørselen",
+        "about": "Forespørselen på skjermen stopper. Det den allerede har gjort, blir stående."
+      },
+      "help": {
+        "name": "Alle kommandoer",
+        "about": "Viser alt som kan skrives etter skråstreken."
       }
     },
     "privately": {
@@ -24091,6 +24371,34 @@
         "nothing": "Mitään ei kuultu. Tarkista mikrofoni ja yritä uudelleen."
       }
     },
+    "commands": {
+      "label": "Komennot",
+      "new": {
+        "name": "Uusi aihe",
+        "about": "Seuraava viesti aloittaa uuden aiheen, erillään siitä, mitä näytöllä on."
+      },
+      "topic": {
+        "name": "Jatka aihetta",
+        "about": "Avaa pyyntösi, jotta voit ottaa yhden niistä uudelleen käsittelyyn."
+      },
+      "budget": {
+        "about": "Enimmäismäärä, jonka tämä pyyntö voi käyttää, ja kuinka kauan se voi toimia."
+      },
+      "model": {
+        "about": "Mikä malli vastaa tähän viestiin tai kaikkiin viesteihin."
+      },
+      "attach": {
+        "about": "Viestin mukana menevät tiedostot."
+      },
+      "stop": {
+        "name": "Pysäytä pyyntö",
+        "about": "Näytöllä oleva pyyntö pysähtyy. Se, mitä se on jo tehnyt, säilyy."
+      },
+      "help": {
+        "name": "Kaikki komennot",
+        "about": "Näyttää kaiken, mitä vinoviivan jälkeen voi kirjoittaa."
+      }
+    },
     "privately": {
       "with_memory": "Lähetä yksityisesti, sen kanssa mitä Bragnan tietää sinusta",
       "blank": "Lähetä yksityisesti, ilman mitään sinusta"
@@ -26406,6 +26714,34 @@
         "cancel": "取消语音输入",
         "elapsed": "已聆听时间",
         "nothing": "未听到任何内容。请检查麦克风并重试。"
+      }
+    },
+    "commands": {
+      "label": "命令",
+      "new": {
+        "name": "新话题",
+        "about": "下一条消息将开启一个新话题，与屏幕上当前内容无关。"
+      },
+      "topic": {
+        "name": "继续话题",
+        "about": "打开你的请求列表，以便重新选择其中一个继续。"
+      },
+      "budget": {
+        "about": "此请求最多可花费的金额，以及最长可运行的时间。"
+      },
+      "model": {
+        "about": "由哪个模型回答此消息，或回答所有消息。"
+      },
+      "attach": {
+        "about": "随消息一起发送的文件。"
+      },
+      "stop": {
+        "name": "停止请求",
+        "about": "停止屏幕上的请求。已完成的部分会保留。"
+      },
+      "help": {
+        "name": "所有命令",
+        "about": "显示斜杠后可以输入的所有内容。"
       }
     },
     "privately": {
@@ -28725,6 +29061,34 @@
         "nothing": "何も聞き取れませんでした。マイクを確認してもう一度お試しください。"
       }
     },
+    "commands": {
+      "label": "コマンド",
+      "new": {
+        "name": "新しいトピック",
+        "about": "次のメッセージは、画面の内容とは別に新しいトピックを開始します。"
+      },
+      "topic": {
+        "name": "トピックを続けます",
+        "about": "リクエストを開き、そのうちの1つを再開します。"
+      },
+      "budget": {
+        "about": "このリクエストで使える最大量と、作業できる最長時間です。"
+      },
+      "model": {
+        "about": "このメッセージ、またはすべてのメッセージに応答するモデルです。"
+      },
+      "attach": {
+        "about": "メッセージに添付するファイルです。"
+      },
+      "stop": {
+        "name": "リクエストを停止します",
+        "about": "画面のリクエストを停止します。すでに行われた内容は保持されます。"
+      },
+      "help": {
+        "name": "すべてのコマンド",
+        "about": "スラッシュの後に書けるすべての内容を表示します。"
+      }
+    },
     "privately": {
       "with_memory": "Bragnanがあなたについて知っている情報とともにプライベート送信",
       "blank": "あなたに関する情報なしでプライベート送信"
@@ -31040,6 +31404,34 @@
         "cancel": "음성 입력 취소",
         "elapsed": "듣는 데 소요된 시간",
         "nothing": "아무 소리도 들리지 않았습니다. 마이크를 확인하고 다시 시도하세요."
+      }
+    },
+    "commands": {
+      "label": "명령어",
+      "new": {
+        "name": "새 주제",
+        "about": "다음 메시지가 화면에 있는 내용과 별개로 새 주제를 시작합니다."
+      },
+      "topic": {
+        "name": "주제 이어가기",
+        "about": "요청 목록을 열어 그중 하나를 다시 이어갑니다."
+      },
+      "budget": {
+        "about": "이 요청이 사용할 수 있는 최대 비용과 작업할 수 있는 최대 시간입니다."
+      },
+      "model": {
+        "about": "이 메시지 또는 모든 메시지에 답할 모델입니다."
+      },
+      "attach": {
+        "about": "메시지에 함께 첨부되는 파일입니다."
+      },
+      "stop": {
+        "name": "요청 중지",
+        "about": "화면의 요청이 중지됩니다. 이미 완료된 작업은 유지됩니다."
+      },
+      "help": {
+        "name": "모든 명령어",
+        "about": "슬래시 뒤에 입력할 수 있는 모든 항목을 표시합니다."
       }
     },
     "privately": {
@@ -33359,6 +33751,34 @@
         "nothing": "لم يتم سماع شيء. تحقق من الميكروفون وحاول مرة أخرى."
       }
     },
+    "commands": {
+      "label": "الأوامر",
+      "new": {
+        "name": "موضوع جديد",
+        "about": "تبدأ الرسالة التالية موضوعًا جديدًا، بمعزل عما هو معروض على الشاشة."
+      },
+      "topic": {
+        "name": "المتابعة في موضوع",
+        "about": "يفتح طلباتك لاستئناف أحدها."
+      },
+      "budget": {
+        "about": "أقصى ما قد ينفقه هذا الطلب، وكم من الوقت قد يعمل."
+      },
+      "model": {
+        "about": "أي نموذج يجيب عن هذه الرسالة، أو عن جميعها."
+      },
+      "attach": {
+        "about": "الملفات المرفقة مع الرسالة."
+      },
+      "stop": {
+        "name": "إيقاف الطلب",
+        "about": "يتوقف الطلب المعروض على الشاشة. ويبقى ما أنجزه بالفعل."
+      },
+      "help": {
+        "name": "جميع الأوامر",
+        "about": "يعرض كل ما يمكن كتابته بعد الشرطة المائلة."
+      }
+    },
     "privately": {
       "with_memory": "أرسل بشكل خاص، مع ما يعرفه Bragnan عنك",
       "blank": "أرسل بشكل خاص، دون أي شيء عنك"
@@ -35674,6 +36094,34 @@
         "cancel": "ध्वनि इनपुट रद्द करें",
         "elapsed": "सुनने में बिताया गया समय",
         "nothing": "कुछ नहीं सुना गया। माइक्रोफोन जाँचें और पुनः प्रयास करें।"
+      }
+    },
+    "commands": {
+      "label": "कमांड",
+      "new": {
+        "name": "नया विषय",
+        "about": "अगला संदेश स्क्रीन पर जो है उससे अलग एक नया विषय शुरू करता है।"
+      },
+      "topic": {
+        "name": "किसी विषय को जारी रखें",
+        "about": "आपके अनुरोध खोलता है, ताकि आप उनमें से किसी एक को फिर से शुरू कर सकें।"
+      },
+      "budget": {
+        "about": "यह अनुरोध अधिकतम कितना खर्च कर सकता है, और कितनी देर तक काम कर सकता है।"
+      },
+      "model": {
+        "about": "इस संदेश का, या सभी संदेशों का उत्तर कौन सा मॉडल देगा।"
+      },
+      "attach": {
+        "about": "संदेश के साथ जाने वाली फ़ाइलें।"
+      },
+      "stop": {
+        "name": "अनुरोध रोकें",
+        "about": "स्क्रीन पर मौजूद अनुरोध रुक जाता है। जो पहले से हो चुका है वह बना रहता है।"
+      },
+      "help": {
+        "name": "सभी कमांड",
+        "about": "स्लैश के बाद लिखी जा सकने वाली हर चीज़ दिखाता है।"
       }
     },
     "privately": {
@@ -37993,6 +38441,34 @@
         "nothing": "Heç nə eşidilmədi. Mikrofonu yoxlayın və yenidən cəhd edin."
       }
     },
+    "commands": {
+      "label": "Əmrlər",
+      "new": {
+        "name": "Yeni mövzu",
+        "about": "Növbəti mesaj ekrandakından ayrı olaraq yeni mövzu başladır."
+      },
+      "topic": {
+        "name": "Mövzu ilə davam edin",
+        "about": "Sorğularınızı açır ki, onlardan birini yenidən davam etdirəsiniz."
+      },
+      "budget": {
+        "about": "Bu sorğunun xərcləyə biləcəyi maksimum məbləğ və nə qədər işləyə biləcəyi."
+      },
+      "model": {
+        "about": "Bu mesaja və ya hamısına hansı modelin cavab verəcəyi."
+      },
+      "attach": {
+        "about": "Mesajla birlikdə gedən fayllar."
+      },
+      "stop": {
+        "name": "Sorğunu dayandırın",
+        "about": "Ekrandakı sorğu dayanır. Artıq etdikləri qalır."
+      },
+      "help": {
+        "name": "Bütün əmrlər",
+        "about": "Kəsik işarəsindən sonra yazıla bilən hər şeyi göstərir."
+      }
+    },
     "privately": {
       "with_memory": "Bragnanın sizin haqqınızda bildikləri ilə şəxsi göndər",
       "blank": "Sizin haqqınızda heç nə olmadan şəxsi göndər"
@@ -40308,6 +40784,34 @@
         "cancel": "Չեղարկել ձայնային մուտքագրումը",
         "elapsed": "Լսելու վրա ծախսված ժամանակ",
         "nothing": "Ոչինչ չի լսվել։ Ստուգեք խոսափողը և փորձեք կրկին։"
+      }
+    },
+    "commands": {
+      "label": "Հրամաններ",
+      "new": {
+        "name": "Նոր թեմա",
+        "about": "Հաջորդ հաղորդագրությունը սկսում է նոր թեմա՝ էկրանին եղածից առանձին։"
+      },
+      "topic": {
+        "name": "Շարունակել թեման",
+        "about": "Բացում է ձեր հարցումները՝ դրանցից մեկը վերսկսելու համար։"
+      },
+      "budget": {
+        "about": "Առավելագույնը, ինչ այս հարցումը կարող է ծախսել, և որքան ժամանակ կարող է աշխատել։"
+      },
+      "model": {
+        "about": "Ո՞ր մոդելն է պատասխանում այս հաղորդագրությանը կամ բոլորին։"
+      },
+      "attach": {
+        "about": "Ֆայլեր, որոնք ուղեկցում են հաղորդագրությանը։"
+      },
+      "stop": {
+        "name": "Կանգնեցնել հարցումը",
+        "about": "Էկրանին եղած հարցումը կանգ է առնում։ Արդեն արվածը մնում է։"
+      },
+      "help": {
+        "name": "Բոլոր հրամանները",
+        "about": "Ցույց է տալիս այն ամենը, ինչ կարելի է գրել շեղից հետո։"
       }
     },
     "privately": {
@@ -42627,6 +43131,34 @@
         "nothing": "არაფერი ისმოდა. შეამოწმეთ მიკროფონი და სცადეთ ხელახლა."
       }
     },
+    "commands": {
+      "label": "ბრძანებები",
+      "new": {
+        "name": "ახალი თემა",
+        "about": "შემდეგი შეტყობინება იწყებს ახალ თემას, ეკრანზე არსებულისგან დამოუკიდებლად."
+      },
+      "topic": {
+        "name": "თემის გაგრძელება",
+        "about": "ხსნის თქვენს მოთხოვნებს, რომ ერთი მათგანი კვლავ გააგრძელოთ."
+      },
+      "budget": {
+        "about": "მაქსიმუმი, რისი დახარჯვაც ამ მოთხოვნას შეუძლია, და რამდენ ხანს შეიძლება იმუშაოს."
+      },
+      "model": {
+        "about": "რომელი მოდელი პასუხობს ამ შეტყობინებას, ან ყველა შეტყობინებას."
+      },
+      "attach": {
+        "about": "ფაილები, რომლებიც შეტყობინებას ახლავს."
+      },
+      "stop": {
+        "name": "მოთხოვნის შეჩერება",
+        "about": "ეკრანზე არსებული მოთხოვნა ჩერდება. უკვე შესრულებული რჩება."
+      },
+      "help": {
+        "name": "ყველა ბრძანება",
+        "about": "აჩვენებს ყველაფერს, რისი დაწერაც შეიძლება სლეშის შემდეგ."
+      }
+    },
     "privately": {
       "with_memory": "გაგზავნა პირადად, იმით, რაც Bragnan-მა იცის თქვენ შესახებ",
       "blank": "გაგზავნა პირადად, თქვენ შესახებ ინფორმაციის გარეშე"
@@ -44942,6 +45474,34 @@
         "cancel": "Sesli girişi iptal et",
         "elapsed": "Dinleme süresi",
         "nothing": "Hiçbir şey duyulmadı. Mikrofonu kontrol edin ve tekrar deneyin."
+      }
+    },
+    "commands": {
+      "label": "Komutlar",
+      "new": {
+        "name": "Yeni konu",
+        "about": "Sonraki mesaj, ekrandakinden bağımsız olarak yeni bir konu başlatır."
+      },
+      "topic": {
+        "name": "Bir konuya devam edin",
+        "about": "İsteklerinizi açar, birini yeniden ele almanız için."
+      },
+      "budget": {
+        "about": "Bu isteğin harcayabileceği en fazla miktar ve ne kadar süre çalışabileceği."
+      },
+      "model": {
+        "about": "Bu mesajı ya da tüm mesajları hangi modelin yanıtlayacağı."
+      },
+      "attach": {
+        "about": "Mesajla birlikte giden dosyalar."
+      },
+      "stop": {
+        "name": "İsteği durdurun",
+        "about": "Ekrandaki istek durur. Şimdiye kadar yaptıkları kalır."
+      },
+      "help": {
+        "name": "Tüm komutlar",
+        "about": "Eğik çizgiden sonra yazılabilecek her şeyi gösterir."
       }
     },
     "privately": {
@@ -47261,6 +47821,34 @@
         "nothing": "Ничего не услышано. Проверьте микрофон и попробуйте снова."
       }
     },
+    "commands": {
+      "label": "Команды",
+      "new": {
+        "name": "Новая тема",
+        "about": "Следующее сообщение начинает новую тему, отдельно от того, что на экране."
+      },
+      "topic": {
+        "name": "Продолжить тему",
+        "about": "Открывает ваши запросы, чтобы выбрать один из них и продолжить."
+      },
+      "budget": {
+        "about": "Максимум, который может потратить этот запрос, и как долго он может работать."
+      },
+      "model": {
+        "about": "Какая модель отвечает на это сообщение или на все сообщения."
+      },
+      "attach": {
+        "about": "Файлы, прилагаемые к сообщению."
+      },
+      "stop": {
+        "name": "Остановить запрос",
+        "about": "Запрос на экране останавливается. Всё, что он уже сделал, сохраняется."
+      },
+      "help": {
+        "name": "Все команды",
+        "about": "Показывает всё, что можно написать после косой черты."
+      }
+    },
     "privately": {
       "with_memory": "Отправить приватно, с тем, что Bragnan знает о вас",
       "blank": "Отправить приватно, без какой-либо информации о вас"
@@ -49576,6 +50164,34 @@
         "cancel": "Скасувати голосове введення",
         "elapsed": "Час прослуховування",
         "nothing": "Нічого не почуто. Перевірте мікрофон і спробуйте ще раз."
+      }
+    },
+    "commands": {
+      "label": "Команди",
+      "new": {
+        "name": "Нова тема",
+        "about": "Наступне повідомлення починає нову тему, окремо від того, що на екрані."
+      },
+      "topic": {
+        "name": "Продовжити тему",
+        "about": "Відкриває ваші запити, щоб знову взятися за один із них."
+      },
+      "budget": {
+        "about": "Максимум, який може витратити цей запит, і як довго він може працювати."
+      },
+      "model": {
+        "about": "Яка модель відповідає на це повідомлення або на всі повідомлення."
+      },
+      "attach": {
+        "about": "Файли, що додаються до повідомлення."
+      },
+      "stop": {
+        "name": "Зупинити запит",
+        "about": "Запит на екрані зупиняється. Те, що він уже зробив, залишається."
+      },
+      "help": {
+        "name": "Усі команди",
+        "about": "Показує все, що можна написати після слеша."
       }
     },
     "privately": {

@@ -254,6 +254,37 @@
     "budget": "Orçamento deste pedido…",
     "budgetTitle": "Orçamento deste pedido"
   },
+  "commands": {
+    "label": "Comandos",
+    "tip": "/ para comandos",
+    "keys": "Setas para escolher, Enter para usar, Escape para escrever como está",
+    "found": "{count, plural, =0 {Nenhum comando} one {# comando} other {# comandos}}",
+    "new": {
+      "name": "Novo tópico",
+      "about": "A próxima mensagem inicia um novo tópico, separado do que está no ecrã."
+    },
+    "topic": {
+      "name": "Continuar um tópico",
+      "about": "Abre os seus pedidos, para retomar um deles."
+    },
+    "budget": {
+      "about": "O máximo que este pedido pode gastar e quanto tempo pode trabalhar."
+    },
+    "model": {
+      "about": "Qual modelo responde a esta mensagem, ou a todas elas."
+    },
+    "attach": {
+      "about": "Ficheiros que acompanham a mensagem."
+    },
+    "stop": {
+      "name": "Parar o pedido",
+      "about": "O pedido no ecrã para. O que já foi feito permanece."
+    },
+    "help": {
+      "name": "Todos os comandos",
+      "about": "Mostra tudo o que pode ser escrito após a barra."
+    }
+  },
   "panel": {
     "unavailableTitle": "Ainda não disponível nesta versão",
     "unavailableBody": "Este módulo faz parte do Bragnan e está a ser implementado. Nada aqui é simulado.",
