@@ -1935,6 +1935,7 @@ gvisor_archive() {
 }
 # Docker lists a runtime that starts nothing just the same: one container is really started, as the sandbox
 # starts them. Once: a refused one may leave a process behind.
+# Removed with its volume: the database's image asks for one.
 gvisor_proof() {
   local said name="bragnan-gvisor-proof-$$" image
   if on_podman && from_the_manager; then return 0; fi
@@ -1950,7 +1951,7 @@ gvisor_proof() {
   said="$(timeout 120 docker run --rm --name "$name" --runtime runsc --network none --cap-drop ALL \
     --security-opt no-new-privileges --read-only --memory 256m --pids-limit 64 \
     --entrypoint /bin/true "$image" 2>&1)" && return 0
-  docker rm -f "$name" >/dev/null 2>&1 || true
+  docker rm -f -v "$name" >/dev/null 2>&1 || true
   said="$(grep -v '^$' <<<"$said" | grep -vE "^(See|Run) 'docker " | tail -n 1 | cut -c1-400)"
   GVISOR_WHY="Docker has it, but could not start a container with it: ${said:-no answer within two minutes}"
   return 1
@@ -1963,15 +1964,15 @@ podman_proof() { # container, image
     { GVISOR_WHY="Podman made no container for it: $(tail -n 1 <<<"$said" | cut -c1-400)"; return 1; }
   given="$(podman inspect --format '{{.OCIRuntime}}' "$1" 2>/dev/null || true)"
   if [ "$given" != runsc ]; then
-    podman rm -f "$1" >/dev/null 2>&1 || true
+    podman rm -f -v "$1" >/dev/null 2>&1 || true
     GVISOR_WHY="Podman gave its containers ${given:-another runtime} instead of gVisor"
     return 1
   fi
   if said="$(timeout 120 podman start --attach "$1" 2>&1)"; then
-    podman rm -f "$1" >/dev/null 2>&1 || true
+    podman rm -f -v "$1" >/dev/null 2>&1 || true
     return 0
   fi
-  podman rm -f "$1" >/dev/null 2>&1 || true
+  podman rm -f -v "$1" >/dev/null 2>&1 || true
   GVISOR_WHY="Podman has it, but could not start a container with it: $(grep -v '^$' <<<"$said" | tail -n 1 | cut -c1-400)"
   return 1
 }
