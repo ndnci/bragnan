@@ -13,6 +13,7 @@ use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use bragnan_automations::brief::{self, Brief, Day, NewBrief, Source};
+use bragnan_automations::gather::{self, Gathers, InBrief};
 use bragnan_automations::{self as automations, Action, Definition, Status, Trigger};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err, sqlx};
@@ -95,6 +96,23 @@ pub(super) fn describe(a: &automations::Automation) -> String {
     }
     if !automations::care::past_limits(&a.action_config) {
         parts.push("stops at the limits of one request".into());
+    }
+    match a.in_brief {
+        Some(InBrief::Told) => parts.push("told in the morning brief".into()),
+        Some(InBrief::Proposed) => parts.push(format!(
+            "comes around the time of the morning brief, which could tell it ({SET_BRIEF})"
+        )),
+        _ => {}
+    }
+    let ran = a.counts.done + a.counts.stopped + a.counts.failed;
+    if ran > 0 {
+        parts.push(format!(
+            "in {} days: {} done, {} stopped at a limit, {} failed",
+            automations::COUNTED_DAYS,
+            a.counts.done,
+            a.counts.stopped,
+            a.counts.failed
+        ));
     }
     if a.proposal.is_some() {
         parts.push("a change you proposed waits for the user".into());
@@ -306,8 +324,17 @@ impl Tool for CreateAutomation {
                         .join(", ")
                 )
             };
+            // Known from the times alone: the person decides.
+            let near = if a.in_brief == Some(InBrief::Proposed) {
+                format!(
+                    " It comes around the time of the user's morning brief: say in one sentence that the brief can tell it instead, in \
+                     one message and one request, and do it with {SET_BRIEF} if they agree."
+                )
+            } else {
+                String::new()
+            };
             Ok(ToolOutput {
-                content: format!("Created automation [{}] “{}”.{next}", a.id, a.name),
+                content: format!("Created automation [{}] “{}”.{next}{near}", a.id, a.name),
                 summary: said!("Created the automation “{name}”.", name = a.name),
                 subject: Subject::new("automation", a.id),
             })
@@ -325,7 +352,9 @@ static BRIEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     description: "Sets up or changes the user's morning brief (one each, prefer it to create_automation for a \
                   summary of the day): at its time, on its days, you read what they chose and tell them what \
                   matters today. What is not given stays as it is; at first: 07:30, Monday to Friday, \
-                  calendar, tasks, reminders and inbox. `on: false` pauses it.",
+                  calendar, tasks, reminders and inbox. `on: false` pauses it. It can also tell what the user's automations \
+                  ask, in one message and one request instead of several: `gathers` for all that come around its time, \
+                  `tells` and `leaves_out` for some of them.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -347,6 +376,18 @@ static BRIEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "past_limits": {
                 "type": "boolean",
                 "description": "Whether it goes on past the limits the instance sets for one request (true at first); the budgets always stop it"
+            },
+            "gathers": {
+                "type": "string", "enum": Gathers::ALL,
+                "description": "The automations it tells by itself: those that come at the same time, or within one, two or three hours. chosen (at first): only those put there one by one"
+            },
+            "tells": {
+                "type": "array", "maxItems": gather::MOST, "items": { "type": "string", "format": "uuid" },
+                "description": "Automations to tell in the brief, on the days both come: those that ask you something, once a day at most"
+            },
+            "leaves_out": {
+                "type": "array", "maxItems": 50, "items": { "type": "string", "format": "uuid" },
+                "description": "Automations that always come alone"
             }
         },
         "additionalProperties": false
@@ -366,6 +407,11 @@ struct Wanted {
     reads: Option<Vec<Source>>,
     words: Option<String>,
     past_limits: Option<bool>,
+    gathers: Option<Gathers>,
+    #[serde(default)]
+    tells: Vec<Uuid>,
+    #[serde(default)]
+    leaves_out: Vec<Uuid>,
 }
 
 impl Wanted {
@@ -386,6 +432,7 @@ impl Wanted {
                 .unwrap_or_else(|| vec![Source::Calendar, Source::Tasks, Source::Reminders, Source::Inbox]),
             words: self.words.or_else(|| there.and_then(|b| b.words.clone())),
             past_limits: self.past_limits,
+            gathers: self.gathers,
         }
     }
 }
@@ -411,6 +458,9 @@ impl Tool for SetBrief {
             asked_by_the_person(&mut tx, ctx.run_id).await?;
             let there = brief::get(&mut tx).await?;
             let off = wanted.on == Some(false);
+            let placed: Vec<(Uuid, bool)> = (wanted.tells.iter().map(|id| (*id, true)))
+                .chain(wanted.leaves_out.iter().map(|id| (*id, false)))
+                .collect();
             if off && there.is_none() {
                 return Ok(ToolOutput {
                     content: "The user has no morning brief: nothing to turn off.".into(),
@@ -421,6 +471,19 @@ impl Tool for SetBrief {
             let b = brief::set(&mut tx, &wanted.over(there.as_ref()), true, now)
                 .await
                 .map_err(tool_error)?;
+            // Once the brief is there, with its days.
+            for (id, told) in placed {
+                gather::choose(&mut tx, id, Some(told)).await.map_err(|e| {
+                    if e.kind == ErrorKind::Validation {
+                        ToolError::Invalid(format!(
+                            "the brief cannot tell the automation {id}: only one that asks you something, once a day at most, on a \
+                             day of the brief, and not only when something is new"
+                        ))
+                    } else {
+                        tool_error(e)
+                    }
+                })?;
+            }
             if off {
                 automations::set_paused(&mut tx, b.automation_id, true, now)
                     .await
@@ -437,7 +500,7 @@ impl Tool for SetBrief {
                     format!(
                         "The morning brief is on: {}. Next one: {}. The user changes it in \
                          [My Bragnan, Morning brief](/account/brief).",
-                        json!({ "time": b.time, "days": b.days, "reads": b.reads, "words": b.words, "past_limits": b.past_limits, "timezone": b.timezone }),
+                        json!({ "time": b.time, "days": b.days, "reads": b.reads, "words": b.words, "past_limits": b.past_limits, "gathers": b.gathers, "timezone": b.timezone }),
                         b.next_at.map(|t| t.to_string()).unwrap_or_default()
                     ),
                     said!("Set the morning brief."),

@@ -9164,6 +9164,65 @@
         }
       }
     },
+    "/api/v1/automations/{id}/in-brief": {
+      "put": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "Whether the morning brief tells what it finds, in the same message and the same request (ADR-0250). Only for one that\nasks the assistant something, once a day at most, and only with a brief that is on.",
+        "operationId": "setAutomationInBrief",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetInBrief"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/{id}/past-limits": {
       "put": {
         "tags": [
@@ -44925,6 +44984,7 @@
           "script_always",
           "purpose",
           "gave_up",
+          "counts",
           "created_at",
           "updated_at"
         ],
@@ -44940,6 +45000,10 @@
           },
           "concurrency": {
             "$ref": "#/components/schemas/AutomationConcurrency"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/AutomationCounts",
+            "description": "How its runs of the last [`COUNTED_DAYS`] days ended."
           },
           "created_at": {
             "type": "string",
@@ -44998,6 +45062,17 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          },
+          "in_brief": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AutomationInBrief",
+                "description": "Whether the morning brief tells it (ADR-0250); absent for one that cannot be told there, or without a brief."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "last_run_at": {
             "type": [
@@ -45189,6 +45264,31 @@
           "parallel"
         ]
       },
+      "AutomationCounts": {
+        "type": "object",
+        "description": "Runs by how they ended. One that did not begin (missed, skipped, cancelled) is not counted.",
+        "required": [
+          "done",
+          "stopped",
+          "failed"
+        ],
+        "properties": {
+          "done": {
+            "type": "integer",
+            "format": "int64",
+            "description": "To the end."
+          },
+          "failed": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stopped": {
+            "type": "integer",
+            "format": "int64",
+            "description": "A limit stopped it before its end: it gave what it had."
+          }
+        }
+      },
       "AutomationDefinition": {
         "type": "object",
         "description": "What the user (or the agent, after approval) defines.",
@@ -45342,6 +45442,15 @@
             "type": "string"
           }
         }
+      },
+      "AutomationInBrief": {
+        "type": "string",
+        "description": "Where an automation that could be told in the brief is.",
+        "enum": [
+          "told",
+          "apart",
+          "proposed"
+        ]
       },
       "AutomationOccurrence": {
         "type": "object",
@@ -45557,7 +45666,7 @@
               "null"
             ],
             "format": "int32",
-            "description": "Script runs (ADR-0066): the program's version, how it ended (`nothing`, `notify`, `wake`)\nand what it printed (cut)."
+            "description": "Script runs (ADR-0066): the program's version, how it ended (`nothing`, `notify`, `wake`)\nand what it printed (cut). `with_brief`: the morning brief did it and told it (ADR-0250)."
           },
           "started_at": {
             "type": [
@@ -46562,6 +46671,17 @@
           "FR",
           "SA",
           "SU"
+        ]
+      },
+      "BriefGathers": {
+        "type": "string",
+        "description": "How far from its time the brief takes what the person's automations ask.",
+        "enum": [
+          "chosen",
+          "same_time",
+          "one_hour",
+          "two_hours",
+          "three_hours"
         ]
       },
       "BriefSource": {
@@ -60241,6 +60361,7 @@
           "days",
           "reads",
           "past_limits",
+          "gathers",
           "timezone"
         ],
         "properties": {
@@ -60254,6 +60375,10 @@
             "items": {
               "$ref": "#/components/schemas/BriefDay"
             }
+          },
+          "gathers": {
+            "$ref": "#/components/schemas/BriefGathers",
+            "description": "How far around its time it takes what the person's automations ask."
           },
           "last_at": {
             "type": [
@@ -60862,6 +60987,17 @@
             "items": {
               "$ref": "#/components/schemas/BriefDay"
             }
+          },
+          "gathers": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BriefGathers",
+                "description": "What the person's automations ask around that time is told in the brief, in one message and one request (ADR-0250).\nLeft out: as it was, and `chosen` for a new one."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "past_limits": {
             "type": [
@@ -70157,6 +70293,18 @@
               "null"
             ],
             "description": "One of the drawn avatars (`f1`…`f5`, `m1`…`m5`), or nothing for the initials. A picture\nthe person had is deleted."
+          }
+        }
+      },
+      "SetInBrief": {
+        "type": "object",
+        "properties": {
+          "in_brief": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "True: the brief tells it, on the days both come. False: it always comes alone. Null: as the brief says for what comes\naround its time."
           }
         }
       },

@@ -1886,6 +1886,7 @@
       "key_needed": "Ce serveur demande une clé : collez-la ici.",
       "key_rejected": "Le fournisseur a refusé cette clé. Vérifiez qu’elle est copiée en entier et toujours active.",
       "key_no_credit": "Cette clé fonctionne, mais son compte n’a plus de crédit. Ajoutez-en chez le fournisseur, puis réessayez.",
+      "not_for_brief": "Le résumé matinal ne peut pas donner ce que cette automatisation trouve. Il prend celles qui demandent quelque chose à Bragnan, une fois par jour au plus, et qui donnent toujours leur réponse.",
       "providers_mixed": "Vos propres fournisseurs et ceux prêtés à tout le monde ont chacun leur propre ordre.",
       "provider_unreachable": "Le fournisseur n’a pas répondu. Vérifiez l’adresse, ou réessayez dans un instant.",
       "not_connected": "GitHub n’est pas connecté. Connectez-le dans Mon Bragnan, GitHub.",
@@ -4908,7 +4909,8 @@
         "interrupted": "le serveur s’est arrêté avant la fin",
         "sandbox_unavailable": "le bac à sable n’a pas pu être joint",
         "script_invalid": "le bac à sable a refusé le programme",
-        "forbidden": "non autorisé sur cette instance"
+        "forbidden": "non autorisé sur cette instance",
+        "waits_for_brief": "attend le résumé matinal, qui la donnera"
       },
       "statusesInfo": {
         "queued": "Elle commence dès que son tour arrive.",
@@ -4923,7 +4925,8 @@
       "endings": {
         "nothing": "rien de nouveau",
         "notify": "vous a prévenu",
-        "wake": "a réveillé Bragnan"
+        "wake": "a réveillé Bragnan",
+        "with_brief": "donnée dans le résumé matinal"
       },
       "openRequest": "Ouvrir la demande",
       "goPast": "Le laisser dépasser les limites"
@@ -5150,6 +5153,29 @@
       "label": "Dépasser les limites d’une demande",
       "help": "À une limite d’étapes, d’actions, de jetons ou de temps, il continue tout seul, {count, plural, one {une fois} other {jusqu’à # fois}}, au lieu de s’arrêter avec ce qu’il a : personne n’est là pour lui en donner plus. À chaque fois, il peut en utiliser autant à nouveau, donc cela peut coûter plus cher. Les budgets l’arrêtent toujours.",
       "forbidden": "Un administrateur a décidé qu’aucune demande ne dépasse une limite. Elle s’arrête là, avec ce qu’elle a."
+    },
+    "counts": {
+      "done": "{count, plural, one {# réussie} other {# réussies}}",
+      "doneInfo": "Exécutions des {$automationCountedDays} derniers jours qui sont allées jusqu’au bout.",
+      "stopped": "{count, plural, one {# arrêtée à une limite} other {# arrêtées à une limite}}",
+      "stoppedInfo": "Exécutions des {$automationCountedDays} derniers jours qu’une limite a arrêtées avant leur fin : elles ont donné ce qu’elles avaient. Dans ses réglages, elle peut dépasser les limites.",
+      "failed": "{count} en échec",
+      "failedInfo": "Exécutions des {$automationCountedDays} derniers jours qu’une erreur a arrêtées. Ouvrez l’automatisation pour savoir pourquoi."
+    },
+    "inBrief": {
+      "badge": "Dans le résumé matinal",
+      "badgeInfo": "Les jours où les deux tombent, votre résumé matinal vous dit ce qu’elle trouve : un seul message, et une seule demande à votre modèle. Les autres jours, elle arrive seule.",
+      "put": "La mettre dans le résumé matinal : un message au lieu de deux, et une seule demande à votre modèle",
+      "putNamed": "Mettre « {name} » dans le résumé matinal",
+      "takeOut": "La sortir du résumé matinal : elle arrivera seule, à son heure",
+      "takeOutNamed": "Sortir « {name} » du résumé matinal",
+      "putDone": "Elle sera dans votre prochain résumé matinal.",
+      "takenOut": "Elle arrivera seule à partir de maintenant.",
+      "keptApart": "Elles restent à part. Le bouton sur leur carte permet de changer d’avis à tout moment.",
+      "proposeTitle": "Les regrouper dans votre résumé matinal ?",
+      "propose": "{count, plural, one {{names} arrive vers l’heure de votre résumé.} other {{names} arrivent vers l’heure de votre résumé.}} Dans le résumé, vous recevez un seul message au lieu de plusieurs, et vous payez une seule demande à votre modèle au lieu d’une par automatisation.",
+      "accept": "Mettre dans le résumé",
+      "keepApart": "Garder à part"
     }
   },
   "files": {
@@ -16203,7 +16229,32 @@
     "sentNow": "Votre résumé est en cours d’écriture. Il arrive dans votre boîte de réception.",
     "history": "Voir les précédents",
     "remove": "Supprimer",
-    "removeConfirm": "Supprimer votre résumé matinal et son historique ? Vous pouvez en configurer un autre à tout moment."
+    "removeConfirm": "Supprimer votre résumé matinal et son historique ? Vous pouvez en configurer un autre à tout moment.",
+    "gathers": {
+      "label": "Vos autres automatisations",
+      "hint": "Le résumé peut donner ce qu’elles trouvent, au lieu d’un message chacune. Cela concerne celles qui demandent quelque chose à Bragnan une fois par jour au plus, et qui vous donnent la réponse à chaque fois.",
+      "now": "Dans le résumé en ce moment : {names}",
+      "chosen": {
+        "name": "Seulement celles que j’y mets",
+        "about": "Une par une, avec le bouton sur leur carte"
+      },
+      "same_time": {
+        "name": "Celles de la même heure",
+        "about": "Réglées exactement à l’heure du résumé"
+      },
+      "one_hour": {
+        "name": "À une heure près",
+        "about": "Jusqu’à une heure avant ou après le résumé"
+      },
+      "two_hours": {
+        "name": "À deux heures près",
+        "about": "Jusqu’à deux heures avant ou après le résumé"
+      },
+      "three_hours": {
+        "name": "À trois heures près",
+        "about": "Jusqu’à trois heures avant ou après le résumé"
+      }
+    }
   },
   "lanes": {
     "move": "Déplacer",
@@ -16512,7 +16563,9 @@
     },
     "tryBrowser": "Ouvre une page vide dans ce navigateur, pour voir s’il démarre et ce que les sites voient de lui.",
     "openStopped": "Lisez tout ce qu’il a trouvé avant de s’arrêter, et écrivez-y pour demander le reste.",
-    "goPast": "Dès sa prochaine exécution, il continue tout seul à une limite au lieu de s’y arrêter. Cela peut coûter plus cher. Les budgets l’arrêtent toujours."
+    "goPast": "Dès sa prochaine exécution, il continue tout seul à une limite au lieu de s’y arrêter. Cela peut coûter plus cher. Les budgets l’arrêtent toujours.",
+    "putInBrief": "À partir du prochain résumé, il donne ce qu’elles trouvent. Les jours sans résumé, elles arrivent seules.",
+    "keepApart": "Rien ne change, et Bragnan ne le propose plus pour celles-ci."
   },
   "selfCheck": {
     "title": "Vérifier avant de répondre",

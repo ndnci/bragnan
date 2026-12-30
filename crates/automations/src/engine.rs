@@ -26,6 +26,7 @@ use uuid::Uuid;
 
 use bragnan_sandbox::{RunRequest, RunResult};
 
+use crate::gather;
 use crate::script::{self, End, Place};
 use crate::{
     Action, CatchUp, Concurrency, MAX_RUNS_PER_HOUR, Schedule, from_jiff, render_title, schedule, to_jiff,
@@ -338,6 +339,10 @@ enum Outcome {
     Cancel(&'static str),
     /// Try again later without counting an attempt (busy, or too many agent runs right now).
     Later(&'static str),
+    /// The morning brief of that day tells it: it waits until this time.
+    Waits(OffsetDateTime),
+    /// This request, of the morning brief, does it.
+    WithBrief(Uuid),
     Retry(String),
     Fail(String),
 }
@@ -601,6 +606,17 @@ async fn run_one(
             Err(e) => Ok(Outcome::Retry(error_code(&e))),
         },
         Action::AgentRun => {
+            // One that the person asks for now is told at once, by itself.
+            if c.purpose == "automation"
+                && matches!(c.trigger.as_str(), "schedule" | "catch_up")
+                && starter.briefs()
+            {
+                match gather::place(pool, c.user_id, c.automation_id, c.scheduled_for, now).await? {
+                    gather::Place::Alone => propose_brief(pool, c, now).await?,
+                    gather::Place::Waits(at) => return Ok(Outcome::Waits(at)),
+                    gather::Place::With(run) => return Ok(Outcome::WithBrief(run)),
+                }
+            }
             if over_budget(pool, c, now).await? {
                 return Ok(Outcome::Skip("budget"));
             }
@@ -608,7 +624,18 @@ async fn run_one(
                 if !starter.briefs() {
                     return Ok(Outcome::Skip("feature_off"));
                 }
-                crate::brief::compose(pool, c.user_id, &c.action_config).await?
+                let brief = (c.automation_id, &c.action_config, c.timezone.as_str());
+                let asked = crate::brief::compose(pool, c.user_id, brief, c.scheduled_for).await?;
+                if let Some(asked) = &asked {
+                    // Before it starts: those it does not tell work alone.
+                    sqlx::query("UPDATE automation_runs SET input = $2 WHERE id = $1")
+                        .bind(c.id)
+                        .bind((!asked.with.is_empty()).then(|| json!({ "with": asked.with })))
+                        .execute(pool)
+                        .await
+                        .map_err(db_err)?;
+                }
+                asked.map(|a| a.text)
             } else {
                 None
             };
@@ -663,6 +690,39 @@ async fn over_budget(pool: &PgPool, c: &Claimed, now: OffsetDateTime) -> Result<
     )
     .await?;
     Ok(true)
+}
+
+/// It comes around the time of its person's brief, and works alone: once a quarter at most, they are told that the brief can
+/// tell it. The screen of their automations proposes it until they answer.
+async fn propose_brief(pool: &PgPool, c: &Claimed, now: OffsetDateTime) -> Result<(), Error> {
+    let Some((brief, names)) = gather::proposed(pool, c.user_id, now).await? else {
+        return Ok(());
+    };
+    let locale: String = sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
+        .bind(c.user_id)
+        .fetch_one(pool)
+        .await
+        .map_err(db_err)?;
+    let t = &bragnan_notify::text::texts(&locale).brief;
+    let quarter = (u8::from(now.month()) - 1) / 3 + 1;
+    bragnan_notify::notify_system(
+        pool,
+        New {
+            user_id: c.user_id,
+            kind: "automation.in_brief",
+            title: t.name.to_owned(),
+            body: Some(bragnan_notify::text::fill(
+                t.propose,
+                &[("names", &names.join(", "))],
+            )),
+            subject: json!({ "kind": "automation", "id": brief }),
+            priority: Priority::Low,
+            group_key: Some(format!("automation:{brief}")),
+            dedup_key: Some(format!("automation.in_brief:{brief}:{}-{quarter}", now.year())),
+        },
+    )
+    .await
+    .map(|_| ())
 }
 
 async fn start_agent(
@@ -998,6 +1058,22 @@ pub async fn apart(db: &Db, starter: &dyn RunStarter, run: Uuid) -> Result<(), E
     Ok(())
 }
 
+/// It has not begun: what it waits for is not an attempt.
+async fn give_back(pool: &PgPool, c: &Claimed, why: &str, at: OffsetDateTime) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE automation_runs SET attempt = attempt - 1, lease_until = NULL, next_attempt_at = $2, error_code = $3,
+                status = 'queued', apart = NULL
+         WHERE id = $1",
+    )
+    .bind(c.id)
+    .bind(at)
+    .bind(why)
+    .execute(pool)
+    .await
+    .map(|_| ())
+    .map_err(db_err)
+}
+
 /// Writes how a run went, and what comes next.
 async fn settle(
     db: &Db,
@@ -1009,6 +1085,12 @@ async fn settle(
 ) -> Result<(), Error> {
     let pool = db.system();
     let apart = matches!(outcome, Outcome::Apart);
+    let with_brief = matches!(outcome, Outcome::WithBrief(_));
+    let outcome = match outcome {
+        Outcome::Waits(at) => return give_back(pool, c, "waits_for_brief", at).await,
+        Outcome::Later(r) => return give_back(pool, c, r, now + Duration::minutes(1)).await,
+        o => o,
+    };
     let (status, code, next, run_id, task_id, notification_id, finished, started) = match outcome {
         Outcome::Done {
             task_id,
@@ -1017,7 +1099,7 @@ async fn settle(
             stats.succeeded += 1;
             ("succeeded", None, now, None, task_id, notification_id, true, true)
         }
-        Outcome::Started(run) => {
+        Outcome::Started(run) | Outcome::WithBrief(run) => {
             stats.started += 1;
             ("running", None, now, Some(run), None, None, false, true)
         }
@@ -1042,21 +1124,7 @@ async fn settle(
                 false,
             )
         }
-        Outcome::Later(r) => {
-            // Not an attempt: give it back.
-            sqlx::query(
-                    "UPDATE automation_runs SET attempt = attempt - 1, lease_until = NULL, next_attempt_at = $2, error_code = $3,
-                            status = 'queued', apart = NULL
-                     WHERE id = $1",
-                )
-                .bind(c.id)
-                .bind(now + Duration::minutes(1))
-                .bind(r)
-                .execute(pool)
-                .await
-                .map_err(db_err)?;
-            return Ok(());
-        }
+        Outcome::Later(_) | Outcome::Waits(_) => return Ok(()),
         Outcome::Retry(code) if c.attempt < c.max_attempts => {
             stats.retried += 1;
             (
@@ -1093,7 +1161,7 @@ async fn settle(
                 run_id = COALESCE($5, run_id), task_id = COALESCE($6, task_id), notification_id = COALESCE($7, notification_id),
                 finished_at = CASE WHEN $8 THEN COALESCE(finished_at, $9) ELSE finished_at END,
                 started_at = CASE WHEN $10 THEN COALESCE(started_at, $9) ELSE started_at END,
-                apart = CASE WHEN $11 THEN 'waiting' END
+                apart = CASE WHEN $11 THEN 'waiting' END, ending = CASE WHEN $12 THEN 'with_brief' ELSE ending END
              WHERE id = $1",
         )
         .bind(c.id)
@@ -1107,6 +1175,7 @@ async fn settle(
         .bind(now)
         .bind(started)
         .bind(apart)
+        .bind(with_brief)
         .execute(pool)
         .await
         .map_err(db_err)?;
@@ -1287,10 +1356,11 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
         Option<String>,
         bool,
         Option<String>,
+        bool,
     );
     let done: Vec<Row> = sqlx::query_as(
         "SELECT ar.id, ar.automation_id, ar.user_id, a.name, r.status::text, r.cost_micros, r.error_code,
-                ar.ending IS NOT DISTINCT FROM 'nothing', r.stop_reason
+                ar.ending IS NOT DISTINCT FROM 'nothing', r.stop_reason, ar.ending IS NOT DISTINCT FROM 'with_brief'
          FROM automation_runs ar JOIN runs r ON r.id = ar.run_id JOIN automations a ON a.id = ar.automation_id
          WHERE ar.status = 'running' AND r.status IN ('succeeded', 'failed', 'cancelled') LIMIT 200",
     )
@@ -1298,7 +1368,7 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
     .await
     .map_err(db_err)?;
     let n = done.len() as u64;
-    for (id, automation, user, name, status, cost, err, nothing_new, stopped) in done {
+    for (id, automation, user, name, status, cost, err, nothing_new, stopped, with_brief) in done {
         let status = match status.as_str() {
             "succeeded" => "succeeded",
             "cancelled" => "cancelled",
@@ -1317,12 +1387,17 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
         )
         .bind(id)
         .bind(status)
-        .bind(cost)
+        // Its brief counts it.
+        .bind(if with_brief { 0 } else { cost })
         .bind(&code)
         .bind(now)
         .execute(pool)
         .await
         .map_err(db_err)?;
+        // The brief told what it found, or that it failed.
+        if with_brief {
+            continue;
+        }
         // Nothing new: the history says so, and nobody is told (ADR-0194).
         if status == "succeeded" && !nothing_new {
             // What the assistant answered is a message of the automation's subject (ADR-0068).

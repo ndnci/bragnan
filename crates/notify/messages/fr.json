@@ -370,7 +370,9 @@
     "reminders": "mes rappels du jour",
     "mail": "les e-mails reçus depuis hier qui attendent quelque chose de ma part",
     "inbox": "ce que je n’ai pas encore lu dans Bragnan, donné ci-dessous",
-    "rules": "Commencez par ce qui ne peut pas attendre, et dites quand. Laissez de côté ce qui n’a rien de nouveau. Si vous ne pouvez pas consulter l’un de ces éléments, dites-le en une ligne à la fin. Lisez et dites seulement : ne changez rien, n’envoyez rien et ne répondez à personne."
+    "rules": "Commencez par ce qui ne peut pas attendre, et dites quand. Laissez de côté ce qui n’a rien de nouveau. Si vous ne pouvez pas consulter l’un de ces éléments, dites-le en une ligne à la fin. Lisez et dites seulement : ne changez rien, n’envoyez rien et ne répondez à personne.",
+    "together": "Faites ensuite ce que demande chacune de mes automatisations ci-dessous, qui seraient arrivées seules vers cette heure. Donnez à chacune une courte partie portant son nom, après le reste. Ce qui est dit plus haut sur le fait de seulement lire vaut pour le résumé lui-même : faites ce qu’elles demandent.",
+    "propose": "{names} : vers l’heure de votre résumé matinal. Il peut vous donner ce que vos automatisations trouvent : un seul message au lieu de plusieurs, et votre modèle d’IA payé une seule fois. Ouvrez le résumé pour les y mettre, ou pour les garder à part."
   },
   "task": {
     "ask": "Faites cette tâche : {title}",

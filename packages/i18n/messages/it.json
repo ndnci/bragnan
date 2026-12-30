@@ -1886,6 +1886,7 @@
       "key_needed": "Questo server richiede una chiave: incollala qui.",
       "key_rejected": "Il fornitore ha rifiutato questa chiave. Verifica che sia copiata per intero e ancora attiva.",
       "key_no_credit": "Questa chiave funziona, ma il suo account non ha più credito. Ricaricalo presso il fornitore e riprova.",
+      "not_for_brief": "Il brief del mattino non può dire cosa trova questa automazione. Considera le automazioni che chiedono qualcosa a Bragnan, che vengono eseguite al massimo una volta al giorno e che danno sempre la loro risposta.",
       "providers_mixed": "I tuoi provider e quelli prestati a tutti hanno ciascuno il proprio ordine.",
       "provider_unreachable": "Il fornitore non ha risposto. Verifica l’indirizzo o riprova tra un momento.",
       "not_connected": "GitHub non è collegato. Collegalo in Il mio Bragnan, GitHub.",
@@ -4908,7 +4909,8 @@
         "interrupted": "il server si è fermato prima della fine",
         "sandbox_unavailable": "la sandbox non è raggiungibile",
         "script_invalid": "la sandbox ha rifiutato il programma",
-        "forbidden": "non consentito su questa istanza"
+        "forbidden": "non consentito su questa istanza",
+        "waits_for_brief": "aspetta il brief del mattino, che le dice"
       },
       "statusesInfo": {
         "queued": "Inizia appena arriva il suo turno.",
@@ -4923,7 +4925,8 @@
       "endings": {
         "nothing": "niente di nuovo",
         "notify": "ti ha avvisato",
-        "wake": "ha svegliato Bragnan"
+        "wake": "ha svegliato Bragnan",
+        "with_brief": "detto nel brief del mattino"
       },
       "openRequest": "Apri la richiesta",
       "goPast": "Lascialo andare oltre i limiti"
@@ -5150,6 +5153,29 @@
       "label": "Va oltre i limiti di una richiesta",
       "help": "A un limite di passaggi, azioni, token o tempo, prosegue da solo, {count, plural, one {una volta} other {fino a # volte}}, invece di fermarsi con ciò che ha: nessuno è lì per dargliene di più. Ogni volta può usarne altrettanto, quindi può costare di più. I budget lo fermano comunque.",
       "forbidden": "Un amministratore ha deciso che nessuna richiesta va oltre un limite. Si ferma lì, con ciò che ha."
+    },
+    "counts": {
+      "done": "{count} completate",
+      "doneInfo": "Esecuzioni degli ultimi {$automationCountedDays} giorni che sono arrivate alla fine.",
+      "stopped": "{count} fermate a un limite",
+      "stoppedInfo": "Esecuzioni degli ultimi {$automationCountedDays} giorni che un limite ha fermato prima della fine: hanno dato quello che avevano. Nelle sue impostazioni, può superare i limiti.",
+      "failed": "{count} non riuscite",
+      "failedInfo": "Esecuzioni degli ultimi {$automationCountedDays} giorni che un errore ha fermato. Apri l'automazione per leggere il motivo."
+    },
+    "inBrief": {
+      "badge": "Nel brief del mattino",
+      "badgeInfo": "Nei giorni in cui arrivano entrambi, il tuo brief del mattino ti dice cosa trova: un messaggio e una richiesta al tuo modello. Negli altri giorni arriva da sola.",
+      "put": "Dillo nel brief del mattino: un messaggio invece di due e una richiesta al tuo modello",
+      "putNamed": "Dillo nel brief del mattino per «{name}»",
+      "takeOut": "Toglila dal brief del mattino: arriva da sola, al suo orario",
+      "takeOutNamed": "Togli «{name}» dal brief del mattino",
+      "putDone": "Il tuo prossimo brief del mattino glielo dice.",
+      "takenOut": "Da ora in poi arriva da sola.",
+      "keptApart": "Restano separate. Il pulsante sulla loro scheda lo cambia in qualsiasi momento.",
+      "proposeTitle": "Dirlo nel tuo brief del mattino?",
+      "propose": "{count, plural, one {{names} arriva intorno all'orario del tuo brief.} other {{names} arrivano intorno all'orario del tuo brief.}} Detto nel brief, ricevi un messaggio invece di diversi e paghi una richiesta al tuo modello invece di una per ciascuna.",
+      "accept": "Metti nel brief",
+      "keepApart": "Tieni separate"
     }
   },
   "files": {
@@ -16203,7 +16229,32 @@
     "sentNow": "Il tuo riepilogo è in fase di scrittura. Arriva nella tua posta in arrivo.",
     "history": "Vedi i precedenti",
     "remove": "Rimuovi",
-    "removeConfirm": "Rimuovere il tuo riepilogo mattutino e la sua cronologia? Puoi configurarne un altro in qualsiasi momento."
+    "removeConfirm": "Rimuovere il tuo riepilogo mattutino e la sua cronologia? Puoi configurarne un altro in qualsiasi momento.",
+    "gathers": {
+      "label": "Le tue altre automazioni",
+      "hint": "Il brief può dire cosa trovano, invece di un messaggio ciascuna. Questo vale per quelle che chiedono qualcosa a Bragnan al massimo una volta al giorno e ti dicono la risposta ogni volta.",
+      "now": "Nel brief ora: {names}",
+      "chosen": {
+        "name": "Solo quelle che ci metto io",
+        "about": "Una per una, con il pulsante sulla loro scheda"
+      },
+      "same_time": {
+        "name": "Quelle dello stesso orario",
+        "about": "Impostate esattamente all'orario del brief"
+      },
+      "one_hour": {
+        "name": "Entro un'ora",
+        "about": "Fino a un'ora prima o dopo il brief"
+      },
+      "two_hours": {
+        "name": "Entro due ore",
+        "about": "Fino a due ore prima o dopo il brief"
+      },
+      "three_hours": {
+        "name": "Entro tre ore",
+        "about": "Fino a tre ore prima o dopo il brief"
+      }
+    }
   },
   "lanes": {
     "move": "Sposta",
@@ -16512,7 +16563,9 @@
     },
     "tryBrowser": "Apre una pagina vuota in questo browser, per vedere che si avvia e cosa i siti vedono di esso.",
     "openStopped": "Leggi tutto ciò che ha trovato prima di fermarsi e scrivi lì per chiedere il resto.",
-    "goPast": "Dalla sua prossima esecuzione, prosegue da solo a un limite invece di fermarsi lì. Può costare di più. I budget lo fermano comunque."
+    "goPast": "Dalla sua prossima esecuzione, prosegue da solo a un limite invece di fermarsi lì. Può costare di più. I budget lo fermano comunque.",
+    "putInBrief": "Dal prossimo brief, dice cosa trovano. Nei giorni in cui il brief non arriva, arrivano da sole.",
+    "keepApart": "Non cambia nulla e Bragnan non lo propone più per queste."
   },
   "selfCheck": {
     "title": "Controlla prima di rispondere",

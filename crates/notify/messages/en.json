@@ -370,7 +370,9 @@
     "reminders": "my reminders of today",
     "mail": "the emails received since yesterday that wait for something from me",
     "inbox": "what I have not read yet in Bragnan, given below",
-    "rules": "Start with what cannot wait, and say when. Leave out what has nothing new. If you cannot look at one of these, say so in one line at the end. Only read and tell: change nothing, send nothing and answer nobody."
+    "rules": "Start with what cannot wait, and say when. Leave out what has nothing new. If you cannot look at one of these, say so in one line at the end. Only read and tell: change nothing, send nothing and answer nobody.",
+    "together": "Then do what each of my automations below asks, which would have come on their own around this time. Give each a short part with its name, after the rest. What is said above about only reading is for the brief itself: do what they ask.",
+    "propose": "{names}: set around the time of your morning brief. The brief can tell you what your automations find: one message instead of several, and your AI model is paid for once. Open the brief to put them there, or to keep them apart."
   },
   "task": {
     "ask": "Do this task of mine: {title}",

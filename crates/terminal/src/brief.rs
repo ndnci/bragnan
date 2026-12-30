@@ -17,6 +17,7 @@ pub struct Wanted {
     pub reads: Option<Vec<String>>,
     pub words: Option<String>,
     pub past_limits: Option<bool>,
+    pub gathers: Option<String>,
 }
 
 impl Wanted {
@@ -40,6 +41,7 @@ impl Wanted {
             "reads": or(self.reads.map(lower), "reads", json!(["calendar", "tasks", "reminders", "inbox"])),
             "words": or(self.words.map(|w| json!(w)), "words", Value::Null),
             "past_limits": or(self.past_limits.map(|p| json!(p)), "past_limits", json!(true)),
+            "gathers": or(self.gathers.map(|g| json!(g)), "gathers", json!("chosen")),
         })
     }
 }
@@ -80,6 +82,16 @@ fn said(brief: &Value) -> String {
     ];
     if let Some(words) = brief["words"].as_str() {
         lines.push(format!("And: {}", clean(words)));
+    }
+    let gathers = match brief["gathers"].as_str() {
+        Some("same_time") => "at the same time",
+        Some("one_hour") => "within an hour",
+        Some("two_hours") => "within two hours",
+        Some("three_hours") => "within three hours",
+        _ => "",
+    };
+    if !gathers.is_empty() {
+        lines.push(format!("Tells what your automations ask {gathers} of it."));
     }
     if brief["past_limits"] == false {
         lines.push("It stops at the limits of one request, with what it has.".to_owned());
@@ -150,15 +162,16 @@ mod tests {
             reads: None,
             words: None,
             past_limits: None,
+            gathers: None,
         };
         let first = wanted(None, Some(vec!["sa", " su"])).over(&Value::Null);
         assert_eq!(first["time"], "07:30");
         assert_eq!(first["days"], json!(["SA", "SU"]));
-        let there = json!({ "time": "06:00", "days": ["MO"], "reads": ["tasks"], "words": "The weather", "past_limits": false });
+        let there = json!({ "time": "06:00", "days": ["MO"], "reads": ["tasks"], "words": "The weather", "past_limits": false, "gathers": "one_hour" });
         let changed = wanted(Some("08:15"), None).over(&there);
         assert_eq!(
             changed,
-            json!({ "time": "08:15", "days": ["MO"], "reads": ["tasks"], "words": "The weather", "past_limits": false })
+            json!({ "time": "08:15", "days": ["MO"], "reads": ["tasks"], "words": "The weather", "past_limits": false, "gathers": "one_hour" })
         );
     }
 }

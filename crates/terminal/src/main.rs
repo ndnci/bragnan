@@ -534,6 +534,10 @@ enum BriefCmd {
         /// At the limits the instance sets for one request: go on `past` them, or `stop` with what it has
         #[arg(long, value_parser = ["past", "stop"])]
         limits: Option<String>,
+        /// The automations it tells by itself, those that come around its time: chosen (only those put there one by one),
+        /// same_time, one_hour, two_hours or three_hours
+        #[arg(long, value_parser = ["chosen", "same_time", "one_hour", "two_hours", "three_hours"])]
+        gathers: Option<String>,
     },
     /// Pause it
     Off,
@@ -727,6 +731,13 @@ enum AutomationCmd {
     Limits {
         automation: String,
         #[arg(value_parser = ["past", "stop"])]
+        state: String,
+    },
+    /// Whether the morning brief tells it, in one message and one request: `in`, `out`, or `auto` as the brief says for
+    /// what comes around its time
+    Brief {
+        automation: String,
+        #[arg(value_parser = ["in", "out", "auto"])]
         state: String,
     },
     /// Asks Bragnan to repair or change one: it knows its settings and its last runs, and shows you each change first
@@ -1240,6 +1251,7 @@ async fn run(cli: Cli) -> Result<u8> {
                 reads,
                 words,
                 limits,
+                gathers,
             }) => {
                 let wanted = brief::Wanted {
                     time,
@@ -1247,6 +1259,7 @@ async fn run(cli: Cli) -> Result<u8> {
                     reads,
                     words,
                     past_limits: limits.map(|l| l == "past"),
+                    gathers,
                 };
                 brief::set(c, wanted, out).await?
             }
@@ -1397,6 +1410,14 @@ async fn run(cli: Cli) -> Result<u8> {
             }
             Some(AutomationCmd::Limits { automation, state }) => {
                 automations::limits(c, &automation, state == "past", out).await?;
+            }
+            Some(AutomationCmd::Brief { automation, state }) => {
+                let told = match state.as_str() {
+                    "in" => Some(true),
+                    "out" => Some(false),
+                    _ => None,
+                };
+                automations::in_brief(c, &automation, told, out).await?;
             }
             Some(AutomationCmd::Ask { automation, words }) => {
                 return automations::ask(c, &automation, &words.join(" "), out).await;

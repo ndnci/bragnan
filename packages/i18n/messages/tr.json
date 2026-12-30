@@ -1886,6 +1886,7 @@
       "key_needed": "Bu sunucu bir anahtar istiyor: buraya yapıştırın.",
       "key_rejected": "Sağlayıcı bu anahtarı reddetti. Tam olarak kopyalandığından ve hala aktif olduğundan emin olun.",
       "key_no_credit": "Bu anahtar çalışıyor ancak hesabında kredi kalmamış. Sağlayıcıya kredi ekleyin, ardından tekrar deneyin.",
+      "not_for_brief": "Sabah özeti bu otomasyonun ne bulduğunu söyleyemez. Yalnızca Bragnan'a bir şey soran, günde en fazla bir kez çalışan ve her zaman yanıtını veren otomasyonları kapsar.",
       "providers_mixed": "Kendi sağlayıcılarınızın ve herkese ödünç verilen sağlayıcıların her birinin kendi sırası vardır.",
       "provider_unreachable": "Sağlayıcı yanıt vermedi. Adresi kontrol edin veya bir süre sonra tekrar deneyin.",
       "not_connected": "GitHub bağlı değil. Bragnan'ım, GitHub bölümünden bağlayın.",
@@ -4908,7 +4909,8 @@
         "interrupted": "sunucu bitmeden önce durdu",
         "sandbox_unavailable": "korumalı alana ulaşılamadı",
         "script_invalid": "korumalı alan programı reddetti",
-        "forbidden": "bu örnekte izin verilmiyor"
+        "forbidden": "bu örnekte izin verilmiyor",
+        "waits_for_brief": "sabah özetini bekliyor, o da ona söylüyor"
       },
       "statusesInfo": {
         "queued": "Sırası gelir gelmez başlar.",
@@ -4923,7 +4925,8 @@
       "endings": {
         "nothing": "yeni bir şey yok",
         "notify": "size bildirim gönderdi",
-        "wake": "Bragnan'ı uyandırdı"
+        "wake": "Bragnan'ı uyandırdı",
+        "with_brief": "sabah özetinde söylendi"
       },
       "openRequest": "İsteği aç",
       "goPast": "Sınırları aşmasına izin ver"
@@ -5150,6 +5153,29 @@
       "label": "Tek bir isteğin sınırlarını aş",
       "help": "Adım, eylem, token veya süre sınırına ulaştığında, elindekilerle durmak yerine kendi kendine devam eder, {count, plural, one {bir kez} other {en fazla # kez}}: ona daha fazlasını verecek kimse yoktur. Her seferinde aynı miktarı yeniden kullanabilir, bu yüzden daha pahalıya mal olabilir. Bütçeler yine de onu durdurur.",
       "forbidden": "Bir yönetici, hiçbir isteğin bir sınırı aşmamasına karar verdi. Orada, elindekilerle durur."
+    },
+    "counts": {
+      "done": "{count} tamamlandı",
+      "doneInfo": "Son {$automationCountedDays} gün içinde sonuna kadar giden çalışmalar.",
+      "stopped": "{count} bir sınırda durdu",
+      "stoppedInfo": "Son {$automationCountedDays} gün içinde bir sınırın sonuna varmadan durdurduğu çalışmalar: ellerinden geleni yaptılar. Ayarlarında sınırların ötesine geçebilir.",
+      "failed": "{count} başarısız oldu",
+      "failedInfo": "Son {$automationCountedDays} gün içinde bir hatanın durdurduğu çalışmalar. Nedenini okumak için otomasyonu açın."
+    },
+    "inBrief": {
+      "badge": "Sabah özetinde",
+      "badgeInfo": "İkisinin de geldiği günlerde, sabah özetiniz size bulduklarını söyler: tek bir mesaj ve modelinize tek bir istek. Diğer günlerde tek başına gelir.",
+      "put": "Sabah özetinde söyleyin: iki mesaj yerine tek mesaj ve modelinize tek istek",
+      "putNamed": "Sabah özetinde “{name}” söyleyin",
+      "takeOut": "Sabah özetinden çıkarın: kendi zamanında tek başına gelir",
+      "takeOutNamed": "“{name}” sabah özetinden çıkarın",
+      "putDone": "Bir sonraki sabah özetiniz bunu söyler.",
+      "takenOut": "Artık tek başına geliyor.",
+      "keptApart": "Ayrı kalıyorlar. Kartlarındaki düğme bunu istediğiniz zaman değiştirir.",
+      "proposeTitle": "Sabah özetinizde söylensin mi?",
+      "propose": "{count, plural, one {{names} özetinizin zamanında geliyor.} other {{names} özetinizin zamanında geliyor.}} İçinde söylendiğinde, birkaç mesaj yerine tek mesaj alırsınız ve her biri için ayrı ayrı ödeme yapmak yerine modelinize tek istek için ödeme yaparsınız.",
+      "accept": "Özete ekleyin",
+      "keepApart": "Ayrı tutun"
     }
   },
   "files": {
@@ -16203,7 +16229,32 @@
     "sentNow": "Özetiniz yazılıyor. Gelen kutunuza düşer.",
     "history": "Geçmiş olanları görün",
     "remove": "Kaldır",
-    "removeConfirm": "Sabah özetinizi ve geçmişini kaldırmak istiyor musunuz? İstediğiniz zaman yeni bir tane ayarlayabilirsiniz."
+    "removeConfirm": "Sabah özetinizi ve geçmişini kaldırmak istiyor musunuz? İstediğiniz zaman yeni bir tane ayarlayabilirsiniz.",
+    "gathers": {
+      "label": "Diğer otomasyonlarınız",
+      "hint": "Özet, her biri için ayrı mesaj yerine bulduklarını söyleyebilir. Bu, Bragnan'a günde en fazla bir kez bir şey soran ve her seferinde size yanıtı söyleyen otomasyonlar içindir.",
+      "now": "Şu anda özette: {names}",
+      "chosen": {
+        "name": "Yalnızca oraya koyduklarım",
+        "about": "Tek tek, kartlarındaki düğmeyle"
+      },
+      "same_time": {
+        "name": "Aynı zamandakiler",
+        "about": "Tam olarak özetin zamanına ayarlanmış"
+      },
+      "one_hour": {
+        "name": "Bir saat içinde",
+        "about": "Özetten en fazla bir saat önce veya sonra"
+      },
+      "two_hours": {
+        "name": "İki saat içinde",
+        "about": "Özetten en fazla iki saat önce veya sonra"
+      },
+      "three_hours": {
+        "name": "Üç saat içinde",
+        "about": "Özetten en fazla üç saat önce veya sonra"
+      }
+    }
   },
   "lanes": {
     "move": "Taşı",
@@ -16512,7 +16563,9 @@
     },
     "tryBrowser": "Bu tarayıcıda boş bir sayfa açar, başladığını ve sitelerin ondan ne gördüğünü görmek için.",
     "openStopped": "Durmadan önce bulduğu her şeyi okuyun ve geri kalanını istemek için oraya yazın.",
-    "goPast": "Bir sonraki çalışmasından itibaren, bir sınırda durmak yerine kendi kendine devam eder. Daha pahalıya mal olabilir. Bütçeler yine de onu durdurur."
+    "goPast": "Bir sonraki çalışmasından itibaren, bir sınırda durmak yerine kendi kendine devam eder. Daha pahalıya mal olabilir. Bütçeler yine de onu durdurur.",
+    "putInBrief": "Bir sonraki özetten itibaren bulduklarını söyler. Özetin gelmediği günlerde tek başlarına gelirler.",
+    "keepApart": "Hiçbir şey değişmez ve Bragnan bunlar için bir daha önermez."
   },
   "selfCheck": {
     "title": "Yanıtlamadan önce kontrol edin",

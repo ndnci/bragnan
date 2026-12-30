@@ -158,6 +158,17 @@ pub async fn show(client: &mut Client, said: &str, out: Out) -> Result<()> {
     if a["action_config"]["past_limits"] == false {
         lines.push("It stops at the limits of one request, with what it has.".to_owned());
     }
+    match text(&a, "in_brief") {
+        "told" => lines.push("Your morning brief tells it, on the days both come.".to_owned()),
+        "proposed" => lines.push(format!(
+            "It comes around the time of your morning brief, which can tell it: bragnan automations brief {} in",
+            tail(text(&a, "id"))
+        )),
+        _ => {}
+    }
+    if let Some(counts) = counted(&a["counts"]) {
+        lines.push(counts);
+    }
     let runs = client.get(&path_of(&a, "/runs?limit=5")).await?;
     lines.extend(rows(&runs).iter().map(|r| format!("  {}", ran(r))));
     if rows(&runs).first().is_some_and(|r| text(r, "status") == "failed") {
@@ -199,6 +210,31 @@ pub async fn limits(client: &mut Client, said: &str, past: bool, out: Out) -> Re
             "It goes on past the limits of one request, as often as the instance allows. Your budgets still stop it."
         } else {
             "It stops at the limits of one request, with what it has."
+        },
+    );
+    Ok(())
+}
+
+/// How its latest runs ended.
+fn counted(counts: &Value) -> Option<String> {
+    let of = |key: &str| counts[key].as_i64().unwrap_or_default();
+    let (done, stopped, failed) = (of("done"), of("stopped"), of("failed"));
+    (done + stopped + failed > 0)
+        .then(|| format!("In the last 30 days: {done} done, {stopped} stopped at a limit, {failed} failed."))
+}
+
+/// Whether the morning brief tells it; nothing: as the brief says for what comes around its time.
+pub async fn in_brief(client: &mut Client, said: &str, told: Option<bool>, out: Out) -> Result<()> {
+    let a = one(client, said).await?;
+    let now = client
+        .put(&path_of(&a, "/in-brief"), &json!({ "in_brief": told }))
+        .await?;
+    out.done(
+        &now,
+        if text(&now, "in_brief") == "told" {
+            "Your morning brief tells it, on the days both come. On the other days it comes alone."
+        } else {
+            "It comes alone."
         },
     );
     Ok(())

@@ -370,7 +370,9 @@
     "reminders": "tämän päivän muistutuksiani",
     "mail": "eilisestä lähtien saapuneita sähköposteja, jotka odottavat minulta jotain",
     "inbox": "mitä en ole vielä lukenut Bragnanissa, alla annettuna",
-    "rules": "Aloita siitä, mikä ei voi odottaa, ja kerro milloin. Jätä pois se, missä ei ole mitään uutta. Jos et voi tarkastella jotakin näistä, sano se yhdellä rivillä lopussa. Lue ja kerro vain: älä muuta mitään, älä lähetä mitään äläkä vastaa kenellekään."
+    "rules": "Aloita siitä, mikä ei voi odottaa, ja kerro milloin. Jätä pois se, missä ei ole mitään uutta. Jos et voi tarkastella jotakin näistä, sano se yhdellä rivillä lopussa. Lue ja kerro vain: älä muuta mitään, älä lähetä mitään äläkä vastaa kenellekään.",
+    "together": "Tee sitten se, mitä kukin alla olevista automaatioistani pyytää; ne olisivat tulleet itsestään suunnilleen tähän aikaan. Anna kullekin lyhyt osio nimellään muun jälkeen. Se, mitä yllä sanotaan vain lukemisesta, koskee itse tiivistelmää: tee se, mitä ne pyytävät.",
+    "propose": "{names}: asetettu aamukatsauksesi ajankohdan ympärille. Katsaus voi kertoa, mitä automaatiosi löytävät: yksi viesti useiden sijaan, ja tekoälymallistasi maksetaan vain kerran. Avaa katsaus lisätäksesi ne sinne tai pitääksesi ne erillään."
   },
   "task": {
     "ask": "Tee tämä tehtäväni: {title}",
