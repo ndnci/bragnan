@@ -12885,7 +12885,7 @@
       "what": {
         "passkeys_alone": {
           "name": "Ihmiset, joilla on pääsyavain eikä salasanaa",
-          "text": "{count, plural, one {# henkilö kirjautuu} other {# henkilöä kirjautuu}} sisään vain pääsyavaimella, ja pääsyavain toimii yhdessä verkkotunnuksessa. Ennen muutosta heidän on asetettava salasana tai toinen tapa kirjautua sisään, tai he eivät pääse takaisin sisään."
+          "text": "{count, plural, one {# henkilö kirjautuu} other {# ihmistä kirjautuu}} sisään pelkällä pääsytunnuksella, ja pääsytunnus toimii vain yhdessä verkkotunnuksessa. Salasana tai muu tapa kirjautua sisään uudessa osoitteessa tarvitaan, tai muuten takaisin sisään ei enää pääse."
         },
         "passkeys": {
           "name": "Pääsyavaimet",
@@ -12893,7 +12893,7 @@
         },
         "oidc": {
           "name": "Kertakirjautuminen (OpenID Connect)",
-          "text": "Lisää tämä paluuosoite kirjautumispalveluntarjoajalle ennen muutosta, tai ihmiset eivät voi kirjautua sisään sillä tavalla."
+          "text": "Lisää tämä paluuosoite kirjautumispalveluntarjoajalle. Siihen asti ihmiset eivät voi kirjautua sisään tällä tavalla uudessa osoitteessa."
         },
         "saml": {
           "name": "Kertakirjautuminen (SAML)",

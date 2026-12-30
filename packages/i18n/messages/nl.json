@@ -12885,7 +12885,7 @@
       "what": {
         "passkeys_alone": {
           "name": "Mensen met een passkey en geen wachtwoord",
-          "text": "{count, plural, one {# persoon meldt} other {# personen melden}} zich alleen met een passkey aan, en een passkey werkt op één domein. Vóór de wijziging stellen ze een wachtwoord of een andere manier van aanmelden in, anders kunnen ze niet meer inloggen."
+          "text": "{count, plural, one {# persoon meldt zich} other {# personen melden zich}} alleen met een passkey aan, en een passkey werkt op één domein. Ze hebben een wachtwoord of een andere manier nodig om op het nieuwe adres in te loggen, anders kunnen ze niet meer inloggen."
         },
         "passkeys": {
           "name": "Passkeys",
@@ -12893,7 +12893,7 @@
         },
         "oidc": {
           "name": "Single sign-on (OpenID Connect)",
-          "text": "Voeg dit retour-adres vóór de wijziging toe bij de aanmeldprovider, anders kunnen mensen zich niet op die manier aanmelden."
+          "text": "Voeg dit retouradres toe bij de aanmeldprovider. Tot die tijd kunnen mensen op die manier niet inloggen op het nieuwe adres."
         },
         "saml": {
           "name": "Single sign-on (SAML)",

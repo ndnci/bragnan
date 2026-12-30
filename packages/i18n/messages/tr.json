@@ -12878,14 +12878,14 @@
         "itself": "Bragnan bunu kendisi yapar"
       },
       "called": "Eski adresi kullanıyor",
-      "calledInfo": "En son {when} tarihinde {domain} üzerinden geldi. Ona yeni adresi verin.",
+      "calledInfo": "En son {domain} üzerinden, {when} geldi. Ona yeni adresi verin.",
       "openPage": "{name} sayfasını aç",
       "chat": "{name} uygulamasının ayarlarında, mesajları alan adresi değiştirin.",
       "chatItself": "Bragnan yeniden başladığında {name} uygulamasına yeni adresi verir.",
       "what": {
         "passkeys_alone": {
           "name": "Parolası olmayan, geçiş anahtarı kullanan kişiler",
-          "text": "{count, plural, one {# kişi} other {# kişi}} yalnızca geçiş anahtarıyla oturum açıyor ve bir geçiş anahtarı tek bir alan adında çalışır. Değişiklikten önce bir parola veya başka bir oturum açma yöntemi belirlemeliler, aksi halde geri giremezler."
+          "text": "{count, plural, one {# kişi yalnızca geçiş anahtarıyla} other {# kişi yalnızca geçiş anahtarıyla}} oturum açar ve bir geçiş anahtarı tek bir alan adında çalışır. Yeni adreste oturum açmak için bir parolaya veya başka bir yönteme ihtiyaçları vardır; aksi takdirde geri dönemezler."
         },
         "passkeys": {
           "name": "Geçiş anahtarları",
@@ -12893,7 +12893,7 @@
         },
         "oidc": {
           "name": "Tek oturum açma (OpenID Connect)",
-          "text": "Değişiklikten önce bu dönüş adresini oturum açma sağlayıcısına ekleyin, aksi halde kişiler bu şekilde oturum açamaz."
+          "text": "Bu dönüş adresini oturum açma sağlayıcısında ekleyin. O zamana kadar kişiler yeni adreste bu şekilde oturum açamaz."
         },
         "saml": {
           "name": "Tek oturum açma (SAML)",

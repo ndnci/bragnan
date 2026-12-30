@@ -12885,7 +12885,7 @@
       "what": {
         "passkeys_alone": {
           "name": "Personnes avec une clé d’accès et sans mot de passe",
-          "text": "{count, plural, one {# personne se connecte} other {# personnes se connectent}} uniquement avec une clé d’accès, et une clé d’accès fonctionne sur un seul domaine. Avant le changement, il faut définir un mot de passe ou une autre façon de se connecter, sinon il ne sera plus possible de revenir."
+          "text": "{count, plural, one {# personne se connecte} other {# personnes se connectent}} uniquement avec une clé d’accès, et une clé d’accès ne fonctionne que sur un seul domaine. Il leur faut un mot de passe ou un autre moyen de se connecter à la nouvelle adresse, sinon elles ne pourront plus revenir."
         },
         "passkeys": {
           "name": "Clés d’accès",
@@ -12893,7 +12893,7 @@
         },
         "oidc": {
           "name": "Authentification unique (OpenID Connect)",
-          "text": "Ajoutez cette adresse de retour chez le fournisseur d’authentification avant le changement, sinon les personnes ne peuvent pas se connecter de cette façon."
+          "text": "Ajoutez cette adresse de retour chez le fournisseur d’authentification. D’ici là, les personnes ne peuvent pas se connecter de cette manière à la nouvelle adresse."
         },
         "saml": {
           "name": "Authentification unique (SAML)",

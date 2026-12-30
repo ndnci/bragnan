@@ -12885,7 +12885,7 @@
       "what": {
         "passkeys_alone": {
           "name": "People with a passkey and no password",
-          "text": "{count, plural, one {# person signs} other {# people sign}} in with a passkey only, and a passkey works on one domain. Before the change, they set a password or another way to sign in, or they cannot come back in."
+          "text": "{count, plural, one {# person signs} other {# people sign}} in with a passkey only, and a passkey works on one domain. They need a password or another way to sign in at the new address, or they cannot come back in."
         },
         "passkeys": {
           "name": "Passkeys",
@@ -12893,7 +12893,7 @@
         },
         "oidc": {
           "name": "Single sign-on (OpenID Connect)",
-          "text": "Add this return address at the sign-on provider before the change, or people cannot sign in that way."
+          "text": "Add this return address at the sign-on provider. Until then, people cannot sign in that way at the new address."
         },
         "saml": {
           "name": "Single sign-on (SAML)",

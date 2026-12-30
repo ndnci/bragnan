@@ -12885,7 +12885,7 @@
       "what": {
         "passkeys_alone": {
           "name": "Personas con una clave de acceso y sin contraseña",
-          "text": "{count, plural, one {# persona inicia} other {# personas inician}} sesión solo con una clave de acceso, y una clave de acceso funciona en un solo dominio. Antes del cambio, hay que establecer una contraseña u otra forma de iniciar sesión, o no se podrá volver a entrar."
+          "text": "{count, plural, one {# persona inicia sesión} other {# personas inician sesión}} solo con una clave de acceso, y una clave de acceso funciona en un dominio. Necesitan una contraseña u otra forma de iniciar sesión en la nueva dirección, o no podrán volver a entrar."
         },
         "passkeys": {
           "name": "Claves de acceso",
@@ -12893,7 +12893,7 @@
         },
         "oidc": {
           "name": "Inicio de sesión único (OpenID Connect)",
-          "text": "Añade esta dirección de retorno en el proveedor de inicio de sesión antes del cambio, o las personas no podrán iniciar sesión de esa forma."
+          "text": "Añade esta dirección de retorno en el proveedor de inicio de sesión. Hasta entonces, las personas no podrán iniciar sesión de esa forma en la nueva dirección."
         },
         "saml": {
           "name": "Inicio de sesión único (SAML)",

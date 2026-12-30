@@ -12885,7 +12885,7 @@
       "what": {
         "passkeys_alone": {
           "name": "Persone con una passkey e senza password",
-          "text": "{count, plural, one {# persona accede} other {# persone accedono}} solo con una passkey, e una passkey funziona su un solo dominio. Prima della modifica, devono impostare una password o un altro metodo di accesso, altrimenti non possono rientrare."
+          "text": "{count, plural, one {# persona accede} other {# persone accedono}} solo con una passkey, e una passkey funziona su un solo dominio. Hanno bisogno di una password o di un altro modo per accedere al nuovo indirizzo, altrimenti non potranno più rientrare."
         },
         "passkeys": {
           "name": "Passkey",
@@ -12893,7 +12893,7 @@
         },
         "oidc": {
           "name": "Accesso singolo (OpenID Connect)",
-          "text": "Aggiungi questo indirizzo di ritorno presso il provider di accesso prima della modifica, altrimenti le persone non possono accedere in quel modo."
+          "text": "Aggiungi questo indirizzo di ritorno presso il provider di accesso. Fino ad allora, le persone non potranno accedere in quel modo al nuovo indirizzo."
         },
         "saml": {
           "name": "Accesso singolo (SAML)",

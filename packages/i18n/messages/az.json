@@ -12885,7 +12885,7 @@
       "what": {
         "passkeys_alone": {
           "name": "Şifrəsi olmayan, yalnız keçid açarı olan şəxslər",
-          "text": "{count, plural, one {# şəxs} other {# şəxs}} yalnız keçid açarı ilə daxil olur və keçid açarı bir domendə işləyir. Dəyişiklikdən əvvəl onlar şifrə və ya başqa daxil olma üsulu təyin etməlidirlər, əks halda geri qayıda bilməzlər."
+          "text": "{count, plural, one {# nəfər yalnız keçid açarı ilə daxil olur} other {# nəfər yalnız keçid açarı ilə daxil olur}}, və keçid açarı yalnız bir domen üzərində işləyir. Onlara yeni ünvanda daxil olmaq üçün şifrə və ya başqa bir üsul lazımdır, əks halda geri daxil ola bilməzlər."
         },
         "passkeys": {
           "name": "Keçid açarları",
@@ -12893,7 +12893,7 @@
         },
         "oidc": {
           "name": "Vahid giriş (OpenID Connect)",
-          "text": "Dəyişiklikdən əvvəl bu qayıdış ünvanını giriş provayderində əlavə edin, əks halda insanlar bu üsulla daxil ola bilməzlər."
+          "text": "Bu qayıdış ünvanını giriş provayderində əlavə edin. O vaxta qədər insanlar yeni ünvanda bu üsulla daxil ola bilməzlər."
         },
         "saml": {
           "name": "Vahid giriş (SAML)",

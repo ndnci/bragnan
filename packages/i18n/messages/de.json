@@ -12885,7 +12885,7 @@
       "what": {
         "passkeys_alone": {
           "name": "Personen mit einem Passkey und ohne Passwort",
-          "text": "{count, plural, one {# Person meldet sich} other {# Personen melden sich}} nur mit einem Passkey an, und ein Passkey funktioniert auf einer Domain. Vor der Änderung haben sie ein Passwort oder eine andere Anmeldemethode eingerichtet, sonst können sie sich nicht wieder anmelden."
+          "text": "{count, plural, one {# Person meldet sich} other {# Personen melden sich}} nur mit einem Passkey an, und ein Passkey funktioniert nur für eine Domain. Diese benötigen ein Passwort oder eine andere Anmeldemöglichkeit unter der neuen Adresse, sonst können sie sich nicht wieder anmelden."
         },
         "passkeys": {
           "name": "Passkeys",
@@ -12893,7 +12893,7 @@
         },
         "oidc": {
           "name": "Single Sign-on (OpenID Connect)",
-          "text": "Füge diese Rückkehradresse vor der Änderung beim Anmeldeanbieter hinzu, sonst können sich Personen nicht auf diese Weise anmelden."
+          "text": "Füge diese Rückkehradresse beim Anmeldeanbieter hinzu. Bis dahin können sich Personen unter der neuen Adresse nicht auf diese Weise anmelden."
         },
         "saml": {
           "name": "Single Sign-on (SAML)",

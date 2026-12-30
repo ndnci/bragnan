@@ -12885,7 +12885,7 @@
       "what": {
         "passkeys_alone": {
           "name": "Personer med en adgangsnøgle og ingen adgangskode",
-          "text": "{count, plural, one {# person logger} other {# personer logger}} ind med kun en adgangsnøgle, og en adgangsnøgle virker på ét domæne. Før ændringen skal de vælge en adgangskode eller en anden måde at logge ind på, ellers kan de ikke komme ind igen."
+          "text": "{count, plural, one {# person logger ind} other {# personer logger ind}} udelukkende med en adgangsnøgle, og en adgangsnøgle virker på ét domæne. De har brug for en adgangskode eller en anden måde at logge ind på den nye adresse, ellers kan de ikke komme ind igen."
         },
         "passkeys": {
           "name": "Adgangsnøgler",
@@ -12893,7 +12893,7 @@
         },
         "oidc": {
           "name": "Single sign-on (OpenID Connect)",
-          "text": "Tilføj denne returadresse hos sign-on-udbyderen før ændringen, ellers kan personer ikke logge ind på den måde."
+          "text": "Tilføj denne returadresse hos loginudbyderen. Indtil da kan personer ikke logge ind på den måde på den nye adresse."
         },
         "saml": {
           "name": "Single sign-on (SAML)",

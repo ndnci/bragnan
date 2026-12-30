@@ -12885,7 +12885,7 @@
       "what": {
         "passkeys_alone": {
           "name": "Personer med en passnøkkel og uten passord",
-          "text": "{count, plural, one {# person logger} other {# personer logger}} inn med bare en passnøkkel, og en passnøkkel virker på ett domene. Før endringen må de sette et passord eller en annen måte å logge inn på, ellers kan de ikke komme inn igjen."
+          "text": "{count, plural, one {# person logger inn} other {# personer logger inn}} med bare en passnøkkel, og en passnøkkel fungerer på ett domene. De trenger et passord eller en annen måte å logge inn på den nye adressen, ellers kan de ikke komme inn igjen."
         },
         "passkeys": {
           "name": "Passnøkler",
@@ -12893,7 +12893,7 @@
         },
         "oidc": {
           "name": "Enkeltpålogging (OpenID Connect)",
-          "text": "Legg til denne returadressen hos påloggingsleverandøren før endringen, ellers kan personer ikke logge inn på den måten."
+          "text": "Legg til denne returadressen hos påloggingsleverandøren. Inntil da kan personer ikke logge inn på den måten på den nye adressen."
         },
         "saml": {
           "name": "Enkeltpålogging (SAML)",
