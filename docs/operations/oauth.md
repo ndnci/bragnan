@@ -95,7 +95,7 @@ The outcome of a sign-in is shown when the browser comes back:
 | Message | What to do |
 |---|---|
 | The sign-in was cancelled | The person refused at the service. Start again. |
-| This sign-in expired or was already used | More than 10 minutes passed, the page was reloaded, or the browser was signed in to Bragnan as someone else. Start again. |
+| This sign-in expired, was already used, or did not start on a screen of Bragnan | More than 10 minutes passed, the page was reloaded, the browser was signed in to Bragnan as someone else, or the link was written by hand or by an assistant: Bragnan only takes back the sign-ins it started. Start again from the screen where the service is connected. |
 | Some permissions were not granted | The person unticked a permission. Sign in again and allow all of them. |
 | Signed in, but the mail server refused the access | IMAP (or SMTP AUTH) is turned off for the mailbox. |
 | Signed in, but the calendar service refused the access | The Google Calendar API is not enabled for the project, or the Microsoft 365 account has no mailbox. |
