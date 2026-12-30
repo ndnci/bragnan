@@ -356,6 +356,8 @@ export function useStartRun() {
       urgent?: boolean;
       /** It checks its answer before it gives it (ADR-0237). */
       check?: boolean;
+      /** It is a goal: other turns follow by themselves until it is reached (ADR-0193). */
+      goal?: boolean;
       /** What this request may spend, in micro-units of the instance's currency. */
       budget_micros?: number;
       /** The minutes it may work. */
