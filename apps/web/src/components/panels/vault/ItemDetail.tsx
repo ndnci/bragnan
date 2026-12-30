@@ -60,7 +60,7 @@ const valuesOf = (r: {
   extra: Record<string, unknown>;
 }): Record<string, unknown> => ({
   ...r.fields,
-  ...Object.fromEntries(Object.entries(r.extra).map(([id, value]) => [`extra.${id}`, value])),
+  ...Object.fromEntries(Object.entries(r.extra ?? {}).map(([id, value]) => [`extra.${id}`, value])),
 });
 
 /** How long revealed values stay on screen. */
@@ -108,7 +108,7 @@ export function ItemDetail({
   const own = item.managed
     ? []
     : (kindFields[item.kind as VaultKind] ?? []).map((f) => ({ ...f, label: t(`fields.${f.key}`) }));
-  const added = item.extra.map((f) => ({ key: `extra.${f.id}`, label: f.label, multiline: false }));
+  const added = (item.extra ?? []).map((f) => ({ key: `extra.${f.id}`, label: f.label, multiline: false }));
   const last = own.at(-1)?.key === "notes" ? own.length - 1 : own.length;
   const fields = [...own.slice(0, last), ...added, ...own.slice(last)];
 
