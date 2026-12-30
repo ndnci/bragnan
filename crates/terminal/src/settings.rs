@@ -202,6 +202,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "the home screen in the browser of a phone: same (as on a wide screen), presence, presence-thread, classic or focus",
     ),
     (
+        "first-page",
+        "preferences.first_page",
+        "what opens when you come to Bragnan: one of your pages, by its name, or none for the home screen",
+    ),
+    (
         "colour",
         "preferences.accent",
         "the colour of the interface: instance, violet, blue, sky, teal, green, amber, orange, red, pink or grey",
@@ -285,6 +290,9 @@ pub async fn set_mine(client: &mut Client, name: &str, value: &str, out: Out) ->
         _ => None,
     };
     let value = own.as_deref().unwrap_or(value);
+    if name == "first-page" {
+        return crate::pages::first(client, Some(value).filter(|v| !matches!(*v, "none" | "")), out).await;
+    }
     let me = client
         .call(Method::PATCH, "/api/v1/me", Some(&change(name, value)?))
         .await?;

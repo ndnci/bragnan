@@ -7637,7 +7637,9 @@
     "stepPull": "Descarga las imágenes y reinicia:",
     "stepCheck": "Abre Salud y comprueba que todo está OK.",
     "rollbackSafe": "Volver atrás es seguro: vuelve a poner BRAGNAN_VERSION={version} y reinicia.",
-    "rollbackRestore": "Esta versión cambia la base de datos de forma definitiva: para volver a {version}, restaura la copia hecha antes (make restore) y vuelve a iniciar {version}.",
+    "rollbackRestore": "Esta versión cambia la base de datos de forma definitiva: {version} ya no puede leerla. Para volver atrás, restaura la copia hecha antes de la actualización junto con {version}.",
+    "goBack": "Volver a {version}",
+    "goBackInfo": "Restaura la copia hecha antes de la actualización, con la versión de entonces. Lo hecho desde entonces se pierde. Lees lo que va a pasar antes de que empiece nada.",
     "checkNowOff": "Activa primero la comprobación.",
     "checksLabel": "Buscar nuevas versiones",
     "checksHelp": "Cada seis horas, Bragnan lee la lista firmada de versiones.",
@@ -11451,7 +11453,9 @@
         "lost": "Lo que se hizo desde entonces ya no está.",
         "first": "Lo que hay ahora se respalda primero. Esa copia de seguridad estará al principio de esta lista.",
         "stops": "Bragnan se detiene mientras se restaura: unos minutos, más tiempo con muchos archivos. Es posible que tengas que iniciar sesión de nuevo.",
-        "fails": "Si Bragnan no se inicia con ella, todo vuelve por sí solo a como está ahora."
+        "fails": "Si Bragnan no se inicia con ella, todo vuelve por sí solo a como está ahora.",
+        "withVersion": "Volver también a Bragnan {version}",
+        "withVersionHelp": "Es la versión que hizo esta copia. Si no, se queda Bragnan {current} y adapta lo que vuelve."
       }
     },
     "antivirus": {
@@ -11501,6 +11505,7 @@
       "restore": "Volver a la copia de seguridad de {date}",
       "restoring": {
         "verifying": "Verificando que la copia de seguridad esté completa",
+        "downloading": "Descargando la versión que hizo la copia",
         "going_back": "Bragnan no se inició con ella: lo que había antes está volviendo"
       },
       "busy": "«{job}» está en ejecución. Espera hasta que termine.",
@@ -17626,6 +17631,18 @@
       "notYet": "Todavía no hay ninguna cuenta bancaria conectada.",
       "connect": "Conectar un banco",
       "unknown": "Desconocido"
+    },
+    "first": {
+      "label": "Qué se abre primero",
+      "about": "Lo que ves al entrar en Bragnan, en un navegador y en la app del teléfono.",
+      "home": "La pantalla de inicio",
+      "homeHint": "La esfera, tus solicitudes y el cuadro de mensajes.",
+      "badge": "Se abre primero",
+      "badgeInfo": "Ves esta página al entrar en Bragnan. Su menú vuelve a poner la pantalla de inicio en primer lugar.",
+      "do": "Abrir esta página primero",
+      "doAbout": "La ves al entrar en Bragnan. La pantalla de inicio sigue a una pulsación de distancia.",
+      "undo": "Abrir la pantalla de inicio primero",
+      "undoAbout": "Esta página se queda aquí con las demás."
     }
   }
 }

@@ -103,6 +103,36 @@ test("a page is made, filled, and deleted after a question", async ({ page }) =>
   await expect(card).toHaveCount(0);
 });
 
+test("a page opens first when the person says so, and the home screen is back when they want it", async ({
+  page,
+}) => {
+  await open(page, "./account/home");
+  const dialog = page.getByRole("dialog");
+  const first = dialog.getByRole("combobox", { name: "What opens first" });
+  await expect(first).toContainText("The home screen");
+  await first.click();
+  await page.getByRole("option", { name: "House repairs" }).click();
+  await expect(first).toContainText("House repairs");
+
+  // It opens the next time they come: nothing moves now.
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator(".composer-bar")).toBeVisible();
+  await page.keyboard.press("Alt+KeyP");
+  const card = (name: string) => page.getByTestId("page-card").filter({ hasText: name });
+  const menu = (name: string) => card(name).getByRole("button", { name: /Change or delete/ });
+  await expect(card("House repairs").getByText("Opens first")).toBeVisible();
+
+  // From the menu of a card: another one, then the home screen again.
+  await menu("My day").click();
+  await page.getByRole("menuitem", { name: /^Open this page first/ }).click();
+  await expect(card("My day").getByText("Opens first")).toBeVisible();
+  await expect(card("House repairs").getByText("Opens first")).toHaveCount(0);
+  await menu("My day").click();
+  await page.getByRole("menuitem", { name: /^Open the home screen first/ }).click();
+  await expect(page.getByText("Opens first")).toHaveCount(0);
+});
+
 test("on a phone, widgets are one under the other and arrows change their order", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, "./pages/");

@@ -57271,6 +57271,13 @@
           "made_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The version of Bragnan that made it; unknown when it is encrypted, or when it was made by a build that no\nrelease has."
           }
         }
       },
@@ -66478,6 +66485,7 @@
           "right_click",
           "layout",
           "layout_phone",
+          "first_page",
           "accent",
           "sphere",
           "learning",
@@ -66573,6 +66581,10 @@
           "corrections_topics": {
             "type": "boolean",
             "description": "The requests they file under a topic themselves teach it."
+          },
+          "first_page": {
+            "type": "string",
+            "description": "The page that opens first (ADR-0260), by its id; empty for the home screen, also once that page is gone."
           },
           "go_on_alone": {
             "type": "integer",
@@ -71445,6 +71457,10 @@
                 "enum": [
                   "restore"
                 ]
+              },
+              "with_version": {
+                "type": "boolean",
+                "description": "With the version of Bragnan that made it, which a newer one replaced (ADR-0267)."
               }
             }
           },
@@ -78329,6 +78345,13 @@
               "boolean",
               "null"
             ]
+          },
+          "first_page": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The id of a page the person can open; empty for the home screen."
           },
           "go_on_alone": {
             "type": [

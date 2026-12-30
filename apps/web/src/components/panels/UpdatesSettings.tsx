@@ -8,6 +8,7 @@ import {
   IconInfoCircle,
   IconListDetails,
   IconRefresh,
+  IconRestore,
   IconRocket,
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -33,9 +34,10 @@ import {
   type Updates,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { readOnTheWay, waitsForSomeone } from "@/lib/updates";
+import { isBefore, readOnTheWay, waitsForSomeone } from "@/lib/updates";
 import { RunningJob, useServerBusy } from "./server/RunningJob";
 import { useSure } from "@/lib/useSure";
+import { ServerActionModal } from "./server/ServerActionModal";
 import { ServerJobModal } from "./server/ServerJob";
 import { InstallCountCard } from "./InstallCount";
 import { AllVersions } from "./updates/AllVersions";
@@ -76,7 +78,7 @@ export function UpdatesSettings() {
 
   return (
     <div className="flex flex-col gap-4">
-      {s.manager && <RunningJob only="update" />}
+      {s.manager && <RunningJob only="update" current={s.current_version} />}
       <Card
         id="updates-status"
         title={t("title")}
@@ -158,7 +160,10 @@ export function UpdatesSettings() {
                 )}
               </div>
             )}
-            <AllVersions />
+            <div className="flex flex-wrap items-center gap-2">
+              <AllVersions />
+              {s.manager && <GoBack current={s.current_version} />}
+            </div>
           </div>
         )}
       </Card>
@@ -290,6 +295,7 @@ function VersionCard({
   return (
     <Card {...props.heading} actions={props.changelog}>
       {props.about}
+      {release.rollback !== "safe" && <GuideLink page="docs/operations/updates#going-back" />}
     </Card>
   );
 }
@@ -300,6 +306,36 @@ interface VersionProps {
   changelog: ReactNode;
   /** What to know before installing it. */
   about: ReactNode;
+}
+
+/**
+ * Back to the version before the last update, with the backup made before it: the only way once an update has changed the
+ * database (ADR-0267). Nothing when the server has no such backup.
+ */
+function GoBack({ current }: { current: string }) {
+  const t = useTranslations("updates");
+  const backups = useServer().data?.status?.backups ?? [];
+  const busy = useServerBusy();
+  const [action, setAction] = useState<ServerAction | null>(null);
+  // The newest first: the one made just before the update.
+  const before = backups.find((b) => !b.blocked && b.version && isBefore(b.version, current));
+  if (!before?.version) return null;
+  return (
+    <>
+      <DisabledReason reason={busy} info={t("goBackInfo")}>
+        <Button
+          size="xs"
+          variant="default"
+          leftSection={<IconRestore size={14} aria-hidden="true" />}
+          disabled={Boolean(busy)}
+          onClick={() => setAction({ kind: "restore", file: before.file, with_version: true })}
+        >
+          {t("goBack", { version: before.version })}
+        </Button>
+      </DisabledReason>
+      <ServerActionModal action={action} onChange={setAction} onClose={() => setAction(null)} />
+    </>
+  );
 }
 
 function rollbackText(t: ReturnType<typeof useTranslations<"updates">>, release: Release, current: string) {

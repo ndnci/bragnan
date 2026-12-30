@@ -8,7 +8,15 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { notifications } from "@mantine/notifications";
 import { useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentProps } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ComponentProps,
+} from "react";
 import { can, useOffered } from "@/lib/access";
 import {
   useAgentReady,
@@ -119,6 +127,7 @@ export function Presence({ opening }: { opening?: string }) {
   const interpreting = useUi((s) => s.route.panel === null && !!s.route.interpreter);
   const talking = useUi((s) => s.route.panel === null && !!s.route.talk);
   const pages = useUi((s) => s.home.pages);
+  const pagesOffered = useOffered("pages");
   const offered = useRef(false);
   const inboxCount = useInboxCount();
   const waiting = (inboxCount.data?.pending_approvals ?? 0) + (inboxCount.data?.pending_proposals ?? 0);
@@ -362,14 +371,24 @@ export function Presence({ opening }: { opening?: string }) {
     }
   }, [me.data, locale, router, colorScheme, setColorScheme, setOnboardingOpen]);
 
-  // Back from single sign-on, which only knows the home page: to the address asked for before it.
+  // Back from single sign-on, which only knows the home page: to the address asked for before it. Whoever comes to the
+  // home page itself sees the page they chose to open first (ADR-0260), before the home screen is drawn. Once: from there,
+  // the home screen is where they go.
   const signedIn = !!me.data;
-  useEffect(() => {
-    if (!signedIn || useUi.getState().route !== HOME) return;
+  const first = me.data?.user.preferences.first_page;
+  const came = useRef(false);
+  useLayoutEffect(() => {
+    if (!signedIn || came.current) return;
+    came.current = true;
+    const { route, composerDraft, go } = useUi.getState();
+    if (route !== HOME) return;
     const next = takeNext();
-    const route = next ? routeOf(next) : null;
-    if (route) useUi.getState().go(route, { replace: true });
-  }, [signedIn]);
+    const asked = next ? routeOf(next) : null;
+    // What was handed over to be asked (a selection, a file) waits in the message box of the home screen.
+    const chosen = first && pagesOffered && composerDraft === null;
+    if (asked) go(asked, { replace: true });
+    else if (chosen) go({ panel: null, pages: first }, { replace: true });
+  }, [signedIn, first, pagesOffered]);
 
   // Back from linking an account at the sign-in provider (the outcome is in the URL fragment).
   useEffect(() => {

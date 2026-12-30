@@ -92,7 +92,9 @@ async fn stand_in_manager() -> (String, Arc<Mutex<Vec<Value>>>) {
                     "backups": [
                         { "file": "bragnan-20270112T031500Z.tar", "made_at": "2027-01-12T03:15:00Z", "bytes": 10 },
                         { "file": "bragnan-20270111T031500Z.tar.age", "made_at": "2027-01-11T03:15:00Z",
-                          "bytes": 10, "blocked": "encrypted" }
+                          "bytes": 10, "blocked": "encrypted" },
+                        { "file": "bragnan-20270110T031500Z.tar", "made_at": "2027-01-10T03:15:00Z", "bytes": 10,
+                          "version": "0.27.0" }
                     ],
                     "job": null
                 }))
@@ -528,6 +530,16 @@ async fn a_backup_of_the_instance_is_restored_with_the_password_and_from_the_lis
     let (s, v) = json_of(&app, req("POST", uri, &ada, job(plain, json!(PASSWORD)))).await;
     assert_eq!(s, StatusCode::ACCEPTED, "{v}");
     assert_eq!(asked.lock().unwrap()[0]["file"], plain);
+    assert_eq!(asked.lock().unwrap()[0]["with_version"], false);
+
+    // With the version that made it (ADR-0267): only when the backup says which one.
+    let back = |file: &str| json!({ "action": { "kind": "restore", "file": file, "with_version": true }, "password": PASSWORD });
+    let (s, v) = json_of(&app, req("POST", uri, &ada, back(plain))).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    assert_eq!(v["fields"][0]["field"], "with_version");
+    let (s, v) = json_of(&app, req("POST", uri, &ada, back("bragnan-20270110T031500Z.tar"))).await;
+    assert_eq!(s, StatusCode::ACCEPTED, "{v}");
+    assert_eq!(asked.lock().unwrap()[1]["with_version"], true);
     let (_, v) = json_of(&app, get("/api/v1/admin/server", &ada)).await;
     assert_eq!(v["status"]["backups"][1]["blocked"], "encrypted", "{v}");
 }

@@ -46,6 +46,8 @@ const { demo } = JSON.parse(readFileSync("../../packages/i18n/messages/en.json",
 const taskIds = new Map<string, string>();
 /** Ids that stay the same from one capture to the next, for what the universe shows (see ids.ts). */
 let ids: FixedIds;
+/** Gives a page the hour and the dates of the pictures. */
+let fixed: (on: Page) => Promise<void>;
 /** What the static demo keeps: its runs, and the answers of the account with history. */
 /** The account as it was recorded, without the skills it learned (`withLearned`). */
 let recorded: { runs: RecordedRun[]; account: DemoAccount } | undefined;
@@ -260,7 +262,8 @@ test("a fresh instance with fictional data", async () => {
   };
   ids = fixedIds(nodes);
   const dates = fixedDates(shown);
-  await showFixed(page, (s) => dates(withoutOrder(s)), ids);
+  fixed = (on) => showFixed(on, (s) => dates(withoutOrder(s)), ids);
+  await fixed(page);
 });
 
 test("tasks", async () => {
@@ -887,7 +890,9 @@ test("pages of one's own", async () => {
 
 test("a page on a phone", async ({ browser }) => {
   await onPhone(browser, async () => {
-    await sameDays(page, Date.now());
+    // At the hour of the pictures, as on the computer: by the real one, the lunch is over every afternoon.
+    await fixed(page);
+    await sameDays(page, BROWSER_NOW);
     await shoot("phone-pages", async () => {
       await page.goto(`/pages/${myDay}`);
       await expect(page.getByText("Lunch with Sam")).toBeVisible();

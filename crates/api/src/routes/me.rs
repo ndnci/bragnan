@@ -96,6 +96,8 @@ pub struct PreferencesDto {
     /// The same on a phone: `same` as on a wide screen, one of the `phones` of `contracts/layouts.json`, or `own:`
     /// and the id of one they made.
     pub layout_phone: String,
+    /// The page that opens first (ADR-0260), by its id; empty for the home screen, also once that page is gone.
+    pub first_page: String,
     /// The colour of the interface: `instance` (as `accent` says), or one of `contracts/accents.json`.
     pub accent: String,
     /// Whether the sphere is on it: `layout` (as the arrangement has it), `on` or `off`.
@@ -259,6 +261,7 @@ impl From<Me> for MeDto {
                     right_click: m.user.preferences.right_click,
                     layout: m.user.preferences.layout,
                     layout_phone: m.user.preferences.layout_phone,
+                    first_page: m.user.preferences.first_page,
                     accent: m.user.preferences.accent,
                     sphere: m.user.preferences.sphere,
                     learning: m.user.preferences.learning,
@@ -397,6 +400,8 @@ pub struct UpdatePreferencesRequest {
     pub layout: Option<String>,
     /// `same`, one of the `phones` of `contracts/layouts.json`, or `own:` and the id of one they made.
     pub layout_phone: Option<String>,
+    /// The id of a page the person can open; empty for the home screen.
+    pub first_page: Option<String>,
     /// `instance`, or one of `contracts/accents.json`.
     pub accent: Option<String>,
     /// `layout`, `on` or `off`.
@@ -477,6 +482,7 @@ pub async fn update_me(
                 right_click: p.right_click,
                 layout: p.layout,
                 layout_phone: p.layout_phone,
+                first_page: p.first_page,
                 accent: p.accent,
                 sphere: p.sphere,
                 learning: p.learning,

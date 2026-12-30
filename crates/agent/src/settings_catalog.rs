@@ -20,6 +20,7 @@ use bragnan_identity::profile::{self, ProfileUpdate};
 use bragnan_identity::validate;
 use serde::Serialize;
 use serde_json::{Value, json};
+use uuid::Uuid;
 
 use crate::browser_recording::{self, Recording};
 use crate::browser_sites;
@@ -44,6 +45,8 @@ pub enum Kind {
     Hours,
     /// Rows of the avatar's menu, separated by commas, or `none`.
     Shortcuts,
+    /// One of the person's pages, by its name or id, or `none`.
+    Page,
     /// Changed on its screen by the person, never from the chat.
     ScreenOnly,
 }
@@ -90,6 +93,7 @@ pub const CATALOG: &[Setting] = &[
     setting("right_click", "general", "settings.rightClick.label", "A right-click in a browser opens the menu of Bragnan, with what can be done with the thing under the pointer. Off: the menu of the browser opens everywhere. With Shift held, the browser's always opens.", TOGGLE),
     setting("layout", "home", "settings.layout.label", "How the home screen is arranged in a browser. instance: as the administrators chose for who chooses nothing. presence: the sphere, and one answer at a time. presence-thread: the sphere, and under it every exchange of the topic, one after the other, as in a messaging app. presence-wide: on a wide screen, the sphere and what it is doing on the left, a large answer on the right. classic: the requests in a column on the left, the conversation as a thread, no sphere. workbench: the requests, the conversation, and on the right the live view with the answer under it. focus: one large answer and nothing else, the requests behind a button.", Kind::Choice { values: layouts::CHOICES }),
     setting("layout_phone", "home", "settings.layout.phoneLabel", "How the home screen is arranged on a phone: in the phone app, and in the browser of a phone. same: as on a wide screen, in the room there is. presence: the sphere, and one answer at a time. presence-thread: a conversation as in a messaging app, with a small sphere at the top. classic: the same without the sphere. focus: one answer at a time, over the whole screen; a swipe goes to the other questions of the topic.", Kind::Choice { values: layouts::PHONES }),
+    setting("first_page", "home", "pages.first.label", "What opens when the person comes to Bragnan, in a browser and in the phone app: one of their pages, by its name, or `none` for the ordinary home screen, which stays one press away. A page that is deleted, or no longer shown to them, gives way to the home screen.", Kind::Page),
     setting("accent", "general", "settings.accent.label", "The colour of the interface: buttons, links, what is chosen, the sphere and its threads, in browsers, on the phone and on the computer. instance: as the administrators chose for who chooses nothing. The colours of what is done, needs care or failed never change.", Kind::Choice { values: accents::CHOICES }),
     setting("sphere", "home", "settings.layout.sphere.label", "Whether the sphere is on the home screen. layout: as the arrangement has it. on: also in those without it, a small one. off: never; the menu it opens is in the menu of the avatar.", Kind::Choice { values: layouts::SPHERE }),
     setting("corrections", "agent", "corrections.all.label", "What the person corrects by hand (such as moving a request to another topic) teaches Bragnan to do it right the next time. Off: nothing is learned from it, and nothing learned from it is used.", TOGGLE),
@@ -288,6 +292,10 @@ impl Snapshot {
             "right_click" => json!(u.preferences.right_click),
             "layout" => json!(u.preferences.layout),
             "layout_phone" => json!(u.preferences.layout_phone),
+            "first_page" => json!(match u.preferences.first_page.as_str() {
+                "" => "none",
+                page => page,
+            }),
             "accent" => json!(u.preferences.accent),
             "sphere" => json!(u.preferences.sphere),
             "corrections" => json!(u.preferences.corrections),
@@ -431,6 +439,12 @@ pub fn parse(s: &Setting, value: &Value) -> Result<Value, Error> {
                 None => Ok(json!(items.join(", "))),
             }
         }
+        // `change` finds which one it is.
+        Kind::Page => match text.ok_or_else(bad)? {
+            "" => Ok(json!("none")),
+            t if t.eq_ignore_ascii_case("none") => Ok(json!("none")),
+            t => Ok(json!(t)),
+        },
         Kind::Hours => {
             let t = text.ok_or_else(bad)?;
             if t.eq_ignore_ascii_case("off") {
@@ -450,6 +464,30 @@ pub struct Changed {
     pub setting: &'static Setting,
     pub before: Value,
     pub after: Value,
+}
+
+/// The id of the page a value [`parse`] accepted names; empty for none.
+async fn a_page(db: &Db, scope: Scope, named: &str) -> Result<String, Error> {
+    if named == "none" {
+        return Ok(String::new());
+    }
+    let mut tx = db.scoped(scope).await?;
+    let all = bragnan_pages::list(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    let id = Uuid::parse_str(named).ok();
+    let low = named.to_lowercase();
+    let mut found = all
+        .iter()
+        .filter(|p| id == Some(p.id) || p.name.to_lowercase() == low);
+    match (found.next(), found.next()) {
+        (Some(p), None) => Ok(p.id.to_string()),
+        (Some(_), Some(_)) => Err(invalid(format!(
+            "Several pages are called “{named}”: give the id of one, from list_pages."
+        ))),
+        _ => Err(invalid(format!(
+            "There is no page “{named}”: list_pages gives them."
+        ))),
+    }
 }
 
 /// The shortcuts of a value [`parse`] accepted, with the ids of the workspaces it names.
@@ -491,6 +529,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "right_click"
         | "layout"
         | "layout_phone"
+        | "first_page"
         | "accent"
         | "sphere"
         | "corrections"
@@ -544,6 +583,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "layout_phone" => {
                     u.preferences = Some(PreferencesUpdate {
                         layout_phone: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "first_page" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        first_page: Some(a_page(db, scope, &text).await?),
                         ..PreferencesUpdate::default()
                     });
                 }

@@ -97,6 +97,9 @@ pub enum Action {
     Restore {
         /// The name of its file, as the list gives it: never a path.
         file: String,
+        /// With the version of Bragnan that made it, which a newer one replaced (ADR-0267).
+        #[serde(default)]
+        with_version: bool,
     },
     Install {
         component: Component,
@@ -135,7 +138,7 @@ impl Action {
         match self {
             Self::Update { version } => semver::Version::parse(version).is_ok(),
             Self::MainDomain { domain } => bragnan_core::hostname::is_normalized(domain),
-            Self::Restore { file } => backups::made_at(file).is_some(),
+            Self::Restore { file, .. } => backups::made_at(file).is_some(),
             Self::Uninstall {
                 component,
                 delete_models,
@@ -316,7 +319,13 @@ mod tests {
 
     #[test]
     fn a_backup_is_restored_by_the_name_of_its_file_alone() {
-        let read = |file: &str| Action::Restore { file: file.into() }.is_well_formed();
+        let read = |file: &str| {
+            Action::Restore {
+                file: file.into(),
+                with_version: false,
+            }
+            .is_well_formed()
+        };
         assert!(read("bragnan-20270110T031500Z.tar"));
         for no in [
             "../.env",
@@ -327,6 +336,16 @@ mod tests {
         ] {
             assert!(!read(no), "{no}");
         }
+        // A restore asked without saying it keeps the version that runs, as before.
+        let asked: Action =
+            serde_json::from_str(r#"{"kind":"restore","file":"bragnan-20270110T031500Z.tar"}"#).unwrap();
+        assert!(matches!(
+            asked,
+            Action::Restore {
+                with_version: false,
+                ..
+            }
+        ));
     }
 
     #[test]

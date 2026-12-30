@@ -233,6 +233,39 @@ fn seen(attrs: &[AttributeValue<'_>]) -> bool {
     })
 }
 
+/// What was fetched of each message, one summary a message. While it answers, a server may also say that a message has just changed: a
+/// line with its number and its flags only, which is news of a message and not another one.
+fn summaries(folder: &str, frames: &[Frame]) -> Vec<Summary> {
+    let mut out: Vec<Summary> = Vec::new();
+    let mut news: Vec<(u32, bool)> = Vec::new();
+    for attrs in fetched(frames) {
+        let Some(uid) = uid_of(&attrs) else { continue };
+        let header = header_of(&attrs);
+        if header.is_none() && message_size(&attrs).is_none() {
+            if attrs.iter().any(|a| matches!(a, AttributeValue::Flags(_))) {
+                news.push((uid, seen(&attrs)));
+            }
+            continue;
+        }
+        if out.iter().any(|s| s.uid == uid) {
+            continue;
+        }
+        out.extend(parse::summary(
+            folder,
+            uid,
+            header.unwrap_or_default(),
+            seen(&attrs),
+            message_size(&attrs),
+        ));
+    }
+    for (uid, seen) in news {
+        if let Some(message) = out.iter_mut().find(|s| s.uid == uid) {
+            message.seen = seen;
+        }
+    }
+    out
+}
+
 impl Session {
     /// Connects and signs in.
     pub async fn open(server: &Server, creds: &Credentials, settings: &Settings) -> Result<Self, Error> {
@@ -357,18 +390,7 @@ impl Session {
             .atom(&set)
             .atom("(UID FLAGS RFC822.SIZE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE MESSAGE-ID)])");
         let frames = timed(self.inner.run(&fetch)).await?;
-        let mut out: Vec<Summary> = fetched(&frames)
-            .filter_map(|attrs| {
-                let uid = uid_of(&attrs)?;
-                parse::summary(
-                    &folder,
-                    uid,
-                    header_of(&attrs).unwrap_or_default(),
-                    seen(&attrs),
-                    message_size(&attrs),
-                )
-            })
-            .collect();
+        let mut out = summaries(&folder, &frames);
         out.sort_by_key(|s| std::cmp::Reverse(s.uid));
         Ok(out)
     }
@@ -515,5 +537,22 @@ mod tests {
         let attrs: Vec<_> = fetched(std::slice::from_ref(&body)).collect();
         assert_eq!(body_of(&attrs[0]), Some(&b"Hello"[..]));
         assert!(!seen(&attrs[0]));
+    }
+
+    #[test]
+    fn a_message_that_changes_while_it_is_read_is_counted_once() {
+        let frames = [
+            wire::tests_frame(b"* 3 FETCH (UID 12 FLAGS (\\Seen))\r\n"),
+            wire::tests_frame(
+                b"* 3 FETCH (UID 12 FLAGS () RFC822.SIZE 345 \
+                  BODY[HEADER.FIELDS (FROM SUBJECT)] {18}\r\nSubject: Lunch\r\n\r\n)\r\n",
+            ),
+            wire::tests_frame(b"* 4 FETCH (UID 13 FLAGS (\\Seen))\r\n"),
+            wire::tests_frame(b"* 3 FETCH (UID 12 RFC822.SIZE 345)\r\n"),
+        ];
+        let found = summaries("INBOX", &frames);
+        assert_eq!(found.len(), 1);
+        assert_eq!((found[0].uid, found[0].subject.as_str()), (12, "Lunch"));
+        assert!(found[0].seen, "read by another program meanwhile");
     }
 }

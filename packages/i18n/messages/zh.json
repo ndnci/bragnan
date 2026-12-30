@@ -7637,7 +7637,9 @@
     "stepPull": "拉取镜像并重启：",
     "stepCheck": "打开健康检查页面，确认一切正常。",
     "rollbackSafe": "回退是安全的：再次设置 BRAGNAN_VERSION={version} 并重启。",
-    "rollbackRestore": "此版本会永久更改数据库：要回退到 {version}，请恢复您所做的备份（执行恢复），然后重新启动 {version}。",
+    "rollbackRestore": "此版本会永久更改数据库，{version} 将无法再读取它。要回退，请将更新前所做的备份与 {version} 一起恢复。",
+    "goBack": "回退到 {version}",
+    "goBackInfo": "恢复更新前所做的备份以及当时的版本。此后所做的内容会丢失。在开始之前，您会先看到将发生什么。",
     "checkNowOff": "请先开启检查。",
     "checksLabel": "查找新版本",
     "checksHelp": "每六小时，Bragnan 会读取已签名的发布列表。",
@@ -11451,7 +11453,9 @@
         "lost": "此后所做的更改将不再存在。",
         "first": "当前内容将首先备份。该备份将位于此列表的顶部。",
         "stops": "恢复过程中 Bragnan 将停止运行：可能需要几分钟，如果文件较多则时间更长。您可能需要重新登录。",
-        "fails": "如果 Bragnan 无法通过该备份启动，所有内容将自动恢复到当前状态。"
+        "fails": "如果 Bragnan 无法通过该备份启动，所有内容将自动恢复到当前状态。",
+        "withVersion": "同时回退到 Bragnan {version}",
+        "withVersionHelp": "此备份由该版本创建。如果不选，则保留 Bragnan {current}，恢复的数据会转换为适合它的格式。"
       }
     },
     "antivirus": {
@@ -11501,6 +11505,7 @@
       "restore": "恢复到 {date} 的备份",
       "restoring": {
         "verifying": "正在验证备份完整性",
+        "downloading": "正在下载创建该备份的版本",
         "going_back": "Bragnan 未能使用该备份启动：正在恢复之前的内容"
       },
       "busy": "“{job}”正在运行。请您等待其完成。",
@@ -17626,6 +17631,18 @@
       "notYet": "还没有已连接的银行账户。",
       "connect": "连接银行",
       "unknown": "未知"
+    },
+    "first": {
+      "label": "首先打开的内容",
+      "about": "当您来到 Bragnan 时，在浏览器和手机应用中看到的内容。",
+      "home": "主屏幕",
+      "homeHint": "球体、您的请求和消息框。",
+      "badge": "首先打开",
+      "badgeInfo": "当您来到 Bragnan 时会看到此页面。其菜单会再次将主屏幕置于首位。",
+      "do": "首先打开此页面",
+      "doAbout": "当您来到 Bragnan 时会看到它。主屏幕始终只需按一下即可到达。",
+      "undo": "首先打开主屏幕",
+      "undoAbout": "此页面会与其他页面一起留在这里。"
     }
   }
 }

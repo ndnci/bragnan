@@ -1,6 +1,8 @@
-//! Pages from a terminal (ADR-0260): see them, read what they hold, make one, add to it, take away.
+//! Pages from a terminal (ADR-0260): see them, read what they hold, make one, add to it, take away, and choose the
+//! one that opens first.
 
 use anyhow::{Context as _, Result, bail, ensure};
+use reqwest::Method;
 use serde_json::{Map, Value, json};
 
 use crate::ask;
@@ -161,6 +163,28 @@ pub async fn take(client: &mut Client, said: &str, tile: &str, out: Out) -> Resu
         &now,
         &format!("Taken away from “{}”.", clean(text(&page, "name"))),
     );
+    Ok(())
+}
+
+/// What opens when the person comes to Bragnan: this page, or the home screen without one.
+pub async fn first(client: &mut Client, said: Option<&str>, out: Out) -> Result<()> {
+    let page = match said {
+        Some(said) => Some(one(client, said).await?),
+        None => None,
+    };
+    let id = page.as_ref().map(|p| text(p, "id")).unwrap_or_default();
+    let me = client
+        .call(
+            Method::PATCH,
+            "/api/v1/me",
+            Some(&json!({ "preferences": { "first_page": id } })),
+        )
+        .await?;
+    let done = page.as_ref().map_or_else(
+        || "The home screen opens first.".to_owned(),
+        |p| format!("“{}” opens first.", clean(text(p, "name"))),
+    );
+    out.done(&me["user"], &done);
     Ok(())
 }
 
