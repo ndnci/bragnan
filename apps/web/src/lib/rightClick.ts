@@ -13,6 +13,10 @@ export interface Act {
   icon?: Element;
   /** The same, for what has no button on the row. */
   sign?: ReactNode;
+  /** The keys that do it, written as on this computer. */
+  keys?: string;
+  /** A line before it: another kind of thing to do. */
+  line?: boolean;
   /** It deletes, or takes something away. */
   danger?: boolean;
   /** Why it cannot be done now. */

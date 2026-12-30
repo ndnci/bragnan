@@ -12,6 +12,14 @@ its Conventional Commits.
   In a field, on selected text, on a picture and with Shift held, your browser's menu opens as before. My Bragnan, Profile, turns it off.
 - **Duplicate a task or an automation**: from its screen or a right-click. A new automation opens filled in, and nothing is made until you save.
 
+### Files
+- **Files work as on a computer**: icons, a list or details, sorted as you like, with or without hidden files. Choose several with Ctrl, Shift or a frame drawn with the mouse, drag
+  them onto a folder, cut, copy and paste, rename with F2, go back and forward. ([Files](https://github.com/ndnci/bragnan/blob/main/docs/guide/files.md))
+- **Your places at the side**: favorites, recent files, folders as a tree and drives. Folders can be favorites too.
+- **When a name is already there, Bragnan asks**: keep both, replace or skip. What is replaced goes to the trash.
+- What somebody else changes in a shared space, or what Bragnan adds, shows at once.
+- On your phone, move and copy files and folders, and find the recent ones. In the terminal, `bragnan files mv` and `bragnan files cp`.
+
 ### Goals
 - **Goal in the message box**: in the + menu, or with `/goal`, your message becomes a goal. Bragnan goes on by itself in the same conversation, turn after turn, checks
   after each one, and tells you when it is reached. On the web, on the phone and in the terminal.

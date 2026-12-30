@@ -3697,7 +3697,7 @@ async fn what_changed_is_told_to_whom_it_concerns_and_to_nobody_else() {
     let table = told("tables").await;
     let file = told("comments").await;
     let mut seen = serde_json::Map::new();
-    while !["inbox", "tables", "comments"]
+    while !["inbox", "tables", "comments", "files"]
         .iter()
         .all(|k| seen.contains_key(*k))
     {
@@ -3707,7 +3707,7 @@ async fn what_changed_is_told_to_whom_it_concerns_and_to_nobody_else() {
     seen.remove("all");
     assert_eq!(
         json!(seen),
-        json!({ "inbox": [], "tables": [table], "comments": [file] })
+        json!({ "inbox": [], "tables": [table], "comments": [file], "files": [] })
     );
 }
 

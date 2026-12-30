@@ -20,6 +20,7 @@
     "/activity",
     "/activity/{id}",
     "/files",
+    "/files/recent",
     "/files/favorites",
     "/files/trash",
     "/files/sorting",

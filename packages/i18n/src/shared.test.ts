@@ -49,7 +49,7 @@ interface Web {
   blocks: Texts;
   waysOut: Texts;
   healthData: Texts & { days: Texts };
-  files: Texts & { linked: Texts; comments: Texts };
+  files: Texts & { linked: Texts; comments: Texts; explorer: Texts };
   menu: { items: { tables: { label: string } } };
   copies: Texts & { waits: Texts; reasons: Texts; steps: Texts };
   tables: Texts & { phone: Texts; empty: string; none: { about: string } };
@@ -148,6 +148,10 @@ function shared() {
               ...only(
                 web.files,
                 "search noMatch emptyFavorites emptyTrash byAgent deletedOn newFolder folderName create favoriteNamed unfavoriteNamed trashNamed trashed restoreNamed views scan scanInfo path",
+              ),
+              explorer: only(
+                web.files.explorer,
+                "moveTo copyTo moveTitle copyTitle moved copied notCopied noRecent taken",
               ),
             },
             memory: web.memory.statuses,

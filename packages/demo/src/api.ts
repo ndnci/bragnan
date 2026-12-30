@@ -373,7 +373,9 @@ export class DemoApi {
       });
     }
     const body = this.inWords(entry.body);
-    if (path === FILES && isItem(body)) for (const list of [body.folders, body.files]) sortByName(list);
+    // The recent ones have an order of their own.
+    if (path === FILES && isItem(body) && url.searchParams.get("recent") !== "true")
+      for (const list of [body.folders, body.files]) sortByName(list);
     return new Response(JSON.stringify(body), {
       status: entry.status,
       headers: { "content-type": entry.type },
@@ -413,17 +415,20 @@ export class DemoApi {
     return { ...entry, body };
   }
 
-  /** A search looks in every folder, for files alone, and not in the trash. */
+  /** A search looks in every folder, and not in the trash. */
   private everyFile(path: string): Entry | undefined {
     const root = path === FILES ? this.state.object(FILES) : null;
     if (!root) return undefined;
-    const files = new Map<unknown, Item>();
-    for (const k of this.state.keysOf(FILES)) {
-      const body = this.entries.get(k)?.body;
-      const listed = isItem(body) && Array.isArray(body.files) ? (body.files as unknown[]) : [];
-      for (const f of listed) if (isItem(f) && typeof f.deleted_at !== "string") files.set(f.id, f);
-    }
-    const body = { ...root, folder: null, path: [], folders: [], files: [...files.values()] };
+    const every = (what: "files" | "folders") => {
+      const found = new Map<unknown, Item>();
+      for (const k of this.state.keysOf(FILES)) {
+        const body = this.entries.get(k)?.body;
+        const listed = isItem(body) && Array.isArray(body[what]) ? (body[what] as unknown[]) : [];
+        for (const f of listed) if (isItem(f) && typeof f.deleted_at !== "string") found.set(f.id, f);
+      }
+      return [...found.values()];
+    };
+    const body = { ...root, folder: null, path: [], folders: every("folders"), files: every("files") };
     return { status: 200, type: JSON_TYPE, body };
   }
 

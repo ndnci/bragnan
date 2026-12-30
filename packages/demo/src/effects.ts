@@ -194,30 +194,159 @@ function budgets(change: (all: Item[], w: Write, s: State) => Item[] | null): Ef
   };
 }
 
-function folderTrash(deleted: boolean): Effect {
-  return (s, w) => {
-    const folder = s.named(w.params.id!).find((f) => "parent_id" in f && "deleted_at" in f);
-    if (!folder) return REFUSED;
-    folder.deleted_at = deleted ? s.now() : null;
-    fileFolder(s, folder);
-    return deleted ? undefined : folder;
-  };
-}
+const inTrash = (thing: Item) => typeof thing.deleted_at === "string";
+const nested = (folder: Item) => (typeof folder.parent_id === "string" ? folder.parent_id : null);
+const placed = (file: Item) => (typeof file.folder_id === "string" ? file.folder_id : null);
 
-/** A folder shows in the folder that holds it, in the list of folders, or in the trash. */
-function fileFolder(s: State, folder: Item) {
-  s.file(`${V1}/folders`, folder);
+/** Every folder and file, once, whatever the lists that show it. */
+function shelf(s: State): { files: Map<string, Item>; folders: Map<string, Item> } {
+  const files = new Map<string, Item>();
+  const folders = new Map<string, Item>();
+  const keep = (into: Map<string, Item>, all: unknown) => {
+    for (const x of items(all)) if (!into.has(text(x.id))) into.set(text(x.id), x);
+  };
+  for (const k of s.keysOf(`${V1}/folders`)) keep(folders, s.entries.get(k)?.body);
   for (const k of s.keysOf(`${V1}/files`)) {
     const body = s.entries.get(k)?.body;
     if (!isItem(body)) continue;
-    const query = new URLSearchParams(k.split("?")[1] ?? "");
-    const trash = query.get("trash") === "true";
-    const here =
-      query.get("favorites") !== "true" &&
-      trash === (folder.deleted_at !== null) &&
-      (trash || (query.get("folder_id") ?? null) === folder.parent_id);
-    body.folders = [...items(body.folders).filter((f) => f.id !== folder.id), ...(here ? [folder] : [])];
+    keep(folders, body.folders);
+    keep(files, body.files);
   }
+  return { files, folders };
+}
+
+/** Changes files and folders, then makes every list again: each folder, the favorites, the recent ones, the trash. */
+function arranged<R>(s: State, change: (all: ReturnType<typeof shelf>) => R): R {
+  const all = shelf(s);
+  const result = change(all);
+  const [files, folders] = [[...all.files.values()], [...all.folders.values()]];
+  for (const d of folders)
+    d.items =
+      files.filter((f) => placed(f) === d.id && inTrash(f) === inTrash(d)).length +
+      folders.filter((x) => nested(x) === d.id && inTrash(x) === inTrash(d)).length;
+  for (const k of s.keysOf(`${V1}/folders`)) {
+    const entry = s.entries.get(k);
+    if (Array.isArray(entry?.body)) entry.body = folders.filter((d) => !inTrash(d));
+  }
+  for (const k of s.keysOf(`${V1}/files`)) {
+    const body = s.entries.get(k)?.body;
+    if (!isItem(body) || !Array.isArray(body.files)) continue;
+    const query = new URLSearchParams(k.split("?")[1] ?? "");
+    const asked = (name: string) => query.get(name) === "true";
+    // What went to the trash inside a folder is shown with that folder.
+    const alone = (parent: string | null) => !parent || !inTrash(all.folders.get(parent) ?? {});
+    const here = (x: Item, parent: string | null) => {
+      if (asked("trash")) return inTrash(x) && alone(parent);
+      if (inTrash(x)) return false;
+      if (asked("favorites")) return x.favorite === true;
+      return asked("recent") || parent === (query.get("folder_id") ?? null);
+    };
+    body.folders = asked("recent") ? [] : folders.filter((d) => here(d, nested(d)));
+    body.files = files.filter((f) => here(f, placed(f)));
+    if (asked("recent"))
+      items(body.files).sort((x, y) => text(y.updated_at).localeCompare(text(x.updated_at)));
+  }
+  countStorage(s);
+  return result;
+}
+
+/** A folder that opens empty, with the way to it. */
+function openFolder(s: State, folder: Item) {
+  const above = nested(folder) ? s.object(`${V1}/files?folder_id=${text(folder.parent_id)}`) : null;
+  const listing = s.make("FolderListing", { folder, workspace_id: folder.workspace_id });
+  listing.path = [...items(above?.path), ...(isItem(above?.folder) ? [above.folder] : [])];
+  s.put(
+    `${V1}/files?folder_id=${text(folder.id)}&workspace_id=${encodeURIComponent(text(folder.workspace_id))}`,
+    listing,
+  );
+}
+
+function folder(change: (w: Write, s: State) => Item): Effect {
+  return (s, w) =>
+    arranged(s, ({ folders }) => {
+      const found = folders.get(w.params.id!);
+      return found ? Object.assign(found, change(w, s)) : REFUSED;
+    });
+}
+
+/** A name nobody has there: "Trip (2)", "plan (2).md". */
+function freeName(name: string, taken: string[]): string {
+  const dot = name.lastIndexOf(".");
+  const [start, end] = dot > 0 ? [name.slice(0, dot), name.slice(dot)] : [name, ""];
+  let free = name;
+  for (let n = 2; taken.includes(free.toLowerCase()); n++) free = `${start} (${n})${end}`;
+  return free;
+}
+
+/** Several files and folders at once, as `crates/files/src/arrange.rs` does it. */
+function arrangeFiles(s: State, { input }: Write): unknown {
+  const chosen = (ids: unknown, from: Map<string, Item>) =>
+    list(ids).flatMap((id) => from.get(text(id)) ?? []);
+  const to = typeof input.folder_id === "string" ? input.folder_id : null;
+  const done: Item = { done: 0, taken: [], failed: [], files: [], folders: [] };
+  return arranged(s, ({ files, folders }) => {
+    const [someFiles, someFolders] = [chosen(input.files, files), chosen(input.folders, folders)];
+    const some = [...someFolders, ...someFiles];
+    done.done = some.length;
+    const inside = (id: unknown, held: (x: Item) => void) => {
+      for (const f of files.values()) if (placed(f) === id) held(f);
+      for (const d of folders.values())
+        if (nested(d) === id) {
+          held(d);
+          inside(d.id, held);
+        }
+    };
+    if (input.action === "trash" || input.action === "restore") {
+      const deleted_at = input.action === "trash" ? s.now() : null;
+      for (const x of some) {
+        x.deleted_at = deleted_at;
+        if (someFolders.includes(x)) inside(x.id, (held) => (held.deleted_at = deleted_at));
+      }
+      return done;
+    }
+    if (input.action === "delete") {
+      for (const x of some) {
+        if (someFolders.includes(x))
+          inside(x.id, (held) => void (files.delete(text(held.id)) || folders.delete(text(held.id))));
+        files.delete(text(x.id));
+        folders.delete(text(x.id));
+      }
+      return done;
+    }
+    const isFolder = (x: Item) => someFolders.includes(x);
+    const parentOf = (x: Item) => (isFolder(x) ? nested(x) : placed(x));
+    const beside = (x: Item) =>
+      [...(isFolder(x) ? folders : files).values()].filter(
+        (o) => o !== x && !inTrash(o) && ("parent_id" in o ? nested(o) : placed(o)) === to,
+      );
+    const same = (x: Item) =>
+      beside(x).find((o) => text(o.name).toLowerCase() === text(x.name).toLowerCase());
+    const clashes = some.filter((x) => parentOf(x) !== to && same(x));
+    if (clashes.length > 0 && !input.when_taken) {
+      return { ...done, done: 0, taken: clashes.map((x) => ({ name: x.name, folder: isFolder(x) })) };
+    }
+    for (const x of some) {
+      const clash = parentOf(x) === to ? undefined : same(x);
+      if (clash && input.when_taken === "skip") {
+        done.done = Number(done.done) - 1;
+        continue;
+      }
+      if (clash && input.when_taken === "replace") clash.deleted_at = s.now();
+      const names = beside(x).map((o) => text(o.name).toLowerCase());
+      const copied = input.action === "copy";
+      if (copied && parentOf(x) === to) names.push(text(x.name).toLowerCase());
+      const name = freeName(text(x.name), names);
+      const place = isFolder(x) ? { parent_id: to } : { folder_id: to };
+      const now: Item = copied ? { ...x, id: s.uuid(), favorite: false, created_at: s.now() } : x;
+      Object.assign(now, place, { name, updated_at: s.now() });
+      (isFolder(x) ? folders : files).set(text(now.id), now);
+      list(isFolder(x) ? done.folders : done.files).push(now.id);
+      if (copied && isFolder(x)) openFolder(s, now);
+      const content = s.entries.get(`GET ${V1}/files/${text(x.id)}/content`);
+      if (copied && content) s.entries.set(`GET ${V1}/files/${text(now.id)}/content`, content);
+    }
+    return done;
+  });
 }
 
 /** The text of a file, saved as its new version; the versions before keep theirs. */
@@ -244,26 +373,11 @@ function fileOf(s: State, id: string): Item | undefined {
 
 /** Changes a file, and shows it in its folder, among the favorites or in the trash. */
 function file(change: (w: Write, s: State) => Item): Effect {
-  return (s, w) => {
-    const found = fileOf(s, w.params.id!);
-    if (!found) return REFUSED;
-    Object.assign(found, change(w, s));
-    for (const k of s.keysOf(`${V1}/files`)) {
-      const body = s.entries.get(k)?.body;
-      if (!isItem(body)) continue;
-      const query = new URLSearchParams(k.split("?")[1] ?? "");
-      const trash = query.get("trash") === "true";
-      const here =
-        trash === (typeof found.deleted_at === "string") &&
-        (trash ||
-          (query.get("favorites") === "true"
-            ? found.favorite === true
-            : (query.get("folder_id") ?? null) === (found.folder_id ?? null)));
-      body.files = [...items(body.files).filter((f) => f.id !== found.id), ...(here ? [found] : [])];
-    }
-    countStorage(s);
-    return found;
-  };
+  return (s, w) =>
+    arranged(s, ({ files }) => {
+      const found = files.get(w.params.id!);
+      return found ? Object.assign(found, change(w, s)) : REFUSED;
+    });
 }
 
 /** What the files take, the trash included. */
@@ -769,23 +883,21 @@ export const EFFECTS: Record<string, Effect> = {
   },
 
   // ── Files, spaces and skills ───────────────────────────────────────────────
-  "POST /api/v1/folders": (s, w) => {
-    const folder = s.make("Folder", w.input);
-    fileFolder(s, folder);
-    const parent =
-      folder.parent_id === null ? null : s.named(text(folder.parent_id)).find((f) => "parent_id" in f);
-    const above =
-      folder.parent_id === null ? null : s.object(`${V1}/files?folder_id=${text(folder.parent_id)}`);
-    const listing = s.make("FolderListing", { folder, workspace_id: folder.workspace_id });
-    listing.path = [...items(above?.path), ...(parent && !above ? [parent] : []), folder];
-    s.put(
-      `${V1}/files?folder_id=${text(folder.id)}&workspace_id=${encodeURIComponent(text(folder.workspace_id))}`,
-      listing,
-    );
-    return folder;
-  },
-  "DELETE /api/v1/folders/{id}": folderTrash(true),
-  "POST /api/v1/folders/{id}/restore": folderTrash(false),
+  "POST /api/v1/folders": (s, w) =>
+    arranged(s, ({ folders }) => {
+      const made = s.make("Folder", { ...w.input, can_edit: true });
+      folders.set(text(made.id), made);
+      openFolder(s, made);
+      return made;
+    }),
+  "PATCH /api/v1/folders/{id}": folder(({ input }) => ({
+    ...withoutNulls(input),
+    ...("parent_id" in input ? { parent_id: input.parent_id } : {}),
+  })),
+  "PUT /api/v1/folders/{id}/favorite": folder(({ input }) => ({ favorite: input.favorite === true })),
+  "DELETE /api/v1/folders/{id}": folder((_, s) => ({ deleted_at: s.now() })),
+  "POST /api/v1/folders/{id}/restore": folder(() => ({ deleted_at: null })),
+  "POST /api/v1/files/arrange": arrangeFiles,
   "PATCH /api/v1/files/{id}": file(({ input }) => ({
     ...withoutNulls(input),
     // Nowhere else than at the root when it is `null`.

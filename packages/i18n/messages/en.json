@@ -5544,6 +5544,7 @@
     "views": {
       "label": "Show",
       "all": "All files",
+      "recent": "Recent",
       "favorites": "Favorites",
       "trash": "Trash",
       "sorting": "Sorting",
@@ -5567,7 +5568,6 @@
     "uploadFailed": "Upload failed",
     "dismiss": "Dismiss",
     "progress": "Uploading {name}",
-    "dropHint": "Drop files here to upload them to this folder.",
     "editor": {
       "edit": "Edit",
       "newFile": "New text file",
@@ -5660,8 +5660,6 @@
     "restore": "Restore",
     "restoreNamed": "Restore {name}",
     "deleteForever": "Delete for good",
-    "deleteForeverNamed": "Delete {name} for good",
-    "deleteForeverConfirm": "Delete “{name}” and all its versions for good? This cannot be undone.",
     "favorite": "Add to favorites",
     "unfavorite": "Remove from favorites",
     "favoriteNamed": "Add {name} to favorites",
@@ -5902,6 +5900,90 @@
       "edit": "Change this comment",
       "saveEdit": "Save",
       "delete": "Delete this comment"
+    },
+    "explorer": {
+      "side": "Places and folders",
+      "showSide": "Show places and folders",
+      "hideSide": "Hide places and folders",
+      "places": "Places",
+      "folders": "Folders",
+      "drives": "Drives",
+      "unfold": "Show what is in {name}",
+      "fold": "Hide what is in {name}",
+      "forward": "Forward",
+      "up": "Up one folder",
+      "new": "New",
+      "show": "Show",
+      "sortBy": "Sort by",
+      "backwards": "In reverse order",
+      "looks": {
+        "icons": "Icons",
+        "list": "List",
+        "details": "Details"
+      },
+      "sorts": {
+        "name": "Name",
+        "modified": "Modified",
+        "size": "Size",
+        "type": "Type"
+      },
+      "sortUp": "Sort by: {by}",
+      "sortDown": "Sort by: {by}, in reverse order",
+      "hiddenFiles": "Hidden files",
+      "hiddenFilesAbout": "Those whose name begins with a dot, such as .env.",
+      "kinds": {
+        "file": "File",
+        "folder": "Folder"
+      },
+      "holds": "{count, plural, =0 {Empty} one {# item} other {# items}}",
+      "count": "{count, plural, one {# item} other {# items}}",
+      "chosen": "{count, plural, one {# selected} other {# selected}}",
+      "notShown": "{count, plural, one {# hidden file not shown} other {# hidden files not shown}}",
+      "onlyHidden": "{count, plural, one {There is only # hidden file here. “Show” displays it.} other {There are only # hidden files here. “Show” displays them.}}",
+      "noRecent": "The files you change last will be here.",
+      "howToOpen": "Double-click to open, right-click for more. Drop files here to add them.",
+      "isFavorite": "Favorite",
+      "choose": "Select {name}",
+      "chooseAll": "Select all",
+      "chooseNone": "Clear the selection",
+      "cut": "Cut",
+      "copy": "Copy",
+      "paste": "{count, plural, one {Paste # item} other {Paste # items}}",
+      "pasteInto": "Paste into this folder",
+      "moveTo": "Move to…",
+      "copyTo": "Copy to…",
+      "moveTitle": "{count, plural, one {Move # item} other {Move # items}}",
+      "copyTitle": "{count, plural, one {Copy # item} other {Copy # items}}",
+      "moveHere": "Move here",
+      "copyHere": "Copy here",
+      "space": "Space",
+      "otherSpace": "The people of that space will see it.",
+      "readOnly": "You can only read the files of this space.",
+      "moved": "{count, plural, one {# item moved} other {# items moved}}",
+      "copied": "{count, plural, one {# item copied} other {# items copied}}",
+      "trashed": "{count, plural, one {# item moved to the trash} other {# items moved to the trash}}",
+      "restored": "{count, plural, one {# item restored} other {# items restored}}",
+      "deleted": "{count, plural, one {# item deleted for good} other {# items deleted for good}}",
+      "notCopied": "Not copied: {names}.",
+      "foreverOne": "Delete “{name}” for good, with all its versions? This cannot be undone.",
+      "forever": "{count, plural, one {Delete # item for good, with all its versions? This cannot be undone.} other {Delete # items for good, with all their versions? This cannot be undone.}}",
+      "foreverDo": "Delete for good",
+      "taken": {
+        "title": "This name is already there",
+        "what": "{count, plural, one {Something in that folder already has this name:} other {Something in that folder already has these names:}}",
+        "keep_both": "Keep both",
+        "replace": "Replace",
+        "skip": "Skip",
+        "about": {
+          "keep_both": "The one that arrives gets a number after its name.",
+          "replace": "The one that was there goes to the trash, where you can restore it.",
+          "skip": "What has the same name stays where it is. The rest goes."
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {

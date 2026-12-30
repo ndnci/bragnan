@@ -84,6 +84,7 @@ const READ: Record<ChangeKind, QueryKey[]> = {
   // The screen of the file that is open, with its comments.
   comments: [["file"]],
   guidance: [["guidance"]],
+  files: [["files"]],
 };
 
 /**

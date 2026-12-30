@@ -32,7 +32,7 @@ export type MemoryTab = "memories" | "topics" | "documents" | "knowledge" | "gra
 /** The topics as a table (or as last chosen), cards or bubbles; looking for a request by its words, or with
  * the assistant. */
 export type RequestsPage = "table" | "cards" | "canvas" | "search" | "find";
-export type FilesView = "all" | "favorites" | "trash" | "sorting";
+export type FilesView = "all" | "recent" | "favorites" | "trash" | "sorting";
 export type TasksView = "list" | "board" | "calendar" | "goals";
 export type CalendarView = "day" | "week" | "month";
 export type AppsFilter = "all" | "installed" | "updates";
@@ -182,7 +182,7 @@ const ENTRIES: Entry[] = [
   { path: "/activity/{id}", read: ({ id }) => ({ panel: "activity", run: id }) },
 
   { path: "/files", read: () => ({ panel: "files" }) },
-  ...(["favorites", "trash", "sorting"] as const).map((view): Entry => ({
+  ...(["recent", "favorites", "trash", "sorting"] as const).map((view): Entry => ({
     path: `/files/${view}`,
     read: () => ({ panel: "files", view }),
   })),

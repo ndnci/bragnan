@@ -14,7 +14,7 @@ the same thing to everyone who had a page open, whether something had changed or
 ## Decision
 
 - **The change says that it happened.** Triggers send a word on one channel, `bragnan_changes`: a kind (`inbox`, `automations`,
-  `computers`, `people`, `tables`, `comments`), whom it concerns (a person or a space), and the id of a table, or of the file for a comment. Never what changed. Several changes of
+  `computers`, `people`, `tables`, `comments`, `files`), whom it concerns (a person or a space), and the id of a table, or of the file for a comment. Never what changed. Several changes of
   one transaction are one word, and going back to a backup says nothing.
 - **It comes over the stream the page already has**, the one of the cards, as an event `changed`. No connection more. The API passes a word
   on to the person it names, or to those who are in the space it names, and looks at who that is again when somebody joins or leaves.

@@ -18,6 +18,7 @@ const READ: Record<ChangeKind, (ids: string[]) => QueryKey[]> = {
   // The rows it writes are said by the tables; the card of its import is read with it.
   copies: () => [copyKeys.all],
   guidance: () => [guidanceKeys.all, memoryKeys.everyContext],
+  files: () => [fileKeys.all],
   comments: (ids) => (ids.length === 0 ? [fileKeys.everyComment] : ids.map(fileKeys.comments)),
 };
 

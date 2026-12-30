@@ -14,7 +14,7 @@ import {
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { asWritten, copyText } from "@/lib/copyAnswer";
 import { readAgain } from "@/lib/changes";
 import { hrefOf } from "@/lib/history";
@@ -99,7 +99,7 @@ export function RightClick() {
       held = false;
       const target = e.target;
       if (e.pointerType !== "touch" || !e.isPrimary || !(target instanceof Element)) return;
-      const button = target.closest("button, a[href]");
+      const button = target.closest("button, a[href], [role=option]");
       if (!button || target.closest(HELD) || browsersOwn(target) || !thingAt(target, says.current)) return;
       from = { x: e.clientX, y: e.clientY };
       wait = window.setTimeout(() => {
@@ -192,28 +192,35 @@ function What({ at: { thing, link } }: { at: Opened }) {
 
 function Group({ acts, first }: { acts: Act[]; first: boolean }) {
   const t = useTranslations("rightClick");
-  const shown = acts.length > MOST ? acts.slice(0, MOST - 1) : acts;
+  // Laid out by its own screen, with its lines: all of it is shown.
+  const laidOut = acts.some((a) => a.line);
+  const shown = acts.length > MOST && !laidOut ? acts.slice(0, MOST - 1) : acts;
   const others = acts.slice(shown.length);
   return (
     <>
       {!first && <Menu.Divider />}
-      {shown.map((a) => (
-        <OneAct key={a.id} act={a} />
-      ))}
+      <Lines acts={shown} />
       {others.length > 0 && (
         <Menu.Sub>
           <Menu.Sub.Target>
             <Menu.Sub.Item>{t("more")}</Menu.Sub.Item>
           </Menu.Sub.Target>
           <Menu.Sub.Dropdown data-right-click>
-            {others.map((a) => (
-              <OneAct key={a.id} act={a} />
-            ))}
+            <Lines acts={others} />
           </Menu.Sub.Dropdown>
         </Menu.Sub>
       )}
     </>
   );
+}
+
+function Lines({ acts }: { acts: Act[] }) {
+  return acts.map((a, i) => (
+    <Fragment key={a.id}>
+      {a.line && i > 0 && <Menu.Divider />}
+      <OneAct act={a} />
+    </Fragment>
+  ));
 }
 
 function OneAct({ act }: { act: Act }) {
@@ -224,9 +231,7 @@ function OneAct({ act }: { act: Act }) {
           <Menu.Sub.Item leftSection={<Drawn act={act} />}>{act.label}</Menu.Sub.Item>
         </Menu.Sub.Target>
         <Menu.Sub.Dropdown data-right-click maw={280}>
-          {act.acts.map((a) => (
-            <OneAct key={a.id} act={a} />
-          ))}
+          <Lines acts={act.acts} />
         </Menu.Sub.Dropdown>
       </Menu.Sub>
     );
@@ -237,7 +242,13 @@ function OneAct({ act }: { act: Act }) {
       disabled={act.off !== undefined}
       data-reason-shown
       leftSection={<Drawn act={act} />}
-      rightSection={act.on ? <IconCheck size={14} aria-hidden="true" /> : undefined}
+      rightSection={
+        act.on ? (
+          <IconCheck size={14} aria-hidden="true" />
+        ) : act.keys ? (
+          <kbd className="ps-3 font-sans text-[11px] text-muted">{act.keys}</kbd>
+        ) : undefined
+      }
       aria-checked={act.on}
       role={act.on === undefined ? undefined : "menuitemcheckbox"}
       // Once this menu is away: what the button opens takes the focus.

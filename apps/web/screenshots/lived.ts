@@ -83,7 +83,11 @@ export function withFiles(account: DemoAccount, recordedAt: string): DemoAccount
       workspace_id,
       parent_id: null,
       name,
+      items: notes.length,
+      favorite: i === 1,
+      can_edit: true,
       created_at: ago(200),
+      updated_at: ago(200),
       deleted_at: null,
     };
     const files = notes.map((note, n) => file(note, folder.id, i === 0 && n === 0));
@@ -91,7 +95,11 @@ export function withFiles(account: DemoAccount, recordedAt: string): DemoAccount
     return folder;
   });
   list("", { folders });
-  list("favorites=true&", { files: all.filter((f) => f.favorite) });
+  list("favorites=true&", {
+    folders: folders.filter((d) => d.favorite),
+    files: all.filter((f) => f.favorite),
+  });
+  list("recent=true&", { files: [...all].sort((a, b) => b.updated_at.localeCompare(a.updated_at)) });
   responses[`${V1}/folders?workspace_id=${workspace_id}`] = json(folders);
   const places: Schemas["FilePlaces"] = { made: null, sent: null, loose: 0 };
   responses[`${V1}/files/places`] = json(places);

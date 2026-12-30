@@ -2,6 +2,33 @@
 
 Everything you send to Bragnan and everything it makes is in **Files**, in folders, with its earlier versions and a trash.
 
+## Finding your way
+
+It works as the files of a computer do. At the start of the screen: your **favorites**, the **places** (recent, shared, trash), your **folders** and your drives. Fold the
+parts you do not need, or hide them all.
+
+**Show** says how files look: icons, a list or details, in which order, and with or without hidden files (those whose name begins with a dot). Each device
+remembers its own choice.
+
+To choose: click a file, Ctrl + click for one more, Shift + click for all those in between, or draw a frame around them with the mouse. Double-click to open. On a phone, press to
+open and press longer to choose.
+
+| To | Do this |
+| --- | --- |
+| move | drag onto a folder, or Ctrl + X then Ctrl + V |
+| copy | hold Ctrl while you drag, or Ctrl + C then Ctrl + V |
+| rename | F2 |
+| put in the trash | Del |
+| delete for good, once you have confirmed | Shift + Del |
+| choose everything | Ctrl + A |
+| go up one folder | Backspace, or Alt + ↑ |
+| go back and forward | Alt + ← and Alt + → |
+| see everything you can do | the right button of the mouse |
+
+On a Mac, ⌘ takes the place of Ctrl, Alt (⌥) the one of Ctrl while you drag, and ⌘ + ⌫ puts in the trash. Files dragged from your computer are uploaded where you drop them.
+
+When a name is already in the folder, Bragnan asks: **keep both**, **replace** (the one that was there goes to the trash) or **skip**.
+
 ## Files put away by themselves
 
 In your own space, two folders fill by themselves:
