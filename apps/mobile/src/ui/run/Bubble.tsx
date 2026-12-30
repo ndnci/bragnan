@@ -145,7 +145,7 @@ export function Asked({
             accessibilityLabel={tm("options")}
             hitSlop={6}
             onPress={() => setMenu(true)}
-            style={({ pressed }) => [styles.options, { opacity: pressed ? 0.5 : 1 }]}
+            style={({ pressed }) => [styles.options, overSky(theme), { opacity: pressed ? 0.5 : 1 }]}
           >
             <Icon name={copied ? "check" : "more"} color={copied ? theme.accent : theme.muted} size={18} />
           </Pressable>
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
   sent: { flexDirection: "row", alignItems: "center", alignSelf: "flex-end", maxWidth: "100%" },
   // The way to its other versions is under the message: beside it, it would take the width of the words.
   sentOver: { flexDirection: "column-reverse", alignItems: "flex-end" },
-  under: { flexDirection: "row", alignItems: "center" },
+  under: { flexDirection: "row", alignItems: "center", marginEnd: 4 },
   options: { width: 32, height: 32, alignItems: "center", justifyContent: "center" },
   asked: { flexShrink: 1, marginEnd: OUT, paddingVertical: 9 },
   edited: { outlineWidth: 2, outlineStyle: "solid", outlineOffset: 2 },
