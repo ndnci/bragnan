@@ -267,7 +267,7 @@ export function ItemEditor({
           size="xs"
           label={t("fields.text")}
           description={keep}
-          required={!from && (kind !== "note" || extra.length === 0)}
+          required={!from && extra.length === 0}
           autosize
           minRows={4}
           maxRows={12}
@@ -281,7 +281,7 @@ export function ItemEditor({
           size="xs"
           label={t("fields.secret")}
           description={keep ?? t("editor.totpHelp")}
-          required={!from && (kind !== "note" || extra.length === 0)}
+          required={!from}
           value={fields.secret ?? ""}
           onChange={(e) => set("secret")(e.currentTarget.value)}
           error={errors["fields.secret"]}
