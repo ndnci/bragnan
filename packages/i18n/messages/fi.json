@@ -475,6 +475,8 @@
       },
       "left": {
         "credit": "Saldoa jäljellä",
+        "passCounts": "Token Pass lasketaan omissa krediiteissään, ei rahassa: sama krediitti kattaa joillakin malleilla paljon enemmän kuin toisilla.",
+        "passPage": "Mitä se kattaa kullakin mallilla",
         "span": {
           "five_hours": "Viiden tunnin ikkuna",
           "day": "Tänään",

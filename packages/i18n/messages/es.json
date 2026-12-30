@@ -475,6 +475,8 @@
       },
       "left": {
         "credit": "Crédito restante",
+        "passCounts": "Un Token Pass se cuenta en créditos propios, no en dinero: el mismo crédito cubre mucho más con algunos modelos que con otros.",
+        "passPage": "Qué cubre con cada modelo",
         "span": {
           "five_hours": "Ventana de cinco horas",
           "day": "Hoy",

@@ -199,7 +199,8 @@ for (const [where, size] of Object.entries({
     test("an answer has room while it is written, whatever is open above it", async ({ page }) => {
       const long = Array.from({ length: 14 }, (_, i) => `Point ${i + 1}: light shoes and a rain jacket.`);
       await ask(page, [...working, ...shared, answer(long.join("\n\n"))]);
-      const card = page.locator(".run-page > .answer-card");
+      // Not the card of what it says before it acts, which goes to the log as soon as it does.
+      const card = page.locator(".run-page > .answer-card").filter({ hasText: "Point 1:" });
       await expect(card).toBeVisible();
       await expect(page.getByTestId("work-log")).toHaveAttribute("data-open");
       await expect

@@ -475,6 +475,8 @@
       },
       "left": {
         "credit": "Kalan kredi",
+        "passCounts": "Token Pass, parayla değil, kendi kredileriyle sayılır: aynı kredi bazı modellerde diğerlerine göre çok daha fazlasını kapsar.",
+        "passPage": "Her modelde neleri kapsar",
         "span": {
           "five_hours": "Beş saatlik pencere",
           "day": "Bugün",

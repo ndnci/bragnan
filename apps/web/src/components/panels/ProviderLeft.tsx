@@ -1,6 +1,6 @@
 "use client";
 
-import { Progress } from "@mantine/core";
+import { Anchor, Progress } from "@mantine/core";
 import type { Schemas } from "@bragnan/sdk";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import { useId } from "react";
@@ -13,9 +13,11 @@ type Credit = Schemas["ProviderCredit"];
 /** From this part used on, the bar warns. */
 const NEARLY = 0.8;
 const DAY_MS = 24 * 3600 * 1000;
+/** What a Token Pass covers with each model: it changes, and the service gives it nowhere else. */
+const PASS_PAGE = "https://vercel.com/docs/ai-gateway/token-pass";
 
 /** What the service says is left with this key (ADR-0252). Nothing at all when it says nothing. */
-export function ProviderLeft({ id }: { id: string }) {
+export function ProviderLeft({ id, pass }: { id: string; /** Its plan is a Token Pass. */ pass: boolean }) {
   const t = useTranslations("settings.models.left");
   const left = useProviderLeft(id).data;
   const money = useMoney();
@@ -30,6 +32,14 @@ export function ProviderLeft({ id }: { id: string }) {
       {left.limits.map((l) => (
         <Bar key={l.span} limit={l} />
       ))}
+      {pass && left.limits.length > 0 && (
+        <p className="m-0 text-xs text-muted">
+          {t("passCounts")}{" "}
+          <Anchor href={PASS_PAGE} target="_blank" rel="noreferrer" size="xs">
+            {t("passPage")}
+          </Anchor>
+        </p>
+      )}
       {left.credit && (
         <p className="m-0 flex flex-wrap justify-between gap-x-3 text-xs">
           <span className="text-muted">{t("credit")}</span>

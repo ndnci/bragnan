@@ -489,7 +489,7 @@ function ProviderCard({
       )}
       {p.built_in ? <InstalledUses provider={p} /> : <CapabilityList entry={entry} />}
       {entry?.says_left && manage && p.has_key && p.enabled && !p.managed && (isAdmin || !p.shared) && (
-        <ProviderLeft id={p.id} />
+        <ProviderLeft id={p.id} pass={entry.notice === "token_pass"} />
       )}
 
       {p.built_in ? (

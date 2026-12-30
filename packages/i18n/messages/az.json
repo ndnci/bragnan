@@ -475,6 +475,8 @@
       },
       "left": {
         "credit": "Qalan kredit",
+        "passCounts": "Token Pass öz kreditləri ilə sayılır, pulla deyil: eyni kredit bəzi modellərdə digərlərinə nisbətən daha çoxunu əhatə edir.",
+        "passPage": "Hər modeldə nəyi əhatə edir",
         "span": {
           "five_hours": "Beş saatlıq pəncərə",
           "day": "Bu gün",

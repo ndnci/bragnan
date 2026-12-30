@@ -168,7 +168,8 @@ fn vercel(v: &Value) -> Option<Left> {
         credit: number(&v["balance"]).map(dollars),
         limits: vec![],
     };
-    // A Token Pass: what the month includes, and a window of five hours inside it.
+    // A Token Pass: what the month includes, and a window of five hours inside it. Its numbers look like dollars and are
+    // not: they are credits of the pass, worth five to twenty times as much depending on the model. Only the part is said.
     let pass = &v["token_pass"];
     if let (Some(granted), Some(remaining)) = (number(&pass["granted"]), number(&pass["remaining"]))
         && let Some(used) = part(granted - remaining, granted)
@@ -176,7 +177,7 @@ fn vercel(v: &Value) -> Option<Left> {
         left.limits.push(Limit {
             span: Span::Plan,
             used,
-            left: Some(dollars(remaining.max(0.0))),
+            left: None,
             resets_at: date(&pass["resets_at"]),
         });
     }
@@ -187,7 +188,7 @@ fn vercel(v: &Value) -> Option<Left> {
         left.limits.push(Limit {
             span: Span::FiveHours,
             used,
-            left: Some(dollars((limit - spent).max(0.0))),
+            left: None,
             resets_at: date(&window["resets_at"]),
         });
     }
@@ -365,6 +366,10 @@ mod tests {
         assert!(close(left.limits[1].used, 0.199_012_898_4));
         assert_eq!(left.limits[0].resets_at, Some(datetime!(2027-01-27 08:00:00 UTC)));
         assert!(!left.exhausted(), "the plan goes on without credit");
+        assert!(
+            left.limits.iter().all(|l| l.left.is_none()),
+            "credits of the pass are not money"
+        );
 
         // Without a plan, and no window under way.
         let left = vercel(&json!({ "balance": "12.5", "token_pass": null })).unwrap();
