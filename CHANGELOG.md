@@ -19,6 +19,7 @@ Nothing yet.
 - **Sign in on the page of a service** to connect its API. X is ready-made: register an app there once, paste its ID and its secret, press "Save and sign in".
   Bragnan renews the access by itself. Your assistant no longer writes such a sign-in link by hand, which could not work. Any other service of this kind (OAuth 2) can be described by hand.
   ([Connect an API](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md))
+- Removing a mail account, an API or an MCP server takes its account out of "Connected accounts" at once, without opening the page again, and the other way round.
 
 ## 0.29.0 — 2026-12-30
 
