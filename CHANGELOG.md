@@ -6,7 +6,8 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### What waits for you
+- **Allow in all my automations**: allow an action in every automation, those to come included. In your own requests, Bragnan still asks.
 
 ## 0.29.0 — 2026-12-30
 
@@ -35,7 +36,6 @@ Nothing yet.
   page.
 - **Allow at every run**: allow an action in one automation for good, and nowhere else. "Until this request ends" was for one run, so the same question came back every
   morning. The button is on the card, in the inbox, on the phone and in the terminal.
-- **Allow in all my automations**: the same for every automation, those to come included. In your own requests, Bragnan still asks.
 - **Fewer reminders**: what waits is said again in one message, even when it was asked an hour apart.
 - **A choice in the arrow of "Allow" is no longer lost in the inbox.** Pressing it could close the inbox without answering, unless the click was very short.
 
