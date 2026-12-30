@@ -4,6 +4,7 @@ import { ActionIcon, Button, Tooltip } from "@mantine/core";
 import { Popover } from "@/components/Popover";
 import { IconEar, IconEarOff } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { useWakePhrase } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { useWake } from "@/lib/wake";
@@ -14,6 +15,7 @@ import { useWake } from "@/lib/wake";
  */
 export function WakeButton() {
   const t = useTranslations("wake");
+  const [opened, setOpened] = useState(false);
   const { state, trouble, chosen, set, again } = useWake();
   const { data } = useWakePhrase();
   const openSettings = useUi((s) => s.openSettings);
@@ -22,7 +24,15 @@ export function WakeButton() {
   const listens = state === "watching" || state === "resting" || state === "starting";
   const says = t(`state.${state === "off" ? "paused" : state}`, { phrase });
   return (
-    <Popover position="bottom-end" width={300} radius="lg" shadow="md" withinPortal>
+    <Popover
+      opened={opened}
+      onChange={setOpened}
+      position="bottom-end"
+      width={300}
+      radius="lg"
+      shadow="md"
+      withinPortal
+    >
       <Popover.Target>
         <Tooltip label={says}>
           <ActionIcon
@@ -31,6 +41,7 @@ export function WakeButton() {
             radius="xl"
             aria-label={says}
             data-wake={state}
+            onClick={() => setOpened((o) => !o)}
             className={`shrink-0 ${listens ? "text-accent" : state === "trouble" ? "text-warn" : "text-muted"}`}
           >
             {listens ? (

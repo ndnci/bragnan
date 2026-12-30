@@ -7741,6 +7741,13 @@ test("calendars: an ICS link and a CalDAV account, their events in the calendar,
   await calendar.getByText("Week", { exact: true }).click();
   await expect(calendar.getByRole("button", { name: /^Team standup, from/ }).first()).toBeVisible();
   await page.screenshot({ path: "e2e/.results/calendar-week.png" });
+  // Which calendars are shown: the list opens and closes at a press of its button.
+  const shown = calendar.getByRole("button", { name: "Calendars", exact: true });
+  await shown.click();
+  const list = page.getByRole("group", { name: "Calendars shown" });
+  await expect(list.getByRole("checkbox", { name: "Work" })).toBeChecked();
+  await shown.click();
+  await expect(list).toHaveCount(0);
   // Day by day: the shared read-only holiday in two days, the ICS feed's break in four.
   await calendar.getByText("Day", { exact: true }).click();
   await calendar.getByRole("button", { name: "Next day" }).click();
