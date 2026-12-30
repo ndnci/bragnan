@@ -10,6 +10,7 @@ import { offersThinking, THINKING, type Thinking } from "@bragnan/client/thinkin
 import { useCan, useOffered } from "@/lib/access";
 import { useModelChoice } from "@/lib/api";
 import { useUsual } from "@/lib/usual";
+import { DisabledReason } from "../Explain";
 import { FormModal } from "../FormModal";
 import { Notice } from "../Notice";
 import { RequestLimitsForm, useCurrency } from "../run/RequestLimits";
@@ -38,26 +39,30 @@ export function UsualSettings() {
   return (
     <Card id="usual" title={t("title")} intro={t("about")}>
       <div className="flex max-w-xl flex-col gap-4">
-        <Select
-          label={t("thinking")}
-          disabled={!thinks}
-          description={thinks ? undefined : tk("off.instance")}
-          value={usual.thinking ?? "auto"}
-          onChange={(v) => v !== null && set({ thinking: v === "auto" ? null : (v as Thinking) })}
-          allowDeselect={false}
-          data={(["auto", ...THINKING] as const).map((how) => ({
-            value: how,
-            label: tk(`${how}.name`),
-            hint: tk(`${how}.about`),
-          }))}
-        />
-        <Switch
-          label={t("research")}
-          description={mayResearch ? tc("researchHint") : tc("researchOff")}
-          disabled={!mayResearch}
-          checked={usual.research}
-          onChange={(e) => set({ research: e.currentTarget.checked })}
-        />
+        <DisabledReason className="block" reason={thinks ? null : tk("off.instance")}>
+          <Select
+            label={t("thinking")}
+            disabled={!thinks}
+            description={thinks ? undefined : tk("off.instance")}
+            value={usual.thinking ?? "auto"}
+            onChange={(v) => v !== null && set({ thinking: v === "auto" ? null : (v as Thinking) })}
+            allowDeselect={false}
+            data={(["auto", ...THINKING] as const).map((how) => ({
+              value: how,
+              label: tk(`${how}.name`),
+              hint: tk(`${how}.about`),
+            }))}
+          />
+        </DisabledReason>
+        <DisabledReason className="block" reason={mayResearch ? null : tc("researchOff")}>
+          <Switch
+            label={t("research")}
+            description={mayResearch ? tc("researchHint") : tc("researchOff")}
+            disabled={!mayResearch}
+            checked={usual.research}
+            onChange={(e) => set({ research: e.currentTarget.checked })}
+          />
+        </DisabledReason>
         {usual.research && <Notice tone="warn">{t("researchCost")}</Notice>}
         {checks && (
           <Switch
