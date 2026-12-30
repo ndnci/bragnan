@@ -2921,7 +2921,9 @@ wait_healthy() { # seconds [service...]
     if [ -n "$ids" ]; then
       # shellcheck disable=SC2086
       # The way in waits for Tailscale or Cloudflare: when they do not answer, Bragnan runs all the same.
-      states="$(docker inspect --format '{{.Name}} {{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' $ids | grep -v -- '-way-in-' || true)"
+      # Podman says an empty health, not none, of one whose check is turned off, once it was started again.
+      states="$(docker inspect --format '{{.Name}} {{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}|{{json .Config.Healthcheck}}' $ids |
+        sed -E 's/ [a-z]*\|\{"Test":\["NONE".*/ none/; s/\|.*//' | grep -v -- '-way-in-' || true)"
       bad="$(awk '$2 == "exited" || $2 == "dead" || $3 == "unhealthy" { print substr($1, 2) }' <<<"$states")"
       if [ -n "$bad" ] && [ "$SECONDS" -gt $((deadline - 240)) ]; then
         warn "not starting: $bad"

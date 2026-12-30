@@ -302,8 +302,10 @@ for service, image in {"api": "server", "web": "web", "voice": "voice", "tunnels
     asked = {k.replace("-", "_"): v for k, v in re.findall(r"--([a-z-]+)=(\S+)", said[1])}
     block = re.search(rf"^  {service}:\n(.*?)(?=^  \S|\Z)", compose, re.M | re.S)[1]
     here = re.search(r"^    healthcheck:\n((?:      .*\n)+)", block, re.M)
-    given = dict(l.strip().split(": ", 1) for l in here[1].splitlines()) if here else {}
-    test = json.loads(given.pop("test", "[]"))
+    # The command may be on several lines, with a comma after its last word.
+    test = re.search(r"^      test:\s*(\[.*?\])$", here[1], re.M | re.S) if here else None
+    given = dict(re.findall(r"^      (\w+): (\S+)$", here[1].replace(test[0], ""), re.M)) if test else {}
+    test = json.loads(re.sub(r",\s*\]$", "]", test[1])) if test else []
     if test[1:] != json.loads(said[2]) or given != asked:
         wrong.append(f"{service}: {test} {given}, its image: {said[2]} {asked}")
 print("\n".join(wrong) or "the same")
@@ -583,6 +585,23 @@ EOF
 bash -eu "$tmp/links.sh" >"$log" 2>/dev/null
 check "the page where Tailscale asks to sign in, apart from the name it gives" test "$(sort "$log")" = "@bragnan link https://login.tailscale.com/a/1b2c
 said name bragnan.example.ts.net"
+
+echo "Whether everything runs, on both engines"
+{
+  sed -n '/^wait_healthy() {/,/^}/p' "$tmp/install.sh"
+  cat <<'EOF'
+dc() { echo id; }
+sleep() { exit 9; } # it waits
+docker() { printf '%s\n' "$SAYS"; }
+wait_healthy 60
+EOF
+} >"$tmp/healthy.sh"
+healthy() { SAYS="$1" bash -eu "$tmp/healthy.sh" >"$log" 2>&1; }
+check "Podman's empty health of a worker started again" healthy '/api-1 running healthy|{"Test":["CMD","x"]}
+/worker-1 running |{"Test":["NONE"],"Interval":30000000000}'
+check "Docker's words for the same" healthy '/api-1 running healthy|{"Test":["CMD-SHELL","a | b"]}
+/worker-1 running none|{"Test":["NONE"]}'
+check "one that is still starting is waited for" bash -c "! SAYS='/api-1 running starting|{\"Test\":[\"CMD\",\"x\"]}' bash -eu '$tmp/healthy.sh'"
 
 echo "A copy piped from curl"
 cp "$tmp/install.sh" "$tmp/www/install.sh"
