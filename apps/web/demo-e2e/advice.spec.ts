@@ -6,7 +6,7 @@ const advice = (way: string, why: string) =>
   answer(`The terrace may hold it.\n\n\`\`\`view:advice\n${JSON.stringify({ way, why })}\n\`\`\``);
 const show = (page: Page, way: string, why: string) =>
   ask(page, [...started, advice(way, why), succeeded], undefined, undefined, {
-    features: ["advice", "compare_models"],
+    features: ["advice", "compare_models", "goals"],
   });
 const proposed = (page: Page) => page.getByTestId("answer-card").getByTestId("advice");
 
@@ -43,6 +43,16 @@ test("what is asked again and again is made to come by itself in a new message",
   expect((await sent())[1]).toMatchObject({
     text: "Make this an automation, so that it comes by itself. Propose a day and an hour.",
   });
+});
+
+test("long work goes on until it is done, once the person says so", async ({ page }) => {
+  const sent = await sentFrom(page);
+  await show(page, "goal", "Two of the ten bikes are compared: I can go on by myself with the eight others.");
+  await expect(proposed(page)).toContainText("You approve the goal before it starts");
+  if (process.env.SKY_SHOTS) await page.screenshot({ path: `${process.env.SKY_SHOTS}/goal-advice.png` });
+  await proposed(page).getByRole("button", { name: "Keep at it until it is done" }).click();
+  await expect.poll(async () => (await sent()).length).toBe(2);
+  expect((await sent())[1]).toMatchObject({ text: expect.stringContaining("Make this a goal") as string });
 });
 
 test("a closed advice does not come back", async ({ page }) => {

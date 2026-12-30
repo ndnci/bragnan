@@ -15,6 +15,7 @@ use axum::{
 use bragnan_agent::{
     advice, answer_pictures, compare,
     events::{self, RunEvent},
+    goals,
     hub::HubMessage,
     link_previews,
     private::{self, Private},
@@ -105,6 +106,11 @@ pub struct CreateRunRequest {
     /// say where it is. Refused with `feature_off` (field `check`) when an administrator turned it off.
     #[serde(default)]
     pub check: bool,
+    /// The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is
+    /// reached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,
+    /// `contains_secret`. Refused with `feature_off` when an administrator turned goals off.
+    #[serde(default)]
+    pub goal: bool,
     /// The most it may cost, its helpers included, in millionths of the instance currency unit
     /// (1 to 10^12). Reached, the request waits for the person (`stop_reason` `request_budget`).
     pub budget_micros: Option<i64>,
@@ -190,7 +196,7 @@ pub struct RunDto {
     pub urgent: bool,
     /// It checks its answer before it gives it (ADR-0237).
     pub check: bool,
-    /// What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate` or `check` under its answer, or `urgent`: their
+    /// What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate`, `check` or `goal` under its answer, or `urgent`: their
     /// words say that it cannot wait, and it could go before their other requests.
     pub advice: Option<String>,
     /// It is paused, or about to be, to let an urgent request go first, and goes on by itself after it.
@@ -436,6 +442,9 @@ pub async fn create(
     if req.check && !state.cfg.features.has(bragnan_agent::self_check::FEATURE) {
         return Err(Error::field("check", "feature_off").into());
     }
+    if req.goal && !state.cfg.features.has(goals::FEATURE) {
+        return Err(Error::field("goal", "feature_off").into());
+    }
     if req.thinking.is_some() && !state.cfg.thinking_choice {
         return Err(Error::field("thinking", "thinking_off").into());
     }
@@ -450,7 +459,7 @@ pub async fn create(
             context_id: req.context_id,
             automation: None,
             task: None,
-            goal: None,
+            goal: req.goal.then_some(goals::Towards::Said),
             attachments: req.attachments,
             shows_guides: req.shows_guides,
             model: req.model.map(|m| (m.provider_id, m.model)),

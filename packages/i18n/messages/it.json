@@ -2236,7 +2236,10 @@
       "browser_no_room": "Questo server non ha più spazio per questo file. Libera un po' di spazio, poi riprova.",
       "browser_over": "La pagina non chiede più un file. Premi di nuovo il suo pulsante.",
       "not_of_the_space": "Scegli file di questo spazio: tutti i suoi membri devono poterli aprire.",
-      "not_here": "Uno spazio condiviso non ha un modello proprio."
+      "not_here": "Uno spazio condiviso non ha un modello proprio.",
+      "goal_under_way": "Questa conversazione ha già un obiettivo in corso.",
+      "goal_private": "Una conversazione privata non ha obiettivi: non se ne conserva nulla.",
+      "goals_full": "{$goalsOpen} obiettivi sono già in corso. Aspetta che uno finisca o rinuncia a uno."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -3721,6 +3724,11 @@
       "action": "Controlla e correggi",
       "about": "Bragnan la esamina punto per punto. Più lento, e costa un po' di più.",
       "message": "Rivedi la tua risposta rispetto a tutto ciò che ho chiesto e correggi ciò che non corrisponde."
+    },
+    "goal": {
+      "action": "Continua fino in fondo",
+      "about": "Bragnan prosegue da solo, turno dopo turno, e ti avvisa quando ha finito. Approvi l’obiettivo prima che cominci.",
+      "message": "Fanne un obiettivo e continua da solo finché non è raggiunto. Di’ come si saprà che lo è."
     }
   },
   "together": {
@@ -16934,6 +16942,13 @@
     "goPast": "Dalla sua prossima esecuzione, prosegue da solo a un limite invece di fermarsi lì. Può costare di più. I budget lo fermano comunque.",
     "putInBrief": "Dal prossimo brief, dice cosa trovano. Nei giorni in cui il brief non arriva, arrivano da sole.",
     "keepApart": "Non cambia nulla e Bragnan non lo propone più per queste."
+  },
+  "asGoal": {
+    "title": "Obiettivo",
+    "hint": "Bragnan prosegue da solo finché non è raggiunto, in {$goalTurns} turni al massimo. Ogni turno costa come una richiesta.",
+    "remove": "Rispondi una sola volta",
+    "private": "Una conversazione privata non ha obiettivi: non se ne conserva nulla.",
+    "role": "Il tuo ruolo non permette a Bragnan di lavorare da solo."
   },
   "selfCheck": {
     "title": "Controlla prima di rispondere",

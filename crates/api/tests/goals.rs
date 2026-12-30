@@ -146,4 +146,13 @@ async fn turned_off_none_is_given() {
     assert_eq!(s, StatusCode::FORBIDDEN);
     let (s, all) = ada.call("GET", GOALS, Value::Null).await;
     assert_eq!((s, &all["on"]), (StatusCode::OK, &json!(false)));
+    let (s, why) = ada
+        .call(
+            "POST",
+            "/api/v1/runs",
+            json!({ "text": "Compare the bikes", "goal": true }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{why}");
+    assert_eq!(why["errors"][0]["code"], "feature_off", "{why}");
 }

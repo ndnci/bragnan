@@ -19,6 +19,10 @@
       "where": ["web", "phone", "terminal"]
     },
     {
+      "name": "goal",
+      "where": ["web", "phone", "terminal"]
+    },
+    {
       "name": "think",
       "alone": false,
       "with": ["deep", "quick"],

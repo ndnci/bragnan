@@ -2236,7 +2236,10 @@
       "browser_no_room": "Bu serverdə bu fayl üçün yer qalmayıb. Bir az yer boşaldın, sonra yenidən cəhd edin.",
       "browser_over": "Səhifə artıq fayl istəmir. Onun düyməsini yenidən basın.",
       "not_of_the_space": "Bu məkanın fayllarını seçin: onun bütün üzvləri onları aça bilməlidirlər.",
-      "not_here": "Paylaşılan məkanın öz modeli yoxdur."
+      "not_here": "Paylaşılan məkanın öz modeli yoxdur.",
+      "goal_under_way": "Bu söhbətin artıq davam edən məqsədi var.",
+      "goal_private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
+      "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -3721,6 +3724,11 @@
       "action": "Yoxla və düzəlt",
       "about": "Bragnan bunu bənd-bənd nəzərdən keçirir. Daha yavaşdır və bir az da baha başa gəlir.",
       "message": "Cavabınızı soruşduğum hər şeylə müqayisə edin və uyğun gəlməyəni düzəldin."
+    },
+    "goal": {
+      "action": "Bitənə qədər davam et",
+      "about": "Bragnan növbə-növbə öz-özünə davam edir və bitəndə sizə xəbər verir. Məqsədi başlamazdan əvvəl təsdiqləyirsiniz.",
+      "message": "Bunu məqsəd et və ona çatana qədər öz-özünə davam et. Çatdığının necə bilinəcəyini de."
     }
   },
   "together": {
@@ -16934,6 +16942,13 @@
     "goPast": "Növbəti işə salınmasından etibarən o, hüdudda dayanmaq əvəzinə özü davam edir. Daha baha başa gələ bilər. Büdcələr yenə də onu dayandırır.",
     "putInBrief": "Növbəti xülasədən etibarən onların tapdıqlarını deyir. Xülasənin gəlmədiyi günlərdə tək gəlirlər.",
     "keepApart": "Heç nə dəyişmir və Bragnan bunlar üçün bir daha təklif etmir."
+  },
+  "asGoal": {
+    "title": "Məqsəd",
+    "hint": "Bragnan məqsədə çatana qədər öz-özünə davam edir, ən çoxu {$goalTurns} növbə. Hər növbə bir sorğu qədər başa gəlir.",
+    "remove": "Yalnız bir dəfə cavab ver",
+    "private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
+    "role": "Rolunuz Bragnanın öz-özünə işləməsinə imkan vermir."
   },
   "selfCheck": {
     "title": "Cavab verməzdən əvvəl yoxlayın",

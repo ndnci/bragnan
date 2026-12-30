@@ -71,6 +71,7 @@ interface Web {
   urgent: Texts;
   advice: Texts;
   selfCheck: Texts;
+  asGoal: Texts;
   dislike: Texts;
   together: Texts;
   thread: Texts;
@@ -241,8 +242,12 @@ function shared() {
             },
             thinking: web.thinking,
             urgent: only(web.urgent, "title hint remove mark unmark"),
-            advice: only(web.advice, "title think compare research check automate urgent"),
+            advice: only(web.advice, "title think compare research check automate goal urgent"),
             selfCheck: web.selfCheck,
+            asGoal: {
+              ...web.asGoal,
+              refused: only(web.errors.fields, "goal_under_way goals_full goal_private contains_secret"),
+            },
             dislike: only(
               web.dislike,
               "label title intro reason words wordsHint redo redoChecked redoCheckedAbout said aboutAnswer again",

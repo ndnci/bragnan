@@ -19,6 +19,7 @@ const signs: Record<AdviceWay, IconName> = {
   research: "research",
   check: "checked",
   automate: "repeat",
+  goal: "goal",
 };
 
 /** Whether `way` can be taken now: the model, the role or an administrator may have changed since it was written. */
@@ -28,8 +29,15 @@ function useOpen(way: AdviceWay): boolean {
   const researches = useMay("deep_research");
   const automates = useMay("automations");
   const checks = useFeature("self_check");
+  const goals = useFeature("goals");
   if (way === "think") return thinkingOff(choice, null, "deep") === null;
-  return { compare: compares, research: researches, check: checks, automate: automates }[way];
+  return {
+    compare: compares,
+    research: researches,
+    check: checks,
+    automate: automates,
+    goal: goals && automates,
+  }[way];
 }
 
 export function Advice({ way, why }: AdviceView) {
@@ -50,7 +58,7 @@ export function Advice({ way, why }: AdviceView) {
     if (way === "think") return ask(t("think.message"), { thinking: "deep" });
     if (way === "research") return ask(t("research.message"), { research: true });
     if (way === "check") return ask(t("check.message"), { check: true });
-    ask(t("automate.message"));
+    ask(t(way === "goal" ? "goal.message" : "automate.message"));
   };
   return (
     <View accessibilityLabel={t("title")} style={[styles.card, { borderColor: theme.line }]}>

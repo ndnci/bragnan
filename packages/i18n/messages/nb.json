@@ -2236,7 +2236,10 @@
       "browser_no_room": "Denne serveren har ikke plass til denne filen. Frigjør litt plass, og prøv igjen.",
       "browser_over": "Siden ber ikke lenger om en fil. Trykk på knappen igjen.",
       "not_of_the_space": "Velg filer fra dette området: alle medlemmene må kunne åpne dem.",
-      "not_here": "Et delt område har ingen egen modell."
+      "not_here": "Et delt område har ingen egen modell.",
+      "goal_under_way": "Denne samtalen har allerede et mål i gang.",
+      "goal_private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
+      "goals_full": "{$goalsOpen} mål er allerede i gang. Vent til ett er ferdig, eller gi opp ett."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -3721,6 +3724,11 @@
       "action": "Kontroller og rett det",
       "about": "Bragnan går gjennom det punkt for punkt. Tregere, og det koster litt mer.",
       "message": "Gå gjennom svaret ditt mot alt jeg ba om, og rett det som ikke passer."
+    },
+    "goal": {
+      "action": "Fortsett til det er ferdig",
+      "about": "Bragnan fortsetter av seg selv, runde etter runde, og sier fra når det er ferdig. Du godkjenner målet før det begynner.",
+      "message": "Gjør dette til et mål, og fortsett av deg selv til det er nådd. Si hvordan man kan se at det er nådd."
     }
   },
   "together": {
@@ -16934,6 +16942,13 @@
     "goPast": "Fra neste kjøring går den videre av seg selv ved en grense i stedet for å stoppe der. Det kan koste mer. Budsjettene stopper den fortsatt.",
     "putInBrief": "Fra neste oppsummering forteller den hva de finner. På dagene oppsummeringen ikke kommer, kommer de alene.",
     "keepApart": "Ingenting endres, og Bragnan foreslår det ikke igjen for disse."
+  },
+  "asGoal": {
+    "title": "Mål",
+    "hint": "Bragnan fortsetter av seg selv til det er nådd, høyst {$goalTurns} runder. Hver runde koster som en forespørsel.",
+    "remove": "Svar bare én gang",
+    "private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
+    "role": "Rollen din lar ikke Bragnan jobbe av seg selv."
   },
   "selfCheck": {
     "title": "Kontroller før det svarer",

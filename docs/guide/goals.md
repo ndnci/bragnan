@@ -5,11 +5,14 @@ one. Give Bragnan a goal, and it keeps at it by itself, turn after turn, without
 
 ## Give a goal
 
+- In the message box, choose **Goal** in the **+** menu, or begin with `/goal`, then write what you want. Your message is the goal, and
+  this request its first turn; ten at most. If you see it only after an answer, an [advice](features.md#advice) may offer to **keep at it until it
+  is done**.
 - In a conversation, say how far to go: "keep going until the table has ten bikes, with a price for each". Bragnan asks you to
   agree, and the request you are in is the first turn.
 - In **Tasks → Goals**, press **New goal**. Say what you want to reach, how it will be known that it is reached, and how many
   turns it may take: 10 unless you say otherwise, 50 at most.
-- In a terminal, `bragnan goals add "Compare ten electric bikes" --when "the table is in my files" --turns 8`.
+- In a terminal, `/goal` in `bragnan chat`, `bragnan ask --goal MESSAGE`, or `bragnan goals add "Compare ten electric bikes" --when "the table is in my files" --turns 8`.
 
 The second field matters most. "The table is in my files, with a price and a weight for each bike" can be checked;
 "do it well" cannot.

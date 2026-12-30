@@ -48,8 +48,11 @@ export function More({
   const tk = useTranslations("shared.thinking");
   const tu = useTranslations("shared.urgent");
   const tv = useTranslations("shared.selfCheck");
+  const tg = useTranslations("shared.asGoal");
   const mayResearch = useMay("deep_research");
   const checks = useFeature("self_check");
+  const goals = useFeature("goals");
+  const mayGoOn = useMay("automations");
   const urgent = useUrgentRule();
   const { choice } = useModels(message.model);
   // Its content stays while it goes down.
@@ -108,6 +111,19 @@ export function More({
               close();
             }}
           />
+          {goals && !message.edits && (
+            <Line
+              icon="goal"
+              label={tg("title")}
+              hint={mayGoOn ? tg("hint") : tg("role")}
+              on={options.goal}
+              off={!mayGoOn}
+              onPress={() => {
+                onChange((m) => ({ ...m, options: { ...m.options, goal: !m.options.goal } }));
+                close();
+              }}
+            />
+          )}
           {checks && (
             <Line
               icon="checked"

@@ -2236,7 +2236,10 @@
       "browser_no_room": "Deze server heeft geen ruimte meer voor dit bestand. Maak wat ruimte vrij en probeer het opnieuw.",
       "browser_over": "De pagina vraagt niet langer om een bestand. Druk opnieuw op de knop.",
       "not_of_the_space": "Kies bestanden van deze ruimte: alle leden moeten ze kunnen openen.",
-      "not_here": "Een gedeelde ruimte heeft geen eigen model."
+      "not_here": "Een gedeelde ruimte heeft geen eigen model.",
+      "goal_under_way": "Voor dit gesprek loopt al een doel.",
+      "goal_private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
+      "goals_full": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -3721,6 +3724,11 @@
       "action": "Controleren en corrigeren",
       "about": "Bragnan loopt het punt voor punt na. Langzamer, en het kost iets meer.",
       "message": "Loop je antwoord na aan de hand van alles wat ik heb gevraagd, en corrigeer wat niet past."
+    },
+    "goal": {
+      "action": "Doorgaan tot het klaar is",
+      "about": "Bragnan gaat zelfstandig door, beurt na beurt, en laat je weten wanneer het klaar is. Je keurt het doel goed voordat het begint.",
+      "message": "Maak hier een doel van en ga zelfstandig door tot het is bereikt. Zeg waaraan we zien dat het zover is."
     }
   },
   "together": {
@@ -16934,6 +16942,13 @@
     "goPast": "Vanaf de volgende uitvoering gaat het vanzelf door bij een limiet in plaats van daar te stoppen. Het kan meer kosten. De budgetten stoppen het nog steeds.",
     "putInBrief": "Vanaf de volgende brief vertelt het wat ze vinden. Op de dagen dat de brief niet komt, komen ze alleen.",
     "keepApart": "Er verandert niets, en Bragnan stelt het voor deze niet opnieuw voor."
+  },
+  "asGoal": {
+    "title": "Doel",
+    "hint": "Bragnan gaat zelfstandig door tot het is bereikt, in hoogstens {$goalTurns} beurten. Elke beurt kost evenveel als een verzoek.",
+    "remove": "Maar één keer antwoorden",
+    "private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
+    "role": "Jouw rol staat niet toe dat Bragnan zelfstandig werkt."
   },
   "selfCheck": {
     "title": "Controleren voordat het antwoordt",

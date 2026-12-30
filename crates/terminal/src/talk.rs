@@ -29,6 +29,8 @@ pub struct With {
     pub urgent: bool,
     /// The next answer is gone over before it is given.
     pub check: bool,
+    /// The next message is a goal: other turns follow by themselves until it is reached.
+    pub goal: bool,
     /// The most the next request may spend, in the currency of the instance.
     pub budget: Option<f64>,
     /// How long the next request may work, in minutes.
@@ -191,7 +193,7 @@ pub async fn say(
     }
     let mut body = json!({
         "text": message, "attachments": attachments, "new_topic": with.new, "research": with.deep,
-        "thinking": with.think.map(Think::said), "urgent": with.urgent, "check": with.check,
+        "thinking": with.think.map(Think::said), "urgent": with.urgent, "check": with.check, "goal": with.goal,
         "conversation_id": conversation, "private": with.private.map(Private::said),
         "introduction": with.introduction, "edits": with.edits,
         "budget_micros": with.budget.map(micros), "time_limit_min": with.minutes,
@@ -290,6 +292,10 @@ fn advised(answer: &str, request: &str, talking: bool) -> Option<String> {
         ("think", false) => "To let it think longer: bragnan ask --think deep MESSAGE".to_owned(),
         ("research", true) => "For a deep research: /deep, then your message".to_owned(),
         ("research", false) => "For a deep research: bragnan ask --deep MESSAGE".to_owned(),
+        ("goal", true) => "To have it go on by itself until it is done: /goal, then your message".to_owned(),
+        ("goal", false) => {
+            "To have it go on by itself until it is done: bragnan ask --goal MESSAGE".to_owned()
+        }
         ("automate", _) => "To have it come by itself: ask for it, with a day and an hour".to_owned(),
         _ => format!(
             "To ask other models: bragnan requests compare {} --model NAME",
@@ -517,6 +523,7 @@ const HELP: &str = "\
 /think <how>    quick: the next message is answered at once; deep: it is thought about longer, and costs more
 /urgent         the next message cannot wait: your other requests stop, and go on by themselves after it
 /check          the next answer is checked against what you asked, and corrected, before you get it
+/goal           the next message is a goal: your assistant goes on by itself, turn after turn, until it is reached
 /budget <amount> [minutes]  the most the next request may spend, and how long it may work
 /stop           stop the last request
 /sources        the pages the last answer comes from
@@ -701,6 +708,12 @@ impl Chat {
                 self.with.check = true;
                 said("The next answer is checked before you get it. It takes longer and costs more.");
             }
+            "goal" => {
+                self.with.goal = true;
+                said(
+                    "The next message is a goal: it goes on by itself until it is reached. bragnan goals: where it stands.",
+                );
+            }
             "think" => {
                 let how = <Think as clap::ValueEnum>::from_str(rest, true)
                     .map_err(|_| anyhow::anyhow!("say /think quick or /think deep"))?;
@@ -750,7 +763,8 @@ impl Chat {
         // These were for one message.
         self.with.files.clear();
         (self.with.new, self.with.deep, self.with.introduction) = (false, false, false);
-        (self.with.think, self.with.urgent, self.with.check) = (None, false, false);
+        (self.with.think, self.with.urgent) = (None, false);
+        (self.with.check, self.with.goal) = (false, false);
         (self.with.budget, self.with.minutes) = (None, None);
         let look = Look {
             ink,
@@ -887,6 +901,7 @@ mod tests {
         };
         assert!(told("think").contains("/think deep") && told("research").contains("/deep"));
         assert!(told("compare").contains("requests compare"));
+        assert!(told("goal").contains("/goal"));
         assert!(told("automate").contains("a day and an hour"));
     }
 

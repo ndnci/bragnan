@@ -40,6 +40,12 @@ its Conventional Commits.
   ([Podman](https://github.com/ndnci/bragnan/blob/main/docs/operations/podman.md))
 - **A program that starts too many others** is said to have been stopped. Under gVisor, Bragnan said that the sandbox itself had failed.
 
+### Goals
+- **Goal in the message box**: in the + menu, or with `/goal`, your message becomes a goal. Bragnan goes on by itself in the same conversation, turn after turn, checks
+  after each one, and tells you when it is reached. On the web, on the phone and in the terminal.
+  ([Goals](https://github.com/ndnci/bragnan/blob/main/docs/guide/goals.md))
+- After an answer that did only a part of long work, Bragnan can offer to keep at it until it is done.
+
 ### Administration
 - Each optional part of the server (antivirus, voice, local models, sandbox, search engine…) has its icon, in the list of the parts and in the memory of
   each service.

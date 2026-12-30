@@ -2236,7 +2236,10 @@
       "browser_no_room": "Este servidor no tiene espacio libre para este archivo. Libera algo de espacio y vuelve a intentarlo.",
       "browser_over": "La página ya no pide un archivo. Pulsa su botón de nuevo.",
       "not_of_the_space": "Elige archivos de este espacio: todos sus miembros deben poder abrirlos.",
-      "not_here": "Un espacio compartido no tiene modelo propio."
+      "not_here": "Un espacio compartido no tiene modelo propio.",
+      "goal_under_way": "Esta conversación ya tiene una meta en curso.",
+      "goal_private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
+      "goals_full": "Ya hay {$goalsOpen} metas en curso. Espera a que una termine, o abandona una."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -3721,6 +3724,11 @@
       "action": "Comprobarlo y corregirlo",
       "about": "Bragnan lo repasa punto por punto. Más lento, y cuesta un poco más.",
       "message": "Repasa tu respuesta frente a todo lo que pedí y corrige lo que no encaje."
+    },
+    "goal": {
+      "action": "Seguir hasta terminar",
+      "about": "Bragnan sigue por sí mismo, turno tras turno, y te avisa cuando termina. Apruebas la meta antes de que empiece.",
+      "message": "Conviértelo en una meta y sigue por tu cuenta hasta alcanzarla. Di cómo se sabrá que se ha alcanzado."
     }
   },
   "together": {
@@ -16934,6 +16942,13 @@
     "goPast": "Desde su próxima ejecución, continúa por sí sola al alcanzar un límite en lugar de detenerse ahí. Puede costar más. Los presupuestos siguen deteniéndola.",
     "putInBrief": "Desde el próximo resumen, cuenta lo que encuentran. En los días en que no llega el resumen, llegan solas.",
     "keepApart": "Nada cambia, y Bragnan no lo vuelve a proponer para estas."
+  },
+  "asGoal": {
+    "title": "Meta",
+    "hint": "Bragnan sigue por sí mismo hasta alcanzarla, en {$goalTurns} turnos como máximo. Cada turno cuesta como una solicitud.",
+    "remove": "Responder una sola vez",
+    "private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
+    "role": "Tu rol no permite que Bragnan trabaje por sí mismo."
   },
   "selfCheck": {
     "title": "Comprobar antes de responder",

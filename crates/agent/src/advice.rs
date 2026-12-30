@@ -14,6 +14,7 @@ use bragnan_providers::thinking::Thinking;
 use time::Date;
 use uuid::Uuid;
 
+use crate::goals;
 use crate::private::Private;
 use crate::runs::Run;
 use crate::urgent::{self, Rule};
@@ -77,6 +78,8 @@ pub struct Ways {
     pub check: bool,
     /// They asked for nearly the same thing on several days: it could come by itself.
     pub automate: bool,
+    /// It goes on by itself until all of it is done (ADR-0193).
+    pub goal: bool,
 }
 
 impl Ways {
@@ -87,6 +90,7 @@ impl Ways {
             "research" => self.research,
             "check" => self.check,
             "automate" => self.automate,
+            "goal" => self.goal,
             _ => false,
         }
     }
@@ -128,6 +132,11 @@ impl Ways {
             (
                 self.research,
                 "research (a deep research): it takes many sources to read and compare, more than you could here",
+            ),
+            (
+                self.goal,
+                "goal (you go on by yourself, turn after turn, until all of it is done): they asked for long work, you did only a part of \
+                 it here, and you can do the rest without them",
             ),
         ]
         .into_iter()
@@ -196,6 +205,8 @@ pub async fn ways(tx: &mut Tx, features: &On, run: &Run, can: Ways) -> Result<Wa
         compare: can.compare,
         research: can.research && run.research.is_none(),
         check: can.check && !run.self_check,
+        // One at a time in a conversation.
+        goal: can.goal && goals::of_conversation(tx, run.conversation_id).await?.is_none(),
     })
 }
 
@@ -317,12 +328,18 @@ fn within(a: &BTreeSet<String>, b: &BTreeSet<String>) -> bool {
 
 /// The person had something made that comes by itself, in the conversation of `run`: the last advice to do so is followed.
 pub async fn automated(tx: &mut Tx, run: Uuid) -> Result<(), Error> {
+    followed(tx, run, "automate").await
+}
+
+/// The person did in the conversation of `run` what an answer had proposed there, in words of their own or in ours.
+pub async fn followed(tx: &mut Tx, run: Uuid, way: &str) -> Result<(), Error> {
     sqlx::query(
         "UPDATE runs SET advice_taken = true
           WHERE id = (SELECT r.id FROM runs r JOIN runs now ON now.conversation_id = r.conversation_id
-                       WHERE now.id = $1 AND r.advice = 'automate' ORDER BY r.created_at DESC LIMIT 1)",
+                       WHERE now.id = $1 AND r.advice = $2 ORDER BY r.created_at DESC LIMIT 1)",
     )
     .bind(run)
+    .bind(way)
     .execute(&mut **tx)
     .await
     .map(|_| ())
