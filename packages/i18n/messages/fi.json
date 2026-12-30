@@ -2035,7 +2035,9 @@
       "browser_file": "Tämä tiedosto on tyhjä tai se ei saapunut kokonaisena. Valitse se uudelleen.",
       "browser_too_large": "Yhdelle selaimelle annetut tiedostot vievät yhteensä enintään {$browserFilesGb} GB.",
       "browser_no_room": "Tällä palvelimella ei ole tilaa tälle tiedostolle. Vapauta tilaa ja yritä sitten uudelleen.",
-      "browser_over": "Sivu ei enää pyydä tiedostoa. Paina sen painiketta uudelleen."
+      "browser_over": "Sivu ei enää pyydä tiedostoa. Paina sen painiketta uudelleen.",
+      "not_of_the_space": "Valitse tämän tilan tiedostoja: kaikkien sen jäsenten on voitava avata ne.",
+      "not_here": "Jaetulla tilalla ei ole omaa mallia."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -2389,7 +2391,8 @@
     "chosen": "Sinun valitsemasi malli: {model} · {when}",
     "chosenFor": {
       "message": "vain tämä viesti",
-      "kept": "jokainen viesti"
+      "kept": "jokainen viesti",
+      "topic": "jokainen tämän aiheen pyyntö"
     },
     "writesCode": "Siirretty suorituskykymalliin {model} kirjoittamaan koodia",
     "codeHelper": "Avustaja kirjoitti koodia suorituskykymallissa {model}",
@@ -3003,6 +3006,8 @@
       "mergeInto": "Yhdistä aiheeseen",
       "merge": "Yhdistä",
       "pinnedInfo": "Se pysyy aiheidesi yläosassa.",
+      "guided": "Ohjeet",
+      "guidedInfo": "Bragnan noudattaa tässä aiheessa omia ohjeita, mallia, tiedostoja tai työkaluvalintaa. Avaa se lukeaksesi ne.",
       "splitNeeds": "Valitse vähintään yksi viesti ja kirjoita otsikko.",
       "mergeNeeds": "Valitse ensin toinen aihe."
     },
@@ -3321,6 +3326,47 @@
       "removeConfirm": "Poistetaanko ”{title}” ja sen aikaisemmat versiot? Kukaan tilassa ei enää löydä sitä.",
       "removed": "Poistettu tietokannasta."
     }
+  },
+  "guidance": {
+    "title": "Ohjeet",
+    "none": {
+      "topic": "Bragnan vastaa täällä kuten kaikkialla muuallakin.",
+      "space": "Kunkin jäsenen Bragnan vastaa täällä kuten kaikkialla muuallakin."
+    },
+    "facts": {
+      "model": "vastaa mallilla {model}",
+      "files": "{count, plural, one {# tiedosto} other {# tiedostoa}}",
+      "tools": "{count, plural, one {ilman # työkalua} other {ilman # työkalua}}"
+    },
+    "write": "Kirjoita ne",
+    "edit": "Muuta",
+    "editWho": "”{name}”-ohjeet",
+    "words": "Mitä Bragnan noudattaa täällä",
+    "wordsAbout": {
+      "topic": "Omin sanoin. Ne koskevat jokaista tämän aiheen pyyntöä kaikkea varten antamiesi ohjeiden jälkeen. Viestissä pyytämäsi tulee ensin.",
+      "space": "Jokaisen jäsenen Bragnanille, kun hän työskentelee tässä tilassa tai kirjoittaa sen ryhmiin. Ne kertovat, miten vastata: ne eivät koskaan saa sitä lähettämään, ostamaan tai poistamaan mitään, ja kunkin jäsenen omat toiveet tulevat ensin."
+    },
+    "example": {
+      "topic": "Vastaa englanniksi lyhyin lausein. Hinnat ovat aina ilman veroa.",
+      "space": "Sanomme asiakkaille kohteliaasti ”te”. Lainaa käyttämäsi käsikirjan sivu."
+    },
+    "tooLong": "{count, number} merkkiä: enintään {$guidanceWords}.",
+    "model": "Vastaava malli",
+    "modelAbout": "Vain tälle aiheelle. Viestille valitsemasi malli voittaa silti.",
+    "modelUsual": "Kuten kaikkialla muuallakin",
+    "modelNone": "Mallia ei voi valita. Ylläpitäjä päättää, kuka saa valita sellaisen.",
+    "modelOff": "{model} ei ole enää käytettävissä täällä: tavallinen mallisi vastaa. Valitse toinen tai poista se.",
+    "files": "Viitattavat tiedostot",
+    "filesAbout": "Bragnan lukee ne, kun pyyntö koskee niitä. Enintään {$guidanceFiles}.",
+    "filesAboutSpace": "Tämän tilan tiedostot, jotka kaikki sen jäsenet voivat avata. Enintään {$guidanceFiles}.",
+    "filesPick": "Hae tiedostoistasi",
+    "filesNone": "Tällä nimellä ei ole tiedostoa.",
+    "tools": "Mitä se tekee ilman",
+    "toolsAbout": "Työkalut, joita se ei käytä täällä, vaikka ne olisivat sallittuja muualla. Mikään tässä valittu ei anna sille enempää kuin sillä on.",
+    "toolsPick": "Hae työkalua",
+    "save": "Tallenna",
+    "chipOn": "Bragnan noudattaa tämän aiheen ohjeita. Lue tai muuta niitä.",
+    "chipOff": "Kerro, miten Bragnanin on vastattava tässä aiheessa tästä eteenpäin."
   },
   "corrections": {
     "title": "Oppiminen korjauksistasi",
@@ -12034,6 +12080,7 @@
       "vault_update": "Muutti holvin kohdetta",
       "vault_update_fields": "Muutti holvin kohteen kenttiä",
       "workspace_create": "Loi tilan",
+      "workspace_guidance": "Muutti tilan ohjeita",
       "workspace_member_left": "Poistui tilasta",
       "workspace_member_removed": "Poisti jäsenen tilasta",
       "workspace_member_role": "Muutti jäsenen roolia",
@@ -12833,6 +12880,7 @@
       "search_conversations": "Hae aiempia keskusteluja",
       "find_requests": "Etsi menneitä pyyntöjä",
       "rename_topic": "Nimeä tämä aihe uudelleen",
+      "instruct_topic": "Kirjoita aiheen ohjeet",
       "show_in_app": "Näytä sovelluksessa",
       "view_help": "Katso, miten jokin näytetään",
       "request_feature": "Pyydä ominaisuutta, joka on pois käytöstä",
@@ -13010,6 +13058,7 @@
       "search_conversations": "Löytää, mitä aiemmissa keskusteluissasi on sanottu, sanojen tai merkityksen perusteella.",
       "find_requests": "Löytää, mitkä menneistä pyynnöistäsi sille sopivat kuvaamaasi.",
       "rename_topic": "Antaa keskustelun aiheelle toisen otsikon.",
+      "instruct_topic": "Kirjoittaa muistiin, miten sen on toimittava tässä aiheessa tästä eteenpäin, kun olet samaa mieltä.",
       "show_in_app": "Avaa oikean näytön ja osoittaa painiketta tai asetusta, klikkaamatta.",
       "view_help": "Etsii ohjeita kaavion, kartan, lomakkeen ja muiden piirtämiseen vastauksessa.",
       "request_feature": "Pyytää ominaisuutta, joka on pois päältä tai ei ole määritetty, kun pyyntösi sitä tarvitsee, aina hyväksynnälläsi.",
@@ -13187,6 +13236,7 @@
       "search_conversations": "Etsii aiemmista keskusteluistasi, mitä kirjoitit ja mitä se vastasi, sanojen ja merkityksen perusteella. Se lukee lyhyitä otteita päivämäärineen, vain omista keskusteluistasi.",
       "find_requests": "Tutkii menneitä pyyntöjäsi sanojesi, vastausten ja niiden merkityksen perusteella, ja antaa niiden otsikon, päivämäärän ja lyhyen otteen. Se lukee vain omia pyyntöjäsi, ei koskaan yksityisiä eikä muiden ihmisten, eikä muuta mitään.",
       "rename_topic": "Muuttaa keskustelun aiheen otsikon, sen kortissa ja historiassa olevan otsikon, kun pyydät sitä. Se ei muuta mitään muuta, ja voit nimetä aiheen uudelleen itse Muistissa.",
+      "instruct_topic": "Kun sanot, miten sen on toimittava aiheessa tästä eteenpäin (”täällä vastaa aina suomeksi”), se kirjoittaa sen kyseisen aiheen ohjeisiin, joita se sitten noudattaa jokaisessa siellä tehdyssä pyynnössä. Se näyttää aina tekstin ensin ja odottaa vastaustasi. Se ei koskaan muuta aiheen mallia, tiedostoja eikä työkaluja, eikä jaetun tilan ohjeita. Voit lukea ja muuttaa niitä kohdassa Muisti, Aiheet-osiossa.",
       "show_in_app": "Näyttää, missä jokin on Bragnanissa: avaa oikean näytön ja korostaa painikkeen tai asetuksen, muutaman sanan kera sen vieressä. Se ei koskaan klikkaa puolestasi.",
       "view_help": "Lukee itse Bragnanista, miten kaavio, taulukko, diagrammi, kartta, lomake tai muu piirros kirjoitetaan ennen sen lisäämistä vastaukseen. Se ei lue mitään sinun tietojasi, ei lähetä mitään eikä muuta mitään.",
       "request_feature": "Kun pyyntösi tarvitsee jotain, mikä on pois päältä tai ei ole määritetty täällä (koodin suorittaminen, internet-yhteys ohjelmille, selain, sovellukset Rustissa, työpaja, verkkohaku, ääni, keskustelusovellus, tiedesetti), se pyytää sitä sen sijaan, että luovuttaisi. Hyväksyt joka kerta. Jos olet ylläpitäjä, hyväksyminen kytkee koodihiekkalaatikon ominaisuuden päälle kaikille tässä Bragnanissa; muille se antaa linkin heidän näyttöönsä. Jos et ole, ylläpitäjäsi saavat pyynnön näytetyn syyn kanssa ja päättävät. Se ei voi koskaan kytkeä mitään päälle itsestään.",
@@ -16492,6 +16542,10 @@
       "keep": "Se liittyy muistoihisi yllä olevilla sanoilla. Voit ottaa sen takaisin {$foundUndoDays} päivän ajan.",
       "drop": "Sitä ei muisteta, eikä sinulta kysytä uudelleen.",
       "undo": "Bragnan unohtaa sen eikä opi sitä uudelleen. Jos se olisi ottanut toisen muiston paikan, se toinen palaa takaisin."
+    },
+    "guidance": {
+      "topic": "Mitä Bragnan noudattaa jokaisessa tämän aiheen pyynnössä: miten vastata, mikä malli, mitkä tiedostot ja mitä se tekee ilman.",
+      "space": "Mitä kunkin jäsenen Bragnan noudattaa, kun hän työskentelee tässä tilassa. Vain sen omistajat ja ylläpitäjät muuttavat sitä."
     },
     "tidy": {
       "look": "Etsii muistoja, jotka sanovat saman tai ovat vanhentuneita, ja ehdottaa, mitä tehdä. Mikään ei muutu ennen kuin vastaat.",

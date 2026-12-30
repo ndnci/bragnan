@@ -369,5 +369,7 @@
   "no_bank_account": "Banka hesabı yok.",
   "nothing_matches": "Hiçbir şey eşleşmiyor.",
   "created_a_contact_card": "Bir kişi kartı oluşturuldu.",
-  "changed_a_contact_card": "Bir kişi kartı değiştirildi."
+  "changed_a_contact_card": "Bir kişi kartı değiştirildi.",
+  "removed_the_instructions_of": "“{title}” talimatları kaldırıldı.",
+  "wrote_the_instructions_of": "“{title}” talimatları yazıldı."
 }

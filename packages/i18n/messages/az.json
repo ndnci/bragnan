@@ -2035,7 +2035,9 @@
       "browser_file": "Bu fayl boşdur və ya tam gəlməyib. Onu yenidən seçin.",
       "browser_too_large": "Bir brauzerə verilən fayllar birlikdə ən çox {$browserFilesGb} GB tutur.",
       "browser_no_room": "Bu serverdə bu fayl üçün yer qalmayıb. Bir az yer boşaldın, sonra yenidən cəhd edin.",
-      "browser_over": "Səhifə artıq fayl istəmir. Onun düyməsini yenidən basın."
+      "browser_over": "Səhifə artıq fayl istəmir. Onun düyməsini yenidən basın.",
+      "not_of_the_space": "Bu məkanın fayllarını seçin: onun bütün üzvləri onları aça bilməlidirlər.",
+      "not_here": "Paylaşılan məkanın öz modeli yoxdur."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -2389,7 +2391,8 @@
     "chosen": "Sizin tərəfindən seçilən model: {model} · {when}",
     "chosenFor": {
       "message": "yalnız bu mesaj",
-      "kept": "hər mesaj"
+      "kept": "hər mesaj",
+      "topic": "bu mövzunun hər sorğusu"
     },
     "writesCode": "Kod yazmaq üçün performans modeli {model}-ə keçdi",
     "codeHelper": "Köməkçi performans modeli {model}-də kod yazdı",
@@ -3003,6 +3006,8 @@
       "mergeInto": "Birləşdiriləcək",
       "merge": "Birləşdir",
       "pinnedInfo": "Mövzularınızın yuxarısında qalır.",
+      "guided": "Təlimatlar",
+      "guidedInfo": "Bragnan bu mövzuda öz təlimatlarını, modelini, fayllarını və ya alət seçimini izləyir. Onları oxumaq üçün açın.",
       "splitNeeds": "Ən azı bir mesajı işarələyin və başlıq yazın.",
       "mergeNeeds": "Əvvəlcə digər mövzunu seçin."
     },
@@ -3321,6 +3326,47 @@
       "removeConfirm": "“{title}” və onun əvvəlki versiyalarını silmək? Kosmosda heç kəs onu artıq tapa bilməyəcək.",
       "removed": "Bilgi bazasından silindi."
     }
+  },
+  "guidance": {
+    "title": "Təlimatlar",
+    "none": {
+      "topic": "Bragnan burada hər yerdə olduğu kimi cavab verir.",
+      "space": "Hər üzvün Bragnanı burada hər yerdə olduğu kimi cavab verir."
+    },
+    "facts": {
+      "model": "{model} ilə cavab verir",
+      "files": "{count, plural, one {# fayl} other {# fayl}}",
+      "tools": "{count, plural, one {# alət olmadan} other {# alət olmadan}}"
+    },
+    "write": "Onları yaz",
+    "edit": "Dəyiş",
+    "editWho": "“{name}” təlimatları",
+    "words": "Bragnan burada nəyə əməl edir",
+    "wordsAbout": {
+      "topic": "Öz sözlərinizlə. Onlar bu mövzunun hər sorğusuna, hər şey üçün verdiyiniz təlimatlardan sonra tətbiq olunur. Mesajda soruşduğunuz şey birinci gəlir.",
+      "space": "Hər üzvün Bragnanı üçün, bu iş sahəsində işləyəndə və ya onun qruplarında yazanda. Onlar necə cavab veriləcəyini deyir: heç vaxt onu nəyisə göndərməyə, almağa və ya silməyə məcbur etmir və hər üzvün öz istəkləri birinci gəlir."
+    },
+    "example": {
+      "topic": "İngilis dilində, qısa cümlələrlə cavab ver. Qiymətlər həmişə vergisizdir.",
+      "space": "Müştərilərə nəzakətlə “siz” deyirik. İstifadə etdiyiniz təlimat kitabçasının səhifəsini göstərin."
+    },
+    "tooLong": "{count, number} simvol: ən çoxu {$guidanceWords}.",
+    "model": "Cavab verən model",
+    "modelAbout": "Yalnız bu mövzu üçün. Mesaj üçün seçdiyiniz model yenə üstün gəlir.",
+    "modelUsual": "Hər yerdə olduğu kimi",
+    "modelNone": "Model seçilə bilməz. Kimin seçə biləcəyinə administrator qərar verir.",
+    "modelOff": "{model} burada artıq istifadə edilə bilməz: adi modeliniz cavab verir. Başqasını seçin və ya onu silin.",
+    "files": "İstinad ediləcək fayllar",
+    "filesAbout": "Bragnan sorğu onlarla bağlı olduqda onları oxuyur. Ən çox {$guidanceFiles}.",
+    "filesAboutSpace": "Bu iş sahəsinin faylları, onları bütün üzvlər aça bilər. Ən çox {$guidanceFiles}.",
+    "filesPick": "Fayllarınızda axtarın",
+    "filesNone": "Bu adla fayl yoxdur.",
+    "tools": "Onsuz nə edir",
+    "toolsAbout": "Burada istifadə etmədiyi alətlər, hətta başqa yerdə icazə verilsə belə. Burada seçilən heç nə ona olduğundan çox vermir.",
+    "toolsPick": "Alət axtarın",
+    "save": "Saxla",
+    "chipOn": "Bragnan bu mövzudakı təlimatlara əməl edir. Onları oxuyun və ya dəyişin.",
+    "chipOff": "Bragnanın bu mövzuda bundan sonra necə cavab verməli olduğunu deyin."
   },
   "corrections": {
     "title": "Düzəlişlərinizdən öyrənmə",
@@ -12034,6 +12080,7 @@
       "vault_update": "Anbar elementini dəyişdi",
       "vault_update_fields": "Anbar elementinin sahələrini dəyişdi",
       "workspace_create": "Məkan yaratdı",
+      "workspace_guidance": "Məkanın təlimatlarını dəyişdi",
       "workspace_member_left": "Məkandan ayrıldı",
       "workspace_member_removed": "Məkandan üzvü çıxardı",
       "workspace_member_role": "Üzvün rolunu dəyişdi",
@@ -12833,6 +12880,7 @@
       "search_conversations": "Keçmiş söhbətləri axtar",
       "find_requests": "Keçmiş sorğuları tap",
       "rename_topic": "Bu mövzunu yenidən adlandır",
+      "instruct_topic": "Mövzunun təlimatlarını yazın",
       "show_in_app": "Tətbiqdə göstər",
       "view_help": "Bir şeyi necə göstərəcəyini öyrən",
       "request_feature": "Söndürülmüş bir funksiya istəyin",
@@ -13010,6 +13058,7 @@
       "search_conversations": "Keçmiş söhbətlərinizdə deyilənləri sözlərə və ya mənaya görə tapır.",
       "find_requests": "Təsvir etdiyinizə uyğun gələn keçmiş sorğularınızı tapır.",
       "rename_topic": "Söhbət etdiyiniz mövzuya başqa bir başlıq verir.",
+      "instruct_topic": "Razılaşdıqdan sonra bu mövzuda bundan sonra necə işləməli olduğunu yazır.",
       "show_in_app": "Düzgün ekranı açır və düyməyə və ya tənzimləməyə işarə edir, klikləmədən.",
       "view_help": "Cavabda diaqram, xəritə, forma və daha çox şeyin necə çəkiləcəyini öyrənir.",
       "request_feature": "Sorğunuz ehtiyac duyduğunda söndürülmüş və ya qurulmamış bir xüsusiyyəti tələb edir, həmişə sizin razılığınızla.",
@@ -13187,6 +13236,7 @@
       "search_conversations": "Keçmiş söhbətlərinizi, sizin yazdıqlarınızı və onun cavablarını sözlərə və mənaya görə axtarır. Yalnız öz söhbətlərinizdən, tarixləri ilə birlikdə qısa çıxarışları oxuyur.",
       "find_requests": "Keçmiş sorğularınızı, yazdığınız sözlərə, cavabların sözlərinə və mənalarına əsasən araşdırır və onların başlığını, tarixini və qısa bir çıxarışını verir. O, yalnız öz sorğularınızı oxuyur, heç vaxt şəxsi olanları və ya başqalarının sorğularını oxumur və heç nəyi dəyişmir.",
       "rename_topic": "Söhbətinizin mövzusunun başlığını, onun kartındakı və tarixçədəki başlığı, siz istədikdə dəyişdirir. Başqa heç nəyi dəyişmir və mövzunu Yaddaşda özünüz də yenidən adlandıra bilərsiniz.",
+      "instruct_topic": "Bir mövzuda bundan sonra necə işləməli olduğunu dedikdə (“burada həmişə ingiliscə cavab verin”), bunu həmin mövzunun təlimatlarına yazır və sonra oradakı hər sorğuda onlara əməl edir. Həmişə əvvəlcə mətni sizə göstərir və cavabınızı gözləyir. Mövzunun modelini, fayllarını və alətlərini, həmçinin paylaşılan məkanın təlimatlarını heç vaxt dəyişmir. Onları Yaddaşda, Mövzular altında oxuyub dəyişirsiniz.",
       "show_in_app": "Bragnan'da bir şeyin harada olduğunu göstərir: düzgün ekranı açır və düyməni və ya parametri, yanında bir neçə sözlə vurğulayır. Heç vaxt sizin üçün klik etmir.",
       "view_help": "Bragnan daxilində, cavaba yerləşdirməzdən əvvəl diaqram, cədvəl, sxem, xəritə, forma və ya digər rəsmin necə yazıldığını oxuyur. Sizin heç bir məlumatınızı oxumur, heç nə göndərmir və heç nəyi dəyişmir.",
       "request_feature": "Sorğunuz burada söndürülmüş və ya qurulmamış bir şeyə ehtiyac duyduğunda (kod işlətmə, proqramlar üçün internet girişi, brauzer, Rust tətbiqləri, emalatxana, veb axtarış, səs, söhbət tətbiqi, elm dəsti), təslim olmaq əvəzinə onu tələb edir. Siz hər dəfə təsdiqləyirsiniz. Əgər administratorsunuzsa, təsdiqləmək kod qum qutusunun bir xüsusiyyətini bu Bragnandakı hər kəs üçün aktiv edir; digərləri üçün sizə onların ekranının linkini verir. Əgər deyilsinizsə, administratorlarınız səbəb göstərilməklə sorğunu alır və qərar verir. Heç vaxt öz-özünə heç nəyi aktiv edə bilməz.",
@@ -16492,6 +16542,10 @@
       "keep": "Yuxarıdakı sözlərlə xatirələrinizə qoşulur. {$foundUndoDays} gün ərzində geri ala bilərsiniz.",
       "drop": "Yadda saxlanılmır və sizdən bir daha soruşulmur.",
       "undo": "Bragnan bunu unudur və bir daha öyrənmir. Əgər o, başqa bir yaddaşın yerini tutmuşdusa, həmin yaddaş geri qayıdır."
+    },
+    "guidance": {
+      "topic": "Bragnanın bu mövzunun hər sorğusunda əməl etdiyi: necə cavab verməli, hansı model, hansı fayllar və onsuz nə etdiyi.",
+      "space": "Hər üzvün Bragnanının bu iş sahəsində işləyərkən nəyə əməl etdiyi. Yalnız onun sahibləri və administratorları bunu dəyişir."
     },
     "tidy": {
       "look": "Eyni şeyi deyən və ya artıq bitmiş yaddaşları axtarır və nə etmək lazım olduğunu təklif edir. Siz cavab verənə qədər heç nə dəyişmir.",

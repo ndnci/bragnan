@@ -369,5 +369,7 @@
   "no_bank_account": "Aucun compte bancaire.",
   "nothing_matches": "Rien ne correspond.",
   "created_a_contact_card": "Fiche de contact créée.",
-  "changed_a_contact_card": "Fiche de contact modifiée."
+  "changed_a_contact_card": "Fiche de contact modifiée.",
+  "removed_the_instructions_of": "Instructions de « {title} » supprimées.",
+  "wrote_the_instructions_of": "Instructions de « {title} » rédigées."
 }

@@ -369,5 +369,7 @@
   "no_bank_account": "Inget bankkonto.",
   "nothing_matches": "Inget matchar.",
   "created_a_contact_card": "Kontaktkort skapat.",
-  "changed_a_contact_card": "Kontaktkort ändrat."
+  "changed_a_contact_card": "Kontaktkort ändrat.",
+  "removed_the_instructions_of": "Instruktionerna för ”{title}” borttagna.",
+  "wrote_the_instructions_of": "Instruktionerna för ”{title}” skrivna."
 }

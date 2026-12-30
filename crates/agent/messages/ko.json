@@ -369,5 +369,7 @@
   "no_bank_account": "은행 계좌가 없습니다.",
   "nothing_matches": "일치하는 항목이 없습니다.",
   "created_a_contact_card": "연락처 카드를 만들었습니다.",
-  "changed_a_contact_card": "연락처 카드를 변경했습니다."
+  "changed_a_contact_card": "연락처 카드를 변경했습니다.",
+  "removed_the_instructions_of": "“{title}”의 지침이 삭제되었습니다.",
+  "wrote_the_instructions_of": "“{title}”의 지침이 작성되었습니다."
 }

@@ -2035,7 +2035,9 @@
       "browser_file": "Diese Datei ist leer oder nicht vollständig angekommen. Wähle sie erneut aus.",
       "browser_too_large": "Die Dateien, die einem Browser übergeben werden, umfassen zusammen höchstens {$browserFilesGb} GB.",
       "browser_no_room": "Auf diesem Server ist kein Platz mehr für diese Datei. Gib etwas Speicherplatz frei und versuche es dann erneut.",
-      "browser_over": "Die Seite fragt nicht mehr nach einer Datei. Drücke erneut auf ihre Schaltfläche."
+      "browser_over": "Die Seite fragt nicht mehr nach einer Datei. Drücke erneut auf ihre Schaltfläche.",
+      "not_of_the_space": "Wähle Dateien dieses Bereichs: Alle seine Mitglieder müssen sie öffnen können.",
+      "not_here": "Ein gemeinsamer Bereich hat kein eigenes Modell."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -2389,7 +2391,8 @@
     "chosen": "Von dir gewähltes Modell: {model} · {when}",
     "chosenFor": {
       "message": "nur diese Nachricht",
-      "kept": "jede Nachricht"
+      "kept": "jede Nachricht",
+      "topic": "jede Anfrage dieses Themas"
     },
     "writesCode": "Zum Leistungsmodell {model} gewechselt, um Code zu schreiben",
     "codeHelper": "Ein Helfer hat Code auf dem Leistungsmodell {model} geschrieben",
@@ -3003,6 +3006,8 @@
       "mergeInto": "Zusammenführen mit",
       "merge": "Zusammenführen",
       "pinnedInfo": "Es bleibt ganz oben in deinen Themen.",
+      "guided": "Anweisungen",
+      "guidedInfo": "Bragnan folgt in diesem Thema eigenen Anweisungen, einem eigenen Modell, eigenen Dateien oder einer eigenen Auswahl an Werkzeugen. Öffne es, um sie zu lesen.",
       "splitNeeds": "Hake mindestens eine Nachricht an und gib einen Titel ein.",
       "mergeNeeds": "Wähle zuerst das andere Thema."
     },
@@ -3321,6 +3326,47 @@
       "removeConfirm": "„{title}“ und seine früheren Versionen entfernen? Niemand im Bereich findet es dann noch.",
       "removed": "Aus der Wissensdatenbank entfernt."
     }
+  },
+  "guidance": {
+    "title": "Anweisungen",
+    "none": {
+      "topic": "Bragnan antwortet hier wie überall sonst.",
+      "space": "Der Bragnan jedes Mitglieds antwortet hier wie überall sonst."
+    },
+    "facts": {
+      "model": "antwortet mit {model}",
+      "files": "{count, plural, one {# Datei} other {# Dateien}}",
+      "tools": "{count, plural, one {ohne # Werkzeug} other {ohne # Werkzeuge}}"
+    },
+    "write": "Schreibe sie",
+    "edit": "Ändern",
+    "editWho": "Anweisungen von „{name}“",
+    "words": "Was Bragnan hier befolgt",
+    "wordsAbout": {
+      "topic": "In deinen eigenen Worten. Sie gelten für jede Anfrage dieses Themas, nach denen, die du für alles angegeben hast. Was du in einer Nachricht fragst, kommt zuerst.",
+      "space": "Für den Bragnan jedes Mitglieds, wenn es in diesem Arbeitsbereich arbeitet oder in seinen Gruppen schreibt. Sie sagen, wie geantwortet wird: Sie lassen ihn nie etwas senden, kaufen oder löschen, und die eigenen Wünsche jedes Mitglieds kommen zuerst."
+    },
+    "example": {
+      "topic": "Antworte auf Englisch, in kurzen Sätzen. Preise sind immer ohne Steuer.",
+      "space": "Wir siezen Kunden. Zitiere die Seite des Handbuchs, die du verwendet hast."
+    },
+    "tooLong": "{count, number} Zeichen: höchstens {$guidanceWords}.",
+    "model": "Modell, das antwortet",
+    "modelAbout": "Nur für dieses Thema. Ein Modell, das du für eine Nachricht wählst, gewinnt trotzdem.",
+    "modelUsual": "Wie überall sonst",
+    "modelNone": "Es kann kein Modell gewählt werden. Ein Administrator entscheidet, wer eines wählen darf.",
+    "modelOff": "{model} kann hier nicht mehr verwendet werden: Dein übliches Modell antwortet. Wähle ein anderes oder entferne es.",
+    "files": "Dateien zum Nachschlagen",
+    "filesAbout": "Bragnan liest sie, wenn eine Anfrage sie betrifft. Höchstens {$guidanceFiles}.",
+    "filesAboutSpace": "Dateien dieses Arbeitsbereichs, die alle seine Mitglieder öffnen können. Höchstens {$guidanceFiles}.",
+    "filesPick": "Deine Dateien durchsuchen",
+    "filesNone": "Keine Datei mit diesem Namen.",
+    "tools": "Was es ohne tut",
+    "toolsAbout": "Werkzeuge, die es hier nicht verwendet, auch wenn sie anderswo erlaubt sind. Nichts, was hier gewählt wird, gibt ihm mehr, als es hat.",
+    "toolsPick": "Ein Werkzeug suchen",
+    "save": "Speichern",
+    "chipOn": "Bragnan folgt den Anweisungen in diesem Thema. Lies oder ändere sie.",
+    "chipOff": "Sag, wie Bragnan in diesem Thema von nun an antworten muss."
   },
   "corrections": {
     "title": "Lernen aus deinen Korrekturen",
@@ -12034,6 +12080,7 @@
       "vault_update": "Hat einen Tresoreintrag geändert",
       "vault_update_fields": "Hat die Felder eines Tresoreintrags geändert",
       "workspace_create": "Hat einen Bereich erstellt",
+      "workspace_guidance": "Hat die Anweisungen eines Bereichs geändert",
       "workspace_member_left": "Hat einen Bereich verlassen",
       "workspace_member_removed": "Hat ein Mitglied aus einem Bereich entfernt",
       "workspace_member_role": "Hat die Rolle eines Mitglieds geändert",
@@ -12833,6 +12880,7 @@
       "search_conversations": "Frühere Unterhaltungen durchsuchen",
       "find_requests": "Vergangene Anfragen finden",
       "rename_topic": "Dieses Thema umbenennen",
+      "instruct_topic": "Die Anweisungen eines Themas schreiben",
       "show_in_app": "In der App zeigen",
       "view_help": "Nachschlagen, wie man etwas anzeigt",
       "request_feature": "Eine Funktion anfragen, die deaktiviert ist",
@@ -13010,6 +13058,7 @@
       "search_conversations": "Findet, was in deinen vergangenen Unterhaltungen gesagt wurde, nach Wörtern oder nach Bedeutung.",
       "find_requests": "Findet heraus, welche deiner vergangenen Anfragen zu dem passen, was du beschreibst.",
       "rename_topic": "Gibt dem Thema, über das du sprichst, einen anderen Titel.",
+      "instruct_topic": "Schreibt fest, wie es in diesem Thema von nun an arbeiten muss, sobald du zustimmst.",
       "show_in_app": "Öffnet die richtige Ansicht und zeigt auf eine Schaltfläche oder Einstellung, ohne zu klicken.",
       "view_help": "Schlägt nach, wie man ein Diagramm, eine Karte, ein Formular und mehr in einer Antwort zeichnet.",
       "request_feature": "Fordert eine Funktion an, die deaktiviert oder nicht eingerichtet ist, wenn deine Anfrage sie benötigt, immer mit deiner Zustimmung.",
@@ -13187,6 +13236,7 @@
       "search_conversations": "Durchsucht deine vergangenen Unterhaltungen, was du geschrieben hast und was es geantwortet hat, nach Wörtern und nach Bedeutung. Es liest kurze Auszüge mit ihrem Datum, nur aus deinen eigenen Unterhaltungen.",
       "find_requests": "Durchsucht deine vergangenen Anfragen anhand der von dir geschriebenen Wörter, der Antworten und ihrer Bedeutung und gibt deren Titel, Datum und einen kurzen Auszug wieder. Es liest nur deine eigenen Anfragen, niemals private oder die anderer Personen, und ändert nichts.",
       "rename_topic": "Ändert den Titel des Themas deines Gesprächs, den auf der Karte und im Verlauf, wenn du danach fragst. Es ändert nichts anderes, und du kannst das Thema selbst im Gedächtnis umbenennen.",
+      "instruct_topic": "Wenn du sagst, wie es in einem Thema von nun an arbeiten muss („hier immer auf Englisch antworten“), schreibt es das in die Anweisungen dieses Themas, die es dann bei jeder Anfrage dort befolgt. Es zeigt dir immer zuerst den Text und wartet auf deine Antwort. Es ändert nie das Modell, die Dateien oder die Werkzeuge des Themas und auch nicht die Anweisungen eines gemeinsamen Bereichs. Du liest und änderst sie im Gedächtnis, unter Themen.",
       "show_in_app": "Zeigt dir, wo etwas in Bragnan ist: öffnet die richtige Ansicht und hebt die Schaltfläche oder Einstellung mit ein paar Worten daneben hervor. Klickt nie für dich.",
       "view_help": "Liest in Bragnan selbst, wie ein Diagramm, eine Tabelle, ein Schaubild, eine Karte, ein Formular oder eine andere Zeichnung geschrieben wird, bevor es in eine Antwort eingefügt wird. Es liest nichts von dir, sendet nichts und ändert nichts.",
       "request_feature": "Wenn deine Anfrage etwas benötigt, das hier deaktiviert oder nicht eingerichtet ist (Code ausführen, Internetzugriff für Programme, der Browser, Apps in Rust, die Werkstatt, Websuche, Sprache, eine Chat-App, ein Wissenschaftskit), fragt es danach, anstatt aufzugeben. Du stimmst jedes Mal zu. Wenn du Administrator bist, aktiviert die Zustimmung eine Funktion der Code-Sandbox für alle auf diesem Bragnan; für die anderen erhältst du den Link zu deren Bildschirm. Wenn du keiner bist, erhalten deine Administratoren die Anfrage mit dem angezeigten Grund und entscheiden. Es kann niemals von selbst etwas aktivieren.",
@@ -16492,6 +16542,10 @@
       "keep": "Es kommt mit den Worten oben zu deinen Erinnerungen hinzu. Du kannst es {$foundUndoDays} Tage lang zurücknehmen.",
       "drop": "Es wird nicht gemerkt, und du wirst nicht erneut gefragt.",
       "undo": "Bragnan vergisst es und lernt es nicht wieder. Wenn es den Platz einer anderen Erinnerung eingenommen hatte, kehrt diese zurück."
+    },
+    "guidance": {
+      "topic": "Was Bragnan bei jeder Anfrage in diesem Thema befolgt: wie er antworten soll, welches Modell, welche Dateien und was er ohne tut.",
+      "space": "Was der Bragnan jedes Mitglieds befolgt, wenn es in diesem Arbeitsbereich arbeitet. Nur die Eigentümer und Administratoren ändern sie."
     },
     "tidy": {
       "look": "Sucht nach Erinnerungen, die dasselbe sagen oder abgelaufen sind, und schlägt vor, was zu tun ist. Nichts ändert sich, bis du antwortest.",

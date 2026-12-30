@@ -369,5 +369,7 @@
   "no_bank_account": "Нет банковского счёта.",
   "nothing_matches": "Ничего не найдено.",
   "created_a_contact_card": "Создана контактная карточка.",
-  "changed_a_contact_card": "Изменена контактная карточка."
+  "changed_a_contact_card": "Изменена контактная карточка.",
+  "removed_the_instructions_of": "Удалены инструкции для «{title}».",
+  "wrote_the_instructions_of": "Написаны инструкции для «{title}»."
 }

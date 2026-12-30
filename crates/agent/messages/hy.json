@@ -369,5 +369,7 @@
   "no_bank_account": "Բանկային հաշիվ չկա։",
   "nothing_matches": "Ոչինչ չի համընկնում։",
   "created_a_contact_card": "Ստեղծվեց կոնտակտային քարտ։",
-  "changed_a_contact_card": "Փոխվեց կոնտակտային քարտ։"
+  "changed_a_contact_card": "Փոխվեց կոնտակտային քարտ։",
+  "removed_the_instructions_of": "Հեռացվել են «{title}» հրահանգները։",
+  "wrote_the_instructions_of": "Գրվել են «{title}» հրահանգները։"
 }
