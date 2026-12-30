@@ -307,6 +307,7 @@
     "onSite": "Se alt på nettstedet",
     "added": "{name} er koblet til",
     "declined": "Denne tilkoblingen ble avslått, eller fjernet siden.",
+    "signIn": "Denne tjenesten ber deg logge inn på dens egen side: koble den til på nettstedet, som nettopp har åpnet seg.",
     "refusedKey": "API-en avviste denne nøkkelen.",
     "notReached": "Den kunne ikke kobles til. Nettstedet sier hvorfor, og lar deg rette det."
   },

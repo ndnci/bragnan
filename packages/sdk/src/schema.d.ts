@@ -1886,6 +1886,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/apis/{id}/sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Starts a sign-in on the service's own page, for an API that acts for somebody once they signed in there
+         *     (ADR-0272). The browser comes back to `/oauth/callback`.
+         */
+        post: operations["signInApiConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/approvals": {
         parameters: {
             query?: never;
@@ -12914,6 +12934,12 @@ export interface components {
             as: "oauth2";
             scopes?: string[];
             token_url: string;
+        } | {
+            /** @enum {string} */
+            as: "account";
+            authorize_url: string;
+            scopes?: string[];
+            token_url: string;
         };
         ApiConnection: {
             /** @description The assistant may also create, change and delete things there. */
@@ -12943,7 +12969,7 @@ export interface components {
             source_status?: string | null;
             /**
              * @description `ok`, `answers` (the API answers, nothing tells whether the key is right), `unchecked`, `proposed`,
-             *     or the code of the last failure.
+             *     `sign_in` (the person signs in on the service's page before anything else), or the code of the last failure.
              */
             status: string;
         };
@@ -13626,7 +13652,7 @@ export interface components {
              *     for `own_check_failed`, its name.
              */
             reason_detail?: string | null;
-            /** @description `once`, `site`, `request`, `hour`, `day`, `automation` or `always` once answered. */
+            /** @description `once`, `site`, `request`, `hour`, `day`, `automation`, `automations` or `always` once answered. */
             remember?: string | null;
             /** @description `low`, `sensitive` or `critical`. */
             risk: string;
@@ -15966,7 +15992,8 @@ export interface components {
             /**
              * @description How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any
              *     address): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.
-             *     `automation`, for an approval with one: every run of that automation, and nothing else.
+             *     For an approval with an `automation`: `automation` is every run of that one, `automations` every run of every
+             *     automation, and nothing else.
              *     `site`, for an approval with a site: that site, until this request ends. Only `once` is accepted
              *     for critical tools, except those of a connected service.
              */
@@ -15977,8 +16004,8 @@ export interface components {
              */
             reply?: Record<string, never> | null;
             /**
-             * @description For an approval with a `service`: `remember` counts for everything of that service. `always` and `automation` leave out what
-             *     the service says destroys something.
+             * @description For an approval with a `service`: `remember` counts for everything of that service. `always`, `automation` and
+             *     `automations` leave out what the service says destroys something.
              */
             service?: boolean;
         };
@@ -19983,7 +20010,7 @@ export interface components {
         OAuthConnection: {
             /** Format: date-time */
             access_expires_at?: string | null;
-            /** @description Who the person is at the service (an email address, or the MCP server's name). */
+            /** @description Who the person is at the service (an email address, or the name of the MCP server or of the API). */
             account: string;
             /** Format: date-time */
             created_at: string;
@@ -19994,9 +20021,9 @@ export interface components {
             issuer?: string | null;
             /** Format: date-time */
             last_used_at?: string | null;
-            /** @description `google`, `microsoft`, `dropbox`, `mcp`, `chatgpt` or `openrouter`. */
+            /** @description `google`, `microsoft`, `dropbox`, `mcp`, `api`, `chatgpt` or `openrouter`. */
             provider: string;
-            /** @description `mail`, `mcp`, `model`, `calendar`, `contacts` or `drive`. */
+            /** @description `mail`, `mcp`, `api`, `model`, `calendar`, `contacts` or `drive`. */
             purpose: string;
             /** Format: date-time */
             refreshed_at?: string | null;
@@ -20004,10 +20031,12 @@ export interface components {
             scopes_requested: string[];
             /** @description `active`, `needs_reconnect`, `missing_scopes` or `unreachable`. */
             status: string;
-            /** @description The email account, MCP server, model provider, calendar account, address book or drive that uses it. */
+            /** @description The email account, MCP server, API, model provider, calendar account, address book or drive that uses it. */
             used_by?: string | null;
         };
         OAuthProviders: {
+            /** @description Where a service sends the browser back after a sign-in: what to write where an app is registered there. */
+            callback_url: string;
             /** @description Sign-in with Google is set up (email). */
             google: boolean;
             /** @description Sign-in with Microsoft is set up (email). */
@@ -24393,8 +24422,10 @@ export interface components {
         };
         /** @description Something allowed by an answer, for longer than its request (ADR-0117). */
         ToolGrantDto: {
-            /** @description The name of the only automation it counts for; absent: everywhere. */
+            /** @description The name of the only automation it counts for; absent: everywhere, or see `automations`. */
             automation?: string | null;
+            /** @description It counts for every automation, and not for the person's own requests. */
+            automations: boolean;
             /**
              * Format: date-time
              * @description Absent: until it is taken back.
@@ -30407,6 +30438,60 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    signInApiConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Where to send the browser */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthStart"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

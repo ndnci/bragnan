@@ -49,13 +49,92 @@ pub struct McpSignIn {
     pub name: String,
 }
 
+/// For a web API: what its documentation says, and the app the person registered there (ADR-0272).
+pub struct ApiSignIn {
+    pub authorize_url: String,
+    pub token_url: String,
+    pub scopes: Vec<String>,
+    pub client_id: String,
+    pub client_secret: Zeroizing<String>,
+    /// Shown as the connection's account.
+    pub name: String,
+}
+
+/// A sign-in whose endpoints and client are its own, not those of an app an administrator set up.
+pub enum Own {
+    Mcp(McpSignIn),
+    Api(ApiSignIn),
+}
+
+/// [`Own`], as an attempt keeps it.
+struct Described {
+    authorize_url: String,
+    token_endpoint: String,
+    revocation_endpoint: Option<String>,
+    issuer: String,
+    names_itself: bool,
+    resource: Option<String>,
+    scopes: Vec<String>,
+    client_id: String,
+    client_secret: Option<String>,
+    method: Method,
+    name: String,
+}
+
+impl From<Own> for Described {
+    fn from(own: Own) -> Self {
+        match own {
+            Own::Mcp(m) => Described {
+                authorize_url: m.server.authorization_endpoint,
+                token_endpoint: m.server.token_endpoint,
+                revocation_endpoint: m.server.revocation_endpoint,
+                issuer: m.server.issuer,
+                names_itself: m.server.names_itself,
+                resource: Some(m.server.resource),
+                scopes: m.server.scopes,
+                client_id: m.client.client_id,
+                client_secret: m.client.client_secret.as_ref().map(|s| s.to_string()),
+                method: m.client.method,
+                name: m.name,
+            },
+            Own::Api(a) => Described {
+                issuer: bragnan_net::Url::parse(&a.authorize_url)
+                    .map(|u| u.origin().ascii_serialization())
+                    .unwrap_or_default(),
+                authorize_url: a.authorize_url,
+                token_endpoint: a.token_url,
+                revocation_endpoint: None,
+                names_itself: false,
+                resource: None,
+                scopes: a.scopes,
+                client_id: a.client_id,
+                client_secret: Some(a.client_secret.to_string()),
+                // What RFC 6749 asks every server to take; the other way is tried when it is refused.
+                method: Method::Basic,
+                name: a.name,
+            },
+        }
+    }
+}
+
+/// What a few services want in the address to give a refresh token: they tell it apart from the scopes.
+fn lasting(host: &str) -> &'static [(&'static str, &'static str)] {
+    match host {
+        // A refresh token, every time (Google only gives one on consent).
+        "accounts.google.com" => &[("access_type", "offline"), ("prompt", "consent")],
+        // Dropbox gives only a short-lived access token otherwise.
+        "www.dropbox.com" | "dropbox.com" => &[("token_access_type", "offline")],
+        _ => &[],
+    }
+}
+
 /// Not secret; stored as JSON with the attempt.
 #[derive(Serialize, Deserialize)]
 struct Context {
     connection_id: Option<Uuid>,
     extra: Value,
     scopes: Vec<String>,
-    // MCP only.
+    // MCP servers and web APIs only.
     account: Option<String>,
     issuer: Option<String>,
     token_endpoint: Option<String>,
@@ -95,21 +174,18 @@ pub async fn begin(
     clients: &Clients,
     scope: Scope,
     start: Start,
-    mcp: Option<McpSignIn>,
+    own: Option<Own>,
 ) -> Result<String, Error> {
     let verifier = URL_SAFE_NO_PAD.encode(token::random_bytes::<32>());
     let challenge = URL_SAFE_NO_PAD.encode(Sha256::digest(verifier.as_bytes()));
     let state = token::issue(STATE_PREFIX);
 
-    let (auth_url, client_id, scopes, ctx_mcp, client_secret) = match (start.provider, &mcp) {
-        (Provider::Mcp, Some(m)) => (
-            m.server.authorization_endpoint.clone(),
-            m.client.client_id.clone(),
-            m.server.scopes.clone(),
-            Some(m),
-            m.client.client_secret.as_ref().map(|s| s.to_string()),
-        ),
-        (Provider::Mcp, None) => return Err(Failure::NotOAuth.into()),
+    let own = own.map(Described::from);
+    let (auth_url, client_id, scopes) = match (start.provider, &own) {
+        (Provider::Mcp | Provider::Api, Some(o)) => {
+            (o.authorize_url.clone(), o.client_id.clone(), o.scopes.clone())
+        }
+        (Provider::Mcp | Provider::Api, None) => return Err(Failure::NotOAuth.into()),
         (p, _) => {
             let app = clients.app(p).ok_or(Failure::NotConfigured)?;
             let scopes = scopes_for(start.purpose, p, clients.google_drive_full)
@@ -117,7 +193,7 @@ pub async fn begin(
                 .iter()
                 .map(|s| (*s).to_owned())
                 .collect();
-            (app.auth_url.clone(), app.client_id.clone(), scopes, None, None)
+            (app.auth_url.clone(), app.client_id.clone(), scopes)
         }
     };
     let (mut url, _) = clients.checked(&auth_url).map_err(|f| f.into_field("url"))?;
@@ -126,18 +202,18 @@ pub async fn begin(
         connection_id: start.connection_id,
         extra: start.extra,
         scopes: scopes.clone(),
-        account: ctx_mcp.map(|m| m.name.clone()),
-        issuer: ctx_mcp.map(|m| m.server.issuer.clone()),
-        token_endpoint: ctx_mcp.map(|m| m.server.token_endpoint.clone()),
-        revocation_endpoint: ctx_mcp.and_then(|m| m.server.revocation_endpoint.clone()),
-        client_id: ctx_mcp.map(|m| m.client.client_id.clone()),
-        client_auth: ctx_mcp.map(|m| m.client.method.as_str().to_owned()),
-        resource: ctx_mcp.map(|m| m.server.resource.clone()),
-        names_itself: ctx_mcp.is_some_and(|m| m.server.names_itself),
+        account: own.as_ref().map(|o| o.name.clone()),
+        issuer: own.as_ref().map(|o| o.issuer.clone()),
+        token_endpoint: own.as_ref().map(|o| o.token_endpoint.clone()),
+        revocation_endpoint: own.as_ref().and_then(|o| o.revocation_endpoint.clone()),
+        client_id: own.as_ref().map(|o| o.client_id.clone()),
+        client_auth: own.as_ref().map(|o| o.method.as_str().to_owned()),
+        resource: own.as_ref().and_then(|o| o.resource.clone()),
+        names_itself: own.as_ref().is_some_and(|o| o.names_itself),
     };
     let secrets = AttemptSecrets {
         code_verifier: verifier,
-        client_secret,
+        client_secret: own.and_then(|o| o.client_secret),
     };
     let id = bragnan_core::ids::new_id();
     let plain = Zeroizing::new(serde_json::to_vec(&secrets).map_err(Error::internal)?);
@@ -180,6 +256,9 @@ pub async fn begin(
     .map_err(db_err)?;
     tx.commit().await.map_err(db_err)?;
 
+    let host = url.host_str().unwrap_or_default().to_owned();
+    // Written in the address its documentation gives: it is not said twice.
+    let said: Vec<String> = url.query_pairs().map(|(k, _)| k.into_owned()).collect();
     {
         let mut q = url.query_pairs_mut();
         q.append_pair("response_type", "code")
@@ -194,20 +273,26 @@ pub async fn begin(
         if let Some(r) = &context.resource {
             q.append_pair("resource", r);
         }
-        if start.provider == Provider::Google {
-            // A refresh token, every time (Google only gives one on consent).
-            q.append_pair("access_type", "offline")
-                .append_pair("prompt", "consent");
-        }
-        if start.provider == Provider::Dropbox {
-            // A refresh token (Dropbox gives only a short-lived access token otherwise).
-            q.append_pair("token_access_type", "offline");
+        let lasting = match start.provider {
+            Provider::Google => lasting("accounts.google.com"),
+            Provider::Dropbox => lasting("www.dropbox.com"),
+            Provider::Api => lasting(&host),
+            _ => &[],
+        };
+        for (name, value) in lasting.iter().filter(|(name, _)| !said.iter().any(|s| s == name)) {
+            q.append_pair(name, value);
         }
         if let Some(h) = start.login_hint.as_deref().filter(|h| h.len() <= 254) {
             q.append_pair("login_hint", h);
         }
     }
     Ok(url.into())
+}
+
+/// Whether a token endpoint says that it did not recognize the client: sent the other way, it may. LinkedIn
+/// answers `invalid_request`, for the ID it does not find in the body.
+fn client_not_read(code: &str) -> bool {
+    matches!(code, "invalid_client" | "unauthorized_client" | "invalid_request")
 }
 
 type AttemptRow = (
@@ -253,7 +338,7 @@ pub async fn complete_from(
     let row: Option<AttemptRow> = sqlx::query_as(
         "UPDATE oauth_attempts SET consumed_at = now()
          WHERE state_hash = $1 AND consumed_at IS NULL AND expires_at > now()
-           AND provider IN ('google', 'microsoft', 'dropbox', 'mcp')
+           AND provider IN ('google', 'microsoft', 'dropbox', 'mcp', 'api')
          RETURNING id, provider, purpose, target_id, context, key_version, wrapped_dek, ciphertext",
     )
     .bind(token::hash_token(state))
@@ -299,8 +384,8 @@ pub async fn complete_from(
         .map_err(|_| Failure::Expired)?;
     let secrets: AttemptSecrets = serde_json::from_slice(&plain).map_err(|_| Failure::Expired)?;
 
-    let (endpoint, auth) = match provider {
-        Provider::Mcp => (
+    let (endpoint, mut auth) = match provider {
+        Provider::Mcp | Provider::Api => (
             ctx.token_endpoint.clone().ok_or(Failure::Expired)?,
             ClientAuth {
                 client_id: ctx.client_id.clone().ok_or(Failure::Expired)?,
@@ -329,12 +414,19 @@ pub async fn complete_from(
     if let Some(r) = &ctx.resource {
         params.push(("resource", r));
     }
-    let t = http::token(clients, &endpoint, &auth, &params)
-        .await
-        .map_err(|e| match e {
-            TokenError::Rejected(code) => Failure::Refused(code),
-            TokenError::Failed(f) => f,
-        })?;
+    let mut answered = http::token(clients, &endpoint, &auth, &params).await;
+    if provider == Provider::Api
+        && matches!(&answered, Err(TokenError::Rejected(code)) if client_not_read(code))
+    {
+        // It reads the client in the body, not in the header. The code was not looked at.
+        auth.method = Method::Post;
+        answered = http::token(clients, &endpoint, &auth, &params).await;
+    }
+    let t = answered.map_err(|e| match e {
+        TokenError::Rejected(code) => Failure::Refused(code),
+        TokenError::Failed(f) => f,
+    })?;
+    let client_auth = provider.self_described().then(|| auth.method.as_str());
 
     // RFC 6749 §5.1: without `scope`, what was asked was granted.
     let granted = t
@@ -352,6 +444,7 @@ pub async fn complete_from(
     }
     let account = match provider {
         Provider::Mcp => ctx.account.clone().unwrap_or_else(|| "MCP server".into()),
+        Provider::Api => ctx.account.clone().unwrap_or_else(|| "API".into()),
         _ => t
             .id_token
             .as_deref()
@@ -408,7 +501,7 @@ pub async fn complete_from(
         .bind(&ctx.token_endpoint)
         .bind(&ctx.revocation_endpoint)
         .bind(&ctx.client_id)
-        .bind(&ctx.client_auth)
+        .bind(client_auth)
         .bind(&ctx.resource)
         .bind(&ctx.scopes)
         .bind(&granted)

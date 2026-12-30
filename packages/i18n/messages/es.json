@@ -690,6 +690,7 @@
         "addresses": "Abrir cualquier dirección, incluso después de leer contenido externo",
         "always": "Hasta que lo revoques.",
         "until": "Hasta el {date}.",
+        "inAutomations": "En todas tus automatizaciones, hasta que lo revoques.",
         "inAutomation": "Solo en la automatización «{name}», hasta que lo revoques.",
         "takeBack": "Revoca",
         "takeBackOf": "Revoca: {action}",
@@ -2236,7 +2237,9 @@
       "browser_no_room": "Este servidor no tiene espacio libre para este archivo. Libera algo de espacio y vuelve a intentarlo.",
       "browser_over": "La página ya no pide un archivo. Pulsa su botón de nuevo.",
       "not_of_the_space": "Elige archivos de este espacio: todos sus miembros deben poder abrirlos.",
-      "not_here": "Un espacio compartido no tiene modelo propio."
+      "not_here": "Un espacio compartido no tiene modelo propio.",
+      "sign_in": "Este servicio te pide que inicies sesión en su página antes de que tu asistente pueda usarlo.",
+      "authorize_url": "Introduce la dirección de la página de inicio de sesión (https://)."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -2289,6 +2292,8 @@
       "everyTime": "Las acciones críticas preguntan cada vez.",
       "from": "Lo pide tu automatización «{name}». Volverá a preguntar en cada ejecución, salvo que lo permitas para todas.",
       "everyRun": "Permitir en cada ejecución",
+      "everyAutomation": "Permitir en todas mis automatizaciones",
+      "everyAutomationAbout": "Permite esta acción en todas tus automatizaciones, incluidas las futuras, hagan lo que hagan con ella: {action}. En tus propias solicitudes sigue preguntando. Puedes revocarlo en Mi Bragnan, en Permisos.",
       "everyRunAbout": "Permite esta acción solo en esta automatización, haga lo que haga con ella: {action}. Puedes revocarlo en Mi Bragnan, en Permisos.",
       "outsideContent": "Se pregunta porque esta solicitud ha leído contenido externo (una página web, un correo, otro servicio) que podría intentar desviar a Bragnan.",
       "unknownAddress": "Se pregunta porque esta solicitud leyó contenido externo y nadie le dio esta dirección: ni tú ni lo que leyó. Una dirección puede sacar datos.",
@@ -2436,6 +2441,8 @@
         "request": "Hasta que termine esta solicitud",
         "hour": "Por una hora",
         "automation": "En cada ejecución de esta automatización",
+        "automations": "En todas mis automatizaciones",
+        "automationsAbout": "Incluidas las futuras. En tus propias solicitudes sigue preguntando.",
         "automationAbout": "Solo en «{name}». En el resto sigue preguntando.",
         "always": "Siempre",
         "anyAddress": "Cualquier dirección, sea cual sea el sitio.",
@@ -8976,6 +8983,7 @@
       "query": "En la dirección",
       "basic": "Nombre de usuario y contraseña",
       "oauth2": "ID de cliente y secreto (OAuth 2)",
+      "account": "Tu cuenta en el servicio (OAuth 2)",
       "none": "Sin clave"
     },
     "authHints": {
@@ -8984,11 +8992,14 @@
       "query": "Como un parámetro, cuyo nombre proporciona la documentación.",
       "basic": "También llamada autenticación básica.",
       "oauth2": "Se intercambia por un token que dura poco tiempo.",
+      "account": "Inicias sesión en la página del servicio, como en X. Bragnan actúa después con tu cuenta.",
       "none": "La API está abierta para todos."
     },
     "headerName": "Nombre del encabezado",
     "parameterName": "Nombre del parámetro",
     "prefix": "Palabra antes de la clave (opcional)",
+    "authorizeUrl": "Dirección de la página de inicio de sesión",
+    "authorizeUrlHint": "La documentación la llama dirección de autorización.",
     "tokenUrl": "Dirección que proporciona tokens",
     "scopes": "Ámbitos (scopes), separados por espacios (opcional)",
     "more": "Más opciones",
@@ -9023,6 +9034,20 @@
         "any": "Cualquier palabra (no se verifica)"
       }
     },
+    "account": {
+      "title": "Tu aplicación en el servicio",
+      "intro": "Este servicio pide una aplicación tuya antes de que puedas iniciar sesión. Registra una allí, dale la dirección de retorno de abajo y copia aquí su ID de cliente y su secreto.",
+      "callback": "Dirección de retorno para el servicio",
+      "make": "Registrar una aplicación en {name}",
+      "new": "Nueva aplicación",
+      "savedIn": "Se guarda en tu bóveda. Ni el asistente ni la página de inicio de sesión lo ven.",
+      "save": "Guardar e iniciar sesión",
+      "scopes": "Lo que pide",
+      "needed": "Este servicio te pide que inicies sesión en su página antes de que tu asistente pueda usarlo.",
+      "refused": "El servicio ya no acepta tu sesión. Vuelve a iniciar sesión.",
+      "signIn": "Iniciar sesión",
+      "signInOf": "Iniciar sesión en {name}"
+    },
     "changes": "Permitir cambios",
     "changesHint": "Crear, modificar y eliminar cosas allí. Te pregunta primero, y cada vez antes de eliminar. Desactivado, solo lee.",
     "enabled": "En uso",
@@ -9054,6 +9079,7 @@
       "checking": "Verificando",
       "unchecked": "No verificado",
       "noKey": "Sin clave",
+      "signIn": "Esperando inicio de sesión",
       "error": "Problema"
     },
     "statusInfo": {
@@ -9062,6 +9088,7 @@
       "checking": "Una solicitud está en camino a la API.",
       "unchecked": "Nada indica de antemano si la clave funciona: el primer uso lo dirá.",
       "noKey": "La clave se eliminó de la bóveda o ya no se comparte contigo. Edita la conexión para elegir otra.",
+      "signIn": "Este servicio te pide que inicies sesión en su página antes de que tu asistente pueda usarlo.",
       "error": "El último intento no funcionó. El motivo está debajo del nombre."
     },
     "operations": "{count, plural, one {# operación} other {# operaciones}}",
@@ -9111,7 +9138,8 @@
       "cut": "Solo se conservan las primeras {$apiOperations} operaciones.",
       "contains_secret": "Esto parece una clave. Tómala de tu bóveda en su lugar: escribe @ en lugar del valor.",
       "expired": "Este elemento de la bóveda ha caducado.",
-      "token_url": "Ingresa la dirección que proporciona tokens."
+      "token_url": "Ingresa la dirección que proporciona tokens.",
+      "authorize_url": "Introduce la dirección de la página de inicio de sesión (https://)."
     },
     "categories": {
       "notes": "Notas y documentos",
@@ -9182,6 +9210,7 @@
       "typeform": "Formularios y sus respuestas.",
       "vercel": "Proyectos, despliegues y dominios.",
       "vikunja": "Tareas, proyectos y etiquetas.",
+      "x": "Publicaciones, respuestas, «Me gusta» y marcadores, con tu cuenta.",
       "zendesk": "Tickets, usuarios y artículos."
     }
   },
@@ -9948,13 +9977,14 @@
   },
   "oauth": {
     "title": "Cuentas conectadas",
-    "intro": "Servicios en los que iniciaste sesión para que Bragnan trabaje allí por ti: el correo en Google o Microsoft y los servidores MCP. Bragnan guarda su acceso cifrado y lo renueva por sí mismo; desconecta uno para retirarlo.",
+    "intro": "Servicios en los que iniciaste sesión para que Bragnan trabaje allí por ti: el correo en Google o Microsoft, los servidores MCP y las API. Bragnan guarda su acceso cifrado y lo renueva por sí mismo; desconecta uno para retirarlo.",
     "empty": "No hay cuentas conectadas. Inicia sesión con Google o Microsoft en Correo, o añade un servidor MCP que pida iniciar sesión.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
       "mcp": "Servidor MCP",
-      "dropbox": "Dropbox"
+      "dropbox": "Dropbox",
+      "api": "API"
     },
     "status": {
       "active": "Conectada",
@@ -9968,7 +9998,8 @@
     "help": {
       "mail": "El servicio ya no acepta esta conexión. Usa «Volver a iniciar sesión» en la cuenta de correo.",
       "mcp": "El servidor ya no acepta esta conexión. Usa «Volver a iniciar sesión» en el servidor, en Otras apps (MCP).",
-      "drive": "El servicio ya no acepta esta conexión. Usa «Volver a iniciar sesión» en la unidad de almacenamiento en línea, en Unidades."
+      "drive": "El servicio ya no acepta esta conexión. Usa «Volver a iniciar sesión» en la unidad de almacenamiento en línea, en Unidades.",
+      "api": "El servicio ya no acepta esta conexión. Usa «Iniciar sesión» en esta API, en API."
     },
     "check": "Comprobar",
     "checkOk": "El servicio sigue aceptando esta conexión.",
@@ -9980,7 +10011,7 @@
       "connected": "Sesión iniciada. La conexión está lista.",
       "failed": "No se pudo completar el inicio de sesión. Inténtalo de nuevo.",
       "denied": "Se canceló el inicio de sesión.",
-      "expired": "Este inicio de sesión caducó o ya se usó. Empieza de nuevo.",
+      "expired": "Este inicio de sesión caducó, ya se usó o no empezó en una pantalla de Bragnan. Empieza de nuevo desde la pantalla donde conectas el servicio, no desde un enlace de una conversación.",
       "missing_scopes": "No se concedieron algunos permisos. Vuelve a iniciar sesión y acepta todos los permisos pedidos.",
       "not_configured": "El inicio de sesión con este proveedor no está configurado en esta instancia.",
       "unreachable": "No se pudo contactar con el servicio. Inténtalo más tarde.",
@@ -9989,7 +10020,8 @@
       "not_allowed": "Esta dirección no está permitida desde este servidor.",
       "needs_reconnect": "El servicio ya no acepta esta conexión. Vuelve a iniciar sesión.",
       "auth_failed": "Sesión iniciada, pero el servidor de correo rechazó el acceso. Comprueba que IMAP esté activado en esta cuenta.",
-      "tls": "Sesión iniciada, pero falló la conexión segura con el servidor de correo."
+      "tls": "Sesión iniciada, pero falló la conexión segura con el servidor de correo.",
+      "unauthorized": "Has iniciado sesión, pero el servicio rechazó la primera llamada. Comprueba allí qué puede hacer tu aplicación."
     },
     "statusInfo": {
       "active": "Esta cuenta está conectada y responde.",
@@ -16888,7 +16920,8 @@
     "vaultKeep": "El asistente lo había puesto aquí para un registro. Se queda en tu bóveda para siempre.",
     "api": {
       "check": "Llama al servicio ahora con la clave guardada, para ver que sigue respondiendo. Nada cambia allí.",
-      "read": "Abre todo lo que se le permitiría hacer, para que lo revises o corrijas antes de aceptar."
+      "read": "Abre todo lo que se le permitiría hacer, para que lo revises o corrijas antes de aceptar.",
+      "signIn": "Abre la página del servicio, donde aceptas lo que tu aplicación puede hacer. Después vuelves aquí y Bragnan renueva el acceso por sí mismo."
     },
     "mailTest": "Inicia sesión en el buzón ahora, para recibir y enviar. No se envía ningún mensaje.",
     "browser": {

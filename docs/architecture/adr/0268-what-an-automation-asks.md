@@ -18,6 +18,8 @@ page. They did not know that these were about automations, nor that the day befo
 - **An answer can count for every run of the automation that asks, and for nothing else.** It is a grant like the others, about one
   automation in place of one request or of everything. The card says that the automation will ask again at each run, and has a button for
   that answer; it is also in the arrow of **Allow**, on the web, the phone and the terminal.
+- **It can count for every automation**, those to come included, for people whose automations all use the same service. It is wider than one automation and
+  narrower than "always", which holds in conversations too: there, Bragnan still asks. It takes the place of what was allowed in one of them.
 - What can be allowed that way is what can be allowed for good (ADR-0117, ADR-0225): never a critical action of Bragnan's own, a secret that would
   leave, or a request that a page tried to steer. With everything of a service, it leaves out what the service says destroys something.
 - Permissions lists it with the name of the automation, and takes it back. It goes with the automation, and with a rule set on the tool.

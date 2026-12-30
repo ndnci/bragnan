@@ -307,6 +307,7 @@
     "onSite": "Alles op de site bekijken",
     "added": "{name} is verbonden",
     "declined": "Deze verbinding is afgewezen of sindsdien verwijderd.",
+    "signIn": "Deze dienst vraagt je om op zijn eigen pagina in te loggen: verbind hem op de site, die zojuist is geopend.",
     "refusedKey": "De API heeft deze sleutel geweigerd.",
     "notReached": "Het kon niet worden verbonden. De site geeft de reden en laat je het corrigeren."
   },

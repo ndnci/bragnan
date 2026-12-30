@@ -2,6 +2,7 @@
 
 import { Button } from "@mantine/core";
 import {
+  IconApi,
   IconBrandDropbox,
   IconBrandGoogle,
   IconBrandWindows,
@@ -27,10 +28,12 @@ const providerIcon = {
   microsoft: IconBrandWindows,
   dropbox: IconBrandDropbox,
   mcp: IconPlugConnected,
+  api: IconApi,
 } as const;
 
 /** Where to sign in again: what uses the connection says so. */
-const help = (purpose: string) => (purpose === "mcp" || purpose === "drive" ? purpose : "mail");
+const help = (purpose: string) =>
+  purpose === "mcp" || purpose === "api" || purpose === "drive" ? purpose : "mail";
 
 /** My Bragnan → Connected accounts (C-005): sign-ins at other services that Bragnan keeps. */
 export function ConnectionsSettings() {
@@ -70,7 +73,7 @@ function ConnectionRow({ connection: c }: { connection: OAuthConnection }) {
   const Icon = providerIcon[c.provider as keyof typeof providerIcon] ?? IconPlugConnected;
   const active = c.status === "active";
   const provider = t(
-    `provider.${c.provider === "google" || c.provider === "microsoft" || c.provider === "dropbox" ? c.provider : "mcp"}`,
+    `provider.${c.provider === "google" || c.provider === "microsoft" || c.provider === "dropbox" || c.provider === "api" ? c.provider : "mcp"}`,
   );
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">

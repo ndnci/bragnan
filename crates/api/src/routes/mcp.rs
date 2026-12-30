@@ -620,11 +620,11 @@ async fn begin_sign_in(state: &AppState, scope: bragnan_db::Scope, server: &Serv
             extra: json!({}),
             login_hint: None,
         },
-        Some(bragnan_oauth::flow::McpSignIn {
+        Some(bragnan_oauth::flow::Own::Mcp(bragnan_oauth::flow::McpSignIn {
             server: found,
             client,
             name: server.name.clone(),
-        }),
+        })),
     )
     .await
 }

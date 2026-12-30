@@ -5549,6 +5549,39 @@
     ]
   },
   {
+    "id": "x",
+    "name": "X",
+    "kind": "rest",
+    "category": "social",
+    "base_url": "https://api.x.com",
+    "auth": {
+      "as": "account",
+      "authorize_url": "https://x.com/i/oauth2/authorize",
+      "token_url": "https://api.x.com/2/oauth2/token",
+      "scopes": [
+        "tweet.read",
+        "tweet.write",
+        "tweet.moderate.write",
+        "users.read",
+        "media",
+        "like.read",
+        "like.write",
+        "follows.read",
+        "list.read",
+        "bookmark.read",
+        "bookmark.write",
+        "offline.access"
+      ]
+    },
+    "key_url": "https://console.x.com",
+    "docs_url": "https://docs.x.com/x-api/introduction",
+    "openapi_url": "https://docs.x.com/openapi.json",
+    "check": {
+      "method": "GET",
+      "path": "/2/users/me"
+    }
+  },
+  {
     "id": "zendesk",
     "name": "Zendesk",
     "kind": "rest",

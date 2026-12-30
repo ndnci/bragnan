@@ -1654,7 +1654,7 @@ export function useSetPythonApps() {
 }
 
 /** How long an answer counts, for everything of the same kind (ADR-0117). */
-export type Remember = "once" | "request" | "hour" | "automation" | "always";
+export type Remember = "once" | "request" | "hour" | "automation" | "automations" | "always";
 
 export function useDecideApproval() {
   const qc = useQueryClient();
@@ -5399,7 +5399,14 @@ export function useMailAccounts() {
 
 function useMailMutation<T, R>(fn: (v: T) => Promise<R>) {
   const qc = useQueryClient();
-  return useMutation({ mutationFn: fn, onSuccess: () => qc.invalidateQueries({ queryKey: ["mail"] }) });
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      // An account signed in to goes with what used it (Connected accounts).
+      void qc.invalidateQueries({ queryKey: ["oauth"] });
+      return qc.invalidateQueries({ queryKey: ["mail"] });
+    },
+  });
 }
 
 /** Checks both servers, then saves the account. */
@@ -5559,6 +5566,8 @@ function useApisMutation<T, R>(fn: (v: T) => Promise<R>) {
       void qc.invalidateQueries({ queryKey: vaultKeys.all });
       // The cards of an import say whether the data of a service can come (ADR-0243).
       void qc.invalidateQueries({ queryKey: importsKey });
+      // An account signed in to goes with what used it (Connected accounts).
+      void qc.invalidateQueries({ queryKey: ["oauth"] });
       return qc.invalidateQueries({ queryKey: apisKey });
     },
   });
@@ -5584,6 +5593,13 @@ export function useDeclineApiConnection() {
   return useApisMutation((id: string) =>
     unwrap(api.POST("/api/v1/apis/{id}/decline", { params: { path: { id } } })),
   );
+}
+
+/** Where to go to sign in to an API on the page of its service (ADR-0272). */
+export function useSignInApiConnection() {
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/apis/{id}/sign-in", { params: { path: { id } } })),
+  });
 }
 
 export function useCheckApiConnection() {
@@ -6045,7 +6061,14 @@ export function useMcpServers() {
 
 function useMcpMutation<T, R>(fn: (v: T) => Promise<R>) {
   const qc = useQueryClient();
-  return useMutation({ mutationFn: fn, onSuccess: () => qc.invalidateQueries({ queryKey: mcpKey }) });
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      // An account signed in to goes with what used it (Connected accounts).
+      void qc.invalidateQueries({ queryKey: ["oauth"] });
+      return qc.invalidateQueries({ queryKey: mcpKey });
+    },
+  });
 }
 
 export function useCreateMcpServer() {
@@ -6159,7 +6182,7 @@ export function useOAuthConnections() {
   return useQuery({ queryKey: oauthKey, queryFn: () => unwrap(api.GET("/api/v1/oauth/connections")) });
 }
 
-/** What uses a connection changes with it: email accounts and MCP servers are reloaded too. */
+/** What uses a connection changes with it: accounts, calendars, contacts, drives, APIs, models and MCP servers are read again. */
 function useOAuthMutation<T, R>(fn: (v: T) => Promise<R>) {
   const qc = useQueryClient();
   return useMutation({
@@ -6168,7 +6191,11 @@ function useOAuthMutation<T, R>(fn: (v: T) => Promise<R>) {
       void qc.invalidateQueries({ queryKey: ["oauth"] });
       void qc.invalidateQueries({ queryKey: ["mail"] });
       void qc.invalidateQueries({ queryKey: mcpKey });
-      void qc.invalidateQueries({ queryKey: ["calendar"] });
+      void qc.invalidateQueries({ queryKey: apisKey });
+      void qc.invalidateQueries({ queryKey: calendarKeys.all });
+      void qc.invalidateQueries({ queryKey: contactKeys.all });
+      void qc.invalidateQueries({ queryKey: driveKeys.all });
+      void providersChanged(qc);
     },
   });
 }

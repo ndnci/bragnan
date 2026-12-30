@@ -9,6 +9,7 @@ use axum::{
     extract::{Path, Query, State},
     http::StatusCode,
 };
+use bragnan_apis::account::{self, Held};
 use bragnan_apis::connect::{self, Checked, Found};
 use bragnan_apis::http::{Key, Net};
 use bragnan_apis::services::{self, Asks, ListedOperation};
@@ -108,7 +109,7 @@ pub struct ConnectionDto {
     pub enabled: bool,
     pub proposal: Option<ProposalDto>,
     /// `ok`, `answers` (the API answers, nothing tells whether the key is right), `unchecked`, `proposed`,
-    /// or the code of the last failure.
+    /// `sign_in` (the person signs in on the service's page before anything else), or the code of the last failure.
     pub status: String,
     /// Where the operations came from: `none`, `document`, `schema`, `listed` or `written`.
     pub source: String,
@@ -195,11 +196,12 @@ fn shown_target(setup: &Setup) -> Option<Target> {
     let any = match setup {
         Setup::Custom(c) => {
             let token_url = match &c.auth {
-                Auth::Oauth2 { token_url, .. } => token_url.as_str(),
+                Auth::Oauth2 { token_url, .. } | Auth::Account { token_url, .. } => token_url.as_str(),
                 _ => "",
             };
             let document = c.openapi_url.as_deref().unwrap_or_default();
-            vec![c.base_url.as_str(), document, token_url]
+            let page = c.auth.sign_in_page().unwrap_or_default();
+            vec![c.base_url.as_str(), document, token_url, page]
         }
         Setup::Service { address, .. } => vec![address.as_deref().unwrap_or_default()],
     };
@@ -216,6 +218,21 @@ pub(crate) fn shown(setup: &Setup) -> Option<SetupDto> {
     shown_target(setup).map(|t| setup_dto(setup, &t))
 }
 
+/// The state of an API whose account the person has not signed in to, or must sign in to again.
+const SIGN_IN: &str = "sign_in";
+
+/// Whether the service still takes this sign-in, as far as it is known.
+async fn signed_in(tx: &mut Tx, account: Option<Uuid>) -> Result<bool, Error> {
+    let Some(id) = account else {
+        return Ok(false);
+    };
+    match bragnan_oauth::connections::get(tx, id).await {
+        Ok(a) => Ok(!matches!(a.status.as_str(), "needs_reconnect" | "missing_scopes")),
+        Err(e) if e.kind == ErrorKind::NotFound => Ok(false),
+        Err(e) => Err(e),
+    }
+}
+
 async fn dto(tx: &mut Tx, c: Connection) -> Result<ConnectionDto, Error> {
     let key = match c.secret_id {
         // Not readable any more (no longer shared): as if it were deleted.
@@ -226,6 +243,12 @@ async fn dto(tx: &mut Tx, c: Connection) -> Result<ConnectionDto, Error> {
         None => None,
     };
     let target = c.setup.as_ref().and_then(|s| shown_target(s));
+    let signs_in = target.as_ref().is_some_and(|t| t.auth.sign_in_page().is_some());
+    let status = if signs_in && !signed_in(tx, c.oauth_connection_id).await? {
+        SIGN_IN.to_owned()
+    } else {
+        c.status
+    };
     let proposal = c.proposal.as_ref().and_then(|p| {
         let proposed = shown_target(&p.setup)?;
         Some(ProposalDto {
@@ -254,7 +277,7 @@ async fn dto(tx: &mut Tx, c: Connection) -> Result<ConnectionDto, Error> {
         allow_changes: c.allow_changes,
         enabled: c.enabled,
         proposal,
-        status: c.status,
+        status,
         source: c.source,
         source_status: c.source_status,
         operations: c.operations,
@@ -369,23 +392,18 @@ const REASON: &str = "api:check";
 struct Chosen<'a> {
     typed: Option<&'a KeyInput>,
     secret_id: Option<Uuid>,
+    /// The account the person signed in to with this key, for an API that wants one.
+    account: Option<Uuid>,
 }
 
 impl Chosen<'_> {
     /// Opened again for each request, so that it stays in memory as briefly as it can.
     async fn open(&self, state: &AppState, ctx: &AuthContext, target: &Target) -> Result<Option<Key>, Error> {
         let auth = &target.auth;
-        if let Some(k) = self.typed.filter(|_| *auth != Auth::None) {
-            let (user, secret) = (
-                k.username.as_deref().map(str::trim).unwrap_or_default(),
-                k.secret.trim(),
-            );
-            if secret.is_empty() || secret.len() > 16 * 1024 {
-                return Err(Error::field("key.secret", "required"));
-            }
-            if auth.needs_login() && user.is_empty() {
-                return Err(Error::field("key.username", "required"));
-            }
+        if auth.sign_in_page().is_none()
+            && let Some(k) = self.typed.filter(|_| *auth != Auth::None)
+        {
+            let (user, secret) = typed_parts(k, auth)?;
             let mut key = Some(Key::new(Some(user), secret));
             if !target.secret_headers.is_empty() {
                 let mut tx = state.db.scoped(ctx.scope()).await?;
@@ -397,19 +415,53 @@ impl Chosen<'_> {
         if *auth == Auth::None && target.secret_headers.is_empty() {
             return Ok(None);
         }
-        let mut tx = state.db.scoped(ctx.scope()).await?;
-        let key = store::keys(
-            &mut tx,
+        let held = Held {
+            secret_id: self.secret_id,
+            account: self.account,
+        };
+        let clients = state.oauth.also_reaching(&state.cfg.api_private);
+        account::keys(
+            &state.db,
             &state.envelope,
+            &clients,
             ctx.scope(),
             target,
-            self.secret_id,
+            held,
             REASON,
         )
-        .await;
-        tx.commit().await.map_err(db_err)?;
-        key
+        .await
     }
+
+    /// Whether the person still has to sign in at the service: nothing can be tried before.
+    fn waits_for_sign_in(&self, target: &Target) -> bool {
+        target.auth.sign_in_page().is_some() && self.account.is_none()
+    }
+
+    /// The app to sign in with is complete: an ID and a secret, typed here or in the vault.
+    async fn app_is_whole(&self, state: &AppState, ctx: &AuthContext, target: &Target) -> Result<(), Error> {
+        if let Some(k) = self.typed {
+            return typed_parts(k, &target.auth).map(|_| ());
+        }
+        let id = self
+            .secret_id
+            .ok_or_else(|| Error::field("secret_id", "required"))?;
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        store::usable_item(&mut tx, id, true).await?;
+        tx.commit().await.map_err(db_err)
+    }
+}
+
+/// The user name and the secret typed here, for this way of signing in.
+fn typed_parts<'a>(k: &'a KeyInput, auth: &Auth) -> Result<(&'a str, &'a str), Error> {
+    let user = k.username.as_deref().map(str::trim).unwrap_or_default();
+    let secret = k.secret.trim();
+    if secret.is_empty() || secret.len() > 16 * 1024 {
+        return Err(Error::field("key.secret", "required"));
+    }
+    if auth.needs_login() && user.is_empty() {
+        return Err(Error::field("key.username", "required"));
+    }
+    Ok((user, secret))
 }
 
 /// The way out of the calls to APIs (ADR-0137), as the person chose it: a check that went directly would say
@@ -600,7 +652,13 @@ async fn prepare(
         _ => address,
     };
     let mut way = Way::of(state, ctx).await?;
-    let mut checked = way.check(state, ctx, &target, refused_at, key).await?;
+    let waits = key.waits_for_sign_in(&target);
+    let mut checked = if waits {
+        key.app_is_whole(state, ctx, &target).await?;
+        Checked::Failed(SIGN_IN)
+    } else {
+        way.check(state, ctx, &target, refused_at, key).await?
+    };
     if checked == Checked::Failed("unauthorized")
         && let Some(other) = way.sent_otherwise(state, ctx, &setup, key).await
     {
@@ -634,8 +692,17 @@ async fn prepare(
     };
     let custom = matches!(setup, Setup::Custom(_));
     let field = document_field(&document);
-    let opened = key.open(state, ctx, &target).await?;
-    let mut found = connect::discover(&target, document.as_deref(), opened, None, way.net(private)).await;
+    let mut found = if waits && target.kind == Kind::Graphql {
+        // Its schema is read once the person has signed in.
+        Ok(Found::default())
+    } else {
+        let opened = if waits {
+            None
+        } else {
+            key.open(state, ctx, &target).await?
+        };
+        connect::discover(&target, document.as_deref(), opened, None, way.net(private)).await
+    };
     let mut source = match target.kind {
         Kind::Graphql => "schema",
         Kind::Rest if document.is_some() || target.openapi_url.is_some() => "document",
@@ -787,6 +854,7 @@ pub async fn create(
     let key = Chosen {
         typed: body.key.as_ref(),
         secret_id: body.secret_id,
+        account: None,
     };
     let (setup, title, document) = described(&state, &ctx, body.setup).await?;
     let prepared = prepare(&state, &ctx, setup, document, &key, None, &[]).await?;
@@ -874,13 +942,38 @@ pub async fn update(
         change.setup = (p.setup != in_use).then_some(&p.setup);
     }
     store::update(&mut tx, ctx.scope(), "user", id, change).await?;
-    if let Some((p, _)) = &prepared {
+    let mut left = None;
+    if let Some((p, key)) = &prepared {
+        left = leave_account(&mut tx, &ctx, &current, key).await?;
         record(&mut tx, &ctx, id, p, Some(&in_use)).await?;
     }
     let c = store::get(&mut tx, id).await?;
     let out = dto(&mut tx, c).await?;
     tx.commit().await.map_err(db_err)?;
+    forget_account(&state, &ctx, left).await;
     Ok(Json(out))
+}
+
+/// Takes the account the person signed in to away from a connection whose key or address no longer go with it.
+/// Returns it, to be forgotten once this is saved.
+async fn leave_account(
+    tx: &mut Tx,
+    ctx: &AuthContext,
+    current: &Connection,
+    key: &Chosen<'_>,
+) -> Result<Option<Uuid>, Error> {
+    let left = current.oauth_connection_id.filter(|_| key.account.is_none());
+    if left.is_some() {
+        store::use_account(tx, ctx.scope(), current.id, None).await?;
+    }
+    Ok(left)
+}
+
+/// Deletes a sign-in nothing uses any more.
+async fn forget_account(state: &AppState, ctx: &AuthContext, account: Option<Uuid>) {
+    if let Some(id) = account {
+        super::oauth::drop_connection(state, ctx.scope(), id).await;
+    }
 }
 
 /// The key to use after a change: the one given, else today's, which never follows the connection
@@ -892,10 +985,15 @@ fn kept_key<'a>(
     in_use: Option<&Setup>,
     next: &Setup,
 ) -> Result<Chosen<'a>, Error> {
-    let stays = in_use
-        .and_then(shown_target)
-        .zip(shown_target(next))
-        .is_some_and(|(now, next)| now.key_stays_with(&next));
+    let places = in_use.and_then(shown_target).zip(shown_target(next));
+    let stays = places
+        .as_ref()
+        .is_some_and(|(now, next)| now.key_stays_with(next));
+    // Signed in with this very app, for the same rights: nothing to do again.
+    let same_app = typed.is_none() && secret_id.is_none_or(|id| Some(id) == current.secret_id);
+    let account = current
+        .oauth_connection_id
+        .filter(|_| same_app && places.is_some_and(|(now, next)| now.account_stays_with(&next)));
     let secret_id = match (typed, secret_id) {
         (Some(_), _) => None,
         (None, Some(id)) => Some(id),
@@ -905,6 +1003,7 @@ fn kept_key<'a>(
     Ok(Chosen {
         typed: typed.as_ref(),
         secret_id,
+        account,
     })
 }
 
@@ -975,10 +1074,12 @@ pub async fn approve(
     };
     store::update(&mut tx, ctx.scope(), "user", id, change).await?;
     bragnan_notify::follow::settled(&mut tx, &store::told(id)).await?;
+    let left = leave_account(&mut tx, &ctx, &current, &key).await?;
     record(&mut tx, &ctx, id, &prepared, in_use).await?;
     let c = store::get(&mut tx, id).await?;
     let out = dto(&mut tx, c).await?;
     tx.commit().await.map_err(db_err)?;
+    forget_account(&state, &ctx, left).await;
     Ok(Json(out))
 }
 
@@ -1008,30 +1109,40 @@ pub async fn check(
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<ConnectionDto>> {
     limit(&state, &ctx)?;
+    Ok(Json(run_check(&state, &ctx, id).await?))
+}
+
+async fn run_check(state: &AppState, ctx: &AuthContext, id: Uuid) -> Result<ConnectionDto, Error> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let current = store::get(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
     let Some(setup) = current.setup.as_ref().map(|s| &s.0) else {
-        return Err(Error::new(ErrorKind::Conflict, "Approve this connection first.").into());
+        return Err(Error::new(ErrorKind::Conflict, "Approve this connection first."));
     };
     let private = &state.cfg.api_private;
     let target = setup.target(private);
-    let mut way = Way::of(&state, &ctx).await?;
+    let mut way = Way::of(state, ctx).await?;
     let key = Chosen {
         typed: None,
         secret_id: current.secret_id,
+        account: current.oauth_connection_id,
     };
     let mut corrected = None;
     let (status, found) = match &target {
         Err(_) => (Checked::Failed("not_allowed"), None),
         Ok(target) => match way
-            .check(&state, &ctx, target, current.refused_path.as_deref(), &key)
+            .check(state, ctx, target, current.refused_path.as_deref(), &key)
             .await
         {
+            Err(e) if target.auth.sign_in_page().is_some() => {
+                // The token could not be renewed: the service is not there, or it wants a new sign-in.
+                let gone = e.kind == ErrorKind::Unavailable;
+                (Checked::Failed(if gone { "unreachable" } else { SIGN_IN }), None)
+            }
             Err(_) => (Checked::Failed("no_key"), None),
             Ok(mut status) => {
                 if status == Checked::Failed("unauthorized") {
-                    corrected = way.sent_otherwise(&state, &ctx, setup, &key).await;
+                    corrected = way.sent_otherwise(state, ctx, setup, &key).await;
                 }
                 if corrected.is_some() {
                     status = Checked::Works;
@@ -1044,7 +1155,7 @@ pub async fn check(
                     || !target.operations.is_empty();
                 let usable = !matches!(status, Checked::Failed(_));
                 let found = if again && usable {
-                    let opened = key.open(&state, &ctx, target).await?;
+                    let opened = key.open(state, ctx, target).await?;
                     Some(connect::discover(target, None, opened, None, way.net(private)).await)
                 } else {
                     None
@@ -1078,7 +1189,72 @@ pub async fn check(
     let c = store::get(&mut tx, id).await?;
     let out = dto(&mut tx, c).await?;
     tx.commit().await.map_err(db_err)?;
-    Ok(Json(out))
+    Ok(out)
+}
+
+/// Starts a sign-in on the service's own page, for an API that acts for somebody once they signed in there
+/// (ADR-0272). The browser comes back to `/oauth/callback`.
+#[utoipa::path(post, operation_id = "signInApiConnection", path = "/api/v1/apis/{id}/sign-in", tag = "apis",
+    params(("id" = Uuid, Path)),
+    responses((status = 201, body = super::oauth::StartDto, description = "Where to send the browser"),
+        (status = 404, body = Problem), (status = 409, body = Problem), (status = 422, body = Problem),
+        (status = 429, body = Problem)))]
+pub async fn sign_in(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<(StatusCode, Json<super::oauth::StartDto>)> {
+    limit(&state, &ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let current = store::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    let Some(setup) = current.setup.as_ref().map(|s| &s.0) else {
+        return Err(Error::new(ErrorKind::Conflict, "Approve this connection first.").into());
+    };
+    let target = setup.target(&state.cfg.api_private)?;
+    let clients = state.oauth.also_reaching(&state.cfg.api_private);
+    let url = account::begin(
+        &state.db,
+        &state.envelope,
+        &clients,
+        ctx.scope(),
+        &current,
+        &target,
+    )
+    .await?;
+    Ok(super::oauth::started(url))
+}
+
+/// Back from the service's page: the API uses this account from now on, and is tried with it.
+pub(crate) async fn finish_sign_in(
+    state: &AppState,
+    ctx: &AuthContext,
+    done: &bragnan_oauth::flow::Completed,
+) -> Result<(), String> {
+    let expired = || "expired".to_owned();
+    let linked: Result<Uuid, Error> = async {
+        let id = done.target_id.ok_or_else(Error::not_found)?;
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        let current = store::get(&mut tx, id).await?;
+        let target = current.setup.as_ref().and_then(|s| shown_target(s));
+        // Changed while the person was at the service: this sign-in is for another app, or other rights.
+        if !target.is_some_and(|t| account::is_for(done, &current, &t)) {
+            return Err(Error::not_found());
+        }
+        store::use_account(&mut tx, ctx.scope(), id, Some(done.connection_id)).await?;
+        tx.commit().await.map_err(db_err)?;
+        Ok(id)
+    }
+    .await;
+    let Ok(id) = linked else {
+        super::oauth::drop_connection(state, ctx.scope(), done.connection_id).await;
+        return Err(expired());
+    };
+    match run_check(state, ctx, id).await {
+        Ok(c) if matches!(c.status.as_str(), "ok" | "answers" | "unchecked") => Ok(()),
+        Ok(c) => Err(c.status),
+        Err(_) => Err("unreachable".into()),
+    }
 }
 
 #[utoipa::path(delete, operation_id = "deleteApiConnection", path = "/api/v1/apis/{id}", tag = "apis",
@@ -1090,9 +1266,11 @@ pub async fn delete(
     Path(id): Path<Uuid>,
 ) -> ApiResult<StatusCode> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
+    let account = store::get(&mut tx, id).await?.oauth_connection_id;
     store::delete(&mut tx, ctx.scope(), "user", id).await?;
     bragnan_notify::follow::settled(&mut tx, &store::told(id)).await?;
     tx.commit().await.map_err(db_err)?;
+    forget_account(&state, &ctx, account).await;
     Ok(StatusCode::NO_CONTENT)
 }
 

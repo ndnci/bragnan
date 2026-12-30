@@ -690,6 +690,7 @@
         "addresses": "Åbn enhver adresse, selv efter at have læst indhold udefra",
         "always": "Indtil du trækker det tilbage.",
         "until": "Indtil {date}.",
+        "inAutomations": "I alle dine automatiseringer, indtil du trækker det tilbage.",
         "inAutomation": "Kun i automatiseringen “{name}”, indtil du trækker det tilbage.",
         "takeBack": "Træk tilbage",
         "takeBackOf": "Træk tilbage: {action}",
@@ -2236,7 +2237,9 @@
       "browser_no_room": "Denne server har ikke mere plads til denne fil. Frigør noget plads, og prøv så igen.",
       "browser_over": "Siden beder ikke længere om en fil. Tryk på dens knap igen.",
       "not_of_the_space": "Vælg filer fra dette rum: alle dets medlemmer skal kunne åbne dem.",
-      "not_here": "Et delt rum har ingen egen model."
+      "not_here": "Et delt rum har ingen egen model.",
+      "sign_in": "Denne tjeneste vil have, at du logger ind på dens egen side, før din assistent kan bruge den.",
+      "authorize_url": "Indtast adressen på loginsiden (https://)."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -2289,6 +2292,8 @@
       "everyTime": "Kritiske handlinger spørger hver gang.",
       "from": "Din automatisering “{name}” spørger. Den spørger igen ved hver kørsel, medmindre du tillader det for dem alle.",
       "everyRun": "Tillad ved hver kørsel",
+      "everyAutomation": "Tillad i alle mine automatiseringer",
+      "everyAutomationAbout": "Tillader denne handling i alle dine automatiseringer, også kommende, uanset hvad de bruger den til: {action}. I dine egne anmodninger spørger den stadig. Du kan trække det tilbage i Min Bragnan, under Tilladelser.",
       "everyRunAbout": "Tillader kun denne handling i denne automatisering, uanset hvad den bruger den til: {action}. Du kan trække det tilbage i Min Bragnan, under Tilladelser.",
       "outsideContent": "Spurgt fordi denne anmodning læste indhold fra ekstern kilde (en webside, en e-mail, en anden tjeneste), som kunne forsøge at styre Bragnan.",
       "unknownAddress": "Spurgt, fordi denne anmodning læste indhold udefra, og ingen gav den denne adresse: hverken dig eller det, den læste. En adresse kan bære data ud.",
@@ -2436,6 +2441,8 @@
         "request": "Indtil denne anmodning slutter",
         "hour": "I en time",
         "automation": "Ved hver kørsel af denne automatisering",
+        "automations": "I alle mine automatiseringer",
+        "automationsAbout": "Også kommende. I dine egne anmodninger spørger den stadig.",
         "automationAbout": "Kun i “{name}”. Alle andre steder spørger den stadig.",
         "always": "Altid",
         "anyAddress": "Enhver adresse, uanset hvilket websted.",
@@ -8976,6 +8983,7 @@
       "query": "I adressen",
       "basic": "Brugernavn og adgangskode",
       "oauth2": "Klient-ID og hemmelighed (OAuth 2)",
+      "account": "Din konto hos tjenesten (OAuth 2)",
       "none": "Ingen nøgle"
     },
     "authHints": {
@@ -8984,11 +8992,14 @@
       "query": "Som en parameter, hvis navn dokumentationen angiver.",
       "basic": "Også kaldet Basic-godkendelse.",
       "oauth2": "Ombyttes til et token, der varer kort tid.",
+      "account": "Du logger ind på tjenestens egen side, som hos X. Derefter handler Bragnan med din konto.",
       "none": "API'et er åbent for alle."
     },
     "headerName": "Headerens navn",
     "parameterName": "Parameterens navn",
     "prefix": "Ord før nøglen (valgfrit)",
+    "authorizeUrl": "Adresse på loginsiden",
+    "authorizeUrlHint": "Dokumentationen kalder den autorisationsadressen.",
     "tokenUrl": "Adresse, der udsteder tokens",
     "scopes": "Områder, adskilt med mellemrum (valgfrit)",
     "more": "Flere muligheder",
@@ -9023,6 +9034,20 @@
         "any": "Ethvert ord (det kontrolleres ikke)"
       }
     },
+    "account": {
+      "title": "Din app hos tjenesten",
+      "intro": "Denne tjeneste vil have en app fra dig, før du kan logge ind. Registrer en der, giv den returadressen herunder, og kopiér så dens klient-ID og hemmelighed hertil.",
+      "callback": "Returadresse til tjenesten",
+      "make": "Registrer en app hos {name}",
+      "new": "Ny app",
+      "savedIn": "Gemmes i din boks. Hverken assistenten eller loginsiden ser den.",
+      "save": "Gem og log ind",
+      "scopes": "Hvad den beder om",
+      "needed": "Denne tjeneste vil have, at du logger ind på dens egen side, før din assistent kan bruge den.",
+      "refused": "Tjenesten accepterer ikke længere dit login. Log ind igen.",
+      "signIn": "Log ind",
+      "signInOf": "Log ind på {name}"
+    },
     "changes": "Lad den ændre ting",
     "changesHint": "Opret, ændr og slet ting der. Den spørger dig først, og hver gang før den sletter. Slået fra, læser den kun.",
     "enabled": "I brug",
@@ -9054,6 +9079,7 @@
       "checking": "Kontrollerer",
       "unchecked": "Ikke tjekket",
       "noKey": "Ingen nøgle",
+      "signIn": "Venter på login",
       "error": "Problem"
     },
     "statusInfo": {
@@ -9062,6 +9088,7 @@
       "checking": "En anmodning er på vej til API'en.",
       "unchecked": "Intet fortæller på forhånd, om nøglen virker: den første brug vil.",
       "noKey": "Nøglen blev slettet fra boksen, eller deles ikke længere med dig. Rediger forbindelsen for at vælge en anden.",
+      "signIn": "Denne tjeneste vil have, at du logger ind på dens egen side, før din assistent kan bruge den.",
       "error": "Det sidste forsøg virkede ikke. Årsagen står under navnet."
     },
     "operations": "{count, plural, one {# operation} other {# operationer}}",
@@ -9111,7 +9138,8 @@
       "cut": "Kun de første {$apiOperations} operationer bevares.",
       "contains_secret": "Dette ligner en nøgle. Hent den fra din boks i stedet: skriv @ i stedet for værdien.",
       "expired": "Dette element i boksen er udløbet.",
-      "token_url": "Indtast adressen, der udsteder tokens."
+      "token_url": "Indtast adressen, der udsteder tokens.",
+      "authorize_url": "Indtast adressen på loginsiden (https://)."
     },
     "categories": {
       "notes": "Noter og dokumenter",
@@ -9182,6 +9210,7 @@
       "typeform": "Formularer og deres svar.",
       "vercel": "Projekter, udrulninger og domæner.",
       "vikunja": "Opgaver, projekter og labels.",
+      "x": "Opslag, svar, likes og bogmærker, med din konto.",
       "zendesk": "Billetter, brugere og artikler."
     }
   },
@@ -9948,13 +9977,14 @@
   },
   "oauth": {
     "title": "Forbundne konti",
-    "intro": "Tjenester, du har logget ind på, så Bragnan kan arbejde der for dig: e-mail hos Google eller Microsoft, og MCP-servere. Bragnan holder deres adgang krypteret og fornyer den selv; afbryd en for at tilbagekalde den.",
+    "intro": "Tjenester, du har logget ind på, så Bragnan kan arbejde der for dig: e-mail hos Google eller Microsoft, MCP-servere og API'er. Bragnan holder deres adgang krypteret og fornyer den selv; afbryd en for at tilbagekalde den.",
     "empty": "Ingen forbundne konti. Log ind med Google eller Microsoft under E-mail, eller tilføj en MCP-server, der kræver log ind.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
       "mcp": "MCP-server",
-      "dropbox": "Dropbox"
+      "dropbox": "Dropbox",
+      "api": "API"
     },
     "status": {
       "active": "Tilknyttet",
@@ -9968,7 +9998,8 @@
     "help": {
       "mail": "Tjenesten accepterer ikke længere denne forbindelse. Brug “Log ind igen” på e-mail-kontoen.",
       "mcp": "Serveren accepterer ikke længere denne forbindelse. Brug “Log ind igen” på serveren under Andre apps (MCP).",
-      "drive": "Tjenesten accepterer ikke længere denne forbindelse. Brug “Log ind igen” på onlinelagringen under Onlinelagring."
+      "drive": "Tjenesten accepterer ikke længere denne forbindelse. Brug “Log ind igen” på onlinelagringen under Onlinelagring.",
+      "api": "Tjenesten accepterer ikke længere denne forbindelse. Brug “Log ind” på denne API under API'er."
     },
     "check": "Tjek",
     "checkOk": "Tjenesten accepterer stadig denne forbindelse.",
@@ -9980,7 +10011,7 @@
       "connected": "Logget ind. Forbindelsen er klar.",
       "failed": "Log ind kunne ikke gennemføres. Prøv igen.",
       "denied": "Log ind blev afbrudt.",
-      "expired": "Dette log ind er udløbet eller blev allerede brugt. Start forfra.",
+      "expired": "Dette login er udløbet, allerede brugt eller blev ikke startet fra Bragnans egne skærme. Start forfra fra den skærm, hvor du forbinder tjenesten, ikke fra et link i en samtale.",
       "missing_scopes": "Nogle tilladelser blev ikke givet. Log ind igen og giv alle de tilladelser, der bliver spurgt om.",
       "not_configured": "Log ind med denne udbyder er ikke konfigureret på denne instans.",
       "unreachable": "Tjenesten kunne ikke nås. Prøv igen senere.",
@@ -9989,7 +10020,8 @@
       "not_allowed": "Denne adresse er ikke tilladt fra denne server.",
       "needs_reconnect": "Tjenesten accepterer ikke længere denne forbindelse. Log ind igen.",
       "auth_failed": "Logget ind, men mailserveren nægtede adgang. Kontroller, at IMAP er aktiveret for denne konto.",
-      "tls": "Logget ind, men en sikker forbindelse til mailserveren mislykkedes."
+      "tls": "Logget ind, men en sikker forbindelse til mailserveren mislykkedes.",
+      "unauthorized": "Du er logget ind, men tjenesten afviste det første kald. Tjek der, hvad din app må."
     },
     "statusInfo": {
       "active": "Denne konto er forbundet og svarer.",
@@ -16888,7 +16920,8 @@
     "vaultKeep": "Assistenten havde lagt den her til en tilmelding. Den bliver i din boks for altid.",
     "api": {
       "check": "Kalder tjenesten nu med den gemte nøgle for at se, at den stadig svarer. Intet ændres der.",
-      "read": "Åbner alt, hvad den ville have lov til at gøre, så du kan kontrollere eller rette det, før du accepterer."
+      "read": "Åbner alt, hvad den ville have lov til at gøre, så du kan kontrollere eller rette det, før du accepterer.",
+      "signIn": "Åbner tjenestens egen side, hvor du accepterer, hvad din app må. Bagefter kommer du tilbage hertil, og Bragnan fornyer selv adgangen."
     },
     "mailTest": "Logger ind på postkassen nu for at modtage og sende. Der sendes ingen besked.",
     "browser": {

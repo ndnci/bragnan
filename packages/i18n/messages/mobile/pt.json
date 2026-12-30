@@ -307,6 +307,7 @@
     "onSite": "Ver tudo no site",
     "added": "{name} está ligado",
     "declined": "Esta ligação foi recusada ou removida desde então.",
+    "signIn": "Este serviço pede que inicie sessão na página dele: ligue-o no site, que acabou de abrir.",
     "refusedKey": "A API recusou esta chave.",
     "notReached": "Não foi possível ligar. O site informa o motivo e permite que o corrija."
   },

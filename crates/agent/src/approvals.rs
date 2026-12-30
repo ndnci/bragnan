@@ -201,6 +201,8 @@ pub enum Remember {
     Day,
     /// Everything of the same kind, in every run of the automation that asks (ADR-0268).
     Automation,
+    /// Everything of the same kind, in every automation, and not in the person's own requests.
+    Automations,
     /// The same, until changed in My Bragnan → Permissions.
     Always,
 }
@@ -214,6 +216,7 @@ impl Remember {
             Remember::Hour => "hour",
             Remember::Day => "day",
             Remember::Automation => "automation",
+            Remember::Automations => "automations",
             Remember::Always => "always",
         }
     }
@@ -226,6 +229,7 @@ impl Remember {
             Remember::Hour,
             Remember::Day,
             Remember::Automation,
+            Remember::Automations,
             Remember::Always,
         ]
         .into_iter()
@@ -241,6 +245,7 @@ impl Remember {
             Remember::Hour => Some(Reach::Everywhere(until(1))),
             Remember::Day => Some(Reach::Everywhere(until(24))),
             Remember::Automation => automation.map(Reach::Automation),
+            Remember::Automations => automation.map(|_| Reach::Automations),
             Remember::Always => Some(Reach::Everywhere(None)),
         }
     }
@@ -986,12 +991,16 @@ async fn waiting(tx: &mut Tx, id: Uuid) -> Result<Approval, Error> {
 
 /// Beyond a request and a time: what a service says destroys something is then allowed by itself.
 fn for_good(remember: Remember) -> bool {
-    matches!(remember, Remember::Always | Remember::Automation)
+    matches!(
+        remember,
+        Remember::Always | Remember::Automation | Remember::Automations
+    )
 }
 
-/// Whether `r` is a run of the automation that `$14` names, or a helper of one.
-const SAME: &str =
-    "$14 = (SELECT root.automation_id FROM runs root WHERE root.id = coalesce(r.parent_run_id, r.id))";
+/// Whether `r` is a run of the automation that `$14` names, or of any with `$15`, or a helper of one.
+const SAME: &str = "EXISTS (SELECT 1 FROM runs root
+     WHERE root.id = coalesce(r.parent_run_id, r.id) AND root.automation_id IS NOT NULL
+       AND ($15 OR root.automation_id = $14))";
 
 /// The user's answer. Only the user can call this (API, user session); never a tool. It also settles
 /// the other requests it covers: those asked at the same time, those of a kind it allows for longer.
@@ -1020,7 +1029,7 @@ pub async fn answer(
     if remember == Remember::Site && current.site.is_none() {
         return Err(Error::field("remember", "invalid"));
     }
-    if remember == Remember::Automation && current.automation_id.is_none() {
+    if matches!(remember, Remember::Automation | Remember::Automations) && current.automation_id.is_none() {
         return Err(Error::field("remember", "no_automation"));
     }
     if said.everything && (said.service || !matches!(remember, Remember::Request | Remember::Hour)) {
@@ -1085,6 +1094,7 @@ pub async fn answer(
     .bind(whole)
     .bind(for_good(remember))
     .bind(current.automation_id.filter(|_| remember == Remember::Automation))
+    .bind(remember == Remember::Automations)
     .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;

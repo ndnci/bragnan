@@ -1,4 +1,4 @@
-# OAuth connections: email and calendars at Google and Microsoft, MCP servers
+# OAuth connections: email and calendars at Google and Microsoft, MCP servers, APIs
 
 People can let Bragnan work in another service by signing in there, instead of giving it a
 password: their email and calendars at Google or Microsoft, and MCP servers that ask for a
@@ -77,6 +77,12 @@ is accepted. The client secret may be given directly (`_CLIENT_SECRET`) but a fi
 The same Google and Microsoft apps also sign people in to their drives, with the drive scopes
 added; Dropbox has an app of its own (`BRAGNAN_OAUTH_DROPBOX_*`). See docs/operations/drives.md.
 
+## APIs people connect
+
+An API that acts with somebody's account (X, for example) wants an app registered at its service. Each person registers
+theirs and gives its client ID and secret, which stay in their vault: there is nothing to set for the instance. The callback
+address is the one above. See [Connect an API](../guide/apis.md#a-service-where-you-sign-in-on-its-own-page) and ADR-0272.
+
 ## MCP servers
 
 Nothing to configure. When a server asks for a sign-in, or announces one, the person clicks **Sign in**; Bragnan finds the server's authorization server, registers itself there and asks for a
@@ -89,7 +95,7 @@ The outcome of a sign-in is shown when the browser comes back:
 | Message | What to do |
 |---|---|
 | The sign-in was cancelled | The person refused at the service. Start again. |
-| This sign-in expired or was already used | More than 10 minutes passed, the page was reloaded, or the browser was signed in to Bragnan as someone else. Start again. |
+| This sign-in expired, was already used, or did not start on a screen of Bragnan | More than 10 minutes passed, the page was reloaded, the browser was signed in to Bragnan as someone else, or the link was written by hand or by an assistant: Bragnan only takes back the sign-ins it started. Start again from the screen where the service is connected. |
 | Some permissions were not granted | The person unticked a permission. Sign in again and allow all of them. |
 | Signed in, but the mail server refused the access | IMAP (or SMTP AUTH) is turned off for the mailbox. |
 | Signed in, but the calendar service refused the access | The Google Calendar API is not enabled for the project, or the Microsoft 365 account has no mailbox. |

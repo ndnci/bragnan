@@ -368,7 +368,7 @@ pub async fn start_oauth(
     Json(body): Json<OAuthStartBody>,
 ) -> ApiResult<(StatusCode, Json<crate::routes::oauth::StartDto>)> {
     let provider = Provider::parse(&body.provider)
-        .filter(|p| *p != Provider::Mcp)
+        .filter(|p| !matches!(p, Provider::Mcp | Provider::Api))
         .ok_or_else(|| Error::field("provider", "invalid"))?;
     if state.oauth.app(provider).is_none() {
         return Err(Error::field("provider", "not_configured").into());
@@ -429,7 +429,7 @@ pub(crate) async fn finish_oauth(
     let kind = match c.provider {
         Provider::Google => Kind::Google,
         Provider::Microsoft => Kind::Microsoft,
-        Provider::Dropbox | Provider::Mcp | Provider::Chatgpt | Provider::Openrouter => {
+        Provider::Dropbox | Provider::Mcp | Provider::Api | Provider::Chatgpt | Provider::Openrouter => {
             return Err("invalid_response".into());
         }
     };

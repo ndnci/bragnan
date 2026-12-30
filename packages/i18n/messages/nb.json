@@ -690,6 +690,7 @@
         "addresses": "Åpne en hvilken som helst adresse, selv etter å ha lest innhold utenfra",
         "always": "Helt til du trekker det tilbake.",
         "until": "Frem til {date}.",
+        "inAutomations": "I alle automatiseringene dine, helt til du trekker det tilbake.",
         "inAutomation": "Bare i automatiseringen «{name}», helt til du trekker det tilbake.",
         "takeBack": "Trekk tilbake",
         "takeBackOf": "Trekk tilbake: {action}",
@@ -2236,7 +2237,9 @@
       "browser_no_room": "Denne serveren har ikke plass til denne filen. Frigjør litt plass, og prøv igjen.",
       "browser_over": "Siden ber ikke lenger om en fil. Trykk på knappen igjen.",
       "not_of_the_space": "Velg filer fra dette området: alle medlemmene må kunne åpne dem.",
-      "not_here": "Et delt område har ingen egen modell."
+      "not_here": "Et delt område har ingen egen modell.",
+      "sign_in": "Denne tjenesten vil at du logger inn på dens egen side før assistenten din kan bruke den.",
+      "authorize_url": "Skriv inn adressen til innloggingssiden (https://)."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -2289,6 +2292,8 @@
       "everyTime": "Kritiske handlinger spør hver gang.",
       "from": "Automatiseringen din «{name}» spør. Den spør igjen ved hver kjøring, med mindre du tillater det for alle.",
       "everyRun": "Tillat ved hver kjøring",
+      "everyAutomation": "Tillat i alle automatiseringene mine",
+      "everyAutomationAbout": "Tillater denne handlingen i alle automatiseringene dine, også kommende, uansett hva de bruker den til: {action}. I dine egne forespørsler spør den fortsatt. Du kan trekke det tilbake i Min Bragnan, under Tillatelser.",
       "everyRunAbout": "Tillater denne handlingen bare i denne automatiseringen, uansett hva den brukes til: {action}. Du kan trekke det tilbake i Min Bragnan, under Tillatelser.",
       "outsideContent": "Spurt fordi denne forespørselen leste innhold utenfra (en nettside, en e-post, en annen tjeneste), som kan prøve å styre Bragnan.",
       "unknownAddress": "Spurt fordi denne forespørselen leste innhold utenfra, og ingen ga den denne adressen: verken du eller det den leste. En adresse kan bære data ut.",
@@ -2436,6 +2441,8 @@
         "request": "Inntil denne forespørselen avsluttes",
         "hour": "I én time",
         "automation": "Ved hver kjøring av denne automatiseringen",
+        "automations": "I alle automatiseringene mine",
+        "automationsAbout": "Også kommende. I dine egne forespørsler spør den fortsatt.",
         "automationAbout": "Bare i «{name}». Den spør fortsatt alle andre steder.",
         "always": "Alltid",
         "anyAddress": "Enhver adresse, uansett nettsted.",
@@ -8976,6 +8983,7 @@
       "query": "I adressen",
       "basic": "Brukernavn og passord",
       "oauth2": "Klient-ID og hemmelighet (OAuth 2)",
+      "account": "Kontoen din hos tjenesten (OAuth 2)",
       "none": "Ingen nøkkel"
     },
     "authHints": {
@@ -8984,11 +8992,14 @@
       "query": "Som en parameter, hvis navn dokumentasjonen gir.",
       "basic": "Også kalt Basic-autentisering.",
       "oauth2": "Byttes mot et token som varer en kort stund.",
+      "account": "Du logger inn på tjenestens egen side, som hos X. Deretter handler Bragnan med kontoen din.",
       "none": "API-et er åpent for alle."
     },
     "headerName": "Headerens navn",
     "parameterName": "Parameterens navn",
     "prefix": "Ord før nøkkelen (valgfritt)",
+    "authorizeUrl": "Adressen til innloggingssiden",
+    "authorizeUrlHint": "Dokumentasjonen kaller den autorisasjonsadressen.",
     "tokenUrl": "Adresse som gir tokens",
     "scopes": "Områder, atskilt med mellomrom (valgfritt)",
     "more": "Flere alternativer",
@@ -9023,6 +9034,20 @@
         "any": "Hvilket som helst ord (det sjekkes ikke)"
       }
     },
+    "account": {
+      "title": "Appen din hos tjenesten",
+      "intro": "Denne tjenesten vil ha en app fra deg før du kan logge inn. Registrer en der, gi den returadressen under, og kopier så klient-ID-en og hemmeligheten hit.",
+      "callback": "Returadresse til tjenesten",
+      "make": "Registrer en app hos {name}",
+      "new": "Ny app",
+      "savedIn": "Lagres i hvelvet ditt. Verken assistenten eller innloggingssiden ser den.",
+      "save": "Lagre og logg inn",
+      "scopes": "Hva den ber om",
+      "needed": "Denne tjenesten vil at du logger inn på dens egen side før assistenten din kan bruke den.",
+      "refused": "Tjenesten godtar ikke lenger innloggingen din. Logg inn igjen.",
+      "signIn": "Logg på",
+      "signInOf": "Logg inn på {name}"
+    },
     "changes": "La den endre ting",
     "changesHint": "Opprett, endre og slett ting der. Den spør deg først, og hver gang før den sletter. Av: den leser kun.",
     "enabled": "I bruk",
@@ -9054,6 +9079,7 @@
       "checking": "Sjekker",
       "unchecked": "Ikke sjekket",
       "noKey": "Ingen nøkkel",
+      "signIn": "Venter på pålogging",
       "error": "Problem"
     },
     "statusInfo": {
@@ -9062,6 +9088,7 @@
       "checking": "En forespørsel er på vei til API-et.",
       "unchecked": "Ingenting sier på forhånd om nøkkelen fungerer: første gangs bruk vil vise det.",
       "noKey": "Nøkkelen ble slettet fra hvelvet, eller deles ikke lenger med deg. Rediger tilkoblingen for å velge en annen.",
+      "signIn": "Denne tjenesten vil at du logger inn på dens egen side før assistenten din kan bruke den.",
       "error": "Siste forsøk fungerte ikke. Årsaken står under navnet."
     },
     "operations": "{count, plural, one {# operasjon} other {# operasjoner}}",
@@ -9111,7 +9138,8 @@
       "cut": "Bare de første {$apiOperations} operasjonene beholdes.",
       "contains_secret": "Dette ser ut som en nøkkel. Hent den fra hvelvet ditt i stedet: skriv @ i stedet for verdien.",
       "expired": "Dette elementet i hvelvet har utløpt.",
-      "token_url": "Skriv inn adressen som gir tokens."
+      "token_url": "Skriv inn adressen som gir tokens.",
+      "authorize_url": "Skriv inn adressen til innloggingssiden (https://)."
     },
     "categories": {
       "notes": "Notater og dokumenter",
@@ -9182,6 +9210,7 @@
       "typeform": "Skjemaer og svarene deres.",
       "vercel": "Prosjekter, utrullinger og domener.",
       "vikunja": "Oppgaver, prosjekter og etiketter.",
+      "x": "Innlegg, svar, likerklikk og bokmerker, med kontoen din.",
       "zendesk": "Saker, brukere og artikler."
     }
   },
@@ -9948,13 +9977,14 @@
   },
   "oauth": {
     "title": "Tilkoblede kontoer",
-    "intro": "Tjenester du har logget inn på slik at Bragnan kan jobbe der for deg: e-post hos Google eller Microsoft, og MCP-servere. Bragnan lagrer tilgangen kryptert og fornyer den automatisk; koble fra en for å trekke den tilbake.",
+    "intro": "Tjenester du har logget inn på slik at Bragnan kan jobbe der for deg: e-post hos Google eller Microsoft, MCP-servere og API-er. Bragnan lagrer tilgangen kryptert og fornyer den automatisk; koble fra en for å trekke den tilbake.",
     "empty": "Ingen tilkoblede kontoer. Logg inn med Google eller Microsoft under E-post, eller legg til en MCP-server som ber om innlogging.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
       "mcp": "MCP-server",
-      "dropbox": "Dropbox"
+      "dropbox": "Dropbox",
+      "api": "API"
     },
     "status": {
       "active": "Tilkoblet",
@@ -9968,7 +9998,8 @@
     "help": {
       "mail": "Tjenesten godtar ikke lenger denne tilkoblingen. Bruk «Logg inn igjen» på e-postkontoen.",
       "mcp": "Serveren godtar ikke lenger denne tilkoblingen. Bruk «Logg inn igjen» på serveren under Andre apper (MCP).",
-      "drive": "Tjenesten godtar ikke lenger denne tilkoblingen. Bruk «Logg inn igjen» på lagring på nett under Lagring på nett."
+      "drive": "Tjenesten godtar ikke lenger denne tilkoblingen. Bruk «Logg inn igjen» på lagring på nett under Lagring på nett.",
+      "api": "Tjenesten godtar ikke lenger denne tilkoblingen. Bruk «Logg inn» på dette API-et under API-er."
     },
     "check": "Sjekk",
     "checkOk": "Tjenesten godtar fortsatt denne tilkoblingen.",
@@ -9980,7 +10011,7 @@
       "connected": "Logget inn. Tilkoblingen er klar.",
       "failed": "Påloggingen kunne ikke fullføres. Prøv igjen.",
       "denied": "Påloggingen ble avbrutt.",
-      "expired": "Denne påloggingen er utløpt eller allerede brukt. Start på nytt.",
+      "expired": "Denne påloggingen er utløpt, allerede brukt eller ble ikke startet fra en skjerm i Bragnan. Start på nytt fra skjermen der du kobler til tjenesten, ikke fra en lenke i en samtale.",
       "missing_scopes": "Noen tillatelser ble ikke gitt. Logg inn på nytt og godta alle forespurte tillatelser.",
       "not_configured": "Pålogging med denne leverandøren er ikke satt opp på denne instansen.",
       "unreachable": "Tjenesten kunne ikke nås. Prøv igjen senere.",
@@ -9989,7 +10020,8 @@
       "not_allowed": "Denne adressen er ikke tillatt fra denne serveren.",
       "needs_reconnect": "Tjenesten godtar ikke lenger denne tilkoblingen. Logg inn på nytt.",
       "auth_failed": "Logget inn, men e-postserveren nektet tilgang. Sjekk at IMAP er slått på for denne kontoen.",
-      "tls": "Logget inn, men en sikker tilkobling til e-postserveren mislyktes."
+      "tls": "Logget inn, men en sikker tilkobling til e-postserveren mislyktes.",
+      "unauthorized": "Du er logget inn, men tjenesten avviste det første kallet. Sjekk der hva appen din har lov til."
     },
     "statusInfo": {
       "active": "Denne kontoen er tilkoblet og svarer.",
@@ -16888,7 +16920,8 @@
     "vaultKeep": "Assistenten hadde lagt den her for en påmelding. Den blir liggende i hvelvet ditt for godt.",
     "api": {
       "check": "Kaller tjenesten nå med den lagrede nøkkelen, for å se at den fortsatt svarer. Ingenting endres der.",
-      "read": "Åpner alt den ville få lov til å gjøre, slik at du kan kontrollere eller rette det før du godtar."
+      "read": "Åpner alt den ville få lov til å gjøre, slik at du kan kontrollere eller rette det før du godtar.",
+      "signIn": "Åpner tjenestens egen side, der du godtar hva appen din får gjøre. Deretter kommer du tilbake hit, og Bragnan fornyer tilgangen selv."
     },
     "mailTest": "Logger inn på postkassen nå, for å motta og sende. Ingen melding sendes.",
     "browser": {

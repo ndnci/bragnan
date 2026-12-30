@@ -484,7 +484,9 @@ export function Presence({ opening }: { opening?: string }) {
     // Calendars, contacts and banks have words of their own for what the service answered.
     const own = `${section}.outcome.${outcome}`;
     const mine = (section === "calendars" || section === "contacts" || section === "bank") && t.has(own);
-    const key = mine ? own : `oauth.outcome.${outcome}`;
+    const api = `apis.errors.${outcome}`;
+    const said = `oauth.outcome.${outcome}`;
+    const key = mine ? own : section === "apis" && !t.has(said) && t.has(api) ? api : said;
     notifications.show({
       message: connected ? t("oauth.outcome.connected") : t.has(key) ? t(key) : t("oauth.outcome.failed"),
       color: connected ? "accent" : "red",

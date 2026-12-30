@@ -1,6 +1,6 @@
 # ADR-0111: The assistant knows Bragnan, and everything is everywhere
 
-Status: Accepted, amended on 2026-12-28 (a search that misses proves nothing) · Date: 2026-12-22
+Status: Accepted, amended on 2026-12-28 (a search that misses proves nothing) and 2026-12-30 (its address) · Date: 2026-12-22
 
 Amends ADR-0040 (settings from the chat) and ADR-0091 (what can be asked for).
 
@@ -34,6 +34,11 @@ language other than English shares no word with its description, and would not f
 addresses (ADR-0081); anything else that starts with `/` stays text. A chat app, which is not on the
 instance's site, receives the whole address. Opening an address changes nothing by itself, so a page that
 would have such a link written gains nothing.
+
+### Where it is (added 2026-12-30)
+Somebody who was registering an app at another service was told to give the address of the project's site as the one to come back to: the
+assistant only knew the paths of its screens. The instructions of every request now give the public address of the instance, and where a
+sign-in comes back. It is the main domain (ADR-0075), so a change of domain changes it at once.
 
 ### Settings of the instance from the chat
 `find_settings` also lists the settings of the instance that the person's role covers.
