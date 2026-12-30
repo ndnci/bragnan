@@ -260,7 +260,8 @@ test("a fresh instance with fictional data", async () => {
   };
   ids = fixedIds(nodes);
   const dates = fixedDates(shown);
-  await showFixed(page, (s) => dates(withoutOrder(s)), ids);
+  sameMoment = (on) => showFixed(on, (s) => dates(withoutOrder(s)), ids);
+  await sameMoment(page);
 });
 
 test("tasks", async () => {
@@ -567,6 +568,9 @@ test("the memory map", async () => {
     await expect(page.getByRole("dialog")).toBeVisible();
   });
 });
+
+/** Shows a page at the moment of the pictures; known once the data of the instance is there. */
+let sameMoment: (on: Page) => Promise<void> = () => Promise.resolve();
 
 /** `phone-<name>`: the same account in the browser of a phone, as sharp as its screen. */
 async function onPhone(browser: Browser, look: () => Promise<void>) {
@@ -887,7 +891,9 @@ test("pages of one's own", async () => {
 
 test("a page on a phone", async ({ browser }) => {
   await onPhone(browser, async () => {
-    await sameDays(page, Date.now());
+    // At the hour of the capture, the appointments of today could be over.
+    await sameMoment(page);
+    await sameDays(page, BROWSER_NOW);
     await shoot("phone-pages", async () => {
       await page.goto(`/pages/${myDay}`);
       await expect(page.getByText("Lunch with Sam")).toBeVisible();
