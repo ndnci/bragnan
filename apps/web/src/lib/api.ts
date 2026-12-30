@@ -3527,8 +3527,6 @@ export type FileQuery = {
   /** The files changed last, wherever they are. */
   recent?: boolean;
   trash?: boolean;
-  /** The last ones added or changed, across the workspace. */
-  recent?: boolean;
 };
 
 export const fileKeys = {

@@ -215,7 +215,7 @@ function shelf(s: State): { files: Map<string, Item>; folders: Map<string, Item>
   return { files, folders };
 }
 
-/** Changes files and folders, then makes every list again: each folder, the favorites, the recent ones, the trash. */
+/** Changes files and folders, then makes every list again: each folder, the favorites, the trash; `around.ts` makes the recent ones. */
 function arranged<R>(s: State, change: (all: ReturnType<typeof shelf>) => R): R {
   const all = shelf(s);
   const result = change(all);
@@ -239,12 +239,10 @@ function arranged<R>(s: State, change: (all: ReturnType<typeof shelf>) => R): R 
       if (asked("trash")) return inTrash(x) && alone(parent);
       if (inTrash(x)) return false;
       if (asked("favorites")) return x.favorite === true;
-      return asked("recent") || parent === (query.get("folder_id") ?? null);
+      return parent === (query.get("folder_id") ?? null);
     };
-    body.folders = asked("recent") ? [] : folders.filter((d) => here(d, nested(d)));
+    body.folders = folders.filter((d) => here(d, nested(d)));
     body.files = files.filter((f) => here(f, placed(f)));
-    if (asked("recent"))
-      items(body.files).sort((x, y) => text(y.updated_at).localeCompare(text(x.updated_at)));
   }
   countStorage(s);
   return result;

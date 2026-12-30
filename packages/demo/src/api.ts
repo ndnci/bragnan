@@ -403,9 +403,7 @@ export class DemoApi {
       });
     }
     const body = this.inWords(entry.body);
-    // The recent ones have an order of their own.
-    if (path === FILES && isItem(body) && url.searchParams.get("recent") !== "true")
-      for (const list of [body.folders, body.files]) sortByName(list);
+    if (path === FILES && isItem(body)) for (const list of [body.folders, body.files]) sortByName(list);
     return new Response(JSON.stringify(body), {
       status: entry.status,
       headers: { "content-type": entry.type },
