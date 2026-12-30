@@ -3114,6 +3114,28 @@
       "keep": "Mantener «{name}»",
       "added": "Sus documentos estarán en la memoria en unos minutos."
     },
+    "found": {
+      "title": "Encontrado en tus conversaciones",
+      "intro": "Lo que dijiste de ti durante el día y que Bragnan no había anotado. Responde a lo que espera.",
+      "introKept": "Lo que Bragnan anotó cuando volvió a leer tu día. Puedes deshacerlo durante {$foundUndoDays} días.",
+      "look": "Leer ahora",
+      "looking": "Bragnan vuelve a leer lo que escribiste. Esto tarda un minuto.",
+      "nothing": "No se encontró nada nuevo. Tu día se vuelve a leer esta noche.",
+      "wrote": "Escribiste, el {date}: «{quote}»",
+      "insteadOf": "En lugar de: {before}",
+      "asRemembered": "Lo que se recuerda",
+      "waits": "Espera por ti",
+      "waitsInfo": "No se recuerda nada antes de que lo digas.",
+      "kept": "Recordado",
+      "keptByItself": "Recordado por Bragnan",
+      "keptInfo": "Está entre tus recuerdos y puedes cambiarlo allí.",
+      "keep": "Recordar",
+      "drop": "No recordar",
+      "undo": "Deshacer",
+      "saved": "Recordado.",
+      "dropped": "No recordado.",
+      "undone": "Ya no se recuerda."
+    },
     "tidy": {
       "title": "Ordenar",
       "intro": "Bragnan revisó lo que recuerda de ti. Nada cambia hasta que respondas.",
@@ -3138,6 +3160,22 @@
       "undo": "Separar",
       "undone": "Cada recuerdo ha vuelto a ser como era."
     },
+    "reread": {
+      "title": "Volver a leer tu día",
+      "about": "Por la noche, Bragnan vuelve a leer lo que le escribiste durante el día, para encontrar lo que se le había pasado: una mudanza, un nuevo trabajo, un gusto, una fecha que cuenta. Las conversaciones privadas nunca se leen. Lo encuentras en la parte superior de tu memoria.",
+      "label": "Lo que encuentra",
+      "value_apply": "Recordarlo",
+      "value_propose": "Preguntarme",
+      "value_off": "No volver a leer",
+      "hint_apply": "Se une a tus recuerdos y se te avisa. Puedes deshacerlo durante {$foundUndoDays} días. Lo más privado, como tu salud, te lo sigue preguntando.",
+      "hint_propose": "Respondes a cada uno y puedes cambiar las palabras antes.",
+      "hint_off": "Solo se recuerda lo que se anota durante una conversación.",
+      "daily": "Lo máximo que gasta en un día",
+      "dailyHint": "Para volver a leer tu día y ordenar tu memoria por la noche. Usa el modelo ligero cuando hay uno.",
+      "daily_instance": "Según lo que permita esta instancia",
+      "daily_instanceHint": "Un administrador eligió esta cantidad, y la tuya nunca es superior.",
+      "daily_amount": "{amount} al día"
+    },
     "tidySetting": {
       "title": "Ordenando tu memoria",
       "about": "Una vez a la semana, Bragnan revisa lo que recuerda de ti: lo que dice lo mismo dos veces, lo que se contradice, lo que ya pasó. Lo encuentras al principio de tu memoria. Nada se olvida sin ti.",
@@ -3148,6 +3186,10 @@
       "hint_propose": "Respondes a cada propuesta y puedes cambiar el texto primero.",
       "hint_apply": "Bragnan lo hace y te lo dice. Puedes separarlos durante {$tidyUndoDays} días. Lo que proviene de un documento aún te pregunta.",
       "hint_off": "Tu memoria no se revisa.",
+      "every": "Con qué frecuencia",
+      "every_day": "Cada noche",
+      "every_week": "Una vez a la semana",
+      "every_month": "Una vez al mes",
       "open": "Ver mi memoria"
     },
     "notes": {
@@ -5747,7 +5789,8 @@
       "teaching": "Escribiendo ejemplos",
       "task": "Tarea dejada a Bragnan",
       "goal": "Turno de un objetivo",
-      "reading": "Leyendo un documento"
+      "reading": "Leyendo un documento",
+      "memory": "Volver a leer el día, ordenar la memoria"
     },
     "steps": "{count, plural, one {# paso} other {# pasos}}",
     "helpers": "{count, plural, one {# ayudante} other {# ayudantes}}",
@@ -13906,6 +13949,10 @@
         "value_propose": "Proponer: se queda con lo que está en pantalla, y se propone el otro tema",
         "value_off": "Desactivado: se queda con lo que está en pantalla"
       },
+      "memory_by_itself": {
+        "name": "Lo que los recuerdos gastan por sí solos",
+        "about": "Lo máximo que la memoria de cada persona puede gastar en un día, por la noche, para volver a leer su día y ser ordenada. En centésimas de la moneda de esta instancia: 20 es 0,20. Todos pueden elegir menos en Mi Bragnan, Asistente. Un modelo sin un precio conocido no cuenta para nada."
+      },
       "private_hours": {
         "name": "Conversaciones privadas",
         "about": "Cuánto tiempo permanece una conversación privada después de su último mensaje, antes de que se elimine por completo. Las personas inician una desde el menú junto al botón de enviar, y pueden eliminarla antes.",
@@ -14227,6 +14274,12 @@
         "about": "En Memoria, cada persona puede elegir carpetas de sus unidades. Sus documentos se leen en la memoria de esa persona, luego se vuelven a leer cuando cambian y se olvidan cuando abandonan la carpeta. No se lee nada hasta que alguien elige una carpeta.",
         "value_on": "Activado: las personas pueden elegir carpetas de sus unidades",
         "value_off": "Desactivado: no se mira ninguna carpeta, y lo que se leyó permanece"
+      },
+      "feature_memory_reread": {
+        "name": "Volver a leer el día",
+        "about": "Por la noche, Bragnan vuelve a leer lo que cada persona le escribió durante el día y recuerda lo que se le había pasado. Cada persona ve lo que se encontró, lo recupera, pide que se le pregunte primero o desactiva esto. Las conversaciones privadas nunca se leen. Unas pocas solicitudes breves al modelo ligero, o al principal, que cuentan en sus límites de gasto.",
+        "value_on": "Activado: lo que cada persona escribió se vuelve a leer por la noche",
+        "value_off": "Desactivado: no se vuelve a leer nada"
       },
       "feature_memory_tidy": {
         "name": "Ordenar la memoria",
@@ -15451,7 +15504,8 @@
       "memory_ingest": "Leer un archivo para la memoria",
       "memory_install_model": "Instalar el modelo de búsqueda en la memoria",
       "memory_sweep": "Ordenar la memoria",
-      "memory_tidy": "Encontrar de quién revisar la memoria",
+      "memory_night": "Encontrar de quién volver a leer la memoria",
+      "memory_night_one": "La noche de una memoria",
       "memory_tidy_one": "Revisando un recuerdo",
       "models_refresh": "Leyendo de nuevo qué modelos ofrecen tus servicios",
       "notify_deliver": "Enviar notificaciones",
@@ -16432,6 +16486,12 @@
       "again": "Bragnan empieza esta tarea de nuevo. Cuesta como una nueva solicitud.",
       "notNow": "Bragnan no empieza esta tarea. Puedes dejársela a Bragnan más tarde.",
       "stop": "Bragnan deja de trabajar en esta tarea. La tarea se queda en tu lista."
+    },
+    "found": {
+      "look": "Lee lo que escribiste desde la última vez, sin esperar a esta noche. Es una solicitud breve a tu modelo.",
+      "keep": "Se une a tus recuerdos, con las palabras de arriba. Puedes recuperarlo durante {$foundUndoDays} días.",
+      "drop": "No se recuerda y no se te vuelve a preguntar.",
+      "undo": "Bragnan lo olvida y no lo vuelve a aprender. Si había ocupado el lugar de otro recuerdo, ese recuerdo regresa."
     },
     "tidy": {
       "look": "Busca recuerdos que digan lo mismo o que hayan terminado, y propone qué hacer. Nada cambia hasta que respondas.",

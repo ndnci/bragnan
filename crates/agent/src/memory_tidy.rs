@@ -195,7 +195,14 @@ pub async fn look(
     if !groups.is_empty() {
         // Stopped, out of budget or no model: they are looked at next time.
         if let Some((run_id, answer)) = learner
-            .ask_as(db, scope, crate::memory_night::TRIGGER, TIDY, told(&groups), cancel)
+            .ask_as(
+                db,
+                scope,
+                crate::memory_night::TRIGGER,
+                TIDY,
+                told(&groups),
+                cancel,
+            )
             .await?
         {
             let mut tx = db.scoped(scope).await?;

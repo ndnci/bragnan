@@ -47,11 +47,7 @@ pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
     .fetch_one(state.db.system())
     .await
     .map_err(db_err)?;
-    Ok(Json(ListDto {
-        finds,
-        on,
-        looking,
-    }))
+    Ok(Json(ListDto { finds, on, looking }))
 }
 
 /// Reads now what was written since the last time: once a minute at most.

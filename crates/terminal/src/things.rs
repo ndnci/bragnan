@@ -706,7 +706,11 @@ pub async fn found(client: &mut Client, out: Out) -> Result<()> {
     let all = client.get("/api/v1/memory/finds").await?;
     let mut table = Vec::new();
     for f in rows(&all["finds"]) {
-        let state = if text(f, "status") == "kept" { "remembered" } else { "waits for you" };
+        let state = if text(f, "status") == "kept" {
+            "remembered"
+        } else {
+            "waits for you"
+        };
         table.push(vec![
             tail(text(f, "id")),
             state.to_owned(),

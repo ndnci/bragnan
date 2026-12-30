@@ -63,7 +63,7 @@ Leave out:\n\
 - what is already known (listed after the messages), unless it changed: then give the new fact with the same key.\n\
 For each fact: `message`, the number of the message; `quote`, the few words of that message that say it, copied exactly; \
 `text`, one short sentence about the user, clear by itself in a year, in the language of the message, with no number that is \
-not in the message; `layer`: \"profile\" (who they are), \"semantic\" (a fact of their world) or \"episodic\" (something that \
+not in the message, but for a date you work out (\"last month\"), written YYYY-MM-DD; `layer`: \"profile\" (who they are), \"semantic\" (a fact of their world) or \"episodic\" (something that \
 happened or will, with its date); `key`, only for what has one value at a time, such as \"user.city\" or \"anna.employer\"; \
 `sensitivity`: \"normal\", \"personal\", or \"sensitive\" (health, beliefs, sexuality, politics, money troubles, the law).\n\
 Most days hold nothing: an empty list is a good answer. Answer with JSON alone, without any other word: \
@@ -191,8 +191,7 @@ pub fn found(answer: &str, of: &[Written]) -> Vec<Read> {
                 && (1..=MAX_CONTENT_CHARS).contains(&text.chars().count())
                 && !looks_like_secret(text)
                 && !looks_like_secret(&f.quote)
-                // A date said in words ("next Tuesday") is understood from the day it was written.
-                && tidy::numbers_from(text, &[&m.content, &m.created_at.date().to_string()])
+                && tidy::numbers_from(&without_dates(text, m.created_at.date()), &[&m.content])
                 && matches!(f.layer.as_str(), "profile" | "semantic" | "episodic")
                 && said.insert(text.to_lowercase());
             holds.then(|| Read {
@@ -212,10 +211,23 @@ pub fn found(answer: &str, of: &[Written]) -> Vec<Read> {
         .collect()
 }
 
+/// The text without the whole dates (`YYYY-MM-DD`) within a year of the day it was written, which a model works out of words
+/// ("last month", "next Tuesday"). Every other number, those of a date taken apart included, has to be the person's own.
+fn without_dates(text: &str, written: time::Date) -> String {
+    let form = time::macros::format_description!("[year]-[month]-[day]");
+    text.split_whitespace()
+        .filter(|word| {
+            time::Date::parse(word.trim_matches(|c: char| !c.is_ascii_digit()), form)
+                .map_or(true, |day| (day - written).abs() > time::Duration::days(366))
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
 fn key(k: &str) -> Option<String> {
     let k = k.trim().to_lowercase().replace([' ', '/'], "_");
-    let ok = (1..=100).contains(&k.len())
-        && k.chars().all(|c| c.is_ascii_alphanumeric() || "_.:-".contains(c));
+    let ok =
+        (1..=100).contains(&k.len()) && k.chars().all(|c| c.is_ascii_alphanumeric() || "_.:-".contains(c));
     ok.then_some(k)
 }
 
@@ -317,11 +329,14 @@ async fn tell(db: &Db, scope: Scope, n: Night) -> Result<(), Error> {
     }
     let mut tx = db.scoped(scope).await?;
     let words = text::texts(&store::user_locale(&mut tx).await?);
-    let lines: Vec<String> = [(n.asked, words.memory_found_asked), (n.kept, words.memory_found_kept)]
-        .into_iter()
-        .filter(|(n, _)| *n > 0)
-        .map(|(n, template)| template.replace("{count}", &n.to_string()))
-        .collect();
+    let lines: Vec<String> = [
+        (n.asked, words.memory_found_asked),
+        (n.kept, words.memory_found_kept),
+    ]
+    .into_iter()
+    .filter(|(n, _)| *n > 0)
+    .map(|(n, template)| template.replace("{count}", &n.to_string()))
+    .collect();
     bragnan_notify::notify(
         &mut tx,
         New {
@@ -518,7 +533,8 @@ mod tests {
     }
 
     fn one(message: usize, quote: &str, text: &str) -> String {
-        json!({ "found": [{ "message": message, "quote": quote, "text": text, "layer": "profile" }] }).to_string()
+        json!({ "found": [{ "message": message, "quote": quote, "text": text, "layer": "profile" }] })
+            .to_string()
     }
 
     #[test]
@@ -529,7 +545,10 @@ mod tests {
         ];
         let good = found(&one(1, "moved to Lyon last month", "Lives in Lyon"), &of);
         assert_eq!(good.len(), 1);
-        assert_eq!((good[0].message_id, good[0].fact_key.as_deref()), (of[0].id, None));
+        assert_eq!(
+            (good[0].message_id, good[0].fact_key.as_deref()),
+            (of[0].id, None)
+        );
         for bad in [
             one(1, "I moved to Paris", "Lives in Paris"),
             one(2, "moved to Lyon last month", "Lives in Lyon"),
@@ -543,6 +562,18 @@ mod tests {
         }
         let dated = one(1, "moved to Lyon last month", "Moved to Lyon before 2026-12-30");
         assert_eq!(found(&dated, &of).len(), 1, "the day it was written is known");
+        let worked_out = one(1, "moved to Lyon last month", "Moved to Lyon around 2026-11-30.");
+        assert_eq!(found(&worked_out, &of).len(), 1, "from last month");
+        for bad in [
+            "Moved to Lyon in 1912-12-30",
+            "Moved to Lyon on the 30",
+            "Born on 2026/12",
+        ] {
+            assert!(
+                found(&one(1, "moved to Lyon last month", bad), &of).is_empty(),
+                "{bad}"
+            );
+        }
     }
 
     #[test]

@@ -161,6 +161,12 @@ impl World {
         )
         .await
         .unwrap();
+        // It ended: a person has only so many requests at once.
+        sqlx::query("UPDATE runs SET status = 'succeeded', finished_at = now() WHERE id = $1")
+            .bind(run.id)
+            .execute(self.db.system())
+            .await
+            .unwrap();
         sqlx::query_scalar(
             "UPDATE messages SET created_at = now() - interval '1 hour'
              WHERE id = (SELECT input_message_id FROM runs WHERE id = $1) RETURNING conversation_id",
@@ -295,7 +301,10 @@ async fn what_was_missed_is_kept_with_the_words_it_was_said_in_and_can_be_taken_
     assert_eq!(w.model.light.lock().unwrap().len(), 1);
 
     let mut tx = w.db.scoped(w.bob).await.unwrap();
-    assert!(finds::undo(&mut tx, kept.id).await.is_err(), "not somebody else's");
+    assert!(
+        finds::undo(&mut tx, kept.id).await.is_err(),
+        "not somebody else's"
+    );
     drop(tx);
     let mut tx = w.db.scoped(w.ada).await.unwrap();
     finds::undo(&mut tx, kept.id).await.unwrap();
@@ -315,17 +324,26 @@ async fn what_is_most_private_and_what_the_person_wants_to_see_first_waits_for_t
     let w = World::new().await;
     w.models("main", None).await;
     w.wrote("I am allergic to nuts, a recipe please").await;
-    w.says(json!([{ "message": 1, "quote": "allergic to nuts", "text": "Ada is allergic to nuts",
-                    "layer": "profile", "sensitivity": "sensitive" }]));
+    w.says(
+        json!([{ "message": 1, "quote": "allergic to nuts", "text": "Ada is allergic to nuts",
+                    "layer": "profile", "sensitivity": "sensitive" }]),
+    );
     assert_eq!(w.reread(20).await, Night { kept: 0, asked: 1 });
-    assert_eq!(w.model.main.load(Ordering::SeqCst), 1, "without a light model, the main one reads");
+    assert_eq!(
+        w.model.main.load(Ordering::SeqCst),
+        1,
+        "without a light model, the main one reads"
+    );
     assert!(w.memories().await.is_empty(), "nothing before the answer");
     let find = w.list(w.ada).await[0].id;
     let mut tx = w.db.scoped(w.ada).await.unwrap();
     finds::accept(&mut tx, w.ada, find, Some("Allergic to all nuts"))
         .await
         .unwrap();
-    assert!(finds::accept(&mut tx, w.ada, find, None).await.is_err(), "answered once");
+    assert!(
+        finds::accept(&mut tx, w.ada, find, None).await.is_err(),
+        "answered once"
+    );
     tx.commit().await.unwrap();
     assert_eq!(w.memories().await, ["Allergic to all nuts"]);
 
@@ -342,7 +360,11 @@ async fn what_is_most_private_and_what_the_person_wants_to_see_first_waits_for_t
     finds::refuse(&mut tx, find).await.unwrap();
     tx.commit().await.unwrap();
     w.wrote("I moved to Lyon, really").await;
-    assert_eq!(w.reread(20).await, Night::default(), "what was refused is not asked again");
+    assert_eq!(
+        w.reread(20).await,
+        Night::default(),
+        "what was refused is not asked again"
+    );
 }
 
 #[tokio::test]
@@ -377,7 +399,11 @@ async fn what_is_private_is_never_read_nor_what_was_written_while_it_was_off() {
     })
     .await;
     assert_eq!(w.reread(20).await, Night::default());
-    assert_eq!(w.model.main.load(Ordering::SeqCst), 0, "nothing was sent to a model");
+    assert_eq!(
+        w.model.main.load(Ordering::SeqCst),
+        0,
+        "nothing was sent to a model"
+    );
 }
 
 /// ADR-0127: it foresees what could go on without end.
@@ -395,15 +421,9 @@ async fn a_model_that_always_fails_is_asked_once_a_night() {
     };
     let now = OffsetDateTime::now_utc();
     assert_eq!(finds::due(w.db.system(), now).await.unwrap().len(), 2);
-    memory_night::night(
-        &w.db,
-        &w.learner(),
-        w.ada,
-        allowed,
-        &CancellationToken::new(),
-    )
-    .await
-    .unwrap();
+    memory_night::night(&w.db, &w.learner(), w.ada, allowed, &CancellationToken::new())
+        .await
+        .unwrap();
     assert_eq!(w.model.down.load(Ordering::SeqCst), 1);
     let due = finds::due(w.db.system(), now).await.unwrap();
     assert!(

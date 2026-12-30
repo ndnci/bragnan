@@ -1,3 +1,4 @@
+// Words of a test in French. cspell:ignore déménagé mois peux trouver médecin
 //! What was found while the conversations of the day were read again at night (ADR-0256). Which messages are read, and what
 //! becomes of a find, is here; reading them takes a model, and is done by `bragnan_agent::memory_night`.
 //!
@@ -448,7 +449,10 @@ mod tests {
         let text = "Au fait, j’ai déménagé à  Lyon le mois dernier.\nTu peux me trouver un médecin ?";
         assert!(says(text, "j'ai déménagé à Lyon"));
         assert!(says(text, "J’AI DÉMÉNAGÉ"));
-        assert!(says(text, "le mois dernier. Tu peux"), "a line that ends is a space");
+        assert!(
+            says(text, "le mois dernier. Tu peux"),
+            "a line that ends is a space"
+        );
         assert!(!says(text, "j'ai déménagé à Paris"));
         assert!(!says(text, "déménagé Lyon"), "no word is left out");
         assert!(!says(text, " "), "no words at all");

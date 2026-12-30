@@ -7079,6 +7079,56 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/memory/finds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMemoryFinds"];
+        put?: never;
+        /** Reads now what was written since the last time: once a minute at most. */
+        post: operations["readDayAgain"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/finds/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["answerMemoryFind"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/finds/{id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Takes back what was kept. */
+        post: operations["undoMemoryFind"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/memory/folders": {
         parameters: {
             query?: never;
@@ -12712,6 +12762,11 @@ export interface components {
              */
             run_id: string;
             title: string;
+        };
+        AnswerMemoryFind: {
+            accept: boolean;
+            /** @description What is remembered, as the person changed it. */
+            content?: string | null;
         };
         AnswerMemoryTidying: {
             accept: boolean;
@@ -18856,6 +18911,44 @@ export interface components {
              */
             removed: number;
         };
+        /** @description Something found in what a person wrote. */
+        MemoryFind: {
+            by_itself: boolean;
+            /** @description What is remembered, or would be. */
+            content: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            /** @description What it took the place of, when it says something new about the same thing. */
+            instead_of?: string | null;
+            /** @description `profile`, `episodic` or `semantic`. */
+            layer: string;
+            /**
+             * Format: uuid
+             * @description The memory it became.
+             */
+            memory_id?: string | null;
+            /** @description The person's own words it was read in. */
+            quote: string;
+            /**
+             * Format: date-time
+             * @description When the person wrote it.
+             */
+            said_at: string;
+            /** @description `normal`, `personal` or `sensitive`. */
+            sensitivity: string;
+            /** @description `proposed` or `kept`. */
+            status: string;
+        };
+        MemoryFinds: {
+            /** @description What waits for an answer first, then what was kept in the last 30 days. */
+            finds: components["schemas"]["MemoryFind"][];
+            /** @description A reading asked from here is under way. */
+            looking: boolean;
+            /** @description The day is read again at night: the instance allows it, and the person did not turn it off. */
+            on: boolean;
+        };
         MemoryFolder: {
             /** Format: uuid */
             context_id?: string | null;
@@ -20577,8 +20670,20 @@ export interface components {
              *     does), `propose` or `off`.
              */
             learning: string;
+            /**
+             * Format: int32
+             * @description The most the memory spends by itself in a day, in hundredths of the currency; 0: as the instance.
+             */
+            memory_daily: number;
+            /**
+             * @description What the assistant does with what it finds when it reads the day again at night (ADR-0256): `apply`, `propose` or
+             *     `off`.
+             */
+            memory_reread: string;
             /** @description What the assistant does when it tidies their memory (ADR-0191): `propose`, `apply` or `off`. */
             memory_tidy: string;
+            /** @description How often it is tidied: `day`, `week` or `month`. */
+            memory_tidy_every: string;
             /**
              * @description Where a weighty action that nobody is asked about is looked at once more (ADR-0195): `free` (where the
              *     assistant acts without asking), `always` or `never`.
@@ -24518,7 +24623,11 @@ export interface components {
             layout_phone?: string | null;
             /** @description `instance`, `propose` or `off`. */
             learning?: string | null;
+            /** Format: int32 */
+            memory_daily?: number | null;
+            memory_reread?: string | null;
             memory_tidy?: string | null;
+            memory_tidy_every?: string | null;
             second_opinion?: string | null;
             sort_files?: boolean | null;
             /** @description `layout`, `on` or `off`. */
@@ -43422,6 +43531,132 @@ export interface operations {
                 };
             };
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMemoryFinds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryFinds"];
+                };
+            };
+        };
+    };
+    readDayAgain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    answerMemoryFind: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerMemoryFind"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    undoMemoryFind: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

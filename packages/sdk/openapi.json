@@ -23407,6 +23407,144 @@
         }
       }
     },
+    "/api/v1/memory/finds": {
+      "get": {
+        "tags": [
+          "memory"
+        ],
+        "operationId": "listMemoryFinds",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryFinds"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Reads now what was written since the last time: once a minute at most.",
+        "operationId": "readDayAgain",
+        "responses": {
+          "202": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/finds/{id}": {
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "operationId": "answerMemoryFind",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerMemoryFind"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/finds/{id}/undo": {
+      "post": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Takes back what was kept.",
+        "operationId": "undoMemoryFind",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/memory/folders": {
       "get": {
         "tags": [
@@ -41919,6 +42057,24 @@
           }
         }
       },
+      "AnswerMemoryFind": {
+        "type": "object",
+        "required": [
+          "accept"
+        ],
+        "properties": {
+          "accept": {
+            "type": "boolean"
+          },
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What is remembered, as the person changed it."
+          }
+        }
+      },
       "AnswerMemoryTidying": {
         "type": "object",
         "required": [
@@ -59548,6 +59704,99 @@
           }
         }
       },
+      "MemoryFind": {
+        "type": "object",
+        "description": "Something found in what a person wrote.",
+        "required": [
+          "id",
+          "content",
+          "quote",
+          "layer",
+          "sensitivity",
+          "status",
+          "by_itself",
+          "said_at",
+          "created_at"
+        ],
+        "properties": {
+          "by_itself": {
+            "type": "boolean"
+          },
+          "content": {
+            "type": "string",
+            "description": "What is remembered, or would be."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "instead_of": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What it took the place of, when it says something new about the same thing."
+          },
+          "layer": {
+            "type": "string",
+            "description": "`profile`, `episodic` or `semantic`."
+          },
+          "memory_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The memory it became."
+          },
+          "quote": {
+            "type": "string",
+            "description": "The person's own words it was read in."
+          },
+          "said_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the person wrote it."
+          },
+          "sensitivity": {
+            "type": "string",
+            "description": "`normal`, `personal` or `sensitive`."
+          },
+          "status": {
+            "type": "string",
+            "description": "`proposed` or `kept`."
+          }
+        }
+      },
+      "MemoryFinds": {
+        "type": "object",
+        "required": [
+          "finds",
+          "on",
+          "looking"
+        ],
+        "properties": {
+          "finds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemoryFind"
+            },
+            "description": "What waits for an answer first, then what was kept in the last 30 days."
+          },
+          "looking": {
+            "type": "boolean",
+            "description": "A reading asked from here is under way."
+          },
+          "on": {
+            "type": "boolean",
+            "description": "The day is read again at night: the instance allows it, and the person did not turn it off."
+          }
+        }
+      },
       "MemoryFolder": {
         "type": "object",
         "required": [
@@ -64467,6 +64716,9 @@
           "automation_care",
           "sort_files",
           "memory_tidy",
+          "memory_tidy_every",
+          "memory_reread",
+          "memory_daily",
           "second_opinion",
           "advice",
           "hide_personal",
@@ -64585,9 +64837,22 @@
             "type": "string",
             "description": "What the assistant does with what it learns from their requests: `instance` (as the instance\ndoes), `propose` or `off`."
           },
+          "memory_daily": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The most the memory spends by itself in a day, in hundredths of the currency; 0: as the instance."
+          },
+          "memory_reread": {
+            "type": "string",
+            "description": "What the assistant does with what it finds when it reads the day again at night (ADR-0256): `apply`, `propose` or\n`off`."
+          },
           "memory_tidy": {
             "type": "string",
             "description": "What the assistant does when it tidies their memory (ADR-0191): `propose`, `apply` or `off`."
+          },
+          "memory_tidy_every": {
+            "type": "string",
+            "description": "How often it is tidied: `day`, `week` or `month`."
           },
           "second_opinion": {
             "type": "string",
@@ -76186,7 +76451,26 @@
             ],
             "description": "`instance`, `propose` or `off`."
           },
+          "memory_daily": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "memory_reread": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "memory_tidy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "memory_tidy_every": {
             "type": [
               "string",
               "null"

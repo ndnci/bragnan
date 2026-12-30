@@ -3114,6 +3114,28 @@
       "keep": "“{name}” klasörünü güncel tut",
       "added": "Belgeleri birkaç dakika içinde bellekte olacak."
     },
+    "found": {
+      "title": "Sohbetlerinizde bulundu",
+      "intro": "Gün içinde kendiniz hakkında söyledikleriniz ve Bragnan'ın not etmedikleri. Bekleyeni yanıtlayın.",
+      "introKept": "Bragnan gününüzü yeniden okuduğunda not ettikleri. {$foundUndoDays} gün boyunca geri alabilirsiniz.",
+      "look": "Şimdi okuyun",
+      "looking": "Bragnan yazdıklarınızı yeniden okuyor. Bu bir dakika sürer.",
+      "nothing": "Yeni bir şey bulunamadı. Gününüz bu gece yeniden okunacak.",
+      "wrote": "{date} tarihinde şunu yazdınız: “{quote}”",
+      "insteadOf": "Bunun yerine: {before}",
+      "asRemembered": "Hatırlanan",
+      "waits": "Sizi bekliyor",
+      "waitsInfo": "Siz söylemeden hiçbir şey hatırlanmaz.",
+      "kept": "Hatırlandı",
+      "keptByItself": "Bragnan tarafından hatırlandı",
+      "keptInfo": "Anılarınız arasında ve orada değiştirebilirsiniz.",
+      "keep": "Hatırlayın",
+      "drop": "Hatırlamayın",
+      "undo": "Geri alın",
+      "saved": "Hatırlandı.",
+      "dropped": "Hatırlanmadı.",
+      "undone": "Artık hatırlanmıyor."
+    },
     "tidy": {
       "title": "Düzenleyin",
       "intro": "Bragnan sizinle ilgili hatırladıklarına baktı. Siz cevap verene kadar hiçbir şey değişmez.",
@@ -3138,6 +3160,22 @@
       "undo": "Ayırın",
       "undone": "Her anı eski haline döndü."
     },
+    "reread": {
+      "title": "Gününüzü yeniden okuma",
+      "about": "Geceleyin Bragnan, gün içinde ona yazdıklarınızı kaçırdıkları için yeniden okur: bir taşınma, yeni bir iş, bir tat, önemli bir tarih. Özel sohbetler asla okunmaz. Bunu belleğinizin en üstünde bulursunuz.",
+      "label": "Buldukları",
+      "value_apply": "Hatırlayın",
+      "value_propose": "Bana sorun",
+      "value_off": "Bir daha okumayın",
+      "hint_apply": "Anılarınıza katılır ve size söylenir. {$foundUndoDays} gün boyunca geri alabilirsiniz. Sağlığınız gibi en özel şeyler yine de size sorar.",
+      "hint_propose": "Her biri için yanıt verirsiniz ve önce sözcükleri değiştirebilirsiniz.",
+      "hint_off": "Yalnızca bir sohbet sırasında not edilenler hatırlanır.",
+      "daily": "Bir günde harcayabileceği en fazla",
+      "dailyHint": "Gününüzü yeniden okumak ve geceleyin belleğinizi düzenlemek için. Varsa hafif modeli kullanır.",
+      "daily_instance": "Bu örneğin izin verdiği kadar",
+      "daily_instanceHint": "Bir yönetici bu miktarı seçti ve sizinki asla bunun üzerinde olamaz.",
+      "daily_amount": "Günde {amount}"
+    },
     "tidySetting": {
       "title": "Belleğinizi düzenleme",
       "about": "Haftada bir, Bragnan sizinle ilgili hatırladıklarına bakar: iki kez aynı şeyi söyleyenler, kendisiyle çelişenler, bitmiş olanlar. Bunu belleğinizin en üstünde bulursunuz. Siz olmadan hiçbir şey asla unutulmaz.",
@@ -3148,6 +3186,10 @@
       "hint_propose": "Her öneriyi yanıtlarsınız ve önce metni değiştirebilirsiniz.",
       "hint_apply": "Bragnan yapar ve size söyler. {$tidyUndoDays} gün boyunca onları ayırabilirsiniz. Bir belgeden gelenler yine size sorar.",
       "hint_off": "Belleğinize bakılmaz.",
+      "every": "Ne sıklıkla",
+      "every_day": "Her gece",
+      "every_week": "Haftada bir",
+      "every_month": "Ayda bir",
       "open": "Belleğimi gör"
     },
     "notes": {
@@ -5747,7 +5789,8 @@
       "teaching": "Örnek yazma",
       "task": "Bragnan'a bırakılan görev",
       "goal": "Bir hedefin turu",
-      "reading": "Bir belge okuma"
+      "reading": "Bir belge okuma",
+      "memory": "Günü yeniden okuma, belleği düzenleme"
     },
     "steps": "{count, plural, one {# adım} other {# adım}}",
     "helpers": "{count, plural, one {# yardımcı} other {# yardımcı}}",
@@ -13906,6 +13949,10 @@
         "value_propose": "Öner: ekranda ne varsa onunla kalır ve diğer konu önerilir",
         "value_off": "Kapalı: ekranda ne varsa onunla kalır"
       },
+      "memory_by_itself": {
+        "name": "Anıların kendi başına harcadığı",
+        "about": "Her kişinin belleğinin bir günde, geceleyin, gününü yeniden okumak ve düzenlenmek için harcayabileceği en fazla miktar. Bu örneğin para biriminin yüzde biri cinsinden: 20, 0,20'dir. Herkes Bragnan'ım, Asistan bölümünde daha azını seçebilir. Fiyatı bilinmeyen bir model hiç sayılmaz."
+      },
       "private_hours": {
         "name": "Özel sohbetler",
         "about": "Özel bir sohbetin, son mesajından sonra tamamen silinene kadar ne kadar süre kaldığı. Kullanıcılar, gönder düğmesinin yanındaki menüden bir tane başlatabilir ve daha erken silebilir.",
@@ -14227,6 +14274,12 @@
         "about": "Bellekte, her kişi çevrimiçi depolamalarından klasörler seçebilir. Belgeleri o kişinin belleğine okunur, değiştiklerinde tekrar okunur ve klasörden ayrıldıklarında unutulur. Birisi bir klasör seçene kadar hiçbir şey okunmaz.",
         "value_on": "Açık: kişiler çevrimiçi depolamalarından klasörler seçebilir",
         "value_off": "Kapalı: hiçbir klasöre bakılmaz ve okunanlar kalır"
+      },
+      "feature_memory_reread": {
+        "name": "Günü yeniden okuma",
+        "about": "Geceleyin Bragnan, her kişinin gün içinde ona yazdıklarını yeniden okur ve kaçırdıklarını hatırlar. Her kişi bulunanları görür, geri alır, önce kendisine sorulmasını ister ya da bunu kapatır. Özel sohbetler asla okunmaz. Harcama limitlerine sayılan, hafif modele ya da ana modele birkaç kısa istek.",
+        "value_on": "Açık: her kişinin yazdıkları geceleyin yeniden okunur",
+        "value_off": "Kapalı: hiçbir şey yeniden okunmaz"
       },
       "feature_memory_tidy": {
         "name": "Belleği düzenleme",
@@ -15451,7 +15504,8 @@
       "memory_ingest": "Bellek için bir dosyayı okuma",
       "memory_install_model": "Bellek arama modelini yükleme",
       "memory_sweep": "Belleği düzenleme",
-      "memory_tidy": "Kimin belleğine bakılacağını bulma",
+      "memory_night": "Kimin belleğinin yeniden okunacağını bulma",
+      "memory_night_one": "Bir anının gecesi",
       "memory_tidy_one": "Bir belleğe bakma",
       "models_refresh": "Hizmetlerinizin hangi modelleri sunduğunu tekrar okuma",
       "notify_deliver": "Bildirim gönderme",
@@ -16432,6 +16486,12 @@
       "again": "Bragnan bu görevi baştan başlatır. Yeni bir istek gibi ücretlendirilir.",
       "notNow": "Bragnan bu göreve başlamaz. Daha sonra Bragnan'a bırakabilirsiniz.",
       "stop": "Bragnan bu görev üzerinde çalışmayı durdurur. Görev listenizde kalır."
+    },
+    "found": {
+      "look": "Bu geceyi beklemeden, son seferden bu yana yazdıklarınızı okur. Modelinize tek bir kısa istek.",
+      "keep": "Yukarıdaki sözcüklerle anılarınıza katılır. {$foundUndoDays} gün boyunca geri alabilirsiniz.",
+      "drop": "Hatırlanmaz ve size bir daha sorulmaz.",
+      "undo": "Bragnan bunu unutur ve bir daha öğrenmez. Başka bir anının yerini almışsa, o anı geri gelir."
     },
     "tidy": {
       "look": "Aynı şeyi söyleyen veya süresi dolmuş anıları arar ve ne yapılacağını önerir. Siz yanıtlayana kadar hiçbir şey değişmez.",

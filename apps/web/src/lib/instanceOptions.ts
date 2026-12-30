@@ -149,7 +149,7 @@ export const OPTION_CARDS = {
     "private_hours",
     "private_listed",
     "learning",
-    "memory_daily",
+    "memory_by_itself",
   ],
   requests: ["request_limits", "research", "go_on_alone", "compaction", "thinking"],
 } as const;

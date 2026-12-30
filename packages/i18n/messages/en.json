@@ -13949,7 +13949,7 @@
         "value_propose": "Propose: it stays with what is on screen, and the other topic is proposed",
         "value_off": "Off: it stays with what is on screen"
       },
-      "memory_daily": {
+      "memory_by_itself": {
         "name": "What memories spend by themselves",
         "about": "The most the memory of each person may spend in a day, at night, to read their day again and to be tidied. In hundredths of the currency of this instance: 20 is 0.20. Everyone can choose less in My Bragnan, Assistant. A model without a known price counts for nothing."
       },

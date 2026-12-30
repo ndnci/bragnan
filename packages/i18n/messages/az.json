@@ -3114,6 +3114,28 @@
       "keep": "“{name}” qovluğunu güncəlləşdirin",
       "added": "Onun sənədləri bir neçə dəqiqə ərzində yaddaşda olacaq."
     },
+    "found": {
+      "title": "Söhbətlərinizdə tapıldı",
+      "intro": "Gün ərzində özünüz haqqında dedikləriniz və Bragnanın qeyd etmədikləri. Gözləyənə cavab verin.",
+      "introKept": "Bragnan gününüzü yenidən oxuyanda qeyd etdikləri. {$foundUndoDays} gün ərzində geri ala bilərsiniz.",
+      "look": "İndi oxu",
+      "looking": "Bragnan yazdıqlarınızı yenidən oxuyur. Bu bir dəqiqə çəkir.",
+      "nothing": "Yeni heç nə tapılmadı. Gününüz bu gecə yenidən oxunacaq.",
+      "wrote": "{date} tarixində yazdınız: “{quote}”",
+      "insteadOf": "Əvəzinə: {before}",
+      "asRemembered": "Yadda saxlanılan",
+      "waits": "Sizi gözləyir",
+      "waitsInfo": "Siz deməyincə heç nə yadda saxlanılmır.",
+      "kept": "Yadda saxlanıldı",
+      "keptByItself": "Bragnan tərəfindən yadda saxlanıldı",
+      "keptInfo": "Bu, xatirələriniz arasındadır və orada dəyişdirə bilərsiniz.",
+      "keep": "Yadda saxla",
+      "drop": "Yadda saxlama",
+      "undo": "Geri al",
+      "saved": "Yadda saxlanıldı.",
+      "dropped": "Yadda saxlanılmadı.",
+      "undone": "Artıq yadda saxlanılmır."
+    },
     "tidy": {
       "title": "Təmizlə",
       "intro": "Bragnan sizin haqqınızda xatırladıqlarına nəzər saldı. Cavab verməyincə heç nə dəyişmir.",
@@ -3138,6 +3160,22 @@
       "undo": "Ayır",
       "undone": "Hər xatirə əvvəlki vəziyyətinə qayıtdı."
     },
+    "reread": {
+      "title": "Gününüzü yenidən oxumaq",
+      "about": "Gecələr Bragnan gün ərzində ona yazdıqlarınızı, qaçırdıqlarını tapmaq üçün yenidən oxuyur: köçmə, yeni iş, bir dad, önəmli bir tarix. Şəxsi söhbətlər heç vaxt oxunmur. Bunu xatirələrinizin yuxarısında tapırsınız.",
+      "label": "Tapdıqları",
+      "value_apply": "Yadda saxlayın",
+      "value_propose": "Məndən soruşun",
+      "value_off": "Heç vaxt yenidən oxumayın",
+      "hint_apply": "Xatirələrinizə qoşulur və sizə deyilir. {$foundUndoDays} gün ərzində geri ala bilərsiniz. Ən şəxsi olanlar, məsələn sağlamlığınız, yenə də sizdən soruşur.",
+      "hint_propose": "Hər biri üçün siz cavab verirsiniz və əvvəlcə sözləri dəyişə bilərsiniz.",
+      "hint_off": "Yalnız söhbət zamanı qeyd edilənlər yadda saxlanılır.",
+      "daily": "Bir gündə ən çox xərclədiyi",
+      "dailyHint": "Gününüzü yenidən oxumaq və gecələr xatirənizi səliqəyə salmaq üçün. Yüngül model olduqda ondan istifadə edir.",
+      "daily_instance": "Bu instansiyanın icazə verdiyi qədər",
+      "daily_instanceHint": "Bu məbləği administrator seçib və sizinki heç vaxt ondan yuxarı olmur.",
+      "daily_amount": "Gündə {amount}"
+    },
     "tidySetting": {
       "title": "Yaddaşınızı səliqəyə salmaq",
       "about": "Həftədə bir dəfə Bragnan sizin haqqınızda xatırladıqlarına nəzər salır: nə iki dəfə eyni şeyi deyir, nə özü ilə ziddiyyət təşkil edir, nə keçmişdə qalıb. Bunu yaddaşınızın yuxarısında tapa bilərsiniz. Siz olmadan heç nə unudulmur.",
@@ -3148,6 +3186,10 @@
       "hint_propose": "Hər təklifə cavab verirsiniz və əvvəlcə mətni dəyişə bilərsiniz.",
       "hint_apply": "Bragnan bunu edir və sizə deyir. Onları {$tidyUndoDays} gün ərzində ayıra bilərsiniz. Sənəddən gələnlər hələ də sizdən soruşur.",
       "hint_off": "Yaddaşınıza baxılmır.",
+      "every": "Nə qədər tez-tez",
+      "every_day": "Hər gecə",
+      "every_week": "Həftədə bir dəfə",
+      "every_month": "Ayda bir dəfə",
       "open": "Yaddaşıma bax"
     },
     "notes": {
@@ -5747,7 +5789,8 @@
       "teaching": "Nümunələr yazılır",
       "task": "Bragnana buraxılmış tapşırıq",
       "goal": "Məqsədin dönüşü",
-      "reading": "Sənədin oxunması"
+      "reading": "Sənədin oxunması",
+      "memory": "Günü yenidən oxumaq, xatirəni səliqəyə salmaq"
     },
     "steps": "{count, plural, one {# addım} other {# addım}}",
     "helpers": "{count, plural, one {# köməkçi} other {# köməkçi}}",
@@ -13906,6 +13949,10 @@
         "value_propose": "Təklif: o, ekranda olanla qalır və digər mövzu təklif edilir",
         "value_off": "Söndür: o, ekranda olanla qalır"
       },
+      "memory_by_itself": {
+        "name": "Xatirələrin özləri üçün xərclədikləri",
+        "about": "Hər bir şəxsin xatirəsinin gecələr gününü yenidən oxumaq və səliqəyə salınmaq üçün bir gündə xərcləyə biləcəyi ən çox məbləğ. Bu instansiyanın valyutasının yüzdə birləri ilə: 20, 0.20 deməkdir. Hər kəs Mənim Bragnan, Köməkçi bölməsində daha azını seçə bilər. Qiyməti məlum olmayan model heç nə sayılmır."
+      },
       "private_hours": {
         "name": "Şəxsi söhbətlər",
         "about": "Şəxsi söhbətin son mesajından sonra tam silinməzdən əvvəl nə qədər qaldığı. İnsanlar göndər düyməsinin yanındakı menyudan birini başlaya bilər və daha tez silə bilər.",
@@ -14227,6 +14274,12 @@
         "about": "Yaddaşda hər bir şəxs öz disklərinin qovluqlarını seçə bilər. Onların sənədləri həmin şəxsin yaddaşına oxunur, sonra dəyişdikdə yenidən oxunur və qovluqdan çıxdıqda unudulur. Kimsə qovluq seçənə qədər heç nə oxunmur.",
         "value_on": "Aktiv: insanlar öz disklərinin qovluqlarını seçə bilərlər",
         "value_off": "Deaktiv: heç bir qovluğa baxılmır və oxunanlar qalır"
+      },
+      "feature_memory_reread": {
+        "name": "Günü yenidən oxumaq",
+        "about": "Gecələr Bragnan hər bir şəxsin gün ərzində ona yazdıqlarını yenidən oxuyur və buraxdıqlarını yadda saxlayır. Hər bir şəxs tapılanı görür, geri alır, əvvəlcə soruşulmasını xahiş edir və ya bunu söndürür. Şəxsi söhbətlər heç vaxt oxunmur. Yüngül modelə və ya əsas modelə bir neçə qısa sorğu, xərcləmə limitlərində sayılır.",
+        "value_on": "Aktiv: hər bir şəxsin yazdıqları gecələr yenidən oxunur",
+        "value_off": "Deaktiv: heç nə yenidən oxunmur"
       },
       "feature_memory_tidy": {
         "name": "Yaddaşın səliqəyə salınması",
@@ -15451,7 +15504,8 @@
       "memory_ingest": "Yaddaş üçün faylın oxunması",
       "memory_install_model": "Yaddaş axtarış modelinin quraşdırılması",
       "memory_sweep": "Yaddaşın təmizlənməsi",
-      "memory_tidy": "Kimin yaddaşına baxılacağını tapmaq",
+      "memory_night": "Kimin xatirəsinin yenidən oxunacağını tapmaq",
+      "memory_night_one": "Bir xatirənin gecəsi",
       "memory_tidy_one": "Yaddaşa nəzər salmaq",
       "models_refresh": "Xidmətlərinizin hansı modelləri təklif etdiyinin yenidən oxunması",
       "notify_deliver": "Bildirişlərin göndərilməsi",
@@ -16432,6 +16486,12 @@
       "again": "Bragnan bu tapşırığa yenidən başlayır. Bu, yeni bir sorğu kimi ödənişlidir.",
       "notNow": "Bragnan bu tapşırığa başlamır. Onu sonra Bragnana buraxa bilərsiniz.",
       "stop": "Bragnan bu tapşırıq üzərində işləməyi dayandırır. Tapşırıq siyahınızda qalır."
+    },
+    "found": {
+      "look": "Son dəfədən bəri yazdıqlarınızı bu gecəni gözləmədən oxuyur. Modelinizə bir qısa sorğudur.",
+      "keep": "Yuxarıdakı sözlərlə xatirələrinizə qoşulur. {$foundUndoDays} gün ərzində geri ala bilərsiniz.",
+      "drop": "Yadda saxlanılmır və sizdən bir daha soruşulmur.",
+      "undo": "Bragnan bunu unudur və bir daha öyrənmir. Əgər o, başqa bir yaddaşın yerini tutmuşdusa, həmin yaddaş geri qayıdır."
     },
     "tidy": {
       "look": "Eyni şeyi deyən və ya artıq bitmiş yaddaşları axtarır və nə etmək lazım olduğunu təklif edir. Siz cavab verənə qədər heç nə dəyişmir.",
