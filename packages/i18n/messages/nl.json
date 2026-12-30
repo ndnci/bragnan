@@ -2244,7 +2244,10 @@
       "not_of_the_space": "Kies bestanden van deze ruimte: alle leden moeten ze kunnen openen.",
       "not_here": "Een gedeelde ruimte heeft geen eigen model.",
       "sign_in": "Deze dienst wil dat je op zijn eigen pagina inlogt voordat je assistent hem kan gebruiken.",
-      "authorize_url": "Voer het adres van de inlogpagina in (https://)."
+      "authorize_url": "Voer het adres van de inlogpagina in (https://).",
+      "goal_under_way": "Voor dit gesprek loopt al een doel.",
+      "goal_private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
+      "goals_full": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -3733,6 +3736,11 @@
       "action": "Controleren en corrigeren",
       "about": "Bragnan loopt het punt voor punt na. Langzamer, en het kost iets meer.",
       "message": "Loop je antwoord na aan de hand van alles wat ik heb gevraagd, en corrigeer wat niet past."
+    },
+    "goal": {
+      "action": "Doorgaan tot het klaar is",
+      "about": "Bragnan gaat zelfstandig door, beurt na beurt, en laat je weten wanneer het klaar is. Je keurt het doel goed voordat het begint.",
+      "message": "Maak hier een doel van en ga zelfstandig door tot het is bereikt. Zeg waaraan we zien dat het zover is."
     }
   },
   "together": {
@@ -17031,6 +17039,13 @@
       "askNew": "Maakt deze widget leeg voor een ander onderwerp. Het gesprek blijft in je verzoeken.",
       "askOpen": "Toont dit gesprek op het startscherm, met alles wat Bragnan ervoor heeft gedaan."
     }
+  },
+  "asGoal": {
+    "title": "Doel",
+    "hint": "Bragnan gaat zelfstandig door tot het is bereikt, in hoogstens {$goalTurns} beurten. Elke beurt kost evenveel als een verzoek.",
+    "remove": "Maar één keer antwoorden",
+    "private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
+    "role": "Jouw rol staat niet toe dat Bragnan zelfstandig werkt."
   },
   "selfCheck": {
     "title": "Controleren voordat het antwoordt",

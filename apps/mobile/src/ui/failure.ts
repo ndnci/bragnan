@@ -14,6 +14,9 @@ export function useFailure() {
     return blockWays(blocked, false)?.ask ? `${said} ${t("shared.blocks.ask")}` : said;
   };
   return (e: unknown, other = t("common.error")): string => {
+    // A message that cannot be a goal now says why (ADR-0193).
+    const goal = e instanceof ApiError && e.fields.find((f) => f.field === "goal")?.code;
+    if (goal && t.has(`shared.asGoal.refused.${goal}`)) return t(`shared.asGoal.refused.${goal}`);
     const blocked = e instanceof ApiError ? blockedOf(e.blocked) : null;
     if (blocked) return full(blocked);
     return refusedByDemo(e) ? t("shared.demo.refused") : refusedByRole(e) ? t("common.role") : other;

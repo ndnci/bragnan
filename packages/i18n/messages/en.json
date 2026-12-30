@@ -2244,7 +2244,10 @@
       "not_of_the_space": "Choose files of this space: its members must all be able to open them.",
       "not_here": "A shared space has no model of its own.",
       "sign_in": "This service wants you to sign in on its own page before your assistant can use it.",
-      "authorize_url": "Enter the address of the sign-in page (https://)."
+      "authorize_url": "Enter the address of the sign-in page (https://).",
+      "goal_under_way": "This conversation already has a goal under way.",
+      "goal_private": "A private conversation has no goal: nothing of it is kept.",
+      "goals_full": "{$goalsOpen} goals are already under way. Wait for one to end, or give one up."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -3733,6 +3736,11 @@
       "action": "Check and correct it",
       "about": "Bragnan goes over it point by point. Slower, and it costs a little more.",
       "message": "Go over your answer against everything I asked for, and correct what does not fit."
+    },
+    "goal": {
+      "action": "Keep at it until it is done",
+      "about": "Bragnan goes on by itself, turn after turn, and tells you when it is done. You approve the goal before it starts.",
+      "message": "Make this a goal, and keep at it by yourself until it is reached. Say how it will be known that it is."
     }
   },
   "together": {
@@ -17031,6 +17039,13 @@
       "askNew": "Clears this widget for another subject. The conversation stays in your requests.",
       "askOpen": "Shows this conversation on the home screen, with everything Bragnan did for it."
     }
+  },
+  "asGoal": {
+    "title": "Goal",
+    "hint": "Bragnan goes on by itself until it is reached, {$goalTurns} turns at most. Each turn costs like a request.",
+    "remove": "Answer only once",
+    "private": "A private conversation has no goal: nothing of it is kept.",
+    "role": "Your role does not let Bragnan work by itself."
   },
   "selfCheck": {
     "title": "Check before answering",

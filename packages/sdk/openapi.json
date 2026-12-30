@@ -51653,6 +51653,10 @@
             "format": "uuid",
             "description": "An earlier message of the person, by its request, asked again with this text (ADR-0199). It opens another version\nof the conversation: what was said before that message is known, what followed it is not, and the first version\nstays. Its conversation, its topic and its limits are kept, and its files unless others are attached. `409`\nwhile that request is not over."
           },
+          "goal": {
+            "type": "boolean",
+            "description": "The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is\nreached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,\n`contains_secret`. Refused with `feature_off` when an administrator turned goals off."
+          },
           "introduction": {
             "type": "boolean",
             "description": "The first conversation, for a person who does not know where to begin: the assistant asks a few short\nquestions, says what it understood, and saves it once they agree. What follows in the conversation is\npart of it. Without effect on a private request or a deep research."
@@ -69815,7 +69819,7 @@
               "string",
               "null"
             ],
-            "description": "What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate` or `check` under its answer, or `urgent`: their\nwords say that it cannot wait, and it could go before their other requests."
+            "description": "What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate`, `check` or `goal` under its answer, or `urgent`: their\nwords say that it cannot wait, and it could go before their other requests."
           },
           "attachments": {
             "type": [

@@ -2244,7 +2244,10 @@
       "not_of_the_space": "Escolha ficheiros deste espaço: todos os seus membros têm de conseguir abri-los.",
       "not_here": "Um espaço partilhado não tem modelo próprio.",
       "sign_in": "Este serviço pede que inicie sessão na página dele antes de o seu assistente o poder usar.",
-      "authorize_url": "Introduza o endereço da página de início de sessão (https://)."
+      "authorize_url": "Introduza o endereço da página de início de sessão (https://).",
+      "goal_under_way": "Esta conversa já tem uma meta em curso.",
+      "goal_private": "Uma conversa privada não tem meta: nada dela é guardado.",
+      "goals_full": "{$goalsOpen} metas já estão em andamento. Aguarde o término de uma ou desista de uma."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -3733,6 +3736,11 @@
       "action": "Verificar e corrigir",
       "about": "O Bragnan analisa ponto por ponto. Mais lento, e custa um pouco mais.",
       "message": "Reveja a sua resposta em relação a tudo o que pedi e corrija o que não se adequa."
+    },
+    "goal": {
+      "action": "Continuar até ao fim",
+      "about": "O Bragnan continua sozinho, turno após turno, e avisa quando terminar. Aprova a meta antes de começar.",
+      "message": "Faz disto uma meta e continua sozinho até a alcançares. Diz como se saberá que foi alcançada."
     }
   },
   "together": {
@@ -17031,6 +17039,13 @@
       "askNew": "Limpa este widget para outro assunto. A conversa permanece em suas solicitações.",
       "askOpen": "Mostra esta conversa na tela inicial, com tudo o que o Bragnan fez por ela."
     }
+  },
+  "asGoal": {
+    "title": "Meta",
+    "hint": "O Bragnan continua sozinho até a alcançar, em {$goalTurns} turnos no máximo. Cada turno custa o mesmo que um pedido.",
+    "remove": "Responder só uma vez",
+    "private": "Uma conversa privada não tem meta: nada dela é guardado.",
+    "role": "O seu papel não permite que o Bragnan trabalhe sozinho."
   },
   "selfCheck": {
     "title": "Verificar antes de responder",

@@ -2244,7 +2244,10 @@
       "not_of_the_space": "Bu məkanın fayllarını seçin: onun bütün üzvləri onları aça bilməlidirlər.",
       "not_here": "Paylaşılan məkanın öz modeli yoxdur.",
       "sign_in": "Bu xidmət köməkçiniz ondan istifadə etməzdən əvvəl öz səhifəsində daxil olmağınızı istəyir.",
-      "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://)."
+      "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://).",
+      "goal_under_way": "Bu söhbətin artıq davam edən məqsədi var.",
+      "goal_private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
+      "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -3733,6 +3736,11 @@
       "action": "Yoxla və düzəlt",
       "about": "Bragnan bunu bənd-bənd nəzərdən keçirir. Daha yavaşdır və bir az da baha başa gəlir.",
       "message": "Cavabınızı soruşduğum hər şeylə müqayisə edin və uyğun gəlməyəni düzəldin."
+    },
+    "goal": {
+      "action": "Bitənə qədər davam et",
+      "about": "Bragnan növbə-növbə öz-özünə davam edir və bitəndə sizə xəbər verir. Məqsədi başlamazdan əvvəl təsdiqləyirsiniz.",
+      "message": "Bunu məqsəd et və ona çatana qədər öz-özünə davam et. Çatdığının necə bilinəcəyini de."
     }
   },
   "together": {
@@ -17031,6 +17039,13 @@
       "askNew": "Bu vidceti başqa mövzu üçün təmizləyir. Söhbət sorğularınızda qalır.",
       "askOpen": "Bu söhbəti əsas ekranda göstərir, Bragnanın onun üçün etdiyi hər şeylə birlikdə."
     }
+  },
+  "asGoal": {
+    "title": "Məqsəd",
+    "hint": "Bragnan məqsədə çatana qədər öz-özünə davam edir, ən çoxu {$goalTurns} növbə. Hər növbə bir sorğu qədər başa gəlir.",
+    "remove": "Yalnız bir dəfə cavab ver",
+    "private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
+    "role": "Rolunuz Bragnanın öz-özünə işləməsinə imkan vermir."
   },
   "selfCheck": {
     "title": "Cavab verməzdən əvvəl yoxlayın",

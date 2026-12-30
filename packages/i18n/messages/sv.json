@@ -2244,7 +2244,10 @@
       "not_of_the_space": "Välj filer från detta utrymme: alla dess medlemmar måste kunna öppna dem.",
       "not_here": "Ett delat utrymme har ingen egen modell.",
       "sign_in": "Den här tjänsten vill att du loggar in på dess egen sida innan din assistent kan använda den.",
-      "authorize_url": "Ange adressen till inloggningssidan (https://)."
+      "authorize_url": "Ange adressen till inloggningssidan (https://).",
+      "goal_under_way": "Den här konversationen har redan ett mål på gång.",
+      "goal_private": "En privat konversation har inget mål: inget av den sparas.",
+      "goals_full": "{$goalsOpen} mål pågår redan. Vänta på att ett avslutas, eller ge upp ett."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -3733,6 +3736,11 @@
       "action": "Kontrollera och rätta det",
       "about": "Bragnan går igenom det punkt för punkt. Långsammare, och det kostar lite mer.",
       "message": "Gå igenom ditt svar mot allt jag bad om, och rätta det som inte stämmer."
+    },
+    "goal": {
+      "action": "Fortsätt tills det är klart",
+      "about": "Bragnan fortsätter själv, omgång efter omgång, och säger till när det är klart. Du godkänner målet innan det börjar.",
+      "message": "Gör det här till ett mål och fortsätt själv tills det är uppnått. Säg hur man ser att det är uppnått."
     }
   },
   "together": {
@@ -17031,6 +17039,13 @@
       "askNew": "Rensar den här widgeten för ett annat ämne. Konversationen finns kvar i dina förfrågningar.",
       "askOpen": "Visar den här konversationen på startsidan, med allt Bragnan gjorde för den."
     }
+  },
+  "asGoal": {
+    "title": "Mål",
+    "hint": "Bragnan fortsätter själv tills det är uppnått, högst {$goalTurns} omgångar. Varje omgång kostar som en förfrågan.",
+    "remove": "Svara bara en gång",
+    "private": "En privat konversation har inget mål: inget av den sparas.",
+    "role": "Din roll tillåter inte Bragnan att arbeta själv."
   },
   "selfCheck": {
     "title": "Kontrollera innan du svarar",

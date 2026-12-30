@@ -2244,7 +2244,10 @@
       "not_of_the_space": "Velg filer fra dette området: alle medlemmene må kunne åpne dem.",
       "not_here": "Et delt område har ingen egen modell.",
       "sign_in": "Denne tjenesten vil at du logger inn på dens egen side før assistenten din kan bruke den.",
-      "authorize_url": "Skriv inn adressen til innloggingssiden (https://)."
+      "authorize_url": "Skriv inn adressen til innloggingssiden (https://).",
+      "goal_under_way": "Denne samtalen har allerede et mål i gang.",
+      "goal_private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
+      "goals_full": "{$goalsOpen} mål er allerede i gang. Vent til ett er ferdig, eller gi opp ett."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -3733,6 +3736,11 @@
       "action": "Kontroller og rett det",
       "about": "Bragnan går gjennom det punkt for punkt. Tregere, og det koster litt mer.",
       "message": "Gå gjennom svaret ditt mot alt jeg ba om, og rett det som ikke passer."
+    },
+    "goal": {
+      "action": "Fortsett til det er ferdig",
+      "about": "Bragnan fortsetter av seg selv, runde etter runde, og sier fra når det er ferdig. Du godkjenner målet før det begynner.",
+      "message": "Gjør dette til et mål, og fortsett av deg selv til det er nådd. Si hvordan man kan se at det er nådd."
     }
   },
   "together": {
@@ -17031,6 +17039,13 @@
       "askNew": "Tømmer denne widgeten for et annet emne. Samtalen blir liggende i forespørslene dine.",
       "askOpen": "Viser denne samtalen på startskjermen, med alt Bragnan gjorde for den."
     }
+  },
+  "asGoal": {
+    "title": "Mål",
+    "hint": "Bragnan fortsetter av seg selv til det er nådd, høyst {$goalTurns} runder. Hver runde koster som en forespørsel.",
+    "remove": "Svar bare én gang",
+    "private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
+    "role": "Rollen din lar ikke Bragnan jobbe av seg selv."
   },
   "selfCheck": {
     "title": "Kontroller før det svarer",

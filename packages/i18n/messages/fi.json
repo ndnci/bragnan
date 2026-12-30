@@ -2244,7 +2244,10 @@
       "not_of_the_space": "Valitse tämän tilan tiedostoja: kaikkien sen jäsenten on voitava avata ne.",
       "not_here": "Jaetulla tilalla ei ole omaa mallia.",
       "sign_in": "Tämä palvelu vaatii sinua kirjautumaan omalla sivullaan, ennen kuin avustajasi voi käyttää sitä.",
-      "authorize_url": "Anna kirjautumissivun osoite (https://)."
+      "authorize_url": "Anna kirjautumissivun osoite (https://).",
+      "goal_under_way": "Tällä keskustelulla on jo tavoite käynnissä.",
+      "goal_private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
+      "goals_full": "{$goalsOpen} tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -3733,6 +3736,11 @@
       "action": "Tarkista ja korjaa se",
       "about": "Bragnan käy sen läpi kohta kohdalta. Hitaampaa, ja se maksaa hieman enemmän.",
       "message": "Käy vastauksesi läpi kaiken pyytämäni osalta ja korjaa se, mikä ei sovi."
+    },
+    "goal": {
+      "action": "Jatka, kunnes se on valmis",
+      "about": "Bragnan jatkaa itsenäisesti kierros kierrokselta ja ilmoittaa, kun se on valmis. Hyväksyt tavoitteen ennen kuin se alkaa.",
+      "message": "Tee tästä tavoite ja jatka itsenäisesti, kunnes se on saavutettu. Kerro, mistä sen tietää saavutetuksi."
     }
   },
   "together": {
@@ -17031,6 +17039,13 @@
       "askNew": "Tyhjentää tämän widgetin uutta aihetta varten. Keskustelu jää pyyntöihisi.",
       "askOpen": "Näyttää tämän keskustelun etusivulla, kaiken kanssa, mitä Bragnan teki sen eteen."
     }
+  },
+  "asGoal": {
+    "title": "Tavoite",
+    "hint": "Bragnan jatkaa itsenäisesti, kunnes se on saavutettu, enintään {$goalTurns} kierrosta. Jokainen kierros maksaa saman kuin pyyntö.",
+    "remove": "Vastaa vain kerran",
+    "private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
+    "role": "Roolisi ei salli Bragnanin työskennellä itsenäisesti."
   },
   "selfCheck": {
     "title": "Tarkista ennen vastaamista",

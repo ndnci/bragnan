@@ -7,6 +7,7 @@ mod common;
 use bragnan_agent::goals::{self, Goal, MAX_OPEN, NewGoal, State, Stats, TRIES, Verdict};
 use bragnan_agent::learning::Learner;
 use bragnan_agent::memory::Embedders;
+use bragnan_agent::private::Private;
 use bragnan_agent::runs::{self, Outcome, StartRun};
 use bragnan_agent::tools::{Registry, ToolCtx};
 use bragnan_agent::{policy, reliability::Reliability};
@@ -409,6 +410,68 @@ async fn given_in_a_conversation_the_request_is_its_first_turn() {
         list.contains("turn 2 of 50") && list.contains("One row is left."),
         "{list}"
     );
+}
+
+#[tokio::test]
+async fn a_message_can_be_the_goal_and_its_request_the_first_turn() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let ask = |text: String, conversation_id: Option<Uuid>, private: Option<Private>| {
+        let input = StartRun {
+            text,
+            conversation_id,
+            private,
+            goal: Some(goals::Towards::Said),
+            ..Default::default()
+        };
+        runs::start(&db, ada, input)
+    };
+    let why = |e: bragnan_core::Error| (e.kind, e.fields[0].code.clone());
+    let conflict = |code: &str| (ErrorKind::Conflict, code.to_owned());
+
+    let wanted = words("Compare ten bikes", "go_on", "Nine are left.");
+    let run = ask(wanted.clone(), None, None).await.unwrap().0;
+    // The person's own request: what they choose for it holds, as for any other.
+    assert_eq!(run.trigger, "user");
+    let id: Uuid = sqlx::query_scalar("SELECT id FROM goals")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    let g = seen(&db, ada, id).await;
+    assert_eq!(
+        (g.goal.as_str(), g.state, g.turns),
+        (wanted.as_str(), State::Working, 1)
+    );
+    assert_eq!((g.max_turns, last(&g)), (goals::TURNS, run.id));
+
+    let here = Some(run.conversation_id);
+    let again = ask("And ten cars".into(), here, None).await.unwrap_err();
+    assert_eq!(why(again), conflict("goal_under_way"));
+    // Refused, nothing of the message is kept.
+    let runs: i64 = sqlx::query_scalar("SELECT count(*) FROM runs")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(runs, 1);
+    let private = ask("Ten cars".into(), None, Some(Private::Blank))
+        .await
+        .unwrap_err();
+    assert_eq!(why(private), conflict("goal_private"));
+
+    turn_ends(&db, ada, id).await;
+    assert_eq!(begun(&db).await, 1);
+    assert_eq!(seen(&db, ada, id).await.turns, 2);
+
+    // A long message is whole in its conversation; the goal is its beginning.
+    let long = ask("a ".repeat(3000), None, None).await.unwrap().0;
+    let kept: String = sqlx::query_scalar(
+        "SELECT g.goal FROM goals g JOIN goal_turns t ON t.goal_id = g.id WHERE t.run_id = $1",
+    )
+    .bind(long.id)
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    assert!(kept.ends_with('…') && kept.chars().count() <= goals::MAX_WORDS);
 }
 
 #[tokio::test]

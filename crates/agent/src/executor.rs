@@ -358,10 +358,7 @@ async fn load_context(
         }
         _ => None,
     };
-    let towards = match run.trigger == crate::goals::TRIGGER {
-        true => Some(crate::goals::guide(&mut tx, run.id).await?),
-        false => None,
-    };
+    let towards = crate::goals::guide(&mut tx, run.id).await?;
     let in_space = crate::group_space::guide(db, &mut tx, run).await?;
     let automation = crate::about_automation::of_conversation(&mut tx, run.conversation_id).await?;
     let private = run.private.as_deref().and_then(Private::parse);
@@ -590,6 +587,7 @@ async fn open_ways(
         research: !limits.research_by_agent && role.has(Capability::DeepResearch),
         automate: role.has(Capability::Automations),
         check: on.has(self_check::FEATURE),
+        goal: on.has(crate::goals::FEATURE) && role.has(Capability::Automations),
     };
     let ways = advice::ways(&mut tx, on, run, can).await?;
     tx.commit().await.map_err(db_err)?;

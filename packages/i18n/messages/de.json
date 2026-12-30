@@ -2244,7 +2244,10 @@
       "not_of_the_space": "Wähle Dateien dieses Bereichs: Alle seine Mitglieder müssen sie öffnen können.",
       "not_here": "Ein gemeinsamer Bereich hat kein eigenes Modell.",
       "sign_in": "Dieser Dienst verlangt, dass du dich auf seiner Seite anmeldest, bevor dein Assistent ihn nutzen kann.",
-      "authorize_url": "Gib die Adresse der Anmeldeseite ein (https://)."
+      "authorize_url": "Gib die Adresse der Anmeldeseite ein (https://).",
+      "goal_under_way": "Für diese Unterhaltung ist bereits ein Ziel in Bearbeitung.",
+      "goal_private": "Eine private Unterhaltung hat kein Ziel: Nichts davon wird aufbewahrt.",
+      "goals_full": "{$goalsOpen} Ziele sind bereits in Bearbeitung. Warte, bis eines endet, oder gib eines auf."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -3733,6 +3736,11 @@
       "action": "Prüfen und korrigieren",
       "about": "Bragnan geht es Punkt für Punkt durch. Langsamer, und es kostet etwas mehr.",
       "message": "Gleiche deine Antwort mit allem ab, worum ich gebeten habe, und korrigiere, was nicht passt."
+    },
+    "goal": {
+      "action": "Bis zum Ende weitermachen",
+      "about": "Bragnan macht selbstständig weiter, Runde für Runde, und sagt dir, wenn es fertig ist. Du stimmst dem Ziel zu, bevor es losgeht.",
+      "message": "Mach daraus ein Ziel und arbeite selbstständig weiter, bis es erreicht ist. Sag, woran man das erkennt."
     }
   },
   "together": {
@@ -17031,6 +17039,13 @@
       "askNew": "Leert dieses Widget für ein anderes Thema. Die Unterhaltung bleibt in deinen Anfragen.",
       "askOpen": "Zeigt diese Unterhaltung auf dem Startbildschirm, mit allem, was Bragnan dafür getan hat."
     }
+  },
+  "asGoal": {
+    "title": "Ziel",
+    "hint": "Bragnan arbeitet selbstständig weiter, bis es erreicht ist, höchstens {$goalTurns} Runden. Jede Runde kostet so viel wie eine Anfrage.",
+    "remove": "Nur einmal antworten",
+    "private": "Eine private Unterhaltung hat kein Ziel: Nichts davon wird aufbewahrt.",
+    "role": "Deine Rolle erlaubt es Bragnan nicht, selbstständig zu arbeiten."
   },
   "selfCheck": {
     "title": "Vor dem Antworten prüfen",

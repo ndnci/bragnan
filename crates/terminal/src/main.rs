@@ -85,6 +85,9 @@ struct WithArgs {
     /// It checks its answer against what you asked, and corrects it, before it gives it (longer, and it costs more)
     #[arg(long)]
     check: bool,
+    /// The message is a goal: your assistant goes on by itself, turn after turn, until it is reached
+    #[arg(long, conflicts_with = "private")]
+    goal: bool,
     /// The most it may spend, in the currency of your Bragnan
     #[arg(long, value_name = "AMOUNT", value_parser = talk::amount)]
     budget: Option<f64>,
@@ -1182,6 +1185,7 @@ fn with(args: WithArgs) -> talk::With {
         think: args.think,
         urgent: args.urgent,
         check: args.check,
+        goal: args.goal,
         budget: args.budget,
         minutes: args.minutes,
         model: args.model,

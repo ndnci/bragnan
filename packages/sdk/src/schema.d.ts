@@ -15901,6 +15901,12 @@ export interface components {
              */
             edits?: string | null;
             /**
+             * @description The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is
+             *     reached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,
+             *     `contains_secret`. Refused with `feature_off` when an administrator turned goals off.
+             */
+            goal?: boolean;
+            /**
              * @description The first conversation, for a person who does not know where to begin: the assistant asks a few short
              *     questions, says what it understood, and saves it once they agree. What follows in the conversation is
              *     part of it. Without effect on a private request or a deep research.
@@ -22304,7 +22310,7 @@ export interface components {
         };
         RunDto: {
             /**
-             * @description What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate` or `check` under its answer, or `urgent`: their
+             * @description What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate`, `check` or `goal` under its answer, or `urgent`: their
              *     words say that it cannot wait, and it could go before their other requests.
              */
             advice?: string | null;

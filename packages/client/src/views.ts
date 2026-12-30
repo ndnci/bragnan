@@ -278,7 +278,7 @@ export interface QuizView extends Titled {
   questions: { question: string; options: string[]; answer: number; why?: string }[];
 }
 /** What can be proposed under an answer (ADR-0230): the person's click does it, never the assistant. */
-export type AdviceWay = "think" | "compare" | "research" | "automate" | "check";
+export type AdviceWay = "think" | "compare" | "research" | "automate" | "check" | "goal";
 export interface AdviceView {
   way: AdviceWay;
   why: string;

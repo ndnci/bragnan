@@ -595,6 +595,7 @@ export default function Chat() {
     thinking: options.thinking ?? undefined,
     urgent: options.urgent || undefined,
     check: options.check || undefined,
+    goal: options.goal || undefined,
     budget_micros: options.budgetMicros ?? undefined,
     time_limit_min: options.minutes ?? undefined,
   });

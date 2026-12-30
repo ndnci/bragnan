@@ -2244,7 +2244,10 @@
       "not_of_the_space": "Bu alanın dosyalarını seçin: tüm üyeleri onları açabilmelidir.",
       "not_here": "Paylaşılan bir alanın kendi modeli yoktur.",
       "sign_in": "Bu hizmet, asistanınız onu kullanmadan önce kendi sayfasında oturum açmanızı ister.",
-      "authorize_url": "Oturum açma sayfasının adresini girin (https://)."
+      "authorize_url": "Oturum açma sayfasının adresini girin (https://).",
+      "goal_under_way": "Bu konuşmanın zaten devam eden bir hedefi var.",
+      "goal_private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
+      "goals_full": "Zaten {$goalsOpen} hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -3733,6 +3736,11 @@
       "action": "Kontrol edin ve düzeltin",
       "about": "Bragnan bunu madde madde gözden geçirir. Daha yavaştır ve biraz daha maliyetlidir.",
       "message": "Yanıtınızı istediğim her şeyle karşılaştırarak gözden geçirin ve uymayan kısımları düzeltin."
+    },
+    "goal": {
+      "action": "Bitene kadar devam et",
+      "about": "Bragnan adım adım kendi kendine devam eder ve bittiğinde size haber verir. Hedefi başlamadan önce onaylarsınız.",
+      "message": "Bunu bir hedef yap ve ulaşılana kadar kendi kendine devam et. Ulaşıldığının nasıl anlaşılacağını söyle."
     }
   },
   "together": {
@@ -17031,6 +17039,13 @@
       "askNew": "Bu bileşeni başka bir konu için temizler. Konuşma isteklerinizde kalır.",
       "askOpen": "Bu konuşmayı ana ekranda, Bragnan'ın onun için yaptığı her şeyle birlikte gösterir."
     }
+  },
+  "asGoal": {
+    "title": "Hedef",
+    "hint": "Bragnan, hedefe ulaşılana kadar kendi kendine devam eder, en fazla {$goalTurns} adım. Her adım bir istek kadar tutar.",
+    "remove": "Yalnızca bir kez yanıtla",
+    "private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
+    "role": "Rolünüz, Bragnan'ın kendi kendine çalışmasına izin vermiyor."
   },
   "selfCheck": {
     "title": "Yanıtlamadan önce kontrol edin",
