@@ -16,9 +16,11 @@ Nothing yet.
   ([Pages](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md))
 
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/45ec6efc-10ec-41a1-9960-7965e39adef5"><img src="https://github.com/user-attachments/assets/a3f07056-4ae5-48e6-8e17-d9875bfa980f" alt="A page with a question to ask, the time, what waits, the calendar and the tasks" width="720"></picture>
+
 - **All your pages at once**, as cards with a small picture of each, and a search.
 
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3b74025d-7a89-49ac-8e61-93b0698a2989"><img src="https://github.com/user-attachments/assets/51e6b80d-c9b0-4e99-a5a4-538db8c213bd" alt="All the pages as cards, each with a small picture of its widgets" width="720"></picture>
+
 - **Open Bragnan on one of them**: from the menu of its card, "Open this page first". The home screen stays one press away, and takes its place
   back when you want.
 - **You arrange them** by dragging and resizing, or you ask Bragnan: "make me a page for the trip". Under a view of an answer, a button puts it on a page.
@@ -134,6 +136,7 @@ Nothing yet.
   ([Commands](https://github.com/ndnci/bragnan/blob/main/docs/guide/commands.md))
 
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/414f02f7-e637-4f84-992f-c1862778a0ad"><img src="https://github.com/user-attachments/assets/c46685c7-9e6f-48fa-9e4a-7f7775b46f0e" alt="The commands shown above the message box after a slash" width="720"></picture>
+
 - A word does the same thing in the terminal, and in your chat apps for those that exist there. `/budget` is new in `bragnan chat`.
 
 ### Your memory, looked after at night
