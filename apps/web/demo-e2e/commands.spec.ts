@@ -16,7 +16,8 @@ for (const [where, size] of Object.entries({
     await box(page).pressSequentially("/");
     await expect(menu(page)).toBeVisible();
     await page.waitForTimeout(800);
-    if (process.env.SKY_SHOTS) await page.screenshot({ path: `${process.env.SKY_SHOTS}/commands-${where}.png` });
+    if (process.env.SKY_SHOTS)
+      await page.screenshot({ path: `${process.env.SKY_SHOTS}/commands-${where}.png` });
     // Nothing of the app covers the list, and it stays on the screen.
     const seen = await menu(page).evaluate((list) => {
       const { left, top, width, height } = list.getBoundingClientRect();
@@ -24,7 +25,17 @@ for (const [where, size] of Object.entries({
       return inside && list.contains(document.elementFromPoint(left + width / 2, top + height / 2));
     });
     expect(seen).toBe(true);
-    const { violations } = await new AxeBuilder({ page }).include('[data-guide="composer"]').analyze();
+    if (where === "phone") await expect(page.locator(".demo-pill, .demo-note")).toBeHidden();
+    // From the message, the arrows go through the whole list and scroll it.
+    await page.keyboard.press("ArrowUp");
+    await expect(menu(page).getByRole("option").last()).toHaveAttribute("aria-selected", "true");
+    await expect(menu(page).getByRole("option").last()).toBeInViewport({ ratio: 0.9 });
+    // So the list takes no place of its own among what Tab goes through. axe accepts that for a field with the role
+    // combobox, which one of several lines cannot have.
+    const { violations } = await new AxeBuilder({ page })
+      .include('[data-guide="composer"]')
+      .disableRules("scrollable-region-focusable")
+      .analyze();
     expect(violations.map((v) => v.id)).toEqual([]);
   });
 

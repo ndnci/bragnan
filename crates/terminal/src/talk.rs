@@ -711,11 +711,13 @@ impl Chat {
                 });
             }
             "budget" => {
-                let (amount, minutes) =
-                    budget(rest).context("say how much: /budget 2, or /budget 2 30 for 30 minutes at most")?;
+                let (amount, minutes) = budget(rest)
+                    .context("say how much: /budget 2, or /budget 2 30 for 30 minutes at most")?;
                 (self.with.budget, self.with.minutes) = (Some(amount), minutes);
                 said(&match minutes {
-                    Some(m) => format!("The next request spends {amount} at most, and works {m} minutes at most."),
+                    Some(m) => {
+                        format!("The next request spends {amount} at most, and works {m} minutes at most.")
+                    }
                     None => format!("The next request spends {amount} at most."),
                 });
             }

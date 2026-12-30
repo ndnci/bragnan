@@ -3,226 +3,130 @@
   "commands": [
     {
       "name": "new",
-      "where": [
-        "web",
-        "phone",
-        "terminal",
-        "chat"
-      ]
+      "where": ["web", "phone", "terminal", "chat"]
     },
     {
       "name": "topic",
-      "where": [
-        "web",
-        "phone",
-        "terminal"
-      ]
+      "where": ["web", "phone", "terminal"]
     },
     {
       "name": "private",
-      "with": [
-        "blank"
-      ],
-      "where": [
-        "web",
-        "phone",
-        "terminal"
-      ]
+      "with": ["blank"],
+      "where": ["web", "phone", "terminal"]
     },
     {
       "name": "deep",
-      "where": [
-        "web",
-        "phone",
-        "terminal"
-      ]
+      "where": ["web", "phone", "terminal"]
     },
     {
       "name": "think",
       "alone": false,
-      "with": [
-        "deep",
-        "quick"
-      ],
-      "where": [
-        "web",
-        "phone",
-        "terminal"
-      ]
+      "with": ["deep", "quick"],
+      "where": ["web", "phone", "terminal"]
     },
     {
       "name": "check",
-      "where": [
-        "web",
-        "phone",
-        "terminal"
-      ]
+      "where": ["web", "phone", "terminal"]
     },
     {
       "name": "urgent",
-      "where": [
-        "web",
-        "phone",
-        "terminal"
-      ]
+      "where": ["web", "phone", "terminal"]
     },
     {
       "name": "budget",
-      "where": [
-        "web",
-        "phone",
-        "terminal"
-      ]
+      "where": ["web", "phone", "terminal"]
     },
     {
       "name": "model",
-      "where": [
-        "web",
-        "phone",
-        "terminal",
-        "chat"
-      ]
+      "where": ["web", "phone", "terminal", "chat"]
     },
     {
       "name": "attach",
-      "where": [
-        "web",
-        "phone",
-        "terminal"
-      ]
+      "where": ["web", "phone", "terminal"]
     },
     {
       "name": "talk",
-      "where": [
-        "web"
-      ]
+      "where": ["web"]
     },
     {
       "name": "interpreter",
-      "where": [
-        "web",
-        "phone"
-      ]
+      "where": ["web", "phone"]
     },
     {
       "name": "stop",
-      "where": [
-        "web",
-        "phone",
-        "terminal",
-        "chat"
-      ]
+      "where": ["web", "phone", "terminal", "chat"]
     },
     {
       "name": "help",
-      "where": [
-        "web",
-        "phone",
-        "terminal",
-        "chat"
-      ]
+      "where": ["web", "phone", "terminal", "chat"]
     },
     {
       "name": "start",
-      "where": [
-        "terminal"
-      ]
+      "where": ["terminal"]
     },
     {
       "name": "edit",
-      "where": [
-        "terminal"
-      ]
+      "where": ["terminal"]
     },
     {
       "name": "back",
-      "where": [
-        "terminal"
-      ]
+      "where": ["terminal"]
     },
     {
       "name": "move",
-      "where": [
-        "terminal"
-      ]
+      "where": ["terminal"]
     },
     {
       "name": "sources",
-      "where": [
-        "terminal"
-      ]
+      "where": ["terminal"]
     },
     {
       "name": "open",
-      "where": [
-        "terminal"
-      ]
+      "where": ["terminal"]
     },
     {
       "name": "quit",
-      "where": [
-        "terminal"
-      ]
+      "where": ["terminal"]
     },
     {
       "name": "status",
-      "where": [
-        "chat"
-      ]
+      "where": ["chat"]
     },
     {
       "name": "retry",
-      "where": [
-        "chat"
-      ]
+      "where": ["chat"]
     },
     {
       "name": "tasks",
-      "where": [
-        "chat"
-      ]
+      "where": ["chat"]
     },
     {
       "name": "agenda",
-      "where": [
-        "chat"
-      ]
+      "where": ["chat"]
     },
     {
       "name": "inbox",
-      "where": [
-        "chat"
-      ]
+      "where": ["chat"]
     },
     {
       "name": "automations",
-      "where": [
-        "chat"
-      ]
+      "where": ["chat"]
     },
     {
       "name": "usage",
-      "where": [
-        "chat"
-      ]
+      "where": ["chat"]
     },
     {
       "name": "app",
-      "where": [
-        "chat"
-      ]
+      "where": ["chat"]
     },
     {
       "name": "here",
-      "where": [
-        "chat"
-      ]
+      "where": ["chat"]
     },
     {
       "name": "unlink",
-      "where": [
-        "chat"
-      ]
+      "where": ["chat"]
     }
   ]
 }

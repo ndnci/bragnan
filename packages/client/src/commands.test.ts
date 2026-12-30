@@ -1,7 +1,11 @@
+// The title of a command in French, on purpose. cspell:ignore approfondie rech appro
 import { expect, test } from "vitest";
 import { commandsOf, matching, taken } from "./commands";
 
-const commands = commandsOf("web").map((words) => ({ words, title: words === "deep" ? "Recherche approfondie" : words }));
+const commands = commandsOf("web").map((words) => ({
+  words,
+  title: words === "deep" ? "Recherche approfondie" : words,
+}));
 const found = (text: string) => matching(text, commands).map((c) => c.words);
 
 test("each place has its commands, once", () => {
@@ -26,7 +30,8 @@ test("a command is found by its name in the person's language", () => {
 });
 
 test("a path, a fraction or a message stays a message", () => {
-  for (const text of ["/etc/hosts is odd", "/2", "a /deep one", " /deep", "/\nnew", ""]) expect(found(text)).toEqual([]);
+  for (const text of ["/etc/hosts is odd", "/2", "a /deep one", " /deep", "/\nnew", ""])
+    expect(found(text)).toEqual([]);
   expect(taken("/etc/hosts is odd", commands)).toBeNull();
   expect(taken("/deeper than that", commands)).toBeNull();
 });

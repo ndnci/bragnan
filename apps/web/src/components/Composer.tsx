@@ -656,8 +656,7 @@ export function Composer({
     return command ? [{ words, ...command }] : [];
   });
   const fitting = talking || replacing || asWritten === text ? [] : matching(text, commands);
-  const command =
-    fitting.find((c) => c.words === pointed) ?? fitting.find((c) => !c.off) ?? fitting[0];
+  const command = fitting.find((c) => c.words === pointed) ?? fitting.find((c) => !c.off) ?? fitting[0];
   const pick = (c: Command, rest = "") => {
     if (c.off) return;
     setText(rest);

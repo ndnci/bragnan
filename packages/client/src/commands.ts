@@ -49,7 +49,10 @@ export function matching<T extends Named>(text: string, commands: readonly T[]):
 }
 
 /** The command a message begins with, once something else follows it, and that something. */
-export function taken<T extends Named>(text: string, commands: readonly T[]): { command: T; rest: string } | null {
+export function taken<T extends Named>(
+  text: string,
+  commands: readonly T[],
+): { command: T; rest: string } | null {
   if (!text.startsWith("/") || matching(text, commands).length > 0) return null;
   const written = text.slice(1);
   const command = commands

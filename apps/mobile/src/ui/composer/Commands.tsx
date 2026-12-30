@@ -168,7 +168,9 @@ export function Commands({ commands, onPick }: { commands: Command[]; onPick: (c
             <Icon name={command.icon} size={20} color={command.off ? theme.muted : theme.accent} />
           </View>
           <View style={styles.words}>
-            <Text style={[styles.name, { color: command.off ? theme.muted : theme.text }]}>{command.title}</Text>
+            <Text style={[styles.name, { color: command.off ? theme.muted : theme.text }]}>
+              {command.title}
+            </Text>
             <Note>{command.off ?? command.about}</Note>
           </View>
         </Pressable>

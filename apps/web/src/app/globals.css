@@ -531,6 +531,12 @@ textarea {
     bottom: calc(var(--composer-height, 0px) + 4px);
   }
 }
+/* The commands of the message box open where it is on a small screen. */
+@media (max-width: 1320px) {
+  :root:has(#composer-commands) :is(.demo-pill, .demo-note) {
+    visibility: hidden;
+  }
+}
 
 /*
  * The place of the hologram above the sphere (components/hologram/Hologram.tsx): the 3D scene draws the
