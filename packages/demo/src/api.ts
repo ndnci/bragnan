@@ -13,6 +13,7 @@ import { EFFECTS, REFUSED, saveText } from "./effects";
 import { blocks } from "./play";
 import { graphOf, helpersOf } from "./graph";
 import { holds, State, type Entry } from "./state";
+import { DemoLife } from "./life";
 import { DemoPages, Refused } from "./pages";
 import { DemoTables, NOT_HERE } from "./tables";
 import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
@@ -189,6 +190,7 @@ export class DemoApi {
   private readonly board: DemoBoard;
   private readonly tables: DemoTables;
   private readonly pages: DemoPages;
+  private readonly life: DemoLife;
   private signedIn = true;
   private readonly now: () => number;
   private readonly uuid: () => string;
@@ -231,8 +233,10 @@ export class DemoApi {
     this.board = new DemoBoard(this.now, (at) => new Date(at).toISOString());
     this.tables = new DemoTables(this.state);
     this.pages = new DemoPages(this.state);
+    this.life = new DemoLife(this.state);
     if (options.cards) {
       this.deal();
+      this.life.fill();
       this.pages.fill(this.tables.fill());
     }
   }
@@ -363,7 +367,7 @@ export class DemoApi {
       const found = url.searchParams.has("before") ? [] : this.board.search(url.searchParams.get("q"), shown);
       return json(200, this.inWords(found));
     }
-    const widget = around(url, this.state, this.now());
+    const widget = this.life.answer(url) ?? around(url, this.state, this.now());
     if (widget !== undefined) return json(200, this.inWords(widget));
     const compared = COMPARE.exec(path)?.[1];
     if (compared) return json(200, this.compared(compared));

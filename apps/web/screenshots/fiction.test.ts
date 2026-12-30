@@ -32,9 +32,9 @@ describe("the fictional account", () => {
         ]),
       ]),
     ]);
-    // The tables and the pages are not recorded: the demo makes them itself, with these words.
-    const { tables, pages, ...recorded } = fiction;
-    for (const [name, words] of Object.entries({ tables, pages })) {
+    // The tables, the pages and what fills the days are not recorded: the demo makes them itself, with these words.
+    const { tables, pages, life, ...recorded } = fiction;
+    for (const [name, words] of Object.entries({ tables, pages, life })) {
       const made = readFileSync(join(__dirname, `../../../packages/demo/src/${name}.ts`), "utf8");
       const absent = Object.values(words ?? {}).filter((word) => !made.includes(JSON.stringify(word)));
       expect(absent, name).toEqual([]);

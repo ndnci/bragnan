@@ -77,3 +77,96 @@ describe("the pages of the demo", () => {
     expect(send(api, "POST", `/${day!.id}/tiles`, { kind: "nothing" }).status).toBe(422);
   });
 });
+
+describe("the days of the account that has a past", () => {
+  const get = async <T>(api: DemoApi, path: string): Promise<T> => {
+    const url = new URL(`http://demo.test/api/v1${path}`);
+    const response = api.handle("GET", url, null);
+    expect(response.status, path).toBe(200);
+    const answer = (await response.json()) as T;
+    const promised = contract.find("GET", url.pathname)?.answer;
+    expect(promised && contract.problem(promised, answer), path).toBeNull();
+    return answer;
+  };
+  const lived = () => {
+    const recorded = (body: unknown) => ({
+      status: 200,
+      type: "application/json",
+      body: JSON.stringify(body),
+    });
+    const blank = (schema: string) => contract.blank(contract.schema(schema)) as object;
+    const calendar = {
+      ...blank("CalendarInfo"),
+      id: "0198c0de-0129-7000-8000-000000000001",
+      is_primary: true,
+    };
+    const people = ["Nora Blake", "Sam Rivera"].map((name, i) => ({
+      ...blank("PersonRow"),
+      entity_id: `0198c0de-0129-7000-8000-00000000001${i}`,
+      name,
+    }));
+    return new DemoApi(
+      {
+        responses: {
+          "GET /api/v1/calendar/accounts": recorded({ accounts: [], calendars: [calendar], providers: {} }),
+          "GET /api/v1/people": recorded(people),
+          "GET /api/v1/budgets": recorded({ currency: "USD", budgets: [] }),
+          "GET /api/v1/usage?days=30": recorded([]),
+        },
+      },
+      [],
+      "2026-04-20T10:00:00Z",
+      {
+        contract: document,
+        unknownReply: () => "This is a demo.",
+        now: Date.parse("2026-04-20T10:00:00Z"),
+        cards: true,
+      },
+    );
+  };
+
+  it("fills every widget, in the shape of the API", async () => {
+    const api = lived();
+    expect(await get<unknown[]>(api, "/reminders?soon=true")).toHaveLength(3);
+    expect(await get<unknown[]>(api, "/automations")).toHaveLength(3);
+    expect(await get<unknown[]>(api, "/people/birthdays?days=60")).toHaveLength(2);
+    expect((await get<{ goals: unknown[] }>(api, "/goals")).goals).toHaveLength(2);
+    expect((await get<{ messages: unknown[] }>(api, "/mail/unread")).messages).toHaveLength(4);
+    expect((await get<{ accounts: unknown[] }>(api, "/bank")).accounts).toHaveLength(2);
+    expect((await get<{ lines: unknown[] }>(api, "/bank/lines?q=cafe")).lines).toHaveLength(1);
+    expect((await get<{ lines: unknown[] }>(api, "/bank/lines?way=in")).lines).toHaveLength(1);
+    expect(await get<unknown[]>(api, "/health-data/days?from=2026-04-18&to=2026-04-20")).toHaveLength(3);
+    const spent = (await get<{ day: string; cost_micros: number }[]>(api, "/usage?days=31"))
+      .filter((d) => d.day.startsWith("2026-04"))
+      .reduce((sum, d) => sum + d.cost_micros, 0);
+    const { budgets } = await get<{ budgets: { spent_micros: number }[] }>(api, "/budgets");
+    expect(budgets[0]!.spent_micros).toBe(spent);
+  });
+
+  it("reads any days of the calendar, and keeps what is added", async () => {
+    const api = lived();
+    const read = async (from: string, to: string) => {
+      const path = `/calendar/events?from=${from}T00:00:00.000Z&to=${to}T00:00:00.000Z`;
+      return (await get<{ occurrences: { title: string }[] }>(api, path)).occurrences.map((o) => o.title);
+    };
+    expect(await read("2026-04-20", "2026-04-21")).toEqual([
+      "Garden plan with Leo",
+      "Lunch with Sam",
+      "Order the seeds",
+    ]);
+    expect(await read("2026-05-01", "2026-05-03")).toEqual(["Train to Lisbon"]);
+    const event = {
+      title: "Dentist",
+      start: "2026-05-02T18:00:00Z",
+      end: "2026-05-02T19:00:00Z",
+      all_day: false,
+    };
+    const added = api.handle(
+      "POST",
+      new URL("http://demo.test/api/v1/calendar/events"),
+      JSON.stringify(event),
+    );
+    expect(added.ok).toBe(true);
+    expect(await read("2026-05-01", "2026-05-03")).toEqual(["Train to Lisbon", "Dentist"]);
+  });
+});

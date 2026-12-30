@@ -5,13 +5,12 @@ import contract from "../../../contracts/page-tiles.json";
 import { COLUMNS, samePlaces, type Place } from "@bragnan/client/grid";
 import { LISBON } from "./around";
 import { isItem, type Item } from "./contract";
+import { LEAVES_IN } from "./life";
 import type { State } from "./state";
 
 const PATH = /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places))?(?:\/([^/]+))?$/;
 /** Characters of a note or an answer in the list. */
 const FIRST_WORDS = 280;
-/** Days until the trip. */
-const LEAVES_IN = 12;
 
 type Tile = Item & Place & { kind: string; config: Item };
 type Page = Item & { id: string; tiles: Tile[] };
@@ -37,7 +36,7 @@ export class DemoPages {
       for (const one of ["pages", "weather"]) if (!features.includes(one)) features.push(one);
   }
 
-  /** The three pages of the account that has a past; one shows a table. */
+  /** The pages of the account that has a past; one shows a table. */
   fill(table: string | undefined) {
     this.make({ name: "My day", icon: "coffee", colour: "violet", start: "day" });
     const house = this.make({ name: "House repairs", icon: "home", colour: "amber" });
@@ -64,6 +63,39 @@ export class DemoPages {
       [5, 0, 3, 5],
       [0, 5, 8, 5],
       [8, 0, 4, 7],
+    ]);
+    const glance = this.make({ name: "At a glance", icon: "heart", colour: "pink" });
+    for (const kind of [
+      "mail",
+      "health",
+      "bank",
+      "goals",
+      "spending",
+      "reminders",
+      "birthdays",
+      "automations",
+    ])
+      this.add(glance, { kind });
+    this.add(glance, {
+      kind: "links",
+      config: {
+        links: [
+          { name: "Old Town Library", url: "https://library.example" },
+          { name: "Riverside Nursery", url: "https://nursery.example" },
+          { name: "Trains to Lisbon", url: "https://trains.example" },
+        ],
+      },
+    });
+    this.place(glance, [
+      [0, 0, 4, 6],
+      [4, 0, 4, 5],
+      [8, 0, 4, 4],
+      [0, 6, 4, 5],
+      [4, 5, 4, 3],
+      [8, 4, 4, 5],
+      [4, 8, 4, 3],
+      [0, 11, 8, 4],
+      [8, 9, 4, 3],
     ]);
   }
 
