@@ -26,6 +26,10 @@ its Conventional Commits.
 - **On the phone**, a goal is under its answer as on the web: where it stands, its latest turn, and buttons to hold it, let it go on or give it up.
 - After an answer that did only a part of long work, Bragnan can offer to keep at it until it is done.
 
+### Documentation
+- **[Get started](https://docs.bragnan.com/guide/quickstart) begins with where you want to install Bragnan**: a server, your own computer, a platform such
+  as Coolify, or one container, with when to choose each. The page of the single container says how to use it with Podman.
+
 ## 0.29.1 — 2026-12-30
 
 ### What waits for you

@@ -1,25 +1,55 @@
 # All in one container
 
-The quickest way to run Bragnan: one image with PostgreSQL, the API, the worker and the web app,
-and one volume for everything they keep. It needs only a container engine (Docker, Podman, or a
-platform such as Coolify or Dokploy), not Compose.
+One image with PostgreSQL, the API, the worker and the web app, and one volume for everything they keep.
+
+<!-- tabs -->
+
+- [Server or VPS](install.md)
+- [Windows](install-windows.md)
+- [Mac](install-mac.md)
+- [Linux](install-linux.md)
+- [Coolify, Dokploy…](platforms.md)
+- **Docker or Podman**
+
+<!-- /tabs -->
+
+## When to choose it
+
+- **You already use Docker or Podman**, and want to try Bragnan in a minute, or to run it beside your other containers.
+- **You have a proxy of your own** for the domain and HTTPS, or need neither.
+
+It has no programs run by the assistant, no browser of its own and no voice on this machine. To have everything, choose your
+[server](install.md) or your computer above: a backup taken here is restored there, so nothing you do in the meantime is lost.
+
+## Start it
+
+1. Start the container. It is one line, the same in a terminal of Linux or macOS and in PowerShell:
+
+   ```sh
+   docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/<owner>/bragnan:<version>
+   ```
+
+2. Create the first administrator. The password is asked without showing it:
+
+   ```sh
+   docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+   ```
+
+   Or use the one-time link the first start prints in the log (`docker logs bragnan`). It expires; `docker exec bragnan bragnan admin bootstrap-token` issues a new one.
+
+3. Open `http://localhost:3000` and sign in.
+
+It opens on this machine only; a reverse proxy on the same machine reaches it there, and `-p 3000:3000` opens it to your network.
+
+### With Podman
+
+The commands of this page are the same, with `podman` in the place of `docker`. One thing differs: Podman does not start containers again with
+the machine by itself. Write `--restart always` in the first command, and turn on the service that does it:
 
 ```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/<owner>/bragnan:<version>
+sudo systemctl enable podman-restart.service   # Podman used as root
+systemctl --user enable podman-restart.service && loginctl enable-linger   # Podman used without root
 ```
-
-It is one line, the same in a terminal of Linux or macOS and in PowerShell. It opens on this machine only; a reverse proxy on the same machine
-reaches it there, and `-p 3000:3000` opens it to your network.
-On a PC, see also [Windows](install-windows.md), [Mac](install-mac.md) or [Linux](install-linux.md).
-
-Open `http://localhost:3000`. To create the first administrator, run this in a terminal (the
-password is asked without showing it):
-
-```sh
-docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
-```
-
-Or use the one-time link the first start prints in the log (`docker logs bragnan`). It expires; `docker exec bragnan bragnan admin bootstrap-token` issues a new one.
 
 ## Quick or custom
 

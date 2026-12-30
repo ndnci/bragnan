@@ -7,23 +7,14 @@ servir.
 vraie interface avec des données fictives, sans rien installer. Ce que vous y changez disparaît
 quand vous partez. Elle s’ouvre dans la langue de votre navigateur.
 
-## L’essayer en une commande
+## Où l’installer ?
 
-Avec Docker (ou Podman), sur n’importe quelle machine, un seul conteneur contient PostgreSQL,
-l’API, le worker et l’application web, et toutes les données sont dans un seul volume :
-
-```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/<owner>/bragnan
-docker exec -it bragnan bragnan admin create --email vous@example.org --name "Votre nom"
-```
-
-Ouvrez `http://localhost:3000` et connectez-vous.
-
-## Sur votre ordinateur
-
-Votre Bragnan peut vivre sur votre PC, sans louer de serveur : [l'app pour ordinateur](../../guide/desktop.md#install-bragnan-itself-on-this-computer) l'installe
-sans aucune commande. À la main, voir [Windows](../../operations/install-windows.md),
-[Mac](../../operations/install-mac.md) ou [Linux](../../operations/install-linux.md) (en anglais). Il répond quand le PC est allumé.
+| | À choisir quand | Ce que vous faites |
+|---|---|---|
+| [Sur un serveur ou un VPS](#sur-un-serveur-avec-votre-domaine) | vous le voulez à toute heure, depuis votre téléphone et vos ordinateurs, à votre adresse | une commande, qui demande le reste |
+| [Sur votre ordinateur](#sur-votre-ordinateur) | vous n’avez pas de serveur et ne voulez pas en louer ; il répond quand l’ordinateur est allumé | un clic sur **Installer** dans l’app pour ordinateur |
+| [Sur Coolify, Dokploy ou OpenShip](#sur-coolify-dokploy-ou-openship) | l’un d’eux fait déjà tourner vos services | coller un modèle |
+| [Dans un seul conteneur](#dans-un-seul-conteneur-avec-docker-ou-podman) | vous utilisez déjà Docker ou Podman, pour essayer ou derrière votre proxy | deux commandes |
 
 ## Sur un serveur, avec votre domaine
 
@@ -56,12 +47,29 @@ pour le faire dans le navigateur) et termine sur l’adresse à ouvrir. Pour vé
 avant de le lancer, et pour toutes les options, voir [Installing](../../operations/install.md)
 (en anglais).
 
-| | Un conteneur | Installateur |
-|---|---|---|
-| Il faut | un moteur de conteneurs | Linux, Docker avec Compose (proposés) |
-| HTTPS | votre proxy ou votre plateforme | Caddy, ou votre proxy |
-| Bac à sable de code, navigateur, voix | non | oui |
-| Services durcis un par un | non | oui |
+## Sur votre ordinateur
+
+Votre Bragnan peut vivre sur votre PC, sans louer de serveur : [l'app pour ordinateur](../../guide/desktop.md#install-bragnan-itself-on-this-computer) l'installe
+sans aucune commande. À la main, voir [Windows](../../operations/install-windows.md),
+[Mac](../../operations/install-mac.md) ou [Linux](../../operations/install-linux.md) (en anglais). Il répond quand le PC est allumé.
+
+## Sur Coolify, Dokploy ou OpenShip
+
+Des modèles pour ces plateformes sont dans `deploy/platforms` : voir
+[Coolify, Dokploy, OpenShip](../../operations/platforms.md) (en anglais).
+
+## Dans un seul conteneur, avec Docker ou Podman
+
+Choisissez-le si vous utilisez déjà Docker ou Podman et voulez essayer Bragnan en une minute, ou si vous avez votre propre proxy.
+Il n’exécute pas de programmes, et n’a ni navigateur à lui ni voix sur cette machine :
+
+```sh
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/<owner>/bragnan
+docker exec -it bragnan bragnan admin create --email vous@example.org --name "Votre nom"
+```
+
+Ouvrez `http://localhost:3000` et connectez-vous. Avec Podman, écrivez `podman` à la place de `docker` ;
+[All in one container](../../operations/all-in-one.md) (en anglais) dit comment le faire redémarrer avec la machine.
 
 ## Premiers pas
 
@@ -88,11 +96,6 @@ avant de le lancer, et pour toutes les options, voir [Installing](../../operatio
 ```
 
 Gardez la clé maîtresse en lieu sûr : sans elle, les secrets d’une sauvegarde sont illisibles.
-
-## Sur Coolify, Dokploy ou OpenShip
-
-Des modèles pour ces plateformes sont dans `deploy/platforms` : voir
-[Coolify, Dokploy, OpenShip](../../operations/platforms.md) (en anglais).
 
 ## Pour aller plus loin
 
