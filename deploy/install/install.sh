@@ -3037,9 +3037,19 @@ do_restore() {
 
   # The pause was written in the database that was replaced; the worker ends the backup's own.
   QUIET=0
-  # Only now: the version that ran must not find the database of the other one, nor the other way round. Apart, so that
-  # what stops there also brings back what was there.
-  if ! { [ -z "$BACK_TO" ] || (put_in_place); } || ! bring_up missing 300; then
+  # Only now: the version that ran must not find the database of the other one, nor the other way round. Apart, and not
+  # in the condition below, where a command that fails would be passed over: whatever stops there brings back what was there.
+  local placed=0
+  if [ -n "$BACK_TO" ]; then
+    set +e
+    (
+      set -e
+      put_in_place
+    )
+    placed=$?
+    set -e
+  fi
+  if [ "$placed" != 0 ] || ! bring_up missing 300; then
     undo_restore "$vol" "$copy"
     die "Bragnan${BACK_TO:+ $BACK_TO} did not start with this backup, so your data is back as it was before${BACK_TO:+, with $running}"
   fi
