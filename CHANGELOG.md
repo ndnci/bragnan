@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.29.0 — 2026-12-30
+
 ### Your home screen
 - **The answer stays in sight while it is written**: in a thread and on a phone, what Bragnan did on the way folds by itself, and opens with a press. Older
   messages that are read above it no longer push it off the screen.
