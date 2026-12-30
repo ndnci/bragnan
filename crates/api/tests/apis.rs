@@ -12,6 +12,7 @@ use bragnan_apis::testing::{self, FakeApi};
 use bragnan_core::config::Config;
 use bragnan_db::{Scope, sqlx, testing::fresh_db};
 use bragnan_identity::bootstrap::{self, BootstrapState};
+use bragnan_oauth::testing::{self as auth, FakeAuth};
 use http::{HeaderMap, Request, StatusCode, header};
 use http_body_util::BodyExt;
 use serde_json::{Value, json};
@@ -117,6 +118,25 @@ impl Instance {
         (status, v)
     }
 
+    /// Signs in at the service from the connection `id`, as a browser does; returns where it ends.
+    async fn sign_in(&self, id: &str, at: &FakeAuth) -> String {
+        let (s, v) = self
+            .ask("POST", &format!("/api/v1/apis/{id}/sign-in"), Value::Null)
+            .await;
+        assert_eq!(s, StatusCode::CREATED, "{v}");
+        self.come_back(&at.consent(v["url"].as_str().unwrap()).await)
+            .await
+    }
+
+    async fn come_back(&self, query: &std::collections::HashMap<String, String>) -> String {
+        let mut url = url::Url::parse("http://localhost/api/v1/oauth/callback").unwrap();
+        url.query_pairs_mut().extend_pairs(query.iter());
+        let uri = format!("{}?{}", url.path(), url.query().unwrap());
+        let (s, h, _) = call(&self.app, self.web("GET", &uri, Value::Null)).await;
+        assert_eq!(s, StatusCode::SEE_OTHER);
+        h[header::LOCATION].to_str().unwrap().to_owned()
+    }
+
     async fn scope(&self) -> Scope {
         let (tenant_id, user_id) = sqlx::query_as("SELECT tenant_id, id FROM users")
             .fetch_one(self.db.system())
@@ -131,6 +151,13 @@ impl Instance {
             .await
             .unwrap()
     }
+}
+
+/// The notes, for an API that wants the person's account at `auth`.
+fn notes_of_account(api: &FakeApi, auth: &FakeAuth, scopes: &[&str]) -> Value {
+    json!({ "base_url": format!("{}/v1", api.origin), "test_path": "/notes",
+            "auth": { "as": "account", "authorize_url": format!("{}/authorize", auth.issuer),
+                      "token_url": format!("{}/token", auth.issuer), "scopes": scopes } })
 }
 
 fn notes(api: &FakeApi) -> Value {
@@ -675,4 +702,151 @@ async fn a_header_takes_its_value_from_the_vault() {
     let uri = format!("/api/v1/apis/{}/check", v["id"].as_str().unwrap());
     let (_, v) = i.ask("POST", &uri, Value::Null).await;
     assert_eq!(v["status"], "no_key", "{v}");
+}
+
+/// What the service gives in exchange of a sign-in opens the API.
+async fn service(o: auth::Options) -> FakeAuth {
+    auth::start(auth::Options {
+        fixed_access_token: Some(KEY.into()),
+        ..o
+    })
+    .await
+}
+
+const CONNECTED: &str = "http://localhost:3000/account/apis#oauth=connected";
+
+#[tokio::test]
+async fn an_api_that_wants_an_account_is_signed_in_to_on_the_page_of_the_service() {
+    let api = testing::start(KEY).await;
+    let at = service(auth::Options::default()).await;
+    let i = instance(format!("{},{}", api.origin, at.issuer)).await;
+    let app = json!({ "username": auth::CLIENT_ID, "secret": auth::CLIENT_SECRET });
+    let setup = notes_of_account(&api, &at, &["notes.read", "offline.access"]);
+    let add = |key: Value| json!({ "name": "My notes", "setup": setup, "key": key });
+
+    // The address to register at the service is said before anything is saved.
+    let (_, v) = i.ask("GET", "/api/v1/oauth/providers", Value::Null).await;
+    assert_eq!(v["callback_url"], "http://localhost:3000/api/v1/oauth/callback");
+
+    // An app has two parts.
+    let (_, v) = i
+        .ask("POST", "/api/v1/apis", add(json!({ "secret": "alone" })))
+        .await;
+    assert_eq!(refused(&v), ("key.username", "required"), "{v}");
+
+    // Saved with its app; nothing is called before the person has signed in.
+    let (s, v) = i.ask("POST", "/api/v1/apis", add(app.clone())).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    assert_eq!(v["status"], "sign_in", "{v}");
+    assert!(api.calls().is_empty() && at.log().is_empty());
+    let id = v["id"].as_str().unwrap().to_owned();
+    let uri = format!("/api/v1/apis/{id}");
+    let (_, v) = i.ask("POST", &format!("{uri}/check"), Value::Null).await;
+    assert_eq!(v["status"], "sign_in", "{v}");
+
+    // The service's page is asked for what was described, and for the callback of this instance.
+    let (_, v) = i.ask("POST", &format!("{uri}/sign-in"), Value::Null).await;
+    let page = url::Url::parse(v["url"].as_str().unwrap()).unwrap();
+    let asked: std::collections::HashMap<_, _> = page.query_pairs().into_owned().collect();
+    assert_eq!(asked["scope"], "notes.read offline.access");
+    assert_eq!(asked["client_id"], auth::CLIENT_ID);
+    assert_eq!(
+        asked["redirect_uri"],
+        "http://localhost:3000/api/v1/oauth/callback"
+    );
+    assert!(!page.as_str().contains(auth::CLIENT_SECRET));
+    assert_eq!(i.come_back(&at.consent(page.as_str()).await).await, CONNECTED);
+    let (_, v) = i.ask("GET", "/api/v1/apis", Value::Null).await;
+    assert_eq!(v[0]["status"], "ok", "{v}");
+    assert_eq!(api.calls(), ["GET /v1/notes"]);
+    let (_, v) = i.ask("GET", "/api/v1/oauth/connections", Value::Null).await;
+    assert_eq!(
+        (v[0]["provider"].as_str(), v[0]["used_by"].as_str()),
+        (Some("api"), Some("My notes")),
+        "{v}"
+    );
+
+    // Another name changes nothing of the sign-in; the same app for other rights is a new one.
+    let (_, v) = i
+        .ask(
+            "PATCH",
+            &uri,
+            json!({ "name": "Notes", "setup": notes_of_account(&api, &at, &["notes.read", "offline.access"]) }),
+        )
+        .await;
+    assert_eq!(v["status"], "ok", "{v}");
+    let (_, v) = i
+        .ask(
+            "PATCH",
+            &uri,
+            json!({ "setup": notes_of_account(&api, &at, &["notes.write"]) }),
+        )
+        .await;
+    assert_eq!(v["status"], "sign_in", "{v}");
+    assert_eq!(i.count("oauth_connections").await, 0);
+    assert_eq!(i.sign_in(&id, &at).await, CONNECTED);
+
+    // The service forgot it: the person is told to sign in again, and does.
+    at.revoke_everything();
+    sqlx::query("UPDATE oauth_connections SET access_expires_at = now()")
+        .execute(i.db.system())
+        .await
+        .unwrap();
+    let (_, v) = i.ask("POST", &format!("{uri}/check"), Value::Null).await;
+    assert_eq!(v["status"], "sign_in", "{v}");
+    assert_eq!(i.sign_in(&id, &at).await, CONNECTED);
+    assert_eq!(i.count("oauth_connections").await, 1);
+
+    // Removed with its sign-in.
+    let (s, _) = i.ask("DELETE", &uri, Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    assert_eq!(i.count("oauth_connections").await, 0);
+}
+
+#[tokio::test]
+async fn a_sign_in_for_an_app_that_changed_meanwhile_is_not_used() {
+    let api = testing::start(KEY).await;
+    // This one does not look for the client in the header.
+    let at = service(auth::Options {
+        client_in_body: true,
+        ..auth::Options::default()
+    })
+    .await;
+    let i = instance(format!("{},{}", api.origin, at.issuer)).await;
+    let (_, v) = i
+        .ask(
+            "POST",
+            "/api/v1/apis",
+            json!({ "name": "Notes", "setup": notes_of_account(&api, &at, &["a"]),
+                    "key": { "username": auth::CLIENT_ID, "secret": auth::CLIENT_SECRET } }),
+        )
+        .await;
+    let id = v["id"].as_str().unwrap().to_owned();
+    let uri = format!("/api/v1/apis/{id}");
+    let (_, started) = i.ask("POST", &format!("{uri}/sign-in"), Value::Null).await;
+    let back = at.consent(started["url"].as_str().unwrap()).await;
+    let (s, v) = i
+        .ask(
+            "PATCH",
+            &uri,
+            json!({ "setup": notes_of_account(&api, &at, &["b"]) }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(
+        i.come_back(&back).await,
+        "http://localhost:3000/account/apis#oauth=expired"
+    );
+    assert_eq!(i.count("oauth_connections").await, 0);
+    assert!(api.calls().is_empty());
+
+    assert_eq!(i.sign_in(&id, &at).await, CONNECTED);
+    // Renewed the way that worked.
+    sqlx::query("UPDATE oauth_connections SET access_expires_at = now()")
+        .execute(i.db.system())
+        .await
+        .unwrap();
+    let (_, v) = i.ask("POST", &format!("{uri}/check"), Value::Null).await;
+    assert_eq!(v["status"], "ok", "{v}");
+    assert!(at.log().contains(&"token:refresh_token".to_owned()));
 }

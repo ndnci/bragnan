@@ -2,7 +2,8 @@
 //!
 //! A person signs in at another service so that Bragnan may act there for them: their email at
 //! Google or Microsoft, their drive at Google, Microsoft or Dropbox (apps the administrator
-//! registered), or an MCP server (found and registered on the fly, [`discovery`]).
+//! registered), an MCP server (found and registered on the fly, [`discovery`]), or a web API they connected
+//! themselves, with an app of their own there (ADR-0272).
 //!
 //! - [`flow`]: the authorization code flow with PKCE (S256). An attempt is single use, lasts ten
 //!   minutes and can only be completed by the person who started it.
@@ -58,6 +59,8 @@ pub enum Provider {
     Dropbox,
     /// The authorization server of an MCP server.
     Mcp,
+    /// A web API the person connected, where they registered an app of their own (ADR-0272).
+    Api,
     /// OpenAI's sign-in, for a ChatGPT plan (ADR-0070).
     Chatgpt,
     /// OpenRouter's sign-in, which makes an API key (ADR-0070).
@@ -71,6 +74,7 @@ impl Provider {
             Provider::Microsoft => "microsoft",
             Provider::Dropbox => "dropbox",
             Provider::Mcp => "mcp",
+            Provider::Api => "api",
             Provider::Chatgpt => "chatgpt",
             Provider::Openrouter => "openrouter",
         }
@@ -82,6 +86,7 @@ impl Provider {
             "microsoft" => Some(Provider::Microsoft),
             "dropbox" => Some(Provider::Dropbox),
             "mcp" => Some(Provider::Mcp),
+            "api" => Some(Provider::Api),
             "chatgpt" => Some(Provider::Chatgpt),
             "openrouter" => Some(Provider::Openrouter),
             _ => None,
@@ -89,9 +94,9 @@ impl Provider {
     }
 
     /// Whether the connection carries its own endpoints and client (found or registered during the
-    /// sign-in) rather than an app the administrator configured.
+    /// sign-in, or given by the person) rather than an app the administrator configured.
     pub(crate) fn self_described(self) -> bool {
-        matches!(self, Provider::Mcp | Provider::Chatgpt)
+        matches!(self, Provider::Mcp | Provider::Api | Provider::Chatgpt)
     }
 }
 
@@ -101,6 +106,8 @@ impl Provider {
 pub enum Purpose {
     Mail,
     Mcp,
+    /// A web API the person connected (ADR-0272).
+    Api,
     /// A model provider (ADR-0070).
     Model,
     Calendar,
@@ -115,6 +122,7 @@ impl Purpose {
         match self {
             Purpose::Mail => "mail",
             Purpose::Mcp => "mcp",
+            Purpose::Api => "api",
             Purpose::Model => "model",
             Purpose::Calendar => "calendar",
             Purpose::Contacts => "contacts",
@@ -126,6 +134,7 @@ impl Purpose {
         match s {
             "mail" => Some(Purpose::Mail),
             "mcp" => Some(Purpose::Mcp),
+            "api" => Some(Purpose::Api),
             "model" => Some(Purpose::Model),
             "calendar" => Some(Purpose::Calendar),
             "contacts" => Some(Purpose::Contacts),
@@ -156,7 +165,9 @@ pub fn mail_scopes(p: Provider) -> (&'static [&'static str], &'static [&'static 
                 "https://outlook.office.com/SMTP.Send",
             ],
         ),
-        Provider::Dropbox | Provider::Mcp | Provider::Chatgpt | Provider::Openrouter => (&[], &[]),
+        Provider::Dropbox | Provider::Mcp | Provider::Api | Provider::Chatgpt | Provider::Openrouter => {
+            (&[], &[])
+        }
     }
 }
 
@@ -186,7 +197,9 @@ pub fn calendar_scopes(p: Provider) -> (&'static [&'static str], &'static [&'sta
             ],
             &["https://graph.microsoft.com/Calendars.ReadWrite"],
         ),
-        Provider::Dropbox | Provider::Mcp | Provider::Chatgpt | Provider::Openrouter => (&[], &[]),
+        Provider::Dropbox | Provider::Mcp | Provider::Api | Provider::Chatgpt | Provider::Openrouter => {
+            (&[], &[])
+        }
     }
 }
 
@@ -210,7 +223,9 @@ pub fn contacts_scopes(p: Provider) -> (&'static [&'static str], &'static [&'sta
             ],
             &["https://graph.microsoft.com/Contacts.Read"],
         ),
-        Provider::Dropbox | Provider::Mcp | Provider::Chatgpt | Provider::Openrouter => (&[], &[]),
+        Provider::Dropbox | Provider::Mcp | Provider::Api | Provider::Chatgpt | Provider::Openrouter => {
+            (&[], &[])
+        }
     }
 }
 
@@ -253,7 +268,7 @@ pub fn drive_scopes(p: Provider, google_full: bool) -> (Vec<&'static str>, Vec<&
             ],
             vec!["files.metadata.read", "files.content.read", "files.content.write"],
         ),
-        Provider::Mcp | Provider::Chatgpt | Provider::Openrouter => (vec![], vec![]),
+        Provider::Mcp | Provider::Api | Provider::Chatgpt | Provider::Openrouter => (vec![], vec![]),
     }
 }
 
@@ -272,7 +287,7 @@ pub fn scopes_for(
         Purpose::Calendar => fixed(calendar_scopes(p)),
         Purpose::Contacts => fixed(contacts_scopes(p)),
         Purpose::Drive => drive_scopes(p, google_drive_full),
-        Purpose::Mcp | Purpose::Model => (Vec::new(), Vec::new()),
+        Purpose::Mcp | Purpose::Api | Purpose::Model => (Vec::new(), Vec::new()),
     }
 }
 
@@ -355,6 +370,21 @@ impl Clients {
             .then(|| format!("{base}{CLIENT_PATH}"))
     }
 
+    /// The same, which also reaches these origins on private networks: those an administrator allowed for APIs.
+    pub fn also_reaching(&self, origins: &[String]) -> Self {
+        let mut all = self.private_origins.as_ref().clone();
+        all.extend(
+            origins
+                .iter()
+                .filter(|o| !self.private_origins.contains(o))
+                .cloned(),
+        );
+        Clients {
+            private_origins: Arc::new(all),
+            ..self.clone()
+        }
+    }
+
     pub fn from_config(cfg: &Config) -> Self {
         let mut private = cfg.mcp_private.clone();
         let subs = &cfg.subscriptions;
@@ -392,13 +422,13 @@ impl Clients {
         }
     }
 
-    /// The configured app of a provider (never for [`Provider::Mcp`]).
+    /// The configured app of a provider (never for [`Provider::Mcp`] nor [`Provider::Api`]).
     pub fn app(&self, p: Provider) -> Option<&App> {
         match p {
             Provider::Google => self.google.as_deref(),
             Provider::Microsoft => self.microsoft.as_deref(),
             Provider::Dropbox => self.dropbox.as_deref(),
-            Provider::Mcp | Provider::Chatgpt | Provider::Openrouter => None,
+            Provider::Mcp | Provider::Api | Provider::Chatgpt | Provider::Openrouter => None,
         }
     }
 
@@ -539,6 +569,7 @@ mod tests {
             Provider::Microsoft,
             Provider::Dropbox,
             Provider::Mcp,
+            Provider::Api,
             Provider::Chatgpt,
             Provider::Openrouter,
         ] {
@@ -547,6 +578,7 @@ mod tests {
         for p in [
             Purpose::Mail,
             Purpose::Mcp,
+            Purpose::Api,
             Purpose::Model,
             Purpose::Calendar,
             Purpose::Contacts,

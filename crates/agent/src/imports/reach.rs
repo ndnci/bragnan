@@ -102,6 +102,10 @@ async fn tried(
     let Ok(target) = service.target(None) else {
         return KeyState::Missing;
     };
+    // The person signs in there themselves: no key of the archive replaces it.
+    if target.auth.sign_in_page().is_some() {
+        return KeyState::Missing;
+    }
     // By the way out the person chose for APIs, as every call to one.
     let host = target.host();
     let way = match ways::of_person(db, scope, env, Use::Apis).await {

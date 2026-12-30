@@ -19,11 +19,11 @@ const REFRESH_MARGIN: time::Duration = time::Duration::seconds(60);
 #[schema(as = OAuthConnection)]
 pub struct Connection {
     pub id: Uuid,
-    /// `google`, `microsoft`, `dropbox`, `mcp`, `chatgpt` or `openrouter`.
+    /// `google`, `microsoft`, `dropbox`, `mcp`, `api`, `chatgpt` or `openrouter`.
     pub provider: String,
-    /// `mail`, `mcp`, `model`, `calendar`, `contacts` or `drive`.
+    /// `mail`, `mcp`, `api`, `model`, `calendar`, `contacts` or `drive`.
     pub purpose: String,
-    /// Who the person is at the service (an email address, or the MCP server's name).
+    /// Who the person is at the service (an email address, or the name of the MCP server or of the API).
     pub account: String,
     /// The authorization server (MCP).
     pub issuer: Option<String>,
@@ -40,7 +40,7 @@ pub struct Connection {
     pub last_used_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
-    /// The email account, MCP server, model provider, calendar account, address book or drive that uses it.
+    /// The email account, MCP server, API, model provider, calendar account, address book or drive that uses it.
     pub used_by: Option<String>,
 }
 
@@ -49,6 +49,7 @@ const SELECT: &str =
         c.status, c.has_refresh_token, c.access_expires_at, c.refreshed_at, c.last_used_at, c.created_at,
         coalesce((SELECT m.label FROM mail_accounts m WHERE m.oauth_connection_id = c.id LIMIT 1),
                  (SELECT s.name FROM mcp_servers s WHERE s.oauth_connection_id = c.id LIMIT 1),
+                 (SELECT i.name FROM api_connections i WHERE i.oauth_connection_id = c.id LIMIT 1),
                  (SELECT p.label FROM model_providers p WHERE p.oauth_connection_id = c.id LIMIT 1),
                  (SELECT a.label FROM calendar_accounts a WHERE a.oauth_connection_id = c.id LIMIT 1),
                  (SELECT b.label FROM contact_accounts b WHERE b.oauth_connection_id = c.id LIMIT 1),
@@ -329,6 +330,13 @@ pub async fn remove(
     .map_err(db_err)?;
     sqlx::query(
         "UPDATE mcp_servers SET status = 'unauthorized', updated_at = now() WHERE oauth_connection_id = $1",
+    )
+    .bind(id)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    sqlx::query(
+        "UPDATE api_connections SET status = 'sign_in', updated_at = now() WHERE oauth_connection_id = $1",
     )
     .bind(id)
     .execute(&mut *tx)

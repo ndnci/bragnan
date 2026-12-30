@@ -1,6 +1,6 @@
 //! OAuth connections (C-005, ADR-0024): the accounts a person signed in to elsewhere so that
-//! Bragnan may act there (email, calendars and contacts at Google or Microsoft, MCP servers). Sign-ins start from what
-//! uses them (`/mail/accounts/oauth`, `/mcp/servers/sign-in`) and come back here, to
+//! Bragnan may act there (email, calendars and contacts at Google or Microsoft, MCP servers, web APIs). Sign-ins start from what
+//! uses them (`/mail/accounts/oauth`, `/mcp/servers/sign-in`, `/apis/{id}/sign-in`) and come back here, to
 //! `/oauth/callback`, in the browser of the person who started them. Tokens are never returned.
 
 use axum::{
@@ -11,6 +11,7 @@ use axum::{
 };
 use bragnan_core::{Error, ErrorKind, app_links};
 use bragnan_db::{Scope, db_err};
+use bragnan_identity::session::AuthContext;
 use bragnan_oauth::connections::{self, Connection};
 use bragnan_oauth::flow::{self, Completed};
 use bragnan_oauth::{Failure, Purpose};
@@ -31,6 +32,8 @@ pub struct ProvidersDto {
     pub google: bool,
     /// Sign-in with Microsoft is set up (email).
     pub microsoft: bool,
+    /// Where a service sends the browser back after a sign-in: what to write where an app is registered there.
+    pub callback_url: String,
 }
 
 #[utoipa::path(get, operation_id = "listOAuthProviders", path = "/api/v1/oauth/providers", tag = "oauth",
@@ -39,6 +42,7 @@ pub async fn providers(State(state): State<AppState>, _auth: Authed) -> Json<Pro
     Json(ProvidersDto {
         google: state.oauth.google.is_some(),
         microsoft: state.oauth.microsoft.is_some(),
+        callback_url: state.oauth.redirect_uri.clone(),
     })
 }
 
@@ -72,7 +76,8 @@ pub async fn check(
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<Connection>> {
     limit(&state, ctx.user_id)?;
-    let c = connections::check(&state.db, &state.envelope, &state.oauth, ctx.scope(), id).await?;
+    let clients = state.oauth.also_reaching(&state.cfg.api_private);
+    let c = connections::check(&state.db, &state.envelope, &clients, ctx.scope(), id).await?;
     Ok(Json(c))
 }
 
@@ -151,7 +156,7 @@ pub async fn callback(
     let done = flow::complete_from(
         &state.db,
         &state.envelope,
-        &state.oauth,
+        &state.oauth.also_reaching(&state.cfg.api_private),
         scope,
         &st,
         q.iss.as_deref(),
@@ -166,13 +171,21 @@ pub async fn callback(
             return back("connections", f.code());
         }
     };
-    let (section, outcome) = finish(&state, scope, &completed).await;
+    let (section, outcome) = finish(&state, &ctx, &completed).await;
     back(section, &outcome)
 }
 
 /// Hands a completed sign-in to what it was for; returns the settings section and the outcome.
-async fn finish(state: &AppState, scope: Scope, c: &Completed) -> (&'static str, String) {
+async fn finish(state: &AppState, ctx: &AuthContext, c: &Completed) -> (&'static str, String) {
+    let scope = ctx.scope();
     match c.purpose {
+        Purpose::Api => (
+            "apis",
+            match super::apis::finish_sign_in(state, ctx, c).await {
+                Ok(()) => "connected".into(),
+                Err(code) => code,
+            },
+        ),
         Purpose::Mail => (
             "email",
             match super::mail::finish_oauth(state, scope, c).await {

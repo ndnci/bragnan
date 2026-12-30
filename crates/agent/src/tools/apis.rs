@@ -14,13 +14,14 @@ use std::collections::BTreeMap;
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
+use bragnan_apis::account;
 use bragnan_apis::connect::{self, Request};
 use bragnan_apis::graphql::{self, Does};
 use bragnan_apis::http::{Answer, Failure, Key, Net};
 use bragnan_apis::services::{self, ListedOperation};
 use bragnan_apis::store::{self, Connection, Proposal, Update};
 use bragnan_apis::{Auth, Custom, Kind, Setup, Target};
-use bragnan_core::error::Error;
+use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use bragnan_net::Policy;
 use bragnan_net::reqwest::Method;
@@ -607,11 +608,26 @@ impl Caller<'_> {
                 ),
             ));
         }
-        let mut tx = self.db.scoped(self.scope).await?;
         let reason = format!("api:{}", c.slug);
-        let key = store::keys(&mut tx, self.envelope, self.scope, target, c.secret_id, &reason).await;
-        tx.commit().await.map_err(db_err)?;
-        key.map_err(|_| {
+        let clients = crate::providers::sign_in_clients().also_reaching(self.private);
+        let key = account::keys(
+            self.db,
+            self.envelope,
+            &clients,
+            self.scope,
+            target,
+            c.into(),
+            &reason,
+        )
+        .await;
+        key.map_err(|e| {
+            if target.auth.sign_in_page().is_some() {
+                return if e.kind == ErrorKind::Unavailable {
+                    Unsent::Unanswered(Failure::Unreachable, target.host())
+                } else {
+                    Unsent::NotReady("sign_in", sign_in_needed(c))
+                };
+            }
             Unsent::NotReady(
                 "no_key",
                 format!(
@@ -660,6 +676,15 @@ impl CallTool {
     }
 }
 
+fn sign_in_needed(c: &Connection) -> String {
+    format!(
+        "The person has to sign in to {} on the service's own page: the button Sign in is on its card in [My \
+         Bragnan → APIs]({}). Tell them so, and do not try again before.",
+        c.name,
+        bragnan_core::app_links::section("apis").unwrap_or("/account")
+    )
+}
+
 fn read_only(c: &Connection) -> String {
     format!(
         "The person lets you read from {} but not change anything. If they want you to, they can turn on \
@@ -671,6 +696,9 @@ fn read_only(c: &Connection) -> String {
 /// Why an API may have refused the key: a wrong key, or a right one sent the wrong way. Told together, or the
 /// person replaces a key that was good.
 fn key_refused(c: &Connection, target: &Target, private: &[String]) -> String {
+    if target.auth.sign_in_page().is_some() {
+        return format!("{} no longer takes this sign-in. {}", c.name, sign_in_needed(c));
+    }
     let known = c
         .setup
         .as_ref()
@@ -802,11 +830,12 @@ fn auth_schema() -> Value {
         "type": "object",
         "description": "How a key is sent. Never put a key here: the person chooses one from their vault.",
         "properties": {
-            "as": { "type": "string", "enum": ["none", "bearer", "basic", "header", "query", "oauth2"] },
+            "as": { "type": "string", "enum": ["none", "bearer", "basic", "header", "query", "oauth2", "account"], "description": "oauth2: client credentials, Bragnan acts as the app; account: the person signs in on the service's own page (authorization code), Bragnan acts as them" },
             "name": { "type": "string", "maxLength": 100, "description": "Header or query parameter name" },
             "prefix": { "type": "string", "maxLength": 40, "description": "Word before the key in the header, e.g. Bot" },
             "username": { "type": "string", "maxLength": 100, "description": "basic: what the user name is (\"your email address\"); query: the parameter that carries a second key" },
-            "token_url": { "type": "string", "maxLength": 500, "description": "oauth2 client credentials: where tokens are given" },
+            "token_url": { "type": "string", "maxLength": 500, "description": "oauth2 and account: where tokens are given" },
+            "authorize_url": { "type": "string", "maxLength": 1000, "description": "account: the page where the person signs in" },
             "scopes": { "type": "array", "maxItems": 50, "items": { "type": "string", "maxLength": 200 } }
         },
         "required": ["as"],
@@ -869,9 +898,13 @@ static CONNECT_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   api_write. Use a ready-made service when there is one; otherwise read the API's official \
                   documentation first and describe it. Nothing is contacted: the person reads the proposal in \
                   My Bragnan → APIs, chooses the key in their vault and approves. Never ask for a key in the \
-                  conversation. An API that acts for somebody only after they signed in on a page of its own (OAuth \
-                  with an authorization code, or signed requests) cannot be connected yet: say so before they \
-                  prepare anything for it, and never plan to exchange a code or to renew a token yourself.",
+                  conversation. An API that acts for somebody once they signed in on a page of its own (OAuth 2 with an \
+                  authorization code) is `account`: they register an app at the service, with the callback \
+                  address this Bragnan gives (tool about_bragnan), and paste its client ID and secret on the \
+                  card; the button Sign in does the rest, and Bragnan renews the access. Ask in `scopes` for \
+                  what they want and for lasting access (often offline_access or offline.access). Never \
+                  exchange a code or renew a token yourself. An API that wants every request signed (OAuth 1.0a) \
+                  cannot be connected: say so.",
     parameters: json!({
         "type": "object",
         "properties": setup_properties(),
@@ -1027,7 +1060,7 @@ fn setup_of(args: &Value, current: Option<&Setup>, private: &[String]) -> Result
 fn waits() -> String {
     format!(
         "Under your answer, the person sees a card where they read it, choose a key from their vault if it \
-         needs one, and approve or decline; the same is in [APIs]({}). Tell them so, with that link, and do \
+         needs one, and approve or decline, then sign in when the service wants it; the same is in [APIs]({}). Tell them so, with that link, and do \
          not use the connection before.",
         bragnan_core::app_links::section("apis").unwrap_or("/account")
     )
