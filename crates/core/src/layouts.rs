@@ -97,7 +97,11 @@ mod tests {
         assert_eq!((CHOICES[0], PHONES[0]), (INSTANCE, SAME));
         assert_eq!(find(" presence "), Some("presence"));
         assert_eq!(find("workbench-flow"), Some("workbench"), "one there was");
-        assert!(FORMER.iter().all(|(id, now)| !LAYOUTS.contains(id) && LAYOUTS.contains(now)));
+        assert!(
+            FORMER
+                .iter()
+                .all(|(id, now)| !LAYOUTS.contains(id) && LAYOUTS.contains(now))
+        );
         let drawn = |phone| -> Vec<&str> {
             let all = drawn().into_iter().filter(|d| d.phone == phone);
             all.map(|d| d.id).collect()

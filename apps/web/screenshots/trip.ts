@@ -148,7 +148,9 @@ export async function tellTrip(page: Page, moment: () => Moment = () => "done") 
     const last = n === EXCHANGES.length;
     return route.fulfill({
       contentType: "text/event-stream",
-      body: ["retry: 600000\n\n", ...story(last ? moment() : "done", EXCHANGES[n - 1]?.answer ?? "")].join(""),
+      body: ["retry: 600000\n\n", ...story(last ? moment() : "done", EXCHANGES[n - 1]?.answer ?? "")].join(
+        "",
+      ),
     });
   });
   await page.route("**/api/v1/runs/20000000-*/helpers**", (route) => {
@@ -178,7 +180,15 @@ export async function tellTrip(page: Page, moment: () => Moment = () => "done") 
       json: {
         found: all,
         helpers,
-        totals: { all, working: all, waiting: 0, done: 0, failed: 0, tokens: 8400 * +now, cost_micros: 1600 * +now },
+        totals: {
+          all,
+          working: all,
+          waiting: 0,
+          done: 0,
+          failed: 0,
+          tokens: 8400 * +now,
+          cost_micros: 1600 * +now,
+        },
       },
     });
   });
