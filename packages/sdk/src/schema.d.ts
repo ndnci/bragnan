@@ -1628,6 +1628,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/updates/pictures/{sha256}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A picture of the release notes. The server downloads it when somebody looks at it, never beforehand, checks
+         *     that it is the one of the signed list and keeps it in memory for a while: nothing is written on disk, and
+         *     the browser never speaks to where it comes from.
+         */
+        get: operations["getReleasePicture"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/users": {
         parameters: {
             query?: never;
@@ -21814,6 +21835,8 @@ export interface components {
             notes: {
                 [key: string]: string;
             };
+            /** @description What the notes show, each under one of their items. */
+            pictures?: components["schemas"]["ReleasePicture"][];
             /**
              * @description `safe`: the previous version can run on the updated database. `restore`: going back means
              *     restoring the backup made before updating.
@@ -21835,6 +21858,28 @@ export interface components {
             version: string;
             /** @description What is wanted of its notes, in the language of the person's app. */
             wanted: components["schemas"]["ReleaseNotesAs"];
+        };
+        /** @description A screen of a version, or what it was and what it became. */
+        ReleasePicture: {
+            after: components["schemas"]["ReleaseShot"];
+            before?: components["schemas"]["ReleaseShot"] | null;
+            /** @description What it shows, in English. */
+            caption: string;
+            /** @description The item of the notes it goes with, counted from 0 over all their lists. */
+            item: number;
+        };
+        /** @description A picture this instance serves: `getReleasePicture` gives it by its SHA-256. */
+        ReleasePictureFile: {
+            /** Format: int32 */
+            height: number;
+            sha256: string;
+            /** Format: int32 */
+            width: number;
+        };
+        /** @description The same screen in both themes. */
+        ReleaseShot: {
+            dark: components["schemas"]["ReleasePictureFile"];
+            light: components["schemas"]["ReleasePictureFile"];
         };
         Remembered: {
             item: components["schemas"]["MemoryItem"];
@@ -30140,6 +30185,52 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getReleasePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Its SHA-256, from the notes of a version */
+                sha256: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": number[];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

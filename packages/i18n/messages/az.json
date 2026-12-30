@@ -7496,6 +7496,12 @@
     "changelog": "Dəyişiklik jurnalı",
     "changelogOf": "{version} dəyişiklik jurnalı",
     "whatsNew": "{version} versiyasında nə yenilik var",
+    "pictures": {
+      "before": "Əvvəl",
+      "after": "Sonra",
+      "beforeOf": "Əvvəl: {caption}",
+      "afterOf": "Sonra: {caption}"
+    },
     "fullNotes": "Tam qeydlər",
     "noNotes": "Bu versiya üçün qeyd yoxdur.",
     "breaking": "Bu versiyada yeniləmədən əvvəl diqqətinizi tələb edən dəyişikliklər var. Əvvəlcə tam qeydləri oxuyun.",

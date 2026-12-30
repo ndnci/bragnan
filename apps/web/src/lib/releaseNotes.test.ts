@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { parseNotes, ReleaseNotes } from "./releaseNotes";
+import { itemsOf, parseNotes, ReleaseNotes } from "./releaseNotes";
 
 describe("release notes", () => {
   it("reads headings, items that run over several lines, and paragraphs", () => {
@@ -38,5 +38,15 @@ describe("release notes", () => {
     expect(html).toContain('href="https://example.org"');
     expect(html).not.toContain('href="javascript');
     expect(html).toContain("<code");
+  });
+
+  it("counts the items over all the lists, for what goes under one", () => {
+    const notes = "### A\n- One\n  goes on.\n- Two.\n\nWords.\n\n### B\n- Three.";
+    expect(itemsOf(notes)).toBe(3);
+    const html = renderToStaticMarkup(
+      createElement(ReleaseNotes, { notes, under: (item) => createElement("i", null, `picture ${item}`) }),
+    );
+    expect(html).toContain("One goes on.<i>picture 0</i>");
+    expect(html).toContain("Three.<i>picture 2</i>");
   });
 });

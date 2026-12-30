@@ -349,6 +349,27 @@ page (`apps/web/screenshots/record.ts`). A control that switches between views o
 `data-views`; a menu item the capture must never open (signing out) gets `data-tour="skip"`. A
 control that changes a setting gets neither: the capture must not change anything.
 
+## Pictures of a version
+
+What people notice in a version is written, and shown, by the pull request that makes it (ADR-0279).
+
+- **A file of its own, `changes/<topic>.md`**, in the pull request: a `###` heading, then `-` items for who uses Bragnan, as in
+  `CHANGELOG.md`, which nobody edits by hand any more: `release-prepare.sh` gathers these files into it. What nobody can
+  notice (tests, CI, a refactoring) has none.
+- **A change that shows has its pictures**: one to three for a pull request, chosen among those you took to check your work. Something
+  new: one picture. Something that changed: the same screen before and after, at the same size and with the same data. Take the
+  one before when you start: `main` in the demo is enough.
+- **Light and dark**, always both, in English, with `takeForNotes` (`apps/web/screenshots/mark.ts`) or by hand.
+- **Say where to look**: `scripts/release-pictures.py mark` draws a frame (`--box`) or an arrow (`--arrow`), blurs the rest
+  (`--focus`) and cuts (`--crop`). One mark is enough for most pictures; a new screen as a whole needs none. The places come from the page
+  (`--marks`), not from a guess. No word is ever drawn in a picture.
+- **Look at each picture** once marked, in both themes, before it is sent.
+- **Fictional data only, never a real instance**: `scripts/release-pictures.py upload` makes a picture public for good; GitHub has no way to
+  take it back. It prints the lines to paste under the item. Upload before the pull request is opened, so that CI runs once.
+- **Nothing to show?** Write why in the file: `<!-- No picture: the reason -->`.
+- Run `scripts/release-pictures.py check` before auto-merge. The **PR title** job says the same as a warning, and
+  `release-prepare.sh` names what has no picture: whoever prepares the version adds it.
+
 ## Handoff procedure
 
 Before stopping: update `.agent/HANDOFF.md` (branch, last commit, work in progress, exact commands,
