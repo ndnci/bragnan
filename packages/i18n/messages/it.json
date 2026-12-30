@@ -61,7 +61,12 @@
     "reload": "Ricarica",
     "copyScreen": "Copia il link a questa schermata",
     "search": "Cerca",
-    "settings": "Impostazioni dell’aspetto"
+    "settings": "Impostazioni dell’aspetto",
+    "duplicate": "Duplica",
+    "copyName": "{name} (copia)",
+    "duplicated": "Duplicato.",
+    "notBrief": "Ogni persona ha un solo riepilogo mattutino.",
+    "notScript": "Il suo programma è stato approvato per questa automazione. Chiedi a Bragnan un’altra simile."
   },
   "presence": {
     "greeting": "A cosa stai pensando?",
@@ -16955,6 +16960,8 @@
     "vaultKeep": "L'assistente l'aveva messo qui per una registrazione. Resta nella tua cassaforte per sempre.",
     "vaultAddField": "Per ciò che questo tipo di elemento non prevede, come un segreto client o un numero cliente. Scegli tu il nome e Bragnan può usarlo senza vederlo.",
     "vaultDuplicate": "Apre un nuovo elemento compilato a partire da questo. Cambi ciò che è diverso e salvi. L’originale resta com’è.",
+    "taskDuplicate": "Crea una nuova attività con le stesse note, data, priorità, lista ed etichette, da fare dall’inizio. Le sottoattività, i link e i promemoria non vengono copiati.",
+    "automationDuplicate": "Apre una nuova automazione compilata a partire da questa. Cambia ciò che è diverso: non viene creato nulla finché non salvi.",
     "api": {
       "check": "Chiama il servizio ora con la chiave salvata, per vedere che risponde ancora. Nulla cambia lì.",
       "read": "Apre tutto ciò che gli sarebbe consentito fare, perché tu possa controllare o correggere prima di accettare.",

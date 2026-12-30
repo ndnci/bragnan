@@ -61,7 +61,12 @@
     "reload": "Vernieuwen",
     "copyScreen": "Link naar dit scherm kopiëren",
     "search": "Zoeken",
-    "settings": "Weergave-instellingen"
+    "settings": "Weergave-instellingen",
+    "duplicate": "Dupliceren",
+    "copyName": "{name} (kopie)",
+    "duplicated": "Gedupliceerd.",
+    "notBrief": "Iedereen heeft één ochtendbriefing.",
+    "notScript": "Het programma is goedgekeurd voor deze automatisering. Vraag Bragnan om nog zo’n automatisering."
   },
   "presence": {
     "greeting": "Waar denk je aan?",
@@ -16955,6 +16960,8 @@
     "vaultKeep": "De assistent had het hier geplaatst voor een aanmelding. Het blijft voorgoed in je kluis.",
     "vaultAddField": "Voor wat in dit soort item geen plaats heeft, zoals een clientgeheim of een klantnummer. Jij kiest de naam, en Bragnan kan het gebruiken zonder het te zien.",
     "vaultDuplicate": "Opent een nieuw item, ingevuld op basis van dit item. Je past aan wat anders is en slaat op. Het origineel blijft zoals het is.",
+    "taskDuplicate": "Maakt een nieuwe taak met dezelfde notities, datum, prioriteit, lijst en labels, vanaf het begin te doen. Subtaken, links en herinneringen worden niet gekopieerd.",
+    "automationDuplicate": "Opent een nieuwe automatisering, ingevuld op basis van deze. Wijzig wat anders is: er wordt niets gemaakt tot je opslaat.",
     "api": {
       "check": "Roept de service nu aan met de opgeslagen sleutel, om te zien of die nog antwoordt. Er verandert daar niets.",
       "read": "Opent alles wat de API zou mogen doen, zodat je het kunt controleren of corrigeren voordat je het accepteert.",

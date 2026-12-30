@@ -61,7 +61,12 @@
     "reload": "Recargar",
     "copyScreen": "Copiar el enlace a esta pantalla",
     "search": "Buscar",
-    "settings": "Ajustes de apariencia"
+    "settings": "Ajustes de apariencia",
+    "duplicate": "Duplicar",
+    "copyName": "{name} (copia)",
+    "duplicated": "Duplicado.",
+    "notBrief": "Cada persona tiene un solo resumen matutino.",
+    "notScript": "Su programa se aprobó para esta automatización. Pide a Bragnan otra parecida."
   },
   "presence": {
     "greeting": "¿Qué tienes en mente?",
@@ -16955,6 +16960,8 @@
     "vaultKeep": "El asistente lo había puesto aquí para un registro. Se queda en tu bóveda para siempre.",
     "vaultAddField": "Para lo que este tipo de elemento no prevé, como un secreto de cliente o un número de cliente. Tú eliges el nombre y Bragnan puede usarlo sin verlo.",
     "vaultDuplicate": "Abre un elemento nuevo relleno a partir de este. Cambias lo que sea distinto y guardas. El original se queda como está.",
+    "taskDuplicate": "Crea una tarea nueva con las mismas notas, fecha, prioridad, lista y etiquetas, por hacer desde el principio. Las subtareas, los enlaces y los recordatorios no se copian.",
+    "automationDuplicate": "Abre una automatización nueva rellenada a partir de esta. Cambia lo que sea distinto: no se crea nada hasta que guardes.",
     "api": {
       "check": "Llama al servicio ahora con la clave guardada, para ver que sigue respondiendo. Nada cambia allí.",
       "read": "Abre todo lo que se le permitiría hacer, para que lo revises o corrijas antes de aceptar.",

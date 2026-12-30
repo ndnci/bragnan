@@ -61,7 +61,12 @@
     "reload": "Yenilə",
     "copyScreen": "Bu ekranın keçidini kopyala",
     "search": "Axtar",
-    "settings": "Görünüş ayarları"
+    "settings": "Görünüş ayarları",
+    "duplicate": "Dublikat yarat",
+    "copyName": "{name} (surət)",
+    "duplicated": "Surəti yaradıldı.",
+    "notBrief": "Hər kəsin bir səhər brifinqi var.",
+    "notScript": "Proqramı bu avtomatlaşdırma üçün təsdiqlənib. Bragnan-dan buna bənzər birini də istəyin."
   },
   "presence": {
     "greeting": "Nə düşünürsünüz?",
@@ -16955,6 +16960,8 @@
     "vaultKeep": "Köməkçi bunu qeydiyyat üçün buraya qoymuşdu. O, həmişəlik sizin seyfinizdə qalır.",
     "vaultAddField": "Bu növ elementdə yeri olmayanlar üçün, məsələn, kliyent sirri və ya müştəri nömrəsi. Adını siz seçirsiniz, Bragnan isə onu görmədən istifadə edə bilir.",
     "vaultDuplicate": "Bu elementə əsasən doldurulmuş yeni element açır. Fərqli olanı dəyişib yadda saxlayırsınız. Orijinal olduğu kimi qalır.",
+    "taskDuplicate": "Eyni qeydlər, tarix, prioritet, siyahı və etiketlərlə, əvvəldən görüləcək yeni tapşırıq yaradır. Alt tapşırıqlar, keçidlər və xatırlatmalar kopyalanmır.",
+    "automationDuplicate": "Bundan doldurulmuş yeni avtomatlaşdırma açır. Fərqli olanı dəyişin: yadda saxlayana qədər heç nə yaradılmır.",
     "api": {
       "check": "Xidmətə indi saxlanılmış açarla zəng edir ki, onun hələ də cavab verdiyini görsün. Orada heç nə dəyişmir.",
       "read": "İcazə veriləcək hər şeyi açır ki, qəbul etməzdən əvvəl yoxlayasınız və ya düzəldəsiniz.",

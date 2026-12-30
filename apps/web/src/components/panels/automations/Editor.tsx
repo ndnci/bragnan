@@ -79,18 +79,24 @@ const GITHUB_ACTIONS: Record<string, readonly string[]> = {
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 const num = (v: unknown, d: number) => (typeof v === "number" ? v : d);
 
-/** Creates or edits an automation, with a dry run of its next occurrences. */
+/** Creates or edits an automation, with a dry run of its next occurrences. A new one may start from another, which stays as it is. */
 export function AutomationEditor({
-  automation: a,
+  automation,
+  from,
   onDone,
   onClose,
+  onDuplicate,
 }: {
   automation: Automation | null;
+  from?: Automation | null;
   onDone: (id: string) => void;
   onClose: () => void;
+  onDuplicate: (automation: Automation) => void;
 }) {
   const t = useTranslations("automations");
   const tc = useTranslations();
+  const tr = useTranslations("rightClick");
+  const tips = useTranslations("tips");
   const format = useFormatter();
   const notify = useNotify();
   const userTz = useTimeZone();
@@ -98,9 +104,12 @@ export function AutomationEditor({
   const budgets = useBudgets();
   const save = useSaveAutomation();
   const preview = usePreviewAutomation();
+  const a = automation ?? from ?? null;
   const cfg = (a?.action_config ?? {}) as Record<string, unknown>;
 
-  const [name, setName] = useState(a?.name ?? "");
+  const [name, setName] = useState(
+    from ? tr("copyName", { name: from.name }).slice(0, 120) : (automation?.name ?? ""),
+  );
   const [goal, setGoal] = useState(a?.goal ?? "");
   const [trigger, setTrigger] = useState<Trigger>(a?.trigger ?? "schedule");
   const parsed = a?.schedule_kind === "rrule" && a.schedule ? fromRrule(a.schedule) : null;
@@ -228,7 +237,7 @@ export function AutomationEditor({
     setError(null);
     if (!isChosen()) return;
     save.mutate(
-      { id: a?.id ?? null, body: definition() },
+      { id: automation?.id ?? null, body: definition() },
       {
         onSuccess: (saved) => {
           notify.saved();
@@ -254,11 +263,25 @@ export function AutomationEditor({
   return (
     <Card
       id="automation-editor"
-      title={a ? t("editTitle", { name: a.name }) : t("newTitle")}
+      title={automation ? t("editTitle", { name: automation.name }) : t("newTitle")}
       actions={
-        <Button size="compact-sm" variant="default" onClick={onClose}>
-          {t("backToList")}
-        </Button>
+        <>
+          {automation && (
+            <Explained info={tips("automationDuplicate")}>
+              <Button
+                size="compact-sm"
+                variant="default"
+                leftSection={<IconCopy size={14} aria-hidden="true" />}
+                onClick={() => onDuplicate(automation)}
+              >
+                {tr("duplicate")}
+              </Button>
+            </Explained>
+          )}
+          <Button size="compact-sm" variant="default" onClick={onClose}>
+            {t("backToList")}
+          </Button>
+        </>
       }
     >
       {/* What is missing is said beside its field, in the language of the app: not by the browser. */}
@@ -449,7 +472,7 @@ export function AutomationEditor({
             </div>
           )}
 
-          {inService && <ServiceEvent of={service} follows={a?.follows} />}
+          {inService && <ServiceEvent of={service} follows={automation?.follows} />}
 
           {trigger === "webhook" && <p className="m-0 text-xs text-muted">{t("webhook.intro")}</p>}
           {trigger === "manual" && <p className="m-0 text-xs text-muted">{t("manualIntro")}</p>}
@@ -672,7 +695,7 @@ export function AutomationEditor({
           </SubmitButton>
         </div>
       </form>
-      {a?.trigger === "webhook" && <WebhookSecret automation={a} />}
+      {automation?.trigger === "webhook" && <WebhookSecret automation={automation} />}
     </Card>
   );
 }

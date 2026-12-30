@@ -65,7 +65,7 @@ export function RightClick() {
       const [only] = thing?.acts ?? [];
       // A thing whose one button is a menu shows that menu.
       const own = thing?.acts.length === 1 && thing.element.querySelector("[aria-haspopup=menu]");
-      if (only && own) return only.run();
+      if (only && own) return only.run?.();
       n += 1;
       setAt({ x, y, link, n, thing: thing ?? placeAt(target, says.current) });
       setShown(true);
@@ -217,18 +217,31 @@ function Group({ acts, first }: { acts: Act[]; first: boolean }) {
 }
 
 function OneAct({ act }: { act: Act }) {
+  if (act.acts && act.off === undefined)
+    return (
+      <Menu.Sub>
+        <Menu.Sub.Target>
+          <Menu.Sub.Item leftSection={<Drawn act={act} />}>{act.label}</Menu.Sub.Item>
+        </Menu.Sub.Target>
+        <Menu.Sub.Dropdown data-right-click maw={280}>
+          {act.acts.map((a) => (
+            <OneAct key={a.id} act={a} />
+          ))}
+        </Menu.Sub.Dropdown>
+      </Menu.Sub>
+    );
   const under = act.off ?? act.hint;
   return (
     <Menu.Item
       color={act.danger ? "red" : undefined}
       disabled={act.off !== undefined}
       data-reason-shown
-      leftSection={<Drawn icon={act.icon} />}
+      leftSection={<Drawn act={act} />}
       rightSection={act.on ? <IconCheck size={14} aria-hidden="true" /> : undefined}
       aria-checked={act.on}
       role={act.on === undefined ? undefined : "menuitemcheckbox"}
       // Once this menu is away: what the button opens takes the focus.
-      onClick={() => window.setTimeout(act.run)}
+      onClick={() => act.run && window.setTimeout(act.run)}
     >
       {act.label}
       {under && <small className="block whitespace-normal text-[11px] text-muted">{under}</small>}
@@ -237,7 +250,13 @@ function OneAct({ act }: { act: Act }) {
 }
 
 /** The drawing of the button, copied; its room is kept without one, so that names line up. */
-function Drawn({ icon }: { icon?: Element }) {
+function Drawn({ act: { icon, sign } }: { act: Act }) {
+  if (sign)
+    return (
+      <span aria-hidden="true" className="inline-grid h-4 w-4 place-items-center">
+        {sign}
+      </span>
+    );
   return (
     <span
       aria-hidden="true"

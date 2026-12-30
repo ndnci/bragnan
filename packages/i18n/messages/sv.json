@@ -61,7 +61,12 @@
     "reload": "Läs in igen",
     "copyScreen": "Kopiera länken till den här skärmen",
     "search": "Sök",
-    "settings": "Inställningar för utseende"
+    "settings": "Inställningar för utseende",
+    "duplicate": "Duplicera",
+    "copyName": "{name} (kopia)",
+    "duplicated": "Duplicerad.",
+    "notBrief": "Varje person har en enda morgonbriefing.",
+    "notScript": "Dess program godkändes för den här automatiseringen. Be Bragnan om en till av samma slag."
   },
   "presence": {
     "greeting": "Vad tänker du på?",
@@ -16955,6 +16960,8 @@
     "vaultKeep": "Assistenten hade lagt den här för en registrering. Den stannar i valvet för gott.",
     "vaultAddField": "För det som den här typen av objekt saknar plats för, som en klienthemlighet eller ett kundnummer. Du väljer namnet, och Bragnan kan använda det utan att se det.",
     "vaultDuplicate": "Öppnar ett nytt objekt ifyllt från det här. Du ändrar det som skiljer sig och sparar. Originalet förblir som det är.",
+    "taskDuplicate": "Skapar en ny uppgift med samma anteckningar, datum, prioritet, lista och etiketter, att göra från början. Underuppgifter, länkar och påminnelser kopieras inte.",
+    "automationDuplicate": "Öppnar en ny automatisering ifylld utifrån den här. Ändra det som skiljer sig: inget skapas förrän du sparar.",
     "api": {
       "check": "Anropar tjänsten nu med den sparade nyckeln, för att se att den fortfarande svarar. Inget ändras där.",
       "read": "Öppnar allt den skulle få göra, så att du kan kontrollera eller rätta det innan du godkänner.",

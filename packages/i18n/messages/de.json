@@ -61,7 +61,12 @@
     "reload": "Neu laden",
     "copyScreen": "Link zu dieser Ansicht kopieren",
     "search": "Suchen",
-    "settings": "Darstellung einstellen"
+    "settings": "Darstellung einstellen",
+    "duplicate": "Duplizieren",
+    "copyName": "{name} (Kopie)",
+    "duplicated": "Dupliziert.",
+    "notBrief": "Jede Person hat ein einziges Morgenbriefing.",
+    "notScript": "Ihr Programm wurde für diese Automatisierung genehmigt. Bitte Bragnan um eine weitere dieser Art."
   },
   "presence": {
     "greeting": "Was beschäftigt dich?",
@@ -16955,6 +16960,8 @@
     "vaultKeep": "Der Assistent hatte es hier für eine Anmeldung abgelegt. Es bleibt dauerhaft in deinem Tresor.",
     "vaultAddField": "Für das, wofür diese Art von Eintrag keinen Platz hat, etwa ein Client-Geheimnis oder eine Kundennummer. Du wählst den Namen, und Bragnan kann es nutzen, ohne es zu sehen.",
     "vaultDuplicate": "Öffnet einen neuen Eintrag mit den Angaben aus diesem. Du änderst, was anders ist, und speicherst. Das Original bleibt, wie es ist.",
+    "taskDuplicate": "Erstellt eine neue Aufgabe mit denselben Notizen, Datum, Priorität, Liste und Labels, von Anfang an zu erledigen. Unteraufgaben, Links und Erinnerungen werden nicht kopiert.",
+    "automationDuplicate": "Öffnet eine neue Automatisierung, ausgefüllt nach dieser. Ändere, was anders ist: Vor dem Speichern wird nichts erstellt.",
     "api": {
       "check": "Ruft den Dienst jetzt mit dem gespeicherten Schlüssel auf, um zu sehen, ob er noch antwortet. Dort ändert sich nichts.",
       "read": "Öffnet alles, was er tun dürfte, damit du es prüfen oder korrigieren kannst, bevor du zustimmst.",

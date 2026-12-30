@@ -61,7 +61,12 @@
     "reload": "Actualiser",
     "copyScreen": "Copier le lien de cet écran",
     "search": "Rechercher",
-    "settings": "Réglages d’apparence"
+    "settings": "Réglages d’apparence",
+    "duplicate": "Dupliquer",
+    "copyName": "{name} (copie)",
+    "duplicated": "Dupliqué.",
+    "notBrief": "Chaque personne a un seul résumé matinal.",
+    "notScript": "Son programme a été approuvé pour cette automatisation. Demandez-en une autre du même genre à Bragnan."
   },
   "presence": {
     "greeting": "À quoi pensez-vous ?",
@@ -16955,6 +16960,8 @@
     "vaultKeep": "L’assistant l’avait mis ici pour une inscription. Il reste pour de bon dans votre coffre.",
     "vaultAddField": "Pour ce que ce type d’élément ne prévoit pas, comme un secret client ou un numéro de client. Vous choisissez son nom, et Bragnan peut s’en servir sans le voir.",
     "vaultDuplicate": "Ouvre un nouvel élément rempli à partir de celui-ci. Vous changez ce qui diffère, puis vous enregistrez. L’original reste tel quel.",
+    "taskDuplicate": "Crée une nouvelle tâche avec les mêmes notes, date, priorité, liste et étiquettes, à faire depuis le début. Les sous-tâches, les liens et les rappels ne sont pas copiés.",
+    "automationDuplicate": "Ouvre une nouvelle automatisation remplie à partir de celle-ci. Changez ce qui diffère : rien n’est créé avant l’enregistrement.",
     "api": {
       "check": "Appelle le service maintenant avec la clé enregistrée, pour voir s’il répond toujours. Rien n’y change.",
       "read": "Ouvre tout ce qu’il aurait le droit de faire, pour que vous puissiez le vérifier ou le corriger avant d’accepter.",

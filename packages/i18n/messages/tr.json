@@ -61,7 +61,12 @@
     "reload": "Yenile",
     "copyScreen": "Bu ekranın bağlantısını kopyala",
     "search": "Ara",
-    "settings": "Görünüm ayarları"
+    "settings": "Görünüm ayarları",
+    "duplicate": "Çoğalt",
+    "copyName": "{name} (kopya)",
+    "duplicated": "Çoğaltıldı.",
+    "notBrief": "Her kişinin tek bir sabah özeti vardır.",
+    "notScript": "Programı bu otomasyon için onaylandı. Bragnan’dan buna benzer bir tane daha isteyin."
   },
   "presence": {
     "greeting": "Ne düşünüyorsunuz?",
@@ -16955,6 +16960,8 @@
     "vaultKeep": "Asistan bunu bir kayıt için buraya koymuştu. Kasanızda kalıcı olarak kalır.",
     "vaultAddField": "Bu tür bir öğede yeri olmayanlar için, örneğin bir istemci sırrı veya müşteri numarası. Adını siz seçersiniz; Bragnan onu görmeden kullanabilir.",
     "vaultDuplicate": "Bu öğeye göre doldurulmuş yeni bir öğe açar. Farklı olanı değiştirip kaydedersiniz. Asıl öğe olduğu gibi kalır.",
+    "taskDuplicate": "Aynı notlar, tarih, öncelik, liste ve etiketlerle, baştan yapılacak yeni bir görev oluşturur. Alt görevler, bağlantılar ve hatırlatıcılar kopyalanmaz.",
+    "automationDuplicate": "Bundan doldurulmuş yeni bir otomasyon açar. Farklı olanı değiştirin: kaydedene kadar hiçbir şey oluşturulmaz.",
     "api": {
       "check": "Kaydedilen anahtarla şimdi hizmeti çağırır, hâlâ yanıt verip vermediğini görmek için. Orada hiçbir şey değişmez.",
       "read": "İzin verilecek her şeyi açar, kabul etmeden önce kontrol etmeniz veya düzeltmeniz için.",

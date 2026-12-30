@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { browsersOwn, inGroups, placeAt, thingAt } from "./rightClick";
+import { browsersOwn, inGroups, moreActs, placeAt, thingAt } from "./rightClick";
 
 const says = { open: "Open", close: "Close" };
 const at = (selector: string) => document.querySelector<HTMLElement>(selector)!;
@@ -26,7 +26,7 @@ describe("the menu of a right-click", () => {
     expect(thing.name).toBe("budget.pdf");
     expect(thing.acts.map((a) => a.label)).toEqual(["Open", "Rename", "Delete"]);
     expect(thing.acts[1]!.icon?.id).toBe("pen");
-    thing.acts[1]!.run();
+    thing.acts[1]!.run!();
     expect(pressed).toHaveBeenCalledOnce();
     expect(inGroups(thing.acts, ["Open"]).map((g) => g.map((a) => a.label))).toEqual([
       ["Open"],
@@ -71,6 +71,12 @@ describe("the menu of a right-click", () => {
     document.body.innerHTML = `<ul><li id="row"><form><button>Save</button></form>
       <div role="radiogroup"><button>Day</button></div><button aria-haspopup="listbox">Euro</button><button>Delete</button></li></ul>`;
     expect(labels("#row")).toEqual(["Delete"]);
+  });
+
+  it("adds what is only on the screen of the thing", () => {
+    document.body.innerHTML = `<ul><li id="row"><button class="text-start">Call the bank</button></li></ul>`;
+    moreActs.set(at("#row"), () => [{ id: "copy", label: "Duplicate", run: vi.fn() }]);
+    expect(labels("#row")).toEqual(["Open", "Duplicate"]);
   });
 
   it("offers on an empty place what the card there, or its screen, has at its top", () => {

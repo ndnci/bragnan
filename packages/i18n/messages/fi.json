@@ -61,7 +61,12 @@
     "reload": "Lataa uudelleen",
     "copyScreen": "Kopioi tämän näytön linkki",
     "search": "Hae",
-    "settings": "Ulkoasun asetukset"
+    "settings": "Ulkoasun asetukset",
+    "duplicate": "Monista",
+    "copyName": "{name} (kopio)",
+    "duplicated": "Kahdennettu.",
+    "notBrief": "Jokaisella on yksi aamukatsaus.",
+    "notScript": "Sen ohjelma hyväksyttiin tälle automaatiolle. Pyydä Bragnanilta toinen samanlainen."
   },
   "presence": {
     "greeting": "Mitä mielessäsi on?",
@@ -16955,6 +16960,8 @@
     "vaultKeep": "Avustaja oli laittanut sen tänne rekisteröitymistä varten. Se jää holviisi pysyvästi.",
     "vaultAddField": "Sille, mille tällaisessa kohteessa ei ole paikkaa, kuten asiakassalaisuudelle tai asiakasnumerolle. Valitset nimen, ja Bragnan voi käyttää sitä näkemättä sitä.",
     "vaultDuplicate": "Avaa uuden kohteen, joka on täytetty tämän pohjalta. Muutat sen, mikä eroaa, ja tallennat. Alkuperäinen pysyy ennallaan.",
+    "taskDuplicate": "Luo uuden tehtävän, jossa on samat muistiinpanot, päivä, prioriteetti, lista ja tunnisteet, alusta alkaen tehtäväksi. Alitehtäviä, linkkejä ja muistutuksia ei kopioida.",
+    "automationDuplicate": "Avaa uuden automaation, joka on täytetty tämän pohjalta. Muuta se, mikä on erilaista: mitään ei luoda ennen tallentamista.",
     "api": {
       "check": "Kutsuu palvelua nyt tallennetulla avaimella nähdäkseen, että se vastaa edelleen. Mikään ei muutu siellä.",
       "read": "Avaa kaiken, mitä sen sallittaisiin tehdä, jotta voit tarkistaa tai korjata sen ennen hyväksymistä.",

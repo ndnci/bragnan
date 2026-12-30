@@ -61,7 +61,12 @@
     "reload": "Genindlæs",
     "copyScreen": "Kopiér linket til denne skærm",
     "search": "Søg",
-    "settings": "Indstillinger for udseende"
+    "settings": "Indstillinger for udseende",
+    "duplicate": "Dupliker",
+    "copyName": "{name} (kopi)",
+    "duplicated": "Duplikeret.",
+    "notBrief": "Hver person har én morgenbriefing.",
+    "notScript": "Dens program blev godkendt til denne automatisering. Bed Bragnan om en anden af samme slags."
   },
   "presence": {
     "greeting": "Hvad har du på hjerte?",
@@ -16955,6 +16960,8 @@
     "vaultKeep": "Assistenten havde lagt den her til en tilmelding. Den bliver i din boks for altid.",
     "vaultAddField": "Til det, som denne slags element ikke har plads til, f.eks. en klienthemmelighed eller et kundenummer. Du vælger navnet, og Bragnan kan bruge det uden at se det.",
     "vaultDuplicate": "Åbner et nyt element udfyldt ud fra dette. Du ændrer det, der er anderledes, og gemmer. Originalen forbliver, som den er.",
+    "taskDuplicate": "Opretter en ny opgave med de samme noter, dato, prioritet, liste og etiketter, som skal laves fra begyndelsen. Underopgaver, links og påmindelser kopieres ikke.",
+    "automationDuplicate": "Åbner en ny automatisering udfyldt ud fra denne. Ret det, der er anderledes: intet oprettes, før du gemmer.",
     "api": {
       "check": "Kalder tjenesten nu med den gemte nøgle for at se, at den stadig svarer. Intet ændres der.",
       "read": "Åbner alt, hvad den ville have lov til at gøre, så du kan kontrollere eller rette det, før du accepterer.",

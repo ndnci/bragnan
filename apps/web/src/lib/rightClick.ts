@@ -1,6 +1,8 @@
 // The menu of a right-click (ADR-0275): what can be done with the thing under the pointer, read from the buttons that thing already
 // has. So it is everywhere, and never does anything another way than its button: same question before, same reason when it is off.
 
+import type { ReactNode } from "react";
+
 /** Something to do, as the menu shows it. */
 export interface Act {
   id: string;
@@ -9,14 +11,21 @@ export interface Act {
   hint?: string;
   /** The drawing of its button. */
   icon?: Element;
+  /** The same, for what has no button on the row. */
+  sign?: ReactNode;
   /** It deletes, or takes something away. */
   danger?: boolean;
   /** Why it cannot be done now. */
   off?: string;
   /** A switch or a tick: whether it is on. */
   on?: boolean;
-  run: () => void;
+  run?: () => void;
+  /** Its own menu, instead of something to do. */
+  acts?: Act[];
 }
+
+/** What a thing offers besides its own buttons (lib/thing.ts), read when its menu opens. */
+export const moreActs = new WeakMap<Element, () => Act[]>();
 
 export interface Thing {
   element: Element;
@@ -132,7 +141,7 @@ export function thingAt(target: Element, says: { open: string; close: string }):
   for (let el = target.closest(THINGS); el; el = el.parentElement?.closest(THINGS) ?? null) {
     // A line of a list somebody wrote is not a thing.
     if (el.closest(".markdown")) continue;
-    const acts = actsIn(el, says);
+    const acts = [...actsIn(el, says), ...(moreActs.get(el)?.() ?? [])];
     if (acts.length) return { element: el, name: nameOf(el), acts };
   }
   return null;

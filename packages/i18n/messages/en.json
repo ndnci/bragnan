@@ -61,7 +61,12 @@
     "reload": "Reload",
     "copyScreen": "Copy the link to this screen",
     "search": "Search",
-    "settings": "Appearance settings"
+    "settings": "Appearance settings",
+    "duplicate": "Duplicate",
+    "copyName": "{name} (copy)",
+    "duplicated": "Duplicated.",
+    "notBrief": "Each person has one morning brief.",
+    "notScript": "Its program was approved for this automation. Ask Bragnan for another one like it."
   },
   "presence": {
     "greeting": "What’s on your mind?",
@@ -16955,6 +16960,8 @@
     "vaultKeep": "The assistant had put it here for a sign-up. It stays in your vault for good.",
     "vaultAddField": "For what this kind of item has no place for, such as a client secret or a customer number. You choose its name, and Bragnan can use it without seeing it.",
     "vaultDuplicate": "Opens a new item filled in from this one. You change what differs, then save. The original stays as it is.",
+    "taskDuplicate": "Makes a new task with the same notes, date, priority, list and labels, to do from the start. Subtasks, links and reminders are not copied.",
+    "automationDuplicate": "Opens a new automation filled in from this one. Change what differs: nothing is made until you save.",
     "api": {
       "check": "Calls the service now with the saved key, to see that it still answers. Nothing changes there.",
       "read": "Opens everything it would be allowed to do, for you to check or correct before you accept.",
