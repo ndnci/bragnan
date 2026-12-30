@@ -1962,6 +1962,7 @@
       "out_of_range": "数值超出范围。",
       "range": "数值超出范围。",
       "too_many": "项目过多。",
+      "too_many_files": "一次太多了：最多 {$filesAtOnce} 个文件和文件夹。",
       "too_large": "过大。",
       "length": "长度错误。",
       "contains_secret": "看起来像机密：请将其存储在保险库中。",
@@ -2265,7 +2266,9 @@
       "authorize_url": "请输入登录页面的地址（https://）。",
       "goal_under_way": "此对话已有一个正在进行的目标。",
       "goal_private": "私密对话没有目标：其中的内容不会保留。",
-      "goals_full": "已有 {$goalsOpen} 个目标正在进行中。请等待其中一个结束，或放弃一个。"
+      "goals_full": "已有 {$goalsOpen} 个目标正在进行中。请等待其中一个结束，或放弃一个。",
+      "in_trash": "此项在回收站中。请先将其恢复。",
+      "not_in_trash": "只有回收站中的内容才能被永久删除。请先将其移到回收站。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -5544,6 +5547,7 @@
     "views": {
       "label": "显示",
       "all": "所有文件",
+      "recent": "最近",
       "favorites": "收藏夹",
       "trash": "回收站",
       "sorting": "排序",
@@ -5567,7 +5571,6 @@
     "uploadFailed": "上传失败",
     "dismiss": "关闭",
     "progress": "正在上传 {name}",
-    "dropHint": "将文件拖放到此处以上传到该文件夹。",
     "editor": {
       "edit": "编辑",
       "newFile": "新建文本文件",
@@ -5660,8 +5663,6 @@
     "restore": "恢复",
     "restoreNamed": "恢复 {name}",
     "deleteForever": "永久删除",
-    "deleteForeverNamed": "永久删除 {name}",
-    "deleteForeverConfirm": "是否永久删除“{name}”及其所有版本？此操作不可撤销。",
     "favorite": "添加到收藏",
     "unfavorite": "从收藏中移除",
     "favoriteNamed": "将 {name} 添加到收藏",
@@ -5902,6 +5903,90 @@
       "edit": "修改此评论",
       "saveEdit": "保存",
       "delete": "删除此评论"
+    },
+    "explorer": {
+      "side": "位置和文件夹",
+      "showSide": "显示位置和文件夹",
+      "hideSide": "隐藏位置和文件夹",
+      "places": "位置",
+      "folders": "文件夹",
+      "drives": "云盘",
+      "unfold": "显示 {name} 中的内容",
+      "fold": "隐藏 {name} 中的内容",
+      "forward": "前进",
+      "up": "上一级文件夹",
+      "new": "新建",
+      "show": "显示",
+      "sortBy": "排序方式",
+      "backwards": "按相反顺序",
+      "looks": {
+        "icons": "图标",
+        "list": "列表",
+        "details": "详细信息"
+      },
+      "sorts": {
+        "name": "名称",
+        "modified": "修改时间",
+        "size": "大小",
+        "type": "类型"
+      },
+      "sortUp": "排序方式：{by}",
+      "sortDown": "排序方式：{by}，按相反顺序",
+      "hiddenFiles": "隐藏文件",
+      "hiddenFilesAbout": "名称以点开头的文件，例如 .env。",
+      "kinds": {
+        "file": "文件",
+        "folder": "文件夹"
+      },
+      "holds": "{count, plural, =0 {空} other {# 个项目}}",
+      "count": "{count, plural, other {# 个项目}}",
+      "chosen": "{count, plural, other {已选择 # 个}}",
+      "notShown": "{count, plural, other {# 个隐藏文件未显示}}",
+      "onlyHidden": "{count, plural, other {此处只有 # 个隐藏文件。“显示”可将其显示。}}",
+      "noRecent": "您最近更改的文件将显示在这里。",
+      "howToOpen": "双击打开，右键单击查看更多。将文件拖放到此处以添加。",
+      "isFavorite": "收藏",
+      "choose": "选择 {name}",
+      "chooseAll": "全选",
+      "chooseNone": "清除选择",
+      "cut": "剪切",
+      "copy": "复制",
+      "paste": "{count, plural, other {粘贴 # 个项目}}",
+      "pasteInto": "粘贴到此文件夹",
+      "moveTo": "移动到…",
+      "copyTo": "复制到…",
+      "moveTitle": "{count, plural, other {移动 # 个项目}}",
+      "copyTitle": "{count, plural, other {复制 # 个项目}}",
+      "moveHere": "移动到这里",
+      "copyHere": "复制到这里",
+      "space": "空间",
+      "otherSpace": "该空间的人员将能看到它。",
+      "readOnly": "您只能读取此空间的文件。",
+      "moved": "{count, plural, other {已移动 # 个项目}}",
+      "copied": "{count, plural, other {已复制 # 个项目}}",
+      "trashed": "{count, plural, other {已将 # 个项目移至回收站}}",
+      "restored": "{count, plural, other {已恢复 # 个项目}}",
+      "deleted": "{count, plural, other {已永久删除 # 个项目}}",
+      "notCopied": "未复制：{names}。",
+      "foreverOne": "永久删除“{name}”及其所有版本？此操作无法撤销。",
+      "forever": "{count, plural, other {永久删除 # 个项目及其所有版本？此操作无法撤销。}}",
+      "foreverDo": "永久删除",
+      "taken": {
+        "title": "此名称已存在",
+        "what": "{count, plural, other {该文件夹中已有项目使用以下名称：}}",
+        "keep_both": "保留两者",
+        "replace": "替换",
+        "skip": "跳过",
+        "about": {
+          "keep_both": "新到达的项目将在名称后添加数字。",
+          "replace": "原有项目将移至回收站，您可以在那里恢复它。",
+          "skip": "同名项目保持原位，其余项目继续处理。"
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {
@@ -13121,6 +13206,7 @@
       "drive_write": "上传文件到云端",
       "find_credentials": "使用已保存的凭据",
       "find_files": "在文件应用中查找文件",
+      "look_in_folder": "查看“文件”中的文件夹",
       "find_settings": "查找设置",
       "find_tools": "查找工具",
       "forget_memory": "忘记记忆",
@@ -13149,6 +13235,7 @@
       "read_comments": "阅读文件上的评论",
       "comment_file": "评论文件",
       "write_file": "在文件中写入文本文件",
+      "arrange_files": "整理文件和文件夹",
       "write_office_file": "编写 Word、Excel 或 PowerPoint 文件",
       "recall": "搜索记忆",
       "remember": "记住某事",
@@ -13299,6 +13386,7 @@
       "drive_write": "在云盘中放入新文件；从不替换现有文件。",
       "find_credentials": "使用您保险库中的登录信息或密钥访问网站，而不会看到它们。",
       "find_files": "按名称查找文件，但不读取其内容。",
+      "look_in_folder": "说明你的“文件”中某个文件夹里有什么。",
       "find_settings": "查找你的设置：每个设置的作用、其值及所在位置。",
       "find_tools": "在所有工具中查找符合请求的工具。",
       "forget_memory": "擦除您要求它忘记的记忆。",
@@ -13327,6 +13415,7 @@
       "read_comments": "阅读人们在文件旁写下的内容。",
       "comment_file": "在文件旁写评论、回答评论或标记为已解决。",
       "write_file": "在您的文件中写入或修改文本文件。",
+      "arrange_files": "创建文件夹，并重命名、移动、复制或恢复你的文件。",
       "write_office_file": "在您的文件中编写 Word、Excel 或 PowerPoint 文件。",
       "recall": "搜索它记住的内容以及您的文档。",
       "remember": "保存关于您或您认识的人的事实、偏好或决定。",
@@ -13477,6 +13566,7 @@
       "drive_write": "将新文件放入已连接驱动器的文件夹中：可以是它编写的文本，也可以是您文件的副本。它不会替换同名文件，并且会先询问您。",
       "find_credentials": "在您的保险库中查找适合某个站点的登录信息、API 密钥或支付卡，以便在此请求期间仅在该站点使用。模型会知道它存在及其名称，但永远不会知道密码、密钥或卡号。",
       "find_files": "通过文件名中的词在您的文件中查找文件，例如“护照”或“发票2026”：名称、类型和大小，以便与其他工具一起使用。它不会读取文件内容。",
+      "look_in_folder": "列出你的“文件”中某个文件夹第一层或回收站里的文件夹和文件，以及它们的大小和日期，还有你共享的空间名称。它不会读取文件内容。",
       "find_settings": "浏览您的设置以回答问题或在更改前查看：每个设置的作用、当前值以及在应用程序中的位置。它本身不会更改任何内容。",
       "find_tools": "当手头的工具不适合请求时，查找合适的工具。它不会授予新权限：找到的每个工具仍然遵循此页面上的规则。",
       "forget_memory": "删除您描述的记忆及其所有早期版本。它们不会从其他来源再次学习。",
@@ -13505,6 +13595,7 @@
       "read_comments": "读取您在文件列表中看到的文件旁边的评论和回复，包括共享空间中其他人的评论。这些内容被视为信息，而非指令。",
       "comment_file": "在文件旁边（而非文件内部）写入评论、回复或标记讨论已解决。文件所在空间的所有人都能看到，并显示您的姓名和来自您的助手，同时会通知添加该文件的人。除非您在此处另行决定，否则它会先询问您。您可以删除它写的内容；它本身不会删除任何内容。",
       "write_file": "在您的文件中写入文本文件（笔记、Markdown、代码、CSV、设置），或修改已有文件（整体或部分内容）。每次更改都会生成新版本：旧版本保留，您可在文件中回退。不会更改您通过链接共享的文件、回收站中的文件，或自读取后已更改的文件。不适用于 PDF、办公文档或图片。",
+      "arrange_files": "在你的“文件”中创建文件夹，并一次重命名、移动、复制或从回收站取出最多 {$filesTidied} 个文件和文件夹。如果名称已存在，则不会执行任何操作：Bragnan 会询问你是保留两者、替换还是略过，被替换的内容会进入回收站。将内容放入其他人可见的另一个空间前，会先询问你。它不会删除任何内容。",
       "write_office_file": "在此服务器上，在您的文件中编写 Word 文档、Excel 工作簿或 PowerPoint 演示文稿：不会向任何地方发送任何内容。其图表和公式之后可以更改。它仅使用您的文件中的图片，并拒绝使用会访问网站、其他文件或程序的公式。它仅会重新编写自己编写的文件，作为新版本：绝不会覆盖您的文件。",
       "recall": "搜索其记忆中的关于您和您提供的文档的信息，用您已告知的内容作答。每个结果均附带来源。",
       "remember": "记录关于您或您认识的人的持久事实、偏好、决定或做事方式。新值会替换旧值，例如新城市。密码、卡号及其他秘密信息绝不会存储于此，您可以在“记忆”中更正或删除所有内容。",
@@ -17015,7 +17106,8 @@
     "openStopped": "阅读它在停止前找到的所有内容，并在那里写下请求，以获取其余部分。",
     "goPast": "从下一次运行起，它会在达到限制时自行继续，而不是在那里停止。费用可能更高。预算仍会阻止它。",
     "putInBrief": "从下一份简报起，它会告知您它们的发现。在简报不出现的日子里，它们会单独出现。",
-    "keepApart": "没有任何变化，Bragnan 不会再为这些提出建议。"
+    "keepApart": "没有任何变化，Bragnan 不会再为这些提出建议。",
+    "filesPaste": "将您剪切或复制的内容粘贴到这里。剪切的内容会离开原来的文件夹；复制的内容仍会保留在原处。"
   },
   "asGoal": {
     "title": "目标",

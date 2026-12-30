@@ -292,13 +292,15 @@ async fn what_is_in_a_chosen_folder_goes_with_it_once() {
 async fn to_another_space_it_is_copied_then_leaves() {
     let d = Desk::new().await;
     let club = Uuid::now_v7();
-    sqlx::query("INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'shared', 'Club', $3)")
-        .bind(club)
-        .bind(d.me.tenant_id)
-        .bind(d.me.user_id)
-        .execute(d.db.system())
-        .await
-        .unwrap();
+    sqlx::query(
+        "INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'team', 'Club', $3)",
+    )
+    .bind(club)
+    .bind(d.me.tenant_id)
+    .bind(d.me.user_id)
+    .execute(d.db.system())
+    .await
+    .unwrap();
     sqlx::query(
         "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'member')",
     )
@@ -358,7 +360,7 @@ async fn a_copy_that_does_not_fit_and_too_many_at_once_are_refused_before_anythi
         .does(ask(Action::Trash, &vec![big; MOST + 1], &[], None))
         .await
         .unwrap_err();
-    assert_eq!(e.fields[0].code, "too_many");
+    assert_eq!(e.fields[0].code, "too_many_files");
 }
 
 #[tokio::test]

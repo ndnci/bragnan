@@ -52,7 +52,13 @@ export function DisabledReason({
 }
 
 /** A button whose name alone does not say what it does, or what it changes: says it on hover, focus or touch. */
-export function Explained({ info, children }: { info: ReactNode; children: ReactElement }) {
+export function Explained({
+  info,
+  children,
+}: {
+  info: ReactNode;
+  children: ReactElement<{ "data-info"?: string }>;
+}) {
   return (
     <Tooltip
       label={info}

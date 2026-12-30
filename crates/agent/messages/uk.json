@@ -371,5 +371,16 @@
   "created_a_contact_card": "Створено картку контакту.",
   "changed_a_contact_card": "Змінено картку контакту.",
   "removed_the_instructions_of": "Видалено інструкції «{title}».",
-  "wrote_the_instructions_of": "Написано інструкції «{title}»."
+  "wrote_the_instructions_of": "Написано інструкції «{title}».",
+  "looked_in_the_trash_of_files": "Переглянуто кошик у Файлах.",
+  "looked_in_the_folder": "Переглянуто папку «{name}».",
+  "looked_in_files": "Переглянуто Файли.",
+  "made_the_folder_in_files": "Створено папку «{name}» у Файлах.",
+  "renamed_to": "Перейменовано «{before}» на «{now}».",
+  "copied_item_s_in_files": "Скопійовано {n} елемент(ів) у Файлах.",
+  "took_item_s_out_of_the_trash": "Вилучено {n} елемент(ів) з кошика.",
+  "moved_item_s_in_files": "Переміщено {n} елемент(ів) у Файлах.",
+  "move_to_the_space_whose_people": "Переміщено до простору «{space}», користувачі якого побачать це: {names}",
+  "copy_to_the_space_whose_people": "Скопійовано до простору «{space}», користувачі якого побачать це: {names}",
+  "make_a_folder_in_the_space": "Створено папку в просторі «{space}»: {names}"
 }

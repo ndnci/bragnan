@@ -371,5 +371,16 @@
   "created_a_contact_card": "Yhteystietokortti luotu.",
   "changed_a_contact_card": "Yhteystietokorttia muutettu.",
   "removed_the_instructions_of": "Ohjeet ”{title}” poistettu.",
-  "wrote_the_instructions_of": "Ohjeet ”{title}” kirjoitettu."
+  "wrote_the_instructions_of": "Ohjeet ”{title}” kirjoitettu.",
+  "looked_in_the_trash_of_files": "Katsottu Tiedostot-sovelluksen roskakoriin.",
+  "looked_in_the_folder": "Katsottu kansioon ”{name}”.",
+  "looked_in_files": "Katsottu Tiedostot-sovellukseen.",
+  "made_the_folder_in_files": "Luotu kansio ”{name}” Tiedostot-sovellukseen.",
+  "renamed_to": "Nimetty ”{before}” uudelleen muotoon ”{now}”.",
+  "copied_item_s_in_files": "Kopioitu {n} kohde(tta) Tiedostot-sovelluksessa.",
+  "took_item_s_out_of_the_trash": "Otettu {n} kohde(tta) roskakorista.",
+  "moved_item_s_in_files": "Siirretty {n} kohde(tta) Tiedostot-sovelluksessa.",
+  "move_to_the_space_whose_people": "Siirretty tilaan ”{space}”, jonka ihmiset näkevät sen: {names}",
+  "copy_to_the_space_whose_people": "Kopioitu tilaan ”{space}”, jonka ihmiset näkevät sen: {names}",
+  "make_a_folder_in_the_space": "Luotu kansio tilaan ”{space}”: {names}"
 }

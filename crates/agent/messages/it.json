@@ -371,5 +371,16 @@
   "created_a_contact_card": "Scheda contatto creata.",
   "changed_a_contact_card": "Scheda contatto modificata.",
   "removed_the_instructions_of": "Istruzioni di «{title}» rimosse.",
-  "wrote_the_instructions_of": "Istruzioni di «{title}» scritte."
+  "wrote_the_instructions_of": "Istruzioni di «{title}» scritte.",
+  "looked_in_the_trash_of_files": "Cestino di File controllato.",
+  "looked_in_the_folder": "Cartella «{name}» controllata.",
+  "looked_in_files": "Controllato in File.",
+  "made_the_folder_in_files": "Cartella «{name}» creata in File.",
+  "renamed_to": "«{before}» rinominato in «{now}».",
+  "copied_item_s_in_files": "Copiati {n} elemento/i in File.",
+  "took_item_s_out_of_the_trash": "Estratti {n} elemento/i dal cestino.",
+  "moved_item_s_in_files": "Spostati {n} elemento/i in File.",
+  "move_to_the_space_whose_people": "Sposta nello spazio «{space}», le cui persone lo vedranno: {names}",
+  "copy_to_the_space_whose_people": "Copia nello spazio «{space}», le cui persone lo vedranno: {names}",
+  "make_a_folder_in_the_space": "Crea una cartella nello spazio «{space}»: {names}"
 }

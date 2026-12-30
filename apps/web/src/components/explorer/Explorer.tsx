@@ -37,7 +37,7 @@ import {
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   fileContentUrl,
   fileKeys,
@@ -50,6 +50,7 @@ import {
 } from "@/lib/api";
 import type { Act } from "@/lib/rightClick";
 import { useThing } from "@/lib/thing";
+import { Explained } from "../Explain";
 import { FormModal } from "../FormModal";
 import { formatBytes } from "../panels/files/format";
 import { Empty, ListSkeleton, useNotify } from "../panels/ui";
@@ -119,6 +120,7 @@ export function Explorer(p: ExplorerProps) {
   const t = useTranslations("files");
   const te = useTranslations("files.explorer");
   const tr = useTranslations("rightClick");
+  const tips = useTranslations("tips");
   const locale = useLocale();
   const notify = useNotify();
   const qc = useQueryClient();
@@ -173,8 +175,6 @@ export function Explorer(p: ExplorerProps) {
     trash: (gone) => arranging.trash(gone),
     upload: (files, to) => void uploads.start(files, to),
   });
-  const trail = useTrail(place, (to) => leave(to));
-
   const leave = (to: Place) => {
     setSearch("");
     setChosen(NOTHING);
@@ -182,6 +182,7 @@ export function Explorer(p: ExplorerProps) {
     setSideOpen(false);
     onPlace(to);
   };
+  const trail = useTrail(place, leave);
   const open = (item: Item) => {
     if (inTrash) return;
     if (item.folder) leave({ view: "all", folder: item.id });
@@ -583,16 +584,18 @@ export function Explorer(p: ExplorerProps) {
                     )}
                     {inTrash && p.trashAction?.(all.length === 0)}
                     {inFolder && clipboard.taken && (
-                      <Button
-                        size="compact-sm"
-                        variant="light"
-                        color="accent"
-                        loading={arranging.busy}
-                        leftSection={<IconClipboard size={14} aria-hidden="true" />}
-                        onClick={() => paste()}
-                      >
-                        {te("paste", { count: clipboard.taken.items.length })}
-                      </Button>
+                      <Explained info={tips("filesPaste")}>
+                        <Button
+                          size="compact-sm"
+                          variant="light"
+                          color="accent"
+                          loading={arranging.busy}
+                          leftSection={<IconClipboard size={14} aria-hidden="true" />}
+                          onClick={() => paste()}
+                        >
+                          {te("paste", { count: clipboard.taken.items.length })}
+                        </Button>
+                      </Explained>
                     )}
                     <Looks />
                   </>
@@ -769,20 +772,25 @@ function across(list: HTMLElement | null): number {
   return other < 0 ? Math.max(cells.length, 1) : other;
 }
 
+const keyOf = (p: Place) => `${p.view}/${p.folder ?? ""}`;
+
 /** The places seen here, to go back to and forward again. */
 function useTrail(place: Place, go: (to: Place) => void) {
-  const key = (p: Place) => `${p.view}/${p.folder ?? ""}`;
-  const [{ seen, at }, setTrail] = useState({ seen: [place], at: 0 });
-  const now = seen[at];
-  useEffect(() => {
-    if (now && key(now) === key(place)) return;
-    setTrail((s) => ({ seen: [...s.seen.slice(0, s.at + 1), place], at: s.at + 1 }));
-  }, [now, place]);
+  const now = keyOf(place);
+  const [trail, setTrail] = useState({ seen: [place], at: 0, last: now });
+  const { seen, at } = trail;
+  if (trail.last !== now) {
+    // Another place than the one gone back to is a new step, and what was ahead is forgotten.
+    const known = seen[at] !== undefined && keyOf(seen[at]) === now;
+    setTrail(
+      known ? { ...trail, last: now } : { seen: [...seen.slice(0, at + 1), place], at: at + 1, last: now },
+    );
+  }
   const to = (n: number) => {
     const there = seen[n];
     if (!there) return undefined;
     return () => {
-      setTrail({ seen, at: n });
+      setTrail({ ...trail, at: n });
       go(there);
     };
   };

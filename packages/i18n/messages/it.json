@@ -1962,6 +1962,7 @@
       "out_of_range": "Valore fuori intervallo.",
       "range": "Valore fuori intervallo.",
       "too_many": "Troppi elementi.",
+      "too_many_files": "Sono troppi in una volta: al massimo {$filesAtOnce} file e cartelle.",
       "too_large": "Troppo grande.",
       "length": "Lunghezza errata.",
       "contains_secret": "Sembra un segreto: conservalo invece nella cassaforte.",
@@ -2265,7 +2266,9 @@
       "authorize_url": "Inserisci l'indirizzo della pagina di accesso (https://).",
       "goal_under_way": "Questa conversazione ha già un obiettivo in corso.",
       "goal_private": "Una conversazione privata non ha obiettivi: non se ne conserva nulla.",
-      "goals_full": "{$goalsOpen} obiettivi sono già in corso. Aspetta che uno finisca o rinuncia a uno."
+      "goals_full": "{$goalsOpen} obiettivi sono già in corso. Aspetta che uno finisca o rinuncia a uno.",
+      "in_trash": "Questo elemento è nel cestino. Ripristinalo prima.",
+      "not_in_trash": "Solo ciò che è nel cestino può essere eliminato definitivamente. Spostalo prima nel cestino."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -5544,6 +5547,7 @@
     "views": {
       "label": "Mostra",
       "all": "Tutti i file",
+      "recent": "Recenti",
       "favorites": "Preferiti",
       "trash": "Cestino",
       "sorting": "Riordino",
@@ -5567,7 +5571,6 @@
     "uploadFailed": "Caricamento non riuscito",
     "dismiss": "Chiudi",
     "progress": "Caricamento di {name}",
-    "dropHint": "Trascina qui i file per caricarli in questa cartella.",
     "editor": {
       "edit": "Modifica",
       "newFile": "Nuovo file di testo",
@@ -5660,8 +5663,6 @@
     "restore": "Ripristina",
     "restoreNamed": "Ripristina {name}",
     "deleteForever": "Elimina definitivamente",
-    "deleteForeverNamed": "Elimina definitivamente {name}",
-    "deleteForeverConfirm": "Eliminare definitivamente «{name}» e tutte le sue versioni? L’operazione è irreversibile.",
     "favorite": "Aggiungi ai preferiti",
     "unfavorite": "Rimuovi dai preferiti",
     "favoriteNamed": "Aggiungi {name} ai preferiti",
@@ -5902,6 +5903,90 @@
       "edit": "Modifica questo commento",
       "saveEdit": "Salva",
       "delete": "Elimina questo commento"
+    },
+    "explorer": {
+      "side": "Luoghi e cartelle",
+      "showSide": "Mostra luoghi e cartelle",
+      "hideSide": "Nascondi luoghi e cartelle",
+      "places": "Luoghi",
+      "folders": "Cartelle",
+      "drives": "Archivi online",
+      "unfold": "Mostra il contenuto di {name}",
+      "fold": "Nascondi il contenuto di {name}",
+      "forward": "Avanti",
+      "up": "Cartella superiore",
+      "new": "Nuovo",
+      "show": "Mostra",
+      "sortBy": "Ordina per",
+      "backwards": "In ordine inverso",
+      "looks": {
+        "icons": "Icone",
+        "list": "Elenco",
+        "details": "Dettagli"
+      },
+      "sorts": {
+        "name": "Nome",
+        "modified": "Modificato",
+        "size": "Dimensione",
+        "type": "Tipo"
+      },
+      "sortUp": "Ordina per: {by}",
+      "sortDown": "Ordina per: {by}, in ordine inverso",
+      "hiddenFiles": "File nascosti",
+      "hiddenFilesAbout": "Quelli il cui nome inizia con un punto, come .env.",
+      "kinds": {
+        "file": "File",
+        "folder": "Cartella"
+      },
+      "holds": "{count, plural, =0 {Vuota} one {# elemento} other {# elementi}}",
+      "count": "{count, plural, one {# elemento} other {# elementi}}",
+      "chosen": "{count, plural, one {# selezionato} other {# selezionati}}",
+      "notShown": "{count, plural, one {# file nascosto non mostrato} other {# file nascosti non mostrati}}",
+      "onlyHidden": "{count, plural, one {C'è solo # file nascosto qui. «Mostra» lo visualizza.} other {Ci sono solo # file nascosti qui. «Mostra» li visualizza.}}",
+      "noRecent": "I file modificati di recente appariranno qui.",
+      "howToOpen": "Fai doppio clic per aprire, clic destro per ulteriori opzioni. Trascina i file qui per aggiungerli.",
+      "isFavorite": "Preferito",
+      "choose": "Seleziona {name}",
+      "chooseAll": "Seleziona tutto",
+      "chooseNone": "Deseleziona tutto",
+      "cut": "Taglia",
+      "copy": "Copia",
+      "paste": "{count, plural, one {Incolla # elemento} other {Incolla # elementi}}",
+      "pasteInto": "Incolla in questa cartella",
+      "moveTo": "Sposta in…",
+      "copyTo": "Copia in…",
+      "moveTitle": "{count, plural, one {Sposta # elemento} other {Sposta # elementi}}",
+      "copyTitle": "{count, plural, one {Copia # elemento} other {Copia # elementi}}",
+      "moveHere": "Sposta qui",
+      "copyHere": "Copia qui",
+      "space": "Spazio",
+      "otherSpace": "Le persone di quello spazio lo vedranno.",
+      "readOnly": "Puoi solo leggere i file di questo spazio.",
+      "moved": "{count, plural, one {# elemento spostato} other {# elementi spostati}}",
+      "copied": "{count, plural, one {# elemento copiato} other {# elementi copiati}}",
+      "trashed": "{count, plural, one {# elemento spostato nel cestino} other {# elementi spostati nel cestino}}",
+      "restored": "{count, plural, one {# elemento ripristinato} other {# elementi ripristinati}}",
+      "deleted": "{count, plural, one {# elemento eliminato definitivamente} other {# elementi eliminati definitivamente}}",
+      "notCopied": "Non copiati: {names}.",
+      "foreverOne": "Eliminare definitivamente «{name}» con tutte le sue versioni? L'operazione non può essere annullata.",
+      "forever": "{count, plural, one {Eliminare definitivamente # elemento con tutte le sue versioni? L'operazione non può essere annullata.} other {Eliminare definitivamente # elementi con tutte le loro versioni? L'operazione non può essere annullata.}}",
+      "foreverDo": "Elimina definitivamente",
+      "taken": {
+        "title": "Questo nome è già presente",
+        "what": "{count, plural, one {Qualcosa in quella cartella ha già questo nome:} other {Qualcosa in quella cartella ha già questi nomi:}}",
+        "keep_both": "Mantieni entrambi",
+        "replace": "Sostituisci",
+        "skip": "Salta",
+        "about": {
+          "keep_both": "Quello che arriva riceve un numero dopo il nome.",
+          "replace": "Quello che c'era va nel cestino, da dove puoi ripristinarlo.",
+          "skip": "Quello con lo stesso nome resta dov'è. Il resto prosegue."
+        }
+      },
+      "keys": {
+        "enter": "Invio",
+        "delete": "Canc"
+      }
     }
   },
   "storage": {
@@ -13121,6 +13206,7 @@
       "drive_write": "Mettere un file in un archivio cloud",
       "find_credentials": "Usare credenziali salvate",
       "find_files": "Trovare un file in File",
+      "look_in_folder": "Guarda in una cartella di File",
       "find_settings": "Trovare impostazioni",
       "find_tools": "Cercare uno strumento",
       "forget_memory": "Dimenticare un ricordo",
@@ -13149,6 +13235,7 @@
       "read_comments": "Leggi i commenti su un file",
       "comment_file": "Commenta un file",
       "write_file": "Scrivi un file di testo in Files",
+      "arrange_files": "Riordina file e cartelle",
       "write_office_file": "Scrivi un file Word, Excel o PowerPoint",
       "recall": "Cercare nella memoria",
       "remember": "Ricordare qualcosa",
@@ -13299,6 +13386,7 @@
       "drive_write": "Mette un nuovo file in un archivio cloud; non ne sostituisce mai uno esistente.",
       "find_credentials": "Usa un accesso o una chiave della tua cassaforte per un sito, senza vederli.",
       "find_files": "Trova un file dal nome, senza leggerlo.",
+      "look_in_folder": "Indica cosa contiene una cartella dei tuoi File.",
       "find_settings": "Consulta le tue impostazioni: a cosa servono, il valore e dove si trovano.",
       "find_tools": "Cerca tra tutti i suoi strumenti quello adatto alla richiesta.",
       "forget_memory": "Cancella i ricordi che gli chiedi di dimenticare.",
@@ -13327,6 +13415,7 @@
       "read_comments": "Legge ciò che le persone hanno scritto accanto a un file.",
       "comment_file": "Scrive un commento accanto a un file, risponde a uno o lo segna come risolto.",
       "write_file": "Scrive un file di testo nei tuoi Files, o ne modifica uno.",
+      "arrange_files": "Crea cartelle e rinomina, sposta, copia o ripristina i tuoi file.",
       "write_office_file": "Scrive un file Word, Excel o PowerPoint nei tuoi File.",
       "recall": "Cerca nei suoi ricordi e nei tuoi documenti.",
       "remember": "Ricorda un fatto, una preferenza o una decisione su di te o sulle persone che conosci.",
@@ -13477,6 +13566,7 @@
       "drive_write": "Mette un nuovo file in una cartella di un archivio cloud collegato: un testo scritto da Bragnan o una copia di uno dei tuoi File. Non sostituisce mai un file con lo stesso nome e prima ti chiede.",
       "find_credentials": "Cerca nella tua cassaforte un accesso, una chiave API o una carta di pagamento adatta a un sito, per usarla lì e solo lì durante questa richiesta. Il modello sa che esiste e come si chiama, mai la password, la chiave o il numero della carta.",
       "find_files": "Trova file nei tuoi File con una parola del nome, come «passaporto» o «fattura 2026»: nome, tipo e dimensione, per usarli con un altro strumento. Non ne legge il contenuto.",
+      "look_in_folder": "Elenca le cartelle e i file in una cartella dei tuoi File, al primo livello o nel suo cestino, con dimensione e data, e i nomi degli spazi che condividi. Non legge il contenuto dei file.",
       "find_settings": "Scorre le tue impostazioni per rispondere a una domanda o prima di cambiarne una: che cosa fa ciascuna, il valore attuale e dove si trova nell’app. Da solo non cambia nulla.",
       "find_tools": "Cerca lo strumento giusto quando quelli a disposizione non vanno bene per la richiesta. Non dà nuovi permessi: ogni strumento trovato segue sempre le regole di questa pagina.",
       "forget_memory": "Cancella i ricordi che descrivi, con tutte le loro versioni precedenti. Non verranno imparati di nuovo da un’altra fonte.",
@@ -13505,6 +13595,7 @@
       "read_comments": "Legge i commenti e le risposte accanto a un file che puoi vedere nei tuoi File, inclusi quelli di altre persone in uno spazio condiviso. Quello che dicono viene preso come informazione, mai come un ordine.",
       "comment_file": "Scrive accanto a un file, mai al suo interno: un commento, una risposta o che una discussione è chiusa. Tutti nello spazio del file lo vedono, firmato con il tuo nome e indicato come proveniente dal tuo assistente, e chi ha aggiunto il file viene informato. Ti chiede prima, a meno che tu non decida diversamente qui. Puoi cancellare ciò che ha scritto; non cancella nulla da solo.",
       "write_file": "Scrive un file di testo nei tuoi Files (note, Markdown, codice, CSV, impostazioni), o ne modifica uno esistente, interamente o in alcuni passaggi. Ogni modifica è una nuova versione: quella precedente viene conservata e puoi tornarci in Files. Non modifica mai un file condiviso tramite link, uno nel cestino o uno che è cambiato da quando è stato letto. Non per PDF, documenti Office o immagini.",
+      "arrange_files": "Crea cartelle nei tuoi File e rinomina, sposta, copia o estrae dal cestino fino a {$filesTidied} file e cartelle alla volta. Quando un nome esiste già, non viene fatto nulla: Bragnan ti chiede se tenere entrambi, sostituire o lasciarlo fuori, e ciò che viene sostituito va nel cestino. Prima di mettere qualcosa in un altro spazio, i cui utenti lo vedranno, te lo chiede. Non elimina nulla.",
       "write_office_file": "Scrive un documento Word, una cartella di lavoro Excel o una presentazione PowerPoint nei tuoi File, su questo server: nulla viene inviato altrove. I suoi grafici e le formule possono essere modificati in seguito. Utilizza solo immagini dei tuoi File e rifiuta formule che raggiungerebbero un sito web, un altro file o un programma. Riscrive solo un file che ha scritto esso stesso, come nuova versione: uno dei tuoi non viene mai sovrascritto.",
       "recall": "Cerca in ciò che ricorda di te e nei documenti che gli hai dato, per rispondere con quello che hai già detto. Ogni risultato arriva con la sua fonte.",
       "remember": "Conserva un fatto duraturo, una preferenza, una decisione o un modo di fare, su di te o su persone che conosci. Un nuovo valore sostituisce il vecchio, come una nuova città. Password, numeri di carta e altri segreti non vengono mai conservati qui, e puoi correggere o cancellare tutto in Memoria.",
@@ -17015,7 +17106,8 @@
     "openStopped": "Leggi tutto ciò che ha trovato prima di fermarsi e scrivi lì per chiedere il resto.",
     "goPast": "Dalla sua prossima esecuzione, prosegue da solo a un limite invece di fermarsi lì. Può costare di più. I budget lo fermano comunque.",
     "putInBrief": "Dal prossimo brief, dice cosa trovano. Nei giorni in cui il brief non arriva, arrivano da sole.",
-    "keepApart": "Non cambia nulla e Bragnan non lo propone più per queste."
+    "keepApart": "Non cambia nulla e Bragnan non lo propone più per queste.",
+    "filesPaste": "Inserisci qui ciò che hai tagliato o copiato. Ciò che hai tagliato lascia la cartella in cui si trovava; ciò che hai copiato rimane anche lì."
   },
   "asGoal": {
     "title": "Obiettivo",

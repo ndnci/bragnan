@@ -371,5 +371,16 @@
   "created_a_contact_card": "Kontakt kartı yaradıldı.",
   "changed_a_contact_card": "Kontakt kartı dəyişdirildi.",
   "removed_the_instructions_of": "“{title}” təlimatları silindi.",
-  "wrote_the_instructions_of": "“{title}” təlimatları yazıldı."
+  "wrote_the_instructions_of": "“{title}” təlimatları yazıldı.",
+  "looked_in_the_trash_of_files": "Faylların zibil qutusuna baxıldı.",
+  "looked_in_the_folder": "“{name}” qovluğuna baxıldı.",
+  "looked_in_files": "Fayllara baxıldı.",
+  "made_the_folder_in_files": "Fayllarda “{name}” qovluğu yaradıldı.",
+  "renamed_to": "“{before}” adı “{now}” olaraq dəyişdirildi.",
+  "copied_item_s_in_files": "Fayllarda {n} element kopyalandı.",
+  "took_item_s_out_of_the_trash": "Zibil qutusundan {n} element çıxarıldı.",
+  "moved_item_s_in_files": "Fayllarda {n} element köçürüldü.",
+  "move_to_the_space_whose_people": "“{space}” məkanına köçürüldü; oradakı şəxslər bunu görəcək: {names}",
+  "copy_to_the_space_whose_people": "“{space}” məkanına kopyalandı; oradakı şəxslər bunu görəcək: {names}",
+  "make_a_folder_in_the_space": "“{space}” məkanında qovluq yaradıldı: {names}"
 }

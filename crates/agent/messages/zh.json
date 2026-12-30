@@ -371,5 +371,16 @@
   "created_a_contact_card": "已创建联系人卡片。",
   "changed_a_contact_card": "已更改联系人卡片。",
   "removed_the_instructions_of": "删除了“{title}”的说明。",
-  "wrote_the_instructions_of": "编写了“{title}”的说明。"
+  "wrote_the_instructions_of": "编写了“{title}”的说明。",
+  "looked_in_the_trash_of_files": "查看了“文件”的废纸篓。",
+  "looked_in_the_folder": "查看了文件夹“{name}”。",
+  "looked_in_files": "查看了“文件”。",
+  "made_the_folder_in_files": "在“文件”中创建了文件夹“{name}”。",
+  "renamed_to": "已将“{before}”重命名为“{now}”。",
+  "copied_item_s_in_files": "在“文件”中复制了 {n} 个项目。",
+  "took_item_s_out_of_the_trash": "从废纸篓中取出了 {n} 个项目。",
+  "moved_item_s_in_files": "在“文件”中移动了 {n} 个项目。",
+  "move_to_the_space_whose_people": "移动到了空间“{space}”，该空间的成员将看到它：{names}",
+  "copy_to_the_space_whose_people": "复制到了空间“{space}”，该空间的成员将看到它：{names}",
+  "make_a_folder_in_the_space": "在空间“{space}”中创建了文件夹：{names}"
 }

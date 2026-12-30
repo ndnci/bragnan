@@ -1962,6 +1962,7 @@
       "out_of_range": "Value out of range.",
       "range": "Value out of range.",
       "too_many": "Too many items.",
+      "too_many_files": "That is too many at once: {$filesAtOnce} files and folders at most.",
       "too_large": "Too large.",
       "length": "Wrong length.",
       "contains_secret": "Looks like a secret: store it in the vault instead.",
@@ -2265,7 +2266,9 @@
       "authorize_url": "Enter the address of the sign-in page (https://).",
       "goal_under_way": "This conversation already has a goal under way.",
       "goal_private": "A private conversation has no goal: nothing of it is kept.",
-      "goals_full": "{$goalsOpen} goals are already under way. Wait for one to end, or give one up."
+      "goals_full": "{$goalsOpen} goals are already under way. Wait for one to end, or give one up.",
+      "in_trash": "This is in the trash. Restore it first.",
+      "not_in_trash": "Only what is in the trash can be deleted for good. Move it to the trash first."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -13203,6 +13206,7 @@
       "drive_write": "Put a file in a drive",
       "find_credentials": "Use saved credentials",
       "find_files": "Find a file in Files",
+      "look_in_folder": "Look in a folder of Files",
       "find_settings": "Find settings",
       "find_tools": "Look for a tool",
       "forget_memory": "Forget a memory",
@@ -13231,6 +13235,7 @@
       "read_comments": "Read the comments on a file",
       "comment_file": "Comment on a file",
       "write_file": "Write a text file in Files",
+      "arrange_files": "Tidy files and folders",
       "write_office_file": "Write a Word, Excel or PowerPoint file",
       "recall": "Search memory",
       "remember": "Remember something",
@@ -13381,6 +13386,7 @@
       "drive_write": "Puts a new file in a drive; never replaces an existing one.",
       "find_credentials": "Uses a login or a key of your vault for a site, without seeing it.",
       "find_files": "Finds a file by its name, without reading it.",
+      "look_in_folder": "Says what a folder of your Files holds.",
       "find_settings": "Looks up your settings: what each does, its value and where it is.",
       "find_tools": "Looks among all its tools for one that fits the request.",
       "forget_memory": "Erases the memories you ask it to forget.",
@@ -13409,6 +13415,7 @@
       "read_comments": "Reads what people wrote beside a file.",
       "comment_file": "Writes a comment beside a file, answers one, or marks one as settled.",
       "write_file": "Writes a text file in your Files, or changes one.",
+      "arrange_files": "Makes folders, and renames, moves, copies or restores your files.",
       "write_office_file": "Writes a Word, Excel or PowerPoint file in your Files.",
       "recall": "Searches what it remembers and your documents.",
       "remember": "Keeps a fact, a preference or a decision about you or people you know.",
@@ -13559,6 +13566,7 @@
       "drive_write": "Puts a new file into a folder of a connected drive: a text it wrote, or a copy of one of your Files. It never replaces a file with the same name, and asks you first.",
       "find_credentials": "Looks in your vault for a login, an API key or a payment card that fits a site, to use it there and only there, during this request. The model learns that it exists and its name, never the password, the key or the card number.",
       "find_files": "Finds files in your Files by a word of their name, such as “passport” or “invoice 2026”: name, type and size, to use one with another tool. It does not read what they contain.",
+      "look_in_folder": "Lists the folders and files in a folder of your Files, at its first level or in its trash, with their size and date, and the names of the spaces you share. It does not read what the files contain.",
       "find_settings": "Looks through your settings to answer a question or before changing one: what each does, its value today and where it is in the app. It changes nothing by itself.",
       "find_tools": "Looks for the right tool when those at hand do not fit the request. It gives no new permission: each tool found still follows the rules on this page.",
       "forget_memory": "Erases the memories you describe, with all their earlier versions. They will not be learned again from another source.",
@@ -13587,6 +13595,7 @@
       "read_comments": "Reads the comments and the answers beside a file you can see in your Files, those of other people in a shared space included. What they say is taken as information, never as an order.",
       "comment_file": "Writes beside a file, never in it: a comment, an answer, or that a discussion is settled. Everyone in the space of the file sees it, signed with your name and said to come from your assistant, and whoever added the file is told. It asks you first, unless you decide otherwise here. You can delete what it wrote; it deletes nothing itself.",
       "write_file": "Writes a text file in your Files (notes, Markdown, code, CSV, settings), or changes one that is there, whole or a few passages. Each change is a new version: the one before is kept, and you can go back to it in Files. It never changes a file you shared by a link, one in the trash, or one that changed since it was read. Not for PDF, office documents or pictures.",
+      "arrange_files": "Makes folders in your Files, and renames, moves, copies or takes out of the trash up to {$filesTidied} files and folders at once. When a name is already there, nothing is done: Bragnan asks you whether to keep both, replace or leave it out, and what is replaced goes to the trash. Putting something in another space, whose people will see it, asks you first. It deletes nothing.",
       "write_office_file": "Writes a Word document, an Excel workbook or a PowerPoint presentation in your Files, on this server: nothing is sent anywhere. Its charts and formulas can be changed afterwards. It uses pictures of your Files only, and refuses formulas that would reach a website, another file or a program. It writes again only a file it wrote itself, as a new version: one of yours is never written over.",
       "recall": "Searches what it remembers about you and the documents you gave it, to answer with what you already told it. Each result comes with its source.",
       "remember": "Keeps a lasting fact, preference, decision or way of doing things, about you or people you know. A new value replaces the old one, such as a new city. Passwords, card numbers and other secrets are never kept here, and you can correct or erase everything in Memory.",
@@ -17097,7 +17106,8 @@
     "openStopped": "Read all it found before it stopped, and write there to ask for the rest.",
     "goPast": "From its next run, it goes on by itself at a limit instead of stopping there. It can cost more. The budgets still stop it.",
     "putInBrief": "From the next brief, it tells what they find. On the days the brief does not come, they come alone.",
-    "keepApart": "Nothing changes, and Bragnan does not propose it again for these."
+    "keepApart": "Nothing changes, and Bragnan does not propose it again for these.",
+    "filesPaste": "Puts here what you cut or copied. What you cut leaves the folder it was in; what you copied stays there too."
   },
   "asGoal": {
     "title": "Goal",

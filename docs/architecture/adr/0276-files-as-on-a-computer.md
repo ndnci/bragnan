@@ -28,6 +28,8 @@ people to find out which ones went.
 - **How files are shown is kept on the device** (`bragnan.files.look`), not with the account: a large screen and a phone do not want the same.
 - **Hidden files are shown** unless somebody turns them off, and the explorer always says how many it is not showing. Bragnan imports folders of servers, where such files matter.
 - **It follows what others do**: a file or a folder that changes says so to its space (ADR-0189), and every explorer open on it is read again.
+- **The assistant tidies with the same request** (`look_in_folder`, `arrange_files`): it makes folders, renames, moves, copies and restores without asking, since each can be undone, and
+  what is replaced goes to the trash. To another space, the call names the space: the people there see what arrives, so the person answers first.
 - **The rules without a screen are apart** (`logic.ts`): order, ranges, where an arrow goes.
 
 ## Consequences

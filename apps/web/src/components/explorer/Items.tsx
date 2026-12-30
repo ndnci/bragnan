@@ -146,8 +146,9 @@ export interface CellProps {
     onDragEnd: () => void;
   };
   drop?: {
+    onDragEnter: (e: DragEvent) => void;
     onDragOver: (e: DragEvent) => void;
-    onDragLeave: () => void;
+    onDragLeave: (e: DragEvent) => void;
     onDrop: (e: DragEvent) => void;
   };
 }

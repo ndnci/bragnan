@@ -1,8 +1,9 @@
 "use client";
 
-import { ActionIcon, UnstyledButton } from "@mantine/core";
+import { ActionIcon, Tooltip, UnstyledButton } from "@mantine/core";
 import {
   IconArrowsSort,
+  IconChevronDown,
   IconChevronRight,
   IconClock,
   IconCloudPlus,
@@ -183,13 +184,8 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
 }
 
 function Arrow({ open }: { open: boolean }) {
-  return (
-    <IconChevronRight
-      size={13}
-      aria-hidden="true"
-      className={`shrink-0 transition-transform motion-reduce:transition-none ${open ? "rotate-90" : "rtl:-scale-x-100"}`}
-    />
-  );
+  const Sign = open ? IconChevronDown : IconChevronRight;
+  return <Sign size={13} className="shrink-0" aria-hidden="true" />;
 }
 
 interface LineProps {
@@ -280,17 +276,19 @@ function Tree({
             on={open === f.id}
             before={
               more ? (
-                <ActionIcon
-                  size="xs"
-                  variant="subtle"
-                  color="gray"
-                  data-no-act
-                  aria-expanded={unfolded}
-                  aria-label={t(unfolded ? "fold" : "unfold", { name: f.name })}
-                  onClick={() => setPressed((p) => ({ ...p, [f.id]: !unfolded }))}
-                >
-                  <Arrow open={unfolded} />
-                </ActionIcon>
+                <Tooltip label={t(unfolded ? "fold" : "unfold", { name: f.name })}>
+                  <ActionIcon
+                    size="xs"
+                    variant="subtle"
+                    color="gray"
+                    data-no-act
+                    aria-expanded={unfolded}
+                    aria-label={t(unfolded ? "fold" : "unfold", { name: f.name })}
+                    onClick={() => setPressed((p) => ({ ...p, [f.id]: !unfolded }))}
+                  >
+                    <Arrow open={unfolded} />
+                  </ActionIcon>
+                </Tooltip>
               ) : (
                 <span className="w-[18px] shrink-0" />
               )

@@ -131,7 +131,8 @@ describe("the short names of buttons", () => {
           };
           const name = tag.tagName.getText();
           if (name === "Tooltip") tip = said("label");
-          else if (/ActionIcon|Button|button/.test(name)) {
+          // The words written on a `Button` are its short name already.
+          else if (/ActionIcon|UnstyledButton|button/.test(name)) {
             const whole = said("aria-label");
             // `t("rename")` on the tooltip, `t("renameNamed", { name })` for who only hears it.
             if (tip && /^\w+\(/.test(tip) && whole && /[{$]/.test(whole) && whole !== tip)

@@ -371,5 +371,16 @@
   "created_a_contact_card": "Fiche de contact créée.",
   "changed_a_contact_card": "Fiche de contact modifiée.",
   "removed_the_instructions_of": "Instructions de « {title} » supprimées.",
-  "wrote_the_instructions_of": "Instructions de « {title} » rédigées."
+  "wrote_the_instructions_of": "Instructions de « {title} » rédigées.",
+  "looked_in_the_trash_of_files": "Corbeille de Fichiers consultée.",
+  "looked_in_the_folder": "Dossier « {name} » consulté.",
+  "looked_in_files": "Fichiers consultés.",
+  "made_the_folder_in_files": "Dossier « {name} » créé dans Fichiers.",
+  "renamed_to": "« {before} » renommé en « {now} ».",
+  "copied_item_s_in_files": "{n} élément(s) copié(s) dans Fichiers.",
+  "took_item_s_out_of_the_trash": "{n} élément(s) sorti(s) de la corbeille.",
+  "moved_item_s_in_files": "{n} élément(s) déplacé(s) dans Fichiers.",
+  "move_to_the_space_whose_people": "Déplacer vers l’espace « {space} », dont les personnes le verront : {names}",
+  "copy_to_the_space_whose_people": "Copier vers l’espace « {space} », dont les personnes le verront : {names}",
+  "make_a_folder_in_the_space": "Créer un dossier dans l’espace « {space} » : {names}"
 }

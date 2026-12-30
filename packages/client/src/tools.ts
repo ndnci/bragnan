@@ -92,11 +92,13 @@ export const TOOL_GROUPS = {
   ],
   files: [
     "find_files",
+    "look_in_folder",
     "read_file",
     "linked_files",
     "read_comments",
     "comment_file",
     "write_file",
+    "arrange_files",
     "write_office_file",
     "drive_list",
     "drive_search",

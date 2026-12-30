@@ -371,5 +371,16 @@
   "created_a_contact_card": "Een contactkaart gemaakt.",
   "changed_a_contact_card": "Een contactkaart gewijzigd.",
   "removed_the_instructions_of": "De instructies van “{title}” verwijderd.",
-  "wrote_the_instructions_of": "De instructies van “{title}” geschreven."
+  "wrote_the_instructions_of": "De instructies van “{title}” geschreven.",
+  "looked_in_the_trash_of_files": "In de prullenbak van Bestanden gekeken.",
+  "looked_in_the_folder": "In de map “{name}” gekeken.",
+  "looked_in_files": "In Bestanden gekeken.",
+  "made_the_folder_in_files": "De map “{name}” in Bestanden gemaakt.",
+  "renamed_to": "“{before}” hernoemd naar “{now}”.",
+  "copied_item_s_in_files": "{n} item(s) in Bestanden gekopieerd.",
+  "took_item_s_out_of_the_trash": "{n} item(s) uit de prullenbak gehaald.",
+  "moved_item_s_in_files": "{n} item(s) in Bestanden verplaatst.",
+  "move_to_the_space_whose_people": "Verplaatsen naar de ruimte “{space}”, waarvan de mensen het zullen zien: {names}",
+  "copy_to_the_space_whose_people": "Kopiëren naar de ruimte “{space}”, waarvan de mensen het zullen zien: {names}",
+  "make_a_folder_in_the_space": "Een map maken in de ruimte “{space}”: {names}"
 }

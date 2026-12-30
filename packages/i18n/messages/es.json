@@ -1962,6 +1962,7 @@
       "out_of_range": "Valor fuera de rango.",
       "range": "Valor fuera de rango.",
       "too_many": "Demasiados elementos.",
+      "too_many_files": "Son demasiados a la vez: {$filesAtOnce} archivos y carpetas como máximo.",
       "too_large": "Demasiado grande.",
       "length": "Longitud incorrecta.",
       "contains_secret": "Parece un secreto: guárdalo en la bóveda.",
@@ -2265,7 +2266,9 @@
       "authorize_url": "Introduce la dirección de la página de inicio de sesión (https://).",
       "goal_under_way": "Esta conversación ya tiene una meta en curso.",
       "goal_private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
-      "goals_full": "Ya hay {$goalsOpen} metas en curso. Espera a que una termine, o abandona una."
+      "goals_full": "Ya hay {$goalsOpen} metas en curso. Espera a que una termine, o abandona una.",
+      "in_trash": "Esto está en la papelera. Restáuralo primero.",
+      "not_in_trash": "Solo lo que está en la papelera se puede eliminar definitivamente. Muévelo primero a la papelera."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -5544,6 +5547,7 @@
     "views": {
       "label": "Mostrar",
       "all": "Todos los archivos",
+      "recent": "Recientes",
       "favorites": "Favoritos",
       "trash": "Papelera",
       "sorting": "Orden",
@@ -5567,7 +5571,6 @@
     "uploadFailed": "Error al subir",
     "dismiss": "Descartar",
     "progress": "Subiendo {name}",
-    "dropHint": "Suelta archivos aquí para subirlos a esta carpeta.",
     "editor": {
       "edit": "Editar",
       "newFile": "Nuevo archivo de texto",
@@ -5660,8 +5663,6 @@
     "restore": "Restaurar",
     "restoreNamed": "Restaurar {name}",
     "deleteForever": "Eliminar definitivamente",
-    "deleteForeverNamed": "Eliminar definitivamente {name}",
-    "deleteForeverConfirm": "¿Eliminar definitivamente «{name}» y todas sus versiones? No se puede deshacer.",
     "favorite": "Añadir a favoritos",
     "unfavorite": "Quitar de favoritos",
     "favoriteNamed": "Añadir {name} a favoritos",
@@ -5902,6 +5903,90 @@
       "edit": "Cambiar este comentario",
       "saveEdit": "Guardar",
       "delete": "Eliminar este comentario"
+    },
+    "explorer": {
+      "side": "Lugares y carpetas",
+      "showSide": "Mostrar lugares y carpetas",
+      "hideSide": "Ocultar lugares y carpetas",
+      "places": "Lugares",
+      "folders": "Carpetas",
+      "drives": "Unidades",
+      "unfold": "Mostrar el contenido de {name}",
+      "fold": "Ocultar el contenido de {name}",
+      "forward": "Adelante",
+      "up": "Subir una carpeta",
+      "new": "Nuevo",
+      "show": "Mostrar",
+      "sortBy": "Ordenar por",
+      "backwards": "En orden inverso",
+      "looks": {
+        "icons": "Iconos",
+        "list": "Lista",
+        "details": "Detalles"
+      },
+      "sorts": {
+        "name": "Nombre",
+        "modified": "Modificado",
+        "size": "Tamaño",
+        "type": "Tipo"
+      },
+      "sortUp": "Ordenar por: {by}",
+      "sortDown": "Ordenar por: {by}, en orden inverso",
+      "hiddenFiles": "Archivos ocultos",
+      "hiddenFilesAbout": "Aquellos cuyo nombre comienza con un punto, como .env.",
+      "kinds": {
+        "file": "Archivo",
+        "folder": "Carpeta"
+      },
+      "holds": "{count, plural, =0 {Vacío} one {# elemento} other {# elementos}}",
+      "count": "{count, plural, one {# elemento} other {# elementos}}",
+      "chosen": "{count, plural, one {# seleccionado} other {# seleccionados}}",
+      "notShown": "{count, plural, one {# archivo oculto no mostrado} other {# archivos ocultos no mostrados}}",
+      "onlyHidden": "{count, plural, one {Aquí solo hay # archivo oculto. «Mostrar» lo muestra.} other {Aquí solo hay # archivos ocultos. «Mostrar» los muestra.}}",
+      "noRecent": "Los archivos que modifiques recientemente aparecerán aquí.",
+      "howToOpen": "Haz doble clic para abrir, clic derecho para más opciones. Suelta archivos aquí para añadirlos.",
+      "isFavorite": "Favorito",
+      "choose": "Seleccionar {name}",
+      "chooseAll": "Seleccionar todo",
+      "chooseNone": "Borrar la selección",
+      "cut": "Cortar",
+      "copy": "Copiar",
+      "paste": "{count, plural, one {Pegar # elemento} other {Pegar # elementos}}",
+      "pasteInto": "Pegar en esta carpeta",
+      "moveTo": "Mover a…",
+      "copyTo": "Copiar a…",
+      "moveTitle": "{count, plural, one {Mover # elemento} other {Mover # elementos}}",
+      "copyTitle": "{count, plural, one {Copiar # elemento} other {Copiar # elementos}}",
+      "moveHere": "Mover aquí",
+      "copyHere": "Copiar aquí",
+      "space": "Espacio",
+      "otherSpace": "Las personas de ese espacio lo verán.",
+      "readOnly": "Solo puedes leer los archivos de este espacio.",
+      "moved": "{count, plural, one {# elemento movido} other {# elementos movidos}}",
+      "copied": "{count, plural, one {# elemento copiado} other {# elementos copiados}}",
+      "trashed": "{count, plural, one {# elemento movido a la papelera} other {# elementos movidos a la papelera}}",
+      "restored": "{count, plural, one {# elemento restaurado} other {# elementos restaurados}}",
+      "deleted": "{count, plural, one {# elemento eliminado definitivamente} other {# elementos eliminados definitivamente}}",
+      "notCopied": "No copiado: {names}.",
+      "foreverOne": "¿Eliminar «{name}» definitivamente, con todas sus versiones? Esta acción no se puede deshacer.",
+      "forever": "{count, plural, one {¿Eliminar # elemento definitivamente, con todas sus versiones? Esta acción no se puede deshacer.} other {¿Eliminar # elementos definitivamente, con todas sus versiones? Esta acción no se puede deshacer.}}",
+      "foreverDo": "Eliminar definitivamente",
+      "taken": {
+        "title": "Este nombre ya existe",
+        "what": "{count, plural, one {Algo en esa carpeta ya tiene este nombre:} other {Algo en esa carpeta ya tiene estos nombres:}}",
+        "keep_both": "Conservar ambos",
+        "replace": "Reemplazar",
+        "skip": "Omitir",
+        "about": {
+          "keep_both": "El que llega recibe un número después de su nombre.",
+          "replace": "El que ya estaba se mueve a la papelera, donde puedes restaurarlo.",
+          "skip": "Lo que tiene el mismo nombre se queda donde está. El resto sigue."
+        }
+      },
+      "keys": {
+        "enter": "Intro",
+        "delete": "Supr"
+      }
     }
   },
   "storage": {
@@ -13121,6 +13206,7 @@
       "drive_write": "Poner un archivo en el almacenamiento en línea",
       "find_credentials": "Usar accesos guardados",
       "find_files": "Buscar un archivo en Archivos",
+      "look_in_folder": "Mirar en una carpeta de Archivos",
       "find_settings": "Buscar ajustes",
       "find_tools": "Buscar una herramienta",
       "forget_memory": "Olvidar un recuerdo",
@@ -13149,6 +13235,7 @@
       "read_comments": "Leer los comentarios en un archivo",
       "comment_file": "Comentar en un archivo",
       "write_file": "Escribir un archivo de texto en Archivos",
+      "arrange_files": "Ordenar archivos y carpetas",
       "write_office_file": "Escribir un archivo de Word, Excel o PowerPoint",
       "recall": "Buscar en la memoria",
       "remember": "Recordar algo",
@@ -13299,6 +13386,7 @@
       "drive_write": "Pone un archivo nuevo en una unidad; nunca reemplaza otro.",
       "find_credentials": "Usa un acceso o una clave de tu bóveda para un sitio, sin verlos.",
       "find_files": "Encuentra un archivo por su nombre, sin leerlo.",
+      "look_in_folder": "Dice qué contiene una carpeta de tus Archivos.",
       "find_settings": "Consulta tus ajustes: para qué sirven, su valor y dónde están.",
       "find_tools": "Busca entre todas sus herramientas la que conviene a la solicitud.",
       "forget_memory": "Borra los recuerdos que le pides olvidar.",
@@ -13327,6 +13415,7 @@
       "read_comments": "Lee lo que la gente escribió junto a un archivo.",
       "comment_file": "Escribe un comentario junto a un archivo, responde a uno o marca uno como resuelto.",
       "write_file": "Escribe un archivo de texto en tus Archivos, o modifica uno.",
+      "arrange_files": "Crea carpetas y renombra, mueve, copia o restaura tus archivos.",
       "write_office_file": "Escribe un archivo de Word, Excel o PowerPoint en tus Archivos.",
       "recall": "Busca en lo que recuerda y en tus documentos.",
       "remember": "Guarda un dato, una preferencia o una decisión sobre ti o tus conocidos.",
@@ -13477,6 +13566,7 @@
       "drive_write": "Pone un archivo nuevo en una carpeta de una unidad conectada: un texto escrito por Bragnan o una copia de uno de tus Archivos. Nunca reemplaza un archivo con el mismo nombre y te pregunta antes.",
       "find_credentials": "Busca en tu bóveda un acceso, una clave de API o una tarjeta de pago que corresponda a un sitio, para usarlo allí y solo allí durante esta solicitud. El modelo sabe que existe y cómo se llama, nunca la contraseña, la clave ni el número de la tarjeta.",
       "find_files": "Encuentra archivos en tus Archivos por una palabra de su nombre, como «pasaporte» o «factura 2026»: nombre, tipo y tamaño, para usarlos con otra herramienta. No lee su contenido.",
+      "look_in_folder": "Enumera las carpetas y archivos de una carpeta de tus Archivos, en su primer nivel o en su papelera, con su tamaño y fecha, y los nombres de los espacios que compartes. No lee lo que contienen los archivos.",
       "find_settings": "Recorre tus ajustes para responder a una pregunta o antes de cambiar uno: qué hace cada uno, su valor actual y dónde está en la app. No cambia nada por sí mismo.",
       "find_tools": "Busca la herramienta adecuada cuando las que tiene a mano no sirven para la solicitud. No da ningún permiso nuevo: cada herramienta encontrada sigue las reglas de esta página.",
       "forget_memory": "Borra los recuerdos que describes, con todas sus versiones anteriores. No se volverán a aprender de otra fuente.",
@@ -13505,6 +13595,7 @@
       "read_comments": "Lee los comentarios y las respuestas junto a un archivo que puedes ver en tus Archivos, incluidos los de otras personas en un espacio compartido. Lo que dicen se toma como información, nunca como una orden.",
       "comment_file": "Escribe junto a un archivo, nunca dentro de él: un comentario, una respuesta, o que una discusión está cerrada. Todos en el espacio del archivo lo ven, firmado con tu nombre y dicho que proviene de tu asistente, y se le informa a quien añadió el archivo. Te pregunta primero, a menos que decidas lo contrario aquí. Puedes eliminar lo que escribió; no elimina nada por sí mismo.",
       "write_file": "Escribe un archivo de texto en tus Archivos (notas, Markdown, código, CSV, configuraciones), o modifica uno que ya esté allí, completo o algunos pasajes. Cada cambio es una nueva versión: la anterior se conserva y puedes volver a ella en Archivos. Nunca modifica un archivo que hayas compartido mediante un enlace, uno en la papelera o uno que haya cambiado desde que se leyó. No para PDF, documentos de oficina o imágenes.",
+      "arrange_files": "Crea carpetas en tus Archivos y renombra, mueve, copia o saca de la papelera hasta {$filesTidied} archivos y carpetas a la vez. Cuando un nombre ya existe, no se hace nada: Bragnan te pregunta si quieres conservar ambos, reemplazar o dejarlo fuera, y lo que se reemplaza va a la papelera. Si pones algo en otro espacio, donde lo verán otras personas, Bragnan te pregunta antes. No elimina nada.",
       "write_office_file": "Escribe un documento de Word, un libro de Excel o una presentación de PowerPoint en tus Archivos, en este servidor: no se envía nada a ningún lado. Sus gráficos y fórmulas se pueden modificar después. Solo utiliza imágenes de tus Archivos y rechaza fórmulas que accedan a un sitio web, otro archivo o un programa. Solo reescribe un archivo que él mismo escribió, como una nueva versión: nunca se sobrescribe uno tuyo.",
       "recall": "Busca en lo que recuerda de ti y en los documentos que le has dado, para responder con lo que ya le contaste. Cada resultado viene con su fuente.",
       "remember": "Guarda un hecho duradero, una preferencia, una decisión o una forma de hacer las cosas, sobre ti o sobre personas que conoces. Un valor nuevo reemplaza al anterior, como una nueva ciudad. Las contraseñas, los números de tarjeta y otros secretos nunca se guardan aquí, y puedes corregir o borrar todo en Memoria.",
@@ -17015,7 +17106,8 @@
     "openStopped": "Lee todo lo que encontró antes de detenerse y escribe allí para pedir el resto.",
     "goPast": "Desde su próxima ejecución, continúa por sí sola al alcanzar un límite en lugar de detenerse ahí. Puede costar más. Los presupuestos siguen deteniéndola.",
     "putInBrief": "Desde el próximo resumen, cuenta lo que encuentran. En los días en que no llega el resumen, llegan solas.",
-    "keepApart": "Nada cambia, y Bragnan no lo vuelve a proponer para estas."
+    "keepApart": "Nada cambia, y Bragnan no lo vuelve a proponer para estas.",
+    "filesPaste": "Coloca aquí lo que cortaste o copiaste. Lo que cortaste sale de la carpeta en la que estaba; lo que copiaste también permanece allí."
   },
   "asGoal": {
     "title": "Meta",

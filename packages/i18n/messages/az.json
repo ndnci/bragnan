@@ -1962,6 +1962,7 @@
       "out_of_range": "Dəyər aralıqdan kənardır.",
       "range": "Dəyər aralıqdan kənardır.",
       "too_many": "Çox sayda maddə.",
+      "too_many_files": "Bir dəfəyə çox oldu: ən çoxu {$filesAtOnce} fayl və qovluq.",
       "too_large": "Çox böyük.",
       "length": "Yanlış uzunluq.",
       "contains_secret": "Gizli məlumata bənzəyir: onu əvəzinə seyfdə saxlayın.",
@@ -2265,7 +2266,9 @@
       "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://).",
       "goal_under_way": "Bu söhbətin artıq davam edən məqsədi var.",
       "goal_private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
-      "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin."
+      "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin.",
+      "in_trash": "Bu zibil qutusundadır. Əvvəlcə onu bərpa edin.",
+      "not_in_trash": "Yalnız zibil qutusunda olanı həmişəlik silmək olar. Əvvəlcə onu zibil qutusuna köçürün."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -5544,6 +5547,7 @@
     "views": {
       "label": "Göstər",
       "all": "Bütün fayllar",
+      "recent": "Son",
       "favorites": "Sevimlilər",
       "trash": "Zibil qutusu",
       "sorting": "Sıralama",
@@ -5567,7 +5571,6 @@
     "uploadFailed": "Yükləmə uğursuz oldu",
     "dismiss": "Bağla",
     "progress": "{name} yüklənir",
-    "dropHint": "Faylları bu qovluğa yükləmək üçün buraya sürükləyin.",
     "editor": {
       "edit": "Redaktə et",
       "newFile": "Yeni mətn faylı",
@@ -5660,8 +5663,6 @@
     "restore": "Bərpa et",
     "restoreNamed": "{name} bərpa et",
     "deleteForever": "Həmişəlik sil",
-    "deleteForeverNamed": "{name} həmişəlik sil",
-    "deleteForeverConfirm": "“{name}” və onun bütün versiyalarını həmişəlik sil? Bu geri qaytarıla bilməz.",
     "favorite": "Sevimlilərə əlavə et",
     "unfavorite": "Sevimlilərdən çıxar",
     "favoriteNamed": "{name} sevimlilərə əlavə et",
@@ -5902,6 +5903,90 @@
       "edit": "Bu şərhi dəyiş",
       "saveEdit": "Saxla",
       "delete": "Bu şərhi sil"
+    },
+    "explorer": {
+      "side": "Yerlər və qovluqlar",
+      "showSide": "Yerləri və qovluqları göstər",
+      "hideSide": "Yerləri və qovluqları gizlət",
+      "places": "Yerlər",
+      "folders": "Qovluqlar",
+      "drives": "Bulud yaddaşları",
+      "unfold": "{name} daxilindəkiləri göstər",
+      "fold": "{name} daxilindəkiləri gizlət",
+      "forward": "İrəli",
+      "up": "Bir qovluq yuxarı",
+      "new": "Yeni",
+      "show": "Göstər",
+      "sortBy": "Sıralama",
+      "backwards": "Əks sıra ilə",
+      "looks": {
+        "icons": "İkonlar",
+        "list": "Siyahı",
+        "details": "Təfərrüatlar"
+      },
+      "sorts": {
+        "name": "Ad",
+        "modified": "Dəyişdirilmə tarixi",
+        "size": "Ölçü",
+        "type": "Növ"
+      },
+      "sortUp": "Sıralama: {by}",
+      "sortDown": "Sıralama: {by}, əks sıra ilə",
+      "hiddenFiles": "Gizli fayllar",
+      "hiddenFilesAbout": "Adı nöqtə ilə başlayanlar, məsələn .env.",
+      "kinds": {
+        "file": "Fayl",
+        "folder": "Qovluq"
+      },
+      "holds": "{count, plural, =0 {Boş} one {# element} other {# element}}",
+      "count": "{count, plural, one {# element} other {# element}}",
+      "chosen": "{count, plural, one {# seçilib} other {# seçilib}}",
+      "notShown": "{count, plural, one {# gizli fayl göstərilmir} other {# gizli fayl göstərilmir}}",
+      "onlyHidden": "{count, plural, one {Burada yalnız # gizli fayl var. “Göstər” onu göstərir.} other {Burada yalnız # gizli fayl var. “Göstər” onları göstərir.}}",
+      "noRecent": "Son dəyişdirdiyiniz fayllar burada olacaq.",
+      "howToOpen": "Açmaq üçün iki dəfə klikləyin, əlavə seçimlər üçün sağ klikləyin. Əlavə etmək üçün faylları buraya atın.",
+      "isFavorite": "Sevimli",
+      "choose": "{name} seçin",
+      "chooseAll": "Hamısını seç",
+      "chooseNone": "Seçimi təmizlə",
+      "cut": "Kəs",
+      "copy": "Kopyala",
+      "paste": "{count, plural, one {# elementi yapışdır} other {# elementi yapışdır}}",
+      "pasteInto": "Bu qovluğa yapışdır",
+      "moveTo": "Köçür…",
+      "copyTo": "Kopyala…",
+      "moveTitle": "{count, plural, one {# elementi köçür} other {# elementi köçür}}",
+      "copyTitle": "{count, plural, one {# elementi kopyala} other {# elementi kopyala}}",
+      "moveHere": "Bura köçür",
+      "copyHere": "Bura kopyala",
+      "space": "Məkan",
+      "otherSpace": "Həmin məkanın insanları bunu görəcək.",
+      "readOnly": "Bu məkanın fayllarını yalnız oxuya bilərsiniz.",
+      "moved": "{count, plural, one {# element köçürüldü} other {# element köçürüldü}}",
+      "copied": "{count, plural, one {# element kopyalandı} other {# element kopyalandı}}",
+      "trashed": "{count, plural, one {# element zibil qutusuna köçürüldü} other {# element zibil qutusuna köçürüldü}}",
+      "restored": "{count, plural, one {# element bərpa edildi} other {# element bərpa edildi}}",
+      "deleted": "{count, plural, one {# element həmişəlik silindi} other {# element həmişəlik silindi}}",
+      "notCopied": "Kopyalanmadı: {names}.",
+      "foreverOne": "“{name}” bütün versiyaları ilə birlikdə həmişəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.",
+      "forever": "{count, plural, one {# element bütün versiyaları ilə birlikdə həmişəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.} other {# element bütün versiyaları ilə birlikdə həmişəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.}}",
+      "foreverDo": "Həmişəlik sil",
+      "taken": {
+        "title": "Bu ad artıq mövcuddur",
+        "what": "{count, plural, one {Həmin qovluqda artıq bu adla bir şey var:} other {Həmin qovluqda artıq bu adlarla şeylər var:}}",
+        "keep_both": "Hər ikisini saxla",
+        "replace": "Əvəz et",
+        "skip": "Ötür",
+        "about": {
+          "keep_both": "Gələnin adının sonuna nömrə əlavə olunur.",
+          "replace": "Orada olan zibil qutusuna köçürülür, oradan bərpa edə bilərsiniz.",
+          "skip": "Eyni adlı olan yerində qalır. Qalanları köçürülür."
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {
@@ -13121,6 +13206,7 @@
       "drive_write": "Diskə fayl qoy",
       "find_credentials": "Saxlanmış etimadnamələrdən istifadə et",
       "find_files": "Fayllarda fayl tap",
+      "look_in_folder": "Fayllar bölməsindəki qovluğa bax",
       "find_settings": "Tənzimləmələri tap",
       "find_tools": "Alət axtar",
       "forget_memory": "Yaddaşı unut",
@@ -13149,6 +13235,7 @@
       "read_comments": "Fayldakı şərhləri oxuyun",
       "comment_file": "Fayla şərh edin",
       "write_file": "Fayllarda mətn faylı yaz",
+      "arrange_files": "Fayl və qovluqları səliqəyə sal",
       "write_office_file": "Word, Excel və ya PowerPoint faylı yazın",
       "recall": "Yaddaşda axtar",
       "remember": "Bir şeyi xatırla",
@@ -13299,6 +13386,7 @@
       "drive_write": "Bulud yaddaşına yeni fayl yerləşdirir; mövcud faylı heç vaxt əvəz etmir.",
       "find_credentials": "Sayt üçün seyfinizdəki giriş məlumatından və ya açardan istifadə edir, onu göstərmədən.",
       "find_files": "Faylı adına görə tapır, oxumadan.",
+      "look_in_folder": "Fayllarınızdakı bir qovluğun nə saxladığını deyir.",
       "find_settings": "Tənzimləmələrinizi axtarır: hər birinin nə etdiyi, dəyəri və harada olduğu.",
       "find_tools": "Bütün alətlər arasında sorğuya uyğun olanı axtarır.",
       "forget_memory": "Unutmağı istədiyiniz xatirələri silir.",
@@ -13327,6 +13415,7 @@
       "read_comments": "İnsanların faylın yanında yazdıqlarını oxuyur.",
       "comment_file": "Faylın yanında şərh yazır, birinə cavab verir və ya birini həll olunmuş kimi qeyd edir.",
       "write_file": "Fayllarınızda mətn faylı yazır və ya birini dəyişir.",
+      "arrange_files": "Qovluqlar yaradır və fayllarınızın adını dəyişir, onları köçürür, kopyalayır və ya bərpa edir.",
       "write_office_file": "Fayllarınızda Word, Excel və ya PowerPoint faylı yazır.",
       "recall": "Xatırladıqlarını və sənədlərinizi axtarır.",
       "remember": "Sizin və ya tanıdığınız insanlar haqqında bir fakt, üstünlük və ya qərarı saxlayır.",
@@ -13477,6 +13566,7 @@
       "drive_write": "Qoşulmuş diskin qovluğuna yeni fayl qoyur: yazdığı mətn və ya Fayllarınızdan birinin surəti. Eyni adlı faylı heç vaxt əvəz etmir və əvvəlcə sizdən soruşur.",
       "find_credentials": "Anbarınızda sayta uyğun giriş, API açarı və ya ödəniş kartı axtarır, onu yalnız həmin saytda, bu sorğu zamanı istifadə etmək üçün. Model onun mövcud olduğunu və adını öyrənir, heç vaxt şifrəni, açarı və ya kart nömrəsini öyrənmir.",
       "find_files": "Fayllarınızda adının bir sözü ilə faylları tapır, məsələn “pasport” və ya “faktura 2026”: ad, növ və ölçü, başqa alətlə istifadə etmək üçün. Onların nə ehtiva etdiyini oxumur.",
+      "look_in_folder": "Fayllarınızdakı bir qovluğun içindəki qovluq və faylları, onun birinci səviyyəsində və ya zibil qutusunda, ölçüləri və tarixləri ilə, həmçinin paylaşdığınız iş sahələrinin adlarını siyahıya alır. Faylların içində nə olduğunu oxumur.",
       "find_settings": "Parametrlərinizə baxaraq suala cavab vermək və ya dəyişiklik etməzdən əvvəl: hər birinin nə etdiyi, bugünkü dəyəri və tətbiqin harasında olduğunu tapır. Öz-özünə heç nəyi dəyişmir.",
       "find_tools": "Əldə olan alətlər sorğuya uyğun gəlmədikdə uyğun aləti axtarır. Heç bir yeni icazə vermir: tapılan hər alət hələ də bu səhifədəki qaydalara əməl edir.",
       "forget_memory": "Təsvir etdiyiniz xatirələri, bütün əvvəlki versiyaları ilə birlikdə silir. Onlar başqa mənbədən yenidən öyrənilməyəcək.",
@@ -13505,6 +13595,7 @@
       "read_comments": "Fayllarınızda gördüyünüz bir faylın yanındakı şərhləri və cavabları oxuyur, paylaşılan məkanda olan digər insanların şərhləri də daxil olmaqla. Dedikləri məlumat kimi qəbul edilir, heç vaxt əmr kimi deyil.",
       "comment_file": "Bir faylın yanında, heç vaxt içərisində yazmır: şərh, cavab və ya müzakirənin həll olunduğunu bildirir. Faylın məkanındakı hər kəs onu görür, adınızla imzalanmış və köməkçinizdən gəldiyi deyilir və faylı əlavə edən şəxsə xəbər verilir. Burada başqa cür qərar verməsəniz, əvvəlcə sizdən soruşur. Yazdığını silə bilər; özü heç nə silmir.",
       "write_file": "Fayllarınızda mətn faylı yazır (qeydlər, Markdown, kod, CSV, parametrlər) və ya mövcud olan birini tamamilə və ya bir neçə hissəni dəyişir. Hər dəyişiklik yeni bir versiyadır: əvvəlki saxlanılır və siz Fayllarda ona qayıda bilərsiniz. Heç vaxt link ilə paylaşdığınız, zibil qutusundakı və ya oxunduqdan sonra dəyişən faylı dəyişmir. PDF, ofis sənədləri və ya şəkillər üçün deyil.",
+      "arrange_files": "Fayllarınızda qovluqlar yaradır və bir dəfəyə {$filesTidied} fayl və qovluğa qədər onların adını dəyişir, köçürür, kopyalayır və ya zibil qutusundan çıxarır. Ad artıq mövcud olduqda heç nə edilmir: Bragnan sizdən hər ikisini saxlamaq, əvəz etmək və ya kənarda qoymaq istədiyinizi soruşur və əvəz edilən zibil qutusuna gedir. Başqa bir iş sahəsinə, insanlarının görəcəyi bir yerə, bir şey qoymazdan əvvəl sizdən soruşur. Heç nə silmir.",
       "write_office_file": "Fayllarınızda, bu serverdə Word sənədi, Excel iş kitabı və ya PowerPoint təqdimatı yazır: heç bir yerə heç nə göndərilmir. Onun diaqramları və düsturları sonradan dəyişdirilə bilər. Yalnız Fayllarınızdakı şəkillərdən istifadə edir və vebsayta, başqa fayla və ya proqrama çatan düsturları rədd edir. O, yalnız özünün yazdığı faylı yeni versiya kimi yenidən yazır: sizin fayllarınızdan heç biri üzərinə yazılmır.",
       "recall": "Sizin haqqınızda və ona verdiyiniz sənədlər haqqında xatırladıqlarını axtarır, artıq söylədiklərinizlə cavab vermək üçün. Hər nəticə mənbəyi ilə gəlir.",
       "remember": "Sizin və ya tanıdığınız insanlar haqqında davamlı bir fakt, üstünlük, qərar və ya iş üsulunu saxlayır. Yeni dəyər köhnəsini əvəz edir, məsələn, yeni şəhər. Parollar, kart nömrələri və digər sirlər heç vaxt burada saxlanmır və Yaddaşda hər şeyi düzəldə və ya silə bilərsiniz.",
@@ -17015,7 +17106,8 @@
     "openStopped": "Dayanmazdan əvvəl tapdığı hər şeyi oxuyun və qalanını istəmək üçün orada yazın.",
     "goPast": "Növbəti işə salınmasından etibarən o, hüdudda dayanmaq əvəzinə özü davam edir. Daha baha başa gələ bilər. Büdcələr yenə də onu dayandırır.",
     "putInBrief": "Növbəti xülasədən etibarən onların tapdıqlarını deyir. Xülasənin gəlmədiyi günlərdə tək gəlirlər.",
-    "keepApart": "Heç nə dəyişmir və Bragnan bunlar üçün bir daha təklif etmir."
+    "keepApart": "Heç nə dəyişmir və Bragnan bunlar üçün bir daha təklif etmir.",
+    "filesPaste": "Kəsdiyiniz və ya kopyaladığınız şeyi buraya qoyur. Kəsdiyiniz öz qovluğundan çıxır; kopyaladığınız isə orada da qalır."
   },
   "asGoal": {
     "title": "Məqsəd",

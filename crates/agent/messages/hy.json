@@ -371,5 +371,16 @@
   "created_a_contact_card": "Ստեղծվեց կոնտակտային քարտ։",
   "changed_a_contact_card": "Փոխվեց կոնտակտային քարտ։",
   "removed_the_instructions_of": "Հեռացվել են «{title}» հրահանգները։",
-  "wrote_the_instructions_of": "Գրվել են «{title}» հրահանգները։"
+  "wrote_the_instructions_of": "Գրվել են «{title}» հրահանգները։",
+  "looked_in_the_trash_of_files": "Դիտվել է «Ֆայլեր»-ի աղբարկղը։",
+  "looked_in_the_folder": "Դիտվել է «{name}» պանակը։",
+  "looked_in_files": "Դիտվել է «Ֆայլեր»-ը։",
+  "made_the_folder_in_files": "«Ֆայլեր»-ում ստեղծվել է «{name}» պանակը։",
+  "renamed_to": "«{before}»-ը վերանվանվել է «{now}»։",
+  "copied_item_s_in_files": "«Ֆայլեր»-ում պատճենվել է {n} տարր։",
+  "took_item_s_out_of_the_trash": "Աղբարկղից հանվել է {n} տարր։",
+  "moved_item_s_in_files": "«Ֆայլեր»-ում տեղափոխվել է {n} տարր։",
+  "move_to_the_space_whose_people": "Տեղափոխվել է «{space}» տարածք, որի մարդիկ կտեսնեն այն՝ {names}։",
+  "copy_to_the_space_whose_people": "Պատճենվել է «{space}» տարածք, որի մարդիկ կտեսնեն այն՝ {names}։",
+  "make_a_folder_in_the_space": "«{space}» տարածքում ստեղծվել է պանակ՝ {names}։"
 }

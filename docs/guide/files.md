@@ -29,6 +29,12 @@ On a Mac, ⌘ takes the place of Ctrl, Alt (⌥) the one of Ctrl while you drag,
 
 When a name is already in the folder, Bragnan asks: **keep both**, **replace** (the one that was there goes to the trash) or **skip**.
 
+## Ask your assistant to tidy
+
+"Put the invoices of my Documents folder in a folder for each year", "rename this file after what it says", "what is in Trips?": your
+assistant looks in your folders, makes new ones, and renames, moves and copies files and folders, several at once. When a name is already there, it asks
+you what to do. It also asks before it puts something in another space, whose people would see it. What it replaces goes to the trash.
+
 ## Files put away by themselves
 
 In your own space, two folders fill by themselves:
