@@ -6,7 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Going back to the version before
+- **Going back after an update works again.** The app said to restore the backup, then to start the earlier version: that version then refused the data,
+  already changed by the newer one. Nothing was lost, but nobody could go back.
+- **A button does it**: "Go back to …" in Administration, Updates puts back the backup made before the update together with its version. If it does not
+  start, what you have now comes back by itself. ([Going back](https://github.com/ndnci/bragnan/blob/main/docs/operations/updates.md#going-back))
+- Updates no longer shows an update as failed when that version runs.
 
 ## 0.29.1 — 2026-12-30
 
@@ -60,13 +65,6 @@ Nothing yet.
 ### Administration
 - Each optional part of the server (antivirus, voice, local models, sandbox, search engine…) has its icon, in the list of the parts and in the memory of
   each service.
-
-### Going back to the version before
-- **Going back after an update works again.** The app said to restore the backup, then to start the earlier version: that version then refused the data,
-  already changed by the newer one. Nothing was lost, but nobody could go back.
-- **A button does it**: "Go back to …" in Administration, Updates puts back the backup made before the update together with its version. If it does not
-  start, what you have now comes back by itself. ([Going back](https://github.com/ndnci/bragnan/blob/main/docs/operations/updates.md#going-back))
-- Updates no longer shows an update as failed when that version runs.
 
 ## 0.28.0 — 2026-12-30
 
