@@ -2247,7 +2247,12 @@
       "authorize_url": "Inserisci l'indirizzo della pagina di accesso (https://).",
       "goal_under_way": "Questa conversazione ha già un obiettivo in corso.",
       "goal_private": "Una conversazione privata non ha obiettivi: non se ne conserva nulla.",
-      "goals_full": "{$goalsOpen} obiettivi sono già in corso. Aspetta che uno finisca o rinuncia a uno."
+      "goals_full": "{$goalsOpen} obiettivi sono già in corso. Aspetta che uno finisca o rinuncia a uno.",
+      "nothing": "Qui non c'è nulla che possa essere mostrato ai visitatori.",
+      "of_a_space": "Questa pagina è condivisa con un intero spazio: resta nell'elenco di tutti coloro che ne fanno parte.",
+      "with_password": "Una pagina protetta da password non può essere elencata dai motori di ricerca.",
+      "domain_taken": "Un'altra pagina è già su questo dominio.",
+      "for_pages": "Questo dominio è riservato a una pagina: interrompi prima questa riserva."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -4873,6 +4878,9 @@
       },
       "call": {
         "over": "Chiamata terminata"
+      },
+      "page": {
+        "shared": "Una pagina condivisa con te"
       }
     },
     "allRead": "Hai letto tutto.",
@@ -12958,6 +12966,14 @@
         "confirm": "È tutto cambiato",
         "done": "Annotato. Il vecchio dominio funziona ancora."
       }
+    },
+    "forPages": {
+      "badge": "Per una pagina",
+      "free": "Riservato a una pagina: qualcuno di questo Bragnan può metterne una qui. Fino ad allora, invia i visitatori al dominio principale.",
+      "there": "Qualcuno di questo Bragnan ha messo una pagina qui: i visitatori di questo dominio la vedono.",
+      "keep": "Riserva per una pagina",
+      "stop": "Interrompi la riserva per una pagina",
+      "off": "Le pagine sul web sono disattivate in Amministrazione, Funzionalità."
     }
   },
   "github": {
@@ -15137,6 +15153,12 @@
         "about": "Le persone possono chiedere a Bragnan di esaminare la sua risposta punto per punto rispetto a ciò che hanno chiesto e di correggerla prima di vederla. Lo propone da solo quando una richiesta ha molte condizioni. Ogni controllo usa di nuovo il modello, al massimo {$answerCorrections} correzioni.",
         "value_on": "Attivo: le persone lo scelgono per una richiesta",
         "value_off": "Disattivo: non può essere scelto"
+      },
+      "feature_public_pages": {
+        "name": "Mettere una pagina sul web",
+        "about": "Una pagina che qualcuno ha organizzato riceve un indirizzo che chiunque può aprire senza un account, dietro una password se il suo proprietario ne vuole una, e fino al giorno che sceglie. I visitatori vedono le parole, le tabelle, le immagini, gli orologi e i link che contiene, mai ciò che la persona possiede, come email o attività. Serve un ruolo che possa condividere tramite link. Mostrare una pagina alle persone di questo Bragnan non lo richiede.",
+        "value_on": "Attivo: le persone il cui ruolo lo consente possono mettere le loro pagine sul web",
+        "value_off": "Disattivo: nessuna pagina viene messa sul web e gli indirizzi già assegnati non aprono nulla"
       }
     },
     "amounts": {
@@ -16798,6 +16820,26 @@
       "title": "Rimuovere «{name}» da questa pagina?",
       "what": "Una nota o una risposta fissata viene eliminata per sempre. Ciò che proviene da altrove in Bragnan resta lì.",
       "do": "Rimuovi"
+    },
+    "pageShare": {
+      "title": "Interrompere la condivisione di questa pagina con {name}?",
+      "what": "Scompare subito dal loro elenco. Puoi condividerla di nuovo con loro in seguito.",
+      "do": "Interrompi condivisione"
+    },
+    "pageLeave": {
+      "title": "Togliere «{name}» dal tuo elenco?",
+      "what": "Non vedrai più questa pagina. {owner} può condividerla di nuovo con te.",
+      "do": "Togli"
+    },
+    "publicPage": {
+      "title": "Togliere «{name}» dal web?",
+      "what": "Il suo indirizzo smette di funzionare per tutti. Se metti di nuovo la pagina sul web, riceverà un altro indirizzo.",
+      "do": "Togli dal web"
+    },
+    "domainPages": {
+      "title": "Togliere la pagina da {name}?",
+      "what": "La pagina resta sul web al suo altro indirizzo e questo dominio invia di nuovo i suoi visitatori al dominio principale. I link forniti alle persone per questo dominio non aprono più la pagina.",
+      "do": "Toglila da questo dominio"
     }
   },
   "brief": {
@@ -17094,7 +17136,9 @@
       "platform": "Chiede alla piattaforma che esegue Bragnan di rispondere anche a questo indirizzo, con il suo certificato.",
       "mail": "Gli indirizzi email potranno poi terminare con questo dominio. La schermata successiva mostra cosa aggiungere per questo.",
       "main": "Questo dominio diventa l'indirizzo di questo Bragnan, quello nei suoi link e nelle sue email. Prima viene mostrato cosa cambia.",
-      "settled": "Mette da parte questo elenco una volta che i servizi e le persone hanno il nuovo indirizzo. Torna da solo se qualcosa usa ancora quello vecchio."
+      "settled": "Mette da parte questo elenco una volta che i servizi e le persone hanno il nuovo indirizzo. Torna da solo se qualcosa usa ancora quello vecchio.",
+      "pages": "Chiunque qui possa mettere una pagina sul web può poi scegliere questo dominio per una pagina. Apre la pagina invece di inviare i visitatori al dominio principale.",
+      "pagesStop": "Questo dominio invia di nuovo i suoi visitatori al dominio principale."
     },
     "storage": {
       "test": "Scrive, legge ed elimina un piccolo file lì, per verificare che tutto funzioni.",
@@ -17209,7 +17253,12 @@
       "add": "Mette il tuo calendario, una tabella, una nota, un'app e altro su questa pagina. Ciò che mostra resta al suo posto.",
       "upload": "L'immagine va nei tuoi file, poi su questa pagina.",
       "askNew": "Svuota questo widget per un altro argomento. La conversazione resta nelle tue richieste.",
-      "askOpen": "Mostra questa conversazione nella schermata iniziale, con tutto ciò che Bragnan ha fatto per essa."
+      "askOpen": "Mostra questa conversazione nella schermata iniziale, con tutto ciò che Bragnan ha fatto per essa.",
+      "share": "Mostra questa pagina alle persone che scegli, o a chiunque sul web. Nulla cambia finché non confermi.",
+      "invite": "Apre Persone, dove crei uno spazio condiviso e inviti qualcuno.",
+      "put": "Chiunque abbia l'indirizzo vede i widget elencati qui. Puoi togliere la pagina in qualsiasi momento.",
+      "update": "I visitatori vedono la pagina com'è ora, allo stesso indirizzo.",
+      "keep": "Mantiene queste scelte. L'indirizzo resta lo stesso."
     },
     "tryWebhook": "Avvia l'automazione come se il servizio avesse appena chiamato. Ciò che fa è reale: viene inviato un messaggio, una richiesta ha un costo."
   },
@@ -17549,7 +17598,8 @@
       "imageAbout": "Sono elencate le più recenti. Cerca per trovarne un'altra.",
       "imageChoose": "Scegli un'immagine",
       "imageNone": "Nessuna immagine corrisponde.",
-      "imageUpload": "Carica un'immagine"
+      "imageUpload": "Carica un'immagine",
+      "someRows": "{shown} di {total} righe."
     },
     "agenda": {
       "none": "Nessun calendario è collegato.",
@@ -17678,6 +17728,74 @@
       "doAbout": "La vedi quando arrivi su Bragnan. La schermata iniziale resta a una pressione di distanza.",
       "undo": "Apri per prima la schermata iniziale",
       "undoAbout": "Questa pagina resta qui insieme alle altre."
+    },
+    "emptySeen": "Ancora nulla qui.",
+    "share": {
+      "open": "Condividi",
+      "menu": "Condividi…",
+      "title": "Condividi «{name}»",
+      "where": "Con chi",
+      "people": "Con persone",
+      "web": "Sul web",
+      "webAbout": "Chiunque ne abbia l'indirizzo apre questa pagina, senza un account.",
+      "shared": "Condivisa",
+      "sharedAbout": "Anche le persone o gli spazi che hai scelto vedono questa pagina.",
+      "intro": "Trovano questa pagina accanto alle proprie. Un widget come «Attività» o «Email» mostra a ciascuno ciò che è suo, mai ciò che è tuo. Una tabella, un'app o un'immagine si mostra a chi può aprirla.",
+      "with": "Persona o spazio",
+      "withWho": "Scegli chi",
+      "spaces": "Spazi condivisi",
+      "persons": "Persone",
+      "whole": "Tutti in questo spazio",
+      "right": "Cosa possono fare",
+      "rightOf": "Cosa può fare {name}",
+      "rights": {
+        "see": {
+          "name": "Vedere",
+          "about": "Guardano la pagina e usano i suoi widget."
+        },
+        "change": {
+          "name": "Modificare",
+          "about": "Aggiungono, spostano e rimuovono anche i widget."
+        }
+      },
+      "needsWho": "Scegli prima chi.",
+      "alone": "Ancora nessuno con cui condividerla",
+      "aloneBody": "Una pagina viene condivisa con le persone dei tuoi spazi condivisi. Crea prima uno spazio e invita qualcuno a parteciparvi.",
+      "invite": "Invita qualcuno",
+      "stop": "Interrompi la condivisione con {name}",
+      "by": "Di {name}",
+      "seeing": "Condivisa da {name}. Puoi vederla, non modificarla.",
+      "changing": "Condivisa da {name}. Puoi modificarla.",
+      "leave": "Togli dalla mia lista"
+    },
+    "public": {
+      "intro": "La pagina ottiene un indirizzo. Chiunque lo abbia apre la pagina, senza un account. Puoi rimuoverla in qualsiasi momento, qui o in My Bragnan, Dispositivi.",
+      "off": "Un amministratore ha disattivato le pagine sul web. Puoi solo rimuovere questa.",
+      "seen": "I visitatori vedono",
+      "kept": "Resta fuori",
+      "keptAbout": "Questi mostrano ciò che è tuo o agiscono a tuo nome: non escono mai dal tuo account.",
+      "nothing": "Nessun widget di questa pagina può essere mostrato ai visitatori. Aggiungi prima una nota, una tabella, un'immagine o delle scorciatoie.",
+      "follows": "Segui le mie modifiche",
+      "followsHint": "I visitatori vedono ogni modifica della pagina poco dopo che la fai. Se disattivato, vedono la pagina com'è ora, finché non mostri loro quella nuova.",
+      "listed": "Consenti ai motori di ricerca di elencarla",
+      "listedHint": "Potrà quindi apparire nei risultati di Google e di altri.",
+      "listedLocked": "Una pagina con password non può essere elencata.",
+      "ends": "Ultimo giorno sul web",
+      "endsHint": "Dopo quel giorno l'indirizzo non apre nulla. Senza un giorno, la pagina resta finché non la rimuovi.",
+      "until": "fino al {day}",
+      "outdatedBody": "Hai modificato la pagina da allora. I visitatori vedono ancora quella del {day}.",
+      "update": "Mostra la nuova versione",
+      "noWeather": "Al momento non è possibile leggere il meteo.",
+      "mine": "Le mie pagine sul web",
+      "noEnd": "Senza un ultimo giorno",
+      "domain": "Indirizzo",
+      "domainHint": "Con un dominio proprio, la pagina si apre lì senza nulla dopo. Un cambio di dominio può richiedere un minuto.",
+      "ordinary": "Sul dominio di Bragnan",
+      "ordinaryHint": "Un indirizzo che termina con il nome della pagina.",
+      "domainTaken": "C'è già un'altra pagina.",
+      "domainLost": "Questo dominio non porta più a Bragnan. Finché non lo farà, dai alle persone questo indirizzo.",
+      "domainNone": "Per dare a una pagina un dominio proprio, un amministratore ne riserva uno per le pagine in Amministrazione, Domini.",
+      "domainOpen": "Apri Domini"
     }
   }
 }

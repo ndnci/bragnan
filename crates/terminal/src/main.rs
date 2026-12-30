@@ -1024,6 +1024,9 @@ enum PageCmd {
         /// The last day it is there, such as 2027-07-14, or never
         #[arg(long, value_name = "DAY|never")]
         until: Option<String>,
+        /// Open it at one of the domains kept for pages, or none for its address on the main one
+        #[arg(long, value_name = "NAME|none")]
+        domain: Option<String>,
         /// Take it off the web
         #[arg(long)]
         stop: bool,
@@ -1617,6 +1620,7 @@ async fn run(cli: Cli) -> Result<u8> {
                 no_password,
                 listed,
                 until,
+                domain,
                 stop,
             }) => {
                 let how = pages::Web {
@@ -1625,6 +1629,7 @@ async fn run(cli: Cli) -> Result<u8> {
                     no_password,
                     listed: listed.map(|l| l == "on"),
                     until,
+                    domain,
                     stop,
                 };
                 pages::web(c, &page, how, out).await?;

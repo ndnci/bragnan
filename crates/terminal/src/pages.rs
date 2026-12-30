@@ -12,6 +12,7 @@ use bragnan_paired::http::{Client, part};
 
 const PAGES: &str = "/api/v1/pages";
 const PUBLIC: &str = "/api/v1/me/public-pages";
+const DOMAINS: &str = "/api/v1/me/page-domains";
 
 fn at(id: &str) -> String {
     format!("{PAGES}/{}", part(id))
@@ -364,6 +365,7 @@ pub struct Web {
     pub no_password: bool,
     pub listed: Option<bool>,
     pub until: Option<String>,
+    pub domain: Option<String>,
     pub stop: bool,
 }
 
@@ -394,6 +396,20 @@ pub async fn web(client: &mut Client, said: &str, how: Web, out: Out) -> Result<
     } else {
         None
     };
+    let domain = match how.domain.as_deref().map(str::trim) {
+        Some("none") => Value::Null,
+        Some(name) => {
+            let kept = client.get(DOMAINS).await?;
+            let kept = rows(&kept);
+            if kept.is_empty() {
+                bail!(
+                    "No domain is kept for pages here: an administrator does it in Administration, Domains."
+                );
+            }
+            pick(kept, name, "domain", "domain")?["id"].clone()
+        }
+        None => before.map_or(Value::Null, |p| p["domain_id"].clone()),
+    };
     let locked = !how.no_password && (how.password || was("locked"));
     let asked = json!({
         "follows": how.follow.unwrap_or_else(|| was("follows")),
@@ -401,6 +417,7 @@ pub async fn web(client: &mut Client, said: &str, how: Web, out: Out) -> Result<
         "password": password,
         "listed": how.listed.unwrap_or_else(|| was("listed") && !locked),
         "expires_at": until,
+        "domain_id": domain,
     });
     let there = client.put(&path, &asked).await?;
     let as_it_is = if there["follows"] == true {
@@ -415,6 +432,12 @@ pub async fn web(client: &mut Client, said: &str, how: Web, out: Out) -> Result<
     ];
     if there["locked"] == true {
         lines.push("It asks for the password.".into());
+    }
+    if there["domain"].is_string() && there["domain_reached"] != true {
+        lines.push(format!(
+            "{} does not lead to Bragnan now: give people the address above until it does.",
+            clean(text(&there, "domain"))
+        ));
     }
     out.done(&there, &lines.join("\n"));
     Ok(())

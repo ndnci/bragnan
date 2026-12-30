@@ -1654,6 +1654,74 @@
         }
       }
     },
+    "/api/v1/admin/domains/{id}/pages": {
+      "put": {
+        "tags": [
+          "domains"
+        ],
+        "description": "Lets the people of the instance put one page on the web at a verified domain, or stops.",
+        "operationId": "keepInstanceDomainForPages",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DomainForPages"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceDomain"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/domains/{id}/platform": {
       "post": {
         "tags": [
@@ -14465,7 +14533,7 @@
         "tags": [
           "domains"
         ],
-        "description": "Answers 200 for a verified domain of the instance other than the main one, 404 for any other name. Caddy asks before it gets a certificate (on-demand TLS); the web app before it redirects. Says nothing else, and is rate limited.",
+        "description": "Answers 200 for a verified domain of the instance other than the main one, 404 for any other name. Caddy asks before it gets a certificate (on-demand TLS); the web app before it redirects. Says nothing else but the page the domain opens, if there is one, and is rate limited.",
         "operationId": "isInstanceDomainAllowed",
         "parameters": [
           {
@@ -22633,6 +22701,29 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/page-domains": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "The domains an administrator keeps for pages: a page on the web can be at one of them.",
+        "operationId": "listPageDomains",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PageDomain"
+                  }
                 }
               }
             }
@@ -43829,6 +43920,13 @@
           "main": {
             "type": "string",
             "description": "The main address: `BRAGNAN_PUBLIC_URL`."
+          },
+          "page": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The page on the web this domain opens at its root (what its address ends with); everything else there still\nredirects."
           }
         }
       },
@@ -53283,6 +53381,18 @@
           "people"
         ]
       },
+      "DomainForPages": {
+        "type": "object",
+        "required": [
+          "on"
+        ],
+        "properties": {
+          "on": {
+            "type": "boolean",
+            "description": "Whether people can put a page there. Off, the page that was there keeps its other address."
+          }
+        }
+      },
       "DomainRecord": {
         "type": "object",
         "description": "A record to create at the domain's DNS host.",
@@ -57989,6 +58099,8 @@
           "status",
           "use_for_mail",
           "on_platform",
+          "for_pages",
+          "has_page",
           "created_at",
           "records"
         ],
@@ -58007,6 +58119,14 @@
           "domain": {
             "type": "string",
             "description": "Lower-case, internationalized names in punycode."
+          },
+          "for_pages": {
+            "type": "boolean",
+            "description": "People can put a page on the web there (ADR-0270)."
+          },
+          "has_page": {
+            "type": "boolean",
+            "description": "A page is there: the domain opens it instead of sending visitors to the main one."
           },
           "id": {
             "type": "string",
@@ -66166,6 +66286,41 @@
           }
         }
       },
+      "PageDomain": {
+        "type": "object",
+        "description": "A domain of the instance kept for pages.",
+        "required": [
+          "id",
+          "domain",
+          "reached",
+          "taken"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "page_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The page of the caller that is there."
+          },
+          "reached": {
+            "type": "boolean",
+            "description": "It leads to this server."
+          },
+          "taken": {
+            "type": "boolean",
+            "description": "A page is there, the caller's or somebody else's: a domain opens one."
+          }
+        }
+      },
       "PagePlacesRequest": {
         "type": "object",
         "required": [
@@ -68587,6 +68742,8 @@
           "page_id",
           "name",
           "url",
+          "address",
+          "domain_reached",
           "follows",
           "locked",
           "listed",
@@ -68596,9 +68753,31 @@
           "updated_at"
         ],
         "properties": {
+          "address": {
+            "type": "string",
+            "description": "The one on the main domain, which always opens it."
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "domain_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The domain chosen for it."
+          },
+          "domain_reached": {
+            "type": "boolean",
+            "description": "That domain leads to this server."
           },
           "expires_at": {
             "type": [
@@ -68642,7 +68821,7 @@
           },
           "url": {
             "type": "string",
-            "description": "The address to give."
+            "description": "The address to give: its domain when it has one that leads here, or `address`."
           }
         }
       },
@@ -69031,6 +69210,14 @@
       "PutPublicPage": {
         "type": "object",
         "properties": {
+          "domain_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "One of the domains kept for pages, which then opens this one; without it, only its address on the main domain does."
+          },
           "expires_at": {
             "type": [
               "string",

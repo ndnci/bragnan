@@ -2250,7 +2250,9 @@
       "goals_full": "{$goalsOpen} goals are already under way. Wait for one to end, or give one up.",
       "nothing": "Nothing here can be shown to visitors.",
       "of_a_space": "This page is shared with a whole space: it stays on the list of everyone there.",
-      "with_password": "A page with a password cannot be listed by search engines."
+      "with_password": "A page with a password cannot be listed by search engines.",
+      "domain_taken": "Another page is already at this domain.",
+      "for_pages": "This domain is kept for a page: stop that first."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -12964,6 +12966,14 @@
         "confirm": "Everything is changed",
         "done": "Noted. The old domain still works."
       }
+    },
+    "forPages": {
+      "badge": "For a page",
+      "free": "Kept for a page: somebody of this Bragnan can put one there. Until then, it sends visitors to the main domain.",
+      "there": "Somebody of this Bragnan put a page there: visitors of this domain see it.",
+      "keep": "Keep for a page",
+      "stop": "Stop keeping for a page",
+      "off": "Pages on the web are turned off in Administration, Features."
     }
   },
   "github": {
@@ -16825,6 +16835,11 @@
       "title": "Take “{name}” off the web?",
       "what": "Its address stops working for everyone. If you put the page on the web again, it gets another address.",
       "do": "Take off the web"
+    },
+    "domainPages": {
+      "title": "Take the page off {name}?",
+      "what": "The page stays on the web at its other address, and this domain sends its visitors to the main domain again. Links people were given to this domain no longer open the page.",
+      "do": "Take it off this domain"
     }
   },
   "brief": {
@@ -17121,7 +17136,9 @@
       "platform": "Asks the platform that runs Bragnan to answer at this address too, with its certificate.",
       "mail": "Email addresses can then end with this domain. The next screen shows what to add for it.",
       "main": "This domain becomes the address of this Bragnan, the one in its links and emails. What it changes is shown first.",
-      "settled": "Puts this list away once the services and people have the new address. It comes back by itself if something still uses the old one."
+      "settled": "Puts this list away once the services and people have the new address. It comes back by itself if something still uses the old one.",
+      "pages": "Anybody here who may put a page on the web can then choose this domain for one. It opens the page instead of sending visitors to the main domain.",
+      "pagesStop": "This domain sends its visitors to the main domain again."
     },
     "storage": {
       "test": "Writes, reads and deletes a small file there, to see that everything works.",
@@ -17770,7 +17787,15 @@
       "update": "Show the new version",
       "noWeather": "The weather cannot be read right now.",
       "mine": "My pages on the web",
-      "noEnd": "Without a last day"
+      "noEnd": "Without a last day",
+      "domain": "Address",
+      "domainHint": "With a domain of its own, the page opens there without anything after it. A change of domain can take a minute.",
+      "ordinary": "On the domain of Bragnan",
+      "ordinaryHint": "An address that ends with the name of the page.",
+      "domainTaken": "Another page is there.",
+      "domainLost": "This domain no longer leads to Bragnan. Until it does, give people this address.",
+      "domainNone": "To give a page a domain of its own, an administrator keeps one for pages in Administration, Domains.",
+      "domainOpen": "Open Domains"
     }
   }
 }

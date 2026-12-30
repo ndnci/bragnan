@@ -2247,7 +2247,12 @@
       "authorize_url": "Anna kirjautumissivun osoite (https://).",
       "goal_under_way": "Tällä keskustelulla on jo tavoite käynnissä.",
       "goal_private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
-      "goals_full": "{$goalsOpen} tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä."
+      "goals_full": "{$goalsOpen} tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä.",
+      "nothing": "Täällä ei ole mitään, mitä voitaisiin näyttää vierailijoille.",
+      "of_a_space": "Tämä sivu on jaettu koko tilan kanssa: se pysyy kaikkien siellä olevien listalla.",
+      "with_password": "Hakukoneet eivät voi listata salasanalla suojattua sivua.",
+      "domain_taken": "Toinen sivu on jo tällä verkkotunnuksella.",
+      "for_pages": "Tämä verkkotunnus on varattu sivulle: lopeta se ensin."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -4873,6 +4878,9 @@
       },
       "call": {
         "over": "Puhelu päättyi"
+      },
+      "page": {
+        "shared": "Kanssasi jaettu sivu"
       }
     },
     "allRead": "Olet lukenut kaiken.",
@@ -12958,6 +12966,14 @@
         "confirm": "Kaikki on muutettu",
         "done": "Merkitty. Vanha verkkotunnus toimii edelleen."
       }
+    },
+    "forPages": {
+      "badge": "Sivulle",
+      "free": "Varattu sivulle: joku tämän Bragnanin jäsen voi laittaa sellaisen sinne. Siihen asti se ohjaa vierailijat pääverkkotunnukseen.",
+      "there": "Joku tämän Bragnanin jäsen on laittanut sivun sinne: tämän verkkotunnuksen vierailijat näkevät sen.",
+      "keep": "Varaa sivulle",
+      "stop": "Lopeta varaaminen sivulle",
+      "off": "Verkkosivut on poistettu käytöstä kohdassa Hallinta, Ominaisuudet."
     }
   },
   "github": {
@@ -15137,6 +15153,12 @@
         "about": "Ihmiset voivat pyytää Bragnania käymään vastauksensa läpi kohta kohdalta sen suhteen, mitä he pyysivät, ja korjaamaan sen ennen kuin he näkevät sen. Se ehdottaa tätä itse, kun pyynnössä on monia ehtoja. Jokainen tarkistus käyttää mallia uudelleen, enintään {$answerCorrections} korjausta.",
         "value_on": "Päällä: ihmiset valitsevat sen pyyntöä varten",
         "value_off": "Pois: sitä ei voi valita"
+      },
+      "feature_public_pages": {
+        "name": "Sivun laittaminen verkkoon",
+        "about": "Sivu, jonka joku on järjestänyt, saa osoitteen, jonka kuka tahansa voi avata ilman tiliä, salasanan takana jos omistaja haluaa, ja valitsemaansa päivään asti. Vierailijat näkevät sivulla olevat sanat, taulukot, kuvat, kellot ja linkit, eivät koskaan sitä, mitä henkilöllä on, kuten sähköposteja tai tehtäviä. Se vaatii roolin, joka saa jakaa linkillä. Sivun näyttäminen tämän Bragnanin jäsenille ei vaadi sitä.",
+        "value_on": "Päällä: henkilöt, joiden rooli sen sallii, voivat laittaa sivunsa verkkoon",
+        "value_off": "Pois: mitään sivua ei laiteta verkkoon, eivätkä jo annetut osoitteet avaa mitään"
       }
     },
     "amounts": {
@@ -16798,6 +16820,26 @@
       "title": "Poistetaanko ”{name}” tältä sivulta?",
       "what": "Muistiinpano tai kiinnitetty vastaus poistetaan lopullisesti. Muualta Bragnanista tuleva jää sinne.",
       "do": "Poista"
+    },
+    "pageShare": {
+      "title": "Lopetetaanko tämän sivun jakaminen käyttäjän {name} kanssa?",
+      "what": "Se poistuu hänen listaltaan heti. Voit jakaa sen hänen kanssaan uudelleen myöhemmin.",
+      "do": "Lopeta jakaminen"
+    },
+    "pageLeave": {
+      "title": "Poistetaanko ”{name}” listaltasi?",
+      "what": "Et enää näe tätä sivua. {owner} voi jakaa sen kanssasi uudelleen.",
+      "do": "Poista"
+    },
+    "publicPage": {
+      "title": "Poistetaanko ”{name}” verkosta?",
+      "what": "Sen osoite lakkaa toimimasta kaikille. Jos laitat sivun uudelleen verkkoon, se saa toisen osoitteen.",
+      "do": "Poista verkosta"
+    },
+    "domainPages": {
+      "title": "Poistetaanko sivu verkkotunnukselta {name}?",
+      "what": "Sivu pysyy verkossa toisessa osoitteessaan, ja tämä verkkotunnus ohjaa vierailijansa jälleen pääverkkotunnukseen. Linkit, jotka ihmisille on annettu tähän verkkotunnukseen, eivät enää avaa sivua.",
+      "do": "Poista tältä verkkotunnukselta"
     }
   },
   "brief": {
@@ -17094,7 +17136,9 @@
       "platform": "Pyytää Bragnania ylläpitävää alustaa vastaamaan myös tässä osoitteessa sertifikaatteineen.",
       "mail": "Sähköpostiosoitteet voivat sitten päättyä tähän verkkotunnukseen. Seuraava näyttö näyttää, mitä siihen lisätään.",
       "main": "Tästä verkkotunnuksesta tulee tämän Bragnanin osoite, se, joka on sen linkeissä ja sähköposteissa. Muutokset näytetään ensin.",
-      "settled": "Poistaa tämän listan, kun palvelut ja ihmiset ovat saaneet uuden osoitteen. Se palaa itsestään, jos jokin käyttää vielä vanhaa."
+      "settled": "Poistaa tämän listan, kun palvelut ja ihmiset ovat saaneet uuden osoitteen. Se palaa itsestään, jos jokin käyttää vielä vanhaa.",
+      "pages": "Kuka tahansa täällä, joka saa laittaa sivun verkkoon, voi sitten valita tämän verkkotunnuksen sivulleen. Se avaa sivun sen sijaan, että ohjaisi vierailijat pääverkkotunnukseen.",
+      "pagesStop": "Tämä verkkotunnus ohjaa vierailijansa jälleen pääverkkotunnukseen."
     },
     "storage": {
       "test": "Kirjoittaa, lukee ja poistaa pienen tiedoston siellä, jotta nähdään, että kaikki toimii.",
@@ -17209,7 +17253,12 @@
       "add": "Lisää tälle sivulle kalenterisi, taulukon, muistiinpanon, sovelluksen ja muuta. Se, mitä se näyttää, pysyy omalla paikallaan.",
       "upload": "Kuva menee tiedostoihisi ja sitten tälle sivulle.",
       "askNew": "Tyhjentää tämän widgetin uutta aihetta varten. Keskustelu jää pyyntöihisi.",
-      "askOpen": "Näyttää tämän keskustelun etusivulla, kaiken kanssa, mitä Bragnan teki sen eteen."
+      "askOpen": "Näyttää tämän keskustelun etusivulla, kaiken kanssa, mitä Bragnan teki sen eteen.",
+      "share": "Näyttää tämän sivun valitsemillesi henkilöille tai kenelle tahansa verkossa. Mikään ei muutu ennen kuin vahvistat.",
+      "invite": "Avaa Ihmiset, jossa voit luoda jaetun tilan ja kutsua jonkun siihen.",
+      "put": "Kuka tahansa, jolla on osoite, näkee tässä luetellut widgetit. Voit poistaa sivun milloin tahansa.",
+      "update": "Vierailijat näkevät sivun sellaisena kuin se on nyt, samassa osoitteessa.",
+      "keep": "Säilyttää nämä valinnat. Osoite pysyy samana."
     },
     "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa."
   },
@@ -17549,7 +17598,8 @@
       "imageAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
       "imageChoose": "Valitse kuva",
       "imageNone": "Mikään kuva ei vastaa.",
-      "imageUpload": "Lataa kuva"
+      "imageUpload": "Lataa kuva",
+      "someRows": "{shown} / {total} riviä."
     },
     "agenda": {
       "none": "Yhtään kalenteria ei ole yhdistetty.",
@@ -17678,6 +17728,74 @@
       "doAbout": "Näet sen, kun avaat Bragnanin. Aloitusnäyttö pysyy yhden painalluksen päässä.",
       "undo": "Avaa aloitusnäyttö ensin",
       "undoAbout": "Tämä sivu pysyy täällä muiden kanssa."
+    },
+    "emptySeen": "Täällä ei ole vielä mitään.",
+    "share": {
+      "open": "Jaa",
+      "menu": "Jaa…",
+      "title": "Jaa ”{name}”",
+      "where": "Kenelle",
+      "people": "Ihmisille",
+      "web": "Verkossa",
+      "webAbout": "Kuka tahansa, jolla on sen osoite, avaa tämän sivun ilman tiliä.",
+      "shared": "Jaettu",
+      "sharedAbout": "Valitsemasi ihmiset tai tilat näkevät myös tämän sivun.",
+      "intro": "He löytävät tämän sivun omiensa vierestä. Widget, kuten ”Tehtävät” tai ”Sähköposti”, näyttää kullekin henkilölle sen, mikä on hänen omaansa, ei koskaan sitä, mikä on sinun. Taulukko, sovellus tai kuva näkyy niille, jotka saavat avata sen.",
+      "with": "Henkilö tai tila",
+      "withWho": "Valitse kenelle",
+      "spaces": "Jaetut tilat",
+      "persons": "Ihmiset",
+      "whole": "Kaikki tässä tilassa",
+      "right": "Mitä he voivat tehdä",
+      "rightOf": "Mitä {name} voi tehdä",
+      "rights": {
+        "see": {
+          "name": "Nähdä",
+          "about": "He katsovat sivua ja käyttävät sen widgettejä."
+        },
+        "change": {
+          "name": "Muuttaa",
+          "about": "He myös lisäävät, siirtävät ja poistavat widgettejä."
+        }
+      },
+      "needsWho": "Valitse ensin kenelle.",
+      "alone": "Ei vielä ketään, jonka kanssa jakaa",
+      "aloneBody": "Sivu jaetaan yhteisissä tiloissasi olevien ihmisten kanssa. Luo ensin tila ja kutsu joku siihen.",
+      "invite": "Kutsu joku",
+      "stop": "Lopeta jakaminen käyttäjälle {name}",
+      "by": "Tekijä: {name}",
+      "seeing": "Jakanut {name}. Voit nähdä sen, mutta et muuttaa sitä.",
+      "changing": "Jakanut {name}. Voit muuttaa sitä.",
+      "leave": "Poista omasta listastani"
+    },
+    "public": {
+      "intro": "Sivu saa osoitteen. Kuka tahansa, jolla se on, avaa sivun ilman tiliä. Voit poistaa sen milloin tahansa täällä tai kohdassa Oma Bragnan, Laitteet.",
+      "off": "Ylläpitäjä on poistanut verkkosivut käytöstä. Voit vain poistaa tämän sivun.",
+      "seen": "Vierailijat näkevät",
+      "kept": "Pysyy piilossa",
+      "keptAbout": "Nämä näyttävät sinun tietojasi tai toimivat nimissäsi: ne eivät koskaan poistu tililtäsi.",
+      "nothing": "Tämän sivun widgettejä ei voi näyttää vierailijoille. Lisää ensin muistiinpano, taulukko, kuva tai pikakuvake.",
+      "follows": "Seuraa muutoksiani",
+      "followsHint": "Vierailijat näkevät sivun jokaisen muutoksen pian sen jälkeen, kun teet sen. Kun asetus on pois päältä, he näkevät sivun sellaisena kuin se on nyt, kunnes näytät heille uuden.",
+      "listed": "Anna hakukoneiden listata se",
+      "listedHint": "Se voi silloin näkyä Googlen ja muiden hakutuloksissa.",
+      "listedLocked": "Salasanalla suojattua sivua ei voi listata.",
+      "ends": "Viimeinen päivä verkossa",
+      "endsHint": "Osoite ei avaa mitään sen jälkeen. Ilman päivämäärää sivu pysyy, kunnes poistat sen.",
+      "until": "{day} asti",
+      "outdatedBody": "Olet muuttanut sivua sen jälkeen. Vierailijat näkevät yhä {day} päivätyn version.",
+      "update": "Näytä uusi versio",
+      "noWeather": "Säätietoja ei voi lukea juuri nyt.",
+      "mine": "Omat verkkosivuni",
+      "noEnd": "Ilman viimeistä päivää",
+      "domain": "Osoite",
+      "domainHint": "Omalla verkkotunnuksella sivu avautuu siellä ilman mitään sen perässä. Verkkotunnuksen muutos voi kestää minuutin.",
+      "ordinary": "Bragnanin verkkotunnuksella",
+      "ordinaryHint": "Osoite, joka päättyy sivun nimeen.",
+      "domainTaken": "Toinen sivu on siellä.",
+      "domainLost": "Tämä verkkotunnus ei enää johda Bragnaniin. Kunnes se johtaa, anna ihmisille tämä osoite.",
+      "domainNone": "Jotta sivulle voidaan antaa oma verkkotunnus, ylläpitäjä varaa sellaisen sivuille kohdassa Ylläpito, Verkkotunnukset.",
+      "domainOpen": "Avaa Verkkotunnukset"
     }
   }
 }

@@ -2247,7 +2247,12 @@
       "authorize_url": "Ange adressen till inloggningssidan (https://).",
       "goal_under_way": "Den här konversationen har redan ett mål på gång.",
       "goal_private": "En privat konversation har inget mål: inget av den sparas.",
-      "goals_full": "{$goalsOpen} mål pågår redan. Vänta på att ett avslutas, eller ge upp ett."
+      "goals_full": "{$goalsOpen} mål pågår redan. Vänta på att ett avslutas, eller ge upp ett.",
+      "nothing": "Inget här kan visas för besökare.",
+      "of_a_space": "Den här sidan delas med ett helt utrymme: den stannar på listan hos alla där.",
+      "with_password": "En sida med lösenord kan inte listas av sökmotorer.",
+      "domain_taken": "En annan sida finns redan på den här domänen.",
+      "for_pages": "Den här domänen är reserverad för en sida: sluta reservera den först."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -4873,6 +4878,9 @@
       },
       "call": {
         "over": "Samtal avslutat"
+      },
+      "page": {
+        "shared": "En sida som delats med dig"
       }
     },
     "allRead": "Du har läst allt.",
@@ -12958,6 +12966,14 @@
         "confirm": "Allt är ändrat",
         "done": "Noterat. Den gamla domänen fungerar fortfarande."
       }
+    },
+    "forPages": {
+      "badge": "För en sida",
+      "free": "Reserverad för en sida: någon i den här Bragnan kan lägga en där. Tills dess skickar den besökare till huvuddomänen.",
+      "there": "Någon i den här Bragnan har lagt en sida där: besökare på den här domänen ser den.",
+      "keep": "Reservera för en sida",
+      "stop": "Sluta reservera för en sida",
+      "off": "Sidor på webben är avstängda i Administration, Funktioner."
     }
   },
   "github": {
@@ -15137,6 +15153,12 @@
         "about": "Folk kan be Bragnan att gå igenom sitt svar punkt för punkt mot vad de bad om, och att rätta det innan de ser det. Det föreslår detta själv när en förfrågan har många villkor. Varje kontroll använder modellen igen, högst {$answerCorrections} rättelser.",
         "value_on": "På: folk väljer det för en förfrågan",
         "value_off": "Av: det kan inte väljas"
+      },
+      "feature_public_pages": {
+        "name": "Lägga en sida på webben",
+        "about": "En sida som någon har ordnat får en adress som vem som helst kan öppna utan konto, bakom ett lösenord om ägaren vill ha ett, och fram till den dag ägaren väljer. Besökare ser orden, tabellerna, bilderna, klockorna och länkarna på den, aldrig vad personen har, till exempel e-post eller uppgifter. Det krävs en roll som får dela via länk. Att visa en sida för personer i den här Bragnan kräver inte det.",
+        "value_on": "På: personer vars roll tillåter det kan lägga sina sidor på webben",
+        "value_off": "Av: ingen sida läggs på webben, och adresser som redan getts öppnar ingenting"
       }
     },
     "amounts": {
@@ -16798,6 +16820,26 @@
       "title": "Ta bort ”{name}” från denna sida?",
       "what": "En anteckning eller ett fäst svar raderas för alltid. Det som kommer från annat håll i Bragnan finns kvar där.",
       "do": "Ta bort"
+    },
+    "pageShare": {
+      "title": "Sluta dela den här sidan med {name}?",
+      "what": "Den lämnar deras lista direkt. Du kan dela den med dem igen senare.",
+      "do": "Sluta dela"
+    },
+    "pageLeave": {
+      "title": "Ta bort ”{name}” från din lista?",
+      "what": "Du ser inte den här sidan längre. {owner} kan dela den med dig igen.",
+      "do": "Ta bort"
+    },
+    "publicPage": {
+      "title": "Ta bort ”{name}” från webben?",
+      "what": "Dess adress slutar fungera för alla. Om du lägger sidan på webben igen får den en annan adress.",
+      "do": "Ta bort från webben"
+    },
+    "domainPages": {
+      "title": "Ta bort sidan från {name}?",
+      "what": "Sidan stannar på webben på sin andra adress, och den här domänen skickar sina besökare till huvuddomänen igen. Länkar som personer har fått till den här domänen öppnar inte längre sidan.",
+      "do": "Ta bort den från den här domänen"
     }
   },
   "brief": {
@@ -17094,7 +17136,9 @@
       "platform": "Ber plattformen som kör Bragnan att svara på den här adressen också, med sitt certifikat.",
       "mail": "E-postadresser kan då sluta med den här domänen. Nästa skärm visar vad som ska läggas till för det.",
       "main": "Den här domänen blir adressen till den här Bragnan, den i dess länkar och e-post. Vad det ändrar visas först.",
-      "settled": "Lägger undan den här listan när tjänsterna och personerna har den nya adressen. Den kommer tillbaka av sig själv om något fortfarande använder den gamla."
+      "settled": "Lägger undan den här listan när tjänsterna och personerna har den nya adressen. Den kommer tillbaka av sig själv om något fortfarande använder den gamla.",
+      "pages": "Vem som helst här som får lägga en sida på webben kan sedan välja den här domänen för en. Den öppnar sidan i stället för att skicka besökare till huvuddomänen.",
+      "pagesStop": "Den här domänen skickar sina besökare till huvuddomänen igen."
     },
     "storage": {
       "test": "Skriver, läser och raderar en liten fil där, för att se att allt fungerar.",
@@ -17209,7 +17253,12 @@
       "add": "Lägger din kalender, en tabell, en anteckning, en app och mer på denna sida. Det den visar stannar på sin egen plats.",
       "upload": "Bilden hamnar i dina filer och sedan på den här sidan.",
       "askNew": "Rensar den här widgeten för ett annat ämne. Konversationen finns kvar i dina förfrågningar.",
-      "askOpen": "Visar den här konversationen på startsidan, med allt Bragnan gjorde för den."
+      "askOpen": "Visar den här konversationen på startsidan, med allt Bragnan gjorde för den.",
+      "share": "Visar den här sidan för personer du väljer, eller för vem som helst på webben. Inget ändras förrän du bekräftar.",
+      "invite": "Öppnar Personer, där du skapar ett delat utrymme och bjuder in någon till det.",
+      "put": "Alla som har adressen ser widgetarna som listas här. Du kan ta bort sidan från webben när som helst.",
+      "update": "Besökare ser sidan som den är nu, på samma adress.",
+      "keep": "Behåller de här valen. Adressen förblir densamma."
     },
     "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris."
   },
@@ -17549,7 +17598,8 @@
       "imageAbout": "De senaste visas. Sök för att hitta en annan.",
       "imageChoose": "Välj en bild",
       "imageNone": "Ingen bild matchar.",
-      "imageUpload": "Ladda upp en bild"
+      "imageUpload": "Ladda upp en bild",
+      "someRows": "{shown} av {total} rader."
     },
     "agenda": {
       "none": "Ingen kalender är ansluten.",
@@ -17678,6 +17728,74 @@
       "doAbout": "Du ser den när du kommer till Bragnan. Startskärmen är bara ett tryck bort.",
       "undo": "Öppna startskärmen först",
       "undoAbout": "Den här sidan stannar här tillsammans med de andra."
+    },
+    "emptySeen": "Inget här ännu.",
+    "share": {
+      "open": "Dela",
+      "menu": "Dela…",
+      "title": "Dela ”{name}”",
+      "where": "Med vem",
+      "people": "Med personer",
+      "web": "På webben",
+      "webAbout": "Vem som helst som har adressen öppnar den här sidan, utan konto.",
+      "shared": "Delad",
+      "sharedAbout": "Personer eller utrymmen du valde ser också den här sidan.",
+      "intro": "De hittar den här sidan bredvid sina egna. En widget som ”Uppgifter” eller ”E-post” visar varje person vad som är deras, aldrig vad som är ditt. En tabell, en app eller en bild visas för dem som får öppna den.",
+      "with": "Person eller utrymme",
+      "withWho": "Välj vem",
+      "spaces": "Delade utrymmen",
+      "persons": "Personer",
+      "whole": "Alla i detta utrymme",
+      "right": "Vad de kan göra",
+      "rightOf": "Vad {name} kan göra",
+      "rights": {
+        "see": {
+          "name": "Se",
+          "about": "De tittar på sidan och använder dess widgetar."
+        },
+        "change": {
+          "name": "Ändra",
+          "about": "De lägger också till, flyttar och tar bort widgetar."
+        }
+      },
+      "needsWho": "Välj vem först.",
+      "alone": "Ingen att dela den med ännu",
+      "aloneBody": "En sida delas med personerna i dina delade utrymmen. Skapa ett utrymme och bjud in någon till det först.",
+      "invite": "Bjud in någon",
+      "stop": "Sluta dela med {name}",
+      "by": "Av {name}",
+      "seeing": "Delad av {name}. Du kan se den, inte ändra den.",
+      "changing": "Delad av {name}. Du kan ändra den.",
+      "leave": "Ta bort från min lista"
+    },
+    "public": {
+      "intro": "Sidan får en adress. Alla som har den öppnar sidan, utan konto. Du kan ta bort den när som helst, här eller i Min Bragnan, Enheter.",
+      "off": "En administratör har stängt av sidor på webben. Du kan bara ta bort den här.",
+      "seen": "Besökare ser",
+      "kept": "Stannar utanför",
+      "keptAbout": "Dessa visar vad som är ditt, eller agerar i ditt namn: de lämnar aldrig ditt konto.",
+      "nothing": "Ingen widget på den här sidan kan visas för besökare. Lägg till en anteckning, en tabell, en bild eller genvägar först.",
+      "follows": "Följ mina ändringar",
+      "followsHint": "Besökare ser varje ändring av sidan strax efter att du gör den. När det är avstängt ser de sidan som den är nu, tills du visar dem den nya.",
+      "listed": "Låt sökmotorer lista den",
+      "listedHint": "Den kan då visas i resultaten från Google och andra.",
+      "listedLocked": "En sida med lösenord kan inte listas.",
+      "ends": "Sista dagen på webben",
+      "endsHint": "Adressen öppnar ingenting efter den. Utan en dag stannar sidan tills du tar bort den.",
+      "until": "till {day}",
+      "outdatedBody": "Du har ändrat sidan sedan dess. Besökare ser fortfarande den från {day}.",
+      "update": "Visa den nya versionen",
+      "noWeather": "Vädret kan inte läsas just nu.",
+      "mine": "Mina sidor på webben",
+      "noEnd": "Utan sista dag",
+      "domain": "Adress",
+      "domainHint": "Med en egen domän öppnas sidan där utan något efter. En ändring av domän kan ta en minut.",
+      "ordinary": "På Bragnans domän",
+      "ordinaryHint": "En adress som slutar med sidans namn.",
+      "domainTaken": "En annan sida finns där.",
+      "domainLost": "Denna domän leder inte längre till Bragnan. Tills den gör det, ge folk denna adress.",
+      "domainNone": "För att ge en sida en egen domän reserverar en administratör en för sidor i Administration, Domäner.",
+      "domainOpen": "Öppna Domäner"
     }
   }
 }

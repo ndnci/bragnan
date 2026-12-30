@@ -2247,7 +2247,12 @@
       "authorize_url": "Gib die Adresse der Anmeldeseite ein (https://).",
       "goal_under_way": "Für diese Unterhaltung ist bereits ein Ziel in Bearbeitung.",
       "goal_private": "Eine private Unterhaltung hat kein Ziel: Nichts davon wird aufbewahrt.",
-      "goals_full": "{$goalsOpen} Ziele sind bereits in Bearbeitung. Warte, bis eines endet, oder gib eines auf."
+      "goals_full": "{$goalsOpen} Ziele sind bereits in Bearbeitung. Warte, bis eines endet, oder gib eines auf.",
+      "nothing": "Hier kann Besuchern nichts angezeigt werden.",
+      "of_a_space": "Diese Seite wird mit einem ganzen Bereich geteilt: Sie bleibt auf der Liste aller, die dort sind.",
+      "with_password": "Eine Seite mit Passwort kann nicht von Suchmaschinen gelistet werden.",
+      "domain_taken": "Eine andere Seite ist bereits unter dieser Domain.",
+      "for_pages": "Diese Domain ist für eine Seite reserviert: Hebe das zuerst auf."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -4873,6 +4878,9 @@
       },
       "call": {
         "over": "Anruf beendet"
+      },
+      "page": {
+        "shared": "Eine mit dir geteilte Seite"
       }
     },
     "allRead": "Du hast alles gelesen.",
@@ -12958,6 +12966,14 @@
         "confirm": "Alles ist geändert",
         "done": "Notiert. Die alte Domain funktioniert noch."
       }
+    },
+    "forPages": {
+      "badge": "Für eine Seite",
+      "free": "Für eine Seite reserviert: Jemand aus diesem Bragnan kann dort eine anlegen. Bis dahin leitet sie Besucher an die Hauptdomain weiter.",
+      "there": "Jemand aus diesem Bragnan hat dort eine Seite angelegt: Besucher dieser Domain sehen sie.",
+      "keep": "Für eine Seite reservieren",
+      "stop": "Reservierung für eine Seite aufheben",
+      "off": "Seiten im Web sind in der Verwaltung unter Funktionen ausgeschaltet."
     }
   },
   "github": {
@@ -15137,6 +15153,12 @@
         "about": "Personen können Bragnan bitten, seine Antwort Punkt für Punkt anhand ihrer Anfrage durchzugehen und sie zu korrigieren, bevor sie sie sehen. Es schlägt dies von sich aus vor, wenn eine Anfrage viele Bedingungen enthält. Jede Prüfung nutzt das Modell erneut, höchstens {$answerCorrections} Korrekturen.",
         "value_on": "An: Personen wählen es für eine Anfrage",
         "value_off": "Aus: es kann nicht gewählt werden"
+      },
+      "feature_public_pages": {
+        "name": "Eine Seite ins Web stellen",
+        "about": "Eine von jemandem eingerichtete Seite erhält eine Adresse, die jeder ohne Konto öffnen kann, hinter einem Passwort, wenn der Eigentümer eines möchte, und bis zu dem Tag, den er wählt. Besucher sehen die Wörter, Tabellen, Bilder, Uhren und Links darauf, niemals, was die Person hat, etwa E-Mails oder Aufgaben. Dafür ist eine Rolle nötig, die per Link teilen darf. Eine Seite den Leuten dieses Bragnan zu zeigen, braucht das nicht.",
+        "value_on": "An: Personen, deren Rolle es erlaubt, können ihre Seiten ins Web stellen",
+        "value_off": "Aus: Keine Seite wird ins Web gestellt, und bereits vergebene Adressen öffnen nichts"
       }
     },
     "amounts": {
@@ -16798,6 +16820,26 @@
       "title": "„{name}“ von dieser Seite entfernen?",
       "what": "Eine Notiz oder eine angeheftete Antwort wird endgültig gelöscht. Was von anderswo in Bragnan kommt, bleibt dort.",
       "do": "Entfernen"
+    },
+    "pageShare": {
+      "title": "Diese Seite nicht mehr mit {name} teilen?",
+      "what": "Sie verschwindet sofort von deren Liste. Du kannst sie später wieder mit ihnen teilen.",
+      "do": "Teilen beenden"
+    },
+    "pageLeave": {
+      "title": "„{name}“ von deiner Liste nehmen?",
+      "what": "Du siehst diese Seite nicht mehr. {owner} kann sie wieder mit dir teilen.",
+      "do": "Entfernen"
+    },
+    "publicPage": {
+      "title": "„{name}“ aus dem Web nehmen?",
+      "what": "Ihre Adresse funktioniert für niemanden mehr. Wenn du die Seite wieder ins Web stellst, erhält sie eine andere Adresse.",
+      "do": "Aus dem Web nehmen"
+    },
+    "domainPages": {
+      "title": "Die Seite von {name} nehmen?",
+      "what": "Die Seite bleibt unter ihrer anderen Adresse im Web, und diese Domain leitet ihre Besucher wieder an die Hauptdomain weiter. Links, die Leute zu dieser Domain erhalten haben, öffnen die Seite nicht mehr.",
+      "do": "Von dieser Domain nehmen"
     }
   },
   "brief": {
@@ -17094,7 +17136,9 @@
       "platform": "Bittet die Plattform, die Bragnan betreibt, auch unter dieser Adresse mit ihrem Zertifikat zu antworten.",
       "mail": "E-Mail-Adressen können dann mit dieser Domain enden. Der nächste Bildschirm zeigt, was dafür hinzugefügt werden muss.",
       "main": "Diese Domain wird zur Adresse dieses Bragnan, die in seinen Links und E-Mails verwendet wird. Was sich ändert, wird zuerst angezeigt.",
-      "settled": "Legt diese Liste beiseite, sobald die Dienste und Personen die neue Adresse haben. Sie kommt von selbst zurück, wenn etwas noch die alte verwendet."
+      "settled": "Legt diese Liste beiseite, sobald die Dienste und Personen die neue Adresse haben. Sie kommt von selbst zurück, wenn etwas noch die alte verwendet.",
+      "pages": "Jeder hier, der eine Seite ins Web stellen darf, kann dann diese Domain für eine wählen. Sie öffnet die Seite, statt Besucher an die Hauptdomain weiterzuleiten.",
+      "pagesStop": "Diese Domain leitet ihre Besucher wieder an die Hauptdomain weiter."
     },
     "storage": {
       "test": "Schreibt, liest und löscht dort eine kleine Datei, um zu sehen, ob alles funktioniert.",
@@ -17209,7 +17253,12 @@
       "add": "Legt deinen Kalender, eine Tabelle, eine Notiz, eine App und mehr auf diese Seite. Was sie zeigt, bleibt an seinem eigenen Ort.",
       "upload": "Das Bild geht in deine Dateien und dann auf diese Seite.",
       "askNew": "Leert dieses Widget für ein anderes Thema. Die Unterhaltung bleibt in deinen Anfragen.",
-      "askOpen": "Zeigt diese Unterhaltung auf dem Startbildschirm, mit allem, was Bragnan dafür getan hat."
+      "askOpen": "Zeigt diese Unterhaltung auf dem Startbildschirm, mit allem, was Bragnan dafür getan hat.",
+      "share": "Zeigt diese Seite Leuten deiner Wahl oder jedem im Web. Nichts ändert sich, bis du bestätigst.",
+      "invite": "Öffnet Personen, wo du einen geteilten Bereich erstellst und jemanden dazu einlädst.",
+      "put": "Jeder, der die Adresse hat, sieht die hier aufgeführten Widgets. Du kannst die Seite jederzeit wieder vom Web nehmen.",
+      "update": "Besucher sehen die Seite so, wie sie jetzt ist, unter derselben Adresse.",
+      "keep": "Behält diese Auswahl. Die Adresse bleibt gleich."
     },
     "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis."
   },
@@ -17549,7 +17598,8 @@
       "imageAbout": "Die neuesten werden aufgelistet. Suche, um ein anderes zu finden.",
       "imageChoose": "Bild auswählen",
       "imageNone": "Kein Bild passt.",
-      "imageUpload": "Bild hochladen"
+      "imageUpload": "Bild hochladen",
+      "someRows": "{shown} von {total} Zeilen."
     },
     "agenda": {
       "none": "Kein Kalender ist verbunden.",
@@ -17678,6 +17728,74 @@
       "doAbout": "Du siehst sie, wenn du zu Bragnan kommst. Der Startbildschirm bleibt nur einen Tipp entfernt.",
       "undo": "Den Startbildschirm zuerst öffnen",
       "undoAbout": "Diese Seite bleibt hier bei den anderen."
+    },
+    "emptySeen": "Hier ist noch nichts.",
+    "share": {
+      "open": "Teilen",
+      "menu": "Teilen…",
+      "title": "„{name}“ teilen",
+      "where": "Mit wem",
+      "people": "Mit Personen",
+      "web": "Im Web",
+      "webAbout": "Jeder, der die Adresse hat, öffnet diese Seite, ohne Konto.",
+      "shared": "Geteilt",
+      "sharedAbout": "Personen oder Bereiche, die du gewählt hast, sehen diese Seite ebenfalls.",
+      "intro": "Sie finden diese Seite neben ihren eigenen. Ein Widget wie „Aufgaben“ oder „E-Mail“ zeigt jeder Person, was ihr gehört, niemals, was dir gehört. Eine Tabelle, eine App oder ein Bild wird denen gezeigt, die sie öffnen dürfen.",
+      "with": "Person oder Bereich",
+      "withWho": "Wähle, wer",
+      "spaces": "Geteilte Bereiche",
+      "persons": "Personen",
+      "whole": "Alle in diesem Bereich",
+      "right": "Was sie tun können",
+      "rightOf": "Was {name} tun kann",
+      "rights": {
+        "see": {
+          "name": "Ansehen",
+          "about": "Sie sehen sich die Seite an und nutzen ihre Widgets."
+        },
+        "change": {
+          "name": "Ändern",
+          "about": "Sie fügen außerdem Widgets hinzu, verschieben und entfernen sie."
+        }
+      },
+      "needsWho": "Wählen Sie zuerst aus, wer.",
+      "alone": "Noch niemand, mit dem sie geteilt werden kann",
+      "aloneBody": "Eine Seite wird mit den Personen Ihrer gemeinsamen Bereiche geteilt. Erstellen Sie zuerst einen Bereich und laden Sie jemanden dazu ein.",
+      "invite": "Jemanden einladen",
+      "stop": "Nicht mehr mit {name} teilen",
+      "by": "Von {name}",
+      "seeing": "Geteilt von {name}. Sie können sie ansehen, aber nicht ändern.",
+      "changing": "Geteilt von {name}. Sie können sie ändern.",
+      "leave": "Von meiner Liste entfernen"
+    },
+    "public": {
+      "intro": "Die Seite erhält eine Adresse. Jeder, der sie hat, öffnet die Seite, ohne ein Konto. Sie können sie jederzeit hier oder in Mein Bragnan, Geräte, wieder entfernen.",
+      "off": "Ein Administrator hat Seiten im Web deaktiviert. Sie können diese nur noch entfernen.",
+      "seen": "Besucher sehen",
+      "kept": "Bleibt draußen",
+      "keptAbout": "Diese zeigen, was Ihnen gehört, oder handeln in Ihrem Namen: Sie verlassen niemals Ihr Konto.",
+      "nothing": "Kein Widget dieser Seite kann Besuchern gezeigt werden. Fügen Sie zuerst eine Notiz, eine Tabelle, ein Bild oder Verknüpfungen hinzu.",
+      "follows": "Meinen Änderungen folgen",
+      "followsHint": "Besucher sehen jede Änderung der Seite kurz nachdem Sie sie vorgenommen haben. Ausgeschaltet sehen sie die Seite so, wie sie jetzt ist, bis Sie ihnen die neue zeigen.",
+      "listed": "Von Suchmaschinen auflisten lassen",
+      "listedHint": "Sie kann dann in den Ergebnissen von Google und anderen erscheinen.",
+      "listedLocked": "Eine Seite mit einem Passwort kann nicht aufgelistet werden.",
+      "ends": "Letzter Tag im Web",
+      "endsHint": "Die Adresse öffnet danach nichts mehr. Ohne einen Tag bleibt die Seite, bis Sie sie entfernen.",
+      "until": "bis {day}",
+      "outdatedBody": "Du hast die Seite seitdem geändert. Besucher sehen noch die vom {day}.",
+      "update": "Neue Version zeigen",
+      "noWeather": "Das Wetter kann gerade nicht gelesen werden.",
+      "mine": "Meine Seiten im Web",
+      "noEnd": "Ohne letzten Tag",
+      "domain": "Adresse",
+      "domainHint": "Mit einer eigenen Domain öffnet sich die Seite dort ohne etwas dahinter. Eine Änderung der Domain kann eine Minute dauern.",
+      "ordinary": "Auf der Domain von Bragnan",
+      "ordinaryHint": "Eine Adresse, die mit dem Namen der Seite endet.",
+      "domainTaken": "Dort ist eine andere Seite.",
+      "domainLost": "Diese Domain führt nicht mehr zu Bragnan. Bis sie es wieder tut, gib den Leuten diese Adresse.",
+      "domainNone": "Damit eine Seite eine eigene Domain erhält, hält ein Administrator eine für Seiten in Verwaltung, Domains bereit.",
+      "domainOpen": "Domains öffnen"
     }
   }
 }

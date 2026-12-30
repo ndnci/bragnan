@@ -2247,7 +2247,12 @@
       "authorize_url": "Oturum açma sayfasının adresini girin (https://).",
       "goal_under_way": "Bu konuşmanın zaten devam eden bir hedefi var.",
       "goal_private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
-      "goals_full": "Zaten {$goalsOpen} hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin."
+      "goals_full": "Zaten {$goalsOpen} hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin.",
+      "nothing": "Burada ziyaretçilere gösterilebilecek hiçbir şey yok.",
+      "of_a_space": "Bu sayfa bütün bir alanla paylaşılıyor: oradaki herkesin listesinde kalır.",
+      "with_password": "Parolalı bir sayfa arama motorlarında listelenemez.",
+      "domain_taken": "Bu alan adında zaten başka bir sayfa var.",
+      "for_pages": "Bu alan adı bir sayfa için ayrılmış: önce bunu durdurun."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -4873,6 +4878,9 @@
       },
       "call": {
         "over": "Arama bitti"
+      },
+      "page": {
+        "shared": "Sizinle paylaşılan bir sayfa"
       }
     },
     "allRead": "Her şeyi okudunuz.",
@@ -12958,6 +12966,14 @@
         "confirm": "Her şey değişti",
         "done": "Not edildi. Eski alan adı hâlâ çalışıyor."
       }
+    },
+    "forPages": {
+      "badge": "Bir sayfa için",
+      "free": "Bir sayfa için ayrılmış: bu Bragnan'dan biri oraya bir sayfa koyabilir. O zamana kadar ziyaretçileri ana alan adına yönlendirir.",
+      "there": "Bu Bragnan'dan biri oraya bir sayfa koydu: bu alan adının ziyaretçileri onu görür.",
+      "keep": "Bir sayfa için ayır",
+      "stop": "Bir sayfa için ayırmayı durdur",
+      "off": "Web'deki sayfalar Yönetim, Özellikler bölümünde kapatılır."
     }
   },
   "github": {
@@ -15137,6 +15153,12 @@
         "about": "İnsanlar Bragnan'dan yanıtını istedikleriyle madde madde karşılaştırmasını ve görmeden önce düzeltmesini isteyebilir. Bir istekte çok sayıda koşul olduğunda bunu kendisi önerir. Her kontrol modeli yeniden kullanır, en fazla {$answerCorrections} düzeltme yapılır.",
         "value_on": "Açık: insanlar bir istek için bunu seçebilir",
         "value_off": "Kapalı: seçilemez"
+      },
+      "feature_public_pages": {
+        "name": "Bir sayfayı web'e koyma",
+        "about": "Birinin düzenlediği bir sayfa, herkesin hesap açmadan açabileceği bir adres alır; sahibi isterse parola arkasında olur ve seçtiği güne kadar açık kalır. Ziyaretçiler üzerindeki yazıları, tabloları, resimleri, saatleri ve bağlantıları görür; kişinin sahip olduklarını, örneğin e-postalarını veya görevlerini asla görmez. Bunun için bağlantıyla paylaşma izni olan bir rol gerekir. Bir sayfayı bu Bragnan'daki kişilere göstermek için bu gerekmez.",
+        "value_on": "Açık: rolü buna izin veren kişiler sayfalarını web'e koyabilir",
+        "value_off": "Kapalı: hiçbir sayfa web'e konmaz ve verilmiş adresler artık hiçbir şey açmaz"
       }
     },
     "amounts": {
@@ -16798,6 +16820,26 @@
       "title": "“{name}” bu sayfadan kaldırılsın mı?",
       "what": "Bir not veya sabitlenmiş bir yanıt kalıcı olarak silinir. Bragnan'ın başka bir yerinden gelenler orada kalır.",
       "do": "Kaldır"
+    },
+    "pageShare": {
+      "title": "Bu sayfayı {name} ile paylaşmayı durdurmak istiyor musunuz?",
+      "what": "Sayfa hemen onların listesinden çıkar. Daha sonra onlarla yeniden paylaşabilirsiniz.",
+      "do": "Paylaşmayı durdur"
+    },
+    "pageLeave": {
+      "title": "“{name}” listenizden kaldırılsın mı?",
+      "what": "Bu sayfayı artık görmezsiniz. {owner} onu sizinle yeniden paylaşabilir.",
+      "do": "Kaldır"
+    },
+    "publicPage": {
+      "title": "“{name}” web'den kaldırılsın mı?",
+      "what": "Adresi herkes için çalışmayı durdurur. Sayfayı yeniden web'e koyarsanız başka bir adres alır.",
+      "do": "Web'den kaldır"
+    },
+    "domainPages": {
+      "title": "Sayfa {name} alan adından kaldırılsın mı?",
+      "what": "Sayfa diğer adresinde web'de kalır ve bu alan adı ziyaretçilerini yeniden ana alan adına yönlendirir. Kişilere bu alan adı için verilen bağlantılar artık sayfayı açmaz.",
+      "do": "Bu alan adından kaldır"
     }
   },
   "brief": {
@@ -17094,7 +17136,9 @@
       "platform": "Bragnan'ı çalıştıran platformdan bu adreste de sertifikasıyla yanıt vermesini ister.",
       "mail": "E-posta adresleri artık bu alan adıyla bitebilir. Sonraki ekran bunun için eklenecekleri gösterir.",
       "main": "Bu alan adı, bağlantılarında ve e-postalarında görünen bu Bragnan'ın adresi olur. Neyi değiştireceği önce gösterilir.",
-      "settled": "Hizmetler ve kişiler yeni adresi aldığında bu listeyi kaldırır. Bir şey hâlâ eski adresi kullanıyorsa kendiliğinden geri gelir."
+      "settled": "Hizmetler ve kişiler yeni adresi aldığında bu listeyi kaldırır. Bir şey hâlâ eski adresi kullanıyorsa kendiliğinden geri gelir.",
+      "pages": "Burada bir sayfayı web'e koyma izni olan herkes bu alan adını bir sayfa için seçebilir. Ziyaretçileri ana alan adına yönlendirmek yerine sayfayı açar.",
+      "pagesStop": "Bu alan adı ziyaretçilerini yeniden ana alan adına yönlendirir."
     },
     "storage": {
       "test": "Her şeyin çalıştığını görmek için oraya küçük bir dosya yazar, okur ve siler.",
@@ -17209,7 +17253,12 @@
       "add": "Takviminizi, bir tabloyu, bir notu, bir uygulamayı ve daha fazlasını bu sayfaya koyar. Gösterdiği şey kendi yerinde kalır.",
       "upload": "Resim dosyalarınıza gider, ardından bu sayfaya eklenir.",
       "askNew": "Bu bileşeni başka bir konu için temizler. Konuşma isteklerinizde kalır.",
-      "askOpen": "Bu konuşmayı ana ekranda, Bragnan'ın onun için yaptığı her şeyle birlikte gösterir."
+      "askOpen": "Bu konuşmayı ana ekranda, Bragnan'ın onun için yaptığı her şeyle birlikte gösterir.",
+      "share": "Bu sayfayı seçtiğiniz kişilere veya web'deki herkese gösterir. Onaylayana kadar hiçbir şey değişmez.",
+      "invite": "Kişiler bölümünü açar; burada paylaşılan bir alan oluşturup birini davet edebilirsiniz.",
+      "put": "Adresi olan herkes burada listelenen bileşenleri görür. Sayfayı istediğiniz zaman kaldırabilirsiniz.",
+      "update": "Ziyaretçiler sayfayı şu anki haliyle, aynı adreste görür.",
+      "keep": "Bu seçimleri korur. Adres aynı kalır."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır."
   },
@@ -17549,7 +17598,8 @@
       "imageAbout": "En son eklenenler listelenir. Başka bir tane bulmak için arayın.",
       "imageChoose": "Bir resim seç",
       "imageNone": "Eşleşen resim yok.",
-      "imageUpload": "Resim yükle"
+      "imageUpload": "Resim yükle",
+      "someRows": "{total} satırın {shown} tanesi."
     },
     "agenda": {
       "none": "Bağlı takvim yok.",
@@ -17678,6 +17728,74 @@
       "doAbout": "Bragnan'a geldiğinizde bunu görürsünüz. Ana ekran bir tuş uzağınızda kalır.",
       "undo": "Ana ekranı ilk açın",
       "undoAbout": "Bu sayfa diğerleriyle birlikte burada kalır."
+    },
+    "emptySeen": "Burada henüz hiçbir şey yok.",
+    "share": {
+      "open": "Paylaş",
+      "menu": "Paylaş…",
+      "title": "“{name}” sayfasını paylaş",
+      "where": "Kiminle",
+      "people": "Kişilerle",
+      "web": "Web'de",
+      "webAbout": "Adresi olan herkes bu sayfayı hesap olmadan açar.",
+      "shared": "Paylaşıldı",
+      "sharedAbout": "Seçtiğiniz kişiler veya alanlar da bu sayfayı görür.",
+      "intro": "Bu sayfayı kendi sayfalarının yanında bulurlar. “Görevler” veya “E-posta” gibi bir bileşen herkese kendisine ait olanı gösterir, asla sizinkini değil. Bir tablo, uygulama veya resim, açma izni olanlara görünür.",
+      "with": "Kişi veya alan",
+      "withWho": "Kiminle paylaşılacağını seçin",
+      "spaces": "Paylaşılan alanlar",
+      "persons": "Kişiler",
+      "whole": "Bu alandaki herkes",
+      "right": "Ne yapabilirler",
+      "rightOf": "{name} ne yapabilir",
+      "rights": {
+        "see": {
+          "name": "Görüntüle",
+          "about": "Sayfayı görüntüler ve bileşenlerini kullanırlar."
+        },
+        "change": {
+          "name": "Değiştir",
+          "about": "Ayrıca bileşen ekler, taşır ve kaldırırlar."
+        }
+      },
+      "needsWho": "Önce kimi seçin.",
+      "alone": "Henüz paylaşılacak kimse yok",
+      "aloneBody": "Bir sayfa, paylaşılan alanlarınızdaki kişilerle paylaşılır. Önce bir alan oluşturun ve birini oraya davet edin.",
+      "invite": "Birini davet edin",
+      "stop": "{name} ile paylaşımı durdurun",
+      "by": "{name} tarafından",
+      "seeing": "{name} tarafından paylaşıldı. Görüntüleyebilirsiniz, değiştiremezsiniz.",
+      "changing": "{name} tarafından paylaşıldı. Değiştirebilirsiniz.",
+      "leave": "Listemden çıkarın"
+    },
+    "public": {
+      "intro": "Sayfa bir adres alır. Adresi olan herkes, hesap olmadan sayfayı açar. İstediğiniz zaman buradan veya My Bragnan, Cihazlar bölümünden kaldırabilirsiniz.",
+      "off": "Bir yönetici web'deki sayfaları kapatmış. Yalnızca bu sayfayı kaldırabilirsiniz.",
+      "seen": "Ziyaretçiler görür",
+      "kept": "Dışarıda kalır",
+      "keptAbout": "Bunlar sizin olanı gösterir veya sizin adınıza işlem yapar: hesabınızdan asla ayrılmazlar.",
+      "nothing": "Bu sayfanın hiçbir bileşeni ziyaretçilere gösterilemez. Önce bir not, tablo, resim veya kısayol ekleyin.",
+      "follows": "Değişikliklerimi takip edin",
+      "followsHint": "Ziyaretçiler sayfadaki her değişikliği siz yaptıktan kısa süre sonra görür. Kapalıyken, siz yeni sürümü gösterene kadar sayfayı şu anki haliyle görürler.",
+      "listed": "Arama motorlarının listelemesine izin verin",
+      "listedHint": "Böylece Google ve diğerlerinin sonuçlarında görünebilir.",
+      "listedLocked": "Parolalı bir sayfa listelenemez.",
+      "ends": "Web'deki son gün",
+      "endsHint": "Bu tarihten sonra adres hiçbir şey açmaz. Gün belirtilmezse sayfa, siz kaldırana kadar kalır.",
+      "until": "{day} tarihine kadar",
+      "outdatedBody": "Sayfayı o zamandan beri değiştirdiniz. Ziyaretçiler hâlâ {day} tarihli sürümü görüyor.",
+      "update": "Yeni sürümü göster",
+      "noWeather": "Hava durumu şu anda okunamıyor.",
+      "mine": "Web'deki sayfalarım",
+      "noEnd": "Son gün yok",
+      "domain": "Adres",
+      "domainHint": "Kendi alan adı olduğunda sayfa, orada adresin sonuna hiçbir şey eklenmeden açılır. Alan adı değişikliği bir dakika sürebilir.",
+      "ordinary": "Bragnan'ın alan adında",
+      "ordinaryHint": "Sayfanın adıyla biten bir adres.",
+      "domainTaken": "Orada başka bir sayfa var.",
+      "domainLost": "Bu alan adı artık Bragnan'a yönlendirmiyor. Yönlendirene kadar kişilere bu adresi verin.",
+      "domainNone": "Bir sayfaya kendi alan adını vermek için bir yönetici, Yönetim, Alan Adları bölümünde sayfalar için bir alan adı ayırır.",
+      "domainOpen": "Alan Adlarını Aç"
     }
   }
 }

@@ -7485,6 +7485,20 @@ export function useDomainForMail() {
   });
 }
 
+/** Lets people put a page on the web at a domain, or stops (ADR-0270). */
+export function useDomainForPages() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, on }: { id: string; on: boolean }) =>
+      unwrap(api.PUT("/api/v1/admin/domains/{id}/pages", { params: { path: { id } }, body: { on } })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: domainsKey });
+      // The window that puts a page on the web offers it.
+      void qc.invalidateQueries({ queryKey: ["pages"] });
+    },
+  });
+}
+
 export function useMakeDomainMain() {
   const qc = useQueryClient();
   return useMutation({

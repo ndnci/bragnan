@@ -31,6 +31,7 @@ const FILES = "/api/v1/files";
 const TABLES = "/api/v1/tables";
 const PAGES = "/api/v1/pages";
 const PUBLIC_PAGES = "/api/v1/me/public-pages";
+const PAGE_DOMAINS = "/api/v1/me/page-domains";
 const VISIT = "/api/v1/shared/page";
 /** Every topic, and the two ways to find a request (ADR-0119). */
 const TOPICS = `${RUNS}/topics`;
@@ -381,6 +382,7 @@ export class DemoApi {
     if (!this.signedIn && path === "/api/v1/me") return problem(401, "Signed out.", "unauthenticated");
     if (path === BOARD) return json(200, this.cards());
     if (path === PUBLIC_PAGES) return json(200, this.inWords(this.pages.published()));
+    if (path === PAGE_DOMAINS) return json(200, this.pages.domains());
     if (FILE_USES.test(path)) return json(200, { conversations: 0, rows: 0, robots: 0, places: [] });
     const shown = this.options.shown ?? ((text: string) => text);
     if (path === TOPICS) {

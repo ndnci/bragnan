@@ -2247,7 +2247,12 @@
       "authorize_url": "Indtast adressen på loginsiden (https://).",
       "goal_under_way": "Denne samtale har allerede et mål i gang.",
       "goal_private": "En privat samtale har intet mål: Intet af den gemmes.",
-      "goals_full": "{$goalsOpen} mål er allerede i gang. Vent på, at et slutter, eller opgiv et."
+      "goals_full": "{$goalsOpen} mål er allerede i gang. Vent på, at et slutter, eller opgiv et.",
+      "nothing": "Intet her kan vises til besøgende.",
+      "of_a_space": "Denne side deles med et helt rum: den bliver på listen hos alle derinde.",
+      "with_password": "En side med en adgangskode kan ikke listes af søgemaskiner.",
+      "domain_taken": "En anden side ligger allerede på dette domæne.",
+      "for_pages": "Dette domæne er reserveret til en side: stop det først."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -4873,6 +4878,9 @@
       },
       "call": {
         "over": "Opkald slut"
+      },
+      "page": {
+        "shared": "En side delt med dig"
       }
     },
     "allRead": "Du har læst alt.",
@@ -12958,6 +12966,14 @@
         "confirm": "Alt er ændret",
         "done": "Noteret. Det gamle domæne virker stadig."
       }
+    },
+    "forPages": {
+      "badge": "Til en side",
+      "free": "Reserveret til en side: nogen i denne Bragnan kan lægge en der. Indtil da sender det besøgende til hoveddomænet.",
+      "there": "Nogen i denne Bragnan har lagt en side der: besøgende på dette domæne ser den.",
+      "keep": "Reservér til en side",
+      "stop": "Stop med at reservere til en side",
+      "off": "Sider på nettet er slået fra i Administration, Funktioner."
     }
   },
   "github": {
@@ -15137,6 +15153,12 @@
         "about": "Folk kan bede Bragnan om at gennemgå sit svar punkt for punkt i forhold til det, de bad om, og rette det, før de ser det. Bragnan foreslår det selv, når en anmodning har mange betingelser. Hvert tjek bruger modellen igen, højst {$answerCorrections} rettelser.",
         "value_on": "Til: folk vælger det til en anmodning",
         "value_off": "Fra: det kan ikke vælges"
+      },
+      "feature_public_pages": {
+        "name": "At lægge en side på nettet",
+        "about": "En side, som nogen har arrangeret, får en adresse, som alle kan åbne uden en konto, bag en adgangskode hvis ejeren ønsker det, og indtil den dag de vælger. Besøgende ser ordene, tabellerne, billederne, urene og linkene på den, aldrig hvad personen har, såsom e-mails eller opgaver. Det kræver en rolle, der må dele via link. At vise en side til folk i denne Bragnan kræver det ikke.",
+        "value_on": "Til: folk hvis rolle tillader det kan lægge deres sider på nettet",
+        "value_off": "Fra: ingen side lægges på nettet, og de adresser, der allerede er givet, åbner intet"
       }
     },
     "amounts": {
@@ -16798,6 +16820,26 @@
       "title": "Fjern “{name}” fra denne side?",
       "what": "En note eller et fastgjort svar slettes for altid. Det, der kommer fra andre steder i Bragnan, bliver der.",
       "do": "Fjern"
+    },
+    "pageShare": {
+      "title": "Stop med at dele denne side med {name}?",
+      "what": "Den forsvinder fra deres liste med det samme. Du kan dele den med dem igen senere.",
+      "do": "Stop deling"
+    },
+    "pageLeave": {
+      "title": "Tag “{name}” af din liste?",
+      "what": "Du ser ikke længere denne side. {owner} kan dele den med dig igen.",
+      "do": "Tag af"
+    },
+    "publicPage": {
+      "title": "Tag “{name}” af nettet?",
+      "what": "Dens adresse holder op med at virke for alle. Hvis du lægger siden på nettet igen, får den en anden adresse.",
+      "do": "Tag af nettet"
+    },
+    "domainPages": {
+      "title": "Tag siden af {name}?",
+      "what": "Siden bliver på nettet på sin anden adresse, og dette domæne sender sine besøgende til hoveddomænet igen. Links, folk har fået til dette domæne, åbner ikke længere siden.",
+      "do": "Tag den af dette domæne"
     }
   },
   "brief": {
@@ -17094,7 +17136,9 @@
       "platform": "Beder platformen, der kører Bragnan, om også at svare på denne adresse med sit certifikat.",
       "mail": "E-mailadresser kan derefter slutte med dette domæne. Den næste skærm viser, hvad der skal tilføjes for det.",
       "main": "Dette domæne bliver adressen på denne Bragnan, den i dens links og e-mails. Hvad det ændrer, vises først.",
-      "settled": "Lægger denne liste væk, når tjenesterne og personerne har den nye adresse. Den kommer tilbage af sig selv, hvis noget stadig bruger den gamle."
+      "settled": "Lægger denne liste væk, når tjenesterne og personerne har den nye adresse. Den kommer tilbage af sig selv, hvis noget stadig bruger den gamle.",
+      "pages": "Alle her, som må lægge en side på nettet, kan derefter vælge dette domæne til en. Det åbner siden i stedet for at sende besøgende til hoveddomænet.",
+      "pagesStop": "Dette domæne sender sine besøgende til hoveddomænet igen."
     },
     "storage": {
       "test": "Skriver, læser og sletter en lille fil der for at se, at alt virker.",
@@ -17209,7 +17253,12 @@
       "add": "Sætter din kalender, en tabel, en note, en app og mere på denne side. Det, den viser, bliver på sit eget sted.",
       "upload": "Billedet går til dine filer og derefter på denne side.",
       "askNew": "Rydder denne widget til et andet emne. Samtalen bliver i dine anmodninger.",
-      "askOpen": "Viser denne samtale på startskærmen med alt, hvad Bragnan gjorde for den."
+      "askOpen": "Viser denne samtale på startskærmen med alt, hvad Bragnan gjorde for den.",
+      "share": "Viser denne side til folk, du vælger, eller til alle på nettet. Intet ændres, før du bekræfter.",
+      "invite": "Åbner Folk, hvor du opretter et delt rum og inviterer nogen til det.",
+      "put": "Alle, der har adressen, ser de widgets, der er listet her. Du kan tage siden af når som helst.",
+      "update": "Besøgende ser siden, som den er nu, på samme adresse.",
+      "keep": "Bevarer disse valg. Adressen forbliver den samme."
     },
     "tryWebhook": "Starter automatiseringen, som om tjenesten lige havde kaldt. Det, den gør, er rigtigt: en besked sendes, en anmodning koster sin pris."
   },
@@ -17549,7 +17598,8 @@
       "imageAbout": "De nyeste er vist. Søg for at finde et andet.",
       "imageChoose": "Vælg et billede",
       "imageNone": "Intet billede matcher.",
-      "imageUpload": "Upload et billede"
+      "imageUpload": "Upload et billede",
+      "someRows": "{shown} af {total} rækker."
     },
     "agenda": {
       "none": "Ingen kalender er tilknyttet.",
@@ -17678,6 +17728,74 @@
       "doAbout": "Du ser den, når du kommer til Bragnan. Hjemmeskærmen er stadig ét tryk væk.",
       "undo": "Åbn hjemmeskærmen først",
       "undoAbout": "Denne side bliver her sammen med de andre."
+    },
+    "emptySeen": "Intet her endnu.",
+    "share": {
+      "open": "Del",
+      "menu": "Del…",
+      "title": "Del “{name}”",
+      "where": "Med hvem",
+      "people": "Med folk",
+      "web": "På nettet",
+      "webAbout": "Alle, der har dens adresse, åbner denne side uden en konto.",
+      "shared": "Delt",
+      "sharedAbout": "Folk eller rum, du valgte, ser også denne side.",
+      "intro": "De finder denne side ved siden af deres egen. En widget som “Opgaver” eller “E-mail” viser hver person, hvad der er deres, aldrig hvad der er dit. En tabel, en app eller et billede vises for dem, der må åbne den.",
+      "with": "Person eller rum",
+      "withWho": "Vælg hvem",
+      "spaces": "Delte rum",
+      "persons": "Personer",
+      "whole": "Alle i dette rum",
+      "right": "Hvad de kan gøre",
+      "rightOf": "Hvad {name} kan gøre",
+      "rights": {
+        "see": {
+          "name": "Se",
+          "about": "De ser siden og bruger dens widgets."
+        },
+        "change": {
+          "name": "Ændre",
+          "about": "De tilføjer, flytter og fjerner også widgets."
+        }
+      },
+      "needsWho": "Vælg hvem først.",
+      "alone": "Ingen at dele den med endnu",
+      "aloneBody": "En side deles med personerne i dine fælles rum. Opret et rum og inviter nogen til det først.",
+      "invite": "Inviter nogen",
+      "stop": "Stop med at dele med {name}",
+      "by": "Af {name}",
+      "seeing": "Delt af {name}. Du kan se den, ikke ændre den.",
+      "changing": "Delt af {name}. Du kan ændre den.",
+      "leave": "Fjern fra min liste"
+    },
+    "public": {
+      "intro": "Siden får en adresse. Alle, der har den, åbner siden uden en konto. Du kan fjerne den når som helst, her eller i Min Bragnan, Enheder.",
+      "off": "En administrator har slået sider på nettet fra. Du kan kun fjerne denne.",
+      "seen": "Besøgende ser",
+      "kept": "Forbliver skjult",
+      "keptAbout": "Disse viser, hvad der er dit, eller handler i dit navn: de forlader aldrig din konto.",
+      "nothing": "Ingen widget på denne side kan vises for besøgende. Tilføj først en note, en tabel, et billede eller genveje.",
+      "follows": "Følg mine ændringer",
+      "followsHint": "Besøgende ser hver ændring af siden kort efter, du foretager den. Når den er slået fra, ser de siden, som den er nu, indtil du viser dem den nye.",
+      "listed": "Lad søgemaskiner liste den",
+      "listedHint": "Den kan derefter optræde i resultaterne fra Google og andre.",
+      "listedLocked": "En side med en adgangskode kan ikke listes.",
+      "ends": "Sidste dag på nettet",
+      "endsHint": "Adressen åbner intet efter den. Uden en dag forbliver siden, indtil du fjerner den.",
+      "until": "indtil {day}",
+      "outdatedBody": "Du har ændret siden siden da. Besøgende ser stadig den fra {day}.",
+      "update": "Vis den nye version",
+      "noWeather": "Vejret kan ikke læses lige nu.",
+      "mine": "Mine sider på nettet",
+      "noEnd": "Uden en sidste dag",
+      "domain": "Adresse",
+      "domainHint": "Med et eget domæne åbner siden der uden noget efter det. En ændring af domæne kan tage et minut.",
+      "ordinary": "På Bragnans domæne",
+      "ordinaryHint": "En adresse, der slutter med sidens navn.",
+      "domainTaken": "Der er en anden side.",
+      "domainLost": "Dette domæne fører ikke længere til Bragnan. Indtil det gør, giv folk denne adresse.",
+      "domainNone": "For at give en side et eget domæne reserverer en administrator et til sider i Administration, Domæner.",
+      "domainOpen": "Åbn Domæner"
     }
   }
 }

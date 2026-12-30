@@ -2,7 +2,7 @@
 
 - Status: Accepted (2026-12-30)
 - Completes: ADR-0260 (pages people arrange), ADR-0202 (an app on the web)
-- Uses: ADR-0067 (shared spaces), ADR-0157 (features and their switches), ADR-0096 (what a role allows), ADR-0039 (content from outside)
+- Uses: ADR-0075 (domains of an instance), ADR-0067 (shared spaces), ADR-0157 (features and their switches), ADR-0096 (what a role allows), ADR-0039 (content from outside)
 
 ## Context
 
@@ -42,6 +42,15 @@ is told that visitors see an older version, and shows them the new one with a bu
 
 **Search engines are told not to list it, unless its owner says so.** A page with a password cannot be listed. The preview of a link gives the name of a page,
 and nothing for one with a password.
+
+**A page can have a domain of its own.** An administrator, who alone adds domains and proves them, keeps a verified one for pages. Whoever may put a page on
+the web picks it from a list, never types one: a domain opens one page, at its root, and the database refuses a second. Everything else on that domain goes
+to the main one, and nobody signs in there. Such a page is on an origin where no session exists, which is one more wall between what people write and the
+accounts of the instance. The address on the main domain goes on opening the page, and is the one given when the domain stops leading to the server.
+
+The web app decides, since it knows which domain has a page (`/api/v1/domains/allowed`, one question a minute for each name). The Caddy of the installer
+therefore hands it the pages of every other domain, where it redirected them itself; what comes back from a sign-in elsewhere under `/api/` is still
+redirected by Caddy, because it needs the cookies of the main domain.
 
 **Off by default, and sensitive**, with the switch `public_pages`, for a role that may share by link. Sharing with people needs no switch: it opens nothing that
 a shared space does not.

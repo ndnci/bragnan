@@ -475,6 +475,21 @@ docker run --rm --network none --add-host web:127.0.0.1 -e BRAGNAN_DOMAIN=http:/
     echo; wget -qO- --header "Host: ai.example.org" http://127.0.0.1/' >"$log" 2>&1 || true
 check "Caddy adds the address it saw after what the visitor wrote" grep -qx "seen=198.51.100.66, 127.0.0.1" "$log"
 check "and gives it alone when the visitor wrote none" grep -qxE "seen=,? ?127.0.0.1" "$log"
+# The same file for the other domains, without the certificates. The web app answers there, since it knows which domain opens a page
+# of its own; what comes back from a sign-in elsewhere goes on to the main domain, and no cookie reaches the API.
+{
+  sed -e 's|^https:// {|http:// {|' -e '/^\ttls {/,/^\t}/d' deploy/compose/Caddyfile
+  printf ':3000 {\n\trespond "web {method} {uri} cookie={header.Cookie}"\n}\n'
+} >"$tmp/caddy/Caddyfile"
+docker run --rm --network none --add-host web:127.0.0.1 -e BRAGNAN_DOMAIN=http://ai.example.org \
+  -v "$tmp/caddy:/etc/caddy:ro" "$CADDY_IMAGE" sh -c '
+    caddy start --config /etc/caddy/Caddyfile >/dev/null 2>&1
+    ask() { { printf "GET %s HTTP/1.0\r\nHost: trip.example.org\r\nCookie: a=b\r\n\r\n" "$1"; sleep 1; } | nc -w 5 127.0.0.1 80 | tr -d "\r" | grep -E "^(web|Location:)"; echo; }
+    ask /; ask /_next/static/a.js; ask "/api/v1/files/signed/1?sig=2"; ask "/api/v1/oauth/callback?code=1"' >"$log" 2>&1 || true
+check "a page of another domain is answered by the web app" grep -qx "web GET / cookie=a=b" "$log"
+check "with what it is made of" grep -qx "web GET /_next/static/a.js cookie=a=b" "$log"
+check "its pictures come without the cookies" grep -qx "web GET /api/v1/files/signed/1?sig=2 cookie=" "$log"
+check "a sign-in elsewhere comes back to the main domain" grep -qx "Location: http.*ai.example.org/api/v1/oauth/callback?code=1" "$log"
 
 echo "What is on from the start"
 # The questions alone, in a terminal of their own: the keys arrive as if somebody pressed them.

@@ -18,6 +18,9 @@ const ELIAS = { user_id: "018f0000-0000-7000-8000-00000000a002", workspace_id: n
 const FAMILY = { user_id: null, workspace_id: "018f0000-0000-7000-8000-00000000a003", name: "Family" };
 const OTHERS = [FAMILY, ELIAS, NORA];
 
+/** The domain an administrator kept for a page, and which one is there. */
+const DOMAIN = { id: "018f0000-0000-7000-8000-00000000a004", domain: "trip.example.org" };
+
 type Share = (typeof OTHERS)[number] & { id: string; can_change: boolean };
 type Web = Item & { page_id: string };
 type Tile = Item & Place & { kind: string; config: Item };
@@ -219,12 +222,20 @@ export class DemoPages {
       return null;
     }
     const before = this.web.get(page.id);
+    const domain = text(input.domain_id);
+    if (domain && domain !== DOMAIN.id) return new Refused("domain_id", "invalid");
+    if (domain && [...this.web.values()].some((w) => w.domain_id === domain && w.page_id !== page.id))
+      return new Refused("domain_id", "domain_taken");
     const now = this.state.now();
     const web = this.state.make("PublicPage", {
       page_id: page.id,
       name: page.name,
       // The page anyone sees here is always the same one: nothing leaves this browser.
       url: this.address,
+      address: this.address,
+      domain_id: domain || null,
+      domain: domain ? DOMAIN.domain : null,
+      domain_reached: domain !== "",
       follows: input.follows === true,
       locked: input.locked === true,
       listed: input.listed === true,
@@ -236,6 +247,12 @@ export class DemoPages {
     }) as Web;
     this.web.set(page.id, web);
     return web;
+  }
+
+  /** The domains a page can be at. */
+  domains(): unknown {
+    const there = [...this.web.values()].find((w) => w.domain_id === DOMAIN.id);
+    return [{ ...DOMAIN, reached: true, page_id: there?.page_id ?? null, taken: there !== undefined }];
   }
 
   /** The pages on the web. */

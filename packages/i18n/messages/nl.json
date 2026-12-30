@@ -2247,7 +2247,12 @@
       "authorize_url": "Voer het adres van de inlogpagina in (https://).",
       "goal_under_way": "Voor dit gesprek loopt al een doel.",
       "goal_private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
-      "goals_full": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op."
+      "goals_full": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op.",
+      "nothing": "Hier kan niets aan bezoekers worden getoond.",
+      "of_a_space": "Deze pagina wordt gedeeld met een hele ruimte: hij blijft op de lijst van iedereen daar.",
+      "with_password": "Een pagina met een wachtwoord kan niet door zoekmachines worden vermeld.",
+      "domain_taken": "Een andere pagina staat al op dit domein.",
+      "for_pages": "Dit domein is gereserveerd voor een pagina: stop daar eerst mee."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -4873,6 +4878,9 @@
       },
       "call": {
         "over": "Oproep voorbij"
+      },
+      "page": {
+        "shared": "Een pagina die met je is gedeeld"
       }
     },
     "allRead": "Je hebt alles gelezen.",
@@ -12958,6 +12966,14 @@
         "confirm": "Alles is gewijzigd",
         "done": "Genoteerd. Het oude domein werkt nog steeds."
       }
+    },
+    "forPages": {
+      "badge": "Voor een pagina",
+      "free": "Gereserveerd voor een pagina: iemand van deze Bragnan kan er een plaatsen. Tot dan stuurt het bezoekers door naar het hoofddomein.",
+      "there": "Iemand van deze Bragnan heeft er een pagina geplaatst: bezoekers van dit domein zien die.",
+      "keep": "Reserveren voor een pagina",
+      "stop": "Reservering voor een pagina stoppen",
+      "off": "Pagina's op het web zijn uitgeschakeld in Beheer, Functies."
     }
   },
   "github": {
@@ -15137,6 +15153,12 @@
         "about": "Mensen kunnen Bragnan vragen om zijn antwoord punt voor punt te toetsen aan wat ze hebben gevraagd, en het te corrigeren voordat ze het zien. Het stelt dit zelf voor wanneer een verzoek veel voorwaarden heeft. Elke controle gebruikt het model opnieuw, maximaal {$answerCorrections} correcties.",
         "value_on": "Aan: mensen kiezen het voor een verzoek",
         "value_off": "Uit: het kan niet worden gekozen"
+      },
+      "feature_public_pages": {
+        "name": "Een pagina op het web zetten",
+        "about": "Een pagina die iemand heeft ingericht krijgt een adres dat iedereen zonder account kan openen, achter een wachtwoord als de eigenaar dat wil, en tot de dag die zij kiezen. Bezoekers zien de woorden, tabellen, afbeeldingen, klokken en links erop, nooit wat de persoon heeft, zoals e-mails of taken. Het vereist een rol die via een link mag delen. Een pagina tonen aan mensen van deze Bragnan vereist dit niet.",
+        "value_on": "Aan: mensen wier rol het toestaat kunnen hun pagina's op het web zetten",
+        "value_off": "Uit: geen enkele pagina wordt op het web gezet, en de al gegeven adressen openen niets"
       }
     },
     "amounts": {
@@ -16798,6 +16820,26 @@
       "title": "“{name}” van deze pagina verwijderen?",
       "what": "Een notitie of een vastgezet antwoord wordt voorgoed verwijderd. Wat ergens anders in Bragnan vandaan komt, blijft daar.",
       "do": "Verwijderen"
+    },
+    "pageShare": {
+      "title": "Deze pagina niet meer delen met {name}?",
+      "what": "Hij verdwijnt onmiddellijk van hun lijst. Je kunt hem later weer met hen delen.",
+      "do": "Delen stoppen"
+    },
+    "pageLeave": {
+      "title": "“{name}” van je lijst halen?",
+      "what": "Je ziet deze pagina niet meer. {owner} kan hem weer met je delen.",
+      "do": "Van de lijst halen"
+    },
+    "publicPage": {
+      "title": "“{name}” van het web halen?",
+      "what": "Het adres werkt voor niemand meer. Als je de pagina weer op het web zet, krijgt hij een ander adres.",
+      "do": "Van het web halen"
+    },
+    "domainPages": {
+      "title": "De pagina van {name} halen?",
+      "what": "De pagina blijft op het web op zijn andere adres, en dit domein stuurt zijn bezoekers weer door naar het hoofddomein. Links die mensen naar dit domein kregen, openen de pagina niet meer.",
+      "do": "Van dit domein halen"
     }
   },
   "brief": {
@@ -17094,7 +17136,9 @@
       "platform": "Vraagt het platform dat Bragnan draait om ook op dit adres te antwoorden, met zijn certificaat.",
       "mail": "E-mailadressen kunnen dan eindigen op dit domein. Het volgende scherm toont wat je daarvoor moet toevoegen.",
       "main": "Dit domein wordt het adres van deze Bragnan, het adres in zijn links en e-mails. Wat er verandert, wordt eerst getoond.",
-      "settled": "Bergt deze lijst op zodra de services en mensen het nieuwe adres hebben. Hij komt vanzelf terug als iets nog het oude gebruikt."
+      "settled": "Bergt deze lijst op zodra de services en mensen het nieuwe adres hebben. Hij komt vanzelf terug als iets nog het oude gebruikt.",
+      "pages": "Iedereen hier die een pagina op het web mag zetten, kan dit domein dan voor een pagina kiezen. Het opent de pagina in plaats van bezoekers door te sturen naar het hoofddomein.",
+      "pagesStop": "Dit domein stuurt zijn bezoekers weer door naar het hoofddomein."
     },
     "storage": {
       "test": "Schrijft, leest en verwijdert daar een klein bestand, om te zien of alles werkt.",
@@ -17209,7 +17253,12 @@
       "add": "Zet je agenda, een tabel, een notitie, een app en meer op deze pagina. Wat het toont, blijft op zijn eigen plek.",
       "upload": "De afbeelding gaat naar je bestanden en dan op deze pagina.",
       "askNew": "Maakt deze widget leeg voor een ander onderwerp. Het gesprek blijft in je verzoeken.",
-      "askOpen": "Toont dit gesprek op het startscherm, met alles wat Bragnan ervoor heeft gedaan."
+      "askOpen": "Toont dit gesprek op het startscherm, met alles wat Bragnan ervoor heeft gedaan.",
+      "share": "Toont deze pagina aan mensen die je kiest, of aan iedereen op het web. Er verandert niets tot je bevestigt.",
+      "invite": "Opent Mensen, waar je een gedeelde ruimte maakt en iemand daarvoor uitnodigt.",
+      "put": "Iedereen die het adres heeft, ziet de hier vermelde widgets. Je kunt de pagina op elk moment van het web halen.",
+      "update": "Bezoekers zien de pagina zoals hij nu is, op hetzelfde adres.",
+      "keep": "Bewaart deze keuzes. Het adres blijft hetzelfde."
     },
     "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld."
   },
@@ -17549,7 +17598,8 @@
       "imageAbout": "De meest recente worden weergegeven. Zoek om een andere te vinden.",
       "imageChoose": "Kies een afbeelding",
       "imageNone": "Geen afbeelding gevonden.",
-      "imageUpload": "Een afbeelding uploaden"
+      "imageUpload": "Een afbeelding uploaden",
+      "someRows": "{shown} van {total} rijen."
     },
     "agenda": {
       "none": "Er is geen agenda verbonden.",
@@ -17678,6 +17728,74 @@
       "doAbout": "Je ziet hem wanneer je naar Bragnan komt. Het startscherm blijft één tik verwijderd.",
       "undo": "Het startscherm als eerste openen",
       "undoAbout": "Deze pagina blijft hier bij de andere pagina's."
+    },
+    "emptySeen": "Hier is nog niets.",
+    "share": {
+      "open": "Delen",
+      "menu": "Delen…",
+      "title": "“{name}” delen",
+      "where": "Met wie",
+      "people": "Met mensen",
+      "web": "Op het web",
+      "webAbout": "Iedereen die het adres heeft, opent deze pagina, zonder account.",
+      "shared": "Gedeeld",
+      "sharedAbout": "Mensen of ruimtes die je koos, zien deze pagina ook.",
+      "intro": "Ze vinden deze pagina naast hun eigen pagina's. Een widget zoals “Taken” of “E-mail” toont elke persoon wat van hen is, nooit wat van jou is. Een tabel, een app of een afbeelding wordt getoond aan wie die mag openen.",
+      "with": "Persoon of ruimte",
+      "withWho": "Kies wie",
+      "spaces": "Gedeelde ruimtes",
+      "persons": "Mensen",
+      "whole": "Iedereen in deze ruimte",
+      "right": "Wat zij kunnen doen",
+      "rightOf": "Wat {name} kan doen",
+      "rights": {
+        "see": {
+          "name": "Bekijken",
+          "about": "Zij bekijken de pagina en gebruiken de widgets."
+        },
+        "change": {
+          "name": "Wijzigen",
+          "about": "Zij voegen ook widgets toe, verplaatsen en verwijderen ze."
+        }
+      },
+      "needsWho": "Kies eerst wie.",
+      "alone": "Nog niemand om mee te delen",
+      "aloneBody": "Een pagina wordt gedeeld met de mensen van je gedeelde ruimtes. Maak eerst een ruimte en nodig daar iemand voor uit.",
+      "invite": "Iemand uitnodigen",
+      "stop": "Stoppen met delen met {name}",
+      "by": "Door {name}",
+      "seeing": "Gedeeld door {name}. Je kunt de pagina bekijken, maar niet wijzigen.",
+      "changing": "Gedeeld door {name}. Je kunt de pagina wijzigen.",
+      "leave": "Van mijn lijst halen"
+    },
+    "public": {
+      "intro": "De pagina krijgt een adres. Iedereen die het heeft, opent de pagina, zonder account. Je kunt de pagina op elk moment weghalen, hier of in Mijn Bragnan, Apparaten.",
+      "off": "Een beheerder heeft pagina's op het web uitgeschakeld. Je kunt deze alleen weghalen.",
+      "seen": "Bezoekers zien",
+      "kept": "Blijft verborgen",
+      "keptAbout": "Deze tonen wat van jou is, of handelen in jouw naam: ze verlaten je account nooit.",
+      "nothing": "Geen enkele widget van deze pagina kan aan bezoekers worden getoond. Voeg eerst een notitie, een tabel, een afbeelding of snelkoppelingen toe.",
+      "follows": "Mijn wijzigingen volgen",
+      "followsHint": "Bezoekers zien elke wijziging van de pagina kort nadat je die maakt. Uit: zij zien de pagina zoals die nu is, totdat je hun de nieuwe toont.",
+      "listed": "Door zoekmachines laten vermelden",
+      "listedHint": "De pagina kan dan verschijnen in de resultaten van Google en anderen.",
+      "listedLocked": "Een pagina met een wachtwoord kan niet worden vermeld.",
+      "ends": "Laatste dag op het web",
+      "endsHint": "Het adres opent daarna niets meer. Zonder dag blijft de pagina staan totdat je die weghaalt.",
+      "until": "tot {day}",
+      "outdatedBody": "Je hebt de pagina sindsdien gewijzigd. Bezoekers zien nog steeds die van {day}.",
+      "update": "De nieuwe versie tonen",
+      "noWeather": "Het weer kan nu niet worden gelezen.",
+      "mine": "Mijn pagina's op het web",
+      "noEnd": "Zonder laatste dag",
+      "domain": "Adres",
+      "domainHint": "Met een eigen domein opent de pagina daar zonder iets erachter. Een domeinwijziging kan een minuut duren.",
+      "ordinary": "Op het domein van Bragnan",
+      "ordinaryHint": "Een adres dat eindigt met de naam van de pagina.",
+      "domainTaken": "Daar staat een andere pagina.",
+      "domainLost": "Dit domein leidt niet langer naar Bragnan. Totdat het dat doet, geef mensen dit adres.",
+      "domainNone": "Om een pagina een eigen domein te geven, houdt een beheerder er een voor pagina's bij in Beheer, Domeinen.",
+      "domainOpen": "Domeinen openen"
     }
   }
 }

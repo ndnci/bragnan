@@ -2247,7 +2247,12 @@
       "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://).",
       "goal_under_way": "Bu söhbətin artıq davam edən məqsədi var.",
       "goal_private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
-      "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin."
+      "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin.",
+      "nothing": "Burada ziyarətçilərə göstərilə bilən heç nə yoxdur.",
+      "of_a_space": "Bu səhifə bütöv bir məkanla paylaşılır: oradakı hər kəsin siyahısında qalır.",
+      "with_password": "Şifrəsi olan səhifəni axtarış sistemləri siyahıya ala bilməz.",
+      "domain_taken": "Bu domen ünvanında artıq başqa səhifə var.",
+      "for_pages": "Bu domen bir səhifə üçün saxlanılır: əvvəlcə onu dayandırın."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -4873,6 +4878,9 @@
       },
       "call": {
         "over": "Zəng bitdi"
+      },
+      "page": {
+        "shared": "Sizinlə paylaşılan səhifə"
       }
     },
     "allRead": "Hər şeyi oxumusunuz.",
@@ -12958,6 +12966,14 @@
         "confirm": "Hər şey dəyişdirildi",
         "done": "Qeyd edildi. Köhnə domen hələ də işləyir."
       }
+    },
+    "forPages": {
+      "badge": "Səhifə üçün",
+      "free": "Səhifə üçün saxlanılır: bu Bragnan-dan kimsə orada səhifə yerləşdirə bilər. O vaxta qədər ziyarətçiləri əsas domenə yönləndirir.",
+      "there": "Bu Bragnan-dan kimsə orada səhifə yerləşdirib: bu domenin ziyarətçiləri onu görür.",
+      "keep": "Səhifə üçün saxla",
+      "stop": "Səhifə üçün saxlamağı dayandır",
+      "off": "Vebdə səhifələr İdarəetmə, Funksiyalar bölməsində söndürülüb."
     }
   },
   "github": {
@@ -15137,6 +15153,12 @@
         "about": "İnsanlar Bragnandan cavabını soruşduqları şeylərlə bənd-bənd müqayisə etməsini və onu görməzdən əvvəl düzəltməsini xahiş edə bilərlər. Sorğuda çoxlu şərt olduqda o, bunu özü təklif edir. Hər yoxlama modeli yenidən istifadə edir, ən çoxu {$answerCorrections} düzəliş.",
         "value_on": "Aktiv: insanlar sorğu üçün bunu seçir",
         "value_off": "Deaktiv: seçilə bilməz"
+      },
+      "feature_public_pages": {
+        "name": "Səhifəni vebdə yerləşdirmək",
+        "about": "Kimsənin hazırladığı səhifə hesab olmadan hər kəsin aça biləcəyi ünvan alır, sahibi istəsə şifrə arxasında olur və seçdikləri günə qədər açıq qalır. Ziyarətçilər onun üzərindəki sözləri, cədvəlləri, şəkilləri, saatları və keçidləri görür, heç vaxt şəxsin nəyə sahib olduğunu, məsələn e-poçtları və ya tapşırıqları görmür. Bunun üçün keçidlə paylaşmağa icazəsi olan rol tələb olunur. Səhifəni bu Bragnan-dakı insanlara göstərmək üçün bu lazım deyil.",
+        "value_on": "Açıq: rolu buna icazə verən insanlar səhifələrini vebdə yerləşdirə bilər",
+        "value_off": "Bağlı: heç bir səhifə vebdə yerləşdirilmir və artıq verilmiş ünvanlar heç nə açmır"
       }
     },
     "amounts": {
@@ -16798,6 +16820,26 @@
       "title": "“{name}” bu səhifədən çıxarılsın?",
       "what": "Qeyd və ya bərkidilmiş cavab birdəfəlik silinir. Bragnanın başqa yerlərindən gələnlər orada qalır.",
       "do": "Çıxar"
+    },
+    "pageShare": {
+      "title": "Bu səhifəni {name} ilə paylaşmağı dayandırasınız?",
+      "what": "Dərhal onların siyahısından çıxır. Sonra yenidən onlarla paylaşa bilərsiniz.",
+      "do": "Paylaşmağı dayandır"
+    },
+    "pageLeave": {
+      "title": "“{name}” səhifəsini siyahınızdan çıxarasınız?",
+      "what": "Bu səhifəni artıq görməyəcəksiniz. {owner} onu sizinlə yenidən paylaşa bilər.",
+      "do": "Çıxar"
+    },
+    "publicPage": {
+      "title": "“{name}” səhifəsini vebdən çıxarasınız?",
+      "what": "Onun ünvanı hər kəs üçün işləməyi dayandırır. Səhifəni yenidən vebdə yerləşdirsəniz, başqa ünvan alacaq.",
+      "do": "Vebdən çıxar"
+    },
+    "domainPages": {
+      "title": "Səhifəni {name} domenindən çıxarasınız?",
+      "what": "Səhifə digər ünvanında vebdə qalır və bu domen ziyarətçilərini yenidən əsas domenə yönləndirir. İnsanlara bu domen üçün verilmiş keçidlər artıq səhifəni açmır.",
+      "do": "Bu domendən çıxar"
     }
   },
   "brief": {
@@ -17094,7 +17136,9 @@
       "platform": "Bragnanı işlədən platformadan bu ünvanda da öz sertifikatı ilə cavab verməsini xahiş edir.",
       "mail": "E-poçt ünvanları bundan sonra bu domenlə bitə bilər. Növbəti ekran bunun üçün nə əlavə ediləcəyini göstərir.",
       "main": "Bu domen bu Bragnanın ünvanı olur, linklərində və e-poçtlarında olan. Nəyin dəyişdiyi əvvəlcə göstərilir.",
-      "settled": "Xidmətlər və insanlar yeni ünvanı aldıqdan sonra bu siyahını kənara qoyur. Əgər nəsə hələ də köhnədən istifadə edirsə, o, özü geri qayıdır."
+      "settled": "Xidmətlər və insanlar yeni ünvanı aldıqdan sonra bu siyahını kənara qoyur. Əgər nəsə hələ də köhnədən istifadə edirsə, o, özü geri qayıdır.",
+      "pages": "Burada səhifəni vebdə yerləşdirə bilən hər kəs sonra bir səhifə üçün bu domeni seçə bilər. O, ziyarətçiləri əsas domenə yönləndirmək əvəzinə səhifəni açır.",
+      "pagesStop": "Bu domen ziyarətçilərini yenidən əsas domenə yönləndirir."
     },
     "storage": {
       "test": "Hər şeyin işlədiyini görmək üçün orada kiçik bir fayl yazır, oxuyur və silir.",
@@ -17209,7 +17253,12 @@
       "add": "Təqviminizi, cədvəli, qeydi, tətbiqi və daha çoxunu bu səhifəyə qoyur. Göstərdiyi şey öz yerində qalır.",
       "upload": "Şəkil fayllarınıza, sonra bu səhifəyə gedir.",
       "askNew": "Bu vidceti başqa mövzu üçün təmizləyir. Söhbət sorğularınızda qalır.",
-      "askOpen": "Bu söhbəti əsas ekranda göstərir, Bragnanın onun üçün etdiyi hər şeylə birlikdə."
+      "askOpen": "Bu söhbəti əsas ekranda göstərir, Bragnanın onun üçün etdiyi hər şeylə birlikdə.",
+      "share": "Bu səhifəni seçdiyiniz insanlara və ya vebdə hər kəsə göstərir. Təsdiqləyənə qədər heç nə dəyişmir.",
+      "invite": "İnsanlar bölməsini açır, orada paylaşılan məkan yaradıb kimsəni dəvət edirsiniz.",
+      "put": "Ünvanı olan hər kəs burada sadalanan vidjetləri görür. Səhifəni istənilən vaxt çıxara bilərsiniz.",
+      "update": "Ziyarətçilər səhifəni indiki vəziyyətində, eyni ünvanda görür.",
+      "keep": "Bu seçimləri saxlayır. Ünvan eyni qalır."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir."
   },
@@ -17549,7 +17598,8 @@
       "imageAbout": "Ən son olanlar siyahıdadır. Başqasını tapmaq üçün axtarın.",
       "imageChoose": "Şəkil seç",
       "imageNone": "Uyğun şəkil yoxdur.",
-      "imageUpload": "Şəkil yüklə"
+      "imageUpload": "Şəkil yüklə",
+      "someRows": "{total} sətirdən {shown}."
     },
     "agenda": {
       "none": "Heç bir təqvim qoşulmayıb.",
@@ -17678,6 +17728,74 @@
       "doAbout": "Bragnan-a gəldiyinizdə onu görürsünüz. Əsas ekran bir toxunuş uzaqlıqda qalır.",
       "undo": "Əsas ekranı ilk aç",
       "undoAbout": "Bu səhifə digərləri ilə birlikdə burada qalır."
+    },
+    "emptySeen": "Burada hələ heç nə yoxdur.",
+    "share": {
+      "open": "Paylaş",
+      "menu": "Paylaş…",
+      "title": "“{name}” səhifəsini paylaşın",
+      "where": "Kiminlə",
+      "people": "İnsanlarla",
+      "web": "Vebdə",
+      "webAbout": "Ünvanı olan hər kəs hesabı olmadan bu səhifəni açır.",
+      "shared": "Paylaşılıb",
+      "sharedAbout": "Seçdiyiniz insanlar və ya məkanlar da bu səhifəni görür.",
+      "intro": "Bu səhifəni öz səhifələrinin yanında tapırlar. “Tapşırıqlar” və ya “E-poçt” kimi vidjet hər kəsə özününkünü göstərir, heç vaxt sizinkini yox. Cədvəl, tətbiq və ya şəkil onu aça bilənlərə göstərilir.",
+      "with": "Şəxs və ya məkan",
+      "withWho": "Kimi seç",
+      "spaces": "Paylaşılan məkanlar",
+      "persons": "İnsanlar",
+      "whole": "Bu məkandakı hər kəs",
+      "right": "Onlar nə edə bilər",
+      "rightOf": "{name} nə edə bilər",
+      "rights": {
+        "see": {
+          "name": "Görmək",
+          "about": "Səhifəyə baxır və onun vidjetlərindən istifadə edirlər."
+        },
+        "change": {
+          "name": "Dəyişmək",
+          "about": "Həmçinin vidjetlər əlavə edir, köçürür və silirlər."
+        }
+      },
+      "needsWho": "Əvvəlcə kimi seçin.",
+      "alone": "Hələ paylaşmaq üçün heç kim yoxdur",
+      "aloneBody": "Səhifə paylaşılan məkanlarınızdakı insanlarla paylaşılır. Əvvəlcə bir məkan yaradın və kimisə ora dəvət edin.",
+      "invite": "Kimisə dəvət et",
+      "stop": "{name} ilə paylaşmanı dayandır",
+      "by": "{name} tərəfindən",
+      "seeing": "{name} tərəfindən paylaşılıb. Onu görə bilərsiniz, dəyişə bilməzsiniz.",
+      "changing": "{name} tərəfindən paylaşılıb. Onu dəyişə bilərsiniz.",
+      "leave": "Siyahımdan çıxar"
+    },
+    "public": {
+      "intro": "Səhifə ünvan alır. Ünvanı olan hər kəs hesabı olmadan səhifəni aça bilər. İstənilən vaxt burada və ya Mənim Bragnan, Cihazlar bölməsində onu söndürə bilərsiniz.",
+      "off": "Administrator vebdə səhifələri söndürüb. Siz yalnız bunu söndürə bilərsiniz.",
+      "seen": "Ziyarətçilər görür",
+      "kept": "Kənarda qalır",
+      "keptAbout": "Bunlar sizə aid olanı göstərir və ya sizin adınızdan fəaliyyət göstərir: heç vaxt hesabınızdan çıxmır.",
+      "nothing": "Bu səhifənin heç bir vidjeti ziyarətçilərə göstərilə bilməz. Əvvəlcə qeyd, cədvəl, şəkil və ya qısayol əlavə edin.",
+      "follows": "Dəyişikliklərimi izləyin",
+      "followsHint": "Ziyarətçilər səhifədəki hər dəyişikliyi siz etdikdən qısa müddət sonra görür. Söndürüldükdə, siz onlara yenisini göstərənə qədər səhifəni indiki vəziyyətində görürlər.",
+      "listed": "Axtarış sistemləri onu siyahıya alsın",
+      "listedHint": "Onda Google və digərlərinin nəticələrində görünə bilər.",
+      "listedLocked": "Şifrəsi olan səhifə siyahıya alına bilməz.",
+      "ends": "Vebdə son gün",
+      "endsHint": "Bu gündən sonra ünvan heç nə açmır. Gün olmadan səhifə siz onu söndürənə qədər qalır.",
+      "until": "{day} tarixinə qədər",
+      "outdatedBody": "O vaxtdan bəri səhifəni dəyişmisiniz. Ziyarətçilər hələ də {day} tarixli versiyanı görür.",
+      "update": "Yeni versiyanı göstər",
+      "noWeather": "Hava indi oxuna bilmir.",
+      "mine": "Vebdəki səhifələrim",
+      "noEnd": "Son gün olmadan",
+      "domain": "Ünvan",
+      "domainHint": "Öz domeni ilə səhifə orada heç bir əlavə olmadan açılır. Domen dəyişikliyi bir dəqiqə çəkə bilər.",
+      "ordinary": "Bragnan domenində",
+      "ordinaryHint": "Səhifənin adı ilə bitən ünvan.",
+      "domainTaken": "Orada başqa səhifə var.",
+      "domainLost": "Bu domen artıq Bragnana yönləndirmir. Yönləndirənə qədər insanlara bu ünvanı verin.",
+      "domainNone": "Səhifəyə öz domenini vermək üçün administrator İdarəetmə, Domenlər bölməsində səhifələr üçün bir domen saxlayır.",
+      "domainOpen": "Domenləri aç"
     }
   }
 }

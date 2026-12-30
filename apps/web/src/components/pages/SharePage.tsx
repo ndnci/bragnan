@@ -1,21 +1,25 @@
 "use client";
 
-import { ActionIcon, Button, PasswordInput, SegmentedControl, Switch, Tooltip } from "@mantine/core";
+import { ActionIcon, Anchor, Button, PasswordInput, SegmentedControl, Switch, Tooltip } from "@mantine/core";
 import {
   IconExternalLink,
   IconEye,
   IconPencil,
+  IconRoute,
   IconShare2,
   IconUserMinus,
   IconWorldOff,
+  IconWorldWww,
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { createElement, useState } from "react";
+import type { Schemas } from "@bragnan/sdk";
 import { forVisitors } from "@bragnan/client/pages";
-import { useCan, useOffered } from "@/lib/access";
+import { opens, useCan, useOffered } from "@/lib/access";
 import { useMe } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import {
+  usePageDomains,
   usePageShares,
   usePublicPages,
   usePutPublicPage,
@@ -40,6 +44,9 @@ import { QrCode } from "../QrCode";
 import { Select } from "../Select";
 import { WorkspaceIcon } from "../WorkspaceIcon";
 import { iconOf, useTileName } from "./meta";
+
+/** The page has no domain of its own. */
+const ORDINARY = "ordinary";
 
 /** Whether the person may put a page on the web, or has one there to take off. */
 function useWeb(there: boolean) {
@@ -290,13 +297,29 @@ function People({ page, onClose }: { page: Page; onClose: () => void }) {
 function OnTheWeb({ page }: { page: Page }) {
   const tc = useTranslations();
   const pages = usePublicPages();
+  const domains = usePageDomains();
   if (pages.isError && !pages.data) return <Alert color="red">{errorMessage(pages.error, tc)}</Alert>;
-  if (!pages.data) return <ListSkeleton rows={3} />;
+  if (!pages.data || domains.isPending) return <ListSkeleton rows={3} />;
   const there = pages.data.find((p) => p.page_id === page.id);
-  return <WebSettings key={there?.updated_at ?? "new"} page={page} there={there} />;
+  return (
+    <WebSettings
+      key={there?.updated_at ?? "new"}
+      page={page}
+      there={there}
+      domains={domains.data ?? []}
+    />
+  );
 }
 
-function WebSettings({ page, there }: { page: Page; there: PublicPage | undefined }) {
+function WebSettings({
+  page,
+  there,
+  domains,
+}: {
+  page: Page;
+  there: PublicPage | undefined;
+  domains: Schemas["PageDomain"][];
+}) {
   const tips = useTranslations("tips.pages");
   const t = useTranslations("pages.public");
   // What the page of an app on the web says too (ADR-0202).
@@ -315,6 +338,7 @@ function WebSettings({ page, there }: { page: Page; there: PublicPage | undefine
   const [password, setPassword] = useState("");
   const [listed, setListed] = useState(there?.listed ?? false);
   const [until, setUntil] = useState(lastDay);
+  const [domain, setDomain] = useState(there?.domain_id ?? ORDINARY);
   const wrong = put.error ? fieldErrors(put.error, tc) : {};
   const same =
     !!there &&
@@ -323,6 +347,7 @@ function WebSettings({ page, there }: { page: Page; there: PublicPage | undefine
     locked === there.locked &&
     listed === there.listed &&
     until === lastDay &&
+    domain === (there.domain_id ?? ORDINARY) &&
     !password;
   const { seen } = forVisitors(page.tiles);
   const why = !offered
@@ -348,6 +373,7 @@ function WebSettings({ page, there }: { page: Page; there: PublicPage | undefine
             password: locked && password ? password : null,
             // The whole of the last day.
             expires_at: until ? zonedToIso(until, "23:59", tz) : null,
+            domain_id: domain === ORDINARY ? null : domain,
           },
           { onSuccess: () => notify.saved() },
         );
@@ -384,7 +410,13 @@ function WebSettings({ page, there }: { page: Page; there: PublicPage | undefine
           {t("outdatedBody", { day: medium(there.updated_at) })}
         </Alert>
       )}
+      {there?.domain && !there.domain_reached && (
+        <Alert color="yellow" variant="light" title={there.domain}>
+          {t("domainLost")}
+        </Alert>
+      )}
       <Visible page={page} />
+      <Where page={page} domains={domains} value={domain} error={wrong.domain_id} onChange={setDomain} />
       <Switch
         color="accent"
         checked={follows}
@@ -430,7 +462,7 @@ function WebSettings({ page, there }: { page: Page; there: PublicPage | undefine
         error={wrong.expires_at}
         onChange={setUntil}
       />
-      {put.error && !wrong.password && !wrong.expires_at && (
+      {put.error && !wrong.password && !wrong.expires_at && !wrong.domain_id && (
         <Alert color="red" variant="light">
           {wrong.page ?? errorMessage(put.error, tc)}
         </Alert>
@@ -459,6 +491,64 @@ function WebSettings({ page, there }: { page: Page; there: PublicPage | undefine
         </DisabledReason>
       </div>
     </form>
+  );
+}
+
+/** Where the page opens: on the domain of Bragnan, or on one an administrator keeps for a page. */
+function Where({
+  page,
+  domains,
+  value,
+  error,
+  onChange,
+}: {
+  page: Page;
+  domains: Schemas["PageDomain"][];
+  value: string;
+  error: string | undefined;
+  onChange: (id: string) => void;
+}) {
+  const t = useTranslations("pages.public");
+  const role = useMe().data?.role;
+  const openSettings = useUi((s) => s.openSettings);
+  if (domains.length === 0)
+    return (
+      <p className="m-0 text-xs text-muted">
+        {t("domainNone")}{" "}
+        {opens(role, "domains") && (
+          <Anchor component="button" type="button" size="xs" onClick={() => openSettings("domains")}>
+            {t("domainOpen")}
+          </Anchor>
+        )}
+      </p>
+    );
+  return (
+    <Select
+      label={t("domain")}
+      description={t("domainHint")}
+      allowDeselect={false}
+      value={value}
+      error={error}
+      onChange={(id) => id && onChange(id)}
+      data={[
+        {
+          value: ORDINARY,
+          label: t("ordinary"),
+          hint: t("ordinaryHint"),
+          icon: <IconRoute size={15} aria-hidden="true" />,
+        },
+        ...domains.map((d) => {
+          const other = d.taken && d.page_id !== page.id;
+          return {
+            value: d.id,
+            label: d.domain,
+            disabled: other,
+            icon: <IconWorldWww size={15} aria-hidden="true" />,
+            ...(other && { hint: t("domainTaken") }),
+          };
+        }),
+      ]}
+    />
   );
 }
 

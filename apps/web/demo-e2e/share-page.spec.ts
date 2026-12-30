@@ -25,7 +25,7 @@ test("somebody is invited, given another right, and taken off after a question",
   const right = shared.getByRole("combobox", { name: "What Nora Lind can do" });
   await right.click();
   await page.getByRole("option", { name: /^Change/ }).click();
-  await expect(right).toHaveValue("Change");
+  await expect(right).toContainText("Change");
   await shared.getByRole("button", { name: "Stop sharing with Nora Lind" }).click();
   await page.getByRole("button", { name: "Stop sharing", exact: true }).click();
   await expect(shared.getByText("Nora Lind")).toHaveCount(0);
@@ -35,7 +35,7 @@ test("what visitors would see is said before a page goes on the web", async ({ p
   const window = await share(page, "Lisbon");
   await window.getByText("On the web", { exact: true }).click();
   const seen = window.locator("section").filter({ hasText: "Visitors see" });
-  await expect(seen.getByRole("listitem").filter({ hasText: "Weather" })).toHaveCount(1);
+  await expect(seen.getByRole("listitem").filter({ hasText: "Lisbon" })).toHaveCount(1);
   const kept = window.locator("section").filter({ hasText: "Stays out" });
   await expect(kept.getByRole("listitem").first()).toBeVisible();
   // A page with a password is never listed.
@@ -48,6 +48,17 @@ test("what visitors would see is said before a page goes on the web", async ({ p
   const question = page.getByRole("dialog", { name: /off the web\?/ });
   await question.getByRole("button", { name: "Take off the web" }).click();
   await expect(window.getByRole("button", { name: "Put on the web" })).toBeVisible();
+});
+
+test("a page goes to a domain of its own, which nobody else can then take", async ({ page }) => {
+  const window = await share(page, "Lisbon");
+  await window.getByText("On the web", { exact: true }).click();
+  await window.getByRole("combobox", { name: "Address" }).click();
+  await page.getByRole("option", { name: /trip\.example\.org/ }).click();
+  await window.getByRole("button", { name: "Put on the web" }).click();
+  await expect(window.getByRole("link", { name: "See it as a visitor" })).toBeVisible();
+  await expect(window.getByRole("combobox", { name: "Address" })).toContainText("trip.example.org");
+  if (process.env.SKY_SHOTS) await page.screenshot({ path: `${process.env.SKY_SHOTS}/domain-chosen.png` });
 });
 
 test("a visitor sees the page without an account", async ({ page }) => {

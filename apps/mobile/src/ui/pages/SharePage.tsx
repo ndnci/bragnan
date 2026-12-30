@@ -6,6 +6,7 @@ import { forVisitors } from "@bragnan/client/pages";
 import type { Schemas } from "@bragnan/sdk";
 import {
   usePageShares,
+  usePageDomains,
   usePublicPages,
   usePublish,
   useSharePage,
@@ -172,10 +173,19 @@ function People({ page }: { page: Page }) {
 function OnTheWeb({ page, here }: { page: Page; here: boolean }) {
   const failure = useFailure();
   const pages = usePublicPages();
-  if (!pages.data)
+  const domains = usePageDomains();
+  if (!pages.data || domains.isPending)
     return pages.isError ? <Notice tone="danger">{failure(pages.error)}</Notice> : <SkeletonRows />;
   const there = pages.data.find((p) => p.page_id === page.id);
-  return <WebSettings key={there?.updated_at ?? "new"} page={page} here={here} there={there} />;
+  return (
+    <WebSettings
+      key={there?.updated_at ?? "new"}
+      page={page}
+      here={here}
+      there={there}
+      domains={domains.data ?? []}
+    />
+  );
 }
 
 /** The day of an instant on this phone, `YYYY-MM-DD`. */
@@ -184,7 +194,20 @@ function dayOf(iso: string): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-function WebSettings({ page, here, there }: { page: Page; here: boolean; there: PublicPage | undefined }) {
+/** The page has no domain of its own. */
+const ORDINARY = "ordinary";
+
+function WebSettings({
+  page,
+  here,
+  there,
+  domains,
+}: {
+  page: Page;
+  here: boolean;
+  there: PublicPage | undefined;
+  domains: Schemas["PageDomain"][];
+}) {
   const t = useTranslations("shared.pages.public");
   const tw = useTranslations("shared.pages.web");
   const tp = useTranslations("shared.pages");
@@ -199,6 +222,7 @@ function WebSettings({ page, here, there }: { page: Page; here: boolean; there: 
   const [password, setPassword] = useState("");
   const [listed, setListed] = useState(there?.listed ?? false);
   const [until, setUntil] = useState(lastDay);
+  const [domain, setDomain] = useState(there?.domain_id ?? ORDINARY);
   const { seen, kept } = forVisitors(page.tiles);
   const same =
     !!there &&
@@ -207,6 +231,7 @@ function WebSettings({ page, here, there }: { page: Page; here: boolean; there: 
     locked === there.locked &&
     listed === there.listed &&
     until === lastDay &&
+    domain === (there.domain_id ?? ORDINARY) &&
     !password;
   const why = !here
     ? t("off")
@@ -270,6 +295,31 @@ function WebSettings({ page, here, there }: { page: Page; here: boolean; there: 
           </>
         )}
       </View>
+      {there?.domain && !there.domain_reached && (
+        <Notice>
+          {there.domain}. {t("domainLost")}
+        </Notice>
+      )}
+      {domains.length > 0 ? (
+        <>
+          <Pick
+            label={t("domain")}
+            options={[
+              { value: ORDINARY, label: t("ordinary"), note: t("ordinaryHint") },
+              // One where another page is cannot be chosen: it is said rather than hidden.
+              ...domains.map((d) => {
+                const other = d.taken && d.page_id !== page.id;
+                return { value: d.id, label: d.domain, ...(other && { note: t("domainTaken"), disabled: true }) };
+              }),
+            ]}
+            chosen={[domain]}
+            onChange={([one]) => setDomain(one ?? ORDINARY)}
+          />
+          <Note>{t("domainHint")}</Note>
+        </>
+      ) : (
+        <Note>{t("domainNone")}</Note>
+      )}
       <Choice name={t("follows")} about={t("followsHint")} value={follows} onChange={setFollows} />
       <Choice name={tw("locked")} about={tw("lockedHint")} value={locked} onChange={setLocked} />
       {locked && (
@@ -328,6 +378,7 @@ function WebSettings({ page, here, there }: { page: Page; here: boolean; there: 
               password: locked && password ? password : null,
               // The whole of the last day.
               expires_at: until ? new Date(`${until}T23:59:00`).toISOString() : null,
+              domain_id: domain === ORDINARY ? null : domain,
             })
           }
         />

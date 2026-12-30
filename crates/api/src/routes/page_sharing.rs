@@ -15,7 +15,7 @@ use bragnan_notify::{
     Priority,
     text::{fill, texts},
 };
-use bragnan_pages::public::{self, FEATURE, Opened, Public, Put, Shown};
+use bragnan_pages::public::{self, FEATURE, Opened, PageDomain, Public, Put, Shown};
 use bragnan_pages::sharing::{self, ShareRequest, Shares};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -27,6 +27,7 @@ use crate::{
     auth::{Authed, ClientMeta, limit_key},
     error::{ApiResult, Problem},
     routes::{
+        domains::main_host,
         files::{audit, signed_picture},
         invitations::check_limit,
         pages::open as pages_open,
@@ -147,8 +148,15 @@ pub async fn leave(
 pub struct PublicPage {
     pub page_id: Uuid,
     pub name: String,
-    /// The address to give.
+    /// The address to give: its domain when it has one that leads here, or `address`.
     pub url: String,
+    /// The one on the main domain, which always opens it.
+    pub address: String,
+    /// The domain chosen for it.
+    pub domain_id: Option<Uuid>,
+    pub domain: Option<String>,
+    /// That domain leads to this server.
+    pub domain_reached: bool,
     /// Visitors see each change of the page, a minute later at most.
     pub follows: bool,
     /// It asks for a password.
@@ -169,8 +177,17 @@ pub struct PublicPage {
 }
 
 fn dto(state: &AppState, p: Public) -> PublicPage {
+    let address = format!("{}/page/{}", state.cfg.public_url.trim_end_matches('/'), p.slug);
+    let reached = p.reached && p.domain.as_deref() != Some(&*main_host(state));
     PublicPage {
-        url: format!("{}/page/{}", state.cfg.public_url.trim_end_matches('/'), p.slug),
+        url: match &p.domain {
+            Some(domain) if reached => format!("https://{domain}"),
+            _ => address.clone(),
+        },
+        address,
+        domain_id: p.domain_id,
+        domain: p.domain,
+        domain_reached: reached,
         page_id: p.page_id,
         name: p.name,
         follows: p.follows,
@@ -202,6 +219,24 @@ pub struct PutPublicPage {
     /// The moment it stops being there; without it, once it is taken off.
     #[serde(default, with = "time::serde::rfc3339::option")]
     pub expires_at: Option<OffsetDateTime>,
+    /// One of the domains kept for pages, which then opens this one; without it, only its address on the main domain does.
+    #[serde(default)]
+    pub domain_id: Option<Uuid>,
+}
+
+/// The domains an administrator keeps for pages: a page on the web can be at one of them.
+#[utoipa::path(get, operation_id = "listPageDomains", path = "/api/v1/me/page-domains", tag = "pages",
+    responses((status = 200, body = [PageDomain])))]
+pub async fn list_domains(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<Vec<PageDomain>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let mut all = public::domains(&mut tx).await?;
+    commit(tx).await?;
+    let main = main_host(&state);
+    all.retain(|d| d.domain != main);
+    Ok(Json(all))
 }
 
 /// Puts a page on the web, where anyone who has its address opens it without an account; or puts there what it is now. Its
@@ -231,6 +266,7 @@ pub async fn publish(
         password: req.password,
         listed: req.listed,
         expires_at: req.expires_at,
+        domain_id: req.domain_id,
     };
     let page = public::put(&state.db, ctx.scope(), id, how, &texts(&locale).views).await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
@@ -384,7 +420,7 @@ pub async fn head(
     }))
 }
 
-fn on(state: &AppState) -> bool {
+pub(super) fn on(state: &AppState) -> bool {
     state.cfg.features.has(FEATURE) && state.cfg.features.has(bragnan_pages::FEATURE)
 }
 

@@ -394,6 +394,7 @@ pub fn router(state: AppState) -> Router {
         .route("/admin/domains/{id}", delete(routes::domains::remove))
         .route("/admin/domains/{id}/check", post(routes::domains::check))
         .route("/admin/domains/{id}/mail", post(routes::domains::use_for_mail))
+        .route("/admin/domains/{id}/pages", put(routes::domains::for_pages))
         .route("/admin/domains/{id}/main", post(routes::domains::make_main))
         .route("/admin/domains/{id}/settled", post(routes::domains::settle))
         .route(
@@ -915,6 +916,7 @@ pub fn router(state: AppState) -> Router {
             axum::routing::put(routes::page_sharing::publish).delete(routes::page_sharing::unpublish),
         )
         .route("/me/public-pages", get(routes::page_sharing::list_public))
+        .route("/me/page-domains", get(routes::page_sharing::list_domains))
         .route("/shared/page", post(routes::page_sharing::visit))
         .route("/shared/page/{slug}", get(routes::page_sharing::head))
         .route("/tables", get(routes::tables::list).post(routes::tables::create))

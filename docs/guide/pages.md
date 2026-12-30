@@ -120,6 +120,7 @@ bragnan pages share "Move" Nora --change
 bragnan pages share "Move" Nora --stop
 bragnan pages web "Move" --password --until 2027-07-14
 bragnan pages web                               # those on the web
+bragnan pages web "Move" --domain trip.example.org  # at a domain kept for pages
 bragnan pages web "Move" --stop
 ```
 
@@ -154,6 +155,8 @@ You choose:
 - **Ask for a password**: give it to your visitors with the address.
 - **Last day on the web**: the address opens nothing after it. Without a day, the page stays.
 - **Let search engines list it**: off, they are told not to.
+- **Address**: the page opens on the domain of Bragnan, or on a domain of its own, such as `trip.example.org`, when an administrator
+  [keeps one for a page](../operations/domains.md#a-domain-for-one-page). One page for each domain; one that another page has is shown as taken.
 
 Take it off at any time, in the same window or in **My Bragnan → Devices**, where all your pages on the web are listed. Its address then opens nothing.
 

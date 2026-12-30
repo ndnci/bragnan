@@ -49,6 +49,24 @@ pub struct Public {
     pub outdated: bool,
     pub created_at: OffsetDateTime,
     pub updated_at: OffsetDateTime,
+    /// The domain that opens it, when its owner chose one.
+    pub domain_id: Option<Uuid>,
+    pub domain: Option<String>,
+    /// That domain still leads to this server.
+    pub reached: bool,
+}
+
+/// A domain of the instance kept for pages.
+#[derive(Debug, Clone, Serialize, sqlx::FromRow, ToSchema)]
+pub struct PageDomain {
+    pub id: Uuid,
+    pub domain: String,
+    /// It leads to this server.
+    pub reached: bool,
+    /// The page of the caller that is there.
+    pub page_id: Option<Uuid>,
+    /// A page is there, the caller's or somebody else's: a domain opens one.
+    pub taken: bool,
 }
 
 /// How a page is put on the web.
@@ -60,6 +78,8 @@ pub struct Put {
     pub password: Option<String>,
     pub listed: bool,
     pub expires_at: Option<OffsetDateTime>,
+    /// A domain kept for pages that opens this one.
+    pub domain_id: Option<Uuid>,
 }
 
 /// A widget as visitors see it.
@@ -318,7 +338,10 @@ async fn copy(tx: &mut Tx, page: &Page, words: &Words, locale: &str) -> Result<S
 
 const COLUMNS: &str =
     "w.page_id, w.slug, p.name, w.follows, w.password_hash IS NOT NULL AS locked, w.listed, w.expires_at,
-    w.opened, NOT w.follows AND p.updated_at > w.copied_at AS outdated, w.created_at, w.updated_at";
+    w.opened, NOT w.follows AND p.updated_at > w.copied_at AS outdated, w.created_at, w.updated_at,
+    w.domain_id, d.domain, coalesce(d.reached, false) AS reached";
+const FROM: &str =
+    "public_pages w JOIN pages p ON p.id = w.page_id LEFT JOIN app_page_domains() d ON d.id = w.domain_id";
 
 /// Puts a page on the web, or what it is now in the place of what it was. Its address stays the same.
 pub async fn put(db: &Db, scope: Scope, page: Uuid, how: Put, words: &Words) -> Result<Public, Error> {
@@ -334,6 +357,16 @@ pub async fn put(db: &Db, scope: Scope, page: Uuid, how: Put, words: &Words) -> 
     }
     let mut tx = db.scoped(scope).await?;
     owned(&mut tx, page).await?;
+    if let Some(wanted) = how.domain_id {
+        let known = domains(&mut tx).await?;
+        match known.iter().find(|d| d.id == wanted) {
+            None => return Err(Error::field("domain_id", "invalid")),
+            Some(d) if d.taken && d.page_id != Some(page) => {
+                return Err(Error::field("domain_id", "domain_taken"));
+            }
+            Some(_) => {}
+        }
+    }
     let before: Option<Option<String>> =
         sqlx::query_scalar("SELECT password_hash FROM public_pages WHERE page_id = $1")
             .bind(page)
@@ -364,11 +397,13 @@ pub async fn put(db: &Db, scope: Scope, page: Uuid, how: Put, words: &Words) -> 
         ));
     }
     sqlx::query(
-        "INSERT INTO public_pages (page_id, tenant_id, user_id, slug, locale, shown, follows, password_hash, expires_at, listed)
-         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8)
+        "INSERT INTO public_pages (page_id, tenant_id, user_id, slug, locale, shown, follows, password_hash, expires_at, listed,
+                                   domain_id)
+         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8, $9)
          ON CONFLICT (page_id) DO UPDATE
             SET locale = EXCLUDED.locale, shown = EXCLUDED.shown, follows = EXCLUDED.follows,
                 password_hash = EXCLUDED.password_hash, expires_at = EXCLUDED.expires_at, listed = EXCLUDED.listed,
+                domain_id = EXCLUDED.domain_id,
                 copied_at = now(), updated_at = now()",
     )
     .bind(page)
@@ -379,9 +414,14 @@ pub async fn put(db: &Db, scope: Scope, page: Uuid, how: Put, words: &Words) -> 
     .bind(hash)
     .bind(how.expires_at)
     .bind(how.listed)
+    .bind(how.domain_id)
     .execute(&mut *tx)
     .await
-    .map_err(db_err)?;
+    .map_err(|e| match e.as_database_error() {
+        // Another page went there meanwhile.
+        Some(d) if d.constraint() == Some("public_pages_domain_id_key") => Error::field("domain_id", "domain_taken"),
+        _ => db_err(e),
+    })?;
     let public = one(&mut tx, page).await?.ok_or_else(Error::not_found)?;
     tx.commit().await.map_err(db_err)?;
     Ok(public)
@@ -400,7 +440,7 @@ fn refused(code: &'static str, message: &'static str) -> Error {
 /// One page of the caller, when it is on the web.
 pub async fn one(tx: &mut Tx, page: Uuid) -> Result<Option<Public>, Error> {
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT {COLUMNS} FROM public_pages w JOIN pages p ON p.id = w.page_id WHERE w.page_id = $1"
+        "SELECT {COLUMNS} FROM {FROM} WHERE w.page_id = $1"
     )))
     .bind(page)
     .fetch_optional(&mut **tx)
@@ -419,11 +459,19 @@ pub async fn seen_by_others(tx: &mut Tx, page: &Page) -> Result<bool, Error> {
 /// The pages of the caller on the web, the latest first.
 pub async fn list(tx: &mut Tx) -> Result<Vec<Public>, Error> {
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT {COLUMNS} FROM public_pages w JOIN pages p ON p.id = w.page_id ORDER BY w.created_at DESC"
+        "SELECT {COLUMNS} FROM {FROM} ORDER BY w.created_at DESC"
     )))
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)
+}
+
+/// The domains of the instance kept for pages, by name.
+pub async fn domains(tx: &mut Tx) -> Result<Vec<PageDomain>, Error> {
+    sqlx::query_as("SELECT id, domain, reached, page_id, taken FROM app_page_domains() ORDER BY domain")
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)
 }
 
 /// Takes a page off the web: its address opens nothing any more, and the copy is gone.
@@ -473,6 +521,24 @@ pub async fn find(db: &Db, slug: &str) -> Result<Found, Error> {
     .await
     .map_err(db_err)?
     .ok_or_else(Error::not_found)
+}
+
+/// What the address of the page a domain opens ends with, for as long as anyone may open that page.
+pub async fn at_domain(db: &Db, domain: &str) -> Result<Option<String>, Error> {
+    let slug: Option<String> = sqlx::query_scalar(
+        "SELECT w.slug FROM public_pages w JOIN instance_domains d ON d.id = w.domain_id
+         WHERE d.domain = $1 AND d.for_pages",
+    )
+    .bind(domain)
+    .fetch_optional(db.system())
+    .await
+    .map_err(db_err)?;
+    let Some(slug) = slug else { return Ok(None) };
+    match find(db, &slug).await {
+        Ok(_) => Ok(Some(slug)),
+        Err(e) if e.kind == ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(e),
+    }
 }
 
 impl Found {

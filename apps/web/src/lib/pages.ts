@@ -22,6 +22,7 @@ export const pageKeys = {
   one: (id: string) => ["pages", "one", id] as const,
   shares: (id: string) => ["pages", "shares", id] as const,
   public: ["pages", "public"] as const,
+  domains: ["pages", "domains"] as const,
 };
 
 /** The caller may add, move and change what is on it. */
@@ -170,6 +171,14 @@ export function usePublicPages(enabled = true) {
     enabled,
     refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/me/public-pages")),
+  });
+}
+
+/** The domains of this instance a page can be at (ADR-0270). */
+export function usePageDomains() {
+  return useQuery({
+    queryKey: pageKeys.domains,
+    queryFn: () => unwrap(api.GET("/api/v1/me/page-domains")),
   });
 }
 

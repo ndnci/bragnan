@@ -79,7 +79,7 @@ describe("the pages of the demo", () => {
 
   it("shares one, and puts it on the web", async () => {
     const api = make();
-    const [, house] = await said<Page[]>(api, "GET", "");
+    const [, house, lisbon] = await said<Page[]>(api, "GET", "");
     interface Shares {
       shares: { id: string; name: string; can_change: boolean }[];
       candidates: { user_id: string | null; workspace_id: string | null; name: string }[];
@@ -97,6 +97,19 @@ describe("the pages of the demo", () => {
     await said(api, "PUT", `/${house!.id}/public`, { follows: true, locked: false, listed: false });
     const mine = await api.handle("GET", new URL("http://demo.test/api/v1/me/public-pages"), null).json();
     expect(mine).toMatchObject([{ page_id: house!.id, follows: true }]);
+
+    // A domain opens one page: the second one is refused.
+    const domains = async () =>
+      (await api.handle("GET", new URL("http://demo.test/api/v1/me/page-domains"), null).json()) as {
+        id: string;
+        taken: boolean;
+        page_id: string | null;
+      }[];
+    const [kept] = await domains();
+    expect(kept).toMatchObject({ taken: false, page_id: null });
+    await said(api, "PUT", `/${house!.id}/public`, { domain_id: kept!.id });
+    expect(await domains()).toMatchObject([{ taken: true, page_id: house!.id }]);
+    expect(send(api, "PUT", `/${lisbon!.id}/public`, { domain_id: kept!.id }).status).toBe(422);
     expect(send(api, "DELETE", `/${house!.id}/public`).status).toBe(204);
   });
 

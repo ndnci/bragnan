@@ -527,6 +527,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/domains/{id}/pages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Lets the people of the instance put one page on the web at a verified domain, or stops. */
+        put: operations["keepInstanceDomainForPages"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/domains/{id}/platform": {
         parameters: {
             query?: never;
@@ -4425,7 +4442,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Answers 200 for a verified domain of the instance other than the main one, 404 for any other name. Caddy asks before it gets a certificate (on-demand TLS); the web app before it redirects. Says nothing else, and is rate limited. */
+        /** @description Answers 200 for a verified domain of the instance other than the main one, 404 for any other name. Caddy asks before it gets a certificate (on-demand TLS); the web app before it redirects. Says nothing else but the page the domain opens, if there is one, and is rate limited. */
         get: operations["isInstanceDomainAllowed"];
         put?: never;
         post?: never;
@@ -6790,6 +6807,23 @@ export interface paths {
         post?: never;
         /** Deletes it. Where it was chosen, the arrangement of the instance comes back. */
         delete: operations["deleteLayout"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/page-domains": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The domains an administrator keeps for pages: a page on the web can be at one of them. */
+        get: operations["listPageDomains"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -13137,6 +13171,11 @@ export interface components {
         AllowedDomain: {
             /** @description The main address: `BRAGNAN_PUBLIC_URL`. */
             main: string;
+            /**
+             * @description The page on the web this domain opens at its root (what its address ends with); everything else there still
+             *     redirects.
+             */
+            page?: string | null;
         };
         AnswerButtonPressed: {
             api?: components["schemas"]["LiveApi"] | null;
@@ -16452,6 +16491,10 @@ export interface components {
          * @enum {string}
          */
         DomainChangeBy: "itself" | "administrator" | "people";
+        DomainForPages: {
+            /** @description Whether people can put a page there. Off, the page that was there keeps its other address. */
+            on: boolean;
+        };
         /** @description A record to create at the domain's DNS host. */
         DomainRecord: {
             name: string;
@@ -18059,6 +18102,10 @@ export interface components {
             created_at: string;
             /** @description Lower-case, internationalized names in punycode. */
             domain: string;
+            /** @description People can put a page on the web there (ADR-0270). */
+            for_pages: boolean;
+            /** @description A page is there: the domain opens it instead of sending visitors to the main one. */
+            has_page: boolean;
             /** Format: uuid */
             id: string;
             /** @description Why the last check failed: a code of [`Problem`], or `main_unresolved`. */
@@ -20925,6 +20972,21 @@ export interface components {
             /** @description Those that come with Bragnan, then those that came in a file. */
             packs: components["schemas"]["PackView"][];
         };
+        /** @description A domain of the instance kept for pages. */
+        PageDomain: {
+            domain: string;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uuid
+             * @description The page of the caller that is there.
+             */
+            page_id?: string | null;
+            /** @description It leads to this server. */
+            reached: boolean;
+            /** @description A page is there, the caller's or somebody else's: a domain opens one. */
+            taken: boolean;
+        };
         PagePlacesRequest: {
             /** @description Every tile of the page, none covering another. */
             places: components["schemas"]["PageTilePlace"][];
@@ -21800,8 +21862,18 @@ export interface components {
         };
         /** @description A page on the web, for the person who put it there. */
         PublicPage: {
+            /** @description The one on the main domain, which always opens it. */
+            address: string;
             /** Format: date-time */
             created_at: string;
+            domain?: string | null;
+            /**
+             * Format: uuid
+             * @description The domain chosen for it.
+             */
+            domain_id?: string | null;
+            /** @description That domain leads to this server. */
+            domain_reached: boolean;
             /**
              * Format: date-time
              * @description Without it, until it is taken off.
@@ -21825,7 +21897,7 @@ export interface components {
             page_id: string;
             /** Format: date-time */
             updated_at: string;
-            /** @description The address to give. */
+            /** @description The address to give: its domain when it has one that leads here, or `address`. */
             url: string;
         };
         /** @description What may be said of a page before it is opened. */
@@ -21965,6 +22037,11 @@ export interface components {
             password?: string | null;
         };
         PutPublicPage: {
+            /**
+             * Format: uuid
+             * @description One of the domains kept for pages, which then opens this one; without it, only its address on the main domain does.
+             */
+            domain_id?: string | null;
             /**
              * Format: date-time
              * @description The moment it stops being there; without it, once it is taken off.
@@ -27676,6 +27753,55 @@ export interface operations {
                 };
             };
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    keepInstanceDomainForPages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DomainForPages"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceDomain"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -43919,6 +44045,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPageDomains: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageDomain"][];
                 };
             };
         };

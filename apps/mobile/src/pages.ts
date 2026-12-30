@@ -116,6 +116,16 @@ export function usePublicPages() {
   });
 }
 
+/** The domains of this instance a page can be at. */
+export function usePageDomains() {
+  const api = useApi();
+  const { instance } = useApp();
+  return useQuery({
+    queryKey: ["pages", instance?.id, "domains"],
+    queryFn: () => unwrap(api.GET("/api/v1/me/page-domains")),
+  });
+}
+
 /** What changes who sees a page: every page is read again after it. */
 function useSharing<T>(change: (api: ReturnType<typeof useApi>, given: T) => Promise<unknown>) {
   const api = useApi();

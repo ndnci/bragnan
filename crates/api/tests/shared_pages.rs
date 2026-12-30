@@ -8,7 +8,7 @@ use std::sync::Arc;
 use axum::{Router, body::Body};
 use bragnan_api::{AppState, router};
 use bragnan_core::config::Config;
-use bragnan_db::testing::fresh_db;
+use bragnan_db::{Db, sqlx, testing::fresh_db};
 use bragnan_identity::bootstrap::{self, BootstrapState};
 use bragnan_vault::{Envelope, Keyring};
 use http::{HeaderMap, Request, StatusCode, header};
@@ -73,7 +73,7 @@ async fn send(app: &Router, w: &Who, method: &str, uri: &str, body: Value) -> (S
 }
 
 /// Ada, who set the instance up, Bob, whom she invited, and the space they share.
-async fn instance(on: bool) -> (Router, Who, Who, String) {
+async fn instance_and_db(on: bool) -> (Router, Who, Who, String, Db) {
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-shared-pages-{}", uuid::Uuid::now_v7()));
     let cfg = Config::from_lookup(move |k| match k {
@@ -113,7 +113,12 @@ async fn instance(on: bool) -> (Router, Who, Who, String) {
                          "password": "another long passphrase", "locale": "en", "timezone": "UTC" });
     let (_, h, _) = call(&app, public("/api/v1/invitations/accept", accept)).await;
     let home = home["id"].as_str().unwrap().to_owned();
-    (app, ada, Who::from(&h), home)
+    (app, ada, Who::from(&h), home, db)
+}
+
+async fn instance(on: bool) -> (Router, Who, Who, String) {
+    let (app, ada, bob, home, _) = instance_and_db(on).await;
+    (app, ada, bob, home)
 }
 
 const PAGES: &str = "/api/v1/pages";
@@ -365,5 +370,144 @@ async fn nothing_goes_on_the_web_while_it_is_off() {
         json!({ "workspace_id": home }),
     )
     .await;
+    assert_eq!(s, StatusCode::OK);
+}
+
+/// What the web app and Caddy are told of a domain.
+async fn at(app: &Router, domain: &str) -> (StatusCode, Value) {
+    let asked = Request::get(format!("/api/v1/domains/allowed?domain={domain}"))
+        .body(Body::empty())
+        .unwrap();
+    let (s, _, v) = call(app, asked).await;
+    (s, v)
+}
+
+#[tokio::test]
+async fn a_domain_kept_for_pages_opens_one_and_lets_go_of_it() {
+    let (app, ada, bob, home, db) = instance_and_db(true).await;
+    let mut ids = Vec::new();
+    for name in ["trip.example.test", "old.example.test"] {
+        let (s, v) = send(
+            &app,
+            &ada,
+            "POST",
+            "/api/v1/admin/domains",
+            json!({ "domain": name }),
+        )
+        .await;
+        assert_eq!(s, StatusCode::CREATED, "{v}");
+        ids.push(v["id"].as_str().unwrap().to_owned());
+    }
+    let (trip_id, old_id) = (ids[0].clone(), ids[1].clone());
+    let keep = format!("/api/v1/admin/domains/{trip_id}/pages");
+
+    // Its records first, and an administrator only.
+    let (s, v) = send(&app, &ada, "PUT", &keep, json!({ "on": true })).await;
+    assert_eq!(
+        (s, &v["fields"][0]["code"]),
+        (StatusCode::CONFLICT, &json!("not_verified")),
+        "{v}"
+    );
+    sqlx::query("UPDATE instance_domains SET status = 'verified', verified_at = now()")
+        .execute(db.system())
+        .await
+        .unwrap();
+    let (s, _) = send(&app, &bob, "PUT", &keep, json!({ "on": true })).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (s, v) = send(&app, &ada, "PUT", &keep, json!({ "on": true })).await;
+    assert_eq!(
+        (s, &v["for_pages"], &v["has_page"]),
+        (StatusCode::OK, &json!(true), &json!(false)),
+        "{v}"
+    );
+
+    // Nothing is there yet: it goes to the main domain, as the other one does.
+    let (s, v) = at(&app, "trip.example.test").await;
+    assert_eq!((s, &v["page"]), (StatusCode::OK, &Value::Null), "{v}");
+
+    // Everybody sees the one kept, and only that one can be chosen.
+    let (_, all) = send(&app, &bob, "GET", "/api/v1/me/page-domains", Value::Null).await;
+    assert_eq!(
+        all,
+        json!([{ "id": trip_id, "domain": "trip.example.test", "reached": true, "page_id": null, "taken": false }])
+    );
+    let (page, _) = trip(&app, &ada, &home).await;
+    let public = format!("{page}/public");
+    let (s, v) = send(&app, &ada, "PUT", &public, json!({ "domain_id": old_id })).await;
+    assert_eq!(
+        (s, &v["fields"][0]["code"]),
+        (StatusCode::UNPROCESSABLE_ENTITY, &json!("invalid")),
+        "{v}"
+    );
+    let (s, put) = send(&app, &ada, "PUT", &public, json!({ "domain_id": trip_id })).await;
+    assert_eq!(s, StatusCode::OK, "{put}");
+    assert_eq!(put["url"], "https://trip.example.test");
+    let slug = put["address"]
+        .as_str()
+        .unwrap()
+        .rsplit('/')
+        .next()
+        .unwrap()
+        .to_owned();
+    assert_eq!(at(&app, "trip.example.test").await.1["page"], slug);
+    assert_eq!(at(&app, "old.example.test").await.1["page"], Value::Null);
+
+    // One page for each: somebody else is told that one is there, and not whose.
+    let (_, all) = send(&app, &bob, "GET", "/api/v1/me/page-domains", Value::Null).await;
+    assert_eq!(
+        (&all[0]["taken"], &all[0]["page_id"]),
+        (&json!(true), &Value::Null),
+        "{all}"
+    );
+    let (_, theirs) = send(&app, &bob, "POST", PAGES, json!({ "name": "Mine" })).await;
+    let theirs = format!("{PAGES}/{}", theirs["id"].as_str().unwrap());
+    let note = json!({ "kind": "note", "config": { "text": "From Bob" } });
+    send(&app, &bob, "POST", &format!("{theirs}/tiles"), note).await;
+    let (s, v) = send(
+        &app,
+        &bob,
+        "PUT",
+        &format!("{theirs}/public"),
+        json!({ "domain_id": trip_id }),
+    )
+    .await;
+    assert_eq!(
+        (s, &v["fields"][0]["code"]),
+        (StatusCode::UNPROCESSABLE_ENTITY, &json!("domain_taken")),
+        "{v}"
+    );
+
+    // A page whose day has passed is not opened by its domain either.
+    sqlx::query("UPDATE public_pages SET expires_at = now() - interval '1 minute'")
+        .execute(db.system())
+        .await
+        .unwrap();
+    assert_eq!(at(&app, "trip.example.test").await.1["page"], Value::Null);
+    let (s, _) = send(&app, &ada, "PUT", &public, json!({ "domain_id": trip_id })).await;
+    assert_eq!(s, StatusCode::OK);
+
+    // A domain that no longer leads here: the address on the main one is given.
+    sqlx::query("UPDATE instance_domains SET status = 'failing' WHERE domain = 'trip.example.test'")
+        .execute(db.system())
+        .await
+        .unwrap();
+    let (_, mine) = send(&app, &ada, "GET", "/api/v1/me/public-pages", Value::Null).await;
+    assert_eq!(
+        (&mine[0]["url"], &mine[0]["domain_reached"]),
+        (&put["address"], &json!(false)),
+        "{mine}"
+    );
+    assert_eq!(at(&app, "trip.example.test").await.0, StatusCode::NOT_FOUND);
+
+    // No longer kept: the page stays at its other address.
+    let (s, v) = send(&app, &ada, "PUT", &keep, json!({ "on": false })).await;
+    assert_eq!((s, &v["has_page"]), (StatusCode::OK, &json!(false)), "{v}");
+    let (_, mine) = send(&app, &ada, "GET", "/api/v1/me/public-pages", Value::Null).await;
+    assert_eq!(
+        (&mine[0]["domain"], &mine[0]["url"]),
+        (&Value::Null, &put["address"]),
+        "{mine}"
+    );
+    let (s, _) = visit(&app, json!({ "slug": slug })).await;
     assert_eq!(s, StatusCode::OK);
 }
