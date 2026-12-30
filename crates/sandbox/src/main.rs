@@ -124,11 +124,7 @@ fn token() -> Result<Zeroizing<String>, String> {
 /// The controller's own container, when it runs in one of this engine: the ID in the path the
 /// engine mounts `/etc/hostname` from, confirmed by the engine.
 async fn own_container(docker: &Docker) -> Option<String> {
-    let mounts = std::fs::read_to_string("/proc/self/mountinfo").ok()?;
-    let id = mounts.split("/containers/").skip(1).find_map(|rest| {
-        let id: String = rest.chars().take_while(char::is_ascii_hexdigit).collect();
-        (id.len() == 64).then_some(id)
-    })?;
+    let id = bragnan_core::own_container::id()?;
     let v = docker.inspect(&id).await.ok()?;
     (v["Id"].as_str() == Some(id.as_str())).then_some(id)
 }
@@ -178,6 +174,12 @@ const NO_GVISOR: &str = "gVisor (runsc) is required and the container engine has
                          Install it (`install.sh install --sandbox` does, or see \
                          docs/operations/sandbox.md), or set BRAGNAN_SANDBOX_RUNTIME=runc to accept \
                          standard containers, which share the host's kernel.";
+
+const PODMAN_NO_GVISOR: &str = "gVisor (runsc) is required, and Podman gives all the containers of a service the runtime \
+                                that service was started with, which is another one here. Bragnan needs a Podman service \
+                                of its own, started with `podman --runtime runsc system service` (`install.sh install \
+                                --sandbox` makes it, or see docs/operations/sandbox.md), or set \
+                                BRAGNAN_SANDBOX_RUNTIME=runc to accept standard containers, which share the host's kernel.";
 
 /// The group of the engine's socket, when this process is not in it: what `BRAGNAN_DOCKER_GID`
 /// must be (it varies from one server to another).
@@ -241,7 +243,8 @@ async fn start() -> Result<(), String> {
     let runtime = match var("BRAGNAN_SANDBOX_RUNTIME").as_deref().unwrap_or("runsc") {
         "runsc" => {
             if !has_gvisor {
-                tracing::error!("{NO_GVISOR}");
+                let podman = docker.is_podman().await.unwrap_or_default();
+                tracing::error!("{}", if podman { PODMAN_NO_GVISOR } else { NO_GVISOR });
             }
             Some("runsc".to_owned())
         }

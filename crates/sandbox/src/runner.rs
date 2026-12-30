@@ -382,6 +382,10 @@ const NO_INPUT: i64 = 71;
 /// A container whose first process was killed (128 + SIGKILL).
 const KILLED: i64 = 137;
 
+/// How gVisor itself ends when a program takes every process its container may have: its own threads
+/// count among them. It says nothing on the container's output.
+const GVISOR_GONE: i64 = 2;
+
 /// Runs a request to the end. The container is removed whatever happens.
 pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunResult, RunError> {
     match attempt(docker, s, req).await? {
@@ -469,7 +473,9 @@ async fn attempt(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<Atte
     let (demux, finished, status) = outcome?;
     let duration_ms = started.elapsed().as_millis() as u64;
 
-    if let Some((outcome, exit_code)) = cut_short(finished, demux.stdout.is_empty(), status) {
+    if let Some((outcome, exit_code)) =
+        cut_short(finished, demux.stdout.is_empty(), demux.stderr.is_empty(), status)
+    {
         return Ok(Attempt::Ran(Box::new(RunResult {
             outcome,
             exit_code,
@@ -518,11 +524,18 @@ async fn attempt(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<Atte
 
 /// How a run ended when its launcher could not say it: past the time limit, or killed with its
 /// program. Out of memory, the system picks what to kill in the container, and that is sometimes
-/// the launcher: the person is told the program was killed, not that the sandbox is broken.
-fn cut_short(finished: bool, silent: bool, status: Option<i64>) -> Option<(Outcome, Option<i32>)> {
+/// the launcher: the person is told the program was killed, not that the sandbox is broken. The
+/// launcher never ends without a word on either output, so gVisor's own end is told from its errors.
+fn cut_short(
+    finished: bool,
+    no_results: bool,
+    no_words: bool,
+    status: Option<i64>,
+) -> Option<(Outcome, Option<i32>)> {
     match status {
         _ if !finished => Some((Outcome::TimedOut, None)),
-        Some(KILLED) if silent => Some((Outcome::Killed, Some(137))),
+        Some(KILLED) if no_results => Some((Outcome::Killed, Some(137))),
+        Some(GVISOR_GONE) if no_results && no_words => Some((Outcome::Killed, None)),
         _ => None,
     }
 }
@@ -538,6 +551,24 @@ pub(crate) fn refused(what: &'static str) -> impl Fn(DockerError) -> RunError {
         tracing::error!(error = %e, "{what}");
         RunError::Failed
     }
+}
+
+/// Listens on an address of a run's network. When the controller is not a container of that network, the
+/// address is the host's own, which Podman gives it only once the first container is there: `early`
+/// listens before that.
+fn listen(ip: IpAddr, early: bool) -> std::io::Result<TcpListener> {
+    let socket = match ip {
+        IpAddr::V4(_) => tokio::net::TcpSocket::new_v4()?,
+        IpAddr::V6(_) => tokio::net::TcpSocket::new_v6()?,
+    };
+    #[cfg(target_os = "linux")]
+    if early && ip.is_ipv4() {
+        rustix::net::sockopt::set_ip_freebind(&socket, true)?;
+    }
+    #[cfg(not(target_os = "linux"))]
+    let _ = early;
+    socket.bind((ip, 0).into())?;
+    socket.listen(1024)
 }
 
 /// Creates the run's internal network and starts its egress proxy on an address of that network
@@ -593,7 +624,7 @@ pub(crate) async fn open_network(
             tracing::error!("sandbox network: no address for the proxy");
             RunError::Failed
         })?;
-        TcpListener::bind((ip, 0)).await.map_err(|e| {
+        listen(ip, joined.is_none()).map_err(|e| {
             tracing::error!(error = %e, "sandbox network: the proxy cannot listen");
             RunError::Failed
         })
@@ -754,15 +785,24 @@ mod tests {
     #[test]
     fn a_launcher_killed_with_its_program_is_not_a_broken_sandbox() {
         assert_eq!(
-            cut_short(true, true, Some(137)),
+            cut_short(true, true, false, Some(137)),
             Some((Outcome::Killed, Some(137)))
         );
         // It wrote its results first: they say how the program ended.
-        assert_eq!(cut_short(true, false, Some(137)), None);
-        assert_eq!(cut_short(false, true, None), Some((Outcome::TimedOut, None)));
+        assert_eq!(cut_short(true, false, true, Some(137)), None);
+        // gVisor without a process left for itself, and a launcher that failed and said so.
+        assert_eq!(
+            cut_short(true, true, true, Some(2)),
+            Some((Outcome::Killed, None))
+        );
+        assert_eq!(cut_short(true, true, false, Some(2)), None);
+        assert_eq!(
+            cut_short(false, true, true, None),
+            Some((Outcome::TimedOut, None))
+        );
         // Nothing written for another reason: the runtime failed.
-        assert_eq!(cut_short(true, true, Some(1)), None);
-        assert_eq!(cut_short(true, true, Some(NO_INPUT)), None);
+        assert_eq!(cut_short(true, true, true, Some(1)), None);
+        assert_eq!(cut_short(true, true, true, Some(NO_INPUT)), None);
     }
 
     #[test]

@@ -65,7 +65,9 @@ async fn a_workshop_keeps_its_home_and_nothing_else() {
     assert_ne!(out["exit_code"], 0);
     let err = out["stderr"].as_str().unwrap();
     assert!(
-        err.contains("Read-only file system") && err.contains("OSError"),
+        // gVisor looks at who asks before it looks at the disk.
+        (err.contains("Read-only file system") || err.contains("Permission denied"))
+            && err.contains("OSError"),
         "{err}"
     );
 
@@ -209,7 +211,8 @@ async fn a_workshop_that_takes_the_space_of_the_server_gives_it_back() {
     c.delete_workshop(id).await.unwrap();
 }
 
-/// The free space where the engine keeps its volumes, as a container sees it.
+/// The free space where the engine keeps its volumes, as a container sees it in one: its own root has no limit
+/// under gVisor.
 fn free_bytes() -> u64 {
     let image = bragnan_sandbox::testing::image();
     let out = std::process::Command::new("docker")
@@ -218,11 +221,13 @@ fn free_bytes() -> u64 {
             "--rm",
             "--network",
             "none",
+            "-v",
+            "/volume",
             "--entrypoint",
             "df",
             &image,
             "-Pk",
-            "/",
+            "/volume",
         ])
         .output()
         .unwrap();

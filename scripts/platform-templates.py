@@ -191,7 +191,7 @@ SERVICES = [
             "environment": ["BRAGNAN_TUNNELS_TOKEN={token:tunnels}"],
             "volumes": ["bragnan-tunnels:/var/lib/bragnan-tunnels"],
             **LOCKED,
-            "tmpfs": ["/tmp", "/run/bragnan-tunnels:uid=10001,gid=10001,mode=0700"],
+            "tmpfs": ["/tmp", "/run/bragnan-tunnels:mode=1777"],
             "mem_limit": "512m",
             "pids_limit": 512,
         },
