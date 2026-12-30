@@ -475,6 +475,8 @@
       },
       "left": {
         "credit": "Credit left",
+        "passCounts": "A Token Pass is counted in credits of its own, not in money: the same credit covers far more with some models than with others.",
+        "passPage": "What it covers with each model",
         "span": {
           "five_hours": "Five-hour window",
           "day": "Today",

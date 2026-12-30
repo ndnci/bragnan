@@ -475,6 +475,8 @@
       },
       "left": {
         "credit": "Resterend tegoed",
+        "passCounts": "Een Token Pass wordt geteld in eigen credits, niet in geld: dezelfde credit dekt bij sommige modellen veel meer dan bij andere.",
+        "passPage": "Wat het dekt bij elk model",
         "span": {
           "five_hours": "Venster van vijf uur",
           "day": "Vandaag",

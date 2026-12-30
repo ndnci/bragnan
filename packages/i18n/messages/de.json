@@ -475,6 +475,8 @@
       },
       "left": {
         "credit": "Verbleibendes Guthaben",
+        "passCounts": "Ein Token Pass wird in eigenen Credits gezählt, nicht in Geld: Derselbe Credit deckt bei manchen Modellen weit mehr ab als bei anderen.",
+        "passPage": "Was er bei jedem Modell abdeckt",
         "span": {
           "five_hours": "Fünf-Stunden-Fenster",
           "day": "Heute",

@@ -19,6 +19,10 @@ asked for a second key with more rights to see a number.
 **Nothing is shown rather than something wrong.** A service that refuses, does not answer or answers in another shape leaves the card as it was, without an error. A key
 without a cap has no bar: there is no total to compare with.
 
+**A plan counted in credits of its own is a part used, never an amount** (2026-12-30). A Token Pass of 5 dollars answers `remaining: 3.40`, which people read as
+3.40 dollars left; with DeepSeek V4.1 Flash it is ten times that at the list price. The table of what it covers with each model is on a page of the service only, and changes: the
+card links to it instead of copying it.
+
 **It is asked when the card is seen**, and a minute later at the earliest for everybody, a refusal included. Nothing asks in the background, and nothing decides from it:
 what is empty is still tried, and the relay still answers to the refusal of the service itself.
 

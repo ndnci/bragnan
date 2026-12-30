@@ -475,6 +475,8 @@
       },
       "left": {
         "credit": "Kredit tilbage",
+        "passCounts": "En Token Pass tælles i egne kreditter, ikke i penge: den samme kredit dækker langt mere med nogle modeller end med andre.",
+        "passPage": "Hvad den dækker med hver model",
         "span": {
           "five_hours": "Femtimersvindue",
           "day": "I dag",
