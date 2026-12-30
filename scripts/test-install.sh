@@ -325,6 +325,9 @@ broken="$(find "$dir/backups" -name "bragnan-*.tar" | sort | tail -n 1)"
 psql "DELETE FROM _sqlx_migrations WHERE version = 99990101000001"
 psql "UPDATE users SET display_name = 'Before'"
 check "the restore fails" bash -c "! '$dir/install.sh' restore '$broken' --yes >'$log' 2>&1"
+if [ "${ENGINE:-docker}" = podman ]; then
+  check "nothing was started again without end" test "$(docker ps -aq --filter "name=$project" | xargs docker inspect --format '{{.RestartCount}}' | sort -n | tail -n 1)" -le 50
+fi
 check "and says that everything is as before" grep -q "your data is back as it was before" "$log"
 check "the data of before is back" test "$(psql "SELECT display_name FROM users")" = Before
 check "Bragnan answers again" curl -fsS -o /dev/null "$url/login"

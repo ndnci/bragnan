@@ -26,6 +26,7 @@ It installs what is missing after asking: Podman, Docker Compose (a program of i
 |---|---|
 | Commands | `podman` where this documentation says `docker`: `cd /opt/bragnan && sudo podman compose logs`. |
 | With the machine | `bragnan-containers.service` starts Bragnan again. Podman does not do it by itself. |
+| A part that keeps failing | Podman starts it again at once, 50 times at most, then leaves it off. Find out why with `podman compose logs`, then run `sudo ./install.sh restart`. |
 | The sandbox | It has a Podman service of its own, `bragnan-sandbox-engine`, whose containers all run under gVisor. |
 | Models on this server | They run on the processor, not on an NVIDIA card. |
 | Coolify, Dokploy | They need Docker. |

@@ -19,6 +19,8 @@ It was tried before anything was written, with Podman 5.4 on Debian 13. Most of 
   service of the server that listens on all addresses.
 - It does not read the health check written in an image, does not start `unless-stopped` containers again with the machine, and refuses
   image names without a registry on its command line.
+- It starts a container that fails again at once and without end: 4,859 times in 33 minutes for a server that could not read its
+  database, while the installer waited for it. Docker waits longer after each failure.
 
 ## Decision
 
@@ -31,6 +33,9 @@ It was tried before anything was written, with Podman 5.4 on Debian 13. Most of 
 - **What images say of their health is also in `compose.yml`**, for both engines. A test compares them.
 - **The installer starts Bragnan again with the machine** through a systemd service, and installs Compose, a program of its own that
   Podman runs, checked against its checksum.
+- **A container that fails is started again 50 times, not without end** (`BRAGNAN_RESTART`, ADR-0127): then it stays off, and an update or
+  a restore that does not work goes back by itself. Starting it by hand, or the machine, begins the count again. The programs wait for
+  the database by themselves, so a slow start of the machine does not use them up.
 - **Docker stays the default.** Podman is taken when it is here and Docker is not, or with `--engine podman`. The engine of an install
   does not change afterwards: its data is in the volumes of that engine. A backup restored elsewhere moves it.
 

@@ -280,6 +280,7 @@ check "it is taken when it is there and Docker is not" says "BRAGNAN_ENGINE=podm
 check "its own service gives gVisor to whatever asks it" says "podman --runtime runsc system service"
 check "a container of that service is really started" says "podman start --attach bragnan-gvisor-proof"
 check "the sandbox has that service, not Podman's usual one" says "-v /run/bragnan/sandbox-engine.sock:/var/run/docker.sock"
+check "one that keeps failing is not started without end" says "--restart on-failure:50"
 check "and starts again with the machine" says "systemctl enable bragnan-sandbox-machine.service"
 check "it works" says "bgm_the-code-of-this-machine"
 in_container FAKE_GIVES=crun -- "$only $machine --name Workshop --address 203.0.113.7 </dev/null; cat /tmp/calls"

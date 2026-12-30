@@ -391,6 +391,8 @@ x-relaynest-env: &relaynest-env
   ALLOW_PRIVATE_NETWORK_TARGETS: "false"
 
 # Container logs rotate: at most 5 files of 10 MB per service.
+# A service that fails is started again. Docker waits longer after each failure; Podman does not, so its installer
+# writes BRAGNAN_RESTART=on-failure:50: after that many, it stays off until somebody starts it (ADR-0261).
 x-logging: &logging
   driver: json-file
   options:
@@ -409,7 +411,7 @@ services:
     # Docker's own init process: without one, PostgreSQL is process 1 and takes a health probe that
     # timed out for one of its own that crashed, and restarts every connection (seen under load).
     init: true
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     shm_size: 256m
     environment:
@@ -429,7 +431,7 @@ services:
 
   api:
     image: ${BRAGNAN_SERVER_IMAGE:-ghcr.io/OWNER/bragnan-server}:${BRAGNAN_VERSION:-latest}
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     <<: *hardening
     environment:
@@ -455,7 +457,7 @@ services:
   worker:
     image: ${BRAGNAN_SERVER_IMAGE:-ghcr.io/OWNER/bragnan-server}:${BRAGNAN_VERSION:-latest}
     command: ["bragnan-worker"]
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     # It lets what is under way finish for half a minute, then puts the rest back in its queue.
     stop_grace_period: 45s
     logging: *logging
@@ -474,7 +476,7 @@ services:
 
   web:
     image: ${BRAGNAN_WEB_IMAGE:-ghcr.io/OWNER/bragnan-web}:${BRAGNAN_VERSION:-latest}
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     <<: *hardening
     tmpfs: ["/tmp", "/app/apps/web/.next/cache"]
@@ -510,7 +512,7 @@ services:
     profiles: [sandbox]
     image: ${BRAGNAN_SERVER_IMAGE:-ghcr.io/OWNER/bragnan-server}:${BRAGNAN_VERSION:-latest}
     command: ["bragnan-sandbox"]
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     <<: *hardening
     environment:
@@ -571,7 +573,7 @@ services:
   voice:
     profiles: [voice]
     image: ${BRAGNAN_VOICE_IMAGE:-ghcr.io/OWNER/bragnan-voice}:${BRAGNAN_VERSION:-latest}
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     <<: *hardening
     environment:
@@ -606,7 +608,7 @@ services:
   tunnels:
     profiles: [tunnels]
     image: ${BRAGNAN_TUNNELS_IMAGE:-ghcr.io/OWNER/bragnan-tunnels}:${BRAGNAN_VERSION:-latest}
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     <<: *hardening
     environment:
@@ -638,7 +640,7 @@ services:
     profiles: [models]
     image: ${BRAGNAN_LOCAL_MODELS_IMAGE:-localai/localai:v5.3.0@sha256:251caca25f7544de6d276c6d0786aa5330a86cac471645899784218af3ffd862}
     runtime: ${BRAGNAN_LOCAL_MODELS_RUNTIME:-runc}
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     # It starts as root to take its folders over, then runs as an unprivileged user.
     cap_drop: [ALL]
@@ -695,7 +697,7 @@ services:
   manager:
     profiles: [manager]
     image: ${BRAGNAN_MANAGER_IMAGE:-ghcr.io/OWNER/bragnan-manager}:${BRAGNAN_VERSION:-latest}
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     <<: *hardening
     user: ${BRAGNAN_MANAGER_USER:-0:0}
@@ -721,7 +723,7 @@ services:
   antivirus:
     profiles: [antivirus]
     image: clamav/clamav:1.5.5-debian
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     environment:
       CLAMAV_NO_MILTERD: "true"
@@ -750,7 +752,7 @@ services:
   search:
     profiles: [search]
     image: docker.io/searxng/searxng:2026.12.20-7338ddb46@sha256:2b47da01dfc34514f5ccd2f1e20e0577393ab357647e1aeeef3154b8b34275e7
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     <<: *hardening
     user: "977:977"
@@ -799,7 +801,7 @@ services:
   signal:
     profiles: [signal]
     image: ghcr.io/asamk/signal-cli:0.14.11@sha256:5b5aee2ff2a7b94e7aad36465f16ebc621e76a98fafc7c35728e12a67acbc658
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     <<: *hardening
     command: ["daemon", "--http", "0.0.0.0:8080"]
@@ -817,7 +819,7 @@ services:
     profiles: [relaynest]
     image: postgres:18-alpine
     init: true # As for postgres above.
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     environment:
       POSTGRES_USER: relaynest
@@ -837,7 +839,7 @@ services:
   relaynest-redis:
     profiles: [relaynest]
     image: redis:8-alpine
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
     volumes:
@@ -854,7 +856,7 @@ services:
   relaynest-api:
     profiles: [relaynest]
     image: ${RELAYNEST_IMAGE:-ghcr.io/ndnci/relaynest-api:1.2.0}
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     environment:
       <<: *relaynest-env
@@ -890,7 +892,7 @@ services:
   relaynest-worker:
     profiles: [relaynest]
     image: ${RELAYNEST_IMAGE:-ghcr.io/ndnci/relaynest-api:1.2.0}
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     environment: *relaynest-env
     command: ["node", "ace.js", "relaynest:worker"]
@@ -924,7 +926,7 @@ services:
   way-in-tailscale:
     profiles: [way-in-tailscale]
     image: tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     <<: *hardening
     user: "10001:10001"
@@ -947,7 +949,7 @@ services:
   way-in-cloudflare:
     profiles: [way-in-cloudflare]
     image: cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     <<: *hardening
     user: "10001:10001"
@@ -967,7 +969,7 @@ services:
   caddy:
     profiles: [tls]
     image: caddy:2.10
-    restart: unless-stopped
+    restart: ${BRAGNAN_RESTART:-unless-stopped}
     logging: *logging
     environment:
       BRAGNAN_DOMAIN: ${BRAGNAN_DOMAIN:-}

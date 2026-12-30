@@ -949,6 +949,9 @@ COMPOSE_SHA_x86_64=cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d
 COMPOSE_SHA_aarch64=e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce
 COMPOSE_PLUGIN=/usr/local/lib/docker/cli-plugins/docker-compose
 MIN_PODMAN="4.9.0"
+# Podman starts a container that fails again at once, without end: more than two times a second, measured. After this
+# many it stays off; starting it by hand, a restart of Bragnan or of the machine begins again.
+PODMAN_RESTART="on-failure:50"
 PODMAN_SOCKET=/run/podman/podman.sock
 # Podman ignores the runtime a container asks for: the programs of the assistant have a service of their own, whose
 # containers all run under gVisor.
@@ -1082,7 +1085,7 @@ ensure_podman() {
 # Podman does not start containers again with the machine by itself, except those marked "always".
 start_with_the_machine() { # unit, filter of its containers
   on_podman && [ "$(id -u)" = 0 ] && ! from_the_manager || return 0
-  local filters="--filter restart-policy=unless-stopped --filter $2"
+  local filters="--filter restart-policy=on-failure --filter $2"
   if [ "$DRY" = 1 ]; then
     info "would start its containers with the machine ($1.service)"
     return 0
@@ -1773,6 +1776,7 @@ EOF
   fi
   env_put COMPOSE_PROJECT_NAME "$PROJECT_NAME"
   env_put BRAGNAN_ENGINE "$ENGINE"
+  if on_podman; then env_put BRAGNAN_RESTART "$PODMAN_RESTART"; fi
   env_put BRAGNAN_PUBLIC_URL "$URL_CHOSEN"
   local bind="${BIND:-$(env_get BRAGNAN_HTTP_BIND)}"
   env_put BRAGNAN_HTTP_BIND "${bind:-127.0.0.1}"
@@ -4228,10 +4232,11 @@ cmd_machine() {
     docker stop --time 30 "$MACHINE_CONTAINER" >/dev/null 2>&1 || true
     docker rm "$MACHINE_CONTAINER" >/dev/null
   fi
-  local socket
+  local socket restart=unless-stopped
   socket="$(docker_socket)"
+  if on_podman; then restart="$PODMAN_RESTART"; fi
   if on_podman && [ "$runtime" = runsc ]; then socket="$SANDBOX_ENGINE_SOCKET"; fi
-  machine_run -d --name "$MACHINE_CONTAINER" --restart unless-stopped \
+  machine_run -d --name "$MACHINE_CONTAINER" --restart "$restart" \
     -p "${at:+$at:}$port:$MACHINE_PORT" --group-add "$(docker_gid)" \
     -v "$socket:/var/run/docker.sock" \
     -e "BRAGNAN_SANDBOX_RUNTIME=$runtime" \
