@@ -13,7 +13,9 @@ use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::{accents, layouts};
 use bragnan_db::{Db, Scope, db_err};
-use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, URGENT, header_item};
+use bragnan_identity::preferences::{
+    HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, URGENT, USUAL_THINKING, header_item,
+};
 use bragnan_identity::profile::{self, ProfileUpdate};
 use bragnan_identity::validate;
 use serde::Serialize;
@@ -101,6 +103,10 @@ pub const CATALOG: &[Setting] = &[
     setting("requests_go_on", "agent", "goOnAlone.label", "How many times one request goes on by itself when it reaches a limit of the instance (steps, actions, tokens, time), instead of waiting for the person. Each time it may use as much again, so it can cost more; the budgets and the time the person gave still stop it. off: it waits for them each time.", Kind::Choice { values: &["off", "1", "2", "3", "5", "10"] }),
     setting("tasks_alone", "agent", "tasksAlone.label", "Bragnan begins by itself the tasks the person leaves to it, one at a time. Off: they are only marked “For Bragnan”, and it does one when they ask.", TOGGLE),
     setting("advice", "agent", "advice.setting.label", "Bragnan proposes what the person could have chosen, with a button: thinking longer, asking other models or making what they ask again and again come by itself under an answer, and letting a request that their words call urgent go before the others. Nothing happens until they press; five in a row left alone, and it stops for a month.", TOGGLE),
+    setting("usual_thinking", "agent", "usual.thinking", "How much every new request of the person thinks before it answers, unless they choose otherwise for it. auto: as the model does by itself. quick: less, at once. deep: more, slower, and it costs more.", Kind::Choice { values: &USUAL_THINKING }),
+    setting("usual_research", "agent", "usual.research", "Every new request of the person is a deep research, unless they take it away for one of them: many more steps and sources, much slower and much dearer, even for a small question. Say so before you turn it on.", TOGGLE),
+    setting("usual_check", "agent", "usual.check", "Every new request of the person checks its answer against what was asked before it gives it, unless they take it away for one of them. It takes longer and costs a little more.", TOGGLE),
+    setting("usual_limits", "agent", "usual.limits", "The budget and the time every new request of the person has, unless they give one another.", SCREEN),
     setting("urgent", "agent", "urgent.setting.label", "Which of the person's other requests stop while one they marked as urgent works; they go on by themselves after it. all: every one of them. needed: as few as it takes for the urgent one to start at once. off: no request can be marked as urgent.", Kind::Choice { values: &URGENT }),
     setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each works alone.", TOGGLE),
     setting("helpers_talk", "agent", "together.setting.helpers", "The helpers of one request tell each other what they find while they work. Off, each helper only knows which parts the others have.", TOGGLE),
@@ -298,6 +304,9 @@ impl Snapshot {
             },
             "tasks_alone" => json!(u.preferences.tasks_alone),
             "advice" => json!(u.preferences.advice),
+            "usual_thinking" => json!(u.preferences.usual_thinking),
+            "usual_research" => json!(u.preferences.usual_research),
+            "usual_check" => json!(u.preferences.usual_check),
             "urgent" => json!(u.preferences.urgent),
             "requests_together" => json!(u.preferences.together),
             "helpers_talk" => json!(u.preferences.helpers_talk),
@@ -494,6 +503,9 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "requests_go_on"
         | "tasks_alone"
         | "advice"
+        | "usual_thinking"
+        | "usual_research"
+        | "usual_check"
         | "urgent"
         | "requests_together"
         | "helpers_talk"
@@ -616,6 +628,24 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "advice" => {
                     u.preferences = Some(PreferencesUpdate {
                         advice: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "usual_thinking" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        usual_thinking: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "usual_research" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        usual_research: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "usual_check" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        usual_check: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

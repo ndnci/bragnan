@@ -509,22 +509,18 @@ async fn begin(
             (last, link.place.as_ref().and_then(|p| p.context_id))
         }
     };
-    let run = match runs::start(
-        db,
-        scope,
-        StartRun {
-            text,
-            attachments,
-            conversation_id,
-            context_id,
-            space: space
-                .zip(link.place_id())
-                .map(|(space, place)| InSpace { space, place }),
-            ..Default::default()
-        },
-    )
-    .await
-    {
+    let input = StartRun {
+        text,
+        attachments,
+        conversation_id,
+        context_id,
+        space: space
+            .zip(link.place_id())
+            .map(|(space, place)| InSpace { space, place }),
+        ..Default::default()
+    };
+    let input = crate::usual::given(db, scope, input).await?;
+    let run = match runs::start(db, scope, input).await {
         Ok((run, _)) => run,
         Err(e) if e.kind != ErrorKind::Internal => {
             // Stopped agent, budget, invalid text…: the person learns why where they wrote.

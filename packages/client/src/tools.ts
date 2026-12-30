@@ -68,6 +68,7 @@ export const TOOL_GROUPS = {
     "copy_data",
     "list_data_copies",
   ],
+  pages: ["list_pages", "change_page"],
   calendar: [
     "calendar_list_events",
     "calendar_find_free_time",

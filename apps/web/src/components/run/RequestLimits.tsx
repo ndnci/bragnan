@@ -53,11 +53,16 @@ export function useCurrency(): string | null {
 export function RequestLimitsForm({
   initial,
   busy = false,
+  title,
+  help,
   onSubmit,
   onCancel,
 }: {
   initial: GivenLimits;
   busy?: boolean;
+  /** What the limits are for, and what they do, when it is not one request. */
+  title?: string;
+  help?: string;
   onSubmit: (limits: GivenLimits) => void;
   onCancel: () => void;
 }) {
@@ -86,8 +91,8 @@ export function RequestLimitsForm({
     onSubmit({ budgetMicros: micros, minutes: minutes === null ? null : Number(minutes) });
   };
   return (
-    <form onSubmit={submit} className="flex flex-col gap-3" aria-label={t("title")}>
-      <p className="m-0 text-sm text-muted">{t("help")}</p>
+    <form onSubmit={submit} className="flex flex-col gap-3" aria-label={title ?? t("title")}>
+      <p className="m-0 text-sm text-muted">{help ?? t("help")}</p>
       <TextInput
         data-autofocus
         inputMode="decimal"

@@ -286,6 +286,10 @@
       "name": "Mövzu ilə davam edin",
       "about": "Sorğularınızı açır ki, onlardan birini yenidən davam etdirəsiniz."
     },
+    "plain": {
+      "name": "Adi seçimlərim olmadan",
+      "about": "Bu mesaj sorğularınızın adətən başladığı heç nə ilə gəlmir."
+    },
     "budget": {
       "about": "Bu sorğunun xərcləyə biləcəyi maksimum məbləğ və nə qədər işləyə biləcəyi."
     },
@@ -1975,6 +1979,7 @@
       "mismatch": "Bu uyğun gəlmir.",
       "count": "Yanlış sayda maddə.",
       "taken": "Bu ad artıq istifadə olunur.",
+      "exists": "Artıq oradadır.",
       "folder_kept": "Bu qovluq artıq güncəlləşdirilir.",
       "folders_full": "Siz artıq {$keptFolders} qovluq güncəlləşdirirsiniz. Əvvəlcə birini silin.",
       "not_member": "Bu şəxs iş məkanının üzvü deyil.",
@@ -3793,6 +3798,26 @@
     "times": "{count, plural, one {Sorğu başına 1 dəfə} other {Sorğu başına # dəfəyə qədər}}",
     "capped": "Administrator ən çox {count, plural, one {1 dəfə} other {# dəfə}} icazə verir.",
     "forbidden": "Administrator qərar verdi ki, sorğu həmişə limitdə gözləyir."
+  },
+  "usual": {
+    "title": "Hər sorğunun başladığı şey",
+    "about": "Hər dəfə işarələyəcəyinizi bir dəfə seçin. Mesaj qutusu göndərməzdən əvvəl onu göstərir və bir mesaj üçün onu çıxara bilərsiniz. Söhbət tətbiqləri, e-poçtla əmrlər və terminal da buna əməl edir.",
+    "thinking": "Düşünmə",
+    "research": "Dərin araşdırma",
+    "check": "Cavab verməzdən əvvəl yoxlayın",
+    "limits": "Büdcə və vaxt",
+    "noLimits": "Öz limitləri yoxdur: instansın limitləri tətbiq olunur.",
+    "change": "Dəyişdir",
+    "changeLimits": "Hər sorğunun büdcəsini və vaxtını dəyişdir",
+    "limitsTitle": "Hər sorğunun büdcəsi və vaxtı",
+    "limitsHelp": "Hər yeni sorğunun nə qədər xərcləyə və nə qədər işləyə biləcəyi. O, limitlərdən hər hansı birinə çatanda tapdıqları ilə dayanır və siz ona daha çox verə bilərsiniz. O, heç vaxt rolunuzun və instansiyanın limitlərini aşmır.",
+    "researchCost": "Hətta kiçik bir sual belə uzun bir axtarışa çevrilir: hər cavab daha çox vaxt aparır və daha baha başa gəlir. Aşağıdakı büdcə və vaxt onu məhdudlaşdıra bilər.",
+    "keep": "Növbəti sorğular üçün saxla",
+    "keepHint": "Hər yeni sorğu bu seçimlərlə başlayır, siz onları dəyişənə qədər.",
+    "keepResearchHint": "Hər yeni sorğu dərin araşdırmaya çevrilir, daha yavaş və daha bahalıdır, siz onu dəyişənə qədər.",
+    "keepNone": "Heç bir seçim olmadan başla",
+    "keepNoneHint": "Növbəti sorğulara artıq standart olaraq heç nə verilmir.",
+    "kept": "Növbəti sorğular üçün saxlanıldı"
   },
   "automationCare": {
     "title": "Yaxşılaşdıran avtomatlaşdırmalar",
@@ -13142,7 +13167,8 @@
       "workshop": "Emalatxana",
       "apps": "Tətbiq yazma",
       "general": "Ümumi",
-      "installed": "Quraşdırılmış tətbiqlər"
+      "installed": "Quraşdırılmış tətbiqlər",
+      "pages": "Səhifələr"
     },
     "names": {
       "addresses_create": "Ünvan yarat",
@@ -13322,7 +13348,9 @@
       "computer_code": "Kompüterimdə kodlaşdırma agentinə iş ver",
       "import_propose": "Bragnanda etməyi təklif edin",
       "copy_data": "Məlumatları cədvələ köçür",
-      "list_data_copies": "Məlumat köçürmələrinə bax"
+      "list_data_copies": "Məlumat köçürmələrinə bax",
+      "list_pages": "Səhifələrə baxın",
+      "change_page": "Səhifə yaradın və ya dəyişin"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -13502,7 +13530,9 @@
       "computer_code": "Kompüterinizdə quraşdırdığınız kodlaşdırma agentinin bir layihə üzərində işləməsini təmin edir.",
       "import_propose": "Digər köməkçinin istifadə etdiyi xidmətlər əvəzinə Bragnanın özünün nə edə biləcəyini göstərən kartları göstərir.",
       "copy_data": "Qoşulmuş xidmətin saxladığını cədvəllərinizdən birinə arxa planda köçürür.",
-      "list_data_copies": "Qoşulmuş xidmətlərinizdən köçürmələrin harada olduğunu və birinin niyə ilişdiyini oxuyur."
+      "list_data_copies": "Qoşulmuş xidmətlərinizdən köçürmələrin harada olduğunu və birinin niyə ilişdiyini oxuyur.",
+      "list_pages": "Səhifələrinizin siyahısını və onlardan birinin nə saxladığını oxuyur.",
+      "change_page": "Sizin üçün səhifə yaradır və ya səhifədə olanları əlavə edir, dəyişir və silir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -13682,7 +13712,9 @@
       "computer_code": "Bir iş parçasını, kompüterinizdə quraşdırdığınız və daxil olduğunuz, məsələn Claude Code və ya Codex kimi bir kodlaşdırma agentinə verir, Bragnanın dəyişməsinə icazə verdiyiniz bir qovluqda. O, orada öz başına ən çox {$codingAgentMinutes} dəqiqə işləyir, sonra Bragnan onun cavabını oxuyur. Hər dəfə sizdən kompüterdə və ya Bragnanda soruşur, əgər həmin agent üçün başqa cür seçməmisinizsə; kənardan bir şey oxuduqdan sonra həmişə sizdən soruşur. Kompüter bir əmrdən əvvəl və ya agent qovluğundan çıxmazdan əvvəl sizdən yenidən soruşur. Kodlaşdırma agenti həmin kompüterdə sizinlə eyni hüquqlara malikdir: soruşmayan bir agent məhdudlaşdırılmır. Onun istifadə etdiyi şeylər sizin öz hesabınızda onun yaradıcısı ilə sayılır.",
       "import_propose": "İdxal ekranında xarici xidmət və ya digər köməkçinin proqramı əvəzinə Bragnanın özünün nə edə biləcəyini göstərən, hər birində qutucuq olan kartları göstərir. Sonra işarələdiyiniz hər kartda nəticəni yazır. İşarələməzdən əvvəl heç nə edilmir və digər xidmətdə heç nə dəyişdirilmir və silinmir. Yalnız həmin idxalla məşğul olan söhbətdə mövcuddur.",
       "copy_data": "APIs-də qoşduğunuz xidmətin bütün siyahısını, məsələn Notion verilənlər bazası və ya Airtable cədvəlini, cədvəllərinizdən birinə köçürür. Başlamazdan əvvəl ilk səhifəni oxuyur, sonra bu server xidmət üçün kifayət qədər yavaş, arxa planda davam edir. Xətadan sonra son sətirdən davam edir və heç bir sətir iki dəfə əlavə edilmir. Bu bir köçürmədir: xidmətdə sonrakı dəyişikliklər gəlmir. Xidmətdə heç nə yazılmır və silinmir, açarınız başqa yerə getmir. Paylaşılan məkanda digərləri sətirləri görür.",
-      "list_data_copies": "Öz köçürmələrinizin siyahısını oxuyur: hansı xidmətdən, hansı cədvələ, neçə sətir, nəyi gözləyir və nə saxlanıla bilmədi. Heç nəyi dəyişmir."
+      "list_data_copies": "Öz köçürmələrinizin siyahısını oxuyur: hansı xidmətdən, hansı cədvələ, neçə sətir, nəyi gözləyir və nə saxlanıla bilmədi. Heç nəyi dəyişmir.",
+      "list_pages": "Səhifələrinizin adlarını və bir səhifə üçün hər vidcetin nə göstərdiyini oxuyur: növünü, başlığını, qeydin və ya bərkidilmiş cavabın ilk sözlərini. Heç nəyi dəyişmir və heç vaxt başqasının səhifələrini görmür.",
+      "change_page": "Siz istədikdə səhifə yaradır, ona başqa ad, simvol və ya rəng verir, vidcetlərini əlavə edir, dəyişdirir və ya silir. Sildiyi qeyd və ya bərkidilmiş cavab birdəfəlik itir. Heç vaxt səhifəni silmir: bunu siz səhifələrinizin ekranında edirsiniz. Orada özünüz aça bilmədiyiniz heç nəyi göstərə bilməz."
     }
   },
   "notFound": {
@@ -14835,6 +14867,18 @@
         "about": "İnsanlar öz cədvəllərini yaradır (tətbiqlər, ehtiyat, əlaqələr…), seçdikləri sütunlarla. Onların köməkçisi və avtomatlaşdırmaları onları doldurur və içindəkiləri sayır. Söndürmək heç nəyi silmir.",
         "value_on": "Aktiv: hər kəsin menyuda Cədvəllər var",
         "value_off": "Deaktiv: cədvəllər saxlanılır və heç kim onları açmır"
+      },
+      "feature_pages": {
+        "name": "Səhifələr",
+        "about": "İnsanlar birlikdə görmək istədikləri ilə öz ekranlarını təşkil edirlər: cavablar, cədvəllər, tətbiqlər, qeydlər, təqvimləri və tapşırıqları. Yuxarıdakı düymə Bragnanı onları göstərmək üçün çevirir. Onu söndürmək heç nəyi silmir.",
+        "value_on": "Açıq: hər kəs səhifə yarada bilər",
+        "value_off": "Bağlı: səhifələr saxlanılır və heç kim onları açmır"
+      },
+      "feature_weather": {
+        "name": "Hava",
+        "about": "Səhifə bir şəhərin havasını göstərə bilər. Bu server onu Open-Meteo-dan oxuyur; bu, kommersiya olmayan istifadə üçün pulsuz olan bir xidmətdir: yalnız şəhər göndərilir, soruşan heç vaxt göndərilmir. Əgər instansınız biznes üçündürsə, əvvəlcə onların şərtlərini oxuyun və ya onu söndürün.",
+        "value_on": "Açıq: hava səhifəyə yerləşdirilə bilər",
+        "value_off": "Bağlı: Open-Meteo-dan heç nə soruşulmur"
       },
       "feature_tasks_alone": {
         "name": "Tək yerinə yetirilən tapşırıqlar",
@@ -16704,6 +16748,16 @@
       "title": "“{name}” silinsin?",
       "what": "Bu düzüm itir. Əgər ekranınızdakı budursa, instansiyanın düzümünə qayıdırsınız.",
       "do": "Sil"
+    },
+    "page": {
+      "title": "“{name}” səhifəsi silinsin?",
+      "what": "Səhifə və onun üzərində bərkidilmiş qeydlər və cavablar birdəfəlik silinir. Cədvəlləriniz, tətbiqləriniz və sorğularınız qalır.",
+      "do": "Sil"
+    },
+    "pageTile": {
+      "title": "“{name}” bu səhifədən çıxarılsın?",
+      "what": "Qeyd və ya bərkidilmiş cavab birdəfəlik silinir. Bragnanın başqa yerlərindən gələnlər orada qalır.",
+      "do": "Çıxar"
     }
   },
   "brief": {
@@ -17107,6 +17161,16 @@
     "goPast": "Növbəti işə salınmasından etibarən o, hüdudda dayanmaq əvəzinə özü davam edir. Daha baha başa gələ bilər. Büdcələr yenə də onu dayandırır.",
     "putInBrief": "Növbəti xülasədən etibarən onların tapdıqlarını deyir. Xülasənin gəlmədiyi günlərdə tək gəlirlər.",
     "keepApart": "Heç nə dəyişmir və Bragnan bunlar üçün bir daha təklif etmir.",
+    "pages": {
+      "turn": "Bragnanı çevirir: digər tərəfdə özünüz tərtib etdiyiniz səhifələr. Alt+P də eyni şeyi edir.",
+      "back": "Bragnanı yenidən göstərir, qaldığınız yerdə. Alt+P də eyni şeyi edir.",
+      "arrange": "Bu səhifədə olanları köçürür, ölçüsünü dəyişir, dəyişdirir və silir. Hər dəyişiklik dərhal yadda saxlanılır.",
+      "new": "Səhifə boş başlayır və ya üzərində artıq vidcetlər olur. Onu yalnız siz görürsünüz.",
+      "add": "Təqviminizi, cədvəli, qeydi, tətbiqi və daha çoxunu bu səhifəyə qoyur. Göstərdiyi şey öz yerində qalır.",
+      "upload": "Şəkil fayllarınıza, sonra bu səhifəyə gedir.",
+      "askNew": "Bu vidceti başqa mövzu üçün təmizləyir. Söhbət sorğularınızda qalır.",
+      "askOpen": "Bu söhbəti əsas ekranda göstərir, Bragnanın onun üçün etdiyi hər şeylə birlikdə."
+    },
     "filesPaste": "Kəsdiyiniz və ya kopyaladığınız şeyi buraya qoyur. Kəsdiyiniz öz qovluğundan çıxır; kopyaladığınız isə orada da qalır."
   },
   "asGoal": {
@@ -17233,5 +17297,335 @@
     "emptied": "{count, plural, one {# xana boş qaldı} other {# xana boş qaldı}}",
     "forget": "Bunu artıq göstərmə",
     "open": "Cədvəli aç"
+  },
+  "pages": {
+    "title": "Sizin səhifələriniz",
+    "intro": "Öz ekranlarınız: hər birinə birlikdə görmək istədiklərinizi qoyun.",
+    "home": "Bragnana qayıt",
+    "open": "Sizin səhifələriniz",
+    "off": "Bu Bragnanda səhifələr söndürülüb. Yaratdıqlarınız saxlanılır.",
+    "all": "Bütün səhifələriniz",
+    "new": "Yeni səhifə",
+    "search": "Səhifələrinizdə axtarın",
+    "noneFound": "“{words}” ilə uyğun gələn səhifə yoxdur.",
+    "full": "Sizdə {max} səhifə var, ola biləcək qədər çox. Başqasını yaratmaq üçün birini silin.",
+    "fullPage": "Bu səhifədə {max} vidcet var, mümkün olan maksimum sayda. Başqa birini əlavə etmək üçün birini silin.",
+    "holds": "{count, plural, =0 {Boş} one {# vidcet} other {# vidcet}}",
+    "more": "“{name}” səhifəsini dəyişdirin və ya silin",
+    "delete": "Səhifəni sil",
+    "arrange": "Tərtib et",
+    "done": "Hazırdır",
+    "empty": "Burada hələ heç nə yoxdur. Gününüzü, cədvəl, qeyd və ya tətbiq əlavə edin; Bragnanın cavabı “Kopyala”nın yanındakı oxdan, onun altından bərkidilir.",
+    "list": {
+      "at": "{n}-ə keç",
+      "first": "İlk kartlar",
+      "previous": "Əvvəlki kartlar",
+      "next": "Daha çox kart",
+      "last": "Son kartlar"
+    },
+    "form": {
+      "edit": "Ad və rəng",
+      "name": "Ad",
+      "icon": "Simvol",
+      "iconUsual": "Adi olan",
+      "colour": "Rəng",
+      "noColour": "Tətbiqin rəngi",
+      "make": "Səhifəni yarat"
+    },
+    "starts": {
+      "title": "Nə ilə başlayır?",
+      "blank": {
+        "name": "Boş",
+        "about": "Hər şeyi özünüz onun üzərinə qoyursunuz."
+      },
+      "day": {
+        "name": "Günüm",
+        "about": "Təqviminiz, tapşırıqlarınız, sizi gözləyənlər, vaxt və soruşmaq üçün sahə."
+      },
+      "work": {
+        "name": "İşdə",
+        "about": "Tapşırıqlarınız, qeyd, sizi gözləyənlər və avtomatlaşdırmalarınız."
+      }
+    },
+    "kinds": {
+      "answer": {
+        "name": "Cavab",
+        "about": "Bragnanın cavabı, olduğu kimi saxlanılır, qrafikləri və cədvəlləri ilə."
+      },
+      "note": {
+        "name": "Qeyd",
+        "about": "Yazdığınız mətn: siyahı, keçid, yadda saxlamaq üçün bir şey."
+      },
+      "table": {
+        "name": "Cədvəl",
+        "about": "Cədvəllərinizdən biri və ya onun görünüşlərindən biri, həmişə aktual."
+      },
+      "app": {
+        "name": "Tətbiq",
+        "about": "Qurduğunuz tətbiqin ekranı."
+      },
+      "agenda": {
+        "name": "Təqvim",
+        "about": "Bu gün və sonrakı günlər, təqvimlərinizdən."
+      },
+      "tasks": {
+        "name": "Tapşırıqlar",
+        "about": "Görməli olduğunuz işlər, əvvəlcə ən yaxın gün."
+      },
+      "inbox": {
+        "name": "Sizi gözləyənlər",
+        "about": "Bragnanın sizdən soruşduqları və oxumadıqlarınız."
+      },
+      "automations": {
+        "name": "Avtomatlaşdırmalar",
+        "about": "Aktiv olanlar və hər birinin növbəti dəfə nə vaxt işləyəcəyi."
+      },
+      "clock": {
+        "name": "Saat",
+        "about": "Vaxt və tarix, burada və ya başqa şəhərdə."
+      },
+      "ask": {
+        "name": "Bragnandan soruşun",
+        "about": "Fayllarınızla bir şey soruşun və cavabı səhifədən çıxmadan oxuyun."
+      },
+      "requests": {
+        "name": "Son sorğular",
+        "about": "Ən son soruşduğunuz şeyi yenidən açmaq üçün."
+      },
+      "files": {
+        "name": "Son fayllar",
+        "about": "Ən son əlavə edilən və ya dəyişdirilən fayllar."
+      },
+      "mail": {
+        "name": "Oxunmamış e-poçt",
+        "about": "Gələn qutularınızın hər birindən kimin və nə haqqında yazdığı. Heç nə oxunmuş kimi işarələnmir."
+      },
+      "reminders": {
+        "name": "Xatırlatmalar",
+        "about": "Növbəti olanlar və nə vaxt gələcəkləri."
+      },
+      "birthdays": {
+        "name": "Ad günləri",
+        "about": "Bragnanın tanıdığı insanların ad günləri, ən yaxın olanlar əvvəlcə."
+      },
+      "goals": {
+        "name": "Məqsədlər",
+        "about": "Bragnanın sizin üçün üzərində işləməyə davam etdiyi şeylər və nə qədər irəlilədiyi."
+      },
+      "month": {
+        "name": "Ay",
+        "about": "Kiçik bir təqvim. Nöqtə bir şey olan günləri işarələyir."
+      },
+      "weather": {
+        "name": "Hava",
+        "about": "İndi və qarşıdakı günlər, seçdiyiniz şəhərdə."
+      },
+      "links": {
+        "name": "Qısayollar",
+        "about": "Tez-tez açdığınız saytlar, bir klik uzaqlıqda."
+      },
+      "countdown": {
+        "name": "Geri sayım",
+        "about": "Sizin üçün önəmli olan bir günə qalan günlər."
+      },
+      "timer": {
+        "name": "Taymer",
+        "about": "Seçdiyiniz dəqiqələri geri sayır və səhifə açıq olduqda zəng çalır."
+      },
+      "image": {
+        "name": "Şəkil",
+        "about": "Fayllarınızdan bir şəkil, istədiyiniz qədər böyük."
+      },
+      "spending": {
+        "name": "Xərclər",
+        "about": "Modellərin bu ay nə qədərə başa gəldiyi və limitlərinizə nə qədər yaxın olduğunuz."
+      },
+      "health": {
+        "name": "Sağlamlıq",
+        "about": "Addımlar, yuxu, ürək və çəki, telefonunuzun son göndərdiyi kimi."
+      },
+      "bank": {
+        "name": "Hesablar",
+        "about": "Bank hesablarınızın hər birində nə var."
+      },
+      "unknown": {
+        "name": "Daha yeni bir şey",
+        "about": "Tətbiqiniz yeniləndikdən sonra Bragnan bunu göstərəcək."
+      }
+    },
+    "tile": {
+      "add": "Vidcet əlavə et",
+      "change": "Bu vidceti dəyişdir",
+      "search": "Əlavə ediləcək şeyi axtarın",
+      "noneFound": "Heç nə uyğun gəlmir.",
+      "answers": "Bragnanın cavabını burada saxlamaq üçün onun altındakı “Kopyala” yanındakı oxu açın, sonra “Səhifəyə bərkid” seçin.",
+      "note": "Mətn",
+      "noteAbout": "Siyahılar, keçidlər və **qalın** yazı cavabdakı kimi göstərilir.",
+      "emptyNote": "Bu qeyd boşdur.",
+      "zone": "Şəhər",
+      "zoneAbout": "Sizinki səyahət edərkən sizi izləyir. Digəri olduğu kimi qalır.",
+      "title": "Başlıq",
+      "titleAbout": "Boş olduqda, göstərdiyi şeyin adı ilə çağırılır.",
+      "colour": "Rəng",
+      "table": "Cədvəl",
+      "tableChoose": "Cədvəl seçin",
+      "noTable": "Heç bir cədvəl uyğun gəlmir.",
+      "newTable": "Cədvəl yarat",
+      "view": "Görünüş",
+      "viewAll": "Bütün sətirləri",
+      "app": "Tətbiq",
+      "appAbout": "Yalnız ekranı olan quraşdırılmış tətbiqlər siyahıya alınır.",
+      "appChoose": "Tətbiq seçin",
+      "noApp": "Heç bir tətbiq uyğun gəlmir.",
+      "moreApps": "Digər tətbiqlərə bax",
+      "open": "“{name}” aç",
+      "up": "“{name}” plitəsini yuxarı köçür",
+      "down": "“{name}” plitəsini aşağı köçür",
+      "edit": "“{name}” plitəsini dəyiş",
+      "remove": "“{name}” plitəsini səhifədən sil",
+      "at": "{name}: sütun {column}, sətir {row}, eni {width}, hündürlüyü {height}",
+      "keys": "Vidceti köçürmək üçün başlığı, ölçüsünü dəyişmək üçün küncünü basıb saxlayın. Klaviatura ilə: oxlar, ölçü üçün Shift ilə oxlar.",
+      "firstRows": "{total} sətirdən {shown}. Digərləri cədvəldədir.",
+      "place": "Şəhər",
+      "placeAbout": "Adını yazın, sonra siyahıda seçin.",
+      "placeChoose": "Şəhər seç",
+      "placeType": "Şəhərin ilk hərflərini yazın.",
+      "placeNone": "Uyğun şəhər yoxdur.",
+      "unit": "Dərəcələr",
+      "celsius": "Selsi",
+      "fahrenheit": "Farenheyt",
+      "links": "Saytlar",
+      "linksAbout": "Ad olmadıqda saytın ünvanı göstərilir.",
+      "linkUrl": "{n} saytının ünvanı",
+      "linkName": "{n} saytının adı",
+      "linkNameHint": "Ad",
+      "linkWrong": "Bu, saytın ünvanı deyil.",
+      "linkRemove": "{n} saytını sil",
+      "linkAdd": "Sayt əlavə et",
+      "day": "Gün",
+      "dayAbout": "Ona başlıq verin, məsələn “Tətillər”. O keçdikdən sonra o vaxtdan bəri keçən günlər sayılır.",
+      "minutes": "Dəqiqə",
+      "image": "Şəkil",
+      "imageAbout": "Ən son olanlar siyahıdadır. Başqasını tapmaq üçün axtarın.",
+      "imageChoose": "Şəkil seç",
+      "imageNone": "Uyğun şəkil yoxdur.",
+      "imageUpload": "Şəkil yüklə"
+    },
+    "agenda": {
+      "none": "Heç bir təqvim qoşulmayıb.",
+      "connect": "Təqvim qoş",
+      "free": "Növbəti {days} gün ərzində heç nə yoxdur.",
+      "today": "Bu gün",
+      "allDay": "Bütün gün"
+    },
+    "inbox": {
+      "nothing": "Sizi gözləyən heç nə yoxdur.",
+      "waiting": "{count, plural, one {# şey cavabınızı gözləyir} other {# şey cavabınızı gözləyir}}"
+    },
+    "automations": {
+      "none": "Heç bir avtomatlaşdırma aktiv deyil.",
+      "next": "{when} işləyir"
+    },
+    "ask": {
+      "label": "Bragnandan soruşun",
+      "empty": "Bir şey soruşun: cavab burada yazılır.",
+      "new": "Yeni sual",
+      "open": "Böyük aç"
+    },
+    "pin": {
+      "menu": "Səhifəyə bərkit…",
+      "title": "Səhifəyə bərkit",
+      "intro": "O, indiki vəziyyəti ilə orada qalır. Özü oxuduqları (hava, məlumatlarınız) oxunmağa davam edir.",
+      "what": "Nə bərkidilsin",
+      "whole": "Bütün cavab",
+      "where": "Səhifə",
+      "done": "“{page}” səhifəsinə bərkidildi.",
+      "see": "Səhifəyə bax",
+      "make": "Yeni səhifə",
+      "madeName": "Mənim səhifəm",
+      "do": "Bərkit",
+      "view": "Bax {n}",
+      "name": "Səhifənin adı"
+    },
+    "phone": {
+      "app": "Bu tətbiq hələlik kompüterdə açılır.",
+      "ask": "Əsas ekranın mesaj qutusuna bir toxunuş."
+    },
+    "files": {
+      "none": "Hələ fayl yoxdur."
+    },
+    "mail": {
+      "none": "Hər şey oxunub.",
+      "notYet": "Hələ heç bir e-poçt hesabı qoşulmayıb.",
+      "connect": "Hesab qoş",
+      "failed": "{count, plural, one {Bir gələn qutusu oxuna bilmədi.} other {# gələn qutusu oxuna bilmədi.}}",
+      "look": "Hesablarıma bax",
+      "noSubject": "Mövzu yoxdur"
+    },
+    "birthdays": {
+      "none": "Gələn həftələrdə ad günü yoxdur.",
+      "in": "{days, plural, =0 {Bu gün} =1 {Sabah} other {# gün sonra}}"
+    },
+    "goals": {
+      "none": "Davam edən məqsəd yoxdur."
+    },
+    "month": {
+      "before": "Əvvəlki ay",
+      "after": "Növbəti ay",
+      "now": "Bu aya qayıt",
+      "held": "nəsə planlaşdırılıb"
+    },
+    "weather": {
+      "today": "Bu gün",
+      "feels": "hiss olunur {degrees}",
+      "wind": "Külək",
+      "rain": "Yağış ehtimalı",
+      "source": "Hava məlumatları Open-Meteo.com tərəfindən təqdim olunur",
+      "sky": {
+        "clear": "Aydın səma",
+        "fewClouds": "Az buludlu",
+        "clouds": "Buludlu",
+        "fog": "Duman",
+        "drizzle": "Çiskin",
+        "rain": "Yağış",
+        "snow": "Qar",
+        "showers": "Leysan",
+        "storm": "Tufan"
+      }
+    },
+    "countdown": {
+      "today": "Bu gün",
+      "left": "{days, plural, one {gün qalıb} other {gün qalıb}}",
+      "gone": "{days, plural, one {gün əvvəl} other {gün əvvəl}}"
+    },
+    "timer": {
+      "start": "Başlat",
+      "pause": "Fasilə",
+      "goOn": "Davam et",
+      "again": "Əvvəldən yenidən başla",
+      "over": "Vaxt bitdi"
+    },
+    "image": {
+      "gone": "Bu şəkil artıq fayllarınızda yoxdur."
+    },
+    "spending": {
+      "month": "Bu ay, bunun {today} hissəsi bu gün",
+      "of": "{limit} limitindən {spent}",
+      "periods": {
+        "day": "Günün limiti",
+        "week": "Həftənin limiti",
+        "month": "Ayın limiti"
+      }
+    },
+    "health": {
+      "notYet": "Hələ heç bir telefon sağlamlıq məlumatlarınızı göndərmir.",
+      "connect": "Necə olduğunu gör",
+      "today": "Bu gün"
+    },
+    "bank": {
+      "notYet": "Hələ heç bir bank hesabı qoşulmayıb.",
+      "connect": "Bank qoş",
+      "unknown": "Məlum deyil"
+    }
   }
 }

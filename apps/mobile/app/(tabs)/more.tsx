@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
+import { usePagesHere } from "@/pages";
 import { useApi, useApp } from "@/state";
 import { useInMenus } from "@/ui/composer/message";
 import { Icon } from "@/ui/icons";
@@ -19,6 +20,7 @@ export default function More() {
   const tn = useTranslations("shared.interpreter");
   const tt = useTranslations("shared.tables");
   const tf = useTranslations("shared.features");
+  const tg = useTranslations("shared.pages");
   const theme = useTheme();
   const router = useRouter();
   const api = useApi();
@@ -26,7 +28,9 @@ export default function More() {
   const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
   const hidden: string[] = me.data?.user.preferences.hidden_features ?? [];
   const waysOut = useInMenus("ways_out");
+  const pages = usePagesHere();
   const items = [
+    ...(pages ? [{ icon: "pages" as const, label: tg("title"), go: () => router.push("/pages") }] : []),
     // An older instance has none, and an administrator can turn them off.
     ...(me.data?.features?.includes("tables") && !hidden.includes("tables")
       ? [{ icon: "table" as const, label: tt("title"), go: () => router.push("/tables") }]

@@ -63,25 +63,17 @@ Bragnan 是您自行托管的助手。它能记住对您重要的事情，处理
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="观看 Bragnan 的视频：球体及其全息影像的实际运行，时长 30 秒，带声音" width="800"></a>
 </p>
 
-<!-- from 6485946b76ad -->
+<!-- from 521fa9a0e052 -->
 ## 快速开始
 
 请先在浏览器中**[试用演示](https://docs.bragnan.com/demo/)**：真实界面，虚构数据，无需安装。
 
-**不想运行服务器？** [Bragnan Cloud](https://www.bragnan.com) 是同一款开源软件的托管服务：为您安装、更新和备份。自托管始终免费且功能完整；本仓库中的任何内容都不依赖该托管服务。
+**不想自己运行服务器？** [Bragnan Cloud](https://www.bragnan.com) 是同一款开源软件的托管服务：为您安装、更新和备份。自托管始终免费且功能完整；本仓库中的任何内容都不依赖该托管服务。
 
-**一条命令即可试用**，在任何机器上使用 Docker：PostgreSQL、API、工作进程和 Web 应用都在同一个容器中，所有内容都放在同一个数据卷中。
+**在自己的电脑上**，无需租用服务器，也无需输入命令：[电脑版应用](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) 会为您安装。或者手动安装：[Windows](docs/operations/install-windows.md)、
+[Mac](docs/operations/install-mac.md) 或 [Linux](docs/operations/install-linux.md)。
 
-```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
-docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
-```
-
-然后打开 `http://localhost:3000`。请参阅[全部放在一个容器中](docs/operations/all-in-one.md)。
-
-**在您自己的电脑上**，无需租用服务器，也无需输入命令：[电脑版应用](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) 会完成安装。或者手动安装：[Windows](docs/operations/install-windows.md)、[Mac](docs/operations/install-mac.md) 或 [Linux](docs/operations/install-linux.md)。
-
-**在服务器上，使用您的域名和 HTTPS：**
+**在服务器上，使用您自己的域名和 HTTPS：**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
@@ -89,27 +81,38 @@ curl -fsSL https://get.bragnan.com | sudo bash
 
 <details><summary>get.bragnan.com 没有响应？</summary>
 
-同一个安装脚本，直接从 GitHub 上的最新发布版本获取：
+同一个安装程序，直接来自 GitHub 上的最新发布版本：
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com 只是重定向到该文件，无论通过哪种方式，安装脚本都会根据发布版本的 `SHA256SUMS` 校验自身。
+get.bragnan.com 只是重定向到该文件；无论采用哪种方式，安装程序都会对照发布版本的 `SHA256SUMS` 校验自身。
 </details>
 
-安装脚本会询问域名、检查机器、在缺少 Docker 时询问是否安装、与机器上现有的服务并存安装、获取证书、创建首位管理员，最后给出要打开的地址。想在运行前先检查？[安装指南](https://docs.bragnan.com/operations/install) 说明了如何先验证脚本及其签名，以及每个选项（`check` 只检查；`--dry-run` 显示它将执行的操作）。
+安装程序会询问域名、检查机器、在缺少 Docker 时询问是否安装、与机器上已有的服务并存安装、获取证书、创建首位管理员，最后给出要打开的地址。想在运行前先检查？[安装指南](https://docs.bragnan.com/operations/install) 展示了如何先验证脚本及其签名，并说明所有选项（`check` 只检查；`--dry-run` 显示将执行的操作）。
 
-| | 单容器 | 安装脚本 |
+**单容器方案**：如果您已经在使用 Docker 或 Podman，想试用它，或将其部署在自己的代理后面：PostgreSQL、API、工作进程和 Web 应用都在一个容器中，所有内容都放在一个卷中。
+
+```sh
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+然后打开 `http://localhost:3000`。请参阅[单容器部署](docs/operations/all-in-one.md)，其中说明了使用 Podman 时有哪些变化。
+
+| | 单容器 | 安装程序 |
 |---|---|---|
-| 需要 | 任意容器引擎 | Linux、带 Compose 的 Docker（可代为安装） |
+| 需要 | 任意容器引擎 | Linux、Docker 及 Compose（安装程序可代为安装） |
 | HTTPS | 您的代理或平台 | Caddy 或您的代理 |
 | 代码沙箱、浏览器、语音 | 否 | 是 |
 | 逐项加固服务 | 否 | 是 |
 
-适用于 **Coolify**、**Dokploy** 和 **OpenShip** 的模板位于 [`deploy/platforms`](deploy/platforms)：请参阅[平台指南](docs/operations/platforms.md)。
+适用于 **Coolify**、**Dokploy** 和 **OpenShip** 的模板位于
+[`deploy/platforms`](deploy/platforms)：请参阅[平台指南](docs/operations/platforms.md)。
 
-空闲时，四个服务合计占用约 150 MiB 内存；空闲和负载下的测量数据请参阅[资源占用](docs/operations/resources.md)。
+空闲时，四个服务合计占用约 150 MiB 内存；空闲和负载下的测量数据请参阅
+[资源占用](docs/operations/resources.md)。
 
 <!-- from a79f434873e9 -->
 ## 从其他助手迁移
@@ -123,96 +126,101 @@ get.bragnan.com 只是重定向到该文件，无论通过哪种方式，安装�
 
 它支持读取24种：**OpenClaw、Hermes Agent、Claude Code、ChatGPT、Claude、Gemini**、Grok、DeepSeek、Mistral、Perplexity、OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、LibreChat、LobeHub、AnythingLLM、Khoj、Goose、Jan和Chatbox。您现有的内容会在导入前备份，导入可以撤销，自动化功能会以暂停状态导入。原始存档会以加密方式保留，直到您删除它。[指南](docs/guide/import-from-another-assistant.md)说明了如何从每种助手中获取文件，以及其中一些助手会遗漏哪些内容。
 
-<!-- from b994173df60e -->
-## 功能概览
+<!-- from 612d4285cdb2 -->
+## 它能做什么
 
-- **看得见的记忆。** 所学内容按主题和项目分类，并标注来源。您可以纠正、导出或让它遗忘；私密模式可阻止其学习。
-- **实时更新的记忆。** 它会重新读取您在线存储中选定文件夹的变更内容，在联系人中识别您提及的人物，并每周建议合并或遗忘哪些记忆。
-- **需审批的工作。** 任务看板与日历、定时/事件/签名Webhook触发的自动化流程、邮件账户、带版本管理的文件、分享链接及文本/代码编辑器。任何对外部产生影响的动作（发送、删除、支出）均需您确认。
-- **持续追踪的目标。** 设定需达成的目标：它会逐轮推进，每轮检查进度，并在预算范围内告知您任务完成或需要您介入。
-- **自定义数据表。** 求职申请、客户、库存、开支：您自定义列，以表格、卡片、日历或图表形式呈现。助手和自动化流程可填充数据、统计计数，且不会重复录入。支持导入CSV、Excel文件及Notion、Airtable导出数据。
-- **从录音到笔记。** 上传会议或语音备忘录：语音内容会按时间轴转录成文字，然后自动总结，包含决策事项和待办任务。
-- **视频通话的笔记。** 提供Google Meet、Zoom、Teams或Jitsi通话的链接并批准后，一个自称AI的访客会加入、收听并做笔记。不保留声音。实验性功能，默认关闭。
-- **区分声音。** 录音或通话的笔记可标明是哪个声音在说话，这一切在您自己的服务器上完成。
-- **笔记与文件合一。** 笔记可互相引用并带有评论，多人可同时在同一共享空间的同一文件中协作写作。
-- **自动归档的文件。** Bragnan 生成的内容以及您发送给它的内容，会根据您的规则和习惯自动归入相应文件夹。文件永久删除前，会显示其被引用的位置。
-- **您的银行与健康数据，仅读取。** 询问您的支出或睡眠情况。Bragnan无法支付或转账，健康数据除非您允许，否则不会发送到任何在线模型。实验性功能，默认关闭。
-- **重新提问并比较。** 修改您发送的消息，Bragnan 会基于修改后的内容回答，同时保留原始版本。将同一问题发给多个模型，并排阅读它们的回答，同时显示每个模型的成本。
-- **口译员。** 两个语言不通的人各自说自己的语言：Bragnan 用另一种语言书写和说出，并且不保留任何记忆。
-- **电话式对话。** 使用您自选的实时模型，它能即时响应并在您说话时自动静音，您还可向其展示摄像头或屏幕画面。经您批准后，它还能代拨电话。两项功能均为实验性，默认关闭。
-- **多模型支持，真实预算控制。** 支持OpenAI、Anthropic、Gemini、Mistral、DeepSeek、Grok，以及OpenRouter、Vercel AI Gateway等网关，十余种开源模型托管平台，任何兼容OpenAI的服务器或Ollama。模型间可设置备用方案，您可自定义价格，每次调用前均在数据库中检查预算限额。
-- **自主训练模型。** 基于数据表训练的小模型，能判断是否优于随机猜测；通过您纠正的示例训练语言模型完成特定任务；在模拟环境中学习行走的机器人。三种模型均可通过界面或语音指令训练。
-- **本地硬件运行模型。** 管理员一键下载可在服务器本地运行的模型：文本、图像、视频、音乐、语音。系统会提示您的设备能否运行。此功能为可选，默认不启用。
-- **全程可视化。** 每个请求的执行步骤实时流式传输并保留在活动记录中，以流程图或时间线形式呈现，包含每步使用的模型、Token消耗和费用。
-- **安全保险库。** 登录凭据、API密钥、笔记和一次性验证码，使用实例密钥加密，通过代理供助手调用，代理不会向助手泄露密钥内容。
-- **沙盒与浏览器。** 代码在隔离容器中运行；浏览器也在其中运行，您可通过实时视图接管操作进行登录。
-- **应用与MCP支持。** 经审核权限的签名WebAssembly应用及注册表、Rust SDK、助手为您编写和测试的应用，以及基于HTTP或stdio的MCP服务器。
-- **包。** 为单一目的整合的技能、自动化和连接，一键添加：自由职业、学习、求职。只取您需要的，或制作自己的包并分享给他人。
-- **与您的代理协作的代理。** 您的助手将工作交给您自己计算机上的编码代理（如 Claude Code 或 Codex），并询问其他使用 A2A 协议的代理。在您的代码编辑器中，Bragnan 是代理之一。默认关闭。
-- **直观可交互的答案。** 以卡片形式呈现，包含图表、表格、地图和示意图，以及滑块、表单和选择按钮，一键即可响应。零件、机器人或模拟运动以3D形式展示，可旋转查看和回放。同时提出多个问题：每个主题的卡片并列显示在球体旁。
-- **自我认知能力。** 询问Bragnan能做什么：它会告知已就绪的功能、未启用的功能及启用方法，其回答会链接到应用对应界面。管理员可通过语音指令修改设置。
-- **从工作中学习。** 处理复杂请求后，它会将有效方法保存为技能，并修正导致错误的技能。变更可自动应用或等待您确认，所有历史文本均可回溯恢复。
-- **演示一次。** 共享一个窗口，完成操作并说明您做了什么：Bragnan 会将其制作为技能。实验性功能，默认关闭。
-- **预算内深度研究。** 可搜索网页和学术论文，阅读PDF及办公文档，并行派遣辅助工具并实时报告进度；每个请求可独立设置预算和时间限制，运行中可动态调整。科学工具包（数据、R语言、CAD、化学、生物学等）为工坊提供专业领域工具。
-- **角色与自主权限。** 角色定义每位用户的操作权限和预算额度；三种模式（从谨慎到自由）控制助手无需确认即可执行的操作范围，所有设置均可随时调整。
-- **双重审核。** 在无需询问即可执行的操作中，每项重要操作均会事先对照您的请求进行审核。隐藏在页面和邮件中的指令会被清除，密钥和卡号未经您确认绝不外泄，您的个人数据可对模型服务商隐藏。
-- **您自己的检查。** 您编写的简短程序可在操作前后运行。它们可以让助手询问、拒绝或隐藏所读内容的一部分；它们绝不允许更多权限。
-- **全平台覆盖。** Web应用、手机应用、浏览器扩展及终端命令，均直接与您的实例配对；可从手机任意应用分享内容；支持22种聊天应用，包括Telegram、WhatsApp、Signal、Slack、Teams、Matrix、IRC、XMPP、LINE、Zalo、飞书、钉钉等；支持ntfy、Gotify、Pushover或自定义签名Webhook通知；支持浏览器端或服务器端语音，以及电脑任意程序的听写功能。支持22种语言，涵盖英语、阿拉伯语、中文和乌克兰语。
-- **在您的群组和主屏幕上。** 聊天应用中的群组可与一个共享空间关联，其成员可在那里询问该空间的文件和任务。手机小组件可询问Bragnan并显示待办事项。
-- **为运维而生。** 健康中心、统计面板、Prometheus指标、签名更新通知、加密备份与安全恢复。
-- **家庭或企业皆宜。** 家庭服务器无需开放端口即可访问。团队可使用OpenID Connect、SAML或LDAP登录，其目录可自动创建和关闭账户。程序和浏览器可运行在您的其他机器上，每个请求的时间和成本可上报至Langfuse或任何OpenTelemetry工具。
+- **看得见的记忆。** 它学到的东西会按主题和项目归档，并标明来源。您可以更正、导出或让它忘记；隐私模式会阻止它继续学习。
+- **保持最新的记忆。** 它会重新读取您在云盘中所选文件夹里的变更，在联系人中找到您指定的人物，并每周建议合并或遗忘哪些记忆。
+- **经您批准的工作。** 任务配有看板和日历；自动化可按计划、事件或签名 Webhook 触发；还有邮件账户、带版本的文件、分享链接，以及文本和代码编辑器。任何会产生外部影响的操作（发送、删除、支出）都会等待您决定。
+- **会坚持推进的目标。** 说出要达到什么：它会在预算内一轮接一轮地工作，每轮之后检查，并在完成或需要您时告知您。
+- **您自己的表格。** 申请、潜在客户、库存、开支：列由您选择，可显示为表格、卡片、日历或图表。助手和您的自动化会填充、统计这些表格，且绝不会重复添加同一项。支持导入 CSV 和 Excel 文件，以及 Notion 和 Airtable 的导出文件。
+- **您自己的页面。** 您的一天、任务、天气、表格、未读邮件、倒计时：您可以在主屏幕另一侧排列想要的组件，也可以直接请求一个页面。回答的任何部分都可以固定在那里。
+- **从录音到笔记。** 附上会议或语音备忘录：所说内容会连同时间点被记录下来，然后进行总结，并列出决定事项和待办任务。
+- **视频通话笔记。** 提供 Google Meet、Zoom、Teams 或 Jitsi 通话链接并批准：一个声明自己是 AI 的访客会加入、旁听并生成笔记。不会保留声音。实验性功能，默认关闭。
+- **区分声音。** 录音或通话的笔记可以标明是谁在说话，识别在您自己的服务器上完成。
+- **笔记与文件协同。** 笔记可以互相引用并带有评论，多人可以同时编辑共享空间中的同一个文件。
+- **自动归档的文件。** Bragnan 生成的文件和您发送给它的文件，会按照您的规则和习惯分别归入各自的文件夹。文件被永久删除前，您会看到它在哪里被使用。
+- **您的银行与健康数据，仅限读取。** 可以询问您花了多少钱或睡得怎么样。Bragnan 不能付款或转账，健康数据不会发送给任何在线模型，除非您允许。实验性功能，默认关闭。
+- **重新提问并比较。** 修改您发送的消息，Bragnan 会从那里继续回答，原版本保留在旁边。把同一个问题交给多个模型，并排阅读它们的回答，以及各自的费用。
+- **口译员。** 两个语言不通的人各说各的语言：Bragnan 会将其写下来并用另一种语言说出，且不会记住任何内容。
+- **像打电话一样交谈。** 使用您自己的实时模型，它会立即回答，并在您说话时停下；您还可以让它看摄像头或屏幕。经您批准后，它也可以替您拨打电话。两项均为实验性功能，默认关闭。
+- **任意模型，真实预算。** OpenAI、Anthropic、Gemini、Mistral、DeepSeek、Grok，OpenRouter 和 Vercel AI Gateway 等网关，十多家开源模型托管商，任何兼容 OpenAI 的服务器，或 Ollama。支持模型间回退、由您设定价格，并在每次调用前于数据库中检查支出限额。
+- **您自己训练的模型。** 基于您的某张表格训练一个小模型，它会先说明自己是否比猜测做得更好；用您修正过的示例教会语言模型一项任务；让机器人在模拟中学会行走。三者都可以通过界面或直接提问完成。
+- **或者在您自己的硬件上运行模型。** 管理员只需点击按钮，即可下载在服务器上运行的模型：文本、图像、视频、音乐、语音。每个模型都会说明您的机器能否运行它。可选功能，在您要求之前不会出现。
+- **每一步都可见。** 每个请求都是一次运行，其步骤会实时流式显示并保留在“活动”中，可以地图或时间线的形式查看，并显示每一步的模型、Token 数和费用。
+- **保险库。** 登录信息、API 密钥、笔记和一次性验证码，使用实例密钥加密；助手通过一个从不向它透露秘密的代理来使用这些内容。
+- **沙箱与浏览器。** 代码在受限容器中运行；浏览器也在其中运行，您可以从实时视图接管并登录。
+- **应用与 MCP。** 带签名、权限经过审核且支持注册表的 WebAssembly 应用，Rust SDK，助手为您编写并测试的应用，以及通过 HTTP 或 stdio 连接的 MCP 服务器。
+- **功能包。** 面向同一用途的技能、自动化和连接，可一次性添加：自由职业、学习、求职。只取您需要的，或制作自己的功能包分享给他人。
+- **与您的智能体协作的智能体。** 您的助手可以把工作交给您电脑上的编码智能体，例如 Claude Code 或 Codex，也可以向其他支持 A2A 的智能体请求协作。在您的代码编辑器中，Bragnan 也是其中一个智能体。默认关闭。
+- **看得见、用得上的回答。** 以卡片形式呈现，包含图表、表格、地图和示意图，以及按一下即可作答的滑块、表单和选项。零件、机器人或模拟运动可以以 3D 展示，供您旋转和回放。可以一次问几件事：每个主题的卡片都会显示在球体旁边。
+- **它了解自己。** 询问 Bragnan 能做什么：它会说明哪些已就绪、哪些已关闭以及如何启用，回答中还会链接到应用的相关界面。管理员可以通过提问更改设置。
+- **从工作中学习。** 完成一个困难的请求后，它会把有效的做法保存为技能，并修正导致错误的技能。更改可以自动生效，也可以等您确认，由您选择；任何较早的文本都可以恢复。
+- **演示一次即可。** 共享一个窗口，完成工作并说明您在做什么：Bragnan 会将其制作成技能。实验性功能，默认关闭。
+- **预算内的深度研究。** 它会搜索网页和科学论文，阅读 PDF 和办公文档，并行派出助手并随时汇报；每个请求都可以有自己的预算和时间，并可在运行中更改。科学套件（数据、R、CAD、化学、生物……）为它的工坊提供某个领域的工具。
+- **角色与自主权。** 角色规定每个人可以做什么、可以花多少；从谨慎到自由的三种模式决定助手可以在不询问的情况下做多少事，而且一切都可以调整。
+- **双重检查。** 在它无需询问即可行动的地方，每个重要操作都会事先对照您的请求进行检查。隐藏在网页和邮件中的指令会被剔除，密钥和卡号未经您同意绝不会外泄，您的个人数据也可以对模型服务隐藏。
+- **您自己的检查。** 您编写的简短程序会在操作前后运行。它们可以让助手询问、拒绝，或隐藏它读到的部分内容；但绝不会允许更多操作。
+- **随处可用。** Web 应用、手机应用、浏览器扩展和终端命令，直接与您的实例配对；可从手机上的任何应用向它分享内容；支持 22 个聊天应用，从 Telegram、WhatsApp、Signal、Slack、Teams 和 Matrix 到 IRC、XMPP、LINE、Zalo、Feishu 和 DingTalk；可通过 ntfy、Gotify、Pushover 或您自己的签名 Webhook 接收通知；支持浏览器或服务器上的语音，以及您电脑上任何程序中的听写。支持 22 种语言，从英语到阿拉伯语、中文和乌克兰语。
+- **在您的群组和主屏幕上。** 聊天应用中的群组可以对应一个共享空间，成员可以在群里询问其中的文件和任务。手机小组件可以向 Bragnan 提问，并显示等待处理的事项。
+- **为运行而构建。** 健康中心、统计信息、Prometheus 指标、签名更新通知、加密备份和安全恢复。
+- **居家或企业皆可。** 家中的服务器无需开放端口即可访问。团队可通过 OpenID Connect、SAML 或 LDAP 登录，并由目录服务创建和关闭账户。程序和浏览器可以在您的其他机器上运行，每个请求的耗时和费用可以发送到 Langfuse 或任何 OpenTelemetry 工具。
 
-<!-- from a643354c9529 -->
+<!-- from dd9f3c1b6203 -->
 ## 截图
 
-全新演示实例的真实界面截图，数据均为虚构，每次发布都会重新截取（在本地运行 `make screenshots`）。截图会跟随您的 GitHub 主题；点击即可查看大图。
+全新演示实例的真实界面截图，数据均为虚构，每次发布都会重新拍摄（在本地运行 `make screenshots`）。截图会随您的 GitHub 主题变化；点击即可查看大图。
 
 <table>
   <tr>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png" alt="工作中的球体，投射出它正在做的事"></picture></a><p align="center"><sub><b>它的工作，以全息影像呈现</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png">深色</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png" alt="可更改的数值，以及随之生成的订单，可保存为 PDF"></picture></a><p align="center"><sub><b>随您选择而变的文档</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png" alt="工作中的球体，正投射出它正在做的事"></picture></a><p align="center"><sub><b>它的工作，以全息图呈现</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png" alt="可更改的数量，以及随之变化的订单，可保存为 PDF"></picture></a><p align="center"><sub><b>随您的选择而变的文档</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png">深色</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-light.png" alt="一个包含时钟、天气、日期、月份、任务和倒计时的页面"></picture></a><p align="center"><sub><b>您自己的页面</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-light.png" alt="每个页面都以卡片形式展示，并带有缩略图"></picture></a><p align="center"><sub><b>一览您的所有页面</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-dark.png">深色</a></sub></p></td>
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="看板上的任务"></picture></a><p align="center"><sub><b>任务</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">深色</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="智能体所知"></picture></a><p align="center"><sub><b>记忆</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="智能体所知道的内容"></picture></a><p align="center"><sub><b>记忆</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">深色</a></sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="活动：过往运行及其步骤"></picture></a><p align="center"><sub><b>活动</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">深色</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="统计：Token、运行次数与费用"></picture></a><p align="center"><sub><b>统计</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="活动：过去的运行及其步骤"></picture></a><p align="center"><sub><b>活动</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="统计：Token、运行次数和费用"></picture></a><p align="center"><sub><b>统计</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">深色</a></sub></p></td>
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="带有滑块、图表和表格的回答"></picture></a><p align="center"><sub><b>可用的回答</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">深色</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="3D 回答：地球和月球围绕太阳运行"></picture></a><p align="center"><sub><b>3D 回答</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">深色</a></sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="请求详情：计划与操作"></picture></a><p align="center"><sub><b>请求的每一步</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">深色</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="记忆图谱"></picture></a><p align="center"><sub><b>记忆图谱</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="请求详情：它的计划和操作"></picture></a><p align="center"><sub><b>请求的每一步</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="记忆地图"></picture></a><p align="center"><sub><b>记忆地图</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">深色</a></sub></p></td>
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="助手学会的技能"></picture></a><p align="center"><sub><b>它学到了什么</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">深色</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="在模拟中学会行走的机器人"></picture></a><p align="center"><sub><b>您训练的模型</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="在模拟中学会走路的机器人"></picture></a><p align="center"><sub><b>您训练的模型</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">深色</a></sub></p></td>
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="正在编辑的文件"></picture></a><p align="center"><sub><b>可编辑的文件</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">深色</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="三种自主模式"></picture></a><p align="center"><sub><b>自主程度由您决定</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="三种自主模式"></picture></a><p align="center"><sub><b>自由度由您决定</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">深色</a></sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="求职申请一览表"></picture></a><p align="center"><sub><b>表格</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">深色</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="可用于向它发消息的聊天应用"></picture></a><p align="center"><sub><b>来自您的聊天应用</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png" alt="一张列出求职申请的表格"></picture></a><p align="center"><sub><b>表格</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tables-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png" alt="可用来给它发消息的聊天应用"></picture></a><p align="center"><sub><b>通过您的聊天应用</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/chats-dark.png">深色</a></sub></p></td>
   </tr>
 </table>
 
 ### 在手机上
 
-在手机浏览器中使用同一个 Bragnan，您还可以将其添加到主屏幕。另有
-[适用于 iPhone 和 Android 的应用](docs/operations/mobile.md)。
+在手机浏览器中也能使用同一个 Bragnan，还可以将其添加到主屏幕。另有 [iPhone 和 Android 应用](docs/operations/mobile.md)。
 
 <table>
   <tr>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png" alt="手机上的球体，周围是菜单"></picture></a><p align="center"><sub><b>球体周围的一切</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png">深色</a></sub></p></td>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png" alt="手机上的回答，带有可更改的数值"></picture></a><p align="center"><sub><b>可更改的回答</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png">深色</a></sub></p></td>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png" alt="手机上的订单，可保存为 PDF"></picture></a><p align="center"><sub><b>文档</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png">深色</a></sub></p></td>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png" alt="手机上的任务列表"></picture></a><p align="center"><sub><b>任务</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png">深色</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png" alt="手机上的球体，周围是菜单"></picture></a><p align="center"><sub><b>球体周围的一切</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png">深色</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png" alt="手机上的回答，带有可调整的数值"></picture></a><p align="center"><sub><b>可更改的回答</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png">深色</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png" alt="手机上的订单，可保存为 PDF"></picture></a><p align="center"><sub><b>文档</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png">深色</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png" alt="手机上的任务列表"></picture></a><p align="center"><sub><b>任务</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png">深色</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-light.png" alt="手机上的小组件页面"></picture></a><p align="center"><sub><b>页面</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-dark.png">深色</a></sub></p></td>
   </tr>
 </table>
 

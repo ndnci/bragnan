@@ -16,6 +16,7 @@ const KINDS = [
   "comments",
   "guidance",
   "files",
+  "pages",
 ] as const;
 export type ChangeKind = (typeof KINDS)[number];
 

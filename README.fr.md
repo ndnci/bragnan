@@ -69,27 +69,17 @@ version](docs/operations/install-count.md), rien d’autre.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Regardez la vidéo de Bragnan : la sphère et son hologramme en action, 30 secondes, avec du son" width="800"></a>
 </p>
 
-<!-- from 6485946b76ad -->
+<!-- from 521fa9a0e052 -->
 ## Démarrage rapide
 
-**[Essayer la démo](https://docs.bragnan.com/demo/)** en premier, dans votre navigateur : la vraie interface avec
+**[Essayer la démo](https://docs.bragnan.com/demo/)** d’abord, dans votre navigateur : la vraie interface avec
 des données fictives, rien à installer.
 
-**Vous préférez ne pas lancer de serveur ?** [Bragnan Cloud](https://www.bragnan.com) est l’hébergement géré de ce
-même logiciel libre : installé, mis à jour et sauvegardé pour vous. L’auto-hébergement reste gratuit et
+**Vous préférez ne pas faire tourner de serveur ?** [Bragnan Cloud](https://www.bragnan.com) est l’hébergement géré de ce
+même logiciel open source : installé, mis à jour et sauvegardé pour vous. L’auto-hébergement reste gratuit et
 complet ; rien dans ce dépôt ne dépend du service hébergé.
 
-**Essayez-le en une seule commande**, avec Docker sur n’importe quelle machine : PostgreSQL, l’API, le worker et
-l’app web dans un seul conteneur, le tout dans un seul volume.
-
-```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
-docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
-```
-
-Ouvrez ensuite `http://localhost:3000`. Voir [Tout dans un seul conteneur](docs/operations/all-in-one.md).
-
-**Sur votre propre PC**, sans serveur à louer ni commande à taper : [l’app pour ordinateurs](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) l’installe. Ou manuellement : [Windows](docs/operations/install-windows.md),
+**Sur votre propre PC**, sans serveur à louer ni commande à taper : [l’app pour ordinateur](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) l’installe. Ou à la main : [Windows](docs/operations/install-windows.md),
 [Mac](docs/operations/install-mac.md) ou [Linux](docs/operations/install-linux.md).
 
 **Sur un serveur, avec votre domaine et HTTPS :**
@@ -106,20 +96,30 @@ Le même installateur, directement depuis la dernière version publiée sur GitH
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com ne fait que rediriger vers ce fichier, et l’installateur vérifie sa propre intégrité par rapport au
-`SHA256SUMS` de la version, dans un cas comme dans l’autre.
+get.bragnan.com ne fait que rediriger vers ce fichier, et l’installateur vérifie son intégrité à l’aide du fichier
+`SHA256SUMS` de la version publiée, dans un cas comme dans l’autre.
 </details>
 
 L’installateur demande le domaine, vérifie la machine, propose d’installer Docker s’il manque,
-s’installe à côté de ce qui tourne déjà, obtient un certificat, crée le premier administrateur
+s’installe à côté de ce qui tourne déjà sur la machine, obtient un certificat, crée le premier administrateur
 et se termine sur l’adresse à ouvrir. Vous préférez vérifier avant de lancer ? Le
 [guide d’installation](https://docs.bragnan.com/operations/install) montre comment vérifier d’abord le script
-et sa signature, ainsi que toutes les options (`check` se contente de regarder ; `--dry-run` montre ce qu’il
+et sa signature, ainsi que chaque option (`check` se contente de regarder ; `--dry-run` montre ce qu’il
 ferait).
+
+**Dans un seul conteneur**, si vous utilisez déjà Docker ou Podman, pour l’essayer ou derrière votre propre proxy : PostgreSQL, l’API, le worker et
+l’app web dans un seul conteneur, le tout dans un seul volume.
+
+```sh
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Ouvrez ensuite `http://localhost:3000`. Voir [Tout dans un seul conteneur](docs/operations/all-in-one.md), qui indique ce qui change avec Podman.
 
 | | Un conteneur | Installateur |
 |---|---|---|
-| Requiert | n’importe quel moteur de conteneurs | Linux, Docker avec Compose (proposé) |
+| Prérequis | n’importe quel moteur de conteneurs | Linux, Docker avec Compose (proposé) |
 | HTTPS | votre proxy ou votre plateforme | Caddy, ou votre proxy |
 | Bac à sable de code, navigateur, voix | non | oui |
 | Services durcis un par un | non | oui |
@@ -127,8 +127,8 @@ ferait).
 Des modèles pour **Coolify**, **Dokploy** et **OpenShip** se trouvent dans
 [`deploy/platforms`](deploy/platforms) : voir [le guide des plateformes](docs/operations/platforms.md).
 
-Au repos, les quatre services utilisent ensemble environ 150 MiB de mémoire vive ; voir
-[Utilisation des ressources](docs/operations/resources.md) pour les mesures au repos et sous charge.
+Au repos, les quatre services utilisent ensemble environ 150 Mio de mémoire vive ; voir
+[Utilisation des ressources](docs/operations/resources.md) pour les mesures au repos et en charge.
 
 <!-- from a79f434873e9 -->
 ## Passer d’un autre assistant
@@ -146,58 +146,60 @@ Chatbox. Ce que vous avez est sauvegardé juste avant, une importation peut êtr
 est conservée, chiffrée, jusqu’à ce que vous la supprimiez. Le [guide](docs/guide/import-from-another-assistant.md) explique comment obtenir le fichier
 depuis chacun d’eux, et ce que certains omettent.
 
-<!-- from b994173df60e -->
+<!-- from 612d4285cdb2 -->
 ## Ce qu’il fait
 
-- **Une mémoire que vous voyez.** Ce qu’il apprend est classé par sujets et projets, avec la source. Vous le corrigez, l’exportez ou le faites oublier ; le mode privé l’empêche d’apprendre.
-- **Une mémoire qui reste à jour.** Il relit ce qui change dans les dossiers que vous choisissez dans votre stockage en ligne, trouve dans vos contacts les personnes que vous nommez, et propose une fois par semaine quels souvenirs fusionner ou oublier.
-- **Du travail, avec approbation.** Des tâches avec un tableau et un calendrier, des automatisations planifiées, sur événements ou sur webhooks signés, des comptes e-mail, des fichiers avec versions, des liens de partage et un éditeur de texte et de code. Tout ce qui a un effet à l’extérieur (envoi, suppression, dépense) attend votre décision.
-- **Des objectifs qu’il tient.** Dites ce qui doit être atteint : il travaille tour après tour, vérifie après chaque tour, et vous dit quand c’est fait ou quand il a besoin de vous, dans votre budget.
-- **Vos propres tableaux.** Candidatures, prospects, stock, dépenses : les colonnes que vous choisissez, affichées en tableau, cartes, calendrier ou graphique. L’assistant et vos automatisations les remplissent, y comptent et n’ajoutent jamais deux fois la même chose. Les fichiers CSV et Excel, ainsi que les exports de Notion et Airtable, s’importent.
-- **D’un enregistrement à ses notes.** Joignez une réunion ou un mémo vocal : ce qui est dit est retranscrit avec ses horodatages, puis résumé, avec ce qui a été décidé et les tâches à faire.
-- **Les notes d’un appel vidéo.** Donnez le lien d’un appel Google Meet, Zoom, Teams ou Jitsi et approuvez-le : un invité qui se présente comme une IA
-  entre, écoute et prend les notes. Aucun son n’est conservé. Expérimental, et désactivé par défaut.
-- **Des voix distinguées.** Les notes d’un enregistrement ou d’un appel peuvent indiquer quelle voix parle, calculé sur votre propre serveur.
-- **Notes et fichiers ensemble.** Les notes se nomment entre elles et portent des commentaires, et plusieurs personnes écrivent dans le même fichier d’un espace
-  partagé en même temps.
-- **Des fichiers qui se rangent tout seuls.** Ce que Bragnan produit et ce que vous lui envoyez vont chacun dans un dossier dédié, selon vos règles et vos habitudes. Avant qu’un fichier ne soit supprimé définitivement, vous voyez où il est utilisé.
-- **Votre banque et votre santé, en lecture seule.** Demandez ce que vous avez dépensé ou comment vous avez dormi. Bragnan ne peut pas payer ni déplacer d’argent, et les données
-  de santé ne vont vers aucun modèle en ligne sauf si vous l’autorisez. Expérimental, et désactivé par défaut.
-- **Redemander, et comparer.** Modifiez un message que vous avez envoyé et Bragnan répond à partir de là, la première version conservée à côté. Posez la même question à plusieurs modèles et lisez leurs réponses côte à côte, avec le coût de chacun.
+- **Des souvenirs que vous voyez.** Ce qu’il apprend est classé par sujet et par projet, avec sa provenance. Vous le corrigez, l’exportez ou le faites oublier ; le mode privé l’empêche d’apprendre.
+- **Des souvenirs qui restent à jour.** Il relit ce qui change dans les dossiers que vous choisissez dans vos stockages en ligne, retrouve dans vos contacts les personnes que vous nommez et propose une fois par semaine quels souvenirs fusionner ou oublier.
+- **Du travail, avec votre accord.** Des tâches avec un tableau et un calendrier, des automatisations planifiées, déclenchées par des événements ou par des webhooks signés, des comptes e-mail, des fichiers avec versions, des liens de partage et un éditeur de texte et de code. Tout ce qui a un effet à l’extérieur (envoyer, supprimer, dépenser) attend votre décision.
+- **Des objectifs qu’il poursuit.** Dites ce qui doit être atteint : il travaille tour après tour, vérifie après chacun et vous dit quand c’est terminé ou quand il a besoin de vous, dans votre budget.
+- **Vos propres tableaux.** Candidatures, prospects, stock, dépenses : les colonnes que vous choisissez, affichées en tableau, en cartes, en calendrier ou en graphique. L’assistant et vos automatisations les remplissent, y comptent et n’ajoutent jamais deux fois la même chose. Les fichiers CSV et Excel, ainsi que les exports de Notion et d’Airtable, s’importent.
+- **Vos propres pages.** Votre journée, vos tâches, la météo, un tableau, vos e-mails non lus, un compte à rebours : vous disposez les widgets que vous voulez de l’autre côté de l’écran d’accueil, ou vous demandez une page. N’importe quelle partie d’une réponse peut y être épinglée.
+- **D’un enregistrement à ses notes.** Joignez une réunion ou un mémo vocal : ce qui est dit est retranscrit avec les horodatages, puis résumé, avec ce qui a été décidé et les tâches à faire.
+- **Les notes d’un appel vidéo.** Donnez le lien d’un appel Google Meet, Zoom, Teams ou Jitsi et approuvez-le : un invité qui se présente comme une IA entre, écoute et prend les notes. Aucun son n’est conservé. Expérimental, et désactivé au départ.
+- **Des voix que l’on distingue.** Les notes d’un enregistrement ou d’un appel peuvent indiquer quelle voix parle, ce qui est déterminé sur votre propre serveur.
+- **Notes et fichiers ensemble.** Les notes se citent entre elles et portent des commentaires, et plusieurs personnes écrivent en même temps dans le même fichier d’un espace partagé.
+- **Des fichiers qui se rangent tout seuls.** Ce que Bragnan produit et ce que vous lui envoyez vont chacun dans leur propre dossier, selon vos règles et vos habitudes. Avant qu’un fichier soit supprimé définitivement, vous voyez où il est utilisé.
+- **Votre banque et votre santé, en lecture seule.** Demandez ce que vous avez dépensé ou comment vous avez dormi. Bragnan ne peut ni payer ni déplacer d’argent, et les données de santé ne vont à aucun modèle en ligne sauf si vous l’autorisez. Expérimental, et désactivé au départ.
+- **Redemandez, et comparez.** Modifiez un message que vous avez envoyé et Bragnan répond à partir de là, la première version restant à côté. Posez la même question à plusieurs modèles et lisez leurs réponses côte à côte, avec ce que chacun a coûté.
 - **Un interprète.** Deux personnes qui ne partagent pas de langue parlent chacune la leur : Bragnan l’écrit et le dit dans l’autre, et n’en garde aucun souvenir.
-- **Parlez comme au téléphone.** Avec votre propre modèle en temps réel, il répond aussitôt, s’arrête quand vous parlez, et vous pouvez lui montrer votre caméra ou votre écran. Il peut aussi appeler un numéro pour vous, une fois que vous avez approuvé l’appel. Les deux sont expérimentaux, et désactivés au départ.
-- **N’importe quel modèle, de vrais budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, des passerelles comme OpenRouter et Vercel AI Gateway, une douzaine d’hébergeurs de modèles ouverts, n’importe quel serveur compatible OpenAI, ou Ollama. Des bascules entre modèles, des prix que vous fixez, et des limites de dépenses vérifiées dans la base de données avant chaque appel.
-- **Des modèles que vous entraînez vous-même.** Un petit modèle sur l’un de vos tableaux, qui dit d’abord s’il fait mieux qu’une supposition ; un modèle de langage formé à une tâche à partir d’exemples que vous avez corrigés ; un robot qui apprend à marcher dans une simulation. Les trois depuis un écran, ou en demandant.
-- **Ou des modèles sur votre propre matériel.** D’un bouton, un administrateur télécharge des modèles qui tournent sur le serveur : texte, images, vidéo, musique, parole. Chacun dit si votre machine peut le faire tourner. Optionnel, et absent jusqu’à ce que vous le demandiez.
-- **Chaque étape visible.** Chaque demande est une exécution dont les étapes sont diffusées en direct et restent dans l’Activité, sous forme de carte ou de chronologie, avec le modèle, les tokens et le coût de chacune.
-- **Un coffre.** Identifiants, clés API, notes et codes à usage unique, chiffrés avec la clé de l’instance, utilisés par l’assistant via un intermédiaire qui ne lui montre jamais le secret.
-- **Un bac à sable et un navigateur.** Le code s’exécute dans des conteneurs verrouillés ; le navigateur y tourne aussi, et vous pouvez prendre le contrôle depuis une vue en direct pour vous connecter.
-- **Apps et MCP.** Des apps WebAssembly signées avec des permissions vérifiées et des registres, un SDK Rust, des apps que l’assistant écrit et teste pour vous, et des serveurs MCP sur HTTP ou stdio.
-- **Packs.** Skills, automatismes et connexions pour un seul objectif, ajoutés en une fois : travail indépendant, études, recherche d’emploi. Ne prenez que ce que vous voulez, ou créez votre propre pack et donnez-le à d’autres.
-- **Des agents qui travaillent avec les vôtres.** Votre assistant confie du travail à l’agent de codage de votre propre ordinateur, comme Claude Code ou Codex, et interroge les agents d’autres personnes qui parlent A2A. Dans votre éditeur de code, Bragnan est l’un des agents. Désactivé par défaut.
-- **Des réponses que vous voyez et utilisez.** Disposées dans une carte, avec des graphiques, tableaux, cartes et diagrammes, et des curseurs, formulaires et choix qui répondent d’une pression. Une pièce, un robot ou un mouvement simulé s’affiche en 3D, pour tourner autour et rejouer. Demandez plusieurs choses à la fois : chaque sujet a sa carte à côté de la sphère.
-- **Il se connaît.** Demandez ce que Bragnan peut faire : il dit ce qui est prêt, ce qui est désactivé et comment l’obtenir, et ses réponses renvoient aux écrans de l’app. Les administrateurs modifient les réglages en demandant.
-- **Il apprend de son travail.** Après une demande difficile, il garde ce qui a fonctionné comme un skill et corrige le skill qui l’a mené dans l’erreur. Les changements s’appliquent seuls ou attendent votre accord, comme vous le choisissez, et tout texte antérieur peut être rétabli.
-- **Montrez-le-lui une fois.** Partagez une fenêtre, faites le travail et dites ce que vous faites : Bragnan en fait un skill. Expérimental, et désactivé par défaut.
-- **Recherche approfondie, dans un budget.** Il cherche sur le web et dans les articles scientifiques, lit des PDF et des documents bureautiques, envoie des assistants en parallèle et rend compte en cours de route ; chaque demande peut avoir son propre budget et son propre temps, modifiables pendant l’exécution. Des kits scientifiques (données, R, CAO, chimie, biologie…) donnent à son atelier les outils d’un domaine.
-- **Rôles et autonomie.** Les rôles définissent ce que chaque personne peut faire et dépenser ; trois modes, de prudent à libre, fixent à quel point l’assistant peut agir sans demander, et tout reste ajustable.
-- **Surveillé par un second regard.** Là où il agit sans demander, chaque action importante est d’abord comparée à votre demande. Les ordres cachés dans les pages et les e-mails sont retirés, les clés et les numéros de carte ne partent jamais sans vous, et vos données personnelles peuvent être cachées du service de votre modèle.
-- **Vos propres vérifications.** De courts programmes à vous s’exécutent avant ou après une action. Ils peuvent faire en sorte que l’assistant demande, refuse ou cache une partie de ce qu’il a lu ; ils n’autorisent jamais plus.
-- **Partout où vous êtes.** L’app web, une app téléphone, une extension navigateur et une commande pour votre terminal, appairés directement à votre instance ; ce que vous partagez avec elle depuis n’importe quelle app de votre téléphone ; 22 apps de chat, de Telegram, WhatsApp, Signal, Slack, Teams et Matrix à IRC, XMPP, LINE, Zalo, Feishu et DingTalk ; des notifications dans ntfy, Gotify, Pushover ou un webhook signé à vous ; la voix dans le navigateur ou sur le serveur, et la dictée dans n’importe quel programme de votre ordinateur. En 22 langues, de l’anglais à l’arabe, au chinois et à l’ukrainien.
-- **Dans vos groupes et sur votre écran d’accueil.** Un groupe d’une app de messagerie peut concerner un espace partagé, et ses membres y posent des questions sur
-  ses fichiers et ses tâches. Les widgets du téléphone interrogent Bragnan et montrent ce qui attend.
-- **Conçu pour être exécuté.** Un centre de santé, des statistiques, des métriques Prometheus, des avis de mise à jour signés, des sauvegardes chiffrées et des restaurations sûres.
-- **Chez vous ou en entreprise.** Un serveur à la maison est accessible sans ouvrir de port. Une équipe se connecte avec OpenID Connect, SAML ou LDAP, et son annuaire crée et ferme les comptes. Les programmes et les navigateurs peuvent tourner sur d’autres machines qui vous appartiennent, et le temps et le coût de chaque demande peuvent aller à Langfuse ou à tout outil OpenTelemetry.
+- **Parlez comme au téléphone.** Avec un modèle temps réel à vous, il répond aussitôt et s’arrête quand vous parlez, et vous pouvez lui montrer votre caméra ou votre écran. Il peut aussi appeler un numéro pour vous, une fois que vous avez approuvé l’appel. Les deux sont expérimentaux, et désactivés au départ.
+- **N’importe quel modèle, de vrais budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, des passerelles comme OpenRouter et Vercel AI Gateway, une douzaine d’hébergeurs de modèles ouverts, n’importe quel serveur compatible OpenAI, ou Ollama. Des replis entre modèles, des prix que vous fixez et des limites de dépense vérifiées dans la base de données avant chaque appel.
+- **Des modèles que vous entraînez vous-même.** Un petit modèle sur l’un de vos tableaux, qui dit d’abord s’il fait mieux qu’une supposition ; un modèle de langue à qui l’on apprend une tâche à partir d’exemples que vous avez corrigés ; un robot qui apprend à marcher dans une simulation. Les trois depuis un écran, ou en le demandant.
+- **Ou des modèles sur votre propre matériel.** Avec un bouton, un administrateur télécharge des modèles qui tournent sur le serveur : texte, images, vidéo, musique, parole. Chacun indique si votre machine peut le faire tourner. En option, et absent tant que vous ne le demandez pas.
+- **Chaque étape visible.** Chaque demande est une exécution dont les étapes s’affichent en direct et restent dans l’activité, sous forme de carte ou de chronologie, avec le modèle, les tokens et le coût de chacune.
+- **Un coffre.** Identifiants, clés d’API, notes et codes à usage unique, chiffrés avec la clé de l’instance, utilisés par l’assistant via un courtier qui ne lui montre jamais le secret.
+- **Un bac à sable et un navigateur.** Le code tourne dans des conteneurs verrouillés ; le navigateur y tourne aussi, et vous pouvez prendre la main depuis une vue en direct pour vous connecter.
+- **Des apps et MCP.** Des apps WebAssembly signées, avec des permissions et des registres contrôlés, un SDK Rust, des apps que l’assistant écrit et teste pour vous, et des serveurs MCP sur HTTP ou stdio.
+- **Des packs.** Des skills, des automatisations et des connexions pour un même usage, ajoutés d’un coup : travail indépendant, études, recherche d’emploi. Prenez seulement ce que vous voulez, ou créez votre propre pack et donnez-le à d’autres.
+- **Des agents qui travaillent avec les vôtres.** Votre assistant confie du travail à l’agent de codage de votre propre ordinateur, comme Claude Code ou Codex, et interroge les agents d’autres personnes qui parlent A2A. Dans votre éditeur de code, Bragnan est l’un des agents. Désactivé au départ.
+- **Des réponses que vous voyez et utilisez.** Présentées dans une carte, avec des graphiques, des tableaux, des cartes et des schémas, et des curseurs, des formulaires et des choix qui répondent sur simple pression. Une pièce, un robot ou un mouvement simulé s’affiche en 3D, à faire tourner et à rejouer. Posez plusieurs choses à la fois : chaque sujet a sa carte à côté de la sphère.
+- **Il se connaît.** Demandez ce que Bragnan sait faire : il dit ce qui est prêt, ce qui est désactivé et comment l’obtenir, et ses réponses renvoient aux écrans de l’app. Les administrateurs changent les réglages en le demandant.
+- **Il apprend de son travail.** Après une demande difficile, il garde ce qui a marché sous forme de skill et corrige le skill qui l’a induit en erreur. Les changements s’appliquent seuls ou attendent votre accord, selon votre choix, et tout texte antérieur peut être rétabli.
+- **Montrez-lui une fois.** Partagez une fenêtre, faites le travail et dites ce que vous faites : Bragnan en fait un skill. Expérimental, et désactivé au départ.
+- **Recherche approfondie, dans un budget.** Il cherche sur le web et dans les articles scientifiques, lit les PDF et les documents bureautiques, envoie des aides en parallèle et fait son rapport en cours de route ; chaque demande peut avoir son propre budget et sa propre durée, modifiables pendant qu’elle tourne. Des kits scientifiques (données, R, CAO, chimie, biologie…) donnent à son atelier les outils d’un domaine.
+- **Des rôles et de l’autonomie.** Les rôles disent ce que chaque personne peut faire et dépenser ; trois modes, du prudent au libre, fixent ce que l’assistant peut faire sans demander, et tout reste réglable.
+- **Surveillé par un second regard.** Là où il agit sans demander, chaque action lourde est vérifiée au préalable par rapport à votre demande. Les consignes cachées dans les pages et les e-mails sont retirées, les clés et les numéros de carte ne partent jamais sans vous, et vos données personnelles peuvent être masquées au service de votre modèle.
+- **Vos propres contrôles.** De courts programmes à vous s’exécutent avant ou après une action. Ils peuvent obliger l’assistant à demander, à refuser ou à masquer une partie de ce qu’il a lu ; ils n’autorisent jamais davantage.
+- **Partout où vous êtes.** L’app web, une app pour téléphone, une extension de navigateur et une commande pour votre terminal, appairées directement à votre instance ; ce que vous lui partagez depuis n’importe quelle app de votre téléphone ; 22 apps de discussion, de Telegram, WhatsApp, Signal, Slack, Teams et Matrix à IRC, XMPP, LINE, Zalo, Feishu et DingTalk ; des notifications dans ntfy, Gotify, Pushover ou un webhook signé à vous ; la voix dans le navigateur ou sur le serveur, et la dictée dans n’importe quel programme de votre ordinateur. En 22 langues, de l’anglais à l’arabe, au chinois et à l’ukrainien.
+- **Dans vos groupes et sur votre écran d’accueil.** Un groupe d’une app de discussion peut être lié à un espace partagé, et ses membres y interrogent ses fichiers et ses tâches. Les widgets du téléphone demandent quelque chose à Bragnan et montrent ce qui attend.
+- **Conçu pour tourner.** Un centre de santé, des statistiques, des métriques Prometheus, des avis de mise à jour signés, des sauvegardes chiffrées et des restaurations sûres.
+- **À la maison ou en entreprise.** Un serveur à la maison est accessible sans ouvrir de port. Une équipe se connecte avec OpenID Connect, SAML ou LDAP, et son annuaire crée et ferme les comptes. Des programmes et des navigateurs peuvent tourner sur d’autres machines à vous, et la durée et le coût de chaque demande peuvent être envoyés à Langfuse ou à n’importe quel outil OpenTelemetry.
 
-<!-- from a643354c9529 -->
+<!-- from dd9f3c1b6203 -->
 ## Captures d’écran
 
-De vraies captures d’écran d’une instance de démo toute neuve, avec des données fictives, refaites à chaque version (`make screenshots` en local). Elles suivent votre thème GitHub ; cliquez sur l’une d’elles pour l’ouvrir en grand.
+De vraies captures d’écran d’une instance de démonstration neuve, avec des données fictives, refaites à chaque version
+(`make screenshots` en local). Elles suivent votre thème GitHub ; cliquez sur l’une d’elles pour l’ouvrir en grand.
 
 <table>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png" alt="La sphère au travail, qui projette ce qu’elle fait"></picture></a><p align="center"><sub><b>Son travail, en hologramme</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png">sombre</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png" alt="Des quantités à modifier et la commande qui en découle, à enregistrer en PDF"></picture></a><p align="center"><sub><b>Des documents qui suivent vos choix</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png">sombre</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png" alt="Des quantités à modifier, et la commande qui en découle, à enregistrer en PDF"></picture></a><p align="center"><sub><b>Des documents qui suivent vos choix</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png">sombre</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-light.png" alt="Une page avec une horloge, la météo, le jour, un mois, des tâches et un compte à rebours"></picture></a><p align="center"><sub><b>Des pages à vous</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-dark.png">sombre</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-light.png" alt="Chaque page en carte, avec une petite vignette"></picture></a><p align="center"><sub><b>Toutes vos pages d’un seul coup</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-dark.png">sombre</a></sub></p></td>
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="Des tâches sur un tableau"></picture></a><p align="center"><sub><b>Tâches</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">sombre</a></sub></p></td>
@@ -209,7 +211,7 @@ De vraies captures d’écran d’une instance de démo toute neuve, avec des do
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="Une réponse avec des curseurs, un graphique et un tableau"></picture></a><p align="center"><sub><b>Des réponses à utiliser</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">sombre</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="Une réponse en 3D : la Terre et la Lune autour du Soleil"></picture></a><p align="center"><sub><b>Réponses en 3D</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">sombre</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="Une réponse en 3D : la Terre et la Lune autour du Soleil"></picture></a><p align="center"><sub><b>Des réponses en 3D</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">sombre</a></sub></p></td>
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="Les détails d’une demande : son plan et ses actions"></picture></a><p align="center"><sub><b>Chaque étape d’une demande</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">sombre</a></sub></p></td>
@@ -236,10 +238,11 @@ Le même Bragnan dans le navigateur d’un téléphone, où vous pouvez l’ajou
 
 <table>
   <tr>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png" alt="La sphère sur un téléphone, avec le menu autour"></picture></a><p align="center"><sub><b>Tout autour de la sphère</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png">sombre</a></sub></p></td>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png" alt="Une réponse sur un téléphone, avec des valeurs à modifier"></picture></a><p align="center"><sub><b>Des réponses que vous pouvez modifier</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png">sombre</a></sub></p></td>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png" alt="Une commande sur un téléphone, à enregistrer en PDF"></picture></a><p align="center"><sub><b>Documents</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png">sombre</a></sub></p></td>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png" alt="La liste des tâches sur un téléphone"></picture></a><p align="center"><sub><b>Tâches</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png">sombre</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png" alt="La sphère sur un téléphone, avec le menu autour"></picture></a><p align="center"><sub><b>Tout autour de la sphère</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png">sombre</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png" alt="Une réponse sur un téléphone, avec des valeurs à modifier"></picture></a><p align="center"><sub><b>Des réponses que vous pouvez modifier</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png">sombre</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png" alt="Une commande sur un téléphone, à enregistrer en PDF"></picture></a><p align="center"><sub><b>Documents</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png">sombre</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png" alt="La liste des tâches sur un téléphone"></picture></a><p align="center"><sub><b>Tâches</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png">sombre</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-light.png" alt="Une page de widgets sur un téléphone"></picture></a><p align="center"><sub><b>Pages</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-light.png">clair</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-dark.png">sombre</a></sub></p></td>
   </tr>
 </table>
 

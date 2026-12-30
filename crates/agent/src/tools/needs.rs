@@ -28,6 +28,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         | "delete_rows"
         | "change_table"
         | "copy_data"
+        | "change_page"
         | "create_reminder"
         | "cancel_reminder"
         | "save_skill"

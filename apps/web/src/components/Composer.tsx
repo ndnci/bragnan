@@ -17,8 +17,10 @@ import {
   IconMicrophone,
   IconPaperclip,
   IconPhone,
+  IconPinned,
   IconPlayerStopFilled,
   IconPlus,
+  IconRestore,
   IconRocket,
   IconShieldCheck,
   IconTargetArrow,
@@ -60,11 +62,18 @@ import {
 import { useCssSize } from "@/lib/cssSize";
 import { keepMessage, keptMessage } from "@/lib/fileDrafts";
 import { commandsOf, matching, taken } from "@bragnan/client/commands";
-import { NO_OPTIONS, sameOptions, type RequestOptions } from "@bragnan/client/requestLimits";
+import {
+  asUsual,
+  NO_OPTIONS,
+  sameOptions,
+  sameUsual,
+  type RequestOptions,
+} from "@bragnan/client/requestLimits";
 import { offersThinking, thinkingOff, type Thinking } from "@bragnan/client/thinking";
 import { urgentRule } from "@bragnan/client/urgent";
 import type { Private } from "@/lib/requestLimits";
 import { useUrgentRule } from "@/lib/preferences";
+import { useUsual } from "@/lib/usual";
 import { LOW } from "@/lib/screen";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
@@ -81,6 +90,7 @@ import { ThinkingPicker } from "./composer/ThinkingPicker";
 import { PrivateChip } from "./composer/PrivateChip";
 import { RequestChips } from "./composer/RequestChips";
 import { EditingChip, NewTopicChip, TopicChip } from "./composer/TopicChip";
+import { useNotify } from "./panels/ui";
 import { ModelPicker, choicePlace } from "./composer/ModelPicker";
 import { PrivateIcon } from "./PrivateIcon";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
@@ -143,6 +153,8 @@ export interface ComposerProps {
   secret?: { how: Private; onLeave: () => void; onDelete: () => void } | null;
   /** Above the box, in the bar that stays at the bottom. */
   above?: ReactNode;
+  /** In a widget of a page (ADR-0260), at its place there, and not at the bottom of the screen. */
+  within?: boolean;
 }
 
 export function Composer({
@@ -163,6 +175,7 @@ export function Composer({
   topic = null,
   secret = null,
   above,
+  within = false,
 }: ComposerProps) {
   const t = useTranslations("composer");
   const tc = useTranslations("common");
@@ -173,13 +186,20 @@ export function Composer({
   const tu = useTranslations("urgent");
   const tv = useTranslations("selfCheck");
   const tg = useTranslations("asGoal");
+  const tus = useTranslations("usual");
+  const notify = useNotify();
   const urgent = urgentRule(useUrgentRule()[0]);
   const [text, setText] = useState("");
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [dragging, setDragging] = useState(false);
   const [newTopic, setNewTopic] = useState(false);
-  // What the next request is given beyond the instance's limits (ADR-0098).
-  const [options, setOptions] = useState<RequestOptions>(NO_OPTIONS);
+  // What the next request is given beyond the instance's limits (ADR-0098): what they usually give (ADR-0269), until they
+  // change it for this message.
+  const [usual, keepUsual] = useUsual();
+  const [own, setOwn] = useState<RequestOptions | null>(null);
+  const options = own ?? usual;
+  const setOptions = (to: RequestOptions | ((was: RequestOptions) => RequestOptions)) =>
+    setOwn((was) => (typeof to === "function" ? to(was ?? usual) : to));
   const [limitsOpen, setLimitsOpen] = useState(false);
   const [thinkingOpen, setThinkingOpen] = useState(false);
   const mayResearch = useCan("deep_research");
@@ -290,7 +310,7 @@ export function Composer({
         setText(filled.text);
         setDraft(filled.draft);
         setNewTopic(filled.newTopic);
-        setOptions(filled.options);
+        setOwn(filled.options);
       });
       const el = input.current;
       if (!editing || !el) return;
@@ -451,14 +471,14 @@ export function Composer({
       setText("");
       setDraft(emptyDraft);
       setNewTopic(false);
-      setOptions(NO_OPTIONS);
+      setOwn(null);
       void onSend(withReferences(text, items, see), files, l.newTopic || asNewTopic, options).then((sent) => {
         if (sent) return;
         // It did not leave: everything comes back, before what was written since.
         const since = latest.current;
         setText([text, since.text].filter(Boolean).join("\n\n"));
         setNewTopic(l.newTopic);
-        setOptions(l.options);
+        setOwn(l.options);
         setDraft({
           keys: l.draft.keys + since.draft.keys,
           texts: l.draft.texts + since.draft.texts,
@@ -492,7 +512,8 @@ export function Composer({
   // A conversation goes on: listen again once the answer was read.
   const lastRequest = useRef(listenRequest);
   useEffect(() => {
-    if (listenRequest === lastRequest.current) return;
+    if (listenRequest === lastRequest.current && !useUi.getState().listenOnceThere) return;
+    useUi.setState({ listenOnceThere: false });
     lastRequest.current = listenRequest;
     queueMicrotask(() => {
       setByPerson(false);
@@ -523,14 +544,8 @@ export function Composer({
   const same = unchanged(text, draft.items, options);
   // While a message is changed, the one on screen may still be answered: its button is not here.
   const working = busy && !editing;
-  const given =
-    options.research ||
-    options.thinking !== null ||
-    options.urgent ||
-    options.check ||
-    options.goal ||
-    options.budgetMicros !== null ||
-    options.minutes !== null;
+  // What is said while it works is part of the request in progress: it is given nothing.
+  const given = !(working && own === null) && !sameOptions({ ...options, private: null }, NO_OPTIONS);
   const blocked = !canSend && !onUnavailable;
   const over = working ? { ...excess(text.trim(), []), files: 0 } : overOf(text, draft.items);
   // Sent apart from what is on screen: only when something is, or the two would do the same.
@@ -621,6 +636,12 @@ export function Composer({
       off: urgent === "off" ? tu("hint.off") : null,
       run: () => setOption({ urgent: true }),
     },
+    plain: !sameUsual(usual, NO_OPTIONS) && {
+      title: tco("plain.name"),
+      about: tco("plain.about"),
+      icon: <IconRestore size={18} aria-hidden="true" />,
+      run: () => setOptions((o) => ({ ...NO_OPTIONS, urgent: o.urgent, private: o.private })),
+    },
     budget: {
       title: t("budget"),
       about: tco("budget.about"),
@@ -697,8 +718,12 @@ export function Composer({
 
   return (
     <div
-      ref={bar}
-      className="composer-bar pointer-events-none fixed end-[var(--to,0px)] start-[calc(var(--from,0px)+var(--aside,0px))] bottom-0 z-[4] flex flex-col items-center gap-2.5 bg-gradient-to-b from-transparent to-[var(--sky-foot)] to-35% px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 max-sm:px-3 low:px-[max(20px,var(--safe-side))] low:pb-[max(8px,env(safe-area-inset-bottom))] low:pt-2"
+      ref={within ? undefined : bar}
+      className={
+        within
+          ? "composer-within"
+          : "composer-bar pointer-events-none fixed end-[var(--to,0px)] start-[calc(var(--from,0px)+var(--aside,0px))] bottom-0 z-[4] flex flex-col items-center gap-2.5 bg-gradient-to-b from-transparent to-[var(--sky-foot)] to-35% px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 max-sm:px-3 low:px-[max(20px,var(--safe-side))] low:pb-[max(8px,env(safe-area-inset-bottom))] low:pt-2"
+      }
     >
       {dragging && (
         <div className="pointer-events-none fixed inset-0 z-30 grid place-items-center bg-bg/70 backdrop-blur-sm">
@@ -783,7 +808,7 @@ export function Composer({
             {newTopic && onTopic && !editing && <NewTopicChip onLeave={() => setNewTopic(false)} />}
             {chosen && <ModelChip active={chosen} />}
             <RequestChips
-              options={options}
+              options={given ? options : NO_OPTIONS}
               onChange={setOptions}
               onEdit={() => setLimitsOpen(true)}
               thinkingLost={thinkingLost}
@@ -1035,6 +1060,25 @@ export function Composer({
                   {choiceOff && <span className="max-w-[240px] text-[11px] text-muted">{choiceOff}</span>}
                 </span>
               </Menu.Item>
+              {!editing && !sameUsual(options, usual) && (
+                <Menu.Item
+                  leftSection={<IconPinned size={16} aria-hidden="true" />}
+                  onClick={() => keepUsual(asUsual(options), { onSuccess: () => notify.saved(tus("kept")) })}
+                >
+                  <span className="flex flex-col" data-explained>
+                    <span>{tus(sameUsual(options, NO_OPTIONS) ? "keepNone" : "keep")}</span>
+                    <span className="max-w-[240px] text-[11px] text-muted">
+                      {tus(
+                        sameUsual(options, NO_OPTIONS)
+                          ? "keepNoneHint"
+                          : options.research
+                            ? "keepResearchHint"
+                            : "keepHint",
+                      )}
+                    </span>
+                  </span>
+                </Menu.Item>
+              )}
               {talks && (
                 <Menu.Item
                   leftSection={<IconPhone size={16} aria-hidden="true" />}

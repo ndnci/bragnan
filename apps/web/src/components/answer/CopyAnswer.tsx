@@ -8,6 +8,7 @@ import {
   IconDownload,
   IconLink,
   IconPhoto,
+  IconPin,
   IconTextSize,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -16,6 +17,7 @@ import { useCan, useOffered } from "@/lib/access";
 import { api } from "@/lib/api";
 import { unwrap } from "@bragnan/sdk";
 import { asWritten, copyPicture, copyText, pictureOf, savePicture } from "@/lib/copyAnswer";
+import { PinOnPage } from "../pages/PinOnPage";
 import { ShareAnswer } from "./ShareAnswer";
 import { useCopying } from "./useCopying";
 
@@ -36,10 +38,13 @@ export function CopyAnswer({
 }) {
   const t = useTranslations("answer.copy");
   const tc = useTranslations("common");
+  const tg = useTranslations("pages.pin");
   const { state, run } = useCopying();
   const offered = useOffered("answer_links");
   const allowed = useCan("share_links");
   const [sharing, setSharing] = useState(false);
+  const pages = useOffered("pages");
+  const [pinning, setPinning] = useState(false);
   const text = () =>
     run(async () => {
       await copyText(
@@ -116,6 +121,17 @@ export function CopyAnswer({
           >
             {t("save")}
           </Menu.Item>
+          {pages && (
+            <>
+              <Menu.Divider />
+              <Menu.Item
+                leftSection={<IconPin size={16} aria-hidden="true" />}
+                onClick={() => setPinning(true)}
+              >
+                {tg("menu")}
+              </Menu.Item>
+            </>
+          )}
           {offered && allowed && (
             <>
               <Menu.Divider />
@@ -129,6 +145,7 @@ export function CopyAnswer({
           )}
         </Menu.Dropdown>
       </Menu>
+      {pinning && <PinOnPage runId={runId} text={written} onClose={() => setPinning(false)} />}
       {sharing && <ShareAnswer runId={runId} onClose={() => setSharing(false)} />}
     </div>
   );

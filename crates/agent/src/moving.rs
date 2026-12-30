@@ -65,6 +65,8 @@ pub const TOOLS: [&str; 56] = [
     "find_rows",
     "save_rows",
     "change_table",
+    "list_pages",
+    "change_page",
     copies::COPY,
     copies::LIST,
     "write_file",

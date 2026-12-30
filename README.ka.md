@@ -69,29 +69,14 @@ Bragnan არის ასისტენტი, რომელსაც თ�
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="ნახეთ Bragnan-ის ვიდეო: სფერო და მისი ჰოლოგრამა მოქმედებაში, 30 წამი, ხმით" width="800"></a>
 </p>
 
-<!-- from 6485946b76ad -->
+<!-- from 521fa9a0e052 -->
 ## სწრაფი დაწყება
 
-**[სცადეთ დემო](https://docs.bragnan.com/demo/)** ჯერ ბრაუზერში: ნამდვილი ინტერფეისი
-გამოგონილი მონაცემებით, არაფრის დაყენება არ გჭირდებათ.
+ჯერ **[სცადეთ დემო](https://docs.bragnan.com/demo/)** ბრაუზერში: ნამდვილი ინტერფეისი გამოგონილი მონაცემებით, არაფრის დაყენება არ არის საჭირო.
 
-**სერვერის გაშვება არ გირჩევნიათ?** [Bragnan Cloud](https://www.bragnan.com) ამავე ღია კოდის პროგრამული
-უზრუნველყოფის მართული ჰოსტინგია: თქვენთვის დაყენებული, განახლებული და სარეზერვო ასლებით
-უზრუნველყოფილი. საკუთარ სერვერზე გაშვება რჩება უფასო და სრული; ამ რეპოზიტორიაში არაფერია
-დამოკიდებული ჰოსტინგის სერვისზე.
+**სერვერის გაშვება არ გსურთ?** [Bragnan Cloud](https://www.bragnan.com) ამავე ღია კოდის პროგრამული უზრუნველყოფის მართული ჰოსტინგია: თქვენთვის დაყენებული, განახლებული და სარეზერვო ასლებით უზრუნველყოფილი. საკუთარ სერვერზე გაშვება უფასო და სრული რჩება; ამ რეპოზიტორიაში არაფერია დამოკიდებული ჰოსტინგის სერვისზე.
 
-**სცადეთ ერთი ბრძანებით**, Docker-ით ნებისმიერ მანქანაზე: PostgreSQL, API, worker და
-ვებ-აპი ერთ კონტეინერში, ყველაფერი ერთ ვოლიუმში.
-
-```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
-docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
-```
-
-შემდეგ გახსენით `http://localhost:3000`. იხილეთ [ყველაფერი ერთ კონტეინერში](docs/operations/all-in-one.md).
-
-**საკუთარ კომპიუტერზე**, სერვერის ქირაობისა და ბრძანების აკრეფის გარეშე: [კომპიუტერის აპი](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) დააყენებს მას. ან ხელით: [Windows](docs/operations/install-windows.md),
-[Mac](docs/operations/install-mac.md) ან [Linux](docs/operations/install-linux.md).
+**თქვენს კომპიუტერზე**, სერვერის ქირაობისა და ბრძანების აკრეფის გარეშე: [კომპიუტერისთვის განკუთვნილი აპი](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) დააყენებს მას. ან ხელით: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) ან [Linux](docs/operations/install-linux.md).
 
 **სერვერზე, თქვენი დომენითა და HTTPS-ით:**
 
@@ -107,29 +92,30 @@ curl -fsSL https://get.bragnan.com | sudo bash
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com მხოლოდ ამ ფაილზე გადამისამართებს, ხოლო ინსტალერი ორივე შემთხვევაში
-საკუთარ თავს ამოწმებს გამოშვების `SHA256SUMS`-ის მიხედვით.
+get.bragnan.com მხოლოდ ამ ფაილზე გადამისამართებს და ინსტალერი ორივე შემთხვევაში თავს ამოწმებს გამოშვების `SHA256SUMS`-თან.
 </details>
 
-ინსტალერი მოგთხოვთ დომენს, ამოწმებს მანქანას, სთავაზობს Docker-ის დაყენებას, თუ ის არ არის დაყენებული,
-აყენებს იმის გვერდით, რაც უკვე მუშაობს იქ, იღებს სერტიფიკატს, ქმნის პირველ ადმინისტრატორს
-და ბოლოს გაჩვენებთ გასახსნელ მისამართს. გირჩევნიათ გაშვებამდე შემოწმება?
-[ინსტალაციის სახელმძღვანელო](https://docs.bragnan.com/operations/install) გიჩვენებთ, როგორ შეამოწმოთ ჯერ სკრიპტი
-და მისი ხელმოწერა, და ყველა ოფციასაც (`check` მხოლოდ ათვალიერებს; `--dry-run` გაჩვენებთ, რას
-გააკეთებდა).
+ინსტალერი ითხოვს დომენს, ამოწმებს მანქანას, სთავაზობს Docker-ის დაყენებას, თუ ის არ არის დაყენებული, აყენებს იმის გვერდით, რაც უკვე მუშაობს იქ, იღებს სერტიფიკატს, ქმნის პირველ ადმინისტრატორს და ბოლოს გაჩვენებთ გასახსნელ მისამართს. გაშვებამდე შემოწმება გირჩევნიათ? [დაყენების სახელმძღვანელო](https://docs.bragnan.com/operations/install) გაჩვენებთ, როგორ შეამოწმოთ ჯერ სკრიპტი და მისი ხელმოწერა, და აღწერს ყველა ოფციას (`check` მხოლოდ ათვალიერებს; `--dry-run` გაჩვენებთ, რას გააკეთებდა).
+
+**ერთ კონტეინერში**, თუ უკვე იყენებთ Docker-ს ან Podman-ს, მის გამოსაცდელად ან საკუთარი პროქსის უკან: PostgreSQL, API, worker და ვებ-აპი ერთ კონტეინერში, ყველაფერი ერთ ვოლუმში.
+
+```sh
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+შემდეგ გახსენით `http://localhost:3000`. იხილეთ [ყველაფერი ერთ კონტეინერში](docs/operations/all-in-one.md), სადაც აღწერილია, რა იცვლება Podman-ის შემთხვევაში.
 
 | | ერთი კონტეინერი | ინსტალერი |
 |---|---|---|
 | სჭირდება | ნებისმიერი კონტეინერის ძრავა | Linux, Docker Compose-ით (შემოთავაზებული) |
 | HTTPS | თქვენი პროქსი ან პლატფორმა | Caddy ან თქვენი პროქსი |
-| კოდის სენდბოქსი, ბრაუზერი, ხმა | არა | დიახ |
-| სერვისები სათითაოდ გამაგრებული | არა | დიახ |
+| კოდის სენდბოქსი, ბრაუზერი, ხმა | არა | კი |
+| სერვისები სათითაოდ გამაგრებული | არა | კი |
 
-შაბლონები **Coolify**-სთვის, **Dokploy**-სა და **OpenShip**-ისთვის არის
-[`deploy/platforms`](deploy/platforms)-ში: იხილეთ [პლატფორმების სახელმძღვანელო](docs/operations/platforms.md).
+შაბლონები **Coolify**, **Dokploy** და **OpenShip**-ისთვის არის [`deploy/platforms`](deploy/platforms)-ში: იხილეთ [პლატფორმების სახელმძღვანელო](docs/operations/platforms.md).
 
-უმოქმედო მდგომარეობაში ოთხი სერვისი ერთად დაახლოებით 150 MiB მეხსიერებას იყენებს; იხილეთ
-[რესურსების გამოყენება](docs/operations/resources.md) უმოქმედო მდგომარეობასა და დატვირთვის ქვეშ გაზომვებისთვის.
+მოსვენებულ მდგომარეობაში ოთხი სერვისი ერთად დაახლოებით 150 MiB მეხსიერებას იყენებს; იხილეთ [რესურსების მოხმარება](docs/operations/resources.md) გაზომვებისთვის მოსვენებულ მდგომარეობაში და დატვირთვის ქვეშ.
 
 <!-- from a79f434873e9 -->
 ## სხვა ასისტენტიდან გადმოსვლა
@@ -146,58 +132,64 @@ OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat,
 Chatbox. თქვენი მონაცემების სარეზერვო ასლი იქმნება წინასწარ, იმპორტის გაუქმება შესაძლებელია, ხოლო ავტომატიზაციები შეჩერებული მოდის. ორიგინალური არქივი ინახება დაშიფრული, სანამ თქვენ არ წაშლით. [სახელმძღვანელო](docs/guide/import-from-another-assistant.md) განმარტავს, როგორ მიიღოთ ფაილი
 თითოეულიდან და რას ტოვებს ზოგიერთი მათგანი მისგან გარეთ.
 
-<!-- from b994173df60e -->
+<!-- from 612d4285cdb2 -->
 ## რას აკეთებს
 
-- **მეხსიერება, რომელსაც ხედავთ.** რასაც ისწავლის, ინახება თემებისა და პროექტების მიხედვით, წყაროსთან ერთად. თქვენ ასწორებთ, ექსპორტს უკეთებთ ან ავიწყებთ; პირადი რეჟიმი აჩერებს სწავლას.
-- **მეხსიერება, რომელიც განახლებული რჩება.** ის ხელახლა კითხულობს იმას, რაც იცვლება თქვენს მიერ არჩეულ საქაღალდეებში თქვენს ღრუბლოვან საცავში, პოულობს თქვენს კონტაქტებში იმ ადამიანებს, რომლებსაც ასახელებთ, და კვირაში ერთხელ გვთავაზობს, რომელი მოგონებები შეაერთოს ან დაივიწყოს.
-- **მუშაობა, დამტკიცებით.** დავალებები დაფითა და კალენდრით, ავტომატიზაციები გრაფიკით, მოვლენებით ან ხელმოწერილი ვებჰუკებით, ფოსტის ანგარიშები, ფაილები ვერსიებით, გაზიარების ბმულები და ტექსტისა თუ კოდის რედაქტორი. ყველაფერი, რასაც გარეთ ეფექტი აქვს (გაგზავნა, წაშლა, ხარჯვა), ელოდება თქვენს გადაწყვეტილებას.
-- **მიზნები, რომლებსაც ის იცავს.** თქვით, რა უნდა მიიღწევა: ის მუშაობს ნაბიჯ-ნაბიჯ, ამოწმებს თითოეულის შემდეგ და გეტყვით, როდის არის დასრულებული ან როდის სჭირდება თქვენ, თქვენი ბიუჯეტის ფარგლებში.
-- **თქვენი საკუთარი ცხრილები.** სამუშაო განაცხადები, პერსპექტივები, მარაგი, ხარჯები: თქვენ მიერ არჩეული სვეტები, ნაჩვენები ცხრილად, ბარათებად, კალენდრად ან დიაგრამად. ასისტენტი და თქვენი ავტომატიზაციები ავსებენ მათ, ითვლიან მათში და არასდროს ამატებენ ერთსა და იმავეს ორჯერ. CSV და Excel ფაილები, Notion-ისა და Airtable-ის ექსპორტები შემოდიან.
-- **ჩანაწერიდან მის შენიშვნებამდე.** მიამაგრეთ შეხვედრა ან ხმოვანი შენიშვნა: ნათქვამი იწერება დროებით, შემდეგ შეჯამდება, მიღებული გადაწყვეტილებებითა და შესასრულებელი დავალებებით.
-- **ვიდეო ზარის შენიშვნები.** მიეცით Google Meet, Zoom, Teams ან Jitsi ზარის ბმული და დაამტკიცეთ იგი: სტუმარი, რომელიც ამბობს, რომ AI-ა, შემოდის, უსმენს და აკეთებს შენიშვნებს. ხმა არ ინახება. ექსპერიმენტულია და თავიდან გამორთულია.
-- **ხმების გარჩევა.** ჩანაწერის ან ზარის შენიშვნებს შეუძლია თქვას, რომელი ხმა ლაპარაკობს, დამუშავებული თქვენს საკუთარ სერვერზე.
-- **შენიშვნები და ფაილები ერთად.** შენიშვნები ასახელებენ ერთმანეთს და ატარებენ კომენტარებს, და რამდენიმე ადამიანი ერთდროულად წერს ერთსა და იმავე ფაილში საერთო სივრცეში.
-- **ფაილები, რომლებიც თავისთავად ინახება.** რასაც Bragnan ქმნის და რასაც თქვენ უგზავნით, თითოეული მიდის თავის საქაღალდეში, თქვენი წესებისა და ჩვევების მიხედვით. სანამ ფაილი სამუდამოდ წაიშლება, ხედავთ, სად გამოიყენება.
-- **თქვენი ბანკი და ჯანმრთელობა, მხოლოდ წაკითხვადი.** ჰკითხეთ, რა დახარჯეთ ან როგორ გეძინათ. Bragnan-ს არ შეუძლია გადახდა ან ფულის გადარიცხვა, და ჯანმრთელობის მონაცემები არ მიდის არცერთ ონლაინ მოდელში, თუ თქვენ არ დაუშვებთ. ექსპერიმენტულია და თავიდან გამორთულია.
-- **ხელახლა ჰკითხეთ და შეადარეთ.** შეცვალეთ თქვენ მიერ გაგზავნილი შეტყობინება და Bragnan პასუხობს იქიდან, პირველი ვერსია შენახული რჩება მის გვერდით. მიეცით იგივე კითხვა რამდენიმე მოდელს და წაიკითხეთ მათი პასუხები გვერდიგვერდ, თითოეულის ღირებულებით.
-- **თარჯიმანი.** ორი ადამიანი, რომლებიც ერთ ენას არ იზიარებენ, თითოეული ლაპარაკობს თავის ენაზე: Bragnan წერს და ამბობს მეორე ენაზე, და არაფერს იმახსოვრებს აქედან.
-- **საუბარი, როგორც ტელეფონით.** თქვენივე რეალურ-დროის მოდელით, ის პასუხობს მყისიერად და ჩერდება, როცა ლაპარაკობთ, და შეგიძლიათ აჩვენოთ მას თქვენი კამერა ან ეკრანი. მას ასევე შეუძლია დარეკოს ნომერზე თქვენთვის, მას შემდეგ რაც დაეთანხმებით ზარს. ორივე ექსპერიმენტულია და თავდაპირველად გამორთული.
-- **ნებისმიერი მოდელი, რეალური ბიუჯეტები.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, კარიბჭეები, როგორიცაა OpenRouter და Vercel AI Gateway, ღია მოდელების ათეული ჰოსტი, ნებისმიერი OpenAI-თან თავსებადი სერვერი, ან Ollama. ფოლბეკები მოდელებს შორის, თქვენ მიერ დაწესებული ფასები, და ხარჯვის ლიმიტები, რომლებიც მოწმდებიან მონაცემთა ბაზაში ყოველი გამოძახების წინ.
-- **მოდელები, რომლებსაც თავად ავარჯიშებთ.** პატარა მოდელი თქვენს ერთ-ერთ ცხრილზე, რომელიც ჯერ ამბობს, უკეთესია თუ არა ვარაუდზე; ენობრივი მოდელი, რომელსაც ერთი დავალება ასწავლეთ თქვენ მიერ გასწორებული მაგალითებიდან; რობოტი, რომელიც სწავლობს სიარულს სიმულაციაში. სამივე ეკრანიდან, ან კითხვით.
-- **ან მოდელები თქვენს საკუთარ აპარატურაზე.** ღილაკით, ადმინისტრატორი ჩამოტვირთავს მოდელებს, რომლებიც მუშაობენ სერვერზე: ტექსტი, სურათები, ვიდეო, მუსიკა, მეტყველება. თითოეული ამბობს, შეუძლია თუ არა თქვენს მანქანას მისი გაშვება. არჩევითია, და არ არსებობს, სანამ არ მოითხოვთ.
-- **ყოველი ნაბიჯი ხილული.** ყოველი მოთხოვნა არის გაშვება, რომლის ნაბიჯებიც პირდაპირ ეთერში მიედინებიან და რჩებიან აქტივობაში, რუკად ან დროის ხაზად, თითოეულის მოდელით, ტოკენებითა და ღირებულებით.
-- **სეიფი.** შესვლები, API გასაღებები, შენიშვნები და ერთჯერადი კოდები, დაშიფრული ინსტანციის გასაღებით, რომელსაც იყენებს ასისტენტი ბროკერის მეშვეობით, რომელიც არასდროს უჩვენებს მას საიდუმლოს.
-- **ქვიშის ყუთი და ბრაუზერი.** კოდი მუშაობს ჩაკეტილ კონტეინერებში; ბრაუზერიც იქ მუშაობს, და თქვენ შეგიძლიათ ჩაერთოთ პირდაპირი ხედიდან შესასვლელად.
-- **აპები და MCP.** ხელმოწერილი WebAssembly აპები განხილული ნებართვებითა და რეესტრებით, Rust SDK, აპები, რომლებსაც ასისტენტი წერს და ტესტავს თქვენთვის, და MCP სერვერები HTTP-ზე ან stdio-ზე.
-- **პაკეტები.** უნარები, ავტომატიზაციები და კავშირები ერთი მიზნისთვის, ერთდროულად დამატებული: თვითდასაქმება, სწავლა, სამუშაოს ძებნა. აიღეთ მხოლოდ ის, რაც გინდათ, ან შექმენით საკუთარი პაკეტი და მიეცით სხვებს.
-- **აგენტები, რომლებიც მუშაობენ თქვენთან ერთად.** თქვენი ასისტენტი აძლევს სამუშაოს თქვენი საკუთარი კომპიუტერის კოდირების აგენტს, როგორიცაა Claude Code ან Codex, და ეკითხება სხვების აგენტებს, რომლებიც ლაპარაკობენ A2A-ზე. თქვენს კოდის რედაქტორში, Bragnan არის ერთ-ერთი აგენტი. თავდაპირველად გამორთულია.
-- **პასუხები, რომლებსაც ხედავთ და იყენებთ.** განლაგებული ბარათში, დიაგრამებით, ცხრილებით, რუკებითა და სქემებით, და სლაიდერებით, ფორმებითა და არჩევანით, რომლებიც პასუხობენ დაჭერით. ნაწილი, რობოტი ან სიმულირებული მოძრაობა ნაჩვენებია 3D-ში, შემობრუნებისა და დაკვრისთვის. ჰკითხეთ რამდენიმე რამ ერთდროულად: თითოეულ თემას აქვს თავისი ბარათი სფეროს გვერდით.
-- **თავად იცის საკუთარი თავი.** ჰკითხეთ, რისი გაკეთება შეუძლია Bragnan-ს: ის ამბობს, რა არის მზად, რა არის გამორთული და როგორ მიიღოთ იგი, და მისი პასუხები უკავშირდება აპის ეკრანებს. ადმინისტრატორები ცვლიან პარამეტრებს კითხვით.
-- **სწავლობს თავისი ნამუშევრიდან.** რთული მოთხოვნის შემდეგ ინახავს იმას, რაც იმუშავა, როგორც უნარს, და ასწორებს უნარს, რომელმაც შეცდომაში შეიყვანა. ცვლილებები გამოიყენებიან თავისით ან გელოდებიან, როგორც აირჩევთ, და ნებისმიერი ადრინდელი ტექსტი შეიძლება დაბრუნდეს.
-- **აჩვენეთ ერთხელ.** გააზიარეთ ფანჯარა, გააკეთეთ სამუშაო და თქვით, რას აკეთებთ: Bragnan ქმნის მისგან უნარს. ექსპერიმენტულია და თავდაპირველად გამორთულია.
-- **ღრმა კვლევა, ბიუჯეტის ფარგლებში.** ის ეძებს ინტერნეტსა და სამეცნიერო ნაშრომებს, კითხულობს PDF-სა და ოფისის დოკუმენტებს, აგზავნის დამხმარეებს გვერდიგვერდ და აცნობებს გზაზე; თითოეულ მოთხოვნას შეიძლება ჰქონდეს საკუთარი ბიუჯეტი და დრო, შეცვლილი მისი მუშაობის დროს. სამეცნიერო ნაკრებები (მონაცემები, R, CAD, ქიმია, ბიოლოგია…) აძლევენ მის სახელოსნოს დარგის ინსტრუმენტებს.
-- **როლები და ავტონომია.** როლები განსაზღვრავენ, რისი გაკეთება და ხარჯვა შეუძლია თითოეულ ადამიანს; სამი რეჟიმი, ფრთხილიდან თავისუფლამდე, ადგენენ, რამდენის გაკეთება შეუძლია ასისტენტს კითხვის გარეშე, და ყველაფერი რჩება რეგულირებადი.
-- **დაკვირვებული მეორე შეხედვით.** სადაც ის მოქმედებს კითხვის გარეშე, თითოეული მნიშვნელოვანი ქმედება ჯერ თქვენს მოთხოვნას ედრება. გვერდებსა და ელფოსტაში დამალული ბრძანებები ამოღებულია, გასაღებები და ბარათის ნომრები არასდროს იგზავნება თქვენ გარეშე, და თქვენი პირადი მონაცემები შეიძლება დაიმალოს თქვენი მოდელის სერვისისგან.
-- **თქვენი საკუთარი შემოწმებები.** თქვენი მოკლე პროგრამები მუშაობს მოქმედებამდე ან მის შემდეგ. მათ შეუძლიათ გააკეთონ ისე, რომ ასისტენტმა იკითხოს, უარი თქვას ან დამალოს წაკითხულის ნაწილი; ისინი არასდროს რთავენ მეტის ნებას.
-- **ყველგან, სადაც ხართ.** ვებ-აპი, ტელეფონის აპი, ბრაუზერის გაფართოება და ბრძანება თქვენი ტერმინალისთვის, დაწყვილებული პირდაპირ თქვენს ინსტანციასთან; რასაც გაუზიარებთ მას ნებისმიერი აპიდან თქვენს ტელეფონზე; 22 ჩატის აპი, Telegram-იდან, WhatsApp-იდან, Signal-იდან, Slack-იდან, Teams-იდან, Matrix-იდან, IRC-მდე, XMPP, LINE, Zalo, Feishu, DingTalk; შეტყობინებები ntfy-ში, Gotify-ში, Pushover-ში ან თქვენი ხელმოწერილი ვებჰუკში; ხმა ბრაუზერში ან სერვერზე, და კარნახი თქვენი კომპიუტერის ნებისმიერ პროგრამაში. 22 ენაზე, ინგლისურიდან არაბულ, ჩინურ და უკრაინულამდე.
-- **თქვენს ჯგუფებში და თქვენს მთავარ ეკრანზე.** ჩატის აპის ჯგუფი შეიძლება იყოს საერთო სივრცის შესახებ, და მისი წევრები იქ ეკითხებიან მის ფაილებსა და დავალებებს. ტელეფონის ვიჯეტები ეკითხებიან Bragnan-ს რაღაცას და აჩვენებენ, რა ელოდება.
-- **აშენებულია გასაშვებად.** ჯანმრთელობის ცენტრი, სტატისტიკა, Prometheus მეტრიკები, ხელმოწერილი განახლების შეტყობინებები, დაშიფრული სარეზერვო ასლები და უსაფრთხო აღდგენები.
-- **სახლში ან კომპანიაში.** სახლის სერვერთან წვდომა ხდება პორტის გახსნის გარეშე. გუნდი შედის OpenID Connect, SAML ან LDAP-ით, და მისი დირექტორია ქმნის და ხურავს ანგარიშებს. პროგრამები და ბრაუზერები შეიძლება მუშაობდეს თქვენს სხვა მანქანებზე, და თითოეული მოთხოვნის დრო და ღირებულება შეიძლება გაიგზავნოს Langfuse-ში ან ნებისმიერ OpenTelemetry ინსტრუმენტში.
+- **მეხსიერება, რომელსაც ხედავთ.** რასაც სწავლობს, თემებისა და პროექტების მიხედვით ინახება, წარმომავლობის მითითებით. შეგიძლიათ გაასწოროთ, გაიტანოთ ან დაავიწყებინოთ; პირადი რეჟიმი მას სწავლის საშუალებას არ აძლევს.
+- **მეხსიერება, რომელიც აქტუალური რჩება.** ხელახლა კითხულობს იმას, რაც იცვლება თქვენ მიერ ღრუბლოვან საცავებში არჩეულ საქაღალდეებში, კონტაქტებში პოულობს იმ ადამიანებს, რომლებსაც ასახელებთ, და კვირაში ერთხელ გთავაზობთ, რომელი მოგონებები გაერთიანდეს ან დავიწყებას მიეცეს.
+- **სამუშაო, დადასტურებით.** დავალებები დაფითა და კალენდრით, ავტომატიზაციები განრიგით, მოვლენებზე ან ხელმოწერილი ვებჰუკებით, ფოსტის ანგარიშები, ვერსიებიანი ფაილები, გაზიარების ბმულები და ტექსტისა და კოდის რედაქტორი. ყველაფერი, რასაც გარეგანი ეფექტი აქვს (გაგზავნა, წაშლა, ხარჯვა), თქვენს გადაწყვეტილებას ელოდება.
+- **მიზნები, რომლებზეც მუდმივად მუშაობს.** თქვით, რისი მიღწევაა საჭირო: მუშაობს ნაბიჯ-ნაბიჯ, ყოველი ნაბიჯის შემდეგ ამოწმებს და გაცნობებთ, როცა დასრულდა ან როცა მას თქვენ გჭირდებით, თქვენი ბიუჯეტის ფარგლებში.
+- **თქვენივე ცხრილები.** განაცხადები, პოტენციური კლიენტები, მარაგი, ხარჯები: თქვენ მიერ არჩეული სვეტები, ცხრილის, ბარათების, კალენდრის ან დიაგრამის სახით. ასისტენტი და თქვენი ავტომატიზაციები ავსებენ მათ, ითვლიან მათში და არასოდეს ამატებენ ერთსა და იმავეს ორჯერ. CSV და Excel ფაილები, ასევე Notion-ისა და Airtable-ის ექსპორტები, შემოდის.
+- **თქვენივე გვერდები.** თქვენი დღე, თქვენი დავალებები, ამინდი, ცხრილი, წაუკითხავი ელფოსტა, უკუთვლა: აწყობთ სასურველ ვიჯეტებს მთავარი ეკრანის მეორე მხარეს, ან ითხოვთ გვერდს. პასუხის ნებისმიერი ნაწილი შეიძლება იქ დამაგრდეს.
+- **ჩანაწერიდან შენიშვნებამდე.** მიამაგრეთ შეხვედრა ან ხმოვანი შენიშვნა: ნათქვამი დროის ნიშნებით ჩაიწერება, შემდეგ შეჯამდება, გადაწყვეტილებებთან და შესასრულებელ დავალებებთან ერთად.
+- **ვიდეოზარის შენიშვნები.** მიაწოდეთ Google Meet, Zoom, Teams ან Jitsi ზარის ბმული და დაამტკიცეთ: შემოდის სტუმარი, რომელიც ამბობს, რომ AI-ია, უსმენს და აკეთებს შენიშვნებს. ხმა არ ინახება. ექსპერიმენტულია და თავიდან გამორთულია.
+- **ხმების გარჩევა.** ჩანაწერის ან ზარის შენიშვნებს შეუძლია მიუთითოს, რომელი ხმა ლაპარაკობს, რაც თქვენსავე სერვერზე დგინდება.
+- **შენიშვნები და ფაილები ერთად.** შენიშვნები ერთმანეთზე მიუთითებენ და კომენტარებს ატარებენ, რამდენიმე ადამიანი კი ერთდროულად წერს საერთო სივრცის ერთსა და იმავე ფაილში.
+- **ფაილები, რომლებიც თავად ლაგდებიან.** რასაც Bragnan ქმნის და რასაც თქვენ უგზავნით, თითოეული თავის საქაღალდეში ხვდება, თქვენი წესებისა და ჩვევების მიხედვით. სანამ ფაილი სამუდამოდ წაიშლება, ხედავთ, სად გამოიყენება.
+- **თქვენი ბანკი და ჯანმრთელობა, მხოლოდ წაკითხვით.** ჰკითხეთ, რა დახარჯეთ ან როგორ გძინავთ. Bragnan-ს არ შეუძლია გადახდა ან ფულის გადატანა, ხოლო ჯანმრთელობის მონაცემები არცერთ ონლაინ მოდელთან არ მიდის, თუ არ დაუშვებთ. ექსპერიმენტულია და თავიდან გამორთულია.
+- **ხელახლა ჰკითხეთ და შეადარეთ.** შეცვალეთ გაგზავნილი შეტყობინება და Bragnan იქიდან გიპასუხებთ, პირველი ვერსია გვერდით შენახული. მიეცით ერთი და იგივე კითხვა რამდენიმე მოდელს და წაიკითხეთ მათი პასუხები გვერდიგვერდ, თითოეულის ღირებულებასთან ერთად.
+- **თარჯიმანი.** ორი ადამიანი, რომლებსაც საერთო ენა არ აქვთ, თითოეული თავის ენაზე ლაპარაკობს: Bragnan წერს და ამბობს მეორე ენაზე და ამისგან არაფერს იმახსოვრებს.
+- **ისაუბრეთ ისე, როგორც ტელეფონით.** თქვენივე რეალურ დროში მომუშავე მოდელით, მაშინვე გიპასუხებთ და ჩერდება, როცა ლაპარაკობთ, ასევე შეგიძლიათ აჩვენოთ კამერა ან ეკრანი. ასევე შეუძლია თქვენთვის ნომერზე დარეკვა, მას შემდეგ რაც ზარს დაამტკიცებთ. ორივე ექსპერიმენტულია და თავიდან გამორთულია.
+- **ნებისმიერი მოდელი, რეალური ბიუჯეტები.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, გეიტვეები როგორიცაა OpenRouter და Vercel AI Gateway, ათეული ჰოსტი ღია მოდელებისთვის, ნებისმიერი OpenAI-სთან თავსებადი სერვერი ან Ollama. მოდელებს შორის სარეზერვო ვარიანტები, თქვენ მიერ დაყენებული ფასები და ხარჯვის ლიმიტები, რომლებიც ყოველი გამოძახების წინ ბაზაში მოწმდება.
+- **მოდელები, რომლებსაც თავად ავარჯიშებთ.** პატარა მოდელი თქვენს ერთ-ერთ ცხრილზე, რომელიც თავიდან ამბობს, ჯობია თუ არა გამოცნობას; ენის მოდელი, რომელსაც ერთი დავალება ასწავლეთ თქვენ მიერ გასწორებული მაგალითებიდან; რობოტი, რომელიც სიმულაციაში სიარულს სწავლობს. სამივე ეკრანიდან ან კითხვით.
+- **ან მოდელები თქვენსავე ტექნიკაზე.** ღილაკით ადმინისტრატორი ჩამოტვირთავს მოდელებს, რომლებიც სერვერზე მუშაობენ: ტექსტი, სურათები, ვიდეო, მუსიკა, მეტყველება. თითოეული ამბობს, შეუძლია თუ არა თქვენს მანქანას მისი გაშვება. არასავალდებულოა და არ ჩანს, სანამ არ მოითხოვთ.
+- **ყველა ნაბიჯი ხილული.** თითოეული მოთხოვნა არის გაშვება, რომლის ნაბიჯები პირდაპირ ეთერში მიედინება და რჩება აქტივობაში, რუკის ან დროის ხაზის სახით, თითოეულის მოდელით, ტოკენებითა და ღირებულებით.
+- **სეიფი.** შესვლის მონაცემები, API გასაღებები, შენიშვნები და ერთჯერადი კოდები, დაშიფრული ინსტანსის გასაღებით, რომელსაც ასისტენტი იყენებს ბროკერის მეშვეობით, რომელიც მას საიდუმლოს არასოდეს აჩვენებს.
+- **სენდბოქსი და ბრაუზერი.** კოდი იზოლირებულ კონტეინერებში მუშაობს; ბრაუზერიც იქ მუშაობს და შეგიძლიათ ცოცხალი ხედიდან ჩაერთოთ, რომ შეხვიდეთ.
+- **აპები და MCP.** ხელმოწერილი WebAssembly აპები განხილული ნებართვებითა და რეგისტრებით, Rust SDK, აპები, რომლებსაც ასისტენტი თქვენთვის წერს და ტესტავს, და MCP სერვერები HTTP-ით ან stdio-თი.
+- **პაკეტები.** უნარები, ავტომატიზაციები და კავშირები ერთი მიზნისთვის, ერთდროულად დამატებული: თვითდასაქმებულის სამუშაო, სწავლა, სამსახურის ძებნა. აიღეთ მხოლოდ ის, რაც გსურთ, ან შექმენით თქვენი პაკეტი და მიეცით სხვებს.
+- **აგენტები, რომლებიც თქვენს აგენტებთან ერთად მუშაობენ.** თქვენი ასისტენტი სამუშაოს აძლევს თქვენივე კომპიუტერის კოდის წერის აგენტს, როგორიცაა Claude Code ან Codex, და ეკითხება სხვების აგენტებს, რომლებიც A2A-ზე ლაპარაკობენ. თქვენს კოდის რედაქტორში Bragnan ერთ-ერთი აგენტია. თავიდან გამორთულია.
+- **პასუხები, რომლებსაც ხედავთ და იყენებთ.** ბარათში განლაგებული, დიაგრამებით, ცხრილებით, რუკებითა და სქემებით, ასევე სლაიდერებით, ფორმებითა და არჩევანებით, რომლებიც დაჭერით პასუხობენ. ნაწილი, რობოტი ან სიმულირებული მოძრაობა 3D-ში ჩანს, რომ შემოატრიალოთ და დაუკრათ. ჰკითხეთ რამდენიმე რამ ერთდროულად: თითოეულ თემას თავისი ბარათი აქვს სფეროს გვერდით.
+- **თავად იცის თავის შესახებ.** ჰკითხეთ, რა შეუძლია Bragnan-ს: ამბობს, რა მზადაა, რა გამორთულია და როგორ ჩართოთ, ხოლო მისი პასუხები აპის ეკრანებზე ბმულდება. ადმინისტრატორები პარამეტრებს კითხვით ცვლიან.
+- **სამუშაოდან სწავლობს.** რთული მოთხოვნის შემდეგ ინახავს, რაც იმუშავა, როგორც უნარს, და ასწორებს უნარს, რომელმაც არასწორ გზაზე წაიყვანა. ცვლილებები თავად ძალაში შედის ან თქვენ გელოდებათ, როგორც აირჩევთ, და ნებისმიერი ადრინდელი ტექსტის დაბრუნება შეიძლება.
+- **ერთხელ აჩვენეთ.** გააზიარეთ ფანჯარა, შეასრულეთ სამუშაო და თქვით, რას აკეთებთ: Bragnan ამისგან უნარს შექმნის. ექსპერიმენტულია და თავიდან გამორთულია.
+- **ღრმა კვლევა, ბიუჯეტის ფარგლებში.** ეძებს ვებში და სამეცნიერო სტატიებში, კითხულობს PDF-სა და ოფისის დოკუმენტებს, აგზავნის დამხმარეებს გვერდიგვერდ და მიმდინარეობისას აცნობებს; თითოეულ მოთხოვნას შეიძლება ჰქონდეს თავისი ბიუჯეტი და დრო, რომლებიც მუშაობისას იცვლება. მეცნიერების ნაკრებები (მონაცემები, R, CAD, ქიმია, ბიოლოგია…) მის სახელოსნოს სფეროს ხელსაწყოებს აძლევს.
+- **როლები და ავტონომია.** როლები განსაზღვრავენ, რისი გაკეთება და დახარჯვა შეუძლია თითოეულ ადამიანს; სამი რეჟიმი, ფრთხილიდან თავისუფლამდე, ადგენს, რამდენის გაკეთება შეუძლია ასისტენტს კითხვის გარეშე, და ყველაფერი რეგულირებადი რჩება.
+- **მეორე თვალით შემოწმებული.** სადაც კითხვის გარეშე მოქმედებს, ყოველი მნიშვნელოვანი მოქმედება წინასწარ მოწმდება თქვენს მოთხოვნასთან. გვერდებსა და ელფოსტაში დამალული ბრძანებები ამოღებულია, გასაღებები და ბარათის ნომრები თქვენ გარეშე არასოდეს გადის, ხოლო თქვენი პირადი მონაცემები შეიძლება დაიმალოს თქვენი მოდელის სერვისისგან.
+- **თქვენივე შემოწმებები.** თქვენი მოკლე პროგრამები მოქმედებამდე ან მის შემდეგ მუშაობს. მათ შეუძლიათ აიძულონ ასისტენტი ჰკითხოს, უარი თქვას ან დამალოს წაკითხულის ნაწილი; მეტის ნებას არასოდეს დართავენ.
+- **ყველგან, სადაც ხართ.** ვებ აპი, ტელეფონის აპი, ბრაუზერის გაფართოება და ბრძანება თქვენი ტერმინალისთვის, პირდაპირ თქვენს ინსტანსთან დაწყვილებული; რასაც მასთან ტელეფონის ნებისმიერი აპიდან იზიარებთ; 22 ჩატის აპი, Telegram-იდან, WhatsApp-იდან, Signal-იდან, Slack-იდან, Teams-იდან და Matrix-იდან IRC-მდე, XMPP-მდე, LINE-მდე, Zalo-მდე, Feishu-მდე და DingTalk-მდე; შეტყობინებები ntfy-ში, Gotify-ში, Pushover-ში ან თქვენს ხელმოწერილ ვებჰუკში; ხმა ბრაუზერში ან სერვერზე, და კარნახი თქვენი კომპიუტერის ნებისმიერ პროგრამაში. 22 ენაზე, ინგლისურიდან არაბულამდე, ჩინურამდე და უკრაინულამდე.
+- **თქვენს ჯგუფებში და მთავარ ეკრანზე.** ჩატის აპის ჯგუფი შეიძლება საერთო სივრცეს ეხებოდეს, და მისი წევრები იქ ჰკითხულობენ მის ფაილებსა და დავალებებზე. ტელეფონის ვიჯეტები Bragnan-ს რაღაცას ჰკითხავენ და აჩვენებენ, რა ელოდება.
+- **გასაშვებად აგებული.** ჯანმრთელობის ცენტრი, სტატისტიკა, Prometheus მეტრიკები, ხელმოწერილი განახლების შეტყობინებები, დაშიფრული სარეზერვო ასლები და უსაფრთხო აღდგენა.
+- **სახლში ან კომპანიაში.** სახლში მდგარ სერვერთან წვდომა პორტის გახსნის გარეშე ხდება. გუნდი შედის OpenID Connect-ით, SAML-ით ან LDAP-ით, და მისი დირექტორია ქმნის და ხურავს ანგარიშებს. პროგრამები და ბრაუზერები შეიძლება თქვენს სხვა მანქანებზე მუშაობდეს, ხოლო თითოეული მოთხოვნის დრო და ღირებულება შეიძლება გაიგზავნოს Langfuse-ში ან ნებისმიერ OpenTelemetry ხელსაწყოში.
 
-<!-- from a643354c9529 -->
+<!-- from dd9f3c1b6203 -->
 ## ეკრანის სურათები
 
-ახალი დემო ინსტანციის რეალური ეკრანები გამოგონილი მონაცემებით, რომლებიც ყოველ გამოშვებაზე ხელახლა იღება (ლოკალურად `make screenshots`). ისინი თქვენს GitHub თემას მიჰყვება; დააწკაპუნეთ ერთზე, რომ სრული ზომით გაიხსნას.
+ახალი დემო ინსტანციის რეალური ეკრანები გამოგონილი მონაცემებით, რომლებიც ყოველ გამოშვებაზე ხელახლა იღება
+(ლოკალურად `make screenshots`). ისინი თქვენს GitHub თემას მიჰყვება; დააწკაპუნეთ ერთზე, რომ სრული ზომით გაიხსნას.
 
 <table>
   <tr>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png" alt="სფერო მუშაობისას, რომელიც აპროექტებს, რასაც აკეთებს"></picture></a><p align="center"><sub><b>მისი მუშაობა ჰოლოგრამის სახით</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png">მუქი</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png" alt="შესაცვლელი რაოდენობები და შეკვეთა, რომელიც მათ მიჰყვება, PDF-ად შესანახად"></picture></a><p align="center"><sub><b>დოკუმენტები, რომლებიც თქვენს არჩევანს მიჰყვება</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png">მუქი</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png" alt="სფერო მუშაობისას, რომელიც აპროექტებს იმას, რასაც აკეთებს"></picture></a><p align="center"><sub><b>მისი მუშაობა ჰოლოგრამად</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/hologram-dark.png">მუქი</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png" alt="შესაცვლელი რაოდენობები და შეკვეთა, რომელიც ამას მიჰყვება, PDF-ად შესანახად"></picture></a><p align="center"><sub><b>დოკუმენტები, რომლებიც თქვენს არჩევანს მიჰყვება</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/document-dark.png">მუქი</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-light.png" alt="გვერდი საათით, ამინდით, დღით, თვით, დავალებებითა და უკუთვლით"></picture></a><p align="center"><sub><b>თქვენივე გვერდები</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/pages-dark.png">მუქი</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-light.png" alt="ყველა გვერდი ბარათად, მისი პატარა სურათით"></picture></a><p align="center"><sub><b>ყველა თქვენი გვერდი ერთად</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/all-pages-dark.png">მუქი</a></sub></p></td>
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="დავალებები დაფაზე"></picture></a><p align="center"><sub><b>დავალებები</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">მუქი</a></sub></p></td>
-    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="რა იცის აგენტმა"></picture></a><p align="center"><sub><b>მეხსიერება</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">მუქი</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="რას იცის აგენტი"></picture></a><p align="center"><sub><b>მეხსიერება</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">მუქი</a></sub></p></td>
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="აქტივობა: წარსული გაშვებები და მათი ნაბიჯები"></picture></a><p align="center"><sub><b>აქტივობა</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">მუქი</a></sub></p></td>
@@ -232,10 +224,11 @@ Chatbox. თქვენი მონაცემების სარეზე
 
 <table>
   <tr>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png" alt="სფერო ტელეფონზე, გარშემო მენიუთი"></picture></a><p align="center"><sub><b>ყველაფერი სფეროს გარშემო</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png">მუქი</a></sub></p></td>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png" alt="პასუხი ტელეფონზე, შესაცვლელი მნიშვნელობებით"></picture></a><p align="center"><sub><b>პასუხები, რომლებიც შეგიძლიათ შეცვალოთ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png">მუქი</a></sub></p></td>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png" alt="შეკვეთა ტელეფონზე, PDF-ად შესანახად"></picture></a><p align="center"><sub><b>დოკუმენტები</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png">მუქი</a></sub></p></td>
-    <td width="25%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png" alt="დავალებების სია ტელეფონზე"></picture></a><p align="center"><sub><b>დავალებები</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png">მუქი</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png" alt="სფერო ტელეფონზე, მის გარშემო მენიუთი"></picture></a><p align="center"><sub><b>ყველაფერი სფეროს გარშემო</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-home-dark.png">მუქი</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png" alt="პასუხი ტელეფონზე, შესაცვლელი მნიშვნელობებით"></picture></a><p align="center"><sub><b>პასუხები, რომლებიც შეგიძლიათ შეცვალოთ</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-answer-dark.png">მუქი</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png" alt="შეკვეთა ტელეფონზე, PDF-ად შესანახად"></picture></a><p align="center"><sub><b>დოკუმენტები</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-document-dark.png">მუქი</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png" alt="დავალებების სია ტელეფონზე"></picture></a><p align="center"><sub><b>დავალებები</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-tasks-dark.png">მუქი</a></sub></p></td>
+    <td width="20%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-light.png" alt="ვიჯეტების გვერდი ტელეფონზე"></picture></a><p align="center"><sub><b>გვერდები</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-light.png">ღია</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/phone-pages-dark.png">მუქი</a></sub></p></td>
   </tr>
 </table>
 

@@ -1,0 +1,78 @@
+// What the widgets of a page read (ADR-0260) and that a recording has not: the weather is made up, as nothing leaves the
+// page of a visitor, and it says nothing true of these cities.
+
+import type { Item } from "./contract";
+import type { State } from "./state";
+
+const V1 = "/api/v1";
+const DAY_MS = 86_400_000;
+
+const PLACES = [
+  { name: "Lisbon", region: "Lisbon", country: "Portugal", lat: 38.72, lon: -9.13 },
+  { name: "Paris", region: "Île-de-France", country: "France", lat: 48.85, lon: 2.35 },
+  { name: "Montréal", region: "Quebec", country: "Canada", lat: 45.51, lon: -73.59 },
+  { name: "Tokyo", region: "Tokyo", country: "Japan", lat: 35.69, lon: 139.69 },
+];
+export const LISBON = { place: "Lisbon", lat: PLACES[0]!.lat, lon: PLACES[0]!.lon };
+
+/** Code, low, high and chance of rain, from today on. */
+const DAYS = [
+  [1, 11, 18, 5],
+  [0, 12, 19, 0],
+  [3, 12, 17, 20],
+  [61, 11, 15, 80],
+  [2, 10, 16, 15],
+  [0, 11, 18, 0],
+] as const;
+
+const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+export function around(url: URL, state: State, now: number): unknown {
+  switch (url.pathname) {
+    case `${V1}/weather/places`: {
+      const q = plain(url.searchParams.get("q") ?? "").trim();
+      return PLACES.filter((p) => plain(`${p.name} ${p.country}`).includes(q));
+    }
+    case `${V1}/weather`:
+      return {
+        temperature: 17,
+        feels_like: 16,
+        wind: 14,
+        code: 1,
+        daylight: true,
+        days: DAYS.map(([code, low, high, rain], i) => ({
+          day: new Date(now + i * DAY_MS).toISOString().slice(0, 10),
+          code,
+          low,
+          high,
+          rain,
+        })),
+      };
+    // No account can be connected here.
+    case `${V1}/mail/unread`:
+      return { messages: [], failed: [], accounts: 0 };
+    case `${V1}/files`:
+      return url.searchParams.get("recent") === "true" ? recent(state) : undefined;
+    case `${V1}/usage`:
+      // The last days, however many are asked: the recording is younger than a month.
+      return state.keysOf(url.pathname).length > 0
+        ? state.entries.get(state.keysOf(url.pathname)[0]!)?.body
+        : undefined;
+    default:
+      return undefined;
+  }
+}
+
+/** The files of every folder, the last changed first. */
+function recent(state: State): unknown {
+  const root = state.object(`${V1}/files`);
+  if (!root) return undefined;
+  const files = new Map<unknown, Item>();
+  for (const k of state.keysOf(`${V1}/files`)) {
+    const body = state.entries.get(k)?.body as { files?: Item[] } | undefined;
+    for (const f of body?.files ?? []) if (typeof f.deleted_at !== "string") files.set(f.id, f);
+  }
+  const last = (f: Item) => String(f.updated_at);
+  const newest = [...files.values()].sort((a, b) => last(b).localeCompare(last(a)));
+  return { ...root, folder: null, path: [], folders: [], files: newest };
+}

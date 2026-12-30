@@ -247,6 +247,14 @@ the apps it writes for you in a repository (one commit per revision), and tells 
 is asked of you or someone mentions you. An administrator creates the instance's GitHub App in two
 clicks; anyone installs it on their own accounts and organizations. ([GitHub](github.md))
 
+## Pages
+
+The home screen has another side: [pages](pages.md) of your own, where you arrange what you want to see together. Your calendar, your
+tasks, your messages, the weather, a table, an app, a countdown or a note, as widgets you move and resize with the pointer, a finger or
+the keyboard. A box asks Bragnan something without leaving the page, and any part of an answer can be pinned there. Your assistant makes a page
+when you ask for it, and the phone app shows the same ones.
+([ADR-0260](../architecture/adr/0260-pages-people-arrange.md))
+
 ## Tables
 
 A [table](tables.md) is a list with the columns you choose: job applications, prospects, stock to watch, expenses. You fill it, your
@@ -322,6 +330,13 @@ you, and an administrator for everyone in **Administration → Features**. In th
 In the **+** of the composer, **Thinking** asks for a quick answer, or for more thought on a hard question. Without a choice, the
 model thinks as it usually does. ([How much it thinks](models.md#how-much-it-thinks),
 [ADR-0170](../architecture/adr/0170-how-much-a-request-thinks.md))
+
+## What every request starts with
+
+Choose once what you would tick each time: how much Bragnan thinks, a deep research, a check of the answer, a budget and a time. **Keep for
+the next ones**, in the **+** of the composer, keeps what the message has now. The message box shows it before you send, and you can take it
+away for one message. ([What every request starts with](usual-options.md),
+[ADR-0269](../architecture/adr/0269-what-every-request-starts-with.md))
 
 ## Urgent requests
 

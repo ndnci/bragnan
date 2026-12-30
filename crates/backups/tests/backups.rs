@@ -297,6 +297,7 @@ async fn no_table_is_forgotten() {
         "file_versions",
         "habits",
         "health_days",
+        "pages",
         "packs",
         "relations",
         "secrets",

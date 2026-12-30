@@ -18,6 +18,7 @@ const AT_ONCE: Record<string, [number, string]> = {
   "components/Search.tsx": [1, "stops a search nobody waits for any more"],
   "components/composer/ModelChip.tsx": [1, "back to the default model"],
   "components/composer/ModelPicker.tsx": [1, "back to the default model"],
+  "components/pages/AskTile.tsx": [1, "stops an answer being written"],
   "components/run/Proposal.tsx": [1, "says no to a proposal: nothing changes"],
   "components/run/RunSpeech.tsx": [1, "back to the default model"],
   "components/panels/ApisSettings.tsx": [1, "says no to a proposal: nothing changes"],

@@ -135,6 +135,11 @@ pub struct CreateRunRequest {
     /// its budget and its time are not taken again, for a client that showed them and let the person change them.
     #[serde(default)]
     pub as_sent: bool,
+    /// What is not said here is as the person usually gives it to their requests (ADR-0269): the preferences `usual_…`.
+    /// Without it, as the instance and the model do. A client that shows those preferences in its message box sends what is
+    /// left of them, and not this.
+    #[serde(default)]
+    pub usual: bool,
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -448,45 +453,44 @@ pub async fn create(
     if req.thinking.is_some() && !state.cfg.thinking_choice {
         return Err(Error::field("thinking", "thinking_off").into());
     }
-    let (mut run, message) = runs::start(
-        &state.db,
-        ctx.scope(),
-        StartRun {
-            text: req.text,
-            conversation_id: req.conversation_id,
-            near_context_id: req.near_context_id,
-            new_topic: req.new_topic,
-            context_id: req.context_id,
-            automation: None,
-            task: None,
-            goal: req.goal.then_some(goals::Towards::Said),
-            attachments: req.attachments,
-            shows_guides: req.shows_guides,
-            model: req.model.map(|m| (m.provider_id, m.model)),
-            workspace_id: req.workspace_id,
-            research: req.research,
-            thinking: req.thinking.map(Into::into),
-            urgent: req.urgent,
-            self_check: req.check,
-            handed: None,
-            budget_micros: req.budget_micros,
-            time_limit_min: req.time_limit_min,
-            private: req.private,
-            finding: None,
-            arranging: None,
-            notes: None,
-            introduction: req.introduction,
-            edits: req.edits,
-            as_sent: req.as_sent,
-            compared: false,
-            interprets: None,
-            moving: None,
-            import: None,
-            space: None,
-            about_automation: None,
-        },
-    )
-    .await?;
+    let mut input = StartRun {
+        text: req.text,
+        conversation_id: req.conversation_id,
+        near_context_id: req.near_context_id,
+        new_topic: req.new_topic,
+        context_id: req.context_id,
+        automation: None,
+        task: None,
+        goal: req.goal.then_some(goals::Towards::Said),
+        attachments: req.attachments,
+        shows_guides: req.shows_guides,
+        model: req.model.map(|m| (m.provider_id, m.model)),
+        workspace_id: req.workspace_id,
+        research: req.research,
+        thinking: req.thinking.map(Into::into),
+        urgent: req.urgent,
+        self_check: req.check,
+        handed: None,
+        budget_micros: req.budget_micros,
+        time_limit_min: req.time_limit_min,
+        private: req.private,
+        finding: None,
+        arranging: None,
+        notes: None,
+        introduction: req.introduction,
+        edits: req.edits,
+        as_sent: req.as_sent,
+        compared: false,
+        interprets: None,
+        moving: None,
+        import: None,
+        space: None,
+        about_automation: None,
+    };
+    if req.usual {
+        input = bragnan_agent::usual::given(&state.db, ctx.scope(), input).await?;
+    }
+    let (mut run, message) = runs::start(&state.db, ctx.scope(), input).await?;
     // The request is on its way: what could be proposed beside it never fails it.
     match advised(&state, ctx.scope(), &run, &message.content).await {
         Ok(true) => run.advice = Some("urgent".into()),

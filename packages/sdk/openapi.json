@@ -15462,6 +15462,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "recent",
+            "in": "query",
+            "description": "The last ones added or changed, across the workspace, newest first.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -20652,6 +20661,35 @@
             }
           },
           "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mail/unread": {
+      "get": {
+        "tags": [
+          "mail"
+        ],
+        "operationId": "listUnreadMail",
+        "responses": {
+          "200": {
+            "description": "Of the inbox of each account; nothing is marked read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnreadMail"
+                }
+              }
+            }
+          },
+          "401": {
             "content": {
               "application/json": {
                 "schema": {
@@ -26956,6 +26994,509 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "listPages",
+        "responses": {
+          "200": {
+            "description": "Of an answer or a note, only the first words",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PersonPage"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "createPage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonPageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "getPage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "deletePage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "updatePage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonPageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/places": {
+      "put": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "arrangePage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PagePlacesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A tile was added or removed meanwhile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/tiles": {
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "addPageTile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageTileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/tiles/{tile_id}": {
+      "delete": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "deletePageTile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tile_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "updatePageTile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tile_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageTileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -39199,6 +39740,145 @@
         }
       }
     },
+    "/api/v1/weather": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "getWeather",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read at most twice an hour for a place",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Weather"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/weather/places": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "findWeatherPlaces",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "The beginning of its name.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "description": "The language the names are wanted in.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherPlace"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workshop": {
       "get": {
         "tags": [
@@ -51253,6 +51933,10 @@
           "urgent": {
             "type": "boolean",
             "description": "It cannot wait (ADR-0172): the person's other requests stop where they are, between two steps, and go\non by themselves once it is done. Which ones is the preference `urgent` of the person; refused with\n`urgent_off` (field `urgent`) when they turned it off."
+          },
+          "usual": {
+            "type": "boolean",
+            "description": "What is not said here is as the person usually gives it to their requests (ADR-0269): the preferences `usual_…`.\nWithout it, as the instance and the model do. A client that shows those preferences in its message box sends what is\nleft of them, and not this."
           },
           "workspace_id": {
             "type": [
@@ -64730,6 +65414,142 @@
           }
         }
       },
+      "PagePlacesRequest": {
+        "type": "object",
+        "required": [
+          "places"
+        ],
+        "properties": {
+          "places": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PageTilePlace"
+            },
+            "description": "Every tile of the page, none covering another."
+          }
+        }
+      },
+      "PageTile": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "config",
+          "x",
+          "y",
+          "w",
+          "h"
+        ],
+        "properties": {
+          "colour": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "config": {
+            "type": "object",
+            "description": "What to show: `text` and `run_id` of an answer, `text` of a note, `table_id` and `view_id`, `app`, `zone`."
+          },
+          "h": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "One of `contracts/page-tiles.json`."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the person called it; without it, the name of what it shows."
+          },
+          "w": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "x": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Its first column and row, from zero, then how many of each it takes."
+          },
+          "y": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PageTilePlace": {
+        "type": "object",
+        "description": "Where a tile goes.",
+        "required": [
+          "id",
+          "x",
+          "y",
+          "w",
+          "h"
+        ],
+        "properties": {
+          "h": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "w": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "x": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "y": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PageTileRequest": {
+        "type": "object",
+        "properties": {
+          "colour": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "An empty one takes it off."
+          },
+          "config": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Of a new one; it never changes."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "An empty one takes it off."
+          }
+        }
+      },
       "PairedDevice": {
         "type": "object",
         "required": [
@@ -64924,6 +65744,91 @@
             }
           }
         ]
+      },
+      "PersonPage": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "updated_at",
+          "tiles"
+        ],
+        "properties": {
+          "colour": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PageTile"
+            }
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PersonPageRequest": {
+        "type": "object",
+        "description": "What a page is called and looks like; what is left out stays as it is.",
+        "properties": {
+          "before": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Comes just before this page; `null` and absent are the same: nothing moves."
+          },
+          "colour": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of the colours of the interface; an empty one takes it off."
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of an icon; an empty one takes it off."
+          },
+          "last": {
+            "type": "boolean",
+            "description": "Goes after all the others."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What a new page begins with: one of `starts` of `contracts/page-tiles.json`. Without it, nothing."
+          }
+        }
       },
       "PersonRequest": {
         "type": "object",
@@ -65598,6 +66503,11 @@
           "memory_daily",
           "second_opinion",
           "advice",
+          "usual_thinking",
+          "usual_research",
+          "usual_check",
+          "usual_budget_micros",
+          "usual_minutes",
           "hide_personal",
           "hidden_words",
           "health_online",
@@ -65778,6 +66688,28 @@
           "urgent": {
             "type": "string",
             "description": "Which of their requests give way to one they mark as urgent: `all`, `needed` (as few as it takes for it\nto start at once) or `off` (no request is urgent)."
+          },
+          "usual_budget_micros": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The most it may cost, in millionths of the currency of the instance; 0: no limit of its own."
+          },
+          "usual_check": {
+            "type": "boolean",
+            "description": "It checks its answer before it gives it."
+          },
+          "usual_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How long it may work, in minutes; 0: no limit of its own."
+          },
+          "usual_research": {
+            "type": "boolean",
+            "description": "It is a deep research."
+          },
+          "usual_thinking": {
+            "type": "string",
+            "description": "What every new request is given unless they choose otherwise for it: how much it thinks, `auto` (as the model\ndoes), `quick` or `deep`."
           }
         }
       },
@@ -77008,6 +77940,70 @@
           }
         }
       },
+      "UnreadMail": {
+        "type": "object",
+        "required": [
+          "messages",
+          "failed",
+          "accounts"
+        ],
+        "properties": {
+          "accounts": {
+            "type": "integer",
+            "description": "How many accounts were looked at.",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The accounts whose inbox could not be read."
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnreadMessage"
+            },
+            "description": "The newest first, from every account."
+          }
+        }
+      },
+      "UnreadMessage": {
+        "type": "object",
+        "description": "An email that was not read yet: who wrote and about what, never its text.",
+        "required": [
+          "account_id",
+          "uid",
+          "from",
+          "subject"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "RFC 3339."
+          },
+          "from": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "uid": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
       "UpdateCardIssuer": {
         "type": "object",
         "description": "New credentials (a key that changed), the billing details, or both. An empty secret field\nkeeps the saved value. Wiped after the request.",
@@ -77504,6 +78500,43 @@
               "null"
             ],
             "description": "`all`, `needed` or `off`."
+          },
+          "usual_budget_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The most it may cost, in millionths of the currency of the instance; 0: no limit of its own."
+          },
+          "usual_check": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "It checks its answer before it gives it."
+          },
+          "usual_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "How long it may work, in minutes; 0: no limit of its own."
+          },
+          "usual_research": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "It is a deep research."
+          },
+          "usual_thinking": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What every new request is given unless they choose otherwise for it: how much it thinks, `auto` (as the model\ndoes), `quick` or `deep`."
           }
         }
       },
@@ -79228,6 +80261,135 @@
           "models"
         ]
       },
+      "Weather": {
+        "type": "object",
+        "required": [
+          "temperature",
+          "daylight",
+          "days"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The code of the World Meteorological Organization.",
+            "minimum": 0
+          },
+          "daylight": {
+            "type": "boolean",
+            "description": "Whether the sun is up there."
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WeatherDay"
+            },
+            "description": "Today first."
+          },
+          "feels_like": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "temperature": {
+            "type": "number",
+            "format": "double",
+            "description": "Now, in degrees Celsius."
+          },
+          "wind": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "In kilometres an hour."
+          }
+        }
+      },
+      "WeatherDay": {
+        "type": "object",
+        "required": [
+          "day"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The code of the World Meteorological Organization.",
+            "minimum": 0
+          },
+          "day": {
+            "type": "string",
+            "description": "`2027-07-14`, where the place is."
+          },
+          "high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "In degrees Celsius."
+          },
+          "rain": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The chance of rain or snow, in percent.",
+            "minimum": 0
+          }
+        }
+      },
+      "WeatherPlace": {
+        "type": "object",
+        "required": [
+          "name",
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lat": {
+            "type": "number",
+            "format": "double"
+          },
+          "lon": {
+            "type": "number",
+            "format": "double"
+          },
+          "name": {
+            "type": "string"
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The region it is in, when it has one."
+          }
+        }
+      },
       "WebhookAccepted": {
         "type": "object",
         "required": [
@@ -79720,6 +80882,10 @@
     {
       "name": "people",
       "description": "People the user knows: cards, birthdays, duplicates"
+    },
+    {
+      "name": "pages",
+      "description": "Pages people arrange: answers, tables, apps, notes and what the day holds"
     },
     {
       "name": "tables",

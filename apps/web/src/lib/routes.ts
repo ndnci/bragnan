@@ -57,6 +57,8 @@ export interface HomeRoute {
   talk?: true;
   /** The inbox is open: on its list (true) or on a subject (its id). */
   inbox?: true | string;
+  /** The other side of the home screen (ADR-0260): all the pages of the person (true), or one of them (its id). */
+  pages?: true | string;
 }
 
 export type PanelRoute =
@@ -170,6 +172,8 @@ const ENTRIES: Entry[] = [
   },
   { path: "/interpreter", read: () => ({ panel: null, interpreter: true }) },
   { path: "/talk", read: () => ({ panel: null, talk: true }) },
+  { path: "/pages", read: () => ({ panel: null, pages: true }) },
+  { path: "/pages/{id}", read: ({ id }) => ({ panel: null, pages: id }) },
   { path: "/requests", read: () => ({ panel: "requests" }) },
   ...(["table", "cards", "canvas", "search", "find"] as const).map((view): Entry => ({
     path: `/requests/${view}`,
@@ -377,6 +381,7 @@ export function pathOf(route: Route): string {
       if (route.inbox) return join("inbox", route.inbox === true ? undefined : route.inbox);
       if (route.interpreter) return "/interpreter";
       if (route.talk) return "/talk";
+      if (route.pages) return join("pages", route.pages === true ? undefined : route.pages);
       if (!route.request) return "/";
       if (route.helpers)
         return join("requests", route.request, "helpers", route.helpers !== true && route.helpers);

@@ -18,6 +18,7 @@ export const SCENES = [
   "calendar",
   "tasks",
   "table",
+  "pages",
   "reminder",
   "memory",
   "talks",
@@ -92,6 +93,8 @@ export const SCENE_OF_TOOL = {
   create_reminder: "reminder",
   cancel_reminder: "reminder",
 
+  list_pages: "pages",
+  change_page: "pages",
   list_tables: "table",
   find_rows: "table",
   save_rows: "table",

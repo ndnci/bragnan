@@ -37,7 +37,7 @@ import {
 import { screensOf } from "@bragnan/client/screens";
 import { addFiles, addText, pastedBetween, stillThere, withReferences } from "@bragnan/client/draft";
 import type { NextModel } from "@bragnan/client/modelChoice";
-import type { RequestOptions } from "@bragnan/client/requestLimits";
+import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import { stagesOf } from "@bragnan/client/stages";
 import { subjectOf } from "@bragnan/client/tools";
 import { spokenCode } from "@bragnan/client/views";
@@ -83,6 +83,8 @@ import {
   uploadAll,
   type Edited,
   type Message,
+  useUsual,
+  useWritten,
 } from "@/ui/composer/message";
 import { DemoRequests, LEAVE_HEIGHT, LeaveDemo } from "@/ui/Demo";
 import { useFailure } from "@/ui/failure";
@@ -90,7 +92,7 @@ import { goGuide, places as guided } from "@/ui/guideSteps";
 import { Helpers } from "@/ui/Helpers";
 import { PrivateChip, type Private } from "@/ui/PrivateTalk";
 import { TopicNote } from "@/ui/TopicNote";
-import { AboveKeyboard, Button, Note, Notice } from "@/ui/kit";
+import { AboveKeyboard, Button, IconButton, Note, Notice } from "@/ui/kit";
 import { PageArrows } from "@/ui/PageArrows";
 import { usePages } from "@/ui/usePages";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
@@ -107,6 +109,7 @@ import { useVoiceChoices, VoiceFirst } from "@/ui/VoiceFirst";
 import { useToolName } from "@/ui/toolName";
 import { useVoice } from "@/voice";
 import { Text, TextInput } from "@/ui/Text";
+import { usePagesHere } from "@/pages";
 import { WakeChip } from "@/ui/wake/WakeChip";
 import { setWake, useWake } from "@/wake";
 
@@ -144,10 +147,10 @@ function tellUniverse(event: string, data: string) {
 }
 
 /** Only these words, whatever was being written. */
-const asking = (text: string, given: Partial<RequestOptions> = {}): Message => ({
+const asking = (text: string, options: RequestOptions = NO_OPTIONS): Message => ({
   ...emptyMessage,
   text,
-  options: { ...emptyMessage.options, ...given },
+  options,
 });
 
 /** The files of a request asked again: they are not sent a second time. */
@@ -189,7 +192,8 @@ export default function Chat() {
   const [page, setPage] = useState<string | null>(null);
   /** There are requests before the first of these. */
   const [earlier, setEarlier] = useState<"none" | "more" | "reading" | "failed">("none");
-  const [message, setMessage] = useState<Message>(emptyMessage);
+  const usual = useUsual();
+  const [message, setMessage] = useWritten(usual);
   const [pane, setPane] = useState<Pane | null>(null);
   const [uploading, setUploading] = useState<number | null>(null);
   const [conversation, setConversation] = useState<string | null>(null);
@@ -816,13 +820,15 @@ export default function Chat() {
   const action = useProjected(last?.view, preview && sphere && !reading && !isTight(screen), projection);
   /** The way out of the demo: the sphere is beside it once they talk, under it at rest and with a hologram. */
   const [leaveWidth, setLeaveWidth] = useState(0);
+  const pagesHere = usePagesHere();
+  const tg = useTranslations("shared.pages");
   const beside =
     reading || (turns.length > 0 && !action && window.width / 2 + 60 < window.width - 12 - leaveWidth);
   const top = beside ? insets.top : under;
   const aside = {
     top: top + (ASIDE.line - ASIDE_LINE) / 2,
     start: sphere ? ASIDE.edge + ASIDE.size + 14 : ASIDE.edge,
-    end: demo ? leaveWidth + 24 : ASIDE.edge,
+    end: (demo ? leaveWidth + 24 : ASIDE.edge) + (pagesHere ? 44 : 0),
   };
   const places = placesOf({ ...screen, top }, turns.length > 0, action !== undefined, {
     offering: !!demo,
@@ -1009,7 +1015,7 @@ export default function Chat() {
                     />
                   )}
                   {demo && (
-                    <DemoRequests requests={demo.requests} onAsk={(text) => void send(asking(text))} />
+                    <DemoRequests requests={demo.requests} onAsk={(text) => void send(asking(text, usual))} />
                   )}
                 </View>
               )}
@@ -1081,7 +1087,7 @@ export default function Chat() {
                       question={turn.text}
                       view={turn.view}
                       stages={stagesOf(turn.view, subjectOf)}
-                      ask={(answer, given) => void send(asking(answer, given), true)}
+                      ask={(answer, given) => void send(asking(answer, { ...usual, ...given }), true)}
                       asking={sending || busy}
                       followed={turn !== last}
                       compared={
@@ -1129,7 +1135,7 @@ export default function Chat() {
                       <Proposal
                         key={s.id}
                         id={s.subject?.id ?? ""}
-                        ask={(text) => void send(asking(text), true)}
+                        ask={(text) => void send(asking(text, usual), true)}
                         asking={sending || busy}
                       />
                     ))}
@@ -1248,6 +1254,12 @@ export default function Chat() {
           onLayout={(e) => setLeaveWidth(e.nativeEvent.layout.width)}
         >
           <LeaveDemo />
+        </View>
+      )}
+      {pagesHere && (
+        // The other side of the home screen (ADR-0260), where the web has its button too.
+        <View style={[styles.leave, { top: insets.top, end: demo ? leaveWidth + 20 : 12 }]}>
+          <IconButton icon="pages" tone="accent" label={tg("open")} onPress={() => router.push("/pages")} />
         </View>
       )}
     </View>
