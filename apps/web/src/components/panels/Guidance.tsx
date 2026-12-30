@@ -311,6 +311,8 @@ export function GuidanceButton({ topic, title }: { topic: string; title: string 
           radius="xl"
           variant={written ? "light" : "subtle"}
           color={written ? "accent" : "gray"}
+          // The title of the topic is cut first.
+          className="shrink-0"
           data-testid="topic-guidance"
           onClick={() => setOpen(true)}
         >
