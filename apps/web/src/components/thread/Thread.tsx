@@ -113,12 +113,16 @@ export function Thread({
     if (!el || !all) return;
     // Something else moved it since: an answer being written, which keeps its last words in view.
     if (el.scrollTop > lastTop.current + 1) goal.current = null;
-    else if (goal.current || !pinned.current) {
+    // While it is written, an answer follows its own end (lib/followEnd.ts): here, only what is read above it moves it.
+    else if (
+      goal.current ||
+      !pinned.current ||
+      all.querySelector("[data-current] .run-answer[aria-busy=true]")
+    ) {
       const to = goal.current ?? still.current;
       const li = to && [...all.children].find((c) => (c as HTMLElement).dataset.run === to.run);
       if (li) el.scrollTop += li.getBoundingClientRect().top - el.getBoundingClientRect().top - to.offset;
-    } else if (!all.querySelector("[data-current] .run-answer[aria-busy=true]")) {
-      // While it is written, an answer follows its own end (lib/followEnd.ts).
+    } else {
       el.scrollTop = el.scrollHeight;
     }
     note();

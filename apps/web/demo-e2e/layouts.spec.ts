@@ -1,18 +1,19 @@
 // Choosing how the home screen is arranged (ADR-0156), and asking Bragnan which one suits.
 import { expect, test } from "@playwright/test";
+import layouts from "../../../contracts/layouts.json";
 
 test("Bragnan suggests arrangements from what one describes, and the person chooses", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("bragnan-demo-locale", "en"));
   await page.goto("./account/general/layouts");
   const choice = page.getByTestId("layouts-window");
   const cards = choice.locator(".layout-card");
-  await expect(cards).toHaveCount(7);
+  await expect(cards).toHaveCount(layouts.layouts.length);
 
   await choice.getByRole("searchbox").fill("a thread in the middle, without the sphere");
   await choice.getByRole("button", { name: "Ask Bragnan" }).click();
   const suggested = choice.getByTestId("layouts-suggested");
   await expect(suggested.getByRole("status")).toContainText("Bragnan suggests");
-  expect(await cards.count()).toBeLessThan(7);
+  expect(await cards.count()).toBeLessThan(layouts.layouts.length);
   await expect(suggested.getByTestId("layout-classic")).toBeVisible();
 
   // What is said of it is read whole, above its button.

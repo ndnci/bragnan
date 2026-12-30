@@ -1311,7 +1311,6 @@
         "presence-wide": "Presença, ampla",
         "classic": "Clássico",
         "workbench": "Bancada",
-        "workbench-flow": "Bancada, numa só peça",
         "focus": "Leitura"
       },
       "hints": {
@@ -1320,7 +1319,6 @@
         "presence-wide": "Num ecrã amplo, a esfera, as suas etapas e o que ela está a fazer ficam à esquerda. A resposta tem todo o espaço à direita.",
         "classic": "Os seus pedidos numa coluna que se recolhe, a conversa como um fio no meio, a caixa de mensagem abaixo. Sem esfera.",
         "workbench": "Os seus pedidos, depois a conversa em balões curtos. À direita, o que Bragnan está a fazer agora, e abaixo de uma linha a resposta completa.",
-        "workbench-flow": "O mesmo que Bancada, sem as linhas: a conversa e a resposta são uma página.",
         "focus": "Uma grande resposta e nada mais. Os seus pedidos estão atrás de um botão acima da caixa de mensagem."
       },
       "change": "Alterar",
@@ -14431,7 +14429,6 @@
         "value_presence-wide": "Presença, ampla: num ecrã amplo, a esfera, as suas etapas e o que ela está a fazer ficam à esquerda. A resposta tem todo o espaço à direita.",
         "value_classic": "Clássico: os seus pedidos numa coluna que se recolhe, a conversa como um fio no meio, a caixa de mensagem abaixo. Sem esfera.",
         "value_workbench": "Bancada: os seus pedidos, depois a conversa em balões curtos. À direita, o que Bragnan está a fazer agora, e abaixo de uma linha a resposta completa.",
-        "value_workbench-flow": "Bancada, numa só peça: o mesmo que Bancada, sem as linhas: a conversa e a resposta são uma página.",
         "value_focus": "Leitura: uma grande resposta e nada mais. Os seus pedidos estão atrás de um botão acima da caixa de mensagem."
       },
       "feature_morning_brief": {

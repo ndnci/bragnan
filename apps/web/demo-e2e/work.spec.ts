@@ -119,3 +119,30 @@ test("what it asks on the way has its room under the header", async ({ page }) =
     .toBeGreaterThanOrEqual(bar.y + bar.height);
   await page.screenshot({ path: "demo-e2e/.results/asks-while-it-works.png" });
 });
+
+/** An answer that needs the room of a phone. */
+const LONG = Array.from({ length: 12 }, (_, i) => `Day ${i + 1}: ${ANSWER}`).join("\n\n");
+
+test("on a phone it folds while a long answer is written, unless the person opens it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  // It goes on: nothing says that it ended.
+  await ask(page, [...WORK, answer(LONG)]);
+  const work = page.getByTestId("work-log");
+  await expect(page.getByTestId("answer-card")).toContainText("Day 12", { timeout: 30_000 });
+  const head = work.getByRole("button", { name: /^Work(ing|ed) for/ });
+  await expect(head).toHaveAttribute("aria-expanded", "false");
+  await head.click();
+  await expect(work.getByRole("listitem")).toHaveCount(6);
+});
+
+test("in a thread too, and the end of what is written stays on screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ask(page, [...WORK, answer(LONG)], undefined, undefined, {
+    user: { preferences: { layout_phone: "presence-thread" } },
+  });
+  await expect(page.getByTestId("thread")).toBeVisible();
+  await expect(page.getByText(/^Day 12:/)).toBeInViewport({ ratio: 1, timeout: 30_000 });
+  await expect(
+    page.getByTestId("work-log").getByRole("button", { name: /^Work(ing|ed) for/ }),
+  ).toHaveAttribute("aria-expanded", "false");
+});

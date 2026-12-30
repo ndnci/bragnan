@@ -68,7 +68,7 @@ export function arrangement(
   return {
     threaded: layout.flow === "thread",
     /** The thread, and the answer of the request on screen beside it. */
-    apart: split === "answer" || split === "joined",
+    apart: split === "answer",
     /** The sphere on the left of the answer. The menu around it needs the whole width. */
     aside: split === "sphere" && !menu,
     /** The requests are always in sight. */

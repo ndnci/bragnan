@@ -222,7 +222,6 @@ export function Presence({ opening }: { opening?: string }) {
   const small = !layout.sphere;
   // Where the sphere speaks when that is not beside it, and where its steps go beside the answer.
   const [under, setUnder] = useState<HTMLDivElement | null>(null);
-  const [stepsAt, setStepsAt] = useState<HTMLDivElement | null>(null);
   const aside = sphere && phone && (reading || (threaded && run !== null)) && !menuOpen;
   // The sphere shows when an answer is being read aloud.
   const speaking = useSpeaking();
@@ -613,7 +612,6 @@ export function Presence({ opening }: { opening?: string }) {
       beside={sphere ? beside : null}
       under={apart ? undefined : split || threaded ? under : undefined}
       low={!sphere || split || apart || small}
-      stepsAt={split ? stepsAt : undefined}
       overhead={sphere && !small && !apart ? overhead : null}
       flat={!sphere || small || apart}
       bare={!sphere || apart}
@@ -685,9 +683,9 @@ export function Presence({ opening }: { opening?: string }) {
                     : run && threaded && !menuOpen
                       ? "w-[min(150px,18dvh)]"
                       : run && !menuOpen
-                        ? // What it does on the way to its answer is read first (run/WorkLog.tsx), but for what it asks: that
+                        ? // What it does on the way (run/WorkLog.tsx), then its answer, are read first, but for what it asks: that
                           // card stands beside the sphere, and needs the room above it.
-                          "w-[min(220px,40vw,26dvh)] [main:has(.work-log-box):not(:has(.speech-asks))_&]:w-[min(140px,17dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
+                          "w-[min(220px,40vw,26dvh)] [main:has(:is(.work-log-box,.answer-card)):not(:has(.speech-asks))_&]:w-[min(140px,17dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
                         : REST_SIZE
             }`}
           >
@@ -714,7 +712,6 @@ export function Presence({ opening }: { opening?: string }) {
           <span>{t(`presence.state.${shown}`)}</span>
         </div>
         {run && (split || (threaded && !apart && sphere)) && <div ref={setUnder} className="home-under" />}
-        {split && <div ref={setStepsAt} className="home-steps" />}
         {run ? (
           <InThread
             on={threaded}

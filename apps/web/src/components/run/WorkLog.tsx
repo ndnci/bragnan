@@ -25,13 +25,20 @@ import "./workLog.css";
  * What a request does on the way to its answer, as it does it (ADR-0236): what it thinks, what it says and its
  * actions. Folded under the time it worked once it is over, and opened with a click.
  */
-export function WorkLog({ view }: { view: Pick<RunView, "phase" | "work" | "steps"> }) {
+export function WorkLog({
+  view,
+  folded = false,
+}: {
+  view: Pick<RunView, "phase" | "work" | "steps">;
+  /** Its answer is being written, and there is not the room for both. */
+  folded?: boolean;
+}) {
   const t = useTranslations("run.work");
   const { work, steps, phase } = view;
   const done = isTerminal(phase);
-  /** What the person last chose; without it, open while it works. */
+  /** What the person last chose; without it, open while it works and leaves its answer the room. */
   const [chosen, setChosen] = useState<{ open: boolean; done: boolean } | null>(null);
-  const open = chosen?.done === done ? chosen.open : !done;
+  const open = chosen?.done === done ? chosen.open : !done && !folded;
   const id = useId();
   const lines = shownLines(work, steps);
   if (lines.length === 0) return null;

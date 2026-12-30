@@ -64,3 +64,13 @@ to read the whole conversation as it went, by scrolling. Nobody should lose what
 - Another arrangement made of the same traits is a line of the contract, its texts and its room in `home.css`.
 - Who has the Classic arrangement on a wide screen, and chose nothing for a phone, has Messages in the phone app too.
 - An exchange of the thread that is still at work shows its steps; its questions are answered by opening it.
+
+## Later
+
+- 2026-12-30: "Workbench, in one piece" is gone. It was the workbench without a line, and two pictures that look the same make the
+  choice harder. Who had it has the workbench; its name in `BRAGNAN_HOME_LAYOUT` still means it.
+- 2026-12-30: every arrangement was looked at while a request thinks, works, writes, asks and is over. In a thread and on a
+  phone, what it did on the way folds once its answer is being written: open, it pushed the answer off the screen. Beside the
+  sphere, the steps are above the answer, since only three of them fitted under the sphere, and the sphere no longer grows back
+  once there is something to read. On a phone, a question is the same message everywhere, with its menu beside it, on the web
+  and in the app.

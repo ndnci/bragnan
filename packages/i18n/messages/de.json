@@ -1311,7 +1311,6 @@
         "presence-wide": "Präsenz, breit",
         "classic": "Klassisch",
         "workbench": "Werkbank",
-        "workbench-flow": "Werkbank, in einem Stück",
         "focus": "Lesen"
       },
       "hints": {
@@ -1320,7 +1319,6 @@
         "presence-wide": "Auf einem breiten Bildschirm bleiben die Sphäre, ihre Schritte und was sie tut auf der linken Seite. Die Antwort hat den gesamten Platz auf der rechten Seite.",
         "classic": "Deine Anfragen in einer einklappbaren Spalte, die Unterhaltung als Thread in der Mitte, das Nachrichtenfeld darunter. Keine Sphäre.",
         "workbench": "Deine Anfragen, dann die Unterhaltung in kurzen Blasen. Rechts, was Bragnan gerade tut, und unter einer Linie die gesamte Antwort.",
-        "workbench-flow": "Dasselbe wie Workbench, ohne die Linien: Die Unterhaltung und die Antwort sind eine Seite.",
         "focus": "Eine große Antwort und sonst nichts. Deine Anfragen befinden sich hinter einer Schaltfläche über dem Nachrichtenfeld."
       },
       "change": "Ändern",
@@ -14431,7 +14429,6 @@
         "value_presence-wide": "Präsenz, breit: Auf einem breiten Bildschirm bleiben die Sphäre, ihre Schritte und was sie tut auf der linken Seite. Die Antwort hat den gesamten Platz auf der rechten Seite.",
         "value_classic": "Klassisch: Deine Anfragen in einer einklappbaren Spalte, die Unterhaltung als Thread in der Mitte, das Nachrichtenfeld darunter. Keine Sphäre.",
         "value_workbench": "Werkbank: Deine Anfragen, dann die Unterhaltung in kurzen Blasen. Rechts, was Bragnan gerade tut, und unter einer Linie die gesamte Antwort.",
-        "value_workbench-flow": "Werkbank, in einem Stück: Dasselbe wie Workbench, ohne die Linien: Die Unterhaltung und die Antwort sind eine Seite.",
         "value_focus": "Lesen: Eine große Antwort und sonst nichts. Deine Anfragen befinden sich hinter einer Schaltfläche über dem Nachrichtenfeld."
       },
       "feature_morning_brief": {

@@ -1311,7 +1311,6 @@
         "presence-wide": "Presencia, amplia",
         "classic": "Clásico",
         "workbench": "El taller",
-        "workbench-flow": "El taller, en una sola pieza",
         "focus": "Lectura"
       },
       "hints": {
@@ -1320,7 +1319,6 @@
         "presence-wide": "En una pantalla ancha, la esfera, sus pasos y lo que está haciendo se quedan a la izquierda. La respuesta tiene todo el espacio a la derecha.",
         "classic": "Tus solicitudes en una columna que se pliega, la conversación como un hilo en el medio, el cuadro de mensajes debajo. Sin esfera.",
         "workbench": "Tus solicitudes, luego la conversación en burbujas cortas. A la derecha, lo que Bragnan está haciendo ahora, y debajo de una línea la respuesta completa.",
-        "workbench-flow": "Lo mismo que El taller, sin las líneas: la conversación y la respuesta son una sola página.",
         "focus": "Una respuesta grande y nada más. Tus solicitudes están detrás de un botón encima del cuadro de mensajes."
       },
       "change": "Cambiar",
@@ -14431,7 +14429,6 @@
         "value_presence-wide": "Presencia, amplia: en una pantalla ancha, la esfera, sus pasos y lo que está haciendo se quedan a la izquierda. La respuesta tiene todo el espacio a la derecha.",
         "value_classic": "Clásico: tus solicitudes en una columna que se pliega, la conversación como un hilo en el medio, el cuadro de mensajes debajo. Sin esfera.",
         "value_workbench": "El taller: tus solicitudes, luego la conversación en burbujas cortas. A la derecha, lo que Bragnan está haciendo ahora, y debajo de una línea la respuesta completa.",
-        "value_workbench-flow": "El taller, en una sola pieza: lo mismo que El taller, sin las líneas: la conversación y la respuesta son una sola página.",
         "value_focus": "Lectura: una respuesta grande y nada más. Tus solicitudes están detrás de un botón encima del cuadro de mensajes."
       },
       "feature_morning_brief": {

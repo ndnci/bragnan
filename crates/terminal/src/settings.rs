@@ -164,7 +164,7 @@ const MINE: &[(&str, &str, &str)] = &[
     (
         "layout",
         "preferences.layout",
-        "the home screen in a browser: instance, presence, presence-thread, presence-wide, classic, workbench, workbench-flow or focus",
+        "the home screen in a browser: instance, presence, presence-thread, presence-wide, classic, workbench or focus",
     ),
     (
         "layout-phone",

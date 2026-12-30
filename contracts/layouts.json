@@ -1,5 +1,5 @@
 {
-  "about": "How the home screen can be arranged (ADR-0156). Read by crates/core/src/layouts.rs, the web app and the phone app. The first one is what an instance starts with, until its administrators choose another. `flow`: one answer at a time, or the whole topic as a thread. `sphere`: it is there unless the person says otherwise. `list`, the requests: `beside` the sphere, in a `column` of their own, or behind a `button`. `split`, on a wide screen: the `sphere` beside the answer, or the `answer` beside the thread, with a line under the live view, or without (`joined`). `zones` draws it in a frame 64 wide and 40 high, [left, top, width, height]. `phones`: those that differ on a phone, where nothing is side by side; drawn in a frame 24 wide and 40 high.",
+  "about": "How the home screen can be arranged (ADR-0156). Read by crates/core/src/layouts.rs, the web app and the phone app. The first one is what an instance starts with, until its administrators choose another. `flow`: one answer at a time, or the whole topic as a thread. `sphere`: it is there unless the person says otherwise. `list`, the requests: `beside` the sphere, in a `column` of their own, or behind a `button`. `split`, on a wide screen: the `sphere` beside the answer, or the `answer` beside the thread, with a line under the live view. `zones` draws it in a frame 64 wide and 40 high, [left, top, width, height]. `phones`: those that differ on a phone, where nothing is side by side; drawn in a frame 24 wide and 40 high.",
   "layouts": [
     {
       "id": "presence",
@@ -191,51 +191,6 @@
         {
           "kind": "answer",
           "at": [39.5, 22, 22, 16]
-        }
-      ]
-    },
-    {
-      "id": "workbench-flow",
-      "flow": "thread",
-      "sphere": false,
-      "list": "column",
-      "split": "joined",
-      "zones": [
-        {
-          "kind": "panel",
-          "at": [0, 0, 14, 40]
-        },
-        {
-          "kind": "list",
-          "at": [1.5, 6, 11, 31]
-        },
-        {
-          "kind": "question",
-          "at": [24, 5, 11, 2]
-        },
-        {
-          "kind": "answer",
-          "at": [16, 9, 15, 5]
-        },
-        {
-          "kind": "question",
-          "at": [26, 17, 9, 2]
-        },
-        {
-          "kind": "answer",
-          "at": [16, 21, 15, 5]
-        },
-        {
-          "kind": "box",
-          "at": [16, 33, 19, 5]
-        },
-        {
-          "kind": "preview",
-          "at": [41, 4, 19, 12]
-        },
-        {
-          "kind": "answer",
-          "at": [39.5, 18, 22, 20]
         }
       ]
     },
