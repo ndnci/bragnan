@@ -17509,6 +17509,18 @@
       "notYet": "Aucun compte bancaire n’est encore connecté.",
       "connect": "Connecter une banque",
       "unknown": "Inconnu"
+    },
+    "first": {
+      "label": "Ce qui s’ouvre en premier",
+      "about": "Ce que vous voyez en arrivant sur Bragnan, dans un navigateur et dans l’app mobile.",
+      "home": "L’écran d’accueil",
+      "homeHint": "La sphère, vos demandes et la boîte de messages.",
+      "badge": "S’ouvre en premier",
+      "badgeInfo": "Vous voyez cette page en arrivant sur Bragnan. Son menu remet l’écran d’accueil en premier.",
+      "do": "Ouvrir cette page en premier",
+      "doAbout": "Vous la voyez en arrivant sur Bragnan. L’écran d’accueil reste accessible d’une pression.",
+      "undo": "Ouvrir l’écran d’accueil en premier",
+      "undoAbout": "Cette page reste ici avec les autres."
     }
   }
 }

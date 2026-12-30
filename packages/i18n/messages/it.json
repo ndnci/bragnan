@@ -17509,6 +17509,18 @@
       "notYet": "Nessun conto bancario è ancora collegato.",
       "connect": "Collega una banca",
       "unknown": "Sconosciuto"
+    },
+    "first": {
+      "label": "Cosa si apre per prima",
+      "about": "Cosa vedi quando arrivi su Bragnan, nel browser e nell'app del telefono.",
+      "home": "La schermata iniziale",
+      "homeHint": "La sfera, le tue richieste e la casella dei messaggi.",
+      "badge": "Si apre per prima",
+      "badgeInfo": "Vedi questa pagina quando arrivi su Bragnan. Dal suo menu puoi far aprire di nuovo per prima la schermata iniziale.",
+      "do": "Apri questa pagina per prima",
+      "doAbout": "La vedi quando arrivi su Bragnan. La schermata iniziale resta a una pressione di distanza.",
+      "undo": "Apri per prima la schermata iniziale",
+      "undoAbout": "Questa pagina resta qui insieme alle altre."
     }
   }
 }

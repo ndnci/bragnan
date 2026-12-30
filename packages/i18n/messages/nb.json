@@ -17509,6 +17509,18 @@
       "notYet": "Ingen bankkonto er tilkoblet ennå.",
       "connect": "Koble til en bank",
       "unknown": "Ukjent"
+    },
+    "first": {
+      "label": "Hva som åpnes først",
+      "about": "Det du ser når du kommer til Bragnan, i en nettleser og i telefonappen.",
+      "home": "Hjemmeskjermen",
+      "homeHint": "Kulen, forespørslene dine og meldingsboksen.",
+      "badge": "Åpnes først",
+      "badgeInfo": "Du ser denne siden når du kommer til Bragnan. Menyen setter hjemmeskjermen først igjen.",
+      "do": "Åpne denne siden først",
+      "doAbout": "Du ser den når du kommer til Bragnan. Hjemmeskjermen er fortsatt ett trykk unna.",
+      "undo": "Åpne hjemmeskjermen først",
+      "undoAbout": "Denne siden blir her sammen med de andre."
     }
   }
 }

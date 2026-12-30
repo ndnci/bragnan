@@ -31,9 +31,16 @@ export class DemoPages {
 
   constructor(private readonly state: State) {
     // A recording made before them says nothing of these.
-    const features = state.object("/api/v1/me")?.features;
+    const { features, preferences } = this.person();
+    if (preferences) preferences.first_page ??= "";
     if (Array.isArray(features))
       for (const one of ["pages", "weather"]) if (!features.includes(one)) features.push(one);
+  }
+
+  private person(): { features?: unknown; preferences?: Item } {
+    const me = this.state.object("/api/v1/me");
+    const user = isItem(me?.user) ? me.user : undefined;
+    return { features: me?.features, preferences: isItem(user?.preferences) ? user.preferences : undefined };
   }
 
   /** The pages of the account that has a past; one shows a table. */
@@ -186,6 +193,9 @@ export class DemoPages {
     }
     if (method === "DELETE") {
       this.pages.splice(at, 1);
+      // It opened first: the home screen is back.
+      const { preferences } = this.person();
+      if (preferences?.first_page === page.id) preferences.first_page = "";
       return null;
     }
     if (method === "GET") return page;

@@ -21021,6 +21021,8 @@ export interface components {
             corrections_tasks: boolean;
             /** @description The requests they file under a topic themselves teach it. */
             corrections_topics: boolean;
+            /** @description The page that opens first (ADR-0260), by its id; empty for the home screen, also once that page is gone. */
+            first_page: string;
             /**
              * Format: int32
              * @description How many times one request goes on by itself at a limit of the instance: 1, 2, 3, 5 or 10; 0 never.
@@ -25053,6 +25055,8 @@ export interface components {
             corrections_notifications?: boolean | null;
             corrections_tasks?: boolean | null;
             corrections_topics?: boolean | null;
+            /** @description The id of a page the person can open; empty for the home screen. */
+            first_page?: string | null;
             /**
              * Format: int32
              * @description 0, 1, 2, 3, 5 or 10.

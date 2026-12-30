@@ -17509,6 +17509,18 @@
       "notYet": "Pankkitiliä ei ole vielä yhdistetty.",
       "connect": "Yhdistä pankki",
       "unknown": "Ei tiedossa"
+    },
+    "first": {
+      "label": "Mikä avautuu ensin",
+      "about": "Mitä näet, kun avaat Bragnanin selaimessa ja puhelinsovelluksessa.",
+      "home": "Aloitusnäyttö",
+      "homeHint": "Pallo, pyyntösi ja viestilaatikko.",
+      "badge": "Avautuu ensin",
+      "badgeInfo": "Näet tämän sivun, kun avaat Bragnanin. Sen valikko asettaa aloitusnäytön jälleen ensimmäiseksi.",
+      "do": "Avaa tämä sivu ensin",
+      "doAbout": "Näet sen, kun avaat Bragnanin. Aloitusnäyttö pysyy yhden painalluksen päässä.",
+      "undo": "Avaa aloitusnäyttö ensin",
+      "undoAbout": "Tämä sivu pysyy täällä muiden kanssa."
     }
   }
 }

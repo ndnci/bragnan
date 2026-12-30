@@ -17509,6 +17509,18 @@
       "notYet": "Er is nog geen bankrekening verbonden.",
       "connect": "Een bank verbinden",
       "unknown": "Onbekend"
+    },
+    "first": {
+      "label": "Wat als eerste opent",
+      "about": "Wat je ziet wanneer je naar Bragnan komt, in een browser en in de telefoonapp.",
+      "home": "Het startscherm",
+      "homeHint": "De bol, je verzoeken en het berichtvak.",
+      "badge": "Opent als eerste",
+      "badgeInfo": "Je ziet deze pagina wanneer je naar Bragnan komt. Het menu zet het startscherm weer vooraan.",
+      "do": "Deze pagina als eerste openen",
+      "doAbout": "Je ziet hem wanneer je naar Bragnan komt. Het startscherm blijft één tik verwijderd.",
+      "undo": "Het startscherm als eerste openen",
+      "undoAbout": "Deze pagina blijft hier bij de andere pagina's."
     }
   }
 }

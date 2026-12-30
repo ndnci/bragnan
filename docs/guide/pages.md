@@ -29,6 +29,15 @@ Press **New page**, and choose what it begins with:
 
 Give it a name, a symbol and a colour if you like.
 
+## Open a page first
+
+A page can take the place of the home screen when you come to Bragnan. In the list of your pages, open the menu of its card, then press
+**Open this page first**. The phone app opens on it too.
+
+The home screen stays one press away, with the same button at the top or **Alt+P**. To have it first again, press **Open the home screen first**
+in the same menu, or choose it in **My Bragnan**, **Home screen**, under **What opens first**. If you delete the page, the home screen comes
+back by itself.
+
 ## Put something on it
 
 **Add a widget** shows what a page can hold:
@@ -91,7 +100,7 @@ On a phone the widgets are one under the other, and arrows change their order. E
 ## Ask Bragnan to do it
 
 "Make me a page for the move, with the table of the boxes and a note with the address." Bragnan makes the page, adds to it and changes what
-is on it. It never deletes a page: you do that from its menu, in the list.
+is on it. It never deletes a page: you do that from its menu, in the list. "Open my page for the move first" works too.
 
 ## In a terminal
 
@@ -103,6 +112,8 @@ bragnan pages put "Move" note --with "text=12 boxes left"
 bragnan pages put "Move" countdown --with "day=2027-03-01"
 bragnan pages put "Move" weather --with "city=Lisbon"
 bragnan pages take "Move" <widget>
+bragnan pages first "Move"                      # opens when you come to Bragnan
+bragnan pages first                             # the home screen does again
 bragnan pages delete "Move"
 ```
 

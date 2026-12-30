@@ -17509,6 +17509,18 @@
       "notYet": "Inget bankkonto är anslutet ännu.",
       "connect": "Anslut en bank",
       "unknown": "Okänt"
+    },
+    "first": {
+      "label": "Vad som öppnas först",
+      "about": "Vad du ser när du kommer till Bragnan, i en webbläsare och i telefonappen.",
+      "home": "Startskärmen",
+      "homeHint": "Sfären, dina förfrågningar och meddelanderutan.",
+      "badge": "Öppnas först",
+      "badgeInfo": "Du ser den här sidan när du kommer till Bragnan. Dess meny sätter startskärmen först igen.",
+      "do": "Öppna den här sidan först",
+      "doAbout": "Du ser den när du kommer till Bragnan. Startskärmen är bara ett tryck bort.",
+      "undo": "Öppna startskärmen först",
+      "undoAbout": "Den här sidan stannar här tillsammans med de andra."
     }
   }
 }
