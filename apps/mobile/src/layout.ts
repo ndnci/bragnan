@@ -1,6 +1,13 @@
 /** How the home screen is arranged on this phone (ADR-0156): the person's choice for a phone, wherever they made it. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { layoutOf, phoneLayoutOf, SAME, withSphere } from "@bragnan/client/layouts";
+import {
+  layoutOf,
+  phoneLayoutOf,
+  SAME,
+  settingsOf,
+  withSphere,
+  type OwnLayout,
+} from "@bragnan/client/layouts";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 
@@ -35,12 +42,44 @@ export function usePreferences() {
   return { me: me.data, said, save };
 }
 
+const NONE: readonly OwnLayout[] = [];
+
+/** Keeping, changing and deleting those the person makes (ADR-0259). */
+export function useOwnLayouts() {
+  const api = useApi();
+  const { instance } = useApp();
+  const qc = useQueryClient();
+  const again = () => qc.invalidateQueries({ queryKey: ["me", instance?.id] });
+  const keep = useMutation({
+    mutationFn: async ({ id, ...body }: { id?: string; name: string; settings: string }) => {
+      const one = id
+        ? await unwrap(api.PUT("/api/v1/me/layouts/{id}", { params: { path: { id } }, body }))
+        : await unwrap(api.POST("/api/v1/me/layouts", { body }));
+      // Known before it is chosen: the screen never shows another one meanwhile.
+      await again();
+      return one;
+    },
+  });
+  const forget = useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/me/layouts/{id}", { params: { path: { id } } })),
+    onSuccess: again,
+  });
+  return { keep, forget };
+}
+
 export function useLayout() {
   const { me, said, save } = usePreferences();
-  const wide = layoutOf(said?.layout, me?.home_layout);
-  const layout = phoneLayoutOf(said?.layout_phone, wide);
+  // An older instance has none.
+  const mine: readonly OwnLayout[] = me?.layouts ?? NONE;
+  const wide = layoutOf(said?.layout, me?.home_layout, mine);
+  const layout = phoneLayoutOf(said?.layout_phone, wide, mine);
   return {
     layout,
+    /** What it is made of (ADR-0259). */
+    made: settingsOf(layout),
+    /** Those the person made; an older instance keeps none. */
+    mine,
+    canMake: me?.layouts !== undefined,
     sphere: withSphere(layout, said?.sphere),
     preview: said?.hologram ?? true,
     /** What following the wide screen gives; the person chose something else when `own`. */

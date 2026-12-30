@@ -1274,6 +1274,24 @@
       "label": "Hologram over sfæren",
       "help": "Mens Bragnan jobber, projiserer sfæren hva den gjør: søker, skriver, sender… Enheten din tegner det, ikke serveren."
     },
+    "accent": {
+      "label": "Farge",
+      "about": "Knapper, lenker og sfæren, i nettlesere, på telefonen og på datamaskinen. Det som er gjort, trenger tilsyn eller mislyktes, beholder sine egne farger.",
+      "names": {
+        "violet": "Fiolett",
+        "blue": "Blå",
+        "sky": "Himmelblå",
+        "teal": "Blågrønn",
+        "green": "Grønn",
+        "amber": "Ravgul",
+        "orange": "Oransje",
+        "red": "Rød",
+        "pink": "Rosa",
+        "grey": "Grå"
+      },
+      "ofInstance": "Standard her",
+      "follow": "Gå tilbake til standarden her ({name})"
+    },
     "layout": {
       "label": "Oppsett av startskjermen",
       "about": "Bare startskjermen endres, overalt hvor du er logget inn: i nettlesere og i telefonappen.",
@@ -1353,6 +1371,185 @@
       "preview": {
         "label": "Live-visning av hva den gjør",
         "help": "Mens Bragnan jobber, ser du hva den gjør: søker, skriver, sender… Sfæren projiserer det over seg. Uten sfæren er det et bilde på siden. Enheten din tegner det, ikke serveren."
+      },
+      "make": {
+        "title": "Lag ditt eget",
+        "titleChange": "Endre oppsettet ditt",
+        "about": "Velg hvor hver del skal være, hvor bred samtalen er, størrelsen på teksten, fargen … Du ser resultatet mens du holder på.",
+        "aboutForAll": "Velg hvor hver del skal være, hvor bred samtalen er, størrelsen på teksten, fargen … Personer som ikke velger noe, får det du lager.",
+        "start": "Start",
+        "yours": "Oppsett laget her",
+        "ownHint": "Dette har du laget.",
+        "ofAdministrators": "Laget av administratorene dine",
+        "ofAdministratorsHint": "Personer som ikke velger noe her, får dette. Start fra det for å lage ditt eget.",
+        "more": "Hva mer kan du gjøre med «{name}»",
+        "change": "Endre",
+        "copy": "Start fra dette",
+        "delete": "Slett",
+        "name": "Navn",
+        "namePlaceholder": "Kveldslesing",
+        "groups": {
+          "places": "Hvor hver del skal være",
+          "talk": "Samtalen",
+          "reading": "Lesing",
+          "look": "Farge og himmel"
+        },
+        "onlyWide": "Bare på en bred skjerm.",
+        "settings": {
+          "list": {
+            "label": "Forespørslene dine",
+            "help": "Listen over det du har spurt om."
+          },
+          "sphere": {
+            "label": "Sfære",
+            "help": "Den viser hva Bragnan holder på med, og åpner menyen."
+          },
+          "answer": {
+            "label": "Svar",
+            "help": "Ved siden av samtalen får hele svaret sin egen side."
+          },
+          "box": {
+            "label": "Meldingsboks",
+            "help": "Hvor den er før du spør om noe. Den går ned så snart det er en samtale."
+          },
+          "flow": {
+            "label": "Hva som vises på skjermen",
+            "help": "Ett svar om gangen, eller hvert spørsmål i emnet etter hverandre, som i en meldingsapp."
+          },
+          "fit": {
+            "label": "Lange svar",
+            "help": "Et langt svar ruller inne i kortet sitt, eller vises i sin helhet og siden ruller."
+          },
+          "steps": {
+            "label": "Trinn",
+            "help": "Hva Bragnan gjorde for å svare, vist øverst i svaret eller sammenfoldet."
+          },
+          "greeting": {
+            "label": "Hilsen",
+            "help": "Setningen under sfæren, før du spør om noe."
+          },
+          "swipe": {
+            "label": "Sveip mellom svar",
+            "help": "På en telefon kan du sveipe for å gå til et annet spørsmål i emnet."
+          },
+          "width": {
+            "label": "Bredden på samtalen",
+            "help": "Hvor lange linjene du leser er."
+          },
+          "text": {
+            "label": "Størrelsen på teksten",
+            "help": "Teksten i svarene."
+          },
+          "density": {
+            "label": "Avstand",
+            "help": "Plassen mellom linjene og mellom delene av et svar."
+          },
+          "sky": {
+            "label": "Himmel",
+            "help": "Rundt sfæren beveger det Bragnan vet seg sakte, eller står stille."
+          },
+          "colour": {
+            "label": "Farge",
+            "help": "Fargen du valgte for hele appen, eller en for dette oppsettet."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Ved siden av sfæren",
+            "left": "Kolonne til venstre",
+            "right": "Kolonne til høyre",
+            "button": "Bak en knapp"
+          },
+          "sphere": {
+            "above": "Over",
+            "side": "På siden",
+            "small": "Liten",
+            "none": "Ingen"
+          },
+          "answer": {
+            "here": "I samtalen",
+            "side": "Til høyre"
+          },
+          "box": {
+            "bottom": "Nederst",
+            "middle": "I midten"
+          },
+          "flow": {
+            "one": "Ett svar",
+            "thread": "Hele emnet"
+          },
+          "fit": {
+            "scrolls": "I kortet sitt",
+            "whole": "Hele"
+          },
+          "steps": {
+            "folded": "Sammenfoldet",
+            "open": "Vist"
+          },
+          "greeting": {
+            "shown": "Vist",
+            "hidden": "Skjult"
+          },
+          "swipe": {
+            "no": "Nei",
+            "yes": "Ja"
+          },
+          "width": {
+            "usual": "Vanlig",
+            "narrow": "Smal",
+            "wide": "Bred",
+            "full": "Hele bredden"
+          },
+          "text": {
+            "usual": "Vanlig",
+            "small": "Liten",
+            "large": "Stor"
+          },
+          "density": {
+            "usual": "Vanlig",
+            "compact": "Tett",
+            "airy": "Luftig"
+          },
+          "sky": {
+            "live": "I bevegelse",
+            "calm": "Stille"
+          },
+          "colour": {
+            "mine": "Den til appen",
+            "own": "Egen"
+          }
+        },
+        "wholeInThread": "Med hele emnet på skjermen vises svar alltid i sin helhet.",
+        "moments": {
+          "label": "Hva eksempelet viser",
+          "talk": "Med et svar",
+          "rest": "Ved starten"
+        },
+        "drag": "Dra listen, sfæren, svaret eller meldingsboksen til plassen sin, eller velg ved siden av.",
+        "onPhone": "På en telefon er ingenting side om side: bare det som gir mening der, beholdes.",
+        "away": "Ikke på skjermen. Trykk for å legge det tilbake:",
+        "nothingAway": "Slipp her det du ikke vil ha på skjermen: listen eller sfæren.",
+        "putBackInfo": "Legger det tilbake på startskjermen, på sin vanlige plass.",
+        "same": "Dette er det samme som «{name}».",
+        "useIt": "Velg «{name}»",
+        "unchanged": "Ingenting er endret ennå.",
+        "nameFirst": "Gi det et navn først.",
+        "save": "Lagre og bruk det",
+        "saveInfo": "Det lagres med kontoen din, og startskjermen tar det i bruk med en gang. Du kan endre eller slette det senere.",
+        "saveForAll": "Lagre for alle",
+        "saveForAllInfo": "Alle her som ikke har valgt noe oppsett, får det med en gang. De som har valgt ett, beholder sitt.",
+        "back": "Tilbake",
+        "sample": {
+          "firstAsked": "Hvilket tog til Lisboa på fredag?",
+          "firstAnswer": "08:12 er det raskeste: 2 t 50, med et ledig bordsete.",
+          "lastAsked": "Planlegg tre dager der",
+          "lastAnswer": "Her er tre dager som gir tid til å gå. Fredag: gamlebyen og utsiktspunktene, deretter middag ved elven.",
+          "lastAnswerMore": "Lørdag: museene om morgenen, stranden om ettermiddagen. Søndag: markedet, og toget kl. 17:40.",
+          "listed1": "Fakturaer for november",
+          "listed2": "Gave til Sam",
+          "listed3": "Notater fra møtet",
+          "steps": "3 trinn"
+        }
       }
     },
     "currentDeviceInfo": "Enheten du bruker akkurat nå.",
@@ -14429,7 +14626,22 @@
         "value_presence-wide": "Tilstedeværelse, bred: på en bred skjerm forblir sfæren, dens trinn og hva den gjør på venstre side. Svaret har all plass på høyre side.",
         "value_classic": "Klassisk: dine forespørsler i en kolonne som brettes, samtalen som en tråd i midten, meldingsboksen under. Ingen sfære.",
         "value_workbench": "Arbeidsbenk: dine forespørsler, deretter samtalen i korte bobler. Til høyre, hva Bragnan gjør nå, og under en linje hele svaret.",
-        "value_focus": "Lesing: ett stort svar og ingenting annet. Dine forespørsler er bak en knapp over meldingsboksen."
+        "value_focus": "Lesing: ett stort svar og ingenting annet. Dine forespørsler er bak en knapp over meldingsboksen.",
+        "value_made": "Et oppsett administratorene dine har laget"
+      },
+      "instance_accent": {
+        "name": "Fargen på grensesnittet",
+        "about": "Fargen på knapper, lenker og kulen, for dem som ikke har valgt noen. Den er også fargen på innloggingssiden.",
+        "value_violet": "Fiolett",
+        "value_blue": "Blå",
+        "value_sky": "Himmelblå",
+        "value_teal": "Blågrønn",
+        "value_green": "Grønn",
+        "value_amber": "Ravgul",
+        "value_orange": "Oransje",
+        "value_red": "Rød",
+        "value_pink": "Rosa",
+        "value_grey": "Grå"
       },
       "feature_morning_brief": {
         "name": "Morgenbriefing",
@@ -16312,6 +16524,11 @@
       "title": "Flytte det som er planlagt, til den nye tidssonen?",
       "what": "Automatiseringer og påminnelser som fortsatt følger tiden i «{from}»: {count}. Hvis du flytter dem, beholder hver sitt klokkeslett, nå etter tiden i «{to}»: 08:00 forblir 08:00.",
       "do": "Flytt dem"
+    },
+    "homeLayout": {
+      "title": "Slette «{name}»?",
+      "what": "Dette oppsettet går tapt. Hvis det er det som er på skjermen din, går du tilbake til instansens oppsett.",
+      "do": "Slett det"
     }
   },
   "brief": {

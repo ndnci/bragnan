@@ -7,6 +7,8 @@ import { test } from "node:test";
 const root = join(import.meta.dirname, "..");
 /** Shown by another file than the one that makes it, which says the failure. */
 const ELSEWHERE = {
+  "layout.ts keep": "app/layout-make.tsx",
+  "layout.ts forget": "app/layouts.tsx",
   "ui/composer/message.ts keep": "ui/composer/More.tsx",
   "ui/composer/message.ts clear": "ui/composer/More.tsx, and over the screen for the chip",
 };

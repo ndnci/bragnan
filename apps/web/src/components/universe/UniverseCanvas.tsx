@@ -9,6 +9,7 @@
 // tab is hidden or a panel covers the screen, one still picture under reduced motion.
 
 import type { OrbSpin } from "@bragnan/presence/orbSpin";
+import type { Tint } from "@bragnan/presence/tint";
 import type { Projection } from "@bragnan/presence/projection";
 import { DISTANCE, FOV, REST_FPS, Stage, type Picture, type Projector } from "@bragnan/presence/stage";
 import type { PresenceState, Private, SphereTheme } from "@bragnan/presence/states";
@@ -21,6 +22,8 @@ import { paperOf } from "../hologram/paper";
 export interface UniverseProps {
   state: PresenceState;
   theme: SphereTheme;
+  /** The colour the person chose, `null` for the violet. */
+  tint: Tint | null;
   reducedMotion: boolean;
   /** The request on screen is private: the sphere closes around the icon that says how. */
   mark: Private | null;
@@ -51,12 +54,12 @@ function pictureOf(projection: Projection): Picture | null {
 }
 
 function Scene({ stage, ...props }: UniverseProps & { stage: Stage }) {
-  const { state, theme, reducedMotion, mark, orb, planets, threads, ready, projectRef } = props;
+  const { state, theme, tint, reducedMotion, mark, orb, planets, threads, ready, projectRef } = props;
   const gl = useThree((s) => s.gl);
 
   useEffect(
-    () => stage.show({ state, theme, mark, still: reducedMotion }),
-    [stage, state, theme, mark, reducedMotion],
+    () => stage.show({ state, theme, tint, mark, still: reducedMotion }),
+    [stage, state, theme, tint, mark, reducedMotion],
   );
   useEffect(() => stage.know(planets, threads, ready), [stage, planets, threads, ready]);
   useEffect(() => {
@@ -180,7 +183,7 @@ export default function UniverseCanvas(props: UniverseProps) {
         stage={stage}
         spin={props.spin}
         orb={props.orb}
-        changes={[props.state, props.theme, props.planets, reducedMotion]}
+        changes={[props.state, props.theme, props.tint, props.planets, reducedMotion]}
       />
     </Canvas>
   );

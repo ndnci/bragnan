@@ -24,6 +24,9 @@ pub struct SetupStatus {
     /// Until then, how much the assistant does without asking, as the installer was told: what the
     /// first visit shows as chosen.
     pub install_mode: Option<Mode>,
+    /// The colour of the interface for who chose none, on the screens before signing in too: one of
+    /// `contracts/accents.json`.
+    pub accent: String,
 }
 
 #[utoipa::path(get, path = "/api/v1/setup/status", tag = "setup", responses((status = 200, body = SetupStatus)))]
@@ -32,6 +35,7 @@ pub async fn status(State(state): State<AppState>) -> ApiResult<Json<SetupStatus
     Ok(Json(SetupStatus {
         initialized,
         install_mode: (!initialized).then(|| autonomy::installer(&state)),
+        accent: state.cfg.accent.into(),
     }))
 }
 

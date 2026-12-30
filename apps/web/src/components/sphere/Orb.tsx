@@ -8,7 +8,9 @@ import type { Private } from "@/lib/requestLimits";
 import { useUi, type PresenceState } from "@/lib/store";
 import { useWebGL } from "@/lib/webgl";
 import { PrivateIcon } from "../PrivateIcon";
-import { sphereTargets, stateColors, type SphereTheme } from "@bragnan/presence/states";
+import { tintedHex } from "@bragnan/presence/tint";
+import { useTint } from "@/lib/accent";
+import { sphereTargets, stateColor, type SphereTheme } from "@bragnan/presence/states";
 
 /** Further than this, the hand turns the sphere; nearer, it was a click (pixels). */
 const DRAG_THRESHOLD = 6;
@@ -121,10 +123,11 @@ function OrbFallback({
   theme: SphereTheme;
   mark: Private | null;
 }) {
+  const tint = useTint();
   const t = sphereTargets[state];
-  const color = stateColors[theme][t.state];
+  const color = stateColor(theme, t.state, tint);
   // The sphere is of the night on both pages (palettes, @bragnan/presence/states).
-  const night = theme === "dark" ? "var(--bg)" : "#1a1638";
+  const night = theme === "dark" ? "var(--bg)" : tintedHex("#1a1638", tint);
   return (
     <span
       aria-hidden="true"

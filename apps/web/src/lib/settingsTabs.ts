@@ -395,6 +395,7 @@ export const settingsTabs: SettingsTab[] = [
       "settings.permissions.instanceTitle",
       "options.home",
       "options.units.home_layout",
+      "options.units.instance_accent",
       "settings.sandbox",
     ],
   },

@@ -2,7 +2,7 @@
 //! How a person likes the app to show things: small choices made on the screen itself, kept with
 //! the account so that every device shows them alike (ADR-0092).
 
-use bragnan_core::{error::Error, features, layouts, personal, redact};
+use bragnan_core::{accents, error::Error, features, layouts, personal, redact};
 use serde::{Deserialize, Serialize};
 
 use crate::validate;
@@ -26,6 +26,8 @@ pub struct Preferences {
     pub layout: String,
     /// The same on a phone: one of [`layouts::PHONES`].
     pub layout_phone: String,
+    /// The colour of the interface: one of [`accents::CHOICES`] (ADR-0258).
+    pub accent: String,
     /// Whether the sphere is on that home screen: one of [`layouts::SPHERE`].
     pub sphere: String,
     /// What the assistant does with what it learns from this person's requests: one of [`LEARNING`].
@@ -171,6 +173,7 @@ impl Default for Preferences {
             hologram: true,
             layout: layouts::INSTANCE.into(),
             layout_phone: layouts::SAME.into(),
+            accent: accents::INSTANCE.into(),
             sphere: layouts::SPHERE[0].into(),
             learning: LEARNING[0].into(),
             topics: TOPICS[0].into(),
@@ -242,6 +245,8 @@ pub struct PreferencesUpdate {
     pub layout: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layout_phone: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub accent: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sphere: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -316,16 +321,24 @@ impl PreferencesUpdate {
         if self
             .layout
             .as_deref()
-            .is_some_and(|id| !layouts::CHOICES.contains(&id))
+            // One of their own is looked for where it is kept (`home_layouts::chosen`).
+            .is_some_and(|id| !layouts::CHOICES.contains(&id) && layouts::own(id).is_none())
         {
             return Err(Error::field("layout", "invalid"));
         }
         if self
             .layout_phone
             .as_deref()
-            .is_some_and(|id| !layouts::PHONES.contains(&id))
+            .is_some_and(|id| !layouts::PHONES.contains(&id) && layouts::own(id).is_none())
         {
             return Err(Error::field("layout_phone", "invalid"));
+        }
+        if self
+            .accent
+            .as_deref()
+            .is_some_and(|id| !accents::CHOICES.contains(&id))
+        {
+            return Err(Error::field("accent", "invalid"));
         }
         if self
             .sphere
@@ -457,6 +470,20 @@ mod tests {
         };
         assert!(layouts::CHOICES.iter().all(|id| check(id)));
         assert!(!check("") && !check("another"));
+    }
+
+    #[test]
+    fn the_colour_is_one_of_the_list() {
+        let check = |id: &str| {
+            PreferencesUpdate {
+                accent: Some(id.into()),
+                ..PreferencesUpdate::default()
+            }
+            .check()
+            .is_ok()
+        };
+        assert!(accents::CHOICES.iter().all(|id| check(id)));
+        assert!(!check("") && !check("#ff0000"));
     }
 
     #[test]

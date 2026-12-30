@@ -46,7 +46,9 @@ export function LayoutPicture({ layout, width, name }: { layout: Layout; width: 
   const look = useChoices()?.layoutLook ?? "pictures";
   const [gone, setGone] = useState(false);
   const [large, setLarge] = useState(false);
-  if (!url || gone || look === "drawings") return <LayoutSketch layout={layout} width={width} />;
+  // Nobody took a picture of one that somebody made.
+  if (!url || gone || look === "drawings" || layout.made)
+    return <LayoutSketch layout={layout} width={width} />;
   const source = { uri: `${url}/layouts/phone-${layout.id}-${colours}.webp` };
   const picture = (
     <Image source={source} onError={() => setGone(true)} style={{ width: "100%", aspectRatio: 1 / TALL }} />

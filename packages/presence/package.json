@@ -7,6 +7,7 @@
   "description": "The living part of Bragnan, drawn by the web and the phone alike: the sphere, the universe of what it knows, the hologram and the light of the guide.",
   "exports": {
     "./states": "./src/states.ts",
+    "./tint": "./src/tint.ts",
     "./orbSpin": "./src/orbSpin.ts",
     "./universe": "./src/universe.ts",
     "./spotlight": "./src/spotlight.ts",

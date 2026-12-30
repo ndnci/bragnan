@@ -42,7 +42,7 @@ import { topicWays } from "@bragnan/client/topic";
 import { useZoneQuestion } from "@/lib/deviceZone";
 import { usePhone } from "@/lib/screen";
 import { useSwipe } from "@/lib/swipe";
-import { arrangement } from "@/lib/layouts";
+import { arrangement, settingsOf } from "@/lib/layouts";
 import { forgetOne } from "@/lib/runsOver";
 import { useCardsOpen, useShownLayout, useSphere } from "@/lib/preferences";
 import { useUi, type ShownRequest } from "@/lib/store";
@@ -76,7 +76,8 @@ import { Thread } from "./thread/Thread";
 import { makeProjection } from "./hologram/paper";
 import { Orb } from "./sphere/Orb";
 import { SphereSpeech, type Speech } from "./sphere/SphereSpeech";
-import { sphereTargets, stateColors } from "@bragnan/presence/states";
+import { useTint } from "@/lib/accent";
+import { sphereTargets, stateColor as colorOf } from "@bragnan/presence/states";
 import { Universe } from "./universe/Universe";
 import "./layouts/home.css";
 
@@ -133,6 +134,7 @@ export function Presence({ opening }: { opening?: string }) {
   const [projection] = useState(makeProjection);
   const [overhead, setOverhead] = useState<HTMLDivElement | null>(null);
   const theme = scheme === "light" ? "light" : "dark";
+  const tint = useTint();
   const agent = useAgentReady();
   // What the sphere says of the request on screen goes there (RunResult).
   const [beside, setBeside] = useState<HTMLDivElement | null>(null);
@@ -219,7 +221,9 @@ export function Presence({ opening }: { opening?: string }) {
   const [cardsOpen] = useCardsOpen();
   const noCards = useCards().data?.length === 0;
   // The sphere where the arrangement has none: a small one.
-  const small = !layout.sphere;
+  const small = !layout.sphere || layout.made?.sphere === "small";
+  /** What the arrangement is made of (ADR-0259): home.css does the rest. */
+  const made = settingsOf(layout);
   // Where the sphere speaks when that is not beside it, and where its steps go beside the answer.
   const [under, setUnder] = useState<HTMLDivElement | null>(null);
   const aside = sphere && phone && (reading || (threaded && run !== null)) && !menuOpen;
@@ -234,7 +238,7 @@ export function Presence({ opening }: { opening?: string }) {
   const openInTopic = (r: Schemas["TopicRequest"], full = false) =>
     setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id }, full);
   // One answer per screen: a finger goes to the next one, as the arrows do.
-  const swipe = useSwipe(phone && layout.id === "focus" && run !== null, (way) => {
+  const swipe = useSwipe(phone && made.swipe === "yes" && run !== null, (way) => {
     const to = topic && run && topicWays(topic.requests, run.id)?.[way];
     if (to) openInTopic(to);
   });
@@ -555,7 +559,7 @@ export function Presence({ opening }: { opening?: string }) {
   // Without a model it cannot answer: said at rest, in red, never over what it is doing.
   const unconfigured = !agent.ready && !agent.loading;
   const shown = shownPresence(presence, unconfigured, watching);
-  const stateColor = stateColors[theme][sphereTargets[shown].state];
+  const stateColor = colorOf(theme, sphereTargets[shown].state, tint);
   const role = me.data.role;
   const lends = can(role, "models");
   // Who may connect no model at all is told to ask for one.
@@ -633,6 +637,14 @@ export function Presence({ opening }: { opening?: string }) {
       data-folded={!cardsOpen || undefined}
       data-none={noCards || undefined}
       data-split={sideBySide}
+      data-side={made.list === "right" ? "right" : undefined}
+      {...(layout.made && {
+        "data-width": made.width,
+        "data-text": made.text,
+        "data-density": made.density,
+        "data-fit": made.fit,
+        "data-box": run || waitingForRun || menuOpen ? undefined : made.box,
+      })}
     >
       <Header />
       <SubscriptionReturn />
@@ -644,6 +656,7 @@ export function Presence({ opening }: { opening?: string }) {
           orb={orbButton}
           spin={spin}
           projection={projection}
+          calm={made.sky === "calm"}
         />
       ) : (
         <div aria-hidden="true" className="universe pointer-events-none fixed inset-0 z-0" />
@@ -733,7 +746,9 @@ export function Presence({ opening }: { opening?: string }) {
             {/* Its background takes no room: the screen does not scroll for it. */}
             <h1
               data-sky
-              className="over-sky m-0 -mb-[5px] mt-[15px] text-center text-[clamp(25px,4vw,36px)] font-medium tracking-[-1.35px] low:-mt-[5px] low:text-[20px] low:tracking-[-0.5px]"
+              // Its arrangement has no greeting: still the title of the page for who listens to it.
+              data-hidden={made.greeting === "hidden" || undefined}
+              className="home-greeting over-sky m-0 -mb-[5px] mt-[15px] text-center text-[clamp(25px,4vw,36px)] font-medium tracking-[-1.35px] low:-mt-[5px] low:text-[20px] low:tracking-[-0.5px]"
             >
               {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
             </h1>

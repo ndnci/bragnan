@@ -1274,6 +1274,24 @@
       "label": "Hologram over kuglen",
       "help": "Mens Bragnan arbejder, projicerer kuglen, hvad den laver: søger, skriver, sender… Din enhed tegner det, ikke serveren."
     },
+    "accent": {
+      "label": "Farve",
+      "about": "Knapper, links og kuglen, i browsere, på din telefon og på din computer. Det, der er gjort, har brug for pleje eller er mislykket, beholder sine egne farver.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Blå",
+        "sky": "Himmelblå",
+        "teal": "Teal",
+        "green": "Grøn",
+        "amber": "Ravgul",
+        "orange": "Orange",
+        "red": "Rød",
+        "pink": "Lyserød",
+        "grey": "Grå"
+      },
+      "ofInstance": "Standard her",
+      "follow": "Gå tilbage til standarden her ({name})"
+    },
     "layout": {
       "label": "Arrangement af startskærmen",
       "about": "Kun startskærmen ændrer sig, overalt hvor du er logget ind: i browsere og i telefonappen.",
@@ -1353,6 +1371,185 @@
       "preview": {
         "label": "Live-visning af hvad den gør",
         "help": "Mens Bragnan arbejder, ser du hvad den laver: søger, skriver, sender… Sfæren projicerer det over sig. Uden sfæren er det et billede på siden. Din enhed tegner det, ikke serveren."
+      },
+      "make": {
+        "title": "Lav dit eget",
+        "titleChange": "Ændr dit arrangement",
+        "about": "Vælg, hvor hver del skal være, hvor bred samtalen er, tekstens størrelse, farven… Du ser, hvad det giver, mens du går frem.",
+        "aboutForAll": "Vælg, hvor hver del skal være, hvor bred samtalen er, tekstens størrelse, farven… Folk, der ikke vælger noget, har det, du laver.",
+        "start": "Start",
+        "yours": "Arrangementer lavet her",
+        "ownHint": "Du har lavet dette.",
+        "ofAdministrators": "Lavet af dine administratorer",
+        "ofAdministratorsHint": "Folk her, der ikke vælger noget, har dette. Start fra det for at lave dit eget.",
+        "more": "Hvad kan du ellers gøre med “{name}”",
+        "change": "Ændr",
+        "copy": "Start fra dette",
+        "delete": "Slet",
+        "name": "Navn",
+        "namePlaceholder": "Aftenlæsning",
+        "groups": {
+          "places": "Hvor hver del skal være",
+          "talk": "Samtalen",
+          "reading": "Læsning",
+          "look": "Farve og himmel"
+        },
+        "onlyWide": "Kun på en bred skærm.",
+        "settings": {
+          "list": {
+            "label": "Dine anmodninger",
+            "help": "Listen over det, du spurgte om."
+          },
+          "sphere": {
+            "label": "Kugle",
+            "help": "Den viser, hvad Bragnan laver, og åbner menuen."
+          },
+          "answer": {
+            "label": "Svar",
+            "help": "Ved siden af samtalen har hele svaret sin egen side."
+          },
+          "box": {
+            "label": "Beskedboks",
+            "help": "Hvor den er, før du spørger om noget. Den går ned, så snart der er en samtale."
+          },
+          "flow": {
+            "label": "Hvad der er på skærmen",
+            "help": "Ét svar ad gangen, eller hvert spørgsmål i emnet efter det andet, som i en beskedapp."
+          },
+          "fit": {
+            "label": "Lange svar",
+            "help": "Et langt svar ruller inde i sit kort, eller vises helt, og siden ruller."
+          },
+          "steps": {
+            "label": "Trin",
+            "help": "Hvad Bragnan gjorde for at svare, vist øverst i svaret eller foldet sammen."
+          },
+          "greeting": {
+            "label": "Hilsen",
+            "help": "Sætningen under kuglen, før du spørger om noget."
+          },
+          "swipe": {
+            "label": "Stryg mellem svar",
+            "help": "På en telefon kan du stryge for at gå til et andet spørgsmål i emnet."
+          },
+          "width": {
+            "label": "Bredden af samtalen",
+            "help": "Hvor lange de linjer, du læser, er."
+          },
+          "text": {
+            "label": "Tekststørrelse",
+            "help": "Teksten i svarene."
+          },
+          "density": {
+            "label": "Afstand",
+            "help": "Pladsen mellem linjerne og mellem delene af et svar."
+          },
+          "sky": {
+            "label": "Himmel",
+            "help": "Omkring kuglen bevæger det, Bragnan ved, sig langsomt eller står stille."
+          },
+          "colour": {
+            "label": "Farve",
+            "help": "Den farve, du valgte til hele appen, eller en til denne opsætning."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Ved siden af kuglen",
+            "left": "Kolonne til venstre",
+            "right": "Kolonne til højre",
+            "button": "Bag en knap"
+          },
+          "sphere": {
+            "above": "Ovenover",
+            "side": "På siden",
+            "small": "Lille",
+            "none": "Ingen"
+          },
+          "answer": {
+            "here": "I samtalen",
+            "side": "Til højre"
+          },
+          "box": {
+            "bottom": "Nederst",
+            "middle": "I midten"
+          },
+          "flow": {
+            "one": "Ét svar",
+            "thread": "Hele emnet"
+          },
+          "fit": {
+            "scrolls": "I sit kort",
+            "whole": "Hele"
+          },
+          "steps": {
+            "folded": "Foldet",
+            "open": "Vist"
+          },
+          "greeting": {
+            "shown": "Vist",
+            "hidden": "Skjult"
+          },
+          "swipe": {
+            "no": "Nej",
+            "yes": "Ja"
+          },
+          "width": {
+            "usual": "Sædvanlig",
+            "narrow": "Smal",
+            "wide": "Bred",
+            "full": "Hele bredden"
+          },
+          "text": {
+            "usual": "Sædvanlig",
+            "small": "Lille",
+            "large": "Stor"
+          },
+          "density": {
+            "usual": "Sædvanlig",
+            "compact": "Tæt",
+            "airy": "Luftig"
+          },
+          "sky": {
+            "live": "Bevæger sig",
+            "calm": "Stille"
+          },
+          "colour": {
+            "mine": "Appens",
+            "own": "Sin egen"
+          }
+        },
+        "wholeInThread": "Når hele emnet er på skærmen, vises svar altid i deres helhed.",
+        "moments": {
+          "label": "Hvad eksemplet viser",
+          "talk": "Med et svar",
+          "rest": "Ved starten"
+        },
+        "drag": "Træk listen, kuglen, svaret eller beskedboksen på plads, eller vælg ved siden af.",
+        "onPhone": "På en telefon er intet side om side: kun det, der giver mening der, bevares.",
+        "away": "Ikke på skærmen. Tryk for at lægge det tilbage:",
+        "nothingAway": "Slip her, hvad du ikke vil have på skærmen: listen eller kuglen.",
+        "putBackInfo": "Lægger det tilbage på startskærmen på dets sædvanlige plads.",
+        "same": "Dette er det samme som “{name}”.",
+        "useIt": "Vælg “{name}”",
+        "unchanged": "Intet er ændret endnu.",
+        "nameFirst": "Giv det et navn først.",
+        "save": "Gem og brug det",
+        "saveInfo": "Det gemmes sammen med din konto, og din startskærm tager det straks i brug. Du kan ændre eller slette det senere.",
+        "saveForAll": "Gem for alle",
+        "saveForAllInfo": "Alle her, som ikke har valgt en ordning, får det straks. De, der har valgt en, beholder deres.",
+        "back": "Tilbage",
+        "sample": {
+          "firstAsked": "Hvilket tog til Lissabon på fredag?",
+          "firstAnswer": "08:12 er det hurtigste: 2 t 50, med en bordplads tilbage.",
+          "lastAsked": "Planlæg tre dage der",
+          "lastAnswer": "Her er tre dage, der giver tid til at gå. Fredag: den gamle by og dens udsigtspunkter, derefter middag ved floden.",
+          "lastAnswerMore": "Lørdag: museerne om morgenen, stranden om eftermiddagen. Søndag: markedet og toget kl. 17:40.",
+          "listed1": "Fakturaer for november",
+          "listed2": "Gave til Sam",
+          "listed3": "Noter fra mødet",
+          "steps": "3 trin"
+        }
       }
     },
     "currentDeviceInfo": "Den enhed, du bruger lige nu.",
@@ -14429,7 +14626,22 @@
         "value_presence-wide": "Tilstedeværelse, bred: på en bred skærm forbliver sfæren, dens trin og hvad den laver til venstre. Svaret har al pladsen til højre.",
         "value_classic": "Klassisk: dine forespørgsler i en kolonne der foldes, samtalen som en tråd i midten, meddelelsesboksen under den. Ingen sfære.",
         "value_workbench": "Arbejdsbænk: dine forespørgsler, derefter samtalen i korte bobler. Til højre, hvad Bragnan laver nu, og under en linje hele svaret.",
-        "value_focus": "Læsning: et stort svar og intet andet. Dine forespørgsler er bag en knap over meddelelsesboksen."
+        "value_focus": "Læsning: et stort svar og intet andet. Dine forespørgsler er bag en knap over meddelelsesboksen.",
+        "value_made": "En opsætning, dine administratorer har lavet"
+      },
+      "instance_accent": {
+        "name": "Farve på brugerfladen",
+        "about": "Farven på knapper, links og kuglen for dem, der ikke har valgt nogen. Det er også farven på siden til at logge ind.",
+        "value_violet": "Violet",
+        "value_blue": "Blå",
+        "value_sky": "Himmelblå",
+        "value_teal": "Blågrøn",
+        "value_green": "Grøn",
+        "value_amber": "Ravgul",
+        "value_orange": "Orange",
+        "value_red": "Rød",
+        "value_pink": "Lyserød",
+        "value_grey": "Grå"
       },
       "feature_morning_brief": {
         "name": "Morgenbriefing",
@@ -16312,6 +16524,11 @@
       "title": "Flyt det planlagte til den nye tidszone?",
       "what": "Automatiseringer og påmindelser, der stadig følger tiden i “{from}”: {count}. Hvis du flytter dem, beholder hver sit klokkeslæt, nu efter tiden i “{to}”: 08:00 forbliver 08:00.",
       "do": "Flyt dem"
+    },
+    "homeLayout": {
+      "title": "Slet “{name}”?",
+      "what": "Denne opsætning går tabt. Hvis det er den på din skærm, vender du tilbage til den, der hører til instansen.",
+      "do": "Slet den"
     }
   },
   "brief": {

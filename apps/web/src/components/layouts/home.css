@@ -173,3 +173,147 @@
 :root .home-under > .speech[data-plain] {
   margin-block: 10px 0;
 }
+
+/*
+ * What somebody chose for an arrangement of their own (ADR-0259). `usual` has no rule here: it is what the parts
+ * have everywhere else.
+ */
+.home[data-width="narrow"] {
+  --column: 560px;
+}
+.home[data-width="wide"] {
+  --column: 940px;
+}
+.home[data-width="full"] {
+  --column: 1600px;
+}
+.home[data-text="small"] {
+  --answer-text: 13.5px;
+}
+.home[data-text="large"] {
+  --answer-text: 17.5px;
+}
+.home[data-density="compact"] {
+  --answer-lines: 1.45;
+  --thread-gap: 14px;
+}
+.home[data-density="airy"] {
+  --answer-lines: 1.85;
+  --thread-gap: 40px;
+}
+.home[data-density="compact"] .run-answer {
+  gap: 10px;
+}
+.home[data-density="airy"] .run-answer {
+  gap: 24px;
+}
+.home-greeting[data-hidden] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A whole answer in the page, which scrolls around it: what every answer does where there is little room
+   (globals.css). */
+@media (min-width: 900px) and (min-height: 701px) {
+  .home[data-fit="whole"] .run-page {
+    overflow-y: auto;
+    padding-bottom: 22px;
+    mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
+    clip-path: inset(0 round 18px 18px 0 0);
+  }
+  .home[data-fit="whole"] .run-page > .answer-card {
+    flex-shrink: 0;
+    overflow: clip;
+  }
+  .home[data-fit="whole"] .run-page > .answer-card > .answer-head {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .home[data-fit="whole"] .run-page > .answer-card > .run-answer {
+    flex-shrink: 0;
+    margin-top: 10px;
+    overflow: visible;
+    mask-image: none;
+  }
+  .home[data-fit="whole"] .run-page .view-cards-foot {
+    bottom: 12px;
+  }
+  .home[data-fit="whole"] .run-page > .answer-card > .answer-ends {
+    position: sticky;
+    bottom: 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-self: flex-end;
+    margin-inline: 0 12px;
+    transform: translateY(-10px);
+  }
+}
+
+/* The message box in the middle, before anything is asked: what is above it ends there. */
+@media (min-width: 640px) and (min-height: 621px) {
+  .home[data-box="middle"] {
+    --half: 56dvh;
+  }
+  .home[data-box="middle"] > main {
+    min-height: var(--half);
+    justify-content: flex-end;
+    padding-bottom: 18px;
+  }
+  .home[data-box="middle"] > main > .home-sphere {
+    width: clamp(110px, calc(var(--half) - var(--home-pins, 0px) - var(--first-ways, 0px) - 190px), 360px);
+  }
+  .home[data-box="middle"] > .composer-bar {
+    top: var(--half);
+    bottom: auto;
+    background: none;
+  }
+}
+
+@media (min-width: 1240px) {
+  /* The list floats beside the conversation: a wide one leaves it its room. */
+  .home[data-list="beside"]:is([data-width="wide"], [data-width="full"], [data-split="answer"]) {
+    --from: 280px;
+  }
+  .home[data-list="beside"]:is([data-width="wide"], [data-width="full"], [data-split="answer"])[data-folded] {
+    --from: 60px;
+  }
+  .home[data-list="button"] {
+    --from: 0px;
+  }
+
+  /* The requests on the other side, under the buttons of the header. */
+  .home[data-side="right"] {
+    --from: 0px;
+    --rail: 280px;
+    --to: var(--rail);
+  }
+  .home[data-side="right"][data-folded] {
+    --from: 0px;
+    --rail: 60px;
+  }
+  .home[data-side="right"][data-none]:not(:has(> .request-rail)) {
+    --rail: 0px;
+  }
+  .home[data-side="right"] > .request-rail {
+    inset-inline: auto 0;
+    padding-top: calc(var(--bar-top) + 52px);
+    border-inline: 1px solid var(--line) 0;
+  }
+  .home[data-side="right"][data-split="answer"] {
+    --to: calc(var(--rail) + clamp(480px, 40vw, 1000px));
+  }
+  .home[data-side="right"] > .home-answer {
+    inset-inline-end: var(--rail);
+    width: calc(var(--to) - var(--rail));
+  }
+  .home[data-split="answer"]:is([data-width="usual"], [data-width="wide"], [data-width="full"]) {
+    --column: 620px;
+  }
+}

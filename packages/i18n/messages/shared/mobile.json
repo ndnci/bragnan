@@ -758,7 +758,196 @@
       "sameAs": "What you have on a wide screen gives “{name}” on a phone.",
       "follow": "Same as on a wide screen",
       "sphere": "Sphere",
-      "preview": "Live view of what it does"
+      "preview": "Live view of what it does",
+      "make": {
+        "title": "Make your own",
+        "titleChange": "Change your arrangement",
+        "about": "Choose where each part goes, how wide the conversation is, the size of the text, the colour… You see what it gives as you go.",
+        "yours": "Arrangements made here",
+        "ownHint": "You made this one.",
+        "ofAdministrators": "Made by your administrators",
+        "change": "Change",
+        "copy": "Start from this one",
+        "delete": "Delete",
+        "name": "Name",
+        "namePlaceholder": "Evening reading",
+        "groups": {
+          "places": "Where each part goes",
+          "talk": "The conversation",
+          "reading": "Reading",
+          "look": "Colour and sky"
+        },
+        "settings": {
+          "list": {
+            "label": "Your requests",
+            "help": "The list of what you asked."
+          },
+          "sphere": {
+            "label": "Sphere",
+            "help": "It shows what Bragnan is doing, and opens the menu."
+          },
+          "answer": {
+            "label": "Answer",
+            "help": "Beside the conversation, the whole answer has a side of its own."
+          },
+          "box": {
+            "label": "Message box",
+            "help": "Where it is before you ask anything. It goes down as soon as there is a conversation."
+          },
+          "flow": {
+            "label": "What is on screen",
+            "help": "One answer at a time, or every question of the topic one after the other, as in a messaging app."
+          },
+          "fit": {
+            "label": "Long answers",
+            "help": "A long answer scrolls inside its card, or shows whole and the page scrolls."
+          },
+          "steps": {
+            "label": "Steps",
+            "help": "What Bragnan did to answer, shown at the top of the answer or folded."
+          },
+          "greeting": {
+            "label": "Greeting",
+            "help": "The sentence under the sphere, before you ask anything."
+          },
+          "swipe": {
+            "label": "Swipe between answers",
+            "help": "On a phone, swipe to go to another question of the topic."
+          },
+          "width": {
+            "label": "Width of the conversation",
+            "help": "How long the lines you read are."
+          },
+          "text": {
+            "label": "Size of the text",
+            "help": "The text of the answers."
+          },
+          "density": {
+            "label": "Spacing",
+            "help": "The room between the lines and between the parts of an answer."
+          },
+          "sky": {
+            "label": "Sky",
+            "help": "Around the sphere, what Bragnan knows moves slowly, or stays still."
+          },
+          "colour": {
+            "label": "Colour",
+            "help": "The colour you chose for the whole app, or one for this arrangement."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Beside the sphere",
+            "left": "Column on the left",
+            "right": "Column on the right",
+            "button": "Behind a button"
+          },
+          "sphere": {
+            "above": "Above",
+            "side": "On the side",
+            "small": "Small",
+            "none": "None"
+          },
+          "answer": {
+            "here": "In the conversation",
+            "side": "On the right"
+          },
+          "box": {
+            "bottom": "At the bottom",
+            "middle": "In the middle"
+          },
+          "flow": {
+            "one": "One answer",
+            "thread": "Whole topic"
+          },
+          "fit": {
+            "scrolls": "In its card",
+            "whole": "Whole"
+          },
+          "steps": {
+            "folded": "Folded",
+            "open": "Shown"
+          },
+          "greeting": {
+            "shown": "Shown",
+            "hidden": "Hidden"
+          },
+          "swipe": {
+            "no": "No",
+            "yes": "Yes"
+          },
+          "width": {
+            "usual": "Usual",
+            "narrow": "Narrow",
+            "wide": "Wide",
+            "full": "Whole width"
+          },
+          "text": {
+            "usual": "Usual",
+            "small": "Small",
+            "large": "Large"
+          },
+          "density": {
+            "usual": "Usual",
+            "compact": "Tight",
+            "airy": "Airy"
+          },
+          "sky": {
+            "live": "Moving",
+            "calm": "Still"
+          },
+          "colour": {
+            "mine": "The one of the app",
+            "own": "Its own"
+          }
+        },
+        "wholeInThread": "With the whole topic on screen, answers always show whole.",
+        "moments": {
+          "label": "What the example shows",
+          "talk": "With an answer",
+          "rest": "At the start"
+        },
+        "same": "This is the same as “{name}”.",
+        "useIt": "Choose “{name}”",
+        "unchanged": "Nothing changed yet.",
+        "nameFirst": "Give it a name first.",
+        "save": "Save and use it",
+        "saveInfo": "It is kept with your account, and your home screen takes it at once. You can change or delete it later.",
+        "sample": {
+          "firstAsked": "Which train to Lisbon on Friday?",
+          "firstAnswer": "The 08:12 is the fastest: 2 h 50, with a table seat left.",
+          "lastAsked": "Plan three days there",
+          "lastAnswer": "Here are three days that leave time to walk. Friday: the old town and its viewpoints, then dinner by the river.",
+          "lastAnswerMore": "Saturday: the museums in the morning, the beach in the afternoon. Sunday: the market, and the train at 17:40.",
+          "listed1": "Invoices of November",
+          "listed2": "Gift for Sam",
+          "listed3": "Notes of the meeting",
+          "steps": "3 steps"
+        }
+      },
+      "sure": {
+        "title": "Delete “{name}”?",
+        "what": "This arrangement is lost. If it is the one on your screen, you go back to the one of the instance.",
+        "do": "Delete it"
+      }
+    },
+    "accent": {
+      "label": "Colour",
+      "about": "Buttons, links and the sphere, in browsers, on your phone and on your computer. What is done, needs care or failed keeps its own colours.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Blue",
+        "sky": "Sky blue",
+        "teal": "Teal",
+        "green": "Green",
+        "amber": "Amber",
+        "orange": "Orange",
+        "red": "Red",
+        "pink": "Pink",
+        "grey": "Grey"
+      },
+      "ofInstance": "Default here",
+      "follow": "Go back to the default here ({name})"
     },
     "zone": {
       "label": "Time zone",
@@ -3125,7 +3314,196 @@
       "sameAs": "Ce que vous avez sur un écran large donne « {name} » sur un téléphone.",
       "follow": "Comme sur un écran large",
       "sphere": "Sphère",
-      "preview": "Aperçu en direct de ce que fait Bragnan"
+      "preview": "Aperçu en direct de ce que fait Bragnan",
+      "make": {
+        "title": "Créez le vôtre",
+        "titleChange": "Modifier votre disposition",
+        "about": "Choisissez où va chaque partie, la largeur de la conversation, la taille du texte, la couleur… Vous voyez le résultat au fur et à mesure.",
+        "yours": "Dispositions créées ici",
+        "ownHint": "Vous avez créé celle-ci.",
+        "ofAdministrators": "Créée par vos administrateurs",
+        "change": "Modifier",
+        "copy": "Partir de celle-ci",
+        "delete": "Supprimer",
+        "name": "Nom",
+        "namePlaceholder": "Lecture du soir",
+        "groups": {
+          "places": "Où va chaque partie",
+          "talk": "La conversation",
+          "reading": "Lecture",
+          "look": "Couleur et ciel"
+        },
+        "settings": {
+          "list": {
+            "label": "Vos demandes",
+            "help": "La liste de ce que vous avez demandé."
+          },
+          "sphere": {
+            "label": "Sphère",
+            "help": "Elle montre ce que fait Bragnan et ouvre le menu."
+          },
+          "answer": {
+            "label": "Réponse",
+            "help": "À côté de la conversation, la réponse complète a son propre côté."
+          },
+          "box": {
+            "label": "Zone de message",
+            "help": "Où elle se trouve avant que vous ne demandiez quoi que ce soit. Elle descend dès qu’il y a une conversation."
+          },
+          "flow": {
+            "label": "Ce qui est à l’écran",
+            "help": "Une réponse à la fois, ou chaque question du sujet l’une après l’autre, comme dans une app de messagerie."
+          },
+          "fit": {
+            "label": "Réponses longues",
+            "help": "Une réponse longue défile à l’intérieur de sa carte, ou s’affiche en entier et la page défile."
+          },
+          "steps": {
+            "label": "Étapes",
+            "help": "Ce que Bragnan a fait pour répondre, affiché en haut de la réponse ou replié."
+          },
+          "greeting": {
+            "label": "Salutation",
+            "help": "La phrase sous la sphère, avant que vous ne demandiez quoi que ce soit."
+          },
+          "swipe": {
+            "label": "Balayer entre les réponses",
+            "help": "Sur un téléphone, balayez pour passer à une autre question du sujet."
+          },
+          "width": {
+            "label": "Largeur de la conversation",
+            "help": "La longueur des lignes que vous lisez."
+          },
+          "text": {
+            "label": "Taille du texte",
+            "help": "Le texte des réponses."
+          },
+          "density": {
+            "label": "Espacement",
+            "help": "L’espace entre les lignes et entre les parties d’une réponse."
+          },
+          "sky": {
+            "label": "Ciel",
+            "help": "Autour de la sphère, ce que Bragnan sait se déplace lentement, ou reste immobile."
+          },
+          "colour": {
+            "label": "Couleur",
+            "help": "La couleur que vous avez choisie pour toute l’app, ou une pour cette disposition."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "À côté de la sphère",
+            "left": "Colonne à gauche",
+            "right": "Colonne à droite",
+            "button": "Derrière un bouton"
+          },
+          "sphere": {
+            "above": "Au-dessus",
+            "side": "Sur le côté",
+            "small": "Petite",
+            "none": "Aucune"
+          },
+          "answer": {
+            "here": "Dans la conversation",
+            "side": "À droite"
+          },
+          "box": {
+            "bottom": "En bas",
+            "middle": "Au milieu"
+          },
+          "flow": {
+            "one": "Une réponse",
+            "thread": "Tout le sujet"
+          },
+          "fit": {
+            "scrolls": "Dans sa carte",
+            "whole": "Entière"
+          },
+          "steps": {
+            "folded": "Repliées",
+            "open": "Affichées"
+          },
+          "greeting": {
+            "shown": "Affichée",
+            "hidden": "Masquée"
+          },
+          "swipe": {
+            "no": "Non",
+            "yes": "Oui"
+          },
+          "width": {
+            "usual": "Habituelle",
+            "narrow": "Étroite",
+            "wide": "Large",
+            "full": "Toute la largeur"
+          },
+          "text": {
+            "usual": "Habituelle",
+            "small": "Petite",
+            "large": "Grande"
+          },
+          "density": {
+            "usual": "Habituel",
+            "compact": "Serré",
+            "airy": "Aéré"
+          },
+          "sky": {
+            "live": "En mouvement",
+            "calm": "Immobile"
+          },
+          "colour": {
+            "mine": "Celle de l’app",
+            "own": "La sienne"
+          }
+        },
+        "wholeInThread": "Avec tout le sujet à l’écran, les réponses s’affichent toujours entières.",
+        "moments": {
+          "label": "Ce que montre l’exemple",
+          "talk": "Avec une réponse",
+          "rest": "Au début"
+        },
+        "same": "C’est la même chose que « {name} ».",
+        "useIt": "Choisir « {name} »",
+        "unchanged": "Rien n’a encore changé.",
+        "nameFirst": "Donnez-lui d’abord un nom.",
+        "save": "Enregistrer et l’utiliser",
+        "saveInfo": "Elle est conservée avec votre compte, et votre écran d’accueil l’adopte aussitôt. Vous pourrez la modifier ou la supprimer plus tard.",
+        "sample": {
+          "firstAsked": "Quel train pour Lisbonne vendredi ?",
+          "firstAnswer": "Le 08:12 est le plus rapide : 2 h 50, avec une place à table restante.",
+          "lastAsked": "Planifiez trois jours là-bas",
+          "lastAnswer": "Voici trois jours qui laissent le temps de marcher. Vendredi : la vieille ville et ses points de vue, puis dîner au bord du fleuve.",
+          "lastAnswerMore": "Samedi : les musées le matin, la plage l’après-midi. Dimanche : le marché, et le train à 17:40.",
+          "listed1": "Factures de novembre",
+          "listed2": "Cadeau pour Sam",
+          "listed3": "Notes de la réunion",
+          "steps": "3 étapes"
+        }
+      },
+      "sure": {
+        "title": "Supprimer « {name} » ?",
+        "what": "Cette disposition est perdue. Si c’est celle de votre écran, vous revenez à celle de l’instance.",
+        "do": "Le supprimer"
+      }
+    },
+    "accent": {
+      "label": "Couleur",
+      "about": "Les boutons, les liens et la sphère, dans les navigateurs, sur votre téléphone et sur votre ordinateur. Ce qui est fait, ce qui demande de l’attention ou ce qui a échoué garde ses propres couleurs.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Bleu",
+        "sky": "Bleu ciel",
+        "teal": "Bleu-vert",
+        "green": "Vert",
+        "amber": "Ambre",
+        "orange": "Orange",
+        "red": "Rouge",
+        "pink": "Rose",
+        "grey": "Gris"
+      },
+      "ofInstance": "Par défaut ici",
+      "follow": "Revenir au défaut ici ({name})"
     },
     "zone": {
       "label": "Fuseau horaire",
@@ -5492,7 +5870,196 @@
       "sameAs": "Lo que tienes en una pantalla ancha da «{name}» en un teléfono.",
       "follow": "Igual que en una pantalla ancha",
       "sphere": "Esfera",
-      "preview": "Vista en vivo de lo que hace"
+      "preview": "Vista en vivo de lo que hace",
+      "make": {
+        "title": "Crea el tuyo",
+        "titleChange": "Cambia tu disposición",
+        "about": "Elige dónde va cada parte, el ancho de la conversación, el tamaño del texto, el color… Ves el resultado a medida que avanzas.",
+        "yours": "Disposiciones creadas aquí",
+        "ownHint": "Tú creaste esta.",
+        "ofAdministrators": "Creada por tus administradores",
+        "change": "Cambiar",
+        "copy": "Empezar a partir de esta",
+        "delete": "Eliminar",
+        "name": "Nombre",
+        "namePlaceholder": "Lectura nocturna",
+        "groups": {
+          "places": "Dónde va cada parte",
+          "talk": "La conversación",
+          "reading": "Lectura",
+          "look": "Color y cielo"
+        },
+        "settings": {
+          "list": {
+            "label": "Tus solicitudes",
+            "help": "La lista de lo que pediste."
+          },
+          "sphere": {
+            "label": "Esfera",
+            "help": "Muestra lo que está haciendo Bragnan y abre el menú."
+          },
+          "answer": {
+            "label": "Respuesta",
+            "help": "Junto a la conversación, la respuesta completa tiene un lado propio."
+          },
+          "box": {
+            "label": "Cuadro de mensaje",
+            "help": "Dónde está antes de que preguntes algo. Baja en cuanto hay una conversación."
+          },
+          "flow": {
+            "label": "Qué se ve en pantalla",
+            "help": "Una respuesta a la vez, o cada pregunta del tema una tras otra, como en una app de mensajería."
+          },
+          "fit": {
+            "label": "Respuestas largas",
+            "help": "Una respuesta larga se desplaza dentro de su tarjeta, o se muestra entera y la página se desplaza."
+          },
+          "steps": {
+            "label": "Pasos",
+            "help": "Lo que hizo Bragnan para responder, mostrado en la parte superior de la respuesta o plegado."
+          },
+          "greeting": {
+            "label": "Saludo",
+            "help": "La frase bajo la esfera, antes de que preguntes algo."
+          },
+          "swipe": {
+            "label": "Deslizar entre respuestas",
+            "help": "En un teléfono, desliza para ir a otra pregunta del tema."
+          },
+          "width": {
+            "label": "Ancho de la conversación",
+            "help": "Qué tan largas son las líneas que lees."
+          },
+          "text": {
+            "label": "Tamaño del texto",
+            "help": "El texto de las respuestas."
+          },
+          "density": {
+            "label": "Espaciado",
+            "help": "El espacio entre las líneas y entre las partes de una respuesta."
+          },
+          "sky": {
+            "label": "Cielo",
+            "help": "Alrededor de la esfera, lo que Bragnan sabe se mueve lentamente o permanece quieto."
+          },
+          "colour": {
+            "label": "Color",
+            "help": "El color que elegiste para toda la app, o uno para esta disposición."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Junto a la esfera",
+            "left": "Columna a la izquierda",
+            "right": "Columna a la derecha",
+            "button": "Detrás de un botón"
+          },
+          "sphere": {
+            "above": "Arriba",
+            "side": "Al lado",
+            "small": "Pequeña",
+            "none": "Ninguna"
+          },
+          "answer": {
+            "here": "En la conversación",
+            "side": "A la derecha"
+          },
+          "box": {
+            "bottom": "Abajo",
+            "middle": "En el centro"
+          },
+          "flow": {
+            "one": "Una respuesta",
+            "thread": "Tema completo"
+          },
+          "fit": {
+            "scrolls": "En su tarjeta",
+            "whole": "Completa"
+          },
+          "steps": {
+            "folded": "Plegados",
+            "open": "Mostrados"
+          },
+          "greeting": {
+            "shown": "Mostrado",
+            "hidden": "Oculto"
+          },
+          "swipe": {
+            "no": "No",
+            "yes": "Sí"
+          },
+          "width": {
+            "usual": "Habitual",
+            "narrow": "Estrecho",
+            "wide": "Ancho",
+            "full": "Ancho completo"
+          },
+          "text": {
+            "usual": "Habitual",
+            "small": "Pequeño",
+            "large": "Grande"
+          },
+          "density": {
+            "usual": "Habitual",
+            "compact": "Compacto",
+            "airy": "Amplio"
+          },
+          "sky": {
+            "live": "En movimiento",
+            "calm": "Quieto"
+          },
+          "colour": {
+            "mine": "El de la app",
+            "own": "El propio"
+          }
+        },
+        "wholeInThread": "Con el tema completo en pantalla, las respuestas siempre se muestran completas.",
+        "moments": {
+          "label": "Qué muestra el ejemplo",
+          "talk": "Con una respuesta",
+          "rest": "Al inicio"
+        },
+        "same": "Esto es lo mismo que «{name}».",
+        "useIt": "Elegir «{name}»",
+        "unchanged": "Aún no ha cambiado nada.",
+        "nameFirst": "Ponle un nombre primero.",
+        "save": "Guardar y usarla",
+        "saveInfo": "Se guarda con tu cuenta y tu pantalla de inicio la adopta al instante. Puedes cambiarla o eliminarla más tarde.",
+        "sample": {
+          "firstAsked": "¿Qué tren a Lisboa el viernes?",
+          "firstAnswer": "El de las 08:12 es el más rápido: 2 h 50, con un asiento libre junto a la mesa.",
+          "lastAsked": "Planifica tres días allí",
+          "lastAnswer": "Aquí tienes tres días que dejan tiempo para pasear. Viernes: el casco antiguo y sus miradores, luego cena junto al río.",
+          "lastAnswerMore": "Sábado: los museos por la mañana, la playa por la tarde. Domingo: el mercado y el tren de las 17:40.",
+          "listed1": "Facturas de noviembre",
+          "listed2": "Regalo para Sam",
+          "listed3": "Notas de la reunión",
+          "steps": "3 pasos"
+        }
+      },
+      "sure": {
+        "title": "¿Eliminar «{name}»?",
+        "what": "Esta disposición se pierde. Si es la que está en tu pantalla, vuelves a la de la instancia.",
+        "do": "Eliminarla"
+      }
+    },
+    "accent": {
+      "label": "Color",
+      "about": "Botones, enlaces y la esfera, en los navegadores, en tu teléfono y en tu ordenador. Lo que está hecho, lo que necesita atención o lo que ha fallado conserva sus propios colores.",
+      "names": {
+        "violet": "Violeta",
+        "blue": "Azul",
+        "sky": "Azul cielo",
+        "teal": "Verde azulado",
+        "green": "Verde",
+        "amber": "Ámbar",
+        "orange": "Naranja",
+        "red": "Rojo",
+        "pink": "Rosa",
+        "grey": "Gris"
+      },
+      "ofInstance": "Predeterminado aquí",
+      "follow": "Volver al predeterminado aquí ({name})"
     },
     "zone": {
       "label": "Zona horaria",
@@ -7859,7 +8426,196 @@
       "sameAs": "Quello che hai su uno schermo largo dà «{name}» su un telefono.",
       "follow": "Come su uno schermo largo",
       "sphere": "Sfera",
-      "preview": "Vista in diretta di ciò che fa"
+      "preview": "Vista in diretta di ciò che fa",
+      "make": {
+        "title": "Crea la tua",
+        "titleChange": "Modifica la tua disposizione",
+        "about": "Scegli dove va ogni parte, quanto è larga la conversazione, la dimensione del testo, il colore… Vedi il risultato man mano che procedi.",
+        "yours": "Disposizioni create qui",
+        "ownHint": "Questa l'hai creata tu.",
+        "ofAdministrators": "Creata dai tuoi amministratori",
+        "change": "Modifica",
+        "copy": "Parti da questa",
+        "delete": "Elimina",
+        "name": "Nome",
+        "namePlaceholder": "Lettura serale",
+        "groups": {
+          "places": "Dove va ogni parte",
+          "talk": "La conversazione",
+          "reading": "Lettura",
+          "look": "Colore e cielo"
+        },
+        "settings": {
+          "list": {
+            "label": "Le tue richieste",
+            "help": "L'elenco di ciò che hai chiesto."
+          },
+          "sphere": {
+            "label": "Sfera",
+            "help": "Mostra cosa sta facendo Bragnan e apre il menu."
+          },
+          "answer": {
+            "label": "Risposta",
+            "help": "Accanto alla conversazione, l'intera risposta ha un lato tutto suo."
+          },
+          "box": {
+            "label": "Casella del messaggio",
+            "help": "Dove si trova prima che tu chieda qualcosa. Scende non appena c'è una conversazione."
+          },
+          "flow": {
+            "label": "Cosa c'è sullo schermo",
+            "help": "Una risposta alla volta, oppure ogni domanda dell'argomento una dopo l'altra, come in un'app di messaggistica."
+          },
+          "fit": {
+            "label": "Risposte lunghe",
+            "help": "Una risposta lunga scorre all'interno della sua scheda, oppure si mostra per intero e scorre la pagina."
+          },
+          "steps": {
+            "label": "Passaggi",
+            "help": "Cosa ha fatto Bragnan per rispondere, mostrato in cima alla risposta o ripiegato."
+          },
+          "greeting": {
+            "label": "Saluto",
+            "help": "La frase sotto la sfera, prima che tu chieda qualcosa."
+          },
+          "swipe": {
+            "label": "Scorri tra le risposte",
+            "help": "Su un telefono, scorri per passare a un'altra domanda dell'argomento."
+          },
+          "width": {
+            "label": "Larghezza della conversazione",
+            "help": "Quanto sono lunghe le righe che leggi."
+          },
+          "text": {
+            "label": "Dimensione del testo",
+            "help": "Il testo delle risposte."
+          },
+          "density": {
+            "label": "Spaziatura",
+            "help": "Lo spazio tra le righe e tra le parti di una risposta."
+          },
+          "sky": {
+            "label": "Cielo",
+            "help": "Intorno alla sfera, ciò che Bragnan conosce si muove lentamente, o resta fermo."
+          },
+          "colour": {
+            "label": "Colore",
+            "help": "Il colore che hai scelto per l'intera app, o uno per questa disposizione."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Accanto alla sfera",
+            "left": "Colonna a sinistra",
+            "right": "Colonna a destra",
+            "button": "Dietro un pulsante"
+          },
+          "sphere": {
+            "above": "Sopra",
+            "side": "Di lato",
+            "small": "Piccola",
+            "none": "Nessuna"
+          },
+          "answer": {
+            "here": "Nella conversazione",
+            "side": "A destra"
+          },
+          "box": {
+            "bottom": "In basso",
+            "middle": "Al centro"
+          },
+          "flow": {
+            "one": "Una risposta",
+            "thread": "Intero argomento"
+          },
+          "fit": {
+            "scrolls": "Nella sua scheda",
+            "whole": "Intera"
+          },
+          "steps": {
+            "folded": "Piegati",
+            "open": "Mostrati"
+          },
+          "greeting": {
+            "shown": "Mostrato",
+            "hidden": "Nascosto"
+          },
+          "swipe": {
+            "no": "No",
+            "yes": "Sì"
+          },
+          "width": {
+            "usual": "Normale",
+            "narrow": "Stretta",
+            "wide": "Larga",
+            "full": "Intera larghezza"
+          },
+          "text": {
+            "usual": "Normale",
+            "small": "Piccolo",
+            "large": "Grande"
+          },
+          "density": {
+            "usual": "Normale",
+            "compact": "Compatta",
+            "airy": "Ariosa"
+          },
+          "sky": {
+            "live": "In movimento",
+            "calm": "Fermo"
+          },
+          "colour": {
+            "mine": "Quello dell'app",
+            "own": "Il proprio"
+          }
+        },
+        "wholeInThread": "Con l'intero argomento sullo schermo, le risposte vengono sempre mostrate per intero.",
+        "moments": {
+          "label": "Cosa mostra l'esempio",
+          "talk": "Con una risposta",
+          "rest": "All'inizio"
+        },
+        "same": "È lo stesso di «{name}».",
+        "useIt": "Scegli «{name}»",
+        "unchanged": "Ancora nulla è cambiato.",
+        "nameFirst": "Dagli prima un nome.",
+        "save": "Salva e usalo",
+        "saveInfo": "Viene conservato con il tuo account e la tua schermata iniziale lo adotta subito. Puoi cambiarlo o eliminarlo in seguito.",
+        "sample": {
+          "firstAsked": "Quale treno per Lisbona venerdì?",
+          "firstAnswer": "L'08:12 è il più veloce: 2 h 50, con un posto al tavolo ancora libero.",
+          "lastAsked": "Pianifica tre giorni lì",
+          "lastAnswer": "Ecco tre giorni che lasciano tempo per camminare. Venerdì: la città vecchia e i suoi belvedere, poi cena sul fiume.",
+          "lastAnswerMore": "Sabato: i musei al mattino, la spiaggia al pomeriggio. Domenica: il mercato e il treno alle 17:40.",
+          "listed1": "Fatture di novembre",
+          "listed2": "Regalo per Sam",
+          "listed3": "Note della riunione",
+          "steps": "3 passaggi"
+        }
+      },
+      "sure": {
+        "title": "Eliminare «{name}»?",
+        "what": "Questa disposizione è persa. Se è quella sulla tua schermata, torni a quella dell'istanza.",
+        "do": "Eliminala"
+      }
+    },
+    "accent": {
+      "label": "Colore",
+      "about": "Pulsanti, link e la sfera, nei browser, sul telefono e sul computer. Ciò che è fatto, ciò che richiede attenzione o ciò che non è riuscito mantiene i propri colori.",
+      "names": {
+        "violet": "Viola",
+        "blue": "Blu",
+        "sky": "Azzurro",
+        "teal": "Verde acqua",
+        "green": "Verde",
+        "amber": "Ambra",
+        "orange": "Arancione",
+        "red": "Rosso",
+        "pink": "Rosa",
+        "grey": "Grigio"
+      },
+      "ofInstance": "Predefinito qui",
+      "follow": "Torna al predefinito qui ({name})"
     },
     "zone": {
       "label": "Fuso orario",
@@ -10226,7 +10982,196 @@
       "sameAs": "Was du auf einem Breitbildschirm hast, ergibt auf einem Telefon „{name}“.",
       "follow": "Gleich wie auf einem Breitbildschirm",
       "sphere": "Sphäre",
-      "preview": "Live-Ansicht dessen, was es tut"
+      "preview": "Live-Ansicht dessen, was es tut",
+      "make": {
+        "title": "Eigene erstellen",
+        "titleChange": "Deine Anordnung ändern",
+        "about": "Wähle, wohin jeder Teil gehört, wie breit die Unterhaltung ist, die Textgröße, die Farbe… Du siehst, wie es wird, während du es einstellst.",
+        "yours": "Hier erstellte Anordnungen",
+        "ownHint": "Diese hast du erstellt.",
+        "ofAdministrators": "Von deinen Administratoren erstellt",
+        "change": "Ändern",
+        "copy": "Als Vorlage nutzen",
+        "delete": "Löschen",
+        "name": "Name",
+        "namePlaceholder": "Abendlektüre",
+        "groups": {
+          "places": "Wohin jeder Teil gehört",
+          "talk": "Die Unterhaltung",
+          "reading": "Lesen",
+          "look": "Farbe und Himmel"
+        },
+        "settings": {
+          "list": {
+            "label": "Deine Anfragen",
+            "help": "Die Liste dessen, was du gefragt hast."
+          },
+          "sphere": {
+            "label": "Kugel",
+            "help": "Die Kugel zeigt, was Bragnan gerade tut, und öffnet das Menü."
+          },
+          "answer": {
+            "label": "Antwort",
+            "help": "Neben der Unterhaltung hat die ganze Antwort eine eigene Seite."
+          },
+          "box": {
+            "label": "Nachrichtenfeld",
+            "help": "Wo es ist, bevor du etwas fragst. Es geht nach unten, sobald es eine Unterhaltung gibt."
+          },
+          "flow": {
+            "label": "Was auf dem Bildschirm ist",
+            "help": "Eine Antwort nach der anderen oder jede Frage des Themas nacheinander, wie in einer Messaging-App."
+          },
+          "fit": {
+            "label": "Lange Antworten",
+            "help": "Eine lange Antwort scrollt innerhalb ihrer Karte oder wird ganz angezeigt und die Seite scrollt."
+          },
+          "steps": {
+            "label": "Schritte",
+            "help": "Was Bragnan getan hat, um zu antworten, oben in der Antwort angezeigt oder eingeklappt."
+          },
+          "greeting": {
+            "label": "Begrüßung",
+            "help": "Der Satz unter der Kugel, bevor du etwas fragst."
+          },
+          "swipe": {
+            "label": "Zwischen Antworten wischen",
+            "help": "Auf einem Telefon wischen, um zu einer anderen Frage des Themas zu gelangen."
+          },
+          "width": {
+            "label": "Breite der Unterhaltung",
+            "help": "Wie lang die Zeilen sind, die du liest."
+          },
+          "text": {
+            "label": "Textgröße",
+            "help": "Der Text der Antworten."
+          },
+          "density": {
+            "label": "Abstand",
+            "help": "Der Abstand zwischen den Zeilen und zwischen den Teilen einer Antwort."
+          },
+          "sky": {
+            "label": "Himmel",
+            "help": "Rund um die Kugel bewegt sich langsam, was Bragnan weiß, oder bleibt still."
+          },
+          "colour": {
+            "label": "Farbe",
+            "help": "Die Farbe, die du für die ganze App gewählt hast, oder eine für diese Anordnung."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Neben der Kugel",
+            "left": "Spalte links",
+            "right": "Spalte rechts",
+            "button": "Hinter einer Schaltfläche"
+          },
+          "sphere": {
+            "above": "Oben",
+            "side": "An der Seite",
+            "small": "Klein",
+            "none": "Keine"
+          },
+          "answer": {
+            "here": "In der Unterhaltung",
+            "side": "Rechts"
+          },
+          "box": {
+            "bottom": "Unten",
+            "middle": "In der Mitte"
+          },
+          "flow": {
+            "one": "Eine Antwort",
+            "thread": "Ganzes Thema"
+          },
+          "fit": {
+            "scrolls": "In ihrer Karte",
+            "whole": "Ganz"
+          },
+          "steps": {
+            "folded": "Eingeklappt",
+            "open": "Angezeigt"
+          },
+          "greeting": {
+            "shown": "Angezeigt",
+            "hidden": "Verborgen"
+          },
+          "swipe": {
+            "no": "Nein",
+            "yes": "Ja"
+          },
+          "width": {
+            "usual": "Üblich",
+            "narrow": "Schmal",
+            "wide": "Breit",
+            "full": "Volle Breite"
+          },
+          "text": {
+            "usual": "Üblich",
+            "small": "Klein",
+            "large": "Groß"
+          },
+          "density": {
+            "usual": "Üblich",
+            "compact": "Eng",
+            "airy": "Luftig"
+          },
+          "sky": {
+            "live": "Bewegt",
+            "calm": "Still"
+          },
+          "colour": {
+            "mine": "Die der App",
+            "own": "Eigene"
+          }
+        },
+        "wholeInThread": "Wenn das ganze Thema auf dem Bildschirm ist, werden Antworten immer vollständig angezeigt.",
+        "moments": {
+          "label": "Was das Beispiel zeigt",
+          "talk": "Mit einer Antwort",
+          "rest": "Am Anfang"
+        },
+        "same": "Das ist dasselbe wie „{name}“.",
+        "useIt": "Wähle „{name}“",
+        "unchanged": "Noch nichts geändert.",
+        "nameFirst": "Gib ihm zuerst einen Namen.",
+        "save": "Speichern und verwenden",
+        "saveInfo": "Es wird mit deinem Konto gespeichert, und dein Startbildschirm übernimmt es sofort. Du kannst es später ändern oder löschen.",
+        "sample": {
+          "firstAsked": "Welcher Zug am Freitag nach Lissabon?",
+          "firstAnswer": "Der 08:12 ist der schnellste: 2 Std. 50, mit einem noch freien Tischplatz.",
+          "lastAsked": "Plane drei Tage dort",
+          "lastAnswer": "Hier sind drei Tage, die Zeit zum Spazieren lassen. Freitag: die Altstadt und ihre Aussichtspunkte, dann Abendessen am Fluss.",
+          "lastAnswerMore": "Samstag: morgens die Museen, nachmittags der Strand. Sonntag: der Markt und der Zug um 17:40.",
+          "listed1": "Rechnungen vom November",
+          "listed2": "Geschenk für Sam",
+          "listed3": "Notizen des Treffens",
+          "steps": "3 Schritte"
+        }
+      },
+      "sure": {
+        "title": "„{name}“ löschen?",
+        "what": "Diese Anordnung geht verloren. Wenn es die auf deinem Bildschirm ist, kehrst du zur Anordnung der Instanz zurück.",
+        "do": "Löschen"
+      }
+    },
+    "accent": {
+      "label": "Farbe",
+      "about": "Schaltflächen, Links und die Kugel, in Browsern, auf deinem Telefon und auf deinem Computer. Was erledigt ist, Aufmerksamkeit braucht oder fehlgeschlagen ist, behält seine eigenen Farben.",
+      "names": {
+        "violet": "Violett",
+        "blue": "Blau",
+        "sky": "Himmelblau",
+        "teal": "Blaugrün",
+        "green": "Grün",
+        "amber": "Bernstein",
+        "orange": "Orange",
+        "red": "Rot",
+        "pink": "Rosa",
+        "grey": "Grau"
+      },
+      "ofInstance": "Standard hier",
+      "follow": "Zurück zum Standard hier ({name})"
     },
     "zone": {
       "label": "Zeitzone",
@@ -12593,7 +13538,196 @@
       "sameAs": "Wat je op een breed scherm hebt, geeft “{name}” op een telefoon.",
       "follow": "Hetzelfde als op een breed scherm",
       "sphere": "Bol",
-      "preview": "Live weergave van wat het doet"
+      "preview": "Live weergave van wat het doet",
+      "make": {
+        "title": "Maak je eigen",
+        "titleChange": "Wijzig je indeling",
+        "about": "Kies waar elk onderdeel komt, hoe breed het gesprek is, de grootte van de tekst, de kleur… Je ziet wat het oplevert terwijl je bezig bent.",
+        "yours": "Indelingen die hier gemaakt zijn",
+        "ownHint": "Deze heb je zelf gemaakt.",
+        "ofAdministrators": "Gemaakt door je beheerders",
+        "change": "Wijzigen",
+        "copy": "Hiermee beginnen",
+        "delete": "Verwijderen",
+        "name": "Naam",
+        "namePlaceholder": "Avondlezen",
+        "groups": {
+          "places": "Waar elk onderdeel komt",
+          "talk": "Het gesprek",
+          "reading": "Lezen",
+          "look": "Kleur en lucht"
+        },
+        "settings": {
+          "list": {
+            "label": "Je verzoeken",
+            "help": "De lijst van wat je gevraagd hebt."
+          },
+          "sphere": {
+            "label": "Bol",
+            "help": "Hij laat zien wat Bragnan doet en opent het menu."
+          },
+          "answer": {
+            "label": "Antwoord",
+            "help": "Naast het gesprek staat het hele antwoord in een eigen zijpaneel."
+          },
+          "box": {
+            "label": "Berichtvak",
+            "help": "Waar het staat voordat je iets vraagt. Het gaat naar beneden zodra er een gesprek is."
+          },
+          "flow": {
+            "label": "Wat er op het scherm staat",
+            "help": "Eén antwoord tegelijk, of elke vraag van het onderwerp na elkaar, zoals in een berichtenapp."
+          },
+          "fit": {
+            "label": "Lange antwoorden",
+            "help": "Een lang antwoord scrolt binnen zijn kaart, of wordt helemaal getoond en de pagina scrolt."
+          },
+          "steps": {
+            "label": "Stappen",
+            "help": "Wat Bragnan deed om te antwoorden, wordt bovenaan het antwoord getoond of ingeklapt."
+          },
+          "greeting": {
+            "label": "Begroeting",
+            "help": "De zin onder de bol, voordat je iets vraagt."
+          },
+          "swipe": {
+            "label": "Veeg tussen antwoorden",
+            "help": "Op een telefoon veeg je naar een andere vraag van het onderwerp."
+          },
+          "width": {
+            "label": "Breedte van het gesprek",
+            "help": "Hoe lang de regels zijn die je leest."
+          },
+          "text": {
+            "label": "Grootte van de tekst",
+            "help": "De tekst van de antwoorden."
+          },
+          "density": {
+            "label": "Tussenruimte",
+            "help": "De ruimte tussen de regels en tussen de delen van een antwoord."
+          },
+          "sky": {
+            "label": "Lucht",
+            "help": "Rond de bol beweegt wat Bragnan weet langzaam, of blijft stilstaan."
+          },
+          "colour": {
+            "label": "Kleur",
+            "help": "De kleur die je voor de hele app hebt gekozen, of een kleur voor deze indeling."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Naast de bol",
+            "left": "Kolom links",
+            "right": "Kolom rechts",
+            "button": "Achter een knop"
+          },
+          "sphere": {
+            "above": "Boven",
+            "side": "Aan de zijkant",
+            "small": "Klein",
+            "none": "Geen"
+          },
+          "answer": {
+            "here": "In het gesprek",
+            "side": "Rechts"
+          },
+          "box": {
+            "bottom": "Onderaan",
+            "middle": "In het midden"
+          },
+          "flow": {
+            "one": "Eén antwoord",
+            "thread": "Heel onderwerp"
+          },
+          "fit": {
+            "scrolls": "In de kaart",
+            "whole": "Volledig"
+          },
+          "steps": {
+            "folded": "Ingeklapt",
+            "open": "Getoond"
+          },
+          "greeting": {
+            "shown": "Getoond",
+            "hidden": "Verborgen"
+          },
+          "swipe": {
+            "no": "Nee",
+            "yes": "Ja"
+          },
+          "width": {
+            "usual": "Gebruikelijk",
+            "narrow": "Smal",
+            "wide": "Breed",
+            "full": "Volledige breedte"
+          },
+          "text": {
+            "usual": "Gebruikelijk",
+            "small": "Klein",
+            "large": "Groot"
+          },
+          "density": {
+            "usual": "Gebruikelijk",
+            "compact": "Dicht",
+            "airy": "Luchtig"
+          },
+          "sky": {
+            "live": "Bewegend",
+            "calm": "Stil"
+          },
+          "colour": {
+            "mine": "Die van de app",
+            "own": "Eigen"
+          }
+        },
+        "wholeInThread": "Met het hele onderwerp op het scherm worden antwoorden altijd volledig getoond.",
+        "moments": {
+          "label": "Wat het voorbeeld toont",
+          "talk": "Met een antwoord",
+          "rest": "Bij de start"
+        },
+        "same": "Dit is hetzelfde als “{name}”.",
+        "useIt": "“{name}” kiezen",
+        "unchanged": "Er is nog niets veranderd.",
+        "nameFirst": "Geef het eerst een naam.",
+        "save": "Opslaan en gebruiken",
+        "saveInfo": "Het wordt bij je account bewaard en je startscherm neemt het meteen over. Je kunt het later wijzigen of verwijderen.",
+        "sample": {
+          "firstAsked": "Welke trein naar Lissabon op vrijdag?",
+          "firstAnswer": "De 08:12 is de snelste: 2 u 50, met nog een zitplaats aan een tafel vrij.",
+          "lastAsked": "Plan drie dagen daar",
+          "lastAnswer": "Hier zijn drie dagen met tijd om te wandelen. Vrijdag: de oude stad en haar uitzichtpunten, daarna dineren aan de rivier.",
+          "lastAnswerMore": "Zaterdag: de musea in de ochtend, het strand in de middag. Zondag: de markt, en de trein om 17:40.",
+          "listed1": "Facturen van november",
+          "listed2": "Cadeau voor Sam",
+          "listed3": "Notities van de vergadering",
+          "steps": "3 stappen"
+        }
+      },
+      "sure": {
+        "title": "“{name}” verwijderen?",
+        "what": "Deze indeling gaat verloren. Als het de indeling op je scherm is, ga je terug naar die van de instantie.",
+        "do": "Verwijderen"
+      }
+    },
+    "accent": {
+      "label": "Kleur",
+      "about": "Knoppen, links en de bol, in browsers, op je telefoon en op je computer. Wat gedaan is, aandacht nodig heeft of mislukt is, houdt zijn eigen kleuren.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Blauw",
+        "sky": "Hemelsblauw",
+        "teal": "Blauwgroen",
+        "green": "Groen",
+        "amber": "Amber",
+        "orange": "Oranje",
+        "red": "Rood",
+        "pink": "Roze",
+        "grey": "Grijs"
+      },
+      "ofInstance": "Standaard hier",
+      "follow": "Terug naar de standaard hier ({name})"
     },
     "zone": {
       "label": "Tijdzone",
@@ -14960,7 +16094,196 @@
       "sameAs": "O que tem num ecrã amplo resulta em “{name}” num telefone.",
       "follow": "Igual ao ecrã amplo",
       "sphere": "Esfera",
-      "preview": "Visualização ao vivo do que ele faz"
+      "preview": "Visualização ao vivo do que ele faz",
+      "make": {
+        "title": "Faça o seu",
+        "titleChange": "Alterar a sua disposição",
+        "about": "Escolha onde fica cada parte, a largura da conversa, o tamanho do texto, a cor… Veja o resultado à medida que avança.",
+        "yours": "Disposições feitas aqui",
+        "ownHint": "Foi o próprio que fez esta.",
+        "ofAdministrators": "Feita pelos seus administradores",
+        "change": "Alterar",
+        "copy": "Começar a partir desta",
+        "delete": "Eliminar",
+        "name": "Nome",
+        "namePlaceholder": "Leitura noturna",
+        "groups": {
+          "places": "Onde fica cada parte",
+          "talk": "A conversa",
+          "reading": "Leitura",
+          "look": "Cor e céu"
+        },
+        "settings": {
+          "list": {
+            "label": "Os seus pedidos",
+            "help": "A lista do que pediu."
+          },
+          "sphere": {
+            "label": "Esfera",
+            "help": "Mostra o que o Bragnan está a fazer e abre o menu."
+          },
+          "answer": {
+            "label": "Resposta",
+            "help": "Ao lado da conversa, a resposta completa tem um lado próprio."
+          },
+          "box": {
+            "label": "Caixa de mensagem",
+            "help": "Onde fica antes de perguntar algo. Desce assim que houver uma conversa."
+          },
+          "flow": {
+            "label": "O que está no ecrã",
+            "help": "Uma resposta de cada vez, ou todas as perguntas do tópico uma a seguir à outra, como numa aplicação de mensagens."
+          },
+          "fit": {
+            "label": "Respostas longas",
+            "help": "Uma resposta longa faz scroll dentro do seu cartão, ou aparece inteira e a página faz scroll."
+          },
+          "steps": {
+            "label": "Passos",
+            "help": "O que o Bragnan fez para responder, mostrado no topo da resposta ou recolhido."
+          },
+          "greeting": {
+            "label": "Saudação",
+            "help": "A frase por baixo da esfera, antes de perguntar algo."
+          },
+          "swipe": {
+            "label": "Deslizar entre respostas",
+            "help": "No telemóvel, deslize para ir a outra pergunta do tópico."
+          },
+          "width": {
+            "label": "Largura da conversa",
+            "help": "O comprimento das linhas que lê."
+          },
+          "text": {
+            "label": "Tamanho do texto",
+            "help": "O texto das respostas."
+          },
+          "density": {
+            "label": "Espaçamento",
+            "help": "O espaço entre as linhas e entre as partes de uma resposta."
+          },
+          "sky": {
+            "label": "Céu",
+            "help": "À volta da esfera, aquilo que o Bragnan sabe move-se lentamente ou fica parado."
+          },
+          "colour": {
+            "label": "Cor",
+            "help": "A cor que escolheu para toda a aplicação, ou uma para esta disposição."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Ao lado da esfera",
+            "left": "Coluna à esquerda",
+            "right": "Coluna à direita",
+            "button": "Atrás de um botão"
+          },
+          "sphere": {
+            "above": "Acima",
+            "side": "Ao lado",
+            "small": "Pequena",
+            "none": "Nenhuma"
+          },
+          "answer": {
+            "here": "Na conversa",
+            "side": "À direita"
+          },
+          "box": {
+            "bottom": "Na parte inferior",
+            "middle": "No meio"
+          },
+          "flow": {
+            "one": "Uma resposta",
+            "thread": "Tópico inteiro"
+          },
+          "fit": {
+            "scrolls": "No seu cartão",
+            "whole": "Inteiro"
+          },
+          "steps": {
+            "folded": "Recolhido",
+            "open": "Mostrado"
+          },
+          "greeting": {
+            "shown": "Mostrado",
+            "hidden": "Oculto"
+          },
+          "swipe": {
+            "no": "Não",
+            "yes": "Sim"
+          },
+          "width": {
+            "usual": "Usual",
+            "narrow": "Estreita",
+            "wide": "Larga",
+            "full": "Largura total"
+          },
+          "text": {
+            "usual": "Usual",
+            "small": "Pequeno",
+            "large": "Grande"
+          },
+          "density": {
+            "usual": "Usual",
+            "compact": "Apertado",
+            "airy": "Espaçado"
+          },
+          "sky": {
+            "live": "Em movimento",
+            "calm": "Parado"
+          },
+          "colour": {
+            "mine": "A da aplicação",
+            "own": "A própria"
+          }
+        },
+        "wholeInThread": "Com o tópico inteiro no ecrã, as respostas aparecem sempre inteiras.",
+        "moments": {
+          "label": "O que o exemplo mostra",
+          "talk": "Com uma resposta",
+          "rest": "No início"
+        },
+        "same": "Isto é o mesmo que “{name}”.",
+        "useIt": "Escolher “{name}”",
+        "unchanged": "Ainda nada mudou.",
+        "nameFirst": "Dê-lhe primeiro um nome.",
+        "save": "Guardar e usar",
+        "saveInfo": "Fica guardado na sua conta, e o seu ecrã inicial adota-o de imediato. Pode alterá-lo ou eliminá-lo mais tarde.",
+        "sample": {
+          "firstAsked": "Que comboio para Lisboa na sexta-feira?",
+          "firstAnswer": "O das 08:12 é o mais rápido: 2 h 50, com um lugar à mesa ainda disponível.",
+          "lastAsked": "Planear três dias lá",
+          "lastAnswer": "Aqui estão três dias que deixam tempo para caminhar. Sexta-feira: a cidade velha e os seus miradouros, depois jantar junto ao rio.",
+          "lastAnswerMore": "Sábado: os museus de manhã, a praia à tarde. Domingo: o mercado, e o comboio às 17:40.",
+          "listed1": "Faturas de novembro",
+          "listed2": "Presente para o Sam",
+          "listed3": "Notas da reunião",
+          "steps": "3 passos"
+        }
+      },
+      "sure": {
+        "title": "Eliminar “{name}”?",
+        "what": "Esta disposição perde-se. Se for a que está no seu ecrã, volta à da instância.",
+        "do": "Eliminar"
+      }
+    },
+    "accent": {
+      "label": "Cor",
+      "about": "Botões, links e a esfera, nos navegadores, no seu telefone e no seu computador. O que está feito, precisa de atenção ou falhou mantém as suas próprias cores.",
+      "names": {
+        "violet": "Violeta",
+        "blue": "Azul",
+        "sky": "Azul-céu",
+        "teal": "Verde-azulado",
+        "green": "Verde",
+        "amber": "Âmbar",
+        "orange": "Laranja",
+        "red": "Vermelho",
+        "pink": "Rosa",
+        "grey": "Cinzento"
+      },
+      "ofInstance": "Predefinição aqui",
+      "follow": "Voltar à predefinição aqui ({name})"
     },
     "zone": {
       "label": "Fuso horário",
@@ -17327,7 +18650,196 @@
       "sameAs": "Vad du har på en bred skärm ger ”{name}” på en telefon.",
       "follow": "Samma som på en bred skärm",
       "sphere": "Sfär",
-      "preview": "Livevy av vad den gör"
+      "preview": "Livevy av vad den gör",
+      "make": {
+        "title": "Gör din egen",
+        "titleChange": "Ändra din layout",
+        "about": "Välj var varje del ska vara, hur bred konversationen är, textens storlek, färgen… Du ser resultatet allteftersom.",
+        "yours": "Layouter som gjorts här",
+        "ownHint": "Du gjorde den här.",
+        "ofAdministrators": "Gjord av dina administratörer",
+        "change": "Ändra",
+        "copy": "Börja från den här",
+        "delete": "Ta bort",
+        "name": "Namn",
+        "namePlaceholder": "Kvällsläsning",
+        "groups": {
+          "places": "Var varje del ska vara",
+          "talk": "Konversationen",
+          "reading": "Läsning",
+          "look": "Färg och himmel"
+        },
+        "settings": {
+          "list": {
+            "label": "Dina förfrågningar",
+            "help": "Listan över det du har bett om."
+          },
+          "sphere": {
+            "label": "Sfär",
+            "help": "Den visar vad Bragnan gör och öppnar menyn."
+          },
+          "answer": {
+            "label": "Svar",
+            "help": "Bredvid konversationen har hela svaret en egen sida."
+          },
+          "box": {
+            "label": "Meddelanderuta",
+            "help": "Var den är innan du frågar något. Den flyttas ner så snart det finns en konversation."
+          },
+          "flow": {
+            "label": "Vad som visas på skärmen",
+            "help": "Ett svar i taget, eller varje fråga i ämnet efter varandra, som i en meddelandeapp."
+          },
+          "fit": {
+            "label": "Långa svar",
+            "help": "Ett långt svar rullar inuti sitt kort, eller visas helt och sidan rullar."
+          },
+          "steps": {
+            "label": "Steg",
+            "help": "Vad Bragnan gjorde för att svara, visat högst upp i svaret eller ihopfällt."
+          },
+          "greeting": {
+            "label": "Hälsning",
+            "help": "Meningen under sfären, innan du frågar något."
+          },
+          "swipe": {
+            "label": "Svep mellan svar",
+            "help": "På en telefon kan du svepa för att gå till en annan fråga i ämnet."
+          },
+          "width": {
+            "label": "Konversationens bredd",
+            "help": "Hur långa raderna du läser är."
+          },
+          "text": {
+            "label": "Textstorlek",
+            "help": "Texten i svaren."
+          },
+          "density": {
+            "label": "Mellanrum",
+            "help": "Utrymmet mellan raderna och mellan delarna av ett svar."
+          },
+          "sky": {
+            "label": "Himmel",
+            "help": "Runt sfären rör sig det som Bragnan vet långsamt, eller står stilla."
+          },
+          "colour": {
+            "label": "Färg",
+            "help": "Färgen du valde för hela appen, eller en för det här arrangemanget."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Bredvid sfären",
+            "left": "Kolumn till vänster",
+            "right": "Kolumn till höger",
+            "button": "Bakom en knapp"
+          },
+          "sphere": {
+            "above": "Ovanför",
+            "side": "På sidan",
+            "small": "Liten",
+            "none": "Ingen"
+          },
+          "answer": {
+            "here": "I konversationen",
+            "side": "Till höger"
+          },
+          "box": {
+            "bottom": "Längst ner",
+            "middle": "I mitten"
+          },
+          "flow": {
+            "one": "Ett svar",
+            "thread": "Hela ämnet"
+          },
+          "fit": {
+            "scrolls": "I sitt kort",
+            "whole": "Helt"
+          },
+          "steps": {
+            "folded": "Ihopfällda",
+            "open": "Visade"
+          },
+          "greeting": {
+            "shown": "Visad",
+            "hidden": "Dold"
+          },
+          "swipe": {
+            "no": "Nej",
+            "yes": "Ja"
+          },
+          "width": {
+            "usual": "Vanlig",
+            "narrow": "Smal",
+            "wide": "Bred",
+            "full": "Hela bredden"
+          },
+          "text": {
+            "usual": "Vanlig",
+            "small": "Liten",
+            "large": "Stor"
+          },
+          "density": {
+            "usual": "Vanlig",
+            "compact": "Tät",
+            "airy": "Luftig"
+          },
+          "sky": {
+            "live": "Rörlig",
+            "calm": "Stilla"
+          },
+          "colour": {
+            "mine": "Appens färg",
+            "own": "Egen"
+          }
+        },
+        "wholeInThread": "Med hela ämnet på skärmen visas svaren alltid i sin helhet.",
+        "moments": {
+          "label": "Vad exemplet visar",
+          "talk": "Med ett svar",
+          "rest": "I början"
+        },
+        "same": "Detta är samma som ”{name}”.",
+        "useIt": "Välj ”{name}”",
+        "unchanged": "Inget har ändrats ännu.",
+        "nameFirst": "Ge det ett namn först.",
+        "save": "Spara och använd det",
+        "saveInfo": "Det sparas med ditt konto, och din startskärm tar det direkt. Du kan ändra eller ta bort det senare.",
+        "sample": {
+          "firstAsked": "Vilket tåg till Lissabon på fredag?",
+          "firstAnswer": "08:12 är det snabbaste: 2 h 50, med ett bordssäte kvar.",
+          "lastAsked": "Planera tre dagar där",
+          "lastAnswer": "Här är tre dagar som lämnar tid att promenera. Fredag: gamla stan och dess utsiktsplatser, sedan middag vid floden.",
+          "lastAnswerMore": "Lördag: museerna på morgonen, stranden på eftermiddagen. Söndag: marknaden, och tåget 17:40.",
+          "listed1": "Fakturor för november",
+          "listed2": "Present till Sam",
+          "listed3": "Anteckningar från mötet",
+          "steps": "3 steg"
+        }
+      },
+      "sure": {
+        "title": "Radera ”{name}”?",
+        "what": "Denna ordning går förlorad. Om det är den som visas på din skärm går du tillbaka till instansens.",
+        "do": "Radera den"
+      }
+    },
+    "accent": {
+      "label": "Färg",
+      "about": "Knappar, länkar och sfären, i webbläsare, på din telefon och på din dator. Det som är klart, behöver omsorg eller har misslyckats behåller sina egna färger.",
+      "names": {
+        "violet": "Violett",
+        "blue": "Blå",
+        "sky": "Himmelsblå",
+        "teal": "Blågrön",
+        "green": "Grön",
+        "amber": "Bärnsten",
+        "orange": "Orange",
+        "red": "Röd",
+        "pink": "Rosa",
+        "grey": "Grå"
+      },
+      "ofInstance": "Standard här",
+      "follow": "Gå tillbaka till standarden här ({name})"
     },
     "zone": {
       "label": "Tidszon",
@@ -19694,7 +21206,196 @@
       "sameAs": "Det, du har på en bred skærm, giver “{name}” på en telefon.",
       "follow": "Samme som på en bred skærm",
       "sphere": "Sfære",
-      "preview": "Live-visning af hvad den gør"
+      "preview": "Live-visning af hvad den gør",
+      "make": {
+        "title": "Lav dit eget",
+        "titleChange": "Ændr dit arrangement",
+        "about": "Vælg, hvor hver del skal være, hvor bred samtalen er, tekstens størrelse, farven… Du ser, hvad det giver, mens du går frem.",
+        "yours": "Arrangementer lavet her",
+        "ownHint": "Du har lavet dette.",
+        "ofAdministrators": "Lavet af dine administratorer",
+        "change": "Ændr",
+        "copy": "Start fra dette",
+        "delete": "Slet",
+        "name": "Navn",
+        "namePlaceholder": "Aftenlæsning",
+        "groups": {
+          "places": "Hvor hver del skal være",
+          "talk": "Samtalen",
+          "reading": "Læsning",
+          "look": "Farve og himmel"
+        },
+        "settings": {
+          "list": {
+            "label": "Dine anmodninger",
+            "help": "Listen over det, du spurgte om."
+          },
+          "sphere": {
+            "label": "Kugle",
+            "help": "Den viser, hvad Bragnan laver, og åbner menuen."
+          },
+          "answer": {
+            "label": "Svar",
+            "help": "Ved siden af samtalen har hele svaret sin egen side."
+          },
+          "box": {
+            "label": "Beskedboks",
+            "help": "Hvor den er, før du spørger om noget. Den går ned, så snart der er en samtale."
+          },
+          "flow": {
+            "label": "Hvad der er på skærmen",
+            "help": "Ét svar ad gangen, eller hvert spørgsmål i emnet efter det andet, som i en beskedapp."
+          },
+          "fit": {
+            "label": "Lange svar",
+            "help": "Et langt svar ruller inde i sit kort, eller vises helt, og siden ruller."
+          },
+          "steps": {
+            "label": "Trin",
+            "help": "Hvad Bragnan gjorde for at svare, vist øverst i svaret eller foldet sammen."
+          },
+          "greeting": {
+            "label": "Hilsen",
+            "help": "Sætningen under kuglen, før du spørger om noget."
+          },
+          "swipe": {
+            "label": "Stryg mellem svar",
+            "help": "På en telefon kan du stryge for at gå til et andet spørgsmål i emnet."
+          },
+          "width": {
+            "label": "Bredden af samtalen",
+            "help": "Hvor lange de linjer, du læser, er."
+          },
+          "text": {
+            "label": "Tekststørrelse",
+            "help": "Teksten i svarene."
+          },
+          "density": {
+            "label": "Afstand",
+            "help": "Pladsen mellem linjerne og mellem delene af et svar."
+          },
+          "sky": {
+            "label": "Himmel",
+            "help": "Omkring kuglen bevæger det, Bragnan ved, sig langsomt eller står stille."
+          },
+          "colour": {
+            "label": "Farve",
+            "help": "Den farve, du valgte til hele appen, eller en til denne opsætning."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Ved siden af kuglen",
+            "left": "Kolonne til venstre",
+            "right": "Kolonne til højre",
+            "button": "Bag en knap"
+          },
+          "sphere": {
+            "above": "Ovenover",
+            "side": "På siden",
+            "small": "Lille",
+            "none": "Ingen"
+          },
+          "answer": {
+            "here": "I samtalen",
+            "side": "Til højre"
+          },
+          "box": {
+            "bottom": "Nederst",
+            "middle": "I midten"
+          },
+          "flow": {
+            "one": "Ét svar",
+            "thread": "Hele emnet"
+          },
+          "fit": {
+            "scrolls": "I sit kort",
+            "whole": "Hele"
+          },
+          "steps": {
+            "folded": "Foldet",
+            "open": "Vist"
+          },
+          "greeting": {
+            "shown": "Vist",
+            "hidden": "Skjult"
+          },
+          "swipe": {
+            "no": "Nej",
+            "yes": "Ja"
+          },
+          "width": {
+            "usual": "Sædvanlig",
+            "narrow": "Smal",
+            "wide": "Bred",
+            "full": "Hele bredden"
+          },
+          "text": {
+            "usual": "Sædvanlig",
+            "small": "Lille",
+            "large": "Stor"
+          },
+          "density": {
+            "usual": "Sædvanlig",
+            "compact": "Tæt",
+            "airy": "Luftig"
+          },
+          "sky": {
+            "live": "Bevæger sig",
+            "calm": "Stille"
+          },
+          "colour": {
+            "mine": "Appens",
+            "own": "Sin egen"
+          }
+        },
+        "wholeInThread": "Når hele emnet er på skærmen, vises svar altid i deres helhed.",
+        "moments": {
+          "label": "Hvad eksemplet viser",
+          "talk": "Med et svar",
+          "rest": "Ved starten"
+        },
+        "same": "Dette er det samme som “{name}”.",
+        "useIt": "Vælg “{name}”",
+        "unchanged": "Intet er ændret endnu.",
+        "nameFirst": "Giv det et navn først.",
+        "save": "Gem og brug det",
+        "saveInfo": "Det gemmes sammen med din konto, og din startskærm tager det straks i brug. Du kan ændre eller slette det senere.",
+        "sample": {
+          "firstAsked": "Hvilket tog til Lissabon på fredag?",
+          "firstAnswer": "08:12 er det hurtigste: 2 t 50, med en bordplads tilbage.",
+          "lastAsked": "Planlæg tre dage der",
+          "lastAnswer": "Her er tre dage, der giver tid til at gå. Fredag: den gamle by og dens udsigtspunkter, derefter middag ved floden.",
+          "lastAnswerMore": "Lørdag: museerne om morgenen, stranden om eftermiddagen. Søndag: markedet og toget kl. 17:40.",
+          "listed1": "Fakturaer for november",
+          "listed2": "Gave til Sam",
+          "listed3": "Noter fra mødet",
+          "steps": "3 trin"
+        }
+      },
+      "sure": {
+        "title": "Slet “{name}”?",
+        "what": "Denne opsætning går tabt. Hvis det er den på din skærm, vender du tilbage til den, der hører til instansen.",
+        "do": "Slet den"
+      }
+    },
+    "accent": {
+      "label": "Farve",
+      "about": "Knapper, links og kuglen, i browsere, på din telefon og på din computer. Det, der er gjort, har brug for pleje eller er mislykket, beholder sine egne farver.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Blå",
+        "sky": "Himmelblå",
+        "teal": "Teal",
+        "green": "Grøn",
+        "amber": "Ravgul",
+        "orange": "Orange",
+        "red": "Rød",
+        "pink": "Lyserød",
+        "grey": "Grå"
+      },
+      "ofInstance": "Standard her",
+      "follow": "Gå tilbage til standarden her ({name})"
     },
     "zone": {
       "label": "Tidszone",
@@ -22061,7 +23762,196 @@
       "sameAs": "Det du har på en bred skjerm gir «{name}» på en telefon.",
       "follow": "Samme som på en bred skjerm",
       "sphere": "Sfære",
-      "preview": "Live-visning av hva den gjør"
+      "preview": "Live-visning av hva den gjør",
+      "make": {
+        "title": "Lag ditt eget",
+        "titleChange": "Endre oppsettet ditt",
+        "about": "Velg hvor hver del skal være, hvor bred samtalen er, størrelsen på teksten, fargen … Du ser resultatet mens du holder på.",
+        "yours": "Oppsett laget her",
+        "ownHint": "Dette har du laget.",
+        "ofAdministrators": "Laget av administratorene dine",
+        "change": "Endre",
+        "copy": "Start fra dette",
+        "delete": "Slett",
+        "name": "Navn",
+        "namePlaceholder": "Kveldslesing",
+        "groups": {
+          "places": "Hvor hver del skal være",
+          "talk": "Samtalen",
+          "reading": "Lesing",
+          "look": "Farge og himmel"
+        },
+        "settings": {
+          "list": {
+            "label": "Forespørslene dine",
+            "help": "Listen over det du har spurt om."
+          },
+          "sphere": {
+            "label": "Sfære",
+            "help": "Den viser hva Bragnan holder på med, og åpner menyen."
+          },
+          "answer": {
+            "label": "Svar",
+            "help": "Ved siden av samtalen får hele svaret sin egen side."
+          },
+          "box": {
+            "label": "Meldingsboks",
+            "help": "Hvor den er før du spør om noe. Den går ned så snart det er en samtale."
+          },
+          "flow": {
+            "label": "Hva som vises på skjermen",
+            "help": "Ett svar om gangen, eller hvert spørsmål i emnet etter hverandre, som i en meldingsapp."
+          },
+          "fit": {
+            "label": "Lange svar",
+            "help": "Et langt svar ruller inne i kortet sitt, eller vises i sin helhet og siden ruller."
+          },
+          "steps": {
+            "label": "Trinn",
+            "help": "Hva Bragnan gjorde for å svare, vist øverst i svaret eller sammenfoldet."
+          },
+          "greeting": {
+            "label": "Hilsen",
+            "help": "Setningen under sfæren, før du spør om noe."
+          },
+          "swipe": {
+            "label": "Sveip mellom svar",
+            "help": "På en telefon kan du sveipe for å gå til et annet spørsmål i emnet."
+          },
+          "width": {
+            "label": "Bredden på samtalen",
+            "help": "Hvor lange linjene du leser er."
+          },
+          "text": {
+            "label": "Størrelsen på teksten",
+            "help": "Teksten i svarene."
+          },
+          "density": {
+            "label": "Avstand",
+            "help": "Plassen mellom linjene og mellom delene av et svar."
+          },
+          "sky": {
+            "label": "Himmel",
+            "help": "Rundt sfæren beveger det Bragnan vet seg sakte, eller står stille."
+          },
+          "colour": {
+            "label": "Farge",
+            "help": "Fargen du valgte for hele appen, eller en for dette oppsettet."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Ved siden av sfæren",
+            "left": "Kolonne til venstre",
+            "right": "Kolonne til høyre",
+            "button": "Bak en knapp"
+          },
+          "sphere": {
+            "above": "Over",
+            "side": "På siden",
+            "small": "Liten",
+            "none": "Ingen"
+          },
+          "answer": {
+            "here": "I samtalen",
+            "side": "Til høyre"
+          },
+          "box": {
+            "bottom": "Nederst",
+            "middle": "I midten"
+          },
+          "flow": {
+            "one": "Ett svar",
+            "thread": "Hele emnet"
+          },
+          "fit": {
+            "scrolls": "I kortet sitt",
+            "whole": "Hele"
+          },
+          "steps": {
+            "folded": "Sammenfoldet",
+            "open": "Vist"
+          },
+          "greeting": {
+            "shown": "Vist",
+            "hidden": "Skjult"
+          },
+          "swipe": {
+            "no": "Nei",
+            "yes": "Ja"
+          },
+          "width": {
+            "usual": "Vanlig",
+            "narrow": "Smal",
+            "wide": "Bred",
+            "full": "Hele bredden"
+          },
+          "text": {
+            "usual": "Vanlig",
+            "small": "Liten",
+            "large": "Stor"
+          },
+          "density": {
+            "usual": "Vanlig",
+            "compact": "Tett",
+            "airy": "Luftig"
+          },
+          "sky": {
+            "live": "I bevegelse",
+            "calm": "Stille"
+          },
+          "colour": {
+            "mine": "Den til appen",
+            "own": "Egen"
+          }
+        },
+        "wholeInThread": "Med hele emnet på skjermen vises svar alltid i sin helhet.",
+        "moments": {
+          "label": "Hva eksempelet viser",
+          "talk": "Med et svar",
+          "rest": "Ved starten"
+        },
+        "same": "Dette er det samme som «{name}».",
+        "useIt": "Velg «{name}»",
+        "unchanged": "Ingenting er endret ennå.",
+        "nameFirst": "Gi det et navn først.",
+        "save": "Lagre og bruk det",
+        "saveInfo": "Det lagres med kontoen din, og startskjermen tar det i bruk med en gang. Du kan endre eller slette det senere.",
+        "sample": {
+          "firstAsked": "Hvilket tog til Lisboa på fredag?",
+          "firstAnswer": "08:12 er det raskeste: 2 t 50, med et ledig bordsete.",
+          "lastAsked": "Planlegg tre dager der",
+          "lastAnswer": "Her er tre dager som gir tid til å gå. Fredag: gamlebyen og utsiktspunktene, deretter middag ved elven.",
+          "lastAnswerMore": "Lørdag: museene om morgenen, stranden om ettermiddagen. Søndag: markedet, og toget kl. 17:40.",
+          "listed1": "Fakturaer for november",
+          "listed2": "Gave til Sam",
+          "listed3": "Notater fra møtet",
+          "steps": "3 trinn"
+        }
+      },
+      "sure": {
+        "title": "Slette «{name}»?",
+        "what": "Dette oppsettet går tapt. Hvis det er det som er på skjermen din, går du tilbake til instansens oppsett.",
+        "do": "Slett det"
+      }
+    },
+    "accent": {
+      "label": "Farge",
+      "about": "Knapper, lenker og sfæren, i nettlesere, på telefonen og på datamaskinen. Det som er gjort, trenger tilsyn eller mislyktes, beholder sine egne farger.",
+      "names": {
+        "violet": "Fiolett",
+        "blue": "Blå",
+        "sky": "Himmelblå",
+        "teal": "Blågrønn",
+        "green": "Grønn",
+        "amber": "Ravgul",
+        "orange": "Oransje",
+        "red": "Rød",
+        "pink": "Rosa",
+        "grey": "Grå"
+      },
+      "ofInstance": "Standard her",
+      "follow": "Gå tilbake til standarden her ({name})"
     },
     "zone": {
       "label": "Tidssone",
@@ -24428,7 +26318,196 @@
       "sameAs": "Se, mitä sinulla on laajakuvalla, antaa ”{name}” puhelimella.",
       "follow": "Sama kuin laajakuvalla",
       "sphere": "Pallo",
-      "preview": "Live-näkymä siitä, mitä se tekee"
+      "preview": "Live-näkymä siitä, mitä se tekee",
+      "make": {
+        "title": "Tee omasi",
+        "titleChange": "Muuta asetteluasi",
+        "about": "Valitse, mihin kukin osa menee, kuinka leveä keskustelu on, tekstin koko, väri… Näet tuloksen sitä mukaa kuin teet.",
+        "yours": "Täällä tehdyt asettelut",
+        "ownHint": "Teit tämän itse.",
+        "ofAdministrators": "Ylläpitäjiesi tekemä",
+        "change": "Muuta",
+        "copy": "Aloita tästä",
+        "delete": "Poista",
+        "name": "Nimi",
+        "namePlaceholder": "Iltalukemista",
+        "groups": {
+          "places": "Mihin kukin osa menee",
+          "talk": "Keskustelu",
+          "reading": "Lukeminen",
+          "look": "Väri ja taivas"
+        },
+        "settings": {
+          "list": {
+            "label": "Pyyntösi",
+            "help": "Lista siitä, mitä pyysit."
+          },
+          "sphere": {
+            "label": "Pallo",
+            "help": "Se näyttää, mitä Bragnan tekee, ja avaa valikon."
+          },
+          "answer": {
+            "label": "Vastaus",
+            "help": "Keskustelun vieressä koko vastauksella on oma sivunsa."
+          },
+          "box": {
+            "label": "Viestikenttä",
+            "help": "Missä se on ennen kuin kysyt mitään. Se siirtyy alas heti, kun keskustelu alkaa."
+          },
+          "flow": {
+            "label": "Mitä näytöllä on",
+            "help": "Yksi vastaus kerrallaan tai kaikki aiheen kysymykset peräkkäin, kuten viestisovelluksessa."
+          },
+          "fit": {
+            "label": "Pitkät vastaukset",
+            "help": "Pitkä vastaus vierittyy kortin sisällä tai näkyy kokonaan ja sivu vierittyy."
+          },
+          "steps": {
+            "label": "Vaiheet",
+            "help": "Mitä Bragnan teki vastatakseen, näytetään vastauksen yläosassa tai taitettuna."
+          },
+          "greeting": {
+            "label": "Tervehdys",
+            "help": "Lause pallon alla ennen kuin kysyt mitään."
+          },
+          "swipe": {
+            "label": "Pyyhkäise vastausten välillä",
+            "help": "Puhelimessa pyyhkäise siirtyäksesi aiheen toiseen kysymykseen."
+          },
+          "width": {
+            "label": "Keskustelun leveys",
+            "help": "Kuinka pitkiä lukemasi rivit ovat."
+          },
+          "text": {
+            "label": "Tekstin koko",
+            "help": "Vastausten teksti."
+          },
+          "density": {
+            "label": "Välistys",
+            "help": "Tila rivien ja vastauksen osien välillä."
+          },
+          "sky": {
+            "label": "Taivas",
+            "help": "Pallon ympärillä se, mitä Bragnan tietää, liikkuu hitaasti tai pysyy paikallaan."
+          },
+          "colour": {
+            "label": "Väri",
+            "help": "Koko sovellukselle valitsemasi väri tai tälle asettelulle oma väri."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Pallon vieressä",
+            "left": "Sarake vasemmalla",
+            "right": "Sarake oikealla",
+            "button": "Painikkeen takana"
+          },
+          "sphere": {
+            "above": "Yläpuolella",
+            "side": "Sivulla",
+            "small": "Pieni",
+            "none": "Ei mitään"
+          },
+          "answer": {
+            "here": "Keskustelussa",
+            "side": "Oikealla"
+          },
+          "box": {
+            "bottom": "Alhaalla",
+            "middle": "Keskellä"
+          },
+          "flow": {
+            "one": "Yksi vastaus",
+            "thread": "Koko aihe"
+          },
+          "fit": {
+            "scrolls": "Kortissaan",
+            "whole": "Kokonaan"
+          },
+          "steps": {
+            "folded": "Taitettu",
+            "open": "Näytetty"
+          },
+          "greeting": {
+            "shown": "Näytetty",
+            "hidden": "Piilotettu"
+          },
+          "swipe": {
+            "no": "Ei",
+            "yes": "Kyllä"
+          },
+          "width": {
+            "usual": "Tavallinen",
+            "narrow": "Kapea",
+            "wide": "Leveä",
+            "full": "Koko leveys"
+          },
+          "text": {
+            "usual": "Tavallinen",
+            "small": "Pieni",
+            "large": "Suuri"
+          },
+          "density": {
+            "usual": "Tavallinen",
+            "compact": "Tiivis",
+            "airy": "Väljä"
+          },
+          "sky": {
+            "live": "Liikkuva",
+            "calm": "Liikkumaton"
+          },
+          "colour": {
+            "mine": "Sovelluksen väri",
+            "own": "Oma väri"
+          }
+        },
+        "wholeInThread": "Kun koko aihe on näytöllä, vastaukset näytetään aina kokonaisina.",
+        "moments": {
+          "label": "Mitä esimerkki näyttää",
+          "talk": "Vastauksen kanssa",
+          "rest": "Alussa"
+        },
+        "same": "Tämä on sama kuin ”{name}”.",
+        "useIt": "Valitse ”{name}”",
+        "unchanged": "Mitään ei ole vielä muutettu.",
+        "nameFirst": "Anna sille ensin nimi.",
+        "save": "Tallenna ja käytä sitä",
+        "saveInfo": "Se tallennetaan tilillesi, ja aloitusnäyttösi ottaa sen heti käyttöön. Voit muuttaa tai poistaa sen myöhemmin.",
+        "sample": {
+          "firstAsked": "Mikä juna Lissaboniin perjantaina?",
+          "firstAnswer": "08:12 on nopein: 2 h 50, ja pöytäpaikka on vielä vapaana.",
+          "lastAsked": "Suunnittele kolme päivää siellä",
+          "lastAnswer": "Tässä on kolme päivää, joissa jää aikaa kävelyyn. Perjantai: vanha kaupunki ja sen näköalapaikat, sitten illallinen joen rannalla.",
+          "lastAnswerMore": "Lauantai: museot aamulla, ranta iltapäivällä. Sunnuntai: tori ja juna klo 17:40.",
+          "listed1": "Marraskuun laskut",
+          "listed2": "Lahja Samille",
+          "listed3": "Kokouksen muistiinpanot",
+          "steps": "3 vaihetta"
+        }
+      },
+      "sure": {
+        "title": "Poistetaanko ”{name}”?",
+        "what": "Tämä asettelu menetetään. Jos se on näytölläsi, palaat instanssin asetteluun.",
+        "do": "Poista se"
+      }
+    },
+    "accent": {
+      "label": "Väri",
+      "about": "Painikkeet, linkit ja pallo selaimissa, puhelimessa ja tietokoneessa. Valmis, huomiota vaativa ja epäonnistunut säilyttävät omat värinsä.",
+      "names": {
+        "violet": "Violetti",
+        "blue": "Sininen",
+        "sky": "Taivaansininen",
+        "teal": "Sinivihreä",
+        "green": "Vihreä",
+        "amber": "Meripihka",
+        "orange": "Oranssi",
+        "red": "Punainen",
+        "pink": "Vaaleanpunainen",
+        "grey": "Harmaa"
+      },
+      "ofInstance": "Tämän paikan oletus",
+      "follow": "Palaa tämän paikan oletukseen ({name})"
     },
     "zone": {
       "label": "Aikavyöhyke",
@@ -26795,7 +28874,196 @@
       "sameAs": "在宽屏上的设置，在手机上会显示为“{name}”。",
       "follow": "与宽屏相同",
       "sphere": "球体",
-      "preview": "实时操作预览"
+      "preview": "实时操作预览",
+      "make": {
+        "title": "自定义",
+        "titleChange": "更改你的布局",
+        "about": "选择每个部分的位置、对话的宽度、文字大小、颜色……操作时即可看到效果。",
+        "yours": "此处创建的布局",
+        "ownHint": "这是你创建的。",
+        "ofAdministrators": "由管理员创建",
+        "change": "更改",
+        "copy": "以此为基础创建",
+        "delete": "删除",
+        "name": "名称",
+        "namePlaceholder": "晚间阅读",
+        "groups": {
+          "places": "各部分的位置",
+          "talk": "对话",
+          "reading": "阅读",
+          "look": "颜色与天空"
+        },
+        "settings": {
+          "list": {
+            "label": "你的请求",
+            "help": "你所提出请求的列表。"
+          },
+          "sphere": {
+            "label": "球体",
+            "help": "显示 Bragnan 正在做什么，并打开菜单。"
+          },
+          "answer": {
+            "label": "回答",
+            "help": "在对话旁边，完整回答有自己的一侧。"
+          },
+          "box": {
+            "label": "消息框",
+            "help": "在你提问之前它所在的位置。一旦有对话，它就会下移。"
+          },
+          "flow": {
+            "label": "屏幕上显示的内容",
+            "help": "一次显示一个回答，或像即时通讯应用那样依次显示该主题的每个问题。"
+          },
+          "fit": {
+            "label": "长回答",
+            "help": "长回答在卡片内滚动，或完整显示并让页面滚动。"
+          },
+          "steps": {
+            "label": "步骤",
+            "help": "Bragnan 为回答所做的操作，显示在回答顶部或折叠起来。"
+          },
+          "greeting": {
+            "label": "问候语",
+            "help": "球体下方的句子，在你提问之前显示。"
+          },
+          "swipe": {
+            "label": "在答案之间滑动",
+            "help": "在手机上，滑动以转到该主题的另一个问题。"
+          },
+          "width": {
+            "label": "对话宽度",
+            "help": "你阅读的每行文字的长度。"
+          },
+          "text": {
+            "label": "文字大小",
+            "help": "答案的文字。"
+          },
+          "density": {
+            "label": "间距",
+            "help": "行与行之间以及答案各部分之间的空间。"
+          },
+          "sky": {
+            "label": "天空",
+            "help": "球体周围，Bragnan 所知的内容缓慢移动或保持静止。"
+          },
+          "colour": {
+            "label": "颜色",
+            "help": "您为整个应用选择的颜色，或为此布局单独选择的颜色。"
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "球体旁边",
+            "left": "左侧栏",
+            "right": "右侧栏",
+            "button": "按钮后面"
+          },
+          "sphere": {
+            "above": "上方",
+            "side": "侧面",
+            "small": "小",
+            "none": "无"
+          },
+          "answer": {
+            "here": "在对话中",
+            "side": "在右侧"
+          },
+          "box": {
+            "bottom": "在底部",
+            "middle": "在中间"
+          },
+          "flow": {
+            "one": "单个答案",
+            "thread": "整个主题"
+          },
+          "fit": {
+            "scrolls": "在卡片内",
+            "whole": "完整"
+          },
+          "steps": {
+            "folded": "折叠",
+            "open": "显示"
+          },
+          "greeting": {
+            "shown": "显示",
+            "hidden": "隐藏"
+          },
+          "swipe": {
+            "no": "否",
+            "yes": "是"
+          },
+          "width": {
+            "usual": "常规",
+            "narrow": "窄",
+            "wide": "宽",
+            "full": "全宽"
+          },
+          "text": {
+            "usual": "常规",
+            "small": "小",
+            "large": "大"
+          },
+          "density": {
+            "usual": "常规",
+            "compact": "紧凑",
+            "airy": "宽松"
+          },
+          "sky": {
+            "live": "动态",
+            "calm": "静止"
+          },
+          "colour": {
+            "mine": "应用的颜色",
+            "own": "其自身颜色"
+          }
+        },
+        "wholeInThread": "当整个主题显示在屏幕上时，答案始终完整显示。",
+        "moments": {
+          "label": "示例显示的内容",
+          "talk": "有回答时",
+          "rest": "在开头"
+        },
+        "same": "这与“{name}”相同。",
+        "useIt": "选择“{name}”",
+        "unchanged": "尚未更改任何内容。",
+        "nameFirst": "请先为其命名。",
+        "save": "保存并使用",
+        "saveInfo": "它会保存在你的账户中，主屏幕会立即采用。你之后可以更改或删除它。",
+        "sample": {
+          "firstAsked": "周五去里斯本坐哪趟火车？",
+          "firstAnswer": "08:12 那趟最快：2 小时 50 分，还剩一个带桌子的座位。",
+          "lastAsked": "规划在那里的三天行程",
+          "lastAnswer": "以下是留出步行时间的三天行程。周五：老城区及其观景点，然后在河边吃晚餐。",
+          "lastAnswerMore": "周六：上午参观博物馆，下午去海滩。周日：逛市场，然后乘 17:40 的火车。",
+          "listed1": "十一月的发票",
+          "listed2": "给 Sam 的礼物",
+          "listed3": "会议笔记",
+          "steps": "3 个步骤"
+        }
+      },
+      "sure": {
+        "title": "删除“{name}”？",
+        "what": "此布局将丢失。如果它是您屏幕上的布局，您将回到实例的布局。",
+        "do": "删除"
+      }
+    },
+    "accent": {
+      "label": "颜色",
+      "about": "按钮、链接和球体，在浏览器、手机和电脑上。已完成、需注意或失败的内容保留各自的颜色。",
+      "names": {
+        "violet": "紫罗兰色",
+        "blue": "蓝色",
+        "sky": "天蓝色",
+        "teal": "青绿色",
+        "green": "绿色",
+        "amber": "琥珀色",
+        "orange": "橙色",
+        "red": "红色",
+        "pink": "粉色",
+        "grey": "灰色"
+      },
+      "ofInstance": "此处默认",
+      "follow": "恢复为此处的默认颜色（{name}）"
     },
     "zone": {
       "label": "时区",
@@ -29162,7 +31430,196 @@
       "sameAs": "ワイド画面での設定は、スマートフォンでは「{name}」になります。",
       "follow": "ワイド画面と同じ",
       "sphere": "スフィア",
-      "preview": "動作のライブ表示"
+      "preview": "動作のライブ表示",
+      "make": {
+        "title": "自分で作る",
+        "titleChange": "配置を変更する",
+        "about": "各部分の配置、会話の幅、文字の大きさ、色などを選べます。変更するとすぐに結果が表示されます。",
+        "yours": "ここで作った配置",
+        "ownHint": "あなたが作ったものです。",
+        "ofAdministrators": "管理者が作成",
+        "change": "変更",
+        "copy": "これを元に作る",
+        "delete": "削除",
+        "name": "名前",
+        "namePlaceholder": "夜の読書",
+        "groups": {
+          "places": "各部分の配置",
+          "talk": "会話",
+          "reading": "読書",
+          "look": "色と空"
+        },
+        "settings": {
+          "list": {
+            "label": "リクエスト",
+            "help": "あなたが尋ねたことの一覧です。"
+          },
+          "sphere": {
+            "label": "球体",
+            "help": "Bragnanが何をしているかを表示し、メニューを開きます。"
+          },
+          "answer": {
+            "label": "回答",
+            "help": "会話の横に、回答全体が独自のサイドを持ちます。"
+          },
+          "box": {
+            "label": "メッセージボックス",
+            "help": "何か尋ねる前の位置です。会話が始まるとすぐに下がります。"
+          },
+          "flow": {
+            "label": "画面に表示するもの",
+            "help": "回答を1つずつ表示するか、メッセージアプリのようにトピックの質問をすべて順番に表示します。"
+          },
+          "fit": {
+            "label": "長い回答",
+            "help": "長い回答はカード内でスクロールするか、全体を表示してページをスクロールします。"
+          },
+          "steps": {
+            "label": "ステップ",
+            "help": "Bragnanが回答のために行ったことを、回答の上部に表示するか折りたたみます。"
+          },
+          "greeting": {
+            "label": "挨拶",
+            "help": "何か尋ねる前に、球体の下に表示される文です。"
+          },
+          "swipe": {
+            "label": "回答間をスワイプ",
+            "help": "スマートフォンでは、スワイプしてトピックの別の質問に移動します。"
+          },
+          "width": {
+            "label": "会話の幅",
+            "help": "読む行の長さです。"
+          },
+          "text": {
+            "label": "テキストのサイズ",
+            "help": "回答のテキスト。"
+          },
+          "density": {
+            "label": "間隔",
+            "help": "行間と回答の各部分の間の余白。"
+          },
+          "sky": {
+            "label": "空",
+            "help": "球体の周りで、Bragnanが知っていることは、ゆっくり動くか、静止するかのどちらかです。"
+          },
+          "colour": {
+            "label": "色",
+            "help": "アプリ全体で選んだ色、またはこの配置専用の色。"
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "球体の横",
+            "left": "左の列",
+            "right": "右の列",
+            "button": "ボタンの背後"
+          },
+          "sphere": {
+            "above": "上",
+            "side": "横",
+            "small": "小",
+            "none": "なし"
+          },
+          "answer": {
+            "here": "会話内",
+            "side": "右側"
+          },
+          "box": {
+            "bottom": "下部",
+            "middle": "中央"
+          },
+          "flow": {
+            "one": "1つの回答",
+            "thread": "トピック全体"
+          },
+          "fit": {
+            "scrolls": "カード内",
+            "whole": "全体"
+          },
+          "steps": {
+            "folded": "折りたたみ",
+            "open": "表示"
+          },
+          "greeting": {
+            "shown": "表示",
+            "hidden": "非表示"
+          },
+          "swipe": {
+            "no": "いいえ",
+            "yes": "はい"
+          },
+          "width": {
+            "usual": "標準",
+            "narrow": "狭い",
+            "wide": "広い",
+            "full": "全幅"
+          },
+          "text": {
+            "usual": "標準",
+            "small": "小",
+            "large": "大"
+          },
+          "density": {
+            "usual": "標準",
+            "compact": "詰め",
+            "airy": "ゆったり"
+          },
+          "sky": {
+            "live": "動く",
+            "calm": "静止"
+          },
+          "colour": {
+            "mine": "アプリの色",
+            "own": "独自の色"
+          }
+        },
+        "wholeInThread": "トピック全体を画面に表示している場合、回答は常に全体が表示されます。",
+        "moments": {
+          "label": "例が示すもの",
+          "talk": "回答付き",
+          "rest": "開始時"
+        },
+        "same": "これは「{name}」と同じです。",
+        "useIt": "「{name}」を選ぶ",
+        "unchanged": "まだ何も変更されていません。",
+        "nameFirst": "まず名前を付けてください。",
+        "save": "保存して使用",
+        "saveInfo": "アカウントに保存され、ホーム画面にすぐ反映されます。後で変更または削除できます。",
+        "sample": {
+          "firstAsked": "金曜日のリスボン行きの電車はどれですか？",
+          "firstAnswer": "08:12が最速です：2時間50分、テーブル席が残っています。",
+          "lastAsked": "そこで3日間の予定を立ててください。",
+          "lastAnswer": "散歩の時間を残した3日間です。金曜日：旧市街と展望台、その後川辺で夕食。",
+          "lastAnswerMore": "土曜日：午前は美術館、午後はビーチ。日曜日：市場、そして17:40の電車。",
+          "listed1": "11月の請求書",
+          "listed2": "サムへのプレゼント",
+          "listed3": "会議のメモ",
+          "steps": "3ステップ"
+        }
+      },
+      "sure": {
+        "title": "「{name}」を削除しますか？",
+        "what": "この配置は失われます。画面に表示中の配置である場合は、インスタンスの配置に戻ります。",
+        "do": "削除する"
+      }
+    },
+    "accent": {
+      "label": "色",
+      "about": "ボタン、リンク、球体の色。ブラウザ、スマートフォン、パソコンで共通です。完了したこと、注意が必要なこと、失敗したことはそれぞれ独自の色を保ちます。",
+      "names": {
+        "violet": "バイオレット",
+        "blue": "ブルー",
+        "sky": "スカイブルー",
+        "teal": "ティール",
+        "green": "グリーン",
+        "amber": "アンバー",
+        "orange": "オレンジ",
+        "red": "レッド",
+        "pink": "ピンク",
+        "grey": "グレー"
+      },
+      "ofInstance": "ここのデフォルト",
+      "follow": "ここのデフォルトに戻す（{name}）"
     },
     "zone": {
       "label": "タイムゾーン",
@@ -31529,7 +33986,196 @@
       "sameAs": "와이드 스크린에서 설정한 내용이 휴대폰에서는 “{name}”으로 표시됩니다.",
       "follow": "와이드 스크린과 동일",
       "sphere": "구체",
-      "preview": "수행 중인 작업의 실시간 보기"
+      "preview": "수행 중인 작업의 실시간 보기",
+      "make": {
+        "title": "나만의 구성 만들기",
+        "titleChange": "배치 변경",
+        "about": "각 부분이 어디에 위치할지, 대화의 너비, 텍스트 크기, 색상 등을 선택하세요. 진행하면서 결과를 바로 볼 수 있습니다.",
+        "yours": "여기서 만든 구성",
+        "ownHint": "당신이 만든 구성입니다.",
+        "ofAdministrators": "관리자가 만든 구성",
+        "change": "변경",
+        "copy": "이 구성에서 시작",
+        "delete": "삭제",
+        "name": "이름",
+        "namePlaceholder": "저녁 독서",
+        "groups": {
+          "places": "각 부분의 위치",
+          "talk": "대화",
+          "reading": "읽기",
+          "look": "색상 및 하늘"
+        },
+        "settings": {
+          "list": {
+            "label": "요청 목록",
+            "help": "요청한 내용의 목록입니다."
+          },
+          "sphere": {
+            "label": "구체",
+            "help": "Bragnan이 무엇을 하고 있는지 보여주고 메뉴를 엽니다."
+          },
+          "answer": {
+            "label": "답변",
+            "help": "대화 옆에 전체 답변이 별도의 공간을 가집니다."
+          },
+          "box": {
+            "label": "메시지 상자",
+            "help": "무엇이든 묻기 전에 위치하는 곳입니다. 대화가 시작되면 아래로 내려갑니다."
+          },
+          "flow": {
+            "label": "화면에 표시되는 내용",
+            "help": "한 번에 하나의 답변, 또는 메시징 앱처럼 주제의 모든 질문을 차례로 표시합니다."
+          },
+          "fit": {
+            "label": "긴 답변",
+            "help": "긴 답변이 카드 안에서 스크롤되거나, 전체가 표시되고 페이지가 스크롤됩니다."
+          },
+          "steps": {
+            "label": "단계",
+            "help": "Bragnan이 답변하기 위해 수행한 작업을 답변 상단에 표시하거나 접어서 표시합니다."
+          },
+          "greeting": {
+            "label": "인사말",
+            "help": "무엇이든 묻기 전에 구체 아래에 표시되는 문장입니다."
+          },
+          "swipe": {
+            "label": "답변 간 스와이프",
+            "help": "휴대폰에서는 스와이프하여 주제의 다른 질문으로 이동합니다."
+          },
+          "width": {
+            "label": "대화의 너비",
+            "help": "읽는 줄의 길이입니다."
+          },
+          "text": {
+            "label": "텍스트 크기",
+            "help": "답변의 텍스트입니다."
+          },
+          "density": {
+            "label": "간격",
+            "help": "줄 사이와 답변의 각 부분 사이의 여백입니다."
+          },
+          "sky": {
+            "label": "하늘",
+            "help": "구체 주변에서 Bragnan이 아는 것이 천천히 움직이거나 멈춰 있습니다."
+          },
+          "colour": {
+            "label": "색상",
+            "help": "전체 앱에 대해 선택한 색상 또는 이 배치에 사용할 색상입니다."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "구체 옆",
+            "left": "왼쪽 열",
+            "right": "오른쪽 열",
+            "button": "버튼 뒤"
+          },
+          "sphere": {
+            "above": "위",
+            "side": "옆",
+            "small": "작게",
+            "none": "없음"
+          },
+          "answer": {
+            "here": "대화 안",
+            "side": "오른쪽"
+          },
+          "box": {
+            "bottom": "하단",
+            "middle": "중간"
+          },
+          "flow": {
+            "one": "답변 하나",
+            "thread": "전체 주제"
+          },
+          "fit": {
+            "scrolls": "카드 안에서",
+            "whole": "전체"
+          },
+          "steps": {
+            "folded": "접힘",
+            "open": "표시됨"
+          },
+          "greeting": {
+            "shown": "표시됨",
+            "hidden": "숨김"
+          },
+          "swipe": {
+            "no": "아니요",
+            "yes": "예"
+          },
+          "width": {
+            "usual": "기본",
+            "narrow": "좁게",
+            "wide": "넓게",
+            "full": "전체 너비"
+          },
+          "text": {
+            "usual": "기본",
+            "small": "작게",
+            "large": "크게"
+          },
+          "density": {
+            "usual": "기본",
+            "compact": "촘촘하게",
+            "airy": "여유롭게"
+          },
+          "sky": {
+            "live": "움직임",
+            "calm": "정지"
+          },
+          "colour": {
+            "mine": "앱의 색상",
+            "own": "자체 색상"
+          }
+        },
+        "wholeInThread": "전체 주제가 화면에 표시되면 답변은 항상 전체로 표시됩니다.",
+        "moments": {
+          "label": "예시가 보여주는 것",
+          "talk": "답변과 함께",
+          "rest": "시작 부분에"
+        },
+        "same": "“{name}”과(와) 동일합니다.",
+        "useIt": "“{name}”을(를) 선택하세요",
+        "unchanged": "아직 변경된 것이 없습니다.",
+        "nameFirst": "먼저 이름을 지정하세요.",
+        "save": "저장하고 사용하세요",
+        "saveInfo": "계정에 보관되며 홈 화면에 즉시 적용됩니다. 나중에 변경하거나 삭제할 수 있습니다.",
+        "sample": {
+          "firstAsked": "금요일 리스본행 기차는 어느 것인가요?",
+          "firstAnswer": "08:12가 가장 빠릅니다: 2시간 50분, 테이블 좌석이 남아 있습니다.",
+          "lastAsked": "그곳에서 3일 일정을 짜 주세요",
+          "lastAnswer": "걸을 시간을 남겨 두는 3일 일정입니다. 금요일: 구시가지와 전망대, 그다음 강가에서 저녁 식사.",
+          "lastAnswerMore": "토요일: 오전에는 박물관, 오후에는 해변. 일요일: 시장, 그리고 17:40 기차.",
+          "listed1": "11월 인보이스",
+          "listed2": "샘을 위한 선물",
+          "listed3": "회의 메모",
+          "steps": "3단계"
+        }
+      },
+      "sure": {
+        "title": "“{name}”을(를) 삭제할까요?",
+        "what": "이 배치는 사라집니다. 화면에 표시된 배치라면 인스턴스의 배치로 돌아갑니다.",
+        "do": "삭제"
+      }
+    },
+    "accent": {
+      "label": "색상",
+      "about": "브라우저, 휴대폰, 컴퓨터에서의 버튼, 링크 및 구체. 완료된 것, 주의가 필요한 것, 실패한 것은 각자의 색상을 유지합니다.",
+      "names": {
+        "violet": "보라색",
+        "blue": "파란색",
+        "sky": "하늘색",
+        "teal": "청록색",
+        "green": "초록색",
+        "amber": "호박색",
+        "orange": "주황색",
+        "red": "빨간색",
+        "pink": "분홍색",
+        "grey": "회색"
+      },
+      "ofInstance": "여기의 기본값",
+      "follow": "여기의 기본값으로 돌아가기 ({name})"
     },
     "zone": {
       "label": "시간대",
@@ -33896,7 +36542,196 @@
       "sameAs": "ما لديك على شاشة عريضة يعطي “{name}” على الهاتف.",
       "follow": "نفس ما على الشاشة العريضة",
       "sphere": "الكرة",
-      "preview": "عرض مباشر لما يفعله"
+      "preview": "عرض مباشر لما يفعله",
+      "make": {
+        "title": "اصنع ترتيبك الخاص",
+        "titleChange": "غيّر ترتيبك",
+        "about": "اختر مكان كل جزء، وعرض المحادثة، وحجم النص، واللون… سترى النتيجة أثناء التعديل.",
+        "yours": "الترتيبات المصنوعة هنا",
+        "ownHint": "أنت صنعت هذا الترتيب.",
+        "ofAdministrators": "من إعداد المسؤولين لديك",
+        "change": "تغيير",
+        "copy": "البدء من هذا",
+        "delete": "حذف",
+        "name": "الاسم",
+        "namePlaceholder": "قراءة مسائية",
+        "groups": {
+          "places": "مكان كل جزء",
+          "talk": "المحادثة",
+          "reading": "القراءة",
+          "look": "اللون والسماء"
+        },
+        "settings": {
+          "list": {
+            "label": "طلباتك",
+            "help": "قائمة بما طلبته."
+          },
+          "sphere": {
+            "label": "الكرة",
+            "help": "تُظهر ما يفعله Bragnan، وتفتح القائمة."
+          },
+          "answer": {
+            "label": "الإجابة",
+            "help": "بجانب المحادثة، للإجابة الكاملة جانب خاص بها."
+          },
+          "box": {
+            "label": "مربع الرسالة",
+            "help": "مكانه قبل أن تسأل أي شيء. ينزل بمجرد أن تبدأ محادثة."
+          },
+          "flow": {
+            "label": "ما يظهر على الشاشة",
+            "help": "إجابة واحدة في كل مرة، أو كل أسئلة الموضوع واحدة تلو الأخرى، كما في تطبيقات المراسلة."
+          },
+          "fit": {
+            "label": "الإجابات الطويلة",
+            "help": "الإجابة الطويلة تُمرَّر داخل بطاقتها، أو تظهر كاملة وتُمرَّر الصفحة."
+          },
+          "steps": {
+            "label": "الخطوات",
+            "help": "ما فعله Bragnan للإجابة، يظهر في أعلى الإجابة أو مطويًا."
+          },
+          "greeting": {
+            "label": "التحية",
+            "help": "الجملة تحت الكرة، قبل أن تسأل أي شيء."
+          },
+          "swipe": {
+            "label": "التمرير بين الإجابات",
+            "help": "على الهاتف، اسحب للانتقال إلى سؤال آخر من الموضوع."
+          },
+          "width": {
+            "label": "عرض المحادثة",
+            "help": "طول الأسطر التي تقرأها."
+          },
+          "text": {
+            "label": "حجم النص",
+            "help": "نص الإجابات."
+          },
+          "density": {
+            "label": "التباعد",
+            "help": "المساحة بين الأسطر وبين أجزاء الإجابة."
+          },
+          "sky": {
+            "label": "السماء",
+            "help": "حول الكرة، ما يعرفه Bragnan يتحرك ببطء، أو يبقى ساكناً."
+          },
+          "colour": {
+            "label": "اللون",
+            "help": "اللون الذي اخترته للتطبيق بأكمله، أو لون خاص بهذا الترتيب."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "بجانب الكرة",
+            "left": "عمود على اليسار",
+            "right": "عمود على اليمين",
+            "button": "خلف زر"
+          },
+          "sphere": {
+            "above": "فوق",
+            "side": "على الجانب",
+            "small": "صغير",
+            "none": "لا شيء"
+          },
+          "answer": {
+            "here": "في المحادثة",
+            "side": "على اليمين"
+          },
+          "box": {
+            "bottom": "في الأسفل",
+            "middle": "في الوسط"
+          },
+          "flow": {
+            "one": "إجابة واحدة",
+            "thread": "الموضوع كاملاً"
+          },
+          "fit": {
+            "scrolls": "في بطاقته",
+            "whole": "كامل"
+          },
+          "steps": {
+            "folded": "مطوي",
+            "open": "معروض"
+          },
+          "greeting": {
+            "shown": "معروض",
+            "hidden": "مخفي"
+          },
+          "swipe": {
+            "no": "لا",
+            "yes": "نعم"
+          },
+          "width": {
+            "usual": "معتاد",
+            "narrow": "ضيق",
+            "wide": "واسع",
+            "full": "العرض الكامل"
+          },
+          "text": {
+            "usual": "معتاد",
+            "small": "صغير",
+            "large": "كبير"
+          },
+          "density": {
+            "usual": "معتاد",
+            "compact": "ضيق",
+            "airy": "فسيح"
+          },
+          "sky": {
+            "live": "متحرك",
+            "calm": "ساكن"
+          },
+          "colour": {
+            "mine": "لون التطبيق",
+            "own": "لونه الخاص"
+          }
+        },
+        "wholeInThread": "عندما يكون الموضوع كاملاً على الشاشة، تظهر الإجابات كاملة دائماً.",
+        "moments": {
+          "label": "ما يعرضه المثال",
+          "talk": "مع إجابة",
+          "rest": "في البداية"
+        },
+        "same": "هذا هو نفسه “{name}”.",
+        "useIt": "اختيار “{name}”",
+        "unchanged": "لم يتغير شيء بعد.",
+        "nameFirst": "أعطه اسمًا أولًا.",
+        "save": "حفظه واستخدامه",
+        "saveInfo": "يُحفظ مع حسابك، وتأخذه شاشتك الرئيسية فورًا. يمكنك تغييره أو حذفه لاحقًا.",
+        "sample": {
+          "firstAsked": "أي قطار إلى لشبونة يوم الجمعة؟",
+          "firstAnswer": "قطار 08:12 هو الأسرع: 2 س 50، مع مقعد بجانب طاولة متبقٍ.",
+          "lastAsked": "خطط لثلاثة أيام هناك",
+          "lastAnswer": "إليك ثلاثة أيام تترك وقتًا للمشي. الجمعة: البلدة القديمة ونقاط المشاهدة فيها، ثم العشاء بجانب النهر.",
+          "lastAnswerMore": "السبت: المتاحف صباحًا، والشاطئ بعد الظهر. الأحد: السوق، والقطار في 17:40.",
+          "listed1": "فواتير نوفمبر",
+          "listed2": "هدية لسام",
+          "listed3": "ملاحظات الاجتماع",
+          "steps": "3 خطوات"
+        }
+      },
+      "sure": {
+        "title": "حذف “{name}”؟",
+        "what": "يُفقد هذا الترتيب. إذا كان هو المعروض على شاشتك، فستعود إلى ترتيب النسخة.",
+        "do": "حذفه"
+      }
+    },
+    "accent": {
+      "label": "اللون",
+      "about": "الأزرار والروابط والكرة، في المتصفحات وعلى هاتفك وعلى حاسوبك. ما تم إنجازه أو يحتاج إلى عناية أو فشل يحتفظ بألوانه الخاصة.",
+      "names": {
+        "violet": "بنفسجي",
+        "blue": "أزرق",
+        "sky": "أزرق سماوي",
+        "teal": "أزرق مخضر",
+        "green": "أخضر",
+        "amber": "كهرماني",
+        "orange": "برتقالي",
+        "red": "أحمر",
+        "pink": "وردي",
+        "grey": "رمادي"
+      },
+      "ofInstance": "الافتراضي هنا",
+      "follow": "العودة إلى الافتراضي هنا ({name})"
     },
     "zone": {
       "label": "المنطقة الزمنية",
@@ -36263,7 +39098,196 @@
       "sameAs": "चौड़ी स्क्रीन पर जो आपके पास है, वह फ़ोन पर “{name}” देता है।",
       "follow": "चौड़ी स्क्रीन के समान",
       "sphere": "गोला",
-      "preview": "यह क्या करता है इसका लाइव दृश्य"
+      "preview": "यह क्या करता है इसका लाइव दृश्य",
+      "make": {
+        "title": "अपना खुद का बनाएँ",
+        "titleChange": "अपनी व्यवस्था बदलें",
+        "about": "चुनें कि हर हिस्सा कहाँ जाए, बातचीत कितनी चौड़ी हो, टेक्स्ट का आकार, रंग… जैसे-जैसे आप आगे बढ़ते हैं, आप देखते जाते हैं कि इसका क्या परिणाम होता है।",
+        "yours": "यहाँ बनाई गई व्यवस्थाएँ",
+        "ownHint": "यह आपने बनाई है।",
+        "ofAdministrators": "आपके प्रशासकों द्वारा बनाई गई",
+        "change": "बदलें",
+        "copy": "इसी से शुरू करें",
+        "delete": "हटाएँ",
+        "name": "नाम",
+        "namePlaceholder": "शाम का पठन",
+        "groups": {
+          "places": "हर हिस्सा कहाँ जाए",
+          "talk": "बातचीत",
+          "reading": "पठन",
+          "look": "रंग और आकाश"
+        },
+        "settings": {
+          "list": {
+            "label": "आपके अनुरोध",
+            "help": "आपने जो अनुरोध किए, उनकी सूची।"
+          },
+          "sphere": {
+            "label": "गोला",
+            "help": "यह दिखाता है कि Bragnan क्या कर रहा है, और मेनू खोलता है।"
+          },
+          "answer": {
+            "label": "उत्तर",
+            "help": "बातचीत के बगल में, पूरे उत्तर के लिए अपनी अलग जगह होती है।"
+          },
+          "box": {
+            "label": "संदेश बॉक्स",
+            "help": "कुछ भी पूछने से पहले यह कहाँ होता है। बातचीत शुरू होते ही यह नीचे चला जाता है।"
+          },
+          "flow": {
+            "label": "स्क्रीन पर क्या है",
+            "help": "एक बार में एक उत्तर, या विषय का हर सवाल एक के बाद एक, जैसे किसी मैसेजिंग ऐप में।"
+          },
+          "fit": {
+            "label": "लंबे उत्तर",
+            "help": "लंबा उत्तर अपने कार्ड के अंदर स्क्रॉल होता है, या पूरा दिखता है और पेज स्क्रॉल होता है।"
+          },
+          "steps": {
+            "label": "चरण",
+            "help": "Bragnan ने उत्तर देने के लिए क्या किया, उत्तर के ऊपर दिखाया गया या संकुचित रखा गया।"
+          },
+          "greeting": {
+            "label": "अभिवादन",
+            "help": "कुछ भी पूछने से पहले, गोले के नीचे वाला वाक्य।"
+          },
+          "swipe": {
+            "label": "उत्तरों के बीच स्वाइप करें",
+            "help": "फ़ोन पर, विषय के किसी अन्य प्रश्न पर जाने के लिए स्वाइप करें।"
+          },
+          "width": {
+            "label": "बातचीत की चौड़ाई",
+            "help": "आप जो पंक्तियाँ पढ़ते हैं, वे कितनी लंबी होती हैं।"
+          },
+          "text": {
+            "label": "पाठ का आकार",
+            "help": "उत्तरों का पाठ।"
+          },
+          "density": {
+            "label": "अंतराल",
+            "help": "पंक्तियों के बीच और उत्तर के भागों के बीच की जगह।"
+          },
+          "sky": {
+            "label": "आकाश",
+            "help": "गोले के आसपास, जो Bragnan जानता है वह धीरे-धीरे चलता है, या स्थिर रहता है।"
+          },
+          "colour": {
+            "label": "रंग",
+            "help": "पूरे ऐप के लिए आपने जो रंग चुना है, या इस व्यवस्था के लिए एक।"
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "गोले के पास",
+            "left": "बाईं ओर स्तंभ",
+            "right": "दाईं ओर स्तंभ",
+            "button": "एक बटन के पीछे"
+          },
+          "sphere": {
+            "above": "ऊपर",
+            "side": "किनारे पर",
+            "small": "छोटा",
+            "none": "कोई नहीं"
+          },
+          "answer": {
+            "here": "बातचीत में",
+            "side": "दाईं ओर"
+          },
+          "box": {
+            "bottom": "नीचे",
+            "middle": "बीच में"
+          },
+          "flow": {
+            "one": "एक उत्तर",
+            "thread": "पूरा विषय"
+          },
+          "fit": {
+            "scrolls": "इसके कार्ड में",
+            "whole": "पूरा"
+          },
+          "steps": {
+            "folded": "मोड़ा हुआ",
+            "open": "दिखाया गया"
+          },
+          "greeting": {
+            "shown": "दिखाया गया",
+            "hidden": "छिपा हुआ"
+          },
+          "swipe": {
+            "no": "नहीं",
+            "yes": "हाँ"
+          },
+          "width": {
+            "usual": "सामान्य",
+            "narrow": "संकीर्ण",
+            "wide": "चौड़ा",
+            "full": "पूरी चौड़ाई"
+          },
+          "text": {
+            "usual": "सामान्य",
+            "small": "छोटा",
+            "large": "बड़ा"
+          },
+          "density": {
+            "usual": "सामान्य",
+            "compact": "तंग",
+            "airy": "हवादार"
+          },
+          "sky": {
+            "live": "चलता हुआ",
+            "calm": "स्थिर"
+          },
+          "colour": {
+            "mine": "ऐप का वाला",
+            "own": "इसका अपना"
+          }
+        },
+        "wholeInThread": "पूरा विषय स्क्रीन पर होने पर, उत्तर हमेशा पूरे दिखते हैं।",
+        "moments": {
+          "label": "उदाहरण क्या दिखाता है",
+          "talk": "उत्तर के साथ",
+          "rest": "शुरुआत में"
+        },
+        "same": "यह “{name}” के समान है।",
+        "useIt": "“{name}” चुनें",
+        "unchanged": "अभी तक कुछ नहीं बदला।",
+        "nameFirst": "पहले इसे एक नाम दें।",
+        "save": "सहेजें और इसका उपयोग करें",
+        "saveInfo": "यह आपके खाते के साथ रखा जाता है, और आपकी होम स्क्रीन इसे तुरंत अपना लेती है। आप इसे बाद में बदल या हटा सकते हैं।",
+        "sample": {
+          "firstAsked": "शुक्रवार को लिस्बन के लिए कौन सी ट्रेन?",
+          "firstAnswer": "08:12 सबसे तेज़ है: 2 घंटे 50 मिनट, टेबल सीट बची है।",
+          "lastAsked": "वहाँ तीन दिन की योजना बनाएँ",
+          "lastAnswer": "ये तीन दिन हैं जिनमें टहलने का समय बचता है। शुक्रवार: पुराना शहर और उसके व्यू पॉइंट्स, फिर नदी के किनारे रात का खाना।",
+          "lastAnswerMore": "शनिवार: सुबह संग्रहालय, दोपहर समुद्र तट। रविवार: बाज़ार, और 17:40 की ट्रेन।",
+          "listed1": "नवंबर के चालान",
+          "listed2": "सैम के लिए उपहार",
+          "listed3": "बैठक के नोट्स",
+          "steps": "3 चरण"
+        }
+      },
+      "sure": {
+        "title": "“{name}” हटाएं?",
+        "what": "यह व्यवस्था खो जाती है। यदि यह वही है जो आपकी स्क्रीन पर है, तो आप इंस्टेंस वाली व्यवस्था में वापस चले जाते हैं।",
+        "do": "इसे हटाएं"
+      }
+    },
+    "accent": {
+      "label": "रंग",
+      "about": "बटन, लिंक और गोला, ब्राउज़र में, आपके फ़ोन पर और आपके कंप्यूटर पर। जो हो गया है, जिसे ध्यान चाहिए या जो विफल हुआ है, उसके अपने रंग रहते हैं।",
+      "names": {
+        "violet": "बैंगनी",
+        "blue": "नीला",
+        "sky": "आसमानी",
+        "teal": "हरा-नीला",
+        "green": "हरा",
+        "amber": "अंबर",
+        "orange": "नारंगी",
+        "red": "लाल",
+        "pink": "गुलाबी",
+        "grey": "स्लेटी"
+      },
+      "ofInstance": "यहाँ डिफ़ॉल्ट",
+      "follow": "यहाँ के डिफ़ॉल्ट पर वापस जाएँ ({name})"
     },
     "zone": {
       "label": "समय क्षेत्र",
@@ -38630,7 +41654,196 @@
       "sameAs": "Geniş ekranda olan, telefonda “{name}” verir.",
       "follow": "Geniş ekrandakı ilə eyni",
       "sphere": "Kürə",
-      "preview": "Etdiklərinin canlı görünüşü"
+      "preview": "Etdiklərinin canlı görünüşü",
+      "make": {
+        "title": "Özünüz yaradın",
+        "titleChange": "Düzülüşünüzü dəyişin",
+        "about": "Hər hissənin hara gedəcəyini, söhbətin nə qədər geniş olacağını, mətnin ölçüsünü, rəngi… seçin. İrəlilədikcə nəticəni görürsünüz.",
+        "yours": "Burada yaradılmış düzülüşlər",
+        "ownHint": "Bunu siz yaratmısınız.",
+        "ofAdministrators": "İnzibatçılarınız tərəfindən yaradılıb",
+        "change": "Dəyiş",
+        "copy": "Bundan başla",
+        "delete": "Sil",
+        "name": "Ad",
+        "namePlaceholder": "Axşam oxusu",
+        "groups": {
+          "places": "Hər hissənin yeri",
+          "talk": "Söhbət",
+          "reading": "Oxu",
+          "look": "Rəng və səma"
+        },
+        "settings": {
+          "list": {
+            "label": "Sorğularınız",
+            "help": "Sorduğunuz şeylərin siyahısı."
+          },
+          "sphere": {
+            "label": "Sfera",
+            "help": "Bragnanın nə etdiyini göstərir və menyunu açır."
+          },
+          "answer": {
+            "label": "Cavab",
+            "help": "Söhbətin yanında, bütöv cavabın öz tərəfi olur."
+          },
+          "box": {
+            "label": "Mesaj qutusu",
+            "help": "Heç nə soruşmazdan əvvəl harada yerləşir. Söhbət başlayan kimi aşağı düşür."
+          },
+          "flow": {
+            "label": "Ekranda nə var",
+            "help": "Bir dəfəyə bir cavab, ya da mesajlaşma tətbiqindəki kimi mövzunun bütün sualları ardıcıl."
+          },
+          "fit": {
+            "label": "Uzun cavablar",
+            "help": "Uzun cavab kartının içində sürüşdürülür, ya da tam göstərilir və səhifə sürüşdürülür."
+          },
+          "steps": {
+            "label": "Addımlar",
+            "help": "Bragnanın cavab vermək üçün nə etdiyi, cavabın yuxarısında göstərilir və ya yığılır."
+          },
+          "greeting": {
+            "label": "Salamlama",
+            "help": "Heç nə soruşmazdan əvvəl sferanın altındakı cümlə."
+          },
+          "swipe": {
+            "label": "Cavablar arasında sürüşdürün",
+            "help": "Telefonda mövzunun başqa sualına keçmək üçün sürüşdürün."
+          },
+          "width": {
+            "label": "Söhbətin eni",
+            "help": "Oxuduğunuz sətirlərin uzunluğu."
+          },
+          "text": {
+            "label": "Mətnin ölçüsü",
+            "help": "Cavabların mətni."
+          },
+          "density": {
+            "label": "Aralıq",
+            "help": "Sətirlər arasında və cavabın hissələri arasında boşluq."
+          },
+          "sky": {
+            "label": "Səma",
+            "help": "Sferanın ətrafında, Bragnanın bildikləri yavaş-yavaş hərəkət edir və ya hərəkətsiz qalır."
+          },
+          "colour": {
+            "label": "Rəng",
+            "help": "Bütün tətbiq üçün seçdiyiniz rəng və ya bu düzülüş üçün ayrıca rəng."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Sferanın yanında",
+            "left": "Solda sütun",
+            "right": "Sağda sütun",
+            "button": "Düymənin arxasında"
+          },
+          "sphere": {
+            "above": "Yuxarıda",
+            "side": "Yanda",
+            "small": "Kiçik",
+            "none": "Yoxdur"
+          },
+          "answer": {
+            "here": "Söhbətdə",
+            "side": "Sağda"
+          },
+          "box": {
+            "bottom": "Aşağıda",
+            "middle": "Ortada"
+          },
+          "flow": {
+            "one": "Bir cavab",
+            "thread": "Bütün mövzu"
+          },
+          "fit": {
+            "scrolls": "Kartında",
+            "whole": "Bütöv"
+          },
+          "steps": {
+            "folded": "Qatlanmış",
+            "open": "Göstərilir"
+          },
+          "greeting": {
+            "shown": "Göstərilir",
+            "hidden": "Gizli"
+          },
+          "swipe": {
+            "no": "Xeyr",
+            "yes": "Bəli"
+          },
+          "width": {
+            "usual": "Adi",
+            "narrow": "Dar",
+            "wide": "Geniş",
+            "full": "Tam en"
+          },
+          "text": {
+            "usual": "Adi",
+            "small": "Kiçik",
+            "large": "Böyük"
+          },
+          "density": {
+            "usual": "Adi",
+            "compact": "Sıx",
+            "airy": "Havadar"
+          },
+          "sky": {
+            "live": "Hərəkətli",
+            "calm": "Hərəkətsiz"
+          },
+          "colour": {
+            "mine": "Tətbiqin rəngi",
+            "own": "Öz rəngi"
+          }
+        },
+        "wholeInThread": "Bütün mövzu ekranda olduqda, cavablar həmişə tam görünür.",
+        "moments": {
+          "label": "Nümunə nəyi göstərir",
+          "talk": "Cavabla",
+          "rest": "Başlanğıcda"
+        },
+        "same": "Bu, “{name}” ilə eynidir.",
+        "useIt": "“{name}” seçin",
+        "unchanged": "Hələ heç nə dəyişməyib.",
+        "nameFirst": "Əvvəlcə ona ad verin.",
+        "save": "Yadda saxla və istifadə et",
+        "saveInfo": "Hesabınızla saxlanılır və əsas ekranınız dərhal onu qəbul edir. Sonra onu dəyişə və ya silə bilərsiniz.",
+        "sample": {
+          "firstAsked": "Cümə günü Lissabona hansı qatarla?",
+          "firstAnswer": "08:12 ən sürətlisidir: 2 saat 50 dəqiqə, stollu oturacaq qalıb.",
+          "lastAsked": "Orada üç günlük plan qurun",
+          "lastAnswer": "Gəzməyə vaxt buraxan üç gün budur. Cümə: köhnə şəhər və onun mənzərə nöqtələri, sonra çay kənarında şam yeməyi.",
+          "lastAnswerMore": "Şənbə: səhər muzeylər, günortadan sonra çimərlik. Bazar günü: bazar və 17:40 qatarı.",
+          "listed1": "Noyabr fakturaları",
+          "listed2": "Sam üçün hədiyyə",
+          "listed3": "İclasın qeydləri",
+          "steps": "3 addım"
+        }
+      },
+      "sure": {
+        "title": "“{name}” silinsin?",
+        "what": "Bu düzüm itir. Əgər ekranınızdakı budursa, instansiyanın düzümünə qayıdırsınız.",
+        "do": "Sil"
+      }
+    },
+    "accent": {
+      "label": "Rəng",
+      "about": "Düymələr, keçidlər və sfera, brauzerlərdə, telefonunuzda və kompüterinizdə. Görülən, diqqət tələb edən və ya uğursuz olan öz rənglərini saxlayır.",
+      "names": {
+        "violet": "Bənövşəyi",
+        "blue": "Mavi",
+        "sky": "Göy mavisi",
+        "teal": "Firuzəyi",
+        "green": "Yaşıl",
+        "amber": "Kəhrəba",
+        "orange": "Narıncı",
+        "red": "Qırmızı",
+        "pink": "Çəhrayı",
+        "grey": "Boz"
+      },
+      "ofInstance": "Burada standart",
+      "follow": "Buradakı standarta qayıdın ({name})"
     },
     "zone": {
       "label": "Saat qurşağı",
@@ -40997,7 +44210,196 @@
       "sameAs": "Այն, ինչ ունեք լայն էկրանին, հեռախոսի վրա տալիս է «{name}»։",
       "follow": "Նույնը, ինչ լայն էկրանին",
       "sphere": "Գունդ",
-      "preview": "Կենդանի տեսք, թե ինչ է անում"
+      "preview": "Կենդանի տեսք, թե ինչ է անում",
+      "make": {
+        "title": "Ստեղծեք ձերը",
+        "titleChange": "Փոխեք ձեր դասավորությունը",
+        "about": "Ընտրեք, թե ուր է գնում յուրաքանչյուր մասը, որքան լայն է զրույցը, տեքստի չափը, գույնը… Ընթացքում տեսնում եք արդյունքը։",
+        "yours": "Այստեղ ստեղծված դասավորություններ",
+        "ownHint": "Դուք եք ստեղծել այս մեկը։",
+        "ofAdministrators": "Ստեղծված ձեր ադմինիստրատորների կողմից",
+        "change": "Փոխել",
+        "copy": "Սկսել այս մեկից",
+        "delete": "Ջնջել",
+        "name": "Անվանում",
+        "namePlaceholder": "Երեկոյան ընթերցանություն",
+        "groups": {
+          "places": "Ուր է գնում յուրաքանչյուր մասը",
+          "talk": "Զրույցը",
+          "reading": "Ընթերցանություն",
+          "look": "Գույն և երկինք"
+        },
+        "settings": {
+          "list": {
+            "label": "Ձեր հարցումները",
+            "help": "Ձեր հարցրածի ցանկը։"
+          },
+          "sphere": {
+            "label": "Գունդ",
+            "help": "Այն ցույց է տալիս, թե ինչ է անում Bragnan-ը, և բացում է ընտրացանկը։"
+          },
+          "answer": {
+            "label": "Պատասխան",
+            "help": "Զրույցի կողքին ամբողջ պատասխանն ունի իր առանձին կողմը։"
+          },
+          "box": {
+            "label": "Հաղորդագրության դաշտ",
+            "help": "Որտեղ է այն մինչև որևէ բան հարցնելը։ Այն իջնում է, հենց որ զրույց է սկսվում։"
+          },
+          "flow": {
+            "label": "Ինչ է էկրանին",
+            "help": "Մեկ պատասխան միաժամանակ, կամ թեմայի բոլոր հարցերը մեկը մյուսի հետևից, ինչպես հաղորդագրությունների հավելվածում։"
+          },
+          "fit": {
+            "label": "Երկար պատասխաններ",
+            "help": "Երկար պատասխանը ոլորվում է իր քարտի ներսում, կամ ցուցադրվում է ամբողջությամբ, և էջը ոլորվում է։"
+          },
+          "steps": {
+            "label": "Քայլեր",
+            "help": "Ինչ արեց Bragnan-ը պատասխանելու համար՝ ցուցադրված պատասխանի վերևում կամ ծալված։"
+          },
+          "greeting": {
+            "label": "Ողջույն",
+            "help": "Գնդի տակ գտնվող նախադասությունը՝ մինչև որևէ բան հարցնելը։"
+          },
+          "swipe": {
+            "label": "Սահեցնել պատասխանների միջև",
+            "help": "Հեռախոսում սահեցրեք՝ թեմայի մեկ այլ հարցին անցնելու համար։"
+          },
+          "width": {
+            "label": "Զրույցի լայնությունը",
+            "help": "Թե որքան երկար են ձեր կարդացած տողերը։"
+          },
+          "text": {
+            "label": "Տեքստի չափը",
+            "help": "Պատասխանների տեքստը։"
+          },
+          "density": {
+            "label": "Տարածությունը",
+            "help": "Տողերի և պատասխանի մասերի միջև եղած տարածությունը։"
+          },
+          "sky": {
+            "label": "Երկինք",
+            "help": "Ոլորտի շուրջը, այն, ինչ Bragnan-ը գիտի, շարժվում է դանդաղ կամ մնում է անշարժ։"
+          },
+          "colour": {
+            "label": "Գույնը",
+            "help": "Ամբողջ հավելվածի համար ձեր ընտրած գույնը կամ այս դասավորության համար առանձին գույն։"
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Ոլորտի կողքին",
+            "left": "Սյունակ ձախ կողմում",
+            "right": "Սյունակ աջ կողմում",
+            "button": "Կոճակի հետևում"
+          },
+          "sphere": {
+            "above": "Վերևում",
+            "side": "Կողքին",
+            "small": "Փոքր",
+            "none": "Չկա"
+          },
+          "answer": {
+            "here": "Զրույցում",
+            "side": "Աջ կողմում"
+          },
+          "box": {
+            "bottom": "Ներքևում",
+            "middle": "Մեջտեղում"
+          },
+          "flow": {
+            "one": "Մեկ պատասխան",
+            "thread": "Ամբողջ թեման"
+          },
+          "fit": {
+            "scrolls": "Իր քարտի մեջ",
+            "whole": "Ամբողջը"
+          },
+          "steps": {
+            "folded": "Ծալված",
+            "open": "Ցուցադրված"
+          },
+          "greeting": {
+            "shown": "Ցուցադրված",
+            "hidden": "Թաքցված"
+          },
+          "swipe": {
+            "no": "Ոչ",
+            "yes": "Այո"
+          },
+          "width": {
+            "usual": "Սովորական",
+            "narrow": "Նեղ",
+            "wide": "Լայն",
+            "full": "Ամբողջ լայնությունը"
+          },
+          "text": {
+            "usual": "Սովորական",
+            "small": "Փոքր",
+            "large": "Մեծ"
+          },
+          "density": {
+            "usual": "Սովորական",
+            "compact": "Կիպ",
+            "airy": "Օդային"
+          },
+          "sky": {
+            "live": "Շարժվող",
+            "calm": "Անշարժ"
+          },
+          "colour": {
+            "mine": "Հավելվածի գույնը",
+            "own": "Սեփական"
+          }
+        },
+        "wholeInThread": "Երբ ամբողջ թեման էկրանին է, պատասխանները միշտ ամբողջությամբ են ցուցադրվում։",
+        "moments": {
+          "label": "Ինչ է ցույց տալիս օրինակը",
+          "talk": "Պատասխանով",
+          "rest": "Սկզբում"
+        },
+        "same": "Սա նույնն է, ինչ «{name}»-ը։",
+        "useIt": "Ընտրեք «{name}»-ը։",
+        "unchanged": "Դեռ ոչինչ չի փոխվել։",
+        "nameFirst": "Նախ անուն տվեք։",
+        "save": "Պահել և օգտագործել",
+        "saveInfo": "Այն պահվում է ձեր հաշվի հետ, և ձեր գլխավոր էկրանը անմիջապես ընդունում է այն։ Կարող եք փոխել կամ ջնջել այն ավելի ուշ։",
+        "sample": {
+          "firstAsked": "Ո՞ր գնացքն է դեպի Լիսաբոն ուրբաթ օրը։",
+          "firstAnswer": "08:12-ը ամենաարագն է՝ 2 ժ 50 ր, սեղանի մոտ տեղ մնացել է։",
+          "lastAsked": "Պլանավորեք երեք օր այնտեղ։",
+          "lastAnswer": "Ահա երեք օր, որոնք ժամանակ են թողնում զբոսնելու։ Ուրբաթ՝ հին քաղաքը և նրա դիտակետերը, ապա ընթրիք գետի մոտ։",
+          "lastAnswerMore": "Շաբաթ՝ առավոտյան թանգարանները, կեսօրից հետո լողափը։ Կիրակի՝ շուկան և գնացքը 17:40-ին։",
+          "listed1": "Նոյեմբերի հաշիվ-ապրանքագրեր",
+          "listed2": "Նվեր Սեմի համար",
+          "listed3": "Հանդիպման նշումներ",
+          "steps": "3 քայլ"
+        }
+      },
+      "sure": {
+        "title": "Ջնջե՞լ «{name}»-ը։",
+        "what": "Այս դասավորությունը կորչում է։ Եթե այն ձեր էկրանին է, դուք վերադառնում եք ինստանսի դասավորությանը։",
+        "do": "Ջնջել այն"
+      }
+    },
+    "accent": {
+      "label": "Գույն",
+      "about": "Կոճակները, հղումները և գունդը՝ զննարկիչներում, ձեր հեռախոսում և համակարգչում։ Կատարվածը, ուշադրություն պահանջողը կամ ձախողվածը պահում են իրենց գույները։",
+      "names": {
+        "violet": "Մանուշակագույն",
+        "blue": "Կապույտ",
+        "sky": "Երկնագույն",
+        "teal": "Ծովակապույտ",
+        "green": "Կանաչ",
+        "amber": "Սաթագույն",
+        "orange": "Նարնջագույն",
+        "red": "Կարմիր",
+        "pink": "Վարդագույն",
+        "grey": "Մոխրագույն"
+      },
+      "ofInstance": "Լռելյայն այստեղ",
+      "follow": "Վերադառնալ այստեղի լռելյային ({name})"
     },
     "zone": {
       "label": "Ժամային գոտի",
@@ -43364,7 +46766,196 @@
       "sameAs": "რაც გაქვთ ფართო ეკრანზე, იძლევა „{name}“-ს ტელეფონზე.",
       "follow": "იგივე, რაც ფართო ეკრანზე",
       "sphere": "სფერო",
-      "preview": "ცოცხალი ხედი იმისა, რასაც აკეთებს"
+      "preview": "ცოცხალი ხედი იმისა, რასაც აკეთებს",
+      "make": {
+        "title": "შექმენით თქვენი",
+        "titleChange": "შეცვალეთ თქვენი განლაგება",
+        "about": "აირჩიეთ, სად მიდის თითოეული ნაწილი, რამდენად ფართოა საუბარი, ტექსტის ზომა, ფერი… ხედავთ შედეგს, სანამ აგრძელებთ.",
+        "yours": "აქ შექმნილი განლაგებები",
+        "ownHint": "თქვენ შექმენით ეს.",
+        "ofAdministrators": "შექმნილია თქვენი ადმინისტრატორების მიერ",
+        "change": "შეცვლა",
+        "copy": "ამისგან დაწყება",
+        "delete": "წაშლა",
+        "name": "სახელი",
+        "namePlaceholder": "საღამოს კითხვა",
+        "groups": {
+          "places": "სად მიდის თითოეული ნაწილი",
+          "talk": "საუბარი",
+          "reading": "კითხვა",
+          "look": "ფერი და ცა"
+        },
+        "settings": {
+          "list": {
+            "label": "თქვენი მოთხოვნები",
+            "help": "სია იმისა, რაც ითხოვეთ."
+          },
+          "sphere": {
+            "label": "სფერო",
+            "help": "აჩვენებს, რას აკეთებს Bragnan და ხსნის მენიუს."
+          },
+          "answer": {
+            "label": "პასუხი",
+            "help": "საუბრის გვერდით, მთელ პასუხს თავისი მხარე აქვს."
+          },
+          "box": {
+            "label": "შეტყობინების ველი",
+            "help": "სად არის სანამ რამეს იკითხავთ. ჩამოდის, როგორც კი საუბარი დაიწყება."
+          },
+          "flow": {
+            "label": "რა არის ეკრანზე",
+            "help": "თითო პასუხი ჯერზე, ან თემის ყველა კითხვა ერთმანეთის მიყოლებით, როგორც მესენჯერის აპში."
+          },
+          "fit": {
+            "label": "გრძელი პასუხები",
+            "help": "გრძელი პასუხი ბარათის შიგნით სქროლდება, ან მთლიანად ჩანს და გვერდი სქროლდება."
+          },
+          "steps": {
+            "label": "ნაბიჯები",
+            "help": "რაც Bragnan-მა პასუხის გასაცემად გააკეთა, ნაჩვენებია პასუხის თავზე ან ჩაკეცილი."
+          },
+          "greeting": {
+            "label": "მისალმება",
+            "help": "წინადადება სფეროს ქვეშ, სანამ რამეს იკითხავთ."
+          },
+          "swipe": {
+            "label": "გადაფურცვლა პასუხებს შორის",
+            "help": "ტელეფონზე გადაფურცლეთ თემის სხვა კითხვაზე გადასასვლელად."
+          },
+          "width": {
+            "label": "საუბრის სიგანე",
+            "help": "რამდენად გრძელია ხაზები, რომლებსაც კითხულობთ."
+          },
+          "text": {
+            "label": "ტექსტის ზომა",
+            "help": "პასუხების ტექსტი."
+          },
+          "density": {
+            "label": "დაშორება",
+            "help": "სივრცე ხაზებს შორის და პასუხის ნაწილებს შორის."
+          },
+          "sky": {
+            "label": "ცა",
+            "help": "სფეროს გარშემო, რაც Bragnan-მა იცის, ნელა მოძრაობს ან უძრავი რჩება."
+          },
+          "colour": {
+            "label": "ფერი",
+            "help": "ფერი, რომელიც მთელი აპისთვის აირჩიეთ, ან ცალკე ფერი ამ განლაგებისთვის."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "სფეროს გვერდით",
+            "left": "სვეტი მარცხნივ",
+            "right": "სვეტი მარჯვნივ",
+            "button": "ღილაკის უკან"
+          },
+          "sphere": {
+            "above": "ზემოთ",
+            "side": "გვერდზე",
+            "small": "პატარა",
+            "none": "არცერთი"
+          },
+          "answer": {
+            "here": "საუბარში",
+            "side": "მარჯვნივ"
+          },
+          "box": {
+            "bottom": "ქვემოთ",
+            "middle": "შუაში"
+          },
+          "flow": {
+            "one": "ერთი პასუხი",
+            "thread": "მთელი თემა"
+          },
+          "fit": {
+            "scrolls": "თავის ბარათში",
+            "whole": "მთლიანად"
+          },
+          "steps": {
+            "folded": "დაკეცილი",
+            "open": "ნაჩვენები"
+          },
+          "greeting": {
+            "shown": "ნაჩვენები",
+            "hidden": "დამალული"
+          },
+          "swipe": {
+            "no": "არა",
+            "yes": "დიახ"
+          },
+          "width": {
+            "usual": "ჩვეულებრივი",
+            "narrow": "ვიწრო",
+            "wide": "განიერი",
+            "full": "მთელი სიგანე"
+          },
+          "text": {
+            "usual": "ჩვეულებრივი",
+            "small": "პატარა",
+            "large": "დიდი"
+          },
+          "density": {
+            "usual": "ჩვეულებრივი",
+            "compact": "მჭიდრო",
+            "airy": "თავისუფალი"
+          },
+          "sky": {
+            "live": "მოძრავი",
+            "calm": "უძრავი"
+          },
+          "colour": {
+            "mine": "აპის ფერი",
+            "own": "საკუთარი"
+          }
+        },
+        "wholeInThread": "როცა მთელი თემა ეკრანზეა, პასუხები ყოველთვის მთლიანად ჩანს.",
+        "moments": {
+          "label": "რას აჩვენებს მაგალითი",
+          "talk": "პასუხით",
+          "rest": "დასაწყისში"
+        },
+        "same": "ეს იგივეა, რაც „{name}“.",
+        "useIt": "„{name}“-ის არჩევა",
+        "unchanged": "ჯერ არაფერი შეცვლილა.",
+        "nameFirst": "ჯერ დაარქვით სახელი.",
+        "save": "შენახვა და გამოყენება",
+        "saveInfo": "ინახება თქვენს ანგარიშთან ერთად და მთავარი ეკრანი მაშინვე იღებს მას. მოგვიანებით შეგიძლიათ შეცვალოთ ან წაშალოთ.",
+        "sample": {
+          "firstAsked": "რომელი მატარებელი ლისაბონში პარასკევს?",
+          "firstAnswer": "08:12 ყველაზე სწრაფია: 2 სთ 50 წთ, მაგიდასთან ადგილი დარჩა.",
+          "lastAsked": "დაგეგმეთ სამი დღე იქ",
+          "lastAnswer": "აი სამი დღე, რომლებიც სასეირნოდ დროს ტოვებენ. პარასკევი: ძველი ქალაქი და მისი ხედები, შემდეგ ვახშამი მდინარესთან.",
+          "lastAnswerMore": "შაბათი: მუზეუმები დილით, პლაჟი შუადღით. კვირა: ბაზარი და მატარებელი 17:40-ზე.",
+          "listed1": "ნოემბრის ინვოისები",
+          "listed2": "საჩუქარი სემისთვის",
+          "listed3": "შეხვედრის ჩანაწერები",
+          "steps": "3 ნაბიჯი"
+        }
+      },
+      "sure": {
+        "title": "წავშალოთ „{name}“?",
+        "what": "ეს განლაგება დაიკარგება. თუ ის თქვენს ეკრანზეა, დაბრუნდებით ინსტანციის განლაგებაზე.",
+        "do": "წაშლა"
+      }
+    },
+    "accent": {
+      "label": "ფერი",
+      "about": "ღილაკები, ბმულები და სფერო, ბრაუზერებში, თქვენს ტელეფონსა და კომპიუტერზე. რაც გაკეთდა, ყურადღებას საჭიროებს ან ვერ მოხერხდა, თავის ფერებს ინარჩუნებს.",
+      "names": {
+        "violet": "იისფერი",
+        "blue": "ლურჯი",
+        "sky": "ცისფერი",
+        "teal": "მწვანე-ლურჯი",
+        "green": "მწვანე",
+        "amber": "ქარვისფერი",
+        "orange": "ნარინჯისფერი",
+        "red": "წითელი",
+        "pink": "ვარდისფერი",
+        "grey": "ნაცრისფერი"
+      },
+      "ofInstance": "ნაგულისხმევი აქ",
+      "follow": "აქ ნაგულისხმევზე დაბრუნება ({name})"
     },
     "zone": {
       "label": "დროის სარტყელი",
@@ -45731,7 +49322,196 @@
       "sameAs": "Geniş ekranda sahip olduğunuz şey, telefonda “{name}” olarak karşınıza çıkar.",
       "follow": "Geniş ekrandakiyle aynı",
       "sphere": "Küre",
-      "preview": "Yaptıklarının canlı görünümü"
+      "preview": "Yaptıklarının canlı görünümü",
+      "make": {
+        "title": "Kendinizinkini oluşturun",
+        "titleChange": "Düzeninizi değiştirin",
+        "about": "Her parçanın nereye gideceğini, sohbetin ne kadar geniş olacağını, metnin boyutunu, rengi… seçin. İlerledikçe sonucu görürsünüz.",
+        "yours": "Burada oluşturulan düzenler",
+        "ownHint": "Bunu siz oluşturdunuz.",
+        "ofAdministrators": "Yöneticileriniz tarafından oluşturuldu",
+        "change": "Değiştirin",
+        "copy": "Bundan başlayın",
+        "delete": "Sil",
+        "name": "Ad",
+        "namePlaceholder": "Akşam okuması",
+        "groups": {
+          "places": "Her parçanın yeri",
+          "talk": "Sohbet",
+          "reading": "Okuma",
+          "look": "Renk ve gökyüzü"
+        },
+        "settings": {
+          "list": {
+            "label": "İstekleriniz",
+            "help": "Sorduğunuz şeylerin listesi."
+          },
+          "sphere": {
+            "label": "Küre",
+            "help": "Bragnan'ın ne yaptığını gösterir ve menüyü açar."
+          },
+          "answer": {
+            "label": "Yanıt",
+            "help": "Sohbetin yanında, tüm yanıtın kendine ait bir tarafı olur."
+          },
+          "box": {
+            "label": "Mesaj kutusu",
+            "help": "Bir şey sormadan önce bulunduğu yer. Bir sohbet başlar başlamaz aşağı iner."
+          },
+          "flow": {
+            "label": "Ekranda ne var",
+            "help": "Her seferinde bir yanıt ya da bir mesajlaşma uygulamasındaki gibi konunun tüm soruları art arda."
+          },
+          "fit": {
+            "label": "Uzun yanıtlar",
+            "help": "Uzun bir yanıt kartının içinde kaydırılır ya da tamamı gösterilir ve sayfa kaydırılır."
+          },
+          "steps": {
+            "label": "Adımlar",
+            "help": "Bragnan'ın yanıt vermek için yaptıkları, yanıtın üstünde gösterilir ya da katlanır."
+          },
+          "greeting": {
+            "label": "Karşılama",
+            "help": "Bir şey sormadan önce kürenin altındaki cümle."
+          },
+          "swipe": {
+            "label": "Yanıtlar arasında kaydırma",
+            "help": "Telefonda, konunun başka bir sorusuna gitmek için kaydırın."
+          },
+          "width": {
+            "label": "Sohbetin genişliği",
+            "help": "Okuduğunuz satırların uzunluğu."
+          },
+          "text": {
+            "label": "Metin boyutu",
+            "help": "Yanıtların metni."
+          },
+          "density": {
+            "label": "Aralık",
+            "help": "Satırlar arasındaki ve bir yanıtın bölümleri arasındaki boşluk."
+          },
+          "sky": {
+            "label": "Gökyüzü",
+            "help": "Kürenin çevresinde, Bragnan'ın bildikleri yavaşça hareket eder ya da hareketsiz kalır."
+          },
+          "colour": {
+            "label": "Renk",
+            "help": "Tüm uygulama için seçtiğiniz renk ya da bu düzen için bir renk."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Kürenin yanında",
+            "left": "Soldaki sütun",
+            "right": "Sağdaki sütun",
+            "button": "Bir düğmenin arkasında"
+          },
+          "sphere": {
+            "above": "Üstte",
+            "side": "Yanda",
+            "small": "Küçük",
+            "none": "Yok"
+          },
+          "answer": {
+            "here": "Sohbette",
+            "side": "Sağda"
+          },
+          "box": {
+            "bottom": "Altta",
+            "middle": "Ortada"
+          },
+          "flow": {
+            "one": "Tek yanıt",
+            "thread": "Konunun tamamı"
+          },
+          "fit": {
+            "scrolls": "Kartında",
+            "whole": "Tamamı"
+          },
+          "steps": {
+            "folded": "Katlanmış",
+            "open": "Gösterilmiş"
+          },
+          "greeting": {
+            "shown": "Gösterilmiş",
+            "hidden": "Gizli"
+          },
+          "swipe": {
+            "no": "Hayır",
+            "yes": "Evet"
+          },
+          "width": {
+            "usual": "Olağan",
+            "narrow": "Dar",
+            "wide": "Geniş",
+            "full": "Tam genişlik"
+          },
+          "text": {
+            "usual": "Olağan",
+            "small": "Küçük",
+            "large": "Büyük"
+          },
+          "density": {
+            "usual": "Olağan",
+            "compact": "Sıkı",
+            "airy": "Ferah"
+          },
+          "sky": {
+            "live": "Hareketli",
+            "calm": "Hareketsiz"
+          },
+          "colour": {
+            "mine": "Uygulamanınki",
+            "own": "Kendine ait"
+          }
+        },
+        "wholeInThread": "Tüm konu ekrandayken yanıtlar her zaman eksiksiz görünür.",
+        "moments": {
+          "label": "Örnekte gösterilen",
+          "talk": "Bir yanıtla",
+          "rest": "Başlangıçta"
+        },
+        "same": "Bu, “{name}” ile aynıdır.",
+        "useIt": "“{name}” seçin",
+        "unchanged": "Henüz hiçbir şey değişmedi.",
+        "nameFirst": "Önce ona bir ad verin.",
+        "save": "Kaydet ve kullan",
+        "saveInfo": "Hesabınızla birlikte saklanır ve ana ekranınız bunu hemen kullanmaya başlar. Daha sonra değiştirebilir veya silebilirsiniz.",
+        "sample": {
+          "firstAsked": "Cuma günü Lizbon'a hangi tren?",
+          "firstAnswer": "08:12 en hızlısı: 2 sa 50 dk, masalı koltuk kaldı.",
+          "lastAsked": "Orada üç gün planlayın.",
+          "lastAnswer": "Yürümeye zaman bırakan üç gün burada. Cuma: eski şehir ve manzara noktaları, ardından nehir kenarında akşam yemeği.",
+          "lastAnswerMore": "Cumartesi: sabah müzeler, öğleden sonra plaj. Pazar: pazar ve 17:40 treni.",
+          "listed1": "Kasım faturaları",
+          "listed2": "Sam için hediye",
+          "listed3": "Toplantı notları",
+          "steps": "3 adım"
+        }
+      },
+      "sure": {
+        "title": "“{name}” silinsin mi?",
+        "what": "Bu düzen kaybolur. Ekranınızdaki düzen buysa, örneğin düzenine geri dönersiniz.",
+        "do": "Sil"
+      }
+    },
+    "accent": {
+      "label": "Renk",
+      "about": "Düğmeler, bağlantılar ve küre; tarayıcılarda, telefonunuzda ve bilgisayarınızda. Yapılan, dikkat gerektiren veya başarısız olan şeyler kendi renklerini korur.",
+      "names": {
+        "violet": "Mor",
+        "blue": "Mavi",
+        "sky": "Gök mavisi",
+        "teal": "Deniz yeşili",
+        "green": "Yeşil",
+        "amber": "Kehribar",
+        "orange": "Turuncu",
+        "red": "Kırmızı",
+        "pink": "Pembe",
+        "grey": "Gri"
+      },
+      "ofInstance": "Buradaki varsayılan",
+      "follow": "Buradaki varsayılana dönün ({name})"
     },
     "zone": {
       "label": "Saat dilimi",
@@ -48098,7 +51878,196 @@
       "sameAs": "То, что у вас на широком экране, даёт «{name}» на телефоне.",
       "follow": "То же, что и на широком экране",
       "sphere": "Сфера",
-      "preview": "Просмотр в реальном времени того, что она делает"
+      "preview": "Просмотр в реальном времени того, что она делает",
+      "make": {
+        "title": "Создайте своё",
+        "titleChange": "Измените своё расположение",
+        "about": "Выберите, где находится каждая часть, насколько широк разговор, размер текста, цвет… Вы сразу видите результат.",
+        "yours": "Расположения, созданные здесь",
+        "ownHint": "Это создали вы.",
+        "ofAdministrators": "Создано вашими администраторами",
+        "change": "Изменить",
+        "copy": "Начать с этого",
+        "delete": "Удалить",
+        "name": "Название",
+        "namePlaceholder": "Вечернее чтение",
+        "groups": {
+          "places": "Где находится каждая часть",
+          "talk": "Разговор",
+          "reading": "Чтение",
+          "look": "Цвет и небо"
+        },
+        "settings": {
+          "list": {
+            "label": "Ваши запросы",
+            "help": "Список того, что вы спрашивали."
+          },
+          "sphere": {
+            "label": "Сфера",
+            "help": "Она показывает, что делает Bragnan, и открывает меню."
+          },
+          "answer": {
+            "label": "Ответ",
+            "help": "Рядом с разговором у всего ответа есть своя сторона."
+          },
+          "box": {
+            "label": "Поле сообщения",
+            "help": "Где оно находится, пока вы ничего не спросили. Оно опускается, как только начинается разговор."
+          },
+          "flow": {
+            "label": "Что на экране",
+            "help": "Один ответ за раз или все вопросы темы один за другим, как в приложении для переписки."
+          },
+          "fit": {
+            "label": "Длинные ответы",
+            "help": "Длинный ответ прокручивается внутри своей карточки или показывается целиком, а прокручивается страница."
+          },
+          "steps": {
+            "label": "Шаги",
+            "help": "Что Bragnan сделал, чтобы ответить: показывается вверху ответа или в свёрнутом виде."
+          },
+          "greeting": {
+            "label": "Приветствие",
+            "help": "Фраза под сферой, пока вы ничего не спросили."
+          },
+          "swipe": {
+            "label": "Свайп между ответами",
+            "help": "На телефоне смахивайте, чтобы перейти к другому вопросу темы."
+          },
+          "width": {
+            "label": "Ширина беседы",
+            "help": "Насколько длинными будут строки, которые вы читаете."
+          },
+          "text": {
+            "label": "Размер текста",
+            "help": "Текст ответов."
+          },
+          "density": {
+            "label": "Интервалы",
+            "help": "Пространство между строками и между частями ответа."
+          },
+          "sky": {
+            "label": "Небо",
+            "help": "Вокруг сферы то, что знает Bragnan, движется медленно или остаётся неподвижным."
+          },
+          "colour": {
+            "label": "Цвет",
+            "help": "Цвет, выбранный для всего приложения, или отдельный для этой компоновки."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Рядом со сферой",
+            "left": "Колонка слева",
+            "right": "Колонка справа",
+            "button": "За кнопкой"
+          },
+          "sphere": {
+            "above": "Сверху",
+            "side": "Сбоку",
+            "small": "Маленькая",
+            "none": "Нет"
+          },
+          "answer": {
+            "here": "В беседе",
+            "side": "Справа"
+          },
+          "box": {
+            "bottom": "Внизу",
+            "middle": "Посередине"
+          },
+          "flow": {
+            "one": "Один ответ",
+            "thread": "Вся тема"
+          },
+          "fit": {
+            "scrolls": "В своей карточке",
+            "whole": "Целиком"
+          },
+          "steps": {
+            "folded": "Свёрнуто",
+            "open": "Показано"
+          },
+          "greeting": {
+            "shown": "Показано",
+            "hidden": "Скрыто"
+          },
+          "swipe": {
+            "no": "Нет",
+            "yes": "Да"
+          },
+          "width": {
+            "usual": "Обычная",
+            "narrow": "Узкая",
+            "wide": "Широкая",
+            "full": "Во всю ширину"
+          },
+          "text": {
+            "usual": "Обычный",
+            "small": "Мелкий",
+            "large": "Крупный"
+          },
+          "density": {
+            "usual": "Обычные",
+            "compact": "Плотные",
+            "airy": "Просторные"
+          },
+          "sky": {
+            "live": "Движущееся",
+            "calm": "Неподвижное"
+          },
+          "colour": {
+            "mine": "Как в приложении",
+            "own": "Свой"
+          }
+        },
+        "wholeInThread": "Когда вся тема на экране, ответы всегда показываются целиком.",
+        "moments": {
+          "label": "Что показывает пример",
+          "talk": "С ответом",
+          "rest": "В начале"
+        },
+        "same": "Это то же самое, что «{name}».",
+        "useIt": "Выбрать «{name}»",
+        "unchanged": "Пока ничего не изменилось.",
+        "nameFirst": "Сначала дайте ему название.",
+        "save": "Сохранить и использовать",
+        "saveInfo": "Оно хранится в вашей учётной записи, и главный экран сразу его применяет. Позже вы сможете его изменить или удалить.",
+        "sample": {
+          "firstAsked": "Какой поезд в Лиссабон в пятницу?",
+          "firstAnswer": "08:12 — самый быстрый: 2 ч 50 мин, осталось место за столиком.",
+          "lastAsked": "Спланируйте три дня там",
+          "lastAnswer": "Вот три дня, в которых остаётся время на прогулки. Пятница: старый город и его смотровые площадки, затем ужин у реки.",
+          "lastAnswerMore": "Суббота: утром музеи, днём пляж. Воскресенье: рынок и поезд в 17:40.",
+          "listed1": "Счета за ноябрь",
+          "listed2": "Подарок для Сэма",
+          "listed3": "Заметки со встречи",
+          "steps": "3 шага"
+        }
+      },
+      "sure": {
+        "title": "Удалить «{name}»?",
+        "what": "Это расположение будет потеряно. Если оно сейчас на вашем экране, вы вернётесь к расположению экземпляра.",
+        "do": "Удалить"
+      }
+    },
+    "accent": {
+      "label": "Цвет",
+      "about": "Кнопки, ссылки и сфера — в браузерах, на телефоне и на компьютере. Сделанное, требующее внимания или неудавшееся, сохраняет свои цвета.",
+      "names": {
+        "violet": "Фиолетовый",
+        "blue": "Синий",
+        "sky": "Небесно-голубой",
+        "teal": "Бирюзовый",
+        "green": "Зелёный",
+        "amber": "Янтарный",
+        "orange": "Оранжевый",
+        "red": "Красный",
+        "pink": "Розовый",
+        "grey": "Серый"
+      },
+      "ofInstance": "По умолчанию здесь",
+      "follow": "Вернуться к значению по умолчанию для этого места ({name})"
     },
     "zone": {
       "label": "Часовой пояс",
@@ -50465,7 +54434,196 @@
       "sameAs": "Те, що ви маєте на широкому екрані, дає «{name}» на телефоні.",
       "follow": "Те саме, що на широкому екрані",
       "sphere": "Сфера",
-      "preview": "Живий перегляд того, що вона робить"
+      "preview": "Живий перегляд того, що вона робить",
+      "make": {
+        "title": "Створіть своє",
+        "titleChange": "Змініть своє компонування",
+        "about": "Виберіть, де розташувати кожну частину, якою широкою буде розмова, розмір тексту, колір… Ви бачите результат у міру налаштування.",
+        "yours": "Компонування, створені тут",
+        "ownHint": "Ви створили це.",
+        "ofAdministrators": "Створено вашими адміністраторами",
+        "change": "Змінити",
+        "copy": "Почати з цього",
+        "delete": "Видалити",
+        "name": "Назва",
+        "namePlaceholder": "Вечірнє читання",
+        "groups": {
+          "places": "Де розташувати кожну частину",
+          "talk": "Розмова",
+          "reading": "Читання",
+          "look": "Колір і небо"
+        },
+        "settings": {
+          "list": {
+            "label": "Ваші запити",
+            "help": "Список того, що ви запитали."
+          },
+          "sphere": {
+            "label": "Сфера",
+            "help": "Вона показує, що робить Bragnan, і відкриває меню."
+          },
+          "answer": {
+            "label": "Відповідь",
+            "help": "Поруч із розмовою вся відповідь має власну бічну панель."
+          },
+          "box": {
+            "label": "Поле повідомлення",
+            "help": "Де воно розташоване, перш ніж ви щось запитаєте. Воно опускається, щойно з’являється розмова."
+          },
+          "flow": {
+            "label": "Що на екрані",
+            "help": "Одна відповідь за раз або кожне запитання теми одне за одним, як у застосунку для обміну повідомленнями."
+          },
+          "fit": {
+            "label": "Довгі відповіді",
+            "help": "Довга відповідь прокручується всередині своєї картки або показується повністю, а прокручується сторінка."
+          },
+          "steps": {
+            "label": "Кроки",
+            "help": "Що зробив Bragnan, щоб відповісти, показано вгорі відповіді або згорнуто."
+          },
+          "greeting": {
+            "label": "Привітання",
+            "help": "Речення під сферою, перш ніж ви щось запитаєте."
+          },
+          "swipe": {
+            "label": "Свайп між відповідями",
+            "help": "На телефоні свайпніть, щоб перейти до іншого запитання теми."
+          },
+          "width": {
+            "label": "Ширина розмови",
+            "help": "Наскільки довгі рядки, які ви читаєте."
+          },
+          "text": {
+            "label": "Розмір тексту",
+            "help": "Текст відповідей."
+          },
+          "density": {
+            "label": "Відступи",
+            "help": "Відстань між рядками та між частинами відповіді."
+          },
+          "sky": {
+            "label": "Небо",
+            "help": "Навколо сфери те, що знає Bragnan, рухається повільно або залишається нерухомим."
+          },
+          "colour": {
+            "label": "Колір",
+            "help": "Колір, який ви обрали для всього застосунку, або окремий для цього розташування."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Поруч зі сферою",
+            "left": "Колонка ліворуч",
+            "right": "Колонка праворуч",
+            "button": "За кнопкою"
+          },
+          "sphere": {
+            "above": "Зверху",
+            "side": "Збоку",
+            "small": "Мала",
+            "none": "Немає"
+          },
+          "answer": {
+            "here": "У розмові",
+            "side": "Праворуч"
+          },
+          "box": {
+            "bottom": "Внизу",
+            "middle": "Посередині"
+          },
+          "flow": {
+            "one": "Одна відповідь",
+            "thread": "Уся тема"
+          },
+          "fit": {
+            "scrolls": "У своїй картці",
+            "whole": "Повністю"
+          },
+          "steps": {
+            "folded": "Згорнуто",
+            "open": "Показано"
+          },
+          "greeting": {
+            "shown": "Показано",
+            "hidden": "Приховано"
+          },
+          "swipe": {
+            "no": "Ні",
+            "yes": "Так"
+          },
+          "width": {
+            "usual": "Звичайна",
+            "narrow": "Вузька",
+            "wide": "Широка",
+            "full": "На всю ширину"
+          },
+          "text": {
+            "usual": "Звичайний",
+            "small": "Малий",
+            "large": "Великий"
+          },
+          "density": {
+            "usual": "Звичайні",
+            "compact": "Щільні",
+            "airy": "Просторі"
+          },
+          "sky": {
+            "live": "Рухається",
+            "calm": "Нерухоме"
+          },
+          "colour": {
+            "mine": "Як у застосунку",
+            "own": "Власний"
+          }
+        },
+        "wholeInThread": "Коли вся тема на екрані, відповіді завжди показуються повністю.",
+        "moments": {
+          "label": "Що показує приклад",
+          "talk": "З відповіддю",
+          "rest": "На початку"
+        },
+        "same": "Це те саме, що «{name}».",
+        "useIt": "Вибрати «{name}»",
+        "unchanged": "Поки нічого не змінено.",
+        "nameFirst": "Спершу дайте йому назву.",
+        "save": "Зберегти й використати",
+        "saveInfo": "Воно зберігається у вашому обліковому записі, і головний екран одразу його застосовує. Пізніше ви зможете його змінити або видалити.",
+        "sample": {
+          "firstAsked": "Який поїзд до Лісабона в п’ятницю?",
+          "firstAnswer": "Найшвидший — о 08:12: 2 год 50 хв, ще є місце за столиком.",
+          "lastAsked": "Сплануйте три дні там",
+          "lastAnswer": "Ось три дні, у яких залишається час на прогулянки. П’ятниця: старе місто та його оглядові майданчики, потім вечеря біля річки.",
+          "lastAnswerMore": "Субота: музеї зранку, пляж після обіду. Неділя: ринок і поїзд о 17:40.",
+          "listed1": "Рахунки за листопад",
+          "listed2": "Подарунок для Сема",
+          "listed3": "Нотатки зустрічі",
+          "steps": "3 кроки"
+        }
+      },
+      "sure": {
+        "title": "Видалити «{name}»?",
+        "what": "Це розташування буде втрачено. Якщо це те, що на вашому екрані, ви повернетеся до розташування екземпляра.",
+        "do": "Видалити"
+      }
+    },
+    "accent": {
+      "label": "Колір",
+      "about": "Кнопки, посилання та сфера — у браузерах, на телефоні й на комп’ютері. Те, що зроблено, потребує уваги або не вдалося, зберігає власні кольори.",
+      "names": {
+        "violet": "Фіолетовий",
+        "blue": "Синій",
+        "sky": "Блакитний",
+        "teal": "Бірюзовий",
+        "green": "Зелений",
+        "amber": "Бурштиновий",
+        "orange": "Помаранчевий",
+        "red": "Червоний",
+        "pink": "Рожевий",
+        "grey": "Сірий"
+      },
+      "ofInstance": "Типовий тут",
+      "follow": "Повернутися до типового тут ({name})"
     },
     "zone": {
       "label": "Часовий пояс",

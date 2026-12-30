@@ -1274,6 +1274,24 @@
       "label": "Hologrammi pallon yläpuolella",
       "help": "Kun Bragnan työskentelee, pallo heijastaa, mitä se tekee: etsii, kirjoittaa, lähettää… Laitteesi piirtää sen, ei palvelin."
     },
+    "accent": {
+      "label": "Väri",
+      "about": "Painikkeet, linkit ja pallo selaimissa, puhelimessa ja tietokoneessa. Valmis, huomiota vaativa ja epäonnistunut säilyttävät omat värinsä.",
+      "names": {
+        "violet": "Violetti",
+        "blue": "Sininen",
+        "sky": "Taivaansininen",
+        "teal": "Sinivihreä",
+        "green": "Vihreä",
+        "amber": "Meripihka",
+        "orange": "Oranssi",
+        "red": "Punainen",
+        "pink": "Vaaleanpunainen",
+        "grey": "Harmaa"
+      },
+      "ofInstance": "Tämän paikan oletus",
+      "follow": "Palaa tämän paikan oletukseen ({name})"
+    },
     "layout": {
       "label": "Kotisivun asettelu",
       "about": "Vain aloitusnäyttö muuttuu, kaikkialla missä olet kirjautuneena: selaimissa ja puhelinsovelluksessa.",
@@ -1353,6 +1371,185 @@
       "preview": {
         "label": "Live-näkymä siitä, mitä se tekee",
         "help": "Kun Bragnan työskentelee, näet mitä se tekee: etsii, kirjoittaa, lähettää… Pallo heijastaa sen yläpuolelleen. Ilman palloa se on kuva sivulla. Laitteesi piirtää sen, ei palvelin."
+      },
+      "make": {
+        "title": "Tee omasi",
+        "titleChange": "Muuta asetteluasi",
+        "about": "Valitse, mihin kukin osa menee, kuinka leveä keskustelu on, tekstin koko, väri… Näet tuloksen sitä mukaa kuin teet.",
+        "aboutForAll": "Valitse, mihin kukin osa menee, kuinka leveä keskustelu on, tekstin koko, väri… Ihmiset, jotka eivät valitse mitään, saavat sinun tekemäsi.",
+        "start": "Aloita",
+        "yours": "Täällä tehdyt asettelut",
+        "ownHint": "Teit tämän itse.",
+        "ofAdministrators": "Ylläpitäjiesi tekemä",
+        "ofAdministratorsHint": "Täällä olevat ihmiset, jotka eivät valitse mitään, saavat tämän. Aloita siitä tehdäksesi omasi.",
+        "more": "Mitä muuta voit tehdä kohteelle ”{name}”",
+        "change": "Muuta",
+        "copy": "Aloita tästä",
+        "delete": "Poista",
+        "name": "Nimi",
+        "namePlaceholder": "Iltalukemista",
+        "groups": {
+          "places": "Mihin kukin osa menee",
+          "talk": "Keskustelu",
+          "reading": "Lukeminen",
+          "look": "Väri ja taivas"
+        },
+        "onlyWide": "Vain leveällä näytöllä.",
+        "settings": {
+          "list": {
+            "label": "Pyyntösi",
+            "help": "Lista siitä, mitä pyysit."
+          },
+          "sphere": {
+            "label": "Pallo",
+            "help": "Se näyttää, mitä Bragnan tekee, ja avaa valikon."
+          },
+          "answer": {
+            "label": "Vastaus",
+            "help": "Keskustelun vieressä koko vastauksella on oma sivunsa."
+          },
+          "box": {
+            "label": "Viestikenttä",
+            "help": "Missä se on ennen kuin kysyt mitään. Se siirtyy alas heti, kun keskustelu alkaa."
+          },
+          "flow": {
+            "label": "Mitä näytöllä on",
+            "help": "Yksi vastaus kerrallaan tai kaikki aiheen kysymykset peräkkäin, kuten viestisovelluksessa."
+          },
+          "fit": {
+            "label": "Pitkät vastaukset",
+            "help": "Pitkä vastaus vierittyy kortin sisällä tai näkyy kokonaan ja sivu vierittyy."
+          },
+          "steps": {
+            "label": "Vaiheet",
+            "help": "Mitä Bragnan teki vastatakseen, näytetään vastauksen yläosassa tai taitettuna."
+          },
+          "greeting": {
+            "label": "Tervehdys",
+            "help": "Lause pallon alla ennen kuin kysyt mitään."
+          },
+          "swipe": {
+            "label": "Pyyhkäise vastausten välillä",
+            "help": "Puhelimessa pyyhkäise siirtyäksesi aiheen toiseen kysymykseen."
+          },
+          "width": {
+            "label": "Keskustelun leveys",
+            "help": "Kuinka pitkiä lukemasi rivit ovat."
+          },
+          "text": {
+            "label": "Tekstin koko",
+            "help": "Vastausten teksti."
+          },
+          "density": {
+            "label": "Välistys",
+            "help": "Tila rivien ja vastauksen osien välillä."
+          },
+          "sky": {
+            "label": "Taivas",
+            "help": "Pallon ympärillä se, mitä Bragnan tietää, liikkuu hitaasti tai pysyy paikallaan."
+          },
+          "colour": {
+            "label": "Väri",
+            "help": "Koko sovellukselle valitsemasi väri tai tälle asettelulle oma väri."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Pallon vieressä",
+            "left": "Sarake vasemmalla",
+            "right": "Sarake oikealla",
+            "button": "Painikkeen takana"
+          },
+          "sphere": {
+            "above": "Yläpuolella",
+            "side": "Sivulla",
+            "small": "Pieni",
+            "none": "Ei mitään"
+          },
+          "answer": {
+            "here": "Keskustelussa",
+            "side": "Oikealla"
+          },
+          "box": {
+            "bottom": "Alhaalla",
+            "middle": "Keskellä"
+          },
+          "flow": {
+            "one": "Yksi vastaus",
+            "thread": "Koko aihe"
+          },
+          "fit": {
+            "scrolls": "Kortissaan",
+            "whole": "Kokonaan"
+          },
+          "steps": {
+            "folded": "Taitettu",
+            "open": "Näytetty"
+          },
+          "greeting": {
+            "shown": "Näytetty",
+            "hidden": "Piilotettu"
+          },
+          "swipe": {
+            "no": "Ei",
+            "yes": "Kyllä"
+          },
+          "width": {
+            "usual": "Tavallinen",
+            "narrow": "Kapea",
+            "wide": "Leveä",
+            "full": "Koko leveys"
+          },
+          "text": {
+            "usual": "Tavallinen",
+            "small": "Pieni",
+            "large": "Suuri"
+          },
+          "density": {
+            "usual": "Tavallinen",
+            "compact": "Tiivis",
+            "airy": "Väljä"
+          },
+          "sky": {
+            "live": "Liikkuva",
+            "calm": "Liikkumaton"
+          },
+          "colour": {
+            "mine": "Sovelluksen väri",
+            "own": "Oma väri"
+          }
+        },
+        "wholeInThread": "Kun koko aihe on näytöllä, vastaukset näytetään aina kokonaisina.",
+        "moments": {
+          "label": "Mitä esimerkki näyttää",
+          "talk": "Vastauksen kanssa",
+          "rest": "Alussa"
+        },
+        "drag": "Vedä lista, pallo, vastaus tai viestilaatikko paikalleen tai valitse vierestä.",
+        "onPhone": "Puhelimessa mikään ei ole vierekkäin: vain se, mikä siellä on järkevää, säilytetään.",
+        "away": "Ei näytöllä. Paina palauttaaksesi sen:",
+        "nothingAway": "Pudota tähän se, mitä et halua näytölle: lista tai pallo.",
+        "putBackInfo": "Palauttaa sen aloitusnäytölle tavalliselle paikalleen.",
+        "same": "Tämä on sama kuin ”{name}”.",
+        "useIt": "Valitse ”{name}”",
+        "unchanged": "Mitään ei ole vielä muutettu.",
+        "nameFirst": "Anna sille ensin nimi.",
+        "save": "Tallenna ja käytä sitä",
+        "saveInfo": "Se tallennetaan tilillesi, ja aloitusnäyttösi ottaa sen heti käyttöön. Voit muuttaa tai poistaa sen myöhemmin.",
+        "saveForAll": "Tallenna kaikille",
+        "saveForAllInfo": "Jokainen täällä, joka ei ole valinnut asettelua, saa sen heti. Ne, jotka ovat valinneet oman, pitävät omansa.",
+        "back": "Takaisin",
+        "sample": {
+          "firstAsked": "Mikä juna Lissaboniin perjantaina?",
+          "firstAnswer": "08:12 on nopein: 2 h 50, ja pöytäpaikka on vielä vapaana.",
+          "lastAsked": "Suunnittele kolme päivää siellä",
+          "lastAnswer": "Tässä on kolme päivää, joissa jää aikaa kävelyyn. Perjantai: vanha kaupunki ja sen näköalapaikat, sitten illallinen joen rannalla.",
+          "lastAnswerMore": "Lauantai: museot aamulla, ranta iltapäivällä. Sunnuntai: tori ja juna klo 17:40.",
+          "listed1": "Marraskuun laskut",
+          "listed2": "Lahja Samille",
+          "listed3": "Kokouksen muistiinpanot",
+          "steps": "3 vaihetta"
+        }
       }
     },
     "currentDeviceInfo": "Laite, jota käytät juuri nyt.",
@@ -14429,7 +14626,22 @@
         "value_presence-wide": "Läsnäolo, leveä: leveällä näytöllä pallo, sen vaiheet ja mitä se tekee pysyvät vasemmalla. Vastaus saa kaiken tilan oikealla.",
         "value_classic": "Klassinen: pyyntösi taitettavassa sarakkeessa, keskustelu keskellä yhtenä ketjuna, viestilaatikko sen alla. Ei palloa.",
         "value_workbench": "Työpöytä: pyyntösi, sitten keskustelu lyhyinä kuplina. Oikealla, mitä Bragnan tekee nyt, ja viivan alla koko vastaus.",
-        "value_focus": "Lukeminen: yksi suuri vastaus eikä mitään muuta. Pyyntösi ovat viestilaatikon yläpuolella olevan painikkeen takana."
+        "value_focus": "Lukeminen: yksi suuri vastaus eikä mitään muuta. Pyyntösi ovat viestilaatikon yläpuolella olevan painikkeen takana.",
+        "value_made": "Ylläpitäjiesi tekemä asettelu"
+      },
+      "instance_accent": {
+        "name": "Käyttöliittymän väri",
+        "about": "Painikkeiden, linkkien ja pallon väri niille, jotka eivät valinneet mitään. Se on myös kirjautumissivun väri.",
+        "value_violet": "Violetti",
+        "value_blue": "Sininen",
+        "value_sky": "Taivaansininen",
+        "value_teal": "Sinivihreä",
+        "value_green": "Vihreä",
+        "value_amber": "Meripihkanvärinen",
+        "value_orange": "Oranssi",
+        "value_red": "Punainen",
+        "value_pink": "Pinkki",
+        "value_grey": "Harmaa"
       },
       "feature_morning_brief": {
         "name": "Aamukatsaus",
@@ -16312,6 +16524,11 @@
       "title": "Siirretäänkö suunnitellut uudelle aikavyöhykkeelle?",
       "what": "Automaatiot ja muistutukset, jotka noudattavat yhä aikavyöhykettä ”{from}”: {count}. Jos siirrät ne, jokainen säilyttää kellonaikansa, nyt aikavyöhykkeellä ”{to}”: 08:00 pysyy 08:00:na.",
       "do": "Siirrä ne"
+    },
+    "homeLayout": {
+      "title": "Poistetaanko ”{name}”?",
+      "what": "Tämä asettelu menetetään. Jos se on näytölläsi, palaat instanssin asetteluun.",
+      "do": "Poista se"
     }
   },
   "brief": {

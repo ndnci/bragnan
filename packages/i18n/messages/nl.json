@@ -1274,6 +1274,24 @@
       "label": "Hologram boven de bol",
       "help": "Terwijl Bragnan werkt, projecteert de bol wat het doet: zoeken, schrijven, verzenden… Jouw apparaat tekent het, niet de server."
     },
+    "accent": {
+      "label": "Kleur",
+      "about": "Knoppen, links en de bol, in browsers, op je telefoon en op je computer. Wat gedaan is, aandacht nodig heeft of mislukt is, houdt zijn eigen kleuren.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Blauw",
+        "sky": "Hemelsblauw",
+        "teal": "Blauwgroen",
+        "green": "Groen",
+        "amber": "Amber",
+        "orange": "Oranje",
+        "red": "Rood",
+        "pink": "Roze",
+        "grey": "Grijs"
+      },
+      "ofInstance": "Standaard hier",
+      "follow": "Terug naar de standaard hier ({name})"
+    },
     "layout": {
       "label": "Indeling van het startscherm",
       "about": "Alleen het startscherm verandert, overal waar je bent ingelogd: in browsers en in de telefoon-app.",
@@ -1353,6 +1371,185 @@
       "preview": {
         "label": "Live weergave van wat het doet",
         "help": "Terwijl Bragnan werkt, zie je wat het doet: zoeken, schrijven, verzenden… De bol projecteert het erboven. Zonder de bol is het een afbeelding op de pagina. Je apparaat tekent het, niet de server."
+      },
+      "make": {
+        "title": "Maak je eigen",
+        "titleChange": "Wijzig je indeling",
+        "about": "Kies waar elk onderdeel komt, hoe breed het gesprek is, de grootte van de tekst, de kleur… Je ziet wat het oplevert terwijl je bezig bent.",
+        "aboutForAll": "Kies waar elk onderdeel komt, hoe breed het gesprek is, de grootte van de tekst, de kleur… Mensen die niets kiezen, hebben de indeling die jij maakt.",
+        "start": "Beginnen",
+        "yours": "Indelingen die hier gemaakt zijn",
+        "ownHint": "Deze heb je zelf gemaakt.",
+        "ofAdministrators": "Gemaakt door je beheerders",
+        "ofAdministratorsHint": "Mensen hier die niets kiezen, hebben deze. Begin hiermee om je eigen indeling te maken.",
+        "more": "Wat kun je nog meer doen met “{name}”",
+        "change": "Wijzigen",
+        "copy": "Hiermee beginnen",
+        "delete": "Verwijderen",
+        "name": "Naam",
+        "namePlaceholder": "Avondlezen",
+        "groups": {
+          "places": "Waar elk onderdeel komt",
+          "talk": "Het gesprek",
+          "reading": "Lezen",
+          "look": "Kleur en lucht"
+        },
+        "onlyWide": "Alleen op een breed scherm.",
+        "settings": {
+          "list": {
+            "label": "Je verzoeken",
+            "help": "De lijst van wat je gevraagd hebt."
+          },
+          "sphere": {
+            "label": "Bol",
+            "help": "Hij laat zien wat Bragnan doet en opent het menu."
+          },
+          "answer": {
+            "label": "Antwoord",
+            "help": "Naast het gesprek staat het hele antwoord in een eigen zijpaneel."
+          },
+          "box": {
+            "label": "Berichtvak",
+            "help": "Waar het staat voordat je iets vraagt. Het gaat naar beneden zodra er een gesprek is."
+          },
+          "flow": {
+            "label": "Wat er op het scherm staat",
+            "help": "Eén antwoord tegelijk, of elke vraag van het onderwerp na elkaar, zoals in een berichtenapp."
+          },
+          "fit": {
+            "label": "Lange antwoorden",
+            "help": "Een lang antwoord scrolt binnen zijn kaart, of wordt helemaal getoond en de pagina scrolt."
+          },
+          "steps": {
+            "label": "Stappen",
+            "help": "Wat Bragnan deed om te antwoorden, wordt bovenaan het antwoord getoond of ingeklapt."
+          },
+          "greeting": {
+            "label": "Begroeting",
+            "help": "De zin onder de bol, voordat je iets vraagt."
+          },
+          "swipe": {
+            "label": "Veeg tussen antwoorden",
+            "help": "Op een telefoon veeg je naar een andere vraag van het onderwerp."
+          },
+          "width": {
+            "label": "Breedte van het gesprek",
+            "help": "Hoe lang de regels zijn die je leest."
+          },
+          "text": {
+            "label": "Grootte van de tekst",
+            "help": "De tekst van de antwoorden."
+          },
+          "density": {
+            "label": "Tussenruimte",
+            "help": "De ruimte tussen de regels en tussen de delen van een antwoord."
+          },
+          "sky": {
+            "label": "Lucht",
+            "help": "Rond de bol beweegt wat Bragnan weet langzaam, of blijft stilstaan."
+          },
+          "colour": {
+            "label": "Kleur",
+            "help": "De kleur die je voor de hele app hebt gekozen, of een kleur voor deze indeling."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Naast de bol",
+            "left": "Kolom links",
+            "right": "Kolom rechts",
+            "button": "Achter een knop"
+          },
+          "sphere": {
+            "above": "Boven",
+            "side": "Aan de zijkant",
+            "small": "Klein",
+            "none": "Geen"
+          },
+          "answer": {
+            "here": "In het gesprek",
+            "side": "Rechts"
+          },
+          "box": {
+            "bottom": "Onderaan",
+            "middle": "In het midden"
+          },
+          "flow": {
+            "one": "Eén antwoord",
+            "thread": "Heel onderwerp"
+          },
+          "fit": {
+            "scrolls": "In de kaart",
+            "whole": "Volledig"
+          },
+          "steps": {
+            "folded": "Ingeklapt",
+            "open": "Getoond"
+          },
+          "greeting": {
+            "shown": "Getoond",
+            "hidden": "Verborgen"
+          },
+          "swipe": {
+            "no": "Nee",
+            "yes": "Ja"
+          },
+          "width": {
+            "usual": "Gebruikelijk",
+            "narrow": "Smal",
+            "wide": "Breed",
+            "full": "Volledige breedte"
+          },
+          "text": {
+            "usual": "Gebruikelijk",
+            "small": "Klein",
+            "large": "Groot"
+          },
+          "density": {
+            "usual": "Gebruikelijk",
+            "compact": "Dicht",
+            "airy": "Luchtig"
+          },
+          "sky": {
+            "live": "Bewegend",
+            "calm": "Stil"
+          },
+          "colour": {
+            "mine": "Die van de app",
+            "own": "Eigen"
+          }
+        },
+        "wholeInThread": "Met het hele onderwerp op het scherm worden antwoorden altijd volledig getoond.",
+        "moments": {
+          "label": "Wat het voorbeeld toont",
+          "talk": "Met een antwoord",
+          "rest": "Bij de start"
+        },
+        "drag": "Sleep de lijst, de bol, het antwoord of het berichtvak naar zijn plek, of kies ernaast.",
+        "onPhone": "Op een telefoon staat niets naast elkaar: alleen wat daar zin heeft, blijft behouden.",
+        "away": "Niet op het scherm. Druk om het terug te zetten:",
+        "nothingAway": "Zet hier wat je niet op het scherm wilt: de lijst of de bol.",
+        "putBackInfo": "Zet het terug op het startscherm, op zijn gebruikelijke plek.",
+        "same": "Dit is hetzelfde als “{name}”.",
+        "useIt": "“{name}” kiezen",
+        "unchanged": "Er is nog niets veranderd.",
+        "nameFirst": "Geef het eerst een naam.",
+        "save": "Opslaan en gebruiken",
+        "saveInfo": "Het wordt bij je account bewaard en je startscherm neemt het meteen over. Je kunt het later wijzigen of verwijderen.",
+        "saveForAll": "Voor iedereen opslaan",
+        "saveForAllInfo": "Iedereen hier die geen indeling heeft gekozen, krijgt het meteen. Wie er een heeft gekozen, houdt de zijne.",
+        "back": "Terug",
+        "sample": {
+          "firstAsked": "Welke trein naar Lissabon op vrijdag?",
+          "firstAnswer": "De 08:12 is de snelste: 2 u 50, met nog een zitplaats aan een tafel vrij.",
+          "lastAsked": "Plan drie dagen daar",
+          "lastAnswer": "Hier zijn drie dagen met tijd om te wandelen. Vrijdag: de oude stad en haar uitzichtpunten, daarna dineren aan de rivier.",
+          "lastAnswerMore": "Zaterdag: de musea in de ochtend, het strand in de middag. Zondag: de markt, en de trein om 17:40.",
+          "listed1": "Facturen van november",
+          "listed2": "Cadeau voor Sam",
+          "listed3": "Notities van de vergadering",
+          "steps": "3 stappen"
+        }
       }
     },
     "currentDeviceInfo": "Het apparaat dat je nu gebruikt.",
@@ -14429,7 +14626,22 @@
         "value_presence-wide": "Presence, breed: op een breed scherm blijven de bol, de stappen en wat hij doet aan de linkerkant. Het antwoord heeft alle ruimte aan de rechterkant.",
         "value_classic": "Klassiek: je verzoeken in een kolom die inklapt, het gesprek als een draad in het midden, het berichtvenster eronder. Geen bol.",
         "value_workbench": "Werkbank: je verzoeken, dan het gesprek in korte bubbels. Aan de rechterkant wat Bragnan nu doet, en onder een lijn het volledige antwoord.",
-        "value_focus": "Lezen: één groot antwoord en niets anders. Je verzoeken zitten achter een knop boven het berichtvenster."
+        "value_focus": "Lezen: één groot antwoord en niets anders. Je verzoeken zitten achter een knop boven het berichtvenster.",
+        "value_made": "Een indeling die je beheerders hebben gemaakt"
+      },
+      "instance_accent": {
+        "name": "Kleur van de interface",
+        "about": "De kleur van knoppen, links en de bol, voor wie geen kleur koos. Het is ook die van de pagina om in te loggen.",
+        "value_violet": "Violet",
+        "value_blue": "Blauw",
+        "value_sky": "Hemelsblauw",
+        "value_teal": "Blauwgroen",
+        "value_green": "Groen",
+        "value_amber": "Amber",
+        "value_orange": "Oranje",
+        "value_red": "Rood",
+        "value_pink": "Roze",
+        "value_grey": "Grijs"
       },
       "feature_morning_brief": {
         "name": "Ochtendbriefing",
@@ -16312,6 +16524,11 @@
       "title": "Wat gepland is naar de nieuwe tijdzone verplaatsen?",
       "what": "Automatiseringen en herinneringen die nog de tijd van ‘{from}’ volgen: {count}. Als u ze verplaatst, houdt elk zijn uur op de klok, nu in de tijd van ‘{to}’: 08:00 blijft 08:00.",
       "do": "Verplaatsen"
+    },
+    "homeLayout": {
+      "title": "“{name}” verwijderen?",
+      "what": "Deze indeling gaat verloren. Als het de indeling op je scherm is, ga je terug naar die van de instantie.",
+      "do": "Verwijderen"
     }
   },
   "brief": {

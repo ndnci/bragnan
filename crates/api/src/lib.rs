@@ -606,6 +606,11 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/search", get(routes::requests::search))
         .route("/runs/find", post(routes::requests::find))
         .route("/me/layouts/suggest", post(routes::requests::suggest_layouts))
+        .route("/me/layouts", post(routes::me::create_layout))
+        .route(
+            "/me/layouts/{id}",
+            put(routes::me::update_layout).delete(routes::me::delete_layout),
+        )
         .route("/runs/board", get(routes::board::cards))
         .route("/runs/board/stream", get(routes::board::stream))
         .route("/runs/board/{card}", delete(routes::board::put_away))

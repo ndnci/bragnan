@@ -15,6 +15,7 @@ import { LinkCards } from "./answer/links";
 import { MediaLink } from "./answer/Media";
 import { ViewBlock } from "./answer/ViewBlock";
 import { Enlargeable } from "./pictures";
+import { useLayout } from "../layout";
 import { useApp } from "../state";
 import { MONO } from "./fonts";
 import { useTheme, type Theme } from "./theme";
@@ -37,17 +38,29 @@ export function Markdown({
   writing?: boolean;
 }) {
   const inside = useContext(Inside);
+  const { text, density } = useLayout().made as Record<string, string>;
+  const fontSize = SIZES[text!]!;
+  const lineHeight = Math.round(fontSize * LINES[density!]!);
+  const reading = useMemo(() => ({ fontSize, lineHeight }), [fontSize, lineHeight]);
   const blocks = useMemo(() => parseMarkdown(source, { app: true, whole: !writing }), [source, writing]);
   return (
     <Inside.Provider value={inside + 1}>
       <Muted.Provider value={muted}>
-        <View style={styles.blocks}>
-          <Blocks blocks={blocks} />
-        </View>
+        <Reading.Provider value={reading}>
+          <View style={[styles.blocks, { gap: GAPS[density!] }]}>
+            <Blocks blocks={blocks} />
+          </View>
+        </Reading.Provider>
       </Muted.Provider>
     </Inside.Provider>
   );
 }
+
+/** What the arrangement of the home screen says of reading (ADR-0259): the size of the words, and the room between them. */
+const SIZES: Record<string, number> = { small: 14.5, usual: 16, large: 19 };
+const LINES: Record<string, number> = { compact: 1.28, usual: 1.4375, airy: 1.7 };
+const GAPS: Record<string, number> = { compact: 6, usual: 10, airy: 17 };
+const Reading = createContext({ fontSize: 16, lineHeight: 23 });
 
 /** Text beside something more important: smaller and paler. */
 const Muted = createContext(false);
@@ -158,6 +171,7 @@ function PlayedOrWritten({ block }: { block: Extract<Block, { kind: "paragraph" 
 function Paragraph({ content }: { content: Inline[] }) {
   const theme = useTheme();
   const muted = useContext(Muted);
+  const reading = useContext(Reading);
   const pictures = content.filter((c) => c.kind === "image");
   const words = content.filter((c) => c.kind !== "image");
   return (
@@ -165,7 +179,12 @@ function Paragraph({ content }: { content: Inline[] }) {
       {words.some((c) => c.kind !== "break") && (
         <Text
           selectable
-          style={[styles.text, { color: theme.text }, muted && [styles.small, { color: theme.muted }]]}
+          style={[
+            styles.text,
+            reading,
+            { color: theme.text },
+            muted && [styles.small, { color: theme.muted }],
+          ]}
         >
           <Words content={words} />
         </Text>
@@ -329,7 +348,7 @@ function Code({ text, lang, closed }: { text: string; lang: string; closed: bool
 }
 
 const styles = StyleSheet.create({
-  blocks: { gap: 10 },
+  blocks: {},
   text: { fontSize: 16, lineHeight: 23 },
   small: { fontSize: 14, lineHeight: 20 },
   heading: { fontWeight: "600", lineHeight: 25, marginTop: 4 },

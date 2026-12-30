@@ -4,12 +4,15 @@ import { Animated, Easing } from "react-native";
 import Svg, { Circle, Defs, RadialGradient, Stop } from "react-native-svg";
 import type { Box } from "@bragnan/presence/projection";
 import { BEAT_SECONDS } from "@bragnan/presence/stage";
-import { sphereTargets, stateColors, type PresenceState, type SphereTheme } from "@bragnan/presence/states";
+import { sphereTargets, stateColor, type PresenceState, type SphereTheme } from "@bragnan/presence/states";
+import { tintedHex } from "@bragnan/presence/tint";
+import { useTint } from "@/accent";
 import { useStill } from "./still";
 
 export function StillOrb({ state, theme, box }: { state: PresenceState; theme: SphereTheme; box: Box }) {
   const { state: color, dim, beats } = sphereTargets[state];
-  const light = stateColors[theme][color];
+  const tint = useTint();
+  const light = stateColor(theme, color, tint);
   const size = box.width * 1.6;
   const glow = useBeat(!!beats);
   return (
@@ -35,7 +38,7 @@ export function StillOrb({ state, theme, box }: { state: PresenceState; theme: S
         </Defs>
         <Circle cx={80} cy={80} r={80} fill="url(#halo)" />
         {/* The sphere is of the night on both screens. */}
-        <Circle cx={80} cy={80} r={50} fill="#1a1638" />
+        <Circle cx={80} cy={80} r={50} fill={tintedHex("#1a1638", tint)} />
         <Circle cx={80} cy={80} r={50} fill="url(#ball)" />
       </Svg>
     </Animated.View>

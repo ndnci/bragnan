@@ -1274,6 +1274,24 @@
       "label": "Hologram above the sphere",
       "help": "While Bragnan works, the sphere projects what it is doing: searching, writing, sending… Your device draws it, not the server."
     },
+    "accent": {
+      "label": "Colour",
+      "about": "Buttons, links and the sphere, in browsers, on your phone and on your computer. What is done, needs care or failed keeps its own colours.",
+      "names": {
+        "violet": "Violet",
+        "blue": "Blue",
+        "sky": "Sky blue",
+        "teal": "Teal",
+        "green": "Green",
+        "amber": "Amber",
+        "orange": "Orange",
+        "red": "Red",
+        "pink": "Pink",
+        "grey": "Grey"
+      },
+      "ofInstance": "Default here",
+      "follow": "Go back to the default here ({name})"
+    },
     "layout": {
       "label": "Arrangement of the home screen",
       "about": "Only the home screen changes, everywhere you are signed in: in browsers, and in the phone app.",
@@ -1353,6 +1371,185 @@
       "preview": {
         "label": "Live view of what it does",
         "help": "While Bragnan works, you see what it is doing: searching, writing, sending… The sphere projects it above it. Without the sphere, it is a picture in the page. Your device draws it, not the server."
+      },
+      "make": {
+        "title": "Make your own",
+        "titleChange": "Change your arrangement",
+        "about": "Choose where each part goes, how wide the conversation is, the size of the text, the colour… You see what it gives as you go.",
+        "aboutForAll": "Choose where each part goes, how wide the conversation is, the size of the text, the colour… People who choose nothing have the one you make.",
+        "start": "Start",
+        "yours": "Arrangements made here",
+        "ownHint": "You made this one.",
+        "ofAdministrators": "Made by your administrators",
+        "ofAdministratorsHint": "People here who choose nothing have this one. Start from it to make yours.",
+        "more": "What else to do with “{name}”",
+        "change": "Change",
+        "copy": "Start from this one",
+        "delete": "Delete",
+        "name": "Name",
+        "namePlaceholder": "Evening reading",
+        "groups": {
+          "places": "Where each part goes",
+          "talk": "The conversation",
+          "reading": "Reading",
+          "look": "Colour and sky"
+        },
+        "onlyWide": "On a wide screen only.",
+        "settings": {
+          "list": {
+            "label": "Your requests",
+            "help": "The list of what you asked."
+          },
+          "sphere": {
+            "label": "Sphere",
+            "help": "It shows what Bragnan is doing, and opens the menu."
+          },
+          "answer": {
+            "label": "Answer",
+            "help": "Beside the conversation, the whole answer has a side of its own."
+          },
+          "box": {
+            "label": "Message box",
+            "help": "Where it is before you ask anything. It goes down as soon as there is a conversation."
+          },
+          "flow": {
+            "label": "What is on screen",
+            "help": "One answer at a time, or every question of the topic one after the other, as in a messaging app."
+          },
+          "fit": {
+            "label": "Long answers",
+            "help": "A long answer scrolls inside its card, or shows whole and the page scrolls."
+          },
+          "steps": {
+            "label": "Steps",
+            "help": "What Bragnan did to answer, shown at the top of the answer or folded."
+          },
+          "greeting": {
+            "label": "Greeting",
+            "help": "The sentence under the sphere, before you ask anything."
+          },
+          "swipe": {
+            "label": "Swipe between answers",
+            "help": "On a phone, swipe to go to another question of the topic."
+          },
+          "width": {
+            "label": "Width of the conversation",
+            "help": "How long the lines you read are."
+          },
+          "text": {
+            "label": "Size of the text",
+            "help": "The text of the answers."
+          },
+          "density": {
+            "label": "Spacing",
+            "help": "The room between the lines and between the parts of an answer."
+          },
+          "sky": {
+            "label": "Sky",
+            "help": "Around the sphere, what Bragnan knows moves slowly, or stays still."
+          },
+          "colour": {
+            "label": "Colour",
+            "help": "The colour you chose for the whole app, or one for this arrangement."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Beside the sphere",
+            "left": "Column on the left",
+            "right": "Column on the right",
+            "button": "Behind a button"
+          },
+          "sphere": {
+            "above": "Above",
+            "side": "On the side",
+            "small": "Small",
+            "none": "None"
+          },
+          "answer": {
+            "here": "In the conversation",
+            "side": "On the right"
+          },
+          "box": {
+            "bottom": "At the bottom",
+            "middle": "In the middle"
+          },
+          "flow": {
+            "one": "One answer",
+            "thread": "Whole topic"
+          },
+          "fit": {
+            "scrolls": "In its card",
+            "whole": "Whole"
+          },
+          "steps": {
+            "folded": "Folded",
+            "open": "Shown"
+          },
+          "greeting": {
+            "shown": "Shown",
+            "hidden": "Hidden"
+          },
+          "swipe": {
+            "no": "No",
+            "yes": "Yes"
+          },
+          "width": {
+            "usual": "Usual",
+            "narrow": "Narrow",
+            "wide": "Wide",
+            "full": "Whole width"
+          },
+          "text": {
+            "usual": "Usual",
+            "small": "Small",
+            "large": "Large"
+          },
+          "density": {
+            "usual": "Usual",
+            "compact": "Tight",
+            "airy": "Airy"
+          },
+          "sky": {
+            "live": "Moving",
+            "calm": "Still"
+          },
+          "colour": {
+            "mine": "The one of the app",
+            "own": "Its own"
+          }
+        },
+        "wholeInThread": "With the whole topic on screen, answers always show whole.",
+        "moments": {
+          "label": "What the example shows",
+          "talk": "With an answer",
+          "rest": "At the start"
+        },
+        "drag": "Drag the list, the sphere, the answer or the message box to its place, or choose beside.",
+        "onPhone": "On a phone nothing is side by side: only what makes sense there is kept.",
+        "away": "Not on screen. Press to put it back:",
+        "nothingAway": "Drop here what you do not want on screen: the list or the sphere.",
+        "putBackInfo": "Puts it back on the home screen, at its usual place.",
+        "same": "This is the same as “{name}”.",
+        "useIt": "Choose “{name}”",
+        "unchanged": "Nothing changed yet.",
+        "nameFirst": "Give it a name first.",
+        "save": "Save and use it",
+        "saveInfo": "It is kept with your account, and your home screen takes it at once. You can change or delete it later.",
+        "saveForAll": "Save for everyone",
+        "saveForAllInfo": "Everyone here who has chosen no arrangement gets it at once. Those who chose one keep theirs.",
+        "back": "Back",
+        "sample": {
+          "firstAsked": "Which train to Lisbon on Friday?",
+          "firstAnswer": "The 08:12 is the fastest: 2 h 50, with a table seat left.",
+          "lastAsked": "Plan three days there",
+          "lastAnswer": "Here are three days that leave time to walk. Friday: the old town and its viewpoints, then dinner by the river.",
+          "lastAnswerMore": "Saturday: the museums in the morning, the beach in the afternoon. Sunday: the market, and the train at 17:40.",
+          "listed1": "Invoices of November",
+          "listed2": "Gift for Sam",
+          "listed3": "Notes of the meeting",
+          "steps": "3 steps"
+        }
       }
     },
     "currentDeviceInfo": "The device you are using right now.",
@@ -14429,7 +14626,22 @@
         "value_presence-wide": "Presence, wide: on a wide screen, the sphere, its steps and what it is doing stay on the left. The answer has all the room on the right.",
         "value_classic": "Classic: your requests in a column that folds, the conversation as a thread in the middle, the message box under it. No sphere.",
         "value_workbench": "Workbench: your requests, then the conversation in short bubbles. On the right, what Bragnan is doing now, and under a line the whole answer.",
-        "value_focus": "Reading: one large answer and nothing else. Your requests are behind a button above the message box."
+        "value_focus": "Reading: one large answer and nothing else. Your requests are behind a button above the message box.",
+        "value_made": "An arrangement your administrators made"
+      },
+      "instance_accent": {
+        "name": "Colour of the interface",
+        "about": "The colour of buttons, links and the sphere, for who chose none. It is also the one of the page to sign in.",
+        "value_violet": "Violet",
+        "value_blue": "Blue",
+        "value_sky": "Sky blue",
+        "value_teal": "Teal",
+        "value_green": "Green",
+        "value_amber": "Amber",
+        "value_orange": "Orange",
+        "value_red": "Red",
+        "value_pink": "Pink",
+        "value_grey": "Grey"
       },
       "feature_morning_brief": {
         "name": "Morning brief",
@@ -16312,6 +16524,11 @@
       "title": "Move what is planned to the new time zone?",
       "what": "Automations and reminders that still go by the time of “{from}”: {count}. If you move them, each keeps its hour on the clock, in the time of “{to}”: 08:00 stays 08:00.",
       "do": "Move them"
+    },
+    "homeLayout": {
+      "title": "Delete “{name}”?",
+      "what": "This arrangement is lost. If it is the one on your screen, you go back to the one of the instance.",
+      "do": "Delete it"
     }
   },
   "brief": {

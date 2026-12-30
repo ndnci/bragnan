@@ -122,7 +122,7 @@ itself: see [Bragnan in your code editor](coding-agents.md#bragnan-in-your-code-
 | `bragnan goals` | the [goals](goals.md) Bragnan keeps at; `goals add <goal> --when <how it is known> --turns 8`, `show`, `pause`, `resume`, `turns <goal> <number>`, `stop`, `remove` |
 | `bragnan packs` | the [packs](packs.md) there are; `packs show <pack>`, `add <pack>` (`--only`, `--without`, `--start`), `remove`, and `parts` then `make` for one of yours; a file does as well as a name |
 | `bragnan checks` | [your own checks](checks.md); `checks try <file.js> --action <action>`, `add <name> <file.js>`, `show`, `change`, `on`, `off`, `remove` |
-| `bragnan settings` | your settings; `settings set language fr`; `settings layouts` draws the arrangements of the home screen, `--phone` those of a phone, `--ask "like a messenger"` lets your assistant say which ones suit you |
+| `bragnan settings` | your settings; `settings set language fr`; `settings layouts` draws the arrangements of the home screen, `--phone` those of a phone, `--ask "like a messenger"` lets your assistant say which ones suit you; `settings layouts --keep "Evening" --with list=left --with text=large` keeps one of your own, `--made` lists what it can be made of |
 | `bragnan admin settings` | the settings of the instance, for its administrators; `admin set`, `admin reset` |
 | `bragnan features` | what the instance can do and whether it is on, for its administrators; `features on browser`, `features off browser` |
 | `bragnan versions` | every version of Bragnan and what it changed, for its administrators: `versions 0.13.0` shows its notes, `--summary` and `--translate` ask your assistant |

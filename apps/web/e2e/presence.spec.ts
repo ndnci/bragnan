@@ -637,7 +637,7 @@ test("home as a thread: the whole topic, read as one scrolls, and nothing moves"
   // Found by its words or by what it does; the one on screen is marked.
   await page.goto("/account/home/layouts");
   const choice = page.getByTestId("layouts-window");
-  const cards = choice.locator(".layout-card");
+  const cards = choice.locator("[data-screen] .layout-card");
   await expect(cards).toHaveCount(LAYOUTS);
   await expect(choice.locator(".layout-card[data-current]")).toHaveAttribute(
     "data-testid",
