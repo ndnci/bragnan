@@ -235,6 +235,8 @@ const OPEN: &[&str] = &[
     "GET /share/{token}",
     "POST /shared/answer",
     "POST /shared/app",
+    "POST /shared/page",
+    "GET /shared/page/{slug}",
 ];
 /// Refuse a wrong signature, or a wrong secret in the address, as they would refuse a stranger.
 const SIGNED: &[&str] = &["POST /hooks/{id}", "POST /hooks/{id}/{token}"];

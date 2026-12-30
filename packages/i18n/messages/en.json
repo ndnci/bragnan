@@ -2247,7 +2247,10 @@
       "authorize_url": "Enter the address of the sign-in page (https://).",
       "goal_under_way": "This conversation already has a goal under way.",
       "goal_private": "A private conversation has no goal: nothing of it is kept.",
-      "goals_full": "{$goalsOpen} goals are already under way. Wait for one to end, or give one up."
+      "goals_full": "{$goalsOpen} goals are already under way. Wait for one to end, or give one up.",
+      "nothing": "Nothing here can be shown to visitors.",
+      "of_a_space": "This page is shared with a whole space: it stays on the list of everyone there.",
+      "with_password": "A page with a password cannot be listed by search engines."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -4873,6 +4876,9 @@
       },
       "call": {
         "over": "Call over"
+      },
+      "page": {
+        "shared": "A page shared with you"
       }
     },
     "allRead": "You have read everything.",
@@ -15137,6 +15143,12 @@
         "about": "People can ask Bragnan to go over its answer point by point against what they asked, and to correct it before they see it. It proposes this itself when a request has many conditions. Each check uses the model again, {$answerCorrections} corrections at most.",
         "value_on": "On: people choose it for a request",
         "value_off": "Off: it cannot be chosen"
+      },
+      "feature_public_pages": {
+        "name": "Putting a page on the web",
+        "about": "A page somebody arranged gets an address that anyone can open without an account, behind a password if its owner wants one, and until the day they choose. Visitors see the words, tables, pictures, clocks and links on it, never what the person has, such as emails or tasks. It needs a role that may share by link. Showing a page to people of this Bragnan does not need it.",
+        "value_on": "On: people whose role allows it can put their pages on the web",
+        "value_off": "Off: no page is put on the web, and the addresses given already open nothing"
       }
     },
     "amounts": {
@@ -16798,6 +16810,21 @@
       "title": "Remove “{name}” from this page?",
       "what": "A note or a pinned answer is deleted for good. What comes from elsewhere in Bragnan stays there.",
       "do": "Remove"
+    },
+    "pageShare": {
+      "title": "Stop sharing this page with {name}?",
+      "what": "It leaves their list at once. You can share it with them again later.",
+      "do": "Stop sharing"
+    },
+    "pageLeave": {
+      "title": "Take “{name}” off your list?",
+      "what": "You no longer see this page. {owner} can share it with you again.",
+      "do": "Take off"
+    },
+    "publicPage": {
+      "title": "Take “{name}” off the web?",
+      "what": "Its address stops working for everyone. If you put the page on the web again, it gets another address.",
+      "do": "Take off the web"
     }
   },
   "brief": {
@@ -17205,11 +17232,16 @@
       "turn": "Turns Bragnan over: on the other side, the pages you arrange yourself. Alt+P does the same.",
       "back": "Shows Bragnan again, where you left it. Alt+P does the same.",
       "arrange": "Moves, resizes, changes and removes what is on this page. Each change is saved at once.",
-      "new": "A page starts empty, or with widgets already on it. Only you see it.",
+      "new": "A page starts empty, or with widgets already on it. Only you see it, until you share it.",
       "add": "Puts your calendar, a table, a note, an app and more on this page. What it shows stays in its own place.",
       "upload": "The picture goes to your files, then on this page.",
       "askNew": "Clears this widget for another subject. The conversation stays in your requests.",
-      "askOpen": "Shows this conversation on the home screen, with everything Bragnan did for it."
+      "askOpen": "Shows this conversation on the home screen, with everything Bragnan did for it.",
+      "share": "Shows this page to people you choose, or to anyone on the web. Nothing changes until you confirm.",
+      "invite": "Opens People, where you create a shared space and invite somebody to it.",
+      "put": "Anyone who has the address sees the widgets listed here. You can take the page off at any time.",
+      "update": "Visitors see the page as it is now, at the same address.",
+      "keep": "Keeps these choices. The address stays the same."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price."
   },
@@ -17549,7 +17581,8 @@
       "imageAbout": "The most recent ones are listed. Search to find another one.",
       "imageChoose": "Choose a picture",
       "imageNone": "No picture matches.",
-      "imageUpload": "Upload a picture"
+      "imageUpload": "Upload a picture",
+      "someRows": "{shown} of {total} rows."
     },
     "agenda": {
       "none": "No calendar is connected.",
@@ -17678,6 +17711,66 @@
       "doAbout": "You see it when you come to Bragnan. The home screen stays one press away.",
       "undo": "Open the home screen first",
       "undoAbout": "This page stays here with the others."
+    },
+    "emptySeen": "Nothing here yet.",
+    "share": {
+      "open": "Share",
+      "menu": "Share…",
+      "title": "Share “{name}”",
+      "where": "Who with",
+      "people": "With people",
+      "web": "On the web",
+      "webAbout": "Anyone who has its address opens this page, without an account.",
+      "shared": "Shared",
+      "sharedAbout": "People or spaces you chose see this page too.",
+      "intro": "They find this page beside their own. A widget such as “Tasks” or “Email” shows each person what is theirs, never what is yours. A table, an app or a picture shows to those who may open it.",
+      "with": "Person or space",
+      "withWho": "Choose who",
+      "spaces": "Shared spaces",
+      "persons": "People",
+      "whole": "Everyone in this space",
+      "right": "What they can do",
+      "rightOf": "What {name} can do",
+      "rights": {
+        "see": {
+          "name": "See",
+          "about": "They look at the page and use its widgets."
+        },
+        "change": {
+          "name": "Change",
+          "about": "They also add, move and remove widgets."
+        }
+      },
+      "needsWho": "Choose who first.",
+      "alone": "Nobody to share it with yet",
+      "aloneBody": "A page is shared with the people of your shared spaces. Create a space and invite somebody to it first.",
+      "invite": "Invite somebody",
+      "stop": "Stop sharing with {name}",
+      "by": "By {name}",
+      "seeing": "Shared by {name}. You can see it, not change it.",
+      "changing": "Shared by {name}. You can change it.",
+      "leave": "Take off my list"
+    },
+    "public": {
+      "intro": "The page gets an address. Anyone who has it opens the page, without an account. You can take it off at any time, here or in My Bragnan, Devices.",
+      "off": "An administrator has turned off pages on the web. You can only take this one off.",
+      "seen": "Visitors see",
+      "kept": "Stays out",
+      "keptAbout": "These show what is yours, or act in your name: they never leave your account.",
+      "nothing": "No widget of this page can be shown to visitors. Add a note, a table, a picture or shortcuts first.",
+      "follows": "Follow my changes",
+      "followsHint": "Visitors see each change of the page soon after you make it. Off, they see the page as it is now, until you show them the new one.",
+      "listed": "Let search engines list it",
+      "listedHint": "It can then appear in the results of Google and others.",
+      "listedLocked": "A page with a password cannot be listed.",
+      "ends": "Last day on the web",
+      "endsHint": "The address opens nothing after it. Without a day, the page stays until you take it off.",
+      "until": "until {day}",
+      "outdatedBody": "You changed the page since. Visitors still see the one of {day}.",
+      "update": "Show the new version",
+      "noWeather": "The weather cannot be read right now.",
+      "mine": "My pages on the web",
+      "noEnd": "Without a last day"
     }
   }
 }

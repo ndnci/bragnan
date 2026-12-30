@@ -161,7 +161,8 @@
     "/import",
     "/connect",
     "/shared",
-    "/p/{address}"
+    "/p/{address}",
+    "/page/{address}"
   ],
   "sections": {
     "general": "/account/general",

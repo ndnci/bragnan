@@ -42,6 +42,8 @@ interface TileRule {
   least: readonly number[];
   /** One per page is enough. */
   once: boolean;
+  /** Visitors of a page on the web see it. */
+  public?: boolean;
 }
 
 /** Pages of a person at most, and tiles on one. */
@@ -52,6 +54,15 @@ const RULES = new Map<string, TileRule>(contract.tiles.map((t) => [t.id, t]));
 /** One of a later version of the server is not known here. */
 export const isTileKind = (kind: string): kind is TileKind =>
   (TILE_KINDS as readonly string[]).includes(kind);
+
+/** Columns and rows of a table that are on a page: all of them are on its own screen. */
+export const { columns: TABLE_COLUMNS, rows: TABLE_ROWS } = contract.table;
+
+/** What visitors of a page on the web would see, and what stays out of it (ADR-0270). */
+export function forVisitors<T extends { kind: string }>(tiles: readonly T[]): { seen: T[]; kept: T[] } {
+  const seen = (t: T) => RULES.get(t.kind)?.public === true;
+  return { seen: tiles.filter(seen), kept: tiles.filter((t) => !seen(t)) };
+}
 
 export function leastOf(kind: string): readonly [number, number] {
   const [w = 1, h = 1] = RULES.get(kind)?.least ?? [];

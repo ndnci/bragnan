@@ -253,6 +253,8 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("file_links", RIGHT),
     ("answer_links", RIGHT),
     ("public_apps", RIGHT),
+    ("page_shares", RIGHT),
+    ("public_pages", RIGHT),
     ("drive_shares", RIGHT),
     ("oauth_connections", LIVE),
     ("oauth_attempts", LIVE),

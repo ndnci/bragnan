@@ -1,13 +1,22 @@
 "use client";
 
 import { ActionIcon, Button, Menu, Pagination, TextInput, Tooltip, UnstyledButton } from "@mantine/core";
-import { IconDots, IconHome, IconPencil, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react";
+import {
+  IconDots,
+  IconHome,
+  IconPencil,
+  IconPlus,
+  IconSearch,
+  IconShare2,
+  IconTrash,
+  IconUserMinus,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { MOST_PAGES, pagesWith, startTiles, STARTS, type Start } from "@bragnan/client/pages";
 import { fold } from "@bragnan/client/table";
 import { errorMessage } from "@/lib/errors";
-import { useDeletePage, usePages, type Page } from "@/lib/pages";
+import { isOwn, mayChange, useDeletePage, useLeavePage, usePages, type Page } from "@/lib/pages";
 import { useFirstPage } from "@/lib/preferences";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
@@ -18,6 +27,7 @@ import { ListSkeleton, useNotify } from "../panels/ui";
 import { PageMark, useTone } from "./meta";
 import { Miniature } from "./Miniature";
 import { PageForm } from "./PageForm";
+import { PageBadges, SharePage } from "./SharePage";
 
 /** Cards on one page of the list. */
 const PER_PAGE = 12;
@@ -37,7 +47,8 @@ export function Overview() {
   const found = pagesWith(all, search, fold);
   const last = Math.max(1, Math.ceil(found.length / PER_PAGE));
   const shown = Math.min(at, last);
-  const full = all.length >= MOST_PAGES;
+  // Those of others are not counted.
+  const full = all.filter(isOwn).length >= MOST_PAGES;
 
   return (
     <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-6">
@@ -135,9 +146,12 @@ function PageCard({ page, onEdit }: { page: Page; onEdit: () => void }) {
   const tone = useTone();
   const sure = useSure();
   const remove = useDeletePage();
+  const leave = useLeavePage();
   const notify = useNotify();
   const [first, setFirst] = useFirstPage();
   const opens = first === page.id;
+  const [sharing, setSharing] = useState(false);
+  const own = isOwn(page);
   return (
     <li className="page-card" style={tone(page.colour)} data-testid="page-card">
       <UnstyledButton className="page-card-open" onClick={() => go({ panel: null, pages: page.id })}>
@@ -149,19 +163,27 @@ function PageCard({ page, onEdit }: { page: Page; onEdit: () => void }) {
               {page.name}
             </span>
             <span className="block truncate text-xs text-muted">
-              {t("holds", { count: page.tiles.length })} · {ago(page.updated_at)}
+              {page.owner != null
+                ? t("share.by", { name: page.owner })
+                : t("holds", { count: page.tiles.length })}{" "}
+              · {ago(page.updated_at)}
             </span>
           </span>
         </span>
       </UnstyledButton>
-      {opens && (
-        <InfoBadge
-          info={t("first.badgeInfo")}
-          className="absolute! end-3 top-3 normal-case!"
-          leftSection={<IconHome size={12} aria-hidden="true" />}
-        >
-          {t("first.badge")}
-        </InfoBadge>
+      {(opens || page.shared || page.on_the_web) && (
+        <span className="absolute end-2.5 top-2.5 flex gap-1.5">
+          {opens && (
+            <InfoBadge
+              info={t("first.badgeInfo")}
+              className="normal-case!"
+              leftSection={<IconHome size={12} aria-hidden="true" />}
+            >
+              {t("first.badge")}
+            </InfoBadge>
+          )}
+          <PageBadges page={page} />
+        </span>
       )}
       <Menu position="bottom-end" withinPortal>
         <Tooltip label={t("more", { name: page.name })}>
@@ -177,9 +199,11 @@ function PageCard({ page, onEdit }: { page: Page; onEdit: () => void }) {
           </Menu.Target>
         </Tooltip>
         <Menu.Dropdown>
-          <Menu.Item leftSection={<IconPencil size={16} aria-hidden="true" />} onClick={onEdit}>
-            {t("form.edit")}
-          </Menu.Item>
+          {mayChange(page) && (
+            <Menu.Item leftSection={<IconPencil size={16} aria-hidden="true" />} onClick={onEdit}>
+              {t("form.edit")}
+            </Menu.Item>
+          )}
           <Menu.Item
             leftSection={<IconHome size={16} aria-hidden="true" />}
             onClick={() => setFirst(opens ? "" : page.id)}
@@ -189,17 +213,42 @@ function PageCard({ page, onEdit }: { page: Page; onEdit: () => void }) {
               {t(opens ? "first.undoAbout" : "first.doAbout")}
             </span>
           </Menu.Item>
-          <Menu.Item
-            color="red"
-            leftSection={<IconTrash size={16} aria-hidden="true" />}
-            onClick={() =>
-              void sure("page", { name: page.name }, () => remove.mutate(page.id, { onError: notify.error }))
-            }
-          >
-            {t("delete")}
-          </Menu.Item>
+          {own ? (
+            <>
+              <Menu.Item
+                leftSection={<IconShare2 size={16} aria-hidden="true" />}
+                onClick={() => setSharing(true)}
+              >
+                {t("share.menu")}
+              </Menu.Item>
+              <Menu.Item
+                color="red"
+                leftSection={<IconTrash size={16} aria-hidden="true" />}
+                onClick={() =>
+                  void sure("page", { name: page.name }, () =>
+                    remove.mutate(page.id, { onError: notify.error }),
+                  )
+                }
+              >
+                {t("delete")}
+              </Menu.Item>
+            </>
+          ) : (
+            <Menu.Item
+              color="red"
+              leftSection={<IconUserMinus size={16} aria-hidden="true" />}
+              onClick={() =>
+                void sure("pageLeave", { name: page.name, owner: page.owner ?? "" }, () =>
+                  leave.mutate(page.id, { onError: notify.error }),
+                )
+              }
+            >
+              {t("share.leave")}
+            </Menu.Item>
+          )}
         </Menu.Dropdown>
       </Menu>
+      {sharing && <SharePage page={page} onClose={() => setSharing(false)} />}
     </li>
   );
 }

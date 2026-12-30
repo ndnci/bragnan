@@ -992,6 +992,42 @@ enum PageCmd {
         #[arg(long)]
         yes: bool,
     },
+    /// Share one with a person or a shared space; without a name, who sees it and who it can be shared with
+    Share {
+        page: String,
+        #[arg(value_name = "PERSON|SPACE")]
+        with: Option<String>,
+        /// They may change it too, and not only see it
+        #[arg(long)]
+        change: bool,
+        /// Stop sharing it with them
+        #[arg(long, requires = "with", conflicts_with = "change")]
+        stop: bool,
+    },
+    /// Take one that somebody shared with you off your list
+    Leave { page: String },
+    /// Put one on the web, where anyone who has its address opens it; without one, those that are there
+    Web {
+        page: Option<String>,
+        /// Whether visitors see each change you make to it
+        #[arg(long, value_name = "on|off", value_parser = ["on", "off"])]
+        follow: Option<String>,
+        /// Ask visitors for a password, which you type now
+        #[arg(long)]
+        password: bool,
+        /// Ask for none any more
+        #[arg(long, conflicts_with = "password")]
+        no_password: bool,
+        /// Whether search engines may list it
+        #[arg(long, value_name = "on|off", value_parser = ["on", "off"])]
+        listed: Option<String>,
+        /// The last day it is there, such as 2027-07-14, or never
+        #[arg(long, value_name = "DAY|never")]
+        until: Option<String>,
+        /// Take it off the web
+        #[arg(long)]
+        stop: bool,
+    },
 }
 
 #[derive(Subcommand)]
@@ -1562,6 +1598,37 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(PageCmd::Take { page, tile }) => pages::take(c, &page, &tile, out).await?,
             Some(PageCmd::First { page }) => pages::first(c, page.as_deref(), out).await?,
             Some(PageCmd::Delete { page, yes }) => pages::delete(c, &page, yes, out).await?,
+            Some(PageCmd::Share {
+                page,
+                with,
+                change,
+                stop,
+            }) => match with {
+                None => pages::shares(c, &page, out).await?,
+                Some(who) if stop => pages::stop_sharing(c, &page, &who, out).await?,
+                Some(who) => pages::share(c, &page, &who, change, out).await?,
+            },
+            Some(PageCmd::Leave { page }) => pages::leave(c, &page, out).await?,
+            Some(PageCmd::Web { page: None, .. }) => pages::on_the_web(c, out).await?,
+            Some(PageCmd::Web {
+                page: Some(page),
+                follow,
+                password,
+                no_password,
+                listed,
+                until,
+                stop,
+            }) => {
+                let how = pages::Web {
+                    follow: follow.map(|f| f == "on"),
+                    password,
+                    no_password,
+                    listed: listed.map(|l| l == "on"),
+                    until,
+                    stop,
+                };
+                pages::web(c, &page, how, out).await?;
+            }
         },
         Cmd::Tables { action, search } => match action {
             None => tables::list(c, search.as_deref(), out).await?,

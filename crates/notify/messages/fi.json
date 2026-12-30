@@ -1,5 +1,6 @@
 {
   "open_link": "Avaa Bragnan: {url}",
+  "page_shared": "{name} jakoi tämän sivun kanssasi.",
   "email_footer": "Saat tämän sähköpostin, koska sähköposti-ilmoitukset ovat päällä. Muuta asetuksia kohdassa Oma Bragnan, Ilmoitukset.",
   "digest_subject": "Bragnan: {n} ilmoitusta",
   "digest_intro": "Tässä mitä on tapahtunut edellisen koosteen jälkeen:",

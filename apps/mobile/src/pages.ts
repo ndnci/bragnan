@@ -92,6 +92,68 @@ export function useDeletePage() {
   });
 }
 
+/** The caller may add, move and change what is on it; an older instance says nothing, and has only one's own. */
+export const mayChange = (page: Page) => page.access !== "see";
+export const isOwn = (page: Page) => !page.owner;
+
+/** Who a page is shared with, and who it can be (ADR-0270). */
+export function usePageShares(id: string) {
+  const api = useApi();
+  const { instance } = useApp();
+  return useQuery({
+    queryKey: ["pages", instance?.id, id, "shares"],
+    queryFn: () => unwrap(api.GET("/api/v1/pages/{id}/shares", { params: { path: { id } } })),
+  });
+}
+
+/** The pages of the person on the web. */
+export function usePublicPages() {
+  const api = useApi();
+  const { instance } = useApp();
+  return useQuery({
+    queryKey: ["pages", instance?.id, "public"],
+    queryFn: () => unwrap(api.GET("/api/v1/me/public-pages")),
+  });
+}
+
+/** What changes who sees a page: every page is read again after it. */
+function useSharing<T>(change: (api: ReturnType<typeof useApi>, given: T) => Promise<unknown>) {
+  const api = useApi();
+  const { instance } = useApp();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (given: T) => change(api, given),
+    onSettled: () => qc.invalidateQueries({ queryKey: ["pages", instance?.id] }),
+  });
+}
+
+export const useSharePage = (id: string) =>
+  useSharing((api, body: Schemas["PageShareRequest"]) =>
+    unwrap(api.PUT("/api/v1/pages/{id}/shares", { params: { path: { id } }, body })),
+  );
+export const useStopSharing = (id: string) =>
+  useSharing((api, share_id: string) =>
+    unwrap(api.DELETE("/api/v1/pages/{id}/shares/{share_id}", { params: { path: { id, share_id } } })),
+  );
+export const useLeavePage = () =>
+  useSharing((api, id: string) => unwrap(api.POST("/api/v1/pages/{id}/leave", { params: { path: { id } } })));
+export const usePublish = (id: string) =>
+  useSharing((api, body: Schemas["PutPublicPage"]) =>
+    unwrap(api.PUT("/api/v1/pages/{id}/public", { params: { path: { id } }, body })),
+  );
+export const useUnpublish = () =>
+  useSharing((api, id: string) =>
+    unwrap(api.DELETE("/api/v1/pages/{id}/public", { params: { path: { id } } })),
+  );
+
+/** Whether the person may put a page on the web here (ADR-0270). */
+export function useWebHere(): boolean {
+  const api = useApi();
+  const { instance } = useApp();
+  const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) }).data;
+  return !!me?.features?.includes("public_pages") && !!me.role?.capabilities.includes("share_links");
+}
+
 /** Whether this person has pages: an older instance has none, and they can be turned off. */
 export function usePagesHere(): boolean {
   const api = useApi();

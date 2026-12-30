@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { MOST_PAGES, MOST_TILES, piecesOf } from "@bragnan/client/pages";
 import { errorMessage } from "@/lib/errors";
-import { useAddTile, useCreatePage, usePages, type Page } from "@/lib/pages";
+import { isOwn, mayChange, useAddTile, useCreatePage, usePages, type Page } from "@/lib/pages";
 import { useUi } from "@/lib/store";
 import { Alert } from "../Alert";
 import { SubmitButton } from "../Explain";
@@ -73,7 +73,7 @@ function Choose({
   const add = useAddTile();
   const [pieces] = useState(() => piecesOf(text));
   const [what, setWhat] = useState(WHOLE);
-  const room = pages.filter((p) => p.tiles.length < MOST_TILES);
+  const room = pages.filter((p) => mayChange(p) && p.tiles.length < MOST_TILES);
   const [where, setWhere] = useState(room[0]?.id ?? NEW);
   const [name, setName] = useState(t("madeName"));
   const error = create.error ?? add.error;
@@ -120,7 +120,9 @@ function Choose({
         value={where}
         data={[
           ...room.map((p) => ({ value: p.id, label: p.name, hint: tp("holds", { count: p.tiles.length }) })),
-          ...(pages.length < MOST_PAGES || where === NEW ? [{ value: NEW, label: t("make") }] : []),
+          ...(pages.filter(isOwn).length < MOST_PAGES || where === NEW
+            ? [{ value: NEW, label: t("make") }]
+            : []),
         ]}
         onChange={(v) => setWhere(v ?? NEW)}
       />

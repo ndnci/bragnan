@@ -1,5 +1,6 @@
 {
   "open_link": "Bragnanを開く: {url}",
+  "page_shared": "{name}さんがこのページをあなたと共有しました。",
   "email_footer": "メール通知がオンになっているため、このメールを受信しています。「マイBragnan」の「通知」で変更できます。",
   "digest_subject": "Bragnan: {n}件の通知",
   "digest_intro": "前回のダイジェスト以降の出来事は次のとおりです:",

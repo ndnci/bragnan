@@ -18,7 +18,10 @@ use crate::{
     state::AppState,
 };
 
-async fn open(state: &AppState, ctx: &bragnan_identity::session::AuthContext) -> Result<Tx, Error> {
+pub(crate) async fn open(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+) -> Result<Tx, Error> {
     if !state.cfg.features.has(FEATURE) {
         return Err(Error::new(
             ErrorKind::Forbidden,

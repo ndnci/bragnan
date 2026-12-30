@@ -1,5 +1,6 @@
 {
   "open_link": "Bragnan 열기: {url}",
+  "page_shared": "{name}님이 이 페이지를 공유했습니다.",
   "email_footer": "이메일 알림이 켜져 있어 이 이메일을 받았습니다. 내 Bragnan, 알림에서 변경할 수 있습니다.",
   "digest_subject": "Bragnan: {n}개의 알림",
   "digest_intro": "마지막 요약 이후 발생한 상황입니다:",

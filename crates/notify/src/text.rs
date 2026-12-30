@@ -11,6 +11,8 @@ use std::sync::LazyLock;
 pub struct Texts {
     /// `{url}`
     pub open_link: &'static str,
+    /// Somebody shares a page with the person: `{name}`
+    pub page_shared: &'static str,
     pub email_footer: &'static str,
     /// `{n}`
     pub digest_subject: &'static str,

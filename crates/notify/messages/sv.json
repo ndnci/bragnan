@@ -1,5 +1,6 @@
 {
   "open_link": "Öppna Bragnan: {url}",
+  "page_shared": "{name} har delat den här sidan med dig.",
   "email_footer": "Du får detta e-postmeddelande eftersom e-postaviseringar är påslagna. Ändra det i Min Bragnan, Aviseringar.",
   "digest_subject": "Bragnan: {n} aviseringar",
   "digest_intro": "Här är vad som har hänt sedan din senaste sammanfattning:",

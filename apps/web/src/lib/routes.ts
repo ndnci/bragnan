@@ -292,7 +292,7 @@ const ENTRIES: Entry[] = [
 ];
 
 /** The pages outside the presence screen: signing in, a new instance, an invitation, importing, a desktop app, an
- *  answer somebody shared, an app somebody put on the web. */
+ *  answer somebody shared, an app or a page somebody put on the web. */
 export const PAGES = [
   "/login",
   "/setup",
@@ -301,6 +301,7 @@ export const PAGES = [
   "/connect",
   "/shared",
   "/p/{address}",
+  "/page/{address}",
 ] as const;
 
 /** Addresses a view had before it moved to another section: they go on opening it. */

@@ -13,6 +13,9 @@ workspace = true
 [dependencies]
 bragnan-core.workspace = true
 bragnan-db.workspace = true
+bragnan-identity.workspace = true
+bragnan-tables.workspace = true
+bragnan-views.workspace = true
 sqlx.workspace = true
 serde.workspace = true
 serde_json.workspace = true

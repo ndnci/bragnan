@@ -901,6 +901,22 @@ pub fn router(state: AppState) -> Router {
             axum::routing::patch(routes::pages::update_tile).delete(routes::pages::delete_tile),
         )
         .route("/pages/{id}/places", axum::routing::put(routes::pages::arrange))
+        .route(
+            "/pages/{id}/shares",
+            get(routes::page_sharing::list).put(routes::page_sharing::put),
+        )
+        .route(
+            "/pages/{id}/shares/{share_id}",
+            delete(routes::page_sharing::stop),
+        )
+        .route("/pages/{id}/leave", post(routes::page_sharing::leave))
+        .route(
+            "/pages/{id}/public",
+            axum::routing::put(routes::page_sharing::publish).delete(routes::page_sharing::unpublish),
+        )
+        .route("/me/public-pages", get(routes::page_sharing::list_public))
+        .route("/shared/page", post(routes::page_sharing::visit))
+        .route("/shared/page/{slug}", get(routes::page_sharing::head))
         .route("/tables", get(routes::tables::list).post(routes::tables::create))
         .route("/tables/search", get(routes::tables::search))
         .route("/tables/pins", get(routes::tables::pins))

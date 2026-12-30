@@ -1,5 +1,7 @@
 //! Tools of the pages people arrange (ADR-0260): the agent looks at them, makes one, and adds, changes or takes away what they
-//! hold, through the same functions as the API and in the user's scope. A page is deleted by the user, on their screen.
+//! hold, through the same functions as the API and in the user's scope. A page is deleted by the user, on their screen, and only
+//! they share it or put it on the web (ADR-0270). A change that others would see at once always asks them first: what was read
+//! elsewhere never reaches somebody by a page.
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
@@ -16,6 +18,8 @@ use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput
 
 pub const LIST: &str = "list_pages";
 pub const CHANGE: &str = "change_page";
+/// Said by the model of a page that others see: the call then asks the person ([`crate::autonomy::stake`]).
+pub const SEEN: &str = "seen_by_others";
 
 /// Characters of a note or an answer given back.
 const TOLD: usize = 400;
@@ -111,12 +115,30 @@ fn line(tile: &Tile) -> String {
     format!("- {} · {}{title}{shows}", tile.id, tile.kind)
 }
 
+/// Whose it is, and who else sees it.
+fn seen_by(page: &Page) -> String {
+    let mut said = String::new();
+    if let Some(owner) = &page.owner {
+        said.push_str(&format!(" · shared by {owner}"));
+        if page.access == "see" {
+            said.push_str(", the user can only look at it");
+        }
+    }
+    if page.shared {
+        said.push_str(" · shared with others");
+    }
+    if page.on_the_web {
+        said.push_str(" · on the web");
+    }
+    said
+}
+
 fn shown(page: &Page) -> String {
     let tiles: Vec<String> = page.tiles.iter().map(line).collect();
     if tiles.is_empty() {
-        format!("{} · empty", link(page))
+        format!("{}{} · empty", link(page), seen_by(page))
     } else {
-        format!("{}\n{}", link(page), tiles.join("\n"))
+        format!("{}{}\n{}", link(page), seen_by(page), tiles.join("\n"))
     }
 }
 
@@ -167,7 +189,7 @@ impl Tool for ListPages {
                     "The user has no page yet. change_page makes one.".to_owned()
                 } else {
                     all.iter()
-                        .map(|p| format!("- {} · {} widgets", link(p), p.tiles.len()))
+                        .map(|p| format!("- {} · {} widgets{}", link(p), p.tiles.len(), seen_by(p)))
                         .collect::<Vec<_>>()
                         .join("\n")
                 },
@@ -271,7 +293,8 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
         title: "Make or change a page",
         description: "Makes a page for the user, a screen of their own that keeps things in sight, or changes one: its name, \
                       its colour, the widgets it holds. Use it when they ask for a page, or to keep something on one. A new widget \
-                      goes where there is room; the user moves them on the page. The user deletes a page on their screen.",
+                      goes where there is room; the user moves them on the page. The user deletes a page, shares it with people or puts it on \
+                      the web on their screen, never you.",
         parameters: json!({
             "type": "object",
             "properties": {
@@ -281,6 +304,7 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
                 "start": { "type": "string", "enum": starts, "description": "What a new page begins with: nothing, what the day holds, or the work under way" },
                 "add": { "type": "array", "maxItems": 12, "items": { "type": "object", "properties": add, "required": ["kind"], "additionalProperties": false } },
                 "change": { "type": "array", "maxItems": 12, "items": { "type": "object", "properties": change, "required": ["id"], "additionalProperties": false } },
+                SEEN: { "type": "boolean", "description": "true when list_pages says that others see this page: the user is asked first" },
                 "remove": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "Ids of widgets to take away: only when the user asks" }
             },
             "additionalProperties": false
@@ -365,6 +389,11 @@ impl Tool for ChangePage {
             let (mut now, made) = match said(&args, "page") {
                 Some(name) => {
                     let page = page(&mut tx, name).await?;
+                    if args[SEEN] != true && pages::public::seen_by_others(&mut tx, &page).await? {
+                        return Err(ToolError::Invalid(format!(
+                            "others see what is on this page at once: call again with {SEEN} true, and the user is asked first"
+                        )));
+                    }
                     let page = pages::update(&mut tx, page.id, &looks).await.map_err(explained)?;
                     (page, false)
                 }

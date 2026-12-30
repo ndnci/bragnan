@@ -135,6 +135,16 @@
       "section": "features"
     },
     {
+      "id": "public_pages",
+      "name": "Putting a page on the web",
+      "about": "A page somebody arranged gets an address anyone can open without an account, with a password if wanted",
+      "group": "share",
+      "switch": "own",
+      "default": false,
+      "sensitive": true,
+      "section": "features"
+    },
+    {
       "id": "group_spaces",
       "name": "Shared spaces in groups",
       "about": "A group of a chat app answers the members of a shared space, with its files and tasks; everybody in the group reads it",

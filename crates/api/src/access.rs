@@ -117,6 +117,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/invitations/preview", Nothing),
     (All, "/shared/answer", Nothing),
     (All, "/shared/app", Nothing),
+    (All, "/shared/page", Nothing),
     (All, "/notifications", Nothing),
     (All, "/agent/halt", Nothing),
     (All, "/tools/{name}/policy", Nothing),
@@ -144,6 +145,10 @@ const LINES: &[(On, &str, Needs)] = &[
     // Taking it off the web needs no right: putting it there does.
     (Delete, "/apps/{app_id}/public", Nothing),
     (Write, "/apps/{app_id}/public", One(C::ShareLinks)),
+    (Delete, "/pages/{id}/public", Nothing),
+    (Write, "/pages/{id}/public", One(C::ShareLinks)),
+    // A page somebody shared with them: taking it off their list needs no right.
+    (All, "/pages/{id}/leave", Nothing),
     (All, "/runs/board/{card}", Nothing),
     (All, "/private-requests", Nothing),
     // ── Reading, whatever the method ──

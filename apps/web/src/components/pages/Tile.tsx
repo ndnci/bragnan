@@ -75,7 +75,7 @@ function placeOf(tile: PageTile): Route | null {
 }
 
 /** Those that say what they are by themselves have no title, unless the person gave one. */
-const BARE = ["note", "clock", "ask", "timer", "image", "month"];
+export const BARE = ["note", "clock", "ask", "timer", "image", "month"];
 
 export function TileHead({
   tile,

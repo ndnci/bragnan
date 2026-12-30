@@ -682,6 +682,14 @@ pub async fn sign_url(
     }))
 }
 
+/// Where a picture on a page of the web is, for five minutes.
+pub(crate) async fn signed_picture(state: &AppState, file: Uuid, version: i32) -> Result<String, Error> {
+    let query = signer(state)
+        .await?
+        .sign(file, version, false, OffsetDateTime::now_utc());
+    Ok(format!("/api/v1/files/signed/{file}?{query}"))
+}
+
 #[derive(Deserialize, IntoParams)]
 pub struct SignedParams {
     pub v: i32,

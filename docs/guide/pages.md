@@ -115,10 +115,49 @@ bragnan pages take "Move" <widget>
 bragnan pages first "Move"                      # opens when you come to Bragnan
 bragnan pages first                             # the home screen does again
 bragnan pages delete "Move"
+bragnan pages share "Move"                      # who sees it, and who it can be shared with
+bragnan pages share "Move" Nora --change
+bragnan pages share "Move" Nora --stop
+bragnan pages web "Move" --password --until 2027-07-14
+bragnan pages web                               # those on the web
+bragnan pages web "Move" --stop
 ```
 
-## Who sees them
+## Share a page with people
 
-Only you. A table of a shared space is shown with your own rights: if you lose access to it, its widget says so.
+Only you see a page, until you share it. Press **Share** at its top, choose a person or a whole [shared space](profile-and-spaces.md), and what they can do:
 
-An administrator can turn pages off for everyone ([settings](../operations/settings.md)). They are kept, and come back with the switch.
+- **See**: they look at the page and use its widgets.
+- **Change**: they also add, move and remove widgets.
+
+The people you can choose are those of your shared spaces: invite somebody to one first if they are not in the list. The page appears beside
+their own, with your name.
+
+A widget such as "Tasks" or "Unread email" shows each person **their own**, never yours. A table, an app or a picture shows to those who may open it:
+sharing a page does not share the table. What you write on the page, in a note or a pinned answer, is read by everyone.
+
+You alone share the page, put it on the web and delete it. The others take it off their list from its menu.
+
+## Put a page on the web
+
+An administrator turns this on first, in **Administration → Features**: **Pages on the web**. Then, in **Share**, open **On the web**. The page gets an
+address, with a QR code, that anyone opens without an account.
+
+Before you publish, the window says what visitors will see and what stays out. Notes, pinned answers, tables, pictures, the weather, shortcuts, clocks,
+countdowns and timers are shown. What is yours alone, such as your tasks, your emails, your calendar or your spending, never is, and neither is the box to
+ask Bragnan.
+
+You choose:
+
+- **Follow my changes**: visitors see each change soon after you make it, new rows of a table included. Off, they see the page as it was, until you press
+  **Show the new version**.
+- **Ask for a password**: give it to your visitors with the address.
+- **Last day on the web**: the address opens nothing after it. Without a day, the page stays.
+- **Let search engines list it**: off, they are told not to.
+
+Take it off at any time, in the same window or in **My Bragnan → Devices**, where all your pages on the web are listed. Its address then opens nothing.
+
+## What administrators decide
+
+An administrator can turn pages off for everyone, or pages on the web alone ([settings](../operations/settings.md)). Those people made are kept, and come
+back with the switch.

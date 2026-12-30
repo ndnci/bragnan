@@ -6929,6 +6929,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/public-pages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The person's pages on the web. */
+        get: operations["listPublicPages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/tokens": {
         parameters: {
             query?: never;
@@ -8397,6 +8414,23 @@ export interface paths {
         patch: operations["updatePage"];
         trace?: never;
     };
+    "/api/v1/pages/{id}/leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Takes a page somebody shared with the caller off their list. */
+        post: operations["leavePage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pages/{id}/places": {
         parameters: {
             query?: never;
@@ -8408,6 +8442,62 @@ export interface paths {
         put: operations["arrangePage"];
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Puts a page on the web, where anyone who has its address opens it without an account; or puts there what it is now. Its
+         *     address stays the same. Only the widgets that say something by themselves are shown.
+         */
+        put: operations["putPublicPage"];
+        post?: never;
+        /** Takes a page off the web: its address opens nothing any more, and what it showed is deleted. */
+        delete: operations["removePublicPage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/shares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who a page is shared with, and who it can be: for its owner. */
+        get: operations["listPageShares"];
+        /** Shares a page with somebody or with a space, or changes what they may do with it. */
+        put: operations["sharePage"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/shares/{share_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Stops sharing a page with them. */
+        delete: operations["stopSharingPage"];
         options?: never;
         head?: never;
         patch?: never;
@@ -10065,6 +10155,40 @@ export interface paths {
         put?: never;
         /** Public: the page of an app at this address. */
         post: operations["openPublicApp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shared/page": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public: the page at this address. */
+        post: operations["openPublicPage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shared/page/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public: what search engines and the preview of a link may say of a page. It is not an opening. */
+        get: operations["publicPageHead"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -20388,6 +20512,13 @@ export interface components {
             /** @description What its address ends with. */
             slug: string;
         };
+        OpenPublicPage: {
+            /** @description What an opening with the password gave: it opens the page again without it. */
+            pass?: string | null;
+            password?: string | null;
+            /** @description What its address ends with. */
+            slug: string;
+        };
         OpenRouterConnect: {
             label?: string | null;
             /** @description Share with every user of the instance (administrators only). */
@@ -20427,6 +20558,12 @@ export interface components {
             /** @description It asks for its password, and says nothing else. */
             locked: boolean;
             page?: components["schemas"]["PublicAppPage"] | null;
+        };
+        /** @description What a visitor sees. */
+        OpenedPublicPage: {
+            /** @description It asks for its password, and says nothing else. */
+            locked: boolean;
+            page?: components["schemas"]["VisitedPage"] | null;
         };
         /**
          * @description Another request of the person: the urgent one it lets go first, the one it waits for, or the one that
@@ -20792,6 +20929,44 @@ export interface components {
             /** @description Every tile of the page, none covering another. */
             places: components["schemas"]["PageTilePlace"][];
         };
+        /** @description Somebody, or a space, a page is shared with. */
+        PageShare: {
+            /** @description They may change the page, and not only see it. */
+            can_change: boolean;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /**
+             * Format: uuid
+             * @description One of the two.
+             */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        /** @description Who a page can still be shared with. */
+        PageShareCandidate: {
+            name: string;
+            /** Format: uuid */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        PageShareRequest: {
+            can_change?: boolean;
+            /**
+             * Format: uuid
+             * @description One of the two.
+             */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        PageShares: {
+            /** @description The shared spaces of the owner, then the people of those spaces. */
+            candidates: components["schemas"]["PageShareCandidate"][];
+            shares: components["schemas"]["PageShare"][];
+        };
         PageTile: {
             colour?: string | null;
             /** @description What to show: `text` and `run_id` of an answer, `text` of a note, `table_id` and `view_id`, `app`, `zone`. */
@@ -20905,11 +21080,18 @@ export interface components {
             next_birthday?: string | null;
         };
         PersonPage: {
+            /** @description What the caller may do with it: `own`, `change`, or only `see`. */
+            access: string;
             colour?: string | null;
             icon?: string | null;
             /** Format: uuid */
             id: string;
             name: string;
+            on_the_web: boolean;
+            /** @description Whose it is, when it is not the caller's. */
+            owner?: string | null;
+            /** @description The caller shows it to somebody, or on the web. */
+            shared: boolean;
             tiles: components["schemas"]["PageTile"][];
             /** Format: date-time */
             updated_at: string;
@@ -21616,6 +21798,71 @@ export interface components {
             /** Format: date-time */
             updated_at: string;
         };
+        /** @description A page on the web, for the person who put it there. */
+        PublicPage: {
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description Without it, until it is taken off.
+             */
+            expires_at?: string | null;
+            /** @description Visitors see each change of the page, a minute later at most. */
+            follows: boolean;
+            /** @description Search engines may list it. */
+            listed: boolean;
+            /** @description It asks for a password. */
+            locked: boolean;
+            name: string;
+            /**
+             * Format: int64
+             * @description How many times it was opened.
+             */
+            opened: number;
+            /** @description The page was changed since: visitors still see what it was. */
+            outdated: boolean;
+            /** Format: uuid */
+            page_id: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** @description The address to give. */
+            url: string;
+        };
+        /** @description What may be said of a page before it is opened. */
+        PublicPageHead: {
+            /** @description Search engines may list it. */
+            listed: boolean;
+            /** @description Its name; nothing when it asks for a password. */
+            name?: string | null;
+        };
+        /** @description What visitors see. */
+        PublicPageShown: {
+            colour?: string | null;
+            icon?: string | null;
+            name: string;
+            tiles: components["schemas"]["PublicPageTile"][];
+        };
+        /** @description A widget as visitors see it. */
+        PublicPageTile: {
+            colour?: string | null;
+            /**
+             * @description What it says: `text`, `zone`, `links`, `day`, `minutes`, `place` with `lat` and `lon`; of a picture `file_id` and `version`,
+             *     of a table `table`.
+             */
+            config: Record<string, never>;
+            /** Format: int32 */
+            h: number;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            title?: string | null;
+            /** Format: int32 */
+            w: number;
+            /** Format: int32 */
+            x: number;
+            /** Format: int32 */
+            y: number;
+        };
         /** @description One version of the signed list, and what it is here. */
         PublishedVersion: {
             /**
@@ -21712,6 +21959,21 @@ export interface components {
              *     those views say that they are only for the person.
              */
             live?: boolean;
+            /** @description Asks visitors for a password. */
+            locked?: boolean;
+            /** @description A new password, 6 characters at least; without it, the page keeps the one it has. */
+            password?: string | null;
+        };
+        PutPublicPage: {
+            /**
+             * Format: date-time
+             * @description The moment it stops being there; without it, once it is taken off.
+             */
+            expires_at?: string | null;
+            /** @description Visitors see each change of the page. Without it, they see what the page is now, until it is put there again. */
+            follows?: boolean;
+            /** @description Lets search engines list it; never with a password. */
+            listed?: boolean;
             /** @description Asks visitors for a password. */
             locked?: boolean;
             /** @description A new password, 6 characters at least; without it, the page keeps the one it has. */
@@ -25715,6 +25977,24 @@ export interface components {
             total: number;
             /** @description Newest first. */
             versions: components["schemas"]["PublishedVersion"][];
+        };
+        VisitedPage: {
+            /** Format: date-time */
+            copied_at: string;
+            /** @description Search engines may list it. */
+            listed: boolean;
+            /** @description The language of whoever put it there. */
+            locale: string;
+            pass?: string | null;
+            /** @description Where the pictures are, for five minutes, by the id of their widget. */
+            pictures: {
+                [key: string]: string;
+            };
+            shown: components["schemas"]["PublicPageShown"];
+            /** @description The weather, by the id of its widget. */
+            weather: {
+                [key: string]: components["schemas"]["Weather"];
+            };
         };
         /** @enum {string} */
         VoiceMode: "system" | "local" | "provider";
@@ -43993,6 +44273,25 @@ export interface operations {
             };
         };
     };
+    listPublicPages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicPage"][];
+                };
+            };
+        };
+    };
     listApiTokens: {
         parameters: {
             query?: never;
@@ -47404,6 +47703,42 @@ export interface operations {
             };
         };
     };
+    leavePage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description It is shared with a whole space */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     arrangePage: {
         parameters: {
             query?: never;
@@ -47453,6 +47788,220 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    putPublicPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutPublicPage"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removePublicPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPageShares: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageShares"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sharePage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageShareRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageShares"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopSharingPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                share_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -51380,6 +51929,82 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    openPublicPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenPublicPage"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenedPublicPage"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    publicPageHead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicPageHead"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

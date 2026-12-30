@@ -7,6 +7,7 @@ import {
   daysTo,
   degrees,
   firstWords,
+  forVisitors,
   leastOf,
   pagesWith,
   piecesOf,
@@ -104,4 +105,13 @@ test("writes what is left of a timer", () => {
     "0:00",
     "0:00",
   ]);
+});
+
+test("keeps what somebody has, and what acts, away from visitors", () => {
+  const tiles = ["note", "mail", "tasks", "bank", "health", "ask", "table", "weather"].map((kind) => ({
+    kind,
+  }));
+  const { seen, kept } = forVisitors(tiles);
+  expect(seen.map((t) => t.kind)).toEqual(["note", "table", "weather"]);
+  expect(kept.map((t) => t.kind)).toEqual(["mail", "tasks", "bank", "health", "ask"]);
 });

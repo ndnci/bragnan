@@ -60,6 +60,7 @@ pub const KINDS: &[(&str, Follow)] = &[
     ("memory.found", Follow::Opened),
     ("memory.tidy", Follow::Opened),
     ("models.ending", Follow::Opened),
+    ("page.shared", Follow::Opened),
     ("person.birthday", Follow::Opened),
     ("person.birthday_soon", Follow::Opened),
     ("registry.decision", Follow::Opened),

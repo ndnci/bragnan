@@ -5,13 +5,15 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { useTranslations } from "use-intl";
 import { inOrder, reordered } from "@bragnan/client/grid";
 import { MOST_TILES } from "@bragnan/client/pages";
-import { useArrange, usePage, useRemoveTile, type Page, type PageTile } from "@/pages";
+import { useSeen } from "@/board";
+import { isOwn, mayChange, useArrange, usePage, useRemoveTile, type Page, type PageTile } from "@/pages";
 import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
 import { Button, IconButton, Note, Notice, Screen } from "@/ui/kit";
 import { iconOf, PageMark, useTileName, useTone } from "@/ui/pages/looks";
 import { PageForm } from "@/ui/pages/PageForm";
 import { TileBody, useWayTo } from "@/ui/pages/Tile";
+import { SharePage } from "@/ui/pages/SharePage";
 import { TileForm } from "@/ui/pages/TileForm";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
@@ -25,7 +27,10 @@ export default function OnePage() {
   const t = useTranslations("shared.pages");
   const failure = useFailure();
   const page = usePage(id);
+  // Being told that it is shared has nothing left to say.
+  useSeen("page", id);
   const [form, setForm] = useState(false);
+  const [sharing, setSharing] = useState(false);
   /** The form of a tile: a new one, or the one that is changed. */
   const [tile, setTile] = useState<PageTile | "new" | null>(null);
   if (!page.data)
@@ -42,6 +47,18 @@ export default function OnePage() {
         <PageForm page={page.data} onClose={() => setForm(false)} onSaved={() => setForm(false)} />
       </>
     );
+  if (sharing)
+    return (
+      <>
+        <Stack.Screen
+          options={{
+            title: t("share.title", { name: page.data.name }),
+            headerRight: () => <Button kind="plain" label={t("done")} onPress={() => setSharing(false)} />,
+          }}
+        />
+        <SharePage page={page.data} />
+      </>
+    );
   if (tile)
     return (
       <>
@@ -55,6 +72,7 @@ export default function OnePage() {
       refreshing={page.isRefetching}
       onRefresh={() => void page.refetch()}
       onForm={() => setForm(true)}
+      onShare={() => setSharing(true)}
       onTile={setTile}
     />
   );
@@ -65,12 +83,14 @@ function Opened({
   refreshing,
   onRefresh,
   onForm,
+  onShare,
   onTile,
 }: {
   page: Page;
   refreshing: boolean;
   onRefresh: () => void;
   onForm: () => void;
+  onShare: () => void;
   onTile: (tile: PageTile | "new") => void;
 }) {
   const t = useTranslations("shared.pages");
@@ -79,7 +99,9 @@ function Opened({
   const around = useTone()(page.colour);
   const arrange = useArrange(page.id);
   const remove = useRemoveTile(page.id);
-  const [arranging, setArranging] = useState(false);
+  const [asked, setArranging] = useState(false);
+  const changes = mayChange(page);
+  const arranging = asked && changes;
   const order = inOrder(page.tiles);
   const full = order.length >= MOST_TILES;
   const name = useTileName();
@@ -100,6 +122,7 @@ function Opened({
       <View style={styles.top}>
         <PageMark page={page} size={40} />
         <View style={styles.ways}>
+          {isOwn(page) && !arranging && <IconButton icon="share" label={t("share.open")} onPress={onShare} />}
           {/* Three of them only fit on one line as their icons, as on a narrow screen of the web. */}
           {arranging ? (
             <>
@@ -113,16 +136,18 @@ function Opened({
               />
             </>
           ) : (
-            <Button
-              small
-              kind="neutral"
-              icon="plus"
-              label={t("tile.add")}
-              disabled={full}
-              onPress={() => onTile("new")}
-            />
+            changes && (
+              <Button
+                small
+                kind="neutral"
+                icon="plus"
+                label={t("tile.add")}
+                disabled={full}
+                onPress={() => onTile("new")}
+              />
+            )
           )}
-          {order.length > 0 && (
+          {changes && order.length > 0 && (
             <Button
               small
               kind={arranging ? "primary" : "neutral"}
@@ -134,9 +159,10 @@ function Opened({
           )}
         </View>
       </View>
-      {full && <Note>{t("fullPage", { max: MOST_TILES })}</Note>}
+      {page.owner && <Note>{t(changes ? "share.changing" : "share.seeing", { name: page.owner })}</Note>}
+      {full && changes && <Note>{t("fullPage", { max: MOST_TILES })}</Note>}
       {failed && <Notice tone="danger">{failure(failed)}</Notice>}
-      {order.length === 0 && <Note>{t("empty")}</Note>}
+      {order.length === 0 && <Note>{t(changes ? "empty" : "emptySeen")}</Note>}
       {order.map((tile, i) => (
         <Tile
           key={tile.id}

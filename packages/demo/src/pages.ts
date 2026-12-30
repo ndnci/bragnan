@@ -8,10 +8,18 @@ import { isItem, type Item } from "./contract";
 import { LEAVES_IN } from "./life";
 import type { State } from "./state";
 
-const PATH = /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places))?(?:\/([^/]+))?$/;
+const PATH = /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places|shares|public))?(?:\/([^/]+))?$/;
 /** Characters of a note or an answer in the list. */
 const FIRST_WORDS = 280;
 
+/** Who a page can be shared with here (ADR-0270). */
+const NORA = { user_id: "018f0000-0000-7000-8000-00000000a001", workspace_id: null, name: "Nora Lind" };
+const ELIAS = { user_id: "018f0000-0000-7000-8000-00000000a002", workspace_id: null, name: "Elias Berg" };
+const FAMILY = { user_id: null, workspace_id: "018f0000-0000-7000-8000-00000000a003", name: "Family" };
+const OTHERS = [FAMILY, ELIAS, NORA];
+
+type Share = (typeof OTHERS)[number] & { id: string; can_change: boolean };
+type Web = Item & { page_id: string };
 type Tile = Item & Place & { kind: string; config: Item };
 type Page = Item & { id: string; tiles: Tile[] };
 /** What is wrong with a request, by field. */
@@ -28,13 +36,19 @@ const cover = (a: Omit<Place, "id">, b: Omit<Place, "id">) =>
 
 export class DemoPages {
   private readonly pages: Page[] = [];
+  private readonly shares = new Map<string, Share[]>();
+  private readonly web = new Map<string, Web>();
 
-  constructor(private readonly state: State) {
+  /** `address`: that of the one page a visitor can open. */
+  constructor(
+    private readonly state: State,
+    private readonly address: string,
+  ) {
     // A recording made before them says nothing of these.
     const { features, preferences } = this.person();
     if (preferences) preferences.first_page ??= "";
     if (Array.isArray(features))
-      for (const one of ["pages", "weather"]) if (!features.includes(one)) features.push(one);
+      for (const one of ["pages", "public_pages", "weather"]) if (!features.includes(one)) features.push(one);
   }
 
   private person(): { features?: unknown; preferences?: Item } {
@@ -118,6 +132,10 @@ export class DemoPages {
       name: text(input.name),
       icon: text(input.icon) || null,
       colour: text(input.colour) || null,
+      access: "own",
+      owner: null,
+      shared: false,
+      on_the_web: false,
       tiles: [],
     }) as Page;
     const start = contract.starts.find((s) => s.id === text(input.start));
@@ -160,6 +178,100 @@ export class DemoPages {
     return page;
   }
 
+  private sharesOf(page: Page) {
+    const shares = this.shares.get(page.id) ?? [];
+    page.shared = shares.length > 0;
+    const there = (one: (typeof OTHERS)[number]) =>
+      shares.some((s) => s.user_id === one.user_id && s.workspace_id === one.workspace_id);
+    return { shares, candidates: OTHERS.filter((one) => !there(one)) };
+  }
+
+  private share(method: string, page: Page, id: string | undefined, input: Item): unknown {
+    const shares = this.shares.get(page.id) ?? [];
+    if (method === "DELETE") {
+      this.shares.set(
+        page.id,
+        shares.filter((s) => s.id !== id),
+      );
+      this.sharesOf(page);
+      return null;
+    }
+    if (method === "PUT") {
+      const who = (one: Omit<Share, "id" | "can_change">) =>
+        one.user_id === (input.user_id ?? null) && one.workspace_id === (input.workspace_id ?? null);
+      const known = shares.find(who);
+      const other = OTHERS.find(who);
+      if (known) known.can_change = input.can_change === true;
+      else if (other)
+        this.shares.set(page.id, [
+          ...shares,
+          this.state.make("PageShare", { ...other, can_change: input.can_change === true }) as Share,
+        ]);
+      else return new Refused("with", "invalid");
+    }
+    return this.sharesOf(page);
+  }
+
+  private publish(method: string, page: Page, input: Item): unknown {
+    page.on_the_web = method !== "DELETE";
+    if (method === "DELETE") {
+      this.web.delete(page.id);
+      return null;
+    }
+    const before = this.web.get(page.id);
+    const now = this.state.now();
+    const web = this.state.make("PublicPage", {
+      page_id: page.id,
+      name: page.name,
+      // The page anyone sees here is always the same one: nothing leaves this browser.
+      url: this.address,
+      follows: input.follows === true,
+      locked: input.locked === true,
+      listed: input.listed === true,
+      expires_at: text(input.expires_at) || null,
+      opened: before?.opened ?? 0,
+      outdated: false,
+      created_at: before?.created_at ?? now,
+      updated_at: now,
+    }) as Web;
+    this.web.set(page.id, web);
+    return web;
+  }
+
+  /** The pages on the web. */
+  published(): unknown {
+    return [...this.web.values()].map((w) => {
+      const page = this.pages.find((p) => p.id === w.page_id);
+      return {
+        ...w,
+        name: page?.name ?? w.name,
+        outdated: w.follows !== true && text(page?.updated_at) > text(w.updated_at),
+      };
+    });
+  }
+
+  /** What a visitor sees at the one address of the demo: the page of the house; `table` reads a table as it is shown. */
+  visited(table: (id: string) => unknown): unknown {
+    const page = this.pages.find((p) => p.icon === "home");
+    if (!page) return undefined;
+    const seen = new Set(contract.tiles.filter((k) => "public" in k && k.public).map((k) => k.id));
+    const tiles = page.tiles
+      .filter((t) => seen.has(t.kind))
+      .map((t) => (t.kind === "table" ? { ...t, config: { table: table(text(t.config.table_id)) } } : t));
+    return {
+      locked: false,
+      page: {
+        locale: "en",
+        shown: { name: page.name, icon: page.icon, colour: page.colour, tiles },
+        pictures: {},
+        weather: {},
+        listed: false,
+        copied_at: page.updated_at,
+        pass: null,
+      },
+    };
+  }
+
   /** Answers a request about pages; `undefined` when there is no such thing. */
   answer(method: string, url: URL, input: Item): unknown {
     const [, id, part, tileId] = PATH.exec(url.pathname) ?? [];
@@ -170,6 +282,8 @@ export class DemoPages {
     const at = this.pages.findIndex((p) => p.id === id);
     const page = this.pages[at];
     if (!page) return undefined;
+    if (part === "shares") return this.share(method, page, tileId, input);
+    if (part === "public") return this.publish(method, page, input);
     if (part === "places") {
       const places = (Array.isArray(input.places) ? input.places : []) as Place[];
       if (samePlaces(page.tiles, places)) return page;

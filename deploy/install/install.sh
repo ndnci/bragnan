@@ -339,6 +339,7 @@ answer_links|on|||Sharing an answer by link|A link shows a copy of an answer, or
 offline_copies|on|||Opening without a connection|A device keeps the web app and copies of what its person read lately, until they sign out
 chats|on|||Chat apps|People talk to Bragnan from WhatsApp, Telegram, Discord and others, and are told things there
 public_apps|off||sensitive|Putting an app on the web|The page of an app gets an address anyone can open without an account, with a password if wanted
+public_pages|off||sensitive|Putting a page on the web|A page somebody arranged gets an address anyone can open without an account, with a password if wanted
 group_spaces|off||sensitive|Shared spaces in groups|A group of a chat app answers the members of a shared space, with its files and tasks; everybody in the group reads it
 morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on
 read_scans|on|||Reading scans and photos|Scanned pages and photos of text are read by a model that sees pictures

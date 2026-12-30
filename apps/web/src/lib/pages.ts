@@ -11,12 +11,22 @@ export type Page = Schemas["PersonPage"];
 export type PageTile = Schemas["PageTile"];
 export type PageRequest = Schemas["PersonPageRequest"];
 export type TileRequest = Schemas["PageTileRequest"];
+export type PageShare = Schemas["PageShare"];
+export type PageShareRequest = Schemas["PageShareRequest"];
+/** A page on the web, for whoever put it there (ADR-0270). */
+export type PublicPage = Schemas["PublicPage"];
 
 export const pageKeys = {
   all: ["pages"] as const,
   list: ["pages", "list"] as const,
   one: (id: string) => ["pages", "one", id] as const,
+  shares: (id: string) => ["pages", "shares", id] as const,
+  public: ["pages", "public"] as const,
 };
+
+/** The caller may add, move and change what is on it. */
+export const mayChange = (page: Page) => page.access !== "see";
+export const isOwn = (page: Page) => page.access === "own";
 
 /** All of them, with the first words of what they hold. */
 export function usePages(enabled = true) {
@@ -113,6 +123,69 @@ export function useArrange(id: string) {
       });
     },
     // Somebody else changed the page meanwhile, or the place was refused: what the server has is shown.
+    onSettled: () => qc.invalidateQueries({ queryKey: pageKeys.all }),
+  });
+}
+
+/** Who a page is shared with, and who it can be. */
+export function usePageShares(id: string) {
+  return useQuery({
+    queryKey: pageKeys.shares(id),
+    refetchInterval: LIVE_REREAD_MS,
+    queryFn: () => unwrap(api.GET("/api/v1/pages/{id}/shares", { params: { path: { id } } })),
+  });
+}
+
+export function useSharePage(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: PageShareRequest) =>
+      unwrap(api.PUT("/api/v1/pages/{id}/shares", { params: { path: { id } }, body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: pageKeys.all }),
+  });
+}
+
+export function useStopSharingPage(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (share_id: string) =>
+      unwrap(api.DELETE("/api/v1/pages/{id}/shares/{share_id}", { params: { path: { id, share_id } } })),
+    onSettled: () => qc.invalidateQueries({ queryKey: pageKeys.all }),
+  });
+}
+
+/** Takes a page of somebody else off the list. */
+export function useLeavePage() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/pages/{id}/leave", { params: { path: { id } } })),
+    onSettled: () => qc.invalidateQueries({ queryKey: pageKeys.list }),
+  });
+}
+
+/** The pages of the person on the web. */
+export function usePublicPages(enabled = true) {
+  return useQuery({
+    queryKey: pageKeys.public,
+    enabled,
+    refetchInterval: LIVE_REREAD_MS,
+    queryFn: () => unwrap(api.GET("/api/v1/me/public-pages")),
+  });
+}
+
+export function usePutPublicPage(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["PutPublicPage"]) =>
+      unwrap(api.PUT("/api/v1/pages/{id}/public", { params: { path: { id } }, body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: pageKeys.all }),
+  });
+}
+
+export function useRemovePublicPage() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/pages/{id}/public", { params: { path: { id } } })),
     onSettled: () => qc.invalidateQueries({ queryKey: pageKeys.all }),
   });
 }

@@ -1,5 +1,6 @@
 {
   "open_link": "Åbn Bragnan: {url}",
+  "page_shared": "{name} har delt denne side med dig.",
   "email_footer": "Du modtager denne e-mail, fordi e-mailnotifikationer er slået til. Skift det i Min Bragnan, Notifikationer.",
   "digest_subject": "Bragnan: {n} notifikationer",
   "digest_intro": "Her er, hvad der er sket siden din sidste oversigt:",

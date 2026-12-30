@@ -1,0 +1,367 @@
+//! Pages shown to others (ADR-0270) through the API: people of the instance see or change a page and only that, visitors of the
+//! web see what may be shown and nothing else, and what is taken back is gone at once.
+
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+
+use std::sync::Arc;
+
+use axum::{Router, body::Body};
+use bragnan_api::{AppState, router};
+use bragnan_core::config::Config;
+use bragnan_db::testing::fresh_db;
+use bragnan_identity::bootstrap::{self, BootstrapState};
+use bragnan_vault::{Envelope, Keyring};
+use http::{HeaderMap, Request, StatusCode, header};
+use http_body_util::BodyExt;
+use serde_json::{Value, json};
+use tower::ServiceExt;
+
+const JSON: &str = "application/json";
+
+struct Who {
+    session: String,
+    csrf: String,
+}
+
+impl Who {
+    fn from(h: &HeaderMap) -> Self {
+        let cookie = |name: &str| {
+            h.get_all(header::SET_COOKIE)
+                .iter()
+                .find_map(|v| {
+                    let pair = v.to_str().ok()?.split(';').next()?;
+                    pair.strip_prefix(&format!("{name}=")).map(str::to_owned)
+                })
+                .unwrap()
+        };
+        Who {
+            session: cookie("bragnan_session"),
+            csrf: cookie("bragnan_csrf"),
+        }
+    }
+}
+
+async fn call(app: &Router, req: Request<Body>) -> (StatusCode, HeaderMap, Value) {
+    let res = app.clone().oneshot(req).await.expect("response");
+    let (status, headers) = (res.status(), res.headers().clone());
+    let bytes = res.into_body().collect().await.expect("body").to_bytes();
+    (
+        status,
+        headers,
+        serde_json::from_slice(&bytes).unwrap_or(Value::Null),
+    )
+}
+
+async fn send(app: &Router, w: &Who, method: &str, uri: &str, body: Value) -> (StatusCode, Value) {
+    let req = Request::builder()
+        .method(method)
+        .uri(uri)
+        .header(header::CONTENT_TYPE, JSON)
+        .header(
+            header::COOKIE,
+            format!("bragnan_session={}; bragnan_csrf={}", w.session, w.csrf),
+        )
+        .header("x-csrf-token", &w.csrf)
+        .body(if body.is_null() {
+            Body::empty()
+        } else {
+            Body::from(body.to_string())
+        })
+        .unwrap();
+    let (s, _, v) = call(app, req).await;
+    (s, v)
+}
+
+/// Ada, who set the instance up, Bob, whom she invited, and the space they share.
+async fn instance(on: bool) -> (Router, Who, Who, String) {
+    let db = fresh_db().await;
+    let storage = std::env::temp_dir().join(format!("bragnan-shared-pages-{}", uuid::Uuid::now_v7()));
+    let cfg = Config::from_lookup(move |k| match k {
+        "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
+        "DATABASE_URL" => Some("postgres://unused".into()),
+        "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
+        "BRAGNAN_FEATURE_PUBLIC_PAGES" => Some(if on { "on" } else { "off" }.into()),
+        _ => None,
+    })
+    .expect("config");
+    let envelope = Envelope::new(Arc::new(Keyring::from_key(1, [7u8; 32])));
+    let app = router(AppState::new(cfg, db.clone(), envelope));
+    let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
+        .await
+        .unwrap()
+    else {
+        panic!("token expected");
+    };
+    let public = |uri: &str, body: Value| {
+        Request::post(uri)
+            .header(header::CONTENT_TYPE, JSON)
+            .body(Body::from(body.to_string()))
+            .unwrap()
+    };
+    let setup = json!({ "token": token.expose(), "email": "ada@example.test",
+                        "password": "correct horse battery staple", "display_name": "Ada", "locale": "en",
+                        "timezone": "Europe/Paris" });
+    let (_, h, _) = call(&app, public("/api/v1/setup/bootstrap", setup)).await;
+    let ada = Who::from(&h);
+    let home = json!({ "kind": "family", "name": "Home" });
+    let (_, home) = send(&app, &ada, "POST", "/api/v1/workspaces", home).await;
+    let bob = json!({ "email": "bob@example.test", "workspace_id": home["id"], "role": "member" });
+    let (_, invited) = send(&app, &ada, "POST", "/api/v1/invitations", bob).await;
+    let link = invited["link"].as_str().unwrap();
+    let accept = json!({ "token": link.split("token=").nth(1).unwrap(), "display_name": "Bob",
+                         "password": "another long passphrase", "locale": "en", "timezone": "UTC" });
+    let (_, h, _) = call(&app, public("/api/v1/invitations/accept", accept)).await;
+    let home = home["id"].as_str().unwrap().to_owned();
+    (app, ada, Who::from(&h), home)
+}
+
+const PAGES: &str = "/api/v1/pages";
+
+/// A page of Ada with a note, her tasks and a table of the space they share. Its address and the table.
+async fn trip(app: &Router, ada: &Who, home: &str) -> (String, String) {
+    let table = json!({ "name": "Costs", "workspace_id": home, "fields": [
+        { "name": "What", "kind": "text" },
+        { "name": "Price", "kind": "money", "options": { "currency": "EUR" } },
+    ] });
+    let (s, table) = send(app, ada, "POST", "/api/v1/tables", table).await;
+    assert_eq!(s, StatusCode::CREATED, "{table}");
+    let table = table["id"].as_str().unwrap().to_owned();
+    let rows = json!({ "rows": [{ "cells": { "What": "Train", "Price": 68 } }] });
+    let (s, said) = send(app, ada, "POST", &format!("/api/v1/tables/{table}/rows"), rows).await;
+    assert!(s.is_success(), "{said}");
+
+    let (s, page) = send(app, ada, "POST", PAGES, json!({ "name": "Trip" })).await;
+    assert_eq!(s, StatusCode::CREATED, "{page}");
+    let page = format!("{PAGES}/{}", page["id"].as_str().unwrap());
+    for tile in [
+        json!({ "kind": "note", "config": { "text": "Tickets first" } }),
+        json!({ "kind": "tasks" }),
+        json!({ "kind": "ask" }),
+        json!({ "kind": "table", "config": { "table_id": table } }),
+    ] {
+        let (s, said) = send(app, ada, "POST", &format!("{page}/tiles"), tile).await;
+        assert!(s.is_success(), "{said}");
+    }
+    (page, table)
+}
+
+async fn names(app: &Router, w: &Who) -> Vec<String> {
+    let (_, all) = send(app, w, "GET", PAGES, Value::Null).await;
+    let all = all.as_array().unwrap().iter();
+    all.map(|p| p["name"].as_str().unwrap().to_owned()).collect()
+}
+
+/// What a visitor without an account is answered.
+async fn visit(app: &Router, asked: Value) -> (StatusCode, Value) {
+    let req = Request::post("/api/v1/shared/page")
+        .header(header::CONTENT_TYPE, JSON)
+        .body(Body::from(asked.to_string()))
+        .unwrap();
+    let (s, _, v) = call(app, req).await;
+    (s, v)
+}
+
+fn slug(public: &Value) -> String {
+    public["url"]
+        .as_str()
+        .unwrap()
+        .rsplit('/')
+        .next()
+        .unwrap()
+        .to_owned()
+}
+
+#[tokio::test]
+async fn somebody_invited_sees_or_changes_a_page_and_no_more() {
+    let (app, ada, bob, home) = instance(true).await;
+    let (page, _) = trip(&app, &ada, &home).await;
+    let shares = format!("{page}/shares");
+    let note = json!({ "kind": "note", "config": { "text": "From Bob" } });
+
+    // Nothing is seen before it is shared.
+    assert!(names(&app, &bob).await.is_empty());
+    for (method, at) in [
+        ("GET", page.clone()),
+        ("GET", shares.clone()),
+        ("DELETE", page.clone()),
+    ] {
+        let (s, v) = send(&app, &bob, method, &at, Value::Null).await;
+        assert_eq!(s, StatusCode::NOT_FOUND, "{method} {at}: {v}");
+    }
+
+    let (_, who) = send(&app, &ada, "GET", &shares, Value::Null).await;
+    let people = who["candidates"].as_array().unwrap();
+    let bob_id = people.iter().find(|c| c["name"] == "Bob").unwrap()["user_id"].clone();
+    // Somebody of no space of hers, or nobody at all.
+    for wrong in [
+        json!({}),
+        json!({ "user_id": uuid::Uuid::now_v7() }),
+        json!({ "user_id": bob_id, "workspace_id": home }),
+    ] {
+        let (s, v) = send(&app, &ada, "PUT", &shares, wrong).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    }
+
+    let (s, v) = send(&app, &ada, "PUT", &shares, json!({ "user_id": bob_id })).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(names(&app, &bob).await, ["Trip"]);
+    let told = async |w: &Who| {
+        let (_, all) = send(&app, w, "GET", "/api/v1/notifications", Value::Null).await;
+        let all = all["items"].as_array().or(all.as_array()).unwrap().clone();
+        let of_pages = all.into_iter().filter(|n| n["kind"] == "page.shared");
+        of_pages.map(|n| n["body"].as_str().unwrap().to_owned()).collect::<Vec<_>>()
+    };
+    assert_eq!(told(&bob).await, ["Ada shared this page with you."]);
+    assert!(told(&ada).await.is_empty());
+    let (_, seen) = send(&app, &bob, "GET", &page, Value::Null).await;
+    assert_eq!(seen["tiles"].as_array().unwrap().len(), 4, "{seen}");
+    // He sees it, and that is all.
+    for (method, at, body) in [
+        ("PATCH", page.clone(), json!({ "name": "Mine" })),
+        ("POST", format!("{page}/tiles"), note.clone()),
+        (
+            "PUT",
+            shares.clone(),
+            json!({ "user_id": bob_id, "can_change": true }),
+        ),
+        ("PUT", format!("{page}/public"), json!({})),
+        ("DELETE", page.clone(), Value::Null),
+    ] {
+        let (s, v) = send(&app, &bob, method, &at, body).await;
+        assert!(
+            matches!(s, StatusCode::FORBIDDEN | StatusCode::NOT_FOUND),
+            "{method} {at}: {s} {v}"
+        );
+    }
+
+    let may = json!({ "user_id": bob_id, "can_change": true });
+    let (s, v) = send(&app, &ada, "PUT", &shares, may).await;
+    assert_eq!(
+        (s, v["shares"].as_array().unwrap().len()),
+        (StatusCode::OK, 1),
+        "{v}"
+    );
+    let (s, v) = send(&app, &bob, "POST", &format!("{page}/tiles"), note).await;
+    assert!(s.is_success(), "{v}");
+    let (_, seen) = send(&app, &ada, "GET", &page, Value::Null).await;
+    assert_eq!(seen["tiles"].as_array().unwrap().len(), 5, "{seen}");
+    // Whoever changes it does not decide who sees it, nor deletes it.
+    for (method, at, body) in [
+        ("PUT", shares.clone(), json!({ "workspace_id": home })),
+        ("PUT", format!("{page}/public"), json!({})),
+        ("DELETE", page.clone(), Value::Null),
+    ] {
+        let (s, v) = send(&app, &bob, method, &at, body).await;
+        assert!(
+            matches!(s, StatusCode::FORBIDDEN | StatusCode::NOT_FOUND),
+            "{method} {at}: {s} {v}"
+        );
+    }
+
+    let (s, v) = send(&app, &bob, "POST", &format!("{page}/leave"), Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT, "{v}");
+    assert!(names(&app, &bob).await.is_empty());
+
+    // With the whole space, one member cannot leave it; taken back, it is gone for all of them.
+    let (_, v) = send(&app, &ada, "PUT", &shares, json!({ "workspace_id": home })).await;
+    let share = v["shares"][0]["id"].as_str().unwrap();
+    assert_eq!(names(&app, &bob).await, ["Trip"]);
+    let (s, _) = send(&app, &bob, "POST", &format!("{page}/leave"), Value::Null).await;
+    assert_eq!(s, StatusCode::CONFLICT);
+    let (s, _) = send(&app, &ada, "DELETE", &format!("{shares}/{share}"), Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    assert!(names(&app, &bob).await.is_empty());
+    assert_eq!(names(&app, &ada).await, ["Trip"]);
+}
+
+#[tokio::test]
+async fn visitors_see_what_may_be_shown_and_nothing_once_it_is_taken_off() {
+    let (app, ada, _, home) = instance(true).await;
+    let (page, table) = trip(&app, &ada, &home).await;
+    let public = format!("{page}/public");
+
+    // A last day in the past, a short password, and a page listed that asks for one.
+    for wrong in [
+        json!({ "expires_at": "2020-01-01T00:00:00Z" }),
+        json!({ "locked": true, "password": "short" }),
+        json!({ "locked": true, "password": "long enough", "listed": true }),
+    ] {
+        let (s, v) = send(&app, &ada, "PUT", &public, wrong).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    }
+    let (s, put) = send(&app, &ada, "PUT", &public, json!({})).await;
+    assert_eq!(s, StatusCode::OK, "{put}");
+    let slug = slug(&put);
+
+    let (s, v) = visit(&app, json!({ "slug": slug })).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    let tiles = v["page"]["shown"]["tiles"].as_array().unwrap();
+    let kinds: Vec<_> = tiles.iter().map(|t| t["kind"].as_str().unwrap()).collect();
+    assert_eq!(kinds, ["note", "table"], "{v}");
+    let shown = tiles[1]["config"]["table"].clone();
+    assert_eq!(
+        (&shown["name"], &shown["total"]),
+        (&json!("Costs"), &json!(1)),
+        "{shown}"
+    );
+    // Neither who made it nor what is behind the table.
+    for hidden in [table.as_str(), "ada@example.test", "Ada", &home] {
+        assert!(!v.to_string().contains(hidden), "{hidden}: {v}");
+    }
+
+    // It is a copy: what changes is seen when it is put there again, at the same address.
+    let note = json!({ "kind": "note", "config": { "text": "Later" } });
+    send(&app, &ada, "POST", &format!("{page}/tiles"), note).await;
+    let (_, v) = visit(&app, json!({ "slug": slug })).await;
+    assert!(!v.to_string().contains("Later"), "{v}");
+    let (_, mine) = send(&app, &ada, "GET", "/api/v1/me/public-pages", Value::Null).await;
+    assert_eq!(
+        (&mine[0]["outdated"], &mine[0]["opened"]),
+        (&json!(true), &json!(2)),
+        "{mine}"
+    );
+    let locked = json!({ "locked": true, "password": "only for us" });
+    let (_, again) = send(&app, &ada, "PUT", &public, locked).await;
+    assert_eq!(again["url"], put["url"]);
+
+    // With a password it says nothing, not even its name.
+    let (_, v) = visit(&app, json!({ "slug": slug })).await;
+    assert_eq!(v, json!({ "locked": true, "page": null }));
+    let head = Request::get(format!("/api/v1/shared/page/{slug}"))
+        .body(Body::empty())
+        .unwrap();
+    let (_, _, head) = call(&app, head).await;
+    assert_eq!(head, json!({ "listed": false, "name": null }));
+    let (_, v) = visit(&app, json!({ "slug": slug, "password": "not this one" })).await;
+    assert_eq!(v["locked"], true, "{v}");
+    let (_, v) = visit(&app, json!({ "slug": slug, "password": "only for us" })).await;
+    assert!(v.to_string().contains("Later"), "{v}");
+    let pass = v["page"]["pass"].as_str().unwrap();
+    let (_, v) = visit(&app, json!({ "slug": slug, "pass": pass })).await;
+    assert_eq!(v["locked"], false, "{v}");
+
+    let (s, _) = send(&app, &ada, "DELETE", &public, Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _) = visit(&app, json!({ "slug": slug, "pass": pass })).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn nothing_goes_on_the_web_while_it_is_off() {
+    let (app, ada, _, home) = instance(false).await;
+    let (page, _) = trip(&app, &ada, &home).await;
+    let (s, v) = send(&app, &ada, "PUT", &format!("{page}/public"), json!({})).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    assert_eq!(v["fields"][0]["code"], "feature_off", "{v}");
+    // People of the instance are another matter.
+    let (s, _) = send(
+        &app,
+        &ada,
+        "PUT",
+        &format!("{page}/shares"),
+        json!({ "workspace_id": home }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+}

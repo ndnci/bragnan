@@ -332,6 +332,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_offline_copies",
       "options.units.feature_chats",
       "options.units.feature_public_apps",
+      "options.units.feature_public_pages",
       "options.units.feature_group_spaces",
       "options.units.feature_morning_brief",
       "options.units.feature_read_scans",

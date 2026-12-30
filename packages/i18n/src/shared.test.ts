@@ -13,7 +13,8 @@ const demoFile = join(messages, "shared", "mobile-demo.json");
 type Texts = Record<string, unknown>;
 
 interface Web {
-  common: { copy: string; cancel: string };
+  common: { copy: string; cancel: string; save: string; saved: string };
+  apps: { public: Texts };
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
     approval: Texts;
@@ -355,8 +356,15 @@ function shared() {
             pages: {
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files mail birthdays goals month weather countdown timer image spending health bank",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files mail birthdays goals month weather countdown timer image spending health bank share public emptySeen",
               ),
+              // What the page of an app on the web says too.
+              web: only(
+                web.apps.public,
+                "put address facts see outdated locked lockedHint password passwordHint newPassword newPasswordHint same needsPassword remove",
+              ),
+              saved: web.common.saved,
+              save: web.common.save,
               tile: web.pages.tile,
               ask: only(web.pages.ask, "label"),
               pin: web.pages.pin,
@@ -365,7 +373,7 @@ function shared() {
               turns: web.memory.people.turns,
               goal: only(web.goals, "turn states"),
               symbols: web.workspaces.symbols,
-              sure: { page: web.confirms.page, pageTile: web.confirms.pageTile },
+              sure: only(web.confirms, "page pageTile pageShare pageLeave publicPage"),
             },
             tables: {
               title: web.menu.items.tables.label,

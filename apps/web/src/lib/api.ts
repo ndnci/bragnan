@@ -53,7 +53,7 @@ const setupQuery = queryOptions({
   queryFn: () => unwrap(api.GET("/api/v1/setup/status")),
   staleTime: 30_000,
 });
-const meQuery = queryOptions({
+export const meQuery = queryOptions({
   queryKey: keys.me,
   queryFn: () => unwrap(api.GET("/api/v1/me")),
   retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 2,

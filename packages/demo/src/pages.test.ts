@@ -76,6 +76,42 @@ describe("the pages of the demo", () => {
     expect(send(api, "POST", `/${day!.id}/tiles`, { kind: "agenda" }).status).toBe(422);
     expect(send(api, "POST", `/${day!.id}/tiles`, { kind: "nothing" }).status).toBe(422);
   });
+
+  it("shares one, and puts it on the web", async () => {
+    const api = make();
+    const [, house] = await said<Page[]>(api, "GET", "");
+    interface Shares {
+      shares: { id: string; name: string; can_change: boolean }[];
+      candidates: { user_id: string | null; workspace_id: string | null; name: string }[];
+    }
+    const shares = `/${house!.id}/shares`;
+    const [{ user_id, workspace_id, name }] = (await said<Shares>(api, "GET", shares)).candidates as [
+      Shares["candidates"][number],
+    ];
+    const shared = await said<Shares>(api, "PUT", shares, { user_id, workspace_id, can_change: true });
+    expect(shared.shares).toMatchObject([{ name, can_change: true }]);
+    expect(shared.candidates.map((c) => c.name)).not.toContain(name);
+    expect(send(api, "DELETE", `${shares}/${shared.shares[0]!.id}`).status).toBe(204);
+    expect((await said<Shares>(api, "GET", shares)).shares).toEqual([]);
+
+    await said(api, "PUT", `/${house!.id}/public`, { follows: true, locked: false, listed: false });
+    const mine = await api.handle("GET", new URL("http://demo.test/api/v1/me/public-pages"), null).json();
+    expect(mine).toMatchObject([{ page_id: house!.id, follows: true }]);
+    expect(send(api, "DELETE", `/${house!.id}/public`).status).toBe(204);
+  });
+
+  it("shows a visitor the one page there is, without what is private", async () => {
+    const api = make();
+    const visit = (slug: string) =>
+      api.handle("POST", new URL("http://demo.test/api/v1/shared/page"), JSON.stringify({ slug }));
+    const answer = visit("demo");
+    expect(answer.status).toBe(200);
+    const seen = (await answer.json()) as { locked: boolean; page: { shown: { tiles: Tile[] } } };
+    expect(contract.problem(contract.find("POST", "/api/v1/shared/page")!.answer!, seen)).toBeNull();
+    expect(seen.locked).toBe(false);
+    expect(seen.page.shown.tiles.map((t) => t.kind)).toEqual(["table", "note", "clock"]);
+    expect(visit("another").status).toBe(404);
+  });
 });
 
 describe("the days of the account that has a past", () => {

@@ -50,6 +50,7 @@ import { MyRole, RolesSettings } from "./RolesSettings";
 import { AnswerLinks } from "./AnswerLinks";
 import { ApiTokens } from "./ApiTokens";
 import { AvatarSettings } from "./AvatarSettings";
+import { PublicPages } from "../pages/SharePage";
 import { PublicApps } from "./apps/PublicApp";
 import { AuditLog } from "./AuditLog";
 import { AppsSettings } from "./AppsSettings";
@@ -606,6 +607,7 @@ function Sessions() {
       <ApiTokens />
       <AnswerLinks />
       <PublicApps />
+      <PublicPages />
     </div>
   );
 }

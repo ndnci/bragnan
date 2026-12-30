@@ -212,6 +212,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/connect", Command("pair")),
     ("/shared", Screen("a shared answer opens in a browser")),
     ("/p/{address}", Command("apps web")),
+    ("/page/{address}", Command("pages web")),
 ];
 
 /// Said for a screen, on one line.

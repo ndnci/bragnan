@@ -1,5 +1,6 @@
 {
   "open_link": "Bragnan öffnen: {url}",
+  "page_shared": "{name} hat diese Seite mit dir geteilt.",
   "email_footer": "Du erhältst diese E-Mail, weil E-Mail-Benachrichtigungen aktiviert sind. Ändere es unter Mein Bragnan, Benachrichtigungen.",
   "digest_subject": "Bragnan: {n} Benachrichtigungen",
   "digest_intro": "Das ist seit deiner letzten Zusammenfassung passiert:",

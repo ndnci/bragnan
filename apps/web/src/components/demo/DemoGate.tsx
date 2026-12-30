@@ -146,6 +146,7 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
         if (!isDemoData(data)) throw new Error("not demo data");
         const { api, account } = install(data, {
           contract: document,
+          visited: `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/page/demo/`,
           unknownReply: () => said.current.demo.unknownReply,
           arrangements: (screen) => {
             const { hints, phone } = said.current.settings.layout;
