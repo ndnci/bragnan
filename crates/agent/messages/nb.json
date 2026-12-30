@@ -371,5 +371,9 @@
   "created_a_contact_card": "Opprettet et kontaktkort.",
   "changed_a_contact_card": "Endret et kontaktkort.",
   "removed_the_instructions_of": "Fjernet instruksjonene for «{title}».",
-  "wrote_the_instructions_of": "Skrevet instruksjonene for «{title}»."
+  "wrote_the_instructions_of": "Skrevet instruksjonene for «{title}».",
+  "looked_at_the_page": "Sett på siden «{page}».",
+  "looked_at_page_s": "Sett på {n} side(r).",
+  "made_the_page": "Opprettet siden «{page}».",
+  "changed_the_page": "Endret siden «{page}»."
 }

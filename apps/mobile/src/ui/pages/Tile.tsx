@@ -1,0 +1,386 @@
+/** What a widget of a page shows (ADR-0260), read as on its own screen. */
+import { useEffect, useState } from "react";
+import { View } from "react-native";
+import { useRouter } from "expo-router";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useFormatter, useTranslations } from "use-intl";
+import { configOf, isTileKind } from "@bragnan/client/pages";
+import { cityOf, deviceZone } from "@bragnan/client/timeZone";
+import { unwrap } from "@bragnan/sdk";
+import { useInboxCount } from "@/board";
+import type { PageTile } from "@/pages";
+import { useApi, useApp } from "@/state";
+import { subjectName } from "@/subjects";
+import { AnswerValues } from "../answer/context";
+import { Button, Note } from "../kit";
+import { Markdown } from "../Markdown";
+import { SkeletonRows } from "../Skeleton";
+import { TaskRow } from "../TaskRow";
+import { titleField, useWords, type Labels, type Row } from "../tables/cells";
+import { useTheme } from "../theme";
+import { Text } from "../Text";
+import { Failed, Line, LINES, styles } from "./parts";
+import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
+import {
+  BankTile,
+  BirthdaysTile,
+  FilesTile,
+  GoalsTile,
+  HealthTile,
+  MailTile,
+  MonthTile,
+  RemindersTile,
+  RequestsTile,
+  SpendingTile,
+} from "./things";
+
+/** Columns beside the name of a row. */
+const BESIDE = 2;
+/** Days ahead in the agenda. */
+const DAYS = 7;
+const DAY_MS = 86_400_000;
+/** Of a timer nobody set. */
+const USUAL_MINUTES = 25;
+
+/** The screen of the phone a widget is a part of; nothing when it has none. */
+export function useWayTo(tile: PageTile): (() => void) | null {
+  const router = useRouter();
+  const config = configOf(tile.config);
+  switch (tile.kind) {
+    case "answer":
+      return config.run_id
+        ? () => router.push({ pathname: "/answer/[id]", params: { id: config.run_id! } })
+        : null;
+    case "table":
+      return config.table_id
+        ? () => router.push({ pathname: "/table/[id]", params: { id: config.table_id! } })
+        : null;
+    case "tasks":
+      return () => router.navigate("/tasks");
+    case "inbox":
+    case "reminders":
+      return () => router.navigate("/inbox");
+    case "files":
+      return () => router.navigate("/files");
+    case "health":
+      return () => router.push("/health");
+    case "image":
+      return config.file_id
+        ? () => router.push({ pathname: "/file/[id]", params: { id: config.file_id! } })
+        : null;
+    default:
+      return null;
+  }
+}
+
+export function TileBody({ tile, tone }: { tile: PageTile; tone: string }) {
+  const t = useTranslations("shared.pages");
+  const router = useRouter();
+  const config = configOf(tile.config);
+  if (!isTileKind(tile.kind)) return <Note>{t("kinds.unknown.about")}</Note>;
+  switch (tile.kind) {
+    case "answer":
+      return (
+        // Read as it is under its request: what lives in it is read through that request (ADR-0138).
+        <AnswerValues id={config.run_id ?? ""} ask={() => undefined} asking={false} written over>
+          <Markdown source={config.text ?? ""} />
+        </AnswerValues>
+      );
+    case "note":
+      return config.text ? <Markdown source={config.text} /> : <Note>{t("tile.emptyNote")}</Note>;
+    case "table":
+      return config.table_id ? <TableTile id={config.table_id} view={config.view_id} /> : null;
+    case "app":
+      return <Note>{t("phone.app")}</Note>;
+    case "agenda":
+      return <AgendaTile tone={tone} />;
+    case "tasks":
+      return <TasksTile />;
+    case "inbox":
+      return <InboxTile tone={tone} />;
+    case "automations":
+      return <AutomationsTile />;
+    case "clock":
+      return <ClockTile zone={config.zone} tone={tone} />;
+    case "ask":
+      return (
+        <Button kind="light" icon="ask" label={t("ask.label")} onPress={() => router.navigate("/chat")} />
+      );
+    case "requests":
+      return <RequestsTile />;
+    case "files":
+      return <FilesTile />;
+    case "mail":
+      return <MailTile tone={tone} />;
+    case "reminders":
+      return <RemindersTile tone={tone} />;
+    case "birthdays":
+      return <BirthdaysTile tone={tone} />;
+    case "goals":
+      return <GoalsTile tone={tone} />;
+    case "month":
+      return <MonthTile tone={tone} />;
+    case "weather":
+      return <WeatherTile config={config} tone={tone} />;
+    case "links":
+      return <LinksTile links={config.links ?? []} tone={tone} />;
+    case "countdown":
+      return config.day ? <CountdownTile day={config.day} /> : null;
+    case "timer":
+      return <TimerTile id={tile.id} minutes={config.minutes ?? USUAL_MINUTES} tone={tone} />;
+    case "image":
+      return config.file_id ? <ImageTile id={config.file_id} title={tile.title ?? null} /> : null;
+    case "spending":
+      return <SpendingTile tone={tone} />;
+    case "health":
+      return <HealthTile tone={tone} />;
+    case "bank":
+      return <BankTile />;
+  }
+}
+
+function TableTile({ id, view }: { id: string; view?: string }) {
+  const t = useTranslations("shared.pages.tile");
+  const tt = useTranslations("shared.tables");
+  const format = useFormatter();
+  const router = useRouter();
+  const words = useWords();
+  const api = useApi();
+  const { instance } = useApp();
+  const table = useQuery({
+    queryKey: ["tables", instance?.id, id],
+    queryFn: () => unwrap(api.GET("/api/v1/tables/{id}", { params: { path: { id } } })),
+  });
+  // The filter and the order of the view, as the web app keeps them.
+  const config = (table.data?.views.find((v) => v.id === view)?.config ?? {}) as {
+    filter?: { conditions?: never[]; any?: boolean };
+    sort?: never[];
+    hidden?: string[];
+  };
+  const body = {
+    conditions: config.filter?.conditions ?? [],
+    any: config.filter?.any ?? false,
+    sort: config.sort ?? [],
+    limit: LINES,
+    offset: 0,
+  };
+  const rows = useQuery({
+    queryKey: ["tables", instance?.id, id, "rows", body],
+    enabled: !!table.data,
+    queryFn: () => unwrap(api.POST("/api/v1/tables/{id}/rows/find", { params: { path: { id } }, body })),
+  });
+  if (table.isError) return <Failed error={table.error} />;
+  if (rows.isError) return <Failed error={rows.error} />;
+  if (!table.data || !rows.data) return <SkeletonRows />;
+  const title = titleField(table.data.fields);
+  const beside = table.data.fields
+    .filter((f) => f.id !== title?.id && f.kind !== "long_text" && !config.hidden?.includes(f.key))
+    .slice(0, BESIDE + 1);
+  const { labels, total } = rows.data as { labels: Labels; total: number };
+  const found = rows.data.rows as Row[];
+  if (found.length === 0) return <Note>{tt("noRowYet")}</Note>;
+  return (
+    <View>
+      {found.map((r) => (
+        <Line
+          key={r.id}
+          name={(title && words(title, r.cells[title.key], labels)) || tt("untitled")}
+          about={beside
+            .map((f) => words(f, r.cells[f.key], labels))
+            .filter(Boolean)
+            .join(" · ")}
+          onPress={() => router.push({ pathname: "/table/[id]", params: { id } })}
+        />
+      ))}
+      {total > found.length && (
+        <Note>{t("firstRows", { shown: format.number(found.length), total: format.number(total) })}</Note>
+      )}
+    </View>
+  );
+}
+
+function AgendaTile({ tone }: { tone: string }) {
+  const t = useTranslations("shared.pages.agenda");
+  const theme = useTheme();
+  const format = useFormatter();
+  const api = useApi();
+  const { instance } = useApp();
+  // From midnight where the phone is.
+  const [from] = useState(() => new Date(new Date().setHours(0, 0, 0, 0)));
+  const range = { from: from.toISOString(), to: new Date(from.getTime() + DAYS * DAY_MS).toISOString() };
+  const accounts = useQuery({
+    queryKey: ["calendar", instance?.id, "accounts"],
+    queryFn: () => unwrap(api.GET("/api/v1/calendar/accounts")),
+  });
+  const events = useQuery({
+    queryKey: ["calendar", instance?.id, "events", range],
+    queryFn: () => unwrap(api.GET("/api/v1/calendar/events", { params: { query: range } })),
+  });
+  if (accounts.data?.accounts.length === 0) return <Note>{t("none")}</Note>;
+  if (events.isError) return <Failed error={events.error} />;
+  if (!events.data) return <SkeletonRows />;
+  const now = new Date();
+  const left = events.data.occurrences
+    .filter((e) => e.all_day || new Date(e.end) > now)
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .slice(0, LINES);
+  if (left.length === 0) return <Note>{t("free", { days: DAYS })}</Note>;
+  return (
+    <View>
+      {left.map((e) => {
+        // An event of the whole day has no zone: its day is the one that is written.
+        const at = e.all_day ? new Date(`${e.start.slice(0, 10)}T12:00:00`) : new Date(e.start);
+        const today = at.toDateString() === now.toDateString() || at < from;
+        const day = today ? t("today") : format.dateTime(at, { weekday: "short", day: "numeric" });
+        const hour = e.all_day ? t("allDay") : format.dateTime(at, { timeStyle: "short" });
+        return (
+          <View
+            key={`${e.event_id}/${e.start}`}
+            accessible
+            accessibilityLabel={`${day}, ${hour}, ${e.title}`}
+            style={styles.line}
+          >
+            <View style={styles.when}>
+              <Text style={[styles.about, { color: theme.muted }]}>{day}</Text>
+              <Text style={[styles.about, { color: tone }]}>{hour}</Text>
+            </View>
+            <Text numberOfLines={2} style={[styles.name, styles.said, { color: theme.text }]}>
+              {e.title}
+            </Text>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+function TasksTile() {
+  const t = useTranslations("shared.tasks");
+  const api = useApi();
+  const qc = useQueryClient();
+  const { instance } = useApp();
+  const query = { place: "all", review: false, status: "todo,in_progress", sort: "due" };
+  const tasks = useQuery({
+    queryKey: ["tasks", instance?.id, query],
+    queryFn: () => unwrap(api.GET("/api/v1/tasks", { params: { query } })),
+  });
+  const labels = useQuery({
+    queryKey: ["tasks", instance?.id, "labels"],
+    queryFn: () => unwrap(api.GET("/api/v1/task-labels")),
+  });
+  const done = useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.PATCH("/api/v1/tasks/{id}", { params: { path: { id } }, body: { status: "done" } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["tasks"] }),
+  });
+  if (tasks.isError) return <Failed error={tasks.error} />;
+  if (!tasks.data) return <SkeletonRows />;
+  if (tasks.data.length === 0) return <Note>{t("empty")}</Note>;
+  return (
+    <View style={styles.rows}>
+      {done.isError && <Failed error={done.error} />}
+      {tasks.data.slice(0, LINES).map((task) => (
+        <TaskRow
+          key={task.id}
+          task={task}
+          labels={labels.data ?? []}
+          busy={done.isPending && done.variables === task.id}
+          onTick={() => done.mutate(task.id)}
+        />
+      ))}
+    </View>
+  );
+}
+
+function InboxTile({ tone }: { tone: string }) {
+  const t = useTranslations("shared.pages.inbox");
+  const ti = useTranslations("shared.inbox");
+  const theme = useTheme();
+  const router = useRouter();
+  const api = useApi();
+  const { instance } = useApp();
+  const count = useInboxCount().data;
+  const subjects = useQuery({
+    queryKey: ["inbox", "subjects", instance?.id],
+    queryFn: () => unwrap(api.GET("/api/v1/subjects")),
+  });
+  if (subjects.isError) return <Failed error={subjects.error} />;
+  if (!subjects.data || !count) return <SkeletonRows />;
+  const waiting = (count.pending_approvals ?? 0) + (count.pending_proposals ?? 0);
+  const unread = subjects.data.filter((s) => s.unread > 0).slice(0, LINES);
+  if (waiting === 0 && unread.length === 0) return <Note>{t("nothing")}</Note>;
+  return (
+    <View>
+      {waiting > 0 && (
+        <Line
+          icon="ask"
+          tone={tone}
+          name={t("waiting", { count: waiting })}
+          onPress={() => router.navigate("/inbox")}
+        />
+      )}
+      {unread.map((s) => (
+        <Line
+          key={s.id}
+          name={subjectName(s, ti)}
+          end={<Text style={[styles.about, { color: tone }]}>{s.unread > 99 ? "99+" : s.unread}</Text>}
+          onPress={() => router.push({ pathname: "/subject/[id]", params: { id: s.id } })}
+        />
+      ))}
+      {waiting === 0 && unread.length === 0 && <Text style={{ color: theme.muted }}>{t("nothing")}</Text>}
+    </View>
+  );
+}
+
+function AutomationsTile() {
+  const t = useTranslations("shared.pages.automations");
+  const format = useFormatter();
+  const api = useApi();
+  const { instance } = useApp();
+  const automations = useQuery({
+    queryKey: ["automations", instance?.id],
+    queryFn: () => unwrap(api.GET("/api/v1/automations")),
+  });
+  if (automations.isError) return <Failed error={automations.error} />;
+  if (!automations.data) return <SkeletonRows />;
+  const active = automations.data
+    .filter((a) => a.status === "active")
+    .sort((a, b) => (a.next_run_at ?? "9").localeCompare(b.next_run_at ?? "9"))
+    .slice(0, LINES);
+  if (active.length === 0) return <Note>{t("none")}</Note>;
+  return (
+    <View>
+      {active.map((a) => (
+        <Line
+          key={a.id}
+          name={a.name}
+          about={
+            a.next_run_at && t("next", { when: format.relativeTime(new Date(a.next_run_at), Date.now()) })
+          }
+        />
+      ))}
+    </View>
+  );
+}
+
+function ClockTile({ zone, tone }: { zone?: string; tone: string }) {
+  const theme = useTheme();
+  const format = useFormatter();
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const each = setInterval(() => setNow(new Date()), 1_000);
+    return () => clearInterval(each);
+  }, []);
+  const timeZone = zone ?? deviceZone() ?? undefined;
+  return (
+    <View style={styles.clock}>
+      <Text style={[styles.time, { color: theme.text }]}>
+        {format.dateTime(now, { timeStyle: "short", timeZone })}
+      </Text>
+      <Text style={[styles.about, { color: theme.muted }]}>
+        {format.dateTime(now, { weekday: "long", day: "numeric", month: "long", timeZone })}
+      </Text>
+      {zone && <Text style={[styles.about, { color: tone }]}>{cityOf(zone)}</Text>}
+    </View>
+  );
+}

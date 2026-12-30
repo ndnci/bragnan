@@ -41,7 +41,7 @@ function attribute(tag: ts.JsxOpeningElement | ts.JsxSelfClosingElement, wanted:
 }
 
 /** Says what it does on hover: a tooltip, or the reason why it is off (which carries its own words). */
-const SAYS = new Set(["Tooltip", "Tooltip.Floating", "DisabledReason"]);
+const SAYS = new Set(["Tooltip", "Tooltip.Floating", "DisabledReason", "Explained"]);
 
 /** A Button that holds an icon and no word. */
 function iconOnly(tag: ts.JsxOpeningElement | ts.JsxSelfClosingElement): boolean {

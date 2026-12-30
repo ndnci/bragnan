@@ -371,5 +371,9 @@
   "created_a_contact_card": "Ստեղծվեց կոնտակտային քարտ։",
   "changed_a_contact_card": "Փոխվեց կոնտակտային քարտ։",
   "removed_the_instructions_of": "Հեռացվել են «{title}» հրահանգները։",
-  "wrote_the_instructions_of": "Գրվել են «{title}» հրահանգները։"
+  "wrote_the_instructions_of": "Գրվել են «{title}» հրահանգները։",
+  "looked_at_the_page": "Դիտվել է «{page}» էջը։",
+  "looked_at_page_s": "Դիտվել է {n} էջ։",
+  "made_the_page": "Ստեղծվել է «{page}» էջը։",
+  "changed_the_page": "Փոփոխվել է «{page}» էջը։"
 }

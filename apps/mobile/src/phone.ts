@@ -27,6 +27,8 @@ const DEFAULTS = {
   healthSent: {} as Record<string, string>,
   /** The titles of tasks are on the widgets, where anyone who sees the phone reads them (ADR-0220). */
   widgetTitles: false,
+  /** The timers of pages (ADR-0260), by widget: when one that runs is over, or the seconds that stay of one that is held. */
+  timers: {} as Record<string, { ends?: number; left?: number }>,
 };
 export type Choices = typeof DEFAULTS;
 
@@ -57,6 +59,13 @@ export async function closeNote(runId: string) {
   await loading;
   const closed = (choices ?? DEFAULTS).closedNotes.filter((id) => id !== runId);
   await choose({ closedNotes: [...closed, runId].slice(-20) });
+}
+
+/** Starts, holds or forgets a timer. Few are kept, as for the notes. */
+export async function setTimer(id: string, state: Choices["timers"][string] | null) {
+  await loading;
+  const others = Object.entries((choices ?? DEFAULTS).timers).filter(([one]) => one !== id);
+  await choose({ timers: Object.fromEntries([...others, ...(state ? [[id, state]] : [])].slice(-20)) });
 }
 
 /** The instance is forgotten: this phone listens for nothing of it. */

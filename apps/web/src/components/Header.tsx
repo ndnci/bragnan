@@ -8,12 +8,15 @@ import {
   IconEye,
   IconEyeClosed,
   IconExternalLink,
+  IconLayoutDashboard,
   IconLogout,
   IconMoon,
+  IconPlanet,
   IconSun,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useOffered } from "@/lib/access";
 import { useLogout, useMe, useUpdateMe } from "@/lib/api";
 import { initials, showsInitials } from "@/lib/avatars";
 import { useCssSize } from "@/lib/cssSize";
@@ -24,6 +27,7 @@ import { inBar, toggled, workspaceRow } from "@/lib/shortcuts";
 import { useUi } from "@/lib/store";
 import { chooseWorkspace } from "@/lib/workspaces";
 import { Avatar } from "./Avatar";
+import { Explained } from "./Explain";
 import { Inbox } from "./Inbox";
 import { Search } from "./Search";
 import { WakeButton } from "./wake/WakeButton";
@@ -45,6 +49,9 @@ export function Header() {
   const current = useCurrentWorkspace();
   const [sphere] = useSphere();
   const label = useWorkspaceLabel();
+  const pages = useOffered("pages");
+  const onPages = useUi((s) => !!s.home.pages);
+  const turn = useUi((s) => s.turn);
   // On a phone, what the sphere says stops before them while an answer is read (run/RunSpeech.tsx).
   const actions = useCssSize("--header-actions", "offsetWidth");
   if (!me) return null;
@@ -101,6 +108,7 @@ export function Header() {
         <div className="shrink-0">
           <Search />
         </div>
+        <TurnButton />
         <Shortcuts rows={buttons} />
         <WakeButton />
         <Inbox />
@@ -167,12 +175,25 @@ export function Header() {
                 <Menu.Divider />
               </>
             )}
+            {pages && !onPages && (
+              // On a phone its button leaves the bar while the sphere speaks beside it (globals.css).
+              <Menu.Item
+                data-autofocus={workspaces.length === 0 || undefined}
+                data-tour="skip"
+                leftSection={
+                  <IconLayoutDashboard size={17} stroke={1.6} className="text-muted" aria-hidden />
+                }
+                onClick={turn}
+              >
+                {t("pages.open")}
+              </Menu.Item>
+            )}
             {places.map(({ id, icon: Icon }, i) => (
               <div key={id}>
                 {id === "account" && <Menu.Divider />}
                 <Row id={id} name={t(`menu.items.${id}.label`)}>
                   <Menu.Item
-                    data-autofocus={(i === 0 && workspaces.length === 0) || undefined}
+                    data-autofocus={(i === 0 && workspaces.length === 0 && (!pages || onPages)) || undefined}
                     pe={40}
                     data-guide={sphere ? undefined : `menu.${id}`}
                     leftSection={<Icon size={17} stroke={1.6} className="text-muted" aria-hidden="true" />}
@@ -335,6 +356,50 @@ function BarButton({
         {children}
       </ActionIcon>
     </Tooltip>
+  );
+}
+
+/** Turns the home screen over (ADR-0260): the pages of the person are on its other side. */
+function TurnButton() {
+  const t = useTranslations("pages");
+  const tips = useTranslations("tips.pages");
+  const offered = useOffered("pages");
+  const onPages = useUi((s) => !!s.home.pages);
+  const turn = useUi((s) => s.turn);
+  const [pressed, setPressed] = useState(false);
+  useEffect(() => {
+    if (!offered) return;
+    const onKey = (e: KeyboardEvent) => {
+      // The key, not its letter: with Alt, a Mac writes another one.
+      if (e.code !== "KeyP" || !e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      turn();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [offered, turn]);
+  if (!offered) return null;
+  const Icon = onPages ? IconPlanet : IconLayoutDashboard;
+  return (
+    <Explained info={tips(onPages ? "back" : "turn")} quiet={pressed}>
+      <ActionIcon
+        variant="default"
+        size={40}
+        radius={13}
+        aria-label={t(onPages ? "home" : "open")}
+        aria-keyshortcuts="Alt+P"
+        className="bar-turn shrink-0"
+        data-testid="turn"
+        onPointerEnter={() => setPressed(false)}
+        onBlur={() => setPressed(false)}
+        onClick={() => {
+          setPressed(true);
+          turn();
+        }}
+      >
+        <Icon size={20} stroke={1.6} aria-hidden="true" />
+      </ActionIcon>
+    </Explained>
   );
 }
 
