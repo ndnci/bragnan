@@ -1,7 +1,7 @@
 # ADR-0268: What an automation asks says so, is allowed for its runs, and is said again once
 
 Status: Accepted · Date: 2026-12-30 · Amends [ADR-0117](0117-approvals-in-one-go.md), [ADR-0224](0224-reminders-of-what-waits.md),
-[ADR-0225](0225-allowed-for-longer-with-services.md)
+[ADR-0225](0225-longer-answers-for-connected-services.md)
 
 ## Context
 A person had two automations, at seven and at eight every morning. Both search the web through a service they connected, and that call
