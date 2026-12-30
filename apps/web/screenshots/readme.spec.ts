@@ -123,7 +123,9 @@ async function closeDialogs() {
 async function shoot(name: string, open?: () => Promise<void>) {
   for (const theme of ["light", "dark"] as const) {
     await api("PATCH", "/me", { theme });
-    await page.reload();
+    // The pages are the other side of the home screen, without its message box: from there, back to it.
+    if (new URL(page.url()).pathname.startsWith("/pages")) await page.goto("/");
+    else await page.reload();
     await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
     if (open) await open();
     await page.mouse.move(0, 0);
@@ -880,6 +882,7 @@ test("pages of one's own", async () => {
     await page.goto("/pages");
     await expect(page.getByTestId("page-card")).toHaveCount(3);
   });
+  await page.goto("/");
 });
 
 test("a page on a phone", async ({ browser }) => {
