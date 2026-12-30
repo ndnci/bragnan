@@ -35,6 +35,7 @@
     "find": "MAX_BYTES: i64 = "
   },
   "keptHours": { "value": 6, "file": "crates/agent/src/kept_folders.rs", "find": "EVERY_HOURS: i64 = " },
+  "filesAtOnce": { "value": 500, "file": "crates/files/src/arrange.rs", "find": "MOST: usize = " },
   "guidanceWords": { "value": 4000, "file": "crates/agent/src/guidance.rs", "find": "MAX_WORDS: usize = " },
   "guidanceFiles": { "value": 10, "file": "crates/agent/src/guidance.rs", "find": "MAX_FILES: usize = " },
   "foundUndoDays": { "value": 30, "file": "crates/memory/src/finds.rs", "find": "UNDO_DAYS: i32 = " },

@@ -79,6 +79,7 @@ pub const TABLES: &[Table] = &[
     t("note_names", Row("file_id", "files")),
     t("file_comments", Row("file_id", "files")),
     t("file_favorites", Member),
+    t("folder_favorites", Member),
     t("file_rules", Workspace),
     told("file_organize_actions", Workspace),
     // A private request leaves nothing behind, here neither.
