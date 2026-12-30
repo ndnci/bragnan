@@ -509,7 +509,7 @@ jobs:
     if: needs.changes.outputs.install == 'true'
     name: Installer and platform templates
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/image-cache
@@ -549,6 +549,11 @@ jobs:
           cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:manager-amd64
       - run: sudo apt-get install -y --no-install-recommends age python3-yaml python3-jsonschema
       - run: scripts/test-install.sh
+      # The same test on the runner's own Podman, as root as an installation is (ADR-0261).
+      - name: The installer on Podman
+        run: |
+          for image in server web manager; do docker save "bragnan-$image:dev" | sudo podman load -q; done
+          sudo ENGINE=podman scripts/test-install.sh
       - name: An older version published, updated to this one in one go (ADR-0229)
         run: scripts/test-update.sh
       - name: Coolify, Dokploy and OpenShip templates

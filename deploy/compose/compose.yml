@@ -440,6 +440,14 @@ services:
       - ./secrets:/run/secrets/bragnan:ro
     depends_on:
       postgres: { condition: service_healthy }
+    # Said here and not only in the images: Podman does not read the health checks of an image. The same as in
+    # deploy/docker/*.Dockerfile (scripts/test-install-units.sh compares them).
+    healthcheck:
+      test: ["CMD", "bragnan", "status", "--url", "http://127.0.0.1:8080"]
+      interval: 15s
+      timeout: 3s
+      start_period: 30s
+      retries: 5
     networks: [internal, egress]
     mem_limit: ${BRAGNAN_API_MEMORY:-1g}
     pids_limit: 512
@@ -474,6 +482,18 @@ services:
       api: { condition: service_healthy }
     ports:
       - "${BRAGNAN_HTTP_BIND:-127.0.0.1}:${BRAGNAN_HTTP_PORT:-3000}:3000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 3s
+      start_period: 20s
+      retries: 5
     networks: [internal, edge]
     mem_limit: ${BRAGNAN_WEB_MEMORY:-512m}
 
@@ -482,6 +502,8 @@ services:
   # by the worker and the API on the internal network, with the token in secrets/sandbox.token.
   # BRAGNAN_DOCKER_SOCKET is the engine's socket and BRAGNAN_DOCKER_GID the group owning it
   # (`stat -c %g /var/run/docker.sock`; 0 with rootless Docker). install.sh finds both.
+  # With Podman, BRAGNAN_SANDBOX_ENGINE_SOCKET is a service of its own whose containers all run under gVisor
+  # (docs/operations/podman.md).
   # Runs get no network unless BRAGNAN_SANDBOX_EGRESS_ALLOW names hosts (ADR-0026): such a run
   # gets an internal network of its own whose only way out is the egress proxy in this service.
   sandbox:
@@ -530,7 +552,7 @@ services:
       RUST_LOG: ${RUST_LOG:-info}
     group_add: ["${BRAGNAN_DOCKER_GID:-999}"]
     volumes:
-      - ${BRAGNAN_DOCKER_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock
+      - ${BRAGNAN_SANDBOX_ENGINE_SOCKET:-${BRAGNAN_DOCKER_SOCKET:-/var/run/docker.sock}}:/var/run/docker.sock
       - ./secrets:/run/secrets/bragnan:ro
     healthcheck:
       test: ["CMD", "bragnan-sandbox", "check"]
@@ -559,6 +581,18 @@ services:
     volumes:
       - voice_models:/var/lib/bragnan-voice
       - ./secrets:/run/secrets/bragnan:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8096/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
     networks: [internal]
     # Whisper small needs about 1.2 GB; tiny and base, and the voices, much less.
     mem_limit: ${BRAGNAN_VOICE_MEMORY:-2g}
@@ -580,10 +614,16 @@ services:
       BRAGNAN_TUNNELS_LOGIN_SERVER: ${BRAGNAN_TUNNELS_LOGIN_SERVER:-}
     tmpfs:
       - /tmp
-      - /run/bragnan-tunnels:uid=10001,gid=10001,mode=0700
+      - /run/bragnan-tunnels:mode=1777
     volumes:
       - tunnels_state:/var/lib/bragnan-tunnels
       - ./secrets:/run/secrets/bragnan:ro
+    healthcheck:
+      test: ["CMD", "bragnan-tunnels", "check"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
     networks: [internal, egress]
     # About 15 MB for each tunnel that is open.
     mem_limit: ${BRAGNAN_TUNNELS_MEMORY:-512m}
@@ -716,8 +756,8 @@ services:
     user: "977:977"
     tmpfs:
       - /tmp
-      - /etc/searxng:uid=977,gid=977,mode=0700
-      - /var/cache/searxng:uid=977,gid=977,mode=0700
+      - /etc/searxng:mode=1777
+      - /var/cache/searxng:mode=1777
     entrypoint:
       - /bin/sh
       - -c
@@ -829,6 +869,19 @@ services:
     depends_on:
       relaynest-postgres: { condition: service_healthy }
       relaynest-redis: { condition: service_healthy }
+    # The one of its image (the Dockerfile of github.com/ndnci/relaynest), for Podman as well.
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3333/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
     # relaynest: its database; internal: Bragnan's API; egress: the mail provider.
     networks: [relaynest, internal, egress]
     mem_limit: 384m

@@ -6,7 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Podman instead of Docker
+- **Bragnan installs on Podman**, which comes with Debian, Ubuntu and others: the installer takes it when it is there and Docker is not, or with
+  `--engine podman`. The same images, updates and backups, and the programs of your assistant stay under gVisor.
+  ([Podman](https://github.com/ndnci/bragnan/blob/main/docs/operations/podman.md))
+- **A program that starts too many others** is said to have been stopped. Under gVisor, Bragnan said that the sandbox itself had failed.
 
 ## 0.28.0 — 2026-12-30
 

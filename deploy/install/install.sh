@@ -200,6 +200,9 @@ What is missing on this machine
   --install-deps        install Docker, Compose, age or gVisor when they are missing, without
                         asking (with a terminal the installer asks; without one it only says what
                         to run)
+  --engine docker|podman  what runs the containers. The default is Docker, or Podman when it is
+                        here and Docker is not. Chosen on the first install, kept afterwards
+                        (docs/operations/podman.md)
 
 The code sandbox (where Bragnan runs the programs it writes)
   --sandbox             turn it on: installs gVisor, which gives each program its own kernel
@@ -307,7 +310,7 @@ EOF
 ORIG_ARGS=("$@")
 PROGRESS=0
 CMD=""
-INSTALL_DEPS=0 ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
+INSTALL_DEPS=0 ENGINE=docker ENGINE_ASKED="" ADMIN_EMAIL="" ADMIN_NAME="" ADMIN_PASSWORD_FILE=""
 DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 TIDY=0 YES=0 DRY=0 RESTORE_FILE=""
@@ -642,6 +645,10 @@ while [ $# -gt 0 ]; do
     --public) WAY_PUBLIC=1 ;;
     --key-file) need_value "$@"; WAY_KEY_FILE="$2"; shift ;;
     --dir) need_value "$@"; DIR="$2"; shift ;;
+    --engine)
+      need_value "$@"
+      case "$2" in docker | podman) ENGINE_ASKED="$2" ;; *) die "--engine is docker or podman" ;; esac
+      shift ;;
     --url) need_value "$@"; URL="$2"; shift ;;
     --domain) need_value "$@"; DOMAIN="$2"; shift ;;
     --tls) need_value "$@"; TLS="$2"; shift ;;
@@ -887,7 +894,7 @@ volume() { # compose volume name -> docker volume
   docker volume ls -q --filter "label=com.docker.compose.project=$(project)" \
     --filter "label=com.docker.compose.volume=$1" | head -n 1
 }
-pg_image() { grep -m 1 -E 'pgvector|postgres' <<<"$(dc config --images 2>/dev/null)" || true; }
+pg_image() { full_image "$(grep -m 1 -E 'pgvector|postgres' <<<"$(dc config --images 2>/dev/null)" || true)"; }
 # Small jobs on volumes and on files owned by the server's user run in a throwaway container of
 # the database image (already on this machine): no network, removed at once.
 helper() { docker run --rm --network none --user 0 "$@"; }
@@ -931,8 +938,229 @@ again_as_root() { # why
   return 1
 }
 
+# ── The engine: Docker, or Podman (docs/operations/podman.md, ADR-0261) ──
+#
+# Podman answers Docker's own requests at its socket, so the same compose.yml and the same images run on both.
+# It is the system's Podman, run by root: gVisor cannot limit the memory of a program under one without root.
+
+# Compose, which Podman runs as a separate program. The checksums are those of its release.
+COMPOSE_VERSION=v5.8.1
+COMPOSE_SHA_x86_64=cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359
+COMPOSE_SHA_aarch64=e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce
+COMPOSE_PLUGIN=/usr/local/lib/docker/cli-plugins/docker-compose
+MIN_PODMAN="4.9.0"
+PODMAN_SOCKET=/run/podman/podman.sock
+# Podman ignores the runtime a container asks for: the programs of the assistant have a service of their own, whose
+# containers all run under gVisor.
+SANDBOX_ENGINE_UNIT=bragnan-sandbox-engine
+SANDBOX_ENGINE_SOCKET=/run/bragnan/sandbox-engine.sock
+
+on_podman() { [ "$ENGINE" = podman ]; }
+engine_name() { if on_podman; then echo Podman; else echo Docker; fi; }
+# In the manager's container: Docker's command there speaks to Podman's socket, and nothing of the machine is in reach.
+from_the_manager() { ! have podman && have docker; }
+docker_is_podman() { grep -qi podman <<<"$(docker --version 2>/dev/null || true)"; }
+
+choose_engine() {
+  local kept
+  kept="$(env_get BRAGNAN_ENGINE)"
+  if installed && [ -z "$kept" ]; then kept=docker; fi
+  if [ -n "$ENGINE_ASKED" ] && [ -n "$kept" ] && [ "$ENGINE_ASKED" != "$kept" ]; then
+    die "this Bragnan runs on $kept, and its data is in the volumes of $kept: back it up, then restore it in another folder (--dir) with --engine $ENGINE_ASKED"
+  fi
+  ENGINE="${ENGINE_ASKED:-$kept}"
+  if [ -z "$ENGINE" ]; then
+    if { ! have docker || docker_is_podman; } && have podman; then ENGINE=podman; else ENGINE=docker; fi
+  fi
+  if on_podman; then podman_as_docker; fi
+}
+
+# From here on, `docker` is Podman's command, for this script and what it starts.
+podman_as_docker() {
+  from_the_manager && return 0
+  tmpdir
+  mkdir -p "$TMP/engine"
+  cat >"$TMP/engine/docker" <<'EOF'
+#!/bin/sh
+export PODMAN_COMPOSE_WARNING_LOGS=false
+exec podman "$@"
+EOF
+  chmod 755 "$TMP" "$TMP/engine" "$TMP/engine/docker"
+  PATH="$TMP/engine:$PATH"
+  export PATH
+}
+
+# Podman looks for an image without a registry nowhere by itself; Docker, on its own.
+full_image() { # name
+  if ! on_podman; then printf '%s' "$1"; return 0; fi
+  case "$1" in
+    *.*/* | *:*/* | localhost/* | "") printf '%s' "$1" ;;
+    */*) printf 'docker.io/%s' "$1" ;;
+    *) printf 'docker.io/library/%s' "$1" ;;
+  esac
+}
+
+compose_of_podman() {
+  local cv arch sum
+  cv="$(docker compose version --short 2>/dev/null | sed 's/^v//' || true)"
+  if [ -n "$cv" ] && version_ge "$cv" "$MIN_COMPOSE"; then return 0; fi
+  [ "$DRY" = 1 ] && { info "would install Compose $COMPOSE_VERSION in $COMPOSE_PLUGIN"; return 0; }
+  may_install "Podman needs Docker Compose, a program of its own${cv:+ ($cv is too old)}. Install $COMPOSE_VERSION from its release on GitHub?" ||
+    { fail "Docker Compose is missing: --install-deps installs it"; return 0; }
+  arch="$(uname -m)"
+  case "$arch" in
+    x86_64 | amd64) arch=x86_64 sum="$COMPOSE_SHA_x86_64" ;;
+    *) arch=aarch64 sum="$COMPOSE_SHA_aarch64" ;;
+  esac
+  fetch "https://github.com/docker/compose/releases/download/$COMPOSE_VERSION/docker-compose-linux-$arch" "$TMP/docker-compose"
+  if ! echo "$sum  $TMP/docker-compose" | sha256sum -c - >/dev/null 2>&1; then
+    fail "Compose does not match its checksum: it was not installed"
+    return 0
+  fi
+  mkdir -p "$(dirname "$COMPOSE_PLUGIN")"
+  install -m 755 "$TMP/docker-compose" "$COMPOSE_PLUGIN"
+  rm -f "$TMP/docker-compose"
+  ok "Compose $COMPOSE_VERSION installed"
+}
+
+podman_packages() { # what a distribution splits differently
+  if have apt-get; then pkg_install podman netavark aardvark-dns catatonit >/dev/null; else pkg_install podman >/dev/null; fi
+}
+podman_is_complete() {
+  local d init="" dns=""
+  [ "$(podman info --format '{{.Host.NetworkBackend}}' 2>/dev/null || true)" = netavark ] || return 1
+  for d in /usr/libexec/podman /usr/lib/podman /usr/local/libexec/podman /usr/local/lib/podman /usr/bin; do
+    [ ! -x "$d/catatonit" ] || init=1
+    [ ! -x "$d/aardvark-dns" ] || dns=1
+  done
+  [ -n "$init$dns" ] && [ "$init" = "$dns" ]
+}
+
+ensure_podman() {
+  from_the_manager && return 0
+  if ! have podman; then
+    step "Podman"
+    info "Bragnan runs in containers, here with Podman, from this system's own packages."
+    if [ "$DRY" = 1 ]; then
+      info "would install Podman with this system's package manager"
+      return 0
+    fi
+    may_install "Podman is not installed. Install it now, with this system's package manager?" ||
+      { fail "Podman is not installed: --install-deps installs it"; return 0; }
+    podman_packages || { fail "Podman could not be installed with this system's package manager"; return 0; }
+    ok "Podman installed"
+  fi
+  if [ "$(id -u)" != 0 ] && [ "$DRY" = 0 ]; then
+    again_as_root "Bragnan uses the system's Podman, which only root can reach." ||
+      fail "with Podman, run this installer as root"
+    return 0
+  fi
+  local v
+  v="$(podman version --format '{{.Client.Version}}' 2>/dev/null || true)"
+  if [ -n "$v" ] && ! version_ge "$v" "$MIN_PODMAN"; then
+    fail "Podman $v is too old: $MIN_PODMAN or newer is needed (Debian 13, Ubuntu 24.04, or Docker here)"
+    return 0
+  fi
+  if ! [ -d /run/systemd/system ]; then
+    fail "with Podman, Bragnan needs systemd, which starts it again with the machine"
+    return 0
+  fi
+  # A Podman installed without what its packages recommend has no names between containers, or no init for them.
+  if [ "$DRY" = 0 ] && ! podman_is_complete; then
+    if may_install "This Podman lacks the packages that give containers their names and their first process. Install them now?"; then
+      podman_packages || true
+    fi
+    podman_is_complete || { fail "this Podman is not complete: it needs netavark, aardvark-dns and catatonit"; return 0; }
+  fi
+  if [ "$DRY" = 0 ] && ! systemctl enable --now podman.socket >/dev/null 2>&1; then
+    fail "Podman's socket does not start: systemctl status podman.socket"
+    return 0
+  fi
+  compose_of_podman
+}
+
+# Podman does not start containers again with the machine by itself, except those marked "always".
+start_with_the_machine() { # unit, filter of its containers
+  on_podman && [ "$(id -u)" = 0 ] && ! from_the_manager || return 0
+  local filters="--filter restart-policy=unless-stopped --filter $2"
+  if [ "$DRY" = 1 ]; then
+    info "would start its containers with the machine ($1.service)"
+    return 0
+  fi
+  cat >"/etc/systemd/system/$1.service" <<EOF
+# Written by Bragnan's installer: starts its containers with the machine.
+[Unit]
+Description=The containers of Bragnan ($1)
+Wants=network-online.target
+After=network-online.target podman.socket $SANDBOX_ENGINE_UNIT.socket
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=$(command -v podman) start --all $filters
+ExecStop=$(command -v podman) stop --all $filters
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target
+EOF
+  systemctl daemon-reload
+  # Not started now, since they run: at the next start of the machine.
+  systemctl enable "$1.service" >/dev/null 2>&1 || warn "$1.service could not be turned on: Bragnan will not start again with the machine"
+}
+forget_unit() { # unit
+  [ -f "/etc/systemd/system/$1" ] && [ "$(id -u)" = 0 ] || return 0
+  systemctl disable "$1" >/dev/null 2>&1 || true
+  rm -f "/etc/systemd/system/$1"
+  systemctl daemon-reload || true
+}
+
+# The Podman service of the assistant's programs: whatever a container asks for, it runs under gVisor.
+sandbox_engine() {
+  local podman
+  podman="$(command -v podman)"
+  cat >"/etc/systemd/system/$SANDBOX_ENGINE_UNIT.socket" <<EOF
+# Written by Bragnan's installer (docs/operations/podman.md).
+[Unit]
+Description=Podman for the programs of Bragnan, each under gVisor
+
+[Socket]
+ListenStream=$SANDBOX_ENGINE_SOCKET
+SocketMode=0660
+
+[Install]
+WantedBy=sockets.target
+EOF
+  cat >"/etc/systemd/system/$SANDBOX_ENGINE_UNIT.service" <<EOF
+# Written by Bragnan's installer (docs/operations/podman.md).
+[Unit]
+Description=Podman for the programs of Bragnan, each under gVisor
+Requires=$SANDBOX_ENGINE_UNIT.socket
+After=$SANDBOX_ENGINE_UNIT.socket
+
+[Service]
+Type=exec
+KillMode=process
+ExecStart=$podman --runtime runsc system service --time 60
+EOF
+  systemctl daemon-reload
+  systemctl enable --now "$SANDBOX_ENGINE_UNIT.socket" >/dev/null 2>&1
+}
+podman_sandbox() { podman --url "unix://$SANDBOX_ENGINE_SOCKET" "$@"; }
+
 ensure_docker() {
   [ "$(uname -s)" = Linux ] || return 0
+  # Neither is here: the person chooses.
+  if ! on_podman && [ -z "$ENGINE_ASKED" ] && ! have docker && [ "$DRY" = 0 ] && [ "$INSTALL_DEPS" = 0 ] && can_ask; then
+    step "What runs the containers"
+    say "  Bragnan runs in containers. Docker is the usual choice. Podman does the same without a service that"
+    say "  runs all the time, and comes from this system's own packages."
+    if ! confirm_yes "  Docker? (no: Podman)"; then
+      ENGINE=podman
+      podman_as_docker
+    fi
+  fi
+  if on_podman; then ensure_podman; return 0; fi
   if ! have docker; then
     step "Docker"
     info "Bragnan runs in containers: it needs Docker Engine with its Compose plugin."
@@ -1066,6 +1294,11 @@ preflight() { # sets the port, the project and the TLS choice
     warn "$((avail_kb / 1024 / 1024)) GB free under $where: 10 GB or more is recommended"
   else ok "$((avail_kb / 1024 / 1024)) GB free under $where"; fi
 
+  if on_podman && ! have podman && ! from_the_manager; then
+    [ "$DRY" = 1 ] || fail "Podman is not installed (--install-deps installs it)"
+    info "Podman would be installed first; its checks follow then"
+    return
+  fi
   if ! have docker; then
     if [ "$DRY" = 1 ] && { [ "$INSTALL_DEPS" = 1 ] || can_ask; }; then
       info "Docker would be installed first; its checks follow then"
@@ -1075,10 +1308,14 @@ preflight() { # sets the port, the project and the TLS choice
     return
   fi
   if ! docker info >/dev/null 2>&1; then
-    fail "Docker does not answer: start it, or run this as a user allowed to use it"
+    fail "$(engine_name) does not answer: start it, or run this as a user allowed to use it"
     return
   fi
-  ok "Docker $(docker version --format '{{.Server.Version}}' 2>/dev/null)"
+  if on_podman; then
+    from_the_manager || ok "Podman $(podman version --format '{{.Client.Version}}' 2>/dev/null)"
+  else
+    ok "Docker $(docker version --format '{{.Server.Version}}' 2>/dev/null)"
+  fi
   local cv
   cv="$(docker compose version --short 2>/dev/null | sed 's/^v//' || true)"
   if [ -z "$cv" ]; then
@@ -1112,7 +1349,7 @@ preflight() { # sets the port, the project and the TLS choice
     info "the web app on ${BIND:-127.0.0.1} and a free port; ports 80 and 443 only with --domain when they are free"
     COEXIST=1
   else
-    ok "nothing else runs in Docker here"
+    ok "nothing else runs in $(engine_name) here"
   fi
 
   # Project name.
@@ -1347,7 +1584,7 @@ dns_reminder() { # at the very end, when the name still does not point here
   say "  ${B}Before https://$d opens${N}"
   dns_records "$d"
   say "    The certificate then comes by itself within a few minutes. To ask for it at once:"
-  say "      cd $DIR && docker compose restart caddy"
+  say "      cd $DIR && $ENGINE compose restart caddy"
 }
 
 preflight_result() {
@@ -1535,6 +1772,7 @@ EOF
     fi
   fi
   env_put COMPOSE_PROJECT_NAME "$PROJECT_NAME"
+  env_put BRAGNAN_ENGINE "$ENGINE"
   env_put BRAGNAN_PUBLIC_URL "$URL_CHOSEN"
   local bind="${BIND:-$(env_get BRAGNAN_HTTP_BIND)}"
   env_put BRAGNAN_HTTP_BIND "${bind:-127.0.0.1}"
@@ -1597,7 +1835,16 @@ drop_profile() {
   for p in "${list[@]}"; do [ -n "$p" ] && [ "$p" != "$1" ] && out="${out:+$out,}$p"; done
   env_put COMPOSE_PROFILES "$out"
 }
-gvisor_ready() { grep -q '"runsc"' <<<"$(docker info --format '{{json .Runtimes}}' 2>/dev/null || true)"; }
+gvisor_ready() {
+  if on_podman; then
+    # Nothing of the machine is in reach from there, and the setting is only written after a proof.
+    if from_the_manager; then [ -n "$(env_get BRAGNAN_SANDBOX_ENGINE_SOCKET)" ]; return; fi
+    # Podman names runsc whether it is installed or not.
+    have runsc && [ -S "$SANDBOX_ENGINE_SOCKET" ]
+    return
+  fi
+  grep -q '"runsc"' <<<"$(docker info --format '{{json .Runtimes}}' 2>/dev/null || true)"
+}
 
 # gVisor from gvisor.dev: its Debian package where apt is (it is then updated with the system), its
 # release archive checked against its SHA-512 elsewhere, and where the package cannot be had: Google,
@@ -1686,17 +1933,42 @@ gvisor_archive() {
 # starts them. Once: a refused one may leave a process behind.
 gvisor_proof() {
   local said name="bragnan-gvisor-proof-$$" image
+  if on_podman && from_the_manager; then return 0; fi
   # The database's image is needed anyway; on a platform's server, where it is not known, a tiny one.
   image="$(pg_image 2>/dev/null || true)"
-  image="${image:-busybox:stable}"
+  image="${image:-$(full_image busybox:stable)}"
   docker image inspect "$image" >/dev/null 2>&1 || docker pull -q "$image" >/dev/null 2>&1 ||
     { GVISOR_WHY="the image to try it with ($image) could not be downloaded"; return 1; }
+  if on_podman; then
+    podman_proof "$name" "$image"
+    return
+  fi
   said="$(timeout 120 docker run --rm --name "$name" --runtime runsc --network none --cap-drop ALL \
     --security-opt no-new-privileges --read-only --memory 256m --pids-limit 64 \
     --entrypoint /bin/true "$image" 2>&1)" && return 0
   docker rm -f "$name" >/dev/null 2>&1 || true
   said="$(grep -v '^$' <<<"$said" | grep -vE "^(See|Run) 'docker " | tail -n 1 | cut -c1-400)"
   GVISOR_WHY="Docker has it, but could not start a container with it: ${said:-no answer within two minutes}"
+  return 1
+}
+# The same with the service of the sandbox, which has to give gVisor without being asked twice.
+podman_proof() { # container, image
+  local said given
+  said="$(podman_sandbox create --name "$1" --network none --cap-drop ALL --security-opt no-new-privileges \
+    --read-only --memory 256m --pids-limit 64 --entrypoint /bin/true "$2" 2>&1)" ||
+    { GVISOR_WHY="Podman made no container for it: $(tail -n 1 <<<"$said" | cut -c1-400)"; return 1; }
+  given="$(podman inspect --format '{{.OCIRuntime}}' "$1" 2>/dev/null || true)"
+  if [ "$given" != runsc ]; then
+    podman rm -f "$1" >/dev/null 2>&1 || true
+    GVISOR_WHY="Podman gave its containers ${given:-another runtime} instead of gVisor"
+    return 1
+  fi
+  if said="$(timeout 120 podman start --attach "$1" 2>&1)"; then
+    podman rm -f "$1" >/dev/null 2>&1 || true
+    return 0
+  fi
+  podman rm -f "$1" >/dev/null 2>&1 || true
+  GVISOR_WHY="Podman has it, but could not start a container with it: $(grep -v '^$' <<<"$said" | tail -n 1 | cut -c1-400)"
   return 1
 }
 GVISOR_NEW=0 # 1 once this run installed it
@@ -1714,7 +1986,7 @@ install_gvisor() { # yes when a container really starts with it
   fi
   [ "$(uname -s)" = Linux ] || { GVISOR_WHY="it needs Linux"; return 1; }
   if [ "$DRY" = 1 ]; then
-    info "would install gVisor (runsc) from gvisor.dev and register it with Docker"
+    info "would install gVisor (runsc) from gvisor.dev and register it with $(engine_name)"
     return 1
   fi
   may_install "$question" ||
@@ -1731,6 +2003,13 @@ install_gvisor() { # yes when a container really starts with it
       as_root env DEBIAN_FRONTEND=noninteractive apt-get remove -y -qq runsc >/dev/null 2>&1 ||
         warn "the distribution's own runsc package could not be removed: apt remove runsc"
     fi
+  fi
+  if on_podman; then
+    sandbox_engine || { GVISOR_WHY="it is installed, but its Podman service does not start: systemctl status $SANDBOX_ENGINE_UNIT.socket"; return 1; }
+    GVISOR_WHY=""
+    gvisor_proof || return 1
+    GVISOR_NEW=1
+    return 0
   fi
   if { [ "$again" = 1 ] || ! gvisor_ready; } && rootless; then
     GVISOR_WHY="it is installed; a Docker without root needs it registered by hand: docs/operations/sandbox.md, Docker without root"
@@ -1764,6 +2043,7 @@ service_token() { # name: secrets/NAME.token, random, readable by the server onl
 rootless() { grep -q rootless <<<"$(docker info --format '{{json .SecurityOptions}}' 2>/dev/null || true)"; }
 # The engine's socket on this machine: each person who runs a rootless Docker has their own.
 docker_socket() {
+  if on_podman; then printf '%s' "$PODMAN_SOCKET"; return 0; fi
   local host="${DOCKER_HOST:-}"
   [ -n "$host" ] || host="$(docker context inspect --format '{{.Endpoints.docker.Host}}' 2>/dev/null || true)"
   case "$host" in unix:///*) printf '%s' "${host#unix://}" ;; *) printf /var/run/docker.sock ;; esac
@@ -1772,6 +2052,7 @@ docker_socket() {
 # its person's own group is 0 there, and the group "docker", when the machine has one, keeps its number.
 docker_gid() {
   local socket gid map
+  if on_podman; then echo 0; return 0; fi # root's, and nobody else's
   if ! rootless; then stat -c %g /var/run/docker.sock 2>/dev/null || echo 999; return 0; fi
   socket="$(docker_socket)"
   gid="$(stat -Lc %g "$socket" 2>/dev/null || echo 0)"
@@ -1786,6 +2067,11 @@ docker_gid() {
 }
 engine_socket() { # what the services that reach the engine need of it
   local socket
+  if on_podman; then
+    env_put BRAGNAN_DOCKER_GID 0
+    env_put BRAGNAN_DOCKER_SOCKET "$PODMAN_SOCKET"
+    return 0
+  fi
   if rootless; then
     env_put BRAGNAN_DOCKER_GID "$(docker_gid)"
     socket="$(docker_socket)"
@@ -1863,6 +2149,13 @@ sandbox() { # fresh: 1 on a first install, which may ask
   # the sites; the controller's own list only has to leave them that choice (ADR-0091).
   env_default BRAGNAN_SANDBOX_EGRESS_ALLOW '*'
   env_put BRAGNAN_SANDBOX_RUNTIME "$runtime"
+  if on_podman; then
+    if [ "$runtime" = runsc ]; then
+      env_put BRAGNAN_SANDBOX_ENGINE_SOCKET "$SANDBOX_ENGINE_SOCKET"
+    else
+      env_put BRAGNAN_SANDBOX_ENGINE_SOCKET ""
+    fi
+  fi
   env_put BRAGNAN_SANDBOX_URL http://sandbox:8095
   env_put BRAGNAN_SANDBOX_TOKEN_FILE /run/secrets/bragnan/sandbox.token
   engine_socket
@@ -2399,7 +2692,7 @@ way_in_tailscale() { # signs in, sets WAY_NAME and WAY_EXPIRES; 1 when it could 
   WAY_KEY="${WAY_KEY//[[:space:]]/}"
   [ -n "$WAY_KEY" ] || can_ask || [ "$PROGRESS" = 1 ] || die "no terminal to show the sign-in link: give --key-file"
   [ -z "$WAY_KEY" ] || [[ "$WAY_KEY" =~ ^tskey-[A-Za-z0-9_-]+$ ]] || { warn "that is not a key of Tailscale: they begin with tskey-"; return 1; }
-  image="$(way_in_image way-in-tailscale)"
+  image="$(full_image "$(way_in_image way-in-tailscale)")"
   docker image inspect "$image" >/dev/null 2>&1 || docker pull -q "$image" >/dev/null || { warn "Tailscale's image could not be downloaded"; return 1; }
   # Two programs never write in its folder at once.
   dc --profile way-in-tailscale stop way-in-tailscale >/dev/null 2>&1 || true
@@ -2487,7 +2780,7 @@ way_in_done() { # what is left to do, once it runs
       if way_in_answers 20; then
         ok "https://$WAY_NAME opens Bragnan, from anywhere"
       elif [ "$kind" = cloudflare ]; then
-        warn "https://$WAY_NAME does not answer yet: in the tunnel's routes at Cloudflare, $WAY_NAME has to go to $WAY_TARGET (cd $DIR && docker compose logs way-in-cloudflare says what the tunnel does)"
+        warn "https://$WAY_NAME does not answer yet: in the tunnel's routes at Cloudflare, $WAY_NAME has to go to $WAY_TARGET (cd $DIR && $ENGINE compose logs way-in-cloudflare says what the tunnel does)"
       else
         warn "https://$WAY_NAME does not answer yet: a new address can take ten minutes to be known everywhere"
       fi
@@ -2517,7 +2810,7 @@ way_in_says() { # how people reach Bragnan now
       ;;
     cloudflare)
       dc exec -T way-in-cloudflare cloudflared tunnel --metrics 127.0.0.1:20241 ready >/dev/null 2>&1 ||
-        warn "the tunnel is not connected to Cloudflare: cd $DIR && docker compose logs way-in-cloudflare"
+        warn "the tunnel is not connected to Cloudflare: cd $DIR && $ENGINE compose logs way-in-cloudflare"
       ;;
   esac
 }
@@ -2646,7 +2939,7 @@ wait_healthy() { # seconds [service...]
 reload_caddy() {
   has_profile tls || return 0
   dc exec -T caddy cat /etc/caddy/Caddyfile 2>/dev/null | cmp -s - "$DIR/Caddyfile" && return 0
-  dc up -d --no-deps --force-recreate caddy >/dev/null 2>&1 || warn "Caddy did not take its new Caddyfile: cd $DIR && docker compose up -d --force-recreate caddy"
+  dc up -d --no-deps --force-recreate caddy >/dev/null 2>&1 || warn "Caddy did not take its new Caddyfile: cd $DIR && $ENGINE compose up -d --force-recreate caddy"
 }
 
 bring_up() { # pull policy, seconds: yes when every service runs, and still does a moment later
@@ -2668,7 +2961,9 @@ start() { # pull policy
     run docker compose up -d --pull "$1"
     return
   fi
-  bring_up "$1" 300 || die "a service did not become healthy; see: cd $DIR && docker compose logs"
+  # Before the wait: one part that fails must not keep the others from starting with the machine.
+  start_with_the_machine "$(project)-containers" "label=com.docker.compose.project=$(project)"
+  bring_up "$1" 300 || die "a service did not become healthy; see: cd $DIR && $ENGINE compose logs"
 }
 
 setup_link() { # prints the link, or says the instance is set up
@@ -2751,8 +3046,8 @@ cmd_restart() {
     return
   fi
   quiet_down restart
-  dc restart || die "a service did not restart; see: cd $DIR && docker compose logs"
-  wait_healthy 300 || die "a service did not become healthy; see: cd $DIR && docker compose logs"
+  dc restart || die "a service did not restart; see: cd $DIR && $ENGINE compose logs"
+  wait_healthy 300 || die "a service did not become healthy; see: cd $DIR && $ENGINE compose logs"
   ok "$(project) runs again"
 }
 
@@ -2943,7 +3238,7 @@ SQL
   helper -v "$DIR/secrets:/s" --entrypoint sh "$PG_IMAGE" -c \
     "[ ! -f /s/master.key.before-restore-$ts ] || mv /s/master.key.before-restore-$ts /s/master.key"
   bring_up missing 300 ||
-    die "your data is back as it was before, but Bragnan does not start; see: cd $DIR && docker compose logs"
+    die "your data is back as it was before, but Bragnan does not start; see: cd $DIR && $ENGINE compose logs"
 }
 
 do_restore() {
@@ -3056,8 +3351,8 @@ do_restore() {
   fi
   [ -n "$aside$copy" ] || return 0
   say "  Kept aside, to remove once you are satisfied:"
-  [ -z "$aside" ] || say "    database: docker compose exec postgres dropdb -U postgres $aside"
-  [ -z "$copy" ] || say "    files:    docker volume rm $copy"
+  [ -z "$aside" ] || say "    database: $ENGINE compose exec postgres dropdb -U postgres $aside"
+  [ -z "$copy" ] || say "    files:    $ENGINE volume rm $copy"
 }
 
 # ---------------------------------------------------------------------------------------------
@@ -3633,7 +3928,7 @@ go_back() { # from-version schema-before
       die "the database was changed by the new version and there is no backup to go back with; see $DIR/update-failed-$STAMP.log"
     restore_database "$KEEP_DUMP"
   fi
-  bring_up missing 300 || die "$from does not start either; see: cd $DIR && docker compose logs"
+  bring_up missing 300 || die "$from does not start either; see: cd $DIR && $ENGINE compose logs"
   [ -z "$aside" ] || info "the database as the new version left it is kept as $aside"
 }
 
@@ -3751,20 +4046,21 @@ cmd_uninstall() {
   confirm "Stop and remove Bragnan's containers?" || [ "$DRY" = 1 ] || die "nothing was changed"
   run dc down --remove-orphans
   [ "$DRY" = 1 ] && return
+  if on_podman; then forget_unit "$(project)-containers.service"; fi
   ok "containers removed; data kept"
   say ""
   say "  To install again with the same data: $DIR/install.sh install"
   say "  To delete the data for good (there is no undo; back it up first):"
   local v
   for v in $(docker volume ls -q --filter "label=com.docker.compose.project=$(project)"); do
-    say "    docker volume rm $v"
+    say "    $ENGINE volume rm $v"
   done
   local workshops
   workshops="$(docker volume ls -q --filter "label=bragnan.sandbox=workshop")"
   if [ -n "$workshops" ]; then
     say "    Workshops (the software people's assistants installed). If this server runs another"
     say "    Bragnan, some of these are its own:"
-    for v in $workshops; do say "    docker volume rm $v"; done
+    for v in $workshops; do say "    $ENGINE volume rm $v"; done
   fi
   say "    rm -rf $DIR"
 }
@@ -3773,8 +4069,9 @@ cmd_uninstall() {
 # server itself, for the code sandbox. Changes nothing of the platform or of Bragnan.
 cmd_host() {
   [ "$(uname -s)" = Linux ] || die "the code sandbox needs Linux"
+  on_podman && die "Coolify and Dokploy run on Docker, and this server has Podman only"
   have docker || die "Docker is not installed here: install the platform first"
-  docker info >/dev/null 2>&1 || die "Docker does not answer this user: run this as root (sudo)"
+  docker info >/dev/null 2>&1 || die "$(engine_name) does not answer this user: run this as root (sudo)"
   step "The code sandbox on this server"
   if [ "$NO_GVISOR" = 1 ]; then
     warn "without gVisor (--no-gvisor), programs share this server's kernel"
@@ -3813,14 +4110,15 @@ machine_remove() {
   run docker stop --time 30 "$MACHINE_CONTAINER" >/dev/null
   run docker rm "$MACHINE_CONTAINER" >/dev/null
   [ "$DRY" = 1 ] && return
+  forget_unit "$MACHINE_CONTAINER.service"
   ok "stopped, and its container is removed"
   say ""
   say "  Remove it in Bragnan too: Administration, Instance, Other machines."
   say "  What stays here, and how to delete it:"
   say "    its code             rm -rf $DIR"
-  say "    the images it used   docker image ls | grep bragnan-"
+  say "    the images it used   $ENGINE image ls | grep bragnan-"
   local v
-  for v in $(docker volume ls -q --filter "label=bragnan.sandbox=workshop"); do say "    a workshop           docker volume rm $v"; done
+  for v in $(docker volume ls -q --filter "label=bragnan.sandbox=workshop"); do say "    a workshop           $ENGINE volume rm $v"; done
 }
 
 machine_address() { # one the other server may reach, as a first answer
@@ -3840,13 +4138,13 @@ machine_run() { # what every run of its image has
 cmd_machine() {
   [ "$(uname -s)" = Linux ] || die "the sandbox needs Linux"
   if [ "$MACHINE_ACTION" = remove ]; then
-    docker info >/dev/null 2>&1 || die "Docker does not answer this user: run this as root (sudo)"
+    docker info >/dev/null 2>&1 || die "$(engine_name) does not answer this user: run this as root (sudo)"
     machine_remove
     return
   fi
   ensure_docker
   [ "$PROBLEMS" = 0 ] || exit 1
-  [ "$DRY" = 1 ] || docker info >/dev/null 2>&1 || die "Docker does not answer this user: run this as root (sudo)"
+  [ "$DRY" = 1 ] || docker info >/dev/null 2>&1 || die "$(engine_name) does not answer this user: run this as root (sudo)"
 
   step "The sandbox of this machine"
   local name="${MACHINE_NAME:-$(env_get NAME)}" address="${MACHINE_ADDRESS:-$(env_get ADDRESS)}" port runtime prefix image code
@@ -3902,7 +4200,7 @@ cmd_machine() {
     [ "$SCRIPT_PATH" = "$DIR/install.sh" ] || install -m 700 "$SCRIPT_PATH" "$DIR/install.sh"
   fi
   local kept
-  for kept in "NAME=$name" "ADDRESS=$address" "RUNTIME=$runtime" "VERSION=$VERSION_CHOSEN" "IMAGES=$prefix"; do
+  for kept in "BRAGNAN_ENGINE=$ENGINE" "NAME=$name" "ADDRESS=$address" "RUNTIME=$runtime" "VERSION=$VERSION_CHOSEN" "IMAGES=$prefix"; do
     env_put "${kept%%=*}" "${kept#*=}"
   done
   [ -z "$SERVER_IMAGE" ] || env_put SERVER_IMAGE "$SERVER_IMAGE"
@@ -3928,9 +4226,12 @@ cmd_machine() {
     docker stop --time 30 "$MACHINE_CONTAINER" >/dev/null 2>&1 || true
     docker rm "$MACHINE_CONTAINER" >/dev/null
   fi
+  local socket
+  socket="$(docker_socket)"
+  if on_podman && [ "$runtime" = runsc ]; then socket="$SANDBOX_ENGINE_SOCKET"; fi
   machine_run -d --name "$MACHINE_CONTAINER" --restart unless-stopped \
     -p "${at:+$at:}$port:$MACHINE_PORT" --group-add "$(docker_gid)" \
-    -v "$(docker_socket):/var/run/docker.sock" \
+    -v "$socket:/var/run/docker.sock" \
     -e "BRAGNAN_SANDBOX_RUNTIME=$runtime" \
     -e "BRAGNAN_SANDBOX_IMAGE=$prefix/bragnan-sandbox-runtime:$VERSION_CHOSEN" \
     -e "BRAGNAN_SANDBOX_BUILD_IMAGE=$prefix/bragnan-sandbox-build:$VERSION_CHOSEN" \
@@ -3950,8 +4251,9 @@ cmd_machine() {
   done
   if [ "$state" != "running healthy" ]; then
     docker logs --tail 5 "$MACHINE_CONTAINER" 2>&1 | sed 's/^/    /' >&2 || true
-    die "the sandbox does not start (${state:-no container}); its log: docker logs $MACHINE_CONTAINER"
+    die "the sandbox does not start (${state:-no container}); its log: $ENGINE logs $MACHINE_CONTAINER"
   fi
+  start_with_the_machine "$MACHINE_CONTAINER" "name=$MACHINE_CONTAINER"
   ok "it runs, and starts again with this machine"
   say ""
   say "  In Bragnan: Administration, Instance, Other machines, Add a machine. Paste this code, whole:"
@@ -3963,6 +4265,7 @@ cmd_machine() {
   say "  docs/operations/sandbox-machines.md, The firewall."
 }
 
+choose_engine
 case "$CMD" in
   check) cmd_check ;;
   machine) cmd_machine ;;

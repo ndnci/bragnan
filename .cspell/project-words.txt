@@ -1201,3 +1201,10 @@ IGNOREFILE
 argjson
 domutils
 linkedom
+catatonit
+Conmon
+crun
+netavark
+libpod
+sockopt
+freebind
