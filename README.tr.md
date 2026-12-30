@@ -68,23 +68,15 @@ sürümü](docs/operations/install-count.md), başka hiçbir şey.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bragnan'ın videosunu izleyin: küre ve hologramı iş başında, 30 saniye, sesli" width="800"></a>
 </p>
 
-<!-- from 6485946b76ad -->
+<!-- from 521fa9a0e052 -->
 ## Hızlı başlangıç
 
 Önce tarayıcınızda **[demoyu deneyin](https://docs.bragnan.com/demo/)**: kurgusal verilerle gerçek arayüz, kurulacak bir şey yok.
 
-**Sunucu çalıştırmak istemiyor musunuz?** [Bragnan Cloud](https://www.bragnan.com), bu açık kaynak yazılımın yönetilen barındırma hizmetidir: sizin için kurulur, güncellenir ve yedeklenir. Kendi sunucunuzda barındırma ücretsiz ve eksiksiz kalır; bu depodaki hiçbir şey barındırılan hizmete bağlı değildir.
+**Sunucu çalıştırmak istemiyor musunuz?** [Bragnan Cloud](https://www.bragnan.com), aynı açık kaynak yazılımın yönetilen barındırma hizmetidir: sizin için kurulur, güncellenir ve yedeklenir. Kendi sunucunuzda barındırma ücretsiz ve eksiksiz kalır; bu depodaki hiçbir şey barındırılan hizmete bağlı değildir.
 
-**Herhangi bir makinede Docker ile tek komutla deneyin**: PostgreSQL, API, worker ve web uygulaması tek kapsayıcıda, her şey tek bir birimde.
-
-```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
-docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
-```
-
-Ardından `http://localhost:3000` adresini açın. [Tek kapsayıcıda her şey](docs/operations/all-in-one.md) bölümüne bakın.
-
-**Kendi bilgisayarınızda**, kiralanacak sunucu ve yazılacak komut olmadan: [bilgisayarlar için uygulama](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) onu kurar. Ya da elle: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) veya [Linux](docs/operations/install-linux.md).
+**Kendi bilgisayarınızda**, kiralanacak sunucu ve yazılacak komut olmadan: [bilgisayar uygulaması](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) bunu kurar. Ya da elle: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) veya [Linux](docs/operations/install-linux.md).
 
 **Bir sunucuda, kendi alan adınız ve HTTPS ile:**
 
@@ -94,23 +86,32 @@ curl -fsSL https://get.bragnan.com | sudo bash
 
 <details><summary>get.bragnan.com yanıt vermiyor mu?</summary>
 
-Aynı kurulum aracı, doğrudan GitHub'daki en son sürümden:
+Aynı kurulum betiği, doğrudan GitHub'daki en son sürümden:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com yalnızca o dosyaya yönlendirir ve kurulum aracı her iki durumda da kendisini sürümün `SHA256SUMS` dosyasına göre doğrular.
+get.bragnan.com yalnızca o dosyaya yönlendirir ve kurulum betiği her iki durumda da kendini sürümün `SHA256SUMS` dosyasına göre doğrular.
 </details>
 
-Kurulum aracı alan adını sorar, makineyi denetler, Docker yoksa kurmayı önerir, orada zaten çalışan ne varsa onun yanına kurar, sertifika alır, ilk yöneticiyi oluşturur ve açmanız gereken adresle biter. Çalıştırmadan önce denetlemeyi mi tercih edersiniz? [Kurulum kılavuzu](https://docs.bragnan.com/operations/install), betiği ve imzasını önce nasıl doğrulayacağınızı ve tüm seçenekleri gösterir (`check` yalnızca bakar; `--dry-run` ne yapacağını gösterir).
+Kurulum betiği alan adını sorar, makineyi denetler, Docker yoksa kurmayı önerir, orada zaten çalışan ne varsa onun yanına kurar, bir sertifika alır, ilk yöneticiyi oluşturur ve açmanız gereken adresle biter. Çalıştırmadan önce denetlemeyi mi tercih edersiniz? [Kurulum kılavuzu](https://docs.bragnan.com/operations/install), betiği ve imzasını önce nasıl doğrulayacağınızı ve tüm seçenekleri gösterir (`check` yalnızca bakar; `--dry-run` ne yapacağını gösterir).
 
-| | Tek kapsayıcı | Kurulum aracı |
+**Tek bir kapsayıcıda**, Docker veya Podman'ı zaten kullanıyorsanız, denemek için ya da kendi vekil sunucunuzun arkasında: PostgreSQL, API, worker ve web uygulaması tek kapsayıcıda, her şey tek bir birimde.
+
+```sh
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Ardından `http://localhost:3000` adresini açın. Podman ile nelerin değiştiğini anlatan [Hepsi tek kapsayıcıda](docs/operations/all-in-one.md) bölümüne bakın.
+
+| | Tek kapsayıcı | Kurulum betiği |
 |---|---|---|
-| Gereksinim | herhangi bir kapsayıcı motoru | Linux, Compose ile Docker (sunulur) |
-| HTTPS | sizin proxy'niz veya platformunuz | Caddy veya sizin proxy'niz |
+| Gereksinimler | herhangi bir kapsayıcı motoru | Linux, Compose ile Docker (sunulur) |
+| HTTPS | kendi vekil sunucunuz veya platformunuz | Caddy veya kendi vekil sunucunuz |
 | Kod korumalı alanı, tarayıcı, ses | hayır | evet |
-| Hizmetler tek tek sıkılaştırılır | hayır | evet |
+| Hizmetlerin tek tek sıkılaştırılması | hayır | evet |
 
 **Coolify**, **Dokploy** ve **OpenShip** için şablonlar [`deploy/platforms`](deploy/platforms) içinde: [platformlar kılavuzuna](docs/operations/platforms.md) bakın.
 

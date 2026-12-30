@@ -7,8 +7,9 @@ Where do you want to install it?
 - **Server or VPS**
 - [Windows](install-windows.md)
 - [Mac](install-mac.md)
-- [Linux computer](install-linux.md)
+- [Linux](install-linux.md)
 - [Coolify, Dokploy…](platforms.md)
+- [Docker or Podman](all-in-one.md)
 
 <!-- /tabs -->
 
@@ -16,8 +17,7 @@ On a server, or a VPS you rent, Bragnan answers at any hour, from your phone and
 
 `install.sh` installs Bragnan on a Linux server, then updates it, backs it up, restores it and
 removes it. It uses the production [Compose file](docker-compose.md); this page covers the
-installer, and that page covers what runs. To only try Bragnan, the
-[all-in-one image](all-in-one.md) needs a single `docker run`.
+installer, and that page covers what runs.
 
 ## Install in one command
 

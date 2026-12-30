@@ -10,11 +10,19 @@ import {
   type SentFile,
 } from "@bragnan/client/draft";
 import { activeChoice, type NextModel } from "@bragnan/client/modelChoice";
-import { NO_OPTIONS, optionsOf, sameOptions, type RequestOptions } from "@bragnan/client/requestLimits";
+import {
+  NO_OPTIONS,
+  optionsOf,
+  sameOptions,
+  usualOptions,
+  type RequestOptions,
+} from "@bragnan/client/requestLimits";
 import { urgentRule, type Urgent } from "@bragnan/client/urgent";
 import type { Session } from "@bragnan/client";
 import { unwrap, type Schemas } from "@bragnan/sdk";
+import { useCallback, useMemo, useState } from "react";
 import { uploadFile, type PhoneFile } from "@/attach";
+import { usePreferences } from "@/layout";
 import { useApi, useApp } from "@/state";
 
 export interface Message {
@@ -62,6 +70,36 @@ export const unchanged = ({ text, draft, options, model, edits }: Message): bool
   sameOptions(options, edits.options);
 
 export type Change = (change: (m: Message) => Message) => void;
+
+/** What the person gives every new request unless they choose otherwise for it (ADR-0269). */
+export function useUsual(): RequestOptions {
+  const { said } = usePreferences();
+  const { choice } = useModels(null);
+  const research = useMay("deep_research");
+  const check = useFeature("self_check");
+  const thinking = choice?.thinking?.allowed !== false;
+  return useMemo(() => usualOptions(said, { thinking, research, check }), [said, thinking, research, check]);
+}
+
+/** The message being written. Until its options are changed for it, it has those the person usually gives. */
+export function useWritten(usual: RequestOptions) {
+  // `NO_OPTIONS` itself, and not a copy of it, says that nothing was changed.
+  const [kept, setKept] = useState<Message>(emptyMessage);
+  const message = useMemo(
+    () => (kept.options === NO_OPTIONS ? { ...kept, options: usual } : kept),
+    [kept, usual],
+  );
+  const setMessage = useCallback(
+    (to: Message | ((m: Message) => Message)) =>
+      setKept((m) => {
+        const next =
+          typeof to === "function" ? to(m.options === NO_OPTIONS ? { ...m, options: usual } : m) : to;
+        return next.options === usual ? { ...next, options: NO_OPTIONS } : next;
+      }),
+    [usual],
+  );
+  return [message, setMessage] as const;
+}
 
 /** Uploads its files, and gives their ids in their order. */
 export async function uploadAll(

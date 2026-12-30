@@ -132,6 +132,31 @@ const MINE: &[(&str, &str, &str)] = &[
         "it proposes what you could have chosen, such as thinking longer or letting a request go first: true or false",
     ),
     (
+        "usual-thinking",
+        "preferences.usual_thinking",
+        "how much every new request thinks, unless you say otherwise: auto (as the model does), quick or deep",
+    ),
+    (
+        "usual-research",
+        "preferences.usual_research",
+        "every new request is a deep research, slower and much dearer: true or false",
+    ),
+    (
+        "usual-check",
+        "preferences.usual_check",
+        "every new request checks its answer before it gives it: true or false",
+    ),
+    (
+        "usual-budget-micros",
+        "preferences.usual_budget_micros",
+        "the most each new request may cost, in millionths of the currency of the instance; 0 for no limit of its own",
+    ),
+    (
+        "usual-minutes",
+        "preferences.usual_minutes",
+        "how long each new request may work, in minutes; 0 for no limit of its own",
+    ),
+    (
         "hide-personal",
         "preferences.hide_personal",
         "your personal data is taken out of what is sent to models elsewhere: true or false",

@@ -40,6 +40,8 @@ pub struct With {
     pub introduction: bool,
     /// The request whose message this one says in other words.
     pub edits: Option<String>,
+    /// Nothing of what the person gives every request (`bragnan settings set usual-…`).
+    pub plain: bool,
 }
 
 /// How much a message is thought about before it is answered.
@@ -193,7 +195,7 @@ pub async fn say(
         "text": message, "attachments": attachments, "new_topic": with.new, "research": with.deep,
         "thinking": with.think.map(Think::said), "urgent": with.urgent, "check": with.check,
         "conversation_id": conversation, "private": with.private.map(Private::said),
-        "introduction": with.introduction, "edits": with.edits,
+        "introduction": with.introduction, "edits": with.edits, "usual": !with.plain,
         "budget_micros": with.budget.map(micros), "time_limit_min": with.minutes,
     });
     if let Some(said) = &with.topic {
@@ -517,6 +519,7 @@ const HELP: &str = "\
 /think <how>    quick: the next message is answered at once; deep: it is thought about longer, and costs more
 /urgent         the next message cannot wait: your other requests stop, and go on by themselves after it
 /check          the next answer is checked against what you asked, and corrected, before you get it
+/plain          the next message goes without what you usually give your requests (bragnan settings)
 /budget <amount> [minutes]  the most the next request may spend, and how long it may work
 /stop           stop the last request
 /sources        the pages the last answer comes from
@@ -701,6 +704,10 @@ impl Chat {
                 self.with.check = true;
                 said("The next answer is checked before you get it. It takes longer and costs more.");
             }
+            "plain" => {
+                self.with.plain = true;
+                said("The next message goes without what you usually give your requests.");
+            }
             "think" => {
                 let how = <Think as clap::ValueEnum>::from_str(rest, true)
                     .map_err(|_| anyhow::anyhow!("say /think quick or /think deep"))?;
@@ -750,6 +757,7 @@ impl Chat {
         // These were for one message.
         self.with.files.clear();
         (self.with.new, self.with.deep, self.with.introduction) = (false, false, false);
+        self.with.plain = false;
         (self.with.think, self.with.urgent, self.with.check) = (None, false, false);
         (self.with.budget, self.with.minutes) = (None, None);
         let look = Look {
