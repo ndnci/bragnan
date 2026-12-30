@@ -380,6 +380,7 @@ pub const ASIDE: &[(&str, Option<&str>)] = &[
     ("data_fields", Some("name = id::text, key = 'x' || md5(id::text)")),
     ("files", Some("name = id::text")),
     ("folders", Some("name = id::text, role = NULL")),
+    ("home_layouts", Some("name = id::text, settings = id::text")),
     ("media_routes", None),
     ("memory_items", Some("fact_key = NULL")),
     ("model_providers", Some("is_default = false")),
